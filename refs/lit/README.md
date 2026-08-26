@@ -46,8 +46,8 @@ The papers the related-work and positioning sections are made of.
 | `cs25_crites_stewart_conjectures.txt` | [CS25] | the refutations and the **entropy-form conjectures**; "Our Conjecture 3" is the conjecture the prize lives under. **Cor 1's `n−f−k ≤ n/log₂q`** is a published ceiling in `THE_PROOF`'s own coordinate `a*` |
 | `kkh26_failure_of_proximity_gaps.txt` | [KKH26] | **the nearest neighbour of the attack half.** Full construction, Lemma 1, the TZ24 input, Remark 5, Appendix A, and the `s = 256` instantiation landing on `n = 2^20, k = 2^19, δ* = ½` at **gap 8192** |
 | `hab25_mca_up_to_johnson.txt` | [Hab25] | **the incumbent for the exact code**: MCA up to Johnson. Was *not local*; fetched. Contains the Lemma 1 collinearity argument that is the published sibling of §2¾'s bridge, and the **citation hazard** in `LANDING.md` §11 |
-| `gg25_optimal_proximity_gaps.txt` | [GG25] | line-/curve-decodability; capacity for folded RS, multiplicity, random-domain RS, random linear/LDPC/AEL. **Defines the shape of the hole the prize's code sits in** |
-| `dg25_distances_of_random_words.txt` | [DG25] | **Thm 2.5** (`err ≥ ((q−1)/q)·Pr[random word close]`) — domain- and characteristic-independent; sharp ball-volume estimates; eq. (3), a competing closed form for the deficit; and the §1.5 query table (the prize's value, quantified) |
+| `gg25_optimal_proximity_gaps.txt` | [GG25] | line-/curve-decodability; capacity for folded RS, multiplicity, random-domain RS, random linear/LDPC/AEL. **Defines the shape of the hole the prize's code sits in.** Carries a **CORRECTION section**: §5's local-property obstruction is technical and §6 retracts it — cite [YZ26] §1 for the live claim |
+| `dg25_distances_of_random_words.txt` | [DG25] | **Thm 2.5** (`err ≥ ((q−1)/q)·Pr[random word close]`) — domain- and characteristic-independent; eq. (3), a competing closed form for the deficit; the §1.5 query table. Now with §§3–5 in full: **Thm 3.10's four controllers** (the fourth needs `n−z = o(√n)`, so DG25 is a *near-covering-radius* result), Cor 3.17, **Lemma 4.3's Ingham prime-gap argument**, and Conjecture 5.1 with its authors' own disclaimer |
 | `gcxk25_listdecodability_to_proximity_gaps.txt` | [GCXK25] | list-decodability ⟹ MCA, black-box, **with a square-root loss** — which is exactly why it cannot deliver the list half for free |
 | `jo26_interleaving_stability.txt` | [Jo26] | interleaving is free for MCA — **why a base-code `δ*` is the right object**. Plus the ABF26-versioning warning on "item 4.7" |
 | `kam26_kambire_explicit_constants.txt` | [Kam26] | explicit constants for the KKH route; **its `ρ < ½` restriction is its own, not KKH's** |
@@ -67,11 +67,14 @@ relation.
 | `hab24_basefold_list_decoding.txt` | [Hab24] | "collinearity of proximates" — the third name for correlated agreement |
 | `gkl24_linear_proximity_gaps.txt` | [GKL24] | linear-in-`n` MCA within 1.5 Johnson; the bound [BCGM25] recovers |
 | `zcf24_basefold.txt` | [ZCF24] | where MCA was first found to be *necessary*; isolates **foldability** as the property |
-| `cghll26_stwo_whitepaper.txt` | [CGHLL26] | the deployed system (`p = 2³¹−1`, **circle** domain — not a 2-power multiplicative coset) |
+| `cghll26_stwo_whitepaper.txt` | [CGHLL26] = [Sta25] | **promoted to Tier 1-adjacent, 689 lines.** The deployed system (`p = 2³¹−1`, QM31 so `log₂\|𝔽\| = 124`, circle domain). Appendix A.2's Thms 25/28/29/31; **Appendix A.5's prime-field conjecture** — *"there could be something special about prime fields ... the absence of (non-trivial) additive subspaces"* — Conjectures 1–2 up to the Elias radius, Theorem 22 (BCS), Tables 4–6, and the **0.83β–0.91β bits/query** price of [CS25]+[KKH26] |
 | `bcfw25_linear_time_accumulation.txt` | [BCFW25] | its **Lemma D.3** is [ABF26] Lemma 2.21: an extension code's list *is* the interleaved base code's list |
 | `bbhr18_stark_and_the_fri_query_conjecture.txt` | [BBHR18] | origin of the **FRI query conjecture** and of the "factor ≈2 in argument size" claim |
 | `ahiv17_ligero.txt` | [AHIV17] | the **collinearity lemma** (App. A) — final step of most CA theorems |
 | `bks18_worstcase_to_averagecase.txt` | [BKS18] | double Johnson; the historical predecessor (venue is CCC 2018, not CCS) |
+| `krs25_fiat_shamir_attack_gkr.txt` | [KRS25] | **the first Fiat–Shamir break of a protocol not designed to fail** (GKR + MLPCS). Construction 1 in four lines; Thm 2's functionally-equivalent backdoored circuit. The primary source for the repo's own ALGEBRAIC FS RISK note |
+| `bcs16_cms19_cch18_the_transform_layer.txt` | [BCS16], [CMS19], [CCH+19] | **the top rung of TABLE_3.** State-restoration attacks; Thm 1.2 (IOP → NIROP) = [CGHLL26] Thm 22 without constants; Thm 1.5's tight binomial degradation (*why* the field needs RBR); **CMS19 Defs 8.3–8.5 — the round-by-round errors every `ε_pg`/`ε_ca`/`ε_mca` refers to**; and the quadratic quantum bound |
+| `pcs_ring_the_commitment_layer.txt` | Aurora, Brakedown, Blaze, Ligerito, ARC, TensorSwitch, Binius, ECFFT II | **the demand side**: which code, which agreement property, which radius, which field, for each. **Three exposure tiers**, code-switching's indirection, and **TensorSwitch's `λ/(−log(1−δ²))`** — the best published answer to "what is a larger δ worth?" |
 
 ## Spine A, protocol layer — FRI, AIR, DEEP, and the deployed systems
 
@@ -80,10 +83,10 @@ is the dependency chain end to end.
 
 | file | key | why it matters |
 |---|---|---|
-| `hab22_fri_summary_deep_ali_air.txt` | [Hab22] | **the connective tissue.** CA → FRI → PCS → DEEP-ALI → AIR, with error bounds at each step, and **§5.4 "Beyond the Johnson bound?"** — the prize question from the protocol side. Contains the fold in full |
+| `hab22_fri_summary_deep_ali_air.txt` | [Hab22] | **the connective tissue.** CA → FRI → PCS → DEEP-ALI → AIR with error bounds at each step; the fold in full; §5.4 "Beyond the Johnson bound?". Now with §§3.3–3.7 and §4: **Thm 2's `ε_C`/`ε_Q` split**, Remark 3 (affine batching of many costs what two costs), the 66/112/128-bit ledger, §4.2's list-commitment degradation, and **§3.6's admission that Conjecture 8.4 was "stated isolated from any general conjectured properties on Reed–Solomon codes"** |
 | `fri18_fast_rs_iopp.txt` | [BBHR18a] | the protocol. Strictly-linear prover is **why the domain must be smooth**; the fold at `a=2` is §5's parity split verbatim |
 | `sta21_ethstark_documentation.txt` | [Sta21] | the **toy problem**, its conjectured security `1/\|𝔽\| + ρᵗ`, grinding, and `λ ≥ min{ζ+Rs, log₂\|K\|}−1`. The baseline [BCHKS25] §8.3 beats |
-| `hlp24_circle_starks.txt` | [HLP24] | **scope-critical**: S-two's domain is the *circle curve*, not a 2-power coset — but Appendix A transfers CA to circle codes, so the honest verdict is "applies after transfer", not "does not apply" |
+| `hlp24_circle_starks.txt` | [HLP24] | **scope-critical, and the earlier reading here was wrong.** Appendix A performs **no transfer** — Thms 4 and 5 reach circle codes *for free because they make no assumption on the evaluation domain*. **So a theorem that *does* use smoothness gets no free ride.** |
 | `stir24_shift_to_improve_rate.txt` | [ACFY24a] | the **other lever** on argument size — rate-shifting, already worth 1.25×–2.46× |
 
 ## Spine A, list-decoding ring
@@ -93,7 +96,7 @@ the `[ABF26]` entry §5, so these carry bib accuracy, limitations, and relation.
 
 | file | covers | why it matters |
 |---|---|---|
-| `lms25_local_equivalence.txt` | [LMS25] | the probabilistic engine [YZ26] and [GG25] both run on — and the source of the caveat that **proximity gaps are not local properties**, so the transfer machinery cannot reach them |
+| `lms25_local_equivalence.txt` | [LMS25] | the probabilistic engine [YZ26] and [GG25] both run on, now recorded in full: b-local profiles, Lemma 4.1, **Example 4.2 (the first moment is *not* tight)**, Prop 4.3's min-over-subspaces fix, and §7's 𝔽_q(X) martingale. The durable scope point is the **ensemble-vs-single-code** axis — see the correction in `gg25_*.txt` |
 | `yz26_syndrome_space_approach.txt` | [YZ26] | **Tier 1, was missing entirely.** Proximity gaps and CA **without list decoding as the engine** — a syndrome reformulation, a low-weight witness matrix, and a rank-reduction argument. Structurally what §2¾ and §5 do. Poses THE_PROOF's own question in print |
 | `jlr26_withdrawn.txt` | [JLR26] | **withdrawn by the authors** — do not cite as a result; `LANDING.md` §12 lists it without status |
 | `gyxk26_listdecoding_counterexamples_to_mca.txt` | [GYXK26] | **Tier 1, found on the local shelf.** List-decoding counterexamples ⟹ MCA error lower bounds, **constructively**, with explicit witness pairs and a structure-preserving version. Absent from `LANDING.md` |
@@ -103,6 +106,8 @@ the `[ABF26]` entry §5, so these carry bib accuracy, limitations, and relation.
 | `ggr11_interleaved_lists.txt` | [GGR11] | the interleaved list bound — **degrades exactly where the prize lives**, and its tightness is open ([ABF26] §7.3) |
 | `bad_words_for_structured_rs.txt` | [BKR06], [GHSZ02], [JH01], [CW07] | the pre-2026 negative results, with a **miss-table** showing exactly which gap [KKH26] closed |
 | `kr26_survey_list_decoding_polynomial_codes.txt` | [KR26] | the 2026 survey — one citation to discharge the background |
+| `aggz25_random_rs_linear_alphabets.txt` | [AGGZ25] | **the load-bearing evidence under S-two Conjecture 1.** Random RS at capacity with **linear** alphabet `q ≥ n + k·2^{10L/ε}`; the agreement-hypergraph / weak-partition-connectivity / **Reduced Intersection Matrix** framework (ancestor of [LMS25]'s local profiles); and §5's reproduction of **[BKR10]'s subspace-polynomial mechanism** |
+| `list_recovery_ring.txt` | [KRSW23], [Tam24], [Sri25], [CZ25], [AHS25], [BCDZ25a/b], [JS25] | **where "constant list size" comes from**, hence the shape of S-two Conjecture 1. The pruning argument in full; the subspace-design dimension-decay condition; [BCDZ25a]'s discrete Brascamp–Lieb route. **All of it folded RS / subspace-design / random RS — none of it plain RS on a smooth domain** |
 
 ## Spine B — the arithmetic machinery
 
@@ -122,16 +127,26 @@ Kraft — **and contains no bibliography at all**. These files supply it.
 | `deep_holes_of_reed_solomon_codes.txt` | Cheng–Murray and the deep-hole literature | §11 R524's "the classical deep holes" |
 | `kraft_mcmillan_and_the_coding_theorem.txt` | Kraft, McMillan, unique decodability | §11's closing coding theorem |
 | `gottig_perez_privitelli_moment_subset_sum.txt` | the **moment subset sum problem** | §4's gap condition = [ABF26] Def C.3's useful family, *named* |
+| `prime_selection_thornerzaman_linnik_dirichlet.txt` | Dirichlet, Linnik, Thorner–Zaman ([TZ23] ≠ [TZ19]) | **the arithmetic input that puts [KKH26] in a deployable field size** — Dirichlet gives an exponential prime, prime selection gives `p ∈ [n^β, n^{2β}]`. And [DG25] Lemma 4.3 independently needs **Ingham**'s prime-gap theorem: *both* refutations of the capacity conjecture rest on prime distribution |
 
-`_pdf/` holds the sixteen papers fetched during this review that were not
-previously local: [Hab25], [GG25], [DG25], [GCXK25], [Jo26], [BGKS20], [ACFY25],
-[Zei24], [Hab24], [GKL24], [ZCF24], [BCGM25], [CGHLL26], [FS25], [BCFW25],
-[BBHR18].
+`_pdf/` holds the papers fetched during this review that were not previously
+local — thirty-four at last count: [Hab25], [GG25], [DG25], [GCXK25], [Jo26],
+[BGKS20], [ACFY25], [Zei24], [Hab24], [GKL24], [ZCF24], [BCGM25], [CGHLL26],
+[FS25], [BCFW25], [BBHR18stark], [BBHR18fri], [Sta21], [ACFY24a], [HLP24],
+[YZ26], [LMS25], [Hab22], and then the later round: [AGGZ25], [KRS25], [BCS16],
+[CMS19], [CCH+18], [BCRSVW19], [GLSTW23], [BCFRRZ25], [NA25], [BMNW25],
+[BFRW25], [DP24], [BSCKL22].
+Not obtained: [BKR10] (IEEE-IT, paywalled — but §5 of [AGGZ25] reproduces its
+mechanism in three lemmas), [JLR26] (withdrawn), [HHM25] (identified as
+Haböck–Hamelink–Milson, *Lifted FRI*, "to appear soon").
 
 `_tables/` holds the Phase 5 deliverables: `TABLE_1_deficit.txt` (four published
 predictions for `δ*`, side by side, at the four menu rates and two field
-settings — validated by reproducing [ABF26] Table 9 to three decimals) and
-`TABLE_2_attacks.txt` (eleven attack constructions on one axis).
+settings — validated three independent ways: by reproducing [ABF26] Table 9 to
+three decimals, by matching [FS25] Table 1 at all four rates, and by inverting
+**[CGHLL26] Table 6's own `log₂(1−r_E)` column**, which agrees to 3–4 decimals)
+and `TABLE_2_attacks.txt` (eleven attack constructions on one axis — an axis
+[CGHLL26] Remark 38 independently states in print).
 `deficit_table.py` regenerates Table 1.
 
 `INVENTORY_local_shelf.md` is the Phase 4 sweep of the fifteen undigested PDFs in
@@ -143,6 +158,7 @@ to a deployed security number, and marks the one link that is missing.
 `ACTION_ITEMS.md` is the running to-do list.
 
 ---
+
 
 ## What this review found, as findings
 
@@ -253,6 +269,86 @@ cites.
    analyses that establish distance preservation for generators (including those
    in this paper) are limited by the list-decoding bound of the given code C."
    That is the sentence to quote in the introduction.
+24. **StarkWare's own whitepaper conjectures, in print, that prime fields may be
+   different — and names a mechanism.** [CGHLL26] Appendix A.5: *"In prime
+   fields however, the situation is much less clear. All known counter examples,
+   including the most significant one from Krachun and Kazanin, seem only be able
+   to tackle the issue near capacity, and the reason for this might very well be
+   **the absence of (non-trivial) additive subspaces**. In other words, there
+   could be something special about prime fields that enables good list and
+   curve-decodability properties beyond the Johnson radius."* This is the closest
+   published third-party statement to `THE_PROOF` §3's thesis found anywhere in
+   the corpus. **Same direction, different mechanism** (absence-of-additive-
+   structure vs a positive carry/staircase structure) — and it is a *safety*
+   conjecture, so it must not be presented as endorsing a construction.
+25. **`TABLE_1` Case B is now confirmed by a third independent source.**
+   [CGHLL26] Table 6's `log₂(1−r_E)` column inverts to `r_E = 0.4680 / 0.7225 /
+   0.8554 / 0.9252` at `ρ = 2^{−1..−4}` over `p = 2³¹−1`; Case B computed
+   `0.4678 / 0.7225 / 0.8558 / 0.9251`; [FS25] Table 1 gives `0.47 / 0.72 / 0.86
+   / 0.93`. **The methodology is settled.**
+26. **The deployed cost of [CS25] + [KKH26] is published, and it is 9–17%.**
+   [CGHLL26] p.46: the legacy conjectures priced FRI at `β` bits per query; the
+   Elias ceiling plus exponential list growth degrade this to **`0.83β–0.91β`**,
+   and the gap between proven-Johnson and conjectured-Elias security is roughly
+   **2× in proof size**. That is the commercial value of the Grand Challenges,
+   stated by the vendor.
+27. **The capacity conjecture was refuted twice, and *both* refutations were
+   delivered by prime-distribution theorems.** [KKH26] needs Thorner–Zaman-style
+   prime selection to bring `p` down to `poly(n)`. [DG25] Lemma 4.3 needs
+   **Ingham**'s theorem (a prime in `(x, x+x^{5/8+ε})`) merely to make its
+   parameter family non-empty, and its Remark 4.4 draws the technique's boundary
+   `α < ½` using Baker–Harman–Pintz and Lindelöf/RH. Different authors,
+   different theorems, same discipline.
+28. **And they fail for entirely different reasons.** [DG25] Thm 4.14 is a
+   *covering* argument — inclusion–exclusion to second order on Hamming balls,
+   using nothing about RS beyond MDS-ness — so it holds for **every** MDS code at
+   those parameters, which is why its §5 must force `k` and the shortfall to
+   `Ω(n)`. [KKH26]'s failure is genuinely structural. A degenerate-parameter
+   failure and a structural failure, refuting the same statement.
+29. **Three generations of the same conjecture, the first two disclaimed in print
+   by their own proposers.** [Hab22] §3.6 on Conjecture 8.4: it was *"stated
+   isolated from any general conjectured properties on Reed–Solomon codes ...
+   rather justified by '[to the best of our knowledge...] nothing seems to
+   contradict'."* [DG25] §5 on its own amendment: *"our confidence that
+   Conjecture 5.1 is true as written is rather low."* [CGHLL26] Conjecture 1 is
+   the third — and the first with a stated mechanism and a calibration against a
+   known counterexample.
+30. **`ε_mca ≤ 2⁻¹²⁸` is unreachable in one shot in the deployed system.**
+   S-two's extension is QM31, `log₂|𝔽| = 124`. Security is stated **per query**
+   at `λ = 100` via [CGHLL26] Thm 22, with ≤26 bits of grinding. Any comparison
+   with [ABF26]'s `ε* = 2⁻¹²⁸` must name the normalization.
+31. **The scope claim has three tiers, not two.** *No exposure*: Brakedown,
+   Ligerito, Binius's own commitment, Blaze's RAA layer. *Exposed via a
+   conjecture with a published price*: ARC (a factor 2 in Merkle openings),
+   S-two. *Exposed by hypothesis*: **TensorSwitch**, whose main theorem reads
+   "any linear code with rate ρ, list-decoding and correlated agreement up to δ",
+   query complexity `λ/(−log(1−δ²))`. And tier one is **not closed under
+   composition** — code-switching decouples the encoding code from the proximity
+   code.
+32. **Both Grand Challenges are needed, and the reason is out-of-domain
+   sampling.** Correlated agreement buys the batching round; the list size buys
+   the out-of-domain round, which every deployed past-Johnson system runs
+   (DEEP-FRI, STIR, WHIR, ARC, TensorSwitch twice, S-two's DEEP round). This is
+   the best available one-paragraph justification for covering both halves.
+33. **A correction to finding 20-era material: [GG25] does *not* say proximity
+   gaps are not local properties.** Its §5 obstruction is the pairwise-
+   distinctness clause of [LMS25] Def 2.26, and **its own §6 retracts it**. Cite
+   [YZ26] §1 for the live claim. The durable scope argument is the
+   ensemble-vs-single-code axis, which no version of [GG25] touches.
+34. **The FRI query conjecture's ancestor was a two-paper key collision.** There
+   are two [BBHR18]s by the same four authors: the STARK ePrint (2018/046, the
+   query conjecture) and the ICALP FRI paper (the fold and its soundness). This
+   corpus now uses `BBHR18stark` / `BBHR18fri` and never a bare key.
+35. **[Sta25], cited by [BCHKS25] §4, is the S-two whitepaper — and the numbering
+   drifted.** Published Theorem 22 is the BCS/CMS transform, *not* a correlated-
+   agreement statement; the CA content is published Thms 25/28/29/31. Anyone
+   chasing the citation lands on the wrong theorem.
+36. **An orthogonal, already-demonstrated deployed hazard exists, and it is not
+   about proximity gaps.** [KRS25] breaks Fiat–Shamir for GKR + MLPCS — the first
+   such break of a protocol not designed to fail — and [CGHLL26] §5.4 concedes
+   *"it is hard to reason that certain circuits are not hiding the logic of the
+   Fiat–Shamir round."* Naming it is a point in the paper's favour: it shows
+   where the real deployed risk currently sits.
 
 ---
 
@@ -272,19 +368,26 @@ Not obtained: [JLR26] arXiv 2601.10047 (404).
 `INVENTORY_local_shelf.md`. Two promoted to full entries, four folded into
 existing ones, nine identified as other threads of the repository.
 
-**Reading gaps.** Seventeen of twenty-five discharged, including every one originally
-named as highest-value. What remains is listed in `ACTION_ITEMS.md` — chiefly
-[BCHKS25] §§6–7 (the value-distribution lemma and the construction [KKH26]
-inherits), [GG25] §§3–5, and locating [YZ26] and [JLR26].
+**Phase 6 — done.** The transform layer ([BCS16], [CMS19], [CCH+]), the
+commitment layer (Aurora, Brakedown, Blaze, Ligerito, ARC, TensorSwitch, Binius,
+ECFFT II), the pruning/list-recovery ring, [AGGZ25], [KRS25], and Spine B's
+prime-selection entry.
 
-**Phase 5 — the two tables.** Not more entries: the two objects the paper needs
-and does not have.
-  * **The deficit table.** `δ*` predicted by §9, by [CS25] Conj 3, by [DG25]
-    eq. (3), and by [ABF26] Table 9 — at `ρ ∈ {½,¼,⅛,1/16}`, `n = 2^20`,
-    `log₂|𝔽| ∈ {186, 255}`.
-  * **The attack-comparison table.** [KKH26] §2, [KKH26] App. A, [ABF26] Cor C.6,
-    [ABF26] Cor C.7, [CS25] Cor 1, and R524 — columns: witness pair, certificate,
-    arithmetic input, radius, field-size requirement, asymptotic or concrete.
+**Reading gaps.** Twenty-six of thirty discharged, including every one originally
+named as highest-value; four remain open and are listed in `ACTION_ITEMS.md`
+(C31–C43 are new gaps opened by the later rounds, not old debt). The three
+un-obtainable items are recorded with their reasons: [BKR10] (paywalled, but
+reproduced in [AGGZ25] §5), [JLR26] (withdrawn), [HHM25] (unpublished).
+
+**What the tables became.**
+  * `TABLE_1_deficit.txt` — `δ*` predicted by §9, by [CS25] Conj 3, by the Elias
+    ceiling and by [DG25] eq. (3), at `ρ ∈ {½,¼,⅛,1/16}`, `n = 2^20`, two field
+    settings. **Case B validated three independent ways** (see finding 25).
+  * `TABLE_2_attacks.txt` — eleven attack constructions on one axis, the axis
+    [CGHLL26] Remark 38 independently states in print.
+  * `TABLE_3_protocol_chain.txt` — eleven links from a proximity gap to a
+    deployed security number. Its top rung is now sourced: [BCS16] Thm 1.2 and
+    [CMS19] Defs 8.3–8.5, with [CGHLL26] Thm 22 as the version carrying constants.
 
 ---
 
