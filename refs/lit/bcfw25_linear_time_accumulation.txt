@@ -39,19 +39,85 @@ WHY IT IS IN THIS LITERATURE
     "by enabling highly efficient protocols and facilitating simpler security
     analyses (see, e.g., [ACFY25; BCFW25; ...])".
 
+--------------------------------------------------------------------------------
+APPENDIX D READ IN FULL  [ACTION ITEM C6, DISCHARGED]
+--------------------------------------------------------------------------------
+CONTEXT.  §D adapts the paper's two main IORs to field extensions: the relation
+and the linear code C_B : B^k -> B^n live over a BASE field B (their running
+example B = F_2), and one wants the soundness benefit of a larger extension F
+(their example F = F_{2^160}).  The verifier samples from F while the reduction
+uses B.
+
+DEFINITION D.1 (EXTENSION FIELD PRESENTATION).  A tuple (B, F, e, psi, phi) with
+B, F fields; psi : B -> F an injective field homomorphism; e = dim_B F; and
+phi : F -> B^e a B-LINEAR ISOMORPHISM.  phi_i is the i-th component.  The
+presentation is SYSTEMATIC if phi(psi(x)) = (x, 0, ..., 0) for every x in B.
+DEFINITION D.2 (EXTENSION CODE).  For linear C_B : B^k -> B^n,
+    C_F(v) := phi^{-1}( C_B(phi_1(v)), ..., C_B(phi_e(v)) ).
+  If the presentation is systematic then C_F(psi(v)) = psi(C_B(v)).
+  *** THE DISTANCE OF THE EXTENSION CODE EQUALS THE DISTANCE OF THE BASE CODE:
+  delta(C_B) = delta(C_F)  [DP25, Thm 3.2]. ***
+
+LEMMA D.3 (verbatim).  "Let C_B : B^k -> B^n be a linear code and (B,F,e,psi,phi)
+be an extension field presentation.  For every delta in (0,1),
+    *** |Lambda(C_F, delta)|  =  |Lambda(C_B^e, delta)|. *** "
+PROOF — two inequalities, and it is PURE COORDINATE CHANGE, no coding theory:
+  (<=)  Given f : [n] -> F and u in Lambda(C_F, f, delta), set f_i := phi_i o f
+        and u_i := phi_i o u.  Each u_i is in C_B, because writing u = C_F(v),
+            u_i = phi_i o phi^{-1}( C_B(phi_1(v)), ..., C_B(phi_e(v)) ) = C_B(phi_i(v)).
+        An agreement set S for (f,u) is an agreement set for every (f_i,u_i)
+        simultaneously, so Delta((f_i),(u_i)) <= delta.
+  (>=)  Conversely, given (u_i) in Lambda(C_B^e, (f_i), delta), set
+        f := phi^{-1} o (f_1..f_e), u := phi^{-1} o (u_1..u_e); with
+        v := phi^{-1}(v_1..v_e) one checks C_F(v) = u, and the common agreement
+        set transfers back.
+*** THE WHOLE CONTENT IS THAT phi IS A B-LINEAR ISOMORPHISM APPLIED
+COORDINATEWISE, SO "AGREES AT POSITION x" IS THE SAME EVENT ON BOTH SIDES.  THE
+LEMMA IS AN EQUALITY, NOT A BOUND, AND IT COSTS NOTHING. ***
+The paper then adds: "The list size of the extension code is the list size of the
+e-interleaved base code (which in turn is related to the list size of the base
+code by Lemma 3.13)" — their internal counterpart of [ABF26] Lemma 2.10 /
+[GGR11].
+
+§D.2/§D.3 — the IOR and accumulation-scheme adaptations.  Worth noting one
+concrete consequence: the security analysis' field-size condition becomes
+    |F|  >=  2^lambda * log M * |Lambda(C_B, delta)|,
+i.e. *** THE BASE CODE'S LIST SIZE ENTERS THE REQUIRED EXTENSION-FIELD SIZE
+DIRECTLY. ***  Remark D.4 records a commitment-cost optimisation (running the
+encoding in parallel rather than sequentially reduces O(l_1 n) random-oracle
+queries of size log|B| to O(n) queries of size l_1 log|B|).
+
+--------------------------------------------------------------------------------
 LIMITATIONS
   L1. A protocol paper.  Only Lemma D.3 is a coding statement of independent use.
   L2. Its erasure-correction extractor is an alternative to decoding-based
       extraction; it changes what the soundness analysis needs, so quoting its
       soundness terms out of context is unsafe.
-  L3. Abstract only, here.  *** IF LEMMA D.3 IS CITED IN THE PAPER, OPEN
-      APPENDIX D AND READ IT — it carries the base-field argument. ***
+  L3. Only the abstract, §1 and Appendix D are read here.
+  L4. Lemma D.3 is about the EXTENSION code versus the INTERLEAVED BASE code.
+      Getting from there to the BASE code itself uses only the trivial inequality
+      |Lambda(C_B^e, delta)| >= |Lambda(C_B, delta)| ([ABF26] Def 2.9) — which is
+      the direction needed for a LOWER bound, and is free.  The other direction
+      (interleaved <= base^r, [GGR11]) is the expensive one.
 
 RELATION TO THE_PROOF
-  * Lemma D.3 is the reason ACTION ITEM B1 exists.  If the paper states its
-    theorem for prime fields, this lemma is what explains why the extension-field
-    case is different; if for extension fields, it is what forces the base-field
-    entropy into the bound.
+  * *** LEMMA D.3 IS THE REASON ACTION ITEM B1 EXISTS, AND IT IS NOW SOURCED.
+    The chain used to derive Case B of _tables/TABLE_1_deficit.txt is:
+        |Lambda(C_F, delta)|  =  |Lambda(C_B^e, delta)|      [BCFW25] Lemma D.3
+                              >= |Lambda(C_B, delta)|        [ABF26] Def 2.9 (trivial)
+                              >= (Elias / Cor 3.8 applied to C_B, with H_{|B|}).
+    Every step is an equality or a free inequality, and the entropy that appears
+    is the BASE field's.  That is why reproducing [ABF26] Table 9 requires
+    H_{|B|} with |B| = 2^31 and not H_{|F|} with |F| = 2^186 — verified
+    numerically to three decimals at every row of Table 9. ***
+  * If the paper states its theorem for PRIME fields, Lemma D.3 is vacuous (e = 1)
+    and Case A is the relevant column.  If for EXTENSION fields, the lemma forces
+    the base-field entropy into any list bound, and Case B applies.  ONE SENTENCE
+    IN THE THEOREM STATEMENT SETTLES WHICH.
+  * Note also delta(C_B) = delta(C_F) ([DP25] Thm 3.2, quoted in §D.1): the
+    DISTANCE is unchanged by extension while the LIST BLOWS UP.  That asymmetry
+    is the whole content of the small-base-field problem, and it is the cleanest
+    way to state it in one line.
   * The erasure-correction extractor is worth a sentence in related work if the
     paper claims anything about extraction, since it shows the community is
     actively routing AROUND decoding — which is also what a census-based argument

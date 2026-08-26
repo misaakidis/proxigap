@@ -12,8 +12,9 @@ ROLE    The first codes with proximity gaps EXCEEDING 1 - sqrt(R): folded RS,
         every family it reaches is either folded (bigger alphabet) or random
         (unstructured domain).  The unfolded RS code on a SMOOTH domain is
         exactly the gap left behind. ***
-STATUS  Abstract, §1 (Introduction, §1.1 Our results, §1.2 Overview) read in
-        full; §§2-5 proofs not read.  FETCHED 2026-08-26.
+STATUS  Abstract, §1 (Introduction, §1.1, §1.2) and *** §3 IN FULL (Defs 3.1-3.2,
+        Lemma 3.3, Thms 3.4-3.6, Remark 3.8, Cor 3.9) *** read.  §§2, 4, 5 proofs
+        not read.  FETCHED 2026-08-26.
 LOCAL   refs/lit/_pdf/2025-2054.pdf   (March 2026 on the title page)
 
 --------------------------------------------------------------------------------
@@ -184,6 +185,87 @@ V-decoding is a local property"). ***
   L5. The constant-field results carry a SLACK (1/m) in the proximity parameter.
 
 --------------------------------------------------------------------------------
+5b. §3 READ IN FULL — CURVE-DECODABILITY  [ACTION ITEM C3, PARTLY DISCHARGED]
+--------------------------------------------------------------------------------
+"In this section, we define the concept of CURVE DECODABILITY which is our
+unified, novel approach to establish proximity gaps and correlated agreement."
+The paper notes that line-decoding "was independently defined as the COLLINEARITY
+OF PROXIMATES property by Ulrich Haböck and is also used in [CGH+26]."
+
+DEFINITION 3.1 (CURVE-DECODABILITY).  An additive code C subset Sigma^n is
+(l, delta, a, b) CURVE-DECODABLE if for every u_0,...,u_l in Sigma^n and ALL
+functions f : F_q -> C, whenever
+    A = { alpha in F : Delta( sum_{j=0}^{l} u_j alpha^j , f(alpha) ) <= delta }
+has at least a elements, there exist c_0,...,c_l in C with
+    | { alpha in A : f(alpha) = sum_{j=0}^{l} c_j alpha^j } |  >=  b.
+At l = 1 this is LINE DECODABLE.
+REMARK 3.2: (l,delta,a,b) implies (l,delta',a,b) for all delta' <= delta.
+*** NOTE THE QUANTIFIER "ALL FUNCTIONS f".  Remark 3.8 says this is where the
+strength lies: "It holds for ANY function f and thus we can remove curves and
+curate for whatever properties we like." ***
+
+LEMMA 3.3 (the curve-to-curve transfer).  For Sigma an F_q-linear space, all
+u_0..u_l, c_0..c_l in Sigma^n and all integers t > l:
+    |{ alpha : Delta( sum u_j alpha^j , sum c_j alpha^j ) <= delta }| >= t
+  ==>  Delta( sum u_j alpha^j , sum c_j alpha^j ) <= delta(1 + l/(t-l))  FOR ALL alpha,
+  and additionally  |{ i : OR_j (u_{j,i} != c_{j,i}) }|  <=  (1 + l/(t-l)) delta n.
+PROOF MECHANISM, AND IT IS THE ONE TO NOTICE.  Put
+T = { i : OR_j u_{j,i} != c_{j,i} } and, for each alpha,
+T_alpha = { i in T : sum_{j=0}^{l} (c_{j,i} - u_{j,i}) alpha^j = 0 }.
+*** BY THE DEGREE BOUND, EACH i in T BELONGS TO AT MOST l DIFFERENT T_alpha —
+a nonzero polynomial of degree l in alpha has at most l roots. ***  Since
+Delta(...) = (|T| - |T_alpha|)/n and |A| >= t, pigeonhole gives alpha_0 in A with
+|T_{alpha_0}| <= l|T|/t, whence |T|(1 - l/t) <= delta n, i.e.
+|T| <= delta n (1 + l/(t-l)).
+
+THEOREM 3.4 (CORRELATED AGREEMENT FROM CURVE-DECODABILITY).  Let C be
+F_q-additive, l, t > l, a in N, delta in (0,1).  If C is (l,delta,a,t)
+curve-decodable then C has (l, delta, a/|F_q|, l/t) CORRELATED AGREEMENT.
+
+THEOREM 3.5 (MUTUAL correlated agreement from curve-decoding).  Proved by a
+MAXIMALITY argument on the agreement set: let S be a maximal common agreement
+set, B = {alpha in A : sum_j alpha^j c^{(j)} = c_alpha}, and T_alpha = S_alpha \ S.
+For i not in S, i in S_alpha forces sum_{j=0}^{l} (u_j - c^{(j)})_i alpha^j = 0,
+*** WHICH AGAIN CAN HAPPEN FOR AT MOST l DISTINCT alpha in B, else S ∪ {i} would
+contradict the maximality of S. ***  So if every T_alpha were non-empty,
+sum_{alpha in B} |T_alpha| <= l(n - |S|) <= l n; but there are l n + 1 distinct
+T_alpha, so at least one is EMPTY, giving alpha with S = S_alpha.  Contradiction.
+*** THE COST OF THIS ARGUMENT IS THE l n + 1: TO FORCE PERFECT AGREEMENT ONE
+NEEDS t AS LARGE AS l n.  §3.4 EXISTS ENTIRELY TO AVOID PAYING IT. ***
+
+§3.4 — IMPROVING THE PARAMETERS USING LIST-DECODABILITY.
+THEOREM 3.6.  Let C be F_q-linear, l, t_1 > l, t_2 in N, delta in (0,1).  If
+  (1) C is (delta(1 + l/(t_1 - l)), L) LIST-DECODABLE, and
+  (2) C is (l, delta, a, t_1) curve-decodable,
+then C is (l, delta, (t_2 - 1) L + a, t_2) curve-decodable, PROVIDED
+q > (L+1)^2 l.
+PROOF (a peeling argument).  Apply curve-decodability to f_0, get codewords
+c^{(0)}_j and B_0 with |B_0| >= t_1.  If |B_0| >= t_2 we are done; else REPLACE f
+by f_1, equal to f_0 off B_0 and chosen on B_0 so that Delta(f_1(alpha), u_alpha)
+> delta — i.e. REMOVE the curve just found — and repeat, for up to L iterations.
+If no B_i reaches t_2, one obtains L+1 distinct degree-l codeword curves each
+within delta(1 + l/(t_1-l)) of u_alpha for every alpha.  Any two such curves
+intersect in at most l values of alpha, so when q > (L+1)^2 l there is a zeta
+where all L+1 codewords are DISTINCT — giving the centre sum_j u_j zeta^j more
+than L codewords within the list radius, contradicting (1).
+*** REMARK 3.8 IS THE METHODOLOGICAL PAYOFF THE AUTHORS FLAG THEMSELVES: "This
+is the first instance where we have used the strength of the curve decodability
+definition.  It holds for any function f and thus we can REMOVE CURVES AND CURATE
+for whatever properties we like.  Not doing the above would have resulted in
+worse error parameters throughout and worsened the linear factor dependencies
+with n."  They then ASK whether "this trick of combining list decoding with the
+ability to pick f arbitrarily can be used in other proximity gaps results to
+improve the error parameters", and suggest that "the combination of adding a
+SLACK along with correlated agreement is extremely useful in improving our
+understanding of the error bounds even when we may not have optimal curve
+decodability bounds." ***
+
+COROLLARY 3.9 (the combined statement).  Under (1) and (2) above and
+q > (L+1)^2 l, C has
+    ( l, delta, ((t_2 - 1) L + a)/q, l/t_2 )  CORRELATED AGREEMENT,
+    and ( l, delta, (l n L + a)/q )           MUTUAL CORRELATED AGREEMENT.
+
+--------------------------------------------------------------------------------
 6. RELATION TO THE_PROOF.md — and how to use it in the paper
 --------------------------------------------------------------------------------
 *** THIS IS THE PAPER THAT DEFINES THE SHAPE OF THE PRIZE'S REMAINING HOLE, AND
@@ -193,6 +275,24 @@ for random-domain RS (Thm 1.3), for random linear / LDPC / AEL codes; what
 remains open is the UNFOLDED code on an EXPLICIT SMOOTH domain — which is the
 prize's object and THE_PROOF's object.  That framing is more precise, and more
 generous to the field, than "no one has done it".
+
+*** THE SAME LINEAR-FUNCTIONAL OBSERVATION APPEARS IN THREE PAPERS AND IN §2¾,
+AND NAMING IT ONCE IS THE CHEAPEST EXPOSITORY MOVE AVAILABLE. ***
+    [AHIV17]/[Hab25] Lemma 1:  c_z(x) - f_z(x) = (p_0(x)-f_0(x)) + z(p_1(x)-f_1(x))
+        is a nontrivial LINEAR functional in z, so each disagreement position
+        kills at most ONE challenge.  Hence |S| <= e+1.
+    [GG25] Lemma 3.3 / Thm 3.5:  sum_{j=0}^{l} (c_j - u_j)_i alpha^j = 0 is a
+        nonzero polynomial of DEGREE l in alpha, so each position i lies in at
+        most l sets T_alpha.  Hence the pigeonhole, and the l n + 1 threshold.
+    THE_PROOF §2¾:  rank M(S) = 1 gives EXACTLY ONE bad challenge
+        gamma_S = -lambda_i(f_0)/lambda_i(f_1), and Bad(L) = image(S |-> gamma_S).
+*** [GG25] IS THE DEGREE-l GENERALISATION OF [AHIV17]'s l = 1 CASE; BOTH ARE
+COUNTING BOUNDS.  §2¾ CLAIMS AN EQUALITY.  The concrete price the counting
+bounds pay is visible in Thm 3.5's proof: forcing PERFECT agreement needs
+t >= l n + 1, and §3.4 (Thm 3.6, the peeling argument) exists solely to buy that
+down using list-decodability.  IF §2¾'s equality removes the l n + 1, THAT is the
+quantitative statement to make — it is checkable, it is in the field's own
+coordinate, and it is exactly the improvement Remark 3.8 asks for. ***
 
 LINE-DECODABILITY IS THE FRAMEWORK [ABF26] NAMES AS A ROUTE, AND THE_PROOF'S
 §2¾ BRIDGE IS A DIFFERENT ANSWER TO THE SAME QUESTION.  Def 3.1 asks: must many

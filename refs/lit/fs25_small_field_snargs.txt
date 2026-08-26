@@ -8,7 +8,9 @@ ROLE    *** THE PUBLISHED, THIRD-PARTY VERSION OF THE BASE-FIELD EFFECT THAT
         list-decoding attack at DEPLOYED parameters and gets 2^{-116.5} where
         128 bits were conjectured — the same number as [ABF26] Table 9's
         unfolded row.  A referee working at deployed parameters will cite this. ***
-STATUS  Abstract + §§1, 1.1, 1.2 read; §§2-4 not read.  FETCHED 2026-08-26.
+STATUS  Abstract, §§1, 1.1, 1.2 and *** §4.3 (the concrete estimate and Table 1) ***
+        read.  §§2-4.2 (Construction 4.2, Lemmas 4.3/4.4, Corollary 4.5) not read.
+        FETCHED 2026-08-26.
 LOCAL   refs/lit/_pdf/2025-2197.pdf   (Giacomo Fenzi, EPFL; Antonio Sanso,
         Ethereum Foundation; 9 April 2026)
         Footnote: "A subset of the material in this note also appears in an
@@ -58,6 +60,64 @@ HOW IT SUMMARISES ITS NEIGHBOURS (§1.2)
     MCA conjecture with eps_mca << 1 at delta ~ 1-rho, and the repaired
     conjectures replace delta <= 1-rho-eta by H_{|F|}(delta) <= 1-rho-eta.
 
+--------------------------------------------------------------------------------
+§4.3 READ IN FULL — THE CONCRETE ESTIMATE  [ACTION ITEM C7, DISCHARGED]
+--------------------------------------------------------------------------------
+THE WORKED EXAMPLE.  Construction 4.2 instantiated with
+    F a SEXTIC extension of B = F_q, q = 2^31 - 2^24 + 1  (KoalaBear);
+    k = 2^20, n = 2^21, so rho = 1/2;
+    L subset B a SMOOTH domain with |L| = n;
+    C := RS[F, L, k],   C_B := RS[B, L, k];   t = 128.
+"This instantiation closely resembles concretely deployed instances of hash-based
+proof systems."  By Corollary 4.5 the success probability of the prover of
+Lemma 4.4 is at least
+    max_{delta in (0,1)}
+        |B|^{n(rho - 1 + H_{|B|}(delta))} (1-delta)^t
+        -----------------------------------------------------------------
+        (|F| - 1) sqrt( 8 n delta (1-delta) )  +  |B|^{n(rho-1+H_{|B|}(delta))}
+    =   max_delta  [ 2^{31 * 2^21 (1/2 + H_{2^31}(delta))} (1-delta)^{128} ]
+                   / [ (2^{31*6} - 1) sqrt(8 * 2^21 delta(1-delta))
+                       + 2^{31 * 2^21 (1/2 + H_{2^31}(delta))} ]
+    >=  2^{-116.5}      (by numerical search).
+*** AND THE PAPER STATES THE MAXIMISER IN CLOSED FORM: "the value at which the
+success probability is maximized  ~  1 - rho - 1/log|B|  =  0.4678..." ***
+
+TABLE 1 (their numbering) — OTHER INSTANTIATIONS.  Each cell is
+(delta, eps, 128 - eps): delta the maximising distance, eps the log_2 success
+probability, and 128 - eps the SECURITY SHORTFALL in bits.  t is always set to
+128/(-log rho).  Scripts at the gist linked in the paper.
+
+    rho      log2|B| = 16 (e=9)      31 (e=5)                64 (e=3)
+    1/2      (0.44, -106.58, 21.42)  (0.47, -116.55, 11.45)  (0.48, -122.36,  5.64)
+    1/4      (0.69, -109.63, 18.37)  (0.72, -118.52,  9.48)  (0.74, -123.48,  4.52)
+    1/8      (0.83, -111.75, 16.25)  (0.86, -120.19,  7.81)  (0.87, -124.88,  3.12)
+    1/16     (0.91, -111.38, 16.62)  (0.93, -119.84,  8.16)  (0.93, -124.05,  3.95)
+
+  "As expected, SMALLER BASE FIELDS B AND LARGER RATE rho YIELD IMPROVED ATTACKS."
+
+*** THIS TABLE INDEPENDENTLY VALIDATES CASE B OF _tables/TABLE_1_deficit.txt AT
+EVERY RATE.  The Elias-ceiling column computed there (n = 2^20, base field
+B = KoalaBear, log2|B| = 30.99) reads
+    rho = 1/2 : 0.4678   1/4 : 0.7225   1/8 : 0.8558   1/16 : 0.9251
+against this paper's  0.47, 0.72, 0.86, 0.93.  ALL FOUR AGREE.  Together with
+the earlier reproduction of [ABF26] Table 9 at rho = 1/2, the base-field ceiling
+is now confirmed by TWO independent published computations. ***
+
+*** THE CLOSED FORM, AND ITS CORRECT REFINEMENT.  [FS25] quotes the maximiser as
+1 - rho - 1/log_2|B|.  That is exact at rho = 1/2 (0.5 - 1/30.99 = 0.4677) and
+good at rho = 1/4, but it drifts at low rates (it predicts 0.843 and 0.905 where
+the truth is 0.856 and 0.925).  The reason is [CS25] Claim 1: the gap is
+H_q(delta) - delta <= H_2(delta)/log_2 q, and H_2(delta) < 1 away from
+delta = 1/2.  So the sharp implicit form is
+    *** delta_ceiling  ~  1 - rho - H_2(delta_ceiling)/log_2|B| ***
+which reproduces all four rates.  USE THE IMPLICIT FORM IN THE PAPER, AND CITE
+[FS25] FOR THE SIMPLE ONE AND [CS25] CLAIM 1 FOR WHY IT IS ONLY THE delta = 1/2
+CASE. ***
+
+§4.3 also notes: "our attacks apply to modifications of the [Sta21] toy problem
+(for example, when the quotient is replaced by (f(X) - alpha)/(X - beta)), but we
+did not investigate this further."
+
 TOOLS IT INTRODUCES
   Lemma 2.1 (Ore-DeMillo-Lipton-Schwartz-Zippel).
   Definition 2.2 (ZERO-EVADER): ZE : D_ZE -> F^m with
@@ -73,8 +133,12 @@ LIMITATIONS
   L2. It is specific to EXTENSION codes over small base fields.  Over a PRIME
       field of the prize's size the base-field amplification does not occur —
       which is exactly the Case A / Case B split of Table 1.
-  L3. §§2-4 not read here; the concrete instantiation of §4.3 should be opened
-      before its numbers are quoted in a paper.
+  L3. §4.3 is now read (above).  Still unread: Construction 4.2 and the chain
+      Lemma 4.3 -> Lemma 4.4 -> Corollary 4.5 that produces the bound.  The
+      NUMBERS are safe to quote; the DERIVATION is not yet checked here.
+  L5. Their n = 2^21, k = 2^20 (so rho = 1/2 with n = 2^21).  THE_PROOF's menu
+      uses n = 2^20.  The ceiling is essentially n-insensitive (it is set by
+      H_{|B|}(delta) = 1 - rho), but state which n when quoting.
   L4. [KKH26]'s own closing note says Theorem 1 hits practical IOP parameters
       HARDER than [FS25] suggested — so [FS25] is not the strongest statement
       even in its own regime.
