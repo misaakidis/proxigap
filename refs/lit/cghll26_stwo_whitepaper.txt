@@ -1,0 +1,61 @@
+================================================================================
+[CGHLL26]  Carmon, Goldberg, Haböck, Lerer, Lesokhin, Papini, Samocha —
+           S-TWO WHITEPAPER
+================================================================================
+TIER 2 — Spine A (second ring).  Deployment context.
+STATUS  Preface read.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/2026-532.pdf   (StarkWare Industries + Attestable)
+
+BIB
+  @misc{CGHLL26,
+    author = {Dan Carmon and Lior Goldberg and Ulrich Hab\"ock and Leonardo Lerer
+              and Ilya Lesokhin and Shahar Papini and Shahar Samocha},
+    title  = {S-two Whitepaper},
+    howpublished = {Cryptology ePrint Archive, Paper 2026/532}, year = {2026},
+  }
+
+WHAT IT IS
+  The second-generation proof system for StarkNet.  *** A CIRCLE STARK [HLP24]:
+  a hash-based argument of knowledge over the prime field of modulus
+  p = 2^31 - 1, a MERSENNE PRIME "which admits exceptional efficient field
+  arithmetics on conventional computer architectures." ***
+  It targets FLAT ALGEBRAIC INTERMEDIATE REPRESENTATIONS — the arithmetization
+  paradigm for zkVMs that "breaks with the regular monolithic layout of execution
+  traces" in favour of "a network of micro components, flat specific-purpose
+  gates, interconnected by a universal communication channel, a bus."
+  It uses the FRI low-degree test in the MULTI-TABLE setting, adapted to the
+  circle and serving ensembles of execution tables of different heights.  §1
+  recaps the circle curve over Mersenne prime fields and the circle FFT.
+  The stated main goal is "the description of the protocols as they are
+  implemented in our repositories, BACKED BY THOROUGH SECURITY PROOFS."
+
+WHY IT IS IN THIS LITERATURE
+  * [ABF26] Table 1 row 4 lists [CGHLL26] among the near-capacity attack
+    references.
+  * [KKH26]'s closing note: its Theorem 1 hits practical IOP parameters harder
+    than [FS25] suggested, "see the [CGH+26] 'S-two' whitepaper".
+  * *** IT IS THE DEPLOYED SYSTEM THE PRIZE'S SCOPE QUESTION IS ABOUT: p = 2^31-1
+    is a 31-bit base field, so it sits squarely in the small-base-field regime of
+    [FS25] and of Case B of _tables/TABLE_1_deficit.txt. ***
+
+LIMITATIONS
+  L1. A whitepaper describing an implemented system, not a coding-theory result.
+      Cite it for parameters and for deployment claims, not for theorems.
+  L2. THE DOMAIN IS THE CIRCLE CURVE, not a multiplicative coset of a 2-power
+      subgroup.  *** Circle STARKs use the circle group over a Mersenne prime;
+      the prize's Def 2.12 smoothness is a MULTIPLICATIVE coset.  These are
+      related but not identical, and any transfer of a smooth-domain theorem to
+      S-two needs that step stated. ***
+  L3. Preface only, here.
+
+RELATION TO THE_PROOF
+  * *** IT IS THE RIGHT CITATION FOR "THE DEPLOYED SETTING", and the right place
+    to be careful.  THE_PROOF §1's scope paragraph
+    (notes/PRIZE_SCOPE_ATTACK_APPLICABILITY_20260825.md) claims the construction
+    "is a tightness counterexample for capacity-seeking proposals, not an exploit
+    against systems in use".  That claim is about deployed systems, so it should
+    name them and their parameters — S-two (p = 2^31-1, circle domain), and the
+    sextic-KoalaBear WHIR instantiation of [ABF26] §6.4. ***
+  * L2 matters: a circle-STARK domain is not a 2-power multiplicative coset, so
+    a theorem about smooth domains does not automatically apply to S-two.  Saying
+    so is a scope statement in the paper's favour.

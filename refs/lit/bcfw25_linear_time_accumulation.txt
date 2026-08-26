@@ -1,0 +1,58 @@
+================================================================================
+[BCFW25]  Bünz, Chiesa, Fenzi, Wang — LINEAR-TIME ACCUMULATION SCHEMES (WARP)
+================================================================================
+TIER 3 — Spine A (second ring).  Cited for one lemma and for motivation.
+STATUS  Abstract read.  FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/2025-753.pdf   (Bünz NYU, Chiesa EPFL, Fenzi EPFL,
+        Wang NYU; PDF dated 17 June 2026)
+
+BIB
+  @misc{BCFW25,
+    author = {Benedikt B\"unz and Alessandro Chiesa and Giacomo Fenzi and William Wang},
+    title  = {Linear-Time Accumulation Schemes},
+    howpublished = {Cryptology ePrint Archive, Paper 2025/753}, year = {2025},
+  }
+
+WHAT IT DOES
+  Presents WARP, "the first accumulation scheme with LINEAR PROVER TIME and
+  LOGARITHMIC VERIFIER TIME" — hash-based, secure in the ROM, plausibly
+  post-quantum, supporting unbounded accumulation depth.  Built from an
+  interactive oracle reduction of proximity working with ANY linear code over a
+  sufficiently large field.
+  *** METHODOLOGICAL NOVELTY WORTH NOTING: "a STRAIGHTLINE EXTRACTOR THAT RELIES
+  ON ERASURE CORRECTION, RATHER THAN ERROR-TOLERANT DECODING like prior
+  extractors." ***  Plus a variant of straightline round-by-round knowledge
+  soundness compatible with that extraction strategy.
+
+WHY IT IS IN THIS LITERATURE
+  * *** [ABF26] LEMMA 2.21 IS ITS LEMMA D.3: for every delta,
+    |Lambda(C_F, delta)| = |Lambda(C_B^{=e}, delta)| — AN EXTENSION CODE'S LIST
+    IS THE INTERLEAVED BASE CODE'S LIST. ***  This is the identity that makes the
+    base field, not the extension field, govern the Elias ceiling; it is the
+    technical heart of Case B in _tables/TABLE_1_deficit.txt and of [FS25].
+  * [ABF26] §6 states that its toy reduction is engineered to reproduce the
+    analysis difficulties of "WHIR/Ligerito/accumulation schemes
+    [ACFY25; NA25; BCFW25]" — this is the accumulation-schemes entry.
+  * [ABF26] §7.1 lists it among the linear-time-encodable families that currently
+    have only general-linear-code MCA bounds.
+  * [BCGM25] §1: MCA has become "the gold standard" for distance preservation
+    "by enabling highly efficient protocols and facilitating simpler security
+    analyses (see, e.g., [ACFY25; BCFW25; ...])".
+
+LIMITATIONS
+  L1. A protocol paper.  Only Lemma D.3 is a coding statement of independent use.
+  L2. Its erasure-correction extractor is an alternative to decoding-based
+      extraction; it changes what the soundness analysis needs, so quoting its
+      soundness terms out of context is unsafe.
+  L3. Abstract only, here.  *** IF LEMMA D.3 IS CITED IN THE PAPER, OPEN
+      APPENDIX D AND READ IT — it carries the base-field argument. ***
+
+RELATION TO THE_PROOF
+  * Lemma D.3 is the reason ACTION ITEM B1 exists.  If the paper states its
+    theorem for prime fields, this lemma is what explains why the extension-field
+    case is different; if for extension fields, it is what forces the base-field
+    entropy into the bound.
+  * The erasure-correction extractor is worth a sentence in related work if the
+    paper claims anything about extraction, since it shows the community is
+    actively routing AROUND decoding — which is also what a census-based argument
+    does.
