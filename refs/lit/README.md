@@ -88,6 +88,8 @@ Action items are the `Q` and `S` blocks in `ACTION_ITEMS.md`.
 | `arithmetization_oriented_hashes_and_the_algebraic_fs_risk.txt` | [ACGKLRS19b], [GKRRS21], [BBLP24], [GKKSS25], [MSS26] | **the strongest support in the corpus, and it postdates the round**: two independent 2025–26 papers report *"the first examples where finding preimages is easier than solving the corresponding CICO problem"* — Round 530's exact mechanism. Plus the Jarvis/Friday precedent, and FreeLunch's lesson that **system shape, not nominal degree, decides the cost** |
 | `fs_defences_ay25_bbh19.txt` | [AY25], [BBH+19] | the two ends of [KRS25]: its unconditional 2019 prior art, and XFS — **3-message protocols only**, so it does not yet cover FRI, STIR, WHIR or S-two |
 | `low_density_subset_sum.txt` | [LO85], [CJLOSS92] | the **0.9408** threshold both rounds compare against and neither cites, with the two caveats it needs (average-case; ternary density) |
+| *(appendices)* | [ARU14], [Unr16], [Zha19] | folded into `quantum_security_ring.txt`: **the pick-one trick** (why quantum rewinding fails *provably*, not merely unsolved), **collapsing** (necessary *and* sufficient — ePrint 2022/786), and **the recording barrier** (why the quantum constants are worse — Grover explains the attacker's speedup, this explains the reduction's loss) |
+| *(appendices)* | [ACL25], the 2024–26 Poseidon wave | folded into the algebraic-FS entry: **the Ethereum Foundation's own Poseidon CICO bounty** (Nov 2024, $20k+ paid), CICO-1 solved to **28/31 rounds**, and **CheapLunch's multi-output extension** — the closest technical relative of the round's system shape |
 
 ## Spine A, protocol layer — FRI, AIR, DEEP, and the deployed systems
 
@@ -434,11 +436,14 @@ commitment layer (Aurora, Brakedown, Blaze, Ligerito, ARC, TensorSwitch, Binius,
 ECFFT II), the pruning/list-recovery ring, [AGGZ25], [KRS25], and Spine B's
 prime-selection entry.
 
-**Reading gaps.** Twenty-six of thirty discharged, including every one originally
-named as highest-value; four remain open and are listed in `ACTION_ITEMS.md`
-(C31–C43 are new gaps opened by the later rounds, not old debt). The three
-un-obtainable items are recorded with their reasons: [BKR10] (paywalled, but
-reproduced in [AGGZ25] §5), [JLR26] (withdrawn), [HHM25] (unpublished).
+**Reading gaps — all closed.** Fifty-four items opened, fifty-four discharged.
+Four primaries were not obtainable and are recorded with their reasons and their
+secondary sourcing: [BKR10] (IEEE paywall — reproduced in [AGGZ25] §5),
+[JLR26] (withdrawn), [HHM25] (unpublished, "to appear soon"), [Fis05] (Springer
+only — sourced through [AY25] §1.1 and [ARU14] §8). Two items were closed as
+*not needed* once read: Linnik's constant (C42 — [KKH26] uses a short-interval
+density theorem, not a least-prime bound) and C45 (settled in substance by
+[BFRW25] §2.5).
 
 **What the tables became.**
   * `TABLE_1_deficit.txt` — `δ*` predicted by §9, by [CS25] Conj 3, by the Elias
