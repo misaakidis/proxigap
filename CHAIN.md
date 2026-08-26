@@ -3153,6 +3153,34 @@ degeneracy: 3-covered or small-order); TIV-free = the maps stay independent = Si
 (B156(iv)). All open items (circular sheets vs machine cofactors, Moore ranks, TIV) = "×2/×3
 independence at one place". ⟨R554⟩
 
+**B158 · THE ODD SECTOR: the NEW part, carried by a THETA LINE; the digit calculus is a mod-2
+(φ, Γ)-MODULE; the TIV-free-prime proof schema** `[P as marked]` *(R555; four checks verified)*
+**(i) Odd = new, even = old** `[P]`: `e_j(−V) = (−1)^je_j` — odd/even `j` = the `ι`-isotypic
+split; pure lifts have `E_U(z) = E_V(z²)`: all odd `e_j` VANISH on lifts, `e_{2j}(U) = ±e_j(V)` —
+odd readouts = the level's NEW part (cokernel of the lift, killed by the transfer `1+ι`);
+Atkin–Lehner-style new/old for the 2-isogeny tower. Dictionary: crystal = all-even (all-old)
+tower; DEFECTS = odd/new insertions = the carries; glass = the dirty side; collisions (B46) = old
+coincidences + new-part kernel; kissing = ternary weight shells (Parseval = shell energy).
+**(ii) The THETA LINE** `[P]`: the odd part `ζ_nℤ[ζ_h]` is rank 1 with
+`σ_k(ζ_n) = ζ_n·ζ_h^{(k−1)/2}` (crossed character, verified) and
+> ### `χ² = the tautological `ζ_h`-twist — **the odd line is a square root of the tautological line: a theta / half-weight line.** Every recurring `½` (palindrome centre's `φ(n)/2`, symmetry halvings) and every `ζ_h`-twist in B152/B154/B155 is this line's cocycle; the descent determinant is the new/old pairing.
+
+**(iii) (φ, Γ)-identification** `[P as identification]`: `𝔽₂[w]/(w^h)` with `φ` = squaring and
+`σ₃: w ↦ (1+w)³−1 ≡ w+w²+w³` = **the formal `[3]` on `Ĝ_m`** (verified) — the truncated FIELD OF
+NORMS of the ℚ₂-cyclotomic tower; the odd machine = Γ-semilinear algebra; ambiguity = a
+Γ-eigenline. Mathematician's toolbox mapped: (φ,Γ)-modules/Fontaine, difference Galois
+(σ-modules), **Cobham–Semenov** (2- and 3-automatic ⟹ periodic — the classical avatar of orbit
+incompressibility), Iwasawa over `ℚ(√−2)`, Stickelberger/Gauss sums (Moore ranks), ternary-lattice
+theta (kissing), the syzygy calculus as the finite-exact layer.
+**(iv) TIV-free-prime schema** `[P as schema]`: (a) at the named prime one census-restricted
+hypothesis closes BOTH dirty (B150) and char-0 odd cells (machines reduce faithfully, B155(iv));
+(b) **one TIV-free prime anywhere closes every char-0 cell at its conductor** (char-0 vanishing
+reduces mod p, machine outputs a TIV — contradiction); (c) honesty: TIV-freeness is
+census-restricted and deployed primes sit at the birthday boundary (B135 fence) — existence is
+the dichotomy's own hardness; the elegance = ONE object does double duty. Next: rewrite the odd
+machine ON the theta line (merge the `ζ_h` bookkeeping; hunt a Cobham-style two-base argument);
+circular sheets as `φ`-vs-`Γ` compatibility; Moore ranks at 256. ⟨R555⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
