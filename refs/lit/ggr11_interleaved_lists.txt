@@ -33,7 +33,28 @@ LIMITATIONS
   L2. Whether it is TIGHT is open: [ABF26] §7.3 asks "are there linear codes for
       which Lemma 2.10 is met with equality for all delta in (0,delta_min)?" and
       proposes settling it as a research direction.
-  L3. Not local; quoted through [ABF26] Lemma 2.10.
+  L3. *** NOW LOCAL, 2026-08-26: `_pdf/ggr11_interleaved_lists.pdf` =
+      arXiv:0811.4395 (32 pp.), the preprint of the SICOMP version (SICOMP
+      itself is closed access).  Front matter and §2 read; §§3-6 not read. ***
+      THE HEADLINE, VERBATIM FROM THE ABSTRACT: *** "We show that for every
+      code, its LIST DECODING RADIUS REMAINS UNCHANGED under m-wise
+      interleaving for an integer m." ***
+      THM 2.5.  For C of relative distance δ and any η < δ, with
+        b = ⌈η/(δ−η)⌉,  r = ⌈log(δ/(δ−η))⌉   [the PDF's display loses the log's
+        base — the abstract only guarantees "constants A, B depending only on
+        δ, η and independent of m", so DO NOT QUOTE r's exact form without
+        checking the rendered page; cf. README finding 47],
+        *** ℓ(C^⊙m, η)  ≤  C(b+r, r) · ℓ(C, η)^r,  INDEPENDENT OF m. ***
+      AND THE BOUNDARY IS SHARP: "The condition η < δ in Theorem 2.5 is
+      necessary, as it is easily shown that *** ℓ(C^⊙m, δ) ≥ 2^m *** (unless C
+      is trivial)."  So the interleaved list is bounded by a constant strictly
+      inside the distance radius and EXPONENTIAL IN m exactly at it — which is
+      the boundary the prize's attack band sits against ([ABF26] §7.3's
+      interleaving-tightness question).
+      PROOF IDEA (§2.2.1), in one line: list-decode column 1, fix a candidate,
+      and TURN ITS DISAGREEMENTS INTO ERASURES for column 2 — an erasure
+      cascade across the interleaves, with the work going into showing few
+      list elements are very close to the received word.
 
 RELATION TO THE_PROOF
   * *** THE GRAND LIST-DECODING CHALLENGE IS STATED FOR C^{=m} WITH m CONSTANT

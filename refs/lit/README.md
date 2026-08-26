@@ -6,6 +6,12 @@ paper can be drafted **without reopening the papers**. Source documents are
 
 ---
 
+**Start here if you are drafting the paper:** [`SYNTHESIS.md`](SYNTHESIS.md) — the corpus
+read as one argument (what the field agrees on, where it disagrees with itself, the
+1957→2026 chronology, where `THE_PROOF.md` sits in it, the citation traps this review
+fell into, and **the full register of papers that could not be retrieved** and what each
+omission costs). This file stays the index and the findings ledger.
+
 ## How the files are organised
 
 `<key>_<slug>.txt`, one per publication (a few group two or three inseparable

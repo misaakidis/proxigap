@@ -3,7 +3,10 @@
           ARGUMENTS WITHOUT A TRUSTED SETUP
 ================================================================================
 TIER 3 — Spine A (second ring).  Cited for its Appendix A, not for the protocol.
-STATUS  NOT LOCAL.  Appendix A's statement is reproduced in full in [Hab25] §2
+STATUS  *** NOW LOCAL, 2026-08-26: `_pdf/ahiv17_ligero.pdf` — the FULL VERSION,
+        ePrint 2022/1608 (47 pp.), which is where Appendix A actually lives;
+        the CCS'17 proceedings version is the abridged one.  NOT YET READ. ***
+        Previously:  Appendix A's statement is reproduced in full in [Hab25] §2
         (Lemma 1), which IS local and read.
 
 BIB

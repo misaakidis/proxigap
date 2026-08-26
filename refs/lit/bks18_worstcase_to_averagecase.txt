@@ -2,8 +2,12 @@
 [BKS18]  Ben-Sasson, Kopparty, Saraf — WORST-CASE TO AVERAGE CASE REDUCTIONS FOR
          THE DISTANCE TO A CODE
 ================================================================================
-TIER 3 — Spine A (second ring).  Cited constantly; no local copy.
-STATUS  NOT LOCAL, NOT READ.  Written from the descriptions in [BGKS20] abstract,
+TIER 3 — Spine A (second ring).  Cited constantly.
+STATUS  *** NOW LOCAL, 2026-08-26: `_pdf/bks18_worstcase_to_averagecase.pdf`,
+        the LIPIcs/CCC 2018 open-access version (23 pp.), from
+        drops.dagstuhl.de.  The earlier "no local copy" status was wrong —
+        CCC is an open-access venue and the paper was one URL away.
+        NOT YET READ beyond the front matter.  Written from the descriptions in [BGKS20] abstract,
         [BCIKS20], [Hab25] §2 and [ABF26] Thm 4.11 — all consistent.
 
 BIB
