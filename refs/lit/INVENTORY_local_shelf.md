@@ -74,7 +74,9 @@ entries: `bks18_worstcase_to_averagecase.txt`, `ahiv17_ligero.txt`,
 
 | ref | why | status |
 |---|---|---|
-| **[JH01]** Justesen–Høholdt, IEEE-IT 47(4):1604–1609, 2001 | paywalled | **ACTION_ITEMS C56 — now the highest-value unfetched reference in the corpus**, because [CW04] reveals it contains both the `C(n,g)/q^{g−k}` counting bound *and* a positive bounded-list radius bound, and [ABF26] quotes neither |
+| **[JH01]** Justesen–Høholdt, IEEE-IT 47(4):1604–1609, 2001 | **confirmed closed access everywhere** — OpenAlex `oa_status: closed`, no repository full text; Crossref's only link is an IEEE staging PDF returning 418; DTU Orbit search returns 403 | **C56 mostly discharged by substitute.** Chasing it produced the [GHSZ02] primary (`ghsz02_combinatorial_bounds_list_decoding.txt`), which is [JH01]'s reference [16] and reports both of the things wanted: the counting bound appears **two-sidedly, with proof**, as [GHSZ02] Lemma 19, and §II-B states the positive result — MDS families with `Rad(C,c) ≤ 1−√(1−δ)`, the q-ary Johnson radius, for every constant `c`. Only [JH01]'s *"certain values of δ"* remain unknown (C58). |
+| **[Gur02]** Guruswami, *Limits to list decodability of linear codes*, STOC 2002, 802–811 | ACM-only | **C57 done at abstract depth** — proves [GHSZ02] Conjecture 9 under **Artin's primitive-root conjecture**. Not needed as a primary. |
+| **[GS03]** Guruswami–Shparlinski, *Unconditional proof of tightness of Johnson bound*, SODA 2003, 754–755 | ACM-only, 2 pp. | **C57 done at abstract depth** — removes Artin, giving `L(δ) ≤ J(δ)+γ₀` unconditionally. Binary linear codes only. Not needed as a primary. |
 | **[BKR10]** | paywalled | reproduced in [AGGZ25] §5; recorded as unobtainable |
 | **[JLR26]** | withdrawn by the authors | recorded as unobtainable |
 | **[HHM25]** | unpublished | recorded as unobtainable |

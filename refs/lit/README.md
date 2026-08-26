@@ -120,6 +120,7 @@ the `[ABF26]` entry §5, so these carry bib accuracy, limitations, and relation.
 | `folded_rs_subspace_designs_multiplicity.txt` | [GR08], [GK16], [GW13], [KSY14], [CZ25], [BCDZ26] | folded RS solves **both** challenges; the obstruction is economic (Table 9's size column, `s = O(1/η²)` inherent) |
 | `ggr11_interleaved_lists.txt` | [GGR11] | the interleaved list bound — **degrades exactly where the prize lives**, and its tightness is open ([ABF26] §7.3) |
 | `bad_words_for_structured_rs.txt` | [BKR06], [GHSZ02], [JH01], [CW07] | the pre-2026 negative results, with a **miss-table** showing exactly which gap [KKH26] closed |
+| `ghsz02_combinatorial_bounds_list_decoding.txt` | [GHSZ02] IEEE-IT 48(5), primary, **fetched 2026-08-26** | **the two-sided counting bound (Lemma 19)** — `(1/e)·C(n,a)q^{k−a} ≤ E_x[\|B(x,n−a)∩C\|] ≤ C(n,a)q^{k−a}` for any MDS code, verified here on three RS codes, which pins the annealed threshold to **1/20 of one coordinate** at deployed parameters and identifies it with `r_E` to every decimal computed. Plus **Conjecture 9** (Johnson conjectured tight for the *worst* code of a given distance), the `U_ℓ`/`L_ℓ` vocabulary that separates the prize's question from the capacity results, and everything [GHSZ02] reports about the still-paywalled [JH01] |
 | `kr26_survey_list_decoding_polynomial_codes.txt` | [KR26] | the 2026 survey — one citation to discharge the background |
 | `aggz25_random_rs_linear_alphabets.txt` | [AGGZ25] | **the load-bearing evidence under S-two Conjecture 1.** Random RS at capacity with **linear** alphabet `q ≥ n + k·2^{10L/ε}`; the agreement-hypergraph / weak-partition-connectivity / **Reduced Intersection Matrix** framework (ancestor of [LMS25]'s local profiles); and §5's reproduction of **[BKR10]'s subspace-polynomial mechanism** |
 | `list_recovery_ring.txt` | [KRSW23], [Tam24], [Sri25], [CZ25], [AHS25], [BCDZ25a/b], [JS25] | **where "constant list size" comes from**, hence the shape of S-two Conjecture 1. The pruning argument in full; the subspace-design dimension-decay condition; [BCDZ25a]'s discrete Brascamp–Lieb route. **All of it folded RS / subspace-design / random RS — none of it plain RS on a smooth domain** |
@@ -492,6 +493,60 @@ cites.
    in `LANDING.md` **not at all**. Pick one label for the first before the
    bibliography freezes, and add the second — it is the one whose hardness
    result survives at constant rate, which is the deployed regime.
+51. **The annealed count is not an upper bound the corpus is chasing — it is
+   the truth, to a twentieth of one coordinate.** [GHSZ02] Lemma 19, fetched
+   while chasing [JH01], sandwiches it for *any* MDS code:
+   `(1/e)·C(n,a)q^{k−a} ≤ E_x[|B(x,n−a) ∩ C|] ≤ C(n,a)q^{k−a}`, on the single
+   hypothesis `n < q+k−1`. A factor of `e` is 1.443 bits; one rung of `a` is
+   worth 27–31 bits at `n = 2²⁰`, `q = 2³¹−1`. **So the entire two-sided gap is
+   0.046–0.053 of one rung — about `5·10⁻⁸` in relative radius.** Verified
+   numerically on RS[6,3]₇, RS[10,4]₁₁, RS[16,4]₁₇ (both inequalities hold at
+   every radius, worst observed slack 1.77 against `e = 2.718`). The proof is
+   fifteen lines and is reproduced in the entry.
+52. **`TABLE_1`'s Case B is now confirmed a fourth way, from a definition that
+   shares nothing with the other three.** Bisecting `C(n,a)·q^{k−a} < 1` — a
+   pure binomial count — gives `(n−ĝ)/n` = 0.467838 / 0.722516 / 0.855803 /
+   0.925117 at `ρ` = ½ / ¼ / ⅛ / 1/16, against Case B's 0.4678 / 0.7225 /
+   0.8558 / 0.9251 computed from `ρ = 1 − H_q(r_E)`. **The 2001 counting
+   threshold and the 1957 entropy radius are one number**, and finding 51 says
+   they cannot separate by more than a twentieth of a coordinate.
+53. **The general-code answer to the prize's question is Johnson — and in the
+   binary linear world that is a theorem, not a conjecture.** [GHSZ02]
+   Conjecture 9: for every `0 < δ < 1/2`,
+   `L^const(δ) = L^poly(δ) = ½(1−√(1−2δ))` — the binary Johnson radius — where
+   `L_ℓ(δ)` is the list-decoding radius of the **worst** code of distance `δ`.
+   Chasing it (C57) closed it: [Gur02] (STOC 2002) proves it **under Artin's
+   primitive-root conjecture**, and [GS03] Guruswami–Shparlinski (SODA 2003,
+   two pages) makes it **unconditional** at the cost of an additive slack,
+   `L(δ) ≤ J(δ) + γ₀` for a very small absolute constant. **The caveat that
+   keeps the prize alive must travel with the claim: the entire line is binary
+   *linear* codes**, while the prize is q-ary with `n/q < 2⁻²¹⁶`. And
+   [JH01] supplies the only large-alphabet evidence: [GHSZ02] §II-B reports it exhibits MDS
+   families with `Rad(C,c) ≤ 1−√(1−δ)` — the q-ary Johnson radius — **for every
+   constant `c`**, with the escape clause being *fixed* alphabet size, which is
+   not the prize's regime. **So a `δ*` above Johnson is not "strengthening a
+   classical guarantee" against a neutral background; it is asserting that RS
+   on a smooth domain escapes a general-code ceiling that is a theorem over
+   `𝔽₂` and a conjecture-plus-MDS-instance over large alphabets — a stronger
+   and more interesting claim than THE_PROOF §1 currently makes.**
+54. **The prize's two Grand Challenges are `L`-questions; the capacity results
+   are `U`-questions, and [GHSZ02] built the vocabulary for the distinction in
+   2002.** `U_ℓ(R) = sup{Rad(C,ℓ) : rate(C) ≥ R}` is the *best* code of a rate;
+   `L_ℓ(δ) = inf{Rad(C,ℓ) : Δ(C) ≥ δ}` is the *worst* code of a distance. The
+   prize fixes one structured family and asks for its radius — the `L` side.
+   [BGM23]/[AGL24]/[AGGZ25] answer the `U` side, which is exactly why they are
+   existential and do not transfer. Zyablov–Pinsker's `U^const(R) = U^poly(R) =
+   H⁻¹(1−R)` is the capacity theorem in this notation, and Blinovsky's
+   `U^const_c(R) < H⁻¹(1−R)` for every constant `c` is the same phenomenon as
+   `ℓ(θ)` blowing up at `r_E`.
+55. **Beating Gilbert–Varshamov *implies* bad list decoding, by one line.**
+   [GHSZ02] §II-B: for any code above the GV bound, the expected number of
+   codewords within the minimum distance of a random received word is
+   **exponential** — so `L^poly_q(δ) < δ`. RS is MDS, hence maximally above GV
+   at every rate. **This explains why the attack band hugs `1−ρ` with no new
+   machinery**: Singleton-extremality *is* ball-crowding at the distance radius.
+   It is also the cleanest statement of the tension the whole prize sits inside
+   — rate-distance excellence and list-decoding excellence pull opposite ways.
 
 ---
 
