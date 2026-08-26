@@ -1,0 +1,96 @@
+================================================================================
+BAD WORDS FOR STRUCTURED REED-SOLOMON CODES — the negative list-decoding results
+[BKR06] Ben-Sasson-Kopparty-Radhakrishnan · [GHSZ02] Guruswami-Håstad-Sudan-
+Zuckerman · [JH01] Justesen-Høholdt · [CW07] Cheng-Wan
+================================================================================
+TIER 2 — Spine A, list-decoding ring.
+ROLE    *** THE PRE-[KKH26] EVIDENCE THAT STRUCTURE HURTS.  Together they say:
+        for structured RS codes, lists blow up well before the Elias radius —
+        but every one of them misses the prize's cell, and understanding exactly
+        HOW each one misses is the cleanest way to explain why [KKH26] mattered. ***
+
+BIB
+  @inproceedings{BKR06,
+    author = {Eli Ben-Sasson and Swastik Kopparty and Jaikumar Radhakrishnan},
+    title  = {Subspace Polynomials and List Decoding of {Reed--Solomon} Codes},
+    booktitle = {FOCS 2006}, pages = {207--216}, year = {2006},
+  }
+  Journal version, RETITLED: "Subspace Polynomials and Limits to List Decoding of
+  Reed-Solomon Codes", IEEE Trans. Inform. Theory 56 (2010) 113-120.
+  @article{GHSZ02,
+    author = {Venkatesan Guruswami and Johan H\r{a}stad and Madhu Sudan and
+              David Zuckerman},
+    title  = {Combinatorial bounds for list decoding},
+    journal = {IEEE Trans. Inform. Theory}, volume = {48}, number = {5},
+    pages = {1021--1034}, year = {2002},
+  }
+  @article{JH01,
+    author = {J{\o}rn Justesen and Tom H{\o}holdt},
+    title  = {Bounds on list decoding of {MDS} codes},
+    journal = {IEEE Trans. Inform. Theory}, volume = {47}, number = {4},
+    pages = {1604--1609}, year = {2001},
+  }
+  @article{CW07,
+    author = {Qi Cheng and Daqing Wan},
+    title  = {On the List and Bounded Distance Decodability of {Reed--Solomon} Codes},
+    journal = {SIAM J. Comput.}, volume = {37}, number = {1}, pages = {195--209},
+    year = {2007}, note = {Preliminary version FOCS 2004, pp. 335--341},
+  }
+
+THE FOUR STATEMENTS ([ABF26] §3.2)
+  THM 3.12 ([BKR06] Cor 2.2).  Fix 0 < alpha < beta < 1.  For infinitely many
+    prime powers q there is w : F_q -> F_q with, for C := RS[F_q, F_q, floor(q^alpha)],
+      |Lambda(C, 1 - q^{beta-1}, w)|  >=  q^{(alpha - beta^2) log q}
+                                      =  2^{(alpha - beta^2)(log q)^2},
+    SUPERPOLYNOMIAL in the block length — so no efficient list decoder exists for
+    such RS codes.  *** MECHANISM: SUBSPACE POLYNOMIALS.  Relies heavily on
+    EXTENSION-FIELD structure; DOES NOT APPLY TO PRIME FIELDS. ***
+  THM 3.13 ([GHSZ02] Cor 20).  Fix 0 < alpha, beta < 1.  For all large primes p
+    there are C := RS[F_p, F_p, floor(p^alpha)] and w with
+      |Lambda(C, 1 - ((1-beta)/alpha) p^{alpha-1}, w)|  >  Omega(p^{p^alpha beta/2}).
+    *** PRIME-FIELD version, LOW-RATE regime; slightly worse distance, far larger
+    lists. ***
+  THM 3.14 ([JH01] Thm 2).  Fix j >= 2.  For infinitely many prime powers
+    q = 1 mod (j+1) there is C := RS[F_q, L, k] with |L| = j+1, rate
+    rho ~ (j-1)/(j+1), and a word w with |Lambda(C, 1/(j+1), w)| > j.
+    *** HIGH-RATE regime, prime fields included — but the block length is
+    CONSTANT (|L| = j+1). ***
+  THM 3.16 ([CW07]).  Fix q, C := RS[F_q,L,k], |L| = n.  Let t be least with
+    C(n,t)/q^{t-k} <= 1 and delta := 1 - t/n.  A polynomial-time algorithm
+    outputting Lambda(C,delta,f) for every f yields a RANDOMIZED POLYNOMIAL-TIME
+    DISCRETE-LOG ALGORITHM in F_{q^{t-k}}.
+    *** A WARNING ABOUT ALGORITHMS, NOT COMBINATORICS.  [ABF26] stresses this is
+    not a major obstruction here, since modern SNARKs do not need efficient list
+    decoding. ***  Note the t in its statement is exactly the Elias/annealed
+    threshold C(n,t)/q^{t-k} <= 1.
+
+HOW EACH ONE MISSES THE PRIZE'S CELL
+  [BKR06]: extension fields (subspace polynomials), and FULL DOMAIN L = F_q.
+  [GHSZ02]: prime fields but LOW RATE (k = p^alpha, alpha < 1) and full domain.
+  [JH01]: constant block length.
+  [CW07]: about algorithms; the prize is combinatorial.
+  *** THAT IS PRECISELY THE GAP [KKH26] CLOSED: prime fields, SMOOTH domains,
+  constant rate, growing n. ***
+
+LIMITATIONS
+  L1. None is local; all quoted through [ABF26] §3.2.
+  L2. [BKR06]'s dependence on extension-field structure is the single most
+      important caveat in this group and is stated by [ABF26] explicitly.
+  L3. [CW07]'s conclusion is conditional on the discrete-log assumption being
+      hard — it is a hardness transfer, not an impossibility.
+
+RELATION TO THE_PROOF
+  * *** THE MISS-TABLE ABOVE IS THE BEST ONE-PARAGRAPH RELATED-WORK FOR THE
+    ATTACK SIDE.  It shows the prize's cell was reached only in 2026, and by one
+    construction ([KKH26], with [Kam26] as the explicit companion) — which is
+    exactly the construction R524 must be positioned against
+    (_tables/TABLE_2_attacks.txt). ***
+  * [ABF26] §2.2 + Lemma 2.21 note that small-characteristic BASE fields import
+    the binary pathologies of [BKR06] into extension codes.  That is the same
+    base-field mechanism as Table 1's Case B and [FS25].  *** So [BKR06] is not
+    irrelevant to deployment even though it is char-2: through Lemma 2.21 it
+    bounds extension codes over small base fields.  Worth one sentence. ***
+  * [CW07]'s threshold "least t with C(n,t)/q^{t-k} <= 1" IS the Elias/annealed
+    count in the shortfall coordinate — the same quantity as Table 1's ceiling
+    column.  A reader who knows [CW07] will recognise it; naming the coincidence
+    costs nothing.
