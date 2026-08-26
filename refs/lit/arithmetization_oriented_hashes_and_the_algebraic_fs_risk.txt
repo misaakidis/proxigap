@@ -1,0 +1,280 @@
+================================================================================
+ARITHMETIZATION-ORIENTED HASHES AND THE ALGEBRAIC FIAT–SHAMIR RISK
+  supporting notes/PRIZE_PROOF_ROUND530_20260825.md (commit 4924046)
+================================================================================
+  [ACGKLRS19a] Aly, Ashur, Ben-Sasson, Dhooghe, Szepieniec — MARVELLOUS
+               (Vision, Rescue); ePrint 2019/426
+  [ACGKLRS19b] Albrecht, Cid, Grassi, Khovratovich, Lüftenegger, Rechberger,
+               Schofnegger — ALGEBRAIC CRYPTANALYSIS OF STARK-FRIENDLY DESIGNS;
+               ePrint 2019/419  *** the Jarvis/Friday break ***
+  [GKRRS21]    Grassi, Khovratovich, Rechberger, Roy, Schofnegger — POSEIDON
+  [GKS23]      Grassi, Khovratovich, Schofnegger — POSEIDON2
+  [SAD20]      Szepieniec, Ashur, Dhooghe — RESCUE-PRIME
+  [AKMSS22]    Ashur et al. — RESCUE-PRIME OPTIMIZED (RPO)
+  [GKLRSW23]   Monolith
+  [BBLP24]     Bariant, Boeuf, Lemoine, Perrin et al. — THE ALGEBRAIC FREELUNCH
+  [GKKSS25]    Grassi, Koschatko et al. — POSEIDON AND NEPTUNE: GRÖBNER VIA
+               SUBSPACE TRAILS; ePrint 2025/954
+  [MSS26]      Merz et al. — SKIPPING CLASS; ePrint 2026/306
+================================================================================
+TIER 2 — security scope, GROUPED ENTRY.
+ROLE    *** ROUND 530 STATES A CRITERION — "the algebraic route beats grinding
+        iff C(spare) < 2^spare" — AND AN OBSERVATION: THE BAD-CHALLENGE SET IS
+        A HUGE, CUBICALLY PARAMETRIZED TARGET, SO THE SOLVER "NEVER HAS TO HIT A
+        POINT."  THIS ENTRY IS THE LITERATURE THAT MAKES BOTH CITABLE, AND IT
+        CONTAINS TWO 2025–2026 PAPERS THAT INDEPENDENTLY CONFIRM THE CENTRAL
+        MECHANISM. ***
+STATUS  Abstracts + framing read for all; [ACGKLRS19b] and [BBLP24] read further.
+        FETCHED 2026-08-26.
+LOCAL   refs/lit/_pdf/{acgklrs19_algebraic_cryptanalysis_stark_friendly,
+        acgklrs19_algebraic_cryptanalysis_starkfriendly_break, gkrrs21_poseidon,
+        poseidon2, aabds20_rescue_prime, rpo_rescue_prime_optimized, monolith,
+        freelunch_2024-347, poseidon_neptune_groebner_2025-954,
+        skipping_class_2026-306}.pdf
+
+================================================================================
+1. THE PRECEDENT ROUND 530 §6 NAMES: JARVIS AND FRIDAY FELL
+================================================================================
+  [ACGKLRS19b] (ASIACRYPT 2019, ePrint 2019/419), verbatim:
+  "The block cipher JARVIS and the hash function FRIDAY, both members of the
+  MARVELlous family ... are among the FIRST PROPOSED SOLUTIONS to the problem of
+  designing symmetric-key algorithms suitable for transparent, post-quantum
+  secure zero-knowledge proof systems such as ZK-STARKs.  In this paper we
+  describe an ALGEBRAIC CRYPTANALYSIS of Jarvis and Friday and show that THE
+  PROPOSED NUMBER OF ROUNDS IS NOT SUFFICIENT to provide adequate security.  In
+  Jarvis, the round function is obtained by combining a finite field inversion, a
+  FULL-DEGREE AFFINE PERMUTATION POLYNOMIAL and a key addition.  *** Yet we show
+  that EVEN THOUGH THE HIGH DEGREE OF THE AFFINE POLYNOMIAL MAY PREVENT SOME
+  ALGEBRAIC ATTACKS (AS CLAIMED BY THE DESIGNERS), the particular algebraic
+  properties of the round function make both Jarvis and Friday VULNERABLE TO
+  GRÖBNER BASIS ATTACKS. *** We also consider MiMC ... However, this cipher
+  proves to be RESISTANT against our proposed attack strategy.  Still, our
+  successful cryptanalysis of Jarvis and Friday does illustrate that block cipher
+  designs for 'algebraic platforms' such as STARKs, FHE or MPC MAY BE
+  PARTICULARLY VULNERABLE TO ALGEBRAIC ATTACKS."
+  *** THE LESSON IS THE ONE ROUND 530 §4 IS MAKING: A HIGH NOMINAL DEGREE IS NOT
+  A DEFENCE.  What matters is the degree of the SYSTEM the solver actually writes
+  down, and Jarvis's designers got that wrong in exactly the way §4's criterion
+  is designed to test for. ***
+  NOTE the same year, same family: [ACGKLRS19a] (ePrint 2019/426) is the
+  MARVELLOUS *design* paper (Vision and Rescue), whose §1 makes the framing point
+  Round 530 §6 opens with: "traditional symmetric algorithms like AES and SHA-3
+  are optimized for efficient hardware and software implementations, [but] a
+  range of emerging applications ... require optimization with respect to A
+  DIFFERENT METRIC: ARITHMETIC COMPLEXITY ... the considerations for designing
+  arithmetization-oriented ciphers are OFTENTIMES DIFFERENT from the
+  considerations arising in the design of software- and hardware-oriented
+  ciphers."
+  *** TWO PAPERS, TWO EPRINT NUMBERS ONE APART, THE DESIGN AND THE BREAK.  CITE
+  BOTH, AND DO NOT CONFUSE 2019/419 (the break) WITH 2019/426 (the design). ***
+
+================================================================================
+2. THE DEPLOYED PRIMITIVES ROUND 530 §6's TABLE NAMES
+================================================================================
+  POSEIDON [GKRRS21] — "a modular framework and concrete instances of
+    cryptographic hash functions which work natively with GF(p) objects ... uses
+    up to 8x FEWER CONSTRAINTS PER MESSAGE BIT than Pedersen Hash."  The updated
+    version limits itself to "POSEIDON over a prime field F_p^t instantiated with
+    x ↦ x^α, where α >= 3".  *** THE α >= 3 POWER MAP IS WHY ROUND 530 §1's
+    TABLE SAYS "hash round relations ... low (e.g. 5)": Poseidon over Goldilocks
+    uses α = 7, over BN254 α = 5.  THE DEGREE IN THAT TABLE IS THE S-BOX
+    EXPONENT, AND IT SHOULD BE STATED PER INSTANCE. ***
+  POSEIDON2 [GKS23] — the faster variant; the one deployed in Boojum and
+    (configurably) Plonky3 and RISC Zero recursion.
+  RESCUE-PRIME [SAD20] — "a simple standard specification for the Rescue-Prime
+    family", the Marvellous descendant that survived: "The advanced cryptographic
+    protocols almost universally prefer PRIME FIELDS over binary extension
+    fields.  As a result, THE RESCUE FAMILY HAS RECEIVED MUCH MORE ATTENTION THAN
+    ITS BINARY FIELD ... COUNTERPART, VISION."
+    *** WORTH NOTING FOR THIS CORPUS: THE HASH LITERATURE ALSO MOVED FROM BINARY
+    TO PRIME FIELDS, FOR ITS OWN REASONS.  Same direction as the proof systems,
+    different cause. ***
+  RPO / RPX [AKMSS22] — Rescue-Prime Optimized; Miden VM's choice.
+  MONOLITH [GKLRSW23] — "Circuit-Friendly Hash Functions with New Nonlinear
+    Layers for Fast and Constant-Time Implementations"; a Plonky3 option.
+
+================================================================================
+3. *** THE FINDING: TWO 2025–2026 PAPERS INDEPENDENTLY CONFIRM ROUND 530's
+   CENTRAL MECHANISM — THAT A RELAXED TARGET IS EASIER THAN A PRESCRIBED ONE ***
+================================================================================
+  ROUND 530 §3's claim: the bad set is "HUGE — 2^{101.4} equally good targets;
+  THE SOLVER NEVER HAS TO HIT A POINT", with "degree-3 parametrization" and
+  "linear coupling", netting "101 bits of OUTPUT FREEDOM for 64 cubic
+  equations.  OUTPUT FREEDOM IS EXACTLY WHAT CICO-STYLE ALGEBRAIC ATTACKS
+  EXPLOIT."
+
+  THE CICO PROBLEM is the standard security target for these hashes:
+  Constrained-Input Constrained-Output — find an input with prescribed parts of
+  input and output.  *** IT IS A *PRESCRIBED-VALUE* PROBLEM.  Round 530's
+  observation is that the FS-grinding problem is the *relaxed* version.  Until
+  2025, the literature treated CICO hardness as the security measure. ***
+
+  (a) [GKKSS25] "Poseidon and Neptune: Gröbner Basis Cryptanalysis Exploiting
+      Subspace Trails" (ePrint 2025/954), verbatim:
+      "At the current state of the art, ALGEBRAIC ATTACKS ARE THE MOST EFFICIENT
+      METHOD for finding preimages and collisions for arithmetization-oriented
+      hash functions ... Starting from Poseidon's original security evaluation,
+      WE IDENTIFIED SOME INACCURACIES IN THE MODEL DESCRIPTION THAT MAY LEAD TO
+      MISESTIMATED ROUND REQUIREMENTS ... depending on the concrete
+      instantiation, the original security analysis of Poseidon UNDER- OR
+      OVERESTIMATES the number of rounds needed for security.  Moreover, we
+      demonstrate that GB attacks leveraging subspace trails CAN OUTPERFORM BASIC
+      GB ATTACKS for Poseidon/Poseidon2 and Neptune. ...
+      *** we demonstrate that Neptune's security in compression mode CANNOT BE
+      REDUCED TO ITS SECURITY AGAINST THE CONSTRAINED-INPUT-CONSTRAINED-OUTPUT
+      (CICO) PROBLEM.  To the best of our knowledge, THIS IS THE FIRST TIME A
+      CONCRETE EXAMPLE HAS BEEN PROVIDED WHERE FINDING PREIMAGES IS EASIER THAN
+      SOLVING THE CORRESPONDING CICO PROBLEM. *** "
+
+  (b) [MSS26] "Skipping Class: Algebraic Attacks exploiting weak matrices and
+      operation modes of Poseidon2(b)" (ePrint 2026/306), verbatim:
+      "We exploit the specific structure of the matrices that define the linear
+      layers ... which allows us to improve ROUND-SKIPPING for the CICO problem.
+      *** The security of many circuit-friendly hash functions HAS BEEN MEASURED
+      BY THEIR RESISTANCE AGAINST ATTACKS ON THE CICO PROBLEM.  However, we show
+      how to BOOST our round-skipping attack when DIRECTLY MODELLING ALGEBRAIC
+      PREIMAGE ATTACKS of Poseidon2(b) in compression and sponge mode.  To the
+      best of our knowledge, our attack provides THE FIRST EXAMPLES WHERE FINDING
+      PREIMAGES IS EASIER THAN SOLVING THE CORRESPONDING CICO PROBLEM. *** ...
+      we describe THE FIRST ALGEBRAIC COLLISION ATTACK THAT OUTPERFORMS ITS
+      ALGEBRAIC PREIMAGE COUNTERPART.  We improve over state-of-the-art algebraic
+      collision attacks BY A FACTOR OF 2^{106} [for one recommended 128-bit
+      parameter set].  However, DUE TO THE ALGEBRAIC SECURITY MARGIN THIS DOES
+      NOT MEAN THE PRIMITIVE FALLS SHORT OF ITS CLAIMED SECURITY LEVEL."
+
+  *** WHAT THIS MEANS FOR ROUND 530, PRECISELY, AND IT CUTS BOTH WAYS:
+   FOR — the mechanism is real and published.  Two independent groups, in 2025
+     and 2026, show that RELAXING THE TARGET FROM A PRESCRIBED VALUE TO A SET
+     MAKES THE ALGEBRAIC PROBLEM STRICTLY EASIER, and both note this was NOT
+     captured by the CICO-based security evaluations the designs were sized
+     against.  ROUND 530's "the solver never has to hit a point" is the same
+     observation, applied to a target of size 2^{101.4} rather than to the
+     modest relaxation a preimage attack enjoys.  *** THAT IS AS CLOSE TO
+     THIRD-PARTY CORROBORATION AS A SCOPE ROUND CAN GET, AND IT SHOULD BE CITED
+     PROMINENTLY. ***
+   AGAINST, AND IT MUST BE SAID IN THE SAME BREATH — [MSS26]'s own closing
+     clause: "DUE TO THE ALGEBRAIC SECURITY MARGIN THIS DOES NOT MEAN THE
+     PRIMITIVE FALLS SHORT OF ITS CLAIMED SECURITY LEVEL."  The gains, even at
+     2^{106}, are absorbed by margin.  ROUND 530's OWN FENCE SAYS THE SAME
+     ("no claim is made that any full-round arithmetic hash satisfies
+     C(spare) < 2^spare, and none is known to").  *** THE TWO FENCES AGREE.
+     KEEP THEM TOGETHER: the mechanism is confirmed, the exploitation is not. ***
+
+================================================================================
+4. THE FREELUNCH LINE — WHY "OUTPUT FREEDOM" IS THE RIGHT CURRENCY
+================================================================================
+  [BBLP24] "The Algebraic FreeLunch: Efficient Gröbner Basis Attacks Against
+  Arithmetization-Oriented Primitives" (ePrint 2024/347):
+  "a new type of algebraic attack that applies to many recent
+  arithmetization-oriented families of permutations, such as those used in
+  GRIFFIN, ANEMOI, ARIONHASH, and XHASH8, whose security relies on the hardness
+  of the CICO problem.  *** We refer to the attack as the FREELUNCH approach: THE
+  MONOMIAL ORDERING IS CHOSEN SO THAT THE NATURAL POLYNOMIAL SYSTEM ENCODING THE
+  CICO PROBLEM ALREADY IS A GRÖBNER BASIS. *** In addition, we present a new
+  dedicated resolution algorithm for FreeLunch systems of complexity lower than
+  current state-of-the-art ... the FreeLunch approach CHALLENGES THE SECURITY OF
+  FULL-ROUND INSTANCES of Anemoi, Arion and Griffin ... we recover a CICO
+  solution for 7 out of 10 rounds of Griffin IN LESS THAN FOUR HOURS on one core."
+  Follow-up: [ACL25] "The Algebraic CheapLunch: Extending FreeLunch Attacks on
+  Arithmetization-Oriented Primitives", ePrint 2025/2040 (identified, not read).
+
+  *** WHY THIS IS THE RIGHT REFERENCE FOR ROUND 530 §1's TABLE.  FreeLunch's
+  whole point is that THE SHAPE OF THE SYSTEM, NOT ITS NOMINAL DEGREE, DECIDES
+  THE COST — a good monomial order can make the Gröbner basis free.  Round 530's
+  table (R low-degree round relations + 64 cubics + 1 linear) is a claim about
+  system SHAPE, and FreeLunch is the published demonstration that shape is what
+  matters.  IT IS ALSO THE WARNING: "the cheapest way a set can enter a
+  polynomial system" is a statement that needs a monomial order to be checked
+  against, not asserted. ***
+  ==> ACTION: Round 530 §1's "the cheapest way a set can enter" should cite
+      [BBLP24] and state the criterion as an OPEN QUESTION FOR A SPECIFIC
+      MONOMIAL ORDER, which is exactly how the FreeLunch authors frame theirs.
+
+================================================================================
+5. LIMITATIONS
+================================================================================
+  L1. *** ABSTRACT DEPTH FOR MOST OF THESE.  No degree-of-regularity computation,
+      no complexity estimate, and no independent check of any attack cost has
+      been done here.  Do NOT quote a bit-count from this entry. ***
+  L2. THE FIELD IS MOVING FAST AND MOSTLY IN ONE DIRECTION.  The 2026 ePrint
+      listing alone shows ≥6 new Poseidon/Poseidon2 algebraic-attack papers
+      (2026/1792, 2026/1692, 2026/1579, 2026/306, 2026/150, plus 2025/2040,
+      2025/954, 2025/950).  *** ANY CLAIM ABOUT A CONCRETE PRIMITIVE'S MARGIN
+      WILL BE STALE BY SUBMISSION.  State the criterion, not a number. ***
+  L3. NONE OF THIS IS ABOUT PROXIMITY GAPS.  It is about whether the ROM
+      idealisation of the challenge hash is safe.  Keep the two apart.
+  L4. Round 530's §6 table of deployed FS hashes is a snapshot of CONFIGURABLE
+      DEFAULTS, and its own fence says so.  Plonky3, RISC Zero and Boojum all
+      allow several hashes; the table's "yes/no/mixed" column should be checked
+      per deployment before publication, not carried forward.
+  L5. THE CICO→PREIMAGE GAP IS NEW (2025–2026) AND NOT YET SETTLED.  Two papers
+      claim the first such example; whether the gap is generic or specific to
+      Neptune/Poseidon2's structure is open.
+
+================================================================================
+6. RELATION TO THE_PROOF / ROUND 530
+================================================================================
+  R1. *** THE STRONGEST AVAILABLE SUPPORT, AND IT ARRIVED AFTER THE ROUND WAS
+      WRITTEN: [GKKSS25] and [MSS26] both report "THE FIRST EXAMPLES WHERE
+      FINDING PREIMAGES IS EASIER THAN SOLVING THE CORRESPONDING CICO PROBLEM."
+      Round 530's mechanism — a relaxed, cheaply parametrized target is strictly
+      easier than a prescribed one — is exactly what they demonstrate, and both
+      note the CICO-based security evaluations did not capture it.  CITE BOTH,
+      AND CITE THEIR CAVEAT WITH THEM. ***
+  R2. [ACGKLRS19b] IS THE PRECEDENT §6 ALREADY GESTURES AT ("Jarvis and Friday
+      fell to Gröbner attacks") — NOW WITH THE EXACT LESSON: the designers'
+      full-degree affine polynomial "may prevent some algebraic attacks (AS
+      CLAIMED BY THE DESIGNERS)" and did not prevent this one.  *** A HIGH
+      NOMINAL DEGREE IS NOT A DEFENCE, WHICH IS PRECISELY WHY §4's CRITERION IS
+      PHRASED IN TERMS OF SOLVER COST RATHER THAN DEGREE. ***
+  R3. *** REFRAME §1's TABLE CLAIM AS FREELUNCH DOES.  "64 cubics and one linear
+      equation — the cheapest way a set can enter a polynomial system" is a
+      claim about system shape under some monomial order.  [BBLP24] shows shape
+      is decisive AND that establishing it requires exhibiting the order.  State
+      §1 as "under a suitable monomial order the target contributes 64 cubics
+      and one linear form; whether that yields a FreeLunch-type system is the
+      open question", and the round becomes unimpeachable. ***
+  R4. §5's "Grover neither creates nor worsens this risk — it lowers both sides
+      equally" IS CORRECT AND WORTH KEEPING, but note the asymmetry the
+      literature adds: GRÖBNER COST DOES NOT HALVE UNDER GROVER THE WAY GENERIC
+      SEARCH DOES.  Quantum speedups for Gröbner/polynomial-system solving are
+      not generically square-root (there are quantum algorithms for Boolean
+      systems, but the F4/F5 line has no clean quantum analogue).  *** SO IF THE
+      ALGEBRAIC ROUTE EVER WINS CLASSICALLY, THE QUANTUM ORDERING MAY DIFFER
+      FROM THE CLASSICAL ONE.  Round 530 §5 should say "both GENERIC routes
+      halve" rather than "both routes halve". ***
+  R5. MITIGATION 2 ("keep challenges in a large extension field ... already
+      deployed by Plonky2/3, RISC Zero and Boojum") IS THE STRONGEST OF THE
+      THREE AND SHOULD LEAD.  It is deployed, it is free, and the reason it works
+      is structural: B consists of symmetric functions of domain points and
+      therefore lies in the BASE field.  *** THAT IS THE SAME BASE-FIELD/
+      EXTENSION-FIELD SPLIT THAT [FS25]/[BCFW25] MAKE ON THE SOUNDNESS SIDE AND
+      [BFRW25] Remark 1.3 ON THE PROVER SIDE.  A FOURTH INDEPENDENT APPEARANCE
+      OF THE SAME DICHOTOMY — worth pointing out in the paper, since it turns a
+      mitigation into an instance of a pattern. ***
+  R6. MITIGATION 1 (non-algebraic challenge hash even when the tree hash is
+      algebraic) IS THE SAME SEPARATION [AY25] MAKES — the FS hash and the
+      protocol's other hashes have different requirements.  And it survives
+      [AY25]'s objection to [KRS25]'s circuit-restriction mitigation, because it
+      restricts the HASH, not the circuit.  *** OF THE THREE FS DEFENCES IN THIS
+      CORPUS — restrict the circuit ([KRS25], contested), XFS proof-of-work
+      ([AY25], 3-message only), and use a non-algebraic challenge hash
+      (Round 530) — THE THIRD IS THE ONLY ONE THAT IS BOTH UNCONTESTED AND
+      DEPLOYABLE TODAY. ***
+
+================================================================================
+7. CROSS-REFERENCES
+================================================================================
+  krs25_fiat_shamir_attack_gkr.txt      (the other way FS fails: diagonalization)
+  fs_defences_ay25_bbh19.txt            (XFS; and why circuit restriction is
+                                         contested)
+  bcs16_cms19_cch18_the_transform_layer.txt  (what the ROM buys, and where)
+  quantum_security_ring.txt             (§5's quantum accounting)
+  fs25_small_field_snargs.txt, bcfw25_linear_time_accumulation.txt
+                                        (the base/extension split elsewhere)
+  ../notes/PRIZE_PROOF_ROUND530_20260825.md
+  TO FETCH  [ACL25] CheapLunch, ePrint 2025/2040 — C48
+            the 2026 Poseidon attack wave: 2026/1792, 2026/1692, 2026/1579,
+            2026/150, 2025/950 — C49 (survey-level only; see L2)
+            Coster–Joux–LaMacchia–Odlyzko–Schnorr–Stern, low-density subset sum,
+            for §2's density 0.40 vs threshold 0.94 — C50
