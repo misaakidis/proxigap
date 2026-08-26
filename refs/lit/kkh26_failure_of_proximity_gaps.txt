@@ -384,3 +384,217 @@ UNDER-COUNTS AND OVER-RESTRICTS.
 [CGHLL26] (S-two whitepaper, ePrint 2026/532) analyses the practical impact on
 deployed IOPs, which [KKH26] states is more significant than [FS25]
 (Fenzi-Sanso) had suggested.
+
+================================================================================
+§2.3 AND §3 — HOW THE PRIME COMES DOWN TO poly(n)  (discharges C41)
+================================================================================
+*** THIS IS THE STEP [CGHLL26] A.5 REFERS TO ONLY AS "Krachun and Kazanin
+REFINE THE ARGUMENT behind Lemma 9".  It is §2.3, it is two pages, and it is the
+reason the only sub-Elias prime-field counterexample sits in a deployable field
+size rather than at p > φ(m)^{φ(m)}. ***
+
+--------------------------------------------------------------------------------
+1. WHAT §2.1–2.2 GIVES FIRST, AND WHAT IT COSTS
+--------------------------------------------------------------------------------
+PROPOSITION 1 (the target).  For τ >= 1, δ ∈ [1/2, 1), β > 2τ + 1: there are
+  infinitely many n = 2^b and primes p ≡ 1 mod n, p = Θ(n^β), with RS codes
+  C = RS[F_p, H, k], |H| = n a multiplicative subgroup, distance δ*, such that
+  |δ* - δ| <= 3/(2τ log n), and for η ~ c/(τ log n) with
+        c = ρ + (1/2)·H_2(2ρ),   ρ := 1 - δ,
+  there are u_0, u_1 ∈ F_p^H with
+        |{ λ ∈ F_p : Δ(u_0 + λ u_1, C) <= δ* - 2η }|  >=  2^{(c-o(1))/η} = n^{τ-o(1)},
+  and yet  Δ(u_1, C) >= δ* - η.
+  REMARK 1: by taking complements of the subsets, this also holds for
+  δ ∈ (0, 1/2) with c = (1-ρ) + (1/2)H(2(1-ρ)).
+
+THE CONSTRUCTION (§2.1), "the same as in [BCH+25, Section 7]".  Project
+  π : H → G, x ↦ x^m, onto a subgroup G of LOGARITHMIC size |G| = s ≈ log n.
+  For S ⊂ G, v_S(X) = Π_{x∈S}(X - x) lifts to the m-GAP POLYNOMIAL
+        v_S(π(X)) = X^{rm} + c_1·X^{(r-1)m} + O(X^{(r-2)m}),   r = |S|,
+  and the witness pair is the two leading monomials
+        u_0(x) = x^{rm},    u_1(x) = x^{(r-1)m},    C = F_p[X]_{<=(r-2)m}.
+  u_0 + c_1 u_1 agrees with a codeword on |π^{-1}(S)| = rm points — m more than
+  u_1 alone admits — so with δ* = 1 - (r-2)/s,
+        Δ(u_0 + c_1 u_1, C) <= δ* - 2/s     but     Δ(u_1, C) >= δ* - 1/s.
+  *** "The main observation is that THE LEADING NON-TRIVIAL COEFFICIENT HAS AN
+  EXACT EXPRESSION  c_1 = -Σ_{x∈S} x,  which allows to relate the number of such
+  linear combinations with THE SIZE OF CERTAIN SUM-SETS OF MULTIPLICATIVE
+  GROUPS." ***  (This is the two-monomial template of TABLE_2 §C1, with the
+  certificate being e_1 of a small set — cf. [BCHKS25] Thm 7.1.)
+
+LEMMA 1 (the additive-combinatorics input; = [CGHLL26]'s Lemma 9, restated).
+  Let G <= F_p^* with |G| = s a POWER OF TWO.  *** IF p > s^{s/2} ***, then for
+  any 1 <= r <= s/2,
+        |{ x_1 + ... + x_r : distinct x_i ∈ G }|  >=  2^r · C(s/2, r).
+  §2.2's key idea: "the first φ(s) = s/2 powers of an s-th primitive root of
+  unity are LINEARLY INDEPENDENT OVER Q, and this independence is preserved
+  'modulo' large primes p, that is when substituting the root with a generator g
+  of G."  The proof bounds the RESULTANT: for the difference polynomial
+  R(X) = P(X) - Q(X) of two sum-polynomials,
+        |Res(R(X), Φ_s(X))| = Π_{Φ_s(z)=0} |R(z)| <= (2r)^{φ(s)} <= s^{s/2},  (3)
+  so p > s^{s/2} forces Res = 0, and Φ_s irreducible with deg P < φ(s) forces
+  R ≡ 0, i.e. P = Q. □
+  *** REMARK 2 GIVES THE NORM-THEORETIC VERSION, WHICH IS THE CLEANER STATEMENT:
+  if R(g) = 0 in F_p for a primitive root g, the ring homomorphism
+  Ψ : Z[ζ_s] → F_p sending ζ_s ↦ g kills R(ζ_s), hence kills
+  N_{Q[ζ_s]/Q}(R(ζ_s)) ∈ Z, so p DIVIDES THAT NORM; and
+  N_{Q[ζ_s]/Q}(R(ζ_s)) = Π_{Φ_s(z)=0} R(z).  Same bound, no resultant
+  bookkeeping. ***
+
+THE EASY VERSION, IN FULL (end of §2.1).  Choose s = 2^b and r < s/2 with
+  δ* = 1 - (r-2)/s within 1/s of δ; take n the unique power of two with
+  (1/2)·2^{cs/τ} < n <= 2^{cs/τ}, so that s | n and (c/τ)/(1+log n) < 1/s <=
+  (c/τ)/log n.  *** "Now, BY DIRICHLET'S THEOREM there are infinitely many primes
+  p ≡ 1 mod n, and we can choose any prime p WHICH IS LARGER THAN s^{s/2}." ***
+  Lemma 1 then gives a = 2^r·C(s/2,r) good linear combinations, and by Stirling
+        a ~ 2^{s(ρ + (1/2)H_2(2ρ) - o(1))} = 2^{s(c-o(1))} = 2^{(c-o(1))/η}
+            = n^{τ+o(1)}.
+  *** SO THE WHOLE PROPOSITION HOLDS AT ONCE FOR p > s^{s/2} ≈ (log n)^{(log n)/2},
+  i.e. QUASI-POLYNOMIAL — this is [CGHLL26] footnote 19's version, and it is
+  worthless for a deployed field. ***
+
+--------------------------------------------------------------------------------
+2. §2.3 "POLYNOMIAL FIELD SIZES" — THE REFINEMENT
+--------------------------------------------------------------------------------
+*** THE IDEA IN ONE SENTENCE: DO NOT DEMAND THAT THE RESULTANTS BE NONZERO AS
+INTEGERS TOO SMALL TO VANISH MOD p; INSTEAD, COUNT THE PRIMES THAT COULD RUIN
+THEM AND SHOW THERE ARE FEWER OF THOSE THAN THERE ARE PRIMES ≡ 1 mod n IN THE
+WINDOW.  "we tweak the proof of Lemma 1, by EXCLUDING THE PRIME FACTORS OF
+Res(P(X) - Q(X), Φ_s(X)) of each pairwise difference of sum-polynomials." ***
+
+THE HEURISTIC (4).  Primes in arithmetic progressions have density
+        |{p ∈ [x,2x] : p prime, p ≡ 1 mod n}| / x  ~  1/(φ(n)·log x),
+  "ensuring not much less than n^{β-1} such primes in the interval [n^β, 2n^β].
+  By taking β sufficiently large, we ensure that these are MORE THAN THOSE PRIMES
+  WHICH STEM FROM THE RESULTANTS."
+
+*** THE THEOREM THAT MAKES IT RIGOROUS — AND IT IS THORNER–ZAMAN 2024, NOT 2023.
+"To make the heuristic concrete, we use the recent refinement of Thorner and
+Zaman on the prime number densities in arithmetic progressions.  The following
+theorem is COVERED BY COROLLARY 3.1 IN [TZ24], and the subsequent discussion
+therein."
+
+  THEOREM ([TZ24]).  For any SMOOTH integer n (IN PARTICULAR A POWER OF TWO),
+  and arbitrarily small ε > 0.  Then over intervals [x - h, x] with
+        h / φ(n)  >=  x^{7/12 + ε},
+  we have, for EACH of the φ(n) coprime residue classes d mod n,
+        Σ_{x-h < p <= x, p ≡ d mod n} log p  =  (h/φ(n))·(1 + o(1))
+  as x → ∞. ***
+
+  @article{TZ24, author = {Jesse Thorner and Asif Zaman},
+    title = {Refinements to the prime number theorem for arithmetic
+             progressions},
+    journal = {Mathematische Zeitschrift}, volume = {306}, number = {3},
+    year = {2024} }
+  *** THIS IS A THIRD THORNER–ZAMAN PAPER, DISTINCT FROM BOTH OF THE TWO THE
+  REPOSITORY'S NOTES ALREADY DISAMBIGUATE (arXiv:2108.10878, Math. Z. 2023,
+  PNT-in-AP edge; arXiv:1803.02823, ANT 2019, effective Chebotarev).  SEE THE
+  UPDATED prime_selection_thornerzaman_linnik_dirichlet.txt. ***
+  "We note that Equation 4 follows from the theorem BY PARTIAL SUMMATION [fn 7:
+  any standard textbook, such as [IK04] Iwaniec–Kowalski], FOR x > n^{12/5 + ε}."
+  ==> *** THE 12/5 IN EVERY β-CONDITION BELOW COMES FROM 7/12 IN THE THEOREM:
+  h/φ(n) >= x^{7/12+ε} with h ≈ x forces x^{5/12} >~ φ(n) ≈ n, i.e.
+  x >~ n^{12/5}.  THE EXPONENT IS NOT ARBITRARY, IT IS THE THORNER–ZAMAN
+  INTERVAL LENGTH READ BACKWARDS. ***
+
+*** LEMMA 2 (the payoff).  For β > max{2τ + 1, 12/5}: if s is taken sufficiently
+large in the construction of §2.1, then THERE EXISTS A PRIME p ∈ [n^β, 2n^β]
+with  Res(P(X) - Q(X), Φ_s(X)) ≢ 0 mod p  for EVERY pair of distinct
+sum-polynomials P, Q from Lemma 1's proof. ***
+  PROOF, in three counts:
+   (i) By (3), each resultant is at most s^{s/2} in absolute value, so it has at
+       most  (s log s)/(2β log n) = O(log log n)  prime factors larger than n^β.
+   (ii) There are a ~ n^{τ+o(1)} sum-polynomials, hence at most
+        a^2 · (s log s)/(2β log n) = n^{2τ + o(1)}  bad prime factors in total.
+   (iii) By the quantitative PNT in APs above,
+        |{p ∈ [n^β, 2n^β] : p prime, p ≡ 1 mod n}| ~ n^β/(φ(n)·log n^β)
+                                                    = Ω(n^{β - 1 - o(1)}),
+       "which BY OUR CHOICE OF β is larger than n^{2τ+o(1)}, when n tends to
+       infinity."  □
+  *** β > 2τ + 1 IS EXACTLY THE CONDITION β - 1 > 2τ.  THE WHOLE REFINEMENT IS
+  A PIGEONHOLE BETWEEN TWO COUNTS OF PRIMES: HOW MANY CAN SPOIL A RESULTANT
+  (n^{2τ}) VERSUS HOW MANY LIE IN THE PROGRESSION (n^{β-1}). ***
+
+  REMARK 3 (a further improvement, to β > max{τ + 1, 12/5}).  "by ALLOWING THAT
+  FEW RESULTANTS MAY BE ZERO modulo p.  For any small ε > 0: since
+  n^β/(φ(n) log n) ≫ a·(s log s)/(2β log n), we can choose a prime
+  p ∈ [n^β, n^{2β}], p ≡ 1 mod n, for which AT MOST ε·a resultants are divisible
+  by p.  (Otherwise we would have more than a^2·(s log s)/(2β log n) primes
+  stemming from such resultants, which is impossible.)  For this prime p, REMOVE
+  those sum-polynomials which are involved in such a divisible resultant.  (There
+  are at most twice as many, <= 2εa.)  This shows that there is S a subset of
+  sum-polynomials, of size |S| >= (1 - 2ε)·a, so that Res ≢ 0 mod p for every
+  distinct choice P, Q ∈ S."
+  *** A ROBUSTNESS TRICK WORTH KNOWING: DO NOT REQUIRE THE WHOLE FAMILY TO
+  SURVIVE, REQUIRE A CONSTANT FRACTION.  It halves the exponent condition from
+  2τ+1 to τ+1. ***
+
+--------------------------------------------------------------------------------
+3. §3 — THE LIST-SIZE VERSION, AND A SELF-CORRECTION WORTH READING
+--------------------------------------------------------------------------------
+The same construction with a subset S' ⊂ G of size r-1 gives
+      v_{S'}(π(X)) = X^{(r-1)m} + c'_1·X^{(r-2)m} + O(X^{(r-3)m}),
+                     c'_1 = -Σ_{S'} x,
+so u_1 = x^{(r-1)m} has Δ(u_1, p_{S'}) = δ* - 1/s for each distinct sum c'_1.
+  PROPOSITION 2.  For τ >= 1, δ ∈ [1/2,1), β > max{2τ+1, 12/5}:
+        ℓ(δ* - η) = |{c ∈ C : Δ(c, u_1) <= δ* - η}| ~ 2^{(c-o(1))/η} = n^{τ-o(1)}.
+  REMARK 4: improved to β > max{τ+1, 12/5} using Remark 3.
+
+*** REMARK 5 — THE AUTHORS' OWN SIMPLIFICATION, AND IT IS THE ONE [CGHLL26]
+FOOTNOTE 18 REPRODUCES: "After finishing the writeup, we STUMBLED ACROSS the
+fact that Proposition 2 can be proven MUCH SIMPLER: WE DO NOT NEED ANY ADDITIVE
+COMBINATORICS to see that different subsets S' yield different polynomials
+p_{S'}(X).  THIS FOLLOWS FROM THAT DIFFERENT SUBSETS HAVE DIFFERENT VANISHING
+POLYNOMIALS!  We therefore obtain
+      C(s, r-1) ~ 2^{s(H_2(ρ) - o(1))}
+many proximate codewords, WITHOUT ADDITIONAL ARGUMENT.  SINCE NO RESULTANTS ARE
+INVOLVED, the discussion from Section 2.3 can be even relaxed to
+β > max{τ+1, 12/5}.  We start from this observation in our SIMPLER PROOF OF
+THEOREM 1 IN APPENDIX A." ***
+  ==> THE LIST-SIZE HALF NEEDS NO NUMBER THEORY AT ALL — only that distinct
+      subsets have distinct vanishing polynomials.  *** ALL OF LEMMA 1, THE
+      RESULTANT BOUND, AND THORNER–ZAMAN ARE NEEDED **ONLY** FOR THE PROXIMITY-GAP
+      HALF (Theorem 1 Item 2), WHERE THE CERTIFICATE MUST BE THE *SUM* c_1 AND
+      DISTINCT SUBSETS MUST GIVE DISTINCT SUMS. ***
+      This is exactly the asymmetry [CGHLL26] footnote 18 records: "The
+      construction greatly simplifies if one is ONLY INTERESTED IN THE LIST
+      SIZES ... and THE CONCRETE FORM OF THE SECOND-HIGHEST ORDER COEFFICIENT
+      DOES NOT PLAY A ROLE."
+
+--------------------------------------------------------------------------------
+4. WHAT §§2.3 AND 3 ADD FOR THE PAPER
+--------------------------------------------------------------------------------
+  P1. *** THE ARITHMETIC IS LOAD-BEARING FOR EXACTLY ONE OF THE TWO HALVES.
+      List sizes: no number theory (Remark 5).  Proximity gap: the whole chain —
+      Z-independence of roots of unity, the resultant/norm bound (3), and a
+      quantitative PNT in arithmetic progressions.  *** IF THE_PROOF'S TWO HALVES
+      SPLIT THE SAME WAY, SAY SO EXPLICITLY; IT IS THE FIELD'S OWN DIAGNOSIS OF
+      WHICH HALF IS HARD AND WHY. ***
+  P2. *** THE β-CONDITIONS ARE READABLE, AND THEY SHOULD BE QUOTED WITH THEIR
+      PROVENANCE.  β > 2τ + 1 is the pigeonhole n^{β-1} > n^{2τ}: primes in the
+      progression must outnumber primes that could spoil a resultant.  β > 12/5
+      is the Thorner–Zaman interval exponent 7/12 read backwards.  Remark 3's
+      β > τ + 1 comes from demanding only a constant fraction of the family
+      survive.  NONE OF THE THREE IS ARBITRARY. ***
+  P3. THE FIELD SIZE THAT RESULTS.  p ∈ [n^β, 2n^β] with β > max{τ+1, 12/5}.
+      At τ = 1 that is β > 12/5, so p ≈ n^{2.4}: for n = 2^20, p ≈ 2^{48}.
+      *** THAT IS *SMALLER* THAN ANY FIELD ACTUALLY DEPLOYED (M31^4 ≈ 2^124,
+      KoalaBear^6 ≈ 2^186, a 255-bit prime).  BUT THE CONSTRUCTION ALSO NEEDS
+      p ≡ 1 mod n AND A SPECIFIC η ~ c/(τ log n), SO IT IS NOT A DROP-IN
+      STATEMENT ABOUT A DEPLOYED FIELD — IT IS AN EXISTENCE STATEMENT OVER A
+      FAMILY.  Saying this precisely is the honest version of B66's
+      "field-size axis" claim, and it CUTS BOTH WAYS: the poly(n) requirement is
+      mild, but the prime is still *selected*, not given. ***
+  P4. REMARK 2's NORM FORMULATION (p divides N_{Q[ζ_s]/Q}(R(ζ_s))) IS THE
+      CLEANEST ONE-LINE STATEMENT OF THE OBSTRUCTION, AND IT IS THE ONE TO
+      COMPARE AGAINST ANY CYCLOTOMIC ARGUMENT IN SPINE B.  See
+      apostol1975_resultants_cyclotomic.txt and
+      bass1966_ennola1972_cyclotomic_units.txt.
+  P5. REMARK 3's "ALLOW A FEW FAILURES AND DELETE THEM" IS A REUSABLE MOVE.  Any
+      census that needs a whole family to satisfy a congruence can often settle
+      for (1-2ε) of it and lose only a constant factor.
+  P6. A BIBLIOGRAPHIC CORRECTION THIS DISCHARGES: the Thorner–Zaman paper KKH26
+      actually uses is [TZ24], *Refinements to the prime number theorem for
+      arithmetic progressions*, Math. Z. 306(3) (2024), Corollary 3.1 — a THIRD
+      paper, distinct from the two the repository's `provenance_audit.md`
+      already warns not to conflate.
