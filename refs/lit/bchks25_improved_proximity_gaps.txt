@@ -351,10 +351,93 @@ deg g = n - (l+1)c > k.
   SUMMING TO AN ARBITRARY RESIDUE. ***
 
 --------------------------------------------------------------------------------
+12b. §5 READ — THE CHAR-2 CONSTRUCTION AND THE DIVERSITY THEOREM  [C12, PART 1]
+--------------------------------------------------------------------------------
+§5 proves Theorem 1.6 (a must be superpolynomial for proximity gaps at radius
+delta - o(1)), which immediately gives Corollary 1.7 (a nearly quadratic in n at
+the Johnson radius).  Throughout, q = 2^m and one works with the F_2-linear
+structure of F_q.
+
+THE OBJECTS.  For an F_2-subspace W subset F_q of dimension b, the monic
+vanishing polynomial P_W(X) — the SUBSPACE POLYNOMIAL of W — is LINEARIZED, of
+degree 2^b:
+    P_W(X) = X^{2^b} + c_1 X^{2^{b-1}} + c_2 X^{2^{b-2}} + ... + c_b X.
+*** DEFINE Lambda(W) := c_1, THE COEFFICIENT OF X^{2^{b-1}}. ***  For an
+F_2-subspace V subset F_q, the DIVERSITY of V is
+    supp_b(V) = { lambda in F_q : exists W subset V, dim W = b, Lambda(W) = lambda }.
+
+THEOREM 5.1 (SUBSPACES WITH LARGE DIVERSITY).  For a, b in [m] with
+b(a-b) >= (1+eps)m, there exists an a-dimensional F_2-subspace V subset F_q with
+    |supp_b(V)|  >=  (1 - O_eps(q^{-eps})) * q.
+HEURISTIC THE PAPER GIVES: there are about 2^{b(a-b)} >= q^{1+eps} distinct
+b-dimensional F_2-subspaces W of V, so if Lambda(W) were roughly uniform over
+F_q every value would be hit.  CAVEAT THEY FLAG: if V lies in a SUBFIELD K of
+F_q then Lambda(W) in K for every W subset V — "so not every V satisfies the
+conclusion (but most V do, as our proof will show)".  Proved by the SECOND
+MOMENT METHOD on the distribution of the coefficients (§§5.1-5.4).
+
+THE CONSTRUCTION (proof of Thm 1.6).  Take q = 2^m, b = ceil((1+eps)m/tau),
+a = b + tau; Thm 5.1 gives an a-dimensional V with |supp_b(V)| >= (1-q^{-eps})q.
+Set C = RS[F_q, D, k] with D = V and k = 2^{b-2}.  Then n = |V| = 2^a =
+O(q^{(1+eps)/tau}) and delta = 1 - 2^{b-2}/2^a = 1 - 2^{-(tau+2)} = 1 - lambda_tau.
+*** THE WITNESS PAIR IS AGAIN TWO MONOMIALS:
+        f(x) = x^{2^b},        g(x) = x^{2^{b-1}}. ***
+For at least (1-o(1))q values of lambda there is an F_2-subspace W subset V of
+dimension b = a - tau whose subspace polynomial reads
+    P_W(X) = X^{2^b} + lambda X^{2^{b-1}} + (degree <= 2^{b-2}),
+so f + lambda g agrees with a degree-<= k polynomial on all 2^b points of W,
+giving Delta(f + lambda g, C) <= 1 - 2^b/2^a = 1 - 2^{-tau} = 1 - 4 lambda_tau.
+Farness of g is a degree count: deg g = 2^{b-1} <= 2 lambda_tau n agreements, so
+Delta(g,C) >= 1 - 2 lambda_tau.
+*** SO §5 (char 2, subspace domains), §7 (prime fields, multiplicative domains)
+AND [KKH26] §2 ALL USE THE SAME TEMPLATE: TWO MONOMIALS WHOSE EXPONENT GAP IS
+THE FOLD/COSET SIZE, WITH THE CERTIFICATE READ OFF THE FIRST NON-LEADING
+COEFFICIENT OF A VANISHING POLYNOMIAL.  Lambda(W) in char 2 plays exactly the
+role e_1(S) = sum_{alpha in S} alpha plays over prime fields, and "DIVERSITY"
+|supp_b(V)| plays the role of the subset-sum image |E^{(+l)}|. ***
+
+--------------------------------------------------------------------------------
+12c. §8 READ — ATTACKS ON STARKs, AND THE ETHSTARK TOY PROBLEM  [C12, PART 2]
+--------------------------------------------------------------------------------
+§8 proves Theorem 1.17 (the CYCLE-SUM / DEEP-ALI limit, stated in §7 of this
+entry).  §8.1 recalls the basic STARK IOPP from [BSBHR18]; §8.2 the DEEP-query
+variant; §8.3 is the part worth having.
+
+§8.3 — THE ETHSTARK TOY PROBLEM [Sta23].  Fix C = RS[F_q,D,k], n = |D|,
+delta = 1 - k/n.  The prover writes f : D -> F_q; the verifier picks alpha, beta
+uniformly; the prover must convince the verifier that f is in C and that the
+underlying polynomial F satisfies F(alpha) = beta, via the QUOTIENT
+    h_{f,alpha,beta}(x) = (f(x) - beta)/(x - alpha),
+on which prover and verifier then run FRI with repetition parameter t to show
+h lies in C' = RS[F_q,D,k-1].  *** [Sta23] recorded that the best known prover
+success probability was 1/q + (k/n)^t = 1/q + (1-delta)^t. ***
+
+LEMMA 8.4.  Let gamma_q = LDR_{F_q,D,q}(delta) + 1/n.  Then there is
+f : D -> F_q with
+    Pr_{alpha,beta}[ Delta(h_{f,alpha,beta}, C') <= gamma_q ]  >=  1/(2n).
+Since FRI accepts functions beta-close to C' with probability (1-beta)^t, this
+gives a prover strategy with success probability
+    *** 1/(2n)  +  (1 - gamma_q)^t, ***
+"potentially a much larger success probability" when the code has a small
+list-decoding radius for list size q.  Infinite families of RS codes with
+gamma_q < delta - Omega(1) are known — e.g. [BSKR06] (= [BKR06]).
+PROOF: take f with |L| >= q where L = {P in C : Delta_D(f,P) <= gamma_q} (exists
+by definition of gamma_q); apply LEMMA 6.1 with S = F_q to get
+E_alpha[|L(alpha)|] >= (1/2)min(q, q/k) >= q/(2n), so for uniform beta,
+Pr_{alpha,beta}[beta in L(alpha)] >= 1/(2n).  When that happens, pick F in L with
+F(alpha) = beta; then H(X) := (F(X)-beta)/(X-alpha) has degree <= k-1 and
+Delta_D(h_{f,alpha,beta}, H) <= gamma_q.
+*** THIS IS THE THIRD APPEARANCE OF LEMMA 6.1 IN THE CHAIN (Thm 1.9, [KKH26]
+App. A, and here), AND THE SECOND APPEARANCE OF THE POINT-QUOTIENT
+(F(X)-beta)/(X-alpha).  The whole attack side of the field runs on those two
+ingredients. ***
+
+--------------------------------------------------------------------------------
 13. READING GAPS — what is still NOT read here
 --------------------------------------------------------------------------------
-  §§2-4 (the Berlekamp-Welch/GS improvements and the Siegel's-Lemma analogue),
-  §5 (the Lambda-collisions lemma and Lemma 5.6), and §8 (attacks on STARKs near
-  the list-decoding radius: Thm 1.17's proof, the DEEP-query variant, and the
-  attack on the ethSTARK toy problem).
-  §§6 and 7 — the two previously named as highest-value — ARE NOW READ (above).
+  §§2-4 (the Berlekamp-Welch/GS improvements and the "polynomial analogue of
+  Siegel's Lemma"), and §§5.1-5.4's PROOF of Theorem 5.1 (the second-moment
+  analysis of subspace-polynomial coefficients, the Lambda-collisions lemma, and
+  Lemma 5.6).  §8.1/§8.2's protocol details are skimmed only.
+  §§6 and 7 (previously the highest-value gaps), §5's construction and diversity
+  theorem, and §8.3's ethSTARK attack ARE NOW READ (§§11, 12, 12b, 12c above).

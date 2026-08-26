@@ -89,16 +89,101 @@ happen with high probability." ***
   A CENSUS IS. ***
 
 --------------------------------------------------------------------------------
+3b. THE MACHINERY IN DETAIL (§1.2 overview)  [ACTION ITEM C13, DISCHARGED]
+--------------------------------------------------------------------------------
+FOUR INGREDIENTS, named by the authors: "a SYNDROME-SPACE REFORMULATION of
+proximity, a WITNESS-MATRIX ENCODING of bad structured families, a deterministic
+RANK-REDUCTION argument, and a PROBABILISTIC COUNTING-AND-UNION-BOUND argument
+showing that the resulting witness configurations do not exist with high
+probability."
+
+(1) THE SYNDROME-SPACE REFORMULATION — one line, and it is exact.
+    For a linear code C = ker(H) with parity-check matrix H in F_q^{r x n}:
+      *** y is within Hamming distance E of C  <==>  its syndrome Hy lies in the
+          SYNDROME BALL   H_E := { Hx in F_q^r : wt(x) <= E }. ***
+    So the whole question becomes: can there be K low-weight vectors
+        H x_i = s_0 + alpha_i s_1,   i = 1..K,   wt(x_i) <= E,  alpha_i in F_q,
+    i.e. K low-weight vectors all mapped by H into a given SYNDROME LINE?
+
+(2) THE WITNESS MATRIX.  X := [x_1 | ... | x_K].  X is a WITNESS MATRIX for the
+    syndrome line L = {s_0 + alpha s_1 : alpha in F_q} if H x_i in L for every
+    column, with wt(x_i) <= E.  A bad line/space/curve becomes a LOW-WEIGHT
+    witness matrix; correlated agreement is reformulated "in syndrome space in
+    terms of LOW ROW-WEIGHT WITNESS MATRICES for affine syndrome spaces."
+
+(3) *** THE RANK-REDUCTION LEMMA — THE HEART OF THE PAPER. ***
+    "if the witness matrix X has rank t >= 3, then one can find A LARGE SUBSET OF
+    ITS COLUMNS THAT STILL WITNESSES THE SAME SYNDROME LINE BUT WHOSE RANK DROPS
+    BY ONE.  In fact, the size of this subset is at least
+        K (d - E) / d
+    where d is the minimum distance of C."
+    ITERATE t-2 TIMES:  one arrives at rank(X_J) = 2 with
+        |J|  >=  K ((d - E)/d)^{t-2}.
+    *** AT RANK 2, LEMMA 3.2 CAPS THE SUBSET:
+        |J|  <=  B_{E,E+}  =  (E+ + 1)/(E+ - E + 1),
+    where E+ >= E is the SLACK of the proximity gap. ***
+    So: if K is large, the rank t must have been large to begin with.
+
+(4) THE PROBABILISTIC CLOSE.  "if rank(X) = t is large enough, the probability is
+    exponentially small that HX = Y for a uniformly random parity-check matrix H
+    and a given matrix Y."  Union bound over all K-subsets alpha_1..alpha_K in
+    F_q, all lines L, and all t-subsets of low-weight vectors.
+    Line-to-space lifting in syndrome space then gives the affine-space statement;
+    the same rank-reduction generalises verbatim to affine syndrome spaces and to
+    degree-l curves.
+
+THE RANDOM-RS SUBSTITUTION (§6), in full.  "The DETERMINISTIC PART OF THE
+ARGUMENT REMAINS UNCHANGED": a bad affine space or degree-l curve with many
+E-close points but no correlated agreement at radius E+ still forces many
+linearly independent low-weight witness columns, hence a high-rank low-weight X.
+Only step (4) fails, because the RS parity-check matrix is structured.  The
+replacement, and it is worth reading closely:
+    In the affine m-space case the syndrome columns of X lie in span(s_0..s_m);
+    for a degree-l curve, in span(s_0..s_l).  So after enough independent columns,
+    H X HAS A LARGE KERNEL.  Take U subset ker(HX) of the required dimension:
+    then X . U subset C, i.e. many linear combinations of X's columns are actual
+    CODEWORDS.  Choose a basis u_1..u_b of U and form A = [X u_1 | ... | X u_b].
+    Every column of A is a codeword; and *** THE SPARSITY OF X CONTROLS THE ROWS:
+    at coordinate i, the row A_{i,*} depends only on those columns x_j with
+    X_{i,j} != 0, so it lies in a subspace of dimension at most the number of
+    nonzero entries in row i of X.  Summing, THE TOTAL LOCAL DIMENSION IS AT MOST
+    THE TOTAL NUMBER OF NONZERO ENTRIES OF X, WHICH IS AT MOST t E. ***
+    That is the LOCAL-PROFILE step (their Lemma 6.4); Proposition 6.5 shows a
+    random RS code contains no such small-total-dimension local profile w.h.p.;
+    Theorem 6.6 is the resulting correlated-agreement theorem.
+    Thm 6.6 "includes the NO-SLACK case E+ = E in the i.i.d. random-RS model";
+    for the standard distinct-evaluation random-RS model the fixed-slack
+    consequences E+ = E + Omega(n) transfer by [LMS25]'s comparison lemma.
+
+--------------------------------------------------------------------------------
 4. RESULTS
 --------------------------------------------------------------------------------
 RANDOM LINEAR CODES (random parity-check-matrix model), for AFFINE LINES, AFFINE
 SPACES, and POLYNOMIAL CURVES:
   * CONSTANT ALPHABET: proximity gaps under the natural ENTROPY CONDITION
         H_q(rho) < 1 - R,
-    once q is a sufficiently large constant.  (Note this is exactly the
-    [CS25]-style entropy form — see cs25_crites_stewart_conjectures.txt §6.)
+    once q is a sufficiently large constant.  (Exactly the [CS25]-style entropy
+    form — see cs25_crites_stewart_conjectures.txt §6.)  Concretely, THEOREM 1.1
+    part 2: for every eps > 0, if rho < 1 - R - eps - eps/log_2(1/eps) and
+    q >= (2/eps)^{2/eps}, then w.h.p. "the existence of many points that are
+    rho n-close to C forces the entire structured family to be (rho + eps)n-close
+    to C."  With E = floor(rho n) and E+ = E + ceil(eps n), the line statement is
+    the (E, E+, K/q)-LINE PROXIMITY GAP PROPERTY.
   * LARGE ALPHABET, q = Theta(n): proximity gaps and correlated agreement up to
-    EVERY radius rho < 1 - R - eps — "OPTIMAL UP TO THE eps-LOSS".
+    EVERY radius rho < 1 - R - eps — "OPTIMAL UP TO THE eps-LOSS" (THEOREM 1.1
+    part 1).
+  * REMARK 1.2 (their comparison with [GG25]).  For random linear codes [GG25]
+    reaches rho < 1 - R - 2eps in the large-alphabet setting; "our argument
+    improves this to rho < 1 - R - eps, which is OPTIMAL UP TO THE eps-LOSS."
+    In the constant-alphabet setting theirs applies for
+    rho < 1 - R - eps - eps/log_2(1/eps) with alphabet only q >= (2/eps)^{2/eps},
+    "improving over the 1 - R - 2eps radius benchmark and the q >= 2^{O(1/eps^3)}
+    alphabet-size requirement obtained via [GG25]."
+  * REMARK 1.4 (random RS).  [GG25]'s consequences give rho <= 1 - R - 2eps with
+    q >= n 2^{O(eps^{-7})} for lines/affine spaces and q >= n 2^{O_l(eps^{-(2l+5)})}
+    for degree-l curves.  THEOREM 1.3/6.6 reaches rho <= 1 - R - eps with
+    q >= n 2^{O_m(eps^{-3})} and q >= n 2^{O_l(eps^{-3})} respectively —
+    "improves both the reachable radius and the alphabet-size dependence".
   "These results IMPROVE the currently available random-linear-code consequences
   of [GG25a] both in the ACHIEVABLE RADIUS and in the REQUIRED ALPHABET SIZE."
 RANDOM REED-SOLOMON CODES: correlated agreement over affine spaces and polynomial
@@ -151,9 +236,17 @@ BEYOND THE REGIMES CURRENTLY ACCESSIBLE THROUGH LIST DECODING."
   L4. The last step for random RS is [LMS25]'s local-profile theorem — an
       imported probabilistic input, so the proof is not list-decoding-free ALL
       the way down for the RS case; it is free of list decoding as the ENGINE.
-  L5. §§2+ not read here.  The rank-reduction argument and the syndrome
-      reformulation — the two things most worth comparing against §2¾ and §5 —
-      are exactly what remains unread.  See ACTION_ITEMS C13.
+  L5. §1.2's OVERVIEW of the machinery is now read in full (§3b above), including
+      the syndrome reformulation, the witness matrix, the rank-reduction lemma
+      with its K(d-E)/d shrinkage, Lemma 3.2's rank-2 cap B_{E,E+}, and the
+      local-profile substitution.  STILL UNREAD: the formal statements and proofs
+      in §§3-6 (Lemma 3.2 itself, the rank-reduction theorems of §§4-5, and
+      Lemmas 6.4/6.5 and Theorem 6.6).  See ACTION_ITEMS C17.
+  L6. The rank-reduction lemma's shrinkage factor (d-E)/d degrades as E -> d.
+      Since E = rho n and d ~ (1-R)n, at rho -> 1-R the factor -> 0 and iterating
+      t-2 times costs ((d-E)/d)^{t-2}.  *** THAT IS WHERE THE eps-LOSS COMES
+      FROM, and it is the structural reason the method stops short of capacity
+      rather than at it. ***
 
 --------------------------------------------------------------------------------
 7. RELATION TO THE_PROOF.md — and how to use it in the paper
@@ -187,6 +280,32 @@ IT SHOULD BE CITED IN THE INTRODUCTION, NOT BURIED IN RELATED WORK. ***
      SENSE, AND THE RESULTANT OF §5 IS A RANK-REDUCTION ARGUMENT.  WRITING THAT
      DICTIONARY OUT IS THE SINGLE HIGHEST-VALUE EXPOSITORY PARAGRAPH AVAILABLE
      TO THE SAFETY HALF. ***
+
+ (ii-b) AND NOW THE DETAIL, WHICH IS SHARPER THAN THE ANALOGY.  [YZ26]'s
+     deterministic core is a DESCENT ON RANK THAT TERMINATES AT RANK 2:
+        rank t >= 3  ->  drop to t-1, keeping >= K(d-E)/d of the columns;
+        iterate t-2 times  ->  rank 2 with |J| >= K((d-E)/d)^{t-2};
+        AT RANK 2, Lemma 3.2 caps |J| <= B_{E,E+} = (E+ + 1)/(E+ - E + 1).
+     THE_PROOF's deterministic core is A DESCENT ON SLACK THAT TERMINATES AT A
+     CORNER:
+        §5   the fold transfers the gap with FULL ROW RANK at every truncation
+             (Res != 0), halving the mass;
+        §7   sigma' = sigma/2 - u, so within ceil(log_2 sigma_0) folds every
+             telescope reaches sigma = 0 (a COSET, rigid) or sigma < 0 (EMPTY).
+     *** BOTH ARE: a rank/rigidity invariant that survives one step, a
+     shrinkage factor per step, and a TERMINAL CASE with an explicit cap.
+     [YZ26]'s terminal case is rank 2 capped by B_{E,E+}; THE_PROOF's is the
+     corner V = X^a + c, a torsor t*mu_a.  AND §2¾'s rank dichotomy
+     (rank 0 = good, rank 1 = exactly one bad challenge) IS THE RANK-2 TERMINAL
+     ANALYSIS DONE EXACTLY RATHER THAN BOUNDED. ***
+     Note also the shrinkage factors: [YZ26] pays (d-E)/d per step, which -> 0 as
+     rho -> 1-R, and that is where its eps-loss comes from (L6).  THE_PROOF's
+     fold pays a factor 1/2 per step (§10: "the telescope's counting operator has
+     one relevant eigenvalue, the fold's ratio 1/2").  *** IF THE PAPER CAN SAY
+     THAT ITS SHRINKAGE IS RADIUS-INDEPENDENT WHERE [YZ26]'s DEGRADES AT
+     CAPACITY, THAT IS A PRECISE, CHECKABLE, AND FAVOURABLE COMPARISON — and it
+     explains structurally why one method stops at 1-R-eps and the other claims
+     to reach 1-rho-a*/n. ***
 
  (iii) IT ALSO SAYS EXACTLY WHERE THE SMOOTH CASE MUST DIFFER, AND WHY.  For
      random linear codes the final step is a union bound over the parity-check

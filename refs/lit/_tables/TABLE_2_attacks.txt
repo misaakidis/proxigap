@@ -46,15 +46,27 @@ B. THE TABLE
    field         ONE field, D arbitrary -- prime fields and smooth domains included
    status        CONCRETE and proved, but EXISTENTIAL in u_0 (no explicit witness)
 
-3. [BCHKS25] Theorem 1.6 / Cor 1.7 -- characteristic 2
-   pair          f, g the evaluations of MONOMIALS X^u, X^v
-   far because   Delta([f,g],C^2) >= 1 - 2 lambda_tau
-   family        roots in D of H(X) = X^u + z X^v - P_z(X)
-   certificate   z, via subspace polynomials
-   input         SUBSPACE POLYNOMIALS + the SECOND MOMENT METHOD
+3. [BCHKS25] Theorem 1.6 / Cor 1.7 -- characteristic 2   (§5 now read)
+   setting       q = 2^m;  b = ceil((1+eps)m/tau), a = b + tau;  D = V an
+                 a-dimensional F_2-SUBSPACE;  n = |V| = 2^a = O(q^{(1+eps)/tau});
+                 k = 2^{b-2};  delta = 1 - 2^{-(tau+2)} = 1 - lambda_tau
+   pair          *** TWO MONOMIALS:  f(x) = x^{2^b},  g(x) = x^{2^{b-1}} ***
+   far because   deg g = 2^{b-1} gives <= 2 lambda_tau n agreements with degree
+                 <= k -- A DEGREE COUNT
+   family        b-dimensional F_2-subspaces W subset V, via their SUBSPACE
+                 POLYNOMIALS  P_W(X) = X^{2^b} + c_1 X^{2^{b-1}} + ... + c_b X
+                 (linearized, degree 2^b)
+   certificate   *** lambda = Lambda(W) := c_1, the coefficient of X^{2^{b-1}} --
+                 the char-2 analogue of e_1(S) ***
+   input         THEOREM 5.1 (DIVERSITY): for b(a-b) >= (1+eps)m there is an
+                 a-dimensional V with |supp_b(V)| >= (1 - O_eps(q^{-eps})) q,
+                 where supp_b(V) = {Lambda(W) : W subset V, dim W = b}.
+                 Proved by SUBSPACE POLYNOMIALS + the SECOND MOMENT METHOD.
+                 CAVEAT the authors flag: if V lies in a SUBFIELD K then
+                 Lambda(W) in K for all W subset V, so not every V works.
    radius        gamma = 1 - 4 lambda_tau;  Cor 1.7 at gamma = J(delta), delta = 15/16
    count         >= (1-o(1)) q;  Cor 1.7 needs a >= n^{2-eps}
-   field         CHARACTERISTIC 2 ONLY; D a random F_2-subspace; n = O(q^{(1+eps)/tau})
+   field         CHARACTERISTIC 2 ONLY; D an F_2-subspace
    status        proved; WRONG DOMAIN CLASS for the prize
 
 4. [BCHKS25] Theorem 7.1 -- THE GENERAL PRIME-FIELD CONSTRUCTION  (§7 now read)
@@ -178,11 +190,23 @@ B. THE TABLE
 --------------------------------------------------------------------------------
 C. WHAT THE TABLE SAYS
 --------------------------------------------------------------------------------
- 1. *** THE CERTIFICATE IS ALWAYS e_1 OF A SMALL SET. ***  KKH §2: c_1 = -e_1(S).
-    KKH §3: c_1' = -e_1(S').  ABF26 C.7: the pinned lambda_1 IS e_1.  R524:
-    +/- e_1(B_eps).  Four independent constructions, one certificate.  The paper
-    should state this as the common shape and then say what is different -- which
-    is only the arithmetic input.
+ 1. *** THE CERTIFICATE IS ALWAYS THE FIRST NON-LEADING COEFFICIENT OF A
+    VANISHING POLYNOMIAL, AND THE PAIR IS ALWAYS TWO MONOMIALS WHOSE EXPONENT
+    GAP IS THE FOLD/COSET SIZE.  SIX INDEPENDENT CONSTRUCTIONS, ONE TEMPLATE: ***
+      [BCHKS25] §5  (char 2)   f = x^{2^b},      g = x^{2^{b-1}}
+                               certificate Lambda(W) = c_1 of the SUBSPACE
+                               polynomial;  "diversity" |supp_b(V)| is the count
+      [BCHKS25] §7  (prime)    f = x^{n-lc},     g = x^{n-(l+1)c}
+                               certificate z = s - sum e_i from prod(X^c - alpha);
+                               |E^{(+l)}| is the count
+      [KKH26] §2               u_0 = x^{rm},     u_1 = x^{(r-1)m}
+                               certificate c_1 = -e_1(S)
+      [KKH26] §3               same, (r-1)-subsets, c_1' = -e_1(S')
+      [ABF26] Cor C.7          the pinned lambda_1 IS e_1
+      THE_PROOF R524           (x^{k+m}, x^k),   certificate +/- e_1(B_eps)
+    *** THE TEMPLATE IS THE FIELD'S, NOT ANY ONE PAPER'S.  State it once as the
+    common shape, then say what is different -- which is ONLY the arithmetic
+    input that makes the certificates distinct. ***
  2. *** THE DIFFERENTIATOR IS COLUMN (v), AND R524's CLAIM IS THAT IT IS FREE. ***
     KKH pays a resultant bound (p > s^{s/2}) plus Thorner-Zaman to get down to
     p = Theta(n^beta).  BCHKS25 pays a conjecture (admissibility).  KKH §3 pays
