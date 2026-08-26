@@ -472,3 +472,88 @@ IT IS ALSO THE_PROOF'S.  If the paper wants that framing it must earn it against
 [GG25], not only against [BCIKS20] — [GG25] already replaced function fields with
 a pruning/counting argument.  The honest differentiator is the DOMAIN
 (explicit smooth vs folded/random), not the machinery.  Say that.
+
+================================================================================
+CORRECTION — §6 (CONCLUSION) SUPERSEDES §5's OBSTRUCTION.  READ BOTH.
+================================================================================
+*** THIS ENTRY EARLIER RECORDED §5's OPENING AS A STATEMENT THAT PROXIMITY GAPS
+ARE NOT LOCAL PROPERTIES.  THAT IS NOT WHAT THE PAPER NOW SAYS, AND THE
+DISTINCTION MATTERS FOR HOW IT SHOULD BE CITED. ***
+
+§5's OBSTRUCTION IS TECHNICAL, AND THE PAPER SAYS SO (p.23, verbatim):
+  "Since we already know that all local profiles that are avoided by
+  subspace-design codes are also avoided by random linear and random
+  Reed-Solomon codes, IT IS ENTICING TO JUST CAST THE DEFINITION OF
+  CURVE-DECODABILITY AS A LOCAL PROFILE.  Unfortunately, AS FAR AS WE CAN TELL,
+  it does not fit THE CURRENT framework of local profiles.  In particular,
+  CURRENT framework of local profiles Definition 2.26 REQUIRE THAT ALL CODEWORDS
+  ARE PAIRWISE DISTINCT.  A direct casting as local profiles for us would
+  require the property of containment as 'no ℓ+2 are all equal', i.e., WE SEEM
+  TO NEED TO USE A MORE GENERAL DEFINITION OF LOCAL PROPERTIES.
+  In this work, we avoid reworking the local properties literature to fit this
+  model but consider a different property that we call V DECODING which can
+  indeed be cast as a local property. ... This conversion is QUITE LOSSY FOR
+  LARGE ℓ and WE VIEW THIS AS GOOD MOTIVATION TO REWORK THE LOCAL PROPERTIES
+  FRAMEWORK in an appropriately more general language.  But for simplicity, and
+  because it is not related to our main focus ..., WE HAVE NOT ATTEMPTED SUCH A
+  GENERALIZATION IN THIS VERSION."
+  ==> THE STATED OBSTRUCTION IS THE PAIRWISE-DISTINCTNESS CLAUSE IN [LMS25]'s
+      DEFINITION (its Def 2.26 here; cf. lms25_local_equivalence.txt §6a, where
+      M_V^Dist = M_V ∩ Dist_q^{n,b} and L^Dist(F_q^b) enforce exactly that).
+      IT IS A DEFINITIONAL BOOKKEEPING PROBLEM, NOT A STRUCTURAL IMPOSSIBILITY.
+
+§6 (CONCLUSION, p.31) THEN RETRACTS THE OPEN QUESTION, verbatim:
+  "Our approach for this translation relied on an intermediate notion called V
+  decoding which led to slight losses in parameters.  REMOVING THE NEED FOR THIS
+  INTERMEDIATE NOTION WAS LEFT AS AN OPEN QUESTION IN THE PREVIOUS VERSION OF
+  THIS PAPER.  *** WE REMARK THAT WE NOW KNOW THAT THE LOCAL PROPERTIES
+  FRAMEWORK OF [LMS25] IS ITSELF STRONG ENOUGH TO CAPTURE (ℓ,δ,a,b)
+  CURVE-DECODING (DEFINITION 3.1) DIRECTLY, AND NO INTERMEDIATE NOTION OF V
+  DECODING IS NECESSARY.  We will demonstrate this in detail in a future version
+  of this paper.  AS AN ADDED BENEFIT, THIS ALSO LEADS TO IMPROVEMENTS IN THE
+  ERROR BOUNDS AND ALPHABET SIZE REQUIREMENTS. *** "
+
+WHAT [YZ26] ACTUALLY SAYS (for comparison — its wording is DIFFERENT and it is
+NOT retracted):
+  §1 (p.5): "However, PROXIMITY GAPS AND CORRELATED AGREEMENT ARE NOT THEMSELVES
+  LOCAL PROPERTIES: THEY CONCERN WHOLE STRUCTURED FAMILIES OF WORDS, such as
+  lines, affine spaces, and curves."
+  ==> [YZ26]'s claim is about proximity gaps and CA THEMSELVES; [GG25]'s §6
+      concerns CURVE-DECODABILITY, an intermediate property that IMPLIES them.
+      THE TWO ARE COMPATIBLE: curve-decodability may be expressible as a local
+      property in a suitably generalised framework while proximity gaps, as
+      quantified statements over families of linear combinations, are not.
+      *** BUT THEY ARE CLOSE ENOUGH THAT A CARELESS CITATION WILL LOOK WRONG. ***
+
+  *** HOW TO CITE THIS, CORRECTLY (supersedes action item B29): ***
+   (a) DO NOT write "[GG25] §5 states that proximity gaps are not local
+       properties."  It states that CURVE-DECODABILITY did not fit the framework
+       AS DEFINED, and its own §6 says that is no longer believed.
+   (b) DO cite [YZ26] §1 for "proximity gaps and correlated agreement are not
+       themselves local properties: they concern whole structured families of
+       words."  That is a live, unretracted statement in the exact terms needed.
+   (c) DO cite [GG25] §5's pairwise-distinctness obstruction as the CONCRETE
+       technical reason, and §6 as its resolution-in-progress.  Naming both
+       shows command of a moving literature.
+   (d) *** AND NOTE WHAT NONE OF THIS TOUCHES: the LMS25 framework needs a
+       RANDOM ENSEMBLE (an RLC, or an RS code with random evaluation points).
+       Whether curve-decodability is a local property is irrelevant to a SMOOTH
+       domain, where there is no randomness for either LMS25's Lemma 4.1 or its
+       §7 martingale to consume.  THE SCOPE ARGUMENT FOR A DETERMINISTIC CENSUS
+       DOES NOT DEPEND ON THE LOCAL-PROPERTY QUESTION AT ALL, and should be made
+       on the ensemble-vs-single-code axis instead.  See
+       lms25_local_equivalence.txt §7d and yz26_syndrome_space_approach.txt
+       §7(iii). ***
+
+VERSION NOTE.  These remarks are in ePrint 2025/2054 as fetched 2026-08-26
+(refs/lit/_pdf/2025-2054.pdf).  §6 explicitly contrasts itself with "the
+previous version of this paper", and promises "a future version".  *** RE-CHECK
+BEFORE SUBMISSION; the parameter improvements it promises would change §5's
+error bounds and alphabet-size requirements, which this entry quotes. ***
+Its acknowledgements also record a prior misstatement now fixed: "We are
+extremely grateful to Gal Arnon and Giacomo Fenzi for their valuable comments
+which helped us better understand their definition of MUTUAL CORRELATED
+AGREEMENT (WHICH A PREVIOUS VERSION OF THE PAPER HAD MISREPRESENTED)."  ==> Do
+not quote a mutual-CA statement attributed to [GG25] from any earlier version.
+And it names a reference this corpus lacks: [GNR26], raised by Ron Rothblum in
+connection with random LDPCs — see C39.
