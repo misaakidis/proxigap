@@ -1,0 +1,80 @@
+================================================================================
+[GPP24]  Göttig, Pérez, Privitelli — AN APPROACH TO THE MOMENTS SUBSET SUM
+         PROBLEM THROUGH SYSTEMS OF DIAGONAL EQUATIONS OVER FINITE FIELDS
+================================================================================
+TIER 2 — Spine B (compact entry).
+ROLE    *** THE MOMENT SUBSET SUM PROBLEM IS, VERBATIM, [ABF26] DEFINITION C.3's
+        (G,r,q)-USEFUL FAMILY CONDITION — and therefore also THE_PROOF §4's gap
+        condition e_1 = ... = e_{a-1} = 0.  This is the number-theory literature
+        for that exact object, and it is LOCAL and was UNDIGESTED. ***
+        Found in the Phase 4 shelf sweep.
+STATUS  Abstract read.
+LOCAL   refs/gottig-perez-privitelli_2401.06964.pdf  (arXiv:2401.06964v1, 13 Jan 2024)
+
+BIB
+  @misc{GPP24,
+    author = {Juan Francisco G\"ottig and Mariana P\'erez and Melina Privitelli},
+    title  = {An approach to the moments subset sum problem through systems of
+              diagonal equations over finite fields},
+    howpublished = {arXiv:2401.06964}, year = {2024},
+  }
+
+THE PROBLEM (abstract, verbatim in substance)
+  "Let F_q be the finite field of q elements, for a given subset D subset F_q,
+  m in N, an integer k <= |D| and b in F_q^m we are interested in determining the
+  existence of a subset S subset D of cardinality k such that
+      *** sum_{a in S} a^i = b_i   for i = 1, ..., m. ***
+  This problem is known as the MOMENT SUBSET SUM PROBLEM and it is NP-complete
+  for a general D."
+  METHOD: "a novel approach ... through ALGEBRAIC GEOMETRY tools analyzing the
+  underlying variety and employing COMBINATORIAL techniques to estimate the
+  number of F_q-rational points on certain varieties.  We managed to give
+  estimates on the number of F_q-rational points on certain DIAGONAL EQUATIONS
+  and use this results to give estimations and existence results for the subset
+  sum problem."
+
+WHY IT IS THE RIGHT LITERATURE
+  * PINNING THE FIRST m POWER SUMS OF S IS EQUIVALENT (by Newton's identities,
+    in characteristic > m) TO PINNING THE FIRST m ELEMENTARY SYMMETRIC FUNCTIONS
+    e_1(S), ..., e_m(S).  So:
+      moment subset sum with m moments
+        = [ABF26] Def C.3's (G,r,m)-USEFUL FAMILY  (the first m symmetric
+          functions pinned to common values lambda_1..lambda_m)
+        = THE_PROOF §4's rung-a gap condition, at m = a-1 with all values 0.
+    *** THREE NAMES FOR ONE CONDITION.  Only the first has a number-theory
+    literature attached. ***
+  * m = 1 is the ordinary subset sum problem — the case [KKH26] Lemma 1 and
+    [BCHKS25] Def 1.10/1.11 (admissibility) work with, and the case
+    [ZW11]/[LW08] count (see zhuwan2011_liwan2008_subset_sums.txt).
+    *** THE_PROOF NEEDS m = a-1, WHICH IS THE FAR END OF THE SAME FAMILY. ***
+  * [ABF26] Appendix C's own trade — Cor C.6 (m = 0, large count, narrow degree
+    window) vs Cor C.7 (m = 1, smaller count, window twice as wide) — is the
+    first two steps of exactly this ladder.  The moment subset sum literature is
+    where the general-m step lives.
+
+LIMITATIONS
+  L1. NP-complete for general D; results are for structured D and are ESTIMATES
+      with error terms, in the regime where the variety's point count is close to
+      its expected value q^{k-m}-ish.
+  L2. The estimates are asymptotic in q and typically need m small relative to k.
+      THE_PROOF's regime is m = a-1 ~ 4097 — very far from small.
+  L3. D is a general subset in the statement; the MULTIPLICATIVE-SUBGROUP case
+      (the prize's smooth domain) is the hard one, as [ZW11] §1 emphasises
+      ("a multiplicative subgroup is far from the additive structure").
+  L4. Abstract only, here.
+
+RELATION TO THE_PROOF
+  * *** NAME §4's GAP CONDITION AS A MOMENT SUBSET SUM CONSTRAINT, AND CITE
+    [ABF26] Def C.3 ALONGSIDE.  It costs one sentence and it tells a reader from
+    either community exactly what §4 is. ***
+  * It also makes the size of the claim legible: the census in §§8-9 is a count of
+    solutions to a moment subset sum system with m = a-1 moments over a
+    multiplicative subgroup — a problem that is NP-complete in general and, in
+    this literature, attacked by point-counting on diagonal varieties.  *** A
+    census that is EXACT for that system, via Lucas and the carry tree, is a
+    strong claim precisely because this is where the general theory stops.  Say
+    so; it converts §§8-9 from "an unfamiliar computation" into "an exact answer
+    to a recognised hard problem in a special case." ***
+  * See also refs/DIGEST_ggsw26_2607.08516.md and the repository's own
+    notes/vanishing_sums_literature_verdict.md, which identify the m = 1, k = 4
+    case as the ADDITIVE ENERGY of the subgroup.
