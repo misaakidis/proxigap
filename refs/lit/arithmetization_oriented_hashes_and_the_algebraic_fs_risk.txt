@@ -278,3 +278,178 @@ LOCAL   refs/lit/_pdf/{acgklrs19_algebraic_cryptanalysis_stark_friendly,
             2026/150, 2025/950 — C49 (survey-level only; see L2)
             Coster–Joux–LaMacchia–Odlyzko–Schnorr–Stern, low-density subset sum,
             for §2's density 0.40 vs threshold 0.94 — C50
+
+================================================================================
+APPENDIX — THE 2024–2026 ATTACK WAVE  (discharges C48 and C49)
+================================================================================
+  [ACL25]  Bariant et al. — THE ALGEBRAIC CHEAPLUNCH: EXTENDING FREELUNCH
+           ATTACKS ... BEYOND CICO-1; ePrint 2025/2040
+  [BBJBH25] Bak, Bariant, Jazeron, Bœuf, Hostettler — ETHEREUM POSEIDON
+           BOUNTIES; ePrint 2026/150
+  [LZ25]   — BREAKING POSEIDON CHALLENGES WITH GRAEFFE TRANSFORMS AND
+           COMPLEXITY ANALYSIS BY FFT LOWER BOUNDS; ePrint 2025/950
+  [Vit26]  Vitto — SLIPWAY: ACCESSING FINITE SUBSPACE TRAILS IN POSEIDON;
+           ePrint 2026/1579
+  [Sin26]  Singh et al. — FROM ROUND SKIPPING TO S-BOX SKIPPING; ePrint 2026/1692
+  [X26]    — BEYOND LINEAR SUBSPACE TRAILS: NONLINEAR SUBSPACES FOR GRÖBNER
+           BASIS ATTACKS; ePrint 2026/1792
+LOCAL   refs/lit/_pdf/{acl25_cheaplunch, poseidon_bounties_2026-150,
+        poseidon_graeffe_2025-950, slipway_2026-1579, sbox_skipping_2026-1692,
+        nonlinear_subspaces_2026-1792}.pdf.  Abstracts read; [BBJBH25] §1 read.
+
+--------------------------------------------------------------------------------
+B1. *** THE CONTEXT NOBODY IN THIS CORPUS HAD RECORDED: THE ETHEREUM FOUNDATION
+    RUNS A POSEIDON BOUNTY TOO ***
+--------------------------------------------------------------------------------
+  [LZ25] abstract: "To encourage security research, THE ETHEREUM FOUNDATION
+  ANNOUNCED A BOUNTY PROGRAM IN NOVEMBER 2024 FOR BREAKING THE POSEIDON
+  CHALLENGES, i.e. solving the CICO ... problems for ROUND-REDUCED Poseidon
+  constructions ... details our approach for solving several challenges VALUED AT
+  $20000 IN TOTAL."
+  [BBJBH25] is the companion write-up ("Ethereum Poseidon bounties", INRIA/DGA/
+  Télécom SudParis, January 2025).
+  *** SO THE SAME FOUNDATION THAT RUNS THE PROXIMITY PRIZE [Fou25] ALSO RUNS A
+  POSEIDON CICO BOUNTY, ANNOUNCED FIFTEEN MONTHS EARLIER.  BOTH TARGET AN
+  ASSUMPTION THAT DEPLOYED ETHEREUM PROOF SYSTEMS REST ON AND NEITHER IS PROVED.
+  ROUND 530's THESIS — THAT THE ROM ASSUMPTION ON THE CHALLENGE HASH IS SILENTLY
+  LOAD-BEARING — IS *EXACTLY* THE JUNCTION OF THE TWO PROGRAMMES.  That is a
+  strong framing sentence and it is entirely factual. ***
+
+  THE CICO DEFINITION, for the record ([BBJBH25] Def 1):
+    for a permutation f : F_p^t → F_p^t and k < t, CICO-k asks for x ∈ F_p^t with
+    THE LAST k COORDINATES OF BOTH x AND f(x) EQUAL TO ZERO.
+  AND POSEIDON's SHAPE: an SPN over F_p with S-box x ↦ x^d, gcd(d, p−1) = 1
+  (d the smallest such integer), following the HADES strategy — R_F/2 FULL
+  rounds, then R_P PARTIAL rounds (a single power map on a single state element),
+  then R_F/2 full rounds.  *** "External rounds protect Poseidon against
+  STATISTICAL attacks while internal rounds cheaply increase the degree of the
+  permutation to PREVENT ALGEBRAIC ATTACKS."  The partial rounds are the cheap
+  degree, and they are what every attack below goes after. ***
+
+--------------------------------------------------------------------------------
+B2. [ACL25] CHEAPLUNCH — AND IT IS THE ONE THAT MATTERS MOST FOR ROUND 530
+--------------------------------------------------------------------------------
+  "The security of many arithmetization-oriented (AO) hash functions depends on
+  the hardness of CICO problems ... with notable advances in Gröbner basis and
+  resultant-based attacks, *** yet PROGRESS HAS MAINLY BEEN LIMITED TO CICO
+  PROBLEMS RESTRICTED TO A SINGLE OUTPUT.  In this work, we build on the
+  'FREELUNCH METHOD' of Bariant et al. (Crypto 2024) that constructs Gröbner
+  bases 'for free' in this particular case, AND EXTEND IT TO CICO PROBLEMS WITH
+  MULTIPLE OUTPUTS. *** More precisely, we consider tools for solving WEIGHTED
+  POLYNOMIAL SYSTEMS ... new polynomial modelings, more efficient methods for
+  computing the initial Gröbner basis under certain assumptions, and improved
+  complexity estimates for the change of ordering step, derived from TIGHTER
+  UPPER BOUNDS ON THE IDEAL DEGREE."
+  APPLIED TO Poseidon, Neptune and XHash8, "where our assumptions are
+  EXPERIMENTALLY VERIFIED, AND THEORY MATCHES PRACTICE"; for Griffin and
+  ArionHash the assumptions are not verified, "leaving us with improved, YET
+  LOOSE, upper bounds."
+  *** AND THE FENCE, WHICH MATCHES ROUND 530's OWN: "While OUR RESULTS DO NOT
+  THREATEN THE SECURITY OF ANY FULL-ROUND HASH FUNCTION, they provide new
+  insights into the security of these primitives UNDER MORE GENERAL CICO
+  PROBLEMS." ***
+
+  *** WHY THIS IS THE CLOSEST TECHNICAL RELATIVE OF ROUND 530 §1.  Round 530's
+  grinding problem is NOT CICO-1: the target is a SET of size 3^{64}, entering the
+  system through 64 auxiliary ternary variables and one linear coupling.  In
+  CheapLunch's vocabulary that is a MULTI-OUTPUT, WEIGHTED polynomial system —
+  precisely the generalisation CheapLunch builds, and precisely where FreeLunch
+  alone does not reach.  SO:
+    - §1's table SHOULD cite [ACL25], not only [BBLP24].  FreeLunch is the
+      single-output method; Round 530's system is multi-output by construction.
+    - CheapLunch's "WEIGHTED polynomial systems" and "tighter upper bounds on the
+      IDEAL DEGREE" are the right technical handles for §4's C(spare), and they
+      give the criterion a concrete form: C(spare) is the change-of-ordering cost
+      for the weighted system, bounded by the ideal degree.
+    - AND IT SUPPLIES THE HONEST STATUS: an experimentally verified, theory-
+      matches-practice method for exactly this shape of problem, WHICH STILL DOES
+      NOT THREATEN ANY FULL-ROUND HASH. *** ***
+
+--------------------------------------------------------------------------------
+B3. THE REST OF THE WAVE — WHAT EACH ADDS
+--------------------------------------------------------------------------------
+  [Sin26] "FROM ROUND SKIPPING TO S-BOX SKIPPING" (2026/1692) — the largest
+    concrete progress in the set.  "We present GSR, a generalized S-BOX SKIPPING
+    GADGET that absorbs a single initial full round and t − 2k partial rounds
+    WITHOUT INCREASING THE POLYNOMIAL DEGREE ... By restricting the subspace of
+    the total constraints satisfying solutions, INDEPENDENT TO THE ROUND-CONSTANTS
+    AND MDS MATRIX SELECTION, the distinguisher EXPENDS INPUT DEGREES OF FREEDOM
+    TO LINEARIZE the internal state transitions where the dense algebraic mixing
+    usually occurs.  This maps a computationally infeasible polynomial system
+    into a BOUNDED, LOW-DEGREE IDEAL PARAMETERIZED BY k FREE VARIABLES."
+    Result: a probability-1 distinguisher over t − 2k + 1 rounds, and
+    *** "experimental solutions to the CICO-1 problem over 28 OUT OF 31 ROUNDS
+    and CICO-2 over 25 OUT OF 31 ROUNDS in the setting set by the Ethereum
+    Poseidon initiative." ***
+    ==> *** "EXPENDS INPUT DEGREES OF FREEDOM TO LINEARIZE" IS ROUND 530 §3's
+        "OUTPUT FREEDOM" READ FROM THE INPUT SIDE.  SAME CURRENCY, OTHER END OF
+        THE PERMUTATION.  The independence from round constants and MDS choice is
+        the part that should worry a designer: it is not a bad-parameter
+        accident. ***
+  [X26] "BEYOND LINEAR SUBSPACE TRAILS" (2026/1792) — extends the linear
+    subspace-trail framework to NONLINEAR subspaces via "a PARAMETRIC MACAULAY
+    MATRIX METHOD ... transforms the search for algebraic constraints that reduce
+    degree growth into the problem of SOLVING A PARAMETRIC SYSTEM", giving longer
+    trails that suppress degree growth over more internal partial rounds.
+  [Vit26] SLIPWAY (2026/1579) — addresses the REACHABILITY problem that the other
+    subspace-trail work leaves open: "Such trails exist for EVERY linear layer,
+    but their existence DOES NOT BY ITSELF EXPLAIN how a constrained family can
+    pass through the preceding full rounds and enter them WITHOUT FIRST ACQUIRING
+    HIGH DEGREE."  It constructs a constrained input family AND a round-constant-
+    dependent MDS matrix TOGETHER so the family survives the four initial full
+    rounds into a chosen trail.  *** NOTE THE HYPOTHESIS: it CHOOSES the MDS
+    matrix.  That is a design-time weakness result, not an attack on a fixed
+    deployed instance — a distinction [Sin26] explicitly does not need. ***
+  [LZ25] GRAEFFE TRANSFORMS (2025/950) — *** THE COUNTERWEIGHT, AND IT CUTS
+    AGAINST THE WHOLE WAVE. ***  Applies the Graeffe transform to univariate
+    polynomial solving for interpolation attacks, solving several EF challenges,
+    "improv[ing] 2^13 and 2^{4.5} times in wall time and memory".  BUT:
+    *** "For all challenges we solved, THE COST OF MEMORY ACCESS TURNS OUT TO BE
+    AN ESSENTIAL BARRIER, WHICH MAKES THE SECURITY MARGIN MUCH LARGER THAN
+    EXPECTED.  We actually PROVE that the memory access cost for FFT GROWS AS THE
+    4/3-POWER of the input size, up to a logarithmic factor.  This indicates THE
+    COMMONLY USED PSEUDO-LINEAR ESTIMATE MAY BE OVERLY CONSERVATIVE.  This is
+    very different from multivariate equation solving whose main bottleneck [is
+    elsewhere]." ***
+    ==> *** A PROVED LOWER BOUND SHOWING THE STANDARD COST MODEL *UNDERSTATES*
+        REAL ATTACK COST FOR THE FFT-BASED ROUTE.  Any bit-count in Round 530's
+        §4 that assumes pseudo-linear FFT is therefore optimistic FOR THE
+        ATTACKER, i.e. conservative for the defender.  THAT IS A POINT IN THE
+        ROUND'S FAVOUR AND IT SHOULD BE CITED: the criterion C(spare) < 2^spare
+        should be evaluated in a MEMORY-AWARE cost model, and doing so makes the
+        algebraic route look worse, not better. ***
+
+--------------------------------------------------------------------------------
+B4. WHAT THE APPENDIX ADDS, AND THE SHAPE OF THE HONEST CLAIM
+--------------------------------------------------------------------------------
+  W1. *** THE EF RUNS BOTH PROGRAMMES.  Proximity Prize [Fou25] and the Poseidon
+      CICO bounty (announced November 2024, $20k+ paid out).  Round 530 sits at
+      the junction — it is the observation that the second programme's
+      assumption is load-bearing for the first's protocol layer.  A factual,
+      strong framing sentence. ***
+  W2. *** CITE [ACL25], NOT ONLY [BBLP24], FOR §1's TABLE.  FreeLunch is
+      single-output; Round 530's target is multi-output by construction, which
+      is exactly what CheapLunch generalises to, using WEIGHTED polynomial
+      systems and IDEAL-DEGREE bounds.  Those are the right technical handles
+      for §4's C(spare). ***
+  W3. THE STATUS OF THE FIELD, IN ONE LINE: CICO-1 solved to 28/31 rounds and
+      CICO-2 to 25/31 in the EF challenge setting [Sin26]; multi-output CICO
+      now has a theory-matches-practice method [ACL25]; and NONE OF IT THREATENS
+      A FULL-ROUND INSTANCE.  *** THAT IS THE SENTENCE TO WRITE.  It is neither
+      alarmist nor complacent, and every clause is citable. ***
+  W4. *** THE COST-MODEL POINT IS UNDERAPPRECIATED AND FAVOURS THE ROUND.
+      [LZ25] proves FFT memory access grows as n^{4/3}, so the pseudo-linear
+      estimate is "overly conservative" — i.e. real attacks cost MORE than the
+      standard model says.  Evaluating C(spare) memory-aware strengthens the
+      criterion. ***
+  W5. A DESIGN-TIME/DEPLOYMENT DISTINCTION WORTH CARRYING: [Vit26] chooses the
+      MDS matrix, [Sin26] does not ("independent to the round-constants and MDS
+      matrix selection").  *** ONLY THE SECOND KIND BEARS ON A FIXED DEPLOYED
+      INSTANCE.  Round 530 §6's table is about deployed instances, so it should
+      cite the second kind. ***
+  W6. LIMITATION, RESTATED SHARPLY: this appendix reads SIX abstracts.  It
+      establishes WHAT IS BEING ATTACKED AND HOW FAST THE FIELD MOVES — eight
+      papers in fifteen months — and it establishes the two framing facts (the
+      EF bounty; the multi-output gap CheapLunch closes).  *** IT ESTABLISHES NO
+      COMPLEXITY ESTIMATE, AND L2's WARNING STANDS: ANY CONCRETE MARGIN QUOTED
+      FROM THIS LITERATURE WILL BE STALE BY SUBMISSION.  STATE THE CRITERION. ***
