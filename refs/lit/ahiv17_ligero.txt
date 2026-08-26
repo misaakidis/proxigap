@@ -1,0 +1,48 @@
+================================================================================
+[AHIV17]  Ames, Hazay, Ishai, Venkitasubramaniam — LIGERO: LIGHTWEIGHT SUBLINEAR
+          ARGUMENTS WITHOUT A TRUSTED SETUP
+================================================================================
+TIER 3 — Spine A (second ring).  Cited for its Appendix A, not for the protocol.
+STATUS  NOT LOCAL.  Appendix A's statement is reproduced in full in [Hab25] §2
+        (Lemma 1), which IS local and read.
+
+BIB
+  @inproceedings{AHIV17,
+    author = {Scott Ames and Carmit Hazay and Yuval Ishai and
+              Muthuramakrishnan Venkitasubramaniam},
+    title  = {Ligero: Lightweight Sublinear Arguments Without a Trusted Setup},
+    booktitle = {ACM CCS 2017}, pages = {2087--2104}, year = {2017},
+  }
+
+WHAT IS CITED FROM IT
+  1. *** THE COLLINEARITY LEMMA (App. A) — the final step of most CA theorems. ***
+     As stated losslessly for general linear codes in [Hab25] Lemma 1:
+       given a linear code C over domain D, functions f_0, f_1 : D -> F_q,
+       gamma in (0,1), and codewords p_0, p_1 in C with
+       Delta(p_0 + z p_1, f_0 + z f_1) <= gamma for all z in a set S,
+       if |S| > ceil(gamma n) + 1  then  Delta([p_0,p_1],[f_0,f_1]) <= gamma.
+     PROOF IN ONE LINE: c_z(x) - f_z(x) = (p_0(x)-f_0(x)) + z(p_1(x)-f_1(x)) is a
+     NONTRIVIAL LINEAR FUNCTIONAL in z, so each disagreement position kills at
+     most one challenge.
+     Used as the last step in [BKS18], [BCIKS20], [Hab24], [GKL24], [Zei24],
+     [BCHKS25].
+  2. *** [ABF26] Theorem 4.8: any linear code, delta <= delta_min(C)/3:
+     eps_mca = eps_ca <= (n delta + 1)/|F|. ***  The oldest positive MCA bound.
+  3. [BCHKS25] Thm 1.14 (with [RZ18], [BKS18]): for gamma < delta/3,
+     a >= gamma n + 1 gives zero-loss correlated agreement — and [BCHKS25]
+     Cor 1.4 matches this bound, hence it is OPTIMAL on its range.
+
+LIMITATIONS
+  L1. delta_min/3 is a very small radius — far below unique decoding for
+      high-rate codes.
+  L2. Not read here; quote through [Hab25] Lemma 1 or [BCHKS25] Thm 1.14.
+
+RELATION TO THE_PROOF
+  * *** THE COLLINEARITY LEMMA IS THE PUBLISHED SIBLING OF §2¾'s BRIDGE, and the
+    comparison is the cheapest way to make §2¾ legible.  Both rest on the same
+    observation — the bad-challenge condition is a nontrivial linear functional
+    in gamma.  [AHIV17] counts positions and gets |S| <= e+1; the bridge computes
+    the ratio and gets EXACTLY ONE bad challenge gamma_S, with
+    Bad(L) = image(S |-> gamma_S) an EQUALITY.  See hab25_*.txt §7. ***
+  * Theorem 4.8 is the floor of the positive ladder; quote it as the starting
+    point of the historical chain.
