@@ -3265,6 +3265,23 @@ and explicit.**
 **(iv) The certificate architecture**:
 > ### per-prime certificate = **Pell-rank order clause** (2-part of ord_p(η̄), one exponentiation) + **finite Pell box** avoiding `𝔭₈` (`p | αH_m + βP_m` divisibilities) + **finitely many small-odd-prime checks** (B156's `p' ≤ m`, the 641-role) + **one Fermat-quotient nonvanishing** (mod-`p` face of B160's `Ψ₃`). Every clause literal Pell/Proth arithmetic at the floor. *Fence*: the pushforward is a SCREEN (necessary, not sufficient — information is lost going down); the exact per-prime decision remains the conductor-256 computation; the box's exact contents = remaining bookkeeping. ⟨R559⟩
 
+**B163 · THE SINE CALCULUS — one function, three laws; everything since R544 compiles into it;
+Pell = the fold's norm law, Proth = domain-generation, odds = the unit indices** `[P; verified]`
+*(R560, consolidation)*
+> ### `s(a) := 1 − ζ_n^a` (the domain's SINE; `|σ(s(a))| = 2 sin(πa/n)`), under: **L1 (chart, prime 2)** `v(s(a)) = 2^{v₂(a)}`, norm shadow `|N(s(a))| = 2^{2^{v₂a}}`; **L2 (fold, the distribution relation)** `s(a)s(a+h) = s(2a)` ⟺ `N_{n/h}(s(a)) = s_h(a)` for odd `a` — **sines norm to sines, index preserved, angle doubled**; **L3 (dynamics, the odds)** `σ_b(s(a)) = s(ba)`. Units = the odd sine ratios (`s(a)/s(1)` unit ⟺ `a` odd); `η = ζ₈^{-1}`-twist of `s(3)/s(1)` = `sin(3π/8)/sin(π/8)`. The three laws = R554's three primes acting on ONE function.
+
+**Fits**: PELL = L2's norm side at the floor (ladder = the ratio powered; ladder-prime law ⟺ `η
+mod p` IS a domain point — membership); PROTH = generation (`a^{(p−1)/2} ≡ −1` exhibits a
+generator of the 2-Sylow = the domain); ODDS = one parity mechanism (odd = new/invertible: unit
+ratios L1, new part B158, dynamics L3); TIV = a ternary sine combination vanishing mod `p` — a
+sine collision. **Compilation table** (R560 §3): antichain/pinning = L1; sheet split = L2
+backwards; base camp = L2 iterated; good reduction = L1's norm shadow; circular = sine products;
+odd machine = L3 vs Newton; κ-ladder = L3 against L1; theta twists = L2's half-index; margin
+`3 < 4` = the archimedean face (`|s|` an actual sine). **Roadmap** (R560 §4): open = the
+eigenline residue (three instruments, now sine-table statements) + two finite conductor-256
+computations + the assembly write-up (now the longest pole) + the paper (spine fixed, B149).
+The complication is vocabulary, not structure. ⟨R560⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
