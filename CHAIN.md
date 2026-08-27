@@ -3345,6 +3345,22 @@ Moore-free primes); **the 3-ONLY LAW** (auxiliary support is always {3}) is the 
 that would close the cascade at every conductor at once — measured exactly at the model, open in
 general. ⟨R563⟩
 
+**B167 · THE 3-ONLY LAW CONFIRMED AT CONDUCTOR 32 (43M encodings); `j = 3` CLOSED AT CONDUCTOR
+64, ALL MASSES** `[P + finite certificates]` *(R564)*
+**(i) The filter** `[P-backed]`: B156(a) (auxiliary primes ≤ mass) makes {2,3,5,7,11,13}-
+smoothness of `N` a rigorous necessary screen: all `3^{16} − 1` conductor-32 encodings tested in
+**3.9 s** (incremental embedding evaluation, ~100 flops each) → 81,914 survivors → exact
+both-ways divisibility:
+**(ii) The census**:
+> ### **65,728 ambiguous = 62,336 CIRCULAR + 3,392 auxiliary with odd support EXACTLY {3}** — `5, 7, 13` and the MOORE-FREE `11` never occur. The 3-only law holds exhaustively at conductors 16 AND 32; with the mod-3 collapse the cascade closes: residue sheets at 32 forced circular.
+
+**(iii) THEOREM** `[P + certificate]`:
+> ### **`e_3(U) ≠ 0` for every pair-free `U ⊂ μ_{64}`, every mass.** Lucas + sieve + parity + B148 (`m = 6`) + `m ≥ 10`: pure branch ⟹ conductor-32 cell ⟹ impossible (B166's theorem); small sheets dead; mixed ⟹ both sheets in the census ⟹ **the `E_3`-join over masses {10..30}: ZERO matches** (empty before `O_3`). `j = 3` closed at two full conductors; the machine reduced ~`10^{14}` configurations to a 65K census and an empty join — the rigidity does exponential work, the computation witnesses it.
+
+**(iv) Terminal plan**: conductor 256 needs (a) the **3-only law as a theorem** (Moore
+certificates + the four `±3^t` primes at heavy mass) and (b) the **circular family parametrized**
+(sine products, L2-telescoped) instead of enumerated — structured tasks, not searches. ⟨R564⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
