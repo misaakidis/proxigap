@@ -3325,6 +3325,26 @@ support + strictly-unflat moments (GM 4) + B164's floor/sign data; remaining = e
 auxiliary set (finite, conductor 256) then the Prouhet endgame (L2 telescopes sine-product
 sheets through `E_3 = O_3 = 0`). ⟨R562⟩
 
+**B166 · THE AUXILIARY SET COMPUTED; THE CASCADE CLOSES AT MODEL SCALE; `j = 3` CLOSED AT
+CONDUCTOR 32, ALL MASSES — the first full-conductor closure of an odd cell** `[P + exhaustive]`
+*(R563; four scripts, all exact)*
+**(i) Terminal screen** `[P]`: at sheet conductor 128 the Moore-free (3-covered) auxiliary primes
+`p ≤ 64` are exactly **{11, 19, 43, 59}** (the `±3^t` residues); all others face the full Moore
+rank; each auxiliary prime needs sheet mass ≥ `p` (B156(a)) — light sheets face only {5, 7}.
+**(ii) Complete ambiguity census at conductor 16** `[exhaustive, 6560]`: 1248 ambiguous = **1088
+circular (Prouhet, every weight) + 160 auxiliary with odd norm part EXACTLY `3⁴`** (32 wt-3, 128
+wt-6):
+> ### **the only auxiliary prime realized is 3**; `p = 5, 7` never occur (Moore empirically confirmed); with B165's mod-3 collapse: **the cascade closes — residue sheets are forced CIRCULAR at the model scale.**
+
+**(iii) THEOREM** `[P + finite certificate]`:
+> ### **`e_3(U) ≠ 0` for every pair-free `U ⊂ μ_{32}`, every mass.** Lucas (`m ≡ 3`) + R550 sieve (`m ≡ 0`) + R551 parity (`m` odd) + B148 (`m = 6`) + this round (`m = 10, 14`): pure branch dies on capacity, small sheets dead (B153(v)), mixed ⟹ both sheets ambiguous (R551) ⟹ census pairs — **356,352 tested, zero solutions of `E_3 = O_3 = 0`.** The machine reduced 8.2M configurations to 356K structured pairs; the certificate runs in seconds.
+
+**(iv) Template + conjecture**: the same procedure decides `n = 64` (sheet census at 32,
+feasible) and the terminal conductor (obstructions: census size + the four heavy-sheet
+Moore-free primes); **the 3-ONLY LAW** (auxiliary support is always {3}) is the one statement
+that would close the cascade at every conductor at once — measured exactly at the model, open in
+general. ⟨R563⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
