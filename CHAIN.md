@@ -3463,6 +3463,24 @@ by reflection) simultaneously.
 Levers unspent: mirror-parity across the two components (twists `ζ^{±1}` asymmetric); Kummer/
 Bernoulli identification of the `κ`-sums. The law not yet proved. ⟨R571⟩
 
+**B174 · THE DEFECT-STRATA CALCULUS: Dirichlet-kernel sheets, the collapse
+`Λ(D_α) = ζ^{2j+c}s((α−1)c)s((α+1)c)/s(c)⁴`, the `Δ`-invariant — the law reduced to explicit
+sine identities** `[P as marked]` *(R572; pure derivation)*
+**(i)** `[P]` Odd-mass circulars are RATIO WORDS (pure products decode to even mass); leading
+family = the DIRICHLET KERNELS `D_α(c) = s(αc)/s(c)` (mass α, decode = arithmetic progressions;
+α = 3 is the `u`-family).
+**(ii) Collapse identity** `[P exact]`: `(1−ζ^{αc})² − ζ^{(α−1)c}(1−ζ^c)² = s((α−1)c)s((α+1)c)` ⟹
+> ### `Λ(ζ^jD_α(c)) = ζ^{2j+c}·s((α−1)c)s((α+1)c)/s(c)⁴` — the Fermat quotient of a kernel sheet is its NEIGHBORING SINE PAIR over `s(c)⁴`; with L2, every kernel-sheet quantity is an explicit sine-rational.
+
+**(iii) The `Δ`-invariant** `[P]`: `Δ = Λ − e₂∘decode mod 3`; `Δ(s(c)) ≡ 0` (sines `Δ`-flat);
+`Δ(ζ^ju_c) ≡ −ζ^{2j+3c}/s(c)²` ⟹ the `E`-condition for a `u`-sheet is sharp:
+**`e₂(B)·s(c)² ≡ −ζ^{2j+3c−1} (mod 3)`** — partner moment × sine² = exact torsion. `Δ` filters
+the defect strata by word complexity.
+**(iv) Proof program**: (1) classify odd-mass circulars (conjecture: kernel-generated; census
+weights match), (2) kernel-pair insolvability via the collapse manipulations ((3,7)/(5,5)
+templates), (3) even-mass merge/cancel calculus. The law — hence Route B — not yet proved; the
+reduction is to explicit finitely-generated families. ⟨R572⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
