@@ -3424,6 +3424,25 @@ tautologically or satisfiably — the ×2/×3 core is GLOBAL; Route B's one-roun
 orbits). **(iv) For Route A**: the terminal join is now TRIPLE-FILTERED (circular tower +
 Ψ-ratio integrality + `L`-congruence) — orders of magnitude smaller. ⟨R568⟩
 
+**B172 · THE MOD-3 INCOMPATIBILITY LAW: over circular sheets the two residue congruences are
+each satisfiable mod 3 but NEVER simultaneously — the eigenline residue dies at the tower's own
+prime** `[measured exhaustively, two scales, two cross-validated implementations; CORRECTION
+owned]` *(R569)*
+**(i) Correction**: the earlier buggy run's "mod-3 E₃-stage empty" was FALSE (gcdex unpacking bug
+⟹ silent skips; caught by the value-set diagnostic `|T∩V| = 32`); B166/B167 unaffected (verified
+independent). **(ii) THE LAW**:
+> ### `e₃(A) ≡ −ζe₁(A)e₂(B) (mod 3)` alone: 128 matches at conductor 16, 9,728 at 32; the PAIR (adding `e₃(B) ≡ −ζ⁻¹e₂(A)e₁(B) mod 3`): **ZERO at both scales, every residue split — individually possible, jointly impossible.** Not the pure Λ-ratio (that has 4096 matches at 32); not quadratic characters (both sides diagonal; χ(ζ) = −1 per component preserves diagonality): precisely the JOINT realization incompatibility.
+
+**(iii) Why fundamental**: mod 3, `σ₃` = Frobenius and `L` is word-linear ⟹ the whole residue at
+`p = 3` is a finite statement in `𝔽_{3^d} × 𝔽_{3^d}` (linear functional on the sine-word lattice
+vs the quadratic moment map) — the ×2/×3 core, which resisted every place-by-place reduction,
+IS visible at the tower's own prime — in the equations' JOINT refusal. *The tower is protected by
+its own prime*: B161's Fermat-quotient certificate layer carries the char-0 rigidity.
+**(iv) What it buys**: proved ⟹ Route B UNCONDITIONAL (terminal `j = 3` and the odd residues
+close at every conductor, no computation); unproved ⟹ a mod-3-only per-conductor certificate
+(orders cheaper; already re-derives the 16/32 closures). Next: prove the law (the finite-field
+joint obstruction) — the last step of Route B. ⟨R569⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
