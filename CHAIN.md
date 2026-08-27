@@ -3481,6 +3481,240 @@ weights match), (2) kernel-pair insolvability via the collapse manipulations ((3
 templates), (3) even-mass merge/cancel calculus. The law — hence Route B — not yet proved; the
 reduction is to explicit finitely-generated families. ⟨R572⟩
 
+**B175 · THE POLYNOMIAL DICTIONARY and the BALANCED-COLOURING obstruction: `F(t)F(−t) = G(t²)` is
+the fold, `A²−uB² = G` is Pell in one line; vanishing = an EXTERIOR-POWER symmetry; and `s=1` is a
+Krawtchouk root ⟺ `m = 2j` — why the middles are the hard cells** `[P as marked; verified]` *(R573)*
+**(i) Dictionary** `[P; symbolic m ≤ 5]`: with `F(t) = ∏(1+tz_i)`, `F(t)F(−t) = G(t²)`,
+`G(u) = ∏(1−uz_i²)` = the **fold**; splitting `F(t) = A(t²)+tB(t²)` gives **`A² − uB² = G`** (B49/B169's
+Pell, one line); **pair-free ⟺ `gcd(F(t),F(−t)) = 1` ⟺ `G` squarefree**; `Res(A,B) = ±∏(z_i+z_k)`
+(B150(ii)). `e_j` sits in `A` for even `j`, `B` for odd — B158(i)'s new/old split is the parity of a
+coefficient index. B149(iv)'s `Res` valuation is L1 applied termwise to `t_i+t_k = −ζ^{x_k}s(x_i−x_k+h)`.
+**(ii) The mechanism** `[P]`: **pair-free ⟺ `spec(D) ∩ −spec(D) = ∅`; `e_j(U) = 0` ⟺
+`spec(Λ^jD) = −spec(Λ^jD)`** — the configuration maximally negation-asymmetric, its `j`-th exterior
+power asked to be maximally negation-symmetric.
+**(iii) Two counting-free corollaries** `[P; 778/778]`: `e_j = 0` ⟹ every `j`-subset product of `πU`
+occurs an **even** number of times (square-doubling, "vanishing = descending" exact); and
+`C(m−1,j−1)` odd ⟹ `Σx_i` even (a **sign** constraint from a product, not a sum).
+**(iv) The obstruction** `[P]`: an odd cut `S` with `|A_iΔB_i ∩ S|` odd ∀i ⟹ `M` survives K1;
+existence needs `[t^j](1−t)^{|S|}(1+t)^{m−|S|} = 0`. In `u = m−2s`: `K_1 = u`, `K_2 = (u²−m)/2`,
+`K_3 = u(u²−3m+2)/6`.
+> ### `s=1` is a root ⟺ **`m = 2j`** (checked `j<40`, `m<200`) — *the middles*; `K_j` is ODD in `u` for odd `j`, so at even mass the half-split always balances: **the residue (`j=3`, `m ≡ 2 (4)`) is exactly the locus where this obstruction is vacuous by parity**. `j=2`: a root ⟺ `m` a perfect square; `j=3`: ⟺ `m` even or `3m−2` square. `K_j(0;m) = C(m,j)`: **Lucas and K1 are one polynomial**, read at `s=0` and at all `s`.
+⟨R573⟩
+
+**B176 · THE ODD LADDER DERIVED FROM THE ANTIPODE ALONE: `[t^j]∏(1+t(1+w)^{x_i}) ≡ 0` in
+`𝔽₂[w]/(w^h)` — B158(iii)'s ring with no `(φ,Γ)` imported; L1 and κ are LUCAS' BINARY CONTAINMENT;
+the residue collapses to one symmetric function** `[P as marked; verified]` *(R574)*
+**(i)** `[P; 778/778, and a real filter]` Matched `j`-subsets have equal sums mod `2^r` for every
+`r ≤ k−1`, so every fibre mod `h` is even; over `ℤ/h` the group ring is `𝔽₂[t][y]/(y^h−1) =
+𝔽₂[t][w]/(w^h)`:
+> ### `e_j(U) = 0` ⟹ `[t^j]∏_i(1 + t(1+w)^{x_i}) ≡ 0` in `𝔽₂[w]/(w^h)`. Kills 78,342 of 79,262 non-vanishing configurations — a filter, not a formality.
+**(ii) The mechanism of odds** `[P; two lines]`: `[w^d](1+w)^x = C(x,d) = 1` iff `d ⊆ x` in binary.
+So `v(g_i) = 2^{v₂(x_i)}` — **L1 IS Lucas' binary containment** — and odd `d` needs an odd address, so
+**pure lifts kill the odd part** (B158(i)) in one line.
+**(iii) The rungs** `[P]`: `[t^j][w^d]P = Σ_r C(m−r,j−r)[w^d]e_r(g)`; rung 0 = `C(m,j)` (Lucas), rung 1
+= `e·C(m−1,j−1)`, rung 3 contains `T₃ + e·B₁` = **B159(iii)'s measured κ**, derived not measured.
+**(iv) The residue** `[P; m ≤ 22]`: for `j=3`, `m ≡ 2 (4)`, `C(m−1,2)` and `C(m−2,1)` are even, so the
+whole ladder is **`e_3(g) ≡ 0`** — one symmetric function of the sines-mod-2; leading rung `C(e,3)`,
+so `e ≢ 3 (4)`.
+**(v) CORRECTION (own)** `[REFUTED]`: the round's conjecture `v_𝔮(e_j) ≤ h` is **false** —
+`v = 21 > h = 16` at `n=32, m=10`. ⟨R574⟩
+
+**B177 · THE EUCLIDEAN/GRAPH SIDE: the 2-power circle has NO ODD POLYGONS; the odd sector is the
+MONODROMY of the antipodal double cover** `[P as marked; one CONJECTURE, refuted in B178]` *(R575)*
+**(i) Two bipartitions** `[P]`: the matching graph splits by the **top bit** of the subset sum (R544's
+criterion as bipartite balance); the ring `C_n` splits by **address parity**, and the fold collapses
+that bipartition — *what the fold destroys is exactly the odd part*.
+**(ii) K1 as an odd circuit** `[P for survival]`: an odd cut on `D_i = A_iΔB_i` ⟹ survival; survival
+requires the binary matroid of the `D_i` to have no odd circuit (for `|D_i| = 2`, literally
+non-bipartiteness).
+**(iii) Trigonometry** `[P]`:
+> ### every vanishing sum in `μ_{2^k}` is a union of antipodal digons — **no odd polygon closes** (an equilateral triangle needs a cube root of unity). **Lucas = "an odd polygon cannot close."** The pair divisor is the vanishing locus of a cosine.
+**(iv) The ring** `[P as identification]`: `C_n → C_h` is a **double cover** with deck group the
+antipode; `ι`-even = even frequencies (descend), `ι`-odd = **antiperiodic**, half-integer harmonics —
+B158(ii)'s theta line concretely, and **the units are the antiperiodic modes**.
+**(v) CONJECTURE** (refuted in B178): `C(m−1,j−1)` even and `C(m,j) ≡ 2 (4)` ⟹ every matching dies.
+⟨R575⟩
+
+**B178 · SURVIVAL IS AN ODD-DROP RATIONAL POTENTIAL; B177's criterion REFUTED; K1 is the `d=1` rung
+of a DENOMINATOR LADDER** `[P + REFUTED as marked]` *(R576)*
+**(i)** `[P]`
+> ### `M` survives K1 ⟺ ∃ `y ∈ ℚ^m` with `⟨v_i,y⟩` an **odd integer** for every matched pair — an additive potential with odd drops. (`w(ker ∂) ⊆ 2ℤ`, `ker ∂` saturated hence a direct summand, so `w/2` extends and `d = w−2u` is all-odd and kills `ker ∂`.)
+The balanced transversal is the integral case; the odd cut is `y = χ_S`.
+**(ii) REFUTATION** `[measured]`: "odd cut ⟹ survives" is proved (0 counterexamples in ≈2200); the
+converse is **false** — K1-survivors with no odd cut: **5/1500** at `(6,3)`, **1/6000** at `(8,2)`,
+where `K_2(·;8)` has no integer Krawtchouk root at all. **B177(v) dies on the cell it was aimed at.**
+**(iii) What the survivors are** `[P as derivation]`: survival without an odd cut ⟹ the potential needs
+an **even denominator** ⟹ the configuration is pinned to **quarter-points** — exactly B148(iii)'s
+measured survivors. *The gap is torsion, not a hole.*
+**(iv) The denominator ladder** `[M]`: both `(8,2)` K1-survivors found are killed by **K3′**, at minimal
+denominators `d = 3` and `5`. **K1 is the `d=1` rung; the odd-cut/Krawtchouk condition reads only that
+rung.** Over 26,000 random matchings of `G_{8,2}`: `g`-distribution `{1:5996, 2:1, 3:3}`, K1 kills
+99.98%. `(8,2)` — B148's named first open cell — looks closable with the existing catalog; the fence
+was enumeration, not the lemmas.
+**(v) Cross-validation** `[M]`: an independent implementation gives **52.4%** K1-killed on 3000 random
+`(6,3)` matchings against B148's exhaustive **51.88%**. ⟨R576⟩
+
+**B179 · THE ANTICHAIN AND THE ODDS ARE THE SAME BLINDNESS: the ultrametric Hadamard equality in
+closed form, and ODD POINTS HAVE NO DEPTH** `[P; verified 3985/3985]` *(R577)*
+**(i)** `[P]` With `g_i = (1+w)^{x_i}+1`, depths `L_1 ≤ … ≤ L_m`, `S_r = L_1+…+L_r`, `L` the `r`-th
+smallest, `a = #\{<L\}`, `b = #\{=L\}`:
+> ### `v(e_r(g)) = S_r` ⟺ `C(b, r−a)` is **ODD** — B149(iv)'s "equality iff the leading matrix is nonsingular over `𝔽₂`, decided by Lucas", written out on the generators the odd machine uses. Verified: equality held 2506×, strictly-deeper 1479×, **0 failures**.
+**(ii) The identification** `[the item's point]`: an even address survives a fold and lands deep; an
+odd address does not.
+> ### The even points spread through the tree at **distinct depths**, where the antichain separates them instantly; the **odd points all pile up at the shallowest level**, tied by construction — and a tie is what the antichain cannot adjudicate. *The fold cannot see odd because odd is what the fold destroys; the antichain cannot see odd because odd has no room to fall.*
+**(iii)** `[P; 1247/1247]` Specialising to the maximal tie (`a=0`, `b=e`, `r=3`) gives `v = 3 ⟺ C(e,3)`
+odd — **exactly B176(iv)'s leading rung**. ⟨R577⟩
+
+**B180 · THE COSET ROUTE LANDS ON B170; the sub-`h` world is BOOLEAN; a SUPPLY-vs-DEMAND count; and
+the MIRROR LEVER IS SPENT** `[P + REFUTED as marked]` *(R578)*
+**(i) Cosets characterised** `[P]`: `e_j ≡ 0` on `ζH` ⟺ within each `H^⊥`-class of `j`-subsets,
+`Σζ^A = 0`. **The naive coset lemma is FALSE twice**: the antipodal divisor is *not* inside the
+vanishing locus (verified `m=5`, all `j`), and `(1,ω,ω²)` at `j=1,m=3` is a torsion coset with no
+antipodal pair. Corrected form: every torsion coset in `\{e_j=0\}` either forces two coordinates
+antipodal **or contains no point with all coordinates 2-power roots of unity**.
+**(ii) THE FINDING** `[P; symbolic m = 3…6]`: Newton's universal identity
+`e_1³ − 3e_1p_2 + 2p_3 = 6e_3`, with `p_2 = e_1(πU)` the **fold** and `p_3 = σ_3(e_1)` the **twist**:
+> ### `x³ − 3x·D(x) + 2σ_3(x) = 6e_3` — **B170(I) verbatim, in three lines.** The coset route is not a shortcut past the terminal system; it *is* it, seen from the geometry side. Conductor-uniform by construction; **not** mass-uniform (Laurent is per-variety).
+**(iii) Boolean** `[identification]`: the sub-`h` ring is `𝔽₂[w]/(w^h)` where `−1 = 1`, so **B160(iii) is
+not a limitation of technique — it is `−1 = 1`**; pair-free ⟺ `U ∩ (U+h) = ∅`, symmetric ⟺ `U = U+h`;
+**ternary = Boolean + sign**, and the residue is the first question `𝔽₂` cannot state (the `ℤ/4` lift
+is `Ψ_3 = w_2`, B173(ii)).
+**(iv) Supply vs demand** `[heuristic; numbers exact]`: vanishing demands `C(m,j)/2` relations in one
+coset of the relation lattice (index `d ≤ n`); supply ≈ `V/d`. Demand `~m³`, supply `~m⁶/n`, so the
+count bites when `m³ ≲ 3n`. Ratios at `j=3`: mass 6 dies at every conductor ≥ 32, and **mass 10 dies
+at conductor 256** (0.77) — the first residue mass at the terminal conductor. Rigorous form =
+Littlewood–Offord: *too spread to cancel, or too structured to be allowed* (the structured side is
+B148(iii)'s quarter-points).
+**(v) MIRROR SPENT** `[REFUTED]`: `x ↦ −x` acts by `g ↦ g/(1+g)`; testing ladder+mirror against ladder
+gives **256/256 and 512/512** — no constraint, because inversion is conjugation and
+`σ_{−1}(e_j) = e_{m−j}/e_m`: **the mirror is B147's palindrome, already spent.** §IV's "mirror-parity"
+lever is struck in its global form; the component-level version at Witt level 2 is untested. ⟨R578⟩
+
+**B181 · FROM THE HORIZON, BY THE FOLD: the horizon configuration IS a binary word, the squaring map
+erases it exactly, and the LOST BIT is the GLOBAL ANTIPODAL FLIP** `[P; verified h = 2,4,8]` *(R579)*
+**(i)** `[P]` At the horizon the mass is maximal, so the configuration takes **one leaf per sibling
+pair**: `z_c = ε_c ζ^c`, `ε_c = ±1`, `c < h` — a binary word of length `h`, and nothing else.
+**(ii)** `[P; verified]` Since `ε² = 1`,
+> ### `F(t)F(−t) = ∏(1 − t²ζ_h^c) = 1 − t^{2h}` — **the same for all `2^h` sign words.** Hence the Pell relation is explicit, `A² − uB² = 1 − u^h`, and its solutions **are** the configurations: `2^h` splittings of the `h` factors between the conjugate halves. B164(iii)'s Hilbert-90 line and B169's Pell tower at the top level, with nothing hidden.
+**(iii) The accounting** `[P]`: the global flip sends `F_ε(t) ↦ F_ε(−t) = A(t²) − tB(t²)`, so **`A` is
+invariant and `B` changes sign**:
+> ### the even readouts lose exactly the global-antipodal-flip bit; the odd readouts carry it. Measured: distinct even parts `2^{h−1}`, distinct odd parts `2^h` (`h = 2,4,8`) — **that is the only collapse**. Hence `j=2` fell to the teleport (it lives in `A`) and `j=3` is the residue (it lives in `B`, the fold's kernel).
+**(iv) CORRECTION (own)** `[REFUTED]`: "all `j`-subset sums repeat ⟹ the folded set is `h/2`-symmetric"
+— **false**, 16 of 24 counterexamples at `m=10, j=3`, and 192/192 at `(8,4)`. Replaced by an exact
+classification at `h=16,j=3,m=10`: **a full parity class plus two points of the other class differing
+by a multiple of 4** (24/24; predicted count `2×12 = 24`), i.e. in tree language *one entire half of
+the tree plus two leaves sharing a quarter-subtree* — **completeness, not symmetry**, and
+self-similar. ⟨R579⟩
+
+**B182 · THE TOWER IS A TOWER OF SQUARE ROOTS; at the horizon FRI is SILENT; and CIRCULARITY (B168)
+falls out of a norm equation in TWO LINES** `[P; verified h = 4,8,16]` *(R580)*
+**(i) The recursion** `[P]`: `even² − u·odd² = fold`, so the odd half is a **square root** of the even
+half and **the lost bit is its sign**. `rigid(k)` ⟸ `rigid(k−1)` (even half, by folding) + *the square
+root does not degenerate* (odd half); base two points. Degeneracy = the two branches coincide, the
+fibre has one point, the bit does not exist — B149(iii)'s `μ_2`-torsor as a statement.
+**(ii) FRI silent at the horizon** `[P; one line each; verified 65,536 words]`: for even `k` with
+`n ∤ k`, `p_k = 0` (the geometric sum telescopes, `(ζ^k)^h = 1`); for odd `k`, `p_k = σ_k(x)`
+(`ε^k = ε`). So the folded readout **vanishes identically** and every rung is a polynomial in the
+single trace `x`. Rungs: `e_1 = x`, `e_2 = x²/2` (so **`j=1` and `j=2` are the same one line** — why
+B152 cost five lines), `6e_3 = x³ + 2σ_3(x)`.
+**(iii) CIRCULARITY IN TWO LINES** `[P]`: assume `x³ = −2σ_3(x)`. Depth: `3v(x) = h + v(x)` ⟹
+`v_𝔮(x) = h/2` exactly. Norm: `N(x)³ = 2^hN(x)` ⟹ `|N(x)| = 2^{h/2}` ⟹ **no odd prime factor**. Hence
+> ### `(x) = 𝔮^{h/2}` — the trace is a unit times a power of the sine. **That is circularity, B168, from a norm equation in two lines, with no mod-3 collapse and no ternary-coefficient argument.** Two independent roads to the same gate.
+**(iv)** The horizon residue then reads: *can an element with all coefficients `±1` be a unit times
+`(1−ζ)^{h/2}`?* — `x` is a **Littlewood polynomial at a root of unity**. ⟨R580⟩
+
+**B183 · THE HORIZON FOLD, ON THE WORD: halving the sign word proves UNIQUE DECODING in two lines;
+index 2 in one line; and index 3's brackets are EXACTLY B172's congruence pair**
+`[P; verified h = 4,8,16]` *(R581)*
+**(i) The split** `[P]`: `T(W) = T(W_even) + ζ·T(W_odd)` with `ζ² = ζ_h`, each half a horizon word one
+level down, and `\{1,ζ\}` a basis over the smaller ring.
+**(ii) THEOREM** `[P; two lines]`:
+> ### `T(W) ≠ 0`, and `W ↦ T(W)` is **injective**. *(Induction: base a one-letter word has trace `±1`; step, the two components are determined separately, so vanishing forces both halves to vanish and equality forces both halves equal.)* **Unique decoding at the horizon, every level, with no Newton, no defects, no valuations, no Lucas, no matchings.**
+**(iii) The other rungs** `[P; verified]`: `F(t) = F_A(t)F_B(ζt)` gives
+`e_2(U) = [e_2(A)+ζ_he_2(B)] + ζ·[e_1(A)e_1(B)]` — the `ζ`-bracket is a **product of two nonzero
+elements of a domain**, so **`e_2 ≠ 0` in one line, with no teleport**; and
+`e_3(U) = [e_3(A)+ζ_he_1(A)e_2(B)] + ζ·[e_2(A)e_1(B)+ζ_he_3(B)]`, whose brackets give
+> ### `e_3(A) = −ζ_h e_1(A)e_2(B)` and `e_3(B) = −ζ_h^{−1}e_2(A)e_1(B)` — **exactly B172's two congruences.** The terminal system is the index-3 bracket pair of this recursion: a second, independent derivation, and any proof of B172 closes the recursion too.
+**(iv) CORRECTION (own)** `[REFUTED]`: reducing index `j` to "the `j`-fold products are pair-free"
+fails at `U = \{0,1,2,3\}` on the 8-point circle (`A=\{0,1\}, B=\{2,3\}` disjoint, opposite products),
+and is not marginal — the `j`-products are pair-free in **0** of 1792 pair-free configurations at
+`n=16`. *The error: replacing the global matching condition by a local one because the local one
+recurses.* ⟨R581⟩
+
+**B184 · INDEX 3 CLOSED AT THE HORIZON, every conductor; and the correction that three maps were
+sharing the name FOLD** `[P; verified]` *(R582)*
+**(i)** `[P]` The constant coefficient of `e_3` collects exactly the triples with `a+b+c = 2h` (sign `+`)
+and `= h` (sign `−`), since `3 ≤ a+b+c ≤ 3h−6`. So it is a sum of `N_h + N_{2h}` terms each `±1`, and
+> ### its **parity is independent of the sign word**: `N_h + N_{2h} = (h−1)(h−2)/6 = C(h,3)/h = (2^k−1)(2^{k−1}−1)/3` — a product of two odds over the odd 3, hence **ODD**. So the coefficient is odd, hence nonzero: **`e_3(U) ≠ 0` at the horizon, every conductor.**
+Verified for all 16 / 256 / 65,536 words at `h = 4,8,16`; closed form odd through `k = 19`.
+**(ii) CORRECTION (own)**: three maps had been sharing the name *fold*. The **squaring map** destroys
+one bit per level (all `2^h` horizon words square to `1−t^{2h}`, B181(ii)); the **FRI fold** (even/odd
+split of the locator, degree-halving — the fold of the ledger's gap telescoping, CHAIN §1964's
+"half-length locator") and the **word split** both **preserve**.
+> ### Every attempt in this arc that reasoned through the **squaring map** failed and had to; the proofs went through the moment an **even/odd split** was used. The squaring map makes rigidity *necessary*; the splits are what can *prove* it. *The telescoping fold is the preserving one — which is what it needs in order to bind, and is flagged for audit.*
+**(iii) Terminology fixed**: **level** = fold depth; **rung `a`** = the ledger's gap (§0.3, `s = κ+a`),
+invariant under the fold; **index `j`** = which coefficient. Earlier rounds of this arc said "rung `j`"
+for index `j`. ⟨R582⟩
+
+**B185 · THE HORIZON IS RIGID AT EVERY INDEX, every conductor — symbolic, by the NEGATION INVOLUTION
+and the ALL-ONES WORD** `[P]` *(R583)*
+**(i)** `[P]` A subset reaches the constant coordinate exactly when its address-sum is `≡ 0 (mod h)`,
+contributing `±1`; so the coefficient's parity is `N(h,j) = #\{A ⊆ ℤ/h : |A| = j, ΣA ≡ 0\}` — **the same
+for all `2^h` sign words.**
+**(ii) THEOREM** `[P; symbolic]`: negation `A ↦ −A` is an involution on that set, so `N(h,j)` has the
+parity of the negation-symmetric subsets. A fixed `A` is a union of pairs `\{a,−a\}` plus possibly `0`
+and `h/2`; its sum is `(h/2)[h/2 ∈ A]`, so `h/2 ∉ A`; then `0 ∈ A` iff `j` is odd and `p = ⌊j/2⌋`. Hence
+> ### `N(h,j) ≡ C(h/2 − 1, ⌊j/2⌋) \pmod 2`, and `h/2 − 1 = 2^{k−1}−1` is **ALL ONES**, so by Lucas every such binomial is odd for `⌊j/2⌋ ≤ h/2−1`, i.e. `j ≤ h−1`. **Therefore `e_j(U) ≠ 0` for every `1 ≤ j ≤ h`, every conductor, every horizon configuration — the horizon corner is CLOSED.**
+(`j = h` is the full product, a unit; consistently `C(h/2−1,h/2) = 0`.) Supersedes B184(i) (`j=3`) and
+B183(ii)–(iii) (`j = 1,2`). Equivalent packaging: `Σ_j N(h,j)t^j ≡ (1+t)^{h−1} \pmod 2`.
+**(iii) What it rests on**: negation reduces the sum over all subsets to the antipodally-paired ones,
+whose sums cancel by construction — **the signs never enter** — and `2^{k−1}−1` all ones is the same
+fact as B176(ii)'s binary containment and B179's tie-breaker. *The 2-power circle is rigid at the
+horizon because the number of antipodal cells, minus one, is all ones.* ⟨R583⟩
+
+**B186 · INTERIOR MASS, SYMBOLICALLY: `e_j(S) = 0` is a BASIS statement; indices `1` and `m` close at
+every mass; Frobenius descends to Lucas; and the horizon is the UNIQUE affine-invariant support**
+`[P as marked; M exhaustive h = 8,16]` *(R584)*
+**(i) Self-similar split** `[P]`: address-parity splitting sends a pair-free configuration at level `k`
+to **two pair-free configurations at level `k−1`** with masses summing to `m`, and
+`F(t) = F_A(t)F_B(ζt)` holds verbatim. So the induction is **on the level, all masses at once**, base
+trivial.
+**(ii) Basis** `[P]`: in `R = 𝔽₂[w]/(w^h)`, `f_s = (1+w)^s` is both a **homomorphism** `ℤ/h → R^×` and
+an **`𝔽₂`-basis** (Pascal unitriangular), so `e_j(S) = Σ_{|A|=j}f_{ΣA}` is a sum of basis elements:
+> ### `e_j(S) = 0` ⟺ **every value of `ℤ/h` is hit an even number of times by the `j`-subset sums** — B176(i)'s ladder condition, now seen to be exactly the coordinate parities. Hence `j = 1` (distinct basis elements) and `j = m` (a single basis element) **close at every mass, with no argument.**
+**(iii) Frobenius descent** `[P]`: `e_j(S)² = e_j(2S)` on the half-size circle, and squaring has kernel
+`(w^{h/2})`, so `v_w(e_j(S)) ≥ h/2 ⟺ e_j(2S) = 0`. Iterating bottoms at `C(m,j) ≡ 0 (2)` — **Lucas as
+the floor of the descent**, confirmed: no measured failure has `C(m,j)` odd.
+**(iv) Affine symmetry** `[P]`: the bad set is a union of orbits of `x ↦ ux+v` (`u` odd); that group is
+transitive, so
+> ### **the horizon (`S = ℤ/h`) is its unique invariant support** — which is why B185's negation involution exists there and nowhere else.
+**(v) Reach** `[M; exhaustive]`: some coordinate parity is odd in **1020/1024** (`h=8`) and
+**523,724/524,288** (`h=16`) of (support, index) pairs. The failures are exactly `2 | e_j` — a descent
+condition, not a wall — and include the residue cell `(10,3)` (24/8008). ⟨R584⟩
+
+**B187 · THE ANTICHAIN GIVES THE DEPTH EXACTLY: `v_𝔮(e_j) = min_s(h·v₂(b_s)+s)` with NO ties; the
+ladder's step count is a formula; and the VERDICT — the ladder decides, it cannot prove**
+`[P; verified 2100 configs, n = 16,32,64]` *(R585)*
+**(i) Where the signs enter** `[P]`: with `u_s = s + hε_s`, `E = \{s : ε_s=1\}`, and `ΣA = qh+r`,
+`δ_r = Σ_{ΣA ≡ r(h)}(−1)^{⌊ΣA/h⌋+|A∩E|}`. **Level 0 is sign-free** (mod 2 all signs are 1, so
+`δ_r ≡ N_r` — which is why B185/B186 are provable on the support alone); **level 1 is the first level
+that sees the signs**, through `|A∩E| \bmod 2` (B177's odd-cut functional). *B160(iii)'s sign-blindness,
+B180(iii)'s Boolean observation and the `𝔽₂ → ℤ/4` lift, in one line.*
+**(ii) THE FORMULA** `[P]`: expanding `e_j = Σ_s b_sq^s` in `q = 1−ζ` (so `b_s = ±Σ_rC(r,s)δ_r`, the
+`s`-th Hasse derivative of the coefficient polynomial at `X=1`), the term `b_sq^s` sits at depth
+`h·v₂(b_s)+s`, and **these depths are pairwise distinct** (a tie forces `s = s'`):
+> ### `v_𝔮(e_j) = min_{s<h}(h·v₂(b_s) + s)`, the minimum always uniquely achieved — the strong antichain with no hypothesis at all. **Lucas is the `s=0` term** (`b_0 = C(m,j) − 2·(count above the half)`). Hence the digit ladder's step count is a **formula**, `min_s v₂(b_s)`, not a search.
+**(iii) THE VERDICT** `[structural]`: termination is bounded — `min_s v₂(b_s) ≤ log₂C(m,j)` — but that
+routes through `|N(e_j)| ≥ 1`, which **presupposes `e_j ≠ 0`**.
+> ### Six exact reformulations (the `𝔽₂[w]/(w^h)` ladder, parity as a subset-sum count, the basis statement, the Frobenius descent, the signed-count form, the depth formula) and **none supplies an inequality**, because the inequality they need is equivalent to the conclusion. **The digit ladder is a complete decision procedure with a computable stopping rule; it is not a proof, and no further change of coordinates will make it one.**
+**What breaks the circle**: a bound on `v₂(b_s)` derived *directly* from the integers
+`b_s = ±Σ_rC(r,s)(P_r − P_{r+h})`. At the horizon that is B185 for `s=0`; off the horizon B186(iv)
+shows the involution is unavailable and no substitute exists.
+**(iv) CORRECTIONS (own)**: `v_𝔮(e_j) ≤ h·v₂(C(m,j))` is **false** (`b_0 ≡ C(m,j)` only mod 2;
+`v = 26 > 16` at `n=32,j=4,m=8`); and **"one halving suffices" (`4 ∤ e_j`) is CONJECTURAL**, margin
+`26/32` at the only stress-tested scale — the same shape and grade of evidence as B176(v), which was
+refuted. ⟨R585⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
