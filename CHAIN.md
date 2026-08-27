@@ -3305,6 +3305,26 @@ indices).
 congruences; terminal instance = conductor 256. Next: bound circular-moment masses via L2 +
 flatness; the two finite computations; the assembly. ⟨R561⟩
 
+**B165 · CIRCULAR MOMENTS BOUNDED: the MOD-3 COLLAPSE closes the classification's own loophole;
+the cascade forces sheets toward PROUHET; the archimedean face = signed additive energy with
+pinned GM** `[P as marked]` *(R562; three identities verified)*
+**(i) Mod-3 collapse** `[P]`: `C_A ≡ −x²`, `C_B ≡ −ζ_hy² (mod 3)` ⟹ on the residue (C's = 2·unit,
+never in `𝔭₃`):
+> ### **both sheet encodings are 3-CLEAN** — B156(c)'s worst loophole (Frobenius-free ambiguity at the tower's own prime) is closed by the machine's own cofactor. Also unconditional: `C_A ≡ C_B ≡ 0 (mod 2)` (freshman collapse `p₂(A) ≡ x²`) — circularity content lives ENTIRELY at the odd places.
+
+**(ii) The cascade** `[P]`: residue ⟹ each sheet's `𝔟` supported on {odd `p ≤ mass`, `p ≠ 3`,
+3-covered or Moore-defective} — explicit finite set per conductor; **if per-prime checks empty
+it, sheets are forced CIRCULAR = ternary sine-products (Prouhet)** — the endgame becomes one
+parametrized family.
+**(iii) Archimedean face** `[P as marked]`: GM of `|τC_A|²` pinned at exactly 4; **flat moments
+die** (Kronecker ⟹ monomial ⟹ mass ≤ 3); the AM is exact Parseval data whose fourth moments are
+**SIGNED ADDITIVE ENERGIES** (`Σ|τx|⁴ = φ·E^±(A)`, verified `‖x²‖² = E^±(A)`) — additive
+combinatorics as identities; honest vacuity: AM-GM cannot force odd primes (wrong direction) —
+its role = flat-kill + energy bookkeeping. *Status*: residue = 3-clean sheets + finite auxiliary
+support + strictly-unflat moments (GM 4) + B164's floor/sign data; remaining = empty the
+auxiliary set (finite, conductor 256) then the Prouhet endgame (L2 telescopes sine-product
+sheets through `E_3 = O_3 = 0`). ⟨R562⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
