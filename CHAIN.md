@@ -3378,6 +3378,24 @@ Remaining for terminal `j = 3`: parametrize the circular family (conjecturally t
 sine-products) + the join on the parametrization; the cascade serves every odd `j` wherever
 B154/B155 produce ambiguity. ⟨R565⟩
 
+**B169 · THE CIRCULAR FAMILY PARAMETRIZED: a TOWER OF PELL CONICS over the base camp;
+conspiring pairs; the terminal join reduced to a torus-orbit algorithm** `[P; verified 6233/6233]`
+*(R566)*
+**(i) THEOREM (Pell-conic tower)**: ternary splits componentwise; `x` circular ⟺ the component
+pair lies on `X² − ζ_hY² = w_h^e·unit` with circular value (`N_{n/h}(x) = x_0² − ζ_hx_1²`; ideal
+equality exact; verified 6233/6233 — *correction owned*: the twist is the COMPONENT level's own
+root `ζ_h`, not `ζ_q`); solutions of each conic = ONE orbit of the norm-one Pell torus
+`T_h = {(a,b): a² − ζ_hb² = 1}` (Hilbert 90):
+> ### circular(`n`) = ternary points of finitely many Pell-torus orbits over circular(`h`) — a recursion terminating at the floor's Pell ladder (B162). The terminal circular family = a five-level tower of Pell conics over `η`'s ladder.
+
+**(ii) Measured structure at 32** (62,336 circular): 66% both-components-circular; **27%
+CONSPIRING PAIRS** (components individually non-circular, odd parts cancelling in the Pell form —
+a quadratic-residue condition on `ζ_h` mod the shared primes); 4% mixed; 2×1088 pure lifts =
+exactly the conductor-16 census twice (tower self-consistency ✓).
+**(iii) Terminal join algorithm**: generate circular(64), circular(128) by torus orbits (height-
+boxed segments), then the `E_3`-lookup join — finite, structured, not run; alternative: kill the
+join structurally in torus coordinates. ⟨R566⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
