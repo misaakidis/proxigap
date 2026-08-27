@@ -3282,6 +3282,29 @@ eigenline residue (three instruments, now sine-table statements) + two finite co
 computations + the assembly write-up (now the longest pole) + the paper (spine fixed, B149).
 The complication is vocabulary, not structure. ⟨R560⟩
 
+**B164 · THE EIGENLINE RESIDUE COMPRESSED TO ONE NORM QUESTION (the circularity criterion);
+self-similar descent with Wronskian divisibilities; the floor endgame SOLVED; the sign channel in
+closed form** `[P as marked]` *(R561; all identities verified)*
+**(i) Sum companion + product** `[P]`: `u_A + ζ_hu_B = 3p₂(U) − 2(x² + ζ_hy²)`;
+`4ζ_hu_Au_B = (sum)² − (diff)²` — both symmetric functions of the unit pair are explicit
+quadratic moments.
+**(ii) THE CIRCULARITY CRITERION** `[P]`:
+> ### the eigenline residue ⟺ `|N(3p₂ − x² − 3ζ_hy²)| = |N(3p₂ − 3x² − ζ_hy²)| = 2^{φ(h)}` — **both quadratic moments CIRCULAR (sine-products)**. One Diophantine question per conductor: *can both quadratic moments of a mixed pair-free mass-≥10 configuration be sine-products?* The three instruments now aim at this single target.
+
+**(iii) Self-similar descent** `[P]`: splitting `2σ₃(x) = C_Ax` one level:
+`C₀N_{h/q}(x) = 2(σ₃(x₀)x₀ − ζ_q²σ₃(x₁)x₁)`, `C₁N(x) = −2(σ₃(x₀)x₁ − ζ_qσ₃(x₁)x₀)` — **the
+relative norm divides the twisted grand-sheet Wronskians**; ambiguity propagates down the norm
+tower (`σ₃N(x) = N(u_A)N(x)`); at the floor `σ₃` is an INVOLUTION: cocycle
+`v·σ₃(v) = (−1)^{a+m}` (verified) ⟹ solvable ⟺ `a + m` even, solutions = one `v`-twisted
+`ℤ[√−2]`-line (Hilbert 90) — **the floor endgame fully classified** (+ B162's height-boxed Pell
+indices).
+**(iv) The sign channel closed-form** `[P]`: level-`q` components of the difference identity:
+`u₀ − ζ_qU₁ ≡ N(x)`, `u₁ − U₀ ≡ −N(y) (mod 2)`; leading digits `digit₀(U₁) = 1 + [α odd]`,
+`digit₀(u₁) = 1 + [β odd]` — R557's depth-`h` rung by FOLDING DEPTH INTO COMPONENTS.
+*Status*: residue not closed; = (ii)'s circularity question + (iii)'s floor lines + (iv)'s
+congruences; terminal instance = conductor 256. Next: bound circular-moment masses via L2 +
+flatness; the two finite computations; the assembly. ⟨R561⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
