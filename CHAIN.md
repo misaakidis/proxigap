@@ -3408,6 +3408,22 @@ executed); B = structural kill on sine-monomials (`x = w^e·cyclounit`: can ×2'
 empirically). **Odd-program ledger**: `j = 3` closed at ALL conductors ≤ 64; terminal reduced to
 this system; every higher odd cell routes into the same shape via B155. ⟨R567⟩
 
+**B171 · ROUTE B: the Ψ-RATIO THEOREM (residue = one shared element `R`), the FERMAT-QUOTIENT
+LOGARITHM (word-linear on sine-monomials), three new filters — no unconditional kill**
+`[P as marked]` *(R568; 150 configs, all exact)*
+**(i) Ψ-ratio theorem** `[P]`: `Ψ₃(x) − xR = −E₃` and `Ψ₃(y) − ζ⁻¹yR = −ζ⁻¹O₃` IDENTICALLY ⟹
+> ### the residue is exactly `Ψ₃(x) = xR ∧ Ψ₃(y) = ζ⁻¹yR` with ONE shared `R = e₂(A) + ζe₂(B)` — the sheets' Fermat quotients match after encoding-normalization and theta twist; the moment-REALIZATION of `R` is the separate, additive-world condition.
+
+**(ii) The logarithm** `[P]`: `Ψ₃(ab) = a³Ψ₃(b) + b³Ψ₃(a) − 3Ψ₃(a)Ψ₃(b)` ⟹ `L = Ψ₃/z³ mod 3` is
+a HOMOMORPHISM — word-linear on sine-monomials; the residue's mod-3 shadow:
+`L(x)x² ≡ ζL(y)y² (mod 3)` — B161's Wieferich layer as a structural constraint.
+**(iii) Pins**: even-mass circular sheets ⟹ `v(Ψ₃(x)) = v(x)` ⟹ `R` a `𝔮`-unit; sheet masses
+`(α,β) ≡ (0,2)/(2,0) mod 4` — automatically consistent. **Verdict**: every reduction closes
+tautologically or satisfiably — the ×2/×3 core is GLOBAL; Route B's one-round kill NOT achieved
+(not a vacuity theorem — one global idea remains: the `L`-image computation on ternary torus
+orbits). **(iv) For Route A**: the terminal join is now TRIPLE-FILTERED (circular tower +
+Ψ-ratio integrality + `L`-congruence) — orders of magnitude smaller. ⟨R568⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
