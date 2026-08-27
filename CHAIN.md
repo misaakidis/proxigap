@@ -3443,6 +3443,26 @@ close at every conductor, no computation); unproved ⟹ a mod-3-only per-conduct
 (orders cheaper; already re-derives the 16/32 closures). Next: prove the law (the finite-field
 joint obstruction) — the last step of Route B. ⟨R569⟩
 
+**B173 · TOWARD THE MOD-3 LAW: the ARCSINE IDENTITY, the Eisenstein kernel, the Witt
+identification, the explicit component system — PURE PRODUCTS DIE ON THE MASS SIEVE** `[P as
+marked]` *(R571; pure derivation)*
+**(i) Arcsine** `[P, 3 lines]`: `(1−t)³ − (1−t³) = −3t(1−t)` ⟹ **`Ψ₃(s(c)) = −ζ^c·s(c)`
+EXACTLY: `Λ(s(c)) = −ζ^c` — the Fermat-quotient map inverts a sine to its argument point.**
+`L(ζ^j) = L(−1) = 0` (torsion `L`-invisible); `Λ(ζ^jx) = ζ^{2j}Λ(x)`; twisted derivation ⟹
+`Λ(∏s(cᵢ)^{εᵢ}) = x²Σεᵢλ(cᵢ)`, `λ(c) = −ζ^c/s(c)²` — **the weight-2 Eisenstein/csc² kernel**
+(Kummer's Fermat-quotients-of-cyclotomic-units).
+**(ii) Witt** `[P]`: `Ψ₃ = w₂` (second Witt component of the Teichmüller sum) — the mod-3 layer
+is Witt arithmetic; char-3 Newton drops `e₃` ⟹ `e₃` mod 3 = independent Witt/AS data.
+**(iii) Component system** `[P]`: per `𝔽_q`-component the mod-3 residue =
+`a²Σεκ(c) = (a²−a₂) + ω(b²−b₂) = ωb²Σε'κ(c')`, `κ(c) = ω^c/(1−ω^c)²`; for pure products even
+the fold is multiplicative (`a₂ = ∏(1+ω^{2c})`); the ring condition = both components (swapped
+by reflection) simultaneously.
+**(iv) FIRST STRATUM KILLED** `[P]`:
+> ### pure-product words decode to Prouhet sets of 2-power mass ⟹ `α + β ≡ 0 (mod 4)` — excluded by the mass sieve: **the residue's circular sheets must be collision-DEGENERATE Prouhet words or ratio words — the quasicrystal's defect strata.** The law's remaining content = the defect strata vs the explicit Eisenstein system.
+
+Levers unspent: mirror-parity across the two components (twists `ζ^{±1}` asymmetric); Kummer/
+Bernoulli identification of the `κ`-sums. The law not yet proved. ⟨R571⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
