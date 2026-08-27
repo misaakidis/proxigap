@@ -3396,6 +3396,18 @@ exactly the conductor-16 census twice (tower self-consistency ✓).
 boxed segments), then the `E_3`-lookup join — finite, structured, not run; alternative: kill the
 join structurally in torus coordinates. ⟨R566⟩
 
+**B170 · THE TERMINAL JOIN IN FINAL CLOSED FORM: two equations in two ternary vectors**
+`[P; verified 200/200]` *(R567)*
+> ### **(I)** `x³ − 3xD(x) + 2σ₃(x) = −3ζ_h·x·(y² − D(y))`, **(II)** `y³ − 3yD(y) + 2σ₃(y) = −3ζ_h^{−1}·y·(x² − D(x))` — with `(I) = 6E₃`, `(II) = 6ζ^{−1}O₃` IDENTICALLY: the eigenline residue at any conductor IS this pair; terminal `j = 3` closed ⟺ no ternary solutions at residue masses. All three laws once each: `D` = ×2 substitution, `σ₃` = ×3, ternary = the archimedean face — the ×2/×3-independence question in two variables.
+
+Shallow layer tautological (mod 2: `x² ≡ D(x)` identically ⟹ both equations `0 ≡ 0` — content
+global, per B160/B157); on the residue both encodings CIRCULAR (B168) ⟹ solutions live on the
+Pell-conic tower (B169). **Routes**: A = the torus-orbit computation (B169's algorithm; not yet
+executed); B = structural kill on sine-monomials (`x = w^e·cyclounit`: can ×2's `D` track ×3's
+`σ₃` on sine-monomials while staying ternary at mass ≥ 10? — the closed 32/64 joins say no
+empirically). **Odd-program ledger**: `j = 3` closed at ALL conductors ≤ 64; terminal reduced to
+this system; every higher odd cell routes into the same shape via B155. ⟨R567⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
