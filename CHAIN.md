@@ -3361,6 +3361,23 @@ both-ways divisibility:
 certificates + the four `±3^t` primes at heavy mass) and (b) the **circular family parametrized**
 (sine products, L2-telescoped) instead of enumerated — structured tasks, not searches. ⟨R564⟩
 
+**B168 · THE 3-ONLY LAW PROVED — the classification closes at every conductor; residue sheets
+are CIRCULAR unconditionally; the auxiliary family = the `π₃`-orbits exactly** `[P]` *(R565)*
+**THEOREM**: `x` ternary with `(x)` σ₃-ambiguous ⟹ every odd prime in `N(x)` is 3. *Proof*:
+(i) ambiguity extends the odd part from `ℤ[√−2]` (Galois transitivity of `⟨σ₃⟩` on primes over
+each `𝔓`; `h(√−2) = 1` ⟹ `𝔓 = (π)`); (ii) inert `p` (≡ 5,7 mod 8): `x ∈ pℤ[ζ]` — ternary
+coefficients ≡ 0 mod p: impossible; (iii) split `p = A² + 2B²`: `√−2 = ζ₈ + ζ₈³` (TWO monomials)
+⟹ `x·π̄` has coefficients bounded by `|A| + 2|B| ≤ (1+√2)√p`, yet all divisible by `p`; split
+primes are 3 or ≥ 11, and `(1+√2)√p < p` for `p ≥ 11` ⟹ `x = 0`: contradiction; (iv) `p = 3`
+(bound = p exactly) escapes and is realized by `π₃ = 1 + ζ₈ + ζ₈³` — itself ternary weight 3. ∎
+**No Moore ranks, no per-prime checks, no heavy-sheet exceptions** — the four "Moore-free" primes
+{11,19,43,59} die by (iii).
+> ### COROLLARIES: **residue sheets are CIRCULAR at every conductor** (ambiguous + 3-clean (B165) + the law ⟹ pure `𝔮`-power) — the cascade closes UNCONDITIONALLY, the terminal classification is complete; the auxiliary family = `±ζ^j{π₃, π̄₃}`-orbits exactly (verified 32 = 32 at conductor 16; `N(π₃) = 3^{φ/2}` verified at 16, 32 — every measured auxiliary norm explained); the R563/R564 censuses become corollaries.
+
+Remaining for terminal `j = 3`: parametrize the circular family (conjecturally ternary
+sine-products) + the join on the parametrization; the cascade serves every odd `j` wherever
+B154/B155 produce ambiguity. ⟨R565⟩
+
 **B51 · The certificate kernel is the twisted family kernel** `[P]` The deletion identity on the
 horizon gives `e_j(T̂∖α) ≡ α·e_{j−1}(T̂∖α)`, so the certificate's Block-2 generators are
 **`Φ′_a ≡ α_a·Φ_a`** — the family's, twisted by the diagonal; the functional law holds verbatim
