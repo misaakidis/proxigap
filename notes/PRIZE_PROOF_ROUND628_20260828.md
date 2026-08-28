@@ -24,7 +24,7 @@ The campaign's objects, against [BBHR18a] (FRI), [Hab22] §5 (DEEP-ALI, AIR), [B
 | AIR: one local algebraic relation per row | the three-input adder's carry transition `c_{d+1} = ⌊(b_d + c_d)/2⌋` (R608 §2) | **exact** (`[P]`, R608) |
 | Merkle commitment | the valuation tower: `v = TieMin(a,b) = 2min(a,b) + [a=b]` over the integer coordinates (R586 §2) | **exact — and unconditional** (§6) |
 | **vanishing polynomial `v_Ω`** | *(was missing)* `v_Ω(y) = y^h − 1 = (y+1)^h = w^h` | **supplied, §3** |
-| **the ALI quotient `h = P/v_Ω`** | *(was missing)* **the carry vector `K`** | **supplied, §3 `[P]`** |
+| **the ALI quotient `h = P/v_Ω`** | *(was missing)* **the wrap vector `K`** (§3b; *not* the node carry `κ₂`) | **supplied, §3 `[P]`** |
 | **the DEEP out-of-domain query `z ∉ D`** | *(was missing)* a **node `(g, ρ)` of the dual ball tree** | **supplied, §4–§5** |
 | batching / random linear combination | *(absent, and provably so)* | **impossibility, §6** |
 | soundness error, query count | *(no analogue: the statement is `∀`, not a protocol)* | terminology only |
@@ -71,7 +71,7 @@ divisor has degree `h`, so the "rate" of the linked problem is `1/j`; `j = 1, 2`
 degenerate rates (a degree-`< h` polynomial divisible by `(y+1)^h` is zero), and **`j = 3` is the
 first rate at which the question is not vacuous** — the campaign's terminal `j` is the ALI rate.
 
-> ### **(3b) THE CARRY IS THE ALI QUOTIENT `[P]`.** Divide with remainder over `ℤ`: `Ẽ₃ = v_Ω·Q + δ`, `deg δ < h`. Then the campaign's **carry vector** — `K_r = #\{T : Σ T ≡ r (h), ⌊Σ T/h⌋ odd\} mod 2`, the quantity `Kr` of every kill computation since R610 — **is the image of `Q` in `𝔽₂[ℤ/h]`**: `K_r = Σ_j Q_{r+jh} mod 2`.
+> ### **(3b) THE CARRY IS THE ALI QUOTIENT `[P]`.** Divide with remainder over `ℤ`: `Ẽ₃ = v_Ω·Q + δ`, `deg δ < h`. Then the campaign's **wrap vector** — `K_r = #\{T : Σ T ≡ r (h), ⌊Σ T/h⌋ odd\} mod 2`, the quantity `Kr` of every kill computation since R610 (a *different* element from the node carry `κ₂ = f² + e₂`, which both go by "carry" in the arc's vocabulary) — **is the image of `Q` in `𝔽₂[ℤ/h]`**: `K_r = Σ_j Q_{r+jh} mod 2`.
 
 *Proof.* Write `Ẽ₃ = Σ_{r,q} c_{r,q} y^{r+qh}`. Matching coefficients in `(y^h−1)Q = Ẽ₃ − δ` gives
 `Q_{r+qh} = −Σ_{q'>q} c_{r,q'}`, so `Σ_q Q_{r+qh} = −Σ_{q'} q'·c_{r,q'}`, whose parity is exactly
@@ -84,10 +84,10 @@ method commits to. Two immediate consequences, both simplifications:
 
 - **The socle identity `[P]`.** `Z = 1 + x + … + x^{h−1} = (x^h+1)/(x+1) = w^{h−1}`: the "deep-line
   defect" `λ·Z` of the universal node equation is **not a separate object — it is the top digit of
-  the filtration**, and `σ₃(f) = f·K + λZ` reads `σ₃(f) ≡ f·K (mod w^{h−1})`. *(Verified `h = 4…128`.)*
+  the filtration**, and `σ₃(f) = f·κ₂ + λZ` reads `σ₃(f) ≡ f·κ₂ (mod w^{h−1})`. *(Verified `h = 4…128`.)*
 - **`λ` is a coordinate artefact `[P]`.** In *support* coordinates the node equation is exact with
   no defect at all: Newton mod 2 gives the identity `e₃ = σ₃(f) + f³ + f·e₂` for every `S`, so
-  `e₃ = 0 ⟺ σ₃(f) = f·K` with `K := f² + e₂`, `λ = 0`. *(Verified: 900 random supports at
+  `e₃ = 0 ⟺ σ₃(f) = f·κ₂` with the **node carry** `κ₂ := f² + e₂`, `λ = 0`. *(Verified: 900 random supports at
   `h = 8,16,32`; whole habitat at `h = 16/32/64`.)* The `λZ` of R619–620's **co-form** is the
   complementation constant `1 + |M| + C(|M|,2)`, not a feature of the node.
 - **The selector form `[P]`.** [Hab22]'s division-free preference transfers: with `f = w^v u`,
@@ -141,17 +141,18 @@ inside **one** half-ball `H` of `B`, `H̄ = B \ H` the other half-ball, `t = v�
 > 3. hence the **certifiers are exactly `ρ ≡ 3x (mod 2^{a+1})`, `x ∈ H̄`** — the **ternary shadow of the half-ball the defect avoids**.
 
 *(Verified 32/32, 176/176, 832/832 at `h = 16, 32, 64` and 80/80 sampled at `h = 128`, on each of
-the three clauses independently — `r628_certlaw.py`.)*
+the three clauses independently — `r628_certlaw.py`.* **Clause 1 is R625's theorem; clauses 2 and 3
+were proved in R629** — `notes/PRIZE_PROOF_ROUND629_20260828.md`, `experiments/r629_lemmas.py`.)
 
 This is the campaign's open **value unification** (handoff §IV items 2 and part of 1), as one
 statement with no regimes. Its corollary is a second one:
 
-> ### **THE ROOT COROLLARY `[P from the law; independently verified]`.** Summing the whole window gives `2^{t−a−1} mod 2`, so the **root** certificate (`g = 1`: the sum of all `h` equations — R610's accounting ladder) fires **exactly when `t = a + 1`**, i.e. exactly when the defect pair is *maximally separated inside its half-ball*.
+> ### **THE ROOT COROLLARY `[P; proved in R629 §7]`.** Summing the whole window gives `2^{t−a−1} mod 2`, so the **root** certificate (`g = 1`: the sum of all `h` equations — R610's accounting ladder) fires **exactly when `t = a + 1`**, i.e. exactly when the defect pair is *maximally separated inside its half-ball*.
 
 In closed form the root certificate is two bits and nothing else:
 
 > ### `columns cancel ⟺ C(m−1,2) even` (automatic: R616's mass sieve `m ≡ 1,2 mod 4`); `value = C(m,3)/2 + Q(1)`, where **`Q(1)` is the augmentation of the ALI quotient** — the wrap parity `W = #\{T ⊆ S : ⌊ΣT/h⌋ odd\} mod 2`.
-> On the habitat `C(m,3)/2` is even at every conductor `[measured]`, so **the root kill is the single bit `W`, and `W = [t = a+1]`** `[measured, zero exceptions at four conductors]`.
+> On the habitat `C(m,3)/2` is even at every conductor `[measured]`, so **the root kill is the single bit `W`, and `W = [t = a+1]`** `[proved in R629 §7; measured at four conductors here]`.
 
 And the same dichotomy is visible in the ALI quotient's *depth*, which gives a third equivalent
 form and a new invariant:
@@ -244,9 +245,11 @@ formula.
 - `[P]`: §3's identities (3a), (3b), the socle identity, `λ = 0` in support coordinates, the
   selector form, §4a, §4b's framing, §6a–6c, and the two closed-form parities cited for the
   complement class.
-- `[measured, zero exceptions]`: §4c (equivariance), §5's three clauses, `W = [t = a+1]`,
-  `C(m,3)/2` even on the habitat, the order equivalence and the `\{2,4,5\}` excess profile. Four
-  conductors; `h = 128` sampled (80 members) rather than exhaustive.
+- `[measured, zero exceptions]` **at the time of writing**: §4c (equivariance), §5's three clauses,
+  `W = [t = a+1]`, `C(m,3)/2` even on the habitat, the order equivalence and the `\{2,4,5\}` excess
+  profile. Four conductors; `h = 128` sampled (80 members) rather than exhaustive. **R629 upgraded
+  clauses 2 and 3, `W = [t=a+1]` and the two binomial parities to `[P]`**; the equivariance and the
+  excess profile remain measured.
 - **Correction owned.** This round's first pass reported a spurious "`ord ≥ h` for the full circle"
   from a divisibility test on the wrong root (`c[0]` — divisibility by `y` — instead of the
   coefficient sum — divisibility by `y+1`). Caught by the census cross-check (219 vs 218) before any
