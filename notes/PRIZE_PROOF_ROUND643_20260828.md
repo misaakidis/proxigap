@@ -6,17 +6,24 @@ structural law. Corrects nothing; decompiles everything.
 
 ---
 
-## 1. INVARIANCE ⟹ EIGENVECTOR [P + verified 15/15, 63/63]
+## 1. INVARIANCE + EVENNESS ⟺ EIGENVECTOR [P + verified 15/15 even, 63/63 even]
+
+**CORRECTION (same commit-day, owned):** the first push of this note claimed "every
+invariant element is an eigenvector, 15/15, 63/63" — the script's own output (15/31,
+63/127) refutes it; I had misread a success-only listing. The true law is cleaner:
 
 For `Γ = ⟨σ₃⟩`-invariant `g` (support a union of `⟨3⟩`-orbits): `σ₃(g) = g` collapses the
 defect to
 
-> ### `D(g) = g·(1 + g²)`,
+> ### `D(g) = g·(1 + g²)`, and: **`g` eigen ⟺ `|supp(g)|` even.**
 
-and the invariant sector is automatically **deep** (orbit sums factor through sines:
-`x(1+x²)`, `x(1+x²)(1+x⁸)`, …), so `1+g²` is a monomial modulo `Ann(g)`: **every invariant
-element is a defect-eigenvector.** The two arithmetics in one line: invariance kills the
-3-part of the defect, the depth it forces kills the 2-part (the cubic). No counting.
+Odd size: `ε(g) = 1` makes `1+g²` a non-unit, so `v(D) > v(g)` — never eigen [P, one line].
+Even size: `1+g²` is an invariant **unit**, and it reduces to a monomial modulo `Ann(g)`
+(the invariant sector is deep — orbit sums factor through sines): verified on ALL even
+invariant unions at conductors 8 (15/15) and 16 (63/63); the general monomiality is the
+depth lemma (§6.2). Free orbits are even-sized, so evenness = the two Γ-fixed points
+`{0, m/2}` enter balanced. The two arithmetics in one line: invariance kills the 3-part of
+the defect, depth kills the 2-part.
 
 ## 2. THE NORM ORIGIN [P]
 

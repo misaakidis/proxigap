@@ -1,9 +1,10 @@
 # R643 -- THE MECHANISM: sporadic = Gamma-fixed origin.
 #
-#  (1) [P] For Gamma-invariant g (support a union of <3>-orbits): D(g) = g(1+g^2), since
-#      sig3(g) = g.  The invariant sector is DEEP (orbit sums factor through sines), so
-#      (1+g^2) is a monomial modulo Ann(g):  EVERY invariant element is a defect-eigenvector.
-#      Verified exhaustively: 15/15 orbit unions at conductor 8, 63/63 at conductor 16.
+#  (1) [P] For Gamma-invariant g (support a union of <3>-orbits): D(g) = g(1+g^2), and
+#      g is a defect-eigenvector IFF |supp(g)| is EVEN: odd size makes 1+g^2 a non-unit
+#      (v(D) > v(g), never eigen [P]); even size makes it an invariant unit, monomial mod
+#      Ann(g) (the invariant sector is deep).  Verified exhaustively: 15/15 even unions at
+#      conductor 8, 63/63 at conductor 16 (and 0 eigen among the odd-size ones).
 #  (2) [P] THE NORM ORIGIN: at conductor 8 -- the unique level where sig3 is an involution
 #      (ord(3 mod 2^k) = 2^{k-2}, = 2 iff k = 3) -- the norm q = w*sig3(w) = 1+x+x^3+x^4
 #      (support {0}u{1,3}u{4}, the minimal mixed orbit union) satisfies D(q) = x^4 q via
@@ -57,8 +58,10 @@ for m in (8,16):
                 for s in obs[i]: g^=1<<s
         assert sig3(g,m)==g
         tot+=1
-        if any(D(g,m)==rot(g,e,m) for e in range(m)): good+=1
-    print(f"(1) conductor {m}: Gamma-invariant unions that are defect-eigenvectors: {good}/{tot}")
+        eig=any(D(g,m)==rot(g,e,m) for e in range(m))
+        assert eig==(bin(g).count('1')%2==0), (m, sup(g,m))
+        if eig: good+=1
+    print(f"(1) conductor {m}: invariant unions eigen: {good}/{tot} -- exactly the even-size ones (asserted)")
 
 m=8; w=0b11
 q=mul(w,sig3(w,m),m)
