@@ -16,7 +16,7 @@ zero exact zeros; the flat row reproduces R650's independent run).
 | `ℤ/8×ℤ/4, τ=(0,2)` | mixed | fails (16) |
 | `ℤ/8×ℤ/2², τ=(4,0,0)` | `4 × ℤ[ζ₈]` | fails (64) |
 | `ℤ/4²×ℤ/2, τ=(2,0,0)` | `ℤ[i]`-mixed | fails (32) |
-| `ℤ/4×ℤ/2³, τ=(2,0,0,0)` | `8 × ℤ[i]` | **RIGID** (0 exact zeros over all 840 survivors' complete word spaces; independent random validation running) |
+| `ℤ/4×ℤ/2³, τ=(2,0,0,0)` | `8 × ℤ[i]` | **RIGID** (0 exact zeros over all 840 survivors' complete word spaces; CONFIRMED by an independent ℤ[i]-character implementation: 906,752 random (support, word) pairs, zero exact zeros) |
 
 Every split-antipode model fails (R650). Every model has the same total `ℤ`-rank 16 —
 the sixteen integer conditions are the same in number; only their DISTRIBUTION across
@@ -48,7 +48,9 @@ Rust pattern: the Gaussian corner at order 64 (`ℤ/4×ℤ/2⁴`, quotient censu
 
 1. The Gaussian corner at order 64 (Rust census + kill + exact search) — island or
    accident.
-2. The independent validation run (random supports × full word spaces, background).
+2. ~~The independent validation run~~ — completed: 906,752 random (support, word) pairs
+   through a fully independent `ℤ[i]`-character representation, zero exact zeros. The
+   Gaussian island stands at order 32.
 3. If the island persists: the `ℤ₄`/Kerdock formalization and what carries over
    (Galois ring `GR(4, m)` machinery is the ready-made toolkit).
 4. The failing middles' exact zeros as objects: what code-like structures kill `e₃` in
