@@ -52,9 +52,13 @@ e.g. `j ≡ ±1 mod 8`, where `ord` is smaller — the birth conductors shift ac
 
 ## 5. Open, in order
 
-1. `j = 7` (`7 ≡ −1 mod 8`: `ord(7 mod 2^k) = 2` at EVERY level — the degeneracy never
-   deepens; the mechanism predicts a *structurally different*, possibly larger sporadic
-   sector: the sharpest remaining test).
+1. `j = 7` — **CORRECTION (owned, next round):** the first push said "`ord(7 mod 2^k) = 2`
+   at every level", which is false (`7 ≢ −1 mod 32`). Truth: `v₂(7²−1) = 4`, so `ord = 2`
+   at BOTH 8 and 16, then `2^{k−3}`. The corrected prediction is sharper: at 8, `σ₇` is
+   INVERSION and the norm degenerates to a monomial (`w·σ₇(w) = x⁻¹w²` — the cube germ);
+   the genuine mixed norm `{0,1,7,8}` is born at conductor 16, one level above 3/5's, so
+   the j = 7 norm-family's first both-proper collisions should appear only at `h = 64` —
+   beyond the census. Falsifiable at h ≤ 32: the census should lack a norm-born sector.
 2. The j = 5 classification campaign (the R638–R645 program rerun; the both-odd and
    odd-size sectors are new territory).
 3. Unchanged from the synthesis: base constants as Fermat quotients; fixed-origin
