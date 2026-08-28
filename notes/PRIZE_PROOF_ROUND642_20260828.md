@@ -37,13 +37,21 @@ shifts the twist by 2, so the locus is graded by `c ∈ 2ℤ`.
 | m | eigensets | structure |
 |---|---|---|
 | 8 | 0 | — |
-| 16 | 16 = **2 classes** × 8 translations | size 12; complements `{0, 8} ∪ {±2}`, `{0, 8} ∪ {±6}` |
-| 32 | 32 = **2 classes** × 16 translations | size 12, `v(f) = 8`; **every solution a pure parity lift** `2Z` / `2Z+1` of a conductor-16 solution (twist halving `c ↦ c/2`, `(c−2)/2`) |
+| 16 | 16 = **ONE translation orbit** | size 12; complement `{0, 8} ∪ {±2}` (its translate by 8 shares each twist) |
+| 32 | 32 = **ONE translation orbit** | size 12, `v(f) = 8`; **every solution a pure parity lift** `2Z` / `2Z+1` of a conductor-16 solution (twist halving `c ↦ c/2`, `(c−2)/2`) |
 
-**Constant size 12.** The sporadic family never grows with the conductor: two 12-point
-objects at conductor 16 generate the entire δ-odd pair-sibling family at every conductor by
-iterated parity-lifting (`|S| = 14` forever). This is the strongest form of "sporadic": a
-finite set of objects, not a family per conductor — and it explains mechanically why every
+**CORRECTION (2026-08-28, same day):** the first commit of this note said "2 translation-
+classes × 8/16 translations" — false: the fixed-twist pair are mutual translates by `m/2`
+(translation by `t` shifts the twist by `2t`, so the orbit covers each even twist twice).
+There is **one orbit**. Moreover the orbit is **`σ₃`-invariant** (`D∘σ₃ = σ₃∘D` sends twist
+`c ↦ 3c`; verified: the class is fixed), and the complement `{0,8}∪{±2}` is an
+**almost-difference set**: every nonzero difference occurs exactly twice except `±4` (once)
+— autocorrelation deficiency concentrated at 2-adic scale 2.
+
+**Constant size 12.** The sporadic family never grows with the conductor: **one 12-point
+object at conductor 16** generates the entire δ-odd pair-sibling family at every conductor
+by iterated parity-lifting (`|S| = 14` forever). This is the strongest form of "sporadic": a
+single object, not a family per conductor — and it explains mechanically why every
 matched-depth argument kept finding bounded "cherry slack".
 
 ## 4. THE SPLIT THEOREM AND PURE-LIFT RIGIDITY [P + verified]
