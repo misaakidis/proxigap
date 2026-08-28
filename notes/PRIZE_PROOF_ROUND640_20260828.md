@@ -23,8 +23,8 @@ Every campaign worked at some fixed `k`; the propagation chain moves along the d
 Grandchildren `P, Q, R, T` (classes `0, 2, 1, 3` mod 4) at conductor `h/4`, `p = f_P` etc.,
 carries `V = e₂(P) + ȳe₂(Q)`, `W = e₂(R) + ȳe₂(T)`. In `𝔽₂[ȳ]/(ȳ^{h/4}+1)`, `e₃(S) ≡ 0` ⟺
 
-> `e₃(P) = ȳ[p·e₂(Q) + p·rt + q·W]`   `ȳe₃(Q) = q·e₂(P)·? — as (Eod): q·e₂(P) + ȳe₃(Q) + p·W + ȳq·rt = 0`
-> `e₃(R) = ȳ·r·e₂(T) + r·pq + t·V`   `(Oev): ȳt·e₂(R) + ȳ²e₃(T) + r·V + ȳt·pq = 0`
+> **(Eev)** `e₃(P) = ȳ[p·e₂(Q) + p·rt + q·W]`  **(Eod)** `ȳ·e₃(Q) = q·e₂(P) + p·W + ȳ·q·rt`
+> **(Ood)** `e₃(R) = ȳ·r·e₂(T) + r·pq + t·V`  **(Oev)** `ȳ²·e₃(T) = ȳ·t·e₂(R) + r·V + ȳ·t·pq`
 
 (the four components of §1 at `k = 2`; double-derived — by iterating the sibling split and by
 the class-multiset count — the two agree line by line). **Each grandchild's triple-digest is
