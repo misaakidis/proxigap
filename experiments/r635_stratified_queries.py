@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
-"""R634 -- DIGIT-STRATIFIED FRI QUERIES: the one protocol-side change the digital framing buys.
+"""R635 -- DIGIT-STRATIFIED FRI QUERIES: the one protocol-side change the digital framing buys.
 
-THE QUESTION (user, R634): can the digital framing be turned into a *more efficient*
+ROUND NUMBER.  R634 is taken -- main's R634 is the mod-4 reframing round
+(experiments/r634_mod4.py, notes/PRIZE_PROOF_ROUND634_20260828.md).  This is R635, and it
+adopts that round's vocabulary: ONE valuation v (the DVR at q, uniformizer w = 1 - zeta,
+residue field F2, v(2) = h), with the campaign's "2-adic digit d" being the valuation BLOCK
+v in [dh, (d+1)h).  There is no second filtration direction.
+
+THE QUESTION (user): can the digital framing be turned into a *more efficient*
 SNARK/STARK/ZK protocol, rather than a tighter analysis of the one we already run?
 
 THE ANSWER this script measures.  The digital framing (B1-B5, LANDING_DIGITAL section 4-5) says
@@ -21,15 +27,19 @@ So the domain's own geometry supplies a canonical stratification of the query sp
 classes mod 2^l, i.e. q-adic balls -- and FRI's i.i.d. uniform sampler ignores it.  Sections 2-5
 price replacing it with the STRATIFIED sampler (one query per ball):
 
-  0  WHY THERE IS NO BOOLEAN SHADOW OF THE FFT  [P, exact]: mod q the DFT matrix (zeta^{ij})
-     is the ALL-ONES matrix -- rank 1 over R/q = F_2 -- and the inverse transform has a pole
-     (v_q(1/n) = -k*h, not integral at q).  The transform's whole content is in the digits
-     ABOVE the residue field, and its depth is exactly its cost:
-         v_q(det DFT_n) = sum_{i<j} 2^{v_2(i-j)} = (log2 n) n^2 / 4,
-         so   v_2(det DFT_n) = (n/2) log2 n  =  THE FFT'S BUTTERFLY COUNT.
-     One butterfly, one 2-adic layer.  This is why "do the FFT in booleans on this domain"
-     is not an unexplored idea in the digital framing but a theorem against it -- it is B2
-     (the cause of the vacuity results A15-A18) read as a cost statement.
+  0  WHY THERE IS NO BOOLEAN SHADOW OF THE FFT  [P, exact]: in the residue field the DFT
+     matrix (zeta^{ij}) is the ALL-ONES matrix -- RANK 1 over R/q = F_2 (B2: mod q every
+     domain point is 1) -- and the inverse transform is not integral at q at all
+     (v(1/n) = -k*h, a pole).  Applying R634 section 1's v(zeta^a - zeta^b) = 2^{v_2(a-b)}
+     to the Vandermonde determinant puts the transform's whole content above the residue
+     field, at a depth that is exactly its cost:
+         v(det DFT_n) = sum_{i<j} 2^{v_2(i-j)} = (log2 n) n^2 / 4,
+     and since v(2) = h = n/2 the determinant sits exactly on a digit boundary, at
+         digit(det DFT_n) = (n/2) log2 n  =  THE FFT'S BUTTERFLY COUNT.
+     ONE BUTTERFLY = ONE DIGIT = one full valuation block of length h.  So "do the FFT in
+     booleans on this domain" is not an unexplored idea in the digital framing but a theorem
+     against it -- it is B2, the cause of the vacuity results A15-A18, read as a cost
+     statement.
   2  THE NEVER-WORSE LEMMA  [P, verified exhaustively]: for EVERY bad set B and every s,
         miss_strat(B) <= miss_iid(B) = (1-delta)^s,        equality iff B is equidistributed
      over the strata (AM-GM; for s < L, negative association of sampling without replacement).
@@ -86,10 +96,11 @@ def section_fft():
     print("\n0. NO BOOLEAN SHADOW OF THE FFT -- the transform IS the digits  [P, exact]")
     print("   B2: mod q every domain point is 1, so the DFT matrix (zeta^{ij}) = the ALL-ONES")
     print("   matrix over R/q = F_2: RANK 1.  Nothing of the transform survives to the residue")
-    print("   field.  Its depth there is exactly its cost:")
-    print("\n   claim:  v_q(det DFT_n) = sum_{i<j} 2^{v_2(i-j)} = (log2 n) n^2/4")
-    print("           v_q(2) = h = n/2  (B1)  =>  v_2(det DFT_n) = (n/2) log2 n = butterflies")
-    print(f"\n   {'k':>3s} {'n':>6s} {'v_q(det)':>12s} {'(log2 n)n^2/4':>14s} {'v_2(det)':>10s} {'butterflies':>12s}")
+    print("   field.  Its depth there is exactly its cost (one valuation v, R634 section 1;")
+    print("   digit d = the block v in [dh,(d+1)h), so digit = v / h):")
+    print("\n   claim:  v(det DFT_n) = sum_{i<j} 2^{v_2(i-j)} = (log2 n) n^2/4          [R634 s1 + B3]")
+    print("           v(2) = h = n/2  =>  digit(det DFT_n) = (n/2) log2 n = butterflies")
+    print(f"\n   {'k':>3s} {'n':>6s} {'v(det)':>12s} {'(log2 n)n^2/4':>14s} {'digit(det)':>10s} {'butterflies':>12s}")
     for k in range(2, 12):
         n = 1 << k
         # B3: v_q(zeta^i - zeta^j) = 2^{v_2(i-j)}; the Vandermonde determinant is the product.
@@ -105,7 +116,7 @@ def section_fft():
             check(f"n = 2^{k}", False)
             break
     else:
-        check("v_q(det DFT) = (log2 n)n^2/4 and v_2(det DFT) = butterfly count, k = 2..11", True)
+        check("v(det DFT) = (log2 n)n^2/4 and digit(det DFT) = butterfly count, k = 2..11", True)
 
     # The rank-1 statement, computed rather than asserted: reduce zeta -> 1 in
     # R/(2, q) = F_2[w]/(w), i.e. every entry of the DFT matrix becomes 1.
@@ -118,8 +129,10 @@ def section_fft():
     print("\n   and the inverse transform is not integral at q at all:")
     for k in (10, 16, 20):
         n = 1 << k
-        print(f"      n = 2^{k:2d}:  v_q(1/n) = -{k * (n // 2)} "
+        print(f"      n = 2^{k:2d}:  v(1/n) = -{k * (n // 2)} "
               f"(a pole of order k*h; the forward map is rank 1, the backward map is singular)")
+    print("\n   and one butterfly is one whole digit -- the determinant lands on a block boundary")
+    print("   because det DFT_n = +-n^{n/2} = +-2^{k n/2} is exactly a power of two.")
     print("\n   READING.  The digital framing digitizes POSITIONS, not VALUES.  There is no")
     print("   boolean computation of the FFT hiding under the smooth domain -- B2 forbids it,")
     print("   and B2 is the same theorem that makes every coarse statistic vacuous (A15-A18).")
@@ -484,7 +497,7 @@ def main():
     ap.add_argument("--all", action="store_true")
     args = ap.parse_args()
     todo = args.section or (list(SECTIONS) if args.all else ["fft", "alignment"])
-    print("R634 -- DIGIT-STRATIFIED FRI QUERIES")
+    print("R635 -- DIGIT-STRATIFIED FRI QUERIES")
     print("=" * 78)
     for name in todo:
         SECTIONS[name]()
