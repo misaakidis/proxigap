@@ -8,6 +8,16 @@ colliding parent?*
 
 ---
 
+> ⚠️ **CORRECTED BY R655 — read `PRIZE_PROOF_ROUND655_20260828.md` first.** §§10, 11 and §12's
+> "B152 in one line" measured the **wrong ring**: the prize's configuration at conductor `2h` is a
+> ternary vector of length `h` in `ℤ[ζ_{2h}]`, so pair-freeness is *spent* identifying it with its
+> support and is **not** a further hypothesis on the children. Those sections are **retracted**;
+> §6's "pair-free among them: 0" is a vacuous remark (the **40** in that section is correct and is
+> B166's row). Everything algebraic here — the merge law, `e_j(T) = P_j² + xQ_j²`, node
+> injectivity, the digit interleave, `Λ = D(e₁)`, the `K`-factorisation, the resonance, the size
+> laws, R590's family, the flat-corner contrast — **stands and is re-verified in R655.**
+
+
 ## 0. The frame in four lines
 
 A **node** is a configuration `T ⊆ ℤ/n` in `R_n = 𝔽₂[x]/(x^n−1) = 𝔽₂[w]/(w^n)`, `w = 1+x`, whose
