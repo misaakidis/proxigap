@@ -55,7 +55,23 @@ members with `|S| ≤ 20`; larger skipped). Updated vertices: `K₃ ∋ (1;0), (
 single odd prime (its own, or 3): the odd-prime faces are not auxiliary — at h = 32 they
 are individually sufficient.
 
-## 5. Open, in order
+## 5. THE (G, τ) REFINEMENT — correction and sharpening [owned, same day]
+
+The background phase-boundary sweep returned "exact zeros" even for the row labelled
+`ℤ/16` — apparently contradicting B166. It does not: **the formal-sign model is
+`ℤ[G × ℤ/2]` with a SPLIT antipode `τ`**, not the prize's ring. In the prize,
+`−x^s = x^{s+h/2}`; the sweep's `ℤ/16` example uses `−x²` and `+x^{10}`, which are the
+SAME point of `μ₃₂` — an aliased configuration, illegal under pair-freeness. Measured
+honestly, the sweep says: for `(H × ℤ/2, τ = split)` with `H` any of
+`ℤ/16, ℤ/8×2, ℤ/4×4, ℤ/4×2², 2⁴` — **all five fail** (8/40/24/112/448 exact zeros).
+
+> ### **Rigidity is a property of the pair (group, antipode).** A split `τ` factors the ring as `ℤ[H] × ℤ[H]` and rigidity dies for every `H` measured; the prize lives at `(ℤ/2^{κ+1}, τ = 2^κ)` — the maximally DEEP antipode, where the faithful component `ℤ[ζ_{2h}]` exists. The flat corner has only split antipodes (every involution looks alike), which is the structural reason §2's counterexamples exist there.
+
+The right phase experiment (next): order-32 pairs `(G', τ)` with `τ` deep but `G'` not
+cyclic — `ℤ/8×ℤ/4` with `τ = (4,0)` or `(0,2)` or `(4,2)`, `ℤ/16×ℤ/2` with `τ = (8,0)`,
+etc. — locating rigidity on the (partition, antipode-depth) lattice.
+
+## 6. Open, in order
 
 1. **The rigidity phase boundary** (running): on the partition lattice of abelian
    2-groups of order 16 — `ℤ/16 → ℤ/8×ℤ/2 → ℤ/4×ℤ/4 → ℤ/4×(ℤ/2)² → (ℤ/2)⁴` — where do
