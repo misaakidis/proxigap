@@ -28,23 +28,27 @@ quantitative, its arena settled at rank 128, and a verifier built.
 
 ## II. THE TARGET — one sentence
 
-> ### **THE PARITY DICHOTOMY.** *Every collision has a parity class of `ℤ/h` that is empty or complete in `S`.*
+> ### ~~THE PARITY DICHOTOMY~~ — **REFUTED 2026-08-28 (R638)** by the complete `h = 32` census
+> (all `2^32` supports): **384 of 656 collisions have both parity classes proper.** The dichotomy
+> held at `h ≤ 16` and on the 192-member habitat only for lack of room. Smallest counterexample:
+> `S = ball(0 mod 8) ∪ ball(2 mod 8) ∪ cherry{3,19}`.
 
-Verified on the **complete censuses** at `h = 8` (4/4) and `h = 16` (40/40) — all supports with
-`|S| ≥ 3`, not just the habitat — and on the whole `h = 32` habitat (192/192). Equivalently: one of
-`v(f_e), v(f_o)` is `h` (empty) or `h−2` (complete). It is a statement about the **fold**, not about
-balls: *one fibre of the fold is either untouched or fully occupied.*
+The corrected target (R638 §7):
 
-**Why it is the target.** R637 §1 proves the collision equation splits exactly,
-`σ₃f_e = f_e(E+f_e²)` and `σ₃f_o = f_o(E+f_o²)` with the same `E = e₂(S_e)+e₂(S_o)`; and R637 §3
-proves that *granting the dichotomy* the classification descends exactly, `S_o` complete giving
-`ε(E) = 1` (so `|S_e| ≡ 2,3 mod 4`) and `e₃(A) = |A_e|Z_{od} + |A_o|Z_{ev}` at half conductor with
-`A = S_e/2`. So the dichotomy is the only thing between two proved halves. It subsumes what R627's
-realization theorem was carrying on the layer-3 side; the value-unification half of that target was
-discharged in R629.
+> ### **THE CROSS-CARRY CLASSIFICATION.** *Classify the both-proper solutions of the sibling system
+> `e₃(A) = x̄f_A e₂(B)`, `x̄e₃(B) = f_B e₂(A)` at every conductor (none at `m ≤ 8`; five affine
+> orbits at `m = 16`), and prove the two-digit kill law (`|S| ≡ 2 (mod 4)`, `v(E/2) ≤ 1`) on them.*
 
-**The attack.** R637 §1's corollary: if both `f_e, f_o ≠ 0` then `E+f_e²` and `E+f_o²` are both
-units differing by `f²`, and `|S_e| ≡ |S_o| (mod 2)`. Add the measured `f_e·f_o = 0` (item 3 below).
+What survives of the old section: the exact parity split (R637 §1) is subsumed by the cross-carry
+theorem (R638 §1, exact and tree-local); the descent (R637 §3) is the one-sided reduction of the
+same system, now WITH its inherited cardinality law `|A| ≡ 2 (mod 4)` — omitting that law is why
+shifted targets appeared not to inherit the dichotomy. Safety itself is now verified
+**exhaustively** at `h = 32`: every one of the 656 collisions is killed mod 4 (R638 §4).
+
+**The attack.** The depth-parity matching lemma (R638 §5: both children proper ⟹ `E₂` a unit and
+`v(f_A)+v(f_B)` odd; matching to depth `2·min`), R627's coboundary graded fibers for the
+realizability of `x̄^{-1}τ̄^{a−b}`, and the correlation form of the carry
+`e₂(X) = Σ_d x̄^d·sq(ρ(f_{X∩(X−d)}))`.
 
 ## III. The proved inventory (pointers)
 
@@ -68,15 +72,15 @@ six lines (R629). Handoff items 2 and 3 of the previous handoff: **closed**.
 
 ## IV. Open items, in order
 
-1. **The parity dichotomy** (§II). The campaign's single remaining structural statement for terminal
-   `j = 3`.
-2. **Close the descent.** R637 §4's honest negative: the shifted targets
-   `c_eZ_{ev}+c_oZ_{od}` do **not** inherit the dichotomy (at `h = 16`: 65/65/33 solutions with
-   48/48/32 violations, against 40 and **0** for the zero target). Find what they satisfy instead, or
-   an invariant the descent preserves and they violate. *Do not extrapolate from `h = 8`, where all
-   four targets satisfy it — a small-conductor coincidence of the kind B137 warns about.*
-3. **`f_e·f_o = 0`** on every collision — measured everywhere, wants its own proof; may be a corollary
-   of 1 or independent of it.
+1. **The cross-carry classification** (§II, corrected by R638; the dichotomy is refuted). Classify
+   the both-proper solutions of the sibling system at every conductor and prove the two-digit kill
+   law on them. The campaign's single remaining structural statement for terminal `j = 3`.
+2. ~~Close the descent~~ — **resolved by R638 §1**: the shifted targets are (E) with a complete
+   sibling; they failed to inherit the dichotomy because the inherited cardinality law
+   `|A| ≡ 2 (mod 4)` was omitted (and the dichotomy itself is false at `h = 32` anyway).
+3. ~~`f_e·f_o = 0`~~ — **refuted by R638**: fails on exactly the 256-member both-proper orbit at
+   `h = 32` (holds on one-sided ∪ cube×cherry strata, 400/656). The habitat measurement was not
+   representative.
 4. **Odd records `j = 5, 7`** — now reduced to their **layer-3 half only**: the columns
    `D_s = Σ_{i≤j}x^{is}e_{j−i}`, the operator `Φ_j(P) = Σ_i e_{j−i}σ_i(P)`, the kernel vector
    `π(f)` and the truncation are all `j`-uniform (R633 §8).
@@ -85,7 +89,7 @@ six lines (R629). Handoff items 2 and 3 of the previous handoff: **closed**.
    rank 128, hours of compute, not mathematics. R630 §7's `2^{−37.6}` density puts the prior strongly
    on "free".
 6. Outside the tower, unchanged: the assembly document and the per-prime finite check; **bank
-   R586–R637 as B-items when instructed**.
+   R586–R638 as B-items when instructed**.
 
 ## V. The two places — keep them apart
 
