@@ -75,10 +75,12 @@ against **`2^L > p ⟹ a TIV exists`**, with the deployed-prime table between th
 2. **(EXH)** and the co-ball law's `⊆` beyond `h = 16` — untouched by this arc.
 3. **Odd records `j = 5, 7`** — inherit R628 §3 verbatim (`deg Ẽ_j < jh`, ALI rate `1/j`, carry again
    the quotient).
-4. **The rank question** (R630 §8) — at what rank must the per-prime side be answered? If `L = 64`,
-   the three large deployed primes are already unconditionally TIV-free; if `L = 128`, only the
-   density bound and a 53-bit heuristic margin. **Bookkeeping against B147–B187, large payoff, and it
-   should precede any attempt to strengthen the norm bound.**
+4. ~~The rank question~~ — **SETTLED, R631**: conductor 256, **rank 128**, set by the budget
+   (`N* = n/(a*−1) = 2A/H`), so `L = ½·log₂|F|` at the menu row and the question is **scale-invariant**
+   — the norm certificate can never bite above 32-bit fields and the pigeonhole never bites, leaving
+   a `0.2075·log₂|F|` heuristic margin (53 bits) and B140's per-instance BKZ decision at density
+   `0.7925` at every scale. What moves the residue is the **rate**: at `ρ = 1/16` the rank is 256 and
+   the heuristic predicts `≈2^{149.8}` TIVs. **Remaining on that side: a verifier, not a bound.**
 5. Outside the tower, unchanged: the assembly document and the per-prime finite check.
 
 **Closed by this arc:** handoff item 2 (the `3μ` value derivation — closed *and* superseded: there

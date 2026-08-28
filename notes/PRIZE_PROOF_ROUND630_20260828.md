@@ -160,8 +160,9 @@ we prove a lower bound at rank 128" but **"at what rank must the per-prime side 
 - If it is `L = 128`, nothing in sight closes it, and the honest position is §7's density bound plus
   a 53-bit heuristic margin.
 
-**That is a bookkeeping question with a large payoff, and it is checkable against the B-ledger
-(B147–B187). It should be settled before any attempt to strengthen §3.**
+**That is a bookkeeping question with a large payoff, and it is checkable against the B-ledger.**
+
+> ### **SETTLED IN R631, and the first bullet is WITHDRAWN.** The arena is conductor 256, **rank 128** — banked in B126(ii), B150(iv), B151(iii) and computed in B137/B140 — and it is set by the budget, `N* = n/(a*−1) = 2A/H`, so at the menu row `L = ½·log₂|F|`. R528 §2's "safety rung `N/2 = 64`" is the rung of the SWIFFT ring comparison, not the arena, and contradicts R528's own §5. With `L = K/2` the certificate of §3 needs `K < 32` and the pigeonhole of §4 never bites: **the norm route is structurally out of reach at every field size, not merely 448-vs-256 short.** See `PRIZE_PROOF_ROUND631_20260828.md`.
 
 ## 9. Fences
 
