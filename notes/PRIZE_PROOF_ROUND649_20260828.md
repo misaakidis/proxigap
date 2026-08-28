@@ -17,7 +17,7 @@ certificate at `(a₂; a₃)` is "no sign word makes `e_j(U) ≡ 0 mod 2^{a₂+1
 | record | vertices measured | note |
 |---|---|---|
 | j = 3 | `(1; 0)` [R638] and **`(0; 1)`** [this round] | the pure mod-3 face kills the COMPLETE census (all 592 members with `\|S\| ≤ 22`; the 64 large combs above the enumeration cap remain to check) — B172's law confirmed beyond circular sheets: the two axis intercepts of `K₃` are both real |
-| j = 5 | `(1; 0)` [R646]; the diagonal `(0; a₅ = 1)` probe running | |
+| j = 5 | `(1; 0)` [R646] and **`(0; a₅=1)`** [completed: pure mod-5 kills the census ≤ 20-cap; see R650 §4] | |
 | j = 7 | `(2; 0)` [R647] | mixed vertices unprobed |
 | j = 9 | `(3; 0)` [R648] and **`(1; 1)`** [this round] | **mod 12 kills ALL 8,896 mod-4 survivors** — one 3-digit replaces two 2-blocks; the "j = 9 anomaly" was the projection of a cheap mixed vertex onto the 2-axis (`9 = 3²` activates a second 3-adic direction) |
 
