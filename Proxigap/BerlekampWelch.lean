@@ -59,6 +59,14 @@ theorem bwLocator_degree_le (D : Finset K) : (bwLocator D).degree ≤ (D.card : 
   rw [← bwLocator_natDegree D]
   exact degree_le_natDegree
 
+theorem bwLocator_monic (D : Finset K) : (bwLocator D).Monic := by
+  classical
+  exact monic_prod_of_monic _ _ fun x _ => monic_X_sub_C x
+
+theorem bwLocator_coeff_card (D : Finset K) : (bwLocator D).coeff D.card = 1 := by
+  have h := (bwLocator_monic D).coeff_natDegree
+  rwa [bwLocator_natDegree] at h
+
 theorem bwLocator_eval_eq_zero {D : Finset K} {x : K} (hx : x ∈ D) :
     (bwLocator D).eval x = 0 := by
   classical

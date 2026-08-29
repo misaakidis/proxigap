@@ -24,6 +24,9 @@ import Proxigap.CurveAgreement
 import Proxigap.CurveProtocol
 import Proxigap.CorankOne
 import Proxigap.BerlekampWelch
+import Proxigap.FormalBW
+import Proxigap.FormalBWSolution
+import Proxigap.CurveUniqueDecoding
 import Proxigap.TwoTier
 import Proxigap.TwoTierCollapse
 import Proxigap.Majorization
