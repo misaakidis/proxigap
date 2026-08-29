@@ -322,6 +322,48 @@ certificate at a non-unit node (`L` injective there); `digit_j` alone; `digit_{h
 batching (provably unavailable — the ⟨3⟩ sampler has zero entropy, which is *why* the kill must be
 a classification and not a probabilistic argument).
 
+## 10½. SECOND-TIER FINDINGS — filed by link, load-bearing vs superseded
+
+The arc produced a further ~18 results that are real but not top-line. Filed by the link they
+serve, with a verdict. **Superseded ≠ wrong**: these were proved, and their *coverage* stands; what
+changed is that a later, shorter instrument reaches the same ground.
+
+| finding | link | status | verdict |
+|---|---|---|---|
+| **Transfer determinant** `det M_U = V_{Ū}` (the folded carry locator) | §2 | `[T]` | **load-bearing** — this *is* node injectivity's determinant |
+| Forced-address equations; polygon criterion (death ⟺ the modulus's diagonal enters the jet polygon) | §2 | `[D]` | superseded by (EX) |
+| **Kernel window theorem**: kernel classes = exactly `ρ ≡ 3β (mod 2^a)` — the ternary shadow of the ball at its own scale | §3 | `[T]` | **load-bearing, newly so** — it computes `dim ker Ψ`, i.e. the induction's **branching factor** |
+| **The certifier law**: the kill class is the ternary shadow of the half-ball the defect *avoids*; `W = [t = a+1]` | §3/§5 | `[T]` | **load-bearing** — the only closed-form account of *which* certificate fires |
+| **Rank-one master identity**; forced `e₁ ∣ e₃` | §4 | `[T]` | **load-bearing** — a standing constraint on every phase member |
+| **Window theorem**: the Boolean phase is the pair mod 2, one object | §4 | `[T]` | **load-bearing** — the phase/kill separation itself |
+| **The flatness condition**: `S` collides ⟺ its **missing set** has parity-flat triple sums | §4 | `[D]` | **load-bearing as the dual view** — the complement formulation, still unexploited |
+| **Directional debt system**: shallow directions constrain supports, deep directions constrain words | §4/§5 | `[D]` | **load-bearing as framing** — the origin of the two-phase split |
+| **One-bit ascension law** `e_k(2X+δ) = z^{kδ}·ι(e_k(X))`, exact over ℤ | §6 | `[T]` | **load-bearing** — transport at the level of **sign words** (the support transport is §6's `φ`) |
+| **Condition family closed**: `C → V → Z` stabilizes in two steps | §7 | `[T]` | **load-bearing** — the finite-state fact behind any assembly |
+| Boolean family in closed form at every conductor (two flat layers) | §4 | `[T]` | superseded by the anchor law |
+| Co-ball law: branching solutions = co-balls with a half-ball defect pair | §4 | `[M]` | superseded by anchor law + cherry branches |
+| Complement class `ℤ/h ∖ …` as a census family | §4 | `[M]` | folded into the menu |
+| Accounting ladder; mod-8 theorem; `[LIN]`-insolubility with `CERT = {r ≡ u+2ε (mod g)}`, `g = 2^{v₂(v−u)}` | §5 | `[T]` | superseded by the closed-form kill — **coverage stands** (the `u ≢ v (mod 8)` family dies) |
+| Second-digit formula; folding homomorphism `π_g`; matched-depth web; complement-class value theorem (`3c mod h/2`) | §5 | `[T]` | superseded by the pushdown — these are the per-regime value laws it replaced |
+| Kill polytope `K_j`, measured vertices, integral lift-invariance | §5 | `[M]` | superseded in the single-place frame; retained as the **multi-prime cross-check** |
+| Death = common Walsh zero of the carry functions; the tree is an adder | §5 | `[D]` | dictionary entry, unexploited |
+| Layer-3 assembly / per-node trichotomy | §7 | `[D]` | superseded by R663–R665 |
+
+### Proved but unexploited — free leverage for the open link
+
+Three results are proved and have never been used against completeness. If §7 stalls, start here.
+
+1. **The flatness / complement dual.** The collision condition restated on the *missing* set: its
+   triple sums must be parity-flat. The menu is a statement about supports; nothing has been said
+   about complements, and the horizon theorem shows the complement side can be the easy one.
+2. **The kernel window theorem.** Now that `dim ker Ψ` *is* the builder's branching factor, an
+   exact description of the kernel classes is directly a bound on how many children a node can
+   have — the quantitative half of round-by-round soundness.
+3. **The adder / Walsh dictionary.** "Death = a common Walsh zero of the carry functions" is a
+   Fourier-side statement about the same obstruction that §5 handles cohomologically; the two have
+   never been compared, and a mismatch would be informative either way.
+
+
 ---
 
 **Safety(3) is not proved. The prize is not proved.** The safety half besides TIV is one open link
