@@ -12,6 +12,10 @@ Before this file the protocol layer and the smooth layer never met:
 `BatchSoundnessLE` had zero occurrences anywhere under `Proxigap/Domain/`.
 
 * `Smooth.curveBatchSoundnessLE_uniqueDecode` — the card at `L = D.pts`.
+* `Smooth.curveBatchSoundnessLE_fullRadius`, `Smooth.batchSoundnessLE_fullRadius`,
+  `Smooth.caErrorLE_fullRadius`, `Smooth.pgErrorLE_fullRadius` — the same at
+  the **full** unique-decoding radius `δ < δ_min/2` (`Proxigap.CurveUDCard`),
+  for the curve family and for the line family.
 * `F97_pts_eq` / `F97_L_isSmoothDomain` — the two `𝔽₉₇` objects are the same
   set (both are *the* order-`32` subgroup of `𝔽₉₇ˣ`, which is cyclic of order
   `96 = 2^5·3`), so the concrete cards of `Proxigap.Instances.F97` are
@@ -71,6 +75,41 @@ theorem curveBatchSoundnessLE_fullRadius (k ℓ : ℕ) (hk : 1 ≤ k) (hkn : k �
       ((Proxigap.curveUDBound k D.n ℓ δ : ℚ) / (Fintype.card F : ℚ)) := by
   have hcard : D.pts.card = D.n := D.card_pts
   have h := Proxigap.curveBatchSoundnessLE_RS_fullRadius D.pts k ℓ
+    (by rw [hcard]; exact D.n_pos) hk (by rw [hcard]; exact hkn) δ hδ0
+    (by rw [hcard]; exact hUD)
+  rwa [hcard] at h
+
+/-- **Correlated agreement on a smooth domain at the full unique-decoding
+radius**, for the line family and with **no proximity loss**: equal radii,
+for every `δ` with `k + 2⌊δn⌋ ≤ n`. -/
+theorem caErrorLE_fullRadius (k : ℕ) (hk : 1 ≤ k) (δ : ℚ) (hδ0 : 0 ≤ δ)
+    (hrad : k + 2 * ⌊δ * (D.n : ℚ)⌋₊ ≤ D.n) :
+    Proxigap.CAErrorLE (Proxigap.RSCode F D.pts k) δ δ
+      ((Proxigap.curveUDBound k D.n 1 δ : ℚ) / (Fintype.card F : ℚ)) := by
+  have hcard : D.pts.card = D.n := D.card_pts
+  have h := Proxigap.caErrorLE_RS_fullRadius D.pts k δ hk hδ0 (by rw [hcard]; exact hrad)
+  rwa [hcard] at h
+
+/-- **The proximity gap on a smooth domain at the full unique-decoding
+radius**, for the line family. -/
+theorem pgErrorLE_fullRadius (k : ℕ) (hk : 1 ≤ k) (δ : ℚ) (hδ0 : 0 ≤ δ)
+    (hrad : k + 2 * ⌊δ * (D.n : ℚ)⌋₊ ≤ D.n) :
+    Proxigap.PGErrorLE (Proxigap.RSCode F D.pts k) δ
+      ((Proxigap.curveUDBound k D.n 1 δ : ℚ) / (Fintype.card F : ℚ)) := by
+  have hcard : D.pts.card = D.n := D.card_pts
+  have h := Proxigap.pgErrorLE_RS_fullRadius D.pts k δ hk hδ0 (by rw [hcard]; exact hrad)
+  rwa [hcard] at h
+
+/-- **Construction 6.9 on a smooth domain at `δ < δ_min/2`.**  The classic
+two-word fold, above the `δ_min/3` band of
+`Proxigap.batchSoundnessLE_RS_uniqueDecode`. -/
+theorem batchSoundnessLE_fullRadius (k : ℕ) (hk : 1 ≤ k) (hkn : k ≤ D.n)
+    (δ : ℚ) (hδ0 : 0 ≤ δ)
+    (hUD : δ < (1 - ((k - 1 : ℕ) : ℚ) / (D.n : ℚ)) / 2) :
+    Proxigap.BatchSoundnessLE (Proxigap.RSEnc D.pts k) δ
+      ((Proxigap.curveUDBound k D.n 1 δ : ℚ) / (Fintype.card F : ℚ)) := by
+  have hcard : D.pts.card = D.n := D.card_pts
+  have h := Proxigap.batchSoundnessLE_RS_fullRadius D.pts k
     (by rw [hcard]; exact D.n_pos) hk (by rw [hcard]; exact hkn) δ hδ0
     (by rw [hcard]; exact hUD)
   rwa [hcard] at h

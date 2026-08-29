@@ -217,7 +217,10 @@ Root import: [Proxigap.lean](../Proxigap.lean).
   `ℓ = 1` line results of `ProximityGap.lean`.
 - `../Proxigap/CurveProtocol.lean` — curve-batched Construction 6.9, upper and lower
   bounds, 𝔽₉₇ and KoalaBear cards (FRI folding factor 16).
-- `../Proxigap/Domain/CurveCard.lean` — the same on `Smooth` domains.
+- `../Proxigap/Domain/CurveCard.lean` — the same on `Smooth` domains, at both
+  radii (`Smooth.curveBatchSoundnessLE_uniqueDecode` and
+  `Smooth.curveBatchSoundnessLE_fullRadius` / `batchSoundnessLE_fullRadius` /
+  `caErrorLE_fullRadius` / `pgErrorLE_fullRadius`).
 - Note: [`CURVE_UNIQUE_DECODING_20260829.md`](CURVE_UNIQUE_DECODING_20260829.md).
 - Experiment: `../experiments/curve_batching_ud.py` (measured extremum `ℓ(δn+1)`).
 
