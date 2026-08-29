@@ -61,18 +61,18 @@ theorem curveBatchSoundnessLE_uniqueDecode_sharp (k ℓ : ℕ) (hk : 1 ≤ k) (h
   rwa [hcard] at h
 
 /-- **Curve-batched Construction 6.9 on a smooth domain, at the full
-unique-decoding radius.**  The radius condition is `k + 2⌊δn⌋ + 1 ≤ n`
-(essentially `δ < δ_min/2`) rather than `δ < δ_min/(ℓ+2)`: the folding factor
-no longer shrinks the admissible test radius, only the constant. -/
+unique-decoding radius.**  The radius condition is `k + 2⌊δn⌋ ≤ n`, i.e.
+exactly `δ < δ_min/2`, rather than `δ < δ_min/(ℓ+2)`: the folding factor no
+longer shrinks the admissible test radius, only the constant. -/
 theorem curveBatchSoundnessLE_fullRadius (k ℓ : ℕ) (hk : 1 ≤ k) (hkn : k ≤ D.n)
     (δ : ℚ) (hδ0 : 0 ≤ δ)
-    (hrad : k + 2 * ⌊δ * (D.n : ℚ)⌋₊ + 1 ≤ D.n) :
+    (hUD : δ < (1 - ((k - 1 : ℕ) : ℚ) / (D.n : ℚ)) / 2) :
     Proxigap.CurveBatchSoundnessLE (Proxigap.RSEnc D.pts k) ℓ δ
-      ((Proxigap.curveUDBound D.n ℓ δ : ℚ) / (Fintype.card F : ℚ)) := by
+      ((Proxigap.curveUDBound k D.n ℓ δ : ℚ) / (Fintype.card F : ℚ)) := by
   have hcard : D.pts.card = D.n := D.card_pts
   have h := Proxigap.curveBatchSoundnessLE_RS_fullRadius D.pts k ℓ
     (by rw [hcard]; exact D.n_pos) hk (by rw [hcard]; exact hkn) δ hδ0
-    (by rw [hcard]; exact hrad)
+    (by rw [hcard]; exact hUD)
   rwa [hcard] at h
 
 end Smooth

@@ -1,43 +1,56 @@
 /-
 Proxigap: correlated agreement for degree-`ℓ` curves at the **full**
-unique-decoding radius.
+unique-decoding radius `δ_min/2`.
 
 `Proxigap.CurveAgreement` prices the curve family `u(γ) = Σ_j γ^j u_j` by
 elementary counting, and pays for it with a radius `δ < δ_min/(ℓ+2)`.  This
 module runs the [BCIKS20] section 4.3 argument instead and reaches
-`k + 2t + 1 ≤ n`, i.e. essentially the true unique-decoding radius
-`δ < δ_min/2`, at the cost of a larger — but still polynomial — soundness
-constant.
+`k + 2t ≤ n`, i.e. exactly the unique-decoding radius `δ < δ_min/2`, at the
+cost of a larger — but still polynomial — soundness constant.  The folding
+factor no longer shrinks the admissible test radius, only the constant.
 
 **The argument.**  Let `W_y(Z) = Σ_j u_j(y) Z^j` be the *formal* word: one
-polynomial of degree `≤ ℓ` per evaluation point.  Build the square
-Berlekamp-Welch matrix `M(Z)` over `𝔽[Z]` for that word, with numerator
-budget `dN = n − t − 2` and error budget `t`, so that the unknowns number
-exactly `n`.
+polynomial of degree `≤ ℓ` per evaluation point.  Build the Berlekamp-Welch
+matrix `M(Z)` over `𝔽[Z]` for that word, with numerator budget
+`dN = n − t − 1` and error budget `t`, so the unknowns number `n + 1` while
+the equations number `n` — **one row short of square**.
 
-1. Every challenge `γ` whose fold `u(γ)` has **exactly** `t` errors makes
-   `M(γ)` singular — the locator pair is a nonzero kernel vector.
-2. Only the `t+1` locator columns carry `Z`, so `deg_Z det M ≤ ℓ(t+1)`.  More
-   good challenges than that forces `det M = 0` identically.
-3. At one good challenge the Berlekamp-Welch solution space is *exactly*
-   one-dimensional (this is where "exactly `t` errors" is used), so
+1. Square it up by *duplicating one row*: index the rows by a map onto `L`
+   that repeats a single point.  The determinant then vanishes for free
+   (`Matrix.det_zero_of_row_eq`), and the kernel is unchanged.  No root count
+   on the determinant is needed — this is what buys the last evaluation
+   point, i.e. `k + 2t ≤ n` rather than `k + 2t + 1 ≤ n`.
+2. At one good challenge the Berlekamp-Welch solution space is *exactly*
+   one-dimensional — this is where "exactly `t` errors" is used, and why the
+   good challenges are first split by their exact error count.  So
    `Proxigap.adjugate_ne_zero_of_ker_le_one` gives `adjugate M ≠ 0`, and a
    column of the adjugate is a kernel vector over `𝔽[Z]` whose entries have
-   `Z`-degree `≤ ℓ(t+1)`.
-4. Read it out: the formal locator `E` has at most `t` roots in `L`, and off
-   those roots each good challenge sees `u(γ)` agree with its codeword.
+   `Z`-degree `≤ ℓ(t+1)` (only the `t+1` locator columns carry `Z`).
+3. Read it out: the formal locator `E` has at most `t` roots in `L`, and off
+   those roots each surviving challenge sees `u(γ)` agree with its codeword.
    Lagrange interpolation *in the evaluation variable* over `k` surviving
    points, plus a root count *in the challenge variable*, pins the whole
    curve to a single codeword tuple.
 
-The one genuinely new ingredient — that step 3 needs and mathlib lacks — is
+No formal division, no pseudo-division, no Polishchuk–Spielman.  The one
+genuinely new ingredient — that step 2 needs and mathlib lacks — is
 `Proxigap.adjugate_ne_zero_of_ker_le_one`.
 
+**The constant.**  `(k+2)·ℓ(t+1) + ℓ` per error class, so
+`(e+1)·((k+2)·ℓ(e+1) + ℓ)` after the pigeonhole.
+`experiments/curve_full_radius_ud.py` measures the true extremal count as
+`ℓ·(e+1)` throughout the band, so this is loose by `≈ (e+1)k`; what it buys
+is the radius.
+
 * `curveWord`, `formalWord` — the fold and its formal counterpart.
-* `exists_curve_correlated_agreement` — **the theorem**.
+* `exists_curve_correlated_agreement` — **the theorem**, at a fixed exact
+  error count.
+* `exists_curve_correlated_agreement_of_close` — the pigeonhole over error
+  counts, from mere `δ`-closeness.
 -/
 import Proxigap.FormalBWSolution
 import Mathlib.LinearAlgebra.Lagrange
+import Mathlib.Combinatorics.Pigeonhole
 
 namespace Proxigap
 
@@ -107,46 +120,73 @@ set_option maxHeartbeats 2000000 in
 radius.**  Let `L` be an evaluation domain of size `n`, and let the curve
 `u(γ) = Σ_j γ^j u_j` fold, at every challenge in `T`, to a word with
 *exactly* `t` errors against a codeword `Q γ` of degree `< k`.  If
-`k + 2t + 1 ≤ n` and `T` is larger than `(n+1)·ℓ(t+1) + ℓ`, then all `ℓ+1`
-coefficient words agree with one codeword tuple off at most `t` positions.
+`k + 2t ≤ n` — the unique-decoding radius, with nothing subtracted — and `T`
+is larger than `(k+2)·ℓ(t+1) + ℓ`, then all `ℓ+1` coefficient words agree
+with one codeword tuple off at most `t` positions.
 
-This is the full unique-decoding radius: no factor `ℓ+2` appears in the
-radius condition, only in the soundness constant. -/
+No factor `ℓ` appears in the radius condition, only in the constant.
+
+The matrix is deliberately *one row short of square*: with numerator budget
+`dN = n − t − 1` the unknowns number `n + 1` while the equations number `n`.
+Duplicating one row squares it up and makes the determinant vanish for free
+(`Matrix.det_zero_of_row_eq`) — no root count on the determinant is needed,
+and the kernel of the squared-up matrix is the kernel of the original. -/
 theorem exists_curve_correlated_agreement
     (L : Finset F) (k t ℓ : ℕ) (u : Fin (ℓ + 1) → F → F)
-    (hk : 1 ≤ k) (hn : k + 2 * t + 1 ≤ L.card)
+    (hk : 1 ≤ k) (hn : k + 2 * t ≤ L.card)
     (T : Finset F) (Q : F → F[X]) (D : F → Finset F)
     (hQdeg : ∀ γ ∈ T, (Q γ).degree < (k : ℕ))
     (hDsub : ∀ γ ∈ T, D γ ⊆ L)
     (hDcard : ∀ γ ∈ T, (D γ).card = t)
     (hDerr : ∀ γ ∈ T, ∀ y ∈ D γ, curveWord ℓ u γ y ≠ (Q γ).eval y)
     (hDagree : ∀ γ ∈ T, ∀ y ∈ L, y ∉ D γ → curveWord ℓ u γ y = (Q γ).eval y)
-    (hT : (L.card + 1) * (ℓ * (t + 1)) + ℓ < T.card) :
+    (hT : (k + 2) * (ℓ * (t + 1)) + ℓ < T.card) :
     ∃ (c : Fin (ℓ + 1) → F[X]) (S : Finset F),
       (∀ j, (c j).degree < (k : ℕ)) ∧ S ⊆ L ∧ L.card - t ≤ S.card ∧
         ∀ y ∈ S, ∀ j, u j y = (c j).eval y := by
   classical
   set n := L.card with hndef
-  set dN := n - t - 2 with hdNdef
+  set dN := n - t - 1 with hdNdef
   set Dg : ℕ := ℓ * (t + 1) with hDgdef
+  have hnpos : 0 < n := by omega
   have hbud : (k - 1) + t ≤ dN := by omega
   have hcross : dN + t < n := by omega
   have hdNlt : dN < n := by omega
-  have hDgle : Dg ≤ (n + 1) * Dg := Nat.le_mul_of_pos_left _ (by omega)
-  -- ## Enumerating `L` by the Berlekamp-Welch index type
+  -- ## The row map: `L` enumerated with exactly one repetition
   haveI : Nonempty (BWIdx dN t) := ⟨Sum.inl 0⟩
-  have hcardBW : Fintype.card (BWIdx dN t) = L.card := by
+  have hcardBW : Fintype.card (BWIdx dN t) = n + 1 := by
     simp only [BWIdx, Fintype.card_sum, Fintype.card_fin]
     omega
-  obtain ⟨ee⟩ : Nonempty (BWIdx dN t ≃ {y // y ∈ L}) :=
-    ⟨Fintype.equivOfCardEq (by rw [hcardBW, Fintype.card_coe])⟩
-  set pt : BWIdx dN t → F := fun i => ((ee i : {y // y ∈ L}) : F) with hptdef
-  have hptmem : ∀ i, pt i ∈ L := fun i => (ee i).2
-  have hptinj : Function.Injective pt := fun i j h => ee.injective (Subtype.ext h)
-  have hptimg : Finset.image pt univ = L := by
-    refine Finset.eq_of_subset_of_card_le (fun y hy => ?_) ?_
+  obtain ⟨eL⟩ : Nonempty ({y // y ∈ L} ≃ Fin n) :=
+    ⟨Fintype.equivFinOfCardEq (by rw [Fintype.card_coe])⟩
+  obtain ⟨eB⟩ : Nonempty (BWIdx dN t ≃ Fin (n + 1)) :=
+    ⟨Fintype.equivFinOfCardEq hcardBW⟩
+  set clip : Fin (n + 1) → Fin n :=
+    fun j => if h : (j : ℕ) < n then ⟨(j : ℕ), h⟩ else ⟨0, hnpos⟩ with hclipdef
+  set pt : BWIdx dN t → F := fun i => ((eL.symm (clip (eB i)) : {y // y ∈ L}) : F)
+    with hptdef
+  have hptmem : ∀ i, pt i ∈ L := fun i => (eL.symm (clip (eB i))).2
+  have hptimg : Finset.image pt Finset.univ = L := by
+    refine Finset.Subset.antisymm (fun y hy => ?_) (fun y hy => ?_)
     · obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hy; exact hptmem i
-    · rw [Finset.card_image_of_injective _ hptinj, Finset.card_univ, hcardBW]
+    · refine Finset.mem_image.mpr ⟨eB.symm ⟨((eL ⟨y, hy⟩ : Fin n) : ℕ),
+        Nat.lt_succ_of_lt (eL ⟨y, hy⟩).2⟩, Finset.mem_univ _, ?_⟩
+      rw [hptdef]
+      simp only [Equiv.apply_symm_apply, hclipdef, dif_pos (eL ⟨y, hy⟩).2]
+      rw [Fin.eta, Equiv.symm_apply_apply]
+  -- the repeated row
+  set i₁ : BWIdx dN t := eB.symm ⟨n, Nat.lt_succ_self n⟩ with hi₁def
+  set i₂ : BWIdx dN t := eB.symm ⟨0, Nat.succ_pos n⟩ with hi₂def
+  have hine : i₁ ≠ i₂ := by
+    intro h
+    have h2 : (⟨n, Nat.lt_succ_self n⟩ : Fin (n + 1)) = ⟨0, Nat.succ_pos n⟩ :=
+      eB.symm.injective h
+    have h3 : n = 0 := congrArg Fin.val h2
+    omega
+  have hieq : pt i₁ = pt i₂ := by
+    rw [hptdef, hi₁def, hi₂def]
+    simp only [Equiv.apply_symm_apply, hclipdef]
+    rw [dif_neg (by omega), dif_pos hnpos]
   -- ## The formal matrix over `F[Z]`
   set Xc : BWIdx dN t → F[X] := fun i => Polynomial.C (pt i) with hXcdef
   set Wc : BWIdx dN t → F[X] := fun i => formalWord ℓ u (pt i) with hWcdef
@@ -154,8 +194,6 @@ theorem exists_curve_correlated_agreement
   have hXdeg : ∀ i, (Xc i).natDegree = 0 := fun i => by rw [hXcdef]; exact natDegree_C _
   have hWdeg : ∀ i, (Wc i).natDegree ≤ ℓ := fun i => by
     rw [hWcdef]; exact formalWord_natDegree_le ℓ u (pt i)
-  have hMdetdeg : M.det.natDegree ≤ Dg := by
-    rw [hMdef, hDgdef]; exact natDegree_det_bwMatrix_le ℓ Xc Wc hXdeg hWdeg
   have hMadjdeg : ∀ i j, (M.adjugate i j).natDegree ≤ Dg := fun i j => by
     rw [hMdef, hDgdef]; exact natDegree_adjugate_bwMatrix_le ℓ Xc Wc hXdeg hWdeg i j
   -- specialization at a challenge
@@ -169,34 +207,13 @@ theorem exists_curve_correlated_agreement
       funext i; rw [hWcdef]
       exact formalWord_eval ℓ u (pt i) γ
     rw [hMdef, bwMatrix_map, h1, h2]
-  -- ## Step 1: every good challenge makes the specialized matrix singular
-  have hlocBW : ∀ γ ∈ T,
-      IsBW L t dN (curveWord ℓ u γ) ((Q γ) * bwLocator (D γ)) (bwLocator (D γ)) := by
-    intro γ hγ
-    exact isBW_of_locator L t dN (k - 1) (curveWord ℓ u γ) (Q γ)
-      (degree_le_pred_of_degree_lt (hQdeg γ hγ)) (D γ) (le_of_eq (hDcard γ hγ))
-      (fun y hy hyD => hDagree γ hγ y hy hyD) hbud
-  have hdetzero : ∀ γ ∈ T, M.det.eval γ = 0 := by
-    intro γ hγ
-    have hmapdet : (Polynomial.evalRingHom γ) M.det = (M.map (Polynomial.evalRingHom γ)).det :=
-      RingHom.map_det _ _
-    have hgoal : (bwMatrix dN t pt (fun i => curveWord ℓ u γ (pt i))).det = 0 := by
-      refine Matrix.exists_mulVec_eq_zero_iff.mp ⟨Sum.elim
-        (fun a : Fin (dN + 1) => ((Q γ) * bwLocator (D γ)).coeff (a : ℕ))
-        (fun b : Fin (t + 1) => (bwLocator (D γ)).coeff (b : ℕ)), ?_, ?_⟩
-      · intro hz
-        have hz1 := congrFun hz (Sum.inr (⟨t, Nat.lt_succ_self t⟩ : Fin (t + 1)))
-        simp only [Sum.elim_inr, Pi.zero_apply] at hz1
-        have h1 : (bwLocator (D γ)).coeff t = 1 := by
-          rw [← hDcard γ hγ]; exact bwLocator_coeff_card _
-        rw [h1] at hz1
-        exact one_ne_zero hz1
-      · have hb := hlocBW γ hγ
-        rw [← hptimg] at hb
-        exact mulVec_eq_zero_of_isBW pt (curveWord ℓ u γ) hb
-    rw [show M.det.eval γ = (Polynomial.evalRingHom γ) M.det from rfl, hmapdet, hspec γ, hgoal]
-  have hMdet0 : M.det = 0 :=
-    eq_zero_of_card_lt_of_eval_eq_zero hdetzero (by omega)
+  -- ## Step 1: the duplicated row kills the determinant
+  have hMdet0 : M.det = 0 := by
+    refine Matrix.det_zero_of_row_eq hine (funext fun j => ?_)
+    rw [hMdef]
+    simp only [bwMatrix]
+    rw [show Xc i₁ = Xc i₂ by rw [hXcdef]; simp only [hieq],
+      show Wc i₁ = Wc i₂ by rw [hWcdef]; simp only [hieq]]
   -- ## Step 2: the adjugate does not vanish, because the kernel is a line
   obtain ⟨γ₀, hγ₀⟩ : T.Nonempty := Finset.card_pos.mp (by omega)
   have hconst : ∀ E hq : F[X], E = bwLocator (D γ₀) * hq → E.degree ≤ (t : ℕ) →
@@ -270,7 +287,7 @@ theorem exists_curve_correlated_agreement
   have hkey : ∀ y ∈ L,
       Npoly.eval (Polynomial.C y) = formalWord ℓ u y * Epoly.eval (Polynomial.C y) := by
     intro y hy
-    have hy' : y ∈ Finset.image pt univ := by rw [hptimg]; exact hy
+    have hy' : y ∈ Finset.image pt Finset.univ := by rw [hptimg]; exact hy
     obtain ⟨i, -, hxi⟩ := Finset.mem_image.mp hy'
     have h := congrFun hvk i
     rw [hMdef, bwMatrix_mulVec_apply] at h
@@ -314,47 +331,46 @@ theorem exists_curve_correlated_agreement
     omega
   have hSne : ∀ y ∈ S, Epoly.eval (Polynomial.C y) ≠ 0 := by
     intro y hy
-    have := Finset.mem_sdiff.mp hy
+    have hmem := Finset.mem_sdiff.mp hy
     intro h0
-    exact this.2 (Finset.mem_filter.mpr ⟨this.1, h0⟩)
+    exact hmem.2 (Finset.mem_filter.mpr ⟨hmem.1, h0⟩)
+  have hEyDeg : ∀ y : F, (Epoly.eval (Polynomial.C y)).natDegree ≤ Dg := by
+    intro y
+    rw [hEpolydef]
+    exact natDegree_eval_C_polyOfCoeffs_le _ _ Dg (fun b => hvkdeg (Sum.inr b))
   obtain ⟨S₀, hS₀sub, hS₀card⟩ := Finset.exists_subset_card_eq (s := S) (n := k) (by omega)
-  -- ## Step 5: the challenges that see everything
+  -- ## Step 5: the challenges that see the `k` interpolation nodes
   obtain ⟨i₀, hi₀⟩ : ∃ i, vk i ≠ 0 := by
     by_contra hc
     exact hvkne (funext fun i => not_not.mp (fun h => hc ⟨i, h⟩))
-  set Prd : F[X] := (vk i₀) * ∏ y ∈ S, (Epoly.eval (Polynomial.C y)) with hPrddef
+  set Prd : F[X] := (vk i₀) * ∏ y ∈ S₀, (Epoly.eval (Polynomial.C y)) with hPrddef
   have hPrdne : Prd ≠ 0 :=
-    mul_ne_zero hi₀ (Finset.prod_ne_zero_iff.mpr fun y hy => hSne y hy)
-  have hPrddeg : Prd.natDegree ≤ (n + 1) * Dg := by
-    have h1 : (∏ y ∈ S, (Epoly.eval (Polynomial.C y))).natDegree ≤ ∑ _y ∈ S, Dg := by
-      refine le_trans (natDegree_prod_le _ _) (Finset.sum_le_sum fun y _ => ?_)
-      rw [hEpolydef]
-      exact natDegree_eval_C_polyOfCoeffs_le _ _ Dg (fun b => hvkdeg (Sum.inr b))
-    rw [Finset.sum_const, smul_eq_mul] at h1
-    have h2 : S.card ≤ n := by rw [hndef]; exact Finset.card_le_card hSsub
+    mul_ne_zero hi₀ (Finset.prod_ne_zero_iff.mpr fun y hy => hSne y (hS₀sub hy))
+  have hPrddeg : Prd.natDegree ≤ (k + 1) * Dg := by
+    have h1 : (∏ y ∈ S₀, (Epoly.eval (Polynomial.C y))).natDegree ≤ ∑ _y ∈ S₀, Dg :=
+      le_trans (natDegree_prod_le _ _) (Finset.sum_le_sum fun y _ => hEyDeg y)
+    rw [Finset.sum_const, smul_eq_mul, hS₀card] at h1
     have h3 : Prd.natDegree ≤ (vk i₀).natDegree
-        + (∏ y ∈ S, (Epoly.eval (Polynomial.C y))).natDegree := by
+        + (∏ y ∈ S₀, (Epoly.eval (Polynomial.C y))).natDegree := by
       rw [hPrddef]; exact natDegree_mul_le
     have h4 := hvkdeg i₀
-    calc Prd.natDegree ≤ Dg + S.card * Dg := by omega
-      _ ≤ Dg + n * Dg := by
-          exact Nat.add_le_add_left (Nat.mul_le_mul_right _ h2) _
-      _ = (n + 1) * Dg := by ring
+    calc Prd.natDegree ≤ Dg + k * Dg := by omega
+      _ = (k + 1) * Dg := by ring
   set Good : Finset F := T.filter (fun γ => ¬ (Prd.eval γ = 0)) with hGooddef
-  have hGoodcard : ℓ < Good.card := by
+  have hGoodcard : T.card ≤ Good.card + (k + 1) * Dg := by
     have h1 : (T.filter fun γ => Prd.eval γ = 0).card ≤ Prd.natDegree := card_roots_le hPrdne T
     have h2 : (T.filter fun γ => Prd.eval γ = 0).card + Good.card = T.card := by
       rw [hGooddef]; exact Finset.card_filter_add_card_filter_not _
     omega
-  -- ## Step 6: at every such challenge the fold agrees with its codeword on `S`
-  have hgood : ∀ γ ∈ Good, ∀ y ∈ S, curveWord ℓ u γ y = (Q γ).eval y := by
-    intro γ hγ y hy
+  -- ## Step 6: at every such challenge the fold agrees with its codeword
+  have hgood : ∀ γ ∈ Good, ∀ y ∈ L, (Epoly.eval (Polynomial.C y)).eval γ ≠ 0 →
+      curveWord ℓ u γ y = (Q γ).eval y := by
+    intro γ hγ y hy hEy0
     have hγT : γ ∈ T := (Finset.mem_filter.mp hγ).1
     have hPg : Prd.eval γ ≠ 0 := (Finset.mem_filter.mp hγ).2
-    have hfac : (vk i₀).eval γ ≠ 0 ∧ ∀ z ∈ S, (Epoly.eval (Polynomial.C z)).eval γ ≠ 0 := by
-      rw [hPrddef, eval_mul, eval_prod] at hPg
-      exact ⟨fun h => hPg (by rw [h, zero_mul]),
-        fun z hz h => hPg (by rw [Finset.prod_eq_zero hz h, mul_zero])⟩
+    have hv0 : (vk i₀).eval γ ≠ 0 := by
+      rw [hPrddef, eval_mul] at hPg
+      exact fun h => hPg (by rw [h, zero_mul])
     set Nγ := Npoly.map (Polynomial.evalRingHom γ) with hNγdef
     set Eγ := Epoly.map (Polynomial.evalRingHom γ) with hEγdef
     have hNγ : Nγ = polyOfCoeffs (fun a => (vk (Sum.inl a)).eval γ) := by
@@ -371,7 +387,7 @@ theorem exists_curve_correlated_agreement
       rw [h1, h2, hkey z hz, eval_mul, formalWord_eval]
     have hne : ¬ (Nγ = 0 ∧ Eγ = 0) := by
       rintro ⟨hN0, hE0⟩
-      refine hfac.1 ?_
+      refine hv0 ?_
       cases i₀ with
       | inl a =>
         have := congrFun ((polyOfCoeffs_eq_zero_iff _).mp (hNγ ▸ hN0)) a
@@ -384,10 +400,16 @@ theorem exists_curve_correlated_agreement
       (fun z hz hzD => hDagree γ hγT z hz hzD) hbud hcross
     have hEy : Eγ.eval y ≠ 0 := by
       rw [hEγdef, ← eval_map_eval_C]
-      exact hfac.2 y hy
-    have hev := hBW.2.2 y (hSsub hy)
+      exact hEy0
+    have hev := hBW.2.2 y hy
     rw [hNE, eval_mul] at hev
     exact (mul_right_cancel₀ hEy hev).symm
+  have hgoodS₀ : ∀ γ ∈ Good, ∀ y ∈ S₀, curveWord ℓ u γ y = (Q γ).eval y := by
+    intro γ hγ y hy
+    have hPg : Prd.eval γ ≠ 0 := (Finset.mem_filter.mp hγ).2
+    refine hgood γ hγ y (hSsub (hS₀sub hy)) ?_
+    rw [hPrddef, eval_mul, eval_prod] at hPg
+    exact fun h => hPg (by rw [Finset.prod_eq_zero hy h, mul_zero])
   -- ## Step 7: read the codeword tuple off by interpolation
   have hInj : Set.InjOn (id : F → F) ↑S₀ := fun a _ b _ h => h
   refine ⟨fun j => Lagrange.interpolate S₀ id (fun y => u j y), S, fun j => ?_,
@@ -395,7 +417,18 @@ theorem exists_curve_correlated_agreement
   · have h := Lagrange.degree_interpolate_lt (s := S₀) (v := (id : F → F))
       (fun y => u j y) hInj
     rwa [hS₀card] at h
-  · set bb : F → F := fun y' => (Lagrange.basis S₀ id y').eval y with hbbdef
+  · set Gy : Finset F :=
+      Good.filter (fun γ => ¬ ((Epoly.eval (Polynomial.C y)).eval γ = 0)) with hGydef
+    have hGycard : ℓ < Gy.card := by
+      have h1 : (Good.filter fun γ => (Epoly.eval (Polynomial.C y)).eval γ = 0).card
+          ≤ (Epoly.eval (Polynomial.C y)).natDegree := card_roots_le (hSne y hy) Good
+      have h2 : (Good.filter fun γ => (Epoly.eval (Polynomial.C y)).eval γ = 0).card
+          + Gy.card = Good.card := by
+        rw [hGydef]; exact Finset.card_filter_add_card_filter_not _
+      have h3 := hEyDeg y
+      have h4 : (k + 1) * Dg + Dg = (k + 2) * Dg := by ring
+      omega
+    set bb : F → F := fun y' => (Lagrange.basis S₀ id y').eval y with hbbdef
     set A : F[X] := formalWord ℓ u y
       - ∑ y' ∈ S₀, Polynomial.C (bb y') * formalWord ℓ u y' with hAdef
     have hAdeg : A.natDegree ≤ ℓ := by
@@ -404,31 +437,77 @@ theorem exists_curve_correlated_agreement
       refine le_trans natDegree_mul_le ?_
       rw [natDegree_C, Nat.zero_add]
       exact formalWord_natDegree_le ℓ u y'
-    have hAzero : ∀ γ ∈ Good, A.eval γ = 0 := by
+    have hAzero : ∀ γ ∈ Gy, A.eval γ = 0 := by
       intro γ hγ
-      have hγT : γ ∈ T := (Finset.mem_filter.mp hγ).1
+      have hγG : γ ∈ Good := (Finset.mem_filter.mp hγ).1
+      have hγT : γ ∈ T := (Finset.mem_filter.mp hγG).1
       have hQint : Q γ = Lagrange.interpolate S₀ id (curveWord ℓ u γ) :=
         Lagrange.eq_interpolate_of_eval_eq _ hInj (by rw [hS₀card]; exact hQdeg γ hγT)
-          (fun y' hy' => (hgood γ hγ y' (hS₀sub hy')).symm)
+          (fun y' hy' => (hgoodS₀ γ hγG y' hy').symm)
       have hQy : (Q γ).eval y = ∑ y' ∈ S₀, curveWord ℓ u γ y' * bb y' := by
         rw [hQint, eval_interpolate_eq_sum]
       rw [hAdef, eval_sub, eval_finsetSum, formalWord_eval]
-      have : ∑ y' ∈ S₀, (Polynomial.C (bb y') * formalWord ℓ u y').eval γ
+      have hsum : ∑ y' ∈ S₀, (Polynomial.C (bb y') * formalWord ℓ u y').eval γ
           = ∑ y' ∈ S₀, curveWord ℓ u γ y' * bb y' := by
         refine Finset.sum_congr rfl fun y' _ => ?_
         rw [eval_mul, eval_C, formalWord_eval, mul_comm]
-      rw [this, ← hQy, hgood γ hγ y hy, sub_self]
+      rw [hsum, ← hQy, hgood γ hγG y (hSsub hy) (Finset.mem_filter.mp hγ).2, sub_self]
     have hA0 : A = 0 := eq_zero_of_card_lt_of_eval_eq_zero hAzero (by omega)
     have hcoeff := congrArg (fun p : F[X] => p.coeff (j : ℕ)) hA0
     simp only [hAdef, Polynomial.coeff_sub, finsetSum_coeff, Polynomial.coeff_C_mul,
       formalWord_coeff, Polynomial.coeff_zero] at hcoeff
     rw [eval_interpolate_eq_sum]
-    have : ∑ y' ∈ S₀, u j y' * (Lagrange.basis S₀ id y').eval y
+    have hcomm : ∑ y' ∈ S₀, u j y' * (Lagrange.basis S₀ id y').eval y
         = ∑ y' ∈ S₀, bb y' * u j y' := by
       refine Finset.sum_congr rfl fun y' _ => ?_
       rw [hbbdef]; ring
-    rw [this]
+    rw [hcomm]
     exact sub_eq_zero.mp hcoeff
 
+/-! ### Pigeonhole on the exact error count -/
+
+/-- **Correlated agreement from mere closeness.**  The good challenges split
+by their exact error count `t ≤ e`; one class is large, and on that class the
+Berlekamp-Welch corank is exactly one, which is what
+`exists_curve_correlated_agreement` needs.  The price of the split is the
+factor `e+1`. -/
+theorem exists_curve_correlated_agreement_of_close
+    (L : Finset F) (k e ℓ : ℕ) (u : Fin (ℓ + 1) → F → F)
+    (hk : 1 ≤ k) (hn : k + 2 * e ≤ L.card)
+    (G : Finset F)
+    (hG : ∀ γ ∈ G, ∃ Q : F[X], Q.degree < (k : ℕ) ∧
+      (L.filter fun y => ¬ (curveWord ℓ u γ y = Q.eval y)).card ≤ e)
+    (hcard : (e + 1) * ((k + 2) * (ℓ * (e + 1)) + ℓ) < G.card) :
+    ∃ (c : Fin (ℓ + 1) → F[X]) (S : Finset F),
+      (∀ j, (c j).degree < (k : ℕ)) ∧ S ⊆ L ∧ L.card - e ≤ S.card ∧
+        ∀ y ∈ S, ∀ j, u j y = (c j).eval y := by
+  classical
+  choose! Qf hQf1 hQf2 using hG
+  set Df : F → Finset F :=
+    fun γ => L.filter (fun y => ¬ (curveWord ℓ u γ y = (Qf γ).eval y)) with hDfdef
+  have hmaps : ∀ γ ∈ G, (Df γ).card ∈ Finset.range (e + 1) := by
+    intro γ hγ
+    exact Finset.mem_range.mpr (Nat.lt_succ_of_le (hQf2 γ hγ))
+  obtain ⟨t, ht, hTbig⟩ :=
+    Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to hmaps
+      (n := (k + 2) * (ℓ * (e + 1)) + ℓ) (by rwa [Finset.card_range])
+  have hte : t ≤ e := Nat.lt_succ_iff.mp (Finset.mem_range.mp ht)
+  set T : Finset F := G.filter (fun γ => (Df γ).card = t) with hTdef
+  have hmono : (k + 2) * (ℓ * (t + 1)) + ℓ ≤ (k + 2) * (ℓ * (e + 1)) + ℓ := by
+    have : ℓ * (t + 1) ≤ ℓ * (e + 1) := Nat.mul_le_mul_left _ (by omega)
+    exact Nat.add_le_add_right (Nat.mul_le_mul_left _ this) _
+  obtain ⟨c, S, hcdeg, hSsub, hScard, hagree⟩ :=
+    exists_curve_correlated_agreement L k t ℓ u hk (by omega) T Qf Df
+      (fun γ hγ => hQf1 γ (Finset.mem_filter.mp hγ).1)
+      (fun _ _ => Finset.filter_subset _ _)
+      (fun γ hγ => (Finset.mem_filter.mp hγ).2)
+      (fun γ _ y hy => (Finset.mem_filter.mp hy).2)
+      (fun _ _ y hy hyD => by
+        by_contra hc
+        exact hyD (Finset.mem_filter.mpr ⟨hy, hc⟩))
+      (by omega)
+  exact ⟨c, S, hcdeg, hSsub, by omega, hagree⟩
+
 end Proxigap
+
 
