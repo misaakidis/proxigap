@@ -1,0 +1,336 @@
+
+==============================================================================
+A. THE DICTIONARY -- how physical phenomena work on the crystal
+==============================================================================
+
+      notion              crystal referent                              status
+      ----------------------------------------------------------------------------------------
+      time                one FOLD TICK; the tower runs v ticks         DERIVED
+                            src: R52 / DEEP.md:3095
+      causality           causal diamond of x after k ticks = the coset DERIVED
+                           x*mu_{2^k}
+                            src: DEEP.md:3103
+      entropy             accumulated fold kernels; exactly one halving DERIVED
+                           per tick
+                            src: DEEP.md:3095-3099
+      second law          kernels accumulate and no step recovers them  DERIVED
+                            src: DEEP.md:3097
+      temperature         T = 1/log p  (a PURE NUMBER)                  ASSIGNED
+                            src: DEEP.md:3100 / ROUTES.md:11285
+      energy              E counts accidental band agreements; E = q fo ASSIGNED
+                          r a sporadic pair
+                            src: ROUTES.md:11288
+      ground state        the crystal: T = 0, zero entropy, extremal, u DERIVED
+                          ndriven
+                            src: DEEP.md:7404-7409
+      heat / erasure      Landauer at T = 1/log p: 1/log2 p per bit era DERIVED
+                          sed
+                            src: ROUTES.md:11294
+      boundary / holography configurations are SUBSETS, so the boundary r DERIVED
+                          egister is n bits
+                            src: R48.5 via ROUTES.md:11290
+      statistics          a -1 topological spin on MID-SHELL LABELS (no DERIVED
+                          t states)
+                            src: R72, scope-stamped by R72.5; audited in C021
+      -- LENGTH --        no metre, no crystal referent for distance    ABSENT
+                            src: the M5 gap; ROUTES.md:6341 'we have no joules'
+      -- MASS --          no kilogram; the m_l = 2^l ladder was refuted ABSENT
+                           at 6.3e9 sigma
+                            src: C021 cell D
+      -- CHARGE --        no coulomb; no in-model referent exhibited    ABSENT
+                            src: rendering-map gate, 12 invocations 0 passes (R224)
+      -- G --             no gravitational coupling derived             ABSENT
+                            src: not banked anywhere consulted
+
+      DERIVED 8    ASSIGNED 2    ABSENT 4
+
+  >>> THE STRUCTURAL FINDING IS THE SHAPE OF THAT COLUMN, and it is sharp:
+
+      THE DICTIONARY IS COMPLETE ON THE THERMODYNAMIC SIDE AND EMPTY ON THE
+      METRICAL SIDE.  Time, causality, entropy, the second law, temperature,
+      energy, heat, the ground state, the boundary count -- all present, most
+      of them derived.  Length, mass, charge, G -- all four absent.
+
+      That is not a list of gaps to be filled one by one.  It is one gap.  Every
+      physical constant with a unit needs the metrical half, and the crystal has
+      no metrical half at all: it is a finite abelian group with a squaring map,
+      and a group has no metre in it.  This is why C024's M5 was empty and why
+      ROUTES.md:6341 said 'we have no joules' years of rounds earlier.
+
+      It also says exactly which constants CAN be spoken: only the ones that are
+      PURE COUNTS OF THE THERMODYNAMIC OBJECTS.  There is one such family, and
+      the rest of this round is about it -- the horizon's dimensionless size. <<<
+
+
+==============================================================================
+B. THE LARGE NUMBERS -- six faces of one measurement
+==============================================================================
+
+      quantity        meaning                          value        log2       sigma
+      --------------------------------------------------------------------------------------
+      R_H / l_P       horizon radius in Planck lengths 1.0192e+61  202.6650  +-0.0107
+      t_H / t_P       Hubble time in Planck times      8.4592e+60  202.3962  +-0.0090
+      M_H / m_P       horizon mass in Planck masses    5.0959e+60  201.6650  +-0.0107
+      S_dS  [nats]    Gibbons-Hawking entropy, pi*N_R^ 3.2633e+122  406.9815  +-0.0214
+      S_dS  [bits]    the same entropy, divided by ln  4.7079e+122  407.5103  +-0.0214
+      A_H / l_P^2     horizon area in Planck areas, 4p 1.3053e+123  408.9815  +-0.0214
+      V_H / l_P^3     Hubble volume in Planck volumes  4.4345e+183  610.0616  +-0.0321
+
+  THE EXACT RELATIONS -- and they are the point of the cell.  These are not six
+  independent measurements.  They are ONE measurement (Lambda, through H0 and
+  Omega_Lambda) pushed through exact algebra:
+
+      log2 N_A  -  log2 N_S   =  2.0000000000    (exactly 2: the factor 4)
+      log2 N_S  -  log2 N_Sb  =  -0.5287663729    (exactly log2 ln2)
+      log2 N_A  /  log2 N_R   =  2.0180173967    (~2: area is radius SQUARED)
+      log2 N_V  /  log2 N_R   =  3.0101967946    (~3: volume is radius CUBED)
+      log2 N_t  -  log2 N_R   =  -0.2688167584    (the horizon is ~1 Hubble)
+
+      So the six log2's cluster at ONE unit, TWO units and THREE units of a
+      single scale:  about 202, about 407-409, and about 610.
+
+
+==============================================================================
+C. THE DEPTH EACH FACE FORCES
+==============================================================================
+
+  The crystal has 2^v elements.  To get a number out, the model must say WHICH
+  of those dimensionless horizon quantities IS 2^v.  Each choice is a depth:
+
+      identification            v = log2(...)        integers within 1 sigma
+      --------------------------------------------------------------------------
+      2^v = R_H / l_P           202.6650 +- 0.0107     (none)
+      2^v = t_H / t_P           202.3962 +- 0.0090     (none)
+      2^v = M_H / m_P           201.6650 +- 0.0107     (none)
+      2^v = S_dS  [nats]        406.9815 +- 0.0214     [407]
+      2^v = S_dS  [bits]        407.5103 +- 0.0214     (none)
+      2^v = A_H / l_P^2         408.9815 +- 0.0214     [409]
+      2^v = V_H / l_P^3         610.0616 +- 0.0321     (none)
+
+      The measurement is PRECISE -- 1 sigma is about 0.02 to 0.06 in v, so each
+      identification pins an integer or names none.  What is not pinned is WHICH
+      IDENTIFICATION.  The candidate depths span 202 to 610: a factor of three.
+
+      >>> A ONE-INTEGER MODEL CANNOT CHOOSE AMONG RADIUS, AREA AND VOLUME, and
+          the choice is worth 400 units of depth.  The precision of Lambda is
+          irrelevant until that choice is made.
+
+          AND NOTE WHAT IS MISSING FROM THE RIGHT-HAND COLUMN: 408 appears in
+          NO row.  The entropy face pins 407, the area face pins 409, and the
+          bits face pins nothing.  The corpus's depth is not within 1 sigma of
+          ANY direct identification -- it is reachable only after the observer
+          offset of cell D is applied to the nats face (406.98 + 1 = 407.98,
+          whose 1-sigma band does contain 408).  That is one more unfixed convention doing
+          the work, not the measurement. <<<
+
+
+==============================================================================
+D. THE DISCRIMINATOR -- does the crystal itself pick a face?
+==============================================================================
+
+  Attempt it properly, because if it works the depth is derived rather than
+  fitted, and that is the whole question.
+
+  THE ARGUMENT THAT WORKS.  The crystal's configurations are SUBSETS of its
+  element set (R48.5's audit, produced for an unrelated purpose -- the Born
+  rule -- and quoted at ROUTES.md:11290).  A subset of an n-element set is
+  exactly n bits.  So the crystal's BOUNDARY REGISTER is n = 2^v bits, and it is
+  n bits for a structural reason, not by choice.
+
+  Holography says the information on a horizon is its area in Planck units over
+  four -- which is precisely the Gibbons-Hawking entropy.  Equate the two:
+
+        2^v  =  boundary register in bits  =  S_dS in bits
+
+  THIS IS A REAL RESULT AND IT SHOULD BE STATED AS ONE.  It picks the ENTROPY
+  face out of the six, for a reason internal to the model, without looking at
+  any number.  The radius and volume faces are excluded: neither is a bit count
+  of a subset of anything.  Cell C's factor-of-three ambiguity is closed.
+
+  AND NOW THE PART THAT DOES NOT WORK.  Having picked the channel, the depth is
+  still READ OFF a measurement -- and the reading is not unique either, because
+  three further conventions remain, none of them fixed by the model:
+
+      convention still open                  shifts v by
+      ----------------------------------------------------
+      entropy in NATS or in BITS             -0.5288
+          log2 ln2; the model's registers are bits, its entropy formula is in nats
+      entropy S or area A (factor 4)         +2.0000
+          'one bit per Planck area' vs Gibbons-Hawking's A/4
+      S = 2^v or S = 2^(v-1)                 +1.0000
+          the observer offset; C005's deficit theorem gives the -1, C019 inverts it
+
+      total span of the open conventions        3.5288 in v
+      the measurement's own 1 sigma             0.0214 in v
+      ratio, convention : measurement           165 : 1
+
+      >>> HONEST VERDICT ON THE DISCRIMINATOR: it succeeds at the level it was
+          asked and fails at the level that matters.  It DERIVES THE CHANNEL --
+          entropy, not radius or volume, because subsets are bits -- which is
+          worth having and closes a factor-of-three hole.  It does NOT derive
+          the depth: v is still one measurement read through three unfixed
+          conventions, spanning the 3.529 units printed above against a 1-sigma
+          of 0.0214 -- the ratio in the table, 165 to 1, and it is the
+          conventions that win. <<<
+
+
+==============================================================================
+E. THE CONVENTION LATTICE -- one measurement, how many primes?
+==============================================================================
+
+  Enumerate it exhaustively instead of arguing.  Every path from the single
+  measured Lambda to an integer depth, using only choices a careful person could
+  defend, and see where they land.
+
+      base quantity   offset        rounding   real v     integer v
+      ------------------------------------------------------------------
+      S_dS nats       S = 2^v       floor      406.9815   406
+      S_dS nats       S = 2^v       round      406.9815   407
+      S_dS nats       S = 2^v       ceil       406.9815   407
+      S_dS nats       S = 2^(v-1)   floor      407.9815   407
+      S_dS nats       S = 2^(v-1)   round      407.9815   408
+      S_dS nats       S = 2^(v-1)   ceil       407.9815   408
+      S_dS bits       S = 2^v       floor      407.5103   407
+      S_dS bits       S = 2^v       round      407.5103   408
+      S_dS bits       S = 2^v       ceil       407.5103   408
+      S_dS bits       S = 2^(v-1)   floor      408.5103   408
+      S_dS bits       S = 2^(v-1)   round      408.5103   409
+      S_dS bits       S = 2^(v-1)   ceil       408.5103   409
+      area A/l_P^2    S = 2^v       floor      408.9815   408
+      area A/l_P^2    S = 2^v       round      408.9815   409
+      area A/l_P^2    S = 2^v       ceil       408.9815   409
+      area A/l_P^2    S = 2^(v-1)   floor      409.9815   409
+      area A/l_P^2    S = 2^(v-1)   round      409.9815   410
+      area A/l_P^2    S = 2^(v-1)   ceil       409.9815   410
+
+      HOW MANY PATHS LAND ON EACH DEPTH:
+
+      v      paths   share
+      ----------------------------------
+      406        1     5.6 %
+      407        4    22.2 %
+      408        6    33.3 %
+      409        5    27.8 %
+      410        2    11.1 %
+
+      18 defensible paths, 5 distinct depths.
+      modal depth: v = 408, reached by 6 of 18 paths (33 %)
+
+      >>> AND HERE IS THE SHARPEST THING IN THIS ROUND, read off the tally and
+          not asserted over it.  v = 408 IS the modal depth -- so the corpus did
+          not pick an eccentric reading, and that should be said plainly.  But
+          the mode is a WEAK PLURALITY: 6 of 18 paths (33 %) reach it, which
+          means 67 % of equally defensible readings of the SAME measurement
+          reach something else, and the runners-up (409 at 28 %, 407 at 22 %)
+          are not far behind.
+
+          So the honest statement is neither "408 is arbitrary" nor "408 is
+          determined".  It is: ONE MEASUREMENT, READ THROUGH CONVENTIONS THE
+          MODEL DOES NOT FIX, PRODUCES A DISTRIBUTION OVER FIVE DEPTHS WHOSE
+          MODE IS 408 AT ONE PATH IN THREE.  A distribution is not a
+          determination, and the measurement's 0.0214 error bar plays no part in
+          the spread -- the spread is entirely convention. <<<
+
+
+==============================================================================
+F. THE PRIMES -- computed and certified, one per candidate depth
+==============================================================================
+
+      v      F(v) = c*2^v+1        bits   Proth witness   p mod 10
+      --------------------------------------------------------------------
+      202    c = 135                 210        a = 7          1
+      406    c = 169                 414        a = 3          7
+      407    c = 27                  412        a = 5          7
+      408    c = 3                   410        a = 11         9
+      409    c = 113                 416        a = 3          7
+      410    c = 63                  416        a = 5          3
+      610    c = 499                 619        a = 3          7
+
+      Every row above is CERTIFIED, not merely probable: Proth's theorem is an
+      if-and-only-if for c odd < 2^v, and the witness a is exhibited and its
+      congruence a^((p-1)/2) = -1 re-checked in this script.
+
+      The candidate cosmological primes, in full-ish:
+
+      v=202   135 * 2^202 + 1
+             = 867746543899854748792659...131062743041   (63 digits)
+      v=406   169 * 2^406 + 1
+             = 279296146813880033057184...236888354817   (125 digits)
+      v=407   27 * 2^407 + 1
+             = 892425557866835608585085...815337107457   (124 digits)
+      v=408   3 * 2^408 + 1
+             = 198316790637074579685574...070074912769   (124 digits)
+      v=409   113 * 2^409 + 1
+             = 149398648946596183363132...278976761857   (126 digits)
+      v=410   63 * 2^410 + 1
+             = 166586104135142646935882...886292672513   (126 digits)
+      v=610   499 * 2^610 + 1
+             = 212030286732453425796883...374658686977   (187 digits)
+
+      NOTE THE MULTIPLIERS, because it is the one place 408 stands out:
+
+      v        c
+      ------------------
+      202      135
+      406      169
+      407      27
+      408      3
+      409      113
+      410      63
+      610      499
+
+      v = 408 admits c = 3, far the smallest in the set.  That is a genuine
+      distinction and it is worth exactly what C008 measured it at: 408 ranks
+      127th of 4096 depths on multiplier smallness -- notable, not unique, and
+      not a determination.  It is also, unavoidably, the reason 408 is
+      attractive to a modeller choosing among the conventions in cell E.
+
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] THE DICTIONARY IS COMPLETE ON THE THERMODYNAMIC SIDE AND EMPTY ON THE
+      METRICAL SIDE: time, causality, entropy, second law, temperature, energy,
+      heat, ground state, boundary count, statistics -- present (8 derived,
+      2 assigned); length, mass, charge, G -- all four ABSENT.  One gap, not
+      four: a finite abelian group with a squaring map has no metre in it.  So
+      the only constants the crystal can speak are PURE COUNTS of its
+      thermodynamic objects, which is the horizon's dimensionless size
+
+  [B] the six horizon large numbers are ONE measurement in six faces, related by
+      exact algebra (area/entropy = 4 exactly; area ~ radius^2; volume ~
+      radius^3), clustering at ~202, ~407-409 and ~610
+
+  [C] the depth therefore spans a FACTOR OF THREE (202 to 610) before any
+      convention is chosen, and Lambda's 0.04-in-v precision is irrelevant until
+      the face is picked
+
+  [D] THE DISCRIMINATOR HALF-WORKS, and the half that works is worth banking:
+      R48.5's subset audit makes the boundary register n BITS for a structural
+      reason, which picks the ENTROPY face over radius and volume without
+      looking at a number, closing cell C's factor of three.  It does NOT pick
+      the depth: three conventions stay open -- nats vs bits (0.529), entropy vs
+      area (2.000), and the observer offset (1.000) -- spanning 3.529 in v
+      against a 1-sigma of 0.021, a ratio of 165 to 1
+
+  [E] THE CONVENTION LATTICE, enumerated: 18 defensible paths from the one
+      measured Lambda land on 5 distinct integer depths (406, 407, 408, 409,
+      410).  v = 408 IS the mode -- the corpus did not pick an eccentric reading
+      -- but at only 6 of 18 paths, so two thirds of equally defensible readings
+      of the same measurement give something else.  A distribution over five
+      depths is not a determination, and the spread is entirely convention: the
+      measurement's own sigma is 0.021
+
+  [F] the candidate primes are COMPUTED AND PROTH-CERTIFIED, one per depth, with
+      witnesses re-verified in-script.  v = 408 is distinguished in exactly one
+      respect -- it admits c = 3, the smallest multiplier in the set -- which
+      C008 already priced at rank 127 of 4096: notable, not decisive, and
+      precisely the kind of attractiveness that biases a convention choice
+
+  [!] STATE OF THE DETERMINATION AFTER THIS ROUND: the CHANNEL is derived (the
+      entropy face, from subsets-are-bits).  The DEPTH is not: it is one
+      measurement read through unfixed conventions, giving five primes.  The
+      next round has to ask the only question that can break the tie from
+      outside -- does any candidate depth PREDICT an established value it was
+      not given?
+
