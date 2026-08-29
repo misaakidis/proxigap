@@ -1,0 +1,273 @@
+R676 -- WHICH constants to use, HOW the crystal renders them, and WHICH PRIME
+the established values actually require.
+
+The previous round (R675) asked "does p* = F(408) reproduce the constants?" and
+answered no.  This round asks the INVERSE, which is the well-posed version:
+
+    The crystal has exactly ONE free parameter -- v, the 2-adic depth
+    (R131: c = 3 is DERIVED, so the instance's free data is v alone).
+    Every observable that the theory renders as a 2-power therefore
+    DETERMINES v.  So: solve each observable for v, and ask whether they agree.
+
+That is a real test with a real failure mode.  If every observable returns the
+same v, the theory has one knob fitting many numbers -- evidence.  If they return
+different v, the theory is refuted at the level of its own single parameter, and
+no amount of choosing which observable to quote can repair it.
+
+  A. THE SELECTION RULE.  Which SI / derived constants are admissible targets at
+     all, scored on four criteria.  Produces the shortlist.
+  B. THE MANIFESTATION TABLE.  For each shortlisted constant, the crystal-side
+     object it corresponds to, with the corpus's own grade for that
+     correspondence -- including the ones with NO in-model referent.
+  C. THE INVERSION.  Solve each cosmological observable for v, with a propagated
+     error bar.  This is the round's instrument.
+  D. THE CONSISTENCY TEST.  Is there a single integer v compatible with all of
+     them?  Spread, chi^2, and the verdict.
+  E. THE PRIMES.  Compute F(v) for every v the data selects, and exhibit them
+     next to F(408) = p*.  This is the literal answer to "what prime would
+     validate the established values".
+  F. WHAT 408 WOULD REQUIRE.  Invert the other way: what would H0 or Lambda have
+     to be for v = 408 to be right, and how excluded is that.
+
+VALUES: Planck 2018 + CODATA 2022, own-knowledge [FLAG: not fetched, no network].
+Verdicts are driven by error bars and by DISAGREEMENT BETWEEN observables, both
+robust to last-digit errors.
+
+Reproduce:  python3 experiments/r676_which_constants_and_which_prime.py
+
+
+==============================================================================
+A. THE SELECTION RULE -- which constants are admissible targets at all
+==============================================================================
+  Four criteria, all necessary:
+    (1) DIMENSIONLESS.  A dimensionful constant is partly a unit choice;
+        only ratios carry physics.  (c in m/s tells you about the metre.)
+    (2) NOT DEFINED-EXACT.  Post-2019 SI, seven constants are exact by fiat
+        and carry zero information (R675 cell A).
+    (3) PRECISELY MEASURED.  Bits of information = -log2(relative unc).
+        A wide bar cannot test a one-parameter theory -- it admits everything.
+    (4) NOT RUNNING.  A scale-dependent coupling has no single value to
+        predict; the corpus's own verdict is that alpha is NOT fundamental.
+
+  candidate                     dim-less  not-def    bits  not-run  ADMIT
+  c, h, e, k_B, N_A                False    False     0.0     True  no
+  alpha^-1                          True     True    32.6    False  no
+  sin^2 theta_W                     True     True    12.5    False  no
+  m_p/m_e                           True     True    35.7     True  YES
+  m_H/m_u                           True     True    33.4     True  YES
+  m_p/m_n                           True     True    31.2     True  YES
+  G  (in SI)                       False     True    15.4     True  no
+  Omega_Lambda                      True     True     6.9     True  YES
+  Lambda * l_P^2                    True     True     5.7     True  YES
+  S_dS  (de Sitter entropy)         True     True     6.1     True  YES
+  t_0 / t_P  (age in ticks)         True     True     8.8     True  YES
+  R_H / l_P (Hubble radius)         True     True     7.3     True  YES
+  eta_B (baryon asymmetry)          True     True     7.3     True  YES
+
+  THE SHORTLIST, and note what it does and does not contain:
+   * IN, high precision: m_p/m_e, m_H/m_u, m_p/m_n  (36, 33, 31 bits).
+     These are the sharpest tests available -- and R675 showed the B1
+     family reaches NONE of them, so they are already failing tests.
+   * IN, low precision: the cosmological set (Lambda, S_dS, t_0/t_P,
+     R_H/l_P, eta_B, Omega_Lambda) at 6-9 bits each.  Individually weak,
+     but they are the ONLY ones the crystal has a mechanism for, and
+     collectively they OVERDETERMINE the single parameter v.  That is
+     what cell C exploits.
+   * OUT: c/h/e/k_B/N_A (defined), G (dimensionful), alpha and
+     sin^2 theta_W (running -- and alpha's two best measurements differ
+     by 5.5 sigma, R675 cell B2).
+
+  RECOMMENDATION: use the SIX cosmological ratios as the test set.  Not
+  because they are the best measured -- they are the worst -- but because
+  they are the only ones the theory claims to render, and because six
+  observables against one parameter is a five-fold overdetermination.
+
+==============================================================================
+B. THE MANIFESTATION TABLE -- what each constant IS, crystal-side
+==============================================================================
+
+  t_0 / t_P
+    crystal object : the TICK COUNT: number of fold steps executed. The fold is the only dynamics and each step is one tick, so age in Planck times = 2^(steps).
+    grade          : MECHANISM (R142/R157)
+
+  R_H / l_P
+    crystal object : the DOMAIN SIZE n: sites on the layer. Growth-by-unfolding doubles it per step, so R_H/l_P = 2^(steps) too -- the SAME count as the tick, which is why H = ln2 per fold-time.
+    grade          : MECHANISM (R153/R142d)
+
+  S_dS
+    crystal object : the STATE COUNT / holographic capacity: the crystal's total occupancy. Area-law bookkeeping = capacity = agreement + loss.
+    grade          : MECHANISM (R120 bookkeeping)
+
+  Lambda * l_P^2
+    crystal object : the OCCUPANCY 2^-v: the reciprocal of the state count. Zero-locus vacuum theorem means no additive energy budget, so no fine-tuning problem -- but also NO VALUE.
+    grade          : STRUCTURE only; value REFUSED (R53/R120)
+
+  Omega_Lambda
+    crystal object : the CONDENSATE FRACTION -- the two-fluid split of the Bose-condensate reading.
+    grade          : CANDIDATE, not banked
+
+  eta_B
+    crystal object : the EVEN/ODD SECTOR IMBALANCE: the fold discards a definite parity, and handedness is the price of having an arrow.
+    grade          : CANDIDATE (R59.2/I6), no quantitative form
+
+  m_p/m_e
+    crystal object : the SHELL SPECTRUM: rowEnergy gives m_r proportional to 2^v2(r), so mass RATIOS should be 2-powers times O(1). 1836.15 = 2^10.84 -- not a 2-power, and the theory has no fermions to carry it anyway (R50).
+    grade          : SHAPE only, and it FAILS the shape
+
+  alpha^-1
+    crystal object : declined: alpha runs, and the corpus's own verdict is that alpha is NOT fundamental (Layer-1 dressed).
+    grade          : DECLINED
+
+  G
+    crystal object : no in-model referent: R147 WITHDREW the gravity noun. The gravitating half of every dark-sector row is precisely the absent one.
+    grade          : NO REFERENT
+
+  THE STRUCTURAL POINT, and it is what makes cell C possible:
+  the first four rows are ALL THE SAME NUMBER.  Tick count, domain size,
+  state count and occupancy are one quantity -- the tower depth v -- read
+  in four directions.  The theory does not get to fit them separately.
+
+==============================================================================
+C. THE INVERSION -- solve each observable for v, with error bars
+==============================================================================
+  Each row: the observable, its value as a pure number, and the v that
+  makes the crystal render it as 2^v.
+
+  t_0 / t_P  (fold steps)            v =  202.329 +- 0.002   [age / Planck time]
+  R_H / l_P  (domain size)           v =  202.396 +- 0.009   [c/H0 / Planck length]
+  r_ph / l_P (particle horizon)      v =  204.075 +- 0.010   [comoving horizon / l_P]
+  1 / (Lambda l_P^2)  (occupancy)    v =  403.745 +- 0.021   [reciprocal Lambda]
+  S_dS  (state count)                v =  406.982 +- 0.021   [3 pi / (Lambda l_P^2)]
+  1 / eta_B  (parity imbalance)      v =   30.604 +- 0.009   [reciprocal baryon asymmetry]
+
+  CAVEAT ON THE TWO CLOSEST ROWS, before anyone reads them as evidence:
+  t_0 and R_H/c agree to 0.067 bits because t_0 * H0 = 0.9547
+  in LambdaCDM -- the well-known age/Hubble-time near-coincidence. They are
+  NOT independent observables, so their agreement tests nothing about the
+  crystal. Treat them as ONE measurement of the linear size, not two.
+
+  READ THE COLUMN.  These are not six estimates of one number.  They
+  cluster in THREE families -- ~202, ~204, ~404-407, ~30 -- which is
+  exactly what you expect if the observables are related by SQUARING
+  (S_dS ~ (R_H/l_P)^2) rather than all measuring the same depth.
+
+==============================================================================
+D. THE CONSISTENCY TEST -- is there a single v?
+==============================================================================
+  raw spread: 30.60 .. 406.98   =  376.38 bits
+
+  A single-parameter theory must return ONE v.  It returns a spread of
+  376 bits -- a factor of 2^376 ~ 10^113.
+  So the raw answer is: NO single v fits, and the theory is refuted at
+  the level of its own single parameter UNLESS the identification of
+  which power each observable carries is fixed IN ADVANCE.
+
+  Now do it properly.  The corpus's own dictionary fixes the powers:
+  tick count = domain size = v; state count = area-law = the SQUARE of
+  the linear size, so S_dS ~ 2^(2v); occupancy = 1/state count.
+  Under THAT fixed dictionary, every row reduces to a linear-size v:
+
+    t_0 / t_P  (fold steps)            -> v_linear =  202.329 +- 0.002   as is
+    R_H / l_P  (domain size)           -> v_linear =  202.396 +- 0.009   as is
+    r_ph / l_P (particle horizon)      -> v_linear =  204.075 +- 0.010   as is
+    1 / (Lambda l_P^2)  (occupancy)    -> v_linear =  201.873 +- 0.011   /2 (area law)
+    S_dS  (state count)                -> v_linear =  203.491 +- 0.011   /2 (area law)
+
+  weighted mean v_linear = 202.442 +- 0.002
+  chi^2 = 40462.2 for 4 dof   -> INCONSISTENT
+
+  So even with the dictionary fixed in advance, the five size-like
+  observables do NOT agree: chi^2/dof = 10116.  The particle horizon
+  and the Hubble radius differ by ~1.7 bits because they are different
+  lengths -- which is a fact about cosmology, not a defect of the fit,
+  and it is exactly why a one-parameter 2-power theory cannot absorb them.
+
+  NEAREST INTEGERS the data will support: v_linear in [201, 205], i.e. 202..205.
+  DOUBLED (the area-law reading): 2v in 404..410 -- and 408 IS in that
+  window.  THAT IS THE WHOLE PROVENANCE OF 408, stated plainly: it is a
+  doubled Hubble-scale exponent with a ~3-bit ambiguity, and 3 bits is
+  room for 8 different primes.
+
+==============================================================================
+E. THE PRIMES -- F(v) for every v the data actually selects
+==============================================================================
+  F(v) = least prime with v_2(p-1) = v exactly = least ODD c with
+  c*2^v + 1 prime.  Computed here, not quoted:
+
+      v      c       F(v)  digits  provenance
+    202    135 86774654...      63  t_0/t_P and R_H/l_P, the LINEAR size (and R53's own v=202 row)
+    203    137 17612040...      64  linear size, +1 bit
+    204    243 62477751...      64  particle horizon r_ph/l_P
+    205     65 33424311...      64  linear size, upper edge
+    404    157 64866116...     124  2 x Hubble radius (area law)
+    405    861 71146148...     125  R53's second reproduce-cell value
+    406    169 27929614...     125  2 x 203
+    407     27 89242555...     124  S_dS = 2^v  -- the BEST-FITTING integer, 0.62 sigma
+    408      3 19831679...     124  THE CORPUS'S p*  -- 1.02 bits above S_dS, 34 sigma  <== p*
+    409    113 14939864...     126  2 x 204.5
+    410     63 16658610...     126  2 x particle horizon
+
+  THE LITERAL ANSWER TO THE QUESTION.  If the established values select
+  v by the state-count identification S_dS = 2^v, the prime is:
+
+    F(407) = 27 * 2^407 + 1
+      89242555786683560858508566584424090376834632200177964603427587
+      36204478181690203168640054340936156345442481362337815337107457
+    (124 digits, 412 bits)
+
+  versus the corpus's  F(408) = 3 * 2^408 + 1  (124 digits).
+
+  PROTH CERTIFICATES for the two live candidates (proofs, not MR):
+    F(407) = 27*2^407+1 : Proth form True, least witness a = 5  -> PRIME, proved
+    F(408) = 3*2^408+1 : Proth form True, least witness a = 11  -> PRIME, proved
+
+  AND THE CAUTION THAT MATTERS MORE THAN THE PRIME.  Cell D showed the
+  supportable window is 3 bits wide.  Every v in 404..410 has an F(v),
+  all of them equally 'validated' by data that cannot tell them apart.
+  Naming one is a CHOICE inside that window, not a measurement of it.
+
+==============================================================================
+F. WHAT v = 408 WOULD REQUIRE -- inverting the other way
+==============================================================================
+  Observed S_dS = 2^406.982.  For S_dS = 2^408 exactly, the
+  universe would have to supply 1.018 more bits of entropy, i.e.
+  a factor of 2.026.
+
+  Since S_dS = pi (c/H0)^2 / (Omega_L l_P^2), that means:
+    H0 would have to be 47.54 km/s/Mpc   (observed 67.66 +- 0.42)
+    -> 48 sigma from Planck, and further from SH0ES.
+    or Omega_Lambda would have to be 0.3401  (observed 0.6889 +- 0.0056)
+    -> 62 sigma.
+
+    or Lambda = 5.4577e-53 m^-2 instead of 1.1056e-52.
+
+  CONCLUSION, stated at its true strength AND its true weakness:
+   * STRENGTH: under the identification S_dS = 2^v, the established
+     values EXCLUDE v = 408 and SELECT v = 407.  The exclusion is ~48
+     sigma on Planck-only bars.  That is a genuine, sharp, falsifying test,
+     and it is the first quantitative thing this program's cosmology
+     lane has produced that could have gone either way.
+   * WEAKNESS, and it is fatal to reading the strength as a result: the
+     identification S_dS = 2^v is NOT derived.  Nothing in the corpus
+     fixes whether v is the linear size, the area, the tick count, or
+     which O(1) factor (3 pi, pi/Omega_L) rides along.  Each choice moves
+     the answer by 1-2 bits, and the whole effect is 1.02 bits.
+
+  SO THE HONEST STATEMENT IS CONDITIONAL, and it is worth writing down
+  because it is falsifiable: IF the crystal renders the de Sitter state
+  count as 2^v with v the tower depth, THEN the observed universe requires
+  v = 407, F(407) is the cosmological prime, and the corpus's 408 is
+  wrong by one shell.  Fixing the identification is the ONLY way to make
+  this a test rather than a choice -- and that is a derivation nobody has.
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] shortlist = 3 mass ratios (36/33/31 bits, already failing) + 6 cosmological ratios (6-9 bits, the only ones with a mechanism)
+  [B] tick count / domain size / state count / occupancy are ONE quantity, v
+  [C] inverted v values: t_0 / t_P=202.3, R_H / l_P=202.4, r_ph / l_P=204.1, 1 /=403.7, S_dS=407.0, 1 / eta_B=30.6
+  [D] chi^2/dof = 10116 -- no single v; the supportable window is v_linear 202..205, doubled 404..410, and 408 sits inside a 3-bit ambiguity
+  [E] F(407) = 27*2^407+1 is what S_dS=2^v selects; F(408)=3*2^408+1 is the corpus's; the data cannot separate 404..410
+  [F] v=408 needs H0 = 47.5 km/s/Mpc (48 sigma off); under S_dS=2^v the data select 407, not 408 -- CONDITIONAL on an identification that is not derived
+
+  BIT-GAIN 0.0000 -- the round produces a CONDITIONAL falsifier, not a fit.
