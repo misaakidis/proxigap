@@ -1,0 +1,259 @@
+R680 -- IS THE MULTIPLIER FORCED?  Deriving what can be derived, and firing
+R131's own pre-registered kill-test on what cannot.
+
+p = F(v) = c(v)*2^v + 1.  R131 graded the selection of c as 'MINIMALITY AS THE
+SELECTION PRINCIPLE: AN AESTHETIC, NOT A DERIVATION', grounded three ways
+(extremal aesthetics, Occam, and a STARK-engineering convention flagged
+own-knowledge).  This round separates what is genuinely forced from what is
+stipulated, and tests the one grounding R131 marked checkable.
+
+  A. WHAT IS FORCED -- three real derivations.
+     A1  c ODD is forced by depth-exactness.  Not aesthetic.
+     A2  c = 1 is forced to FAIL unless v is a power of 2 (theorem), so c = 1 is
+         available on a DENSITY-ZERO set of depths.  At v = 408 specifically,
+         408 = 8*51 with 51 odd, so 257 | 2^408 + 1.
+     A3  COVERING CONGRUENCES exclude specific multipliers on positive density
+         of depths -- genuine algebraic forcing, here quantified.
+  B. WHAT IS NOT FORCED -- and one grounding falls.
+     B1  R131 KILL-TEST (c) FIRES: real STARK fields are NOT minimal at depth.
+     B2  The surviving 'independent' principles are one principle in three
+         costumes.
+     B3  The residual freedom, in bits.
+  C. THE ONE CANDIDATE THAT WOULD FORCE IT: does the crystal require mu_3?
+     If Phi_3 (the ternary kernel) must live in F_p, then 3 | c is FORCED and
+     the least such c is 3 -- which is the banked value at v = 408.  Tested.
+  D. VERDICT.
+
+Reproduce:  python3 experiments/r680_is_the_multiplier_forced.py
+
+
+==============================================================================
+A. WHAT IS FORCED -- three derivations
+==============================================================================
+  A1.  c ODD IS FORCED, and this one is a derivation rather than a taste.
+  Depth-exactness demands v_2(p-1) = v EXACTLY, not merely >= v: the tower
+  embeds to depth v and no further, with no wasted 2-adic room.  Writing
+  p - 1 = c * 2^v, that is precisely the statement that c is odd.  So the
+  normalisation is not a convention -- it is the embedding condition.
+  NOTHING about WHICH odd c follows from this.
+
+  A2.  c = 1 IS FORCED TO FAIL UNLESS v IS A POWER OF 2.  [THEOREM]
+  If v = a*b with b odd and b > 1, then
+        2^a + 1  divides  (2^a)^b + 1 = 2^v + 1
+  (since x + 1 | x^b + 1 for odd b), and 2^a + 1 < 2^v + 1, so 2^v + 1 is
+  COMPOSITE.  Hence c = 1 requires v to have no odd factor > 1, i.e. v = 2^k.
+  COROLLARY: the depths admitting c = 1 have DENSITY ZERO.  For almost every
+  depth the multiplier is forced up to at least 3 -- by algebra, not by choice.
+
+  VERIFICATION: the depths v <= 400 with c(v) = 1
+
+    [1, 2, 4, 8, 16]
+    -> exactly the known Fermat primes 3, 5, 17, 257, 65537 at v = 1,2,4,8,16.
+    All are powers of 2, as the theorem requires: True
+    density of c=1 depths up to 400: 0.0125
+
+  AT v = 408 SPECIFICALLY: 408 = 8*51, 51 odd, so 2^8+1 = 257 divides
+    2^408+1.  Checked: (2^408+1) mod 257 = 0.  So c >= 3 is FORCED at 408.
+
+  A3.  COVERING CONGRUENCES -- genuine algebraic exclusion, quantified.
+  For a fixed odd c and a small prime q, q | c*2^v + 1 holds on an arithmetic
+  progression of v (period = ord_q(2)).  Unioning over a set of small q gives
+  the DENSITY of depths at which c is algebraically excluded.  A c excluded at
+  density 1 is a Sierpinski number and can NEVER be the multiplier.
+
+      c  excluded density                          by primes
+      1            0.9374                [3, 5, 17, 257, 97]
+      3            0.6944                 [5, 7, 13, 11, 19]
+      5            0.8636                 [3, 7, 13, 11, 41]
+      7            0.6796                [3, 11, 23, 29, 37]
+      9            0.7055                [5, 17, 11, 13, 73]
+     11            0.7269                [3, 13, 19, 23, 29]
+     13            0.8575                 [3, 7, 11, 17, 19]
+     15            0.5627               [31, 11, 17, 13, 23]
+     17            0.8990                  [3, 5, 7, 19, 37]
+     19            0.8788                  [3, 5, 7, 11, 23]
+     21            0.5577                [5, 13, 23, 11, 29]
+     23            0.9000                 [3, 5, 11, 31, 19]
+     25            0.6889                [3, 13, 29, 37, 41]
+     27            0.6698                [7, 5, 31, 11, 109]
+     29            0.6389                    [3, 31, 37, 61]
+     31            0.8889                  [3, 5, 7, 19, 41]
+     33            0.7217                 [7, 5, 17, 23, 41]
+     35            0.6000                    [3, 19, 37, 61]
+     37            0.6364                    [3, 19, 23, 41]
+     39            0.4532                [5, 19, 11, 41, 29]
+
+  NOTE THE c = 1 ROW: the covering with these 20 primes catches 0.9374 of
+  depths, but A2's THEOREM catches density 1 (only the 2-powers survive,
+  and they have density 0).  The algebraic identity is strictly stronger
+  than any finite covering -- which is why c = 1 is the only multiplier
+  whose exclusion is completely understood.
+
+  So a large fraction of small multipliers are unavailable at any given
+  depth for purely algebraic reasons.  THIS IS REAL FORCING and it is
+  what makes the multiplier sequence jump around (1,1,5,1,3,3,5,1,15,...)
+  rather than sitting at 1 or 3.  But note what it does NOT do: it
+  PRUNES the candidate list; it never selects a survivor.
+
+==============================================================================
+B. WHAT IS NOT FORCED -- and R131's own kill-test FIRES
+==============================================================================
+  R131 pre-registered this test verbatim:
+     '(c) The engineering support: verify the STARK-field examples (BabyBear's
+      exact form; the FFT-friendly minimization convention) ... if real field
+      choices are NOT minimal-at-depth, the third grounding of minimality
+      drops (the other two stand).'
+
+  RUNNING IT:
+
+  field                         stated form  F(v) multiplier   minimal?
+  BabyBear                        15*2^27+1        15*2^27+1       True
+  KoalaBear                      127*2^24+1        45*2^24+1      False
+  Plonky2 Mersenne-ish             5*2^25+1         5*2^25+1       True
+  Falcon NTT prime                 3*2^12+1         3*2^12+1       True
+
+  KILL-TEST VERDICT: FIRES.
+  KoalaBear is 127*2^24+1 = 2130706433, but F(24) = 45*2^24+1 = 754974721
+  is SMALLER and PRIME.  Real field designers did not minimise.
+
+  AND THE REASON IS INSTRUCTIVE, because it is the OPPOSITE principle:
+    KoalaBear = 2^31 - 2^24 + 1, chosen to FILL the 31-bit word -- i.e.
+    to MAXIMISE p subject to a word-size bound.  BabyBear happens to be
+    minimal at its depth, but that is a coincidence of the two criteria
+    agreeing there, not evidence that engineers minimise.
+
+  >>> R131's THIRD GROUNDING OF MINIMALITY IS WITHDRAWN. <<<
+
+  B2. AND THE OTHER TWO GROUNDINGS ARE ONE GROUNDING.  R131 lists 'extremal
+  aesthetics (ground-state selection)' and 'Occam at the level of instances'.
+  Check whether the natural extremal principles are independent:
+
+      least prime at depth v            <=>  least c   (p = c*2^v+1 is monotone in c)
+      least ODD PART of F_p^x           <=>  least c   (|odd part| = c exactly)
+      max 2-adic efficiency v/log2 p    <=>  least c   (minimising log2 p)
+      minimal 'wasted' subgroup         <=>  least c   (the unused mu_c)
+
+  All four are THE SAME FUNCTION.  They are not four independent principles
+  converging on an answer; they are one principle in four costumes.  So after
+  B1 the honest count of independent groundings for minimality is ONE, not three.
+
+
+==============================================================================
+C. THE ONE CANDIDATE THAT WOULD ACTUALLY FORCE c
+==============================================================================
+  THE IDEA.  The corpus repeatedly names Phi_3 as THE TERNARY KERNEL: the
+  horizon partition function is 2-sparse, prod_{t in mu_n}(1+xt) = 1 - x^n, and
+  'the first failure of sparsity, Phi_3, IS the kernel' (INSIGHTS); the
+  condensate is exactly the mu_3-cosets (gas_pair_lemma).  IF the crystal
+  requires mu_3 < F_p^x -- primitive cube roots of unity in the field -- then
+
+        3 | p - 1 = c * 2^v,   and 3 does not divide 2^v,   so   3 | c.
+
+  THE MULTIPLIER WOULD BE FORCED INTO 3Z, and the least such multiplier is 3 --
+  exactly the banked value at v = 408.  That would derive c = 3 without free
+  minimality over all odd c.  So: is mu_3 actually required?
+
+  TEST 1 -- does F(v) generally satisfy 3 | c(v)?
+
+    multipliers v=1..20: [1, 1, 5, 1, 3, 3, 5, 1, 15, 13, 9, 3, 5, 7, 5, 1, 9, 3, 11, 7]
+    of v = 1..60, those with 3 | c(v): 27 of 60  (0.45)
+    expected if c were 'random odd': 1/3 = 0.33
+    excess over 1/3: 1.9 sigma -- and it has a PURELY
+    ARITHMETIC explanation that removes any hint of a mu_3 requirement:
+      3 | c*2^v + 1  needs  c*2^v = 2 (mod 3).  If 3 | c then c*2^v = 0,
+      so c*2^v + 1 = 1 (mod 3) and q = 3 can NEVER exclude it.
+    Multipliers divisible by 3 are immune to the commonest exclusion, so
+    they are over-represented among survivors for a reason that has
+    nothing to do with the crystal.  THE EXCESS IS A SIEVE ARTEFACT.
+
+    -> F does NOT enforce 3 | c.  So F is not the mu_3-constrained rule;
+       they merely COINCIDE at v = 408, where the least odd c happens
+       to be 3 and 3 is divisible by 3.
+
+  TEST 2 -- does the corpus's OWN certified prize instance carry mu_3?
+
+    BLS12-381 scalar field r  (the banked admissible prize prime)
+      bits              = 255
+      v_2(r-1)          = 32
+      odd part c        = 12208678567578594777604504606729831043093128246378069236549469339647
+      3 | c ?           = True   (so mu_3 IS in F_r)
+      c minimal at v=32? = NO -- r was chosen by pairing-curve
+                          constraints, not by depth-minimality
+
+    THE PRIZE PRIME DOES CARRY mu_3.  That is one supporting instance
+    for the requirement -- and it is exactly one, so it is a hint and
+    not evidence.  Note it also has a huge non-minimal odd part, so it
+    is simultaneously EVIDENCE FOR the mu_3 rule and AGAINST minimality.
+
+  TEST 3 -- the mu_3-constrained selection G(v) = least c = 0 mod 3 with
+            c*2^v+1 prime, against F(v):
+
+      v   F(v) c   G(v) c   agree?
+    400       97      603    False
+    401      333      333     True
+    402      465      465     True
+    403     1815     1815     True
+    404      157      513    False
+    405      861      861     True
+    406      169      537    False
+    407       27       27     True
+    408        3        3     True   <== v=408
+    409      113     1491    False
+    410       63       63     True
+    411      297      297     True
+    412       33       33     True
+    413      105      105     True
+    414      129      129     True
+    415      257     1191    False
+
+    agreement rate on v = 400..415: 11/16
+    At v = 408 they AGREE and both give c = 3.  So the banked multiplier
+    survives BOTH selection rules -- which is the strongest thing that
+    can honestly be said for it: c = 3 at depth 408 is robust to which
+    of the two principles you adopt, even though neither is derived.
+
+==============================================================================
+D. VERDICT -- how much of the multiplier is derived
+==============================================================================
+  FORCED, BY ALGEBRA (real derivations, no aesthetics):
+    * c is ODD                       -- depth-exactness, an embedding condition
+    * c > 1 whenever v is not a 2-power  -- theorem, so for almost every depth
+    * a positive-density set of small c is excluded at each depth by covering
+      congruences; Sierpinski multipliers are excluded at every depth
+
+  NOT FORCED, AND ONE GROUNDING NOW GONE:
+    * WHICH surviving c is selected.  Minimality picks it, and after this round
+      minimality has ONE independent grounding rather than three: the
+      engineering claim is FALSIFIED (KoalaBear), and 'extremal aesthetics',
+      'Occam', 'least odd part' and 'max 2-adic efficiency' are the same
+      function wearing four hats.
+
+  THE HONEST SUMMARY, in one sentence: the multiplier's PARITY and its LOWER
+  BOUND are theorems, its EXCLUSIONS are theorems, and its VALUE is a
+  stipulation -- so 'least odd' is doing strictly less work than it looks like,
+  and strictly more than nothing.
+
+  WHAT WOULD ACTUALLY FORCE IT, now that the candidates are separated:
+    1. A crystal-structural requirement that pins a congruence class for c.
+       The mu_3 / Phi_3 route is the only one on the table; it is not banked as
+       a requirement, but it WOULD force 3 | c, and it agrees with the banked
+       value at v = 408.  Deciding whether the crystal needs mu_3 is a
+       well-posed internal question -- and unlike everything in the cosmology
+       lane, it is answerable from the corpus alone.
+    2. A uniqueness theorem: show that at depth v at most one c below some
+       structural bound survives the covering congruences.  Cell A3 shows the
+       exclusions are dense enough that this is not absurd, and it would turn
+       minimality from a choice into a tie-break that never has to be used.
+
+  Neither is done here.  What IS done: the claim 'the multiplier is derived,
+  not chosen' (R131 ITEM 2) is now precisely half true, and the half that is
+  false has been located.
+
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] c odd is FORCED (depth-exactness); c=1 needs v a 2-power [THEOREM] so it is available on density 0.0125 of depths; covering congruences prune but never select
+  [B] R131 kill-test (c) FIRES: KoalaBear 127*2^24+1 is NOT minimal (F(24)=45), and its actual rule is MAXIMISE-under-word-bound -- the opposite; third grounding withdrawn, and the other two are one principle
+  [C] mu_3 rule would FORCE 3|c; F does not enforce it (27/60 depths), so F is not that rule -- but at v=408 both rules give c=3, so the banked multiplier is robust to the choice between them
+  [D] parity, lower bound and exclusions are THEOREMS; the value is a STIPULATION with one grounding left; R131's 'the multiplier is DERIVED, not chosen' is half true and the false half is located
