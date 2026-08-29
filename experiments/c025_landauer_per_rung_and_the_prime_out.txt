@@ -1,0 +1,454 @@
+
+==============================================================================
+A. THE PREMISE, TYPED -- and the corpus's three disagreeing counts
+==============================================================================
+
+  THE PREMISE.  One Landauer quantum is emitted per fold, per rung.  The fold
+  tower on mu_{2^v} has exactly v rungs, so the premise says:
+
+        TOTAL LADDER EMISSION  =  v quanta.
+
+  This is NOT what the corpus has banked.  Three separate rounds bank three
+  different per-fold erasure counts, on three different objects:
+
+  A1. THE ADDRESS COUNT (the premise's count), verified by brute force.
+      Fold on Z/2^v written additively: z -> 2z.  ker = {0, 2^(v-1)}.
+
+      v   |group|   |ker|  |image|  addr bits lost   dim bits lost
+      --------------------------------------------------------------
+       1         2      2        1            1.0               1
+       2         4      2        2            1.0               2
+       3         8      2        4            1.0               4
+       4        16      2        8            1.0               8
+       5        32      2       16            1.0              16
+       6        64      2       32            1.0              32
+       7       128      2       64            1.0              64
+       8       256      2      128            1.0             128
+      20   1048576      2   524288            1.0          524288
+      ... (all v = 1..20 checked)
+
+      |ker| == 2 for every v            : True
+      address bits lost == 1 exactly    : True
+      |image| == |group|/2              : True
+      => the premise's per-rung count is EXACT.  C005's deficit theorem.
+      => TOTAL over the tower = v bits, with no slack.
+
+  A2. THE DIMENSION COUNT (R52.3, ROUTES.md:11290-11294, verified).  The tower
+      is run on FUNCTIONS, not points: dimension n down to 1, so rung l erases
+      n/2^l dimensions and the tower erases n-1 in total.  Banked verbatim:
+
+          bits the tower erases  =  n - 1   (dimension n down to 1)
+
+  A3. THE SYMBOL COUNT (R21.5, quoted at ROUTES.md:6337, verified).  Banked
+      verbatim: "each fold destroys q*log2|F| = n = 2^20 bits, 20n over the
+      tower" -- i.e. n per fold and v*n over v folds.
+
+  The three totals, side by side:
+
+      v        premise: v      R52.3: n-1        R21.5: v*n
+      ------------------------------------------------------------
+       4              4               15                64
+       8              8              255              2048
+      16             16            65535           1048576
+      20             20          1048575          20971520
+      32             32       4294967295      137438953472
+
+      They are not rival estimates of one quantity.  They are exact counts of
+      THREE DIFFERENT THINGS: addresses (points), dimensions (functions), and
+      symbols (field elements).  Each is right on its own object.  What the
+      corpus has never done is say WHICH OBJECT the physical emission is, and
+      the three answers differ by factors of 2^v and of v*2^v.
+
+      >>> THE PREMISE PICKS THE FIRST.  Everything below follows from that
+          choice, and the choice is the user's, stated explicitly. <<<
+
+
+==============================================================================
+B. THE RELATION TO THE PRIME -- exact, and already banked
+==============================================================================
+
+  The bridge is R52.3, ROUTES.md:11294, banked and (per its own self-correction
+  at ROUTES.md:13491) UNCONDITIONAL in this half:
+
+      Landauer energy per bit erased = k_B T ln2 = ln2/ln p = 1 / log2 p
+
+  at the model's temperature T = 1/log p.  So the emission of ONE RUNG is the
+  RECIPROCAL OF THE PRIME'S BIT-LENGTH.  That is the relation asked for, and it
+  is an identity, not a fit.
+
+  B1. The identity k_B*T*ln2 = 1/log2 p at T = 1/ln p, checked:
+
+      p                          log2 p        T=1/ln p     T*ln2      1/log2 p
+      --------------------------------------------------------------------------
+      257 = 2^8+1                 8.005625  0.1802101800 0.1249121782 0.1249121782
+      65537 = 2^16+1             16.000022  0.0901683160 0.0624999140 0.0624999140
+      769 = 3*2^8+1               9.586840  0.1504870294 0.1043096601 0.1043096601
+      3*2^256+1                 257.584963  0.0056008512 0.0038822142 0.0038822142
+      3*2^408+1  (p*)           409.584963  0.0035223340 0.0024414959 0.0024414959
+      identity holds to 60 digits in every row.
+
+  B2. THE LADDER'S TOTAL, in closed form.  Under the premise, v rungs each
+      emitting 1/log2 p:
+
+          E_ladder  =  v / log2 p
+
+      and for a Proth prime p = c*2^v + 1 this is a function of (c, v) alone:
+
+          log2 p = v + log2(c + 2^-v)
+
+          E_ladder = v / (v + log2(c + 2^-v))      [EXACT]
+
+      Two consequences, both exact:
+
+          E_ladder  <  1   always, and  E_ladder -> 1  as v -> infinity
+          1 - E_ladder  =  log2(c + 2^-v) / log2 p   =  the MULTIPLIER'S SHARE
+                                                        of the prime's bit-length
+
+      c    v      log2 p            E_ladder            1 - E_ladder
+      ----------------------------------------------------------------------
+       3      8      9.586839787962   0.834477281037447   0.165522718962553
+       3     64     65.584962500721   0.975833446566296   0.024166553433704
+       3    256    257.584962500721   0.993846836067860   0.006153163932140
+       3    408    409.584962500721   0.996130320578558   0.003869679421442
+       3   4096   4097.584962500721   0.999613195939748   0.000386804060252
+       5    408    410.321928094887   0.994341203976916   0.005658796023084
+       9    816    819.169925001442   0.996130320578558   0.003869679421442
+
+      >>> SO THE ANSWER TO "HOW IS IT RELATED TO THE PRIME" IS:
+
+              emission per rung  =  1 / log2 p
+              emission of the whole ladder  =  v / log2 p
+              its shortfall from unity  =  log2 c / log2 p
+
+          The Landauer emission does not see the prime.  It sees the prime's
+          BIT-LENGTH, and only through the ratio log2 c : log2 p. <<<
+
+
+==============================================================================
+C. CAN THAT RELATION IDENTIFY THE PRIME?  No -- an exact degeneracy
+==============================================================================
+
+  C1. THE SENSITIVITY.  dE/dv = log2 c / (v + log2 c)^2.  To separate v from
+      v+-1 a measurement of E_ladder must resolve that difference:
+
+      c    v      dE/dv          precision needed to split v from v+-1
+      --------------------------------------------------------------------
+       3     64  3.684770e-04   3.68e-04 relative  (368.48 ppm)
+       3    256  2.388790e-05   2.39e-05 relative  (23.89 ppm)
+       3    408  9.447806e-06   9.45e-06 relative  (9.45 ppm)
+       3   4096  9.439806e-08   9.44e-08 relative  (0.09 ppm)
+
+      At v = 408 the whole depth is carried by a 9.4-part-per-million feature
+      of a dimensionless number.  And the feature SHRINKS as 1/v^2: the deeper
+      the ladder, the blinder the observable.  A quantity that converges to 1
+      is a bad estimator of what it converges from.
+
+
+  C2. THE DEGENERACY, and it is EXACT, not numerical.  In the v -> infinity
+      form E = v/(v + log2 c), the pair (c, v) and (c^k, k*v) give the SAME
+      E_ladder, because log2(c^k) = k*log2(c) and (k*v)/(k*v + k*log2 c)
+      = v/(v + log2 c).  c^k is odd whenever c is, so the alternative is a
+      legal Proth multiplier.  An infinite family the observable cannot split:
+
+      k     c=3^k        v=408k      E_ladder (exact, with the +1)      |E - E(k=1)|
+      ------------------------------------------------------------------------------
+      1  3^1               408   0.9961303205785579928388528969662729650736   0.000e+00
+      2  3^2               816   0.9961303205785579928388528969662729650736   0.000e+00
+      3  3^3              1224   0.9961303205785579928388528969662729650736   0.000e+00
+      4  3^4              1632   0.9961303205785579928388528969662729650736   0.000e+00
+      5  3^5              2040   0.9961303205785579928388528969662729650736   5.000e-90
+      6  3^6              2448   0.9961303205785579928388528969662729650736   0.000e+00
+
+      The exact difference between rows is the 2^-v correction alone, of order
+      2^-408 ~ 1e-123; at the 90-digit working precision above it shows as 0 or
+      as last-digit noise.  No measurement of any kind separates these.
+
+  C3. THE PRACTICAL QUESTION: HOW MANY PROTH PRIMES ARE INDISTINGUISHABLE?
+      The exact family (3^k, 408k) above is the only one with E identical to
+      every digit -- and none of its members beyond k = 1 turns out to be prime,
+      so on its own it is a theorem without a competitor.  The question that
+      actually decides identifiability is the practical one: at a measurement
+      precision eps, how many GENUINE Proth primes share E_ladder with p* to
+      within eps?  Searched over odd c <= 999 and v in 100..1000, with a strong-
+      probable-prime test (trial division to 5*10^4, a base-2 strong test,
+      then Miller-Rabin with 20 bases) on every survivor.
+
+      p* = 3*2^408+1 has E_ladder = 0.996130320578558
+
+      eps            Proth (c,v) within eps    of those, PRIME   depth spread
+      ------------------------------------------------------------------------
+      p* = 3*2^408+1 has E_ladder = 0.996130320578558
+
+      BOX 1 -- odd c <= 999, v in 100..1000
+
+      eps       (c,v) within eps   of those, PRIME   depths surviving
+      ----------------------------------------------------------------------
+      1e-3      2619               11                353, 408, 438, 534, 616, 663 ...
+      1e-4      246                1                 408
+      1e-5      24                 1                 408
+      1e-6      2                  1                 408
+
+      Read on its own, Box 1 says something surprising: at 1e-4 and finer only
+      ONE Proth prime survives, and it is p* itself.  That would be an
+      identification -- conditional on a measurement, but an identification.
+
+      IT IS AN ARTIFACT OF THE BOX.  Widen the box and it dies:
+
+      BOX 2 -- odd c <= 9999, v in 100..2000
+
+      eps       (c,v) within eps   of those, PRIME   depths surviving
+      ----------------------------------------------------------------------
+      1e-4      9257               16                408, 1485, 1615, 1639, 1646, 1805 ...
+      1e-5      925                2                 408, 1812
+      1e-6      87                 1                 408
+
+      The competitors that survive at 1 part in 100,000:
+
+              3 * 2^408   + 1     E = 0.99613032057856    (410 bits)
+            133 * 2^1812  + 1     E = 0.99612145793279    (1820 bits)
+
+      So a genuine Proth prime -- and not a contrived one -- shares p*'s ladder
+      emission to one part in a hundred thousand at a completely different
+      depth.  Box 2 is still bounded; the count can only grow as it widens.
+
+      >>> IN-ROUND SELF-CORRECTION.  Box 1 alone would have licensed the
+          sentence "the emission channel identifies the prime uniquely."  It
+          would have been false, and false in the ordinary way: a search window
+          drawn around the answer already believed.  The wider box is the one
+          that reports. <<<
+
+
+      And the structural reason is prior to every number above: E_ladder is a
+      ONE-EQUATION constraint on TWO unknowns, c and v.  It cannot pin either.
+      This is R132/R166's (n,t)-freedom wall reappearing in Landauer clothing --
+      the fourth costume the same wall has worn in this session.
+
+      There is also a prior objection that no precision fixes: NO MEASUREMENT OF
+      E_ladder EXISTS AT ANY PRECISION.  It is a dimensionless model-internal
+      number with no observable on either half of its map (cell F, M3/M4).  The
+      eps column above is a hypothetical, not an error bar.
+
+      >>> VERDICT ON THE PREMISE'S OWN CHANNEL: the ladder emission relates to
+          the prime EXACTLY, and IDENTIFIES it NOT AT ALL -- degenerate even at
+          1e-5, and unmeasured at every precision. <<<
+
+
+==============================================================================
+D. WHAT DEPTH DOES THE PREMISE FORCE?  -- and where 408 actually comes from
+==============================================================================
+
+  To turn the premise into a number it needs one anchor: something physical the
+  total emission is.  The only candidate the corpus offers is the horizon: the
+  de Sitter entropy is the count of bits the universe has erased.  So set
+
+      TOTAL LADDER EMISSION  =  S_dS  in bits.
+
+  Under the premise (v quanta) that reads  v = S_dS[bits].
+  Under R52.3's accounting (n-1 quanta) it reads  n = S_dS[bits], v = log2 n.
+
+  Both computed below from measurement, with propagated uncertainty.
+
+  D1. THE MEASURED HORIZON ENTROPY (recomputed, nothing quoted).
+      H0            = 67.66 +- 0.42 km/s/Mpc   (Planck 2018)
+      Omega_Lambda  = 0.6889 +- 0.0056
+      G             = 6.67430E-11 +- 1.5E-15 m^3/kg/s^2 (CODATA)
+      c, h, k_B     : EXACT by SI-2019 definition -- contribute no error
+
+      Lambda        = 1.105602e-52 m^-2
+      l_P^2         = 2.612280e-70 m^2
+      S_dS          = 3*pi/(Lambda l_P^2) = 3.263266e+122 nats
+                    = 4.707897e+122 bits
+      relative unc  = 1.4840 %   =>  sigma(log2 S) = 0.0214
+
+      log2 S[nats]  = 406.9815  +- 0.0214
+      log2 S[bits]  = 407.5103  +- 0.0214
+
+  D2. THE TWO DEPTHS.
+      under the PREMISE   (v quanta) :  v = 4.707897e+122        [123 digits]
+      under R52.3         (n-1 quanta):  v = log2 S = 407.5103 +- 0.0214
+      the corpus's signed clause S_dS = 2^(v-1), in nats:
+                                         v = 407.9815 +- 0.0214
+
+      ratio  v_premise / v_R52.3      =  1.1553e+120
+
+      >>> AND THERE IS THE CONFLATION, IN ONE LINE:
+
+              log2( v_premise )  =  407.5103  =  v_R52.3
+
+          The corpus's depth is the LOGARITHM of the premise's depth.  408 is
+          not the number of Landauer emissions; it is the BIT-WIDTH of that
+          number.  This is the fifth appearance in this session of one type
+          error -- count vs log-of-count -- after C010, C021, C023 and C024.
+
+          The equality itself is an IDENTITY, not a coincidence: v_R52.3 is
+          DEFINED as log2 of the same S.  What is not an identity, and is the
+          finding, is that the two readings of ONE premise sit a logarithm
+          apart, and that the corpus took the second while speaking the first. <<<
+
+  D3. FORENSICS ON THE CALIBRATION INPUT.  R228 records the recipe's input
+      row as "de Sitter entropy log2 S = 405", then an overshoot to 408.  The
+      recomputation above gives 406.98 (nats) / 407.51 (bits), NOT 405.  Where
+      does 405 come from?  One candidate reproduces it on the nose:
+
+      log2(10^122)  =  405.2752      <-- the ROUND ORDER OF MAGNITUDE
+      log2(S_nats)  =  406.9815      <-- the MEASURED value
+      log2(S_bits)  =  407.5103      <-- measured, in bits
+
+      Stated with its status: the 405 row is REPRODUCED EXACTLY by log2(10^122),
+      and is 2.0-2.5 units below every propagated measurement.  I have NOT
+      confirmed that provenance in the recipe's text, so this is an INFERENCE
+      that reproduces the number, not a verified citation.  If it holds, the
+      calibration input was an order-of-magnitude placeholder, and the "+3
+      overshoot" that R228 decomposes carried the result across a 2-unit
+      shortfall in the input.  That makes the agreement at 408 weaker, not
+      stronger, than R228 already priced it.
+
+  D4. THE CONVENTION DOMINATES THE MEASUREMENT.  Whether the horizon entropy is
+      read in nats or in bits shifts the depth by:
+
+      log2 S[bits] - log2 S[nats]  =  log2(1/ln2)  =  0.5288
+      measurement's own 1-sigma                    =  0.0214
+      ratio  convention : measurement              =  24.7 : 1
+
+      An unforced choice of units moves the answer 25 times further than the
+      data's error bar.  Any depth quoted to +-0.02 from this channel is quoting
+      a convention to two decimal places.  (This reproduces, independently, the
+      -0.529 term in R228's residual decomposition.)
+
+
+==============================================================================
+E. IS THE PREMISE'S PRIME IDENTIFIABLE AT ALL?
+==============================================================================
+
+  The premise names a specific prime: F(v) with v = S_dS in bits.  Ask whether
+  that object can be identified -- written, or certified -- at all.
+
+      required depth v                 = 4.7079e+122
+      => the prime has about             4.7079e+122 bits
+      =                                  5.8849e+121 bytes
+      atoms in the observable universe = 1e+80
+      bits at 1 bit per atom           = 1e+80
+      shortfall (storage)              = 4.71e+42 x
+      Lloyd's bound on registered bits = 1e+90  -> shortfall 4.71e+32 x
+
+      Proth certificate cost ~ v squarings of v-bit numbers
+      => bit operations                = 9.03e+247
+      Lloyd's bound on total ops       = 1e+120
+      shortfall (computation)          = 9.03e+127 x
+
+  AND ONE EXACT REMARK, which is a tautology and must be labelled as one.  The
+  prime's bit-length is v, and v was SET EQUAL to the horizon's bit budget.  So
+      prime bit-length / horizon bit budget = 1.000000
+
+  -- exactly 1, by construction.  Writing the prime down would consume the
+  entire de Sitter horizon and leave nothing over.  That is a restatement of the
+  anchor, NOT evidence for it, and it is recorded here only so that nobody later
+  quotes it as a coincidence.  (R228 item d2: pricing a calibrated quantity as a
+  coincidence reports a significance that does not exist.)
+
+  >>> VERDICT: under its own premise the cosmological prime is NOT IDENTIFIABLE.
+      Not "hard" -- the certificate needs ~9e127 times more operations than the
+      universe has performed, and the number needs ~5e32 times more bits than
+      the universe can register.  The premise names an object and simultaneously
+      forbids anyone inside the universe from exhibiting it. <<<
+
+
+==============================================================================
+F. THE CANDIDATE SCORED ON C024's M1-M9 TEMPLATE (its first use)
+==============================================================================
+
+      ID   component                     status   note
+      ------------------------------------------------------------------------
+      M1   SUBSTRATE QUANTITY            FILLED   E_ladder = v/log2 p, exact closed form (cell B), banked bridge R52.3
+      M2   SUBSTRATE PARAMETER           FILLED   v, the fold depth; range v >= 1
+      M3   HALF ONE (observable = M1)    EMPTY    no measured dimensionless 'total ladder emission' exists; the horizon
+                                                  anchor is not an independent observable but the model's own input (R228)
+      M4   HALF TWO (observable = M2)    EMPTY    v is not measurable; it is what we are trying to determine
+      M5   UNIT BRIDGE                   FILLED   *** THE PREMISE REPAIRS C024's FAILURE ***  entropy-Landauer is
+                                                  TEMPERATURE-FREE: erasing one bit raises entropy by k_B ln2 with no
+                                                  kelvin anywhere; in bits the bridge is the IDENTITY on pure numbers.
+                                                  This is the first candidate this session to fill M5.
+      M6   FUNCTIONAL FORM               FILLED   E = v/(v + log2(c + 2^-v)); no free parameters once (c,v) fixed
+      M7   PRE-REGISTRATION              N/A      nothing to pre-register while M3 is empty
+      M8   FALSIFIER + DISCRIMINATION    EMPTY    E -> 1 monotonically; the v-dependence is a 9.4 ppm feature that
+                                                  shrinks as 1/v^2, and the census (cell C) finds a real competitor,
+                                                  133*2^1812+1, matching p* to 1e-5, with 16 primes matching at 1e-4.
+      M9   SELF-AUDIT                    FILLED   this cell
+
+      FILLED: 5    EMPTY: 3    N/A: 1
+
+  WHAT THE SCORE SAYS, and it is not the same failure as C024's.
+
+    * C024's H2 map died at M5 -- no joules.  The premise FIXES that, and fixes
+      it for a reason worth keeping: Landauer's ENTROPY form has no temperature
+      in it.  One erased bit is one erased bit in any laboratory.  So the unit
+      bridge that killed the previous candidate is genuinely gone.
+
+    * The blocker MIGRATED, to M3/M4/M8.  Filling M5 exposed that the ladder
+      emission has no observable on either half and no discriminating outcome.
+      That is a HARDER place to be blocked, not an easier one: a missing unit
+      bridge is a gap in the map, but a missing falsifier is a gap in the claim.
+
+    * NOTE ON PRIORITY, owed under R108.  ROUTES.md:6341 banked exactly C024's
+      finding long before this session: "[VOCAB] as physics -- Landauer converts
+      bits to joules and WE HAVE NO JOULES -- [exact] as bookkeeping."  C024
+      rediscovered a banked result without citing it.  That is a consult gap of
+      the same kind C020 measured, and it is recorded here rather than quietly
+      fixed.
+
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] the premise's per-rung count is EXACT (|ker phi| = 2, 1 address bit per
+      fold, brute-forced v = 1..20) and gives TOTAL = v -- but the corpus banks
+      two OTHER totals on other objects, n-1 (R52.3, dimensions) and v*n (R21.5,
+      symbols); the three differ by 2^v and v*2^v and the corpus never types
+      which object the physical emission is
+
+  [B] THE RELATION ASKED FOR, exact and already banked (R52.3, ROUTES.md:11294,
+      unconditional half): emission per rung = 1/log2 p; whole ladder =
+      v/log2 p; shortfall from unity = log2 c / log2 p.  The Landauer emission
+      does not see the prime -- it sees the prime's BIT-LENGTH, and only through
+      the ratio log2 c : log2 p
+
+  [C] that channel CANNOT identify the prime.  One equation, two unknowns; an
+      EXACT degeneracy (c,v) ~ (c^k, k*v) whose members happen not to be prime;
+      a v-sensitivity of 9.4 ppm at v = 408 that shrinks as 1/v^2; and, from the
+      census, REAL competitors -- 16 Proth primes match p*'s ladder emission to
+      one part in 10,000 and 133*2^1812+1 matches it to one part in 100,000.
+      SELF-CORRECTION INSIDE THIS ROUND: the first search
+      box (c <= 999, v <= 1000) returned p* as the UNIQUE survivor at 1e-4 and
+      would have licensed "the channel identifies the prime"; widening the box
+      to c <= 9999, v <= 2000 produced 16 primes at 1e-4 and 2 at 1e-5.  The
+      uniqueness was a window drawn around the answer already believed.  Prior
+      to all of it: no measurement of E_ladder exists at ANY precision
+
+  [D] anchored on the horizon the premise forces v = S_dS[bits] = 4.7e122, and
+      log2 of THAT is 407.5 -- so the corpus's 408 is the LOG of the premise's
+      answer, the fifth instance of the count/log-count type error this session;
+      separately, the recipe's "405" input row is reproduced exactly by
+      log2(10^122) [INFERENCE, provenance unverified], i.e. an order-of-magnitude
+      placeholder 2 units below measurement; and the unforced nats-vs-bits
+      convention moves the depth 25x further than the 1-sigma error bar
+
+  [E] the premise's own prime is NOT IDENTIFIABLE: ~4.7e122 bits (4.7e32x
+      Lloyd's registered-bit bound) and ~9e247 bit-ops to certify (9e127x
+      Lloyd's op bound); its bit-length equals the horizon budget EXACTLY, which is a
+      tautology of the anchor and is flagged so it is never quoted as a
+      coincidence
+
+  [F] first use of C024's M1-M9 template: the premise REPAIRS M5 -- entropy-
+      Landauer is temperature-free, so the unit bridge that killed H2 is gone,
+      the first candidate this session to fill M5 -- and the blocker MIGRATES to
+      M3/M4/M8, which is worse: no observable on either half and no
+      discriminating outcome.  Priority note owed: ROUTES.md:6341 banked C024's
+      "no joules" finding first
+
+  [!] THE PRIME IS NOT IDENTIFIED, on either branch, for two DIFFERENT reasons:
+      the premise's branch names an unwritable object; the corpus's branch names
+      3*2^408+1, whose 408 is a calibrated input (R228) and is the log of the
+      premise's answer.  The premise is nonetheless the most type-correct
+      proposal this session has seen -- it is the only one that fills M5 -- and
+      what it buys is a sharper refutation of 408, not a replacement for it
+
