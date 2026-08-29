@@ -210,6 +210,81 @@ theorem curveBatchSoundnessLE_RS_fullRadius (L : Finset F) (k ℓ : ℕ)
   rw [range_RSEnc_eq L k (Nat.succ_le_iff.mp hk)] at hfar hT
   exact card_le_of_forall_curveCloseTo_uniqueDecode L k ℓ δ hk hδ0 hrad u hfar T hT
 
+/-! ### `ℓ = 1`: the line chain, at `δ_min/2` -/
+
+/-- **Line correlated agreement at the full unique-decoding radius, with no
+proximity loss.**  `Proxigap.CurveAgreement.caErrorLE_ud_noloss` needs
+`3δ < δ_min`; `Proxigap.ProximityGap.caErrorLE_rvw` has no radius hypothesis
+but pays the `(δ, 2δ)` proximity loss.  This one has neither restriction:
+equal radii, and every `δ < δ_min/2`.  The price is the constant
+`(k+2)(⌊δn⌋+1) + 1` in place of `n` or `1`. -/
+theorem caErrorLE_RS_fullRadius (L : Finset F) (k : ℕ) (δ : ℚ)
+    (hk : 1 ≤ k) (hδ0 : 0 ≤ δ)
+    (hrad : k + 2 * ⌊δ * (L.card : ℚ)⌋₊ ≤ L.card) :
+    CAErrorLE (RSCode F L k) δ δ
+      ((curveUDBound k L.card 1 δ : ℚ) / (Fintype.card F : ℚ)) := by
+  classical
+  intro f₁ f₂
+  have hcurve := curveCAErrorLE_uniqueDecode L k 1 δ hk hδ0 hrad ![f₁, f₂]
+  refine le_trans (le_of_eq ?_) hcurve
+  unfold caBadFrac curveCABadFrac
+  refine congrArg (fun m : ℕ => (m : ℚ) / (Fintype.card F : ℚ)) ?_
+  refine congrArg Finset.card ?_
+  refine Finset.filter_congr fun γ _ => ?_
+  rw [curveEval_one, tupleCloseTo_two_iff]
+  simp
+
+/-- **The line proximity gap at the full unique-decoding radius.**  Every line
+`f₁ + γ·f₂` over `RS[F,L,k]` is either `curveUDBound/|F|`-rarely `δ`-close or
+entirely `δ`-close, for every `δ < δ_min/2`. -/
+theorem pgErrorLE_RS_fullRadius (L : Finset F) (k : ℕ) (δ : ℚ)
+    (hk : 1 ≤ k) (hδ0 : 0 ≤ δ)
+    (hrad : k + 2 * ⌊δ * (L.card : ℚ)⌋₊ ≤ L.card) :
+    PGErrorLE (RSCode F L k) δ
+      ((curveUDBound k L.card 1 δ : ℚ) / (Fintype.card F : ℚ)) :=
+  (curvePGErrorLE_one_iff _ _ _).mp (curvePGErrorLE_uniqueDecode L k 1 δ hk hδ0 hrad)
+
+/-- **Construction 6.9 at `δ < δ_min/2`.**  The repository's protocol card
+(`Proxigap.ProximityGap.batchSoundnessLE_RS_uniqueDecode`) is proved for
+`δ < δ_min/3` with error `(n+1)/|F|`.  This one reaches the whole
+unique-decoding band `δ < δ_min/2`, at the constant `(k+2)(⌊δn⌋+1) + 1`.
+Incomparable, and the radius is the point. -/
+theorem batchSoundnessLE_RS_fullRadius (L : Finset F) (k : ℕ)
+    (hL : 0 < L.card) (hk : 1 ≤ k) (hkL : k ≤ L.card) (δ : ℚ) (hδ0 : 0 ≤ δ)
+    (hUD : δ < (1 - ((k - 1 : ℕ) : ℚ) / (L.card : ℚ)) / 2) :
+    BatchSoundnessLE (RSEnc L k) δ
+      ((curveUDBound k L.card 1 δ : ℚ) / (Fintype.card F : ℚ)) :=
+  batchSoundnessLE_of_curve_one (RSEnc L k) δ _
+    (curveBatchSoundnessLE_RS_fullRadius L k 1 hL hk hkL δ hδ0 hUD)
+
+/-! ### Concrete cards -/
+
+namespace F97
+
+/-- **𝔽₉₇ two-word card above `δ_min/3`.**  At `k = 4` on `n = 32`,
+`δ_min = 29/32`, so `δ_min/3 = 29/96 ≈ 0.302` and `δ_min/2 = 29/64 ≈ 0.453`.
+The proposed radius `δ = 1/3 ≈ 0.333` is **outside** the reach of
+`batchSoundnessLE_RS_uniqueDecode` and inside the reach of this card:
+soundness error `67/97`, a theorem where the old card is silent.
+
+Small field, so the constant is close to vacuity — `67/97` and not much
+room.  That is the honest shape of this trade over `𝔽₉₇`. -/
+theorem batch_soundness_above_third :
+    BatchSoundnessLE (RSEnc Proxigap.F97.L 4) (1 / 3) ((67 : ℚ) / 97) := by
+  have h := batchSoundnessLE_RS_fullRadius (F := Proxigap.F97.F) Proxigap.F97.L 4
+    (by rw [Proxigap.F97.L_card]; norm_num) (by norm_num)
+    (by rw [Proxigap.F97.L_card]; norm_num) (1 / 3) (by norm_num)
+    (by rw [Proxigap.F97.L_card]; norm_num)
+  intro f₁ f₂ v μ₁ μ₂ hinv
+  refine le_trans (h f₁ f₂ v μ₁ μ₂ hinv) ?_
+  have hfl : ⌊(1 / 3 : ℚ) * ((Proxigap.F97.L.card : ℕ) : ℚ)⌋₊ = 10 := by
+    rw [Proxigap.F97.L_card, Nat.floor_eq_iff (by norm_num)]
+    norm_num
+  rw [curveUDBound, hfl]
+  norm_num [ZMod.card]
+
+end F97
+
 /-! ### A deployment-shaped card -/
 
 namespace KoalaBear
@@ -237,7 +312,26 @@ theorem curve_batch_soundness_fold16_fullRadius :
   rw [curveUDBound, hfl]
   norm_num [ZMod.card]
 
+/-- **KoalaBear two-word card above `δ_min/3`.**  Rate `1/2` on `n = 128`:
+`δ_min/3 = 65/384 ≈ 0.169`, `δ_min/2 = 65/256 ≈ 0.254`.  At `δ = 1/4` —
+48% beyond the reach of `batchSoundnessLE_RS_uniqueDecode` — the classic
+two-word fold of Construction 6.9 is sound with error `2179/q ≈ 2⁻²⁰`
+(against `129/q ≈ 2⁻²⁴` on the smaller band). -/
+theorem batch_soundness_fullRadius :
+    BatchSoundnessLE (RSEnc L 64) (1 / 4) ((2179 : ℚ) / 2130706433) := by
+  have hfl : ⌊(1 / 4 : ℚ) * ((L.card : ℕ) : ℚ)⌋₊ = 32 := by
+    rw [L_card, Nat.floor_eq_iff (by norm_num)]
+    norm_num
+  have h := batchSoundnessLE_RS_fullRadius (F := F) L 64
+    (by rw [L_card]; norm_num) (by norm_num) (by rw [L_card]; norm_num)
+    (1 / 4) (by norm_num) (by rw [L_card]; norm_num)
+  intro f₁ f₂ v μ₁ μ₂ hinv
+  refine le_trans (h f₁ f₂ v μ₁ μ₂ hinv) ?_
+  rw [curveUDBound, hfl]
+  norm_num [ZMod.card]
+
 end KoalaBear
+
 
 end Proxigap
 

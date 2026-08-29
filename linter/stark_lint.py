@@ -14,8 +14,10 @@ Every verdict is backed by something checkable in this repository:
                    soundness error <= ((k+2)*l*(e+1)+l)/|F| with
                    e = floor(delta*n), for EVERY delta < delta_min/2 and every
                    batching arity l+1 -- the arity costs CONSTANT, not radius.
-                   Same axioms. Vacuous over small fields (needs |F| >> l*k*e);
-                   inside (1-rho)/(l+2) the sharper l*(e+1)/|F| applies instead.
+                   At arity 2 this is `batchSoundnessLE_RS_fullRadius`, the
+                   classic two-word fold above the (1-rho)/3 band. Same axioms.
+                   Weak over small fields (needs |F| >> l*k*e); inside
+                   (1-rho)/(l+2) the sharper l*(e+1)/|F| applies instead.
 
   GREEN (Johnson)  Lean theorem `listChallenge_holds_interleaved`
                    (Proxigap/ParameterCard.lean): for delta below Johnson
@@ -292,11 +294,19 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
         print(f"  Curve-batch soundness error <= ((k+2)*l*(e+1)+l)/|F|"
               f" = {eps_full} ~ 2^{log2(float(eps_full)):.1f}"
               f"   (l = {l}, e = floor(delta*n) = {e})")
-        print("  Backing: Lean `curveBatchSoundnessLE_RS_fullRadius`")
-        print("  (Proxigap/CurveUDCard.lean); on smooth domains via")
-        print("  `Domain.Smooth.curveBatchSoundnessLE_fullRadius`. Axioms")
-        print("  propext/Classical.choice/Quot.sound only. The batching arity")
-        print("  costs CONSTANT here, not radius.")
+        if arity <= 2:
+            print("  Backing: Lean `batchSoundnessLE_RS_fullRadius`")
+            print("  (Proxigap/CurveUDCard.lean) — the classic two-word fold of")
+            print("  Construction 6.9, above the (1-rho)/3 band of")
+            print("  `batchSoundnessLE_RS_uniqueDecode`. Correlated agreement")
+            print("  and the proximity gap come with it, at EQUAL radii:")
+            print("  `caErrorLE_RS_fullRadius`, `pgErrorLE_RS_fullRadius`.")
+        else:
+            print("  Backing: Lean `curveBatchSoundnessLE_RS_fullRadius`")
+            print("  (Proxigap/CurveUDCard.lean); on smooth domains via")
+            print("  `Domain.Smooth.curveBatchSoundnessLE_fullRadius`.")
+        print("  Axioms propext/Classical.choice/Quot.sound only. The batching")
+        print("  arity costs CONSTANT here, not radius.")
         if eps_full < 1:
             print("VERDICT: GREEN (unique decoding, machine-checked) —"
                   " delta < delta_min/2.")

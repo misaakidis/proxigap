@@ -252,6 +252,35 @@ theorem curveBatchSoundnessLE_of_ud_sharp
         hdist u hfar T hT
   simpa using h
 
+/-! ### `ℓ = 1`: the curve-batched protocol IS Construction 6.9 -/
+
+omit [DecidableEq ι] [DecidableEq κ] in
+/-- **At arity two the curve protocol is the pair protocol.**  A degree-`1`
+curve is the line `f₁ + γ·f₂` (`curveEval_one`) and the `Fin 2` tuple metric
+is the pair metric (`relDist_curveTuple_two`), so any curve-batched soundness
+bound at `ℓ = 1` is a `BatchSoundnessLE` bound.  This is what lets the
+`δ_min/2` card of `Proxigap.CurveUDCard` strengthen the *line* chain. -/
+theorem batchSoundnessLE_of_curve_one (enc : (κ → F) →ₗ[F] (ι → F)) (δ ε : ℚ)
+    (h : CurveBatchSoundnessLE enc 1 δ ε) : BatchSoundnessLE enc δ ε := by
+  classical
+  intro f₁ f₂ v μ₁ μ₂ hinv
+  have hne : ¬ CurveValid enc 1 δ v ![μ₁, μ₂] ![f₁, f₂] := by
+    rintro ⟨m, hd, hdot⟩
+    have hfun : (fun j => enc (m j)) = ![enc (m 0), enc (m 1)] := by
+      funext j; fin_cases j <;> rfl
+    rw [hfun, relDist_curveTuple_two] at hd
+    exact hinv ⟨m 0, m 1, hd, by simpa using hdot 0, by simpa using hdot 1⟩
+  have hfrac : curveWinningFrac enc 1 δ ![f₁, f₂] v ![μ₁, μ₂]
+      = winningFrac enc δ f₁ f₂ v μ₁ μ₂ := by
+    unfold curveWinningFrac winningFrac
+    refine congrArg (fun m : ℕ => (m : ℚ) / (Fintype.card F : ℚ)) ?_
+    refine congrArg Finset.card ?_
+    refine Finset.filter_congr fun γ _ => ?_
+    rw [curveEval_one]
+    simp [Fin.sum_univ_two]
+  rw [← hfrac]
+  exact h ![f₁, f₂] v ![μ₁, μ₂] hne
+
 /-! ### Lower bound: the factor `ℓ` is real -/
 
 omit [DecidableEq ι] [DecidableEq κ] in

@@ -233,7 +233,11 @@ Root import: [Proxigap.lean](../Proxigap.lean).
   at `k + 2t ≤ n`, i.e. `δ < δ_min/2`, with no proximity loss.  One row short of
   square, squared up by a duplicated row; run at the maximum error count.
 - `../Proxigap/CurveUDCard.lean` — the RS card, `CurveCAErrorLE` / `CurvePGErrorLE`,
-  curve-batched Construction 6.9, and the KoalaBear folding-factor-16 card at `δ = 1/4`.
+  curve-batched Construction 6.9, the `ℓ = 1` **line** chain at `δ_min/2`
+  (`caErrorLE_RS_fullRadius`, `pgErrorLE_RS_fullRadius`,
+  `batchSoundnessLE_RS_fullRadius` — above `ProximityGap`'s `δ_min/3` band), and
+  three cards: KoalaBear folding factor 16 at `δ = 1/4`, KoalaBear two-word at
+  `δ = 1/4`, 𝔽₉₇ two-word at `δ = 1/3`.
 - Notes: [`TOWARD_DELTA_MIN_HALF_20260829.md`](TOWARD_DELTA_MIN_HALF_20260829.md)
   (the route and the obstruction as first seen — **superseded**) and
   [`DELTA_MIN_HALF_REACHED_20260829.md`](DELTA_MIN_HALF_REACHED_20260829.md)

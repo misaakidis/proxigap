@@ -112,6 +112,8 @@ plus a root count in the *challenge* variable — both elementary, both already 
 | curve-batched Construction 6.9 at `δ < δ_min/2` | `[T]` `curveBatchSoundnessLE_RS_fullRadius` |
 | the same on every `Smooth` domain | `[T]` `Domain.Smooth.curveBatchSoundnessLE_fullRadius` |
 | KoalaBear folding factor 16 at `δ = 1/4` | `[T]` `KoalaBear.curve_batch_soundness_fold16_fullRadius` |
+| **the `ℓ = 1` line chain at `δ_min/2`** | `[T]` `caErrorLE_RS_fullRadius`, `pgErrorLE_RS_fullRadius`, `batchSoundnessLE_RS_fullRadius` |
+| two-word cards above `δ_min/3` | `[T]` `KoalaBear.batch_soundness_fullRadius`, `F97.batch_soundness_above_third` |
 | the *sharp* constant `ℓ(e+1)` at the full radius | `[C]` measured, not proved |
 
 All field-generic theorems: `propext`, `Classical.choice`, `Quot.sound` only. The KoalaBear card
@@ -178,6 +180,33 @@ is the deployment-shaped instance: rate `1/2` on `n = 128` over `q = 2130706433`
 card's `δ_min/17 = 65/2176`, for error `32685/q ≈ 2⁻¹⁶` instead of `60/q ≈ 2⁻²⁵` on the smaller
 band. Nine bits of soundness for eight times the radius.
 `linter/stark_lint.py --batch-arity` reports both.
+
+---
+
+## 6b. THE `ℓ = 1` DIVIDEND: THE LINE CHAIN MOVES TOO
+
+A degree-`1` curve is a line, so everything above specializes to the classic
+two-word fold — and there it is a strict extension of what the repository had.
+
+| statement | old | new |
+|---|---|---|
+| correlated agreement, no proximity loss | `3δ < δ_min` (`caErrorLE_ud_noloss`) | `δ < δ_min/2` (`caErrorLE_RS_fullRadius`) |
+| correlated agreement, any radius | `(δ, 2δ)` proximity loss (`caErrorLE_rvw`) | equal radii |
+| proximity gap | `3δ < δ_min` (`pgErrorLE_ud`) | `δ < δ_min/2` (`pgErrorLE_RS_fullRadius`) |
+| Construction 6.9 | `δ < δ_min/3`, `(n+1)/\|𝔽\|` | `δ < δ_min/2`, `((k+2)(⌊δn⌋+1)+1)/\|𝔽\|` |
+
+The bridge is `batchSoundnessLE_of_curve_one` (`Proxigap/CurveProtocol.lean`):
+a degree-`1` curve is `f₁ + γ·f₂` (`curveEval_one`) and the `Fin 2` tuple
+metric is the pair metric (`relDist_curveTuple_two`), so `CurveBatchSoundnessLE
+enc 1` *is* `BatchSoundnessLE enc`.
+
+Two cards make the extension concrete.
+`KoalaBear.batch_soundness_fullRadius`: rate `1/2`, `n = 128`, `δ = 1/4` —
+48% beyond `δ_min/3 = 65/384` — error `2179/q ≈ 2⁻²⁰` (against `129/q ≈ 2⁻²⁴`
+on the smaller band).  `F97.batch_soundness_above_third`: `k = 4` on `n = 32`,
+`δ = 1/3` against `δ_min/3 = 29/96 ≈ 0.302`, error `67/97` — a theorem where
+the old card is silent, and close to the vacuity edge, which is the honest
+shape of this trade over a 97-element field.
 
 ---
 
