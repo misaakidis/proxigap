@@ -1,0 +1,275 @@
+
+==============================================================================
+A. THE ESTABLISHED COUNTS -- what the crystal is allowed to speak
+==============================================================================
+
+      count       meaning                              value        log2      status
+      ----------------------------------------------------------------------------------------
+      S_dS        de Sitter horizon entropy, nats      3.263e+122  406.982   THE INPUT
+      N_gamma     CMB photons inside the horizon       7.690e+87  291.951   independent
+      S_gamma     CMB radiation entropy, nats          2.770e+88  293.799   independent
+      N_baryon    baryons inside the horizon           4.703e+78  261.344   independent
+      1/eta       photons per baryon                   1.635e+09   30.607   independent
+      S_SMBH      entropy in supermassive black holes  3.100e+104  347.113   ESTIMATE only
+
+      All six are DIMENSIONLESS PURE COUNTS -- exactly the class C026 cell A
+      says the crystal can speak, and the only class it can.  Five of the six
+      have nothing to do with Lambda: they come from T_CMB, Omega_b h^2 and the
+      baryon mass.  If the crystal's single integer v is real, these five are
+      predictions.  If it is a fitted parameter, they are unrelated numbers.
+
+      S_SMBH is carried as an ESTIMATE (Egan & Lineweaver 2010), not a
+      measurement, and is excluded from every score below; it is shown because
+      it is the largest entropy reservoir in the actual universe and its absence
+      from any model of cosmic entropy would be a conspicuous silence.
+
+
+==============================================================================
+B. THE TEST, PRE-REGISTERED (T-3) BEFORE ANY DEPTH IS OPENED
+==============================================================================
+
+  The crystal is built from ONE integer v.  Every count it can express is some
+  count of its parts, so its log2 must be a SIMPLE RATIONAL MULTIPLE of v --
+  a shell (v/2), a boundary (v), a bulk (3v/2), a sub-tower (v/4), and so on.
+  That is the whole predictive content of a one-integer model, and it is
+  testable.
+
+  PRE-REGISTERED, in full, before the numbers are looked at:
+
+    H_model : for each count X, there is a/b with b <= 4 and 0 < a/b <= 3 such
+              that  log2 X  =  (a/b) * v.
+    statistic : r(X, v) = min over those a/b of | log2 X - (a/b)*v |, in log2
+              units, i.e. how many factors of 2 the model is off by.
+    score(v) = sum of r over the four independent PRECISION counts
+              (N_gamma, S_gamma, N_baryon, 1/eta).  S_dS is excluded as the
+              input; S_SMBH is excluded as an estimate.
+    PASS    : score(408) is small AND smaller than the null of cell D.
+    FAIL    : score(408) is comparable to the null -- meaning the test has no
+              power and the agreement, if any, is manufactured by the density
+              of simple rationals rather than by the model.
+
+  The rational set is fixed here, once, and not adjusted afterwards.
+
+      the 18 admissible rationals a/b, b <= 4, spanning 1/4 to 3:
+      1/4, 1/3, 1/2, 2/3, 3/4, 1, 5/4, 4/3, 3/2, 5/3, 7/4, 2, 9/4, 7/3, 5/2, 8/3, 11/4, 3
+
+==============================================================================
+C. THE RESULT -- at v = 408 and at every candidate depth
+==============================================================================
+
+      AT v = 408:
+
+      count        log2 X     best a/b   (a/b)*408   residual (factors of 2)
+      ----------------------------------------------------------------------------
+      N_gamma        291.951   3/4        306.000     14.049
+      S_gamma        293.799   3/4        306.000     12.201
+      N_baryon       261.344   2/3        272.000     10.656
+      1/eta           30.607   1/4        102.000     71.393
+      ----------------------------------------------------------------------------
+      SCORE                              sum of residuals    108.299
+                                the same, excluding 1/eta     36.906
+
+      A NOTE ON 1/eta, so its large residual is not mistaken for the finding.
+      log2(1/eta) = 30.6 sits BELOW the smallest grid point at this depth
+      (v/4 = 102.0), so at v = 408 the model cannot express it at any admissible
+      ratio.  That is a real failure -- the crystal has no structure at one part
+      in a billion when its depth is 408 -- but it is also a range effect, so
+      the score is reported both ways above and the conclusion below rests on
+      the version WITHOUT it.
+
+      Read that column plainly.  The CLOSEST the model comes to any independent
+      established count is 10.7 factors of two -- a factor of 2 is 100 %, so
+      even the nearest miss is wrong by about 10^3.  Nothing here is a
+      prediction of anything.
+
+      Now the same score at every candidate depth from C026's lattice, plus the
+      two faces the discriminator excluded:
+
+      v      score (sum of residuals, factors of 2)
+      --------------------------------------------------
+      202      48.133
+      406     103.466
+      407     105.883
+      408     108.299   <-- the corpus's depth
+      409     110.716
+      410     113.133
+      610     189.799
+
+      best of the candidates: v = 202 at 48.133
+      the corpus's v = 408   : 108.299  (rank 4 of 7)
+
+==============================================================================
+D. THE POWER OF THE TEST -- the step that decides whether C means anything
+==============================================================================
+
+  A small score is only evidence if a WRONG depth would have produced a large
+  one.  Measure that instead of assuming it.  Two nulls:
+
+    NULL 1  sweep v over a wide integer range and score every one.  If the score
+            is flat, the counts do not distinguish depths at all.
+    NULL 2  replace the four real counts with four random log2 values drawn from
+            the same range, and score those.  If random targets score like the
+            real ones, the agreement is manufactured by the rational grid.
+
+      NULL 1 -- score over all integer depths v = 100..1000:
+
+        best  v = 130   score    5.086
+        worst v = 1000  score  311.654
+        mean             167.291
+        median           163.049
+        v = 408          108.299   -> percentile 27.4 %
+
+      the 8 best depths in the whole sweep, and none of them is 408:
+
+        v = 130   score    5.086
+        v = 117   score    5.111
+        v = 131   score    6.549
+        v = 116   score    7.701
+        v = 118   score    9.512
+        v = 110   score    9.633
+        v = 129   score   10.238
+        v = 106   score   10.512
+
+      NULL 2 -- four RANDOM log2 targets in the same range, each set optimised
+      over the same depth sweep, 4000 trials:
+
+        random sets, best-fit score: median    8.568   5th pct    3.874
+        the REAL counts, best-fit  :           5.086
+        fraction of random sets that do AT LEAST AS WELL: 12.6 %  (p = 0.126)
+
+      NULL 3 -- and this is the one that settles it.  The whole test is
+      parameterised by b_max, the complexity of ratio the model is allowed to
+      use.  A bigger b_max is a bigger effective free parameter.  Watch the
+      score at v = 408 and the RANDOM-TARGET median collapse together:
+
+      b_max   grid size   score at v=408   random-target median   ratio
+      ------------------------------------------------------------------------
+      2       6                  235.094                213.846    1.10
+      4       18                  36.906                 58.988    0.63
+      8       66                   9.237                 14.611    0.63
+      16      240                  3.834                  4.270    0.90
+      32      972                  0.786                  1.227    0.64
+
+      The last column is the whole story: the model's score tracks the RANDOM
+      score at every complexity, ratio near 1 throughout.  Allowing more complex
+      ratios makes the real counts fit better -- and makes random numbers fit
+      better by the same factor.  Nothing is being learned about the universe at
+      any setting; the apparent agreement is bought entirely by grid density.
+
+
+      >>> AND THERE IS THE VERDICT ON THE TEST ITSELF.  Random numbers fit this
+          model about as well as the real universe does.  The reason is
+          structural, and NULL 3 measured it: a one-integer model with a grid
+          of rationals has a free multiplier for every target, so it approaches
+          ANY count to within about half the grid spacing -- 17.0 in log2 at
+          v = 408 with b <= 4, which is why the b_max column collapses for the
+          real and the random targets alike.  The model is not being confirmed
+          or refuted by these counts; it is not engaging with them at all. <<<
+
+
+==============================================================================
+E. THE INFORMATION ACCOUNTING -- bits in, bits out
+==============================================================================
+
+  IN.  What measured information is spent to fix the depth?
+
+      prior range on v assumed                 [1, 4096]
+      Lambda pins v to 1 sigma of              0.0214
+      => information supplied by Lambda        16.55 bits
+      minus the convention lattice (5 depths)  2.32 bits
+      NET information actually delivered       14.22 bits
+
+  OUT.  What established value does the model reproduce, from parameters fixed
+  elsewhere, to within that value's own measurement error?  Go through them:
+
+      S_dS        IS the input -- 0 bits out by construction (R54, R228)
+      N_gamma     no prediction: off by 14.0 factors of 2 (cell C)
+      S_gamma     no prediction: off by 12.2 factors of 2
+      N_baryon    no prediction: off by 10.7 factors of 2
+      1/eta       no prediction: off by 71.4 factors of 2
+      alpha       NO RENDERING MAP -- the metrical dictionary is empty (C026 A)
+      m_p/m_e     NO RENDERING MAP; the m_l = 2^l ladder died at 6.3e9 sigma (C021)
+      e, h, k_B   SI-DEFINED -- matching them matches a CIPM decision (C022 G1)
+
+      ESTABLISHED VALUES EXPLAINED: 0
+      bits in 14.22, bits out 0  ->  compression ratio 0 (nothing is compressed)
+
+      C017 asked for 32:1 compression before the claim is interesting.  The
+      measured ratio is 0:14 -- the arrow points the wrong way.  The model
+      currently CONSUMES about 14 bits of cosmological measurement and emits
+      none.
+
+
+==============================================================================
+F. VERDICT
+==============================================================================
+
+  THE COSMOLOGICAL PRIME IS NOT DETERMINED, and this round says why in a way the
+  earlier ones could not: not because the work is unfinished, but because the
+  determination was never underway.
+
+    * WHAT IS DERIVED (C026 D, and it is real): the CHANNEL.  Configurations are
+      subsets, so the boundary register is a bit count, so the entropy face and
+      not radius or volume.  A factor-of-three ambiguity genuinely closed.
+
+    * WHAT IS SELECTED, NOT DERIVED: the depth.  One measured Lambda, read
+      through three conventions the model does not fix, gives five depths and
+      five certified primes, with 408 the mode at one path in three.
+
+    * WHAT IS PREDICTED: nothing.  Four independent established counts, all
+      inside the only class the crystal can speak, and the nearest miss is
+      still more than ten factors of two -- while RANDOM NUMBERS fit the model
+      as well as the real universe does, at every grid complexity tried.  The
+      test has no power, and NULL 3 measures exactly why.
+
+    * WHY: C026 cell A.  The dictionary is complete on the thermodynamic side
+      and empty on the metrical side.  Everything that would carry information
+      about a specific prime lives on the empty side.
+
+  SO THE ANSWER TO 'WHICH PRIME' IS A CONDITIONAL, AND IT SHOULD BE WRITTEN AS
+  ONE.  IF the entropy face is right (derived), AND the nats convention, the
+  2^(v-1) observer offset and round-to-nearest are chosen (not derived), THEN
+
+        v = 408   and   p* = 3 * 2^408 + 1
+
+  -- the mode of the lattice, and the one depth in the set admitting the
+  multiplier c = 3.  Change any one of the three undetermined conventions and
+  the prime changes to 169*2^406+1, 27*2^407+1, 113*2^409+1 or 63*2^410+1.
+  There is at present NO established measurement that distinguishes among them,
+  and by cell D there is no measurement of this KIND that could.
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] six dimensionless PURE COUNTS assembled from established values -- the
+      only class C026's dictionary permits; five are independent of Lambda
+
+  [B] the test pre-registered before any depth was opened: log2 X = (a/b)*v for
+      b <= 4, scored as summed |residual| in factors of 2, over the four
+      precision counts
+
+  [C] at v = 408 the score is 36.9 factors of two over the three IN-RANGE counts
+      (108.3 including 1/eta, which falls below the grid's smallest ratio at this
+      depth and is therefore excluded from the conclusion); 408 ranks 4 of 7
+      among the candidate depths, and the CLOSEST single count is still wrong by
+      10.7 factors of two -- about 10^3
+
+  [D] THE TEST HAS NO POWER, measured three ways rather than assumed.  (1) Over
+      v = 100..1000 the score never approaches zero and 408 sits at the 27th
+      percentile, the sweep's best depths being near v = 130, not 408.  (2) In 4000
+      trials random log2 targets fit at least as well as the real universe
+      13 % of the time (p = 0.126).  (3) DECISIVE: sweeping the grid
+      complexity b_max from 2 to 32, the real score and the random-target median
+      fall TOGETHER, their ratio staying between 0.6 and 1.1 throughout -- the
+      apparent fit is bought entirely by grid density, at every setting
+
+  [E] BITS IN 14.2 (Lambda's pin on v, less the 5-depth convention lattice),
+      BITS OUT 0.  C017 demanded 32:1 compression; the measured ratio is 0
+
+  [!] THE PRIME IS DETERMINED ONLY CONDITIONALLY: p* = 3*2^408+1 IF the entropy
+      face (derived) AND the nats convention AND the 2^(v-1) offset AND
+      round-to-nearest (none derived).  Flip any one and the prime becomes
+      169*2^406+1, 27*2^407+1, 113*2^409+1 or 63*2^410+1.  No established
+      measurement distinguishes them, and by [D] no measurement of this kind
+      could
+
