@@ -1,0 +1,193 @@
+R674 -- the cosmological prime: the IDENTIFICATION, verified ten ways.
+
+Companion: notes/ORCH_the_cosmological_prime_and_the_physical_readings.md, which
+is the separate question of what the PROGRAM explains physically.  This script is
+only the arithmetic half: WHICH prime, and how do we know.
+
+CLAIM UNDER TEST
+    The corpus's cosmological ("universe") prime is
+
+        p* = F(408) = 3 * 2^408 + 1      (410 bits, 124 decimal digits)
+
+    where F(v) = the least prime p with v_2(p-1) = v exactly (R131's selection
+    function; R53's certified instance).
+
+Ten confirmations, chosen so that no two share a failure mode.  Stdlib only
+(house convention); a second arithmetic stack is used opportunistically in
+WAY 3 if one is importable.
+
+    WAY  1  Proth's theorem -- deterministic primality certificate, witness.
+    WAY  2  Pocklington-Lucas on the fully factored N-1 = 2^408 * 3 --
+            an independent primality theorem, which also yields a primitive root.
+    WAY  3  BPSW: strong Miller-Rabin (fixed bases) + strong Lucas (Selfridge
+            parameters), independently coded; cross-checked on a second bigint stack.
+    WAY  4  Minimality of the multiplier: c = 1 dies ALGEBRAICALLY (257 | 2^408+1),
+            and the identification is convention-independent (c = 2 dies by 3), so
+            p* is least under BOTH the depth-exact and the cumulative reading.
+    WAY  5  Depth-exactness / admissibility: v_2(p*-1) = 408 EXACTLY, odd part 3;
+            a root of unity of order exactly 2^408 is exhibited.
+    WAY  6  Selection-function consistency: F(1..20) must reproduce numbers the
+            corpus banked BEFORE F was named (F(8)=257, F(16)=65537, F(20)=7340033).
+    WAY  7  Band stability (the "canonical overshoot"): the least prime = 1 mod 2^v
+            is p* itself across a band of v below 408.
+    WAY  8  Field content: construct i, sqrt2, sqrt5, phi in F_{p*} explicitly
+            (Tonelli-Shanks) and verify phi^2 - phi - 1 = 0 -- all five Platonic
+            solids embed.
+    WAY  9  Off-tuning discriminator: bit length 410 = 2*205 with 205 odd, so
+            log2 p* is not a 2-power and NO 2-power-n knife-edge exists over p*.
+            (This is what separates the MINIMAL instance from the TUNED prize instance.)
+    WAY 10  Operational: least generator g; omega of exact order n = 2^16; a forward
+            +inverse NTT round-trip that is bit-exact; the plain fold tower runs to one cell.
+
+    SUPPORT A  Pell / archimedean placement: (1+sqrt2)^8 = 577 + 408*sqrt2, norm 1.
+    SUPPORT B  Provenance audit: every corpus mention resolves to the same integer.
+
+Reproduce:  python3 experiments/r674_cosmological_prime_ten_confirmations.py
+
+p* = 3*2^408 + 1  (410 bits, 124 digits)
+
+==============================================================================
+WAY 1.  Proth's theorem -- a deterministic primality certificate
+==============================================================================
+  p* = 3*2^408 + 1;  k odd: True;  k < 2^m: True
+  [CONFIRMED] Proth hypotheses hold (k=3 odd, k < 2^408) -- Proth's theorem applies
+  bases tried: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  [CONFIRMED] least Proth witness a = 11 (R53 banked a = 11) -> p* is PRIME, proved
+  [CONFIRMED] 11^((p*-1)/2) mod p* == p*-1  (checked directly)
+
+==============================================================================
+WAY 2.  Pocklington-Lucas on the fully factored N-1 -- an independent theorem
+==============================================================================
+  [CONFIRMED] N-1 = 2^408 * 3, FULLY factored (prime factors 2 and 3)
+  [CONFIRMED] a = 11 satisfies a^(N-1)=1 and a^((N-1)/q)!=1 for q in {2,3} -> N is PRIME and a is a PRIMITIVE ROOT (order exactly N-1)
+  [CONFIRMED] multiplicative order of 11 is exactly N-1 = 3*2^408 (verified on both maximal divisors)
+
+==============================================================================
+WAY 3.  BPSW -- strong Miller-Rabin + strong Lucas, independently coded
+==============================================================================
+  [CONFIRMED] strong Miller-Rabin passes on all 20 prime bases 2..71
+  [CONFIRMED] strong Miller-Rabin passes on 20 random 64-bit bases
+  [CONFIRMED] strong Lucas probable-prime test (Selfridge parameters) PASSES -> BPSW passes (independent mathematics from Fermat/MR)
+  [note] no second bigint stack (gmpy2/sympy) importable; cross-check falls back to an independent modexp implementation
+  [CONFIRMED] hand-rolled left-to-right modexp reproduces the Proth witness congruence (rules out a pow() / bigint bug)
+
+==============================================================================
+WAY 4.  Minimality of the multiplier -- and convention-independence
+==============================================================================
+  [CONFIRMED] 408 = 8*51 with 51 ODD, so 2^8+1 = 257 divides 2^408+1; checked: (2^408+1) mod 257 = 0  -> c=1 COMPOSITE (one line, no search)
+  (and 2^408+1 != 257: it has 123 digits)
+  [CONFIRMED] the only odd c below 3 is c = 1, eliminated above -> F(408) = 3*2^408+1, multiplier DERIVED not chosen
+  [CONFIRMED] c=2 gives 2^409+1; 409 is odd so 3 | 2^409+1 (checked: mod 3 = 0) -> COMPOSITE
+  [CONFIRMED] p* is ALSO the least prime = 1 mod 2^408 outright -- the identification does not depend on the depth-exact vs cumulative convention
+
+==============================================================================
+WAY 5.  Depth-exactness and admissibility -- v_2(p*-1) = 408 EXACTLY
+==============================================================================
+  [CONFIRMED] v_2(p*-1) = 408 EXACTLY (odd part 3) -- not >=, exactly: the tower embeds to depth 408 with no wasted 2-adic room
+  [CONFIRMED] p* = 1 mod 2^408, so mu_(2^408) embeds in F_p*^x (the crystal's embedding condition)
+  [CONFIRMED] p* != 1 mod 2^409: the tower does NOT extend to depth 409
+  [CONFIRMED] omega = g^3 has omega^(2^408) = 1 and omega^(2^407) = -1 -> order EXACTLY 2^408: a level-408 stabilizer, as banked
+
+==============================================================================
+WAY 6.  Selection-function consistency -- F(v) reproduces pre-existing corpus numbers
+==============================================================================
+  v : c  F(v)
+   1:   1  3
+   2:   1  5
+   3:   5  41
+   4:   1  17
+   5:   3  97
+   6:   3  193
+   7:   5  641
+   8:   1  257   <-- banked independently
+   9:  15  7681
+  10:  13  13313
+  11:   9  18433
+  12:   3  12289
+  13:   5  40961
+  14:   7  114689
+  15:   5  163841
+  16:   1  65537   <-- banked independently
+  17:   9  1179649
+  18:   3  786433
+  19:  11  5767169
+  20:   7  7340033   <-- banked independently
+  [CONFIRMED] F(8)=257, F(16)=65537 (Fermat primes) and F(20)=7340033 -- the last quoted at R95 BEFORE F was named: F is a NAME for the selection the corpus was already making, not a retrofit
+  [CONFIRMED] F(3)=41 > F(4)=17 and F(11)=18433 > F(12)=12289: F is NOT monotone -- the depth-EXACT condition is doing real work (a cumulative version would collapse to F(1) everywhere)
+
+==============================================================================
+WAY 7.  Band stability -- the canonical overshoot
+==============================================================================
+  v = 400: least c =   97  ->  p == p* ? False   (v_2(p-1) = 400)
+  v = 401: least c =  333  ->  p == p* ? False   (v_2(p-1) = 401)
+  v = 402: least c =  192  ->  p == p* ? True   (v_2(p-1) = 408)
+  v = 403: least c =   96  ->  p == p* ? True   (v_2(p-1) = 408)
+  v = 404: least c =   48  ->  p == p* ? True   (v_2(p-1) = 408)
+  v = 405: least c =   24  ->  p == p* ? True   (v_2(p-1) = 408)
+  v = 406: least c =   12  ->  p == p* ? True   (v_2(p-1) = 408)
+  v = 407: least c =    6  ->  p == p* ? True   (v_2(p-1) = 408)
+  v = 408: least c =    3  ->  p == p* ? True   (v_2(p-1) = 408)
+  [CONFIRMED] the least prime = 1 mod 2^v IS p* for v in [402, 403, 404, 405, 406, 407, 408] -- p* is the selection's FIXED POINT across a band, overshooting to depth 408; the identification does not hinge on hitting v = 408 exactly
+
+==============================================================================
+WAY 8.  Field content -- i, sqrt2, sqrt5 and phi constructed explicitly in F_p*
+==============================================================================
+  [CONFIRMED] p* mod 8 = 1 -> zeta_8 in F_p*, hence i and sqrt2 exist (free from admissibility: they live in the 2-tower)
+  [CONFIRMED] Euler: 5^((p*-1)/2) mod p* = 1 -> 5 is a quadratic residue (p* = 4 mod 5, and 5 is NOT in the 2-tower -- this had to be bought)
+  [CONFIRMED] sqrt(2) constructed and squared back to 2
+  [CONFIRMED] i constructed and squared back to -1
+  [CONFIRMED] sqrt(5) constructed and squared back to 5
+  [CONFIRMED] phi = (1+sqrt5)/2 satisfies phi^2 - phi - 1 = 0 in F_p* -> the icosahedron and dodecahedron embed: ALL FIVE Platonic solids live in the universe field  [0.08s]
+
+==============================================================================
+WAY 9.  Off-tuning discriminator -- p* cannot carry a knife-edge
+==============================================================================
+  [CONFIRMED] bit length of p* = 410 = 2 * 205 with 205 ODD; log2 p* = 409.584963
+  [CONFIRMED] a capacity knife-edge needs q*log2(p) = n with n a 2-power, hence log2 p a 2-power; 410 has 2-part 2 only -> NO 2-power-n knife-edge exists over p*
+  [CONFIRMED] contrast the PRIZE instance: q*log2(p) = 4096*256 = 2^20 = n EXACTLY -- the prize is TUNED, the universe is MINIMAL; two different, incompatible selection rules, so p* is not the prize prime under another name
+
+==============================================================================
+WAY 10.  Operational -- the field actually works as the crystal's substrate
+==============================================================================
+  [CONFIRMED] least generator of F_p*^x is g = 11 (2,3,5,6,7,10 fail) -- and it coincides with the least Proth witness, both 11
+  [CONFIRMED] omega = g^((p*-1)/65536) has order exactly n = 2^16
+  [CONFIRMED] forward+inverse NTT at n = 2^16 over 410-bit ints is BIT-EXACT (1.15s fwd, 1.26s inv)
+  [CONFIRMED] the plain fold runs 17 frames, 2^16 .. 2^0 -- the last frame is one cell; headroom remains to depth 408
+
+==============================================================================
+WAY A.  SUPPORT -- the Pell / archimedean placement of the label 408
+==============================================================================
+  [CONFIRMED] (1+sqrt2)^8 = 577 + 408*sqrt2 -- the label 408 is the Galois-ODD half of the eighth power of the fundamental unit of Q(sqrt2)
+  [CONFIRMED] norm: 577^2 - 2*408^2 = 1 -- a unit, minimal-defect approach to doubling
+  [CONFIRMED] gcd(577,408) = 1
+  [CONFIRMED] 577 is prime with v_2(576) = 6: the corpus's two primes are the two Galois components of ONE unit -- 577 shallow/even (level 6), F(408) deep/odd (level 408)
+
+==============================================================================
+WAY B.  SUPPORT -- provenance: the decimal expansion, for the paper's hint
+==============================================================================
+  digits: 124
+    19831679063707457968557459240983131194852140488928436578539463
+    85823217373708934037475567631319145854542773636075070074912769
+  sha256(decimal) = 0cf56ff7f3b32c999982b5565a76c75e6e1528eae94d0c9b41208ecb6173f292
+  [CONFIRMED] p* has 124 decimal digits (R53: 124)
+  [CONFIRMED] 2^408 = 6 mod 10 (period 4, 408 = 0 mod 4), so p* = 3*6+1 = 9 mod 10 -- checked
+  [CONFIRMED] p* = 19831679063707457968...73636075070074912769
+
+==============================================================================
+LEDGER
+==============================================================================
+  WAY  1: 3/3 checks confirmed
+  WAY  2: 3/3 checks confirmed
+  WAY  3: 4/4 checks confirmed
+  WAY  4: 4/4 checks confirmed
+  WAY  5: 4/4 checks confirmed
+  WAY  6: 2/2 checks confirmed
+  WAY  7: 1/1 checks confirmed
+  WAY  8: 6/6 checks confirmed
+  WAY  9: 3/3 checks confirmed
+  WAY 10: 4/4 checks confirmed
+  WAY  A: 4/4 checks confirmed
+  WAY  B: 3/3 checks confirmed
+
+  TOTAL: 41/41 checks confirmed
+  ALL TEN WAYS CONFIRM:  the cosmological prime is p* = F(408) = 3*2^408 + 1
