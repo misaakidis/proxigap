@@ -22,6 +22,8 @@ import Proxigap.LineDecoding
 import Proxigap.CurveDichotomy
 import Proxigap.CurveAgreement
 import Proxigap.CurveProtocol
+import Proxigap.CorankOne
+import Proxigap.BerlekampWelch
 import Proxigap.TwoTier
 import Proxigap.TwoTierCollapse
 import Proxigap.Majorization

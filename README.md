@@ -121,6 +121,8 @@ lake build
 | `Proxigap.CurveAgreement` | **unique decoding for curves.** Curve correlated agreement with *no proximity loss* — `curveCAErrorLE_ud_sharp : ε_ca^{(ℓ)}(C,δ,δ) ≤ ℓ·(⌊δn⌋+1)/\|F\|` for `(ℓ+2)δ < δ_min` — via Lagrange interpolation in the challenge variable, the intersection of `ℓ+1` agreement sets, and an incidence double count (`card_fold_curve_close_le_sharp`); hence the honest curve dichotomy `curvePGErrorLE_ud_sharp`. The coarser `ℓ·n/\|F\|` form ([BCIKS20] Thm 1.5's shape) is kept alongside. At `ℓ = 1` this **sharpens `ProximityGap`**: `caErrorLE_ud_noloss(_sharp)` (equal radii) and `pgErrorLE_ud(_sharp)`, neither of which followed from RVW | ✅ proved |
 | `Proxigap.CurveProtocol` | curve-batched Construction 6.9 — `CurveValid`, `curveWinningFrac`, `CurveBatchSoundnessLE/GE`. **Upper**: `ℓ·(⌊δn⌋+1)/\|F\|` at `δ < δ_min/(ℓ+2)` (`curveBatchSoundnessLE_of_ud_sharp`), on every smooth domain (`curveBatchSoundnessLE_smoothDomain_sharp`). **Lower**: `curveBatchSoundnessGE_of_roots` — a claim polynomial with `ℓ` roots is accepted `ℓ` times, so the factor `ℓ` is real. Cards: `F97` at `ℓ = 2, 3` (`12/97`, `15/97`), **`KoalaBear.curve_batch_soundness_fold16_sharp`** = one FRI round at folding factor 16, error `60/q ≈ 2⁻²⁵` | ✅ proved |
 | `Proxigap.Domain.CurveCard` | the curve card landed on the `Smooth` structure (`Smooth.curveBatchSoundnessLE_uniqueDecode`), plus `F97_pts_eq` / `F97_L_isSmoothDomain`: `Instances.F97.L` and `Domain.F97.pts` are the same order-32 subgroup, so the 𝔽₉₇ cards are certified **smooth-domain** cards. First contact between the protocol layer and `Domain/` | ✅ proved |
+| `Proxigap.BerlekampWelch` | **Berlekamp–Welch correctness, field-generically** — `IsBW`, the locator pair, and `bw_cross` (any two BW pairs cross-multiply, needing only `dN + e < \|pts\|`), hence `bw_eq_mul_of_locator` (a decodable word forces every BW pair to decode) and `bw_eq_bwLocator_mul` (**the BW kernel has dimension `e − t + 1`**, `t` = true error count). Not in mathlib. The prerequisite for the `δ_min/2` route of [BCIKS20] §4.3; see `notes/TOWARD_DELTA_MIN_HALF_20260829.md` | ✅ proved |
+| `Proxigap.CorankOne` | `adjugate_ne_zero_of_ker_le_one`: a square matrix over a field whose kernel is at most one-dimensional has a **nonzero adjugate** — i.e. some `(n−1)×(n−1)` minor is nonzero. Mathlib has the easy direction (`Matrix.exists_mulVec_eq_zero_iff`) but nothing relating rank to minors; this is what turns `det = 0` into a kernel vector with *controlled entry degrees*. Proved by a hyperplane argument, no submatrix bookkeeping | ✅ proved |
 | `Proxigap.ListToMCA` | [GYXK26](https://arxiv.org/abs/2607.10572) list near `y` ⇒ `MCAErrorGE`. Proved: append + spike, collision averaging `exists_eval_spread`, `mcaErrorGE_of_rs_append_spread`, same-length puncture-and-append `exists_mcaErrorGE_of_rs_puncture_append`. Does **not** pin prize `ε_mca` on a fixed smooth domain | ✅ append + puncture |
 | `Proxigap.Moments` | list size as a **partition function**: first/second-moment identities, average-case union bound, and the **second-moment method** (`paley_zygmund`). Average scaffold; worst-case bridge to δ* is open | ✅ proved |
 | `Proxigap.LineDecoding` | dichotomy bookkeeping → `LineKernel` → `MCAErrorLE` (680 Def. 4.21 / Thm. 4.22 packaging); sharp constants; scalar lines \(1/q\) | ✅ proved |
@@ -330,9 +332,14 @@ external result is missing); **open** = doable, just not done.
 - **Curve batching above unique decoding.** `CurveProtocol` covers
   `δ < δ_min/(ℓ+2)` only.  The *constant* is settled — the proved cap
   `ℓ·(⌊δn⌋+1)` is exactly what `experiments/curve_batching_ud.py` attains —
-  so what is open is the *radius*: pushing `δ_min/(ℓ+2)` to `δ_min/2` (the
-  curve form of [BCIKS20] Thm 1.5), and whether the code-constrained cap (for
-  a genuine RS code rather than an arbitrary linear code) is smaller still.
+  so what is open is the *radius*: pushing `δ_min/(ℓ+2)` to `δ_min/2`, the
+  curve form of [BCIKS20] Thm 1.5.  Two of the three prerequisites for that
+  route are now proved (`BerlekampWelch`, `CorankOne`); the third is the
+  general rank–minor/Cramer step — "rank `r` ⟹ some `r×r` minor is nonzero,
+  and Cramer on `r+1` columns builds a kernel vector out of `r×r` minors",
+  of which `CorankOne` is the `r = n−1` case.  It is needed because the BW
+  kernel has dimension `e − t + 1`, not `1`
+  (`notes/TOWARD_DELTA_MIN_HALF_20260829.md` §3).
 - **Koala Bear through Lemma 6.12.** `batchSoundnessGE_of_pairList` needs
   `0 < |Λ| < |𝔽|`; the Koala Bear list is `≫ |𝔽|`, so it cannot feed 6.12
   directly (F97 used the size-uncapped Lemma 6.13 route). A protocol break
