@@ -1,0 +1,198 @@
+C008 -- IS 408 INTERNALLY DISTINGUISHED?  The numeral test, the common-origin
+test, and the one crystal-internal criterion that could select a depth.
+
+WHY THIS ROUND.  C006 proved the observations CANNOT select v: for integer-shell
+models the fractional part of log2(observable) is invariant under the choice of
+prime, and the one place v enters non-integrally (log2 c(v)) is refuted at 72-166
+sigma by two constants that would have to share a fractional part and do not.
+So if v is determined at all, it is determined INTERNALLY.  This round tests the
+internal candidates, under the corpus's own collect-by-numeral law (R208/R180/
+R211): a pile of properties of a NUMERAL is worth nothing unless they are typed
+to a COMMON ORIGIN.
+
+  A. THE NUMERAL TEST.  Score every integer up to 4096 on a MECHANICALLY
+     GENERATED family list (not cherry-picked after seeing 408) and find where
+     408 ranks.  If 408 is typical, the corpus's attachment to it is unfounded.
+  B. THE COMMON-ORIGIN TEST.  For the families 408 does hit, do they share an
+     origin, or are they unrelated facts about one numeral?
+  C. THE CRYSTAL-INTERNAL CRITERION -- the only one that is about the CRYSTAL
+     rather than the numeral: a depth whose field has NO unused structure, i.e.
+     c(v) = 1, a trivial odd part.  Where are those depths, and can one be large?
+  D. WHAT SURVIVES, ranked.
+
+Reproduce:  python3 experiments/c008_is_408_internally_distinguished.py
+
+
+==============================================================================
+A. THE NUMERAL TEST -- is 408 exceptional, or is every integer notable?
+==============================================================================
+  39 mechanically generated families, integers 1..4096.
+  Families are defined by RULES fixed in advance (all polygonal orders
+  3..12 at index >= 3, all small binary recurrences, all near-powers of
+  2/3/5, smooth numbers, divisor-count records, sums of two squares,
+  Euler's idoneal list) -- not selected after looking at 408.
+
+  408 belongs to 3 families: ['8-gonal', 'rec(a=2,b=1,s=(0, 1))', 'idoneal']
+
+    rank      n  families
+       1      1        17
+       2      2        12
+       3      3        12
+       4      4        11
+       5      6         9
+       6      8         9
+       7      9         9
+       8     16         9
+       9     36         9
+      10     64         9
+      11      5         8
+      12     81         8
+  ...
+     127    408         3   <== 408
+
+  mean families per integer : 0.59
+  std dev                   : 1.09
+  408's score               : 3  (+2.23 sigma)
+  408's rank                : 127 of 4096  (top 3.1%)
+  integers scoring >= 408   : 196
+
+  VERDICT: 408 is NOT exceptional.  196 integers below 4096 are at
+  least as 'notable' by the same fixed criteria.  Being Pell AND
+  idoneal AND octagonal sounds rare only because those three were
+  named AFTER looking at 408; scored against a pre-fixed family list,
+  408 is unremarkable.  THE COLLECT-BY-NUMERAL LAW BITES.
+
+==============================================================================
+B. THE COMMON-ORIGIN TEST -- do 408's properties share a cause?
+==============================================================================
+  The corpus's law (R208/R180/R211) is that a numeral's properties must
+  be TYPED TO A COMMON ORIGIN or SEPARATED.  Typing 408's three banked
+  properties:
+
+    Pell: 408 = P_8, and eps^8 = 577 + 408 sqrt2
+       origin : Q(sqrt2)
+       the REAL quadratic field; 408 is the anti-trace coordinate of the 8th power of the fundamental unit
+
+    idoneal: 408 is one of Euler's 65
+       origin : Q(sqrt-408)
+       an IMAGINARY quadratic condition -- one class per genus for discriminant -4n.  A DIFFERENT field, and a different sign
+
+    octagonal: 408 = 12*(3*12-2)
+       origin : none
+       a polygonal identity n(3n-2); no field, no arithmetic content -- it is a statement about the numeral's factorisation into 12 and 34
+
+  VERDICT: NO COMMON ORIGIN.  Pell lives in the real quadratic field
+  Q(sqrt2), idoneality in an imaginary quadratic one, and octagonality
+  in no field at all.  The three are unrelated facts about one numeral,
+  which is precisely the configuration the collect-by-numeral law was
+  written to reject.  They must be SEPARATED, and separated they carry
+  no joint weight.
+
+  ONE OF THE THREE DOES SURVIVE AS STRUCTURE, and it should be said:
+  the Pell property is genuinely typed -- 408 is the Galois-odd half of
+  eps^8 in Q(sqrt2), the field the crystal actually contains (sqrt2 =
+  zeta_8 + zeta_8^-1 is in F_p whenever p = 1 mod 8).  That is a real
+  connection.  What it is NOT is a derivation of the EXPONENT 8, and
+  without the exponent it names no particular depth.
+
+==============================================================================
+C. THE CRYSTAL-INTERNAL CRITERION -- a depth with no unused structure
+==============================================================================
+  Every criterion above is about the NUMERAL v.  There is exactly one
+  natural criterion about the CRYSTAL: the field F_p decomposes as
+
+        F_p^x  =  mu_{2^v}  x  mu_c        (c = the odd part)
+
+  and mu_c is structure the crystal's operations -- turn and fold -- can never
+  reach.  It is waste.  A crystal with NO waste is one with c = 1, i.e.
+
+        p = 2^v + 1,   a FERMAT PRIME.
+
+  That is a genuine, crystal-internal, non-numerological selection principle:
+  'the field carries no structure the crystal cannot use'.  So: where are those
+  depths, and can one of them be large enough to be a universe?
+
+  ZERO-WASTE DEPTHS v <= 4096 (c(v) = 1):
+
+    v = [1, 2, 4, 8, 16]
+    primes: [3, 5, 17, 257, 65537]
+    bit lengths: [2, 3, 5, 9, 17]
+
+  AND THAT IS THE WHOLE LIST, for a reason that is a theorem plus a very
+  old open problem:
+    * THEOREM (C007 A2): c = 1 requires v to be a power of 2, since an odd
+      factor b > 1 of v gives 2^(v/b) + 1 | 2^v + 1.  So only v = 1,2,4,8,16,
+      32,64,... are even candidates -- density zero.
+    * FERMAT: of those, only v = 1,2,4,8,16 are known to give primes, and
+      F_5 ... F_32 are all known COMPOSITE.  It is widely conjectured there are
+      NO further Fermat primes.
+
+  >>> THE CONSEQUENCE, and it is the round's real result: <<<
+
+      THE ZERO-WASTE CRITERION HAS NO LARGE SOLUTIONS.
+
+  The largest crystal with no unused structure is p = 65537 at v = 16 --
+  a 17-bit field.  Every candidate universe-scale prime, 408 included,
+  necessarily carries a nontrivial odd part it can never use.  So the one
+  crystal-internal, non-numerological selection principle available
+  CANNOT select a cosmological prime: it selects 65537, or nothing.
+
+  This is not a failure to find the answer.  It is a proof that this
+  particular route has no answer to find, and it removes the last
+  internal candidate that was not numerology.
+
+==============================================================================
+D. WHAT SURVIVES -- the live routes, ranked
+==============================================================================
+  ELIMINATED THIS ROUND:
+    * 408's numeral properties (cell A: unremarkable against a pre-fixed family
+      list; cell B: no common origin, so the corpus's own law rejects them).
+    * the zero-waste / minimal-odd-part criterion (cell C: no large solutions).
+
+  ELIMINATED EARLIER:
+    * every observational route to v (C006: the fractional part of log2 of any
+      scale ratio is INVARIANT under the choice of prime, and the one non-integral
+      channel is refuted at 72-166 sigma).
+    * minimality as a derivation (C007: parity, lower bound and exclusions are
+      theorems; the VALUE is a stipulation, now with one grounding rather than
+      three after the KoalaBear kill-test).
+
+  STILL LIVE, in order of what I would actually attack:
+
+   1. A SECOND DERIVED (A, k) PAIR.  Exactly one observable currently has both
+      its O(1) dressing and its fold-offset derived: S_dS, with A = 3 pi from
+      Gibbons-Hawking and k = 1 from C005's deficit theorem (proved) closed by
+      C006's adjoint + idempotency.  That single chain gives v = 407.98 +- 0.02.
+      ONE determination is not a measurement.  A second, independent, derived
+      chain that agreed would be the first real evidence in the whole programme.
+      Best candidate: eta_B, because baryogenesis is independent of expansion
+      history (unlike t_0/t_P, which LambdaCDM ties to the Hubble radius) and
+      because the corpus has a mechanism -- the fold discards a definite parity.
+      What is needed: a derived factor and a derived fold-count for eta_B.
+
+   2. THE mu_3 QUESTION (C007 cell C).  Would force 3 | c and agrees with the
+      banked multiplier at v = 408.  Does NOT touch v -- it closes the multiplier,
+      not the depth -- but it is the only remaining item answerable from the
+      corpus alone, with no observation and no numerology.
+
+   3. A UNIQUENESS THEOREM ON THE COVERING (C007 cell A3).  If at each depth at
+      most one multiplier below a structural bound survives the covering
+      congruences, minimality becomes a tie-break that never has to be used.
+      Also closes the multiplier, not the depth.
+
+  THE HONEST SHAPE OF THE SEARCH.  Two of the three live routes close c and none
+  of them closes v.  Route 1 is the only one that can touch the depth at all, and
+  it does not DERIVE v -- it CROSS-CHECKS the one derivation we have.  So the
+  realistic best case is: v = 408 confirmed by two independent derived chains,
+  which is evidence, not a derivation.  There is at present no route in view that
+  derives v from first principles, and C006 proved the observations cannot
+  supply it.
+
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] 408 hits 3 of 39 families, rank 127/4096, +2.23 sigma, 196 integers score >= it
+  [B] no common origin: Pell is Q(sqrt2), idoneal is Q(sqrt-408), octagonal is no field -- the law says SEPARATE, and separated they carry no joint weight; only the Pell typing survives, and it does not fix the exponent
+  [C] the zero-waste criterion (c=1, no unused subgroup) selects only Fermat primes, v in {1,2,4,8,16}, largest 65537 at 17 bits -- it has NO large solutions, so it cannot select a cosmological prime
+  [D] eliminated: 408's numerology (no common origin), zero-waste (no large solutions); live: (1) a second derived (A,k) pair -- eta_B the best candidate -- which cross-checks rather than derives v; (2) mu_3 and (3) covering-uniqueness, both of which close c, not v
