@@ -54,6 +54,29 @@ so it permutes cells at every level.
 *Re-derivations:* R588 (arithmetic decode digits 1–2), R592 (two-valuation frame), R612–R613
 (ladder/mod-8 — showed deeper digits are **not** needed for j=3), the four-layer synthesis (R605–R625).
 
+## 1½. THE ELEMENTARY FORM `[T — verified R694]`
+
+Since `−1 = ζ^h`, a **signed** point `±ζ^s` is `ζ^s` or `ζ^{s+h}`: the sign word is the **top address
+bit**, and a pair-free ternary configuration is exactly a set `T ⊆ ℤ/2h` with no two elements `h`
+apart. With `M_u = #\{` triples of `T` summing to `u` mod `2h` `\}` and `\{ζ^s\}_{s<h}` a ℤ-basis:
+
+> ### `e₃(U) = Σ_{s<h}(M_s − M_{s+h})·ζ^s`, so `e₃(U) ≡ 0 \pmod{2^k} ⟺ M_s ≡ M_{s+h} \pmod{2^k}`.
+
+> ### **Safety(3) ⟺ for every pair-free `T`, the triple-sum count `M` is not `h`-periodic.** Phase = `h`-periodic mod 2; kill = its failure mod 4. Safety(`j`) is the same with `j`-subsets.
+
+No ring, no valuation, no fold, no families — those are instruments for *proving* it, not part of it.
+*Verified exhaustively over all `3^8` pair-free configurations at `h = 8` and 4000 random at `h = 16`
+(identity and both `k`).* `experiments/r694_verify.py`.
+
+**Also verified (R691, class level):** with classes `C` = fold-fibres at scale `g ≤ β` grouped by
+⟨3⟩-orbits, `N_C ≡ 0 \pmod 4` and `λ_C(F) = W_C \bmod 2`, where `W_C` counts the triples whose binary
+sum **carries out exactly once** — so the certificate reads a carry digit, not a cell count.
+
+**Refuted (R694):** the class certificate is **incomplete** — it fails to fire on 6/40 members at
+`h = 16`; and `F = Ẽ₃/w^h` is false (first- vs second-digit objects), so *"mod 4 at level κ = mod 2
+at level κ+1"* is wrong and the wrap convention is **not** retired.
+
+
 ---
 
 ## 2. THE NODE — one merge, one modulus `[T]`

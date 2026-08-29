@@ -1,4 +1,12 @@
-# THE PRIZE — ROUND 692 (2026-08-29): **THE CARRY IS A QUOTIENT AT DOUBLE CONDUCTOR** — mod 4 at level κ is mod 2 at level κ+1, and the wrap convention retires
+# THE PRIZE — ROUND 692 (2026-08-29): **THE CARRY IS A QUOTIENT AT DOUBLE CONDUCTOR** — §§3–4 REFUTED (R694); §§1–2 stand
+
+> ### CORRECTION (R694, verified). **`F = Ẽ₃/w^h` is FALSE** — it fails on 4/4 census members at
+> `h = 8` and 40/40 at `h = 16`. `A = M_s mod 2` is a **first-digit** object; `F_s = (M_s−M_{s+h})/2 mod 2`
+> is a **second-digit** one, and equating them needs `N_s ≡ 0 (mod 4)` **pointwise**, which is false
+> (R691's cell argument gives it only for **classes**). Consequently §4's slogan *"mod 4 at level κ =
+> mod 2 at level κ+1"* is **wrong**: doubling the conductor only unwraps the sums, it does not expose a
+> second digit — and it therefore does **not** retire the wrap convention. §§1–2 and the decomposition
+> `Ẽ₃ = w^h·A` (with `A = B`, verified) stand. R691 and R693 are unaffected.
 
 **Symbolic round — no computations run.** Continues R691 (the certificate is the carry-out parity).
 

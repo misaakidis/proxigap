@@ -26,8 +26,12 @@ the class `C`**. Hence
 The phase: every *position* has `N_s ≡ 0 (mod 2)`. The kill: some *class* has `N_C ≡ 2 (mod 4)`.
 **One statement. No families.**
 
-*(Sufficient by the pushdown's soundness; measured complete at `h = 32` — R670's one half-size test
-catches all 656 — but completeness of the criterion itself is not proved.)*
+> ### **CORRECTION (R694, verified): the criterion is INCOMPLETE.** At the valid scale `g ≤ β` it
+> fails to fire on **6 of 40** members at `h = 16` (all with `α = 8`, `β ∈ \{2,4\}`); at the finer scale
+> where it does fire, the operator has not degenerated, so the certificate is not valid there. The
+> fence in the original text ("completeness of the criterion is not proved") is now **refuted**.
+> R670's measured completeness was for the **rank test** on the folded columns — a strictly stronger
+> instrument than orbit-sums — and the two were conflated here.
 
 ## 3. BUILDER AND VERIFIER
 
