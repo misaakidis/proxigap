@@ -128,18 +128,19 @@ Two cases, both `ℓ`-fold versions of `batchSoundnessLE_of_rvw`'s:
 
 At `ℓ = 1` the constant is `n/|F|`, sharpening `batchSoundnessLE_RS_uniqueDecode`'s
 `(n+1)/|F|`. -/
-theorem curveBatchSoundnessLE_of_ud
-    (enc : (κ → F) →ₗ[F] (ι → F)) (ℓ : ℕ) (δ δmin : ℚ)
+theorem curveBatchSoundnessLE_of_card_bound
+    (enc : (κ → F) →ₗ[F] (ι → F)) (ℓ : ℕ) (δ δmin : ℚ) (B : ℕ)
     (hδ0 : 0 ≤ δ) (htri : ((ℓ : ℚ) + 2) * δ < δmin)
-    (hn : 0 < Fintype.card ι)
+    (hℓB : ℓ ≤ B)
     (hinj : Function.Injective enc)
-    (hdist : ∀ c ∈ Set.range enc, ∀ c' ∈ Set.range enc, c ≠ c' → δmin ≤ relDist c c') :
-    CurveBatchSoundnessLE enc ℓ δ
-      ((ℓ * Fintype.card ι : ℚ) / (Fintype.card F : ℚ)) := by
+    (hdist : ∀ c ∈ Set.range enc, ∀ c' ∈ Set.range enc, c ≠ c' → δmin ≤ relDist c c')
+    (hB : ∀ u : Fin (ℓ + 1) → (ι → F), ¬ TupleCloseTo (Set.range enc) δ u →
+      ∀ T : Finset F, (∀ γ ∈ T, CloseTo (Set.range enc) δ (curveEval u γ)) →
+        T.card ≤ B) :
+    CurveBatchSoundnessLE enc ℓ δ ((B : ℚ) / (Fintype.card F : ℚ)) := by
   classical
   intro f v μ hinv
   have hFpos : (0 : ℚ) < (Fintype.card F : ℚ) := by exact_mod_cast Fintype.card_pos
-  have hℓn : ℓ ≤ ℓ * Fintype.card ι := by nlinarith [hn]
   set C : Submodule F (ι → F) := LinearMap.range enc with hC
   have hCset : (C : Set (ι → F)) = Set.range enc := rfl
   have h2δ : 2 * δ < δmin := by
@@ -151,7 +152,7 @@ theorem curveBatchSoundnessLE_of_ud
   rw [div_le_div_iff_of_pos_right hFpos]
   have hbound : (univ.filter fun γ : F =>
       Rel1Mem enc δ v (∑ j : Fin (ℓ + 1), γ ^ (j : ℕ) * μ j)
-        (curveEval f γ)).card ≤ ℓ * Fintype.card ι := by
+        (curveEval f γ)).card ≤ B := by
     by_cases hp : TupleCloseTo (C : Set (ι → F)) δ f
     · -- close: the message tuple is unique, and the claim is a degree-`ℓ` equation
       obtain ⟨cw, hcwC, hd⟩ := hp
@@ -200,14 +201,48 @@ theorem curveBatchSoundnessLE_of_ud
         rw [← sub_eq_zero] at hm'dot
         rw [← hm'dot, ← Finset.sum_sub_distrib]
         exact Finset.sum_congr rfl fun j _ => by ring
-      exact le_trans (card_curve_roots_le ℓ _ hane _ hroots) hℓn
+      exact le_trans (card_curve_roots_le ℓ _ hane _ hroots) hℓB
     · -- far: every winning challenge is a curve-CA-bad challenge
-      refine card_le_of_forall_curveCloseTo C δ δmin hδ0 htri ?_ f hp _ ?_
-      · rw [hCset]; exact hdist
+      refine hB f ?_ _ ?_
+      · rw [← hCset]; exact hp
       · intro γ hγ
         obtain ⟨m', hm'd, -⟩ := (mem_filter.mp hγ).2
         exact ⟨enc m', Set.mem_range_self m', hm'd⟩
   exact_mod_cast hbound
+
+omit [DecidableEq κ] in
+/-- **Soundness of the curve-batched Construction 6.9, `ℓ·n/|F|` form.** -/
+theorem curveBatchSoundnessLE_of_ud
+    (enc : (κ → F) →ₗ[F] (ι → F)) (ℓ : ℕ) (δ δmin : ℚ)
+    (hδ0 : 0 ≤ δ) (htri : ((ℓ : ℚ) + 2) * δ < δmin)
+    (hn : 0 < Fintype.card ι)
+    (hinj : Function.Injective enc)
+    (hdist : ∀ c ∈ Set.range enc, ∀ c' ∈ Set.range enc, c ≠ c' → δmin ≤ relDist c c') :
+    CurveBatchSoundnessLE enc ℓ δ
+      ((ℓ * Fintype.card ι : ℚ) / (Fintype.card F : ℚ)) := by
+  have h := curveBatchSoundnessLE_of_card_bound enc ℓ δ δmin (ℓ * Fintype.card ι)
+    hδ0 htri (by nlinarith [hn]) hinj hdist
+    fun u hfar T hT =>
+      card_le_of_forall_curveCloseTo (LinearMap.range enc) δ δmin hδ0 htri hdist u hfar T hT
+  simpa using h
+
+omit [DecidableEq κ] in
+/-- **Sharp soundness of the curve-batched Construction 6.9.**  Error
+`ℓ·(⌊δn⌋+1)/|F|` — better than `curveBatchSoundnessLE_of_ud` by a factor
+`≈ 1/δ`, and matching what `experiments/curve_batching_ud.py` attains. -/
+theorem curveBatchSoundnessLE_of_ud_sharp
+    (enc : (κ → F) →ₗ[F] (ι → F)) (ℓ : ℕ) (δ δmin : ℚ)
+    (hδ0 : 0 ≤ δ) (htri : ((ℓ : ℚ) + 2) * δ < δmin)
+    (hinj : Function.Injective enc)
+    (hdist : ∀ c ∈ Set.range enc, ∀ c' ∈ Set.range enc, c ≠ c' → δmin ≤ relDist c c') :
+    CurveBatchSoundnessLE enc ℓ δ
+      ((ℓ * (⌊δ * (Fintype.card ι : ℚ)⌋₊ + 1) : ℚ) / (Fintype.card F : ℚ)) := by
+  have h := curveBatchSoundnessLE_of_card_bound enc ℓ δ δmin
+    (ℓ * (⌊δ * (Fintype.card ι : ℚ)⌋₊ + 1)) hδ0 htri (by nlinarith) hinj hdist
+    fun u hfar T hT =>
+      card_le_of_forall_curveCloseTo_sharp (LinearMap.range enc) δ δmin hδ0 htri
+        hdist u hfar T hT
+  simpa using h
 
 /-! ### Lower bound: the factor `ℓ` is real -/
 
@@ -291,6 +326,29 @@ theorem curveBatchSoundnessLE_RS_uniqueDecode (L : Finset F) (k ℓ : ℕ)
     (by simpa [Fintype.card_coe] using hL) hinj hdist
   simpa [Fintype.card_coe] using h
 
+/-- **Sharp protocol soundness number for curve-batched RS.**  Error
+`ℓ·(⌊δn⌋+1)/|F|` rather than `ℓ·n/|F|` — a factor `≈ 1/δ` better, and the
+value the measurement attains. -/
+theorem curveBatchSoundnessLE_RS_uniqueDecode_sharp (L : Finset F) (k ℓ : ℕ)
+    (hL : 0 < L.card) (hk : 1 ≤ k) (hkL : k ≤ L.card) (δ : ℚ)
+    (hδ0 : 0 ≤ δ)
+    (hUD : δ < (1 - ((k - 1 : ℕ) : ℚ) / (L.card : ℚ)) / ((ℓ : ℚ) + 2)) :
+    CurveBatchSoundnessLE (RSEnc L k) ℓ δ
+      ((ℓ * (⌊δ * (L.card : ℚ)⌋₊ + 1) : ℚ) / (Fintype.card F : ℚ)) := by
+  have hinj := RSEnc_injective L k hL hkL
+  have hℓ2 : (0 : ℚ) < (ℓ : ℚ) + 2 := by positivity
+  have htri : ((ℓ : ℚ) + 2) * δ < 1 - ((k - 1 : ℕ) : ℚ) / (L.card : ℚ) := by
+    have := (lt_div_iff₀ hℓ2).mp hUD
+    linarith
+  have hdist : ∀ c ∈ Set.range (RSEnc L k), ∀ c' ∈ Set.range (RSEnc L k), c ≠ c' →
+      1 - ((k - 1 : ℕ) : ℚ) / (L.card : ℚ) ≤ relDist c c' := by
+    intro c hc c' hc' hne
+    rw [range_RSEnc_eq L k (Nat.succ_le_iff.mp hk)] at hc hc'
+    exact RSCode_relDist_ge L k hL c c' hc hc' hne
+  have h := curveBatchSoundnessLE_of_ud_sharp (RSEnc L k) ℓ δ
+    (1 - ((k - 1 : ℕ) : ℚ) / (L.card : ℚ)) hδ0 htri hinj hdist
+  simpa [Fintype.card_coe] using h
+
 /-! ### The smooth-domain statement
 
 The grand challenges of `Proxigap.Challenges` quantify over *smooth*
@@ -329,6 +387,31 @@ theorem curveBatchSoundnessLE_smoothDomain (ρ δ : ℚ) (ℓ : ℕ)
   refine lt_of_lt_of_le hδ ?_
   exact div_le_div_of_nonneg_right (by linarith) (le_of_lt hℓ2)
 
+/-- **Sharp smooth-domain statement.**  Same quantification as
+`curveBatchSoundnessLE_smoothDomain`, with the incidence-counted error
+`ℓ·(⌊δn⌋+1)/|F|`. -/
+theorem curveBatchSoundnessLE_smoothDomain_sharp (ρ δ : ℚ) (ℓ : ℕ)
+    (hρ1 : ρ ≤ 1) (hδ0 : 0 ≤ δ) (hδ : δ < (1 - ρ) / ((ℓ : ℚ) + 2)) :
+    ∀ (F : Type) [Field F] [Fintype F] [DecidableEq F],
+      ∀ L : Finset F, IsSmoothDomain F L →
+        ∀ k : ℕ, 1 ≤ k → (k : ℚ) = ρ * (L.card : ℚ) →
+          CurveBatchSoundnessLE (RSEnc L k) ℓ δ
+            ((ℓ * (⌊δ * (L.card : ℚ)⌋₊ + 1) : ℚ) / (Fintype.card F : ℚ)) := by
+  intro F _ _ _ L hsmooth k hk hkρ
+  have hLpos : 0 < L.card := hsmooth.card_pos
+  have hLQ : (0 : ℚ) < (L.card : ℚ) := by exact_mod_cast hLpos
+  have hkL : k ≤ L.card := by
+    have : (k : ℚ) ≤ (L.card : ℚ) := by rw [hkρ]; nlinarith [hLQ, hρ1]
+    exact_mod_cast this
+  refine curveBatchSoundnessLE_RS_uniqueDecode_sharp L k ℓ hLpos hk hkL δ hδ0 ?_
+  have hℓ2 : (0 : ℚ) < (ℓ : ℚ) + 2 := by positivity
+  have hmono : ((k - 1 : ℕ) : ℚ) / (L.card : ℚ) ≤ ρ := by
+    have hkk : ((k - 1 : ℕ) : ℚ) ≤ (k : ℚ) := by exact_mod_cast Nat.sub_le k 1
+    rw [div_le_iff₀ hLQ]
+    linarith [hkk, hkρ]
+  refine lt_of_lt_of_le hδ ?_
+  exact div_le_div_of_nonneg_right (by linarith) (le_of_lt hℓ2)
+
 /-! ### Concrete cards -/
 
 namespace F97
@@ -357,6 +440,37 @@ theorem curve_batch_soundness_three :
     (1 / 8) (by norm_num) (by rw [L_card]; norm_num)
   refine h.mono ?_
   rw [L_card]
+  norm_num [ZMod.card]
+
+/-- **𝔽₉₇ curve card, `ℓ = 2`, sharp.**  The incidence count replaces `ℓ·n`
+by `ℓ·(⌊δn⌋+1) = 2·6 = 12`: soundness error `12/97` instead of `64/97`. -/
+theorem curve_batch_soundness_two_sharp :
+    CurveBatchSoundnessLE (RSEnc L 10) 2 (1 / 6) ((12 : ℚ) / 97) := by
+  have h := curveBatchSoundnessLE_RS_uniqueDecode_sharp (F := F) L 10 2
+    (by rw [L_card]; norm_num) (by norm_num) (by rw [L_card]; norm_num)
+    (1 / 6) (by norm_num) (by rw [L_card]; norm_num)
+  refine h.mono ?_
+  rw [L_card]
+  have hfl : ⌊(1 / 6 : ℚ) * ((32 : ℕ) : ℚ)⌋₊ = 5 := by
+    rw [Nat.floor_eq_iff (by norm_num)]
+    norm_num
+  rw [hfl]
+  norm_num [ZMod.card]
+
+/-- **𝔽₉₇ curve card, `ℓ = 3`, sharp.**  `ℓ·(⌊δn⌋+1) = 3·5 = 15`, so `15/97`
+instead of `96/97`: at the sharp constant `ℓ = 3` is nowhere near the vacuity
+edge that the `ℓ·n` form suggested. -/
+theorem curve_batch_soundness_three_sharp :
+    CurveBatchSoundnessLE (RSEnc L 10) 3 (1 / 8) ((15 : ℚ) / 97) := by
+  have h := curveBatchSoundnessLE_RS_uniqueDecode_sharp (F := F) L 10 3
+    (by rw [L_card]; norm_num) (by norm_num) (by rw [L_card]; norm_num)
+    (1 / 8) (by norm_num) (by rw [L_card]; norm_num)
+  refine h.mono ?_
+  rw [L_card]
+  have hfl : ⌊(1 / 8 : ℚ) * ((32 : ℕ) : ℚ)⌋₊ = 4 := by
+    rw [Nat.floor_eq_iff (by norm_num)]
+    norm_num
+  rw [hfl]
   norm_num [ZMod.card]
 
 /-- **𝔽₉₇ matching attack at `ℓ = 2`.**  The claim vector `μ = (0, −1, 1)`
@@ -425,6 +539,22 @@ theorem curve_batch_soundness_fold16 :
     (1 / 34) (by norm_num) (by rw [L_card]; norm_num)
   refine h.mono ?_
   rw [L_card]
+  norm_num [ZMod.card]
+
+/-- **KoalaBear at FRI folding factor 16, sharp.**  `ℓ·(⌊δn⌋+1) = 15·4 = 60`,
+so `60/q ≈ 2⁻²⁵` instead of `1920/q ≈ 2⁻²⁰` — the incidence count is worth
+five bits of soundness at these parameters. -/
+theorem curve_batch_soundness_fold16_sharp :
+    CurveBatchSoundnessLE (RSEnc L 64) 15 (1 / 34) ((60 : ℚ) / 2130706433) := by
+  have h := curveBatchSoundnessLE_RS_uniqueDecode_sharp (F := F) L 64 15
+    (by rw [L_card]; norm_num) (by norm_num) (by rw [L_card]; norm_num)
+    (1 / 34) (by norm_num) (by rw [L_card]; norm_num)
+  refine h.mono ?_
+  rw [L_card]
+  have hfl : ⌊(1 / 34 : ℚ) * ((128 : ℕ) : ℚ)⌋₊ = 3 := by
+    rw [Nat.floor_eq_iff (by norm_num)]
+    norm_num
+  rw [hfl]
   norm_num [ZMod.card]
 
 end KoalaBear

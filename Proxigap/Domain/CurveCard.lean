@@ -45,6 +45,20 @@ theorem curveBatchSoundnessLE_uniqueDecode (k ℓ : ℕ) (hk : 1 ≤ k) (hkn : k
     (by rw [hcard]; exact hUD)
   rwa [hcard] at h
 
+/-- **Sharp curve card on a smooth domain.**  Error `ℓ·(⌊δn⌋+1)/|F|` — the
+incidence-counted form, better than `curveBatchSoundnessLE_uniqueDecode` by a
+factor `≈ 1/δ`. -/
+theorem curveBatchSoundnessLE_uniqueDecode_sharp (k ℓ : ℕ) (hk : 1 ≤ k) (hkn : k ≤ D.n)
+    (δ : ℚ) (hδ0 : 0 ≤ δ)
+    (hUD : δ < (1 - ((k - 1 : ℕ) : ℚ) / (D.n : ℚ)) / ((ℓ : ℚ) + 2)) :
+    Proxigap.CurveBatchSoundnessLE (Proxigap.RSEnc D.pts k) ℓ δ
+      ((ℓ * (⌊δ * (D.n : ℚ)⌋₊ + 1) : ℚ) / (Fintype.card F : ℚ)) := by
+  have hcard : D.pts.card = D.n := D.card_pts
+  have h := Proxigap.curveBatchSoundnessLE_RS_uniqueDecode_sharp D.pts k ℓ
+    (by rw [hcard]; exact D.n_pos) hk (by rw [hcard]; exact hkn) δ hδ0
+    (by rw [hcard]; exact hUD)
+  rwa [hcard] at h
+
 end Smooth
 
 /-! ### The two `𝔽₉₇` domains are one domain -/
@@ -63,11 +77,12 @@ theorem F97_L_isSmoothDomain : Proxigap.IsSmoothDomain (ZMod 97) Proxigap.F97.L 
 
 /-- **The concrete curve card, on a certified smooth domain.**  Three
 Reed–Solomon words over `𝔽₉₇`, batched with the powers of one challenge on
-the smooth domain `μ₃₂`, at `δ = 1/6 < δ_min/4`: soundness error `64/97`. -/
+the smooth domain `μ₃₂`, at `δ = 1/6 < δ_min/4`: soundness error `12/97`
+(the sharp, incidence-counted constant; the `ℓ·n` form gives `64/97`). -/
 theorem F97_curve_card_smooth :
     Proxigap.IsSmoothDomain (ZMod 97) Proxigap.F97.L ∧
       Proxigap.CurveBatchSoundnessLE (Proxigap.RSEnc Proxigap.F97.L 10) 2 (1 / 6)
-        ((64 : ℚ) / 97) :=
-  ⟨F97_L_isSmoothDomain, Proxigap.F97.curve_batch_soundness_two⟩
+        ((12 : ℚ) / 97) :=
+  ⟨F97_L_isSmoothDomain, Proxigap.F97.curve_batch_soundness_two_sharp⟩
 
 end Proxigap.Domain

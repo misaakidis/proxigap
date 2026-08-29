@@ -320,17 +320,196 @@ theorem card_fold_curve_close_le (u c : Fin (ℓ + 1) → (ι → F)) (δ : ℚ)
         Nat.mul_le_mul_right ℓ (by simpa [Finset.card_univ] using Finset.card_le_univ D)
     _ = ℓ * Fintype.card ι := Nat.mul_comm _ _
 
+omit [DecidableEq ι] in
+/-- **Sharp curve challenge cap.**  The same hypothesis as
+`card_fold_curve_close_le`, but counted by incidences instead of by
+coordinates: at most `ℓ·(⌊δ·n⌋ + 1)` challenges bring the curve points within
+`δ`.
+
+Write `e = ⌊δ·n⌋` for the absolute error budget and `D` for the
+tuple-disagreement set, so `|D| ≥ e + 1`.  A good challenge `γ` may miss at
+most `e` coordinates of `D`, so it must *annihilate* at least `|D| − e` of
+the difference polynomials; each of those polynomials is annihilated by at
+most `ℓ` challenges.  Double counting the incidences gives
+`|G|·(|D| − e) ≤ ℓ·|D|`, and `|D| ≥ e+1` turns that into `|G| ≤ ℓ·(e+1)`.
+
+This is sharp: `experiments/curve_batching_ud.py` attains `ℓ·(e+1)` exactly,
+with a codeword tuple corrupted on `e+1` coordinates whose difference
+polynomials have pairwise disjoint root sets. -/
+theorem card_fold_curve_close_le_sharp (u c : Fin (ℓ + 1) → (ι → F)) (δ : ℚ)
+    (hδ0 : 0 ≤ δ) (hη : δ < relDist (curveTuple u) (curveTuple c)) :
+    (univ.filter fun γ : F =>
+      relDist (curveEval u γ) (curveEval c γ) ≤ δ).card
+      ≤ ℓ * (⌊δ * (Fintype.card ι : ℚ)⌋₊ + 1) := by
+  classical
+  set e : ℕ := ⌊δ * (Fintype.card ι : ℚ)⌋₊ with he
+  set D : Finset ι := univ.filter fun i => curveTuple u i ≠ curveTuple c i with hD
+  set G : Finset F := univ.filter fun γ : F =>
+    relDist (curveEval u γ) (curveEval c γ) ≤ δ with hG
+  set Pr : F → ι → Prop := fun γ i =>
+    ∑ j : Fin (ℓ + 1), γ ^ (j : ℕ) * (u j i - c j i) = 0 with hPr
+  -- the coordinatewise difference of the folds is the difference polynomial
+  have hdiff : ∀ (γ : F) (i : ι),
+      curveEval u γ i - curveEval c γ i
+        = ∑ j : Fin (ℓ + 1), γ ^ (j : ℕ) * (u j i - c j i) := by
+    intro γ i
+    rw [curveEval_apply, curveEval_apply, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  have hn : 0 < Fintype.card ι := by
+    by_contra hcon
+    have hz : Fintype.card ι = 0 := Nat.le_zero.mp (Nat.not_lt.mp hcon)
+    rw [relDist_eq_div, hz] at hη
+    simp only [Nat.cast_zero, div_zero] at hη
+    linarith
+  have hnQ : (0 : ℚ) < (Fintype.card ι : ℚ) := by exact_mod_cast hn
+  have hδn0 : (0 : ℚ) ≤ δ * (Fintype.card ι : ℚ) := by positivity
+  -- (b) the disagreement set exceeds the error budget
+  have hDcard : e + 1 ≤ D.card := by
+    have hlt : δ * (Fintype.card ι : ℚ) < (D.card : ℚ) := by
+      rw [relDist_eq_div] at hη
+      rw [lt_div_iff₀ hnQ] at hη
+      exact hη
+    exact Nat.succ_le_of_lt ((Nat.floor_lt hδn0).mpr hlt)
+  obtain ⟨r, hr⟩ : ∃ r, D.card = e + r + 1 := ⟨D.card - e - 1, by omega⟩
+  -- (c) each good challenge annihilates all but `e` of the difference polynomials
+  have hrow : ∀ γ ∈ G, r + 1 ≤ (D.filter fun i => Pr γ i).card := by
+    intro γ hγ
+    have hle : relDist (curveEval u γ) (curveEval c γ) ≤ δ := (mem_filter.mp hγ).2
+    have hmiss : (D.filter fun i => ¬ Pr γ i).card ≤ e := by
+      have hsub : (D.filter fun i => ¬ Pr γ i)
+          ⊆ univ.filter fun i => curveEval u γ i ≠ curveEval c γ i := by
+        intro i hi
+        refine mem_filter.mpr ⟨mem_univ _, fun hEq => (mem_filter.mp hi).2 ?_⟩
+        show (∑ j : Fin (ℓ + 1), γ ^ (j : ℕ) * (u j i - c j i)) = 0
+        rw [← hdiff γ i, hEq, sub_self]
+      have hcast : ((univ.filter fun i => curveEval u γ i ≠ curveEval c γ i).card : ℚ)
+          ≤ δ * (Fintype.card ι : ℚ) := by
+        rw [relDist_eq_div, div_le_iff₀ hnQ] at hle
+        exact hle
+      exact le_trans (Finset.card_le_card hsub) (Nat.le_floor hcast)
+    have hsplit := Finset.card_filter_add_card_filter_not
+      (s := D) (p := fun i => Pr γ i)
+    omega
+  -- (d) each difference polynomial is annihilated by at most `ℓ` challenges
+  have hcol : ∀ i ∈ D, (G.filter fun γ => Pr γ i).card ≤ ℓ := by
+    intro i hi
+    have hne : (fun j => u j i) ≠ (fun j => c j i) := (mem_filter.mp hi).2
+    have hane : (fun j => u j i - c j i) ≠ (0 : Fin (ℓ + 1) → F) := by
+      intro h
+      refine hne (funext fun j => ?_)
+      have hj := congrFun h j
+      simpa [sub_eq_zero] using hj
+    exact card_curve_roots_le ℓ (fun j => u j i - c j i) hane _
+      fun γ hγ => (mem_filter.mp hγ).2
+  -- double count the incidences
+  have hswap : ∑ γ ∈ G, (D.filter fun i => Pr γ i).card
+      = ∑ i ∈ D, (G.filter fun γ => Pr γ i).card := by
+    simp_rw [Finset.card_filter]
+    exact Finset.sum_comm
+  have hlow : G.card * (r + 1) ≤ ∑ γ ∈ G, (D.filter fun i => Pr γ i).card := by
+    simpa [smul_eq_mul] using Finset.card_nsmul_le_sum G _ (r + 1) hrow
+  have hhigh : ∑ i ∈ D, (G.filter fun γ => Pr γ i).card ≤ D.card * ℓ := by
+    simpa [smul_eq_mul] using Finset.sum_le_card_nsmul D _ ℓ hcol
+  have hkey : G.card * (r + 1) ≤ ℓ * (e + 1) * (r + 1) := by
+    have h1 : G.card * (r + 1) ≤ (e + r + 1) * ℓ := by
+      rw [← hr]; exact le_trans (le_trans hlow (le_of_eq hswap)) hhigh
+    have h2 : (e + r + 1) * ℓ ≤ ℓ * (e + 1) * (r + 1) := by
+      have hexp : ℓ * (e + 1) * (r + 1) = (e + r + 1) * ℓ + ℓ * (e * r) := by ring
+      rw [hexp]
+      exact Nat.le_add_right _ _
+    exact le_trans h1 h2
+  exact Nat.le_of_mul_le_mul_right hkey (Nat.succ_pos r)
+
 /-! ### Step 4: curve correlated agreement, with no proximity loss -/
 
-/-- **The core unique-decoding curve bound.**  For a linear code whose
-distinct codewords are `≥ δmin` apart and `(ℓ+2)·δ < δmin`: if the
-coefficient tuple is *not* `δ`-close to `C^{≡ℓ+1}`, then **any** set of
-challenges carrying the curve into `C` has at most `ℓ·n` elements.
+omit [Fintype F] in
+/-- **The structural core.**  For a linear code whose distinct codewords are
+`≥ δmin` apart and `(ℓ+2)·δ < δmin`: if the coefficient tuple is *not*
+`δ`-close to `C^{≡ℓ+1}`, then `ℓ+1` good challenges already produce a single
+codeword tuple `g`, far from `u`, that explains **every** good challenge at
+radius `δ`.
 
-Note the radius on both sides is the same `δ`: unlike the RVW half-threshold
+Note the radius is the same `δ` on both sides: unlike the RVW half-threshold
 bound `caErrorLE_rvw`, there is **no proximity loss**.  The `(ℓ+1)δ` produced
 by interpolation is removed by unique decoding — the interpolated codeword
-curve is within `(ℓ+2)δ < δmin` of every decoded witness, hence equal to it. -/
+curve is within `(ℓ+2)δ < δmin` of every decoded witness, hence equal to it.
+Feeding `g` to a challenge cap gives the two counting corollaries below. -/
+theorem exists_codeword_tuple_explaining
+    (C : Submodule F (ι → F)) (δ δmin : ℚ) (hδ0 : 0 ≤ δ)
+    (htri : ((ℓ : ℚ) + 2) * δ < δmin)
+    (hdist : ∀ c ∈ (C : Set (ι → F)), ∀ c' ∈ (C : Set (ι → F)), c ≠ c' →
+      δmin ≤ relDist c c')
+    (u : Fin (ℓ + 1) → (ι → F))
+    (hfar : ¬ TupleCloseTo (C : Set (ι → F)) δ u)
+    (T : Finset F) (hT : ∀ γ ∈ T, CloseTo (C : Set (ι → F)) δ (curveEval u γ))
+    (hTge : ℓ + 1 ≤ T.card) :
+    ∃ g : Fin (ℓ + 1) → (ι → F), (∀ j, g j ∈ C) ∧
+      δ < relDist (curveTuple u) (curveTuple g) ∧
+      ∀ γ ∈ T, relDist (curveEval u γ) (curveEval g γ) ≤ δ := by
+  classical
+  obtain ⟨s, hsT, hscard⟩ := Finset.exists_subset_card_eq hTge
+  have hgood : ∀ γ ∈ s, ∃ z : ι → F, z ∈ (C : Set (ι → F)) ∧
+      relDist (curveEval u γ) z ≤ δ := by
+    intro γ hγ
+    obtain ⟨z, hz1, hz2⟩ := hT γ (hsT hγ)
+    exact ⟨z, hz1, hz2⟩
+  choose! w hwC hwd using hgood
+  obtain ⟨g, hgC, S, hScard, hSag⟩ :=
+    exists_tupleAgreesOn_of_curve_challenges C δ u s hscard w hwC hwd
+  -- the interpolant explains the curve everywhere, at radius `(ℓ+1)δ`
+  have hℓ1 : (0 : ℚ) ≤ ((ℓ : ℚ) + 1) * δ := by positivity
+  have hgfold : ∀ γ : F, relDist (curveEval u γ) (curveEval g γ) ≤ ((ℓ : ℚ) + 1) * δ := by
+    intro γ
+    refine relDist_le_of_eqOn hℓ1 hScard fun i hi => ?_
+    rw [curveEval_apply, curveEval_apply]
+    exact Finset.sum_congr rfl fun j _ => by rw [hSag i hi j]
+  refine ⟨g, hgC, ?_, ?_⟩
+  · exact lt_of_not_ge fun hd => hfar ⟨g, hgC, hd⟩
+  · -- unique decoding identifies the interpolant with every decoded witness
+    intro γ hγ
+    obtain ⟨z, hzC, hzd⟩ := hT γ hγ
+    have hgmem : curveEval g γ ∈ (C : Set (ι → F)) := curveEval_mem C hgC γ
+    have hzg : z = curveEval g γ := by
+      by_contra hne
+      have hd := hdist z hzC (curveEval g γ) hgmem hne
+      have h1 := relDist_triangle z (curveEval u γ) (curveEval g γ)
+      have h2 : relDist z (curveEval u γ) = relDist (curveEval u γ) z :=
+        relDist_comm z (curveEval u γ)
+      linarith [hgfold γ, hzd, hd, htri]
+    rw [← hzg]; exact hzd
+
+/-- **The core unique-decoding curve bound, sharp form.**  If the coefficient
+tuple is not `δ`-close to `C^{≡ℓ+1}`, then **any** set of challenges carrying
+the curve into `C` has at most `ℓ·(⌊δ·n⌋ + 1)` elements.
+
+This is the bound the measurement attains (`experiments/curve_batching_ud.py`);
+`card_le_of_forall_curveCloseTo` is the weaker `ℓ·n` form, which is the shape
+the literature states ([BCIKS20] Thm 1.5, error `ℓ·ε` with `ε = n/|F|`). -/
+theorem card_le_of_forall_curveCloseTo_sharp
+    (C : Submodule F (ι → F)) (δ δmin : ℚ) (hδ0 : 0 ≤ δ)
+    (htri : ((ℓ : ℚ) + 2) * δ < δmin)
+    (hdist : ∀ c ∈ (C : Set (ι → F)), ∀ c' ∈ (C : Set (ι → F)), c ≠ c' →
+      δmin ≤ relDist c c')
+    (u : Fin (ℓ + 1) → (ι → F))
+    (hfar : ¬ TupleCloseTo (C : Set (ι → F)) δ u)
+    (T : Finset F) (hT : ∀ γ ∈ T, CloseTo (C : Set (ι → F)) δ (curveEval u γ)) :
+    T.card ≤ ℓ * (⌊δ * (Fintype.card ι : ℚ)⌋₊ + 1) := by
+  classical
+  by_contra hcard
+  have hlt : ℓ * (⌊δ * (Fintype.card ι : ℚ)⌋₊ + 1) < T.card := lt_of_not_ge hcard
+  have hTge : ℓ + 1 ≤ T.card := by
+    have h2 : ℓ ≤ ℓ * (⌊δ * (Fintype.card ι : ℚ)⌋₊ + 1) := by nlinarith
+    exact Nat.succ_le_of_lt (Nat.lt_of_le_of_lt h2 hlt)
+  obtain ⟨g, hgC, hfarg, hexp⟩ :=
+    exists_codeword_tuple_explaining C δ δmin hδ0 htri hdist u hfar T hT hTge
+  have hTsub : T ⊆ univ.filter fun γ : F =>
+      relDist (curveEval u γ) (curveEval g γ) ≤ δ :=
+    fun γ hγ => mem_filter.mpr ⟨mem_univ _, hexp γ hγ⟩
+  have hbound := card_fold_curve_close_le_sharp u g δ hδ0 hfarg
+  exact absurd (le_trans (Finset.card_le_card hTsub) hbound) (by omega)
+
+/-- **The core unique-decoding curve bound, `ℓ·n` form.**  The shape of
+[BCIKS20] Thm 1.5.  Sharpened by `card_le_of_forall_curveCloseTo_sharp`. -/
 theorem card_le_of_forall_curveCloseTo
     (C : Submodule F (ι → F)) (δ δmin : ℚ) (hδ0 : 0 ≤ δ)
     (htri : ((ℓ : ℚ) + 2) * δ < δmin)
@@ -354,94 +533,51 @@ theorem card_le_of_forall_curveCloseTo
         simp
       rw [hzero]; exact hδ0
     · exact hpos
-  -- pick `ℓ+1` distinct good challenges
   have hTge : ℓ + 1 ≤ T.card := by
     have h2 : ℓ ≤ ℓ * Fintype.card ι := by nlinarith [hn]
     exact Nat.succ_le_of_lt (Nat.lt_of_le_of_lt h2 hlt)
-  obtain ⟨s, hsT, hscard⟩ := Finset.exists_subset_card_eq hTge
-  have hgood : ∀ γ ∈ s, ∃ z : ι → F, z ∈ (C : Set (ι → F)) ∧
-      relDist (curveEval u γ) z ≤ δ := by
-    intro γ hγ
-    obtain ⟨z, hz1, hz2⟩ := hT γ (hsT hγ)
-    exact ⟨z, hz1, hz2⟩
-  choose! w hwC hwd using hgood
-  obtain ⟨g, hgC, S, hScard, hSag⟩ :=
-    exists_tupleAgreesOn_of_curve_challenges C δ u s hscard w hwC hwd
-  -- the interpolant explains the curve everywhere, at radius `(ℓ+1)δ`
-  have hℓ1 : (0 : ℚ) ≤ ((ℓ : ℚ) + 1) * δ := by positivity
-  have hgfold : ∀ γ : F, relDist (curveEval u γ) (curveEval g γ) ≤ ((ℓ : ℚ) + 1) * δ := by
-    intro γ
-    refine relDist_le_of_eqOn hℓ1 hScard fun i hi => ?_
-    rw [curveEval_apply, curveEval_apply]
-    exact Finset.sum_congr rfl fun j _ => by rw [hSag i hi j]
-  -- unique decoding identifies the interpolant with every decoded witness
+  obtain ⟨g, hgC, hfarg, hexp⟩ :=
+    exists_codeword_tuple_explaining C δ δmin hδ0 htri hdist u hfar T hT hTge
   have hTsub : T ⊆ univ.filter fun γ : F =>
-      relDist (curveEval u γ) (curveEval g γ) ≤ δ := by
-    intro γ hγ
-    obtain ⟨z, hzC, hzd⟩ := hT γ hγ
-    refine mem_filter.mpr ⟨mem_univ _, ?_⟩
-    have hgmem : curveEval g γ ∈ (C : Set (ι → F)) := curveEval_mem C hgC γ
-    have hzg : z = curveEval g γ := by
-      by_contra hne
-      have hd := hdist z hzC (curveEval g γ) hgmem hne
-      have h1 := relDist_triangle z (curveEval u γ) (curveEval g γ)
-      have h2 : relDist z (curveEval u γ) = relDist (curveEval u γ) z :=
-        relDist_comm z (curveEval u γ)
-      linarith [hgfold γ, hzd, hd, htri]
-    rw [← hzg]; exact hzd
-  -- so either the tuple is `δ`-close after all, or the challenge cap applies
-  by_cases hd : relDist (curveTuple u) (curveTuple g) ≤ δ
-  · exact hfar ⟨g, hgC, hd⟩
-  · have hbound := card_fold_curve_close_le u g δ (lt_of_not_ge hd)
-    exact absurd (le_trans (Finset.card_le_card hTsub) hbound) (by omega)
+      relDist (curveEval u γ) (curveEval g γ) ≤ δ :=
+    fun γ hγ => mem_filter.mpr ⟨mem_univ _, hexp γ hγ⟩
+  have hbound := card_fold_curve_close_le u g δ hfarg
+  exact absurd (le_trans (Finset.card_le_card hTsub) hbound) (by omega)
 
-/-- **Curve correlated agreement in the unique-decoding regime, with no
-proximity loss.**  `ε_ca^{(ℓ)}(C, δ, δ) ≤ ℓ·n/|F|` whenever `(ℓ+2)·δ < δmin`.
-
-For `ℓ = 1` this is `caErrorLE_ud_noloss`: the equal-radius statement that
-`caErrorLE_rvw` (error `1/|F|`, but only at interior radius `2δ`) does not
-give, and it is what makes the honest proximity-gap dichotomy
-`curvePGErrorLE_ud` available. -/
-theorem curveCAErrorLE_ud (C : Submodule F (ι → F)) (ℓ : ℕ) (δ δmin : ℚ)
-    (hδ0 : 0 ≤ δ) (htri : ((ℓ : ℚ) + 2) * δ < δmin)
-    (hdist : ∀ c ∈ (C : Set (ι → F)), ∀ c' ∈ (C : Set (ι → F)), c ≠ c' →
-      δmin ≤ relDist c c') :
-    CurveCAErrorLE (C : Set (ι → F)) ℓ δ δ
-      ((ℓ * Fintype.card ι : ℚ) / (Fintype.card F : ℚ)) := by
+omit [DecidableEq ι] in
+/-- Packaging: any uniform cap `B` on the good-challenge set of a far tuple
+is a curve correlated-agreement bound with error `B/|F|`, at equal radii. -/
+theorem curveCAErrorLE_of_card_bound (C : Set (ι → F)) (ℓ : ℕ) (δ : ℚ) (B : ℕ)
+    (hB : ∀ u : Fin (ℓ + 1) → (ι → F), ¬ TupleCloseTo C δ u →
+      ∀ T : Finset F, (∀ γ ∈ T, CloseTo C δ (curveEval u γ)) → T.card ≤ B) :
+    CurveCAErrorLE C ℓ δ δ ((B : ℚ) / (Fintype.card F : ℚ)) := by
   classical
   intro u
   have hFpos : (0 : ℚ) < (Fintype.card F : ℚ) := by exact_mod_cast Fintype.card_pos
   unfold curveCABadFrac
   rw [div_le_div_iff_of_pos_right hFpos]
   have hbound : (univ.filter fun γ : F =>
-      CloseTo (C : Set (ι → F)) δ (curveEval u γ) ∧
-        ¬ TupleCloseTo (C : Set (ι → F)) δ u).card ≤ ℓ * Fintype.card ι := by
-    by_cases hp : TupleCloseTo (C : Set (ι → F)) δ u
+      CloseTo C δ (curveEval u γ) ∧ ¬ TupleCloseTo C δ u).card ≤ B := by
+    by_cases hp : TupleCloseTo C δ u
     · have hempty : (univ.filter fun γ : F =>
-          CloseTo (C : Set (ι → F)) δ (curveEval u γ) ∧
-            ¬ TupleCloseTo (C : Set (ι → F)) δ u) = ∅ :=
+          CloseTo C δ (curveEval u γ) ∧ ¬ TupleCloseTo C δ u) = ∅ :=
         filter_eq_empty_iff.mpr fun _ _ hγ => hγ.2 hp
       rw [hempty]
       simp
-    · exact card_le_of_forall_curveCloseTo C δ δmin hδ0 htri hdist u hp _
-        fun γ hγ => (mem_filter.mp hγ).2.1
+    · exact hB u hp _ fun γ hγ => (mem_filter.mp hγ).2.1
   exact_mod_cast hbound
 
-/-- **The curve proximity gap in the unique-decoding regime.**  For
-`(ℓ+2)·δ < δmin`, every degree-`ℓ` curve is either `ℓ·n/|F|`-rarely
-`δ`-close to `C`, or **entirely** `δ`-close: the honest dichotomy of
-`CurvePGErrorLE`, with no proximity loss on either branch.
-
-This is the curve analogue of `pgErrorLE_of_caErrorLE` (Fact 4.5 of
-[ABF26]); the second branch uses that a codeword curve is pointwise a
-codeword (`curveEval_mem`), so one agreement set explains every challenge at
-once. -/
-theorem curvePGErrorLE_ud (C : Submodule F (ι → F)) (ℓ : ℕ) (δ δmin : ℚ)
-    (hδ0 : 0 ≤ δ) (htri : ((ℓ : ℚ) + 2) * δ < δmin)
-    (hdist : ∀ c ∈ (C : Set (ι → F)), ∀ c' ∈ (C : Set (ι → F)), c ≠ c' →
-      δmin ≤ relDist c c') :
-    CurvePGErrorLE (C : Set (ι → F)) ℓ δ
-      ((ℓ * Fintype.card ι : ℚ) / (Fintype.card F : ℚ)) := by
+omit [DecidableEq ι] in
+/-- Packaging: the same cap gives the curve proximity-gap dichotomy.  The
+`= 1` branch uses that a codeword curve is pointwise a codeword
+(`curveEval_mem`), so one agreement set explains every challenge at once —
+this is the curve analogue of `pgErrorLE_of_caErrorLE` (Fact 4.5). -/
+theorem curvePGErrorLE_of_card_bound (C : Submodule F (ι → F)) (ℓ : ℕ) (δ : ℚ)
+    (B : ℕ) (hδ0 : 0 ≤ δ)
+    (hB : ∀ u : Fin (ℓ + 1) → (ι → F), ¬ TupleCloseTo (C : Set (ι → F)) δ u →
+      ∀ T : Finset F, (∀ γ ∈ T, CloseTo (C : Set (ι → F)) δ (curveEval u γ)) →
+        T.card ≤ B) :
+    CurvePGErrorLE (C : Set (ι → F)) ℓ δ ((B : ℚ) / (Fintype.card F : ℚ)) := by
   classical
   intro u
   by_cases hp : TupleCloseTo (C : Set (ι → F)) δ u
@@ -462,7 +598,8 @@ theorem curvePGErrorLE_ud (C : Submodule F (ι → F)) (ℓ : ℕ) (δ δmin : �
       rw [hij]
     rw [hall, Finset.card_univ, div_self (by positivity)]
   · left
-    refine le_trans (le_of_eq ?_) (curveCAErrorLE_ud C ℓ δ δmin hδ0 htri hdist u)
+    refine le_trans (le_of_eq ?_)
+      (curveCAErrorLE_of_card_bound (C : Set (ι → F)) ℓ δ B hB u)
     unfold curveCloseFrac curveCABadFrac
     have hfilter : (univ.filter fun γ : F =>
         CloseTo (C : Set (ι → F)) δ (curveEval u γ))
@@ -471,6 +608,66 @@ theorem curvePGErrorLE_ud (C : Submodule F (ι → F)) (ℓ : ℕ) (δ δmin : �
               ¬ TupleCloseTo (C : Set (ι → F)) δ u :=
       Finset.filter_congr fun γ _ => (and_iff_left hp).symm
     rw [hfilter]
+
+/-- **Curve correlated agreement in the unique-decoding regime, with no
+proximity loss.**  `ε_ca^{(ℓ)}(C, δ, δ) ≤ ℓ·n/|F|` whenever `(ℓ+2)·δ < δmin`
+— the shape of [BCIKS20] Thm 1.5.
+
+For `ℓ = 1` this is `caErrorLE_ud_noloss`: the equal-radius statement that
+`caErrorLE_rvw` (error `1/|F|`, but only at interior radius `2δ`) does not
+give, and it is what makes the honest proximity-gap dichotomy
+`curvePGErrorLE_ud` available.  Sharpened by `curveCAErrorLE_ud_sharp`. -/
+theorem curveCAErrorLE_ud (C : Submodule F (ι → F)) (ℓ : ℕ) (δ δmin : ℚ)
+    (hδ0 : 0 ≤ δ) (htri : ((ℓ : ℚ) + 2) * δ < δmin)
+    (hdist : ∀ c ∈ (C : Set (ι → F)), ∀ c' ∈ (C : Set (ι → F)), c ≠ c' →
+      δmin ≤ relDist c c') :
+    CurveCAErrorLE (C : Set (ι → F)) ℓ δ δ
+      ((ℓ * Fintype.card ι : ℚ) / (Fintype.card F : ℚ)) := by
+  have h := curveCAErrorLE_of_card_bound (C : Set (ι → F)) ℓ δ (ℓ * Fintype.card ι)
+    fun u hfar T hT => card_le_of_forall_curveCloseTo C δ δmin hδ0 htri hdist u hfar T hT
+  simpa using h
+
+/-- **Sharp curve correlated agreement.**  `ε_ca^{(ℓ)}(C, δ, δ) ≤ ℓ·(⌊δn⌋+1)/|F|`
+— the bound the measurement attains, better than `curveCAErrorLE_ud` by a
+factor `≈ 1/δ`. -/
+theorem curveCAErrorLE_ud_sharp (C : Submodule F (ι → F)) (ℓ : ℕ) (δ δmin : ℚ)
+    (hδ0 : 0 ≤ δ) (htri : ((ℓ : ℚ) + 2) * δ < δmin)
+    (hdist : ∀ c ∈ (C : Set (ι → F)), ∀ c' ∈ (C : Set (ι → F)), c ≠ c' →
+      δmin ≤ relDist c c') :
+    CurveCAErrorLE (C : Set (ι → F)) ℓ δ δ
+      ((ℓ * (⌊δ * (Fintype.card ι : ℚ)⌋₊ + 1) : ℚ) / (Fintype.card F : ℚ)) := by
+  have h := curveCAErrorLE_of_card_bound (C : Set (ι → F)) ℓ δ
+    (ℓ * (⌊δ * (Fintype.card ι : ℚ)⌋₊ + 1))
+    fun u hfar T hT =>
+      card_le_of_forall_curveCloseTo_sharp C δ δmin hδ0 htri hdist u hfar T hT
+  simpa using h
+
+/-- **The curve proximity gap in the unique-decoding regime.**  For
+`(ℓ+2)·δ < δmin`, every degree-`ℓ` curve is either `ℓ·n/|F|`-rarely
+`δ`-close to `C`, or **entirely** `δ`-close — with no proximity loss on
+either branch.  Sharpened by `curvePGErrorLE_ud_sharp`. -/
+theorem curvePGErrorLE_ud (C : Submodule F (ι → F)) (ℓ : ℕ) (δ δmin : ℚ)
+    (hδ0 : 0 ≤ δ) (htri : ((ℓ : ℚ) + 2) * δ < δmin)
+    (hdist : ∀ c ∈ (C : Set (ι → F)), ∀ c' ∈ (C : Set (ι → F)), c ≠ c' →
+      δmin ≤ relDist c c') :
+    CurvePGErrorLE (C : Set (ι → F)) ℓ δ
+      ((ℓ * Fintype.card ι : ℚ) / (Fintype.card F : ℚ)) := by
+  have h := curvePGErrorLE_of_card_bound C ℓ δ (ℓ * Fintype.card ι) hδ0
+    fun u hfar T hT => card_le_of_forall_curveCloseTo C δ δmin hδ0 htri hdist u hfar T hT
+  simpa using h
+
+/-- **Sharp curve proximity gap.**  Error `ℓ·(⌊δn⌋+1)/|F|`. -/
+theorem curvePGErrorLE_ud_sharp (C : Submodule F (ι → F)) (ℓ : ℕ) (δ δmin : ℚ)
+    (hδ0 : 0 ≤ δ) (htri : ((ℓ : ℚ) + 2) * δ < δmin)
+    (hdist : ∀ c ∈ (C : Set (ι → F)), ∀ c' ∈ (C : Set (ι → F)), c ≠ c' →
+      δmin ≤ relDist c c') :
+    CurvePGErrorLE (C : Set (ι → F)) ℓ δ
+      ((ℓ * (⌊δ * (Fintype.card ι : ℚ)⌋₊ + 1) : ℚ) / (Fintype.card F : ℚ)) := by
+  have h := curvePGErrorLE_of_card_bound C ℓ δ
+    (ℓ * (⌊δ * (Fintype.card ι : ℚ)⌋₊ + 1)) hδ0
+    fun u hfar T hT =>
+      card_le_of_forall_curveCloseTo_sharp C δ δmin hδ0 htri hdist u hfar T hT
+  simpa using h
 
 /-! ### `ℓ = 1`: the line specializations
 
@@ -549,6 +746,37 @@ theorem caErrorLE_ud_noloss (C : Submodule F (ι → F)) (δ δmin : ℚ)
     rw [curveEval_one, tupleCloseTo_two_iff]
     simp
   · push_cast; ring
+
+/-- **Sharp line correlated agreement below `δmin/3`.**  `ε_ca(C, δ, δ) ≤
+(⌊δn⌋+1)/|F|` — better than both `caErrorLE_rvw`'s loosened radius and
+`caErrorLE_ud_noloss`'s `n/|F|`. -/
+theorem caErrorLE_ud_noloss_sharp (C : Submodule F (ι → F)) (δ δmin : ℚ)
+    (hδ0 : 0 ≤ δ) (htri : 3 * δ < δmin)
+    (hdist : ∀ c ∈ (C : Set (ι → F)), ∀ c' ∈ (C : Set (ι → F)), c ≠ c' →
+      δmin ≤ relDist c c') :
+    CAErrorLE (C : Set (ι → F)) δ δ
+      (((⌊δ * (Fintype.card ι : ℚ)⌋₊ + 1 : ℕ) : ℚ) / (Fintype.card F : ℚ)) := by
+  classical
+  intro f₁ f₂
+  have hcurve :=
+    curveCAErrorLE_ud_sharp C 1 δ δmin hδ0 (by push_cast; linarith) hdist ![f₁, f₂]
+  refine le_trans (le_of_eq ?_) (le_trans hcurve (le_of_eq ?_))
+  · unfold caBadFrac curveCABadFrac
+    refine congrArg (fun m : ℕ => (m : ℚ) / (Fintype.card F : ℚ)) ?_
+    refine congrArg Finset.card ?_
+    refine Finset.filter_congr fun γ _ => ?_
+    rw [curveEval_one, tupleCloseTo_two_iff]
+    simp
+  · push_cast; ring
+
+/-- **Sharp line proximity gap below `δmin/3`.**  `ε_pg(C, δ) ≤ (⌊δn⌋+1)/|F|`. -/
+theorem pgErrorLE_ud_sharp (C : Submodule F (ι → F)) (δ δmin : ℚ)
+    (hδ0 : 0 ≤ δ) (htri : 3 * δ < δmin)
+    (hdist : ∀ c ∈ (C : Set (ι → F)), ∀ c' ∈ (C : Set (ι → F)), c ≠ c' →
+      δmin ≤ relDist c c') :
+    PGErrorLE (C : Set (ι → F)) δ
+      (((⌊δ * (Fintype.card ι : ℚ)⌋₊ + 1 : ℕ) : ℚ) / (Fintype.card F : ℚ)) :=
+  pgErrorLE_of_caErrorLE C δ _ hδ0 (caErrorLE_ud_noloss_sharp C δ δmin hδ0 htri hdist)
 
 /-- **The line proximity gap below `δmin/3`.**  `ε_pg(C, δ) ≤ n/|F|` — the
 `ℓ = 1` case of `curvePGErrorLE_ud`, and the repo's first unconditional

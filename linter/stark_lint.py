@@ -38,6 +38,7 @@ Usage:
 """
 
 import argparse
+import math
 import sys
 from fractions import Fraction
 from math import lgamma, log2, isqrt
@@ -228,29 +229,37 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
         return 1
 
     if delta < deep_delta:
+        # sharp, incidence-counted constant: l*(floor(delta*n)+1)/|F|
+        e = math.floor(delta * n)
+        eps_sharp = Fraction(max(ell, 1) * (e + 1), p)
         if arity <= 2:
             eps = Fraction(n + 1, p)
             print(f"VERDICT: GREEN (deep, machine-checked) — delta < (1-rho)/3.")
             print(f"  Unconditional batch soundness error <= (n+1)/|F| = {eps}"
-                  f" ~ 2^{log2(float(eps)):.1f}.")
-            print("  Backing: Lean `batchSoundnessLE_RS_uniqueDecode`")
-            print("  (Proxigap/ProximityGap.lean), axioms propext/Classical.choice/")
-            print("  Quot.sound only. Holds for any linear code via RVW half-")
-            print("  threshold correlated agreement.")
+                  f" ~ 2^{log2(float(eps)):.1f}   [batchSoundnessLE_RS_uniqueDecode]")
+            print(f"  Sharpened to (floor(delta*n)+1)/|F| = {eps_sharp}"
+                  f" ~ 2^{log2(float(eps_sharp)):.1f}"
+                  f"   [curveBatchSoundnessLE_RS_uniqueDecode_sharp, l = 1]")
+            print("  Backing: Proxigap/ProximityGap.lean and")
+            print("  Proxigap/CurveProtocol.lean; axioms propext/Classical.choice/")
+            print("  Quot.sound only. Holds for any linear code.")
         else:
             eps = Fraction(ell * n, p)
             print(f"VERDICT: GREEN (deep, machine-checked) — delta <"
                   f" (1-rho)/{ell + 2}.")
-            print(f"  Unconditional curve-batch soundness error <= l*n/|F| ="
-                  f" {eps} ~ 2^{log2(float(eps)):.1f}  (l = {ell}).")
-            print("  Backing: Lean `curveBatchSoundnessLE_RS_uniqueDecode`")
+            print(f"  Unconditional curve-batch soundness error"
+                  f" <= l*(floor(delta*n)+1)/|F| = {eps_sharp}"
+                  f" ~ 2^{log2(float(eps_sharp)):.1f}  (l = {ell}, floor(delta*n) = {e})")
+            print(f"  The coarser l*n/|F| = {eps} ~ 2^{log2(float(eps)):.1f}"
+                  f" is the shape the literature states.")
+            print("  Backing: Lean `curveBatchSoundnessLE_RS_uniqueDecode_sharp`")
             print("  (Proxigap/CurveProtocol.lean), axioms propext/")
             print("  Classical.choice/Quot.sound only; on smooth domains via")
-            print("  `curveBatchSoundnessLE_smoothDomain`.")
+            print("  `curveBatchSoundnessLE_smoothDomain_sharp`.")
             print(f"  The l is real, not slack: `curveBatchSoundnessGE_of_roots`")
             print(f"  exhibits an invalid instance accepted on l/|F| = "
                   f"{Fraction(ell, p)}.")
-            if eps >= 1:
+            if eps_sharp >= 1:
                 print("  ** WARNING: this bound is >= 1 and therefore VACUOUS at"
                       " these parameters — reduce the batching arity or grow the"
                       " field. **")

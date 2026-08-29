@@ -187,7 +187,7 @@ def check_B(trials=60):
             good = sum(1 for g in range(P)
                        if sum(1 for i in range(N)
                               if curve_point(u, g)[i] != curve_point(c, g)[i]) <= e)
-            assert good <= ell * N, ("challenge cap violated", ell, good)
+            assert good <= ell * (e + 1), ("sharp challenge cap violated", ell, good)
             worst = max(worst, good)
         # designed extremal instances
         for _ in range(20):
@@ -196,10 +196,10 @@ def check_B(trials=60):
             good = sum(1 for g in range(P)
                        if sum(1 for i in range(N)
                               if curve_point(u, g)[i] != curve_point(c, g)[i]) <= e)
-            assert good <= ell * N, ("challenge cap violated (designed)", ell, good)
+            assert good <= ell * (e + 1), ("sharp challenge cap violated", ell, good)
             assert good >= expect, ("designed instance underperformed", good, expect)
             worst = max(worst, good)
-        report[ell] = (worst, ell * N)
+        report[ell] = (worst, ell * (e + 1), ell * N)
     return report
 
 
@@ -226,7 +226,7 @@ def check_C(trials=40):
                 continue
             nfar += 1
             good = sum(1 for g in range(P) if dist_to_rs(curve_point(tup, g)) <= e)
-            assert good <= ell * N, ("main bound violated", ell, good)
+            assert good <= ell * (e + 1), ("sharp main bound violated", ell, good)
             worst = max(worst, good)
         # designed extremal instances: far tuple, many decoding challenges
         for _ in range(10):
@@ -235,10 +235,10 @@ def check_C(trials=40):
                 continue
             nfar += 1
             good = sum(1 for g in range(P) if dist_to_rs(curve_point(u, g)) <= e)
-            assert good <= ell * N, ("main bound violated (designed)", ell, good)
+            assert good <= ell * (e + 1), ("sharp main bound violated", ell, good)
             assert good >= expect, ("designed instance underperformed", good, expect)
             worst = max(worst, good)
-        report[ell] = (worst, ell * N, nfar)
+        report[ell] = (worst, ell * (e + 1), ell * N, nfar)
     return report
 
 
@@ -273,14 +273,16 @@ if __name__ == "__main__":
     print(f"A. root cap            : max roots seen {w}, bound ell   -- OK")
 
     rb = check_B()
-    for ell, (worst, bound) in sorted(rb.items()):
-        print(f"B. challenge cap ell={ell}: max {worst:3d}  bound {bound:3d}"
-              f"   (delta = {RADIUS[ell]}/{N})")
+    for ell, (worst, sharp, coarse) in sorted(rb.items()):
+        tight = "TIGHT" if worst == sharp else f"slack {sharp - worst}"
+        print(f"B. challenge cap ell={ell}: max {worst:3d}  sharp bound {sharp:3d}"
+              f"  ({tight})   coarse l*n = {coarse:3d}   delta = {RADIUS[ell]}/{N}")
 
     rc = check_C()
-    for ell, (worst, bound, nfar) in sorted(rc.items()):
-        print(f"C. main bound    ell={ell}: max {worst:3d}  bound {bound:3d}"
-              f"   ({nfar} far tuples, delta = {RADIUS[ell]}/{N})")
+    for ell, (worst, sharp, coarse, nfar) in sorted(rc.items()):
+        tight = "TIGHT" if worst == sharp else f"slack {sharp - worst}"
+        print(f"C. main bound    ell={ell}: max {worst:3d}  sharp bound {sharp:3d}"
+              f"  ({tight})   coarse l*n = {coarse:3d}   {nfar} far tuples")
 
     rd = check_D()
     for ell, (won, want) in sorted(rd.items()):
@@ -289,6 +291,7 @@ if __name__ == "__main__":
 
     print()
     print()
-    print("No bound exceeded.  The designed instances reach ell*(delta*n + 1),")
-    print("so the proved cap ell*n is loose by roughly a factor 1/delta at these")
-    print("sizes; the attack of check D meets ell/|F| exactly.")
+    print("No bound exceeded.  The designed instances reach ell*(floor(delta*n)+1)")
+    print("exactly, so the SHARP Lean cap is attained and cannot be improved as a")
+    print("worst-case statement; the coarser l*n form is loose by ~1/delta.  The")
+    print("attack of check D meets ell/|F| exactly.")
