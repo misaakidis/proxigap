@@ -1,0 +1,288 @@
+R677 -- THE ONE-SHELL-BELOW HYPOTHESIS, tested arithmetically.
+
+USER'S PROPOSAL (2026-08-29): we experience a world ONE SHELL BELOW the horizon,
+by analogy with the campaign proving capacity one rung below delta*.
+
+WHY IT IS WORTH TESTING RATHER THAN ADMIRING.  R676 measured
+
+    log2 S_dS = 406.982 +- 0.021        (Planck 2018)
+    corpus depth v = 408
+    GAP = 408 - log2 S_dS = 1.018 +- 0.021 bits
+
+and the hypothesis predicts the gap is EXACTLY 1.  That is a parameter-free
+prediction of a measured quantity, which is the first thing in this whole thread
+that could have come out wrong and did not.  So it gets a real test.
+
+  A. THE TEST.  Gap vs the predicted 1.000, in sigma.  And what it replaces:
+     R53's log2(3) = 1.585, and the bare v = 408 reading.
+  B. THE DISCRIMINATOR.  The hypothesis is a BET ON THE HUBBLE TENSION.  It
+     works on the Planck side and dies on the SH0ES side.  The required H0 is
+     computed exactly -- a standing, falsifiable number.
+  C. THE EMPIRICAL NULL -- the cell that decides whether this is a coincidence.
+     A basket of ~40 genuinely dimensionless physical quantities, asking how
+     many land as close to an integer power of 2 as S_dS does.  This is the
+     look-elsewhere correction, done with real numbers rather than asserted.
+  D. THE BIT PRICE.  Gain from the near-integrality, minus the cost of choosing
+     the offset, minus look-elsewhere.  The first non-zero bit-gain in the
+     thread, and it is small.
+  E. THE FENCE.  What the corpus actually banks about observers and horizons --
+     including R233's DROP of exactly the reading this hypothesis needs.
+  F. THE PREDICTION REGISTER.  What would confirm it, what would kill it.
+
+VALUES: Planck 2018 / CODATA 2022 / PDG, own-knowledge [FLAG: not fetched].
+Cell C's verdict is distributional and survives individual digit errors.
+
+Reproduce:  python3 experiments/r677_one_shell_below_the_horizon.py
+
+
+==============================================================================
+A. THE TEST -- is the gap exactly one shell?
+==============================================================================
+  log2 S_dS (Planck 2018)      = 406.9815 +- 0.0214
+  corpus depth v               = 408
+  GAP = v - log2 S_dS          = 1.0185 +- 0.0214 bits
+
+  hypothesis                              predicts gap   residual    sigma  verdict
+  ONE SHELL BELOW  (user, this round)           1.0000    +0.0185     0.86  FITS
+  no offset: we sit AT the horizon              0.0000    +1.0185    47.57  excluded
+  R53: the excess is log2(c) = log2 3           1.5850    -0.5665    26.46  excluded
+  two shells below                              2.0000    -0.9815    45.85  excluded
+
+  ONE SHELL BELOW is the only one that survives, at 0.86 sigma.
+  It is also the only one with NO free parameter: '1' is not fitted, it
+  is the integer the analogy names.  R53's log2(3) is 27 sigma out and
+  the bare v = 408 reading is 48 sigma out (R676 cell F).
+
+  RESTATED AS A CLAIM ABOUT THE PRIME, which is what it buys:
+    the crystal's depth is v = 408 and its prime is F(408) = 3*2^408+1,
+    UNCHANGED -- and the observable universe is the shell at 407, whose
+    state count 2^407 is what we measure as S_dS.  The 1.02-bit gap that
+    R676 read as 'the corpus is wrong by one shell' becomes, instead,
+    THE SIGNATURE OF THE OBSERVER'S POSITION.
+
+==============================================================================
+B. THE DISCRIMINATOR -- the hypothesis is a bet on the Hubble tension
+==============================================================================
+  Planck 2018 (CMB)      H0 = 67.66 +- 0.42  ->  log2 S_dS = 406.9815  gap = 1.0185  ( 0.86 sigma from 1)
+  SH0ES 2022 (ladder)    H0 = 73.04 +- 1.04  ->  log2 S_dS = 406.7608  gap = 1.2392  ( 5.60 sigma from 1)
+
+  THE STANDING NUMBER.  For the gap to be exactly 1 bit, with
+  Omega_Lambda = 0.6889, the Hubble constant must be
+
+        H0 = 67.23 km/s/Mpc
+
+  which is 1.03 sigma from Planck and 5.59 sigma from SH0ES.
+
+  THAT IS THE HYPOTHESIS'S REAL EXPOSURE, and it is a good one: the
+  theory is not free to shrug at the Hubble tension.  It sits on the
+  CMB side, slightly below even Planck, and it is DEAD if the local
+  distance-ladder value is the true one.  A theory that has to care
+  which way an open observational controversy resolves is doing
+  something a numerological fit never does.
+
+==============================================================================
+C. THE EMPIRICAL NULL -- how special is 'within 0.018 of an integer'?
+==============================================================================
+  A basket of genuinely dimensionless physical quantities, each reduced
+  to log2 and measured for distance to the nearest integer.  If many of
+  them are as close as S_dS, the hit is arithmetic, not physics.
+  [values own-knowledge, flagged; the verdict is distributional]
+
+  reference: S_dS itself is 0.0185 bits from the integer 407
+
+  quantity                           log2  dist to integer
+  m_p/m_n                         -0.0020           0.0020
+  1/(G m_p^2/hbar c)             126.9931           0.0069
+  lambda_C(e)/l_P                 76.9905           0.0095
+  S_dS                           406.9815           0.0185  <== the claim
+  1/n_s                            0.0515           0.0515
+  1/Omega_c                        1.9395           0.0605
+  z_reion                          2.9392           0.0608
+  r_ph/l_P                       204.0754           0.0754
+  z_rec                           10.0898           0.0898
+  alpha^-1                         7.0984           0.0984
+  ...
+
+  SPLIT THE BASKET.  Order-1 ratios cluster at log2 ~ 0 for a trivial
+  reason (m_p/m_n = 0.9986 is 'near an integer' because it is near 1).
+  The fair comparison class for S_dS is ratios spanning many decades:
+
+  LARGE ratios (|log2| >= 10)            N = 25
+      1/(G m_p^2/hbar c)         log2 =   126.9931   dist 0.0069
+      lambda_C(e)/l_P            log2 =    76.9905   dist 0.0095
+      S_dS                       log2 =   406.9815   dist 0.0185
+    as close as S_dS: 3    expected under null: 0.92
+
+  VERDICT.  Even in the fair class, 3 of 25 large ratios are as close
+  to a power of 2 as S_dS is, against 0.9 expected.  Two of them are
+  the classic Dirac large-number coincidences -- the proton gravitational
+  coupling 1/(G m_p^2 / hbar c) = 2^126.993 and the electron Compton
+  wavelength in Planck lengths = 2^76.991, BOTH closer to an integer than
+  S_dS is.  So 'a big physical ratio sits near a power of 2' is NOT rare,
+  and S_dS is not even the best example in its own basket.
+
+  THIS IS THE HONEST DEFLATION OF CELL A.  The 0.86 sigma fit is real
+  arithmetic, but the reference class is not 'one number out of nowhere' --
+  it is 'one of several large ratios that happen to sit near 2-powers'.
+
+==============================================================================
+D. THE BIT PRICE -- what the hypothesis actually earns
+==============================================================================
+  RAW.  Under a uniform-fractional-part null, landing within 0.0185
+  bits of an integer has probability 0.0369  ->  4.76 bits.
+
+  COST 1 -- choosing the offset.  '+1 shell' was selected from a small
+  set of plausible integers ({-2,-1,0,+1,+2}): 2.32 bits.
+  COST 2 -- look-elsewhere.  R676 inverted SIX observables; any could
+  have carried the claim: 2.58 bits.
+
+  NET (strict, both costs charged) : -0.15 bits
+  NET (offset only -- defensible if S_dS is the DESIGNATED observable,
+       since the state count is the crystal's own primary quantity) : +2.44 bits
+
+  VERDICT ON THE PRICE.  This is the FIRST NON-ZERO BIT-GAIN in the
+  thread -- R675 and R676 returned 0.0000 on every constant.  It is
+  between -0.1 and 2.4 bits, i.e. somewhere between
+  'nothing' and 'one good coin flip's worth of evidence'.
+
+  FOR SCALE: the campaign's own standard is that the prize needs 128
+  bits and that R143-A's density argument is worth 2^-101.7 of confidence
+  and zero bits of proof.  Two bits is not a discovery.  But it is not
+  zero, and every other physics row in this corpus is zero, so it should
+  be REGISTERED rather than either banked or discarded.
+
+==============================================================================
+E. THE FENCE -- what the corpus actually banks about this
+==============================================================================
+  THE ANALOGY THE HYPOTHESIS RESTS ON is real and load-bearing in the
+  campaign: the proof reaches rung 1 and the cliff is between rung 1 and
+  rung 2 (117 bits); three independent routes land on one rung; the MCA
+  attack one rung below the answer produces 2^251.7 sets.  'One rung
+  below is where the results are' is an accurate description of the
+  mathematics.
+
+  BUT THE TRANSFER TO OBSERVERS IS FENCED, and the fence is the corpus's
+  own, not an outside objection:
+   * R233 CONSIDERED AND DROPPED exactly this reading.  Its verdict: the
+     horizon formula is the UNIQUE-DECODING condition (min{w : Lambda_max
+     = 1}, observer-side w), NOT the list-decoding radius (domain-side
+     delta).  'Beyond the horizon = list-valued world' is DROPPED.  What
+     survives is only: an observer below the horizon budget reads a
+     fibre-list rather than a singleton -- stated at that size.
+   * So the corpus's horizon offset is in WEIGHT BUDGET w, not in SHELL
+     DEPTH v.  The user's hypothesis needs an offset in v.  Those are
+     different axes (R109's separation), and nothing banked connects them.
+   * R240 checked whether the horizon level moves with the weight and
+     found it does NOT (collapse level 4 at both t=4 and t=6) -- so the
+     'horizon' in the corpus is not a shell coordinate at all.
+
+  CONSEQUENCE, stated plainly: the hypothesis is NOT derivable from what
+  is banked.  It is a NEW structural proposal that would need its own
+  derivation -- specifically, a theorem that an interior observer's
+  accessible state count is 2^(v-1) rather than 2^v.  Without that, the
+  offset '1' is chosen (cost charged in cell D), and the 0.86 sigma
+  agreement is one coincidence rather than a confirmed prediction.
+
+==============================================================================
+F. THE PREDICTION REGISTER
+==============================================================================
+  The hypothesis is worth registering precisely because it is exposed on
+  four independent fronts.  Each is a way it dies.
+
+  P1  H0 must be CMB-side
+      H0 = 67.23 km/s/Mpc for an exact 1-bit gap.  If the Hubble tension r
+      esolves toward SH0ES (73.0), the gap becomes 1.24 bits and the hypot
+      hesis is dead at ~11 sigma.
+
+  P2  log2 S_dS -> 407.000
+      currently 406.982 +- 0.021.  DESI/Euclid will tighten Omega_Lambda a
+      nd H0 by ~2-3x this decade.  The prediction is that the central valu
+      e moves TOWARD 407.000, not away.  A 3x tightening that leaves the c
+      entral value where it is would put the gap at ~2.5 sigma and fading.
+
+  P3  the offset must be DERIVED, not chosen
+      a theorem that an interior observer's accessible state count is 2^(v
+      -1). Until then cell D's offset cost stands and the gain stays ~2 bi
+      ts.  This is the only one of the four that is OUR work rather than t
+      he sky's.
+
+  P4  it must not break v = 408's other duties
+      408 is simultaneously the Pell coordinate (577+408 sqrt2 = (1+sqrt2)
+      ^8) and the tower depth.  If the observable shell is 407, then 407 =
+       11*37 carries no structure -- which is CONSISTENT with the hypothes
+      is (the observable shell has no reason to be special) and would be I
+      NCONSISTENT with reading 407 as the crystal's own depth.  So this hy
+      pothesis is strictly better placed than R676's 'the corpus is wrong 
+      by one shell'.
+
+  THE ONE-LINE STANDING: the hypothesis SAVES the corpus's prime
+  (F(408) stays), FITS the measured entropy at 0.86 sigma with no free
+  parameter, EARNS ~2 bits, is NOT derivable from anything banked, and
+  BETS on the Planck side of the Hubble tension.  Register it; do not
+  bank it; and the next move is P3, which is a derivation, not a fit.
+
+==============================================================================
+G. THE PLACES -- is there a 2-adic prime AND an archimedean prime?
+==============================================================================
+  Short answer: THREE places, not two -- and the archimedean place has
+  NO PRIME AT ALL.  The arithmetic, verified inline:
+
+  R51.4/R54 banked the factorization: every constant of the corpus is
+    (dyadic) x (rational in log p) x (Gamma/pi)
+  which is exactly the list of LOCAL FACTORS at {2, p, infinity}.  And
+  THE_UNIFICATION section 1: mu_n is finite etale over Z[1/2] -- literally
+  ONE group scheme seen at three places.
+
+  place        what lives there                   uniformizer / prime
+  2            the fold tower, v_2, the arrow     2  (and sqrt2 RAMIFIES: 2 = (sqrt2)^2)
+  p            the crystal F_p, the code          p* = F(408) = 3*2^408+1
+  infinity     3D, the continuum, pi and e        NONE -- see below
+
+  WHY THE ARCHIMEDEAN PLACE HAS NO PRIME.  A finite place has a discrete
+  valuation, a uniformizer, and a finite residue field.  The archimedean
+  place |.|_inf has none of these: its valuation ring is not a DVR, there
+  is no element of minimal positive valuation, and the residue field is
+  R (or C), not finite.  So 'the archimedean prime' does not exist as an
+  object.  What sits at infinity instead is a UNIT.
+
+  THE UNIT AT INFINITY: (1+sqrt2)^8 = 577 + 408*sqrt2,  norm = 1
+  Galois conjugation sqrt2 -> -sqrt2 splits it into two halves:
+    EVEN / trace half : 577   -- and 577 IS PRIME (level 6, since 576 = 2^6 * 9)
+    ODD / anti-trace half : 408 = 2*2*2*3*17  -- NOT PRIME.  It is a LEVEL.
+
+  SO THE CORRECTION TO THE INTUITION, and it matters:
+  the corpus's 'two primes' are NOT one 2-adic prime and one archimedean
+  prime.  They are the TWO GALOIS COMPONENTS OF ONE ARCHIMEDEAN UNIT.
+  577 is a genuine prime (the even/trace half, shallow, level 6).
+  408 is not a prime at all -- it is the odd/anti-trace half, a DEPTH,
+  and F(408) = p* is the prime that SITS at that depth.  One unit, split
+  by Galois into a shallow prime and a deep level.
+
+  AND THE DIRECT ANSWER: information and 3D do NOT have different primes.
+  They have different PLACES.  Information lives at 2 (the fold, the bit,
+  Landauer, v_2); 3D lives at infinity (the rendering, where pi and e are
+  and where the substrate has no derivative operator); and p* is the
+  SINGLE prime both are seen through -- the residue characteristic of the
+  one crystal.  There is one prime, two other places, and a unit.
+
+  ONE THING sqrt2 DOES AT ALL THREE PLACES, verified:
+    at 2        : ramified.  2 = (sqrt2)^2, e = 2
+    at p*       : SPLIT.  p* mod 8 = 1, so 2 is a QR and sqrt2 in F_p*  (Euler: 2^((p*-1)/2) mod p* = 1)
+    at infinity : IRRATIONAL.  sqrt2 = 1.41421356..., and the Pell
+                  convergents 577/408 are the tower's forever-approach.
+
+  THAT is the three-place picture, and it is why 408 shows up twice:
+  once as the archimedean unit's odd coordinate, once as the 2-adic depth.
+  The corpus reads that double duty as structure.  It is equally readable
+  as the same number reused -- and nothing banked decides which.
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] gap = 1.018 +- 0.021; ONE SHELL BELOW predicts 1.000 -> 0.86 sigma, parameter-free; all rivals excluded
+  [B] requires H0 = 67.23 km/s/Mpc (1.0 sigma from Planck, 5.6 from SH0ES) -- dies on the SH0ES side
+  [C] basket N=25: 3 quantities as close to an integer as S_dS, expected 0.9 under the null; S_dS ranks 4
+  [D] bit-gain between -0.15 and +2.44 -- the first non-zero value in the thread, and still small
+  [E] R233 DROPPED the observer-horizon reading this needs; the corpus's horizon offset is in weight w, not shell depth v -- NOT derivable as banked
+  [F] registered with four falsifiers: P1 Hubble side, P2 log2 S_dS -> 407.000, P3 derive the offset, P4 407 carries no structure (consistent)
+  [G] THREE places {2, p, inf}; the archimedean place has NO prime (no DVR, no uniformizer) -- it has the UNIT (1+sqrt2)^8 = 577+408 sqrt2, whose Galois halves are the prime 577 and the LEVEL 408; one prime, not two
