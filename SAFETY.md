@@ -72,8 +72,15 @@ No ring, no valuation, no fold, no families — those are instruments for *provi
 ⟨3⟩-orbits, `N_C ≡ 0 \pmod 4` and `λ_C(F) = W_C \bmod 2`, where `W_C` counts the triples whose binary
 sum **carries out exactly once** — so the certificate reads a carry digit, not a cell count.
 
-**Refuted (R694):** the class certificate is **incomplete** — it fails to fire on 6/40 members at
-`h = 16`; and `F = Ẽ₃/w^h` is false (first- vs second-digit objects), so *"mod 4 at level κ = mod 2
+**Also verified (R697–R699, the norm form):** the phase is Hilbert 90 — `σ₃(f) = f·H` with `H = e₂+f²`
+a unit forces `N(H) = ∏σ₃^i(H) ≡ 1`, whose first order is `Tr(G) ≡ 0` with `Tr = Σσ₃^i` the
+orbit-sum operator. Since `(Tr g)_t = (N/|O|)λ_O(g)`, this constrains the **free** orbits (= shell 0,
+κ ≥ 4) only, and `H¹(⟨3⟩,𝔽₂[ℤ/h]) = ⊕_{short}𝔽₂` by Shapiro. **Verified: the free-orbit sums of `G`
+vanish on all 40 members at `h=16` and all 656 at `h=32`.**
+
+**Refuted (R694, R699):** the class certificate is **incomplete** — no firing orbit on 6/40 at
+`h = 16` and **62/656** at `h = 32`; and the conjectured phase/kill complementarity is false (firing
+orbits are predominantly free, 480/304 at `h = 32`); and `F = Ẽ₃/w^h` is false (first- vs second-digit objects), so *"mod 4 at level κ = mod 2
 at level κ+1"* is wrong and the wrap convention is **not** retired.
 
 

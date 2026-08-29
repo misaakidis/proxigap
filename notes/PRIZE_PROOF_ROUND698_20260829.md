@@ -1,4 +1,13 @@
-# THE PRIZE — ROUND 698 (2026-08-29): **FREE ORBITS CARRY THE PHASE, SHORT ORBITS CARRY `H¹`** — the two digits use complementary halves of one functional family
+# THE PRIZE — ROUND 698 (2026-08-29): **FREE ORBITS CARRY THE PHASE, SHORT ORBITS CARRY `H¹`** — §§1–2, 4 confirmed; §3 REFUTED
+
+> ### CORRECTION (R699, verified). §§1, 2, 4 stand, and §1's correction of R697 is **confirmed**:
+> the free-orbit sums of `G` vanish on **all 40** members at `h = 16` and **all 656** at `h = 32`,
+> zero exceptions. But §3's complementarity — *"the kill fires in the short-orbit / `H¹` directions"* —
+> is **false**: at the folded scale the firing orbits are predominantly **free** (32 free / 16 short at
+> `h = 16`; 480 free / 304 short at `h = 32`). *(Caveat: the phase constraint is measured at conductor
+> `h`, the firing at the folded scale `g`, so the two are not at one scale — but under the natural
+> reading the claim fails.)* Also extended: the class criterion is incomplete at `h = 32` too —
+> **62 of 656** members have no firing orbit.
 
 **Symbolic round — no computations run.** Works the higher orders of R697's norm condition, and
 corrects R697 §3–§4 in the process.
