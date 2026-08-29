@@ -1,0 +1,190 @@
+C010 -- does 470832 carry structure?  It does -- and finding out what KIND
+refutes C009's derivation.  A self-correction, with the corpus's own prior kill.
+
+ASKED: check whether v = 470832 carries structure, the exposure C009 named.
+
+ANSWER: yes, exactly the structure the recursion forces and nothing else.  But
+tracking down what that structure IS led to a banked CORRECTION that C009 should
+have consulted and did not, and which refutes C009's central chain at a link
+earlier than the one it flagged as free.
+
+  A. THE REFUTATION, first, because it governs everything below.
+  B. WHAT 470832 ACTUALLY CARRIES.  The doubling identity, exactly; and the
+     ladder terminates, which the corpus already knew.
+  C. WHAT SURVIVES OF C009.  The typing of the 8s is untouched.
+  D. THE CORRECTED CHAIN, and where it lands.
+  E. THE PATTERN THIS COMPLETES.
+
+Reproduce:  python3 experiments/c010_470832_and_the_type_error.py
+
+
+==============================================================================
+A. THE REFUTATION -- C009 made an error the corpus had already caught
+==============================================================================
+  notes/ORCH_the_energy_of_a_prime.md carries this, dated 2026-08-12:
+
+    'CORRECTION.  An earlier version of this line called 408 "the banked
+     universe-prime depth".  THAT WAS A NUMERICAL FALSE FRIEND AND IS WITHDRAWN.
+     The 408 in (1+sqrt2)^8 = 577 + 408 sqrt2 is a PELL DENOMINATOR; the 408 in
+     the cosmological instance is a 2-ADIC VALUATION, v_2(p*-1) = 408 for
+     p* = 3*2^408 + 1.  Same integer, unrelated roles.  The corpus had already
+     priced this exact confusion --
+       WHY.408.THE.NULL.MODEL.PRICES.IT.AS.ORDINARY.AND.V.IS.AN.EXPONENT.NOT.A.MAGNITUDE
+     (R134) says in its own title that V IS AN EXPONENT, NOT A MAGNITUDE.'
+
+  C009 STEP 6 SET v = 408 = THE ANTI-TRACE HALF OF eps^8.  That is exactly the
+  identification this correction withdraws, and R134 pre-priced.  It is not the
+  free bit C009 flagged (trace versus anti-trace) -- it is a TYPE ERROR, and it
+  sits one link earlier:
+
+      a 2-adic valuation is an EXPONENT.
+      a Pell coefficient is a MAGNITUDE.
+      BOTH halves of eps^8 are magnitudes.
+
+  So neither 577 nor 408 can be a depth, and choosing between them was never the
+  question.  C009's chain is broken at link 6 regardless of how the bit is set.
+
+  AND THE ERROR WAS AVOIDABLE.  I read this file earlier in the session
+  -- it is where the 'dyadic Pell primes 577 and 665857' line came from
+  -- and did not read as far as the correction 100 lines below it.
+  Reading further would have stopped C009 before it was written.
+
+==============================================================================
+B. WHAT 470832 ACTUALLY CARRIES -- the question as asked
+==============================================================================
+  1. THE DOUBLING IDENTITY, exact.  The Pell coefficients at dyadic
+     index factor as 2^j times the product of all lower half-companions:
+
+    j  half-companion H  Pell coeff P   2^j * prod(H below)  match
+    1                 3             2                     2   True
+    2                17            12                    12   True
+    3               577           408                   408   True
+    4            665857        470832                470832   True
+
+     This is the classical P_2n = 2 P_n H_n, iterated.  So
+     470832 = 2^4 * 3 * 17 * 577 and 408 = 2^3 * 3 * 17 = 8 * 51.
+
+  2. AND THAT FACTORISATION IS R131's c=1 KILL.  R131 eliminated the
+     multiplier 1 at 408 because 408 = 8*51 with 51 ODD.  The 51 is
+     3*17 -- the product of the half-companions.  So the Pell structure
+     does explain that kill.  It explains a fact about the NUMERAL 408,
+     which is exactly what cell A says it may not be used for.
+
+  3. THE LADDER TERMINATES, and the corpus knew.  The half-companions
+     obey H_2n = 2H_n^2 - 1 and are prime at 3, 17, 577, 665857 -- then:
+       H_32 = 2*665857^2 - 1 = 886731088897 = 257 * 1409 * 2448769  (True)
+     The corpus registered that as a FORWARD PREDICTION and recorded it
+     REFUTED.  So the ladder has exactly four rungs.
+
+  4. INDEPENDENT structure at 470832: NONE FOUND.
+       idoneal?    NO -- Euler's list is finite and stops at 1848.
+       octagonal?  NO -- would need index 396.3333, not an integer.
+       (408 is both.  But C008 showed those properties fail the
+        common-origin test, so their absence here is EXPECTED and is
+        not evidence against anything.)
+       corpus mentions of 470832: none.  Mentions of its companion
+       665857: several, all in the PRIZE track as an accident-energy
+       ground state at rung 32 -- never as a depth.
+
+  VERDICT ON THE QUESTION AS ASKED: 470832 carries the doubling
+  structure the recursion forces, and nothing independent.  It was
+  never a test of C009, because -- per cell A -- these are magnitudes
+  and no magnitude in this family can be a depth.
+
+==============================================================================
+C. WHAT SURVIVES OF C009 -- the typing of the 8s is untouched
+==============================================================================
+  C009's cells A and B do not depend on step 6 and stand:
+
+   * the 2-adic square-class group |(Z/2^j)*/squares| = 1, 2, 4, 4, 4, ... so 8
+     is the SMALLEST modulus resolving it and no larger modulus adds anything.
+     FORCED, and independent of any depth claim.
+   * every Gauss sum's phase is exactly a power of zeta_8 (verified to 1e-15 on
+     six moduli).  So Milgram's signature-mod-8, Bott's 8-fold KO periodicity,
+     the critical-dimension arithmetic D-2 in {8,24}, and the crystal's
+     sqrt2 = zeta_8 + zeta_8^-1 share ONE origin.  The instinct that prompted
+     C009 was correct, and this part of it is verified.
+   * R65's exclusion stands: even unimodular positive-definite lattices exist
+     only in ranks divisible by 8, the crystal's domain has rank 1, so the
+     kinship transfers no derivation.
+   * ord(eps mod 2^j) = 2^j exactly.
+
+  WHAT DIED IS ONLY THE LAST LINK -- reading a Pell COEFFICIENT as a DEPTH.
+  The mod-8 typing was the real content and it is intact.
+
+
+==============================================================================
+D. THE CORRECTED CHAIN -- and it lands somewhere small
+==============================================================================
+  Take the surviving links seriously and ask what depth they DO give.
+  If v is an exponent, the exponent the chain forces is the MODULUS ITSELF:
+
+      the square-class clock is resolved at 2^3 = 8   ->   v = 8
+
+  and the corpus says exactly this, in the same correction:
+
+     'The prize crystal's depth is 8, not 408 (rung u = 256 = 2^8, so
+      v_2(p-1) >= 8), its universe-prime value is F(8) = 257.'
+
+    F(8) = 1 * 2^8 + 1 = 257   (9 bits)
+
+  SO THE CORRECTED CHAIN GIVES 257 -- a 9-bit field.  Which is the
+  third time this track has run an internal criterion to completion
+  and landed on something far too small to be a universe:
+
+    C008  zero-waste (no unused subgroup)      -> 65537   (17 bits)
+    C010  the square-class clock, typed correctly -> 257   (9 bits)
+    C008  and both are Fermat primes, of which there are five.
+
+  THAT IS NOT A COINCIDENCE, AND IT IS THE ROUND'S REAL FINDING:
+  the crystal's own clocks are SHORT.  The square classes resolve at 8;
+  the unit group's torsion skeleton appears at 8; the anomaly arithmetic
+  is mod 8; zero waste needs a Fermat prime and there are five.  Every
+  internal structure in this corpus that can name a depth names a
+  single-digit or low-double-digit one.  NOTHING INTERNAL PRODUCES ~400.
+
+==============================================================================
+E. THE PATTERN THIS COMPLETES
+==============================================================================
+  Collecting the whole track's verdicts on the DEPTH:
+
+    C003/C006  the observations CANNOT select v.  Proved: for integer-shell
+               models the fractional part of log2 of any scale ratio is invariant
+               under the choice of prime, and the one non-integral channel is
+               refuted at 72-166 sigma.
+    C008       the numeral properties of 408 fail the common-origin test; and
+               the zero-waste criterion has no large solutions (65537 or nothing).
+    C009/C010  the Pell route is a TYPE ERROR, already caught and withdrawn by
+               the corpus; corrected, the same chain gives 8, hence 257.
+
+  So: observations cannot supply v, and every internal structure that can name a
+  depth names a small one.  The value 408 is supplied by NEITHER -- it is, as
+  R131 said from the start and as four rounds of arithmetic have now confirmed
+  from four directions, THE ONE FREE INPUT.
+
+  WHAT I WOULD DO NEXT, and it is no longer a search for a derivation:
+   1. Accept that v is free and say so in the paper.  The defensible statement
+      is the FUNCTION F plus the derived structure around it (C007: parity,
+      lower bound and exclusions are theorems; C005/C006: the one-bit observer
+      deficit is a theorem), with v named as an input.  That is a real result
+      and it does not need 408 to be derived.
+   2. If a value must be named, name it as the corpus does -- a certified
+      arithmetic object with an unsupported hinge (R122) -- and cite C001's ten
+      confirmations for the object, not for the choice.
+   3. The one genuinely open lever remains C003's second derived (A, k) pair.
+      It cross-checks; it does not derive.
+
+  AND A METHOD NOTE I OWE THIS ROUND.  C009 was committed and pushed before the
+  file that refutes it had been read to the end -- a file this session had
+  already opened for a different quotation.  The corpus's own discipline is
+  'a citation is not an audit' (R108).  I cited it and did not audit it.
+
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] C009 step 6 is REFUTED by a banked correction (2026-08-12) and pre-priced by R134: v is an EXPONENT, a Pell coefficient is a MAGNITUDE -- a type error, one link earlier than the bit C009 flagged
+  [B] 470832 = 2^4*3*17*577 by the exact doubling identity (and 408 = 8*51 is R131's own c=1 kill); the half-companion ladder TERMINATES at H_32 = 257*1409*2448769; no independent structure found
+  [C] C009 cells A/B survive: 8 forced as the square-class modulus, Milgram/Bott/critical-dimension/zeta_8 one origin (Gauss sums verified), R65's rank exclusion; only the coefficient-as-depth link died
+  [D] corrected chain gives v = 8 -> F(8) = 257 (9 bits), matching the corpus's own 'the prize crystal's depth is 8, not 408'; third internal criterion in this track to land on a tiny Fermat prime
+  [E] the track's four independent verdicts agree: observations cannot supply v and no internal structure names a large depth -- v is the free input, exactly as R131 said; the paper should name F, not F(408)
