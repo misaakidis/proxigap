@@ -1,0 +1,259 @@
+C018 -- THE INTERFACE CONTRACT for the fifteen constants.
+
+A contract is a SPECIFICATION, not a set of derivations.  It states what each
+side exports, what each side owes, in which direction each obligation runs, what
+budget each obligation carries, and the acceptance tests that separate a
+derivation from a fit.  Writing it is what 'the interface contract is the real
+research frontier' means: the spec has to exist before anyone can fill it.
+
+Nothing here derives a constant.  Where the corpus blocks a derivation the
+contract records the blocker rather than inventing a formula -- an unfillable
+clause is information, and a fabricated one is worse than a blank.
+
+  A. EXPORTS -- what Layer 0 provides, exactly and completely.
+  B. OBLIGATIONS -- the fifteen clauses, by direction of flow.
+  C. THE BIT BUDGET -- who owes what, and to whom.
+  D. ACCEPTANCE TESTS -- the anti-fitting clauses.  The load-bearing section.
+  E. SIGNABLE TODAY.
+
+Reproduce:  python3 experiments/c018_the_interface_contract.py
+
+
+==============================================================================
+A. EXPORTS -- what Layer 0 provides, exactly and completely
+==============================================================================
+  NUMBERS (the complete list; R132: 'F determines p* and NOTHING else'):
+      v       = 408          the 2-adic depth
+      c       = 3            the odd part, forced from v up to a tie-break (C007)
+      log2 p  = 409.585      = v + log2 c
+
+  STRUCTURES (no numbers attached):
+      mu_{2^v}                the torsion; the domain
+      the fold z -> z^2       kernel {+-1}, |ker| = 2 exactly (C005 Thm A)
+      S*S = P_even, SS* = I   the fold and its adjoint the unfold (C006)
+      the even/odd split      one sector survives each step, the other is annihilated
+      zeta_8 / mod 8          the 2-adic square classes, resolved at 8 and never
+                              after (C009 A) -- the same object as Milgram's
+                              signature-mod-8 and the critical dimension's arithmetic
+      ln 2                    the Landauer exchange rate between crystal and rendering
+      the vacuum = the crystal  the zero-energy ground state
+
+  CONSTRAINTS Layer 0 imposes on Layer 1 (the corpus's own three):
+      C-1  the anomaly arithmetic -- the shared mod-8 rung
+      C-2  the conservation structure
+      C-3  the height restriction on what may be fundamental
+
+  NOT EXPORTED, and this is what most clauses founder on:
+      n, t, q, D, B, d_0, budget, the rate  -- ALL FREE at this instance (R132/R166)
+      any fermion, any coupling, any gauge group, any gravity noun, any dimension
+
+==============================================================================
+B. OBLIGATIONS -- the fifteen clauses
+==============================================================================
+  DIRECTION OF FLOW is the contract's central column, and it is not decoration:
+
+    DETERMINATION  Layer 0 fixes the value.  Layer 1 must reproduce it.
+    MEASUREMENT    the constant READS a Layer 0 parameter.  Runs backward.
+    CONSTRAINT     Layer 0 restricts the form but fixes no value.
+    NULL           no relation; the clause is unfillable as the theory stands.
+
+
+------------------------------------------------------------------------------
+MEASUREMENT clauses
+------------------------------------------------------------------------------
+
+  Omega_Lambda / Lambda   (6.9 bits)
+    layer-0 handle : S_dS = 2^(v-1), asymptotic de Sitter horizon (C017 B), offset k=1 (C017 C)
+    status         : SIGNABLE. The only clause with an exhibited map. Runs BACKWARD: the constant reads v, it is not yet predicted from v.
+
+------------------------------------------------------------------------------
+CONSTRAINT clauses
+------------------------------------------------------------------------------
+
+  alpha^-1   (32.6 bits)
+    layer-0 handle : the height restriction (B1 form); the mod-8 anomaly rung
+    status         : BLOCKED: R40/R54 -- no couplings in the substrate, and alpha RUNS, so any clause must also import an RG scale from Layer 1. Layer 0 supplies a FORM restriction only.
+
+  sin^2 theta_W   (12.5 bits)
+    layer-0 handle : the height restriction; mod-8
+    status         : BLOCKED: same as alpha, and additionally a mixing angle presupposes a gauge group, which is Layer 1's to supply.
+
+  eta_B   (7.3 bits)
+    layer-0 handle : the fold's parity selection: kernel {+-1}, odd sector annihilated
+    status         : BLOCKED BY SHAPE: the mechanism exists and is MAXIMAL by theorem (C013) -- asymmetry 1, not 6e-10, with no small parameter in the fold. Layer 0 constrains the SIGN of the asymmetry, never its size.
+
+------------------------------------------------------------------------------
+NULL clauses
+------------------------------------------------------------------------------
+
+  m_p/m_e   (35.7 bits)
+    layer-0 handle : the shell spectrum m_r ~ 2^{v_2(r)}
+    status         : BLOCKED at the root: R50.1 removed the fermions. ROUTES records the mass ladder as 'a theorem with no measured partner'. The structure exists; the objects it would weigh do not.
+
+  m_u/m_e   (35.0 bits)
+    layer-0 handle : the shell spectrum
+    status         : BLOCKED: R50.1, as above.
+
+  m_H/m_u   (33.4 bits)
+    layer-0 handle : the shell spectrum
+    status         : BLOCKED: R50.1, as above.
+
+  m_p/m_n   (31.2 bits)
+    layer-0 handle : the shell spectrum
+    status         : BLOCKED: R50.1, as above.
+
+  m_mu/m_e   (25.4 bits)
+    layer-0 handle : the shell spectrum
+    status         : BLOCKED: R50.1; and generations are Layer 1's (C015 C).
+
+  m_tau/m_e   (13.8 bits)
+    layer-0 handle : the shell spectrum
+    status         : BLOCKED: R50.1, as above.
+
+  m_W/m_Z   (12.7 bits)
+    layer-0 handle : none
+    status         : BLOCKED: gauge boson masses presuppose the gauge group and the Higgs sector, both Layer 1. R50 also removed the photon from the substrate.
+
+  G   (15.4 bits)
+    layer-0 handle : none
+    status         : BLOCKED: R147 WITHDREW the gravity noun. There is no in-model referent, so there is nothing for a clause to relate.
+
+  T_CMB   (12.2 bits)
+    layer-0 handle : none
+    status         : BLOCKED: thermal history is Layer 1. Layer 0 has no rate (R166: (n,t) do not exist at this instance, so there is no D and no rate).
+
+  Omega_b   (6.6 bits)
+    layer-0 handle : none
+    status         : BLOCKED: matter content is Layer 1; the substrate has no fermions to count (R50.1).
+
+  n_s   (7.9 bits)
+    layer-0 handle : none
+    status         : BLOCKED: an inflationary observable, and the model DISSOLVES inflation's motivation (R255) rather than predicting its spectrum.
+
+  DETERMINATION clauses: 0.
+  THE CONTRACT CURRENTLY CONTAINS NO DETERMINATION CLAUSE AT ALL.
+  Its one working clause is a MEASUREMENT -- Lambda reads v -- and under
+  uniqueness that inverts in principle, but the inverse map has not been
+  exhibited, so 'Lambda is predicted from v' is not yet signable.
+
+==============================================================================
+C. THE BIT BUDGET -- who owes what
+==============================================================================
+  direction         clauses   bits owed
+  DETERMINATION           0         0.0
+  MEASUREMENT             1         6.9
+  CONSTRAINT              3        52.4
+  NULL                   11       229.4
+                            -----------
+  TOTAL                  15       288.8
+
+  Layer 0 exports                        : 9 bits (v among ~512 depths)
+  the contract must deliver              : 289 bits
+  LAYER 1 MUST THEREFORE SUPPLY          : 280 bits
+  ...and under uniqueness those 280 bits cannot be free --
+  they must be FORCED by C-1, C-2 and C-3.
+
+  SO THE THREE CONSTRAINTS CARRY A COMBINED BUDGET OF 280 BITS.
+  That is the contract's sharpest single number, and it is the one to
+  quote at anyone proposing a clause: an anomaly condition, a
+  conservation law and a height restriction must, between them, force
+  280 bits of measured physics.  For scale, C-1's known content
+  (the mod-8 rung) is a condition modulo 8 -- 3 bits.
+
+  THAT GAP IS THE CONTRACT'S REAL OPEN PROBLEM, and it is quantitative
+  rather than philosophical.  Either the three constraints are far richer
+  than their current statements, or clauses now marked NULL are wrong
+  about being NULL, or uniqueness does not deliver what was assumed.
+
+==============================================================================
+D. ACCEPTANCE TESTS -- the anti-fitting clauses
+==============================================================================
+  A contract that can be satisfied by fitting is worthless, and this session
+  has already watched four candidate clauses fail in four different ways.  Each
+  test below is a generalisation of one of those failures.
+
+  T-1  DESCRIPTION LENGTH.  A clause is accepted only if the expression costs
+       FEWER bits to write than the constant carries.
+       Failure it generalises: alpha^-1 = 147141283741/2^30 costs 37.1 bits to
+       buy 32.6 -- a compression FAILURE by 4.5 bits, i.e. worse than quoting the
+       measurement (C002 C).
+
+  T-2  NO MEASURED INPUTS.  A clause may not take any measured constant as an
+       input, directly or through a derived quantity.
+       Failure it generalises: R274's d = 3, where three exponents 'agreed' on
+       the dimension but all three inherited d from the observed universe -- one
+       number entering three times, priced ZERO by R167d.
+
+  T-3  PRE-REGISTRATION.  The functional form must be fixed and recorded BEFORE
+       comparison with the measured value.
+       Failure it generalises: C009's Pell chain, constructed backwards from a
+       known answer and refuted as a type error (C010).
+
+  T-4  THE NEXT CONSTANT.  A clause family fitting N constants must be applied
+       UNADJUSTED to the (N+1)st and survive.
+       Failure it generalises: C002's B1 family search -- 1.1 million expressions
+       that hit ZERO of six precisely-measured constants, and whose one hit
+       (Omega_Lambda) was matched by 100% of random fakes at bit-gain -0.000.
+
+  T-5  DIMENSIONAL TYPE.  A clause must not equate objects of different type.
+       Failure it generalises: C010's finding, which is the corpus's own -- a
+       2-adic valuation is an EXPONENT and a Pell coefficient is a MAGNITUDE;
+       'same integer, unrelated roles'.
+
+  T-6  TIME-INDEPENDENCE.  Any Layer-1 observable equated to a function of v must
+       be a constant of the spacetime, since v is a fixed property of the field.
+       Basis: C017 B, which is what disqualifies the apparent and particle
+       horizons -- by TYPE, not by fit.
+
+  T-7  DEFINED-CONSTANT EXCLUSION.  No clause may target a constant that is exact
+       by SI definition (c, h, e, k_B, N_A, dNu_Cs): those carry zero information
+       and any 'derivation' of one derives a committee's rounding (C002 A).
+
+==============================================================================
+E. SIGNABLE TODAY
+==============================================================================
+  SIGNED: 1 clause of 15.
+      Lambda / Omega_Lambda, as a MEASUREMENT: S_dS = 2^(v-1) with the asymptotic
+      de Sitter horizon (T-6 satisfied) and offset k = 1 (C005/C006, proved).
+      It passes T-1 (the expression is shorter than the 6.9 bits it buys), T-2
+      (no measured input beyond the target itself), T-5 and T-6 (both by type),
+      and T-7. It has not been tested against T-3 or T-4, because there is no
+      second clause to test it with.
+
+  UNFILLABLE AS THE THEORY STANDS: 11 clauses, each with a NAMED blocker --
+      R50.1 (no fermions): 6 clauses
+      R147 (no gravity noun): 1
+      R166 (no rate): 1
+      Layer-1 content (matter fraction, inflation, gauge sector): 3
+
+  FORM-ONLY: 3 clauses (alpha, sin^2 theta_W, eta_B) where Layer 0 supplies a
+      restriction and no value -- and eta_B's restriction is on the SIGN of the
+      asymmetry, never its size.
+
+  WHAT WOULD MOVE THE CONTRACT, in the order I would attempt it:
+    1. TURN THE ONE SIGNED CLAUSE AROUND. It currently reads v FROM Lambda.
+       Under uniqueness the inverse exists; exhibiting it -- predicting
+       S_dS = 2^407 from v = 408 without using the measurement -- converts a
+       MEASUREMENT into a DETERMINATION and is the first thing that would make
+       this a contract rather than a table.
+    2. AUDIT THE ELEVEN BLOCKERS. Each is a banked verdict, and C010 showed this
+       session that a banked verdict can be right and still be mis-scoped. The
+       highest-value audit is R50.1: if fermions are emergent at Layer 1 rather
+       than absent, six clauses change status at once.
+    3. RAISE C-1 FROM 3 BITS. The mod-8 rung is the only proven joint and it
+       currently carries a condition modulo 8. Everything the contract needs
+       hangs on the three constraints being far richer than they look, and C-1
+       is the one with a verified shared origin to build on (C009).
+
+  THE CONTRACT'S HONEST HEADLINE: fifteen clauses, one signed, eleven blocked by
+  named verdicts, three form-only, and a 280-bit gap between what Layer 0
+  exports and what the constants demand.
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] Layer 0 exports 2 numbers (v, c), 7 structures and 3 constraints; n/t/q/D/B/rate are all free and no fermion, coupling, gauge group, gravity noun or dimension is exported
+  [B] 15 clauses: 1 MEASUREMENT (Lambda reads v), 3 CONSTRAINT, 11 NULL, and ZERO DETERMINATION -- the contract as it stands fixes no constant's value
+  [C] the contract owes 289 bits, Layer 0 exports 9, so C-1/C-2/C-3 must force 280 bits between them -- against C-1's known content of ~3 bits (a condition mod 8)
+  [D] seven acceptance tests, each generalising a specific failure this session produced: description length, no measured inputs, pre-registration, the next constant, dimensional type, time-independence, defined-constant exclusion
+  [E] 1 of 15 clauses signable (Lambda, and it runs backward); 11 unfillable with named blockers; 3 form-only; next moves are to invert the signed clause, audit R50.1, and raise C-1 above 3 bits
