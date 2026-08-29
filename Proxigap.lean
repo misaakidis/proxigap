@@ -20,6 +20,8 @@ import Proxigap.Interleaving
 import Proxigap.Interface
 import Proxigap.LineDecoding
 import Proxigap.CurveDichotomy
+import Proxigap.CurveAgreement
+import Proxigap.CurveProtocol
 import Proxigap.TwoTier
 import Proxigap.TwoTierCollapse
 import Proxigap.Majorization

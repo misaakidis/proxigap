@@ -7,7 +7,7 @@ in `Proxigap.LineDecoding`) from lines `{f₀ + γ·f₁}` to power curves
 batching of ℓ+1 words the prize lecture flags for arities > 2, where the
 relation theorem needs `d·n + 1` collinear witnesses in place of `n + 1`).
 
-Core fact (`agree_all_challenges_curve`): if a codeword `c` agrees with the
+Core fact (`curve_dichotomy`): if a codeword `c` agrees with the
 curve at a fixed coordinate `x` for `ℓ + 1` DISTINCT challenges, then the
 value equation is a degree-`≤ ℓ` polynomial in the challenge with `ℓ + 1`
 roots, hence identically zero — so every higher generator vanishes at `x`
@@ -130,6 +130,51 @@ theorem card_agree_challenges_le (ℓ : ℕ) (a : Fin (ℓ + 1) → F) (v : F)
     intro γ hγ
     have heval : P.eval γ = 0 := by
       rw [hP, eval_sub, eval_C, ← curveVal_eq_eval, ← hs γ hγ, sub_self]
+    exact Multiset.mem_toFinset.mpr (mem_roots'.mpr ⟨hP0, heval⟩)
+  calc s.card ≤ P.roots.toFinset.card := Finset.card_le_card hsub
+    _ ≤ Multiset.card P.roots := Multiset.toFinset_card_le _
+    _ ≤ P.natDegree := Polynomial.card_roots' P
+    _ ≤ ℓ := hPdeg
+
+/-- The `j`-th coefficient of a curve's coefficient polynomial is `f j`.
+Extracted from the proof of `curve_dichotomy`, where it appeared inline; it
+is the bridge between the polynomial view and the coefficient view, and is
+used by every curve counting argument. -/
+theorem curvePoly_coeff (ℓ : ℕ) (f : Fin (ℓ + 1) → F) (j : Fin (ℓ + 1)) :
+    (∑ i : Fin (ℓ + 1), C (f i) * X ^ (i : ℕ)).coeff (j : ℕ) = f j := by
+  rw [finsetSum_coeff, Finset.sum_eq_single j]
+  · rw [coeff_C_mul, coeff_X_pow, if_pos rfl, mul_one]
+  · intro i _ hij
+    rw [coeff_C_mul, coeff_X_pow, if_neg, mul_zero]
+    exact fun h => hij (Fin.val_injective h.symm)
+  · intro hj; exact absurd (mem_univ j) hj
+
+/-- **Curve root cap** (coefficient-vector form).  A *nonzero* coefficient
+vector `a : Fin (ℓ+1) → F` gives a nonzero polynomial of degree `≤ ℓ`, so at
+most `ℓ` challenges annihilate the curve value `∑_j γ^j·a_j`.
+
+This is the form the fold–curve challenge bound needs: it asks only that the
+whole vector be nonzero, whereas `card_agree_challenges_le` asks for a
+nonzero coefficient at an index `j₀ ≠ 0` (and there the constant term is
+absorbed into `v`).  For `ℓ = 1` it is "a nonzero affine function of `γ` has
+at most one root". -/
+theorem card_curve_roots_le (ℓ : ℕ) (a : Fin (ℓ + 1) → F) (ha : a ≠ 0)
+    (s : Finset F) (hs : ∀ γ ∈ s, ∑ j : Fin (ℓ + 1), γ ^ (j : ℕ) * a j = 0) :
+    s.card ≤ ℓ := by
+  classical
+  obtain ⟨j₀, hj₀⟩ : ∃ j₀ : Fin (ℓ + 1), a j₀ ≠ 0 := by
+    by_contra h
+    refine ha (funext fun j => ?_)
+    simp only [Pi.zero_apply]
+    exact not_not.mp fun hj => h ⟨j, hj⟩
+  set P : F[X] := ∑ j : Fin (ℓ + 1), C (a j) * X ^ (j : ℕ) with hP
+  have hP0 : P ≠ 0 := fun h => hj₀ (by
+    rw [← curvePoly_coeff ℓ a j₀, ← hP, h, coeff_zero])
+  have hPdeg : P.natDegree ≤ ℓ := curvePoly_natDegree_le ℓ a
+  have hsub : s ⊆ P.roots.toFinset := by
+    intro γ hγ
+    have heval : P.eval γ = 0 := by
+      rw [hP, ← curveVal_eq_eval]; exact hs γ hγ
     exact Multiset.mem_toFinset.mpr (mem_roots'.mpr ⟨hP0, heval⟩)
   calc s.card ≤ P.roots.toFinset.card := Finset.card_le_card hsub
     _ ≤ Multiset.card P.roots := Multiset.toFinset_card_le _

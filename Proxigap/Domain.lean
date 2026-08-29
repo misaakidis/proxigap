@@ -216,3 +216,6 @@ import Proxigap.Domain.SelfDual
 import Proxigap.Domain.UniqueTrace
 import Proxigap.Domain.PAdicChar
 import Proxigap.Domain.Symplectic
+
+-- Curve (powers-of-one-challenge) batching, landed on the `Smooth` domains.
+import Proxigap.Domain.CurveCard

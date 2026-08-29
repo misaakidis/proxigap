@@ -117,7 +117,10 @@ lake build
 | `Proxigap.Cartography` | certified near-capacity **tower** over 𝔽₁₉₃: rungs s=4,8,16,32 with list `(s/2 choose s/4)` at gap `1/s` below capacity — culminating in **12870 > \|𝔽\|** codewords at 1/32 below capacity | ✅ proved |
 | `Proxigap.Johnson` | **worst-case combinatorial Johnson bound** (Cassuto–Bruck Thm 1): `johnson_card_bound` (agreement-matrix double count + Cauchy–Schwarz, sqrt-free) and `johnson_listBound` — `\|Λ\| ≤ (δ_min−δ)/((1−δ)²−(1−δ_min))`, a constant, for `δ < J(δ_min)`. The rigorous **lower envelope** for δ* | ✅ proved |
 | `Proxigap.Bracket` | ties both envelopes to `RSCode`: MDS min-distance (`RSCode_relDist_ge`) fed into the Johnson bound gives `johnson_RS_listBound`, the lower envelope `δ* ≥ J(δ_min)` as a theorem about Reed–Solomon codes; docstrings identify the upper edge `capacity − Θ(1/log\|𝔽\|)` with list-decoding capacity `δ_LDC = H_q⁻¹(1−ρ)` | ✅ proved |
-| `Proxigap.CurveDecoding` | degree-`ℓ` curves generalizing lines (`ℓ = 1`); the [GGSW26] curve-decodability framework — `curveEval`, `curveCloseFrac`, and the proved `ℓ = 1` sanity check that curves recover the line-based proximity gap. Definitional scaffold: the GGSW improved lower bounds are for subspace-design/random codes, **not** smooth-domain plain RS, so this does not raise the bracket | ✅ scaffold (ℓ=1 proved) |
+| `Proxigap.CurveDecoding` | degree-`ℓ` curves generalizing lines (`ℓ = 1`); the [GGSW26] curve-decodability framework — `curveEval`, `curveCloseFrac`, and the proved `ℓ = 1` sanity check that curves recover the line-based proximity gap. The GGSW **near-capacity** bounds are for subspace-design/random codes, **not** smooth-domain plain RS, so nothing here raises the bracket; the unique-decoding half is proved downstream | ✅ proved (defs + ℓ=1) |
+| `Proxigap.CurveAgreement` | **unique decoding for curves.** Curve correlated agreement with *no proximity loss* — `curveCAErrorLE_ud : ε_ca^{(ℓ)}(C,δ,δ) ≤ ℓ·n/\|F\|` for `(ℓ+2)δ < δ_min` — via Lagrange interpolation in the challenge variable, the intersection of `ℓ+1` agreement sets, and the `ℓ`-to-one challenge cap `card_fold_curve_close_le`; hence the honest curve dichotomy `curvePGErrorLE_ud`. At `ℓ = 1` this **sharpens `ProximityGap`**: `caErrorLE_ud_noloss` (equal radii) and `pgErrorLE_ud`, neither of which followed from RVW | ✅ proved |
+| `Proxigap.CurveProtocol` | curve-batched Construction 6.9 — `CurveValid`, `curveWinningFrac`, `CurveBatchSoundnessLE/GE`. **Upper**: `ℓ·n/\|F\|` at `δ < δ_min/(ℓ+2)` (`curveBatchSoundnessLE_of_ud`), on every smooth domain (`curveBatchSoundnessLE_smoothDomain`). **Lower**: `curveBatchSoundnessGE_of_roots` — a claim polynomial with `ℓ` roots is accepted `ℓ` times, so the factor `ℓ` is real. Cards: `F97` at `ℓ = 2, 3` (and the vacuity edge at `ℓ = 4`), **`KoalaBear.curve_batch_soundness_fold16`** = one FRI round at folding factor 16, error `≈ 2⁻²⁰` | ✅ proved |
+| `Proxigap.Domain.CurveCard` | the curve card landed on the `Smooth` structure (`Smooth.curveBatchSoundnessLE_uniqueDecode`), plus `F97_pts_eq` / `F97_L_isSmoothDomain`: `Instances.F97.L` and `Domain.F97.pts` are the same order-32 subgroup, so the 𝔽₉₇ cards are certified **smooth-domain** cards. First contact between the protocol layer and `Domain/` | ✅ proved |
 | `Proxigap.ListToMCA` | [GYXK26](https://arxiv.org/abs/2607.10572) list near `y` ⇒ `MCAErrorGE`. Proved: append + spike, collision averaging `exists_eval_spread`, `mcaErrorGE_of_rs_append_spread`, same-length puncture-and-append `exists_mcaErrorGE_of_rs_puncture_append`. Does **not** pin prize `ε_mca` on a fixed smooth domain | ✅ append + puncture |
 | `Proxigap.Moments` | list size as a **partition function**: first/second-moment identities, average-case union bound, and the **second-moment method** (`paley_zygmund`). Average scaffold; worst-case bridge to δ* is open | ✅ proved |
 | `Proxigap.LineDecoding` | dichotomy bookkeeping → `LineKernel` → `MCAErrorLE` (680 Def. 4.21 / Thm. 4.22 packaging); sharp constants; scalar lines \(1/q\) | ✅ proved |
@@ -128,13 +131,16 @@ lake build
 | `Proxigap.Protocol` | **Construction 6.9** batching IOR: relations `Rel1Mem`/`PairValid`, `winningFrac`, `BatchSoundnessGE`; **Lemma 6.13** (`batchSoundnessGE_of_line`) and **Lemma 6.12** in soundness-error form (`batchSoundnessGE_of_pairList`); the RS encoder `RSEnc` as a linear map with image `= RSCode` | ✅ proved |
 | `Proxigap.Instances.KoalaBear` | certified list blow-up over the Koala Bear prime `q = 2³¹−2²⁴+1` (the [ABF26] §6.4 base field), rate exactly 1/2: `(128 choose 64) ≈ 2¹²⁴` codewords at `δ = 1/2` (C.6), folded/antipodal rungs, and `exceeds_challenge_budget` (`q⁶ < 2¹²⁸·(128 choose 64)` via the central-binomial bound) | ✅ proved |
 | `Proxigap.ParameterCard` | **two-sided parameter cards** (safe dual of the attack ladder): below Johnson, `\|Λ\|` is a field-independent constant and `ListBoundHolds ρ m δ ε*` for **every** interleaving `m` (`listChallenge_holds_interleaved`); protocol dual includes `winningFrac ≤ lineCloseFrac` and `batchSoundnessLE_of_ca_unique` (equal-threshold CA + list-uniqueness → `ε + 1/\|F\|`); concrete F97 list card `≤12` at `δ=2/5` vs `≥136` at `δ=5/8` | ✅ proved |
-| `Proxigap.ProximityGap` | **protocol soundness number** below unique decoding: RVW half-threshold CA `ε_ca(C,δ,2δ)≤1/\|F\|`, composition to `BatchSoundnessLE` with `ε=(n+1)/\|F\|` at `δ<δ_min/3`, and `F97.batch_soundness_uniqueDecode` at `δ=1/5`. **Honest scope:** not full BCIKS at `δ_min/2`, not Johnson−η / near-capacity PG | ✅ proved |
+| `Proxigap.ProximityGap` | **protocol soundness number** below unique decoding: RVW half-threshold CA `ε_ca(C,δ,2δ)≤1/\|F\|`, composition to `BatchSoundnessLE` with `ε=(n+1)/\|F\|` at `δ<δ_min/3`, and `F97.batch_soundness_uniqueDecode` at `δ=1/5`. Sharpened to `n/\|F\|` (and equal radii) by `CurveAgreement`. **Honest scope:** not full BCIKS at `δ_min/2`, not Johnson−η / near-capacity PG | ✅ proved |
 | `Proxigap.Interleaving` | elementary transfer `Λ(C^{≡m},δ) ≤ Λ(C,δ)^m` (row-domination + product injection). **Honest scope:** easy exponent-`m` bound; the load-bearing safe verdict (same Johnson constant, independent of `m`) lives in `ParameterCard`; GGR11 / Lemma 2.10 covering argument not claimed | ✅ proved |
 | `Proxigap.Interface` | seam to the admissibility track: `batchSoundnessGE_one_of_caError` (any `ε_ca=1` ⇒ Construction 6.9 soundness error 1) and **conditional** `KoalaBear.batch_soundness_one_of_ca`. **Honest scope:** zero-glue landing pad — does *not* discharge the production CA certificate | ✅ proved |
 
 **Axiom audit** (`#print axioms`): `kkh_ca_lower_bound`, `mcaError_ge_of_linear`,
 `caErrorLE_of_mcaErrorLE`, `pgErrorLE_of_caErrorLE`, `winning_set_lower_bound`
-(Lemma 6.12), the `Protocol` layer, and `ProximityGap` (RVW / UD protocol card)
+(Lemma 6.12), the `Protocol` layer, `ProximityGap` (RVW / UD protocol card)
+and the whole curve chain (`curveCAErrorLE_ud`, `curvePGErrorLE_ud`,
+`curveBatchSoundnessLE_of_ud`, `curveBatchSoundnessGE_of_roots`,
+`curveBatchSoundnessLE_smoothDomain`, `Domain.F97_L_isSmoothDomain`)
 use only `propext`, `Classical.choice`, `Quot.sound`.  The 𝔽₉₇ headline, the
 protocol break `batch_soundness_one`, and `F97.batch_soundness_uniqueDecode`
 additionally trust the compiler for their `native_decide` certificates; the
@@ -315,9 +321,17 @@ external result is missing); **open** = doable, just not done.
   `δ < J−η` — next rung after the RVW unique-decoding card.
 - **Interleaved lift of the *attack*.** List-side interleaving is done
   (`ParameterCard` same-constant Johnson; `Interleaving` elementary `L^m`).
-  `Attack`/`Protocol` still state the winning-set bound for a codeword *pair*
-  `(f₁, f₂)`; generalize to `m`-way `C^{≡m}` and the interleaved metric,
-  matching the paper's general Construction 6.9.
+  The *powers-of-one-challenge* lift is now done in both directions
+  (`CurveProtocol`, arity `ℓ+1`, upper and lower bounds).  What remains is
+  `Attack`'s winning-set bound (Lemma 6.12), still stated for a codeword
+  *pair* `(f₁, f₂)`: generalize it to `m` **independent** challenges and the
+  interleaved metric.
+- **Curve batching above unique decoding.** `CurveProtocol` covers
+  `δ < δ_min/(ℓ+2)` only.  The measured extremal behaviour
+  (`experiments/curve_batching_ud.py`) is `ℓ·(δn+1)` rather than `ℓ·n`, so the
+  proved cap is loose by roughly `1/δ`; sharpening it, and pushing the radius
+  from `δ_min/(ℓ+2)` to `δ_min/2` (the curve form of [BCIKS20] Thm 1.5), are
+  both open.
 - **Koala Bear through Lemma 6.12.** `batchSoundnessGE_of_pairList` needs
   `0 < |Λ| < |𝔽|`; the Koala Bear list is `≫ |𝔽|`, so it cannot feed 6.12
   directly (F97 used the size-uncapped Lemma 6.13 route). A protocol break

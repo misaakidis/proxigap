@@ -143,7 +143,7 @@ def band_edge_delta(n: int, k: int, p: int):
 
 
 def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
-         budget_bits: int, field_name: str = "custom") -> int:
+         budget_bits: int, field_name: str = "custom", arity: int = 2) -> int:
     n = 2 ** log2n
     k = rho.numerator * n // rho.denominator
     if Fraction(k, n) != rho:
@@ -152,7 +152,11 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
         rho = Fraction(k, n)
 
     cap_delta = 1 - rho                       # capacity radius
-    deep_delta = (1 - rho) / 3                # Lean deep-regime threshold
+    # Lean deep-regime threshold.  Two committed words folded with one
+    # challenge give (1-rho)/3; batching `arity` words with the POWERS of one
+    # challenge is a degree-(arity-1) curve and needs (1-rho)/(arity+1).
+    ell = arity - 1
+    deep_delta = (1 - rho) / (ell + 2)
     johnson_ok = (1 - delta) ** 2 > rho       # exact rational Johnson test
     adicity = v2(p - 1)
     smooth_ok = adicity >= log2n
@@ -165,7 +169,10 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
     print(f"rate rho = {rho} (k = {k})   proposed delta = {delta} "
           f"= {float(delta):.5f}")
     print(f"line field q_line = p^{ext}   list budget = 2^-{budget_bits} * q_line")
-    print(f"thresholds: deep = (1-rho)/3 = {deep_delta} = {float(deep_delta):.5f}"
+    if arity > 2:
+        print(f"batching arity = {arity} words with powers of ONE challenge"
+              f" (degree-{ell} curve; e.g. FRI folding factor {arity})")
+    print(f"thresholds: deep = (1-rho)/{ell + 2} = {deep_delta} = {float(deep_delta):.5f}"
           f"   Johnson = 1-sqrt(rho) ~ {1 - float(rho) ** 0.5:.5f}"
           f"   capacity = 1-rho = {cap_delta} = {float(cap_delta):.5f}")
 
@@ -221,14 +228,32 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
         return 1
 
     if delta < deep_delta:
-        eps = Fraction(n + 1, p)
-        print(f"VERDICT: GREEN (deep, machine-checked) — delta < (1-rho)/3.")
-        print(f"  Unconditional batch soundness error <= (n+1)/|F| = {eps}"
-              f" ~ 2^{log2(float(eps)):.1f}.")
-        print("  Backing: Lean `batchSoundnessLE_RS_uniqueDecode`")
-        print("  (Proxigap/ProximityGap.lean), axioms propext/Classical.choice/")
-        print("  Quot.sound only. Holds for any linear code via RVW half-")
-        print("  threshold correlated agreement.")
+        if arity <= 2:
+            eps = Fraction(n + 1, p)
+            print(f"VERDICT: GREEN (deep, machine-checked) — delta < (1-rho)/3.")
+            print(f"  Unconditional batch soundness error <= (n+1)/|F| = {eps}"
+                  f" ~ 2^{log2(float(eps)):.1f}.")
+            print("  Backing: Lean `batchSoundnessLE_RS_uniqueDecode`")
+            print("  (Proxigap/ProximityGap.lean), axioms propext/Classical.choice/")
+            print("  Quot.sound only. Holds for any linear code via RVW half-")
+            print("  threshold correlated agreement.")
+        else:
+            eps = Fraction(ell * n, p)
+            print(f"VERDICT: GREEN (deep, machine-checked) — delta <"
+                  f" (1-rho)/{ell + 2}.")
+            print(f"  Unconditional curve-batch soundness error <= l*n/|F| ="
+                  f" {eps} ~ 2^{log2(float(eps)):.1f}  (l = {ell}).")
+            print("  Backing: Lean `curveBatchSoundnessLE_RS_uniqueDecode`")
+            print("  (Proxigap/CurveProtocol.lean), axioms propext/")
+            print("  Classical.choice/Quot.sound only; on smooth domains via")
+            print("  `curveBatchSoundnessLE_smoothDomain`.")
+            print(f"  The l is real, not slack: `curveBatchSoundnessGE_of_roots`")
+            print(f"  exhibits an invalid instance accepted on l/|F| = "
+                  f"{Fraction(ell, p)}.")
+            if eps >= 1:
+                print("  ** WARNING: this bound is >= 1 and therefore VACUOUS at"
+                      " these parameters — reduce the batching arity or grow the"
+                      " field. **")
         return 0
 
     if johnson_ok:
@@ -342,6 +367,12 @@ def main() -> int:
     ap.add_argument("--delta", type=parse_frac, help="proposed proximity radius")
     ap.add_argument("--ext", type=int, help="line-field extension degree "
                     "(default: field-specific)")
+    ap.add_argument("--batch-arity", type=int, default=2,
+                    help="number of words batched with the POWERS of a single "
+                         "challenge (2 = a line, the classic two-word fold; "
+                         "2^t = one FRI round at folding factor 2^t). Raises "
+                         "the deep-regime denominator from 3 to arity+1 and "
+                         "the soundness error from (n+1)/|F| to (arity-1)*n/|F|")
     ap.add_argument("--budget-bits", type=int, default=128,
                     help="list budget exponent b in 2^-b * q_line (default 128)")
     ap.add_argument("--selftest", action="store_true",
@@ -360,8 +391,10 @@ def main() -> int:
     else:
         ap.error("give --field or --p")
     ext = args.ext if args.ext is not None else default_ext
+    if args.batch_arity < 2:
+        ap.error("--batch-arity must be at least 2")
     return lint(p, args.log2n, args.rate, args.delta, ext,
-                args.budget_bits, name)
+                args.budget_bits, name, args.batch_arity)
 
 
 if __name__ == "__main__":

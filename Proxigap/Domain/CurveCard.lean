@@ -1,0 +1,73 @@
+/-
+Proxigap: the curve-batching card **on a `Smooth` domain**.
+
+`Proxigap.CurveProtocol` proves the curve-batched soundness of Construction
+6.9 over an arbitrary evaluation set `L : Finset F`, and states it over
+`IsSmoothDomain` (Definition 2.12).  This module lands it on the `Smooth`
+structure of `Proxigap.Domain.Basic` — the `μ_{2^v}` domains the whole
+`Domain/` layer is built on — which is where every fold, tower and coupling
+statement lives.
+
+Before this file the protocol layer and the smooth layer never met:
+`BatchSoundnessLE` had zero occurrences anywhere under `Proxigap/Domain/`.
+
+* `Smooth.curveBatchSoundnessLE_uniqueDecode` — the card at `L = D.pts`.
+* `F97_pts_eq` / `F97_L_isSmoothDomain` — the two `𝔽₉₇` objects are the same
+  set (both are *the* order-`32` subgroup of `𝔽₉₇ˣ`, which is cyclic of order
+  `96 = 2^5·3`), so the concrete cards of `Proxigap.Instances.F97` are
+  smooth-domain cards.  Until now that was prose only.
+-/
+import Proxigap.CurveProtocol
+import Proxigap.Domain.Bridge
+import Proxigap.Domain.Instances
+
+namespace Proxigap.Domain
+
+open Finset
+
+namespace Smooth
+
+variable {F : Type*} [Field F] [Fintype F] [DecidableEq F] (D : Smooth F)
+
+/-- **Curve-batched Construction 6.9 on a smooth domain.**  Batching `ℓ+1`
+Reed–Solomon words on `μ_{2^v}` with the powers of a single challenge is
+sound with error `ℓ·n/|F|`, for any test radius `δ < δ_min/(ℓ+2)`.
+
+At `ℓ = 2^t − 1` this is one FRI round at folding factor `2^t`. -/
+theorem curveBatchSoundnessLE_uniqueDecode (k ℓ : ℕ) (hk : 1 ≤ k) (hkn : k ≤ D.n)
+    (δ : ℚ) (hδ0 : 0 ≤ δ)
+    (hUD : δ < (1 - ((k - 1 : ℕ) : ℚ) / (D.n : ℚ)) / ((ℓ : ℚ) + 2)) :
+    Proxigap.CurveBatchSoundnessLE (Proxigap.RSEnc D.pts k) ℓ δ
+      ((ℓ * D.n : ℚ) / (Fintype.card F : ℚ)) := by
+  have hcard : D.pts.card = D.n := D.card_pts
+  have h := Proxigap.curveBatchSoundnessLE_RS_uniqueDecode D.pts k ℓ
+    (by rw [hcard]; exact D.n_pos) hk (by rw [hcard]; exact hkn) δ hδ0
+    (by rw [hcard]; exact hUD)
+  rwa [hcard] at h
+
+end Smooth
+
+/-! ### The two `𝔽₉₇` domains are one domain -/
+
+/-- `Proxigap.Instances.F97`'s evaluation set `L = ⟨28⟩` and the `Smooth`
+domain `Domain.F97 = ⟨19⟩` are the **same** subset of `𝔽₉₇`: `𝔽₉₇ˣ` is cyclic
+of order `96 = 2^5·3`, so it has a unique subgroup of order `32`. -/
+theorem F97_pts_eq : F97.pts = Proxigap.F97.L := by decide
+
+/-- **The `𝔽₉₇` cards are smooth-domain cards.**  `Proxigap.F97.L` satisfies
+Definition 2.12 — until now asserted only in prose in
+`Proxigap/Instances/F97.lean`. -/
+theorem F97_L_isSmoothDomain : Proxigap.IsSmoothDomain (ZMod 97) Proxigap.F97.L := by
+  rw [← F97_pts_eq]
+  exact F97.isSmoothDomain
+
+/-- **The concrete curve card, on a certified smooth domain.**  Three
+Reed–Solomon words over `𝔽₉₇`, batched with the powers of one challenge on
+the smooth domain `μ₃₂`, at `δ = 1/6 < δ_min/4`: soundness error `64/97`. -/
+theorem F97_curve_card_smooth :
+    Proxigap.IsSmoothDomain (ZMod 97) Proxigap.F97.L ∧
+      Proxigap.CurveBatchSoundnessLE (Proxigap.RSEnc Proxigap.F97.L 10) 2 (1 / 6)
+        ((64 : ℚ) / 97) :=
+  ⟨F97_L_isSmoothDomain, Proxigap.F97.curve_batch_soundness_two⟩
+
+end Proxigap.Domain

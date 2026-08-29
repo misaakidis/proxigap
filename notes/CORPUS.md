@@ -208,6 +208,19 @@ Root import: [Proxigap.lean](../Proxigap.lean).
 
 ---
 
+### Curves (powers-of-one-challenge batching) — unique-decoding band
+
+- `../Proxigap/CurveDecoding.lean` — [GGSW26] definitions; `ℓ = 1` recovers lines.
+- `../Proxigap/CurveDichotomy.lean` — pointwise dichotomy; `card_curve_roots_le`.
+- `../Proxigap/CurveAgreement.lean` — curve correlated agreement with **no proximity
+  loss** and the curve proximity gap, `ε = ℓn/|F|` at `(ℓ+2)δ < δ_min`; sharpens the
+  `ℓ = 1` line results of `ProximityGap.lean`.
+- `../Proxigap/CurveProtocol.lean` — curve-batched Construction 6.9, upper and lower
+  bounds, 𝔽₉₇ and KoalaBear cards (FRI folding factor 16).
+- `../Proxigap/Domain/CurveCard.lean` — the same on `Smooth` domains.
+- Note: [`CURVE_UNIQUE_DECODING_20260829.md`](CURVE_UNIQUE_DECODING_20260829.md).
+- Experiment: `../experiments/curve_batching_ud.py` (measured extremum `ℓ(δn+1)`).
+
 ## 5. External primary sources (prize / coding)
 
 Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md); reverse-cite map in [literature.md](literature.md). Short list:

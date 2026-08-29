@@ -15,12 +15,23 @@ design codes* (folded RS, multiplicity codes) and *random* ensembles
 (random linear, RS with **random** evaluation points, LDPC) — **not** for
 the smooth-domain plain Reed–Solomon codes of the Proximity Prize, whose
 best proven lower bound remains the Johnson radius (`Proxigap.Johnson`,
-`Proxigap.Bracket`).  So this module is the definitional scaffold, and a
-proved ℓ=1 sanity check that curves recover our line-based proximity gap; it
-does **not** raise the smooth-domain bracket.  The full quantitative
-threshold (Thm 1.2 of [GGSW26]) rests on the row-span-constrained LCL
-framework and probabilistic ensemble arguments — a major separate
-formalization, and orthogonal to smooth-domain RS.
+`Proxigap.Bracket`).  That caveat stands: nothing here or downstream raises
+the smooth-domain bracket, and the full quantitative threshold (Thm 1.2 of
+[GGSW26]) rests on the row-span-constrained LCL framework and probabilistic
+ensemble arguments, a major separate formalization.
+
+**What the curve track does prove.**  Below the unique-decoding radius the
+curve family is fully priced, in `Proxigap.CurveAgreement` and
+`Proxigap.CurveProtocol`: for `(ℓ+2)·δ < δ_min` a linear code has curve
+correlated agreement with **no proximity loss** and error `ℓ·n/|F|`
+(`curveCAErrorLE_ud`), hence the honest curve proximity-gap dichotomy
+`CurvePGErrorLE C ℓ δ (ℓ·n/|F|)` (`curvePGErrorLE_ud`); the curve-batched
+form of Construction 6.9 has soundness error `ℓ·n/|F|`
+(`curveBatchSoundnessLE_of_ud`), on every smooth domain
+(`curveBatchSoundnessLE_smoothDomain`); and the factor `ℓ` is matched from
+below by an explicit attack (`curveBatchSoundnessGE_of_roots`).  So this
+module is the definitional scaffold *and* the entry point of a proved
+unique-decoding chain — it is no longer inert.
 -/
 import Proxigap.Agreement
 
