@@ -221,13 +221,26 @@ Root import: [Proxigap.lean](../Proxigap.lean).
 - Note: [`CURVE_UNIQUE_DECODING_20260829.md`](CURVE_UNIQUE_DECODING_20260829.md).
 - Experiment: `../experiments/curve_batching_ud.py` (measured extremum `ℓ(δn+1)`).
 
-### Toward the full unique-decoding radius `δ_min/2`
+### The full unique-decoding radius `δ_min/2` — **reached**
 
 - `../Proxigap/BerlekampWelch.lean` — BW correctness over any field (not in mathlib).
 - `../Proxigap/CorankOne.lean` — corank `≤ 1` ⟹ nonzero adjugate (not in mathlib).
-- Note: [`TOWARD_DELTA_MIN_HALF_20260829.md`](TOWARD_DELTA_MIN_HALF_20260829.md) —
-  the route, what is proved, and the one remaining obstruction (the BW kernel has
-  dimension `e − t + 1`, so corank-1 is not automatic).
+- `../Proxigap/FormalBW.lean` — the square BW matrix over `𝔽[Z]`, `deg_Z det ≤ ℓ(t+1)`,
+  and the adjugate as a degree-bounded kernel vector.
+- `../Proxigap/FormalBWSolution.lean` — kernel ⟷ BW pair, specialization along a ring
+  hom, root counting over a domain.
+- `../Proxigap/CurveUniqueDecoding.lean` — **the theorem**: curve correlated agreement
+  at `k + 2t ≤ n`, i.e. `δ < δ_min/2`, with no proximity loss.  One row short of
+  square, squared up by a duplicated row; pigeonhole on the exact error count.
+- `../Proxigap/CurveUDCard.lean` — the RS card, `CurveCAErrorLE` / `CurvePGErrorLE`,
+  curve-batched Construction 6.9, and the KoalaBear folding-factor-16 card at `δ = 1/4`.
+- Notes: [`TOWARD_DELTA_MIN_HALF_20260829.md`](TOWARD_DELTA_MIN_HALF_20260829.md)
+  (the route and the obstruction as first seen — **superseded**) and
+  [`DELTA_MIN_HALF_REACHED_20260829.md`](DELTA_MIN_HALF_REACHED_20260829.md)
+  (the two fixes, the ledger, the measurement).
+- Experiment: `../experiments/curve_full_radius_ud.py` — the measured extremum is
+  `ℓ(e+1)` at **every** `e` in the full band, so the proved constant is loose by
+  `≈ (e+1)k`; what the route buys is the radius.
 
 ## 5. External primary sources (prize / coding)
 

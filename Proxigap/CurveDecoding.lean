@@ -32,6 +32,13 @@ form of Construction 6.9 has soundness error `ℓ·n/|F|`
 below by an explicit attack (`curveBatchSoundnessGE_of_roots`).  So this
 module is the definitional scaffold *and* the entry point of a proved
 unique-decoding chain — it is no longer inert.
+
+**And the radius is no longer `δ_min/(ℓ+2)`.**  `Proxigap.CurveUniqueDecoding`
+and `Proxigap.CurveUDCard` reach the *full* unique-decoding radius
+`δ < δ_min/2`, for every arity, by the formal Berlekamp-Welch route; the
+folding factor is paid for in the soundness constant alone.  The two bands
+are incomparable — `CurveAgreement` has the better constant `ℓ(⌊δn⌋+1)` where
+it applies — and both are kept.
 -/
 import Proxigap.Agreement
 

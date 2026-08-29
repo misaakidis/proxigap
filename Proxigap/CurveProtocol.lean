@@ -29,15 +29,19 @@ This module states the curve-batched protocol and prices it exactly.
   factor 16, on a production field).
 
 **The parameter lesson, stated once.**  Batching `ℓ+1` words with powers of
-one challenge costs *both* a factor `ℓ` in the soundness error *and* a
-factor `(ℓ+2)/3` in the admissible test radius, relative to the two-word
-card of `Proxigap.ProximityGap`.  Over 𝔽₉₇ with `n = 32` that already makes
+one challenge costs a factor `ℓ` in the soundness error, and — *for this
+module's proof technique* — a factor `(ℓ+2)/3` in the admissible test radius
+relative to the two-word card of `Proxigap.ProximityGap`.  The radius factor
+is an artifact: `Proxigap.CurveUDCard` removes it entirely.  Over 𝔽₉₇ with `n = 32` that already makes
 `ℓ = 4` vacuous (`4·32/97 > 1`); over KoalaBear folding factor 16 is fine at
 `≈ 2^-20`, but only for `δ < δ_min/17`.
 
 **Honest scope.**  Same as `Proxigap.CurveAgreement`: the unique-decoding
-sub-band `δ < δ_min/(ℓ+2)`.  No Johnson, no capacity, no bearing on either
-grand challenge's `δ*`.
+sub-band `δ < δ_min/(ℓ+2)`, where the constant `ℓ(⌊δn⌋+1)` is sharp.  The
+*radius* restriction is lifted in `Proxigap.CurveUDCard`
+(`curveBatchSoundnessLE_RS_fullRadius`), which reaches `δ < δ_min/2` for
+every arity at a worse constant.  Neither supersedes the other.  No Johnson,
+no capacity, no bearing on either grand challenge's `δ*`.
 -/
 import Proxigap.CurveAgreement
 import Proxigap.Instances.KoalaBear

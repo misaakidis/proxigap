@@ -9,8 +9,19 @@ states precisely **where it stops and why**.
 Status vocabulary as in `SAFETY.md`: **[T]** theorem, proved and machine-checked · **[D]** derived,
 symbolic only · **[C]** open.
 
-> **`δ_min/2` IS NOT REACHED.** Two of the three missing prerequisites are now Lean theorems; the
-> third is not a formalization difficulty but a genuine mathematical obstruction, identified below.
+> **SUPERSEDED (same day) — `δ_min/2` IS NOW REACHED.** See
+> [`DELTA_MIN_HALF_REACHED_20260829.md`](DELTA_MIN_HALF_REACHED_20260829.md). Everything marked
+> `[T]` below still stands, and the obstruction of §3 is real *for the argument as stated here*.
+> What this note missed is that the obstruction dissolves by **restricting the challenge set**
+> (pigeonhole on the exact error count `t`, on which class the corank *is* `1`) rather than by
+> generalizing the linear algebra. Its recommended route (a), the general rank–minor/Cramer step,
+> turned out **not to be needed**. The §4 ledger rows "rank–minor/Cramer at general corank" and
+> "correlated agreement at `δ < δ_min/2`" are therefore obsolete; the last line's "**The radius is
+> still `δ < δ_min/(ℓ+2)`**" is **false as of the next round**.
+
+> **[AS WRITTEN] `δ_min/2` IS NOT REACHED.** Two of the three missing prerequisites are now Lean
+> theorems; the third is not a formalization difficulty but a genuine mathematical obstruction,
+> identified below.
 
 ---
 

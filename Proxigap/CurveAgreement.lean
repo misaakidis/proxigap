@@ -30,8 +30,15 @@ The curve family is not an abstraction: it is what deployed provers run.
 **Honest scope.**  This is the sub-band `δ < δ_min/(ℓ+2)`, not the full
 unique-decoding radius `δ_min/2`.  It reaches the *constant* of [BCIKS20]
 Thm 1.5 (`ℓ·ε` with `ε = n/|F|`) on a smaller band, by an elementary
-argument; the full `δ_min/2` needs the Berlekamp–Welch route.  Nothing here
-touches the Johnson radius, capacity, or either grand challenge's `δ*`.
+argument — and in the sharp form `ℓ(⌊δn⌋+1)`, which
+`experiments/curve_batching_ud.py` attains exactly.
+
+The **radius** restriction is lifted by `Proxigap.CurveUniqueDecoding` and
+`Proxigap.CurveUDCard`, which reach `δ < δ_min/2` for every arity by the
+formal Berlekamp–Welch route, at a worse constant
+(`(e+1)((k+2)ℓ(e+1)+ℓ)`).  Neither band supersedes the other and both are
+kept.  Nothing in either touches the Johnson radius, capacity, or either
+grand challenge's `δ*`.
 
 Standard axioms only; the new mathlib input is `Mathlib.LinearAlgebra.Lagrange`
 (interpolation in the *challenge* variable, which is what replaces the

@@ -9,6 +9,14 @@ Every verdict is backed by something checkable in this repository:
                    error <= (n+1)/|F| for delta < (1-rho)/3.
                    Axioms: propext, Classical.choice, Quot.sound.
 
+  GREEN (unique    Lean theorem `curveBatchSoundnessLE_RS_fullRadius`
+  decoding)        (Proxigap/CurveUDCard.lean): unconditional curve-batch
+                   soundness error <= (e+1)((k+2)*l*(e+1)+l)/|F| with
+                   e = floor(delta*n), for EVERY delta < delta_min/2 and every
+                   batching arity l+1 -- the arity costs CONSTANT, not radius.
+                   Same axioms. Vacuous over small fields (needs |F| >> l*k*e^2);
+                   inside (1-rho)/(l+2) the sharper l*(e+1)/|F| applies instead.
+
   GREEN (Johnson)  Lean theorem `listChallenge_holds_interleaved`
                    (Proxigap/ParameterCard.lean): for delta below Johnson
                    (rho < (1-delta)^2) the list bound
@@ -158,6 +166,11 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
     # challenge is a degree-(arity-1) curve and needs (1-rho)/(arity+1).
     ell = arity - 1
     deep_delta = (1 - rho) / (ell + 2)
+    # Full unique-decoding radius: delta_min/2 with delta_min = 1 - (k-1)/n.
+    # Reached for EVERY batching arity by curveBatchSoundnessLE_RS_fullRadius
+    # (Proxigap/CurveUDCard.lean) -- the arity costs constant, not radius.
+    delta_min = Fraction(n - k + 1, n)
+    ud_delta = delta_min / 2
     johnson_ok = (1 - delta) ** 2 > rho       # exact rational Johnson test
     adicity = v2(p - 1)
     smooth_ok = adicity >= log2n
@@ -174,6 +187,7 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
         print(f"batching arity = {arity} words with powers of ONE challenge"
               f" (degree-{ell} curve; e.g. FRI folding factor {arity})")
     print(f"thresholds: deep = (1-rho)/{ell + 2} = {deep_delta} = {float(deep_delta):.5f}"
+          f"   unique decoding = delta_min/2 = {ud_delta} = {float(ud_delta):.5f}"
           f"   Johnson = 1-sqrt(rho) ~ {1 - float(rho) ** 0.5:.5f}"
           f"   capacity = 1-rho = {cap_delta} = {float(cap_delta):.5f}")
 
@@ -263,7 +277,35 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
                 print("  ** WARNING: this bound is >= 1 and therefore VACUOUS at"
                       " these parameters — reduce the batching arity or grow the"
                       " field. **")
+        print(f"  (The RADIUS extends to delta_min/2 = {float(ud_delta):.5f} for"
+              f" every arity — see the next band.)")
         return 0
+
+    if delta < ud_delta:
+        # Full unique-decoding band: the radius carries no factor l, the
+        # constant does.  curveBatchSoundnessLE_RS_fullRadius.
+        e = math.floor(delta * n)
+        l = max(ell, 1)
+        eps_full = Fraction((e + 1) * ((k + 2) * (l * (e + 1)) + l), p)
+        print(f"note: (1-rho)/{ell + 2} <= delta < delta_min/2 — inside the FULL"
+              f" unique-decoding band, above the sharp-constant band.")
+        print(f"  Curve-batch soundness error <= (e+1)((k+2)*l*(e+1)+l)/|F|"
+              f" = {eps_full} ~ 2^{log2(float(eps_full)):.1f}"
+              f"   (l = {l}, e = floor(delta*n) = {e})")
+        print("  Backing: Lean `curveBatchSoundnessLE_RS_fullRadius`")
+        print("  (Proxigap/CurveUDCard.lean); on smooth domains via")
+        print("  `Domain.Smooth.curveBatchSoundnessLE_fullRadius`. Axioms")
+        print("  propext/Classical.choice/Quot.sound only. The batching arity")
+        print("  costs CONSTANT here, not radius.")
+        if eps_full < 1:
+            print("VERDICT: GREEN (unique decoding, machine-checked) —"
+                  " delta < delta_min/2.")
+            return 0
+        print("  ** this bound is >= 1 and therefore VACUOUS at these"
+              " parameters: the constant is O(l*k*e^2) and needs a large"
+              " field.  Measured extremum is l*(e+1)"
+              " (experiments/curve_full_radius_ud.py) but that is NOT proved"
+              " above (1-rho)/(l+2). **")
 
     if johnson_ok:
         K = (1 - delta) / ((1 - delta) ** 2 - rho)
@@ -380,8 +422,10 @@ def main() -> int:
                     help="number of words batched with the POWERS of a single "
                          "challenge (2 = a line, the classic two-word fold; "
                          "2^t = one FRI round at folding factor 2^t). Raises "
-                         "the deep-regime denominator from 3 to arity+1 and "
-                         "the soundness error from (n+1)/|F| to (arity-1)*n/|F|")
+                         "the SHARP-CONSTANT band's denominator from 3 to "
+                         "arity+1; the machine-checked radius itself stays at "
+                         "delta_min/2 for every arity, with the arity paid for "
+                         "in the constant")
     ap.add_argument("--budget-bits", type=int, default=128,
                     help="list budget exponent b in 2^-b * q_line (default 128)")
     ap.add_argument("--selftest", action="store_true",
