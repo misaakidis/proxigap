@@ -13,8 +13,16 @@ only · **[C]** open.
 > with `n = |L|`: if `k + 2⌊δn⌋ ≤ n` — that is, `δ < δ_min/2`, the unique-decoding radius with
 > nothing subtracted — then correlated agreement holds with **no proximity loss** and soundness
 > error `((k+2)·ℓ(e+1) + ℓ)/|𝔽|`, `e = ⌊δn⌋`. **The folding factor no longer shrinks the
-> admissible test radius, only the constant** — and the constant is within a factor `≈ k` of the
-> measured truth `ℓ(e+1)`.
+> admissible test radius, only the constant.**
+
+> **CORRECTION (same day, §4 below).** This note first said the constant was within `≈ k` of a
+> "measured truth" `ℓ(e+1)`. **That is retracted.** The measurement behind it
+> (`experiments/curve_full_radius_ud.py`) sampled designed/perturbed/random families and was
+> *not* exhaustive. An **exhaustive** search (`experiments/curve_sharp_constant_limit.py`) shows
+> `ℓ(e+1)` is exactly attained **iff** `(ℓ+2)δ < δ_min` — the elementary band — and is exceeded
+> the moment you leave it, jumping to `≈ ℓ·n`. A machine-checked witness is
+> `Proxigap/CurveSharpLimit.lean`. So **some** loss above the elementary band is forced; the
+> target is `[BCIKS20]`'s `ℓ·n`, not `ℓ(e+1)`.
 
 ---
 
@@ -114,39 +122,57 @@ plus a root count in the *challenge* variable — both elementary, both already 
 | KoalaBear folding factor 16 at `δ = 1/4` | `[T]` `KoalaBear.curve_batch_soundness_fold16_fullRadius` |
 | **the `ℓ = 1` line chain at `δ_min/2`** | `[T]` `caErrorLE_RS_fullRadius`, `pgErrorLE_RS_fullRadius`, `batchSoundnessLE_RS_fullRadius` |
 | two-word cards above `δ_min/3` | `[T]` `KoalaBear.batch_soundness_fullRadius`, `F97.batch_soundness_above_third` |
-| the *sharp* constant `ℓ(e+1)` at the full radius | `[C]` measured, not proved |
+| the *sharp* constant `ℓ(e+1)` at the full radius | **`[T]` REFUTED** — `Mu4.sharp_constant_fails_at_full_radius` |
+| the curve CA error is `≥ ℓn/\|𝔽\|` at `μ₄ ⊆ 𝔽₉₇`, `k=2`, `δ=1/4` | `[T]` `Mu4.curveCAErrorGE_four` |
+| the constant `O(ℓn)` at the full radius | `[C]` — the open item |
 
 All field-generic theorems: `propext`, `Classical.choice`, `Quot.sound` only. The KoalaBear card
 additionally carries the pre-existing `native_decide` axioms of `L_card` and `instFactPrimeQ`.
 
 ---
 
-## 4. THE MEASUREMENT, AND WHAT IT SAYS ABOUT THE CONSTANT
+## 4. THE MEASUREMENT — AND THE CORRECTION IT FORCED
 
-`experiments/curve_full_radius_ud.py` brute-forces `RS[𝔽₉₇, μ₁₆, 3]` (`n = 16`,
-`δ_min = 14/16`) at every `e` in the full band `k + 2e ≤ n` (so `e ≤ 6`) and every arity
-`ℓ = 1, 2, 3`: for each coefficient tuple that is **not** `e`-close to the interleaved code, the
-number of challenges carrying the curve point into the code.
+**What was first claimed, and is now retracted.** `experiments/curve_full_radius_ud.py`
+brute-forces `RS[𝔽₉₇, μ₁₆, 3]` over *designed*, *perturbed* and *random* tuples at every `e` in
+the full band, and found the maximum good-challenge count to be `ℓ(e+1)` every time. This note
+originally read that as "the sharp elementary constant survives all the way to `δ_min/2`". **It
+does not.** The search was over three structured families, not over all tuples.
 
-| | `e` reachable by `CurveAgreement` | `e` reachable here | measured maximum |
-|---|---|---|---|
-| `ℓ = 1` | `≤ 4` | `≤ 6` | `ℓ(e+1)` exactly |
-| `ℓ = 2` | `≤ 3` | `≤ 6` | `ℓ(e+1)` exactly |
-| `ℓ = 3` | `≤ 2` | `≤ 6` | `ℓ(e+1)` exactly |
+**The exhaustive picture** (`experiments/curve_sharp_constant_limit.py`, ranging over a full
+transversal of the code — every coset, since RS is MDS):
 
-Two honest readings.
+| band | cases | extremum over FAR tuples |
+|---|---|---|
+| `(ℓ+2)·δ < δ_min` (the elementary band) | 5/5 | **exactly `ℓ(e+1)`** |
+| `(ℓ+2)·δ ≥ δ_min` | 9/9 | **exceeds it**, at `≈ ℓ·n` |
 
-1. The theorem is not contradicted anywhere in the band, including the part only it can reach.
-2. **The sharp elementary constant `ℓ(e+1)` appears to survive all the way to `δ_min/2`.** So the
-   constant proved here is loose by a factor `≈ k` — the `k+2` interpolation nodes that a
-   challenge must see simultaneously. What this route buys is the *radius*, not the constant.
-   With the `e+1` of the first version removed, the proved bound is non-vacuous at almost every
-   point of the table above even over `𝔽₉₇` (only `ℓ=3, e=6` exceeds `|𝔽|`).
+So `card_le_of_forall_curveCloseTo_sharp` is **exactly as strong as its hypothesis**: sharp on its
+own band, false immediately outside it. There is no "extension of the sharp constant" to be had.
 
-Consequently **both** cards are kept and neither supersedes the other: `CurveAgreement`'s
-`ℓ(⌊δn⌋+1)/|𝔽|` is better wherever it applies (`δ < δ_min/(ℓ+2)`), and this one is the only
-statement above that band. `[C]` Proving `ℓ(e+1)` at the full radius is the natural next target;
-the measurement says it is true, nothing here proves it.
+**The witness, in Lean** (`Proxigap/CurveSharpLimit.lean`, standard axioms, *no* `native_decide`).
+On the smooth domain `μ₄ = {1,22,75,96} ⊆ 𝔽₉₇` with `k = 2`, `δ = 1/4`:
+
+* `δ = 1/4 < δ_min/2 = 3/8` — inside the full unique-decoding radius of `CurveUDCard`;
+* `(ℓ+2)·δ = 3/4 = δ_min` — just outside the elementary band;
+* `u₀ = (0,0,0,1)`, `u₁ = (0,0,1,1)` is **not** `δ`-close to the interleaved code (`Mu4.u_far`);
+* yet **four** challenges — `γ ∈ {0, 21, 22, 96}` — carry the curve into the code.
+
+Hence `ε_ca^{(1)} ≥ 4/97 = ℓn/|𝔽|` where the sharp constant would give `2/97`
+(`Mu4.curveCAErrorGE_four`, `Mu4.sharp_constant_fails_at_full_radius`).
+
+**The mechanism.** In the witness the single error position *moves with the challenge*: as `γ`
+runs over the four good challenges the error visits all four points of `μ₄` in turn. No single
+codeword curve explains them, so the incidence double count of
+`card_fold_curve_close_le_sharp` — which is stated relative to a **fixed** codeword curve — never
+sees this configuration. The same phenomenon is visible on the formal side: at the witness the
+Berlekamp–Welch locator `E(Z,X)` has a *moving root* (`X = r(Z)` with `r` nonconstant), so `E`
+does not split over `L`, which is precisely the obstruction to a zero-loss readout in §2 step 5.
+
+**What this means for the proved constant.** The `k`-factor of `CurveUDCard` is **not** pure proof
+slack: some loss above the elementary band is forced. The right target is the `[BCIKS20]` Thm 1.5
+shape `ℓ·n`, which the data supports as the truth at the boundary. Closing
+`(k+2)·ℓ(e+1) + ℓ` down to `O(ℓ·n)` is the open item — see §5.
 
 ---
 
@@ -156,7 +182,11 @@ the measurement says it is true, nothing here proves it.
   `δ < δ_min/2`. Nothing here bears on Johnson, on Johnson−η, on capacity, or on the smooth-domain
   bracket (`Proxigap.Bracket`, `Proxigap.Johnson`), which is unchanged.
 - **It does not improve the constant** over the elementary route inside `δ < δ_min/(ℓ+2)`; it is
-  worse there by `≈ k`.
+  worse there by `≈ k`.  Outside that band the elementary constant is *false*, so the two are not
+  comparable there at all.
+- **It does not reach `O(ℓn)`.**  The proved constant is `(k+2)·ℓ(e+1) + ℓ`; the data says the
+  truth is `≈ ℓ·n`.  The gap is the `k` interpolation nodes a challenge must see simultaneously
+  in the readout of §2 step 5.  `[C]`
 - **It is weak over small fields.** The constant is `O(ℓ·k·e)`, so over `𝔽₉₇` with `n = 32` (the
   `Instances.F97` parameters, `k = 10`) the full-radius cards still exceed `|𝔽|`. Over `μ₁₆` with
   `k = 3` they do not: see the table in §4. The KoalaBear card is the deployment-shaped one.

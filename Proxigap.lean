@@ -28,6 +28,7 @@ import Proxigap.FormalBW
 import Proxigap.FormalBWSolution
 import Proxigap.CurveUniqueDecoding
 import Proxigap.CurveUDCard
+import Proxigap.CurveSharpLimit
 import Proxigap.TwoTier
 import Proxigap.TwoTierCollapse
 import Proxigap.Majorization

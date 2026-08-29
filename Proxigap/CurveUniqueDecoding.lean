@@ -40,9 +40,11 @@ genuinely new ingredient — that step 2 needs and mathlib lacks — is
 **The constant.**  `(k+2)·ℓ(e+1) + ℓ`.  Only *one* challenge needs the exact
 error count, so `t` may be taken to be the maximum error count over the good
 set and no pigeonhole over error counts is needed.
-`experiments/curve_full_radius_ud.py` measures the true extremal count as
-`ℓ·(e+1)` throughout the band, so this is loose by `≈ k`; what it buys is
-the radius.
+The elementary constant `ℓ(e+1)` is **not** the target: it is refuted above
+the elementary band by `Proxigap.CurveSharpLimit`.  The target is `ℓ·n`
+([BCIKS20] Thm 1.5), which exhaustive search
+(`experiments/curve_sharp_constant_limit.py`) finds to be the truth at the
+boundary.  What this module buys is the radius.
 
 * `curveWord`, `formalWord` — the fold and its formal counterpart.
 * `exists_curve_correlated_agreement` — **the theorem**, at a fixed exact

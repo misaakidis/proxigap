@@ -13,11 +13,13 @@ radius is `δ_min/(ℓ+2)`.  The price is the constant:
 `(k+2)·ℓ(e+1) + ℓ` with `e = ⌊δn⌋`, against the elementary `ℓ·(e+1)`.  The
 two bounds are incomparable and both are kept.
 
-`experiments/curve_full_radius_ud.py` measures the true extremal
-good-challenge count over `RS[𝔽₉₇, μ₁₆, 3]` at every `e` in the full band
-and finds `ℓ·(e+1)` exactly — including in the band the elementary theorem
-cannot reach.  So the constant proved here is loose by a factor `≈ k`; what
-it buys is the radius.
+The elementary constant does **not** extend: `Proxigap.CurveSharpLimit`
+exhibits a far tuple on the smooth domain `μ₄ ⊆ 𝔽₉₇` at `k = 2`, `δ = 1/4`
+— inside `δ_min/2`, just outside the elementary band — with **four** good
+challenges against `ℓ·(⌊δn⌋+1) = 2`.  So some loss above the elementary band
+is forced, and the target for the constant here is `[BCIKS20]` Thm 1.5's
+`ℓ·n`, which `experiments/curve_sharp_constant_limit.py` finds exhaustively
+to be the truth at the boundary.  What this module buys is the radius.
 
 * `card_le_of_forall_curveCloseTo_uniqueDecode` — the card bound.
 * `curveCAErrorLE_uniqueDecode`, `curvePGErrorLE_uniqueDecode` — packaged.

@@ -1,6 +1,19 @@
 #!/usr/bin/env python3
 """Measurement at the FULL unique-decoding radius for curve batching.
 
+*** CORRECTION (2026-08-29, same day) ***
+This script SAMPLES three structured families (designed / perturbed / random).
+It found no instance exceeding ell*(e+1) and this was read, in an earlier
+version of notes/DELTA_MIN_HALF_REACHED_20260829.md, as evidence that the
+sharp elementary constant survives to delta_min/2.  THAT READING IS RETRACTED.
+An EXHAUSTIVE search -- experiments/curve_sharp_constant_limit.py -- shows
+ell*(e+1) is attained exactly when (ell+2)*delta < delta_min and is EXCEEDED
+immediately outside that band, jumping to ~ ell*n.  A machine-checked
+counterexample is Proxigap/CurveSharpLimit.lean.  What this script measures is
+still valid: it is the extremum over these three families, not over all tuples.
+*** end correction ***
+
+
 Backs `Proxigap/CurveUniqueDecoding.lean` and `Proxigap/CurveUDCard.lean`.
 Everything here is a *measurement*: it cannot prove the theorems, only
 falsify them, and it reports how much slack the proved bound carries.
@@ -248,10 +261,10 @@ def main():
         for ell, e, w, s in exceeded_sharp:
             print(f"  ell={ell} e={e}: attained {w} > {s}")
     else:
-        print("MEASURED: no instance exceeded ell*(e+1) anywhere in the full")
-        print("band, so the sharp elementary constant is consistent with")
-        print("extending past its proved range.  The proved full-band")
-        print("constant is loose by a factor ~ k at these sizes.")
+        print("MEASURED (over these three families only): no instance exceeded")
+        print("ell*(e+1).  This does NOT mean the constant extends -- the search")
+        print("is not exhaustive.  See experiments/curve_sharp_constant_limit.py,")
+        print("which refutes ell*(e+1) above the band (l+2)*delta < delta_min.")
     print()
     print("No instance exceeded the proved full-band bound (it is vacuous")
     print("over F_97: the constant needs a large field).")

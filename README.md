@@ -124,6 +124,7 @@ lake build
 | `Proxigap.FormalBW` | the square Berlekamp–Welch matrix over `𝔽[Z]`: `natDegree_det_le_of_cols` (determinant degree from a designated set of heavy columns), `bwMatrix` and its kernel dictionary, `deg_Z det ≤ ℓ(t+1)` and the same for every adjugate entry, and `exists_kernel_of_det_eq_zero` | ✅ proved |
 | `Proxigap.CurveUniqueDecoding` | **curve correlated agreement at the full unique-decoding radius `δ_min/2`.** `exists_curve_correlated_agreement`: for `k + 2t ≤ n` and more than `(k+2)·ℓ(t+1) + ℓ` challenges folding to at most `t` errors (`t` attained), all `ℓ+1` coefficient words agree with one codeword tuple off `≤ t` positions. **No factor `ℓ` in the radius** — the folding factor is paid for in the constant only. One row short of square, squared up by a *duplicated row* (so `det = 0` is free); corank is exactly `1` at the challenge attaining the maximum error count, so no pigeonhole is needed | ✅ proved |
 | `Proxigap.CurveUDCard` | the `δ_min/2` card for `RS[𝔽,L,k]`: `card_le_of_forall_curveCloseTo_uniqueDecode`, `curveCAErrorLE_uniqueDecode`, `curvePGErrorLE_uniqueDecode`, `curveBatchSoundnessLE_RS_fullRadius`, and `radius_of_lt_half` (the hypothesis `k + 2⌊δn⌋ ≤ n` **is** `δ < δ_min/2`). At `ℓ = 1` this is the **line** chain at `δ_min/2`: `caErrorLE_RS_fullRadius` (equal radii, no proximity loss), `pgErrorLE_RS_fullRadius`, `batchSoundnessLE_RS_fullRadius` — Construction 6.9 above the `δ_min/3` band of `ProximityGap`. Cards: **`KoalaBear.curve_batch_soundness_fold16_fullRadius`** (folding factor 16 at `δ = 1/4`, more than **8×** the elementary card's `δ_min/17`, error `32685/q ≈ 2⁻¹⁶`), **`KoalaBear.batch_soundness_fullRadius`** (two words at `δ = 1/4`, 48% past `δ_min/3`, `2179/q ≈ 2⁻²⁰`), **`F97.batch_soundness_above_third`** (`k = 4`, `δ = 1/3 > δ_min/3`, `67/97`). Constant `O(ℓke)`, so weak over small fields | ✅ proved |
+| `Proxigap.CurveSharpLimit` | **the sharp constant `ℓ(⌊δn⌋+1)` does not survive to `δ_min/2`** — a machine-checked counterexample on the smooth domain `μ₄ ⊆ 𝔽₉₇` at `k = 2`, `δ = 1/4`. `δ < δ_min/2 = 3/8` (inside the full radius) but `(ℓ+2)δ = 3/4 = δ_min` (just outside the elementary band); the tuple `u₀=(0,0,0,1)`, `u₁=(0,0,1,1)` is **far** yet **four** challenges carry the curve into the code, against `ℓ(⌊δn⌋+1)=2`. `sharp_constant_fails_at_full_radius`, `curveCAErrorGE_four`. The error position *moves with the challenge*, which is what a fixed codeword curve cannot do — so the `k`-factor of `CurveUDCard` is not pure slack. Standard axioms, no `native_decide` | ✅ proved |
 | `Proxigap.BerlekampWelch` | **Berlekamp–Welch correctness, field-generically** — `IsBW`, the locator pair, and `bw_cross` (any two BW pairs cross-multiply, needing only `dN + e < \|pts\|`), hence `bw_eq_mul_of_locator` (a decodable word forces every BW pair to decode) and `bw_eq_bwLocator_mul` (**the BW kernel has dimension `e − t + 1`**, `t` = true error count). Not in mathlib. The prerequisite for the `δ_min/2` route of [BCIKS20] §4.3, now carried out in `CurveUniqueDecoding`; see `notes/DELTA_MIN_HALF_REACHED_20260829.md` | ✅ proved |
 | `Proxigap.CorankOne` | `adjugate_ne_zero_of_ker_le_one`: a square matrix over a field whose kernel is at most one-dimensional has a **nonzero adjugate** — i.e. some `(n−1)×(n−1)` minor is nonzero. Mathlib has the easy direction (`Matrix.exists_mulVec_eq_zero_iff`) but nothing relating rank to minors; this is what turns `det = 0` into a kernel vector with *controlled entry degrees*. Proved by a hyperplane argument, no submatrix bookkeeping | ✅ proved |
 | `Proxigap.ListToMCA` | [GYXK26](https://arxiv.org/abs/2607.10572) list near `y` ⇒ `MCAErrorGE`. Proved: append + spike, collision averaging `exists_eval_spread`, `mcaErrorGE_of_rs_append_spread`, same-length puncture-and-append `exists_mcaErrorGE_of_rs_puncture_append`. Does **not** pin prize `ε_mca` on a fixed smooth domain | ✅ append + puncture |
@@ -150,9 +151,10 @@ and every `_sharp` variant), and the whole `δ_min/2` chain
 (`exists_curve_correlated_agreement`, `exists_curve_correlated_agreement_of_close`,
 `card_le_of_forall_curveCloseTo_uniqueDecode`, `curveCAErrorLE_uniqueDecode`,
 `curvePGErrorLE_uniqueDecode`, `curveBatchSoundnessLE_RS_fullRadius`,
-`Domain.Smooth.curveBatchSoundnessLE_fullRadius`, and the `ℓ = 1` line
+`Domain.Smooth.curveBatchSoundnessLE_fullRadius`, the `ℓ = 1` line
 specializations `caErrorLE_RS_fullRadius`, `pgErrorLE_RS_fullRadius`,
-`batchSoundnessLE_RS_fullRadius`)
+`batchSoundnessLE_RS_fullRadius`, and the refutation
+`Mu4.sharp_constant_fails_at_full_radius`)
 use only `propext`, `Classical.choice`, `Quot.sound`.  The 𝔽₉₇ headline, the
 protocol break `batch_soundness_one`, and `F97.batch_soundness_uniqueDecode`
 additionally trust the compiler for their `native_decide` certificates; the
@@ -341,12 +343,14 @@ external result is missing); **open** = doable, just not done.
 - **The sharp constant at the full radius.**  The *radius* question is
   closed: `CurveUniqueDecoding` / `CurveUDCard` reach `δ < δ_min/2` for every
   arity `ℓ` (`notes/DELTA_MIN_HALF_REACHED_20260829.md`).  What is open is
-  the *constant* there.  The proved value is `(k+2)·ℓ(e+1) + ℓ`;
-  `experiments/curve_full_radius_ud.py` measures the true extremum as
-  `ℓ·(e+1)` at **every** `e` in the full band, i.e. the sharp elementary
-  constant appears to survive all the way to `δ_min/2`.  Closing that gap
-  means removing the factor `k+2` — the interpolation nodes a challenge must
-  see simultaneously in the readout.
+  the *constant* there.  The proved value is `(k+2)·ℓ(e+1) + ℓ`.  The target
+  is **`O(ℓ·n)`** ([BCIKS20] Thm 1.5's shape) — **not** the elementary
+  `ℓ(e+1)`, which `Proxigap.CurveSharpLimit` **refutes** above the elementary
+  band.  Exhaustive search (`experiments/curve_sharp_constant_limit.py`)
+  shows `ℓ(e+1)` is attained exactly when `(ℓ+2)δ < δ_min` and is exceeded
+  immediately outside it, at `≈ ℓn`.  Closing the gap means removing the
+  factor `k+2` — the interpolation nodes a challenge must see simultaneously
+  in the readout.
 - **Koala Bear through Lemma 6.12.** `batchSoundnessGE_of_pairList` needs
   `0 < |Λ| < |𝔽|`; the Koala Bear list is `≫ |𝔽|`, so it cannot feed 6.12
   directly (F97 used the size-uncapped Lemma 6.13 route). A protocol break

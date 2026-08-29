@@ -245,9 +245,14 @@ Root import: [Proxigap.lean](../Proxigap.lean).
   (the route and the obstruction as first seen — **superseded**) and
   [`DELTA_MIN_HALF_REACHED_20260829.md`](DELTA_MIN_HALF_REACHED_20260829.md)
   (the two fixes, the ledger, the measurement).
-- Experiment: `../experiments/curve_full_radius_ud.py` — the measured extremum is
-  `ℓ(e+1)` at **every** `e` in the full band, so the proved constant is loose by
-  `≈ k`; what the route buys is the radius.
+- `../Proxigap/CurveSharpLimit.lean` — **the sharp constant `ℓ(⌊δn⌋+1)` REFUTED above
+  the elementary band**: a far tuple on `μ₄ ⊆ 𝔽₉₇` (`k=2`, `δ=1/4 < δ_min/2`) with
+  four good challenges against `ℓ(⌊δn⌋+1)=2`.  Standard axioms.
+- Experiments: `../experiments/curve_sharp_constant_limit.py` (**exhaustive**; the
+  dichotomy `(ℓ+2)δ < δ_min` ⟹ extremum `= ℓ(e+1)`, otherwise `≈ ℓn`) and
+  `../experiments/curve_full_radius_ud.py` (the earlier *sampled* run, whose
+  extrapolation to the whole band is retracted — see the correction banner in
+  `DELTA_MIN_HALF_REACHED_20260829.md`).
 
 ## 5. External primary sources (prize / coding)
 
