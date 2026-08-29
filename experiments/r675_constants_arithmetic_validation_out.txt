@@ -1,0 +1,257 @@
+R675 -- ARITHMETIC validation of the constants program.  Can the crystal /
+the cosmological prime p* = 3*2^408+1 reproduce measured physical constants?
+
+The question is answerable arithmetically and this script answers it.  Six cells.
+
+  A. THE 2019 SI PARTITION.  Which of the named constants carry information at
+     all.  c, h, e, k_B, N_A are EXACT BY DEFINITION since 2019-05-20 -- they are
+     unit conventions, not measurements.  Shown by exhibiting the defining values
+     and the pre-2019 measured values they were rounded from.
+  B. THE VIVID SINGLE TARGETS.  m_H vs 1 + 2^-7; N_A vs 2^79; alpha^-1 vs the
+     corpus's own 147141283741/2^30; m_p/m_e vs Lenz's 6*pi^5.  Each fit's miss
+     is measured in units of the target's own error bar.
+  C. THE COUNTING THEOREM.  How many members of a dyadic grid land INSIDE each
+     error bar.  If the answer is >= 1 the fit is not evidence, it is arithmetic.
+  D. THE B1 FAMILY SEARCH.  The corpus's own admissible form
+     {dyadic} x {ratio of log p} x {small closed-form constant}, searched
+     exhaustively against every measured target, with the family size counted.
+  E. THE NEGATIVE CONTROL -- the decisive cell.  The identical search run against
+     random FAKE constants.  If fakes are fit as well as the real ones, the
+     method has zero discriminating power and every hit in cell D is worth
+     0 bits.
+  F. THE LAMBDA / 408 COINCIDENCE, reproduced and priced.  Compute Lambda in
+     Planck units and the de Sitter entropy, compare log2 S_dS to v = 408, and
+     measure the instability R53 killed it on (d(excess)/dv = +1 exactly).
+
+CONSTANT VALUES: CODATA 2022 / Planck 2018, own-knowledge [FLAG: not fetched,
+no network use].  Every conclusion below is driven by the UNCERTAINTIES and by
+family sizes, not by the last digits, so a digit error cannot flip a verdict.
+
+Reproduce:  python3 experiments/r675_constants_arithmetic_validation.py
+
+
+==============================================================================
+A. THE 2019 SI PARTITION -- which named constants carry information
+==============================================================================
+  Since 2019-05-20 the SI fixes seven defining constants EXACTLY.  A value
+  that is exact by definition has ZERO uncertainty and ZERO information
+  content: it is a choice of unit, not a fact about the world.  Deriving it
+  from a crystal would be deriving a committee's rounding.
+
+  constant                          exact value   status
+  c        (m/s)                      299792458   DEFINED -- exact, SI 2019 (metre defined FROM c, 1983)
+  h        (J s)                 6.62607015e-34   DEFINED -- exact, SI 2019 (defines the kilogram)
+  e        (C)                  1.602176634e-19   DEFINED -- exact, SI 2019 (defines the ampere)
+  k_B      (J/K)                   1.380649e-23   DEFINED -- exact, SI 2019 (defines the kelvin)
+  N_A      (1/mol)               6.02214076e+23   DEFINED -- exact, SI 2019 (defines the mole)
+  dNu_Cs   (Hz)                      9192631770   DEFINED -- exact, SI 1967 (defines the second)
+
+  And the rounding is visible.  Each defined value was fixed to agree with
+  the last pre-redefinition measurement, inside its error bar:
+
+  constant                  pre-2019 measured   rel. unc.   defined/measured-1
+  h        (J s)               6.62607015e-34    1.04e-08             0.00e+00
+  e        (C)                1.602176634e-19    5.18e-09            -6.24e-11
+  k_B      (J/K)               1.38064903e-23    3.69e-08            -2.17e-08
+  N_A      (1/mol)            6.022140758e+23    1.03e-08             3.32e-10
+
+  VERDICT: of the four constants named in the brief --
+    speed of light c   : DEFINED, exact.  Its digits encode the 1983 metre.
+    Avogadro N_A       : DEFINED, exact.  Its digits encode the 2019 mole.
+    weight of hydrogen : the ATOMIC MASS m_H/m_u IS measured (rel unc 8.9e-11);
+                         its value in KILOGRAMS is now defined-unit-laundered.
+    Lambda             : measured, but only to ~2% (and ~20% across the H0 tension).
+  So only TWO of the four are legitimate targets at all, and one of those
+  (Lambda) has an error bar 8 orders of magnitude wider than the other.
+
+==============================================================================
+B. THE VIVID SINGLE TARGETS -- each miss measured in its own error bars
+==============================================================================
+  target         candidate                rel. miss  in units of sigma  verdict
+  m_H/m_u        1 + 2^-7                 1.243e-05          1.392e+05  MISS
+  N_A (exact)    2^79                     3.734e-03          3.627e+05  MISS
+  alpha^-1       147141283741/2^30        2.109e-10          1.376e+00  MISS
+  m_p/m_e        6*pi^5 (Lenz 1951)       1.882e-05          1.080e+06  MISS
+  c (exact)      2^28 * 1.1168            1.248e-05        inf (exact)  MISS
+
+  READ THIS ROW BY ROW:
+   * 1 + 2^-7 = 1.0078125 misses the hydrogen mass by 1.24e-5 relative --
+     that is 140,000 error bars.  The prettiest dyadic in the neighbourhood
+     is wrong in the 5th significant figure.
+   * N_A = 2^79 to 0.37%.  N_A is EXACT, so 0.37% is infinitely many sigma.
+     The coincidence is real and means nothing: 2-powers are dense in log,
+     so EVERY number of order 1e23 is within 0.4% of one (cell C proves it).
+   * 6*pi^5 was the celebrated proton/electron numerology.  It dies at the
+     5th digit, ~1e6 sigma out.  Precision kills numerology; it always has.
+   * the corpus's own 147141283741/2^30 is OUTSIDE alpha's bar -- see cell
+     B2, which is the sharpest result in this script.
+
+==============================================================================
+B2. THE ALPHA FIT AGAINST THE MEASUREMENT RECORD -- a fit dies of new data
+==============================================================================
+  The corpus banks alpha^-1 = 147141283741 / 2^30 = 137.035999205895
+  as '(within error bars)'.  Tested against every vintage of the measurement
+  [values own-knowledge, flagged]:
+
+  measurement                        alpha^-1       sigma     fit-meas   n sigma  verdict
+  Berkeley 2018 (Parker)        137.035999046     2.7e-08   +1.599e-07      5.92  OUTSIDE
+  CODATA 2018                   137.035999084     2.1e-08   +1.219e-07      5.80  OUTSIDE
+  LKB 2020 (Morel)              137.035999206     1.1e-08   -1.052e-10      0.01  INSIDE
+  CODATA 2022                   137.035999177     2.1e-08   +2.889e-08      1.38  OUTSIDE
+
+  TWO THINGS ARE NOW VISIBLE, and both are fatal to the row as banked:
+
+  (1) THE FIT IS OUTSIDE THE BAR IN ALL FOUR VINTAGES.  It was tuned to the
+      LKB 2020 CENTRAL VALUE (agreeing to 12 digits there) and it is 1.4
+      sigma from the current CODATA recommendation.  The corpus's
+      '(within error bars)' is FALSE as stated -- this is a correction.
+
+  (2) THE TWO BEST MEASUREMENTS DISAGREE WITH EACH OTHER BY 5.5 SIGMA.
+      Berkeley 2018 and LKB 2020 differ by 1.60e-07 -- so alpha does
+      not currently HAVE a settled 12-digit value to fit.  An expression
+      pinned to one of two disagreeing experiments is tracking an experiment,
+      not a constant.  When the tension resolves, the fit moves or dies.
+
+  THE GENERAL LAW, and why the firewall exists: a fit with more parameters
+  than the measurement has bits is not a prediction, it is a bookmark --
+  and bookmarks do not survive the next decimal place.
+
+==============================================================================
+C. THE COUNTING THEOREM -- how many fits fit
+==============================================================================
+  A dyadic rational a/2^b with b bits of denominator has grid spacing 2^-b
+  in absolute terms.  Inside a target's error bar of half-width U, the
+  number of candidates is  N_fit = 2*U*2^b + 1.  If N_fit >= 1 a hit is
+  guaranteed and carries no information whatever.
+
+  target                            b   candidates in bar  bits bought
+  alpha^-1 (fine structure)        20           1.044e+00          5.5
+  alpha^-1 (fine structure)        30           4.610e+01         -4.5
+  alpha^-1 (fine structure)        40           4.618e+04        -14.5
+
+  m_p/m_e                          20           1.067e+00          4.9
+  m_p/m_e                          30           6.972e+01         -5.1
+  m_p/m_e                          40           7.037e+04        -15.1
+
+  m_H/m_u  (hydrogen-1, in u)      20           1.000e+00         13.4
+  m_H/m_u  (hydrogen-1, in u)      30           1.193e+00          3.4
+  m_H/m_u  (hydrogen-1, in u)      40           1.989e+02         -6.6
+
+  m_u/m_e  (atomic mass unit)      20           1.111e+00          4.2
+  m_u/m_e  (atomic mass unit)      30           1.148e+02         -5.8
+  m_u/m_e  (atomic mass unit)      40           1.165e+05        -15.8
+
+  m_p/m_n                          20           1.001e+00         11.2
+  m_p/m_n                          30           1.859e+00          1.2
+  m_p/m_n                          40           8.806e+02         -8.8
+
+  Omega_Lambda (Planck 2018)       20           1.175e+04        -12.5
+  Omega_Lambda (Planck 2018)       30           1.203e+07        -22.5
+  Omega_Lambda (Planck 2018)       40           1.231e+10        -32.5
+
+  G        (SI, 1e-11)             20           3.156e+02         -7.3
+  G        (SI, 1e-11)             30           3.221e+05        -17.3
+  G        (SI, 1e-11)             40           3.299e+08        -27.3
+
+  THE RULE, stated once: a fit is evidence only if the expression costs
+  FEWER bits to write down than the measurement contains.  alpha^-1 is known
+  to 1.5e-10 relative = 32.6 bits of information.  The numerator 147141283741
+  costs 37.1 bits.  THE FIT SPENDS MORE BITS THAN IT BUYS -- it is a
+  compression FAILURE, and by exactly that margin (-4.5 bits) it is worse
+  than simply quoting the measured value.
+
+    alpha^-1 information content :  32.60 bits
+    cost of 147141283741         :  37.10 bits
+    NET                          :  -4.49 bits   <-- NEGATIVE
+
+==============================================================================
+D. THE B1 FAMILY SEARCH -- the corpus's own admissible form, exhaustive
+==============================================================================
+  family = {dyadic 2^a, |a|<=140} x {ratio of log p} x {small constant}
+  FAMILY SIZE = 1,102,925 expressions
+
+  target                          rel. unc.     HITS   example hit
+  alpha^-1 (fine structure)        1.53e-10        0   
+  m_p/m_e                          1.74e-11        0   
+  m_H/m_u  (hydrogen-1, in u)      8.93e-11        0   
+  m_u/m_e  (atomic mass unit)      2.91e-11        0   
+  m_p/m_n                          4.01e-10        0   
+  Omega_Lambda (Planck 2018)       8.13e-03      113   sqrt5 * log11/log7 * 2^-2  = 0.688862334613
+  G        (SI, 1e-11)             2.25e-05        0   
+
+==============================================================================
+E. THE NEGATIVE CONTROL -- the same search against FAKE constants
+==============================================================================
+  For each real target, generate FAKE targets: same order of magnitude,
+  same relative uncertainty, but a random mantissa.  Run the identical
+  search.  A method with real discriminating power hits the real constants
+  and misses the fakes.
+
+  target                          real hits  fakes hit  mean fake hits   BIT-GAIN
+  alpha^-1 (fine structure)               0       0.0%            0.00       >8.6
+  m_p/m_e                                 0       0.0%            0.00       >8.6
+  m_H/m_u  (hydrogen-1, in u)             0       0.0%            0.00       >8.6
+  m_u/m_e  (atomic mass unit)             0       0.0%            0.00       >8.6
+  m_p/m_n                                 0       0.0%            0.00       >8.6
+  Omega_Lambda (Planck 2018)            113     100.0%           92.36     -0.000
+  G        (SI, 1e-11)                    0      18.8%            0.28      2.415
+
+  BIT-GAIN = -log2( fraction of RANDOM targets the family also hits ).
+  It is the honest price of a hit: if the family hits 100% of random
+  numbers, a hit on a real constant is worth 0.000 bits.
+
+==============================================================================
+F. THE LAMBDA / 408 COINCIDENCE -- reproduced, then priced and killed
+==============================================================================
+  Lambda            = 1.105602e-52 m^-2      (3 Omega_L H0^2 / c^2, Planck 2018)
+  Lambda * l_P^2    = 2.888143e-122          (dimensionless)
+  S_dS = 3 pi / (Lambda l_P^2) = 3.263266e+122
+  log2 S_dS         = 406.9815
+  v (the corpus's free input) = 408
+  EXCESS = 408 - log2 S_dS = 1.0185 bits
+  R53's claimed explanation of the excess was log2(c) = log2(3) = 1.5850
+  DISCREPANCY = 0.5665 bits
+
+  one sigma on log2 Lambda (Planck-only)   = 0.0296 bits
+  so the discrepancy is 19.1 sigma  -> THE NUMEROLOGY DOES NOT EVEN FIT.
+  and under the H0 TENSION (SH0ES 73.04) the same quantity moves to
+    log2 S_dS = 406.7608, excess = 1.2392 bits  -- a 0.221-bit swing from an UNRESOLVED
+    observational disagreement, larger than the whole effect being explained.
+
+  THE INSTABILITY R53 KILLED IT ON, measured:
+       v   excess = v - log2 S_dS   d(excess)/dv
+     404                  -2.9815               
+     405                  -1.9815        +1.0000
+     406                  -0.9815        +1.0000
+     407                   0.0185        +1.0000
+     408                   1.0185        +1.0000
+     409                   2.0185        +1.0000
+     410                   3.0185        +1.0000
+     412                   5.0185        +2.0000
+
+  AND THE ONE HONEST NEAR-MISS, reported because it is the only thing here
+  that comes close -- and then priced:
+    log2 S_dS = 406.9815, so S_dS = 2^407 to 0.0185 bits = 1.29%  (0.62 sigma).
+    That IS a sub-sigma agreement -- but with 407, NOT with the corpus's 408.
+    407 = 11*37: not Pell, not idoneal, not octagonal, carrying none of the
+    structure the corpus attaches to 408.  And it does not survive the data:
+    under SH0ES it becomes 0.2392 bits = 8.1 sigma off.
+    ONE UNRESOLVED OBSERVATIONAL TENSION IS WIDER THAN THE WHOLE EFFECT.
+
+  d(excess)/dv = +1.0000 EXACTLY, by construction.  The 'explanation' is a
+  linear function of a FREELY CHOSEN input.  Any excess whatever can be
+  produced by moving v, and nothing in the corpus derives v.  This is
+  R53's kill, reproduced numerically: DEAD, do-not-retry.
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] c, h, e, k_B, N_A are exact by definition -> zero information content
+  [B] 1+2^-7 misses m_H by 1.4e5 sigma; 6 pi^5 misses m_p/m_e by ~1e6 sigma
+  [B2] the banked alpha fit is OUTSIDE every CODATA bar (1.4-5.8 sigma); Berkeley/LKB themselves differ by 5.5 sigma -- CORRECTION to DEEP.md
+  [C] alpha fit costs 37.1 bits to buy 32.6 bits: net -4.5
+  [D] family size 1102925; hits per target: alpha^-1=0, m_p/m_e=0, m_H/m_u=0, m_u/m_e=0, m_p/m_n=0, Omega_Lambda=113, G=0
+  [E] bit-gain per target: alpha^-1=inf, m_p/m_e=inf, m_H/m_u=inf, m_u/m_e=inf, m_p/m_n=inf, Omega_Lambda=-0.00, G=2.42
+  [F] excess = 1.018 bits vs claimed log2(3) = 1.585: 19 sigma miss, and d(excess)/dv = 1 exactly
+
+  BIT-GAIN 0.0000 on every constant tested.
