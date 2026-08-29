@@ -79,6 +79,33 @@ history; carry form of the transfer lemma), R637 (layer-3 parity split), R639 (*
 of B170/B172's terminal system"** — the commit says so), R654 (`e_j = P² + xQ²`), R673 ((EX), the
 carry-free elimination). *Verification:* R673 — (I), (II) and (EX) exact on all 656 census children.
 
+## 2½. STRUCTURAL FACTS — what constrains any proof
+
+These are not steps of the argument; they are properties of the problem that decide what *kind* of
+argument can work. Several were paid for with failed rounds.
+
+1. **Coherence — "failure never descends"** `[T]`. A collision projects to a collision (as a
+   multiset) at every coarser conductor. So solutions are **paths** down the tower, the coarse gate
+   is a *complete* filter, and proving at the smallest object is licensed rather than approximate.
+2. **Binding** `[T]`. The merge determines its children (preimage rigidity: full targets are
+   unique-or-empty); addresses **are** the merge history — nothing assigns them independently.
+3. **Products are transparent** `[T]`. Only sums can die (Eisenstein): the first mortal sum is the
+   rung-3 seam, which closes rungs `1, 2, m` in-frame.
+4. **A shared prefix is free** `[T]`. Single-ball configurations reduce to a smaller conductor;
+   there are no deep siblings.
+5. **Zero entropy ⟹ classification** `[T]`. The ⟨3⟩ sampler has no entropy and batching is
+   provably unavailable, so soundness cannot be amplified. **The proof must be an enumeration** —
+   that is a theorem about the setting, not an apology for the method.
+6. **Three proof-space filters.** Any candidate proof must pass: **Galois equivariance** (offset
+   equivalence); **the consistency theorem** — *identities pin but never refute*, so a derivation
+   that only re-expresses the equation can never close it; **matchability parity**.
+7. **TieMin depth** `[T]`. `v = 2·min + [tie]` — ties cost exactly one step; all opacity is the
+   2-divisibility of integer coordinates.
+8. **The digit ladder is a decision procedure, not a proof** `[T]`. It is exact but circular: its
+   termination is equivalent to the theorem, so **one inequality must be injected from outside**.
+   Both executioners do exactly that — exact LTE at 2, and the ε / orbit-sum obstruction.
+
+
 ---
 
 ## 3. THE OPERATOR `Ψ` — one object, four names
@@ -102,6 +129,13 @@ bracket as the cross-carry system, since both come from splitting a set and coun
 > `= min{ v(c(u)), 2^{v₂(v(d))}, v(e₂+1), v(e₁) }` (four quantized terms).
 
 *This is R664's precision-window ledger, derived from the operator instead of assembled per family.*
+
+**The unit equation and the ruler law** `[T]`. `σ₃(w) = w·τ` with `τ = 1+x+x²`, so
+`Λ(f) := σ₃(f)/f = τ^{v(f)}·σ₃(u)/u` is **always a unit** (σ₃ preserves depth), and
+> `v(τ^d − 1) = 2^{v₂(d)}` — **the coboundary digit law**, the ruler.
+
+This is the depth stamp in the gain formula above, and the reason every reachable depth is a
+2-power: the operator can only step by ruler amounts.
 
 **Flow** `[M]`: under folding `e₁ → 0`, `e₂ → 1`, so `Ψ ⟶ σ₃ + 1 = c`, the ⟨3⟩-coboundary — one
 fixed point for every family.
@@ -182,6 +216,28 @@ L2 folded `e₂` = one odd half-block monomial — *the anchor*, and this **is**
 bottom; L3 the folded carry is eventually constant in `h` (stable value + finitely many transients).
 
 *Provenance:* R655–R661, R670, R671, R672, R676.
+
+## 5½. CLOSED FAMILIES — the coverage table
+
+What is already proved safe, and by which certificate. This is the useful complement to §7: what
+completeness still has to reach.
+
+| family | certificate | scope |
+|---|---|---|
+| **horizon** (max mass, one point per antipodal pair) | negation involution + Lucas on the all-ones word | **every index, every conductor** `[T]` |
+| arcs / intervals shorter than `h/j` | wrap lemma; Kummer carry | every conductor `[T]` |
+| single-ball (shared prefix) | conductor reduction | every conductor `[T]` |
+| products; rungs `1, 2, m` | Eisenstein transparency | every conductor `[T]` |
+| coset ⊔ Gaussian pair | support argument one fold coarser (R661) | every conductor `[T]` |
+| parity class ⊔ pair (**branch A**) | mod 2: pushdown · mod 3: étale + wrap (four lines) | every conductor `[T]` |
+| δ-odd sporadic family | `W₂` tower certificate `(εV, εW) ≠ (0,0)` | every conductor `[T]` |
+| invariant stratum (all orbit unions) | anchor law + root certificate | κ ≤ 8 exhaustive `[T]`; all κ by transport `[T]` |
+| **the entire `h = 32` census — all 656** | one half-size pushdown test | `h = 32` `[T]`, brute-force validated |
+| records `j = 5, 7, 9` | exhaustive census + digit-block kill (1/2/3 blocks) | `h = 32` `[T]` |
+
+**Not covered:** dense configurations at large conductor outside the classified menu — i.e.
+exactly completeness (§7).
+
 
 ---
 
