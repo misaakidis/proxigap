@@ -1,0 +1,229 @@
+C020 -- THE CALIBRATION RETRACTION.
+
+R228 already adjudicated the chain this session built its headline on, and graded
+it CALIBRATION.  The verdict was banked on 2026-08-04 and no round of C001-C019
+cites it.  This round applies it: what falls, what survives, and the consult
+failure stated as an integer rather than an apology.
+
+  A. THE CITE, AND THE CONSULT GAP -- measured, not confessed.
+  B. THE RESIDUAL, RECOMPUTED FROM SCRATCH, and arrow two reproduced.
+  C. WHAT C012 ACTUALLY MEASURED -- three statements it fused, separated.
+  D. THE RETRACTION SCHEDULE.
+  E. WHAT SURVIVES -- including one independent reproduction we did not know was one.
+
+Reproduce:  python3 experiments/c020_the_calibration_retraction.py
+
+
+==============================================================================
+A. THE CITE, AND THE CONSULT GAP
+==============================================================================
+  R228 (ROUTES.md 44176), verbatim, dated 2026-08-04:
+
+    'the verdict is CALIBRATION, and the provenance is not merely plausible but
+     WRITTEN DOWN IN TWO BANKED ARROWS: S_dS ~ 10^122 -> (log2, one significant
+     digit, nats-read-as-bits) -> v = 405 -> (the least prime at that depth
+     overshoots) -> v = 408.  The constants map already carries the row
+     "de Sitter entropy S_dS ~ 2^405 | boundary dimension n | RECIPE" and R54
+     already priced it "an INPUT. 0 bits", so the "match across 122 orders" is a
+     ROUND TRIP THROUGH THE MODEL'S OWN INPUT, not a prediction.'
+
+  R54's price, verified independently at ROUTES.md:11675:
+
+    'de Sitter entropy S_dS <-> n       RECIPE           an INPUT. 0 bits'
+
+  R228 item a2, which is the mandatory part:
+
+    'v = 408 IS TWO BANKED STEPS DOWNSTREAM OF THE HOLOGRAPHIC NUMBER ... this is
+     not even a fit with free parameters, because THE PARAMETER WAS SET FROM THE
+     COMPARAND.  THE CALIBRATION ROW IS BANKED SO THAT NO FUTURE ROUND QUOTES THE
+     MATCH AS EVIDENCE.'
+
+  C012, C017 and C019 are that future round.  Three of them.
+
+  C-rounds scanned (C001-C019): 19
+  distinct R-numbers cited across them: 38
+
+  adjudication round        cited by any C-round?
+  R224                                      False
+  R227                                      False
+  R228                                      False
+  R229                                      False
+  R230                                      False
+  R55                                       False
+  R72                                       False
+
+  MISSED: 7 of 7  -> ['R224', 'R227', 'R228', 'R229', 'R230', 'R55', 'R72']
+
+    C012 mentions 'calibrat'     : False
+    C012 mentions 'R53'          : False
+    C012 mentions 'R54'          : False
+    C012 mentions 'RECIPE'       : False
+    C012 mentions 'INPUT. 0 bits': False
+    C012 mentions '405' on 1 line(s), and they are:
+        for cand in (405, 406, 407, 408, 409, 410, 411):
+      -- i.e. as a sweep candidate only, never as the calibration's
+         search depth.  The recipe's 405 is a DIFFERENT 405.
+
+  SO THE FAILURE IS NOT A JUDGEMENT DISAGREEMENT.  The corpus's own
+  discipline is 'a citation is not an audit' (R108); here there was not
+  even a citation.  C012 rebuilt the calibration chain at higher
+  precision without meeting the row that prices it at zero.
+
+==============================================================================
+B. THE RESIDUAL, RECOMPUTED -- and arrow two reproduced
+==============================================================================
+  R228 item b decomposes the headline '~1.6 across 122 orders' into four
+  terms.  Recomputed here from the raw figures, not quoted:
+
+    S_dS  = 2.90e+122 nats  = 4.18e+122 bits
+    true implied v = log2(S_bits)            = 407.340
+    banked v                                 = 408
+
+    term                                       value
+    order-of-magnitude truncation (1e122)     -1.536
+    nats-read-as-bits slip                    -0.529
+    floor 405.28 -> 405                       -0.275
+    least-prime overshoot 405 -> 408          +3.000
+                                           ---------
+    SUM                                       +0.660
+    residual 408 - true v                     +0.660
+    match: True
+
+    2^0.660 = 1.580  <-- 'the ~1.6 headline factor'
+
+  THREE BOOKKEEPING ERRORS AND ONE NUMBER-THEORETIC ACCIDENT THAT NEARLY
+  CANCEL.  No physical content whatever.
+
+  R228 item b2 forbids quoting it as one number.  The range, recomputed:
+
+     S_dS (nats)   factor  residual in v
+        2.6e+122    1.762          0.817
+        2.9e+122    1.580          0.660
+        3.1e+122    1.478          0.564
+
+    HONEST FORM: a factor 1.48-1.76, a residual 0.56-0.82 in v.
+
+  ARROW TWO, REPRODUCED INDEPENDENTLY.  R228 says the search depth was
+  405 (set from S_dS) and v was READ OFF the prime the search returned.
+  Running that search here:
+
+    least prime = 1 mod 2^405 : c = 24, p = 24*2^405 + 1
+    its 2-adic valuation      : v_2(p-1) = 408
+    equals 3*2^408 + 1        : True
+
+    ARROW TWO REPRODUCED: the search at depth 405 returns a prime whose
+    2-part is 408.  THE OVERSHOOT IS ARITHMETIC, NOT PHYSICAL.
+
+  AND R228 item b3, which cuts against the banked comparand: the surface-
+  mode count n/2 = 2^407 sits CLOSER to S_dS than n = 2^408 does.
+    n   = 2^408: factor 1.580, |log2| = 0.660
+    n/2 = 2^407: factor 0.790, |log2| = 0.340
+    THE BETTER MATCH IS A DIFFERENT COMPARAND.
+
+==============================================================================
+C. WHAT C012 ACTUALLY MEASURED -- three statements, separated
+==============================================================================
+  C012's arithmetic is fine.  Its error is that it fused three claims of very
+  different standing into one headline.  Separated:
+
+   (i)   408 is CONSISTENT with S_dS at 0.86 sigma.
+         STANDS.  This is a true statement about two numbers.
+
+   (ii)  the measurement SELECTS 408 among integers, neighbours at 46 sigma.
+         STANDS, but only as a CONSISTENCY INTERVAL.  It says no other integer
+         is compatible; it does not say the datum chose this one.
+
+   (iii) the measurement is an INDEPENDENT DETERMINATION of v.
+         DIES.  v is two banked steps downstream of the same datum (R228 a2).
+         The parameter was set from the comparand.
+
+  AND THE SHARP POINT, which is worse for C012 than a simple restatement: C012
+  differs from the 2026 recipe in three ways -- it divides by ln 2 (fixing the
+  units slip), it uses modern Lambda rather than one significant digit, and it
+  adds the k = 1 offset.  Every one of those is an IMPROVEMENT to the recipe.
+
+  So C012 is not a second channel that happens to agree.  It is a HIGHER-PRECISION
+  RE-DERIVATION OF THE CALIBRATION INPUT, and its honest name is a consistency
+  check of a calibration.
+
+  Numerically: the recipe's own corrected value is v = 407.340;
+  C012 reported v = 407.98 +- 0.02.  The two differ by 0.640 in v --
+  which is the k = 1 offset (0.64 ~ 1 minus the residual), not new information.
+
+==============================================================================
+D. THE RETRACTION SCHEDULE
+==============================================================================
+
+  C012  'the measurements select the integer depth 408 UNIQUELY'
+      -> DOWNGRADED to: the measurements are CONSISTENT with 408 and exclude other integers; they do not select it, because v was set from this datum.
+
+  C012  'validated from established SI measurements'
+      -> DOWNGRADED: the SI chain is a re-derivation of a banked INPUT. R54's price on that row is 0 bits and it governs.
+
+  C017  'the identification closes on v = 408'
+      -> RESTATED: it closes on the depth already set from S_dS. Uniqueness removes the landscape; it does not remove the round trip.
+
+  C019  the T-1 audit's '-2.9 bits' price
+      -> MAY NOT BE QUOTED. R228 item d2: pricing a calibrated quantity as though it were a coincidence 'REPORTS A SIGNIFICANCE THAT DOES NOT EXIST'. The actual price is R54's: AN INPUT, 0 BITS.
+
+  C013  'every count is a horizon-scale quantity'
+      -> WRONG REASON. H2's Landauer invoice, S_obs ~ 10^104 and the CMB extinct-mode count are all independent of the Hubble scale; they are blocked by R132/R166's (n,t) freedom and by missing rendering maps. C013's CONCLUSION may survive; its stated reason does not.
+
+  C014  the falsification schedule
+      -> SURVIVES AS WRITTEN but changes meaning: R1-R4 now test a calibration's self-consistency, not a prediction's truth.
+
+  NOTE WHAT IS NOT RETRACTED: no arithmetic. Every number C012, C017 and
+  C019 computed is correct. What was wrong was their TYPE.
+
+==============================================================================
+E. WHAT SURVIVES
+==============================================================================
+  UNTOUCHED, because it is pure algebra and never depended on 408:
+    C005  the deficit theorem: |ker phi| = 2, deficit exactly one bit, three
+          coincident routes (fold image = antipodal quotient = even sector),
+          verified v = 1..12 exhaustively and at v = 408 by orders.
+    C006  the adjoint theorem: T* is pullback along z -> z^2, so S*S = P_even and
+          SS* = I; P_even idempotent, so the deficit saturates.
+    C007  parity forced; c = 1 fails unless v is a 2-power; covering congruences;
+          and the KoalaBear kill-test that withdrew minimality's engineering
+          grounding.
+    C017 B the time-independence argument disqualifying the apparent and particle
+          horizons BY TYPE.
+
+  UNTOUCHED, because they are NEGATIVE results that never needed 408 to be a
+  prediction:
+    C013's obstruction (conclusion), C015's mapping table, C018's contract and
+    its seven acceptance tests.
+
+  AND ONE THING THIS SESSION DID WITHOUT KNOWING IT WAS DOING IT.  R228 item a4
+  cites R134's null model on 408's numeral properties, verbatim:
+
+    'R134's null model priced the idoneal/Pell/octagonal conjunction as AN
+     ORDINARY EVENT (408 scores 3 of 29 lists, 60 numbers score >= 3, 408 ranks
+     52nd of 1000)'
+
+  C008 ran that null independently, without citing R134, on a different family
+  list and a different range -- and got the same verdict:
+
+    C008: 408 scores 3 of 39 families, ranks 127th of 4096, 196 integers score
+          at least as high.  'THE COLLECT-BY-NUMERAL LAW BITES.'
+
+  Two independent constructions, same conclusion.  That is the one place in this
+  session where not having read the corpus produced a genuine replication instead
+  of a duplication -- and it is worth banking as such.
+
+  THE STANDING AFTER THIS ROUND:
+    p* = 3*2^408 + 1   a banked, certified arithmetic object.  Unchanged.
+    c = 3              DERIVED (R131), up to the minimality tie-break (C007).
+    v = 408            UNDERIVED (R131/R122) and CALIBRATED (R228) -- and per
+                       R228 a3 those are 'the same joint seen from two sides'.
+                       The datum it was calibrated against is now named: S_dS.
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] 7 of 7 adjudication rounds cited by NO C-round (['R224', 'R227', 'R228', 'R229', 'R230', 'R55', 'R72']); C012 never mentions calibration, R53, R54 or the RECIPE row, and its only '405' is a sweep candidate, not the recipe's depth
+  [B] residual recomputed from scratch: -1.536-0.529-0.275+3.000 = +0.660, matching 408 - 407.340; arrow two reproduced (search at 405 returns 3*2^408+1, v_2 = 408); and 2^407 is the closer comparand
+  [C] C012's (i) consistency and (ii) interval STAND; (iii) independent determination DIES -- C012 is a higher-precision re-derivation of the calibration input, not a second channel
+  [D] 6 retractions: C012 x2 downgraded, C017 restated, C019's -2.9 bits may not be quoted (R228 d2), C013's reason wrong, C014 survives with changed meaning; NO arithmetic retracted -- only types
+  [E] C005/C006/C007 and C017's type argument survive (pure algebra); the negative results survive; C008 independently REPLICATED R134's null on 408's numerals; standing: p* banked, c derived, v underived AND calibrated
