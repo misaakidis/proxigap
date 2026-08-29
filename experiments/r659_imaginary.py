@@ -2,11 +2,15 @@
 # boolean/duadic ring; why its sporadics CANCEL when seen from the origin; and how one rung below
 # the horizon explains them.
 #
-#  LEVEL CONVENTION (settled against the corpus).  R447: "the horizon is the Merkle root; the
-#  origin is the leaf side"; CHAIN_PAPER 618: "one fold carries the horizon end to the origin end";
-#  item 55: "Verifying = horizon -> origin" is the rigid direction.  The configuration/words are
-#  given at the HORIZON, so the starting conductor is LEVEL 0 = the horizon, and each (1+i) fold
-#  is one rung TOWARD THE ORIGIN.
+#  LEVEL CONVENTION -- CORRECTED.  An earlier draft leaned on R447 / item 55 ("the horizon is the
+#  Merkle root; the origin is the leaf side").  That is NOT safely banked: the corpus uses "horizon"
+#  in incompatible senses -- item 57 folds ONTO the horizon (coarse end), R586 calls the horizon
+#  "the all-leaves-occupied tree" (fine end), item 280 distinguishes the ROOT tree from the HORIZON
+#  tree, and R447's line is a mid-round metaphor on the RUNG axis.  Stated without the word:
+#        LEVEL 0 = the full domain mu_h (h cells, finest resolution), where the words are given;
+#        each (1+i) fold MERGES antipodal cells, mu_h -> mu_{h/2}: one level COARSER.
+#  The ladder runs fine -> coarse.  The ORIGIN VIEW is unaffected and unambiguous (CHAIN_PAPER 22,
+#  "sums of roots of unity vanish about the origin"): seen from the origin = the SUM = eps.
 #
 #  THE COMPLEX STRUCTURE.  tau := multiplication by x^{h/2}.  Since h/2 is a 2-power,
 #  x^{h/2} = 1 + w^{h/2}, so tau - 1 = w^{h/2} and (tau-1)^2 = w^h = 0: mod 2 the "complex"
@@ -20,7 +24,7 @@
 #  The Gaussian sporadics are exactly those with eps(F) = 0: THEY CONTRIBUTE ZERO -- they cancel
 #  from the origin, which is precisely why R656's origin certificate misses them.
 #
-#  ONE RUNG BELOW EXPLAINS THEM.  I ~ R_{h/2} via g -> g/w^{h/2}, so the same origin view, applied
+#  ONE FOLD COARSER EXPLAINS THEM.  I ~ R_{h/2} via g -> g/w^{h/2}, so the same origin view, applied
 #  one rung below, sees what the horizon could not: eps(g/w^{h/2}) = digit_{h/2}(g).  Operationally
 #  the real projection pi (= R658's (1+i) descent) resolves every one of them.
 #
@@ -184,15 +188,15 @@ for h in (8, 16, 32):
         F = sum(1 << i for i, c in enumerate(E[3]) if (c // 2) % 2)
         Ps = lambda d: sig3(d, h) ^ mul2(a, mul2(d, d, h), h) ^ mul2(b, d, h)
         rows = [Ps(1 << s) for s in S]
-        if dig(F, 0, h) == 1: res['(i)  ORIGIN at the horizon      eps(F) = 1'] += 1; continue
+        if dig(F, 0, h) == 1: res['(i)  ORIGIN at level 0          eps(F) = 1'] += 1; continue
         nz = [r for r in rows if r]; vr = min(val(r, h) for r in nz) if nz else h
-        if F != 0 and val(F, h) < vr: res['(ii) depth at the horizon       v(F) < nu'] += 1; continue
+        if F != 0 and val(F, h) < vr: res['(ii) depth at level 0           v(F) < nu'] += 1; continue
         if not in_span([pi(r, h) for r in rows], pi(F, h))[0]:
-            res['(iii) ONE RUNG BELOW           real projection pi'] += 1; continue
+            res['(iii) ONE FOLD COARSER          real projection pi'] += 1; continue
         res['UNCERTIFIED'] += 1
     assert res['UNCERTIFIED'] == 0
     print(f"   h={h:3d}: {len(CEN[h]):4d} survivors")
     for k, v in sorted(res.items()): print(f"          {v:4d}  {k}")
 print("   Every Boolean survivor is certified: 4/4, 40/40, 656/656.  View (i) is R656's theorem;")
-print("   view (iii) is exactly the (1+i) descent -- the origin looking up from one rung below.")
+print("   view (iii) is exactly the (1+i) descent -- the origin view one fold coarser.")
 print("\n" + "=" * 78); print("all assertions passed"); print("=" * 78)

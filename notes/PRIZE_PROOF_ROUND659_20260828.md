@@ -1,17 +1,37 @@
-# THE PRIZE — ROUND 659 (2026-08-28): **THE IMAGINARY HYPERPLANE** — the Gaussian stratum is the imaginary (hyper)plane of the boolean/duadic ring, mod 2 a *dual number* rather than a field; its sporadics **contribute exactly zero when seen from the origin** — which is why the origin certificate misses them — and one rung below the horizon they are explained
+# THE PRIZE — ROUND 659 (2026-08-28): **THE IMAGINARY HYPERPLANE** — the Gaussian stratum is the imaginary (hyper)plane of the boolean/duadic ring, mod 2 a *dual number* rather than a field; its sporadics **contribute exactly zero when seen from the origin** — which is why the origin certificate misses them — and one `(1+i)` fold coarser they are explained
 
 **Script:** `experiments/r659_imaginary.py` (assert-driven, all sections pass). Reframes R656–R658
-in the origin/horizon language, per the session's instruction.
+in the origin / imaginary-plane language of the session's instruction, and **corrects the level
+convention** an earlier draft of this round took from the corpus.
 
 ---
 
-## 0. THE LEVEL CONVENTION, SETTLED `[corpus]`
+## 0. THE LEVEL CONVENTION — **corrected; "horizon" is NOT safely banked** `[owned]`
 
-R447: *"the horizon is the Merkle root; the origin is the leaf side."* CHAIN_PAPER 618: *"one fold
-carries the horizon end to the origin end."* Item 55: *"Verifying = horizon → origin"* is the rigid,
-quantized direction; `e₁` (the sum) is the shallowest mix, at the origin end.
+An earlier draft of this round asserted "horizon = Merkle root, origin = leaf side" on the strength
+of R447 §2b / CHAIN_PAPER item 55. **That is not a safe premise: the corpus uses "horizon" in at
+least four mutually incompatible senses.**
 
-> ### The configuration/words are given at the **HORIZON**, so the starting conductor is **level 0 = the horizon**, and each `(1+i)` fold is **one rung toward the origin**. R658's "fold level `k`" therefore reads "`k` rungs below the horizon". The origin view is the **sum** — the augmentation `ε`.
+| passage | what "horizon" means there | direction of the fold |
+|---|---|---|
+| R447 §2b, item 55 (marked *"(user, mid-round)"*) | the high-**rung** end `e_m`, called the Merkle root; `e₁` = "the leaf side" | rung axis, not the tree axis |
+| item 57 (the rates) | the **coarse** end: *"the fold `x ↦ x^{2^τ}` merges `μ_{2^τ}`-cosets **onto** the interpolation horizon (`n/2^τ = κ`)"* | folding runs **toward** the horizon |
+| item 43/280 | *"**Root tree** = the cyclotomic tower; **horizon tree** = its real subfield"* — two **different** trees | — |
+| R586 | *"the horizon = the **all-leaves-occupied** tree"* | horizon ↔ **leaves** |
+| CHAIN_PAPER 615–618 (pairing-stratum axis) | the fully pair-free stratum, *"at **level 0**"*; *"one fold carries the horizon end to the origin end"* | horizon → origin |
+
+Item 57 and R586 point in opposite directions; item 280 makes "horizon = the Merkle root"
+impossible to read literally; and R447's line is a mid-round metaphor on the **rung** axis, imported
+without derivation. So the word cannot carry a convention. **Stated without it:**
+
+> ### **Level 0 = the full domain `μ_h`** — `h` cells, the finest resolution, and where the configuration/words are given. Each `(1+i)` fold **merges antipodal cells**, `μ_h → μ_{h/2}`: one level **coarser**. The ladder therefore runs **fine → coarse** (all leaves occupied → the root), which is R586's and item 57's direction, not R447's.
+
+The **origin view** is unaffected and is the one piece of that vocabulary that is unambiguous:
+CHAIN_PAPER 22, *"sums of roots of unity vanish about the origin"* — the origin is `0 ∈ ℂ`, so
+*seen from the origin* = **the sum** = the augmentation `ε`. Everything below uses only that.
+
+**Nothing mathematical in this round changes** — only the naming. Where the text says "one rung
+below", read "one `(1+i)` fold coarser".
 
 ## 1. THE COMPLEX STRUCTURE IS A DUAL NUMBER `[P + verified]`
 
@@ -44,18 +64,18 @@ So **each orbit contributes `ε(F)` times the socle, and nothing else.** Verifie
 
 > ### **The Gaussian sporadics are exactly the members that cancel from the origin.** That is not a coincidence of the certificate — it is the *reason* R656's origin certificate (`ε(F) = 1`) misses precisely them, and the reason the census as a whole sums to zero there.
 
-## 3. ONE RUNG BELOW EXPLAINS THEM `[P + exhaustive]`
+## 3. ONE FOLD COARSER EXPLAINS THEM `[P + exhaustive]`
 
-`I ≅ R_{h/2}` via `g ↦ g/w^{h/2}`, so the same origin view, applied one rung below, sees what the
-horizon could not: `ε(g/w^{h/2}) = digit_{h/2}(g)`. Operationally the real projection `π` — R658's
+`I ≅ R_{h/2}` via `g ↦ g/w^{h/2}`, so the same origin view, applied one fold coarser, sees what the
+level 0 could not: `ε(g/w^{h/2}) = digit_{h/2}(g)`. Operationally the real projection `π` — R658's
 `(1+i)` descent, which carries the kill equation to *itself* one conductor down — resolves every one
 of them. The three views, and what each certifies:
 
 | view | test | `h=8` | `h=16` | `h=32` |
 |---|---|---|---|---|
-| **(i) origin, at the horizon** | `ε(F) = 1` | 4 | 32 | 512 |
-| **(ii) depth, at the horizon** | `v(F) < ν` | 0 | 0 | 64 |
-| **(iii) origin, one rung below** | `π(F) ∉ span{π(row)}` | 0 | 8 | **80** |
+| **(i) origin, at level 0** | `ε(F) = 1` | 4 | 32 | 512 |
+| **(ii) depth, at level 0** | `v(F) < ν` | 0 | 0 | 64 |
+| **(iii) origin, one fold coarser** | `π(F) ∉ span{π(row)}` | 0 | 8 | **80** |
 | | **certified** | **4/4** | **40/40** | **656/656** |
 
 View (i) is R656's theorem (proved, all conductors). View (iii) is the `(1+i)` descent, and on the
@@ -65,11 +85,9 @@ sums, with the `Q`-half decoupling because `b = c²` is a perfect square.
 ## 4. THE PICTURE, IN ONE PARAGRAPH
 
 The boolean/duadic ring carries a nilpotent complex structure whose imaginary hyperplane `I` is
-invisible to the origin. A rung-3 collision candidate is certified by looking from the origin at the
-horizon — and that look sees *nothing at all* for the members whose obstruction lies in `I`, because
-their whole orbit sums to zero there. Those are the Gaussian sporadics. Folding by `(1+i)` moves one
-rung toward the origin, where `I` becomes the whole ring and the same look now separates them.
-**Two looks from the same point, one rung apart, certify the entire census at every conductor
+invisible to the origin. A rung-3 collision candidate is certified by looking from the origin at level 0 — and that look sees *nothing at all* for the members whose obstruction lies in `I`, because
+their whole orbit sums to zero there. Those are the Gaussian sporadics. Folding by `(1+i)` moves one level coarser, where `I` becomes the whole ring and the same look now separates them.
+**Two looks from the same point, one fold apart, certify the entire census at every conductor
 tested.**
 
 ## 5. STATUS
