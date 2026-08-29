@@ -37,18 +37,31 @@ Equivalently, by Newton, **`σ₃(m) + m·e₂(M) = π·Z`**: the missing set's 
 mass-30 population at `h = 32` exactly. (`|M| = 0` gives `e₃(T) = Z ≠ 0`; `|M| = 1` is
 mass-illegal and dies anyway since a monomial is never `Z_e` or `Z_o`.)
 
-## 4. WHY THIS MATTERS — the dual inverts the difficulty
+## 4. THE FRAME — a coordinate chart, not a second program `[amended, same day]`
 
-The trace-width accounting (`SAFETY.md` §5½, R675) places the hard corner at **high mass**, where
-the builder's constraint deficit `h − m` is smallest, and that is also where the classification
-work was expected to be hardest. In the complement view **high mass = tiny `M`**, and tiny objects
-are enumerable in a few lines — §3 is the first instance.
+**Amendment (owned).** This section originally argued from mass/trace-width accounting and proposed
+"complement size 6 should reproduce the census's mass-26 population (48)". That is a **counting**
+test, and counting has never bounded anything in this program. Retracted. The result above is
+untouched: it is pure depth.
 
-> ### The support view is easy at low mass and hard at high mass; the complement view is exactly the reverse. Together they are the **two ends of one squeeze**, which is the architecture the older syntheses called for and never had a second end for.
+**Restated in frame.** The complement law is one valuation demand,
 
-Next complement sizes are `n = 6, 10, …` (only `n ≡ 2 mod 4` is mass-legal). At `h = 32`, `n = 6`
-should reproduce the census's mass-26 population (48); that is the first real test of the dual as a
-classification instrument, and it is a small symbolic computation rather than a sweep.
+> ### `v( σ₃(m) + m·e₂(M) ) ≥ h − 1` — the missing set's defect must reach the **socle**,
+
+and §3's theorem is one ultrametric line: the defect factors as `m³`, `v(m) = lowbit(gap)` by
+Lucas, so `3·2^{v₂(gap)} ≥ h−1` forces `gap = h/2`. No population enters the argument.
+
+**Consistency:** the `|M| = 0` case of the same identity is `e₃(T) = Z ≠ 0` — **the horizon
+theorem** (all indices, every conductor). The complement chart rederives the one result the
+horizon view has always delivered; `|M| = 2` is one step in from it.
+
+**Status of the chart.** The node induction has **one case**, so there is no second leg to build.
+The complement view is therefore a **coordinate chart for that single case** — to be used where it
+makes the depth demand legible (near the dense end, where support coordinates make `e₁, e₂`
+unwieldy and the complement makes them tiny), not a parallel program.
+
+**Next, in frame:** `|M| = 6` as a *depth* question — which reachable depths satisfy
+`v(e₃(M) + m³) ≥ h−1` — decided by the ledger (lowbit pair depths, ruler stamps), with no counts.
 
 ## 5. STATUS AND FENCES
 

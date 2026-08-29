@@ -233,7 +233,7 @@ completeness still has to reach.
 | δ-odd sporadic family | `W₂` tower certificate `(εV, εW) ≠ (0,0)` | every conductor `[T]` |
 | invariant stratum (all orbit unions) | anchor law + root certificate | κ ≤ 8 exhaustive `[T]`; all κ by transport `[T]` |
 | **the entire `h = 32` census — all 656** | one half-size pushdown test | `h = 32` `[T]`, brute-force validated |
-| **complement an antipodal pair** (`|M| = 2`, mass `h−2`) | complement dual: `m³ = 0` ⟺ gap `= h/2` (R677) | **every conductor** `[D]`, two cross-checks |
+| **complement an antipodal pair** (`|M| = 2`, mass `h−2`) | complement dual: `v(m³) ≥ h−1` ⟹ gap `= h/2` (R677) | **every conductor** `[D]`, two cross-checks |
 | records `j = 5, 7, 9` | exhaustive census + digit-block kill (1/2/3 blocks) | `h = 32` `[T]` |
 
 **Not covered:** dense configurations at large conductor outside the classified menu — i.e.
@@ -356,8 +356,9 @@ Three results are proved and have never been used against completeness. If §7 s
 
 1. ~~**The flatness / complement dual.**~~ **Taken up, R677**: the phase restated on the missing set
    is `e₃(M) = e₁(M)³ + π·Z` (mass-legal range), whose right side sits at the **socle** — a rigid
-   target. It classifies `|M| = 2` in four lines and **inverts the difficulty**: the support view is
-   hard at high mass, the complement view easy there. This is the second end of the squeeze.
+   target. It classifies `|M| = 2` in one ultrametric line (`3·2^{v₂(gap)} ≥ h−1` ⟹ gap `= h/2`), and its
+   `|M| = 0` case **is** the horizon theorem. Not a second program: a **coordinate chart** for the
+   single node case, used where the depth demand is more legible from the dense end.
 2. **The kernel window theorem.** Now that `dim ker Ψ` *is* the builder's branching factor, an
    exact description of the kernel classes is directly a bound on how many children a node can
    have — the quantitative half of round-by-round soundness.
