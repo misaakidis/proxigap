@@ -88,3 +88,54 @@ check or by writing the step out. Three specific lessons: **the wrap sign is the
 tower); and **a symbolic arc without asserts accumulates debt fast** — the R689–R692 chain looked
 strongest just before two of its four claims fell. The status vocabulary now in `SAFETY.md`
 (`[T]` proved *and* asserted vs `[D]` derived) exists because of this session.
+
+---
+
+# ADDENDUM — R695–R701: the completeness push, and what the multiplicative route cost
+
+**Same day, later.** Seven further rounds after the synthesis above. One durable theorem, four
+refutations, and a clear verdict on a whole line of attack.
+
+## The durable result `[T, verified]`
+
+> ### `3e₃ = 3e₁e₂ − e₁³ + σ₃(e₁)` over `ℤ`, and since `3·3 ≡ 1 (mod 4)`: **`e₃(U) ≡ 0 (mod 4) ⟺ σ₃(f) ≡ f·(e₂+f²) (mod 4)`.**
+> ### The kill is the phase's **own equation, one modulus up** — one equation, two moduli, no new object at the second digit.
+
+Verified exhaustively on all 6432 signed pair-free configurations at `h = 8`, plus random samples at
+`h = 16, 32`. Together with R693's elementary form this fixes the whole two-digit architecture in
+two lines.
+
+## The structural results that survived
+
+- **Pullback is a depth condition**: `S` is a union of `nℤ`-cosets ⟺ `v(e₁) ≥ h−n`; so `α` measures
+  pullback-ness, and `α ≥ h/2` is exactly the Gaussian stratum (R695).
+- **Defect is an arc count**: `|S Δ 3S| = 2r`, `r` = the number of maximal ⟨3⟩-runs = the
+  **edge-boundary in the ⟨3⟩-cycle graph**. Completeness is *isoperimetric*, not cardinal — and an
+  arc may be long, correcting a reading carried since R672 (R695).
+- **`wt(c(f)) = 2r`**, so bounding arcs is bounding the weight of `f·G`; completeness is a
+  **sparsity** statement about one product (R696).
+- **The phase is Hilbert 90**: `σ₃(f) = f·H` forces `N(H) ≡ 1`, whose first order is `Tr(G) ≡ 0`;
+  and `(Tr\,g)_t = (N/|O|)λ_O(g)`, so this constrains the **free** orbits (= shell 0 for `κ ≥ 4`),
+  with `H¹ = ⊕_{short}𝔽₂` by Shapiro. **Verified: free-orbit sums of `G` vanish on all 40 members at
+  `h = 16` and all 656 at `h = 32`** (R697–R699).
+
+## Four refutations, in order
+
+1. **Depth cannot bound the arc count** (R696): the depth–weight bound runs deep⟹heavy only, and
+   `f·G` is shallow. A genuine no-go — the bound must come from positions.
+2. **Phase/kill complementarity** (R698 §3 → R699): "the kill fires in the short-orbit `H¹`
+   directions" is false — firing orbits are predominantly **free** (480/304 at `h = 32`).
+3. **The class criterion's incompleteness extends** (R699): no firing orbit on **62/656** at
+   `h = 32`, against 6/40 at `h = 16` — the gap **grows** with conductor.
+4. **The norm criterion is vacuous** (R700 §3 → R701): `f·(N(H)−1) ≡ 0 (mod 4)` on **all 256**
+   (support, word) pairs at `h = 8`, while `e₃ ≢ 0 (mod 4)` on all of them. Hilbert 90's converse
+   fails; the obstruction lives in `H¹`, which the norm discards.
+
+## The verdict on the multiplicative route
+
+R700 §4 claimed the additive apparatus (`Ψ`, its kernel, the rank test) was "an artifact of writing
+the second digit additively". **That is wrong**, and R701 says so: the norm is the coarsest
+invariant of the multiplicative class and cannot see the second digit at all. The multiplicative
+side gave a beautiful *reformulation of the phase* and **nothing** for the kill.
+
+> ### Net: the phase is now understood three ways (elementary count, additive coboundary, multiplicative norm); the **kill has resisted every family-free certificate tried** — orbit sums, classes, and now norms are each provably partial or vacuous. That is the sharpest localisation the session produced, and it is where the next work belongs.
