@@ -72,3 +72,20 @@ census members' children must land in occupied regimes with matched slots); the 
 against the measured defect spectrum (≤ 4); the regime-emptiness prediction (children's
 valuations Mersenne-formed — a sharp falsifiable claim). The corrections discipline applies with
 extra force to a hand-derived arc: any assert failure is owned in place.
+
+---
+
+## CORRECTION (2026-08-29, verification round R673 — owned in place)
+
+The fences were run. **Confirmed exact**: the node equations and THE EXCHANGE IDENTITY on all 656
+census children; the geometric-factor identity and its Mersenne valuation; the run-boundary
+structure. **REFUTED**: the regime-emptiness / Mersenne-pinning theorem — 128 of 384 interior
+main-case nodes sit at `(α,β) = (8,13)/(13,8)` (the shell-union families' nodes, parent masses
+10/14/18/22), neither Mersenne. **Cause**: the leading-level argument omitted (i) tail-feeding —
+a break's determined Sierpinski tail can feed `L₁` from another slot — and (ii) channel-internal
+pairs — the collapse treated cross-pairs only, and at `α−β = ±5` (not of the form `2^p−2^q`)
+cross-pairs cannot exist, so these nodes run entirely on internal pairs plus tails. **Stands**:
+(EX), the collapse facts, the tie-free pinning, the finiteness mechanism, and the measured bound
+(children defects ≤ 8). **To redo**: the slot table extended by internal-pair residues and
+tail-feeding; the borrow-bound constant re-derived from the extended table. §III's link 2c
+status accordingly reverts from [P-mechanism] to [P-mechanism, slot table incomplete].
