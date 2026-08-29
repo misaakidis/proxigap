@@ -1,4 +1,11 @@
-# THE PRIZE — ROUND 700 (2026-08-29): **ONE EQUATION, TWO MODULI** — the kill is the phase mod 4, and safety is "the norm is 1 to first order but not to second"
+# THE PRIZE — ROUND 700 (2026-08-29): **ONE EQUATION, TWO MODULI** — §1 verified, §§3–4 REFUTED
+
+> ### CORRECTION (R701, verified). §1 is **exact** (6432 exhaustive at `h=8`, plus random `h=16,32`).
+> But §3's criterion is **vacuous**: `f·(N(H)−1) ≡ 0 (mod 4)` on **all 256** (support, sign-word)
+> pairs at `h=8`, while `e₃ ≢ 0 (mod 4)` on all of them — the norm never detects the kill. Hilbert 90's
+> converse fails and the obstruction lives in `H¹`, which the norm discards. §4's claim that the
+> additive apparatus was "an artifact" is therefore **wrong** — that apparatus is what distinguishes
+> the digits. — the kill is the phase mod 4, and safety is "the norm is 1 to first order but not to second"
 
 **Symbolic round — no computations run.** Completes R697's norm form by carrying it to the second
 Witt digit.
