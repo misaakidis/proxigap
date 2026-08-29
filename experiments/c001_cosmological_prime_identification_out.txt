@@ -1,4 +1,4 @@
-R674 -- the cosmological prime: the IDENTIFICATION, verified ten ways.
+C001 -- the cosmological prime: the IDENTIFICATION, verified ten ways.
 
 Companion: notes/ORCH_the_cosmological_prime_and_the_physical_readings.md, which
 is the separate question of what the PROGRAM explains physically.  This script is
@@ -42,7 +42,7 @@ WAY 3 if one is importable.
     SUPPORT A  Pell / archimedean placement: (1+sqrt2)^8 = 577 + 408*sqrt2, norm 1.
     SUPPORT B  Provenance audit: every corpus mention resolves to the same integer.
 
-Reproduce:  python3 experiments/r674_cosmological_prime_ten_confirmations.py
+Reproduce:  python3 experiments/c001_cosmological_prime_ten_confirmations.py
 
 p* = 3*2^408 + 1  (410 bits, 124 digits)
 
@@ -151,7 +151,7 @@ WAY 10.  Operational -- the field actually works as the crystal's substrate
 ==============================================================================
   [CONFIRMED] least generator of F_p*^x is g = 11 (2,3,5,6,7,10 fail) -- and it coincides with the least Proth witness, both 11
   [CONFIRMED] omega = g^((p*-1)/65536) has order exactly n = 2^16
-  [CONFIRMED] forward+inverse NTT at n = 2^16 over 410-bit ints is BIT-EXACT (1.15s fwd, 1.26s inv)
+  [CONFIRMED] forward+inverse NTT at n = 2^16 over 410-bit ints is BIT-EXACT (1.18s fwd, 1.22s inv)
   [CONFIRMED] the plain fold runs 17 frames, 2^16 .. 2^0 -- the last frame is one cell; headroom remains to depth 408
 
 ==============================================================================

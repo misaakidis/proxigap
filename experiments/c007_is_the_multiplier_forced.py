@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R680 -- IS THE MULTIPLIER FORCED?  Deriving what can be derived, and firing
+"""C007 -- IS THE MULTIPLIER FORCED?  Deriving what can be derived, and firing
 R131's own pre-registered kill-test on what cannot.
 
 p = F(v) = c(v)*2^v + 1.  R131 graded the selection of c as 'MINIMALITY AS THE
@@ -25,7 +25,7 @@ stipulated, and tests the one grounding R131 marked checkable.
      the least such c is 3 -- which is the banked value at v = 408.  Tested.
   D. VERDICT.
 
-Reproduce:  python3 experiments/r680_is_the_multiplier_forced.py
+Reproduce:  python3 experiments/c007_is_the_multiplier_forced.py
 """
 import math
 

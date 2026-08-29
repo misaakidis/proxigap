@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R675 -- ARITHMETIC validation of the constants program.  Can the crystal /
+"""C002 -- ARITHMETIC validation of the constants program.  Can the crystal /
 the cosmological prime p* = 3*2^408+1 reproduce measured physical constants?
 
 The question is answerable arithmetically and this script answers it.  Six cells.
@@ -28,7 +28,7 @@ CONSTANT VALUES: CODATA 2022 / Planck 2018, own-knowledge [FLAG: not fetched,
 no network use].  Every conclusion below is driven by the UNCERTAINTIES and by
 family sizes, not by the last digits, so a digit error cannot flip a verdict.
 
-Reproduce:  python3 experiments/r675_constants_arithmetic_validation.py
+Reproduce:  python3 experiments/c002_constants_arithmetic_validation.py
 """
 import math
 import random

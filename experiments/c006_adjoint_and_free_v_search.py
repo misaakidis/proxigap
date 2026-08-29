@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""R679 -- PART 1: the unfold IS the adjoint of the fold (PROVED, and it closes
+"""C006 -- PART 1: the unfold IS the adjoint of the fold (PROVED, and it closes
 Theorem C by IDEMPOTENCY, not by rate-tuning).  PART 2: with v FREE, which prime
 explains the constants exactly?
 
-PART 1 answers R678's open target.  The result is better than asked: the adjoint
+PART 1 answers C005's open target.  The result is better than asked: the adjoint
 identification is a one-line theorem, and it does NOT need 'fold rate = unfold
 rate' at one part in nine thousand.  The deficit saturates at exactly 1 because
-S*S = P_even is a PROJECTION, and projections are idempotent.  R678's fine-tuning
+S*S = P_even is a PROJECTION, and projections are idempotent.  C005's fine-tuning
 worry was misplaced.
 
 PART 2 takes the reframing seriously: we are NOT fixed at 408.  So search v.
@@ -28,7 +28,7 @@ The search has a structure that must be stated before any fitting:
   c(v)*2^(v-k_i), their log2 differ by an integer, so they must have EQUAL
   fractional parts.  That is testable right now, with no prime involved.
 
-Reproduce:  python3 experiments/r679_adjoint_and_free_v_search.py
+Reproduce:  python3 experiments/c006_adjoint_and_free_v_search.py
 """
 import math
 import cmath
@@ -43,7 +43,7 @@ def led(k, v): LED.append((k, v))
 def part1():
     head("PART 1 -- THE ADJOINT THEOREM.  PROVED.")
     print("""  SETUP.  G_v = mu_{2^v}, cyclic of order 2^v.  phi(z) = z^2 maps G_v onto
-  G_{v-1} two-to-one (R678 Theorem A).  Define the FOLD as the pushforward
+  G_{v-1} two-to-one (C005 Theorem A).  Define the FOLD as the pushforward
   along phi,
 
         T : C[G_v] -> C[G_{v-1}],   (Tf)(w) = sum over z with z^2 = w of f(z)
@@ -82,8 +82,8 @@ def part1():
   which is precisely the banked co-isometry, now DERIVED rather than asserted,
   and with S* identified as the unfold.
 """)
-    print("  >>> AND NOW THE PART THAT CLOSES R678's THEOREM C <<<\n")
-    print("""  R678 worried that the deficit ACCUMULATES: k ticks of folding would give
+    print("  >>> AND NOW THE PART THAT CLOSES C005's THEOREM C <<<\n")
+    print("""  C005 worried that the deficit ACCUMULATES: k ticks of folding would give
   2^(v-k), and with ~202 ticks of history the hypothesis would be out by 201
   bits unless fold and unfold rates agreed to one part in nine thousand.
 
@@ -138,7 +138,7 @@ def part1():
         print(f"  {v:3d} {n:7d} {m:8d} {str(ok1):>14s} {str(ok2):>10s}"
               f" {str(ok3):>15s} {str(ok2):>9s} {rank:12d}")
     print(f"\n  ALL IDENTITIES HOLD AT EVERY v TESTED: {allok}")
-    print("  (rank P_even = 2^(v-1) confirms R678 Theorem A independently, via a trace.)")
+    print("  (rank P_even = 2^(v-1) confirms C005 Theorem A independently, via a trace.)")
     led("P1", f"T* = pullback along z->z^2 = THE UNFOLD, proved in one line; "
               f"S*S = P_even, SS* = I derived; and P_even idempotent => the deficit "
               f"SATURATES at 1 -- no rate-matching needed.  Verified v=1..8: {allok}")

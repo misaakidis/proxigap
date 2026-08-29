@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R674 -- the cosmological prime: the IDENTIFICATION, verified ten ways.
+"""C001 -- the cosmological prime: the IDENTIFICATION, verified ten ways.
 
 Companion: notes/ORCH_the_cosmological_prime_and_the_physical_readings.md, which
 is the separate question of what the PROGRAM explains physically.  This script is
@@ -43,7 +43,7 @@ WAY 3 if one is importable.
     SUPPORT A  Pell / archimedean placement: (1+sqrt2)^8 = 577 + 408*sqrt2, norm 1.
     SUPPORT B  Provenance audit: every corpus mention resolves to the same integer.
 
-Reproduce:  python3 experiments/r674_cosmological_prime_ten_confirmations.py
+Reproduce:  python3 experiments/c001_cosmological_prime_ten_confirmations.py
 """
 import math
 import random

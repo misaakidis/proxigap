@@ -1,9 +1,9 @@
-R677 -- THE ONE-SHELL-BELOW HYPOTHESIS, tested arithmetically.
+C004 -- THE ONE-SHELL-BELOW HYPOTHESIS, tested arithmetically.
 
 USER'S PROPOSAL (2026-08-29): we experience a world ONE SHELL BELOW the horizon,
 by analogy with the campaign proving capacity one rung below delta*.
 
-WHY IT IS WORTH TESTING RATHER THAN ADMIRING.  R676 measured
+WHY IT IS WORTH TESTING RATHER THAN ADMIRING.  C003 measured
 
     log2 S_dS = 406.982 +- 0.021        (Planck 2018)
     corpus depth v = 408
@@ -32,7 +32,7 @@ that could have come out wrong and did not.  So it gets a real test.
 VALUES: Planck 2018 / CODATA 2022 / PDG, own-knowledge [FLAG: not fetched].
 Cell C's verdict is distributional and survives individual digit errors.
 
-Reproduce:  python3 experiments/r677_one_shell_below_the_horizon.py
+Reproduce:  python3 experiments/c004_one_shell_below_the_horizon.py
 
 
 ==============================================================================
@@ -51,13 +51,13 @@ A. THE TEST -- is the gap exactly one shell?
   ONE SHELL BELOW is the only one that survives, at 0.86 sigma.
   It is also the only one with NO free parameter: '1' is not fitted, it
   is the integer the analogy names.  R53's log2(3) is 27 sigma out and
-  the bare v = 408 reading is 48 sigma out (R676 cell F).
+  the bare v = 408 reading is 48 sigma out (C003 cell F).
 
   RESTATED AS A CLAIM ABOUT THE PRIME, which is what it buys:
     the crystal's depth is v = 408 and its prime is F(408) = 3*2^408+1,
     UNCHANGED -- and the observable universe is the shell at 407, whose
     state count 2^407 is what we measure as S_dS.  The 1.02-bit gap that
-    R676 read as 'the corpus is wrong by one shell' becomes, instead,
+    C003 read as 'the corpus is wrong by one shell' becomes, instead,
     THE SIGNATURE OF THE OBSERVER'S POSITION.
 
 ==============================================================================
@@ -133,7 +133,7 @@ D. THE BIT PRICE -- what the hypothesis actually earns
 
   COST 1 -- choosing the offset.  '+1 shell' was selected from a small
   set of plausible integers ({-2,-1,0,+1,+2}): 2.32 bits.
-  COST 2 -- look-elsewhere.  R676 inverted SIX observables; any could
+  COST 2 -- look-elsewhere.  C003 inverted SIX observables; any could
   have carried the claim: 2.58 bits.
 
   NET (strict, both costs charged) : -0.15 bits
@@ -141,7 +141,7 @@ D. THE BIT PRICE -- what the hypothesis actually earns
        since the state count is the crystal's own primary quantity) : +2.44 bits
 
   VERDICT ON THE PRICE.  This is the FIRST NON-ZERO BIT-GAIN in the
-  thread -- R675 and R676 returned 0.0000 on every constant.  It is
+  thread -- C002 and C003 returned 0.0000 on every constant.  It is
   between -0.1 and 2.4 bits, i.e. somewhere between
   'nothing' and 'one good coin flip's worth of evidence'.
 
@@ -212,7 +212,7 @@ F. THE PREDICTION REGISTER
        11*37 carries no structure -- which is CONSISTENT with the hypothes
       is (the observable shell has no reason to be special) and would be I
       NCONSISTENT with reading 407 as the crystal's own depth.  So this hy
-      pothesis is strictly better placed than R676's 'the corpus is wrong 
+      pothesis is strictly better placed than C003's 'the corpus is wrong 
       by one shell'.
 
   THE ONE-LINE STANDING: the hypothesis SAVES the corpus's prime

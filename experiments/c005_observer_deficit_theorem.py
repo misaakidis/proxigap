@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R678 -- THE 2^(v-1) OBSERVER DEFICIT: what is provable, what is not, and the
+"""C005 -- THE 2^(v-1) OBSERVER DEFICIT: what is provable, what is not, and the
 why-now problem that decides it.
 
 TASK: prove that an interior observer's accessible state count is 2^(v-1).
@@ -7,7 +7,7 @@ TASK: prove that an interior observer's accessible state count is 2^(v-1).
 RESULT IN ONE LINE.  The ALGEBRA is a theorem and it is stronger than the
 hypothesis needed -- the deficit is EXACTLY one bit, for every v, with no free
 parameter and by three coincident routes.  The PHYSICS is not a theorem, and the
-gap is not where R677 said it was: it is not the bridge to observers, it is
+gap is not where C004 said it was: it is not the bridge to observers, it is
 whether the deficit ACCUMULATES.  If it does, the hypothesis acquires a why-now
 problem costing more bits than the fit buys.
 
@@ -22,7 +22,7 @@ problem costing more bits than the fit buys.
   THEOREM B  (proved) The deficit is QUANTIZED to non-negative integers: for the
              power map z -> z^m the deficit is v_2(m).  So the admissible offsets
              are {0, 1, 2, ...}, never negative and never fractional.  One fold
-             gives exactly 1.  This kills R677's {-2..+2} prior and re-prices the
+             gives exactly 1.  This kills C004's {-2..+2} prior and re-prices the
              hypothesis upward.
   THEOREM C  (NOT PROVED -- the real gap) The deficit does not accumulate.
              Needs fold rate = unfold rate.  Without it an observer with k ticks
@@ -30,7 +30,7 @@ problem costing more bits than the fit buys.
   THE BRIDGE (NOT PROVED) A measurement returns |im phi| rather than |G|.
   THE COST   The why-now problem, priced.
 
-Reproduce:  python3 experiments/r678_observer_deficit_theorem.py
+Reproduce:  python3 experiments/c005_observer_deficit_theorem.py
 """
 import math
 
@@ -151,7 +151,7 @@ def theorem_A():
 
 # =============================================================== B
 def theorem_B():
-    head("THEOREM B -- the deficit is QUANTIZED.  PROVED.  (This re-prices R677.)")
+    head("THEOREM B -- the deficit is QUANTIZED.  PROVED.  (This re-prices C004.)")
     print("""  STATEMENT.  For the power map psi_m(z) = z^m on G = mu_{2^v},
         |ker psi_m| = gcd(m, 2^v) = 2^min(v_2(m), v),
   so the deficit in bits is  min(v_2(m), v)  -- ALWAYS A NON-NEGATIVE INTEGER.
@@ -181,14 +181,14 @@ def theorem_B():
             print(f"  {m:3d} {v2:7d} {k:12d} {pred:15d}")
     print(f"\n  gcd law holds for all m tested: {okB}")
     print()
-    print("  RE-PRICING R677 CELL D.  R677 charged 2.32 bits for choosing the")
+    print("  RE-PRICING C004 CELL D.  C004 charged 2.32 bits for choosing the")
     print("  offset from {-2,-1,0,+1,+2}.  Theorem B shows THREE of those five were")
     print("  never admissible: -2 and -1 are impossible (a quotient cannot enlarge),")
     print("  and 0 means no measurement occurred.  The real prior is k in {1,2,3,...}")
     print("  with the corpus's OWN selection principle -- MINIMALITY, the same one")
     print("  that picks F(v) as the LEAST prime at depth v -- selecting k = 1.")
     print()
-    for label, cost in (("R677's prior {-2..+2}", math.log2(5)),
+    for label, cost in (("C004's prior {-2..+2}", math.log2(5)),
                         ("admissible {1,2,3,...}, geometric prior", 1.0),
                         ("minimality (the corpus's own rule)", 0.0)):
         print(f"    offset cost under {label:42s} = {cost:.2f} bits")
@@ -200,9 +200,9 @@ def theorem_B():
     print(f"    minus offset cost (minimality)   = {0.0:+.2f} bits")
     print(f"    ------------------------------------------------")
     print(f"    NET, strict but correctly priced = {raw - le:+.2f} bits")
-    print(f"    (R677 reported -0.15 with the wrong prior; the true strict")
+    print(f"    (C004 reported -0.15 with the wrong prior; the true strict")
     print(f"     figure is {raw-le:+.2f}.)")
-    led("B", f"deficit = v_2(m), quantized to non-negative integers; R677's "
+    led("B", f"deficit = v_2(m), quantized to non-negative integers; C004's "
              f"{{-2..+2}} prior was wrong -- strict bit-gain rises from -0.15 to "
              f"{raw-le:+.2f}")
     return raw - le
@@ -217,7 +217,7 @@ def theorem_C():
   folds applied, so by Theorem B its accessible count is 2^(v-k), not 2^(v-1).
   And the corpus's own tick count is not 1:
 
-      R676 measured  t_0 / t_P = 2^202.33  --  about 202 ticks of history.
+      C003 measured  t_0 / t_P = 2^202.33  --  about 202 ticks of history.
 
   Taken literally that predicts an accessible count of 2^(408-202) = 2^206,
   against the measured 2^407.  THE HYPOTHESIS IS OUT BY 201 BITS unless the
@@ -310,13 +310,13 @@ def verdict():
      by three routes that turn out to be the same object (fold image = antipodal
      quotient = even sector).  Verified exhaustively for v = 1..12 and directly
      in F_p* at v = 408.  This is a genuine theorem and it removes the
-     arbitrariness R677 charged 2.32 bits for.
+     arbitrariness C004 charged 2.32 bits for.
    * THEOREM B is PROVED: the deficit is v_2(m), hence quantized to non-negative
      integers.  Negative and fractional offsets are impossible.  This re-prices
-     the hypothesis upward -- R677's strict figure of -0.15 bits was computed
+     the hypothesis upward -- C004's strict figure of -0.15 bits was computed
      with an inadmissible prior; the corrected strict figure is +2.17 bits.
    * THEOREM C is NOT PROVED and is now the whole ballgame.  The gap is NOT the
-     bridge to observers, which was R677's diagnosis and was wrong.  The gap is
+     bridge to observers, which was C004's diagnosis and was wrong.  The gap is
      ACCUMULATION: the deficit is 1 only if fold and unfold run at the same rate,
      to one part in nine thousand.  The co-isometry S*S = P_even, SS* = 1 is the
      candidate reason -- an adjoint pair runs at one rate -- but it is banked as

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""R676 -- WHICH constants to use, HOW the crystal renders them, and WHICH PRIME
+"""C003 -- WHICH constants to use, HOW the crystal renders them, and WHICH PRIME
 the established values actually require.
 
-The previous round (R675) asked "does p* = F(408) reproduce the constants?" and
+The previous round (C002) asked "does p* = F(408) reproduce the constants?" and
 answered no.  This round asks the INVERSE, which is the well-posed version:
 
     The crystal has exactly ONE free parameter -- v, the 2-adic depth
@@ -34,7 +34,7 @@ VALUES: Planck 2018 + CODATA 2022, own-knowledge [FLAG: not fetched, no network]
 Verdicts are driven by error bars and by DISAGREEMENT BETWEEN observables, both
 robust to last-digit errors.
 
-Reproduce:  python3 experiments/r676_which_constants_and_which_prime.py
+Reproduce:  python3 experiments/c003_which_constants_and_which_prime.py
 """
 import math
 
@@ -65,7 +65,7 @@ def cell_A():
     print("    (1) DIMENSIONLESS.  A dimensionful constant is partly a unit choice;")
     print("        only ratios carry physics.  (c in m/s tells you about the metre.)")
     print("    (2) NOT DEFINED-EXACT.  Post-2019 SI, seven constants are exact by fiat")
-    print("        and carry zero information (R675 cell A).")
+    print("        and carry zero information (C002 cell A).")
     print("    (3) PRECISELY MEASURED.  Bits of information = -log2(relative unc).")
     print("        A wide bar cannot test a one-parameter theory -- it admits everything.")
     print("    (4) NOT RUNNING.  A scale-dependent coupling has no single value to")
@@ -98,7 +98,7 @@ def cell_A():
     print()
     print("  THE SHORTLIST, and note what it does and does not contain:")
     print("   * IN, high precision: m_p/m_e, m_H/m_u, m_p/m_n  (36, 33, 31 bits).")
-    print("     These are the sharpest tests available -- and R675 showed the B1")
+    print("     These are the sharpest tests available -- and C002 showed the B1")
     print("     family reaches NONE of them, so they are already failing tests.")
     print("   * IN, low precision: the cosmological set (Lambda, S_dS, t_0/t_P,")
     print("     R_H/l_P, eta_B, Omega_Lambda) at 6-9 bits each.  Individually weak,")
@@ -107,7 +107,7 @@ def cell_A():
     print("     what cell C exploits.")
     print("   * OUT: c/h/e/k_B/N_A (defined), G (dimensionful), alpha and")
     print("     sin^2 theta_W (running -- and alpha's two best measurements differ")
-    print("     by 5.5 sigma, R675 cell B2).")
+    print("     by 5.5 sigma, C002 cell B2).")
     print()
     print("  RECOMMENDATION: use the SIX cosmological ratios as the test set.  Not")
     print("  because they are the best measured -- they are the worst -- but because")

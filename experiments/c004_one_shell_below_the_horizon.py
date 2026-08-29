@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""R677 -- THE ONE-SHELL-BELOW HYPOTHESIS, tested arithmetically.
+"""C004 -- THE ONE-SHELL-BELOW HYPOTHESIS, tested arithmetically.
 
 USER'S PROPOSAL (2026-08-29): we experience a world ONE SHELL BELOW the horizon,
 by analogy with the campaign proving capacity one rung below delta*.
 
-WHY IT IS WORTH TESTING RATHER THAN ADMIRING.  R676 measured
+WHY IT IS WORTH TESTING RATHER THAN ADMIRING.  C003 measured
 
     log2 S_dS = 406.982 +- 0.021        (Planck 2018)
     corpus depth v = 408
@@ -33,7 +33,7 @@ that could have come out wrong and did not.  So it gets a real test.
 VALUES: Planck 2018 / CODATA 2022 / PDG, own-knowledge [FLAG: not fetched].
 Cell C's verdict is distributional and survives individual digit errors.
 
-Reproduce:  python3 experiments/r677_one_shell_below_the_horizon.py
+Reproduce:  python3 experiments/c004_one_shell_below_the_horizon.py
 """
 import math
 
@@ -99,13 +99,13 @@ def cell_A():
     print(f"  ONE SHELL BELOW is the only one that survives, at {best[1]:.2f} sigma.")
     print("  It is also the only one with NO free parameter: '1' is not fitted, it")
     print("  is the integer the analogy names.  R53's log2(3) is 27 sigma out and")
-    print("  the bare v = 408 reading is 48 sigma out (R676 cell F).")
+    print("  the bare v = 408 reading is 48 sigma out (C003 cell F).")
     print()
     print("  RESTATED AS A CLAIM ABOUT THE PRIME, which is what it buys:")
     print("    the crystal's depth is v = 408 and its prime is F(408) = 3*2^408+1,")
     print("    UNCHANGED -- and the observable universe is the shell at 407, whose")
     print("    state count 2^407 is what we measure as S_dS.  The 1.02-bit gap that")
-    print("    R676 read as 'the corpus is wrong by one shell' becomes, instead,")
+    print("    C003 read as 'the corpus is wrong by one shell' becomes, instead,")
     print("    THE SIGNATURE OF THE OBSERVER'S POSITION.")
     led("A", f"gap = {gap:.3f} +- {sg:.3f}; ONE SHELL BELOW predicts 1.000 -> "
              f"{best[1]:.2f} sigma, parameter-free; all rivals excluded")
@@ -238,7 +238,7 @@ def cell_D(N, dist_S):
     print(f"  COST 1 -- choosing the offset.  '+1 shell' was selected from a small")
     print(f"  set of plausible integers ({{-2,-1,0,+1,+2}}): {cost_offset:.2f} bits.")
     cost_le = math.log2(6)         # 6 inverted observables could have carried it
-    print(f"  COST 2 -- look-elsewhere.  R676 inverted SIX observables; any could")
+    print(f"  COST 2 -- look-elsewhere.  C003 inverted SIX observables; any could")
     print(f"  have carried the claim: {cost_le:.2f} bits.")
     net_strict = g_single - cost_offset - cost_le
     net_loose = g_single - cost_offset
@@ -248,7 +248,7 @@ def cell_D(N, dist_S):
           f" : {net_loose:+.2f} bits")
     print()
     print("  VERDICT ON THE PRICE.  This is the FIRST NON-ZERO BIT-GAIN in the")
-    print("  thread -- R675 and R676 returned 0.0000 on every constant.  It is")
+    print("  thread -- C002 and C003 returned 0.0000 on every constant.  It is")
     print(f"  between {net_strict:.1f} and {net_loose:.1f} bits, i.e. somewhere between")
     print("  'nothing' and 'one good coin flip's worth of evidence'.")
     print()
@@ -320,7 +320,7 @@ def cell_F(H_req):
          "carries no structure -- which is CONSISTENT with the hypothesis (the "
          "observable shell has no reason to be special) and would be INCONSISTENT "
          "with reading 407 as the crystal's own depth.  So this hypothesis is "
-         "strictly better placed than R676's 'the corpus is wrong by one shell'."),
+         "strictly better placed than C003's 'the corpus is wrong by one shell'."),
     ]
     for n, w in rows:
         print(f"  {n}")

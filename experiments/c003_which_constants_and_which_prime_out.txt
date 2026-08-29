@@ -1,7 +1,7 @@
-R676 -- WHICH constants to use, HOW the crystal renders them, and WHICH PRIME
+C003 -- WHICH constants to use, HOW the crystal renders them, and WHICH PRIME
 the established values actually require.
 
-The previous round (R675) asked "does p* = F(408) reproduce the constants?" and
+The previous round (C002) asked "does p* = F(408) reproduce the constants?" and
 answered no.  This round asks the INVERSE, which is the well-posed version:
 
     The crystal has exactly ONE free parameter -- v, the 2-adic depth
@@ -33,7 +33,7 @@ VALUES: Planck 2018 + CODATA 2022, own-knowledge [FLAG: not fetched, no network]
 Verdicts are driven by error bars and by DISAGREEMENT BETWEEN observables, both
 robust to last-digit errors.
 
-Reproduce:  python3 experiments/r676_which_constants_and_which_prime.py
+Reproduce:  python3 experiments/c003_which_constants_and_which_prime.py
 
 
 ==============================================================================
@@ -43,7 +43,7 @@ A. THE SELECTION RULE -- which constants are admissible targets at all
     (1) DIMENSIONLESS.  A dimensionful constant is partly a unit choice;
         only ratios carry physics.  (c in m/s tells you about the metre.)
     (2) NOT DEFINED-EXACT.  Post-2019 SI, seven constants are exact by fiat
-        and carry zero information (R675 cell A).
+        and carry zero information (C002 cell A).
     (3) PRECISELY MEASURED.  Bits of information = -log2(relative unc).
         A wide bar cannot test a one-parameter theory -- it admits everything.
     (4) NOT RUNNING.  A scale-dependent coupling has no single value to
@@ -66,7 +66,7 @@ A. THE SELECTION RULE -- which constants are admissible targets at all
 
   THE SHORTLIST, and note what it does and does not contain:
    * IN, high precision: m_p/m_e, m_H/m_u, m_p/m_n  (36, 33, 31 bits).
-     These are the sharpest tests available -- and R675 showed the B1
+     These are the sharpest tests available -- and C002 showed the B1
      family reaches NONE of them, so they are already failing tests.
    * IN, low precision: the cosmological set (Lambda, S_dS, t_0/t_P,
      R_H/l_P, eta_B, Omega_Lambda) at 6-9 bits each.  Individually weak,
@@ -75,7 +75,7 @@ A. THE SELECTION RULE -- which constants are admissible targets at all
      what cell C exploits.
    * OUT: c/h/e/k_B/N_A (defined), G (dimensionful), alpha and
      sin^2 theta_W (running -- and alpha's two best measurements differ
-     by 5.5 sigma, R675 cell B2).
+     by 5.5 sigma, C002 cell B2).
 
   RECOMMENDATION: use the SIX cosmological ratios as the test set.  Not
   because they are the best measured -- they are the worst -- but because
