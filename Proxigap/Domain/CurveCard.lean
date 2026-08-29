@@ -18,6 +18,7 @@ Before this file the protocol layer and the smooth layer never met:
   smooth-domain cards.  Until now that was prose only.
 -/
 import Proxigap.CurveProtocol
+import Proxigap.CurveUDCard
 import Proxigap.Domain.Bridge
 import Proxigap.Domain.Instances
 
@@ -57,6 +58,21 @@ theorem curveBatchSoundnessLE_uniqueDecode_sharp (k ℓ : ℕ) (hk : 1 ≤ k) (h
   have h := Proxigap.curveBatchSoundnessLE_RS_uniqueDecode_sharp D.pts k ℓ
     (by rw [hcard]; exact D.n_pos) hk (by rw [hcard]; exact hkn) δ hδ0
     (by rw [hcard]; exact hUD)
+  rwa [hcard] at h
+
+/-- **Curve-batched Construction 6.9 on a smooth domain, at the full
+unique-decoding radius.**  The radius condition is `k + 2⌊δn⌋ + 1 ≤ n`
+(essentially `δ < δ_min/2`) rather than `δ < δ_min/(ℓ+2)`: the folding factor
+no longer shrinks the admissible test radius, only the constant. -/
+theorem curveBatchSoundnessLE_fullRadius (k ℓ : ℕ) (hk : 1 ≤ k) (hkn : k ≤ D.n)
+    (δ : ℚ) (hδ0 : 0 ≤ δ)
+    (hrad : k + 2 * ⌊δ * (D.n : ℚ)⌋₊ + 1 ≤ D.n) :
+    Proxigap.CurveBatchSoundnessLE (Proxigap.RSEnc D.pts k) ℓ δ
+      ((Proxigap.curveUDBound D.n ℓ δ : ℚ) / (Fintype.card F : ℚ)) := by
+  have hcard : D.pts.card = D.n := D.card_pts
+  have h := Proxigap.curveBatchSoundnessLE_RS_fullRadius D.pts k ℓ
+    (by rw [hcard]; exact D.n_pos) hk (by rw [hcard]; exact hkn) δ hδ0
+    (by rw [hcard]; exact hrad)
   rwa [hcard] at h
 
 end Smooth

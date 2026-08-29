@@ -111,6 +111,14 @@ theorem dotProduct_curveEval (v : κ → F) (m : Fin (ℓ + 1) → (κ → F)) (
 
 /-! ### Upper bound: soundness of curve batching below `δ_min/(ℓ+2)` -/
 
+omit [Fintype ι] [DecidableEq ι] [Fintype F] [DecidableEq F] [Fintype κ] [DecidableEq κ] in
+/-- The `(ℓ+2)·δ < δ_min` radius implies the `2δ < δ_min` unique-decoding
+condition that `curveBatchSoundnessLE_of_card_bound` actually needs. -/
+theorem two_mul_lt_of_curve_radius {ℓ : ℕ} {δ δmin : ℚ} (hδ0 : 0 ≤ δ)
+    (htri : ((ℓ : ℚ) + 2) * δ < δmin) : 2 * δ < δmin := by
+  have hℓ0 : (0 : ℚ) ≤ (ℓ : ℚ) := by positivity
+  nlinarith
+
 omit [DecidableEq ι] [DecidableEq κ] in
 /-- **Soundness of the curve-batched Construction 6.9 in the unique-decoding
 regime.**  For an injective encoder of a code with minimum relative distance
@@ -130,7 +138,7 @@ At `ℓ = 1` the constant is `n/|F|`, sharpening `batchSoundnessLE_RS_uniqueDeco
 `(n+1)/|F|`. -/
 theorem curveBatchSoundnessLE_of_card_bound
     (enc : (κ → F) →ₗ[F] (ι → F)) (ℓ : ℕ) (δ δmin : ℚ) (B : ℕ)
-    (hδ0 : 0 ≤ δ) (htri : ((ℓ : ℚ) + 2) * δ < δmin)
+    (hδ0 : 0 ≤ δ) (h2δ : 2 * δ < δmin)
     (hℓB : ℓ ≤ B)
     (hinj : Function.Injective enc)
     (hdist : ∀ c ∈ Set.range enc, ∀ c' ∈ Set.range enc, c ≠ c' → δmin ≤ relDist c c')
@@ -143,11 +151,6 @@ theorem curveBatchSoundnessLE_of_card_bound
   have hFpos : (0 : ℚ) < (Fintype.card F : ℚ) := by exact_mod_cast Fintype.card_pos
   set C : Submodule F (ι → F) := LinearMap.range enc with hC
   have hCset : (C : Set (ι → F)) = Set.range enc := rfl
-  have h2δ : 2 * δ < δmin := by
-    have : (2 : ℚ) * δ ≤ ((ℓ : ℚ) + 2) * δ := by
-      have hℓ0 : (0 : ℚ) ≤ (ℓ : ℚ) := by positivity
-      nlinarith
-    linarith
   unfold curveWinningFrac
   rw [div_le_div_iff_of_pos_right hFpos]
   have hbound : (univ.filter fun γ : F =>
@@ -221,7 +224,7 @@ theorem curveBatchSoundnessLE_of_ud
     CurveBatchSoundnessLE enc ℓ δ
       ((ℓ * Fintype.card ι : ℚ) / (Fintype.card F : ℚ)) := by
   have h := curveBatchSoundnessLE_of_card_bound enc ℓ δ δmin (ℓ * Fintype.card ι)
-    hδ0 htri (by nlinarith [hn]) hinj hdist
+    hδ0 (two_mul_lt_of_curve_radius hδ0 htri) (by nlinarith [hn]) hinj hdist
     fun u hfar T hT =>
       card_le_of_forall_curveCloseTo (LinearMap.range enc) δ δmin hδ0 htri hdist u hfar T hT
   simpa using h
@@ -238,7 +241,8 @@ theorem curveBatchSoundnessLE_of_ud_sharp
     CurveBatchSoundnessLE enc ℓ δ
       ((ℓ * (⌊δ * (Fintype.card ι : ℚ)⌋₊ + 1) : ℚ) / (Fintype.card F : ℚ)) := by
   have h := curveBatchSoundnessLE_of_card_bound enc ℓ δ δmin
-    (ℓ * (⌊δ * (Fintype.card ι : ℚ)⌋₊ + 1)) hδ0 htri (by nlinarith) hinj hdist
+    (ℓ * (⌊δ * (Fintype.card ι : ℚ)⌋₊ + 1)) hδ0 (two_mul_lt_of_curve_radius hδ0 htri)
+    (by nlinarith) hinj hdist
     fun u hfar T hT =>
       card_le_of_forall_curveCloseTo_sharp (LinearMap.range enc) δ δmin hδ0 htri
         hdist u hfar T hT
