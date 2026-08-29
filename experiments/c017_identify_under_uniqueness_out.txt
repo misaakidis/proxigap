@@ -1,0 +1,192 @@
+C017 -- ASSUMING HARITH (vacuum uniqueness) PROVED: identify the prime.
+
+The assumption changes the problem's logic, not just its mood.  Under vacuum
+uniqueness the map v -> (physical constants) is INJECTIVE, so ONE determination
+suffices -- and the two objections that dominated C004 and C013/C015 dissolve.
+What is left is two theory questions C014 flagged as answerable without data.
+Both are settled here.
+
+  A. WHAT THE ASSUMPTION BUYS -- and which objections it kills.
+  B. SETTLE R3: WHICH HORIZON.  A one-line argument, then the arithmetic.
+  C. SETTLE R4: THE OFFSET.  Why an interior observer cannot have k = 0.
+  D. THE IDENTIFICATION.
+  E. THE PRICE OF THE ASSUMPTION, stated so it is not hidden.
+
+Reproduce:  python3 experiments/c017_identify_under_uniqueness.py
+
+
+==============================================================================
+A. WHAT THE ASSUMPTION BUYS
+==============================================================================
+  HARITH ASSUMED PROVED means the vacuum is unique: over a given p there is
+  exactly one ground state, hence exactly one set of Layer-1 constants.  So the
+  map
+
+        v  -->  (the physical constants)
+
+  is INJECTIVE.  That single word retires the two objections this track spent
+  the most effort on:
+
+   * C013/C015's 'ONE CHANNEL'.  One channel is a problem only if the map might
+     be many-to-one, so that a single observable could not pin the input.  An
+     injective map needs exactly one probe.  The objection was really an
+     objection to the landscape, and the assumption removes the landscape.
+
+   * C004's '17 PRIMES FIT S_dS EQUALLY WELL'.  Those seventeen fit the
+     FRACTIONAL PART under the field-size model.  Under uniqueness at most one of
+     them can be the actual vacuum, so 'seventeen fit' stops being seventeen
+     answers and becomes seventeen candidates of which sixteen are excluded by a
+     fact we have assumed.
+
+  WHAT THE ASSUMPTION DOES NOT TOUCH, and this is the honest half: the
+  DEGENERACY C014 found.  k = 0, 1, 2 give 407, 408, 409 at identical fit, and
+  that is not a landscape question -- it is a question about the crystal's own
+  bookkeeping.  Uniqueness of the vacuum says nothing about which horizon is the
+  crystal's or how many folds an observer is behind.  So the assumption leaves
+  exactly C014's R3 and R4, and both are answerable from theory.
+
+==============================================================================
+B. SETTLE R3 -- which horizon is the crystal's
+==============================================================================
+  THE ARGUMENT, and it is one line:
+
+      v is a 2-adic valuation of p - 1.  It is a FIXED PROPERTY OF THE FIELD.
+      It cannot change with cosmic time.
+      Therefore the observable identified with 2^(v-1) must be TIME-INDEPENDENT.
+
+  That is decisive, because of the three candidate horizons exactly one is.
+
+  horizon                               S    log2 S  v = log2 S + 1 time-dep?
+  asymptotic de Sitter        3.2633e+122  406.9815        407.9815  CONSTANT
+  apparent horizon c/H(t)     2.2481e+122  406.4439        407.4439  GROWS
+  particle horizon            2.3057e+123  409.8023        410.8023  GROWS without bound
+
+    asymptotic de Sitter: CONSTANT -- Lambda is constant, so 3pi/(Lambda l_P^2) never changes
+    apparent horizon c/H(t): GROWS -- H(t) falls toward H_inf, so this rises to S_dS
+    particle horizon: GROWS without bound -- it is an integral over past time
+
+  SO THE APPARENT AND PARTICLE HORIZONS ARE DISQUALIFIED NOT BY FIT BUT
+  BY TYPE.  Both grow; a valuation does not.  Identifying either with
+  2^(v-1) would make the field's 2-adic depth a function of cosmic time,
+  which is incoherent.  Only the asymptotic de Sitter entropy is a
+  constant of the spacetime, and it is also the VACUUM's horizon --
+  matching the corpus's identification of the crystal with the vacuum
+  (the zero-energy ground state), not with the matter-filled present.
+
+  R3 IS SETTLED: the horizon is the asymptotic de Sitter one, and
+  log2 S_dS = 406.9815.
+
+==============================================================================
+C. SETTLE R4 -- the observer's offset
+==============================================================================
+  THE QUESTION: does an interior observer read 2^v (k = 0) or 2^(v-1) (k = 1)?
+
+  k = 0 REQUIRES A MEASUREMENT THAT DOES NOT FOLD.  There is no such thing in
+  this model, and the reason is structural rather than a preference:
+
+    * the fold is the ONLY dynamics.  T*T = 2 P_even, and there is no unitary
+      clock alongside it -- that is the corpus's dissolution of the measurement
+      problem (I3: 'Collapse IS the dynamics; there is no second evolution to
+      conflict with'), and R142's identification of the fold AS the decoherence
+      channel.
+    * an observer INSIDE the crystal must interact to observe.
+    * every interaction is a fold.
+    Therefore k >= 1.  There is no way to read the state without paying a fold.
+
+  AND C006 CAPS IT AT EXACTLY 1.  S*S = P_even is idempotent, so a second
+  fold-unfold cycle leaves the state where the first put it: the deficit
+  saturates and never accumulates.  Hence k <= 1.
+
+      k >= 1  and  k <= 1   =>   k = 1.
+
+  R4 IS SETTLED, conditional on one banked reading -- 'measurement = the fold'
+  (I3 / R142) -- which is theorem-backed for the measurement problem and is not
+  an assumption introduced here.  Note the asymmetry that makes this safe: k = 0
+  is not merely unmotivated, it is IMPOSSIBLE in a model with a single
+  dissipative dynamics.  The burden sits on anyone claiming a fold-free
+  measurement, and this model has no operator to build one from.
+
+==============================================================================
+D. THE IDENTIFICATION
+==============================================================================
+  horizon (B)  : asymptotic de Sitter, log2 S_dS = 406.9815 +- 0.0214
+  offset  (C)  : k = 1, exactly
+  depth        : v = 407.9815 +- 0.0214
+
+     candidate     sigma  verdict
+           406     92.56  excluded
+           407     45.85  excluded
+           408      0.86  SELECTED
+           409     47.57  excluded
+           410     94.28  excluded
+
+  ==========================================================================
+      v = 408      p* = 3 * 2^408 + 1
+  ==========================================================================
+      19831679063707457968557459240983131194852140488928436578539463
+      85823217373708934037475567631319145854542773636075070074912769
+
+      410 bits, 124 digits, v_2(p*-1) = 408 exactly, odd part 3
+      multiplier FORCED: 408 = 8*51, 51 odd, so 257 | 2^408+1 kills c=1
+      Proth witness a = 11, verified: True
+      sha256(decimal) 0cf56ff7f3b32c999982b5565a76c75e6e1528eae94d0c9b41208ecb6173f292
+
+  WHAT REMAINS.  With R3 and R4 settled and uniqueness assumed, the only
+  residual is MEASUREMENT PRECISION: the fit is 0.86 sigma and C014's
+  schedule stands -- a 3.5x improvement puts it at 3 sigma if the central
+  value holds still, and a 2-3x improvement is the realistic decade.
+  That is now the ONLY way the identification can fail.
+
+==============================================================================
+E. THE PRICE OF THE ASSUMPTION -- stated so it is not hidden
+==============================================================================
+  Uniqueness is a very strong thing to assume, and the honest way to show how
+  strong is to count what it obliges the interface contract to deliver.
+
+  Under uniqueness every measured constant is a function of v alone.  So the
+  total information in the constants must be compressible to the information in
+  v:
+
+  constant            rel unc    bits
+  alpha^-1           1.53e-10    32.6
+  m_p/m_e            1.74e-11    35.7
+  m_H/m_u            8.93e-11    33.4
+  m_p/m_n            4.01e-10    31.2
+  m_u/m_e            2.91e-11    35.0
+  sin^2 theta_W      1.73e-04    12.5
+  G                  2.25e-05    15.4
+  Omega_L            8.13e-03     6.9
+  Omega_b            1.00e-02     6.6
+  eta_B              6.20e-03     7.3
+  T_CMB              2.20e-04    12.2
+  n_s                4.30e-03     7.9
+  m_mu/m_e           2.20e-08    25.4
+  m_tau/m_e          6.80e-05    13.8
+  m_W/m_Z            1.50e-04    12.7
+                              -------
+  TOTAL                         288.8 bits from 15 constants
+
+      information in v (one of ~512 admissible depths) : 9 bits
+      information in the constants above               : 289 bits
+      COMPRESSION THE INTERFACE CONTRACT MUST ACHIEVE  : 32 : 1
+
+  And that is only fifteen constants.  The Standard Model has ~25 free
+  parameters before cosmology is added, so the true demand is larger.
+
+  THIS IS NOT AN OBJECTION -- the assumption was granted, and a theory that
+  achieved that compression would be the most successful in the history of
+  physics.  It is a specification.  Any proposed interface contract has to carry the ~289
+  measured bits above out of ~9 bits of v -- and more once the rest of the
+  Standard Model is included -- and that ratio is the standard it must be held
+  to.  Stating it up front is also the best defence against the
+  failure mode this whole track has been guarding against: a contract that
+  'explains' the constants by having enough freedom to fit them.
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] uniqueness makes v -> constants INJECTIVE, so one channel suffices and C004's 17 candidates collapse; it does NOT touch C014's R3/R4 degeneracy, which is crystal bookkeeping, not landscape
+  [B] R3 SETTLED by TYPE, not fit: v is a valuation and cannot be time-dependent; only the asymptotic de Sitter entropy is constant (apparent and particle horizons both grow), giving log2 S = 406.9815
+  [C] R4 SETTLED: an interior observer must interact, every interaction is a fold (the only dynamics), so k >= 1; C006's idempotency gives k <= 1; hence k = 1 exactly
+  [D] with R3 and R4 settled and uniqueness assumed: v = 407.9815 +- 0.0214 -> v = 408, p* = 3*2^408+1; the sole residual is measurement precision
+  [E] under uniqueness the interface contract must compress ~289 measured bits (15 constants) out of ~9 bits of v -- a 32:1 demand, and that is the standard any proposed contract must meet
