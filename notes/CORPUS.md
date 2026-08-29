@@ -231,7 +231,7 @@ Root import: [Proxigap.lean](../Proxigap.lean).
   hom, root counting over a domain.
 - `../Proxigap/CurveUniqueDecoding.lean` — **the theorem**: curve correlated agreement
   at `k + 2t ≤ n`, i.e. `δ < δ_min/2`, with no proximity loss.  One row short of
-  square, squared up by a duplicated row; pigeonhole on the exact error count.
+  square, squared up by a duplicated row; run at the maximum error count.
 - `../Proxigap/CurveUDCard.lean` — the RS card, `CurveCAErrorLE` / `CurvePGErrorLE`,
   curve-batched Construction 6.9, and the KoalaBear folding-factor-16 card at `δ = 1/4`.
 - Notes: [`TOWARD_DELTA_MIN_HALF_20260829.md`](TOWARD_DELTA_MIN_HALF_20260829.md)
@@ -240,7 +240,7 @@ Root import: [Proxigap.lean](../Proxigap.lean).
   (the two fixes, the ledger, the measurement).
 - Experiment: `../experiments/curve_full_radius_ud.py` — the measured extremum is
   `ℓ(e+1)` at **every** `e` in the full band, so the proved constant is loose by
-  `≈ (e+1)k`; what the route buys is the radius.
+  `≈ k`; what the route buys is the radius.
 
 ## 5. External primary sources (prize / coding)
 

@@ -36,7 +36,7 @@ argument — and in the sharp form `ℓ(⌊δn⌋+1)`, which
 The **radius** restriction is lifted by `Proxigap.CurveUniqueDecoding` and
 `Proxigap.CurveUDCard`, which reach `δ < δ_min/2` for every arity by the
 formal Berlekamp–Welch route, at a worse constant
-(`(e+1)((k+2)ℓ(e+1)+ℓ)`).  Neither band supersedes the other and both are
+(`(k+2)ℓ(e+1)+ℓ`).  Neither band supersedes the other and both are
 kept.  Nothing in either touches the Johnson radius, capacity, or either
 grand challenge's `δ*`.
 

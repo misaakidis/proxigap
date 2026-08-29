@@ -12,8 +12,9 @@ only · **[C]** open.
 > **HEADLINE `[T]`.** For the degree-`ℓ` curve family `u(γ) = Σ_j γ^j u_j` over `RS[𝔽, L, k]`
 > with `n = |L|`: if `k + 2⌊δn⌋ ≤ n` — that is, `δ < δ_min/2`, the unique-decoding radius with
 > nothing subtracted — then correlated agreement holds with **no proximity loss** and soundness
-> error `(e+1)·((k+2)·ℓ(e+1) + ℓ)/|𝔽|`, `e = ⌊δn⌋`. **The folding factor no longer shrinks the
-> admissible test radius, only the constant.**
+> error `((k+2)·ℓ(e+1) + ℓ)/|𝔽|`, `e = ⌊δn⌋`. **The folding factor no longer shrinks the
+> admissible test radius, only the constant** — and the constant is within a factor `≈ k` of the
+> measured truth `ℓ(e+1)`.
 
 ---
 
@@ -26,14 +27,22 @@ challenge. Its three attempted repairs (minimal Hankel level; strengthening the 
 padding) all fail for the reasons stated there, and its proposed route (a) — the general
 rank–minor/Cramer step — is not needed.
 
-**Fix 1 — pigeonhole on the exact error count.** The good challenges split into `e+1` classes by
-the exact number of errors `t ≤ e` of the fold; one class `T_t` has `|T_t| ≥ |G|/(e+1)`. On that
-class the corank is *exactly* `1`, so `CorankOne` applies verbatim. The whole argument is then run
-at the fixed level `t`, with the numerator budget that belongs to level `t` — which is precisely
-what repair 1 of the old note could not arrange, because it descended to the minimal level of a
-*single* Hankel tower instead of restricting the challenge set.
+**Fix 1 — run the argument at the *maximum* error count.** The corank of the Berlekamp–Welch
+system at budget `t` and true error count `t_γ` is `t − t_γ + 1`, so `CorankOne` needs `t_γ = t`.
+But it needs that **at one challenge only** — the one where the adjugate is shown nonzero.
+Everywhere else the argument needs only `t_γ ≤ t`, because there it uses the *locator pair* as a
+Berlekamp–Welch pair, and `isBW_of_locator` asks for `|D| ≤ t`, not `= t`. So take
 
-The price is the factor `e+1` in the constant. That is the only price.
+> `t := max_{γ ∈ G} t_γ`,
+
+which is attained by definition. Every hypothesis is met, and **there is no pigeonhole and no
+factor `e+1`.** The whole argument then runs at the fixed level `t`, with the numerator budget
+that belongs to level `t` — which is precisely what repair 1 of the old note could not arrange,
+because it descended to the minimal level of a *single* Hankel tower instead of choosing the level
+from the challenge set.
+
+(The first version of this proof did split the good set into `e+1` classes by exact error count
+and paid `e+1` in the constant. The maximum is strictly better and strictly simpler.)
 
 **Fix 2 — one row short of square.** The first version of this proof made the system square by
 inflating the numerator budget to `dN = n − t − 2`, which cost one evaluation point: the locator
@@ -61,7 +70,8 @@ curve with the challenge kept as an indeterminate.
    only powers of the evaluation point (constants in `Z`) and `t+1` locator columns carrying
    `−W_y(Z)·y^b`. Rows indexed by `L` **with one repetition**, making it square of size `n+1`.
 2. **`det M = 0`** — two equal rows.
-3. **`adjugate M ≠ 0`.** At a challenge `γ₀ ∈ T_t` the kernel of `M(γ₀)` is exactly the line
+3. **`adjugate M ≠ 0`.** At a challenge `γ₀` *attaining* the maximum error count `t`, the kernel
+   of `M(γ₀)` is exactly the line
    spanned by the locator pair (`bw_eq_bwLocator_mul` with `|D| = t = deg E` forces the cofactor
    `h` to be a constant), so `adjugate_ne_zero_of_ker_le_one` gives `adjugate M(γ₀) ≠ 0`, and
    `RingHom.map_adjugate` lifts that to `adjugate M(Z) ≠ 0`.
@@ -72,7 +82,8 @@ curve with the challenge kept as an indeterminate.
 5. **Readout.** `E ≠ 0` (else `N` vanishes on all of `L` with `deg_X N ≤ n−t−1 < n`), so `E` has
    at most `t` roots in `L`; let `S = L ∖ {roots}`, `|S| ≥ n − t`. Pick `k` nodes `S₀ ⊆ S`. For
    every challenge `γ ∈ T_t` at which the auxiliary product
-   `Π = v_{i₀}·∏_{y∈S₀} E(Z,y)` does not vanish — all but `(k+1)·ℓ(t+1)` of them — the
+   `Π = v_{i₀}·∏_{y∈S₀} E(Z,y)` does not vanish — all but `(k+1)·ℓ(t+1)` of them, and one more
+   `ℓ(t+1)` for the node `y` itself — the
    specialization `(N_γ, E_γ)` is a nonzero BW pair, so `N_γ = Q_γ·E_γ` by cross-multiplication
    with the locator pair, and hence `u(γ)` agrees with `Q_γ` wherever `E_γ` does not vanish. Then
    `Q_γ` is the Lagrange interpolant of `u(γ)|_{S₀}`, and for each `y ∈ S` the polynomial
@@ -94,8 +105,8 @@ plus a root count in the *challenge* variable — both elementary, both already 
 | corank `≤ 1` ⟹ nonzero adjugate | `[T]` `Proxigap/CorankOne.lean` |
 | `deg_Z det M(Z) ≤ ℓ(t+1)`, same for the adjugate | `[T]` `Proxigap/FormalBW.lean` |
 | kernel ⟷ BW pair, specialization along a ring hom | `[T]` `Proxigap/FormalBWSolution.lean` |
-| **correlated agreement at `k + 2t ≤ n`, fixed error count** | `[T]` `exists_curve_correlated_agreement` |
-| **the same from mere `δ`-closeness (pigeonhole on `t`)** | `[T]` `exists_curve_correlated_agreement_of_close` |
+| **correlated agreement at `k + 2t ≤ n`, `t` attained** | `[T]` `exists_curve_correlated_agreement` |
+| **the same from mere `δ`-closeness (`t` = max error count)** | `[T]` `exists_curve_correlated_agreement_of_close` |
 | the curve card for `RS[𝔽,L,k]` | `[T]` `card_le_of_forall_curveCloseTo_uniqueDecode` |
 | correlated agreement / proximity gap, packaged | `[T]` `curveCAErrorLE_uniqueDecode`, `curvePGErrorLE_uniqueDecode` |
 | curve-batched Construction 6.9 at `δ < δ_min/2` | `[T]` `curveBatchSoundnessLE_RS_fullRadius` |
@@ -125,8 +136,10 @@ Two honest readings.
 
 1. The theorem is not contradicted anywhere in the band, including the part only it can reach.
 2. **The sharp elementary constant `ℓ(e+1)` appears to survive all the way to `δ_min/2`.** So the
-   constant proved here is loose by a factor `≈ (e+1)k` — the `e+1` of the pigeonhole and the
-   `k+2` of the interpolation nodes. What this route buys is the *radius*, not the constant.
+   constant proved here is loose by a factor `≈ k` — the `k+2` interpolation nodes that a
+   challenge must see simultaneously. What this route buys is the *radius*, not the constant.
+   With the `e+1` of the first version removed, the proved bound is non-vacuous at almost every
+   point of the table above even over `𝔽₉₇` (only `ℓ=3, e=6` exceeds `|𝔽|`).
 
 Consequently **both** cards are kept and neither supersedes the other: `CurveAgreement`'s
 `ℓ(⌊δn⌋+1)/|𝔽|` is better wherever it applies (`δ < δ_min/(ℓ+2)`), and this one is the only
@@ -141,9 +154,10 @@ the measurement says it is true, nothing here proves it.
   `δ < δ_min/2`. Nothing here bears on Johnson, on Johnson−η, on capacity, or on the smooth-domain
   bracket (`Proxigap.Bracket`, `Proxigap.Johnson`), which is unchanged.
 - **It does not improve the constant** over the elementary route inside `δ < δ_min/(ℓ+2)`; it is
-  worse there by `≈ (e+1)k`.
-- **It is vacuous over small fields.** The constant is `O(ℓ·k·e²)`, so over `𝔽₉₇` with `n = 32`
-  every full-radius card exceeds `|𝔽|`. The KoalaBear card exists because `q ≈ 2³¹`.
+  worse there by `≈ k`.
+- **It is weak over small fields.** The constant is `O(ℓ·k·e)`, so over `𝔽₉₇` with `n = 32` (the
+  `Instances.F97` parameters, `k = 10`) the full-radius cards still exceed `|𝔽|`. Over `μ₁₆` with
+  `k = 3` they do not: see the table in §4. The KoalaBear card is the deployment-shaped one.
 - **It says nothing about multi-round composition.** As with all of `CurveProtocol`, this is one
   round of Construction 6.9.
 
@@ -161,8 +175,9 @@ After this round: **the admissible radius is `δ_min/2` regardless of the foldin
 folding factor is paid for in the soundness constant alone. `KoalaBear.curve_batch_soundness_fold16_fullRadius`
 is the deployment-shaped instance: rate `1/2` on `n = 128` over `q = 2130706433`, folding factor
 16, at `δ = 1/4` against `δ_min/2 = 65/256 ≈ 0.254` — more than **eight times** the elementary
-card's `δ_min/17 = 65/2176`, for error `1078605/q ≈ 2⁻¹¹` instead of `60/q ≈ 2⁻²⁵` on the smaller
-band. `linter/stark_lint.py --batch-arity` reports both.
+card's `δ_min/17 = 65/2176`, for error `32685/q ≈ 2⁻¹⁶` instead of `60/q ≈ 2⁻²⁵` on the smaller
+band. Nine bits of soundness for eight times the radius.
+`linter/stark_lint.py --batch-arity` reports both.
 
 ---
 

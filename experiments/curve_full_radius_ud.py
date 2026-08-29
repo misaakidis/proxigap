@@ -27,12 +27,12 @@ values:
   attained        the measured maximum
   sharp           ell * (e + 1)     -- proved by `card_fold_curve_close_le_sharp`
                                        only inside the elementary band
-  proved (full)   curveUDBound = (e+1)((k+2) ell (e+1) + ell)
+  proved (full)   curveUDBound = (k+2) ell (e+1) + ell
                                     -- proved by `curveBatchSoundnessLE_RS_fullRadius`
                                        on the whole full band
 
 Over F_97 the proved full-band constant is vacuous (it exceeds |F| = 97);
-the constant is O(ell k e^2) and needs a large field.  So this run cannot falsify
+the constant is O(ell k e) and needs a large field.  So this run cannot falsify
 the proved bound.  What it CAN do -- and does -- is test whether the sharp
 elementary constant ell*(e+1) survives into the band where the elementary
 theorem no longer applies.  If it does, the proved constant is loose; if
@@ -176,7 +176,7 @@ def random_tuple(ell):
 
 
 def curve_ud_bound(ell, e):
-    return (e + 1) * ((K + 2) * (ell * (e + 1)) + ell)
+    return (K + 2) * (ell * (e + 1)) + ell
 
 
 def elementary_band(ell):
@@ -251,7 +251,7 @@ def main():
         print("MEASURED: no instance exceeded ell*(e+1) anywhere in the full")
         print("band, so the sharp elementary constant is consistent with")
         print("extending past its proved range.  The proved full-band")
-        print("constant is loose by a factor ~ (e+1)k at these sizes.")
+        print("constant is loose by a factor ~ k at these sizes.")
     print()
     print("No instance exceeded the proved full-band bound (it is vacuous")
     print("over F_97: the constant needs a large field).")

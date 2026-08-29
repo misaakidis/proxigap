@@ -21,8 +21,9 @@ the equations number `n` — **one row short of square**.
    on the determinant is needed — this is what buys the last evaluation
    point, i.e. `k + 2t ≤ n` rather than `k + 2t + 1 ≤ n`.
 2. At one good challenge the Berlekamp-Welch solution space is *exactly*
-   one-dimensional — this is where "exactly `t` errors" is used, and why the
-   good challenges are first split by their exact error count.  So
+   one-dimensional — this is where "exactly `t` errors" is used, and it is
+   needed at **one** challenge only, so `t` is taken to be the maximum error
+   count over the good set.  So
    `Proxigap.adjugate_ne_zero_of_ker_le_one` gives `adjugate M ≠ 0`, and a
    column of the adjugate is a kernel vector over `𝔽[Z]` whose entries have
    `Z`-degree `≤ ℓ(t+1)` (only the `t+1` locator columns carry `Z`).
@@ -36,17 +37,18 @@ No formal division, no pseudo-division, no Polishchuk–Spielman.  The one
 genuinely new ingredient — that step 2 needs and mathlib lacks — is
 `Proxigap.adjugate_ne_zero_of_ker_le_one`.
 
-**The constant.**  `(k+2)·ℓ(t+1) + ℓ` per error class, so
-`(e+1)·((k+2)·ℓ(e+1) + ℓ)` after the pigeonhole.
+**The constant.**  `(k+2)·ℓ(e+1) + ℓ`.  Only *one* challenge needs the exact
+error count, so `t` may be taken to be the maximum error count over the good
+set and no pigeonhole over error counts is needed.
 `experiments/curve_full_radius_ud.py` measures the true extremal count as
-`ℓ·(e+1)` throughout the band, so this is loose by `≈ (e+1)k`; what it buys
-is the radius.
+`ℓ·(e+1)` throughout the band, so this is loose by `≈ k`; what it buys is
+the radius.
 
 * `curveWord`, `formalWord` — the fold and its formal counterpart.
 * `exists_curve_correlated_agreement` — **the theorem**, at a fixed exact
   error count.
-* `exists_curve_correlated_agreement_of_close` — the pigeonhole over error
-  counts, from mere `δ`-closeness.
+* `exists_curve_correlated_agreement_of_close` — the same from mere
+  `δ`-closeness, with `t` the maximum error count.
 -/
 import Proxigap.FormalBWSolution
 import Mathlib.LinearAlgebra.Lagrange
@@ -118,13 +120,19 @@ theorem eval_interpolate_eq_sum [DecidableEq F] (S₀ : Finset F) (r : F → F) 
 set_option maxHeartbeats 2000000 in
 /-- **Correlated agreement for degree-`ℓ` curves at the unique-decoding
 radius.**  Let `L` be an evaluation domain of size `n`, and let the curve
-`u(γ) = Σ_j γ^j u_j` fold, at every challenge in `T`, to a word with
-*exactly* `t` errors against a codeword `Q γ` of degree `< k`.  If
-`k + 2t ≤ n` — the unique-decoding radius, with nothing subtracted — and `T`
-is larger than `(k+2)·ℓ(t+1) + ℓ`, then all `ℓ+1` coefficient words agree
-with one codeword tuple off at most `t` positions.
+`u(γ) = Σ_j γ^j u_j` fold, at every challenge in `T`, to a word with at most
+`t` errors against a codeword `Q γ` of degree `< k`, the bound `t` being
+*attained* at some challenge of `T`.  If `k + 2t ≤ n` — the unique-decoding
+radius, with nothing subtracted — and `T` is larger than
+`(k+2)·ℓ(t+1) + ℓ`, then all `ℓ+1` coefficient words agree with one codeword
+tuple off at most `t` positions.
 
 No factor `ℓ` appears in the radius condition, only in the constant.
+
+Only **one** challenge needs the exact error count `t` — the one where the
+Berlekamp-Welch corank must be `1`.  Taking `t` to be the maximum error
+count over `T` therefore costs nothing, which is why no pigeonhole over
+error counts appears.
 
 The matrix is deliberately *one row short of square*: with numerator budget
 `dN = n − t − 1` the unknowns number `n + 1` while the equations number `n`.
@@ -137,7 +145,8 @@ theorem exists_curve_correlated_agreement
     (T : Finset F) (Q : F → F[X]) (D : F → Finset F)
     (hQdeg : ∀ γ ∈ T, (Q γ).degree < (k : ℕ))
     (hDsub : ∀ γ ∈ T, D γ ⊆ L)
-    (hDcard : ∀ γ ∈ T, (D γ).card = t)
+    (hDcard : ∀ γ ∈ T, (D γ).card ≤ t)
+    (hDmax : ∃ γ₀ ∈ T, (D γ₀).card = t)
     (hDerr : ∀ γ ∈ T, ∀ y ∈ D γ, curveWord ℓ u γ y ≠ (Q γ).eval y)
     (hDagree : ∀ γ ∈ T, ∀ y ∈ L, y ∉ D γ → curveWord ℓ u γ y = (Q γ).eval y)
     (hT : (k + 2) * (ℓ * (t + 1)) + ℓ < T.card) :
@@ -215,7 +224,7 @@ theorem exists_curve_correlated_agreement
     rw [show Xc i₁ = Xc i₂ by rw [hXcdef]; simp only [hieq],
       show Wc i₁ = Wc i₂ by rw [hWcdef]; simp only [hieq]]
   -- ## Step 2: the adjugate does not vanish, because the kernel is a line
-  obtain ⟨γ₀, hγ₀⟩ : T.Nonempty := Finset.card_pos.mp (by omega)
+  obtain ⟨γ₀, hγ₀, hγ₀card⟩ := hDmax
   have hconst : ∀ E hq : F[X], E = bwLocator (D γ₀) * hq → E.degree ≤ (t : ℕ) →
       hq = Polynomial.C (hq.coeff 0) := by
     intro E hq hE hEdeg
@@ -226,7 +235,7 @@ theorem exists_curve_correlated_agreement
       have hnd : E.natDegree = (D γ₀).card + hq.natDegree := by
         rw [hE, natDegree_mul hΛ h0, bwLocator_natDegree]
       have : E.natDegree ≤ t := natDegree_le_iff_degree_le.mpr hEdeg
-      rw [hDcard γ₀ hγ₀] at hnd
+      rw [hγ₀card] at hnd
       omega
   have hadj : M.adjugate ≠ 0 := by
     intro hzero
@@ -238,10 +247,10 @@ theorem exists_curve_correlated_agreement
       have hwBW := isBW_of_mulVec_eq_zero pt (curveWord ℓ u γ₀) w hw
       rw [hptimg] at hvBW hwBW
       obtain ⟨hqv, hqv1, hqv2⟩ := bw_eq_bwLocator_mul hvBW (Q γ₀)
-        (degree_le_pred_of_degree_lt (hQdeg γ₀ hγ₀)) (D γ₀) (le_of_eq (hDcard γ₀ hγ₀))
+        (degree_le_pred_of_degree_lt (hQdeg γ₀ hγ₀)) (D γ₀) (le_of_eq hγ₀card)
         (hDsub γ₀ hγ₀) (hDerr γ₀ hγ₀) (fun y hy hyD => hDagree γ₀ hγ₀ y hy hyD) hbud hcross
       obtain ⟨hqw, hqw1, hqw2⟩ := bw_eq_bwLocator_mul hwBW (Q γ₀)
-        (degree_le_pred_of_degree_lt (hQdeg γ₀ hγ₀)) (D γ₀) (le_of_eq (hDcard γ₀ hγ₀))
+        (degree_le_pred_of_degree_lt (hQdeg γ₀ hγ₀)) (D γ₀) (le_of_eq hγ₀card)
         (hDsub γ₀ hγ₀) (hDerr γ₀ hγ₀) (fun y hy hyD => hDagree γ₀ hγ₀ y hy hyD) hbud hcross
       have hcv := hconst _ _ hqv1 hvBW.2.1
       have hcw := hconst _ _ hqw1 hwBW.2.1
@@ -396,7 +405,7 @@ theorem exists_curve_correlated_agreement
         have := congrFun ((polyOfCoeffs_eq_zero_iff _).mp (hEγ ▸ hE0)) b
         simpa using this
     have hNE : Nγ = Q γ * Eγ := bw_eq_mul_of_locator hBW (Q γ)
-      (degree_le_pred_of_degree_lt (hQdeg γ hγT)) (D γ) (le_of_eq (hDcard γ hγT))
+      (degree_le_pred_of_degree_lt (hQdeg γ hγT)) (D γ) (hDcard γ hγT)
       (fun z hz hzD => hDagree γ hγT z hz hzD) hbud hcross
     have hEy : Eγ.eval y ≠ 0 := by
       rw [hEγdef, ← eval_map_eval_C]
@@ -464,20 +473,20 @@ theorem exists_curve_correlated_agreement
     rw [hcomm]
     exact sub_eq_zero.mp hcoeff
 
-/-! ### Pigeonhole on the exact error count -/
+/-! ### From mere closeness -/
 
-/-- **Correlated agreement from mere closeness.**  The good challenges split
-by their exact error count `t ≤ e`; one class is large, and on that class the
-Berlekamp-Welch corank is exactly one, which is what
-`exists_curve_correlated_agreement` needs.  The price of the split is the
-factor `e+1`. -/
+/-- **Correlated agreement from mere closeness.**  Take `t` to be the largest
+error count occurring in `G`: it is attained, so the Berlekamp-Welch corank
+is exactly `1` there, and every other challenge only needs its error count to
+be *at most* `t`, which it is by construction.  So no pigeonhole over error
+counts is needed and the constant carries no factor `e+1`. -/
 theorem exists_curve_correlated_agreement_of_close
     (L : Finset F) (k e ℓ : ℕ) (u : Fin (ℓ + 1) → F → F)
     (hk : 1 ≤ k) (hn : k + 2 * e ≤ L.card)
     (G : Finset F)
     (hG : ∀ γ ∈ G, ∃ Q : F[X], Q.degree < (k : ℕ) ∧
       (L.filter fun y => ¬ (curveWord ℓ u γ y = Q.eval y)).card ≤ e)
-    (hcard : (e + 1) * ((k + 2) * (ℓ * (e + 1)) + ℓ) < G.card) :
+    (hcard : (k + 2) * (ℓ * (e + 1)) + ℓ < G.card) :
     ∃ (c : Fin (ℓ + 1) → F[X]) (S : Finset F),
       (∀ j, (c j).degree < (k : ℕ)) ∧ S ⊆ L ∧ L.card - e ≤ S.card ∧
         ∀ y ∈ S, ∀ j, u j y = (c j).eval y := by
@@ -485,22 +494,24 @@ theorem exists_curve_correlated_agreement_of_close
   choose! Qf hQf1 hQf2 using hG
   set Df : F → Finset F :=
     fun γ => L.filter (fun y => ¬ (curveWord ℓ u γ y = (Qf γ).eval y)) with hDfdef
-  have hmaps : ∀ γ ∈ G, (Df γ).card ∈ Finset.range (e + 1) := by
-    intro γ hγ
-    exact Finset.mem_range.mpr (Nat.lt_succ_of_le (hQf2 γ hγ))
-  obtain ⟨t, ht, hTbig⟩ :=
-    Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to hmaps
-      (n := (k + 2) * (ℓ * (e + 1)) + ℓ) (by rwa [Finset.card_range])
-  have hte : t ≤ e := Nat.lt_succ_iff.mp (Finset.mem_range.mp ht)
-  set T : Finset F := G.filter (fun γ => (Df γ).card = t) with hTdef
+  have hGne : G.Nonempty := Finset.card_pos.mp (by omega)
+  set cards : Finset ℕ := G.image (fun γ => (Df γ).card) with hcardsdef
+  have hcardsne : cards.Nonempty := hGne.image _
+  set t : ℕ := cards.max' hcardsne with htdef
+  obtain ⟨γ₀, hγ₀G, hγ₀card⟩ : ∃ γ₀ ∈ G, (Df γ₀).card = t := by
+    have hmem : t ∈ G.image (fun γ => (Df γ).card) := by
+      rw [htdef, ← hcardsdef]; exact cards.max'_mem hcardsne
+    obtain ⟨γ₀, hγ₀, hγ₀eq⟩ := Finset.mem_image.mp hmem
+    exact ⟨γ₀, hγ₀, hγ₀eq⟩
+  have hle : ∀ γ ∈ G, (Df γ).card ≤ t :=
+    fun γ hγ => cards.le_max' _ (Finset.mem_image.mpr ⟨γ, hγ, rfl⟩)
+  have hte : t ≤ e := by rw [← hγ₀card]; exact hQf2 γ₀ hγ₀G
   have hmono : (k + 2) * (ℓ * (t + 1)) + ℓ ≤ (k + 2) * (ℓ * (e + 1)) + ℓ := by
     have : ℓ * (t + 1) ≤ ℓ * (e + 1) := Nat.mul_le_mul_left _ (by omega)
     exact Nat.add_le_add_right (Nat.mul_le_mul_left _ this) _
   obtain ⟨c, S, hcdeg, hSsub, hScard, hagree⟩ :=
-    exists_curve_correlated_agreement L k t ℓ u hk (by omega) T Qf Df
-      (fun γ hγ => hQf1 γ (Finset.mem_filter.mp hγ).1)
-      (fun _ _ => Finset.filter_subset _ _)
-      (fun γ hγ => (Finset.mem_filter.mp hγ).2)
+    exists_curve_correlated_agreement L k t ℓ u hk (by omega) G Qf Df
+      hQf1 (fun _ _ => Finset.filter_subset _ _) hle ⟨γ₀, hγ₀G, hγ₀card⟩
       (fun γ _ y hy => (Finset.mem_filter.mp hy).2)
       (fun _ _ y hy hyD => by
         by_contra hc

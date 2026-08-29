@@ -10,14 +10,14 @@ The radius condition `k + 2⌊δn⌋ ≤ n` is exactly `δ < δ_min/2`
 (`radius_of_lt_half`) — the true unique-decoding radius, with nothing
 subtracted.  Compare `Proxigap.CurveAgreement.curveCAErrorLE_ud`, whose
 radius is `δ_min/(ℓ+2)`.  The price is the constant:
-`(e+1)·((k+2)·ℓ(e+1) + ℓ)` with `e = ⌊δn⌋`, against the elementary
-`ℓ·(e+1)`.  The two bounds are incomparable and both are kept.
+`(k+2)·ℓ(e+1) + ℓ` with `e = ⌊δn⌋`, against the elementary `ℓ·(e+1)`.  The
+two bounds are incomparable and both are kept.
 
 `experiments/curve_full_radius_ud.py` measures the true extremal
 good-challenge count over `RS[𝔽₉₇, μ₁₆, 3]` at every `e` in the full band
 and finds `ℓ·(e+1)` exactly — including in the band the elementary theorem
-cannot reach.  So the constant proved here is loose by a factor `≈ (e+1)k`;
-what it buys is the radius.
+cannot reach.  So the constant proved here is loose by a factor `≈ k`; what
+it buys is the radius.
 
 * `card_le_of_forall_curveCloseTo_uniqueDecode` — the card bound.
 * `curveCAErrorLE_uniqueDecode`, `curvePGErrorLE_uniqueDecode` — packaged.
@@ -46,16 +46,15 @@ theorem card_filter_coe (L : Finset F) (P : F → Prop) [DecidablePred P] :
 omit [Fintype F] in
 /-- **The curve card at the unique-decoding radius.**  If the coefficient
 tuple is not `δ`-close to `RS[F,L,k]^{≡ℓ+1}`, then at most
-`(e+1)·((k+2)·ℓ(e+1) + ℓ)` challenges — with `e = ⌊δn⌋` — carry the curve
-into the code.  The radius hypothesis is `k + 2e ≤ n`: no factor `ℓ`. -/
+`(k+2)·ℓ(e+1) + ℓ` challenges — with `e = ⌊δn⌋` — carry the curve into the
+code.  The radius hypothesis is `k + 2e ≤ n`: no factor `ℓ`. -/
 theorem card_le_of_forall_curveCloseTo_uniqueDecode
     (L : Finset F) (k ℓ : ℕ) (δ : ℚ) (hk : 1 ≤ k) (hδ0 : 0 ≤ δ)
     (hrad : k + 2 * ⌊δ * (L.card : ℚ)⌋₊ ≤ L.card)
     (u : Fin (ℓ + 1) → (↥L → F))
     (hfar : ¬ TupleCloseTo (RSCode F L k) δ u)
     (T : Finset F) (hT : ∀ γ ∈ T, CloseTo (RSCode F L k) δ (curveEval u γ)) :
-    T.card ≤ (⌊δ * (L.card : ℚ)⌋₊ + 1) *
-      ((k + 2) * (ℓ * (⌊δ * (L.card : ℚ)⌋₊ + 1)) + ℓ) := by
+    T.card ≤ (k + 2) * (ℓ * (⌊δ * (L.card : ℚ)⌋₊ + 1)) + ℓ := by
   classical
   set n := L.card with hndef
   set e : ℕ := ⌊δ * (n : ℚ)⌋₊ with hedef
@@ -119,14 +118,13 @@ theorem card_le_of_forall_curveCloseTo_uniqueDecode
     exact hagree (i : F) (Finset.mem_filter.mp hi).2 j
 
 /-- **Curve correlated agreement at the unique-decoding radius**, with no
-proximity loss: `ε_ca^{(ℓ)} ≤ (e+1)((k+2)ℓ(e+1)+ℓ)/|F|` for `e = ⌊δn⌋` and
+proximity loss: `ε_ca^{(ℓ)} ≤ ((k+2)ℓ(e+1)+ℓ)/|F|` for `e = ⌊δn⌋` and
 `k + 2e ≤ n`, i.e. for every `δ < δ_min/2`. -/
 theorem curveCAErrorLE_uniqueDecode (L : Finset F) (k ℓ : ℕ) (δ : ℚ)
     (hk : 1 ≤ k) (hδ0 : 0 ≤ δ)
     (hrad : k + 2 * ⌊δ * (L.card : ℚ)⌋₊ ≤ L.card) :
     CurveCAErrorLE (RSCode F L k) ℓ δ δ
-      ((((⌊δ * (L.card : ℚ)⌋₊ + 1) *
-        ((k + 2) * (ℓ * (⌊δ * (L.card : ℚ)⌋₊ + 1)) + ℓ) : ℕ) : ℚ)
+      ((((k + 2) * (ℓ * (⌊δ * (L.card : ℚ)⌋₊ + 1)) + ℓ : ℕ) : ℚ)
         / (Fintype.card F : ℚ)) :=
   curveCAErrorLE_of_card_bound (RSCode F L k) ℓ δ _
     fun u hfar T hT =>
@@ -152,17 +150,14 @@ theorem radius_of_lt_half (L : Finset F) (k : ℕ) (δ : ℚ) (hδ0 : 0 ≤ δ) 
 
 /-! ### The curve proximity gap and the protocol card -/
 
-/-- The soundness constant of the full-radius card: `(e+1)·((k+2)·ℓ(e+1)+ℓ)`
-with `e = ⌊δn⌋`. -/
+/-- The soundness constant of the full-radius card: `(k+2)·ℓ(e+1) + ℓ` with
+`e = ⌊δn⌋`. -/
 def curveUDBound (k n ℓ : ℕ) (δ : ℚ) : ℕ :=
-  (⌊δ * (n : ℚ)⌋₊ + 1) * ((k + 2) * (ℓ * (⌊δ * (n : ℚ)⌋₊ + 1)) + ℓ)
+  (k + 2) * (ℓ * (⌊δ * (n : ℚ)⌋₊ + 1)) + ℓ
 
 omit [Fintype F] in
-theorem le_curveUDBound (k n ℓ : ℕ) (δ : ℚ) : ℓ ≤ curveUDBound k n ℓ δ := by
-  unfold curveUDBound
-  calc ℓ ≤ (k + 2) * (ℓ * (⌊δ * (n : ℚ)⌋₊ + 1)) + ℓ := Nat.le_add_left _ _
-    _ ≤ (⌊δ * (n : ℚ)⌋₊ + 1) * ((k + 2) * (ℓ * (⌊δ * (n : ℚ)⌋₊ + 1)) + ℓ) :=
-        Nat.le_mul_of_pos_left _ (Nat.succ_pos _)
+theorem le_curveUDBound (k n ℓ : ℕ) (δ : ℚ) : ℓ ≤ curveUDBound k n ℓ δ :=
+  Nat.le_add_left _ _
 
 /-- **The curve proximity gap at the unique-decoding radius.**  Every
 degree-`ℓ` curve over `RS[F,L,k]` is either `curveUDBound/|F|`-rarely
@@ -224,14 +219,14 @@ radius.**  Rate `1/2` on `n = 128` over `q = 2130706433`, so
 `δ_min = 65/128` and `δ_min/2 = 65/256 ≈ 0.254`.  The elementary card
 `curve_batch_soundness_fold16` needs `δ < δ_min/17 = 65/2176 ≈ 0.030`; here
 `δ = 1/4`, more than **eight times** larger and essentially the whole
-unique-decoding band.  The price is the constant: `1078605/q ≈ 2^-11` instead
-of `60/q ≈ 2^-25` on the smaller band.
+unique-decoding band.  The price is the constant: `32685/q ≈ 2^-16` instead
+of `60/q ≈ 2^-25` on the smaller band — nine bits of soundness for eight
+times the radius.
 
-This is the trade the module exists to make visible.  Over a small field it
-is not a trade at all: the constant is `O(ℓ·k·e²)`, so over `𝔽₉₇` with
-`n = 32` every full-radius card is vacuous.  It needs a large field. -/
+Over a small field it is still no trade: the constant is `O(ℓ·k·e)`, so over
+`𝔽₉₇` with `n = 32` every full-radius card is vacuous. -/
 theorem curve_batch_soundness_fold16_fullRadius :
-    CurveBatchSoundnessLE (RSEnc L 64) 15 (1 / 4) ((1078605 : ℚ) / 2130706433) := by
+    CurveBatchSoundnessLE (RSEnc L 64) 15 (1 / 4) ((32685 : ℚ) / 2130706433) := by
   have hfl : ⌊(1 / 4 : ℚ) * ((L.card : ℕ) : ℚ)⌋₊ = 32 := by
     rw [L_card, Nat.floor_eq_iff (by norm_num)]
     norm_num

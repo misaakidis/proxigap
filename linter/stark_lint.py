@@ -11,10 +11,10 @@ Every verdict is backed by something checkable in this repository:
 
   GREEN (unique    Lean theorem `curveBatchSoundnessLE_RS_fullRadius`
   decoding)        (Proxigap/CurveUDCard.lean): unconditional curve-batch
-                   soundness error <= (e+1)((k+2)*l*(e+1)+l)/|F| with
+                   soundness error <= ((k+2)*l*(e+1)+l)/|F| with
                    e = floor(delta*n), for EVERY delta < delta_min/2 and every
                    batching arity l+1 -- the arity costs CONSTANT, not radius.
-                   Same axioms. Vacuous over small fields (needs |F| >> l*k*e^2);
+                   Same axioms. Vacuous over small fields (needs |F| >> l*k*e);
                    inside (1-rho)/(l+2) the sharper l*(e+1)/|F| applies instead.
 
   GREEN (Johnson)  Lean theorem `listChallenge_holds_interleaved`
@@ -286,10 +286,10 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
         # constant does.  curveBatchSoundnessLE_RS_fullRadius.
         e = math.floor(delta * n)
         l = max(ell, 1)
-        eps_full = Fraction((e + 1) * ((k + 2) * (l * (e + 1)) + l), p)
+        eps_full = Fraction((k + 2) * (l * (e + 1)) + l, p)
         print(f"note: (1-rho)/{ell + 2} <= delta < delta_min/2 — inside the FULL"
               f" unique-decoding band, above the sharp-constant band.")
-        print(f"  Curve-batch soundness error <= (e+1)((k+2)*l*(e+1)+l)/|F|"
+        print(f"  Curve-batch soundness error <= ((k+2)*l*(e+1)+l)/|F|"
               f" = {eps_full} ~ 2^{log2(float(eps_full)):.1f}"
               f"   (l = {l}, e = floor(delta*n) = {e})")
         print("  Backing: Lean `curveBatchSoundnessLE_RS_fullRadius`")
@@ -302,7 +302,7 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
                   " delta < delta_min/2.")
             return 0
         print("  ** this bound is >= 1 and therefore VACUOUS at these"
-              " parameters: the constant is O(l*k*e^2) and needs a large"
+              " parameters: the constant is O(l*k*e) and needs a large"
               " field.  Measured extremum is l*(e+1)"
               " (experiments/curve_full_radius_ud.py) but that is NOT proved"
               " above (1-rho)/(l+2). **")
