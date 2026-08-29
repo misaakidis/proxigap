@@ -1,4 +1,10 @@
-# THE PRIZE — ROUND 697 (2026-08-29): **THE PHASE IS A NORM CONDITION** — Hilbert 90 on the multiplicative side, and the orbit-sums turn out to govern both digits
+# THE PRIZE — ROUND 697 (2026-08-29): **THE PHASE IS A NORM CONDITION**
+
+> ### CORRECTION (R698). §3's "every orbit-sum of `G` vanishes" is **too strong**. Since
+> `(Tr g)_t = (N/|O|)·λ_O(g)`, the trace is identically zero on **short** orbits and constrains only
+> the **free** ones (shell 0, the odd positions). §4's "the same functionals govern both digits" is
+> correspondingly refined: the phase constrains the *free*-orbit sums, the kill's certificates live on
+> the *short* orbits — **complementary halves**, not the same half. §§1–2 stand. — Hilbert 90 on the multiplicative side, and the orbit-sums turn out to govern both digits
 
 **Symbolic round — no computations run.** Follows R696's directive (positions, not depths) by
 moving to the multiplicative side of the phase equation.
