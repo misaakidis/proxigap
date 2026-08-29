@@ -109,6 +109,15 @@ history; carry form of the transfer lemma), R637 (layer-3 parity split), R639 (*
 of B170/B172's terminal system"** — the commit says so), R654 (`e_j = P² + xQ²`), R673 ((EX), the
 carry-free elimination). *Verification:* R673 — (I), (II) and (EX) exact on all 656 census children.
 
+**The fiber law and the merge census** (S001 — the S lane, `notes/PRIZE_PROOF_S001_20260829.md`):
+`Ψ` is 𝔽₂-linear in `d` (char 2), so the member lifts over a coarse multiset state form **∅ or a
+coset** `[T at the 8→16 merge, exhaustive; P general]`. Measured there: only **28 of 627** coarse
+multiset collisions are solvable, every solvable fiber is the **full cube** (unique-or-free), and
+`|census(16)| = 40 = 24·2⁰ + 4·2²` with the 24 = the Gaussian/pullback stratum and the 4 = branch A
+— the taxonomy re-derived from the merge alone. **No-injective-descent** `[M]`: every member's
+coarser shadow has a doubled cell — injective states are sterile, 4/4 at `8→16` and 40/40 at
+`16→32` (R675's prediction made universal; strictly ahead of the partial `ε` certificate).
+
 ## 2½. STRUCTURAL FACTS — what constrains any proof
 
 These are not steps of the argument; they are properties of the problem that decide what *kind* of
@@ -213,6 +222,13 @@ base-halving} plus one boundary family per level.
 stratum on the **shell lattice** (κ+1 objects) — higher records are *more* rigid, and a shell
 selection is the binary numeral of its mass. Shell laws measured exact at h = 32/64/128.
 
+**The Gaussian spine is one equation** `[T]` (S001): `B ∪ (B+h)` is a phase member at conductor
+`2h` ⟺ `σ₃(f) = f³` in `𝔽₂[x]/(x^h−1)`, `f = e₁(B)` — distinct-cell triples cancel `4/4`, only
+doubled-cell-plus-third triples survive, landing `h`-periodically at `2b+c`. It is the phase
+equation with `e₂` deleted; solutions have odd `|B|` automatically; verified exhaustively at
+`h = 4, 8, 16` (**4 / 24 / 240** solutions, zero mismatches) — the pullback stratum of the census
+(`4/4`, `24/40`, `240/656`) is the tower of this one equation.
+
 ---
 
 ## 5. DIGIT 1 — THE KILL
@@ -308,15 +324,19 @@ and grows only downward; each increment must be paid at its level.
 
 ## 8. VERIFICATION BACKLOG (every `[D]` above)
 
-1. **R675's `g = 8` prediction** — `S' = {1,2,3,5,6,7}` is a coarse collision with 17/20 triples in
-   the middle band, so `ε(C) = 1`: **no conductor-16 set projects injectively onto it**. Tests the
-   lift decomposition, the carry convention and the ε-derivation at once. *Run this first.*
+1. ~~**R675's `g = 8` prediction**~~ **DISCHARGED (S001)**: `S'` is a coarse collision, wrap bands
+   `1/17/2` (middle band 17 as predicted), `ε(C) = 1`, and **0** injective lifts — confirmed in
+   every particular; and the sterility of injective states is *universal* at both measured merges
+   (§2's no-injective-descent).
 2. `Ψ_j = Σ e_{j−l}σ_l` against the banked census rows, `j = 3,5,7,9`.
 3. The contraction `ε(e₂)=1 ⟹ v(Ψd) > v(d)`, and the four-term gain formula.
 4. `Ψ(e₁(T))` splitting form on random splits; `Ψ(e₁) = e₃`.
 5. The middle-band carry convention (hazard 1).
 6. `λ_O(C) = λ_O(d)+λ_O(e₁d²)+λ_O(e₂d)`; `#orbits = 2log₂g − 1` restated.
 7. The census growth factorization `|menu(2g)| = Σ_{solvable} 2^{dim ker Ψ}` (4 → 40 → 656).
+   **Verified at `8→16` (S001)**: `40 = 24·2⁰ + 4·2²`, coherence and fiber-affineness exhaustive,
+   zero exceptions. Open at `16→32` beyond the spine (240 of 656 mapped; the mixed-multiset coarse
+   layer, `3^{16}` states, not yet enumerated).
 8. Multiset bookkeeping when a coarse cell has multiplicity 2 (the carry tree).
 9. L3's stable folded values in closed form; small-conductor transients.
 
