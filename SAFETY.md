@@ -1,0 +1,272 @@
+# SAFETY.md — the safety half, systematized
+
+**2026-08-29.** The canonical statement of the safety side of the prize, indexed **by link, not by
+round**. Systematizes R586–R676 (89 commits, 88 round notes, 51 scripts) — the arc that follows
+`CHAIN.md`'s ledger (B1–B187, rounds ≤ R585). TIV / the per-prime question is **outside** this
+document by construction: everything here proves `e₃(U) ≠ 0` **over ℤ**.
+
+> **Status vocabulary** (sharper than the corpus's `[P]`, which conflated two things and let one
+> hand-derivation be banked and then refuted — see §9):
+> **[T]** theorem: proved symbolically **and** machine-asserted · **[D]** derived: symbolic only,
+> not asserted — every `[D]` has a backlog entry in §8 · **[M]** measured: machine-verified at
+> listed conductors, no proof · **[C]** open · **[X]** retracted, with its killing correction.
+
+> **On re-derivations.** The arc derived each core object 4–6 times in different vocabularies.
+> Every link below names **one canonical form** and lists the independent derivations. These are
+> not redundancy to be pruned: independent re-derivation is the corpus's main cross-validation
+> mechanism, and where two derivations disagreed a bug was found. They are listed as evidence.
+
+---
+
+## 0. OBJECT AND CONVENTIONS (normative)
+
+**The object.** Conductor `2h`, `h = 2^κ`. A pair-free ternary configuration `U ⊂ μ_{2h}` has an
+**arbitrary** support `S ⊆ ℤ/h` (pair-freeness is spent identifying `U` with its support) plus a
+sign word. Safety(j): `e_j(U) ≠ 0` for every such `U` with `|U| ≥ j`.
+
+**Rings.** `R_h = 𝔽₂[x]/(x^h−1) = 𝔽₂[w]/(w^h)`, `w = 1+x` — a chain ring; ideals totally ordered,
+`v` = the `w`-adic depth. Integrally, `ℤ[ζ_{2h}]` localised at `𝔮` is a DVR with `v(2) = h`.
+
+**Three convention hazards** — each has produced a documented bug, the first one twice:
+
+1. **The wrap sign.** Over ℤ the exponent arithmetic is `x^h = −1`; the wrap flips sign and is
+   *invisible mod 2*. Every carry-valued object (`F`, `C`) must be computed with it. (Bugs: R638
+   kill-test; re-caught in the R670 session.)
+2. **Level orientation.** The corpus uses "horizon" in ≥ 4 incompatible senses; **the word is
+   banned here**. Use: *level 0 = the full domain `μ_h`* (finest); each fold merges antipodal
+   cells, one level **coarser**; the **root** is the coarsest. (R659 correction.)
+3. **Transform direction.** The `w`-coordinates are the **upward zeta / co-ANF** transform of the
+   indicator (`d_k = Σ_{s ⊇ k} f_s`), not the downward one. (R653 correction.)
+
+**Dictionary.** depth in the ring = balance in the ball tree: `π^k(e₁) = 0` ⟺ every level-`k`
+cell holds an even number of points. `σ_j`(position `s ↦ js`) is an **isometry of the ball tree**,
+so it permutes cells at every level.
+
+---
+
+## 1. REDUCTION — two digits suffice `[T]`
+
+`e₃(U) ≠ 0` follows from `e₃(U) ≢ 0 (mod 4)`, which splits into
+**the phase** (digit 0: a condition on the support alone, signs invisible) and
+**the kill** (digit 1: no sign word survives). No deeper layer is needed.
+
+*Canonical:* R634 (`ℤ[ζ]_𝔮` is a DVR ⟹ digits and depths are one expansion) + R655.
+*Re-derivations:* R588 (arithmetic decode digits 1–2), R592 (two-valuation frame), R612–R613
+(ladder/mod-8 — showed deeper digits are **not** needed for j=3), the four-layer synthesis (R605–R625).
+
+---
+
+## 2. THE NODE — one merge, one modulus `[T]`
+
+**Statement.** `Rigidity(h) ⟺ MERGE(h/2)`: with `S = 2A ⊔ (2B+1)`, the phase at conductor `h` is
+equivalent to the **node system** at `h/2`
+
+> `(I) e₃(A) = x·e₁(A)e₂(B)`   `(II) x·e₃(B) = e₁(B)e₂(A)`
+
+and the split is a bijection (node injectivity: `{1,x}` is a basis over the smaller ring), so the
+merge creates nothing. One modulus at every level ⟹ level induction is free.
+
+**The lift form** `[D]`: revealing one address bit per point, with `d` the new-bit vector,
+
+> `e₃(S) = w^{g}·( C + Ψ(d) )`,  `C` = the middle-band wrap carry `= (e₃⁺ − e₃⁻)/2 mod 2`
+
+— the fine phase **=** the coarse phase **+ exactly one equation** in the ideal `(w^g)`. This is
+the AIR quotient trick; iterating it is the digit expansion of `e₃` along the tree.
+
+*Canonical:* R638 (cross-carry, proved + verified on all 656) and R675 (lift form).
+*Re-derivations (six):* R586 (merge frame), R593 (one-fold induction), R607/R608 (addresses = merge
+history; carry form of the transfer lemma), R637 (layer-3 parity split), R639 (**"third derivation
+of B170/B172's terminal system"** — the commit says so), R654 (`e_j = P² + xQ²`), R673 ((EX), the
+carry-free elimination). *Verification:* R673 — (I), (II) and (EX) exact on all 656 census children.
+
+---
+
+## 3. THE OPERATOR `Ψ` — one object, four names
+
+**Canonical form** `[D]`: `Ψ_j = Σ_{l=1}^{j} e_{j−l}·σ_l`, `σ_l(d) = d(y^l)`.
+At `j = 3`: `Ψ(d) = σ₃(d) + e₁d² + e₂d`.
+
+**Aliases — all one object:** the **mod-4 kill operator** (R655) · the **leave-one-out pair map**
+`d ↦ Σ_p d_p y^p e₂(S∖p)` (R660) · the **lifting operator** for the support tower (R674) · the
+**census row generator** used by the `j = 3,5,7,9` harnesses since R638. The general formula
+reproduces the banked `j=5` row verbatim — a free cross-check across the whole arc.
+
+**Splitting form** `[D]`: `Ψ(e₁(T)) = e₃(T) + e₁(T)e₂(S∖T) = e₃(S∖T) + e₂(T)e₁(S∖T)` — the same
+bracket as the cross-carry system, since both come from splitting a set and counting triples.
+
+**Contraction** `[D]`: the extreme terms `σ_j(d)` and `e_{j−1}d` tie and cancel iff
+`ε(e_{j−1}) = 1` iff `C(m,j−1)` odd; at `j=3` the phase law plus the banked mass sieve give
+`m ≡ 2 (mod 4)` — the mass of **every** census member ever found — so `e₂` is a unit and
+
+> `v(Ψ(d)) ≥ v(d) + 1` — **Ψ strictly deepens**, with gain
+> `= min{ v(c(u)), 2^{v₂(v(d))}, v(e₂+1), v(e₁) }` (four quantized terms).
+
+*This is R664's precision-window ledger, derived from the operator instead of assembled per family.*
+
+**Flow** `[M]`: under folding `e₁ → 0`, `e₂ → 1`, so `Ψ ⟶ σ₃ + 1 = c`, the ⟨3⟩-coboundary — one
+fixed point for every family.
+
+*Provenance:* R633 (collapse to rank two), R655, R657 (digit ladder), R660 (Artin–Schreier kernel,
+valuation dichotomy, codim ≥ 2), R674, R676.
+
+---
+
+## 4. DIGIT 0 — THE PHASE, AND ITS SOLUTION SET
+
+**The equation.** One `j`-parametric law `[T]`:
+`e_j = Σ_{i=1}^{j} e_{j−i}·f^{2^{v₂(i)}}` (**the ruler identity**, R667). At `j = 3`:
+**`c(f) = f·(1+f²+e₂)`** with `c(f) = σ₃(f)+f` the coboundary = the indicator of `S Δ 3S`.
+Equivalently `Θ(e₁) = e₂` with `Θ(f) = σ₃(f)/f + f²`.
+*Re-derivations (five):* R591 (seam equation), R616 (**"= R591's seam equation mod 2"**), R619
+(flatness substitution), R656, R663, R676.
+
+**Consequences** `[T]`: `e₂+e₁²` is a unit ⟹ `|S| ≡ 1,2 (mod 4)`; with the banked mass sieve,
+every real collision has `|S| ≡ 2 (mod 4)`.
+
+**The invariant stratum — the anchor law** `[T, exhaustive κ = 5,6,7,8]`. On ⟨3⟩-orbit unions,
+collisions are exactly: fixed points paired (`z = g`); **exactly one anchor** — the core orbit, both
+fixed points, or one deepest half-shell; the **two levels below it unanimous**; every shallower
+level **free**. Count `10·4^{κ−4} − 4` = 36/156/636/2556. *Anchors are exactly the orbits whose
+Frobenius carry is a unit* (R664).
+*Re-derivations/precursors:* R615/R617 (co-ball law with a half-ball defect pair), R626 (per-node
+trichotomy), R642/R643 (eigenset tower — subsumed), R663 (the law), R664 (derivation).
+
+**The cherries** `[T at h=32,64]`. One master split equation
+`u(1+u²+e₂U+e₂C) + γ·e₂U + e₃(C) = 0`; `|C| ≤ 2` are the free cherries (`e₃(C) = 0`). Branches:
+**A** — parity class ⊔ pair, collision ⟺ `v₂(gap) ≥ 2` (unifies four previously separate classes);
+**C** — the twin: a double-anchor base is carry-neutral and the pair must complete the anchor's
+square, `p+q ≡ h/2` (predicted and confirmed at `h = 64, 128`);
+**padding** — an even-supported collision ⊔ a full parity class is again a collision;
+**one-orbit-base** — branch A and the boundary family as one `a`-parametric theorem.
+*Accounting:* invariant(336) ∪ branchA(112) ∪ branchC(256) = the h=32 census, **656 = 656 as sets**.
+
+**Generation** `[M, 32→64]`: `taxonomy(2g)` = closure of `taxonomy(g)` under {doubling, padding,
+base-halving} plus one boundary family per level.
+
+**Completeness** `[C]` — **the one open link**; see §7.
+
+**Higher rungs** `[T/M]`: `⟨3,5⟩` = all units mod `2^κ`, so every record `j ≥ 5` has its invariant
+stratum on the **shell lattice** (κ+1 objects) — higher records are *more* rigid, and a shell
+selection is the binary numeral of its mass. Shell laws measured exact at h = 32/64/128.
+
+---
+
+## 5. DIGIT 1 — THE KILL
+
+**Statement** `[T]`: safety(3) ⟺ `F ∉ Ψ(V_S)` for every phase member, `F = (e₃)_ℤ/2 mod 2`.
+
+**Certificates, in order of reach:**
+- **ε (the augmentation)** `[T, all conductors]`: the phase forces `ε(e₁)+ε(e₂) = 1`, so `ε` kills
+  the whole image; `ε(F) = 1` ⟹ dead. *And its blindness is now derived*: on negation-closed data
+  `ε(C) = C(m,3) mod 2`, which the mass law forbids from being odd — **ε is identically inactive on
+  the symmetric stratum**, active exactly on asymmetric data (R675).
+- **Depth** `[T]`: `im Ψ ⊆ (w^ν)`, `ν = min_p v(e₂(S∖p))`; `v(F) < ν` ⟹ dead.
+- **Support** `[T, all conductors]`: R661's fold-and-confine — the Gaussian-pair family closed by a
+  support argument one fold coarser.
+- **The pushdown** `[T at h=32, brute-force validated]`: `ε = w^{h/2}` makes the Boolean ring an
+  **exact complex** (`ε² = 0`, `ker = im`); the kill is a cokernel class and pushing it down the
+  fold is sound in one line. **One half-size test kills all 656**; iterating, 576/656 persist four
+  folds to `R₂` — depth spectrum `{1:16, 2:64, 4:576}`.
+- **The root certificate** `[M, 14/14 families; D for the general law]`: at the bottom `e₁ → 0`,
+  `e₂ → 1`, `Ψ → σ₃+1`, and the kill is **one odd ⟨3⟩-orbit-sum** of the folded carry.
+
+**Cohomological form** `[D]`: `R_g` is a **permutation module** for `Γ = ⟨3⟩`, so
+`R_g/im(σ₃+1) ≅ 𝔽₂^{#orbits}` with an element's class = its **vector of orbit-sums**, and
+`#orbits = 2log₂g − 1`. Safety at the root = **that class is nonzero** — a `(2κ−1)`-bit obstruction
+(39 bits at the prize conductor; a few bits at the rings where the test runs). Orbit-sums give a
+*constraint* at a general level and an *obstruction* only at the bottom, which is why the pushdown
+is mandatory rather than convenient.
+
+**Counting lemmas behind the flow** `[T/D]`: L1 crowd-vanishing (even blocks ⟹ `π^k e₁ = 0`);
+L2 folded `e₂` = one odd half-block monomial — *the anchor*, and this **is** the mass law at the
+bottom; L3 the folded carry is eventually constant in `h` (stable value + finitely many transients).
+
+*Provenance:* R655–R661, R670, R671, R672, R676.
+
+---
+
+## 6. INDUCTION — one node, then transport `[T]`
+
+**Transport = Frobenius.** Doubling the conductor is `φ: g(x) ↦ g(x²)`: `e_k(2S) = φ(e_k(S))` over
+ℤ for all `k`; digits double; the orbit lattice gains one shallowest level.
+**Tower recursion** `[T]`: `system(2h)` restricted to selections without the new level **=**
+`φ(system(h))`, term for term (asserted 32→64, 64→128).
+**Boundary block** `[T]`: the new equations sit at fixed socle offsets `{1,2,4,5,6,10,12}` with
+κ-independent forms (identical at κ = 6,7,8). **κ = 5 is degenerate** — the smallest object is a
+transient and is checked separately.
+⟹ **the anchor law holds at every conductor by induction from κ = 6.**
+*Re-derivation:* R584 proved the same transport as "Frobenius descent bottoms at Lucas"; R666
+rediscovered it as `φ` — **owned duplicate**, canonical form R666.
+
+---
+
+## 7. THE OPEN LINK — completeness
+
+> **Statement.** Every phase member is a menu member: invariant base ⊔ bounded cherry.
+> Equivalently, at one node the exchange (`(I)` reads A's defect into B's carry, `(II)` reads back)
+> admits no fixed point beyond one borrow. Equivalently, the carry lies in `im Ψ` only in the
+> classified cases.
+
+**Standing partial results** `[D unless noted]`: the carry-free exchange identity
+`b·c(a) + x·a·c(b) = ab(w + a² + xb²)` `[T — verified on all 656]`; break depths are 2-powers
+(LTE); cascades sit on one level, form twist-matched arithmetic progressions, and **collapse
+multiplicatively** into one pair × transparent factors (`v(G_k) = 2^{v₂(Δ)}(2^{v₂(k)}−1)` `[T]`);
+socle trichotomy (deep children = the three generators).
+**Refuted en route** `[X]`: the "regime emptiness / Mersenne pinning" theorem (§9).
+**The template to use**: round-by-round soundness — restate the borrow bound as a **defect-growth
+law**. Half is free: the coboundary commutes with the fold, so the defect is **zero at the root**
+and grows only downward; each increment must be paid at its level.
+
+---
+
+## 8. VERIFICATION BACKLOG (every `[D]` above)
+
+1. **R675's `g = 8` prediction** — `S' = {1,2,3,5,6,7}` is a coarse collision with 17/20 triples in
+   the middle band, so `ε(C) = 1`: **no conductor-16 set projects injectively onto it**. Tests the
+   lift decomposition, the carry convention and the ε-derivation at once. *Run this first.*
+2. `Ψ_j = Σ e_{j−l}σ_l` against the banked census rows, `j = 3,5,7,9`.
+3. The contraction `ε(e₂)=1 ⟹ v(Ψd) > v(d)`, and the four-term gain formula.
+4. `Ψ(e₁(T))` splitting form on random splits; `Ψ(e₁) = e₃`.
+5. The middle-band carry convention (hazard 1).
+6. `λ_O(C) = λ_O(d)+λ_O(e₁d²)+λ_O(e₂d)`; `#orbits = 2log₂g − 1` restated.
+7. The census growth factorization `|menu(2g)| = Σ_{solvable} 2^{dim ker Ψ}` (4 → 40 → 656).
+8. Multiset bookkeeping when a coarse cell has multiplicity 2 (the carry tree).
+9. L3's stable folded values in closed form; small-conductor transients.
+
+---
+
+## 9. CORRECTIONS LEDGER (forward-linked)
+
+| correction | invalidates |
+|---|---|
+| R606 | R605 §4's word-parity pin — **identically vacuous** |
+| R615 | the conjectured habitat — the census is **larger** than conjectured |
+| R642 | "two translation classes" — it is **one** orbit |
+| R643 | "invariance ⟹ eigen" — the law is invariance **+ even support** |
+| R646 | `ord(7 mod 2^k)` misstated; corrected before the j=7 run |
+| R650 | the phase-boundary sweep's models are **split-τ**, not prize rings (aliased configurations; caught by keeping proved B166 as a tripwire) |
+| R655 | **R654's ring is wrong** — sections retracted in place |
+| R659 | "horizon = Merkle root" is **not** safely banked — hazard 2 |
+| R673 | **the Mersenne-pinning theorem is false as stated** — 128/384 interior nodes at `(α,β) = (8,13)/(13,8)`. *Open sub-correction:* the diagnosis in that commit (tails + internal pairs) is itself suspect — those nodes have `α+β ≥ m−1`, where (EX) is **vacuous**, so the verification script's filter (which tested the depths separately, not jointly) may have misfiled them. **Neither the theorem nor its refutation should be built on until this is re-run.** |
+
+---
+
+## 10. DRIFT — explicitly not links
+
+Useful, cited at most as intuition, **not** part of the chain: the (G,τ) rigidity archipelago
+(R650/R651); the bottom cubic and the Gaussian finite check (R652); the ANF/CA operator dictionary
+(R653); the `j = 7` record (not a bracket-entry rung — a mechanism test); the eigenset/sporadic
+taxonomy (R642/R643, subsumed by the anchor law); the ternary cheat calculus (R609); the mod-3
+executioner (R668/R669 — a **cross-check**, deliberately demoted after R670 closed the h=32 kill
+inside the single-place frame); the physics/brainstorm rounds.
+
+**Retired routes (do not redo):** the valuation descent invariant `v(e₃) ≤ v(e₁)+v(e₂)` (false);
+`ε(c·g)` certificates (vacuous — `ε` is a ring hom); any single functional (codim ≥ 2); any
+certificate at a non-unit node (`L` injective there); `digit_j` alone; `digit_{h/2}` alone;
+batching (provably unavailable — the ⟨3⟩ sampler has zero entropy, which is *why* the kill must be
+a classification and not a probabilistic argument).
+
+---
+
+**Safety(3) is not proved. The prize is not proved.** The safety half besides TIV is one open link
+(§7) plus the verification backlog (§8) and the write-outs named in §§4–6.
