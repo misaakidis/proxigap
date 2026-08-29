@@ -83,6 +83,21 @@ vanish on all 40 members at `h=16` and all 656 at `h=32`.**
 orbits are predominantly free, 480/304 at `h = 32`); and `F = Ẽ₃/w^h` is false (first- vs second-digit objects), so *"mod 4 at level κ = mod 2
 at level κ+1"* is wrong and the wrap convention is **not** retired.
 
+**The two-digit affine system** `[T — S002, derived + asserted zero-failure]`: with reps in `[0,h)`,
+a triple lands at `c_T + h·(q_T ⊕ ℓ_T(b))` (`q_T` = the integer carry band, `b` = the sign word).
+Per class: `A[s,u] = #\{T ∈ s : u ∈ T\}₂` (columns = the leave-one-out pair map, i.e. `Ψ`
+elementarily), `Q_s` = carry parity, `γ_s = (c_s/2)₂`. Then **kill-failure ⟺ `A·b = γ+Q`** (affine
+in the sign word) and **injective phase-descent ⟺ `A·d = Q`** — one matrix, two targets differing
+by exactly `γ`, and `γ` is precisely the object whose nonvanishing refuted `F = Ẽ₃/w^h`. Unfolded,
+`γ ∈ im(A)` holds for all 44 members at `h ≤ 16` but only 272/656 at `h = 32`; **after one fold γ
+is gone**: `fold^j(γ) ∈ im(fold^j A)` for every member and every `j ≥ 1` `[M]`, the two targets'
+fold-depths are equal member-by-member, and the kill's fold-depth spectrum `{1:16, 2:64, 4:576}`
+**equals the pushdown depth spectrum verbatim** — the system is the pushdown in elementary
+coordinates. Sharpened single target, measured ⟺ safety(3) on the whole known habitat:
+> ### **the folded carry law**: for every phase member, `fold(Q) ∉ im(fold(A))`.
+At the root (conductor 2) all depth-4 members have every column zero and a nonzero target — the
+certificate degenerates to *"the wrap-count in one parity class is odd"*, a pure count `[M]`.
+
 
 ---
 
@@ -117,6 +132,12 @@ multiset collisions are solvable, every solvable fiber is the **full cube** (uni
 — the taxonomy re-derived from the merge alone. **No-injective-descent** `[M]`: every member's
 coarser shadow has a doubled cell — injective states are sterile, 4/4 at `8→16` and 40/40 at
 `16→32` (R675's prediction made universal; strictly ahead of the partial `ε` certificate).
+**S002 completed the `16→32` merge**: all `3^{16}` coarse states → 133,639 collisions → **344
+solvable** → `Σ 2^{dim} = 656`, the census reconstructed through the tree. Alphabet: the spine
+(240 unique lifts), the A-letter (40 states, full cubes), the **C-letter** (64 states, 5 doubled +
+4 free cells, fiber dim 2 — the first **proper cosets**; kernels = two joint flip-pairs, one
+antipodal; `64·4 = 256` = branch C). Injective sterility exhaustive over all states at both
+merges, and 0/656 at `32→64` over the member targets.
 
 ## 2½. STRUCTURAL FACTS — what constrains any proof
 
@@ -246,7 +267,9 @@ equation with `e₂` deleted; solutions have odd `|B|` automatically; verified e
 - **The pushdown** `[T at h=32, brute-force validated]`: `ε = w^{h/2}` makes the Boolean ring an
   **exact complex** (`ε² = 0`, `ker = im`); the kill is a cokernel class and pushing it down the
   fold is sound in one line. **One half-size test kills all 656**; iterating, 576/656 persist four
-  folds to `R₂` — depth spectrum `{1:16, 2:64, 4:576}`.
+  folds to `R₂` — depth spectrum `{1:16, 2:64, 4:576}`. *Elementary form (S002, §1½): the spectrum
+  is reproduced verbatim by folding the two-digit affine system, where γ disappears after one fold
+  and the surviving statement is the **folded carry law** `fold(Q) ∉ im(fold(A))`.*
 - **The root certificate** `[M, 14/14 families; D for the general law]`: at the bottom `e₁ → 0`,
   `e₂ → 1`, `Ψ → σ₃+1`, and the kill is **one odd ⟨3⟩-orbit-sum** of the folded carry.
 
@@ -333,10 +356,9 @@ and grows only downward; each increment must be paid at its level.
 4. `Ψ(e₁(T))` splitting form on random splits; `Ψ(e₁) = e₃`.
 5. The middle-band carry convention (hazard 1).
 6. `λ_O(C) = λ_O(d)+λ_O(e₁d²)+λ_O(e₂d)`; `#orbits = 2log₂g − 1` restated.
-7. The census growth factorization `|menu(2g)| = Σ_{solvable} 2^{dim ker Ψ}` (4 → 40 → 656).
-   **Verified at `8→16` (S001)**: `40 = 24·2⁰ + 4·2²`, coherence and fiber-affineness exhaustive,
-   zero exceptions. Open at `16→32` beyond the spine (240 of 656 mapped; the mixed-multiset coarse
-   layer, `3^{16}` states, not yet enumerated).
+7. ~~The census growth factorization~~ **DISCHARGED (S001 `8→16`, S002 `16→32`)**:
+   `40 = 24·2⁰ + 4·2²` and `656 = 240·2⁰ + 104·2²`, both exhaustive over the full coarse layers
+   (`3^8`, `3^{16}` states), coherence and fiber-affineness with zero exceptions.
 8. Multiset bookkeeping when a coarse cell has multiplicity 2 (the carry tree).
 9. L3's stable folded values in closed form; small-conductor transients.
 
