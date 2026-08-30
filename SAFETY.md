@@ -978,6 +978,17 @@ digits; **the exit**), and one open link:
 > `[M, owned]` "chiral except polar" fails (achiral: 23,228, polar-supported only 2,364).
 > The wave-optics dictionary is closed; the S058 fork stands.
 > (`notes/PRIZE_PROOF_S059_20260830.md`.)
+> **Impedance/waveguides/QM (S060)**: `[P]` obstruction = total reflection at an impedance
+> mismatch (tower = cascaded line; octave recursion = the Smith-chart recursion; the
+> quarter-wave transformer = the ±i shell — (Q) as impedance matching); gaps = evanescent
+> below-cutoff depths (`v(c) ≥ 2` = the fundamental cutoff; persistence = tunneling depth);
+> the kill's mod-4 = a Maslov index; the representer = the Wu element (`b(k,k) = ⟨ρ,k⟩`).
+> **The reciprocity crack `[M 86/86]`**: under the socle (Frobenius) pairing the adjoint of
+> Frobenius is the top-anchored Verschiebung, landing deep — so **`Ψ° = Θ° + unit-twist +
+> deep`: the certificate space is inverse-Kummer-explicit at shallow depths, exactly where
+> the active depths live**; the Nakayama twist derivation owed (first cut caught by the
+> harness, 0/86 — owned). Next: derive the twist, compute the pairing at the active depths.
+> (`notes/PRIZE_PROOF_S060_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
