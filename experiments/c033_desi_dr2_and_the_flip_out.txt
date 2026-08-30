@@ -1,0 +1,210 @@
+
+==============================================================================
+A. THE DATA, sourced
+==============================================================================
+
+  DESI DR2 (arXiv:2503.14738, "DESI DR2 Results II: Measurements of Baryon
+  Acoustic Oscillations and Cosmological Constraints"; Phys. Rev. D 112, 083515),
+  BAO from more than 14 million galaxies and quasars over three years.
+
+  FLAT LCDM, DESI DR2 BAO + CMB:
+
+        Omega_m = 0.3027 +- 0.0036          H0 = 68.17 +- 0.28 km/s/Mpc
+
+  For comparison, the value used in C012 and C026-C032, Planck 2018
+  (TT,TE,EE+lowE+lensing+BAO):
+
+        Omega_Lambda = 0.6889 +- 0.0056     H0 = 67.66 +- 0.42 km/s/Mpc
+
+  AND THE HEADLINE THAT IS NOT A PARAMETER VALUE, carried here because cell E
+  needs it: DESI DR2 + CMB prefers a time-evolving dark-energy equation of state
+  over LCDM at 3.1 sigma, with w0 = -0.42 +- 0.21 and wa = -1.75 +- 0.58; with
+  supernovae included the preference runs 2.8-4.2 sigma depending on the sample.
+
+  PROVENANCE NOTE.  These four numbers are INPUTS, read from the published
+  literature via web search rather than derived here, and they are the only
+  quoted quantities in this round.  Everything below is computed.
+
+
+==============================================================================
+B. LAMBDA AND THE ENTROPY, recomputed
+==============================================================================
+
+      quantity                 Planck 2018        DESI DR2+CMB     change
+      --------------------------------------------------------------------------
+      Omega_Lambda             0.6889             0.6973          +1.22 %
+      H0 (km/s/Mpc)            67.66              68.17           +0.75 %
+      Lambda (m^-2)            1.10560e-52       1.13602e-52     +2.75 %
+      S_dS (bits)              4.70790e+122       4.58185e+122     -2.68 %
+
+      log2 S[bits]             407.5103           407.4712       -0.0392
+      1 sigma                  0.0214             0.0140         35 % tighter
+
+      BOTH PARAMETERS MOVED THE SAME WAY, and the same way matters: DESI's
+      Omega_Lambda and H0 are each LARGER than Planck's, and Lambda goes as
+      Omega_Lambda * H0^2, so Lambda rises on both counts.  The entropy goes as
+      1/Lambda, so S FALLS.  And C032 pre-registered that a fall is exactly what
+      flips the answer.
+
+
+==============================================================================
+C. THE FLIP, against C032's derived NEAREST rule
+==============================================================================
+
+  C032 derived the rule -- not chose it: the holographic relation read in both
+  directions forces saturation, 2^v = S/ln2, which has no integer solution, so
+  the depth is the NEAREST integer and the decision boundary is the half-integer
+  407.5.
+
+      dataset            log2 S[bits]      vs boundary 407.5     depth
+      ----------------------------------------------------------------------
+      Planck 2018        407.5103  +- 0.0214   +0.0103  = +0.48 sigma   v = 408
+      DESI DR2 + CMB     407.4712  +- 0.0140   -0.0288  = -2.06 sigma   v = 407
+
+      implied posterior over the two candidates, flat prior:
+
+      dataset            P(v = 408)     P(v = 407)
+      ------------------------------------------------
+      Planck 2018          68.5 %         31.5 %
+      DESI DR2 + CMB        2.0 %         98.0 %
+
+      >>> THE PRE-REGISTRATION FIRES, AND IT FIRES AGAINST THE WORKING ANSWER.
+          C032 stated the threshold before these numbers were opened: a fall of
+          0.717 % in S selects 407.  DESI delivers a fall of 2.68 % -- 3.7 times
+          the threshold, in the flipping direction.  Under the derived NEAREST
+          rule the depth is now
+
+                              v = 407,  at 2.1 sigma
+
+          and 408, which every round of this session from C026 onward carried as
+          the answer, is now the disfavoured candidate. <<<
+
+
+==============================================================================
+D. THE PRIME THAT FOLLOWS
+==============================================================================
+
+      v = 407   F(v) = 27  * 2^407 + 1  <-- DESI DR2
+               = 89242555786683560858508566...37815337107457  (124 digits, witness a = 5)
+      v = 408   F(v) = 3   * 2^408 + 1  <-- Planck 2018
+               = 19831679063707457968557459...75070074912769  (124 digits, witness a = 11)
+
+      Note what changes and what does not.  The DEPTH moves by one; the
+      MULTIPLIER moves from 3 to 27; the prime is a different object entirely.
+      And C028's arithmetic distinctions -- c(v) = 3, phi(v) = 2^7 -- belonged to
+      408 and belong to neither candidate now that the data prefers 407.  C030
+      had already withdrawn them as evidence; this is the independent reason
+      they could not have been evidence.  A criterion that would have had to
+      change its answer with the next data release was never carrying physics.
+
+
+==============================================================================
+E. THE DEEPER PROBLEM -- DESI says there is no cosmological constant
+==============================================================================
+
+  The flip in cell C is the small result.  Here is the large one.
+
+  Every number in this session's chain rests on
+
+        S_dS  =  3 pi / (Lambda l_P^2)
+
+  which is the entropy of a de Sitter horizon -- the horizon of a universe with
+  a genuine COSMOLOGICAL CONSTANT.  DESI DR2's headline is that there probably
+  is not one:
+
+        w0 = -0.42 +- 0.21,  wa = -1.75 +- 0.58,  preferred over LCDM at 3.1 sigma
+        (2.8-4.2 sigma with supernovae)
+
+  A cosmological constant is w = -1 exactly, at all times.  DESI's central value
+  for w today is -0.42, which is
+      2.8 sigma from -1 on w0 alone.
+
+  IF THAT HOLDS, THE ANCHOR IS NOT MERELY IMPRECISE -- IT DOES NOT EXIST.  There
+  is no Lambda to put in the denominator, no static de Sitter horizon, and no
+  S_dS to equate the crystal's register to.  The quantity this whole chain
+  identifies with 2^v would be undefined.
+
+  AND THERE IS AN INTERNAL AWKWARDNESS THAT MUST BE STATED.  The Omega_m and H0
+  used in cells B and C are the FLAT-LCDM fit -- fitted under the very model
+  DESI's own data disfavours at 3.1 sigma.  So cell C's 407 is the answer under
+  an assumption its own data source doubts.  Both branches are unattractive:
+
+      assume LCDM      -> the anchor exists, and the depth is 407, not 408
+      follow DESI      -> the anchor does not exist, and the depth is undefined
+
+  A note on the future extrapolation, since it is tempting and unreliable: the
+  CPL form w(a) = w0 + wa(1-a) is fitted on a <= 1 and does not license
+  statements about the asymptotic horizon.  I am not making one.  The claim here
+  is only about the present: w today is not -1, so Lambda today is not a
+  constant, so S_dS is not this universe's horizon entropy.
+
+
+==============================================================================
+F. WHAT SURVIVES, AND WHAT THIS COSTS
+==============================================================================
+
+  SURVIVES UNTOUCHED -- because it is about the model, not the data:
+
+      the FACE      entropy, not radius or volume     C026 D
+      the UNITS     bits, not nats                    C029 B
+      the OFFSET    none                              C029 D
+      the RULE      nearest to saturation             C032 C
+
+  These four are derivations from R48.5's subset audit and from holography.  No
+  measurement touches them, and DESI does not.
+
+  CHANGES:
+
+      the DEPTH     408  ->  407        at 2.1 sigma, from 0.5 sigma the other
+                                        way under Planck 2018
+      the PRIME     3*2^408+1  ->  27*2^407+1
+
+  AND THE HONEST SUMMARY OF WHAT THE TIGHTENING ACHIEVED.  It was asked for as
+  the way to turn a coin flip into a determination.  It did the opposite twice
+  over: it moved the coin to the other face, and then it questioned whether the
+  coin exists.
+
+  THE ONE THING THIS SESSION CAN CLAIM, AND IT IS METHODOLOGICAL RATHER THAN
+  COSMOLOGICAL: the chain was tight enough to be MOVED BY DATA.  C032 published
+  a threshold -- 0.717 % in S -- before these numbers were consulted, and the
+  next measurement crossed it.  That is what a falsifiable chain is supposed to
+  do, and it is the only thing in this session that behaved like physics.  The
+  answer it gives is not the one the session had been carrying.
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] inputs, sourced and flagged as the round's only quoted numbers: DESI DR2
+      (arXiv:2503.14738) flat-LCDM BAO+CMB, Omega_m = 0.3027 +- 0.0036,
+      H0 = 68.17 +- 0.28; plus its w0waCDM headline, w0 = -0.42 +- 0.21,
+      wa = -1.75 +- 0.58, LCDM disfavoured at 3.1 sigma
+
+  [B] both parameters moved UP, and Lambda ~ Omega_Lambda * H0^2 rises on both
+      counts: Lambda +2.75 %, so S_dS -2.68 %, so log2 S falls by 0.0392 to
+      407.4712 +- 0.0140 -- and the error bar is 35 % tighter
+
+  [C] THE FLIP.  C032's derived NEAREST rule puts the boundary at 407.5.  Planck
+      2018 sat +0.0103 above it (0.48 sigma, P(408) = 68 %); DESI DR2 sits
+      -0.0288 below it (-2.06 sigma, P(407) = 98 %).  C032 pre-registered the
+      threshold at 0.717 % in S; DESI delivered 2.68 %, 3.7 times over, in the
+      flipping direction
+
+  [D] the prime changes object, not just index: 3*2^408+1 -> 27*2^407+1.  And
+      C028's arithmetic distinctions belonged to 408 alone -- independent
+      confirmation of C030's withdrawal, since a criterion that changes its
+      answer with the next data release was never carrying physics
+
+  [E] THE LARGER RESULT: DESI prefers evolving dark energy at 3.1 sigma, with w0
+      2.8 sigma from -1.  If that holds there is no cosmological constant, no
+      static de Sitter horizon, and S_dS is undefined -- the anchor does not
+      exist rather than being imprecise.  And the LCDM parameters used in [B]
+      are fitted under the model DESI's own data doubts, so 407 is the answer
+      under a disputed assumption
+
+  [!] THE FOUR DERIVED STEPS ARE UNTOUCHED (they concern the model, not the
+      data).  The depth is not: 408 -> 407.  The tightening was requested to
+      turn a coin flip into a determination and instead turned the coin over and
+      then questioned the coin.  What it does establish is that the chain was
+      tight enough to be MOVED BY DATA against a published threshold -- the only
+      thing in this session that behaved like physics
+
