@@ -249,6 +249,20 @@ node; the deployed certificate = B per node). All computation in S001–S014 is 
 absent from the final text; the open core is the exit with an explicit inputs list and a freedom
 list of size one.
 
+**The Arf program's three lemmas** `[D — S016, symbolic]`: Arf-the-number cannot see a subset
+(`q` takes both values on any positive-dimensional symplectic space), so the exit factors
+through **structure**: (1) *radical lemma* (antichain): `rad(B) =` the flat classes — the datum
+is well-posed, no characteristic defect; (2) *hyperbolic lemma* (transfer): twin-moves generate
+a `q`-split summand (the alternating lemma and spine `F′ = 0` are its measured shadows) —
+pair-free classes lie in a coset of the transfer-free core; (3) *isotropy lemma* (twist):
+pair-free differences are mutually isotropic — the mixed cloud of two sections is `ι`-paired —
+so `q` is **affine-linear on the pair-free coset**. Then **exit ⟺ one germ evaluation
+(`q(x₀) = 1`, nonsplitness read once at the mass-6 basepoint) + one linear identity
+(`ℓ ≡ 0` on pair-free differences)**. Formal repairs owned: alternation is formal (not "by the
+twist"); the symplectic quotient is by radical flats only. Backlog §8.16: the five structure
+tests (radical = flats; twin-splitness; isotropy; affine-linearity; the basepoint), each cheap
+and each cleanly falsifying one lemma.
+
 **The twin law** `[D — S005, symbolic]`: layer 0 in final form — no-injective-descent ⟺ **every
 all-even set contains a top-bit twin pair `{a, a+n/2}`** ⟺ `σ₃(f) = f³ + f·∂(f)` (`∂` = the
 convolution-square carry, full group ring) has no twin-free solutions; the spine equation is the
