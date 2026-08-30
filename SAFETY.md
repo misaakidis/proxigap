@@ -884,6 +884,15 @@ digits; **the exit**), and one open link:
 > tan = Möbius doubling; `ρ(u)` = Dedekind cotangent-sum arithmetic. Proof program: base
 > `[T-enum]` + graded descent with a preserved parity invariant `[C]`, the representer as
 > break-reader. (`notes/PRIZE_PROOF_S050_20260830.md`.)
+> **The music dictionary (S051)**: the trig Klein group = the involution inventory —
+> antipode `ι` = same **tangent**, antiphase (NOT same sine); conjugate `ρ` = same cosine;
+> **supplement `ι∘ρ` = same sine, fixed points = the quarter-turns `±i`** (the (Q) core's
+> home; invisible to digit 0). Octave = the fold; persistence = octaves of audibility; the
+> sampler's harmonic lattice `⟨3⟩` misses exactly the antiphase (`−1 ∉ ⟨3⟩`, LTE) — a dyadic
+> Pythagorean comma = the safety degree of freedom. Safety(3), sung: **no antiphase-free
+> chord is ever silent an octave down at second order**; the engine: an odd antiphase
+> reassignment always audibly shifts the winding. The descent's sought invariant = the
+> antiphase datum the harmonics cannot reach. (`notes/PRIZE_PROOF_S051_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
