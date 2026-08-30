@@ -800,7 +800,12 @@ digits; **the exit**), and one open link:
 > the *persistence depth* (exits form intervals from the first fold: persistence 1 = the 16
 > mass-10 spine members, 2 = 64 = 48 mass-18 + 16 mass-26, 4 = 576 incl. all 16 mass-6). The
 > one-level form **"`fold(F) ∉ im A_{h/2}(πS)` on every phase member" is the campaign's central
-> target** — one fold, closed-form image.
+> target** — one fold, closed-form image. **Extended (S042): 2016/2016 out-of-census spine
+> members at h = 64 satisfy it** (constructed from the σ₃(f)=f³ solutions at 32; all phase).
+> **Row parity law (S042) `[M]`**: ledger-row minima are always realized by records `j ≡ 1
+> (mod 4)`, in ruler progressions `1 + 2^aℤ` — the ledger is structurally blind to the `j ≡ 3`
+> class; the row-realization repair (S038) has empty scope on the censuses and is retired as a
+> kill(3) instrument (the ledger stays live on the (T)-side).
 > *Disambiguation (S041, audit defect 1): "kernel window" names two objects — R625's window
 > theorem (`ρ ≡ 3β mod 2^a`, address classes; proved on the classified menu ONLY, hence circular
 > for completeness) and S035's `dim ker A ∈ [2,7]` (sign-word dimensions). §10½ item 2's
