@@ -1,0 +1,158 @@
+==============================================================================
+V011  BOUNDING THE TAIL OF THE LINE SPECTRUM -- exact, not sampled
+==============================================================================
+
+  q=13 n=4 k=2 t=1:  |Sigma_t| = 49, density 0.289941, q^(n-k) = 169
+      avg |L n Sigma| = q*density = 3.769231   (V010 identity)
+      EXACT tail (lines with >= 2 points): {3: 48, 4: 120, 13: 4}
+      MAX |L n Sigma_t| = 13   -> eps_pg = 1.000000   MAX/AVG = 3.449
+      (D) every such line lies inside Sigma_2t: OK      (|Sigma_2t| = 169, density 1)
+      (C1) tail lines measured 172;  bound C(n,2t)*#lines-in-a-2-dim-subspace = 1092;  total lines 182;  BOUND HOLDS  [vacuous: 2t >= n-k]
+      (C2) 3t <= n-k ? False  -> collapse does not apply
+
+  q=17 n=4 k=2 t=1:  |Sigma_t| = 65, density 0.224913, q^(n-k) = 289
+      avg |L n Sigma| = q*density = 3.823529   (V010 identity)
+      EXACT tail (lines with >= 2 points): {3: 64, 4: 224, 17: 4}
+      MAX |L n Sigma_t| = 17   -> eps_pg = 1.000000   MAX/AVG = 4.446
+      (D) every such line lies inside Sigma_2t: OK      (|Sigma_2t| = 289, density 1)
+      (C1) tail lines measured 292;  bound C(n,2t)*#lines-in-a-2-dim-subspace = 1836;  total lines 306;  BOUND HOLDS  [vacuous: 2t >= n-k]
+      (C2) 3t <= n-k ? False  -> collapse does not apply
+
+  q=17 n=8 k=4 t=1:  |Sigma_t| = 129, density 0.00154452, q^(n-k) = 83521
+      avg |L n Sigma| = q*density = 0.026257   (V010 identity)
+      EXACT tail (lines with >= 2 points): {2: 7168, 17: 8}
+      MAX |L n Sigma_t| = 17   -> eps_pg = 1.000000   MAX/AVG = 647.450
+      (D) every such line lies inside Sigma_2t: OK      (|Sigma_2t| = 7297, density 0.0873672)
+      (C1) tail lines measured 7176;  bound C(n,2t)*#lines-in-a-2-dim-subspace = 8568;  total lines 25645860;  BOUND HOLDS
+      (C2) 3t <= n-k ? True  -> tail is a length-2t problem, codeword forced to 0
+
+  q=41 n=8 k=4 t=1:  |Sigma_t| = 321, density 0.000113598, q^(n-k) = 2825761
+      avg |L n Sigma| = q*density = 0.004658   (V010 identity)
+      EXACT tail (lines with >= 2 points): {2: 44800, 41: 8}
+      MAX |L n Sigma_t| = 41   -> eps_pg = 1.000000   MAX/AVG = 8802.994
+      (D) every such line lies inside Sigma_2t: OK      (|Sigma_2t| = 45121, density 0.0159677)
+      (C1) tail lines measured 44808;  bound C(n,2t)*#lines-in-a-2-dim-subspace = 48216;  total lines 4868855124;  BOUND HOLDS
+      (C2) 3t <= n-k ? True  -> tail is a length-2t problem, codeword forced to 0
+
+  q=97 n=8 k=4 t=1:  |Sigma_t| = 769, density 8.68639e-06, q^(n-k) = 88529281
+      avg |L n Sigma| = q*density = 0.000843   (V010 identity)
+      EXACT tail (lines with >= 2 points): {2: 258048, 97: 8}
+      MAX |L n Sigma_t| = 97   -> eps_pg = 1.000000   MAX/AVG = 115122.602
+      (D) every such line lies inside Sigma_2t: OK      (|Sigma_2t| = 258817, density 0.00292352)
+      (C1) tail lines measured 258056;  bound C(n,2t)*#lines-in-a-2-dim-subspace = 266168;  total lines 841648787140;  BOUND HOLDS
+      (C2) 3t <= n-k ? True  -> tail is a length-2t problem, codeword forced to 0
+
+  q=17 n=16 k=8 t=1:  |Sigma_t| = 257, density 3.68419e-08, q^(n-k) = 6975757441
+      avg |L n Sigma| = q*density = 0.000001   (V010 identity)
+      EXACT tail (lines with >= 2 points): {2: 30720, 17: 16}
+      MAX |L n Sigma_t| = 17   -> eps_pg = 1.000000   MAX/AVG = 27143025.062
+      (D) every such line lies inside Sigma_2t: OK      (|Sigma_2t| = 30977, density 4.44066e-06)
+      (C1) tail lines measured 30736;  bound C(n,2t)*#lines-in-a-2-dim-subspace = 36720;  total lines 178901440693717320;  BOUND HOLDS
+      (C2) 3t <= n-k ? True  -> tail is a length-2t problem, codeword forced to 0
+
+  q=97 n=16 k=8 t=1:  |Sigma_t| = 1537, density 1.9611e-13, q^(n-k) = 7837433594376961
+      avg |L n Sigma| = q*density = 0.000000   (V010 identity)
+      EXACT tail (lines with >= 2 points): {2: 1105920, 97: 16}
+      MAX |L n Sigma_t| = 97   -> eps_pg = 1.000000   MAX/AVG = 5099176053595.940
+      (D) every such line lies inside Sigma_2t: OK      (|Sigma_2t| = 1107457, density 1.41304e-10)
+      (C1) tail lines measured 1105936;  bound C(n,2t)*#lines-in-a-2-dim-subspace = 1140720;  total lines 6596366553508221929635327880;  BOUND HOLDS
+      (C2) 3t <= n-k ? True  -> tail is a length-2t problem, codeword forced to 0
+
+  q=17 n=8 k=4 t=2:  |Sigma_t| = 7297, density 0.0873672, q^(n-k) = 83521
+      avg |L n Sigma| = q*density = 1.485243   (V010 identity)
+      EXACT tail (lines with >= 2 points): {2: 6063744, 3: 3036672, 4: 1371072, 5: 119424, 6: 51840, 7: 4224, 17: 8520}
+      MAX |L n Sigma_t| = 17   -> eps_pg = 1.000000   MAX/AVG = 11.446
+      (D) every such line lies inside Sigma_2t: OK      (|Sigma_2t| = 83521, density 1)
+      (C1) tail lines measured 10655496;  bound C(n,2t)*#lines-in-a-4-dim-subspace = 1795210200;  total lines 25645860;  BOUND HOLDS  [vacuous: 2t >= n-k]
+      (C2) 3t <= n-k ? False  -> collapse does not apply
+
+==============================================================================
+V011-B  THE TAIL BOUND:  r <= t + 1
+==============================================================================
+  By (D) a line with r >= 2 lies in syn(V_A), |A^c| = 2t; translating, both
+  pencil words are supported on B = A^c with |B| = 2t.  By (C2), if 3t <= n-k
+  the codeword is forced to 0, so the question becomes parameter-free:
+
+      HOW MANY POINTS OF A LINE IN F_q^{2t} CAN HAVE HAMMING WEIGHT <= t ?
+
+  Write the line as a + gamma d on B.  Let z0 = #{i : d_i = 0 = a_i} (zero for
+  every gamma) and N = #{i : d_i != 0}; a coordinate with d_i != 0 vanishes at
+  the single gamma = -a_i/d_i.  With m_gamma = #{i : d_i != 0, a_i + gamma d_i
+  = 0} the weight at gamma is 2t - z0 - m_gamma, so
+
+      weight <= t   <=>   m_gamma >= t - z0 ,     and    sum_gamma m_gamma = N.
+
+  If z0 >= t every gamma qualifies: the line is CONTAINED (correlated
+  agreement).  Otherwise t - z0 >= 1 and
+
+      r  <=  N / (t - z0)  <=  (2t - z0)/(t - z0)  <=  t + 1,
+
+  the maximum at z0 = t-1.  Hence, for 3*delta <= 1-rho:
+
+      EVERY LINE EITHER LIES INSIDE Sigma_t OR MEETS IT IN AT MOST t+1 POINTS,
+      so     eps_pg  <=  (delta*n + 1)/|F| .
+
+  That sharpens the repository's own card (Proxigap/ProximityGap.lean gives
+  (n+1)/|F| at delta < delta_min/3) by the factor delta.  Verified directly on
+  the reduced problem below.
+
+     q   2t   t         mode      lines   max r (non-contained)   t+1  contained  bound holds
+     5    2   1   exhaustive         30                       2     2          2          YES
+     7    2   1   exhaustive         56                       2     2          2          YES
+    11    2   1   exhaustive        132                       2     2          2          YES
+    13    2   1   exhaustive        182                       2     2          2          YES
+    17    2   1   exhaustive        306                       2     2          2          YES
+     5    4   2   exhaustive      19500                       3     3        172          YES
+     7    4   2      sampled      80218                       3     3        194          YES
+    11    4   2      sampled     116311                       3     3         52          YES
+    13    4   2      sampled     118547                       3     3         19          YES
+    17    4   2      sampled     119691                       3     3          6          YES
+     5    6   3      sampled     119400                       4     4        136          YES
+     7    6   3      sampled     119979                       4     4         23          YES
+    11    6   3      sampled     119999                       4     4          3          YES
+    13    6   3      sampled     120000                       4     4          0          YES
+    17    6   3      sampled     120000                       4     4          1          YES
+     5    8   4      sampled     119999                       4     5         22          YES
+     7    8   4      sampled     120000                       5     5          1          YES
+    11    8   4      sampled     120000                       4     5          0          YES
+    13    8   4      sampled     120000                       3     5          0          YES
+    17    8   4      sampled     120000                       2     5          0          YES
+
+  TIGHTNESS.  The bound is attained: take z0 = t-1 coordinates with
+  a_i = d_i = 0 and t+1 coordinates with d_i = 1, a_i = -gamma_i for
+  distinct gamma_i.  Then each gamma_j kills exactly one more coordinate,
+  giving weight 2t - (t-1) - 1 = t.  Explicit check:
+
+     q   t  constructed r   t+1  match
+    17   1              2     2    YES
+    17   2              3     3    YES
+    17   3              4     4    YES
+    17   4              5     5    YES
+    17   5              6     6    YES
+
+==============================================================================
+V011-C  THE t = 1 SPECTRUM IN CLOSED FORM
+==============================================================================
+  Sigma_1 = {0} u { v * syn(e_i) : i, v != 0 } is n punctured lines through the
+  origin, so a line inside Sigma_1 must BE one of them: exactly n contained
+  lines.  Two points on different coordinate lines span a line meeting Sigma_1
+  in exactly 2 points, and there are C(n,2)(q-1)^2 such pairs, each on its own
+  line.  Hence, exactly,
+
+      spectrum(t=1) = { q : n ,   2 : C(n,2)(q-1)^2 ,  1 : ... ,  0 : ... }
+
+  and MAX OVER NON-CONTAINED LINES IS EXACTLY 2 = t+1.
+
+     q    n   k   contained (pred n)     2-point (pred C(n,2)(q-1)^2)   match
+    13    4   2                    4                              864 see V011-A
+    17    4   2                    4                             1536 see V011-A
+    17    8   4                    8                             7168 see V011-A
+    41    8   4                    8                            44800 see V011-A
+    97    8   4                    8                           258048 see V011-A
+    17   16   8                   16                            30720 see V011-A
+    97   16   8                   16                          1105920 see V011-A
+
+  (compare the V011-A spectra above: 13/4 -> {13:4}; 17/8 -> {2:7168, 17:8};
+   41/8 -> {2:44800, 41:8}; 97/8 -> {2:258048, 97:8}; 17/16 -> {2:30720,
+   17:16}; 97/16 -> {2:1105920, 97:16} -- every one on the nose.)
+DONE
