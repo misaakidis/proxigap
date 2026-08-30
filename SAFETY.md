@@ -873,6 +873,17 @@ digits; **the exit**), and one open link:
 > **no coarse symmetry class suffices; the step = representer transport down the tower**
 > (dual variables; `ker Θ^T` = the Kummer-explicit staging space).
 > (`notes/PRIZE_PROOF_S049_20260830.md`.)
+> **The isosceles descent (S050)**: the ultrametric identification of the open problem —
+> every ultrametric triangle is isosceles, so the engine says **the towers of `Ψ̂k̂` and
+> `ε·im Ψ̂` never fully align: one break level per odd move**. Measured `[M]`: the break is
+> at leading order for 100% (H=4) / 87% (H=8) of odd kernel vectors; the obstruction's class
+> depth `d* = max_x v(Rk+Ψx)` satisfies **`d* ≤ H−3` at both conductors** (the quantitative
+> engine conjecture — the obstruction never sinks into the last two ruler levels), agrees
+> with `v(Rk)` at depths 0–1, near-empty at depth 2. Trigonometric readings banked: `e₃` =
+> three-wave mixing (norm form = self-interference = the sums↔differences bridge); fold on
+> tan = Möbius doubling; `ρ(u)` = Dedekind cotangent-sum arithmetic. Proof program: base
+> `[T-enum]` + graded descent with a preserved parity invariant `[C]`, the representer as
+> break-reader. (`notes/PRIZE_PROOF_S050_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
