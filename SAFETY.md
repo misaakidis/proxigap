@@ -1034,6 +1034,14 @@ digits; **the exit**), and one open link:
 > form `W̃` (Gauss sum over `ker Ψ`): **always even** (never lands at 45°; derivation owed);
 > `G = 0` on a large stratum; not reducible to the known dichotomies — a genuinely new
 > state invariant. (`notes/PRIZE_PROOF_S065_20260830.md`.)
+> **The particle in a box (S066) `[P]`**: the box = the circle mod `ρ` (walls = the poles);
+> **stationary states = the Kummer kernels** (`σ₃v = E₂v` — the eigenvalue equation, `E₂`
+> the Bloch phase; T-invariant ones only at the quarter-turn shells); **real parts =
+> digit 0, imaginary = digit 1** (the wall's deepest form); the chain ring = a truncated
+> Fock space with **one-more-carry = the zero-point energy**; **superposition exact at
+> digit 0, broken at digit 1 by exactly the meet** (the interference cross-term = the
+> polarization law, literally). The engine's QM sentence: the odd-spin fringe never
+> cancels. (`notes/PRIZE_PROOF_S066_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
