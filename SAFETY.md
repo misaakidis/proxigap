@@ -301,6 +301,18 @@ Sq¹ → the digit-raise `β`) and every statement-level object re-based to ring
 convolution couples shifts at ruler depth `n/2`, against the twin-free vanishing meet at depth
 `n` — two adjacent bands, one equation, the ruler between them.
 
+**The bottleneck dissolves** `[D — S024, symbolic]`: **two decks** — the shift `ι = x^n·` (a
+module map; twins) vs the negation `ν = σ_{n+1}` (the ring involution; signs) — were conflated;
+correcting this, `N(Y) = x^n·Y²` and a section change adds `x^n(εZ)² = 0`: **the norm is
+absolutely section-independent (Frobenius + `ε² = 0`), the S014 quotient ideal is zero, the
+promoted bottleneck closes.** `Y²` depends only on the cloud, so **the kill class has a closed
+form: `F ≡ x^n·Y²` (mod the visibility quotient) — the shifted Frobenius half of the triple
+cloud, a 0/1 indicator**; `[β,ε](g) = x^n g²` re-verified in the module reading. **The simpler
+approach**: safety ⟺ *one indicator avoids one subspace* — triangularity territory, no Arf, no
+induction, no fronts in the statement; TIV = `p` dividing the integral half-square's values.
+Owed: the clean end-to-end re-derivation of `kill ≡ x^nY²` + machine assert; the exact
+visibility quotient (the one remaining joint); then the triangularity attack.
+
 **The ε-decomposition null** `[D — S023, symbolic; owned]`: the mod-2 analysis of the cube
 equation across `ι` runs cleanly (`Ẽ₃(P) = ε(f·∂(ιf))`; avatar identities) and **collapses into
 coherence, structurally**: elements of `im(ε)` are determined by their avatars and every avatar
@@ -681,6 +693,7 @@ Three fronts, ordered: the bottom 576 (pure Kummer), the middle (derive `L_j`), 
 | R673 | **the Mersenne-pinning theorem is false as stated** — 128/384 interior nodes at `(α,β) = (8,13)/(13,8)`. *Open sub-correction:* the diagnosis in that commit (tails + internal pairs) is itself suspect — those nodes have `α+β ≥ m−1`, where (EX) is **vacuous**, so the verification script's filter (which tested the depths separately, not jointly) may have misfiled them. **Neither the theorem nor its refutation should be built on until this is re-run.** |
 | S006 | S004's dichotomy conjecture (solvable ⟹ flattenable, multiset scope) — 61 counterexamples at `16→32` despite holding exhaustively at `8→16`; with it the **multiset**-scope γ-fold lemma. Set scope (the alternating lemma) stands, 0 violations. |
 | S021 | S020 §3's splice WLOG — **the shadow tower is canonical**, there is no splice freedom on a single criminal; survives only as cross-criminal transport. The localization stands, cleaner and tower-free: *no twinned all-even set is solvable* ⟺ the Witt escape `\mathrm{Witt}(c^*) ∉ im(A_W)` at one doubled-cell state with an alternating solver. |
+| S024 | The **two decks** conflation (shift `ι = x^n·`, a module map, vs negation `ν = σ_{n+1}`, the ring involution) running through S007–S017's homological language — repaired; Tate/transfer blocks (permutation action) sound; S013/S023 re-verify; S014's "gap" was an artifact and its quotient ideal is **zero**. |
 
 ---
 
