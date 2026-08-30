@@ -1,0 +1,65 @@
+==============================================================================
+V009  t >= 3 : the Galois involution, the moving roots, and the fibre
+==============================================================================
+
+  t=2 control  n=16 m=10 j=5 i=2 t=2 p=22433 (all 56 P-bar)
+      condition-satisfying carry words: 96
+      (S1) flip U -> -U preserves condition and certificate: OK
+      (S3) A(r)^2 = V_Ubar(r) at roots of B: OK (0 roots)  [root scan skipped: p too large]
+      FIBRE SPECTRUM (certificate value -> #carry words): {2: 48}
+      mean fibre = 2.000   == 2, the Galois involution and nothing more
+
+  t=3        n=16 m=10 j=5 i=2 t=3 p=22433 (all 28 P-bar)
+      condition-satisfying carry words: 64
+      (S1) flip U -> -U preserves condition and certificate: OK
+      (S3) A(r)^2 = V_Ubar(r) at roots of B: OK (0 roots)  [root scan skipped: p too large]
+      FIBRE SPECTRUM (certificate value -> #carry words): {2: 32}
+      mean fibre = 2.000   == 2, the Galois involution and nothing more
+
+  t=3 FULL   n=32 m=10 j=5 i=2 t=3 p=1747201 (all 120 P-bar)
+      condition-satisfying carry words: 8320
+      (S1) flip U -> -U preserves condition and certificate: OK
+      (S3) A(r)^2 = V_Ubar(r) at roots of B: OK (0 roots)  [root scan skipped: p too large]
+      FIBRE SPECTRUM (certificate value -> #carry words): {2: 2752, 4: 128, 36: 64}
+      mean fibre = 2.826   HAS STRUCTURE BEYOND THE FLIP
+
+  t=4        n=32 m=14 j=7 i=3 t=4 p=4576001 (P-bar sampled: 16 of 560)
+      condition-satisfying carry words: 1724
+      (S1) flip U -> -U preserves condition and certificate: OK
+      (S3) A(r)^2 = V_Ubar(r) at roots of B: OK (0 roots)  [root scan skipped: p too large]
+      FIBRE SPECTRUM (certificate value -> #carry words): {2: 742, 8: 30}
+      mean fibre = 2.233   HAS STRUCTURE BEYOND THE FLIP
+
+==============================================================================
+V009-B  THE RESONANCE: which paired parts break the fibre-2 rule
+==============================================================================
+  At t = 3, n = 32, |Pbar| = 2 the fibre is 2 on most paired parts and jumps
+  on a thin locus.  Sorting the 120 paired parts by the 2-adic valuation of the
+  cell difference (CHAIN B3's LOWBIT LAW: v_q(x^c - 1) = 2^{v_2(c)}, so v_2 of
+  the difference IS the q-adic depth of the pair):
+
+   v2(c2-c1)  #Pbar  cond words  cert values  mean fibre             fibre spectrum
+           0     64        1024          512       2.000                   {2: 512}
+           1     32        2816          192      14.667           {4: 128, 36: 64}
+           2     16           0            0       EMPTY         -- no witnesses --
+           3      8        4480         2240       2.000                  {2: 2240}
+       TOTAL    120        8320         2944
+
+  So the fibre is EXACTLY 2 -- the Galois flip and nothing more -- except on
+  the paired parts of q-adic depth 2 (v_2 of the cell difference equal to 1),
+  where it jumps to 4 and 36.  The concentration at t >= 3 is not generic: it
+  is an ARITHMETIC RESONANCE between the paired part and the fold tower, read
+  off by B3's lowbit law.
+
+==============================================================================
+V009-C  (S3) VERIFIED WITH EXACT ROOT-FINDING (Tonelli-Shanks), t = 3
+==============================================================================
+    at every root r of B:   A(r)^2 = V_Ubar(r)
+    roots checked: 8000;  identity holds: 8000;  failures: 0   OK
+
+  So (S3) is the general replacement for t = 2's fixed point y*: A is pinned at
+  the t-1 roots of B, up to a sign at each, plus A(0) = 1.  At t = 2 there is
+  ONE root and G FIXES it (y* = g_{i-1}/g_i), which is why the closed form
+  exists there; at t >= 3 the roots move with U and the pinning no longer
+  factors through the paired part alone.
+DONE
