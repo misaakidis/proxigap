@@ -192,6 +192,20 @@ carry cocycle, `w₁`, one-more-carry, and the Witt layers are this one fact pro
 the tree. Exit theorem in mechanism form `[C]`: *on a transfer-free support satisfying the
 phase, the classifying structure does not factor through a free antipode-module.*
 
+**The three threes** `[D — S012, symbolic]`: the **ternary vector is the section side of the
+deck character** (alphabet = basepoint ∪ deck-torsor ⊗ sign — the reason behind THE_PROOF's
+"a configuration is its value's ternary coordinates"), **±i is the same character's nonsplit
+extension** (the H² side), and the kill class is their pairing. The program's three "3"s are
+separate mechanisms: alphabet `3 = 1 + |deck|`; tripling `3 = 1 + 2` = the generator of the
+deck's complement (`(ℤ/2^κ)^× = ⟨−1⟩×⟨3⟩` — σ₃ *is* Galois-minus-the-sign, the reason the
+sampler has no sign entropy); record `3` = the first **twisted nonlinear** record, since
+`e_j(−U) = (−1)^j e_j(U)` splits the ladder — even records descend to the base, odd records are
+sections of the deck's sign line bundle, `e₁` is the linear one, `e₃` the first with quadratic
+gauge self-interaction. Forward lead `[D]`: **the kill class is the Bockstein of the phase
+class** along `0 → ℤ/2 → ℤ/4 → ℤ/2 → 0` in the gauge complex — the exit = a nonvanishing
+Bockstein; develop the `Sq¹`-calculus of the defect (derivation + Leibniz + `Sq¹∘Sq¹ = 0`)
+as the replacement for Witt bookkeeping.
+
 **The twin law** `[D — S005, symbolic]`: layer 0 in final form — no-injective-descent ⟺ **every
 all-even set contains a top-bit twin pair `{a, a+n/2}`** ⟺ `σ₃(f) = f³ + f·∂(f)` (`∂` = the
 convolution-square carry, full group ring) has no twin-free solutions; the spine equation is the
