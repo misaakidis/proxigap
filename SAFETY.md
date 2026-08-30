@@ -436,6 +436,22 @@ socle trichotomy (deep children = the three generators).
 law**. Half is free: the coboundary commutes with the fold, so the defect is **zero at the root**
 and grows only downward; each increment must be paid at its level.
 
+**The rebuilt chain** `[D — S010]`: three atoms (Frobenius; the carry cocycle; Lucas/Kummer), one
+statement (`D(f) = σ₃(f) − f(e₂+f²) ≢ 0 mod 4` for pair-free `f` — R700's form with
+pair-freeness), five links (the system + gauge; the tower; the collapse `L_j`; the Kummer
+digits; **the exit**), and one open link:
+> **the exit theorem**: every phase member has a fold level `j ≥ 1` with `fold^j(F) ∉ L_j` —
+> the kill class's first odd digit lands outside the collapsed image (Tate form:
+> `F ∉ im(A)+im(1+ι)`); measured exits 576 (bottom, `L = 0` — two Kummer counts not both even) /
+> 64 / 16 at `h = 32`; the twin law is its mod-2 shadow.
+The rethink **removes from the load path**: the γ-side (the ladder runs on `F` directly —
+S004–S006's γ-arc is explanation, not dependency), the classification (binding needs only the
+vs-zero branch empty; the census *count* stays load-bearing only on the mod-p/δ\* budget side),
+multisets, and every ring beyond `ℤ/4[x]/(x^h−1)`. The protocol is one theorem factoring through
+the exit alone (completeness = unit-division decode; rigidity = the fiber law; binding ⟸ exit).
+Three fronts, ordered: the bottom 576 (pure Kummer), the middle (derive `L_j`), the shallow 16
+(Tucker/gauge and depth–weight in reserve).
+
 ---
 
 ## 8. VERIFICATION BACKLOG (every `[D]` above)
