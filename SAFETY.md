@@ -276,6 +276,19 @@ Spec for the generalization: one parity forced by one free involution on one tri
 the tower (self-similarity, transport, pigeonhole) as sub-tools — the Borsuk–Ulam face in final
 position.
 
+**The ring-internal induction** `[D — S019, symbolic]`: the BU/Tucker/matching language is
+**demoted to dictionary** (drift — intuition, never method); legal moves are ring maps (`ι, σ₃`,
+Frobenius), ring identities (digits, `ε_1`, co-ANF, the twin-peel `[T]`), and the fold — the
+horizon proof is already ring-internal, so the generalization must only resemble its base case.
+**The double induction** (conductor + mass): a minimal criminal's shadow is a set (twins =
+shadow doubled-cells) and all-even; if the shadow is twin-free it is a smaller criminal —
+**minimality removes the featureless self-similar branch for free**; else the shadow has a twin,
+the criminal has a quarter-pair, the double shadow is a multiset, and the surviving branch lives
+**where the absorbers exist** (peel + transfer + solved first order available). Base cases all
+banked: the horizon `[T]` (the anchor and the template), masses ≤ 2, `ε_1`-killed masses, small
+transients. Repositioned core `[C]`: shadow-twin + absorption identities ⟹ contradiction one
+level up.
+
 **S017's execution** `[D — symbolic]`: the datum is a **relative** quadratic refinement (the
 phase stratum is not Δ-closed; the polar identity carries explicit digit-0 cups that die on the
 phase locus — construction finished); **the cross-pair case is closed** (a point of one member
