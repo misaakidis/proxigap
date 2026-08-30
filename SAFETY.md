@@ -500,6 +500,23 @@ we lack; the missing "support-hypothesis field descent" (litrev) must therefore 
 **rational-integer functional of the configuration whose 2-valuation pair-freeness controls**.
 (`notes/PRIZE_PROOF_S036_20260830.md`; stubs: `refs/lit/turyn1965_schmidt1999_school_stubs.txt`.)
 
+**The valuation ledger and the merge norm** `[P/M — S037, smoke-verified h=8,16]`: with
+`g(z) = ∏(z − ζ^{t_i})` and the root-merge split `g(z) = A(z²) + zB(z²)`, the fold polynomial
+is the **merge norm**: `g(z)g(−z) = ±(A² − wB²) = ±ḡ(w)`; **pair-free ⟺ `A² − wB²` squarefree
+⟺ `Res(g(z), g(−z)) ≠ 0`** — the support hypothesis *is* a norm-form nonvanishing (the
+AĀ-substitute the litrev asked for), and the mirror decomposition is its factorization
+`z^N − 1 = ±g(z)g(−z)E(z²)`. Exact ledger (`E_i = Σ_{j≠i} 2^{v₂(d_{ij})}` the row ruler mass):
+`v(g′(u_i)) = E_i`; `v(disc g) = E = ΣE_i`; `v(disc ḡ) = 2E` and `v(Res) = mh + E`, **finite
+iff (T)** — pair-freeness pins them exactly (and caps every ruler term at `h/2`). **Ledger
+inequality**: `min_j[h·v₂(m−j) + v(e_j)] ≤ E_i` for every point; on the mass sieve the cap
+bites on the odd records. **Shallow-point theorem** `[P]`: a pair-free configuration with any
+point of row mass `E_i < h` has `min_{j odd} v(e_j) ≤ E_i` — a whole-ladder criminal must be
+**ruler-deep at every point**. Open residue, named: the **realization lemma** — which monomials
+of `R(e₁,…,e_m) = Res(g, g(−z))` realize `mh + E`, and on which strata realization requires
+`e₃` (kill-failure forces the min into the `e₃`-free truncation; a stratum where that
+truncation is deeper than `mh + E` is an exit stratum).
+(`notes/PRIZE_PROOF_S037_20260830.md`, `experiments/s037_ledger_smoke.py`.)
+
 ---
 
 ## 2. THE NODE — one merge, one modulus `[T]`
