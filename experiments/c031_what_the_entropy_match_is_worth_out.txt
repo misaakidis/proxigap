@@ -1,0 +1,189 @@
+
+==============================================================================
+A. THE MATCH, computed, in every reading
+==============================================================================
+
+      S_dS = 3.263266e+122 nats = 4.707897e+122 bits
+      log2 S[nats] = 406.9815   log2 S[bits] = 407.5103   (1 sigma 0.0214)
+
+      the candidate identities, and how tightly each holds:
+
+      identity                    2^k              vs S            ratio
+      ------------------------------------------------------------------------
+      S[nats] = 2^407             3.3053e+122   3.2633e+122   1.0129
+      S[nats] = 2^408             6.6106e+122   3.2633e+122   2.0257
+      S[bits] = 2^407             3.3053e+122   4.7079e+122   0.7021
+      S[bits] = 2^408             6.6106e+122   4.7079e+122   1.4041
+
+      TIGHTEST: S[nats] = 2^407, agreeing to 1.29 %
+
+      So the recollection is right, and the number is good: the de Sitter
+      entropy in NATS is within about one percent of 2^407, i.e. of 2^(v-1) at
+      v = 408.  That is the agreement the corpus recorded and the one worth
+      explaining.
+
+
+==============================================================================
+B. R228's CHAIN reproduced -- and C025's flagged inference CONFIRMED
+==============================================================================
+
+  R228 (ROUTES.md:44176) does not merely assert the match; it writes down where
+  the number came from, verbatim:
+
+      "S_dS ~ 10^122  ->  (log2, one significant digit, nats-read-as-bits)
+       ->  v = 405  ->  (the least prime at that depth overshoots)  ->  v = 408"
+
+  and the constants map "already carries the row `de Sitter entropy S_dS = 2^405
+  | boundary dimension n | RECIPE`", which R54 "already priced `an INPUT.
+  0 bits`".  Verdict: "the 'match across 122 orders' is a ROUND TRIP THROUGH THE
+  MODEL'S OWN INPUT, not a prediction."
+
+  Reproducing the arithmetic of that chain:
+
+      log2(10^122)                        = 405.2752
+      floor to one significant digit      = 405
+      cost of that floor                  = 0.2752
+      overshoot to the least prime's depth = +3  ->  v = 408
+
+      and the measured value, for contrast:
+      log2 S[nats] measured               = 406.9815
+      the truncation to 10^122 discards   = 1.7063 in v
+
+  >>> AND THIS CLOSES A LOOSE END I LEFT.  C025 cell D3 observed that R228's
+      "405" is reproduced exactly by log2(10^122) = 405.2752, and flagged it:
+      "[INFERENCE, provenance unverified]".  R228's own text says "one
+      significant digit", so the provenance is now VERIFIED against the source,
+      and the inference is CONFIRMED.  The recipe's input was the round
+      order-of-magnitude, sitting about 1.7 in v BELOW the propagated
+      measurement, and the +3 overshoot carried the result back across that
+      shortfall. <<<
+
+
+==============================================================================
+C. THE SIX READINGS ARE ONLY TWO FRACTIONAL PARTS
+==============================================================================
+
+  C026 enumerated three base quantities (S in nats, S in bits, the bare area)
+  times two offsets.  It is worth seeing why they are not six independent
+  chances to land near a power of two.  The factor of 4 between area and entropy
+  is exactly 2 in log2, and the observer offset is exactly 1.  BOTH ARE INTEGER
+  SHIFTS, so neither changes the fractional part.  Only the nats/bits choice
+  does, and it shifts by log2(ln 2):
+
+      reading              log2 value    fractional part   distance to
+                                                           nearest int
+      ------------------------------------------------------------------------
+      S nats, no offset      406.9815    0.9815            0.0185
+      S nats, offset         407.9815    0.9815            0.0185
+      area,   no offset      408.9815    0.9815            0.0185
+      area,   offset         409.9815    0.9815            0.0185
+      S bits, no offset      407.5103    0.5103            0.4897
+      S bits, offset         408.5103    0.5103            0.4897
+
+      log2(ln 2) = -0.5288 -- the ONLY thing that moves the fraction
+
+      >>> SO THERE ARE TWO FACTS, NOT SIX.  Four readings share the fractional
+          part 0.9815 and two share 0.5103.  "Several conventions land near a
+          power of two" is one observation about S in nats, repeated four times
+          by integer shifts that could not have changed it. <<<
+
+
+==============================================================================
+D. PRICING THE NEAR-MATCH
+==============================================================================
+
+      the one fact: frac(log2 S[nats]) = 0.9815, i.e. 0.0185 from an integer
+      under a uniform null the chance of landing that close is 2 x 0.0185
+      = 3.7 %
+
+      Mildly surprising, not compelling -- roughly a 1-in-27 coincidence, and it
+      is ONE coincidence, since cell C showed the other three near-hits are the
+      same number shifted by integers.
+
+      AND HERE IS THE PART THAT DECIDES WHAT IT IS WORTH.  The tight agreement
+      attaches to the NATS reading.  Two independent lines say that reading is
+      the wrong one:
+
+        R228, in the corpus, lists the step as "nats-read-as-BITS" -- naming it
+        a units slip in the very chain that produced 405;
+
+        C029, derived independently this session, shows the boundary register is
+        a BIT count because configurations are subsets (R48.5, ROUTES.md:10299
+        and 11290), so equating it to a nat count is a units error.
+
+      Under the corrected bits reading the fractional part is 0.5103 -- about as
+      far from an integer as it is possible to be -- and the relation is not a
+      near-equality at all:
+
+        2^408 / S[bits] = 1.4041, i.e. 40 % of headroom
+
+      >>> THE TIGHT MATCH IS AN ARTIFACT OF THE UNITS SLIP.  Correct the slip
+          and the striking one-percent agreement disappears, replaced by a
+          capacity bound with 40 percent of slack.  What is remembered as the
+          strongest numerical evidence for 408 is a property of a quantity the
+          model should not have been using. <<<
+
+
+==============================================================================
+E. WHAT IT IS WORTH -- and the one thing that genuinely improved
+==============================================================================
+
+  THE MATCH IS REAL AND IT IS NOT EVIDENCE, for three separate reasons, none of
+  which is a quibble about its size:
+
+    1. IT WAS THE INPUT.  The constants map carries S_dS = 2^405 as a RECIPE
+       row, priced by R54 at "an INPUT.  0 bits".  A model cannot be confirmed
+       by the number it was handed.
+
+    2. THE TIGHTNESS IS AN ARTIFACT (cell D).  It belongs to the nats reading,
+       which R228 names as a slip and C029 derives away.
+
+    3. IT COMPRESSES NOTHING.  C027 measured the ledger: about 14 bits of
+       cosmological measurement in, and ZERO established values reproduced out.
+
+  AND THE ONE THING THAT GENUINELY IMPROVED, which is worth more than the
+  coincidence it replaced.  Before this session the relation S_dS <-> 2^v was a
+  fit with three unfixed conventions spanning 3.5 in v against a 0.02 error bar
+  -- 165 to 1, conventions over data.  C029 removed all three: the face is the
+  entropy (subsets are bits), the units are bits (same audit), the rule is a
+  ceiling (a register must hold what it stores), and there is no observer offset
+  (a capacity is not a resolution).  What is left is
+
+        v  >=  log2( S_dS / ln2 )  =  407.5103      hence  v = 408 if least
+        robust to  +- 23 sigma
+
+  A DERIVATION WITH ONE ECONOMY STEP HAS REPLACED A ONE-PERCENT COINCIDENCE.
+  That is a strictly better object even though it looks less impressive, because
+  the coincidence was never evidence and the derivation at least has a named
+  debt.  The debt is the whole remaining question, and C030 established it has
+  no surviving corroboration.
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] the recollection is CORRECT: S_dS in nats is within 1.29 % of 2^407,
+      i.e. of 2^(v-1) at v = 408 -- the tightest of the four candidate identities
+
+  [B] R228's chain reproduced arithmetically (log2(10^122) = 405.2752, floored to
+      405 at a cost of 0.2752, then +3 to 408), and C025's flagged inference is
+      now CONFIRMED against R228's own words "one significant digit" -- the
+      recipe's input was the round order of magnitude, ~1.7 in v below the
+      propagated measurement
+
+  [C] the six convention readings are only TWO fractional parts (0.9815 and
+      0.5103), because the factor of 4 and the observer offset are integer shifts
+      in log2 and cannot move a fraction.  "Several readings land near a power
+      of two" is ONE fact repeated four times
+
+  [D] pricing it: frac(log2 S[nats]) sits 0.0185 from an integer, a 3.7 %
+      coincidence under a uniform null -- mild.  And it attaches to the NATS
+      reading, which R228 calls a units slip and C029 derives away; under the
+      corrected BITS reading the fraction is 0.5103 and 2^408 exceeds S by 40 %.
+      THE TIGHT MATCH IS AN ARTIFACT OF THE SLIP
+
+  [E] worth: zero as evidence (it was the input, R54's "0 bits"; the tightness
+      is an artifact; C027 measured 0 bits out).  But the relation itself
+      improved from a fit with 3.5 of convention slack to a DERIVATION with one
+      named economy step, robust to +-23 sigma.  A worse-looking number that
+      is a better object
+
