@@ -1106,6 +1106,20 @@ digits; **the exit**), and one open link:
 > = no magic phase. PQ safety remains **conditional on the exit theorem** — the one gap.
 > Fences added to `CRYSTALLINE.md` §4 (publicness; single-prover). Assert owed: the
 > tableau check. (`notes/PRIZE_PROOF_S072_20260830.md`, `notes/pq_safety_of_crystalline.md`.)
+> **The PQ surface theorems (S073) `[P — protocol round]`**: **the Bell surface is the
+> sampling surface** — a multi-prover game with point-mass questions has entangled value =
+> classical value (shared randomness realizes every one-question correlation), so the
+> deterministic structural rounds are split-prover-safe and the entangled-prover exposure
+> is confined to the sampled modes (DA sampling, hybrid FS rounds; NV-style repair or
+> single-proverness there). **No covert grinding channels**: canonical transcripts
+> gauge-fix the FS input — every grinding bit is declared or absent (`ζ → ζ/2` accounting
+> unchanged). **The composed budget**: hybrid PQ soundness ≤ `ε_shell^{PQ} + 0` (modulo
+> the exit theorem) with no cross-term — the structural bound is transcript-pointwise, so
+> **no extractor and no quantum-rewinding loss**; the QROM measure-and-reprogram
+> polynomial scales only with the surviving FS rounds. **The hedge**: carry a digest over
+> the canonical transcript until `[C]` lands — Crystalline never sits below FRI.
+> `CRYSTALLINE.md` §3 hedge + §4 fence refinement added.
+> (`notes/PRIZE_PROOF_S073_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.

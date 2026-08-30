@@ -61,6 +61,12 @@ stack uses Crystalline openings for the structural/encoding component and retain
 where the mod-`p` compression regime genuinely requires it — buying items 1–5 above without a
 redesign of the arithmetization (AIR unchanged; the quotient algebra is untouched).
 
+**The hedge**: while the exit theorem stands `[C]`, a deployment carries a conventional digest
+over the canonical transcript (Merkle over the fold layers) — restoring exactly FRI's PQ
+posture *unconditionally* — and drops it as an optimization once the theorem lands. Crystalline
+never sits below FRI; the conditional is an upside bet, not a downside risk
+(`notes/PRIZE_PROOF_S073_20260830.md` PQ-6).
+
 ## 4. Honest fences
 
 - **Conditionality**: binding at the ramified place is the exit theorem `[C]`; at the deployed
@@ -82,6 +88,12 @@ redesign of the arithmetization (AIR unchanged; the quotient algebra is untouche
   zero-quantum-discount theorem (S072 PQ-1) uses exactly that hypothesis. A split-prover
   deployment is an entangled nonlocal game where classical soundness does not transfer
   (`notes/bell_soundness.md`); any Crystalline PQ claim must name this exclusion.
+  *Refinement (S073 PQ-4)*: a game whose questions are point masses admits **no** entangled
+  advantage, so the deterministic structural rounds are split-prover-safe too — **the Bell
+  exposure is exactly co-extensive with the sampling surface** (the DA
+  sampling-as-bandwidth mode, the hybrid's surviving FS rounds); for split-prover *sampled*
+  deployments the known repairs are low-individual-degree testing (Natarajan–Vidick) or a
+  single prover.
 - **Unbenchmarked**: the crate is a reference skeleton; all performance claims above are
   structural, not measured.
 
