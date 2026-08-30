@@ -1,0 +1,226 @@
+
+==============================================================================
+A. THE STEP, stated exactly
+==============================================================================
+
+      capacity (C029 cell C):   2^v  >=  S_dS / ln2
+      log2(S_dS/ln2)        =   407.5103  +-  0.0214
+      admissible depths     =   {408, 409, 410, ...}
+
+      THE QUESTION: what selects 408 from that tail?
+
+      C029 answered "the least", named it economy, and flagged it as the chain's
+      one underived step.  C030 then withdrew its only support.  So it stands
+      alone, and it is the whole remaining question.
+
+
+==============================================================================
+B. ATTEMPT ONE: economy.  It fails, and it cannot be repaired
+==============================================================================
+
+  Economy says: prefer the smallest structure that does the job.  Three reasons
+  it cannot settle this, and the third is fatal rather than merely unhelpful.
+
+    1. THE CORPUS ALREADY PRICED IT.  R131's minimality is banked as an
+       AESTHETIC three times over (ROUTES.md:31401, 32637, 32812).  Re-asserting
+       it is not a derivation.
+
+    2. ITS ONE CORROBORATION WAS CIRCULAR.  C028 offered c(v) = 3 and phi(v) a
+       power of 2 as independent support.  C030 showed both are MINIMALITY
+       criteria -- smallest multiplier, simplest depth -- so they restate the
+       step rather than corroborate it.
+
+    3. AND ECONOMY HAS NO PURCHASE HERE ANYWAY.  Economy is a principle about
+       choosing between THEORIES, not about the size of an object a theory
+       describes.  The universe is not obliged to be the smallest one consistent
+       with its own horizon.  Nothing in the model says the crystal is minimal;
+       the model says what the crystal IS, and the question is what the
+       measurement then forces.
+
+  >>> SO ECONOMY IS THE WRONG INSTRUMENT.  The step is not a preference to be
+      justified; it is a physical question about whether the relation between
+      register and horizon is an inequality or an equality. <<<
+
+
+==============================================================================
+C. ATTEMPT TWO: the holographic relation is an EQUALITY
+==============================================================================
+
+  C029 argued one direction and stopped:
+
+      "A REGISTER MUST BE ABLE TO HOLD WHAT IS STORED IN IT.  A horizon carrying
+       S bits cannot be described by a register of fewer than S bits."
+
+  True, and it gives  2^v >= S/ln2.  But it is HALF of the relation, and the
+  other half is equally forced -- by the same physics, applied to the same
+  object.
+
+  THE OTHER HALF.  The register in question is, in the corpus's own words, the
+  BOUNDARY register (R48.5 via ROUTES.md:11290).  The boundary is the horizon.
+  And the horizon's information content is not bounded by A/4 -- it IS A/4.
+  Gibbons-Hawking is an equality, and the de Sitter horizon SATURATES the
+  holographic bound of the region it bounds; that is what makes it the maximum
+  entropy of anything inside.
+
+  So a boundary register cannot carry MORE than the boundary has, either.  A
+  register of 2^v bits describing a horizon of S/ln2 bits, with 2^v > S/ln2,
+  attributes to the boundary a capacity its area does not license:
+
+        2^v  <=  S_dS / ln2
+
+  PUT THE TWO TOGETHER:
+
+        2^v  >=  S/ln2    (a register must hold what is stored)
+        2^v  <=  S/ln2    (a boundary holds exactly its area over four)
+        ------------------------------------------------------------
+        2^v   =  S/ln2    SATURATION
+
+  >>> THE STEP IS THEREFORE SETTLED IN FORM, AND NOT BY ECONOMY.  The relation
+      is an equality, so the rule is not "take the least admissible" -- it is
+      "take the depth that comes closest to saturating".  Least and nearest
+      agree whenever the target sits just above an integer.  Cell D shows this
+      target does not. <<<
+
+
+==============================================================================
+D. THE EQUALITY HAS NO INTEGER SOLUTION -- so the rule is NEAREST
+==============================================================================
+
+      required:  v = log2(S_dS/ln2) = 407.5103  +-  0.0214
+      available: v integer
+
+      the two nearest admissible crystals:
+
+      v      2^v (bits)      2^v / S      error
+      ------------------------------------------------------
+      407    3.3053e+122   0.7021      -29.8 %
+      408    6.6106e+122   1.4041      +40.4 %
+
+      NEITHER SATURATES.  The model's granularity is powers of two; the measured
+      horizon is not one.  It must under-describe by 30 % or over-describe by
+      40 %, and there is no third option.  That is a structural limit of a
+      2-power model, not a defect of the measurement.
+
+      Under the NEAREST rule the decision boundary is the half-integer:
+
+      distance to 407                 = 0.5103
+      distance to 408                 = 0.4897
+      decision boundary               = 407.5
+      the measurement sits above it by= 0.0103 in v
+      the measurement's own 1 sigma   = 0.0214
+
+      >> THE RIGHT STATISTIC is the distance to the BOUNDARY, not the
+         difference of the two distances (which is twice it and would
+         double-count):  0.0103 / 0.0214  =  0.48 SIGMA
+
+      implied posterior, on the measurement alone and a flat prior
+      over the two candidates:
+         P(v = 408) = 68.5 %      P(v = 407) = 31.5 %
+
+      equivalently, the flip point:
+      2^407.5                         = 4.6744e+122 bits
+      S_dS measured                   = 4.7079e+122 bits
+      S sits above the flip point by  = 0.717 %
+      S_dS falling by that 0.717 % -- or Lambda rising by it -- gives 407
+
+      >>> SO THE ANSWER IS 408, AND IT IS 408 BY ABOUT HALF A SIGMA.  The
+          measured entropy sits almost exactly on the boundary between the two
+          nearest admissible crystals -- 0.7 %% above a midpoint whose own
+          uncertainty is 1.5 %%.  That is roughly two-to-one odds, not a
+          determination: a coin landing on its edge and tipping one way. <<<
+
+
+==============================================================================
+E. THE COST TO C029 -- a correction, not a footnote
+==============================================================================
+
+  C029 cell E reported the depth as "ROBUST TO +-23 SIGMA", and that number was
+  the strongest claim this session produced.  IT WAS AN ARTIFACT OF USING HALF
+  THE RELATION.
+
+      under the CEILING rule (C029)   the boundary is at log2 S = 407.0
+                                      we sit 0.5103 above it  =  23.8 sigma
+
+      under the NEAREST rule (C032)   the boundary is at log2 S = 407.5
+                                      we sit 0.0103 above it  =  0.48 sigma
+
+  Same measurement, same depth, two rules -- and the apparent robustness was
+  entirely a property of where the ceiling rule puts its boundary.  A one-sided
+  reading of a two-sided relation moved the decision boundary half a unit away
+  and made a coin-flip look like a certainty.
+
+  >>> CORRECTION TO C029 CELL E AND ITS LEDGER: the "+-23 sigma" robustness is
+      WITHDRAWN.  The correct figure, once the holographic relation is used in
+      both directions, is 0.48 sigma. <<<
+
+
+==============================================================================
+F. WHERE THIS LEAVES THE IDENTIFICATION
+==============================================================================
+
+      the two live candidates, both Proth-certified here:
+
+      v = 407   F(v) = 27 * 2^407 + 1   (124 digits, witness a = 5)
+      v = 408   F(v) = 3 * 2^408 + 1   (124 digits, witness a = 11)  <-- favoured, by 0.48 sigma
+
+  WHAT IS NOW SETTLED, and it is a real gain: the least-admissible step is no
+  longer an unexplained aesthetic.  It is replaced by SATURATION, which is
+  forced by the holographic relation read in both directions, and which yields a
+  NEAREST rule rather than a least rule.  The chain is now free of economy
+  entirely:
+
+      the FACE      entropy, not radius or volume     C026 D  subsets are bits
+      the UNITS     bits, not nats                    C029 B  same audit
+      the OFFSET    none                              C029 D  capacity /= resolution
+      the RULE      nearest to saturation             C032 C  holography is an equality
+      ----------------------------------------------------------------------------
+      v  =  nearest integer to log2(S_dS/ln2)  =  408
+
+  WHAT IS NOW WORSE, and it must be said in the same breath: the answer is
+  carried by 0.48 sigma instead of the 23.8 sigma C029 claimed -- roughly
+  two-to-one odds -- and 407 is a live competitor rather than an excluded one.  A 0.7 % shift in the horizon
+  entropy -- half the current error bar -- selects 27 * 2^407 + 1 instead.
+
+  SO THE HONEST FINAL POSITION IS BETTER-FOUNDED AND LESS CONFIDENT THAN BEFORE.
+  Every step of the derivation is now discharged, none of it rests on an
+  aesthetic, and what the discharged derivation returns is a near-tie that the
+  present measurement resolves at under half a sigma.  The remaining work is not
+  philosophical: IT IS A BETTER MEASUREMENT OF LAMBDA.  Reducing the entropy's
+  error bar by a factor of a few would turn this from a coin flip into a
+  determination -- in whichever direction it falls.
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] the step: capacity gives v >= 407.5103, so v in {408, 409, ...}; what
+      selects the least?
+
+  [B] ECONOMY CANNOT SETTLE IT -- banked as an aesthetic three times (R131), its
+      only corroboration shown circular (C030), and in any case economy is a
+      principle for choosing between theories, not for sizing the object a
+      theory describes.  The universe is not obliged to be the smallest one
+      consistent with its own horizon
+
+  [C] IT SETTLES BY PHYSICS INSTEAD, and C029 had used only half the relation.
+      A register must HOLD what is stored (2^v >= S/ln2), and a BOUNDARY
+      register cannot carry more than its area licenses (2^v <= S/ln2), because
+      Gibbons-Hawking is an EQUALITY and the horizon saturates the holographic
+      bound.  Together: 2^v = S/ln2, SATURATION -- so the rule is NEAREST, not
+      least, and no economy is involved
+
+  [D] THE EQUALITY HAS NO INTEGER SOLUTION: 2^407 under-describes by 30 %,
+      2^408 over-describes by 40 %, and a 2-power model has no third option.
+      Under NEAREST the boundary is the half-integer 407.5, and the measurement
+      sits 0.0103 above it -- so 408 beats 407 by 0.48 SIGMA, and a 0.717 % fall
+      in S (half the current error bar) would flip it
+
+  [E] CORRECTION TO C029: its headline "+-23 sigma robustness" is WITHDRAWN.
+      That figure came from the ceiling rule's boundary at 407.0; the two-sided
+      relation puts the boundary at 407.5 and the margin at 0.48 sigma.  A
+      one-sided reading made a coin flip look like a certainty
+
+  [!] THE CHAIN IS NOW FREE OF AESTHETICS END TO END -- face, units, offset and
+      rule all derived -- and what it returns is 408 at 0.48 sigma over 407,
+      with 27*2^407+1 a live competitor.  Better founded, less confident.  The
+      remaining work is not philosophical: it is a better measurement of Lambda
+
