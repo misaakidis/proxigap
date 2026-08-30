@@ -806,6 +806,18 @@ digits; **the exit**), and one open link:
 > (mod 4)`, in ruler progressions `1 + 2^aℤ` — the ledger is structurally blind to the `j ≡ 3`
 > class; the row-realization repair (S038) has empty scope on the censuses and is retired as a
 > kill(3) instrument (the ledger stays live on the (T)-side).
+> **Provenance (S044 cross-check): the one-fold reading is R670's own** ("every member ≥ 1
+> fold"; the spectrum was always *persistence* — S010/§7's "exit at" phrasing was downstream
+> drift, corrected). **The γ-discharge (S044) `[T]`: `fold(γ) = γ'(πS)`** (three lines + zero
+> failures, 700 members + 2462 random all-even multisets), so **`E(h)` ⟺ the folded carry law
+> `fold(Q) ∉ im A'(πS)`, given the γ-lemma `γ'(πS) ∈ im A'(πS)`** (decomposition verified,
+> zero violations). γ-lemma structure: `γ' = 0` for 444/700 shadows (counts ≡ 0 mod 4);
+> the 256 nontrivial absorptions use general columns — doubled-cell-only and single-column
+> absorption both fail 0/256 (the naive twin mechanism refuted, S044). **Open = two named
+> statements, one level apart: the γ-lemma `[C; M 700/700]` and the folded carry law `[C]`.**
+> Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
+> live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
+> CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
 > *Disambiguation (S041, audit defect 1): "kernel window" names two objects — R625's window
 > theorem (`ρ ≡ 3β mod 2^a`, address classes; proved on the classified menu ONLY, hence circular
 > for completeness) and S035's `dim ker A ∈ [2,7]` (sign-word dimensions). §10½ item 2's
@@ -904,6 +916,7 @@ Three fronts, ordered: the bottom 576 (pure Kummer), the middle (derive `L_j`), 
 | S024 | The **two decks** conflation (shift `ι = x^n·`, a module map, vs negation `ν = σ_{n+1}`, the ring involution) running through S007–S017's homological language — repaired; Tate/transfer blocks (permutation action) sound; S013/S023 re-verify; S014's "gap" was an artifact and its quotient ideal is **zero**. |
 | S025 | **The Hadamard cascade**: the digit-sum cross term is the coefficientwise meet, not a ring product. Retracted: S013 §3's commutator-as-convolution-norm (correct: `[β,ε](g) = g ∧ x^h g`, **zero on sections**) and its γ-lead; S014 §2's `N(Y)` formula; S024 §2's `kill = x^nY²` and §3's single-indicator approach. Standing: `F = fold(D)` (the count-excess digit), the R700 μ-expansion as the closed form, S023 in full, the two-decks audit, S019–S022's architecture. |
 | S028 | S015 §1's TIV identification through `N(Y)` (retracted with the norm formula) — repaired with the right object: the invariant is **`e₃(U)`/`A(𝔠)` itself**; the unification stands, cleaner (safety = the ramified member of one divisibility family). S015 §§2–3 stand. |
+| S044 | S042 §2's "quarter-turn grading (±i)" gloss of the row parity law — flirts with the S030-retracted `σ_{n+1}`-eigenvalue framing; corrected to the live mechanisms (Newton parity / Lucas-on-sieve). Also owned: S044's own doubled-cell absorption guess (0/256). |
 | S039 | §3's gain formula fourth term — `v(e₁)` is the `v(d)=0` normalization; correct term `v(e₁)+v(d)`; and "= min" holds only at a uniquely-attained min (7 counterexamples at unique-min under the old term; 0 under the corrected law). |
 | S030 | S024 §1's "ν = σ_{n+1} realizes ζ ↦ −ζ" — true only on the generator: **`σ_{n+1}` is diagonal, `ζ^s ↦ (−1)^s ζ^s`** (a new instrument: the position-parity splitting); the set-negation is the shift, and `e₃(T+n) = −e₃(T)` is a gauge-orbit identity, not a Galois eigenvalue. Also owned: S029's 2a "days away" (2a folds into the main engine); Route 2b declared dead (no absorbers ⟹ no forced climb). |
 
