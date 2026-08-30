@@ -862,6 +862,17 @@ digits; **the exit**), and one open link:
 > states, 96 odd vectors) and H = 8 (172 states, 15,296 odd vectors), every sieve mass,
 > **zero violations** — the induction base stands at two full conductors.
 > (`notes/PRIZE_PROOF_S048_20260830.md`, `experiments/s048_trig_ultrametric.py`.)
+> **The step in dual form (S049)**: the `ε`-sequence intertwines `Θ = e₂+σ₃` (sub — Frobenius
+> dies on `ε`), `Ψ̂`, and `Ψ` (quotient); **the middle-band map is the snake's connecting
+> homomorphism** `δ(k) = [Rk] ∈ coker Θ` `[T]`; `Θ` has twisted Kummer structure
+> (`ker Θ ⊆ ann(N₃(E₂)+1)` by `⟨3⟩`-telescoping `[P]`) and `Ψ = Θ +` deep perturbation.
+> **The parity-representer equivalence `[T]`**: the engine at `Z` ⟺ ∃`μ* ∈ ker Ψ^T` with
+> `R^Tμ* ≡ 1⃗ mod rowspace(Ψ)` — the proof target is a construction. Census `[M]`: `μ = 0`
+> on even-only-kernel states (exchange-law dual ✓); uniform detector ~50%; `⟨3⟩`-orbit-
+> constant 65/82; ruler-shell-constant 60/82; hard states exist (all-unit-shell supports) —
+> **no coarse symmetry class suffices; the step = representer transport down the tower**
+> (dual variables; `ker Θ^T` = the Kummer-explicit staging space).
+> (`notes/PRIZE_PROOF_S049_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
