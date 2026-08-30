@@ -220,6 +220,19 @@ rank test is complete because coset-membership is quadratic-complete; the Tucker
 combinatorial face. Open task, sharply posed: exhibit the symplectic space + quadratic
 refinement whose **Arf invariant is the exit bit**, starting on the bottom front.
 
+**The four instruments in the new frame** `[D — S014, symbolic]`: certificates are **up-set
+evaluations** in the Boolean lattice (co-ANF); the defect's gauge-ANF degree ladder is
+0/affine/stop (`Sq¹²=0`) while **the detector is quadratic — one degree above anything the
+defect reaches**; ring depth = lattice rank (zeta duals). **The norm-of-a-section formula**: on
+a member `Ẽ₃ = ε(Y)` for a half-cloud section `Y`, and by the commutator **the kill class
+`= N(Y) = Y·ιY` modulo folded coboundaries** — γ's phenomenology derived (a norm dies under one
+more fold; the transfer acts on `N`); gap: the exact quotient ideal to pin. **The Arf datum**:
+`V` = phase configurations under `Δ` mod flats, `B` = the mixed-triple pairing (polar form of
+the kill bit — bilinear on the phase stratum by the digit rules), *alternating by the twist,
+nondegenerate by the strong antichain* — the one determinant positioned as `B`'s Gram — and
+`q` = the kill bit as `B`'s quadratic refinement: **the exit theorem = `q ≡ 1` on the pair-free
+classes**; the antichain is what makes the exit a well-posed invariant question.
+
 **The twin law** `[D — S005, symbolic]`: layer 0 in final form — no-injective-descent ⟺ **every
 all-even set contains a top-bit twin pair `{a, a+n/2}`** ⟺ `σ₃(f) = f³ + f·∂(f)` (`∂` = the
 convolution-square carry, full group ring) has no twin-free solutions; the spine equation is the
