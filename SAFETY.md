@@ -148,6 +148,20 @@ classes; the escape = no matching coexists with a section), (c) design-theoretic
 (the measured `rank(A)` is small and structured; certificates = the cycle space of the sum
 design's incidence graph).
 
+**The turn is a gauge** `[D — S008, symbolic]`: freeing the one frozen choice (the cut of the
+circle / reps `[0,n)`): on phase members `A` and `γ` turn covariantly but
+**`Q(S+1) = ρ₃(Q + col_{n−1})`** — the carry's turn-anomaly is exactly one incidence column, so
+**`im(A)` is precisely the span of the carry's own turn-variations** (`A` is the derivative of
+the carry along the turn), the canonical object is the **carry class `[Q] ∈ coker(A)`**
+(turn-invariant), and the law reads: *every variation of the carry is payable, the carry itself
+is not* — `Q` is a nontrivial torsor section, safety(3) = nonvanishing of the carry class of a
+pair-free word in the folded cokernel. Derives offset equivalence with its exact anomaly; the
+full-turn telescope identifies the all-ones syzygy `1⃗ ∈ ker A` as **trivial holonomy**; the
+additive turn lattice yields exactly the fold tower (no new certificates — the symmetry
+inventory is closed); and hazard #1 (the wrap sign, three bugs) is explained as a gauge
+artifact — *compare only cokernel classes*. Adds a fourth proof-space filter: candidate proofs
+must be gauge-invariant under the exact anomaly.
+
 **The twin law** `[D — S005, symbolic]`: layer 0 in final form — no-injective-descent ⟺ **every
 all-even set contains a top-bit twin pair `{a, a+n/2}`** ⟺ `σ₃(f) = f³ + f·∂(f)` (`∂` = the
 convolution-square carry, full group ring) has no twin-free solutions; the spine equation is the
@@ -436,6 +450,10 @@ and grows only downward; each increment must be paid at its level.
     against the folded computations on the censuses; the empirical `rank(A)` law in
     `(n, m, twins)` across censuses and random all-even multisets (2-rank hunt); the
     universal-syzygy census (`ker A` vs `{1⃗, b^{(0)},` twin swaps`}` + the kernel window).
+13. **S008's gauge package**: the one-step anomaly `Q(S+1) = ρ₃(Q + col_{n−1})` on all 40+656
+    members and the boundary term on non-members; `γ`/`A` covariance; the full-turn telescope
+    against `A·1⃗ = 0`; a gauge-invariance audit of the S002–S006 pipelines (all fixed the
+    `[0,n)` gauge — confirm no cross-gauge comparison of representatives).
 
 ---
 
