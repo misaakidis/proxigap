@@ -289,6 +289,18 @@ banked: the horizon `[T]` (the anchor and the template), masses ≤ 2, `ε_1`-ki
 transients. Repositioned core `[C]`: shadow-twin + absorption identities ⟹ contradiction one
 level up.
 
+**The vocabulary purge and the three-condition core** `[D — S022, symbolic]`: Witt = the 2-adic
+digit structure under its classical name (not combinatorics), but the decomposed forms were
+count-contaminated at the presentation level — renamed in-frame (Witt layer → digit/band;
+Sq¹ → the digit-raise `β`) and every statement-level object re-based to ring form
+(`F = D/2`; `Q = Ẽ₃/w̃^n`; `im A = Ψ(V)`; twins/alternating = lattice meets/containments).
+**The core, final ring+lattice form — one indicator `f` at conductor `2n`:**
+`σ₃(f) + f³ + f·Ẽ₂(f) = 0` (the cube equation) ∧ `f ∧ shift_n(f) = 0` (twin-free) ∧
+`f ∧ (shift_{n/2}(f) ∨ shift_{3n/2}(f)) ≠ 0` (a quarter-pair, free by minimality) — **no such
+`f`**. The handle: the quarter-pair puts mass in the `(w^{n/2})`-band where the cube equation's
+convolution couples shifts at ruler depth `n/2`, against the twin-free vanishing meet at depth
+`n` — two adjacent bands, one equation, the ruler between them.
+
 **The cleaned merge** `[D — S021, symbolic; corrects S020 §3]`: the shadow tower is canonical —
 no splice WLOG (§9 row). Tower-free final form of the core: **no twinned all-even set is
 solvable**; folding the solved equation, ⟺ **the Witt escape**:
