@@ -919,6 +919,16 @@ digits; **the exit**), and one open link:
 > gap) — the cascade's entry is always through the coboundary's depth-2 supply: the open
 > core = the depth-2 cascade = `⟨3⟩`-orbit arithmetic after a `c(x)`-absorption.
 > (`notes/PRIZE_PROOF_S053_20260830.md`.)
+> **Standing waves (S054)**: `[T]` **`Ψ = c + (e₂+1)·id + e₁·Frob`** — the coboundary plus
+> two deep multipliers (both augmentation-zero on the sieve): the flow `Ψ → c` is exact at
+> every level; the non-absorbable **standing sector = coker c = the `⟨3⟩`-orbit coinvariants**
+> (explicit, one dim per orbit); the cascade = a per-state ledger on it, driven only at the
+> multiplier rungs. Active-depth formula candidate: `{j + 2^{v₂(j)} : j ≡ 1,2,3 mod 8}`
+> (fits H = 8, 16; predicts `{2,4,10,12,18,20,26,28}` at H = 32 — next computed pass).
+> `[X owned]`: the naive per-orbit winding invariant dies (zero on 21,888/66,048 open
+> vectors; absorption shifts the orbit pairing through the deep terms — only pure-`c` moves
+> preserve it). Open core: the ledger's dynamics — it cannot be driven to zero on odd
+> `ρ`-orthogonal moves before the socle. (`notes/PRIZE_PROOF_S054_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
