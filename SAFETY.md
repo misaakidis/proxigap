@@ -606,7 +606,7 @@ argument can work. Several were paid for with failed rounds.
 
 ## 3. THE OPERATOR `Ψ` — one object, four names
 
-**Canonical form** `[D]`: `Ψ_j = Σ_{l=1}^{j} e_{j−l}·σ_l`, `σ_l(d) = d(y^l)`.
+**Canonical form** `[T — S039, j = 3,5,7,9, zero failures]`: `Ψ_j = Σ_{l=1}^{j} e_{j−l}·σ_l`, `σ_l(d) = d(y^l)`, equal to the leave-one-out form **on words supported on `S`** (the operator's domain — off-support inputs break the alias, by design).
 At `j = 3`: `Ψ(d) = σ₃(d) + e₁d² + e₂d`.
 
 **Aliases — all one object:** the **mod-4 kill operator** (R655) · the **leave-one-out pair map**
@@ -614,15 +614,20 @@ At `j = 3`: `Ψ(d) = σ₃(d) + e₁d² + e₂d`.
 **census row generator** used by the `j = 3,5,7,9` harnesses since R638. The general formula
 reproduces the banked `j=5` row verbatim — a free cross-check across the whole arc.
 
-**Splitting form** `[D]`: `Ψ(e₁(T)) = e₃(T) + e₁(T)e₂(S∖T) = e₃(S∖T) + e₂(T)e₁(S∖T)` — the same
-bracket as the cross-carry system, since both come from splitting a set and counting triples.
+**Splitting form** `[T — S039]`: `Ψ(e₁(T)) = e₃(T) + e₁(T)e₂(S∖T)` for **every** split; the second
+expression `e₃(S∖T) + e₂(T)e₁(S∖T)` differs from it by exactly `Ẽ₃(S)` (verified: their sum is
+`e₃(S)` always), so the chained equality holds **on phase members** — the same bracket as the
+cross-carry system, since both come from splitting a set and counting triples.
 
-**Contraction** `[D]`: the extreme terms `σ_j(d)` and `e_{j−1}d` tie and cancel iff
-`ε(e_{j−1}) = 1` iff `C(m,j−1)` odd; at `j=3` the phase law plus the banked mass sieve give
-`m ≡ 2 (mod 4)` — the mass of **every** census member ever found — so `e₂` is a unit and
+**Contraction** `[T — S039; formula corrected]`: the extreme terms `σ_j(d)` and `e_{j−1}d` tie and
+cancel iff `ε(e_{j−1}) = 1` iff `C(m,j−1)` odd; at `j=3` the phase law plus the banked mass sieve
+give `m ≡ 2 (mod 4)` — the mass of **every** census member ever found — so `e₂` is a unit and
 
 > `v(Ψ(d)) ≥ v(d) + 1` — **Ψ strictly deepens**, with gain
-> `= min{ v(c(u)), 2^{v₂(v(d))}, v(e₂+1), v(e₁) }` (four quantized terms).
+> `≥ min{ v(c(u)), 2^{v₂(v(d))}, v(e₂+1), v(e₁)+v(d) }`, **equality whenever the min is
+> uniquely attained** (ties may cascade deeper — the ultrametric law; ~71% equality measured).
+> *Corrected (S039): the fourth term is `v(e₁)+v(d)` — the `e₁d²` term gains `v(e₁)+v(d)`
+> over `v(d)`; the old transcription `v(e₁)` was the `v(d)=0` normalization.*
 
 *This is R664's precision-window ledger, derived from the operator instead of assembled per family.*
 
@@ -816,9 +821,13 @@ Three fronts, ordered: the bottom 576 (pure Kummer), the middle (derive `L_j`), 
    `1/17/2` (middle band 17 as predicted), `ε(C) = 1`, and **0** injective lifts — confirmed in
    every particular; and the sterility of injective states is *universal* at both measured merges
    (§2's no-injective-descent).
-2. `Ψ_j = Σ e_{j−l}σ_l` against the banked census rows, `j = 3,5,7,9`.
-3. The contraction `ε(e₂)=1 ⟹ v(Ψd) > v(d)`, and the four-term gain formula.
-4. `Ψ(e₁(T))` splitting form on random splits; `Ψ(e₁) = e₃`.
+2. ~~`Ψ_j = Σ e_{j−l}σ_l` against the banked census rows~~ **DISCHARGED (S039)**: canonical =
+   leave-one-out for `j = 3,5,7,9` on words supported on `S`, zero failures.
+3. ~~The contraction and the four-term gain formula~~ **DISCHARGED (S039), formula corrected**:
+   strict deepening zero failures; gain `≥` the four-term min with the fourth term `v(e₁)+v(d)`,
+   equality iff the min is unique (see §3).
+4. ~~`Ψ(e₁(T))` splitting form; `Ψ(e₁) = e₃`~~ **DISCHARGED (S039)**: first form universal; the
+   two forms differ by `Ẽ₃(S)` exactly (chained equality = member scope); `Ψ(e₁) = e₃` clean.
 5. The middle-band carry convention (hazard 1).
 6. `λ_O(C) = λ_O(d)+λ_O(e₁d²)+λ_O(e₂d)`; `#orbits = 2log₂g − 1` restated.
 7. ~~The census growth factorization~~ **DISCHARGED (S001 `8→16`, S002 `16→32`)**:
@@ -873,6 +882,7 @@ Three fronts, ordered: the bottom 576 (pure Kummer), the middle (derive `L_j`), 
 | S024 | The **two decks** conflation (shift `ι = x^n·`, a module map, vs negation `ν = σ_{n+1}`, the ring involution) running through S007–S017's homological language — repaired; Tate/transfer blocks (permutation action) sound; S013/S023 re-verify; S014's "gap" was an artifact and its quotient ideal is **zero**. |
 | S025 | **The Hadamard cascade**: the digit-sum cross term is the coefficientwise meet, not a ring product. Retracted: S013 §3's commutator-as-convolution-norm (correct: `[β,ε](g) = g ∧ x^h g`, **zero on sections**) and its γ-lead; S014 §2's `N(Y)` formula; S024 §2's `kill = x^nY²` and §3's single-indicator approach. Standing: `F = fold(D)` (the count-excess digit), the R700 μ-expansion as the closed form, S023 in full, the two-decks audit, S019–S022's architecture. |
 | S028 | S015 §1's TIV identification through `N(Y)` (retracted with the norm formula) — repaired with the right object: the invariant is **`e₃(U)`/`A(𝔠)` itself**; the unification stands, cleaner (safety = the ramified member of one divisibility family). S015 §§2–3 stand. |
+| S039 | §3's gain formula fourth term — `v(e₁)` is the `v(d)=0` normalization; correct term `v(e₁)+v(d)`; and "= min" holds only at a uniquely-attained min (7 counterexamples at unique-min under the old term; 0 under the corrected law). |
 | S030 | S024 §1's "ν = σ_{n+1} realizes ζ ↦ −ζ" — true only on the generator: **`σ_{n+1}` is diagonal, `ζ^s ↦ (−1)^s ζ^s`** (a new instrument: the position-parity splitting); the set-negation is the shift, and `e₃(T+n) = −e₃(T)` is a gauge-orbit identity, not a Galois eigenvalue. Also owned: S029's 2a "days away" (2a folds into the main engine); Route 2b declared dead (no absorbers ⟹ no forced climb). |
 
 ---
