@@ -1025,6 +1025,15 @@ digits; **the exit**), and one open link:
 > for every odd `ρ`-orthogonal move, either `[Rk] ≠ 0` in `coker Ψ_{ring}`, or the absorber
 > coset misses the occupied subspace** — one alternative, all terms Kummer-computable.
 > (`notes/PRIZE_PROOF_S064_20260830.md`.)
+> **The spin (S065)**: `[P]` the degree of freedom IS the spin — the word is a spinor on the
+> fold double cover (full base turn = −1); pair-freeness = no filled orbitals (maximally
+> spin-polarized fermionic states); the sign word = the spin word = TIV's seat; kernel
+> moves = spin-flip strings; **the open core = a spin-parity superselection theorem** (the
+> even and odd total-spin sectors cannot be connected by absorption; mod-8 quantization
+> meets Fidkowski–Kitaev's ℤ/8). `[M — new invariant]` the Brown/ABK invariant of the spin
+> form `W̃` (Gauss sum over `ker Ψ`): **always even** (never lands at 45°; derivation owed);
+> `G = 0` on a large stratum; not reducible to the known dichotomies — a genuinely new
+> state invariant. (`notes/PRIZE_PROOF_S065_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
