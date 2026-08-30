@@ -301,6 +301,18 @@ Sq¹ → the digit-raise `β`) and every statement-level object re-based to ring
 convolution couples shifts at ruler depth `n/2`, against the twin-free vanishing meet at depth
 `n` — two adjacent bands, one equation, the ruler between them.
 
+**The ε-decomposition null** `[D — S023, symbolic; owned]`: the mod-2 analysis of the cube
+equation across `ι` runs cleanly (`Ẽ₃(P) = ε(f·∂(ιf))`; avatar identities) and **collapses into
+coherence, structurally**: elements of `im(ε)` are determined by their avatars and every avatar
+computation factors through the fold ring map — *any* digit-0 analysis across `ι` can only
+recover the shadow. Third independent confirmation of the two-digit architecture, and the
+ring-internal reason the R-lane's mod-2 reformulations cost nothing. New small identity:
+**`π(f·ιf) = f_Z²`** — the deck norm's mod-2 avatar is the shadow's Frobenius square; the
+norm's *second digit* is the first non-tautological object. **Bottleneck promoted**: all live
+threads (the ring-internal induction, the second-digit ε-decomposition, the Arf fallback) pass
+through **pinning the quotient ideal of `kill = N(Y)`** (S014's flagged gap) — a finite piece
+of chain-ring algebra, the lane's single next target.
+
 **The cleaned merge** `[D — S021, symbolic; corrects S020 §3]`: the shadow tower is canonical —
 no splice WLOG (§9 row). Tower-free final form of the core: **no twinned all-even set is
 solvable**; folding the solved equation, ⟺ **the Witt escape**:
