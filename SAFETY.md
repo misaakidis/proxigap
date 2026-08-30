@@ -176,6 +176,22 @@ unify: rank/dimension bounds = the antichain's quantitative face; depth–weight
 ultrametric's inequality, so far never aimed at `Q`; Tucker/matching parity stays the one
 external genre (for the 16 depth-1 members against a large image).
 
+**The mechanism round** `[D — S011, symbolic]`: **signs are lifts** — the true gauge group is the
+per-point integer lift choice, acting by `Q ↦ Q + A·b` *exactly* (no boundary term, no
+relabeling, all configurations; S008's turn is its global slice) — a configuration *is* a gauge
+representative of its support, every lift of a **set** support is automatically pair-free, and
+safety = the defect class of a set support is never gauge-trivial; two digits suffice *because*
+the gauge acts affinely through two Witt digits. **Certificates are gauge-invariant
+observables**: `L_j` is the anomaly span at level `j`, and the bottom collapse says the deepest
+carry digits are exact invariants (zero gauge-derivative) — the collapse has a reason, not just
+a Lucas computation. **Absorption is the transfer**: twin slots have equal columns, their
+difference-bit spans a free antipode-orbit summand where Tate vanishes — the transfer kills the
+class; a set support has no orbit and no transfer. **The germ is `i² = −1`**: the antipode lifts
+only to quarter-turns — the extension is nonsplit already over the 2-torsion subgroup, and the
+carry cocycle, `w₁`, one-more-carry, and the Witt layers are this one fact propagated through
+the tree. Exit theorem in mechanism form `[C]`: *on a transfer-free support satisfying the
+phase, the classifying structure does not factor through a free antipode-module.*
+
 **The twin law** `[D — S005, symbolic]`: layer 0 in final form — no-injective-descent ⟺ **every
 all-even set contains a top-bit twin pair `{a, a+n/2}`** ⟺ `σ₃(f) = f³ + f·∂(f)` (`∂` = the
 convolution-square carry, full group ring) has no twin-free solutions; the spine equation is the
@@ -488,6 +504,11 @@ Three fronts, ordered: the bottom 576 (pure Kummer), the middle (derive `L_j`), 
     fold level on all members and random all-even states — generalizing the measured
     conductor-4 collapse (`dim ≤ 1`, 2-periodic generators) — then **derive** `L_j` by Lucas;
     Kummer closed forms for `fold^j(Q)` on the spine. *This is the S010 target.*
+15. **S011's mechanism package** (all trivial): the lift-gauge formula (`∂Q = col_u` exactly, on
+    all configurations, no boundary term — sharper than the turn anomaly); the invariance
+    reading (anomaly of `fold^j(Q)` = `fold^j` of columns, per level); consistency of the
+    free-summand/transfer reading with the S006 flattenability tables; the F-ladder needs no
+    γ-input at any measured member (S010's removal, implicit in S002's diagonal depth pairs).
 
 ---
 
