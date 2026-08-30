@@ -109,7 +109,7 @@ buried as a confirmation.
 
 | id | statement | owner wave | shape |
 |---|---|---|---|
-| **O1** | the exit theorem — safety(3) over ℤ | Waves 1–3 | **state after S044–S058**: `E ⟺` γ-lemma + folded carry law (S044); carry law = three bands (S045); engine lemma with exact hypotheses (S047), base `[T-enum]` two conductors (S048); **level 0 + gap-level theorem close 76% `[T]`** (S052–53); open core = parity-faithfulness of `k ↦ [Rk]` on the octave tower of relative operators (S056), residual at depths `{2,4}` mod 8, stable under ten instrument probes (S049–S058); full dictionary: isosceles/comb/quadrature/Pauli/fermionic |
+| **O1** | the exit theorem — safety(3) over ℤ | Waves 1–3 | **state after S044–S071**: `E ⟺` γ-lemma + folded carry law (S044); three bands (S045); engine lemma, base `[T-enum]` two conductors (S047–48); **level 0 + gap-level theorem close 76% `[T]`** (S052–53); certificate theory complete (twist `−2/3`, dichotomy, source lattice, S061–64); transport = visibility filtration (S069–70); **S071 wave equation**: absorption = two-component block system (digit 0 `Ψ`, digit 1 `Θ`/Kummer), `R = 𝒞(k)` closed form, certificate recursion (new layer per octave = stationary spectrum); **open core = completeness + orthogonality of the octave-graded stationary spectrum** (asserts queued) |
 | **O2** | section-free uniform bound, lossy wide-stratum form | Wave 4 | counting with ~60 bits headroom; pushdown/stratum machinery |
 | **O3** | cleanness/TIV at the named prime | Wave 5 | finite per prime; dichotomy + computation; structured-instance fence |
 | **O4** | ★ distinctness at the named prime | Wave 5 | instant per menu prime (Goldilocks: `r = 8`-family); else N₂-certificate |

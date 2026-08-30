@@ -1077,6 +1077,24 @@ digits; **the exit**), and one open link:
 > `fold(R_Zk) = R₂^Y(k) + P^Y(k,β′) + M^Y(k,β′)`. The induction = three named lemmas
 > (recursive `[T]` / ring pairing / phantom source), glued by the absorber-shadow lemma,
 > from the enumerated base. (`notes/PRIZE_PROOF_S070_20260830.md`.)
+> **The wave equation (S071) `[P — symbolic round; asserts queued, not run]`**: fold is a
+> ring homomorphism, so **`fold∘Ψ_Z = Ψ_Y∘fold`** (projection identity in ring form);
+> `Ψ(ε_Yx) = ε_Y·Θ(x)` (the comb kills the Frobenius term); the absorption splits exactly
+> into **digit 0 `Ψ_Y(p) = F` / digit 1 `Θ_Y(ξ) = G + 𝒞(p)`** with the six-term carry
+> form `𝒞` — the top digit of any absorption obeys **Kummer** (Frobenius is nilpotent
+> upward), deriving why the twisted-Kummer certificates rule the ring sector. Corollaries:
+> **`R_Zk = 𝒞^{2H→H}(k)`** (the winding in closed ring form — five terms, no triple
+> loops; `G` = the exactly-three-carries band); **the certificate recursion**
+> `ker(Ψ_Z^{ring})^T = {(μ,ν): ν ∈ ker Θ_Y^T, Ψ_Y^Tμ = 𝒞^Tν}` — the new layer per octave
+> is the stationary spectrum (S069's lifted certificates = the `ν = 0` sector; the
+> visibility filtration and S062's leading-completeness shape, derived); the S061 twist
+> `y^{−2/3}` = Nakayama conjugation of `σ₃` past the Jacobian `J = y`. **The
+> absorber-shadow lemma re-based**: implied by **completeness** (`Ψ_Y^Tμ₀ = 𝒞^Tν` for
+> stationary `ν` — the walls visible in the spectrum) + **orthogonality**
+> (`⟨ν, G_k⟩ = 0` — stationary states blind to the carry radiation). Proof chain: base
+> `[T]` + block theorem + two spectral statements per octave. Assert queue:
+> `experiments/s071_absorber_shadow.py` (deferred per user directive).
+> (`notes/PRIZE_PROOF_S071_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
