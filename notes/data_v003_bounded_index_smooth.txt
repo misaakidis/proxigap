@@ -1,0 +1,154 @@
+==============================================================================
+V003 -- THE BOUNDED-INDEX CASE ON THE SMOOTH DOMAIN
+==============================================================================
+
+==============================================================================
+F13 / mu_4 / rate 1/2:  q = 13,  mu_4 = [1, 5, 12, 8],  k = 2  (rho = 0.5),  |C| = 169
+  Johnson radius 1.172    capacity radius 2    |M| = 13^4
+==============================================================================
+  t = 0:  |B| =          1  cosets hit =       1  TRUE Lambda_max =      1  E =      0.0059  [14 H tested, 0.0s]
+  t = 1:  |B| =         49  cosets hit =      49  TRUE Lambda_max =      1  E =      0.2899  [14 H tested, 0.0s]
+  t = 2:  |B| =        913  cosets hit =     169  TRUE Lambda_max =      6  E =      5.4024  [14 H tested, 0.0s]
+  t = 3:  |B| =       7825  cosets hit =     169  TRUE Lambda_max =     49  E =     46.3018  [14 H tested, 0.0s]
+
+  V003-A  EXACT GROUND TRUTH vs every bound in the repo
+    t        |B|   E (Elias)    TRUE    max/E  packing   flats   trivial     band
+    0          1      0.0059       1  169.000        1       1       169  below J
+    1         49      0.2899       1    3.449        2       4       169  below J
+    2        913      5.4024       6    1.111        6       6       169  ABOVE J
+    3       7825     46.3018      49    1.058     None    None       169  ABOVE J
+
+  V003-B  THE BOUNDED-INDEX BOUND, best over every H tested
+    t               best S  dim   |CnH|   [M:C+H]         N      ineff       (BI)    TRUE  BI/best-known
+    1                 (2,)    1       1        13        48       12.7         48       1           24.0x
+    2               (2, 3)    2       1         1       168       31.1        168       6           28.0x
+    3            (0, 2, 3)    3      13         1        13        3.6        169      49            1.0x
+
+  V003-C  THE UNCERTAINTY OBSTRUCTION, measured
+    d(H) > 2t  =>  N = |B| and ineff = |H|.  Named H families:
+    t                     family  dim  d(H)  2t         N   N=|B|?      ineff       (BI)
+    1      tower DepthSector d=2    2     2   2        24       no       82.8        312
+    1      tower DepthSector d=4    1  None   2        48       no       12.7        624
+    1  spectral complement [k,n)    2     3   2        48       no      165.6         48
+    2      tower DepthSector d=2    2     2   4       169       no       31.3       2197
+    2      tower DepthSector d=4    1  None   4       828       no       11.8      10764
+    2  spectral complement [k,n)    2     3   4       168       no       31.1        168
+    3      tower DepthSector d=2    2     2   6       168       no        3.6       2184
+    3      tower DepthSector d=4    1  None   6      2160       no        3.6      28080
+    3  spectral complement [k,n)    2     3   6       169       no        3.6        169
+    (d(H) searched only up to weight 3; 'None' means d(H) > 3)
+
+  V003-D  STRUCTURAL FLOORS -- lower bounds on (BI) valid for EVERY H
+    floor1 = E * [M:C+H]        (since N >= |B|/|H|)  -- never below E
+    floor2 = |B| * |C n H| / |H n B(0,2t)|   (since every fibre of the
+             cover sits in one coset of H n B(0,2t))
+    t    best S by floor       |H|  |HnB(0,2t)|     floor1       floor2   max floor    TRUE  best known
+    1          (0, 2, 3)      2197           73       0.29          8.7         8.7       1           2
+    2          (0, 2, 3)      2197         2197       5.40          5.4         5.4       6           6
+    3          (0, 2, 3)      2197         2197      46.30         46.3        46.3      49         169
+    -> floor2 forces EFFICIENCY ONLY IF almost all of H has weight
+       <= 2t.  A linear H with support size m has average nonzero
+       weight m(1-1/q), so max weight <= 2t forces m <= 2t*q/(q-1):
+       the only efficient H are (subcodes of) COORDINATE subgroups
+       Coord_T with |T| ~ 2t -- i.e. the flats the corpus already
+       uses, whose MULTI-subgroup bound is C(n,t).  The single-H
+       route collapses back into the flat decomposition.
+
+  V003-E  EXTREMIZER CENSUS at t = 2   (Lambda_max = 6, attained on 120 of 169 cosets)
+    a maximal coset holds 6 words of weight <= 2, on 6 distinct supports
+    weight profile: {2: 6}
+    supports contained in a single mu_d-block of the tower: 6 of 6
+    support set closed under the domain rotation x -> g*x?  YES
+
+  V003-E  EXTREMIZER CENSUS at t = 3   (Lambda_max = 49, attained on 1 of 169 cosets)
+    a maximal coset holds 49 words of weight <= 3, on 5 distinct supports
+    weight profile: {0: 1, 3: 48}
+    supports contained in a single mu_d-block of the tower: 5 of 5
+    support set closed under the domain rotation x -> g*x?  YES
+
+==============================================================================
+F17 / mu_8 / rate 1/2   [THE SPINE]:  q = 17,  mu_8 = [1, 2, 4, 8, 16, 15, 13, 9],  k = 4  (rho = 0.5),  |C| = 83521
+  Johnson radius 2.343    capacity radius 4    |M| = 17^8
+==============================================================================
+  t = 0:  |B| =          1  cosets hit =       1  TRUE Lambda_max =      1  E =      0.0000  [254 H tested, 0.0s]
+  t = 1:  |B| =        129  cosets hit =     129  TRUE Lambda_max =      1  E =      0.0015  [254 H tested, 0.0s]
+  t = 2:  |B| =       7297  cosets hit =    7297  TRUE Lambda_max =      1  E =      0.0874  [254 H tested, 0.8s]
+  t = 3:  |B| =     236673  cosets hit =   82817  TRUE Lambda_max =      7  E =      2.8337  [36 H tested, 4.6s]
+
+  V003-A  EXACT GROUND TRUTH vs every bound in the repo
+    t        |B|   E (Elias)    TRUE    max/E  packing   flats   trivial     band
+    0          1      0.0000       1 83521.000        1       1     83521  below J
+    1        129      0.0015       1  647.450        2       8     83521  below J
+    2       7297      0.0874       1   11.446        4      28     83521  below J
+    3     236673      2.8337       7    2.470       14      56     83521  ABOVE J
+
+  V003-B  THE BOUNDED-INDEX BOUND, best over every H tested
+    t               best S  dim   |CnH|   [M:C+H]         N      ineff       (BI)    TRUE  BI/best-known
+    1                 (4,)    1       1      4913       128       16.9        128       1           64.0x
+    2                 (4,)    1       1      4913      7168       16.7       7168       1         1792.0x
+    3         (4, 5, 6, 7)    4       1         1     81152    28638.2      81152       7         5796.6x
+
+  V003-C  THE UNCERTAINTY OBSTRUCTION, measured
+    d(H) > 2t  =>  N = |B| and ineff = |H|.  Named H families:
+    t                     family  dim  d(H)  2t         N   N=|B|?      ineff       (BI)
+    1      tower DepthSector d=2    4     2   2        64       no    41436.8      18496
+    1      tower DepthSector d=4    2  None   2       128       no      286.8       2176
+    1      tower DepthSector d=8    1  None   2       128       no       16.9       2176
+    1  spectral complement [k,n)    4  None   2       128       no    82873.6        128
+    2      tower DepthSector d=2    4     2   4      1601       no    18324.9     462689
+    2      tower DepthSector d=4    2  None   4      7072       no      280.1     120224
+    2      tower DepthSector d=8    1  None   4      7168       no       16.7     121856
+    2  spectral complement [k,n)    4  None   4      7168       no    82044.5       7168
+    3      tower DepthSector d=2    4     2   6     17984       no     6346.5    5197376
+    3      tower DepthSector d=4    2  None   6    200192       no      244.5    3403264
+    3      tower DepthSector d=8    1  None   6    229376       no       16.5    3899392
+    3  spectral complement [k,n)    4  None   6     81152       no    28638.2      81152
+    (d(H) searched only up to weight 3; 'None' means d(H) > 3)
+
+  V003-D  STRUCTURAL FLOORS -- lower bounds on (BI) valid for EVERY H
+    floor1 = E * [M:C+H]        (since N >= |B|/|H|)  -- never below E
+    floor2 = |B| * |C n H| / |H n B(0,2t)|   (since every fibre of the
+             cover sits in one coset of H n B(0,2t))
+    t    best S by floor       |H|  |HnB(0,2t)|     floor1       floor2   max floor    TRUE  best known
+    1               (4,)        17            1       7.59        129.0       129.0       1           2
+    2       (0, 4, 5, 7)     83521          161       1.49        770.5       770.5       1           4
+    3       (4, 5, 6, 7)     83521         6273       2.83         37.7        37.7       7          14
+    -> floor2 forces EFFICIENCY ONLY IF almost all of H has weight
+       <= 2t.  A linear H with support size m has average nonzero
+       weight m(1-1/q), so max weight <= 2t forces m <= 2t*q/(q-1):
+       the only efficient H are (subcodes of) COORDINATE subgroups
+       Coord_T with |T| ~ 2t -- i.e. the flats the corpus already
+       uses, whose MULTI-subgroup bound is C(n,t).  The single-H
+       route collapses back into the flat decomposition.
+
+  V003-E  EXTREMIZER CENSUS at t = 3   (Lambda_max = 7, attained on 128 of 82817 cosets)
+    a maximal coset holds 7 words of weight <= 3, on 7 distinct supports
+    weight profile: {3: 7}
+    supports contained in a single mu_d-block of the tower: 7 of 7
+    support set closed under the domain rotation x -> g*x?  no
+
+==============================================================================
+V003-F  THE SAME FLOOR AT THE ACTUAL PRIZE PARAMETERS
+==============================================================================
+  For an MDS spectral H (a run of frequencies = a GRS code) of dimension s,
+  A_i(H) = 0 for i < n-s+1 and A_i <= C(n,i) q^{i-(n-s)}, so
+        |H n B(0,2t)| <= sum_{i<=2t} C(n,i) q^{i-n+s}
+  and floor2's efficiency factor obeys
+        ineff  >=  |H| / |H n B(0,2t)|  >=  q^n / |B(0,2t)| ,
+  i.e. the reciprocal of the NORMALISED VOLUME OF THE DOUBLE-RADIUS BALL.  In
+  logs, per coordinate:  log2(ineff)/n  >=  b - H2(2*delta) - 2*delta*b.
+
+     rho     delta  2*delta   log2(ineff)/n  >=   log2(ineff) >=    verdict
+     0.5  0.292893  0.58579             104.646        1.097e+08       DEAD
+     0.5  0.425000  0.85000              37.640        3.947e+07       DEAD
+     0.5  0.495000  0.99000               2.469        2.589e+06       DEAD
+    0.25  0.500000  1.00000                  --               -- floor2 n/a
+    0.25  0.637500  1.27500                  --               -- floor2 n/a
+    0.25  0.742500  1.48500                  --               -- floor2 n/a
+
+  The route needs ineff = O(1).  At every prize rate and every radius
+  in the open band it is at least 2^(5e7) -- the same order as V001-F's
+  measurement of the first moment's silence, and for the same reason.
+  ineff only reaches O(1) when 2*delta -> 1, i.e. delta -> 1/2, which
+  is BELOW the Johnson radius for every rate rho < 1/4.
+DONE
