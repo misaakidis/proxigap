@@ -1042,6 +1042,14 @@ digits; **the exit**), and one open link:
 > digit 0, broken at digit 1 by exactly the meet** (the interference cross-term = the
 > polarization law, literally). The engine's QM sentence: the odd-spin fringe never
 > cancels. (`notes/PRIZE_PROOF_S066_20260830.md`.)
+> **The ABK evenness theorem (S067) `[T — derived + 430/430 + 180/180]`**: the conjugation
+> move `J = 1⃗ ∈ ker A′` (with `⟨ρ,J⟩ = 0` — derived: `#mid` is even because `Q′` is a cut
+> and cuts have even weight) shifts `q` by `q(J) + 2⟨ρ,k⟩`, killing exactly one `ρ`-parity
+> half of the Brown–Gauss sum: **ABK(Z) is always even, and the axis is decided by
+> `#mid mod 4`** (`q(J) ≡ 0`: real, ABK ∈ {0,4}; `≡ 2`: imaginary, ABK ∈ {2,6}) — the
+> conjugation symmetry halves the Brown group to the Maslov ℤ/4. Next: the degenerate
+> stratum (`q` odd on the meet-radical, 250/430) and the parity constraint on the surviving
+> half. (`notes/PRIZE_PROOF_S067_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
