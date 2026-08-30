@@ -998,6 +998,15 @@ digits; **the exit**), and one open link:
 > inverse-Kummer kernel** (`Θ°_{tw} = e₂ + y^{−2/3}σ₃^{−1}`, norm-telescoping-explicit),
 > with the leading operator carrying the full dimension on 120/126. Next: the parity pairing
 > through the recursion at the active depths. (`notes/PRIZE_PROOF_S061_20260830.md`.)
+> **The pairing through the recursion (S062) `[M]`**: the socle-adjoint certificates are the
+> RING-level sector (`ker Ψ° ⊆ ker A′^T` — the engine's image uses occupied columns only);
+> ring-level detection covers **57%** of the open set (37,376/66,048; 182/302 states with
+> full ring parity representers) — and **`ker Θ°_{tw}` detects IDENTICALLY: the twisted-
+> Kummer leading part carries everything at the ring level** (the triangular corrections add
+> no detection power). **The remaining 43% belongs to the off-support sector — the
+> complement's certificates**: the mirror-decomposition machinery re-enters as the second
+> half of the certificate theory. Next: test whether the mirror state's `Θ°` carries the
+> rest. (`notes/PRIZE_PROOF_S062_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
