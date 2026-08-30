@@ -1,0 +1,75 @@
+==============================================================================
+V004-A  THE TWO CLOSED FORMS ARE THE SAME NUMBER  (identity check)
+==============================================================================
+    C(n,t)/C(n-k,t)  ==  C(n,k)/C(n-t,k)  for all n,k,t with k+t <= n
+    checked all (n,k,t) with n < 40:  mismatches = 0   IDENTITY HOLDS
+    (both sides equal n!(n-k-t)! / ((n-t)!(n-k)!) -- the packing bound is
+     symmetric in k <-> t, which is why Schoenheim reproduces it exactly)
+
+==============================================================================
+V004-B  THE COVERING NUMBER vs SCHOENHEIM vs THE TRUTH
+==============================================================================
+    Lambda_max  <=  C(n, n-k, t)  and  C(n, n-k, t) >= Schoenheim =
+    the packing bound of WorstCase.lean:211.  Exact covering numbers by
+    greedy + randomized restarts (upper), Schoenheim (lower).
+
+    n   k   t  n-k  Schoenheim    packing  C(n,n-k,t) <=   C(n,t)
+    8   4   1    4           2          2              2        8
+    8   4   2    4           5          4              6       28
+    8   4   3    4          15         14             15       56
+    8   4   4    4          75         70             70       70
+    8   2   1    6           2          1              2        8
+    8   2   2    6           3          1              3       28
+    8   2   3    6           5          2              4       56
+    8   2   4    6           9          4              8       70
+   10   5   1    5           2          2              2       10
+   10   5   2    5           5          4              7       45
+   10   5   3    5          14         12             18      120
+   10   5   4    5          49         42             57      210
+   12   6   1    6           2          2              2       12
+   12   6   2    6           5          4              6       66
+   12   6   3    6          13         11           None      220
+   12   6   4    6          39         33           None      495
+
+==============================================================================
+V004-C  AGAINST EXACT GROUND TRUTH ON A REAL SMOOTH DOMAIN
+==============================================================================
+
+  q = 17, mu_8, k = 4:
+    t  TRUE Lambda_max  packing = Schoenheim   C(n,n-k,t)   C(n,t)  gap truth->route
+    1                1                     2            2        8            2.00x
+    2                1                     4            6       28            6.00x
+    3                7                    14           14       56            2.00x
+    4               70                    70           70       70            1.00x
+
+  q = 13, mu_4, k = 2:
+    t  TRUE Lambda_max  packing = Schoenheim   C(n,n-k,t)   C(n,t)  gap truth->route
+    1                1                     2            2        4            2.00x
+    2                6                     6            6        6            1.00x
+
+==============================================================================
+V004-D  VERDICT
+==============================================================================
+  The coset-cover direction is EXHAUSTED, with a theorem rather than a
+  measurement:
+
+    * its exact optimum (over ALL C-Sidon covers) equals Lambda_max, so the
+      general form is tight and circular -- it is a restatement, not a bound;
+    * its computable form (coordinate transversals) is precisely the COVERING
+      DESIGN NUMBER C(n, n-k, t);
+    * every covering design obeys the ratio bound C(n,t)/C(n-k,t), which is
+      LITERALLY THE SAME RATIONAL NUMBER as the packing bound C(n,k)/C(n-t,k)
+      of Proxigap/Domain/WorstCase.lean:211 -- verified as an identity for all
+      n < 40 -- and Schoenheim strengthens it further, so the covering number
+      is generically STRICTLY LARGER than what Lean already proves;
+    * so no choice of subgroup family, tower-aligned or otherwise, can beat
+      what the repository already has, and Rodl's theorem says the best it can
+      do is match it asymptotically.
+
+  Together with V003 (the single-H route's floor is already worse than that
+  same packing bound) this closes the whole "approximate the ball by cosets"
+  program opened by V002's [C] item.  What remains of V002's fence stands:
+  the prize is the t sign changes of the Krawtchouk kernel, i.e. the fact that
+  a Hamming ball is not a group -- and now also: that the ball's coordinate
+  covering designs are no better than counting.
+DONE
