@@ -1,0 +1,241 @@
+
+==============================================================================
+A. THE SPEC, read off the finished chain
+==============================================================================
+
+  The chain, as C035 left it:
+
+      v  =  nearest integer to  log2( X / ln 2 )
+
+  where X is a HOLOGRAPHIC BOUNDARY'S INFORMATION CONTENT in nats, and each step
+  reaching that form is derived: the entropy face (subsets are bits), the units
+  (bits, same audit), no observer offset (capacity is not resolution), the
+  nearest rule (holography is an equality), and no archimedean halving (a count
+  is not a sum).
+
+  So a replacement input must satisfy three conditions, and they are conditions,
+  not preferences:
+
+      S1  IT IS A BOUNDARY'S BIT COUNT.  Not any dimensionless number -- the
+          area of a causal boundary over 4 l_P^2.  This is what the derivation
+          equates 2^v to, and nothing else can be substituted without redoing
+          every step.
+
+      S2  IT IS MEASURED INDEPENDENTLY OF LAMBDA.  Otherwise it is the same
+          input in new clothes and C027's ledger stands: bits in, none out.
+
+      S3  ITS log2 LANDS AWAY FROM A HALF-INTEGER, by more than its own error.
+          The nearest rule decides at half-integers, so precision only helps if
+          the value is not sitting on one -- which is exactly how DESI flipped
+          the answer in C033.
+
+  INPUTS USED BELOW, quoted and sourced, and the only quoted numbers here:
+      Sgr A*    M = 4.297e6 M_sun +- ~0.24 %   (GRAVITY/EHT)
+      M87*      M = 6.5e9 M_sun  +- 0.7e9      (EHT 2019)
+      TON 618   M ~ 6.6e10 M_sun               (order of magnitude only)
+      GW150914  remnant ~62 M_sun +- 4         (LIGO/Virgo)
+      DESI DR2  Omega_m = 0.3027 +- 0.0036, H0 = 68.17 +- 0.28  (C033)
+      SH0ES     H0 = 73.04 +- 1.04             (used only in cell F)
+
+
+==============================================================================
+B. WHAT THE SPEC RULES OUT -- by type, not by taste
+==============================================================================
+
+  Running S1 over the constants this session has considered disposes of almost
+  all of them in one line each, and the reason is always the same: they are not
+  boundary areas.
+
+      alpha, m_p/m_e, the mass ladder   not a boundary bit count.  Also blocked
+                                        upstream: C026's dictionary is EMPTY on
+                                        the metrical side
+      h, e, k_B                         SI-DEFINED since 2019 -- matching them
+                                        matches a CIPM decision (C022 gate G1)
+      N_gamma, S_gamma, N_baryon, 1/eta not boundary areas; they are contents of
+                                        a region, not the register of one.  C027
+                                        tested them anyway and measured ZERO
+                                        power
+      the CMB temperature               dimensional; needs the empty metrical
+                                        half to become a count at all
+
+  >>> THAT IS THE USEFUL PART OF HAVING FINISHED THE DERIVATION.  Before C035
+      "which constant?" invited a survey.  Now it is a filter, and the filter
+      admits exactly one class of object. <<<
+
+
+==============================================================================
+C. THE ONE CLASS THAT FITS -- black hole horizons
+==============================================================================
+
+  A black hole horizon is the same object the derivation is about: a causal
+  boundary whose information content is its area over four.  The
+  Bekenstein-Hawking formula S/k_B = 4 pi G M^2 / (hbar c) contains G, hbar, c
+  and a mass -- AND NO LAMBDA AT ALL.  So S2 is satisfied completely: nothing
+  about dark energy, its equation of state, or whether it is constant enters.
+
+  Four measured horizons, computed:
+
+      horizon             M (M_sun)     S (bits)      log2 S     sigma(log2 S)
+      ----------------------------------------------------------------------------
+      GW150914 remnant    6.200e+01   5.8172e+80    268.295   0.1862
+      Sgr A*              4.297e+06   2.7942e+90    300.456   0.0069
+      M87*                6.500e+09   6.3938e+96    321.582   0.3107
+      TON 618             6.600e+10   6.5920e+98    328.270   1.4427
+      de Sitter horizon   (DESI DR2)    4.5819e+122    407.471   0.0140
+
+  AND HERE IS THE PART THAT ANSWERS THE QUESTION AS ASKED.  Sgr A*'s mass is
+  known to about 0.24 %%, and entropy goes as M^2, so:
+
+      sigma(log2 S) from Sgr A*        = 0.0069
+      sigma(log2 S) from Lambda (DESI) = 0.0140
+      the black hole is 2.0 times TIGHTER
+
+      So on precision alone, the answer to "what should we use instead of
+      Lambda" is: THE MASS OF SAGITTARIUS A*.  It is twice as sharp, it is
+      wholly independent of dark energy, and it measures exactly the kind of
+      object the chain takes as input.
+
+
+==============================================================================
+D. THE PROBLEM -- the tighter measurement gives the less universal answer
+==============================================================================
+
+      horizon             log2 S     nearest v   distance to boundary
+      ----------------------------------------------------------------------
+      GW150914 remnant     268.295      268      0.2054  = 1.1 sigma
+      Sgr A*               300.456      300      0.0440  = 6.4 sigma
+      M87*                 321.582      322      0.0818  = 0.3 sigma
+      TON 618              328.270      328      0.2303  = 0.2 sigma
+      de Sitter horizon    407.471      407      0.0288  = 2.1 sigma
+
+  >>> EVERY HORIZON GIVES A DIFFERENT DEPTH, AND THE BEST-MEASURED ONE GIVES THE
+      FIRMEST ANSWER TO THE WRONG QUESTION.  Sgr A* determines its depth at
+      several sigma -- far better than the cosmological 2.1 sigma that C033 was
+      left with -- but the depth it determines is not 407.  If every horizon is
+      a crystal, the programme does not have A cosmological prime; it has one
+      prime per black hole, and the Milky Way's is better measured than the
+      universe's. <<<
+
+
+==============================================================================
+E. THE FORK, AND THE CHECK IT TURNS INTO
+==============================================================================
+
+  The model must therefore say which boundary IS the crystal, and there are only
+  two answers:
+
+    FORK A -- EVERY HORIZON IS A CRYSTAL.  Then there are as many primes as
+      there are black holes, each well determined, and "the cosmological prime"
+      names nothing.  This contradicts the programme's own framing, which
+      THE_UNIFICATION states as "a SINGLE GLOBAL PARAMETER -- a cosmological
+      prime -- decides which defects the crystal admits at all."
+
+    FORK B -- ONLY THE BOUNDARY OF EVERYTHING IS THE CRYSTAL.  Black holes are
+      then CONTENTS of the crystal, not crystals.  This is consistent, it is
+      what the capacity argument of C029 already implies, and it has a
+      consequence that can be tested: the cosmological register must be able to
+      hold every black hole inside it.
+
+  FORK B's test, run:
+
+
+      2^v must exceed every black hole's entropy, with v = 407:
+
+      horizon             log2 S     v - log2 S   passes?
+      --------------------------------------------------------------
+      GW150914 remnant     268.295    138.705     yes
+      Sgr A*               300.456    106.544     yes
+      M87*                 321.582     85.418     yes
+      TON 618              328.270     78.730     yes
+
+      tightest case: TON 618, with 78.7 bits of depth to spare
+      i.e. the cosmological register is 2^78.7 = 5.0e+23 times larger than
+      the largest black hole entropy known.
+
+  AND THE CHECK'S POWER, MEASURED RATHER THAN ASSUMED, because a passed test
+  with no power is not evidence:
+
+      depths in [1, 4096] that would ALSO pass: 3767 of 4096 = 92 %
+      so the check carries 0.12 bits
+
+      >>> IT PASSES, AND IT IS THE FIRST NON-TRIVIAL PASS THIS SESSION HAS
+          PRODUCED -- an independent, falsifiable prediction from data with no
+          Lambda in it, that the model could have failed and did not.  It is
+          also WEAK: a bound satisfied by 24 orders of magnitude excludes almost
+          nothing, and 92 % of candidate depths would pass it too.  Recorded
+          as a pass worth 0.12 bits, not as a confirmation. <<<
+
+
+==============================================================================
+F. RECOMMENDATION, AND THE LIMIT NO CONSTANT ESCAPES
+==============================================================================
+
+  RANKED, for the question as asked:
+
+    1. FOR TESTING THE CHAIN -- SGR A*'s MASS.  Right type, no Lambda, twice
+       Lambda's precision, and improving fast.  It cannot set the depth (cell D)
+       but under Fork B it is a genuine independent check, and the sharpest
+       instrument this programme has been handed.
+
+    2. FOR SETTING THE DEPTH -- NOTHING BUT A COSMOLOGICAL HORIZON.  This is
+       forced, not chosen.  Under Fork B the crystal is the boundary of
+       EVERYTHING, so its area is a cosmological quantity, so the input must be
+       cosmological.  There is no third option, and that means the dark-energy
+       problem of C033 cannot be dodged by changing constants.
+
+    3. NOT WORTH PURSUING: any non-boundary constant.  The spec in cell A
+       excludes them, and C027 already measured what happens if one tries.
+
+  AND THE LIMIT, which is the honest close.  Even staying cosmological, the
+  input is not clean.  The Hubble tension alone -- 73.04 against 68.17 -- moves
+  the depth by:
+
+      2 * log2(73.04 / 68.17)          = 0.1991 in v
+      DESI's own 1 sigma               = 0.0140
+      the tension is                   = 14 sigma of the error bar
+      log2 S with SH0ES's H0           = 407.272  (nearest v = 407)
+
+      So the two H0 measurements disagree by 14 times the uncertainty that
+      C033 used to flip the answer -- and it happens that they do not straddle a
+      half-integer, so the depth survives at 407 either way.  That is luck, not
+      robustness, and it will not hold at the next revision.
+
+  THE SUMMARY IN ONE LINE: use Sgr A* to TEST the chain and a cosmological
+  horizon to SET it, and accept that setting it inherits every open problem in
+  cosmology -- the equation of state, the Hubble tension, and the fact that a
+  power of two cannot equal a measured area.
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] the finished chain gives a SPEC, not a preference: the input must be a
+      boundary's bit count (S1), measured independently of Lambda (S2), and land
+      away from a half-integer by more than its error (S3)
+
+  [B] the spec rules out alpha, mass ratios, the SI-defined constants (C022 G1)
+      and all four counts C027 tested -- not by taste but by type: none is a
+      boundary area
+
+  [C] EXACTLY ONE CLASS FITS: black hole horizons, same Bekenstein-Hawking
+      formula, containing G, hbar, c and a mass and NO LAMBDA.  And Sgr A* is
+      measured to 0.24 %, giving sigma(log2 S) = 0.0069 against Lambda's 0.0140 --
+      2.0 times TIGHTER
+
+  [D] BUT EVERY HORIZON GIVES A DIFFERENT DEPTH (268, 300, 322, 328 against the
+      cosmological 407), and the best-measured one answers the wrong question:
+      if every horizon is a crystal there is one prime per black hole and the
+      Milky Way's is better determined than the universe's
+
+  [E] THE FORK: either every horizon is a crystal (contradicting the
+      programme's own "single global parameter") or only the boundary of
+      everything is, and black holes are CONTENTS.  Under the second, the
+      capacity argument yields a real test -- 2^v must exceed every black hole
+      entropy -- which PASSES with 79 bits of depth to spare.  First
+      non-trivial pass of the session, and weak: 92 % of candidate depths
+      would pass too, so it carries 0.12 bits
+
+  [!] RECOMMENDATION: Sgr A* to TEST, a cosmological horizon to SET -- and the
+      second is forced, so changing constants cannot dodge C033's dark-energy
+      problem.  The Hubble tension alone is 14 sigma of DESI's error bar and
+      happens not to straddle a half-integer; that is luck, not robustness
+
