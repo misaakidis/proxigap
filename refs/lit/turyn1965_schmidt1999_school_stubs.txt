@@ -1,0 +1,67 @@
+================================================================================
+[Tur65]  Turyn — CHARACTER SUMS AND DIFFERENCE SETS
+[Sch99]  Schmidt — CYCLOTOMIC INTEGERS AND FINITE GEOMETRY
+[Sch02]  Schmidt — CHARACTERS AND CYCLOTOMIC FIELDS IN FINITE GEOMETRY (LNM 1797)
+[LS12]   Leung, Schmidt — NEW RESTRICTIONS ON POSSIBLE ORDERS OF CIRCULANT
+         HADAMARD MATRICES
+================================================================================
+*** STUB, NOT A DIGEST (2026-08-30, S036). Statements transcribed from
+notes/LITREV_20260830_techniques.md sections 8 and A; PRIMARY SOURCES NOT READ
+LOCALLY. The litrev's own action item 8 asks a human to hand-check [Sch02] and
+Pebody. Upgrade to a real digest before any statement below is used in a proof
+(as opposed to as a citation for the method). ***
+
+ROLE    The difference-set nonexistence school -- the established apparatus
+        closest to safety(3)'s question shape ("a group-ring element with
+        prescribed coefficients cannot have prescribed character values").
+        S036 places the program in this vocabulary; SAFETY.md section 1-3/4
+        carries the block.
+
+STATEMENTS (as transcribed from the litrev):
+
+[Tur65] SELF-CONJUGACY: a prime t is self-conjugate mod m iff t^j = -1
+        (mod m_t) for some j, m_t the t-free part of m; equivalently every
+        prime of Z[zeta_m] above t is fixed by complex conjugation.
+        At m = 2^k, t = 2: m_t = 1, holds trivially (2 totally ramified,
+        unique prime (1 - zeta) fixed by the whole Galois group).
+
+[Tur65] TURYN'S COROLLARY: A in Z[zeta_m], A.Abar = 0 mod t^{2b}, t
+        self-conjugate mod m  ==>  A = 0 mod t^b.
+        (S036 observation: at a totally ramified prime this is an identity --
+        v(sigma A) = v(A) for all sigma -- and carries no new information;
+        the school's leverage is the KNOWN RATIONAL VALUE of A.Abar from the
+        difference-set equation, which we lack.)
+
+[Ma]    MA'S LEMMA: necessary conditions for difference sets in 2-groups.
+        (Statement not transcribed -- flagged [S] in the litrev, no verbatim
+        form available locally. Fetch before use.)
+
+[Sch99] FIELD DESCENT: an upper bound on |alpha| for cyclotomic alpha of
+        prescribed absolute value; yields the exponent bound
+        exp(G) <= (2^{s-1} F(v,n)/n)^{1/2}. Input: an absolute-value /
+        norm hypothesis (A.Abar = n). NOT applicable as stated to a support
+        hypothesis (pair-freeness) -- the litrev's named gap.
+
+[Sch02] The monograph; the anti-field-descent method (Leung--Schmidt) is the
+        later refinement.
+
+[LS12]  No circulant Hadamard matrix of order v with 4 < v < 548,964,900;
+        no Barker sequence of length 13 < l < 10^22.
+
+FENCES  The circulant-Hadamard literature contains confident nonexistence
+        "proofs" later retracted -- never cite that genre as support (house
+        fence, plan of 2026-08-30). Jungnickel--Schmidt "Difference sets: an
+        update" is the survey to cite.
+
+BIB (from the litrev; verify volumes/pages against primaries when fetched):
+@article{Turyn1965, author={R. J. Turyn}, title={Character sums and difference
+  sets}, journal={Pacific J. Math.}, volume={15}, year={1965}}
+@article{Schmidt1999, author={B. Schmidt}, title={Cyclotomic integers and
+  finite geometry}, journal={J. Amer. Math. Soc.}, volume={12}, year={1999},
+  pages={929--952}}
+@book{Schmidt2002, author={B. Schmidt}, title={Characters and Cyclotomic
+  Fields in Finite Geometry}, series={Lecture Notes in Math.}, volume={1797},
+  publisher={Springer}, year={2002}}
+@article{LeungSchmidt2012, author={K. H. Leung and B. Schmidt}, title={New
+  restrictions on possible orders of circulant Hadamard matrices},
+  journal={Des. Codes Cryptogr.}, volume={64}, year={2012}, pages={143--151}}

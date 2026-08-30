@@ -485,6 +485,20 @@ Mechanism complete as a picture: **the decode tree needs a twin at every node** 
 absorb carries); pair-freeness bans the twin at the root — layers 0 and 1 are "injectivity is
 sterile" at consecutive Witt layers of one equation.
 
+**The school's vocabulary** `[T — S036, standard facts]`: in Turyn/Schmidt terms (litrev §8),
+"safety is TIV at the ramified prime" (S028) = **`t = 2` is self-conjugate mod `2^{κ+1}`** —
+automatic (`m_t = 1`; `2` totally ramified, `(2) = 𝔮^h`, `𝔮 = (1−ζ)` unique and Galois-fixed).
+The two-digit reduction is the specialisation of **Turyn's corollary** (`AĀ ≡ 0 mod t^{2b}`,
+`t` self-conjugate ⟹ `A ≡ 0 mod t^b`) — cite the template, claim the specialisation. **The
+collision lattice is orthogonal**: in the coefficient embedding of `R = ℤ[x]/(x^{2^κ}+1)` (the
+SWIFFT/NTRU ring), `𝔮^{2h} = (4) = 4ℤ^h`, so kill-failure ⟺ `(M_s − M_{s+h})_s ∈ 4ℤ^h` —
+safety(3) is a **ternary-SIS instance at modulus 4 with an exactly-known lattice** (`λ₁ = 4`,
+`[R:𝔮^j] = 2^j`, tower `𝔮^{a+h} = 2𝔮^a`). Degeneration fence: **at a totally ramified prime
+Turyn's corollary is an identity** (`v(σA) = v(A)` for all `σ` ⟹ `v(AĀ) = 2v(A)` free) — the
+school's leverage is the *known rational value* of `AĀ` from the difference-set equation, which
+we lack; the missing "support-hypothesis field descent" (litrev) must therefore produce a
+**rational-integer functional of the configuration whose 2-valuation pair-freeness controls**.
+(`notes/PRIZE_PROOF_S036_20260830.md`; stubs: `refs/lit/turyn1965_schmidt1999_school_stubs.txt`.)
 
 ---
 
