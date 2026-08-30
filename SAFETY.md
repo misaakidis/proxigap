@@ -233,6 +233,22 @@ nondegenerate by the strong antichain* — the one determinant positioned as `B`
 `q` = the kill bit as `B`'s quadratic refinement: **the exit theorem = `q ≡ 1` on the pair-free
 classes**; the antichain is what makes the exit a well-posed invariant question.
 
+**The final shape** `[D — S015, symbolic]`: **TIV's elementary avatar is `p ∣ N(Y)`** — THE_PROOF's
+per-prime item ("does p divide the norm of a flat-ish ternary vector") and the S-lane's kill
+class (`N(Y)`, the deck norm of a half-cloud section; section-in-sign-character = ternary vector)
+are statements about the **same integer**, met from the two sides of the program. The freedom is
+**transverse**: the extension never splits in any characteristic, the antichain's determinant is
+nonzero mod every odd `p`, the transfer is `𝔽₂[ι]`-module theory — reduction mod `p` touches
+only the value, so the 2-adic gauge and the p-collapse are independent, deriving the banked
+"TIV is invisible to everything above". Final theorem shape: **Theorem A** (characteristic-free
+mechanism: the invariant is nonzero with pinned 2-adic shape; inputs = nonsplitness,
+transfer-freeness, nondegeneracy; counting/censuses/families forbidden as inputs) +
+**Theorem B** (the freedom: over `𝔽_p`, safety ⟺ `p ∤` the invariant; the attack = engineering
+divisibility; `δ*` = where it fits the budget). The protocol splits identically (binding = A per
+node; the deployed certificate = B per node). All computation in S001–S014 is scaffolding to be
+absent from the final text; the open core is the exit with an explicit inputs list and a freedom
+list of size one.
+
 **The twin law** `[D — S005, symbolic]`: layer 0 in final form — no-injective-descent ⟺ **every
 all-even set contains a top-bit twin pair `{a, a+n/2}`** ⟺ `σ₃(f) = f³ + f·∂(f)` (`∂` = the
 convolution-square carry, full group ring) has no twin-free solutions; the spine equation is the
