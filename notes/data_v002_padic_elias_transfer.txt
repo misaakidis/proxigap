@@ -1,0 +1,236 @@
+==============================================================================
+V002-A.  WHAT ELIAS ACTUALLY WROTE (RLE TR 335, 1957) -- for the record
+==============================================================================
+  The words "sphere", "volume" and "packing" do not occur in the report.  His
+  object is the RANK r of a noise sequence: the 2^n noise sequences are ordered
+  by weight (ties broken lexicographically), so "rank <= r" IS a Hamming ball.
+  He uses it twice.
+
+  (1) The converse ("Error Probability: Lower Bound"), verbatim:
+        "Thus a total of L*2^n entries are circled, out of the total of M*2^n
+         entries in the table, or an average of 2^{n(1-R)} circles per message.
+         ...  Let r_1 be the last column in which any circled entries appear:
+             r_1 * M >= L * 2^n > (r_1 - 1) * M,   or   r_1 > 2^{n(1-R)} >= 1."
+      That is the double count.  r_1 is the ball volume and 2^{n(1-R)} is
+      q^{n-k}, so the display IS  Vol > q^{n-k}, i.e. |Lambda| >= Vol/q^{n-k}:
+      [ABF26] Lemma 3.7 / Cor 3.8, and Proxigap.Moments.sum_listCount.
+
+  (2) The direct part: Q_L(r) is "the probability of L successes in M-1
+      statistically independent tries, when the average probability of success
+      is r/2^n" -- the NORMALISED BALL VOLUME as a per-codeword hit
+      probability, whose mean (M-1)*r/2^n is again the first moment.
+
+  So: Elias used volumes in substance and never in vocabulary; the geometric
+  reading ("packing becomes covering", the *Elias radius*) is later, and belongs
+  to the Elias-Bassalygo lineage rather than to this report.  What is NOT here:
+  a fixed code.  The whole paper is Shannon random coding on the BSC with list
+  size L, and the converse is about the best conceivable decoding table.
+
+==============================================================================
+V002-B.  THE DOUBLE COUNT NEEDS ONLY TRANSLATION INVARIANCE
+==============================================================================
+  For any finite abelian M, subgroup C <= M, and any B containing 0:
+        sum_{f in M} |Lambda(f)| = |C| * |B|,     Lambda(f) = C n (f - B),
+  hence  max_f |Lambda(f)| >= |C||B|/|M|.  Nothing about Hamming is used.
+  Checked exhaustively below for both ball shapes.
+
+  r   n     |M|    |C|         ball    |B|  sum |Lambda|   |C|*|B|   ok
+  2   4     256      4 ultrametric j=1     16            64        64   OK
+  2   4     256      4  hamming t=1     13            52        52   OK
+  2   6    4096      8 ultrametric j=1     64           512       512   OK
+  2   6    4096      8  hamming t=1     19           152       152   OK
+  3   4    4096     64 ultrametric j=1    256         16384     16384   OK
+  3   4    4096     64  hamming t=1     29          1856      1856   OK
+  4   3    4096    128 ultrametric j=1    512         65536     65536   OK
+  4   3    4096    128  hamming t=1     46          5888      5888   OK
+
+==============================================================================
+V002-C.  ULTRAMETRIC EXACTNESS -- Elias is an IDENTITY, not a bound
+==============================================================================
+  A p-adic ball B_j = (p^j R)^n is a SUBMODULE.  Then Lambda(f) = C n (f + B) is
+  empty or a coset of C n B, so
+
+        |Lambda(f)| in {0, |C n B|},        max_f |Lambda| = |C n B| ,
+        #\{f : Lambda(f) != 0\} = |C + B| ,
+        |C n B| = |C||B|/|C+B| ,
+
+  and therefore, EXACTLY,
+
+        max_f |Lambda|  =  E_f[|Lambda|] * [M : C + B] .
+
+  The worst-case/average gap -- the entire content of the prize in Hamming
+  space -- is one index of modules.  In particular Elias is TIGHT exactly when
+  C + B = M, i.e. exactly at and above the covering threshold.
+
+  r   n  j    |C|     |B|  |CnB|   |C+B|   max          E  [M:C+B]  max=E*idx       values
+  2   4  1     16      16      4      64     4     1.0000        4         OK       [0, 4]
+  2   4  2     16       1      1      16     1     0.0625       16         OK       [0, 1]
+  2   4  1     64      16      8     128     8     4.0000        2         OK       [0, 8]
+  2   4  2     64       1      1      64     1     0.2500        4         OK       [0, 1]
+  2   6  1      4      64      2     128     2     0.0625       32         OK       [0, 2]
+  2   6  2      4       1      1       4     1     0.0010     1024         OK       [0, 1]
+  2   6  1      4      64      2     128     2     0.0625       32         OK       [0, 2]
+  2   6  2      4       1      1       4     1     0.0010     1024         OK       [0, 1]
+  3   4  1    256     256     64    1024    64    16.0000        4         OK      [0, 64]
+  3   4  2    256      16      8     512     8     1.0000        8         OK       [0, 8]
+  3   4  3    256       1      1     256     1     0.0625       16         OK       [0, 1]
+  3   4  1      8     256      4     512     4     0.5000        8         OK       [0, 4]
+  3   4  2      8      16      2      64     2     0.0312       64         OK       [0, 2]
+  3   4  3      8       1      1       8     1     0.0020      512         OK       [0, 1]
+  4   3  1    256     512     64    2048    64    32.0000        2         OK      [0, 64]
+  4   3  2    256      64     16    1024    16     4.0000        4         OK      [0, 16]
+  4   3  3    256       8      4     512     4     0.5000        8         OK       [0, 4]
+  4   3  4    256       1      1     256     1     0.0625       16         OK       [0, 1]
+  4   3  1     16     512      8    1024     8     2.0000        4         OK       [0, 8]
+  4   3  2     16      64      4     256     4     0.2500       16         OK       [0, 4]
+  4   3  3     16       8      2      64     2     0.0312       64         OK       [0, 2]
+  4   3  4     16       1      1      16     1     0.0039      256         OK       [0, 1]
+
+==============================================================================
+V002-D.  THE SAME CODES IN THE HAMMING METRIC -- no identity, and the
+         ratio is not an index
+==============================================================================
+  r   n  t    |C|     |B|   max          E     max/E   distinct |Lambda| values
+  2   4  1     16      13     4     0.8125    4.9231                  [0, 1, 4]
+  2   4  2     16      67     5     4.1875    1.1940                  [3, 4, 5]
+  2   4  3     16     175    13    10.9375    1.1886                [7, 10, 13]
+  2   6  1     16      19     1     0.0742   13.4737                     [0, 1]
+  2   6  2     16     154     3     0.6016    4.9870               [0, 1, 2, 3]
+  2   6  3     16     694     7     2.7109    2.5821   [0, 1, 2, 3, 4, 5, 6, 7]
+  2   6  4     16    1909    11     7.4570    1.4751 [3, 4, 5, 6, 7, 8, 9, 10, 11]
+  2   6  5     16    3367    16    13.1523    1.2165 [10, 11, 12, 13, 14, 15, 16]
+  3   4  1     64      29     3     0.4531    6.6207               [0, 1, 2, 3]
+  3   4  2     64     323    15     5.0469    2.9721  [1, 3, 9, 11, 13, 14, 15]
+  3   4  3     64    1695    46    26.4844    1.7369   [21, 22, 39, 40, 45, 46]
+  4   3  1     64      46     8     0.7188   11.1304               [0, 1, 2, 8]
+  4   3  2     64     721    20    11.2656    1.7753    [4, 11, 12, 18, 19, 20]
+
+  The list takes MANY values, so it is not a coset of anything: the
+  Hamming ball is not a subgroup, and max/E is a genuine worst-case
+  quantity rather than a subgroup index.
+
+==============================================================================
+V002-E.  WHY: THE FOURIER KERNEL STOPS OSCILLATING
+==============================================================================
+  FirstMoment.lean's own framing: the first moment is the w = 0 term of
+        |Lambda(C,delta,f)| = V/|F|^{n-k} + |F|^{-(n-k)} sum_{w != 0}
+                                              chi(-<w,f>) K_delta(w),
+  and "everything beyond it requires cancellation ... f is adversarial, so the
+  phases cannot be averaged away."  The kernel K is the Fourier transform of the
+  ball indicator.  For an ULTRAMETRIC ball that transform is |B| * 1_{B-perp}:
+  nonnegative, constant on its support, ZERO sign changes -- there are no phases
+  to fight.  For a HAMMING ball it is a Krawtchouk sum, which changes sign.
+
+  (i) ultrametric: hat(1_B)(w) computed from characters, exhaustively
+  r   n  j    |B|  |B-perp|   max |hat - |B|*1_perp|  sign changes
+  2   3  1      8         8                 2.94e-15             0
+  2   3  2      1        64                 0.00e+00             0
+  3   2  1     16         4                 1.44e-14             0
+  3   2  2      4        16                 5.27e-15             0
+  3   2  3      1        64                 0.00e+00             0
+  2   4  1     16        16                 7.84e-15             0
+  2   4  2      1       256                 0.00e+00             0
+
+  (ii) Hamming: the same object is a Krawtchouk sum
+   n    q   t  sign changes over w=0..n                 min/max of K
+  16    2   1                         1                    -15 .. 17
+  16    2   4                         4              -43 .. 2.52e+03
+  16    2   8                         8             -429 .. 3.92e+04
+  16    4   1                         1                    -15 .. 49
+  16    4   4                         4             -539 .. 1.64e+05
+  16    4   8                         8        -2.06e+05 .. 1.17e+08
+  32    2   1                         1                    -31 .. 33
+  32    2   8                         8         -3.25e+04 .. 1.5e+07
+  32    2  16                        16        -9.69e+06 .. 2.45e+09
+  32   97   1                         1              -31 .. 3.07e+03
+  32   97   8                         8        -1.83e+15 .. 7.61e+22
+  32   97  16                        16        -2.05e+31 .. 3.16e+40
+  16   97   1                         1              -15 .. 1.54e+03
+  16   97   4                         4        -8.85e+06 .. 1.55e+11
+  16   97   8                         8        -4.57e+14 .. 9.37e+19
+
+  The ultrametric kernel has 0 sign changes at every radius and every
+  parameter; the Hamming kernel has up to t of them.  THAT is the whole
+  difference, and it is why the transfer is free and why it carries
+  nothing back: going 2-adic removes the oscillation by removing the
+  combinatorics that produced it.
+
+==============================================================================
+V002-F.  THE CHALLENGE, TRANSFERRED VERBATIM, HAS A ONE-LINE ANSWER
+==============================================================================
+  Read the grand list challenge in the 2-adic metric: find the largest radius
+  with |Lambda| <= eps*|F|.  By V002-C the worst-case list at level j is exactly
+  |C n p^j M| -- a filtration subcode, read straight off the code's subtype.  So
+
+        delta*_C  =  the largest j with |C n p^j M| <= eps* |F| ,
+
+  EXACTLY, with no bracket, no Johnson floor and no Elias ceiling: worst case
+  equals best case at every radius.  The open band of V001 -- area 1/6 in the
+  Hamming metric -- HAS WIDTH ZERO here.  Demonstration: the full list-size
+  profile of a code at every ultrametric radius.
+
+  R = Z/8, n = 4, |M| = 4096, |C| = 32
+  j   |B_j|  worst-case |Lambda|  best-case (nonzero)  E[|Lambda|]  covered f
+  0    4096                   32                   32      32.0000       4096
+  1     256                   16                   16       2.0000        512
+  2      16                    4                    4       0.1250        128
+  3       1                    1                    1       0.0078         32
+
+  worst = best at every level: the quantity the prize asks for is not
+  hard here, it is a subtype.  A transfer that makes the question
+  trivial cannot be a route to the answer -- what it does give is an
+  exact statement of WHERE the difficulty is: the sign changes of the
+  Krawtchouk kernel, i.e. the fact that a Hamming ball is not a group.
+
+==============================================================================
+V002-G.  THE DICHOTOMY IS NOT FIELD-vs-RING, IT IS BALL-IS-A-GROUP-or-NOT
+==============================================================================
+  Between the Hamming metric and the sup-norm there is the natural
+  coordinate-additive weight on the same ring,
+        w(x) = sum_i (r - v_2(x_i))          (Hamming is the r = 1 case),
+  the shape every ring-linear-ISD paper uses (Lee / homogeneous weights; see
+  refs/DIGEST_cavicchioni_isd_ring_linear.md, Prop. 3.3 and Def. 3.4, which
+  state the Elias count and the uniqueness radius over Galois rings).  Its balls
+  are NOT submodules, and the exactness of V002-C dies immediately: the same
+  2-adic ring behaves exactly like the field.
+
+  r   n   W    |C|     |B|   max          E     max/E  is a subgroup?  distinct |Lambda|
+  2   4   1     16       5     2     0.3125    6.4000           False          [0, 1, 2]
+  2   4   2     16      19     4     1.1875    3.3684           False    [0, 1, 2, 3, 4]
+  2   4   3     16      47     7     2.9375    2.3830           False    [0, 2, 4, 6, 7]
+  2   4   4     16      96    10     6.0000    1.6667           False [2, 3, 6, 8, 9, 10
+  2   4   5     16     152    14     9.5000    1.4737           False [6, 8, 10, 12, 14]
+  2   4   6     16     208    16    13.0000    1.2308           False       [10, 12, 16]
+  2   4   7     16     240    16    15.0000    1.0667           False           [12, 16]
+  3   4   1     64       5     3     0.0781   38.4000           False          [0, 1, 3]
+  3   4   2     64      19     8     0.2969   26.9474           False       [0, 1, 3, 8]
+  3   4   3     64      63    16     0.9844   16.2540           False [0, 1, 3, 8, 12, 1
+  3   4   4     64     160    28     2.5000   11.2000           False [0, 1, 3, 8, 12, 1
+  3   4   5     64     360    40     5.6250    7.1111           False [0, 1, 3, 8, 12, 1
+  3   4   6     64     720    64    11.2500    5.6889       (skipped) [1, 3, 8, 12, 16, 
+  3   4   7     64    1232    64    19.2500    3.3247       (skipped) [3, 8, 20, 24, 28,
+  3   4   8     64    1920    64    30.0000    2.1333       (skipped) [8, 20, 32, 40, 48
+  3   4   9     64    2688    64    42.0000    1.5238       (skipped)   [20, 32, 48, 64]
+  3   4  10     64    3328    64    52.0000    1.2308       (skipped)       [32, 48, 64]
+  3   4  11     64    3840    64    60.0000    1.0667       (skipped)           [48, 64]
+  4   3   1    256       4     3     0.2500   12.0000           False          [0, 1, 3]
+  4   3   2    256      13     4     0.8125    4.9231           False          [0, 3, 4]
+  4   3   3    256      38     9     2.3750    3.7895           False       [0, 3, 4, 9]
+  4   3   4    256     104    12     6.5000    1.8462           False     [3, 9, 10, 12]
+  4   3   5    256     224    24    14.0000    1.7143           False    [9, 12, 16, 24]
+  4   3   6    256     448    36    28.0000    1.2857           False       [24, 28, 36]
+  4   3   7    256     832    60    52.0000    1.1538       (skipped)       [40, 48, 60]
+  4   3   8    256    1408    96    88.0000    1.0909       (skipped)       [72, 88, 96]
+  4   3   9    256    2048   144   128.0000    1.1250       (skipped)         [112, 144]
+  4   3  10    256    2816   192   176.0000    1.0909       (skipped)         [160, 192]
+  4   3  11    256    3584   256   224.0000    1.1429       (skipped)         [192, 256]
+
+  So the ring gains nothing by itself.  Two further facts from the same
+  literature digest close the obvious 'lift the prize's RS code' route:
+  the minimum Hamming distance of C and of EVERY filtration subcode
+  coincide (Cavicchioni et al. Prop. 4.6), and minimum-weight codewords
+  always live in the socle (Rem. 4.1) -- so raising r does not help the
+  counting.  Their statements are about minimum weight and codeword
+  finding, not about coset weight distributions, so they do not by
+  themselves settle the list question; but they remove the reason one
+  would have hoped a lift helps.
