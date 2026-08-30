@@ -301,6 +301,16 @@ Sq¹ → the digit-raise `β`) and every statement-level object re-based to ring
 convolution couples shifts at ruler depth `n/2`, against the twin-free vanishing meet at depth
 `n` — two adjacent bands, one equation, the ruler between them.
 
+**Attempt 1, by contradiction** `[D — S027, symbolic]`: does not close; banked: **the
+twin-column identity** `col_b + col_{b+n/2} = (1+x^{n/2})(x^b∂g + x^{3b})` — twin columns
+differ only at depth ≥ `n/2` (shallow functionals cannot separate them); **the forgetting
+no-go** — every ring reduction loses twin-freeness, so *no composition of ring reductions can
+prove the twin law* (the S023 null, the norm vacuity, and support-onliness unified as one
+meta-theorem); **the frontier**: the only untried digit-0 instruments are the **multi-bit
+up-set functionals** `d_k` (proper lattice certificates; `d_k` of a convolution is a Kummer
+object, `d_k(σ₃f)` the ⟨3⟩-lattice action), first target `k = 3n/2` — the smallest `k` seeing
+the twin and quarter scales together.
+
 **Pascal is the tensor power of one merge** `[D — S026, symbolic]`: the digit transform =
 `[[1,0],[1,1]]^{⊗κ}` (Lucas) — triangularity is per-level, the ultrametric is the induced
 filtration, the antichain mod 2 = invertibility of a tensor product of invertibles. **Digits are
