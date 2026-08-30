@@ -899,6 +899,16 @@ digits; **the exit**), and one open link:
 > decimation chain and the break level = the first stage whose stopband the signal escapes;
 > the `⟨3⟩`-vs-octave vernier never resolves the antiphase.
 > (`notes/PRIZE_PROOF_S051_20260830.md`.)
+> **Gap coordinates (S052)**: the class space has 1-dim graded pieces, so `coker Ψ` = the
+> **gap sequence** `G(Z)`; **`0 ∈ G` always** (the contraction) and `digit₀(Rk) = ⟨ρ,k⟩`,
+> so **level 0 of the descent is CLOSED `[T]`: the engine holds for every `k` with
+> `⟨ρ,k⟩ = 1`** (46% of odd cases at H=8; the open set is exactly odd `k ⊥ ρ`). Gap
+> sequences are ruler-structured `[M]` (2 almost never a gap — the `d*`-quantization's
+> complement; per-level gap-or-not is a gain-law formula). **Formula-guessing closed** `[M]`:
+> minimal representers are usually ONE gap coordinate but its location is state-determined
+> (ten structured families all ≤ 80/390; with S049's nulls: no fixed functional shape
+> carries the engine — the proof must be transport or pairing-nondegeneracy).
+> (`notes/PRIZE_PROOF_S052_20260830.md`, `experiments/s052_gap_coordinates.py`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
