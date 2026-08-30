@@ -301,6 +301,18 @@ Sq¹ → the digit-raise `β`) and every statement-level object re-based to ring
 convolution couples shifts at ruler depth `n/2`, against the twin-free vanishing meet at depth
 `n` — two adjacent bands, one equation, the ruler between them.
 
+**The triage and the third involution** `[D — S030, symbolic]`: Route 4 → **the twin-halving
+lemma** (a twin's swap translates solutions by the explicit deep `δ = (1+x^{n/2})(x^b∂g+x^{3b})`;
+a certificate pairing oddly with `δ` halves the solution space) — demoted to lemma-supplier;
+Route 2a → the exact layer reduces to *matching-forcing* (a shared-pair match forces a twin) —
+folds into the main engine, not free; **Route 2b dead** (no absorbers ⟹ mod-4 flatness would be
+unstable, not self-extending; the ruler quantizes operator gains only). Attempt 1 caught the
+**third involution**: `σ_{n+1}` is *diagonal* (`ζ^s ↦ (−1)^sζ^s` — position-parity splitting, a
+new instrument); the set-negation is the shift; the inventory is `{ι` (shift/gauge-flip),
+`σ_{n+1}` (Galois diagonal), `κ` (quarter, `κ²=ι`)`}`. **Route 1's corrected first step:
+re-derive the banked horizon theorem inside the S-frame** — identify which involution/composite
+its pairing uses on the all-ones word — then generalize.
+
 **Five routes for the exit** `[D — S029, symbolic]`, ordered: (1) **ν-equivariance at mod 4** —
 generalize the horizon proof (the only all-conductor closure): the invariant is the ν-odd part;
 fixed locus Lucas-rigid; twin-freeness controls the orbits; (2) **the exact-layer squeeze** —
@@ -749,6 +761,7 @@ Three fronts, ordered: the bottom 576 (pure Kummer), the middle (derive `L_j`), 
 | S024 | The **two decks** conflation (shift `ι = x^n·`, a module map, vs negation `ν = σ_{n+1}`, the ring involution) running through S007–S017's homological language — repaired; Tate/transfer blocks (permutation action) sound; S013/S023 re-verify; S014's "gap" was an artifact and its quotient ideal is **zero**. |
 | S025 | **The Hadamard cascade**: the digit-sum cross term is the coefficientwise meet, not a ring product. Retracted: S013 §3's commutator-as-convolution-norm (correct: `[β,ε](g) = g ∧ x^h g`, **zero on sections**) and its γ-lead; S014 §2's `N(Y)` formula; S024 §2's `kill = x^nY²` and §3's single-indicator approach. Standing: `F = fold(D)` (the count-excess digit), the R700 μ-expansion as the closed form, S023 in full, the two-decks audit, S019–S022's architecture. |
 | S028 | S015 §1's TIV identification through `N(Y)` (retracted with the norm formula) — repaired with the right object: the invariant is **`e₃(U)`/`A(𝔠)` itself**; the unification stands, cleaner (safety = the ramified member of one divisibility family). S015 §§2–3 stand. |
+| S030 | S024 §1's "ν = σ_{n+1} realizes ζ ↦ −ζ" — true only on the generator: **`σ_{n+1}` is diagonal, `ζ^s ↦ (−1)^s ζ^s`** (a new instrument: the position-parity splitting); the set-negation is the shift, and `e₃(T+n) = −e₃(T)` is a gauge-orbit identity, not a Galois eigenvalue. Also owned: S029's 2a "days away" (2a folds into the main engine); Route 2b declared dead (no absorbers ⟹ no forced climb). |
 
 ---
 
