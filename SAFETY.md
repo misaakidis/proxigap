@@ -892,7 +892,13 @@ digits; **the exit**), and one open link:
 > Pythagorean comma = the safety degree of freedom. Safety(3), sung: **no antiphase-free
 > chord is ever silent an octave down at second order**; the engine: an odd antiphase
 > reassignment always audibly shifts the winding. The descent's sought invariant = the
-> antiphase datum the harmonics cannot reach. (`notes/PRIZE_PROOF_S051_20260830.md`.)
+> antiphase datum the harmonics cannot reach. **The comb (S051 §3½)**: the domain is a
+> self-dual Dirac comb (sums↔differences bridge); fold = comb decimation; `ε = 1+y^H` = a
+> feedforward comb filter (the engine: the odd-move signal never sits in the deep stopband);
+> the `w`-filtration = a CIC cascade (Pascal/Lucas weights) — the two-digit system is a CIC
+> decimation chain and the break level = the first stage whose stopband the signal escapes;
+> the `⟨3⟩`-vs-octave vernier never resolves the antiphase.
+> (`notes/PRIZE_PROOF_S051_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
