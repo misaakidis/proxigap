@@ -1,0 +1,85 @@
+# CRYSTALLINE — the deterministic decoding protocol: what it is for
+
+**2026-08-30.** The unique-decoding protocol of `THE_PROTOCOL.md`, named. (The name ties to the
+repo's Rust reference crate `rust/crystalline`; the protocol is what that crate's FRI-style
+skeleton becomes when the sampling is removed and the fold is trusted as the hash.) One
+sentence: **a word on a smooth domain crystallizes through the fold — the digits are its Merkle
+transcript, openings are unit divisions, and binding is a theorem about the ring, not an
+assumption about a hash.** This document expands its utility; statuses inherit from
+`THE_PROTOCOL.md` (`[T]/[M]/[D]/[C]`), and every soundness claim below is conditional on the
+exit theorem exactly where marked.
+
+---
+
+## 1. What Crystalline is, operationally
+
+- **Commit**: the folded record of the word down the tower (the phase hands each level a solved
+  first-order equation; the member's own top bits are the witness).
+- **Open**: the trace = the digits = sibling data along a path; **one digit index = one path**.
+- **Verify/Decode**: unit division per merge — deterministic, exact, no sampling; build and
+  verify are the two evaluation orders of one recursion.
+- **Bind**: a fake opening forces a silent nontrivial branch at some node and Witt digit;
+  binding ⟺ the vs-zero branch is empty ⟸ the exit theorem `[C]` at the ramified place, plus
+  the per-prime certificate (Theorem B / TIV) at the deployed prime.
+
+## 2. Seven utilities
+
+1. **Query-free structural soundness.** In the encoding regime (the 2-adic layer) there is no
+   `(1−δ)^t` term and no distortion term: consistency is not tested, it is *recomputed*. The
+   probabilistic budget of a deployed system is confined to the mod-`p` face, where the ring
+   splits and the question is finite per-slot divisibility. The soundness ledger gets shorter
+   and each remaining term gets a name.
+2. **A smaller Fiat–Shamir surface.** Deterministic rounds need no challenges, hence no
+   random-oracle modeling, no FS-soundness loss, and no grinding attacks *for those rounds*.
+   What remains of FS lives only where compression genuinely happens.
+3. **Binding without a hash assumption.** The Merkle layer of a STARK is computationally
+   binding under ROM assumptions; Crystalline's tree *is* the fold, and binding is the safety
+   theorem — information-theoretic at the ramified place once the exit is proved. For
+   post-quantum accounting this removes a whole assumption class from the structural layer.
+4. **Canonical transcripts.** The trace is gauge-fixed and unique: proofs are *canonical
+   objects* — reproducible bit-for-bit, deduplicatable, cacheable, content-addressable.
+   Prover nondeterminism (a practical nuisance in FRI transcripts) disappears at this layer.
+5. **Recursion-friendliness.** The verifier is a fixed straight-line ring computation (fold
+   butterflies and unit divisions — NTT-shaped arithmetic), with no transcript-dependent
+   branching: a stable, small circuit for recursive verification, in the arithmetization the
+   host system already speaks.
+6. **Deterministic erasure/error decoding for data availability.** Unique decoding at the
+   proven radius on smooth domains means DA-style reconstruction (Danksharding-shaped designs
+   use exactly RS on smooth domains) can *decode deterministically to the unique word* along
+   paths, with per-path verification — sampling remains only as a bandwidth choice, not a
+   soundness mechanism.
+7. **An audit instrument.** Crystalline is also the analysis tool it came from: the decode tree
+   reconstructed the censuses; the per-prime certificate (Theorem B) *is* a Crystalline
+   computation at the named prime. Deployed parameter choices (which prime, which rate row)
+   become checkable artifacts rather than folklore.
+
+## 3. Hybrid deployment sketch
+
+Nothing requires abandoning FRI: the FRI commit phase is a randomized shadow of Crystalline's
+canonical fold (the same butterflies, with challenges where Crystalline has digits). A hybrid
+stack uses Crystalline openings for the structural/encoding component and retains sampling only
+where the mod-`p` compression regime genuinely requires it — buying items 1–5 above without a
+redesign of the arithmetization (AIR unchanged; the quotient algebra is untouched).
+
+## 4. Honest fences
+
+- **Conditionality**: binding at the ramified place is the exit theorem `[C]`; at the deployed
+  prime it additionally needs the finite divisibility certificate. Crystalline's *completeness*
+  (decode works) is unconditional `[P/T]`; its *binding* is exactly the open statement.
+- **Determinism ≠ succinctness**: opening everything is linear; succinctness comes from opening
+  only the needed paths, as in any Merkle scheme.
+- **Determinism ≠ zero-knowledge**: canonical transcripts leak by design; zk requires separate
+  masking on top (unchanged from standard practice).
+- **No batching at the kill layer**: the ⟨3⟩ sampler has zero entropy — a theorem, not an
+  implementation gap; batching-style savings must come from the split-prime face.
+- **Unbenchmarked**: the crate is a reference skeleton; all performance claims above are
+  structural, not measured.
+
+## 5. Artifacts
+
+`THE_PROTOCOL.md` (the statement and status ledger); `rust/crystalline` (the reference
+skeleton this protocol names); the Lean formalization under `Proxigap/` as the eventual home of
+the binding theorem; `notes/PRIZE_PROOF_S001..S034` for the derivation trail.
+
+**Safety(3) is not proved; the prize is not proved. Crystalline's completeness is done; its
+binding is the one open statement of the program.**
