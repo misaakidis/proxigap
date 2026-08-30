@@ -851,6 +851,17 @@ digits; **the exit**), and one open link:
 > ruler as step instruments; fence: the mult ≤ 2 hypothesis must be tracked through the
 > set-land wall levelwise). (`notes/PRIZE_PROOF_S047_20260830.md`,
 > `experiments/s047_operator_form.py`.)
+> **Trigonometry on the ultrametric (S048)**: the polar dictionary `[P]` — shadow = cosine
+> data (the real-subfield fold is the Chebyshev square `c ↦ c²−2`), sign word = sine sign,
+> and the `±`-split lives only mod 4: **digit 0 has no trigonometry, digit 1 does**; the
+> ruler is the 2-adic sine table. **The dihedral band laws `[T — 166/166 exact]`**: under
+> reflection, bands swap `0 ↔ 2` off the DC class and twist `1 ↔ 2` ON it (first derivation
+> missed the DC — owned); columns `ρ`-equivariant; reflection + translations = a dihedral
+> action on the engine. The middle band = the mod-2 **winding cocycle** (Dedekind/sawtooth
+> adjacency, Holte). **THE ENGINE BASE PROVED `[T — complete enumeration]`**: H = 4 (6
+> states, 96 odd vectors) and H = 8 (172 states, 15,296 odd vectors), every sieve mass,
+> **zero violations** — the induction base stands at two full conductors.
+> (`notes/PRIZE_PROOF_S048_20260830.md`, `experiments/s048_trig_ultrametric.py`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
