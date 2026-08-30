@@ -949,6 +949,17 @@ digits; **the exit**), and one open link:
 > operators, one per octave, same shape, twisted data; the open core = the relative engine
 > `r ∉ im(q)`, uniform in the tower** — the transport route's precise target.
 > (`notes/PRIZE_PROOF_S056_20260830.md`.)
+> **Phase/entanglement/linear combination (S057)**: `[P]` phase = the translation gauge
+> (relative-phase physicality = gauge invariance, banked); **entanglement = the carry** —
+> the exact Pauli-group extension `0 → ℤ/4 → P → 𝔽₂^{2n} → 0` (phases = the quadrature
+> tower, commutator = symplectic form) is the frame where B40's Arf flag was always right;
+> **linear combination = the fermionic reading** — words are Slater states, `e_j` =
+> `j`-particle amplitudes, **set-land = Pauli exclusion**. `[T]` the canonical quadratic
+> refinement: `W̃(k⊕k′) = W̃(k)+W̃(k′)−2W̃(k∧k′)` — the meet is the polarization (Pauli
+> phase function; 302/302). `[M-null, owned]` `W̃ mod 4` splits ~53/47 on the open set —
+> not an invariant; each digit layer is the phase function of the layer below (why
+> refinements recur), the detection lives in the tower.
+> (`notes/PRIZE_PROOF_S057_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
