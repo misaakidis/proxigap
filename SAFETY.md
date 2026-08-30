@@ -301,6 +301,20 @@ Sq¹ → the digit-raise `β`) and every statement-level object re-based to ring
 convolution couples shifts at ruler depth `n/2`, against the twin-free vanishing meet at depth
 `n` — two adjacent bands, one equation, the ruler between them.
 
+**The cryptographic mirror** `[D — S034, symbolic]`: the hash/signature schemes over smooth
+domains (SWIFFT, Falcon, Dilithium, WOTS) live in exactly our rings, and the map is exact —
+**encoding vs hash is the splitting of the prime**: at odd `p ≡ 1 (2n)` the ring splits
+completely (NTT) and the invariant's question decomposes into per-slot collisions (compression
+regime; the spread numerals are slot-collision engineering; only `δ*` arithmetic survives); at
+`p = 2`, total ramification = one indivisible slot (injective regime; collisions must not
+exist) — Theorem A/B = the two splitting regimes, and TIV is the **vanishing-slot problem** of
+ideal-lattice hashes (importing the worst-case-vs-structured caveat already fenced in
+THE_PROOF). **The sign word is a one-time key**: the phase spends it (the solved first order =
+the revealed key material), the kill asks a spent key to sign again — one-time-ness =
+the gauge budget = one-more-carry; twins are the key-reuse anomaly (a doubled cell is a second
+key share). Degree separation (Poseidon-style) = the quadratic verdict, met as a theorem. The
+exit in crypto terms: *the protocol never becomes a hash at the ramified place.*
+
 **The mirror decomposition** `[D — S033, symbolic]`: for twin-free `S` the complement splits
 canonically — **`R = ι′S ⊔ π^{-1}(E₀)`**, the mirror (half-shift) plus the empty pullback — and
 the decomposition *exists exactly because* `S` is twin-free: **the first move that consumes (T)
