@@ -206,6 +206,20 @@ class** along `0 → ℤ/2 → ℤ/4 → ℤ/2 → 0` in the gauge complex — t
 Bockstein; develop the `Sq¹`-calculus of the defect (derivation + Leibniz + `Sq¹∘Sq¹ = 0`)
 as the replacement for Witt bookkeeping.
 
+**The Sq¹ calculus** `[D — S013, symbolic]`: digit rules — `digit₁(x+y) = x₁+y₁+x₀y₀` (additivity
+defect = cup), `digit₁(xy) = x₀y₁+x₁y₀+μ(x₀,y₀)` (`μ` = the multiplication cocycle, the algebra
+avatar of `i²=−1`). Consequences: **two digits suffice = `Sq¹∘Sq¹ = 0`** (the banked reduction's
+one-symbol reason); the kill class = `μ` **evaluated along the phase equation** (S011's
+factorization chain, arrows named); **`β(εx) = ε(βx) + x·ιx`** — the fold and the Witt-raise
+commute exactly up to the **deck norm**, the structural content of R692's refutation, with the
+lead *γ = the norm term of the phase data* (explains γ-folds-away and γ-on-sets in one formula).
+**Verdict `[D]`: the exit invariant is quadratic (Arf-type)** — `γ, Q` are `e₂`-refinements, so
+every linear certificate family (ε, orbit sums, classes, norms — the whole measured-partial arc)
+was a linear probe of a quadratic invariant and is *structurally* condemned to partiality; the
+rank test is complete because coset-membership is quadratic-complete; the Tucker genre is Arf's
+combinatorial face. Open task, sharply posed: exhibit the symplectic space + quadratic
+refinement whose **Arf invariant is the exit bit**, starting on the bottom front.
+
 **The twin law** `[D — S005, symbolic]`: layer 0 in final form — no-injective-descent ⟺ **every
 all-even set contains a top-bit twin pair `{a, a+n/2}`** ⟺ `σ₃(f) = f³ + f·∂(f)` (`∂` = the
 convolution-square carry, full group ring) has no twin-free solutions; the spine equation is the
