@@ -1070,13 +1070,14 @@ digits; **the exit**), and one open link:
 > (`notes/PRIZE_PROOF_S069_20260830.md`.)
 > **The visibility filtration (S070)**: `[T]` lift-detection ⟺ `fold(Rk) ∉ im A′(Y)` — the
 > three layers are **intrinsic** (how far the obstruction is visible: shadow / this scale's
-> ring / this scale's support). `[M — 12,288/12,288]` **the containment law = the
-> absorber-shadow lemma**: ring-absorbable at `Z` ⟹ the absorber's shadow lies in
-> `𝔽₂^{occ(Y)} + ker Ψ_Y` (off-support it looks like a kernel element; equivalence by the
-> source lattice theorem + Fredholm). Derivation frame: the k-weighted band cascade
-> `fold(R_Zk) = R₂^Y(k) + P^Y(k,β′) + M^Y(k,β′)`. The induction = three named lemmas
-> (recursive `[T]` / ring pairing / phantom source), glued by the absorber-shadow lemma,
-> from the enumerated base. (`notes/PRIZE_PROOF_S070_20260830.md`.)
+> ring / this scale's support). ~~`[M — 12,288/12,288]` **the containment law**~~
+> **[X-as-universal — S075 correction]**: ring-absorbable ⟹ fold absorbed FAILS on the
+> doubled stratum (`e₁ = 0`; 1,024 counterexamples, 64 on basis vectors) and holds
+> zero-exception on the `e₁ ≠ 0` stratum (160 states); the absorber-shadow lemma is
+> re-scoped to the interacting stratum. Derivation frame (verified `[T]` at S075): the
+> k-weighted band cascade `fold(R_Zk) = R₂^Y(k) + P^Y(k,β′) + M^Y(k,β′)`. The induction's
+> layers overlap favorably (exceptions are shadow-detected); the engine's obligation is
+> the union, not the partition. (`notes/PRIZE_PROOF_S070_20260830.md`, corrected.)
 > **The wave equation (S071) `[P — symbolic round; asserts queued, not run]`**: fold is a
 > ring homomorphism, so **`fold∘Ψ_Z = Ψ_Y∘fold`** (projection identity in ring form);
 > `Ψ(ε_Yx) = ε_Y·Θ(x)` (the comb kills the Frobenius term); the absorption splits exactly
@@ -1136,6 +1137,20 @@ digits; **the exit**), and one open link:
 > (MDS), classical-radius decode, canonical/audit utilities — the exit theorem touches
 > exactly one thing, fold-as-commitment. `CRYSTALLINE.md` gains §4½.
 > (`notes/PRIZE_PROOF_S074_20260830.md`.)
+> **The queue runs (S075) `[T ×2, X ×2, M]`**: the S071 chain is **verified in full** —
+> column identity, state split, tower equivariance, comb intertwine, block equations with
+> the six-term `𝒞`, certificate recursion **with the dimension formula exact**, and the
+> k-weighted cascade: zero failures on all 544 tower states (`[P] → [T]`). The S072
+> stabilizer tableau is **verified** (550 states, 5,118 generators, 11.4M phase checks,
+> zero failures: `[P] → [T]`). **Refuted as universal (owned)**: S070's containment law
+> and S069's `phantom ∩ lift-detected = ∅` — 1,024 counterexamples, **all on the doubled
+> stratum** (`e₁(Z) = 0`, `Ψ = Θ`, the interaction absent), zero on the `e₁ ≠ 0` stratum:
+> **the interaction term is load-bearing for the absorber-shadow law**; exceptions are
+> shadow-detected (favorable). Exact completeness fails on 248/544 states (both strata) —
+> the S071 sufficient condition is strictly not necessary; the glue's true mechanism on
+> the interacting stratum is finer and open. Correction banners on S069/S070; harnesses
+> `s071_absorber_shadow.py`, `s072_tableau_check.py`, `s071b_forensics.py`.
+> (`notes/PRIZE_PROOF_S075_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
