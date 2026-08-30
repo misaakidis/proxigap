@@ -263,6 +263,17 @@ twist"); the symplectic quotient is by radical flats only. Backlog §8.16: the f
 tests (radical = flats; twin-splitness; isotropy; affine-linearity; the basepoint), each cheap
 and each cleanly falsifying one lemma.
 
+**S017's execution** `[D — symbolic]`: the datum is a **relative** quadratic refinement (the
+phase stratum is not Δ-closed; the polar identity carries explicit digit-0 cups that die on the
+phase locus — construction finished); **the cross-pair case is closed** (a point of one member
+antipodal to a point of the other is a twin of the union — free `ι`-orbit, absorbed by the
+transfer into the hyperbolic summand: the isotropy lemma reduces to the cross-pair-free case);
+**the mixed cloud expands** as `B(S,S′) = γ₂(S)·f′ + γ₂(S′)·f + μ`-shift-coincidences (all
+column-shaped) — isotropy = *one gauge-membership of three named terms*; **the radical lemma's
+route**: `B(x,\{c\})` is the pair-digit of `x` read at `c` — a column — so radical ⟹ pair-digit
+⊥ every position ⟹ (triangularity) zero ⟹ `F` pure gauge ⟹ flat, with two flagged gaps
+(off-phase cups; the Leibniz-completeness inference). Asserts appended to §8.16.
+
 **The twin law** `[D — S005, symbolic]`: layer 0 in final form — no-injective-descent ⟺ **every
 all-even set contains a top-bit twin pair `{a, a+n/2}`** ⟺ `σ₃(f) = f³ + f·∂(f)` (`∂` = the
 convolution-square carry, full group ring) has no twin-free solutions; the spine equation is the
