@@ -301,6 +301,17 @@ Sq¹ → the digit-raise `β`) and every statement-level object re-based to ring
 convolution couples shifts at ruler depth `n/2`, against the twin-free vanishing meet at depth
 `n` — two adjacent bands, one equation, the ruler between them.
 
+**Five routes for the exit** `[D — S029, symbolic]`, ordered: (1) **ν-equivariance at mod 4** —
+generalize the horizon proof (the only all-conductor closure): the invariant is the ν-odd part;
+fixed locus Lucas-rigid; twin-freeness controls the orbits; (2) **the exact-layer squeeze** —
+(a) prove the *exact* twin law from the vanishing-sum theorem (likely quick, valuable alone),
+(b) assess whether ruler-quantization forbids depth profiles between one digit and all digits
+(risk: (b) may be false); (3) **the up-set/Kummer ladder** — derive the up-set product rule
+(coalgebra up to carries), run `k = 3n/2`; (4) **the two-ruler squeeze** — the twin-column
+identity between depths `n/2` and `n`; (5) **the transport closure** — the anchor-law template
+(boundary-block extraction, a computed round). Recommendation: 2(a) immediately, then Route 1
+as the main line, 3 as the mechanical fallback.
+
 **Safety is TIV at the ramified prime** `[D — S028, symbolic; corrects S015 §1's object]`: the
 invariant is **`e₃(U)` itself** (`A(𝔠)`, the anti-periodized count vector — no norm formula
 needed): safety(3) = `4 ∤ A(𝔠)` given the phase; TIV = `p ∤` its values — **one divisibility
