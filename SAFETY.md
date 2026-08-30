@@ -301,6 +301,18 @@ Sq¹ → the digit-raise `β`) and every statement-level object re-based to ring
 convolution couples shifts at ruler depth `n/2`, against the twin-free vanishing meet at depth
 `n` — two adjacent bands, one equation, the ruler between them.
 
+**The mirror decomposition** `[D — S033, symbolic]`: for twin-free `S` the complement splits
+canonically — **`R = ι′S ⊔ π^{-1}(E₀)`**, the mirror (half-shift) plus the empty pullback — and
+the decomposition *exists exactly because* `S` is twin-free: **the first move that consumes (T)
+instead of forgetting it** (the forgetting no-go circumvented, not violated). Substituting: the
+mirror's triples die by the all-even hypothesis itself (`t(ι′S) = c(S)`-shifted `≡ 0`); the
+mirror's adder is the cube defect (`D(ι′S) = (f³+σ₃f)`-shifted); the pullback terms have
+spine-type avatars in `E₀` = the shadow's complement; cross terms structured. Combined with the
+cube equation: **`f·∂f ≡ Φ(πS)`** — the criminal's pair-cloud convolution equals a closed-form
+functional of its own shadow — the first genuinely (T)-aware system. Owed: exact coefficients +
+asserts (the S024/S025 discipline). S034: does the shadow-forced pair-cloud rigidity, run
+against the sieve and the strict shadow-mass gaps, leave any room?
+
 **The descent, run honestly** `[D — S032, symbolic]`: the naive double complement is circular
 (owned); the pair-sum of the complement equation reassembles to **coherence** — the equation
 passes its structural audit, and fold-shaped moves extract nothing more (the forgetting no-go
