@@ -301,6 +301,18 @@ Sq¹ → the digit-raise `β`) and every statement-level object re-based to ring
 convolution couples shifts at ruler depth `n/2`, against the twin-free vanishing meet at depth
 `n` — two adjacent bands, one equation, the ruler between them.
 
+**Pascal is the tensor power of one merge** `[D — S026, symbolic]`: the digit transform =
+`[[1,0],[1,1]]^{⊗κ}` (Lucas) — triangularity is per-level, the ultrametric is the induced
+filtration, the antichain mod 2 = invertibility of a tensor product of invertibles. **Digits are
+the Merkle transcript** (`d_k` = subtree aggregation along path `k`; the trace = the digits).
+**Why the two digits differ**: digit 0 = the tree's *values* (the merge is linearly invertible —
+the phase theory is complete), digit 1 = the tree's *meets* (`a ∧ b`, the carry of one merge —
+the single nonlinearity; the root's meet has no absorber above: one-more-carry as tree
+geometry). **The meet-sum formula**: `digit₁(Σ bits) = Σ_{nodes}(left₀ ∧ right₀)`,
+tree-independent — **the kill class is a Merkle sum of meets, one per merge of the build**
+(assert owed vs the R700 expansion). Open statement in meet language: *the per-node meets of a
+pair-free cloud cannot be gauge-summed to zero at every class*, root meet as pivot.
+
 **The Hadamard correction** `[X/P — S025, symbolic; corrects S013 §3, S014 §2, S024 §§2–3]`:
 `digit₁(x+y) = x₁+y₁+x₀ ∧ y₀` — the cross term is the **meet**; the commutator is the
 **meet-norm** `g ∧ x^h g`, zero on sections; hence **`F = fold(D)`**, the fold of the
