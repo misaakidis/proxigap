@@ -301,7 +301,16 @@ Sq¹ → the digit-raise `β`) and every statement-level object re-based to ring
 convolution couples shifts at ruler depth `n/2`, against the twin-free vanishing meet at depth
 `n` — two adjacent bands, one equation, the ruler between them.
 
-**The bottleneck dissolves** `[D — S024, symbolic]`: **two decks** — the shift `ι = x^n·` (a
+**The Hadamard correction** `[X/P — S025, symbolic; corrects S013 §3, S014 §2, S024 §§2–3]`:
+`digit₁(x+y) = x₁+y₁+x₀ ∧ y₀` — the cross term is the **meet**; the commutator is the
+**meet-norm** `g ∧ x^h g`, zero on sections; hence **`F = fold(D)`**, the fold of the
+count-excess digit — no norm term, no single indicator. Standing closed form:
+**`F = fold(digit₁(E₁E₂ + E₁³ + 3σ₃E₁))`** (the R700 identity's second digit, expanded into
+μ-convolution-carries + Hadamard corrections — multi-term, every term a named ring object);
+safety = this `F ∉` the gauge image, one membership. Section-independence survives
+(`fold∘ε ≡ 0`); the next simplification must come from structure in the μ-terms, not a shortcut.
+
+**The bottleneck dissolves** `[D — S024, symbolic; §§2–3 retracted S025, §1 stands]`: **two decks** — the shift `ι = x^n·` (a
 module map; twins) vs the negation `ν = σ_{n+1}` (the ring involution; signs) — were conflated;
 correcting this, `N(Y) = x^n·Y²` and a section change adds `x^n(εZ)² = 0`: **the norm is
 absolutely section-independent (Frobenius + `ε² = 0`), the S014 quotient ideal is zero, the
@@ -694,6 +703,7 @@ Three fronts, ordered: the bottom 576 (pure Kummer), the middle (derive `L_j`), 
 | S006 | S004's dichotomy conjecture (solvable ⟹ flattenable, multiset scope) — 61 counterexamples at `16→32` despite holding exhaustively at `8→16`; with it the **multiset**-scope γ-fold lemma. Set scope (the alternating lemma) stands, 0 violations. |
 | S021 | S020 §3's splice WLOG — **the shadow tower is canonical**, there is no splice freedom on a single criminal; survives only as cross-criminal transport. The localization stands, cleaner and tower-free: *no twinned all-even set is solvable* ⟺ the Witt escape `\mathrm{Witt}(c^*) ∉ im(A_W)` at one doubled-cell state with an alternating solver. |
 | S024 | The **two decks** conflation (shift `ι = x^n·`, a module map, vs negation `ν = σ_{n+1}`, the ring involution) running through S007–S017's homological language — repaired; Tate/transfer blocks (permutation action) sound; S013/S023 re-verify; S014's "gap" was an artifact and its quotient ideal is **zero**. |
+| S025 | **The Hadamard cascade**: the digit-sum cross term is the coefficientwise meet, not a ring product. Retracted: S013 §3's commutator-as-convolution-norm (correct: `[β,ε](g) = g ∧ x^h g`, **zero on sections**) and its γ-lead; S014 §2's `N(Y)` formula; S024 §2's `kill = x^nY²` and §3's single-indicator approach. Standing: `F = fold(D)` (the count-excess digit), the R700 μ-expansion as the closed form, S023 in full, the two-decks audit, S019–S022's architecture. |
 
 ---
 
