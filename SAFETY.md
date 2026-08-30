@@ -909,6 +909,16 @@ digits; **the exit**), and one open link:
 > (ten structured families all ≤ 80/390; with S049's nulls: no fixed functional shape
 > carries the engine — the proof must be transport or pairing-nondegeneracy).
 > (`notes/PRIZE_PROOF_S052_20260830.md`, `experiments/s052_gap_coordinates.py`.)
+> **The gap-level theorem (S053) `[T]`**: `v(Rk) ∈ G(Z)` ⟹ `[Rk] ≠ 0` — **76% of all odd
+> kernel vectors closed by theorem** (210,336/276,384 at full scope). Level-1 package `[T,
+> 390/390]`: `v(c(x)) ≥ 2` always and the coboundary always supplies depth 2 (why 2 is never
+> a gap — derived); `1 ∈ D ⟺ v(e₂+1) = 1 XOR v(e₁) = 1`; the level functionals are the
+> up-set winding parities `digit_d(Rk) = ⟨ρ_d, k⟩` (Merkle-path functionals; verified
+> 276,384/276,384 at d = 1). **The refined open set `[M]`: leading depths ≡ {2,4} mod 8
+> only** (two active depths per octave; the odd-depth law: odd `v(Rk)` always lands on a
+> gap) — the cascade's entry is always through the coboundary's depth-2 supply: the open
+> core = the depth-2 cascade = `⟨3⟩`-orbit arithmetic after a `c(x)`-absorption.
+> (`notes/PRIZE_PROOF_S053_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
