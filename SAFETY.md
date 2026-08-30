@@ -1058,6 +1058,16 @@ digits; **the exit**), and one open link:
 > **orthogonal to the detection question**: the theorem lives in the `R`-vs-image
 > alternative, not in kernel-only invariants (twelfth confirmation of the stable core).
 > (`notes/PRIZE_PROOF_S068_20260830.md`.)
+> **The transport opens (S069)**: `[T]` **certificates lift by periodization** (the
+> certificate tower is nested, 544/544; lifted certificates test the folded winding) and
+> **detection descends** (`[fold R_Zk] ≠ 0` at the shadow ⟹ `[R_Zk] ≠ 0` at `Z` — the
+> projection identity). `[M]` scale-locality FAILS (88/544) — folded windings are usually
+> visible below: the downward channel fires. **The three-layer filtration** (zero-exception
+> law: `phantom ∩ lift-detected = ∅`): lift-fed (12,032, recursive) ⊂ ring; ring-new
+> (8,960, this scale's Kummer certificates); phantom (12,288, this scale's virtual pairs).
+> The induction per octave: (i) recursive layer by hypothesis; (ii) ring-new by the
+> twisted-norm pairing; (iii) phantom by the source lattice — base enumerated `[T]`.
+> (`notes/PRIZE_PROOF_S069_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
