@@ -1,0 +1,246 @@
+==============================================================================
+0.  CALIBRATION: the exact log2 C(n,k) against lgamma and against H2
+==============================================================================
+  n=131       k=65        exact 127.149323   lgamma 127.149323   diff 0.000e+00   n*H2 130.994
+  n=1024      k=512       exact 1018.673900   lgamma 1018.673900   diff 7.958e-13   n*H2 1024.000
+  n=65536     k=32768     exact 65527.674246   lgamma 65527.674246   diff 2.910e-11   n*H2 65536.000
+  n=1048576   k=520193    exact 1048519.530124   lgamma 1048519.530124   diff 1.164e-10   n*H2 1048529.856
+
+==============================================================================
+Q2.  THE EXACT CEILING  (rho = 1/2, n = 2^20) -- the 4095 / 4113 puzzle
+==============================================================================
+    b  budget  s_max refuted    delta*_C <   margin@s  margin@s+1
+  255    list           4111     0.4960794      87.17     -167.85
+  255     mca           4112     0.4960785      87.15     -167.88
+  256    list           4095     0.4960947      71.53     -184.49
+  256     mca           4096     0.4960938      71.51     -184.51
+
+  RECONCILIATION of the two numbers already in the corpus:
+    FirstMoment.lean docstring : 't = 4095', delta*_C < 0.496095
+      = LAST REFUTED surplus, LIST budget eps*|F| = 2^(b-128), b = 256.
+      reproduced exactly in row 3 above.
+    DELTA_STAR_SANDWICH note   : 's* = 4113',  delta* = 0.4960778
+      = FIRST SAFE surplus, MCA budget eps* = 2^-128, b = 255;
+      row 2 gives last-refuted 4112, so first-safe = 4113: exact match.
+    4095 -> 4113 is EIGHTEEN grid steps, and all eighteen are bookkeeping:
+      +16  b = 256 -> 255 (the law sigma* = H2(delta)/b is unchanged);
+      + 1  budget eps*|F| -> eps*: exactly b bits = exactly one step;
+      + 1  last-refuted -> first-safe.
+
+    THE VALUE FOR THE GRAND LIST CHALLENGE AS STATED (budget eps*|F|,
+    b = 255, n = 2^20, rho = 1/2) IS  s* = 4112,  delta*_C <= 0.49607849.
+    For comparison 1/2 - 1/255 = 0.49607843 (0)  -- off by 0.06 grid steps.
+    and       1/2 - 1/256 = 0.49609375  -- the b = 256 ceiling
+    lands on it EXACTLY (s* safe = 4096 = 2^20/256).
+
+==============================================================================
+Q2b. THE CEILING AT ALL FOUR PRIZE RATES  (n = 2^20, list budget)
+==============================================================================
+    rho    b  s* refuted  s* safe  ceiling delta    delta_GV   steps  sigma*.b  H2(delta)
+ 0.5000  255        4111     4112     0.49607849  0.49607861   -0.12   0.99998    0.99996
+ 0.2500  255        3356     3357     0.74679852  0.74679877   -0.27   0.81638    0.81631
+ 0.1250  255        2259     2260     0.87284470  0.87284477   -0.07   0.54960    0.54958
+ 0.0625  255        1407     1408     0.93615723  0.93615680    0.45   0.34241    0.34251
+  'grid steps' = (delta_vol - delta_GV) * n : the offset of the exact
+  integer ceiling from the continuum GV radius, in units of 1/n.
+
+==============================================================================
+Q1.  FULL BALL VOLUME vs THE SINGLE SHELL
+==============================================================================
+  Vol(n,t) = sum_{i<=t} C(n,i)(q-1)^i   vs   shell(n,t) = C(n,t)(q-1)^t.
+  Successive term ratio, going DOWN from the top shell, is
+        C(n,t-j)(q-1)^{t-j} / C(n,t-j+1)(q-1)^{t-j+1}
+              = (t-j+1) / ((n-t+j)(q-1))  <=  x := t/((n-t+1)(q-1)),
+  so                shell  <=  Vol  <=  shell / (1-x)          (x < 1),
+  while ONE GRID STEP of the radius is worth
+        A(t+1)/A(t) = (n-t)(q-1)/(t+1)   =   b + log2((n-t)/(t+1)) bits.
+  The volume can move the integer ceiling only if -log2(1-x) exceeds that.
+
+    rho        t     x = t/((n-t+1)(q-1))   log2 Vol/shell <=  one grid step (bits)
+ 0.5000   520177             1.700354e-77        2.453093e-77              255.0226
+ 0.2500   783076             5.094351e-77        7.349595e-77              253.4396
+ 0.1250   915245             1.185643e-76        1.710522e-76              252.2209
+ 0.0625   981633             2.532728e-76        3.653955e-76              251.1258
+
+  For t <= n/2 and q >= 3 one has x < 1/2, so Vol < 2*shell: the full
+  volume is worth AT MOST ONE BIT, against b bits per grid step.
+  Direct check that the integer ceiling is unchanged by the full volume:
+    rho = 1/2    shell s* = 4111   full-volume s* = 4111    IDENTICAL
+    rho = 1/4    shell s* = 3356   full-volume s* = 3356    IDENTICAL
+    rho = 1/8    shell s* = 2259   full-volume s* = 2259    IDENTICAL
+    rho = 1/16   shell s* = 1407   full-volume s* = 1407    IDENTICAL
+
+  Small-field control, where the shell is NOT the whole story:
+       q      n     k  shell s*  volume s*     
+       2     64    32      None         23   <- differs
+       3     64    32        10         20   <- differs
+       4     64    32        12         18   <- differs
+      16     64    32        11         12   <- differs
+       2    256   128      None         98   <- differs
+       4    256   128        54         77   <- differs
+
+==============================================================================
+Q3.  THE VOLUME OF THE CURVE: area of the open band over all rates
+==============================================================================
+  area under capacity 1-rho          = 0.500000000   (exact 1/2)
+  area under Johnson  1-sqrt(rho)    = 0.333333333   (exact 1/3)
+     [convergence] Simpson m=4001   area_vol = 0.497171660
+     [convergence] Simpson m=20001  area_vol = 0.497171660
+     [convergence] Simpson m=80001  area_vol = 0.497171660
+  area under the volume ceiling      = 0.497171660
+  AREA OF THE OPEN BAND              = 0.163838327
+
+  closed form  1/6 - 1/(2 b ln2) + 1/n - 128/(n b) = 0.163838328
+  discrepancy                                       = 9.998e-10
+  leading term                                      = 1/6 = 0.166666667
+  field correction  1/(2 b ln 2)                    = 0.002828814
+
+  band as a fraction of the whole sub-capacity region: 0.327677   (limit 1/3)
+
+  In the SURPLUS coordinate sigma = 1-rho-delta the same number is the
+  gap between what a proof must supply and what information theory needs:
+    integral sigma_Johnson drho = 0.166666667   (exact 1/6)
+    integral sigma_ceiling drho = 0.002828340   (~ 1/(2 b ln2))
+    INTEGRATED SURPLUS RATIO    = 58.9274   (closed form b*ln2/3 = 58.9175)
+
+==============================================================================
+Q4.  IS THE PRIZE PROOF IN THERE?  The first moment's silence, measured
+==============================================================================
+  log2 A(s) = log2 C(n,k+s) - b*s  is the first moment's lower bound on the
+  worst-case list size.  It beats the budget eps*|F| only while s <= s*, and it
+  beats the TRIVIAL bound (a codeword's own ball has at least one word, so
+  Lambda_max >= 1) only while log2 A > 0.  Those two thresholds are
+        s <= n*H2/b - 1 + 128/b     and     s <= n*H2/b,
+  i.e. 1 - 128/b apart: the first moment is non-trivial on AT MOST ONE grid
+  point of the whole open band.
+
+    rho  grid pts in band  non-vacuous pts   log2 A at Johnson   log2 A at midband
+ 0.5000            213056                0          -5.446e+07           -2.72e+07
+ 0.2500            258788                0           -6.58e+07          -3.285e+07
+ 0.1250            237397                0          -6.013e+07          -3.001e+07
+ 0.0625            195201                1          -4.928e+07          -2.459e+07
+
+  'non-vacuous pts' counts s >= s* with log2 A(s) > 0, i.e. grid points
+  BELOW the ceiling where the first moment still says something better
+  than 'the list is nonempty'.  It is 0 or 1 at every prize rate.
+
+  At the Johnson floor the first moment underestimates the truth by the
+  numbers in column 4 -- tens of millions of bits.  The volume reading
+  fixes the ceiling to one grid step and is silent on the entire band.
+
+==============================================================================
+V001-D.  THE DECODING CURVE IN THE BOOLEAN-RING HYPERPLANE
+==============================================================================
+  The flats V_T = C + Coord_T are indexed by the Boolean ring 2^[n] = {0,1}^n.
+  The decoding curve delta |-> {|T| = delta*n} is, in that ring, the HYPERPLANE
+        sum_i x_i = t = delta*n
+  cutting the cube.  It carries TWO volumes, and they are not the same measure:
+
+    Boolean (counting) volume   C(n,t) / 2^n        <- the lattice points
+    convex (Euclidean) volume   A(n,t) / n!         <- the cube slab
+                                                       t <= sum x_i <= t+1,
+                                       A = Eulerian number (hypersimplex volume)
+
+  Both are probability distributions on t.  Their large-deviation rates are
+        Boolean:  H2(delta) - 1          (Bernoulli(1/2), variance 1/4)
+        convex :  -I(delta)/ln 2         (Irwin-Hall, uniform, variance 1/12)
+  and near delta = 1/2 the convex DEFICIT is exactly THREE TIMES the Boolean
+  one -- the variance ratio (1/4)/(1/12).  Both deficits vanish at delta = 1/2,
+  so the two volumes agree to first order there and the factor 3 is a
+  second-order effect; away from delta = 1/2 it is not.
+
+  Exact check of the two exponents (both -> 0 at delta = 1/2):
+     n    delta   Boolean log2 P/n   convex log2 P/n    ratio
+    64   0.2500        -0.23757138       -0.57432258   2.4175
+    64   0.4062        -0.07716436       -0.10271355   1.3311
+    64   0.4531        -0.05830369       -0.05271722   0.9042
+    64   0.4844        -0.05274652       -0.04032463   0.7645
+   256   0.2500        -0.20481666       -0.58910902   2.8763
+   256   0.3984        -0.04675530       -0.10020014   2.1431
+   256   0.4492        -0.02432732       -0.03438415   1.4134
+   256   0.4805        -0.01799963       -0.01647513   0.9153
+  1024   0.2500        -0.19372064       -0.59037513   3.0476
+  1024   0.4004        -0.03399412       -0.09036585   2.6583
+  1024   0.4502        -0.01236336       -0.02550936   2.0633
+  1024   0.4805        -0.00630116       -0.00756340   1.2003
+  continuum prediction for the same ratio (n -> infinity):
+   delta         (H2-1)         -I/ln2    ratio
+  0.2500    -0.18872188    -0.58954120   3.1239
+  0.4000    -0.02904941    -0.08762740   3.0165
+  0.4500    -0.00722555    -0.02170576   3.0040
+  0.4800    -0.00115446    -0.00346413   3.0006
+
+   delta        H2(d)-1      -I(d)/ln2    ratio
+ 0.49608    -0.00004437    -0.00013312   3.0000
+ 0.49000    -0.00028856    -0.00086572   3.0002
+ 0.45000    -0.00722555    -0.02170576   3.0040
+ 0.40000    -0.02904941    -0.08762740   3.0165
+ 0.25000    -0.18872188    -0.58954120   3.1239
+ 0.74680    -0.18368694    -0.57309556   3.1200
+ 0.87284    -0.45041535    -1.53320256   3.4040
+ 0.93616    -0.65748581    -2.52663745   3.8429
+
+  WHERE THE CONVEX READING WOULD PUT THE CEILING (n = 2^20, b = 255):
+    rho  s* Boolean  s* convex   ratio  displacement (grid steps)
+ 0.5000        4112       4112  1.0000                          0
+ 0.2500        3357       1723  0.5133                      -1634
+ 0.1250        2260       none     n/a                        n/a
+ 0.0625        1408       none     n/a                        n/a
+  The Boolean count is the correct one: the code's supports ARE lattice
+  points of the cube, not points of its convex hull.  At rho = 1/2 the
+  two readings very nearly agree (both rates sit at their maximum 1), and
+  the discrepancy grows fast as the rate drops -- at rho = 1/16 the convex
+  volume of the decoding hyperplane is BELOW 1 per coordinate and the
+  convex reading refutes nothing at all.  So the factor 3 is real but it
+  is a second-order effect exactly where the prize instance sits.
+
+==============================================================================
+V001-E.  THE VOLUMES OF THE CONVEX ISLANDS (do the flats overlap?)
+==============================================================================
+  Each flat V_T = C + Coord_T is a convex island: an affine subspace of
+  dimension k + |T| (MDS => the sum is direct while t <= n-k).  For two of them
+        dim(V_T + V_T') = min(n, k + |T u T'|),
+        codim(V_T n V_T') = min(2s, s + |T \ T'|),      s = n - k - t,
+  so the two islands meet in EXACTLY the product measure q^{-2s} whenever
+  |T \ T'| >= s, and only more-overlapping pairs (|T xor T'| < 2s) clump.
+
+  Write B1 = sum of island measures = C(n,t) q^{-s}  (= the first moment) and
+  B2 = sum over ordered pairs.  Vandermonde gives, exactly,
+
+     B2 / B1^2  =  1 - P + E,
+        P = sum_{i<s} C(t,i)C(n-t,i) / C(n,t)          (clumping pairs)
+        E = sum_{i<s} C(t,i)C(n-t,i) q^{s-i} / C(n,t)  (i=0 term = diagonal)
+
+  E's i=0 term is exactly 1/B1 and the next is smaller by t(n-t)/q, so
+        B2 = B1 + B1^2 (1 - P + O(t(n-t)/q))
+  and Bonferroni gives   B1 (1 - B1/2)  <=  measure(union)  <=  B1 .
+
+    rho      s*      log2 B1         log2 P   log2 (t(n-t)/q)    union/sum
+ 0.5000    4112     -40.8538      -979208.3           -217.00  1.000000000
+ 0.2500    3357     -78.8650      -798766.7           -217.40  1.000000000
+ 0.1250    2260     -28.4564      -536940.7           -218.17  0.999999999
+ 0.0625    1408     102.7558      -333987.8           -219.06 B1>1: covers
+
+  The budget B1 = eps*|F| = 2^127 and the covering threshold B1 = 1 are
+  128/b < 1 grid steps apart, so the challenge ceiling and the covering
+  threshold are the same grid point or adjacent ones (at rho = 1/16 the
+  first admissible radius already has B1 = 2^102.8 > 1: the flats cover,
+  and the list budget tolerates it).
+  P is smaller than 2^-300000 everywhere and
+  the first correction to independence is 2^-217.  So the union of the
+  C(n,t) islands has the measure the FIRST MOMENT says it has: the
+  covering threshold is NOT a union-bound artifact.  The same numbers
+  give E[Lambda^2] = E[Lambda] + E[Lambda]^2 (1 - P + O(t(n-t)/q)), i.e.
+  Moments.paley_zygmund pins Pr[Lambda > 0] = B1/(1+B1) two-sidedly.
+
+  Below the ceiling the islands are thin AND essentially disjoint:
+    rho      delta        log2 B1   covered fraction
+ 0.5000   0.292893     -5.446e+07       2^-5.446e+07
+ 0.5000   0.400000     -2.572e+07       2^-2.572e+07
+ 0.5000   0.450000     -1.233e+07       2^-1.233e+07
+ 0.5000   0.490000     -1.626e+06       2^-1.626e+06
+ 0.5000   0.496078         -40.85           2^-40.85
+
+  So on the whole open band the arrangement covers a 2^-5e7 fraction of
+  the space and the islands are pairwise independent.  Nothing in the
+  volume -- Boolean, convex, or island-by-island -- sees the worst-case f.
