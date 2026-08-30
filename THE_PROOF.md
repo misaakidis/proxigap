@@ -378,7 +378,10 @@ iff `γ` = the numeral, agreement `k+m = κ+(a^*−1)`, radius just above `δ^*`
 degree count** (`x^k` agrees with no codeword on `> k = ρn` points). The attack half is three
 paragraphs; its only prime input is numeral distinctness mod `p`.
 
-**Open, and the only opens:**
+**Open, and the only opens:** *(Supersession note, S041 2026-08-30: the closing "distance"
+sentence below understates item 3 — a retracted extremality claim with unwritten replacements
+is mathematics, not writing — and the operative statement of the safety gap is SAFETY.md §7 /
+THE_PROTOCOL.md §9 / PRIZE_GRAPH.md, per the reading rule "a later statement always wins.")*
 1. **The safety residue** — *does `p` divide the norm of a flat-ish ternary vector of weight
    `≥ 16` (effectively `≈ 29`) at rank 128?* A finite, low-density lattice question about **one
    named prime**. The general theorem is blocked for the two principled reasons above, so the

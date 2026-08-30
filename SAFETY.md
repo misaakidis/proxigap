@@ -795,6 +795,17 @@ digits; **the exit**), and one open link:
 > the kill class's first odd digit lands outside the collapsed image (Tate form:
 > `F ∉ im(A)+im(1+ι)`); measured exits 576 (bottom, `L = 0` — two Kummer counts not both even) /
 > 64 / 16 at `h = 32`; the twin law is its mod-2 shadow.
+> **Sharpened (S041) `[M — all 700, three conductors]`: every member exits at the FIRST fold** —
+> `fold¹(F) ∉ L₁` always, `L₁ = im A_{h/2}(πS)` in closed form (S040); the 16/64/576 spectrum is
+> the *persistence depth* (exits form intervals from the first fold: persistence 1 = the 16
+> mass-10 spine members, 2 = 64 = 48 mass-18 + 16 mass-26, 4 = 576 incl. all 16 mass-6). The
+> one-level form **"`fold(F) ∉ im A_{h/2}(πS)` on every phase member" is the campaign's central
+> target** — one fold, closed-form image.
+> *Disambiguation (S041, audit defect 1): "kernel window" names two objects — R625's window
+> theorem (`ρ ≡ 3β mod 2^a`, address classes; proved on the classified menu ONLY, hence circular
+> for completeness) and S035's `dim ker A ∈ [2,7]` (sign-word dimensions). §10½ item 2's
+> "free leverage" conflated them and is retired (audit findings A–C; `Ψ(V_S) = im(A)` verified
+> identically on all 700 — S010's "no Ψ in the load path" is a renaming, owned).*
 The rethink **removes from the load path**: the γ-side (the ladder runs on `F` directly —
 S004–S006's γ-arc is explanation, not dependency), the classification (binding needs only the
 vs-zero branch empty; the census *count* stays load-bearing only on the mod-p/δ\* budget side),

@@ -135,13 +135,17 @@ outside** the identity calculus. The campaign's instruments are graded by that c
 ledger/shallow-point/clustering results (S037–S038) *are* outside inequalities (they consume
 the support's ruler profile); so is any counting statement.
 
-**The named unexploited joint** (Wave-0 finding, assigned to Wave 1 as item 5): SAFETY §10½'s
-"kernel window theorem `[T]`" — `dim ker Ψ` **is** the builder's branching factor — has never
-been run against §7's own named template (round-by-round soundness / the defect-growth law:
-defect zero at the root, each increment paid at its level). An exact description of the kernel
-classes is directly a bound on how many children a node can have — **the quantitative half of
-round-by-round soundness**, proved but unused. This is the only place in the ledgers where a
-proved result meets the open link's named template without ever having been joined.
+~~**The named unexploited joint**~~ **KILLED (S041 audit, findings A–C)**: "kernel window"
+names two objects (R625's address-class window vs S035's `dim ker A`); R625's theorem is
+proved only on the classified menu — using it for completeness is circular; and
+`Ψ(V_S) = im(A)` identically (verified, all 700), so the Ψ frame was renamed, not removed.
+**Replaced by the one-fold target (S041)**: every member measured exits at the FIRST fold —
+the central statement is now `fold(F) ∉ im A_{h/2}(πS)` on phase members, with the image in
+closed form (S040's profile table) and the 16/64/576 spectrum reinterpreted as persistence
+depth. Survivors of the audit's redirect route: the shallow-point confinement (a)–(b) and
+GAP 1's row-realization repair; its (c)–(f) tail was refuted by membership checks (S041 —
+four size-coincidences killed in one round). New named target: prove `|ker ψ| = 2^{3κ−4}`
+(the spine-count mechanism; graded ruler cascade = S040's Lucas machinery).
 
 ## 6. Fences (campaign-wide)
 
