@@ -1,0 +1,95 @@
+==============================================================================
+V007-A  THE FACTORIZATION AND THE TWO LINEAR FORMS, VERIFIED EXACTLY
+==============================================================================
+     n   m       p   configs   E_T = G(z^2)D(z)   condition form   certificate form
+    16   4    5009      1820                 OK               OK                 OK
+    16   6    5009      8008                 OK               OK                 OK
+    32   4    5153     35960                 OK               OK                 OK
+    32   6    5153    906192                 OK               OK                 OK
+
+==============================================================================
+V007-B  (C3) THE t=1 THEOREM: cert = g_{i+1}, independent of U
+==============================================================================
+     n   m   j  |F_j n t=1|  cert = g_{i+1}?  #distinct cert  in mu_n?
+    16   6   3          240              YES               4       YES
+    32   6   3         2912              YES               8       YES
+    64   6   3        27840              YES              16       YES
+
+==============================================================================
+V007-C  (C3) RE-DERIVING CHAIN B20 -- including its two banked numbers
+==============================================================================
+    |F_j n {t=1}|  =  |F^(h)_i(m/2-1)|  *  4 * C(h - m/2 + 1, 2)
+
+     n   m   j   i   level-down (h,m/2-1,i)  |F down|  4*C(h-m/2+1,2)  predicted  banked/measured
+    16   6   3   1                (8, 2, 1)         4              60        240  240 = CHAIN B20
+    32   6   3   1               (16, 2, 1)         8             364       2912                -
+    32  14   7   3               (16, 6, 3)       392             180      70560 70560 = CHAIN B20
+
+==============================================================================
+V007-D  (C3) THE IMAGE RECURSION:  cert(t=1) = the LEVEL-DOWN image
+==============================================================================
+    Bad^(n)_j  contains  Bad^(h)_i(m/2-1)   -- and at m/2-1 = 2 that
+    level-down certificate is a product of two roots of unity, hence
+    lands in mu_h.  This is why V006 found the fat values inside mu_n.
+
+     n   m   j   level-down image  predicted size   V006 measured |Bad n mu_n|
+    16   6   3 {-u^2 : u in mu_8}               4                            4
+    32   6   3 {-u^2 : u in mu_16}               8                            8
+    64   6   3 {-u^2 : u in mu_32}              16                           16
+
+==============================================================================
+V007-E  (C2) THE DEEP-VANISHING FIBRE, IN CLOSED FORM
+==============================================================================
+  If g_i = g_{i-1} = ... = g_{i-t+1} = 0 then the condition is identically
+  satisfied and cert = g_{i+1} for every admissible U.  So ONE value absorbs
+        N(t) = C(h - m/2 + t, 2t) * 4^t
+  configurations at carry grade t.  Evaluated at the instances V006 measured:
+
+     n   m   t  C(h-m/2+t, 2t)      4^t         N(t)   V006 fat-fibre t=1 part
+    16   6   1              15        4           60               60 measured
+    16   6   2              35       16          560                          
+    16   6   3              28       64         1792                          
+    32   6   1              91        4          364              364 measured
+    32   6   2            1365       16        21840                          
+    32   6   3            8008       64       512512                          
+    64   6   1             435        4         1740                         -
+    64   6   2           31465       16       503440                          
+    64   6   3          906192       64     57996288                          
+
+==============================================================================
+V007-F  THE MASTER IDENTITY: condition and certificate are complementary
+        parity coefficients of ONE element of fixed NORM
+==============================================================================
+  Split the locator by parity, E_T(z) = P_e(z^2) + z P_o(z^2).  Since
+  E_T = G(z^2) D(z) and D(z) = A(z^2) + z B(z^2),
+
+        P_e = G * A ,     P_o = G * B ,
+
+  so the two forms of V007-A are single coefficients of the two polyphase
+  components:
+
+        CONDITION    [y^i]   P_o(y)  =  0
+        CERTIFICATE  [y^{i+1}] P_e(y)  =  +- cert
+
+  and multiplying E_T(z) by E_T(-z) gives the NORM IDENTITY
+
+        P_e(y)^2  -  y * P_o(y)^2  =  V_Tbar(y) := prod_{i in T} (1 - w^{2i} y)
+
+  -- the FOLDED locator.  So (P_e, P_o) is one element of the quadratic ring
+  F[y][sqrt y] whose norm is the fold of T, and the prize reads one coefficient
+  from each of its two components.  The fold map T -> Tbar has fibres of size
+  exactly 4^t (each of the 2t unpaired points may be replaced by its antipode,
+  a full cell cannot), the norm is CONSTANT along a fibre, and the certificate
+  is what varies -- which is exactly the sign-word geometry of the S lane.
+
+     n   m   configs   P_e = G*A, P_o = G*B  norm identity  fold fibre = 4^t
+    16   4      1820                     OK             OK                OK
+    16   6      8008                     OK             OK                OK
+    32   6    906192                     OK             OK                OK
+
+  So the geometry is: X_{n,m} = the monic degree-m divisors of x^n - 1
+  (a set of C(n,m) points in coefficient space A^m); F_j is a COORDINATE
+  HYPERPLANE SECTION of it; cert is a COORDINATE PROJECTION; the fold is
+  the squaring map, its fibres are sign torsors {+-1}^{2t}, and the norm
+  Pe^2 - y Po^2 is the invariant of a fibre.
+DONE
