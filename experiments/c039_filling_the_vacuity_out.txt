@@ -1,0 +1,232 @@
+
+==============================================================================
+A. WHY IT IS VACUOUS -- a degrees-of-freedom count
+==============================================================================
+
+  The vacuity is not bad luck and it is not a gap in effort.  It is forced by a
+  count that takes three lines.
+
+    THE PHYSICS SIDE HAS ONE NUMBER.  C038's table: every horizon quantity --
+    area, entropy, radius, mass, energy, temperature, evaporation time -- is a
+    POWER of one length scale.  Fix any one and all the others follow with no
+    freedom.  So a horizon presents exactly ONE independent dimensionless datum.
+
+    THE MODEL SIDE HAS ONE PARAMETER.  The crystal is mu_{2^v} inside F_p with
+    p = c*2^v + 1, and c is determined by v (least odd making it prime).  So the
+    model has exactly ONE free parameter, v.
+
+    ONE IN, ONE OUT.  Fitting the single parameter to the single datum exhausts
+    both.  Nothing is left over to be predicted, and no amount of care in the
+    fitting changes that.
+
+  >>> SO C038's "ZERO BITS" WAS NOT A MEASUREMENT OF THIS PARTICULAR CHAIN'S
+      WEAKNESS.  It is the maximum any chain of this shape can score.  Any
+      repair that keeps one parameter and one observable will score zero too.
+      That is what has to change. <<<
+
+
+==============================================================================
+B. THE CRITERION -- a one-parameter model predicts by ELIMINATION
+==============================================================================
+
+  How does a one-parameter theory ever predict anything?  By computing TWO
+  observables from the one parameter and then eliminating it:
+
+      X = f(v)  and  Y = g(v)      =>      Y = g(f^{-1}(X))
+
+  The relation between X and Y contains no parameter.  It is testable, it can
+  fail, and it is the ONLY way a one-parameter model produces content.  Every
+  successful example in physics has this shape -- one parameter, many
+  observables, and the relations among them carry the theory.
+
+  MEASURED AGAINST THAT, the programme's position is exact and unflattering:
+
+      observables the model computes from v : ONE  (the horizon's bit count)
+      independent relations available       : ZERO (you cannot eliminate a
+                                              parameter from a single equation)
+
+  >>> SO THE QUESTION "WHAT WOULD MAKE IT PREDICT SOMETHING" HAS A SINGLE
+      ANSWER, AND IT IS NOT A MATTER OF TASTE: A SECOND OBSERVABLE COMPUTED FROM
+      THE SAME v.  Nothing else qualifies.  Better precision on the first does
+      not; a cleaner derivation of the first does not; a prettier
+      reformulation does not.  Cells C, D and E are the three places a second
+      one could come from. <<<
+
+
+==============================================================================
+C. ROUTE A -- the multiplier, the model's only spare information
+==============================================================================
+
+  There IS one place the model carries information beyond the scale.  Given v,
+  the multiplier c is fully determined -- least odd c with c*2^v+1 prime -- and
+  it is NOT a function of the magnitude of v in any smooth sense.  It is
+  arithmetic, and arithmetic is exactly what a power law cannot mimic.
+
+  How much information is that?  Measure the entropy of the c(v) distribution:
+
+      depths sampled                      600
+      distinct multipliers                229
+      Shannon entropy of c(v)             7.30 bits
+      most common multipliers             15(x15), 3(x15), 9(x14), 7(x14), 81(x13)
+      c at the measured depth v = 407      27
+
+      >>> SO THE MODEL HAS ABOUT 7 BITS OF SPARE, GENUINELY UNFITTED
+          INFORMATION, sitting in the multiplier.  It is the only thing in the
+          whole construction that v determines and that is not a power of the
+          scale.  If any measured dimensionless quantity could be identified
+          with c, the programme would deliver 7 bits of prediction -- which
+          would be its first. <<<
+
+      WHAT IT WOULD TAKE, precisely, and this is a specification and not a hope:
+      a rendering map for c meeting R165a3's rule as amended by C024 -- BOTH
+      observable halves exhibited (what observable IS c, and what observable is
+      its parameter) AND the unit bridge.  The rendering-map gate stands at 0
+      passes in more than 20 invocations.  Nothing about c makes it likelier to
+      pass than its predecessors; what makes it worth the attempt is that it is
+      the ONLY candidate with unfitted information behind it.
+
+
+==============================================================================
+D. ROUTE B -- saturation already predicts, and already FAILS
+==============================================================================
+
+  And here is the round's main finding, which was hiding inside C032.
+
+  C032 derived saturation: holography is an equality, so the boundary register
+  equals the boundary's content exactly,
+
+        2^v  =  S_dS / ln 2
+
+  For that to hold with v an integer, log2(S/ln2) MUST BE AN INTEGER.  That is a
+  PREDICTION -- sharp, parameter-free, and about a quantity we measure.  Test it:
+
+
+      log2(S_dS/ln2) measured    = 407.4712  +- 0.0140
+      nearest integer            = 407
+      distance from an integer   = 0.4712
+      in units of the error bar  = 33.7 SIGMA
+
+  >>> THE SATURATION PREDICTION IS REFUTED AT 34 SIGMA.  The measured horizon
+      entropy is not a power of two, and it misses by 30-40 % -- thirty-four
+      standard deviations of the measurement that C033 used to move the answer
+      by one unit. <<<
+
+  AND C032's "NEAREST INTEGER" RULE WAS A REPAIR THAT HID THIS.  Rounding to the
+  nearest admissible depth is what one does with a model that CANNOT be exact;
+  it is not what one does with a model that CLAIMS to be.  I derived the rule as
+  a consequence of saturation and then used it to absorb saturation's own
+  failure.  Recorded as a correction to C032.
+
+  SO THE PROGRAMME FACES A DICHOTOMY, and it is the sharpest statement this
+  session has produced:
+
+      CLAIM SATURATION   (2^v = S exactly)   -> a real prediction, REFUTED at
+                                                34 sigma
+      CLAIM CAPACITY     (2^v >= S)          -> consistent, and VACUOUS: an
+                                                inequality with one free
+                                                parameter predicts nothing
+
+  It cannot have both, and there is no third reading: holography either fixes
+  the boundary's content or bounds it.  EVERY OTHER RESULT IN THIS CHAIN SITS
+  ON ONE SIDE OR THE OTHER OF THAT CHOICE.
+
+
+==============================================================================
+E. ROUTE C -- an arithmetic observable, and what blocks it
+==============================================================================
+
+  The third route follows from cell C's diagnosis.  If the model's only unfitted
+  information is arithmetic, then a second observable must be one that depends
+  on the ARITHMETIC of v and not on its magnitude -- because anything depending
+  on the magnitude is a power of the scale and is already spent.
+
+  Physics does have discrete, arithmetic-flavoured observables: the number of
+  spatial dimensions, of fermion generations, the ranks of the gauge group, spin
+  multiplicities.  All are integers, none is a power of a length, and any one of
+  them would be exactly the second observable the criterion demands.
+
+  AND ALL OF THEM ARE BLOCKED AT THE SAME PLACE, which this session has already
+  established twice over:
+
+      R52.5   "the domain is ONE CIRCLE ... a FILTRATION IS NOT A FACTOR ...
+               no product, no signature"        -- so there is no dimension count
+                                                  in the model to compare
+      C026 A  the dictionary is complete on the thermodynamic side and EMPTY on
+              the metrical side -- 8 derived, 2 assigned, 4 absent
+      C021    the derived mass ladder m_l = 2^l died against measured ratios at
+              6.3e9 sigma
+
+  >>> SO ROUTE C IS NOT BLOCKED BY MISSING WORK.  It is blocked by a structural
+      fact about the object: a filtered cyclic group has no dimension, no
+      generation count and no gauge rank, and adding one is not a calculation
+      but a different model. <<<
+
+
+==============================================================================
+F. THE SPECIFICATION -- the shortest path to a real prediction
+==============================================================================
+
+  Putting the three routes in order of what they would cost and what they would
+  buy:
+
+    1. SETTLE THE DICHOTOMY (cell D).  Costs nothing -- no new physics, no new
+       measurement, no new map.  The programme simply has to say which of
+       saturation and capacity it claims.  Saying "saturation" makes it a
+       refuted theory, which is a scientific position.  Saying "capacity" makes
+       it an unfalsifiable one, which is not.  THIS IS THE FIRST THING TO DO,
+       and until it is done every other question is premature.
+
+    2. A RENDERING MAP FOR THE MULTIPLIER (cell C).  Buys ~7 bits -- the
+       programme's first prediction -- and is the only route with unfitted
+       information behind it.  Requires both observable halves plus a unit
+       bridge, against a gate at 0 passes in 20+ tries.  Low probability, and
+       the only game in town.
+
+    3. AN ARITHMETIC OBSERVABLE (cell E).  Would be decisive, and is blocked by
+       the structure of the object rather than by effort.  Pursuing it means
+       building a different model -- one with a product structure, hence a
+       dimension -- which R52.5 says this is not.
+
+  AND THE HONEST FRAME FOR ALL THREE.  A theory earns the right to be called
+  predictive by computing more than it consumes.  This one currently consumes
+  one measured number and computes one.  The whole of its unspent capital is
+  7 bits sitting in an integer nobody has found a meaning for.  That is a
+  small amount, but it is not zero, and it is the only place a prediction can
+  come from -- so it is where the work belongs.
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] the vacuity is FORCED, by a three-line count: every horizon quantity is a
+      power of one length, so a horizon presents ONE independent datum; the
+      crystal has ONE free parameter (c is determined by v).  One in, one out.
+      C038's "zero bits" is the MAXIMUM any chain of this shape can score
+
+  [B] THE CRITERION, and it admits one answer: a one-parameter model predicts by
+      ELIMINATION between two observables, so it needs a SECOND observable
+      computed from the same v.  Better precision, cleaner derivations and
+      prettier reformulations of the first do not qualify
+
+  [C] ROUTE A, the only unfitted information in the model: c is determined by v
+      and is arithmetic, not a power of the scale.  Measured entropy of the
+      c(v) distribution over 600 depths: 7.30 BITS, across 229 distinct
+      multipliers.  A rendering map for c would be the programme's first
+      prediction, worth ~7 bits.  Requires both halves plus the unit bridge,
+      against a gate at 0 passes
+
+  [D] ROUTE B, and the round's main finding: SATURATION ALREADY PREDICTS AND
+      ALREADY FAILS.  2^v = S/ln2 with v an integer requires log2(S/ln2) to BE
+      an integer; measured it is 407.4712 +- 0.0140, missing by 0.4712 = 34 SIGMA.
+      And C032's nearest-integer rule was a repair that ABSORBED this failure --
+      recorded as a correction.  The programme must choose: SATURATION (a real
+      prediction, refuted at 34 sigma) or CAPACITY (consistent, unfalsifiable,
+      vacuous).  There is no third reading of holography
+
+  [E] ROUTE C is blocked structurally, not by effort: dimensions, generations
+      and gauge ranks are exactly the second observables needed, and a filtered
+      cyclic group has none of them (R52.5, C026 A, C021)
+
+  [!] SHORTEST PATH: settle the dichotomy first -- it costs nothing and every
+      other question is premature until it is answered.  Then the multiplier,
+      which holds the programme's entire unspent capital of 7 bits
+
