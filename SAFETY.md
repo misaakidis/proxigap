@@ -1050,6 +1050,14 @@ digits; **the exit**), and one open link:
 > conjugation symmetry halves the Brown group to the Maslov ℤ/4. Next: the degenerate
 > stratum (`q` odd on the meet-radical, 250/430) and the parity constraint on the surviving
 > half. (`notes/PRIZE_PROOF_S067_20260830.md`.)
+> **The degenerate stratum (S068) `[T — 430/430 ×2]`**: the meet-form is **diagonal in the
+> winding weights** (`b(k,k′) = ⟨ρ∧k, k′⟩`, by Wu) with explicit radical; **the degeneracy
+> criterion**: `G = 0 ⟺ W̃/2 ≢ 0` on the radical. `[M — the honest null]`: the Arf value is
+> engine-independent (absorbed/obstructed populations balanced across both `Q₀` classes) —
+> the spin form is completely understood (evenness, polarization, radical, degeneracy) and
+> **orthogonal to the detection question**: the theorem lives in the `R`-vs-image
+> alternative, not in kernel-only invariants (twelfth confirmation of the stable core).
+> (`notes/PRIZE_PROOF_S068_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
