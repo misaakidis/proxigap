@@ -1,0 +1,95 @@
+==============================================================================
+V010-A  THE IDENTITY  avg_lines |Bad| = q * measure(A_delta),  VERIFIED
+==============================================================================
+
+  q=13 n=4 k=2 t=1  |F^(n-k)| = 169   |Sigma_t| = 49   |B(0,t)| = 49
+      density |Sigma_t|/q^(n-k) = 0.28994083   (Elias volume |B|/q^(n-k) = 0.28994083)
+      ALL pairs: avg |Bad| = 3.769231   identity predicts q*density = 3.769231   ratio 1.000000
+      max |Bad| over pairs = 13  (eps_pg = 1.0000);  MAX/AVG = 3.449
+      line spectrum (|Bad| -> #pairs): {0: 120, 1: 1560, 3: 7488, 4: 18720, 13: 673}
+
+  q=17 n=4 k=2 t=1  |F^(n-k)| = 289   |Sigma_t| = 65   |B(0,t)| = 65
+      density |Sigma_t|/q^(n-k) = 0.22491349   (Elias volume |B|/q^(n-k) = 0.22491349)
+      ALL pairs: avg |Bad| = 3.823529   identity predicts q*density = 3.823529   ratio 1.000000
+      max |Bad| over pairs = 17  (eps_pg = 1.0000);  MAX/AVG = 4.446
+      line spectrum (|Bad| -> #pairs): {0: 224, 1: 3808, 3: 17408, 4: 60928, 17: 1153}
+
+  q=13 n=4 k=1 t=1  |F^(n-k)| = 2197   |Sigma_t| = 49   |B(0,t)| = 49
+      density |Sigma_t|/q^(n-k) = 0.02230314   (Elias volume |B|/q^(n-k) = 0.02230314)
+      ALL pairs: avg |Bad| = 0.289941   identity predicts q*density = 0.289941   ratio 1.000000
+      max |Bad| over pairs = 13  (eps_pg = 1.0000);  MAX/AVG = 44.837
+      line spectrum (|Bad| -> #pairs): {0: 3570180, 1: 1121172, 2: 134784, 13: 673}
+
+  (the ratio column is 1.000000 exactly: the transfer is an IDENTITY,
+   not a bound -- Fubini over the line, which is Elias's own move)
+
+==============================================================================
+V010-B  THE TAIL -- which is the whole prize
+==============================================================================
+
+  q=17 n=8 k=4 t=2  |F^(n-k)| = 83521   |Sigma_t| = 7297   |B(0,t)| = 7297
+      density |Sigma_t|/q^(n-k) = 0.08736725   (Elias volume |B|/q^(n-k) = 0.08736725)
+      300000 sampled pairs: avg |Bad| = 1.486533   identity predicts q*density = 1.485243   ratio 1.000869
+      max |Bad| over pairs = 17  (eps_pg = 1.0000);  MAX/AVG = 11.436
+      line spectrum (|Bad| -> #pairs): {0: 54725, 1: 120750, 2: 70892, 3: 35265, 4: 16160, 5: 1444, 6: 607, 7: 54} ...
+
+  q=17 n=8 k=4 t=3  |F^(n-k)| = 83521   |Sigma_t| = 82817   |B(0,t)| = 236673
+      density |Sigma_t|/q^(n-k) = 0.99157098   (Elias volume |B|/q^(n-k) = 2.83369452)
+      300000 sampled pairs: avg |Bad| = 16.857097   identity predicts q*density = 16.856707   ratio 1.000023
+      max |Bad| over pairs = 17  (eps_pg = 1.0000);  MAX/AVG = 1.008
+      line spectrum (|Bad| -> #pairs): {8: 1, 14: 66, 15: 2522, 16: 37620, 17: 259791}
+
+  q=41 n=8 k=4 t=2  |F^(n-k)| = 2825761   |Sigma_t| = 45121   |B(0,t)| = 45121
+      density |Sigma_t|/q^(n-k) = 0.01596773   (Elias volume |B|/q^(n-k) = 0.01596773)
+      300000 sampled pairs: avg |Bad| = 0.655233   identity predicts q*density = 0.654677   ratio 1.000850
+      max |Bad| over pairs = 41  (eps_pg = 1.0000);  MAX/AVG = 62.573
+      line spectrum (|Bad| -> #pairs): {0: 149861, 1: 115792, 2: 24309, 3: 8172, 4: 1787, 5: 48, 6: 29, 41: 2}
+
+  MAX/AVG over lines is the prize's whole content: the first moment of
+  the line spectrum is FIXED by the identity, so nothing but the tail is
+  left to bound.
+
+==============================================================================
+V010-C  SEPARATING THE CORRELATED-AGREEMENT HORN, AND THE FREE MOMENTS
+==============================================================================
+  |Bad| = q happens exactly when the WHOLE line lies in Sigma_t.  Those are
+  CHAIN A10's rank-0 stratum -- the pair jointly agrees, the other horn of the
+  theorem -- and eps_ca / eps_mca are defined with that case removed.  Stripping
+  it leaves the genuine tail, which is what the prize bounds.
+
+  And two incidence identities are FREE, because every pair of distinct points
+  of F^{n-k} lies on exactly one line:
+        sum_L |L n Sigma|      = |Sigma| * (q^{n-k} - 1)/(q - 1)
+        sum_L C(|L n Sigma|,2) = C(|Sigma|, 2)
+  -- the first and second moments of the line spectrum are DETERMINED by
+  |Sigma| alone.  So the prize is entirely a statement about the TAIL, and the
+  pair count can only bound the NUMBER of rich lines (<= |Sigma|^2/r^2), never
+  forbid one: that is CHAIN A16's vacuity, in incidence language.
+
+  q=13 n=4 k=2 t=1:  182 lines, |Sigma| = 49, density 0.289941
+      moment 1: 686 vs predicted 686  OK
+      moment 2: 1176 vs predicted 1176  OK
+      lines FULLY inside Sigma (the rank-0 horn): 4
+      genuine line spectrum: {1: 10, 3: 48, 4: 120}
+      max over genuine lines = 4  -> eps = 0.3077;  avg = 3.7692;  MAX/AVG = 1.061
+
+  q=17 n=4 k=2 t=1:  306 lines, |Sigma| = 65, density 0.224913
+      moment 1: 1170 vs predicted 1170  OK
+      moment 2: 2080 vs predicted 2080  OK
+      lines FULLY inside Sigma (the rank-0 horn): 4
+      genuine line spectrum: {1: 14, 3: 64, 4: 224}
+      max over genuine lines = 4  -> eps = 0.2353;  avg = 3.8235;  MAX/AVG = 1.046
+
+  q=13 n=4 k=1 t=1:  30927 lines, |Sigma| = 49, density 0.022303
+      moment 1: 8967 vs predicted 8967  OK
+      moment 2: 1176 vs predicted 1176  OK
+      lines FULLY inside Sigma (the rank-0 horn): 4
+      genuine line spectrum: {0: 22872, 1: 7187, 2: 864}
+      max over genuine lines = 2  -> eps = 0.1538;  avg = 0.2899;  MAX/AVG = 6.898
+
+  Reading.  Both moments come out on the nose, and they are FIXED by |Sigma_t|
+  -- i.e. by the Elias volume.  Everything the prize asks for lives strictly
+  above the second moment, which is why A17 ("the second moment is blind at
+  capacity") and A16 ("overlap counting is vacuous") are theorems and not
+  failures of effort.
+DONE
