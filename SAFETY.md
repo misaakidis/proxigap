@@ -113,6 +113,20 @@ count of the base's own `2d+e` addition — the law on the spine ⟺ `R ∉ (σ�
 (= `fold K^{(κ−1)}` exactly on spine and A-type) — with (ii) this implies the γ-fold lemma:
 γ is itself a carry combination.
 
+**The projection theorem** `[D — S004, symbolic; asserts in §8]`: the folded system is literally
+the projected multiset's system — `fold(A) = A′`, `fold(K^{(j)}) = K′^{(j)}` (`j ≤ κ−1`, so
+`fold(K^{(κ−1)}) = Q′`), `fold(γ) = γ′` — and **the h-phase ⟺ `C′` even ∧ `A′·b* = Q′`** with
+`b*` the member's own top-bit word. Hence `Q′ ∈ im(A′)` on every member: **the first-order folded
+carry is always absorbed, by the top bits**; the folded carry law is the *second Witt layer* —
+`fold(Q) = Q₂′ + Σe₂(b*|_T) + Σρ₀ℓ_T(b*)`, equivalently `fold(K^{(κ)}+K^{(κ−1)}) ∉ im(A′)`, *the
+final carry increment escapes*. **Carry-absorption dichotomy**: projected (doubled-cell) states
+absorb their carry `[D]`; injective states never do `[M]` — doubled cells are the only absorbers.
+**The γ-fold lemma ⟺ mod-4 coherence up to signs** (`F′ ∈ im(A′)`: every member's shadow is
+mod-4-flattenable); derived outright on spine shadows (`γ′ = Y = f³+σ₃f = 0`, `Q′ = 0` — the
+shadow `2D` is mod-4 flat with the zero word). **Dichotomy conjecture** `[C]`: solvable ⟹
+flattenable for multiset collision states — implies the γ-fold lemma; vacuous on injective states
+by sterility.
+
 
 ---
 
@@ -379,6 +393,11 @@ and grows only downward; each increment must be paid at its level.
    (`3^8`, `3^{16}` states), coherence and fiber-affineness with zero exceptions.
 8. Multiset bookkeeping when a coarse cell has multiplicity 2 (the carry tree).
 9. L3's stable folded values in closed form; small-conductor transients.
+10. **S004's projection package**: `fold(K^{(j)}) = K′^{(j)}`; `A′·b* = Q′` on all 40+656 members;
+    the Witt decomposition of `fold(Q)` term by term; spine shadows `γ′ = Q′ = 0`; A-letter
+    shadows `F′ = 0`; C-letter shadows flattenable with nonzero witnesses; and **the dichotomy
+    conjecture** (solvable ⟹ flattenable) on the 344 solvable states and random multiset
+    collision states — *run this first in the next computed round.*
 
 ---
 
