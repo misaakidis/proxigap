@@ -123,9 +123,17 @@ final carry increment escapes*. **Carry-absorption dichotomy**: projected (doubl
 absorb their carry `[D]`; injective states never do `[M]` — doubled cells are the only absorbers.
 **The γ-fold lemma ⟺ mod-4 coherence up to signs** (`F′ ∈ im(A′)`: every member's shadow is
 mod-4-flattenable); derived outright on spine shadows (`γ′ = Y = f³+σ₃f = 0`, `Q′ = 0` — the
-shadow `2D` is mod-4 flat with the zero word). **Dichotomy conjecture** `[C]`: solvable ⟹
-flattenable for multiset collision states — implies the γ-fold lemma; vacuous on injective states
-by sterility.
+shadow `2D` is mod-4 flat with the zero word). ~~**Dichotomy conjecture**: solvable ⟹ flattenable for multiset collision states~~ **`[X] —
+refuted S006**: exhaustively true at `8→16` (331/331) but false at `16→32` (61 sampled
+counterexamples, all solvable *only by multiset lifts*); with it the **multiset**-generality
+γ-fold lemma falls — the γ-bridge is a **set-member** phenomenon, exactly the generality S002
+measured. Correct form, `[M]` (0 violations): **the alternating lemma** — *set*-solvable ⟹
+flattenable (twin-alternating lifts; = the set-member γ-fold lemma at the state). Mechanism split
+`[T]` (**the twin-peel identity**, derived + verified on 1875 states):
+`γ(Z) = col_i + x^{2p}·dbl(rest) + halffloor(c(rest))` — set members peel with **no dbl-debris**
+(a set's twin-peel emits a column plus a halffloor only), multiset members leave debris at every
+peel; the 61 violators are exactly debris-only states. The safety chain needs only set members
+and is untouched.
 
 **The twin law** `[D — S005, symbolic]`: layer 0 in final form — no-injective-descent ⟺ **every
 all-even set contains a top-bit twin pair `{a, a+n/2}`** ⟺ `σ₃(f) = f³ + f·∂(f)` (`∂` = the
@@ -405,15 +413,12 @@ and grows only downward; each increment must be paid at its level.
    (`3^8`, `3^{16}` states), coherence and fiber-affineness with zero exceptions.
 8. Multiset bookkeeping when a coarse cell has multiplicity 2 (the carry tree).
 9. L3's stable folded values in closed form; small-conductor transients.
-10. **S004's projection package**: `fold(K^{(j)}) = K′^{(j)}`; `A′·b* = Q′` on all 40+656 members;
-    the Witt decomposition of `fold(Q)` term by term; spine shadows `γ′ = Q′ = 0`; A-letter
-    shadows `F′ = 0`; C-letter shadows flattenable with nonzero witnesses; and **the dichotomy
-    conjecture** (solvable ⟹ flattenable) on the 344 solvable states and random multiset
-    collision states — *run this first in the next computed round.*
-11. **S005's twin-law package**: `γ(Z) = fold(γ̂)` and the (Dich)ₙ ⟺ (γ-lemma)₂ₙ equivalence on
-    the S002 solvable states; the γ-fold lemma for **multiset** members (new scope); odd-orbit
-    half-turn closure at `ν = 5..8` and (L1) family-by-family on the menu; the layer-0 `(p,r)`
-    mod-4 sieve against the censuses; `π(Ẽ₂(S)) = Ẽ₂(πS)` under injective shadows.
+10. ~~**S004's projection package**~~ **DISCHARGED (S006)**: all identities zero-failure on
+    40+656 members; C-shadows flattenable 256/256; the dichotomy conjecture **refuted** (61
+    counterexamples at `16→32`) and replaced by the alternating lemma — see §2's `[X]` entry.
+11. ~~**S005's twin-law package**~~ **DISCHARGED (S006)**: γ-fold identity, orbit closure at
+    `ν = 5..8`, twins in all 700 members, `(p,r)` sieve clean, `Ẽ₂` projection identity —
+    zero failures; the multiset γ-lemma scope is **false** (item 10), set scope stands.
 
 ---
 
@@ -430,6 +435,7 @@ and grows only downward; each increment must be paid at its level.
 | R655 | **R654's ring is wrong** — sections retracted in place |
 | R659 | "horizon = Merkle root" is **not** safely banked — hazard 2 |
 | R673 | **the Mersenne-pinning theorem is false as stated** — 128/384 interior nodes at `(α,β) = (8,13)/(13,8)`. *Open sub-correction:* the diagnosis in that commit (tails + internal pairs) is itself suspect — those nodes have `α+β ≥ m−1`, where (EX) is **vacuous**, so the verification script's filter (which tested the depths separately, not jointly) may have misfiled them. **Neither the theorem nor its refutation should be built on until this is re-run.** |
+| S006 | S004's dichotomy conjecture (solvable ⟹ flattenable, multiset scope) — 61 counterexamples at `16→32` despite holding exhaustively at `8→16`; with it the **multiset**-scope γ-fold lemma. Set scope (the alternating lemma) stands, 0 violations. |
 
 ---
 
