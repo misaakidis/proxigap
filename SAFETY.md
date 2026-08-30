@@ -1007,6 +1007,15 @@ digits; **the exit**), and one open link:
 > complement's certificates**: the mirror-decomposition machinery re-enters as the second
 > half of the certificate theory. Next: test whether the mirror state's `Θ°` carries the
 > rest. (`notes/PRIZE_PROOF_S062_20260830.md`.)
+> **The certificate dichotomy (S063)**: `[T]` the full certificate space =
+> `(Ψ^T)^{-1}(complement-supported sources)`; **the even-boundary law**: `Σ_v col_v = 0` on
+> the sieve ⟹ sources have even weight ⟹ single phantoms impossible. `[M — COMPLETE]`
+> **ring 37,376 + phantom-pair 28,672 = all 66,048 open vectors; zero beyond pairs**; pair
+> separations quantized and always even, antipodal (virtual-twin) pairs prominent. **The
+> "invariant base ⊔ bounded cherry" completeness shape re-derived from inside the
+> certificate theory — the cherry is a virtual pair.** The engine = two explicit families:
+> (A) the twisted-Kummer pairing; (B) phantom-pair certificates — both finite recipes per
+> state. (`notes/PRIZE_PROOF_S063_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
