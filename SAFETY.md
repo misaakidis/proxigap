@@ -815,6 +815,16 @@ digits; **the exit**), and one open link:
 > the 256 nontrivial absorptions use general columns — doubled-cell-only and single-column
 > absorption both fail 0/256 (the naive twin mechanism refuted, S044). **Open = two named
 > statements, one level apart: the γ-lemma `[C; M 700/700]` and the folded carry law `[C]`.**
+> **The carry law opened up (S045)**: `fold(Q) = Q₂′ + T₂(β) + Rβ` — second band + pair layer
+> + middle band — `[T]` explicit and asserted; conjugation invariance `Δ(1⃗) ∈ im A′` `[P,
+> three lines]`; fiber structure `[M]`: ≤ 2 classes per fiber, split exactly by top-bit
+> parity (44/44), 0 never attained, **split ⟺ γ′ = 0** (the exchange law, 108/108), the
+> growth law's `2⁰/2²` strata = `dim(ker A′/swaps) ∈ {0,2}`; the pair layer absorbs on every
+> measured move (176/176) and the variation is entirely middle-band (`Δ = [Rk]`, parity ×
+> `w_Z`; the slotwise congruence guess is false — owned S045). **Reduced form: the absorption
+> step = (L1) γ-lemma + (L2) pair-absorption + (L3) parity law + (L4) the two-point avoidance
+> `[Q₂′ + T₂(β₀)] ∉ {0, w_Z}` — all one state wide, no lift quantification.**
+> (`notes/PRIZE_PROOF_S045_20260830.md`, `experiments/s045_absorption.py`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
