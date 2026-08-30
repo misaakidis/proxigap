@@ -960,6 +960,14 @@ digits; **the exit**), and one open link:
 > not an invariant; each digit layer is the phase function of the layer below (why
 > refinements recur), the detection lives in the tower.
 > (`notes/PRIZE_PROOF_S057_20260830.md`.)
+> **Consolidation (S058)**: the adjoint `Ψ^T = Ē₂* + V∘Ḡ* + σ₃^{-1}` has certificate depth
+> profiles on **even depths** — the near-complement of the odd-heavy gaps (duality exact in
+> spirit, not freely top-generated). **Ten probes, one stable core**: the engine's residual
+> = parity-faithfulness of `k ↦ [Rk]` on the twisted octave tower — every single-level
+> functional fails, every structural probe re-localizes without closing (the consistency
+> theorem operating as stated). Strategic fork recorded: (A) the transport campaign on the
+> relative engine; (B) open the untouched (O2) lossy budget front; (O3–O6) available as
+> bounded work. (`notes/PRIZE_PROOF_S058_20260830.md`; PRIZE_GRAPH O1 row updated.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
