@@ -1,0 +1,241 @@
+
+==============================================================================
+A. THE NEW FRAMING, read and TYPED
+==============================================================================
+
+  Pulled this round: the S-lane has closed its physics dictionary, and its last
+  entries bear directly on this question.
+
+    S065  THE SPIN -- the fold mu_2h -> mu_h is a double cover, the sign word is
+          a spinor (2pi = -1, 4pi = +1), pair-freeness is Pauli exclusion.
+    S066  THE PARTICLE IN A BOX -- and its section 4, verbatim:
+
+            "The chain ring F_2[w]/(w^H) is a truncated Fock space: w. =
+             creation, DEPTH = OCCUPATION NUMBER, socle = the top state, RULER
+             GAINS = THE EVENLY SPACED SPECTRUM ...
+             ONE-MORE-CARRY IS THE ZERO-POINT ENERGY -- the +1/2 that can never
+             be removed."
+
+  TYPED FIRST, because this session's discipline requires it: every claim in
+  S066 carries the tag [P].  In the corpus's own grading that is a PICTURE -- a
+  dictionary entry -- not [T] a theorem and not [M] a measurement.  S066 says so
+  itself: "The box framing adds no new wall -- it re-derives all of them."
+
+  >>> AND READ FOR THIS QUESTION, IT ANSWERS IT BEFORE ANY ARITHMETIC.  If one
+      carry is the zero-point energy and the ruler gains are the evenly spaced
+      spectrum, then hbar is the model's LADDER UNIT -- the size of one step.  A
+      unit cannot determine a depth, because the depth is the NUMBER OF STEPS
+      and the unit is what a step is measured in.  Asking h to fix v is asking a
+      ruler's scale to fix how many marks it has. <<<
+
+      Cells B-E make that precise, and the precise form is more useful than the
+      slogan: h enters the depth with a coefficient that identifies it as a unit
+      on sight.
+
+
+==============================================================================
+B. THE CLOSED FORM -- the depth as a sum of six logarithms
+==============================================================================
+
+  The chain as C032/C035 left it is v = nearest integer to log2(S_dS/ln 2), with
+  S_dS = 3 pi/(Lambda l_P^2) and l_P^2 = hbar G/c^3.  Substituting and using
+  hbar = h/(2 pi), the depth is an EXPLICIT SUM OF LOGARITHMS OF CONSTANTS:
+
+      S_dS = 3 pi c^3 / (Lambda hbar G) = 6 pi^2 c^3 / (Lambda h G)
+
+      v = log2(6 pi^2) + 3 log2 c - log2 Lambda - log2 h - log2 G - log2(ln 2)
+
+  That is the derivation of the cosmological prime from the Planck constant,
+  written out.  h appears once, linearly in the logarithm, with coefficient
+  exactly -1.  Term by term:
+
+      term              value        share of v   status              sigma
+      ------------------------------------------------------------------------------
+      log2(6 pi^2)         +5.8880      1.4 %    pure mathematics         0.00000
+      3 log2 c            +84.4782     20.7 %    SI-DEFINED exactly (2019) 0.00000
+      - log2 Lambda      +172.5563     42.3 %    MEASURED (DESI DR2)      0.01400
+      - log2 h           +110.2174     27.0 %    SI-DEFINED exactly (2019) 0.00000
+      - log2 G            +33.8026      8.3 %    MEASURED (CODATA)        0.00003
+      - log2(ln 2)         +0.5288      0.1 %    pure mathematics         0.00000
+      ------------------------------------------------------------------------------
+      v =                +407.4712    100.0 %
+
+      cross-check against the direct computation of log2(S/ln2): 407.4712
+
+  >>> AND THE ACCOUNTING IS ALREADY THE ANSWER.  Of six terms, TWO are pure
+      mathematics, TWO are SI DEFINITIONS -- c and h, exact since 2019 -- and
+      only TWO are measured.  h is in the second group.  It contributes a large
+      NUMBER and no INFORMATION, and those are different things. <<<
+
+
+==============================================================================
+C. WHAT h CONTRIBUTES -- and how many of its digits matter
+==============================================================================
+
+      h contributes                     +110.2174 of v = 407.4712
+      i.e.                              27.0 % of the depth
+
+      sensitivity  dv / d(log2 h)     = -1 EXACTLY (h appears once,
+                                         linearly, in the logarithm)
+
+      That coefficient decides how much of h matters.  The depth is an integer,
+      so v is settled once log2 S is known to better than +- 1/2.  With
+      sensitivity -1, that tolerates a factor of 2^(1/2) = 1.4142 in h.
+
+      So: how many significant figures of h affect the answer?  Truncate the
+      SI-defined value and see:
+
+      h used                    log2 h      v          nearest v
+      --------------------------------------------------------------
+      7E-34                     -110.1382    407.3920   407
+      6.6E-34                   -110.2231    407.4768   407
+      6.63E-34                  -110.2165    407.4703   407
+      6.626E-34                 -110.2174    407.4712   407
+      6.62607E-34               -110.2174    407.4712   407
+      6.62607015E-34            -110.2174    407.4712   407
+
+      >>> ONE SIGNIFICANT FIGURE IS ENOUGH.  Every value from "7e-34" down to
+          the full nine-digit definition gives the same integer depth.  The
+          SI's nine digits of h affect v in the fifth decimal place; the depth
+          would be unchanged if h had been defined to a single digit. <<<
+
+
+==============================================================================
+D. AND WHY THAT CONTRIBUTION CARRIES ZERO INFORMATION
+==============================================================================
+
+  h has been EXACT BY DEFINITION since the 2019 SI revision: the kilogram is
+  defined by fixing h = 6.62607015e-34 J s, a value the CIPM chose to keep the
+  new kilogram the same size as the old prototype.  So C022's gate G1 fires
+  here as it did for e and k_B: anything that matches h to ten digits is
+  matching a committee's continuity decision, not a fact about the world.
+
+  Concretely, what would the depth have been under a different definition?
+
+      if the CIPM had fixed h at ...    v would be    nearest v
+      ----------------------------------------------------------
+      6.62607015E-34                     407.4712      407      (the value actually chosen)
+      1E-33                              406.8774      407      (a round number)
+      3.31303507E-34                     408.4712      408      (half the chosen value)
+      1.32521403E-33                     406.4712      406      (twice the chosen value)
+
+      Halving or doubling the DEFINITION moves the depth by exactly one -- and
+      the prime with it, from 407 to a different prime entirely.  Nothing about
+      the universe changed in that thought experiment; only the size of the
+      kilogram did.
+
+  >>> SO "DERIVING THE PRIME FROM h" DERIVES IT, IN PART, FROM HOW BIG WE DECIDED
+      TO KEEP THE KILOGRAM.  That is not an objection to the formula in cell B,
+      which is correct -- it is a statement about what the formula's h term is
+      doing in it. <<<
+
+
+==============================================================================
+E. THE GENERAL CRITERION -- telling a unit from a parameter
+==============================================================================
+
+  The closed form gives a clean test, and it is worth stating because this
+  session has spent many rounds deciding case by case what carries information:
+
+      A CONSTANT THAT ENTERS THE DEPTH ONLY AS  k * log2(constant)  WITH k A
+      FIXED INTEGER IS A UNIT, NOT A PARAMETER.
+
+  Reason: such a term shifts v rigidly and can be absorbed entirely into the
+  choice of units in which the horizon area is expressed.  It changes the
+  labelling of the answer, never its structure.  Apply it to cell B:
+
+
+      constant   enters as     unit or parameter?   why
+      ----------------------------------------------------------------------
+      c          +3 log2 c     UNIT (SI-defined)
+      h          -1 log2 h     UNIT (SI-defined)
+      G          -1 log2 G     unit-like, but MEASURED
+      Lambda     -1 log2 Lambda THE parameter
+
+      All four enter identically -- as a single logarithm with an integer
+      coefficient.  So NONE of them is a shape parameter; the depth has no shape
+      parameter at all, which is C039's degrees-of-freedom count seen from a new
+      angle.  What separates them is only whether their value is DEFINED or
+      MEASURED, and by how well:
+
+      constant   sigma contributed to v
+      --------------------------------------------
+      Lambda     0.01400
+      G          0.00003
+
+      ratio Lambda : G  =  432 : 1
+
+      G is measured too, and its 22-parts-per-million uncertainty contributes
+      0.00003 to the depth -- 432 times less than Lambda's.  So of the six terms,
+      exactly ONE matters for the answer's uncertainty, which is why every round
+      from C029 onward budgeted only Lambda.
+
+
+==============================================================================
+F. THE ANSWER
+==============================================================================
+
+  THE DERIVATION, COMPLETE, AND IT IS A REAL ONE:
+
+      v  =  log2(6 pi^2) + 3 log2 c - log2 Lambda - log2 h - log2 G - log2(ln 2)
+
+         =  +5.8880 +84.4782 +172.5563 +110.2174 +33.8026 +0.5288
+         =  407.4712
+         =>  v = 407,   p* = 27 * 2^407 + 1   (Proth witness a = 5)
+
+  WITH h's ROLE STATED EXACTLY:
+
+    * h is genuinely in it, contributing +110.2 -- 27 % of the depth, the
+      second largest term.
+    * Its sensitivity is dv/d(log2 h) = -1, so ONE significant figure of h
+      determines the answer and the SI's other eight are inert.
+    * It contributes NO uncertainty and NO information, because h is exact by
+      definition; halving the definition would move the depth by one and the
+      universe not at all.
+    * And S066's new framing says the same thing from inside the model: one
+      carry is the zero-point energy, so hbar is the LADDER'S UNIT.  A unit sets
+      what a step is; it cannot set how many steps there are.
+
+  SO THE HONEST HEADLINE IS NOT "THE PRIME FOLLOWS FROM h".  It is:
+
+      THE PRIME FOLLOWS FROM Lambda, EXPRESSED IN UNITS BUILT FROM c, h AND G.
+
+  h is a third of the formula and none of the physics -- and the closed form is
+  what makes that visible, which is worth more than the number it produces.
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] the pulled framing read and TYPED: S066's "one-more-carry is the
+      zero-point energy" and "depth = occupation number, ruler gains = the
+      evenly spaced spectrum" are tagged [P] -- a PICTURE, not a theorem, and
+      S066 says so ("adds no new wall").  Read for this question it answers it:
+      hbar is the model's LADDER UNIT, and a unit cannot fix how many steps a
+      ladder has
+
+  [B] THE CLOSED FORM, which is the requested derivation written out:
+      v = log2(6 pi^2) + 3 log2 c - log2 Lambda - log2 h - log2 G - log2(ln 2)
+      = 407.4712.  Six terms: TWO pure mathematics, TWO SI DEFINITIONS (c and h),
+      TWO measured
+
+  [C] h contributes +110.2, or 27 % of the depth -- the second largest term --
+      with sensitivity dv/d(log2 h) = -1 EXACTLY.  So ONE significant figure of
+      h fixes the answer: every value from 7e-34 to the full nine-digit SI
+      definition gives the same integer depth
+
+  [D] and it carries ZERO information: h is exact by CIPM definition since 2019
+      (gate G1), its value chosen to keep the kilogram the same size.  Halving
+      the DEFINITION moves the depth by one and the prime to a different object,
+      with nothing about the universe changed
+
+  [E] THE CRITERION the closed form exposes: a constant entering only as
+      k*log2(constant) with k a fixed integer is a UNIT, not a shape parameter.
+      All four constants enter that way, so the depth has NO shape parameter --
+      C039's degrees-of-freedom count from a new angle.  Only whether the value
+      is defined or measured separates them, and Lambda's uncertainty beats G's
+      by 432 : 1
+
+  [!] THE ANSWER: the prime does not follow from h.  It follows from LAMBDA,
+      EXPRESSED IN UNITS BUILT FROM c, h AND G -- h being a third of the formula
+      and none of the physics.  v = 407, p* = 27 * 2^407 + 1
+
