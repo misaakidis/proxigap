@@ -1,0 +1,63 @@
+==============================================================================
+V008  THE t = 2 STRATUM IN CLOSED FORM -- every clause verified
+==============================================================================
+
+  n= 16 m=  8 j= 5 i= 2 p=  28001 |Pbar|= 2   t=2 family members by case: {}
+      mixed cases (exactly one of g_i, g_(i-1) zero): 0  EMPTY as predicted
+      C2 fat count C(h-m/2+2,4)*16 = 240;  case-00 members counted = 0  
+      B(y*) = 0 and A(y*)^2 = V_Ubar(y*):  OK      V_Ubar(y*) a square: OK
+      closed form (*) reproduces cert: OK
+      image: case-00 gives 0 values, case-11 gives 0; union 0
+
+  n= 16 m= 10 j= 5 i= 2 p=  22433 |Pbar|= 3   t=2 family members by case: {'11': 96}
+      mixed cases (exactly one of g_i, g_(i-1) zero): 0  EMPTY as predicted
+      C2 fat count C(h-m/2+2,4)*16 = 80;  case-00 members counted = 0  
+      B(y*) = 0 and A(y*)^2 = V_Ubar(y*):  OK      V_Ubar(y*) a square: OK
+      closed form (*) reproduces cert: OK
+      image: case-00 gives 0 values, case-11 gives 40; union 40
+
+  n= 16 m= 10 j= 7 i= 3 p=  22433 |Pbar|= 3   t=2 family members by case: {'11': 32}
+      mixed cases (exactly one of g_i, g_(i-1) zero): 0  EMPTY as predicted
+      C2 fat count C(h-m/2+2,4)*16 = 80;  case-00 members counted = 0  
+      B(y*) = 0 and A(y*)^2 = V_Ubar(y*):  OK      V_Ubar(y*) a square: OK
+      closed form (*) reproduces cert: OK
+      image: case-00 gives 0 values, case-11 gives 4; union 4
+
+  n= 32 m= 10 j= 5 i= 2 p=1747201 |Pbar|= 3   t=2 family members by case: {'11': 11200}
+      mixed cases (exactly one of g_i, g_(i-1) zero): 0  EMPTY as predicted
+      C2 fat count C(h-m/2+2,4)*16 = 11440;  case-00 members counted = 0  
+      B(y*) = 0 and A(y*)^2 = V_Ubar(y*):  OK      V_Ubar(y*) a square: OK
+      closed form (*) reproduces cert: OK
+      image: case-00 gives 0 values, case-11 gives 3889; union 3889
+
+  n= 32 m= 10 j= 7 i= 3 p=1747201 |Pbar|= 3   t=2 family members by case: {'11': 4800}
+      mixed cases (exactly one of g_i, g_(i-1) zero): 0  EMPTY as predicted
+      C2 fat count C(h-m/2+2,4)*16 = 11440;  case-00 members counted = 0  
+      B(y*) = 0 and A(y*)^2 = V_Ubar(y*):  OK      V_Ubar(y*) a square: OK
+      closed form (*) reproduces cert: OK
+      image: case-00 gives 0 values, case-11 gives 288; union 288
+
+==============================================================================
+V008-B  HOW MUCH THE CLOSED FORM BUYS, PER PAIRED PART
+==============================================================================
+  (*) says the whole 4-point carry word enters through ONE field element
+  V_Ubar(y*) and a sign.  So at a fixed Pbar,
+        #cert values from t=2   <=   2 * #{ distinct V_Ubar(y*) } .
+  Measured below, together with the size of the CONDITION VARIETY: the
+  condition is e3/e1 = lambda, so the number of admissible carry words is
+  governed by the value set of the ratio e3/e1 -- which turns out to collapse
+  enormously below the p^-1 a random pair (e1,e3) would give.
+
+    n   m  j  #Pbar  carry words/Pbar  |value set e3/e1|  cond words/Pbar  cert/Pbar  2*|V set|  bound ok
+   16  10  5     56                80                240             1.71       0.86       0.86       YES
+   16  10  7     56                80                240             0.57       0.29       0.29       YES
+   32  10  5    560             11440               8416            20.00      10.00      11.94       YES
+   32  10  7    560             11440               8416             8.57       4.29       4.29       YES
+
+  Reading.  The condition is not a generic linear condition: a random pair
+  (e1,e3) in F_p^2 would satisfy it for ~1/p of the carry words, but the value
+  set of e3/e1 is tiny compared with p, so the surviving count is larger than
+  random by that same factor.  THAT is where the t>=2 volume comes from -- not
+  from the certificate side at all, but from the collapse of the ratio e3/e1.
+  And once a carry word survives, (*) compresses it to one square root.
+DONE
