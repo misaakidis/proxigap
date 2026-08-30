@@ -851,12 +851,18 @@ Three fronts, ordered: the bottom 576 (pure Kummer), the middle (derive `L_j`), 
     `Q(S+1) = ρ₃(Q + col_{n−1} + β)`, `β = c|_{\{n−3,n−2,n−1\}}`, unconditional (β = 0 on
     members); `A·1⃗ = c` exactly (so `1⃗ ∈ ker A` ⟺ member); lift gauge `Q ↦ Q + A·b` exact on
     all configurations.
-14. **S009's collapse ladder — measurement half DISCHARGED (S035)**: `L_j` dimension
-    histograms recorded (conductor 4: `(16,4) {0:8, 1:32}`, `(32,4) {0:80, 1:576}` — the 80
-    fully-collapsed = the 16+64 deep-exiting members); conductor-4 collapse `dim ≤ 1` with
-    2-periodic generators and bottom collapse `L = 0` assert-clean on all 700. **Still open:
-    derive `L_j` by Lucas; Kummer closed forms for `fold^j(Q)` on the spine** (value sets
-    recorded by the S035 harness). *Phase-B target.*
+14. **S009's collapse ladder — measurement half DISCHARGED (S035); `L_j`-derivation half
+    DISCHARGED (S040)**: `fold^j` is the ring surjection `π_j`, so `π_j(col_u) = c_{ū}` and
+    **`L_j = im A_H(π_j S)`** — the ladder is the image of the folded system (asserted, every
+    level, all 700). Closed forms: `H = 2` vanishes on the sieve (six lines, re-proving S003);
+    `H = 4` is a 156-row Lucas profile table over `(m_t \bmod 4, occupancy)` — dims
+    `{0:16, 1:80, 2:60}`, **all generators 2-periodic across all profiles**,
+    representative-independent, member predictions exact (`(32,4) {0:80, 1:576}`; the 80
+    fully-collapsed = the 16+64 **shallow-exiting** members — exit at conductors 16/8, the
+    576 exit at the deep bottom; label corrected S041-audit); `H = 8` predicted exactly on
+    demand from the same identity. (`experiments/s040_lj_lucas.py`,
+    `notes/PRIZE_PROOF_S040_20260830.md`.) **Still open: Kummer closed forms for
+    `fold^j(F)`/`fold^j(Q)`** (value sets recorded by the S035 harness).
 15. ~~**S011's mechanism package**~~ **DISCHARGED (S035)**: the lift-gauge formula exact on all
     configurations; **the digit lemma unconditional**: `A·b^{(d)} = K^{(d)} + s_d·c` for
     `d < κ` (boundary = class digit × count parity), degenerating at `d = κ` to `K^{(κ)} = Q`
