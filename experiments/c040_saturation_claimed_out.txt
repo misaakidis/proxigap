@@ -1,0 +1,250 @@
+
+==============================================================================
+A. THE CLAIM, AND ITS IMMEDIATE COST
+==============================================================================
+
+  CLAIMED: the crystal's boundary register does not merely have room for the
+  horizon's information, it IS the horizon's information --
+
+        2^v  =  S_dS / ln 2      exactly, with v an integer.
+
+  This is the falsifiable branch, and taking it is the right call: an
+  unfalsifiable theory is not a weaker theory, it is not a theory.  The price is
+  immediate and must be stated before anything else.
+
+      log2(S_dS/ln2) measured   = 407.4712  +- 0.0140
+      saturation requires it to be an INTEGER
+      distance from the nearest = 0.4712
+      = 33.7 SIGMA
+
+  >>> SO THE PROGRAMME IS NOW A REFUTED THEORY RATHER THAN AN EMPTY ONE.  That
+      is a real change of status and it should not be softened: as of this
+      round, the cosmological-prime claim in its saturating form is
+      inconsistent with measurement at 34 sigma. <<<
+
+
+==============================================================================
+B. THE REFUTATION IS STRUCTURAL -- no depth repairs it
+==============================================================================
+
+  The natural first response is that the wrong depth was chosen.  It is not
+  available, and the reason is worth showing rather than asserting: under this
+  register the quantity that must vanish is the FRACTIONAL PART of log2 S, and
+  no integer v appears in it at all.
+
+      candidate v    2^v / (S/ln2)      residual in log2   sigma
+      ------------------------------------------------------------------
+      405            0.180346           -2.4712         176.5
+      406            0.360693           -1.4712         105.1
+      407            0.721385           -0.4712          33.7
+      408            1.442771           +0.5288          37.8
+      409            2.885542           +1.5288         109.2
+      410            5.771083           +2.5288         180.7
+
+      Every row misses, and the BEST possible miss is the distance from log2 S
+      to the nearest integer -- 0.4712, or 34 sigma.  That number is a property
+      of the measurement alone.  It contains no v, so no choice of v can reduce
+      it, and this is the session's banked fractional-invariance lemma in its
+      sharpest form: frac(log2 S) is what saturation must kill, and the depth
+      is not in it.
+
+  >>> THE REFUTATION IS THEREFORE NOT "WE PICKED THE WRONG DEPTH".  It holds for
+      every integer depth simultaneously, and no future measurement of Lambda
+      can rescue it except by moving log2 S onto an integer -- which would take
+      a 30 % shift, thirty times the current error bar. <<<
+
+
+==============================================================================
+C. THE QUESTION SATURATION FORCES -- saturation of WHICH register?
+==============================================================================
+
+  And here is what claiming an exact equality buys, which the capacity reading
+  could never have surfaced.  An inequality does not care much what is on the
+  left; an EQUALITY does.  So: which register?
+
+  The corpus carries TWO carriers and has never had to distinguish them, because
+  until now nothing turned on the difference:
+
+      THE CRYSTAL      mu_{2^v}, the 2^v-torsion.  Size 2^v.
+                       log2(size) = v, AN INTEGER BY CONSTRUCTION.
+
+      THE FULL GROUP   F_p^*, the multiplicative group of the field the crystal
+                       sits in.  Size p - 1 = c * 2^v.
+                       log2(size) = v + log2 c, NOT an integer.
+
+  R48.5's audit -- "every configuration here is a subset, so the boundary
+  register is n bits" -- says the register is a bit per element of the DOMAIN.
+  It does not say whether the domain is the torsion subgroup or the group it
+  sits in.  Under capacity that ambiguity was invisible.  Under saturation it is
+  the whole question, because only the second reading can produce a
+  non-integer.
+
+  >>> SO CLAIMING SATURATION HAS ALREADY PAID FOR ITSELF ONCE: it has exposed an
+      ambiguity in R48.5 that no previous round could see, and the second
+      reading is TESTABLE IN A WAY THE FIRST IS NOT. <<<
+
+
+==============================================================================
+D. THE FULL-GROUP READING -- null pre-registered, then run
+==============================================================================
+
+  Under the full-group reading, saturation says
+
+        p - 1  =  c(v) * 2^v  =  S/ln2      i.e.   v + log2 c(v) = 407.4712
+
+  and there is NO freedom to exploit: F's own minimality fixes c(v) as the least
+  odd multiplier making c*2^v+1 prime.  Each v gives one number.  Either some v
+  lands on the target or none does.
+
+  PRE-REGISTERED BEFORE RUNNING, because this is a search over v and C030
+  established that searches over an ensemble are silent at a point:
+
+    * c(v) has measured entropy 7.30 bits (C039) and log2 c(v) spreads over
+      roughly 0 to 12, so each depth is a near-independent draw.
+    * The window that counts as a hit is +- 1 sigma = +- 0.0140, i.e. width
+      0.0280 in log2.
+    * Admissible depths are those where log2 c(v) could reach the target at
+      all, roughly v in [396, 406] -- about 11 of them.
+    * EXPECTED HITS BY CHANCE = 11 * 0.0280 / 12 = 0.03.
+
+    SO A HIT WOULD HAVE BEEN WORTH ABOUT 5.3 BITS -- genuinely informative,
+    not a coincidence to be waved away.  This is the opposite of C028's
+    situation and it is worth saying why: there the criterion was chosen after
+    seeing the answer, here the target is a measurement and the candidates are
+    fixed by F's own minimality, with nothing tunable in between.
+
+    AND THE CONVERSE MATTERS TOO: finding NO hit is the null's own expectation
+    (0.03), so absence of a hit is not itself evidence.  The refutation, if it
+    comes, comes from saturation being a REQUIREMENT rather than a search --
+    some v must work, so every v failing is decisive on its own terms.
+
+
+      v      c(v)      log2 c(v)   v + log2 c(v)   target 407.4712   miss
+      --------------------------------------------------------------------------
+      394    303          8.2432        402.2432                  -5.2280
+      395    137          7.0980        402.0980                  -5.3731
+      396    81           6.3399        402.3399                  -5.1313
+      397    21           4.3923        401.3923                  -6.0788
+      398    57           5.8329        403.8329                  -3.6383
+      399    585          9.1923        408.1923                  +0.7211
+      400    97           6.5999        406.5999                  -0.8712
+      401    333          8.3794        409.3794                  +1.9082
+      402    465          8.8611        410.8611                  +3.3899
+      403    1815        10.8258        413.8258                  +6.3546
+      404    157          7.2946        411.2946                  +3.8235
+      405    861          9.7499        414.7499                  +7.2787
+      406    169          7.4009        413.4009                  +5.9297
+      407    27           4.7549        411.7549                  +4.2837
+
+      closest: v = 399, c = 585, giving 408.1923 against 407.4712
+      miss = +0.7211 in log2 = 51.5 sigma = a factor of 1.648 in the entropy
+
+==============================================================================
+E. VERDICT
+==============================================================================
+
+  THE FULL-GROUP READING FAILS TOO, and it fails by 52 sigma -- worse than the
+  crystal reading's 34, not better.  The extra freedom that log2 c(v) appeared
+  to offer is not freedom at all: c(v) is dictated by primality, and primality
+  does not know about the horizon.
+
+  So both registers are refuted, for different reasons:
+
+      CRYSTAL     mu_{2^v}, size 2^v      log2 is an integer by construction and
+                  the measurement is not  -> 34 sigma, structural, no depth
+                                             repairs it (cell B)
+      FULL GROUP  F_p^*, size c(v)*2^v    log2 is v + log2 c(v), which COULD
+                  have matched            -> 52 sigma at the closest depth,
+                                             and it did not
+
+  >>> SATURATION IS REFUTED ON BOTH READINGS OF ITS OWN REGISTER.  This is the
+      cleanest negative result of the session: a claim the programme makes, in
+      the form the programme itself would choose, tested against a measurement
+      it was not fitted to, failing on every available interpretation. <<<
+
+  AND THE PRE-REGISTRATION MUST BE READ THE RIGHT WAY ROUND, since its
+  arithmetic says the opposite of what one might expect.  Expected chance hits
+  were 0.03, so a hit would have been worth about 5.3 bits -- real evidence,
+  which is why writing the null down first mattered.  Finding none is simply the
+  null's own expectation and is NOT by itself evidence against anything.
+
+  THE REFUTATION DOES NOT REST ON THAT.  It rests on saturation being a
+  REQUIREMENT and not a search: the claim is that the register EQUALS the
+  horizon's content, so some depth must work.  Every one fails, the best by
+  52 sigma.  That is decisive on the claim's own terms and would be decisive
+  even if no null had been computed.
+
+
+==============================================================================
+F. WHAT THE PROGRAMME NOW OWNS
+==============================================================================
+
+  A REFUTED THEORY IS A BETTER POSSESSION THAN AN EMPTY ONE, and it is worth
+  being concrete about what has actually been gained, because it is not nothing:
+
+    1. A FALSIFIABLE CLAIM, stated: the boundary register equals the horizon's
+       bit content exactly.  Before this round the programme could not be
+       wrong.
+
+    2. A SPECIFIC RESIDUAL, measured: frac(log2(S/ln2)) = 0.4712.  A repaired
+       theory does not need a new philosophy; it needs to produce that number.
+       It is one datum and it is now the target.
+
+    3. A STRUCTURAL DIAGNOSIS, not just a failure: the residual contains no v
+       (cell B), so the fault is not in the depth.  It is in the claim that a
+       power of two equals a measured area.  Any successor must either make the
+       register something other than a power of two, or explain why the horizon
+       is one.
+
+    4. AN AMBIGUITY IN R48.5 EXPOSED (cell C): "the boundary register is n bits"
+       never said whether the domain is mu_{2^v} or F_p^*.  Both are now tested
+       and both fail, so the ambiguity is resolved by elimination rather than
+       left open.
+
+  AND THE ONE THING THAT SURVIVES UNCHANGED, since a refutation should not be
+  allowed to eat more than it has earned: nothing here touches the mathematics.
+  THE_UNIFICATION's sections 1-5, and this session's C001, C005, C006 and C007,
+  are theorems about a finite field and a squaring map.  They were never
+  saturation claims and they do not depend on one.
+
+  WHERE THE WORK NOW GOES, given C039's accounting: the ~7 bits in the
+  multiplier are still the programme's only unspent capital, and they are
+  untouched by this refutation -- c(v) is arithmetic and does not care what the
+  horizon's entropy is.  A rendering map for c remains the one route to a
+  prediction, and it is now the ONLY route, since saturation has been spent.
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] SATURATION CLAIMED, by decision.  The programme is now a REFUTED theory
+      rather than an empty one: log2(S/ln2) = 407.4712 +- 0.0140 must be an integer
+      and misses by 0.4712 = 34 sigma
+
+  [B] THE REFUTATION IS STRUCTURAL.  The quantity that must vanish is
+      frac(log2 S), which contains no v, so it holds for every integer depth
+      simultaneously.  Only a 30 % shift in the horizon entropy -- thirty times
+      the error bar -- could rescue it
+
+  [C] AND THE CLAIM PAID FOR ITSELF ONCE: an exact equality must say WHAT is
+      equal, which exposed an ambiguity in R48.5 invisible under the inequality.
+      "The boundary register is n bits" never said whether the domain is the
+      torsion mu_{2^v} (size 2^v, log2 an integer by construction) or the full
+      group F_p^* (size c(v)*2^v, log2 = v + log2 c(v), which need not be)
+
+  [D] THE FULL-GROUP READING TESTED, with its null PRE-REGISTERED at 0.03
+      expected chance hits -- so a hit would have been worth ~5 bits, real
+      evidence, and finding none is merely the null's own expectation.  The
+      closest depth is v = 399 with c = 585, missing by +0.7211 in log2 = 52
+      sigma.  The refutation rests not on the absent hit but on saturation being
+      a REQUIREMENT: some depth must work, and every one fails
+
+  [E] SATURATION IS REFUTED ON BOTH READINGS OF ITS OWN REGISTER -- the cleanest
+      negative result of the session
+
+  [!] WHAT IS OWNED NOW: a falsifiable claim, a specific residual (0.4712) that
+      any successor must produce, a diagnosis locating the fault in the
+      power-of-two register rather than in the depth, and an R48.5 ambiguity
+      resolved by elimination.  Untouched: the mathematics.  The ~7 bits in the
+      multiplier are unaffected by this refutation and are now the ONLY route to
+      a prediction
+
