@@ -263,6 +263,19 @@ twist"); the symplectic quotient is by radical flats only. Backlog §8.16: the f
 tests (radical = flats; twin-splitness; isotropy; affine-linearity; the basepoint), each cheap
 and each cleanly falsifying one lemma.
 
+**The simple chain** `[D — S018, symbolic]`: twin-free ⟹ mass ≤ n/2, and the **maximal twin-free
+sets are the horizon configurations — the twin law's extreme case is the banked horizon theorem
+`[T]`**: the twin law *is* the horizon theorem below the horizon. The chain shortens to: frame
+`[T]` → γ = the norm term, dying at one fold (`[D]`, the S014 quotient joint) → **one
+combinatorial statement**: the twin law at every conductor = *generalize the horizon argument
+(negation involution + Lucas) from the all-ones word to arbitrary support words* → Theorem B
+(TIV). The three inputs sit exactly once each: nonsplitness = why the carry exists;
+transfer-freeness = why a twin is the only absorber; nondegeneracy = the Lucas engine of the
+horizon argument itself. **The Arf program (S016–S017) is demoted to fallback scaffolding.**
+Spec for the generalization: one parity forced by one free involution on one triple cloud, with
+the tower (self-similarity, transport, pigeonhole) as sub-tools — the Borsuk–Ulam face in final
+position.
+
 **S017's execution** `[D — symbolic]`: the datum is a **relative** quadratic refinement (the
 phase stratum is not Δ-closed; the polar identity carries explicit digit-0 cups that die on the
 phase locus — construction finished); **the cross-pair case is closed** (a point of one member
