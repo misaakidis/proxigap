@@ -127,6 +127,18 @@ shadow `2D` is mod-4 flat with the zero word). **Dichotomy conjecture** `[C]`: s
 flattenable for multiset collision states — implies the γ-fold lemma; vacuous on injective states
 by sterility.
 
+**The twin law** `[D — S005, symbolic]`: layer 0 in final form — no-injective-descent ⟺ **every
+all-even set contains a top-bit twin pair `{a, a+n/2}`** ⟺ `σ₃(f) = f³ + f·∂(f)` (`∂` = the
+convolution-square carry, full group ring) has no twin-free solutions; the spine equation is the
+carry-free case. `γ(Z) = fold(γ̂)` and every solvable state is a shadow, so **(Dich)ₙ ⟺
+(γ-lemma)₂ₙ for multiset members** — one levelwise statement, *second-layer coherence*.
+(L1) is transport-coherent, holds on the whole classified menu (LTE: `3^{2^{ν−3}} ≡ 1+n/2`, so
+every full odd ⟨3⟩-orbit is half-turn closed) hence follows from completeness and must be
+attacked family-free; pigeonhole gives "a twin eventually", (L1) is "a twin immediately".
+Mechanism complete as a picture: **the decode tree needs a twin at every node** (only twins
+absorb carries); pair-freeness bans the twin at the root — layers 0 and 1 are "injectivity is
+sterile" at consecutive Witt layers of one equation.
+
 
 ---
 
@@ -398,6 +410,10 @@ and grows only downward; each increment must be paid at its level.
     shadows `F′ = 0`; C-letter shadows flattenable with nonzero witnesses; and **the dichotomy
     conjecture** (solvable ⟹ flattenable) on the 344 solvable states and random multiset
     collision states — *run this first in the next computed round.*
+11. **S005's twin-law package**: `γ(Z) = fold(γ̂)` and the (Dich)ₙ ⟺ (γ-lemma)₂ₙ equivalence on
+    the S002 solvable states; the γ-fold lemma for **multiset** members (new scope); odd-orbit
+    half-turn closure at `ν = 5..8` and (L1) family-by-family on the menu; the layer-0 `(p,r)`
+    mod-4 sieve against the censuses; `π(Ẽ₂(S)) = Ẽ₂(πS)` under injective shadows.
 
 ---
 
