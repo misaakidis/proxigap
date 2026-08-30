@@ -1120,6 +1120,22 @@ digits; **the exit**), and one open link:
 > the canonical transcript until `[C]` lands — Crystalline never sits below FRI.
 > `CRYSTALLINE.md` §3 hedge + §4 fence refinement added.
 > (`notes/PRIZE_PROOF_S073_20260830.md`.)
+> **The unconditional core (S074) `[P — protocol round]`**: S072's PQ-1 never used the exit
+> theorem — **the quantum delta is identically zero in every world** (the game-value
+> equality mentions nothing about what the value is): what is conditional is *classical*
+> soundness = safety(3), mathematics with no adversary in it; the layer has **no
+> find-hardness anywhere** (soundness is emptiness; quantum accelerates finding, not
+> existence). **The forgery compiler**: any equivocation compiles deterministically
+> (unit divisions, no extractor, no rewinding) into a pair-free configuration violating
+> safety(3) — breaking Crystalline is disproving the conjecture. **The islands**: binding
+> is a finished theorem at the enumerated conductors (base `H = 4, 8` `[T-enum]`;
+> elementary form exhaustive `h = 8`) and per-prime after the finite TIV certificate;
+> promoting the exhaustive `h ≤ 32` census rows `[M]` to per-conductor theorems needs only
+> the census-exhaustiveness audit (S002 provenance) — **owed to the audit queue**, the
+> cheapest unconditionality upgrade available. **The `[C]`-free sub-protocols**: erasure-DA
+> (MDS), classical-radius decode, canonical/audit utilities — the exit theorem touches
+> exactly one thing, fold-as-commitment. `CRYSTALLINE.md` gains §4½.
+> (`notes/PRIZE_PROOF_S074_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.

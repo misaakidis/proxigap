@@ -97,6 +97,32 @@ never sits below FRI; the conditional is an upside bet, not a downside risk
 - **Unbenchmarked**: the crate is a reference skeleton; all performance claims above are
   structural, not measured.
 
+## 4½. The unconditional PQ core (S074)
+
+What holds **today, in every world, with no `[C]` anywhere**
+(`notes/PRIZE_PROOF_S074_20260830.md`):
+
+- **The delta theorem**: the structural layer's soundness against unbounded quantum provers
+  *equals* its soundness against unbounded classical provers — unconditionally. There is no
+  world where Crystalline is classically sound but quantum-broken; what is conditional is
+  classical soundness (= safety(3)), a statement of mathematics in which no adversary appears.
+  The layer contains no find-hardness for quantum search to attack: soundness is an emptiness
+  question, and quantum computing accelerates finding, not existence.
+- **The forgery compiler**: any equivocation — quantum-produced or not — compiles
+  deterministically (unit divisions, no rewinding, no extractor, no loss) into a pair-free
+  configuration violating safety(3). Breaking Crystalline is disproving the conjecture; the
+  attack transcript *is* the counterexample.
+- **The islands**: binding is a finished theorem at the enumerated conductors (engine base
+  `H = 4, 8` `[T-enum]`; elementary form exhaustive at `h = 8`), and per-prime after the
+  finite TIV certificate at the deployed prime. Islands grow by classical computation; every
+  certificate is classically verifiable. (Far below deployment sizes today — see
+  Conditionality above.)
+- **The `[C]`-free sub-protocols**: erasure-mode DA reconstruction (MDS linear algebra),
+  unique decoding at the classical radius, canonical transcripts, recursion, and the audit
+  instrument assume nothing and take no quantum discount. The exit theorem touches exactly
+  one thing: the fold used as a commitment against equivocation.
+- **Meanwhile**: the hedged deployment (§3) carries FRI's full PQ posture unconditionally.
+
 ## 5. Artifacts
 
 `THE_PROTOCOL.md` (the statement and status ledger); `rust/crystalline` (the reference
