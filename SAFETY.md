@@ -989,6 +989,15 @@ digits; **the exit**), and one open link:
 > the active depths live**; the Nakayama twist derivation owed (first cut caught by the
 > harness, 0/86 — owned). Next: derive the twist, compute the pairing at the active depths.
 > (`notes/PRIZE_PROOF_S060_20260830.md`.)
+> **The Jacobian twist (S061) `[T]`**: `λ∘σ₃ = λ∘(y^{−2/3}·)` — the Nakayama twist of the
+> sampler is rotation by `−2·3^{−1}` (the Jacobian of `y ↦ y³`; twist support = the 2-adic
+> digits of `−2/3`; verified 5 conductors; the earlier `y²` guess was its mod-8 truncation —
+> owned). **The exact certificate operator**: `Ψ° = e₂ + F°(e₁·) + y^{−2/3}σ₃^{−1}` —
+> adjointness and duality exact on 126/126 states; `Ψ° = Θ°_{tw} + filtration-raising`, so
+> the certificate space is a **convergent triangular recursion over the twisted
+> inverse-Kummer kernel** (`Θ°_{tw} = e₂ + y^{−2/3}σ₃^{−1}`, norm-telescoping-explicit),
+> with the leading operator carrying the full dimension on 120/126. Next: the parity pairing
+> through the recursion at the active depths. (`notes/PRIZE_PROOF_S061_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
