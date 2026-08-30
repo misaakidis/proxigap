@@ -289,7 +289,16 @@ banked: the horizon `[T]` (the anchor and the template), masses ≤ 2, `ε_1`-ki
 transients. Repositioned core `[C]`: shadow-twin + absorption identities ⟹ contradiction one
 level up.
 
-**The chain characterization and the splice** `[D — S020, symbolic]`: a criminal ⟺ a
+**The cleaned merge** `[D — S021, symbolic; corrects S020 §3]`: the shadow tower is canonical —
+no splice WLOG (§9 row). Tower-free final form of the core: **no twinned all-even set is
+solvable**; folding the solved equation, ⟺ **the Witt escape**:
+`\mathrm{Witt}(c^*) = Q₂′ + Σe₂(c^*|_T) + Σρ₀ℓ_T(c^*) ∉ im(A_W)` for a doubled-cell state `W`
+with an **alternating** solver `c*` (the alternating lemma is its measured γ-companion; the
+spine stratum is S003's `R ∉ (σ₃+f²)W`, a `[T]`-reduction). Ceiling noted: counts are bounded,
+so absorbing every Witt layer = exact `h`-periodicity — the two-digit reduction is where the
+finite information stops, no ladder shortcut in either direction.
+
+**The chain characterization and the splice** `[D — S020, symbolic; §3's WLOG retracted S021]`: a criminal ⟺ a
 **fully-solvable decode chain** (every state a collision, every lift word solving `A·b = Q`
 levelwise — S004 assembled; the lift words are the trace, decode is unit division, unique) with
 an **injective top letter**. With minimality, the twin law localizes to **one merge**: *the top
@@ -647,6 +656,7 @@ Three fronts, ordered: the bottom 576 (pure Kummer), the middle (derive `L_j`), 
 | R659 | "horizon = Merkle root" is **not** safely banked — hazard 2 |
 | R673 | **the Mersenne-pinning theorem is false as stated** — 128/384 interior nodes at `(α,β) = (8,13)/(13,8)`. *Open sub-correction:* the diagnosis in that commit (tails + internal pairs) is itself suspect — those nodes have `α+β ≥ m−1`, where (EX) is **vacuous**, so the verification script's filter (which tested the depths separately, not jointly) may have misfiled them. **Neither the theorem nor its refutation should be built on until this is re-run.** |
 | S006 | S004's dichotomy conjecture (solvable ⟹ flattenable, multiset scope) — 61 counterexamples at `16→32` despite holding exhaustively at `8→16`; with it the **multiset**-scope γ-fold lemma. Set scope (the alternating lemma) stands, 0 violations. |
+| S021 | S020 §3's splice WLOG — **the shadow tower is canonical**, there is no splice freedom on a single criminal; survives only as cross-criminal transport. The localization stands, cleaner and tower-free: *no twinned all-even set is solvable* ⟺ the Witt escape `\mathrm{Witt}(c^*) ∉ im(A_W)` at one doubled-cell state with an alternating solver. |
 
 ---
 
