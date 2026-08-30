@@ -301,6 +301,18 @@ Sq¹ → the digit-raise `β`) and every statement-level object re-based to ring
 convolution couples shifts at ruler depth `n/2`, against the twin-free vanishing meet at depth
 `n` — two adjacent bands, one equation, the ruler between them.
 
+**The horizon re-derived and the complement equation** `[D — S031, symbolic]`: the horizon's
+engine is **transitivity + all-ones Lucas** (all class counts of the full support equal
+`C(n−1,j−1)/j`, odd for odd `j` since `n−1 = 11⋯1` — the "negation involution" was bookkeeping);
+stabilizer ladder: full = horizon (closed), partial = spine (descends), trivial = the open
+stratum. Anchoring at the horizon by inclusion–exclusion with full-group closed forms:
+**`c_s(S) ≡ 1 + r + P_s + [3^{-1}s ∈ R] + C(r,2) + D_s(R) + t_s(R)`** (`R` = the complement,
+`D` = its (2,1)-adder) — extends R677's chart to the full system, spot-verified on a census
+member. **The twin law ⟺ this system has no transversal-containing solution `R`** (dense,
+`r ≥ n/2`) — one explicit equation anchored at a proved extreme; next: the **double-complement
+descent** (expand `D, t` of dense `R = ℤ/n∖R′` by the same closed forms — twin-freeness
+re-enters self-similarly at the small end).
+
 **The triage and the third involution** `[D — S030, symbolic]`: Route 4 → **the twin-halving
 lemma** (a twin's swap translates solutions by the explicit deep `δ = (1+x^{n/2})(x^b∂g+x^{3b})`;
 a certificate pairing oddly with `δ` halves the solution space) — demoted to lemma-supplier;
