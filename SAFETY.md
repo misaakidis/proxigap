@@ -301,6 +301,17 @@ Sq¹ → the digit-raise `β`) and every statement-level object re-based to ring
 convolution couples shifts at ruler depth `n/2`, against the twin-free vanishing meet at depth
 `n` — two adjacent bands, one equation, the ruler between them.
 
+**Safety is TIV at the ramified prime** `[D — S028, symbolic; corrects S015 §1's object]`: the
+invariant is **`e₃(U)` itself** (`A(𝔠)`, the anti-periodized count vector — no norm formula
+needed): safety(3) = `4 ∤ A(𝔠)` given the phase; TIV = `p ∤` its values — **one divisibility
+family, `q ∈ {4} ∪ {named primes}`**. The asymmetry is ramification: 2 is totally ramified in a
+smooth domain (the defining property and the hard prime are the same fact), odd `p` is
+transverse — so the `q = 4` member carries all structure and difficulty, the odd members are
+finite checks. **No discharge**: by the forgetting no-go, the 2-adic core cannot be reduced to a
+finite TIV-type check without the completeness-shaped boundary theorem — *the exit is the one
+non-TIV content of the program*. The two faces are provably independent (A never touches `p`,
+B never touches the mechanism); the paper structure is fixed.
+
 **Attempt 1, by contradiction** `[D — S027, symbolic]`: does not close; banked: **the
 twin-column identity** `col_b + col_{b+n/2} = (1+x^{n/2})(x^b∂g + x^{3b})` — twin columns
 differ only at depth ≥ `n/2` (shallow functionals cannot separate them); **the forgetting
@@ -726,6 +737,7 @@ Three fronts, ordered: the bottom 576 (pure Kummer), the middle (derive `L_j`), 
 | S021 | S020 §3's splice WLOG — **the shadow tower is canonical**, there is no splice freedom on a single criminal; survives only as cross-criminal transport. The localization stands, cleaner and tower-free: *no twinned all-even set is solvable* ⟺ the Witt escape `\mathrm{Witt}(c^*) ∉ im(A_W)` at one doubled-cell state with an alternating solver. |
 | S024 | The **two decks** conflation (shift `ι = x^n·`, a module map, vs negation `ν = σ_{n+1}`, the ring involution) running through S007–S017's homological language — repaired; Tate/transfer blocks (permutation action) sound; S013/S023 re-verify; S014's "gap" was an artifact and its quotient ideal is **zero**. |
 | S025 | **The Hadamard cascade**: the digit-sum cross term is the coefficientwise meet, not a ring product. Retracted: S013 §3's commutator-as-convolution-norm (correct: `[β,ε](g) = g ∧ x^h g`, **zero on sections**) and its γ-lead; S014 §2's `N(Y)` formula; S024 §2's `kill = x^nY²` and §3's single-indicator approach. Standing: `F = fold(D)` (the count-excess digit), the R700 μ-expansion as the closed form, S023 in full, the two-decks audit, S019–S022's architecture. |
+| S028 | S015 §1's TIV identification through `N(Y)` (retracted with the norm formula) — repaired with the right object: the invariant is **`e₃(U)`/`A(𝔠)` itself**; the unification stands, cleaner (safety = the ramified member of one divisibility family). S015 §§2–3 stand. |
 
 ---
 
