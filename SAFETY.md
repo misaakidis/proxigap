@@ -1068,6 +1068,15 @@ digits; **the exit**), and one open link:
 > The induction per octave: (i) recursive layer by hypothesis; (ii) ring-new by the
 > twisted-norm pairing; (iii) phantom by the source lattice — base enumerated `[T]`.
 > (`notes/PRIZE_PROOF_S069_20260830.md`.)
+> **The visibility filtration (S070)**: `[T]` lift-detection ⟺ `fold(Rk) ∉ im A′(Y)` — the
+> three layers are **intrinsic** (how far the obstruction is visible: shadow / this scale's
+> ring / this scale's support). `[M — 12,288/12,288]` **the containment law = the
+> absorber-shadow lemma**: ring-absorbable at `Z` ⟹ the absorber's shadow lies in
+> `𝔽₂^{occ(Y)} + ker Ψ_Y` (off-support it looks like a kernel element; equivalence by the
+> source lattice theorem + Fredholm). Derivation frame: the k-weighted band cascade
+> `fold(R_Zk) = R₂^Y(k) + P^Y(k,β′) + M^Y(k,β′)`. The induction = three named lemmas
+> (recursive `[T]` / ring pairing / phantom source), glued by the absorber-shadow lemma,
+> from the enumerated base. (`notes/PRIZE_PROOF_S070_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
