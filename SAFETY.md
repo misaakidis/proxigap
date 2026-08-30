@@ -1016,6 +1016,15 @@ digits; **the exit**), and one open link:
 > certificate theory — the cherry is a virtual pair.** The engine = two explicit families:
 > (A) the twisted-Kummer pairing; (B) phantom-pair certificates — both finite recipes per
 > state. (`notes/PRIZE_PROOF_S063_20260830.md`.)
+> **The source lattice theorem (S064) `[T — Fredholm + 550/550]`**: relations among ring
+> columns = `Ψ_{ring}(â)` by additivity, so **realizable phantom sources =
+> `((ker Ψ_{ring})|_{unocc})^⊥`** — the even-boundary law is the `J`-case
+> (`J ∈ ker Ψ_{ring}`, derived). The `Θ` gain ladder verified (S039's law minus the `e₁`
+> term). **The certificate theory is complete in structure — one Kummer object
+> (`ker Ψ_{ring}`) and the support split generate everything. The engine's final costume:
+> for every odd `ρ`-orthogonal move, either `[Rk] ≠ 0` in `coker Ψ_{ring}`, or the absorber
+> coset misses the occupied subspace** — one alternative, all terms Kummer-computable.
+> (`notes/PRIZE_PROOF_S064_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
