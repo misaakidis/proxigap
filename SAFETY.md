@@ -135,6 +135,19 @@ flattenable (twin-alternating lifts; = the set-member γ-fold lemma at the state
 peel; the 61 violators are exactly debris-only states. The safety chain needs only set members
 and is untouched.
 
+**The two-face audit** `[D — S007, symbolic]`: every dual structure in the program is a face of
+the half-turn `ι` — and `ε = 1+ι` with `ε² = 0`, exact by freeness of the action, identifies
+**the pushdown as the Tate complex of the half-turn**. Exact reformulations: *the folded carry
+law ⟺ `Q ∉ im(A) + im(1+ι)`*; the γ-side ⟺ `γ ∈ im(A) + im(1+ι)`. The carry parity is the
+**monodromy of the double cover** (winding of the sum path); pair-freeness is a **section**;
+twin-free sets are sections of pullbacks (`S ⊔ ιS = π^{-1}πS`); and **the twin law is a discrete
+Borsuk–Ulam statement** — an all-even set must meet its own antipode. Three candidate genres for
+the one inequality the ladder still owes (§2½.8): (a) mass-vs-conductor counting (the peel
+route), (b) Tucker-type matching parity (all-evenness = a perfect matching of triples within
+classes; the escape = no matching coexists with a section), (c) design-theoretic 2-rank bounds
+(the measured `rank(A)` is small and structured; certificates = the cycle space of the sum
+design's incidence graph).
+
 **The twin law** `[D — S005, symbolic]`: layer 0 in final form — no-injective-descent ⟺ **every
 all-even set contains a top-bit twin pair `{a, a+n/2}`** ⟺ `σ₃(f) = f³ + f·∂(f)` (`∂` = the
 convolution-square carry, full group ring) has no twin-free solutions; the spine equation is the
@@ -419,6 +432,10 @@ and grows only downward; each increment must be paid at its level.
 11. ~~**S005's twin-law package**~~ **DISCHARGED (S006)**: γ-fold identity, orbit closure at
     `ν = 5..8`, twins in all 700 members, `(p,r)` sieve clean, `Ẽ₂` projection identity —
     zero failures; the multiset γ-lemma scope is **false** (item 10), set scope stands.
+12. **S007's two-face package**: the Tate-form equivalences (`fold` law ⟺ `Q ∉ im(A)+im(1+ι)`)
+    against the folded computations on the censuses; the empirical `rank(A)` law in
+    `(n, m, twins)` across censuses and random all-even multisets (2-rank hunt); the
+    universal-syzygy census (`ker A` vs `{1⃗, b^{(0)},` twin swaps`}` + the kernel window).
 
 ---
 
