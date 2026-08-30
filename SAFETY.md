@@ -98,6 +98,21 @@ coordinates. Sharpened single target, measured ⟺ safety(3) on the whole known 
 At the root (conductor 2) all depth-4 members have every column zero and a nonzero target — the
 certificate degenerates to *"the wrap-count in one parity class is odd"*, a pure count `[M]`.
 
+**The law's skeleton** `[T — S003, derived + asserted]`: (i) `A·b = Ψ(d)` — `im(A) = Ψ(V_S)`, the
+identification is an identity; (ii) **the digit lemma**: on members `A·b^{(j)} = K^{(j)}` (the
+carry-parity vector into digit `j`) for every `j < κ`, `K^{(0)} = 0`, and `K^{(κ)} = Q` — the
+image contains the whole carry cascade except its final term, which has no digit vector because
+positions have no bit `κ` (*the one-more-carry principle*); (iii) `Q = (σ₃(f̃)+f̃³+f̃Ẽ₂)/w̃^h` at
+the doubled conductor; (iv) **the bottom collapse**: every conductor-2 column vanishes for every
+support with `m ≡ 2 (mod 4)` (Lucas), so the root certificate is a pure count — it fires ⟺ a
+**containment count** `#\{T: ΣT ⊇ h\}₂` or `#\{T: ΣT ⊇ h+1\}₂` is odd (ε is their sum, hence
+weaker); (v) **the spine reduction**: on `S = D∪(D+H)`, `fold(col_u) = (σ₃+f²)(x^{πu})`,
+`(σ₃+f²)(f) = 0`, distinct-cell triples vanish under folding, and `fold(Q) = R` = the middle-band
+count of the base's own `2d+e` addition — the law on the spine ⟺ `R ∉ (σ₃+f²)(W)`, verified
+264/264 through the reduction; (vi) `[M]` `fold(γ) ∈ span\{fold K^{(j)}\}` on all 696 members
+(= `fold K^{(κ−1)}` exactly on spine and A-type) — with (ii) this implies the γ-fold lemma:
+γ is itself a carry combination.
+
 
 ---
 
@@ -272,6 +287,9 @@ equation with `e₂` deleted; solutions have odd `|B|` automatically; verified e
   and the surviving statement is the **folded carry law** `fold(Q) ∉ im(fold(A))`.*
 - **The root certificate** `[M, 14/14 families; D for the general law]`: at the bottom `e₁ → 0`,
   `e₂ → 1`, `Ψ → σ₃+1`, and the kill is **one odd ⟨3⟩-orbit-sum** of the folded carry.
+  *S003 derived the elementary root case outright:* the conductor-2 system is **empty** for every
+  `m ≡ 2 (mod 4)` support (bottom collapse `[T]`), so the root test is the parity of two
+  containment counts — pure counting, ε strictly weaker (§1½ item (iv)).
 
 **Cohomological form** `[D]`: `R_g` is a **permutation module** for `Γ = ⟨3⟩`, so
 `R_g/im(σ₃+1) ≅ 𝔽₂^{#orbits}` with an element's class = its **vector of orbit-sums**, and
