@@ -72,6 +72,16 @@ redesign of the arithmetization (AIR unchanged; the quotient algebra is untouche
   masking on top (unchanged from standard practice).
 - **No batching at the kill layer**: the ⟨3⟩ sampler has zero entropy — a theorem, not an
   implementation gap; batching-style savings must come from the split-prime face.
+- **Publicness (PQ)**: the Shor/HSP-immunity of the structural layer is contingent on every
+  order and period being *public* (order 256 by construction, the split prime explicit, the
+  zero-entropy sampler). A variant that hides a parameter or an order manufactures a hidden-
+  subgroup instance where none exists today and must re-run the PQ analysis
+  (`notes/pq_safety_of_crystalline.md` §4.1; the zero-discount theorem:
+  `notes/PRIZE_PROOF_S072_20260830.md` PQ-1).
+- **Single prover (PQ)**: all post-quantum claims here are single-prover statements — the
+  zero-quantum-discount theorem (S072 PQ-1) uses exactly that hypothesis. A split-prover
+  deployment is an entangled nonlocal game where classical soundness does not transfer
+  (`notes/bell_soundness.md`); any Crystalline PQ claim must name this exclusion.
 - **Unbenchmarked**: the crate is a reference skeleton; all performance claims above are
   structural, not measured.
 

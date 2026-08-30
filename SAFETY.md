@@ -1095,6 +1095,17 @@ digits; **the exit**), and one open link:
 > `[T]` + block theorem + two spectral statements per octave. Assert queue:
 > `experiments/s071_absorber_shadow.py` (deferred per user directive).
 > (`notes/PRIZE_PROOF_S071_20260830.md`.)
+> **The PQ safety theorem (S072) `[P — protocol round]`**: single-prover Crystalline's
+> structural layer takes **zero quantum discount** (soundness is a transcript-emptiness
+> statement; a single quantum prover's value = the classical unbounded value), so the exit
+> theorem, once proved, transfers to quantum adversaries verbatim — and the theorem's two
+> hypotheses (no computational assumption; single prover) are exactly the PQ ledger's two
+> open exposure rows, deriving the ledger's shape. The spin chapter's `|ψ_Z⟩` is a
+> stabilizer state **by explicit tableau**: generators `i^{−q(a)−2⟨ρ,a⟩}X(a)Z(ρ∧a)`
+> (`a ∈ ker A′`) + `Z(K^⊥)` — the Wu meet-form diagonal is the X→Z coupling; ABK evenness
+> = no magic phase. PQ safety remains **conditional on the exit theorem** — the one gap.
+> Fences added to `CRYSTALLINE.md` §4 (publicness; single-prover). Assert owed: the
+> tableau check. (`notes/PRIZE_PROOF_S072_20260830.md`, `notes/pq_safety_of_crystalline.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
