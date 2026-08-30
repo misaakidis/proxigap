@@ -117,7 +117,7 @@ count of the base's own `2d+e` addition — the law on the spine ⟺ `R ∉ (σ�
 the projected multiset's system — `fold(A) = A′`, `fold(K^{(j)}) = K′^{(j)}` (`j ≤ κ−1`, so
 `fold(K^{(κ−1)}) = Q′`), `fold(γ) = γ′` — and **the h-phase ⟺ `C′` even ∧ `A′·b* = Q′`** with
 `b*` the member's own top-bit word. Hence `Q′ ∈ im(A′)` on every member: **the first-order folded
-carry is always absorbed, by the top bits**; the folded carry law is the *second Witt layer* —
+carry is always absorbed, by the top bits**; the folded carry law is the *second digit layer* —
 `fold(Q) = Q₂′ + Σe₂(b*|_T) + Σρ₀ℓ_T(b*)`, equivalently `fold(K^{(κ)}+K^{(κ−1)}) ∉ im(A′)`, *the
 final carry increment escapes*. **Carry-absorption dichotomy**: projected (doubled-cell) states
 absorb their carry `[D]`; injective states never do `[M]` — doubled cells are the only absorbers.
@@ -181,14 +181,14 @@ per-point integer lift choice, acting by `Q ↦ Q + A·b` *exactly* (no boundary
 relabeling, all configurations; S008's turn is its global slice) — a configuration *is* a gauge
 representative of its support, every lift of a **set** support is automatically pair-free, and
 safety = the defect class of a set support is never gauge-trivial; two digits suffice *because*
-the gauge acts affinely through two Witt digits. **Certificates are gauge-invariant
+the gauge acts affinely through two digits. **Certificates are gauge-invariant
 observables**: `L_j` is the anomaly span at level `j`, and the bottom collapse says the deepest
 carry digits are exact invariants (zero gauge-derivative) — the collapse has a reason, not just
 a Lucas computation. **Absorption is the transfer**: twin slots have equal columns, their
 difference-bit spans a free antipode-orbit summand where Tate vanishes — the transfer kills the
 class; a set support has no orbit and no transfer. **The germ is `i² = −1`**: the antipode lifts
 only to quarter-turns — the extension is nonsplit already over the 2-torsion subgroup, and the
-carry cocycle, `w₁`, one-more-carry, and the Witt layers are this one fact propagated through
+carry cocycle, `w₁`, one-more-carry, and the digit layers are this one fact propagated through
 the tree. Exit theorem in mechanism form `[C]`: *on a transfer-free support satisfying the
 phase, the classifying structure does not factor through a free antipode-module.*
 
@@ -204,13 +204,13 @@ sections of the deck's sign line bundle, `e₁` is the linear one, `e₃` the fi
 gauge self-interaction. Forward lead `[D]`: **the kill class is the Bockstein of the phase
 class** along `0 → ℤ/2 → ℤ/4 → ℤ/2 → 0` in the gauge complex — the exit = a nonvanishing
 Bockstein; develop the `Sq¹`-calculus of the defect (derivation + Leibniz + `Sq¹∘Sq¹ = 0`)
-as the replacement for Witt bookkeeping.
+as the replacement for digit-carry bookkeeping.
 
 **The Sq¹ calculus** `[D — S013, symbolic]`: digit rules — `digit₁(x+y) = x₁+y₁+x₀y₀` (additivity
 defect = cup), `digit₁(xy) = x₀y₁+x₁y₀+μ(x₀,y₀)` (`μ` = the multiplication cocycle, the algebra
 avatar of `i²=−1`). Consequences: **two digits suffice = `Sq¹∘Sq¹ = 0`** (the banked reduction's
 one-symbol reason); the kill class = `μ` **evaluated along the phase equation** (S011's
-factorization chain, arrows named); **`β(εx) = ε(βx) + x·ιx`** — the fold and the Witt-raise
+factorization chain, arrows named); **`β(εx) = ε(βx) + x·ιx`** — the fold and the digit-raise
 commute exactly up to the **deck norm**, the structural content of R692's refutation, with the
 lead *γ = the norm term of the phase data* (explains γ-folds-away and γ-on-sets in one formula).
 **Verdict `[D]`: the exit invariant is quadratic (Arf-type)** — `γ, Q` are `e₂`-refinements, so
@@ -483,7 +483,7 @@ every full odd ⟨3⟩-orbit is half-turn closed) hence follows from completenes
 attacked family-free; pigeonhole gives "a twin eventually", (L1) is "a twin immediately".
 Mechanism complete as a picture: **the decode tree needs a twin at every node** (only twins
 absorb carries); pair-freeness bans the twin at the root — layers 0 and 1 are "injectivity is
-sterile" at consecutive Witt layers of one equation.
+sterile" at consecutive digit layers of one equation.
 
 **The school's vocabulary** `[T — S036, standard facts]`: in Turyn/Schmidt terms (litrev §8),
 "safety is TIV at the ramified prime" (S028) = **`t = 2` is self-conjugate mod `2^{κ+1}`** —
@@ -516,6 +516,24 @@ of `R(e₁,…,e_m) = Res(g, g(−z))` realize `mh + E`, and on which strata rea
 `e₃` (kill-failure forces the min into the `e₃`-free truncation; a stratum where that
 truncation is deeper than `mh + E` is an exit stratum).
 (`notes/PRIZE_PROOF_S037_20260830.md`, `experiments/s037_ledger_smoke.py`.)
+Standard-facts citations (litrev): Washington (ramification, cyclotomic fields), Holte (the
+carry cocycle), Isaksen (2-adic digit calculus), Lam–Leung cite-not-derive.
+
+**The ledger on the censuses** `[M — S038, zero failures]`: ledger inequality, shallow-point
+cap, and `v(Res) = mh + E` verified on all 700 members. **Ruler-deep-everywhere counts the
+growth law's base layer**: 4/4, **24**/40, **240**/656 — exactly the `2⁰`-stratum sizes of
+`40 = 24·2⁰ + 4·2²`, `656 = 240·2⁰ + 104·2²` (membership-level check owed) — the first
+candidate bridge between the difference side (ruler) and the sum side (census). **The global
+realization route is null at mass 6**: in all 12 tested members the `e₃`-free truncation of
+`R` carries the min (`v(R|_{e₃→0}) ≤ mh+E`) — exit strata, if any, are not at small mass;
+the sharper instrument is the **row-realization profile** (per-point rows carry `e₃` with unit
+coefficient; a point whose row min needs `j = 3` caps `v(e₃) = E_i` pointwise — owed).
+**Clustering bound** `[P]`: every point of a whole-ladder criminal has a partner at
+`v₂(d) ≥ κ − ⌊log₂(m−1)⌋`; at mass 6: ≤ 3 classes mod `h/4`, all of size ≥ 2, every
+conductor. **`d((w^i)) = 2` for all `i ≤ 2^{κ−1}`** `[T — two lines]`: proper ideals contain
+no monomials; `w^{2^a} = 1+x^{2^a}` has weight 2 — Hamming distance is blind to the lower
+half of the depth filtration (the quadratic verdict's external face; doubling recursion
+above `2^{κ−1}`). (`notes/PRIZE_PROOF_S038_20260830.md`, `experiments/s038_ledger_census.py`.)
 
 ---
 

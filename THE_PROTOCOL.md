@@ -101,7 +101,7 @@ arithmetic (`δ*`) unchanged on the attack side.
 ## 9. Status — what is pending for the safety proof
 
 1. **The one open statement `[C]`** (five equivalent costumes, one content): the meet statement
-   of §6 = `F ∉ im(A)` on phase members = the folded carry law = the twin law at both Witt
+   of §6 = `F ∉ im(A)` on phase members = the folded carry law = the twin law at both digit
    layers ("injectivity is sterile") = the exit. Reduced instances: the **spine case**
    `R ∉ (σ₃+f²)W` (`[T]`-reduction, statement open); the induction architecture (minimal
    criminal → the surviving branch is the twinned case, on friendly terrain) stands ring-internal.
