@@ -968,6 +968,16 @@ digits; **the exit**), and one open link:
 > theorem operating as stated). Strategic fork recorded: (A) the transport campaign on the
 > relative engine; (B) open the untouched (O2) lossy budget front; (O3–O6) available as
 > bounded work. (`notes/PRIZE_PROOF_S058_20260830.md`; PRIZE_GRAPH O1 row updated.)
+> **Circular polarization (S059)**: `[P]` circular basis = the characters (helicity doublet
+> = the conjugate pair; linear basis = cos/sin, mod-4-only; quarter-wave plate = the
+> quadrature; Stokes parameters = the digit-1 data, `S₃` = the imaginary mod-4 winding).
+> `[T, 2498/2498]` the tripling flow is **achiral** and its orbits are chiral-paired except
+> in the deepest two shells (real orbits = the quarter-turn region — the poles at ±i);
+> `[T]` conjugation acts trivially on every gap coordinate (filtered automorphism, 1-dim
+> graded pieces) — **chirality is invisible mod 2**, the wall rediscovered from polarization.
+> `[M, owned]` "chiral except polar" fails (achiral: 23,228, polar-supported only 2,364).
+> The wave-optics dictionary is closed; the S058 fork stands.
+> (`notes/PRIZE_PROOF_S059_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
