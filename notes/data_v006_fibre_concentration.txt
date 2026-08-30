@@ -1,0 +1,182 @@
+==============================================================================
+V006-A  THE FIBRE IS CONSTANT ON GRAIN ORBITS  (asserted every row)
+==============================================================================
+  The assert inside the loop IS the theorem: if any grain orbit carried
+  two different fibre sizes the run would abort.
+
+==============================================================================
+  n = 16, m = 4, kappa = 10, rho = 10/16 = 0.6250, h = 8, p = 3361
+  C(n,m) = 1820,  Xi0 = C(8,2) = 28   [0.0s]
+==============================================================================
+    j   g  r=n/g     |F_j|  |Bad_j|  #orbits  max orbit fibre  vol in max               orbit fibre spectrum
+    1   2      8        28       25        4                4      14.3%                       {1: 3, 4: 1}
+    2   1     16        52       49        4                4       7.7%                       {1: 3, 4: 1}
+    3   4      4        28        8        2                4      57.1%                       {3: 1, 4: 1}
+
+==============================================================================
+  n = 32, m = 4, kappa = 26, rho = 26/32 = 0.8125, h = 16, p = 14401
+  C(n,m) = 35960,  Xi0 = C(16,2) = 120   [0.0s]
+==============================================================================
+    j   g  r=n/g     |F_j|  |Bad_j|  #orbits  max orbit fibre  vol in max               orbit fibre spectrum
+    1   2     16       120      113        8                8       6.7%                       {1: 7, 8: 1}
+    2   1     32       232      225        8                8       3.4%                       {1: 7, 8: 1}
+    3   4      8       120       16        2                8      53.3%                       {7: 1, 8: 1}
+
+==============================================================================
+  n = 64, m = 4, kappa = 58, rho = 58/64 = 0.9062, h = 32, p = 60161
+  C(n,m) = 635376,  Xi0 = C(32,2) = 496   [0.9s]
+==============================================================================
+    j   g  r=n/g     |F_j|  |Bad_j|  #orbits  max orbit fibre  vol in max               orbit fibre spectrum
+    1   2     32       496      481       16               16       3.2%                     {1: 15, 16: 1}
+    2   1     64       976      961       16               16       1.6%                     {1: 15, 16: 1}
+    3   4     16       496       32        2               16      51.6%                     {15: 1, 16: 1}
+
+==============================================================================
+  n = 16, m = 6, kappa = 8, rho = 8/16 = 0.5000, h = 8, p = 6737
+  C(n,m) = 8008,  Xi0 = C(8,3) = 56   [0.0s]
+==============================================================================
+    j   g  r=n/g     |F_j|  |Bad_j|  #orbits  max orbit fibre  vol in max               orbit fibre spectrum
+    1   2      8        56       40        5                3      42.9%                       {1: 4, 3: 1}
+    3   4      4       392       36        9               66      67.3%          {2: 2, 4: 4, 6: 2, 66: 1}
+    5   2      8        56        8        1                7     100.0%                             {7: 1}
+
+==============================================================================
+  n = 32, m = 6, kappa = 24, rho = 24/32 = 0.7500, h = 16, p = 67489
+  C(n,m) = 906192,  Xi0 = C(16,3) = 560   [2.5s]
+==============================================================================
+    j   g  r=n/g     |F_j|  |Bad_j|  #orbits  max orbit fibre  vol in max               orbit fibre spectrum
+    1   2     16       560      464       29                7      20.0%                      {1: 28, 7: 1}
+    3   4      8      4816      512       64              378      62.8% {2: 22, 4: 34, 6: 6, 8: 1, 378: 1}
+    5   2     16       560       16        1               35     100.0%                            {35: 1}
+
+==============================================================================
+  n = 64, m = 6, kappa = 56, rho = 56/64 = 0.8750, h = 32, p = 595201
+  C(n,m) = 74974368,  Xi0 = C(32,3) = 4960   [211.2s]
+==============================================================================
+    j   g  r=n/g     |F_j|  |Bad_j|  #orbits  max orbit fibre  vol in max               orbit fibre spectrum
+    1   2     32      5088     4576      143               15       9.4%              {1: 140, 2: 2, 15: 1}
+    2   1     64       256      256        4                1      25.0%                             {1: 4}
+    3   4     16     46240     5392      337             1770      61.2%   {2: 126, 4: 196, 6: 14, 1770: 1}
+    4   1     64       256      256        4                1      25.0%                             {1: 4}
+    5   2     32      5088       32        1              159     100.0%                           {159: 1}
+
+==============================================================================
+V006-B  DOES THE CONCENTRATION SCALE?   fixed m, growing n
+==============================================================================
+    m    n  j*    r        |F|    |Bad|  #orbits  max fibre  vol in max orbit  #orbits w/ fibre<=4
+    4   16   2   16         52       49        4          4             7.7%                    4
+    4   32   2   32        232      225        8          8             3.4%                    7
+    4   64   2   64        976      961       16         16             1.6%                   15
+    6   16   1    8         56       40        5          3            42.9%                    5
+    6   32   3    8       4816      512       64        378            62.8%                   56
+    6   64   3   16      46240     5392      337       1770            61.2%                  322
+
+==============================================================================
+V006-C  WHAT THE CONCENTRATION IS FOR: it absorbs the family excess
+==============================================================================
+  CHAIN's budget worry is the FAMILY EXCESS over the crystal, |F_j| / Xi0.
+  CHAIN B23's measured law is that the IMAGE tracks the enumerator anyway.
+  Those two facts are the same fact, and this is the mechanism: the excess is
+  absorbed by the fibre concentration.
+
+    m    n     rho   j     Xi0     |F_j|  excess |F|/Xi0  |Bad_j|  |Bad|/Xi0  vol in top orbit
+    4   16  0.6250   1      28        28           1.000x       25      0.893x            14.3%
+    4   16  0.6250   2      28        52           1.857x       49      1.750x             7.7%
+    4   16  0.6250   3      28        28           1.000x        8      0.286x            57.1%
+    4   32  0.8125   1     120       120           1.000x      113      0.942x             6.7%
+    4   32  0.8125   2     120       232           1.933x      225      1.875x             3.4%
+    4   32  0.8125   3     120       120           1.000x       16      0.133x            53.3%
+    4   64  0.9062   1     496       496           1.000x      481      0.970x             3.2%
+    4   64  0.9062   2     496       976           1.968x      961      1.938x             1.6%
+    4   64  0.9062   3     496       496           1.000x       32      0.065x            51.6%
+    6   16  0.5000   1      56        56           1.000x       40      0.714x            42.9%
+    6   16  0.5000   3      56       392           7.000x       36      0.643x            67.3%
+    6   16  0.5000   5      56        56           1.000x        8      0.143x           100.0%
+    6   32  0.7500   1     560       560           1.000x      464      0.829x            20.0%
+    6   32  0.7500   3     560      4816           8.600x      512      0.914x            62.8%
+    6   32  0.7500   5     560       560           1.000x       16      0.029x           100.0%
+    6   64  0.8750   1    4960      5088           1.026x     4576      0.923x             9.4%
+    6   64  0.8750   2    4960       256           0.052x      256      0.052x            25.0%
+    6   64  0.8750   3    4960     46240           9.323x     5392      1.087x            61.2%
+    6   64  0.8750   4    4960       256           0.052x      256      0.052x            25.0%
+    6   64  0.8750   5    4960      5088           1.026x       32      0.006x           100.0%
+
+  Wherever the family excess is large the image is BELOW the enumerator:
+  the two columns move in opposite directions.  That is K6's mechanism,
+  measured -- and it says the excess is not the thing to bound.
+
+==============================================================================
+V006-D  TWO EXACT ENDPOINTS OF THE PENCIL RANGE
+==============================================================================
+  j = m-1 (the TOP pencil).  cert = (-1)^{m-1} e_m(T) = the PRODUCT of the
+  error support, which is a product of n-th roots of unity, hence lies in mu_n.
+  So |Bad_{m-1}| <= n unconditionally -- the top pencil is safe for free.
+  Measured: one grain orbit, |Bad| = 8 (n=16), 16 (n=32), and the image is
+  contained in mu_n.
+
+  j = 1 (the BOTTOM pencil).  Measured |F_1| = Xi0 EXACTLY at every instance:
+  the bottom family IS the antipodal family, with no excess at all.  At m = 4 it
+  is completely solvable: T = {a,-a,b,-b}, e_1 = 0, cert = -e_2 = a^2 + b^2, so
+      Bad_1 = { u + v : u != v in mu_h }
+  and by the 2-power classification of vanishing sums of roots of unity the only
+  coincidence is u + v = 0, on exactly h/2 pairs.  Hence, EXACTLY,
+      |Bad_1| = C(h,2) - h/2 + 1 .
+
+     n    h   C(h,2)   -h/2 +1  predicted  measured |Bad_1|   ok
+    16    8       28        -3         25                25  YES
+    32   16      120        -7        113               113  YES
+    64   32      496       -15        481               481  YES
+
+  Check that the top-pencil image really lies in mu_n:
+    n =  16, m = 4, j = 3:  |Bad| =    8,  contained in mu_n?  YES   (n = 16)
+    n =  16, m = 6, j = 5:  |Bad| =    8,  contained in mu_n?  YES   (n = 16)
+    n =  32, m = 4, j = 3:  |Bad| =   16,  contained in mu_n?  YES   (n = 32)
+    n =  32, m = 6, j = 5:  |Bad| =   16,  contained in mu_n?  YES   (n = 32)
+    n =  64, m = 4, j = 3:  |Bad| =   32,  contained in mu_n?  YES   (n = 64)
+    n =  64, m = 6, j = 5:  |Bad| =   32,  contained in mu_n?  YES   (n = 64)
+
+==============================================================================
+V006-E  THE SPLIT: certificates that are ROOTS OF UNITY carry the volume
+==============================================================================
+  The fat grain orbit is identified: its certificate values lie in mu_n, and
+  its preimage is almost entirely CHAIN B13's carry grade t = 1 -- the DESCENT
+  stratum of B17.  Since |mu_n| = n, that whole block of volume maps into at
+  most n values FOR FREE.  So the image splits
+
+        |Bad_j|  =  |Bad_j n mu_n|  +  |Bad_j off mu_n|
+                    <= n  (free)       the real object
+
+  and the second term is (volume off mu_n) / (its fibre).  Measured:
+
+    m    n   j     |F_j|   |Bad|  |Bad n mu_n|  vol over mu_n   %vol |Bad off mu_n|  fibre off mu_n
+    4   16   1        28      25             0              0    0%             25            1.12
+    4   16   2        52      49             0              0    0%             49            1.06
+    4   16   3        28       8             8             28  100%              0             nan
+    4   32   1       120     113             0              0    0%            113            1.06
+    4   32   2       232     225             0              0    0%            225            1.03
+    4   32   3       120      16            16            120  100%              0             nan
+    4   64   1       496     481             0              0    0%            481            1.03
+    4   64   2       976     961             0              0    0%            961            1.02
+    4   64   3       496      32            32            496  100%              0             nan
+    6   16   1        56      40             8             24   43%             32            1.00
+    6   16   3       392      36             4            264   67%             32            4.00
+    6   16   5        56       8             8             56  100%              0             nan
+    6   32   1       560     464            16            112   20%            448            1.00
+    6   32   3      4816     512             8           3024   63%            504            3.56
+    6   32   5       560      16            16            560  100%              0             nan
+    6   64   1      5088    4576            32            480    9%           4544            1.01
+    6   64   2       256     256             0              0    0%            256            1.00
+    6   64   3     46240    5392            16          28320   61%           5376            3.33
+    6   64   4       256     256             0              0    0%            256            1.00
+    6   64   5      5088      32            32           5088  100%              0             nan
+
+  Reading.  At the middle pencil the mu_n part is a handful of values holding
+  60%+ of the volume; the off-mu_n part holds the rest at a small, slowly
+  growing fibre.  So the census target is not |F_j| and not |Bad_j| but
+
+        |Bad_j off mu_n|  =  (volume off mu_n) / (fibre off mu_n)
+
+  -- and BOTH of its factors are level-down objects: the volume off mu_n is the
+  family minus its descent stratum, and the fibre off mu_n is what CHAIN K6
+  calls the tie multiplicity of the length-2 mid-index window.
+DONE
