@@ -825,6 +825,21 @@ digits; **the exit**), and one open link:
 > step = (L1) γ-lemma + (L2) pair-absorption + (L3) parity law + (L4) the two-point avoidance
 > `[Q₂′ + T₂(β₀)] ∉ {0, w_Z}` — all one state wide, no lift quantification.**
 > (`notes/PRIZE_PROOF_S045_20260830.md`, `experiments/s045_absorption.py`.)
+> **The mechanism breakdown (S046)**: the incidence operator in ring form is the additive
+> polynomial **`Ψ = e₂·id + e₁·Frob + σ₃`** `[T]`; **the spine = Fix(conjugation) = the
+> growth law's `2⁰` stratum** `[T + exact]` (singleton set-fibers = doubled members 264/264);
+> **the set-land wall**: spine shadows have odd kernel vectors but their moves create repeats
+> — pair-freeness enters as the legality wall for kernel moves (the S045 parity law is
+> set-land-only; kernel-wide even vectors can have `[Rk] ≠ 0`). **Generalized exchange law
+> `[M, 376/376]`**: `γ′ ≠ 0 ⟺ ker Ψ even-only ⟺ 1⃗ ∈ rowspace(Ψ)`. **The odd-kernel
+> middle-band law `[M, 130160/130160 kernel-wide]`**: `[Rk] ≠ 0` in `coker Ψ` for EVERY
+> odd-weight kernel vector — the engine behind `w_Z ≠ 0`; mechanism = the pairing
+> `B(μ,k) = ⟨μ, Rk⟩` on `ker Ψ^T × ker Ψ` detecting parity (the CHAIN-B40 symplectic/Arf
+> shape, located). `1_H ∈ ker Ψ^T` always on the sieve `[T — Lucas]`. Killed and owned
+> (S046): the snake identification, the δ-avoidance (basis-sampling artifact — method rule:
+> enumerate kernels, never sample bases for universal claims), the kernel-wide parity law,
+> the uniform certificate and trace lemma.
+> (`notes/PRIZE_PROOF_S046_20260830.md`, `experiments/s046_mechanisms.py`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
