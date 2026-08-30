@@ -109,7 +109,7 @@ buried as a confirmation.
 
 | id | statement | owner wave | shape |
 |---|---|---|---|
-| **O1** | the exit theorem — safety(3) over ℤ | Waves 1–3 | the hard core; three fronts (bottom Kummer / middle `L_j` / shallow) + transport |
+| **O1** | the exit theorem — safety(3) over ℤ | Waves 1–3 | **rewritten (S043): `E(h)`: `fold(F) ∉ im A_{h/2}(πS)`, one fold, closed-form image, induction on the tower; open core = the absorption step** |
 | **O2** | section-free uniform bound, lossy wide-stratum form | Wave 4 | counting with ~60 bits headroom; pushdown/stratum machinery |
 | **O3** | cleanness/TIV at the named prime | Wave 5 | finite per prime; dichotomy + computation; structured-instance fence |
 | **O4** | ★ distinctness at the named prime | Wave 5 | instant per menu prime (Goldilocks: `r = 8`-family); else N₂-certificate |
