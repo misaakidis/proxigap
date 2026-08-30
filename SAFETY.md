@@ -939,6 +939,16 @@ digits; **the exit**), and one open link:
 > **the quadrature ledgers are self-similar; the invariant is the tower's limit** — the
 > transport/induction route, with the sector map (S053–S055) as instruments. Owned: the
 > vacuous per-class-mod-4 catch. (`notes/PRIZE_PROOF_S055_20260830.md`.)
+> **The octave recursion (S056)**: `[T]` absorbability at octave ≥ 2 forces kernel descent
+> (`π(Rk) = 0` ⟹ `x ∈ ker Ψ(πZ)`), and the absorber space is exactly the **descended image
+> `q(ker Ψ(πZ))`**, `q(x) = Ψ(Z)x/ε` — the relative band map of (Z over πZ). `[M]` the
+> second-octave obstruction quotient `r = Rk/ε` descends **nonzero** to the half cokernel
+> (28,672/28,672; while `[R′k] = 0` there always — the transported object is new); but
+> `q(ker) ⊄ im` (24/344 states only) — the second octave is the first-octave problem of the
+> RELATIVE operator, not of the half system itself. **The engine = a tower of relative band
+> operators, one per octave, same shape, twisted data; the open core = the relative engine
+> `r ∉ im(q)`, uniform in the tower** — the transport route's precise target.
+> (`notes/PRIZE_PROOF_S056_20260830.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
