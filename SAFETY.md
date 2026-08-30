@@ -753,6 +753,16 @@ Three fronts, ordered: the bottom 576 (pure Kummer), the middle (derive `L_j`), 
 
 ## 8. VERIFICATION BACKLOG (every `[D]` above)
 
+> **S035 sweep (2026-08-30):** every owed assert of S023/S025/S026/S027/S031/S032/S033 ran at
+> zero failures (`experiments/s035_asserts.py`, all censuses + ~3000 random states) — the
+> meet-norm commutator, digit rules, R700 expansion (universal, mod 4), `F = fold(D)`
+> section-independent, the meet-sum formula, the complement equation (**universal** — holds for
+> every subset, not just members), the mirror decomposition **with `Φ` now explicit** (pullback
+> `t` defect ≡ 0 **mod 4**; the pullback→mirror `D`-cross ≡ 0; `t`-cross(2,1) exact as
+> integers), the twin-column identity, the section choice-function (projections exact as
+> integers), the S023 chain (`P³ = 0` identically, so `ε(f³) = P·(f·ιf)`). Sharper statements
+> banked in `notes/PRIZE_PROOF_S035_20260830.md` §2.
+
 1. ~~**R675's `g = 8` prediction**~~ **DISCHARGED (S001)**: `S'` is a coarse collision, wrap bands
    `1/17/2` (middle band 17 as predicted), `ε(C) = 1`, and **0** injective lifts — confirmed in
    every particular; and the sterility of injective states is *universal* at both measured merges
@@ -773,23 +783,26 @@ Three fronts, ordered: the bottom 576 (pure Kummer), the middle (derive `L_j`), 
 11. ~~**S005's twin-law package**~~ **DISCHARGED (S006)**: γ-fold identity, orbit closure at
     `ν = 5..8`, twins in all 700 members, `(p,r)` sieve clean, `Ẽ₂` projection identity —
     zero failures; the multiset γ-lemma scope is **false** (item 10), set scope stands.
-12. **S007's two-face package**: the Tate-form equivalences (`fold` law ⟺ `Q ∉ im(A)+im(1+ι)`)
-    against the folded computations on the censuses; the empirical `rank(A)` law in
-    `(n, m, twins)` across censuses and random all-even multisets (2-rank hunt); the
-    universal-syzygy census (`ker A` vs `{1⃗, b^{(0)},` twin swaps`}` + the kernel window).
-13. **S008's gauge package**: the one-step anomaly `Q(S+1) = ρ₃(Q + col_{n−1})` on all 40+656
-    members and the boundary term on non-members; `γ`/`A` covariance; the full-turn telescope
-    against `A·1⃗ = 0`; a gauge-invariance audit of the S002–S006 pipelines (all fixed the
-    `[0,n)` gauge — confirm no cross-gauge comparison of representatives).
-14. **S009's collapse ladder**: measure `L_j = fold^j(im A)` (dimension + generators) at every
-    fold level on all members and random all-even states — generalizing the measured
-    conductor-4 collapse (`dim ≤ 1`, 2-periodic generators) — then **derive** `L_j` by Lucas;
-    Kummer closed forms for `fold^j(Q)` on the spine. *This is the S010 target.*
-15. **S011's mechanism package** (all trivial): the lift-gauge formula (`∂Q = col_u` exactly, on
-    all configurations, no boundary term — sharper than the turn anomaly); the invariance
-    reading (anomaly of `fold^j(Q)` = `fold^j` of columns, per level); consistency of the
-    free-summand/transfer reading with the S006 flattenability tables; the F-ladder needs no
-    γ-input at any measured member (S010's removal, implicit in S002's diagonal depth pairs).
+12. ~~**S007's two-face package**~~ **DISCHARGED (S035)**: Tate-form equivalence
+    `v ∈ im(A)+im(1+ι) ⟺ fold(v) ∈ im(fold A)` verified for `Q, γ, F` on all 700 members;
+    `rank(A)` table reproduces S002's h=32 set exactly; kernel window `dim ker A ∈ [2,7]` with
+    `{1⃗, b^{(0)}}` always inside (`b^{(0)} ∈ ker A` now *proved* — the `d = 0` digit lemma);
+    the excess kernel dimensions (up to 5) remain the open syzygy census.
+13. ~~**S008's gauge package**~~ **DISCHARGED (S035)**: covariance and the turn anomaly
+    verified, **with the non-member boundary term found and closed**:
+    `Q(S+1) = ρ₃(Q + col_{n−1} + β)`, `β = c|_{\{n−3,n−2,n−1\}}`, unconditional (β = 0 on
+    members); `A·1⃗ = c` exactly (so `1⃗ ∈ ker A` ⟺ member); lift gauge `Q ↦ Q + A·b` exact on
+    all configurations.
+14. **S009's collapse ladder — measurement half DISCHARGED (S035)**: `L_j` dimension
+    histograms recorded (conductor 4: `(16,4) {0:8, 1:32}`, `(32,4) {0:80, 1:576}` — the 80
+    fully-collapsed = the 16+64 deep-exiting members); conductor-4 collapse `dim ≤ 1` with
+    2-periodic generators and bottom collapse `L = 0` assert-clean on all 700. **Still open:
+    derive `L_j` by Lucas; Kummer closed forms for `fold^j(Q)` on the spine** (value sets
+    recorded by the S035 harness). *Phase-B target.*
+15. ~~**S011's mechanism package**~~ **DISCHARGED (S035)**: the lift-gauge formula exact on all
+    configurations; **the digit lemma unconditional**: `A·b^{(d)} = K^{(d)} + s_d·c` for
+    `d < κ` (boundary = class digit × count parity), degenerating at `d = κ` to `K^{(κ)} = Q`
+    — the one-more-carry is the digit lemma running out of input bits.
 
 ---
 
