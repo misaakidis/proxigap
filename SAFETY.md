@@ -301,6 +301,18 @@ Sq¹ → the digit-raise `β`) and every statement-level object re-based to ring
 convolution couples shifts at ruler depth `n/2`, against the twin-free vanishing meet at depth
 `n` — two adjacent bands, one equation, the ruler between them.
 
+**The descent, run honestly** `[D — S032, symbolic]`: the naive double complement is circular
+(owned); the pair-sum of the complement equation reassembles to **coherence** — the equation
+passes its structural audit, and fold-shaped moves extract nothing more (the forgetting no-go
+confirmed); the top-mass kill (full-shadow ⟹ horizon contradiction, closing every
+bijective-shadow mass) is **true but sieve-empty** — banked as a second independent proof of a
+sieve consequence, caught before being claimed as coverage. Survives: **the section
+choice-function lemma** — a section's `D`- and `t`-parity vectors have exactly one odd entry per
+class-pair (the half-group totals are odd by the horizon engine; the sign word selects the
+side), so in `R = T₀ ⊔ R₁` the transversal's contribution is maximally rigid and the equation
+becomes *choice function + small-set perturbation*. Open masses: `m ≡ 2 (4)`,
+`6 ≤ m ≤ n/2 − 2`, strict shadow-mass gaps at every level.
+
 **The horizon re-derived and the complement equation** `[D — S031, symbolic]`: the horizon's
 engine is **transitivity + all-ones Lucas** (all class counts of the full support equal
 `C(n−1,j−1)/j`, odd for odd `j` since `n−1 = 11⋯1` — the "negation involution" was bookkeeping);
