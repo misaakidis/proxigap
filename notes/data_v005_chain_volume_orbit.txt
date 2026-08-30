@@ -1,0 +1,183 @@
+==============================================================================
+V005-A  THE OBJECTS, THEIR VOLUMES AND THEIR IMAGES  (exact, all j)
+==============================================================================
+
+==============================================================================
+  p = 17, n = 8, rho = 1/2, kappa = 4, a = 2, m = 2, h = 4
+  configurations C(n,m) = 28;  antipodal enumerator Xi0 = C(4,1) = 4;  ladder (3^2-1)/2 = 4
+==============================================================================
+    j   g  |F_j| (VOLUME)  |Bad_j| (IMAGE)  |F|/|Bad| fibre    |F_j|/g   #orbits  Burnside ok?  tie = fibre/g
+    1   2               4                4            1.000        2.0         4           YES          0.500
+  peak image at j = 1:  |Bad| = 4   = 1.0000 x Xi0   (+0.000 bits over the enumerator)
+
+==============================================================================
+  p = 41, n = 8, rho = 1/2, kappa = 4, a = 2, m = 2, h = 4
+  configurations C(n,m) = 28;  antipodal enumerator Xi0 = C(4,1) = 4;  ladder (3^2-1)/2 = 4
+==============================================================================
+    j   g  |F_j| (VOLUME)  |Bad_j| (IMAGE)  |F|/|Bad| fibre    |F_j|/g   #orbits  Burnside ok?  tie = fibre/g
+    1   2               4                4            1.000        2.0         4           YES          0.500
+  peak image at j = 1:  |Bad| = 4   = 1.0000 x Xi0   (+0.000 bits over the enumerator)
+
+==============================================================================
+  p = 17, n = 8, rho = 1/4, kappa = 2, a = 2, m = 4, h = 4
+  configurations C(n,m) = 70;  antipodal enumerator Xi0 = C(4,2) = 6;  ladder (3^2-1)/2 = 4
+==============================================================================
+    j   g  |F_j| (VOLUME)  |Bad_j| (IMAGE)  |F|/|Bad| fibre    |F_j|/g   #orbits  Burnside ok?  tie = fibre/g
+    1   2               6                5            1.200        3.0         6           YES          0.600
+    2   1              10                9            1.111       10.0        10           YES          1.111
+    3   4               6                4            1.500        1.5         4           YES          0.375
+  peak image at j = 2:  |Bad| = 9   = 1.5000 x Xi0   (+0.585 bits over the enumerator)
+
+==============================================================================
+  p = 17, n = 16, rho = 1/2, kappa = 8, a = 2, m = 6, h = 8
+  configurations C(n,m) = 8008;  antipodal enumerator Xi0 = C(8,3) = 56;  ladder (3^4-1)/2 = 40
+==============================================================================
+    j   g  |F_j| (VOLUME)  |Bad_j| (IMAGE)  |F|/|Bad| fibre    |F_j|/g   #orbits  Burnside ok?  tie = fibre/g
+    1   2             472               17           27.765      236.0       264           YES         13.882
+    2   1             480               17           28.235      480.0       480           YES         28.235
+    3   4             584               17           34.353      146.0       160           YES          8.588
+    4   1             480               17           28.235      480.0       480           YES         28.235
+    5   2             472               16           29.500      236.0       264           YES         14.750
+  peak image at j = 1:  |Bad| = 17   = 0.3036 x Xi0   (-1.720 bits over the enumerator)
+
+==============================================================================
+  p = 97, n = 16, rho = 1/2, kappa = 8, a = 2, m = 6, h = 8
+  configurations C(n,m) = 8008;  antipodal enumerator Xi0 = C(8,3) = 56;  ladder (3^4-1)/2 = 40
+==============================================================================
+    j   g  |F_j| (VOLUME)  |Bad_j| (IMAGE)  |F|/|Bad| fibre    |F_j|/g   #orbits  Burnside ok?  tie = fibre/g
+    1   2             136               56            2.429       68.0        96           YES          1.214
+    2   1              80               32            2.500       80.0        80           YES          2.500
+    3   4             392               36           10.889       98.0       112           YES          2.722
+    4   1              80               32            2.500       80.0        80           YES          2.500
+    5   2             136               16            8.500       68.0        96           YES          4.250
+  peak image at j = 1:  |Bad| = 56   = 1.0000 x Xi0   (+0.000 bits over the enumerator)
+
+==============================================================================
+  p = 17, n = 16, rho = 1/4, kappa = 4, a = 2, m = 10, h = 8
+  configurations C(n,m) = 8008;  antipodal enumerator Xi0 = C(8,5) = 56;  ladder (3^4-1)/2 = 40
+==============================================================================
+    j   g  |F_j| (VOLUME)  |Bad_j| (IMAGE)  |F|/|Bad| fibre    |F_j|/g   #orbits  Burnside ok?  tie = fibre/g
+    1   2             472               17           27.765      236.0       264           YES         13.882
+    2   1             432               17           25.412      432.0       432           YES         25.412
+    3   4             488               17           28.706      122.0       136           YES          7.176
+    4   1             440               17           25.882      440.0       440           YES         25.882
+    5   2             632               17           37.176      316.0       344           YES         18.588
+    6   1             440               17           25.882      440.0       440           YES         25.882
+    7   8             488               17           28.706       61.0        68           YES          3.588
+    8   1             432               17           25.412      432.0       432           YES         25.412
+    9   2             472               16           29.500      236.0       264           YES         14.750
+  peak image at j = 1:  |Bad| = 17   = 0.3036 x Xi0   (-1.720 bits over the enumerator)
+
+==============================================================================
+V005-B  NON-SATURATING INSTANCES ONLY  (need p > |Bad|, else eps_mca = 1)
+==============================================================================
+  p = 17 above saturates at n = 16 (|Bad| = 17 = p: every challenge bad).
+  Rerunning with p chosen well above the antipodal enumerator Xi0.
+
+==============================================================================
+  p = 2273, n = 16, rho = 1/2, kappa = 8, a = 2, m = 6, h = 8
+  configurations C(n,m) = 8008;  antipodal enumerator Xi0 = C(8,3) = 56;  ladder (3^4-1)/2 = 40
+==============================================================================
+    j   g  |F_j| (VOLUME)  |Bad_j| (IMAGE)  |F|/|Bad| fibre    |F_j|/g   #orbits  Burnside ok?  tie = fibre/g
+    1   2              56               40            1.400       28.0        56           YES          0.700
+    3   4             392               36           10.889       98.0       112           YES          2.722
+    5   2              56                8            7.000       28.0        56           YES          3.500
+  peak image at j = 1:  |Bad| = 40   = 0.7143 x Xi0   (-0.485 bits over the enumerator)
+
+==============================================================================
+  p = 22433, n = 32, rho = 3/4, kappa = 24, a = 2, m = 6, h = 16
+  configurations C(n,m) = 906192;  antipodal enumerator Xi0 = C(16,3) = 560;  ladder (3^8-1)/2 = 3280
+==============================================================================
+    j   g  |F_j| (VOLUME)  |Bad_j| (IMAGE)  |F|/|Bad| fibre    |F_j|/g   #orbits  Burnside ok?  tie = fibre/g
+    1   2             592              480            1.233      296.0       576           YES          0.617
+    2   1              32               32            1.000       32.0        32           YES          1.000
+    3   4            4816              512            9.406     1204.0      1344           YES          2.352
+    4   1              32               32            1.000       32.0        32           YES          1.000
+    5   2             592               32           18.500      296.0       576           YES          9.250
+  peak image at j = 3:  |Bad| = 512   = 0.9143 x Xi0   (-0.129 bits over the enumerator)
+
+==============================================================================
+V005-C  THE FIBRE DECOMPOSITION  fibre = g (rotation) x tie (K6)
+==============================================================================
+  Volume-over-orbit supplies the factor g and nothing else.  Everything
+  beyond it is the tie multiplicity -- CHAIN's K6.
+
+     n    rho        p  j*   g    |F_j*|  |Bad_j*|    fibre  from rotation  from ties
+    16    1/2     2273   1   2        56        40    1.400              2      0.700
+    32    3/4    22433   3   4      4816       512    9.406              4      2.352
+
+==============================================================================
+V005-D  CAN THE RESIDUAL BE A GROUP?  the fibre-size distribution
+==============================================================================
+  If the fibres of cert were the orbits of ANY group G acting on F_j, then
+  every fibre size would divide |G| -- in particular the fibre sizes would be a
+  small set of divisors of one number.  A spread-out fibre spectrum rules that
+  out, and with it any exact volume-over-orbit formula for the image.
+
+  n = 16, rho = 1/2, p = 2273, j* = 1, g = 2
+    distinct fibre sizes: [1, 3]
+    histogram (size: #values): {1: 32, 3: 8}
+    all sizes divide the largest (3)?  YES
+    all sizes divisible by g = 2?  NO
+
+  n = 32, rho = 3/4, p = 22433, j* = 3, g = 4
+    distinct fibre sizes: [2, 4, 6, 8, 378]
+    histogram (size: #values): {2: 176, 4: 272, 6: 48, 8: 8, 378: 8}
+    all sizes divide the largest (378)?  NO -- so no group action
+    all sizes divisible by g = 4?  NO
+
+==============================================================================
+V005-E  THE t = 0 (ANTIPODAL) STRATUM AT n = 32, rate 1/2 -- CHAIN B15/B23
+==============================================================================
+  B15: t = 0  <=>  E_T in F[z^2]  <=>  e_j(T) = 0 for every ODD j.  Its
+  size is Xi0 = C(h, m/2), so it sits inside every odd family and the
+  family census is tight from below.  Its IMAGE is computable directly.
+  n = 32, kappa = 16, m = 14, h = 16, Xi0 = C(16,7) = 11440   (CHAIN R436 banks 11440)
+  p = 2288161
+    j   g  |stratum 0|  |cert(stratum 0)|    fibre   fibre/g
+    1   2        11440               3280    3.488     1.744
+    3   4        11440               4248    2.693     0.673
+    5   2        11440               8016    1.427     0.714
+    7   8        11440               2004    5.709     0.714
+    9   2        11440               8496    1.347     0.673
+   11   4        11440               1640    6.976     1.744
+   13   2        11440                 16  715.000   357.500
+  (the assert is B15 itself, machine-checked on every one of the 11440 antipodal configurations, for every odd j)
+
+==============================================================================
+V005-F  WHY VOLUME-OVER-ORBIT GAINS NOTHING WHERE THE VOLUME LIVES
+==============================================================================
+  For ODD j the group is mu_g with g = gcd(j+1, n), and g is EVEN, so
+  -1 = zeta_2 lies in mu_g.  Its fixed-point set is exactly the set of
+  antipodally-closed configurations -- which is CHAIN B15's t = 0 stratum, the
+  antipodal family Xi0, and by B15 that stratum is CONTAINED IN every odd
+  family.  So the element of the group that was supposed to supply the fibre
+  acts TRIVIALLY on the stratum that supplies the volume, and Burnside
+
+        #orbits = (1/g) sum_{zeta in mu_g} |Fix(zeta)|  >=  (|F_j| + Xi0)/g
+
+  degrades to |F_j| exactly when the family is dominated by its antipodal
+  stratum.  Measured, as the Burnside GAIN |F_j| / #orbits:
+
+     n    rho   j   g    |F_j|     Xi0  |Fix(-1)|  #orbits  Burnside gain  |Bad_j|
+    16    1/2   1   2       56      56         56       56          1.000       40
+    16    1/2   3   4      392      56         56      112          3.500       36
+    16    1/2   5   2       56      56         56       56          1.000        8
+    32    3/4   1   2      592     560        560      576          1.028      480
+    32    3/4   2   1       32     560          0       32          1.000       32
+    32    3/4   3   4     4816     560        560     1344          3.583      512
+    32    3/4   4   1       32     560          0       32          1.000       32
+    32    3/4   5   2      592     560        560      576          1.028       32
+
+  A Burnside gain of 1.000 means the group action is TRIVIAL on the
+  whole family: volume-over-orbit supplies nothing at all there.
+
+  BUDGET ARITHMETIC.  Safety needs |Bad| <= eps*|F| = 2^A, A = Q - E.
+  The chain's own bar (CHAIN.md O1): at n = 256 the family excess is
+  ~2^15.6 over the crystal against a 2.85-bit allowance, with rotation
+  credited 2^6.  Measured here, the rotation credit at the peak pencil
+  is the Burnside gain above -- at most g, and exactly 1 wherever the
+  antipodal stratum dominates.  So the credit is an OVERESTIMATE at odd
+  j with g = 2, and the shortfall is at least the full 2^15.6 - 2.85
+  bits there, not 2^6.75.
+DONE
