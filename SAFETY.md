@@ -289,6 +289,19 @@ banked: the horizon `[T]` (the anchor and the template), masses ≤ 2, `ε_1`-ki
 transients. Repositioned core `[C]`: shadow-twin + absorption identities ⟹ contradiction one
 level up.
 
+**The chain characterization and the splice** `[D — S020, symbolic]`: a criminal ⟺ a
+**fully-solvable decode chain** (every state a collision, every lift word solving `A·b = Q`
+levelwise — S004 assembled; the lift words are the trace, decode is unit division, unique) with
+an **injective top letter**. With minimality, the twin law localizes to **one merge**: *the top
+letter of a fully-solvable chain cannot be injective*. **The splice move** (Merkle binding as a
+proof tool): chains agreeing below a level exchange tops — validity below untouched — so WLOG
+the lower tower is a structured representative (anchor-law strata, spine, branch A) wherever
+the splice class meets them: the impossibility may be proved over classified terrain and
+transported back. Final core `[C]`: the lower tower pays first order everywhere; the injective
+top brings no absorber; the last merge's second-layer bill has nothing to draw on —
+one-more-carry, localized to a single merge with an explicit tool list (solved first order,
+twin-peel at the state, transfer at its twin, gauge/anomaly).
+
 **S017's execution** `[D — symbolic]`: the datum is a **relative** quadratic refinement (the
 phase stratum is not Δ-closed; the polar identity carries explicit digit-0 cups that die on the
 phase locus — construction finished); **the cross-pair case is closed** (a point of one member
