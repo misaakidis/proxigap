@@ -840,6 +840,17 @@ digits; **the exit**), and one open link:
 > enumerate kernels, never sample bases for universal claims), the kernel-wide parity law,
 > the uniform certificate and trace lemma.
 > (`notes/PRIZE_PROOF_S046_20260830.md`, `experiments/s046_mechanisms.py`.)
+> **The engine lemma (S047)**: in the doubled-conductor chart (`ε = w^H`), for `k ∈ ker Ψ`
+> the identity **`Ψ̂(k̂) = ε·Rk`** holds exactly `[T]` (the middle-band map is the deep
+> quotient of the lifted operator) and absorption collapses to **`Rk ∈ im Ψ ⟺ Ψ̂k̂ ∈
+> ε·im Ψ̂`** `[T]` — one-more-carry as operator divisibility. **Hypotheses isolated exactly
+> `[M — exhaustive off-census]`**: the odd-kernel law holds iff **mult ≤ 2 ∧ `Q′ ∈ im Ψ`**
+> (3104 odd vectors, zero violations; all three other hypothesis classes violate: 608/1536/
+> 2576) — the law consumes precisely (T) (set-shadow) and the phase, with no slack. Induction
+> frame named (flow to the `⟨3⟩`-coboundary at the bottom; tower recursion + contraction +
+> ruler as step instruments; fence: the mult ≤ 2 hypothesis must be tracked through the
+> set-land wall levelwise). (`notes/PRIZE_PROOF_S047_20260830.md`,
+> `experiments/s047_operator_form.py`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
