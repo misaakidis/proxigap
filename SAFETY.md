@@ -162,6 +162,20 @@ inventory is closed); and hazard #1 (the wrap sign, three bugs) is explained as 
 artifact — *compare only cokernel classes*. Adds a fourth proof-space filter: candidate proofs
 must be gauge-invariant under the exact anomaly.
 
+**The founding properties, remapped** `[D — S009, symbolic]`: the ultrametric = the **periodicity
+filtration of the dual** (deep functionals = folded certificates; a member's fold-depth = where
+its carry class becomes visible; the root question = "when is the carry deep"); the strong
+antichain = **protocol binding** (the determinant, unchanged) **plus Lucas rigidity** (mod 2,
+`ζ^u ↦ (1+w)^u` and distinct Pascal rows are triangular-independent — an antipode-free set-sum is
+never `≡ 0 mod 2`, = R695's pullback-depth criterion). Endgame sketch: **the generalized bottom
+collapse** — derive `L_j = fold^j(im A)` in closed form at every level (S003's lemma is
+`L_max = 0`; measured conductor-4: `dim ≤ 1`, 2-periodic generators); wherever `L_j` is small
+the escape reduces to finitely many **Kummer parities** of the carry's folded digits; 576/656
+members exit at the fully collapsed bottom, 80 need intermediate `L_j`. The injection candidates
+unify: rank/dimension bounds = the antichain's quantitative face; depth–weight = the
+ultrametric's inequality, so far never aimed at `Q`; Tucker/matching parity stays the one
+external genre (for the 16 depth-1 members against a large image).
+
 **The twin law** `[D — S005, symbolic]`: layer 0 in final form — no-injective-descent ⟺ **every
 all-even set contains a top-bit twin pair `{a, a+n/2}`** ⟺ `σ₃(f) = f³ + f·∂(f)` (`∂` = the
 convolution-square carry, full group ring) has no twin-free solutions; the spine equation is the
@@ -454,6 +468,10 @@ and grows only downward; each increment must be paid at its level.
     members and the boundary term on non-members; `γ`/`A` covariance; the full-turn telescope
     against `A·1⃗ = 0`; a gauge-invariance audit of the S002–S006 pipelines (all fixed the
     `[0,n)` gauge — confirm no cross-gauge comparison of representatives).
+14. **S009's collapse ladder**: measure `L_j = fold^j(im A)` (dimension + generators) at every
+    fold level on all members and random all-even states — generalizing the measured
+    conductor-4 collapse (`dim ≤ 1`, 2-periodic generators) — then **derive** `L_j` by Lucas;
+    Kummer closed forms for `fold^j(Q)` on the spine. *This is the S010 target.*
 
 ---
 
