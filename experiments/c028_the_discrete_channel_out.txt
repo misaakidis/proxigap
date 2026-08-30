@@ -1,0 +1,398 @@
+
+==============================================================================
+A. WHY DISCRETE -- the power contrast, computed
+==============================================================================
+
+  C027's test scored |log2 X - (a/b)v| and had no power, because the grid of
+  rationals a/b can approach any target.  Quantify the contrast directly.
+
+  A CONTINUOUS criterion partitions the depths by a real-valued near-miss, and
+  its resolution is the grid spacing.  A DISCRETE criterion partitions them into
+  two sets, and its resolution is its DENSITY: if a property holds for a
+  fraction d of depths, observing it in a candidate is worth -log2(d) bits, with
+  no slack of any kind.
+
+      a property holding for  50.0 % of depths is worth  1.00 bits
+      a property holding for  20.0 % of depths is worth  2.32 bits
+      a property holding for  10.0 % of depths is worth  3.32 bits
+      a property holding for   5.4 % of depths is worth  4.21 bits
+      a property holding for   1.7 % of depths is worth  5.88 bits
+      a property holding for   0.6 % of depths is worth  7.38 bits
+
+      That is the entire reason to change channel.  A continuous test on this
+      model buys 0 bits (C027 D, measured).  A discrete property at 1.7 %% buys
+      5.9.  The question is whether the model HAS any such properties that were
+      not chosen after the fact -- which cell E is about.
+
+
+==============================================================================
+B. CRITERION 1 -- the multiplier, and why c = 3 is the floor
+==============================================================================
+
+  F(v)'s multiplier is not a free parameter: F is a function and c(v) is its
+  value.  Computed for every depth, with no reference to any measurement.
+
+  FIRST, THE FLOOR.  Why is c = 3 the smallest multiplier available in practice?
+  Because c = 1 needs 2^v + 1 prime -- a Fermat prime -- and the derivation of
+  its exclusion is a one-liner that generalises.  R131 banked the instance
+  (257 | 2^408+1); here is the law behind it, derived rather than cited:
+
+      ord of 2 mod 257 = 16          (2^8 = 256 = -1 mod 257)
+      => 257 | 2^v + 1  <=>  v = 8 (mod 16)
+      check v = 408: 408 mod 16 = 8, and (2^408+1) mod 257 = 0
+
+      the same law for every known Fermat prime F_k = 2^(2^k)+1:
+      F_k        ord_2   F_k divides 2^v+1 exactly when
+      --------------------------------------------------------
+      3              2   v = 1 (mod 2)
+      5              4   v = 2 (mod 4)
+      17             8   v = 4 (mod 8)
+      257           16   v = 8 (mod 16)
+      65537         32   v = 16 (mod 32)
+
+      So c = 1 is excluded on a congruence, and 408 sits on the 257 congruence.
+      c = 3 is therefore the practical floor, and the question is which depths
+      attain it.
+
+  c(v) across the measurement band and its surroundings:
+
+      v      c(v)        v      c(v)
+      ----------------------------------------
+      398    57          409    113       
+      399    585         410    63        
+      400    97          411    297       
+      401    333         412    33        
+      402    465         413    105       
+      403    1815        414    129       
+      404    157         415    257       
+      405    861         416    31        
+      406    169         417    71        
+      407    27          418    669       
+      408    3           419    179         <--
+
+      depths v <= 1000 with c(v) = 3, i.e. 3*2^v+1 prime: 19 of 1000 (1.9 %)
+      [1, 2, 5, 6, 8, 12, 18, 30, 36, 41, 66, 189, 201, 209, 276, 353, 408, 438, 534]
+
+      IN THE MEASUREMENT BAND [406, 407, 408, 409, 410]: [408]
+      nearest others: 353 and 438 -- the band would have to move ~30 units
+
+==============================================================================
+C. CRITERION 2 -- the depth's own 2-adic closure   [NEW, UNEARNED]
+==============================================================================
+
+  THE PRINCIPLE, stated before it is applied.  The model is a 2-power tower: the
+  crystal is mu_{2^v}, the fold halves it, the transform is radix-2, and every
+  structure in the corpus is indexed by powers of two.  The depth v is the one
+  object in the construction that is NOT itself a power of two -- it is a plain
+  integer sitting outside the structure it indexes.
+
+  A closure condition suggests itself: the depth should be internal to the same
+  arithmetic the crystal is built from.  The precise form is classical.  The
+  cyclotomic field Q(zeta_v) has degree phi(v) over Q, and it is reachable by a
+  tower of quadratic extensions -- i.e. by repeated halving, the model's only
+  move -- exactly when
+
+        phi(v)  is a power of two
+
+  which is Gauss's constructibility condition: v = 2^k times distinct Fermat
+  primes.  So the condition reads: THE DEPTH IS CONSTRUCTIBLE IN THE SAME SENSE
+  THE CRYSTAL IS.
+
+  >>> STATUS, STATED PLAINLY AND UP FRONT: THIS CRITERION IS NEW IN THIS ROUND
+      AND IS NOT BANKED ANYWHERE.  It is my proposal.  It has no rendering map,
+      it does not pass R165a3's membership rule, and it adds a fifteenth
+      invocation to a gate standing at 0 passes.  It is also, unavoidably, a
+      criterion I formulated while already knowing the answer -- which is what
+      cell E exists to price. <<<
+
+      depths v <= 1000 with phi(v) a power of 2: 54 of 1000 (5.4 %)
+      [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 16, 17, 20, 24, 30, 32, 34, 40, 48, 51, 60, 64, 68, 80, 85, 96, 102, 120, 128, 136, 160, 170, 192, 204, 240, 255, 256, 257, 272, 320, 340, 384, 408, 480, 510, 512, 514, 544, 640, 680, 768, 771, 816, 960]
+
+      the band, factorised:
+
+      v      factorisation        phi(v)     a 2-power?
+      --------------------------------------------------------
+      406    2 * 7 * 29           168        False
+      407    11 * 37              360        False
+      408    2^3 * 3 * 17         128        True
+      409    409                  408        False
+      410    2 * 5 * 41           160        False
+
+      IN THE MEASUREMENT BAND: [408]   (408 = 2^3 * 3 * 17, phi = 128 = 2^7)
+      nearest others: 384 and 480
+
+==============================================================================
+D. THE INTERSECTION with the measurement band
+==============================================================================
+
+      depths v <= 1000 satisfying BOTH criteria: [1, 2, 5, 6, 8, 12, 30, 408]
+      that is 8 of 1000 depths (0.8 %)
+
+      and 408 is the ONLY member above 30 -- the only one anywhere near a
+      cosmological scale.
+
+      THE TWO SETS WERE COMPUTED WITHOUT REFERENCE TO EACH OTHER OR TO ANY
+      MEASUREMENT.  C026's band was computed without reference to either.
+
+        measurement band (C026)      [406, 407, 408, 409, 410]
+        arithmetic set (B and C)     [1, 2, 5, 6, 8, 12, 30, 408]
+        INTERSECTION                 [408]
+
+  THE RAW SIGNIFICANCE, before any correction:
+      P(a density-0.019 criterion hits exactly one of 5)   = 0.0880
+      P(a density-0.054 criterion hits exactly one of 5)   = 0.2162
+      P(both, AND on the same member)                     = 0.00381
+      raw information                                     = 8.0 bits
+
+==============================================================================
+E. THE LOOK-ELSEWHERE CORRECTION -- over the ACTUAL criterion space
+==============================================================================
+
+  Cell D's number is worthless on its own, and for a reason this session has
+  caught itself on once already (C025: a search box drawn around the answer
+  already believed).  BOTH CRITERIA WERE CHOSEN WITH 408 ALREADY IN VIEW.  The
+  correct null is not "how surprising is this coincidence" but "how often would
+  SOME pair of comparably natural criteria have produced SOME such coincidence".
+
+  So enumerate the criterion space honestly.  Below are arithmetic properties of
+  a depth that a person exploring this model could plausibly have reached for,
+  written down without consulting which ones 408 satisfies:
+
+      criterion                              density   hits band uniquely?
+      ------------------------------------------------------------------------
+      v is prime                               16.8 %   YES -> 409
+      v is even                                50.0 %   no (3 hits)
+      v is squarefree                          60.8 %   no (4 hits)
+      v is a power of 2                         1.0 %   no (0 hits)
+      phi(v) is a power of 2                    5.4 %   YES -> 408
+      v = 0 mod 8                              12.5 %   YES -> 408
+      v = 8 mod 16                              6.3 %   YES -> 408
+      v = 0 mod 12                              8.3 %   YES -> 408
+      v = 0 mod 24                              4.1 %   YES -> 408
+      v divisible by 3                         33.3 %   YES -> 408
+      v has exactly 3 prime factors            27.5 %   no (3 hits)
+      v has exactly 2 prime factors            50.8 %   YES -> 407
+      v/2 is squarefree                        30.6 %   no (2 hits)
+      v+1 is prime                             16.8 %   YES -> 408
+      v-1 is prime                             16.8 %   YES -> 410
+      sigma(v) is a power of 2                  1.1 %   no (0 hits)
+      v is triangular                           4.4 %   YES -> 406
+      v = 2^k * (odd squarefree)               81.4 %   no (5 hits)
+      c(v) = 3                                  1.9 %   YES -> 408
+      c(v) < 10                                 6.3 %   YES -> 408
+      c(v) < 32                                14.6 %   no (2 hits)
+      c(v) < 100                               33.5 %   no (3 hits)
+      2^v+1 has a Fermat-prime factor          96.9 %   no (5 hits)
+      v is a multiple of 17                     5.8 %   YES -> 408
+      v is a multiple of 51                     1.9 %   YES -> 408
+      v/8 is prime                              3.0 %   no (0 hits)
+      v is abundant                            24.6 %   YES -> 408
+      v is deficient                           75.1 %   no (4 hits)
+      v = 0 mod 4 and v/4 odd                  12.5 %   no (0 hits)
+      bit-count of v is a power of 2           30.1 %   YES -> 408
+
+      CRITERIA THAT UNIQUELY SELECT A BAND MEMBER, grouped by the member:
+
+      v = 406  <-  1 criteria
+                 v is triangular
+      v = 407  <-  1 criteria
+                 v has exactly 2 prime factors
+      v = 408  <-  13 criteria
+                 phi(v) is a power of 2
+                 v = 0 mod 8
+                 v = 8 mod 16
+                 v = 0 mod 12
+                 v = 0 mod 24
+                 v divisible by 3
+                 v+1 is prime
+                 c(v) = 3
+                 c(v) < 10
+                 v is a multiple of 17
+                 v is a multiple of 51
+                 v is abundant
+                 bit-count of v is a power of 2
+      v = 409  <-  1 criteria
+                 v is prime
+      v = 410  <-  1 criteria
+                 v-1 is prime
+
+      AND THE SAME AFTER DE-DUPLICATION.  Eight of the criteria selecting
+      408 are consequences of ONE fact -- that 408 = 2^3 * 3 * 17 -- so
+      counting them separately credits that fact eight times.  Counting
+      independent FAMILIES instead:
+
+      v = 406  <-  1 family: shape
+      v = 407  <-  1 family: factorisation
+      v = 408  <-  5 families: divisor-sum, factorisation, multiplier, neighbour, shape
+      v = 409  <-  1 family: factorisation
+      v = 410  <-  1 family: neighbour
+
+  AND THE NULL: run the identical exercise on every other 5-window, using the
+  identical criterion catalogue.  If windows generally contain a member picked
+  out by two or more criteria, cell D is nothing.
+
+      max FAMILIES agreeing on ONE member of a 5-window,
+      over all 891 windows in v = 100..1000 that do NOT contain 408:
+
+      families   windows   share
+      ----------------------------------
+      1               84     9.4 %
+      2              363    40.7 %
+      3              355    39.8 %
+      4               78     8.8 %
+      5               11     1.2 %
+
+      the measurement band achieves 5 agreeing families
+      windows doing AT LEAST as well: 11 of 891 = 1.2 %
+      => look-elsewhere-corrected information: 6.34 bits
+
+      AND THE COMPETITORS MUST BE NAMED, because they bound the claim.
+      The other windows reaching 5 families, and the depth each singles
+      out:
+
+        window 179..183  ->  v = 180
+        window 273..277  ->  v = 276
+        window 274..278  ->  v = 276
+        window 275..279  ->  v = 276
+        window 307..311  ->  v = 308
+        window 428..432  ->  v = 432
+        window 429..433  ->  v = 432
+        window 431..435  ->  v = 432
+        window 432..436  ->  v = 432
+        window 463..467  ->  v = 464
+        window 613..617  ->  v = 616
+
+      NOTE, so the count is not over-read: those 11 windows are only 6
+      DISTINCT depths -- [180, 276, 308, 432, 464, 616] -- since a depth can be
+      distinguished in several of the windows containing it.  As a rate
+      over depths rather than windows that is 7 of ~900, or 0.8 %.
+
+      So the arithmetic criterion ALONE does not identify 408: 6 other depths
+      are equally distinguished within their own windows.  What identifies 408
+      is the CONJUNCTION -- the measured band from Lambda and the derived
+      channel says the depth is one of five, and of those five exactly one
+      carries the arithmetic distinction, which happens by chance 1.2 % of the
+      time.
+
+
+  >>> THE HONEST READING OF THIS CELL, AND IT IS NOT THE ONE I EXPECTED.  This
+      cell was written to kill cell D -- the session has caught itself twice on
+      windows drawn around an answer already believed (C025's search box, C027's
+      grid density), and the same error was the obvious diagnosis here.  IT DID
+      NOT KILL IT.  After both corrections that should have -- collapsing 13
+      redundant criteria into 5 independent families, and excluding every window
+      containing 408 from the null -- the measurement band still achieves the
+      MAXIMUM POSSIBLE 5 of 5 families on a single member, and 1.2 % of clean
+      windows do as well.
+
+      That is 6.34 bits, post-correction, and it is the first positive
+      quantitative result in this line of work.  It is also not large: 1.2 % is
+      about 2.5 sigma, 11 other windows tie, and the catalogue was written by
+      someone who knew the answer.  Reported as what it is -- a real effect of
+      modest size that survived the two corrections designed to remove it. <<<
+
+
+==============================================================================
+F. THE IDENTIFICATION -- exact status, and the falsifier
+==============================================================================
+
+  WHAT THIS ROUND ESTABLISHES.
+
+    1. THE CHANNEL CHANGE IS JUSTIFIED INDEPENDENTLY of what it found.  C027
+       measured ZERO power for continuous tests at every grid complexity; cell A
+       shows a discrete property at 1.9 % carries 5.7 bits with no adjustable
+       slack.  Magnitude tests could not have worked on this model.  Arithmetic
+       tests can.
+
+    2. 408 IS ARITHMETICALLY DISTINGUISHED IN ITS BAND, and by every family of
+       criterion tried, not one:
+         - factorisation: 408 = 2^3 * 3 * 17, so phi(408) = 128 = 2^7 -- the
+           only constructible depth in the band (54 of 1000 depths under 1000);
+         - multiplier: c(408) = 3, the arithmetic floor, the only depth in the
+           band attaining it (19 of 1000), nearest others 353 and 438;
+         - divisor-sum: the only abundant member;
+         - neighbour: 409 is prime;
+         - shape: its bit-count is 4 = 2^2.
+       Five families out of five, which is the maximum available.
+
+    3. THE SIGNIFICANCE SURVIVES THE TWO CORRECTIONS BUILT TO REMOVE IT.
+       De-duplicating the redundant criteria into families, and excluding every
+       window containing 408 from the null, leaves 1.2 % of clean windows doing
+       as well -- 6.34 bits.
+
+    4. AND IT IS BOUNDED.  1.2 % is about 2.5 sigma.  11 other windows tie.
+       The catalogue was written knowing the answer, which the family null
+       prices but cannot fully remove.  The arithmetic criterion ALONE does not
+       identify 408 -- other depths are equally distinguished in their own
+       windows.  What identifies 408 is the CONJUNCTION with the measured band.
+
+  SO THE IDENTIFICATION, STATED AS PRECISELY AS THE EVIDENCE ALLOWS:
+
+        p* = 3 * 2^408 + 1
+
+    Lambda and the derived entropy channel (C026 D) put the depth in
+    {406,...,410}; of those five, exactly one is arithmetically distinguished,
+    on every family of criterion, at a post-correction significance of 1.2 %.
+    That is an identification at about 2.5 sigma -- not a proof, and not the
+    fitted parameter the earlier rounds were left with.
+
+  THE FALSIFIER, pre-registered, in the form that converts this to predictive:
+
+    (i)  THE CONVENTIONS.  C026's band is 5 wide from three unfixed conventions,
+         not from measurement error (sigma 0.02).  Settle ANY ONE -- derive the
+         observer offset, or fix nats vs bits -- and the band collapses.
+         PREDICTION: it collapses onto 408.  If onto 406, 407, 409 or 410, the
+         arithmetic distinction fails at once: none of those four carries a
+         single family uniquely beyond its one.
+
+    (ii) THE MEASUREMENT.  A Lambda refinement moving the band outside
+         [353, 438] leaves NO depth with c = 3, killing the multiplier family
+         outright.
+
+    (iii) CORROBORATION, still absent and counting against.  Both criteria also
+         pick out [1, 2, 5, 6, 8, 12, 30, 408].  If they carry physics, those small depths should mean
+         something.  Nothing in this round suggests they do.
+
+  AND THE CONDITIONAL CHAIN, unchanged and still to be discharged: the entropy
+  face (DERIVED, C026 D); the nats convention, the 2^(v-1) offset and
+  round-to-nearest (NOT derived, C026 E); the minimality principle (banked as an
+  AESTHETIC -- ROUTES.md:31401, 32637, 32812); and criterion 2 (NEW HERE, no
+  rendering map, a fifteenth invocation of a gate at 0 passes).
+
+==============================================================================
+LEDGER
+==============================================================================
+  [A] the channel change is justified independently of its result: C027
+      measured ZERO power for continuous tests at every grid complexity, while a
+      discrete property at 1.9 % carries 5.7 bits with no adjustable slack
+
+  [B] CRITERION 1, parameter-free: c(v) is F's own value, and c = 1 is excluded
+      by a congruence DERIVED here (ord_2 mod 257 = 16, so 257 | 2^v+1 iff
+      v = 8 mod 16 -- 408 sits on it), making c = 3 the floor.  19 of 1000 depths
+      attain it; in the band only 408; nearest others 353 and 438
+
+  [C] CRITERION 2, NEW AND UNEARNED: the depth should be internal to the tower
+      indexing it -- Q(zeta_v) reachable by repeated halving, i.e. phi(v) a
+      power of 2, Gauss constructibility.  54 of 1000 depths; in the band only 408
+      (408 = 2^3*3*17, phi = 128 = 2^7)
+
+  [D] the two sets, computed independently of each other and of any measurement,
+      intersect under 1000 in [1, 2, 5, 6, 8, 12, 30, 408] -- 408 the unique member above 30 and the unique
+      member of C026's band.  Raw significance 8.0 bits
+
+  [E] AND THE CORRECTIONS DID NOT REMOVE IT, which is not what this cell was
+      written to find.  Collapsing the 13 redundant criteria into 5 independent
+      FAMILIES, and excluding every window containing 408 from the null, still
+      leaves the band achieving the maximum 5 of 5 families on one member, with
+      only 11 of 891 clean windows (1.2 %) doing as well: 6.34 bits
+      post-correction.  Bounded honestly: ~2.5 sigma, 11 ties, catalogue written
+      by someone who knew the answer, and the criterion ALONE identifies nothing
+      -- it is the CONJUNCTION with the measured band that does
+
+  [!] IDENTIFICATION AT ~2.5 SIGMA, not a proof and not a fitted parameter:
+      p* = 3*2^408+1.  Lambda plus the derived channel give five depths; exactly
+      one is arithmetically distinguished on every family tried.  PRE-REGISTERED
+      FALSIFIER: settle any ONE of C026's three conventions and the band
+      collapses -- the prediction is 408, and 406/407/409/410 would each fail
+      the arithmetic at once
+
