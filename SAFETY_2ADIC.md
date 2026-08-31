@@ -318,6 +318,21 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**The Olson ladder (S133) `[P rungs 0–3 + program]`** — mass quantization
+attacked by the imported method: the phase identity `ē₁ē₂ + ē₁³ + σ₃ē₁ = 0`
+extracted digit-by-digit. **The minimal phase mass is 6 `[P]`** (`m = 4`: four
+distinct triple sums `σ − x_i`, one line; `m = 5`: complementation duality
+`N₃(a) = r₂(σ−a)` reduces to S131's pair-rigidity; `m ≡ 3 mod 4`: rung 0).
+Rungs derived: `[z⁰]` kills `m ≡ 3`; `[z¹]`: `m ≡ 0 mod 4 ⟹ Σx` even; `[z²]`:
+`n₁+n₂` even (`m ≡ 0`) / `bit₁(\#odds) = 0` (`m ≡ 1`); **`[z³]`-theorem:
+`m ≡ 0 mod 4` phase members have all four mod-4 class counts even.** The even
+branch has *no principal term at any rung* (every multiplier carries `m`) —
+its ladder is pure carry-channel: why folds were blind. **THE PACKET COLLISION
+[named]**: the ladder pattern (mod-`2^j` counts even ∀j) forces `S = S + h/2`
+— a packet with even block — and S125's `[T]` packet law re-runs the ladder
+one conductor down: descent, distinctness collision. Owed: rungs ≥ 4 (the
+pattern; assert-ready) + the `m ≡ 1` branch's collision.
+
 **The import (S132, from `notes/LITREVIEW_physics_20260831.md`)** — five tools
 now cited, not claimed (jump law = Lucas/Nottingham; chain ideals & depth =
 Jennings–Loewy filtration + norm elements; Fredholm = permutation-module
