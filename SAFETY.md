@@ -1198,6 +1198,22 @@ digits; **the exit**), and one open link:
 > winding's gap vector over the one ruler is nonzero. Proved boundary: `g₀ = ⟨ρ,k⟩` `[T]`;
 > leading-depth-in-gap 76% `[T]`; base two conductors `[T-enum]`; open set quantized
 > `≡ {2,4} mod 8` `[M]`. (`notes/PRIZE_PROOF_S078_20260831.md`.)
+> **The dispersion (S079) `[T + M + X]`**: the band dictionary (D = allowed bands, G =
+> band gaps; survival = forbidden-band radiation). **The interference form `[T]`**: odd
+> moves are units (`v(k̂) = 0 ⟺ |k|` odd); `e₂` is a unit, so the leading cancellation
+> is the sampler beam against the pair beam with the interaction beam `ê₁k̂²` the only
+> corrector (absent on doubled — the stratification's interference reading); the kernel
+> = forced destructive interference through `H` digits, `v(Rk)` = the overshoot. **The
+> coboundary 2-power law `[T — 6,016 asserts]`**: `v(c(y^j)) = 2^{v₂(j)+1}` — the
+> c-channel supplies only 2-power depths, shell-thinned; its leading digit reads the
+> move's minimal-shell parity `[P]`. **THE SPECTRAL EXCLUSION `[M — new, ~230k, both
+> strata, zero hits]`**: `v(Rk) mod 8 ∉ {6,7}` for odd kernel moves — conditional Lucas
+> dependency of `ρ₆, ρ₇` on lower levels. **Correction (owned)**: S053 §3's `{2,4} mod 8`
+> is scope-limited — absorbed depths at `≡ 0 mod 8` exist on both strata; corrected:
+> absorbed ⟹ even and `∈ {0,2,4} mod 8` = spectral exclusion ∩ evenness (odd-depth law
+> re-verified: 176 odd image depths, never hit); banner on S053. Refuted candidates:
+> `v(e₂+1)/v(e₁)` always-2-power (32/16 exceptions). Next: derive the spectral
+> exclusion. (`notes/PRIZE_PROOF_S079_20260831.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
