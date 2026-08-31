@@ -166,12 +166,17 @@ and the enumerated base refuses the start. And the cascade has a price list, all
   coset: the top certificate block is never blocked.** Bonus: the excluded branch's
   remainder is nearly dark one shell down (`v(ē₃(B)) ≥ h−4`) — the descent seed for
   `bit₁ = 1`.
-- **THE ASSEMBLY (transparency strata)** `[P modulo the shine ledger]`: on
-  `bit₁(|S|) = 0`, the top echelon block is empty for every phase member —
-  **safety(3) there reduces to THE TOP-BLOCK SHINE: `([z^{h−2}]𝔉, [z^{h−1}]𝔉) ≠
-  (0,0)`** — two explicit moment coefficients of the source, the (D4)/shine input
-  made concrete. Remaining branches: the `bit₁ = 1` interference strata (second-order
-  law + descent seed) and the deeper-shell exclusion analogs.
+- ~~**THE ASSEMBLY (transparency strata)**: safety there reduces to the top-block
+  shine~~ **RETRACTED (S117)**: leading-depth emptiness is not annihilation —
+  image elements carry tails at pivot-free depths, so coefficient functionals are
+  not certificates; the gauge slide is likewise vacuous (`W(S{+}r) = y^{3r}W(S)`:
+  the dark condition is gauge-invariant, so certificates must be class-built).
+  **The correct criterion `[P, S117]`: safety ⟺ some `λ` with `(Ψ̄^Tλ)|_S = 0`
+  (the `[T]`-verified off-support relaxation, S076) has `λ(𝔉) = 1`, `𝔉 = E₃/2`.**
+  The structure theorems above (bound, classification, exclusion, biconditional as
+  a leading-depth statement) stand and now serve as unconditional constraints on
+  any conspiracy; the open core is again the survival/conspiracy statement, better
+  fenced than at S088.
 
 ## 2¾. THE OCTAVE INDUCTION (S115) — the chain as an induction on the conductor
 
@@ -192,19 +197,20 @@ proved, two owed (★), one ledger (★★ = the shine); every mechanism appears
 once; parametric in `j`; the two hard cases coincide on one stratum instead of
 multiplying.**
 
-**Simplified at S116 — the massless form.** Newton is purged (the one identity used
-is coincidence-sorting + Frobenius, pure boolean), and the source is not a separate
-object: **`𝔉 = E₃/2` — the half of the phase class itself** (`P₃ − E₁E₂ − E₁³ =
-−9E₃ − 4Q`). The dark equation reads *"the spin must halve the phase class"*; the
-(D4) square, the kill-ride arrow, and the `v(𝔉)` ledger are absorbed. **The window
-law**: every address above `h − h/|S|` is pivot-free unconditionally (depth–weight),
-extended by the shell exclusions. The owed list is exactly **two**: **THE ALIGNMENT
-(★★)** — the half-class deposits in the top window (instruments banked: the
-top-triple deposit S096 + rotation rigidity S097, which pushes wraps toward the
-top; owed: their `z`-frame bookkeeping) — and **THE DESCENT REDUCTION (★)** on
-`bit₁ = 1`. One rejected simplification owned: coset-free members do *not* have
-2-power-only pivots (`{0,1,4,5}` reaches depth 5 coset-free) — only extremal depths
-force cosets. `[P/owned, S116]`
+**Simplified at S116 — the massless form; corrected at S117.** Newton is purged
+(the one identity used is coincidence-sorting + Frobenius, pure boolean), and the
+source is not a separate object: **`𝔉 = E₃/2` — the half of the phase class
+itself** (`P₃ − E₁E₂ − E₁³ = −9E₃ − 4Q`; wrap-sign audit queued). The dark
+equation reads *"the spin must halve the phase class"*. ~~The window law as a
+safety criterion; owed = two~~ **RETRACTED (S117)** — the window law survives only
+as a pivot statement. **The honest owed list: (α) the certificate-existence core
+(the conspiracy problem, with the S111–S114 structure theorems as new
+unconditional constraints on conspirators); (β) the descent reduction on
+`bit₁ = 1`; plus the standing (ii) verification (queue S083–S117, with the S117
+retraction flags and the wrap-sign audit) and (iii) member scope.** Method notes
+banked (S117): criteria must be gauge-invariant (class objects, never raw
+coordinates); "leading" never implies "membership" — crossing that line requires
+the full certificate. `[P/owned/X, S116–S117]`
 
 ## 3. THE LAST MECHANISM — TIV
 
@@ -219,7 +225,7 @@ base = the trivial blocks, dim `2κ−1` — cross-lane match); certificates =
 regular-block coordinates (visibility + blindness derived); the flip = a transposition
 (L6 derived); the one residue — the Bockstein square (certificate evaluation = cup
 against `β(χ_{−2})`) — is finite-rank, assert-ready, folded into (ii); (ii) the
-verification pass of the queued S083–S116 symbolic identities (S111–S116 add the local
+verification pass of the queued S083–S117 symbolic identities (S111–S117 add the local
 frame: kernel-monomial exactness, the charge closed form `C_j`, the unit table, the
 dual-address ledger, the pair-depth/transparency/confinement laws, the depth–weight
 bound + extremal classification + two-coset interference, the near-extremal scan, the
