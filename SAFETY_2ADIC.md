@@ -318,6 +318,19 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**The four-address lemma (S129) `[P]`** — connectivity case 1 opened: parity
+classes decouple under the phase pairing (addresses `a, a+h` share parity), so
+mixed mass-6 splits force **double rigidity** (`(5,1)`: one 5-set must be pair-
+*and* triple-phase simultaneously); the four uniquely-represented extreme sums
+must partner at exact distance `h`, and **Case A dies uniformly in one line**
+(the seconds' difference is the class diameter `x_r − x_1 < h`) while Case B
+forces a two-parameter rigid family whose cascade adds one linear relation or
+one declared degeneracy per step: **the mass-6 lift law = a finite,
+`h`-uniform branch tree of linear systems** (leaf audit = the last step;
+exhaustive truth at h = 16/32 says all leaves die). With the lift equivalence,
+leaves-dead ⟹ **minimal-mass safety at every conductor**. The base anomaly
+explained: at h=8 the diameter bound has no room — why the base is enumerated.
+
 **The ledgers discharged (S127, ~45k asserts)**: the packet surgery `[T]` (type
 split + carry descent, 13,680 checks each, zero failures); the parity-coset
 counts/flows/channels `[T]` with **one correction owned** — the anomaly-inflow
