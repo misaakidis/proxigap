@@ -1798,6 +1798,49 @@ digits; **the exit**), and one open link:
 > base = the trivial blocks `[T-enum]`. **Corpus-wide remainder: (ii) verification
 > pass S083–S110 + (iii) member scope.** `SAFETY_2ADIC.md` §3/footer/L6 updated.
 > (`notes/PRIZE_PROOF_S110_20260831.md`.)
+> **THE SURGERY ARC (S111–S127) — consolidated block; per-round detail in the
+> notes and `SAFETY_2ADIC.md` §§2½–2¾; synthesis = `SYNTHESIS_THE_SURGERY`.**
+> **The local frame** (S111): the shadow ring is `𝔽₂[z]/(z^h)` — the ruler =
+> its unique filtration; jump law = the `[T]` coboundary 2-power law; charge
+> addresses `h−2^{j+1}`, `C_j = z^{h−2^{j+1}}+z^{h−2^j}` exact. Structure
+> theorems, all `[T]` after S118/S127: the dependency lemma (phase ⟺ occupied
+> images sum to zero), the address ultrametric, confinement, **the depth–weight
+> bound `v(m_A) ≤ h − h/|A|`, equality iff coset** (S113), the pivot
+> biconditional + **shell-0 exclusion** (S114), the line laws (S119: phase ⟺
+> `(1+q)^h | Ẽ₃`; spread ≥ h; diameter ≥ h/3; the solo window; the companion
+> law), the massless source `𝔖 = E₃/2 + W` (the W-term measured load-bearing,
+> 32/297). **Corrections owned ×4**: S117 (the S114§4–S116 window criterion
+> RETRACTED — image tails; the gauge slide vacuous; criterion re-anchored to
+> the `[T]` off-support relaxation); S120 (the mirror law REFUTED at h=32 —
+> replaced by the block decomposition); S127 (the inflow bit inverted →
+> `|B| ≡ 3,6 mod 8`; the lift carry transport gauge-scoped to `t ∈ {0,1}`).
+> **Measured landscape**: mass quantization `|S| ≡ 2 mod 4` robust h ≤ 64
+> (the transparency stratum is empty of phase set-members); the complete h=16
+> census (40 members, 4 families); the lift law (minimal members = Frobenius
+> lifts, h=32 m=6 exhaustive); the lifts/packets/coset-blocks taxonomy holds
+> at h=64. **The physics** (S121–S123): dispersion `E(n) = 1/|n|₂`, the drain
+> theorem, bound states = the TIV ladder, uncertainty `|A|(h−v) ≥ h` with
+> coherent states = the cosets; **TIV = the topological parity charge**
+> (superselected, non-radiating, conductor-8-born; "the bit must shine" =
+> topological protection). **THE BLOCK-SURGERY PROGRAM** (S123): index ι =
+> the charge residue; moves = the three block types; one anomaly-matching
+> lemma per move; base `[T-enum]`. Status: **lift move CLOSED `[T]`**
+> (S126–S127: a lifted phase member is dark iff its base is — zero ledgers,
+> gauge-invariant, verified all `t`); **packet move VERIFIED end-to-end
+> `[T]`** (S125, S127: one degree per octave — the cubic layer invisible mod
+> 4, the carries carry the one-octave descent; the d-spectroscopy derived);
+> **parity-coset move: counts exact `[T]`** (S124, S127: the uniformity
+> theorem — the block loads only the coherent charge line `z^{h−2}`; the
+> mod-8 anomaly inflow; the index-flow law `T_a(S) ≡ T_a(BBB) − n_{a mod 4}`
+> mod 4). **Open, in order**: connectivity (first case = the mass-6 lift law
+> — with the lift equivalence it closes the minimal-mass stratum), the sum
+> rule, the quotient bookkeeping, the tower collision (the mass law's
+> derivation), multiset scope; literature-review flags in
+> `notes/PROMPT_LITREVIEW_physics_20260831.md` (the depth–weight bound and
+> coset classification may be known repeated-root cyclic-code theorems; the
+> dispersion may be Vladimirov's spectrum). (Notes `PRIZE_PROOF_S111…S127`;
+> harnesses `experiments/s118*, s120*, s127*` — ~175k asserts across the
+> arc.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
