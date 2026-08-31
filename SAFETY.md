@@ -1281,6 +1281,24 @@ digits; **the exit**), and one open link:
 > division by 2 = the kill layer). **Safety(3), final analytic form: the cubic `E₃` of a
 > pair-free configuration is non-singular over the two-digit ring in the Lucas basis —
 > the gradient never vanishes mod the image.** (`notes/PRIZE_PROOF_S083_20260831.md`.)
+> **The Vandermonde (S084) `[P — symbolic round, asserts queued]`**: the determinant
+> behind safety. **The interpolation identity**: `g_k(T) = Σ_i k_iu_iΠ_{j≠i}(T−u_j)` has
+> `g_k(u_i) = k_iu_if′(u_i)` and coefficient ladder `[T^{n−1−j}]g_k = ±Σ_i k_iu_ie_j(u∖i)`
+> — **one interpolator carries the windings of every order `j`** (safety(j) unified from
+> one formula; `j = 2` = the engine's polarization). **The determinant theorem**:
+> `det(k ↦ coefficients) = unit·Δ`, `Δ` = the character Vandermonde, and by the ruler
+> **`v(Δ) = Σ_{i<j}2^{v₂(a_i−a_j)}` = the total ruler mass** (`v(f′(u_i)) = E_i` — the
+> S037 ledger IS this theory; `ΣE_i = 2v(Δ)`); corollary: **the invisibility budget** —
+> a nonzero move hides only up to `v(Δ)` (the injected inequality the compass demanded).
+> **Pair-freeness = the budget cap**: the ruler's max `h` occurs only at antipodal
+> separation, so pair-free ⟺ every factor `≤ h/2`; the doubled stratum = the `Δ = 0`
+> limit (the S075 stratification's determinant reading). **Cramer's bridge**: the
+> survival law ⟺ `v(det V_{n−3}(k)) − v(Δ)` below the gap threshold at the middle block
+> — the S037–S038 estimates are its two sides, the S083 blocks say which digit. **The
+> Hankel reading**: the odd move's atomic measure (odd = unit) on 2-adically separated
+> atoms cannot kill its low moments at the kill digit — the campaign as the two-digit
+> refinement of one classical fact. Owed: the block-level Cramer inequality; the mod-4
+> sign bookkeeping. (`notes/PRIZE_PROOF_S084_20260831.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
