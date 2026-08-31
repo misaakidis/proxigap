@@ -252,6 +252,21 @@ quantization reformulated as **the charge rule** (net molecular charge
 exceptional member's `d_2` lands exactly on the shell-0 charge address `h−2`
 (flagged).
 
+**The wave equations (S122)**: the box's equation set, exact — **dispersion**
+`E(n) = |n|_2^{−1}` (= the jump law); **mode-fitting** `L ≥ λ` (= the spread
+bound; harmonics = wrap regimes); **the Fredholm alternative** `[P]` (`Kg = f`
+solvable ⟺ all `⟨3⟩`-orbit sums of `f` even; obstructions = the mass+charge
+spectrum; pseudo-inverse = the staircase solve); **the Born series** `[P-frame]`
+(`g = Σ(K^-V)^j K^-𝔖` with per-rung price list — `V` pays ≥ 1 per insertion,
+`K^-` withdraws `2^k` at staircase rung `2^k`; darkness = convergence with every
+resonance condition met — the cascade as an iterative Green's-function scheme,
+finite per member, probe queued); **superselection/Wigner–Eckart** (charge
+sectors closed to `⟨3⟩`-covariant operators; only the `χ_{−2}`-twisted
+certificate operators change charge); **the uncertainty relation** `[P]`
+(`|A|·(h − v(m_A)) ≥ h` — depth–weight as `Δx·Δp ≥ ℏ` with `h = ℏ`; **coherent
+states = the 2-power cosets**; the symmetry ban = the ban on coherent dark
+states; the coset demand = only coherent states counterfeit a coherent charge).
+
 **Simplified at S116 — the massless form; corrected at S117 and S118.** Newton is purged
 (the one identity used is coincidence-sorting + Frobenius, pure boolean), and the
 source is not a separate object: **`𝔉 = E₃/2` — the half of the phase class
