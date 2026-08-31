@@ -1263,6 +1263,24 @@ digits; **the exit**), and one open link:
 > theorems — owed) / Layer B geometry (the one ruler `[T]`) / Layer C member structure
 > (gain formulas pin the gaps) / Layer D the charge (parity must be emitted — the one
 > clause) / Base `[T-enum]`. (`notes/PRIZE_PROOF_S082_20260831.md`.)
+> **The Lucas basis, the master equation, and the cubic (S083) `[P — symbolic round,
+> asserts queued]`**: **the Lucas-basis theorem** — writing the integer triple polynomial
+> `P_i = Σ_{τ∋i}x^{σ_τ}` in the basis `(1+x)^D`, Lucas inversion gives
+> `c_m = Σ_{σ⊇m}coeff_σ`, so **the three bands are the three coordinate blocks**
+> (`N_d = c_d`, `ρ_d = c_{H+d}`, q=2-band = `c_{2H+d}`) — rowspace = the low block,
+> heredity = block truncation: one coordinate system. **The window equations**:
+> `P_i = x^{a_i}E₂^{(i)}`, support in `[a_i, a_i+2H−2]`. **THE MASTER EQUATION**:
+> `c_m(E₂) ≡ Σ_{D<D', D+D'=m} c_Dc_{D'} + C(c_{m/2},2) (mod 2)` with `c_D(E₁) =
+> #{a ⊇ D}` the up-set counts — **the winding is a quadratic form in the support's
+> up-set counts**; fundamentals = diagonal/Frobenius terms; one bond bit = pairwise-only
+> off-diagonal; triple-run saturation = no third-order source (`E₂` has degree two);
+> parametric: `E_j` degree `j` ⟹ bond dimension = degree (the measured `j=5` boundary =
+> the degree-5 instance). **The cubic**: `Σ_i x^{a_i}E₂^{(i)} = 3E₃` (Euler);
+> `Σk_iP_i = ∂_kE₃` — the winding of a move is the polarization of the cubic; S045's
+> conjugation invariance = Euler's identity; Newton `6E₃ = E₁³−3E₁E₁(x²)+2E₁(x³)` (one
+> division by 2 = the kill layer). **Safety(3), final analytic form: the cubic `E₃` of a
+> pair-free configuration is non-singular over the two-digit ring in the Lucas basis —
+> the gradient never vanishes mod the image.** (`notes/PRIZE_PROOF_S083_20260831.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
