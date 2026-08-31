@@ -318,6 +318,41 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**THE CLUSTER DESCENT, EXECUTED (S142) `[P]` — MASS QUANTIZATION IS A
+THEOREM.** The S140 program closes in one round, with no per-level walls.
+With the 3-cocycle `c(f) := f³ + σ₃(f)`, the four-term equation reads
+**(★) `z^u[c(g) + g·ē₂(W)] + y^u g² m_W + ē₃(W) = 0`** (the packet bracket IS
+the cocycle; sort identity `ē₃(U) = m·ē₂(U) + c(m)` for sets). Three steps:
+**(1) THE MONO-PARITY THEOREM** — the cluster condition reduces, via the
+parity split and two applications of the sort identity (every `ē₂`-term
+cancels), to **the cocycle proportionality `a·c(b) = b·c(a)`** on the two
+parity-part mass polynomials; for the even-mass part `b ≠ 0`,
+`v(c(b)) = v(b)` exactly (cube triples depth, sampler preserves it) while
+`b·c(a)` is zero or strictly deeper (`ε(c(a)) = 0`) — **a cluster passes iff
+it is mono-parity** (converse of S140's lemma; pass direction holds for all
+odd sizes). **(2) THE CARRY EQUATION** — the parity-`p` component of (★)
+(`p` = opposite the cluster) is pure `z^u`-bracket, invisible to the fold
+(carry data, where S136's no-go said the kill lives); dividing by `z^u`:
+`σ₃(ḡ_p) = ḡ_p·\mathrm{Frob}(ḡ + Y^t ē₂(V))` at conductor `u` — the S135
+step-lemma shape with `ε(ω) = β + k ≡ 0` (**the `m ≡ 1 \bmod 4` arithmetic
+itself**; at `m ≡ 3`, `ω` is a unit — branch-selective) ⟹ `ḡ_p = 0`: **the
+paired block is mono-parity with the cluster's parity.** **(3) THE DESCENT**
+— the whole member is `S = t + 2S′`, a lift; the lift equivalence (S126)
+descends it with mass intact; base `h = 8` exhaustive `[T]` (S118). S139's
+`k = 0` kill and case ledger subsumed. **⟹ THE ODD-BRANCH THEOREM: no phase
+set has mass `≡ 1 \bmod 4` ⟹ THE MASS THEOREM: every phase set has mass
+`≡ 2 \bmod 4`, minimal mass 6, at every conductor** (with rung 0, the
+even-branch theorem, and the scope pin). Scope: SETS exactly (`\{0^5\}` is an
+odd-mass phase multiset — distinctness is load-bearing); `m ≡ 0` multisets =
+doubled (S135) stands. Corollaries now unconditional: the transparency
+stratum is EMPTY of phase sets (`[M]` → `[P]`); the half-depth corollary
+`v(m_S) ≤ h/2` outright; the odd-branch instruments (S136–S137, S139) retire
+to consistency checks. Asserts queued: mono-parity exhaustive `c ≤ 16`; the
+carry-equation kill on random `m ≡ 1` configs; end-to-end emptiness
+`h = 16, 32`; the (★)/(I) identities — bundled with S138's tree. The
+remaining mass-side frontier: **higher-mass connectivity on the one live
+branch `m ≡ 2 \bmod 4`.**
+
 **The cluster equation (S140) `[P + program]`** — the odd branch unifies:
 folding the four-term equation to conductor `u` kills both `z^u`-terms
 (`(1+Y)^u = 0`), so **every `m ≡ 1` member satisfies
