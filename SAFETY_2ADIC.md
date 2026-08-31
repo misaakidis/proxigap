@@ -132,7 +132,28 @@ coordinates, and the `[T]`-verified coboundary 2-power law its jump law
 
 The gate's final local form: **the cascade problem** — no phase member's solution
 subset can run the coincidence table from the 2-power reach to the co-ruler charge,
-and the enumerated base refuses the start.
+and the enumerated base refuses the start. And the cascade has a price list, all
+`[P, S113]`:
+
+- **The rung equations**: cascade rungs = up-set parities
+  `\#\{x ∈ A : x ⊇ n\} ≡ 0` (Lucas); deep subsets = codewords of the chain-ideal
+  code `(z^D)` inside the member.
+- **The depth–weight bound**: `v(m_A) ≤ h − h/|A|` — reaching the shell-`j` charge
+  costs `|A| ≥ 2^{κ−1−j}` (five-line parity-split induction).
+- **The extremal classification**: equality holds **iff `A` is a coset of a 2-power
+  subgroup** — only cosets are extremal (L2 re-derived as the equality case of an
+  inequality); the charge addresses are exactly the equality depths, and `C_j` is
+  itself a coset: **only cosets can counterfeit the charge, and the charge is a
+  coset.**
+- **The minimal cascade**: on a coset the Frobenius term dies (`m_A² = 0`) — the
+  dark equation at minimal weight is a two-coset interference
+  `Ē₂m_A + m_{3A}`.
+- **THE COSET DEMAND + no-coset criterion** `[P modulo (D4)+shine]`: darkness
+  through minimal cascades requires a full 2-power coset of size `2^{κ−1−j}` inside
+  the member at the shining shell; absent it (and its near-extremal neighbors), the
+  shell certificate survives. Named remainder: the near-extremal classification, the
+  shell-selection (`v(𝔉)`) ledger, and coset-freeness of phase members (the
+  q-binomial/packet/rigidity instruments aim exactly there).
 
 ## 3. THE LAST MECHANISM — TIV
 
@@ -147,11 +168,13 @@ base = the trivial blocks, dim `2κ−1` — cross-lane match); certificates =
 regular-block coordinates (visibility + blindness derived); the flip = a transposition
 (L6 derived); the one residue — the Bockstein square (certificate evaluation = cup
 against `β(χ_{−2})`) — is finite-rank, assert-ready, folded into (ii); (ii) the
-verification pass of the queued S083–S112 symbolic identities (S111–S112 add the local
+verification pass of the queued S083–S113 symbolic identities (S111–S113 add the local
 frame: kernel-monomial exactness, the charge closed form `C_j`, the unit table, the
-dual-address ledger, the pair-depth/transparency/confinement laws, the `bit₁ = 1`
-second-order law, the `v(𝔉)` ledger — one claim, the jump law, is *already* `[T]` via
-S079's 6,016 asserts); (iii) the member-scope quantifier pinned to `THE_PROTOCOL`'s
+dual-address ledger, the pair-depth/transparency/confinement laws, the depth–weight
+bound + extremal classification + two-coset interference, the near-extremal scan, the
+`bit₁ = 1` second-order law, the `v(𝔉)`/shell ledger — one claim, the jump law, is
+*already* `[T]` via S079's 6,016 asserts); (iii) the member-scope quantifier pinned to
+`THE_PROTOCOL`'s
 statement. Until these: **safety(3) is not proved.**
 
 ## 4. THE TIV-CERTIFICATE FOR THE PRIME (O3)
