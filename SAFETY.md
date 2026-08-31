@@ -1317,6 +1317,26 @@ digits; **the exit**), and one open link:
 > terms). **Program**: the mod-16 refinement — descend phase for free, pay for the kill
 > per octave with one explicit congruence, let the enumerated base refuse the last
 > payment. (`notes/PRIZE_PROOF_S085_20260831.md`.)
+> **The spin cube (S086) `[P — boolean re-foundation; method note banked]`**: user
+> directive — Newton/sums/Gaussian/residuals are for theorems and validation only; the
+> crack goes through the 2-adic ultrametric + strong anti-chain + boolean ring. **The
+> boolean antipode**: `+h` on `ℤ/2h` = XOR with the top bit — the UNIQUE carry-free
+> translation; hence pair-free ⟺ `T₀ ∩ T₁ = ∅` ⟺ the configuration is a spin
+> assignment on a shadow SET (the S065 spinor + S085 injective squaring in one line;
+> pair-freeness is boolean — why the elementary form has no ring). **THE ANF LADDER
+> (finiteness theorem)**: `e₃(U) = C₀ − 2L(t) + 4Q(t) − 8Λ(t)` EXACTLY (`C₀` = all-plus
+> triple sum; `L` = columns; `Q` = pair-columns/Hessian; `Λ` cubic) — **degree three, so
+> mod 16 sees everything**: the two-digit system is the `(−2)`-adic ANF filtration
+> (mod 2 spin-blind = phase; mod 4 = affine/columns; mod 8 = quadratic/bond bits;
+> mod 16 = cubic, then nothing); `j`-subsets give degree `j` — "all records identical"
+> at the statement level. **The exit theorem re-derived in three lines**: mod 4 only two
+> layers survive, so safety(3) ⟺ for every shadow set with `C₀ ≡ 0 (mod 2)`:
+> `[C₀/2]` avoids the mod-2 column span — the protocol's `F ∉ im A` from scratch, spin
+> quantified away. **Mechanism program**: leading digits sit on the odd-up-set
+> anti-chain (isosceles pins non-collisions); **sporadics = the carry-collision locus of
+> the join lattice** (disjoint joins low/pinned, overlaps carry deeper) — classify the
+> finite carry patterns per octave, meet on-locus strata with the descent (S085) and the
+> base. (`notes/PRIZE_PROOF_S086_20260831.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
