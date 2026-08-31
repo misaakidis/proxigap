@@ -44,7 +44,14 @@ record. `[P, S090, S102]`
 **L4 — The kill lives at the last break.** The ramification breaks of `Gal(K/ℚ₂)` are
 the ruler; the deepest break, at depth `h`, is the half-turn — which is **`⟨3⟩`'s own
 involution** (LTE), while the antipode stays outside. Everything called "the kill
-layer" is the arithmetic of that break. `[P, S102]`
+layer" is the arithmetic of that break. `[P, S102]` **Local mirror (S111):** the
+shadow ring is local — `𝔽₂[y]/(y^h−1) = 𝔽₂[z]/(z^h)`, `z = 1+y` — so the ruler is
+its *unique* filtration; the sampler coboundary obeys the exact jump law
+`\mathrm{depth}((σ₃−1)z^n) = n + 2^{v₂(n)}` (= the `[T]`-verified coboundary 2-power
+law, S079); the moments are the `z`-coordinates of the mass polynomial; and **the
+charge of shell `j` has the exact address `h − 2^{j+1}`** (closed form
+`C_j = z^{h−2^{j+1}} + z^{h−2^j}`) — the TIV bits live at the co-ruler positions.
+`[P, S111]`
 
 **L5 — The sampler leaks shells, never the whole.** `σ₃` swaps exactly the
 quarter-turns `±i`; deeper sampler elements antipode deeper shells (the leak ladder:
@@ -110,9 +117,11 @@ base = the trivial blocks, dim `2κ−1` — cross-lane match); certificates =
 regular-block coordinates (visibility + blindness derived); the flip = a transposition
 (L6 derived); the one residue — the Bockstein square (certificate evaluation = cup
 against `β(χ_{−2})`) — is finite-rank, assert-ready, folded into (ii); (ii) the
-verification pass of the queued S083–S110 symbolic identities; (iii) the member-scope
-quantifier pinned to `THE_PROTOCOL`'s statement. Until these: **safety(3) is not
-proved.**
+verification pass of the queued S083–S111 symbolic identities (S111 adds the local
+frame: kernel-monomial exactness, the charge closed form `C_j`, the unit table, the
+dual-address ledger — one S111 claim, the jump law, is *already* `[T]` via S079's
+6,016 asserts); (iii) the member-scope quantifier pinned to `THE_PROTOCOL`'s
+statement. Until these: **safety(3) is not proved.**
 
 ## 4. THE TIV-CERTIFICATE FOR THE PRIME (O3)
 
