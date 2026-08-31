@@ -1248,6 +1248,21 @@ digits; **the exit**), and one open link:
 > allowed lines forever. Derivation program: (D1) rank-3 factorization of the length-3
 > window; (D2) the channel-capacity count; (D3) the parity tie; then the finite-state
 > survival argument. (`notes/PRIZE_PROOF_S081_20260831.md`.)
+> **The generalized chain (S082 + SYNTHESIS_THE_EMITTER) `[M ×3 + the re-layering]`**:
+> the arc S071–S081 synthesized (`notes/SYNTHESIS_THE_EMITTER_20260831.md`, seventh in
+> the chain). Exploration: **the selection rules are SIEVE-FREE** — the triple-run
+> reduction holds on 140/140 arbitrary random multisets (no sieve, no phase, no
+> membership): pure theorems about three-addend addition, so (D1)/(D2) decouple from the
+> member structure and are provable once by transfer-matrix rank. **Parametric in `j`**:
+> for 5-subsets (5-state carry channel) 4-runs reduce 70/70 while 3-runs are
+> non-universal (1 witness) — the saturation window tracks the carry-state count:
+> safety(`j`)'s selection rules = the channel capacity of its own addition. **Emission
+> quantization partial**: parity ∈ gap rows 384/384 (the engine, dually re-confirmed);
+> naive skeleton 268/384, pure 2-powers 180/384 — the per-octave-bond skeleton is the
+> refinement. **THE RE-LAYERED CHAIN**: Layer A arithmetic (universal, sieve-free carry
+> theorems — owed) / Layer B geometry (the one ruler `[T]`) / Layer C member structure
+> (gain formulas pin the gaps) / Layer D the charge (parity must be emitted — the one
+> clause) / Base `[T-enum]`. (`notes/PRIZE_PROOF_S082_20260831.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
