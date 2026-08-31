@@ -1230,6 +1230,24 @@ digits; **the exit**), and one open link:
 > carry identity (three-addend addition pins the carry through a run; R691's cell
 > arithmetic is the d = 0 precedent); (D2) the dichotomy's state branch.
 > (`notes/PRIZE_PROOF_S080_20260831.md`.)
+> **The three-level emitter (S081) `[M + frame]`**: the generalized pattern behind
+> S079–S080 — **the winding's digit ladder is the correlation ladder of a bounded-memory
+> process** (three-addend addition = a Markov chain with carry state `γ ∈ {0,1,2}`, a
+> dimension-3 transfer channel): new information only at single-bit digits (the 2-power
+> depths — the coboundary's 2-power supply is the operator-side face); ≤ 1 extra bit per
+> window (the bond bit); nothing at length-3 runs (the triple-run law = a selection
+> rule — a three-level emitter has no independent third-order line). **THE ONE-BIT LAW
+> `[M — 544/544]`**: within the first octave, all eight `ρ_d` add AT MOST ONE dimension
+> beyond `{ρ₀,ρ₁,ρ₂,ρ₄}` + rowspace (excess 0 on 448, exactly 1 on 96, never more); the
+> bond bit = the parity on 468/544, per-octave/local at `H = 16` (244/344). **The
+> survival law reprogrammed**: the per-octave ladder collapses to ~5 lines (four
+> fundamentals + one bond bit); the engine = **a conserved parity charge walking down a
+> tower of 3-state channels must be emitted at some gap line** — zero-point radiation of
+> a pumped three-level tower; level 0 = the DC line, gap-level theorem = gap
+> fundamentals, S080 = the selection rules; open = the charge cannot circulate in
+> allowed lines forever. Derivation program: (D1) rank-3 factorization of the length-3
+> window; (D2) the channel-capacity count; (D3) the parity tie; then the finite-state
+> survival argument. (`notes/PRIZE_PROOF_S081_20260831.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
