@@ -1358,6 +1358,23 @@ digits; **the exit**), and one open link:
 > home of layers 2/3, each residual state carrying a finite carry label, to be met by
 > the S085 descent + the base. Next: the join-geometry lemma.
 > (`notes/PRIZE_PROOF_S087_20260831.md`.)
+> **The conspiracy problem (S088) `[P — the reframed chain]`**: the five-layer chain —
+> **Statement** (safety ⟺ per phase SET `S`: `[C₀/2]` avoids the mod-2 column span;
+> spin quantified away, pair-freeness consumed at the top) · **Grading** (the question
+> is AFFINE — degree ≤ 1; higher ANF layers only at mod 8/16; uniform in `j`) ·
+> **Decomposition** (off-locus = boolean partition parities of `Ŝ`; on-locus = finite
+> carry labels) · **Closure** (alive lines at gaps; the descent `[P]`; the base
+> `[T-enum]`) · **Dissolved**: the doubled-stratum scoping (the descent is
+> multiset-general — pair-freeness used exactly once). **THE OPEN PROBLEM REFRAMED —
+> the conspiracy problem**: no phase set has its 3-partition parity function spanned by
+> its 2-partition point families; a counterexample needs (a) **join confinement** (every
+> disjoint join of the odd-up-set anti-chain in the allowed bands — extremal set
+> theory: Sperner/Kruskal–Katona territory, a new toolbox) and (b) **on-locus
+> alignment** (finite carry-label case list), then must survive the descent to the base.
+> Old items mapped: survival cascade → (a)+(b); glue laws → scaffolding; S052's
+> which-gap mystery → the first disjoint join at a gap; phase towers → `[M]` with one
+> octave derived (S085 precision note added — "all the way down" was over-broad, owned).
+> (`notes/PRIZE_PROOF_S088_20260831.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
