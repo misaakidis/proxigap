@@ -318,6 +318,22 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**THE MINIMAL-MASS SAFETY THEOREM (S138) `[P]`** — connectivity case 1 CLOSED:
+**the filter theorem** (two lines: parity descent + the first-moment relation
+give `t ≡ Σ\text{exp} \bmod 4` for every all-even trinomial solution — the
+σ-filter never passes: the `(3,3)` split is empty at every conductor); **the
+`(4,2)` case tree** (five branches, five parity clashes: case B dies because
+`c/2` must be both even (∈ S₀) and odd (= o₁); `|P₀| = 0` dies by mass-4
+pair-rigidity; both `|P₀| = 4` matchings and the `d = ±h/4` branch die by
+`2x ≡ 2 \bmod 4` with `x` even; the `|P₀| = 2` degenerates die for `κ ≥ 4`
+and at `κ = 3` their solutions are **exactly the h=8 base family — the base
+exception derived**). **⟹ THE MASS-6 LIFT LAW holds at every conductor
+`h ≥ 16`, and with the lift equivalence (S126): every mass-6 phase member at
+every conductor is a lift-tower over the enumerated base — THE MINIMAL-MASS
+STRATUM OF SAFETY(3) IS PROVED, UNCONDITIONALLY, AT ALL CONDUCTORS** — the
+campaign's first completed infinite stratum, by law and equivalence rather
+than census. (Case-tree asserts queued for the next machine pass.)
+
 **The machine pass and the bright/dark dictionary (S137)** — the `(3,3)`
 finisher: trinomial solutions exist (27/63/135/249 at h = 8..64) but **the
 σ-consistency filter (`t ≡ a+b+c+d+2 mod 4`, from membership's determined
