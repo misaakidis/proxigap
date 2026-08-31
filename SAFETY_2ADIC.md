@@ -237,6 +237,21 @@ the multiplier dichotomy — `\binom{m−1}{2}` and `m−2` both even iff
 `m ≡ 2 \bmod 4` — drags the member through an `h`-deep moment tower vs the
 depth–weight bound; `m ≡ 3` killed outright at rung 0).
 
+**The box (S121) `[P]`:** the local ring is a lossy cavity — **the drain theorem**:
+the kinetic flow `n ↦ n + \mathrm{lowbit}(n)` funnels every monomial into the
+2-power staircase and off the wall in `≤ 2κ` steps (confinement from the flow
+side: only the member's own potential can pump off-staircase depth, rung by
+rung); **the box's true bound states are exactly S110's cokernel** — the TIV
+ladder (`κ−2` charge doublets at the co-ruler addresses) plus three mass modes:
+the charge bits are the only states that do not radiate, and the sampler-side
+matter cannot see them. Phase on the line = a standing wave of wavelength `h`
+(node plateau = the solo window; antinodes = the extremal deposits). Mass
+quantization reformulated as **the charge rule** (net molecular charge
+`≡ 2 \bmod 4`; anomaly-cancellation form, probe queued). One lens prediction
+(resonance quantization of the potential depths) refuted in-round by hand — the
+exceptional member's `d_2` lands exactly on the shell-0 charge address `h−2`
+(flagged).
+
 **Simplified at S116 — the massless form; corrected at S117 and S118.** Newton is purged
 (the one identity used is coincidence-sorting + Frobenius, pure boolean), and the
 source is not a separate object: **`𝔉 = E₃/2` — the half of the phase class
