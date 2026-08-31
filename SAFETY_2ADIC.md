@@ -318,6 +318,41 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**THE FAMILY EQUATIONS (S146) `[P]` — the coset⊕pair kill as a rigid
+two-system on the sign word.** The canonical mixed stratum of (MK) driven
+into the doubled frame. **THE SECTION IDENTITIES:** the signed parity coset
+is a full section `V` of `μ_h` (one point per antipodal pair);
+`Φ_V·Φ_{−V} = 1 − t^h` collapses the self-convolutions:
+**`e_r(V)² = 2·D_r(V)` EXACTLY** (`e₁² = 2e₂`, `e₂² = 2(e₁e₃−e₄)`,
+`e₃² = 2(e₆−e₁e₅+e₂e₄)`) — S091's toll is an identity on sections, and
+**full sections are half-deep at every record** (`v(e_r) ≥ h/2`); with the
+pair's quarter-turn units (`v(1±i) = h/2`) this is WHY the family can be
+phase. **THE FAMILY SYSTEM (instance-corrected + verified at h=16):**
+landing classes conflate the lift bit with the quarter-shift
+(`(σ,Λ) ∼ (σ+h/2, Λ+1)`), so with `Δ̃_k(c)` = signed k-subset counts of the
+label word `δ`: darkness ⟺ **(EVEN)
+`Δ̃₃(c) − Δ̃₃(c+h/2) ≡ ∓δ_{c−x′} mod 4` ∀c** (the quarter-difference of the
+signed TRIPLE counts pinned pointwise to the word itself, read through the
+pair's window) **∧ (ODD)
+`[Δ̃₂(c)−Δ̃₂(c+h/2)] ± [Δ̃₂(c−h/4)−Δ̃₂(c+h/4)] ≡ 0 mod 4`** (the signed
+PAIR counts locked at the eighth-turn shifts — the conductor-8 layer
+entering from raw arithmetic, where L8 put the free bit). Pair-generator
+square-structured: `Δ̃₂-gen = [d(X)² − ΣX^{2a}]/2`, `d` = the ±1 label
+polynomial ⟹ (ODD) = ±1-polynomial square rigidity mod 8 (S119 line-law
+territory); (EVEN) = self-referential rigidity (cubic of the word = the
+word), aggregates provably vanish ⟹ pointwise kill needed; named
+instrument: the conductor-8 (`ζ₈`) evaluation against the section
+identities' forced depths. By-product: family phase ⟺ the fixed interval
+law `N₃(c) + N₃(c+h/2)` odd. Correction owned in-round: the landing-class
+conflation, caught by the phase cross-check at h=16 — the quarter-turn
+structure it exposed IS the system's content. **THE DESCENT DICHOTOMY
+`[P]`:** given Safe(κ−1), every dark member has a quarter-relation or an
+odd toll `D₃(U)` (exchange rule) — free structural constraint inside the
+induction. Asserts queued: the family system vs brute force (h=16
+exhaustible), section identities, interval law. Named next: (EVEN) at the
+`ζ₈`-window — a depth clash there kills the family at every conductor and
+closes the first mixed stratum of (MK).
+
 **THE KILL EQUATION (S145) `[P]` — (𝔖-split) delivered, wrap-free.** The
 kill-digit source derived in the doubled frame, where the ring carries every
 sign (hazard #1 eliminated by construction). **The digit lemma:**
