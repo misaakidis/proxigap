@@ -104,6 +104,36 @@ where the Bockstein table changes (birth-octave anomaly). `[P, S107 + S109]`
 bit shines at its birth level, and transparency carries the shining up the tower.
 `[T, S048; elementary form exhaustive at the birth octave]`
 
+## 2½. THE LOCAL LAWS (S111–S112) — the chain's coordinates
+
+The shadow ring is **local** (`𝔽₂[y]/(y^h−1) = 𝔽₂[z]/(z^h)`, `z = 1+y`): the ruler is
+its unique filtration, the octave its Frobenius (`z ↦ z²`), the moments its
+coordinates, and the `[T]`-verified coboundary 2-power law its jump law
+(`\mathrm{depth}((σ₃−1)z^n) = n + 2^{v₂(n)}`). In this frame, all `[P, S111–S112]`:
+
+- **The charge address theorem**: the TIV bit of shell `j` resides at depth
+  `h − 2^{j+1}` (closed form `C_j = z^{h−2^{j+1}} + z^{h−2^j}`) — the co-ruler.
+- **The dependency lemma**: `Σ_{x∈S} Ψ̄(y^x) = ē₃(S)` — **phase ⟺ the occupied
+  images sum to zero**: phase is the gauge dependency, in one Newton line.
+- **The address ultrametric**: `v(y^a + y^b) = 2^{v₂(a−b)}` — the local depth of a
+  pair is the 2-adic proximity of its addresses (clustering, exact).
+- **Transparency + unique-closest-pair**: on `\mathrm{bit}_1(|S|) = 0` strata the
+  dark operator is depth-transparent on the occupied span; a subset's Mahler depth is
+  a 2-power unless its minimal 2-adic distance collides.
+- **THE CONFINEMENT THEOREM**: generic occupied combinations live at 2-power depths
+  `≤ h/2`; every charge address is a non-2-power `≥ 3h/4`. **Darkness has no generic
+  route — only the collision cascade, which must sustain exact coincidences across
+  `≥ κ−2` octaves** (unifying off-locus safety, the shell-mismatch lemma, and the
+  counterfeit cascade as address arithmetic).
+- **The lane convergence**: the orbit-certificate equations are the elementary form —
+  `λ_B(Ψ̄ y^x) = T_B(x) + D_B(x) + 1_B(x)` (triple-sum-count congruences per
+  `⟨3⟩`-class); the R lane's class laws (`N_C ≡ 0 \bmod 4`, `λ_C(F) = W_C`) are its
+  verified instances at small conductors.
+
+The gate's final local form: **the cascade problem** — no phase member's solution
+subset can run the coincidence table from the 2-power reach to the co-ruler charge,
+and the enumerated base refuses the start.
+
 ## 3. THE LAST MECHANISM — TIV
 
 > ### Every route of the corpus — the exit statement, the operator collapse, the dark equation, the packet recursion, the generic gap-vector route — funnels to **one gate**: a dark configuration must obtain from the `⟨3⟩`-tower the one datum the tower structurally lacks — the global antipode bit, `χ_{−2}`. By L5 it cannot assemble it; by L6 the detectors carry it; by L8–L12 the question is decided at conductor 8, where the base has already refused. **TIV-freeness — the free bit is genuinely free, and therefore must shine — is the last mechanism, and it is pinned to a finite, born-at-8, tower-transparent character.**
@@ -117,10 +147,11 @@ base = the trivial blocks, dim `2κ−1` — cross-lane match); certificates =
 regular-block coordinates (visibility + blindness derived); the flip = a transposition
 (L6 derived); the one residue — the Bockstein square (certificate evaluation = cup
 against `β(χ_{−2})`) — is finite-rank, assert-ready, folded into (ii); (ii) the
-verification pass of the queued S083–S111 symbolic identities (S111 adds the local
+verification pass of the queued S083–S112 symbolic identities (S111–S112 add the local
 frame: kernel-monomial exactness, the charge closed form `C_j`, the unit table, the
-dual-address ledger — one S111 claim, the jump law, is *already* `[T]` via S079's
-6,016 asserts); (iii) the member-scope quantifier pinned to `THE_PROTOCOL`'s
+dual-address ledger, the pair-depth/transparency/confinement laws, the `bit₁ = 1`
+second-order law, the `v(𝔉)` ledger — one claim, the jump law, is *already* `[T]` via
+S079's 6,016 asserts); (iii) the member-scope quantifier pinned to `THE_PROTOCOL`'s
 statement. Until these: **safety(3) is not proved.**
 
 ## 4. THE TIV-CERTIFICATE FOR THE PRIME (O3)
