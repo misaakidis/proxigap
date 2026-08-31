@@ -1151,6 +1151,22 @@ digits; **the exit**), and one open link:
 > the interacting stratum is finer and open. Correction banners on S069/S070; harnesses
 > `s071_absorber_shadow.py`, `s072_tableau_check.py`, `s071b_forensics.py`.
 > (`notes/PRIZE_PROOF_S075_20260830.md`.)
+> **The occupied-shadow absorber (S076) `[T-chain + M]`**: containment on the `e₁ ≠ 0`
+> stratum **derived modulo one k-free law**. Chain (all `[T]` one-liners over the S075
+> block): `fold(im Ψ_Z^{ring}) = im Ψ_Y^{ring}` (only escape room = the shadow's phantom
+> quotient; `Q_Y = 0` on 60/160 stratum states — trivial there); the absorber-class map
+> `π̄: Q_Z → Q_Y` descends; antipodal twin sources collapse under the fold. **The
+> joint-certificate theorem `[T]`**: augmenting the absorption with occupied-shadow, the
+> transpose kernel = `{(μ,ν): ν ∈ ker Θ_Y^T, (Ψ_Y^Tμ + 𝒞^Tν)|_{occ(Y)} = 0}` — the
+> pair-certificate equation relaxed off-support; the fiber symmetry forces `ν` stationary;
+> the `e₁/b₁`-terms of `𝒞^T|_{occ}` are the interaction's seat. **The law `[M — 2,073/2,073]`**:
+> every absorbable winding on the stratum has an absorber with **occupied-supported
+> shadow** (doubled contrast: 7,378 failures, 6,354 kernel-rescued, 1,024 = the S075
+> violations — census triangulated). **(L-row) `[M — 160/160]`**: every joint
+> certificate's `R`-row lies in `rowspace(A′) + ring-cert rows` (fails on exactly the
+> 112 strict-failure doubled states). **Theorem modulo (L-row)**: joint solvability ⟹
+> occupied shadow ⟹ containment. One derivation owed: (L-row), through the double-tower
+> carry calculus. (`notes/PRIZE_PROOF_S076_20260831.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
