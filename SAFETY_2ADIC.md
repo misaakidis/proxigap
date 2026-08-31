@@ -318,6 +318,18 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**The packet⊔point kill (S139) `[P — four lines]`** — the odd branch's
+principal stratum: for `S = (B ⊕ \{0,u\}) ⊔ \{x^*\}` (`β` even ≥ 2), the
+functional equation reads `z^u[g₂g + g₃] = y^{x^*+u}g₂`, whose depths force
+`w₀ = v(m_B) = u` — impossible for a nonzero polynomial of degree `< u`:
+**no packet ⊔ point is ever phase.** General odd members decompose as
+`P ⊔ W` (paired part + odd cluster, `|W| = 2k+1`, `β + k` even) with the
+four-term closed form `ē₃(S) = A₁ + A₂ + A₃ + A₄` and a two-parameter case
+ledger: `k = 0` DEAD; `k` even = a bounded depth-cascade; `k` odd forces `β`
+odd (**the paired part is a member-like packet**) with `[z⁰]` passing —
+one digit deeper owed. Both observed maximizer families (coset⊔point S137,
+packet⊔point S139) now proved non-phase. Scope pinned: `m ≤ 2` vacuous.
+
 **THE MINIMAL-MASS SAFETY THEOREM (S138) `[P]`** — connectivity case 1 CLOSED:
 **the filter theorem** (two lines: parity descent + the first-moment relation
 give `t ≡ Σ\text{exp} \bmod 4` for every all-even trinomial solution — the
