@@ -164,10 +164,23 @@ true *of packets*. The corrected ladder:
 > cluster in class `2 \bmod 4` at gap `≡ 0 \bmod 8` — derived closed-form,
 > S150); the band Diophantines remain. General `k` via the slope lemma.
 >
-> **Rung 2 — THE KILL:** each classified family dies at the second digit:
-> the S146 family system (re-scoped to the widened family — queued) is the
-> `j = 1` instance. (MK) quantifies over exactly what rung 1 enumerates;
-> killed families are (MK)-strata closed forever.
+> **Rung 2 — THE KILL:** each classified family dies at the second digit.
+> **First theorem (S151): (MK) is PROVED on the entire `j = 1`
+> coset–cluster family** — all gaps, half-turn slice included, every
+> conductor. The family system reduces to two congruences in `ℤ[ζ_h]`
+> (the unsigned diagonal dies identically in the minus ring), and the
+> (ODD) one is unsatisfiable outright: **THE SECTION-WORD LEMMA** —
+> `d = Σδ_aζ^a = −2[1+(ζ−1)g]/(ζ−1)`, a unit bracket, so
+> `v(d) = n−1` *exactly for every sign word* — makes the pair record ride
+> at depth `n−2`, the cluster window `(1±ζ^e)` refunds at most `n/2`, and
+> the kill demands `2n`: **the family is one half-octave short of
+> darkness, always.** (The mod-4 level of the same condition reproduces
+> the S150 gap-classification exactly — one object derives both the
+> family's existence and its death.) The (MK) ledger: mass 6 closed
+> (S138); the `j = 1` family closed (S151); the `j ≥ 2` families next
+> (same two-step, one level down the subgroup ladder — expected uniform).
+> (MK) quantifies over exactly what rung 1 enumerates; killed families
+> are (MK)-strata closed forever.
 
 ## 6. THE KILL DIGIT — the one open gate, with its equations written
 

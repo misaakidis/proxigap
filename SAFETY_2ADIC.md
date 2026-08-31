@@ -324,6 +324,35 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**THE FIRST FAMILY KILL (S151) `[P]` — (MK) proved on the entire j=1
+coset–cluster family.** Rung 2's first theorem. The family system (S146,
+re-scoped to the S150 widened family) reduces to TWO congruences in
+`Ω = ℤ[X]/(X^n+1) ≅ ℤ[ζ_h]` (n = h/2; the unsigned diagonal
+`n₂ = (1+X^n)Σ X^{2a} ≡ 0` identically, so `E₂(ζ) = d²/2`,
+`E₃(ζ) = [d³+2d(ζ³)]/6`): (K1) even side `E₃ ≡ ε₀ζ^{x'}d mod 4` (banked,
+depth-consistent at n−1 as it must be); **(K2) odd side
+`(1±ζ^e)d² ≡ 0 mod 8`** (e = half the cluster gap). **THE SECTION-WORD
+LEMMA `[P — one line]`: for EVERY ±1 word on a full section,
+`d = −2[1+(ζ−1)g]/(ζ−1)` with unit bracket ⟹ `v(d) = n−1` EXACTLY,
+unconditionally** (the sharp form of the section identities). Then
+`v((1±ζ^e)d²) ≤ (n/2) + 2n − 2 < 3n = v(8)` (no nonzero gap gives the
+window more than n/2): **(K2) UNSATISFIABLE — no member of the j=1 family
+(all gaps, half-turn slice included) is ever dark, at any conductor.**
+Cross-validated twice: the mod-4 level of the same condition ⟺ gap ≡ 0
+mod 4 = EXACTLY the S150 phase classification (one object gives the
+family's existence and its death); instance at h=16 (S = E ∪ {1,5}):
+predicted obstruction level v = n−2+2 = 8 ⟹ a ±2 in odd classes mod 4 —
+direct count: ΔM₇ = −2, ΔM₁ = −6 ≡ 2 mod 4 ✓ phase holds, kill fails ✓
+(one spot-check index slip caught against antiperiodicity, corrected in
+place). Mechanism: the section word is half-deep EXACTLY; the family is
+one half-octave short of darkness, always — the mismatch principle at
+family scale. (MK) LEDGER: mass 6 (S138) + the j=1 family (S151) CLOSED;
+j ≥ 2 families next (same two-step one level down the ladder — expected
+uniform); band Diophantines + general k on the classification side.
+S146's ζ₈-window program superseded by this kill. Asserts queued:
+(K2)-failure scan h=16/32; section-word lemma exhaustive; j=2 instance;
+(K1) ledger.
+
 **THE REFUTATION AND THE CLASSIFICATION (S150) `[T + P + X]`.** Pushing
 the S149 eigen-equation to completion REFUTED S148's half-turn law: its
 deep twisted eigenvectors `Y^{s/2}·Inv` are real phase members —
