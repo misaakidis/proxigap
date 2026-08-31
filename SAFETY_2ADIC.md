@@ -285,6 +285,22 @@ matter channels zero by superselection ⟹ the charge line carries the
 remainder). This is the octave induction sharpened: branches → moves, descent →
 index flow, shine → anomaly matching.
 
+**The parity-coset surgery (S124) `[P mod two ledgers]`** — the block-surgery
+program's first anomaly-matching lemma, at count level: exact splitting counts
+(`T_{\text{even}}(S) = (w−1)(w−2)/6 + \binom{|B|}{2}` — **uniform-exact**;
+`T_{\text{odd}} = |B|w/2 − n_{a\bmod4} + T(BBB)`); **the uniformity theorem**
+(the coset block loads exactly the coherent charge vector `N_{H_1} = z^{h−2}` on
+its parity side — the block is charge-coherent); **the anomaly-inflow law**
+(the loading bit `= [\binom{|B|}{2} ≡ 1 \bmod 4] ⟺ |B| ≡ 2,7 \bmod 8` — a
+mod-8 law, the conductor showing through as ’t Hooft inflow); **the index-flow
+law** (`T_a(S) ≡ T_a(BBB) − n_{a\bmod4} \bmod 4` at odd addresses, `κ ≥ 4` —
+the drive's charge data transports to the remainder with explicit
+class-count torsion). Remaining bookkeeping, finite and assert-ready: the wrap
+ledger (universal triangle-wave counts + cross-comparison bits) and the
+image-side quotient (columns deform by coherent-line torsion only —
+half-computed). Next moves: packet surgery (S100 recursion), lift surgery
+(Frobenius transport).
+
 **Simplified at S116 — the massless form; corrected at S117 and S118.** Newton is purged
 (the one identity used is coincidence-sorting + Frobenius, pure boolean), and the
 source is not a separate object: **`𝔉 = E₃/2` — the half of the phase class
