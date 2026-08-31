@@ -318,6 +318,18 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**The ledgers discharged (S127, ~45k asserts)**: the packet surgery `[T]` (type
+split + carry descent, 13,680 checks each, zero failures); the parity-coset
+counts/flows/channels `[T]` with **one correction owned** — the anomaly-inflow
+bit was inverted: **loading ⟺ `|B| ≡ 3 or 6 (mod 8)`**; the lift transport
+`[T]` with one gauge scope (exact carry transport at the representatives
+`t ∈ \{0,1\}`; the equivalence gauge-invariant, verified at all `t`). **The h=64
+probe: the three-family taxonomy, the lift law, and mass quantization all hold
+at the third conductor** (240 coset+pair, 32+96 packet members via the verified
+`Q`-criterion; local search finds nothing outside the families). Remaining:
+connectivity (first case = the mass-6 lift law), the sum rule, the quotient
+bookkeeping, the tower collision, multiset scope.
+
 **The lift surgery, CLOSED (S126) `[P — zero ledgers]`** — move 3, the first
 surgery proven end-to-end: for `S = t + 2S'` the counts transport verbatim
 (`T_{3t+2s}(S) = T'_s(S')`), the carries transport exactly on the phase stratum
