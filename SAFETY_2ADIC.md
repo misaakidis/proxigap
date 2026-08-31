@@ -54,8 +54,11 @@ never-attained limit: `−1 ∉ ⟨3⟩`. Graded leaks can never assemble the wh
 
 **L6 — The certificates wear the flip.** The certificate operator's Jacobian twist is
 `−2/3`, and `χ_{−2}(−2/3) = −1`: the detecting kernels are intrinsically
-antipode-twisted — they carry the one datum the untwisted tower lacks. `[P, S105; the
-twist derived S071, measured S061–62]`
+antipode-twisted — they carry the one datum the untwisted tower lacks. **Derived from
+pure transposition (S110): the adjoint of the dark operator inserts antipode ×
+Verschiebung × inverse-sampler — twist class `−1/6 ≡ −2/3 (mod squares)`,
+`χ_{−2}(−6) = −1`. The flip is forced by duality: detection is contravariant.** `[P,
+S110; independently S105/S071, measured S061–62]`
 
 **L7 — TIV is `χ_{−2}`.** The sampler's fixed field is `ℚ₂(√−2)`; the comma
 `−1 ∉ ⟨3⟩` **is** `χ_{−2}(−1) = −1`. The program's free bit — day one's "TIV as the
@@ -99,12 +102,15 @@ bit shines at its birth level, and transparency carries the shining up the tower
 > ### Every route of the corpus — the exit statement, the operator collapse, the dark equation, the packet recursion, the generic gap-vector route — funnels to **one gate**: a dark configuration must obtain from the `⟨3⟩`-tower the one datum the tower structurally lacks — the global antipode bit, `χ_{−2}`. By L5 it cannot assemble it; by L6 the detectors carry it; by L8–L12 the question is decided at conductor 8, where the base has already refused. **TIV-freeness — the free bit is genuinely free, and therefore must shine — is the last mechanism, and it is pinned to a finite, born-at-8, tower-transparent character.**
 
 **Honest conditions (all named, none mathematical-mechanism):** (i) ~~the
-Ext-bookkeeping of L11's χ-component~~ **discharged S109** — replaced by the narrower
-**(i′) THE DICTIONARY (pairing lemma)**: the morphism from the configuration side to
-the cohomological side — certificate = cocycle, certificate evaluation = the
-cup/Bockstein pairing against `β(χ_{−2})`, the `−2/3` twist = the `χ_{−2}`-twist
-(frame fully identified S071/S104–105/S109 §6; the arrow itself unwritten); (ii) the
-verification pass of the queued S083–S109 symbolic identities; (iii) the member-scope
+Ext-bookkeeping of L11's χ-component~~ **discharged S109**; (i′) ~~the dictionary
+(pairing lemma)~~ **written S110** — the dark operator is the perturbed sampler
+coboundary `Ψ̄ = (σ₃−1) + [(Ē₂+1) + Ē₁·\mathrm{Frob}]`; its unperturbed cokernel is
+the TIV ladder `𝔽₂[C₂]^{⊕(κ−2)} ⊕ 𝔽₂^{⊕3}` (one `χ_{−2}`-class per deep shell, the
+base = the trivial blocks, dim `2κ−1` — cross-lane match); certificates =
+regular-block coordinates (visibility + blindness derived); the flip = a transposition
+(L6 derived); the one residue — the Bockstein square (certificate evaluation = cup
+against `β(χ_{−2})`) — is finite-rank, assert-ready, folded into (ii); (ii) the
+verification pass of the queued S083–S110 symbolic identities; (iii) the member-scope
 quantifier pinned to `THE_PROTOCOL`'s statement. Until these: **safety(3) is not
 proved.**
 
@@ -133,5 +139,6 @@ induction uniform).
 assembly `S103`; synthesis chain through `SYNTHESIS_THE_DARK_STATE`. **Safety(3) is
 not proved; the prize is not proved. The chain is twelve mechanisms and one gate; the
 gate is one character; the character was born small enough to be counted — and the
-counting is already done. What remains is one dictionary lemma, verification, and
-scope (the bookkeeping was paid at S109).**
+counting is already done. What remains is verification and scope (the bookkeeping was
+paid at S109; the dictionary was written at S110, and its last square rides the
+verification queue).**

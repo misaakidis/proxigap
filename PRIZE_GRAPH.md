@@ -1,6 +1,6 @@
 # PRIZE_GRAPH — the authoritative dependency graph of the prize
 
-**2026-08-30, S039 (Wave 0 of the prove-the-prize campaign); last updated 2026-08-31, S109.**
+**2026-08-30, S039 (Wave 0 of the prove-the-prize campaign); last updated 2026-08-31, S110.**
 One graph, every edge with a status and an anchor; the three phrasings of the safety gap
 reconciled into one canonical open list. **Reading rule inherited from CHAIN.md: a later
 statement always wins.** Document dates: CHAIN_PAPER 2026-08-23 · CHAIN rev (s) 2026-08-24 ·
@@ -51,8 +51,9 @@ PRIZE  (both challenges, two-sided, ε* = 2^{−128})
 │   │   │    ├─ the chain: SAFETY_2ADIC.md — twelve mechanisms + ONE GATE
 │   │   │    │    (TIV-freeness of χ₋₂, conductor 8, decided in the [T-enum] base;
 │   │   │    │     Ext-bookkeeping delivered S109 — panel/coordinate/Bockstein)
-│   │   │    └─ OPEN remainder [C]: (i′) the dictionary/pairing lemma (S109 §6)
-│   │   │         + (V) verification pass S083–S109 + member scope
+│   │   │    └─ OPEN remainder [C]: (V) verification pass S083–S110 + member scope
+│   │   │         (dictionary written S110: dark operator = perturbed sampler
+│   │   │          coboundary; coker = TIV ladder; flip = a transposition)
 │   │   ├─ THE UNIFORM BOUND (per-line → all lines) ............. OPEN (O2)
 │   │   │    (THE_PROOF §11.3 target (B), section-free; = CHAIN_PAPER 69's lossy
 │   │   │     wide-stratum spread; K6's image data is the evidence base)
@@ -107,9 +108,10 @@ operative statement of the distance.
 
 Three proved, one open; no ring, valuation, fold, family, or protocol appears in any
 statement — those are instruments for proving (4), not part of it. *Status of (4) after
-S109: reduced to `SAFETY_2ADIC.md`'s twelve-mechanism chain + one gate (TIV-freeness of
-the conductor-8 character `χ₋₂`), with the open remainder the dictionary/pairing lemma,
-the verification pass, and the member-scope quantifier — see the O1 row.* Paper-phase note: lead the
+S110: reduced to `SAFETY_2ADIC.md`'s twelve-mechanism chain + one gate (TIV-freeness of
+the conductor-8 character `χ₋₂`); the Ext-bookkeeping (S109) and the dictionary (S110)
+are written; the open remainder is the verification pass and the member-scope
+quantifier — see the O1 row.* Paper-phase note: lead the
 budget derivation with **B141's census-free accounting** (`a*−1 = n/log₂|𝔽|` — horizon-only
 freedom vs one field element per gap condition), the corpus's most elegant asset, currently
 buried as a confirmation.
@@ -118,7 +120,7 @@ buried as a confirmation.
 
 | id | statement | owner wave | shape |
 |---|---|---|---|
-| **O1** | safety(3) over ℤ — the gate | Waves 1–3 | **state after S109** (history: SAFETY §7 + the synthesis chain through THE ONE CHARACTER; the S044–S103 instrument stack is banked there, not here): safety ⟺ ONE operator congruence (`Ψ(E₁) ≢ 2Ψ(G)` mod 4, the no-self-halving law) ⟺ the elementary form — circle closed (S097); the operative chain = **`SAFETY_2ADIC.md`: twelve mechanisms + one gate** — TIV-freeness of **`χ₋₂`** (TIV = the quadratic character of −2 = the antipode coordinate of the sampler splitting; conductor 8; decided in the `[T-enum]` base, transparent above); **Ext-bookkeeping delivered (S109, the Ext ledger)**: the panel theorem (`G² = {a ≡ 1 mod 8}` ⟹ the whole 𝔽₂-extension panel = the three conductor-8 characters — inflation is an identity), the coordinate theorem (`ker(res to ⟨3⟩) = ⟨χ₋₂⟩` — the sampler structurally TIV-blind), the gluing cocycle (`i·χ₋₁`; S094's `C(a,2) ≡ bit₁(a)` is the ladder's glue), the Bockstein (`ker β = ⟨χ₂⟩` = phase rides free; `im β = ⟨β(χ₋₂)⟩` — the kill charges only TIV²; the base boundary = where the Bockstein table changes); **OPEN remainder `[C]`: (i′) the dictionary/pairing lemma (configuration ↦ class; certificate = cocycle; evaluation = cup against `β(χ₋₂)`; the `−2/3` twist = the `χ₋₂`-twist) + (V) the verification pass S083–S109 + the member-scope quantifier** |
+| **O1** | safety(3) over ℤ — the gate | Waves 1–3 | **state after S109** (history: SAFETY §7 + the synthesis chain through THE ONE CHARACTER; the S044–S103 instrument stack is banked there, not here): safety ⟺ ONE operator congruence (`Ψ(E₁) ≢ 2Ψ(G)` mod 4, the no-self-halving law) ⟺ the elementary form — circle closed (S097); the operative chain = **`SAFETY_2ADIC.md`: twelve mechanisms + one gate** — TIV-freeness of **`χ₋₂`** (TIV = the quadratic character of −2 = the antipode coordinate of the sampler splitting; conductor 8; decided in the `[T-enum]` base, transparent above); **Ext-bookkeeping delivered (S109, the Ext ledger)**: the panel theorem (`G² = {a ≡ 1 mod 8}` ⟹ the whole 𝔽₂-extension panel = the three conductor-8 characters — inflation is an identity), the coordinate theorem (`ker(res to ⟨3⟩) = ⟨χ₋₂⟩` — the sampler structurally TIV-blind), the gluing cocycle (`i·χ₋₁`; S094's `C(a,2) ≡ bit₁(a)` is the ladder's glue), the Bockstein (`ker β = ⟨χ₂⟩` = phase rides free; `im β = ⟨β(χ₋₂)⟩` — the kill charges only TIV²; the base boundary = where the Bockstein table changes); **the dictionary written (S110)**: the dark operator = the sampler coboundary + mass perturbation (`Ψ̄ = (σ₃−1) + [(Ē₂+1) + Ē₁·Frob]`); `coker(σ₃−1) ≅ 𝔽₂[C₂]^{⊕(κ−2)} ⊕ 𝔽₂^{⊕3}` — one `χ₋₂`-class per deep shell, base = trivial blocks, dim 2κ−1 (cross-lane match); certificates = regular-block coordinates (visibility + blindness derived); **the flip = a transposition** (adjoint twist `−1/6 ≡ −2/3` mod squares, `χ₋₂ = −1` — L6 derived); Bockstein square assert-ready; **OPEN remainder `[C]`: (V) the verification pass S083–S110 + the member-scope quantifier** |
 | **O2** | section-free uniform bound, lossy wide-stratum form | Wave 4 | counting with ~60 bits headroom; pushdown/stratum machinery |
 | **O3** | cleanness/TIV at the named prime | Wave 5 | finite per prime; dichotomy + computation; structured-instance fence; **= the split-prime face of `χ₋₂`** (S104; SAFETY_2ADIC §4: Goldilocks `≡ 1 mod 8` splits the field of the free bit — ramified gauge = safety, split certificate = O3; the certificate is unchanged as a computation) |
 | **O4** | ★ distinctness at the named prime | Wave 5 | instant per menu prime (Goldilocks: `r = 8`-family); else N₂-certificate |
@@ -167,5 +169,5 @@ every "done". LANDING's fates table: the conjectures this prize lives under were
 their strong forms — the two-sided answer is the only citable form.
 
 **Safety(3) is not proved; the prize is not proved.** This graph says exactly what remains:
-O1–O6 — O1 reduced to one dictionary lemma + verification + scope (`SAFETY_2ADIC.md`, S109),
-O2 the counting, O3–O6 finite or bookkeeping.
+O1–O6 — O1 reduced to verification + scope (`SAFETY_2ADIC.md`; bookkeeping S109, dictionary
+S110), O2 the counting, O3–O6 finite or bookkeeping.

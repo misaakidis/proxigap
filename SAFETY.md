@@ -1762,6 +1762,42 @@ digits; **the exit**), and one open link:
 > against `β(χ_{−2})`, the `−2/3` twist = the `χ_{−2}`-twist — the last unwritten
 > arrow; + (ii) verification pass (now S083–S109), (iii) member scope.
 > `SAFETY_2ADIC.md` L11/§3 updated. (`notes/PRIZE_PROOF_S109_20260831.md`.)
+> **THE DICTIONARY (S110) `[P ×4 + P-frame]` — condition (i′) written**: **(D1) THE
+> OPERATOR IDENTITY `[P]`**: S095's dark operator mod 2 is
+> `Ψ̄ = σ₃ + Ē₁·Frob + Ē₂ = (σ₃ − 1) + [(Ē₂+1) + Ē₁·Frob]` — `f(y³)` IS the sampler
+> acting on the shadow ring, `f(y²)` the Frobenius/isogeny: **the dark operator is
+> the sampler coboundary perturbed by mass data** (why ⟨3⟩ is the group of the j = 3
+> record; j ≥ 5 operators contain dilation-5 = antipode∘sampler since `χ₋₂(5) = −1`
+> — born twisted; j = 3 is the first purely sampler-sided record; j = 1 has no
+> dilation: safety(1) = pair-freeness in one glance). **(D2) THE COINVARIANT THEOREM
+> `[P]`**: orbits of ⟨3⟩ on ℤ/2^κ by shell: deep shells (reduced conductor ≥ 8) = 2
+> orbits, a ± pair swapped by the antipode; shallow (≤ 4) = 1 orbit (the comma
+> closed) ⟹ **coker(σ₃−1) ≅ 𝔽₂[C₂]^{⊕(κ−2)} ⊕ 𝔽₂^{⊕3}** as antipode-modules — one
+> nonsplit regular block per deep shell with extension class exactly `χ₋₂`, three
+> trivial blocks = the pre-comma base region; **the leak ladder (L5) as an orbit
+> count**; dim = 2κ−1 — **cross-lane match with the R lane's independently derived
+> (2κ−1)-bit coinvariant space** (R663–R694; conventions to reconcile at paper
+> phase); no `χ₋₂`-eigenspace exists (L1) — TIV per shell is an extension coordinate.
+> **(D3) CERTIFICATES = REGULAR-BLOCK COORDINATES `[P]`**: dual of coinvariants =
+> orbit indicators (**the visibility lemma derived** — single coefficients); the
+> detecting read = the non-invariant coordinate of a regular block (class `χ₋₂`);
+> ⟨3⟩-equivariant objects factor through augmentations — **read mass, never charge**
+> (blindness, block by block). **(D5) THE FLIP IS A TRANSPOSITION `[P]` — L6
+> derived**: the adjoint under `⟨y^a,y^b⟩ = δ` sends σ₃ ↦ σ_{1/3}, Frob ↦
+> Verschiebung, mult g ↦ mult g(y^{−1}) — **duality inserts the antipode**; twist
+> content `(−1)·2^{−1}·3^{−1} = −1/6 ≡ −6 ≡ −2/3 (mod squares)`, `χ₋₂(−6) = −1`:
+> the certificate twist and its non-residue property fall out of pure transposition
+> (detection is contravariant; the missing symmetry is what dualization inserts).
+> **(D4) THE BOCKSTEIN SQUARE `[P-frame]`**: `[𝔉(S)]` = a module-Bockstein class;
+> the square (orbit-collapse ∘ module-β = panel-β ∘ class-extraction; evaluation =
+> cup against `β(χ₋₂)`) is finite-rank, **assert-ready per conductor** — folded into
+> the verification queue (subsumes S109 §5). **(D6) THE GATE LOCATED**: the
+> coker-comparison IS S071's certificate recursion (the homotopy, `[T]` 544 states);
+> residual = the charge–quarter-turn pairing; bridge (S105) unchanged — **no new gap
+> opened, none closed; both bridge ends now in ONE finite 𝔽₂-complex**, shell-graded,
+> base = the trivial blocks `[T-enum]`. **Corpus-wide remainder: (ii) verification
+> pass S083–S110 + (iii) member scope.** `SAFETY_2ADIC.md` §3/footer/L6 updated.
+> (`notes/PRIZE_PROOF_S110_20260831.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
