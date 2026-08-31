@@ -192,6 +192,20 @@ proved, two owed (★), one ledger (★★ = the shine); every mechanism appears
 once; parametric in `j`; the two hard cases coincide on one stratum instead of
 multiplying.**
 
+**Simplified at S116 — the massless form.** Newton is purged (the one identity used
+is coincidence-sorting + Frobenius, pure boolean), and the source is not a separate
+object: **`𝔉 = E₃/2` — the half of the phase class itself** (`P₃ − E₁E₂ − E₁³ =
+−9E₃ − 4Q`). The dark equation reads *"the spin must halve the phase class"*; the
+(D4) square, the kill-ride arrow, and the `v(𝔉)` ledger are absorbed. **The window
+law**: every address above `h − h/|S|` is pivot-free unconditionally (depth–weight),
+extended by the shell exclusions. The owed list is exactly **two**: **THE ALIGNMENT
+(★★)** — the half-class deposits in the top window (instruments banked: the
+top-triple deposit S096 + rotation rigidity S097, which pushes wraps toward the
+top; owed: their `z`-frame bookkeeping) — and **THE DESCENT REDUCTION (★)** on
+`bit₁ = 1`. One rejected simplification owned: coset-free members do *not* have
+2-power-only pivots (`{0,1,4,5}` reaches depth 5 coset-free) — only extremal depths
+force cosets. `[P/owned, S116]`
+
 ## 3. THE LAST MECHANISM — TIV
 
 > ### Every route of the corpus — the exit statement, the operator collapse, the dark equation, the packet recursion, the generic gap-vector route — funnels to **one gate**: a dark configuration must obtain from the `⟨3⟩`-tower the one datum the tower structurally lacks — the global antipode bit, `χ_{−2}`. By L5 it cannot assemble it; by L6 the detectors carry it; by L8–L12 the question is decided at conductor 8, where the base has already refused. **TIV-freeness — the free bit is genuinely free, and therefore must shine — is the last mechanism, and it is pinned to a finite, born-at-8, tower-transparent character.**
@@ -205,7 +219,7 @@ base = the trivial blocks, dim `2κ−1` — cross-lane match); certificates =
 regular-block coordinates (visibility + blindness derived); the flip = a transposition
 (L6 derived); the one residue — the Bockstein square (certificate evaluation = cup
 against `β(χ_{−2})`) — is finite-rank, assert-ready, folded into (ii); (ii) the
-verification pass of the queued S083–S115 symbolic identities (S111–S115 add the local
+verification pass of the queued S083–S116 symbolic identities (S111–S116 add the local
 frame: kernel-monomial exactness, the charge closed form `C_j`, the unit table, the
 dual-address ledger, the pair-depth/transparency/confinement laws, the depth–weight
 bound + extremal classification + two-coset interference, the near-extremal scan, the
