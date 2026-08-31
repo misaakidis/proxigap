@@ -267,6 +267,24 @@ certificate operators change charge); **the uncertainty relation** `[P]`
 states = the 2-power cosets**; the symmetry ban = the ban on coherent dark
 states; the coset demand = only coherent states counterfeit a coherent charge).
 
+**The physics of safety (S123)**: the chain as a no-dark-state theorem — **TIV =
+the topological parity charge of the cavity** (superselected, non-radiating, one
+qubit per deep shell, protected by the antipode symmetry the tower lacks; the
+2-adic Kramers/Majorana doublet; "the bit must shine" = topological protection:
+a symmetric perturbation cannot gap a protected zero mode; the certificates =
+the symmetry-breaking probes, twist forced by duality). **The ported method —
+BLOCK SURGERY (the endgame program)**: index `ι(S)` = the charge residue of the
+drive (well-defined by Fredholm + superselection); moves = add/remove one
+symmetric block (lifts / packets / parity-coset blocks — S120's taxonomy);
+prove one **anomaly-matching lemma per move** (parity-coset surgery = S114's
+splitting calculus in embryo; packet surgery = S100's recursion; lift surgery =
+Frobenius transport `[T]`); connectivity via the block decomposition (h=64
+probe first); evaluate the index at the enumerated base. Plus **the sum rule**
+target (drive-side global identity: total pairing weight across channels fixed,
+matter channels zero by superselection ⟹ the charge line carries the
+remainder). This is the octave induction sharpened: branches → moves, descent →
+index flow, shine → anomaly matching.
+
 **Simplified at S116 — the massless form; corrected at S117 and S118.** Newton is purged
 (the one identity used is coincidence-sorting + Frobenius, pure boolean), and the
 source is not a separate object: **`𝔉 = E₃/2` — the half of the phase class
