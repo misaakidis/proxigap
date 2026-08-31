@@ -1,0 +1,220 @@
+# SAFETY_CHAIN — the elementary chain
+
+**2026-09-01, S lane (S142–S147). The successor chain to `SAFETY_2ADIC.md`.**
+This document is the safety half rebuilt in the post-mass-theorem alphabet:
+**elementary** (sets, counts, and one truncated polynomial ring — no Galois
+theory in the chain itself), **generalized and parametric** (the record `j`
+enters only through the subset size and the length of one ladder),
+**fundamental** (three engines; every theorem in the corpus is a collision
+of two of them), and **inductive** (one induction, on the conductor; one
+descent move, the lift; one base, exhaustive and small). Statuses honest:
+`[P]` proved symbolically (asserts queued where marked), `[T]`
+machine-verified, `[C]` conjectured/open. Reading rule: a later statement
+wins. **The footer rule stands.**
+
+---
+
+## 0. THE STATEMENT
+
+> **Safety(3).** For every *pair-free* set `T ⊆ ℤ/2h` (`h = 2^κ`; pair-free:
+> no two elements differ by `h`) with `|T| ≥ 3`, the triple-sum counts
+> `M_s = \#\{\{a,b,c\} ⊆ T : a{+}b{+}c ≡ s\}` are **never `h`-periodic
+> mod 4**. (`h`-periodic mod 2 = *phase*; the mod-4 layer = *the kill*.)
+> `[the elementary form; S085 → R663–R694 → S144]`
+
+Count triples by their sum; the count cannot survive the half-turn to two
+binary digits. That is the whole prize obligation on the safety side.
+
+## 1. THE FRAME — one ring, one wave
+
+**The ring.** `R = 𝔽₂[Y]/(Y^{2h}−1) = 𝔽₂[Z]/(Z^{2h})`, `Z = 1+Y` — local;
+its unique filtration (*depth* `v`) is the only ruler; **no wrap or sign
+conventions exist in this frame** (the ring carries them; hazard #1 of the
+corpus is gone by construction). `[S111, S145]`
+
+**The wave.** `Φ_T(t) = Π_{x∈T}(1 + tY^x)`; the records are its
+coefficients: `[t^j]Φ_T = ē_j(T)` = the counts mod 2. The wave equation:
+`t·Φ′ = Φ · Σ_{i\text{ odd}} ℘^{-1}(t^i σ_i(m_T))` — an Artin–Schreier
+potential; **the odd records are the derivative of the wave**. `[S143]`
+
+**The two digits.** The digit lemma: `M ≡ M' \bmod 4` ⟺ same parity **and**
+same pair-parity (`\binom{M}{2}`). Hence, with `P = Σ_s \binom{M_s}{2}Y^s`
+the *pair-of-triples record*:
+
+> **THE KILL EQUATION: dark ⟺ `Z^h·ē₃(T) = 0` (phase) ∧ `Z^h·P(T) = 0`
+> (kill)** — darkness is two ring equations in one ring. `[P, S145]`
+
+**Pair-freeness, algebraically.** `T` is pair-free ⟺ `T` is a valid
+*section representative*: its completion `T^* = T ⊕ \{0,h\}` is a packet
+with block `T`, and `ē₃(T^*) = Z^h·c(m_T)` — the hypothesis of safety lives
+inside the calculus (and never vanishes on members: completion brightness).
+`[P, S144]`
+
+## 2. THE THREE ENGINES
+
+> **(E1) Momentum conservation.** Every odd dilation `σ_r` (the whole tame
+> group — antipode and twisted dilations included) is a depth-preserving
+> automorphism: `σ_r(Z) = Z·(\text{unit})`. Symmetries never move depth.
+> `[P, S143]`
+>
+> **(E2) The isogeny.** Frobenius `f ↦ f²` **doubles** depth — and it is
+> the only operation that moves depth at all. `[S111]`
+>
+> **(E3) The wall.** `Z^{2h} = 0`, and the half-wall `Z^h` has **capacity
+> one** (`Z^h·Z^h = 0`): there are exactly two digits, and every equation
+> splits into a fold level and one carry level. `[P, S143]`
+
+The derived vetoes, used everywhere:
+
+- **The step lemma (phase matching).** `σ_r(f) = f·\mathrm{Frob}(ω)`,
+  `f ≠ 0` ⟹ `ε(ω) = 1`: a depth-preserving image cannot equal a
+  frequency-doubled modulation unless the envelope carries no momentum.
+  `[P, S135/S143]`
+- **The cocycle ladder.** `c_{2r+1}(f) = f²σ_{2r−1}(f) + σ_{2r+1}(f)`, with
+  `ε(c) = 0` always and `v(c(f)) = v(f)` exactly for non-units — the
+  mismatch amplitudes of the record ladder, leaving `⟨3⟩` exactly at the
+  born-twisted records. `[P, S142/S143]`
+
+## 3. THE SPLIT LAWS — density, current, parity
+
+**The condensate formula.** For the half-turn split `S = P ⊔ W`
+(`P = B ⊕ \{0,u\}`, `ψ = Φ_B`): **`Φ_P = ψ² + z^u·t·ψψ′`** — exactly. The
+paired part is a *density* (`ψ²`, read by the fold) plus one wall quantum of
+*current* (`ψψ′`, read by the carry). The two-digit system is (E3); the
+carry channel is the current channel. `[P, S143; j = 3 instance = S142]`
+
+**The parity split.** `R = 𝓔 ⊕ Y𝓔`; with the parity-part masses `a, b` of a
+cluster and `D_l := a[ē_l]_{odd} + b[ē_l]_{even}`:
+
+- `D₁ = 0`; `D₃ = a·c(b) + b·c(a)`;
+  `D₅ = D₃·(ē₂T₀ + ē₂T₁) + ⟨c₅⟩`. `[P, S142/S143]`
+- **The mono-parity theorem.** A cluster satisfies the cluster condition ⟺
+  it is mono-parity: `D₃ = 0` collides (E1) against the cube ((E2) thrice) —
+  `v(c(b)) = v(b)` against a strictly deeper right side. `[P, S142]`
+- **The carry equation.** The opposite-parity component of the exact
+  equation folds to `σ₃(ḡ_p) = ḡ_p·\mathrm{Frob}(ω)` with
+  `ε(ω) = β + k` — the step lemma fires exactly when the mass arithmetic
+  makes the envelope even. `[P, S142]`
+
+## 4. THE MASS THEOREM `[P]` — the first full induction
+
+> **Every phase set has mass `≡ 2 \bmod 4`; the minimal mass is 6.**
+
+Proof shape, per residue: `m ≡ 3` dies at rung 0 (counting); `m ≡ 0` dies of
+the step symmetry (E1 vs E2 at the fold level); `m ≡ 1` dies of the cluster
+descent — the mono-parity theorem forces the cluster, the carry equation
+(`ε(ω) = β + k ≡ 0` — the `m ≡ 1` arithmetic itself) forces the block, the
+whole member is a lift, the lift equivalence descends it, and the base
+refuses `[T]`. Scope: sets exactly (`\{0^5\}` is an odd-mass phase
+multiset — distinctness is load-bearing). `[S133, S135, S142; base S118]`
+
+Two structural corollaries: **minimal-mass safety** (every mass-6 member at
+every conductor is a lift-tower over the enumerated base — the first
+completed infinite stratum of safety(3), S138/S126) and **the matching
+lemma** (on the member branch `m ≡ 2 \bmod 4` the envelope `ε(ω) = β + k`
+is a *unit*: the phase level is provably blind to parity there — members
+live exactly in the phase-matched branch). `[P, S144]`
+
+## 5. THE SAFETY CRITERION `[P]` — safety is one forcing
+
+> **THEOREM. Safety(3) at every conductor ⟺ (MK): *no mixed-parity member
+> is ever dark* (at conductors `κ ≥ 4`).**
+>
+> Induction on the conductor: a dark member is, by (MK), mono-parity, hence
+> a lift; the lift equivalence transports darkness both ways
+> (`𝔖(S) ∈ Ψ̄(M_S) ⟺ 𝔖' ∈ Ψ̄'(M_{S'})`, S126); the base refuses darkness
+> exhaustively `[T]`. *Mono-parity members descend for free; mixed members
+> must die of the kill; the base refuses.* `[P, S144]`
+
+The domain of (MK) is small and pinned: `m ≥ 10`, `m ≡ 2 \bmod 4`, mixed
+parity (mass theorem + the closed mass-6 stratum); and by the matching
+lemma, (MK) is **irreducibly a kill-digit statement** — it lives in the
+second equation of the kill equation, nowhere else.
+
+## 6. THE KILL DIGIT — the one open gate, with its equations written
+
+**The structure of `P`.** Equal-sum triples never share two vertices, so
+`P = P₁ + P₀`; equal-sum *pairs* are automatically disjoint (the matching
+observation), so level 2 is complete (`P₂₂`), and:
+
+> **`P₁ = m_T·P₂₂ + c(m_T) + N^{odd}`** — the kill's structured half is
+> written in the mass theorem's alphabet (mass, pair record, cocycle);
+> **`P₀`** (disjoint equal-sum triple pairs — the `(3,3)`-structures of the
+> S136–S138 machinery) **is the last unstructured object of safety(3).**
+> `[P, S145]`
+
+**The first mixed family, in equations.** For the coset⊕pair family the two
+kill conditions become a rigid system on the section's sign word `δ`:
+**(EVEN)** the quarter-difference of the signed triple counts is pinned
+*pointwise* to the word itself mod 4; **(ODD)** the signed pair counts —
+a `±1`-polynomial square — are locked at the *eighth-turn* shifts mod 8.
+The conductor-8 layer enters from raw arithmetic; the section identities
+(`e_r(V)² = 2D_r(V)` exactly; full sections half-deep at every record)
+supply the forced depths. `[P system; kill open — S146]`
+
+**Attack surfaces, in order:** (1) (EVEN) at the `ζ₈`-window (a depth clash
+kills the family at every conductor); (2) the D-bracket extraction on
+`Z^hP = 0` for general mixed members (the S142 pattern one digit up;
+envelope predicted keyed by `β + k`); (3) the `Z^hP₀` measurement on the
+census (predictions recorded; probe-before-prove). Auxiliary constraint
+inside the induction: **the descent dichotomy** (dark ⟹ quarter-relation
+or odd toll `D₃`). `[S145–S146]`
+
+## 7. THE GENERALIZATION — parametric in the record
+
+For every odd `j`: the records are the derivative of the wave (every
+nonempty set shines at `j = m` or `m−1` — the `j`-uniform Lam–Leung); the
+fold of the split equation is `Σ_i \mathrm{Frob}(ē_i(B̄))·ē_{j−2i}(W̄) = 0`;
+**the D-ladder theorem**: the cluster condition at record `j` is the module
+membership `D_j ∈ 𝓔D₃ + ⋯ + 𝓔D_{j−2}` — *empty at `j = 3`* (whence its
+rigidity and single-coefficient certificates), with the veto moving one
+digit deeper per rung (`(j−3)/2` digits at record `j` — the born-twisted
+price, `σ₅ ∉ ⟨3⟩`). The mono-parity pass — the lift escape — holds at every
+odd record: **the descent's shape is `j`-uniform.** The kill digit of
+record `j` is the pair record of equal-sum `j`-subsets (the moment ladder;
+level 2 complete). Conjecture `[C]`: phase(`j`) sets have `m ≡ 2 \bmod 4`
+for every odd `j` (rung-0-consistent exactly: `m` even ⟺ all odd records
+pass rung 0 at once). `[P/C, S143/S145]`
+
+## 8. THE DICTIONARY (why each engine is physical)
+
+| chain object | box / wave reading |
+|---|---|
+| depth | momentum; dispersion `E(n) = |n|_2^{-1}` |
+| (E1) tame dilations | symmetry group: momentum conservation |
+| (E2) Frobenius | second-harmonic generation (the only mover) |
+| (E3) `Z^h·Z^h = 0` | the wall's Pauli capacity: two digits, no more |
+| step lemma | the phase-matching veto |
+| `ψ²` / `ψψ′` | condensate density / current (continuity mod 2) |
+| mono-parity | parity superselection of the quasiparticle cloud |
+| the lift descent | RG box-halving: dark ⟹ self-similar ⟹ pinned at the smallest box |
+| mass `≡ 2 \bmod 4` | full pairing + odd Cooper-pair parity |
+| the base `[T]` | the smallest box, enumerated, refusing |
+
+(The old Galois chain — `χ_{−2}`, conductor 8, the twelve mechanisms of
+`SAFETY_2ADIC.md` — is this chain's *why*: the eighth-turn shifts in the
+family system are its elementary shadow. The two documents are one story in
+two languages.)
+
+## 9. STATUS — what stands, what is owed
+
+**Proved `[P]`** (asserts queued for the standing machine pass): the kill
+equation; the condensate formula; the engines and vetoes; the mono-parity
+theorem and carry equation; **the mass theorem**; **minimal-mass safety**;
+**the safety criterion (safety ⟺ (MK))**; the matching lemma; the
+completion identity; the `P₁` closed form; the section identities; the
+family system; the D-ladder theorem. **Verified `[T]`:** the base (h = 8
+exhaustive, h = 16); the lift equivalence transport; the S109–S118
+identity queue; the census taxonomies. **Open:** **(MK) on mixed members,
+`m ≥ 10`** — equivalently, by §5, safety(3) itself; its live surfaces are
+§6's three attacks. **Owed bookkeeping:** the machine pass (S138 +
+S142–S146 queues); the member-scope quantifier pinned to `THE_PROTOCOL`;
+the multiset scoping of §4 as stated.
+
+---
+
+**Provenance:** `SAFETY_2ADIC.md` (the mechanism chain, S083–S146) and the
+round notes `PRIZE_PROOF_S142…S147`. **Safety(3) is not proved; the prize
+is not proved. The chain is now three engines, two digits, one induction,
+and one gate — and the gate is written as two equations whose every symbol
+is elementary.**

@@ -1,5 +1,11 @@
 # SAFETY_2ADIC — the 2-adic safety chain, mechanisms only
 
+> **SUCCESSOR (S147): the operative chain is now `SAFETY_CHAIN.md`** — the
+> elementary form (three engines, two digits, one induction, one gate),
+> assembled from S142–S146. This document remains the mechanism ledger and
+> the chain's *why* (the Galois face: `χ_{−2}`, conductor 8, the twelve
+> mechanisms); its dated blocks below are the round-by-round record.
+
 **2026-08-31, S lane (S083–S107).** This document is the elegant form of the safety
 half: no Newton, no sums, no residual estimates, no combinatorics, no computations —
 only the underlying 2-adic mechanisms, each stated in a breath, link-indexed to its
