@@ -1183,6 +1183,21 @@ digits; **the exit**), and one open link:
 > objects, the engine's own frame. Open core, in box words: **interior completeness** —
 > wall-sourced radiation excites only bound modes, when the interaction is on.
 > (`notes/PRIZE_PROOF_S077_20260831.md`.)
+> **The one ruler (S078) `[T ×5 — 544 states, 32,021 moves, zero failures]`**: in
+> `w`-coordinates fold = truncation, and **truncation truncates depth profiles**
+> (`D(V mod w^{H2}) = D(V) ∩ [0,H2)`, two lines from the 1-dim grading), so with occupied
+> equivariance (`fold(im A′(Z)) = im A′(Y)`, same for ring images): **`G(Y) = G(Z) ∩
+> [0,H2)` — THE GAP SEQUENCE IS HEREDITARY: the whole tower carries one ruler, read by
+> octaves.** **The truncation criterion**: reduction commutes with truncation, so
+> `fold(R_Zk) ∈ im A′(Y) ⟺` the low gap coordinates of `R_Zk` vanish — shadow absorption
+> IS low-gap vanishing. **The collapse**: downward detection = low-gap detection; the
+> visibility filtration = the depth filtration of the gap vector; persistence (16/64/576)
+> = the leading gap-octave; the bound-state law = "ring-absorbable ⟹ low-gap-clean"
+> (scaffolding, off the critical path). **THE REMAINING OPEN PROBLEM, stated exactly —
+> the survival law `[C]`**: for every phase member and every odd kernel move, the
+> winding's gap vector over the one ruler is nonzero. Proved boundary: `g₀ = ⟨ρ,k⟩` `[T]`;
+> leading-depth-in-gap 76% `[T]`; base two conductors `[T-enum]`; open set quantized
+> `≡ {2,4} mod 8` `[M]`. (`notes/PRIZE_PROOF_S078_20260831.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
