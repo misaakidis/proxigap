@@ -197,7 +197,26 @@ proved, two owed (★), one ledger (★★ = the shine); every mechanism appears
 once; parametric in `j`; the two hard cases coincide on one stratum instead of
 multiplying.**
 
-**Simplified at S116 — the massless form; corrected at S117.** Newton is purged
+**Verified at S118** (`experiments/s118_local_frame_verification.py`, ~128k checks,
+zero failures): the S111–S117 identity/structure queue is `[T]` — the reduction
+chain exact (`c = T − 2O`, `O = W + Ψ̄(G)` mod 2, 18,432 configurations), the
+depth–weight bound exhaustive at h=16, the shell-0 exclusion **exhaustive at h=16
+and h=32**, transparency, the ultrametric, the ideal structure, the ℤ-identity;
+base safety re-verified (no dark pair-free at h=8 exhaustive/h=16). **Measured
+correction: the dark equation's source is `𝔖 = 𝔉 + W`** (`W` = wrap/carry
+parity; the `W`-less form fails on 32/297 phase configs) — *half-count plus
+carry*, exactly the R lane's certificate content. **Two new measured laws
+`[M, S118]`** (h=8 exhaustive, h=16 284/284, zero violations): **THE MIRROR LAW**
+— every phase shadow set is reflection-symmetric (`∃c: S = c−S`; the kernel of
+`Ψ̄|_{M_S}` is spanned by reflection pairs, dim 3 or 5; the center = the anchor,
+materialized) — and **MASS QUANTIZATION** — every phase shadow set has
+`|S| ≡ 2 \bmod 4`: **the transparency stratum is empty of phase set-members**;
+the induction's sort branch collapses onto the interference stratum, now
+structured by the mirror. Certificates are composite (single class functionals
+cover ~25%). Next symbolic targets: derive the mirror and mass laws; exploit the
+mirror (the reflection is antipode-conjugate — TIV's configuration-side face).
+
+**Simplified at S116 — the massless form; corrected at S117 and S118.** Newton is purged
 (the one identity used is coincidence-sorting + Frobenius, pure boolean), and the
 source is not a separate object: **`𝔉 = E₃/2` — the half of the phase class
 itself** (`P₃ − E₁E₂ − E₁³ = −9E₃ − 4Q`; wrap-sign audit queued). The dark
