@@ -318,6 +318,20 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**The cluster equation (S140) `[P + program]`** — the odd branch unifies:
+folding the four-term equation to conductor `u` kills both `z^u`-terms
+(`(1+Y)^u = 0`), so **every `m ≡ 1` member satisfies
+`ē₃(W̄) = Frob(ḡ)·m_{W̄}` at conductor `u`** — one equation for all `k`;
+eliminating the packet block (Frob surjects onto the even span): **THE
+CLUSTER CONDITION — `m_{W̄}^{-1}·ē₃(W̄)` is even-supported** (equivalently:
+odd-part of `σ₃(w̄)/w̄` = odd-part of `ē₂(W̄)` — a third gate-in-miniature);
+`β ≡ k` automatic. The inverse-parity lemma (`w̄^{-1} = Πw̄(Y^{2^j})`) shows
+**mono-parity clusters pass automatically — the passing clusters are
+lift-shaped**, so the odd endgame is **THE CLUSTER DESCENT**: the cluster
+must be a lift at every level (the lift machinery takes over) while the
+unfolded depth clashes (the `k=0` template, S139) wall each level; terminal
+at the base. The S139 case ledger is subsumed.
+
 **The packet⊔point kill (S139) `[P — four lines]`** — the odd branch's
 principal stratum: for `S = (B ⊕ \{0,u\}) ⊔ \{x^*\}` (`β` even ≥ 2), the
 functional equation reads `z^u[g₂g + g₃] = y^{x^*+u}g₂`, whose depths force
