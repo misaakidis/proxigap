@@ -1841,6 +1841,42 @@ digits; **the exit**), and one open link:
 > dispersion may be Vladimirov's spectrum). (Notes `PRIZE_PROOF_S111…S127`;
 > harnesses `experiments/s118*, s120*, s127*` — ~175k asserts across the
 > arc.)
+> **THE MASS ARC (S128–S140) — consolidated block; synthesis =
+> `SYNTHESIS_THE_MASS_LAW`; per-round detail in the notes and
+> `SAFETY_2ADIC.md`.** **TWO HEADLINE THEOREMS: (1) THE MINIMAL-MASS SAFETY
+> THEOREM `[P]` (S138)** — at every conductor, every mass-6 phase member is a
+> lift-tower over the enumerated h=8 base, hence safe: **the first completed
+> infinite stratum of safety(3)**, via the mass-6 lift law ∀h (parity
+> decoupling S129; small-mass pair-rigidity S131 — no set of mass 3/4/5 is
+> pair-phase, matching-observation proofs; the (3,3) trinomial reduced by
+> ι-equivalence/wrap/parity-descent S136 and killed by the σ-filter theorem
+> S137–S138, `t ≡ Σexp mod 4` always; the (4,2) five-branch case tree S138 —
+> every branch a parity clash, the h=8 base family DERIVED as the unique κ=3
+> survivor) + the lift equivalence (S126). **(2) THE EVEN-BRANCH MASS THEOREM
+> `[P]` (S135)** — no phase set has mass ≡ 0 mod 4; a phase multiset of such
+> mass is exactly a doubled multiset. With rung 0 (m ≡ 3 dead) and the scope
+> pin (m ≤ 2 vacuous): **phase masses ≡ 1, 2 mod 4, minimal mass 6 `[P]`
+> (S133, complementation duality)**. Machinery: the Olson ladder (S133 rungs
+> 0–3; S132 import), mechanized (S134: rungs = fold-multiset phase, affine in
+> second digits; verified 15/255/65,535 at three octaves), closed by **the
+> step symmetry (S135, six lines)**: one ring equation (`R_a(r) = ε_{a−2r}`),
+> the packet descent `m₀·ω(y²) = σ₃(m₀)` with ω even-mass, and the
+> depth/mass clash — the gate in miniature. **The odd branch (m ≡ 1)**: the
+> per-level no-go (S136 — the kill lives only in the cross-level carries =
+> the entanglement between octaves, dictionary via Villas-Boas et al.
+> arXiv:2112.05512 cited S137); both maximizer families dead (coset⊔point
+> S137: depth `h − 2^{t+1}`; packet⊔point S139: four lines, `v(m_B) = h/2`
+> impossible); unified at S140: **every odd member folds to `ē₃(W̄) =
+> Frob(ḡ)·m_{W̄}`; the packet block eliminates; the residue = the cluster
+> condition (normalized triple class even-supported), passed exactly by
+> lift-shaped clusters ⟹ THE CLUSTER DESCENT** is the endgame. **The import
+> (S132)**: CMSvS sharp depth–weight law + THE HALF-DEPTH COROLLARY (every
+> phase member has `v(m_S) ≤ h/2`; packets extremal); five tools cited not
+> claimed; novelty of the surgery calculus confirmed. **Open, in order**:
+> the cluster descent (closes mass quantization); higher-mass connectivity;
+> the S138 case-tree asserts; the sum rule; P5; verification/scope. (Notes
+> `PRIZE_PROOF_S128…S140`; harnesses `experiments/s130*, s134*, s137*,
+> lit_checks*`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
