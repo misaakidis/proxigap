@@ -1337,6 +1337,27 @@ digits; **the exit**), and one open link:
 > the join lattice** (disjoint joins low/pinned, overlaps carry deeper) — classify the
 > finite carry patterns per octave, meet on-locus strata with the descent (S085) and the
 > base. (`notes/PRIZE_PROOF_S086_20260831.md`.)
+> **The collision locus, classified (S087) `[P — symbolic]`**: the three-addend **carry
+> automaton** (states `{0,1,2}`; rise `0→1` needs `t ≥ 2`, plateau at 1 needs
+> `t ∈ {1,2}`, excursion `1→2` needs `t = 3`, `2` unreachable from `0`; mid band =
+> `γ_κ = 1`). **The classification**: every mid-band triple's carry word = (rise,
+> plateau, excursions) — the rise is a PAIR-collision event (two points share bit `r`),
+> a 2-excursion is a TRIPLE-collision event (all three share the bit) — finitely many
+> labels per octave. **THE STATE–DEGREE CORRESPONDENCE**: carry state `g` ↔ interference
+> degree `g+1` ↔ ANF layer `(−2)^{g+1}` — the carry bound `γ ≤ 2` and the ANF degree
+> bound `≤ 3` are THE SAME FACT (bounded memory = bounded degree; `j`-subsets:
+> `γ ≤ j−1` ↔ degree `≤ j` — the S082 saturation law's two faces unified). **The
+> locus**: `L(S) = {m with an overlapping representation from the zeta support}`; OFF
+> the locus every coordinate is a pure subset-convolution (boolean, isosceles-pinned);
+> ON it, finitely many labeled carry strata — the campaign's sporadics are on-locus
+> labels. **Alive lines**: off-locus coordinates with odd subset-convolution are
+> guaranteed nonzero — the certificate sits at a disjoint join of the odd-up-set
+> anti-chain (S052's closed mystery, mechanized: the join geometry varies with `S`,
+> lawfully). **Survival on the locus**: survival holds wherever some disjoint join lands
+> on a middle-block gap; the residual = all alive lines in allowed bands — the exact
+> home of layers 2/3, each residual state carrying a finite carry label, to be met by
+> the S085 descent + the base. Next: the join-geometry lemma.
+> (`notes/PRIZE_PROOF_S087_20260831.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
