@@ -1299,6 +1299,24 @@ digits; **the exit**), and one open link:
 > atoms cannot kill its low moments at the kill digit — the campaign as the two-digit
 > refinement of one classical fact. Owed: the block-level Cramer inequality; the mod-4
 > sign bookkeeping. (`notes/PRIZE_PROOF_S084_20260831.md`.)
+> **The descent lemma (S085) `[P — derived, hand-verified ×2; assert queued]`**: safety
+> in valuation form — `{ζ^s}` integral basis + `v(2) = h` give **safety(3) ⟺
+> `v(e₃(U)) < 2h` for every pair-free `U`**; phase is free (Frobenius `p₁² ≡ p₂` makes
+> `6e₃ = p₁³−3p₁p₂+2p₃` automatically even); the three beams = Newton's identity;
+> pair-free ⟺ squaring injective ⟺ `gcd(f(T),f(−T)) = 1` ⟺ the S037 norm form
+> squarefree. **THE DESCENT LEMMA**: for ANY multiset of `2h`-th roots (no sieve, no
+> pair-freeness, no mass): **`e₃(U) ≡ 0 (mod 4)` ⟹ `e₃(U²) ≡ 0 (mod 2)`** —
+> kill-failure at `2h` forces PHASE at the shadow. Proof: Newton k=3 + `2e₂ = p₁²−p₂`
+> give `(★) 2p₃+p₁³ ≡ 3p₁p₂ (mod 8)`; square to mod 16, reduce mod 8 via `p₃² ≡ p₆`,
+> `p₂² = p₄+2E₂′`, `p₁² = p₂+2e₂`; exact cancellation leaves `p₆+p₂³+p₂E₂′ ≡ 0 (mod 2)`;
+> the shadow's Newton converts this to `Ē₃ ≡ 0 (mod 2)`. ∎ Consequences: **safety holds
+> outright when the shadow breaks phase** (a stratum falls analytically; the hard core =
+> the phase towers, as measured); the lemma is Layer-A material (universal carry
+> theorem = the analytic face of the recursion layer); the per-octave residual = exactly
+> the information dropped in the squaring (the mod-16 layer + the `2X` sampler-pair
+> terms). **Program**: the mod-16 refinement — descend phase for free, pay for the kill
+> per octave with one explicit congruence, let the enumerated base refuse the last
+> payment. (`notes/PRIZE_PROOF_S085_20260831.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
