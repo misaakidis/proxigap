@@ -318,6 +318,26 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**The import (S132, from `notes/LITREVIEW_physics_20260831.md`)** — five tools
+now cited, not claimed (jump law = Lucas/Nottingham; chain ideals & depth =
+Jennings–Loewy filtration + norm elements; Fredholm = permutation-module
+coinvariants / Morris–Shore; the line condition = mod-2 Prouhet–Tarry–Escott
+with Massey–Costello–Justesen weight-retention; `χ_{−2}`-quotient = **genus
+theory at 2**, Washington). **THE SHARP DEPTH–WEIGHT LAW adopted (CMSvS 1991 /
+van Lint 1991): `v_z(m_A) ≤ h − h/2^{v₂(|A|)}`, equality iff a union of cosets
+of the order-`2^{v₂(|A|)}` subgroup** (divisibility step `[D] ≤ 32` —
+cite-or-prove before using the equality case). **THE HALF-DEPTH COROLLARY
+(new): with mass quantization, every phase member has `v_z(m_S) ≤ h/2`** —
+packets attain it: the S125 mass law is the equality case. Dispersion demoted
+to analogy; TIV-as-topological-charge labeled a dictionary (load-bearing shape
+= the mod-2 index). **Method promotions: Olson 1969 = the named route for mass
+quantization** (rung 0 re-derived: `m(bit_1 + bit_0 + 1) ≡ 0` kills
+`|S| ≡ 3 mod 4`); **P5 = the surgery restructuring directive** (one global
+index `ι(S) ∈ ℤ/4`, one locality proof, one base evaluation); P2 (commutant)
+queued with stated risk. **Confirmed novel, no prior art: the block
+decomposition, the lift equivalence, the packet transport, the index-flow
+law — the program's core is the surgery calculus.**
+
 **Small-mass pair-rigidity (S131) `[P — proofs complete]`** — the one-page
 proof arrived in five lines: equal-label pairs are vertex-disjoint ⟹ label
 classes are matchings ⟹ **no set of mass 3, 4, or 5 is pair-phase at any
