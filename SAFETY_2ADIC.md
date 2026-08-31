@@ -318,6 +318,47 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**THE GENERALIZED FRAME (S143) `[P]` — the wave equation, the condensate
+formula, the D-ladder.** The record ladder re-founded on the member's wave
+function `Φ_S(t) = Π_{x∈S}(1 + ty^x)` (`[t^j]Φ = ē_j`): **the wave equation**
+`t·Φ′ = Φ·Σ_{i odd} ℘^{-1}(t^i σ_i(m))` — the potential is the odd power
+spectrum resummed through Artin–Schreier (the same `℘` as S112's operator
+splitting); the odd records ARE the derivative, and every nonempty set has an
+explicit bright odd record at `j = m` or `m−1` (complementation — the
+j-uniform Lam–Leung). **THE CONDENSATE FORMULA (exact, all conductors,
+verified against S139's four-term form): `Φ_P = ψ² + z^u·t·ψψ′`** — each
+half-turn pair's linear term carries one wall quantum `z^u`, and `z^{2u} = 0`
+truncates the expansion after ONE: **the two-digit system is the wall's Pauli
+capacity; the fold reads the density `ρ = ψ²`, the carry reads the current
+`J = ψψ′`** (S136's "the kill lives in the carries" = no dark state drives a
+mismatched current through the wall; S142's carry equation = the `j = 3`
+current equation). **Engines made j-uniform:** every odd dilation (antipode
+and `σ₅` included) is a filtration-preserving automorphism — the tame group
+conserves momentum, only the isogeny doubles it — so the step lemma
+(phase-matching veto) holds for all `σ_r`; **the cocycle ladder**
+`c_{2r+1}(f) = f²σ_{2r−1}(f) + σ_{2r+1}(f)` with uniform laws `ε(c) = 0`,
+`v(c(f)) = v(f)` exactly, leaving `⟨3⟩` at rung 2 — the antipode twist enters
+exactly at the born-twisted records. **THE D-LADDER THEOREM: with
+`D_l := a[ē_l]_odd + b[ē_l]_even` (parity-part masses `a, b`), the relaxed
+cluster condition at odd record `j` ⟺ `D_j ∈ 𝓔D₃ + 𝓔D₅ + ⋯ + 𝓔D_{j−2}`** —
+one module membership per record; `D₁ = 0`, `D₃ = ⟨c₃⟩` (S142),
+`D₅ = D₃(ē₂T₀+ē₂T₁) + ⟨c₅⟩` (derived, two hand instances ✓); mono-parity
+kills every rung at once ⟹ **the mono-parity pass holds at every odd
+record** — the lift route is the j-uniform escape. For `j = 3` the module is
+EMPTY (`D₃ = 0` forced ⟹ S142's rigidity and the single-coefficient
+certificate); at `j = 5` the veto survives but moves **one digit deeper**
+(`v(D₃) = v(⟨c₅⟩)` exactly — the condition is a unit-quotient's odd part), at
+`(j−3)/2` digits for record `j` — matching `γ ≤ j−1` and the born-twisted
+price. Small-mass strip uniform (`m ≤ j+1` never phase; `m = j+2` = the
+pair-phase dual). **THE GENERALIZED MASS CONJECTURE `[C]`: phase(j) sets have
+`m ≡ 2 mod 4` for every odd `j`** — rung-0-consistent exactly (`m` even ⟺
+all odd records pass rung 0 at once; BCS reading: full pairing + odd
+Cooper-pair parity, a property of the cavity, not the record); `j = 3` proved
+(S142). Asserts queued: condensate formula, D-identities, ladder⟺solvability,
+the `j = 5` quotient-veto probe (probe-before-prove), the `j = 5` current
+equation. Named next: the `j = 5` odd branch; the triangular D-recursion
+(suspect `D_{2r+1} = Σ ē_{2s}(W̄)·D_{2r+1−2s} + ⟨c_{2r+1}⟩`).
+
 **THE CLUSTER DESCENT, EXECUTED (S142) `[P]` — MASS QUANTIZATION IS A
 THEOREM.** The S140 program closes in one round, with no per-level walls.
 With the 3-cocycle `c(f) := f³ + σ₃(f)`, the four-term equation reads
