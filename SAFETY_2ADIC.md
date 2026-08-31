@@ -318,6 +318,21 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**The lift surgery, CLOSED (S126) `[P — zero ledgers]`** — move 3, the first
+surgery proven end-to-end: for `S = t + 2S'` the counts transport verbatim
+(`T_{3t+2s}(S) = T'_s(S')`), the carries transport exactly on the phase stratum
+(the odd-`t` boundary bit is a triple count phase forces even), and the image
+factors on the nose (`Ψ̄_S(M_S) = y^{3t}·\mathrm{Frob}(Ψ̄'(M_{S'}))`) —
+**THE LIFT EQUIVALENCE: a lifted phase member is dark iff its base member is
+dark.** The sublattice branch of the block taxonomy reduces entirely to
+`\mathrm{Safe}(κ−1)`; the measured self-similarity of the member landscape
+(S120's lift law) is this equivalence read backwards; and **deriving the lift
+law ("every mass-6 member is a lift") is now a complete safety proof for the
+minimal-mass stratum** — the connectivity program's named first case. Program
+state: lift CLOSED; parity-coset and packet closed modulo four finite
+assert-ready ledgers; remaining = ledgers, sum rule, connectivity (h=64 probe
+first), multiset scope.
+
 **Simplified at S116 — the massless form; corrected at S117 and S118.** Newton is purged
 (the one identity used is coincidence-sorting + Frobenius, pure boolean), and the
 source is not a separate object: **`𝔉 = E₃/2` — the half of the phase class
