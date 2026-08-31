@@ -318,6 +318,36 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**THE KILL EQUATION (S145) `[P]` — (𝔖-split) delivered, wrap-free.** The
+kill-digit source derived in the doubled frame, where the ring carries every
+sign (hazard #1 eliminated by construction). **The digit lemma:**
+`M ≡ M′ mod 4 ⟺ M ≡ M′ mod 2 ∧ C(M,2) ≡ C(M′,2) mod 2` — the second digit
+of a count is the parity of its PAIRS. **THE KILL EQUATION: dark ⟺
+`Z^h·ē₃(T) = 0` (phase) ∧ `Z^h·P(T) = 0` (kill)** in `𝔽₂[Y]/(Y^{2h}−1)`,
+with `P = Σ_s C(M_s,2)Y^s` the pair-of-triples record — two ring equations,
+zero wrap conventions. **The intersection trichotomy:** equal-sum triples
+never share exactly two vertices ⟹ `P = P₁ + P₀` (shared-vertex + disjoint
+pairs); one moment down the split is total (equal-sum pairs are
+automatically disjoint — the matching observation) so the level-2 kill
+record `P₂₂ = Σ C(r_w,2)Y^w` is complete: **the only unstructured object in
+the kill digit of `j = 3` is `P₀`.** **The `P₁` closed form
+(instance-verified, three-way cross-check at `2h = 8`):
+`P₁ = m_T·P₂₂ + c(m_T) + N^{odd}`** — mass × level-2 kill + THE S142
+COCYCLE + the odd-class-conditioned cocycle: the kill's structured half is
+written in the mass theorem's own alphabet. **The moment ladder
+`[P-frame]`:** the kill digit of record `j` = the pair record of equal-sum
+`j`-subsets (the sum-rule/Pless direction made concrete; the R-lane's
+M-census = its measurement arm); and `P₀` = exactly the `(3,3)`-structures
+of the S136–S138 trinomial machinery — the mass-6 case tree was `P₀` on
+minimal support. (MK) skeleton: both dark equations split by the parity of
+`s`; the plan — measure `Z^hP₀` on the census (predictions recorded:
+per-family decomposition; test `Z^hP₀ = 0` on phase members,
+probe-before-prove), then the D-bracket extraction on the kill equation
+(envelope `ε` predicted keyed by the mass arithmetic one digit up), with
+the S124 coset⊕pair in-place kill as fallback. Asserts queued: kill
+equation vs brute force `2h ≤ 32`; `P₁` closed form `2h ≤ 64`; the census
+measurement; split independence.
+
 **THE SAFETY CRITERION (S144) `[P]` — safety(3) ⟺ THE MIXED KILL.** The
 full-proof skeleton assembled: define **(MK): no mixed-parity member is ever
 dark** (at conductors `κ ≥ 4`). **THEOREM: safety(3) at every conductor ⟺
