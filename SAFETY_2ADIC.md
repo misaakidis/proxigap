@@ -154,6 +154,24 @@ and the enumerated base refuses the start. And the cascade has a price list, all
   shell certificate survives. Named remainder: the near-extremal classification, the
   shell-selection (`v(𝔉)`) ledger, and coset-freeness of phase members (the
   q-binomial/packet/rigidity instruments aim exactly there).
+- **THE PIVOT BICONDITIONAL** `[P, S114]` — near-extremal DISSOLVED: the chain
+  ideals are subgroup-norm ideals (`z^{h−2^t} = N_{H_t}` exactly; depth `≥ h−2^t` ⟺
+  union of full `H_t`-cosets), so on transparency strata the shell-`j` charge is
+  reachable **iff the member contains a full `H_{j+1}`-coset**. Coset calculus:
+  `ē₃(\text{coset}) = m_{3A}` in one line (S099 brightness re-derived; the full
+  ring is bright).
+- **THE SHELL-0 EXCLUSION THEOREM** `[P, S114]`: a phase member containing a
+  parity-class coset forces `\binom{|B|}{2} ≡ 1`, hence `bit₁(|S|) = 1` —
+  **on the transparency strata (`bit₁ = 0`) no phase member contains a parity
+  coset: the top certificate block is never blocked.** Bonus: the excluded branch's
+  remainder is nearly dark one shell down (`v(ē₃(B)) ≥ h−4`) — the descent seed for
+  `bit₁ = 1`.
+- **THE ASSEMBLY (transparency strata)** `[P modulo the shine ledger]`: on
+  `bit₁(|S|) = 0`, the top echelon block is empty for every phase member —
+  **safety(3) there reduces to THE TOP-BLOCK SHINE: `([z^{h−2}]𝔉, [z^{h−1}]𝔉) ≠
+  (0,0)`** — two explicit moment coefficients of the source, the (D4)/shine input
+  made concrete. Remaining branches: the `bit₁ = 1` interference strata (second-order
+  law + descent seed) and the deeper-shell exclusion analogs.
 
 ## 3. THE LAST MECHANISM — TIV
 
@@ -168,7 +186,7 @@ base = the trivial blocks, dim `2κ−1` — cross-lane match); certificates =
 regular-block coordinates (visibility + blindness derived); the flip = a transposition
 (L6 derived); the one residue — the Bockstein square (certificate evaluation = cup
 against `β(χ_{−2})`) — is finite-rank, assert-ready, folded into (ii); (ii) the
-verification pass of the queued S083–S113 symbolic identities (S111–S113 add the local
+verification pass of the queued S083–S114 symbolic identities (S111–S114 add the local
 frame: kernel-monomial exactness, the charge closed form `C_j`, the unit table, the
 dual-address ledger, the pair-depth/transparency/confinement laws, the depth–weight
 bound + extremal classification + two-coset interference, the near-extremal scan, the
