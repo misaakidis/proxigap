@@ -1167,6 +1167,22 @@ digits; **the exit**), and one open link:
 > 112 strict-failure doubled states). **Theorem modulo (L-row)**: joint solvability ⟹
 > occupied shadow ⟹ containment. One derivation owed: (L-row), through the double-tower
 > carry calculus. (`notes/PRIZE_PROOF_S076_20260831.md`.)
+> **The bound-state law (S077) `[T ×4 + M]`**: the box frame unifies the glue. **The
+> boundary identity `[T]`**: `⟨λ_H, R_Zk⟩ = ⟨δ, p|_{unocc}⟩` — a joint certificate reads
+> exactly the absorber's interior (`ξ` dies by stationarity, walls by Dirichlet);
+> absorber-independence via **kernel silence** `𝒞(π ker Ψ_Z) ⊆ im Θ_Y` `[T]`. **The
+> defect theorem `[T]`**: defects of joint certificates = `((π ker Ψ_Z)|_{unocc})^⊥`
+> exactly; hence `joint = pair + wall-certs ⟺ K-surj` — the measured 544/544 correlation
+> derived. **The unification**: (L-row) ⟺ **the bound-state law** (`p_k|_{unocc} ∈
+> (π ker Ψ_Z)|_{unocc}`) ⟺ occupied-shadow absorber; implies containment; equals it on
+> K-surj states. K-surj does NOT stratify by `e₁` (96/64 on the stratum) — on 64 stratum
+> states the law is strictly stronger than the absorber-shadow lemma and still holds;
+> doubled failures sit exactly where the law degenerates to plain containment. **Gap
+> coordinates `[T]`**: `digit_d(F) = ⟨ρ_d(Z),k⟩` (`d < H2`; fold = w-truncation), so the
+> open law = `span{Y-gap rows} ⊆ span{Z-gap rows} + rowspace(A′)` — Lucas/Merkle-path
+> objects, the engine's own frame. Open core, in box words: **interior completeness** —
+> wall-sourced radiation excites only bound modes, when the interaction is on.
+> (`notes/PRIZE_PROOF_S077_20260831.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
