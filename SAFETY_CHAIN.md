@@ -143,37 +143,31 @@ parity (mass theorem + the closed mass-6 stratum); and by the matching
 lemma, (MK) is **irreducibly a kill-digit statement** — it lives in the
 second equation of the kill equation, nowhere else.
 
-**The gate ladder (S148).** One law, true in all data, splits the gate in
-two:
+**The gate ladder (S148 → corrected S150).** ~~The half-turn law~~
+**REFUTED (S150)**: `\{0,1,2,4,5,6,8,10,12,14\}` at `h = 16` is a phase
+set with `m_S² ≠ 0` — found by *solving* the S149 eigen-equation; the
+census "coset⊕pair" family was always the wider one (gaps `≡ 0 \bmod 4`;
+the `h = 64` count `240 = 2\binom{16}{2}` matches the eigen-condition
+`t ≥ 2` exactly). The packet-toll identity `D₃ = c(g)² + z^u(⋯)` remains
+true *of packets*. The corrected ladder:
 
-> **THE HALF-TURN LAW `[T ≤ 16 exhaustive, M ≤ 64]`:** every phase set is
-> half-turn closed — `S = S + h/2`, i.e. `m_S² = 0`: **every member is a
-> packet** `B ⊕ \{0, h/2\}` with `β` odd. (All three block types of the
-> census taxonomy are `+h/2`-closed; the S120 mirror-law counterexamples
-> are packets; the cheap falsifier — a phase set with `m_S² ≠ 0` — has
-> never appeared.) By the slope lemma it is *not* a fold-level fact: its
-> proof surface is the current equation on even clusters (`k ≥ 1` dies at
-> the carry digit). If proved, the packet calculus attaches to every
-> member (odd records in `(z^u)`, so `ē₁ē₅ = 0` by wall capacity and
-> **`D₃(\text{member}) = c(g)² + z^u·(\text{one ledger})`** `[P]` — the
-> descent toll is the cocycle squared plus one wall quantum), and:
-
-> **half-turn law (`k = 0`) → (MK) on mixed packets → safety(3)** — each
-> rung strictly smaller, the first supported everywhere anyone has looked,
-> the second with its equations already written (§6).
-
-**Rung 1, first blood (S149) `[P]`:** the member current equation derived
-exactly in lift-bit coordinates (`m_W = m̃ + z^u d_W`; the carry's
-`z`-coefficients are the conductor-`h` moments — wraps as binomial moments,
-derived; the total-lift-bit freedom cancels identically on the member
-branch). For `k = 1` (a 2-cluster with gap `δ`, `t = v₂(δ)`): the fold
-demands a deep, near-full block (`2v(ḡ) ≥ u − 2^t`, `β ≥ 2^{κ−1−t}`); the
-carry is uniquely minimal below the band `v(ḡ) ∈ [u−2^t, u−2^{t−1})` — and
-**THE ODD-GAP KILL: `t = 0` is dead at every conductor** (the band forces
-`ḡ = Z^{u−1}` = the full interval, and the ring has no room:
-`m = h+2 > h`). The even-gap remainder is a three-term exact-depth cascade
-(jump law) plus, above the band, the eigen-equation
-`σ₃(ḡ) ≡ ḡY^s \bmod Z^u` — finite, rigid, instrument-matched.
+> **Rung 1 — CLASSIFICATION:** the member current equation (S149, `[P]`:
+> exact lift-bit coordinates; wraps as binomial `z`-moments; the lift-bit
+> freedom cancels identically on the member branch) *classifies* the mixed
+> members per cluster size `k`. For `k = 1`: **the odd-gap kill** (`t = 0`
+> dead at every conductor — the band forces the full-interval block and
+> the ring has no room) and **the subcase kill** (below the band the carry
+> is uniquely minimal) are theorems `[P, S149]`; regime B is solved — the
+> deep twisted eigenvectors `Y^{s/2}·\mathrm{Inv}` give **THE
+> COSET–CLUSTER FAMILIES** (`j = 1`: parity coset + 2-cluster at gap
+> `≡ 0 \bmod 4` — the census family; `j = 2`: quarter-coset structure +
+> cluster in class `2 \bmod 4` at gap `≡ 0 \bmod 8` — derived closed-form,
+> S150); the band Diophantines remain. General `k` via the slope lemma.
+>
+> **Rung 2 — THE KILL:** each classified family dies at the second digit:
+> the S146 family system (re-scoped to the widened family — queued) is the
+> `j = 1` instance. (MK) quantifies over exactly what rung 1 enumerates;
+> killed families are (MK)-strata closed forever.
 
 ## 6. THE KILL DIGIT — the one open gate, with its equations written
 
@@ -248,9 +242,11 @@ equation; the condensate formula; the engines and **the mismatch lemma**
 equation; **the mass theorem**; **minimal-mass safety**; **the safety
 criterion (safety ⟺ (MK))**; the matching lemma; the completion identity;
 the `P₁` closed form; the section identities; the family system; the
-packet-toll identity; the D-ladder theorem. **Measured, promotion
-pending:** the half-turn law (`[T]` exhaustive ≤ 16; `[M]` ≤ 64; proof
-surface = the even-cluster current equation). **Verified `[T]`:** the base (h = 8
+packet-toll identity; the D-ladder theorem; the member current equation
+and the `k = 1` kills (odd-gap, subcase); the coset–cluster families.
+**Refuted `[X]`:** the half-turn law (S148 → S150 — the promote-without-
+probe pattern's third instance; the counterexample is the eigen-equation's
+own solution). **Verified `[T]`:** the base (h = 8
 exhaustive, h = 16); the lift equivalence transport; the S109–S118
 identity queue; the census taxonomies. **Open:** **(MK) on mixed members,
 `m ≥ 10`** — equivalently, by §5, safety(3) itself; its live surfaces are

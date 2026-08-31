@@ -324,6 +324,33 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**THE REFUTATION AND THE CLASSIFICATION (S150) `[T + P + X]`.** Pushing
+the S149 eigen-equation to completion REFUTED S148's half-turn law: its
+deep twisted eigenvectors `Y^{s/2}·Inv` are real phase members —
+**`S = {0,1,2,4,5,6,8,10,12,14}` at h=16 is phase with `m_S² ≠ 0`**
+(verified exhaustively by hand, all 16 classes even; symbolically
+`ē₃ = m_{4ℤ}·y(1+y⁴)·… = 0`). The census "coset⊕pair" family was always
+the WIDER family — 2-clusters with gap `≡ 0 mod 4`, not just half-turn
+pairs: **the h=64 count 240 = 2·C(16,2) matches the eigen-condition
+`t ≥ 2` exactly.** Corrections owned: S148 §3 banner (the
+promote-without-probe pattern's third instance — the named falsifier was
+queued, not run); S146 §0 banner (`ē₂(E) = m_{4ℤ}`, not `m_E`; the family
+system untouched); SAFETY_CHAIN §5/§9 rewritten. UNAFFECTED: the safety
+criterion (S144 — (MK) was always on mixed members), the mass theorem,
+mismatch/slope lemmas, packet-toll (true of packets), all S149 kills.
+**THE CLASSIFICATION `[P started]`:** the current equation is a
+CENSUS-TAKER — **THE COSET–CLUSTER FAMILIES**: block one level up the
+subgroup ladder ⟹ cluster class at the half-period, gap one level deeper
+(`j = 1`: parity coset + gap ≡ 0 mod 4 ✓ refutation family; `j = 2`:
+`4ℤ`-structure + class-2 cluster + gap ≡ 0 mod 8 — derived closed-form:
+`m_{4ℤ} + m_{8ℤ}(y^{w₁}+y^{w₂}) + m_{4ℤ}y^{w₁+w₂} = 0` ⟺ both
+conditions). k=1 landscape: odd gap dead [P] + below-band dead [P] +
+regime B classified + band Diophantines open. **The corrected gate: rung
+1 = classify mixed members per k (current equation); rung 2 = kill each
+family at the second digit (the S146 system re-scoped = the j=1
+instance).** Asserts queued: widened family h=32/64; j=2 family h=64;
+band sweep; re-scoped family system.
+
 **THE MEMBER CURRENT EQUATION + THE ODD-GAP KILL (S149) `[P]` — first
 blood on rung 1.** The half-turn law's proof surface derived exactly:
 lift-bit coordinates (`w = w̄ + uμ`; `m_W = m̃ + z^u d_W` with `d_W` = the
