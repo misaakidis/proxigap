@@ -324,6 +324,34 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**THE MEMBER CURRENT EQUATION + THE ODD-GAP KILL (S149) `[P]` — first
+blood on rung 1.** The half-turn law's proof surface derived exactly:
+lift-bit coordinates (`w = w̄ + uμ`; `m_W = m̃ + z^u d_W` with `d_W` = the
+lift-bit polynomial; `ē₃(W) = ē₃˜ + z^u T_μ`) give **(★★)
+`g²m̃ + ē₃˜ + z^u[c(g) + gē₂˜ + g²(m̃+d_W) + T_μ] = 0`** — two exact
+levels; the carry `R = (g²m̃+ē₃˜)/z^u` has `[Z^n]R̄ = [z^{u+n}](·)`: **the
+wrap objects are z-moments** (Lucas: `C(σ,u) ≡ bit_{κ−1}(σ)` — S118's W
+derived, not conventional); the ε-law: `|μ|(β+k−1)` with `β+k` odd ⟹ **the
+total-lift-bit freedom cancels identically on the member branch**. `k = 1`
+(`W = 2` points, gap `δ`, `t = v₂δ`, `ρ = v(ḡ)`): fold ⟺
+`ḡ²(1+Y^δ) = 0` ⟺ `2ρ ≥ u − 2^t` ⟹ (depth–weight S113)
+**`β ≥ 2^{κ−1−t}`** — a 2-cluster forces a near-full block. (CUR₁) has
+every depth EXACT (jump law: `v((σ₃−1)ḡ) = ρ + 2^{v₂ρ}`;
+`v(R̄) = 2ρ+2^t−u`): **the subcase kill** — `ρ < u−2^t` makes the carry
+uniquely minimal, uncancellable ⟹ the band `ρ ∈ [u−2^t, u−2^{t−1})`; and
+**THE ODD-GAP KILL: `t = 0` DEAD at every conductor** (band ⟹ `ρ = u−1` ⟹
+`ḡ = Z^{u−1}` = the all-ones ⟹ `B = [0,u)` full ⟹ `m = h+2 > h` — no room;
+self-contained, the `(Z^{u−1})`-ideal is one-dimensional). Even-gap
+remainder: in-band = the three-term exact-depth cascade (`R̄ + (σ₃−1)ḡ +
+ḡ(1+Y^s)`, minimum attained twice ⟹ rigid Diophantines
+`ρ = u−2^t+2^{v₂(·)}`); above-band = **the eigen-equation
+`σ₃(ḡ) ≡ ḡY^s mod Z^u`** (sampler acts as a translation; `s ≡ 0` ⟹
+σ₃-invariant = orbit sums, classified). Asserts queued: (★★)/(CUR) vs
+brute force `h ≤ 32`; the vacuity check; the band Diophantine sweep
+`κ ≤ 6`; the eigen-equation scan. Named next: close the even-gap band ⟹
+`k = 1` done; then general `k` (slope lemma feeds the fold); then (MK) on
+mixed packets.
+
 **THE CHAIN IMPROVED (S148) `[P + T/M]` — one veto, one closed form, one
 law promoted.** **THE MISMATCH LEMMA `[P]`** (the chain's single veto):
 `σ(f) = f·g`, σ depth-preserving, `f ≠ 0` ⟹ `g` a unit — one line; the

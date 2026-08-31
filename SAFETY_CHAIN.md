@@ -162,6 +162,19 @@ two:
 > rung strictly smaller, the first supported everywhere anyone has looked,
 > the second with its equations already written (§6).
 
+**Rung 1, first blood (S149) `[P]`:** the member current equation derived
+exactly in lift-bit coordinates (`m_W = m̃ + z^u d_W`; the carry's
+`z`-coefficients are the conductor-`h` moments — wraps as binomial moments,
+derived; the total-lift-bit freedom cancels identically on the member
+branch). For `k = 1` (a 2-cluster with gap `δ`, `t = v₂(δ)`): the fold
+demands a deep, near-full block (`2v(ḡ) ≥ u − 2^t`, `β ≥ 2^{κ−1−t}`); the
+carry is uniquely minimal below the band `v(ḡ) ∈ [u−2^t, u−2^{t−1})` — and
+**THE ODD-GAP KILL: `t = 0` is dead at every conductor** (the band forces
+`ḡ = Z^{u−1}` = the full interval, and the ring has no room:
+`m = h+2 > h`). The even-gap remainder is a three-term exact-depth cascade
+(jump law) plus, above the band, the eigen-equation
+`σ₃(ḡ) ≡ ḡY^s \bmod Z^u` — finite, rigid, instrument-matched.
+
 ## 6. THE KILL DIGIT — the one open gate, with its equations written
 
 **The structure of `P`.** Equal-sum triples never share two vertices, so
