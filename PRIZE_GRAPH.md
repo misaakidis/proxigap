@@ -1,10 +1,12 @@
 # PRIZE_GRAPH — the authoritative dependency graph of the prize
 
-**2026-08-30, S039 (Wave 0 of the prove-the-prize campaign).** One graph, every edge with a
-status and an anchor; the three phrasings of the safety gap reconciled into one canonical open
-list. **Reading rule inherited from CHAIN.md: a later statement always wins.** Document dates:
-CHAIN_PAPER 2026-08-23 · CHAIN rev (s) 2026-08-24 · THE_PROOF 2026-08-26 · SAFETY 2026-08-29/30
-· THE_PROTOCOL 2026-08-30. This file is the campaign scoreboard; update it at every wave gate.
+**2026-08-30, S039 (Wave 0 of the prove-the-prize campaign); last updated 2026-08-31, S108.**
+One graph, every edge with a status and an anchor; the three phrasings of the safety gap
+reconciled into one canonical open list. **Reading rule inherited from CHAIN.md: a later
+statement always wins.** Document dates: CHAIN_PAPER 2026-08-23 · CHAIN rev (s) 2026-08-24 ·
+THE_PROOF 2026-08-26 · SAFETY 2026-08-29/30 · THE_PROTOCOL 2026-08-30 · **SAFETY_2ADIC
+2026-08-31** (the mechanism capstone of the safety half). This file is the campaign
+scoreboard; update it at every wave gate.
 
 ## 0. Tag glossary (the vocabularies collide — anchors matter)
 
@@ -109,7 +111,7 @@ buried as a confirmation.
 
 | id | statement | owner wave | shape |
 |---|---|---|---|
-| **O1** | the exit theorem — safety(3) over ℤ | Waves 1–3 | **state after S044–S071**: `E ⟺` γ-lemma + folded carry law (S044); three bands (S045); engine lemma, base `[T-enum]` two conductors (S047–48); **level 0 + gap-level theorem close 76% `[T]`** (S052–53); certificate theory complete (twist `−2/3`, dichotomy, source lattice, S061–64); transport = visibility filtration (S069–70); **S071 wave equation** (verified `[T]` S075): absorption = two-component block system (digit 0 `Ψ`, digit 1 `Θ`/Kummer), `R = 𝒞(k)` closed form, certificate recursion; **S075 stratification**: containment/disjointness laws hold on `e₁ ≠ 0`, fail on doubled (`Ψ = Θ`) — favorably (exceptions shadow-detected); **S076–78**: containment/bound-state derived-then-demoted; THE ONE RULER `[T]` (gap sequence hereditary; scaffolding = depth filtration of one gap vector); **S083–S088 the analytic re-foundation**: Lucas basis (three bands = three coordinate blocks), master equation (winding = quadratic form in up-set counts), descent lemma `[P]` (kill-failure ⟹ shadow phase, multiset-general — doubled scoping DISSOLVED), spin cube + ANF ladder (degree 3, mod 16 sees all; exit theorem in 3 lines), collision locus classified (carry state ↔ ANF degree); **open core = THE CONSPIRACY PROBLEM (S088)**: no phase set has its 3-partition parity function spanned by its 2-partition point families — (a) join confinement of the odd-up-set anti-chain (extremal set theory) + (b) on-locus carry alignment (finite labels), erased by descent to the base `[T-enum]`; uniform in `j` |
+| **O1** | the exit theorem — safety(3) over ℤ | Waves 1–3 | **state after S044–S071**: `E ⟺` γ-lemma + folded carry law (S044); three bands (S045); engine lemma, base `[T-enum]` two conductors (S047–48); **level 0 + gap-level theorem close 76% `[T]`** (S052–53); certificate theory complete (twist `−2/3`, dichotomy, source lattice, S061–64); transport = visibility filtration (S069–70); **S071 wave equation** (verified `[T]` S075): absorption = two-component block system (digit 0 `Ψ`, digit 1 `Θ`/Kummer), `R = 𝒞(k)` closed form, certificate recursion; **S075 stratification**: containment/disjointness laws hold on `e₁ ≠ 0`, fail on doubled (`Ψ = Θ`) — favorably (exceptions shadow-detected); **S076–78**: containment/bound-state derived-then-demoted; THE ONE RULER `[T]` (gap sequence hereditary; scaffolding = depth filtration of one gap vector); **S083–S088 the analytic re-foundation**: Lucas basis (three bands = three coordinate blocks), master equation (winding = quadratic form in up-set counts), descent lemma `[P]` (kill-failure ⟹ shadow phase, multiset-general — doubled scoping DISSOLVED), spin cube + ANF ladder (degree 3, mod 16 sees all; exit theorem in 3 lines), collision locus classified (carry state ↔ ANF degree); **S095–S103 the collapse and the assembly**: safety ⟺ ONE operator congruence (`Ψ(E₁) ≢ 2Ψ(G)` mod 4, the no-self-halving law) ⟺ the elementary form (circle closed); rotation rigidity + symmetry ban (full cosets totally dark, exactly pair-forbidden — the hypothesis's raison d'être); spin-coset q-binomial calculus (single cosets bright; only equal-size packets survive); twisted family + weight flow + cone + degree collapse (j=3 → twisted j=1); ramification ladder (the shells = the breaks; the deepest break = the half-turn ∈ ⟨3⟩; TIV = the antipode's class — the comma); **THE ASSEMBLY (S103): safety(3) holds modulo (G) THE TIV-FREENESS GATE (the norm gate — next arc) + (V) the verification pass** — every route funnels to one door; base `[T-enum]` |
 | **O2** | section-free uniform bound, lossy wide-stratum form | Wave 4 | counting with ~60 bits headroom; pushdown/stratum machinery |
 | **O3** | cleanness/TIV at the named prime | Wave 5 | finite per prime; dichotomy + computation; structured-instance fence |
 | **O4** | ★ distinctness at the named prime | Wave 5 | instant per menu prime (Goldilocks: `r = 8`-family); else N₂-certificate |

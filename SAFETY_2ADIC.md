@@ -1,0 +1,123 @@
+# SAFETY_2ADIC — the 2-adic safety chain, mechanisms only
+
+**2026-08-31, S lane (S083–S107).** This document is the elegant form of the safety
+half: no Newton, no sums, no residual estimates, no combinatorics, no computations —
+only the underlying 2-adic mechanisms, each stated in a breath, link-indexed to its
+derivation round. Statuses are honest: `[P]` derived symbolically (asserts queued),
+`[T]` machine-verified, `[M]` measured exact, `[owed]` named bookkeeping. Reading rule:
+a later statement wins. **The footer rule stands until the conditions at the end are
+discharged.**
+
+---
+
+## 0. THE STATEMENT
+
+> **Safety(3).** For every pair-free configuration `U ⊆ μ_{2h}` (member scope):
+> `v(e₃(U)) < 2h` — the three-wave amplitude never vanishes to two digits.
+> (`v(1−ζ) = 1`, so `v(2) = h`: "mod 4" *is* "depth `2h`".) `[S085]`
+
+## 1. THE CAST
+
+One local field `K = ℚ₂(ζ_{2h})`, totally ramified, **residue field `𝔽₂`**. One
+filtration (the units' digit ladder, `𝔽₂` per window). Two involutions: the
+**half-turn** `σ_{1+h}` and the **antipode** `σ_{−1}`. One index-2 subgroup: the
+sampler `⟨3⟩`. One character: **`χ_{−2}`** — the quadratic character of `−2`,
+conductor 8, norm form `x² + 2y²`. `[S102, S104]`
+
+## 2. THE CHAIN — twelve mechanisms
+
+**L1 — The sign is between the digits.** `−1 = 1` in `𝔽₂`, so the antipode acts
+trivially on every graded piece: the sign exists in *no* digit, only in the extensions
+between digit planes. Phase is spin-blind; the kill is the first quantum correction;
+isotypic splitting fails integrally — the two-digit system is the management of this
+one identity. `[P, S107]`
+
+**L2 — Pair-freeness is the symmetry ban.** The totally dark configurations (`e₃ ≡ 0`
+identically) are exactly the full cosets of 2-power subgroups — and every such coset is
+antipode-closed. **The hypothesis of safety is precisely the ban on the symmetric dark
+states**; the theorem says the ban propagates. `[P, S098–S099]`
+
+**L3 — Phase rides free.** Squaring is the isogeny of the tower; below the last break
+it doubles digits (Frobenius regime): phase descends every octave at no cost, for every
+record. `[P, S090, S102]`
+
+**L4 — The kill lives at the last break.** The ramification breaks of `Gal(K/ℚ₂)` are
+the ruler; the deepest break, at depth `h`, is the half-turn — which is **`⟨3⟩`'s own
+involution** (LTE), while the antipode stays outside. Everything called "the kill
+layer" is the arithmetic of that break. `[P, S102]`
+
+**L5 — The sampler leaks shells, never the whole.** `σ₃` swaps exactly the
+quarter-turns `±i`; deeper sampler elements antipode deeper shells (the leak ladder:
+shells and sampler depths are dual). But the *global* antipode is the ladder's
+never-attained limit: `−1 ∉ ⟨3⟩`. Graded leaks can never assemble the whole sign.
+`[P, S105]`
+
+**L6 — The certificates wear the flip.** The certificate operator's Jacobian twist is
+`−2/3`, and `χ_{−2}(−2/3) = −1`: the detecting kernels are intrinsically
+antipode-twisted — they carry the one datum the untwisted tower lacks. `[P, S105; the
+twist derived S071, measured S061–62]`
+
+**L7 — TIV is `χ_{−2}`.** The sampler's fixed field is `ℚ₂(√−2)`; the comma
+`−1 ∉ ⟨3⟩` **is** `χ_{−2}(−1) = −1`. The program's free bit — day one's "TIV as the
+degree of freedom," the spin, the gauge of the kill layer — is the quadratic character
+of `−2`. Its 2-adic non-norms are `\{5,7 \bmod 8\}`: the free datum is "not of the form
+`x² + 2y²`." `[P, S104; gauge identification S089]`
+
+**L8 — The free bit is born at conductor 8.** At conductor 4, `−1 ∈ ⟨3⟩`: no comma, no
+freedom, no possible darkness. The comma opens at conductor 8. **The enumerated base is
+the pre-comma world plus the birth level — that is why a base exists and why
+enumeration suffices there.** `[P, S106]`
+
+**L9 — Transparency above the conductor.** `χ_{−2}` reads only mod 8; the tower above
+conductor 8 lies in its kernel: **the free bit is neither created nor destroyed between
+`2h` and `8`.** (Every mod-8 law the campaign measured — octave-3 locality, selection
+rules, mass conditions — is this conductor showing through.) `[P, S106]`
+
+**L10 — The quarter-turn is tower-constant.** `i = ζ₄` is the same element at every
+level; `σ₃(i) = −i` uniformly; the tower above 8 fixes it. The charge does not move.
+`[P, S107]`
+
+**L11 — Functoriality (inflation–restriction).** The subgroup above conductor 8 fixes
+the charge and lies in `\ker χ_{−2}`, so the obstruction's χ-component restricts
+trivially and is **inflated from `(ℤ/8)^×`: TIV-freeness is a conductor-8 statement.**
+`[P — mechanism-complete; Ext-bookkeeping owed, S107]`
+
+**L12 — The base.** The conductor-8 layer lies inside the enumerated base `[T]`: the
+bit shines at its birth level, and transparency carries the shining up the tower.
+`[T, S048; elementary form exhaustive at the birth octave]`
+
+## 3. THE LAST MECHANISM — TIV
+
+> ### Every route of the corpus — the exit statement, the operator collapse, the dark equation, the packet recursion, the generic gap-vector route — funnels to **one gate**: a dark configuration must obtain from the `⟨3⟩`-tower the one datum the tower structurally lacks — the global antipode bit, `χ_{−2}`. By L5 it cannot assemble it; by L6 the detectors carry it; by L8–L12 the question is decided at conductor 8, where the base has already refused. **TIV-freeness — the free bit is genuinely free, and therefore must shine — is the last mechanism, and it is pinned to a finite, born-at-8, tower-transparent character.**
+
+**Honest conditions (all named, none mathematical-mechanism):** (i) the Ext-bookkeeping
+of L11's χ-component (the filtered sense of L1); (ii) the verification pass of the
+queued S083–S107 symbolic identities; (iii) the member-scope quantifier pinned to
+`THE_PROTOCOL`'s statement. Until these: **safety(3) is not proved.**
+
+## 4. THE TIV-CERTIFICATE FOR THE PRIME (O3)
+
+At the deployed split prime (`p ≡ 1 \bmod 2h`; Goldilocks `p = 2^{64}−2^{32}+1 ≡ 1
+\bmod 8`), the ramified drama becomes split arithmetic: `χ_{−2}(p) = +1`, the field of
+the free bit splits at `p`, and **the per-prime certificate (Theorem B / TIV at the
+named prime) is the split-place reading of the same character** — the finite per-slot
+divisibility computation of `THE_PROTOCOL §9.4`, unchanged as a computation, now
+understood as: *checking that the free bit's arithmetic at the split place matches its
+ramified obligation.* One character, two faces: ramified gauge (safety), split
+certificate (O3). `[P-frame identification; the certificate remains the finite
+computation]`
+
+## 5. THE GENERALIZATION
+
+The same chain, verbatim, for every record `j`: degree-`j` ANF ladders, `γ ≤ j−1`
+carry states, the same character, the same conductor, the same base — one parameter,
+one proof shape (`[S082, S086, S100–S101]`: the twisted family and its cone make the
+induction uniform).
+
+---
+
+**Provenance**: the round notes `PRIZE_PROOF_S083…S107` and `SAFETY.md §7`; the
+assembly `S103`; synthesis chain through `SYNTHESIS_THE_DARK_STATE`. **Safety(3) is
+not proved; the prize is not proved. The chain is twelve mechanisms and one gate; the
+gate is one character; the character was born small enough to be counted — and the
+counting is already done. What remains is bookkeeping, verification, and scope.**

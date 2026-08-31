@@ -1375,6 +1375,365 @@ digits; **the exit**), and one open link:
 > which-gap mystery → the first disjoint join at a gap; phase towers → `[M]` with one
 > octave derived (S085 precision note added — "all the way down" was over-broad, owned).
 > (`notes/PRIZE_PROOF_S088_20260831.md`.)
+> **TIV, the Kneser graph, and the matching parity (S089) `[P + P-frame]`**: **THE TIV
+> ANSWER `[P]`** — TIV is the gauge group of the kill layer: the spin word acts on `e₃`
+> mod 4 only through the affine term `2L(t)`, so the complete TIV-invariant is the exit
+> class `[C₀/2] mod span{N_x}`; the sampler's zero entropy = the columns' gauge
+> invariance; O3's per-prime TIV = the same free datum read mod `p` (ramified gauge /
+> split certificate — one degree of freedom). **The Kneser tightening `[P-frame]`**: the
+> alive lines live on the disjointness graph of `Ŝ` (an induced Kneser subgraph);
+> join confinement's extreme case = `Ŝ` an INTERSECTING FAMILY — EKR territory, maximal
+> families classified, canonical = STARS — **the star's center is the corpus's anchor**:
+> the anchor law is the EKR-extremal face of join confinement. **The determinant in
+> boolean form `[P]`**: mod 2 determinant = matching parity; the ultrametric echelon =
+> the greedy leading matching (isosceles = its uniqueness); unique matching ⟹ odd
+> permanent ⟹ the certificate exists (LGV mod 2, anti-chain as the uniqueness source);
+> exit theorem, graph form: safety ⟺ some gap minor has odd matching parity — the
+> sporadics = the DOUBLE-MATCHING locus (= the collision locus). **The conspiracy
+> tightened**: (a′) `Ŝ` intersecting-like (EKR-squeezed) + (b′) every gap minor's parity
+> evened by a collision + (c′) phase — then descent + base. Next theorems: the EKR step
+> (star/anchor normal form), the matching step (the anchor's down-set supplies the
+> unique matching), the mod-16 iteration. FIR+AIR parked for assembly.
+> (`notes/PRIZE_PROOF_S089_20260831.md`.)
+> **The exchange rule (S090) `[P + X-owned]`**: **CORRECTION — S085's descent lemma is
+> TRIVIAL as stated**: `e_j(U²) ≡ e_j(U)² (mod 2)` for every `j` (Frobenius on index
+> subsets, one line), so top phase alone forces shadow phase and the S085 conclusion
+> never used the kill digit — four Newton lines for a one-line fact; banner on S085;
+> the phase tower (all levels, all `j`) is trivial; the S086 method warning vindicated
+> on our own lemma. **THE LAYER RULE**: ANF degree `d` lives at 2-adic depth `d`;
+> mod 4 sees `d ≤ 1` (affine, ∀j); the ladder resolves at `2^{deg+1}` — "mod 16 sees
+> everything" is the `j = 3` instance. **THE EXCHANGE RULE**: `(y+2^mt)² = y² +
+> 2^{m+1}yt + …` — squaring gains EXACTLY one digit, and everything below it is the
+> Frobenius image of phase; a two-digit (mod-4) hypothesis, Newton-shifted once, squares
+> to mod 16 of which mod 8 is trivial: **the first genuine descent content lives at 4×
+> the hypothesis modulus — nothing about 16 is special**. The two sixteens (`2^{j+1}`
+> degree-driven vs `4×4` hypothesis-driven) coincide only at `j = 3` — disentangled.
+> **THE PRICE LIST (the architecture, derived)**: phase descends free forever; each
+> further digit costs one squaring's new layer; kill-failure has no spare digits ⟹
+> iterated kill-descent is never free ⟹ the mod-16 layer yields at best the PER-OCTAVE
+> ALTERNATIVE (shadow kill-failure OR an explicit collision relation) — the engine's
+> layers 2/3 exist because squaring cannot mint two digits. Program: extract the
+> alternative at mod 16 in closed form; refute the collision branch stratum-wise via
+> the EKR/matching analysis (S088–89); iterate to the base.
+> (`notes/PRIZE_PROOF_S090_20260831.md`.)
+> **The descent equations (S091) `[P — exact, hand-verified ×2]`**: from
+> `Π(1−su_i²) = E(√s)E(−√s)`: **`Ē_j = e_j² − 2D_j`, `D_j = Σ_{i≥1}(−1)^{i+1}
+> e_{j−i}e_{j+i}`** — one equation per record per octave, exact over `ℤ[ζ]`
+> (`Ē₁ = e₁²−2e₂ = p₂` ✓; `Ē₃ = e₃² − 2(e₂e₄ − e₁e₅ + e₆)`; checks on `{1,i}` and
+> `{1,i,−1}` ✓). **The slogan, verbatim**: phase rides free (`Ē_j ≡ e_j²` mod 2 — the
+> diagonal/Frobenius term); the tower sells one digit — **given top phase, the shadow's
+> kill digit = `D_j mod 2 = Σ e_{j−i}e_{j+i}`; for the triple record: `e₂e₄ + e₁e₅ +
+> e₆ (mod 2)`; kill-failure descends one octave ⟺ `D₃ ≡ 0 (mod 2)`** — the per-octave
+> toll booth in closed form. **The S037 norm equation IS this system** (coefficients of
+> `f(T)f(−T) = A² − wB²`; diagonal = `A²/B²`, `D_j` = the `A·B` interference).
+> **Placement (honest)**: the equations characterize kill-towers exactly (a
+> counterexample's tower = all-phase + kill ladder `2D₃^{(ℓ)}`; it reaches the refusing
+> base iff `D`-vanishing) and hand the conspiracy machinery per-level data (`D₃ mod 2`
+> = 2-partition parities, anti-chain-analyzable; `D₃ ↔ w_Z` identification flagged);
+> they do NOT refute a top counterexample by descent alone — the refutation stays
+> upward (the conspiracy problem). Combined system: `Ē_j = e_j² − 2D_j` down,
+> `e₃ = C₀ − 2L(t) + 4Q − 8Λ` up, safety ⟺ `[C₀/2] ∉ span{N_x}`.
+> (`notes/PRIZE_PROOF_S091_20260831.md`.)
+> **The dark state problem (S092) `[translation round]`**: the remaining open problem in
+> the wave/box framing — **THE NO-DARK-STATE THEOREM (open)**: every phase member is
+> dark at leading order (classical interference vanishes — free, Frobenius); open: **no
+> pair-free (maximally polarized) chord can stay dark at the first quantum correction
+> (mod 4)** — it must radiate into a band gap at some octave. A dark chord would need,
+> at every octave simultaneously: spectral confinement (all alive lines in allowed
+> bands — the EKR/anchor squeeze), evened matchings (every gap dimmed by an
+> exactly-tuned carry collision — the double-matching locus), and vanishing sideband
+> tolls (`D₃ = e₂e₄+e₁e₅+e₆ ≡ 0 mod 2` down the square-tower) — then still meet the
+> bright enumerated base. Physics reading: dark states need fine-tuned matching;
+> maximal polarization deletes the tuning freedom; **the anchor = the unpaired spin =
+> the zero-point radiator whose line cannot be dimmed** — "one-more-carry = zero-point
+> energy" as the campaign's oldest form of the claim. Full translation ledger in the
+> note. (`notes/PRIZE_PROOF_S092_20260831.md`.)
+> **The dark-state synthesis + the bright line (S093 + SYNTHESIS_THE_DARK_STATE)**: the
+> S082–S092 arc banked (eighth synthesis: two closed-form equation families — `Ē_j =
+> e_j² − 2D_j` down, `e₃ = C₀ − 2L + 4Q − 8Λ` up — around one statement; two owned
+> corrections; the open core named in three vocabularies). **THE BRIGHT-LINE THEOREM
+> `[P — proved]`**: for the top pair-coordinate `m* = D₁+D₂` of the zeta support:
+> `coord_{m*}(E₂) ≡ 1 + [2|m*]·C(c_{m*/2},2) (mod 2)` — the extremal pair is unique
+> (total order), the midpoint is strictly between the top two hence outside `Ŝ`;
+> corollaries: `m*` odd ⟹ **alive unconditionally**; `m*` even ⟹ dimmed **iff
+> `c_{m*/2} ≡ 2 (mod 4)`** — the dark-state tuning is explicit, localized, and
+> mass-condition-shaped (a dark chord needs a mass-clone at the exact midpoint of its
+> two leading harmonics, one coincidence per line per level). **THE TOGGLE LEMMA
+> `[P — proved]`**: `Ŝ(S∖x) = Ŝ Δ ↓x` — column supports in closed form; the span
+> problem is a set-system problem (down-sets vs the support), feeding EKR. **The anchor
+> lemma exactly posed `[P-frame]`**: the bright line's certificate question = a
+> hit-parity count over `{x ⊇ D₁}, {x ⊇ D₂}` (both counts ODD — the zero-point
+> parities) + gain events; one finite computation shape, next target.
+> (`notes/PRIZE_PROOF_S093_20260831.md`, `notes/SYNTHESIS_THE_DARK_STATE_20260831.md`.)
+> **The moment planes (S094) `[P — generalized formulas; S083 precision owned]`**: over
+> ℤ the Lucas coordinates of `E₁` are **the binomial/Mahler moments `b_j = Σ_x C(x,j)`**
+> (up-set counts = their mod-2 shadow — S083's phrasing was the mod-2 statement); the
+> state is ONE integer sequence, records are polynomials in it, digits by Kummer — the
+> p-adic Fourier/Mahler frame. **Generalized master equations**: Frobenius-with-carries
+> `coord_m(E₁(X²)) = Σ_{i+2j=m}2^i b^{(i,j)}` (digit 0 doubles indices; each deeper
+> digit brings one mixed moment family); exact `coord_m(E₂)` formula, all digits, no
+> sets. **THE DIGIT IDENTITY**: `C(c,2) ≡ bit₁(c) (mod 2)` — the diagonal is a digit;
+> hence **the two-plane principle**: `coord_m(E₂) ≡ Q_m(bit₀ b) + bit₁(b_{m/2})` —
+> quadratic in the moments' first digit plane, one linear read of the second; `E_j`:
+> degree-j in plane 0, descending in higher planes, terminating — one graded system for
+> all records; phase constrains plane 0, the kill is decided by plane 1 (the S093
+> dimming condition = `bit₁(b_{m*/2}) = 1`). **The open problem, moment-plane form:
+> no admissible sequence can tune plane 1 against plane 0** — an affine plane-1
+> subspace determined by plane 0 must avoid a target class and cannot; the anchor =
+> the odd plane-0 read whose plane-1 partner is unconstrained (the zero-point freedom).
+> Named next: **the plane-1 rank lemma** (the dark chord's affine plane-1 conditions
+> outnumber the available plane-1 freedoms — a rank comparison of two explicit linear
+> systems). (`notes/PRIZE_PROOF_S094_20260831.md`.)
+> **The dark equation (S095) `[P — the collapse; three mod-4 hand checks]`**: with
+> `Ψ(f) = E₂f − E₁f^{(2)} + f^{(3)}` over ℤ (columns `N_x = Ψ(X^x)`; Euler `ΣN_x =
+> Ψ(E₁) = 3E₃`): **the kill class is the carry of the column sum** (`F ≡ ½ΣN_x^ℤ mod 2`
+> — "one-more-carry" as a global identity); a dark chord's entire condition collapses to
+> **ONE OPERATOR CONGRUENCE: `Ψ(E₁) ≡ 2Ψ(G) (mod 4)`** for a sub-word `G` (= the spin
+> word; `K` vs `K^c` = the TIV gauge), hence **SAFETY(3) ⟺ THE NO-SELF-HALVING LAW:
+> `Ψ(E₁^S) ≢ 2Ψ(G) (mod 4)` for every set `S` and sub-word `G`** (mod-2 part = phase;
+> expected `j`-uniform). Supporting identities: **`E₃ ≡ E₁E₂ + E₁³ + 3P₃ (mod 4)`**
+> (checked on 1/2/3-point configurations); the digit equation **`Ψ̄(G) = 𝔉(S)`,
+> `𝔉 = D₁[P₃ − E₁E₂ − E₁³]`** — safety ⟺ the source `𝔉(S) ∉ im Ψ̄|_words` per phase
+> set; `𝔉` in beam form = second digits of the three beams ⊕ pairwise meets (the meet
+> interference; `D₁(E₁³)` = the R691 cell digits; plane-1 read driven by plane-0). The
+> generalized mechanism: **the carry of the sum escapes the span of the summands** —
+> an operator built from a set cannot have its Euler-carry inside its sub-word image.
+> Next: `𝔉`'s alive line vs the image (bright-line/toggle/moment instruments now aim
+> at one vector). (`notes/PRIZE_PROOF_S095_20260831.md`.)
+> **The wrap window (S096) `[P — long push]`**: **the sub-word split** — trading
+> `G⁽³⁾` for K's Newton cube and splitting `E₁ = G+H`: `3E₃^S ≡ 2[(E₂^K + E₂^{K^c})G +
+> GG⁽²⁾ + G⁽³⁾] (mod 4)` — cross-sector pairs `GH` cancel; the dark payment is
+> within-sector pair data (the elementary form's within/across split from the operator
+> side; closure check exact). **THE WRAP-WEIGHT THEOREM**: over ℤ the reduction ideal is
+> NOT `(w̃^{2h})`: `w̃^{2h} = −Σ C(2h,j)w̃^j` with `v₂C(2h,j) = (κ+1) − v₂(j)` — **the
+> wrap weights are the CO-RULER; the unique weight-1 coordinate is `j = h`: the mid
+> band is the only window where the wrap is barely even — the kill layer's location
+> derived in one line from `C(2h,h) ≡ 2 (mod 4)`**; every overflow `2h+r` deposits
+> `2·odd` at `h+r` plus weight-≥2 debris (a shift-invariant 2-multiplier into the mid
+> window). **THE TOP-TRIPLE DEPOSIT**: the cubic's top coordinate is a UNIT at
+> `σ_max = x₁+x₂+x₃` (three largest points, unique by total order); reduced, it
+> deposits `2·odd` at `h + (σ_max − 2h)` — **an odd seed in the kill window determined
+> by the three largest points alone**; the dark equation demands the sub-word's pair
+> data counterfeit it. **Localized program**: (1) the deposit parity lemma (the extremal
+> triple ladder's parity at the window; ties = the S087 collision residual); (2) the
+> reach lemma (the RHS bracket's extremal reach via bright-line/toggle on `K, K^c`);
+> pair-freeness = distinctness + budget, injected at one window.
+> (`notes/PRIZE_PROOF_S096_20260831.md`.)
+> **The rotation rigidity and the pincer (S097) `[P — long push]`**: **the split dark
+> equation** `E₃^K − E₃^{K^c} ≡ E₂^K·H − E₂^{K^c}·G (mod 4)` — antisymmetric under the
+> TIV gauge, and IT IS THE ELEMENTARY FORM (expanding `e₃` of the signed configuration
+> by spin-down count): **the operator collapse, the exit statement, and the elementary
+> form are one equation** — the chain verified as a single object from three sides.
+> **THE ROTATION RIGIDITY THEOREM `[P — new]`**: the unique-maximum principle — the top
+> triple's class has coefficient ±1, so `σ* = x₁+x₂+x₃ < 2h` breaks PHASE outright
+> (mod 2); with rotation invariance: **phase forces `x₁+x₂+x₃ ≥ 2h` for every rotation
+> ⟺ the consecutive-gap inequality `3g₀ + 2g₁ + g₂ ≤ h` at every point** (integer
+> boundary slack queued) — phase members are GAP-EQUALIZED: archimedean rigidity
+> extracted from the 2-adic sieve by pure rotation. **THE COUNTERFEIT CONDITION**: at
+> the class `s* = σ* − 2h` the wrap seed forces **direct mass `≡ 2 (mod 4)`** — a
+> cascade of forced class-multiplicities down the extremal ladder. **THE PINCER
+> (endgame)**: darkness owes archimedean SPREAD (§2) + 2-adic CLUSTERING (S037–38
+> ledger) + exact counterfeits at every extremal rung (§3) — two metrics, jointly
+> infeasible above the base = the closing mechanism ("FIR + AIR meet at every rung"
+> as the proof's shape). (`notes/PRIZE_PROOF_S097_20260831.md`.)
+> **The symmetry ban (S098) `[P — long push; the raison d'être derived]`**: **the rung
+> equations** — dark ⟺ signed class counts `≡ 0 (mod 4)`; unique extremal triples pair
+> with companions at 2-adic distance `v₂ = κ+1` (**the sieve forces MAXIMAL-depth
+> collisions exactly at the extremes**, where isosceles forbids accidental ones); the
+> kill adds the per-rung sign conspiracy. **The sparse-halving law `[P, one line]`**:
+> phase ⟹ every represented class has ≥ 2 triples ⟹ `#classes ≤ C(n,3)/2` — the
+> triple sumset halved; in the sparse regime, Freiman–Ruzsa-type structure ⟹
+> dyadic-coset clustering re-derived from the sieve side (quantitative step
+> `[P-frame]`); with S097's spread the pincer pushes toward near-unions of dyadic
+> cosets. **THE COSET COMPUTATION `[P, closed form]`**: a full coset's polynomial is
+> `T^m − g^m` ⟹ `e₁ = ⋯ = e_{m−1} = 0`; unions of full `m`-cosets have `e₃ = 0` for
+> every 2-power `m ≥ 2`: **full cosets are TOTALLY DARK — and every nontrivial 2-power
+> subgroup contains −1, so they are exactly PAIR-FORBIDDEN: pair-freeness is precisely
+> the ban on the symmetric dark states** — the hypothesis's raison d'être, derived;
+> safety(3) = the ban propagates (brightness returns as symmetry breaks). **THE DEFECT
+> ENDGAME**: dark ⟹ near-coset (pincer) ⟹ `e₃` = closed-form defect expansion (coset
+> part contributes 0); proof = (1) the structure theorem (Freiman-with-ruler, open,
+> named) + (2) the defect non-vanishing lemma (bright-line on the few defects, open,
+> named) + (3) the base `[T]`. Scope flag owed: the elementary statement's
+> mass/nontriviality quantifier (pin to THE_PROTOCOL's member scope at assembly).
+> (`notes/PRIZE_PROOF_S098_20260831.md`.)
+> **The spin cosets and the q-binomial calculus (S099) `[P — long push, closed forms]`**:
+> **spin-coset structure** — every coset of a 2-power subgroup splits into antipodal
+> fibers, so pair-free ∩ coset = a spin selection: the maximal pair-free sub-cosets are
+> spin words on half-cosets (the spin cube self-similar inside every coset). **The
+> q-binomial closed forms** (`q = ζ_m`, `e = 2h/m`, `q^{m/2} = −1`): the all-plus
+> half-coset is a GP, `e_j = q^{C(j,2)}·[m/2 choose j]_q`, with exact valuations
+> **`v(e₁) = h−e, v(e₂) = h−2e, v(e₃) = h−e`** (m = 8 cross-check ✓; ANF: mod 2
+> spin-blind). **THE SINGLE-COSET BRIGHTNESS THEOREM**: `v(e₃) = h − 2h/m < h = v(2)` —
+> no spin selection of a single coset is ever phase: bright by one valuation.
+> **ULTRAMETRIC DOMINANCE**: in unions, within-terms lead at `h − 2h/m`, cross terms sit
+> `≥ 2h − O(e)`; distinct coset sizes ⟹ unique leading valuation ⟹ never phase; **the
+> only phase-capable symmetric structures = equal-size coset packets with aligned
+> leading cyclotomic units** (an explicit finite condition per (m,k)). **The habitat
+> cornered**: conspiracy ⟹ equal-size packets + bounded defects; and **a phase packet
+> of equal m-cosets is itself a configuration one octave-block down — the analysis
+> RECURSES and the base refuses**: the intended engine of the endgame. Remaining
+> calculus: (1) unit-alignment condition, (2) the kill digit one deeper, (3) defect
+> perturbation (bright-line on defects), (4) base.
+> (`notes/PRIZE_PROOF_S099_20260831.md`.)
+> **The packet law and the twisted family (S100) `[P ×3 + verdict]`**: **THE PACKET
+> PHASE LAW `[P exact]`** — the ultrametric collapses the packet's phase to one line:
+> phase ⟺ `v(p₃(P)) ≥ e = 2h/m` (P = the coset representatives; within-terms at `h−e`
+> with common unit `E = q³[m/2 choose 3]_q`; cross terms proven deeper) — the recursion's
+> gate is a POWER SUM. **The isometry and the isogeny `[P]`**: cubing (the sampler) is a
+> ruler-ISOMETRY (`v(g³−g'³) = v(g−g')`); squaring (the fold) is the 2:1 ISOGENY halving
+> the ruler; the packet's cube set is PAIR-FREE (distinct cosets exclude antipodal cubes
+> since `−1 ∈ μ_m`). **SAFETY(1) IN ONE LINE `[P]`**: a pair-free set's sum has ±1
+> coefficients at distinct power-basis positions ⟹ `v(p₁) < h` — safety(1) IS
+> pair-freeness (classical anchor: Lam–Leung — vanishing sums in 2-power conductors are
+> antipodal-pair combinations); bounds the gate (`v(p₃) < h`) but phase packets exist —
+> the proof must go to the kill digit. **THE VERDICT `[P]`**: the packet's kill layer is
+> the ANF ladder AT PACKET SCALE with a weight (`E`, the `p₃`-twist) — **the recursion
+> preserves a FAMILY, not the statement: safety must be proved for the twisted family
+> `{W·p_j-forms + pair terms}`, closed under the coset recursion** (the syzygy fact; the
+> `±i` shell lives in the weights' `1+q²` factors; finitely many twist shapes expected
+> by the isometry/isogeny classification). Endgame architecture: formulate the family,
+> prove closure, verify at the base. (`notes/PRIZE_PROOF_S100_20260831.md`.)
+> **The weight flow and the degree collapse (S101) `[P — long push]`**: **the family
+> formalized** — `e₃(packet) ≡ A·p₃(P) + B·p₂p₁(P) + C·p₁³(P) + spin` with `A = E −
+> W₂W₁ + W₁³/3`, `B = W₂W₁ − W₁³/2`, `C = W₁³/6` — cubic power-sum forms with ℤ[ζ]
+> weights; the original statement = the Newton point `(2,−3,1)/6`; the recursion = an
+> explicit **weight flow**. **The cone**: `v(A) = h−e`, `v(B),v(C) ≥ 2h−3e` — the
+> `p₃`-dominant cone with margin `h−2e ≥ h/2`, preserved by the flow (induction
+> well-founded and uniform). **THE DEGREE COLLAPSE `[P]`**: `p₃(P) = p₁(P³)`, cube
+> image pair-free ⟹ `v(p₃) < h` (safety(1)) ⟹ the leading term never reaches the dark
+> threshold alone; generic case (`v(p₃) < h−2e`): **darkness collapses to a twisted
+> FIRST-DEGREE statement** — the spin winding must reproduce `A·p₁(P³)`'s class at
+> exact depth (`j = 3` pushed to twisted `j = 1`); deep-gate case: finitely structured.
+> **The shell-mismatch lemma (named, final)**: the target's leading unit carries the
+> `(1+q²)` factor — the ±i shell (`v₂ = 1`) — while the spin columns' leading units
+> live on the ±1 shell (`1+q^{odd}`): shells mismatch ⟹ ultrametric non-cancellation
+> ⟹ no dark packet; the last derivation = a finite explicit cyclotomic-unit
+> computation (the quarter-turn obstruction). **Architecture complete**: family → flow
+> → cone → collapse → shell lemma → base `[T]`.
+> (`notes/PRIZE_PROOF_S101_20260831.md`.)
+> **The ramification ladder and the norm gate (S102) `[P + P-frame — pure 2-adic]`**:
+> **the unit-digit ladder** — `U_i/U_{i+1} ≅ 𝔽₂` (residue field 𝔽₂ ⟹ equal-valuation
+> elements ALWAYS cancel one step; S099–S101's "leading units" = unit-digit agreement
+> lengths, precision owned); the units' own exchange rule (squaring doubles digits
+> below the break `h`, shifts by `h` above). **THE RAMIFICATION LADDER IS THE RULER**:
+> the breaks of `Gal(K/ℚ₂)` sit at the ruler values; the DEEPEST break (depth `h`) is
+> the HALF-TURN `σ_{1+h}` — and by the banked LTE, **`⟨3⟩`'s unique involution IS the
+> half-turn, while the antipode stays outside: TIV = the antipode's class in
+> `(ℤ/2h)^×/⟨3⟩ ≅ {±1}` — the comma as ramification theory**. **The two-digit system
+> derived**: phase = the sub-break Frobenius regime (free); the kill = the last break's
+> arithmetic (the wrap window's weight-1 at `h`, the co-ruler, the mid band — one
+> fact). **THE NORM GATE `[P-frame]`**: the shell-mismatch lemma's true form — the
+> quarter-turn unit (`1+q²`, the ±i shell) is NOT a `⟨3⟩`-tower norm where the spin
+> span's units are: an `H¹`-obstruction (ker N₃ / im(σ₃−1)) nontrivial BECAUSE
+> `−1 ∉ ⟨3⟩`; expected concrete form: **one local Hilbert-symbol evaluation** (owed —
+> finite, no sums). Safety = the one-bit cokernel left by the comma is actually hit —
+> the norm gate stays shut. (`notes/PRIZE_PROOF_S102_20260831.md`.)
+> **THE ASSEMBLY (S103) `[the conditional theorem]`**: the banked 2-adic inventory
+> composes into ONE conditional statement — **Safety(3) holds modulo (G) THE
+> TIV-FREENESS GATE** (the antipode-class target is never absorbed by the `⟨3⟩`-tower
+> span — the norm gate; the comma's one-bit `H¹`-cokernel is hit; **deferred to the
+> next arc**) **and (V) the verification pass** (assert queue S083–S102 + boundary/tie
+> bookkeeping), with the marked equivalence links. The chain: statement layer (one
+> equation, three faces: valuation/exit/no-self-halving/elementary, S085–S097) → the
+> free layer (Frobenius descent, exchange rule, descent equations, the ramification
+> derivation of the two digits) → the structure force (rotation rigidity, sparse
+> halving + S037–38 clustering, the symmetry ban, spin-coset closed forms) → the
+> recursion (packet law, twisted family, cone, degree collapse) → the generic route
+> (one ruler, selection rules, 76%, one-bit law, alive lines — its firing statement IS
+> the gate, identification `[P-frame]`) → the base `[T-enum]`. **Why one gate**: the
+> comma is the only source of freedom — the sampler's tower holds the half-turn but
+> not the antipode; the target carries exactly the antipode-class datum; every route
+> reduces darkness to the span absorbing the one datum it structurally lacks.
+> Residuals (honest table in the note): (G), (V), the firing⟺gate link, route-B
+> quantitative steps (not needed by route A), precision bookkeeping, the member-scope
+> quantifier. (`notes/PRIZE_PROOF_S103_20260831.md`.)
+> **The forge, first heat (S104) `[P — TIV named]`**: **the sampler's fixed field is
+> `ℚ₂(√−2)`** (computed via `ζ₈`: `σ₃` fixes `√−2 = ζ₈−ζ₈^{−1}`, negates `i` and `√2`);
+> **the comma IS `χ_{−2}(−1) = −1`** (`χ_{−2}(3) = +1` — the sampler split, the
+> antipode inert): **TIV = the quadratic character of −2** — conductor 8, kernel
+> `{1,3 mod 8}`, norm form `x² + 2y²`, 2-adic non-norms `{5,7 mod 8}` (symbols
+> checked). **Where the obstruction lives**: Hilbert 90 kills unfiltered `H¹` — the
+> gate is invisible to crude cohomology; but every filtration window has
+> `H¹(⟨3⟩,𝔽₂) = ℤ/2` — **the one-bit law's bond bit IS the filtered cohomology bit**
+> (why all certificates are digit functionals — S052's hunt explained). **The gate,
+> final form**: the span is `⟨3⟩`-symmetrized ⟹ descends to norms; the target carries
+> exactly ONE quarter-turn factor (`1+q²`, `σ₃`-odd) ⟹ **TIV-freeness ⟺ the target's
+> descended invariant ∈ {5,7 mod 8} — NOT of the form `x²+2y²`**; mechanism: one
+> quarter-turn = one `χ_{−2}`-flip, and the span can flip nothing. Owed: the
+> quarter-turn descent chain (finite explicit norms — the last computation of the last
+> lemma). **Resonance [frame]**: the ANF ladder's base `−2` = the comma's field `−2` —
+> the ladder measures exactly what the sampler cannot see.
+> (`notes/PRIZE_PROOF_S104_20260831.md`.)
+> **The leak ladder and the bridge (S105) `[P + P-chain]`**: **THE LEAK LADDER** (S104
+> precision owned): `σ_{3^k}(ζ^s) = −ζ^s ⟺ s(3^k−1) ≡ h (mod 2h)`; by LTE, `σ₃` itself
+> swaps exactly the quarter-turns, and **shell-`j` fibers are antipoded exactly at
+> sampler depth `v₂(k) = κ−2−j`** — the ruler shells and the sampler's 2-adic depths
+> are DUAL through the leak; the sign data is visible per shell, deepest first — but
+> the GLOBAL antipode is the ladder's never-attained limit (`−1 ∉ ⟨3⟩`): **TIV-freeness
+> = the span assembles only graded leaks, the target needs the global bit**. **THE
+> TWIST IS A NON-RESIDUE `[P, one line]`**: `χ_{−2}(−2/3) = −1` — the certificate
+> operator `Θ°_tw` is intrinsically flip-twisted: the mechanism of S062's
+> leading-completeness (the mystery `−2/3` = the antipode's class in operator clothes).
+> **THE BRIDGE `[P-chain]`**: certificates = twisted Kummer kernels + the twist carries
+> the flip + the ladder never assembles the global bit ⟹ **firing of layers 2/3 on an
+> odd move ⟺ the charge–quarter-turn pairing ≠ 0 ⟺ the norm gate: route A's residual
+> and the gate are ONE owed computation** (the quarter-turn descent chain) — the funnel
+> is airtight: safety = base `[T]` + the S103 chain + one descent computation
+> (TIV-freeness, next). S081's emission slogan = this cohomological pairing, exact.
+> O3 flagged as the split-prime face of the same `χ_{−2}`.
+> (`notes/PRIZE_PROOF_S105_20260831.md`.)
+> **The conductor of the free bit (S106) `[P — pure mechanisms]`**: **THE COMMA'S
+> BIRTH**: at conductor 4, `−1 ∈ ⟨3⟩` (the antipode IS the sampler — no free bit); at
+> conductor 8 the comma opens (`−1 = 7 ∉ {1,3}`): **the free bit is born at conductor
+> 8 — the enumerated base is the pre-comma world**, which is why a base exists and
+> enumeration suffices there. **TRANSPARENCY**: `χ_{−2}` has conductor 8, and the tower
+> above it (`a ≡ 1 mod 8`) lies in `ker χ_{−2}` — **the free bit can be neither created
+> nor destroyed between `2h` and `8`: the quarter-turn descent chain is one sentence,
+> not a computation**; the only level where the bit is won or lost is the conductor-8
+> layer. **THE CONVERGENCE**: the campaign's universal mod-8 phenomena (spectral
+> exclusion local at octave 3, selection rules, mass conditions) = the conductor of
+> `χ_{−2}` showing through. **THE LAST LEMMA (named): isotypic functoriality
+> `[P-mechanism]`** — the `χ_{−2}`-component of the exit apparatus (target, span,
+> pairing) is pulled back from the conductor-8 layer (all constituents
+> Galois-equivariant except the single charged quarter-turn factor); granted it:
+> **TIV-freeness is a conductor-8 statement inside the enumerated base — the gate
+> closes into the base.** Remaining for O1: the functoriality lemma + (V) the
+> verification pass + the member-scope quantifier.
+> (`notes/PRIZE_PROOF_S106_20260831.md`.)
+> **The functoriality push (S107) `[P ×2 + mechanism-complete]`**: **THEOREM A — the
+> sign lives in the Ext**: `σ_{−1}(x)/x ≡ 1 (mod π)` on every graded piece because
+> **`−1 = 1` in `𝔽₂`** — the sign exists in no digit, only in the extensions between
+> digit planes; phase spin-blindness, the kill as first quantum correction, AND the
+> integral non-splitting of isotypic components (2-group, no χ-projector) all derive
+> from this one identity — the program's difficulty IS `−1 ≡ 1 (mod 2)`. **THEOREM B —
+> the quarter-turn is tower-constant and tower-fixed**: `i = ζ₄` is the same element at
+> every level, `σ₃(i) = −i` uniformly, and `a ≡ 1 mod 8 ⟹ i^a = i`. **THE
+> FUNCTORIALITY LEMMA (proof shape, inflation–restriction)**: `H = Gal(K/K₃)` fixes the
+> charge and lies in `ker χ`, so the obstruction's χ-component restricts trivially to
+> `H` ⟹ inflated from `Q = (ℤ/8)^×`: **TIV-freeness is a conductor-8 statement — the
+> gate closes into the enumerated base** (the base certifies the bit shines at birth;
+> transparency propagates it up). Precision owed (named): the filtered/Ext sense of
+> "χ-component" per window. **THE CHAIN AS IT STANDS**: safety(3) = S103 chain + S105
+> bridge + S106 conductor mechanics + S107 functoriality, modulo (i) the
+> Ext-bookkeeping, (ii) the verification pass (V), (iii) the member-scope quantifier —
+> **no unnamed mathematical mechanism remains**; the next arc is assembly-grade
+> (bookkeeping write-up, verification, scope, then corpus-wide status flips if all
+> hold). (`notes/PRIZE_PROOF_S107_20260831.md`.)
+> **SAFETY_2ADIC.md written (S108)**: the capstone mechanism document — the safety
+> chain as **twelve mechanisms and one gate**, no sums/Newton/residuals/combinatorics:
+> L1 the sign is between the digits (`−1 = 1` in `𝔽₂`) · L2 pair-freeness = the
+> symmetry ban · L3 phase rides free · L4 the kill = the last ramification break · L5
+> the leak ladder (shells, never the whole) · L6 the certificates wear the flip
+> (`χ_{−2}(−2/3) = −1`) · L7 **TIV = `χ_{−2}`** · L8 the free bit born at conductor 8
+> (the base = the pre-comma world) · L9 transparency above 8 · L10 the quarter-turn
+> tower-constant · L11 functoriality (inflation–restriction: a conductor-8 statement) ·
+> L12 the base `[T]`. **The last mechanism: TIV-freeness**, with the honest conditions
+> (Ext-bookkeeping, verification pass, member scope). **§4: the TIV-certificate for the
+> prime** — at the split prime (Goldilocks `≡ 1 mod 8`) the per-prime certificate =
+> the split-place reading of the same character (one character, two faces: ramified
+> gauge = safety, split certificate = O3). Generalization uniform in `j`.
+> (`SAFETY_2ADIC.md`, repo root.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
