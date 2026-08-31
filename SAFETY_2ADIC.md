@@ -318,6 +318,19 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**Small-mass pair-rigidity (S131) `[P — proofs complete]`** — the one-page
+proof arrived in five lines: equal-label pairs are vertex-disjoint ⟹ label
+classes are matchings ⟹ **no set of mass 3, 4, or 5 is pair-phase at any
+conductor** (mass 4: three distinct labels forced into the two solutions of
+`2s = σ`; mass 5: the class↔point bijection gives `2s_i ≡ σ − x_i` ⟹
+mono-parity ⟹ infinite descent). Consequences: **the (5,1)/(1,5) splits of
+the mass-6 lift law are CLOSED for every conductor** (branch tree deleted, not
+audited); the (4,2) split reduces to a mirror family with `d ∈ {h/2, ±h/4}` —
+whose sole realization is the h=8 base (the base exception *explained*); the
+(3,3) split reduces to the trinomial equation `T₁·T₂ = y^s` in the local ring
+(bounded case analysis). No unbounded mathematics remains in connectivity
+case 1: two bounded finishers, both machine-empty ≤ 64.
+
 **The leaf audit (S130) `[T ≤ 64]`** — connectivity case 1, audited: the
 decoupled criteria validated against brute force (3136/3136); **no pair-phase
 5-set exists** (gauge-exhaustive h ≤ 64 — the (5,1) case collapses to a cleaner
