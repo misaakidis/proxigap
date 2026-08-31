@@ -318,6 +318,23 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**The octave step (S134) `[T ×3 octaves + P]`** — the ladder mechanized: rungs
+`0..2^j−1` ⟺ fold-multiset phase at conductor `2^j`, affine in the second
+digits `ν` given the parities `ε` (each rung block = one finite linear-algebra
+question with certificates). **The `m ≡ 0 mod 4` octave step verified at three
+octaves: periodic `ε ≠ 0` is UNSAT 15/15 (c=8), 255/255 (c=16),
+65,535/65,535 (c=32) — rungs 4–31 wholesale**; set-level h=16 exhaustive
+confirms rungs ≤ 7 (2175 + 127 sets, zero violations). Base analyses are
+proofs: `M≡1` at c=4 gives **exactly one odd mod-4 class `[P]`**; the parity
+trap: pairing is parity-incompatible with odd mass. The odd branch's structure
+forced: one persistent odd chain + half-turn-paired decorations — a
+**packet ⊔ point**, with the endgame the **POINT-DEFECT COLLISION**
+(`Q_a + Q_{a−u} ≡ [a − x^* ∈ 2B+u]`). Mass quantization now: `m ≡ 3` dead;
+`m ≡ 0` closed modulo **THE STEP SYMMETRY** (uniform octave step — the
+`c/2`-shift self-similar reduction, named next) + the packet collision via
+S125; `m ≡ 1` = the point-defect collision; `m ≡ 2` = the member branch, open
+by design. The multiset formulation is itself progress on multiset scope.
+
 **The Olson ladder (S133) `[P rungs 0–3 + program]`** — mass quantization
 attacked by the imported method: the phase identity `ē₁ē₂ + ē₁³ + σ₃ē₁ = 0`
 extracted digit-by-digit. **The minimal phase mass is 6 `[P]`** (`m = 4`: four
