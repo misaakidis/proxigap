@@ -173,6 +173,25 @@ and the enumerated base refuses the start. And the cascade has a price list, all
   made concrete. Remaining branches: the `bit₁ = 1` interference strata (second-order
   law + descent seed) and the deeper-shell exclusion analogs.
 
+## 2¾. THE OCTAVE INDUCTION (S115) — the chain as an induction on the conductor
+
+**`Safe(κ)`**: every phase member at conductor `2^κ` has `𝔉(S) ∉ Ψ̄(M_S)`.
+**Base**: `κ ≤ 3` `[T]`. **Step**, per phase member: **sort** by
+`bit₁(|S|) = ε(Ē₂)` `[P]`. On `bit₁ = 0` (transparency): pivots = Mahler depths,
+top block reachable only via a parity coset, and **the shell-0 exclusion forbids it**
+`[P]` — safety ⟸ **the shine**, which is exactly the source's top-address
+coefficients (`[z^{h−1}]𝔉 = 𝔉_{h−1}`, `[z^{h−2}]𝔉 = 𝔉_{h−2}+𝔉_{h−1}` — one Lucas
+line, S115): the top-triple/bright-line extremal bookkeeping `[★ owed, over banked
+S093/S096–97]`. On `bit₁ = 1` (interference — where all excluded cosets live): the
+splitting equation **folds the member one octave** (coset part fold-invisible;
+remainder folds to a phase multiset with `ē₃(B)` already deep — the descent seed
+`[P]`) — apply `Safe(κ−1)` `[★ the descent reduction owed]`. The kill digit rides
+the same descent (one digit per octave) `[★ frame]`. The fold chain terminates at
+conductor 8 — the birth conductor — where the base refuses `[T]`. **Three arrows
+proved, two owed (★), one ledger (★★ = the shine); every mechanism appears exactly
+once; parametric in `j`; the two hard cases coincide on one stratum instead of
+multiplying.**
+
 ## 3. THE LAST MECHANISM — TIV
 
 > ### Every route of the corpus — the exit statement, the operator collapse, the dark equation, the packet recursion, the generic gap-vector route — funnels to **one gate**: a dark configuration must obtain from the `⟨3⟩`-tower the one datum the tower structurally lacks — the global antipode bit, `χ_{−2}`. By L5 it cannot assemble it; by L6 the detectors carry it; by L8–L12 the question is decided at conductor 8, where the base has already refused. **TIV-freeness — the free bit is genuinely free, and therefore must shine — is the last mechanism, and it is pinned to a finite, born-at-8, tower-transparent character.**
@@ -186,7 +205,7 @@ base = the trivial blocks, dim `2κ−1` — cross-lane match); certificates =
 regular-block coordinates (visibility + blindness derived); the flip = a transposition
 (L6 derived); the one residue — the Bockstein square (certificate evaluation = cup
 against `β(χ_{−2})`) — is finite-rank, assert-ready, folded into (ii); (ii) the
-verification pass of the queued S083–S114 symbolic identities (S111–S114 add the local
+verification pass of the queued S083–S115 symbolic identities (S111–S115 add the local
 frame: kernel-monomial exactness, the charge closed form `C_j`, the unit table, the
 dual-address ledger, the pair-depth/transparency/confinement laws, the depth–weight
 bound + extremal classification + two-coset interference, the near-extremal scan, the
