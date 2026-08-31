@@ -1214,6 +1214,22 @@ digits; **the exit**), and one open link:
 > re-verified: 176 odd image depths, never hit); banner on S053. Refuted candidates:
 > `v(e₂+1)/v(e₁)` always-2-power (32/16 exceptions). Next: derive the spectral
 > exclusion. (`notes/PRIZE_PROOF_S079_20260831.md`.)
+> **The exclusion decomposed (S080) `[T-chain + M ×2]`**: the functional frame `[T]` —
+> `[q=1] = bit_κ(σ)` (the mid-band is one binary digit of the sum), the rowspace supplies
+> every class functional, so leading-depth exclusions are span statements and parity makes
+> the dual two-horned. **The triple-run reduction `[M — universal, 544/544 + 344/344]`**:
+> `ρ₇, ρ₁₄, ρ₁₅ ∈ span{lower} + rowspace` — digit indices containing three consecutive
+> bits reduce; **no winding of any parity ever leads at 7, 14, 15** (zero in full scan;
+> 10 and 12 genuinely led). **The depth-6 dichotomy `[M — 486+58 = 544/544]`**: either
+> `ρ₆` reduces (horn A) or **the parity is captured below** (`1⃗ ∈ span{ρ₀..ρ₅} +
+> rowspace`, horn B — no odd move survives to depth 6; depth 6 is then an EVEN-SECTOR
+> spectral line: 10,788 even windings, zero odd — superselection). **⟹ the S079
+> spectral exclusion is a theorem modulo the two span laws** `[T-chain]`. Killed
+> in-round: the naive universal dual; ladder parity-quantization; the v ≠ 3,5 prediction
+> (odd windings at 3, 5 exist: 540/977). Derivation targets named: (D1) the triple-run
+> carry identity (three-addend addition pins the carry through a run; R691's cell
+> arithmetic is the d = 0 precedent); (D2) the dichotomy's state branch.
+> (`notes/PRIZE_PROOF_S080_20260831.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.
