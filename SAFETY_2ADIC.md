@@ -324,6 +324,32 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**THE CHAIN IMPROVED (S148) `[P + T/M]` — one veto, one closed form, one
+law promoted.** **THE MISMATCH LEMMA `[P]`** (the chain's single veto):
+`σ(f) = f·g`, σ depth-preserving, `f ≠ 0` ⟹ `g` a unit — one line; the
+step lemma, the cocycle laws, and all five clashes (S135/S139/S142/S144)
+are its instances. **THE SLOPE LEMMA `[P]`**: for ANY parity split of a
+cluster, the cluster condition ⟺ `∃ω ∈ 𝓔: c(a) = aω ∧ c(b) = bω` — one
+even-supported cocycle slope drives both blocks; odd-cluster corollary =
+S142's mono-parity theorem in two lines; even clusters (member branch) ⟺
+slope equality `c(a)/a = c(b)/b`, satisfiable at the fold (shifted
+clusters) ⟹ the member branch's parity forcing lives at the CURRENT
+level. **THE HALF-TURN LAW `[T ≤ 16, M ≤ 64]`** (promoted from the data):
+every phase set is half-turn closed (`S = S + h/2` ⟺ `m_S² = 0`) — every
+member is a packet with `β` odd (S125's stratum); all census families and
+the S120 mirror counterexamples verified `+h/2`-closed (S120 §3 had
+already written them as `B + \{0,h/2\}`); cheap falsifier: any phase set
+with `m_S² ≠ 0`. Consequence `[P]`: the packet's odd records lie in
+`(z^u)` ⟹ `ē₁ē₅ = 0` (wall capacity) ⟹ **`D₃(member) = c(g)² + z^u·(one
+ledger)`** — the descent toll = the cocycle squared + one wall quantum
+(base members: even toll, hand ×2 — feeding the descent dichotomy: even
+toll + Safe(κ−1) ⟹ dark members carry a quarter-relation). **THE GATE
+LADDER: half-turn law (k = 0; proof surface = the even-cluster current
+equation) → (MK) on mixed packets (equations = S145/S146) → safety(3).**
+`SAFETY_CHAIN.md` updated in place (§2 one veto, §3 slope lemma, §5 gate
+ladder, §9 status). Asserts queued: slope lemma `c ≤ 16`; half-turn law
+wider probe at h = 32; packet-toll ledger; even-toll census.
+
 **THE FAMILY EQUATIONS (S146) `[P]` — the coset⊕pair kill as a rigid
 two-system on the sign word.** The canonical mixed stratum of (MK) driven
 into the doubled frame. **THE SECTION IDENTITIES:** the signed parity coset

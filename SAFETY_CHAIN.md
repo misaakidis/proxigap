@@ -64,16 +64,20 @@ inside the calculus (and never vanishes on members: completion brightness).
 > one** (`Z^h·Z^h = 0`): there are exactly two digits, and every equation
 > splits into a fold level and one carry level. `[P, S143]`
 
-The derived vetoes, used everywhere:
+**The one veto (S148):**
 
-- **The step lemma (phase matching).** `σ_r(f) = f·\mathrm{Frob}(ω)`,
-  `f ≠ 0` ⟹ `ε(ω) = 1`: a depth-preserving image cannot equal a
-  frequency-doubled modulation unless the envelope carries no momentum.
-  `[P, S135/S143]`
-- **The cocycle ladder.** `c_{2r+1}(f) = f²σ_{2r−1}(f) + σ_{2r+1}(f)`, with
-  `ε(c) = 0` always and `v(c(f)) = v(f)` exactly for non-units — the
-  mismatch amplitudes of the record ladder, leaving `⟨3⟩` exactly at the
-  born-twisted records. `[P, S142/S143]`
+> **THE MISMATCH LEMMA.** In a local char-2 ring, `σ(f) = f·g` with `σ`
+> depth-preserving and `f ≠ 0` forces `g` to be a **unit**. *(One line:
+> `v(σf) = v(f)`; a non-unit `g` makes the right side strictly deeper or
+> zero, and zero forces `f = 0`.)* `[P, S148]`
+
+Its instances are every veto the chain uses: **the step lemma**
+(`g = \mathrm{Frob}(ω)` ⟹ `ε(ω) = 1` — phase matching; S135/S143); **the
+cocycle laws** for `c_{2r+1}(f) = f²σ_{2r−1}(f) + σ_{2r+1}(f)`
+(`c(f) = 0 ⟺ f = 0` or `f` a unit; `v(c(f)) = v(f)` for non-units; the
+ladder leaves `⟨3⟩` at the born-twisted records; S142/S143); the
+mono-parity and carry clashes (S142), the packet⊔point kill (S139), the
+step symmetry (S135), completion brightness (S144).
 
 ## 3. THE SPLIT LAWS — density, current, parity
 
@@ -88,13 +92,21 @@ cluster and `D_l := a[ē_l]_{odd} + b[ē_l]_{even}`:
 
 - `D₁ = 0`; `D₃ = a·c(b) + b·c(a)`;
   `D₅ = D₃·(ē₂T₀ + ē₂T₁) + ⟨c₅⟩`. `[P, S142/S143]`
-- **The mono-parity theorem.** A cluster satisfies the cluster condition ⟺
-  it is mono-parity: `D₃ = 0` collides (E1) against the cube ((E2) thrice) —
-  `v(c(b)) = v(b)` against a strictly deeper right side. `[P, S142]`
+- **The slope lemma (S148).** For *any* parity split of a cluster, the
+  cluster condition holds ⟺ `∃ω ∈ 𝓔`: `c(a) = a·ω` **and** `c(b) = b·ω` —
+  **one even-supported cocycle slope drives both parity blocks.** `[P]`
+- **The mono-parity theorem** is its odd-cluster corollary in two lines:
+  the unit side pins `ω = c(a)/a` with `ε(ω) = 0`, and the mismatch lemma
+  on `c(b) = bω` kills `b ≠ 0`. Mono-parity passes (`c(b)/b` is
+  automatically even-supported). `[P, S142/S148]`
+- **Even clusters (the member branch)**: slope equality
+  `c(a)a^{-1} = c(b)b^{-1}` — satisfiable at the fold (shifted clusters):
+  the member branch's parity forcing lives at the **current level**, as the
+  matching lemma requires. `[P, S148]`
 - **The carry equation.** The opposite-parity component of the exact
   equation folds to `σ₃(ḡ_p) = ḡ_p·\mathrm{Frob}(ω)` with
-  `ε(ω) = β + k` — the step lemma fires exactly when the mass arithmetic
-  makes the envelope even. `[P, S142]`
+  `ε(ω) = β + k` — the mismatch lemma fires exactly when the mass
+  arithmetic makes the envelope even. `[P, S142]`
 
 ## 4. THE MASS THEOREM `[P]` — the first full induction
 
@@ -130,6 +142,25 @@ The domain of (MK) is small and pinned: `m ≥ 10`, `m ≡ 2 \bmod 4`, mixed
 parity (mass theorem + the closed mass-6 stratum); and by the matching
 lemma, (MK) is **irreducibly a kill-digit statement** — it lives in the
 second equation of the kill equation, nowhere else.
+
+**The gate ladder (S148).** One law, true in all data, splits the gate in
+two:
+
+> **THE HALF-TURN LAW `[T ≤ 16 exhaustive, M ≤ 64]`:** every phase set is
+> half-turn closed — `S = S + h/2`, i.e. `m_S² = 0`: **every member is a
+> packet** `B ⊕ \{0, h/2\}` with `β` odd. (All three block types of the
+> census taxonomy are `+h/2`-closed; the S120 mirror-law counterexamples
+> are packets; the cheap falsifier — a phase set with `m_S² ≠ 0` — has
+> never appeared.) By the slope lemma it is *not* a fold-level fact: its
+> proof surface is the current equation on even clusters (`k ≥ 1` dies at
+> the carry digit). If proved, the packet calculus attaches to every
+> member (odd records in `(z^u)`, so `ē₁ē₅ = 0` by wall capacity and
+> **`D₃(\text{member}) = c(g)² + z^u·(\text{one ledger})`** `[P]` — the
+> descent toll is the cocycle squared plus one wall quantum), and:
+
+> **half-turn law (`k = 0`) → (MK) on mixed packets → safety(3)** — each
+> rung strictly smaller, the first supported everywhere anyone has looked,
+> the second with its equations already written (§6).
 
 ## 6. THE KILL DIGIT — the one open gate, with its equations written
 
@@ -199,11 +230,14 @@ two languages.)
 ## 9. STATUS — what stands, what is owed
 
 **Proved `[P]`** (asserts queued for the standing machine pass): the kill
-equation; the condensate formula; the engines and vetoes; the mono-parity
-theorem and carry equation; **the mass theorem**; **minimal-mass safety**;
-**the safety criterion (safety ⟺ (MK))**; the matching lemma; the
-completion identity; the `P₁` closed form; the section identities; the
-family system; the D-ladder theorem. **Verified `[T]`:** the base (h = 8
+equation; the condensate formula; the engines and **the mismatch lemma**
+(the one veto); **the slope lemma**; the mono-parity theorem and carry
+equation; **the mass theorem**; **minimal-mass safety**; **the safety
+criterion (safety ⟺ (MK))**; the matching lemma; the completion identity;
+the `P₁` closed form; the section identities; the family system; the
+packet-toll identity; the D-ladder theorem. **Measured, promotion
+pending:** the half-turn law (`[T]` exhaustive ≤ 16; `[M]` ≤ 64; proof
+surface = the even-cluster current equation). **Verified `[T]`:** the base (h = 8
 exhaustive, h = 16); the lift equivalence transport; the S109–S118
 identity queue; the census taxonomies. **Open:** **(MK) on mixed members,
 `m ≥ 10`** — equivalently, by §5, safety(3) itself; its live surfaces are
