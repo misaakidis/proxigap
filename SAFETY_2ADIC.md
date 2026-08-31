@@ -318,6 +318,23 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**The machine pass and the bright/dark dictionary (S137)** — the `(3,3)`
+finisher: trinomial solutions exist (27/63/135/249 at h = 8..64) but **the
+σ-consistency filter (`t ≡ a+b+c+d+2 mod 4`, from membership's determined
+target) empties them all: 0 realizable at four conductors** — the mechanism
+identified, uniform closure = one parity computation. The carry towers: the
+deep `m ≡ 1` states are **coset ⊔ point**, with the proved closed form
+`ē₃(A ⊔ {x}) = m_{3A} + y^x m_{2c+2H}` and depth `v = h − 2^{t+1} < h`
+(verified 42/42; predicts the measured maxima 16, 24 exactly) — **pure coset ⊔
+point is never phase `[P]`**; the point-defect collision = the bounded
+accounting of its decorations. **The entanglement dictionary** (user +
+arXiv:2112.05512, Villas-Boas et al., cite with Morris–Shore): antipodes =
+the two modes/spin; the fold's symmetric/antisymmetric combinations = the
+bright/dark collective operators (their `E^{(+)}|Ψ⟩ = 0` dark states = our
+superselected charge qubits); **the carries = the correlations between
+octaves — the tower's entanglement**: per-scale analysis is provably blind
+(S136), and the collision is entanglement accounting.
+
 **The carry ledger and the trinomial (S136)** — the odd branch (`m ≡ 1`): the
 per-level relaxation is **SAT at every conductor** (weight-1 chains) — a
 proved no-go for the naive route: **the point-defect collision lives exactly
