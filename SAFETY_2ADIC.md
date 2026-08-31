@@ -216,6 +216,21 @@ structured by the mirror. Certificates are composite (single class functionals
 cover ~25%). Next symbolic targets: derive the mirror and mass laws; exploit the
 mirror (the reflection is antipode-conjugate — TIV's configuration-side face).
 
+**The line laws (S119) `[P]`:** phase, read on the integer line, is one
+divisibility — `(1+q)^h \mid Ẽ₃` over `𝔽₂` — giving in a few lines each: **the
+spread bound** (`σ^* − σ_{\min} ≥ h`), **the diameter bound** (`x_m − x_1 ≥ h/3`
+— the pincer's archimedean jaw, elementary), **the solo-window vanishing** (in
+the `[h,2h)` regime the middle window `(σ^*−h, σ_{\min}+h)` has all counts even —
+no unique representations in the middle; unique reps confined to the edges), and
+**the companion law** (`N(σ^*−h)` odd — the top deposit's companion exists
+exactly one conductor below, S096 made a theorem). The S118 discoveries are
+pinned to two named arguments: **THE PALINDROME LEMMA** (mirror = the odd-parity
+profile `O_0` is a palindrome; forcing = unique-representation rigidity of the
+edges vs the silent middle) and **THE TOWER COLLISION** (mass: at `m ≢ 2 \bmod 4`
+the multiplier dichotomy — `\binom{m−1}{2}` and `m−2` both even iff
+`m ≡ 2 \bmod 4` — drags the member through an `h`-deep moment tower vs the
+depth–weight bound; `m ≡ 3` killed outright at rung 0).
+
 **Simplified at S116 — the massless form; corrected at S117 and S118.** Newton is purged
 (the one identity used is coincidence-sorting + Frobenius, pure boolean), and the
 source is not a separate object: **`𝔉 = E₃/2` — the half of the phase class
