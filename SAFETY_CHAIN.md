@@ -164,6 +164,25 @@ true *of packets*. The corrected ladder:
 > cluster in class `2 \bmod 4` at gap `≡ 0 \bmod 8` — derived closed-form,
 > S150); the band Diophantines remain. General `k` via the slope lemma.
 >
+**THE PARITY PINCER (S152) — the kill's master frame.** Darkness splits
+integrally: `ℤ[ζ_{2h}] = ℤ[ζ_h] ⊕ ζ·ℤ[ζ_h]` gives **(D-even)
+`e₃(U₀) + e₁(U₀)e₂(U₁) ≡ 0 mod 4`** and **(D-odd)
+`e₂(U₀)e₁(U₁) + e₃(U₁) ≡ 0 mod 4`** — records of the two parity halves,
+each itself pair-free one octave down. (MK) becomes an **induction on the
+minority-parity count `n₁`**, run inside the conductor induction (the
+criterion needs only (MK-rel): given `Safe(κ−1)`, no mixed member at `κ`
+is dark): `n₁ = 0` descends (lift); **`n₁ = 1` is DEAD** (a lone odd
+point makes (D-even) read "the even half is dark one octave down" —
+contradicting `Safe(κ−1)` outright); `n₁ = 2` doubly cornered (the even
+half's shadow must be pair-phase with second digit `h/2`-deep — the
+Frobenius-exactness gate `m(y)² ≡ m(y²) mod 4` — AND twisted-dark
+`e₃(U₀) ≡ unit·e₁(U₀) mod 4`); `n₁ ≥ 3` = the pincer (deep branch with
+heavy record-depth demands, or exact mod-4 collisions — census-taker
+strata). The `e₁`-law `[P]`: `v(e₁(V)) ≤ h−2` with equality exactly at
+full shadow (the section-word lemma as the extremal case of a general
+law). The half-turn kill machinery is absorbed; rung 1 (classification)
+retains its role.
+
 > **Rung 2 — THE KILL:** each classified family dies at the second digit.
 > **First theorem (S151): (MK) is PROVED on the entire `j = 1`
 > coset–cluster family** — all gaps, half-turn slice included, every

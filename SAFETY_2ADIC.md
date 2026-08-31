@@ -324,6 +324,37 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**THE PARITY PINCER (S152) `[P]` — the kill's master frame; the n₁ = 1
+stratum dead.** The integer parity split
+`ℤ[ζ_{2h}] = ℤ[ζ_h] ⊕ ζ·ℤ[ζ_h]` makes darkness TWO conditions: (D-even)
+`e₃(U₀) + e₁(U₀)e₂(U₁) ≡ 0 mod 4`, (D-odd)
+`e₂(U₀)e₁(U₁) + e₃(U₁) ≡ 0 mod 4` — records of the parity halves, each
+itself a pair-free configuration ONE OCTAVE DOWN (pair-freeness at 2h
+excludes the conductor-h antipodes in each half). Mono-parity ⟹ (D-odd)
+vacuous (lift-route consistency); the S151 kill = the full-shadow n₁=2
+instance; the half-turn kill machinery ABSORBED. **(MK) = induction on
+the minority count n₁, inside the conductor induction** ((MK-rel): given
+Safe(κ−1) suffices — the S144 schema accommodates). **n₁ = 1 KILLED
+[P]:** e₂(U₁) = e₃(U₁) = 0 ⟹ (D-even) says e₃(U₀) ≡ 0 mod 4 — the even
+half (mass m−1 ≥ 9, pair-free) is DARK one octave down ⟹ contradicts
+Safe(κ−1): a dark member can never have a lone minority-parity point.
+**THE e₁-LAW [P]:** v(e₁(V)) ≤ h−2 (2h-units) for every pair-free V,
+equality exactly at full shadow (S113 bound + the section-word lemma as
+extremal case). **n₁ = 2 doubly cornered [P]:** (D-odd) ⟹ v(e₂(U₀)) ≥
+3h/2 ⟹ the even half's shadow is PAIR-PHASE with second digit h/2-deep —
+equivalently the FROBENIUS-EXACTNESS GATE `m(y)² ≡ m(y²) mod 4` (new
+one-line reformulation of pair-phase; forbidden through mass 5 by S131,
+at full shadow by S151); (D-even) ⟹ TWISTED DARKNESS e₃(U₀) ≡
+∓ζ^{w₁+w₂}e₁(U₀) mod 4 (the S100–S101 twisted-first-degree shape as a
+refutation target). n₁ ≥ 3: the pincer — both-deep branch (odd half
+twisted-dark + heavy record-depth demands) or exact mod-4 collisions
+(census strata). Every stratum = records of STRICTLY SMALLER pair-free
+configs: size descent inside the conductor induction. Asserts queued:
+component split vs brute force 2h ≤ 32; e₁-law scan; n₁=1 vacuity;
+**pair-phase existence search n ≤ 64 (the cheap falsifier — to be RUN)**.
+Named next: kill n₁ = 2 (level-2 completeness + twisted darkness), the
+n₁ ≥ 3 table, the synthesis.
+
 **THE FIRST FAMILY KILL (S151) `[P]` — (MK) proved on the entire j=1
 coset–cluster family.** Rung 2's first theorem. The family system (S146,
 re-scoped to the S150 widened family) reduces to TWO congruences in
