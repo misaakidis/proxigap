@@ -318,6 +318,42 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**THE SAFETY CRITERION (S144) `[P]` — safety(3) ⟺ THE MIXED KILL.** The
+full-proof skeleton assembled: define **(MK): no mixed-parity member is ever
+dark** (at conductors `κ ≥ 4`). **THEOREM: safety(3) at every conductor ⟺
+(MK) at every conductor** — induction on the conductor: a dark member is, by
+(MK), mono-parity `S = t + 2S′`; the lift equivalence (S126, both directions)
+makes `S′` dark one octave down; the base refuses darkness exhaustively `[T]`
+(S118, h = 8 and 16). Domain of (MK), all banked: dark ⟹ phase ⟹
+`m ≡ 2 mod 4` (the mass theorem, S142); on mass 6 (MK) is **already proved**
+(every mass-6 member at `h ≥ 16` is a lift — S138 — hence mono-parity):
+**open only for `m ≥ 10`, `m ≡ 2 mod 4`, mixed parity.** Architecture in one
+line: mono-parity members descend for free; mixed members must die of the
+kill; the base refuses — the octave induction with both owed arrows
+discharged into one named forcing. **THE MATCHING LEMMA `[P]`**: running
+S142 §2 on the member branch, the phase-level current envelope has
+`ε(ω) = β + k ≡ 1` — a UNIT: phase-matched, nothing to veto (and mixed-parity
+PHASE members exist — coset⊕pair `[M/T]`): **(MK) is irreducibly a
+kill-digit statement** — the mass arithmetic flips the envelope exactly
+between the branch that dies at phase (`m ≡ 1`) and the branch that carries
+members (`m ≡ 2`). **THE COMPLETION IDENTITY `[P]`**: at conductor `2h` a
+member is a pure cluster and its completion `T^* = T ⊕ \{0,h\}` is a PACKET
+with block `T` (pair-freeness ⟺ `T` is a valid packet representative set);
+the condensate formula gives **`ē₃(T^*) = Z^h·c(m_T)`** — the completed
+member's record is the wall quantum times the S142 cocycle of its own mass
+polynomial (count identity `M^*_s = 4(M_s + M_{s+h}) + V_s`, verticals =
+the cocycle; `ē₂(T^*) = Y^h m²` checked); **completion brightness**: for
+members (`m` even) it never vanishes (step lemma) — the first exact bridge
+from the pair-free hypothesis into the cocycle calculus. Named next, in
+order: **(𝔖-split)** — the half-turn + parity closed form of the source
+`𝔖 = 𝔉 + W` (the four-term form's kill-digit analogue; machine-assist
+candidate; S124/S125 hold its coset/packet shadows) — then the kill-digit
+current equation (the S142 pattern one digit up, envelope keyed by
+`β + k` predicted), with the surgery lemmas as the in-place fallback on the
+structured mixed strata. Asserts queued: completion identity/brightness
+`h ≤ 32`; matching-lemma envelope; (𝔖-split) measurement harness; (MK)
+consistency probes.
+
 **THE GENERALIZED FRAME (S143) `[P]` — the wave equation, the condensate
 formula, the D-ladder.** The record ladder re-founded on the member's wave
 function `Φ_S(t) = Π_{x∈S}(1 + ty^x)` (`[t^j]Φ = ē_j`): **the wave equation**
