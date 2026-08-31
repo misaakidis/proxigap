@@ -318,6 +318,18 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**The leaf audit (S130) `[T ≤ 64]`** — connectivity case 1, audited: the
+decoupled criteria validated against brute force (3136/3136); **no pair-phase
+5-set exists** (gauge-exhaustive h ≤ 64 — the (5,1) case collapses to a cleaner
+standalone law, *odd-mass pair-rigidity*, before double rigidity is consulted);
+the 15 generic-branch matchings are **empty at five conductors** (h ≤ 256,
+parametric); the (4,2)/(3,3) audits are empty at h = 32, 64. **⟹ the mass-6
+lift law is exhaustive through h = 64, and with the lift equivalence:
+minimal-mass safety(3) holds through h = 64 by lift-towers over the enumerated
+base — by law + equivalence, not census.** Uniform-in-h remainder: the fifteen
+leaf systems (2-variable, pattern already empty ×5) + odd-mass pair-rigidity's
+one-page proof + the (4,2)/(3,3) uniform arguments.
+
 **The four-address lemma (S129) `[P]`** — connectivity case 1 opened: parity
 classes decouple under the phase pairing (addresses `a, a+h` share parity), so
 mixed mass-6 splits force **double rigidity** (`(5,1)`: one 5-set must be pair-
