@@ -318,6 +318,21 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**The carry ledger and the trinomial (S136)** — the odd branch (`m ≡ 1`): the
+per-level relaxation is **SAT at every conductor** (weight-1 chains) — a
+proved no-go for the naive route: **the point-defect collision lives exactly
+in the cross-level carries** (`ν̄_r = ν_r + ν_{r+d} + ε_rε_{r+d}` — second
+digits of the fold carry at the paired positions), with the slaved-decoration
+law (`c=8`: pairs slaved to the chain point, `r ≡ x+2 \bmod 4`) as the seed;
+closure = the linked carry towers (bounded, machine pass queued). The `(3,3)`
+finisher cut down by three lemmas `[P]`: **ι-equivalence** (one trinomial
+equation suffices), **the wrap lemma** (every solution has a cross term
+exactly `h`; the rest is a ≤105-system matching enumeration, branches dying
+by odd-coefficient invertibility in 2-power rings), and **parity descent**
+(parity-constrained solutions at `h` descend to general ones at `h/2` — the
+finisher reduces to a bounded small-conductor census). Both fronts now end in
+finite mechanical closures.
+
 **The step symmetry, PROVED (S135) `[P — six lines, all octaves]`** — the rung
 system collapses to one ring equation (`R_a(r) = ε_{a−2r}` ⟹
 `ε(y)ν(y²) = ē₃(E)`); the packet descent divides by `(1+y^d)` and substitutes
