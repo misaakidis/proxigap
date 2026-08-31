@@ -1877,6 +1877,55 @@ digits; **the exit**), and one open link:
 > the S138 case-tree asserts; the sum rule; P5; verification/scope. (Notes
 > `PRIZE_PROOF_S128…S140`; harnesses `experiments/s130*, s134*, s137*,
 > lit_checks*`.)
+> **THE KILL ARC (S142–S153) — consolidated block; per-round detail in the
+> notes and `SAFETY_2ADIC.md`; operative chain = `SAFETY_CHAIN.md`.**
+> **HEADLINE: THE MASS THEOREM `[P]` (S142)** — the cluster descent listed
+> open above is EXECUTED: the mono-parity theorem (cluster condition ⟺
+> mono-parity, via the cocycle proportionality `a·c(b) = b·c(a)`,
+> `c(f) = f³+σ₃f`, one depth clash), the carry equation (`σ₃(ḡ_p) =
+> ḡ_p·Frob(ω)`, `ε(ω) = β+k ≡ 0` = the `m ≡ 1 mod 4` arithmetic), the lift
+> equivalence, and the `[T]` base give: **no phase set has mass ≡ 1 mod 4 ⟹
+> every phase set has mass ≡ 2 mod 4, minimal 6 — MASS QUANTIZATION IS A
+> THEOREM** (sets exactly; `{0⁵}` is the multiset fence). Corollaries: the
+> transparency stratum is empty `[M→P]`; the ε-blindness derivation (R675,
+> §5) is now unconditional. **THE SAFETY CRITERION `[P]` (S144)**: safety(3)
+> ⟺ (MK): no mixed-parity member is dark (`κ ≥ 4`) — induction on the
+> conductor through the lift equivalence; (MK-rel) suffices (`Safe(κ−1)`
+> available); mass-6 stratum closed by the lift law. **THE KILL EQUATION
+> `[P]` (S145)**: dark ⟺ `Z^h ē₃(T) = 0 ∧ Z^h P(T) = 0` at the doubled
+> conductor, `P = ΣC(M_s,2)Y^s` (digit lemma: the second digit of a count =
+> the parity of its pairs); `P = P₁ + P₀` (shared-vertex/disjoint;
+> `|A∩B| = 2` impossible); `P₁ = m·P₂₂ + c(m) + N^{odd}` closed. **THE
+> GENERALIZED FRAME (S143)**: the wave equation
+> `tΦ′ = Φ·Σ℘^{-1}(t^iσ_i(m))`; the condensate formula
+> `Φ_P = ψ² + z^u·tψψ′` — **= §2's lift form `e₃ = w^g(C + Ψ(d))` in
+> generating-function coordinates (owned duplicate, R675 canonical)**; the
+> D-ladder (record-j cluster condition = module membership, empty at j=3).
+> **THE PARITY PINCER (S152) = §2's NODE SYSTEM READ AT THE KILL DIGIT**:
+> `ℤ[ζ_{2h}] = ℤ[ζ_h] ⊕ ζℤ[ζ_h]` splits darkness into (D-even)
+> `e₃(U₀)+e₁(U₀)e₂(U₁) ≡ 0 mod 4` ∧ (D-odd) `e₂(U₀)e₁(U₁)+e₃(U₁) ≡ 0
+> mod 4` — the phase level is the node system (I)/(II) (seventh derivation,
+> owned; R638/R673 canonical); the mod-4 integral form and the
+> **`n₁`-induction** are new. **NEW KILLS**: `n₁ = 1` dead `[P]` (a lone
+> minority point makes (D-even) read "the even half is dark one octave
+> down" — contradicts `Safe(κ−1)`); **THE SECTION-WORD LEMMA `[P]`**
+> (`d = −2[1+(ζ−1)g]/(ζ−1)`: every full-section ±1 word has `v(d) = n−1`
+> EXACT — the depth–weight instrument finally aimed at the sign-word side)
+> with the `e₁`-law (`v(e₁(V)) ≤ h−2`, equality iff full shadow); the S151
+> valuation kill of branch A (`(1±ζ^e)d² ≡ 0 mod 8` unsatisfiable — **an
+> alternative three-line certificate for the family §5½ already closes**;
+> coverage unchanged). **CORRECTIONS OWNED ×3**: S148's half-turn law
+> promoted-without-probe and REFUTED at S150 (the falsifier was in §5½ /
+> §4's branch-A definition `v₂(gap) ≥ 2` all along — **standing fence: the
+> coverage table is normative, consult before family work**); S146's
+> `ē₂(E)` intermediate; the S149 eigen-equation vindicated as the
+> classifier that found branch A from first principles. **RE-AIMED NEXT**:
+> `n₁ = 2` via the rank-one identity `e₁ ∣ e₃` (§10½ — now wired in) +
+> level-2 completeness; the reconciliation theorem ((MK) ⟺ the first-fold
+> exit — one statement, two charts); the engine lemma + odd-kernel law
+> (S046–S047) into the `n₁ ≥ 3` collision strata; the bottom-576 Kummer
+> front with the mass theorem's pruning. (Notes `PRIZE_PROOF_S142…S153`;
+> `SAFETY_CHAIN.md` = the elementary chain capstone, S147.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.

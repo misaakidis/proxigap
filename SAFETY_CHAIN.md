@@ -164,6 +164,20 @@ true *of packets*. The corrected ladder:
 > cluster in class `2 \bmod 4` at gap `≡ 0 \bmod 8` — derived closed-form,
 > S150); the band Diophantines remain. General `k` via the slope lemma.
 >
+**RECONCILIATION NOTE (S153):** `SAFETY.md` (normative) carries the
+parallel chart — the parity pincer's *phase level* is §2's node system
+(R638/R673, `[T]` all 656, canonical; this is its seventh derivation); the
+condensate formula is §2's lift form (R675) in generating-function
+coordinates; **branch A (= the `j = 1` family, `v₂(gap) ≥ 2`) was closed
+at every conductor in §5½ before S151** (the S151 valuation kill stands as
+an alternative three-line certificate); the mass theorem (S142) closes
+`SAFETY.md` §7's cluster-descent item. New here: the mod-4 integral form,
+the `n₁`-induction, the `n₁ = 1` kill, the section-word/`e₁`-law. Wired-in
+leverage from `SAFETY.md`: the rank-one identity `e₁ ∣ e₃` (every phase
+member), the engine lemma `Ψ̂(k̂) = ε·Rk`, the odd-kernel middle-band law,
+the affine system `A·b = γ+Q`, the fiber/kernel-window bookkeeping.
+**Standing fence: consult `SAFETY.md` §§2, 5½ before family work.**
+
 **THE PARITY PINCER (S152) — the kill's master frame.** Darkness splits
 integrally: `ℤ[ζ_{2h}] = ℤ[ζ_h] ⊕ ζ·ℤ[ζ_h]` gives **(D-even)
 `e₃(U₀) + e₁(U₀)e₂(U₁) ≡ 0 mod 4`** and **(D-odd)
