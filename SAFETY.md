@@ -1734,6 +1734,34 @@ digits; **the exit**), and one open link:
 > the split-place reading of the same character (one character, two faces: ramified
 > gauge = safety, split certificate = O3). Generalization uniform in `j`.
 > (`SAFETY_2ADIC.md`, repo root.)
+> **The Ext ledger (S109) `[P ×4]` — honest condition (i) discharged**: the filtered
+> category pinned (filtered `𝔽₂[G]`-modules, trivial graded action — L1 categorical);
+> **THE PANEL THEOREM**: `G² = {a ≡ 1 mod 8}` (above conductor 8 = exactly the
+> squares) ⟹ `Hom(G,𝔽₂) = {1, χ_{−1}, χ₂, χ_{−2}}` — **every 𝔽₂-extension datum in
+> the tower, at every level, is one of the three conductor-8 characters; inflation is
+> an identity, not an argument** (L8 + L9 = the two halves of `G² = 1+8ℤ₂`; the panel
+> is κ-independent; the half-turn `3^{2^{κ−2}}` is a square ⟹ panel-invisible — the
+> kill's break glues with no twist). **THE COORDINATE THEOREM**: in `G = ⟨−1⟩×⟨3⟩`,
+> **`χ_{−2} = t`, the antipode coordinate** — the unique character killing the whole
+> sampler; `ker(res to ⟨3⟩) = ⟨χ_{−2}⟩`, and the sampler conflates `χ_{−1} ≡ χ₂`:
+> **the sampler sees a rank-1 quotient of the panel and is structurally blind to
+> exactly the TIV line** (corestriction ×2 = 0 — no ⟨3⟩-equivariant construction can
+> produce or cancel a `t`-component). **THE GLUING COCYCLE**: adjacent digit planes
+> glue by `class(F^i/F^{i+2}) = i·χ_{−1}` — derived from `u_a ≡ 1 − C(a,2)π` and
+> S094's `C(a,2) ≡ bit₁(a)`, **the moment identity IS the ladder's cocycle**; `χ₂` and
+> `χ_{−2}` never appear in local glue (they live at half-octave/octave scale — `√±2`
+> at depth `h/2`): TIV is not a local ladder datum. **THE BOCKSTEIN**: `β(χ₂) = 0`
+> (κ ≥ 3), `β(χ_{−1}) = β(χ_{−2}) = χ_{−2}∪χ_{−2}` ⟹ `ker β = ⟨χ₂⟩` (**phase rides
+> free = the β-free direction is the character of √2**), `im β = ⟨β(χ_{−2})⟩`
+> one-dimensional (**the kill charges only TIV²**); birth-octave anomaly: at κ = 2
+> even `χ₂` pays (`β(u) = u²`), at κ = 1 no TIV line — **the enumerated base's
+> boundary is where the Bockstein table changes, derived**. Two-Bocksteins frame
+> (coefficient β vs ×2 = shift-by-h; "one digit per octave" as their commutation)
+> `[P-frame, queued]`. **Remaining, narrower than before: (i′) THE DICTIONARY
+> (pairing lemma)** — configuration ↦ class, certificate = cocycle, evaluation = cup
+> against `β(χ_{−2})`, the `−2/3` twist = the `χ_{−2}`-twist — the last unwritten
+> arrow; + (ii) verification pass (now S083–S109), (iii) member scope.
+> `SAFETY_2ADIC.md` L11/§3 updated. (`notes/PRIZE_PROOF_S109_20260831.md`.)
 > Row-parity mechanism fence (S044): NOT a `σ_{n+1}` eigenvalue split (S030 retraction);
 > live candidates: ORCH Theorem 41 `[P]` (Newton parity, scope-match to the sieve owed) and
 > CHAIN_PAPER 68b's gate parity via Lucas on the sieve.

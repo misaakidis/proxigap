@@ -80,7 +80,15 @@ level; `σ₃(i) = −i` uniformly; the tower above 8 fixes it. The charge does 
 **L11 — Functoriality (inflation–restriction).** The subgroup above conductor 8 fixes
 the charge and lies in `\ker χ_{−2}`, so the obstruction's χ-component restricts
 trivially and is **inflated from `(ℤ/8)^×`: TIV-freeness is a conductor-8 statement.**
-`[P — mechanism-complete; Ext-bookkeeping owed, S107]`
+The Ext-bookkeeping is delivered (S109, the Ext ledger): above conductor 8 is exactly
+the squares, so `Hom(G,𝔽₂) = \{1, χ_{−1}, χ_2, χ_{−2}\}` — the whole extension panel
+is conductor-8, at every level (inflation is an identity, not an argument); `χ_{−2}`
+is the antipode coordinate in the sampler splitting, with
+`\ker(\mathrm{res}_{⟨3⟩}) = ⟨χ_{−2}⟩` (the sampler is structurally `t`-blind); the
+ladder's local glue is `i·χ_{−1}` (S094's `\binom{c}{2} ≡ \mathrm{bit}_1(c)` is the
+cocycle); and the Bockstein has `\ker β = ⟨χ_2⟩` (phase rides free),
+`\mathrm{im}\,β = ⟨β(χ_{−2})⟩` (the kill charges only TIV²). The base boundary is
+where the Bockstein table changes (birth-octave anomaly). `[P, S107 + S109]`
 
 **L12 — The base.** The conductor-8 layer lies inside the enumerated base `[T]`: the
 bit shines at its birth level, and transparency carries the shining up the tower.
@@ -90,10 +98,15 @@ bit shines at its birth level, and transparency carries the shining up the tower
 
 > ### Every route of the corpus — the exit statement, the operator collapse, the dark equation, the packet recursion, the generic gap-vector route — funnels to **one gate**: a dark configuration must obtain from the `⟨3⟩`-tower the one datum the tower structurally lacks — the global antipode bit, `χ_{−2}`. By L5 it cannot assemble it; by L6 the detectors carry it; by L8–L12 the question is decided at conductor 8, where the base has already refused. **TIV-freeness — the free bit is genuinely free, and therefore must shine — is the last mechanism, and it is pinned to a finite, born-at-8, tower-transparent character.**
 
-**Honest conditions (all named, none mathematical-mechanism):** (i) the Ext-bookkeeping
-of L11's χ-component (the filtered sense of L1); (ii) the verification pass of the
-queued S083–S107 symbolic identities; (iii) the member-scope quantifier pinned to
-`THE_PROTOCOL`'s statement. Until these: **safety(3) is not proved.**
+**Honest conditions (all named, none mathematical-mechanism):** (i) ~~the
+Ext-bookkeeping of L11's χ-component~~ **discharged S109** — replaced by the narrower
+**(i′) THE DICTIONARY (pairing lemma)**: the morphism from the configuration side to
+the cohomological side — certificate = cocycle, certificate evaluation = the
+cup/Bockstein pairing against `β(χ_{−2})`, the `−2/3` twist = the `χ_{−2}`-twist
+(frame fully identified S071/S104–105/S109 §6; the arrow itself unwritten); (ii) the
+verification pass of the queued S083–S109 symbolic identities; (iii) the member-scope
+quantifier pinned to `THE_PROTOCOL`'s statement. Until these: **safety(3) is not
+proved.**
 
 ## 4. THE TIV-CERTIFICATE FOR THE PRIME (O3)
 
@@ -120,4 +133,5 @@ induction uniform).
 assembly `S103`; synthesis chain through `SYNTHESIS_THE_DARK_STATE`. **Safety(3) is
 not proved; the prize is not proved. The chain is twelve mechanisms and one gate; the
 gate is one character; the character was born small enough to be counted — and the
-counting is already done. What remains is bookkeeping, verification, and scope.**
+counting is already done. What remains is one dictionary lemma, verification, and
+scope (the bookkeeping was paid at S109).**

@@ -1,6 +1,6 @@
 # PRIZE_GRAPH — the authoritative dependency graph of the prize
 
-**2026-08-30, S039 (Wave 0 of the prove-the-prize campaign); last updated 2026-08-31, S108.**
+**2026-08-30, S039 (Wave 0 of the prove-the-prize campaign); last updated 2026-08-31, S109.**
 One graph, every edge with a status and an anchor; the three phrasings of the safety gap
 reconciled into one canonical open list. **Reading rule inherited from CHAIN.md: a later
 statement always wins.** Document dates: CHAIN_PAPER 2026-08-23 · CHAIN rev (s) 2026-08-24 ·
@@ -45,10 +45,14 @@ PRIZE  (both challenges, two-sided, ε* = 2^{−128})
 │   │   │    gapped locator (§4); fold transfer (§5); pin-or-pay (§6, derived R533);
 │   │   │    slack law/corner/overshoot (§7); gate laws (§8); census base c = log₂3/2 (R532);
 │   │   │    list-follows-MCA (R536: "MCA pays a−1, the list pays a"; DEEP free)
-│   │   ├─ SAFETY(3) over ℤ: e₃(U) ≠ 0 for pair-free U .......... OPEN (O1) — the exit
+│   │   ├─ SAFETY(3) over ℤ: e₃(U) ≠ 0 for pair-free U .......... OPEN (O1) — the gate
 │   │   │    ├─ two-digit reduction, elementary form, induction/transport ... [T]
 │   │   │    ├─ protocol: completeness/rigidity [T]; binding ⟸ exit
-│   │   │    └─ THE EXIT THEOREM [C]: every phase member has fold^j(F) ∉ L_j
+│   │   │    ├─ the chain: SAFETY_2ADIC.md — twelve mechanisms + ONE GATE
+│   │   │    │    (TIV-freeness of χ₋₂, conductor 8, decided in the [T-enum] base;
+│   │   │    │     Ext-bookkeeping delivered S109 — panel/coordinate/Bockstein)
+│   │   │    └─ OPEN remainder [C]: (i′) the dictionary/pairing lemma (S109 §6)
+│   │   │         + (V) verification pass S083–S109 + member scope
 │   │   ├─ THE UNIFORM BOUND (per-line → all lines) ............. OPEN (O2)
 │   │   │    (THE_PROOF §11.3 target (B), section-free; = CHAIN_PAPER 69's lossy
 │   │   │     wide-stratum spread; K6's image data is the evidence base)
@@ -102,7 +106,10 @@ operative statement of the distance.
    no two elements `h` apart, the triple-sum count is not `h`-periodic (mod 4).*
 
 Three proved, one open; no ring, valuation, fold, family, or protocol appears in any
-statement — those are instruments for proving (4), not part of it. Paper-phase note: lead the
+statement — those are instruments for proving (4), not part of it. *Status of (4) after
+S109: reduced to `SAFETY_2ADIC.md`'s twelve-mechanism chain + one gate (TIV-freeness of
+the conductor-8 character `χ₋₂`), with the open remainder the dictionary/pairing lemma,
+the verification pass, and the member-scope quantifier — see the O1 row.* Paper-phase note: lead the
 budget derivation with **B141's census-free accounting** (`a*−1 = n/log₂|𝔽|` — horizon-only
 freedom vs one field element per gap condition), the corpus's most elegant asset, currently
 buried as a confirmation.
@@ -111,9 +118,9 @@ buried as a confirmation.
 
 | id | statement | owner wave | shape |
 |---|---|---|---|
-| **O1** | the exit theorem — safety(3) over ℤ | Waves 1–3 | **state after S044–S071**: `E ⟺` γ-lemma + folded carry law (S044); three bands (S045); engine lemma, base `[T-enum]` two conductors (S047–48); **level 0 + gap-level theorem close 76% `[T]`** (S052–53); certificate theory complete (twist `−2/3`, dichotomy, source lattice, S061–64); transport = visibility filtration (S069–70); **S071 wave equation** (verified `[T]` S075): absorption = two-component block system (digit 0 `Ψ`, digit 1 `Θ`/Kummer), `R = 𝒞(k)` closed form, certificate recursion; **S075 stratification**: containment/disjointness laws hold on `e₁ ≠ 0`, fail on doubled (`Ψ = Θ`) — favorably (exceptions shadow-detected); **S076–78**: containment/bound-state derived-then-demoted; THE ONE RULER `[T]` (gap sequence hereditary; scaffolding = depth filtration of one gap vector); **S083–S088 the analytic re-foundation**: Lucas basis (three bands = three coordinate blocks), master equation (winding = quadratic form in up-set counts), descent lemma `[P]` (kill-failure ⟹ shadow phase, multiset-general — doubled scoping DISSOLVED), spin cube + ANF ladder (degree 3, mod 16 sees all; exit theorem in 3 lines), collision locus classified (carry state ↔ ANF degree); **S095–S103 the collapse and the assembly**: safety ⟺ ONE operator congruence (`Ψ(E₁) ≢ 2Ψ(G)` mod 4, the no-self-halving law) ⟺ the elementary form (circle closed); rotation rigidity + symmetry ban (full cosets totally dark, exactly pair-forbidden — the hypothesis's raison d'être); spin-coset q-binomial calculus (single cosets bright; only equal-size packets survive); twisted family + weight flow + cone + degree collapse (j=3 → twisted j=1); ramification ladder (the shells = the breaks; the deepest break = the half-turn ∈ ⟨3⟩; TIV = the antipode's class — the comma); **THE ASSEMBLY (S103): safety(3) holds modulo (G) THE TIV-FREENESS GATE (the norm gate — next arc) + (V) the verification pass** — every route funnels to one door; base `[T-enum]` |
+| **O1** | safety(3) over ℤ — the gate | Waves 1–3 | **state after S109** (history: SAFETY §7 + the synthesis chain through THE ONE CHARACTER; the S044–S103 instrument stack is banked there, not here): safety ⟺ ONE operator congruence (`Ψ(E₁) ≢ 2Ψ(G)` mod 4, the no-self-halving law) ⟺ the elementary form — circle closed (S097); the operative chain = **`SAFETY_2ADIC.md`: twelve mechanisms + one gate** — TIV-freeness of **`χ₋₂`** (TIV = the quadratic character of −2 = the antipode coordinate of the sampler splitting; conductor 8; decided in the `[T-enum]` base, transparent above); **Ext-bookkeeping delivered (S109, the Ext ledger)**: the panel theorem (`G² = {a ≡ 1 mod 8}` ⟹ the whole 𝔽₂-extension panel = the three conductor-8 characters — inflation is an identity), the coordinate theorem (`ker(res to ⟨3⟩) = ⟨χ₋₂⟩` — the sampler structurally TIV-blind), the gluing cocycle (`i·χ₋₁`; S094's `C(a,2) ≡ bit₁(a)` is the ladder's glue), the Bockstein (`ker β = ⟨χ₂⟩` = phase rides free; `im β = ⟨β(χ₋₂)⟩` — the kill charges only TIV²; the base boundary = where the Bockstein table changes); **OPEN remainder `[C]`: (i′) the dictionary/pairing lemma (configuration ↦ class; certificate = cocycle; evaluation = cup against `β(χ₋₂)`; the `−2/3` twist = the `χ₋₂`-twist) + (V) the verification pass S083–S109 + the member-scope quantifier** |
 | **O2** | section-free uniform bound, lossy wide-stratum form | Wave 4 | counting with ~60 bits headroom; pushdown/stratum machinery |
-| **O3** | cleanness/TIV at the named prime | Wave 5 | finite per prime; dichotomy + computation; structured-instance fence |
+| **O3** | cleanness/TIV at the named prime | Wave 5 | finite per prime; dichotomy + computation; structured-instance fence; **= the split-prime face of `χ₋₂`** (S104; SAFETY_2ADIC §4: Goldilocks `≡ 1 mod 8` splits the field of the free bit — ramified gauge = safety, split certificate = O3; the certificate is unchanged as a computation) |
 | **O4** | ★ distinctness at the named prime | Wave 5 | instant per menu prime (Goldilocks: `r = 8`-family); else N₂-certificate |
 | **O5** | the menu (a*(ρ) rows; ρ=1/16 fix; ρ=½ hypothesis; intermediate rungs) | Wave 5 | bookkeeping + attack instantiations |
 | **O6** | list side: interleaving (K5) [+ K4 absorption check] | Wave 5 | write-out + one verification gate |
@@ -160,4 +167,5 @@ every "done". LANDING's fates table: the conjectures this prize lives under were
 their strong forms — the two-sided answer is the only citable form.
 
 **Safety(3) is not proved; the prize is not proved.** This graph says exactly what remains:
-O1–O6, with O1 the mathematics, O2 the counting, O3–O6 finite or bookkeeping.
+O1–O6 — O1 reduced to one dictionary lemma + verification + scope (`SAFETY_2ADIC.md`, S109),
+O2 the counting, O3–O6 finite or bookkeeping.
