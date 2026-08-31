@@ -318,6 +318,20 @@ shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
 `h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
 surgery next.
 
+**The step symmetry, PROVED (S135) `[P — six lines, all octaves]`** — the rung
+system collapses to one ring equation (`R_a(r) = ε_{a−2r}` ⟹
+`ε(y)ν(y²) = ē₃(E)`); the packet descent divides by `(1+y^d)` and substitutes
+`ω = ν̃ + m₀`, giving **`m₀·ω(y²) = σ₃(m₀)` with `ω` of even mass** — and the
+clash (the sampler preserves depth, Frobenius doubles it ⟹ `ω̃` must be a
+unit ⟹ odd mass) kills every `ε ≠ 0`, uniformly in the conductor
+(machine-matched 15/255/65,535). **⟹ THE EVEN-BRANCH MASS THEOREM `[P]`: no
+nonempty phase SET has mass `≡ 0 mod 4`; a phase MULTISET of such mass is
+exactly a doubled multiset** (induction: base 4 `[P]` + the lemma; multiset
+scoping clean). Mass quantization = `m ≡ 3` dead (rung 0) + `m ≡ 0` dead
+(this round) + the **point-defect collision** (`m ≡ 1`, last piece) + the
+member branch `m ≡ 2`. The lemma's engine is the gate in miniature: a sampler
+coboundary that no even-mass Frobenius image can match.
+
 **The octave step (S134) `[T ×3 octaves + P]`** — the ladder mechanized: rungs
 `0..2^j−1` ⟺ fold-multiset phase at conductor `2^j`, affine in the second
 digits `ν` given the parities `ε` (each rung block = one finite linear-algebra
