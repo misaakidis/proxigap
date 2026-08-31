@@ -301,6 +301,23 @@ image-side quotient (columns deform by coherent-line torsion only —
 half-computed). Next moves: packet surgery (S100 recursion), lift surgery
 (Frobenius transport).
 
+**The packet surgery (S125) `[P mod two ledgers]`** — move 2, exact: for
+`S = B ⊕ \{0, h/2\}` (`β = |B|` odd), the type split gives
+`T_a(S) = 4(T^B_a + T^B_{a−u}) + Q_a + Q_{a−u}` — **the cubic layer is
+invisible mod 4 and the packet's whole two-digit content is the pair-collision
+function `Q(b,b') = 2b+b'`** (the degree collapse as an equation; phase ⟺ `Q̄`
+`u`-periodic); **the carry descent**: every `B`-triple deposits odd wrap parity
+at both landing addresses ⟹ the carry channel carries `B`'s folded triple
+parity at conductor `h/2` — **one degree per octave** (count channel drops a
+degree, carry channel drops an octave); **the mass side derived**:
+`Ē₁ = z^{h/2}m_B`, `Ē₂ = y^{h/2}m_B²` exact ⟹ `d_1 = h/2` and
+`d_2 = v(1 + y^{h/2}m_B²)` — **S121's spectroscopy reproduced exactly**
+(including `d_2 = h−2` = the Sidon block); **the vertical gauge**: occupied
+columns pair with differences `z^{h/2}·(⋯)` — the packet halves the effective
+shallow rank. Index flow: `ι(S) →` (`Q`-data of `B`, `B`'s fold-phase at
+`h/2`), floors separated at depth `h/2`. Two moves of three now cut; lift
+surgery next.
+
 **Simplified at S116 — the massless form; corrected at S117 and S118.** Newton is purged
 (the one identity used is coincidence-sorting + Frobenius, pure boolean), and the
 source is not a separate object: **`𝔉 = E₃/2` — the half of the phase class
