@@ -205,16 +205,22 @@ and h=32**, transparency, the ultrametric, the ideal structure, the ℤ-identity
 base safety re-verified (no dark pair-free at h=8 exhaustive/h=16). **Measured
 correction: the dark equation's source is `𝔖 = 𝔉 + W`** (`W` = wrap/carry
 parity; the `W`-less form fails on 32/297 phase configs) — *half-count plus
-carry*, exactly the R lane's certificate content. **Two new measured laws
-`[M, S118]`** (h=8 exhaustive, h=16 284/284, zero violations): **THE MIRROR LAW**
-— every phase shadow set is reflection-symmetric (`∃c: S = c−S`; the kernel of
-`Ψ̄|_{M_S}` is spanned by reflection pairs, dim 3 or 5; the center = the anchor,
-materialized) — and **MASS QUANTIZATION** — every phase shadow set has
-`|S| ≡ 2 \bmod 4`: **the transparency stratum is empty of phase set-members**;
-the induction's sort branch collapses onto the interference stratum, now
-structured by the mirror. Certificates are composite (single class functionals
-cover ~25%). Next symbolic targets: derive the mirror and mass laws; exploit the
-mirror (the reflection is antipode-conjugate — TIV's configuration-side face).
+carry*, exactly the R lane's certificate content. **Two measured laws `[M, S118]`, one rescoped at S120:** ~~the mirror law~~ —
+**holds `h ≤ 16` only; REFUTED at h=32** (centerless members exist: unions of
+mirror blocks with distinct centers — affine cubes ∪ half-turn pairs; S120) —
+and **MASS QUANTIZATION** — every phase shadow set has `|S| ≡ 2 \bmod 4`,
+**robust at h=32 across all probes**: the transparency stratum is empty of phase
+set-members; the induction's sort branch collapses onto the interference
+stratum. **The corrected structure (S120, `[M-frame]`): THE BLOCK DECOMPOSITION**
+— every observed member is a union of centrally-symmetric blocks of three
+corpus-known types: **lifts** (h=32 `m=6` exhaustive: exactly the affine
+Frobenius lifts of the h=8 members — the lift law), **packets**
+(`B + \{0,h/2\}`, S099–100's antipodal-pair packets, measured in the wild), and
+**parity-coset blocks** (S114) — the octave induction's branch structure, now
+three-branched, as measured taxonomy. Complete h=16 census: **40 members, four
+families** (exhaustive). Certificates are composite (single class functionals
+cover ~25%). Targets: the tower collision (mass derivation); the block
+classification (h=64 probe first — probe-before-prove, twice vindicated).
 
 **The line laws (S119) `[P]`:** phase, read on the integer line, is one
 divisibility — `(1+q)^h \mid Ẽ₃` over `𝔽₂` — giving in a few lines each: **the
