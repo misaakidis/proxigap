@@ -1,6 +1,14 @@
 # THE_BOOLEAN_CHART
 ### The safety record in ANF: no QFT in characteristic two, the Möbius transform *is* the depth chart, the ultrametric energy, the fold identity in three lines — and one measured law that empties half of the pincer's induction
 
+> **RECONCILIATION (O007–O008), read before extending this document.** This lane's
+> *kill apparatus* is `SAFETY.md` §4 (the Gaussian spine, S001) and §5 (the ε and
+> Depth certificates), independently re-derived here — not new. What stands as the
+> lane's own is the **chart**: the Möbius/up-set transform as the depth chart (§2),
+> the ultrametric energy `Δ` (§3), the fold identity (§4), the ANF census (§5), and
+> §§6–7's measured laws. **O008 is the lane's one new theorem**: the spine's
+> solution set is a *group* and the ε bit is a *character* of it
+> (`notes/SYNTHESIS_THE_SESSION_20260901.md` §2).
 **2026-09-01, O lane, round O001.** `SAFETY.md` is the normative statement,
 `SAFETY_CHAIN.md` the operative chain, `SAFETY_2ADIC.md` the mechanism ledger,
 `THE_FOLD.md` the fold's own laws. **This document opens the O lane: the same
