@@ -123,4 +123,10 @@ measurement. §3's `[M]` items carry their own scopes. Clearing the two bits is
 **necessary** for darkness, never sufficient. The `h=32` non-packet middle masses
 remain unenumerated.
 
+> **FORWARD (O009, `notes/PRIZE_PROOF_O009_20260901.md`):** the minimal object is now
+> described — `𝒦_g = ℤ/g × (ℤ/2)^{r}`, `r = 2(\log_2 g − 2)`; `b₀` is a linear form and
+> **`b₁` is a quadratic form with symplectic polarization** (the Arf/Brown setting, now
+> live); the certificates' residue is `g(2^{r−2}−1)` = 0, 8, 48, 480, 4032. §6's open
+> question — *is `b₁` a class function?* — is answered: it is quadratic, not linear.
+
 **Safety(3) is not proved; the prize is not proved.**
