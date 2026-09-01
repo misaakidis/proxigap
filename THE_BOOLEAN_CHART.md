@@ -426,10 +426,27 @@ The antipode **fixes 12** and **pairs 8** → **four free-bit doublets**, and
 
 > ### **AND IT IS THE ONLY CULPRIT.** Across the 16 isometry orbits the firing set takes **16 distinct values** — every fibre has size 1. The firing set is a **complete invariant of the orbit**, so the certificate's entire blindness is the antipode. **Nothing else collapses.**
 
-*Flagged, not claimed:* `Δ(S)` also takes exactly **16** values on the 656 (§3) —
-same count as the orbits and as the firing set. **Identity not verified.** Likewise
-three separate 240s (half-turn · `v(e₁) = h/2` · colliding difference `h/2`) —
-**set identity not verified.**
+**BOTH FLAGS NOW CHECKED (O021), and both are identities:**
+
+> ### `Δ` **is a second complete invariant.** The ultrametric energy of §3 — a phase-level invariant defined at O001 — is constant on each of the 16 isometry orbits, takes 16 distinct values, and satisfies `Δ(S) = Δ(−S)` on **656/656**.
+
+So the certificate's blindness to TIV is **not an artefact of the certificate**: an
+independently defined, much simpler invariant has the *same fibres* and the *same
+blindness*.
+
+> ### The three 240s are **one set** `[T]`: `S + h/2 = S` ⟺ `v(e₁(S)) = h/2` ⟺ the colliding pair sits at `h/2` — and the untwisted probe fires **exactly** on it (240/240).
+
+Hence O013's **resonance class**, O017's **syzygy-difference class** and §13's
+**TIV-carrying locus** are the same 240 members. And the domain result sharpens to
+an SPT statement: all **416** non-half-turn members are **achiral mod `⟨3⟩`**
+(416/416), so **chirality occurs only on the half-turn locus** — the half-turn is
+the *protecting* symmetry.
+
+*Withdrawn (O021):* I claimed the certificate algebra's *"commutant is exactly
+`⟨−1⟩`"* and read a tension with Evans/Frigerio's *"no dark state ⟺ trivial
+commutant"*. That was an **over-transfer** — their commutant is an operator algebra,
+this is a permutation group and its orbits. The defensible statement is about
+**fibres**, above.
 
 ## 14. WHAT IS OPEN
 
