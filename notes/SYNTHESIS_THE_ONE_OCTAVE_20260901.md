@@ -1,5 +1,10 @@
 # SYNTHESIS — THE ONE OCTAVE (O008 → O016)
 
+> **SUBORDINATE TO `THE_BOOLEAN_CHART.md`** — the O lane's canonical document,
+> current through O018. Where this note and the chart disagree, **the chart wins**.
+> This note is kept as the running statement for its own arc.
+
+
 **2026-09-01, O lane.** This is the lane's **single statement** for rounds
 O008–O016. It supersedes nothing normative; `notes/SYNTHESIS_THE_SESSION_20260901.md`
 (S155 → O008) remains the statement for the earlier arc, and this note continues
