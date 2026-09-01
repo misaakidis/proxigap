@@ -416,6 +416,10 @@ subgroups; TIV is the direction on which both are blind.**
 The antipode **fixes 12** and **pairs 8** → **four free-bit doublets**, and
 `firing(S) = firing(−S)` on **656/656**.
 
+> **`[C]` S059 banks the formula already** (*"the tripling flow is achiral and its
+> orbits are chiral-paired"*, *"chirality is invisible mod 2"*, `[T, 2498/2498]`).
+> What is the O lane's own is the exact count, the domain, and the completeness.
+
 > ### **THE FORMULA.** `TIV(S)` = the **chirality** of `S`'s cyclic gap word modulo `⟨3⟩` — the antipode reverses the word (4/4), and a doublet is a member whose reversal is not `⟨3⟩`-equivalent to the original.
 
 > ### **THE DOMAIN.** All **128** members carrying the free bit satisfy `S + h/2 = S`. Of the 240 half-turn-symmetric members, **128 are chiral and 112 achiral** — the symmetry is **necessary, not sufficient**. (L4: the deepest break *is* the half-turn, `⟨3⟩`'s own involution, with the antipode outside.)
