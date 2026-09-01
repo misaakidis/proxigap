@@ -287,9 +287,9 @@ if __name__ == "__main__":
 # ---------------------------------------------------------------------------
 # 7. THE FALSIFIER for the even-split law: targeted search over n0 ODD.
 #    Run with `python3 experiments/o001_boolean_chart.py --falsify [budget]`.
-#    Recorded in THE_BOOLEAN_CHART.md 6: h=8,16 exhaustive (the census is the
-#    search, 0 hits); h=32 -> 1,070,444 targeted shadows, 0 phase, against a
-#    control rate of 400/82,491 = 0.48% (expected ~5,200 if the law were false).
+#    Recorded in THE_BOOLEAN_CHART.md 6: h=8,16 exhaustive (0 of 8,128 at h=16);
+#    h=32 -> 1,428,051 targeted, 0 phase vs control 871/200,000 = 0.436% (~6,219
+#    expected); h=64 -> 880,235 targeted, 0 phase vs control 222/200,000 (~977).
 # ---------------------------------------------------------------------------
 def falsify(kappa, budget, seed=31):
     h = 2 ** kappa

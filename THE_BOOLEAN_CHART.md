@@ -163,14 +163,18 @@ campaign three retractions; this is the probe)*. Targeted search over exactly
 what the law forbids — shadows with `n₀` **odd**, `m ≥ 6`, `m ≡ 2 \bmod 4` — with
 the unrestricted control rate priced beside it:
 
-| conductor | targeted shadows tested | phase found | expected if the law were false |
+| conductor | targeted shadows | phase found | expected if the law were false |
 |---|---|---|---|
-| 8, 16 | **exhaustive** (the census is the search) | **0** | 4 / 40 |
-| 32 | 1,070,444 | **0** | `≈ 5{,}200` (control: `400/82{,}491 = 0.48\%` of unrestricted shadows are phase) |
+| 8, 16 | **exhaustive** (8,128 at `h=16`) | **0** | — *(coverage, not evidence)* |
+| 32 | 1,428,051 | **0** | `≈ 6{,}219` (control `871/200{,}000 = 0.436\%`) |
+| 64 | 880,235 | **0** | `≈ 977` (control `222/200{,}000 = 0.111\%`) |
 
-Zero against an expected five thousand. That is the law holding under adversarial
-sampling at the first conductor past exhaustive reach — **evidence, not a
-theorem**; §6's last paragraph says exactly where the proof is missing.
+**Calibration against our own track record.** The mirror law died at `h = 32`
+(S120) and the half-turn law at `h = 16` (S150) — each at the first conductor
+past its evidence base. This law is exhaustive through `h = 16` and has a clean
+`h = 64` run behind it: a materially better position than either had when it was
+promoted, and **still `[M]`**. §6's last paragraph says exactly where the proof
+is missing.
 
 **What it would buy, and what it costs.** `S152` runs (MK) as an induction on the
 minority count `n₁` and banks `n₁ = 1` as dead. If the even-split law holds then
