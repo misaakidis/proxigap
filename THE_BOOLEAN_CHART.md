@@ -1,4 +1,11 @@
 # THE_BOOLEAN_CHART
+
+> ### **CORRECTION (O024).** Darkness is **invariant under the full isometry
+> group** (the target's turn anomaly is a gauge term, 656/656). So the
+> certificate's blindness to the antipode is **correct behaviour**, not a gap,
+> and the object called TIV in this note is a **symmetry**, not the corpus's TIV
+> (whose seat is the **sign word**). The measurements stand; the TIV label and
+> the "culprit" reading come off. See `notes/PRIZE_PROOF_O024_20260901.md`.
 ### The safety record in ANF: no QFT in characteristic two, the Möbius transform *is* the depth chart, the ultrametric energy, the fold identity in three lines — and one measured law that empties half of the pincer's induction
 
 > ### **THIS IS THE O LANE'S CANONICAL DOCUMENT.** Current through **O018**.
