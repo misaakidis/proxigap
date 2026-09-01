@@ -194,7 +194,64 @@ and by Lucas (`\binom{x}{3}` odd ⟺ `x ≡ 3`, `\binom{x}{2}` odd ⟺ `x ≡ 2,
 so rung 0 does not force the law, and any proof must come from deeper `w`-digits
 of `A` and `B`. That is the named next target of this lane.
 
-## 7. Fences
+## 7. THE DIGIT TOWER `[T]` *(O002)* — what the `w`-digits are, and what generates them
+
+§4 leaves phase as *"all `w`-digits of `A` and `B` vanish below `w^{h/2}`"*. Those
+digits are not an unstructured list.
+
+> ### **THE LOCALIZATION THEOREM `[T]`.** `\mathrm{digit}_i = \#\{\text{triples of }T : (a{+}b{+}c \bmod 2h) ⊇ i\} \bmod 2`, and it depends **only** on the occupancy of the residue classes mod `2^{\mathrm{bitlen}(i)}`.
+> *(Immediate: `i < 2^t` constrains only bits `< t`, and a sum's bits below `t`
+> depend only on the summands mod `2^t`. Verified, 2700 checks, `κ = 3,4,5`.)*
+
+**The digits climb the 2-adic tree, one level per bit of `i`** — digit 0 reads the
+mass, digits `< 2` read the parity split `(n_0,n_1)`, digits `< 4` the four
+classes mod 4, digits `< 2^t` the tree at depth `t` — and phase is the whole tree
+down to depth `κ`. And the tower has a generator: the fold of §4, run on the
+whole record vector rather than on `e₃` alone.
+
+> ### **THE RECORD-VECTOR FOLD `[T]`.** With `U` = evens halved, `V` = (odds−1) halved, `e_k(X) = A_k(z²) + (1+z)B_k(z²)` for `k = 1,2,3`:
+> | `k` | `A_k` | `B_k` |
+> |---|---|---|
+> | 1 | `ē₁(U)` | `ē₁(V)` |
+> | 2 | `ē₂(U) + (1{+}w)ē₂(V)` | `ē₁(U)ē₁(V)` |
+> | 3 | `ē₃(U) + (1{+}w)ē₂(V)ē₁(U)` | `ē₁(V)ē₂(U) + (1{+}w)ē₃(V)` |
+> *(Exact; 3600 checks, `κ = 2,3,4`, zero failures.)*
+
+`k = 3` is §4's identity; `k = 1,2` are what closes the recursion. **The digits
+are this one map iterated**: at depth `t` the state is the record vector of the
+`2^t` residue classes, coupled by `(1+w)` twists. Explicitly at the bottom, with
+`n_0,n_1` the half-sizes,
+
+> `\mathrm{digit}_0` : `A(0) = \binom{n_0}{3} + n_0\binom{n_1}{2}`, `B(0) = \binom{n_1}{3} + n_1\binom{n_0}{2}`,
+
+and digit 1 is the same expression one level down, on the four mod-4 class counts.
+
+**Pair-freeness, at every depth `[T, one line]`.** A class mod `2^t` inside `ℤ/2h`
+holds `2^{κ+1−t}` points forming `2^{κ−t}` antipodal pairs, so
+
+> ### pair-freeness caps **every depth-`t` class count at `2^{κ−t}`** — the hypothesis, read at every level of the tree (`t = κ` gives back "the shadow is a set").
+
+### What the digits force `[M]` — and where the even-split law actually lives
+
+Running the digit system as a system on class-count vectors:
+
+| depth | scope | `n₀`-odd vectors surviving |
+|---|---|---|
+| `t ≤ 4`, no cap, mass 6 | all class vectors | **many** — and every survivor is maximally clustered (all mass in two adjacent classes, e.g. `(…,0,1,5)`) |
+| `t = κ−1`, cap `2^{κ−t}`, `κ = 4` | mass 6 / 10 | 32 of 176 / 80 of 224 survive |
+| `t = κ−1`, cap `2^{κ−t}`, `κ = 4` | **mass 14** | **0 of 12 — FORCED** |
+
+So: **the even-split law is not a bounded-depth statement.** At high mass the
+digit system alone forces it one octave before the top; at masses 6 and 10 it
+does not, and the survivors are exactly the maximally clustered vectors — the
+regime the ultrametric energy `Δ` of §3 measures and the depth-`t` cap bounds.
+**The low-mass law is a last-octave statement, and the route to it is digits
+together with clustering, not digits alone.** (Mass 6 is separately closed for
+*safety* by minimal-mass safety, S138; mass 10 is not.)
+
+*(Harness: `experiments/o002_digit_tower.py`.)*
+
+## 8. Fences
 
 - §§1–5 are `[T]`: derived here and asserted in `experiments/o001_boolean_chart.py`;
   the census rows are exhaustive at `h = 8, 16` and the fold identity is exact,
@@ -207,6 +264,9 @@ of `A` and `B`. That is the named next target of this lane.
 - `Δ(S)` is a phase-level invariant. It has **no** proved relation to darkness,
   and the S155 lesson applies verbatim: an energy resolves a weight, not a digit.
   Do not build a kill on it without a falsifier first.
+- §7's forcing table is a computation over *class-count vectors*, which ignore
+  realizability beyond the depth-`t` cap: a surviving vector is not a
+  counterexample to anything, only an un-excluded shape.
 - Nothing here moves `δ^*`, and nothing here is a safety theorem.
 
 **Safety(3) is not proved; the prize is not proved.** What this lane adds is a
