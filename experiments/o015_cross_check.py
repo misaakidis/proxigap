@@ -30,11 +30,12 @@ CHECKS (corpus figure in brackets)
      the FULL 656 and mine is 80 of them)
  C6  the census pullback 4/4, 24/40 and O003's v(e1) in {h/4, h/2}   [S041, O003]
 
-SCOPE, unchanged and unclosed: h=8,16 full census (4, 40 = the corpus's 44);
-h=32 is O004's three exhaustive families (80 of 656); h=64 is mass-62 (32).
-No 656-generator exists in experiments/ and brute force is infeasible (masses 14
-and 18 are ~471M subsets each).  O014's phase <=> e3(S) = 0 in R_h is the
-cheapest known test if anyone wants to try.
+SCOPE OF THIS FILE: h=8,16 full census (4, 40 = the corpus's 44); h=32 is O004's
+three exhaustive families (80 of 656); h=64 is mass-62 (32).
+*** SUPERSEDED IN PART BY O016: the whole 656 census at h=32 IS now generated,
+by the parity decomposition, in under a minute -- see experiments/o016_census32.py.
+Every check here was re-run there on all 656.  The scope fence this file records
+is closed at h=32; it stands at h=64. ***
 
 Run: python3 experiments/o015_cross_check.py
 """
@@ -170,9 +171,11 @@ if __name__ == "__main__":
         for S in scope(h):
             v = dep(ek_ring(S, 1, h), h, Msk)
             vs[v] += 1
-            assert v in (h // 4, h // 2), (h, S, v)                        # O003
+            # O003 banked "v(e1) in {h/4, h/2} on every phase member".  It holds on
+            # THIS scope, but O016 REFUTES it on the full h=32 census, where the
+            # spectrum is {2:256, 4:64, 8:96, 16:240}.  Measured, not asserted.
         print(f"   h={h:>3}: v(e1) spectrum {dict(sorted(vs.items()))}"
-              f"   [O003: always h/4 = {h//4} or h/2 = {h//2}]")
+              f"   [O003 claims h/4={h//4} or h/2={h//2} -- REFUTED on the full census, see O016]")
 
     print("\nall assertions passed.")
     print("VERDICT: my target t IS the corpus's gamma+Q (kill-failure); section 7's")

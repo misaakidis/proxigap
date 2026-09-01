@@ -1,9 +1,9 @@
-# SYNTHESIS — THE ONE OCTAVE (O008 → O014)
+# SYNTHESIS — THE ONE OCTAVE (O008 → O016)
 
 **2026-09-01, O lane.** This is the lane's **single statement** for rounds
-O008–O014. It supersedes nothing normative; `notes/SYNTHESIS_THE_SESSION_20260901.md`
+O008–O016. It supersedes nothing normative; `notes/SYNTHESIS_THE_SESSION_20260901.md`
 (S155 → O008) remains the statement for the earlier arc, and this note continues
-it. The running notes O008–O014 are subordinate to this one.
+it. The running notes O008–O016 are subordinate to this one.
 
 **Safety(3) is not proved. The prize is not proved.** What changed in this arc is
 the *shape* of the open question: it stopped being a census and became a finite
@@ -55,7 +55,8 @@ filtration, **depth replaces frequency**, and there are exactly two operations �
 `fold` (truncation, down an octave) and `× z^d` (transposition). With both,
 
 > ### **(ONE OCTAVE)** For every phase member there is a `d < h/2` such that `fold(z^d·A)` has a zero row where `fold(z^d·t)` is 1.
-> 4/4, 40/40, 80/80, 32/32 at `h = 8, 16, 32, 64`; **exactly one fold**, κ-independent.
+> 4/4, 40/40, **656/656** (the full census, O016), 32/32 at `h = 8, 16, 32, 64`;
+> **exactly one fold**, κ-independent.
 
 **The closed form** (O014 `[T]`).
 `[x̄^s] fold(z^d Ψ(e_u)) = Σ_{j⊆d}( ē₂[s−u−j] + ē₁[s−2u−j] ) + [(s−3u) mod g ⊑ d]`,
@@ -72,10 +73,11 @@ twist, every member in scope.
    is `(1+i)² = 2i` mod 2. **The fold is the octave, the quarter twist is the
    tritone, two tritones make an octave** — so there are exactly two twist classes
    and never three. (The Lucas identity itself is ROUND664's.)
-3. **The resonance law** `[M]`. The untwisted probe fires ⟺ `v(e₁(S)) = h/2`.
-   Since O003 measured `v(e₁) ∈ {h/4, h/2}`, the census splits into two tuning
-   classes: on-resonance couples directly, off-resonance needs the transposition.
-   **The "hard" members were detuned, not deeper.**
+3. **The resonance law** `[M]`. The untwisted probe fires ⟺ `v(e₁(S)) = h/2` —
+   **656/656 on the full census** (O016). On-resonance couples directly;
+   off-resonance needs the transposition. **The "hard" members were detuned, not
+   deeper.** *(O016 correction: this is a binary split of a FOUR-valued invariant;
+   O003's `v(e₁) ∈ {h/4, h/2}` is refuted at `h = 32`.)*
 
 ## 3. THE NEGATIVES — four of them, and they did the most work
 
@@ -99,6 +101,9 @@ Stated plainly, all made in conversation and caught before or at banking:
   that `b₁` descends. It does not descend; withdrawn.
 - The `κ−3` stopping-time law (O012 §5) — not wrong in scope, but **superseded**:
   it was the same question asked with one probe.
+- **O003's `v(e₁) ∈ {h/4, h/2}`** — refuted on the full `h = 32` census (O016);
+  the resonance law that cited it survives 656/656, its *framing* does not.
+- The §7 citation in O012–O014 — sound, but **only after one fold** (O015).
 
 ## 5. WHAT IS OPEN, PRECISELY
 
@@ -115,11 +120,22 @@ Beyond it, unchanged: the non-packet stratum of (MK), and `SAFETY.md` §7's fold
 carry law as the campaign's named central target — of which (ONE OCTAVE) is now
 the twisted, closed-form refinement.
 
-## 6. SCOPE — the same fence on every claim above
+## 6. SCOPE — the fence, now one octave higher (O015–O016)
 
-`h = 8, 16` are the **full** phase census (4, 40 members). `h = 32` is O004's
-three exhaustive families (masses 6, 26, 30 — **80 of 656**). `h = 64` is the
-mass-62 family (**32 members**). The spine results (O008–O011) are the **packet
+`h = 8, 16` are the **full** phase census (4, 40). **`h = 32` is now the FULL
+656-member census** — O016 generates it from the parity decomposition in under a
+minute (`2¹⁶+2¹⁶` work, not `2³²`), verified six ways including the corpus's
+banked `γ ∈ im(A) = 272/656` reproduced to the member. Every claim above re-runs
+on all 656. `h = 64` remains the mass-62 family (**32 members**): the fence moved
+up an octave, it did not disappear.
+
+**Two corrections from O015–O016.** (i) `SAFETY.md` §1½ carries **two** targets —
+`γ+Q` (darkness, this lane's `t`) and `Q` (§7's folded carry law); they coincide
+**only after one fold**, via the banked *"after one fold γ is gone"*, and the
+(ONE OCTAVE) firing sets are identical for both. (ii) **O003's `v(e₁) ∈ {h/4, h/2}`
+is refuted** on the full census (`{2:256, 4:64, 8:96, 16:240}`); the resonance law
+survives 656/656 but is a **binary split of a four-valued invariant**, not two
+tuning classes. The spine results (O008–O011) are the **packet
 stratum only**. Everything marked `[M]` is measured at four or five conductors and
 **not proved**. Nothing in this arc exhibits or excludes a dark member at any
 conductor.
