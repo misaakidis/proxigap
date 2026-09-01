@@ -1,6 +1,13 @@
 # THE_BOOLEAN_CHART
 ### The safety record in ANF: no QFT in characteristic two, the Möbius transform *is* the depth chart, the ultrametric energy, the fold identity in three lines — and one measured law that empties half of the pincer's induction
 
+> ### **THIS IS THE O LANE'S CANONICAL DOCUMENT.** Current through **O018**.
+> `SAFETY.md` is the normative statement; this is the O lane's. The running notes
+> `notes/PRIZE_PROOF_O001…O018` and the two synthesis notes
+> (`SYNTHESIS_THE_BOOLEAN_LANE`, `SYNTHESIS_THE_ONE_OCTAVE`) are **subordinate to
+> this file** — where they disagree, this wins. **Part I (§§1–8)** is the chart, as
+> written at O001–O002. **Part II (§§9–14)** is the certificate and TIV, O008–O018.
+
 > **RECONCILIATION (O007–O008), read before extending this document.** This lane's
 > *kill apparatus* is `SAFETY.md` §4 (the Gaussian spine, S001) and §5 (the ε and
 > Depth certificates), independently re-derived here — not new. What stands as the
@@ -267,8 +274,10 @@ together with clustering, not digits alone.** (Mass 6 is separately closed for
 - §6 is `[M]` and **nothing downstream may assume it.** It is a law about the
   *phase* level only; it says nothing about the kill digit, and the even-split
   law's consequence for `S152` is conditional on it.
-- The `h = 32` census row is **sampled, not exhaustive** (`\binom{32}{10}` is
-  64.5M); its parity histogram is evidence, not coverage.
+- ~~The `h = 32` census row is **sampled, not exhaustive**~~ **SUPERSEDED (O016):
+  the whole 656-member census is generated** (`experiments/o016_census32.py`), and
+  §5's ANF-degree law (`= κ−1`, **656/656**) and §6's even-split law
+  (**656/656**) are now **exhaustive at `h = 32`**, not sampled.
 - `Δ(S)` is a phase-level invariant. It has **no** proved relation to darkness,
   and the S155 lesson applies verbatim: an energy resolves a weight, not a digit.
   Do not build a kill on it without a falsifier first.
@@ -281,3 +290,174 @@ together with clustering, not digits alone.** (Mass 6 is separately closed for
 chart: the transform is Möbius, the ruler is the up-set parity, the energy is
 `Δ`, the descent is one identity, and the phase census is small, exhaustive, and
 now readable as Boolean functions of degree exactly `κ−1`.
+
+
+---
+
+# PART II — THE CERTIFICATE, AND TIV (O008–O018)
+
+Everything below is `h = 32` on the **full 656-member census** unless stated.
+Harnesses: `experiments/o008…o018_*.py`; each numbered claim is an assertion in one
+of them.
+
+## 9. THE MINIMAL OBJECT — the spine group and its two bits `[T]/[M]` *(O008–O011)*
+
+`𝒦_g = {f ∈ R_g^× : σ₃(f) = f³} = ⟨x⟩ × E_g`, `E_g` elementary abelian of rank
+`2(κ−2)` for `g ≥ 8` (`g = 4` exceptional, rank 1). `b₀` is a **character** of it
+(O008 `[T]`); `b₁` is a **quadratic form** with alternating polarization `β`.
+Census residues 0, 8, 48, 480, 4032 — reproducing S041's banked count *from
+structure*.
+
+**The collapse** `[T]`: the block-fold `π` sends the whole spine census onto the
+monomials in **one step**; Frobenius is not a section.
+
+**TIV is the symplectic plane** `[M]`: `rank β = 2`, `|rad β| = |𝒦_g|/4`, at every
+conductor — κ-independent — with
+
+> ### `β(x, f) = b₀(f) + b₀(1)` — `SAFETY.md` §5's **ε certificate is the symplectic pairing against the one-step rotation**.
+
+Partner `y = 1 + z^{g−1}` (universal), `rad β ∩ ⟨x⟩ = ⟨x²⟩`. S111's charge vectors
+`1 + z^{g−2^{j+1}} + z^{g−2^j}` are literally elements of `𝒦_g`, at the predicted
+depths; the ladder's `2(κ−2)` filtration jumps are S121's `κ−2` doublets.
+
+> **`[X]` THE ARF ROUTE IS CLOSED ON THIS STRATUM.** `b₁` has a non-zero
+> *quasilinear part* on `rad β` from `g = 16` up, so it is a **singular** form of
+> type `(1,s)`: **no Arf invariant**, and the Gauss-sum/Milgram non-vanishing
+> template does not apply. This answers `SAFETY.md` §2's banked open task in the
+> negative, and is the **second** Arf-type program to come back degenerate after
+> S068.
+
+*(Packet stratum only.)*
+
+## 10. THE CERTIFICATE IS ONE OBJECT — one fold, one transposition `[M]/[T]` *(O012–O014)*
+
+In char 2 on a 2-power cycle there are **no frequencies** (§2): `R_h = 𝔽₂[z]/(z^h)`
+is local with a unique filtration, **depth replaces frequency**, and there are
+exactly two operations — `fold` (quotient by `z^{h/2}` = truncation = down an
+octave) and `× z^d` (transposition). With both:
+
+> ### **(ONE OCTAVE)** For every phase member there is a `d < h/2` with `fold(z^d·A)` having a **zero row** where `fold(z^d·t)` is 1.
+> **4/4, 40/40, 656/656, 32/32** at `h = 8, 16, 32, 64` — **exactly one fold**, κ-independent.
+
+- **The Farkas witness is a 1×1 or 2×2 minor**, never bigger, and it is a
+  **coset-sum functional** over a 2-power subgroup. S089's *"safety ⟺ some gap
+  minor has odd matching parity"* gains a **size bound**; S013's *"the exit
+  invariant is quadratic"* gets its sharp reading — the quadratic **is** the 2×2
+  minor.
+- **The octave is the kernel** `[T]`: `z̄^{h/2} = 0` in `R_{h/2}`, so `d ≥ h/2`
+  folds everything to zero. The range is exactly one octave — proved, not fitted.
+- **The tritone identity** `[T, prior art ROUND664]`:
+  `(1 + x^{h/4})² = 1 + x^{h/2} = ker(fold)`. With `i := x^{h/4}`, `1+i` is the
+  ramified prime of `ℤ[i]`. **Two tritones make an octave** — exactly two twist
+  classes, never three.
+- **The resonance law** `[M, 656/656]`: the untwisted probe fires ⟺ `v(e₁(S)) = h/2`.
+- **The closed form** `[T]`:
+  `[x̄^s] fold(z^d Ψ(e_u)) = Σ_{j⊆d}( ē₂[s−u−j] + ē₁[s−2u−j] ) + [(s−3u) mod g ⊑ d]`
+  and `[x̄^s] fold(z^d t) = Σ_{j⊆d} t̄[s−j]` — two convolution sums and one submask
+  test, **no search in it**. The `m` row-conditions carry only `m−1` (S111's
+  dependency lemma, in closed form).
+- **`[X]` The echo does not recurse**: the folded system is *not* a smaller
+  member's system (0/40). (ONE OCTAVE) is **flat, not inductive** — which is why
+  S144/S152 route their octave inductions through mono-parity lifts and the
+  minority-parity count instead. **The second octave is strictly worse** (656 → 640).
+
+## 11. THE CENSUS `[T]` *(O015–O016)*
+
+`e₃(S) = 0` in `𝔽₂[x]/(x^h−1)` **is** the phase condition (cheaper than the
+`2h`-ring depth test). Splitting `S = 2A ∪ (1+2B)` and using Frobenius injectivity
+gives **S152's parity pincer read mod 2**, which is a **generator**:
+
+> `(E) e₃(A) + y·m_A·e₂(B) = 0` · `(O) e₂(A)·m_B + y·e₃(B) = 0`
+
+`R₁₆` is a **chain ring**, so division is easy: `2¹⁶+2¹⁶` work instead of `2³²`.
+**656 members in under a minute**, verified six ways — including `γ ∈ im(A) = 272/656`,
+`SAFETY.md` §1½'s banked full-census figure, reproduced to the member.
+
+- `656 = 40 + 40` mono-parity `+ 576` **mixed**; the banked fold-depth spectrum
+  `{1:16, 2:64, 4:576}` **is the parity split**, and its 576 is (MK)'s open domain.
+- **Two targets, not one:** `A·b = γ+Q` is *darkness*; `A·d = Q` is §7's folded
+  carry law. They coincide **only after one fold**, via the banked *"after one fold
+  γ is gone"*. Unfolded they differ on **384 of 656**.
+- **`[X]` O003's `v(e₁) ∈ {h/4, h/2}` is REFUTED**: the full spectrum is
+  `{2:256, 4:64, 8:96, 16:240}`. The resonance law survives 656/656; it is a
+  **binary split of a four-valued invariant**, not two tuning classes.
+
+## 12. THE SYZYGIES `[T]/[M]` *(O017)*
+
+`Ψ` is additive, so `Ψ(e_u)+Ψ(e_v) = Ψ(x^u+x^v)` and
+
+> ### `ker A = ker Ψ ∩ 𝔽₂^S` — the syzygies of `A` are the kernel vectors of `Ψ` supported on `S`.
+
+**S035 is the prior art**: `dim ker A ∈ [2,7]` with `1⃗` and `b^{(0)}` (**the parity
+syzygy**, proved by the `d=0` digit lemma) always inside — reproduced 656/656, not
+claimed. New here:
+
+- **Every member has a colliding pair** `Ψ(e_u) = Ψ(e_v)` (592 with one, 64 with
+  three): the column map is **never injective on `S`**.
+- **The pair is always same-parity** — `(v−u)` always even, 240 at exactly `h/2`.
+- It is a **third independent** syzygy on **256/656** — partial progress on S035's
+  named open item, *"the excess kernel dimensions (up to 5) remain the open syzygy
+  census"*.
+
+## 13. TIV, IN THE O LANE `[T]/[M]` *(O017–O018)*
+
+> ### `⟨3⟩ = ker χ_{−2}` **exactly** in `(ℤ/32)^×` — both are `{a ≡ 1,3 mod 8}`.
+
+**The sampler *is* the kernel of TIV's character.** L7's *"TIV is `χ_{−2}`"* becomes
+one line of finite group theory. And `−1 ≡ 7 mod 8`, so `−1 ∈ ker χ₂` (the
+**certificate's** blindness) and `−1 ∉ ⟨3⟩` (the **comma**). **Two different index-2
+subgroups; TIV is the direction on which both are blind.**
+
+| group | orbits on the 656 |
+|---|---|
+| full isometry group `ℤ/h ⋊ (ℤ/h)^×` | **16** |
+| sampler group `ℤ/h ⋊ ⟨3⟩` | **20** |
+
+The antipode **fixes 12** and **pairs 8** → **four free-bit doublets**, and
+`firing(S) = firing(−S)` on **656/656**.
+
+> ### **THE FORMULA.** `TIV(S)` = the **chirality** of `S`'s cyclic gap word modulo `⟨3⟩` — the antipode reverses the word (4/4), and a doublet is a member whose reversal is not `⟨3⟩`-equivalent to the original.
+
+> ### **THE DOMAIN.** All **128** members carrying the free bit satisfy `S + h/2 = S`. Of the 240 half-turn-symmetric members, **128 are chiral and 112 achiral** — the symmetry is **necessary, not sufficient**. (L4: the deepest break *is* the half-turn, `⟨3⟩`'s own involution, with the antipode outside.)
+
+> ### **AND IT IS THE ONLY CULPRIT.** Across the 16 isometry orbits the firing set takes **16 distinct values** — every fibre has size 1. The firing set is a **complete invariant of the orbit**, so the certificate's entire blindness is the antipode. **Nothing else collapses.**
+
+*Flagged, not claimed:* `Δ(S)` also takes exactly **16** values on the 656 (§3) —
+same count as the orbits and as the firing set. **Identity not verified.** Likewise
+three separate 240s (half-turn · `v(e₁) = h/2` · colliding difference `h/2`) —
+**set identity not verified.**
+
+## 14. WHAT IS OPEN
+
+> **(ONE OCTAVE, closed form)** For every phase member there are `s` and `d < h/2`
+> with (§10's ∗) `= 0` for all `u ∈ S` and (§10's ∗∗) `= 1`.
+
+`m−1` independent conditions on `h/2` coordinates, tuned by the resonance law, on
+**≤ 32 orbit representatives** (§13's orbits, since the firing set is
+orbit-constant under `ℤ/h ⋊ ker χ₂`). That is the whole of safety(3) on the
+measured habitat **with no search in it** — a computation, not a census.
+
+Beyond it, unchanged: the **non-packet stratum of (MK)** (the 576 mixed members),
+and `SAFETY.md` §7's folded carry law as the campaign's named central target, of
+which (ONE OCTAVE) is now the twisted, closed-form refinement. The TIV-side
+question is sharp and four objects wide: **is there any probe that separates a
+doublet's halves?** L6 says it must carry the `−2/3` twist; none exists in the O lane.
+
+## 15. FENCES (PART II)
+
+- `h = 32` is the **full census (656)**; `h = 8, 16` full (4, 40); `h = 64` is the
+  mass-62 family (32). **§13's orbit counts, doublets and completeness are `h = 32`
+  statements**, untested elsewhere.
+- §9 is the **packet stratum only**. §§10–13 are `[M]` except where marked `[T]`.
+- **(ONE OCTAVE) is a conjecture.** Verified on 656 + 44 + 32 members; not proved.
+- §13's completeness says the certificate separates the **orbits**. It does **not**
+  say the certificate is sufficient for safety — clearing it stays **necessary,
+  never sufficient**.
+- §13's chirality is a *description* of four doublets, not derived from the closed
+  form; no mechanism is proved that forces chirality to be invisible.
+- Corrections this lane owes are recorded at their source: O012 §1 (deep-end depth
+  separation, refuted 44/44), O013 §4 (the two-class framing), O016 §5 (O003's
+  `v(e₁)`), O018 §6 (the colliding-difference formula), and O017 §1 (the corpus has
+  had all 700 members throughout — O015 §5's impression was wrong).
+
+**Safety(3) is not proved. The prize is not proved.**

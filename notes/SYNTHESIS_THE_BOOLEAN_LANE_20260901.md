@@ -1,5 +1,10 @@
 # SYNTHESIS — THE BOOLEAN LANE (O001–O006): the mixed-member kill written out completely in the depth chart — two rungs, a derived ceiling, and both bits reduced to `P₀` parities — with the novelty ledger run *first* and two prior items superseded
 
+> **SUBORDINATE TO `THE_BOOLEAN_CHART.md`** — the O lane's canonical document,
+> current through O018. Where this note and the chart disagree, **the chart wins**.
+> This note is kept as the running statement for its own arc.
+
+
 > **SUPERSEDED (`notes/SYNTHESIS_THE_SESSION_20260901.md`):** written before O007's
 > audit. Its §2 novelty ledger **overstates what is new** — the ε and Depth
 > certificates are `SAFETY.md` §5 and the packet/cocycle equivalence is §4's
