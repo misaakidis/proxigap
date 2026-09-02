@@ -665,6 +665,17 @@ Harness `experiments/o026_radial_escape.py`.
   The member is a tower of fibre sets with two laws per level (fold law + carry law); square twists alone admit thousands of
   hosts at `n = 16`, so the carry law is load-bearing. Harness `experiments/o026ae_fold_of_core.py`.
 
+- **The escape-digit law (O026 §38) `[P]`:** in `ℤ[x]/(x^h+1)` with `w = x−1`, `e₃(T) = Σ a_k w^k` (`a_k ∈ ℤ`) has
+  `v_π = \min_k(k + h v₂(a_k))`; `w^h ≡ 2(1+w^{h/2}) \bmod 4`; with `m_k` the digits of `e₃(T)` in the group ring
+  `(ℤ/4)[x]/(x^{2h}−1)` (where the fold *is* a ring hom), `a_k ≡ m_k + 2m_{k+h}`; `m_0..m_5` are lift-independent 4-fold
+  data (multiplicities mod 8) — the angular carry; `R_{2h} = R_h[W]/(W²)`, `W = 1+x^h`, `e₃(T) = e₃(S) + W L(ε̂)` gives
+  `m_{h+k} = \mathrm{wrap}_k + L(ε̂)_k`, the wrap being the top-bit carry of the triple sums; the Lucas telescope
+  `e₃(A_j) = e₁(A_j)F(e₁(B_j))` at every rung; the digit split `f_e = P+Q`, `f_o = Q`. Three-term law
+  `a_k/2 = m_k/2 + \mathrm{wrap}_k + L(ε̂)_k`. Measured: `\operatorname{rank} \operatorname{Im}L \bmod w^6 ≤ 2`, the
+  angular carry is zero or inside `\operatorname{Im}L` on the whole census (the escape is the wrap), `d^*` is a function of the
+  fold to `h/2`, `|S| ≡ 2 \bmod 4`. A finite reduction to conductor 16 was tried and retracted before commit (the wrap is
+  not fold data). Harness `experiments/o026af_escape_digit_law.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
