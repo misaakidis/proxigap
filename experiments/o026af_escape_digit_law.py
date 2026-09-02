@@ -213,4 +213,28 @@ for h in (16, 32):
         assert (s1 - M1) % h == 0 and ((s1 - M1) // h) % 2 == wrap[0] and (s2 - M2) % (2 * h) == 0 and ((s2 - M2) // (2 * h)) % 2 == wrap[1]
         okw[h] += 1
 print("WRAP LAW: P_T - N = ((1+w)^h - 1) Q, wrap_k = Q_k mod 2; wrap_0 = (sum sigma - sum N_s s)/h, wrap_1 = (sum sigma^2 - sum N_s s^2)/2h (mod 2):", dict(okw))
+# ================================================================ THE INTEGER MOMENT LAW and the triorthogonal translation
+okm = Counter()
+for h in (16, 32):
+    m = h.bit_length() - 1
+    for S in mem[h]:
+        n = h; e1, e2 = ek(S, 1, n), ek(S, 2, n)
+        Pk = [sum(C(sum(c), k) for c in itertools.combinations(S, 3)) for k in range(h + 6)]
+        assert all(p % 2 == 0 for p in Pk[:h])
+        base = [((Pk[k] // 2) & 1) ^ (Pk[h + k] & 1) for k in range(6)]
+        for _ in range(3):
+            eps = [random.randint(0, 1) for _ in S]; eh = sum(1 << s for s, e in zip(S, eps) if e)
+            L = pmul(e2, eh, n) ^ pmul(e1, sig(eh, 2, n), n) ^ sig(eh, 3, n); Ld = superset_zeta([L >> i & 1 for i in range(n)], n)
+            vec = [base[k] ^ Ld[k] for k in range(6)]
+            T = [s_ + h * e for s_, e in zip(S, eps)]; d = val(e3_int(T, h, neg=True), h) - h
+            dpred = next((k for k in range(6) if vec[k]), 6)
+            assert (d >= 6 and dpred == 6) or d == dpred, (h, S, eps, d, dpred)
+        # triorthogonal translation: v(e1) >= 2^J  <=>  the first J bit-columns of S have every AND-overlap even (Lucas)
+        odd = [A for A in range(h) if sum(1 for t in S if all(t >> i & 1 for i in range(m) if A >> i & 1)) % 2]
+        assert vw(e1, n) == (odd[0] if odd else n) and (not odd or odd[0] & (odd[0] - 1) == 0), (h, S, odd[:3], vw(e1, n))
+        # phase  <=>  every AND-overlap of the bit-columns of the triple-sum matrix (bits 0..m-1 of t1+t2+t3) is even
+        cols = [[(sum(c) >> i) & 1 for c in itertools.combinations(S, 3)] for i in range(m)]
+        assert all(sum(all(col[r] for col in (cols[i] for i in range(m) if A >> i & 1)) for r in range(len(cols[0]))) % 2 == 0 for A in range(1 << m))
+        okm[h] += 1
+print("INTEGER MOMENT LAW: escape_k = floor(P_k/2) + P_{h+k} + L(eps)_k, P_j = sum_triples C(t1+t2+t3, j);  v(e1) = 2^J <=> first J bit-columns J-orthogonal;  phase <=> triple-sum bit-columns totally orthogonal:", dict(okm))
 print("all assertions passed")
