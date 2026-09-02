@@ -650,6 +650,10 @@ Harness `experiments/o026_radial_escape.py`.
   for `h > 16\binom{|C|}{3}` the core is a phase set of its own mass under one finite compatibility. The one remaining
   statement: the core is bounded uniformly in the conductor. Harness `experiments/o026ab_two_coordinates.py`.
 
+- **The fold law (O026 §33) `[P + T]`:** fold-fibre backgrounds have `e₁ = w^{h/2}p̄`, `e₂ = (1+w^{h/2})F(p̄)`,
+  `e₃ = w^{h/2}Γ(p̄)`; with deep circles, phase forces `ρ(core) ≡ e₁(2P̄) \pmod{w^{h/2}}` — the core's triple-over-sum is the
+  doubled pair representatives (case (i)'s `e₃(X) = η^c x` is the one-pair instance). Harness `experiments/o026ac_fold_law.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
