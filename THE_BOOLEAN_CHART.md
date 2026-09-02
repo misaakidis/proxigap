@@ -659,6 +659,11 @@ Harness `experiments/o026_radial_escape.py`.
   Menu: antipodal pairs, and at 32 the 6-sets of fibres over fibres. Sparse end `e₃(C) = 0`, dense end `e₃(M) = mF(m)`:
   one identity, one injected monomial count each; the middle is THE_FOLD's telescope. Harness `experiments/o026ad_dense_end.py`.
 
+- **The fold of a core (O026 §37) `[P + T]`:** with deep circles the core folds injectively and `e₃(C̄) = F(p̄)e₁(C̄)` at
+  `h/2` — the core is a host for the twist `e₁(2P̄)`; size-6 cores at 32 carry a quarter-turn pair (a fibre one octave down).
+  The member is a tower of fibre sets with two laws per level (fold law + carry law); square twists alone admit thousands of
+  hosts at `n = 16`, so the carry law is load-bearing. Harness `experiments/o026ae_fold_of_core.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
