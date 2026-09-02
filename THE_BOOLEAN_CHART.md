@@ -1,11 +1,12 @@
 # THE_BOOLEAN_CHART
 
-> ### **THIS IS THE O LANE'S CANONICAL DOCUMENT.** Current through **O024**.
+> ### **THIS IS THE O LANE'S CANONICAL DOCUMENT.** Current through **O026**.
 > `SAFETY.md` is the normative statement; this is the O lane's. The running notes
 > `notes/PRIZE_PROOF_O001…O024` and the two synthesis notes
 > (`SYNTHESIS_THE_BOOLEAN_LANE`, `SYNTHESIS_THE_ONE_OCTAVE`) are **subordinate to
 > this file** — where they disagree, this wins. **Part I (§§1–8)** is the chart, as
-> written at O001–O002; **Part II (§§9–15)** is the certificate, O008–O024.
+> written at O001–O002; **Part II (§§9–15)** is the certificate, O008–O024; **§16** is the
+> radial law of the kill, O026.
 > This file states **what stands**. The rounds' corrections, retractions and dead
 > candidates live in `notes/PRIZE_PROOF_O0*.md`, not here.
 
@@ -459,5 +460,42 @@ and the identification of the O-lane's sign-word gauge with the corpus's TIV.
   stays **necessary, never sufficient** for safety.
 - Bispectrum figures are numerical (float, rounded), not exact arithmetic.
 - Nothing in Part II exhibits or excludes a dark member at any conductor.
+
+## 16. THE RADIAL LAW OF THE KILL `[P]/[M]` *(O026)*
+
+For a shadow `S` and sign word `b`, the **kill depth** is `kd(b) = v(e₃(U_b)) − h =
+v_z(F(b))`, `F(b) = (e₃/2) \bmod 2`; since `F(b) = A·b + t` (§1½ of `SAFETY.md`), the
+**escape depth** `d*(S) = \max_b kd(b) = \max\{d : t ∈ \mathrm{im}A + (z^d)\}` is exact
+linear algebra (= S050's class depth). **Safety(3) ⟺ `d* < h` on every member.**
+Harness `experiments/o026_radial_escape.py`.
+
+- **The spectrum `[M, exhaustive]`:** `h = 8`: `\{0:4\}` · `h = 16`: `\{0:32, 5:8\}` ·
+  `h = 32`: `\{0:512, 1:64, 4:16, 5:48, 10:16\}`. `SAFETY.md` §5's pushdown spectrum
+  `\{1:16, 2:64, 4:576\}` is this at octave resolution (deepest surviving fold), to the member.
+- **Lift doubling `[P, one line]`:** `d*(2S) = d*(2S{+}1) = 2\,d*(S)`, word by word — the lift
+  is the *same element* `e₃` read in the totally ramified quadratic extension
+  `ℚ₂(ζ_{4h})/ℚ₂(ζ_{2h})`. *(80/80 at `16→32`, 1312/1312 at `32→64`.)*
+- **The born bound `[M]`:** every **mixed-parity** (non-lift) member has **`d* ≤ 5`** —
+  576/576 at `h = 32`; 2852/2852 mixed members of the `h = 64` families (class ⊔ pair, spine
+  `B ∪ (B{+}32)`, padding). Hence on the measured habitat `d* = 2^j·d*(\text{core})`,
+  `d*(\text{core}) ∈ \{0,1,3,4,5\}`, `d* ≤ 5h/16`, and
+  > ### **safety(3) at every conductor ⟸ the born bound at every conductor: `t ∉ \mathrm{im}A + (z^6)` on mixed members.**
+  Digits `< 8` are the `z`-digits of the block-fold to conductor 8 (§7's localization), so
+  **the kill of a born member is decided by the fold to conductor 8, in digits 4 and 5 at
+  the latest** — conductor 4 does not decide it (born `d* ∈ \{4,5\}` occur at every
+  conductor tested). This is `SAFETY_2ADIC` L8–L9 (the free bit is born at conductor 8) with
+  the two digits named.
+- **Odd shallow gaps `[M, 4828/4828]`:** no image element has valuation `0, 1, 3, 5, 7`
+  (S053/S079's odd-depth law read at conductor 8); below 6 the image's lead depths are
+  `⊆ \{2,4\}`, so the born statement is a **rank-`≤ 2` system in six digits**. The born
+  reduction table `(v(t), d*)`: `(0,0), (1,1), (2,3), (2,4), (2,5), (3,3), (4,4), (4,5), (5,5)`
+  — the born target is itself shallow, `v(t) ≤ 5`.
+- **The digits, elementary:** `\mathrm{digit}_j(t) = N_j/2 + W_j \pmod 2` for `j < 8`, with
+  `N_j` the triples whose sum mod `h` contains `j` and `W_j` those among them that wrap past
+  `h` — multiplicities mod 8 and the carry; the turn moves the wraps by image elements (S008).
+
+**Fences.** `h = 64` is families, not the census; "born = mixed" is the corpus's
+mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
+excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
 
 **Safety(3) is not proved. The prize is not proved.**
