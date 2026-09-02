@@ -642,7 +642,7 @@ Harness `experiments/o026_radial_escape.py`.
 
 - **Multiplicative coordinates (O026 §31):** `t = 2^ℓ ε 3^i` puts `ℤ/2^k` on levels of two circles; Frobenius = level shift,
   `σ₃` = unit rotation, the antipode = the half-turn `3^{2^{k−3}} = 1 + 2^{k−1}` `[P]`; additive classes mod `2^j` on the odd
-  level are the circle positions mod `2^{j−2}` `[P]`. Removing full circles and antipodal pairs leaves a **core of ≤ 6 points**
+  level are the circle positions mod `2^{j−2}` `[P]`. Removing full circles and antipodal pairs (across both sign circles) leaves a **core of ≤ 4 points**
   on every member at `h ≤ 64` `[M]`. Harness `experiments/o026aa_circle_coordinates.py`.
 
 - **Two coordinates together (O026 §32) `[P]`:** a union of full circles `G` has `e₃(G) = e₁(G) = Σ x^{r}w^{h−6}`,
@@ -660,7 +660,8 @@ Harness `experiments/o026_radial_escape.py`.
   one identity, one injected monomial count each; the middle is THE_FOLD's telescope. Harness `experiments/o026ad_dense_end.py`.
 
 - **The fold of a core (O026 §37) `[P + T]`:** with deep circles the core folds injectively and `e₃(C̄) = F(p̄)e₁(C̄)` at
-  `h/2` — the core is a host for the twist `e₁(2P̄)`; size-6 cores at 32 carry a quarter-turn pair (a fibre one octave down).
+  `h/2` — the core is a host for the twist `e₁(2P̄)`; holds on all 378 deep-circle members at 32 (cores `≤ 4` once antipodes
+  are paired across both sign circles; the earlier "size-6 cores / collision alternative" was a pairing artefact, retracted).
   The member is a tower of fibre sets with two laws per level (fold law + carry law); square twists alone admit thousands of
   hosts at `n = 16`, so the carry law is load-bearing. Harness `experiments/o026ae_fold_of_core.py`.
 

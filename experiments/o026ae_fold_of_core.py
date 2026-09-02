@@ -27,24 +27,21 @@ def circle_coords(t, mod):
         if (-p) % mod == t % mod: return (-1, i)
         p = (p * 3) % mod
 def split(S, h):
-    circles = defaultdict(set); small = []; levels = []; pairs = []; core = []
+    """full circles -> levels; then ALL remaining points pooled and antipodal pairs {t, t+h/2} removed globally (the antipode of a
+    high-level point lies on the other sign circle); what is left is the core."""
+    circles = defaultdict(set); rest = []; levels = []
     for t in S:
-        if t == 0: small.append(0); continue
+        if t == 0: rest.append(0); continue
         l = (t & -t).bit_length() - 1; mod = h >> l; tp = (t >> l) % mod
         if mod >= 8: circles[(l, circle_coords(tp, mod)[0])].add(t)
-        else: small.append(t)
+        else: rest.append(t)
     for (l, s), ts in circles.items():
-        L = (h >> l) // 4
-        if len(ts) == L: levels.append(l); continue
-        left = set(ts)
-        for t in sorted(ts):
-            if t in left and (t + h // 2) % h in left: pairs.append(t % (h // 2)); left -= {t, (t + h // 2) % h}
-        core += sorted(left)
-    left = set(small)
-    for t in sorted(small):
+        if len(ts) == (h >> l) // 4: levels.append(l)
+        else: rest += sorted(ts)
+    left = set(rest); pairs = []
+    for t in sorted(rest):
         if t in left and (t + h // 2) % h in left: pairs.append(t % (h // 2)); left -= {t, (t + h // 2) % h}
-    core += sorted(left)
-    return levels, sorted(pairs), sorted(core)
+    return levels, sorted(pairs), sorted(left)
 def F(f, n):
     r = [0] * n
     for i, b in enumerate(f):
