@@ -635,6 +635,11 @@ Harness `experiments/o026_radial_escape.py`.
   class union mod 2 and `E₂'_B` is constant — the towers of class unions ⊔ point that are extremal for L2 and for the sharp
   even-split law. Harness `experiments/o026y_point_theorem.py`.
 
+- **The lift sub-case (O026 §30):** if one odd–odd half is a lift, the other must have `y^{−1}e₂(B)` and `y^{−1}γ(b)` both
+  squares; both halves lifts of the same parity give mass 2 `[P]`; (β) at digit `k+1` reads `[b'Γ'(b')]_{k+1} = 1`, so
+  `v'(b'') ≤ 2` is impossible `[P]`; (α) alone admits Galois-dilated intervals (`σ₃(e₂[0,5)) = η e₂[0,4)`), so the kill needs
+  the triple record one octave down. Harness `experiments/o026z_lift_subcase.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
