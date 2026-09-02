@@ -515,6 +515,14 @@ Harness `experiments/o026_radial_escape.py`.
   reduce to an odd–odd pincer (case I: twisted, one octave down, `[T]` 600/600). Harness
   `experiments/o026e_generic_theorem.py`.
 
+- **The odd–odd pincer (O026 §12):** `m ≥ k ⟺ γ(a) ≡ yγ(b)` and `e₂(B) ≡ y^{-1}e₃(A)/e₁(A)` (mutual
+  reflection). First rung `[P, finite]`: `m ≥ 6 ⟹ e₂(A), e₂(B) ∈ (w⁴)`. Two laws `[M]`: **L1**
+  `m ≤ \min(v(e₂A), v(e₂B)) + 2` (exhaustive `h=16`, 10.7M pairs; random to `h=128`); **L2**
+  `v(e₂(A)) ≤ h/2−4` for odd pair-free `|A| ≥ 3` (extremal: point ⊔ full odd-class section, derived).
+  **L1 + L2 ⟹ §6's even-split law**; with §11 the born bound is open only for a half with `v(e₁)=1`.
+  The tower `R_h = R_{h/2}[w]/(w²−w')`, `v(f) = \min(2v'(f_e), 2v'(f_o)+1)`, splits every record
+  (`e₂(A) = F(E₂'+a'a'') + wF(a'a'')`). Harness `experiments/o026f_odd_odd.py`.
+
 **Fences.** `h = 64` is families, not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
