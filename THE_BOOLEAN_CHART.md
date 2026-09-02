@@ -592,6 +592,13 @@ Harness `experiments/o026_radial_escape.py`.
   `\max m = N−3` only at `|A| = |B| = N/2+1`, extremal sets = regular structure ⊔ one point `[M, exhaustive N ≤ 16]`.
   Harness `experiments/o026t_odd_odd_mass.py`.
 
+- **The Witt dictionary (O026 §23) `[P + T]`:** with `𝔴(T) = Σ[ζ^t]`, the records are `e₁ = x₀`, `e₂ = −x₁`,
+  `e₃ = x₃ − x₀x₁`, `e₄ = x₀x₃ − x₂` in Witt components; phase ⟺ `x₃ ≡ x₀x₁ (2)`, dark ⟺ `(4)`; the spine defect is
+  `3x₃/x₀`; lift = Frobenius, spine `S ∪ (S+h)` = Verschiebung. Trig identities are Newton on `\{k,−k\}` (half-angle =
+  the carry `e₂ = 1`); `√−2 ↦ y w²`, `√2 ↦ y w² F(u₃)`, `i ↦ 1 + w²` at conductor 8; `ln 2`'s 2-adic face is `\log 3`,
+  the parameter of `σ₃`. Point ⊔ class is on the spine with `m = N−3` exactly: a `y`-twisted sum of equal-depth
+  records loses exactly one top digit.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
