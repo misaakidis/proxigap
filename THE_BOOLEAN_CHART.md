@@ -645,6 +645,11 @@ Harness `experiments/o026_radial_escape.py`.
   level are the circle positions mod `2^{j−2}` `[P]`. Removing full circles and antipodal pairs leaves a **core of ≤ 6 points**
   on every member at `h ≤ 64` `[M]`. Harness `experiments/o026aa_circle_coordinates.py`.
 
+- **Two coordinates together (O026 §32) `[P]`:** a union of full circles `G` has `e₃(G) = e₁(G) = Σ x^{r}w^{h−6}`,
+  `e₂(G) = Σ x^{2r}w^{h−12}`; `G ⊔ C` is phase ⟺ `e₃(C) + g(e₂(C)+1) + Ec₁ = 0`; since `(w^{h−16})` needs `≥ h/16` monomials,
+  for `h > 16\binom{|C|}{3}` the core is a phase set of its own mass under one finite compatibility. The one remaining
+  statement: the core is bounded uniformly in the conductor. Harness `experiments/o026ab_two_coordinates.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
