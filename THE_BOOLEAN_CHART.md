@@ -535,6 +535,12 @@ Harness `experiments/o026_radial_escape.py`.
   fails at the leading digit of the shallower sub-half mixed record `M = E₂' + a'a''` (42/43).
   Harness `experiments/o026i_harmonics.py`.
 
+- **E-law / N-law (O026 §15) `[P+T]`:** `γ(a)_e𝔑 = P²γ'(P) + w'N_A + w'²Q²γ'(Q) + w'(P+Q)c'(Q)` and
+  `γ(a)_o𝔑 = c'(N_A) + c'(Q)c'(a') + w'a'σ₃'(Q)`, so **`v'(γ(a)_o) ≥ v'(a'a'') + 1`** (proved): the defect
+  of an odd set is, harmonic by harmonic, the defects of its sub-halves plus the product of their sums.
+  Deep L1 = the four harmonic equations cannot hold jointly past two digits beyond the shallowest of
+  `M_A, M_B, N_A+½, N_B+½`. Harness `experiments/o026j_E_and_N_laws.py`.
+
 **Fences.** `h = 64` is families, not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
