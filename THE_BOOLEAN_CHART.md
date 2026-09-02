@@ -583,6 +583,11 @@ Harness `experiments/o026_radial_escape.py`.
   odd–odd matching depth `m ≤ n−3` (max `1, 5, 13` at `n = 4, 8, 16`): the two reflection defects are never both
   2-periodic. Harness `experiments/o026q_odd_depth_law.py`.
 
+- **Escape depth along the recursion (O026 §21) `[M]`:** lifts double `[P]`; class ⊔ pair `\{0,4,5\}`; cross-pair
+  paddings and the fifth family `≤ 1`; case (i) `0`; mixed spine members `≤ 5`; paddings equal the half's `d^*` on the
+  `h ≤ 32` census but **not at 64** (`(3,1)`, `(4,10)` occur) — the born bound is not inherited along the padding edge,
+  only re-established there. Harness `experiments/o026s_transfer_laws.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
