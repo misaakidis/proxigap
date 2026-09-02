@@ -541,6 +541,11 @@ Harness `experiments/o026_radial_escape.py`.
   Deep L1 = the four harmonic equations cannot hold jointly past two digits beyond the shallowest of
   `M_A, M_B, N_A+½, N_B+½`. Harness `experiments/o026j_E_and_N_laws.py`.
 
+- **The L1 descent (O026 §16) `[T]`:** the reflection `e₃(B) ≡ y^{-1}b e₂(A)` splits through the tower into
+  `y'(y'γ'(b'') + E₂'_B) ≡ (b'/b'')E₂'_A + y'a'a''` — a pincer between sub-pair records with a unit twist
+  and a product term: **deep L1 and case (I) are one object**, the twisted pincer, whose base is exhaustive
+  at conductor 16. Harness `experiments/o026k_L1_descent.py`.
+
 **Fences.** `h = 64` is families, not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
