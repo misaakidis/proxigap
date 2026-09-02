@@ -519,14 +519,15 @@ Harness `experiments/o026_radial_escape.py`.
   reflection). First rung `[P, finite]`: `m ≥ 6 ⟹ e₂(A), e₂(B) ∈ (w⁴)`. Two laws `[M]`: **L1**
   `m ≤ \min(v(e₂A), v(e₂B)) + 2` (exhaustive `h=16`, 10.7M pairs; random to `h=128`); **L2**
   `v(e₂(A)) ≤ h/2−4` for odd pair-free `|A| ≥ 3` (extremal: point ⊔ full odd-class section, derived).
-  **L1 + L2 ⟹ §6's even-split law**; with §11 the born bound is open only for a half with `v(e₁)=1`.
+  ~~**L1 + L2 ⟹ §6's even-split law**~~ **L1 is refuted for `t ≥ 4` (O026 §18: excess up to 6 at conductor 32);**
+  L2 and shallow L1 stand; the even-split law is `[M]` again (max matching depth 13 < 16 in the sample).
   The tower `R_h = R_{h/2}[w]/(w²−w')`, `v(f) = \min(2v'(f_e), 2v'(f_o)+1)`, splits every record
   (`e₂(A) = F(E₂'+a'a'') + wF(a'a'')`). Harness `experiments/o026f_odd_odd.py`.
 
 - **L2 is a theorem (O026 §13) `[P]`:** `v(e₂(A)) ≤ H/2 − 4` for odd pair-free `|A| ≥ 3`, equality iff
   point ⊔ full section of the opposite class — induction through the tower, base `H = 16` exhaustive,
   candidate set at `H = 32` (1.9M sets) checked. **L1 is a theorem for `t ≤ 3`** (finite, conductor 8).
-  The even-split law now needs only L1 for deep pair records (`t ≥ 4`), a one-octave-down statement.
+  Deep L1 was subsequently **refuted** (§18); the even-split law needs a replacement law for deep records.
   Harnesses `experiments/o026g_L2_theorem.py`, `o026h_L1_shallow.py`.
 
 - **Harmonic form (O026 §14) `[T]`:** with `a = (P,Q)`, `P = a'+a''`, `𝔑 = P² + w'Q²`:
@@ -550,6 +551,11 @@ Harness `experiments/o026_radial_escape.py`.
   N-case of L1 it forces equal sub-half product depths, `ν ≥ 3`, and `v'(γ'(x'+x'')) = ν+1`: the merged
   sub-halves must sit on the spine to `ν+1` digits — the recursion in its cleanest form.
   Harness `experiments/o026l_digit_law.py`.
+
+- **Retraction (O026 §18) `[X]`:** L1 fails for deep pair records — `A=(2,7,9,13,15,17,24,28,30)`,
+  `B=(2,3,4,7,8,9,14,15,17)` at conductor 32 has `t=7`, `m=10`; excess reaches 6. All such pairs satisfy
+  §17's necessary conditions exactly (`ν=3`, defects at depth 4). Frontier: how far the spine defect of an
+  odd `Z = X'ΔX''` can track `w'x'x''/(x'+x'')²`. Harness `experiments/o026m_L1_refuted.py`.
 
 **Fences.** `h = 64` is families, not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
