@@ -629,6 +629,12 @@ Harness `experiments/o026_radial_escape.py`.
   `N_A ≡ E₂'_B`, `E₂'_A ≡ η'N_B` modulo constants — records reflecting products to within the top digit. TIV is the same
   integer at an odd prime; the certificate is the per-shape, per-conductor check `p ∤ N(e₃(T)/2)`.
 
+- **The point theorem (O026 §29) `[P]`:** an odd set with `e₂ ≡ 0` is a point — in the tower `e₂ = (E₂' + b'b'', b'b'')`
+  and a product of opposite-parity sub-half sums vanishes only if a sub-half is empty. So one even point ⊔ an odd set is
+  never phase (mass ≥ 6): the smallest odd–odd object is closed. Deep records: `v(e₂(B)) ≥ N−3` ⟺ the even sub-half is a
+  class union mod 2 and `E₂'_B` is constant — the towers of class unions ⊔ point that are extremal for L2 and for the sharp
+  even-split law. Harness `experiments/o026y_point_theorem.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
