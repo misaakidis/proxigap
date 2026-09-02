@@ -654,6 +654,11 @@ Harness `experiments/o026_radial_escape.py`.
   `e₃ = w^{h/2}Γ(p̄)`; with deep circles, phase forces `ρ(core) ≡ e₁(2P̄) \pmod{w^{h/2}}` — the core's triple-over-sum is the
   doubled pair representatives (case (i)'s `e₃(X) = η^c x` is the one-pair instance). Harness `experiments/o026ac_fold_law.py`.
 
+- **The dense end (O026 §35) `[P + T]`:** `e₃(ℤ/h ∖ M) = e₃(M) + m³ + m₀w^{h−2} + (1+m₀+m₁+\binom{|M|}{2})w^{h−1}`; for
+  `\binom{|M|}{3} + |M|² < h/2` the complement is phase iff `e₃(M) = mF(m)`, `|M|` even, `|M_{odd}| + \binom{|M|}{2} ≡ 1`.
+  Menu: antipodal pairs, and at 32 the 6-sets of fibres over fibres. Sparse end `e₃(C) = 0`, dense end `e₃(M) = mF(m)`:
+  one identity, one injected monomial count each; the middle is THE_FOLD's telescope. Harness `experiments/o026ad_dense_end.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
