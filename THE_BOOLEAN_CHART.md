@@ -606,6 +606,12 @@ Harness `experiments/o026_radial_escape.py`.
   hence the spectrum `\{0,1,3,4,5\}` and **the born bound ⟺ the three carry digits avoid an explicit rank-≤3
   subspace**. Harness `experiments/o026u_sign_operator.py`.
 
+- **The padding edge of the born bound is proved (O026 §25) `[P + T]`:** with `a^+ = 2/π`, `p₂ = 0`, the class's sign
+  freedom collapses to one bit and `e ≡ E'_2w' + (1+E'_2+E'_3)w'^2`, `o_0 = τ_{B,0} + [β=2]`, `o_1 = τ_{B,0}+τ_{B,1}+b_3`;
+  `d^* ≥ 6` would need `E'_3 = 1`, but `E'_3 = c_0c_3 + c_1c_2 ≡ 0` whenever `v'(b) ≥ 2`. So `d^* ≤ 5` on every padding,
+  with the rule `d^* = 0/3/5` (4 for mono-parity `B̄`) from three bits of `B̄` — which is why §21's naive law broke.
+  Harness `experiments/o026v_padding_born_bound.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
