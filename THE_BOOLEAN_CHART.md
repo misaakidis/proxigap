@@ -529,6 +529,12 @@ Harness `experiments/o026_radial_escape.py`.
   The even-split law now needs only L1 for deep pair records (`t ≥ 4`), a one-octave-down statement.
   Harnesses `experiments/o026g_L2_theorem.py`, `o026h_L1_shallow.py`.
 
+- **Harmonic form (O026 §14) `[T]`:** with `a = (P,Q)`, `P = a'+a''`, `𝔑 = P² + w'Q²`:
+  `γ(a)_e = 𝔑 + [Pσ₃'P + w'σ₃'Q(P+y'Q)]/𝔑`, `γ(a)_o = [Qσ₃'P + Pσ₃'Q + w'(P+Q)σ₃'Q]/𝔑`, `e₂(A) = (E₂'+a'a'', a'a'')`;
+  the odd–odd pincer is four equations one octave down and `γ_e ≈ γ'(P)` (self-similarity). Deep L1
+  fails at the leading digit of the shallower sub-half mixed record `M = E₂' + a'a''` (42/43).
+  Harness `experiments/o026i_harmonics.py`.
+
 **Fences.** `h = 64` is families, not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
