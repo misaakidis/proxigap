@@ -494,6 +494,14 @@ Harness `experiments/o026_radial_escape.py`.
   `N_j` the triples whose sum mod `h` contains `j` and `W_j` those among them that wrap past
   `h` — multiplicities mod 8 and the carry; the turn moves the wraps by image elements (S008).
 
+- **Closed form (O026 §9) `[T]`:** the carry is the second `Z`-block, `ē₃^{(2h)}(T) = Z^h Q`, and the
+  escape depth is the same with target `Q` (4828/4828), so the born bound is the mod-2 statement
+  *no mixed pair-free `T ⊆ ℤ/2h` has `v(ē₃(T)) ≥ h+6`*. With halves `A, B ⊆ ℤ/h`, `a = e₁(A)`,
+  `b = e₁(B)`, `E₂ = e₂(A) + y e₂(B)` and the **spine defect `γ(x) = x² + σ₃(x)/x`**:
+  `𝓔 = a(γ(a) + E₂)`, `𝓞 = b(yγ(b) + E₂)`, `v(ē₃(T)) = \min(2v(𝓔+𝓞), 2v(𝓞)+1)`; darkness is `E₂`
+  matching both spine defects, one twisted by `y`; `γ` is quantized at the bottom (`|A|` odd ⟹
+  `γ ∈ (w⁴)`). Harness `experiments/o026b_spine_defect.py`.
+
 **Fences.** `h = 64` is families, not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
