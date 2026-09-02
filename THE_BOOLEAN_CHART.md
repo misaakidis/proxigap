@@ -567,7 +567,23 @@ Harness `experiments/o026_radial_escape.py`.
   joint matching depth peaks at 13 (`< 16`) and 10 (`< 32`). The even-split law is a statement about the
   conjunction. Harness `experiments/o026o_reflection_depths.py`.
 
-**Fences.** `h = 64` is families, not the census; "born = mixed" is the corpus's
+- **The antipodal law (O026 §20) `[M]`:** on the full census `h ≤ 32` and the families at 64, `v(e₁(S))` is a
+  **power of two** and `e₁(S) ≡ y^r w^v \pmod{w^{2v}}` for `v < h/2`: one antipodal pair of odd classes at level
+  `2v`, one `2 \bmod 4` class per level below. Descends `[P]`: the law for `S` ⟺ the law for the shallower half
+  plus "the sibling is twice as deep". Not level-local. Harness `experiments/o026p_antipodal_law.py`.
+- **The classification of the halves (O026 §20) `[P]`:** with even halves, either one half has an odd number of odd
+  elements (`\min(α,β)=1`, `v(e₁)=2`), or one half is `∅`, a class mod 2 (forces `β=1`), a cross pair of classes mod 4
+  (`B` then phase to `n−6+β` digits), or `ℤ/n` (padding). The `h=32` census is exactly lifts 80 + paddings 192 +
+  cross-pair paddings 128 + pair-host ⊔ odd pair 256.
+- **A fifth family at `h = 64` (O026 §20) `[M]`:** cross pair ⊔ near-phase `B` (`|B|=14`, `β=4`, `e₃(B) ≠ 0`): 1024
+  members outside the four constructible families, `d^* ∈ \{0,1\}`. Harness `experiments/o026r_crosspair_family64.py`.
+- **The odd-depth theorem (O026 §20) `[P]`:** `v(e₁(S)) = 2k+1`, `k ≥ 1` ⟹ `v(ē₃(S)) ≤ 2k+2`: `Γ(w^k u)` has depth
+  exactly `k`, `Γ(\text{unit}) ∈ (w^4)`. A phase member has `v(e₁)` even or 1; the even-split law is the case `k=0`.
+- **The quantitative even-split law (O026 §20) `[M, exhaustive h ≤ 32]`:** `v(e₁(S)) = 1` ⟹ `v(ē₃(S)) ≤ h−5`, i.e.
+  odd–odd matching depth `m ≤ n−3` (max `1, 5, 13` at `n = 4, 8, 16`): the two reflection defects are never both
+  2-periodic. Harness `experiments/o026q_odd_depth_law.py`.
+
+**Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
 
