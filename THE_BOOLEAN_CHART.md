@@ -618,6 +618,11 @@ Harness `experiments/o026_radial_escape.py`.
   `h = 32, 64`). Lifts, paddings and cross pairs are done; the born bound now rests on case (i) and the even-split law.
   Harness `experiments/o026w_crosspair_born_bound.py`.
 
+- **Pair-hosts (O026 §27) `[M + P]`:** `ℤ/16` has 16 pair-hosts (class mod 2 ⊔ four points), `ℤ/32` has 32, all lifts of
+  them; `F` preserves the digit-0 targets, so case (i) with a pair has `d^* = 0` at every conductor on lifted hosts. A host is
+  an odd set `Z = X ⊔ \{m\}` with `γ(z) = η^m(z+η^m)²/z`, a shifted spine. Open: hosts born above 32; case (i) with `|Y| ≥ 6`.
+  Harness `experiments/o026x_pair_hosts.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
