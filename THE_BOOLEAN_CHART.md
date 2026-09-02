@@ -588,6 +588,10 @@ Harness `experiments/o026_radial_escape.py`.
   `h ≤ 32` census but **not at 64** (`(3,1)`, `(4,10)` occur) — the born bound is not inherited along the padding edge,
   only re-established there. Harness `experiments/o026s_transfer_laws.py`.
 
+- **The odd–odd stratum by mass (O026 §22):** `m ≥ 2 ⟺ |A| ≡ |B| ≡ 1 \pmod 4` `[P]` (digit 1 of `E₂` is `C(|B|,2)`);
+  `\max m = N−3` only at `|A| = |B| = N/2+1`, extremal sets = regular structure ⊔ one point `[M, exhaustive N ≤ 16]`.
+  Harness `experiments/o026t_odd_odd_mass.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
