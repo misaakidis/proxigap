@@ -674,7 +674,9 @@ Harness `experiments/o026_radial_escape.py`.
   `a_k/2 = m_k/2 + \mathrm{wrap}_k + L(ε̂)_k`. Measured: `\operatorname{rank} \operatorname{Im}L \bmod w^6 ≤ 2`, the
   angular carry is zero or inside `\operatorname{Im}L` on the whole census (the escape is the wrap), `d^*` is a function of the
   fold to `h/2`, `|S| ≡ 2 \bmod 4`. A finite reduction to conductor 16 was tried and retracted before commit (the wrap is
-  not fold data). Harness `experiments/o026af_escape_digit_law.py`.
+  not fold data). Closed forms: `e₂` is a unit, `(e₂)_3 = n₀n₃ + n₁n₂ = 0`, `L(x^t)` has digits 0, 1 zero and digit 2
+  `= (e₂)_2 + t`, so `\operatorname{Im}L` leads at `\{2,4\}`; `d^* = 0 ⟺` an odd number of horizon-crossing triples.
+  Harness `experiments/o026af_escape_digit_law.py`.
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or

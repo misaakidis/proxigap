@@ -171,4 +171,22 @@ for h, pool, mod in ((32, mem[32], 16), (64, mem64, 32), (64, mem64, 16)):
         byd[key].add(dstar(S, h)[0])
     print(f"h={h}, grouped by the {mod}-fold multiset: {len(bywrap)} classes; wrap constant in {sum(len(v)==1 for v in bywrap.values())}, "
           f"coset constant in {sum(len(v)==1 for v in bycoset.values())}, d* constant in {sum(len(v)==1 for v in byd.values())}")
+# ================================================================ the finite side in closed form: e2 a unit, L(x^t) mod w^6, the digit-0 kill
+lead = Counter(); k0 = Counter()
+for h in (16, 32):
+    for S in mem[h]:
+        n = h; e1, e2 = ek(S, 1, n), ek(S, 2, n); D2 = superset_zeta([e2 >> i & 1 for i in range(n)], n)
+        assert D2[0] == 1 and len(S) % 4 == 2 and sum(s % 2 for s in S) % 2 == 0          # e2 a unit; |S| = 2 mod 4; |S_odd| even [M]
+        n0, n1, n2, n3 = [sum(1 for s in S if s % 4 == r) for r in range(4)]
+        assert D2[1] == 0 and D2[2] == (n0 * n2 + C(n1, 2) + C(n3, 2)) % 2 and D2[3] == (n0 * n3 + n1 * n2) % 2 == 0   # (e2)_1 = |S_odd|, (e2)_2, (e2)_3 class-size forms
+        gens = {t: digits(pmul(e2, 1 << t, n) ^ pmul(e1, 1 << (2 * t % n), n) ^ (1 << (3 * t % n)), n, 6) for t in S}
+        for t, g in gens.items():                                                            # digit 1 of L(x^t) = (e2)_1 = 0; digit 2 = (e2)_2 + t  when v(e1) >= 3
+            assert g & 1 == 0 and (g >> 1) & 1 == D2[1]
+            if vw(e1, n) >= 3: assert (g >> 2) & 1 == (D2[2] + t) % 2
+        lead[(h, tuple(sorted(lead_basis(list(gens.values())).keys())))] += 1
+        crossing = sum(1 for c in itertools.combinations(S, 3) if h <= sum(c) < 2 * h)
+        k0[(h, dstar(S, h)[0] == 0, crossing % 2)] += 1
+assert all(set(v) <= {2, 4} for (_, v) in lead) and all(z == c for (_, z, c) in k0)
+print("finite side: e2 is a unit, (e2)_1 = |S_odd| = 0, (e2)_3 = n0 n3 + n1 n2 = 0, L(x^t) has digit 1 = 0 and digit 2 = (e2)_2 + t;")
+print("   Im L mod w^6 lead digits:", dict(sorted(lead.items())), ";  d* = 0 <=> an odd number of horizon-crossing triples:", dict(sorted(k0.items())))
 print("all assertions passed")
