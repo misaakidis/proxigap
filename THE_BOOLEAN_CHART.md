@@ -640,6 +640,11 @@ Harness `experiments/o026_radial_escape.py`.
   `v'(b'') ≤ 2` is impossible `[P]`; (α) alone admits Galois-dilated intervals (`σ₃(e₂[0,5)) = η e₂[0,4)`), so the kill needs
   the triple record one octave down. Harness `experiments/o026z_lift_subcase.py`.
 
+- **Multiplicative coordinates (O026 §31):** `t = 2^ℓ ε 3^i` puts `ℤ/2^k` on levels of two circles; Frobenius = level shift,
+  `σ₃` = unit rotation, the antipode = the half-turn `3^{2^{k−3}} = 1 + 2^{k−1}` `[P]`; additive classes mod `2^j` on the odd
+  level are the circle positions mod `2^{j−2}` `[P]`. Removing full circles and antipodal pairs leaves a **core of ≤ 6 points**
+  on every member at `h ≤ 64` `[M]`. Harness `experiments/o026aa_circle_coordinates.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
