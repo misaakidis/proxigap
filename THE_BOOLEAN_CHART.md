@@ -599,6 +599,13 @@ Harness `experiments/o026_radial_escape.py`.
   the parameter of `σ₃`. Point ⊔ class is on the spine with `m = N−3` exactly: a `y`-twisted sum of equal-depth
   records loses exactly one top digit.
 
+- **The sign-word operator (O026 §24) `[P + T]`:** over `ℤ[η]`, `e₃(T) = 𝓔 + ζ𝓞` with `𝓔 = x₃(a) + aE₂`,
+  `𝓞 = ηx₃(b) + bE₂`; dark ⟺ both `≡ 0 (4)`. Signs enter as `2L` with `L_𝓔 = σ₃(ε̂) + E₂ε̂ + aF(ε̂) + ηaF(δ̂) + ηab\,δ̂`,
+  `L_𝓞 = ησ₃(δ̂) + E₂δ̂ + bF(ε̂) + ηbF(δ̂) + ab\,ε̂`; the closed form reproduces `d^*` on the whole census (696/696).
+  Mod `w'^3`: digit 0 never moves, digit 1 has rank one (parity of flips in the deep half), total rank 2–3 of 6;
+  hence the spectrum `\{0,1,3,4,5\}` and **the born bound ⟺ the three carry digits avoid an explicit rank-≤3
+  subspace**. Harness `experiments/o026u_sign_operator.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
