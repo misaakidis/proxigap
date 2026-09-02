@@ -557,6 +557,11 @@ Harness `experiments/o026_radial_escape.py`.
   §17's necessary conditions exactly (`ν=3`, defects at depth 4). Frontier: how far the spine defect of an
   odd `Z = X'ΔX''` can track `w'x'x''/(x'+x'')²`. Harness `experiments/o026m_L1_refuted.py`.
 
+- **The odd–odd system, closed form (O026 §19) `[T]`:** (C) `γ(a) ≡ yγ(b)`, (Ro) `E₂'_B ≡ N_A + γ(a)_o`,
+  (Re) `E₂'_A + E₂'_B ≡ γ(a)_e + N_A + y'N_B` — exactly the four harmonic equations (519/519); hence
+  `E₂'_A ≡ y'(N_B + γ(b)_o)`: **records reflect products one octave down**, with a twist and a defect
+  per octave, bottoming out at conductor 8. Harness `experiments/o026n_reflection_system.py`.
+
 **Fences.** `h = 64` is families, not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
