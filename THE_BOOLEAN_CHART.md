@@ -523,6 +523,12 @@ Harness `experiments/o026_radial_escape.py`.
   The tower `R_h = R_{h/2}[w]/(w²−w')`, `v(f) = \min(2v'(f_e), 2v'(f_o)+1)`, splits every record
   (`e₂(A) = F(E₂'+a'a'') + wF(a'a'')`). Harness `experiments/o026f_odd_odd.py`.
 
+- **L2 is a theorem (O026 §13) `[P]`:** `v(e₂(A)) ≤ H/2 − 4` for odd pair-free `|A| ≥ 3`, equality iff
+  point ⊔ full section of the opposite class — induction through the tower, base `H = 16` exhaustive,
+  candidate set at `H = 32` (1.9M sets) checked. **L1 is a theorem for `t ≤ 3`** (finite, conductor 8).
+  The even-split law now needs only L1 for deep pair records (`t ≥ 4`), a one-octave-down statement.
+  Harnesses `experiments/o026g_L2_theorem.py`, `o026h_L1_shallow.py`.
+
 **Fences.** `h = 64` is families, not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
