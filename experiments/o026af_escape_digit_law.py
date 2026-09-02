@@ -189,4 +189,28 @@ for h in (16, 32):
 assert all(set(v) <= {2, 4} for (_, v) in lead) and all(z == c for (_, z, c) in k0)
 print("finite side: e2 is a unit, (e2)_1 = |S_odd| = 0, (e2)_3 = n0 n3 + n1 n2 = 0, L(x^t) has digit 1 = 0 and digit 2 = (e2)_2 + t;")
 print("   Im L mod w^6 lead digits:", dict(sorted(lead.items())), ";  d* = 0 <=> an odd number of horizon-crossing triples:", dict(sorted(k0.items())))
+# ================================================================ THE WRAP LAW: the carry quotient of the integer triple polynomial
+def polydiv_exact(num, den):
+    num = num[:]; q = [0] * (len(num) - len(den) + 1)
+    for i in range(len(q) - 1, -1, -1):
+        c = num[i + len(den) - 1]; assert c % den[-1] == 0; q[i] = c // den[-1]
+        for j, d in enumerate(den): num[i + j] -= q[i] * d
+    assert all(v == 0 for v in num); return q
+okw = Counter()
+for h in (16, 32):
+    for S in mem[h]:
+        n = len(S); P = [0] * (3 * h); Nc = [0] * h
+        for c in itertools.combinations(S, 3):
+            s = sum(c); Nc[s % h] += 1
+            for k in range(s + 1): P[k] += C(s, k)
+        N = [sum(Nc[s] * C(s, k) for s in range(h)) for k in range(3 * h)]
+        den = [C(h, i) for i in range(h + 1)]; den[0] -= 1
+        Q = polydiv_exact([p - q for p, q in zip(P, N)], den)
+        wrap = [sum(C(sum(c) - h, k) for c in itertools.combinations(S, 3) if h <= sum(c) < 2 * h) % 2 for k in range(h)]
+        assert all(Q[k] % 2 == wrap[k] for k in range(h))
+        p1 = sum(S); p2 = sum(t * t for t in S); M1 = sum(Nc[s] * s for s in range(h)); M2 = sum(Nc[s] * s * s for s in range(h))
+        s1 = C(n - 1, 2) * p1; s2 = C(n - 1, 2) * p2 + (n - 2) * (p1 * p1 - p2)
+        assert (s1 - M1) % h == 0 and ((s1 - M1) // h) % 2 == wrap[0] and (s2 - M2) % (2 * h) == 0 and ((s2 - M2) // (2 * h)) % 2 == wrap[1]
+        okw[h] += 1
+print("WRAP LAW: P_T - N = ((1+w)^h - 1) Q, wrap_k = Q_k mod 2; wrap_0 = (sum sigma - sum N_s s)/h, wrap_1 = (sum sigma^2 - sum N_s s^2)/2h (mod 2):", dict(okw))
 print("all assertions passed")

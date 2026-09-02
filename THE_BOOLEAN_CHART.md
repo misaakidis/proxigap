@@ -676,7 +676,9 @@ Harness `experiments/o026_radial_escape.py`.
   fold to `h/2`, `|S| ≡ 2 \bmod 4`. A finite reduction to conductor 16 was tried and retracted before commit (the wrap is
   not fold data). Closed forms: `e₂` is a unit, `(e₂)_3 = n₀n₃ + n₁n₂ = 0`, `L(x^t)` has digits 0, 1 zero and digit 2
   `= (e₂)_2 + t`, so `\operatorname{Im}L` leads at `\{2,4\}`; `d^* = 0 ⟺` an odd number of horizon-crossing triples.
-  Harness `experiments/o026af_escape_digit_law.py`.
+  Wrap law: `P_T − N = ((1+w)^h − 1)Q` with `\mathrm{wrap}_k = Q_k \bmod 2` — the wrap is the carry quotient between the
+  integer triple moments (Newton over `ℤ`) and the mod-`h` triple moments; no single functional certifies the deep
+  members. Harness `experiments/o026af_escape_digit_law.py`.
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
