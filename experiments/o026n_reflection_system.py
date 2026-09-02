@@ -6,8 +6,7 @@ Odd-odd system one octave down, closed form.  Claim: the four harmonic equations
 so that m(A,B) = min over the three of their (2*depth or 2*depth+1) failure points.  Verify m computed both ways."""
 import sys, random; sys.path.insert(0,'/home/user/proxigap/experiments'); sys.path.insert(0,'.')
 from o026b_spine_defect import ek, depth, add, superset_zeta, gamma, wmul
-from harmonics import harmonics
-from Elaw import pf
+from o026i_harmonics import harmonics, pf
 from collections import Counter
 random.seed(51)
 def dep(z): return next((j for j in range(len(z)) if z[j]), len(z))

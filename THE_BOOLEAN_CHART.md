@@ -562,6 +562,11 @@ Harness `experiments/o026_radial_escape.py`.
   `E₂'_A ≡ y'(N_B + γ(b)_o)`: **records reflect products one octave down**, with a twist and a defect
   per octave, bottoming out at conductor 8. Harness `experiments/o026n_reflection_system.py`.
 
+- **No single reflection is bounded alone (O026 §19) `[M]`:** on 90k deep pairs per conductor, (Ro) alone
+  reaches 15/18, (Re) alone 16/24, (C) alone 25/27 at `H = 32/64` — each past its phase level — while the
+  joint matching depth peaks at 13 (`< 16`) and 10 (`< 32`). The even-split law is a statement about the
+  conjunction. Harness `experiments/o026o_reflection_depths.py`.
+
 **Fences.** `h = 64` is families, not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
