@@ -623,6 +623,12 @@ Harness `experiments/o026_radial_escape.py`.
   an odd set `Z = X ⊔ \{m\}` with `γ(z) = η^m(z+η^m)²/z`, a shifted spine. Open: hosts born above 32; case (i) with `|Y| ≥ 6`.
   Harness `experiments/o026x_pair_hosts.py`.
 
+- **The one law (O026 §28) `[D]`:** safety(3) ⟺ `x₃ ≢ x₀x₁ (mod 4)` for the Witt components of the Teichmüller sum;
+  every proved kill is "a depth condition on the sum fixes a carry digit the sign operator cannot reach"; the antipodal law
+  is its positive form (one antipodal pair plus Verschiebung material). On the spine the sharp even-split law is
+  `N_A ≡ E₂'_B`, `E₂'_A ≡ η'N_B` modulo constants — records reflecting products to within the top digit. TIV is the same
+  integer at an odd prime; the certificate is the per-shape, per-conductor check `p ∤ N(e₃(T)/2)`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
