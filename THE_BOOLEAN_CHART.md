@@ -508,6 +508,13 @@ Harness `experiments/o026_radial_escape.py`.
   (196/196). Seed: `u` is not a rotation mod `w⁴`, and the sign word's action on digit 2 is slaved to
   digit 1. The rank/odd-gap laws are **not** conductor-4 universal (20848 and 14128 of 27440 patterns).
 
+- **THE GENERIC BORN BOUND (O026 §11) `[P]`:** if the halves have even size and `v(e₁(A)), v(e₁(B)) ≥ 2`,
+  then `v(ē₃(T)) ≤ h+5` — proof: darkness to `h/2+3` forces `γ(a) ≡ yγ(b) \bmod w^4`, and Lemma B
+  (finite, from Lemma A) shows this needs `\min(α,β) = 1`. Covers every census member except the 256
+  `(14, v(e₁)=2)` members at `h=32` (`d* = 0`). **Open:** `\min(α,β) = 1` and odd–odd halves — both
+  reduce to an odd–odd pincer (case I: twisted, one octave down, `[T]` 600/600). Harness
+  `experiments/o026e_generic_theorem.py`.
+
 **Fences.** `h = 64` is families, not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
