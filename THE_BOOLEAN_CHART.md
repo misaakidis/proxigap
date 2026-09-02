@@ -502,6 +502,12 @@ Harness `experiments/o026_radial_escape.py`.
   matching both spine defects, one twisted by `y`; `γ` is quantized at the bottom (`|A|` odd ⟹
   `γ ∈ (w⁴)`). Harness `experiments/o026b_spine_defect.py`.
 
+- **The smallest born object, derived (O026 §10) `[P+T]`:** halves `A = [0,n)`, `B = \{q,q+g\}`:
+  `v(𝓞) = n−2+g` (phase ⟺ `g ≥ 2`), `v(𝓔) = n−1+v(1+u y^c)`, `u = σ₃(w)/w`, `c = 2q+g+1`; the sign
+  word gives `𝓔/W ≡ (0, ε+|P|, 1+ε(1+|P|))`, never `0 \bmod w³`; hence `d* = 0/5/4` for `g = 2/4/≥8`
+  (196/196). Seed: `u` is not a rotation mod `w⁴`, and the sign word's action on digit 2 is slaved to
+  digit 1. The rank/odd-gap laws are **not** conductor-4 universal (20848 and 14128 of 27440 patterns).
+
 **Fences.** `h = 64` is families, not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
