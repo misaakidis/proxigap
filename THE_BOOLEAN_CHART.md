@@ -612,6 +612,12 @@ Harness `experiments/o026_radial_escape.py`.
   with the rule `d^* = 0/3/5` (4 for mono-parity `B̄`) from three bits of `B̄` — which is why §21's naive law broke.
   Harness `experiments/o026v_padding_born_bound.py`.
 
+- **The cross-pair edge of the born bound is proved (O026 §26) `[P + T]`:** with `a^+ = 2η^r/(πq)`, `q = 1+η² = w'^2` over
+  `F₂`, phase pins `e₂(B̄) ≡ η^{2r−1}/u₃^3 \pmod{w'^3}` whose four-digit target has digit 3 equal to 1, so `e_0 = 1 + E'_3 = 1`
+  (`E'_3 = c_0c_3 + c_1c_2 = 0` by the depth of `b`). Hence `d^* = [e_0 = o_0] ≤ 1` on every cross-pair member (2176/2176 at
+  `h = 32, 64`). Lifts, paddings and cross pairs are done; the born bound now rests on case (i) and the even-split law.
+  Harness `experiments/o026w_crosspair_born_bound.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
