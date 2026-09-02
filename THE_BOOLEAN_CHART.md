@@ -546,6 +546,11 @@ Harness `experiments/o026_radial_escape.py`.
   and a product term: **deep L1 and case (I) are one object**, the twisted pincer, whose base is exhaustive
   at conductor 16. Harness `experiments/o026k_L1_descent.py`.
 
+- **Digit law (O026 §17) `[P]`:** `γ(a)_o ≡ [ν \text{ even}] w'^{ν+1} \bmod w'^{ν+2}`, `ν = v'(a'a'')`. In the deep
+  N-case of L1 it forces equal sub-half product depths, `ν ≥ 3`, and `v'(γ'(x'+x'')) = ν+1`: the merged
+  sub-halves must sit on the spine to `ν+1` digits — the recursion in its cleanest form.
+  Harness `experiments/o026l_digit_law.py`.
+
 **Fences.** `h = 64` is families, not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
