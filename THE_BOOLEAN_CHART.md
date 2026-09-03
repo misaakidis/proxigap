@@ -716,6 +716,12 @@ Harness `experiments/o026_radial_escape.py`.
   4,672 members, 2,560 new beyond every family, all `d^* ≤ 5`; with the deep branch a complete census at `h = 64` under the
   decomposition hypothesis, 6,688 members. Harness `experiments/o026al_antipodal_kernel.py`.
 
+- **Triple angle and the two-rung law (O026 §43):** phase is the failure of Chebyshev's `T₃` for a sum mod 4, dark mod 8
+  `[P]`; at the first odd rung the odd classes are fibres over a unit set `R`, the next rung sees a section of them as core,
+  and its rung law is (fold) plus a carry equation *linear* in the new representatives `[P]`; at `v = 4` no configuration with
+  `|R| = 3` is solvable (brute force over 33.5M patterns agrees), so the antipodal law there is a two-rung consequence `[M]`.
+  Harness `experiments/o026am_two_rung_law.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
