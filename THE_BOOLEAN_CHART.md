@@ -699,6 +699,13 @@ Harness `experiments/o026_radial_escape.py`.
   `d^* ≤ 5`, spectrum `\{0,1,3,4,5\}`). Generator carries are universal in
   `n` `[M]`. Harnesses `experiments/o026ah_pure_fibre_kernel.py`, `experiments/o026ai_kernel_census.py`.
 
+- **The kernel in closed form (O026 §41):** `K_n = ⟨x,\ 1 + e₁(2^iℤ/n)\ (i ≤ m−2),\ F^j(c_{n/2^j})\ (j ≤ m−4)⟩` with
+  `c_n = x³ + w^{n−6} = \{3\} ⊔ 8ℤ/n ⊔ (8ℤ/n+2)` (membership `[P]`, generation `[M]` to `n = 128`); carries
+  `γ(g_i) = F^i(x/(1+w+w²))`, `γ(c_n) = 1 + w² + w⁴ \pmod{w⁶}` `[P]`; Leibniz needs the product carry `δ` of the
+  multiplication of base lifts `[P]`; the escape class of a pure-fibre member depends only on a finite type, so the born bound
+  on the deep branch for all `h` reduces to generation, the `n`-independence identities, and a finite table `[M]`.
+  Harness `experiments/o026aj_kernel_generators.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
