@@ -722,6 +722,10 @@ Harness `experiments/o026_radial_escape.py`.
   `|R| = 3` is solvable (brute force over 33.5M patterns agrees), so the antipodal law there is a two-rung consequence `[M]`.
   Harness `experiments/o026am_two_rung_law.py`.
 
+- **The third rung (O026 §44) `[M]`:** at `v = 8` two rungs leave 192 three-pair patterns alive; the third rung (§42's solver
+  over 21 `R` × 4,096 section cores at `h = 64`) finds no member, so the antipodal law at `v = 8`, `h = 64` follows from three
+  rungs of the fold-and-carry equations. Harness `experiments/o026an_third_rung.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
