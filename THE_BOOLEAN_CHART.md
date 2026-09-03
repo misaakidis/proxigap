@@ -703,7 +703,8 @@ Harness `experiments/o026_radial_escape.py`.
   `c_n = x³ + w^{n−6} = \{3\} ⊔ 8ℤ/n ⊔ (8ℤ/n+2)` (membership `[P]`, generation `[M]` to `n = 128`); carries
   `γ(g_i) = F^i(x/(1+w+w²))`, `γ(c_n) = 1 + w² + w⁴ \pmod{w⁶}` `[P]`; Leibniz needs the product carry `δ` of the
   multiplication of base lifts `[P]`; the escape class of a pure-fibre member depends only on a finite type, so the born bound
-  on the deep branch for all `h` reduces to generation, the `n`-independence identities, and a finite table `[M]`.
+  on the deep branch for all `h` reduces to generation, the `n`-independence identities, and a finite table `[M]`;
+  max mixed `d^* = 5` on every generator pattern through `h = 512`.
   Harness `experiments/o026aj_kernel_generators.py`.
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
