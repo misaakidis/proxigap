@@ -690,6 +690,15 @@ Harness `experiments/o026_radial_escape.py`.
   depth `≥ 12` after a cancellation — so `|S_{odd}|` is even (the first two digits of the antipodal law) outside that case.
   Harness `experiments/o026ag_cocycle_ratio.py`.
 
+- **The structural chain (O026 §40):** dichotomy `[P]`: `v(e₁(S)) = h/2` ⟺ `S` is a pure fibre set `P̄ ⊔ (P̄ + h/2)`, else
+  `v(e₁) < h/2` (antipodal-law regime); every deep member measured is pure-fibre. Quarter-spine `[P]`: a lift is
+  `T = T' ⊔ iT'` and `e₃(T) = (1−i)(σ₃(μ) − μ³)/3` with `μ = e₁(T')`, so phase ⟺ `p̄ ∈ K_n = \ker(σ₃ − 3)` on the units of
+  `R_n` and `d^*(S) = \max_ε v'(γ(p̄) + F(p̄)ε̂ + σ₃(ε̂))`, `γ` the cocycle carry, a `σ₃`-twisted derivation on `K_n`.
+  `K_n ⊇` rotations × subgroups-minus-a-point (the corpus's families); `|K_n| = n³/16` `[M]`, so the deep branch is
+  polynomial and was enumerated completely at `h = 64` (2,016 members) and `h = 128` (16,320 members, 12,288 mixed, all
+  `d^* ≤ 5`, spectrum `\{0,1,3,4,5\}`). Generator carries are universal in
+  `n` `[M]`. Harnesses `experiments/o026ah_pure_fibre_kernel.py`, `experiments/o026ai_kernel_census.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
