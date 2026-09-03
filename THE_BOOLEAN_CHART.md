@@ -724,7 +724,8 @@ Harness `experiments/o026_radial_escape.py`.
 
 - **The third rung (O026 §44) `[M]`:** at `v = 8` two rungs leave 192 three-pair patterns alive; the third rung (§42's solver
   over 21 `R` × 4,096 section cores at `h = 64`) finds no member, so the antipodal law at `v = 8`, `h = 64` follows from three
-  rungs of the fold-and-carry equations. Harness `experiments/o026an_third_rung.py`.
+  rungs of the fold-and-carry equations. Harness `experiments/o026an_third_rung.py`. Primitive/lifted dichotomy: the two-rung
+  survivors are exactly the Frobenius-lifted `R`; primitive `R` die within six digits (harness `experiments/o026ao_primitive_kill.py`).
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
