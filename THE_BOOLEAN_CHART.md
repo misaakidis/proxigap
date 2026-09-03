@@ -683,6 +683,13 @@ Harness `experiments/o026_radial_escape.py`.
   bit-columns of `S` are `J`-orthogonal, phase ⟺ the triple-sum bit-columns are totally orthogonal, Haah's towers = the lift
   tower, the born bound = a no-go for born towers. Harness `experiments/o026af_escape_digit_law.py`.
 
+- **The cocycle ratio (O026 §39) `[P]`:** the digit split gives `c(a) = aE`, `y c(b) = bE`, `E = e₂(A) + y e₂(B)`, hence
+  `b c(a) = y a c(b)` (`c(f) = f³ + σ₃(f)`). For a unit `f`, `r(f) = c(f)/f = F(f)(1 + f^{σ₃−3})`; `σ₃ − 3` kills `x` and sends
+  `1 + w^k` to `1 + δ_k`, `δ_k ≡ x^{(k+1)/2}w^{k+1}`. Universality lemma: with a unique minimal term, `r(f) ≡ x^{v/2}w^v
+  \pmod{w^{v+2}}`. Odd-halves theorem: both parity halves odd is impossible unless both cocycle depths sit at an exceptional
+  depth `≥ 12` after a cancellation — so `|S_{odd}|` is even (the first two digits of the antipodal law) outside that case.
+  Harness `experiments/o026ag_cocycle_ratio.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
