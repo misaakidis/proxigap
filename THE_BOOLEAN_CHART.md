@@ -704,7 +704,9 @@ Harness `experiments/o026_radial_escape.py`.
   `γ(g_i) = F^i(x/(1+w+w²))`, `γ(c_n) = 1 + w² + w⁴ \pmod{w⁶}` `[P]`; Leibniz needs the product carry `δ` of the
   multiplication of base lifts `[P]`; the escape class of a pure-fibre member depends only on a finite type, so the born bound
   on the deep branch for all `h` reduces to generation, the `n`-independence identities, and a finite table `[M]`;
-  max mixed `d^* = 5` on every generator pattern through `h = 512`.
+  max mixed `d^* = 5` on every generator pattern through `h = 512`. Mechanism: every generator carry is a unit, the
+  survivor modulo the Jacobian is `w³ + w⁵` (the odd digits of the dense end's carry `x/(1+x+x²) = xw/σ₃(w)`), and the
+  anomaly's depth for the degree-`k` cocycle is `2^{v₂(k−1)} − 2`, a unit exactly at `k ≡ 3 \pmod 4` `[M]` (`o026ak`).
   Harness `experiments/o026aj_kernel_generators.py`.
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
