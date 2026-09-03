@@ -709,6 +709,13 @@ Harness `experiments/o026_radial_escape.py`.
   anomaly's depth for the degree-`k` cocycle is `2^{v₂(k−1)} − 2`, a unit exactly at `k ≡ 3 \pmod 4` `[M]` (`o026ak`).
   Harness `experiments/o026aj_kernel_generators.py`.
 
+- **The antipodal branch (O026 §42):** `S = P ⊔ C`, fibres over `P̄` plus a core that is the law pair `\{r, r+d\}`
+  (with `v(p̄) ≥ n − v`) or the law pair plus one quarter-turn pair `\{s, s + h/4\}` (with `p̄` a unit) `[M]`; phase ⟺
+  (fold) `F(p̄)\bar c₁ = \bar c₃` and (carry) `c(p̄) + p̄\bar c₂ + \bar c₃ + \mathrm{wrap}(F(p̃)c₁) + \mathrm{wrap}(c₃) = 0` `[P]`,
+  for a bare pair `c(p̄) = x^{2r+d}p̄ + x^rF(p̄)/w^{n−v}`. Enumerated by digit-lifting: 416/416 at 32; at 64 the branch has
+  4,672 members, 2,560 new beyond every family, all `d^* ≤ 5`; with the deep branch a complete census at `h = 64` under the
+  decomposition hypothesis, 6,688 members. Harness `experiments/o026al_antipodal_kernel.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
