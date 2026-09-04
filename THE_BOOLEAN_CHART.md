@@ -796,6 +796,11 @@ Harness `experiments/o026_radial_escape.py`.
   `[P]`; `\mathrm{Im}L \bmod w⁸` depends only on `S \bmod 8` with multiplicities mod 4, and the leads law `(2,4,6)` holds on the
   realised local vectors but on only half of all local vectors — a tower property, not level-local `[P + finite]`. The chain does not close.
 
+- **The digit-0 kill as a carry (O026 §58):** `t_0 = [e₂ + e₂^*]_{h−v}` with `e₂^* = (1+w+w²)^v u^{σ₃−1} + w^{2v}u²` the
+  `e₂` Newton predicts from `e₁ = w^v u`, and in pair coordinates `t_0 = κ_A + κ_B`, `t_1 = κ_B`, the carries of the two halves'
+  identities `[P]`; on the shallow stratum the deep half carries `1` and the valuation-1 half `0`, so `d^* = 0` there — G1 is the
+  one bit `κ_{deep} = 1` on every `(1, 2j)` member `[M, h = 32]`. The chain does not close.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is proved on the deep branch (§46), on the bare-pair antipodal branch under §42's decomposition (§47), and by §11 on every member with even halves of valuations ≥ 2; open are exactly G1 and G2 of §51; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
