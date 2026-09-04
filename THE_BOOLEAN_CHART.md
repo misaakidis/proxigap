@@ -727,6 +727,11 @@ Harness `experiments/o026_radial_escape.py`.
   rungs of the fold-and-carry equations. Harness `experiments/o026an_third_rung.py`. Primitive/lifted dichotomy: the two-rung
   survivors are exactly the Frobenius-lifted `R`; primitive `R` die within six digits (harness `experiments/o026ao_primitive_kill.py`).
 
+- **The structure theorem for the kernel (O026 §45):** `K_N = \{x^t(1 + Wδ) : δ ∈ R_n^{σ₃}\}`, `W = 1 + x^n` — every
+  pure-fibre representative set is a rotation of one point plus full circles (`⊇` `[P]`, equality `[M]` to `N = 64`,
+  `|K_N| = n·2^{2\log₂ n − 1}`); the deep branch has a one-point core, and the kernel is the approximate `χ`-eigenspace of the
+  units whose tower has inverse limit `μ_{2^∞}`. Harness `experiments/o026ap_kernel_structure.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
