@@ -763,6 +763,13 @@ Harness `experiments/o026_radial_escape.py`.
   is now a finite-depth induction (tolerance 6 → 3 → 1 → 0 down the octaves) over these linear objects.
   Harness `experiments/o026at_near_kernel.py`.
 
+- **The pair + quarter family in closed form (O026 §50) `[P]`:** `e₃(S) = e₃(S₀) + W·z²\bar c₁F(δ)` exactly (`S₀` the six-point
+  skeleton, `z = x^t`), the kernel of `δ ↦ z²\bar c₁F(δ)` on the invariants is the unions of residue classes mod `2^{J−1}` (single
+  circles to level `J−4`, level pairs at `J−3, J−2`, the top class killed by disjointness), and the skeleton identity
+  `e₃(S₀) = z²yV³(1+z²)` for `d = 2t+n`, `s = t+n/4` makes the base member with the fixed circle `\{n/8, 3n/8\}` phase at every
+  conductor. §48's measured structure is a theorem; the family's escape and the exhaustiveness of the ansatz stay measured.
+  Harness `experiments/o026au_pair_quarter_closed_form.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is proved on the deep branch (§46) and on the bare-pair antipodal branch under §42's decomposition (§47), measured on the pair + quarter family; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
