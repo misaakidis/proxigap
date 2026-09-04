@@ -777,6 +777,11 @@ Harness `experiments/o026_radial_escape.py`.
   statements: (G1) every `v(e₁) = 2` member is a §50 pair + quarter member (no new pair-host, §27), and (G2) the even-split law at
   the exceptional depths. Harness `experiments/o026av_core_proportionality.py`.
 
+- **The proof-chain audit (O026 §52):** with §2 (doubling), the mass theorem, §11 (both halves even with valuations `≥ 2`),
+  §20(e)/§51 (case (I) is `v(e₁) = 2`), §27/§50 (`d^* = 0` on the pair + quarter family at every conductor) and §39/§49 (odd–odd
+  members only at the exceptional depths), safety(3) is reduced to exactly two open statements: **G1**, every `v(e₁) = 2` member is a
+  §50 member, and **G2**, no member has both halves odd. A counterexample to safety(3) must have `v(e₁(S)) ∈ \{1, 2\}`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is proved on the deep branch (§46), on the bare-pair antipodal branch under §42's decomposition (§47), and by §11 on every member with even halves of valuations ≥ 2; open are exactly G1 and G2 of §51; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
