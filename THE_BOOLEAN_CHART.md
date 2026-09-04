@@ -855,6 +855,20 @@ Harness `experiments/o026_radial_escape.py`.
   theorems: **a quarter-lift on at most three leaves is never Teichmüller** at any conductor. Harness
   `experiments/o026bi_teichmuller_refuted.py`. The corrected conjecture keeps the phase hypothesis, now known to be necessary.
 
+- **The 3-adic unit law is false (O026 §72) `[X]`:** a 62-point pair-free **phase** word at `h = 64` — shadow `ℤ/64 ∖ {17,49}`,
+  the full circle minus one antipodal pair — has `e₃ ∈ 𝔭₃` (and `e₃ ≠ 0`). So §61(c), §66(a)'s "the kill target has a unit leaf at
+  3", target 5, and §71(c) all fall, and the **prime-choice route at the prime 3 is closed** (`\bar{𝔭}₃` too, by `σ₋₁`). The law is
+  exhaustively TRUE at `h ≤ 32` — all 20,645,233,664 phase words, decided by the mod-3 pair equations
+  `e₃(T) = [e₃(A) + y a e₂(B)] + ζ[e₂(A) b + y e₃(B)]` as a meet-in-the-middle over the sign word `[finite]`. Twice now a census
+  stopped one octave short of the first counterexample. Harness `experiments/o026bj_three_adic_refuted.py`.
+
+- **Safety(3) on the full-like stratum, PROVED (O026 §73) `[P]`:** for `p₂(U) = 0`, `e₂ = e₁²/2` and Newton give
+  `e₃(U) = 0 ⟺ σ₃(G) = G³ ⟺ w(G) = 0` **over ℤ**, `G` the quarter-lift. But `σ₃(G) = G³` forces `G^{3^{h/2}−1} = 1`, i.e. `G` a
+  root of unity, while a quarter-lift of `n ≥ 2` points has exactly `n` non-zero coordinates in the basis `{ζ^u}_{u<h}`. So
+  **`e₃ ≠ 0` on every full-like configuration, at every conductor** — three lines at the prime 3 for the stratum §§46–47 close at 2,
+  and covering non-phase words too. Corollaries: the refuted law survives as a **sieve** (`w = 0 ⟹ w ∈ 𝔭₃`), and
+  `e₃(T) = 0 ⟹ e₁(T) ∉ 𝔭₃` in one line. Harness `experiments/o026bk_fulllike_safety.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof.
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's

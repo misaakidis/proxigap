@@ -368,6 +368,24 @@ for T in list(hits)[:12]:                       # cross-check the mod-2 test aga
     assert (ek2(sorted(Sb + [s + 16 for s in Sb]), 3, 32) == 0) == (not (esym(U, 3, 32) % 2).any())
 for rep, sz in orbits:
     assert frozenset(rep) in hits and sorted(REP32[len(rep)]) in ([sorted(r) for r, _ in orbits])
+# THE SIEVE.  For a full-like word U with quarter-lift G:  p2(U) = 0 gives e2 = e1^2/2, so Newton
+# reads 3 e3(U) = sigma3(e1 U) + e1(U)^3 / 2, and with e1(U) = (1+i)G, (1+i)^3 = -2(1-i):
+#        e3(U) = 0   <=>   sigma3(G) = G^3   <=>   w(G) = 0 OVER Z.
+# So safety(3) on the deep branch is "w(G) != 0", and w(G) = 0 forces w(G) in P3: the 2048
+# Teichmuller quarter-lifts are the ONLY candidates at h = 32.
+for T in list(hits)[:60]:
+    G = sorted(T); U = fulllike(G, 32)
+    F = e1(U, 32); F3 = negmul(negmul(F, F, 32), F, 32)
+    assert not (F3 % 2).any()
+    assert np.array_equal(3 * esym(U, 3, 32), sig3(U, 32) + F3 // 2)      # the Newton identity
+    assert (not esym(U, 3, 32).any()) == (not wcarry(G, 32).any())        # e3(U) = 0 <=> w(G) = 0
+nz = sum(1 for T in hits if wcarry(sorted(T), 32).any())
+assert nz == len(hits)
+print("(5)   the SIEVE: e3(full-like U) = 0 iff w(G) = 0 over Z, so only Teichmuller quarter-lifts")
+print("(5)   can be unsafe -- and all %d of them have w(G) != 0.  Independent exhaustive proof of" % nz)
+print("(5)   SAFETY(3) ON THE DEEP BRANCH AT h = 32; and with the two-/three-leaf theorems (4),")
+print("(5)   safety(3) holds on every deep-branch word whose quarter-lift uses <= 3 leaves, at")
+print("(5)   EVERY conductor.")
 print("(5) h = 32 EXHAUSTIVE: exactly %d Teichmuller quarter-lifts = 2 FREE orbits of 1024 = 64*16 "
       "(rotation x <3>), of sizes 13 and 16, all with >= 7 leaves, and NONE is phase." % len(hits))
 print("(5)   => the DEEP-BRANCH 3-ADIC LAW holds exhaustively at h = 32: no full-like phase word "

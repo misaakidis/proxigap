@@ -2047,6 +2047,8 @@ Three fronts, ordered: the bottom 576 (pure Kummer), the middle (derive `L_j`), 
 | S028 | S015 §1's TIV identification through `N(Y)` (retracted with the norm formula) — repaired with the right object: the invariant is **`e₃(U)`/`A(𝔠)` itself**; the unification stands, cleaner (safety = the ramified member of one divisibility family). S015 §§2–3 stand. |
 | S044 | S042 §2's "quarter-turn grading (±i)" gloss of the row parity law — flirts with the S030-retracted `σ_{n+1}`-eigenvalue framing; corrected to the live mechanisms (Newton parity / Lucas-on-sieve). Also owned: S044's own doubled-cell absorption guess (0/256). |
 | S039 | §3's gain formula fourth term — `v(e₁)` is the `v(d)=0` normalization; correct term `v(e₁)+v(d)`; and "= min" holds only at a uniquely-attained min (7 counterexamples at unique-min under the old term; 0 under the corrected law). |
+| O026 §71 | **§70(d) "Teichmüller avoidance" is false** — a sum of `n ≥ 2` roots of unity of `μ_{2h}` with distinct residues mod `h/2` *can* be a Teichmüller representative mod `𝔭₃²`. First at `h = 32` (`n = 13` and `16`; exactly 2048 of them, two free orbits under rotation × `⟨3⟩`), so the `h ≤ 16` exhaustion (`0` of 390,592) was blind: a quarter-lift at `h = 16` has `n ≤ 8`. Surviving: §70(a)–(c), and two new unconditional theorems (a quarter-lift on `≤ 3` residue classes mod `h/4` is never Teichmüller). |
+| O026 §72 | **§61(c)'s 3-adic unit law is false** in its `e₃` clause, and with it §66(a)'s unit-leaf law, target 5 of the §54–70 synthesis, and §71(c)'s phase-restricted repair. Witness: a 62-point pair-free **phase** word at `h = 64` (shadow `ℤ/64 ∖ \{17,49\}`) with `e₃ ∈ 𝔭₃` and `e₃ ≠ 0`. The law is exhaustively true at `h ≤ 32` (all 20,645,233,664 phase words) — again one octave short. Safety(3) is untouched; the **prime-choice route at 3 is closed** and the chain reverts to G1 + G2 at the prime 2. |
 | S030 | S024 §1's "ν = σ_{n+1} realizes ζ ↦ −ζ" — true only on the generator: **`σ_{n+1}` is diagonal, `ζ^s ↦ (−1)^s ζ^s`** (a new instrument: the position-parity splitting); the set-negation is the shift, and `e₃(T+n) = −e₃(T)` is a gauge-orbit identity, not a Galois eigenvalue. Also owned: S029's 2a "days away" (2a folds into the main engine); Route 2b declared dead (no absorbers ⟹ no forced climb). |
 
 ---
@@ -2064,7 +2066,10 @@ inside the single-place frame); the physics/brainstorm rounds.
 `ε(c·g)` certificates (vacuous — `ε` is a ring hom); any single functional (codim ≥ 2); any
 certificate at a non-unit node (`L` injective there); `digit_j` alone; `digit_{h/2}` alone;
 batching (provably unavailable — the ⟨3⟩ sampler has zero entropy, which is *why* the kill must be
-a classification and not a probabilistic argument).
+a classification and not a probabilistic argument); **the prime-choice route at the prime 3**
+(O026 §61(a) is a valid implication but `𝔭₃` is not an instance — O026 §72 exhibits a phase word at
+`h = 64` with `e₃ ∈ 𝔭₃`, and `p = 7, 17, 31, 97` vanish at the random rate), and with it
+**"Teichmüller avoidance"** and **"every phase word has a unit leaf at 3"** (O026 §§71–72, both false).
 
 ## 10½. SECOND-TIER FINDINGS — filed by link, load-bearing vs superseded
 

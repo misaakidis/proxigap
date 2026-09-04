@@ -5,7 +5,17 @@
 > 2048 of them, two free orbits), beyond the reach of the `h ≤ 16` exhaustion quoted below, which could only see `n ≤ 8`. None of
 > them is phase, so §61's 3-adic unit law survives and the deep-branch law is now exhaustive at `h = 32`; but the deep-branch law
 > is *not* a statement about sums of roots of unity alone — it needs the mod-2 phase hypothesis. See `notes/PRIZE_PROOF_O026_20260902.md`
-> §71 and `experiments/o026bi_teichmuller_refuted.py`. Targets 2–5 are unaffected.
+> §71 and `experiments/o026bi_teichmuller_refuted.py`.
+>
+> **CORRECTION 2 (O026 §72).** Target 5 below — "the general unit-leaf theorem", i.e. §61(c)'s 3-adic unit law — is **also false**:
+> a 62-point pair-free *phase* word at `h = 64` has `e₃ ∈ 𝔭₃` (and `e₃ ≠ 0`), so no leaf coordinate of its kill target is a unit
+> at 3. The law is exhaustively true at `h ≤ 32` (all 20,645,233,664 phase words) and false at 64. **The 3-adic alternative "T" of
+> §3 is closed**, and with it targets 1 and 5; target 2 survives only in its shallow-stratum form. Safety(3) is untouched
+> (`e₃ ≠ 0`) and the chain reverts to G1 + G2 at the prime 2 — targets 3 and 4.
+>
+> **WHAT WAS GAINED (O026 §73).** On the full-like stratum (`p₂ = 0`, §§68–70's deep branch) `e₃(U) = 0 ⟺ σ₃(G) = G³` over `ℤ`,
+> which would make the quarter-lift a root of unity — impossible for `n ≥ 2`. **Safety(3) is proved there, at every conductor**,
+> in three lines. `experiments/o026bj_three_adic_refuted.py`, `experiments/o026bk_fulllike_safety.py`.
 
 Companion to `SYNTHESIS_SESSION_O026_46_53_20260904.md` (the structure theorem, the bare-pair branch, the pair + quarter family,
 Newton for the core). This note covers the second arc of the session: notes `notes/PRIZE_PROOF_O026_20260902.md` §§54–70,
@@ -96,6 +106,6 @@ Any one of items 2 + 3, or 5 alone, closes safety(3) given what is banked; item 
 `o026ba_prime_choice.py [e45]` (§61) · `o026bb_verifier_direction.py` (§62) · `o026bc_quarter_fold.py` (§65) ·
 `o026bd_leaf_coordinates.py` (§66) · `o026be_mass6_three_adic.py` (§67) · `o026bf_corner_law.py` (§68) ·
 `o026bg_deep_branch_carry3.py` (§69) · `o026bh_teichmuller_avoidance.py` (§70) ·
-`o026bi_teichmuller_refuted.py` (§71, the refutation and what replaces it).
+`o026bi_teichmuller_refuted.py` (§71) · `o026bj_three_adic_refuted.py` (§72) · `o026bk_fulllike_safety.py` (§73).
 
 **Safety(3) is not proved; the prize is not proved.**
