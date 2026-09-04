@@ -787,6 +787,15 @@ Harness `experiments/o026_radial_escape.py`.
   kernel halves** `[P + M, n ≤ 32]`. The remaining G2 stratum (a common exceptional depth) is unverified beyond `h = 32`. G1's
   core is not pinned by proportionality alone (2,048 pairs in `R_8`); the carry system decides. The chain does not close.
 
+- **The odd/even split of the lift operator (O026 §57):** `L = (1+e₂)·(\ ) + (1+σ₃) + e₁F` with `σ₃(w) = w+w²+w³`; a
+  nonempty phase member has mass `≡ 2 \pmod 4` (`E = 1+e₂` a unit forces `v(e₃) = v(e₁)`) `[P]`; the phase condition is
+  exactly the pair of identities `c(a) = aẼ`, `y\,c(b) = bẼ` on the halves, `Ẽ = e₂(A) + y\,e₂(B)`, so one unit half is
+  impossible and `α + β` is odd `[P]`; the proportionality identity constrains only the even digits and admits `(1, \mathrm{even})`,
+  `(\mathrm{even}, 1)` only, with `(6,1)` dying at digit 7 `[finite]`; `\mathrm{Im}L \bmod w⁶` has the explicit rank-two basis
+  `⟨w² + (E_4+1)w⁵, w⁴ + w⁵⟩` (resp. `⟨w² + w³ + (E_4+1)w⁵, w⁴⟩`) on the shallow stratum, so G1 is four carry functionals
+  `[P]`; `\mathrm{Im}L \bmod w⁸` depends only on `S \bmod 8` with multiplicities mod 4, and the leads law `(2,4,6)` holds on the
+  realised local vectors but on only half of all local vectors — a tower property, not level-local `[P + finite]`. The chain does not close.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is proved on the deep branch (§46), on the bare-pair antipodal branch under §42's decomposition (§47), and by §11 on every member with even halves of valuations ≥ 2; open are exactly G1 and G2 of §51; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*

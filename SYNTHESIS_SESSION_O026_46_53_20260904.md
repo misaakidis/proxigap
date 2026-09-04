@@ -113,6 +113,12 @@ codeword; the odd circles are never in the code. The sets are Prouhet–Tarry–
 negation; the Frobenius doubles depth (lifts), the triple-angle identity `e₃ = (1−i)(σ₃μ − μ³)/3` is the
 deep branch's whole arithmetic.
 
+**Addendum (O026 §57, 2026-09-04).** The split into halves is exact: `e₃(S) = 0` ⟺ `c(a) = aẼ` and `y\,c(b) = bẼ`
+with `Ẽ = e₂(A) + y\,e₂(B)`; mass `≡ 2 \pmod 4`, halves of equal parity, `α + β` odd, and `\mathrm{Im}L \bmod w⁶` in closed
+form on the shallow stratum are `[P]`. G1 is now the evaluation of four explicit carry functionals on the `(1, 2j)` members.
+The leads law mod `w⁸` is 8-local in its inputs but not in its truth (half of the local vectors violate it). Harness
+`o026ax_split_operator.py`.
+
 ## 6. Harnesses (all pass)
 
 `o026aq_structure_proof.py` (M1, M2) · `o026ar_bare_pair_branch.py` (M3, bare pairs, `h ≤ 256`) ·
