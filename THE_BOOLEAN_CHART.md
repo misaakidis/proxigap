@@ -806,6 +806,12 @@ Harness `experiments/o026_radial_escape.py`.
   `H = e₂ + e₁²` failing to lift to `R_{2h}`), G2 is the Witt-digit equation `e₂(A) + y\,e₂(B) = a² + a^{σ₃−1}` for odd halves.
   Both live in the odd (label) digits that the proportionality identity does not constrain. The chain does not close.
 
+- **The reverse direction and the conjecture (O026 §60):** an exact zero `e₃(T) = 0` over `ℤ[ζ_{2h}]` is a Newton eigenvector
+  `σ₃(f) = f(f² − 3e₂)`, its `(f)` a `⟨3⟩`-stable ideal and `f² − 3e₂` a unit of relative norm 1 over `ℚ(√−2)`; it splits exactly
+  into two signed pair-free halves with `σ₃(a) = a(a² − 3Ẽ)`, `σ₃(b) = b(b² − 3y^{−1}Ẽ)`. Reduced mod 2 and mod 4 this is §57–§58;
+  the two directions meet at G1 and G2. **Conjecture (smooth domain):** for a cyclic `H` of 2-power order `≥ 8` and `T ⊆ H`,
+  `T ∩ (−T) = ∅`, `|T| ≥ 3`: `e₃(T) ≠ 0` — no antipode-free subset of the smooth domain is a Newton eigenvector of `ζ ↦ ζ³`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is proved on the deep branch (§46), on the bare-pair antipodal branch under §42's decomposition (§47), and by §11 on every member with even halves of valuations ≥ 2; open are exactly G1 and G2 of §51; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
