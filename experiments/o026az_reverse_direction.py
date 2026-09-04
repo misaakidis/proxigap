@@ -67,19 +67,23 @@ def check(T, h):
     for cc in itertools.combinations(T, 3): M[sum(cc) % (2 * h)] += 1
     assert (not e3.any()) == all(M[u] == M[u + h] for u in range(h))              # (2) elementary form
     return e3
-h = 8; n0 = 0; zeros = 0; dark = 0
-for T in itertools.product(*[(None, s, s + h) for s in range(h)]):
-    T = [t for t in T if t is not None]
-    if len(T) < 3: continue
-    e3 = check(T, h); n0 += 1
-    if not e3.any(): zeros += 1
-    elif val2(e3) * h >= 2 * h: dark += 1
-assert zeros == 0 and dark == 0
-print(f"h = 8: {n0} pair-free T with |T| >= 3: exact split and Newton eigen-form hold; zeros {zeros}, dark {dark}")
-random.seed(60); h = 16; cnt = 0
-for _ in range(300):
-    T = [s + h * random.randint(0, 1) for s in range(h) if random.random() < 0.5]
-    if len(T) < 3: continue
-    check(T, h); cnt += 1
-print(f"h = 16: exact split and eigen-form on {cnt} random pair-free T")
-print("Safety(3) is not proved; the prize is not proved.")
+def main():
+    h = 8; n0 = 0; zeros = 0; dark = 0
+    for T in itertools.product(*[(None, s, s + h) for s in range(h)]):
+        T = [t for t in T if t is not None]
+        if len(T) < 3: continue
+        e3 = check(T, h); n0 += 1
+        if not e3.any(): zeros += 1
+        elif val2(e3) * h >= 2 * h: dark += 1
+    assert zeros == 0 and dark == 0
+    print(f"h = 8: {n0} pair-free T with |T| >= 3: exact split and Newton eigen-form hold; zeros {zeros}, dark {dark}")
+    random.seed(60); h = 16; cnt = 0
+    for _ in range(300):
+        T = [s + h * random.randint(0, 1) for s in range(h) if random.random() < 0.5]
+        if len(T) < 3: continue
+        check(T, h); cnt += 1
+    print(f"h = 16: exact split and eigen-form on {cnt} random pair-free T")
+    print("Safety(3) is not proved; the prize is not proved.")
+
+if __name__ == '__main__':
+    main()
