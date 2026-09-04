@@ -845,6 +845,8 @@ Harness `experiments/o026_radial_escape.py`.
   i.e. iff `e₃(G) ≡ e₁(G)e₂(G)` at 3 `[P]`. **Conjecture:** a sum of `n ≥ 2` roots of unity of `μ_{2h}` with distinct residues
   mod `h/2` is never Teichmüller mod `𝔭₃²`; proved for `n ≤ 3` (`w = (x₁+x₂)(x₁+x₃)(x₂+x₃)`), exhaustive at `h ≤ 16` `[M]`.
 
+- **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is proved on the deep branch (§46), on the bare-pair antipodal branch under §42's decomposition (§47), and by §11 on every member with even halves of valuations ≥ 2; open are exactly G1 and G2 of §51; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*

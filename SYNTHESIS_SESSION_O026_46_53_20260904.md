@@ -119,6 +119,8 @@ form on the shallow stratum are `[P]`. G1 is now the evaluation of four explicit
 The leads law mod `w⁸` is 8-local in its inputs but not in its truth (half of the local vectors violate it). Harness
 `o026ax_split_operator.py`.
 
+**Continued in `SYNTHESIS_SESSION_O026_54_70_20260904.md`** (the odd/even split, both directions, the prime 3, Teichmüller avoidance, and the five targets that would close the proof).
+
 ## 6. Harnesses (all pass)
 
 `o026aq_structure_proof.py` (M1, M2) · `o026ar_bare_pair_branch.py` (M3, bare pairs, `h ≤ 256`) ·
