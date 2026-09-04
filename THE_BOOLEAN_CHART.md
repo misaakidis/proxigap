@@ -835,6 +835,11 @@ Harness `experiments/o026_radial_escape.py`.
   `±2`, so the kill target has a unit coordinate at 3 for every sign word. Mechanism: the factor 2 that phase demands comes from
   cyclotomic elements of norm 2, units at every odd prime.
 
+- **The deep branch at 3 (O026 §§68–69):** full class configurations have trivial fold (`e₁² = 2e₂`, a Pell locator) and
+  `e₃(F) = f³/2 − w(f)` with `w = (f³ − σ₃f)/3` the Frobenius carry at 3; a deep-branch member `F ⊔ P` has `p₂ = 0` and
+  `e₃(S) = f³/2 − w(f) + (pf/2)(f+p)`, so its 3-adic unit law reads `w(f) ≢ f³/2 + (pf/2)(f+p)` mod the ideal above 3 `[P + M]`.
+  The leaf lemma and corner theorem prove the law on every word of mass 6 and 10 `[P]`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is proved on the deep branch (§46), on the bare-pair antipodal branch under §42's decomposition (§47), and by §11 on every member with even halves of valuations ≥ 2; open are exactly G1 and G2 of §51; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
