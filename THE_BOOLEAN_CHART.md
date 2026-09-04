@@ -754,6 +754,15 @@ Harness `experiments/o026_radial_escape.py`.
   Every antipodal-branch shape under §42's decomposition is now a kernel, a linear kernel, or an affine space.
   Harness `experiments/o026as_pair_quarter_affine.py`.
 
+- **The near-kernel and the fifth family (O026 §49) `[P + M]`:** letting the point and the circles rotate independently
+  (`p̄ = x^t + W'x^uδ'`) exhausts the pair + quarter family to `h = 128`, and the misaligned members at 64 are exactly §20(d)'s
+  fifth family. Sets phase to `n − c` digits have fibre representatives in the near-kernel `K_n(c)` = lifts of `K_{n/2}` with the
+  affine condition `v(γ(g) + g²ε + σ₃ε) ≥ n/2 − c` `[P]`: a point plus near-circles (`D \triangle 3D` in the top `c` digits), or a
+  non-rotation kernel element whose carry is cancelled to the top. The digits the lift freedom cannot reach are
+  `0, 1, 3, 5, 7, 11, 15, 23, 31, …` (`2^k − 1`, `3·2^k − 1`): the odd shallow gaps and the exceptional depths. Core-boundedness
+  is now a finite-depth induction (tolerance 6 → 3 → 1 → 0 down the octaves) over these linear objects.
+  Harness `experiments/o026at_near_kernel.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is proved on the deep branch (§46) and on the bare-pair antipodal branch under §42's decomposition (§47), measured on the pair + quarter family; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
