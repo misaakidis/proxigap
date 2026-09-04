@@ -96,9 +96,9 @@ reach phase members.
   set constraint is what must fail. In circle coordinates the fibre representatives lie in a near-kernel
   `K(c)` of tolerance `c = n − \text{depth}`, an affine condition (§49).
 
-Next concrete steps, in order: the escape of the §50 family in closed form (the skeleton's sixteen-fold and
-wrap bits as a finite table — closes case (I) *with a pair* fully); the affine core condition of G1 solved
-digit by digit; the `e₂` constraint of G2 through the near-kernel.
+Next concrete steps, in order (§54–§55): **search G2 at `h = 64`** (odd–odd members; never searched — the one
+computation that could change the chain); the affine core condition of G1 solved digit by digit; the `e₂` constraint
+of G2 at a common exceptional depth (the kernel-halves case is closed, §54).
 
 ## 5. Two readings
 
