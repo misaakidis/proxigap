@@ -747,6 +747,13 @@ Harness `experiments/o026_radial_escape.py`.
   every mixed bare-pair member at every `h ≥ 64` has `d^* ≤ 5`. Both branches are one family `π^{−1}(U) \triangle \{r, r+d\}`
   with one escape law. Open: the pair + quarter-turn family and core-boundedness. Harness `experiments/o026ar_bare_pair_branch.py`.
 
+- **The pair + quarter family (O026 §48) `[P + M]`:** the fibre representative is a kernel element `x^t(1 + W'δ')` and the
+  carry equation is affine-linear in `δ'`, so each admissible core gives an affine space of members: the top circle
+  `\{n/8, 3n/8\}` always, then circles in level pairs up to level `J − 2` (measured to `h = 256`; 256 at 32 = the census);
+  mixed members have `d^* ∈ \{0, 5\}` to 128. One exceptional shape at `v = n/4` (point and circles misaligned by `n/8`, `h = 64`).
+  Every antipodal-branch shape under §42's decomposition is now a kernel, a linear kernel, or an affine space.
+  Harness `experiments/o026as_pair_quarter_affine.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is proved on the deep branch (§46) and on the bare-pair antipodal branch under §42's decomposition (§47), measured on the pair + quarter family; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
