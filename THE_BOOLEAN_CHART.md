@@ -819,6 +819,12 @@ Harness `experiments/o026_radial_escape.py`.
   prime 97 phase words vanish at the random rate `[M]`. **Conjecture (3-adic unit law):** a phase word on the smooth domain of
   `𝔽_{3^{h/2}}` has `e₃ ≠ 0`; it implies safety(3) outright. Mechanism not derived; nothing beyond `h = 16`.
 
+- **The verifier's direction (O026 §62):** the antipodal fold obeys the AIR `e_k(U²) = e_k² + 2(−1)^k Σ_{i<k}(−1)^i e_i e_{2k−i}`;
+  the fold's kill target is the sextic `e₂e₄ + e₁e₅ + e₆` of the support, and one octave up the kill map itself is
+  `F_ℤ(b) = y^{h/2}F₂(b) + (e₂e₄ + e₁e₅ + e₆)(T_b)` mod 2 in the carry-free ring `R_{2h}` `[P]` — the born bound is a mod-2
+  statement on the elementary form. The plain fold of every phase word is an exact zero below the top rung except on the shallow
+  (G1) stratum, where it keeps kill depth 2 `[M]`; the exact twist is the basis split, an AIR over the address tree.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is proved on the deep branch (§46), on the bare-pair antipodal branch under §42's decomposition (§47), and by §11 on every member with even halves of valuations ≥ 2; open are exactly G1 and G2 of §51; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
