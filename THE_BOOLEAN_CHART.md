@@ -825,6 +825,11 @@ Harness `experiments/o026_radial_escape.py`.
   statement on the elementary form. The plain fold of every phase word is an exact zero below the top rung except on the shallow
   (G1) stratum, where it keeps kill depth 2 `[M]`; the exact twist is the basis split, an AIR over the address tree.
 
+- **The quarter-fold (O026 §65):** over `𝔽₃`, `x^h + 1 = (x^{h/2} + x^{h/4} − 1)(x^{h/2} − x^{h/4} − 1)`, so vanishing at the ideal
+  above 3 is a quarter-fold of the coefficient vector with weights `(1,0,1,−1)`, `(0,1,−1,−1)` `[P]`; for `e₁` this says some sign
+  word vanishes iff every quarter-orbit of the support has size 0 or 3, and **no phase shadow has a quarter-orbit of size 3**
+  (censuses `h ≤ 32`, families 64) `[M]`; for `e₃` it is the `𝔽₉`-fold of the triple-sum distribution in each class mod `h/4`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is proved on the deep branch (§46), on the bare-pair antipodal branch under §42's decomposition (§47), and by §11 on every member with even halves of valuations ≥ 2; open are exactly G1 and G2 of §51; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*

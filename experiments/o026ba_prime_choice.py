@@ -96,51 +96,55 @@ def e1e2_words(S, h, words):
         t = (2 * s) % (2 * h); P2[0, t % h] += (-1) ** (t // h)
     return F, (negacyc(F, F, h) - np.repeat(P2, len(words), axis=0)) // 2
 
-# ---------------------------------------------------------------- (2) h = 8 exhaustive
-h = 8; f3, P3 = ideals(h, 3); assert f3 == 4 and len(P3) == 2
-allT = [[t for t in T if t is not None] for T in itertools.product(*[(None, s, s + h) for s in range(h)])]
-allT = [T for T in allT if len(T) >= 3]
-E = np.zeros((len(allT), h), dtype=np.int64)
-for i, T in enumerate(allT):
-    for a, b, c in itertools.combinations(T, 3):
-        s = a + b + c; q, r = divmod(s, h); E[i, r] += (-1) ** q
-phase = ~(E % 2).any(axis=1); z3 = vanishes(E, 3, P3[:1])
-assert z3.sum() == 64 and not (z3 & phase).any() and phase.sum() == 256
-print(f"(2) h = 8: {len(allT)} pair-free T; {int(z3.sum())} vanish at P3 (random rate 1/81), none of the {int(phase.sum())} phase words does")
+def main():
+    # ---------------------------------------------------------------- (2) h = 8 exhaustive
+    h = 8; f3, P3 = ideals(h, 3); assert f3 == 4 and len(P3) == 2
+    allT = [[t for t in T if t is not None] for T in itertools.product(*[(None, s, s + h) for s in range(h)])]
+    allT = [T for T in allT if len(T) >= 3]
+    E = np.zeros((len(allT), h), dtype=np.int64)
+    for i, T in enumerate(allT):
+        for a, b, c in itertools.combinations(T, 3):
+            s = a + b + c; q, r = divmod(s, h); E[i, r] += (-1) ** q
+    phase = ~(E % 2).any(axis=1); z3 = vanishes(E, 3, P3[:1])
+    assert z3.sum() == 64 and not (z3 & phase).any() and phase.sum() == 256
+    print(f"(2) h = 8: {len(allT)} pair-free T; {int(z3.sum())} vanish at P3 (random rate 1/81), none of the {int(phase.sum())} phase words does")
 
-# ---------------------------------------------------------------- (3)+(4) h = 16
-h = 16; mem = phase_shadows(h)
-f3, P3 = ideals(h, 3); assert f3 == 8
-comp = {p: ideals(h, p) for p in (7, 17, 31, 97)}
-tot = 0; z = {k: 0 for k in ('e3@P3', 'e1@P3', 'e2@P3')}; zc = {p: 0 for p in comp}
-for S in mem:
-    S = list(S); m = len(S)
-    words = np.array(list(itertools.product((0, 1), repeat=m)), dtype=np.int64)
-    E3 = e3_words(S, h, words); F, E2 = e1e2_words(S, h, words); tot += len(words)
-    z['e3@P3'] += int(vanishes(E3, 3, P3[:1]).sum()); z['e1@P3'] += int(vanishes(F, 3, P3[:1]).sum()); z['e2@P3'] += int(vanishes(E2, 3, P3[:1]).sum())
-    for p, (f, mats) in comp.items(): zc[p] += int(vanishes(E3, p, mats).sum())
-assert z['e3@P3'] == 0
-print(f"(3) h = 16: {tot} phase words; zeros at P3 (residue field F_3^8, random expectation {tot / 6561:.1f}): {z}")
-exp = {p: round(tot * (1 - (1 - p ** (-comp[p][0])) ** len(comp[p][1]))) for p in comp}
-assert all(zc[p] > 0.2 * exp[p] for p in comp)
-print(f"(4) h = 16 comparison, phase words vanishing at some ideal above p: {zc}; random expectation {exp}: no avoidance away from 3")
-if 'e45' in sys.argv:
-    def powsum(S, words, k):
-        sgn = 1 - 2 * words; P = np.zeros((len(words), h), dtype=np.int64)
-        for j, s in enumerate(S):
-            t = (k * s) % (2 * h); P[:, t % h] += (sgn[:, j] ** k) * ((-1) ** (t // h))
-        return P
-    z45 = {4: 0, 5: 0}; tot45 = 0
+    # ---------------------------------------------------------------- (3)+(4) h = 16
+    h = 16; mem = phase_shadows(h)
+    f3, P3 = ideals(h, 3); assert f3 == 8
+    comp = {p: ideals(h, p) for p in (7, 17, 31, 97)}
+    tot = 0; z = {k: 0 for k in ('e3@P3', 'e1@P3', 'e2@P3')}; zc = {p: 0 for p in comp}
     for S in mem:
         S = list(S); m = len(S)
-        if m < 5: continue
-        words = np.array(list(itertools.product((0, 1), repeat=m)), dtype=np.int64); tot45 += len(words)
-        p1, p2, p3, p4, p5 = (powsum(S, words, k) for k in (1, 2, 3, 4, 5))
-        mul = lambda a, b: negacyc(a, b, h)
-        p1_2 = mul(p1, p1); p1_3 = mul(p1_2, p1); p1_4 = mul(p1_3, p1)
-        e4 = (p1_4 - 6 * mul(p1_2, p2) + 3 * mul(p2, p2) + 8 * mul(p1, p3) - 6 * p4) // 24
-        e5 = (mul(p1_4, p1) - 10 * mul(p1_3, p2) + 15 * mul(p1, mul(p2, p2)) + 20 * mul(p1_2, p3) - 20 * mul(p2, p3) - 30 * mul(p1, p4) + 24 * p5) // 120
-        z45[4] += int(vanishes(e4, 3, P3[:1]).sum()); z45[5] += int(vanishes(e5, 3, P3[:1]).sum())
-    assert z45 == {4: 0, 5: 0}
-    print(f"(5) h = 16: e4, e5 of {tot45} phase words never in P3: {z45} (random expectation {tot45 / 6561:.1f} each)")
-print("Safety(3) is not proved; the prize is not proved.")
+        words = np.array(list(itertools.product((0, 1), repeat=m)), dtype=np.int64)
+        E3 = e3_words(S, h, words); F, E2 = e1e2_words(S, h, words); tot += len(words)
+        z['e3@P3'] += int(vanishes(E3, 3, P3[:1]).sum()); z['e1@P3'] += int(vanishes(F, 3, P3[:1]).sum()); z['e2@P3'] += int(vanishes(E2, 3, P3[:1]).sum())
+        for p, (f, mats) in comp.items(): zc[p] += int(vanishes(E3, p, mats).sum())
+    assert z['e3@P3'] == 0
+    print(f"(3) h = 16: {tot} phase words; zeros at P3 (residue field F_3^8, random expectation {tot / 6561:.1f}): {z}")
+    exp = {p: round(tot * (1 - (1 - p ** (-comp[p][0])) ** len(comp[p][1]))) for p in comp}
+    assert all(zc[p] > 0.2 * exp[p] for p in comp)
+    print(f"(4) h = 16 comparison, phase words vanishing at some ideal above p: {zc}; random expectation {exp}: no avoidance away from 3")
+    if 'e45' in sys.argv:
+        def powsum(S, words, k):
+            sgn = 1 - 2 * words; P = np.zeros((len(words), h), dtype=np.int64)
+            for j, s in enumerate(S):
+                t = (k * s) % (2 * h); P[:, t % h] += (sgn[:, j] ** k) * ((-1) ** (t // h))
+            return P
+        z45 = {4: 0, 5: 0}; tot45 = 0
+        for S in mem:
+            S = list(S); m = len(S)
+            if m < 5: continue
+            words = np.array(list(itertools.product((0, 1), repeat=m)), dtype=np.int64); tot45 += len(words)
+            p1, p2, p3, p4, p5 = (powsum(S, words, k) for k in (1, 2, 3, 4, 5))
+            mul = lambda a, b: negacyc(a, b, h)
+            p1_2 = mul(p1, p1); p1_3 = mul(p1_2, p1); p1_4 = mul(p1_3, p1)
+            e4 = (p1_4 - 6 * mul(p1_2, p2) + 3 * mul(p2, p2) + 8 * mul(p1, p3) - 6 * p4) // 24
+            e5 = (mul(p1_4, p1) - 10 * mul(p1_3, p2) + 15 * mul(p1, mul(p2, p2)) + 20 * mul(p1_2, p3) - 20 * mul(p2, p3) - 30 * mul(p1, p4) + 24 * p5) // 120
+            z45[4] += int(vanishes(e4, 3, P3[:1]).sum()); z45[5] += int(vanishes(e5, 3, P3[:1]).sum())
+        assert z45 == {4: 0, 5: 0}
+        print(f"(5) h = 16: e4, e5 of {tot45} phase words never in P3: {z45} (random expectation {tot45 / 6561:.1f} each)")
+    print("Safety(3) is not proved; the prize is not proved.")
+
+if __name__ == '__main__':
+    main()
