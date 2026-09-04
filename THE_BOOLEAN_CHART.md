@@ -770,8 +770,15 @@ Harness `experiments/o026_radial_escape.py`.
   conductor. §48's measured structure is a theorem; the family's escape and the exhaustiveness of the ansatz stay measured.
   Harness `experiments/o026au_pair_quarter_closed_form.py`.
 
+- **Newton for the core, and safety in two statements (O026 §51) `[P]`:** the fold equation of an antipodal member is Newton's
+  identity for its core, `σ₃(\bar c₁)/u = w^v(\bar c₁² + e₂(\bar C) + F(p̄))`; at `v = 2` it solves for the fibre representative from
+  the core, and its odd part is §39's proportionality `c''c(c') = x\,c'c(c'')` for the core's halves. With §11's theorem (born bound
+  for even halves of valuations `≥ 2`), case (I) is `v(e₁) = 2` and case (II) is `v(e₁) = 1`, so safety(3) rests on exactly two
+  statements: (G1) every `v(e₁) = 2` member is a §50 pair + quarter member (no new pair-host, §27), and (G2) the even-split law at
+  the exceptional depths. Harness `experiments/o026av_core_proportionality.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
-mono-parity ⟺ lift; the born bound is proved on the deep branch (§46) and on the bare-pair antipodal branch under §42's decomposition (§47), measured on the pair + quarter family; nothing here exhibits or
+mono-parity ⟺ lift; the born bound is proved on the deep branch (§46), on the bare-pair antipodal branch under §42's decomposition (§47), and by §11 on every member with even halves of valuations ≥ 2; open are exactly G1 and G2 of §51; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
 
 **Safety(3) is not proved. The prize is not proved.**
