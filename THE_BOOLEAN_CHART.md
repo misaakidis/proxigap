@@ -842,8 +842,18 @@ Harness `experiments/o026_radial_escape.py`.
 
 - **Teichmüller avoidance (O026 §70):** the deep branch is `π⁻¹(ker c)`; with signs `e₁(S) = (1+i)·G` for a quarter-lift `G`
   of `S̄`, `(1+i)^{q−1} ≡ −2 (mod 9)`, and `e₃(S)` lies in the ideal above 3 iff `G^q ≡ G (mod 𝔭₃²)`, i.e. iff `G` is Teichmüller,
-  i.e. iff `e₃(G) ≡ e₁(G)e₂(G)` at 3 `[P]`. **Conjecture:** a sum of `n ≥ 2` roots of unity of `μ_{2h}` with distinct residues
-  mod `h/2` is never Teichmüller mod `𝔭₃²`; proved for `n ≤ 3` (`w = (x₁+x₂)(x₁+x₃)(x₂+x₃)`), exhaustive at `h ≤ 16` `[M]`.
+  i.e. iff `e₃(G) ≡ e₁(G)e₂(G)` at 3 `[P]`. ~~**Conjecture:** a sum of `n ≥ 2` roots of unity of `μ_{2h}` with distinct residues
+  mod `h/2` is never Teichmüller mod `𝔭₃²`~~ — **`[X]` REFUTED (O026 §71)**, see the next bullet; `n ≤ 3` stays proved
+  (`w = (x₁+x₂)(x₁+x₃)(x₂+x₃)`), and the `h ≤ 16` exhaustion was blind (a quarter-lift there has `n ≤ 8`).
+
+- **The refutation and the leaf collapse (O026 §71) `[X] + [P]`:** at `h = 32` exactly **2048** quarter-lifts are Teichmüller —
+  two free orbits of `1024 = 64·16` under rotation × `⟨3⟩`, of sizes 13 and 16, each using `≥ 7` of the 8 leaves — and **none is
+  phase**, so the deep-branch 3-adic law is now exhaustive at `h = 32`; more counterexamples at `h = 64` (`n ≥ 21`), none phase.
+  The mechanism: `1 + ι^b ∈ μ₈` for odd `b` in `𝔽₉`, so mod 3 a two-point leaf **collapses to a root of unity** and
+  `w(T) ≡ w(T*) + Σ ε_j ζ^{3τ_j}`, `ε_j ∈ {ι, ι³}` — whence a finite `𝔽₉` normal form, the halving criterion
+  `w(T_e) = −y a_e a_o²`, `w(T_o) = −y⁻¹ a_e² a_o` (a meet-in-the-middle: level `2Q` from level `Q`), and two unconditional
+  theorems: **a quarter-lift on at most three leaves is never Teichmüller** at any conductor. Harness
+  `experiments/o026bi_teichmuller_refuted.py`. The corrected conjecture keeps the phase hypothesis, now known to be necessary.
 
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof.
 

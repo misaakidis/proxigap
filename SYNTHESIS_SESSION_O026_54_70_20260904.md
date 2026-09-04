@@ -1,5 +1,12 @@
 # SYNTHESIS — O026 §§54–70 (2026-09-04): the odd/even split, both directions, the prime 3, and what would close the proof
 
+> **CORRECTION (O026 §71, same day).** Target 1 below — "prove Teichmüller avoidance" — is **not a theorem to prove: the statement
+> is false.** Quarter-lifts *can* be Teichmüller mod `𝔭₃²`; the first counterexamples are at `h = 32` (13 and 16 points, exactly
+> 2048 of them, two free orbits), beyond the reach of the `h ≤ 16` exhaustion quoted below, which could only see `n ≤ 8`. None of
+> them is phase, so §61's 3-adic unit law survives and the deep-branch law is now exhaustive at `h = 32`; but the deep-branch law
+> is *not* a statement about sums of roots of unity alone — it needs the mod-2 phase hypothesis. See `notes/PRIZE_PROOF_O026_20260902.md`
+> §71 and `experiments/o026bi_teichmuller_refuted.py`. Targets 2–5 are unaffected.
+
 Companion to `SYNTHESIS_SESSION_O026_46_53_20260904.md` (the structure theorem, the bare-pair branch, the pair + quarter family,
 Newton for the core). This note covers the second arc of the session: notes `notes/PRIZE_PROOF_O026_20260902.md` §§54–70,
 harnesses `experiments/o026ax…o026bh` (all pass), `THE_BOOLEAN_CHART.md` §16 bullets. Reading rule of the corpus: a later
@@ -88,6 +95,7 @@ Any one of items 2 + 3, or 5 alone, closes safety(3) given what is banked; item 
 `o026ax_split_operator.py` (§57) · `o026ay_winding_carry.py [64]` (§58) · `o026az_reverse_direction.py` (§60) ·
 `o026ba_prime_choice.py [e45]` (§61) · `o026bb_verifier_direction.py` (§62) · `o026bc_quarter_fold.py` (§65) ·
 `o026bd_leaf_coordinates.py` (§66) · `o026be_mass6_three_adic.py` (§67) · `o026bf_corner_law.py` (§68) ·
-`o026bg_deep_branch_carry3.py` (§69) · `o026bh_teichmuller_avoidance.py` (§70).
+`o026bg_deep_branch_carry3.py` (§69) · `o026bh_teichmuller_avoidance.py` (§70) ·
+`o026bi_teichmuller_refuted.py` (§71, the refutation and what replaces it).
 
 **Safety(3) is not proved; the prize is not proved.**
