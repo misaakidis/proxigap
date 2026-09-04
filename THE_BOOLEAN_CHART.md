@@ -830,6 +830,11 @@ Harness `experiments/o026_radial_escape.py`.
   word vanishes iff every quarter-orbit of the support has size 0 or 3, and **no phase shadow has a quarter-orbit of size 3**
   (censuses `h ≤ 32`, families 64) `[M]`; for `e₃` it is the `𝔽₉`-fold of the triple-sum distribution in each class mod `h/4`.
 
+- **The 3-adic law on the mass-6 members (O026 §67) `[P]`:** they are `Q_j ⊔ {r, r+h/2}` with `r ≡ j + h/8 (mod h/4)`; the
+  pair's leaf coordinate of `e₃` is `e₂(Λ_full)·e₁(Λ_pair)`, `e₁(pair) = ±ζ^r(1+i)` of norm 2 and `e₂(full leaf)` with `𝔽₉`-coordinate
+  `±2`, so the kill target has a unit coordinate at 3 for every sign word. Mechanism: the factor 2 that phase demands comes from
+  cyclotomic elements of norm 2, units at every odd prime.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is proved on the deep branch (§46), on the bare-pair antipodal branch under §42's decomposition (§47), and by §11 on every member with even halves of valuations ≥ 2; open are exactly G1 and G2 of §51; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
