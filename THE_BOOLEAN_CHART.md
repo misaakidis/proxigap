@@ -732,8 +732,15 @@ Harness `experiments/o026_radial_escape.py`.
   `|K_N| = n·2^{2\log₂ n − 1}`); the deep branch has a one-point core, and the kernel is the approximate `χ`-eigenspace of the
   units whose tower has inverse limit `μ_{2^∞}`. Harness `experiments/o026ap_kernel_structure.py`.
 
+- **The structure theorem proved, and the deep-branch born bound in closed form (O026 §46) `[P]`:** the circle carry is
+  `γ(1 + W'δ) = β₁ + W'β₂ + δ² + σ₃δ + W'(δ³ + σ₃δ)` (`β_q` the carry sets of `×3` on the lifted circle), a lift is `c`-null iff
+  the carry has even weight on every `⟨3⟩`-orbit, and each circle crosses the horizon an odd number of times
+  (`2^{M−2}(2^{M−3} ∓ 1)`), so `K_N = \{x^t(1 + Wδ)\}` for **all** `N`. Modulo `w⁸` the carry is linear with
+  `(γ₁, γ₅) = (a_+ + a_-, a_-)` and `\mathrm{Im}(1+σ₃) \bmod w⁶ = ⟨w²+w³, w⁴⟩`: every mixed pure-fibre member at every
+  `h ≥ 64` has `d* ≤ 5` (`≤ 1` with one odd circle). The antipodal branch stays `[M]`. Harness `experiments/o026aq_structure_proof.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
-mono-parity ⟺ lift; the born bound is measured, not proved; nothing here exhibits or
+mono-parity ⟺ lift; the born bound is proved on the deep branch (§46) and measured on the antipodal branch; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
 
 **Safety(3) is not proved. The prize is not proved.**
