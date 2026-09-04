@@ -840,6 +840,11 @@ Harness `experiments/o026_radial_escape.py`.
   `e₃(S) = f³/2 − w(f) + (pf/2)(f+p)`, so its 3-adic unit law reads `w(f) ≢ f³/2 + (pf/2)(f+p)` mod the ideal above 3 `[P + M]`.
   The leaf lemma and corner theorem prove the law on every word of mass 6 and 10 `[P]`.
 
+- **Teichmüller avoidance (O026 §70):** the deep branch is `π⁻¹(ker c)`; with signs `e₁(S) = (1+i)·G` for a quarter-lift `G`
+  of `S̄`, `(1+i)^{q−1} ≡ −2 (mod 9)`, and `e₃(S)` lies in the ideal above 3 iff `G^q ≡ G (mod 𝔭₃²)`, i.e. iff `G` is Teichmüller,
+  i.e. iff `e₃(G) ≡ e₁(G)e₂(G)` at 3 `[P]`. **Conjecture:** a sum of `n ≥ 2` roots of unity of `μ_{2h}` with distinct residues
+  mod `h/2` is never Teichmüller mod `𝔭₃²`; proved for `n ≤ 3` (`w = (x₁+x₂)(x₁+x₃)(x₂+x₃)`), exhaustive at `h ≤ 16` `[M]`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is proved on the deep branch (§46), on the bare-pair antipodal branch under §42's decomposition (§47), and by §11 on every member with even halves of valuations ≥ 2; open are exactly G1 and G2 of §51; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
