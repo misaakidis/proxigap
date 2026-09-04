@@ -10,6 +10,8 @@ WHAT THIS HARNESS ASSERTS (exact over Z[zeta_{2h}], h = 16, 32; full words at co
  (3) all-plus word: e_k(F+) = eta^{C(k,2)} [h' choose k]_eta, so e3(F+) = 2(1+eta^2)/((1-eta)^2(1-eta^3))  [P].
  (4) hence on the deep branch  e3(S) = f^3/2 - w(f) + (p f/2)(f + p), and the 3-adic law there reads
      w(f) != f^3/2 + (p f/2)(f + p) (mod P3); measured to hold on the class u pair members at h = 16, 32.
+ (5) the carry is a Witt cocycle: w(x + y) = w(x) + w(y) + x y (x + y), and along the parity split
+     f = f_e + eta f_o (y = eta^2):  w(f) = w(f_e) + eta y w(f_o) + eta f_e^2 f_o + y f_e f_o^2  [P].
 Run: python3 experiments/o026bg_deep_branch_carry3.py    (~1 minute)
 """
 import os, sys, itertools, random
@@ -40,6 +42,18 @@ for hp in (4, 8, 16):
             # e3(F+) (1-eta)^2 (1-eta^3) = 2 (1 + eta^2)
             one = mono(0, H); lhs = negmul(negmul(e3, negmul(one - mono(1, H), one - mono(1, H), H), H), one - mono(3, H), H)
             assert np.array_equal(lhs, 2 * (one + mono(2, H)))
+    # (5) cocycle and halving law at this conductor
+    for _ in range(10):
+        eps = [rng.choice((1, -1)) for _ in range(hp)]; F = [m + (hp if e < 0 else 0) for m, e in enumerate(eps)]
+        Fe = [t for t in F if (t % hp) % 2 == 0]; Fo = [t for t in F if (t % hp) % 2 == 1]
+        def w_of(pts):
+            x = e1(pts, H); return divexact(negmul(negmul(x, x, H), x, H) - sig3(pts, H), 3)
+        xe, xo = e1(Fe, H), e1(Fo, H); f = e1(F, H)
+        assert np.array_equal(w_of(F), w_of(Fe) + w_of(Fo) + negmul(negmul(xe, xo, H), xe + xo, H))
+        # halving form: f_o' = f_o / eta (points of the odd half divided by eta), y = eta^2
+        Fo_div = [t - 1 for t in Fo]; fo = e1(Fo_div, H); wo = w_of(Fo_div); eta = mono(1, H); y = mono(2, H)
+        assert np.array_equal(w_of(F), w_of(Fe) + negmul(negmul(eta, y, H), wo, H) + negmul(negmul(eta, negmul(xe, xe, H), H), fo, H) + negmul(negmul(y, xe, H), negmul(fo, fo, H), H))
+print("(5) the carry w is a Witt cocycle and obeys the halving law w(f_e + eta f_o) = w(f_e) + eta y w(f_o) + eta f_e^2 f_o + y f_e f_o^2")
 print("(2)+(3) full configurations at conductors 8, 16, 32: e1^2 = 2e2, 6 e3 = 2 sigma3(f) + f^3, 8 e4 = 8 f e3 - f^4, and the q-binomial e3 of the all-plus word")
 
 # (1)+(4) deep-branch members
