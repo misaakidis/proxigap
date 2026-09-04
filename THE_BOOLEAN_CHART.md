@@ -812,6 +812,13 @@ Harness `experiments/o026_radial_escape.py`.
   the two directions meet at G1 and G2. **Conjecture (smooth domain):** for a cyclic `H` of 2-power order `≥ 8` and `T ⊆ H`,
   `T ∩ (−T) = ∅`, `|T| ≥ 3`: `e₃(T) ≠ 0` — no antipode-free subset of the smooth domain is a Newton eigenvector of `ζ ↦ ζ³`.
 
+- **Both directions together (O026 §61):** an exact zero is a phase word lying in every prime ideal, so safety(3) follows from
+  non-vanishing of `e₃` on phase words at any one prime ideal `[T]`. At the prime 3 — residue field `𝔽_{3^{h/2}}`, where
+  `μ_{2h}` is the whole 2-Sylow subgroup and `ζ ↦ ζ³` is the Frobenius — no phase word at `h ≤ 16` has `e₁, e₂, e₃, e₄` or
+  `e₅` in `𝔭_3` (0 of 156,160, 24 expected each; the residues cover every nonzero element), while at 7, 17, 31 and the split
+  prime 97 phase words vanish at the random rate `[M]`. **Conjecture (3-adic unit law):** a phase word on the smooth domain of
+  `𝔽_{3^{h/2}}` has `e₃ ≠ 0`; it implies safety(3) outright. Mechanism not derived; nothing beyond `h = 16`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is proved on the deep branch (§46), on the bare-pair antipodal branch under §42's decomposition (§47), and by §11 on every member with even halves of valuations ≥ 2; open are exactly G1 and G2 of §51; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
