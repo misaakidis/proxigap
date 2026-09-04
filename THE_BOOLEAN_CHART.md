@@ -739,8 +739,16 @@ Harness `experiments/o026_radial_escape.py`.
   `(γ₁, γ₅) = (a_+ + a_-, a_-)` and `\mathrm{Im}(1+σ₃) \bmod w⁶ = ⟨w²+w³, w⁴⟩`: every mixed pure-fibre member at every
   `h ≥ 64` has `d* ≤ 5` (`≤ 1` with one odd circle). The antipodal branch stays `[M]`. Harness `experiments/o026aq_structure_proof.py`.
 
+- **The bare-pair antipodal branch in closed form (O026 §47) `[P` from §42's decomposition and depth law`]`:** with
+  `p̄ = w^{n−v}q` the carry equation is `σ₃(q) = q + q²`, a linear kernel `Q_v = W_v·R_{v/2}^{σ₃}`, so a bare-pair member is
+  `π^{−1}(U) ⊔ \{r, r+d\}`: full cosets over a union of circles of `ℤ/(v/2)` plus a law pair (160 at 32 = the census, 1,600 at
+  64 = §42). The 16-fold term vanishes, the wrap term is `Γ(U)` — the deep-branch carry again — by the `q`-binomial valuations
+  `E_k = w^{g(M − 2^{v₂ k})}·\text{unit}` and the wrap parity `λ(q^cE₃) = [c\ \text{even}]`, and `\mathrm{Im}L \bmod w⁶ ⊆ ⟨w²+w³, w⁴⟩`:
+  every mixed bare-pair member at every `h ≥ 64` has `d^* ≤ 5`. Both branches are one family `π^{−1}(U) \triangle \{r, r+d\}`
+  with one escape law. Open: the pair + quarter-turn family and core-boundedness. Harness `experiments/o026ar_bare_pair_branch.py`.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
-mono-parity ⟺ lift; the born bound is proved on the deep branch (§46) and measured on the antipodal branch; nothing here exhibits or
+mono-parity ⟺ lift; the born bound is proved on the deep branch (§46) and on the bare-pair antipodal branch under §42's decomposition (§47), measured on the pair + quarter family; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
 
 **Safety(3) is not proved. The prize is not proved.**
