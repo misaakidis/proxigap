@@ -17,13 +17,15 @@ WHAT THIS HARNESS ASSERTS (h = 32 census, h = 64 families, every mixed member)
  (4) SHALLOW STRATUM (min(alpha,beta) = 1, n - alpha - beta >= 3; at h = 32 the (1,4), (4,1)
      members): the valuation-1 half carries 0, the deep half carries 1, so t_0 = 1 and d* = 0;
      E~*_A and y E~*_B first differ at digit n - max(alpha, beta) exactly.  [M]
-Run: python3 experiments/o026ay_winding_carry.py       (~1 minute)
+ (5) With argument 64: the same on the §48 pair + quarter family at h = 64 (o026as family(32)),
+     whose shallow members are (1, 8): a pair of odd difference plus 2·(Z/16 minus a 4-set).  [M]
+Run: python3 experiments/o026ay_winding_carry.py [64]       (~1 minute; with 64 about 2 minutes)
 """
 import os, sys, itertools
 from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from o026_radial_escape import phase_shadows, families64, dstar
-from o026ai_kernel_census import pmul, sig, dig
+from o026ai_kernel_census import pmul, sig, dig, c, digs, wpow
 
 def ek(X, k, n):
     r = 0
@@ -52,8 +54,14 @@ def unit_part(f, v, n, N, WP):
 def mixed(S): return any(s % 2 for s in S) and any(s % 2 == 0 for s in S)
 
 m32 = phase_shadows(32); fam = families64(m32); pool64 = sorted({tuple(S) for F in fam.values() for S in F})
+pools = [(32, m32), (64, pool64)]
+if '64' in sys.argv:
+    _src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'o026as_pair_quarter_affine.py')).read()
+    exec(_src.split('def predicted')[0].split('from collections import Counter, defaultdict')[-1], globals())
+    fam64, _ = family(32)
+    pools.append((64, sorted(fam64)))
 shallow = Counter(); total = 0
-for h, pool in ((32, m32), (64, pool64)):
+for h, pool in pools:
     n = h // 2; H = 2 * h; y = 0b10; W = 0b11
     WPh = [1]
     for i in range(H): WPh.append(pmul(WPh[-1], W, H))

@@ -801,6 +801,11 @@ Harness `experiments/o026_radial_escape.py`.
   identities `[P]`; on the shallow stratum the deep half carries `1` and the valuation-1 half `0`, so `d^* = 0` there — G1 is the
   one bit `κ_{deep} = 1` on every `(1, 2j)` member `[M, h = 32]`. The chain does not close.
 
+- **The chain to the end (O026 §59):** links 0–5 audited; every shallow member seen (`h ≤ 128`) is a pair of odd difference plus
+  `(n/16)·(ℤ/16 ∖ Z)`; G1 is that classification (equivalently the bit `κ_{deep} = 1`, equivalently the Hilbert-90 witness
+  `H = e₂ + e₁²` failing to lift to `R_{2h}`), G2 is the Witt-digit equation `e₂(A) + y\,e₂(B) = a² + a^{σ₃−1}` for odd halves.
+  Both live in the odd (label) digits that the proportionality identity does not constrain. The chain does not close.
+
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is proved on the deep branch (§46), on the bare-pair antipodal branch under §42's decomposition (§47), and by §11 on every member with even halves of valuations ≥ 2; open are exactly G1 and G2 of §51; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
