@@ -300,6 +300,17 @@ identity queue; the census taxonomies. **Open:** **(MK) on mixed members,
 S142–S146 queues); the member-scope quantifier pinned to `THE_PROTOCOL`;
 the multiset scoping of §4 as stated.
 
+**Cross-lane audit (O026 §§46–52, 2026-09-04).** The O lane reaches (MK) by a
+different split: O026 §11 proves (MK) for every mixed member whose parity halves
+both have sum-valuation `≥ 2`, so (MK) is open only on `v(e₁(S)) = 2` (G1: no
+pair-host beyond the §50 closed form) and `v(e₁(S)) = 1` (G2: odd–odd at the
+exceptional depths; S152's `n₁ = 1` kill is its smallest sub-stratum). Also
+banked there: (MK) on the deep branch (§46, all `h`), on every bare-pair family
+(§47; the `j = 1` coset–cluster family is its `J = 2` case), and on the pair +
+quarter family (§27 + §50); the born spectrum `{0,1,3,4,5}` derived; the digits
+the lift freedom cannot reach are `0, 2^k − 1, 3·2^k − 1` (§49). Reading rule: a
+later statement wins — the open gate is now G1 + G2, not (MK) at large.
+
 ---
 
 **Provenance:** `SAFETY_2ADIC.md` (the mechanism chain, S083–S146) and the

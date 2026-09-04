@@ -1942,6 +1942,24 @@ the exit alone (completeness = unit-division decode; rigidity = the fiber law; b
 Three fronts, ordered: the bottom 576 (pure Kummer), the middle (derive `L_j`), the shallow 16
 (Tucker/gauge and depth–weight in reserve).
 
+> **CROSS-LANE AUDIT (O026 §§46–52, 2026-09-04) — the open link, sharpened.** The O lane's
+> chain (`notes/PRIZE_PROOF_O026_20260902.md`) reaches (MK) without completeness: O026 §11
+> proves `d^* ≤ 5` for every mixed member whose parity halves are both of even size with
+> sum-valuations `α, β ≥ 2` (Newton identities + Lemma B on the first four digits of the spine
+> defects), and with the mass theorem and the odd-depth theorem (O026 §20(e)) that leaves
+> exactly two (MK)-strata: **`v(e₁(S)) = 2`** (one half with an odd number of odd points;
+> `n₁` even) and **`v(e₁(S)) = 1`** (both halves of odd size; `n₁` odd — S152's `n₁ = 1` kill
+> closes its smallest sub-stratum). So the completeness statement above is stronger than what
+> safety(3) needs: **safety(3) ⟸ G1 + G2** (O026 §52), where G1 = every `v(e₁) = 2` member is
+> a pair + quarter member of O026 §50's closed form (no new pair-host, O026 §27), and G2 = no
+> member with both halves odd at the exceptional depths (O026 §39, §49). Both are single-set
+> pincers in which the fibre representative is determined by a core whose halves are
+> proportional (O026 §51). Closed families to add to §5½: the deep branch `v(e₁) = h/2`
+> (O026 §46, all `h`, spectrum `{0,1,3,4,5}` derived); every bare-pair family (O026 §47, all
+> `h ≥ 64` under §42's decomposition — branch A is its `J = 2` case); the pair + quarter family
+> (O026 §27 + §50, `d^* = 0`, every `h`). A counterexample to safety(3) must have
+> `v(e₁(S)) ∈ {1, 2}`. **Safety(3) is not proved.**
+
 ---
 
 ## 8. VERIFICATION BACKLOG (every `[D]` above)
