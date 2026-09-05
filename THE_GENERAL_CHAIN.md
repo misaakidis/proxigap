@@ -151,6 +151,8 @@ What the chain says to a STARK implementer:
 | safety(`j`) for fold-injective sets in `ℤ/p^a`, every prime `p > C(j)` | `[P]` (§82(c)) |
 | fold-injective safety(3) at `p = 3, 5, 7, 11` | `[C]`; exhaustive at `N = 9, 27, 25`, sampled at `81, 125, 49` |
 | the mass bound for `j`-flat sets at arbitrary conductor `N` | `[P]` (§82(b)) |
+| the jet principle: an exact zero at `p^a` makes the shadow `T \bmod p^{a−1}` (a set) silent in `F_p[ℤ/p^{a−1}]` | `[P]` (§87(a)) |
+| the odd-phase conjecture: no set of size `≥ 3` is silent in `F_p[ℤ/p^m]`, `p` odd — the no-counting termination | `[C]`, exhaustive evidence (§87(d)); false at `p = 2` |
 | the `p`-group statement (fold-injective `T` in a finite abelian `p`-group, no periodic triple count) | `[P]` cyclic 2-groups, cyclic `p ≥ 13`, `ℤ/2^k × (ℤ/2)^r`; mass `≤ 12` in every abelian 2-group; `[C]` elsewhere (§83) |
 | **failure outside `p`-groups** | `[finite]`: `\{2,5,7,8,9,16\} ⊆ ℤ/20`, the `(3,3)` split with `aa^* = φ^{±4}` (§83(b)) |
 | coefficient bound of `e₃`: `M_u ≤ n(n−1)/6`, interval attains `n(n−2)/8` | `[P]` (§83(c)); Crystalline binds at `2\log_2 h − 2` digits |

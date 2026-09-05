@@ -973,6 +973,15 @@ Harness `experiments/o026_radial_escape.py`.
   `a`, no `T ⊆ ℤ/p^a` on which `x ↦ px` is injective, `|T| ≥ 3`, has `e₃(T) = 0`.** The 2-power case is §79; every other
   prime is Lucas at `p` plus the fold. Harness `experiments/o026bw_ramified_digits.py`.
 
+- **The self-similarity lemma, true form (O026 §87) `[P + C]`:** the **jet principle** — `ζ ↦ x` is a ring map
+  `ℤ[ζ_{p^a}] → F_p[ℤ/p^m]` for `m ≤ a−1`, so an exact zero makes every reduction `T \bmod p^m` silent, and at `m = a−1`
+  the reduction of a fold-injective `T` is a **set**. Silence depends on `f = e₁` only (`6e₃ = f³ − 3fσ₂f + 2σ₃f`, `p ≥ 5`),
+  propagates by Frobenius (`p_{pk} = p_k^p`), forces `p ∤ n`, and its first three digits are in closed form (mass `≡ 2`
+  is the odd analogue of `n ≡ 2 \pmod 4`). **Odd-phase conjecture:** no set of size `≥ 3` is silent in `F_p[ℤ/p^m]`, `p`
+  odd (millions of sets checked, none; at `p = 2` the phase members are the silent sets). With it, safety(3) on every
+  cyclic `p`-group is four lines, and the same lines run at every rung and every abelian `p`-group. Harness
+  `experiments/o026bx_jet_principle.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
