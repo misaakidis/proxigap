@@ -1032,6 +1032,11 @@ Harness `experiments/o026_radial_escape.py`.
   split with no digits; at rung 4 it is the first uniform constraint (233 splits left below the crude bound 57). Harness
   `experiments/o026cd_parity_sieve.py`.
 
+- **The geometric proof at 2-power conductors (O026 §95) `[P]`:** energy (`n ≤ 12`), Kummer, the parity sieve (every
+  `(3,m)`), the unit-vector count after the `|A| = 4` collapse (`(4,4), (4,5), (4,8)`), the symmetric hexagon (`(4,6)`), and
+  Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
+  `experiments/o026ce_geometric_proof.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
