@@ -211,6 +211,27 @@ for n in range(1, 200):
         assert comb(n, 3) % 2 == 1                      # constant digit of e3 is odd
 print("    n = 0 mod 4 => C(n,2) even (E a unit);  n = 3 mod 4 => C(n,3) odd   OK")
 
+# ------------------------------------------------------------------ (7b) the kill, empirically
+print("(7b) empirically: no phase member with an odd-odd split that is not (1 mod 4, 1 mod 4)")
+def phase_bits(h):
+    return [sum((comb(s, j) % 2) << j for j in range(h)) for s in range(h)]
+for hh, splits in ((16, ((3, 3), (3, 5), (1, 3))), (32, ((3, 3),))):
+    HH = hh // 2
+    PB = phase_bits(hh)
+    for (pa, pb) in splits:
+        tot = hits = 0
+        for A in itertools.combinations(range(HH), pa):
+            SA = [2 * x for x in A]
+            for B in itertools.combinations(range(HH), pb):
+                tot += 1
+                v = 0
+                for K in itertools.combinations(SA + [2 * x + 1 for x in B], 3):
+                    v ^= PB[sum(K) % hh]
+                if v == 0: hits += 1
+        assert hits == 0, (hh, pa, pb, hits)
+        print(f"    h = {hh:3d}, halves ({pa},{pb}): {tot} pairs, {hits} phase members   OK")
+        sys.stdout.flush()
+
 # ------------------------------------------------------------------ (8) the assembled chain
 print("(8) the case tree of the completed proof")
 tree = []
