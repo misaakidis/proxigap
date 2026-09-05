@@ -170,7 +170,7 @@ What the chain says to a STARK implementer:
 | the prize's attack half, `δ^* = 1 − ρ − a^*/n` | `[P as marked]` (`THE_PROOF.md` §11) |
 | **the safety half one bracket up** (O026 §106): correlated agreement up to `δ' = 1 − ρ − a'/n`, `a' = 2a^* − 1` at 256-bit fields (`32769`, `65537` for Goldilocks, BabyBear), with the residue empty by Minkowski's bound | `[P as marked]` — inherits every mark of `THE_PROOF.md` §11 and B150(iv)'s identification |
 | **the exact-rung residue per prime** (O026 §107): empty for BabyBear, KoalaBear (rank 16, exhaustive) and Goldilocks (rank 32, meet-in-the-middle); open for the 256-bit fields (rank 128) | `[T]` / `[C]` |
-| **Theorem B of `CHAIN_PAPER.md` at an admissible prime** (O026 §108): with ℤ-safety(3) in place of the collision law, the only hypothesis is cleanness — no ternary vector of weight `≤ 64` in `𝔭 = (p, ζ_{256} − g)` — implied by `λ_1(𝔭)² > 64`, an exact enumeration launched at BLS12-381 `r` | `[P as marked]` modulo that enumeration |
+| **Theorem B of `CHAIN_PAPER.md` at an admissible prime** (O026 §108): with ℤ-safety(3) in place of the collision law, the only hypothesis is cleanness — no ternary vector of weight `≤ 64` in `𝔭 = (p, ζ_{256} − g)` — implied by `λ_1(𝔭)² > 64`; the exact enumeration at BLS12-381 `r` costs `≈ 2^{84}` nodes and is out of reach | `[P as marked]` modulo item 62 `[C]` |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row

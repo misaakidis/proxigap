@@ -1041,7 +1041,8 @@ Harness `experiments/o026_radial_escape.py`.
   `(256, ½, ≈255, 128)`) needed the collision law and cleanness at the named prime; the former is superseded by the SAFETY
   statement, now ℤ-safety(3). Left: no ternary vector of weight `≤ 64` in `𝔭 = (p, ζ_{256} − g)` at an admissible prime
   (`p ∈ (2^{254}, 2^{256})`, `256 \mid p − 1`, e.g. BLS12-381 `r`). Weight `≤ 15` certified by the floor; the rest follows from
-  `λ_1(𝔭)² > 64`, below the Gaussian `118`, decidable by exact enumeration, launched at `r`. Harness
+  `λ_1(𝔭)² > 64`, below the Gaussian `118`, decidable by exact enumeration — but the enumeration costs `≈ 2^{84}` nodes
+  on a BKZ-40 basis and was stopped: weight `≤ 15` certified, `16`–`64` open, expected `2^{−66}`. Harness
   `experiments/o026cr_theorem_b.py`.
 
 - **The residue per prime (O026 §107) `[T]`/`[C]`:** at the arena rank `\frac12\log_2 p` the residue is decided exactly
