@@ -302,6 +302,45 @@
   "status": "MEASURED",
   "verified_how": "measured over monomial pencils; the n=32 run landed at 480 against a predicted 471, validating the closed form for the true antipodal image 3280 = (3^8-1)/2"
  },
+ "K.coding.archimedean_rigidity_from_a_2adic_sieve": {
+  "concepts": [
+   "C.gap_equalization",
+   "C.spread_vs_cluster",
+   "C.angular_radial"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.rotation_rigidity"
+   },
+   {
+    "kind": "about",
+    "to": "M.the_pincer"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.T",
+  "payoff": "gives the pincer its first horn in a metric the sieve does not speak, which is what makes two-metric infeasibility conceivable at all",
+  "provenance": [
+   {
+    "anchor": "archimedean rigidity",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Phase members are gap-equalized: phase forces the three largest points of every rotation to sum past the conductor, which is a consecutive-gap inequality at every point. Archimedean rigidity, extracted from a 2-adic sieve by pure rotation.",
+  "status": "DERIV",
+  "verified_how": "[P]; derived from the unique-maximum principle and rotation invariance, with integer boundary slack queued"
+ },
  "K.coding.archimedean_triviality_retired": {
   "concepts": [
    "C.archimedean_growth"
@@ -2341,6 +2380,46 @@
   "status": "THM",
   "verified_how": "machine-checked antitonicity"
  },
+ "K.coding.pair_freeness_bans_the_symmetric_dark_states": {
+  "concepts": [
+   "C.pair_free",
+   "C.coset_packet",
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.coset_computation"
+   },
+   {
+    "kind": "about",
+    "to": "M.safety1"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "safety(3) becomes the statement that the ban PROPAGATES -- brightness returns as symmetry breaks -- which is a far more suggestive shape than a hypothesis imposed from outside",
+  "provenance": [
+   {
+    "anchor": "the ban on the symmetric dark states",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The hypothesis's raison d'etre, derived: unions of full 2-power cosets have e_3 = 0 identically, and every nontrivial 2-power subgroup contains -1, so those are exactly the pair-forbidden configurations. Pair-freeness IS the ban on the symmetric dark states.",
+  "status": "DERIV",
+  "verified_how": "[P] -- from the closed form of a full coset's polynomial"
+ },
  "K.coding.pigeonhole_collapse_machine_checked": {
   "concepts": [
    "C.correlated_agreement"
@@ -3851,6 +3930,43 @@
   "statement": "Three results are proved and have never been used against the open link: the flatness/complement dual (since taken up), the kernel window theorem (which computes the induction's branching factor), and the adder/Walsh dictionary.",
   "status": "PROVED",
   "verified_how": "listed in the normative document as proved-but-unexploited, with what each would buy"
+ },
+ "K.coding.three_statements_are_one_equation": {
+  "concepts": [
+   "C.naming_guard",
+   "C.no_self_halving"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.split_dark_equation"
+   },
+   {
+    "kind": "about",
+    "to": "M.elementary_form"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "prices the corpus's own re-derivations honestly here: three vocabularies agreeing is one confirmation, not three",
+  "provenance": [
+   {
+    "anchor": "form are one equation",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The operator collapse, the exit statement and the elementary form are one equation, verified as a single object from three sides -- so the chain's three vocabularies are three readings rather than three results.",
+  "status": "DERIV",
+  "verified_how": "[P]; the agreement across the three derivations is what the round verifies"
  },
  "K.coding.two_coordinate_systems_are_one_equation": {
   "concepts": [

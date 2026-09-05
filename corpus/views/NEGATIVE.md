@@ -55,3 +55,5 @@
 | STEP | M.conspiracy_problem→M.kneser_ekr |  | C.join_confinement, C.sperner |  |  |
 | STEP | M.descent_equations→M.no_dark_state |  | C.band_dispersion |  |  |
 | STEP | M.toggle_lemma→M.kneser_ekr |  | C.join_confinement |  |  |
+| STEP | M.rotation_rigidity+M.sparse_halving_law→M.the_pincer |  | C.gap_equalization, C.spread_vs_cluster |  |  |
+| STEP | M.degree_collapse→M.shell_mismatch |  | C.ultrametric, C.coset_packet |  |  |

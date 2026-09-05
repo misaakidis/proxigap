@@ -18,6 +18,7 @@
 | Q.pinned_converse | Is the converse true — is every solution at j = 1 mod 4 cell-closed, not merely counted by the same number? | closes a quarter of the pencils outright | 0 |
 | Q.safety_j | Is safety(j) true for j >= 4 -- does every pair-free T with \\|T\\| >= j have e_j(T) != 0? | the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j | 0 |
 | Q.tiv | Does the prime ideal p of Z[zeta_n] contain a nonzero {0,+-1} vector of weight <= n/4 in the power basis? | removes all characteristic-p dependence from the chain | 0 |
+| Q.two_tiv_characterisations | Are the two characterisations of TIV the same object? One says TIV is the GAUGE GROUP of the kill layer with complete invariant the exit class modulo the column span; the other says TIV is the antipode's class in (Z/2h)^x modulo <3>, which is {+-1}. | if they are the same, the gauge freedom has a Galois-theoretic origin and the corpus can carry one object instead of two. If they are not, there are two distinct data both called TIV, which is the collision this registry exists to catch | 0 |
 
 ## Open claims
 
@@ -30,4 +31,6 @@
 | M.conspiracy_problem | THE CONSPIRACY PROBLEM: no phase set has its 3-partition parity function spanned by its 2-partition point families | none as a proof -- a reframing, with the descent and the base as its two closures |
 | M.no_dark_state | THE NO-DARK-STATE THEOREM (open): no pair-free -- maximally polarized -- chord can stay dark at the first quantum correction, mod 4; it must radiate into a band gap at some octave | none as a proof -- a translation of the open problem into the wave/box framing |
 | M.one_octave | (ONE OCTAVE)  for every phase member there is a d < h/2 with fold(z^d A) having a ZERO ROW where fold(z^d t) is 1 | none as a proof -- verified on 656 + 44 + 32 members and stated as a conjecture in its own fence |
+| M.shell_mismatch | THE SHELL-MISMATCH LEMMA: the target's leading unit carries the (1+q^2) factor -- the +-i shell -- while the spin columns' leading units live on the +-1 shell, so the shells mismatch and ultrametric non-cancellation gives no dark packet | none as a proof; named and its computation shape specified |
 | M.survival_law | THE SURVIVAL LAW: for every phase member and every odd kernel move, the winding's gap vector over the one ruler is NONZERO | none as a proof -- the boundary cases are theorems and the base is enumerated at two conductors, but the law itself is open |
+| M.the_pincer | THE PINCER: darkness owes archimedean SPREAD, 2-adic CLUSTERING, and exact counterfeits at every extremal rung -- two metrics, jointly infeasible above the enumerated base | none as a proof; the two horns are separately derived and the base is enumerated |

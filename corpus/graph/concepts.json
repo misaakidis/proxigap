@@ -115,6 +115,10 @@
   "gloss": "one set S on which u and v each agree with a codeword; the strong conclusion a proximity test needs",
   "name": "correlated agreement"
  },
+ "C.coset_packet": {
+  "gloss": "the only phase-capable symmetric structures are equal-size coset packets with aligned leading units, and a phase packet is itself a configuration one octave-block down -- so the analysis recurses. But the recursion preserves a FAMILY rather than the statement: safety must be proved for the twisted family closed under it",
+  "name": "coset packets and the twisted family"
+ },
  "C.crystallography": {
   "gloss": "systematic absences, extinction groups, Wilson statistics, Rietveld refinement -- the discipline that already solves 'infer the structure from which reflections vanish'",
   "name": "crystallographic method"
@@ -170,6 +174,10 @@
  "C.galois_fixed_field": {
   "gloss": "sigma_3 acts on Z[zeta_h]; ord_h(3) = h/4 and -1 is not in <3>, so <9,-1> has index 2 and its fixed field is Q(sqrt 2). An element fixed by it and real is forced into Z[sqrt 2], where trace and norm are two integer equations",
   "name": "fixed fields of the cube map"
+ },
+ "C.gap_equalization": {
+  "gloss": "phase forces the three largest points of every rotation to sum past the conductor, which is a consecutive-gap inequality at every point: phase members are spread. Archimedean rigidity, extracted from a 2-adic sieve by pure rotation",
+  "name": "gap equalization"
  },
  "C.gauge_term": {
   "gloss": "the columns of the kill system are equivariant under the isometry group but the target is not; the discrepancy lies in the image, t(aS) + sigma_a(t(S)) in im A(aS), so it is a gauge term and darkness is still an orbit invariant",
@@ -350,6 +358,10 @@
  "C.radical_law": {
   "gloss": "the kernel of vanishing sums at order n reduces to the squarefree radical: K(mu_n) = K(mu_rad)^{n/rad}",
   "name": "the radical law"
+ },
+ "C.ramification_breaks": {
+  "gloss": "the breaks of the local Galois group sit at the ruler values, and the deepest break is the half-turn. Phase is the sub-break Frobenius regime, free; the kill is the last break's arithmetic -- which is the co-ruler's weight-1 window, the mid band, one fact",
+  "name": "the ramification ladder as the ruler"
  },
  "C.reciprocity": {
   "gloss": "the inverse-set identity applied to T itself, giving e_{m-j} in terms of e_j and pairing the pencils j <-> m-j",

@@ -690,9 +690,10 @@ the kill class is the ternary shadow of the half-ball the defect AVOIDS;   W = [
 - holds when: the only closed-form account of WHICH certificate fires, rather than that one does
 - regimes: G.smooth
 - verified: [T]; filed as load-bearing
-- derivations: 2 path(s), **1 independent**
+- derivations: 3 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation,C.ultrametric
   - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation,C.ultrametric
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation,C.ultrametric
 - `c426586` SAFETY.md
 
 ### `M.chebyshev_failure`
@@ -821,9 +822,10 @@ R_g is a PERMUTATION MODULE for Gamma = <3>, so R_g / im(sigma_3 + 1) = F_2^{#or
 - holds when: a (2 kappa - 1)-bit obstruction -- 39 bits at the prize conductor. Orbit-sums give a CONSTRAINT at a general level and an OBSTRUCTION only at the bottom, which is why the pushdown is mandatory rather than convenient
 - regimes: G.smooth, G.prize
 - verified: [D] -- symbolic only, with a backlog entry
-- derivations: 2 path(s), **1 independent**
+- derivations: 3 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown → [M.pushdown] via C.pushdown,C.maschke
   - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown → [M.pushdown] via C.pushdown,C.maschke
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown → [M.pushdown] via C.pushdown,C.maschke
 - `c426586` SAFETY.md
 
 ### `M.collision_locus`
@@ -923,6 +925,17 @@ leaves of size 1, 2 and 4 give 3-units;  the 3-adic law holds on every word of m
 - derivations: 1 path(s), **1 independent**
   - [M.leaf_decomposition] via C.leaf_coordinates,C.norm_two_factor
 - `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
+
+### `M.coset_computation`
+
+```
+a full coset's polynomial is T^m - g^m, so e_1 = ... = e_{m-1} = 0;  unions of full m-cosets have e_3 = 0 for every 2-power m >= 2:  FULL COSETS ARE TOTALLY DARK
+```
+- IDENTITY, DERIV
+- holds when: and every nontrivial 2-power subgroup contains -1, so full cosets are exactly PAIR-FORBIDDEN
+- regimes: G.smooth
+- verified: [P] -- closed form
+- `c426586` SAFETY.md
 
 ### `M.counting_vacuous`
 
@@ -1095,6 +1108,19 @@ defects of joint certificates = ( (pi ker Psi_Z)|_{unocc} )^perp  exactly;  henc
   - [M.psi_canonical] via C.fold → [M.projection_identity] via C.fold,C.kummer → [M.block_absorption_split] via C.twisted_kummer → [M.certificate_recursion] via C.phantom_pair → [M.joint_certificate_theorem] via C.coinvariants → [M.boundary_identity] via C.coinvariants
 - `c426586` SAFETY.md
 
+### `M.degree_collapse`
+
+```
+p_3(P) = p_1(P^3), and the cube image is pair-free, so v(p_3) < h by safety(1): the leading term never reaches the dark threshold alone.   Generically, darkness collapses to a twisted FIRST-DEGREE statement
+```
+- EQUATION, DERIV
+- holds when: the spin winding must then reproduce A p_1(P^3)'s class at exact depth -- j = 3 pushed down to a twisted j = 1. The deep-gate case is finitely structured
+- regimes: G.smooth
+- verified: [P] -- derived from safety(1) and the isometry
+- derivations: 1 path(s), **1 independent**
+  - [M.safety1+M.isometry_isogeny] via C.coset_packet
+- `c426586` SAFETY.md
+
 ### `M.delsarte_dual_witnesses`
 
 ```
@@ -1152,9 +1178,10 @@ THE DESCENT LEMMA, for ANY multiset of 2h-th roots (no sieve, no pair-freeness, 
 - holds when: proof: Newton at k = 3 plus 2e_2 = p_1^2 - p_2 give 2p_3 + p_1^3 = 3 p_1 p_2 mod 8; square to mod 16 and reduce mod 8; the exact cancellation leaves p_6 + p_2^3 + p_2 E_2' = 0 mod 2, which the shadow's Newton converts to the shadow's phase
 - regimes: G.smooth, G.general
 - verified: [P] -- derived and hand-verified twice; assert queued
-- derivations: 2 path(s), **1 independent**
+- derivations: 3 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.ultrametric → [M.safety3_valuation_form] via C.frobenius,C.carry_law
   - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.ultrametric → [M.safety3_valuation_form] via C.frobenius,C.carry_law
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks → [M.two_digit_reduction] via C.ultrametric → [M.safety3_valuation_form] via C.frobenius,C.carry_law
 - `c426586` SAFETY.md
 
 ### `M.determinant_is_matching_parity`
@@ -1438,9 +1465,10 @@ the phase forces eps(e_1) + eps(e_2) = 1, so eps kills the whole image of Psi;  
 - holds when: all conductors. The mass law forbids C(m,3) from being odd, so eps is IDENTICALLY INACTIVE on the symmetric stratum and active exactly on asymmetric data
 - regimes: G.smooth
 - verified: [T] at all conductors
-- derivations: 2 path(s), **1 independent**
+- derivations: 3 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation
   - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation
 - `c426586` SAFETY.md
 
 ### `M.epsilon_is_symplectic`
@@ -1465,9 +1493,10 @@ eps(c*g) as a certificate      [VACUOUS -- eps is a ring homomorphism]
 - holds when: true and useless: because eps is a ring hom, eps(c*g) carries no information the factors do not already carry
 - regimes: G.smooth
 - verified: derived; recorded among the retired routes
-- derivations: 2 path(s), **1 independent**
+- derivations: 3 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation → [M.epsilon_certificate] via C.augmentation
   - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation → [M.epsilon_certificate] via C.augmentation
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation → [M.epsilon_certificate] via C.augmentation
 - `c426586` SAFETY.md
 
 ### `M.escape_digit_law`
@@ -2313,6 +2342,17 @@ darkness is invariant under the full isometry group Z/h semidirect (Z/h)^x;   t(
 - verified: measured 656/656; harnesses experiments/o013, o022-o024
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.isometry_isogeny`
+
+```
+CUBING (the sampler) is a ruler-ISOMETRY: v(g^3 - g'^3) = v(g - g');   SQUARING (the fold) is the 2:1 ISOGENY that halves the ruler
+```
+- IDENTITY, DERIV
+- holds when: and the packet's cube set is pair-free, since distinct cosets exclude antipodal cubes when -1 is in mu_m
+- regimes: G.smooth
+- verified: [P] -- derived
+- `c426586` SAFETY.md
+
 ### `M.isosceles_bound`
 
 ```
@@ -2460,9 +2500,10 @@ safety(3)  <=>  F not in Psi(V_S)  for every phase member,   F = (e_3)_Z / 2  mo
 - holds when: digit 1. The image of Psi over sign words is exactly what a configuration can reach
 - regimes: G.smooth
 - verified: [T]
-- derivations: 2 path(s), **1 independent**
+- derivations: 3 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants
   - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks → [M.two_digit_reduction] via C.coinvariants
 - `c426586` SAFETY.md
 
 ### `M.kneser_ekr`
@@ -3232,6 +3273,19 @@ ord_u(x^c - 1) = lowbit(c)
 - verified: verified
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.packet_phase_law`
+
+```
+phase  <=>  v(p_3(P)) >= e = 2h/m,   with P the coset representatives
+```
+- EQUATION, DERIV
+- holds when: the ultrametric collapses the packet's phase to one line: within-terms sit at h-e with common unit E, and cross terms are proven deeper
+- regimes: G.smooth
+- verified: [P] -- exact
+- derivations: 1 path(s), **1 independent**
+  - [M.qbinomial_forms] via C.ultrametric,C.coset_packet → [M.ultrametric_dominance] via C.coset_packet
+- `c426586` SAFETY.md
+
 ### `M.padding_born_bound`
 
 ```
@@ -3589,9 +3643,21 @@ eps = w^{h/2} makes the Boolean ring an EXACT COMPLEX (eps^2 = 0, ker = im), so 
 - holds when: at h = 32, brute-force validated. ONE half-size test kills all 656; iterating, 576/656 persist four folds to R_2
 - regimes: G.smooth
 - verified: [T] at h = 32, brute-force validated; the spectrum is reproduced verbatim by the elementary system
-- derivations: 2 path(s), **1 independent**
+- derivations: 3 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown
   - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown
+- `c426586` SAFETY.md
+
+### `M.qbinomial_forms`
+
+```
+for the all-plus half-coset (q = zeta_m, e = 2h/m, q^{m/2} = -1):  e_j = q^{C(j,2)} * [m/2 choose j]_q,   with exact valuations  v(e_1) = h - e,  v(e_2) = h - 2e,  v(e_3) = h - e
+```
+- IDENTITY, DERIV
+- holds when: the half-coset is a geometric progression; cross-checked at m = 8; mod 2 the expression is spin-blind
+- regimes: G.smooth
+- verified: [P] -- closed forms with an m = 8 cross-check
 - `c426586` SAFETY.md
 
 ### `M.quadratic_refinement`
@@ -3728,6 +3794,19 @@ ring-level detection covers 57% of the open set (37,376 of 66,048; 182 of 302 st
   - [M.jacobian_twist] via C.twisted_kummer → [M.certificate_operator] via C.twisted_kummer
 - `c426586` SAFETY.md
 
+### `M.rotation_rigidity`
+
+```
+the top triple's class has coefficient +-1, so sigma* = x_1+x_2+x_3 < 2h breaks PHASE outright;  with rotation invariance, phase forces x_1+x_2+x_3 >= 2h for EVERY rotation, equivalently the consecutive-gap inequality  3 g_0 + 2 g_1 + g_2 <= h  at every point
+```
+- INEQUALITY, DERIV
+- holds when: the unique-maximum principle; integer boundary slack is queued
+- regimes: G.smooth
+- verified: [P] -- derived from the unique-maximum principle plus rotation invariance
+- derivations: 1 path(s), **1 independent**
+  - [M.wrap_weight_theorem] via C.co_ruler → [M.top_triple_deposit] via C.gap_equalization
+- `c426586` SAFETY.md
+
 ### `M.rule_60`
 
 ```
@@ -3833,6 +3912,17 @@ Conj:SA is a LARGE-VALUES estimate for the quadratic Weyl sum over mu_n
   - [M.sa_incidence] via C.incidence
 - `0ea7dac5` notes/THE_LARGE_VALUES_REFORMULATION.md
 
+### `M.safety1`
+
+```
+SAFETY(1): a pair-free set's sum has +-1 coefficients at distinct power-basis positions, so v(p_1) < h.   Safety(1) IS pair-freeness
+```
+- INEQUALITY, DERIV
+- holds when: the classical anchor is Lam-Leung: vanishing sums in 2-power conductors are antipodal-pair combinations
+- regimes: G.smooth
+- verified: [P], one line, with a classical anchor
+- `c426586` SAFETY.md
+
 ### `M.safety2`
 
 ```
@@ -3911,9 +4001,10 @@ safety(3)  <=>  v(e_3(U)) < 2h  for every pair-free U
 - holds when: the integral basis plus v(2) = h. Phase is FREE: Frobenius makes p_1^2 = p_2, so 6e_3 = p_1^3 - 3p_1p_2 + 2p_3 is automatically even. Pair-free is equivalent to squaring being injective, to gcd(f(T), f(-T)) = 1, and to the norm form being squarefree
 - regimes: G.smooth
 - verified: [P] -- derived and hand-verified twice; assert queued
-- derivations: 2 path(s), **1 independent**
+- derivations: 3 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.ultrametric
   - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.ultrametric
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks → [M.two_digit_reduction] via C.ultrametric
 - `c426586` SAFETY.md
 
 ### `M.scheduled_margin_rung_squared` — **REFUTED**
@@ -3992,6 +4083,18 @@ the shell IS the ramification depth at 2
 - verified: R42 (Domain track)
 - `c83095e4` Proxigap/Domain/ROUTES.md
 
+### `M.shell_mismatch` — **UNVERIFIED**
+
+```
+THE SHELL-MISMATCH LEMMA: the target's leading unit carries the (1+q^2) factor -- the +-i shell -- while the spin columns' leading units live on the +-1 shell, so the shells mismatch and ultrametric non-cancellation gives no dark packet
+```
+- EQUATION, CONJ
+- holds when: named as the last derivation: a finite explicit cyclotomic-unit computation, the quarter-turn obstruction
+- regimes: G.smooth
+- verified: none as a proof; named and its computation shape specified
+- derivations: 0 path(s), **0 independent**
+- `c426586` SAFETY.md
+
 ### `M.sigma_n_plus_1_is_diagonal`
 
 ```
@@ -4014,6 +4117,20 @@ over Z[eta]:  e_3(T) = Ecal + zeta*Ocal  with Ecal = x_3(a) + a E_2, Ocal = eta 
 - verified: section 24, proved and checked 696/696; harness o026u_sign_operator.py
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.single_coset_brightness`
+
+```
+v(e_3) = h - 2h/m  <  h = v(2):  no spin selection of a single coset is ever phase
+```
+- INEQUALITY, DERIV
+- holds when: bright by one valuation
+- regimes: G.smooth
+- verified: [P] -- from the q-binomial valuations
+- derivations: 2 path(s), **1 independent**
+  - [M.coset_computation] via C.coset_packet
+  - [M.qbinomial_forms] via C.coset_packet
+- `c426586` SAFETY.md
+
 ### `M.single_functional_is_insufficient` — **TERMINAL**
 
 ```
@@ -4023,9 +4140,10 @@ no single functional can certify: the obstruction has codimension >= 2;  and no 
 - holds when: proved. True and closed: it rules out a whole shape of certificate rather than one instance
 - regimes: G.smooth
 - verified: derived; recorded among the retired routes with the reason for each
-- derivations: 2 path(s), **1 independent**
+- derivations: 3 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.coinvariants
   - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.coinvariants
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.coinvariants
 - `c426586` SAFETY.md
 
 ### `M.skeleton_identity`
@@ -4096,6 +4214,17 @@ realizable phantom sources = ( (ker Psi_ring) restricted to the unoccupied posit
 - verified: [T], Fredholm plus 550/550
 - `c426586` SAFETY.md
 
+### `M.sparse_halving_law`
+
+```
+phase => every represented class has at least 2 triples => #classes <= C(n,3)/2
+```
+- INEQUALITY, DERIV
+- holds when: one line. The triple sumset is halved, which puts the sparse regime in Freiman-Ruzsa territory
+- regimes: G.smooth
+- verified: [P], one line
+- `c426586` SAFETY.md
+
 ### `M.sparsity_floor_hadamard`
 
 ```
@@ -4132,6 +4261,19 @@ K_g = {f in R_g^x : sigma_3(f) = f^3} = <x> x E_g,   E_g elementary abelian of r
 - regimes: G.smooth
 - verified: the group structure is [T]; the census residues reproduce S041's banked count
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.split_dark_equation`
+
+```
+E_3^K - E_3^{Kc} = E_2^K * H - E_2^{Kc} * G   mod 4
+```
+- EQUATION, DERIV
+- holds when: antisymmetric under the TIV gauge -- and it IS the elementary form, obtained by expanding e_3 of the signed configuration by spin-down count
+- regimes: G.smooth
+- verified: [P] -- a long push; the three-sided agreement is the verification
+- derivations: 1 path(s), **1 independent**
+  - [M.half_turn_unique] via C.anf_transform → [M.anf_ladder+M.E3_mod4] via C.no_self_halving → [M.dark_equation] via C.no_self_halving
+- `c426586` SAFETY.md
 
 ### `M.split_identity`
 
@@ -4330,6 +4472,18 @@ safety(3)  <=>  x_3 != x_0 x_1  mod 4,   for the Witt components of the Teichmul
   - [M.witt_dictionary] via C.witt_components
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.the_pincer` — **UNVERIFIED**
+
+```
+THE PINCER: darkness owes archimedean SPREAD, 2-adic CLUSTERING, and exact counterfeits at every extremal rung -- two metrics, jointly infeasible above the enumerated base
+```
+- EQUATION, CONJ
+- holds when: the endgame's shape, not a theorem: the two demands are named and each is priced, but their joint infeasibility is open
+- regimes: G.smooth
+- verified: none as a proof; the two horns are separately derived and the base is enumerated
+- derivations: 0 path(s), **0 independent**
+- `c426586` SAFETY.md
+
 ### `M.theorem_A_halves`
 
 ```
@@ -4407,6 +4561,19 @@ TIV IS THE GAUGE GROUP OF THE KILL LAYER: the spin word acts on e_3 mod 4 only t
 - verified: [P] -- derived from the ANF ladder's affine layer
 - derivations: 1 path(s), **1 independent**
   - [M.half_turn_unique] via C.anf_transform → [M.anf_ladder] via C.anf_ladder,C.naming_guard
+- `c426586` SAFETY.md
+
+### `M.tiv_ramification`
+
+```
+the breaks of the local Galois group sit at the RULER values, the deepest break is the half-turn, and <3>'s unique involution IS the half-turn while the antipode stays OUTSIDE:   TIV = the antipode's class in (Z/2h)^x / <3>  =  {+-1}
+```
+- EQUATION, DERIV
+- holds when: by the banked lifting-the-exponent lemma. Phase is the sub-break Frobenius regime and the kill is the last break's arithmetic
+- regimes: G.smooth
+- verified: [P] -- pure 2-adic, resting on the banked LTE
+- derivations: 1 path(s), **1 independent**
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks
 - `c426586` SAFETY.md
 
 ### `M.toggle_lemma`
@@ -4534,6 +4701,19 @@ reduction commutes with truncation, so  fold(R_Z k) in im A'(Y)  <=>  the LOW GA
   - [M.lucas_basis_theorem] via C.lucas_basis → [M.gap_sequence_hereditary] via C.one_ruler
 - `c426586` SAFETY.md
 
+### `M.twisted_family`
+
+```
+e_3(packet) = A p_3(P) + B p_2 p_1(P) + C p_1^3(P) + spin,   with A = E - W_2 W_1 + W_1^3/3,  B = W_2 W_1 - W_1^3/2,  C = W_1^3/6;   the original statement is the Newton point (2,-3,1)/6
+```
+- IDENTITY, DERIV
+- holds when: cubic power-sum forms with Z[zeta] weights, and the recursion is an explicit WEIGHT FLOW. The cone v(A) = h-e and v(B), v(C) >= 2h-3e is preserved by the flow with margin at least h/2, so the induction is well-founded and uniform
+- regimes: G.smooth
+- verified: [P] -- a long push; the cone's preservation is derived
+- derivations: 1 path(s), **1 independent**
+  - [M.qbinomial_forms] via C.ultrametric,C.coset_packet → [M.ultrametric_dominance] via C.coset_packet → [M.packet_phase_law] via C.coset_packet
+- `c426586` SAFETY.md
+
 ### `M.two_challenges_one_rung`
 
 ```
@@ -4567,9 +4747,10 @@ e_3(U) != 0   follows from   e_3(U) != 0 mod 4,   which splits into the PHASE (d
 - holds when: Z[zeta] localised at q is a DVR, so digits and depths are one expansion
 - regimes: G.smooth
 - verified: [T]; four independent re-derivations named in the document (arithmetic decode, the two-valuation frame, the ladder/mod-8 route which showed deeper digits are not needed, and the four-layer synthesis)
-- derivations: 2 path(s), **2 independent**
+- derivations: 3 path(s), **2 independent**
   - [M.elementary_form] via C.ultrametric
   - [M.wrap_weight_theorem] via C.co_ruler
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks
 - `c426586` SAFETY.md
 
 ### `M.two_functors`
@@ -4607,6 +4788,19 @@ q is the tree, p is the crystal
 - verified: 336
 - `d594337d` GRAPH_PRIZE.md
 
+### `M.ultrametric_dominance`
+
+```
+in unions, within-terms lead at h - 2h/m while cross terms sit at 2h - O(e);  so DISTINCT COSET SIZES give a unique leading valuation and the union is never phase
+```
+- INEQUALITY, DERIV
+- holds when: hence the only phase-capable symmetric structures are equal-size coset packets with aligned leading cyclotomic units -- an explicit finite condition per (m,k)
+- regimes: G.smooth
+- verified: [P] -- from the q-binomial valuations and the ultrametric
+- derivations: 1 path(s), **1 independent**
+  - [M.qbinomial_forms] via C.ultrametric,C.coset_packet
+- `c426586` SAFETY.md
+
 ### `M.ultrametric_energy`
 
 ```
@@ -4628,6 +4822,17 @@ F^{-1} = 1 - sqrt(1 - delta)
 - regimes: G.smooth
 - verified: 77
 - `98361dae` notes/PRIZE_PROOF_ROUND77_20260815.md
+
+### `M.unit_digit_ladder`
+
+```
+U_i / U_{i+1} = F_2, so equal-valuation elements ALWAYS cancel one step;  the units' own exchange rule: squaring doubles digits below the break h and shifts by h above
+```
+- IDENTITY, DERIV
+- holds when: the residue field is F_2. So 'leading units' in the earlier rounds meant unit-digit AGREEMENT LENGTHS -- a precision owned
+- regimes: G.smooth
+- verified: [P] -- pure 2-adic
+- `c426586` SAFETY.md
 
 ### `M.unreachable_digits`
 

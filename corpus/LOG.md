@@ -2627,3 +2627,72 @@ the three largest points alone), `M.subword_split`, `M.E3_mod4`, and
 with three named, priced tuning conditions.
 
 **Batch bound:** commits — 25, the ceiling.
+
+---
+
+# BATCH 37 — gap backfill 17/29: rotation rigidity and the symmetry ban
+
+*25 commits. Source: `SAFETY.md` §7 @ `c426586` (S097–S102).*
+
+16 formulas, 12 steps, 3 claims, 3 concepts, 1 question.
+
+## The hypothesis, derived
+
+`M.coset_computation`: a full 2-power coset's polynomial is `T^m − g^m`, so
+`e₁ = … = e_{m−1} = 0` and unions of full cosets have `e₃ = 0` identically —
+**full cosets are totally dark**. And every nontrivial 2-power subgroup contains
+`−1`, so they are exactly the **pair-forbidden** configurations.
+
+`K.coding.pair_freeness_bans_the_symmetric_dark_states`: **pair-freeness IS the ban
+on the symmetric dark states.** The hypothesis that had been carried since the
+beginning as a technical condition turns out to be the exact complement of the
+known dark set, and safety(3) becomes the statement that *the ban propagates* —
+brightness returns as symmetry breaks.
+
+## Archimedean rigidity out of a 2-adic sieve
+
+`M.rotation_rigidity` — the top triple's class has coefficient `±1`, so
+`x₁+x₂+x₃ < 2h` breaks phase outright; applied at every rotation this is the
+consecutive-gap inequality `3g₀ + 2g₁ + g₂ ≤ h` **at every point**. Phase members
+are gap-equalized.
+
+That is the pincer's first horn, and it is in a metric the sieve does not speak.
+With `M.sparse_halving_law` (the triple sumset is halved, putting the sparse
+regime in Freiman–Ruzsa territory) `M.the_pincer` states the endgame's shape:
+darkness owes spread *and* clustering *and* exact counterfeits at every rung —
+two metrics, jointly infeasible above the enumerated base.
+
+## The recursion preserves a family, not the statement
+
+The coset-packet arc: `M.qbinomial_forms` → `M.single_coset_brightness` (no single
+coset is ever phase, bright by one valuation) → `M.ultrametric_dominance` (distinct
+sizes give a unique leading valuation, so only equal-size packets survive) →
+`M.packet_phase_law` (the gate is a **power sum**) → `M.twisted_family`.
+
+And the verdict, which is the thing a corpus usually loses: **the recursion
+preserves a FAMILY, not the statement.** Safety must be proved for the twisted
+family closed under the flow, and the cone `v(A) = h−e`, `v(B),v(C) ≥ 2h−3e` is
+preserved with margin `≥ h/2`, so the induction is at least well-founded.
+
+`M.safety1` closes the base of the ladder in one line — a pair-free set's sum has
+`±1` coefficients at distinct positions — and `M.degree_collapse` uses it to push
+the cubic question down to a twisted first-degree one, leaving `M.shell_mismatch`
+(`UNVERIFIED`) as the single named finite computation at the end of a complete
+architecture.
+
+## Two TIVs, and a question rather than a guess
+
+`M.tiv_ramification`: the local Galois group's breaks sit at the ruler values, the
+deepest is the half-turn, and **TIV is the antipode's class in `(ℤ/2h)^× / ⟨3⟩ ≅
+{±1}`** — the comma as ramification theory.
+
+Batch 35 banked `M.tiv_answer`: TIV is the **gauge group of the kill layer**, with
+complete invariant the exit class modulo the column span. Both are `[P]`, both in
+this document, and **neither cites the other**. They may be one object seen from
+two sides; they may be two data sharing a name.
+
+Not merged, not asserted equivalent. `Q.two_tiv_characterisations` records both
+with the computation that would settle it. This registry exists to catch exactly
+this, and the honest move is a question.
+
+**Batch bound:** commits — 25, the ceiling.

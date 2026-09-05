@@ -531,6 +531,33 @@
   "verified_how": "12,288/12,288 as measured; 1,024 counterexamples on the stratum the measurement did not cover",
   "why_closed": "re-scoped rather than discarded: the absorber-shadow lemma is a theorem on the INTERACTING stratum and false on the doubled one. The exhaustive 12,288/12,288 evidence had not reached the stratum where e_1 vanishes"
  },
+ "M.coset_computation": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "a full coset's polynomial is T^m - g^m, so e_1 = ... = e_{m-1} = 0;  unions of full m-cosets have e_3 = 0 for every 2-power m >= 2:  FULL COSETS ARE TOTALLY DARK",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "and every nontrivial 2-power subgroup contains -1, so full cosets are exactly PAIR-FORBIDDEN",
+  "kind": "IDENTITY",
+  "payoff": "derives the hypothesis's raison d'etre: pair-freeness is precisely the ban on the symmetric dark states, and safety(3) is the statement that the ban propagates -- brightness returns as symmetry breaks",
+  "provenance": [
+   {
+    "anchor": "a full coset's polynomial is",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[P] -- closed form"
+ },
  "M.dark_equation": {
   "area": "engine",
   "canonical": true,
@@ -585,6 +612,33 @@
    "T": "O.T"
   },
   "verified_how": "[T]"
+ },
+ "M.degree_collapse": {
+  "area": "engine",
+  "expr": "p_3(P) = p_1(P^3), and the cube image is pair-free, so v(p_3) < h by safety(1): the leading term never reaches the dark threshold alone.   Generically, darkness collapses to a twisted FIRST-DEGREE statement",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the spin winding must then reproduce A p_1(P^3)'s class at exact depth -- j = 3 pushed down to a twisted j = 1. The deep-gate case is finitely structured",
+  "kind": "EQUATION",
+  "payoff": "reduces the cubic question to a first-degree one, which is the rung the corpus can already close",
+  "provenance": [
+   {
+    "anchor": "**THE DEGREE COLLAPSE `[P]`**: `p₃(P) = p₁(P³)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j",
+   "safety": "O.safety"
+  },
+  "verified_how": "[P] -- derived from safety(1) and the isometry"
  },
  "M.depth6_dichotomy": {
   "area": "engine",
@@ -1172,6 +1226,32 @@
   },
   "verified_how": "[P] -- symbolic; the block-level Cramer inequality is owed"
  },
+ "M.isometry_isogeny": {
+  "area": "engine",
+  "expr": "CUBING (the sampler) is a ruler-ISOMETRY: v(g^3 - g'^3) = v(g - g');   SQUARING (the fold) is the 2:1 ISOGENY that halves the ruler",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "and the packet's cube set is pair-free, since distinct cosets exclude antipodal cubes when -1 is in mu_m",
+  "kind": "IDENTITY",
+  "payoff": "separates the programme's two maps by their metric behaviour, which is the cleanest statement of why the sampler cannot fold and the fold cannot sample",
+  "provenance": [
+   {
+    "anchor": "ruler-ISOMETRY",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "O_circle": "O.circle",
+   "T": "O.T"
+  },
+  "verified_how": "[P] -- derived"
+ },
  "M.isosceles_bound": {
   "area": "engine",
   "expr": "d* = max_x v(R k + Psi x)  satisfies  d* <= H - 3  at both conductors",
@@ -1517,6 +1597,32 @@
   },
   "verified_how": "[M] 544/544; per-octave and local at H = 16 on 244/344"
  },
+ "M.packet_phase_law": {
+  "area": "engine",
+  "expr": "phase  <=>  v(p_3(P)) >= e = 2h/m,   with P the coset representatives",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the ultrametric collapses the packet's phase to one line: within-terms sit at h-e with common unit E, and cross terms are proven deeper",
+  "kind": "EQUATION",
+  "payoff": "the recursion's gate is a POWER SUM, which is a far simpler object than the record it replaces",
+  "provenance": [
+   {
+    "anchor": "phase ⟺ `v(p₃(P)) ≥ e = 2h/m`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "[P] -- exact"
+ },
  "M.parity_representer": {
   "area": "engine",
   "expr": "the engine at Z   <=>   there exists mu* in ker Psi^T with R^T mu* = all-ones  mod rowspace(Psi)",
@@ -1637,6 +1743,32 @@
   },
   "verified_how": "[T]"
  },
+ "M.qbinomial_forms": {
+  "area": "engine",
+  "expr": "for the all-plus half-coset (q = zeta_m, e = 2h/m, q^{m/2} = -1):  e_j = q^{C(j,2)} * [m/2 choose j]_q,   with exact valuations  v(e_1) = h - e,  v(e_2) = h - 2e,  v(e_3) = h - e",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the half-coset is a geometric progression; cross-checked at m = 8; mod 2 the expression is spin-blind",
+  "kind": "IDENTITY",
+  "payoff": "exact valuations for a whole symmetric family, which is what makes the ultrametric dominance argument possible",
+  "provenance": [
+   {
+    "anchor": "`e_j = q^{C(j,2)}·[m/2 choose j]_q`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[P] -- closed forms with an m = 8 cross-check"
+ },
  "M.quadratic_refinement": {
   "area": "engine",
   "expr": "Wtilde(k XOR k') = Wtilde(k) + Wtilde(k') - 2 Wtilde(k AND k')",
@@ -1688,6 +1820,61 @@
    "T": "O.T"
   },
   "verified_how": "[M] on the full open set at the measured conductor"
+ },
+ "M.rotation_rigidity": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "the top triple's class has coefficient +-1, so sigma* = x_1+x_2+x_3 < 2h breaks PHASE outright;  with rotation invariance, phase forces x_1+x_2+x_3 >= 2h for EVERY rotation, equivalently the consecutive-gap inequality  3 g_0 + 2 g_1 + g_2 <= h  at every point",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the unique-maximum principle; integer boundary slack is queued",
+  "kind": "INEQUALITY",
+  "payoff": "phase members are GAP-EQUALIZED: an ARCHIMEDEAN rigidity extracted from a 2-adic sieve by pure rotation -- the two metrics finally constrain the same object",
+  "provenance": [
+   {
+    "anchor": "the consecutive-gap inequality `3g₀ + 2g₁ + g₂ ≤ h` at every point",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "[P] -- derived from the unique-maximum principle plus rotation invariance"
+ },
+ "M.safety1": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "SAFETY(1): a pair-free set's sum has +-1 coefficients at distinct power-basis positions, so v(p_1) < h.   Safety(1) IS pair-freeness",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the classical anchor is Lam-Leung: vanishing sums in 2-power conductors are antipodal-pair combinations",
+  "kind": "INEQUALITY",
+  "payoff": "the base of the whole safety ladder, in one line -- and it bounds the packet gate, though phase packets still exist, so the proof must reach the kill digit",
+  "provenance": [
+   {
+    "anchor": "safety(1) IS",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_1": "O.e_j",
+   "safety": "O.safety"
+  },
+  "verified_how": "[P], one line, with a classical anchor"
  },
  "M.safety3_analytic_form": {
   "area": "engine",
@@ -1770,6 +1957,58 @@
   },
   "verified_how": "[M] at j = 5: 70/70 for 4-runs, one witness against 3-runs"
  },
+ "M.shell_mismatch": {
+  "area": "engine",
+  "expr": "THE SHELL-MISMATCH LEMMA: the target's leading unit carries the (1+q^2) factor -- the +-i shell -- while the spin columns' leading units live on the +-1 shell, so the shells mismatch and ultrametric non-cancellation gives no dark packet",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "named as the last derivation: a finite explicit cyclotomic-unit computation, the quarter-turn obstruction",
+  "kind": "EQUATION",
+  "payoff": "the final step of a complete architecture -- family, flow, cone, collapse, shell lemma, base -- reduced to one finite computation",
+  "provenance": [
+   {
+    "anchor": "shells mismatch ⟹ ultrametric non-cancellation",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "UNVERIFIED",
+  "status": "CONJ",
+  "symbols": {
+   "T": "O.T",
+   "safety": "O.safety"
+  },
+  "verified_how": "none as a proof; named and its computation shape specified"
+ },
+ "M.single_coset_brightness": {
+  "area": "engine",
+  "expr": "v(e_3) = h - 2h/m  <  h = v(2):  no spin selection of a single coset is ever phase",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "bright by one valuation",
+  "kind": "INEQUALITY",
+  "payoff": "closes every single coset outright, so only unions can be candidates",
+  "provenance": [
+   {
+    "anchor": "`v(e₃) = h − 2h/m < h = v(2)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "[P] -- from the q-binomial valuations"
+ },
  "M.source_lattice_theorem": {
   "area": "engine",
   "expr": "realizable phantom sources = ( (ker Psi_ring) restricted to the unoccupied positions )^perp",
@@ -1796,6 +2035,31 @@
   },
   "verified_how": "[T], Fredholm plus 550/550"
  },
+ "M.sparse_halving_law": {
+  "area": "engine",
+  "expr": "phase => every represented class has at least 2 triples => #classes <= C(n,3)/2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "one line. The triple sumset is halved, which puts the sparse regime in Freiman-Ruzsa territory",
+  "kind": "INEQUALITY",
+  "payoff": "re-derives dyadic-coset clustering from the sieve side, which is the 2-adic horn of the pincer",
+  "provenance": [
+   {
+    "anchor": "phase ⟹ every represented class has ≥ 2 triples ⟹ `#classes ≤ C(n,3)/2`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T"
+  },
+  "verified_how": "[P], one line"
+ },
  "M.spectral_exclusion": {
   "area": "engine",
   "expr": "v(R k) mod 8 not in {6, 7},  for odd kernel moves",
@@ -1821,6 +2085,35 @@
    "T": "O.T"
   },
   "verified_how": "[M] at about 230k moves with zero hits; reduced to a theorem modulo the triple-run reduction and the depth-6 dichotomy"
+ },
+ "M.split_dark_equation": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "E_3^K - E_3^{Kc} = E_2^K * H - E_2^{Kc} * G   mod 4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "antisymmetric under the TIV gauge -- and it IS the elementary form, obtained by expanding e_3 of the signed configuration by spin-down count",
+  "kind": "EQUATION",
+  "payoff": "the operator collapse, the exit statement and the elementary form are ONE equation -- the chain verified as a single object from three sides",
+  "provenance": [
+   {
+    "anchor": "`E₃^K − E₃^{K^c} ≡ E₂^K·H − E₂^{K^c}·G (mod 4)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "TIV": "O.TIV",
+   "b_sign": "O.sign_word",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[P] -- a long push; the three-sided agreement is the verification"
  },
  "M.state_degree_correspondence": {
   "area": "engine",
@@ -1931,6 +2224,32 @@
   },
   "verified_how": "none as a proof -- the boundary cases are theorems and the base is enumerated at two conductors, but the law itself is open"
  },
+ "M.the_pincer": {
+  "area": "engine",
+  "expr": "THE PINCER: darkness owes archimedean SPREAD, 2-adic CLUSTERING, and exact counterfeits at every extremal rung -- two metrics, jointly infeasible above the enumerated base",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the endgame's shape, not a theorem: the two demands are named and each is priced, but their joint infeasibility is open",
+  "kind": "EQUATION",
+  "payoff": "says what a proof would look like -- two metrics meeting at every rung -- rather than what is still missing",
+  "provenance": [
+   {
+    "anchor": "darkness owes archimedean SPREAD",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "UNVERIFIED",
+  "status": "CONJ",
+  "symbols": {
+   "T": "O.T",
+   "safety": "O.safety"
+  },
+  "verified_how": "none as a proof; the two horns are separately derived and the base is enumerated"
+ },
  "M.three_level_emitter": {
   "area": "engine",
   "expr": "three-addend addition is a Markov chain with carry state in {0,1,2} -- a dimension-3 transfer channel -- so the winding's digit ladder is the correlation ladder of a bounded-memory process",
@@ -1985,6 +2304,32 @@
    "e_3": "O.e_j"
   },
   "verified_how": "[P] -- derived from the ANF ladder's affine layer"
+ },
+ "M.tiv_ramification": {
+  "area": "engine",
+  "expr": "the breaks of the local Galois group sit at the RULER values, the deepest break is the half-turn, and <3>'s unique involution IS the half-turn while the antipode stays OUTSIDE:   TIV = the antipode's class in (Z/2h)^x / <3>  =  {+-1}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "by the banked lifting-the-exponent lemma. Phase is the sub-break Frobenius regime and the kill is the last break's arithmetic",
+  "kind": "EQUATION",
+  "payoff": "gives the sampler's blind spot a Galois-theoretic origin -- the comma as ramification theory -- and derives the two-digit system's split from it",
+  "provenance": [
+   {
+    "anchor": "TIV = the antipode's class in",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "TIV": "O.TIV"
+  },
+  "verified_how": "[P] -- pure 2-adic, resting on the banked LTE"
  },
  "M.toggle_lemma": {
   "area": "engine",
@@ -2090,6 +2435,83 @@
    "T": "O.T"
   },
   "verified_how": "[T]; part of the 544-state, 32,021-move verification"
+ },
+ "M.twisted_family": {
+  "area": "engine",
+  "expr": "e_3(packet) = A p_3(P) + B p_2 p_1(P) + C p_1^3(P) + spin,   with A = E - W_2 W_1 + W_1^3/3,  B = W_2 W_1 - W_1^3/2,  C = W_1^3/6;   the original statement is the Newton point (2,-3,1)/6",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "cubic power-sum forms with Z[zeta] weights, and the recursion is an explicit WEIGHT FLOW. The cone v(A) = h-e and v(B), v(C) >= 2h-3e is preserved by the flow with margin at least h/2, so the induction is well-founded and uniform",
+  "kind": "IDENTITY",
+  "payoff": "names what actually has to be proved: the recursion preserves a FAMILY, not the statement, so safety must be proved for the twisted family closed under it",
+  "provenance": [
+   {
+    "anchor": "`e₃(packet) ≡ A·p₃(P) + B·p₂p₁(P) + C·p₁³(P) + spin`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "[P] -- a long push; the cone's preservation is derived"
+ },
+ "M.ultrametric_dominance": {
+  "area": "engine",
+  "expr": "in unions, within-terms lead at h - 2h/m while cross terms sit at 2h - O(e);  so DISTINCT COSET SIZES give a unique leading valuation and the union is never phase",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "hence the only phase-capable symmetric structures are equal-size coset packets with aligned leading cyclotomic units -- an explicit finite condition per (m,k)",
+  "kind": "INEQUALITY",
+  "payoff": "corners the symmetric habitat to equal-size packets with bounded defects",
+  "provenance": [
+   {
+    "anchor": "distinct coset sizes ⟹ unique leading valuation ⟹ never phase",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "[P] -- from the q-binomial valuations and the ultrametric"
+ },
+ "M.unit_digit_ladder": {
+  "area": "engine",
+  "expr": "U_i / U_{i+1} = F_2, so equal-valuation elements ALWAYS cancel one step;  the units' own exchange rule: squaring doubles digits below the break h and shifts by h above",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the residue field is F_2. So 'leading units' in the earlier rounds meant unit-digit AGREEMENT LENGTHS -- a precision owned",
+  "kind": "IDENTITY",
+  "payoff": "replaces a vague phrase used across four rounds with a measurable quantity",
+  "provenance": [
+   {
+    "anchor": "`U_i/U_{i+1} ≅ 𝔽₂`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T"
+  },
+  "verified_how": "[P] -- pure 2-adic"
  },
  "M.visibility_filtration": {
   "area": "engine",

@@ -5060,5 +5060,239 @@
   "via": [
    "C.join_confinement"
   ]
+ },
+ {
+  "from": [
+   "M.dark_equation"
+  ],
+  "provenance": [
+   {
+    "anchor": "`E₃^K − E₃^{K^c} ≡ E₂^K·H − E₂^{K^c}·G (mod 4)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.split_dark_equation",
+  "verified_how": "antisymmetrising the operator congruence under the gauge gives the elementary form back",
+  "via": [
+   "C.no_self_halving"
+  ]
+ },
+ {
+  "from": [
+   "M.top_triple_deposit"
+  ],
+  "provenance": [
+   {
+    "anchor": "the consecutive-gap inequality `3g₀ + 2g₁ + g₂ ≤ h` at every point",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.rotation_rigidity",
+  "verified_how": "the top triple's unit coefficient plus rotation invariance",
+  "via": [
+   "C.gap_equalization"
+  ]
+ },
+ {
+  "from": [
+   "M.rotation_rigidity",
+   "M.sparse_halving_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "darkness owes archimedean SPREAD",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "UNVERIFIED",
+  "to": "M.the_pincer",
+  "verified_how": "the two horns: spread from rotation rigidity, clustering from the halved sumset",
+  "via": [
+   "C.gap_equalization",
+   "C.spread_vs_cluster"
+  ]
+ },
+ {
+  "from": [
+   "M.coset_computation"
+  ],
+  "provenance": [
+   {
+    "anchor": "`v(e₃) = h − 2h/m < h = v(2)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.single_coset_brightness",
+  "verified_how": "breaking the coset's symmetry costs exactly one valuation",
+  "via": [
+   "C.coset_packet"
+  ]
+ },
+ {
+  "from": [
+   "M.qbinomial_forms"
+  ],
+  "provenance": [
+   {
+    "anchor": "`e_j = q^{C(j,2)}·[m/2 choose j]_q`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.single_coset_brightness",
+  "verified_how": "the closed form gives the valuation directly",
+  "via": [
+   "C.coset_packet"
+  ]
+ },
+ {
+  "from": [
+   "M.qbinomial_forms"
+  ],
+  "provenance": [
+   {
+    "anchor": "distinct coset sizes ⟹ unique leading valuation ⟹ never phase",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.ultrametric_dominance",
+  "verified_how": "within-terms and cross terms sit at different depths, so the leading term is unique unless the sizes match",
+  "via": [
+   "C.ultrametric",
+   "C.coset_packet"
+  ]
+ },
+ {
+  "from": [
+   "M.ultrametric_dominance"
+  ],
+  "provenance": [
+   {
+    "anchor": "phase ⟺ `v(p₃(P)) ≥ e = 2h/m`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.packet_phase_law",
+  "verified_how": "the ultrametric collapses the equal-size packet's phase to one power-sum condition",
+  "via": [
+   "C.coset_packet"
+  ]
+ },
+ {
+  "from": [
+   "M.packet_phase_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "`e₃(packet) ≡ A·p₃(P) + B·p₂p₁(P) + C·p₁³(P) + spin`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.twisted_family",
+  "verified_how": "expanding the packet record in power sums with the weights the recursion generates",
+  "via": [
+   "C.coset_packet"
+  ]
+ },
+ {
+  "from": [
+   "M.safety1",
+   "M.isometry_isogeny"
+  ],
+  "provenance": [
+   {
+    "anchor": "**THE DEGREE COLLAPSE `[P]`**: `p₃(P) = p₁(P³)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.degree_collapse",
+  "verified_how": "the cube image is pair-free, so safety(1) bounds the leading term",
+  "via": [
+   "C.coset_packet"
+  ]
+ },
+ {
+  "from": [
+   "M.degree_collapse"
+  ],
+  "provenance": [
+   {
+    "anchor": "shells mismatch ⟹ ultrametric non-cancellation",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "UNVERIFIED",
+  "to": "M.shell_mismatch",
+  "verified_how": "with the target reduced to first degree, the obstruction is a shell comparison",
+  "via": [
+   "C.ultrametric",
+   "C.coset_packet"
+  ]
+ },
+ {
+  "from": [
+   "M.address_ultrametric"
+  ],
+  "provenance": [
+   {
+    "anchor": "TIV = the antipode's class in",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.tiv_ramification",
+  "verified_how": "the ruler values are the ramification breaks, and lifting the exponent places the involution",
+  "via": [
+   "C.frobenius",
+   "C.ramification_breaks"
+  ]
+ },
+ {
+  "from": [
+   "M.tiv_ramification"
+  ],
+  "provenance": [
+   {
+    "anchor": "`U_i/U_{i+1} ≅ 𝔽₂`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.two_digit_reduction",
+  "verified_how": "phase is the sub-break regime and the kill is the last break's arithmetic",
+  "via": [
+   "C.ramification_breaks"
+  ]
  }
 ]
