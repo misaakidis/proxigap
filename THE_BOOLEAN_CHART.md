@@ -886,6 +886,20 @@ Harness `experiments/o026_radial_escape.py`.
   the born bound there was `[M]`. Vacuous on the shallow stratum (mass 14, `δ = 4` at `h = 32`), so G1 and G2 survive; the strong
   form needs a lower bound on `\min_τ |e₁|_τ`. Harness `experiments/o026bm_fourier_density.py`.
 
+- **The mass bound (O026 §77) `[P]`:** multiplying §76's pointwise inequality `F(c)³ ≤ 3F(c)|P(c)| + 2F(3c)` by `F(c)` **before**
+  summing removes the division that §76(e) said needed an unavailable lower bound on `\min_τ|e₁|_τ`; what is left is
+  `Σ_cF(3c) = Σ_cF(c)`, bounded by Parseval. The result is `(|T| − 2)² ≤ 9δ` — a factor `h/4` sharper than §76 — hence
+  **every exact zero has `|T| ≤ 12`**. With the mass law (`|T| ≡ 2 mod 4`) and §75(e) (`|A|,|B| ≥ 3`) the mass is **6 or 10**, and
+  §22 (an odd–odd phase member needs both halves `≡ 1 mod 4`) kills mass 6 outright: **safety(3) is now a statement about mass 10
+  with half-split `(4,6)`, `(5,5)` or `(6,4)`.** Harness `experiments/o026bn_mass_bound.py`.
+
+- **The even half-split is impossible (O026 §78) `[P]`:** at `(4,6)` the duality `e_k(X) = y^{ΣX}e_{m−k}(X)^*` turns the pair
+  equations into "`e₂(B)` is a root of unity" and "`B = m − B`"; but a symmetric pair-free `B` of size `2ρ` has
+  `v_0(e₂(B)y^{−m}) = ρ` (no pair sum lands on `0` or `h/2`), and a real root of unity has constant coefficient `±1`. So `(4,6)`
+  and its mirror `(6,4)` are out, and **safety(3) is the single statement: no pair-free 5-sets `A, B ⊆ ℤ/h` have `e₁(A)e₁(B)^*`
+  a root of unity** — the `(5,5)` case, i.e. G2 at one mass. Exhaustively true at `h = 16, 32, 64` `[finite]`.
+  Harness `experiments/o026bo_mass_ten.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
