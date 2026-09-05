@@ -1,6 +1,6 @@
-# SYNTHESIS — O026 §§71–75 (2026-09-05): two refutations at the prime 3, one stratum proved, and an archimedean instrument
+# SYNTHESIS — O026 §§71–76 (2026-09-05): two refutations at the prime 3, one stratum proved, and an archimedean instrument
 
-Covers `notes/PRIZE_PROOF_O026_20260902.md` §§71–75 and harnesses `experiments/o026bi…o026bl` (all pass). Companion to
+Covers `notes/PRIZE_PROOF_O026_20260902.md` §§71–76 and harnesses `experiments/o026bi…o026bm` (all pass). Companion to
 `SYNTHESIS_SESSION_O026_54_70_20260904.md`, whose §4 targets 1 and 5 are **refuted here**. Reading rule of the corpus: a later
 statement wins. **Safety(3) is not proved; the prize is not proved.**
 
@@ -40,6 +40,10 @@ one route to safety(3) with no strata. Safety(3) itself is untouched — both wi
 - **§71(g) `[P]`: the two-leaf and three-leaf theorems.** A quarter-lift occupying at most three residue classes mod `h/4` is
   never Teichmüller, at every conductor (a finite `𝔽₉` check plus an induction through the halving criterion). At `h = 32` the
   counterexamples need `≥ 7` of the 8 leaves.
+- **§76 `[P]`: a Fourier density bound.** Running §75's growth argument at both `⟨3⟩`-orbits and reading Parseval twice:
+  an exact zero satisfies `(|T| − 2)² ≤ (9h/4)·δ`, where `δ` is the number of shadow points whose antipode is missing. `δ = 0`
+  is §73. It proves safety(3) for 56% of the `h = 32` phase shadows and for **every mixed member of the constructible `h = 64`
+  families** (3808 of 3808) — where the corpus had the born bound as `[M]`. Vacuous on the shallow stratum, so G1, G2 survive.
 - **§75 `[P]`: the archimedean instrument.** `(1/h)Σ_τ|e₁|_τ² = |T|` exactly; hence `e₂(T) ≠ 0` for `|T| ≥ 2` (**safety at rung
   2**); a second proof of §73 (`2M ≥ M³` at the maximising embedding); the **flatness bound** `‖e₁‖_∞² ≤ 3|T| + 2` on any exact
   zero, which excludes 85% of configurations at `h = 64` and tightens with the conductor; and **both halves of an exact zero have
@@ -75,6 +79,6 @@ conjecture all become exhaustive at `h = 64`.
 ## 5. Harness index (all pass)
 
 `o026bi_teichmuller_refuted.py` (§71, ~25 s) · `o026bj_three_adic_refuted.py` (§72, ~10 min; `FAST=1` for `h ≤ 16`) ·
-`o026bk_fulllike_safety.py` (§73, ~2 min) · `o026bl_archimedean.py` (§75, ~1 min).
+`o026bk_fulllike_safety.py` (§73, ~2 min) · `o026bl_archimedean.py` (§75, ~1 min) · `o026bm_fourier_density.py` (§76, ~1 min).
 
 **Safety(3) is not proved; the prize is not proved.**

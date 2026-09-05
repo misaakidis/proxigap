@@ -877,6 +877,13 @@ Harness `experiments/o026_radial_escape.py`.
   are trivial on the `⟨3⟩`-orbit" is retired: the orbit closes, so `|e₁|` cannot grow around it.
   Harness `experiments/o026bl_archimedean.py`.
 
+- **The Fourier density bound (O026 §76) `[P]`:** running §75's growth argument at both `⟨3⟩`-orbits of odd characters and reading
+  Parseval twice gives, for every exact zero, `(|T| − 2)² ≤ (9h/4)·δ`, where `δ` counts the shadow points whose antipode is
+  missing (`δ = 0` is the full-like stratum, where it returns §73). **Every pair-free `T` with `4(|T|−2)² > 9h δ` is safe.** It
+  decides 56% of the `h = 32` phase shadows and **every mixed member of the constructible `h = 64` families** (3808 of 3808) —
+  the born bound there was `[M]`. Vacuous on the shallow stratum (mass 14, `δ = 4` at `h = 32`), so G1 and G2 survive; the strong
+  form needs a lower bound on `\min_τ |e₁|_τ`. Harness `experiments/o026bm_fourier_density.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
