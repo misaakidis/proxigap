@@ -1037,6 +1037,14 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The periodic side of O2, closed (O026 §116) `[P]`+`[T]`:** the lines pierced by every `μ_M`-periodic set are exactly
+  `span{X^{t+i} − (−1)^t ω X^i : a−M ≤ i ≤ M}` (dimension `2M+1−a`, empty beyond rung `2M`), and only the two-term direction carries
+  a census — no line of any shape moves the bracket on periodic sets. Galois shells: `e_1 = ⋯ = e_{M−1} = 0 ⟺ μ_M`-periodic over
+  `ℤ[ζ]`, so §115's censuses are exact and THE_PROOF §9's staircase is this theorem at the coordinate line. Ground truth at
+  `n = 16, k = 8` over `𝔽_17`, every line: max census 1 at rungs 5, 6 and **4 at rung 4, attained only by the periodic family**.
+  O2 = (O2ℤ) the gap principle over `ℂ` + (O2𝔭) the per-line residue. Harnesses `experiments/o026cz_periodic_lines.py`,
+  `experiments/o026cz_ground_truth16.py`.
+
 - **The two-term lines (O026 §115) `[P]`+`[T]`:** the line `x^{k+M} + εx^{n−j}`, `x^k` is pierced by every coset union of
   `μ_M` obeying one sign condition `ζ^{ΣT} = −ε(−1)^t` (the top record is a root of unity and cancels the constant the first
   monomial deposits), certificate `∓e_1(Y)`, at every rung `a ∈ [M+1, 2M]`: census `3^{n/2M}/(n/M)`, the coordinate staircase

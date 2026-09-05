@@ -172,6 +172,7 @@ What the chain says to a STARK implementer:
 | **the exact-rung residue per prime** (O026 §107): empty for BabyBear, KoalaBear (rank 16, exhaustive) and Goldilocks (rank 32, meet-in-the-middle); open for the 256-bit fields (rank 128) | `[T]` / `[C]` |
 | **Theorem B of `CHAIN_PAPER.md` at an admissible prime** (O026 §108): with ℤ-safety(3) in place of the collision law, the only hypothesis is cleanness — no ternary vector of weight `≤ 64` in `𝔭 = (p, ζ_{256} − g)` — implied by `λ_1(𝔭)² > 64`; the exact enumeration at BLS12-381 `r` costs `≈ 2^{84}` nodes and is out of reach | `[P as marked]` modulo item 62 `[C]` |
 | **the answer point, corrected** (O026 §115): the two-term line `x^{k+M} − x^{n−M}`, `x^k` is pierced by every coset union of `μ_M` with one sign condition (census `3^{n/2M}/(n/M)`, the coordinate staircase one bracket up); at the menu it attacks rung `8192`, so `a^* = 2^{s^*}+1 = 8193`, `δ^* = 0.49219`, not `THE_PROOF.md` §9's `2^{s^*−1}+1`; the corrected rung is §106's Minkowski-certified rung | `[P]` row algebra + `[T]` at `n = 32, 64`; O2 open at the corrected rung |
+| **O2 on periodic sets** (O026 §116): the lines pierced by every `μ_M`-periodic set are `span\{X^{t+i} − (−1)^tωX^i : a−M ≤ i ≤ M\}`, none beyond rung `2M`; Galois shells make the two-term and coordinate censuses exact over `ℤ[ζ]`; ground truth at `(16,8,4)/𝔽_{17}`: periodic family extremal | `[P]` + `[T]`; O2 off periodic sets (the gap principle, the residue) open |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row
