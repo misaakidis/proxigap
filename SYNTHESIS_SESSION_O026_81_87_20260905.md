@@ -69,8 +69,8 @@ multiset, and multisets can be silent at odd `p` (the `(3,3,4)` structures mod 9
 the four primitives, and that is the exact reason the conjecture is open and the exact reason the prime 2 needed the
 archimedean and Galois instruments: at 2 the statement the primitives would need is false.
 
-The same holds one rung down and there it includes 2: **no set is 2-silent at any prime** in every range searched (this
-session; `N = 8, 16, 9, 27, 25, 49` exhaustive in small sizes, random at `32, 81, 125`). Elementary form: 2-silence is
+One rung down the odd-prime statement holds in every range searched (`N = 9, 27, 25, 49` exhaustive in small sizes, random at
+`81, 125`), **but at `p = 2` it is false**: `ℤ/16` has sixteen 2-silent 12-sets (§93; the earlier claim stopped at size 10 — corrected `[X]`). Elementary form: 2-silence is
 `r_{S+S}(u) ≡ 1_{2S}(u) \pmod p` for every `u`, "the number of ways to write `u` as a sum of two points of `S` is 1 if
 `u/2 ∈ S` and 0 otherwise, modulo `p`"; it forces `|S| ≡ 1 \pmod p` and, when 2 generates the units, `f\bar f = 1`, a
 perfect autocorrelation modulo `p`.

@@ -1022,6 +1022,11 @@ Harness `experiments/o026_radial_escape.py`.
   triangles. At `p ≡ 3 \pmod 4` (3 primitive) the field is `ℚ` and `k = 1`; at `p ≡ 1 \pmod 4` it is `ℚ(\sqrt p)` and
   `k² − pv² = 1`. Uniform in the mass and the prime power. Harness `experiments/o026cc_uniform_pell.py`.
 
+- **The band theorem, stated once:** `THE_BAND_THEOREM.md` — tower, section, record; Theorems A (energy), B (counting),
+  C (the fold at odd `p`), D (the 2-power endgame), E (sharpness at 20), F (the jet principle), and the Main Theorem:
+  for every prime power, a section with `≥ 3` points has `e₃ ≠ 0`. §93 corrects the rung-2 remark: at `p = 2` silent sets
+  exist at every rung (`h = 16`), so the field route is necessary there at every rung.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
