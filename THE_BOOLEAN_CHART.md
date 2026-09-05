@@ -1037,6 +1037,11 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The modular residue identified (O026 §113) `[P]`:** the class product at frequency `λ` is the Galois conjugate `σ_λ(u_0)`
+  of one unit `u_0 = ζ^{−Σx}·σ_3(η)/η` of the Gauss-period field, the multiplicative 3-cocycle of the cyclotomic unit
+  `η = Π(1 − ζ^{x_i})` (twin of §98's additive cocycle); `1 + \#\mathrm{TIV} = (3^L + 2L\,\mathrm{Tr}_{K/ℚ}(u_0))/p`, so TIV-freeness is
+  one trace taking one integer value; explicit when `3 ∈ H`. Identified, not computed. Harness `experiments/o026cw_trace_unit.py`.
+
 - **The integral/modular dichotomy of lines (O026 §112) `[T]`:** every line's census is an integral census (prime-free,
   structured `T`, computable over `ℂ`) plus a modular residue (`≈ C(n,t)/p^{a−1}`, `≈ 1` per line at the answer rung, which is
   B141's accounting). The census-5 lines of §110(b) were modular accidents of `p = 97`; the coordinate line's `4` is integral.
