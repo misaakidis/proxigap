@@ -1037,6 +1037,11 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **What must be proved on the conic (O026 §111) `[P]`:** the folded line is the Veronese point `(1, γ, γ²)` in three folded
+  words; the coordinate line's conic is a double line, which is why its descent stays linear; the product gap does not
+  descend. O2 is a kernel descent with halving windows followed by Bézout at the base: `|\mathrm{Bad}| ≤ 2^{s^*}·3^L`, inside
+  the slack by 13 bits — an incidence count, not a boundary or a volume. Harness `experiments/o026cu_conic.py`.
+
 - **Why the chain stops at coordinate lines (O026 §110) `[P]`+`[finite]`:** the fold sends a line to a conic,
   `N(V_T·G) = (−1)^t V_{T²}(Y)(G_e² − Y G_o²)`, so the descent of THE_PROOF §§5–7 applies exactly to monomial lines; and at
   `(16,8,3)`, `ρ = ½`, a three-term line has census `5 > 4`, so the coordinate line is not the adversary's optimum. O2 needs a
