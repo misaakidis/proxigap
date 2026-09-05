@@ -12,6 +12,18 @@ descent move, the lift; one base, exhaustive and small). Statuses honest:
 machine-verified, `[C]` conjectured/open. Reading rule: a later statement
 wins. **The footer rule stands.**
 
+> ## **2026-09-05 — SAFETY(3) IS PROVED.**
+> `notes/PRIZE_PROOF_O026_20260902.md` §§77–79, synthesis in
+> `SYNTHESIS_SESSION_O026_77_79_20260905.md`, harnesses
+> `experiments/o026bn_mass_bound.py`, `o026bo_mass_ten.py`, `o026bp_safety3.py`.
+> **Theorem.** For every `h = 2^m ≥ 4` and every `T ⊆ ℤ/2h` with `T ∩ (T+h) = ∅` and `|T| ≥ 3`,
+> `e₃(T) ≠ 0`. Three steps: the summed Newton inequality bounds the mass (`(|T|−2)² ≤ 9δ`, so
+> `|T| ≤ 12`); the mod-2 mass law narrows it to `|T| ∈ {6, 10}` with `|A|, |B| ≥ 3`; and each of
+> the six surviving half-splits dies — `(3,3), (3,7), (7,3)` at the prime 2, `(4,6), (6,4)`
+> because a symmetric half would need a unit `e₂`, `(5,5)` because `e₁(A)e₁(A)^*` would be an
+> element of `ℤ[√2]` of trace 10 and norm 1. **Everything below this banner predates the proof;
+> read it as the record of how the ground was cleared, not as an open problem.**
+
 ---
 
 ## 0. THE STATEMENT
@@ -281,6 +293,16 @@ family system are its elementary shadow. The two documents are one story in
 two languages.)
 
 ## 9. STATUS — what stands, what is owed
+
+> ### **CLOSED (O026 §79, 2026-09-05).** **(MK) on mixed members is no longer open: safety(3) is
+> proved.** Not by settling (MK) as stated, but by bounding the mass an exact zero could have.
+> O026 §77: multiplying the pointwise Newton inequality by `|e₁|` before summing over the `h` odd
+> characters gives `(|T|−2)² ≤ 9δ`, so `|T| ≤ 12`; with the mass law `|T| ≡ 2 (mod 4)` and
+> `|A|,|B| ≥ 3` the mass is 6 or 10, and each of the six surviving half-splits dies — three at the
+> prime 2 (digit 1 of the even pair equation), `(4,6)`/`(6,4)` because a symmetric half would need a
+> unit `e₂` (O026 §78), and `(5,5)` because `e₁(A)e₁(A)^*` would be an element of `ℤ[√2]` with
+> trace 10 and norm 1 (O026 §79). The three attacks of §6 are therefore no longer needed.
+
 
 **Proved `[P]`** (asserts queued for the standing machine pass): the kill
 equation; the condensate formula; the engines and **the mismatch lemma**

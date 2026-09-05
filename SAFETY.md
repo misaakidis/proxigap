@@ -11,6 +11,18 @@ document by construction: everything here proves `e₃(U) ≠ 0` **over ℤ**.
 > not asserted — every `[D]` has a backlog entry in §8 · **[M]** measured: machine-verified at
 > listed conductors, no proof · **[C]** open · **[X]** retracted, with its killing correction.
 
+> ## **2026-09-05 — SAFETY(3) IS PROVED.**
+> `notes/PRIZE_PROOF_O026_20260902.md` §§77–79, synthesis in
+> `SYNTHESIS_SESSION_O026_77_79_20260905.md`, harnesses
+> `experiments/o026bn_mass_bound.py`, `o026bo_mass_ten.py`, `o026bp_safety3.py`.
+> **Theorem.** For every `h = 2^m ≥ 4` and every `T ⊆ ℤ/2h` with `T ∩ (T+h) = ∅` and `|T| ≥ 3`,
+> `e₃(T) ≠ 0`. Three steps: the summed Newton inequality bounds the mass (`(|T|−2)² ≤ 9δ`, so
+> `|T| ≤ 12`); the mod-2 mass law narrows it to `|T| ∈ {6, 10}` with `|A|, |B| ≥ 3`; and each of
+> the six surviving half-splits dies — `(3,3), (3,7), (7,3)` at the prime 2, `(4,6), (6,4)`
+> because a symmetric half would need a unit `e₂`, `(5,5)` because `e₁(A)e₁(A)^*` would be an
+> element of `ℤ[√2]` of trace 10 and norm 1. **Everything below this banner predates the proof;
+> read it as the record of how the ground was cleared, not as an open problem.**
+
 > **On re-derivations.** The arc derived each core object 4–6 times in different vocabularies.
 > Every link below names **one canonical form** and lists the independent derivations. These are
 > not redundancy to be pruned: independent re-derivation is the corpus's main cross-validation
@@ -771,6 +783,17 @@ rediscovered it as `φ` — **owned duplicate**, canonical form R666.
 ---
 
 ## 7. THE OPEN LINK — completeness
+
+> ### **CLOSED (O026 §79, 2026-09-05).** **Safety(3) is proved.** The open link below is
+> superseded, not resolved on its own terms: it is *bypassed*. O026 §77 bounds the mass of an
+> exact zero (`|T| ≤ 12`, from the summed Newton inequality `(|T|−2)² ≤ 9δ`), the mod-2 mass law
+> narrows it to `|T| ∈ {6, 10}`, and the surviving half-splits `(3,3), (3,7), (7,3)` (digit 1),
+> `(4,6), (6,4)` (O026 §78: a symmetric half cannot have a unit `e₂`) and `(5,5)` (O026 §79:
+> `a a^*` would be an element of `ℤ[√2]` of trace 10 and norm 1) are each impossible. So
+> completeness is no longer needed for safety(3); it remains an interesting statement about the
+> menu in its own right. Harnesses `o026bn_mass_bound.py`, `o026bo_mass_ten.py`,
+> `o026bp_safety3.py`.
+
 
 > **Statement.** Every phase member is a menu member: invariant base ⊔ bounded cherry.
 > Equivalently, at one node the exchange (`(I)` reads A's defect into B's carry, `(II)` reads back)
@@ -2047,6 +2070,8 @@ Three fronts, ordered: the bottom 576 (pure Kummer), the middle (derive `L_j`), 
 | S028 | S015 §1's TIV identification through `N(Y)` (retracted with the norm formula) — repaired with the right object: the invariant is **`e₃(U)`/`A(𝔠)` itself**; the unification stands, cleaner (safety = the ramified member of one divisibility family). S015 §§2–3 stand. |
 | S044 | S042 §2's "quarter-turn grading (±i)" gloss of the row parity law — flirts with the S030-retracted `σ_{n+1}`-eigenvalue framing; corrected to the live mechanisms (Newton parity / Lucas-on-sieve). Also owned: S044's own doubled-cell absorption guess (0/256). |
 | S039 | §3's gain formula fourth term — `v(e₁)` is the `v(d)=0` normalization; correct term `v(e₁)+v(d)`; and "= min" holds only at a uniquely-attained min (7 counterexamples at unique-min under the old term; 0 under the corrected law). |
+| O026 §71 | **§70(d) "Teichmüller avoidance" is false** — a sum of `n ≥ 2` roots of unity of `μ_{2h}` with distinct residues mod `h/2` *can* be a Teichmüller representative mod `𝔭₃²`. First at `h = 32` (`n = 13` and `16`; exactly 2048 of them, two free orbits under rotation × `⟨3⟩`), so the `h ≤ 16` exhaustion (`0` of 390,592) was blind: a quarter-lift at `h = 16` has `n ≤ 8`. Surviving: §70(a)–(c), and two new unconditional theorems (a quarter-lift on `≤ 3` residue classes mod `h/4` is never Teichmüller). |
+| O026 §72 | **§61(c)'s 3-adic unit law is false** in its `e₃` clause, and with it §66(a)'s unit-leaf law, target 5 of the §54–70 synthesis, and §71(c)'s phase-restricted repair. Witness: a 62-point pair-free **phase** word at `h = 64` (shadow `ℤ/64 ∖ \{17,49\}`) with `e₃ ∈ 𝔭₃` and `e₃ ≠ 0`. The law is exhaustively true at `h ≤ 32` (all 20,645,233,664 phase words) — again one octave short. Safety(3) is untouched; the **prime-choice route at 3 is closed** and the chain reverts to G1 + G2 at the prime 2. |
 | S030 | S024 §1's "ν = σ_{n+1} realizes ζ ↦ −ζ" — true only on the generator: **`σ_{n+1}` is diagonal, `ζ^s ↦ (−1)^s ζ^s`** (a new instrument: the position-parity splitting); the set-negation is the shift, and `e₃(T+n) = −e₃(T)` is a gauge-orbit identity, not a Galois eigenvalue. Also owned: S029's 2a "days away" (2a folds into the main engine); Route 2b declared dead (no absorbers ⟹ no forced climb). |
 
 ---
@@ -2064,7 +2089,10 @@ inside the single-place frame); the physics/brainstorm rounds.
 `ε(c·g)` certificates (vacuous — `ε` is a ring hom); any single functional (codim ≥ 2); any
 certificate at a non-unit node (`L` injective there); `digit_j` alone; `digit_{h/2}` alone;
 batching (provably unavailable — the ⟨3⟩ sampler has zero entropy, which is *why* the kill must be
-a classification and not a probabilistic argument).
+a classification and not a probabilistic argument); **the prime-choice route at the prime 3**
+(O026 §61(a) is a valid implication but `𝔭₃` is not an instance — O026 §72 exhibits a phase word at
+`h = 64` with `e₃ ∈ 𝔭₃`, and `p = 7, 17, 31, 97` vanish at the random rate), and with it
+**"Teichmüller avoidance"** and **"every phase word has a unit leaf at 3"** (O026 §§71–72, both false).
 
 ## 10½. SECOND-TIER FINDINGS — filed by link, load-bearing vs superseded
 

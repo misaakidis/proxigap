@@ -842,13 +842,88 @@ Harness `experiments/o026_radial_escape.py`.
 
 - **Teichmüller avoidance (O026 §70):** the deep branch is `π⁻¹(ker c)`; with signs `e₁(S) = (1+i)·G` for a quarter-lift `G`
   of `S̄`, `(1+i)^{q−1} ≡ −2 (mod 9)`, and `e₃(S)` lies in the ideal above 3 iff `G^q ≡ G (mod 𝔭₃²)`, i.e. iff `G` is Teichmüller,
-  i.e. iff `e₃(G) ≡ e₁(G)e₂(G)` at 3 `[P]`. **Conjecture:** a sum of `n ≥ 2` roots of unity of `μ_{2h}` with distinct residues
-  mod `h/2` is never Teichmüller mod `𝔭₃²`; proved for `n ≤ 3` (`w = (x₁+x₂)(x₁+x₃)(x₂+x₃)`), exhaustive at `h ≤ 16` `[M]`.
+  i.e. iff `e₃(G) ≡ e₁(G)e₂(G)` at 3 `[P]`. ~~**Conjecture:** a sum of `n ≥ 2` roots of unity of `μ_{2h}` with distinct residues
+  mod `h/2` is never Teichmüller mod `𝔭₃²`~~ — **`[X]` REFUTED (O026 §71)**, see the next bullet; `n ≤ 3` stays proved
+  (`w = (x₁+x₂)(x₁+x₃)(x₂+x₃)`), and the `h ≤ 16` exhaustion was blind (a quarter-lift there has `n ≤ 8`).
 
-- **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof.
+- **The refutation and the leaf collapse (O026 §71) `[X] + [P]`:** at `h = 32` exactly **2048** quarter-lifts are Teichmüller —
+  two free orbits of `1024 = 64·16` under rotation × `⟨3⟩`, of sizes 13 and 16, each using `≥ 7` of the 8 leaves — and **none is
+  phase**, so the deep-branch 3-adic law is now exhaustive at `h = 32`; more counterexamples at `h = 64` (`n ≥ 21`), none phase.
+  The mechanism: `1 + ι^b ∈ μ₈` for odd `b` in `𝔽₉`, so mod 3 a two-point leaf **collapses to a root of unity** and
+  `w(T) ≡ w(T*) + Σ ε_j ζ^{3τ_j}`, `ε_j ∈ {ι, ι³}` — whence a finite `𝔽₉` normal form, the halving criterion
+  `w(T_e) = −y a_e a_o²`, `w(T_o) = −y⁻¹ a_e² a_o` (a meet-in-the-middle: level `2Q` from level `Q`), and two unconditional
+  theorems: **a quarter-lift on at most three leaves is never Teichmüller** at any conductor. Harness
+  `experiments/o026bi_teichmuller_refuted.py`. The corrected conjecture keeps the phase hypothesis, now known to be necessary.
+
+- **The 3-adic unit law is false (O026 §72) `[X]`:** a 62-point pair-free **phase** word at `h = 64` — shadow `ℤ/64 ∖ {17,49}`,
+  the full circle minus one antipodal pair — has `e₃ ∈ 𝔭₃` (and `e₃ ≠ 0`). So §61(c), §66(a)'s "the kill target has a unit leaf at
+  3", target 5, and §71(c) all fall, and the **prime-choice route at the prime 3 is closed** (`\bar{𝔭}₃` too, by `σ₋₁`). The law is
+  exhaustively TRUE at `h ≤ 32` — all 20,645,233,664 phase words — and at `h = 64` on all 16,777,216 sign words of the 1024
+  mass-14 mixed members of the pair + quarter-turn family (the **shallow stratum**, none full-like), which are therefore all
+  **safe** `[finite]`; decided by the mod-3 pair equations
+  `e₃(T) = [e₃(A) + y a e₂(B)] + ζ[e₂(A) b + y e₃(B)]` as a meet-in-the-middle over the sign word `[finite]`. Twice now a census
+  stopped one octave short of the first counterexample. Harness `experiments/o026bj_three_adic_refuted.py`.
+
+- **Safety(3) on the full-like stratum, PROVED (O026 §73) `[P]`:** for `p₂(U) = 0`, `e₂ = e₁²/2` and Newton give
+  `e₃(U) = 0 ⟺ σ₃(G) = G³ ⟺ w(G) = 0` **over ℤ**, `G` the quarter-lift. But `σ₃(G) = G³` forces `G^{3^{h/2}−1} = 1`, i.e. `G` a
+  root of unity, while a quarter-lift of `n ≥ 2` points has exactly `n` non-zero coordinates in the basis `{ζ^u}_{u<h}`. So
+  **`e₃ ≠ 0` on every full-like configuration, at every conductor** — three lines at the prime 3 for the stratum §§46–47 close at 2,
+  and covering non-phase words too. Corollaries: the refuted law survives as a **sieve** (`w = 0 ⟹ w ∈ 𝔭₃`), and
+  `e₃(T) = 0 ⟹ e₁(T) ∉ 𝔭₃` in one line. Harness `experiments/o026bk_fulllike_safety.py`.
+
+- **The archimedean instrument (O026 §75) `[P]`:** over `ℂ`, for a pair-free `T` the `h` Galois embeddings satisfy
+  `(1/h)Σ_τ|e₁|_τ² = |T|` exactly, and `e₃(T) = 0` is `2σ₃(e₁) = e₁(3p₂ − e₁²)`. Consequences, all in three lines each:
+  **`e₂(T) ≠ 0` for `|T| ≥ 2`** (safety at rung 2); a second proof of §73 (`p₂ = 0` gives `2M ≥ M³`, so `M² ≤ 2 ≥ |T|`);
+  the **flatness bound `‖e₁‖_∞² ≤ 3|T| + 2`** on any exact zero — which excludes 85% of configurations at `h = 64` and tightens
+  with the conductor; and **both halves of an exact zero have size `≥ 3`**, whence the mass-6 floor. §60(c)'s "archimedean bounds
+  are trivial on the `⟨3⟩`-orbit" is retired: the orbit closes, so `|e₁|` cannot grow around it.
+  Harness `experiments/o026bl_archimedean.py`.
+
+- **The Fourier density bound (O026 §76) `[P]`:** running §75's growth argument at both `⟨3⟩`-orbits of odd characters and reading
+  Parseval twice gives, for every exact zero, `(|T| − 2)² ≤ (9h/4)·δ`, where `δ` counts the shadow points whose antipode is
+  missing (`δ = 0` is the full-like stratum, where it returns §73). **Every pair-free `T` with `4(|T|−2)² > 9h δ` is safe.** It
+  decides 56% of the `h = 32` phase shadows and **every mixed member of the constructible `h = 64` families** (3808 of 3808) —
+  the born bound there was `[M]`. Vacuous on the shallow stratum (mass 14, `δ = 4` at `h = 32`), so G1 and G2 survive; the strong
+  form needs a lower bound on `\min_τ |e₁|_τ`. Harness `experiments/o026bm_fourier_density.py`.
+
+- **The mass bound (O026 §77) `[P]`:** multiplying §76's pointwise inequality `F(c)³ ≤ 3F(c)|P(c)| + 2F(3c)` by `F(c)` **before**
+  summing removes the division that §76(e) said needed an unavailable lower bound on `\min_τ|e₁|_τ`; what is left is
+  `Σ_cF(3c) = Σ_cF(c)`, bounded by Parseval. The result is `(|T| − 2)² ≤ 9δ` — a factor `h/4` sharper than §76 — hence
+  **every exact zero has `|T| ≤ 12`**. With the mass law (`|T| ≡ 2 mod 4`) and §75(e) (`|A|,|B| ≥ 3`) the mass is **6 or 10**, and
+  §22 (an odd–odd phase member needs both halves `≡ 1 mod 4`) kills mass 6 outright: **safety(3) is now a statement about mass 10
+  with half-split `(4,6)`, `(5,5)` or `(6,4)`.** Harness `experiments/o026bn_mass_bound.py`.
+
+- **The even half-split is impossible (O026 §78) `[P]`:** at `(4,6)` the duality `e_k(X) = y^{ΣX}e_{m−k}(X)^*` turns the pair
+  equations into "`e₂(B)` is a root of unity" and "`B = m − B`"; but a symmetric pair-free `B` of size `2ρ` has
+  `v_0(e₂(B)y^{−m}) = ρ` (no pair sum lands on `0` or `h/2`), and a real root of unity has constant coefficient `±1`. So `(4,6)`
+  and its mirror `(6,4)` are out, and **safety(3) is the single statement: no pair-free 5-sets `A, B ⊆ ℤ/h` have `e₁(A)e₁(B)^*`
+  a root of unity** — the `(5,5)` case, i.e. G2 at one mass. Exhaustively true at `h = 16, 32, 64` `[finite]`.
+  Harness `experiments/o026bo_mass_ten.py`.
+
+- **SAFETY(3) IS PROVED (O026 §79) `[P]`:** the last surviving case is mass 10 with `|A| = |B| = 5`, where §78(e) makes the two
+  pair equations the single relation `a b^* = y^k`. Transporting it by `σ₃` — using Newton in each half, `σ₃(a) = a(a²−3Ẽ)` and
+  `σ₃(b) = b(b²−3y^{−1}Ẽ)` — gives `u_A u_B^* = y^{2k}`, and substituting `b^* = y^k/a` collapses to
+  `Ẽ^*·a·σ₃(a) = −Ẽ·y^{2k−1}`, hence **`|a_c|·|a_{3c}| = 1` at every embedding**. So `N = a a^*` satisfies `N σ₃(N) = 1`, is
+  fixed by `⟨9,−1⟩` (index 2 in `(ℤ/h)^×`) and by `−1`, and therefore lies in **`ℤ[√2]`** — with trace `2|A| = 10` (the mean
+  identity) and norm 1. That needs `v² = 12`. Contradiction. The argument is mass-specific: at `|A| = 3` it asks for
+  `N = 3 + 2√2 = (1+√2)²`, which exists (and exactly six pair-free 3-sets realise `|a_c||a_{3c}| = 1` at every `h` tested), so
+  `(3,3)` is killed at the prime 2 instead — by digit 1 of the even pair equation, which is identically `1` when both halves are
+  `≡ 3 mod 4`. **Theorem: for every `h = 2^m ≥ 4`, no `T ⊆ ℤ/2h` with `T ∩ (T+h) = ∅` and `|T| ≥ 3` has `e₃(T) = 0`.** G1 and G2
+  are not solved — they are bypassed, §77 having left them only finitely many masses to defend. Harness
+  `experiments/o026bp_safety3.py`.
+
+- **The general rung (O026 §80) `[P]`:** `e_j(T) = (E_j) + ζ(O_j)` with `(E_j) = Σ_{r≡j(2)}y^{(j−r)/2}e_r(A)e_{j−r}(B)` and
+  `(O_j)` the complementary sum — and **rung 3 is the only rung at which both are binomials**, which is precisely why §§78–79's
+  divide-by-the-conjugate move worked there. Two theorems survive to every rung: **both halves have size `≥ 3`** (Theorem A —
+  `|A| ≤ 2` collapses the odd-`r` equation to `e₁(A)e_{j−1}(B) = 0`, against safety(`j−1`); this is §75(e) in one line), and
+  **`|A| = 3` forbids `|B| ∈ {2j−2, 2j−4}`** (Theorem B — duality makes `|e₁(A)| ≡ 1`, so `e₁(A)` would be a root of unity, but a
+  pair-free 3-set gives it exactly 3 coordinates). Also the **Parseval hierarchy** `Σ_c|p_{2^a}(c)|² = (h/2)D_a`, `D_a` the
+  antipodal deficiency at level `a`: §75(a) and §76(b2) are its rungs 0 and 1. Harness `experiments/o026bq_general_rung.py`.
+
+- **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is proved on the deep branch (§46), on the bare-pair antipodal branch under §42's decomposition (§47), and by §11 on every member with even halves of valuations ≥ 2; open are exactly G1 and G2 of §51; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
 
-**Safety(3) is not proved. The prize is not proved.**
+**Safety(3) is proved (O026 §§77–79). The prize's other half is not addressed here.**
