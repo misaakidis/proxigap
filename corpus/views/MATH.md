@@ -481,6 +481,19 @@ census <= (1 + N_0(p)) * (a pure domain quantity)
   - [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.pair_equations] via C.pair_free
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.certifier_law`
+
+```
+the kill class is the ternary shadow of the half-ball the defect AVOIDS;   W = [t = a+1]
+```
+- EQUATION, THM
+- holds when: the only closed-form account of WHICH certificate fires, rather than that one does
+- regimes: G.smooth
+- verified: [T]; filed as load-bearing
+- derivations: 1 path(s), **1 independent**
+  - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation,C.ultrametric
+- `c426586` SAFETY.md
+
 ### `M.chebyshev_failure`
 
 ```
@@ -610,6 +623,17 @@ X(z=0) is EXACTLY the mu_{d0}-coset count, and it IS Lambda_max
 - derivations: 1 path(s), **1 independent**
   - [M.E_C_exact+M.K_growth_logarithmic] via C.condensate
 - `fd2af4b9` experiments/condensate_exact_formula.py
+
+### `M.condition_family_closed`
+
+```
+the condition family C -> V -> Z STABILIZES IN TWO STEPS
+```
+- RECURRENCE, THM
+- holds when: the finite-state fact behind any assembly of the induction
+- regimes: G.smooth
+- verified: [T]; filed as load-bearing
+- `c426586` SAFETY.md
 
 ### `M.core_is_small`
 
@@ -807,6 +831,17 @@ in R = F_2[Z]/(Z^N):   [Z^j] f = sum_i f_i C(i,j) = XOR_{i superset j} f_i   (Lu
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.dichotomy_conjecture` — **REFUTED**
+
+```
+solvable => flattenable, at multiset scope      [FALSE]
+```
+- EQUATION, CONJ
+- holds when: held EXHAUSTIVELY at the 8 -> 16 merge and failed at 16 -> 32 with 61 counterexamples. Set scope (the alternating lemma) stands, 0 violations
+- regimes: G.smooth
+- verified: 61 counterexamples at 16 -> 32; exhaustive agreement at 8 -> 16
+- `c426586` SAFETY.md
+
 ### `M.digit1_law`
 
 ```
@@ -830,6 +865,17 @@ gamma(a)_o = [nu even] * w'^{nu+1}   mod w'^{nu+2},   nu = v'(a'a'')
 - derivations: 1 path(s), **1 independent**
   - [M.harmonic_form] via C.carry_law → [M.E_and_N_laws] via C.carry_law,C.ultrametric
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.digit_lemma`
+
+```
+A*b^{(d)} = K^{(d)} + s_d * c   for d < kappa   (boundary = class digit times count parity),   degenerating at d = kappa to K^{(kappa)} = Q
+```
+- IDENTITY, THM
+- holds when: unconditional. The one-more-carry principle IS the digit lemma running out of input bits: positions have no bit kappa
+- regimes: G.smooth
+- verified: [T] unconditional, discharged from the backlog with the boundary term found and closed
+- `c426586` SAFETY.md
 
 ### `M.digital_theorem`
 
@@ -1020,6 +1066,19 @@ beta(x, f) = b_0(f) + b_0(1);   rank beta = 2 and |rad beta| = |K_g|/4 at every 
   - [M.spine_group_structure] via C.maschke
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.epsilon_of_product_certificate` — **TERMINAL**
+
+```
+eps(c*g) as a certificate      [VACUOUS -- eps is a ring homomorphism]
+```
+- EQUATION, DERIV
+- holds when: true and useless: because eps is a ring hom, eps(c*g) carries no information the factors do not already carry
+- regimes: G.smooth
+- verified: derived; recorded among the retired routes
+- derivations: 1 path(s), **1 independent**
+  - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation → [M.epsilon_certificate] via C.augmentation
+- `c426586` SAFETY.md
+
 ### `M.escape_digit_law`
 
 ```
@@ -1200,6 +1259,19 @@ a*conj(b) = y^k,   k = sum(A) - sum(B) - 2,   a = e_1(A), b = e_1(B)
   - [M.mean_identity] via C.archimedean_growth
 - `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
 
+### `M.flatness_condition`
+
+```
+S collides  <=>  its MISSING SET has parity-flat triple sums;   restated on the missing set, e_3(M) = e_1(M)^3 + pi*Z, whose right side sits at the SOCLE -- a rigid target
+```
+- EQUATION, DERIV
+- holds when: the complement formulation. It classifies |M| = 2 in one ultrametric line (3*2^{v_2(gap)} >= h-1 forces gap = h/2), and its |M| = 0 case IS the horizon theorem
+- regimes: G.smooth
+- verified: [D]; taken up later and used to classify the two-point complement
+- derivations: 1 path(s), **1 independent**
+  - [M.complement_dual] via C.dense_sparse_duality
+- `c426586` SAFETY.md
+
 ### `M.fold_AIR`
 
 ```
@@ -1305,7 +1377,7 @@ for every phase member,  fold(Q) not in im(fold(A))
 - regimes: G.smooth
 - verified: [M] on the whole known habitat; the two targets' fold-depths are equal member by member
 - derivations: 1 path(s), **1 independent**
-  - [M.two_digit_affine_system] via C.pushdown
+  - [M.digit_lemma] via C.carry_law → [M.two_digit_affine_system] via C.pushdown
 - `c426586` SAFETY.md
 
 ### `M.four_ceilings`
@@ -1489,6 +1561,17 @@ h_max = 3 at n = 1024, p = 1492993
 - regimes: G.smooth
 - verified: witness exhibited and verified
 - `9cfe1796` COORDINATION.md
+
+### `M.hadamard_cascade` — **REFUTED**
+
+```
+the digit-sum cross term as a RING PRODUCT      [FALSE -- it is the coefficientwise MEET]
+```
+- IDENTITY, DERIV
+- holds when: the error propagated through a commutator-as-convolution-norm, a norm formula, and two kill formulations before being caught
+- regimes: G.smooth
+- verified: retracted in place, with the standing results listed separately from the falling ones
+- `c426586` SAFETY.md
 
 ### `M.half_adder`
 
@@ -1705,6 +1788,19 @@ K_n = < x,  1 + e_1(2^i Z/n)  (i <= m-2),  F^j(c_{n/2^j})  (j <= m-4) >,   c_n =
 - regimes: G.smooth
 - verified: section 41; membership [P], generation [M] to n = 128. Harness o026aj_kernel_generators.py
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.kernel_window`
+
+```
+the kernel classes are exactly  rho = 3*beta  mod 2^a  -- the ternary shadow of the ball at its own scale
+```
+- EQUATION, THM
+- holds when: it computes dim ker Psi, which IS the induction's branching factor
+- regimes: G.smooth
+- verified: [T]; filed as load-bearing, and listed among the three proved-but-unexploited results
+- derivations: 1 path(s), **1 independent**
+  - [M.psi_canonical] via C.coinvariants
+- `c426586` SAFETY.md
 
 ### `M.keystone_bound`
 
@@ -2133,6 +2229,17 @@ v_q(1 - zeta_{2^a}) = n/2^a
   - [M.honest_completion_is_Z2] via C.ultrametric → [M.valuation_is_tree_metric] via C.ultrametric,C.fold
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.mersenne_pinning` — **REFUTED**
+
+```
+the Mersenne-pinning theorem (regime emptiness)      [FALSE AS STATED]
+```
+- EQUATION, CONJ
+- holds when: 128 of 384 interior nodes at (alpha,beta) = (8,13) and (13,8) violate it
+- regimes: G.smooth
+- verified: 128/384 counterexamples reported; the diagnosis is flagged as suspect in the same ledger entry
+- `c426586` SAFETY.md
+
 ### `M.movable`
 
 ```
@@ -2313,6 +2420,19 @@ no image element has valuation 0, 1, 3, 5 or 7
 - regimes: G.smooth
 - verified: 4828 of 4828 on the census; harness o026_radial_escape.py
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.one_bit_ascension`
+
+```
+e_k(2X + delta) = z^{k*delta} * iota(e_k(X)),   exact over Z
+```
+- IDENTITY, THM
+- holds when: transport at the level of SIGN WORDS, where the support transport is the Frobenius phi
+- regimes: G.smooth
+- verified: [T], exact over Z; filed as load-bearing
+- derivations: 1 path(s), **1 independent**
+  - [M.transport_is_frobenius] via C.frobenius
+- `c426586` SAFETY.md
 
 ### `M.one_condition_one_rung`
 
@@ -2744,6 +2864,17 @@ K(mu_n) = K(mu_rad)^{n/rad}
 - verified: 352-A; enumerator form verified on 13 orders
 - `6e60f7af` INFORMATION_CRYSTALS.md
 
+### `M.rank_one_master`
+
+```
+the rank-one master identity, forcing  e_1 divides e_3
+```
+- EQUATION, THM
+- holds when: a standing constraint on every phase member
+- regimes: G.smooth
+- verified: [T]; filed as load-bearing
+- `c426586` SAFETY.md
+
 ### `M.reciprocity`
 
 ```
@@ -3033,6 +3164,17 @@ the shell IS the ramification depth at 2
 - verified: R42 (Domain track)
 - `c83095e4` Proxigap/Domain/ROUTES.md
 
+### `M.sigma_n_plus_1_is_diagonal`
+
+```
+sigma_{n+1} is DIAGONAL:  zeta^s -> (-1)^s zeta^s;   the set-negation is the SHIFT, and e_3(T+n) = -e_3(T) is a gauge-orbit identity, not a Galois eigenvalue
+```
+- IDENTITY, PROVED
+- holds when: corrects the reading 'sigma_{n+1} realizes zeta -> -zeta', which is true only on the generator. The correct statement is a new instrument: the position-parity splitting
+- regimes: G.smooth
+- verified: proved; the correction is recorded in the ledger with what it invalidates
+- `c426586` SAFETY.md
+
 ### `M.sign_word_operator`
 
 ```
@@ -3043,6 +3185,19 @@ over Z[eta]:  e_3(T) = Ecal + zeta*Ocal  with Ecal = x_3(a) + a E_2, Ocal = eta 
 - regimes: G.smooth
 - verified: section 24, proved and checked 696/696; harness o026u_sign_operator.py
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.single_functional_is_insufficient` — **TERMINAL**
+
+```
+no single functional can certify: the obstruction has codimension >= 2;  and no certificate exists at a non-unit node, where L is injective;  digit_j alone and digit_{h/2} alone are both insufficient
+```
+- EQUATION, THM
+- holds when: proved. True and closed: it rules out a whole shape of certificate rather than one instance
+- regimes: G.smooth
+- verified: derived; recorded among the retired routes with the reason for each
+- derivations: 1 path(s), **1 independent**
+  - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.coinvariants
+- `c426586` SAFETY.md
 
 ### `M.skeleton_identity`
 
@@ -3340,6 +3495,17 @@ Phi_n(x) = x^{n/2} + 1 = (x+1)^{n/2} mod 2; v_q(2) = n/2, R/q = F_2
   - [M.smoothness_is_ramification] via C.total_ramification
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.transfer_determinant`
+
+```
+det M_U = V_Ubar     -- the folded carry locator
+```
+- IDENTITY, THM
+- holds when: this IS node injectivity's determinant, not an analogy for it
+- regimes: G.smooth
+- verified: [T]; filed as load-bearing in the second-tier ledger
+- `c426586` SAFETY.md
+
 ### `M.transport_is_frobenius`
 
 ```
@@ -3396,6 +3562,8 @@ kill-failure  <=>  A*b = gamma + Q     (affine in the sign word);   injective ph
 - holds when: with reps in [0,h), a triple lands at c_T + h(q_T XOR l_T(b)); per class A[s,u] = #{triples in s containing u} mod 2 -- the columns are the leave-one-out pair map, i.e. Psi elementarily
 - regimes: G.smooth
 - verified: [T] derived and asserted with zero failures; gamma is in im(A) for all 44 members at h <= 16 but only 272/656 at h = 32
+- derivations: 1 path(s), **1 independent**
+  - [M.digit_lemma] via C.carry_law
 - `c426586` SAFETY.md
 
 ### `M.two_digit_reduction`
@@ -3490,6 +3658,17 @@ v(e_1) spectrum on the full h = 32 census:  {2:256, 4:64, 8:96, 16:240}
 - verified: exhaustive at h = 32; harness o016_census32.py
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.valuation_descent_invariant` — **REFUTED**
+
+```
+v(e_3) <= v(e_1) + v(e_2)      [FALSE]
+```
+- INEQUALITY, CONJ
+- holds when: proposed as a descent invariant; false
+- regimes: G.smooth
+- verified: refuted; recorded in the normative document's retired-routes list
+- `c426586` SAFETY.md
+
 ### `M.valuation_is_tree_metric`
 
 ```
@@ -3557,6 +3736,17 @@ sum_S t^{|S|} L_S(x) = (1 + tx)^n - t^n
 - derivations: 1 path(s), **1 independent**
   - [M.larsen_SL2] via C.equidistribution → [M.gauss_periods_are_eigenvalues] via C.butterfly
 - `3b747b97` notes/PRIZE_PROOF_ROUND409_20260820.md
+
+### `M.window_theorem`
+
+```
+the Boolean phase is the pair mod 2 -- ONE object
+```
+- EQUATION, THM
+- holds when: this is the phase/kill separation itself, not a consequence of it
+- regimes: G.smooth
+- verified: [T]; filed as load-bearing
+- `c426586` SAFETY.md
 
 ### `M.witt_dictionary`
 

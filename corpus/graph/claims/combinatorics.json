@@ -191,6 +191,18 @@
     "commit": "5f9e9d6",
     "date": "2026-09-05",
     "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   },
+   {
+    "anchor": "61 counterexamples at `16→32` despite holding exhaustively at `8→16`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   },
+   {
+    "anchor": "The law is exhaustively true at `h ≤ 32` (all 20,645,233,664 phase words) — again one octave short",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
    }
   ],
   "read_depth": "NOTE",

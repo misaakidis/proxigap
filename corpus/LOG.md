@@ -2156,3 +2156,71 @@ as an **owned duplicate**), `M.boundary_block`, `M.fiber_law`,
 `M.no_injective_descent`.
 
 **Batch bound:** commits — 25, the ceiling.
+
+---
+
+# BATCH 30 — gap backfill 10/29: the S lane's ledgers
+
+*25 commits. Source: `SAFETY.md` §§8, 9, 10, 10½ @ `c426586` — the verification
+backlog, the forward-linked corrections ledger, the drift list, and eighteen
+second-tier findings filed by the link they serve.*
+
+16 formulas, 7 steps, 4 claims, 1 quarantine. **Closed routes: 29 → 35.**
+
+## This batch is mostly negative, and that is the point
+
+`PLAN.md` Part VIII says the corpus's most valuable answers are *"no — and here is
+the commit that killed it"*. The lane had already built exactly that ledger by
+hand; this batch turns it into nodes.
+
+**Retired routes**, each with its *reason*, and the reasons are graded:
+`M.valuation_descent_invariant` (**false**), `M.epsilon_of_product_certificate`
+(**vacuous** — ε is a ring hom, so the product form carries nothing new),
+`M.single_functional_is_insufficient` (**impossible** — the obstruction has
+codimension ≥ 2, so no single functional can see it; with it, no certificate at a
+non-unit node, and neither `digit_j` nor `digit_{h/2}` alone). Vacuous is not
+false and provably-unavailable is not unattempted, so all three are `TERMINAL`
+rather than `REFUTED` where that is the honest标 — cite freely, build on none.
+
+**Corrections**: `M.mersenne_pinning`, `M.dichotomy_conjecture`,
+`M.hadamard_cascade` (the digit-sum cross term is the coefficientwise *meet*, not
+a ring product — an error that propagated through four downstream results before
+being caught), and `M.sigma_n_plus_1_is_diagonal`, which is the one correction
+that *added* an instrument: the wrong reading had hidden position-parity
+splitting.
+
+## A quarantine the document asked for in its own words
+
+`M.mersenne_pinning` is false as stated — 128 of 384 interior nodes violate it —
+**and the ledger flags its own refutation as suspect**: those nodes have
+`α+β ≥ m−1`, where the elimination used to diagnose them is vacuous, so the
+verification script's filter may have misfiled them. The document's instruction
+is *"neither the theorem nor its refutation should be built on until this is
+re-run."* Quarantined with exactly that as the settling question. The formula is
+banked `REFUTED` with the doubt recorded in `why_closed`, so nothing can cite it
+either way without meeting the caveat.
+
+## The mass horizon now has four instances
+
+`K.combinatorics.census_evidence_is_capped_by_mass` (batch 22) gained two more
+attestations from this ledger: the dichotomy conjecture held **exhaustively** at
+the 8→16 merge and died at 16→32 with 61 counterexamples, and the 3-adic unit law
+was exhaustively true over all 20,645,233,664 phase words at `h ≤ 32` and died at
+64 — the document's own phrase is *"again one octave short."* Four independent
+instances across two lanes. That is no longer an observation; it is a law about
+this programme's evidence.
+
+## Second-tier, load-bearing
+
+`M.transfer_determinant`, `M.kernel_window` (which computes `dim ker Ψ` — **the
+induction's branching factor**), `M.certifier_law` (the only closed-form account
+of *which* certificate fires), `M.rank_one_master` (`e₁ ∣ e₃`), `M.window_theorem`,
+`M.flatness_condition`, `M.one_bit_ascension` (transport at the level of sign
+words, completing the picture whose support half is Frobenius),
+`M.condition_family_closed`, `M.digit_lemma` (the one-more-carry principle *is*
+the digit lemma running out of input bits).
+
+And `K.coding.three_proved_results_never_used` — free leverage named in advance,
+one of which has since paid off.
+
+**Batch bound:** commits — 25, the ceiling.

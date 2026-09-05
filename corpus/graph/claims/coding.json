@@ -688,6 +688,47 @@
   "verified_how": "274 for the gap; 271-272 ran the full LP on the signed-Johnson scheme (18 classes, exact orbit decomposition) and the exact clique computation",
   "why_closed": "TRUE and exhaustively computed -- the LP, the SDP level 1, the clique bound and the Graham-Sloane window all agree -- and it leads nowhere: 108.6 bits short. LANDING_DIGITAL retires design/Fisher/Johnson counting as proved vacuous. Cite it to stop the packing question being reopened; never build on it."
  },
+ "K.coding.corrections_are_forward_linked": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.hadamard_cascade"
+   },
+   {
+    "kind": "about",
+    "to": "M.dichotomy_conjecture"
+   },
+   {
+    "kind": "about",
+    "to": "M.sigma_n_plus_1_is_diagonal"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "the discipline this corpus's killed_by field implements, arrived at independently in the lane's own normative document",
+  "provenance": [
+   {
+    "anchor": "**Superseded ≠ wrong**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The corrections ledger is forward-linked: each entry names what it invalidates, so a reader arriving at a superseded statement is carried to its correction rather than left to notice. Sixteen corrections are filed this way.",
+  "status": "PROVED",
+  "verified_how": "the ledger's own structure: a two-column table of correction against what it invalidates"
+ },
  "K.coding.counting_is_vacuous": {
   "concepts": [
    "C.second_moment"
@@ -2424,6 +2465,48 @@
   "status": "PROVED",
   "verified_how": "the AUDIT's read-only verdict over rounds 390-413"
  },
+ "K.coding.retired_routes_are_recorded_not_deleted": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.absence_taxonomy",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.valuation_descent_invariant"
+   },
+   {
+    "kind": "about",
+    "to": "M.single_functional_is_insufficient"
+   },
+   {
+    "kind": "about",
+    "to": "M.three_adic_unit_law"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "each entry is a search the next reader does not have to run, and the reasons are graded: vacuous is not the same as false, and provably unavailable is not the same as unattempted",
+  "provenance": [
+   {
+    "anchor": "**Retired routes (do not redo):**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The normative document keeps a do-not-redo list of retired routes with the reason for each -- false, vacuous, codimension too low, injective at the wrong node, or provably unavailable -- rather than deleting them.",
+  "status": "PROVED",
+  "verified_how": "the list names each route with its killing reason and, where applicable, the round that killed it"
+ },
  "K.coding.rung2_census_only": {
   "concepts": [
    "C.entropy_census"
@@ -2713,6 +2796,43 @@
   "statement": "Because e_3 = 0 forces e_3 into p_3, a 3-adic non-vanishing sweep cuts the candidates for an integral zero -- and where the residue is empty that IS a proof of safety(3), which is how h <= 32 and the h = 64 shallow stratum were closed.",
   "status": "PROVED",
   "verified_how": "harness o026bj_three_adic_refuted.py part (5): all 16,777,216 phase words of the h = 64 shallow stratum have e_3 outside p_3, in 44 s"
+ },
+ "K.coding.superseded_is_not_wrong": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.pushdown"
+   },
+   {
+    "kind": "about",
+    "to": "M.anchor_law"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "the rule that keeps a ledger honest without keeping it useless: a superseded result stays citable for the ground it covers",
+  "provenance": [
+   {
+    "anchor": "**Superseded ≠ wrong**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Superseded is not wrong: the second-tier results were proved and their COVERAGE stands; what changed is that a later, shorter instrument reaches the same ground. Eighteen such findings are filed by the link they serve, each with a verdict.",
+  "status": "PROVED",
+  "verified_how": "the normative document files all eighteen with load-bearing / superseded verdicts and the link each serves"
  },
  "K.coding.terminal_chain_machine_checked": {
   "concepts": [],
@@ -3140,6 +3260,43 @@
   "statement": "The prime 3 is not an arbitrary choice: N(3) = 3^h is exactly the number of ternary words, so the residue field at 3 is the same size as the object being counted. At 7, 17, 31 and 97 the zeros arrive at the random rate; at 3 they do not.",
   "status": "MEASURED",
   "verified_how": "section 61 and section 64; harness o026ba_prime_choice.py"
+ },
+ "K.coding.three_proved_results_never_used": {
+  "concepts": [
+   "C.absence_taxonomy",
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.kernel_window"
+   },
+   {
+    "kind": "about",
+    "to": "M.flatness_condition"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "free leverage, named in advance: if the open link stalls, this is where to start, and one of the three has since paid off",
+  "provenance": [
+   {
+    "anchor": "Three results are proved and have never been used against completeness",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Three results are proved and have never been used against the open link: the flatness/complement dual (since taken up), the kernel window theorem (which computes the induction's branching factor), and the adder/Walsh dictionary.",
+  "status": "PROVED",
+  "verified_how": "listed in the normative document as proved-but-unexploited, with what each would buy"
  },
  "K.coding.two_coordinate_systems_are_one_equation": {
   "concepts": [

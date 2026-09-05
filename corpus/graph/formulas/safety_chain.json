@@ -80,6 +80,33 @@
   },
   "verified_how": "[T]; set equality, not a count match"
  },
+ "M.certifier_law": {
+  "area": "safety_chain",
+  "expr": "the kill class is the ternary shadow of the half-ball the defect AVOIDS;   W = [t = a+1]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the only closed-form account of WHICH certificate fires, rather than that one does",
+  "kind": "EQUATION",
+  "payoff": "predicts the firing certificate instead of trying them in order",
+  "provenance": [
+   {
+    "anchor": "**The certifier law**: the kill class is the ternary shadow of the half-ball the defect *avoids*",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T",
+   "eps_star": "O.eps_star"
+  },
+  "verified_how": "[T]; filed as load-bearing"
+ },
  "M.coboundary_digit_law": {
   "area": "safety_chain",
   "expr": "Lambda(f) = sigma_3(f)/f = tau^{v(f)} * sigma_3(u)/u is always a UNIT, tau = 1 + x + x^2;   and   v(tau^d - 1) = 2^{v_2(d)}",
@@ -140,6 +167,86 @@
   },
   "verified_how": "[D] -- symbolic only, with a backlog entry"
  },
+ "M.condition_family_closed": {
+  "area": "safety_chain",
+  "expr": "the condition family C -> V -> Z STABILIZES IN TWO STEPS",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the finite-state fact behind any assembly of the induction",
+  "kind": "RECURRENCE",
+  "payoff": "bounds the state space an assembly has to carry, which is what makes an assembly conceivable",
+  "provenance": [
+   {
+    "anchor": "**Condition family closed**: `C → V → Z` stabilizes in two steps",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T]; filed as load-bearing"
+ },
+ "M.dichotomy_conjecture": {
+  "area": "safety_chain",
+  "expr": "solvable => flattenable, at multiset scope      [FALSE]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "held EXHAUSTIVELY at the 8 -> 16 merge and failed at 16 -> 32 with 61 counterexamples. Set scope (the alternating lemma) stands, 0 violations",
+  "killed_by": "c426586",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "61 counterexamples at `16→32` despite holding exhaustively at `8→16`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "61 counterexamples at 16 -> 32; exhaustive agreement at 8 -> 16",
+  "why_closed": "one octave short: exhaustive support at one merge, refuted at the next. The multiset-scope gamma-fold lemma falls with it; the set scope survives"
+ },
+ "M.digit_lemma": {
+  "area": "safety_chain",
+  "expr": "A*b^{(d)} = K^{(d)} + s_d * c   for d < kappa   (boundary = class digit times count parity),   degenerating at d = kappa to K^{(kappa)} = Q",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "unconditional. The one-more-carry principle IS the digit lemma running out of input bits: positions have no bit kappa",
+  "kind": "IDENTITY",
+  "payoff": "the image contains the whole carry cascade EXCEPT its final term, which is exactly why the final term is the obstruction",
+  "provenance": [
+   {
+    "anchor": "`A·b^{(d)} = K^{(d)} + s_d·c`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T",
+   "b_sign": "O.sign_word"
+  },
+  "verified_how": "[T] unconditional, discharged from the backlog with the boundary term found and closed"
+ },
  "M.elementary_form": {
   "area": "safety_chain",
   "canonical": true,
@@ -199,6 +306,32 @@
   },
   "verified_how": "[T] at all conductors"
  },
+ "M.epsilon_of_product_certificate": {
+  "area": "safety_chain",
+  "expr": "eps(c*g) as a certificate      [VACUOUS -- eps is a ring homomorphism]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "true and useless: because eps is a ring hom, eps(c*g) carries no information the factors do not already carry",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "`ε(c·g)` certificates (vacuous — `ε` is a ring hom)",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "TERMINAL",
+  "status": "DERIV",
+  "symbols": {
+   "Psi": "O.Psi",
+   "eps_star": "O.eps_star"
+  },
+  "verified_how": "derived; recorded among the retired routes",
+  "why_closed": "vacuous rather than false; cite it, never build on it"
+ },
  "M.fiber_law": {
   "area": "safety_chain",
   "expr": "Psi is F_2-linear in d, so the member lifts over a coarse multiset state form EMPTY OR A COSET;   |census(16)| = 40 = 24 + 4*4",
@@ -224,6 +357,32 @@
    "T": "O.T"
   },
   "verified_how": "[T] at the 8 -> 16 merge exhaustively; the 16 -> 32 merge gives 3^16 states -> 133,639 collisions -> 344 solvable -> sum of 2^dim = 656"
+ },
+ "M.flatness_condition": {
+  "area": "safety_chain",
+  "expr": "S collides  <=>  its MISSING SET has parity-flat triple sums;   restated on the missing set, e_3(M) = e_1(M)^3 + pi*Z, whose right side sits at the SOCLE -- a rigid target",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the complement formulation. It classifies |M| = 2 in one ultrametric line (3*2^{v_2(gap)} >= h-1 forces gap = h/2), and its |M| = 0 case IS the horizon theorem",
+  "kind": "EQUATION",
+  "payoff": "a coordinate chart for the single-node case, used where the depth demand is more legible from the dense end -- not a second programme",
+  "provenance": [
+   {
+    "anchor": "`e₃(M) = e₁(M)³ + π·Z`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[D]; taken up later and used to classify the two-point complement"
  },
  "M.folded_carry_law": {
   "area": "safety_chain",
@@ -278,6 +437,59 @@
    "e_1": "O.e_j"
   },
   "verified_how": "verified exhaustively at h = 4, 8, 16 with 4 / 24 / 240 solutions and zero mismatches"
+ },
+ "M.hadamard_cascade": {
+  "area": "safety_chain",
+  "expr": "the digit-sum cross term as a RING PRODUCT      [FALSE -- it is the coefficientwise MEET]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the error propagated through a commutator-as-convolution-norm, a norm formula, and two kill formulations before being caught",
+  "killed_by": "c426586",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "**The Hadamard cascade**: the digit-sum cross term is the coefficientwise meet, not a ring product",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "DERIV",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "retracted in place, with the standing results listed separately from the falling ones",
+  "why_closed": "the cross term is the coefficientwise meet, not a ring product. The correct commutator is [beta,eps](g) = g AND x^h g, which is ZERO on sections -- so the whole cascade built on it was vacuous where it was not wrong"
+ },
+ "M.kernel_window": {
+  "area": "safety_chain",
+  "expr": "the kernel classes are exactly  rho = 3*beta  mod 2^a  -- the ternary shadow of the ball at its own scale",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "it computes dim ker Psi, which IS the induction's branching factor",
+  "kind": "EQUATION",
+  "payoff": "newly load-bearing: an exact description of the kernel classes is directly a bound on how many children a node can have -- the quantitative half of round-by-round soundness, and it has never been used",
+  "provenance": [
+   {
+    "anchor": "kernel classes = exactly `ρ ≡ 3β (mod 2^a)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T]; filed as load-bearing, and listed among the three proved-but-unexploited results"
  },
  "M.kill_statement": {
   "area": "safety_chain",
@@ -361,6 +573,33 @@
   },
   "verified_how": "[T] at h = 32 and 64"
  },
+ "M.mersenne_pinning": {
+  "area": "safety_chain",
+  "expr": "the Mersenne-pinning theorem (regime emptiness)      [FALSE AS STATED]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "128 of 384 interior nodes at (alpha,beta) = (8,13) and (13,8) violate it",
+  "killed_by": "c426586",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**the Mersenne-pinning theorem is false as stated**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "O_stratum": "O.stratum",
+   "T": "O.T"
+  },
+  "verified_how": "128/384 counterexamples reported; the diagnosis is flagged as suspect in the same ledger entry",
+  "why_closed": "false as stated -- but the REFUTATION is itself under question: the violating nodes have alpha+beta >= m-1, where the elimination used to diagnose them is vacuous, so the verification script's filter (which tested the depths separately, not jointly) may have misfiled them. See the quarantine entry"
+ },
  "M.no_injective_descent": {
   "area": "safety_chain",
   "expr": "every member's coarser shadow has a DOUBLED CELL -- injective states are sterile",
@@ -386,6 +625,33 @@
    "T": "O.T"
   },
   "verified_how": "exhaustive over all states at both merges"
+ },
+ "M.one_bit_ascension": {
+  "area": "safety_chain",
+  "expr": "e_k(2X + delta) = z^{k*delta} * iota(e_k(X)),   exact over Z",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "transport at the level of SIGN WORDS, where the support transport is the Frobenius phi",
+  "kind": "IDENTITY",
+  "payoff": "completes the transport picture: supports lift by Frobenius, sign words by this law",
+  "provenance": [
+   {
+    "anchor": "**One-bit ascension law** `e_k(2X+δ) = z^{kδ}·ι(e_k(X))`, exact over ℤ",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "T": "O.T",
+   "b_sign": "O.sign_word",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[T], exact over Z; filed as load-bearing"
  },
  "M.psi_canonical": {
   "area": "safety_chain",
@@ -495,6 +761,32 @@
   },
   "verified_how": "[T] at h = 32, brute-force validated; the spectrum is reproduced verbatim by the elementary system"
  },
+ "M.rank_one_master": {
+  "area": "safety_chain",
+  "expr": "the rank-one master identity, forcing  e_1 divides e_3",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "a standing constraint on every phase member",
+  "kind": "EQUATION",
+  "payoff": "a divisibility every member must satisfy, usable as a filter before any depth computation",
+  "provenance": [
+   {
+    "anchor": "**Rank-one master identity**; forced `e₁ ∣ e₃`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[T]; filed as load-bearing"
+ },
  "M.ruler_identity": {
   "area": "safety_chain",
   "canonical": true,
@@ -521,6 +813,85 @@
    "e_j": "O.e_j"
   },
   "verified_how": "[T]; five re-derivations, one of which the document records as literally 'the seam equation mod 2'"
+ },
+ "M.sigma_n_plus_1_is_diagonal": {
+  "area": "safety_chain",
+  "expr": "sigma_{n+1} is DIAGONAL:  zeta^s -> (-1)^s zeta^s;   the set-negation is the SHIFT, and e_3(T+n) = -e_3(T) is a gauge-orbit identity, not a Galois eigenvalue",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "corrects the reading 'sigma_{n+1} realizes zeta -> -zeta', which is true only on the generator. The correct statement is a new instrument: the position-parity splitting",
+  "kind": "IDENTITY",
+  "payoff": "the correction is itself an instrument -- position-parity splitting -- which the wrong reading had hidden",
+  "provenance": [
+   {
+    "anchor": "**`σ_{n+1}` is diagonal, `ζ^s ↦ (−1)^s ζ^s`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "proved; the correction is recorded in the ledger with what it invalidates"
+ },
+ "M.single_functional_is_insufficient": {
+  "area": "safety_chain",
+  "expr": "no single functional can certify: the obstruction has codimension >= 2;  and no certificate exists at a non-unit node, where L is injective;  digit_j alone and digit_{h/2} alone are both insufficient",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "proved. True and closed: it rules out a whole shape of certificate rather than one instance",
+  "kind": "EQUATION",
+  "payoff": "saves the next reader the search that this result forecloses",
+  "provenance": [
+   {
+    "anchor": "any single functional (codim ≥ 2)",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "TERMINAL",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "safety": "O.safety"
+  },
+  "verified_how": "derived; recorded among the retired routes with the reason for each",
+  "why_closed": "a codimension-2 obstruction cannot be seen by one linear functional, so the search for a single clean invariant is not hard but impossible"
+ },
+ "M.transfer_determinant": {
+  "area": "safety_chain",
+  "expr": "det M_U = V_Ubar     -- the folded carry locator",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "this IS node injectivity's determinant, not an analogy for it",
+  "kind": "IDENTITY",
+  "payoff": "gives the merge's injectivity a computable witness",
+  "provenance": [
+   {
+    "anchor": "**Transfer determinant** `det M_U = V_{Ū}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T]; filed as load-bearing in the second-tier ledger"
  },
  "M.transport_is_frobenius": {
   "area": "safety_chain",
@@ -602,5 +973,58 @@
    "e_3": "O.e_j"
   },
   "verified_how": "[T]; four independent re-derivations named in the document (arithmetic decode, the two-valuation frame, the ladder/mod-8 route which showed deeper digits are not needed, and the four-layer synthesis)"
+ },
+ "M.valuation_descent_invariant": {
+  "area": "safety_chain",
+  "expr": "v(e_3) <= v(e_1) + v(e_2)      [FALSE]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "proposed as a descent invariant; false",
+  "killed_by": "c426586",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "the valuation descent invariant `v(e₃) ≤ v(e₁)+v(e₂)` (false)",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "refuted; recorded in the normative document's retired-routes list",
+  "why_closed": "listed among the retired routes as false, with the instruction not to redo it"
+ },
+ "M.window_theorem": {
+  "area": "safety_chain",
+  "expr": "the Boolean phase is the pair mod 2 -- ONE object",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "this is the phase/kill separation itself, not a consequence of it",
+  "kind": "EQUATION",
+  "payoff": "justifies treating phase and kill as two digits of one expansion rather than two problems",
+  "provenance": [
+   {
+    "anchor": "**Window theorem**: the Boolean phase is the pair mod 2, one object",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[T]; filed as load-bearing"
  }
 }

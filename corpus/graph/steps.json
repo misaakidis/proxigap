@@ -3671,5 +3671,139 @@
   "via": [
    "C.lucas"
   ]
+ },
+ {
+  "from": [
+   "M.digit_lemma"
+  ],
+  "provenance": [
+   {
+    "anchor": "`A·b^{(d)} = K^{(d)} + s_d·c`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.two_digit_affine_system",
+  "verified_how": "the digit lemma is what identifies the affine system's target as the final carry term",
+  "via": [
+   "C.carry_law"
+  ]
+ },
+ {
+  "from": [
+   "M.psi_canonical"
+  ],
+  "provenance": [
+   {
+    "anchor": "kernel classes = exactly `ρ ≡ 3β (mod 2^a)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.kernel_window",
+  "verified_how": "the kernel of the operator, described exactly",
+  "via": [
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.kill_statement"
+  ],
+  "provenance": [
+   {
+    "anchor": "**The certifier law**: the kill class is the ternary shadow of the half-ball the defect *avoids*",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.certifier_law",
+  "verified_how": "the kill class read as a shadow says which certificate fires",
+  "via": [
+   "C.augmentation",
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.complement_dual"
+  ],
+  "provenance": [
+   {
+    "anchor": "`e₃(M) = e₁(M)³ + π·Z`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.flatness_condition",
+  "verified_how": "the complement identity restated on the missing set puts the target at the socle",
+  "via": [
+   "C.dense_sparse_duality"
+  ]
+ },
+ {
+  "from": [
+   "M.transport_is_frobenius"
+  ],
+  "provenance": [
+   {
+    "anchor": "**One-bit ascension law** `e_k(2X+δ) = z^{kδ}·ι(e_k(X))`, exact over ℤ",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.one_bit_ascension",
+  "verified_how": "the sign-word half of the same transport",
+  "via": [
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.kill_statement"
+  ],
+  "provenance": [
+   {
+    "anchor": "any single functional (codim ≥ 2)",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.single_functional_is_insufficient",
+  "verified_how": "the obstruction has codimension at least 2, so one linear functional cannot see it",
+  "via": [
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.epsilon_certificate"
+  ],
+  "provenance": [
+   {
+    "anchor": "`ε(c·g)` certificates (vacuous — `ε` is a ring hom)",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.epsilon_of_product_certificate",
+  "verified_how": "eps is a ring homomorphism, so the product form carries nothing new",
+  "via": [
+   "C.augmentation"
+  ]
  }
 ]

@@ -7,7 +7,7 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 106 claim(s)
+- 110 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
