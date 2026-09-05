@@ -244,6 +244,45 @@
   "status": "PROVED",
   "verified_how": "160 and 183; 186 identifies the three pictures; the measured max/mean collapse runs 2083 -> 4.25"
  },
+ "K.combinatorics.one_transform_not_several": {
+  "concepts": [
+   "C.anf_transform",
+   "C.lucas",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.depth_theorem"
+   },
+   {
+    "kind": "about",
+    "to": "M.anf_is_the_transform"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.e_j",
+  "payoff": "collapses four separately named machineries into one, and explains in advance why every Fourier-shaped attempt in this programme fails",
+  "provenance": [
+   {
+    "anchor": "are **one transform**, and it is the Boolean one",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The corpus's ruler, its Pascal-Lucas machinery, the rung equations read as up-set parities, and 'every readout is the unitriangular binomial transform' are ONE transform, and it is the Boolean one -- there is no QFT in characteristic two to be had.",
+  "status": "PROVED",
+  "verified_how": "the Hadamard butterfly is rank 1 mod 2; the unitriangular one is the Mobius transform, verified at N = 8, 16, 32"
+ },
  "K.combinatorics.pinned_converse_falls_in_pieces": {
   "concepts": [
    "C.reciprocity",

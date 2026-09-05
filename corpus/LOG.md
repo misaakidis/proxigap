@@ -1973,3 +1973,100 @@ holds, **which is why it was believed**. Same lesson as batch 22's mass horizon,
 found independently.
 
 **Batch bound:** commits — 25, the ceiling.
+
+---
+
+# BATCH 28 — gap backfill 8/29: the whole O lane, O001–O025
+
+*Cursor `8a3f5bec` → `2167b1da`, 25 commits — the entire O lane fits in one
+batch. Source: `THE_BOOLEAN_CHART.md` Parts I and II @ `c426586`.*
+
+29 formulas, 22 steps, 9 claims, 2 objects, 6 concepts. **2026-09 is now out of
+the sampling warning entirely**; only 2026-07 remains under-swept.
+
+## Part I — the chart
+
+The lane's founding move, and it is a unification: **`M.anf_is_the_transform`**
+(the Hadamard butterfly is rank 1 mod 2, so there is no QFT here; the one
+surviving butterfly is unitriangular) and **`M.depth_theorem`** (`v(f) = min{j :
+the up-set parity of j is odd}`). Together they give
+`K.combinatorics.one_transform_not_several`: **the corpus's ruler, its
+Pascal–Lucas machinery, the rung equations as up-set parities, and "every readout
+is the unitriangular binomial transform" are one transform.** Four separately
+named machineries, collapsed — and it explains in advance why every
+Fourier-shaped attempt in the programme failed.
+
+With it: `M.half_turn_unique`, `M.shadow_sign_word` (a pair-free set *is* a
+partial function), `M.address_ultrametric`, `M.phase_transformed` (the phase
+condition with no algebra in it at all), `M.ultrametric_energy` `Δ`,
+`M.boolean_fold_identity`, `M.level_below_criterion`, `M.anf_degree_law`,
+`M.top_layer_law`, `M.localization_theorem`, `M.record_vector_fold`,
+`M.pairfree_class_cap`.
+
+## A name collision inside one document
+
+The chart's §6 and §20 both say "the even-split law" and they are **not the same
+statement**. §6: `p₀ = 0`, both parity halves have even size. §20: `v(e₁(S)) = 1
+⟹ v(ē₃(S)) ≤ h−5`, a depth bound. Banked as `M.even_split_law_parity` and
+`M.even_split_law`, with the quantitative one carrying a `refines` edge and each
+`holds_when` naming the other. The chart is the lane's canonical document and
+still carries the collision; a reader arriving through `dossier` now cannot miss it.
+
+## Three methodology claims, which are the batch's most reusable rows
+
+- **`K.coding.even_split_law_survived_its_own_falsifier`** — the law was
+  *probed*, not promoted: 0 of 1,428,051 targeted shadows at `h = 32` against
+  ≈6,219 expected at the control rate priced in the same run, 0 of 880,235 at 64
+  against ≈977. The chart says why the run happened at all: *"the
+  promote-without-probe pattern has cost this campaign three retractions."*
+- **`K.coding.a_vacuous_kill_is_worse_than_none`** — if the law holds, a banked
+  kill becomes true but vacuous. Pricing what a new law *buys* before promoting
+  it is what caught that.
+- **`K.coding.even_split_is_a_last_octave_statement`** — the digit system forces
+  the law at mass 14 (0 of 12) and not at 6 or 10, where the survivors are
+  exactly the maximally clustered vectors. Null: the same system uncapped, where
+  many survive — so the forcing is the pair-free cap doing work, not the digits.
+
+## Part II — the certificate
+
+`M.spine_group_structure`, `M.epsilon_is_symplectic` (**the ε certificate is the
+symplectic pairing against the one-step rotation** — a recipe becomes a
+structure), `M.one_octave` (`UNVERIFIED`, and marked so: verified on 656 + 44 +
+32 members and *not proved*), `M.tritone_identity`, `M.one_octave_closed_form`
+(two convolutions and a submask test, no search in it), `M.resonance_law`,
+`M.census_split_656`, `M.v_e1_spectrum`, `M.syzygy_kernel`,
+`M.isometry_invariance`, `M.half_turn_locus`.
+
+Two closed routes, both `TERMINAL` rather than refuted — true, and leading
+nowhere: `M.arf_route_closed` (the form is singular from `g = 16`, so there *is
+no* Arf invariant — stronger than failing to find one) and
+`M.echo_does_not_recurse` (the folded system is not a smaller member's system,
+0/40, so the certificate is flat rather than inductive — which explains a routing
+decision in another lane).
+
+## Four naming-guard claims
+
+`K.coding.olane_tiv_is_not_the_corpus_tiv` (the lane's antipode symmetry is a
+symmetry of the shadow; TIV's seat is the sign word — no identification
+established), `K.coding.chirality_was_the_seventh_duplication` (the lane's
+chirality result re-derives a banked S-lane theorem, *caught only when the word
+was first grepped*), `K.coding.the_antipode_is_invisible_to_even_invariants`
+(three independent structural reasons), and
+`K.coding.certificate_blindness_is_correct`.
+
+## Two housekeeping fixes, both recorded
+
+**Budgets raised deliberately** — `formulas` 250 → 450 and `concepts` 100 → 130,
+with the reasoning written into `corpuslib.BUDGETS` rather than into a commit
+message. A budget exists so a registry can be reloaded in full each batch; that
+binds on the single-file registries and not on `formulas`, which is sharded by
+area and never reloaded whole. `concepts` is raised more cautiously and the next
+raise should follow a consolidation pass, not precede one.
+
+**`connectivity()` was under-counting.** It ignored a bridge's `via` and a
+question's `about`, so a concept carried only by a bridge read as isolated. That
+was a gap in the metric, not in the graph; fixed, and the fifteen genuine
+isolates of this batch were given the edges the confrontation had already
+established. Back to the pre-existing 1 claim + 1 formula.
+
+**Batch bound:** commits — 25, the ceiling, and the O lane is complete.

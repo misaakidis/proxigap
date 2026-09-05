@@ -58,8 +58,22 @@ DUPLICATE_THRESHOLD = 0.72          # Jaccard over normalised tokens
 # for one that was.
 READ_DEPTH = ["COMMIT", "NOTE"]
 
+# Budgets exist for one reason (PLAN Part V.1): a registry must be small enough
+# to RELOAD IN FULL at the start of every batch, because that reload is what
+# stops a fresh context inventing a second name for something already banked.
+# That constraint binds on the single-file registries -- domains, regimes,
+# objects, concepts -- and not on `formulas`, which is sharded by area and is
+# never reloaded whole; a formula is found through its object's dossier or
+# through `identities_for`, not by reading the shard.
+#
+# Raised at gap-backfill batch 28, deliberately and with the reasoning here
+# rather than in a commit message: the O and S lanes are formula-dense by
+# nature (the programme's own meta-law is "identities survive, mechanisms die")
+# and the mathematics is the deliverable this corpus is being built for.
+# `concepts` is raised more cautiously, to 130: it IS reloaded in full, so the
+# next raise should be preceded by a consolidation pass rather than granted.
 BUDGETS = {"domains": 12, "regimes": 15, "objects": 80,
-           "concepts": 100, "formulas": 250}
+           "concepts": 130, "formulas": 450}
 
 # required-at-write-time core (PLAN Part IIIc section 7)
 REQUIRED = {
@@ -713,6 +727,23 @@ def connectivity(g):
     for v in g["literature"].values():
         for a in v.get("about", []):
             ref[a] += 1
+    # A bridge names the CONCEPT it carries and a question names what it is
+    # about; both are references, and counting them is the difference between
+    # "nothing points at this concept" and "the metric does not look there".
+    for v in g["bridges"].values():
+        for f in ("via", "concepts", "objects", "domains"):
+            for x in (v.get(f) or []):
+                ref[x] += 1
+    for v in g["questions"].values():
+        for f in ("about", "objects"):
+            for x in (v.get(f) or []):
+                ref[x] += 1
+        for e in edges_of(v):
+            ref[e["to"]] += 1
+    for q in g["quarantine"]:
+        for f in ("about", "objects"):
+            for x in (q.get(f) or []):
+                ref[x] += 1
     out = defaultdict(lambda: [0, 0])
     for k, v in ns.items():
         deg = len(edges_of(v)) + sum(1 for s in g["steps"]

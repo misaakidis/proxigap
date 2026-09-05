@@ -106,6 +106,12 @@
  },
  "M.anomaly_depth": {
   "area": "safety",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.generator_carries"
+   }
+  ],
   "expr": "the anomaly's depth for the degree-k cocycle is 2^{v_2(k-1)} - 2,  a unit exactly at k = 3 mod 4",
   "holds_in": [
    "G.smooth"
@@ -676,6 +682,22 @@
  },
  "M.even_split_law": {
   "area": "safety",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "`v(e₁(S)) = 1` ⟹ `v(ē₃(S)) ≤ h−5`",
+      "commit": "c426586",
+      "date": "2026-09-05",
+      "file": "THE_BOOLEAN_CHART.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.even_split_law_parity",
+    "verified_how": "the quantitative form bounds the escape depth in exactly the case the parity form forbids"
+   }
+  ],
   "expr": "v(e_1(S)) = 1   =>   v(e3bar(S)) <= h-5,   i.e. odd-odd matching depth m <= n-3  (max 1, 5, 13 at n = 4, 8, 16)",
   "holds_in": [
    "G.smooth"
@@ -1305,6 +1327,12 @@
  },
  "M.leaf_theorems": {
   "area": "safety",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.teichmuller_avoidance"
+   }
+  ],
   "expr": "a quarter-lift occupying at most three residue classes mod h/4 is never Teichmuller",
   "holds_in": [
    "G.smooth"
@@ -1413,6 +1441,12 @@
  },
  "M.lift_subcase_mass2": {
   "area": "safety",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.odd_odd_mass_law"
+   }
+  ],
   "expr": "both odd-odd halves lifts of the same parity  =>  mass 2",
   "holds_in": [
    "G.smooth"
@@ -1927,6 +1961,12 @@
     "commit": "034a8e6",
     "date": "2026-09-05",
     "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   },
+   {
+    "anchor": "`(E) e₃(A) + y·m_A·e₂(B) = 0` · `(O) e₂(A)·m_B + y·e₃(B) = 0`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1948,6 +1988,12 @@
  },
  "M.pair_hosts": {
   "area": "safety",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.halves_classification"
+   }
+  ],
   "expr": "Z/16 has 16 pair-hosts (class mod 2 | four points), Z/32 has 32, all lifts of them;   a host is an odd set Z = X | {m} with gamma(z) = eta^m (z + eta^m)^2 / z, a shifted spine",
   "holds_in": [
    "G.smooth"
@@ -2847,6 +2893,12 @@
  },
  "M.unreachable_digits": {
   "area": "safety",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lift_plane_V6"
+   }
+  ],
   "expr": "the digits the lift can never reach are  0,  2^k - 1,  3*2^k - 1",
   "holds_in": [
    "G.smooth"

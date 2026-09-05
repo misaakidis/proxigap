@@ -101,12 +101,15 @@
 | M.L1_law | m <= min(v(e_2(A)), v(e_2(B))) + 2      [FALSE for t >= 4] | MEASURED | REFUTED |
 | M.L1_shallow | L1 holds for t <= 3:   m <= min(v(e_2(A)), v(e_2(B))) + 2 | PROVED | LIVE |
 | M.L2_theorem | v(e_2(A)) <= H/2 - 4   for odd pair-free \\|A\\| >= 3,   with equality iff A = point \\| full section of the opposite class | PROVED | LIVE |
+| M.anf_degree_law | deg ANF(1_S) = kappa - 1 exactly;   a_{(1...1)} = \\|S\\| mod 2,   and a_{hat b} = \\|S intersect {x_b = 0}\\| mod 2 =: p_b | PROVED | LIVE |
 | M.antipodal_law | v(e_1(S)) is a POWER OF TWO,  and  e_1(S) = y^r w^v  mod w^{2v}  for v < h/2:  one antipodal pair of odd classes at level 2v, one 2-mod-4 class per level below | MEASURED | LIVE |
 | M.antipodal_phase_conditions | phase  <=>  (fold) F(pbar)*cbar_1 = cbar_3   AND   (carry) c(pbar) + pbar*cbar_2 + cbar_3 + wrap(F(ptilde)c_1) + wrap(c_3) = 0 | PROVED | LIVE |
 | M.balance | sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0 | PROVED | LIVE |
 | M.block2 | e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4 | PROVED | LIVE |
+| M.boolean_fold_identity | e_3(X) = A(z^2) + (1+z) B(z^2)   with   A = e_3(P) + (1+w) e_2(Q) e_1(P),   B = e_1(Q) e_2(P) + (1+w) e_3(Q) | PROVED | LIVE |
 | M.born_bound_measured | d* <= 5 on every mixed-parity (non-lift) member | MEASURED | LIVE |
 | M.carry_formula | e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2 | PROVED | LIVE |
+| M.census_split_656 | 656 = 40 + 40 mono-parity + 576 MIXED;   the banked fold-depth spectrum {1:16, 2:64, 4:576} IS the parity split | PROVED | LIVE |
 | M.chebyshev_failure | phase = the failure of Chebyshev's T_3 for a sum, mod 4;   dark = the same, mod 8 | PROVED | LIVE |
 | M.circle_records | for a union of full circles G:   e_3(G) = e_1(G) = sum_r x^r w^{h-6},   e_2(G) = sum_r x^{2r} w^{h-12};   G \\| C is phase  <=>  e_3(C) + g*(e_2(C) + 1) + E*c_1 = 0 | PROVED | LIVE |
 | M.complement_dual | e_3(Z/h minus M) = e_3(M) + m^3 + m_0 w^{h-2} + (1 + m_0 + m_1 + C(\\|M\\|,2)) w^{h-1} | PROVED | LIVE |
@@ -119,6 +122,7 @@
 | M.duplication | <T, T~> = p * 2^{-64} exact;  the signed stratum is 0 | PROVED | LIVE |
 | M.escape_digit_law | in Z[x]/(x^h + 1) with w = x - 1:  e_3(T) = sum_k a_k w^k has v_pi = min_k (k + h * v_2(a_k));   w^h = 2(1 + w^{h/2}) mod 4;   a_k = m_k + 2 m_{k+h} | PROVED | LIVE |
 | M.even_split_law | v(e_1(S)) = 1   =>   v(e3bar(S)) <= h-5,   i.e. odd-odd matching depth m <= n-3  (max 1, 5, 13 at n = 4, 8, 16) | MEASURED | LIVE |
+| M.even_split_law_parity | p_0 = 0 on every phase member: n_0 = \\|S intersect evens\\| is EVEN, hence n_1 is even too -- both parity halves of a phase member have even size | MEASURED | LIVE |
 | M.flatness_bound | \\|\\|e_1(T)\\|\\|_infty^2 <= 3\\|T\\| + 2,   on any exact zero | PROVED | LIVE |
 | M.fold_AIR | e_k(U^2) = e_k^2 + 2*(-1)^k * sum_{i<k} (-1)^i * e_i * e_{2k-i} | PROVED | LIVE |
 | M.fold_halves_the_pencil | e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0] | PROVED | LIVE |
@@ -130,18 +134,23 @@
 | M.growth_inequality | F(c)^3 <= 3*F(c)*\\|P(c)\\| + 2*F(3c)   at every odd c,   F(c) = \\|f(omega^c)\\|,  P(c) = Phat(c mod h) on the shadow S = T mod h | PROVED | LIVE |
 | M.half_adder | h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r | PROVED | LIVE |
 | M.half_line_theorem | e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T | PROVED | LIVE |
+| M.half_turn_locus | S + h/2 = S   <=>   v(e_1(S)) = h/2   <=>   the colliding pair sits at h/2  --  one set, 240 members at h = 32 | MEASURED | LIVE |
+| M.half_turn_unique | { a : x + a = x XOR a for all x } = {0, h},   h = 2^kappa | PROVED | LIVE |
 | M.halves_classification | with even halves, either one half has an odd number of odd elements (min(alpha,beta) = 1, v(e_1) = 2), or one half is: empty, a class mod 2 (forcing beta = 1), a cross pair of classes mod 4, or Z/n (padding) | PROVED | LIVE |
 | M.halves_ge_3 | \\|A\\| >= 3  and  \\|B\\| >= 3,   for an exact zero at rung 3 | PROVED | LIVE |
 | M.harmonic_form | with a = (P,Q), P = a'+a'', N = P^2 + w'Q^2:   gamma(a)_e = N + [P sigma_3'(P) + w' sigma_3'(Q)(P + y'Q)]/N,   gamma(a)_o = [Q sigma_3'(P) + P sigma_3'(Q) + w'(P+Q) sigma_3'(Q)]/N,   e_2(A) = (E_2' + a'a'',  a'a'') | PROVED | LIVE |
 | M.integer_moment_law | escape_k = floor(P_k / 2) + P_{h+k} + L_k,   P_j = sum_{triples} C(t_1 + t_2 + t_3, j) | PROVED | LIVE |
 | M.inverse_set_identity | e_{m-i}(T) = e_m(T) * e_i(T^{-1}) | PROVED | LIVE |
+| M.isometry_invariance | darkness is invariant under the full isometry group Z/h semidirect (Z/h)^x;   t(aS) + sigma_a(t(S)) in im A(aS)  and  t(S+r) + rho_{3r}(t(S)) in im A(S+r);   so S is dark <=> aS + r is dark | MEASURED | LIVE |
 | M.kill_closed_form | Ecal = a*(gamma(a) + E_2),   Ocal = b*(y*gamma(b) + E_2),   v(e3bar(T)) = min( 2*v(Ecal + Ocal),  2*v(Ocal) + 1 );   darkness = E_2 matching BOTH spine defects, one twisted by y | PROVED | LIVE |
 | M.kill_depth | kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  so  d*(S) = max_b kd(b) = max{d : t in im A + (z^d)} | PROVED | LIVE |
 | M.ladder_levels | e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t | PROVED | LIVE |
 | M.leaf_decomposition | e_3(T) = sum_{j < h/4} zeta^j * C_j,    phase  <=>  every C_j is even | PROVED | LIVE |
 | M.leaf_theorems | a quarter-lift occupying at most three residue classes mod h/4 is never Teichmuller | PROVED | LIVE |
+| M.level_below_criterion | phase at conductor 2h  <=>  A = B = 0  mod w^{h/2}   -- two record conditions ONE OCTAVE DOWN | PROVED | LIVE |
 | M.lift_doubling | d*(2S) = d*(2S+1) = 2*d*(S),   word by word | PROVED | LIVE |
 | M.lift_subcase_mass2 | both odd-odd halves lifts of the same parity  =>  mass 2 | PROVED | LIVE |
+| M.localization_theorem | digit_i = #{ triples of T : (a+b+c mod 2h) contains i bitwise } mod 2,   and it depends ONLY on the occupancy of the residue classes mod 2^{bitlen(i)} | PROVED | LIVE |
 | M.mass_bound | n <= 2 + 3*sqrt(delta),   equivalently (n-2)^2 <= 9*delta;   and since delta <= n,  n <= 12 | PROVED | LIVE |
 | M.mass_bound_76 | (\\|T\\|-2)^2 <= (9h/4)*delta      [SUPERSEDED: the factor h/4 is spurious] | DERIV | SUPERSEDED |
 | M.mass_is_6_or_10 | n in {6, 10} | PROVED | LIVE |
@@ -154,34 +163,44 @@
 | M.odd_depth_theorem | v(e_1(S)) = 2k+1 with k >= 1   =>   v(e3bar(S)) <= 2k+2;   so a phase member has v(e_1) even or 1 | PROVED | LIVE |
 | M.odd_halves_theorem | both parity halves odd is impossible unless both cocycle depths sit at an exceptional depth >= 12 after a cancellation;  hence \\|S_odd\\| is even outside that case | PROVED | LIVE |
 | M.odd_odd_mass_law | m >= 2   <=>   \\|A\\| = \\|B\\| = 1 mod 4     (digit 1 of E_2 is C(\\|B\\|,2)) | PROVED | LIVE |
+| M.one_octave | (ONE OCTAVE)  for every phase member there is a d < h/2 with fold(z^d A) having a ZERO ROW where fold(z^d t) is 1 | CONJ | UNVERIFIED |
 | M.one_surviving_term | e_63(T) = +- h_63(T) mod 2 at the prize instance | PROVED | LIVE |
 | M.padding_born_bound | d* <= 5 on every padding,  with the rule d* = 0/3/5 (4 for mono-parity Bbar) from three bits of Bbar | PROVED | LIVE |
 | M.pair_equations | (i) e_3(A) = -y*a*e_2(B);   (ii) e_2(A)*b = -y*e_3(B),   a = e_1(A), b = e_1(B), y = zeta^2 | PROVED | LIVE |
 | M.pair_hosts | Z/16 has 16 pair-hosts (class mod 2 \\| four points), Z/32 has 32, all lifts of them;   a host is an odd set Z = X \\| {m} with gamma(z) = eta^m (z + eta^m)^2 / z, a shifted spine | PROVED | LIVE |
 | M.pair_quarter_affine | e_3(S) = e_3(S_0) + W * z^2 * cbar_1 * F(delta)     -- exactly affine | PROVED | LIVE |
+| M.pairfree_class_cap | pair-freeness caps every depth-t class count at 2^{kappa - t} | PROVED | LIVE |
 | M.parseval_hierarchy | sum_{c odd mod 2h} \\|p_{2^a}(c)\\|^2 = (h/2)*D_a,   D_a = sum_u (m_a(u) - m_a(u + N_a/2))^2,  N_a = 2h/2^a;   D_0 = 2n,  D_1 = 2*delta | PROVED | LIVE |
 | M.peeling | e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F) | PROVED | LIVE |
+| M.phase_transformed | phase  <=>  v(e3bar(T)) >= h  <=>  for every j < h, the number of triples of T whose sum mod 2h contains j BITWISE is even | PROVED | LIVE |
 | M.point_theorem | an odd set with e_2 = 0 is a POINT;   hence one even point \\| an odd set is never phase at mass >= 6 | PROVED | LIVE |
 | M.prime_choice_principle | safety(3)  <=  no phase word vanishes at ONE fixed prime ideal | PROVED | LIVE |
 | M.primitive_lifted_dichotomy | the two-rung survivors at v = 8 are exactly the Frobenius-lifted R; primitive R (not in a coset of 2Z/v) die within six digits | MEASURED | LIVE |
 | M.pure_fibre_dichotomy | v(e_1(S)) = h/2   <=>   S is a pure fibre set Pbar \\| (Pbar + h/2);   otherwise v(e_1) < h/2, the antipodal-law regime | PROVED | LIVE |
 | M.quarter_fold | over F_3:  x^h + 1 = (x^{h/2} + x^{h/4} - 1)(x^{h/2} - x^{h/4} - 1),   so p_3-membership is a QUARTER-fold with weights (1,0,1,-1) and (0,1,-1,-1) | PROVED | LIVE |
 | M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE |
+| M.record_vector_fold | e_k(X) = A_k(z^2) + (1+z) B_k(z^2) for k = 1,2,3 with   A_1 = e1bar(U), B_1 = e1bar(V);   A_2 = e2bar(U) + (1+w) e2bar(V), B_2 = e1bar(U) e1bar(V);   A_3 = e3bar(U) + (1+w) e2bar(V) e1bar(U), B_3 = e1bar(V) e2bar(U) + (1+w) e3bar(V) | PROVED | LIVE |
 | M.reflection_system | (C) gamma(a) = y gamma(b);   (Ro) E_2'_B = N_A + gamma(a)_o;   (Re) E_2'_A + E_2'_B = gamma(a)_e + N_A + y' N_B;   hence  E_2'_A = y'(N_B + gamma(b)_o) | PROVED | LIVE |
+| M.resonance_law | the untwisted probe fires  <=>  v(e_1(S)) = h/2  <=>  S + h/2 = S | MEASURED | LIVE |
 | M.rung_law_linear | at the first odd rung the odd classes are fibres over a unit set R; the next rung sees a section of them as core, and its rung law is (fold) plus a carry equation LINEAR in the new representatives | PROVED | LIVE |
 | M.rung_split | e_j(T) = (E_j) + zeta*(O_j),   T = 2A \\| (2B+1),  y = zeta^2;  (E_j) = sum_{r = j mod 2} y^{(j-r)/2} e_r(A) e_{j-r}(B),  (O_j) = sum_{r != j mod 2} y^{(j-r-1)/2} e_r(A) e_{j-r}(B) | PROVED | LIVE |
 | M.safety2 | e_2(T) != 0   for every T with \\|T\\| >= 2 | PROVED | LIVE |
 | M.safety3 | e_3(T) != 0   for every pair-free T subset Z/2h with \\|T\\| >= 3,  h = 2^m >= 4 | PROVED | LIVE |
 | M.sextic_kill_target | the fold's kill target is the sextic  e_2 e_4 + e_1 e_5 + e_6  of the support | PROVED | LIVE |
+| M.shadow_sign_word | T <-> (S, sigma) with S subset F_2^kappa the shadow and sigma : S -> F_2 the sign word,  a = s + h*sigma(s);   pair-freeness = sigma being single-valued;   equivalently the top-bit derivative D_h 1_T = 1_T + 1_{T+h} is the cylinder 1_{pi^{-1}(S)} | PROVED | LIVE |
 | M.sign_word_operator | over Z[eta]:  e_3(T) = Ecal + zeta*Ocal  with Ecal = x_3(a) + a E_2, Ocal = eta x_3(b) + b E_2;   dark <=> both = 0 mod 4;   signs enter as 2L with L_Ecal, L_Ocal explicit in the flips | PROVED | LIVE |
 | M.skeleton_identity | e_3(S_0) = z^2 * y * V^3 * (1 + z^2)      -- the six-point skeleton | PROVED | LIVE |
 | M.smallest_born_object | halves A = [0,n), B = {q, q+g}:   v(Ocal) = n-2+g  (phase <=> g >= 2),   v(Ecal) = n-1+v(1 + u*y^c),  u = sigma_3(w)/w,  c = 2q+g+1;   hence d* = 0/5/4 for g = 2/4/>=8 | PROVED | LIVE |
 | M.split_identity | e_3(S) = 0  <=>  c(a) = a*Etilde  AND  y*c(b) = b*Etilde,   A = S_even/2,  B = (S_odd - 1)/2,  a = e_1(A), b = e_1(B), Etilde = e_2(A) + y*e_2(B) | PROVED | LIVE |
+| M.syzygy_kernel | ker A = ker Psi  intersect  F_2^S | PROVED | LIVE |
 | M.teichmuller_avoidance | a quarter-lift of n >= 2 points is never Teichmuller mod p_3^2      [FALSE] | CONJ | REFUTED |
 | M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE |
 | M.theorem_B_splits | \\|A\\| = 3  =>  \\|B\\| not in {2j-2, 2j-4},   at every rung j | PROVED | LIVE |
 | M.three_adic_unit_law | every phase word has e_3 not in p_3      [FALSE] | CONJ | REFUTED |
 | M.three_term_law | a_k / 2 = m_k / 2 + wrap_k + L(epsilonhat)_k | PROVED | LIVE |
+| M.top_layer_law | every phase member has p_b = 0 for all b <= kappa - 3: the top ANF layer is supported on the two monomials omitting the TOP TWO variables | MEASURED | LIVE |
+| M.ultrametric_energy | Delta(S) = sum_{i<j} 2^{v_2(a_i - a_j)} = v( prod_{i<j} (y^{a_i} + y^{a_j}) ),   with the closed form  Delta(S) = C(m,2) + sum_{t>=1} 2^{t-1} sum_{c in Z/2^t} C(n_c^{(t)}, 2) | PROVED | LIVE |
+| M.v_e1_spectrum | v(e_1) spectrum on the full h = 32 census:  {2:256, 4:64, 8:96, 16:240} | MEASURED | LIVE |
 | M.witt_dictionary | with w(T) = sum_t [zeta^t]:   e_1 = x_0,  e_2 = -x_1,  e_3 = x_3 - x_0 x_1,  e_4 = x_0 x_3 - x_2   in Witt components;   phase <=> x_3 = x_0 x_1 mod 2,   dark <=> mod 4 | PROVED | LIVE |
 | M.wrap_law | P_T - N = ((1+w)^h - 1) Q,   with wrap_k = Q_k mod 2:  the wrap is the carry QUOTIENT between the integer triple moments (Newton over Z) and the mod-h triple moments | PROVED | LIVE |
 
@@ -189,9 +208,15 @@
 
 | id | statement | status | standing |
 |---|---|---|---|
+| K.coding.a_vacuous_kill_is_worse_than_none | If the even-split law holds then the minority count is never odd, so the whole odd half of the minority-count induction is empty and a banked kill becomes true but VACUOUS. The law halves a quantifier and re-prices a kill; it does not move the frontier. | DERIV | LIVE |
 | K.coding.antipodal_law_is_a_three_rung_theorem | At v = 8 and h = 64 the antipodal law follows from three rungs of the fold-and-carry equations, each linear in the new representatives -- so the law is a finite tower of linear solves rather than a census. | MEASURED | LIVE |
+| K.coding.chirality_was_the_seventh_duplication | The O lane's chirality result re-derived a banked S-lane theorem: the doublet/orbit-count difference IS chirality, which S059 already banks. It was the session's seventh duplication and was caught only when the word was first grepped. | PROVED | LIVE |
+| K.coding.even_split_is_a_last_octave_statement | The even-split law is not a bounded-depth statement: at high mass the digit system alone forces it one octave before the top, and at masses 6 and 10 it does not -- the survivors there are exactly the maximally clustered class vectors. | MEASURED | LIVE |
+| K.coding.even_split_law_survived_its_own_falsifier | The even-split law was probed rather than promoted: a targeted search over exactly what it forbids found 0 of 1,428,051 shadows at h = 32 against about 6,219 expected at the control rate, and 0 of 880,235 at h = 64 against about 977. | MEASURED | LIVE |
+| K.coding.every_member_has_a_colliding_pair | The column map is never injective on the shadow: every member has a colliding pair Psi(e_u) = Psi(e_v), always of the same parity, and on 256 of 656 that collision is a THIRD independent syzygy beyond the two already known. | MEASURED | LIVE |
 | K.coding.fifth_family_agrees_across_classifications | The misaligned members at h = 64 ARE the fifth family found by the parity classification: two independent routes -- the parity classification and the antipodal fold -- agree on the one object born at that conductor. | MEASURED | LIVE |
 | K.coding.no_single_reflection_is_bounded_alone | No single reflection equation bounds the odd-odd depth: each of the three reaches past its own phase level on 90k deep pairs per conductor, while the JOINT matching depth peaks at 13 of 16 and 10 of 32. The even-split law is a statement about the conjunction. | MEASURED | LIVE |
+| K.coding.the_antipode_is_invisible_to_even_invariants | No instrument in the radial chart can see the antipode: every isometry-invariant function is even while the antipode class is odd, det mod 2 is permutation-invariant so no determinantal certificate sees it, and valuations are automorphism-invariant. | PROVED | LIVE |
 | K.coding.two_coordinate_systems_are_one_equation | The corpus's two coordinate systems -- parity halves and the antipodal fold -- are one equation: the fold equation is Newton's identity for the core, and its odd part is exactly the proportionality of the core's parity halves. | PROVED | LIVE |
 | K.coding.two_retractions_inside_the_arc | Two claims of this arc were withdrawn by their own author: the size-6 cores and collision alternative were a pairing artefact (the decomposition law had paired antipodes only within one sign circle), and a finite reduction to conductor 16 failed because the wrap is not fold data. | PROVED | LIVE |
 
@@ -211,6 +236,7 @@
 
 | id | statement | status | standing |
 |---|---|---|---|
+| K.coding.olane_tiv_is_not_the_corpus_tiv | The O lane's antipode symmetry is NOT the corpus's TIV. The normative statement puts TIV's seat in the sign word -- the datum quantified over -- while the O lane's object is a symmetry of the shadow; no identification is established. | PROVED | LIVE |
 | K.coding.safety3_and_tiv_are_one_integer | Safety(3) and TIV are the same integer read at two primes: safety is a condition on the Witt components at 2, TIV the same object at an odd prime, and the certificate is the per-shape, per-conductor check that p does not divide N(e_3(T)/2). | DERIV | LIVE |
 | K.complexity.tiv_in_np | TIV is in NP — the witness is the ternary vector, checked by one evaluation — and cleanness is its negation. | PROVED | LIVE |
 | K.lattice.C0_and_northcott_closed | C_0 evaluates to 2^222.6, which makes Northcott useless here, and the heuristic resting on it is refuted -- but the evaluation is what exposed the real obstruction. | DERIV | REFUTED |
@@ -474,6 +500,7 @@
 | M.balance | sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0 | PROVED | LIVE |
 | M.binomial_ladder | #terms(odd-r equation) = min(ceil(p/2), ceil(j/2)),   #terms(even-r equation) = min(floor(p/2)+1, floor(j/2)+1),   p = \\|A\\| | PROVED | LIVE |
 | M.block2 | e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4 | PROVED | LIVE |
+| M.boolean_fold_identity | e_3(X) = A(z^2) + (1+z) B(z^2)   with   A = e_3(P) + (1+w) e_2(Q) e_1(P),   B = e_1(Q) e_2(P) + (1+w) e_3(Q) | PROVED | LIVE |
 | M.carry_formula | e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2 | PROVED | LIVE |
 | M.census_map | #{bad gamma} = \\|Phi(F_j)\\|, Phi(T) = (-1)^j e_{j+1}(T) | PROVED | LIVE |
 | M.chebyshev_failure | phase = the failure of Chebyshev's T_3 for a sum, mod 4;   dark = the same, mod 8 | PROVED | LIVE |
@@ -495,6 +522,7 @@
 | M.fulllike_safety | on p_2(U) = 0:  3 e_3(U) = sigma_3(e_1 U) + e_1(U)^3/2,  and with e_1(U) = (1+i)G,  e_3(U) = 0  <=>  sigma_3(G) = G^3  <=>  w(G) = 0   over Z | PROVED | LIVE |
 | M.generic_born_bound | halves of even size with v(e_1(A)), v(e_1(B)) >= 2   =>   v(e3bar(T)) <= h+5 | PROVED | LIVE |
 | M.half_line_theorem | e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T | PROVED | LIVE |
+| M.half_turn_locus | S + h/2 = S   <=>   v(e_1(S)) = h/2   <=>   the colliding pair sits at h/2  --  one set, 240 members at h = 32 | MEASURED | LIVE |
 | M.halves_classification | with even halves, either one half has an odd number of odd elements (min(alpha,beta) = 1, v(e_1) = 2), or one half is: empty, a class mod 2 (forcing beta = 1), a cross pair of classes mod 4, or Z/n (padding) | PROVED | LIVE |
 | M.halves_ge_3 | \\|A\\| >= 3  and  \\|B\\| >= 3,   for an exact zero at rung 3 | PROVED | LIVE |
 | M.harmonic_form | with a = (P,Q), P = a'+a'', N = P^2 + w'Q^2:   gamma(a)_e = N + [P sigma_3'(P) + w' sigma_3'(Q)(P + y'Q)]/N,   gamma(a)_o = [Q sigma_3'(P) + P sigma_3'(Q) + w'(P+Q) sigma_3'(Q)]/N,   e_2(A) = (E_2' + a'a'',  a'a'') | PROVED | LIVE |
@@ -504,8 +532,10 @@
 | M.kill_depth | kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  so  d*(S) = max_b kd(b) = max{d : t in im A + (z^d)} | PROVED | LIVE |
 | M.ladder_levels | e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t | PROVED | LIVE |
 | M.leaf_decomposition | e_3(T) = sum_{j < h/4} zeta^j * C_j,    phase  <=>  every C_j is even | PROVED | LIVE |
+| M.level_below_criterion | phase at conductor 2h  <=>  A = B = 0  mod w^{h/2}   -- two record conditions ONE OCTAVE DOWN | PROVED | LIVE |
 | M.lift_operator_kernel | L = (1 + e_2)*( ) + (1 + sigma_3) + e_1*F,   sigma_3(w) = w + w^2 + w^3,   L(e_1) = e_3 = 0 | PROVED | LIVE |
 | M.lift_subcase_mass2 | both odd-odd halves lifts of the same parity  =>  mass 2 | PROVED | LIVE |
+| M.localization_theorem | digit_i = #{ triples of T : (a+b+c mod 2h) contains i bitwise } mod 2,   and it depends ONLY on the occupancy of the residue classes mod 2^{bitlen(i)} | PROVED | LIVE |
 | M.mean_identity | (1/h) * sum_tau \\|e_1(T)\\|_tau^2 = \\|T\\|,  exactly | PROVED | LIVE |
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE |
 | M.newton_e3_criterion | e_3(T) = 0  <=>  2*sigma_3(f) = f*(3*p_2 - f^2),   f = e_1(T) | PROVED | LIVE |
@@ -513,16 +543,20 @@
 | M.norm_vanishing | e(x) e(-x) = P(x^2) | PROVED | LIVE |
 | M.odd_depth_theorem | v(e_1(S)) = 2k+1 with k >= 1   =>   v(e3bar(S)) <= 2k+2;   so a phase member has v(e_1) even or 1 | PROVED | LIVE |
 | M.odd_odd_mass_law | m >= 2   <=>   \\|A\\| = \\|B\\| = 1 mod 4     (digit 1 of E_2 is C(\\|B\\|,2)) | PROVED | LIVE |
+| M.one_octave_closed_form | [xbar^s] fold(z^d Psi(e_u)) = sum_{j subset d} ( e2bar[s-u-j] + e1bar[s-2u-j] ) + [(s-3u) mod g submask d];   [xbar^s] fold(z^d t) = sum_{j subset d} tbar[s-j] | PROVED | LIVE |
 | M.one_surviving_term | e_63(T) = +- h_63(T) mod 2 at the prize instance | PROVED | LIVE |
 | M.pair_equations | (i) e_3(A) = -y*a*e_2(B);   (ii) e_2(A)*b = -y*e_3(B),   a = e_1(A), b = e_1(B), y = zeta^2 | PROVED | LIVE |
 | M.pair_quarter_affine | e_3(S) = e_3(S_0) + W * z^2 * cbar_1 * F(delta)     -- exactly affine | PROVED | LIVE |
 | M.peeling | e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F) | PROVED | LIVE |
 | M.pencil_realization | a monomial pencil's bad set is exactly the set of distinct e_j values on the complement | PROVED | LIVE |
+| M.phase_transformed | phase  <=>  v(e3bar(T)) >= h  <=>  for every j < h, the number of triples of T whose sum mod 2h contains j BITWISE is even | PROVED | LIVE |
 | M.point_theorem | an odd set with e_2 = 0 is a POINT;   hence one even point \\| an odd set is never phase at mass >= 6 | PROVED | LIVE |
 | M.prime_choice_principle | safety(3)  <=  no phase word vanishes at ONE fixed prime ideal | PROVED | LIVE |
 | M.pure_fibre_dichotomy | v(e_1(S)) = h/2   <=>   S is a pure fibre set Pbar \\| (Pbar + h/2);   otherwise v(e_1) < h/2, the antipodal-law regime | PROVED | LIVE |
 | M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE |
+| M.record_vector_fold | e_k(X) = A_k(z^2) + (1+z) B_k(z^2) for k = 1,2,3 with   A_1 = e1bar(U), B_1 = e1bar(V);   A_2 = e2bar(U) + (1+w) e2bar(V), B_2 = e1bar(U) e1bar(V);   A_3 = e3bar(U) + (1+w) e2bar(V) e1bar(U), B_3 = e1bar(V) e2bar(U) + (1+w) e3bar(V) | PROVED | LIVE |
 | M.reflection_system | (C) gamma(a) = y gamma(b);   (Ro) E_2'_B = N_A + gamma(a)_o;   (Re) E_2'_A + E_2'_B = gamma(a)_e + N_A + y' N_B;   hence  E_2'_A = y'(N_B + gamma(b)_o) | PROVED | LIVE |
+| M.resonance_law | the untwisted probe fires  <=>  v(e_1(S)) = h/2  <=>  S + h/2 = S | MEASURED | LIVE |
 | M.rung_split | e_j(T) = (E_j) + zeta*(O_j),   T = 2A \\| (2B+1),  y = zeta^2;  (E_j) = sum_{r = j mod 2} y^{(j-r)/2} e_r(A) e_{j-r}(B),  (O_j) = sum_{r != j mod 2} y^{(j-r-1)/2} e_r(A) e_{j-r}(B) | PROVED | LIVE |
 | M.safety2 | e_2(T) != 0   for every T with \\|T\\| >= 2 | PROVED | LIVE |
 | M.safety3 | e_3(T) != 0   for every pair-free T subset Z/2h with \\|T\\| >= 3,  h = 2^m >= 4 | PROVED | LIVE |
@@ -536,6 +570,7 @@
 | M.three_adic_unit_law | every phase word has e_3 not in p_3      [FALSE] | CONJ | REFUTED |
 | M.three_term_law | a_k / 2 = m_k / 2 + wrap_k + L(epsilonhat)_k | PROVED | LIVE |
 | M.triple_angle | e_3 = (1 - i) * (sigma_3(mu) - mu^3) / 3 | PROVED | LIVE |
+| M.v_e1_spectrum | v(e_1) spectrum on the full h = 32 census:  {2:256, 4:64, 8:96, 16:240} | MEASURED | LIVE |
 | M.witt_dictionary | with w(T) = sum_t [zeta^t]:   e_1 = x_0,  e_2 = -x_1,  e_3 = x_3 - x_0 x_1,  e_4 = x_0 x_3 - x_2   in Witt components;   phase <=> x_3 = x_0 x_1 mod 2,   dark <=> mod 4 | PROVED | LIVE |
 | M.wrap_law | P_T - N = ((1+w)^h - 1) Q,   with wrap_k = Q_k mod 2:  the wrap is the carry QUOTIENT between the integer triple moments (Newton over Z) and the mod-h triple moments | PROVED | LIVE |
 
@@ -544,6 +579,7 @@
 | id | statement | status | standing |
 |---|---|---|---|
 | K.combinatorics.416A_is_lam_leung | The even-pencil kill is Lam-Leung: e_j(T) is a sum of C(m,j) roots of unity of order 2^k, and the prime-power structure theorem gives the exact counting identity N_s = N_{s+n/2}. That is pair-free support stated with no q at all. | PROVED | LIVE |
+| K.combinatorics.one_transform_not_several | The corpus's ruler, its Pascal-Lucas machinery, the rung equations read as up-set parities, and 'every readout is the unitriangular binomial transform' are ONE transform, and it is the Boolean one -- there is no QFT in characteristic two to be had. | PROVED | LIVE |
 | K.padic.mod_2_is_the_condition_not_an_approximation | The rung-a condition IS 'e_j = 0 mod 2' in Z[zeta_{2^a}], because v(2) = 2^{a-1} is exactly the demanded valuation. Working mod 2 is not a leading-order approximation — it is the condition, and everything derived at that precision is an identity. | PROVED | LIVE |
 
 ## `O.eps_ca` — the correlated-agreement error eps_ca
@@ -579,6 +615,12 @@
 - **of** ['F'] → a probability; 2^-128 in the application
 - definition: `FORMAL` at `bfc20210`
 
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.epsilon_is_symplectic | beta(x, f) = b_0(f) + b_0(1);   rank beta = 2 and \\|rad beta\\| = \\|K_g\\|/4 at every conductor, kappa-independent | MEASURED | LIVE |
+
 ## `O.escape_depth` — the escape depth d*
 
 - **of** ['S'] → d* = max_b v(e_3) - h: how far past the conductor the kill target survives. Safety(3) is d* < h on phase shadows of mass >= 6
@@ -598,6 +640,7 @@
 | M.kill_depth | kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  so  d*(S) = max_b kd(b) = max{d : t in im A + (z^d)} | PROVED | LIVE |
 | M.lift_doubling | d*(2S) = d*(2S+1) = 2*d*(S),   word by word | PROVED | LIVE |
 | M.odd_shallow_gaps | no image element has valuation 0, 1, 3, 5 or 7 | MEASURED | LIVE |
+| M.one_octave | (ONE OCTAVE)  for every phase member there is a d < h/2 with fold(z^d A) having a ZERO ROW where fold(z^d t) is 1 | CONJ | UNVERIFIED |
 | M.padding_born_bound | d* <= 5 on every padding,  with the rule d* = 0/3/5 (4 for mono-parity Bbar) from three bits of Bbar | PROVED | LIVE |
 | M.pair_hosts | Z/16 has 16 pair-hosts (class mod 2 \\| four points), Z/32 has 32, all lifts of them;   a host is an odd set Z = X \\| {m} with gamma(z) = eta^m (z + eta^m)^2 / z, a shifted spine | PROVED | LIVE |
 | M.sign_word_operator | over Z[eta]:  e_3(T) = Ecal + zeta*Ocal  with Ecal = x_3(a) + a E_2, Ocal = eta x_3(b) + b E_2;   dark <=> both = 0 mod 4;   signs enter as 2L with L_Ecal, L_Ocal explicit in the flips | PROVED | LIVE |
@@ -786,6 +829,31 @@
 |---|---|---|---|
 | K.coding.gamma_is_gauge_on_words_and_a_dial_on_configurations | The challenge parameter gamma is gauge on words -- unobservable -- and a dial on configurations. The mixture IS the finding, not a defect in the measurement. | MEASURED | LIVE |
 
+## `O.one_octave` — the (ONE OCTAVE) certificate
+
+- **of** ['S'] → a witness (s, d) with d < h/2 such that fold(z^d A) has a zero row where fold(z^d t) is 1; equivalently the firing set of the twisted probes
+- **NOT** NOT a proof of safety -- it is a CONJECTURE verified on 656 + 44 + 32 members, and clearing it is necessary, never sufficient
+- definition: `FORMAL` at `c426586`
+- kin: O.kill_target, O.escape_depth
+
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.echo_does_not_recurse | the folded system is NOT a smaller member's system (0/40), so (ONE OCTAVE) is FLAT, not inductive;   the second octave is strictly worse, 656 -> 640 | MEASURED | TERMINAL |
+| M.isometry_invariance | darkness is invariant under the full isometry group Z/h semidirect (Z/h)^x;   t(aS) + sigma_a(t(S)) in im A(aS)  and  t(S+r) + rho_{3r}(t(S)) in im A(S+r);   so S is dark <=> aS + r is dark | MEASURED | LIVE |
+| M.one_octave | (ONE OCTAVE)  for every phase member there is a d < h/2 with fold(z^d A) having a ZERO ROW where fold(z^d t) is 1 | CONJ | UNVERIFIED |
+| M.one_octave_closed_form | [xbar^s] fold(z^d Psi(e_u)) = sum_{j subset d} ( e2bar[s-u-j] + e1bar[s-2u-j] ) + [(s-3u) mod g submask d];   [xbar^s] fold(z^d t) = sum_{j subset d} tbar[s-j] | PROVED | LIVE |
+| M.resonance_law | the untwisted probe fires  <=>  v(e_1(S)) = h/2  <=>  S + h/2 = S | MEASURED | LIVE |
+| M.syzygy_kernel | ker A = ker Psi  intersect  F_2^S | PROVED | LIVE |
+| M.tritone_identity | (1 + x^{h/4})^2 = 1 + x^{h/2} = ker(fold);   with i = x^{h/4}, 1+i is the ramified prime of Z[i] | PROVED | LIVE |
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.coding.certificate_blindness_is_correct | The certificate's blindness within an isometry orbit is correct, not a gap: darkness is constant on orbits, so a certificate need not distinguish within one. (ONE OCTAVE) has no known blind spot that matters. | DERIV | LIVE |
+
 ## `O.rho_sigma` — the residual rho_sigma(p-nonzero)
 
 - **of** ['p', 'n'] → a single real number: the whole arithmetic residual of the safety half
@@ -875,6 +943,17 @@
 - definition: `FORMAL` at `44d971d`
 - kin: O.T, O.antipodal_deficiency — separation: delta = |S| - 2k counts the shadow points whose antipode is missing
 
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.anf_degree_law | deg ANF(1_S) = kappa - 1 exactly;   a_{(1...1)} = \\|S\\| mod 2,   and a_{hat b} = \\|S intersect {x_b = 0}\\| mod 2 =: p_b | PROVED | LIVE |
+| M.even_split_law_parity | p_0 = 0 on every phase member: n_0 = \\|S intersect evens\\| is EVEN, hence n_1 is even too -- both parity halves of a phase member have even size | MEASURED | LIVE |
+| M.pairfree_class_cap | pair-freeness caps every depth-t class count at 2^{kappa - t} | PROVED | LIVE |
+| M.shadow_sign_word | T <-> (S, sigma) with S subset F_2^kappa the shadow and sigma : S -> F_2 the sign word,  a = s + h*sigma(s);   pair-freeness = sigma being single-valued;   equivalently the top-bit derivative D_h 1_T = 1_T + 1_{T+h} is the cylinder 1_{pi^{-1}(S)} | PROVED | LIVE |
+| M.top_layer_law | every phase member has p_b = 0 for all b <= kappa - 3: the top ANF layer is supported on the two monomials omitting the TOP TWO variables | MEASURED | LIVE |
+| M.ultrametric_energy | Delta(S) = sum_{i<j} 2^{v_2(a_i - a_j)} = v( prod_{i<j} (y^{a_i} + y^{a_j}) ),   with the closed form  Delta(S) = C(m,2) + sum_{t>=1} 2^{t-1} sum_{c in Z/2^t} C(n_c^{(t)}, 2) | PROVED | LIVE |
+
 ## `O.spine_defect` — the spine defect gamma(x) = x^2 + sigma_3(x)/x
 
 - **of** ['x'] → a ring element measuring how far x is from the spine; darkness is E_2 matching BOTH spine defects, one twisted by y
@@ -895,6 +974,21 @@
 | M.reflection_system | (C) gamma(a) = y gamma(b);   (Ro) E_2'_B = N_A + gamma(a)_o;   (Re) E_2'_A + E_2'_B = gamma(a)_e + N_A + y' N_B;   hence  E_2'_A = y'(N_B + gamma(b)_o) | PROVED | LIVE |
 | M.smallest_born_object | halves A = [0,n), B = {q, q+g}:   v(Ocal) = n-2+g  (phase <=> g >= 2),   v(Ecal) = n-1+v(1 + u*y^c),  u = sigma_3(w)/w,  c = 2q+g+1;   hence d* = 0/5/4 for g = 2/4/>=8 | PROVED | LIVE |
 
+## `O.spine_group` — the spine group K_g
+
+- **of** ['g'] → {f in R_g^x : sigma_3(f) = f^3} = <x> x E_g, with E_g elementary abelian of rank 2(kappa-2) for g >= 8 (g = 4 exceptional, rank 1). Census residues 0, 8, 48, 480, 4032
+- **NOT** NOT the kernel K_n = ker(sigma_3 - 3) of the deep branch -- that is an additive-side object on the units of R_n; the spine group is the solution set of the spine equation and is where the two certificate bits live
+- definition: `FORMAL` at `c426586`
+- kin: O.T, O.e_j — separation: two groups written K in this corpus: the spine group K_g here, and ker(sigma_3 - 3) in the deep branch
+
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.arf_route_closed | b_1 has a NON-ZERO quasilinear part on rad beta from g = 16 up, so it is a SINGULAR form of type (1,s):  no Arf invariant, and the Gauss-sum / Milgram non-vanishing template does not apply | DERIV | TERMINAL |
+| M.epsilon_is_symplectic | beta(x, f) = b_0(f) + b_0(1);   rank beta = 2 and \\|rad beta\\| = \\|K_g\\|/4 at every conductor, kappa-independent | MEASURED | LIVE |
+| M.spine_group_structure | K_g = {f in R_g^x : sigma_3(f) = f^3} = <x> x E_g,   E_g elementary abelian of rank 2(kappa - 2) for g >= 8;   census residues 0, 8, 48, 480, 4032 | PROVED | LIVE |
+
 ## `O.stratum` — the strata of the census (deep, shallow, odd-odd, full-like)
 
 - **of** ['S'] → which of the four named strata a configuration lies in: deep, shallow (min(alpha,beta) = 1), odd-odd, or full-like (p_2 = 0, equivalently delta = 0)
@@ -906,6 +1000,7 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.census_split_656 | 656 = 40 + 40 mono-parity + 576 MIXED;   the banked fold-depth spectrum {1:16, 2:64, 4:576} IS the parity split | PROVED | LIVE |
 | M.halves_classification | with even halves, either one half has an odd number of odd elements (min(alpha,beta) = 1, v(e_1) = 2), or one half is: empty, a class mod 2 (forcing beta = 1), a cross pair of classes mod 4, or Z/n (padding) | PROVED | LIVE |
 | M.pure_fibre_dichotomy | v(e_1(S)) = h/2   <=>   S is a pure fibre set Pbar \\| (Pbar + h/2);   otherwise v(e_1) < h/2, the antipodal-law regime | PROVED | LIVE |
 

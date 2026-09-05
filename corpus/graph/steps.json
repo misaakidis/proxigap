@@ -2957,5 +2957,411 @@
   "via": [
    "C.pair_free"
   ]
+ },
+ {
+  "from": [
+   "M.spine_group_structure"
+  ],
+  "provenance": [
+   {
+    "anchor": "`β(x, f) = b₀(f) + b₀(1)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.epsilon_is_symplectic",
+  "verified_how": "b_0 is a character of the spine group, so its polarization is the pairing against the rotation",
+  "via": [
+   "C.maschke"
+  ]
+ },
+ {
+  "from": [
+   "M.spine_group_structure"
+  ],
+  "provenance": [
+   {
+    "anchor": "**`[X]` The Arf route is closed on this stratum.**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.arf_route_closed",
+  "verified_how": "the quadratic form b_1 is singular on the radical from g = 16, so no Arf invariant exists",
+  "via": [
+   "C.maschke"
+  ]
+ },
+ {
+  "from": [
+   "M.tritone_identity"
+  ],
+  "introduces_hypothesis": "(ONE OCTAVE) itself is a conjecture; this step establishes only its range",
+  "provenance": [
+   {
+    "anchor": "`(1 + x^{h/4})² = 1 + x^{h/2} = ker(fold)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "UNVERIFIED",
+  "to": "M.one_octave",
+  "verified_how": "the kernel of the fold bounds the twist range to one octave, which is what makes the certificate finite",
+  "via": [
+   "C.depth_replaces_frequency"
+  ]
+ },
+ {
+  "from": [
+   "M.one_octave_closed_form"
+  ],
+  "provenance": [
+   {
+    "anchor": "the untwisted probe fires ⟺ `v(e₁(S)) = h/2`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.resonance_law",
+  "verified_how": "evaluating the closed form at d = 0",
+  "via": [
+   "C.depth_replaces_frequency"
+  ]
+ },
+ {
+  "from": [
+   "M.pair_equations"
+  ],
+  "provenance": [
+   {
+    "anchor": "`(E) e₃(A) + y·m_A·e₂(B) = 0` · `(O) e₂(A)·m_B + y·e₃(B) = 0`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.census_split_656",
+  "verified_how": "the pair equations read mod 2 are a GENERATOR: 2^16 + 2^16 work instead of 2^32",
+  "via": [
+   "C.pair_free"
+  ]
+ },
+ {
+  "from": [
+   "M.isometry_invariance"
+  ],
+  "provenance": [
+   {
+    "anchor": "`S + h/2 = S` ⟺ `v(e₁(S)) = h/2` ⟺ the colliding pair sits at `h/2`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.half_turn_locus",
+  "verified_how": "the orbit structure isolates the half-turn-symmetric locus",
+  "via": [
+   "C.gauge_term"
+  ]
+ },
+ {
+  "from": [
+   "M.half_turn_unique"
+  ],
+  "provenance": [
+   {
+    "anchor": "`T ⟷ (S, σ)`, `S ⊆ 𝔽₂^κ` the **shadow**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.shadow_sign_word",
+  "verified_how": "the half-turn being the unique agreement point is what makes the top bit a free sign",
+  "via": [
+   "C.anf_transform"
+  ]
+ },
+ {
+  "from": [
+   "M.anf_is_the_transform"
+  ],
+  "provenance": [
+   {
+    "anchor": "`[Z^j]\\,f = Σ_i f_i\\binom{i}{j} = \\bigoplus_{i ⊇ j} f_i` (Lucas)",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.depth_theorem",
+  "verified_how": "Lucas turns the binomial coefficient into a submask test, which is the Mobius transform",
+  "via": [
+   "C.lucas",
+   "C.anf_transform"
+  ]
+ },
+ {
+  "from": [
+   "M.depth_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "**`v(1+y^d) = 2^{v₂(d)}`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.address_ultrametric",
+  "verified_how": "one line from the factorisation 1 + y^d = (1 + y^odd)^{2^{v_2(d)}}",
+  "via": [
+   "C.lucas",
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.depth_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "number of triples of `T` whose sum (mod `2h`) contains `j` bitwise is even",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.phase_transformed",
+  "verified_how": "the up-set parity of the triple-sum multiset, read at every j < h",
+  "via": [
+   "C.lucas"
+  ]
+ },
+ {
+  "from": [
+   "M.boolean_fold_identity"
+  ],
+  "provenance": [
+   {
+    "anchor": "**THE LEVEL-BELOW CRITERION.** `phase` at conductor `2h` ⟺ `A ≡ B ≡ 0 \\bmod w^{h/2}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.level_below_criterion",
+  "verified_how": "reading even and odd parts of z separately",
+  "via": [
+   "C.fold"
+  ]
+ },
+ {
+  "from": [
+   "M.boolean_fold_identity"
+  ],
+  "provenance": [
+   {
+    "anchor": "**THE RECORD-VECTOR FOLD `[T]`.**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.record_vector_fold",
+  "verified_how": "running the fold on the whole record vector rather than on e_3 alone",
+  "via": [
+   "C.fold",
+   "C.carry_law"
+  ]
+ },
+ {
+  "from": [
+   "M.record_vector_fold"
+  ],
+  "provenance": [
+   {
+    "anchor": "`\\mathrm{digit}_i = \\#\\{\\text{triples of }T : (a{+}b{+}c \\bmod 2h) ⊇ i\\} \\bmod 2`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.localization_theorem",
+  "verified_how": "the digits are the fold iterated, and each level constrains only the classes at that depth",
+  "via": [
+   "C.lucas"
+  ]
+ },
+ {
+  "from": [
+   "M.anf_degree_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "Every phase member has `p_b = 0` for all `b ≤ κ−3`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.top_layer_law",
+  "verified_how": "the degree law pins the top layer; the measurement pins which monomials in it survive",
+  "via": [
+   "C.anf_transform"
+  ]
+ },
+ {
+  "from": [
+   "M.top_layer_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "`p_0 = 0` on every phase member",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.even_split_law_parity",
+  "verified_how": "the bottom-bit instance of the top-layer law",
+  "via": [
+   "C.anf_transform"
+  ]
+ },
+ {
+  "from": [
+   "M.phase_transformed"
+  ],
+  "provenance": [
+   {
+    "anchor": "number of triples of `T` whose sum (mod `2h`) contains `j` bitwise is even",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.escape_digit_law",
+  "verified_how": "the up-set parity of the triple sums is what the integer moment law counts",
+  "via": [
+   "C.lucas",
+   "C.moment_method"
+  ]
+ },
+ {
+  "from": [
+   "M.localization_theorem",
+   "M.pairfree_class_cap"
+  ],
+  "provenance": [
+   {
+    "anchor": "pair-freeness caps **every depth-`t` class count at `2^{κ−t}`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.even_split_law_parity",
+  "verified_how": "the digit system plus the depth-t cap forces the law at mass 14 (0 of 12), though not at masses 6 and 10",
+  "via": [
+   "C.anf_transform",
+   "C.pair_free"
+  ]
+ },
+ {
+  "from": [
+   "M.antipodal_phase_conditions"
+  ],
+  "provenance": [
+   {
+    "anchor": "`S = P ⊔ C`, fibres over `P̄` plus a core that is the law pair",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.antipodal_carry_equation",
+  "verified_how": "the carry equation is the second of the two phase conditions, written for a bare pair",
+  "via": [
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.fold_AIR"
+  ],
+  "provenance": [
+   {
+    "anchor": "the fold AIR `e_k(U²) = e_k² + 2(−1)^k Σ_{i<k}(−1)^i e_i e_{2k−i}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.sextic_kill_target",
+  "verified_how": "expanding the AIR at the sixth record gives the kill target as one sextic",
+  "via": [
+   "C.fold"
+  ]
+ },
+ {
+  "from": [
+   "M.lift_operator_kernel"
+  ],
+  "provenance": [
+   {
+    "anchor": "**The lift operator.** `L = (1+e₂)·( ) + (1+σ₃) + e₁F`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.phase_transformed",
+  "verified_how": "the phase condition IS L(e_1) = 0, which is the up-set parity statement read as an operator kernel",
+  "via": [
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.skeleton_identity"
+  ],
+  "provenance": [
+   {
+    "anchor": "`e₃(S₀) = z²yV³(1+z²)` makes the base member phase at every conductor",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.pair_quarter_affine",
+  "verified_how": "the base member is the affine map's origin, so its closed form fixes the whole family",
+  "via": [
+   "C.coinvariants"
+  ]
  }
 ]

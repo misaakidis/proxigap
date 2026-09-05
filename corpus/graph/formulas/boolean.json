@@ -1,0 +1,771 @@
+{
+ "M.address_ultrametric": {
+  "area": "boolean",
+  "expr": "v(1 + y^d) = 2^{v_2(d)}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "1 + y^d = (1 + y^{odd})^{2^{v_2(d)}} with the odd factor a unit",
+  "kind": "IDENTITY",
+  "payoff": "the depth of a pair IS the 2-adic proximity of its addresses -- one line, and it is the whole address ultrametric",
+  "provenance": [
+   {
+    "anchor": "**`v(1+y^d) = 2^{v₂(d)}`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "d": {
+    "range": "an address difference",
+    "role": "parameter"
+   },
+   "v": {
+    "range": "the valuation",
+    "role": "map"
+   }
+  },
+  "verified_how": "verified kappa = 2..6, every d"
+ },
+ "M.anf_degree_law": {
+  "area": "boolean",
+  "expr": "deg ANF(1_S) = kappa - 1 exactly;   a_{(1...1)} = |S| mod 2,   and a_{hat b} = |S intersect {x_b = 0}| mod 2 =: p_b",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exhaustive at h = 8 and 16, and 656/656 at h = 32. deg <= kappa-1 IS the mass theorem's parity half; deg = kappa-1 iff some bit-slice of S is odd",
+  "kind": "EQUATION",
+  "payoff": "a phase member is a Boolean function of degree exactly kappa-1 -- a hard structural constraint stated in one number",
+  "provenance": [
+   {
+    "anchor": "**The ANF degree is pinned at `κ−1`, at both conductors.**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S_shadow": "O.shadow",
+   "T": "O.T"
+  },
+  "verified_how": "exhaustive at h = 8, 16; 656/656 at h = 32"
+ },
+ "M.anf_is_the_transform": {
+  "area": "boolean",
+  "expr": "the Hadamard butterfly is [[1,1],[1,-1]] = [[1,1],[1,1]] mod 2 -- RANK 1, singular;   the one surviving butterfly is M = [[1,0],[1,1]], and M^{tensor kappa} is the Mobius / ANF transform",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "characteristic two: Maschke fails at p = 2 and the character basis collapses, so there is no QFT",
+  "kind": "IDENTITY",
+  "payoff": "says why every Fourier-shaped attempt in this programme was going to fail, and what replaces it",
+  "provenance": [
+   {
+    "anchor": "*`ANF is the QFT of characteristic two.`*",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "kappa": {
+    "range": "the conductor exponent",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "[T]; elementary"
+ },
+ "M.arf_route_closed": {
+  "area": "boolean",
+  "expr": "b_1 has a NON-ZERO quasilinear part on rad beta from g = 16 up, so it is a SINGULAR form of type (1,s):  no Arf invariant, and the Gauss-sum / Milgram non-vanishing template does not apply",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the packet stratum, g >= 16. True and closed: it answers a banked open task in the negative",
+  "kind": "EQUATION",
+  "payoff": "closes a route by showing the invariant does not exist, which is stronger than failing to find it",
+  "provenance": [
+   {
+    "anchor": "**`[X]` The Arf route is closed on this stratum.**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "TERMINAL",
+  "status": "DERIV",
+  "symbols": {
+   "K_g": "O.spine_group"
+  },
+  "verified_how": "derived from the quasilinear part of b_1 on the radical; harness experiments/o009",
+  "why_closed": "the second Arf-type programme to come back degenerate; there is no invariant to compute, so the route is not blocked but absent"
+ },
+ "M.boolean_fold_identity": {
+  "area": "boolean",
+  "canonical": true,
+  "expr": "e_3(X) = A(z^2) + (1+z) B(z^2)   with   A = e_3(P) + (1+w) e_2(Q) e_1(P),   B = e_1(Q) e_2(P) + (1+w) e_3(Q)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "P the evens halved, Q the odds halved; a point is the product of its set bits, and the bottom bit factors out. P and Q are themselves pair-free in Z/h",
+  "kind": "IDENTITY",
+  "payoff": "the descent, in one identity and with no ring decomposition and no lift bits",
+  "provenance": [
+   {
+    "anchor": "`e₃(X) = A(z²) + (1+z)·B(z²)` with",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "verified exactly at kappa = 2,3,4 over 1200 configurations, zero failures"
+ },
+ "M.census_split_656": {
+  "area": "boolean",
+  "expr": "656 = 40 + 40 mono-parity + 576 MIXED;   the banked fold-depth spectrum {1:16, 2:64, 4:576} IS the parity split",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the full h = 32 census, generated in under a minute from the parity-pincer generator and verified six ways",
+  "kind": "EQUATION",
+  "payoff": "identifies a spectrum that had been an observed table with the parity split, and names the 576 mixed members as the open domain",
+  "provenance": [
+   {
+    "anchor": "`656 = 40 + 40` mono-parity `+ 576` **mixed**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "O_stratum": "O.stratum",
+   "S": "O.T"
+  },
+  "verified_how": "[T]; harness experiments/o016_census32.py, verified six ways including a banked full-census figure reproduced to the member"
+ },
+ "M.depth_theorem": {
+  "area": "boolean",
+  "canonical": true,
+  "expr": "in R = F_2[Z]/(Z^N):   [Z^j] f = sum_i f_i C(i,j) = XOR_{i superset j} f_i   (Lucas),   so   v(f) = min{ j : the up-set parity of j is odd }",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "N = 2^v; depth is the index of the lowest surviving Mobius coefficient",
+  "kind": "IDENTITY",
+  "payoff": "identifies the corpus's ruler, its Pascal/Lucas machinery, the rung equations and 'every readout is the unitriangular binomial transform' as ONE transform, and it is the Boolean one",
+  "provenance": [
+   {
+    "anchor": "`[Z^j]\\,f = Σ_i f_i\\binom{i}{j} = \\bigoplus_{i ⊇ j} f_i` (Lucas)",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "f": {
+    "range": "any element of R",
+    "role": "ring element"
+   },
+   "v": {
+    "range": "the valuation",
+    "role": "map"
+   }
+  },
+  "verified_how": "verified against the binomial expansion at N = 8, 16, 32"
+ },
+ "M.echo_does_not_recurse": {
+  "area": "boolean",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.one_octave"
+   }
+  ],
+  "expr": "the folded system is NOT a smaller member's system (0/40), so (ONE OCTAVE) is FLAT, not inductive;   the second octave is strictly worse, 656 -> 640",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "0 of 40 at h = 16. True and closed: it says an induction that looked available is not there",
+  "kind": "EQUATION",
+  "payoff": "saves the next reader from attempting the obvious recursion, and explains a routing decision elsewhere in the corpus",
+  "provenance": [
+   {
+    "anchor": "**`[X]` The echo does not recurse**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "TERMINAL",
+  "status": "MEASURED",
+  "symbols": {
+   "one_octave": "O.one_octave"
+  },
+  "verified_how": "measured 0/40; the second-octave count is 640 against 656",
+  "why_closed": "the natural induction is absent, which is why the other lanes route their octave inductions through mono-parity lifts and the minority-parity count instead"
+ },
+ "M.epsilon_is_symplectic": {
+  "area": "boolean",
+  "expr": "beta(x, f) = b_0(f) + b_0(1);   rank beta = 2 and |rad beta| = |K_g|/4 at every conductor, kappa-independent",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the kill form's plane on the packet stratum. Partner y = 1 + z^{g-1} (universal), rad beta intersect <x> = <x^2>",
+  "kind": "IDENTITY",
+  "payoff": "identifies SAFETY.md section 5's epsilon certificate as the symplectic pairing against the one-step rotation -- a certificate that was a recipe becomes a structure",
+  "provenance": [
+   {
+    "anchor": "`β(x, f) = b₀(f) + b₀(1)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "K_g": "O.spine_group",
+   "eps_star": "O.eps_star"
+  },
+  "verified_how": "measured at every conductor tested and kappa-independent; harnesses experiments/o008-o009"
+ },
+ "M.even_split_law_parity": {
+  "area": "boolean",
+  "expr": "p_0 = 0 on every phase member: n_0 = |S intersect evens| is EVEN, hence n_1 is even too -- both parity halves of a phase member have even size",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the bottom-bit instance of the top-layer law. NOT the same statement as the QUANTITATIVE even-split law, which bounds the escape depth when v(e_1(S)) = 1; that one is the depth form of the case this one forbids",
+  "kind": "EQUATION",
+  "payoff": "halves the quantifier of the minority-count induction, and re-prices one banked kill as vacuous",
+  "provenance": [
+   {
+    "anchor": "`p_0 = 0` on every phase member",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "S_shadow": "O.shadow",
+   "T": "O.T"
+  },
+  "verified_how": "exhaustive at h = 8, 16; falsifier run at 32 and 64 with the control rate priced beside it, 0 found against 6219 and 977 expected"
+ },
+ "M.half_turn_locus": {
+  "area": "boolean",
+  "expr": "S + h/2 = S   <=>   v(e_1(S)) = h/2   <=>   the colliding pair sits at h/2  --  one set, 240 members at h = 32",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "of those 240, 128 are chiral and 112 achiral; all 416 non-symmetric members are achiral",
+  "kind": "EQUATION",
+  "payoff": "the chirality doublets live entirely here, so the whole chirality question is a statement about one locus of 240",
+  "provenance": [
+   {
+    "anchor": "`S + h/2 = S` ⟺ `v(e₁(S)) = h/2` ⟺ the colliding pair sits at `h/2`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "S": "O.T",
+   "e_1": "O.e_j"
+  },
+  "verified_how": "measured 656/656 at h = 32"
+ },
+ "M.half_turn_unique": {
+  "area": "boolean",
+  "expr": "{ a : x + a = x XOR a for all x } = {0, h},   h = 2^kappa",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the domain carries TWO group laws -- cyclic Z/2^{kappa+1} (which the triple sum uses) and Boolean F_2^{kappa+1} (which ANF uses). The half-turn is the unique nontrivial element on which they agree",
+  "kind": "EQUATION",
+  "payoff": "explains why the corpus's split into phase (support only) and kill (signs) is forced: phase is Boolean-invariant and the kill is not",
+  "provenance": [
+   {
+    "anchor": "`\\{a : x{+}a = x ⊕ a \\text{ for all } x\\} = \\{0, h\\}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "h": {
+    "range": "h = 2^kappa",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "verified kappa = 1..6; harness experiments/o001_boolean_chart.py"
+ },
+ "M.isometry_invariance": {
+  "area": "boolean",
+  "expr": "darkness is invariant under the full isometry group Z/h semidirect (Z/h)^x;   t(aS) + sigma_a(t(S)) in im A(aS)  and  t(S+r) + rho_{3r}(t(S)) in im A(S+r);   so S is dark <=> aS + r is dark",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "656/656 at h = 32, every tested a and r. The target is NOT equivariant -- the discrepancy is a gauge term in the image",
+  "kind": "EQUATION",
+  "payoff": "a certificate need not distinguish within an orbit, so the search space is 16 orbit representatives rather than 656 members",
+  "provenance": [
+   {
+    "anchor": "**Darkness is invariant under the full isometry group**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "S": "O.T",
+   "one_octave": "O.one_octave"
+  },
+  "verified_how": "measured 656/656; harnesses experiments/o013, o022-o024"
+ },
+ "M.level_below_criterion": {
+  "area": "boolean",
+  "expr": "phase at conductor 2h  <=>  A = B = 0  mod w^{h/2}   -- two record conditions ONE OCTAVE DOWN",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "from the Boolean fold identity, reading even and odd parts of z separately. It is literally the same problem one level below",
+  "kind": "EQUATION",
+  "payoff": "makes the whole question self-similar, which is what every later descent runs on",
+  "provenance": [
+   {
+    "anchor": "**THE LEVEL-BELOW CRITERION.** `phase` at conductor `2h` ⟺ `A ≡ B ≡ 0 \\bmod w^{h/2}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "verified on 6000 configurations at kappa = 3,4, zero failures"
+ },
+ "M.localization_theorem": {
+  "area": "boolean",
+  "expr": "digit_i = #{ triples of T : (a+b+c mod 2h) contains i bitwise } mod 2,   and it depends ONLY on the occupancy of the residue classes mod 2^{bitlen(i)}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "immediate: i < 2^t constrains only bits < t, and a sum's bits below t depend only on the summands mod 2^t",
+  "kind": "IDENTITY",
+  "payoff": "the digits climb the 2-adic tree one level per bit of i: digit 0 reads the mass, digits < 2 the parity split, digits < 2^t the tree at depth t",
+  "provenance": [
+   {
+    "anchor": "`\\mathrm{digit}_i = \\#\\{\\text{triples of }T : (a{+}b{+}c \\bmod 2h) ⊇ i\\} \\bmod 2`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "verified on 2700 checks at kappa = 3,4,5"
+ },
+ "M.one_octave": {
+  "area": "boolean",
+  "expr": "(ONE OCTAVE)  for every phase member there is a d < h/2 with fold(z^d A) having a ZERO ROW where fold(z^d t) is 1",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "verified 4/4, 40/40, 656/656, 32/32 at h = 8, 16, 32, 64 -- exactly one fold, kappa-independent. NOT PROVED, and clearing it is necessary, never sufficient for safety",
+  "kind": "EQUATION",
+  "payoff": "would be the whole of safety(3) on the measured habitat with no search in it: m-1 independent conditions on h/2 coordinates over 16 orbit representatives",
+  "provenance": [
+   {
+    "anchor": "For every phase member there is a `d < h/2` with `fold(z^d·A)` having a **zero row**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "UNVERIFIED",
+  "status": "CONJ",
+  "symbols": {
+   "S": "O.T",
+   "d_star": "O.escape_depth",
+   "one_octave": "O.one_octave"
+  },
+  "verified_how": "none as a proof -- verified on 656 + 44 + 32 members and stated as a conjecture in its own fence"
+ },
+ "M.one_octave_closed_form": {
+  "area": "boolean",
+  "expr": "[xbar^s] fold(z^d Psi(e_u)) = sum_{j subset d} ( e2bar[s-u-j] + e1bar[s-2u-j] ) + [(s-3u) mod g submask d];   [xbar^s] fold(z^d t) = sum_{j subset d} tbar[s-j]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "two convolution sums and one submask test -- NO SEARCH IN IT. The m row-conditions carry only m-1 (the dependency lemma)",
+  "kind": "IDENTITY",
+  "payoff": "turns the certificate from a search into an evaluation",
+  "provenance": [
+   {
+    "anchor": "`[x̄^s] fold(z^d Ψ(e_u)) = Σ_{j⊆d}( ē₂[s−u−j] + ē₁[s−2u−j] ) + [(s−3u) mod g ⊑ d]`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e_j": "O.e_j",
+   "one_octave": "O.one_octave"
+  },
+  "verified_how": "[T]; harnesses experiments/o010-o012"
+ },
+ "M.pairfree_class_cap": {
+  "area": "boolean",
+  "expr": "pair-freeness caps every depth-t class count at 2^{kappa - t}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "a class mod 2^t inside Z/2h holds 2^{kappa+1-t} points forming 2^{kappa-t} antipodal pairs. t = kappa gives back 'the shadow is a set'",
+  "kind": "INEQUALITY",
+  "payoff": "reads the hypothesis at every level of the tree instead of only at the top",
+  "provenance": [
+   {
+    "anchor": "pair-freeness caps **every depth-`t` class count at `2^{κ−t}`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S_shadow": "O.shadow",
+   "T": "O.T"
+  },
+  "verified_how": "[T], one line"
+ },
+ "M.phase_transformed": {
+  "area": "boolean",
+  "expr": "phase  <=>  v(e3bar(T)) >= h  <=>  for every j < h, the number of triples of T whose sum mod 2h contains j BITWISE is even",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "no ring, no valuation -- a statement about 2^kappa parities of triple counts",
+  "kind": "EQUATION",
+  "payoff": "states the phase condition with no algebra in it at all, which is what makes the Boolean chart possible",
+  "provenance": [
+   {
+    "anchor": "number of triples of `T` whose sum (mod `2h`) contains `j` bitwise is even",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "[T]; harness o001_boolean_chart.py"
+ },
+ "M.record_vector_fold": {
+  "area": "boolean",
+  "expr": "e_k(X) = A_k(z^2) + (1+z) B_k(z^2) for k = 1,2,3 with   A_1 = e1bar(U), B_1 = e1bar(V);   A_2 = e2bar(U) + (1+w) e2bar(V), B_2 = e1bar(U) e1bar(V);   A_3 = e3bar(U) + (1+w) e2bar(V) e1bar(U), B_3 = e1bar(V) e2bar(U) + (1+w) e3bar(V)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "U the evens halved, V the odds halved. k = 3 is the Boolean fold identity; k = 1,2 are what CLOSE the recursion",
+  "kind": "RECURRENCE",
+  "payoff": "the digit tower is this one map iterated: at depth t the state is the record vector of the 2^t residue classes, coupled by (1+w) twists",
+  "provenance": [
+   {
+    "anchor": "**THE RECORD-VECTOR FOLD `[T]`.**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "exact; 3600 checks at kappa = 2,3,4, zero failures"
+ },
+ "M.resonance_law": {
+  "area": "boolean",
+  "expr": "the untwisted probe fires  <=>  v(e_1(S)) = h/2  <=>  S + h/2 = S",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "656/656 at h = 32. The half-turn-symmetric locus is one set of 240 members",
+  "kind": "EQUATION",
+  "payoff": "says exactly when the cheapest probe suffices, so the twist is only needed off the symmetric locus",
+  "provenance": [
+   {
+    "anchor": "the untwisted probe fires ⟺ `v(e₁(S)) = h/2`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "S": "O.T",
+   "e_1": "O.e_j",
+   "one_octave": "O.one_octave"
+  },
+  "verified_how": "measured 656/656 on the full h = 32 census"
+ },
+ "M.shadow_sign_word": {
+  "area": "boolean",
+  "canonical": true,
+  "expr": "T <-> (S, sigma) with S subset F_2^kappa the shadow and sigma : S -> F_2 the sign word,  a = s + h*sigma(s);   pair-freeness = sigma being single-valued;   equivalently the top-bit derivative D_h 1_T = 1_T + 1_{T+h} is the cylinder 1_{pi^{-1}(S)}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "T a subset of Z/2h. This is the corpus's 'shadow + sign word' and 'the sign is the top address bit' in one Boolean line",
+  "kind": "IDENTITY",
+  "payoff": "makes a pair-free set literally a partial function, so every later statement can be read as Boolean",
+  "provenance": [
+   {
+    "anchor": "`T ⟷ (S, σ)`, `S ⊆ 𝔽₂^κ` the **shadow**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S_shadow": "O.shadow",
+   "T": "O.T"
+  },
+  "verified_how": "[T]; harness o001_boolean_chart.py"
+ },
+ "M.spine_group_structure": {
+  "area": "boolean",
+  "expr": "K_g = {f in R_g^x : sigma_3(f) = f^3} = <x> x E_g,   E_g elementary abelian of rank 2(kappa - 2) for g >= 8;   census residues 0, 8, 48, 480, 4032",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "g = 4 is exceptional, rank 1. b_0 is a CHARACTER of the group [T]; b_1 is a quadratic form with alternating polarization beta",
+  "kind": "IDENTITY",
+  "payoff": "derives a previously banked census count FROM STRUCTURE rather than from a sweep",
+  "provenance": [
+   {
+    "anchor": "`𝒦_g = {f ∈ R_g^× : σ₃(f) = f³} = ⟨x⟩ × E_g`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "K_g": "O.spine_group",
+   "kappa": {
+    "range": "the conductor exponent",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "the group structure is [T]; the census residues reproduce S041's banked count"
+ },
+ "M.syzygy_kernel": {
+  "area": "boolean",
+  "expr": "ker A = ker Psi  intersect  F_2^S",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Psi is additive, so Psi(e_u) + Psi(e_v) = Psi(x^u + x^v); the syzygies of A are the kernel vectors of Psi supported on S",
+  "kind": "IDENTITY",
+  "payoff": "identifies the sign word's gauge freedom explicitly: b maps to b + ker A",
+  "provenance": [
+   {
+    "anchor": "`ker A = ker Ψ ∩ 𝔽₂^S`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S": "O.T",
+   "one_octave": "O.one_octave"
+  },
+  "verified_how": "[T]; dim ker A in [2,7] reproduced 656/656 with the all-ones and parity syzygies always inside"
+ },
+ "M.top_layer_law": {
+  "area": "boolean",
+  "expr": "every phase member has p_b = 0 for all b <= kappa - 3: the top ANF layer is supported on the two monomials omitting the TOP TWO variables",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exhaustive at h = 8, 16; 400 sampled at h = 32 (399 of one shape, 1 of another)",
+  "kind": "EQUATION",
+  "payoff": "pins the top ANF layer to two monomials, which is what makes the even-split law a corollary",
+  "provenance": [
+   {
+    "anchor": "Every phase member has `p_b = 0` for all `b ≤ κ−3`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "S_shadow": "O.shadow",
+   "T": "O.T"
+  },
+  "verified_how": "exhaustive to h = 16, sampled at 32; nothing downstream may assume it"
+ },
+ "M.tritone_identity": {
+  "area": "boolean",
+  "expr": "(1 + x^{h/4})^2 = 1 + x^{h/2} = ker(fold);   with i = x^{h/4}, 1+i is the ramified prime of Z[i]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "two tritones make an octave, so there are exactly two twist classes",
+  "kind": "IDENTITY",
+  "payoff": "bounds the twist range to exactly one octave, which is why the certificate is finite",
+  "provenance": [
+   {
+    "anchor": "`(1 + x^{h/4})² = 1 + x^{h/2} = ker(fold)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "h": {
+    "range": "h = 2^m",
+    "role": "parameter"
+   },
+   "one_octave": "O.one_octave"
+  },
+  "verified_how": "[T], with prior art at ROUND664"
+ },
+ "M.ultrametric_energy": {
+  "area": "boolean",
+  "expr": "Delta(S) = sum_{i<j} 2^{v_2(a_i - a_j)} = v( prod_{i<j} (y^{a_i} + y^{a_j}) ),   with the closed form  Delta(S) = C(m,2) + sum_{t>=1} 2^{t-1} sum_{c in Z/2^t} C(n_c^{(t)}, 2)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n_c^{(t)} = #{a in S : a = c mod 2^t}. The determinant reading holds until Delta reaches the wall",
+  "kind": "IDENTITY",
+  "payoff": "gives the corpus's '2-adic clustering' a closed form, and it is a COMPLETE invariant of the isometry orbit -- though with no proved relation to darkness, and the earlier lesson applies: an energy resolves a weight, not a digit",
+  "provenance": [
+   {
+    "anchor": "`Δ(S) := Σ_{i<j} 2^{v₂(a_i−a_j)} = v\\big(∏_{i<j}(y^{a_i}+y^{a_j})\\big)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S_shadow": "O.shadow",
+   "T": "O.T"
+  },
+  "verified_how": "both equalities verified on 900 sets at kappa = 3,4,5"
+ },
+ "M.v_e1_spectrum": {
+  "area": "boolean",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.antipodal_law"
+   }
+  ],
+  "expr": "v(e_1) spectrum on the full h = 32 census:  {2:256, 4:64, 8:96, 16:240}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exhaustive on all 656 members",
+  "kind": "EQUATION",
+  "payoff": "the empirical support for the antipodal law's 'v(e_1) is a power of two'",
+  "provenance": [
+   {
+    "anchor": "`v(e₁)` spectrum on the full census: `{2:256, 4:64, 8:96, 16:240}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "S": "O.T",
+   "e_1": "O.e_j"
+  },
+  "verified_how": "exhaustive at h = 32; harness o016_census32.py"
+ }
+}

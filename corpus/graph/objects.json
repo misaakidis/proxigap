@@ -584,6 +584,27 @@
    "returns": "a one-parameter family of words"
   }
  },
+ "O.one_octave": {
+  "defined_at": {
+   "anchor": "For every phase member there is a `d < h/2` with `fold(z^d·A)` having a **zero row**",
+   "commit": "c426586",
+   "date": "2026-09-05",
+   "file": "THE_BOOLEAN_CHART.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.kill_target",
+   "O.escape_depth"
+  ],
+  "name": "the (ONE OCTAVE) certificate",
+  "signature": {
+   "NOT": "NOT a proof of safety -- it is a CONJECTURE verified on 656 + 44 + 32 members, and clearing it is necessary, never sufficient",
+   "of": [
+    "S"
+   ],
+   "returns": "a witness (s, d) with d < h/2 such that fold(z^d A) has a zero row where fold(z^d t) is 1; equivalently the firing set of the twisted probes"
+  }
+ },
  "O.rho_sigma": {
   "defined_at": {
    "commit": "421eb147",
@@ -685,6 +706,28 @@
     "x"
    ],
    "returns": "a ring element measuring how far x is from the spine; darkness is E_2 matching BOTH spine defects, one twisted by y"
+  }
+ },
+ "O.spine_group": {
+  "defined_at": {
+   "anchor": "`𝒦_g = {f ∈ R_g^× : σ₃(f) = f³} = ⟨x⟩ × E_g`",
+   "commit": "c426586",
+   "date": "2026-09-05",
+   "file": "THE_BOOLEAN_CHART.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.T",
+   "O.e_j"
+  ],
+  "name": "the spine group K_g",
+  "separation": "two groups written K in this corpus: the spine group K_g here, and ker(sigma_3 - 3) in the deep branch",
+  "signature": {
+   "NOT": "NOT the kernel K_n = ker(sigma_3 - 3) of the deep branch -- that is an additive-side object on the units of R_n; the spine group is the solution set of the spine equation and is where the two certificate bits live",
+   "of": [
+    "g"
+   ],
+   "returns": "{f in R_g^x : sigma_3(f) = f^3} = <x> x E_g, with E_g elementary abelian of rank 2(kappa-2) for g >= 8 (g = 4 exceptional, rank 1). Census residues 0, 8, 48, 480, 4032"
   }
  },
  "O.stratum": {

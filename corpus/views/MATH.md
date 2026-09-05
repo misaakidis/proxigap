@@ -104,6 +104,41 @@ v(e_2(A)) <= H/2 - 4   for odd pair-free |A| >= 3,   with equality iff A = point
 - verified: section 13, proved; harness experiments/o026g_L2_theorem.py
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.address_ultrametric`
+
+```
+v(1 + y^d) = 2^{v_2(d)}
+```
+- IDENTITY, PROVED
+- holds when: 1 + y^d = (1 + y^{odd})^{2^{v_2(d)}} with the odd factor a unit
+- regimes: G.smooth
+- verified: verified kappa = 2..6, every d
+- derivations: 1 path(s), **1 independent**
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric
+- `c426586` THE_BOOLEAN_CHART.md
+
+### `M.anf_degree_law`
+
+```
+deg ANF(1_S) = kappa - 1 exactly;   a_{(1...1)} = |S| mod 2,   and a_{hat b} = |S intersect {x_b = 0}| mod 2 =: p_b
+```
+- EQUATION, PROVED
+- holds when: exhaustive at h = 8 and 16, and 656/656 at h = 32. deg <= kappa-1 IS the mass theorem's parity half; deg = kappa-1 iff some bit-slice of S is odd
+- regimes: G.smooth
+- verified: exhaustive at h = 8, 16; 656/656 at h = 32
+- `c426586` THE_BOOLEAN_CHART.md
+
+### `M.anf_is_the_transform`
+
+```
+the Hadamard butterfly is [[1,1],[1,-1]] = [[1,1],[1,1]] mod 2 -- RANK 1, singular;   the one surviving butterfly is M = [[1,0],[1,1]], and M^{tensor kappa} is the Mobius / ANF transform
+```
+- IDENTITY, PROVED
+- holds when: characteristic two: Maschke fails at p = 2 and the character basis collapses, so there is no QFT
+- regimes: G.general
+- verified: [T]; elementary
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.anomaly_depth`
 
 ```
@@ -167,6 +202,8 @@ with pbar = w^{n-v} q the carry equation is  sigma_3(q) = q + q^2,   a LINEAR ke
 - holds when: the antipodal / bare-pair branch. A bare-pair member is then pi^{-1}(U) | {r, r+d}: full cosets over circles of Z/(v/2) plus one law pair, and its escape target is again Gamma(U)
 - regimes: G.smooth
 - verified: sections 47-48, 50; harness o026ar_bare_pair_branch.py
+- derivations: 1 path(s), **1 independent**
+  - [M.antipodal_phase_conditions] via C.coinvariants
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 
 ### `M.antipodal_law`
@@ -203,6 +240,19 @@ proximity gaps on the smooth domain are arc geometry, with a sharp gap at the op
 - regimes: G.smooth
 - verified: Theorem 171-A
 - `796fd739` notes/PRIZE_PROOF_ROUND171_20260817.md
+
+### `M.arf_route_closed` — **TERMINAL**
+
+```
+b_1 has a NON-ZERO quasilinear part on rad beta from g = 16 up, so it is a SINGULAR form of type (1,s):  no Arf invariant, and the Gauss-sum / Milgram non-vanishing template does not apply
+```
+- EQUATION, DERIV
+- holds when: the packet stratum, g >= 16. True and closed: it answers a banked open task in the negative
+- regimes: G.smooth
+- verified: derived from the quasilinear part of b_1 on the radical; harness experiments/o009
+- derivations: 1 path(s), **1 independent**
+  - [M.spine_group_structure] via C.maschke
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.balance`
 
@@ -250,6 +300,17 @@ bond dimension of the period state = the ODD part of the period;  RS states have
 - verified: QUANTUM_ALGOS round 1, with a measured cost curve
 - `edbe493d` CRYPTANALYTIC_REACH.md
 
+### `M.boolean_fold_identity`
+
+```
+e_3(X) = A(z^2) + (1+z) B(z^2)   with   A = e_3(P) + (1+w) e_2(Q) e_1(P),   B = e_1(Q) e_2(P) + (1+w) e_3(Q)
+```
+- IDENTITY, PROVED
+- holds when: P the evens halved, Q the odds halved; a point is the product of its set bits, and the bottom bit factors out. P and Q are themselves pair-free in Z/h
+- regimes: G.smooth
+- verified: verified exactly at kappa = 2,3,4 over 1200 configurations, zero failures
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.born_bound_deep`
 
 ```
@@ -259,10 +320,12 @@ d* <= 5 on every mixed deep member;  d* <= 1 with one odd circle;  spectrum {0,1
 - holds when: the deep branch; below w^8 the carry is linear in the circle coordinates
 - regimes: G.smooth
 - verified: sections 46-47; harness o026aq_structure_proof.py
-- derivations: 5 path(s), **1 independent**
-  - [M.fold_square_zero] via C.square_zero_extension,C.coinvariants → [M.circle_carry+M.crossing_is_odd] via C.coinvariants,C.holonomy → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants → [M.structure_theorem+M.lift_plane_V6] via C.holonomy,C.coinvariants
+- derivations: 7 path(s), **1 independent**
+  - [M.fold_square_zero] via C.square_zero_extension,C.coinvariants → [M.circle_carry+M.crossing_is_odd] via C.coinvariants,C.holonomy → [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants → [M.structure_theorem+M.lift_plane_V6] via C.holonomy,C.coinvariants
+  - [M.fold_square_zero] via C.square_zero_extension,C.coinvariants → [M.circle_carry+M.crossing_is_odd] via C.coinvariants,C.holonomy → [M.lift_operator_kernel] via C.frobenius → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants → [M.structure_theorem+M.lift_plane_V6] via C.holonomy,C.coinvariants
   - [M.fold_square_zero] via C.square_zero_extension,C.coinvariants → [M.circle_carry+M.crossing_is_odd] via C.coinvariants,C.holonomy → [M.sign_word_operator] via C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants → [M.structure_theorem+M.lift_plane_V6] via C.holonomy,C.coinvariants
-  - [M.pure_fibre_dichotomy] via C.coinvariants → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants → [M.structure_theorem+M.lift_plane_V6] via C.holonomy,C.coinvariants
+  - [M.pure_fibre_dichotomy] via C.coinvariants → [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants → [M.structure_theorem+M.lift_plane_V6] via C.holonomy,C.coinvariants
+  - [M.pure_fibre_dichotomy] via C.coinvariants → [M.lift_operator_kernel] via C.frobenius → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants → [M.structure_theorem+M.lift_plane_V6] via C.holonomy,C.coinvariants
   - [M.pure_fibre_dichotomy] via C.coinvariants → [M.sign_word_operator] via C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants → [M.structure_theorem+M.lift_plane_V6] via C.holonomy,C.coinvariants
   - [M.kernel_generators+M.generator_carries] via C.coinvariants,C.holonomy
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
@@ -276,8 +339,9 @@ d* <= 5 on every mixed-parity (non-lift) member
 - holds when: measured, not proved in this form: 576/576 at h = 32 and 2852/2852 mixed members of the h = 64 families. On the measured habitat d* = 2^j d*(core) with d*(core) in {0,1,3,4,5}, so d* <= 5h/16
 - regimes: G.smooth
 - verified: exhaustive at h = 32 and on the h = 64 families; the deep and bare-pair branches were later PROVED separately
-- derivations: 3 path(s), **2 independent**
-  - [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth] via C.coinvariants
+- derivations: 4 path(s), **2 independent**
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth] via C.coinvariants
+  - [M.lift_operator_kernel] via C.frobenius → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth] via C.coinvariants
   - [M.sign_word_operator] via C.coinvariants → [M.kill_depth] via C.coinvariants
   - [M.lift_doubling] via C.frobenius
 - `c426586` THE_BOOLEAN_CHART.md
@@ -360,6 +424,20 @@ census <= (1 + N_0(p)) * (a pure domain quantity)
   - [M.pencil_realization] via C.monomial_pencil
   - [M.grain] via C.monomial_pencil
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.census_split_656`
+
+```
+656 = 40 + 40 mono-parity + 576 MIXED;   the banked fold-depth spectrum {1:16, 2:64, 4:576} IS the parity split
+```
+- EQUATION, PROVED
+- holds when: the full h = 32 census, generated in under a minute from the parity-pincer generator and verified six ways
+- regimes: G.smooth
+- verified: [T]; harness experiments/o016_census32.py, verified six ways including a banked full-census figure reproduced to the member
+- derivations: 2 path(s), **1 independent**
+  - [M.rung_split] via C.pair_free → [M.pair_equations] via C.pair_free
+  - [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.pair_equations] via C.pair_free
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.chebyshev_failure`
 
@@ -650,6 +728,19 @@ the Delsarte improvement holds with exact rational dual witnesses at all 98 cell
 - verified: verified at all 98 cells
 - `c3d4df87` corpus/views/ATLAS.md
 
+### `M.depth_theorem`
+
+```
+in R = F_2[Z]/(Z^N):   [Z^j] f = sum_i f_i C(i,j) = XOR_{i superset j} f_i   (Lucas),   so   v(f) = min{ j : the up-set parity of j is odd }
+```
+- IDENTITY, PROVED
+- holds when: N = 2^v; depth is the index of the lowest surviving Mobius coefficient
+- regimes: G.smooth, G.general
+- verified: verified against the binomial expansion at N = 8, 16, 32
+- derivations: 1 path(s), **1 independent**
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.digit1_law`
 
 ```
@@ -782,6 +873,17 @@ V(n,t,q) is a POWER of M,  b ~ 0.63
 - verified: 340, consolidating the Half-A chain 281-340
 - `0ee85491` HANDOFF_COMPLETE_THE_PROOF.md
 
+### `M.echo_does_not_recurse` — **TERMINAL**
+
+```
+the folded system is NOT a smaller member's system (0/40), so (ONE OCTAVE) is FLAT, not inductive;   the second octave is strictly worse, 656 -> 640
+```
+- EQUATION, MEASURED
+- holds when: 0 of 40 at h = 16. True and closed: it says an induction that looked available is not there
+- regimes: G.smooth
+- verified: measured 0/40; the second-octave count is 640 against 656
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.elias_edge`
 
 ```
@@ -815,6 +917,19 @@ eps_mca is exactly alphabet-invariant
 - verified: Theorem R-A, from LANDING Thm 4.7
 - `bb0c32ef` notes/PRIZE_PROOF_ROUND76_20260815.md
 
+### `M.epsilon_is_symplectic`
+
+```
+beta(x, f) = b_0(f) + b_0(1);   rank beta = 2 and |rad beta| = |K_g|/4 at every conductor, kappa-independent
+```
+- IDENTITY, MEASURED
+- holds when: the kill form's plane on the packet stratum. Partner y = 1 + z^{g-1} (universal), rad beta intersect <x> = <x^2>
+- regimes: G.smooth
+- verified: measured at every conductor tested and kappa-independent; harnesses experiments/o008-o009
+- derivations: 1 path(s), **1 independent**
+  - [M.spine_group_structure] via C.maschke
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.escape_digit_law`
 
 ```
@@ -824,6 +939,9 @@ in Z[x]/(x^h + 1) with w = x - 1:  e_3(T) = sum_k a_k w^k has v_pi = min_k (k + 
 - holds when: m_k the digits of e_3(T) in the group ring (Z/4)[x]/(x^{2h} - 1), where the fold IS a ring homomorphism. m_0..m_5 are lift-independent 4-fold data -- the ANGULAR carry
 - regimes: G.smooth
 - verified: section 38, proved; harness experiments/o026af_escape_digit_law.py
+- derivations: 2 path(s), **1 independent**
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method
+  - [M.lift_operator_kernel] via C.frobenius → [M.phase_transformed] via C.lucas,C.moment_method
 - `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.esseen_identity`
@@ -863,6 +981,20 @@ v(e_1(S)) = 1   =>   v(e3bar(S)) <= h-5,   i.e. odd-odd matching depth m <= n-3 
 - holds when: exhaustive at h <= 32. The mechanism: the two reflection defects are never both 2-periodic. Was a corollary of L1 + L2 until L1 was refuted; it is [M] again
 - regimes: G.smooth
 - verified: exhaustive at h <= 32; max matching depth 13 < 16 in the sample. Harness o026q_odd_depth_law.py
+- `c426586` THE_BOOLEAN_CHART.md
+
+### `M.even_split_law_parity`
+
+```
+p_0 = 0 on every phase member: n_0 = |S intersect evens| is EVEN, hence n_1 is even too -- both parity halves of a phase member have even size
+```
+- EQUATION, MEASURED
+- holds when: the bottom-bit instance of the top-layer law. NOT the same statement as the QUANTITATIVE even-split law, which bounds the escape depth when v(e_1(S)) = 1; that one is the depth form of the case this one forbids
+- regimes: G.smooth
+- verified: exhaustive at h = 8, 16; falsifier run at 32 and 64 with the control rate priced beside it, 0 found against 6219 and 977 expected
+- derivations: 2 path(s), **1 independent**
+  - [M.anf_degree_law] via C.anf_transform → [M.top_layer_law] via C.anf_transform
+  - [M.boolean_fold_identity] via C.fold,C.carry_law → [M.record_vector_fold] via C.lucas → [M.localization_theorem+M.pairfree_class_cap] via C.anf_transform,C.pair_free
 - `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.exc_bound`
@@ -1253,6 +1385,30 @@ e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T
 - verified: 377-B, a new char-0 theorem
 - `60ff500d` notes/PRIZE_PROOF_ROUND377_20260819.md
 
+### `M.half_turn_locus`
+
+```
+S + h/2 = S   <=>   v(e_1(S)) = h/2   <=>   the colliding pair sits at h/2  --  one set, 240 members at h = 32
+```
+- EQUATION, MEASURED
+- holds when: of those 240, 128 are chiral and 112 achiral; all 416 non-symmetric members are achiral
+- regimes: G.smooth
+- verified: measured 656/656 at h = 32
+- derivations: 1 path(s), **1 independent**
+  - [M.isometry_invariance] via C.gauge_term
+- `c426586` THE_BOOLEAN_CHART.md
+
+### `M.half_turn_unique`
+
+```
+{ a : x + a = x XOR a for all x } = {0, h},   h = 2^kappa
+```
+- EQUATION, PROVED
+- holds when: the domain carries TWO group laws -- cyclic Z/2^{kappa+1} (which the triple sum uses) and Boolean F_2^{kappa+1} (which ANF uses). The half-turn is the unique nontrivial element on which they agree
+- regimes: G.smooth
+- verified: verified kappa = 1..6; harness experiments/o001_boolean_chart.py
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.halves_classification`
 
 ```
@@ -1366,8 +1522,9 @@ escape_k = floor(P_k / 2) + P_{h+k} + L_k,   P_j = sum_{triples} C(t_1 + t_2 + t
 - holds when: the horizon enters ONLY as the index shift -- that is the content of the law
 - regimes: G.smooth
 - verified: section 38, proved; harness o026af_escape_digit_law.py
-- derivations: 1 path(s), **1 independent**
-  - [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method
+- derivations: 2 path(s), **1 independent**
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method
+  - [M.lift_operator_kernel] via C.frobenius → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method
 - `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.inverse_set_identity`
@@ -1380,6 +1537,17 @@ e_{m-i}(T) = e_m(T) * e_i(T^{-1})
 - regimes: G.general
 - verified: 377-A, field-free
 - `60ff500d` notes/PRIZE_PROOF_ROUND377_20260819.md
+
+### `M.isometry_invariance`
+
+```
+darkness is invariant under the full isometry group Z/h semidirect (Z/h)^x;   t(aS) + sigma_a(t(S)) in im A(aS)  and  t(S+r) + rho_{3r}(t(S)) in im A(S+r);   so S is dark <=> aS + r is dark
+```
+- EQUATION, MEASURED
+- holds when: 656/656 at h = 32, every tested a and r. The target is NOT equivariant -- the discrepancy is a gauge term in the image
+- regimes: G.smooth
+- verified: measured 656/656; harnesses experiments/o013, o022-o024
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.johnson_nonvacuous`
 
@@ -1453,8 +1621,9 @@ kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  s
 - holds when: S a shadow, b a sign word. Because F is affine in b, the escape depth is EXACT LINEAR ALGEBRA -- the same as S050's class depth. Safety(3) is d* < h on every member
 - regimes: G.smooth
 - verified: harness experiments/o026_radial_escape.py; reproduces d* on the whole census
-- derivations: 2 path(s), **1 independent**
-  - [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants
+- derivations: 3 path(s), **1 independent**
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants
+  - [M.lift_operator_kernel] via C.frobenius → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants
   - [M.sign_word_operator] via C.coinvariants
 - `c426586` THE_BOOLEAN_CHART.md
 
@@ -1567,6 +1736,19 @@ a quarter-lift occupying at most three residue classes mod h/4 is never Teichmul
 - verified: finite F9 check and an induction; harness o026bi_teichmuller_refuted.py
 - `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
 
+### `M.level_below_criterion`
+
+```
+phase at conductor 2h  <=>  A = B = 0  mod w^{h/2}   -- two record conditions ONE OCTAVE DOWN
+```
+- EQUATION, PROVED
+- holds when: from the Boolean fold identity, reading even and odd parts of z separately. It is literally the same problem one level below
+- regimes: G.smooth
+- verified: verified on 6000 configurations at kappa = 3,4, zero failures
+- derivations: 1 path(s), **1 independent**
+  - [M.boolean_fold_identity] via C.fold
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.lift_doubling`
 
 ```
@@ -1598,8 +1780,9 @@ the lift freedom mod w^6 is the fixed plane V_6 = <w^2 + w^3, w^4>;   digits 1 a
 - holds when: below w^8, where gamma = Gamma(U) = ubar_8^2 + sigma_3(ubar_8) + beta_1 (the fold to Z/8 kills W')
 - regimes: G.smooth
 - verified: sections 46-47; harness o026aq_structure_proof.py
-- derivations: 2 path(s), **1 independent**
-  - [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants
+- derivations: 3 path(s), **1 independent**
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants
+  - [M.lift_operator_kernel] via C.frobenius → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants
   - [M.sign_word_operator] via C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 
@@ -1612,6 +1795,19 @@ both odd-odd halves lifts of the same parity  =>  mass 2
 - holds when: if one odd-odd half is a lift, the other must have y^{-1} e_2(B) and y^{-1} gamma(b) both squares. Clause (beta) at digit k+1 makes v'(b'') <= 2 impossible; clause (alpha) alone admits Galois-dilated intervals
 - regimes: G.smooth
 - verified: section 30, proved; harness o026z_lift_subcase.py
+- `c426586` THE_BOOLEAN_CHART.md
+
+### `M.localization_theorem`
+
+```
+digit_i = #{ triples of T : (a+b+c mod 2h) contains i bitwise } mod 2,   and it depends ONLY on the occupancy of the residue classes mod 2^{bitlen(i)}
+```
+- IDENTITY, PROVED
+- holds when: immediate: i < 2^t constrains only bits < t, and a sum's bits below t depend only on the summands mod 2^t
+- regimes: G.smooth
+- verified: verified on 2700 checks at kappa = 3,4,5
+- derivations: 1 path(s), **1 independent**
+  - [M.boolean_fold_identity] via C.fold,C.carry_law → [M.record_vector_fold] via C.lucas
 - `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.log_D`
@@ -1945,6 +2141,29 @@ one free condition = one rung
 - verified: 278
 - `7c0f8fe8` notes/PRIZE_PROOF_ROUND278_20260818.md
 
+### `M.one_octave` — **UNVERIFIED**
+
+```
+(ONE OCTAVE)  for every phase member there is a d < h/2 with fold(z^d A) having a ZERO ROW where fold(z^d t) is 1
+```
+- EQUATION, CONJ
+- holds when: verified 4/4, 40/40, 656/656, 32/32 at h = 8, 16, 32, 64 -- exactly one fold, kappa-independent. NOT PROVED, and clearing it is necessary, never sufficient for safety
+- regimes: G.smooth
+- verified: none as a proof -- verified on 656 + 44 + 32 members and stated as a conjecture in its own fence
+- derivations: 0 path(s), **0 independent**
+- `c426586` THE_BOOLEAN_CHART.md
+
+### `M.one_octave_closed_form`
+
+```
+[xbar^s] fold(z^d Psi(e_u)) = sum_{j subset d} ( e2bar[s-u-j] + e1bar[s-2u-j] ) + [(s-3u) mod g submask d];   [xbar^s] fold(z^d t) = sum_{j subset d} tbar[s-j]
+```
+- IDENTITY, PROVED
+- holds when: two convolution sums and one submask test -- NO SEARCH IN IT. The m row-conditions carry only m-1 (the dependency lemma)
+- regimes: G.smooth
+- verified: [T]; harnesses experiments/o010-o012
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.one_rung`
 
 ```
@@ -2023,6 +2242,7 @@ d* <= 5 on every padding,  with the rule d* = 0/3/5 (4 for mono-parity Bbar) fro
   - [M.rung_split] via C.pair_free
   - [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free
 - `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.pair_hosts`
 
@@ -2044,9 +2264,21 @@ e_3(S) = e_3(S_0) + W * z^2 * cbar_1 * F(delta)     -- exactly affine
 - holds when: the pair + quarter family, whose kernel fibres are x^t(1 + W'delta); the kernel of the affine map is the invariant unions of classes mod 2^{J-1}
 - regimes: G.smooth
 - verified: sections 48, 50; harness o026as_pair_quarter_affine.py
-- derivations: 1 path(s), **1 independent**
-  - [M.antipodal_carry_equation] via C.coinvariants
+- derivations: 2 path(s), **1 independent**
+  - [M.antipodal_phase_conditions] via C.coinvariants → [M.antipodal_carry_equation] via C.coinvariants
+  - [M.skeleton_identity] via C.coinvariants
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
+
+### `M.pairfree_class_cap`
+
+```
+pair-freeness caps every depth-t class count at 2^{kappa - t}
+```
+- INEQUALITY, PROVED
+- holds when: a class mod 2^t inside Z/2h holds 2^{kappa+1-t} points forming 2^{kappa-t} antipodal pairs. t = kappa gives back 'the shadow is a set'
+- regimes: G.smooth
+- verified: [T], one line
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.parseval_bound`
 
@@ -2141,6 +2373,20 @@ n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0)
   - [M.ideal_is_free_lattice_field] via C.semistability → [M.semistable] via C.semistability → [M.residual_is_one_number] via C.entropy_census → [M.dirt_bound] via C.entropy_census
   - [M.duplication] via C.semistability → [M.residual_is_one_number] via C.entropy_census → [M.dirt_bound] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
+
+### `M.phase_transformed`
+
+```
+phase  <=>  v(e3bar(T)) >= h  <=>  for every j < h, the number of triples of T whose sum mod 2h contains j BITWISE is even
+```
+- EQUATION, PROVED
+- holds when: no ring, no valuation -- a statement about 2^kappa parities of triple counts
+- regimes: G.smooth
+- verified: [T]; harness o001_boolean_chart.py
+- derivations: 2 path(s), **2 independent**
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas
+  - [M.lift_operator_kernel] via C.frobenius
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.pinned_count`
 
@@ -2275,6 +2521,19 @@ e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} 
   - [M.inverse_set_identity] via C.reciprocity
 - `d56ea833` notes/PRIZE_PROOF_ROUND419_20260820.md
 
+### `M.record_vector_fold`
+
+```
+e_k(X) = A_k(z^2) + (1+z) B_k(z^2) for k = 1,2,3 with   A_1 = e1bar(U), B_1 = e1bar(V);   A_2 = e2bar(U) + (1+w) e2bar(V), B_2 = e1bar(U) e1bar(V);   A_3 = e3bar(U) + (1+w) e2bar(V) e1bar(U), B_3 = e1bar(V) e2bar(U) + (1+w) e3bar(V)
+```
+- RECURRENCE, PROVED
+- holds when: U the evens halved, V the odds halved. k = 3 is the Boolean fold identity; k = 1,2 are what CLOSE the recursion
+- regimes: G.smooth
+- verified: exact; 3600 checks at kappa = 2,3,4, zero failures
+- derivations: 1 path(s), **1 independent**
+  - [M.boolean_fold_identity] via C.fold,C.carry_law
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.reflection_system`
 
 ```
@@ -2301,6 +2560,19 @@ rho_sigma(p-nonzero) <= 6.2147
   - [M.ideal_is_free_lattice_field] via C.semistability → [M.semistable] via C.semistability
   - [M.duplication] via C.semistability
 - `421eb147` SYNTHESIS_SESSION_111_131_20260816.md
+
+### `M.resonance_law`
+
+```
+the untwisted probe fires  <=>  v(e_1(S)) = h/2  <=>  S + h/2 = S
+```
+- EQUATION, MEASURED
+- holds when: 656/656 at h = 32. The half-turn-symmetric locus is one set of 240 members
+- regimes: G.smooth
+- verified: measured 656/656 on the full h = 32 census
+- derivations: 1 path(s), **1 independent**
+  - [M.one_octave_closed_form] via C.depth_replaces_frequency
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.rule_60`
 
@@ -2486,7 +2758,22 @@ the fold's kill target is the sextic  e_2 e_4 + e_1 e_5 + e_6  of the support
 - holds when: one octave up, F_Z(b) = y^{h/2} F_2(b) + sextic(T_b); the plain fold is an exact zero except on the shallow stratum
 - regimes: G.smooth
 - verified: section 62, proved; the shallow exception is [M]. Harness o026bb_verifier_direction.py
+- derivations: 1 path(s), **1 independent**
+  - [M.fold_AIR] via C.fold
 - `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
+
+### `M.shadow_sign_word`
+
+```
+T <-> (S, sigma) with S subset F_2^kappa the shadow and sigma : S -> F_2 the sign word,  a = s + h*sigma(s);   pair-freeness = sigma being single-valued;   equivalently the top-bit derivative D_h 1_T = 1_T + 1_{T+h} is the cylinder 1_{pi^{-1}(S)}
+```
+- IDENTITY, PROVED
+- holds when: T a subset of Z/2h. This is the corpus's 'shadow + sign word' and 'the sign is the top address bit' in one Boolean line
+- regimes: G.smooth
+- verified: [T]; harness o001_boolean_chart.py
+- derivations: 1 path(s), **1 independent**
+  - [M.half_turn_unique] via C.anf_transform
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.shell_is_ramification_depth`
 
@@ -2579,6 +2866,17 @@ the sparsity floor is Hadamard, and it is sharp-in-method
 - derivations: 1 path(s), **1 independent**
   - [M.esseen_identity] via C.littlewood_offord
 - `08f152c1` notes/ORCH_the_flatness_barrier.md
+
+### `M.spine_group_structure`
+
+```
+K_g = {f in R_g^x : sigma_3(f) = f^3} = <x> x E_g,   E_g elementary abelian of rank 2(kappa - 2) for g >= 8;   census residues 0, 8, 48, 480, 4032
+```
+- IDENTITY, PROVED
+- holds when: g = 4 is exceptional, rank 1. b_0 is a CHARACTER of the group [T]; b_1 is a quadratic form with alternating polarization beta
+- regimes: G.smooth
+- verified: the group structure is [T]; the census residues reproduce S041's banked count
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.split_identity`
 
@@ -2679,6 +2977,17 @@ e_2(B)*y^{-m} = rho + sum_{i<j} (y^{+-g_ij} + y^{+-d_ij}),  no exponent 0 or h/2
   - [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame
 - `500003c` notes/PRIZE_PROOF_O026_20260902.md
 
+### `M.syzygy_kernel`
+
+```
+ker A = ker Psi  intersect  F_2^S
+```
+- IDENTITY, PROVED
+- holds when: Psi is additive, so Psi(e_u) + Psi(e_v) = Psi(x^u + x^v); the syzygies of A are the kernel vectors of Psi supported on S
+- regimes: G.smooth
+- verified: [T]; dim ker A in [2,7] reproduced 656/656 with the all-ones and parity syzygies always inside
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.teichmuller_avoidance` — **REFUTED**
 
 ```
@@ -2751,8 +3060,22 @@ a_k / 2 = m_k / 2 + wrap_k + L(epsilonhat)_k
 - holds when: R_{2h} = R_h[W]/(W^2) with W = 1 + x^h gives e_3(T) = e_3(S) + W L(epsilonhat), so m_{h+k} = wrap_k + L(epsilonhat)_k, the wrap being the top-bit carry of the triple sums
 - regimes: G.smooth
 - verified: section 38, proved; harness o026af_escape_digit_law.py
+- derivations: 2 path(s), **1 independent**
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension
+  - [M.lift_operator_kernel] via C.frobenius → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension
+- `c426586` THE_BOOLEAN_CHART.md
+
+### `M.top_layer_law`
+
+```
+every phase member has p_b = 0 for all b <= kappa - 3: the top ANF layer is supported on the two monomials omitting the TOP TWO variables
+```
+- EQUATION, MEASURED
+- holds when: exhaustive at h = 8, 16; 400 sampled at h = 32 (399 of one shape, 1 of another)
+- regimes: G.smooth
+- verified: exhaustive to h = 16, sampled at 32; nothing downstream may assume it
 - derivations: 1 path(s), **1 independent**
-  - [M.escape_digit_law] via C.square_zero_extension
+  - [M.anf_degree_law] via C.anf_transform
 - `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.total_ramification`
@@ -2781,6 +3104,17 @@ e_3 = (1 - i) * (sigma_3(mu) - mu^3) / 3
 - derivations: 1 path(s), **1 independent**
   - [M.witt_dictionary] via C.witt_components,C.frobenius
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
+- `c426586` THE_BOOLEAN_CHART.md
+
+### `M.tritone_identity`
+
+```
+(1 + x^{h/4})^2 = 1 + x^{h/2} = ker(fold);   with i = x^{h/4}, 1+i is the ramified prime of Z[i]
+```
+- IDENTITY, PROVED
+- holds when: two tritones make an octave, so there are exactly two twist classes
+- regimes: G.smooth
+- verified: [T], with prior art at ROUND664
 - `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.two_challenges_one_rung`
@@ -2829,6 +3163,17 @@ q is the tree, p is the crystal
 - verified: 336
 - `d594337d` GRAPH_PRIZE.md
 
+### `M.ultrametric_energy`
+
+```
+Delta(S) = sum_{i<j} 2^{v_2(a_i - a_j)} = v( prod_{i<j} (y^{a_i} + y^{a_j}) ),   with the closed form  Delta(S) = C(m,2) + sum_{t>=1} 2^{t-1} sum_{c in Z/2^t} C(n_c^{(t)}, 2)
+```
+- IDENTITY, PROVED
+- holds when: n_c^{(t)} = #{a in S : a = c mod 2^t}. The determinant reading holds until Delta reaches the wall
+- regimes: G.smooth
+- verified: both equalities verified on 900 sets at kappa = 3,4,5
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.unfold`
 
 ```
@@ -2850,6 +3195,17 @@ the digits the lift can never reach are  0,  2^k - 1,  3*2^k - 1
 - regimes: G.smooth
 - verified: section 49; harness o026at_near_kernel.py
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
+
+### `M.v_e1_spectrum`
+
+```
+v(e_1) spectrum on the full h = 32 census:  {2:256, 4:64, 8:96, 16:240}
+```
+- EQUATION, MEASURED
+- holds when: exhaustive on all 656 members
+- regimes: G.smooth
+- verified: exhaustive at h = 32; harness o016_census32.py
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.valuation_is_tree_metric`
 
@@ -2939,6 +3295,7 @@ P_T - N = ((1+w)^h - 1) Q,   with wrap_k = Q_k mod 2:  the wrap is the carry QUO
 - holds when: in the group ring; no single functional certifies the deep members
 - regimes: G.smooth
 - verified: section 38, proved; harness o026af_escape_digit_law.py
-- derivations: 1 path(s), **1 independent**
-  - [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law
+- derivations: 2 path(s), **1 independent**
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law
+  - [M.lift_operator_kernel] via C.frobenius → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law
 - `c426586` THE_BOOLEAN_CHART.md

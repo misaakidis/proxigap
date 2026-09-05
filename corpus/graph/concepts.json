@@ -19,6 +19,10 @@
   "gloss": "approximating the orbit sum by an almost-periodic function; here it collapses to the trivial bound",
   "name": "almost-periodic / Bohr methods"
  },
+ "C.anf_transform": {
+  "gloss": "the Hadamard butterfly is rank 1 mod 2 so there is no QFT here; the one surviving butterfly is unitriangular, M = [[1,0],[1,1]], and M^{tensor kappa} is the Mobius / ANF transform -- the campaign's own filtration, its Pascal-Lucas machinery and its up-set parities are this one transform",
+  "name": "ANF as the transform of characteristic two"
+ },
  "C.angular_radial": {
   "gloss": "angular = Galois, radial = fold: the two independent directions the domain offers, and the reason one cannot substitute for the other",
   "name": "the angular/radial split"
@@ -30,6 +34,10 @@
  "C.archimedean_growth": {
   "gloss": "read an exact-zero equation at every complex embedding as a GROWTH statement rather than an arithmetic one; the <3>-orbit of odd residues closes, so summing the pointwise inequality over the orbit -- after multiplying by F(c), which is the whole trick -- turns it into two Parseval identities and bounds the mass",
   "name": "the archimedean instrument"
+ },
+ "C.bispectrum": {
+  "gloss": "Shat(j) Shat(k) conj(Shat(j+k)) is rotation- and <3>-invariant and its imaginary part negates exactly under the antipode -- the only instrument in the corpus that sees chirality, and it sees it only as a RELATIVE sign, which any unordered signature destroys",
+  "name": "the bispectrum as the angular chart"
  },
  "C.blindness": {
   "gloss": "Z[zeta_n] at the prime above 2 contains no p, so a purely digital argument can produce the numerator of an error bound but never the denominator",
@@ -99,6 +107,10 @@
   "gloss": "the complement dual e_3(Z/h minus M) = e_3(M) + m^3 + (two injected monomial counts) makes the two ends of the census one identity: sparse is e_3(C) = 0 and dense is e_3(M) = m F(m), with the middle being the fold telescope",
   "name": "the sparse and dense ends"
  },
+ "C.depth_replaces_frequency": {
+  "gloss": "R_h = F_2[z]/(z^h) is LOCAL with a unique filtration, so there are no frequencies to decompose into: the only two operations are the fold (truncation, down an octave) and multiplication by z^d (transposition), and depth does the work frequency does elsewhere",
+  "name": "depth replaces frequency"
+ },
  "C.dispersion": {
   "gloss": "the optimisation whose extremal configuration the crystal is conjectured to be, parameterised by a temperature",
   "name": "the dispersion problem"
@@ -119,6 +131,10 @@
   "gloss": "1 + iota^b is in mu_8 for odd b, so mod 3 a two-point leaf sums to a root of unity and a doubled leaf contributes one root of unity and one label bit; turns the Teichmuller condition into a mod-3 counting statement on the 3-fold sumset of the leaf set",
   "name": "the F9 leaf collapse"
  },
+ "C.falsifier_run": {
+  "gloss": "before promoting a measured law, search exactly what it forbids and price the control rate beside it, so a null result is evidence rather than coverage. Adopted because promote-without-probe had already cost this programme three retractions",
+  "name": "the falsifier run"
+ },
  "C.fold": {
   "gloss": "pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is also the q-adic tree",
   "name": "the fold"
@@ -130,6 +146,10 @@
  "C.galois_fixed_field": {
   "gloss": "sigma_3 acts on Z[zeta_h]; ord_h(3) = h/4 and -1 is not in <3>, so <9,-1> has index 2 and its fixed field is Q(sqrt 2). An element fixed by it and real is forced into Z[sqrt 2], where trace and norm are two integer equations",
   "name": "fixed fields of the cube map"
+ },
+ "C.gauge_term": {
+  "gloss": "the columns of the kill system are equivariant under the isometry group but the target is not; the discrepancy lies in the image, t(aS) + sigma_a(t(S)) in im A(aS), so it is a gauge term and darkness is still an orbit invariant",
+  "name": "the turn anomaly as a gauge term"
  },
  "C.gauge_vs_dial": {
   "gloss": "a parameter that is unobservable on one object and controlling on another; gamma is gauge on words and a dial on configurations",
@@ -370,6 +390,10 @@
  "C.ultrametric": {
   "gloss": "|x+y| = max(|x|,|y|) unless the minimum is attained twice, so only differences inform and the only conclusion available is a tie",
   "name": "the ultrametric"
+ },
+ "C.ultrametric_energy": {
+  "gloss": "Delta(S) = sum_{i<j} 2^{v_2(a_i - a_j)} is the depth of the strong antichain's own determinant: how much of the digit budget the configuration's clustering has already spent. A complete invariant of the isometry orbit, and with no proved relation to darkness",
+  "name": "the ultrametric energy Delta"
  },
  "C.vanishing_sums": {
   "gloss": "the classification of subsets of mu_n summing to zero; at 2-power order the kernel is (x^{n/2}+1) and every relation is antipodal",

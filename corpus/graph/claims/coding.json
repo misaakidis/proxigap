@@ -112,6 +112,40 @@
   "verified_how": "386-D, by per-size Markov with budgets proportional to C(128,f)2^f",
   "why_closed": "TRUE and verified, but it leads nowhere for the question actually asked. The prize intends reading A -- a GIVEN field (K.coding.the_prize_intends_reading_A) -- and LANDING_DIGITAL retires prime-counting Markov arguments outright: they say NOTHING about a NAMED prime. Cite it freely as a density result; never build the safety argument on it."
  },
+ "K.coding.a_vacuous_kill_is_worse_than_none": {
+  "concepts": [
+   "C.falsifier_run",
+   "C.retraction_ledger",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.even_split_law_parity"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.T",
+  "payoff": "the habit this states -- price what a new law buys before promoting it -- is what stopped a ledger entry from silently becoming worthless",
+  "provenance": [
+   {
+    "anchor": "a vacuous kill in a ledger is worse than no kill",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "If the even-split law holds then the minority count is never odd, so the whole odd half of the minority-count induction is empty and a banked kill becomes true but VACUOUS. The law halves a quantifier and re-prices a kill; it does not move the frontier.",
+  "status": "DERIV",
+  "verified_how": "stated in the chart in its own voice, with the consequence for the banked kill named"
+ },
  "K.coding.antipodal_law_is_a_three_rung_theorem": {
   "concepts": [
    "C.chebyshev_failure",
@@ -481,6 +515,39 @@
   "status": "MEASURED",
   "verified_how": "measured at n = 12,16,20,24,28,32: -0.21 to +0.61 bits over the crystal, no trend; against the ladder the same data climbs as log2 D"
  },
+ "K.coding.certificate_blindness_is_correct": {
+  "concepts": [
+   "C.gauge_term",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.one_octave"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.one_octave",
+  "payoff": "separates a real gap from an apparent one, which is what an audit of a certificate is for",
+  "provenance": [
+   {
+    "anchor": "**This blindness is correct, not a gap.**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The certificate's blindness within an isometry orbit is correct, not a gap: darkness is constant on orbits, so a certificate need not distinguish within one. (ONE OCTAVE) has no known blind spot that matters.",
+  "status": "DERIV",
+  "verified_how": "follows from darkness being orbit-invariant, measured 656/656"
+ },
  "K.coding.chain_reduced_to_G1_and_G2": {
   "concepts": [
    "C.certify_absence"
@@ -515,6 +582,43 @@
   "superseded_by": "K.coding.safety3_bypasses_the_open_links",
   "verified_how": "section 74's statement of the chain, superseded by the section-79 theorem",
   "why_closed": "the mass bound left the two residuals only finitely many masses to defend and they had none, so the chain was bypassed rather than completed"
+ },
+ "K.coding.chirality_was_the_seventh_duplication": {
+  "concepts": [
+   "C.naming_guard",
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.half_turn_locus"
+   },
+   {
+    "kind": "about",
+    "to": "M.isometry_invariance"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.T",
+  "payoff": "what survived as the lane's own is smaller and sharper than what was claimed: the exact census count (4 doublets, 12 fixed at h = 32) against a flow-level statement with an exception clause, the half-turn domain, and the completeness form",
+  "provenance": [
+   {
+    "anchor": "That difference is **chirality** — S059 `[T]` banks it",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The O lane's chirality result re-derived a banked S-lane theorem: the doublet/orbit-count difference IS chirality, which S059 already banks. It was the session's seventh duplication and was caught only when the word was first grepped.",
+  "status": "PROVED",
+  "verified_how": "the canonical document states the identification in place and cites the S-lane theorem it re-derives"
  },
  "K.coding.combinatorial_packing_route_is_dead": {
   "concepts": [
@@ -950,6 +1054,102 @@
   "status": "PROVED",
   "verified_how": "two lines"
  },
+ "K.coding.even_split_is_a_last_octave_statement": {
+  "concepts": [
+   "C.ultrametric_energy",
+   "C.anf_transform"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.even_split_law_parity"
+   },
+   {
+    "kind": "about",
+    "to": "M.ultrametric_energy"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "c426586",
+    "file": "experiments/o002_digit_tower.py",
+    "kind": "COMPUTATION",
+    "measures": "which n_0-odd class-count vectors survive the digit system",
+    "null": "the uncapped, unbounded-depth system where many survive",
+    "scale": "kappa = 4, masses 6, 10 and 14",
+    "verdict": "32 of 176 and 80 of 224 survive at masses 6 and 10; 0 of 12 at mass 14 -- FORCED"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "null": "the same system with no cap and no depth limit, where many n_0-odd vectors survive -- so the forcing at mass 14 is the cap doing work, not the digits alone",
+  "object": "O.T",
+  "provenance": [
+   {
+    "anchor": "**the even-split law is not a bounded-depth statement.**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "scale": "the digit system run on class-count vectors at depth t = kappa-1 with the pair-free cap, kappa = 4",
+  "standing": "LIVE",
+  "statement": "The even-split law is not a bounded-depth statement: at high mass the digit system alone forces it one octave before the top, and at masses 6 and 10 it does not -- the survivors there are exactly the maximally clustered class vectors.",
+  "status": "MEASURED",
+  "verified_how": "the digit system run as a system on class-count vectors; a surviving vector is an un-excluded shape, not a counterexample"
+ },
+ "K.coding.even_split_law_survived_its_own_falsifier": {
+  "concepts": [
+   "C.falsifier_run",
+   "C.anf_transform"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.even_split_law_parity"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "2167b1d",
+    "file": "experiments/o001_boolean_chart.py",
+    "kind": "COMPUTATION",
+    "measures": "phase shadows with n_0 ODD, mass >= 6, mass = 2 mod 4 -- exactly what the law forbids",
+    "null": "the unrestricted control rate measured in the same run",
+    "scale": "1,428,051 at h = 32; 880,235 at h = 64",
+    "verdict": "0 found at both, against 6,219 and 977 expected"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "null": "the unrestricted control rate, priced in the same run: 871/200,000 = 0.436% at h = 32 and 222/200,000 = 0.111% at h = 64 -- so the expected counts are 6,219 and 977, not zero",
+  "object": "O.T",
+  "provenance": [
+   {
+    "anchor": "`≈ 6{,}219` (control `871/200{,}000 = 0.436\\%`)",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "scale": "exhaustive at h = 8 and 16; 1,428,051 targeted shadows at 32 and 880,235 at 64",
+  "standing": "LIVE",
+  "statement": "The even-split law was probed rather than promoted: a targeted search over exactly what it forbids found 0 of 1,428,051 shadows at h = 32 against about 6,219 expected at the control rate, and 0 of 880,235 at h = 64 against about 977.",
+  "status": "MEASURED",
+  "verified_how": "the falsifier run, with the control rate priced beside it; still [M], and the calibration against the programme's own record is stated -- two earlier laws died at the first conductor past their evidence base"
+ },
  "K.coding.every_kill_is_a_depth_condition": {
   "concepts": [
    "C.witt_components",
@@ -988,6 +1188,51 @@
   "statement": "Every proved kill in the corpus has one shape: a depth condition on the sum fixes a carry digit that the sign operator cannot reach. The antipodal law is that statement's positive form.",
   "status": "DERIV",
   "verified_how": "section 28, stated as an audit of every kill proved to that point"
+ },
+ "K.coding.every_member_has_a_colliding_pair": {
+  "concepts": [
+   "C.gauge_term"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.syzygy_kernel"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "c426586",
+    "file": "experiments/o012_syzygies.py",
+    "kind": "COMPUTATION",
+    "measures": "colliding pairs of columns and the dimension of ker A",
+    "null": "the two syzygies known to be always present",
+    "scale": "656 members at h = 32",
+    "verdict": "592 members with one collision, 64 with three; 240 at exactly h/2; a third independent syzygy on 256"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "null": "the two syzygies already proved to be always present (the all-ones vector and the parity syzygy) -- so only a collision beyond those counts",
+  "object": "O.T",
+  "provenance": [
+   {
+    "anchor": "**Every member has a colliding pair**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "scale": "the full 656-member census at h = 32",
+  "standing": "LIVE",
+  "statement": "The column map is never injective on the shadow: every member has a colliding pair Psi(e_u) = Psi(e_v), always of the same parity, and on 256 of 656 that collision is a THIRD independent syzygy beyond the two already known.",
+  "status": "MEASURED",
+  "verified_how": "measured 656/656; partial progress on a banked open item about the excess kernel dimensions"
  },
  "K.coding.false_at_n512": {
   "concepts": [],
@@ -1739,6 +1984,44 @@
   "status": "PROVED",
   "verified_how": "derived from the octave ratio"
  },
+ "K.coding.olane_tiv_is_not_the_corpus_tiv": {
+  "concepts": [
+   "C.naming_guard",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding",
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.syzygy_kernel"
+   },
+   {
+    "kind": "about",
+    "to": "M.the_one_law"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "payoff": "stops a name collision from becoming a false identification -- the same guard that separated the two objects called delta*",
+  "provenance": [
+   {
+    "anchor": "**This is not the corpus's TIV.**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The O lane's antipode symmetry is NOT the corpus's TIV. The normative statement puts TIV's seat in the sign word -- the datum quantified over -- while the O lane's object is a symmetry of the shadow; no identification is established.",
+  "status": "PROVED",
+  "verified_how": "stated in the canonical document as a fence; the O lane's sign word freedom is b -> b + ker A, which is not TIV's seat"
+ },
  "K.coding.one_object_six_languages": {
   "concepts": [
    "C.information_crystal"
@@ -2378,6 +2661,45 @@
   "statement": "A self-contained Lean development covers the terminal chain: the prize definitions, T1-T5, 331-A1, the O1/O2 leaves and their compositions into T1/T2, with the Definition-2.8 bridge proved rather than assumed.",
   "status": "THM",
   "verified_how": "terminal-lean, across five review rounds; MuCard/MuSmooth give |mu_256| = 256 and the smoothness witness, Pencil.lean machine-checks T2's engine"
+ },
+ "K.coding.the_antipode_is_invisible_to_even_invariants": {
+  "concepts": [
+   "C.angular_radial",
+   "C.bispectrum",
+   "C.gauge_term"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.isometry_invariance"
+   },
+   {
+    "kind": "about",
+    "to": "M.half_turn_locus"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.T",
+  "payoff": "says which chart to reach for: only the angular one carries chirality, and only as a relative sign that an unordered signature destroys",
+  "provenance": [
+   {
+    "anchor": "isometry-invariant function is **even**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "No instrument in the radial chart can see the antipode: every isometry-invariant function is even while the antipode class is odd, det mod 2 is permutation-invariant so no determinantal certificate sees it, and valuations are automorphism-invariant.",
+  "status": "PROVED",
+  "verified_how": "three structural reasons, each independent; v(e_1,e_2,e_3) = (16,0,32) on both halves of every chirality doublet"
  },
  "K.coding.the_fibre_is_a_constant_weight_code": {
   "concepts": [

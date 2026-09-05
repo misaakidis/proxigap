@@ -25,4 +25,6 @@
 
 ## Unverified — visible, never usable as support
 
-*(none yet)*
+| id | statement | verified_how |
+|---|---|---|
+| M.one_octave | (ONE OCTAVE)  for every phase member there is a d < h/2 with fold(z^d A) having a ZERO ROW where fold(z^d t) is 1 | none as a proof -- verified on 656 + 44 + 32 members and stated as a conjecture in its own fence |
