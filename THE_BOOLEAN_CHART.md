@@ -912,6 +912,14 @@ Harness `experiments/o026_radial_escape.py`.
   are not solved — they are bypassed, §77 having left them only finitely many masses to defend. Harness
   `experiments/o026bp_safety3.py`.
 
+- **The general rung (O026 §80) `[P]`:** `e_j(T) = (E_j) + ζ(O_j)` with `(E_j) = Σ_{r≡j(2)}y^{(j−r)/2}e_r(A)e_{j−r}(B)` and
+  `(O_j)` the complementary sum — and **rung 3 is the only rung at which both are binomials**, which is precisely why §§78–79's
+  divide-by-the-conjugate move worked there. Two theorems survive to every rung: **both halves have size `≥ 3`** (Theorem A —
+  `|A| ≤ 2` collapses the odd-`r` equation to `e₁(A)e_{j−1}(B) = 0`, against safety(`j−1`); this is §75(e) in one line), and
+  **`|A| = 3` forbids `|B| ∈ {2j−2, 2j−4}`** (Theorem B — duality makes `|e₁(A)| ≡ 1`, so `e₁(A)` would be a root of unity, but a
+  pair-free 3-set gives it exactly 3 coordinates). Also the **Parseval hierarchy** `Σ_c|p_{2^a}(c)|² = (h/2)D_a`, `D_a` the
+  antipodal deficiency at level `a`: §75(a) and §76(b2) are its rungs 0 and 1. Harness `experiments/o026bq_general_rung.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
