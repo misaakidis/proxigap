@@ -1009,3 +1009,35 @@ def dossier(g, node_id, with_unbanked=True):
     if with_unbanked:
         d["unbanked"] = unbanked_mentions(g, node_id)
     return d
+
+
+def mint(g, collection, node_id, record, allow_overwrite=False):
+    """Add a node, REFUSING to overwrite an existing id.
+
+    Written after gap-backfill batch 42, where a refuted `weight floor` from one
+    lane was banked under an id already held, LIVE and PROVED, by a different
+    statement from another lane -- silently replacing a node that had a proved
+    successor and a live claim resting on it. The linter caught it on the next
+    run, because invariant 15 refuses a LIVE support edge onto a REFUTED node;
+    but it would not have caught the same overwrite between two nodes of equal
+    standing, and nothing would have.
+
+    A collision here is almost never a mistake in the id -- it is two objects
+    sharing a name, which is this programme's signature error. So the refusal
+    carries the incumbent's `expr` and `standing`, which is the information
+    needed to decide whether to rename, attest, supersede, or separate with a
+    `NOT:` line.
+    """
+    existing = g.get(collection, {}).get(node_id)
+    if existing is not None and not allow_overwrite:
+        raise ValueError(
+            f"{collection}/{node_id} already exists -- refusing to overwrite.\n"
+            f"  incumbent: {existing.get('expr') or existing.get('statement')!r}\n"
+            f"  standing:  {existing.get('standing')} / {existing.get('status')}\n"
+            f"  candidate: {record.get('expr') or record.get('statement')!r}\n"
+            f"Two objects sharing a name is the likely reading. Decide: rename the "
+            f"candidate, add a provenance tuple to the incumbent (attestation), "
+            f"supersede it, or bank both with a NOT: line in each holds_when. "
+            f"Pass allow_overwrite=True only to edit the incumbent deliberately.")
+    g.setdefault(collection, {})[node_id] = record
+    return record

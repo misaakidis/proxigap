@@ -21,6 +21,17 @@ The five refusals of `PLAN.md` stand unchanged. This adds a sixth:
 **do not bank about a subject before reading its dossier**, because the corpus's own history
 says the duplicate is the default outcome, not the unlucky one.
 
+And a seventh, added in gap-backfill batch 42 after it was violated:
+**never write a node id that already exists.** Mint through `corpuslib.mint()`, which refuses
+an occupied id and prints the incumbent's `expr` and `standing` so the collision can be read.
+The failure it was written against: a *weight floor* refuted in the odd-tower lane was banked
+under `M.weight_floor`, an id already held — LIVE, PROVED — by the ideal-lattice minimum
+`w >= p^{2/d}`, with two nodes resting on it. Invariant 15 caught the wreck one step later, but
+only because the survivors happened to be support edges. A collision is almost never a mistake
+in the id: it is two objects sharing a name, which is this programme's signature error, and the
+correct response is to bank the newcomer under its own id and mint a `K.*` claim recording that
+the name is overloaded.
+
 ---
 
 ## Part I — What the first build produced, measured
