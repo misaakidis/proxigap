@@ -95,4 +95,10 @@ Nothing earlier is retracted by this arc; §§71–72's two refutations stand.
 
 Then run `python3 experiments/o026bn_mass_bound.py`, `o026bo_mass_ten.py`, `o026bp_safety3.py` (about 15 minutes in total).
 
+*One expected oddity.* Every harness written before §77 — `o026b_spine_defect.py` through `o026bm_fourier_density.py`, and
+`o026_radial_escape.py`, fifteen in all — still ends by printing **"Safety(3) is not proved; the prize is not proved."**
+That line was accurate for the arc each of them records and has been left in place rather than rewritten, in keeping with the
+corpus rule that a later statement wins and nothing is deleted. It is superseded by §79. The three harnesses of this arc print
+the current status.
+
 **Safety(3) is proved. The prize's other half is not addressed here.**
