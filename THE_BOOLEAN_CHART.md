@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The integral/modular dichotomy of lines (O026 §112) `[T]`:** every line's census is an integral census (prime-free,
+  structured `T`, computable over `ℂ`) plus a modular residue (`≈ C(n,t)/p^{a−1}`, `≈ 1` per line at the answer rung, which is
+  B141's accounting). The census-5 lines of §110(b) were modular accidents of `p = 97`; the coordinate line's `4` is integral.
+  O2 splits into the integral statement (extremality of the coordinate line among integral lines, reopened) and a per-line
+  equidistribution of record windows mod `p`. Harness `experiments/o026cv_integral_lines.py`.
+
 - **What must be proved on the conic (O026 §111) `[P]`:** the folded line is the Veronese point `(1, γ, γ²)` in three folded
   words; the coordinate line's conic is a double line, which is why its descent stays linear; the product gap does not
   descend. O2 is a kernel descent with halving windows followed by Bézout at the base: `|\mathrm{Bad}| ≤ 2^{s^*}·3^L`, inside
@@ -1044,8 +1050,8 @@ Harness `experiments/o026_radial_escape.py`.
 
 - **Why the chain stops at coordinate lines (O026 §110) `[P]`+`[finite]`:** the fold sends a line to a conic,
   `N(V_T·G) = (−1)^t V_{T²}(Y)(G_e² − Y G_o²)`, so the descent of THE_PROOF §§5–7 applies exactly to monomial lines; and at
-  `(16,8,3)`, `ρ = ½`, a three-term line has census `5 > 4`, so the coordinate line is not the adversary's optimum. O2 needs a
-  counting inequality over all lines or a two-dimensional (folded-pair) census. `PRIZE_GRAPH.md` §1½ now carries the safety
+  `(16,8,3)`, `ρ = ½`, a three-term line had census `5 > 4` at `p = 97` — **retracted in §112: a modular accident of the small
+  prime; over `ℂ` and at `p ≥ 1000` the coordinate line's integral `4` stands.** O2 needs a counting inequality over all lines. `PRIZE_GRAPH.md` §1½ now carries the safety
   proof in general form. Harness `experiments/o026ct_fold_obstruction.py`.
 
 - **The chain in closed form, necessary and sufficient (O026 §109) `[P]`:** the syndromes are windows of the high
