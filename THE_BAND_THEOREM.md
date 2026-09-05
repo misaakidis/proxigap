@@ -88,7 +88,9 @@ the theorem then applies verbatim, with the Pell equation of the system's own "r
    sampled at `64, 81`; false at composite conductors (`X³ − 1` from a coset of `μ_3` in `ℤ/12`).**
 3. **Non-cyclic `p`-groups** `[C]`: proved for `ℤ/2^k × (ℤ/2)^r` (§83); open with two cyclic factors of order `≥ 4`, where
    the halves' ring is not a domain.
-4. **TIV** `[C]`: equidistribution of the first three power sums of a section over `μ_{2h} ⊆ 𝔽_ℓ^×`; a question about the
+4. **TIV** — *now `[P as marked]` at rung 3 (O026 §101)*: the first three power sums of a section equidistribute over
+   `μ_{2h} ⊆ 𝔽_ℓ^×` with error `O(ℓ²e^{−h/36})` for `h > ℓ^ε`, by the class-product formula and the Bourgain–Glibichuk–Konyagin
+   and Bourgain (Mordell) subgroup estimates; ineffective constants; the prize's accounting not re-audited. It was: equidistribution of the first three power sums of a section over `μ_{2h} ⊆ 𝔽_ℓ^×`; a question about the
    field, governed by the index of the subgroup. It is the prize. **Unconditionally (§100): the Main Theorem plus the product formula bound the silent fraction by
    `\frac12\log_ℓ(\mathrm{avg}\,\mathrm{mean}|e₃|²)`, a constant; TIV is the statement that `\mathrm{avg}_T v_ℓ(N(e₃(T))) ≈ h/ℓ`.**
 

@@ -1037,6 +1037,13 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **TIV at rung 3 is a theorem (O026 §101) `[P as marked]`:** over pair-free subsets of `μ_{2h} ⊆ 𝔽_p^×` the joint Fourier
+  transform of the first three power sums is a product over the antipodal classes, the silent count is exactly `3^h/p + E`
+  with `\|E\| ≤ p\max_{≠0}\|Ĝ\|`, and Bourgain–Glibichuk–Konyagin plus Bourgain's Mordell estimate bound every nonzero
+  frequency by `3^h e^{−h/36}` when `h > p^ε`. So `\#\{e₃ = 0\} = (3^h/p)(1 + O(p²e^{−h/36}))`, and the same at fixed size.
+  Exact at `p = 17`; relative error `10^{−17}` at `p = 257`, `h = 128`. Constants ineffective; the prize's accounting of the
+  budget is not re-audited. Harness `experiments/o026ck_tiv.py`.
+
 - **The transfer technique (O026 §100) `[P]`:** three places in one inequality. Dilations permute the primes above `p`, so
   the fraction of configurations silent at a fixed prime equals `(1/h)` times the average number of primes above `p` dividing
   the record (exact); ℤ-safety(3) makes the norm of the record a positive integer, and energy bounds it, so that fraction is
