@@ -25,6 +25,34 @@
   },
   "verified_how": "[T] derived plus 430/430 and 180/180"
  },
+ "M.anf_ladder": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "e_3(U) = C_0 - 2 L(t) + 4 Q(t) - 8 Lambda(t)   EXACTLY   (C_0 the all-plus triple sum, L the columns, Q the pair-columns / Hessian, Lambda cubic)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "degree three, so MOD 16 SEES EVERYTHING: the two-digit system is the (-2)-adic ANF filtration -- mod 2 spin-blind is phase, mod 4 affine/columns, mod 8 quadratic/bond bits, mod 16 cubic, then nothing. j-subsets give degree j",
+  "kind": "IDENTITY",
+  "payoff": "a FINITENESS theorem: the whole spin dependence is a degree-3 polynomial, so 'all records identical' becomes true at the statement level",
+  "provenance": [
+   {
+    "anchor": "`e₃(U) = C₀ − 2L(t) + 4Q(t) − 8Λ(t)` EXACTLY",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "b_sign": "O.sign_word",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "[P] -- a Boolean re-foundation round; the expansion is exact"
+ },
  "M.block_absorption_split": {
   "area": "engine",
   "expr": "Psi(eps_Y x) = eps_Y * Theta(x)   (the comb kills the Frobenius term),  so absorption splits exactly into  digit 0: Psi_Y(p) = F   and   digit 1: Theta_Y(xi) = G + Ccal(p),  with the six-term carry form Ccal",
@@ -102,6 +130,33 @@
    "T": "O.T"
   },
   "verified_how": "[T]"
+ },
+ "M.carry_automaton": {
+  "area": "engine",
+  "expr": "the three-addend carry automaton: states {0,1,2}; a rise 0 -> 1 needs t >= 2, a plateau at 1 needs t in {1,2}, an excursion 1 -> 2 needs t = 3, and 2 is unreachable from 0",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "the mid band is the state gamma_kappa = 1. Every mid-band triple's carry word is (rise, plateau, excursions)",
+  "kind": "EQUATION",
+  "payoff": "a rise is a PAIR-collision event and an excursion a TRIPLE-collision event, so the carry word reads off the geometry -- finitely many labels per octave",
+  "provenance": [
+   {
+    "anchor": "states `{0,1,2}`; rise `0→1` needs `t ≥ 2`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[P] -- symbolic"
  },
  "M.carry_free_exchange": {
   "area": "engine",
@@ -342,6 +397,59 @@
   },
   "verified_how": "[T], 6,016 asserts"
  },
+ "M.collision_locus": {
+  "area": "engine",
+  "expr": "L(S) = { m with an overlapping representation from the zeta support }",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "OFF the locus every coordinate is a pure subset-convolution -- Boolean, isosceles-pinned; ON it there are finitely many labelled carry strata. The programme's sporadics are on-locus labels",
+  "kind": "DEFINITION",
+  "payoff": "splits the problem into a Boolean part with no carries and a finite labelled part, which is what makes the sporadics a classification rather than a residue",
+  "provenance": [
+   {
+    "anchor": "`L(S) = {m with an overlapping representation from the zeta support}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "S_shadow": "O.shadow",
+   "T": "O.T"
+  },
+  "verified_how": "[P] -- symbolic"
+ },
+ "M.conspiracy_problem": {
+  "area": "engine",
+  "expr": "THE CONSPIRACY PROBLEM: no phase set has its 3-partition parity function spanned by its 2-partition point families",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the open problem reframed. A counterexample needs join confinement (every disjoint join of the odd-up-set anti-chain in the allowed bands) AND on-locus alignment (a finite carry-label case list), and must then survive the descent to the enumerated base",
+  "kind": "EQUATION",
+  "payoff": "states the whole open problem in extremal set theory rather than in ring theory, opening a toolbox the programme had not used",
+  "provenance": [
+   {
+    "anchor": "3-partition parity function spanned",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "UNVERIFIED",
+  "status": "CONJ",
+  "symbols": {
+   "T": "O.T",
+   "b_sign": "O.sign_word",
+   "safety": "O.safety"
+  },
+  "verified_how": "none as a proof -- a reframing, with the descent and the base as its two closures"
+ },
  "M.containment_law": {
   "area": "engine",
   "expr": "ring-absorbable => fold absorbed      [FALSE AS UNIVERSAL; true on the interacting stratum]",
@@ -430,11 +538,40 @@
    "G.general"
   ],
   "holds_when": "proof: Newton at k = 3 plus 2e_2 = p_1^2 - p_2 give 2p_3 + p_1^3 = 3 p_1 p_2 mod 8; square to mod 16 and reduce mod 8; the exact cancellation leaves p_6 + p_2^3 + p_2 E_2' = 0 mod 2, which the shadow's Newton converts to the shadow's phase",
+  "killed_by": "c426586",
   "kind": "EQUATION",
-  "payoff": "safety holds OUTRIGHT wherever the shadow breaks phase, so a whole stratum falls analytically and the hard core is exactly the phase towers",
+  "payoff": "the conclusion still holds and its coverage stands -- safety does hold outright where the shadow breaks phase -- but the phase tower is trivial at all levels and all j, so it buys nothing at the kill digit",
   "provenance": [
    {
     "anchor": "**`e₃(U) ≡ 0 (mod 4)` ⟹ `e₃(U²) ≡ 0 (mod 2)`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "SUPERSEDED",
+  "status": "DERIV",
+  "superseded_by": "M.frobenius_phase_descent",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "[P] -- derived and hand-verified twice; assert queued",
+  "why_closed": "TRIVIAL as stated. e_j(U^2) = e_j(U)^2 mod 2 for every j, by Frobenius on index subsets -- one line -- so top phase alone forces shadow phase and the conclusion never used the kill digit. Four Newton lines were spent on a one-line fact; a correction banner sits on the original"
+ },
+ "M.determinant_is_matching_parity": {
+  "area": "engine",
+  "expr": "mod 2 the determinant IS matching parity; the ultrametric echelon is the greedy leading matching and isosceles is its uniqueness;  unique matching => odd permanent => the certificate exists.   Graph form:  safety <=> some gap minor has odd matching parity",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Lindstrom-Gessel-Viennot mod 2, with the anti-chain as the uniqueness source. The sporadics are the DOUBLE-MATCHING locus, which is the collision locus",
+  "kind": "IDENTITY",
+  "payoff": "gives the certificate a graph-theoretic existence criterion, and identifies the sporadics with the double-matching locus -- two separately named obstructions shown to be one",
+  "provenance": [
+   {
+    "anchor": "mod 2 determinant = matching parity",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -445,9 +582,9 @@
   "status": "DERIV",
   "symbols": {
    "T": "O.T",
-   "e_3": "O.e_j"
+   "safety": "O.safety"
   },
-  "verified_how": "[P] -- derived and hand-verified twice; assert queued"
+  "verified_how": "[P] -- symbolic"
  },
  "M.determinant_theorem": {
   "area": "engine",
@@ -623,6 +760,33 @@
   "verified_how": "[M] 248/544, measured on both strata",
   "why_closed": "a sufficient condition that is not necessary cannot be the mechanism, so this closes the route of proving it by proving completeness -- while leaving the sufficiency intact where it applies"
  },
+ "M.exchange_rule": {
+  "area": "engine",
+  "expr": "(y + 2^m t)^2 = y^2 + 2^{m+1} y t + ...   -- squaring gains EXACTLY ONE DIGIT, and everything below it is the Frobenius image of phase",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "so a mod-4 hypothesis, Newton-shifted once, squares to mod 16 of which mod 8 is trivial: the first genuine descent content lives at 4 times the hypothesis modulus",
+  "kind": "IDENTITY",
+  "payoff": "prices the descent exactly, which is what turns 'iterate the lemma' into a budget",
+  "provenance": [
+   {
+    "anchor": "squaring gains EXACTLY one digit",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[P] -- symbolic, one line"
+ },
  "M.exit_theorem": {
   "area": "engine",
   "expr": "every phase member has a fold level j >= 1 with fold^j(F) not in L_j",
@@ -651,6 +815,33 @@
   },
   "verified_how": "measured at h = 32; superseded by the one-level form",
   "why_closed": "sharpened: every member exits at the FIRST fold, and the 16/64/576 spectrum is the PERSISTENCE depth, not the exit level. The 'exit at' phrasing was downstream drift and is corrected in place"
+ },
+ "M.exit_theorem_boolean": {
+  "area": "engine",
+  "expr": "safety(3)  <=>  for every shadow SET with C_0 = 0 mod 2:  [C_0/2] avoids the mod-2 column span",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "mod 4 only two ANF layers survive, so the spin is quantified away entirely",
+  "kind": "EQUATION",
+  "payoff": "re-derives the protocol's kill statement from scratch in three lines, with the sign word eliminated rather than carried",
+  "provenance": [
+   {
+    "anchor": "`[C₀/2]` avoids the mod-2 column span",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "b_sign": "O.sign_word",
+   "safety": "O.safety"
+  },
+  "verified_how": "[P]; three lines from the ANF ladder"
  },
  "M.first_fold_exit": {
   "area": "engine",
@@ -695,6 +886,34 @@
    "safety": "O.safety"
   },
   "verified_how": "[M] on all 700 members at three conductors and 2016/2016 out-of-census spine members at h = 64"
+ },
+ "M.frobenius_phase_descent": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "e_j(U^2) = e_j(U)^2   mod 2,   for every j",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Frobenius on index subsets; one line, for any multiset. So top phase alone forces shadow phase, at every level and every rung",
+  "kind": "IDENTITY",
+  "payoff": "the phase tower is TRIVIAL -- which is worth knowing precisely because four Newton lines were once spent deriving a corollary of it",
+  "provenance": [
+   {
+    "anchor": "`e_j(U²) ≡ e_j(U)² (mod 2)` for every `j`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[T], one line from Frobenius"
  },
  "M.gamma_discharge": {
   "area": "engine",
@@ -909,6 +1128,59 @@
   },
   "verified_how": "[T]"
  },
+ "M.kneser_ekr": {
+  "area": "engine",
+  "expr": "the alive lines live on the disjointness graph of the shadow -- an induced KNESER subgraph -- and join confinement's extreme case is the shadow being an INTERSECTING family, whose maximal forms are classified with the star canonical",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the star's centre is the programme's ANCHOR: the anchor law is the EKR-extremal face of join confinement",
+  "kind": "EQUATION",
+  "payoff": "identifies a law derived inside the programme with the extremal case of a classical theorem, which is a source of tools rather than a coincidence",
+  "provenance": [
+   {
+    "anchor": "the anchor law is the EKR-extremal face of join confinement",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "S_shadow": "O.shadow",
+   "T": "O.T"
+  },
+  "verified_how": "[P] -- a frame, not a proof; the EKR step is named as the next theorem"
+ },
+ "M.layer_rule": {
+  "area": "engine",
+  "expr": "THE LAYER RULE: ANF degree d lives at 2-adic depth d;  mod 4 sees d <= 1 (affine, for every j);  the ladder resolves at 2^{deg + 1}",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "'mod 16 sees everything' is the j = 3 instance of this, not a fact about 16",
+  "kind": "EQUATION",
+  "payoff": "makes every rung's resolution modulus computable from its degree",
+  "provenance": [
+   {
+    "anchor": "**THE LAYER RULE**: ANF degree `d` lives at 2-adic depth `d`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "b_sign": "O.sign_word",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[P] -- symbolic"
+ },
  "M.level_zero_closed": {
   "area": "engine",
   "expr": "digit_0(R k) = <rho, k>,   so the engine holds for every k with <rho, k> = 1",
@@ -1092,6 +1364,32 @@
    "T": "O.T"
   },
   "verified_how": "[T]; the census of representers is measured on 82 states"
+ },
+ "M.price_list": {
+  "area": "engine",
+  "expr": "THE PRICE LIST: phase descends FREE forever;  each further digit costs one squaring's new layer;  kill-failure has no spare digits, so iterated kill-descent is never free",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "hence the mod-16 layer yields at best the PER-OCTAVE ALTERNATIVE: shadow kill-failure, OR an explicit collision relation",
+  "kind": "EQUATION",
+  "payoff": "explains why the engine has layers 2 and 3 at all -- squaring cannot mint two digits -- which is an architectural fact derived rather than observed",
+  "provenance": [
+   {
+    "anchor": "**THE PRICE LIST (the architecture, derived)**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "e_j": "O.e_j",
+   "safety": "O.safety"
+  },
+  "verified_how": "[P] -- derived from the exchange rule"
  },
  "M.projection_identity": {
   "area": "engine",
@@ -1346,6 +1644,34 @@
   },
   "verified_how": "[M] at about 230k moves with zero hits; reduced to a theorem modulo the triple-run reduction and the depth-6 dichotomy"
  },
+ "M.state_degree_correspondence": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "carry state g  <->  interference degree g+1  <->  ANF layer (-2)^{g+1};   so the carry bound gamma <= 2 and the ANF degree bound <= 3 are THE SAME FACT.   For j-subsets: gamma <= j-1  <->  degree <= j",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "bounded memory IS bounded degree",
+  "kind": "IDENTITY",
+  "payoff": "unifies the two saturation laws that had been measured separately -- the channel-capacity face and the polynomial-degree face are one statement",
+  "provenance": [
+   {
+    "anchor": "**THE STATE–DEGREE CORRESPONDENCE**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[P] -- symbolic; both faces were independently measured first"
+ },
  "M.stationary_states_are_kummer": {
   "area": "engine",
   "expr": "the stationary states are the Kummer kernels:  sigma_3 v = E_2 v  -- the eigenvalue equation, with E_2 the Bloch phase;  T-invariant ones only at the quarter-turn shells",
@@ -1426,6 +1752,34 @@
    "T": "O.T"
   },
   "verified_how": "[M] with a derivation programme named: rank-3 factorization of the length-3 window, the channel-capacity count, and the parity tie"
+ },
+ "M.tiv_answer": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "TIV IS THE GAUGE GROUP OF THE KILL LAYER: the spin word acts on e_3 mod 4 only through the affine term 2L(t), so the complete TIV-invariant is the exit class  [C_0/2]  mod span{N_x}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the sampler's zero entropy IS the columns' gauge invariance. The per-prime version is the same free datum read mod p -- ramified gauge against split certificate, one degree of freedom",
+  "kind": "EQUATION",
+  "payoff": "answers the identification question the programme had carried open, and it answers it structurally: TIV is not a quantity to bound but a gauge freedom to quotient by",
+  "provenance": [
+   {
+    "anchor": "TIV is the gauge group of the kill layer",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "TIV": "O.TIV",
+   "b_sign": "O.sign_word",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "[P] -- derived from the ANF ladder's affine layer"
  },
  "M.triple_run_reduction": {
   "area": "engine",

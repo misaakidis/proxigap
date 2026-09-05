@@ -4634,5 +4634,239 @@
   "via": [
    "C.ultrametric"
   ]
+ },
+ {
+  "from": [
+   "M.anf_ladder"
+  ],
+  "provenance": [
+   {
+    "anchor": "`[C₀/2]` avoids the mod-2 column span",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.exit_theorem_boolean",
+  "verified_how": "mod 4 only two ANF layers survive, so the spin quantifies away",
+  "via": [
+   "C.anf_ladder"
+  ]
+ },
+ {
+  "from": [
+   "M.anf_ladder"
+  ],
+  "provenance": [
+   {
+    "anchor": "TIV is the gauge group of the kill layer",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.tiv_answer",
+  "verified_how": "the spin word acts mod 4 only through the affine layer, so the invariant is the quotient by the column span",
+  "via": [
+   "C.anf_ladder",
+   "C.naming_guard"
+  ]
+ },
+ {
+  "from": [
+   "M.anf_ladder"
+  ],
+  "provenance": [
+   {
+    "anchor": "**THE LAYER RULE**: ANF degree `d` lives at 2-adic depth `d`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.layer_rule",
+  "verified_how": "reading the ladder's degrees against its moduli",
+  "via": [
+   "C.anf_ladder"
+  ]
+ },
+ {
+  "from": [
+   "M.carry_automaton"
+  ],
+  "provenance": [
+   {
+    "anchor": "**THE STATE–DEGREE CORRESPONDENCE**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.state_degree_correspondence",
+  "verified_how": "the carry-state bound and the degree bound are the same bounded-memory fact",
+  "via": [
+   "C.carry_automaton",
+   "C.anf_ladder"
+  ]
+ },
+ {
+  "from": [
+   "M.state_degree_correspondence"
+  ],
+  "provenance": [
+   {
+    "anchor": "are THE SAME FACT",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.selection_rules_track_capacity",
+  "verified_how": "the correspondence makes the saturation law parametric in j",
+  "via": [
+   "C.carry_automaton"
+  ]
+ },
+ {
+  "from": [
+   "M.carry_automaton"
+  ],
+  "provenance": [
+   {
+    "anchor": "`L(S) = {m with an overlapping representation from the zeta support}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.collision_locus",
+  "verified_how": "the automaton's transitions are collision events, which defines the locus",
+  "via": [
+   "C.carry_automaton"
+  ]
+ },
+ {
+  "from": [
+   "M.collision_locus",
+   "M.exit_theorem_boolean"
+  ],
+  "provenance": [
+   {
+    "anchor": "3-partition parity function spanned",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "UNVERIFIED",
+  "to": "M.conspiracy_problem",
+  "verified_how": "off-locus the question is Boolean partition parities; on-locus it is a finite carry-label list",
+  "via": [
+   "C.join_confinement",
+   "C.sperner"
+  ]
+ },
+ {
+  "from": [
+   "M.conspiracy_problem"
+  ],
+  "provenance": [
+   {
+    "anchor": "the anchor law is the EKR-extremal face of join confinement",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "UNVERIFIED",
+  "to": "M.kneser_ekr",
+  "verified_how": "join confinement's extreme case is an intersecting family, which EKR classifies",
+  "via": [
+   "C.join_confinement",
+   "C.sperner"
+  ]
+ },
+ {
+  "from": [
+   "M.exchange_rule"
+  ],
+  "provenance": [
+   {
+    "anchor": "**THE PRICE LIST (the architecture, derived)**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.price_list",
+  "verified_how": "one digit per squaring, and kill-failure has none spare",
+  "via": [
+   "C.frobenius",
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.frobenius_phase_descent"
+  ],
+  "provenance": [
+   {
+    "anchor": "squaring gains EXACTLY one digit",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.exchange_rule",
+  "verified_how": "everything below the new digit is the Frobenius image of phase",
+  "via": [
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.half_turn_unique"
+  ],
+  "provenance": [
+   {
+    "anchor": "XOR with the top bit",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.anf_ladder",
+  "verified_how": "the antipode being the unique carry-free translation is what makes the spin a free Boolean variable",
+  "via": [
+   "C.anf_transform"
+  ]
+ },
+ {
+  "from": [
+   "M.determinant_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "mod 2 determinant = matching parity",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.determinant_is_matching_parity",
+  "verified_how": "the determinant read mod 2 is a matching count, with the anti-chain supplying uniqueness",
+  "via": [
+   "C.incidence"
+  ]
  }
 ]

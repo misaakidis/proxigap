@@ -1,4 +1,25 @@
 {
+ "B.coding.combinatorics.ekr_anchor": {
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "fence": "a frame that opens a toolbox, not an imported theorem: EKR has not been applied to close anything here, and the identification of the star's centre with the anchor is stated at the level of shape. The EKR step is named as an owed theorem",
+  "provenance": [
+   {
+    "anchor": "the anchor law is the EKR-extremal face of join confinement",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "via": [
+   "C.join_confinement",
+   "C.sperner"
+  ],
+  "what": "the alive lines live on an induced Kneser subgraph of the shadow's disjointness relation, so join confinement's extreme case is the shadow being an intersecting family -- Erdos-Ko-Rado territory, whose canonical maximal form is the star. The star's centre is the programme's own anchor, so the anchor law is the EKR-extremal face of join confinement"
+ },
  "B.coding.combinatorics.escape_is_coset_leader": {
   "domains": [
    "D.coding",
@@ -19,6 +40,27 @@
    "C.coinvariants"
   ],
   "what": "the escape depth is a coset-leader depth against the rank-2 code V_6; a dark member would be a codeword, and the odd circles are never in the code. The configurations are Prouhet-Tarry-Escott-like antichains under negation, and the Frobenius doubles depth"
+ },
+ "B.coding.graph.matching_parity": {
+  "domains": [
+   "D.coding",
+   "D.graph"
+  ],
+  "fence": "Lindstrom-Gessel-Viennot mod 2 is used as a dictionary; the identification of the double-matching locus with the collision locus is derived, but no graph-theoretic theorem is invoked to prove safety, and the criterion remains an equivalent restatement",
+  "provenance": [
+   {
+    "anchor": "safety ⟺ some gap minor has odd matching parity",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "via": [
+   "C.incidence",
+   "C.ultrametric"
+  ],
+  "what": "mod 2 the determinant is matching parity, the ultrametric echelon is the greedy leading matching and the isosceles law is its uniqueness; so a unique matching gives an odd permanent and the certificate exists. Safety becomes: some gap minor has odd matching parity, and the sporadics are the double-matching locus"
  },
  "B.coding.physics.carry_is_holonomy": {
   "domains": [

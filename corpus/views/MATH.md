@@ -165,6 +165,19 @@ the Hadamard butterfly is [[1,1],[1,-1]] = [[1,1],[1,1]] mod 2 -- RANK 1, singul
 - verified: [T]; elementary
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.anf_ladder`
+
+```
+e_3(U) = C_0 - 2 L(t) + 4 Q(t) - 8 Lambda(t)   EXACTLY   (C_0 the all-plus triple sum, L the columns, Q the pair-columns / Hessian, Lambda cubic)
+```
+- IDENTITY, DERIV
+- holds when: degree three, so MOD 16 SEES EVERYTHING: the two-digit system is the (-2)-adic ANF filtration -- mod 2 spin-blind is phase, mod 4 affine/columns, mod 8 quadratic/bond bits, mod 16 cubic, then nothing. j-subsets give degree j
+- regimes: G.smooth
+- verified: [P] -- a Boolean re-foundation round; the expansion is exact
+- derivations: 1 path(s), **1 independent**
+  - [M.half_turn_unique] via C.anf_transform
+- `c426586` SAFETY.md
+
 ### `M.anomaly_depth`
 
 ```
@@ -462,6 +475,17 @@ the fold is the radix-2 NTT butterfly;  p_r(S) = indicator-hat(r)
   - [M.bond_dimension_is_odd_part] via C.angular_radial → [M.two_functors] via C.angular_radial,C.fold
 - `c1f5f4a5` notes/PRIZE_PROOF_ROUND376_20260819.md
 - `6a8ac017` GEOMETRIC_PRIZE.md
+
+### `M.carry_automaton`
+
+```
+the three-addend carry automaton: states {0,1,2}; a rise 0 -> 1 needs t >= 2, a plateau at 1 needs t in {1,2}, an excursion 1 -> 2 needs t = 3, and 2 is unreachable from 0
+```
+- EQUATION, DERIV
+- holds when: the mid band is the state gamma_kappa = 1. Every mid-band triple's carry word is (rise, plateau, excursions)
+- regimes: G.smooth, G.general
+- verified: [P] -- symbolic
+- `c426586` SAFETY.md
 
 ### `M.carry_formula`
 
@@ -775,6 +799,19 @@ R_g is a PERMUTATION MODULE for Gamma = <3>, so R_g / im(sigma_3 + 1) = F_2^{#or
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown → [M.pushdown] via C.pushdown,C.maschke
 - `c426586` SAFETY.md
 
+### `M.collision_locus`
+
+```
+L(S) = { m with an overlapping representation from the zeta support }
+```
+- DEFINITION, DERIV
+- holds when: OFF the locus every coordinate is a pure subset-convolution -- Boolean, isosceles-pinned; ON it there are finitely many labelled carry strata. The programme's sporadics are on-locus labels
+- regimes: G.smooth
+- verified: [P] -- symbolic
+- derivations: 1 path(s), **1 independent**
+  - [M.carry_automaton] via C.carry_automaton
+- `c426586` SAFETY.md
+
 ### `M.complement_dual`
 
 ```
@@ -808,6 +845,18 @@ the condition family C -> V -> Z STABILIZES IN TWO STEPS
 - holds when: the finite-state fact behind any assembly of the induction
 - regimes: G.smooth
 - verified: [T]; filed as load-bearing
+- `c426586` SAFETY.md
+
+### `M.conspiracy_problem` — **UNVERIFIED**
+
+```
+THE CONSPIRACY PROBLEM: no phase set has its 3-partition parity function spanned by its 2-partition point families
+```
+- EQUATION, CONJ
+- holds when: the open problem reframed. A counterexample needs join confinement (every disjoint join of the odd-up-set anti-chain in the allowed bands) AND on-locus alignment (a finite carry-label case list), and must then survive the descent to the enumerated base
+- regimes: G.smooth
+- verified: none as a proof -- a reframing, with the descent and the base as its two closures
+- derivations: 0 path(s), **0 independent**
 - `c426586` SAFETY.md
 
 ### `M.containment_law` — **SUPERSEDED**
@@ -1041,7 +1090,7 @@ in R = F_2[Z]/(Z^N):   [Z^j] f = sum_i f_i C(i,j) = XOR_{i superset j} f_i   (Lu
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform
 - `c426586` THE_BOOLEAN_CHART.md
 
-### `M.descent_lemma`
+### `M.descent_lemma` — **SUPERSEDED**
 
 ```
 THE DESCENT LEMMA, for ANY multiset of 2h-th roots (no sieve, no pair-freeness, no mass):   e_3(U) = 0 mod 4   =>   e_3(U^2) = 0 mod 2   -- kill-failure at 2h forces PHASE at the shadow
@@ -1052,6 +1101,19 @@ THE DESCENT LEMMA, for ANY multiset of 2h-th roots (no sieve, no pair-freeness, 
 - verified: [P] -- derived and hand-verified twice; assert queued
 - derivations: 1 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.ultrametric → [M.safety3_valuation_form] via C.frobenius,C.carry_law
+- `c426586` SAFETY.md
+
+### `M.determinant_is_matching_parity`
+
+```
+mod 2 the determinant IS matching parity; the ultrametric echelon is the greedy leading matching and isosceles is its uniqueness;  unique matching => odd permanent => the certificate exists.   Graph form:  safety <=> some gap minor has odd matching parity
+```
+- IDENTITY, DERIV
+- holds when: Lindstrom-Gessel-Viennot mod 2, with the anti-chain as the uniqueness source. The sporadics are the DOUBLE-MATCHING locus, which is the collision locus
+- regimes: G.smooth
+- verified: [P] -- symbolic
+- derivations: 1 path(s), **1 independent**
+  - [M.interpolation_identity] via C.ultrametric_energy → [M.determinant_theorem] via C.incidence
 - `c426586` SAFETY.md
 
 ### `M.determinant_theorem`
@@ -1457,6 +1519,19 @@ Exc <= 512 n^{11/3} + O(n^2),  n >= 1024
   - [M.voloch_is_corvaja_zannier] via C.incidence
 - `0f598708` notes/GAP_LEDGER.md
 
+### `M.exchange_rule`
+
+```
+(y + 2^m t)^2 = y^2 + 2^{m+1} y t + ...   -- squaring gains EXACTLY ONE DIGIT, and everything below it is the Frobenius image of phase
+```
+- IDENTITY, DERIV
+- holds when: so a mod-4 hypothesis, Newton-shifted once, squares to mod 16 of which mod 8 is trivial: the first genuine descent content lives at 4 times the hypothesis modulus
+- regimes: G.smooth, G.general
+- verified: [P] -- symbolic, one line
+- derivations: 1 path(s), **1 independent**
+  - [M.frobenius_phase_descent] via C.frobenius
+- `c426586` SAFETY.md
+
 ### `M.exit_theorem` — **SUPERSEDED**
 
 ```
@@ -1466,6 +1541,19 @@ every phase member has a fold level j >= 1 with fold^j(F) not in L_j
 - holds when: the kill class's first odd digit lands outside the collapsed image; Tate form F not in im(A) + im(1+iota). Measured exits 576 / 64 / 16 at h = 32
 - regimes: G.smooth
 - verified: measured at h = 32; superseded by the one-level form
+- `c426586` SAFETY.md
+
+### `M.exit_theorem_boolean`
+
+```
+safety(3)  <=>  for every shadow SET with C_0 = 0 mod 2:  [C_0/2] avoids the mod-2 column span
+```
+- EQUATION, DERIV
+- holds when: mod 4 only two ANF layers survive, so the spin is quantified away entirely
+- regimes: G.smooth
+- verified: [P]; three lines from the ANF ladder
+- derivations: 1 path(s), **1 independent**
+  - [M.half_turn_unique] via C.anf_transform → [M.anf_ladder] via C.anf_ladder
 - `c426586` SAFETY.md
 
 ### `M.exotic_dichotomy`
@@ -1738,6 +1826,17 @@ err_t = eps_mca(C_t, delta) + |Lambda(C_t^{=2}, delta)|/|F|
 - derivations: 1 path(s), **1 independent**
   - [M.eps_mca_alphabet_invariant] via C.correlated_agreement
 - `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
+
+### `M.frobenius_phase_descent`
+
+```
+e_j(U^2) = e_j(U)^2   mod 2,   for every j
+```
+- IDENTITY, THM
+- holds when: Frobenius on index subsets; one line, for any multiset. So top phase alone forces shadow phase, at every level and every rung
+- regimes: G.smooth, G.general
+- verified: [T], one line from Frobenius
+- `c426586` SAFETY.md
 
 ### `M.full_config_fold`
 
@@ -2309,6 +2408,18 @@ safety(3)  <=>  F not in Psi(V_S)  for every phase member,   F = (e_3)_Z / 2  mo
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants
 - `c426586` SAFETY.md
 
+### `M.kneser_ekr`
+
+```
+the alive lines live on the disjointness graph of the shadow -- an induced KNESER subgraph -- and join confinement's extreme case is the shadow being an INTERSECTING family, whose maximal forms are classified with the star canonical
+```
+- EQUATION, DERIV
+- holds when: the star's centre is the programme's ANCHOR: the anchor law is the EKR-extremal face of join confinement
+- regimes: G.smooth
+- verified: [P] -- a frame, not a proof; the EKR step is named as the next theorem
+- derivations: 0 path(s), **0 independent**
+- `c426586` SAFETY.md
+
 ### `M.kummer_mask`
 
 ```
@@ -2384,6 +2495,19 @@ the finite branch of Larsen is excluded, so G_geom(F_j) >= SL_2
 - regimes: G.general
 - verified: A2 completed
 - `b4ba1049` notes/a2_finite_branch.md
+
+### `M.layer_rule`
+
+```
+THE LAYER RULE: ANF degree d lives at 2-adic depth d;  mod 4 sees d <= 1 (affine, for every j);  the ladder resolves at 2^{deg + 1}
+```
+- EQUATION, DERIV
+- holds when: 'mod 16 sees everything' is the j = 3 instance of this, not a fact about 16
+- regimes: G.smooth, G.general
+- verified: [P] -- symbolic
+- derivations: 1 path(s), **1 independent**
+  - [M.half_turn_unique] via C.anf_transform → [M.anf_ladder] via C.anf_ladder
+- `c426586` SAFETY.md
 
 ### `M.leaf_decomposition`
 
@@ -3250,6 +3374,19 @@ the pointwise ceiling is n^3 log n, which IS the interval
   - [M.sa_incidence] via C.incidence → [M.sa_is_large_values] via C.large_values
 - `9b3a570f` notes/THE_LARGE_VALUES_REFORMULATION.md
 
+### `M.price_list`
+
+```
+THE PRICE LIST: phase descends FREE forever;  each further digit costs one squaring's new layer;  kill-failure has no spare digits, so iterated kill-descent is never free
+```
+- EQUATION, DERIV
+- holds when: hence the mod-16 layer yields at best the PER-OCTAVE ALTERNATIVE: shadow kill-failure, OR an explicit collision relation
+- regimes: G.smooth
+- verified: [P] -- derived from the exchange rule
+- derivations: 1 path(s), **1 independent**
+  - [M.frobenius_phase_descent] via C.frobenius → [M.exchange_rule] via C.frobenius,C.ultrametric
+- `c426586` SAFETY.md
+
 ### `M.prime_choice_principle`
 
 ```
@@ -3716,8 +3853,9 @@ safety(j)'s selection rules are the CHANNEL CAPACITY of its own addition: for 5-
 - holds when: parametric in j; the saturation window tracks the carry-state count
 - regimes: G.smooth, G.general
 - verified: [M] at j = 5: 70/70 for 4-runs, one witness against 3-runs
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **2 independent**
   - [M.lucas_basis_theorem] via C.lucas_basis,C.lucas → [M.master_equation] via C.lucas_basis,C.transfer_channel → [M.three_level_emitter] via C.transfer_channel
+  - [M.carry_automaton] via C.carry_automaton,C.anf_ladder → [M.state_degree_correspondence] via C.carry_automaton
 - `c426586` SAFETY.md
 
 ### `M.semistable`
@@ -3982,6 +4120,19 @@ the state is a STABILIZER state by explicit tableau:  generators i^{-q(a) - 2<rh
   - [M.quadratic_refinement] via C.spin_form
 - `c426586` SAFETY.md
 
+### `M.state_degree_correspondence`
+
+```
+carry state g  <->  interference degree g+1  <->  ANF layer (-2)^{g+1};   so the carry bound gamma <= 2 and the ANF degree bound <= 3 are THE SAME FACT.   For j-subsets: gamma <= j-1  <->  degree <= j
+```
+- IDENTITY, DERIV
+- holds when: bounded memory IS bounded degree
+- regimes: G.smooth, G.general
+- verified: [P] -- symbolic; both faces were independently measured first
+- derivations: 1 path(s), **1 independent**
+  - [M.carry_automaton] via C.carry_automaton,C.anf_ladder
+- `c426586` SAFETY.md
+
 ### `M.stationary_states_are_kummer`
 
 ```
@@ -4146,6 +4297,19 @@ a_k / 2 = m_k / 2 + wrap_k + L(epsilonhat)_k
   - [M.lift_operator_kernel] via C.frobenius → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension
   - [M.elementary_form] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.tiv_answer`
+
+```
+TIV IS THE GAUGE GROUP OF THE KILL LAYER: the spin word acts on e_3 mod 4 only through the affine term 2L(t), so the complete TIV-invariant is the exit class  [C_0/2]  mod span{N_x}
+```
+- EQUATION, DERIV
+- holds when: the sampler's zero entropy IS the columns' gauge invariance. The per-prime version is the same free datum read mod p -- ramified gauge against split certificate, one degree of freedom
+- regimes: G.smooth
+- verified: [P] -- derived from the ANF ladder's affine layer
+- derivations: 1 path(s), **1 independent**
+  - [M.half_turn_unique] via C.anf_transform → [M.anf_ladder] via C.anf_ladder,C.naming_guard
+- `c426586` SAFETY.md
 
 ### `M.top_layer_law`
 

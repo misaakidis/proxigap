@@ -19,6 +19,10 @@
   "gloss": "approximating the orbit sum by an almost-periodic function; here it collapses to the trivial bound",
   "name": "almost-periodic / Bohr methods"
  },
+ "C.anf_ladder": {
+  "gloss": "e_3 expands EXACTLY as an alternating (-2)-adic series in the spin word, of degree three, so mod 16 sees everything and the two-digit system is that filtration: mod 2 spin-blind is phase, mod 4 affine, mod 8 quadratic, mod 16 cubic, then nothing. ANF degree d lives at 2-adic depth d, so a j-subset resolves at 2^{j+1}",
+  "name": "the ANF ladder and the layer rule"
+ },
  "C.anf_transform": {
   "gloss": "the Hadamard butterfly is rank 1 mod 2 so there is no QFT here; the one surviving butterfly is unitriangular, M = [[1,0],[1,1]], and M^{tensor kappa} is the Mobius / ANF transform -- the campaign's own filtration, its Pascal-Lucas machinery and its up-set parities are this one transform",
   "name": "ANF as the transform of characteristic two"
@@ -62,6 +66,10 @@
  "C.canonical_embedding": {
   "gloss": "orthogonality of the canonical embedding plus AM-GM bounds the ideal-lattice minimum from below",
   "name": "the canonical embedding"
+ },
+ "C.carry_automaton": {
+  "gloss": "states {0,1,2} with explicit transition conditions -- a rise needs two points sharing a bit, an excursion needs all three -- so every mid-band triple carries a finite carry word, and a rise is a PAIR collision while an excursion is a TRIPLE collision",
+  "name": "the three-addend carry automaton"
  },
  "C.carry_law": {
   "gloss": "splitting multiplicities m_r = 2m'_r + delta_r makes the fold a half-adder: the odd multiplicities ARE the carry bits and the level vector transforms by upsample-then-filter",
@@ -210,6 +218,10 @@
  "C.invisibility_budget": {
   "gloss": "the Vandermonde's valuation is the total ruler mass, and a nonzero move can hide only that deep -- so the budget is the inequality the digit ladder cannot supply from inside itself, and pair-freeness is exactly the cap that keeps it finite",
   "name": "the invisibility budget"
+ },
+ "C.join_confinement": {
+  "gloss": "the certificate sits at a disjoint join of the odd-up-set anti-chain, so a counterexample would need every such join confined to the allowed bands -- extremal set theory territory, with the intersecting-family extreme classified by EKR and its canonical form, the star, having the programme's anchor as its centre",
+  "name": "join confinement"
  },
  "C.joukowski": {
   "gloss": "the degree-2 quotient identifying z with 1/z; the dimension drop under which short orbits appear as fixed loci",

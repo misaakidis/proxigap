@@ -2498,3 +2498,69 @@ than an edit: the `{2,4} mod 8` reading was scope-limited, and absorbed depths a
 `0 mod 8` exist on both strata.
 
 **Batch bound:** commits — 25, the ceiling.
+
+---
+
+# BATCH 35 — gap backfill 15/29: the spin cube, the collision locus, TIV answered
+
+*25 commits. Source: `SAFETY.md` §7 @ `c426586` (S086–S090).*
+
+14 formulas, 12 steps, 2 claims, 3 concepts, 2 bridges.
+
+## A correction that lands on last batch's own bank
+
+Batch 34 banked `M.descent_lemma` from S085 as a `[P]` result with a four-line
+Newton proof. S090, five rounds later in the same blob, **corrects it as trivial**:
+`e_j(U²) ≡ e_j(U)² (mod 2)` for every `j`, by Frobenius on index subsets, one
+line — so top phase alone forces shadow phase and the lemma never touched the kill
+digit. `M.descent_lemma` is now `SUPERSEDED` by `M.frobenius_phase_descent`, with
+`why_closed` recording that four Newton lines were spent on a one-line fact.
+
+The document's own comment is the useful part and is banked as a claim: *"the S086
+method warning vindicated on our own lemma."* The round before had warned that
+Newton/sums/Gaussian machinery is for theorems and validation only — and the next
+round caught that warning being violated by its own author.
+
+Its *coverage* stands, which is why it is superseded rather than refuted: safety
+does hold where the shadow breaks phase. What is gone is the apparent depth.
+
+## TIV, answered
+
+**`M.tiv_answer`**: the spin word acts on `e₃` mod 4 only through the affine term,
+so **TIV is the gauge group of the kill layer** and the complete TIV-invariant is
+the exit class `[C₀/2] mod span{N_x}`. The sampler's zero entropy *is* the columns'
+gauge invariance.
+
+This sits beside batch 28's `K.coding.olane_tiv_is_not_the_corpus_tiv` without
+contradicting it: the O lane's antipode symmetry is a symmetry of the shadow and
+is not TIV; the S lane's answer is that TIV is a gauge freedom on the sign word.
+Two lanes, one open question, and the corpus now holds both halves of the answer
+with the negative one intact.
+
+## Two bounds shown to be one fact
+
+`M.state_degree_correspondence`: carry state `g` ↔ interference degree `g+1` ↔ ANF
+layer `(−2)^{g+1}`, so **the carry bound `γ ≤ 2` and the ANF degree bound `≤ 3`
+are the same fact.** Bounded memory *is* bounded degree. The two saturation laws
+measured separately in batch 34 collapse into one, parametrically in `j`.
+
+And `K.coding.the_two_sixteens_are_different` — the degree-driven `2^{j+1}` and the
+hypothesis-driven `4×4` coincide only at `j = 3`. A numerical coincidence at one
+rung had been reading as a structural fact.
+
+## The reframing, and two new toolboxes
+
+`M.anf_ladder` (`e₃` is exactly a degree-3 `(−2)`-adic series, so mod 16 sees
+everything) → `M.exit_theorem_boolean` (the spin quantified away) →
+`M.conspiracy_problem` (`UNVERIFIED`): **no phase set has its 3-partition parity
+function spanned by its 2-partition point families.** The whole open problem, in
+extremal set theory.
+
+With it two bridges, both `SHARED-MECHANISM` and both fenced as toolboxes rather
+than imports: `B.coding.combinatorics.ekr_anchor` — the alive lines live on an
+induced Kneser subgraph, join confinement's extreme case is an intersecting family,
+and **the EKR star's centre is the programme's own anchor** — and
+`B.coding.graph.matching_parity`, where the mod-2 determinant is matching parity and
+the sporadics are identified with the double-matching locus.
+
+**Batch bound:** commits — 25, the ceiling.

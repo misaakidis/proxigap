@@ -30,6 +30,7 @@
 | TERMINAL | M.arf_route_closed | b_1 has a NON-ZERO quasilinear part on rad beta from g = 16 up, so it is a SINGULAR form of type (1,s):  no Arf invariant, and the Gauss-sum / Milgram non-vanishing template does not apply |  |  | the second Arf-type programme to come back degenerate; there is no invariant to compute, so the route is not blocked but absent |
 | SUPERSEDED | M.coboundary_holography | the coboundary theorem: holography lands exactly; flat primes = Mersenne divisors |  | eab89c0 | M.holography_is_capacity |
 | SUPERSEDED | M.containment_law | ring-absorbable => fold absorbed      [FALSE AS UNIVERSAL; true on the interacting stratum] |  | c426586 | M.visibility_filtration |
+| SUPERSEDED | M.descent_lemma | THE DESCENT LEMMA, for ANY multiset of 2h-th roots (no sieve, no pair-freeness, no mass):   e_3(U) = 0 mod 4   =>   e_3(U^2) = 0 mod 2   -- kill-failure at 2h forces PHASE at the shadow |  | c426586 | M.frobenius_phase_descent |
 | REFUTED | M.dichotomy_conjecture | solvable => flattenable, at multiset scope      [FALSE] |  | c426586 | one octave short: exhaustive support at one merge, refuted at the next. The multiset-scope gamma-fold lemma falls with it; the set scope survives |
 | SUPERSEDED | M.dirt_demand_26_4 | N_0 <= 2^26.4 |  | d98f100 | M.dirt_bound |
 | TERMINAL | M.echo_does_not_recurse | the folded system is NOT a smaller member's system (0/40), so (ONE OCTAVE) is FLAT, not inductive;   the second octave is strictly worse, 656 -> 640 |  |  | the natural induction is absent, which is why the other lanes route their octave inductions through mono-parity lifts and the minority-parity count instead |
@@ -50,3 +51,5 @@
 | STEP | M.digit_law+M.L2_theorem→M.L1_law |  | C.ultrametric, C.carry_law |  |  |
 | STEP | M.tritone_identity→M.one_octave |  | C.depth_replaces_frequency |  |  |
 | STEP | M.truncation_criterion+M.level_zero_closed→M.survival_law |  | C.one_ruler, C.band_dispersion |  |  |
+| STEP | M.collision_locus+M.exit_theorem_boolean→M.conspiracy_problem |  | C.join_confinement, C.sperner |  |  |
+| STEP | M.conspiracy_problem→M.kneser_ekr |  | C.join_confinement, C.sperner |  |  |
