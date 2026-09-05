@@ -395,6 +395,17 @@ sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0
 - verified: the certificate has its own centre of gravity
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.base_constant_bracket` — **REFUTED**
+
+```
+beta_free = c*N  with  c in [0.82, H]   (floor proved-modulo, cap entropy, cap measured)
+```
+- INEQUALITY, DERIV
+- holds when: the bracket needed for absolute staircase placement. REFUTED SIX ROUNDS LATER: the exact value is c = log2(3)/2 = 0.7925, which is BELOW the stated floor of 0.82, so the floor -- which was only 'proved-modulo' -- did not hold
+- regimes: G.smooth
+- verified: [M] cap measured, floor proved-modulo -- and the modulo did not discharge
+- `d4484d1` SYNTHESIS_SESSION_470_516_20260825.md
+
 ### `M.base_count_exact`
 
 ```
@@ -1372,6 +1383,17 @@ either rho_6 reduces (horn A), OR the parity is captured below (horn B: the all-
 - regimes: G.smooth
 - verified: [M] 544/544, split 486/58 between the two horns
 - `c426586` SAFETY.md
+
+### `M.depth_recursion`
+
+```
+d = min( 2 d(Delta),  1 + 2 d(S_o) )
+```
+- RECURRENCE, PROVED
+- holds when: the exact depth recursion: cancellation costs parity, and coset configurations are the extremals
+- regimes: G.smooth
+- verified: [P] exact, with the extremal case identified
+- `d4484d1` SYNTHESIS_SESSION_470_516_20260825.md
 
 ### `M.depth_theorem`
 
@@ -4700,6 +4722,17 @@ e_k(X) = A_k(z^2) + (1+z) B_k(z^2) for k = 1,2,3 with   A_1 = e1bar(U), B_1 = e1
   - [M.harmonic_form] via C.carry_law
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.renormalization`
+
+```
+(a, u)  ->  (a + u) / 2^tau;   rate = readout depth;  the squaring cascade mu -> mu^{2^tau}
+```
+- RECURRENCE, PROVED
+- holds when: width-1 renormalization is an exact set identity, and the rate is how many cells the fold merges
+- regimes: G.smooth
+- verified: [P] exact set identity
+- `d4484d1` SYNTHESIS_SESSION_470_516_20260825.md
+
 ### `M.residual_is_one_number`
 
 ```
@@ -5090,6 +5123,17 @@ sigma_{n+1} is DIAGONAL:  zeta^s -> (-1)^s zeta^s;   the set-negation is the SHI
 - verified: proved; the correction is recorded in the ledger with what it invalidates
 - `c426586` SAFETY.md
 
+### `M.sign_linearization`
+
+```
+F(delta) = C + 2 sum_i delta_i R(x_i)   mod q^{2h}   -- the DIGITAL LITTLEWOOD-OFFORD
+```
+- IDENTITY, PROVED
+- holds when: the sign linearization theorem: signs enter linearly at this modulus, so a sign vector is an anticoncentration problem and not a search
+- regimes: G.smooth
+- verified: [P] the linearization is exact at the stated modulus
+- `d4484d1` SYNTHESIS_SESSION_470_516_20260825.md
+
 ### `M.sign_lives_in_the_ext`
 
 ```
@@ -5165,6 +5209,17 @@ e_3(S_0) = z^2 * y * V^3 * (1 + z^2)      -- the six-point skeleton
 - regimes: G.smooth
 - verified: section 50; harness o026au_pair_quarter_closed_form.py
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
+
+### `M.slack_law`
+
+```
+sigma' = sigma/2 - u,   sigma = mass - rung.   Every telescope terminates within log2(sigma_0) folds: at sigma = 0 the CORNER (maximal gap => coset => torsor value), or at sigma < 0 OVERSHOOT, which is EMPTY
+```
+- RECURRENCE, PROVED
+- holds when: the two corners of the intuition are ONE attractor: heaviness buys earliness buys tininess, and witnesses are carry numerals landing on the diagonal. The law also PREDICTED the measured u = 6 emptiness, which dissolved the kills-accident worry
+- regimes: G.smooth
+- verified: [P] R514; and it predicted a measured emptiness that had been treated as a possible small-size fluke
+- `d4484d1` SYNTHESIS_SESSION_470_516_20260825.md
 
 ### `M.slater_is_unit`
 
@@ -5356,6 +5411,17 @@ the state is a STABILIZER state by explicit tableau:  generators i^{-q(a) - 2<rh
   - [M.quadratic_refinement] via C.spin_form
 - `c426586` SAFETY.md
 
+### `M.staircase`
+
+```
+beta(a,n) = beta_free(n / 2^{ceil(log2 a)}) + O(1) -- CONSTANT ON DYADIC RUNG BRACKETS, halving at edges, dust only at bracket-entry rungs.   Hence a* = 2^{s*-1} + 1  with  s* = ceil(log2(c n / A)),  and  delta* = 1 - rho - a*/n
+```
+- EQUATION, PROVED
+- holds when: dust measured at about x3 at rung 3 and identically 0 at rung 4 by overshoot. TWO-SIDEDNESS IS AUTOMATIC: the two sides are the two ends of one stair
+- regimes: G.smooth
+- verified: [P] R516, given the marked residues; the bracket structure is measured at rungs 3 and 4
+- `d4484d1` SYNTHESIS_SESSION_470_516_20260825.md
+
 ### `M.state_degree_correspondence`
 
 ```
@@ -5379,6 +5445,17 @@ the stationary states are the Kummer kernels:  sigma_3 v = E_2 v  -- the eigenva
 - regimes: G.smooth
 - verified: [P] -- a physics reading of proved identities, not an independent proof
 - `c426586` SAFETY.md
+
+### `M.step_theorem`
+
+```
+the stack touches (a-1) + F slots with F = max(0, (u-a)/2).   F = 0: the window is zero and THE GAP DESCENDS INTACT.   F > 0: an affine image of F level-down coordinates, and sigma' = sigma/2 - a - 2F -- FREEDOM IS PAID BY SLACK AT RATE TWO
+```
+- EQUATION, PROVED
+- holds when: one stack, one determinant, one budget. Absorption in the F = 0 case is automatic by degenerate appending
+- regimes: G.smooth
+- verified: [P] R515, computed; the general case is the same two lines
+- `d4484d1` SYNTHESIS_SESSION_470_516_20260825.md
 
 ### `M.structure_theorem`
 
@@ -5562,6 +5639,17 @@ THE PINCER: darkness owes archimedean SPREAD, 2-adic CLUSTERING, and exact count
 - derivations: 1 path(s), **1 independent**
   - [M.inverse_set_identity] via C.reciprocity → [M.rung_split+M.reciprocity] via C.kronecker_endgame,C.reciprocity
 - `c426586` notes/PRIZE_PROOF_O026_20260902.md
+
+### `M.third_generator`
+
+```
+e_k(V') - e_k(V) = (x' - x) e_{k-1}(V \ x)   -- the closed system
+```
+- IDENTITY, PROVED
+- holds when: the third generator: one-point moves close the system of elementary-symmetric relations
+- regimes: G.general
+- verified: [P] an identity
+- `d4484d1` SYNTHESIS_SESSION_470_516_20260825.md
 
 ### `M.three_adic_unit_law` — **REFUTED**
 

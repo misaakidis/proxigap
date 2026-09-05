@@ -650,5 +650,37 @@
    }
   },
   "verified_how": "nilpotency verified n = 4..512, all pass; the crystal identity 1_{mu_d} = (1+x)^{n-n/d} verified 27/27"
+ },
+ "M.sign_linearization": {
+  "area": "digital",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.esseen_identity"
+   }
+  ],
+  "expr": "F(delta) = C + 2 sum_i delta_i R(x_i)   mod q^{2h}   -- the DIGITAL LITTLEWOOD-OFFORD",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the sign linearization theorem: signs enter linearly at this modulus, so a sign vector is an anticoncentration problem and not a search",
+  "kind": "IDENTITY",
+  "payoff": "puts the sign degrees of freedom into a form a classical anticoncentration theorem can read",
+  "provenance": [
+   {
+    "anchor": "`F(δ) ≡ C + 2Σδ_iR(x_i)` mod `𝔮^{2h}` — the digital Littlewood–Offord",
+    "commit": "d4484d1",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "sign_word": "O.sign_word"
+  },
+  "verified_how": "[P] the linearization is exact at the stated modulus"
  }
 }

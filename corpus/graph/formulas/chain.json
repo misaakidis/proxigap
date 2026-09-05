@@ -26,6 +26,57 @@
   "verified_how": "measured exhaustively at n = 32 with the full profile recorded",
   "why_closed": "family-level decay is dead: the profile peaks at t = 2 rather than decaying. The originally measured law can only ever have been an IMAGE-level statement, which is the fibre law's subject"
  },
+ "M.base_constant_bracket": {
+  "area": "chain",
+  "edges": [
+   {
+    "kind": "contradicts",
+    "provenance": [
+     {
+      "anchor": "Base `β_free = c·N`, `c ∈ [0.82, H]`",
+      "commit": "d4484d1",
+      "date": "2026-08-25",
+      "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+     }
+    ],
+    "standing": "REFUTED",
+    "to": "M.base_count_exact",
+    "verified_how": "0.7925 < 0.82, so the exact value violates this bracket's lower end"
+   }
+  ],
+  "expr": "beta_free = c*N  with  c in [0.82, H]   (floor proved-modulo, cap entropy, cap measured)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the bracket needed for absolute staircase placement. REFUTED SIX ROUNDS LATER: the exact value is c = log2(3)/2 = 0.7925, which is BELOW the stated floor of 0.82, so the floor -- which was only 'proved-modulo' -- did not hold",
+  "killed_by": {
+   "anchor": "c = log2(3)/2",
+   "commit": "a64bf30",
+   "date": "2026-08-25",
+   "file": "notes/PRIZE_PROOF_ROUND532_20260825.md"
+  },
+  "kind": "INEQUALITY",
+  "payoff": "cite for the history of the constant; the exact value supersedes it and contradicts its floor",
+  "provenance": [
+   {
+    "anchor": "Base `β_free = c·N`, `c ∈ [0.82, H]`",
+    "commit": "d4484d1",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "DERIV",
+  "symbols": {
+   "c": {
+    "range": "a real in (0,1)",
+    "role": "the base constant"
+   },
+   "crystal": "O.crystal"
+  },
+  "verified_how": "[M] cap measured, floor proved-modulo -- and the modulo did not discharge"
+ },
  "M.base_count_exact": {
   "area": "chain",
   "canonical": true,
@@ -154,6 +205,38 @@
    "T": "O.T"
   },
   "verified_how": "[M] exact at the deepest strata; the dichotomy is [P+M] sharp in both directions with no dihedral collisions"
+ },
+ "M.depth_recursion": {
+  "area": "chain",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.step_theorem"
+   }
+  ],
+  "expr": "d = min( 2 d(Delta),  1 + 2 d(S_o) )",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the exact depth recursion: cancellation costs parity, and coset configurations are the extremals",
+  "kind": "RECURRENCE",
+  "payoff": "an identity where the programme had been using estimates, which is the standing instruction it was produced under",
+  "provenance": [
+   {
+    "anchor": "the exact depth recursion (`d = min(2d(Δ), 1+2d(S_o))`",
+    "commit": "d4484d1",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "escape_depth": "O.escape_depth"
+  },
+  "verified_how": "[P] exact, with the extremal case identified"
  },
  "M.dual_is_the_locator": {
   "area": "chain",
@@ -306,6 +389,184 @@
   },
   "verified_how": "[P] R531, stated as an upper bound with its slack acknowledged"
  },
+ "M.renormalization": {
+  "area": "chain",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.step_theorem"
+   }
+  ],
+  "expr": "(a, u)  ->  (a + u) / 2^tau;   rate = readout depth;  the squaring cascade mu -> mu^{2^tau}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "width-1 renormalization is an exact set identity, and the rate is how many cells the fold merges",
+  "kind": "RECURRENCE",
+  "payoff": "makes the rate a readout depth rather than a separate parameter, which is what lets one calculation serve the whole menu",
+  "provenance": [
+   {
+    "anchor": "the renormalization `(a,u) ↦ (a+u)/2^τ`",
+    "commit": "d4484d1",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": {
+    "range": "a >= 1",
+    "role": "rung"
+   },
+   "rung": "O.rung",
+   "u": {
+    "range": "u >= 0",
+    "role": "carry"
+   }
+  },
+  "verified_how": "[P] exact set identity"
+ },
+ "M.slack_law": {
+  "area": "chain",
+  "canonical": true,
+  "expr": "sigma' = sigma/2 - u,   sigma = mass - rung.   Every telescope terminates within log2(sigma_0) folds: at sigma = 0 the CORNER (maximal gap => coset => torsor value), or at sigma < 0 OVERSHOOT, which is EMPTY",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the two corners of the intuition are ONE attractor: heaviness buys earliness buys tininess, and witnesses are carry numerals landing on the diagonal. The law also PREDICTED the measured u = 6 emptiness, which dissolved the kills-accident worry",
+  "kind": "RECURRENCE",
+  "payoff": "one budget for the whole descent, with a proved termination bound and an explicit terminal case at each end",
+  "provenance": [
+   {
+    "anchor": "**The slack law** `σ′ = σ/2 − u` (σ = mass − rung)",
+    "commit": "d4484d1",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "rung": "O.rung",
+   "sigma": {
+    "range": "sigma = mass - rung",
+    "role": "slack"
+   },
+   "u": {
+    "range": "u >= 0",
+    "role": "carry"
+   }
+  },
+  "verified_how": "[P] R514; and it predicted a measured emptiness that had been treated as a possible small-size fluke"
+ },
+ "M.staircase": {
+  "area": "chain",
+  "canonical": true,
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "anchor": "`β(a,n) = β_free(n/2^{⌈log₂a⌉}) + O(1)`",
+      "commit": "d4484d1",
+      "date": "2026-08-25",
+      "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.answer_point_general",
+    "verified_how": "the staircase's bracket entry point IS a*, and delta* = 1 - rho - a*/n is read off it"
+   }
+  ],
+  "expr": "beta(a,n) = beta_free(n / 2^{ceil(log2 a)}) + O(1) -- CONSTANT ON DYADIC RUNG BRACKETS, halving at edges, dust only at bracket-entry rungs.   Hence a* = 2^{s*-1} + 1  with  s* = ceil(log2(c n / A)),  and  delta* = 1 - rho - a*/n",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "dust measured at about x3 at rung 3 and identically 0 at rung 4 by overshoot. TWO-SIDEDNESS IS AUTOMATIC: the two sides are the two ends of one stair",
+  "kind": "EQUATION",
+  "payoff": "the answer point in two lines, and two-sidedness for free rather than as a second argument",
+  "provenance": [
+   {
+    "anchor": "`β(a,n) = β_free(n/2^{⌈log₂a⌉}) + O(1)`",
+    "commit": "d4484d1",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A": {
+    "range": "A = log2(eps* |F|)",
+    "role": "the budget in bits"
+   },
+   "a": {
+    "range": "a >= 1",
+    "role": "rung"
+   },
+   "delta_star": "O.delta_star",
+   "rung": "O.rung"
+  },
+  "verified_how": "[P] R516, given the marked residues; the bracket structure is measured at rungs 3 and 4"
+ },
+ "M.step_theorem": {
+  "area": "chain",
+  "canonical": true,
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "**freedom is paid by slack at rate two**",
+      "commit": "d4484d1",
+      "date": "2026-08-25",
+      "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.slack_law",
+    "verified_how": "the slack law is this step with the F-term folded into u"
+   }
+  ],
+  "expr": "the stack touches (a-1) + F slots with F = max(0, (u-a)/2).   F = 0: the window is zero and THE GAP DESCENDS INTACT.   F > 0: an affine image of F level-down coordinates, and sigma' = sigma/2 - a - 2F -- FREEDOM IS PAID BY SLACK AT RATE TWO",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "one stack, one determinant, one budget. Absorption in the F = 0 case is automatic by degenerate appending",
+  "kind": "EQUATION",
+  "payoff": "prices the only choice the descent has -- keep the gap or buy freedom -- in a single currency",
+  "provenance": [
+   {
+    "anchor": "the stack touches `(a−1) + F` slots, `F = max(0, (u−a)/2)`",
+    "commit": "d4484d1",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": {
+    "range": "a >= 1",
+    "role": "rung"
+   },
+   "rung": "O.rung",
+   "sigma": {
+    "range": "sigma = mass - rung",
+    "role": "slack"
+   },
+   "u": {
+    "range": "u >= 0",
+    "role": "carry"
+   }
+  },
+  "verified_how": "[P] R515, computed; the general case is the same two lines"
+ },
  "M.ternary_is_binary_through_the_involution": {
   "area": "chain",
   "expr": "4^{n/2} = 2^n configurations map to 3^{n/2} values: reducing mod X^{n/2}+1 sends the antipodal pair (i, i+n/2) to c_i = [i in T] - [i+n/2 in T] in {-1,0,+1}, and the four states per class read as three because empty and pair both read 0",
@@ -332,5 +593,37 @@
    "shadow": "O.shadow"
   },
   "verified_how": "[P] R531 s0, an identification rather than a theorem"
+ },
+ "M.third_generator": {
+  "area": "chain",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.step_theorem"
+   }
+  ],
+  "expr": "e_k(V') - e_k(V) = (x' - x) e_{k-1}(V \\ x)   -- the closed system",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "the third generator: one-point moves close the system of elementary-symmetric relations",
+  "kind": "IDENTITY",
+  "payoff": "closes the move algebra, so a transport argument has a finite generating set to work with",
+  "provenance": [
+   {
+    "anchor": "the third generator",
+    "commit": "d4484d1",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[P] an identity"
  }
 }

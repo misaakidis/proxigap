@@ -3278,3 +3278,59 @@ stage at which this programme's errors occur: *"surely the assembly is routine"*
 
 **Bound.** 0 problems with `--anchors`. Isolated formulas fell to 23 with no
 claims isolated — every node banked this batch is reachable.
+
+---
+
+## Batch 47 — rounds 470–521, the chain's architecture (gap backfill 27/29)
+
+**Range** `c4b7136` … `ff08047`, 25 commits.
+**Source read**: `SYNTHESIS_SESSION_470_516_20260825.md` @ `d4484d1`, in full.
+
+**Gate 4 first, and it found a hole.** A grep of every formula shard for the
+chain's own mechanisms — the slack law, the step theorem, the staircase, the
+depth recursion, the third generator, the renormalization — returned **nothing**.
+The corpus had 497 formulas of the arithmetic engine and **not one of the
+architecture that assembles them**: `M.corner_law`, `M.fold_law`,
+`M.rung_law_linear` and the rest are all engine-lane objects with different
+content. So this batch is not depth on banked material; it is a missing floor.
+
+**Banked — 8 formulas.** `M.slack_law` (`σ′ = σ/2 − u`, terminating within
+`log₂σ₀` folds at a corner or in emptiness — and it *predicted* a measured
+emptiness that had been treated as a possible small-size fluke),
+`M.step_theorem` (`(a−1) + F` slots, `F = max(0,(u−a)/2)`, freedom paid by slack
+at rate two), `M.staircase` (`β(a,n) = β_free(n/2^{⌈log₂a⌉}) + O(1)`, with an
+`implies` edge onto `M.answer_point_general` — the staircase's bracket entry
+point *is* `a*`), `M.depth_recursion`, `M.sign_linearization` (the digital
+Littlewood–Offord), `M.third_generator`, `M.renormalization`, and one filed
+**REFUTED**.
+
+**The refuted one is the batch's real finding.** The synthesis brackets the base
+constant as `c ∈ [0.82, H]`, floor **proved-modulo**. Batch 45 banked R532's
+exact value `c = log₂3/2`. That is **0.79248 — below the floor.** So this is not
+a supersession by sharpening: the exact answer *violates* a lower bound that was
+claimed as proved-modulo, and no document says which assumption failed. Banked as
+`M.base_constant_bracket` (REFUTED, `killed_by` `a64bf30`) with a `contradicts`
+edge, the claim
+`K.coding.the_base_constant_broke_its_own_floor`, and a new question
+`Q.which_floor_assumption_failed` — because anything else resting on the same
+undischarged hypothesis is currently unaudited and the corpus cannot tell what it
+is.
+
+This is the sharpest case yet for backwards traversal: the bracket and the exact
+value are six rounds and two documents apart, and a forward sweep would have
+banked the floor, then banked the exact value, and never put the two numbers next
+to each other.
+
+**Banked — 7 claims**, including `K.coding.the_chain_is_six_steps` (the index
+under which the rest of this corpus files),
+`K.coding.a_smooth_domain_can_only_collide_with_itself` (the programme's own
+depth–weight law reaching, from the inside, the same conclusion [YZ26] reaches
+from the outside about structured parity-check matrices),
+`K.coding.the_witness_is_an_extension_after_all` (falsified symbolically at R508,
+partially resurrected at R512 by `d`-parity — the falsified form and the live
+form must never be cited as one another), and
+`K.coding.the_capacity_equation_has_a_quantization_threshold` (false at rung 3 by
+a measured ×2.8, exact from rung 4).
+
+**Bound.** 0 problems with `--anchors`; isolated formulas at the 23-node
+baseline; closed nodes 45 → 46.

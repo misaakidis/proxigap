@@ -145,6 +145,43 @@
   "status": "PROVED",
   "verified_how": "owned in the arc's corrections ledger, with the diagnostic that caught it named"
  },
+ "K.coding.a_smooth_domain_can_only_collide_with_itself": {
+  "concepts": [
+   "C.local_property",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.the_structured_case_must_count_exactly"
+   },
+   {
+    "kind": "about",
+    "to": "M.depth_recursion"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.domain",
+  "payoff": "one sentence connecting the programme's own mechanism to the published reason a structured code needs an exact count",
+  "provenance": [
+   {
+    "anchor": "a smooth domain can only collide with itself",
+    "commit": "d4484d1",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The depth-weight law says a smooth domain can only collide with itself. That is the structural reason the census is a domain quantity and not a probability, and it is the same fact [YZ26] reaches from the other side when it says the union bound is unavailable once the parity-check matrix is structured.",
+  "status": "PROVED",
+  "verified_how": "[P] the depth-weight law; the connection to the published statement is an identification, not a theorem"
+ },
  "K.coding.a_vacuous_kill_is_worse_than_none": {
   "concepts": [
    "C.falsifier_run",
@@ -4415,6 +4452,51 @@
   "status": "PROVED",
   "verified_how": "[L] quoted verbatim from [BCGM25] s1"
  },
+ "K.coding.the_base_constant_broke_its_own_floor": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.base_constant_bracket"
+   },
+   {
+    "kind": "about",
+    "to": "M.base_count_exact"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.c_is_log2_3_over_2"
+   },
+   {
+    "kind": "about",
+    "to": "Q.which_floor_assumption_failed"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "a 'proved-modulo' lower bound that the exact answer violates is a different kind of error from a retraction, and it is the kind a forward sweep never sees, because the bracket and the exact value are six rounds and two documents apart",
+  "provenance": [
+   {
+    "anchor": "Base `β_free = c·N`, `c ∈ [0.82, H]`",
+    "commit": "d4484d1",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The base constant was bracketed as c in [0.82, H] with the floor 'proved-modulo'. Six rounds later the exact value is c = log2(3)/2 = 0.7925, which is BELOW that floor -- so the floor's modulo did not discharge. Which assumption failed is not stated anywhere.",
+  "status": "PROVED",
+  "verified_how": "arithmetic: log2(3)/2 = 0.79248 < 0.82; both numbers read at source"
+ },
  "K.coding.the_base_is_the_pre_comma_world": {
   "concepts": [
    "C.the_comma",
@@ -4542,6 +4624,50 @@
   "status": "DERIV",
   "verified_how": "[P]; the block-level Cramer inequality that would make it a proof is explicitly owed"
  },
+ "K.coding.the_capacity_equation_has_a_quantization_threshold": {
+  "concepts": [
+   "C.enumeration_is_forced",
+   "C.falsifier_run"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.staircase"
+   },
+   {
+    "kind": "about",
+    "to": "M.slack_law"
+   }
+  ],
+  "evidence": [
+   {
+    "null": "the capacity equation holds at every rung",
+    "scale": "rungs 3 and 4, exhaustive at the tested sizes",
+    "verdict": "false at rung 3 (x2.8), exact at rung 4"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.rung",
+  "payoff": "fixes exactly where the equation may be used and where it may not, with the boundary measured rather than assumed",
+  "provenance": [
+   {
+    "anchor": "exact on the nose at rung 4",
+    "commit": "d4484d1",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The capacity equation is FALSE at rung 3's deep pencil, by a measured factor of about 2.8, and EXACT ON THE NOSE from rung 4 up. That is a measured quantization threshold, not a small-size artefact -- the slack law later predicted the rung-6 emptiness independently.",
+  "status": "MEASURED",
+  "verified_how": "[M] R504, exhaustive at the tested sizes; the worry that rung-4 exactness was a fluke was later dissolved by the slack law"
+ },
  "K.coding.the_carry_of_the_sum_escapes_the_span": {
   "concepts": [
    "C.no_self_halving",
@@ -4656,6 +4782,47 @@
   "statement": "Sixteen of THE_PROOF's statements are Lean theorems, including the bridge for EVERY PAIR and the grid-point identity for the general answer point. The build reports 3034 jobs, 0 sorries, 0 warnings, and every theorem is print-axioms clean.",
   "status": "THM",
   "verified_how": "[C] a Lean development with a section map; the build output is quoted with its job count and its zero sorries"
+ },
+ "K.coding.the_chain_is_six_steps": {
+  "concepts": [
+   "C.fold",
+   "C.horizon"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.slack_law"
+   },
+   {
+    "kind": "about",
+    "to": "M.step_theorem"
+   },
+   {
+    "kind": "about",
+    "to": "M.staircase"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "the shape a reader has to hold in their head, and the index under which every other mechanism in this corpus is filed",
+  "provenance": [
+   {
+    "anchor": "toward \"prove at the edge and telescope\" — on the elegant chain: **gap → stack → pin-or-pay →",
+    "commit": "d4484d1",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The proof architecture is six steps -- gap, stack, pin-or-pay, corner, staircase, delta* -- with ONE determinant, ONE budget (the slack law), ONE eigenvalue (1/2), and the answer point in two lines. Everything else in the programme is a supporting law under one of the six.",
+  "status": "PROVED",
+  "verified_how": "[P] each step marked in the session's own ledger, with the residues it is proved modulo named"
  },
  "K.coding.the_deployed_hazard_is_not_proximity": {
   "concepts": [
@@ -5371,6 +5538,43 @@
   "status": "PROVED",
   "verified_how": "[L] traced link by link in _tables/TABLE_3_protocol_chain.txt, whose top rung is sourced"
  },
+ "K.coding.the_prize_is_the_rg_fixed_point": {
+  "concepts": [
+   "C.fold",
+   "C.rem"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.renormalization"
+   },
+   {
+    "kind": "about",
+    "to": "M.slack_law"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.code",
+  "payoff": "an identification that explains why a single eigenvalue suffices, rather than treating it as a coincidence of the calculation",
+  "provenance": [
+   {
+    "anchor": "the RG fixed point of the protocol's own step",
+    "commit": "d4484d1",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Reed-Solomon self-similarity makes the prize the RENORMALIZATION-GROUP FIXED POINT of the protocol's own step: the fold is the step, and the question is what survives iterating it. That is why one eigenvalue, 1/2, governs the whole telescope.",
+  "status": "DERIV",
+  "verified_how": "[P] the self-similarity is exact; the RG reading is an identification"
+ },
  "K.coding.the_proof_has_no_bibliography": {
   "concepts": [
    "C.lucas",
@@ -5971,6 +6175,50 @@
   "states": "M.binomial_ladder",
   "status": "PROVED",
   "verified_how": "term counting on the rung split, uniform in j; harness experiments/o026bq_general_rung.py"
+ },
+ "K.coding.the_witness_is_an_extension_after_all": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.falsifier_run"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.step_theorem"
+   },
+   {
+    "kind": "about",
+    "to": "M.slack_law"
+   }
+  ],
+  "evidence": [
+   {
+    "null": "appending never completes, as the symbolic falsification suggested",
+    "scale": "the witness-extraction sweep over live pencils",
+    "verdict": "100 percent containment; the falsification was of the unrestricted form, not the d-parity one"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.witness",
+  "payoff": "a falsification and a partial resurrection of the same statement, six rounds apart -- so the falsified form and the live form must never be cited as one another",
+  "provenance": [
+   {
+    "anchor": "all `n`, all rungs); the witness extraction: **100 % containment** — the witness is an extension",
+    "commit": "d4484d1",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Completion-by-appending was FALSIFIED symbolically -- off the circle by exactly the augmentation -- and then partially resurrected: at 100 percent containment the witness IS an extension, the resolution being d-parity. On live pencils the gap propagates down and appending degenerates.",
+  "status": "MEASURED",
+  "verified_how": "[M] symbolic falsification at R508, containment measured at R512; a DOF-leak prediction was also inverted by that measurement"
  },
  "K.coding.three_convention_hazards": {
   "concepts": [
@@ -6925,6 +7173,43 @@
   "statement": "The programme's own meta-law, stated after a twelve-item retraction ledger: IDENTITIES SURVIVE, MECHANISMS DIE. Exact relations keep their value across reversals; the explanatory stories built on them do not.",
   "status": "PROVED",
   "verified_how": "the post-retraction reassessment, written against a full ledger of 12 withdrawn items and the outcomes of four handoff ideas"
+ },
+ "K.method.the_rules_that_worked": {
+  "concepts": [
+   "C.adversarial_judging",
+   "C.falsifier_run"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.the_chain_is_six_steps"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.p_as_marked_is_not_p_written"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.delta_star",
+  "payoff": "the method that produced the chain, stated by the programme itself -- and the three falsifications in the session were each found by pushing one of these rules against the current formulation",
+  "provenance": [
+   {
+    "anchor": "identities never estimates; prove at the edge and telescope",
+    "commit": "d4484d1",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Four working rules are recorded as having produced the mechanisms: identities never estimates; prove at the edge and telescope; when something looks ugly the elementary explanation exists at the horizon; falsify eagerly. Every dead end in the session became the next round's mechanism.",
+  "status": "PROVED",
+  "verified_how": "[L] stated in the synthesis's own closing section, with the fork each rule decided named in a table"
  },
  "K.programme.state": {
   "concepts": [],
