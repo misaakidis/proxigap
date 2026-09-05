@@ -169,7 +169,24 @@ for h in (16, 32, 64):
     t3, k3 = scan(h, 3)
     assert k5 == 0, (h, k5)
     assert k3 == 6, (h, k3)
-    print(f"    h = {h:3d}: 5-sets {t5:7d} -> {k5} hits ;  3-sets {t3:5d} -> {k3} hits   OK")
+    # and the six 3-sets realise exactly N = 3 +- 2 sqrt 2, as the Galois step predicts
+    c = np.array([k for k in range(h) if k % 2 == 1])
+    idx = {v: i for i, v in enumerate(c)}
+    perm = np.array([idx[(3 * v) % h] for v in c])
+    M = np.exp(2j * np.pi * np.outer(c, np.arange(h)) / h)
+    target = sorted((3 - 2 * math.sqrt(2), 3 + 2 * math.sqrt(2)))
+    seen = 0
+    for cb in itertools.combinations(range(1, h), 2):
+        A = (0,) + cb
+        if not pairfree(A, h): continue
+        z = np.abs(M[:, list(A)].sum(axis=1))
+        if np.abs(z * z[perm] - 1.0).max() < 1e-9:
+            seen += 1
+            vals = sorted({round(float(x), 6) for x in z * z})
+            assert len(vals) == 2 and all(abs(u - v) < 1e-5 for u, v in zip(vals, target)), (h, A, vals)
+    assert seen == 6
+    print(f"    h = {h:3d}: 5-sets {t5:7d} -> {k5} hits ;  3-sets {t3:5d} -> {k3} hits, "
+          f"all with N = 3 +- 2 sqrt 2   OK")
     sys.stdout.flush()
 
 # ------------------------------------------------------------------ (7) the mod-2 inputs
