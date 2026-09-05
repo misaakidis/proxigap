@@ -920,6 +920,16 @@ Harness `experiments/o026_radial_escape.py`.
   pair-free 3-set gives it exactly 3 coordinates). Also the **Parseval hierarchy** `Σ_c|p_{2^a}(c)|² = (h/2)D_a`, `D_a` the
   antipodal deficiency at level `a`: §75(a) and §76(b2) are its rungs 0 and 1. Harness `experiments/o026bq_general_rung.py`.
 
+- **The two statements called safety(3), and Crystalline (O026 §81) `[audit + P]`:** §79 proved **ℤ-safety(3)** (`e₃(T) ≠ 0`
+  over `ℤ`, `SAFETY.md` §0). The elementary form of `SAFETY_CHAIN` §0 — the triple-sum count never `h`-periodic **mod 4** —
+  is strictly stronger and is what the two-digit Crystalline (`𝔽₂[w]/(w^n)` and `ℤ/4`) needs for binding at the ramified place;
+  it is `[T-enum]` at `h ≤ 16` (all 156,160 sign words of the 40 phase supports killed at digit 1), `[M]` at 32, open above.
+  **Depth-`k` corollary:** `|M_s − M_{s+h}| ≤ C(h,3)`, so with `2^k > C(h,3)` a mod-`2^k` zero is an exact zero: a record
+  carried to `⌈\log₂(C(h,3)+1)⌉ ≤ 3\log₂ h` digits binds from §79 (one machine word per coefficient). At the deployed prime,
+  binding = ℤ-safety(3) (proved) + the TIV certificate (per prime, not run). **Rung-`j` mass bound:** Hölder on Newton–Girard
+  with `Σ_c|p_ℓ|² ≤ κ_ℓ h n` gives `|T| ≤ C(j)` independent of `h` (`12, 57, 483, 5581` at `j = 3…6`), §80(g) made rigorous.
+  Harness `experiments/o026br_two_statements.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's

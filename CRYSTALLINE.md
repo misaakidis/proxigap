@@ -11,6 +11,16 @@ exit theorem exactly where marked.
 
 ---
 
+> ## **2026-09-05 — status after O026 §§79, 81.**
+> **ℤ-safety(3) is proved** (`notes/PRIZE_PROOF_O026_20260902.md` §79: no pair-free `T ⊆ ℤ/2h`, `|T| ≥ 3`, has
+> `e₃(T) = 0` over `ℤ`). What the **two-digit** protocol below needs for binding at the ramified place is the stronger
+> **mod-4** statement (the triple-sum count never `h`-periodic mod 4, `SAFETY_CHAIN` §0) — `[T-enum]` at `h ≤ 16`, `[M]` at
+> `h = 32`, **open above** (O026 §81(a)–(b)). **Closed form:** a record carried to `k = ⌈\log₂(C(h,3)+1)⌉ ≤ 3\log₂ h`
+> digits (one machine word per coefficient) binds unconditionally from the proved theorem, because a mod-`2^k` zero of
+> coefficients bounded by `C(h,3)` is an exact zero (O026 §81(c); the compiler at depth `k` is the same unit-division
+> argument, assert owed). At the deployed prime, binding = ℤ-safety(3) (proved) + the TIV certificate (per prime, not
+> run). The footer below is superseded accordingly.
+
 ## 1. What Crystalline is, operationally
 
 - **Commit**: the folded record of the word down the tower (the phase hands each level a solved
@@ -129,5 +139,5 @@ What holds **today, in every world, with no `[C]` anywhere**
 skeleton this protocol names); the Lean formalization under `Proxigap/` as the eventual home of
 the binding theorem; `notes/PRIZE_PROOF_S001..S034` for the derivation trail.
 
-**Safety(3) is not proved; the prize is not proved. Crystalline's completeness is done; its
+**Superseded 2026-09-05 (banner above): ℤ-safety(3) is proved, the two-digit binding statement (mod 4) is not, and the `3\log₂ h`-digit binding is a theorem. Original footer:** Safety(3) is not proved; the prize is not proved. Crystalline's completeness is done; its
 binding is the one open statement of the program.**
