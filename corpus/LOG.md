@@ -2830,3 +2830,73 @@ eight zero-use entries were *attached* rather than merged, two of them mine from
 this session. Nothing to consolidate, so the raise is earned rather than assumed.
 
 **Batch bound:** commits — 25, the ceiling.
+
+---
+
+# BATCH 40 — gap backfill 20/29: the mass arc and the kill arc; §7 complete
+
+*25 commits. Source: `SAFETY.md` §7 @ `c426586` (S128–S153). **`SAFETY.md` is now
+read end to end** — §§0–6 in batch 29, §§8–10½ in batch 30, and §7 across batches
+31–40.*
+
+11 formulas, 8 steps, 4 claims, 1 refutation.
+
+## Two theorems and a completed stratum
+
+**`M.mass_quantization`** — no phase set has mass `≡ 0` or `≡ 1 (mod 4)`, so every
+phase set has mass `≡ 2 (mod 4)` with minimal mass 6. Sets exactly; a five-fold
+repeated point is the multiset fence. Two corollaries fall out: the transparency
+stratum is **empty** (measured → proved), and the ε-blindness derivation becomes
+unconditional.
+
+**`M.minimal_mass_safety`** — at every conductor, every mass-6 phase member is a
+lift-tower over the enumerated `h = 8` base. **The first completed infinite
+stratum of safety(3)**, and the base family is *derived* as the unique `κ = 3`
+survivor rather than assumed.
+
+Then `M.safety_criterion` reduces the whole half to one stratum — no mixed-parity
+member is dark — and `M.two_MK_strata` names the two that remain: `v(e₁) ∈ {1,2}`.
+
+## The seventh derivation, owned
+
+`M.parity_pincer` is the node system read at the kill digit. The document counts
+it as the **seventh** independent derivation of that system and banks it as an
+owned duplicate with the canonical form named. `M.pair_equations` now carries
+attestations from four commits and is `refines`-edged from its mod-4 lift.
+
+`K.coding.the_node_system_has_seven_derivations` states the thing the corpus must
+not get wrong: seven derivations is strong cross-validation and **weak
+independence** — counting them as seven confirmations is exactly the
+double-counting the formula graph exists to prevent.
+
+## A correction landing on my own batch-30 bank
+
+Batch 30 banked `K.coding.three_proved_results_never_used` — three proved results
+never used against the open link. This batch's disambiguation audit **retires one
+of the three**: "kernel window" names two different objects, an address-class
+window proved only on the classified menu (hence circular for completeness) and a
+sign-word dimension range, and the free-leverage entry conflated them.
+
+The claim is corrected in place: the standing list is **two**, and the withdrawal
+is recorded as a naming collision rather than a mathematical error. Banked
+separately as `K.coding.kernel_window_names_two_objects`.
+
+## The fence that costs least and was ignored
+
+`M.half_turn_law` — promoted without a probe, refuted two rounds later, **and the
+falsifier had been sitting in the coverage table's own branch definition all
+along.** `K.coding.consult_the_coverage_table_first` makes the standing fence a
+node: the coverage table is normative, consult it before family work.
+
+That is the third methodology claim in this corpus with the same shape — the
+falsifier run, the vacuous kill, and now the unconsulted table. Each cost a round
+and each is one query away now.
+
+## And what may be skipped
+
+`K.coding.the_load_path_shrank`: the rethink removes the γ-side, the
+classification, multisets, and every ring beyond the two-digit one from the load
+path. Telling the next reader what they may skip is rarer than telling them what
+to read.
+
+**Batch bound:** commits — 25, the ceiling.

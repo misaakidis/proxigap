@@ -1639,6 +1639,17 @@ sum_v col_v = 0 on the sieve   =>   sources have EVEN weight   =>   single phant
   - [M.source_lattice_theorem] via C.phantom_pair
 - `c426586` SAFETY.md
 
+### `M.even_branch_mass`
+
+```
+no phase SET has mass = 0 mod 4;  a phase MULTISET of such mass is exactly a doubled multiset
+```
+- EQUATION, DERIV
+- holds when: closed by the step symmetry in six lines: one ring equation, the packet descent with even-mass omega, and the depth/mass clash -- the gate in miniature
+- regimes: G.smooth
+- verified: [P]; the Olson ladder mechanized and verified at three octaves
+- `c426586` SAFETY.md
+
 ### `M.even_pencils_empty`
 
 ```
@@ -2287,6 +2298,19 @@ h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r
   - [M.norm_step_is_fermat] via C.graeffe → [M.graeffe] via C.graeffe,C.frobenius
 - `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
 
+### `M.half_depth_corollary`
+
+```
+every phase member has v(m_S) <= h/2,  with the packets extremal
+```
+- INEQUALITY, THM
+- holds when: a corollary of the imported sharp depth-weight law; five tools cited rather than claimed
+- regimes: G.smooth
+- verified: [T] -- imported, with the citation recorded and the novelty of the surrounding calculus confirmed separately
+- derivations: 1 path(s), **1 independent**
+  - [M.depth_weight_bound] via C.constant_weight_code
+- `c426586` SAFETY.md
+
 ### `M.half_line_theorem`
 
 ```
@@ -2297,6 +2321,17 @@ e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T
 - regimes: G.general
 - verified: 377-B, a new char-0 theorem
 - `60ff500d` notes/PRIZE_PROOF_ROUND377_20260819.md
+
+### `M.half_turn_law` — **REFUTED**
+
+```
+the half-turn law      [FALSE]
+```
+- EQUATION, CONJ
+- holds when: promoted without a probe, and refuted two rounds later
+- regimes: G.smooth
+- verified: refuted; the round that promoted it is named alongside the round that killed it
+- `c426586` SAFETY.md
 
 ### `M.half_turn_locus`
 
@@ -2624,6 +2659,19 @@ kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  s
   - [M.elementary_form] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants
   - [M.sign_word_operator] via C.coinvariants
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.kill_equation`
+
+```
+dark  <=>  Z^h ebar_3(T) = 0  AND  Z^h P(T) = 0  at the doubled conductor, with P = sum_s C(M_s, 2) Y^s
+```
+- EQUATION, DERIV
+- holds when: by the digit lemma: the second digit of a count is the parity of its pairs. P splits into shared-vertex and disjoint parts, and a two-element intersection is impossible
+- regimes: G.smooth
+- verified: [P]
+- derivations: 1 path(s), **1 independent**
+  - [M.digit_lemma] via C.carry_law
+- `c426586` SAFETY.md
 
 ### `M.kill_is_a_carry`
 
@@ -2995,6 +3043,19 @@ mass = 2 mod 4;   |A| = |B| mod 2;   Etilde a unit;   alpha + beta odd
 - verified: section 57, proved with a finite check; harness o026ax_split_operator.py
 - `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
 
+### `M.mass_quantization`
+
+```
+MASS QUANTIZATION: no phase set has mass = 0 mod 4 and none has mass = 1 mod 4, so every phase set has mass = 2 mod 4, with minimal mass 6
+```
+- EQUATION, THM
+- holds when: SETS exactly -- a five-fold repeated point is the multiset fence. Proved by the cluster descent: the mono-parity theorem via the cocycle proportionality, the carry equation, the lift equivalence, and the enumerated base
+- regimes: G.smooth
+- verified: [P]; and the same mass statement was reached independently in the O lane from the split identity's digit analysis
+- derivations: 1 path(s), **1 independent**
+  - [M.even_branch_mass] via C.pair_free,C.carry_law
+- `c426586` SAFETY.md
+
 ### `M.master_equation`
 
 ```
@@ -3114,6 +3175,19 @@ the Mersenne-pinning theorem (regime emptiness)      [FALSE AS STATED]
 - verified: 128/384 counterexamples reported; the diagnosis is flagged as suspect in the same ledger entry
 - `c426586` SAFETY.md
 
+### `M.minimal_mass_safety`
+
+```
+at every conductor, every mass-6 phase member is a lift-tower over the enumerated h = 8 base, hence SAFE
+```
+- EQUATION, DERIV
+- holds when: via the mass-6 lift law at every h: parity decoupling, small-mass pair-rigidity (no set of mass 3, 4 or 5 is pair-phase), the trinomial case reduced and killed by the sigma-filter theorem, and the five-branch case tree in which every branch is a parity clash
+- regimes: G.smooth
+- verified: [P]; the h = 8 base family is DERIVED as the unique survivor at kappa = 3 rather than assumed
+- derivations: 1 path(s), **1 independent**
+  - [M.even_branch_mass] via C.pair_free,C.carry_law → [M.mass_quantization] via C.frobenius
+- `c426586` SAFETY.md
+
 ### `M.mirror_law` — **REFUTED**
 
 ```
@@ -3159,6 +3233,20 @@ t = 2^l * eps * 3^i puts Z/2^k on levels of two circles;   Frobenius = level shi
 - regimes: G.smooth
 - verified: section 31, proved; harness experiments/o026aa_circle_coordinates.py
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.n1_equals_1_dead`
+
+```
+a minority count of exactly 1 is impossible
+```
+- EQUATION, DERIV
+- holds when: a lone minority point makes the even branch read 'the even half is dark one octave down', which contradicts safety at the previous conductor
+- regimes: G.smooth
+- verified: [P]
+- derivations: 2 path(s), **1 independent**
+  - [M.rung_split] via C.pair_free → [M.pair_equations] via C.pair_free → [M.even_branch_mass] via C.pair_free,C.carry_law → [M.mass_quantization] via C.frobenius → [M.even_branch_mass] via C.pair_free,C.carry_law → [M.minimal_mass_safety+M.mass_quantization] via C.frobenius,C.pair_free → [M.parity_pincer+M.safety_criterion] via C.pair_free
+  - [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.pair_equations] via C.pair_free → [M.even_branch_mass] via C.pair_free,C.carry_law → [M.mass_quantization] via C.frobenius → [M.even_branch_mass] via C.pair_free,C.carry_law → [M.minimal_mass_safety+M.mass_quantization] via C.frobenius,C.pair_free → [M.parity_pincer+M.safety_criterion] via C.pair_free
+- `c426586` SAFETY.md
 
 ### `M.newton_e3_criterion`
 
@@ -3546,6 +3634,20 @@ G^2 = {a = 1 mod 8}  (above conductor 8, the squares are exactly these),  so  Ho
 - derivations: 2 path(s), **1 independent**
   - [M.sampler_fixed_field] via C.the_comma → [M.tiv_is_chi_minus2] via C.character_panel
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.the_comma,C.ramification_breaks → [M.tiv_is_chi_minus2] via C.character_panel
+- `c426586` SAFETY.md
+
+### `M.parity_pincer`
+
+```
+Z[zeta_{2h}] = Z[zeta_h] + zeta Z[zeta_h] splits darkness into   (D-even) e_3(U_0) + e_1(U_0) e_2(U_1) = 0 mod 4   AND   (D-odd) e_2(U_0) e_1(U_1) + e_3(U_1) = 0 mod 4
+```
+- EQUATION, DERIV
+- holds when: the PHASE level of this is the node system -- the seventh derivation of it, owned as a duplicate with the canonical form named. The mod-4 integral form and the minority-count induction are the new content
+- regimes: G.smooth
+- verified: [P]
+- derivations: 2 path(s), **1 independent**
+  - [M.rung_split] via C.pair_free → [M.pair_equations] via C.pair_free
+  - [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.pair_equations] via C.pair_free
 - `c426586` SAFETY.md
 
 ### `M.parity_representer`
@@ -4221,6 +4323,19 @@ safety(3)  <=>  v(e_3(U)) < 2h  for every pair-free U
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.the_comma,C.ramification_breaks → [M.tiv_is_chi_minus2] via C.character_panel → [M.panel_theorem] via C.bockstein → [M.bockstein_table] via C.bockstein → [M.two_digit_reduction] via C.ultrametric
 - `c426586` SAFETY.md
 
+### `M.safety_criterion`
+
+```
+safety(3)  <=>  (MK): no mixed-parity member is dark,  for kappa >= 4
+```
+- EQUATION, DERIV
+- holds when: by induction on the conductor through the lift equivalence; the relative form suffices since the previous conductor's safety is available, and the mass-6 stratum is closed by the lift law
+- regimes: G.smooth
+- verified: [P]
+- derivations: 1 path(s), **1 independent**
+  - [M.even_branch_mass] via C.pair_free,C.carry_law → [M.mass_quantization] via C.frobenius → [M.even_branch_mass] via C.pair_free,C.carry_law → [M.minimal_mass_safety+M.mass_quantization] via C.frobenius,C.pair_free
+- `c426586` SAFETY.md
+
 ### `M.sampler_fixed_field`
 
 ```
@@ -4243,6 +4358,17 @@ on the scheduled family the Johnson margin is exactly the rung squared per cell
 - verified: asserted at R410 (410-D), withdrawn at R411
 - derivations: 0 path(s), **0 independent**
 - `9738b502` notes/PRIZE_PROOF_ROUND410_20260820.md
+
+### `M.section_word_lemma`
+
+```
+every full-section +-1 word has  v(d) = n - 1  EXACTLY,  with d = -2[1 + (zeta - 1) g] / (zeta - 1)
+```
+- IDENTITY, DERIV
+- holds when: together with the e_1 law: v(e_1(V)) <= h - 2, with equality iff the shadow is full
+- regimes: G.smooth
+- verified: [P]
+- `c426586` SAFETY.md
 
 ### `M.selection_rules_track_capacity`
 
@@ -5018,6 +5144,23 @@ e_3(packet) = A p_3(P) + B p_2 p_1(P) + C p_1^3(P) + spin,   with A = E - W_2 W_
 - verified: [P] -- a long push; the cone's preservation is derived
 - derivations: 1 path(s), **1 independent**
   - [M.qbinomial_forms] via C.ultrametric,C.coset_packet → [M.ultrametric_dominance] via C.coset_packet → [M.packet_phase_law] via C.coset_packet
+- `c426586` SAFETY.md
+
+### `M.two_MK_strata`
+
+```
+safety(3)  <=  G1 + G2;   a counterexample must have v(e_1(S)) in {1, 2}:   v(e_1) = 2 (one half with an odd number of odd points) and v(e_1) = 1 (both halves of odd size)
+```
+- EQUATION, DERIV
+- holds when: the cross-lane audit. With the mass theorem and the odd-depth theorem, the generic born bound leaves exactly these two strata -- so the completeness statement is STRONGER than what safety(3) needs
+- regimes: G.smooth
+- verified: [P] -- the O lane's chain reaching the mixed-parity criterion without completeness
+- derivations: 5 path(s), **1 independent**
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth] via C.coinvariants → [M.even_branch_mass] via C.pair_free,C.carry_law → [M.born_bound_measured+M.mass_quantization] via C.pair_free,C.coinvariants
+  - [M.lift_operator_kernel] via C.frobenius → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth] via C.coinvariants → [M.even_branch_mass] via C.pair_free,C.carry_law → [M.born_bound_measured+M.mass_quantization] via C.pair_free,C.coinvariants
+  - [M.elementary_form] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth] via C.coinvariants → [M.even_branch_mass] via C.pair_free,C.carry_law → [M.born_bound_measured+M.mass_quantization] via C.pair_free,C.coinvariants
+  - [M.sign_word_operator] via C.coinvariants → [M.kill_depth] via C.coinvariants → [M.even_branch_mass] via C.pair_free,C.carry_law → [M.born_bound_measured+M.mass_quantization] via C.pair_free,C.coinvariants
+  - [M.lift_doubling] via C.frobenius → [M.even_branch_mass] via C.pair_free,C.carry_law → [M.born_bound_measured+M.mass_quantization] via C.pair_free,C.coinvariants
 - `c426586` SAFETY.md
 
 ### `M.two_challenges_one_rung`

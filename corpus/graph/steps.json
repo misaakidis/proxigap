@@ -5740,5 +5740,163 @@
   "via": [
    "C.hilbert_90"
   ]
+ },
+ {
+  "from": [
+   "M.even_branch_mass"
+  ],
+  "provenance": [
+   {
+    "anchor": "MASS QUANTIZATION IS A",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.mass_quantization",
+  "verified_how": "the cluster descent closes the odd branch, which with the even branch leaves one residue",
+  "via": [
+   "C.pair_free",
+   "C.carry_law"
+  ]
+ },
+ {
+  "from": [
+   "M.mass_quantization"
+  ],
+  "provenance": [
+   {
+    "anchor": "lift-tower over the enumerated h=8 base",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.minimal_mass_safety",
+  "verified_how": "minimal mass 6, and every mass-6 member is a lift tower over the base",
+  "via": [
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.minimal_mass_safety",
+   "M.mass_quantization"
+  ],
+  "provenance": [
+   {
+    "anchor": "(MK): no mixed-parity member is dark",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.safety_criterion",
+  "verified_how": "induction on the conductor through the lift equivalence, with the mass-6 stratum closed",
+  "via": [
+   "C.frobenius",
+   "C.pair_free"
+  ]
+ },
+ {
+  "from": [
+   "M.digit_lemma"
+  ],
+  "provenance": [
+   {
+    "anchor": "the second digit of a count",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.kill_equation",
+  "verified_how": "the second digit of a count is the parity of its pairs",
+  "via": [
+   "C.carry_law"
+  ]
+ },
+ {
+  "from": [
+   "M.pair_equations"
+  ],
+  "provenance": [
+   {
+    "anchor": "= §2's NODE SYSTEM READ AT THE KILL DIGIT",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.parity_pincer",
+  "verified_how": "the node system, lifted from the phase digit to mod 4",
+  "via": [
+   "C.pair_free"
+  ]
+ },
+ {
+  "from": [
+   "M.parity_pincer",
+   "M.safety_criterion"
+  ],
+  "provenance": [
+   {
+    "anchor": "`n₁ = 1` dead `[P]`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.n1_equals_1_dead",
+  "verified_how": "a lone minority point makes the even branch contradict the previous conductor's safety",
+  "via": [
+   "C.pair_free"
+  ]
+ },
+ {
+  "from": [
+   "M.depth_weight_bound"
+  ],
+  "provenance": [
+   {
+    "anchor": "phase member has `v(m_S) ≤ h/2`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.half_depth_corollary",
+  "verified_how": "the sharp depth-weight law, specialised to phase members",
+  "via": [
+   "C.constant_weight_code"
+  ]
+ },
+ {
+  "from": [
+   "M.born_bound_measured",
+   "M.mass_quantization"
+  ],
+  "provenance": [
+   {
+    "anchor": "**safety(3) ⟸ G1 + G2**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.two_MK_strata",
+  "verified_how": "the generic born bound plus the mass and odd-depth theorems leave exactly two strata",
+  "via": [
+   "C.pair_free",
+   "C.coinvariants"
+  ]
  }
 ]

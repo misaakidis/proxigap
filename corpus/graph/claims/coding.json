@@ -772,6 +772,40 @@
   "verified_how": "274 for the gap; 271-272 ran the full LP on the signed-Johnson scheme (18 classes, exact orbit decomposition) and the exact clique computation",
   "why_closed": "TRUE and exhaustively computed -- the LP, the SDP level 1, the clique bound and the Graham-Sloane window all agree -- and it leads nowhere: 108.6 bits short. LANDING_DIGITAL retires design/Fisher/Johnson counting as proved vacuous. Cite it to stop the packing question being reopened; never build on it."
  },
+ "K.coding.consult_the_coverage_table_first": {
+  "concepts": [
+   "C.falsifier_run",
+   "C.retraction_ledger",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.half_turn_law"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "the cheapest refutation available was already written down; the fence makes checking it a step rather than a habit",
+  "provenance": [
+   {
+    "anchor": "promoted-without-probe and REFUTED",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A law was promoted without a probe and refuted two rounds later -- and the falsifier had been sitting in the coverage table's own branch definition all along. Standing fence: the coverage table is normative, and is to be consulted before any family work.",
+  "status": "PROVED",
+  "verified_how": "the correction is recorded with the promoting round, the refuting round, and the location of the falsifier"
+ },
  "K.coding.corrections_are_forward_linked": {
   "concepts": [
    "C.retraction_ledger",
@@ -1864,6 +1898,44 @@
   "statement": "At capacity the archimedean place is exhausted, not weak: Johnson and Elias-Bassalygo extract everything infinity contains, they are theorems at rung Theta(n) while capacity sits at a = 2, and their square root is the price of a degree-2 statistic. Only q remains.",
   "status": "PROVED",
   "verified_how": "explains rather than extends: the classical bounds extract everything the place infinity contains"
+ },
+ "K.coding.kernel_window_names_two_objects": {
+  "concepts": [
+   "C.naming_guard",
+   "C.retraction_ledger",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.kernel_window"
+   },
+   {
+    "kind": "about",
+    "to": "M.syzygy_kernel"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.Psi",
+  "payoff": "one of the three proved-but-unexploited leverage items is withdrawn, so the list of free leverage is two, not three -- and the withdrawal is a naming collision, not a mathematical error",
+  "provenance": [
+   {
+    "anchor": "\"kernel window\" names two objects",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A disambiguation, owned: 'kernel window' names two different objects -- an address-class window proved only on the classified menu, hence circular for completeness, and a sign-word dimension range. A banked free-leverage item conflated them and is RETIRED.",
+  "status": "PROVED",
+  "verified_how": "the audit that found it names the defect number and the two objects it separates"
  },
  "K.coding.keystone_must_be_exact": {
   "concepts": [],
@@ -3666,6 +3738,44 @@
   "status": "MEASURED",
   "verified_how": "measured through three refinements, each of which closes most of the previous open set and reproduces the same question"
  },
+ "K.coding.the_load_path_shrank": {
+  "concepts": [
+   "C.absence_taxonomy",
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.complexity"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.safety_criterion"
+   },
+   {
+    "kind": "about",
+    "to": "M.first_fold_exit"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "tells the next reader what may be skipped, which is rarer and more useful than telling them what to read",
+  "provenance": [
+   {
+    "anchor": "removes from the load path",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The rethink removes four things from the load path: the gamma-side (explanation, not dependency), the classification (binding needs only one branch empty), multisets, and every ring beyond the two-digit one. The protocol is one theorem factoring through the exit.",
+  "status": "DERIV",
+  "verified_how": "stated as the rethink's own conclusion, with the three remaining fronts ordered"
+ },
  "K.coding.the_mod8_phenomena_are_one_conductor": {
   "concepts": [
    "C.the_comma",
@@ -3703,6 +3813,43 @@
   "statement": "The campaign's universal mod-8 phenomena -- the spectral exclusion local at octave 3, the selection rules, the mass conditions -- are the conductor of the character showing through. One conductor, several appearances.",
   "status": "DERIV",
   "verified_how": "[P] -- stated as a convergence, with each phenomenon named"
+ },
+ "K.coding.the_node_system_has_seven_derivations": {
+  "concepts": [
+   "C.naming_guard",
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.parity_pincer"
+   },
+   {
+    "kind": "about",
+    "to": "M.pair_equations"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "seven derivations is strong cross-validation and weak independence: counting them as seven confirmations would be the double-counting the formula graph exists to prevent",
+  "provenance": [
+   {
+    "anchor": "seventh derivation",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The parity pincer is the node system read at the kill digit -- the SEVENTH independent derivation of that system, owned as a duplicate with the canonical form named rather than banked as new.",
+  "status": "PROVED",
+  "verified_how": "each derivation is named in the document with its round, and one canonical form is designated"
  },
  "K.coding.the_prize_intends_reading_A": {
   "concepts": [],
@@ -4217,6 +4364,10 @@
    {
     "kind": "about",
     "to": "M.flatness_condition"
+   },
+   {
+    "kind": "about",
+    "to": "M.syzygy_kernel"
    }
   ],
   "holds_in": [
@@ -4230,13 +4381,19 @@
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
+   },
+   {
+    "anchor": "is retired (audit findings A–C",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
    }
   ],
   "read_depth": "NOTE",
   "standing": "LIVE",
-  "statement": "Three results are proved and have never been used against the open link: the flatness/complement dual (since taken up), the kernel window theorem (which computes the induction's branching factor), and the adder/Walsh dictionary.",
+  "statement": "Three results were listed as proved and never used against the open link: the flatness dual (since taken up), the kernel window theorem, and the adder/Walsh dictionary. The second was RETIRED by a later audit -- it conflated two objects that share the name -- so the standing list is two.",
   "status": "PROVED",
-  "verified_how": "listed in the normative document as proved-but-unexploited, with what each would buy"
+  "verified_how": "listed in the normative document as proved-but-unexploited; the kernel-window entry is withdrawn there by the disambiguation audit, and the withdrawal is recorded rather than the entry deleted"
  },
  "K.coding.three_statements_are_one_equation": {
   "concepts": [

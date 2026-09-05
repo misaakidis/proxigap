@@ -4,11 +4,11 @@
  "backfill": {
   "_comment": "GAP BACKFILL, ACTIVE. The 2026-07-19..2026-08-20 history was walked to genesis in 19 batches and is banked. The 714 commits from bdd0790 (2026-08-20) to c426586 (2026-09-05) are 0.0% swept and are walked the same way: BACKWARDS, newest first, so every correction is read before the thing it corrects. See APPROACH.md Part II.4 -- forward is only safe when the increment is short enough that a retraction and its victim are read in the same sitting, and this range retracts itself at least six times (O020, O021, O024, O025, the pre-77 fence line, the two refutations at 3).",
   "started_from_head": "c426586",
-  "cursor": "365aac1",
+  "cursor": "92e968c",
   "target": "bdd0790",
   "commits_total": 714,
-  "commits_processed": 403,
-  "commits_remaining": 311,
+  "commits_processed": 428,
+  "commits_remaining": 286,
   "completed": false,
   "prior_backfill": {
    "started_from_head": "bdd0790",
@@ -25,7 +25,7 @@
   "backfill_threshold_commits": 50
  },
  "phase": "2-gap-backfill",
- "batch": 39,
+ "batch": 40,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
@@ -33,9 +33,9 @@
  "next_coherence_sweep_after_batch": 10,
  "checkpoint_after_batch": "PASSED at batch 10 of the first backfill. NEXT: after 5 gap batches, on PLAN Part VI's questions plus one -- what fraction of new nodes are at read_depth NOTE with a pinned anchor? If not near 1, the tools were not the cause.",
  "counts": {
-  "claims": 161,
-  "formulas": 421,
-  "steps": 299,
+  "claims": 166,
+  "formulas": 432,
+  "steps": 308,
   "objects": 42,
   "concepts": 133,
   "domains": 11,
@@ -44,7 +44,7 @@
   "questions": 13,
   "literature": 14,
   "quarantined": 3,
-  "closed": 41
+  "closed": 42
  },
  "saturation": {
   "new_claims_last_batch": 3,

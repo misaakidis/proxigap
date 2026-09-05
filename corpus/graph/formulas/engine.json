@@ -1071,6 +1071,31 @@
   },
   "verified_how": "[T]; derived, and the J-case of the source lattice theorem"
  },
+ "M.even_branch_mass": {
+  "area": "engine",
+  "expr": "no phase SET has mass = 0 mod 4;  a phase MULTISET of such mass is exactly a doubled multiset",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "closed by the step symmetry in six lines: one ring equation, the packet descent with even-mass omega, and the depth/mass clash -- the gate in miniature",
+  "kind": "EQUATION",
+  "payoff": "the even branch of the mass ladder, with the set/multiset distinction stated rather than assumed",
+  "provenance": [
+   {
+    "anchor": "no phase set has mass ≡ 0 mod 4",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T"
+  },
+  "verified_how": "[P]; the Olson ladder mechanized and verified at three octaves"
+ },
  "M.exact_completeness_fails": {
   "area": "engine",
   "expr": "exact completeness FAILS on 248 of 544 states, on both strata -- the sufficient condition is strictly NOT necessary",
@@ -1410,6 +1435,57 @@
   },
   "verified_how": "[P] -- derived, and it identifies a moment identity banked three batches earlier as this cocycle"
  },
+ "M.half_depth_corollary": {
+  "area": "engine",
+  "expr": "every phase member has v(m_S) <= h/2,  with the packets extremal",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "a corollary of the imported sharp depth-weight law; five tools cited rather than claimed",
+  "kind": "INEQUALITY",
+  "payoff": "a depth ceiling on every phase member from the literature, with the extremal case identified with the corpus's own packets",
+  "provenance": [
+   {
+    "anchor": "phase member has `v(m_S) ≤ h/2`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "T": "O.T"
+  },
+  "verified_how": "[T] -- imported, with the citation recorded and the novelty of the surrounding calculus confirmed separately"
+ },
+ "M.half_turn_law": {
+  "area": "engine",
+  "expr": "the half-turn law      [FALSE]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "promoted without a probe, and refuted two rounds later",
+  "killed_by": "c426586",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "promoted-without-probe and REFUTED",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "T": "O.T"
+  },
+  "verified_how": "refuted; the round that promoted it is named alongside the round that killed it",
+  "why_closed": "refuted by its own proof machinery -- and the falsifier was in the coverage table's branch-A definition ALL ALONG. Standing fence added: the coverage table is normative, consult it before family work"
+ },
  "M.interpolation_identity": {
   "area": "engine",
   "expr": "g_k(T) = sum_i k_i u_i prod_{j != i} (T - u_j),   with g_k(u_i) = k_i u_i f'(u_i)   and coefficient ladder  [T^{n-1-j}] g_k = +- sum_i k_i u_i e_j(u minus i)",
@@ -1570,6 +1646,33 @@
   },
   "verified_how": "[T]"
  },
+ "M.kill_equation": {
+  "area": "engine",
+  "expr": "dark  <=>  Z^h ebar_3(T) = 0  AND  Z^h P(T) = 0  at the doubled conductor, with P = sum_s C(M_s, 2) Y^s",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "by the digit lemma: the second digit of a count is the parity of its pairs. P splits into shared-vertex and disjoint parts, and a two-element intersection is impossible",
+  "kind": "EQUATION",
+  "payoff": "darkness as two explicit vanishing conditions on counts, with the second in closed form",
+  "provenance": [
+   {
+    "anchor": "dark ⟺ `Z^h ē₃(T) = 0 ∧ Z^h P(T) = 0`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "d_star": "O.escape_depth",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "[P]"
+ },
  "M.kneser_ekr": {
   "area": "engine",
   "expr": "the alive lines live on the disjointness graph of the shadow -- an induced KNESER subgraph -- and join confinement's extreme case is the shadow being an INTERSECTING family, whose maximal forms are classified with the star canonical",
@@ -1727,6 +1830,39 @@
   },
   "verified_how": "[P] -- symbolic; asserts queued and the document says so"
  },
+ "M.mass_quantization": {
+  "area": "engine",
+  "canonical": true,
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.mass_law_mod4"
+   }
+  ],
+  "expr": "MASS QUANTIZATION: no phase set has mass = 0 mod 4 and none has mass = 1 mod 4, so every phase set has mass = 2 mod 4, with minimal mass 6",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "SETS exactly -- a five-fold repeated point is the multiset fence. Proved by the cluster descent: the mono-parity theorem via the cocycle proportionality, the carry equation, the lift equivalence, and the enumerated base",
+  "kind": "EQUATION",
+  "payoff": "two corollaries fall out immediately: the transparency stratum is EMPTY (measured to proved), and the epsilon-blindness derivation becomes unconditional",
+  "provenance": [
+   {
+    "anchor": "MASS QUANTIZATION IS A",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[P]; and the same mass statement was reached independently in the O lane from the split identity's digit analysis"
+ },
  "M.master_equation": {
   "area": "engine",
   "canonical": true,
@@ -1781,6 +1917,33 @@
   },
   "verified_how": "[T], 430/430 twice"
  },
+ "M.minimal_mass_safety": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "at every conductor, every mass-6 phase member is a lift-tower over the enumerated h = 8 base, hence SAFE",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "via the mass-6 lift law at every h: parity decoupling, small-mass pair-rigidity (no set of mass 3, 4 or 5 is pair-phase), the trinomial case reduced and killed by the sigma-filter theorem, and the five-branch case tree in which every branch is a parity clash",
+  "kind": "EQUATION",
+  "payoff": "THE FIRST COMPLETED INFINITE STRATUM of safety(3) -- an entire mass class closed at every conductor",
+  "provenance": [
+   {
+    "anchor": "lift-tower over the enumerated h=8 base",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "safety": "O.safety"
+  },
+  "verified_how": "[P]; the h = 8 base family is DERIVED as the unique survivor at kappa = 3 rather than assumed"
+ },
  "M.mirror_law": {
   "area": "engine",
   "expr": "the mirror law      [FALSE at h = 32]",
@@ -1833,6 +1996,32 @@
    "e_j": "O.e_j"
   },
   "verified_how": "[P]; and it OWNS a precision correction -- the earlier up-set-count phrasing was the mod-2 shadow of this"
+ },
+ "M.n1_equals_1_dead": {
+  "area": "engine",
+  "expr": "a minority count of exactly 1 is impossible",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "a lone minority point makes the even branch read 'the even half is dark one octave down', which contradicts safety at the previous conductor",
+  "kind": "EQUATION",
+  "payoff": "the first rung of the minority-count induction, closed",
+  "provenance": [
+   {
+    "anchor": "`n₁ = 1` dead `[P]`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "safety": "O.safety"
+  },
+  "verified_how": "[P]"
  },
  "M.no_dark_state": {
   "area": "engine",
@@ -1964,6 +2153,48 @@
    "TIV": "O.TIV"
   },
   "verified_how": "[P] -- derived; the two halves of the squares statement are the transparency and birth mechanisms"
+ },
+ "M.parity_pincer": {
+  "area": "engine",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "= §2's NODE SYSTEM READ AT THE KILL DIGIT",
+      "commit": "c426586",
+      "date": "2026-09-05",
+      "file": "SAFETY.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.pair_equations",
+    "verified_how": "the phase level of the parity pincer IS the node system; this is its mod-4 lift"
+   }
+  ],
+  "expr": "Z[zeta_{2h}] = Z[zeta_h] + zeta Z[zeta_h] splits darkness into   (D-even) e_3(U_0) + e_1(U_0) e_2(U_1) = 0 mod 4   AND   (D-odd) e_2(U_0) e_1(U_1) + e_3(U_1) = 0 mod 4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the PHASE level of this is the node system -- the seventh derivation of it, owned as a duplicate with the canonical form named. The mod-4 integral form and the minority-count induction are the new content",
+  "kind": "EQUATION",
+  "payoff": "lifts the node system from the phase digit to the kill digit, which is where the induction on the minority count then runs",
+  "provenance": [
+   {
+    "anchor": "= §2's NODE SYSTEM READ AT THE KILL DIGIT",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[P]"
  },
  "M.parity_representer": {
   "area": "engine",
@@ -2298,6 +2529,33 @@
   },
   "verified_how": "[P] -- derived and hand-verified twice; assert queued"
  },
+ "M.safety_criterion": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "safety(3)  <=>  (MK): no mixed-parity member is dark,  for kappa >= 4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "by induction on the conductor through the lift equivalence; the relative form suffices since the previous conductor's safety is available, and the mass-6 stratum is closed by the lift law",
+  "kind": "EQUATION",
+  "payoff": "reduces the whole half to ONE stratum -- mixed parity -- with everything else closed",
+  "provenance": [
+   {
+    "anchor": "(MK): no mixed-parity member is dark",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "safety": "O.safety"
+  },
+  "verified_how": "[P]"
+ },
  "M.sampler_fixed_field": {
   "area": "engine",
   "expr": "the sampler's fixed field is Q_2(sqrt -2):  sigma_3 fixes sqrt(-2) = zeta_8 - zeta_8^{-1}, and negates both i and sqrt 2",
@@ -2323,6 +2581,32 @@
    "TIV": "O.TIV"
   },
   "verified_how": "[P] -- computed, symbols checked"
+ },
+ "M.section_word_lemma": {
+  "area": "engine",
+  "expr": "every full-section +-1 word has  v(d) = n - 1  EXACTLY,  with d = -2[1 + (zeta - 1) g] / (zeta - 1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "together with the e_1 law: v(e_1(V)) <= h - 2, with equality iff the shadow is full",
+  "kind": "IDENTITY",
+  "payoff": "the depth-weight instrument finally aimed at the SIGN-WORD side rather than the support side",
+  "provenance": [
+   {
+    "anchor": "full-section ±1 word has `v(d) = n−1`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "b_sign": "O.sign_word"
+  },
+  "verified_how": "[P]"
  },
  "M.selection_rules_track_capacity": {
   "area": "engine",
@@ -3016,6 +3300,33 @@
    "e_3": "O.e_j"
   },
   "verified_how": "[P] -- a long push; the cone's preservation is derived"
+ },
+ "M.two_MK_strata": {
+  "area": "engine",
+  "expr": "safety(3)  <=  G1 + G2;   a counterexample must have v(e_1(S)) in {1, 2}:   v(e_1) = 2 (one half with an odd number of odd points) and v(e_1) = 1 (both halves of odd size)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the cross-lane audit. With the mass theorem and the odd-depth theorem, the generic born bound leaves exactly these two strata -- so the completeness statement is STRONGER than what safety(3) needs",
+  "kind": "EQUATION",
+  "payoff": "names the two open strata exactly and adds three closed families to the coverage table: the deep branch at every h, every bare-pair family, and the pair + quarter family",
+  "provenance": [
+   {
+    "anchor": "**safety(3) ⟸ G1 + G2**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_1": "O.e_j",
+   "safety": "O.safety"
+  },
+  "verified_how": "[P] -- the O lane's chain reaching the mixed-parity criterion without completeness"
  },
  "M.ultrametric_dominance": {
   "area": "engine",

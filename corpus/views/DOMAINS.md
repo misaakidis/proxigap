@@ -7,7 +7,7 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 137 claim(s)
+- 141 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
@@ -19,7 +19,7 @@ binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of
 
 NP membership, decidability, genericity-vs-hardness.
 
-- 10 claim(s)
+- 11 claim(s)
 
 ## `D.cyclotomic` — cyclotomic arithmetic
 
