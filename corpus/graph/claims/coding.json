@@ -146,6 +146,51 @@
   "status": "DERIV",
   "verified_how": "stated in the chart in its own voice, with the consequence for the banked kill named"
  },
+ "K.coding.abk_is_a_new_state_invariant": {
+  "concepts": [
+   "C.spin_form"
+  ],
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.abk_evenness"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "c426586",
+    "file": "experiments/s065_spin.py",
+    "kind": "COMPUTATION",
+    "measures": "the Brown/ABK Gauss sum over ker Psi, per state",
+    "null": "the known state dichotomies, tested for whether any determines it",
+    "scale": "the engine's full state set",
+    "verdict": "always even, zero on a large stratum, not reducible to any known dichotomy"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "null": "the known dichotomies -- ring versus phantom, absorbed versus obstructed, the parity classes -- against each of which the invariant was checked for reducibility",
+  "object": "O.Psi",
+  "provenance": [
+   {
+    "anchor": "a genuinely new",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "scale": "the full measured state set at the engine's conductor",
+  "standing": "LIVE",
+  "statement": "The Brown/ABK invariant of the spin form is a genuinely new state invariant: always even (never landing at 45 degrees), zero on a large stratum, and not reducible to any of the known dichotomies.",
+  "status": "MEASURED",
+  "verified_how": "[M]; the evenness was subsequently derived, and the axis rule with it"
+ },
  "K.coding.antipodal_law_is_a_three_rung_theorem": {
   "concepts": [
    "C.chebyshev_failure",
@@ -3174,6 +3219,60 @@
   "statement": "Determined from the source: the prize intends reading A -- a GIVEN field, and 'every code' over it. Not a family statement and not an average over fields.",
   "status": "PROVED",
   "verified_how": "read from the prize statement itself"
+ },
+ "K.coding.the_spin_form_is_orthogonal_to_detection": {
+  "concepts": [
+   "C.spin_form",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.abk_evenness"
+   },
+   {
+    "kind": "about",
+    "to": "M.meet_form_diagonal"
+   },
+   {
+    "kind": "about",
+    "to": "M.engine_final_form"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "c426586",
+    "file": "experiments/s068_degenerate_stratum.py",
+    "kind": "COMPUTATION",
+    "measures": "whether the Arf value correlates with absorption",
+    "null": "the hypothesis that it separates absorbed from obstructed",
+    "scale": "430 states",
+    "verdict": "engine-independent; populations balanced across both classes"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "null": "the hypothesis the whole spin-form campaign was built on -- that the Arf invariant separates absorbed from obstructed. The populations are balanced across both classes, which is the honest null",
+  "object": "O.Psi",
+  "provenance": [
+   {
+    "anchor": "**orthogonal to the detection question**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "scale": "430 states, measured twice",
+  "standing": "LIVE",
+  "statement": "The spin form is completely understood -- evenness, polarization, radical, degeneracy -- and measured ORTHOGONAL to the detection question: the Arf value is engine-independent, with absorbed and obstructed populations balanced across both classes.",
+  "status": "MEASURED",
+  "verified_how": "[M], the honest null. Recorded by the document as the TWELFTH confirmation of the same stable core: the theorem lives in the R-versus-image alternative, not in kernel-only invariants"
  },
  "K.coding.the_two_challenges_are_different_questions": {
   "concepts": [

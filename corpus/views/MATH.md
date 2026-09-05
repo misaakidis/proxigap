@@ -104,6 +104,19 @@ v(e_2(A)) <= H/2 - 4   for odd pair-free |A| >= 3,   with equality iff A = point
 - verified: section 13, proved; harness experiments/o026g_L2_theorem.py
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.abk_evenness`
+
+```
+ABK(Z) is always EVEN, and its axis is decided by  #mid mod 4  (0: real, ABK in {0,4};  2: imaginary, ABK in {2,6})
+```
+- EQUATION, THM
+- holds when: the conjugation move J is in ker A' with <rho, J> = 0, because #mid is even (Q' is a cut and cuts have even weight); J shifts q by q(J) + 2<rho,k>, killing exactly one rho-parity half of the Brown-Gauss sum
+- regimes: G.smooth
+- verified: [T] derived plus 430/430 and 180/180
+- derivations: 1 path(s), **1 independent**
+  - [M.quadratic_refinement] via C.spin_form
+- `c426586` SAFETY.md
+
 ### `M.address_ultrametric`
 
 ```
@@ -517,6 +530,45 @@ census <= (1 + N_0(p)) * (a pure domain quantity)
   - [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.pair_equations] via C.pair_free
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.certificate_dichotomy`
+
+```
+ring 37,376  +  phantom-pair 28,672  =  all 66,048 open vectors;  zero beyond pairs
+```
+- EQUATION, MEASURED
+- holds when: COMPLETE at the measured conductor. Pair separations are quantized and always even, with antipodal virtual-twin pairs prominent
+- regimes: G.smooth
+- verified: [M] complete: every open vector is caught by one of the two families and nothing needs more than a pair
+- derivations: 1 path(s), **1 independent**
+  - [M.source_lattice_theorem] via C.phantom_pair → [M.even_boundary_law] via C.phantom_pair
+- `c426586` SAFETY.md
+
+### `M.certificate_operator`
+
+```
+Psi_adj = e_2 + F_adj(e_1 *) + y^{-2/3} sigma_3^{-1};   Psi_adj = Theta_adj_tw + filtration-raising
+```
+- IDENTITY, THM
+- holds when: adjointness and duality exact on 126/126 states. Theta_adj_tw = e_2 + y^{-2/3} sigma_3^{-1} is norm-telescoping-explicit, and the leading operator carries the full dimension on 120/126
+- regimes: G.smooth
+- verified: [T]; exact on 126/126 states
+- derivations: 1 path(s), **1 independent**
+  - [M.jacobian_twist] via C.twisted_kummer
+- `c426586` SAFETY.md
+
+### `M.certificates_lift`
+
+```
+certificates LIFT by periodization (the certificate tower is nested, 544/544; lifted certificates test the folded winding),  and detection DESCENDS: [fold R_Z k] != 0 at the shadow implies [R_Z k] != 0 at Z
+```
+- EQUATION, THM
+- holds when: the projection identity. But scale-locality FAILS (88/544) -- folded windings are usually visible below, so the downward channel fires
+- regimes: G.smooth
+- verified: [T] for both directions, 544/544; scale-locality measured to fail at 88/544
+- derivations: 1 path(s), **1 independent**
+  - [M.psi_canonical] via C.fold → [M.projection_identity] via C.fold
+- `c426586` SAFETY.md
+
 ### `M.certifier_law`
 
 ```
@@ -682,6 +734,17 @@ the condition family C -> V -> Z STABILIZES IN TWO STEPS
 - holds when: the finite-state fact behind any assembly of the induction
 - regimes: G.smooth
 - verified: [T]; filed as load-bearing
+- `c426586` SAFETY.md
+
+### `M.containment_law` — **SUPERSEDED**
+
+```
+ring-absorbable => fold absorbed      [FALSE AS UNIVERSAL; true on the interacting stratum]
+```
+- EQUATION, MEASURED
+- holds when: measured 12,288/12,288 and promoted, then found to FAIL on the doubled stratum (e_1 = 0) with 1,024 counterexamples, 64 of them on basis vectors. Holds zero-exception on the e_1 != 0 stratum, 160 states
+- regimes: G.smooth
+- verified: 12,288/12,288 as measured; 1,024 counterexamples on the stratum the measurement did not cover
 - `c426586` SAFETY.md
 
 ### `M.core_is_small`
@@ -1089,6 +1152,19 @@ Ebar_j = sum_r C(m-r, j-r) h_r,  h_r = e_r({phi_c}^{mu_c})
 - verified: verified 15000/15000
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.engine_final_form`
+
+```
+for every odd rho-orthogonal move, EITHER [R k] != 0 in coker Psi_ring, OR the absorber coset misses the occupied subspace
+```
+- EQUATION, THM
+- holds when: one alternative, all terms Kummer-computable. This is the engine's final costume
+- regimes: G.smooth
+- verified: [T]; derived from the source lattice theorem and the certificate dichotomy
+- derivations: 1 path(s), **1 independent**
+  - [M.source_lattice_theorem] via C.phantom_pair → [M.even_boundary_law] via C.phantom_pair → [M.certificate_dichotomy+M.source_lattice_theorem] via C.twisted_kummer,C.phantom_pair
+- `c426586` SAFETY.md
+
 ### `M.engine_lemma`
 
 ```
@@ -1177,6 +1253,19 @@ Esseen's inequality is an IDENTITY exactly at x = 1/2
 - regimes: G.general
 - verified: 309, connective
 - `212d928d` notes/PRIZE_PROOF_ROUND309_20260818.md
+
+### `M.even_boundary_law`
+
+```
+sum_v col_v = 0 on the sieve   =>   sources have EVEN weight   =>   single phantoms are impossible
+```
+- EQUATION, THM
+- holds when: the sieve. This is the J-case of the source lattice theorem, with J in ker Psi_ring
+- regimes: G.smooth
+- verified: [T]; derived, and the J-case of the source lattice theorem
+- derivations: 1 path(s), **1 independent**
+  - [M.source_lattice_theorem] via C.phantom_pair
+- `c426586` SAFETY.md
 
 ### `M.even_pencils_empty`
 
@@ -1894,6 +1983,17 @@ d* = max_x v(R k + Psi x)  satisfies  d* <= H - 3  at both conductors
 - verified: [M] at H = 4 and H = 8
 - `c426586` SAFETY.md
 
+### `M.jacobian_twist`
+
+```
+lambda . sigma_3 = lambda . (y^{-2/3} *)   -- the Nakayama twist of the sampler is rotation by -2 * 3^{-1}, the Jacobian of y -> y^3
+```
+- IDENTITY, THM
+- holds when: twist support = the 2-adic digits of -2/3; verified at 5 conductors
+- regimes: G.smooth
+- verified: [T] at 5 conductors. An earlier y^2 guess is OWNED as its mod-8 truncation -- right to three digits and wrong beyond, which is why it survived the small conductors
+- `c426586` SAFETY.md
+
 ### `M.johnson_nonvacuous`
 
 ```
@@ -2336,6 +2436,19 @@ the Grand MCA answer holds unconditionally for all but a 2^-101.7 fraction of ad
 - regimes: G.smooth
 - verified: exact; harness experiments/o026bl_archimedean.py
 - `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
+
+### `M.meet_form_diagonal`
+
+```
+the meet-form is DIAGONAL in the winding weights:  b(k,k') = <rho AND k, k'>  (by Wu),  with explicit radical;   degeneracy criterion:  G = 0  <=>  Wtilde/2 != 0 on the radical
+```
+- IDENTITY, THM
+- holds when: 430/430, twice
+- regimes: G.smooth
+- verified: [T], 430/430 twice
+- derivations: 1 path(s), **1 independent**
+  - [M.quadratic_refinement] via C.spin_form
+- `c426586` SAFETY.md
 
 ### `M.melting_curve`
 
@@ -2940,6 +3053,19 @@ the two-rung survivors at v = 8 are exactly the Frobenius-lifted R; primitive R 
   - [M.chebyshev_failure] via C.chebyshev_failure → [M.rung_law_linear] via C.frobenius
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.projection_identity`
+
+```
+fold . Psi_Z = Psi_Y . fold      -- the projection identity in ring form
+```
+- IDENTITY, DERIV
+- holds when: the fold is a ring homomorphism
+- regimes: G.smooth
+- verified: [P] -- symbolic; the asserts for this round are queued rather than run, and the document says so
+- derivations: 1 path(s), **1 independent**
+  - [M.psi_canonical] via C.fold
+- `c426586` SAFETY.md
+
 ### `M.psi_as_coboundary_plus`
 
 ```
@@ -3132,6 +3258,19 @@ the untwisted probe fires  <=>  v(e_1(S)) = h/2  <=>  S + h/2 = S
 - derivations: 1 path(s), **1 independent**
   - [M.one_octave_closed_form] via C.depth_replaces_frequency
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.ring_sector_detection`
+
+```
+ring-level detection covers 57% of the open set (37,376 of 66,048; 182 of 302 states with full ring parity representers);   and ker Theta_adj_tw detects IDENTICALLY
+```
+- EQUATION, MEASURED
+- holds when: the socle-adjoint certificates are the RING-level sector; the engine's image uses occupied columns only
+- regimes: G.smooth
+- verified: [M] on the full open set at the measured conductor
+- derivations: 1 path(s), **1 independent**
+  - [M.jacobian_twist] via C.twisted_kummer → [M.certificate_operator] via C.twisted_kummer
+- `c426586` SAFETY.md
 
 ### `M.rule_60`
 
@@ -3448,6 +3587,17 @@ Z_D = X^n - 1 = (X-1)^n mod 2
 - verified: restates the smoothness axiom: smoothness IS total ramification at 2
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.source_lattice_theorem`
+
+```
+realizable phantom sources = ( (ker Psi_ring) restricted to the unoccupied positions )^perp
+```
+- IDENTITY, THM
+- holds when: relations among ring columns are Psi_ring(ahat) by additivity -- a Fredholm argument, verified 550/550
+- regimes: G.smooth
+- verified: [T], Fredholm plus 550/550
+- `c426586` SAFETY.md
+
 ### `M.sparsity_floor_hadamard`
 
 ```
@@ -3530,6 +3680,17 @@ the prize IS the square-root line;  the barrier is the ratio of two square roots
 - regimes: G.smooth
 - verified: R23
 - `9a1c218f` notes/PRIZE_PROOF_ROUND23_20260815.md
+
+### `M.stationary_states_are_kummer`
+
+```
+the stationary states are the Kummer kernels:  sigma_3 v = E_2 v  -- the eigenvalue equation, with E_2 the Bloch phase;  T-invariant ones only at the quarter-turn shells
+```
+- EQUATION, DERIV
+- holds when: the box is the circle mod rho and the walls are the poles. Real parts are digit 0 and imaginary parts digit 1 -- the wall in its deepest form; the chain ring is a truncated Fock space with one-more-carry as the zero-point energy
+- regimes: G.smooth
+- verified: [P] -- a physics reading of proved identities, not an independent proof
+- `c426586` SAFETY.md
 
 ### `M.structure_theorem`
 
@@ -3874,6 +4035,19 @@ v(zeta^a - zeta^b) = 2^{v_2(a-b)}
   - [M.radial_filtration_is_v2] via C.fold,C.ultrametric
   - [M.honest_completion_is_Z2] via C.ultrametric
 - `372e934b` notes/PRIZE_PROOF_ROUND208_20260817.md
+
+### `M.visibility_filtration`
+
+```
+lift-detection  <=>  fold(R k) not in im A'(Y)   -- so the three layers are INTRINSIC: how far the obstruction is visible (shadow / this scale's ring / this scale's support)
+```
+- EQUATION, THM
+- holds when: the layers overlap favorably -- the exceptions are shadow-detected, so the engine's obligation is the union, not the partition
+- regimes: G.smooth
+- verified: [T]
+- derivations: 1 path(s), **1 independent**
+  - [M.psi_canonical] via C.fold → [M.projection_identity] via C.fold → [M.certificates_lift] via C.fold
+- `c426586` SAFETY.md
 
 ### `M.voloch_is_corvaja_zannier`
 

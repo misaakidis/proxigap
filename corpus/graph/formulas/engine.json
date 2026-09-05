@@ -1,4 +1,30 @@
 {
+ "M.abk_evenness": {
+  "area": "engine",
+  "expr": "ABK(Z) is always EVEN, and its axis is decided by  #mid mod 4  (0: real, ABK in {0,4};  2: imaginary, ABK in {2,6})",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the conjugation move J is in ker A' with <rho, J> = 0, because #mid is even (Q' is a cut and cuts have even weight); J shifts q by q(J) + 2<rho,k>, killing exactly one rho-parity half of the Brown-Gauss sum",
+  "kind": "EQUATION",
+  "payoff": "the conjugation symmetry halves the Brown group to the Maslov Z/4 -- a structural reason the invariant never lands at 45 degrees",
+  "provenance": [
+   {
+    "anchor": "**ABK(Z) is always even, and the axis is decided by",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T] derived plus 430/430 and 180/180"
+ },
  "M.carry_free_exchange": {
   "area": "engine",
   "expr": "b*c(a) + x*a*c(b) = a*b*(w + a^2 + x*b^2)",
@@ -78,6 +104,85 @@
   },
   "verified_how": "[T]"
  },
+ "M.certificate_dichotomy": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "ring 37,376  +  phantom-pair 28,672  =  all 66,048 open vectors;  zero beyond pairs",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "COMPLETE at the measured conductor. Pair separations are quantized and always even, with antipodal virtual-twin pairs prominent",
+  "kind": "EQUATION",
+  "payoff": "re-derives the 'invariant base plus bounded cherry' completeness shape FROM INSIDE the certificate theory -- the cherry is a virtual pair. Two explicit families, both finite recipes per state",
+  "provenance": [
+   {
+    "anchor": "**ring 37,376 + phantom-pair 28,672 = all 66,048 open vectors; zero beyond pairs**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[M] complete: every open vector is caught by one of the two families and nothing needs more than a pair"
+ },
+ "M.certificate_operator": {
+  "area": "engine",
+  "expr": "Psi_adj = e_2 + F_adj(e_1 *) + y^{-2/3} sigma_3^{-1};   Psi_adj = Theta_adj_tw + filtration-raising",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "adjointness and duality exact on 126/126 states. Theta_adj_tw = e_2 + y^{-2/3} sigma_3^{-1} is norm-telescoping-explicit, and the leading operator carries the full dimension on 120/126",
+  "kind": "IDENTITY",
+  "payoff": "makes the certificate space a convergent triangular recursion over an explicit Kummer kernel",
+  "provenance": [
+   {
+    "anchor": "`Ψ° = e₂ + F°(e₁·) + y^{−2/3}σ₃^{−1}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[T]; exact on 126/126 states"
+ },
+ "M.certificates_lift": {
+  "area": "engine",
+  "expr": "certificates LIFT by periodization (the certificate tower is nested, 544/544; lifted certificates test the folded winding),  and detection DESCENDS: [fold R_Z k] != 0 at the shadow implies [R_Z k] != 0 at Z",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the projection identity. But scale-locality FAILS (88/544) -- folded windings are usually visible below, so the downward channel fires",
+  "kind": "EQUATION",
+  "payoff": "gives the induction its two directions, and the three-layer filtration -- lift-fed, ring-new, phantom -- with a zero-exception law separating phantom from lift-detected",
+  "provenance": [
+   {
+    "anchor": "**certificates lift by periodization**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T] for both directions, 544/544; scale-locality measured to fail at 88/544"
+ },
  "M.chirality_invisible_mod2": {
   "area": "engine",
   "expr": "the tripling flow is ACHIRAL and its orbits are chiral-paired except in the deepest two shells;   conjugation acts trivially on every gap coordinate, so chirality is invisible mod 2",
@@ -103,6 +208,34 @@
    "T": "O.T"
   },
   "verified_how": "[T], 2498/2498; conjugation is a filtered automorphism and the graded pieces are 1-dimensional"
+ },
+ "M.containment_law": {
+  "area": "engine",
+  "expr": "ring-absorbable => fold absorbed      [FALSE AS UNIVERSAL; true on the interacting stratum]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "measured 12,288/12,288 and promoted, then found to FAIL on the doubled stratum (e_1 = 0) with 1,024 counterexamples, 64 of them on basis vectors. Holds zero-exception on the e_1 != 0 stratum, 160 states",
+  "killed_by": "c426586",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**[X-as-universal — S075 correction]**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "SUPERSEDED",
+  "status": "MEASURED",
+  "superseded_by": "M.visibility_filtration",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "12,288/12,288 as measured; 1,024 counterexamples on the stratum the measurement did not cover",
+  "why_closed": "re-scoped rather than discarded: the absorber-shadow lemma is a theorem on the INTERACTING stratum and false on the doubled one. The exhaustive 12,288/12,288 evidence had not reached the stratum where e_1 vanishes"
  },
  "M.dihedral_band_laws": {
   "area": "engine",
@@ -130,6 +263,33 @@
   },
   "verified_how": "[T], 166/166 exact; the engine base is proved by complete enumeration at H = 4 and H = 8"
  },
+ "M.engine_final_form": {
+  "area": "engine",
+  "expr": "for every odd rho-orthogonal move, EITHER [R k] != 0 in coker Psi_ring, OR the absorber coset misses the occupied subspace",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "one alternative, all terms Kummer-computable. This is the engine's final costume",
+  "kind": "EQUATION",
+  "payoff": "reduces the whole open core to one two-way alternative with computable terms, rather than a search",
+  "provenance": [
+   {
+    "anchor": "for every odd `ρ`-orthogonal move, either `[Rk] ≠ 0` in `coker Ψ_{ring}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T",
+   "safety": "O.safety"
+  },
+  "verified_how": "[T]; derived from the source lattice theorem and the certificate dichotomy"
+ },
  "M.engine_lemma": {
   "area": "engine",
   "expr": "in the doubled-conductor chart, for k in ker Psi:  Psihat(khat) = eps * R k   exactly;   and absorption collapses to   R k in im Psi  <=>  Psihat khat in eps * im Psihat",
@@ -155,6 +315,32 @@
    "T": "O.T"
   },
   "verified_how": "[T]; hypotheses isolated by exhaustive off-census measurement"
+ },
+ "M.even_boundary_law": {
+  "area": "engine",
+  "expr": "sum_v col_v = 0 on the sieve   =>   sources have EVEN weight   =>   single phantoms are impossible",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the sieve. This is the J-case of the source lattice theorem, with J in ker Psi_ring",
+  "kind": "EQUATION",
+  "payoff": "forces the off-support half of the certificate theory to be pairs, which is what makes it finite",
+  "provenance": [
+   {
+    "anchor": "the even-boundary law",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T]; derived, and the J-case of the source lattice theorem"
  },
  "M.exit_theorem": {
   "area": "engine",
@@ -307,6 +493,35 @@
   },
   "verified_how": "[M] at H = 4 and H = 8"
  },
+ "M.jacobian_twist": {
+  "area": "engine",
+  "expr": "lambda . sigma_3 = lambda . (y^{-2/3} *)   -- the Nakayama twist of the sampler is rotation by -2 * 3^{-1}, the Jacobian of y -> y^3",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "twist support = the 2-adic digits of -2/3; verified at 5 conductors",
+  "kind": "IDENTITY",
+  "payoff": "fixes the adjoint's twist exactly, which is what makes the certificate operator writable",
+  "provenance": [
+   {
+    "anchor": "`λ∘σ₃ = λ∘(y^{−2/3}·)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "y": {
+    "range": "the ring's rotation generator",
+    "role": "unit"
+   }
+  },
+  "verified_how": "[T] at 5 conductors. An earlier y^2 guess is OWNED as its mod-8 truncation -- right to three digits and wrong beyond, which is why it survived the small conductors"
+ },
  "M.level_zero_closed": {
   "area": "engine",
   "expr": "digit_0(R k) = <rho, k>,   so the engine holds for every k with <rho, k> = 1",
@@ -332,6 +547,32 @@
    "T": "O.T"
   },
   "verified_how": "[T]"
+ },
+ "M.meet_form_diagonal": {
+  "area": "engine",
+  "expr": "the meet-form is DIAGONAL in the winding weights:  b(k,k') = <rho AND k, k'>  (by Wu),  with explicit radical;   degeneracy criterion:  G = 0  <=>  Wtilde/2 != 0 on the radical",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "430/430, twice",
+  "kind": "IDENTITY",
+  "payoff": "completes the spin form: evenness, polarization, radical and degeneracy all explicit",
+  "provenance": [
+   {
+    "anchor": "diagonal in the",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T], 430/430 twice"
  },
  "M.octave_recursion": {
   "area": "engine",
@@ -384,6 +625,32 @@
    "T": "O.T"
   },
   "verified_how": "[T]; the census of representers is measured on 82 states"
+ },
+ "M.projection_identity": {
+  "area": "engine",
+  "expr": "fold . Psi_Z = Psi_Y . fold      -- the projection identity in ring form",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the fold is a ring homomorphism",
+  "kind": "IDENTITY",
+  "payoff": "the one line that makes detection descend, and therefore the induction's downward channel",
+  "provenance": [
+   {
+    "anchor": "`fold∘Ψ_Z = Ψ_Y∘fold`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[P] -- symbolic; the asserts for this round are queued rather than run, and the document says so"
  },
  "M.psi_as_coboundary_plus": {
   "area": "engine",
@@ -452,5 +719,110 @@
    "T": "O.T"
   },
   "verified_how": "[T], 302/302"
+ },
+ "M.ring_sector_detection": {
+  "area": "engine",
+  "expr": "ring-level detection covers 57% of the open set (37,376 of 66,048; 182 of 302 states with full ring parity representers);   and ker Theta_adj_tw detects IDENTICALLY",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the socle-adjoint certificates are the RING-level sector; the engine's image uses occupied columns only",
+  "kind": "EQUATION",
+  "payoff": "the triangular corrections add no detection power, so the whole ring sector is the twisted-Kummer leading part -- and the remaining 43% is identified as belonging to the off-support sector",
+  "provenance": [
+   {
+    "anchor": "Kummer leading part carries everything at the ring level",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[M] on the full open set at the measured conductor"
+ },
+ "M.source_lattice_theorem": {
+  "area": "engine",
+  "expr": "realizable phantom sources = ( (ker Psi_ring) restricted to the unoccupied positions )^perp",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "relations among ring columns are Psi_ring(ahat) by additivity -- a Fredholm argument, verified 550/550",
+  "kind": "IDENTITY",
+  "payoff": "the certificate theory is complete IN STRUCTURE: one Kummer object and the support split generate everything",
+  "provenance": [
+   {
+    "anchor": "`((ker Ψ_{ring})|_{unocc})^⊥`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T], Fredholm plus 550/550"
+ },
+ "M.stationary_states_are_kummer": {
+  "area": "engine",
+  "expr": "the stationary states are the Kummer kernels:  sigma_3 v = E_2 v  -- the eigenvalue equation, with E_2 the Bloch phase;  T-invariant ones only at the quarter-turn shells",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the box is the circle mod rho and the walls are the poles. Real parts are digit 0 and imaginary parts digit 1 -- the wall in its deepest form; the chain ring is a truncated Fock space with one-more-carry as the zero-point energy",
+  "kind": "EQUATION",
+  "payoff": "superposition is exact at digit 0 and broken at digit 1 by EXACTLY the meet -- the interference cross-term is the polarization law, literally",
+  "provenance": [
+   {
+    "anchor": "stationary states = the Kummer kernels",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T",
+   "e_2": "O.e_j"
+  },
+  "verified_how": "[P] -- a physics reading of proved identities, not an independent proof"
+ },
+ "M.visibility_filtration": {
+  "area": "engine",
+  "expr": "lift-detection  <=>  fold(R k) not in im A'(Y)   -- so the three layers are INTRINSIC: how far the obstruction is visible (shadow / this scale's ring / this scale's support)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the layers overlap favorably -- the exceptions are shadow-detected, so the engine's obligation is the union, not the partition",
+  "kind": "EQUATION",
+  "payoff": "turns a bookkeeping split into an intrinsic invariant of the obstruction",
+  "provenance": [
+   {
+    "anchor": "lift-detection ⟺ `fold(Rk) ∉ im A′(Y)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T]"
  }
 }

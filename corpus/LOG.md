@@ -2298,3 +2298,67 @@ point at, and its one testable reading restates the open problem rather than
 constraining it.
 
 **Batch bound:** commits — 25, the ceiling.
+
+---
+
+# BATCH 32 — gap backfill 12/29: the certificate theory, S060–S071
+
+*25 commits. Source: `SAFETY.md` §7 @ `c426586`, continued.*
+
+14 formulas, 10 steps, 2 claims, 3 concepts, 1 bridge.
+
+## The arc that finished a structure
+
+`M.jacobian_twist` (the Nakayama twist is rotation by `−2·3^{−1}`, the Jacobian
+of `y ↦ y³`) fixes the last unknown in `M.certificate_operator`, which turns the
+certificate space into a convergent triangular recursion. Then
+`M.ring_sector_detection` measures that the **leading twisted-Kummer part carries
+all the detection** — the triangular corrections add none — and
+`M.certificate_dichotomy` closes it: **ring 37,376 + phantom-pair 28,672 = all
+66,048 open vectors, zero beyond pairs.**
+
+That last number does something the corpus should not lose: it **re-derives the
+"invariant base ⊔ bounded cherry" completeness shape from inside the certificate
+theory**, with the cherry as a virtual pair. Two independent routes to the same
+shape, and the second one is constructive.
+
+`M.source_lattice_theorem` then makes the whole theory one Kummer object plus the
+support split, and `M.engine_final_form` states the residue as a single
+two-way alternative with all terms Kummer-computable.
+
+## An owned truncation, worth its own line
+
+The Nakayama twist had an earlier guess, `y²`, and the document owns it as the
+**mod-8 truncation** of the right answer. It was correct to three digits — which
+is exactly why it survived the small conductors. Same shape as the mass horizon,
+in a different variable: evidence reaching only as far as the instrument does.
+
+## A law re-scoped rather than discarded
+
+`M.containment_law` was measured 12,288/12,288 and promoted, then found to fail
+on the doubled stratum (`e₁ = 0`) with 1,024 counterexamples, 64 of them on basis
+vectors — and it holds zero-exception on the interacting stratum. Banked
+`SUPERSEDED` with `superseded_by: M.visibility_filtration` and a `why_closed`
+saying the honest thing: **re-scoped, not wrong.** The exhaustive evidence simply
+never reached the stratum where `e₁` vanishes.
+
+## The spin campaign, banked with its null
+
+`B.coding.physics.word_is_a_spinor` is a `SHARED-MECHANISM` bridge — the word is
+a spinor on the fold double cover, pair-freeness is the absence of filled
+orbitals, the sign word is the spin word — and it produced
+`K.coding.abk_is_a_new_state_invariant`, a genuinely new invariant not reducible
+to any known dichotomy.
+
+And then `K.coding.the_spin_form_is_orthogonal_to_detection`: the Arf value is
+**engine-independent**, populations balanced across both classes. The whole
+campaign is completely understood and answers a different question. The document
+counts this as the **twelfth** confirmation of the same stable core, and the
+bridge's fence carries the consequence — nothing on the proof path may rest on
+it, and the Fidkowski–Kitaev `ℤ/8` match is a coincidence of shape until a map is
+exhibited.
+
+A corpus that recorded only the invariant and not the null would have left the
+next reader to re-run the campaign.
+
+**Batch bound:** commits — 25, the ceiling.

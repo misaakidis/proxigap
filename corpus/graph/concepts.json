@@ -283,6 +283,10 @@
   "gloss": "fibring a family by splitting the configuration into its antipodal pairs and its pair-free core, so every family is graded by core size",
   "name": "peeling over pair-free cores"
  },
+ "C.phantom_pair": {
+  "gloss": "the certificate space is the preimage of the complement-supported sources, and single phantoms are impossible by the even-boundary law, so the off-support half of the theory is entirely PAIRS -- which re-derives the 'invariant base plus bounded cherry' shape from inside the certificate theory, with the cherry as a virtual pair",
+  "name": "phantom-pair certificates"
+ },
  "C.power_map": {
   "gloss": "the fold read dynamically: a full shift, lossless, with no attractor -- the opposite of a dissipative system",
   "name": "the fold as a power map"
@@ -375,6 +379,10 @@
   "gloss": "reading the census as a packing on the Johnson scheme, with kissing numbers and deep holes as the vocabulary",
   "name": "the sphere-packing frame"
  },
+ "C.spin_form": {
+  "gloss": "the word is a spinor on the fold double cover, pair-freeness is the absence of filled orbitals, and the quadratic refinement is a spin form whose Brown/ABK Gauss sum is a state invariant -- completely understood (evenness, polarization, radical, degeneracy) and measured to be ORTHOGONAL to the detection question",
+  "name": "the spin form and its Brown invariant"
+ },
  "C.spread_vs_cluster": {
   "gloss": "a family is spread if its members are pairwise far; the Spread Lemma caps any spread family, forcing the extremal family to be clustered",
   "name": "spread versus clustered families"
@@ -414,6 +422,10 @@
  "C.triorthogonality": {
   "gloss": "v(e_1) >= 2^J iff the first J bit-columns of the support are J-orthogonal, and phase iff the triple-sum bit-columns are totally orthogonal; Haah's towers are the lift tower and the born bound is a no-go for born towers",
   "name": "triorthogonal bit-columns"
+ },
+ "C.twisted_kummer": {
+  "gloss": "the certificate operator is the twisted inverse-Kummer part plus a filtration-raising remainder, so the certificate space is a convergent triangular recursion -- and the leading twisted-Kummer part carries ALL the detection at the ring level, the triangular corrections adding none",
+  "name": "the twisted Kummer kernel"
  },
  "C.ultrametric": {
   "gloss": "|x+y| = max(|x|,|y|) unless the minimum is attained twice, so only differences inform and the only conclusion available is a tie",

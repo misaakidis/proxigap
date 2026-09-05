@@ -3958,5 +3958,197 @@
   "via": [
    "C.bispectrum"
   ]
+ },
+ {
+  "from": [
+   "M.jacobian_twist"
+  ],
+  "provenance": [
+   {
+    "anchor": "`Ψ° = e₂ + F°(e₁·) + y^{−2/3}σ₃^{−1}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.certificate_operator",
+  "verified_how": "the twist fixes the adjoint's rotation, which is the last unknown in the operator",
+  "via": [
+   "C.twisted_kummer"
+  ]
+ },
+ {
+  "from": [
+   "M.certificate_operator"
+  ],
+  "provenance": [
+   {
+    "anchor": "Kummer leading part carries everything at the ring level",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.ring_sector_detection",
+  "verified_how": "the triangular recursion's leading part is measured to carry all the detection",
+  "via": [
+   "C.twisted_kummer"
+  ]
+ },
+ {
+  "from": [
+   "M.even_boundary_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "**ring 37,376 + phantom-pair 28,672 = all 66,048 open vectors; zero beyond pairs**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.certificate_dichotomy",
+  "verified_how": "single phantoms are impossible, so the off-support sector is exactly pairs",
+  "via": [
+   "C.phantom_pair"
+  ]
+ },
+ {
+  "from": [
+   "M.source_lattice_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "the even-boundary law",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.even_boundary_law",
+  "verified_how": "the even-boundary law is the J-case of the source lattice theorem",
+  "via": [
+   "C.phantom_pair"
+  ]
+ },
+ {
+  "from": [
+   "M.certificate_dichotomy",
+   "M.source_lattice_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "for every odd `ρ`-orthogonal move, either `[Rk] ≠ 0` in `coker Ψ_{ring}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.engine_final_form",
+  "verified_how": "the two families exhaust the open set, so the engine is their disjunction",
+  "via": [
+   "C.twisted_kummer",
+   "C.phantom_pair"
+  ]
+ },
+ {
+  "from": [
+   "M.quadratic_refinement"
+  ],
+  "provenance": [
+   {
+    "anchor": "**ABK(Z) is always even, and the axis is decided by",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.abk_evenness",
+  "verified_how": "the conjugation move shifts the quadratic form and kills one parity half of the Gauss sum",
+  "via": [
+   "C.spin_form"
+  ]
+ },
+ {
+  "from": [
+   "M.quadratic_refinement"
+  ],
+  "provenance": [
+   {
+    "anchor": "diagonal in the",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.meet_form_diagonal",
+  "verified_how": "Wu's formula diagonalises the polarization in the winding weights",
+  "via": [
+   "C.spin_form"
+  ]
+ },
+ {
+  "from": [
+   "M.projection_identity"
+  ],
+  "provenance": [
+   {
+    "anchor": "**certificates lift by periodization**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.certificates_lift",
+  "verified_how": "the fold being a ring homomorphism gives both the lift and the descent",
+  "via": [
+   "C.fold"
+  ]
+ },
+ {
+  "from": [
+   "M.certificates_lift"
+  ],
+  "provenance": [
+   {
+    "anchor": "lift-detection ⟺ `fold(Rk) ∉ im A′(Y)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.visibility_filtration",
+  "verified_how": "the lift criterion, read as a property of the obstruction rather than of the bookkeeping",
+  "via": [
+   "C.fold"
+  ]
+ },
+ {
+  "from": [
+   "M.psi_canonical"
+  ],
+  "provenance": [
+   {
+    "anchor": "`fold∘Ψ_Z = Ψ_Y∘fold`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.projection_identity",
+  "verified_how": "the fold is a ring homomorphism and every term of Psi is a ring operation",
+  "via": [
+   "C.fold"
+  ]
  }
 ]

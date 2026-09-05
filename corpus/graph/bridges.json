@@ -84,6 +84,27 @@
   ],
   "what": "v(e_1) >= 2^J iff the first J bit-columns of the support are J-orthogonal, and phase iff the triple-sum bit-columns are totally orthogonal -- the triorthogonal matrices of magic-state distillation. Haah's towers are the lift tower, and the born bound is a no-go statement for born towers"
  },
+ "B.coding.physics.word_is_a_spinor": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "fence": "the dictionary is exact and it produced a genuinely new state invariant, so this is more than decoration -- but the invariant it produced is measured ORTHOGONAL to the detection question, so nothing on the proof path may rest on it. The Z/8 match is a coincidence of shape until a map is exhibited",
+  "provenance": [
+   {
+    "anchor": "the degree of freedom IS the spin",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "via": [
+   "C.spin_form",
+   "C.quadrature_tower"
+  ],
+  "what": "the degree of freedom IS the spin: the word is a spinor on the fold double cover (a full base turn is -1), pair-freeness is the absence of filled orbitals -- maximally spin-polarized fermionic states -- the sign word is the spin word, kernel moves are spin-flip strings, and the open core is a spin-parity superselection statement whose mod-8 quantization meets the Fidkowski-Kitaev Z/8"
+ },
  "B.coding.quantum.carry_is_entanglement": {
   "domains": [
    "D.coding",
