@@ -3102,3 +3102,64 @@ consolidating the two would destroy exactly the comparison the paper needs.
 provenance tuples resolves verbatim in `0f40e9f:refs/lit/README.md`. Isolated
 formulas returned to the pre-batch baseline of 23 after the literature rows were
 pointed at the equations they carry.
+
+---
+
+## Batch 44 — the literature lane read to the mechanism (gap backfill 24/29)
+
+**Range** `a9d017b` … `58be6d0`, 25 commits, again all `refs/lit/` — but these
+are the commits that filled the entry files, not the index. Batch 43 banked what
+the shelf *says*; this batch banks what the papers *do*.
+
+**Sources read** (blobs at `a9d017b`, the newest state in the range, so every
+in-range correction is already applied):
+`yz26_syndrome_space_approach.txt` (508 lines, read in full),
+`bchks25_improved_proximity_gaps.txt`, `gyxk26_listdecoding_counterexamples_to_mca.txt`.
+
+**Why these three.** [YZ26] is the only paper in the literature that proves
+proximity gaps and correlated agreement **without list decoding as the engine**,
+and it does so by a rank argument on a low-weight witness matrix — which is
+structurally what the safety half does. [BCHKS25] is the sharpest incumbent.
+[GYXK26] is the constructive converse. Everything else in the range is depth on
+entries batch 43 already banked at index level.
+
+**Banked — 11 formulas**, the machinery itself:
+`M.lit.syndrome_ball` (proximity ⟺ the syndrome ball — exact, one line, free),
+`M.lit.correlated_agreement_is_row_weight` ([YZ26] Lemma 4.2: correlated
+agreement on density `1 − E⁺/n` **is** a witness matrix of row-weight `≤ E⁺`,
+proved in two lines), `M.lit.rank_reduction` (Thm 3.5, with its pigeonhole),
+`M.lit.line_ball_cap` (Lemma 3.2, the terminal cap), `M.lit.slack_is_necessary`
+(Thm 3.3 — [ABF26]'s linear floor re-derived in syndrome language),
+`M.lit.local_profile_dimension` (Lemma 6.4 — the joint where a structured domain
+breaks the proof), plus [BCHKS25]'s tightness jump, its two witness pairs, its
+Conjecture 1.12, its Cor 4.4, and [GYXK26]'s one-point perturbation.
+
+**Banked — 9 claims.** The load-bearing ones:
+* `K.coding.yz26_is_the_same_shape_as_the_safety_half` — the correspondence
+  tabulates, and the 2 × a incidence matrix **is** a witness matrix in [YZ26]'s
+  sense.
+* `K.coding.two_descents_differ_in_what_they_pay_per_step` — [YZ26] reduces rank
+  at a cost `(d−E)/d` set by the code's distance; the fold reduces slack at a cost
+  `1/2` set by the fold. One shrinkage degrades at capacity, the other does not.
+  That is a checkable comparison, not an analogy.
+* `K.coding.the_structured_case_must_count_exactly` — [YZ26] states, from a third
+  party, *why* the union bound is unavailable once the parity-check matrix is
+  structured. That is a citable justification for computing a census rather than
+  a probability.
+* `K.coding.yz26_is_a_precedent_not_a_theorem` — banked immediately after it, and
+  deliberately: L1 says nothing in [YZ26] reaches a smooth domain. The strongest
+  positioning claim in the corpus is one sentence away from being a false one,
+  and both sentences are now in the graph.
+* `K.coding.the_list_half_is_not_optional` — the AIR-to-proximity reduction's
+  soundness is "truly governed by the list-decodability of C", the paper's own
+  phrase, backed by its Thm 1.17 attack.
+
+**Gate 4.** `dossier C.incidence`, `dossier O.line`, `dossier O.dichotomy`, and a
+grep of every formula shard for `M(S)`, `rank-1`, `full row rank` and
+`resultant`. The programme's own rank dichotomy is banked in the arithmetic
+lane (`M.descent_is_berlekamp_massey`, `M.transfer_determinant`); nothing in the
+graph duplicated [YZ26]'s statements, and the correspondence between them is
+banked as a *claim about both*, not as a new formula.
+
+**Bound.** 0 problems with `--anchors`; isolated formulas back to the 23-node
+baseline after the literature rows were pointed at the equations they carry.

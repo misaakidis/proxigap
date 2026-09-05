@@ -4,7 +4,8 @@
    "O.delta_star",
    "O.delta_star.LD",
    "O.eps_star",
-   "M.lit.elias_ceiling_values"
+   "M.lit.elias_ceiling_values",
+   "M.lit.slack_is_necessary"
   ],
   "as_of": "2026-08-26",
   "provenance": [
@@ -165,7 +166,11 @@
  "L.bchks25_improved_gaps": {
   "about": [
    "O.eps_mca",
-   "C.list_decoding"
+   "C.list_decoding",
+   "M.lit.bchks25_conjecture_112",
+   "M.lit.bchks25_two_monomial_pairs",
+   "M.lit.bchks25_weighted_ca",
+   "M.lit.bchks25_error_is_tight_at_johnson"
   ],
   "as_of": "2026-08-26",
   "provenance": [
@@ -1189,7 +1194,9 @@
  "L.yz26_syndrome_space": {
   "about": [
    "C.list_decoding",
-   "C.incidence"
+   "C.incidence",
+   "M.lit.slack_is_necessary",
+   "M.lit.syndrome_ball"
   ],
   "as_of": "2026-08-26",
   "provenance": [

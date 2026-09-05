@@ -2160,6 +2160,42 @@
   "status": "DERIV",
   "verified_how": "R210 (R197's 2^230 mis-graded), R214 (factor-2 conflation), R227 (R218's 32-bit softening VOID), R231 (R228-230 scope), R213 (sign vs field condition)"
  },
+ "K.coding.gyxk26_perturbs_the_code_and_that_is_the_opening": {
+  "concepts": [
+   "C.two_monomial_witness"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lit.gyxk26_perturbation"
+   },
+   {
+    "kind": "about",
+    "to": "L.gyxk26_counterexamples"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.domain",
+  "payoff": "turns a limitation into a named, bounded piece of follow-on work with a stated target",
+  "provenance": [
+   {
+    "anchor": "IT PERTURBS THE CODE.",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/gyxk26_listdecoding_counterexamples_to_mca.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "[GYXK26] proves a lower bound for a code C' that differs from C in at most one evaluation point, so it does not bound the prize's code and does not claim to. That single-point perturbation is also the OPPORTUNITY: a version whose perturbation stays inside the smooth-domain family would run the converse where it matters.",
+  "status": "PROVED",
+  "verified_how": "[L] limitation L1 and the Thm 2 construction both read at source"
+ },
  "K.coding.identities_pin_but_never_refute": {
   "concepts": [
    "C.naming_guard",
@@ -2455,6 +2491,42 @@
   "statement": "The honest margin at n = 256 is about 2.4 bits, so a lossy classification does not suffice: the Keystone must be near-exact.",
   "status": "DERIV",
   "verified_how": "follows from the crystal census and the 2^127 allowance"
+ },
+ "K.coding.lemma_61_appears_three_times_in_the_chain": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.bchks25_improved_gaps"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.bchks25_lemma_61_is_tight_so_w4_is_closed"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.eps_mca",
+  "payoff": "stops three appearances of one lemma being counted as three independent confirmations",
+  "provenance": [
+   {
+    "anchor": "THIS IS THE THIRD APPEARANCE OF LEMMA 6.1 IN THE CHAIN",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/bchks25_improved_proximity_gaps.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "[BCHKS25] Lemma 6.1 appears three times in the chain -- in its own Thm 1.9, inside [KKH26], and again in the tightness argument -- so it is a shared ingredient rather than three independent results. [KKH26] is precisely the discharge of the conjecture Thm 1.9 leaves open, via its Lemma 1, and not via the list-size route.",
+  "status": "PROVED",
+  "verified_how": "[L] traced at source through all three appearances"
  },
  "K.coding.linnik_is_not_the_lever_in_kkh26": {
   "concepts": [
@@ -3815,6 +3887,39 @@
   "status": "MEASURED",
   "verified_how": "harness o026bj_three_adic_refuted.py part (5), 44 s at h = 64; the h = 128 sweep finished clean in 758 s and is recorded as historical"
  },
+ "K.coding.siegel_dimension_counting_is_the_bchks25_engine": {
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lit.bchks25_error_is_tight_at_johnson"
+   },
+   {
+    "kind": "about",
+    "to": "L.bchks25_improved_gaps"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.eps_ca",
+  "payoff": "names the mechanism behind the sharpest incumbent, so a competing method can be compared to it rather than to its statement",
+  "provenance": [
+   {
+    "anchor": "THE POLYNOMIAL ANALOGUE OF SIEGEL'S LEMMA",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/bchks25_improved_proximity_gaps.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "[BCHKS25]'s engine is the polynomial analogue of Siegel's Lemma, in the authors' own words: the objects are degree-1 polynomials in Z and the argument that finds a small solution is DIMENSION COUNTING over F_q. That is what buys a = O(1) where [BCIKS20] needed a = n.",
+  "status": "PROVED",
+  "verified_how": "[L] read at source in s1's technique paragraph"
+ },
  "K.coding.sieve_residue_empty_is_a_proof": {
   "concepts": [
    "C.three_adic_sieve",
@@ -4646,6 +4751,42 @@
   "status": "MEASURED",
   "verified_how": "measured through three refinements, each of which closes most of the previous open set and reproduces the same question"
  },
+ "K.coding.the_list_half_is_not_optional": {
+  "concepts": [
+   "C.list_decoding"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.bchks25_improved_gaps"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.both_challenges_are_needed"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.delta_star.LD",
+  "payoff": "settles, from an incumbent, that covering only the MCA half would leave the deployed claim open",
+  "provenance": [
+   {
+    "anchor": "LIST-DECODABILITY OF C (FOR LIST SIZE q)",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/bchks25_improved_proximity_gaps.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The soundness of the AIR-to-proximity reduction is 'truly governed by the list-decodability of C (for list size q)' -- the paper's own phrase, backed by Thm 1.17's attack, which uses a bad list-decoding centre to reach Omega(1/n) success. That is the sharpest statement in this corpus of why the list half of the prize is not optional.",
+  "status": "PROVED",
+  "verified_how": "[L] read at source; the paper states 1/q as negligible and 1/n as NOTICEABLE at deployed parameters"
+ },
  "K.coding.the_load_path_shrank": {
   "concepts": [
    "C.absence_taxonomy",
@@ -5020,6 +5161,46 @@
   "statement": "The spin form is completely understood -- evenness, polarization, radical, degeneracy -- and measured ORTHOGONAL to the detection question: the Arf value is engine-independent, with absorbed and obstructed populations balanced across both classes.",
   "status": "MEASURED",
   "verified_how": "[M], the honest null. Recorded by the document as the TWELFTH confirmation of the same stable core: the theorem lives in the R-versus-image alternative, not in kernel-only invariants"
+ },
+ "K.coding.the_structured_case_must_count_exactly": {
+  "concepts": [
+   "C.local_property"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lit.local_profile_dimension"
+   },
+   {
+    "kind": "about",
+    "to": "L.yz26_syndrome_space"
+   },
+   {
+    "kind": "about",
+    "to": "L.lms25_local_equivalence"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.domain",
+  "payoff": "a principled, citable, third-party justification for computing a census rather than a probability -- worth far more than asserting it",
+  "provenance": [
+   {
+    "anchor": "THE PARITY-CHECK MATRIX IS STRUCTURED, SO THIS",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/yz26_syndrome_space_approach.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "[YZ26] says exactly where the structured case must differ and why: for random linear codes the last step is a union bound over the parity-check matrix, and for random RS that is unavailable BECAUSE THE MATRIX IS STRUCTURED, so [LMS25]'s local-profile theorem substitutes. A smooth domain has no randomness left, so the count must be exact.",
+  "status": "PROVED",
+  "verified_how": "[L] read at source in [YZ26] s1.2 and s6, with the substitution named"
  },
  "K.coding.the_surgery_program_is_moves_plus_a_base": {
   "concepts": [
@@ -5623,6 +5804,42 @@
   "status": "DERIV",
   "verified_how": "[P]; the agreement across the three derivations is what the round verifies"
  },
+ "K.coding.three_statements_of_one_open_problem": {
+  "concepts": [
+   "C.proof_complexity",
+   "C.list_decoding"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.incumbents_ask_whether_function_fields_are_needed"
+   },
+   {
+    "kind": "about",
+    "to": "L.yz26_syndrome_space"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "payoff": "a framing endorsed, in print, by three sets of incumbents",
+  "provenance": [
+   {
+    "anchor": "THREE INDEPENDENT STATEMENTS OF THE SAME",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/yz26_syndrome_space_approach.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The question 'must a proximity gap be proved through list decoding?' is stated independently three times -- [BCIKS20] Remark 5.1 and [Hab25] footnote 2 from the algebraic side, [YZ26] s1 from the probabilistic side -- in 2020, 2025 and 2026. Framing the contribution as the STRUCTURED answer to it is precise and immediately legible.",
+  "status": "PROVED",
+  "verified_how": "[L] all three passages read at source"
+ },
  "K.coding.tiv_is_the_entire_prime_dependence": {
   "concepts": [
    "C.fermat_quotient",
@@ -5733,6 +5950,42 @@
   "statement": "The corpus's two coordinate systems -- parity halves and the antipodal fold -- are one equation: the fold equation is Newton's identity for the core, and its odd part is exactly the proportionality of the core's parity halves.",
   "status": "PROVED",
   "verified_how": "section 51, proved; harness o026av"
+ },
+ "K.coding.two_descents_differ_in_what_they_pay_per_step": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lit.rank_reduction"
+   },
+   {
+    "kind": "about",
+    "to": "M.lit.line_ball_cap"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.witness",
+  "payoff": "a precise, checkable and favourable comparison: a radius-independent shrinkage against one that degrades at capacity",
+  "provenance": [
+   {
+    "anchor": "THAT IS WHERE THE eps-LOSS COMES",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/yz26_syndrome_space_approach.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Both deterministic cores are a descent with a shrinkage factor and an explicit terminal case, and they differ in what they pay: [YZ26] reduces RANK at a cost (d-E)/d set by the CODE'S DISTANCE, terminating at rank 2 capped by B_{E,E+}; the fold reduces SLACK at a cost 1/2 set by the FOLD, terminating at a rigid corner.",
+  "status": "PROVED",
+  "verified_how": "[L] both descents read at source and set side by side, step for step"
  },
  "K.coding.two_load_bearing_papers_were_lying_unread": {
   "concepts": [
@@ -5924,6 +6177,83 @@
   "statement": "The whole universal half is one sentence of linear geometry: a syndrome line either lies in a codimension-2 subspace, which IS correlated agreement, or meets almost none of them. delta* is the first codimension a line can miss.",
   "status": "PROVED",
   "verified_how": "R408's step back; the incidence condition is one rank-4 quadric and the count is a subset-product in a torus"
+ },
+ "K.coding.yz26_is_a_precedent_not_a_theorem": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.yz26_syndrome_space"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.yz26_is_the_same_shape_as_the_safety_half"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.domain",
+  "payoff": "keeps the strongest available positioning claim from being overstated into a false one",
+  "provenance": [
+   {
+    "anchor": "NOTHING here applies to a SMOOTH domain, which has neither a random",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/yz26_syndrome_space_approach.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Nothing in [YZ26] applies to a smooth domain, which has neither a random parity-check matrix nor a random evaluation set. It is a METHODOLOGICAL precedent, not a transferable theorem, and its own constant-alphabet result respects rather than beats the entropy ceiling H_q(rho) < 1 - R.",
+  "status": "PROVED",
+  "verified_how": "[L] limitation L1 read at source, in the entry's own enumerated limitations"
+ },
+ "K.coding.yz26_is_the_same_shape_as_the_safety_half": {
+  "concepts": [
+   "C.incidence",
+   "C.correlated_agreement"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lit.correlated_agreement_is_row_weight"
+   },
+   {
+    "kind": "about",
+    "to": "M.lit.rank_reduction"
+   },
+   {
+    "kind": "about",
+    "to": "L.yz26_syndrome_space"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.witness",
+  "payoff": "the single highest-value expository paragraph available to the safety half",
+  "provenance": [
+   {
+    "anchor": "THE 2 x a INCIDENCE MATRIX M(S) OF",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/yz26_syndrome_space_approach.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "[YZ26]'s machinery and the safety half are the same shape and the correspondence tabulates: syndromes to the GRS dual, a bad line's low-weight witness matrix to a gapped locator, rank-reduction to the full-row-rank resultant, and a union bound to an exact census. The 2 x a incidence matrix IS a witness matrix in [YZ26]'s sense.",
+  "status": "PROVED",
+  "verified_how": "[L] the correspondence built line by line against [YZ26] ss1.2, 3, 4 and 6"
  },
  "K.method.absence_is_graded_not_binary": {
   "concepts": [

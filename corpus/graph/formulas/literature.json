@@ -36,6 +36,166 @@
   },
   "verified_how": "[L] read from the entry"
  },
+ "M.lit.bchks25_conjecture_112": {
+  "area": "literature",
+  "expr": "[BCHKS25] Conjecture 1.12 is WEAKER than the infinitude of Mersenne primes",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "the reduction goes through the finite-field Waring-type count: an element is a sum of |G|^2/q +/- O(sqrt q) = Omega(q^{1-2beta}) products, plus a union bound, plus Chernoff for the size",
+  "kind": "EQUATION",
+  "payoff": "prices a conjecture the field states in an unfamiliar form against a classical open problem, which is the only honest way to read it",
+  "provenance": [
+   {
+    "anchor": "CONJECTURE 1.12 IS THEREFORE WEAKER THAN THE INFINITUDE OF MERSENNE PRIMES,",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/bchks25_improved_proximity_gaps.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "CONJ",
+  "symbols": {
+   "q": {
+    "range": "a prime power",
+    "role": "alphabet size"
+   },
+   "witness": "O.witness"
+  },
+  "verified_how": "[L] read at source; the comparison is the entry's own, from the stated mechanism"
+ },
+ "M.lit.bchks25_error_is_tight_at_johnson": {
+  "area": "literature",
+  "expr": "just below Johnson the MCA error is O_rho(n / eta^5);  EXACTLY AT Johnson it jumps to Omega(n^2 / |F|)",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "Thm 1.5 is linear in n, improving [BCIKS20] Thm 5.1 by more than a factor n, with leading constant 1/(48 (1-delta)^{3/2}) for eta << sqrt(1-delta). Cor 1.7 says the linear form is TIGHT",
+  "kind": "ASYMPTOTIC",
+  "payoff": "the sharpest incumbent error, and the discontinuity at Johnson is why 'up to Johnson' and 'at Johnson' are different theorems",
+  "provenance": [
+   {
+    "anchor": "EXACTLY AT Johnson it jumps to Omega(n^2/|F|).",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/bchks25_improved_proximity_gaps.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "eps_ca": "O.eps_ca",
+   "eps_mca": "O.eps_mca"
+  },
+  "verified_how": "[L] read at source; the jump is stated by the authors immediately after Thm 1.5"
+ },
+ "M.lit.bchks25_two_monomial_pairs": {
+  "area": "literature",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.two_monomial_witness_is_the_field_template"
+   }
+  ],
+  "expr": "the two witness pairs:   s7 (prime fields, multiplicative domains)  f = x^{n - lc}, g = x^{n - (l+1)c};   s5 (char 2, subspace domains)  f = x^{2^b}, g = x^{2^{b-1}}",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "in s7 the certificate is a COMPLEMENTARY SUBSET SUM -- with s := sum of E, the good challenges are z = s - sum of l distinct elements of E; in s5 the certificate is Lambda(W) := c_1, the coefficient of X^{2^{b-1}} of a subspace polynomial",
+  "kind": "EQUATION",
+  "payoff": "the same template on both sides of the characteristic divide, with the subset-sum image playing the role that |supp_b(V)| plays in char 2",
+  "provenance": [
+   {
+    "anchor": "f(x) = x^{n - l c},        g(x) = x^{n - (l+1) c}.",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/bchks25_improved_proximity_gaps.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "e_j": "O.e_j",
+   "witness": "O.witness"
+  },
+  "verified_how": "[L] both constructions read at source, with their certificates"
+ },
+ "M.lit.bchks25_weighted_ca": {
+  "area": "literature",
+  "expr": "[BCHKS25] Cor 4.4 -- weighted correlated agreement up to Johnson -- sharpens FRI soundness past [BCIKS20] Thm 8.3, and [Sta23]'s best known prover success 1/q + (1-delta)^t becomes 1/(2n) + (1 - gamma_q)^t",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "Thm 4.3 (CA with given sets) is the strongest form and is the one cited as [Sta25, Theorem 22]. Any deployed-parameter claim should use Cor 4.4's form, not [BCIKS20] s7's",
+  "kind": "INEQUALITY",
+  "payoff": "upgrades link 5 of the protocol chain, which is where a proximity theorem is actually cashed into a security number",
+  "provenance": [
+   {
+    "anchor": "COROLLARY 4.4 (WEIGHTED CA, up to Johnson)",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/bchks25_improved_proximity_gaps.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "eps_ca": "O.eps_ca",
+   "eps_star": "O.eps_star"
+  },
+  "verified_how": "[L] s4's five theorem statements read at source"
+ },
+ "M.lit.correlated_agreement_is_row_weight": {
+  "area": "literature",
+  "canonical": true,
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "(2) there is a matrix X = [x_0|...|x_m] in F_q^{n x (m+1)} with",
+      "commit": "a9d017b",
+      "date": "2026-08-26",
+      "file": "refs/lit/yz26_syndrome_space_approach.txt"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.lit.syndrome_ball",
+    "verified_how": "the affine-space version of the same reformulation, now with row weight as the agreement measure"
+   }
+  ],
+  "expr": "correlated agreement on a set of density 1 - E+/n   IS   a witness matrix X = [x_0|...|x_m] with H x_i = s_i and rowwt(X) <= E+   ([YZ26] Lemma 4.2)",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "proved in two lines by setting x_j := u_j - c_j: since c_j is a codeword, H x_j = H u_j, and rowsupp(X) is exactly the union of the supports",
+  "kind": "IDENTITY",
+  "payoff": "the cleanest single sentence to borrow: it places a rank-of-a-matrix argument inside a published frame in one line",
+  "provenance": [
+   {
+    "anchor": "(2) there is a matrix X = [x_0|...|x_m] in F_q^{n x (m+1)} with",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/yz26_syndrome_space_approach.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "E": {
+    "range": "0 <= E <= n",
+    "role": "radius, in coordinates"
+   },
+   "code": "O.code",
+   "witness": "O.witness"
+  },
+  "verified_how": "[L] read at source with its two-line proof; [YZ26] Lemma 4.2"
+ },
  "M.lit.cs25_entropy_ceiling": {
   "area": "literature",
   "expr": "n - f - k <= n / log2 q      ([CS25] Cor 1)",
@@ -252,6 +412,33 @@
   },
   "verified_how": "[L] read from the entry; the specialisation to mu_n is stated there"
  },
+ "M.lit.gyxk26_perturbation": {
+  "area": "literature",
+  "expr": "[GYXK26] Thm 2: the constructed code has the SAME BLOCK LENGTH and differs from the original in AT MOST ONE evaluation point -- |{omega_i} ∩ {omega'_i}| >= n - 1",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "the RS conclusion is the Vandermonde-column specialization, since a nonzero degree-<k polynomial has at most k-1 roots. The construction uses DIVISION BY X - beta, so it is Reed-Solomon-specific and shifts the degree",
+  "kind": "EQUATION",
+  "payoff": "a structure-preserving converse: it perturbs the code, and the perturbation is as small as one point -- which is what makes it a candidate for a smooth-domain version rather than only a barrier",
+  "provenance": [
+   {
+    "anchor": "|{omega_1..omega_n} ∩ {omega'_1..omega'_n}|  >=  n - 1",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/gyxk26_listdecoding_counterexamples_to_mca.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "code": "O.code",
+   "domain": "O.domain",
+   "witness": "O.witness"
+  },
+  "verified_how": "[L] read at source, with its limitation L1 (the bound is for C', not C) recorded"
+ },
  "M.lit.hab25_list_bound": {
   "area": "literature",
   "expr": "|E| <= (l^7 / 3) (rho n)^2      ([Hab25] Thm 2)",
@@ -341,6 +528,77 @@
    "witness": "O.witness"
   },
   "verified_how": "[L] read from the entry; construction, Lemma 1, Remark 5 and Appendix A recorded"
+ },
+ "M.lit.line_ball_cap": {
+  "area": "literature",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lit.rank_reduction"
+   }
+  ],
+  "expr": "[YZ26] Lemma 3.2:  if the affine line l is not contained in B_{E+} then  |l ∩ B_E| <= (E+ + 1)/(E+ - E + 1);   at E+ = E this reads  <= E + 1",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "the terminal cap of the rank descent. The mechanism is one observation: along a + alpha b a FIXED COORDINATE CAN VANISH FOR AT MOST ONE VALUE OF alpha, so many low-weight points force many coordinate-wise cancellations",
+  "kind": "INEQUALITY",
+  "payoff": "the cap that closes the descent, and the same linear-functional observation as [AHIV17]/[Hab25] Lemma 1 and [GG25] Lemma 3.3 -- four papers, one mechanism, and [YZ26] is the one that says so out loud",
+  "provenance": [
+   {
+    "anchor": "B_{E,E+}  =  (E+ + 1)/(E+ - E + 1),",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/yz26_syndrome_space_approach.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "E": {
+    "range": "0 <= E <= n",
+    "role": "radius, in coordinates"
+   },
+   "line": "O.line"
+  },
+  "verified_how": "[L] the proof read at source; also identified there with the early d/3 argument of [BSKS18]"
+ },
+ "M.lit.local_profile_dimension": {
+  "area": "literature",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lit.rank_reduction"
+   }
+  ],
+  "expr": "[YZ26] Lemma 6.4:  a rank-t witness matrix with columns of weight <= E, and a b-dimensional U with X.U inside C, forces C to contain a local profile with  sum_i dim V_i  <=  t E",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "the sparsity of X controls the rows: at coordinate i the row depends only on the columns nonzero at i, so the total local dimension is at most the total number of nonzero entries of X",
+  "kind": "INEQUALITY",
+  "payoff": "the hand-off from the deterministic half to the probabilistic half -- and therefore the exact joint at which a structured domain breaks the published proof",
+  "provenance": [
+   {
+    "anchor": "THE TOTAL LOCAL DIMENSION IS AT MOST",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/yz26_syndrome_space_approach.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "E": {
+    "range": "0 <= E <= n",
+    "role": "radius, in coordinates"
+   },
+   "code": "O.code",
+   "witness": "O.witness"
+  },
+  "verified_how": "[L] read at source with its proof; [LMS25]'s local-profile theorem is what then kills the configuration"
  },
  "M.lit.low_density_threshold": {
   "area": "literature",
@@ -432,6 +690,74 @@
   },
   "verified_how": "[L] read from the entry, quoted verbatim"
  },
+ "M.lit.rank_reduction": {
+  "area": "literature",
+  "expr": "rank-reduction ([YZ26] Thm 3.5):  an E-witness matrix of rank t >= 3 has a column subset of size >= K (d-E)/d that still witnesses the same syndrome line at rank t-1;  iterating t-2 times gives rank 2 with |J| >= K ((d-E)/d)^{t-2}",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "d(C) >= d and 0 < E < d. The step is 'move within the code and kill one basis direction': each c_l in the row decomposition satisfies H c_l = 0, so it is a CODEWORD, and the pivot coordinate is chosen inside supp(c_t) by pigeonhole",
+  "kind": "INEQUALITY",
+  "payoff": "the deterministic core of the only published proof of proximity gaps that does not use list decoding as its engine",
+  "provenance": [
+   {
+    "anchor": "K (d - E) / d",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/yz26_syndrome_space_approach.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "E": {
+    "range": "0 <= E <= n",
+    "role": "radius, in coordinates"
+   },
+   "code": "O.code",
+   "d": {
+    "range": "d(C) >= d",
+    "role": "minimum distance"
+   },
+   "witness": "O.witness"
+  },
+  "verified_how": "[L] the proof read line by line at source: setup, pigeonhole, elimination"
+ },
+ "M.lit.slack_is_necessary": {
+  "area": "literature",
+  "expr": "[YZ26] Thm 3.3:  at ZERO SLACK (E+ = E) one cannot do better than error ~ E/q -- an explicit syndrome line violates the strong (E, E, (K-1)/q) proximity-gap conclusion for every linear code with d(C) >= 2E + 2",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "E below the unique-decoding radius. For constant-size alphabets a POSITIVE slack E+ > E is NECESSARY for the proximity-gap property at all",
+  "kind": "INEQUALITY",
+  "payoff": "[ABF26] Lemma 4.16's linear floor and [BCIKS20] Remark 1.1(c)'s sharpness witness, re-derived in syndrome language -- so the floor is not an artifact of one proof technique",
+  "provenance": [
+   {
+    "anchor": "L VIOLATES THE STRONG (E, E, (K-1)/q) PROXIMITY-GAP CONCLUSION.",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/yz26_syndrome_space_approach.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "E": {
+    "range": "0 <= E <= n",
+    "role": "radius, in coordinates"
+   },
+   "code": "O.code",
+   "line": "O.line",
+   "q": {
+    "range": "a prime power",
+    "role": "alphabet size"
+   }
+  },
+  "verified_how": "[L] read at source with the explicit construction"
+ },
  "M.lit.smooth_is_fft_friendly": {
   "area": "literature",
   "expr": "\"smooth\" = \"FFT-friendly\";  the condition is literally  n | q - 1",
@@ -493,6 +819,37 @@
    "r_E": "O.r_E"
   },
   "verified_how": "[M] the vendor's own figure, [CGHLL26] p.46"
+ },
+ "M.lit.syndrome_ball": {
+  "area": "literature",
+  "canonical": true,
+  "expr": "for C = ker(H):   y is within Hamming distance E of C   <=>   Hy lies in the SYNDROME BALL  H_E := { Hx : wt(x) <= E }",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "any linear code with parity-check matrix H. Exact, one line, and free -- it is the reformulation the whole syndrome-space method runs on",
+  "kind": "IDENTITY",
+  "payoff": "turns 'is this word close to the code?' into 'does its syndrome lie in a fixed set?', after which proximity is a question about a LINE meeting a set",
+  "provenance": [
+   {
+    "anchor": "y is within Hamming distance E of C  <==>  its syndrome Hy lies in the",
+    "commit": "a9d017b",
+    "date": "2026-08-26",
+    "file": "refs/lit/yz26_syndrome_space_approach.txt"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "E": {
+    "range": "0 <= E <= n",
+    "role": "radius, in coordinates"
+   },
+   "code": "O.code",
+   "witness": "O.witness"
+  },
+  "verified_how": "[L] read at source; [YZ26] s1.2, stated and used as an equivalence"
  },
  "M.lit.tensorswitch_query": {
   "area": "literature",

@@ -6,7 +6,7 @@
 
 | id | about | scope | verdict | as of |
 |---|---|---|---|---|
-| L.abf26_prize_document | O.delta_star, O.delta_star.LD, O.eps_star, M.lit.elias_ceiling_values | What exactly do the two Grand Challenges ask, and what ceiling does the prize document itself state? | FOUND | 2026-08-26 |
+| L.abf26_prize_document | O.delta_star, O.delta_star.LD, O.eps_star, M.lit.elias_ceiling_values, M.lit.slack_is_necessary | What exactly do the two Grand Challenges ask, and what ceiling does the prize document itself state? | FOUND | 2026-08-26 |
 | L.acfy25_whir | O.eps_mca, C.correlated_agreement | Where does the MCA definition the prize inherits come from? | FOUND | 2026-08-26 |
 | L.aggz25_linear_alphabets | C.local_property, O.domain, M.lit.aggz25_linear_alphabet | What evidence sits under the S-two capacity conjecture, and over how large an alphabet? | FOUND | 2026-08-26 |
 | L.ahiv17_ligero | C.correlated_agreement | What is the final step of most correlated-agreement theorems? | FOUND | 2026-08-26 |
@@ -15,7 +15,7 @@
 | L.bbhr18_query_conjecture | O.eps_star, C.fiat_shamir | Where does the FRI query conjecture come from, and which [BBHR18] is which? | FOUND | 2026-08-26 |
 | L.bcfw25_accumulation | O.r_E, O.code | Whose list is it -- the extension code's or the interleaved base code's? | FOUND | 2026-08-26 |
 | L.bcgm25_generators | C.list_decoding, C.correlated_agreement | Which generators give MCA, and what does the field say limits every known analysis? | FOUND | 2026-08-26 |
-| L.bchks25_improved_gaps | O.eps_mca, C.list_decoding | What is the sharpest published proximity-gap error, and does list decoding remain necessary past Johnson? | FOUND | 2026-08-26 |
+| L.bchks25_improved_gaps | O.eps_mca, C.list_decoding, M.lit.bchks25_conjecture_112, M.lit.bchks25_two_monomial_pairs, M.lit.bchks25_weighted_ca, M.lit.bchks25_error_is_tight_at_johnson | What is the sharpest published proximity-gap error, and does list decoding remain necessary past Johnson? | FOUND | 2026-08-26 |
 | L.bciks20_proximity_gaps | C.correlated_agreement, O.eps_ca | What is the foundational positive result for proximity gaps on RS codes, and how is it proved? | FOUND | 2026-08-26 |
 | L.bgks20_deep_fri | C.correlated_agreement, C.list_decoding | Where does DEEP quotienting come from, and where is CA separated from list decoding? | FOUND | 2026-08-26 |
 | L.cghll26_stwo | O.delta_star, O.r_E, C.exposure_tier, M.lit.stwo_bits_per_query | What does the deployed system actually assume, and does the vendor state a prime-field conjecture? | FOUND | 2026-08-26 |
@@ -72,5 +72,5 @@
 | L.stir24_rate_shifting | O.eps_star | Is there a lever on argument size other than the proximity radius? | FOUND | 2026-08-26 |
 | L.transform_layer | C.fiat_shamir, O.eps_star | What does the IOP-to-argument transform cost, and where are the round-by-round errors defined? | FOUND | 2026-08-26 |
 | L.voloch_corvaja_zannier_osv | O.Exc, C.incidence | What is the published record for the excess bound, and can we beat it? | FOUND | 2026-07-25 |
-| L.yz26_syndrome_space | C.list_decoding, C.incidence | Does one actually need list-decoding theory to prove a proximity gap? | FOUND | 2026-08-26 |
+| L.yz26_syndrome_space | C.list_decoding, C.incidence, M.lit.slack_is_necessary, M.lit.syndrome_ball | Does one actually need list-decoding theory to prove a proximity gap? | FOUND | 2026-08-26 |
 | L.zei24_khatam | C.correlated_agreement | Is there an independent origin for MCA? | FOUND | 2026-08-26 |

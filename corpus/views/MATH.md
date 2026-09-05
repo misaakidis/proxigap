@@ -3059,6 +3059,61 @@ q >= n + k * 2^{10 L / eps}      ([AGGZ25])
 - verified: [L] read from the entry
 - `0f40e9f` refs/lit/README.md
 
+### `M.lit.bchks25_conjecture_112`
+
+```
+[BCHKS25] Conjecture 1.12 is WEAKER than the infinitude of Mersenne primes
+```
+- EQUATION, CONJ
+- holds when: the reduction goes through the finite-field Waring-type count: an element is a sum of |G|^2/q +/- O(sqrt q) = Omega(q^{1-2beta}) products, plus a union bound, plus Chernoff for the size
+- regimes: G.general
+- verified: [L] read at source; the comparison is the entry's own, from the stated mechanism
+- `a9d017b` refs/lit/bchks25_improved_proximity_gaps.txt
+
+### `M.lit.bchks25_error_is_tight_at_johnson`
+
+```
+just below Johnson the MCA error is O_rho(n / eta^5);  EXACTLY AT Johnson it jumps to Omega(n^2 / |F|)
+```
+- ASYMPTOTIC, THM
+- holds when: Thm 1.5 is linear in n, improving [BCIKS20] Thm 5.1 by more than a factor n, with leading constant 1/(48 (1-delta)^{3/2}) for eta << sqrt(1-delta). Cor 1.7 says the linear form is TIGHT
+- regimes: G.general
+- verified: [L] read at source; the jump is stated by the authors immediately after Thm 1.5
+- `a9d017b` refs/lit/bchks25_improved_proximity_gaps.txt
+
+### `M.lit.bchks25_two_monomial_pairs`
+
+```
+the two witness pairs:   s7 (prime fields, multiplicative domains)  f = x^{n - lc}, g = x^{n - (l+1)c};   s5 (char 2, subspace domains)  f = x^{2^b}, g = x^{2^{b-1}}
+```
+- EQUATION, THM
+- holds when: in s7 the certificate is a COMPLEMENTARY SUBSET SUM -- with s := sum of E, the good challenges are z = s - sum of l distinct elements of E; in s5 the certificate is Lambda(W) := c_1, the coefficient of X^{2^{b-1}} of a subspace polynomial
+- regimes: G.general
+- verified: [L] both constructions read at source, with their certificates
+- `a9d017b` refs/lit/bchks25_improved_proximity_gaps.txt
+
+### `M.lit.bchks25_weighted_ca`
+
+```
+[BCHKS25] Cor 4.4 -- weighted correlated agreement up to Johnson -- sharpens FRI soundness past [BCIKS20] Thm 8.3, and [Sta23]'s best known prover success 1/q + (1-delta)^t becomes 1/(2n) + (1 - gamma_q)^t
+```
+- INEQUALITY, THM
+- holds when: Thm 4.3 (CA with given sets) is the strongest form and is the one cited as [Sta25, Theorem 22]. Any deployed-parameter claim should use Cor 4.4's form, not [BCIKS20] s7's
+- regimes: G.prize
+- verified: [L] s4's five theorem statements read at source
+- `a9d017b` refs/lit/bchks25_improved_proximity_gaps.txt
+
+### `M.lit.correlated_agreement_is_row_weight`
+
+```
+correlated agreement on a set of density 1 - E+/n   IS   a witness matrix X = [x_0|...|x_m] with H x_i = s_i and rowwt(X) <= E+   ([YZ26] Lemma 4.2)
+```
+- IDENTITY, THM
+- holds when: proved in two lines by setting x_j := u_j - c_j: since c_j is a codeword, H x_j = H u_j, and rowsupp(X) is exactly the union of the supports
+- regimes: G.general
+- verified: [L] read at source with its two-line proof; [YZ26] Lemma 4.2
+- `a9d017b` refs/lit/yz26_syndrome_space_approach.txt
+
 ### `M.lit.cs25_entropy_ceiling`
 
 ```
@@ -3136,6 +3191,17 @@ the GRS dual's multipliers are 1/V_D'(x);   on mu_n this becomes x/n
 - verified: [L] read from the entry; the specialisation to mu_n is stated there
 - `0f40e9f` refs/lit/README.md
 
+### `M.lit.gyxk26_perturbation`
+
+```
+[GYXK26] Thm 2: the constructed code has the SAME BLOCK LENGTH and differs from the original in AT MOST ONE evaluation point -- |{omega_i} ∩ {omega'_i}| >= n - 1
+```
+- EQUATION, THM
+- holds when: the RS conclusion is the Vandermonde-column specialization, since a nonzero degree-<k polynomial has at most k-1 roots. The construction uses DIVISION BY X - beta, so it is Reed-Solomon-specific and shifts the degree
+- regimes: G.general
+- verified: [L] read at source, with its limitation L1 (the bound is for C', not C) recorded
+- `a9d017b` refs/lit/gyxk26_listdecoding_counterexamples_to_mca.txt
+
 ### `M.lit.hab25_list_bound`
 
 ```
@@ -3168,6 +3234,28 @@ s = 256  lands on  n = 2^20, k = 2^19, delta* = 1/2  at gap 8192
 - regimes: G.prize, G.rate_half
 - verified: [L] read from the entry; construction, Lemma 1, Remark 5 and Appendix A recorded
 - `0f40e9f` refs/lit/README.md
+
+### `M.lit.line_ball_cap`
+
+```
+[YZ26] Lemma 3.2:  if the affine line l is not contained in B_{E+} then  |l ∩ B_E| <= (E+ + 1)/(E+ - E + 1);   at E+ = E this reads  <= E + 1
+```
+- INEQUALITY, THM
+- holds when: the terminal cap of the rank descent. The mechanism is one observation: along a + alpha b a FIXED COORDINATE CAN VANISH FOR AT MOST ONE VALUE OF alpha, so many low-weight points force many coordinate-wise cancellations
+- regimes: G.general
+- verified: [L] the proof read at source; also identified there with the early d/3 argument of [BSKS18]
+- `a9d017b` refs/lit/yz26_syndrome_space_approach.txt
+
+### `M.lit.local_profile_dimension`
+
+```
+[YZ26] Lemma 6.4:  a rank-t witness matrix with columns of weight <= E, and a b-dimensional U with X.U inside C, forces C to contain a local profile with  sum_i dim V_i  <=  t E
+```
+- INEQUALITY, THM
+- holds when: the sparsity of X controls the rows: at coordinate i the row depends only on the columns nonzero at i, so the total local dimension is at most the total number of nonzero entries of X
+- regimes: G.general
+- verified: [L] read at source with its proof; [LMS25]'s local-profile theorem is what then kills the configuration
+- `a9d017b` refs/lit/yz26_syndrome_space_approach.txt
 
 ### `M.lit.low_density_threshold`
 
@@ -3202,6 +3290,28 @@ query complexity  =  Omega(lambda)   for constant-rate codes   ([BMMS25b])
 - verified: [L] read from the entry, quoted verbatim
 - `0f40e9f` refs/lit/README.md
 
+### `M.lit.rank_reduction`
+
+```
+rank-reduction ([YZ26] Thm 3.5):  an E-witness matrix of rank t >= 3 has a column subset of size >= K (d-E)/d that still witnesses the same syndrome line at rank t-1;  iterating t-2 times gives rank 2 with |J| >= K ((d-E)/d)^{t-2}
+```
+- INEQUALITY, THM
+- holds when: d(C) >= d and 0 < E < d. The step is 'move within the code and kill one basis direction': each c_l in the row decomposition satisfies H c_l = 0, so it is a CODEWORD, and the pivot coordinate is chosen inside supp(c_t) by pigeonhole
+- regimes: G.general
+- verified: [L] the proof read line by line at source: setup, pigeonhole, elimination
+- `a9d017b` refs/lit/yz26_syndrome_space_approach.txt
+
+### `M.lit.slack_is_necessary`
+
+```
+[YZ26] Thm 3.3:  at ZERO SLACK (E+ = E) one cannot do better than error ~ E/q -- an explicit syndrome line violates the strong (E, E, (K-1)/q) proximity-gap conclusion for every linear code with d(C) >= 2E + 2
+```
+- INEQUALITY, THM
+- holds when: E below the unique-decoding radius. For constant-size alphabets a POSITIVE slack E+ > E is NECESSARY for the proximity-gap property at all
+- regimes: G.general
+- verified: [L] read at source with the explicit construction
+- `a9d017b` refs/lit/yz26_syndrome_space_approach.txt
+
 ### `M.lit.smooth_is_fft_friendly`
 
 ```
@@ -3223,6 +3333,17 @@ query complexity  =  Omega(lambda)   for constant-rate codes   ([BMMS25b])
 - regimes: G.prize
 - verified: [M] the vendor's own figure, [CGHLL26] p.46
 - `0f40e9f` refs/lit/README.md
+
+### `M.lit.syndrome_ball`
+
+```
+for C = ker(H):   y is within Hamming distance E of C   <=>   Hy lies in the SYNDROME BALL  H_E := { Hx : wt(x) <= E }
+```
+- IDENTITY, THM
+- holds when: any linear code with parity-check matrix H. Exact, one line, and free -- it is the reformulation the whole syndrome-space method runs on
+- regimes: G.general
+- verified: [L] read at source; [YZ26] s1.2, stated and used as an equivalence
+- `a9d017b` refs/lit/yz26_syndrome_space_approach.txt
 
 ### `M.lit.tensorswitch_query`
 
