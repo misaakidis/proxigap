@@ -1908,3 +1908,68 @@ match term for term, but no distillation theorem is used here and no bound here
 is claimed for distillation.
 
 **Batch bound:** commits — 14, ended at the §27 seam.
+
+---
+
+# BATCH 27 — gap backfill 7/29: O026 §§9–26, and L1's refutation read in place
+
+*Cursor `a676d9bd` → `8a3f5bec`, 25 commits — the first batch to hit the commit
+ceiling. Source: `THE_BOOLEAN_CHART.md` §16 @ `c426586`.*
+
+17 formulas, 12 steps, 2 claims, 1 object.
+
+## `M.kill_closed_form` is the batch
+
+`𝓔 = a(γ(a) + E₂)`, `𝓞 = b(yγ(b) + E₂)`, `v(ē₃(T)) = min(2v(𝓔+𝓞), 2v(𝓞)+1)`, and
+**darkness is `E₂` matching both spine defects, one twisted by `y`.** Every later
+result in the arc is this formula evaluated somewhere: §10 on class-plus-pair,
+§11 on the generic stratum, §25 on paddings, §26 on cross pairs.
+
+## A third object called "the carry"
+
+`O.spine_defect` `γ(x) = x² + σ₃(x)/x` is registered with a `NOT:` naming both of
+the others: it is **not** the crossing carry `γ(g)` of the square-zero extension
+(a function of a lift, banked batch 24) and **not** the Witt cocycle `w` (3-adic,
+banked batch 23). Three objects, two of them sharing a letter, all live, now all
+separated at the point of definition. This is the `δ*` failure the whole rebuild
+was designed against, and it took three batches for the collision to appear.
+
+## The refutation, read as a step
+
+`M.L1_law` is banked `REFUTED`, `killed_by a1ad57d4`, with the counterexample in
+full: `A = (2,7,9,13,15,17,24,28,30)`, `B = (2,3,4,7,8,9,14,15,17)` at conductor
+32, `t = 7`, `m = 10`, excess 6. The detail that matters is recorded too — **all
+such pairs satisfy §17's necessary conditions exactly** (`ν = 3`, defects at
+depth 4), so the digit law never saw them.
+
+And the *step* `M.digit_law` + `M.L2_theorem` → `M.L1_law` is `REFUTED` while
+both sources stay `LIVE` and `PROVED`. `M.L1_shallow` (`t ≤ 3`, finite at
+conductor 8) is banked separately and live: the shallow half of the law survives
+its own refutation at depth. That three-way outcome — source live, step dead,
+weakened conclusion live — is the shape this schema exists for.
+
+The knock-on is recorded where it lands: `M.even_split_law` was a corollary of
+L1 + L2 and is `MEASURED` again, with `holds_when` saying so.
+
+## The rest
+
+`M.L2_theorem`, `M.harmonic_form`, `M.E_and_N_laws`, `M.digit_law`,
+`M.reflection_system` (records reflect *products* one octave down),
+`M.antipodal_law`, `M.odd_depth_theorem`, `M.halves_classification` (which is
+what turned the census into four named families), `M.odd_odd_mass_law`,
+`M.sign_word_operator` (the born bound as three carry digits avoiding a rank-≤3
+subspace — where the spectrum `{0,1,3,4,5}` comes from), and the two proved
+edges: `M.padding_born_bound` and `M.crosspair_born_bound`.
+
+## Two measured claims, both with the null that makes them mean something
+
+`K.coding.no_single_reflection_is_bounded_alone` — each equation alone reaches
+past its phase level (15/18, 16/24, 25/27); jointly the depth peaks at 13 of 16.
+The null is each equation in isolation, which is the natural thing to try.
+
+`K.coding.born_bound_not_inherited_along_padding` — the transfer law holds
+exactly on the `h ≤ 32` census and fails at 64. The null is the census where it
+holds, **which is why it was believed**. Same lesson as batch 22's mass horizon,
+found independently.
+
+**Batch bound:** commits — 25, the ceiling.

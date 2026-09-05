@@ -665,6 +665,28 @@
    "returns": "a subset of Z/h of size |T|, by pair-freeness; the image of the configuration one octave down"
   }
  },
+ "O.spine_defect": {
+  "defined_at": {
+   "anchor": "**spine defect `γ(x) = x² + σ₃(x)/x`**",
+   "commit": "c426586",
+   "date": "2026-09-05",
+   "file": "THE_BOOLEAN_CHART.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.crossing_carry",
+   "O.e_j"
+  ],
+  "name": "the spine defect gamma(x) = x^2 + sigma_3(x)/x",
+  "separation": "three objects in this corpus are called a carry or defect: the spine defect gamma(x) (one record), the crossing carry gamma(g) (a lift, 2-adic), and the Frobenius carry w (3-adic)",
+  "signature": {
+   "NOT": "NOT the crossing carry gamma of the square-zero extension, though both are written gamma -- the spine defect is a function of one record, the crossing carry a function of a lift. And NOT the Witt cocycle w, which is 3-adic",
+   "of": [
+    "x"
+   ],
+   "returns": "a ring element measuring how far x is from the spine; darkness is E_2 matching BOTH spine defects, one twisted by y"
+  }
+ },
  "O.stratum": {
   "defined_at": {
    "anchor": "**G1 (shallow, 2-adic).** Every shallow member is a pair of odd difference plus",

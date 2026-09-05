@@ -1,4 +1,109 @@
 {
+ "M.E_and_N_laws": {
+  "area": "safety",
+  "expr": "gamma(a)_e * N = P^2 gamma'(P) + w' N_A + w'^2 Q^2 gamma'(Q) + w'(P+Q) c'(Q);   gamma(a)_o * N = c'(N_A) + c'(Q) c'(a') + w' a' sigma_3'(Q);   hence  v'(gamma(a)_o) >= v'(a'a'') + 1",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the defect of an odd set is, harmonic by harmonic, the defects of its sub-halves plus the product of their sums",
+  "kind": "INEQUALITY",
+  "payoff": "a recursion for the spine defect, which is what the digit law then sharpens to an equality",
+  "provenance": [
+   {
+    "anchor": "**`v'(γ(a)_o) ≥ v'(a'a'') + 1`** (proved)",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "gamma": "O.spine_defect"
+  },
+  "verified_how": "section 15, proved; harness o026j_E_and_N_laws.py"
+ },
+ "M.L1_law": {
+  "area": "safety",
+  "expr": "m <= min(v(e_2(A)), v(e_2(B))) + 2      [FALSE for t >= 4]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "supported by an exhaustive h = 16 sweep over 10.7M pairs and random sampling to h = 128; a theorem for t <= 3 (finite, conductor 8)",
+  "killed_by": "a1ad57d4",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "`m ≤ \\min(v(e₂A), v(e₂B)) + 2`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "MEASURED",
+  "symbols": {
+   "T": "O.T",
+   "e_2": "O.e_j"
+  },
+  "verified_how": "exhaustive at h = 16 over 10.7M pairs; refuted by explicit counterexample. Harness o026m_L1_refuted.py",
+  "why_closed": "refuted for deep pair records at conductor 32: A = (2,7,9,13,15,17,24,28,30), B = (2,3,4,7,8,9,14,15,17) has t = 7, m = 10, and the excess reaches 6. All such pairs satisfy section 17's necessary conditions exactly (nu = 3, defects at depth 4), so the digit law does not see them"
+ },
+ "M.L1_shallow": {
+  "area": "safety",
+  "expr": "L1 holds for t <= 3:   m <= min(v(e_2(A)), v(e_2(B))) + 2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "finite, at conductor 8. The shallow half of L1 survives its own refutation at depth",
+  "kind": "INEQUALITY",
+  "payoff": "the salvaged part: shallow L1 plus L2 still constrain the odd-odd stratum, only the deep records escape",
+  "provenance": [
+   {
+    "anchor": "**L1 is a theorem for `t ≤ 3`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_2": "O.e_j"
+  },
+  "verified_how": "section 13, finite at conductor 8; harness o026h_L1_shallow.py"
+ },
+ "M.L2_theorem": {
+  "area": "safety",
+  "expr": "v(e_2(A)) <= H/2 - 4   for odd pair-free |A| >= 3,   with equality iff A = point | full section of the opposite class",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "induction through the tower; base H = 16 exhaustive, candidate set at H = 32 (1.9M sets) checked",
+  "kind": "INEQUALITY",
+  "payoff": "the one surviving depth law of the odd-odd pincer, and the filter every later G2 search used",
+  "provenance": [
+   {
+    "anchor": "`v(e₂(A)) ≤ H/2 − 4` for odd pair-free `|A| ≥ 3`, equality iff",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_2": "O.e_j"
+  },
+  "verified_how": "section 13, proved; harness experiments/o026g_L2_theorem.py"
+ },
  "M.anomaly_depth": {
   "area": "safety",
   "expr": "the anomaly's depth for the degree-k cocycle is 2^{v_2(k-1)} - 2,  a unit exactly at k = 3 mod 4",
@@ -53,6 +158,32 @@
    "gamma": "O.crossing_carry"
   },
   "verified_how": "sections 47-48, 50; harness o026ar_bare_pair_branch.py"
+ },
+ "M.antipodal_law": {
+  "area": "safety",
+  "expr": "v(e_1(S)) is a POWER OF TWO,  and  e_1(S) = y^r w^v  mod w^{2v}  for v < h/2:  one antipodal pair of odd classes at level 2v, one 2-mod-4 class per level below",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "measured on the full census h <= 32 and the families at 64. It DESCENDS [P]: the law for S is equivalent to the law for the shallower half plus 'the sibling is twice as deep'. Not level-local",
+  "kind": "EQUATION",
+  "payoff": "the positive form of the one law: it says what a phase member looks like rather than what it cannot be",
+  "provenance": [
+   {
+    "anchor": "on the full census `h ≤ 32` and the families at 64",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "S": "O.T",
+   "e_1": "O.e_j"
+  },
+  "verified_how": "section 20, measured with a proved descent; harness o026p_antipodal_law.py"
  },
  "M.antipodal_phase_conditions": {
   "area": "safety",
@@ -384,6 +515,32 @@
   },
   "verified_how": "section 46; the three top circles reduce to the universal n = 8 computation"
  },
+ "M.crosspair_born_bound": {
+  "area": "safety",
+  "expr": "d* = [e_0 = o_0] <= 1 on every cross-pair member",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "phase pins e_2(Bbar) = eta^{2r-1}/u_3^3 mod w'^3, whose four-digit target has digit 3 equal to 1, so e_0 = 1 + E_3' = 1 by the depth of b",
+  "kind": "INEQUALITY",
+  "payoff": "with the padding edge, three of the four families are done; the born bound then rests only on case (i) and the even-split law",
+  "provenance": [
+   {
+    "anchor": "Hence `d^* = [e_0 = o_0] ≤ 1` on every cross-pair member",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S": "O.T",
+   "d_star": "O.escape_depth"
+  },
+  "verified_how": "section 26, proved and checked 2176/2176 at h = 32 and 64; harness o026w_crosspair_born_bound.py"
+ },
  "M.deep_branch_criterion": {
   "area": "safety",
   "expr": "e_3(S) in p_3  <=>  G^q = G mod p_3^2  <=>  e_3(G) = e_1(G) e_2(G),   with e_1(S) = (1+i)G and (1+i)^{q-1} = -2 mod 9",
@@ -463,6 +620,32 @@
   },
   "verified_how": "stated and used at section 79; digit 0 re-derives the digital theorem, and the note records it as section 22's law re-derived in two lines"
  },
+ "M.digit_law": {
+  "area": "safety",
+  "expr": "gamma(a)_o = [nu even] * w'^{nu+1}   mod w'^{nu+2},   nu = v'(a'a'')",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "in the deep N-case of L1 it forces equal sub-half product depths, nu >= 3, and v'(gamma'(x'+x'')) = nu+1: the merged sub-halves must sit on the spine to nu+1 digits",
+  "kind": "IDENTITY",
+  "payoff": "the recursion in its cleanest form -- an equality, not a bound",
+  "provenance": [
+   {
+    "anchor": "`γ(a)_o ≡ [ν \\text{ even}] w'^{ν+1} \\bmod w'^{ν+2}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "gamma": "O.spine_defect"
+  },
+  "verified_how": "section 17, proved; harness o026l_digit_law.py"
+ },
  "M.escape_digit_law": {
   "area": "safety",
   "canonical": true,
@@ -490,6 +673,32 @@
    "e_3": "O.e_j"
   },
   "verified_how": "section 38, proved; harness experiments/o026af_escape_digit_law.py"
+ },
+ "M.even_split_law": {
+  "area": "safety",
+  "expr": "v(e_1(S)) = 1   =>   v(e3bar(S)) <= h-5,   i.e. odd-odd matching depth m <= n-3  (max 1, 5, 13 at n = 4, 8, 16)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exhaustive at h <= 32. The mechanism: the two reflection defects are never both 2-periodic. Was a corollary of L1 + L2 until L1 was refuted; it is [M] again",
+  "kind": "INEQUALITY",
+  "payoff": "the quantitative form of the k = 0 case, and the one the odd-odd stratum still rests on",
+  "provenance": [
+   {
+    "anchor": "`v(e₁(S)) = 1` ⟹ `v(ē₃(S)) ≤ h−5`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "S": "O.T",
+   "e_1": "O.e_j"
+  },
+  "verified_how": "exhaustive at h <= 32; max matching depth 13 < 16 in the sample. Harness o026q_odd_depth_law.py"
  },
  "M.five_five_relation": {
   "area": "safety",
@@ -747,6 +956,33 @@
   },
   "verified_how": "section 41, proved; harness o026aj_kernel_generators.py"
  },
+ "M.generic_born_bound": {
+  "area": "safety",
+  "expr": "halves of even size with v(e_1(A)), v(e_1(B)) >= 2   =>   v(e3bar(T)) <= h+5",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "proof: darkness to h/2+3 forces gamma(a) = y gamma(b) mod w^4, and Lemma B (finite, from Lemma A) shows that needs min(alpha,beta) = 1. Covers every census member except the 256 (14, v(e_1)=2) members at h = 32",
+  "kind": "INEQUALITY",
+  "payoff": "the born bound proved on the generic stratum, leaving only min(alpha,beta) = 1 and odd-odd",
+  "provenance": [
+   {
+    "anchor": "then `v(ē₃(T)) ≤ h+5`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "gamma": "O.spine_defect"
+  },
+  "verified_how": "section 11, proved; harness experiments/o026e_generic_theorem.py"
+ },
  "M.growth_inequality": {
   "area": "safety",
   "expr": "F(c)^3 <= 3*F(c)*|P(c)| + 2*F(3c)   at every odd c,   F(c) = |f(omega^c)|,  P(c) = Phat(c mod h) on the shadow S = T mod h",
@@ -778,6 +1014,33 @@
    "T": "O.T"
   },
   "verified_how": "the Newton criterion evaluated at omega^c and read as an inequality"
+ },
+ "M.halves_classification": {
+  "area": "safety",
+  "expr": "with even halves, either one half has an odd number of odd elements (min(alpha,beta) = 1, v(e_1) = 2), or one half is: empty, a class mod 2 (forcing beta = 1), a cross pair of classes mod 4, or Z/n (padding)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the classification of the halves at even parity; the h = 32 census is exactly lifts 80 + paddings 192 + cross-pair paddings 128 + pair-host | odd pair 256",
+  "kind": "EQUATION",
+  "payoff": "a complete list of shapes at even parity, which is what turned the census into four named families",
+  "provenance": [
+   {
+    "anchor": "The `h=32` census is exactly lifts 80 + paddings 192",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "O_stratum": "O.stratum",
+   "S": "O.T",
+   "e_1": "O.e_j"
+  },
+  "verified_how": "section 20, proved; the census decomposition is exhaustive at h = 32"
  },
  "M.halves_ge_3": {
   "area": "safety",
@@ -837,6 +1100,33 @@
   },
   "verified_how": "section 70(d), stated with its two-clause consequence; harness o026bh_teichmuller_avoidance.py"
  },
+ "M.harmonic_form": {
+  "area": "safety",
+  "expr": "with a = (P,Q), P = a'+a'', N = P^2 + w'Q^2:   gamma(a)_e = N + [P sigma_3'(P) + w' sigma_3'(Q)(P + y'Q)]/N,   gamma(a)_o = [Q sigma_3'(P) + P sigma_3'(Q) + w'(P+Q) sigma_3'(Q)]/N,   e_2(A) = (E_2' + a'a'',  a'a'')",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the tower R_h = R_{h/2}[w]/(w^2 - w'); the odd-odd pincer is four equations one octave down, and gamma_e is approximately gamma'(P) -- self-similarity",
+  "kind": "IDENTITY",
+  "payoff": "puts the pincer one octave down, which is what makes the descent possible at all",
+  "provenance": [
+   {
+    "anchor": "`γ(a)_e = 𝔑 + [Pσ₃'P + w'σ₃'Q(P+y'Q)]/𝔑`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_2": "O.e_j",
+   "gamma": "O.spine_defect"
+  },
+  "verified_how": "section 14, exact identities 3000/3000; harness o026i_harmonics.py"
+ },
  "M.integer_moment_law": {
   "area": "safety",
   "expr": "escape_k = floor(P_k / 2) + P_{h+k} + L_k,   P_j = sum_{triples} C(t_1 + t_2 + t_3, j)",
@@ -892,6 +1182,34 @@
    }
   },
   "verified_how": "section 41; membership [P], generation [M] to n = 128. Harness o026aj_kernel_generators.py"
+ },
+ "M.kill_closed_form": {
+  "area": "safety",
+  "canonical": true,
+  "expr": "Ecal = a*(gamma(a) + E_2),   Ocal = b*(y*gamma(b) + E_2),   v(e3bar(T)) = min( 2*v(Ecal + Ocal),  2*v(Ocal) + 1 );   darkness = E_2 matching BOTH spine defects, one twisted by y",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "halves A, B in Z/h with a = e_1(A), b = e_1(B), E_2 = e_2(A) + y e_2(B). gamma is quantized at the bottom: |A| odd implies gamma in (w^4)",
+  "kind": "IDENTITY",
+  "payoff": "the whole born bound as one valuation formula in two records and their spine defects",
+  "provenance": [
+   {
+    "anchor": "`v(ē₃(T)) = \\min(2v(𝓔+𝓞), 2v(𝓞)+1)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "gamma": "O.spine_defect"
+  },
+  "verified_how": "section 9; harness experiments/o026b_spine_defect.py"
  },
  "M.kill_depth": {
   "area": "safety",
@@ -1462,6 +1780,33 @@
   },
   "verified_how": "section 79, four lines from the pair equations and Newton in each half"
  },
+ "M.odd_depth_theorem": {
+  "area": "safety",
+  "expr": "v(e_1(S)) = 2k+1 with k >= 1   =>   v(e3bar(S)) <= 2k+2;   so a phase member has v(e_1) even or 1",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Gamma(w^k u) has depth exactly k and Gamma(unit) is in (w^4). The even-split law is the case k = 0",
+  "kind": "INEQUALITY",
+  "payoff": "removes every odd valuation above 1 outright, which is half of the antipodal law proved",
+  "provenance": [
+   {
+    "anchor": "`v(e₁(S)) = 2k+1`, `k ≥ 1` ⟹ `v(ē₃(S)) ≤ 2k+2`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S": "O.T",
+   "e_1": "O.e_j",
+   "gamma": "O.spine_defect"
+  },
+  "verified_how": "section 20, proved; harness o026q_odd_depth_law.py"
+ },
  "M.odd_halves_theorem": {
   "area": "safety",
   "expr": "both parity halves odd is impossible unless both cocycle depths sit at an exceptional depth >= 12 after a cancellation;  hence |S_odd| is even outside that case",
@@ -1491,6 +1836,32 @@
   },
   "verified_how": "section 39; harness o026ag_cocycle_ratio.py"
  },
+ "M.odd_odd_mass_law": {
+  "area": "safety",
+  "expr": "m >= 2   <=>   |A| = |B| = 1 mod 4     (digit 1 of E_2 is C(|B|,2))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "max m = N-3 only at |A| = |B| = N/2 + 1, where the extremal sets are a regular structure | one point [M, exhaustive N <= 16]",
+  "kind": "EQUATION",
+  "payoff": "grades the odd-odd stratum by mass, so the search space is indexed rather than swept",
+  "provenance": [
+   {
+    "anchor": "`m ≥ 2 ⟺ |A| ≡ |B| ≡ 1 \\pmod 4`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_2": "O.e_j"
+  },
+  "verified_how": "section 22, proved; the extremal characterisation is [M] to N = 16. Harness o026t_odd_odd_mass.py"
+ },
  "M.odd_shallow_gaps": {
   "area": "safety",
   "expr": "no image element has valuation 0, 1, 3, 5 or 7",
@@ -1515,6 +1886,32 @@
    "d_star": "O.escape_depth"
   },
   "verified_how": "4828 of 4828 on the census; harness o026_radial_escape.py"
+ },
+ "M.padding_born_bound": {
+  "area": "safety",
+  "expr": "d* <= 5 on every padding,  with the rule d* = 0/3/5 (4 for mono-parity Bbar) from three bits of Bbar",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "S = Z/n | (2B+1) with B phase; the class's sign freedom collapses to one bit. d* >= 6 would need E_3' = 1, but E_3' = c_0 c_3 + c_1 c_2 = 0 whenever v'(b) >= 2",
+  "kind": "INEQUALITY",
+  "payoff": "one of the four census families closed outright -- and it explains why the naive transfer law of section 21 broke",
+  "provenance": [
+   {
+    "anchor": "So `d^* ≤ 5` on every padding",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S": "O.T",
+   "d_star": "O.escape_depth"
+  },
+  "verified_how": "section 25, proved; harness o026v_padding_born_bound.py"
  },
  "M.pair_equations": {
   "area": "safety",
@@ -1818,6 +2215,33 @@
   },
   "verified_how": "section 65; harness o026bc_quarter_fold.py"
  },
+ "M.reflection_system": {
+  "area": "safety",
+  "expr": "(C) gamma(a) = y gamma(b);   (Ro) E_2'_B = N_A + gamma(a)_o;   (Re) E_2'_A + E_2'_B = gamma(a)_e + N_A + y' N_B;   hence  E_2'_A = y'(N_B + gamma(b)_o)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exactly the four harmonic equations, 519/519. Records reflect PRODUCTS one octave down, with a twist and a defect per octave, bottoming out at conductor 8",
+  "kind": "EQUATION",
+  "payoff": "the odd-odd system in closed form, so the stratum is a recursion rather than a search",
+  "provenance": [
+   {
+    "anchor": "`E₂'_A ≡ y'(N_B + γ(b)_o)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_2": "O.e_j",
+   "gamma": "O.spine_defect"
+  },
+  "verified_how": "section 19, 519/519; harness o026n_reflection_system.py"
+ },
  "M.rung_law_linear": {
   "area": "safety",
   "expr": "at the first odd rung the odd classes are fibres over a unit set R; the next rung sees a section of them as core, and its rung law is (fold) plus a carry equation LINEAR in the new representatives",
@@ -1978,6 +2402,33 @@
   },
   "verified_how": "section 62, proved; the shallow exception is [M]. Harness o026bb_verifier_direction.py"
  },
+ "M.sign_word_operator": {
+  "area": "safety",
+  "expr": "over Z[eta]:  e_3(T) = Ecal + zeta*Ocal  with Ecal = x_3(a) + a E_2, Ocal = eta x_3(b) + b E_2;   dark <=> both = 0 mod 4;   signs enter as 2L with L_Ecal, L_Ocal explicit in the flips",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "mod w'^3: digit 0 never moves, digit 1 has rank one (the parity of flips in the deep half), total rank 2-3 of 6. The closed form reproduces d* on the whole census, 696/696",
+  "kind": "IDENTITY",
+  "payoff": "the born bound becomes: the three carry digits avoid an explicit rank-<=3 subspace -- and that is where the spectrum {0,1,3,4,5} comes from",
+  "provenance": [
+   {
+    "anchor": "the born bound ⟺ the three carry digits avoid an explicit rank-≤3",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "d_star": "O.escape_depth",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "section 24, proved and checked 696/696; harness o026u_sign_operator.py"
+ },
  "M.skeleton_identity": {
   "area": "safety",
   "expr": "e_3(S_0) = z^2 * y * V^3 * (1 + z^2)      -- the six-point skeleton",
@@ -2003,6 +2454,33 @@
    "e_3": "O.e_j"
   },
   "verified_how": "section 50; harness o026au_pair_quarter_closed_form.py"
+ },
+ "M.smallest_born_object": {
+  "area": "safety",
+  "expr": "halves A = [0,n), B = {q, q+g}:   v(Ocal) = n-2+g  (phase <=> g >= 2),   v(Ecal) = n-1+v(1 + u*y^c),  u = sigma_3(w)/w,  c = 2q+g+1;   hence d* = 0/5/4 for g = 2/4/>=8",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "196/196. The seed: u is not a rotation mod w^4, and the sign word's action on digit 2 is slaved to digit 1. The rank and odd-gap laws are NOT conductor-4 universal",
+  "kind": "EQUATION",
+  "payoff": "the smallest born object derived rather than found, with its escape depth as a function of one gap",
+  "provenance": [
+   {
+    "anchor": "hence `d* = 0/5/4` for `g = 2/4/≥8`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "d_star": "O.escape_depth",
+   "gamma": "O.spine_defect"
+  },
+  "verified_how": "section 10, derived and checked 196/196"
  },
  "M.split_identity": {
   "area": "safety",

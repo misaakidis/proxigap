@@ -44,6 +44,19 @@ E_C = 15 s^3 - 45 s^2 + 40 s
 - verified: Lean, unconditional; the log-vs-power verdict flipped on it (Lean source read: Proxigap/Char0Assembly.lean)
 - `8abf86f7` Proxigap/Char0Assembly.lean
 
+### `M.E_and_N_laws`
+
+```
+gamma(a)_e * N = P^2 gamma'(P) + w' N_A + w'^2 Q^2 gamma'(Q) + w'(P+Q) c'(Q);   gamma(a)_o * N = c'(N_A) + c'(Q) c'(a') + w' a' sigma_3'(Q);   hence  v'(gamma(a)_o) >= v'(a'a'') + 1
+```
+- INEQUALITY, PROVED
+- holds when: the defect of an odd set is, harmonic by harmonic, the defects of its sub-halves plus the product of their sums
+- regimes: G.smooth
+- verified: section 15, proved; harness o026j_E_and_N_laws.py
+- derivations: 1 path(s), **1 independent**
+  - [M.harmonic_form] via C.carry_law
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.K_growth_logarithmic`
 
 ```
@@ -54,6 +67,42 @@ K's growth is LOGARITHMIC, not a power
 - regimes: G.general
 - verified: Lean, unconditional (Lean source read: Proxigap/D3Assembly.lean)
 - `214d1794` Proxigap/D3Assembly.lean
+
+### `M.L1_law` — **REFUTED**
+
+```
+m <= min(v(e_2(A)), v(e_2(B))) + 2      [FALSE for t >= 4]
+```
+- INEQUALITY, MEASURED
+- holds when: supported by an exhaustive h = 16 sweep over 10.7M pairs and random sampling to h = 128; a theorem for t <= 3 (finite, conductor 8)
+- regimes: G.smooth
+- verified: exhaustive at h = 16 over 10.7M pairs; refuted by explicit counterexample. Harness o026m_L1_refuted.py
+- derivations: 0 path(s), **0 independent**
+- `c426586` THE_BOOLEAN_CHART.md
+
+### `M.L1_shallow`
+
+```
+L1 holds for t <= 3:   m <= min(v(e_2(A)), v(e_2(B))) + 2
+```
+- INEQUALITY, PROVED
+- holds when: finite, at conductor 8. The shallow half of L1 survives its own refutation at depth
+- regimes: G.smooth
+- verified: section 13, finite at conductor 8; harness o026h_L1_shallow.py
+- derivations: 1 path(s), **1 independent**
+  - [M.harmonic_form] via C.carry_law → [M.E_and_N_laws] via C.carry_law,C.ultrametric → [M.digit_law] via C.ultrametric
+- `c426586` THE_BOOLEAN_CHART.md
+
+### `M.L2_theorem`
+
+```
+v(e_2(A)) <= H/2 - 4   for odd pair-free |A| >= 3,   with equality iff A = point | full section of the opposite class
+```
+- INEQUALITY, PROVED
+- holds when: induction through the tower; base H = 16 exhaustive, candidate set at H = 32 (1.9M sets) checked
+- regimes: G.smooth
+- verified: section 13, proved; harness experiments/o026g_L2_theorem.py
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.anomaly_depth`
 
@@ -119,6 +168,19 @@ with pbar = w^{n-v} q the carry equation is  sigma_3(q) = q + q^2,   a LINEAR ke
 - regimes: G.smooth
 - verified: sections 47-48, 50; harness o026ar_bare_pair_branch.py
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
+
+### `M.antipodal_law`
+
+```
+v(e_1(S)) is a POWER OF TWO,  and  e_1(S) = y^r w^v  mod w^{2v}  for v < h/2:  one antipodal pair of odd classes at level 2v, one 2-mod-4 class per level below
+```
+- EQUATION, MEASURED
+- holds when: measured on the full census h <= 32 and the families at 64. It DESCENDS [P]: the law for S is equivalent to the law for the shallower half plus 'the sibling is twice as deep'. Not level-local
+- regimes: G.smooth
+- verified: section 20, measured with a proved descent; harness o026p_antipodal_law.py
+- derivations: 1 path(s), **1 independent**
+  - [M.odd_depth_theorem] via C.ultrametric
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.antipodal_phase_conditions`
 
@@ -197,9 +259,11 @@ d* <= 5 on every mixed deep member;  d* <= 1 with one odd circle;  spectrum {0,1
 - holds when: the deep branch; below w^8 the carry is linear in the circle coordinates
 - regimes: G.smooth
 - verified: sections 46-47; harness o026aq_structure_proof.py
-- derivations: 3 path(s), **1 independent**
+- derivations: 5 path(s), **1 independent**
   - [M.fold_square_zero] via C.square_zero_extension,C.coinvariants → [M.circle_carry+M.crossing_is_odd] via C.coinvariants,C.holonomy → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants → [M.structure_theorem+M.lift_plane_V6] via C.holonomy,C.coinvariants
+  - [M.fold_square_zero] via C.square_zero_extension,C.coinvariants → [M.circle_carry+M.crossing_is_odd] via C.coinvariants,C.holonomy → [M.sign_word_operator] via C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants → [M.structure_theorem+M.lift_plane_V6] via C.holonomy,C.coinvariants
   - [M.pure_fibre_dichotomy] via C.coinvariants → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants → [M.structure_theorem+M.lift_plane_V6] via C.holonomy,C.coinvariants
+  - [M.pure_fibre_dichotomy] via C.coinvariants → [M.sign_word_operator] via C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants → [M.structure_theorem+M.lift_plane_V6] via C.holonomy,C.coinvariants
   - [M.kernel_generators+M.generator_carries] via C.coinvariants,C.holonomy
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 
@@ -212,8 +276,9 @@ d* <= 5 on every mixed-parity (non-lift) member
 - holds when: measured, not proved in this form: 576/576 at h = 32 and 2852/2852 mixed members of the h = 64 families. On the measured habitat d* = 2^j d*(core) with d*(core) in {0,1,3,4,5}, so d* <= 5h/16
 - regimes: G.smooth
 - verified: exhaustive at h = 32 and on the h = 64 families; the deep and bare-pair branches were later PROVED separately
-- derivations: 2 path(s), **2 independent**
+- derivations: 3 path(s), **2 independent**
   - [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth] via C.coinvariants
+  - [M.sign_word_operator] via C.coinvariants → [M.kill_depth] via C.coinvariants
   - [M.lift_doubling] via C.frobenius
 - `c426586` THE_BOOLEAN_CHART.md
 
@@ -462,6 +527,19 @@ crossing count of a lifted circle = sum of its representatives over n/4 = 2^{M-3
 - verified: section 46; the three top circles reduce to the universal n = 8 computation
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 
+### `M.crosspair_born_bound`
+
+```
+d* = [e_0 = o_0] <= 1 on every cross-pair member
+```
+- INEQUALITY, PROVED
+- holds when: phase pins e_2(Bbar) = eta^{2r-1}/u_3^3 mod w'^3, whose four-digit target has digit 3 equal to 1, so e_0 = 1 + E_3' = 1 by the depth of b
+- regimes: G.smooth
+- verified: section 26, proved and checked 2176/2176 at h = 32 and 64; harness o026w_crosspair_born_bound.py
+- derivations: 1 path(s), **1 independent**
+  - [M.halves_classification] via C.coinvariants
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.crystal_count`
 
 ```
@@ -582,6 +660,19 @@ digit_0(e_k(X)) = C(m,k)   and   digit_1(e_k(X)) = C(m-1,k-1)*x_o,   for a set X
 - regimes: G.smooth
 - verified: stated and used at section 79; digit 0 re-derives the digital theorem, and the note records it as section 22's law re-derived in two lines
 - `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
+
+### `M.digit_law`
+
+```
+gamma(a)_o = [nu even] * w'^{nu+1}   mod w'^{nu+2},   nu = v'(a'a'')
+```
+- IDENTITY, PROVED
+- holds when: in the deep N-case of L1 it forces equal sub-half product depths, nu >= 3, and v'(gamma'(x'+x'')) = nu+1: the merged sub-halves must sit on the spine to nu+1 digits
+- regimes: G.smooth
+- verified: section 17, proved; harness o026l_digit_law.py
+- derivations: 1 path(s), **1 independent**
+  - [M.harmonic_form] via C.carry_law → [M.E_and_N_laws] via C.carry_law,C.ultrametric
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.digital_theorem`
 
@@ -762,6 +853,17 @@ F_j = empty set for every even j
   - [M.ord_u] via C.kummer → [M.engine+M.kummer_mask] via C.kummer → [M.digital_theorem+M.lucas_criterion] via C.lucas
   - [M.fold_is_symplectic_reduction] via C.symplectic_reduction → [M.fold_is_quotient_schedule] via C.fold → [M.ladder_levels] via C.vanishing_sums
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.even_split_law`
+
+```
+v(e_1(S)) = 1   =>   v(e3bar(S)) <= h-5,   i.e. odd-odd matching depth m <= n-3  (max 1, 5, 13 at n = 4, 8, 16)
+```
+- INEQUALITY, MEASURED
+- holds when: exhaustive at h <= 32. The mechanism: the two reflection defects are never both 2-periodic. Was a corollary of L1 + L2 until L1 was refuted; it is [M] again
+- regimes: G.smooth
+- verified: exhaustive at h <= 32; max matching depth 13 < 16 in the sample. Harness o026q_odd_depth_law.py
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.exc_bound`
 
@@ -1042,6 +1144,19 @@ gamma(g_i) = F^i(x/(1 + w + w^2)),    gamma(c_n) = 1 + w^2 + w^4  mod w^6
 - verified: section 41, proved; harness o026aj_kernel_generators.py
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.generic_born_bound`
+
+```
+halves of even size with v(e_1(A)), v(e_1(B)) >= 2   =>   v(e3bar(T)) <= h+5
+```
+- INEQUALITY, PROVED
+- holds when: proof: darkness to h/2+3 forces gamma(a) = y gamma(b) mod w^4, and Lemma B (finite, from Lemma A) shows that needs min(alpha,beta) = 1. Covers every census member except the 256 (14, v(e_1)=2) members at h = 32
+- regimes: G.smooth
+- verified: section 11, proved; harness experiments/o026e_generic_theorem.py
+- derivations: 1 path(s), **1 independent**
+  - [M.kill_closed_form] via C.ultrametric
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.graeffe`
 
 ```
@@ -1138,6 +1253,17 @@ e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T
 - verified: 377-B, a new char-0 theorem
 - `60ff500d` notes/PRIZE_PROOF_ROUND377_20260819.md
 
+### `M.halves_classification`
+
+```
+with even halves, either one half has an odd number of odd elements (min(alpha,beta) = 1, v(e_1) = 2), or one half is: empty, a class mod 2 (forcing beta = 1), a cross pair of classes mod 4, or Z/n (padding)
+```
+- EQUATION, PROVED
+- holds when: the classification of the halves at even parity; the h = 32 census is exactly lifts 80 + paddings 192 + cross-pair paddings 128 + pair-host | odd pair 256
+- regimes: G.smooth
+- verified: section 20, proved; the census decomposition is exhaustive at h = 32
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.halves_ge_3`
 
 ```
@@ -1175,6 +1301,17 @@ v_0 = pi^2/9, exactly
 - regimes: G.smooth
 - verified: the extreme-value threat dead
 - `d28bef05` notes/ORCH_the_hard_cap.md
+
+### `M.harmonic_form`
+
+```
+with a = (P,Q), P = a'+a'', N = P^2 + w'Q^2:   gamma(a)_e = N + [P sigma_3'(P) + w' sigma_3'(Q)(P + y'Q)]/N,   gamma(a)_o = [Q sigma_3'(P) + P sigma_3'(Q) + w'(P+Q) sigma_3'(Q)]/N,   e_2(A) = (E_2' + a'a'',  a'a'')
+```
+- IDENTITY, PROVED
+- holds when: the tower R_h = R_{h/2}[w]/(w^2 - w'); the odd-odd pincer is four equations one octave down, and gamma_e is approximately gamma'(P) -- self-similarity
+- regimes: G.smooth
+- verified: section 14, exact identities 3000/3000; harness o026i_harmonics.py
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.holography_is_capacity`
 
@@ -1296,6 +1433,17 @@ solvable on S  <=>  v * L_S has a spectral gap of length f*;  delta* = the short
   - [M.peeling] via C.peeling,C.pair_free → [M.norm_vanishing] via C.spectral_gap,C.pair_free
 - `f72ef872` notes/PRIZE_PROOF_ROUND406_20260820.md
 
+### `M.kill_closed_form`
+
+```
+Ecal = a*(gamma(a) + E_2),   Ocal = b*(y*gamma(b) + E_2),   v(e3bar(T)) = min( 2*v(Ecal + Ocal),  2*v(Ocal) + 1 );   darkness = E_2 matching BOTH spine defects, one twisted by y
+```
+- IDENTITY, PROVED
+- holds when: halves A, B in Z/h with a = e_1(A), b = e_1(B), E_2 = e_2(A) + y e_2(B). gamma is quantized at the bottom: |A| odd implies gamma in (w^4)
+- regimes: G.smooth
+- verified: section 9; harness experiments/o026b_spine_defect.py
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.kill_depth`
 
 ```
@@ -1305,8 +1453,9 @@ kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  s
 - holds when: S a shadow, b a sign word. Because F is affine in b, the escape depth is EXACT LINEAR ALGEBRA -- the same as S050's class depth. Safety(3) is d* < h on every member
 - regimes: G.smooth
 - verified: harness experiments/o026_radial_escape.py; reproduces d* on the whole census
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants
+  - [M.sign_word_operator] via C.coinvariants
 - `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.kill_is_a_carry`
@@ -1449,8 +1598,9 @@ the lift freedom mod w^6 is the fixed plane V_6 = <w^2 + w^3, w^4>;   digits 1 a
 - holds when: below w^8, where gamma = Gamma(U) = ubar_8^2 + sigma_3(ubar_8) + beta_1 (the fold to Z/8 kills W')
 - regimes: G.smooth
 - verified: sections 46-47; harness o026aq_structure_proof.py
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants
+  - [M.sign_word_operator] via C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 
 ### `M.lift_subcase_mass2`
@@ -1736,6 +1886,17 @@ n_max / n_clean ~ A log2 Q / (2 H(1-rho) Q) = 1.99 at the instance; band empty o
   - [M.distinct_value_growth] via C.entropy_census → [M.census_exponent+M.ladder_exponent] via C.entropy_census
 - `36d27bc7` notes/PRIZE_PROOF_ROUND424_20260820.md
 
+### `M.odd_depth_theorem`
+
+```
+v(e_1(S)) = 2k+1 with k >= 1   =>   v(e3bar(S)) <= 2k+2;   so a phase member has v(e_1) even or 1
+```
+- INEQUALITY, PROVED
+- holds when: Gamma(w^k u) has depth exactly k and Gamma(unit) is in (w^4). The even-split law is the case k = 0
+- regimes: G.smooth
+- verified: section 20, proved; harness o026q_odd_depth_law.py
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.odd_halves_theorem`
 
 ```
@@ -1747,6 +1908,19 @@ both parity halves odd is impossible unless both cocycle depths sit at an except
 - verified: section 39; harness o026ag_cocycle_ratio.py
 - derivations: 1 path(s), **1 independent**
   - [M.cocycle_ratio] via C.cocycle_ratio
+- `c426586` THE_BOOLEAN_CHART.md
+
+### `M.odd_odd_mass_law`
+
+```
+m >= 2   <=>   |A| = |B| = 1 mod 4     (digit 1 of E_2 is C(|B|,2))
+```
+- EQUATION, PROVED
+- holds when: max m = N-3 only at |A| = |B| = N/2 + 1, where the extremal sets are a regular structure | one point [M, exhaustive N <= 16]
+- regimes: G.smooth
+- verified: section 22, proved; the extremal characterisation is [M] to N = 16. Harness o026t_odd_odd_mass.py
+- derivations: 1 path(s), **1 independent**
+  - [M.L2_theorem] via C.pair_free
 - `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.odd_shallow_gaps`
@@ -1822,6 +1996,19 @@ ord_u(x^c - 1) = lowbit(c)
 - regimes: G.smooth
 - verified: verified
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.padding_born_bound`
+
+```
+d* <= 5 on every padding,  with the rule d* = 0/3/5 (4 for mono-parity Bbar) from three bits of Bbar
+```
+- INEQUALITY, PROVED
+- holds when: S = Z/n | (2B+1) with B phase; the class's sign freedom collapses to one bit. d* >= 6 would need E_3' = 1, but E_3' = c_0 c_3 + c_1 c_2 = 0 whenever v'(b) >= 2
+- regimes: G.smooth
+- verified: section 25, proved; harness o026v_padding_born_bound.py
+- derivations: 1 path(s), **1 independent**
+  - [M.halves_classification] via C.coinvariants
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.pair_equations`
 
@@ -2088,6 +2275,19 @@ e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} 
   - [M.inverse_set_identity] via C.reciprocity
 - `d56ea833` notes/PRIZE_PROOF_ROUND419_20260820.md
 
+### `M.reflection_system`
+
+```
+(C) gamma(a) = y gamma(b);   (Ro) E_2'_B = N_A + gamma(a)_o;   (Re) E_2'_A + E_2'_B = gamma(a)_e + N_A + y' N_B;   hence  E_2'_A = y'(N_B + gamma(b)_o)
+```
+- EQUATION, PROVED
+- holds when: exactly the four harmonic equations, 519/519. Records reflect PRODUCTS one octave down, with a twist and a defect per octave, bottoming out at conductor 8
+- regimes: G.smooth
+- verified: section 19, 519/519; harness o026n_reflection_system.py
+- derivations: 1 path(s), **1 independent**
+  - [M.harmonic_form] via C.carry_law
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.residual_is_one_number`
 
 ```
@@ -2299,6 +2499,17 @@ the shell IS the ramification depth at 2
 - verified: R42 (Domain track)
 - `c83095e4` Proxigap/Domain/ROUTES.md
 
+### `M.sign_word_operator`
+
+```
+over Z[eta]:  e_3(T) = Ecal + zeta*Ocal  with Ecal = x_3(a) + a E_2, Ocal = eta x_3(b) + b E_2;   dark <=> both = 0 mod 4;   signs enter as 2L with L_Ecal, L_Ocal explicit in the flips
+```
+- IDENTITY, PROVED
+- holds when: mod w'^3: digit 0 never moves, digit 1 has rank one (the parity of flips in the deep half), total rank 2-3 of 6. The closed form reproduces d* on the whole census, 696/696
+- regimes: G.smooth
+- verified: section 24, proved and checked 696/696; harness o026u_sign_operator.py
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.skeleton_identity`
 
 ```
@@ -2331,6 +2542,19 @@ C(128,64) = 2 * C(127,63)
 - regimes: G.prize
 - verified: R61 (Domain track)
 - `ab3cd8c9` Proxigap/Domain/ROUTES.md
+
+### `M.smallest_born_object`
+
+```
+halves A = [0,n), B = {q, q+g}:   v(Ocal) = n-2+g  (phase <=> g >= 2),   v(Ecal) = n-1+v(1 + u*y^c),  u = sigma_3(w)/w,  c = 2q+g+1;   hence d* = 0/5/4 for g = 2/4/>=8
+```
+- EQUATION, PROVED
+- holds when: 196/196. The seed: u is not a rotation mod w^4, and the sign word's action on digit 2 is slaved to digit 1. The rank and odd-gap laws are NOT conductor-4 universal
+- regimes: G.smooth
+- verified: section 10, derived and checked 196/196
+- derivations: 1 path(s), **1 independent**
+  - [M.kill_closed_form] via C.ultrametric
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.smoothness_is_ramification`
 

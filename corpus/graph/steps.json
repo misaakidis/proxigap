@@ -2726,5 +2726,236 @@
   "via": [
    "C.pair_free"
   ]
+ },
+ {
+  "from": [
+   "M.kill_closed_form"
+  ],
+  "provenance": [
+   {
+    "anchor": "then `v(ē₃(T)) ≤ h+5`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.generic_born_bound",
+  "verified_how": "darkness to h/2+3 forces the two spine defects to agree mod w^4, and Lemma B rules that out",
+  "via": [
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.kill_closed_form"
+  ],
+  "provenance": [
+   {
+    "anchor": "hence `d* = 0/5/4` for `g = 2/4/≥8`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.smallest_born_object",
+  "verified_how": "the valuation formula evaluated on the class-plus-pair halves",
+  "via": [
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.harmonic_form"
+  ],
+  "provenance": [
+   {
+    "anchor": "**`v'(γ(a)_o) ≥ v'(a'a'') + 1`** (proved)",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.E_and_N_laws",
+  "verified_how": "the harmonic identities, expanded",
+  "via": [
+   "C.carry_law"
+  ]
+ },
+ {
+  "from": [
+   "M.E_and_N_laws"
+  ],
+  "provenance": [
+   {
+    "anchor": "`γ(a)_o ≡ [ν \\text{ even}] w'^{ν+1} \\bmod w'^{ν+2}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.digit_law",
+  "verified_how": "the bound sharpens to an equality once the leading term is isolated",
+  "via": [
+   "C.carry_law",
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.harmonic_form"
+  ],
+  "provenance": [
+   {
+    "anchor": "`E₂'_A ≡ y'(N_B + γ(b)_o)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.reflection_system",
+  "verified_how": "the four harmonic equations, 519/519",
+  "via": [
+   "C.carry_law"
+  ]
+ },
+ {
+  "from": [
+   "M.digit_law",
+   "M.L2_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "`m ≤ \\min(v(e₂A), v(e₂B)) + 2`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "REFUTED",
+  "to": "M.L1_law",
+  "verified_how": "the depth laws suggested L1 and it holds for t <= 3; the deep case is FALSE -- section 18's counterexample satisfies section 17's necessary conditions exactly, so this step never had the strength it looked to have",
+  "via": [
+   "C.ultrametric",
+   "C.carry_law"
+  ]
+ },
+ {
+  "from": [
+   "M.digit_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "**L1 is a theorem for `t ≤ 3`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.L1_shallow",
+  "verified_how": "finite at conductor 8; the shallow case survives the refutation of the deep one",
+  "via": [
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.odd_depth_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "on the full census `h ≤ 32` and the families at 64",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.antipodal_law",
+  "verified_how": "the odd-depth theorem proves half of the law; the rest is measured with a proved descent",
+  "via": [
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.halves_classification"
+  ],
+  "provenance": [
+   {
+    "anchor": "So `d^* ≤ 5` on every padding",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.padding_born_bound",
+  "verified_how": "the classification names the padding family; the sign freedom then collapses to one bit",
+  "via": [
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.halves_classification"
+  ],
+  "provenance": [
+   {
+    "anchor": "Hence `d^* = [e_0 = o_0] ≤ 1` on every cross-pair member",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.crosspair_born_bound",
+  "verified_how": "the classification names the cross-pair family; phase pins its e_2 to four digits",
+  "via": [
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.sign_word_operator"
+  ],
+  "provenance": [
+   {
+    "anchor": "the born bound ⟺ the three carry digits avoid an explicit rank-≤3",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.kill_depth",
+  "verified_how": "the sign-word operator in closed form is what makes the escape a rank condition",
+  "via": [
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.L2_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "`m ≥ 2 ⟺ |A| ≡ |B| ≡ 1 \\pmod 4`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.odd_odd_mass_law",
+  "verified_how": "the depth law and the mass law together index the odd-odd stratum",
+  "via": [
+   "C.pair_free"
+  ]
  }
 ]

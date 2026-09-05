@@ -7,7 +7,7 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 89 claim(s)
+- 91 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
@@ -49,7 +49,7 @@ ideal lattices, Ring-SIS, SWIFFT, short-vector questions.
 
 q-adic valuation, the ultrametric, digit expansions, the tree.
 
-- 13 claim(s)
+- 14 claim(s)
 
 ## `D.physics` — statistical physics
 

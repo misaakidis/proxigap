@@ -307,6 +307,50 @@
   "status": "PROVED",
   "verified_how": "explicit construction, every rate"
  },
+ "K.coding.born_bound_not_inherited_along_padding": {
+  "concepts": [
+   "C.coinvariants"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.padding_born_bound"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "0d793f9",
+    "file": "experiments/o026s_transfer_laws.py",
+    "kind": "COMPUTATION",
+    "measures": "whether a padding's escape depth equals its half's",
+    "null": "the h <= 32 census, where the equality holds",
+    "scale": "h <= 32 census and the h = 64 families",
+    "verdict": "equal at 32, but (3,1) and (4,10) occur at 64"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "null": "the h <= 32 census, where the naive transfer law holds exactly -- which is why it was believed until 64",
+  "object": "O.escape_depth",
+  "provenance": [
+   {
+    "anchor": "the born bound is not inherited along the padding edge",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "scale": "the h <= 32 census, then the h = 64 families",
+  "standing": "LIVE",
+  "statement": "The born bound is not inherited along the padding edge, only re-established there: paddings equal the half's escape depth on the h <= 32 census but not at 64, where (3,1) and (4,10) occur.",
+  "status": "MEASURED",
+  "verified_how": "section 21; the section-25 proof later explains why, from three bits of Bbar"
+ },
  "K.coding.bound_is_domain_invariant": {
   "concepts": [
    "C.total_ramification"
@@ -1605,6 +1649,56 @@
   "statement": "No purely digital proof of any eps bound exists: Z[zeta_n] at the prime above 2 contains no p, so a digital argument concludes eps <= 1 or eps = 0, and eps = 0 is false. Digital produces the numerator of eps <= L/|F|, never the denominator.",
   "status": "PROVED",
   "verified_how": "the blindness lemma"
+ },
+ "K.coding.no_single_reflection_is_bounded_alone": {
+  "concepts": [
+   "C.ultrametric",
+   "C.carry_law"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.reflection_system"
+   },
+   {
+    "kind": "about",
+    "to": "M.even_split_law"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "1011b3b",
+    "file": "experiments/o026o_reflection_depths.py",
+    "kind": "COMPUTATION",
+    "measures": "how deep each reflection equation matches, alone and jointly",
+    "null": "the same measurement on each equation in isolation",
+    "scale": "90k deep pairs per conductor, H = 32 and 64",
+    "verdict": "alone 15/18, 16/24, 25/27; jointly 13 (<16) and 10 (<32)"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "null": "each equation taken alone, which is the natural thing to try and which reaches 15/18, 16/24 and 25/27 -- past its phase level in every case",
+  "object": "O.T",
+  "provenance": [
+   {
+    "anchor": "each past its phase level",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "scale": "90,000 deep pairs per conductor at H = 32 and H = 64",
+  "standing": "LIVE",
+  "statement": "No single reflection equation bounds the odd-odd depth: each of the three reaches past its own phase level on 90k deep pairs per conductor, while the JOINT matching depth peaks at 13 of 16 and 10 of 32. The even-split law is a statement about the conjunction.",
+  "status": "MEASURED",
+  "verified_how": "section 19 addendum; harness o026o_reflection_depths.py"
  },
  "K.coding.octave_explains_the_parameters": {
   "concepts": [
