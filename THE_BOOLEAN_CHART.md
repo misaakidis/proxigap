@@ -1008,6 +1008,14 @@ Harness `experiments/o026_radial_escape.py`.
   depth-first search over the free digits (3125 + 46875 functions); the only `0/1` ones are singletons and pairs, so
   **no set of any size ≥ 3 is silent in `F₅[ℤ/25]`**. Harness `experiments/o026ca_digit_system.py`.
 
+- **The trigonometric picture (O026 §91) `[P]`:** flatness is the law of cosines averaged over dilations; the `(3,3)` split
+  is two inscribed triangles whose resultants are inverse-conjugate up to a rotation, `a\bar b = −y^{ΣA−ΣB−1}`. The
+  **silver triangles** `\{0,h/8,h/4\}`, `\{0,3h/8,6h/8\}` of the `2^m`-gon (resultants `1 ± \sqrt2`) satisfy the moduli and
+  fail the phase by an odd power of `ζ_h`; the **golden triangles** `\{1,4,8\}`, `\{2,3,4\}` of the decagon satisfy both
+  (the conductor-20 zero). **Parity proof** of the `(3,m)` kills, `m ≡ 3 \pmod 4`, at 2-power conductors: the pair equation is
+  a vanishing sum with `+1` coefficients, so its exponents pair antipodally with even totals, but the total is odd. Harness
+  `experiments/o026cb_trigonometry.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
