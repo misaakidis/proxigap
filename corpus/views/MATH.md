@@ -1017,6 +1017,17 @@ the Delsarte improvement holds with exact rational dual witnesses at all 98 cell
 - verified: verified at all 98 cells
 - `c3d4df87` corpus/views/ATLAS.md
 
+### `M.depth6_dichotomy`
+
+```
+either rho_6 reduces (horn A), OR the parity is captured below (horn B: the all-ones vector lies in span{rho_0..rho_5} + rowspace, so no odd move survives to depth 6)
+```
+- EQUATION, MEASURED
+- holds when: 486 + 58 = 544/544. On horn B, depth 6 is an EVEN-SECTOR spectral line: 10,788 even windings and zero odd -- a superselection
+- regimes: G.smooth
+- verified: [M] 544/544, split 486/58 between the two horns
+- `c426586` SAFETY.md
+
 ### `M.depth_theorem`
 
 ```
@@ -1029,6 +1040,32 @@ in R = F_2[Z]/(Z^N):   [Z^j] f = sum_i f_i C(i,j) = XOR_{i superset j} f_i   (Lu
 - derivations: 1 path(s), **1 independent**
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.descent_lemma`
+
+```
+THE DESCENT LEMMA, for ANY multiset of 2h-th roots (no sieve, no pair-freeness, no mass):   e_3(U) = 0 mod 4   =>   e_3(U^2) = 0 mod 2   -- kill-failure at 2h forces PHASE at the shadow
+```
+- EQUATION, DERIV
+- holds when: proof: Newton at k = 3 plus 2e_2 = p_1^2 - p_2 give 2p_3 + p_1^3 = 3 p_1 p_2 mod 8; square to mod 16 and reduce mod 8; the exact cancellation leaves p_6 + p_2^3 + p_2 E_2' = 0 mod 2, which the shadow's Newton converts to the shadow's phase
+- regimes: G.smooth, G.general
+- verified: [P] -- derived and hand-verified twice; assert queued
+- derivations: 1 path(s), **1 independent**
+  - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.ultrametric → [M.safety3_valuation_form] via C.frobenius,C.carry_law
+- `c426586` SAFETY.md
+
+### `M.determinant_theorem`
+
+```
+det( k -> coefficients ) = unit * Delta,  with Delta the character Vandermonde;   and by the ruler  v(Delta) = sum_{i<j} 2^{v_2(a_i - a_j)} = THE TOTAL RULER MASS
+```
+- IDENTITY, DERIV
+- holds when: v(f'(u_i)) = E_i, and the sum of the E_i is twice v(Delta)
+- regimes: G.smooth
+- verified: [P] -- symbolic; asserts queued
+- derivations: 1 path(s), **1 independent**
+  - [M.interpolation_identity] via C.ultrametric_energy
+- `c426586` SAFETY.md
 
 ### `M.dichotomy_conjecture` — **REFUTED**
 
@@ -1770,8 +1807,9 @@ G(Y) = G(Z) intersect [0, H/2)  --  THE GAP SEQUENCE IS HEREDITARY: the whole to
 - holds when: in w-coordinates the fold is truncation, and truncation truncates depth profiles (two lines from the 1-dimensional grading), with occupied equivariance fold(im A'(Z)) = im A'(Y)
 - regimes: G.smooth
 - verified: [T]; 544 states and 32,021 moves, zero failures
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **2 independent**
   - [M.psi_as_coboundary_plus] via C.coinvariants → [M.gap_level_theorem] via C.one_ruler,C.fold
+  - [M.lucas_basis_theorem] via C.lucas_basis
 - `c426586` SAFETY.md
 
 ### `M.gauss_periods_are_eigenvalues`
@@ -2074,6 +2112,17 @@ escape_k = floor(P_k / 2) + P_{h+k} + L_k,   P_j = sum_{triples} C(t_1 + t_2 + t
   - [M.elementary_form] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.interpolation_identity`
+
+```
+g_k(T) = sum_i k_i u_i prod_{j != i} (T - u_j),   with g_k(u_i) = k_i u_i f'(u_i)   and coefficient ladder  [T^{n-1-j}] g_k = +- sum_i k_i u_i e_j(u minus i)
+```
+- IDENTITY, DERIV
+- holds when: ONE interpolator carries the windings of every order j, so safety(j) is unified from one formula; j = 2 is the engine's polarization
+- regimes: G.smooth
+- verified: [P] -- symbolic; asserts queued
+- `c426586` SAFETY.md
+
 ### `M.inverse_set_identity`
 
 ```
@@ -2084,6 +2133,19 @@ e_{m-i}(T) = e_m(T) * e_i(T^{-1})
 - regimes: G.general
 - verified: 377-A, field-free
 - `60ff500d` notes/PRIZE_PROOF_ROUND377_20260819.md
+
+### `M.invisibility_budget`
+
+```
+a nonzero move hides only up to v(Delta)  --  the invisibility budget
+```
+- INEQUALITY, DERIV
+- holds when: pair-freeness is exactly the budget CAP: the ruler's maximum h occurs only at antipodal separation, so pair-free means every factor is at most h/2. The doubled stratum is the Delta = 0 limit
+- regimes: G.smooth
+- verified: [P] -- symbolic; the block-level Cramer inequality is owed
+- derivations: 1 path(s), **1 independent**
+  - [M.interpolation_identity] via C.ultrametric_energy → [M.determinant_theorem] via C.invisibility_budget,C.ultrametric
+- `c426586` SAFETY.md
 
 ### `M.isometry_invariance`
 
@@ -2461,6 +2523,17 @@ log2 D = n(1/2 - (1/4)log2 3) - (1/2)log2(pi n/4) + 1 ~ 0.1038 n
   - [M.distinct_value_growth] via C.entropy_census → [M.census_exponent+M.ladder_exponent] via C.entropy_census
 - `36d27bc7` notes/PRIZE_PROOF_ROUND424_20260820.md
 
+### `M.lucas_basis_theorem`
+
+```
+writing the integer triple polynomial in the basis (1+x)^D, Lucas inversion gives  c_m = sum_{sigma superset m} coeff_sigma,  so the three bands are the three COORDINATE BLOCKS: N_d = c_d, rho_d = c_{H+d}, and the q=2 band = c_{2H+d}
+```
+- IDENTITY, DERIV
+- holds when: rowspace is the low block and heredity is block truncation -- one coordinate system for the whole engine
+- regimes: G.smooth
+- verified: [P] -- symbolic; asserts queued and the document says so
+- `c426586` SAFETY.md
+
 ### `M.lucas_criterion`
 
 ```
@@ -2527,6 +2600,19 @@ mass = 2 mod 4;   |A| = |B| mod 2;   Etilde a unit;   alpha + beta odd
 - regimes: G.smooth
 - verified: section 57, proved with a finite check; harness o026ax_split_operator.py
 - `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
+
+### `M.master_equation`
+
+```
+c_m(E_2) = sum_{D < D', D + D' = m} c_D c_{D'}  +  C(c_{m/2}, 2)   mod 2   -- the winding is a QUADRATIC FORM in the support's up-set counts
+```
+- IDENTITY, DERIV
+- holds when: c_D(E_1) = #{a superset D} are the up-set counts. Fundamentals are the diagonal and Frobenius terms; the one bond bit is the pairwise-only off-diagonal; triple-run saturation is the absence of a third-order source, because E_2 has degree two
+- regimes: G.smooth
+- verified: [P] -- symbolic; asserts queued
+- derivations: 1 path(s), **1 independent**
+  - [M.lucas_basis_theorem] via C.lucas_basis,C.lucas
+- `c426586` SAFETY.md
 
 ### `M.master_split_equation`
 
@@ -2839,6 +2925,19 @@ e_k(2X + delta) = z^{k*delta} * iota(e_k(X)),   exact over Z
 - verified: [T], exact over Z; filed as load-bearing
 - derivations: 1 path(s), **1 independent**
   - [M.transport_is_frobenius] via C.frobenius
+- `c426586` SAFETY.md
+
+### `M.one_bit_law`
+
+```
+within the first octave, all eight rho_d add AT MOST ONE dimension beyond {rho_0, rho_1, rho_2, rho_4} + rowspace
+```
+- INEQUALITY, MEASURED
+- holds when: 544/544: excess 0 on 448 states and exactly 1 on 96, never more. The bond bit is the parity on 468/544
+- regimes: G.smooth
+- verified: [M] 544/544; per-octave and local at H = 16 on 244/344
+- derivations: 1 path(s), **1 independent**
+  - [M.lucas_basis_theorem] via C.lucas_basis,C.lucas → [M.master_equation] via C.lucas_basis,C.transfer_channel → [M.three_level_emitter] via C.transfer_channel
 - `c426586` SAFETY.md
 
 ### `M.one_condition_one_rung`
@@ -3570,6 +3669,32 @@ e_3(T) != 0   for every pair-free T subset Z/2h with |T| >= 3,  h = 2^m >= 4
 - `501df72` notes/PRIZE_PROOF_O026_20260902.md
 - `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 
+### `M.safety3_analytic_form`
+
+```
+SAFETY(3), FINAL ANALYTIC FORM: the cubic E_3 of a pair-free configuration is NON-SINGULAR over the two-digit ring in the Lucas basis -- the gradient never vanishes mod the image
+```
+- EQUATION, DERIV
+- holds when: from Euler's identity (the winding of a move is the polarization of the cubic) and Newton's 6E_3 = E_1^3 - 3E_1E_1(x^2) + 2E_1(x^3), whose one division by 2 is the kill layer
+- regimes: G.smooth
+- verified: [P] -- symbolic; asserts queued
+- derivations: 1 path(s), **1 independent**
+  - [M.lucas_basis_theorem] via C.lucas_basis,C.lucas → [M.master_equation] via C.lucas_basis
+- `c426586` SAFETY.md
+
+### `M.safety3_valuation_form`
+
+```
+safety(3)  <=>  v(e_3(U)) < 2h  for every pair-free U
+```
+- EQUATION, DERIV
+- holds when: the integral basis plus v(2) = h. Phase is FREE: Frobenius makes p_1^2 = p_2, so 6e_3 = p_1^3 - 3p_1p_2 + 2p_3 is automatically even. Pair-free is equivalent to squaring being injective, to gcd(f(T), f(-T)) = 1, and to the norm form being squarefree
+- regimes: G.smooth
+- verified: [P] -- derived and hand-verified twice; assert queued
+- derivations: 1 path(s), **1 independent**
+  - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.ultrametric
+- `c426586` SAFETY.md
+
 ### `M.scheduled_margin_rung_squared` — **REFUTED**
 
 ```
@@ -3581,6 +3706,19 @@ on the scheduled family the Johnson margin is exactly the rung squared per cell
 - verified: asserted at R410 (410-D), withdrawn at R411
 - derivations: 0 path(s), **0 independent**
 - `9738b502` notes/PRIZE_PROOF_ROUND410_20260820.md
+
+### `M.selection_rules_track_capacity`
+
+```
+safety(j)'s selection rules are the CHANNEL CAPACITY of its own addition: for 5-subsets (a 5-state carry channel) 4-runs reduce 70/70 while 3-runs are non-universal
+```
+- EQUATION, MEASURED
+- holds when: parametric in j; the saturation window tracks the carry-state count
+- regimes: G.smooth, G.general
+- verified: [M] at j = 5: 70/70 for 4-runs, one witness against 3-runs
+- derivations: 1 path(s), **1 independent**
+  - [M.lucas_basis_theorem] via C.lucas_basis,C.lucas → [M.master_equation] via C.lucas_basis,C.transfer_channel → [M.three_level_emitter] via C.transfer_channel
+- `c426586` SAFETY.md
 
 ### `M.semistable`
 
@@ -3747,6 +3885,19 @@ the sparsity floor is Hadamard, and it is sharp-in-method
 - derivations: 1 path(s), **1 independent**
   - [M.esseen_identity] via C.littlewood_offord
 - `08f152c1` notes/ORCH_the_flatness_barrier.md
+
+### `M.spectral_exclusion`
+
+```
+v(R k) mod 8 not in {6, 7},  for odd kernel moves
+```
+- EQUATION, MEASURED
+- holds when: about 230,000 moves, both strata, zero hits. A theorem modulo two span laws. Corrected scope: absorbed implies EVEN and in {0,2,4} mod 8, which is this exclusion intersected with evenness
+- regimes: G.smooth
+- verified: [M] at about 230k moves with zero hits; reduced to a theorem modulo the triple-run reduction and the depth-6 dichotomy
+- derivations: 1 path(s), **1 independent**
+  - [M.lucas_basis_theorem] via C.lucas_basis,C.lucas → [M.master_equation] via C.lucas_basis,C.transfer_channel → [M.three_level_emitter] via C.transfer_channel → [M.triple_run_reduction+M.depth6_dichotomy] via C.transfer_channel
+- `c426586` SAFETY.md
 
 ### `M.spine_group_structure`
 
@@ -3968,6 +4119,19 @@ every phase word has e_3 not in p_3      [FALSE]
 - derivations: 0 path(s), **0 independent**
 - `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
 
+### `M.three_level_emitter`
+
+```
+three-addend addition is a Markov chain with carry state in {0,1,2} -- a dimension-3 transfer channel -- so the winding's digit ladder is the correlation ladder of a bounded-memory process
+```
+- EQUATION, MEASURED
+- holds when: new information only at single-bit digits (the 2-power depths); at most one extra bit per window (the bond bit); nothing at length-3 runs, because a three-level emitter has no independent third-order line
+- regimes: G.smooth, G.general
+- verified: [M] with a derivation programme named: rank-3 factorization of the length-3 window, the channel-capacity count, and the parity tie
+- derivations: 1 path(s), **1 independent**
+  - [M.lucas_basis_theorem] via C.lucas_basis,C.lucas → [M.master_equation] via C.lucas_basis,C.transfer_channel
+- `c426586` SAFETY.md
+
 ### `M.three_term_law`
 
 ```
@@ -4046,6 +4210,19 @@ e_3 = (1 - i) * (sigma_3(mu) - mu^3) / 3
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.triple_run_reduction`
+
+```
+rho_7, rho_14, rho_15 lie in span{lower} + rowspace: digit indices containing three consecutive bits REDUCE, and no winding of any parity ever leads at 7, 14 or 15
+```
+- EQUATION, MEASURED
+- holds when: universal: 544/544 and 344/344 on members, and 140/140 on ARBITRARY RANDOM MULTISETS -- no sieve, no phase, no membership. So it is a pure theorem about three-addend addition
+- regimes: G.smooth, G.general
+- verified: [M] universal on members and on random multisets; zero leads at 7, 14, 15 in a full scan, while 10 and 12 genuinely led
+- derivations: 1 path(s), **1 independent**
+  - [M.lucas_basis_theorem] via C.lucas_basis,C.lucas → [M.master_equation] via C.lucas_basis,C.transfer_channel → [M.three_level_emitter] via C.transfer_channel
+- `c426586` SAFETY.md
+
 ### `M.tritone_identity`
 
 ```
@@ -4066,8 +4243,9 @@ reduction commutes with truncation, so  fold(R_Z k) in im A'(Y)  <=>  the LOW GA
 - holds when: from the hereditary gap sequence
 - regimes: G.smooth
 - verified: [T]; part of the 544-state, 32,021-move verification
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.psi_as_coboundary_plus] via C.coinvariants → [M.gap_level_theorem] via C.one_ruler,C.fold → [M.gap_sequence_hereditary] via C.one_ruler
+  - [M.lucas_basis_theorem] via C.lucas_basis → [M.gap_sequence_hereditary] via C.one_ruler
 - `c426586` SAFETY.md
 
 ### `M.two_challenges_one_rung`

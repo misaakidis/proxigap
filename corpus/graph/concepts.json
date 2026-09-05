@@ -207,6 +207,10 @@
   "gloss": "the program's own framing of the object as a crystal with species, orders and forbidden symmetries. A vocabulary and a table of contents, BARRED from theorem hypotheses.",
   "name": "the information crystal"
  },
+ "C.invisibility_budget": {
+  "gloss": "the Vandermonde's valuation is the total ruler mass, and a nonzero move can hide only that deep -- so the budget is the inequality the digit ladder cannot supply from inside itself, and pair-freeness is exactly the cap that keeps it finite",
+  "name": "the invisibility budget"
+ },
  "C.joukowski": {
   "gloss": "the degree-2 quotient identifying z with 1/z; the dimension drop under which short orbits appear as fixed loci",
   "name": "the Joukowski quotient"
@@ -238,6 +242,10 @@
  "C.lucas": {
   "gloss": "C(m,j) is odd exactly when bits(j) are a submask of bits(m)",
   "name": "Lucas' theorem"
+ },
+ "C.lucas_basis": {
+  "gloss": "writing the integer triple polynomial in the basis (1+x)^D and inverting by Lucas makes the three bands three coordinate BLOCKS of one system: rowspace is the low block and heredity is block truncation, so the whole engine has one coordinate system",
+  "name": "the Lucas basis and its three blocks"
  },
  "C.markov_prime_counting": {
   "gloss": "bounding the density of bad primes by a Markov argument over size classes; delivers 'almost every prime' statements and nothing about a named one",
@@ -426,6 +434,10 @@
  "C.total_ramification": {
   "gloss": "for n = 2^k the prime 2 is totally ramified in Z[zeta_n]; the residue field is F_2, so every domain point is 1 mod q",
   "name": "total ramification at 2"
+ },
+ "C.transfer_channel": {
+  "gloss": "three-addend addition is a Markov chain with carry state in {0,1,2}, a dimension-3 transfer channel, so the winding's digit ladder is a correlation ladder: new information only at the 2-power depths, at most one extra bit per window, and nothing at length-3 runs -- a three-level emitter has no independent third-order line",
+  "name": "the winding as a bounded-memory channel"
  },
  "C.triorthogonality": {
   "gloss": "v(e_1) >= 2^J iff the first J bit-columns of the support are J-orthogonal, and phase iff the triple-sum bit-columns are totally orthogonal; Haah's towers are the lift tower and the born bound is a no-go for born towers",

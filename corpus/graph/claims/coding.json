@@ -2819,6 +2819,51 @@
   "status": "PROVED",
   "verified_how": "the note's own reckoning of what the arc does to the old chain; closure banners added to SAFETY.md section 7 and SAFETY_CHAIN.md section 9"
  },
+ "K.coding.scope_correction_on_the_active_depths": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.transfer_channel"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.spectral_exclusion"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "c426586",
+    "file": "experiments/s079_dispersion.py",
+    "kind": "COMPUTATION",
+    "measures": "the residues mod 8 of absorbed depths",
+    "null": "the earlier narrower reading, {2,4} mod 8",
+    "scale": "both strata",
+    "verdict": "0 mod 8 occurs; the odd-depth law re-verified, 176 odd image depths, never hit"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "null": "the original measurement, which had not reached the depths congruent to 0 mod 8",
+  "object": "O.Psi",
+  "provenance": [
+   {
+    "anchor": "scope-limited",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "scale": "both strata, at the conductors where the original {2,4} reading was taken",
+  "standing": "LIVE",
+  "statement": "The active-depth law was scope-limited and is corrected in place: absorbed depths congruent to 0 mod 8 exist on both strata, so absorbed implies EVEN and in {0,2,4} mod 8 -- the spectral exclusion intersected with evenness, not the narrower {2,4}.",
+  "status": "MEASURED",
+  "verified_how": "[M], with a correction banner placed on the superseded statement rather than an edit in place"
+ },
  "K.coding.second_moment_blind": {
   "concepts": [
    "C.second_moment"
@@ -3061,6 +3106,45 @@
   "statement": "No instrument in the radial chart can see the antipode: every isometry-invariant function is even while the antipode class is odd, det mod 2 is permutation-invariant so no determinantal certificate sees it, and valuations are automorphism-invariant.",
   "status": "PROVED",
   "verified_how": "three structural reasons, each independent; v(e_1,e_2,e_3) = (16,0,32) on both halves of every chirality doublet"
+ },
+ "K.coding.the_budget_is_the_injected_inequality": {
+  "concepts": [
+   "C.invisibility_budget",
+   "C.ultrametric_energy",
+   "C.enumeration_is_forced"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.invisibility_budget"
+   },
+   {
+    "kind": "about",
+    "to": "M.determinant_theorem"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "connects a structural fact stated years of rounds earlier -- that one inequality must be injected -- to a specific determinant, and names pair-freeness as the cap that keeps it finite",
+  "provenance": [
+   {
+    "anchor": "**the invisibility budget** —",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The invisibility budget is a candidate for the inequality the digit ladder cannot supply: the ladder's termination is equivalent to the theorem, so one bound must come from outside, and a nonzero move hiding only to the Vandermonde's depth is exactly such a bound.",
+  "status": "DERIV",
+  "verified_how": "[P]; the block-level Cramer inequality that would make it a proof is explicitly owed"
  },
  "K.coding.the_digit_ladder_is_circular": {
   "concepts": [

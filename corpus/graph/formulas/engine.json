@@ -396,6 +396,101 @@
   },
   "verified_how": "[T]"
  },
+ "M.depth6_dichotomy": {
+  "area": "engine",
+  "expr": "either rho_6 reduces (horn A), OR the parity is captured below (horn B: the all-ones vector lies in span{rho_0..rho_5} + rowspace, so no odd move survives to depth 6)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "486 + 58 = 544/544. On horn B, depth 6 is an EVEN-SECTOR spectral line: 10,788 even windings and zero odd -- a superselection",
+  "kind": "EQUATION",
+  "payoff": "with the triple-run reduction this makes the spectral exclusion a theorem modulo two span laws",
+  "provenance": [
+   {
+    "anchor": "`ρ₆` reduces (horn A)",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[M] 544/544, split 486/58 between the two horns"
+ },
+ "M.descent_lemma": {
+  "area": "engine",
+  "expr": "THE DESCENT LEMMA, for ANY multiset of 2h-th roots (no sieve, no pair-freeness, no mass):   e_3(U) = 0 mod 4   =>   e_3(U^2) = 0 mod 2   -- kill-failure at 2h forces PHASE at the shadow",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "proof: Newton at k = 3 plus 2e_2 = p_1^2 - p_2 give 2p_3 + p_1^3 = 3 p_1 p_2 mod 8; square to mod 16 and reduce mod 8; the exact cancellation leaves p_6 + p_2^3 + p_2 E_2' = 0 mod 2, which the shadow's Newton converts to the shadow's phase",
+  "kind": "EQUATION",
+  "payoff": "safety holds OUTRIGHT wherever the shadow breaks phase, so a whole stratum falls analytically and the hard core is exactly the phase towers",
+  "provenance": [
+   {
+    "anchor": "**`e₃(U) ≡ 0 (mod 4)` ⟹ `e₃(U²) ≡ 0 (mod 2)`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "[P] -- derived and hand-verified twice; assert queued"
+ },
+ "M.determinant_theorem": {
+  "area": "engine",
+  "edges": [
+   {
+    "kind": "equivalent-to",
+    "provenance": [
+     {
+      "anchor": "`v(Δ) = Σ_{i<j}2^{v₂(a_i−a_j)}` = the total ruler mass",
+      "commit": "c426586",
+      "date": "2026-09-05",
+      "file": "SAFETY.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.ultrametric_energy",
+    "verified_how": "the same sum over pairs: the ultrametric energy IS the valuation of the character Vandermonde"
+   }
+  ],
+  "expr": "det( k -> coefficients ) = unit * Delta,  with Delta the character Vandermonde;   and by the ruler  v(Delta) = sum_{i<j} 2^{v_2(a_i - a_j)} = THE TOTAL RULER MASS",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "v(f'(u_i)) = E_i, and the sum of the E_i is twice v(Delta)",
+  "kind": "IDENTITY",
+  "payoff": "identifies the O lane's ultrametric energy with an S-lane determinant: two lanes, two names, one number",
+  "provenance": [
+   {
+    "anchor": "`v(Δ) = Σ_{i<j}2^{v₂(a_i−a_j)}` = the total ruler mass",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "S_shadow": "O.shadow",
+   "T": "O.T"
+  },
+  "verified_how": "[P] -- symbolic; asserts queued"
+ },
  "M.dihedral_band_laws": {
   "area": "engine",
   "expr": "under reflection the bands swap 0 <-> 2 off the DC class and TWIST 1 <-> 2 on it;  columns are rho-equivariant, so reflection plus translations act dihedrally on the engine",
@@ -680,6 +775,59 @@
   },
   "verified_how": "[T]; 544 states and 32,021 moves, zero failures"
  },
+ "M.interpolation_identity": {
+  "area": "engine",
+  "expr": "g_k(T) = sum_i k_i u_i prod_{j != i} (T - u_j),   with g_k(u_i) = k_i u_i f'(u_i)   and coefficient ladder  [T^{n-1-j}] g_k = +- sum_i k_i u_i e_j(u minus i)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "ONE interpolator carries the windings of every order j, so safety(j) is unified from one formula; j = 2 is the engine's polarization",
+  "kind": "IDENTITY",
+  "payoff": "a single object generating every rung's winding, instead of a per-rung construction",
+  "provenance": [
+   {
+    "anchor": "`g_k(T) = Σ_i k_iu_iΠ_{j≠i}(T−u_j)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "safety": "O.safety"
+  },
+  "verified_how": "[P] -- symbolic; asserts queued"
+ },
+ "M.invisibility_budget": {
+  "area": "engine",
+  "expr": "a nonzero move hides only up to v(Delta)  --  the invisibility budget",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "pair-freeness is exactly the budget CAP: the ruler's maximum h occurs only at antipodal separation, so pair-free means every factor is at most h/2. The doubled stratum is the Delta = 0 limit",
+  "kind": "INEQUALITY",
+  "payoff": "this is the INJECTED INEQUALITY the digit ladder cannot supply from inside itself -- the structural fact that the ladder is circular said one was needed, and this is a candidate for it",
+  "provenance": [
+   {
+    "anchor": "a nonzero move hides only up to `v(Δ)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "d_star": "O.escape_depth"
+  },
+  "verified_how": "[P] -- symbolic; the block-level Cramer inequality is owed"
+ },
  "M.isosceles_bound": {
   "area": "engine",
   "expr": "d* = max_x v(R k + Psi x)  satisfies  d* <= H - 3  at both conductors",
@@ -787,6 +935,60 @@
   },
   "verified_how": "[T]"
  },
+ "M.lucas_basis_theorem": {
+  "area": "engine",
+  "expr": "writing the integer triple polynomial in the basis (1+x)^D, Lucas inversion gives  c_m = sum_{sigma superset m} coeff_sigma,  so the three bands are the three COORDINATE BLOCKS: N_d = c_d, rho_d = c_{H+d}, and the q=2 band = c_{2H+d}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "rowspace is the low block and heredity is block truncation -- one coordinate system for the whole engine",
+  "kind": "IDENTITY",
+  "payoff": "unifies the band decomposition, the rowspace and the hereditary gap sequence into one basis change",
+  "provenance": [
+   {
+    "anchor": "`c_m = Σ_{σ⊇m}coeff_σ`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[P] -- symbolic; asserts queued and the document says so"
+ },
+ "M.master_equation": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "c_m(E_2) = sum_{D < D', D + D' = m} c_D c_{D'}  +  C(c_{m/2}, 2)   mod 2   -- the winding is a QUADRATIC FORM in the support's up-set counts",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "c_D(E_1) = #{a superset D} are the up-set counts. Fundamentals are the diagonal and Frobenius terms; the one bond bit is the pairwise-only off-diagonal; triple-run saturation is the absence of a third-order source, because E_2 has degree two",
+  "kind": "IDENTITY",
+  "payoff": "derives all three selection rules from the DEGREE of the symmetric function, and predicts them parametrically: bond dimension = degree, which matches the measured j = 5 boundary",
+  "provenance": [
+   {
+    "anchor": "`c_m(E₂) ≡ Σ_{D<D', D+D'=m} c_Dc_{D'} + C(c_{m/2},2) (mod 2)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[P] -- symbolic; asserts queued"
+ },
  "M.meet_form_diagonal": {
   "area": "engine",
   "expr": "the meet-form is DIAGONAL in the winding weights:  b(k,k') = <rho AND k, k'>  (by Wu),  with explicit radical;   degeneracy criterion:  G = 0  <=>  Wtilde/2 != 0 on the radical",
@@ -838,6 +1040,32 @@
    "T": "O.T"
   },
   "verified_how": "[T] for the descent; [M] for the second-octave measurements"
+ },
+ "M.one_bit_law": {
+  "area": "engine",
+  "expr": "within the first octave, all eight rho_d add AT MOST ONE dimension beyond {rho_0, rho_1, rho_2, rho_4} + rowspace",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "544/544: excess 0 on 448 states and exactly 1 on 96, never more. The bond bit is the parity on 468/544",
+  "kind": "INEQUALITY",
+  "payoff": "the per-octave ladder collapses to about five lines -- four fundamentals plus one bond bit -- which is what makes a finite-state survival argument conceivable",
+  "provenance": [
+   {
+    "anchor": "**THE ONE-BIT LAW",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[M] 544/544; per-octave and local at H = 16 on 244/344"
  },
  "M.parity_representer": {
   "area": "engine",
@@ -985,6 +1213,87 @@
   },
   "verified_how": "[M] on the full open set at the measured conductor"
  },
+ "M.safety3_analytic_form": {
+  "area": "engine",
+  "expr": "SAFETY(3), FINAL ANALYTIC FORM: the cubic E_3 of a pair-free configuration is NON-SINGULAR over the two-digit ring in the Lucas basis -- the gradient never vanishes mod the image",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "from Euler's identity (the winding of a move is the polarization of the cubic) and Newton's 6E_3 = E_1^3 - 3E_1E_1(x^2) + 2E_1(x^3), whose one division by 2 is the kill layer",
+  "kind": "EQUATION",
+  "payoff": "states the whole safety half as a non-singularity, which is a shape the classical literature knows how to attack",
+  "provenance": [
+   {
+    "anchor": "Safety(3), final analytic form",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j",
+   "safety": "O.safety"
+  },
+  "verified_how": "[P] -- symbolic; asserts queued"
+ },
+ "M.safety3_valuation_form": {
+  "area": "engine",
+  "expr": "safety(3)  <=>  v(e_3(U)) < 2h  for every pair-free U",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the integral basis plus v(2) = h. Phase is FREE: Frobenius makes p_1^2 = p_2, so 6e_3 = p_1^3 - 3p_1p_2 + 2p_3 is automatically even. Pair-free is equivalent to squaring being injective, to gcd(f(T), f(-T)) = 1, and to the norm form being squarefree",
+  "kind": "EQUATION",
+  "payoff": "three equivalent readings of pair-freeness in one line, one of which is a squarefreeness condition",
+  "provenance": [
+   {
+    "anchor": "`v(e₃(U)) < 2h` for every pair-free `U`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j",
+   "safety": "O.safety"
+  },
+  "verified_how": "[P] -- derived and hand-verified twice; assert queued"
+ },
+ "M.selection_rules_track_capacity": {
+  "area": "engine",
+  "expr": "safety(j)'s selection rules are the CHANNEL CAPACITY of its own addition: for 5-subsets (a 5-state carry channel) 4-runs reduce 70/70 while 3-runs are non-universal",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "parametric in j; the saturation window tracks the carry-state count",
+  "kind": "EQUATION",
+  "payoff": "predicts the selection rules at every rung from one count, instead of measuring each rung",
+  "provenance": [
+   {
+    "anchor": "safety(`j`)'s selection rules = the channel capacity of its own addition",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "Psi": "O.Psi",
+   "safety": "O.safety"
+  },
+  "verified_how": "[M] at j = 5: 70/70 for 4-runs, one witness against 3-runs"
+ },
  "M.source_lattice_theorem": {
   "area": "engine",
   "expr": "realizable phantom sources = ( (ker Psi_ring) restricted to the unoccupied positions )^perp",
@@ -1010,6 +1319,32 @@
    "T": "O.T"
   },
   "verified_how": "[T], Fredholm plus 550/550"
+ },
+ "M.spectral_exclusion": {
+  "area": "engine",
+  "expr": "v(R k) mod 8 not in {6, 7},  for odd kernel moves",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "about 230,000 moves, both strata, zero hits. A theorem modulo two span laws. Corrected scope: absorbed implies EVEN and in {0,2,4} mod 8, which is this exclusion intersected with evenness",
+  "kind": "EQUATION",
+  "payoff": "removes two of the eight residues outright, which is what makes the per-octave ladder finite",
+  "provenance": [
+   {
+    "anchor": "`v(Rk) mod 8 ∉ {6,7}` for odd kernel moves",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[M] at about 230k moves with zero hits; reduced to a theorem modulo the triple-run reduction and the depth-6 dichotomy"
  },
  "M.stationary_states_are_kummer": {
   "area": "engine",
@@ -1064,6 +1399,60 @@
    "safety": "O.safety"
   },
   "verified_how": "none as a proof -- the boundary cases are theorems and the base is enumerated at two conductors, but the law itself is open"
+ },
+ "M.three_level_emitter": {
+  "area": "engine",
+  "expr": "three-addend addition is a Markov chain with carry state in {0,1,2} -- a dimension-3 transfer channel -- so the winding's digit ladder is the correlation ladder of a bounded-memory process",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "new information only at single-bit digits (the 2-power depths); at most one extra bit per window (the bond bit); nothing at length-3 runs, because a three-level emitter has no independent third-order line",
+  "kind": "EQUATION",
+  "payoff": "explains the coboundary's 2-power supply, the one-bit law and the triple-run law as three faces of one channel capacity, rather than as three measurements",
+  "provenance": [
+   {
+    "anchor": "three-addend addition = a Markov chain with carry state `γ ∈ {0,1,2}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[M] with a derivation programme named: rank-3 factorization of the length-3 window, the channel-capacity count, and the parity tie"
+ },
+ "M.triple_run_reduction": {
+  "area": "engine",
+  "expr": "rho_7, rho_14, rho_15 lie in span{lower} + rowspace: digit indices containing three consecutive bits REDUCE, and no winding of any parity ever leads at 7, 14 or 15",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "universal: 544/544 and 344/344 on members, and 140/140 on ARBITRARY RANDOM MULTISETS -- no sieve, no phase, no membership. So it is a pure theorem about three-addend addition",
+  "kind": "EQUATION",
+  "payoff": "being sieve-free, its derivation decouples from the member structure entirely and can be proved once by transfer-matrix rank",
+  "provenance": [
+   {
+    "anchor": "**no winding of any parity ever leads at 7, 14, 15**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[M] universal on members and on random multisets; zero leads at 7, 14, 15 in a full scan, while 10 and 12 genuinely led"
  },
  "M.truncation_criterion": {
   "area": "engine",

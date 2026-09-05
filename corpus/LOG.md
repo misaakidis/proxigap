@@ -2432,3 +2432,69 @@ absent, and there are **zero** where it is present. The null is the stratum
 itself, which is what makes the split diagnostic rather than descriptive.
 
 **Batch bound:** commits — 25, the ceiling.
+
+---
+
+# BATCH 34 — gap backfill 14/29: the emitter, the Lucas basis, the Vandermonde
+
+*25 commits. Source: `SAFETY.md` §7 @ `c426586` (S079–S085).*
+
+14 formulas, 12 steps, 3 claims, 3 concepts.
+
+## Invariant 12 caught a cross-lane identification, correctly
+
+`M.determinant_theorem` gives `v(Δ) = Σ_{i<j} 2^{v₂(a_i−a_j)}`, the valuation of
+the character Vandermonde. That is **`M.ultrametric_energy`** — the O lane's `Δ`,
+banked in batch 28 from the Boolean chart §3, reached from the determinant side
+in the S lane. I banked it as an `equivalent-to` edge, and the linter immediately
+refused the cluster for having **no canonical member**: two nodes claiming to be
+one number, with nothing saying which form to cite.
+
+Fixed by marking the ultrametric energy canonical — it is the elementary form and
+was reached first — with the reason written into its `payoff`. Without invariant
+12 this would have silently become two independent confirmations of the same
+thing, which is precisely the double-counting the formula graph exists to prevent.
+
+## The mechanism behind three separate measurements
+
+`M.three_level_emitter`: three-addend addition is a Markov chain with carry state
+in `{0,1,2}` — a **dimension-3 transfer channel**. From that one fact:
+`M.triple_run_reduction` (a three-level emitter has no independent third-order
+line), `M.one_bit_law` (at most one extra bit per window), and the coboundary's
+2-power supply. Three measurements, one channel capacity.
+
+`M.selection_rules_track_capacity` makes it parametric — at `j = 5` the window
+moves to 4-runs — and `M.master_equation` derives it: **the winding is a quadratic
+form in the support's up-set counts**, so the absence of a third-order source is
+the *degree* of `E₂`. Bond dimension = degree.
+
+## The claim that closes a loop opened in batch 29
+
+`K.coding.the_budget_is_the_injected_inequality`. Batch 29 banked the structural
+fact that **the digit ladder is a decision procedure, not a proof** — its
+termination is equivalent to the theorem, so one inequality must be injected from
+outside. `M.invisibility_budget` is a candidate for exactly that: a nonzero move
+hides only to the Vandermonde's depth, and **pair-freeness is the cap** that keeps
+that depth below `h`. The corpus can now be asked what supplies the missing
+inequality and get an answer rather than a shrug.
+
+## Also banked
+
+`M.spectral_exclusion` (`v(Rk) mod 8 ∉ {6,7}`, ~230k moves, zero hits, and a
+theorem modulo two span laws), `M.depth6_dichotomy`, `M.lucas_basis_theorem`,
+`M.safety3_analytic_form` (**the cubic is non-singular over the two-digit ring** —
+the whole half stated as a non-singularity), `M.interpolation_identity` (one
+interpolator carrying every rung's winding), `M.descent_lemma` (universal: kill-
+failure at `2h` forces *phase* at the shadow, so a stratum falls analytically),
+`M.safety3_valuation_form`.
+
+`K.combinatorics.selection_rules_are_sieve_free` — the triple-run reduction holds
+on 140/140 arbitrary random multisets. Null: the member censuses where it was
+first seen. The point is that the sieve was doing none of the work, so the
+derivation decouples entirely.
+
+And `K.coding.scope_correction_on_the_active_depths`, a correction banner rather
+than an edit: the `{2,4} mod 8` reading was scope-limited, and absorbed depths at
+`0 mod 8` exist on both strata.
+
+**Batch bound:** commits — 25, the ceiling.

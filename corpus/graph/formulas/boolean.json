@@ -712,13 +712,14 @@
  },
  "M.ultrametric_energy": {
   "area": "boolean",
+  "canonical": true,
   "expr": "Delta(S) = sum_{i<j} 2^{v_2(a_i - a_j)} = v( prod_{i<j} (y^{a_i} + y^{a_j}) ),   with the closed form  Delta(S) = C(m,2) + sum_{t>=1} 2^{t-1} sum_{c in Z/2^t} C(n_c^{(t)}, 2)",
   "holds_in": [
    "G.smooth"
   ],
   "holds_when": "n_c^{(t)} = #{a in S : a = c mod 2^t}. The determinant reading holds until Delta reaches the wall",
   "kind": "IDENTITY",
-  "payoff": "gives the corpus's '2-adic clustering' a closed form, and it is a COMPLETE invariant of the isometry orbit -- though with no proved relation to darkness, and the earlier lesson applies: an energy resolves a weight, not a digit",
+  "payoff": "gives the corpus's '2-adic clustering' a closed form, and it is a COMPLETE invariant of the isometry orbit -- though with no proved relation to darkness, and the earlier lesson applies: an energy resolves a weight, not a digit. Canonical of its equivalence cluster: the S lane's character-Vandermonde valuation is the same number reached from the determinant side",
   "provenance": [
    {
     "anchor": "`Δ(S) := Σ_{i<j} 2^{v₂(a_i−a_j)} = v\\big(∏_{i<j}(y^{a_i}+y^{a_j})\\big)`",

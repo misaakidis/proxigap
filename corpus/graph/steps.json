@@ -4401,5 +4401,238 @@
   "via": [
    "C.spin_form"
   ]
+ },
+ {
+  "from": [
+   "M.triple_run_reduction",
+   "M.depth6_dichotomy"
+  ],
+  "provenance": [
+   {
+    "anchor": "`v(Rk) mod 8 ∉ {6,7}` for odd kernel moves",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.spectral_exclusion",
+  "verified_how": "the two span laws together exclude the residues 6 and 7",
+  "via": [
+   "C.transfer_channel"
+  ]
+ },
+ {
+  "from": [
+   "M.three_level_emitter"
+  ],
+  "provenance": [
+   {
+    "anchor": "**no winding of any parity ever leads at 7, 14, 15**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.triple_run_reduction",
+  "verified_how": "a three-level emitter has no independent third-order line, so length-3 runs carry nothing new",
+  "via": [
+   "C.transfer_channel"
+  ]
+ },
+ {
+  "from": [
+   "M.three_level_emitter"
+  ],
+  "provenance": [
+   {
+    "anchor": "**THE ONE-BIT LAW",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.one_bit_law",
+  "verified_how": "the channel admits at most one extra bit per window",
+  "via": [
+   "C.transfer_channel"
+  ]
+ },
+ {
+  "from": [
+   "M.three_level_emitter"
+  ],
+  "provenance": [
+   {
+    "anchor": "safety(`j`)'s selection rules = the channel capacity of its own addition",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.selection_rules_track_capacity",
+  "verified_how": "the saturation window tracks the carry-state count, which is j-1",
+  "via": [
+   "C.transfer_channel"
+  ]
+ },
+ {
+  "from": [
+   "M.master_equation"
+  ],
+  "provenance": [
+   {
+    "anchor": "`c_m(E₂) ≡ Σ_{D<D', D+D'=m} c_Dc_{D'} + C(c_{m/2},2) (mod 2)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.three_level_emitter",
+  "verified_how": "the winding being a QUADRATIC form is exactly why there is no third-order source",
+  "via": [
+   "C.lucas_basis",
+   "C.transfer_channel"
+  ]
+ },
+ {
+  "from": [
+   "M.lucas_basis_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "`c_m(E₂) ≡ Σ_{D<D', D+D'=m} c_Dc_{D'} + C(c_{m/2},2) (mod 2)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.master_equation",
+  "verified_how": "expanding the window equations in the Lucas basis",
+  "via": [
+   "C.lucas_basis",
+   "C.lucas"
+  ]
+ },
+ {
+  "from": [
+   "M.lucas_basis_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "`c_m = Σ_{σ⊇m}coeff_σ`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.gap_sequence_hereditary",
+  "verified_how": "heredity is block truncation in this basis, which is the same statement in coordinates",
+  "via": [
+   "C.lucas_basis"
+  ]
+ },
+ {
+  "from": [
+   "M.master_equation"
+  ],
+  "provenance": [
+   {
+    "anchor": "Safety(3), final analytic form",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.safety3_analytic_form",
+  "verified_how": "the winding of a move is the polarization of the cubic, so survival is non-singularity",
+  "via": [
+   "C.lucas_basis"
+  ]
+ },
+ {
+  "from": [
+   "M.interpolation_identity"
+  ],
+  "provenance": [
+   {
+    "anchor": "`v(Δ) = Σ_{i<j}2^{v₂(a_i−a_j)}` = the total ruler mass",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.determinant_theorem",
+  "verified_how": "the coefficient map's determinant is the character Vandermonde up to a unit",
+  "via": [
+   "C.ultrametric_energy"
+  ]
+ },
+ {
+  "from": [
+   "M.determinant_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "a nonzero move hides only up to `v(Δ)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.invisibility_budget",
+  "verified_how": "Cramer against the Vandermonde bounds how deep a nonzero move can hide",
+  "via": [
+   "C.invisibility_budget",
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.safety3_valuation_form"
+  ],
+  "provenance": [
+   {
+    "anchor": "**`e₃(U) ≡ 0 (mod 4)` ⟹ `e₃(U²) ≡ 0 (mod 2)`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.descent_lemma",
+  "verified_how": "Newton at k = 3, squared to mod 16 and reduced; the cancellation is exact",
+  "via": [
+   "C.frobenius",
+   "C.carry_law"
+  ]
+ },
+ {
+  "from": [
+   "M.two_digit_reduction"
+  ],
+  "provenance": [
+   {
+    "anchor": "`v(e₃(U)) < 2h` for every pair-free `U`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.safety3_valuation_form",
+  "verified_how": "the integral basis and v(2) = h turn the two-digit statement into one valuation bound",
+  "via": [
+   "C.ultrametric"
+  ]
  }
 ]

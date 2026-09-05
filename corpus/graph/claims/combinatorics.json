@@ -330,6 +330,55 @@
   "status": "PROVED",
   "verified_how": "reciprocity verified against the n=32 ledger; a=2 replaces R419-C's earlier term-count argument"
  },
+ "K.combinatorics.selection_rules_are_sieve_free": {
+  "concepts": [
+   "C.transfer_channel"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.triple_run_reduction"
+   },
+   {
+    "kind": "about",
+    "to": "M.selection_rules_track_capacity"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "c426586",
+    "file": "experiments/s082_selection_rules.py",
+    "kind": "COMPUTATION",
+    "measures": "whether the triple-run reduction needs the sieve",
+    "null": "the member censuses where it was first observed",
+    "scale": "140 arbitrary random multisets",
+    "verdict": "holds 140/140 with no sieve, no phase, no membership"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "null": "the members themselves, where the rule was first measured -- so the random multisets test whether the sieve was doing any of the work, and the answer is that it was not",
+  "object": "O.Psi",
+  "provenance": [
+   {
+    "anchor": "the selection rules are SIEVE-FREE",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "scale": "140 arbitrary random multisets, against 544 + 344 members",
+  "standing": "LIVE",
+  "statement": "The selection rules are sieve-free: the triple-run reduction holds on 140 of 140 arbitrary random multisets, with no sieve, no phase and no membership. They are pure theorems about three-addend addition, so their derivation decouples from the member structure.",
+  "status": "MEASURED",
+  "verified_how": "[M]; and the same test at j = 5 shows the window tracks the carry-state count rather than the sieve"
+ },
  "K.combinatorics.trichotomy": {
   "concepts": [
    "C.lucas",
