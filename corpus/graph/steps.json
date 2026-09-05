@@ -3805,5 +3805,158 @@
   "via": [
    "C.augmentation"
   ]
+ },
+ {
+  "from": [
+   "M.pair_equations"
+  ],
+  "provenance": [
+   {
+    "anchor": "`b·c(a) + x·a·c(b) = ab(w + a² + xb²)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.carry_free_exchange",
+  "verified_how": "eliminating the carry between the two node equations",
+  "via": [
+   "C.pair_free"
+  ]
+ },
+ {
+  "from": [
+   "M.gamma_discharge"
+  ],
+  "provenance": [
+   {
+    "anchor": "**The γ-discharge (S044) `[T]`: `fold(γ) = γ'(πS)`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.folded_carry_law",
+  "verified_how": "gamma folds to the half system's own gamma, so the two targets collapse to one",
+  "via": [
+   "C.fold"
+  ]
+ },
+ {
+  "from": [
+   "M.carry_law_opened"
+  ],
+  "provenance": [
+   {
+    "anchor": "`Ψ̂(k̂) = ε·Rk`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.engine_lemma",
+  "verified_how": "the middle band is the deep quotient of the lifted operator, so absorption becomes operator divisibility",
+  "via": [
+   "C.carry_law"
+  ]
+ },
+ {
+  "from": [
+   "M.psi_as_coboundary_plus"
+  ],
+  "provenance": [
+   {
+    "anchor": "`v(Rk) ∈ G(Z)` ⟹ `[Rk] ≠ 0`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.gap_level_theorem",
+  "verified_how": "the standing sector is coker c with 1-dimensional graded pieces, which is what makes the gap sequence a criterion",
+  "via": [
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.gap_level_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "`digit₀(Rk) = ⟨ρ,k⟩`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.level_zero_closed",
+  "verified_how": "level 0 is a gap by the contraction, so the criterion applies there outright",
+  "via": [
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.engine_lemma"
+  ],
+  "provenance": [
+   {
+    "anchor": "`R^Tμ* ≡ 1⃗ mod rowspace(Ψ)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.parity_representer",
+  "verified_how": "dualising the divisibility condition turns it into the existence of a representer",
+  "via": [
+   "C.representer_transport"
+  ]
+ },
+ {
+  "from": [
+   "M.engine_lemma"
+  ],
+  "provenance": [
+   {
+    "anchor": "absorbability at octave ≥ 2 forces kernel descent",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.octave_recursion",
+  "verified_how": "absorbability one octave deeper forces the kernel to descend, and the absorber space is the descended image",
+  "via": [
+   "C.relative_engine",
+   "C.fold"
+  ]
+ },
+ {
+  "from": [
+   "M.quadratic_refinement"
+  ],
+  "provenance": [
+   {
+    "anchor": "**chirality is invisible mod 2**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.chirality_invisible_mod2",
+  "verified_how": "conjugation is a filtered automorphism and the graded pieces are one-dimensional, so it acts trivially on every gap coordinate",
+  "via": [
+   "C.bispectrum"
+  ]
  }
 ]

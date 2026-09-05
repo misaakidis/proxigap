@@ -1,0 +1,456 @@
+{
+ "M.carry_free_exchange": {
+  "area": "engine",
+  "expr": "b*c(a) + x*a*c(b) = a*b*(w + a^2 + x*b^2)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the carry-free elimination of the node system; verified on all 656 census children",
+  "kind": "IDENTITY",
+  "payoff": "eliminates the carry between the two node equations, which is what makes the exchange readable at all",
+  "provenance": [
+   {
+    "anchor": "`b·c(a) + x·a·c(b) = ab(w + a² + xb²)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "gamma": "O.spine_defect"
+  },
+  "verified_how": "[T] -- verified on all 656"
+ },
+ "M.carry_law_opened": {
+  "area": "engine",
+  "expr": "fold(Q) = Q_2' + T_2(beta) + R*beta     -- second band + pair layer + middle band",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "explicit and asserted. Fibre structure measured: at most 2 classes per fibre, split exactly by top-bit parity (44/44), 0 never attained, and split iff gamma' = 0 (the exchange law, 108/108)",
+  "kind": "IDENTITY",
+  "payoff": "decomposes the target into three named layers, and the variation turns out to be entirely middle-band -- which is what identifies the engine",
+  "provenance": [
+   {
+    "anchor": "`fold(Q) = Q₂′ + T₂(β) + Rβ`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T] explicit and asserted; the slotwise congruence guess made alongside it is false and is owned"
+ },
+ "M.cascade_collapse": {
+  "area": "engine",
+  "expr": "v(G_k) = 2^{v_2(Delta)} * (2^{v_2(k)} - 1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "break depths are 2-powers by LTE; cascades sit on one level, form twist-matched arithmetic progressions, and collapse MULTIPLICATIVELY into one pair times transparent factors",
+  "kind": "IDENTITY",
+  "payoff": "a whole cascade reduces to one pair, so a cascade is not a new object to analyse",
+  "provenance": [
+   {
+    "anchor": "`v(G_k) = 2^{v₂(Δ)}(2^{v₂(k)}−1)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "T": "O.T",
+   "d_star": "O.escape_depth"
+  },
+  "verified_how": "[T]"
+ },
+ "M.chirality_invisible_mod2": {
+  "area": "engine",
+  "expr": "the tripling flow is ACHIRAL and its orbits are chiral-paired except in the deepest two shells;   conjugation acts trivially on every gap coordinate, so chirality is invisible mod 2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "2498/2498. The real orbits are the quarter-turn region -- the poles at plus and minus i",
+  "kind": "EQUATION",
+  "payoff": "the wall, rediscovered from polarization: no mod-2 instrument can see the chirality doublets",
+  "provenance": [
+   {
+    "anchor": "**chirality is invisible mod 2**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T], 2498/2498; conjugation is a filtered automorphism and the graded pieces are 1-dimensional"
+ },
+ "M.dihedral_band_laws": {
+  "area": "engine",
+  "expr": "under reflection the bands swap 0 <-> 2 off the DC class and TWIST 1 <-> 2 on it;  columns are rho-equivariant, so reflection plus translations act dihedrally on the engine",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "166/166 exact. The middle band is the mod-2 WINDING COCYCLE (Dedekind sawtooth adjacency)",
+  "kind": "EQUATION",
+  "payoff": "a symmetry of the engine that the first derivation missed, because it dropped the DC class -- owned in place",
+  "provenance": [
+   {
+    "anchor": "bands swap `0 ↔ 2` off the DC class",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T], 166/166 exact; the engine base is proved by complete enumeration at H = 4 and H = 8"
+ },
+ "M.engine_lemma": {
+  "area": "engine",
+  "expr": "in the doubled-conductor chart, for k in ker Psi:  Psihat(khat) = eps * R k   exactly;   and absorption collapses to   R k in im Psi  <=>  Psihat khat in eps * im Psihat",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the middle-band map is the deep quotient of the lifted operator -- one-more-carry as OPERATOR DIVISIBILITY. The odd-kernel law holds iff mult <= 2 AND Q' in im Psi (3104 odd vectors, zero violations; all three other hypothesis classes violate)",
+  "kind": "IDENTITY",
+  "payoff": "the law consumes precisely the set-shadow hypothesis and the phase, with no slack -- so the hypotheses are isolated exactly rather than assumed generously",
+  "provenance": [
+   {
+    "anchor": "`Ψ̂(k̂) = ε·Rk`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T]; hypotheses isolated by exhaustive off-census measurement"
+ },
+ "M.exit_theorem": {
+  "area": "engine",
+  "expr": "every phase member has a fold level j >= 1 with fold^j(F) not in L_j",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the kill class's first odd digit lands outside the collapsed image; Tate form F not in im(A) + im(1+iota). Measured exits 576 / 64 / 16 at h = 32",
+  "killed_by": "c426586",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "every phase member has a fold level `j ≥ 1` with `fold^j(F) ∉ L_j`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "SUPERSEDED",
+  "status": "CONJ",
+  "superseded_by": "M.first_fold_exit",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T",
+   "safety": "O.safety"
+  },
+  "verified_how": "measured at h = 32; superseded by the one-level form",
+  "why_closed": "sharpened: every member exits at the FIRST fold, and the 16/64/576 spectrum is the PERSISTENCE depth, not the exit level. The 'exit at' phrasing was downstream drift and is corrected in place"
+ },
+ "M.first_fold_exit": {
+  "area": "engine",
+  "canonical": true,
+  "edges": [
+   {
+    "kind": "supersedes",
+    "provenance": [
+     {
+      "anchor": "every member exits at the FIRST fold",
+      "commit": "c426586",
+      "date": "2026-09-05",
+      "file": "SAFETY.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.exit_theorem",
+    "verified_how": "the same statement sharpened: the measured spectrum is the persistence depth, not the exit level"
+   }
+  ],
+  "expr": "fold(F) not in im A_{h/2}(pi S)  on every phase member  -- ONE fold, closed-form image;   the 16/64/576 spectrum is the PERSISTENCE depth (exits form intervals from the first fold)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "all 700 members at three conductors, plus 2016/2016 out-of-census spine members at h = 64. Persistence 1 = the 16 mass-10 spine members, 2 = 64 = 48 mass-18 + 16 mass-26, 4 = 576 including all 16 mass-6",
+  "kind": "EQUATION",
+  "payoff": "named in the document as the campaign's central target -- one fold, one closed-form image, no quantification over levels",
+  "provenance": [
+   {
+    "anchor": "every member exits at the FIRST fold",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T",
+   "safety": "O.safety"
+  },
+  "verified_how": "[M] on all 700 members at three conductors and 2016/2016 out-of-census spine members at h = 64"
+ },
+ "M.gamma_discharge": {
+  "area": "engine",
+  "expr": "fold(gamma) = gamma'(pi S)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "three lines, zero failures on 700 members and 2462 random all-even multisets. With the gamma-lemma this makes the exit equivalent to the folded carry law",
+  "kind": "IDENTITY",
+  "payoff": "collapses the two targets of the affine system into one, which is what the folded carry law needs",
+  "provenance": [
+   {
+    "anchor": "**The γ-discharge (S044) `[T]`: `fold(γ) = γ'(πS)`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T], three lines plus zero failures"
+ },
+ "M.gap_level_theorem": {
+  "area": "engine",
+  "expr": "v(R k) in G(Z)   =>   [R k] != 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "G(Z) = coker Psi read as a gap sequence, the class space having 1-dimensional graded pieces. Closes 210,336 of 276,384 odd kernel vectors -- 76% -- by theorem rather than by search",
+  "kind": "EQUATION",
+  "payoff": "turns three quarters of the open set into a theorem, and localises the remainder: leading depths are 2 or 4 mod 8 only, so the open core is the depth-2 cascade",
+  "provenance": [
+   {
+    "anchor": "`v(Rk) ∈ G(Z)` ⟹ `[Rk] ≠ 0`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T]; the level functionals are the up-set winding parities, verified 276,384/276,384 at d = 1"
+ },
+ "M.isosceles_bound": {
+  "area": "engine",
+  "expr": "d* = max_x v(R k + Psi x)  satisfies  d* <= H - 3  at both conductors",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the quantitative engine conjecture: the obstruction never sinks into the last two ruler levels. The break is at leading order for 100% at H = 4 and 87% at H = 8",
+  "kind": "INEQUALITY",
+  "payoff": "the ultrametric reading of the open problem: every ultrametric triangle is isosceles, so the two towers never fully align and there is exactly one break level per odd move",
+  "provenance": [
+   {
+    "anchor": "`d* ≤ H−3` at both conductors",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "Psi": "O.Psi",
+   "d_star": "O.escape_depth"
+  },
+  "verified_how": "[M] at H = 4 and H = 8"
+ },
+ "M.level_zero_closed": {
+  "area": "engine",
+  "expr": "digit_0(R k) = <rho, k>,   so the engine holds for every k with <rho, k> = 1",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "0 is always a gap, by the contraction. 46% of odd cases at H = 8; the open set is exactly the odd k orthogonal to rho",
+  "kind": "IDENTITY",
+  "payoff": "closes level 0 of the descent outright and names the open set exactly, rather than bounding it",
+  "provenance": [
+   {
+    "anchor": "`digit₀(Rk) = ⟨ρ,k⟩`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T]"
+ },
+ "M.octave_recursion": {
+  "area": "engine",
+  "expr": "absorbability at octave >= 2 forces kernel descent (pi(R k) = 0 implies x in ker Psi(pi Z)), and the absorber space is exactly the descended image q(ker Psi(pi Z)) with q(x) = Psi(Z) x / eps",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "measured: the second-octave obstruction quotient descends NONZERO to the half cokernel (28,672/28,672) while the transported class is zero there always -- the transported object is new; and q(ker) is not contained in im on all but 24 of 344 states",
+  "kind": "RECURRENCE",
+  "payoff": "names the open core precisely: the RELATIVE engine, uniform in the tower -- so the transport route has an exact target rather than a direction",
+  "provenance": [
+   {
+    "anchor": "absorbability at octave ≥ 2 forces kernel descent",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T] for the descent; [M] for the second-octave measurements"
+ },
+ "M.parity_representer": {
+  "area": "engine",
+  "expr": "the engine at Z   <=>   there exists mu* in ker Psi^T with R^T mu* = all-ones  mod rowspace(Psi)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the proof target is therefore a CONSTRUCTION. Census: mu = 0 on even-only-kernel states; a uniform detector reaches about 50%; <3>-orbit-constant on 65 of 82 and ruler-shell-constant on 60 of 82; hard states exist (all-unit-shell supports)",
+  "kind": "EQUATION",
+  "payoff": "turns the engine from a property to be verified into an object to be built, and shows no coarse symmetry class suffices to build it",
+  "provenance": [
+   {
+    "anchor": "`R^Tμ* ≡ 1⃗ mod rowspace(Ψ)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T]; the census of representers is measured on 82 states"
+ },
+ "M.psi_as_coboundary_plus": {
+  "area": "engine",
+  "edges": [
+   {
+    "kind": "equivalent-to",
+    "provenance": [
+     {
+      "anchor": "**`Ψ = c + (e₂+1)·id + e₁·Frob`**",
+      "commit": "c426586",
+      "date": "2026-09-05",
+      "file": "SAFETY.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.psi_canonical",
+    "verified_how": "the same operator, regrouped: sigma_3 + e_1 d^2 + e_2 d = c + (e_2+1) id + e_1 Frob since c = sigma_3 + id"
+   }
+  ],
+  "expr": "Psi = c + (e_2 + 1)*id + e_1*Frob   -- the COBOUNDARY plus two deep multipliers, both augmentation-zero on the sieve",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "an equivalent decomposition of the same operator: the flow Psi -> c is exact at every level, and the non-absorbable STANDING SECTOR is coker c = the <3>-orbit coinvariants, explicit, one dimension per orbit",
+  "kind": "IDENTITY",
+  "payoff": "separates the operator into a part with a computable cokernel and two multipliers that only drive it at the rungs -- the cascade becomes a per-state ledger on an explicit space",
+  "provenance": [
+   {
+    "anchor": "**`Ψ = c + (e₂+1)·id + e₁·Frob`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[T]"
+ },
+ "M.quadratic_refinement": {
+  "area": "engine",
+  "expr": "Wtilde(k XOR k') = Wtilde(k) + Wtilde(k') - 2 Wtilde(k AND k')",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "302/302. The MEET is the polarization -- the canonical quadratic refinement, and the Pauli phase function",
+  "kind": "IDENTITY",
+  "payoff": "identifies the winding as a quadratic form whose polarization is the meet, which is the frame the symplectic reading needs",
+  "provenance": [
+   {
+    "anchor": "`W̃(k⊕k′) = W̃(k)+W̃(k′)−2W̃(k∧k′)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T], 302/302"
+ }
+}

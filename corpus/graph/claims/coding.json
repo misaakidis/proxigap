@@ -1051,6 +1051,44 @@
   "status": "DERIV",
   "verified_how": "stated once in the note as an audit item, with its three instances named: section 78 (e_2(B)), section 79 (a conj(a)), and Theorem B (e_1(A))"
  },
+ "K.coding.enumerate_kernels_never_sample_bases": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding",
+   "D.complexity"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.engine_lemma"
+   },
+   {
+    "kind": "about",
+    "to": "M.parity_representer"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.Psi",
+  "payoff": "a reusable rule about how to measure, not about what is true -- and one of the few in this corpus that names the sampling design as the error",
+  "provenance": [
+   {
+    "anchor": "enumerate kernels, never sample bases for universal claims",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A method rule, paid for: enumerate kernels, never sample bases for universal claims. A basis-sampling artifact produced a false avoidance law, and with it three further results were killed and owned in the same round.",
+  "status": "PROVED",
+  "verified_how": "stated as a method rule in the round that discovered the artifact, alongside the four results it killed"
+ },
  "K.coding.eps_ca_is_the_pigeonhole": {
   "concepts": [
    "C.blindness"
@@ -1932,6 +1970,55 @@
   "status": "PROVED",
   "verified_how": "the 1-14 synthesis; R88 later confirms the conditioned form is the same object",
   "why_closed": "TRUE and exactly criterioned. Closed in both forms, so it does not need re-deriving; cite the criterion rather than re-running the method."
+ },
+ "K.coding.no_fixed_functional_carries_the_engine": {
+  "concepts": [
+   "C.representer_transport",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.parity_representer"
+   },
+   {
+    "kind": "about",
+    "to": "M.gap_level_theorem"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "c426586",
+    "file": "experiments/s052_gap_coordinates.py",
+    "kind": "COMPUTATION",
+    "measures": "how much of the open set each candidate functional family closes",
+    "null": "each family proposed as a candidate carrier of the engine",
+    "scale": "ten families against 390 states",
+    "verdict": "all at most 80/390; combined with the representer nulls, no fixed functional shape carries the engine"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "null": "the structured families themselves -- each was proposed as a candidate invariant, so their ceiling of 80/390 is measured against the hypothesis that one of them works, not against chance",
+  "object": "O.Psi",
+  "provenance": [
+   {
+    "anchor": "the proof must be transport or pairing-nondegeneracy",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "scale": "ten structured functional families against 390 states; ten probes across the whole engine",
+  "standing": "LIVE",
+  "statement": "Formula-guessing is closed: minimal representers are usually one gap coordinate but its location is state-determined, ten structured families all reach at most 80 of 390, and every single-level functional fails. The proof must be transport or pairing-nondegeneracy.",
+  "status": "MEASURED",
+  "verified_how": "ten structured families measured, plus ten probes that each re-localise without closing -- the consistency theorem operating as stated"
  },
  "K.coding.no_lane_had_a_complete_chain": {
   "concepts": [
@@ -3008,6 +3095,56 @@
   "statement": "The one technique that fires: the fibre IS a constant-weight code, so the packing bound IS its Johnson bound -- and the Delsarte improvement on it is a theorem with exact rational dual witnesses at all 98 cells.",
   "status": "THM",
   "verified_how": "the crystallography closure's surviving technique; Schrijver's SDP level 1 provably adds nothing, confirmed independently here and again at prize-track R272"
+ },
+ "K.coding.the_ledgers_are_self_similar": {
+  "concepts": [
+   "C.quadrature_tower",
+   "C.representer_transport"
+  ],
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.octave_recursion"
+   },
+   {
+    "kind": "about",
+    "to": "M.quadratic_refinement"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "c426586",
+    "file": "experiments/s055_quadrature.py",
+    "kind": "COMPUTATION",
+    "measures": "how much of the open set each successively finer ledger closes",
+    "null": "the previous ledger, which each refinement was built to finish",
+    "scale": "the mod-4 ledger on the open set; mod 8 and band 2 on the 452 survivors",
+    "verdict": "99.3% then the remainder falls, but each finer ledger's own invariance analysis is the same problem one layer up"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "null": "the hope that one more digit closes it: the mod-4 ledger is nonzero on 99.3% of the open set and the imaginary part on 64%, so each refinement looks like it is about to work",
+  "object": "O.Psi",
+  "provenance": [
+   {
+    "anchor": "the quadrature ledgers are self-similar; the invariant is the tower's limit",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "scale": "the mod-4 orbit ledger on the open set, then mod 8 and band 2 on its 452 survivors",
+  "standing": "LIVE",
+  "statement": "The quadrature ledgers are self-similar: each finer ledger's invariance analysis is the same two-digit problem one layer up, so refinements recur forever and the invariant sought is the tower's LIMIT rather than any one layer's functional.",
+  "status": "MEASURED",
+  "verified_how": "measured through three refinements, each of which closes most of the previous open set and reproduces the same question"
  },
  "K.coding.the_prize_intends_reading_A": {
   "concepts": [],

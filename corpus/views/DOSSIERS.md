@@ -156,28 +156,44 @@
 - **NOT** NOT four different operators. The mod-4 kill operator, the leave-one-out pair map, the lifting operator for the support tower and the census row generator are ALL Psi -- and the aliasing holds only on words supported on S, which is the operator's domain
 - definition: `FORMAL` at `c426586` SAFETY.md
 - kin: O.e_j, O.kill_target, O.lift_operator — separation: Psi acts on SIGN WORDS and its image is the reachable set; the lift operator L acts on records. Off-support inputs break the alias, by design
-- **18 live · 4 closed · 14 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **34 live · 5 closed · 21 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.enumerate_kernels_never_sample_bases | A method rule, paid for: enumerate kernels, never sample bases for universal claims. A basis-sampling artifact produced a false avoidance law, and with it three further results were killed and owned in the same round. | PROVED | LIVE | NOTE |
+| K.coding.no_fixed_functional_carries_the_engine | Formula-guessing is closed: minimal representers are usually one gap coordinate but its location is state-determined, ten structured families all reach at most 80 of 390, and every single-level functional fails. The proof must be transport or pairing-nondegeneracy. | MEASURED | LIVE | NOTE |
+| K.coding.the_ledgers_are_self_similar | The quadrature ledgers are self-similar: each finer ledger's invariance analysis is the same two-digit problem one layer up, so refinements recur forever and the invariant sought is the tower's LIMIT rather than any one layer's functional. | MEASURED | LIVE | NOTE |
+| M.carry_law_opened | fold(Q) = Q_2' + T_2(beta) + R*beta     -- second band + pair layer + middle band | THM | LIVE | NOTE |
 | M.certifier_law | the kill class is the ternary shadow of the half-ball the defect AVOIDS;   W = [t = a+1] | THM | LIVE | NOTE |
+| M.chirality_invisible_mod2 | the tripling flow is ACHIRAL and its orbits are chiral-paired except in the deepest two shells;   conjugation acts trivially on every gap coordinate, so chirality is invisible mod 2 | THM | LIVE | NOTE |
 | M.coboundary_digit_law | Lambda(f) = sigma_3(f)/f = tau^{v(f)} * sigma_3(u)/u is always a UNIT, tau = 1 + x + x^2;   and   v(tau^d - 1) = 2^{v_2(d)} | THM | LIVE | NOTE |
 | M.cohomological_form | R_g is a PERMUTATION MODULE for Gamma = <3>, so R_g / im(sigma_3 + 1) = F_2^{#orbits} with an element's class = its vector of ORBIT-SUMS, and #orbits = 2 log_2 g - 1.   Safety at the root = that class is nonzero | DERIV | LIVE | NOTE |
 | M.condition_family_closed | the condition family C -> V -> Z STABILIZES IN TWO STEPS | THM | LIVE | NOTE |
 | M.digit_lemma | A*b^{(d)} = K^{(d)} + s_d * c   for d < kappa   (boundary = class digit times count parity),   degenerating at d = kappa to K^{(kappa)} = Q | THM | LIVE | NOTE |
+| M.dihedral_band_laws | under reflection the bands swap 0 <-> 2 off the DC class and TWIST 1 <-> 2 on it;  columns are rho-equivariant, so reflection plus translations act dihedrally on the engine | THM | LIVE | NOTE |
+| M.engine_lemma | in the doubled-conductor chart, for k in ker Psi:  Psihat(khat) = eps * R k   exactly;   and absorption collapses to   R k in im Psi  <=>  Psihat khat in eps * im Psihat | THM | LIVE | NOTE |
 | M.epsilon_certificate | the phase forces eps(e_1) + eps(e_2) = 1, so eps kills the whole image of Psi;   eps(F) = 1  =>  dead.   Blindness, derived: on negation-closed data eps(C) = C(m,3) mod 2 | THM | LIVE | NOTE |
 | M.fiber_law | Psi is F_2-linear in d, so the member lifts over a coarse multiset state form EMPTY OR A COSET;   \\|census(16)\\| = 40 = 24 + 4*4 | THM | LIVE | NOTE |
+| M.first_fold_exit | fold(F) not in im A_{h/2}(pi S)  on every phase member  -- ONE fold, closed-form image;   the 16/64/576 spectrum is the PERSISTENCE depth (exits form intervals from the first fold) | MEASURED | LIVE | NOTE |
 | M.folded_carry_law | for every phase member,  fold(Q) not in im(fold(A)) | MEASURED | LIVE | NOTE |
+| M.gamma_discharge | fold(gamma) = gamma'(pi S) | THM | LIVE | NOTE |
+| M.gap_level_theorem | v(R k) in G(Z)   =>   [R k] != 0 | THM | LIVE | NOTE |
+| M.isosceles_bound | d* = max_x v(R k + Psi x)  satisfies  d* <= H - 3  at both conductors | MEASURED | LIVE | NOTE |
 | M.kernel_window | the kernel classes are exactly  rho = 3*beta  mod 2^a  -- the ternary shadow of the ball at its own scale | THM | LIVE | NOTE |
 | M.kill_statement | safety(3)  <=>  F not in Psi(V_S)  for every phase member,   F = (e_3)_Z / 2  mod 2 | THM | LIVE | NOTE |
+| M.level_zero_closed | digit_0(R k) = <rho, k>,   so the engine holds for every k with <rho, k> = 1 | THM | LIVE | NOTE |
 | M.lift_form | e_3(S) = w^g * ( C + Psi(d) ),   C = the middle-band wrap carry = (e3plus - e3minus)/2 mod 2 | DERIV | LIVE | NOTE |
 | M.no_injective_descent | every member's coarser shadow has a DOUBLED CELL -- injective states are sterile | MEASURED | LIVE | NOTE |
+| M.octave_recursion | absorbability at octave >= 2 forces kernel descent (pi(R k) = 0 implies x in ker Psi(pi Z)), and the absorber space is exactly the descended image q(ker Psi(pi Z)) with q(x) = Psi(Z) x / eps | THM | LIVE | NOTE |
+| M.parity_representer | the engine at Z   <=>   there exists mu* in ker Psi^T with R^T mu* = all-ones  mod rowspace(Psi) | THM | LIVE | NOTE |
+| M.psi_as_coboundary_plus | Psi = c + (e_2 + 1)*id + e_1*Frob   -- the COBOUNDARY plus two deep multipliers, both augmentation-zero on the sieve | THM | LIVE | NOTE |
 | M.psi_canonical | Psi_j = sum_{l=1}^{j} e_{j-l} * sigma_l,   sigma_l(d) = d(y^l);   at j = 3:  Psi(d) = sigma_3(d) + e_1 d^2 + e_2 d | THM | LIVE | NOTE |
 | M.psi_deepens | v(Psi(d)) >= v(d) + 1,   with gain >= min{ v(c(u)), 2^{v_2(v(d))}, v(e_2 + 1), v(e_1) + v(d) },  equality whenever the min is uniquely attained | THM | LIVE | NOTE |
 | M.psi_splitting | Psi(e_1(T)) = e_3(T) + e_1(T) e_2(S minus T)     for EVERY split | THM | LIVE | NOTE |
 | M.pushdown | eps = w^{h/2} makes the Boolean ring an EXACT COMPLEX (eps^2 = 0, ker = im), so the kill is a cokernel class and pushing it down the fold is sound in one line;   depth spectrum {1:16, 2:64, 4:576} | THM | LIVE | NOTE |
+| M.quadratic_refinement | Wtilde(k XOR k') = Wtilde(k) + Wtilde(k') - 2 Wtilde(k AND k') | THM | LIVE | NOTE |
 | M.transfer_determinant | det M_U = V_Ubar     -- the folded carry locator | THM | LIVE | NOTE |
 | M.two_digit_affine_system | kill-failure  <=>  A*b = gamma + Q     (affine in the sign word);   injective phase-descent  <=>  A*d = Q.   ONE matrix, two targets differing by exactly gamma | THM | LIVE | NOTE |
 
@@ -187,6 +203,7 @@
 |---|---|---|---|---|
 | M.dichotomy_conjecture | solvable => flattenable, at multiset scope      [FALSE] | CONJ | REFUTED | NOTE |
 | M.epsilon_of_product_certificate | eps(c*g) as a certificate      [VACUOUS -- eps is a ring homomorphism] | DERIV | TERMINAL | NOTE |
+| M.exit_theorem | every phase member has a fold level j >= 1 with fold^j(F) not in L_j | CONJ | SUPERSEDED | NOTE |
 | M.hadamard_cascade | the digit-sum cross term as a RING PRODUCT      [FALSE -- it is the coefficientwise MEET] | DERIV | REFUTED | NOTE |
 | M.single_functional_is_insufficient | no single functional can certify: the obstruction has codimension >= 2;  and no certificate exists at a non-unit node, where L is injective;  digit_j alone and digit_{h/2} alone are both insufficient | THM | TERMINAL | NOTE |
 
@@ -208,6 +225,13 @@
 | M.kill_statement | M.certifier_law | C.augmentation, C.ultrametric | LIVE | the kill class read as a shadow says which certificate fires |
 | M.kill_statement | M.single_functional_is_insufficient | C.coinvariants | LIVE | the obstruction has codimension at least 2, so one linear functional cannot see it |
 | M.epsilon_certificate | M.epsilon_of_product_certificate | C.augmentation | LIVE | eps is a ring homomorphism, so the product form carries nothing new |
+| M.gamma_discharge | M.folded_carry_law | C.fold | LIVE | gamma folds to the half system's own gamma, so the two targets collapse to one |
+| M.carry_law_opened | M.engine_lemma | C.carry_law | LIVE | the middle band is the deep quotient of the lifted operator, so absorption becomes operator divisibility |
+| M.psi_as_coboundary_plus | M.gap_level_theorem | C.coinvariants | LIVE | the standing sector is coker c with 1-dimensional graded pieces, which is what makes the gap sequence a criterion |
+| M.gap_level_theorem | M.level_zero_closed | C.coinvariants | LIVE | level 0 is a gap by the contraction, so the criterion applies there outright |
+| M.engine_lemma | M.parity_representer | C.representer_transport | LIVE | dualising the divisibility condition turns it into the existence of a representer |
+| M.engine_lemma | M.octave_recursion | C.relative_engine, C.fold | LIVE | absorbability one octave deeper forces the kernel to descend, and the absorber space is the descended image |
+| M.quadratic_refinement | M.chirality_invisible_mod2 | C.bispectrum | LIVE | conjugation is a filtered automorphism and the graded pieces are one-dimensional, so it acts trivially on every gap coordinate |
 
 **Not read yet** — 168 mention(s) of 'operator Psi -- one object, four names', 'Psi' across 61 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -252,7 +276,7 @@
 
 - **of** ['configuration'] → a subset of mu_n of size m = n - s; its elements are DOMAIN POINTS
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **141 live · 8 closed · 114 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
+- **154 live · 9 closed · 122 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
 
 **Live**
 
@@ -284,10 +308,14 @@
 | M.born_bound_measured | d* <= 5 on every mixed-parity (non-lift) member | MEASURED | LIVE | NOTE |
 | M.boundary_block | the new equations sit at fixed socle offsets {1, 2, 4, 5, 6, 10, 12} with kappa-independent forms (identical at kappa = 6, 7, 8) | THM | LIVE | NOTE |
 | M.carry_formula | e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2 | PROVED | LIVE | COMMIT |
+| M.carry_free_exchange | b*c(a) + x*a*c(b) = a*b*(w + a^2 + x*b^2) | THM | LIVE | NOTE |
+| M.carry_law_opened | fold(Q) = Q_2' + T_2(beta) + R*beta     -- second band + pair layer + middle band | THM | LIVE | NOTE |
+| M.cascade_collapse | v(G_k) = 2^{v_2(Delta)} * (2^{v_2(k)} - 1) | THM | LIVE | NOTE |
 | M.census_accounting | invariant(336)  union  branchA(112)  union  branchC(256)  =  the h = 32 census,  656 = 656 AS SETS | THM | LIVE | NOTE |
 | M.census_split_656 | 656 = 40 + 40 mono-parity + 576 MIXED;   the banked fold-depth spectrum {1:16, 2:64, 4:576} IS the parity split | PROVED | LIVE | NOTE |
 | M.certifier_law | the kill class is the ternary shadow of the half-ball the defect AVOIDS;   W = [t = a+1] | THM | LIVE | NOTE |
 | M.chebyshev_failure | phase = the failure of Chebyshev's T_3 for a sum, mod 4;   dark = the same, mod 8 | PROVED | LIVE | NOTE |
+| M.chirality_invisible_mod2 | the tripling flow is ACHIRAL and its orbits are chiral-paired except in the deepest two shells;   conjugation acts trivially on every gap coordinate, so chirality is invisible mod 2 | THM | LIVE | NOTE |
 | M.circle_records | for a union of full circles G:   e_3(G) = e_1(G) = sum_r x^r w^{h-6},   e_2(G) = sum_r x^{2r} w^{h-12};   G \\| C is phase  <=>  e_3(C) + g*(e_2(C) + 1) + E*c_1 = 0 | PROVED | LIVE | NOTE |
 | M.complement_dual | e_3(Z/h minus M) = e_3(M) + m^3 + m_0 w^{h-2} + (1 + m_0 + m_1 + C(\\|M\\|,2)) w^{h-1} | PROVED | LIVE | NOTE |
 | M.condition_family_closed | the condition family C -> V -> Z STABILIZES IN TWO STEPS | THM | LIVE | NOTE |
@@ -298,12 +326,15 @@
 | M.digit_law | gamma(a)_o = [nu even] * w'^{nu+1}   mod w'^{nu+2},   nu = v'(a'a'') | PROVED | LIVE | NOTE |
 | M.digit_lemma | A*b^{(d)} = K^{(d)} + s_d * c   for d < kappa   (boundary = class digit times count parity),   degenerating at d = kappa to K^{(kappa)} = Q | THM | LIVE | NOTE |
 | M.digital_theorem | e_j(T) = C(m, j) mod q, for EVERY T | PROVED | LIVE | NOTE |
+| M.dihedral_band_laws | under reflection the bands swap 0 <-> 2 off the DC class and TWIST 1 <-> 2 on it;  columns are rho-equivariant, so reflection plus translations act dihedrally on the engine | THM | LIVE | NOTE |
 | M.duplication | <T, T~> = p * 2^{-64} exact;  the signed stratum is 0 | PROVED | LIVE | COMMIT |
 | M.elementary_form | e_3(U) = sum_{s<h} (M_s - M_{s+h}) zeta^s,  M_u = #{triples of T summing to u mod 2h};   so  e_3(U) = 0 mod 2^k  <=>  M_s = M_{s+h} mod 2^k;   hence SAFETY(3) <=> for every pair-free T the triple-sum count M is not h-PERIODIC | THM | LIVE | NOTE |
+| M.engine_lemma | in the doubled-conductor chart, for k in ker Psi:  Psihat(khat) = eps * R k   exactly;   and absorption collapses to   R k in im Psi  <=>  Psihat khat in eps * im Psihat | THM | LIVE | NOTE |
 | M.escape_digit_law | in Z[x]/(x^h + 1) with w = x - 1:  e_3(T) = sum_k a_k w^k has v_pi = min_k (k + h * v_2(a_k));   w^h = 2(1 + w^{h/2}) mod 4;   a_k = m_k + 2 m_{k+h} | PROVED | LIVE | NOTE |
 | M.even_split_law | v(e_1(S)) = 1   =>   v(e3bar(S)) <= h-5,   i.e. odd-odd matching depth m <= n-3  (max 1, 5, 13 at n = 4, 8, 16) | MEASURED | LIVE | NOTE |
 | M.even_split_law_parity | p_0 = 0 on every phase member: n_0 = \\|S intersect evens\\| is EVEN, hence n_1 is even too -- both parity halves of a phase member have even size | MEASURED | LIVE | NOTE |
 | M.fiber_law | Psi is F_2-linear in d, so the member lifts over a coarse multiset state form EMPTY OR A COSET;   \\|census(16)\\| = 40 = 24 + 4*4 | THM | LIVE | NOTE |
+| M.first_fold_exit | fold(F) not in im A_{h/2}(pi S)  on every phase member  -- ONE fold, closed-form image;   the 16/64/576 spectrum is the PERSISTENCE depth (exits form intervals from the first fold) | MEASURED | LIVE | NOTE |
 | M.flatness_bound | \\|\\|e_1(T)\\|\\|_infty^2 <= 3\\|T\\| + 2,   on any exact zero | PROVED | LIVE | NOTE |
 | M.flatness_condition | S collides  <=>  its MISSING SET has parity-flat triple sums;   restated on the missing set, e_3(M) = e_1(M)^3 + pi*Z, whose right side sits at the SOCLE -- a rigid target | DERIV | LIVE | NOTE |
 | M.fold_AIR | e_k(U^2) = e_k^2 + 2*(-1)^k * sum_{i<k} (-1)^i * e_i * e_{2k-i} | PROVED | LIVE | NOTE |
@@ -312,6 +343,8 @@
 | M.fold_of_core | e_3(Cbar) = F(pbar) * e_1(Cbar)   at h/2 -- the core is a host for the twist e_1(2 Pbar) | PROVED | LIVE | NOTE |
 | M.folded_carry_law | for every phase member,  fold(Q) not in im(fold(A)) | MEASURED | LIVE | NOTE |
 | M.full_config_fold | e_1^2 = 2 e_2   (a Pell locator);   e_3(F) = f^3/2 - w(f),  w the Frobenius carry at 3 | PROVED | LIVE | NOTE |
+| M.gamma_discharge | fold(gamma) = gamma'(pi S) | THM | LIVE | NOTE |
+| M.gap_level_theorem | v(R k) in G(Z)   =>   [R k] != 0 | THM | LIVE | NOTE |
 | M.gaussian_spine | B union (B+h) is a phase member at conductor 2h   <=>   sigma_3(f) = f^3  in F_2[x]/(x^h - 1),  f = e_1(B) | THM | LIVE | NOTE |
 | M.generic_born_bound | halves of even size with v(e_1(A)), v(e_1(B)) >= 2   =>   v(e3bar(T)) <= h+5 | PROVED | LIVE | NOTE |
 | M.graeffe | the Pell norm IS the root-squaring (Graeffe) transform | PROVED | LIVE | COMMIT |
@@ -333,6 +366,7 @@
 | M.leaf_decomposition | e_3(T) = sum_{j < h/4} zeta^j * C_j,    phase  <=>  every C_j is even | PROVED | LIVE | NOTE |
 | M.leaf_theorems | a quarter-lift occupying at most three residue classes mod h/4 is never Teichmuller | PROVED | LIVE | NOTE |
 | M.level_below_criterion | phase at conductor 2h  <=>  A = B = 0  mod w^{h/2}   -- two record conditions ONE OCTAVE DOWN | PROVED | LIVE | NOTE |
+| M.level_zero_closed | digit_0(R k) = <rho, k>,   so the engine holds for every k with <rho, k> = 1 | THM | LIVE | NOTE |
 | M.lift_doubling | d*(2S) = d*(2S+1) = 2*d*(S),   word by word | PROVED | LIVE | NOTE |
 | M.lift_form | e_3(S) = w^g * ( C + Psi(d) ),   C = the middle-band wrap carry = (e3plus - e3minus)/2 mod 2 | DERIV | LIVE | NOTE |
 | M.lift_subcase_mass2 | both odd-odd halves lifts of the same parity  =>  mass 2 | PROVED | LIVE | NOTE |
@@ -347,6 +381,7 @@
 | M.newton_e3_criterion | e_3(T) = 0  <=>  2*sigma_3(f) = f*(3*p_2 - f^2),   f = e_1(T) | PROVED | LIVE | NOTE |
 | M.no_injective_descent | every member's coarser shadow has a DOUBLED CELL -- injective states are sterile | MEASURED | LIVE | NOTE |
 | M.norm_vanishing | e(x) e(-x) = P(x^2) | PROVED | LIVE | COMMIT |
+| M.octave_recursion | absorbability at octave >= 2 forces kernel descent (pi(R k) = 0 implies x in ker Psi(pi Z)), and the absorber space is exactly the descended image q(ker Psi(pi Z)) with q(x) = Psi(Z) x / eps | THM | LIVE | NOTE |
 | M.odd_depth_theorem | v(e_1(S)) = 2k+1 with k >= 1   =>   v(e3bar(S)) <= 2k+2;   so a phase member has v(e_1) even or 1 | PROVED | LIVE | NOTE |
 | M.odd_halves_theorem | both parity halves odd is impossible unless both cocycle depths sit at an exceptional depth >= 12 after a cancellation;  hence \\|S_odd\\| is even outside that case | PROVED | LIVE | NOTE |
 | M.odd_odd_mass_law | m >= 2   <=>   \\|A\\| = \\|B\\| = 1 mod 4     (digit 1 of E_2 is C(\\|B\\|,2)) | PROVED | LIVE | NOTE |
@@ -358,6 +393,7 @@
 | M.pair_hosts | Z/16 has 16 pair-hosts (class mod 2 \\| four points), Z/32 has 32, all lifts of them;   a host is an odd set Z = X \\| {m} with gamma(z) = eta^m (z + eta^m)^2 / z, a shifted spine | PROVED | LIVE | NOTE |
 | M.pair_quarter_affine | e_3(S) = e_3(S_0) + W * z^2 * cbar_1 * F(delta)     -- exactly affine | PROVED | LIVE | NOTE |
 | M.pairfree_class_cap | pair-freeness caps every depth-t class count at 2^{kappa - t} | PROVED | LIVE | NOTE |
+| M.parity_representer | the engine at Z   <=>   there exists mu* in ker Psi^T with R^T mu* = all-ones  mod rowspace(Psi) | THM | LIVE | NOTE |
 | M.parseval_hierarchy | sum_{c odd mod 2h} \\|p_{2^a}(c)\\|^2 = (h/2)*D_a,   D_a = sum_u (m_a(u) - m_a(u + N_a/2))^2,  N_a = 2h/2^a;   D_0 = 2n,  D_1 = 2*delta | PROVED | LIVE | NOTE |
 | M.peeling | e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F) | PROVED | LIVE | COMMIT |
 | M.phase_transformed | phase  <=>  v(e3bar(T)) >= h  <=>  for every j < h, the number of triples of T whose sum mod 2h contains j BITWISE is even | PROVED | LIVE | NOTE |
@@ -367,6 +403,7 @@
 | M.psi_splitting | Psi(e_1(T)) = e_3(T) + e_1(T) e_2(S minus T)     for EVERY split | THM | LIVE | NOTE |
 | M.pure_fibre_dichotomy | v(e_1(S)) = h/2   <=>   S is a pure fibre set Pbar \\| (Pbar + h/2);   otherwise v(e_1) < h/2, the antipodal-law regime | PROVED | LIVE | NOTE |
 | M.pushdown | eps = w^{h/2} makes the Boolean ring an EXACT COMPLEX (eps^2 = 0, ker = im), so the kill is a cokernel class and pushing it down the fold is sound in one line;   depth spectrum {1:16, 2:64, 4:576} | THM | LIVE | NOTE |
+| M.quadratic_refinement | Wtilde(k XOR k') = Wtilde(k) + Wtilde(k') - 2 Wtilde(k AND k') | THM | LIVE | NOTE |
 | M.quarter_fold | over F_3:  x^h + 1 = (x^{h/2} + x^{h/4} - 1)(x^{h/2} - x^{h/4} - 1),   so p_3-membership is a QUARTER-fold with weights (1,0,1,-1) and (0,1,-1,-1) | PROVED | LIVE | NOTE |
 | M.rank_one_master | the rank-one master identity, forcing  e_1 divides e_3 | THM | LIVE | NOTE |
 | M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE | COMMIT |
@@ -406,6 +443,7 @@
 |---|---|---|---|---|
 | M.L1_law | m <= min(v(e_2(A)), v(e_2(B))) + 2      [FALSE for t >= 4] | MEASURED | REFUTED | NOTE |
 | M.dichotomy_conjecture | solvable => flattenable, at multiset scope      [FALSE] | CONJ | REFUTED | NOTE |
+| M.exit_theorem | every phase member has a fold level j >= 1 with fold^j(F) not in L_j | CONJ | SUPERSEDED | NOTE |
 | M.hadamard_cascade | the digit-sum cross term as a RING PRODUCT      [FALSE -- it is the coefficientwise MEET] | DERIV | REFUTED | NOTE |
 | M.mass_bound_76 | (\\|T\\|-2)^2 <= (9h/4)*delta      [SUPERSEDED: the factor h/4 is spurious] | DERIV | SUPERSEDED | NOTE |
 | M.mersenne_pinning | the Mersenne-pinning theorem (regime emptiness)      [FALSE AS STATED] | CONJ | REFUTED | NOTE |
@@ -531,6 +569,14 @@
 | M.kill_statement | M.certifier_law | C.augmentation, C.ultrametric | LIVE | the kill class read as a shadow says which certificate fires |
 | M.complement_dual | M.flatness_condition | C.dense_sparse_duality | LIVE | the complement identity restated on the missing set puts the target at the socle |
 | M.transport_is_frobenius | M.one_bit_ascension | C.frobenius | LIVE | the sign-word half of the same transport |
+| M.pair_equations | M.carry_free_exchange | C.pair_free | LIVE | eliminating the carry between the two node equations |
+| M.gamma_discharge | M.folded_carry_law | C.fold | LIVE | gamma folds to the half system's own gamma, so the two targets collapse to one |
+| M.carry_law_opened | M.engine_lemma | C.carry_law | LIVE | the middle band is the deep quotient of the lifted operator, so absorption becomes operator divisibility |
+| M.psi_as_coboundary_plus | M.gap_level_theorem | C.coinvariants | LIVE | the standing sector is coker c with 1-dimensional graded pieces, which is what makes the gap sequence a criterion |
+| M.gap_level_theorem | M.level_zero_closed | C.coinvariants | LIVE | level 0 is a gap by the contraction, so the criterion applies there outright |
+| M.engine_lemma | M.parity_representer | C.representer_transport | LIVE | dualising the divisibility condition turns it into the existence of a representer |
+| M.engine_lemma | M.octave_recursion | C.relative_engine, C.fold | LIVE | absorbability one octave deeper forces the kernel to descend, and the absorber space is the descended image |
+| M.quadratic_refinement | M.chirality_invisible_mod2 | C.bispectrum | LIVE | conjugation is a filtered automorphism and the graded pieces are one-dimensional, so it acts trivially on every gap coordinate |
 
 **Open questions**
 
@@ -1134,7 +1180,7 @@
 
 - **of** ['T', 'j'] → a ring element of Z[zeta_n]; its vanishing defines the family
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **99 live · 3 closed · 103 step(s) · 0 bridge(s) · 2 review(s) · 2 question(s)**
+- **101 live · 3 closed · 105 step(s) · 0 bridge(s) · 2 review(s) · 2 question(s)**
 
 **Live**
 
@@ -1152,6 +1198,7 @@
 | M.block2 | e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4 | PROVED | LIVE | NOTE |
 | M.boolean_fold_identity | e_3(X) = A(z^2) + (1+z) B(z^2)   with   A = e_3(P) + (1+w) e_2(Q) e_1(P),   B = e_1(Q) e_2(P) + (1+w) e_3(Q) | PROVED | LIVE | NOTE |
 | M.carry_formula | e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2 | PROVED | LIVE | COMMIT |
+| M.carry_free_exchange | b*c(a) + x*a*c(b) = a*b*(w + a^2 + x*b^2) | THM | LIVE | NOTE |
 | M.census_map | #{bad gamma} = \\|Phi(F_j)\\|, Phi(T) = (-1)^j e_{j+1}(T) | PROVED | LIVE | NOTE |
 | M.chebyshev_failure | phase = the failure of Chebyshev's T_3 for a sum, mod 4;   dark = the same, mod 8 | PROVED | LIVE | NOTE |
 | M.circle_records | for a union of full circles G:   e_3(G) = e_1(G) = sum_r x^r w^{h-6},   e_2(G) = sum_r x^{2r} w^{h-12};   G \\| C is phase  <=>  e_3(C) + g*(e_2(C) + 1) + E*c_1 = 0 | PROVED | LIVE | NOTE |
@@ -1210,6 +1257,7 @@
 | M.phase_transformed | phase  <=>  v(e3bar(T)) >= h  <=>  for every j < h, the number of triples of T whose sum mod 2h contains j BITWISE is even | PROVED | LIVE | NOTE |
 | M.point_theorem | an odd set with e_2 = 0 is a POINT;   hence one even point \\| an odd set is never phase at mass >= 6 | PROVED | LIVE | NOTE |
 | M.prime_choice_principle | safety(3)  <=  no phase word vanishes at ONE fixed prime ideal | PROVED | LIVE | NOTE |
+| M.psi_as_coboundary_plus | Psi = c + (e_2 + 1)*id + e_1*Frob   -- the COBOUNDARY plus two deep multipliers, both augmentation-zero on the sieve | THM | LIVE | NOTE |
 | M.psi_canonical | Psi_j = sum_{l=1}^{j} e_{j-l} * sigma_l,   sigma_l(d) = d(y^l);   at j = 3:  Psi(d) = sigma_3(d) + e_1 d^2 + e_2 d | THM | LIVE | NOTE |
 | M.psi_deepens | v(Psi(d)) >= v(d) + 1,   with gain >= min{ v(c(u)), 2^{v_2(v(d))}, v(e_2 + 1), v(e_1) + v(d) },  equality whenever the min is uniquely attained | THM | LIVE | NOTE |
 | M.psi_splitting | Psi(e_1(T)) = e_3(T) + e_1(T) e_2(S minus T)     for EVERY split | THM | LIVE | NOTE |
@@ -1355,6 +1403,8 @@
 | M.transport_is_frobenius | M.one_bit_ascension | C.frobenius | LIVE | the sign-word half of the same transport |
 | M.kill_statement | M.single_functional_is_insufficient | C.coinvariants | LIVE | the obstruction has codimension at least 2, so one linear functional cannot see it |
 | M.epsilon_certificate | M.epsilon_of_product_certificate | C.augmentation | LIVE | eps is a ring homomorphism, so the product form carries nothing new |
+| M.pair_equations | M.carry_free_exchange | C.pair_free | LIVE | eliminating the carry between the two node equations |
+| M.psi_as_coboundary_plus | M.gap_level_theorem | C.coinvariants | LIVE | the standing sector is coker c with 1-dimensional graded pieces, which is what makes the gap sequence a criterion |
 
 **Literature**
 
@@ -1498,7 +1548,7 @@
 - **NOT** NOT the rung and NOT the valuation of e_1 -- d* is a depth of the TARGET, measured from the conductor, and lifts DOUBLE it
 - definition: `WORKING` at `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 - kin: O.kill_target, O.stratum
-- **16 live · 0 closed · 14 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **18 live · 0 closed · 14 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -1508,9 +1558,11 @@
 | K.coding.deep_branch_is_polynomial | The deep branch is polynomial in the conductor, so it was enumerated COMPLETELY: 2016 members at h = 64 and 16,320 at h = 128, of which 12,288 are mixed and every one has d* <= 5 with spectrum {0,1,3,4,5}. | MEASURED | LIVE | NOTE |
 | M.born_bound_deep | d* <= 5 on every mixed deep member;  d* <= 1 with one odd circle;  spectrum {0,1,3,4,5}  (2 is impossible by the shape of V_6) | PROVED | LIVE | NOTE |
 | M.born_bound_measured | d* <= 5 on every mixed-parity (non-lift) member | MEASURED | LIVE | NOTE |
+| M.cascade_collapse | v(G_k) = 2^{v_2(Delta)} * (2^{v_2(k)} - 1) | THM | LIVE | NOTE |
 | M.crosspair_born_bound | d* = [e_0 = o_0] <= 1 on every cross-pair member | PROVED | LIVE | NOTE |
 | M.escape_digit_law | in Z[x]/(x^h + 1) with w = x - 1:  e_3(T) = sum_k a_k w^k has v_pi = min_k (k + h * v_2(a_k));   w^h = 2(1 + w^{h/2}) mod 4;   a_k = m_k + 2 m_{k+h} | PROVED | LIVE | NOTE |
 | M.integer_moment_law | escape_k = floor(P_k / 2) + P_{h+k} + L_k,   P_j = sum_{triples} C(t_1 + t_2 + t_3, j) | PROVED | LIVE | NOTE |
+| M.isosceles_bound | d* = max_x v(R k + Psi x)  satisfies  d* <= H - 3  at both conductors | MEASURED | LIVE | NOTE |
 | M.kill_depth | kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  so  d*(S) = max_b kd(b) = max{d : t in im A + (z^d)} | PROVED | LIVE | NOTE |
 | M.lift_doubling | d*(2S) = d*(2S+1) = 2*d*(S),   word by word | PROVED | LIVE | NOTE |
 | M.odd_shallow_gaps | no image element has valuation 0, 1, 3, 5 or 7 | MEASURED | LIVE | NOTE |
@@ -2084,7 +2136,7 @@
 - **NOT** NOT the family F_j, which is the SET on which e_j vanishes -- safety(j) is the assertion that F_j has no pair-free member of size >= j. And NOT the MCA/list half of the prize, which this arc does not address
 - definition: `FORMAL` at `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 - kin: O.family, O.rho_sigma, O.e_j — separation: F_j is a set of configurations; safety(j) is a predicate on the whole conductor. rho_sigma is the arithmetic residual this half leaves, a single real number, not a yes/no
-- **27 live · 4 closed · 14 step(s) · 0 bridge(s) · 0 review(s) · 4 question(s)**
+- **28 live · 5 closed · 14 step(s) · 0 bridge(s) · 0 review(s) · 4 question(s)**
 
 **Live**
 
@@ -2112,6 +2164,7 @@
 | K.complexity.the_proof_must_be_an_enumeration | The proof must be an enumeration: the <3> sampler has zero entropy and batching is provably unavailable, so soundness cannot be amplified. That is a theorem about the setting, not an apology for the method. | THM | LIVE | NOTE |
 | M.cohomological_form | R_g is a PERMUTATION MODULE for Gamma = <3>, so R_g / im(sigma_3 + 1) = F_2^{#orbits} with an element's class = its vector of ORBIT-SUMS, and #orbits = 2 log_2 g - 1.   Safety at the root = that class is nonzero | DERIV | LIVE | NOTE |
 | M.elementary_form | e_3(U) = sum_{s<h} (M_s - M_{s+h}) zeta^s,  M_u = #{triples of T summing to u mod 2h};   so  e_3(U) = 0 mod 2^k  <=>  M_s = M_{s+h} mod 2^k;   hence SAFETY(3) <=> for every pair-free T the triple-sum count M is not h-PERIODIC | THM | LIVE | NOTE |
+| M.first_fold_exit | fold(F) not in im A_{h/2}(pi S)  on every phase member  -- ONE fold, closed-form image;   the 16/64/576 spectrum is the PERSISTENCE depth (exits form intervals from the first fold) | MEASURED | LIVE | NOTE |
 | M.kill_statement | safety(3)  <=>  F not in Psi(V_S)  for every phase member,   F = (e_3)_Z / 2  mod 2 | THM | LIVE | NOTE |
 | M.prime_choice_principle | safety(3)  <=  no phase word vanishes at ONE fixed prime ideal | PROVED | LIVE | NOTE |
 | M.safety2 | e_2(T) != 0   for every T with \\|T\\| >= 2 | PROVED | LIVE | NOTE |
@@ -2125,6 +2178,7 @@
 | K.coding.archimedean_triviality_retired | The belief that archimedean bounds are trivial on the <3>-orbit is retired: the same orbit closure that makes the arithmetic route hard is what makes the growth argument work, and it yields safety at rung 2, a flatness bound and the mass-6 floor. | DERIV | REFUTED | NOTE |
 | K.coding.chain_reduced_to_G1_and_G2 | Safety(3) was reduced to two sentences about the bottom address bit -- G1 on the shallow stratum and G2 on the odd-odd one -- with the deep stratum proved. That reduction is superseded: sections 77-79 prove safety(3) without settling either. | DERIV | SUPERSEDED | NOTE |
 | K.coding.no_lane_had_a_complete_chain | At the section-53 audit no lane of the corpus -- O026, SAFETY, THE_PROOF/CHAIN -- had a complete chain, and a counterexample to safety(3) had to have v(e_1(S)) in {1,2} with its fibre representative determined by a core whose halves are proportional. | DERIV | SUPERSEDED | NOTE |
+| M.exit_theorem | every phase member has a fold level j >= 1 with fold^j(F) not in L_j | CONJ | SUPERSEDED | NOTE |
 | M.single_functional_is_insufficient | no single functional can certify: the obstruction has codimension >= 2;  and no certificate exists at a non-unit node, where L is injective;  digit_j alone and digit_{h/2} alone are both insufficient | THM | TERMINAL | NOTE |
 
 **Derivation steps**
@@ -2223,7 +2277,7 @@
 - **NOT** NOT the shadow, which is the support; and NOT a symmetry -- the corpus places TIV's seat here, in the datum quantified over, not in any group acting on the shadow
 - definition: `FORMAL` at `c426586` SAFETY.md
 - kin: O.shadow, O.TIV, O.Psi
-- **7 live · 0 closed · 13 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **7 live · 0 closed · 14 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -2254,6 +2308,7 @@
 | M.kill_statement | M.certifier_law | C.augmentation, C.ultrametric | LIVE | the kill class read as a shadow says which certificate fires |
 | M.transport_is_frobenius | M.one_bit_ascension | C.frobenius | LIVE | the sign-word half of the same transport |
 | M.kill_statement | M.single_functional_is_insufficient | C.coinvariants | LIVE | the obstruction has codimension at least 2, so one linear functional cannot see it |
+| M.gamma_discharge | M.folded_carry_law | C.fold | LIVE | gamma folds to the half system's own gamma, so the two targets collapse to one |
 
 **Not read yet** — 94 mention(s) of 'sign word b', 'sign word', 'sign_word' across 41 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -2278,13 +2333,14 @@
 - **NOT** NOT the crossing carry gamma of the square-zero extension, though both are written gamma -- the spine defect is a function of one record, the crossing carry a function of a lift. And NOT the Witt cocycle w, which is 3-adic
 - definition: `FORMAL` at `c426586` THE_BOOLEAN_CHART.md
 - kin: O.crossing_carry, O.e_j — separation: three objects in this corpus are called a carry or defect: the spine defect gamma(x) (one record), the crossing carry gamma(g) (a lift, 2-adic), and the Frobenius carry w (3-adic)
-- **8 live · 0 closed · 8 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **9 live · 0 closed · 9 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | M.E_and_N_laws | gamma(a)_e * N = P^2 gamma'(P) + w' N_A + w'^2 Q^2 gamma'(Q) + w'(P+Q) c'(Q);   gamma(a)_o * N = c'(N_A) + c'(Q) c'(a') + w' a' sigma_3'(Q);   hence  v'(gamma(a)_o) >= v'(a'a'') + 1 | PROVED | LIVE | NOTE |
+| M.carry_free_exchange | b*c(a) + x*a*c(b) = a*b*(w + a^2 + x*b^2) | THM | LIVE | NOTE |
 | M.digit_law | gamma(a)_o = [nu even] * w'^{nu+1}   mod w'^{nu+2},   nu = v'(a'a'') | PROVED | LIVE | NOTE |
 | M.generic_born_bound | halves of even size with v(e_1(A)), v(e_1(B)) >= 2   =>   v(e3bar(T)) <= h+5 | PROVED | LIVE | NOTE |
 | M.harmonic_form | with a = (P,Q), P = a'+a'', N = P^2 + w'Q^2:   gamma(a)_e = N + [P sigma_3'(P) + w' sigma_3'(Q)(P + y'Q)]/N,   gamma(a)_o = [Q sigma_3'(P) + P sigma_3'(Q) + w'(P+Q) sigma_3'(Q)]/N,   e_2(A) = (E_2' + a'a'',  a'a'') | PROVED | LIVE | NOTE |
@@ -2305,6 +2361,7 @@
 | M.digit_law+M.L2_theorem | M.L1_law | C.ultrametric, C.carry_law | REFUTED | the depth laws suggested L1 and it holds for t <= 3; the deep case is FALSE -- section 18's counterexample satisfies section 17's necessary conditions exactly, so this step never had the strength it looked to have |
 | M.digit_law | M.L1_shallow | C.ultrametric | LIVE | finite at conductor 8; the shallow case survives the refutation of the deep one |
 | M.odd_depth_theorem | M.antipodal_law | C.ultrametric | LIVE | the odd-depth theorem proves half of the law; the rest is measured with a proved descent |
+| M.pair_equations | M.carry_free_exchange | C.pair_free | LIVE | eliminating the carry between the two node equations |
 
 **Not read yet** — 11 mention(s) of 'spine defect gamma(x) = x^2 + sigma_3(x)/x', 'spine defect', 'spine_defect' across 1 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -2476,7 +2533,7 @@
 
 ten graded ways a thing can be missing -- refuted, not-posable, refused at typing, not invoked, not supplied -- each with attested exemplars, so 'we do not have it' is never one undifferentiated verdict
 
-- **8 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **9 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -2485,6 +2542,7 @@ ten graded ways a thing can be missing -- refuted, not-posable, refused at typin
 | K.coding.a_vacuous_kill_is_worse_than_none | If the even-split law holds then the minority count is never odd, so the whole odd half of the minority-count induction is empty and a banked kill becomes true but VACUOUS. The law halves a quantifier and re-prices a kill; it does not move the frontier. | DERIV | LIVE | NOTE |
 | K.coding.certificate_blindness_is_correct | The certificate's blindness within an isometry orbit is correct, not a gap: darkness is constant on orbits, so a certificate need not distinguish within one. (ONE OCTAVE) has no known blind spot that matters. | DERIV | LIVE | NOTE |
 | K.coding.identities_pin_but_never_refute | Identities pin but never refute: a derivation that only re-expresses the equation can never close it. With Galois equivariance and matchability parity this is one of three filters any candidate proof must pass. | THM | LIVE | NOTE |
+| K.coding.no_fixed_functional_carries_the_engine | Formula-guessing is closed: minimal representers are usually one gap coordinate but its location is state-determined, ten structured families all reach at most 80 of 390, and every single-level functional fails. The proof must be transport or pairing-nondegeneracy. | MEASURED | LIVE | NOTE |
 | K.coding.olane_tiv_is_not_the_corpus_tiv | The O lane's antipode symmetry is NOT the corpus's TIV. The normative statement puts TIV's seat in the sign word -- the datum quantified over -- while the O lane's object is a symmetry of the shadow; no identification is established. | PROVED | LIVE | NOTE |
 | K.coding.retired_routes_are_recorded_not_deleted | The normative document keeps a do-not-redo list of retired routes with the reason for each -- false, vacuous, codimension too low, injective at the wrong node, or provably unavailable -- rather than deleting them. | PROVED | LIVE | NOTE |
 | K.coding.superseded_is_not_wrong | Superseded is not wrong: the second-tier results were proved and their COVERAGE stands; what changed is that a later, shorter instrument reaches the same ground. Eighteen such findings are filed by the link they serve, each with a verdict. | PROVED | LIVE | NOTE |
@@ -2751,13 +2809,19 @@ the sum-of-coefficients functional. The phase forces eps(e_1) + eps(e_2) = 1 so 
 
 Shat(j) Shat(k) conj(Shat(j+k)) is rotation- and <3>-invariant and its imaginary part negates exactly under the antipode -- the only instrument in the corpus that sees chirality, and it sees it only as a RELATIVE sign, which any unordered signature destroys
 
-- **1 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **1 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.coding.the_antipode_is_invisible_to_even_invariants | No instrument in the radial chart can see the antipode: every isometry-invariant function is even while the antipode class is odd, det mod 2 is permutation-invariant so no determinantal certificate sees it, and valuations are automorphism-invariant. | PROVED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.quadratic_refinement | M.chirality_invisible_mod2 | C.bispectrum | LIVE | conjugation is a filtered automorphism and the graded pieces are one-dimensional, so it acts trivially on every gap coordinate |
 
 **Not read yet** — 19 mention(s) of 'bispectrum as the angular chart', 'bispectrum' across 9 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -2903,7 +2967,7 @@ orthogonality of the canonical embedding plus AM-GM bounds the ideal-lattice min
 
 splitting multiplicities m_r = 2m'_r + delta_r makes the fold a half-adder: the odd multiplicities ARE the carry bits and the level vector transforms by upsample-then-filter
 
-- **1 live · 0 closed · 9 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **1 live · 0 closed · 10 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -2924,6 +2988,7 @@ splitting multiplicities m_r = 2m'_r + delta_r makes the fold a half-adder: the 
 | M.digit_law+M.L2_theorem | M.L1_law | C.ultrametric, C.carry_law | REFUTED | the depth laws suggested L1 and it holds for t <= 3; the deep case is FALSE -- section 18's counterexample satisfies section 17's necessary conditions exactly, so this step never had the strength it looked to have |
 | M.boolean_fold_identity | M.record_vector_fold | C.fold, C.carry_law | LIVE | running the fold on the whole record vector rather than on e_3 alone |
 | M.digit_lemma | M.two_digit_affine_system | C.carry_law | LIVE | the digit lemma is what identifies the affine system's target as the final carry term |
+| M.carry_law_opened | M.engine_lemma | C.carry_law | LIVE | the middle band is the deep quotient of the lifted operator, so absorption becomes operator divisibility |
 
 **Not read yet** — 59 mention(s) of 'carry law / half-adder', 'carry law', 'carry_law' across 28 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -3052,7 +3117,7 @@ for a unit f, r(f) = F(f)(1 + f^{sigma_3 - 3}); sigma_3 - 3 kills x and sends 1 
 
 R_n/Im(1 + sigma_3) is F_2 on the circles, and the map pi is weight parity on each circle; because the orbits are independent coordinates, windings never cancel across circles
 
-- **5 live · 0 closed · 22 step(s) · 2 bridge(s) · 0 review(s) · 0 question(s)**
+- **5 live · 0 closed · 24 step(s) · 2 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -3090,6 +3155,8 @@ R_n/Im(1 + sigma_3) is F_2 on the circles, and the map pi is weight parity on ea
 | M.psi_canonical | M.fiber_law | C.coinvariants | LIVE | F_2-linearity of Psi in the new-bit vector makes every fibre empty or a coset |
 | M.psi_canonical | M.kernel_window | C.coinvariants | LIVE | the kernel of the operator, described exactly |
 | M.kill_statement | M.single_functional_is_insufficient | C.coinvariants | LIVE | the obstruction has codimension at least 2, so one linear functional cannot see it |
+| M.psi_as_coboundary_plus | M.gap_level_theorem | C.coinvariants | LIVE | the standing sector is coker c with 1-dimensional graded pieces, which is what makes the gap sequence a criterion |
+| M.gap_level_theorem | M.level_zero_closed | C.coinvariants | LIVE | level 0 is a gap by the contraction, so the criterion applies there outright |
 
 **Bridges**
 
@@ -3491,7 +3558,7 @@ before promoting a measured law, search exactly what it forbids and price the co
 
 pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is also the q-adic tree
 
-- **6 live · 0 closed · 11 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **6 live · 0 closed · 13 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -3519,6 +3586,14 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 | M.boolean_fold_identity | M.record_vector_fold | C.fold, C.carry_law | LIVE | running the fold on the whole record vector rather than on e_3 alone |
 | M.fold_AIR | M.sextic_kill_target | C.fold | LIVE | expanding the AIR at the sixth record gives the kill target as one sextic |
 | M.pair_equations | M.lift_form | C.fold | LIVE | revealing one address bit per point adds exactly one equation in the ideal (w^g) |
+| M.gamma_discharge | M.folded_carry_law | C.fold | LIVE | gamma folds to the half system's own gamma, so the two targets collapse to one |
+| M.engine_lemma | M.octave_recursion | C.relative_engine, C.fold | LIVE | absorbability one octave deeper forces the kernel to descend, and the absorber space is the descended image |
+
+**Bridges**
+
+| id | type | domains | what crosses | fence |
+|---|---|---|---|---|
+| B.coding.physics.music_dictionary | ANALOGY | D.coding ↔ D.physics | the trigonometric Klein group as an involution inventory -- antipode = antiphase, conjugate = same cosine, supplement = same sine with the quarter-turns as fixed points; the octave is the fold, persistence is octaves of audibility, and the sampler's harmonic lattice misses exactly the antiphase, a dyadic Pythagorean comma. The domain is a self-dual Dirac comb and the two-digit system is a CIC decimation chain | DECORATION. Barred from every proof path: it is a naming scheme that made the antiphase datum easy to point at, and nothing in it is load-bearing. Its one testable reading -- that the sought invariant is the antiphase datum the harmonics cannot reach -- restates the open problem rather than constraining it |
 
 **Not read yet** — 8307 mention(s) of 'fold' across 1469 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -4361,7 +4436,7 @@ the pencils whose bad set is read off a single symmetric function of the complem
 
 an explicit check that a borrowed name denotes the same object; three things called 'norm residue' turned out to be three distinct objects
 
-- **12 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **13 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -4369,6 +4444,7 @@ an explicit check that a borrowed name denotes the same object; three things cal
 |---|---|---|---|---|
 | K.coding.chirality_was_the_seventh_duplication | The O lane's chirality result re-derived a banked S-lane theorem: the doublet/orbit-count difference IS chirality, which S059 already banks. It was the session's seventh duplication and was caught only when the word was first grepped. | PROVED | LIVE | NOTE |
 | K.coding.corrections_are_forward_linked | The corrections ledger is forward-linked: each entry names what it invalidates, so a reader arriving at a superseded statement is carried to its correction rather than left to notice. Sixteen corrections are filed this way. | PROVED | LIVE | NOTE |
+| K.coding.enumerate_kernels_never_sample_bases | A method rule, paid for: enumerate kernels, never sample bases for universal claims. A basis-sampling artifact produced a false avoidance law, and with it three further results were killed and owned in the same round. | PROVED | LIVE | NOTE |
 | K.coding.fifth_family_agrees_across_classifications | The misaligned members at h = 64 ARE the fifth family found by the parity classification: two independent routes -- the parity classification and the antipodal fold -- agree on the one object born at that conductor. | MEASURED | LIVE | NOTE |
 | K.coding.identities_pin_but_never_refute | Identities pin but never refute: a derivation that only re-expresses the equation can never close it. With Galois equivariance and matchability parity this is one of three filters any candidate proof must pass. | THM | LIVE | NOTE |
 | K.coding.olane_tiv_is_not_the_corpus_tiv | The O lane's antipode symmetry is NOT the corpus's TIV. The normative statement puts TIV's seat in the sign word -- the datum quantified over -- while the O lane's object is a symmetry of the shadow; no identification is established. | PROVED | LIVE | NOTE |
@@ -4460,7 +4536,7 @@ the line at which each cell is expected to be hit once; it predicts the bad n an
 
 excluding configurations that are unions of antipodal pairs; the removal of the kernel that satisfies every odd pencil automatically
 
-- **8 live · 0 closed · 18 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **8 live · 0 closed · 19 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -4497,6 +4573,7 @@ excluding configurations that are unions of antipodal pairs; the removal of the 
 | M.localization_theorem+M.pairfree_class_cap | M.even_split_law_parity | C.anf_transform, C.pair_free | LIVE | the digit system plus the depth-t cap forces the law at mass 14 (0 of 12), though not at masses 6 and 10 |
 | M.psi_canonical | M.psi_splitting | C.pair_free | LIVE | splitting a set and counting triples, in the operator's own form |
 | M.ruler_identity | M.master_split_equation | C.pair_free | LIVE | the phase law written for a base plus a cherry |
+| M.pair_equations | M.carry_free_exchange | C.pair_free | LIVE | eliminating the carry between the two node equations |
 
 **Not read yet** — 173 mention(s) of 'pair-freeness', 'pair free', 'pair_free' across 96 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -4661,6 +4738,33 @@ epsilon = w^{h/2} makes the Boolean ring an EXACT complex (epsilon^2 = 0, ker = 
 | 1 | notes/PRIZE_PROOF_S058_20260830.md |
 | 1 | notes/PRIZE_PROOF_ROUND676_20260829.md |
 
+## `C.quadrature_tower` — the quadrature tower
+
+each finer mod-2^k ledger's invariance analysis is the same two-digit problem one layer up, so the ledgers are self-similar and the invariant sought is the tower's LIMIT rather than any one layer's functional
+
+- **1 live · 0 closed · 0 step(s) · 2 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.the_ledgers_are_self_similar | The quadrature ledgers are self-similar: each finer ledger's invariance analysis is the same two-digit problem one layer up, so refinements recur forever and the invariant sought is the tower's LIMIT rather than any one layer's functional. | MEASURED | LIVE | NOTE |
+
+**Bridges**
+
+| id | type | domains | what crosses | fence |
+|---|---|---|---|---|
+| B.coding.physics.music_dictionary | ANALOGY | D.coding ↔ D.physics | the trigonometric Klein group as an involution inventory -- antipode = antiphase, conjugate = same cosine, supplement = same sine with the quarter-turns as fixed points; the octave is the fold, persistence is octaves of audibility, and the sampler's harmonic lattice misses exactly the antiphase, a dyadic Pythagorean comma. The domain is a self-dual Dirac comb and the two-digit system is a CIC decimation chain | DECORATION. Barred from every proof path: it is a naming scheme that made the antiphase datum easy to point at, and nothing in it is load-bearing. Its one testable reading -- that the sought invariant is the antiphase datum the harmonics cannot reach -- restates the open problem rather than constraining it |
+| B.coding.quantum.carry_is_entanglement | SHARED-MECHANISM | D.coding ↔ D.quantum | entanglement is the carry: the exact Pauli-group extension 0 -> Z/4 -> P -> F_2^{2n} -> 0 has the quadrature tower as its phases and the symplectic form as its commutator, which is the frame the earlier Arf flag was reaching for. Words are Slater states, e_j is the j-particle amplitude, and set-land is Pauli exclusion | a frame, not an import: the extension is exact and the dictionary is term-for-term, but no quantum theorem is used to prove anything here and the corresponding mod-4 invariant was measured and found NOT to be an invariant (about 53/47 on the open set, owned) |
+
+**Not read yet** — 4 mention(s) of 'quadrature tower', 'quadrature_tower' across 3 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 2 | notes/PRIZE_PROOF_S055_20260830.md |
+| 1 | notes/SYNTHESIS_THE_ONE_KERNEL_20260830.md |
+| 1 | notes/PRIZE_PROOF_S057_20260830.md |
+
 ## `C.radical_law` — the radical law
 
 the kernel of vanishing sums at order n reduces to the squarefree radical: K(mu_n) = K(mu_rad)^{n/rad}
@@ -4725,6 +4829,27 @@ the inverse-set identity applied to T itself, giving e_{m-j} in terms of e_j and
 | 6 | notes/pantheon_brainstorm.md |
 | 6 | notes/PRIZE_PROOF_ROUND543_20260826.md |
 
+## `C.relative_engine` — the relative band engine
+
+absorbability at octave >= 2 forces kernel descent, and the absorber space is the DESCENDED IMAGE of the half system -- so the second octave is the first-octave problem of the RELATIVE operator, not of the half system. The engine is a tower of relative band operators, one per octave, same shape, twisted data
+
+- **0 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.engine_lemma | M.octave_recursion | C.relative_engine, C.fold | LIVE | absorbability one octave deeper forces the kernel to descend, and the absorber space is the descended image |
+
+**Not read yet** — 6 mention(s) of 'relative band engine', 'relative engine', 'relative_engine' across 4 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 2 | notes/PRIZE_PROOF_S056_20260830.md |
+| 2 | SAFETY.md |
+| 1 | notes/PRIZE_PROOF_S059_20260830.md |
+| 1 | notes/PRIZE_PROOF_S058_20260830.md |
+
 ## `C.rem` — the Random Energy Model
 
 Derrida's REM; the residual read as a frozen spin glass, where the extremal is a condensate rather than a typical configuration
@@ -4760,6 +4885,33 @@ Derrida's REM; the residual read as a frozen spin glass, where the extremal is a
 | 4 | notes/general_crystal_theorems_G1-G4.md |
 | 4 | notes/PRIZE_PROOF_ROUND138_20260816.md |
 | 3 | notes/reproduce.py |
+
+## `C.representer_transport` — the representer, and transport as the step
+
+the engine at a state is equivalent to the existence of a dual vector mu* in ker Psi^T with R^T mu* congruent to the all-ones vector modulo the rowspace -- so the proof target is a CONSTRUCTION, and no coarse symmetry class of states suffices; the step is transporting the representer down the tower
+
+- **2 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.no_fixed_functional_carries_the_engine | Formula-guessing is closed: minimal representers are usually one gap coordinate but its location is state-determined, ten structured families all reach at most 80 of 390, and every single-level functional fails. The proof must be transport or pairing-nondegeneracy. | MEASURED | LIVE | NOTE |
+| K.coding.the_ledgers_are_self_similar | The quadrature ledgers are self-similar: each finer ledger's invariance analysis is the same two-digit problem one layer up, so refinements recur forever and the invariant sought is the tower's LIMIT rather than any one layer's functional. | MEASURED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.engine_lemma | M.parity_representer | C.representer_transport | LIVE | dualising the divisibility condition turns it into the existence of a representer |
+
+**Not read yet** — 3 mention(s) of 'representer, and transport as the step', 'representer transport', 'representer_transport' across 3 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 1 | notes/PRIZE_PROOF_S055_20260830.md |
+| 1 | notes/PRIZE_PROOF_S052_20260830.md |
+| 1 | notes/PRIZE_PROOF_S049_20260830.md |
 
 ## `C.resonance` — 3-to-3 resonances
 
@@ -4801,7 +4953,7 @@ the physical reading: paucity of resonant triples for free particles with quadra
 
 keeping retractions as a numbered standing list rather than as edits, so the count of what was withdrawn is itself visible
 
-- **11 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **12 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -4810,6 +4962,7 @@ keeping retractions as a numbered standing list rather than as edits, so the cou
 | K.coding.a_vacuous_kill_is_worse_than_none | If the even-split law holds then the minority count is never odd, so the whole odd half of the minority-count induction is empty and a banked kill becomes true but VACUOUS. The law halves a quantifier and re-prices a kill; it does not move the frontier. | DERIV | LIVE | NOTE |
 | K.coding.chirality_was_the_seventh_duplication | The O lane's chirality result re-derived a banked S-lane theorem: the doublet/orbit-count difference IS chirality, which S059 already banks. It was the session's seventh duplication and was caught only when the word was first grepped. | PROVED | LIVE | NOTE |
 | K.coding.corrections_are_forward_linked | The corrections ledger is forward-linked: each entry names what it invalidates, so a reader arriving at a superseded statement is carried to its correction rather than left to notice. Sixteen corrections are filed this way. | PROVED | LIVE | NOTE |
+| K.coding.enumerate_kernels_never_sample_bases | A method rule, paid for: enumerate kernels, never sample bases for universal claims. A basis-sampling artifact produced a false avoidance law, and with it three further results were killed and owned in the same round. | PROVED | LIVE | NOTE |
 | K.coding.re_derivation_is_the_cross_validation | The arc derived each core object four to six times in different vocabularies, and this is the corpus's main cross-validation mechanism, not redundancy to prune: where two derivations disagreed, a bug was found. | PROVED | LIVE | NOTE |
 | K.coding.retired_routes_are_recorded_not_deleted | The normative document keeps a do-not-redo list of retired routes with the reason for each -- false, vacuous, codimension too low, injective at the wrong node, or provably unavailable -- rather than deleting them. | PROVED | LIVE | NOTE |
 | K.coding.superseded_is_not_wrong | Superseded is not wrong: the second-tier results were proved and their COVERAGE stands; what changed is that a later, shorter instrument reaches the same ground. Eighteen such findings are filed by the link they serve, each with a verdict. | PROVED | LIVE | NOTE |
@@ -5285,13 +5438,19 @@ two objects certified by one witness differ by a codeword with more zeros than i
 
 quotienting a symplectic space by a group action with a moment map; the fold is reduction by Z/2 with frequency parity as the moment map
 
-- **0 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **0 live · 0 closed · 1 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Derivation steps**
 
 | from | to | via | standing | verified |
 |---|---|---|---|---|
 | M.fold_is_symplectic_reduction | M.fold_is_quotient_schedule | C.symplectic_reduction | LIVE | reduction by Z/2 is the quotient taken at each level |
+
+**Bridges**
+
+| id | type | domains | what crosses | fence |
+|---|---|---|---|---|
+| B.coding.quantum.carry_is_entanglement | SHARED-MECHANISM | D.coding ↔ D.quantum | entanglement is the carry: the exact Pauli-group extension 0 -> Z/4 -> P -> F_2^{2n} -> 0 has the quadrature tower as its phases and the symplectic form as its commutator, which is the frame the earlier Arf flag was reaching for. Words are Slater states, e_j is the j-particle amplitude, and set-land is Pauli exclusion | a frame, not an import: the extension is exact and the dictionary is term-for-term, but no quantum theorem is used to prove anything here and the corresponding mod-4 invariant was measured and found NOT to be an invariant (about 53/47 on the open set, owned) |
 
 **Not read yet** — 13 mention(s) of 'linear symplectic reduction', 'symplectic reduction', 'symplectic_reduction' across 3 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 

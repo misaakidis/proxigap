@@ -414,6 +414,42 @@ e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/
   - [M.norm_step_is_fermat] via C.graeffe → [M.graeffe] via C.graeffe,C.frobenius → [M.half_adder] via C.carry_law,C.frobenius
 - `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
 
+### `M.carry_free_exchange`
+
+```
+b*c(a) + x*a*c(b) = a*b*(w + a^2 + x*b^2)
+```
+- IDENTITY, THM
+- holds when: the carry-free elimination of the node system; verified on all 656 census children
+- regimes: G.smooth
+- verified: [T] -- verified on all 656
+- derivations: 2 path(s), **1 independent**
+  - [M.rung_split] via C.pair_free → [M.pair_equations] via C.pair_free
+  - [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.pair_equations] via C.pair_free
+- `c426586` SAFETY.md
+
+### `M.carry_law_opened`
+
+```
+fold(Q) = Q_2' + T_2(beta) + R*beta     -- second band + pair layer + middle band
+```
+- IDENTITY, THM
+- holds when: explicit and asserted. Fibre structure measured: at most 2 classes per fibre, split exactly by top-bit parity (44/44), 0 never attained, and split iff gamma' = 0 (the exchange law, 108/108)
+- regimes: G.smooth
+- verified: [T] explicit and asserted; the slotwise congruence guess made alongside it is false and is owned
+- `c426586` SAFETY.md
+
+### `M.cascade_collapse`
+
+```
+v(G_k) = 2^{v_2(Delta)} * (2^{v_2(k)} - 1)
+```
+- IDENTITY, THM
+- holds when: break depths are 2-powers by LTE; cascades sit on one level, form twist-matched arithmetic progressions, and collapse MULTIPLICATIVELY into one pair times transparent factors
+- regimes: G.smooth
+- verified: [T]
+- `c426586` SAFETY.md
+
 ### `M.census_accounting`
 
 ```
@@ -504,6 +540,19 @@ phase = the failure of Chebyshev's T_3 for a sum, mod 4;   dark = the same, mod 
 - regimes: G.smooth
 - verified: section 43, proved; harness experiments/o026am_two_rung_law.py
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.chirality_invisible_mod2`
+
+```
+the tripling flow is ACHIRAL and its orbits are chiral-paired except in the deepest two shells;   conjugation acts trivially on every gap coordinate, so chirality is invisible mod 2
+```
+- EQUATION, THM
+- holds when: 2498/2498. The real orbits are the quarter-turn region -- the poles at plus and minus i
+- regimes: G.smooth
+- verified: [T], 2498/2498; conjugation is a filtered automorphism and the graded pieces are 1-dimensional
+- derivations: 1 path(s), **1 independent**
+  - [M.quadratic_refinement] via C.bispectrum
+- `c426586` SAFETY.md
 
 ### `M.circle_carry`
 
@@ -893,6 +942,17 @@ e_j(T) = C(m, j) mod q, for EVERY T
   - [M.ord_u] via C.kummer → [M.engine+M.kummer_mask] via C.kummer
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.dihedral_band_laws`
+
+```
+under reflection the bands swap 0 <-> 2 off the DC class and TWIST 1 <-> 2 on it;  columns are rho-equivariant, so reflection plus translations act dihedrally on the engine
+```
+- EQUATION, THM
+- holds when: 166/166 exact. The middle band is the mod-2 WINDING COCYCLE (Dedekind sawtooth adjacency)
+- regimes: G.smooth
+- verified: [T], 166/166 exact; the engine base is proved by complete enumeration at H = 4 and H = 8
+- `c426586` SAFETY.md
+
 ### `M.dirt_bound`
 
 ```
@@ -1029,6 +1089,19 @@ Ebar_j = sum_r C(m-r, j-r) h_r,  h_r = e_r({phi_c}^{mu_c})
 - verified: verified 15000/15000
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.engine_lemma`
+
+```
+in the doubled-conductor chart, for k in ker Psi:  Psihat(khat) = eps * R k   exactly;   and absorption collapses to   R k in im Psi  <=>  Psihat khat in eps * im Psihat
+```
+- IDENTITY, THM
+- holds when: the middle-band map is the deep quotient of the lifted operator -- one-more-carry as OPERATOR DIVISIBILITY. The odd-kernel law holds iff mult <= 2 AND Q' in im Psi (3104 odd vectors, zero violations; all three other hypothesis classes violate)
+- regimes: G.smooth
+- verified: [T]; hypotheses isolated by exhaustive off-census measurement
+- derivations: 1 path(s), **1 independent**
+  - [M.carry_law_opened] via C.carry_law
+- `c426586` SAFETY.md
+
 ### `M.eps_mca_alphabet_invariant`
 
 ```
@@ -1160,6 +1233,17 @@ Exc <= 512 n^{11/3} + O(n^2),  n >= 1024
   - [M.voloch_is_corvaja_zannier] via C.incidence
 - `0f598708` notes/GAP_LEDGER.md
 
+### `M.exit_theorem` — **SUPERSEDED**
+
+```
+every phase member has a fold level j >= 1 with fold^j(F) not in L_j
+```
+- EQUATION, CONJ
+- holds when: the kill class's first odd digit lands outside the collapsed image; Tate form F not in im(A) + im(1+iota). Measured exits 576 / 64 / 16 at h = 32
+- regimes: G.smooth
+- verified: measured at h = 32; superseded by the one-level form
+- `c426586` SAFETY.md
+
 ### `M.exotic_dichotomy`
 
 ```
@@ -1231,6 +1315,17 @@ log2 p >= E + X_extremal + log2(1 + N_0) ~ 254.63 at N_0 = 3
 - derivations: 1 path(s), **1 independent**
   - [M.budget] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
+
+### `M.first_fold_exit`
+
+```
+fold(F) not in im A_{h/2}(pi S)  on every phase member  -- ONE fold, closed-form image;   the 16/64/576 spectrum is the PERSISTENCE depth (exits form intervals from the first fold)
+```
+- EQUATION, MEASURED
+- holds when: all 700 members at three conductors, plus 2016/2016 out-of-census spine members at h = 64. Persistence 1 = the 16 mass-10 spine members, 2 = 64 = 48 mass-18 + 16 mass-26, 4 = 576 including all 16 mass-6
+- regimes: G.smooth
+- verified: [M] on all 700 members at three conductors and 2016/2016 out-of-census spine members at h = 64
+- `c426586` SAFETY.md
 
 ### `M.five_five_relation`
 
@@ -1376,8 +1471,9 @@ for every phase member,  fold(Q) not in im(fold(A))
 - holds when: after ONE fold gamma is gone -- fold^j(gamma) is in im(fold^j A) for every member and every j >= 1 -- so the two targets collapse to one. Measured equivalent to safety(3) on the whole known habitat
 - regimes: G.smooth
 - verified: [M] on the whole known habitat; the two targets' fold-depths are equal member by member
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **2 independent**
   - [M.digit_lemma] via C.carry_law → [M.two_digit_affine_system] via C.pushdown
+  - [M.gamma_discharge] via C.fold
 - `c426586` SAFETY.md
 
 ### `M.four_ceilings`
@@ -1430,6 +1526,17 @@ on p_2(U) = 0:  3 e_3(U) = sigma_3(e_1 U) + e_1(U)^3/2,  and with e_1(U) = (1+i)
   - [M.newton_e3_criterion] via C.f9_leaf_collapse
 - `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
 
+### `M.gamma_discharge`
+
+```
+fold(gamma) = gamma'(pi S)
+```
+- IDENTITY, THM
+- holds when: three lines, zero failures on 700 members and 2462 random all-even multisets. With the gamma-lemma this makes the exit equivalent to the folded carry law
+- regimes: G.smooth
+- verified: [T], three lines plus zero failures
+- `c426586` SAFETY.md
+
 ### `M.gamma_is_w_over_n`
 
 ```
@@ -1440,6 +1547,19 @@ gamma = w/n, so w = 2 is the STRONGEST end
 - regimes: G.general
 - verified: harith track
 - `e2648b97` corpus/views/ATLAS.md
+
+### `M.gap_level_theorem`
+
+```
+v(R k) in G(Z)   =>   [R k] != 0
+```
+- EQUATION, THM
+- holds when: G(Z) = coker Psi read as a gap sequence, the class space having 1-dimensional graded pieces. Closes 210,336 of 276,384 odd kernel vectors -- 76% -- by theorem rather than by search
+- regimes: G.smooth
+- verified: [T]; the level functionals are the up-set winding parities, verified 276,384/276,384 at d = 1
+- derivations: 1 path(s), **1 independent**
+  - [M.psi_as_coboundary_plus] via C.coinvariants
+- `c426586` SAFETY.md
 
 ### `M.gauss_periods_are_eigenvalues`
 
@@ -1763,6 +1883,17 @@ darkness is invariant under the full isometry group Z/h semidirect (Z/h)^x;   t(
 - verified: measured 656/656; harnesses experiments/o013, o022-o024
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.isosceles_bound`
+
+```
+d* = max_x v(R k + Psi x)  satisfies  d* <= H - 3  at both conductors
+```
+- INEQUALITY, MEASURED
+- holds when: the quantitative engine conjecture: the obstruction never sinks into the last two ruler levels. The break is at leading order for 100% at H = 4 and 87% at H = 8
+- regimes: G.smooth
+- verified: [M] at H = 4 and H = 8
+- `c426586` SAFETY.md
+
 ### `M.johnson_nonvacuous`
 
 ```
@@ -1989,6 +2120,19 @@ phase at conductor 2h  <=>  A = B = 0  mod w^{h/2}   -- two record conditions ON
 - derivations: 1 path(s), **1 independent**
   - [M.boolean_fold_identity] via C.fold
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.level_zero_closed`
+
+```
+digit_0(R k) = <rho, k>,   so the engine holds for every k with <rho, k> = 1
+```
+- IDENTITY, THM
+- holds when: 0 is always a gap, by the contraction. 46% of odd cases at H = 8; the open set is exactly the odd k orthogonal to rho
+- regimes: G.smooth
+- verified: [T]
+- derivations: 1 path(s), **1 independent**
+  - [M.psi_as_coboundary_plus] via C.coinvariants → [M.gap_level_theorem] via C.coinvariants
+- `c426586` SAFETY.md
 
 ### `M.lift_doubling`
 
@@ -2373,6 +2517,19 @@ n_max / n_clean ~ A log2 Q / (2 H(1-rho) Q) = 1.99 at the instance; band empty o
   - [M.distinct_value_growth] via C.entropy_census → [M.census_exponent+M.ladder_exponent] via C.entropy_census
 - `36d27bc7` notes/PRIZE_PROOF_ROUND424_20260820.md
 
+### `M.octave_recursion`
+
+```
+absorbability at octave >= 2 forces kernel descent (pi(R k) = 0 implies x in ker Psi(pi Z)), and the absorber space is exactly the descended image q(ker Psi(pi Z)) with q(x) = Psi(Z) x / eps
+```
+- RECURRENCE, THM
+- holds when: measured: the second-octave obstruction quotient descends NONZERO to the half cokernel (28,672/28,672) while the transported class is zero there always -- the transported object is new; and q(ker) is not contained in im on all but 24 of 344 states
+- regimes: G.smooth
+- verified: [T] for the descent; [M] for the second-octave measurements
+- derivations: 1 path(s), **1 independent**
+  - [M.carry_law_opened] via C.carry_law → [M.engine_lemma] via C.relative_engine,C.fold
+- `c426586` SAFETY.md
+
 ### `M.odd_depth_theorem`
 
 ```
@@ -2585,6 +2742,19 @@ pair-freeness caps every depth-t class count at 2^{kappa - t}
 - verified: [T], one line
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.parity_representer`
+
+```
+the engine at Z   <=>   there exists mu* in ker Psi^T with R^T mu* = all-ones  mod rowspace(Psi)
+```
+- EQUATION, THM
+- holds when: the proof target is therefore a CONSTRUCTION. Census: mu = 0 on even-only-kernel states; a uniform detector reaches about 50%; <3>-orbit-constant on 65 of 82 and ruler-shell-constant on 60 of 82; hard states exist (all-unit-shell supports)
+- regimes: G.smooth
+- verified: [T]; the census of representers is measured on 82 states
+- derivations: 1 path(s), **1 independent**
+  - [M.carry_law_opened] via C.carry_law → [M.engine_lemma] via C.representer_transport
+- `c426586` SAFETY.md
+
 ### `M.parseval_bound`
 
 ```
@@ -2770,6 +2940,17 @@ the two-rung survivors at v = 8 are exactly the Frobenius-lifted R; primitive R 
   - [M.chebyshev_failure] via C.chebyshev_failure → [M.rung_law_linear] via C.frobenius
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.psi_as_coboundary_plus`
+
+```
+Psi = c + (e_2 + 1)*id + e_1*Frob   -- the COBOUNDARY plus two deep multipliers, both augmentation-zero on the sieve
+```
+- IDENTITY, THM
+- holds when: an equivalent decomposition of the same operator: the flow Psi -> c is exact at every level, and the non-absorbable STANDING SECTOR is coker c = the <3>-orbit coinvariants, explicit, one dimension per orbit
+- regimes: G.smooth
+- verified: [T]
+- `c426586` SAFETY.md
+
 ### `M.psi_canonical`
 
 ```
@@ -2829,6 +3010,17 @@ eps = w^{h/2} makes the Boolean ring an EXACT COMPLEX (eps^2 = 0, ker = im), so 
 - verified: [T] at h = 32, brute-force validated; the spectrum is reproduced verbatim by the elementary system
 - derivations: 1 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown
+- `c426586` SAFETY.md
+
+### `M.quadratic_refinement`
+
+```
+Wtilde(k XOR k') = Wtilde(k) + Wtilde(k') - 2 Wtilde(k AND k')
+```
+- IDENTITY, THM
+- holds when: 302/302. The MEET is the polarization -- the canonical quadratic refinement, and the Pauli phase function
+- regimes: G.smooth
+- verified: [T], 302/302
 - `c426586` SAFETY.md
 
 ### `M.quarter_fold`

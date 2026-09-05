@@ -7,7 +7,7 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 110 claim(s)
+- 113 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
@@ -19,7 +19,7 @@ binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of
 
 NP membership, decidability, genericity-vs-hardness.
 
-- 8 claim(s)
+- 9 claim(s)
 
 ## `D.cyclotomic` — cyclotomic arithmetic
 
@@ -55,7 +55,7 @@ q-adic valuation, the ultrametric, digit expansions, the tree.
 
 partition functions, Bragg peaks, forbidden symmetries, crystallography. The vocabulary the 'information crystal' framing is borrowed from.
 
-- 8 claim(s)
+- 9 claim(s)
 
 ## `D.quantum` — quantum algorithms
 
@@ -84,7 +84,9 @@ Nyquist sampling, mutual coherence, RIP, sparse recovery. Reached for when askin
 |---|---|---|---|---|
 | B.coding.combinatorics.escape_is_coset_leader | SHARED-MECHANISM | D.coding ↔ D.combinatorics | the escape depth is a coset-leader depth against the rank-2 code V_6; a dark member would be a codeword, and the odd circles are never in the code. The configurations are Prouhet-Tarry-Escott-like antichains under negation, and the Frobenius doubles depth | a reading of the same algebra in coding language; it is what makes the born bound look like a covering-radius statement, but no coding theorem is imported to prove it |
 | B.coding.physics.carry_is_holonomy | SHARED-MECHANISM | D.coding ↔ D.physics | the escape of a phase member is a holonomy: the fold is a square-zero extension, phase is the first-order cancellation at the origin and the carry is the second-order term. Going once around a circle under multiplication by 3 picks up a quantised odd winding on its own orbit, and because the orbits are independent coordinates of the coinvariants, windings never cancel across circles | intuition only: the holonomy reading explains WHY the odd circles cannot be cancelled, but every proof in the arc runs on the algebra of the coinvariants, not on the physical picture |
+| B.coding.physics.music_dictionary | ANALOGY | D.coding ↔ D.physics | the trigonometric Klein group as an involution inventory -- antipode = antiphase, conjugate = same cosine, supplement = same sine with the quarter-turns as fixed points; the octave is the fold, persistence is octaves of audibility, and the sampler's harmonic lattice misses exactly the antiphase, a dyadic Pythagorean comma. The domain is a self-dual Dirac comb and the two-digit system is a CIC decimation chain | DECORATION. Barred from every proof path: it is a naming scheme that made the antiphase datum easy to point at, and nothing in it is load-bearing. Its one testable reading -- that the sought invariant is the antiphase datum the harmonics cannot reach -- restates the open problem rather than constraining it |
 | B.coding.physics.triorthogonal_towers | SHARED-MECHANISM | D.coding ↔ D.physics | v(e_1) >= 2^J iff the first J bit-columns of the support are J-orthogonal, and phase iff the triple-sum bit-columns are totally orthogonal -- the triorthogonal matrices of magic-state distillation. Haah's towers are the lift tower, and the born bound is a no-go statement for born towers | a dictionary, not an import: the orthogonality conditions match term for term, but no distillation theorem is used to prove anything here and no bound here is claimed for distillation |
+| B.coding.quantum.carry_is_entanglement | SHARED-MECHANISM | D.coding ↔ D.quantum | entanglement is the carry: the exact Pauli-group extension 0 -> Z/4 -> P -> F_2^{2n} -> 0 has the quadrature tower as its phases and the symplectic form as its commutator, which is the frame the earlier Arf flag was reaching for. Words are Slater states, e_j is the j-particle amplitude, and set-land is Pauli exclusion | a frame, not an import: the extension is exact and the dictionary is term-for-term, but no quantum theorem is used to prove anything here and the corresponding mod-4 invariant was measured and found NOT to be an invariant (about 53/47 on the open set, owned) |
 | B.coding_chemistry.huckel | ANALOGY | D.coding ↔ D.physics | The syndrome equals the Huckel energy of the configuration's graph. | The identity holds and the CONCLUSION does not: the crystal is NOT aromatic, and no one-body translation-invariant reading survives. Kept so the energy analogy is not re-imported with aromaticity attached. |
 | B.coding_combinatorics.littlewood_offord | ISOMORPHISM | D.coding ↔ D.combinatorics | Both terminal statements ARE Littlewood-Offord problems; safety is anticoncentration and the crystal is the Erdos/Sperner extremal. |  |
 | B.coding_complexity.sos_barrier | SPECIALIZATION | D.coding ↔ D.complexity | Every condition in the chain has the shape SoS and Polynomial Calculus are proved unable to capture (divisibility). |  |

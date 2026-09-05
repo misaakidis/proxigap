@@ -2180,7 +2180,7 @@ hand; this batch turns it into nodes.
 codimension ≥ 2, so no single functional can see it; with it, no certificate at a
 non-unit node, and neither `digit_j` nor `digit_{h/2}` alone). Vacuous is not
 false and provably-unavailable is not unattempted, so all three are `TERMINAL`
-rather than `REFUTED` where that is the honest标 — cite freely, build on none.
+rather than `REFUTED` where that is the honest label — cite freely, build on none.
 
 **Corrections**: `M.mersenne_pinning`, `M.dichotomy_conjecture`,
 `M.hadamard_cascade` (the digit-sum cross term is the coefficientwise *meet*, not
@@ -2222,5 +2222,79 @@ the digit lemma running out of input bits).
 
 And `K.coding.three_proved_results_never_used` — free leverage named in advance,
 one of which has since paid off.
+
+**Batch bound:** commits — 25, the ceiling.
+
+---
+
+# BATCH 31 — gap backfill 11/29: the S lane's engine, S010–S059
+
+*25 commits. Source: `SAFETY.md` §7 @ `c426586` — the open link's body, which
+carries fifty rounds of machinery under a banner saying the link itself is now
+bypassed.*
+
+16 formulas, 9 steps, 3 claims, 3 concepts, 2 bridges.
+
+## Superseded as a route, live as instruments
+
+Safety(3) is proved, so §7's *goal* is closed. Its **instruments are not**, and
+that distinction is the reason to bank the section rather than skip it:
+`M.carry_free_exchange`, `M.cascade_collapse` (a whole cascade collapses
+multiplicatively into one pair), `M.gamma_discharge`, `M.carry_law_opened`,
+`M.engine_lemma` (one-more-carry as **operator divisibility**),
+`M.gap_level_theorem` (**76% of the open set closed by theorem**, not by search),
+`M.level_zero_closed`, `M.dihedral_band_laws`, `M.parity_representer`,
+`M.quadratic_refinement`, `M.octave_recursion`, `M.isosceles_bound`,
+`M.chirality_invisible_mod2`.
+
+`M.exit_theorem` is `SUPERSEDED` by `M.first_fold_exit` — the sharpening is that
+**every member exits at the first fold** and the measured 16/64/576 spectrum is
+the *persistence* depth, not the exit level. The document records the drift
+itself: the "exit at" phrasing was downstream, and the one-fold reading was in the
+original round all along.
+
+## The linter refused a step, correctly
+
+I first wrote the supersession as a derivation step `M.exit_theorem →
+M.first_fold_exit`, and invariant 15 refused it: **a LIVE step may not derive from
+a SUPERSEDED node.** That is right — the sharpened form does not *follow from* the
+vague one, it replaces it, and the relation is already carried by `superseded_by`
+plus `killed_by`. Replaced with a `supersedes` edge, which is not a support edge.
+Worth recording because the instinct to draw a step there is strong and the
+distinction (deduction versus replacement) is exactly what the two edge classes
+are for.
+
+## A second decomposition of one operator
+
+`M.psi_as_coboundary_plus`: `Ψ = c + (e₂+1)·id + e₁·Frob` — the coboundary plus
+two multipliers, both augmentation-zero on the sieve. That is `M.psi_canonical`
+regrouped, so it is banked with an `equivalent-to` edge rather than as a rival.
+The regrouping earns its own node because it is what makes the cokernel
+computable: the standing sector is `coker c`, the ⟨3⟩-orbit coinvariants, one
+dimension per orbit.
+
+## Three claims about method, and they cost rounds to learn
+
+- **`K.coding.enumerate_kernels_never_sample_bases`** — a basis-sampling artifact
+  produced a false avoidance law; three further results died with it in the same
+  round. A rule about *how to measure*, not about what is true.
+- **`K.coding.no_fixed_functional_carries_the_engine`** — ten structured
+  functional families each reach at most 80 of 390, and every single-level
+  functional fails. Null: the families themselves, each proposed as the carrier.
+  Verdict: the proof must be transport or pairing-nondegeneracy.
+- **`K.coding.the_ledgers_are_self_similar`** — each finer ledger closes most of
+  the previous open set and then reproduces the same question one layer up. Null:
+  the hope that one more digit closes it, which is exactly what the 99.3% figure
+  looks like from inside.
+
+## Two bridges, fenced differently on purpose
+
+`B.coding.quantum.carry_is_entanglement` is `SHARED-MECHANISM`: the Pauli
+extension is exact and the dictionary is term-for-term — but its fence records
+that the corresponding mod-4 invariant was measured and is **not** an invariant.
+`B.coding.physics.music_dictionary` is `ANALOGY` and therefore **barred from every
+proof path**, with a fence saying so plainly: it made the antiphase datum easy to
+point at, and its one testable reading restates the open problem rather than
+constraining it.
 
 **Batch bound:** commits — 25, the ceiling.

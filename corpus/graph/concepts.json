@@ -299,6 +299,10 @@
   "gloss": "epsilon = w^{h/2} makes the Boolean ring an EXACT complex (epsilon^2 = 0, ker = im), so the kill is a cokernel class and pushing it down the fold is sound in one line -- one half-size test kills a whole census",
   "name": "the pushdown"
  },
+ "C.quadrature_tower": {
+  "gloss": "each finer mod-2^k ledger's invariance analysis is the same two-digit problem one layer up, so the ledgers are self-similar and the invariant sought is the tower's LIMIT rather than any one layer's functional",
+  "name": "the quadrature tower"
+ },
  "C.radical_law": {
   "gloss": "the kernel of vanishing sums at order n reduces to the squarefree radical: K(mu_n) = K(mu_rad)^{n/rad}",
   "name": "the radical law"
@@ -307,9 +311,17 @@
   "gloss": "the inverse-set identity applied to T itself, giving e_{m-j} in terms of e_j and pairing the pencils j <-> m-j",
   "name": "reciprocity on the configuration"
  },
+ "C.relative_engine": {
+  "gloss": "absorbability at octave >= 2 forces kernel descent, and the absorber space is the DESCENDED IMAGE of the half system -- so the second octave is the first-octave problem of the RELATIVE operator, not of the half system. The engine is a tower of relative band operators, one per octave, same shape, twisted data",
+  "name": "the relative band engine"
+ },
  "C.rem": {
   "gloss": "Derrida's REM; the residual read as a frozen spin glass, where the extremal is a condensate rather than a typical configuration",
   "name": "the Random Energy Model"
+ },
+ "C.representer_transport": {
+  "gloss": "the engine at a state is equivalent to the existence of a dual vector mu* in ker Psi^T with R^T mu* congruent to the all-ones vector modulo the rowspace -- so the proof target is a CONSTRUCTION, and no coarse symmetry class of states suffices; the step is transporting the representer down the tower",
+  "name": "the representer, and transport as the step"
  },
  "C.resonance": {
   "gloss": "the physical reading: paucity of resonant triples for free particles with quadratic dispersion",
