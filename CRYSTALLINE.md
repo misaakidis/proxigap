@@ -18,8 +18,8 @@ exit theorem exactly where marked.
 > `h = 32`, **open above** (O026 §81(a)–(b)). **Closed form:** a record carried to `k = ⌈\log₂(C(h,3)+1)⌉ ≤ 3\log₂ h`
 > digits (one machine word per coefficient) binds unconditionally from the proved theorem, because a mod-`2^k` zero of
 > coefficients bounded by `C(h,3)` is an exact zero (O026 §81(c); the compiler at depth `k` is the same unit-division
-> argument, assert owed). At the deployed prime, binding = ℤ-safety(3) (proved) + the TIV certificate (per prime, not
-> run). The footer below is superseded accordingly. The chain read for the prize, for Crystalline and for FRI: `THE_GENERAL_CHAIN.md`.
+> argument, assert owed). At the deployed prime, binding = ℤ-safety(3) (proved) + TIV, the **count** of `p`-silent records against the budget
+> (quantitative — exact avoidance is impossible once `3^h > p`; `THE_GENERAL_CHAIN.md` §6–§7). The footer below is superseded accordingly. The chain read for the prize, for Crystalline and for FRI: `THE_GENERAL_CHAIN.md`.
 
 ## 1. What Crystalline is, operationally
 

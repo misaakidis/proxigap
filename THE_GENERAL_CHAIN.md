@@ -70,7 +70,7 @@ distributes over the fold* — with the ledger of §11. Where the chain above si
 | pin or pay; the slack law; corners or emptiness | the fold's carry calculus | `[P]` (§§6–7) |
 | the staircase is Lucas; base `3^{N/2}`; `a^*` | the census half, the attack half's construction | `[P as marked]` (rungs 3–4 entry factors measured) |
 | **the integral half of the residue**: no pair-free configuration has a silent record over `ℤ` | **ℤ-safety(3)**, links 1–4 | **`[P]` (§79)** |
-| **the modular-only residue**: `p ∣ N(\text{record})` for the deployed prime | TIV / Theorem B — a finite divisibility certificate per prime | `[finite]`, **not run at deployment size** |
+| **the modular-only residue**: records silent mod `p` but not over `ℤ` | TIV, **quantitative**: the count of `p`-silent configurations against the budget `ε^*|𝔽|` (exact avoidance is impossible once `3^h > p`, by counting) — main term `3^L/p` | main term `[P as marked]`; error term `[C]` = §6 |
 | the free-strata count's error term (exponential sums over `μ_N`, `N = p^{1/32}`) | why TIV has no general theorem yet | `[C]` (R537–R538) |
 
 Two fences, stated plainly. (i) The identification of the safety side's integral obligation with **rung 3** is the S
@@ -89,7 +89,7 @@ deterministic). The chain gives three different answers for three depths:
 |---|---|---|
 | two digits (`𝔽₂[w]/(w^n)` and `ℤ/4`, the protocol as written) | mod-4 safety(3) | `[T-enum]` `h ≤ 16`, `[M]` `h = 32`, **`[C]` above** |
 | `k = ⌈\log_2(C(h,3)+1)⌉ ≤ 3\log_2 h` digits (one machine word per coefficient) | ℤ-safety(3), because a mod-`2^k` zero of coefficients bounded by `C(h,3)` is an exact zero | **`[P]`** (§81(c); the compiler at depth `k` is the same unit-division argument, assert owed) |
-| the deployed prime `𝔭 \| p` | ℤ-safety(3) **and** `p ∤ N(e₃(T))` (TIV) | `[P]` + `[finite]`, not run |
+| the deployed prime `𝔭 \| p` | ℤ-safety(3) **and** TIV: the count of `p`-silent records within the budget (quantitative — exact avoidance is impossible once `3^h > p`); this is the probabilistic budget of `CRYSTALLINE.md` §2(1) | `[P]` + `[C]` (§6) |
 
 Everything else in `CRYSTALLINE.md` is unconditional and unchanged: completeness, canonical transcripts, recursion, the
 zero quantum delta (S074 U-1), the hedge. **Crystalline's binding is a theorem at `3\log_2 h` digits and open at two.**
@@ -135,7 +135,7 @@ What the chain says to a STARK implementer:
 | ℤ-safety(`j`), `j ≥ 4` | `[C]` — finite step open past a half of size 3 (§80) |
 | mod-4 safety(3) (elementary form; two-digit Crystalline) | `[T-enum]` `h ≤ 16`, `[M]` `h = 32`, `[C]` above |
 | Crystalline binding at `3\log_2 h` digits | `[P]` modulo the depth-`k` compiler assert (§81(c)) |
-| TIV at a named prime | `[finite]`, not run at deployment size |
+| TIV: the count of `p`-silent records against the budget | main term `3^L/p` `[P as marked]`; error term `[C]` — (V) at `w = 3`, §6 |
 | the prize's attack half, `δ^* = 1 − ρ − a^*/n` | `[P as marked]` (`THE_PROOF.md` §11) |
 | **the prize** | **not proved** |
 
@@ -147,8 +147,28 @@ What the chain says to a STARK implementer:
 - **Mod-4 safety(3)**: not reachable by the chain; a genuinely 2-adic statement. The census's kill depth `d^* ≤ 5 ≪ h`
   says it holds with an enormous margin where measured; a proof would have to explain the margin. Or bypass it: carry
   `3\log_2 h` digits.
-- **TIV**: run Theorem B at the deployed conductor and prime; a general theorem needs subgroup exponential-sum bounds at
-  `N = p^{1/32}`, below the range where they are known.
+- **TIV — the one open mathematical object, and its shape.** A record silent mod `p` is an `𝔽_p`-zero of `e₃` on the ternary
+  cube `v ∈ \{−1,0,1\}^h` (`v` the signed indicator of `T` on `μ_{2h} ⊂ 𝔽_p^×`). By Newton, `e₃ = (p₁³ − 3p₁p₂ + 2p₃)/6`
+  with `p₁ = Σ v_iω^i`, `p₂ = Σ v_i²ω^{2i}` (the shadow's `p₁` at conductor `h`) and `p₃ = Σ v_iω^{3i} = p₁(v∘σ₃)` (the same
+  linear form on the `×3`-permuted configuration, since `v_i³ = v_i`). So **the rung-3 modular question is about three
+  linear forms, not a cubic form**: the count of `p`-silent records is the pushforward of the joint distribution of
+  `(p₁, p₂, p₃) ∈ 𝔽_p³` on the cube under one fixed cubic, and its main term `3^h/p` is exact iff the three forms
+  equidistribute jointly. That is `STATE.md`'s statement **(V)** on the moment curve `(a, a², a³)` over `μ_s` at
+  **`w = 3`** — reached there from additive combinatorics and from monodromy, and reached here from the S lane's TIV.
+  The two lanes name one object. What is new on this side: `σ₃` is a *permutation of the coordinates*, `p₂` sees only the
+  support, and the error term is a complete sum `Σ_{ξ ≠ 0} Π_i (1 + 2\,\mathrm{Re}\,ψ(ξ₁ω^i + ξ₂ω^{2i} + ξ₃ω^{3i}))` whose
+  `ξ₂`-factor is sign-free. The obstruction stands as R537–R538 state it (`N = p^{1/32}` is below classical subgroup
+  bounds), but Bourgain–Glibichuk–Konyagin give a power saving for any fixed exponent, and whether that saving suffices
+  for the budget is a computation to write down, not a mystery. Whether the `𝔽_p`-zeros of one record are the *whole*
+  residue of `THE_PROOF.md` (which counts values on a line) is the one identification to audit first.
 - **The attack half**: replace the measured rung-3/rung-4 entry factors of the staircase by derivations.
+
+## 7. Correction (same day) `[X → P]`
+
+The first version of this document, of O026 §81(b) and of the banners in `CRYSTALLINE.md`, `THE_PROTOCOL.md` wrote TIV
+as an exact per-prime certificate "`p ∤ N(e₃(T))`". As an exact statement that is **false at deployment size**: there are
+`3^h` pair-free configurations and `p` values, so `p`-silent records exist as soon as `3^h > p`. TIV is, and in
+`THE_PROOF.md` always was, the **count** of `p`-silent records against the budget — the census-vs-budget arithmetic. The
+rows above are corrected; the old wording is left in the note and banners with this pointer.
 
 **ℤ-safety(3) is proved. Mod-4 safety(3) is not proved. Safety(`j ≥ 4`) is not proved. The prize is not proved.**
