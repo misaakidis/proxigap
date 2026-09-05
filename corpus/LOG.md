@@ -1650,3 +1650,70 @@ full-like stratum beyond that — together with the object that would settle it
 meet-in-the-middle). Recorded rather than banked, because the note fences it.
 
 **Batch bound:** commits — 7, ended at the seam before §70.
+
+---
+
+# BATCH 23 — gap backfill 3/29: O026 §§54–70, the odd/even split and the prime 3
+
+*Cursor `d017407` → `065e2f48`, 17 commits. Source:
+`SYNTHESIS_SESSION_O026_54_70_20260904.md` @ `cab6052`.*
+
+## Gate 4 caught a genuine duplicate, and it was mine
+
+§60 states *"an exact zero is a Newton eigenvector `σ₃(f) = f(f² − 3e₂)`"*. Batch
+21 banked `M.newton_e3_criterion` as `e₃(T) = 0 ⟺ 2σ₃(f) = f(3p₂ − f²)` from §75.
+With `p₂ = f² − 2e₂` these are **the same identity**: `3p₂ − f² = 2(f² − 3e₂)`.
+So no second formula — a provenance tuple was added to the existing one, pushing
+its first attestation back to §60. That is exactly the case PLAN Part V.2 says a
+fresh context gets wrong by default, and the only reason it was caught is that
+the confrontation was done before writing.
+
+Similarly the prime-choice principle and the prime-3 sieve are one mechanism used
+two ways, so `C.three_adic_sieve` carries both rather than a second concept
+being minted.
+
+## Banked
+
+**14 formulas.** The spine of the arc: `M.split_identity` (§57 — the phase
+condition is exactly two identities on the halves), `M.newton_signed_halves`
+(§60, the integral form §79 later transports by σ₃), `M.lift_operator_kernel`,
+`M.kill_is_a_carry` (§58 — **G1 is one bit**), `M.leaf_decomposition`,
+`M.mass_law_mod4`, `M.fold_AIR`, `M.sextic_kill_target`, `M.quarter_fold`
+(the prime 3 folds by *quarters* where 2 folds by halves), `M.corner_law`,
+`M.full_config_fold`, `M.halving_law_w`, `M.deep_branch_criterion`,
+`M.prime_choice_principle`.
+
+**4 objects** — `O.lift_operator`, `O.kill_target`, `O.leaf_coordinate`,
+`O.stratum` — and 3 concepts: `C.leaf_coordinates`, `C.witt_cocycle`,
+`C.norm_two_factor`.
+
+## Two REFUTED steps, which is the point of refutable steps
+
+`M.halving_law_w` + `M.deep_branch_criterion` → `M.teichmuller_avoidance`, and
+`M.prime_choice_principle` → `M.three_adic_unit_law`, are both banked
+`standing: REFUTED`. **The formulas they run from are LIVE and correct** — the
+halving law, the deep-branch criterion and the prime-choice principle are all
+fine. What died is the instance at the end of each step. A structure that could
+only refute nodes would have had to throw away three good identities to record
+two false conclusions; the step-level standing is what lets the corpus keep both
+facts at once.
+
+## Superseded
+
+`K.coding.chain_reduced_to_G1_and_G2` — the reduction of safety(3) to two
+sentences about the bottom address bit. Not wrong, and not refuted: **bypassed**
+by §§77–79, `killed_by 501df72`, successor
+`K.coding.safety3_bypasses_the_open_links`. G1 and G2 themselves are kept as
+`Q.G1_shallow` and `Q.G2_odd_odd`, each with its four equivalent forms and the
+computation that would settle it, because they remain real structural questions
+about the strata even though nothing now rests on them.
+
+## The claim worth re-reading
+
+`K.coding.the_two_primes_are_complementary`: both 2-adic residuals live in the
+odd *label* digits the proportionality identity does not constrain, and the
+3-adic law sees that same label bit as the quadratic character. That is a
+structural reason to reach for one prime rather than the other on a given
+stratum — the kind of thing that was in a synthesis and nowhere queryable.
+
+**Batch bound:** commits — 17, ended at the §54 seam.

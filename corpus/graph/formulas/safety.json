@@ -32,6 +32,62 @@
   },
   "verified_how": "term counting on the rung split; harness experiments/o026bq_general_rung.py"
  },
+ "M.corner_law": {
+  "area": "safety",
+  "expr": "leaves of size 1, 2 and 4 give 3-units;  the 3-adic law holds on every word of mass 6 and 10",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the leaf lemma and the corner theorem; proved, not measured",
+  "kind": "EQUATION",
+  "payoff": "the surviving proved core of the refuted 3-adic unit law: it is true where the leaves are small",
+  "provenance": [
+   {
+    "anchor": "leaf lemma (sizes 1, 2, 4 give 3-units); corner theorem",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C_j": "O.leaf_coordinate",
+   "T": "O.T"
+  },
+  "verified_how": "sections 67-68; harnesses o026be_mass6_three_adic.py, o026bf_corner_law.py"
+ },
+ "M.deep_branch_criterion": {
+  "area": "safety",
+  "expr": "e_3(S) in p_3  <=>  G^q = G mod p_3^2  <=>  e_3(G) = e_1(G) e_2(G),   with e_1(S) = (1+i)G and (1+i)^{q-1} = -2 mod 9",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "S on the deep branch = pi^{-1}(ker c); proved for n <= 3 by the product formulas w = x1 x2 (x1+x2) and w = (x1+x2)(x1+x3)(x2+x3)",
+  "kind": "EQUATION",
+  "payoff": "reduces the whole deep branch to Teichmuller avoidance -- which is exactly why the section-71 refutation of that law cost the branch",
+  "provenance": [
+   {
+    "anchor": "**`e₃(S) ∈ 𝔭₃ ⟺ G^q ≡ G (mod 𝔭₃²) ⟺ e₃(G) ≡ e₁(G)e₂(G)`**",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": {
+    "range": "e_1(S)/(1+i)",
+    "role": "ring element"
+   },
+   "S": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "section 70; proved for n <= 3, exhaustive at h = 16 (0 of 390,592)"
+ },
  "M.digit1_law": {
   "area": "safety",
   "edges": [
@@ -139,6 +195,62 @@
   },
   "verified_how": "from the mean identity at the maximising embedding; harness o026bl_archimedean.py"
  },
+ "M.fold_AIR": {
+  "area": "safety",
+  "expr": "e_k(U^2) = e_k^2 + 2*(-1)^k * sum_{i<k} (-1)^i * e_i * e_{2k-i}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the verifier direction: U^2 the squared support. This is the fold's algebraic intermediate representation",
+  "kind": "IDENTITY",
+  "payoff": "lets the born bound be checked as a mod-2 statement on the elementary form, inside a FRI-style verifier",
+  "provenance": [
+   {
+    "anchor": "the fold AIR `e_k(U²) = e_k² + 2(−1)^k Σ_{i<k}(−1)^i e_i e_{2k−i}`",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "U": "O.T",
+   "e_k": "O.e_j"
+  },
+  "verified_how": "section 62; harness o026bb_verifier_direction.py"
+ },
+ "M.full_config_fold": {
+  "area": "safety",
+  "expr": "e_1^2 = 2 e_2   (a Pell locator);   e_3(F) = f^3/2 - w(f),  w the Frobenius carry at 3",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "F a FULL configuration -- trivial fold. w is a Witt cocycle with a halving law down the address tree",
+  "kind": "IDENTITY",
+  "payoff": "isolates the whole deep branch into one object, w, that obeys an induction rather than needing a census",
+  "provenance": [
+   {
+    "anchor": "`e₃(F) = f³/2 − w(f)` with `w` the Frobenius carry at 3, a Witt cocycle with a halving law",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F": "O.T",
+   "e_j": "O.e_j",
+   "w": {
+    "range": "the Frobenius carry at 3",
+    "role": "cocycle"
+   }
+  },
+  "verified_how": "sections 68-69; harness o026bg_deep_branch_carry3.py"
+ },
  "M.fulllike_safety": {
   "area": "safety",
   "expr": "on p_2(U) = 0:  3 e_3(U) = sigma_3(e_1 U) + e_1(U)^3/2,  and with e_1(U) = (1+i)G,  e_3(U) = 0  <=>  sigma_3(G) = G^3  <=>  w(G) = 0   over Z",
@@ -231,6 +343,98 @@
   },
   "verified_how": "section 75(e), from the archimedean instrument; harness o026bl_archimedean.py"
  },
+ "M.halving_law_w": {
+  "area": "safety",
+  "expr": "w(G) = w(G_e) + zeta^3 * w(G_o) + zeta * G_e^2 * G_o + zeta^2 * G_e * G_o^2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "{1, zeta} a basis over F_3(zeta^2), so w(G) in p_3 iff both w(G_e) = -zeta^2 G_e G_o^2 and zeta^2 w(G_o) = -G_e^2 G_o",
+  "kind": "RECURRENCE",
+  "payoff": "the handle on the deep branch: it turns a statement about a set into a recursion down the address tree. What was missing was an invariant of wbar(G)/Gbar^3 along the tree",
+  "provenance": [
+   {
+    "anchor": "w(G) = w(G_e) + ζ³w(G_o)",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": {
+    "range": "a sum of roots of unity of mu_{2h}",
+    "role": "ring element"
+   },
+   "w": {
+    "range": "the Frobenius carry at 3",
+    "role": "cocycle"
+   }
+  },
+  "verified_how": "section 70(d), stated with its two-clause consequence; harness o026bh_teichmuller_avoidance.py"
+ },
+ "M.kill_is_a_carry": {
+  "area": "safety",
+  "expr": "t_0 = kappa_A + kappa_B,   t_1 = kappa_B",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "in pair coordinates; kappa_A, kappa_B are the carries of the two split identities one digit past the conductor. On the shallow stratum the deep half carries 1, so d* = 0 and G1 is ONE BIT",
+  "kind": "IDENTITY",
+  "payoff": "reduces G1 from a classification to a single bit of a carry",
+  "provenance": [
+   {
+    "anchor": "`t₀ = κ_A + κ_B`, `t₁ = κ_B`",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "kappa_A": {
+    "range": "the carry of identity (i)",
+    "role": "carry bit"
+   },
+   "kappa_B": {
+    "range": "the carry of identity (ii)",
+    "role": "carry bit"
+   },
+   "t": "O.kill_target"
+  },
+  "verified_how": "section 58, proved; the shallow consequence is [M]. Harness o026ay_winding_carry.py"
+ },
+ "M.leaf_decomposition": {
+  "area": "safety",
+  "expr": "e_3(T) = sum_{j < h/4} zeta^j * C_j,    phase  <=>  every C_j is even",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Z[zeta_{2h}] free over Z[zeta_8] on {zeta^j}_{j<h/4}",
+  "kind": "IDENTITY",
+  "payoff": "puts both safety routes in one language: a unit coordinate of the kill target, at 2 among the first six w-coordinates and at 3 a unit leaf",
+  "provenance": [
+   {
+    "anchor": "`e₃(T) = Σ ζ^j C_j`; phase = all `C_j` even",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C_j": "O.leaf_coordinate",
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "section 66; harness o026bd_leaf_coordinates.py"
+ },
  "M.leaf_theorems": {
   "area": "safety",
   "expr": "a quarter-lift occupying at most three residue classes mod h/4 is never Teichmuller",
@@ -259,6 +463,32 @@
    }
   },
   "verified_how": "finite F9 check and an induction; harness o026bi_teichmuller_refuted.py"
+ },
+ "M.lift_operator_kernel": {
+  "area": "safety",
+  "expr": "L = (1 + e_2)*( ) + (1 + sigma_3) + e_1*F,   sigma_3(w) = w + w^2 + w^3,   L(e_1) = e_3 = 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "in R_h = F_2[w]/w^h; v(T_j) = 2^{v_2(j)}. The phase condition is exactly L(e_1) = 0",
+  "kind": "DEFINITION",
+  "provenance": [
+   {
+    "anchor": "**The lift operator.** `L = (1+e₂)·( ) + (1+σ₃) + e₁F`",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": "O.lift_operator",
+   "e_1": "O.e_j",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "section 56; the lift operator IS the tripling operator, stated once"
  },
  "M.mass_bound": {
   "area": "safety",
@@ -373,6 +603,35 @@
   },
   "verified_how": "the mod-2 mass law plus the mass bound; harness o026bo_mass_ten.py"
  },
+ "M.mass_law_mod4": {
+  "area": "safety",
+  "expr": "mass = 2 mod 4;   |A| = |B| mod 2;   Etilde a unit;   alpha + beta odd",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "a phase word. The proportionality identity constrains only the EVEN digits, admits (1, even) and (even, 1), and kills (6,1) at digit 7",
+  "kind": "EQUATION",
+  "payoff": "the mass law every later case reduction starts from",
+  "provenance": [
+   {
+    "anchor": "mass `≡ 2 (mod 4)`; halves of equal parity",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Etilde": {
+    "range": "e_2(A) + y*e_2(B)",
+    "role": "ring element"
+   },
+   "T": "O.T"
+  },
+  "verified_how": "section 57, proved with a finite check; harness o026ax_split_operator.py"
+ },
  "M.mean_identity": {
   "area": "safety",
   "expr": "(1/h) * sum_tau |e_1(T)|_tau^2 = |T|,  exactly",
@@ -417,6 +676,12 @@
     "commit": "034a8e6",
     "date": "2026-09-05",
     "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   },
+   {
+    "anchor": "an exact zero is a Newton eigenvector `σ₃(f) = f(f² − 3e₂)`",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
    }
   ],
   "read_depth": "NOTE",
@@ -431,6 +696,42 @@
    }
   },
   "verified_how": "Newton's identity, elementary; the entry point of the archimedean argument"
+ },
+ "M.newton_signed_halves": {
+  "area": "safety",
+  "expr": "sigma_3(a) = a*(a^2 - 3*Etilde),   sigma_3(b) = b*(b^2 - 3*y^{-1}*Etilde)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "over Z with signs; the integral lift of the mod-2 split identity",
+  "kind": "IDENTITY",
+  "payoff": "the integral form the section-79 endgame transports by sigma_3",
+  "provenance": [
+   {
+    "anchor": "`σ₃(a) = a(a² − 3Ẽ)`, `σ₃(b) = b(b² − 3y⁻¹Ẽ)` (§60)",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Etilde": {
+    "range": "e_2(A) + y*e_2(B)",
+    "role": "ring element"
+   },
+   "a": {
+    "range": "e_1(A)",
+    "role": "ring element"
+   },
+   "b": {
+    "range": "e_1(B)",
+    "role": "ring element"
+   }
+  },
+  "verified_how": "section 60; harness o026az_reverse_direction.py"
  },
  "M.norm_transport": {
   "area": "safety",
@@ -573,6 +874,63 @@
   },
   "verified_how": "section 79; the m = 3 solution is realised by exactly six pair-free 3-sets up to translation at each of h = 16, 32, 64, against zero 5-sets (harness o026bp_safety3.py)"
  },
+ "M.prime_choice_principle": {
+  "area": "safety",
+  "canonical": true,
+  "expr": "safety(3)  <=  no phase word vanishes at ONE fixed prime ideal",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "an exact zero is a phase word lying in EVERY prime ideal, so non-vanishing at any single prime suffices. The prime 3 is distinguished: N(3) = 3^h is exactly the number of ternary words",
+  "kind": "EQUATION",
+  "payoff": "the whole reason a prime-3 computation can prove an integral statement, and the principle behind every sieve in this arc",
+  "provenance": [
+   {
+    "anchor": "**prime-choice principle**: safety(3) ⟸ no phase word vanishes at one fixed prime ideal",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j",
+   "safety": "O.safety"
+  },
+  "verified_how": "section 61; at 7, 17, 31 and 97 the zeros come at the random rate, at 3 they do not. Harness o026ba_prime_choice.py"
+ },
+ "M.quarter_fold": {
+  "area": "safety",
+  "expr": "over F_3:  x^h + 1 = (x^{h/2} + x^{h/4} - 1)(x^{h/2} - x^{h/4} - 1),   so p_3-membership is a QUARTER-fold with weights (1,0,1,-1) and (0,1,-1,-1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "p_3 above 3 with residue field F_{3^{h/2}}, in which mu_{2h} is the whole 2-Sylow and zeta -> zeta^3 is the Frobenius",
+  "kind": "IDENTITY",
+  "payoff": "the prime 3 folds by quarters where the prime 2 folds by halves -- the structural reason the two primes see different digits",
+  "provenance": [
+   {
+    "anchor": "`x^h + 1 = (x^{h/2} + x^{h/4} − 1)(x^{h/2} − x^{h/4} − 1)`",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "h": {
+    "range": "h = 2^m",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "section 65; harness o026bc_quarter_fold.py"
+ },
  "M.rung_split": {
   "area": "safety",
   "expr": "e_j(T) = (E_j) + zeta*(O_j),   T = 2A | (2B+1),  y = zeta^2;  (E_j) = sum_{r = j mod 2} y^{(j-r)/2} e_r(A) e_{j-r}(B),  (O_j) = sum_{r != j mod 2} y^{(j-r-1)/2} e_r(A) e_{j-r}(B)",
@@ -676,6 +1034,66 @@
    }
   },
   "verified_how": "proved in three steps (mass <= 12, mass in {6,10}, six splits killed); harnesses experiments/o026bn_mass_bound.py, o026bo_mass_ten.py, o026bp_safety3.py all pass"
+ },
+ "M.sextic_kill_target": {
+  "area": "safety",
+  "expr": "the fold's kill target is the sextic  e_2 e_4 + e_1 e_5 + e_6  of the support",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "one octave up, F_Z(b) = y^{h/2} F_2(b) + sextic(T_b); the plain fold is an exact zero except on the shallow stratum",
+  "kind": "IDENTITY",
+  "payoff": "names the born bound as one explicit sextic, which is what a verifier would actually evaluate",
+  "provenance": [
+   {
+    "anchor": "the fold's kill target is the sextic `e₂e₄ + e₁e₅ + e₆` of the support",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "section 62, proved; the shallow exception is [M]. Harness o026bb_verifier_direction.py"
+ },
+ "M.split_identity": {
+  "area": "safety",
+  "expr": "e_3(S) = 0  <=>  c(a) = a*Etilde  AND  y*c(b) = b*Etilde,   A = S_even/2,  B = (S_odd - 1)/2,  a = e_1(A), b = e_1(B), Etilde = e_2(A) + y*e_2(B)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "S a phase word; the split is exact, so the phase condition is two identities on the halves",
+  "kind": "EQUATION",
+  "payoff": "turns one condition on S into two on its halves -- the split every later section runs on",
+  "provenance": [
+   {
+    "anchor": "**`e₃(S) = 0 ⟺ c(a) = aẼ",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A": {
+    "range": "S_even/2",
+    "role": "index set"
+   },
+   "B": {
+    "range": "(S_odd - 1)/2",
+    "role": "index set"
+   },
+   "S": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "section 57; harness experiments/o026ax_split_operator.py"
  },
  "M.symmetric_half_identity": {
   "area": "safety",

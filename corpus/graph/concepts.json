@@ -167,6 +167,10 @@
   "gloss": "bounding how often an exponential sum is large, rather than bounding it pointwise; strictly stronger than any pointwise ceiling",
   "name": "large-values estimates"
  },
+ "C.leaf_coordinates": {
+  "gloss": "Z[zeta_{2h}] is free over Z[zeta_8] on zeta^j for j < h/4, so e_3 reads as a vector of h/4 coordinates; both safety routes are the statement that some coordinate is a unit -- at 2 among the first six w-coordinates, at 3 a unit leaf",
+  "name": "leaf coordinates over Z[zeta_8]"
+ },
  "C.lee_yang": {
   "gloss": "the point at which the zeros of a partition function pinch the real axis and a sign structure disappears",
   "name": "Lee-Yang transition"
@@ -210,6 +214,10 @@
  "C.newton_map": {
   "gloss": "the fold read as Newton iteration; the certificate's looseness is the escape rate",
   "name": "the fold as a Newton map"
+ },
+ "C.norm_two_factor": {
+  "gloss": "1 + zeta^d has norm 2, so exhibiting it explicitly in a leaf coordinate shows that coordinate is 2 x (a unit at 3) -- the mechanism proved on the corner words and on the pair 1 + i, and the template for every stratum",
+  "name": "the norm-2 cyclotomic factor"
  },
  "C.occupancy": {
   "gloss": "the line at which each cell is expected to be hit once; it predicts the bad n and the bad m independently",
@@ -338,5 +346,9 @@
  "C.vanishing_sums": {
   "gloss": "the classification of subsets of mu_n summing to zero; at 2-power order the kernel is (x^{n/2}+1) and every relation is antipodal",
   "name": "vanishing sums of roots of unity"
+ },
+ "C.witt_cocycle": {
+  "gloss": "the deviation w(f) of e_3 from f^3/2 on a full configuration is the Frobenius carry at 3; it is a Witt cocycle and obeys a halving law down the address tree, so it can be attacked by induction rather than by census",
+  "name": "the Frobenius carry as a Witt cocycle"
  }
 }

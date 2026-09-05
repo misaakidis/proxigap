@@ -391,6 +391,41 @@
   "status": "MEASURED",
   "verified_how": "measured at n = 12,16,20,24,28,32: -0.21 to +0.61 bits over the crystal, no trend; against the ladder the same data climbs as log2 D"
  },
+ "K.coding.chain_reduced_to_G1_and_G2": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.kill_is_a_carry"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "501df72",
+  "object": "O.safety",
+  "provenance": [
+   {
+    "anchor": "**G1 (shallow, 2-adic).** Every shallow member is a pair of odd difference plus",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "SUPERSEDED",
+  "statement": "Safety(3) was reduced to two sentences about the bottom address bit -- G1 on the shallow stratum and G2 on the odd-odd one -- with the deep stratum proved. That reduction is superseded: sections 77-79 prove safety(3) without settling either.",
+  "status": "DERIV",
+  "superseded_by": "K.coding.safety3_bypasses_the_open_links",
+  "verified_how": "section 74's statement of the chain, superseded by the section-79 theorem",
+  "why_closed": "the mass bound left the two residuals only finitely many masses to defend and they had none, so the chain was bypassed rather than completed"
+ },
  "K.coding.combinatorial_packing_route_is_dead": {
   "concepts": [
    "C.sphere_packing",
@@ -2105,6 +2140,46 @@
   "status": "PROVED",
   "verified_how": "THE_ANSWERS.md, R142; R366 fixes the offset at one tree level"
  },
+ "K.coding.the_two_primes_are_complementary": {
+  "concepts": [
+   "C.three_adic_sieve",
+   "C.leaf_coordinates",
+   "C.angular_radial"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.prime_choice_principle"
+   },
+   {
+    "kind": "about",
+    "to": "M.quarter_fold"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "says which prime to reach for on which stratum, instead of trying both blind",
+  "provenance": [
+   {
+    "anchor": "Both 2-adic residuals live in the odd (label) digits the proportionality identity does not constrain",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The two primes are complementary and the reason is structural: both 2-adic residuals live in the odd label digits that the proportionality identity does not constrain, and the 3-adic law sees that same label bit as the quadratic character.",
+  "status": "PROVED",
+  "verified_how": "section 59, from the digit structure of the proportionality identity"
+ },
  "K.coding.the_wall_is_the_trinomial": {
   "concepts": [
    "C.pair_free",
@@ -2173,6 +2248,51 @@
   "statement": "The proof runs on three independent instruments and none is a census: the archimedean bound on the mass, the duality that turns two splits into root-of-unity statements, and the Galois/prime-2 arguments that kill the six survivors.",
   "status": "PROVED",
   "verified_how": "stated as a table in the synthesis; each instrument is cited to its own section"
+ },
+ "K.coding.three_is_the_elias_prime": {
+  "concepts": [
+   "C.three_adic_sieve"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.prime_choice_principle"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "ced3637",
+    "file": "experiments/o026ba_prime_choice.py",
+    "kind": "COMPUTATION",
+    "measures": "how many phase words have e_k in the prime ideal, for k = 1..5",
+    "null": "the primes 7, 17, 31, 97, where the count matches the random rate (24 expected)",
+    "scale": "h = 16, all 156,160 phase words",
+    "verdict": "zero at 3 for every k; at the random rate at the other four primes"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "null": "the primes 7, 17, 31, 97, where 24 zeros per function are expected and observed",
+  "object": "O.safety",
+  "provenance": [
+   {
+    "anchor": "the prime 3 is the Elias prime (`N(3) = 3^h` = the number of ternary words)",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "scale": "all 156,160 phase words at h = 16, functions e_1..e_5",
+  "standing": "LIVE",
+  "statement": "The prime 3 is not an arbitrary choice: N(3) = 3^h is exactly the number of ternary words, so the residue field at 3 is the same size as the object being counted. At 7, 17, 31 and 97 the zeros arrive at the random rate; at 3 they do not.",
+  "status": "MEASURED",
+  "verified_how": "section 61 and section 64; harness o026ba_prime_choice.py"
  },
  "K.coding.universal_half_is_linear_geometry": {
   "concepts": [

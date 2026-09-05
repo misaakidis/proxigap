@@ -2065,5 +2065,179 @@
   "via": [
    "C.pair_free"
   ]
+ },
+ {
+  "from": [
+   "M.split_identity"
+  ],
+  "provenance": [
+   {
+    "anchor": "**`e₃(S) = 0 ⟺ c(a) = aẼ",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.pair_equations",
+  "verified_how": "the mod-2 split identity is the reduction of the integral pair equations",
+  "via": [
+   "C.pair_free"
+  ]
+ },
+ {
+  "from": [
+   "M.split_identity"
+  ],
+  "provenance": [
+   {
+    "anchor": "`σ₃(a) = a(a² − 3Ẽ)`, `σ₃(b) = b(b² − 3y⁻¹Ẽ)` (§60)",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.newton_signed_halves",
+  "verified_how": "the integral lift, with signs, of the mod-2 identity",
+  "via": [
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.newton_signed_halves"
+  ],
+  "provenance": [
+   {
+    "anchor": "`σ₃(a) = a(a² − 3Ẽ)`, `σ₃(b) = b(b² − 3y⁻¹Ẽ)` (§60)",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.norm_transport",
+  "verified_how": "Newton in each half is what section 79 applies sigma_3 to",
+  "via": [
+   "C.galois_fixed_field"
+  ]
+ },
+ {
+  "from": [
+   "M.mass_law_mod4"
+  ],
+  "provenance": [
+   {
+    "anchor": "mass `≡ 2 (mod 4)`; halves of equal parity",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.mass_is_6_or_10",
+  "verified_how": "the mod-2 mass law, with the mass bound and the size floor",
+  "via": [
+   "C.pair_free"
+  ]
+ },
+ {
+  "from": [
+   "M.leaf_decomposition"
+  ],
+  "provenance": [
+   {
+    "anchor": "leaf lemma (sizes 1, 2, 4 give 3-units); corner theorem",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.corner_law",
+  "verified_how": "the leaf lemma computes small leaves explicitly; the corner theorem extends it",
+  "via": [
+   "C.leaf_coordinates",
+   "C.norm_two_factor"
+  ]
+ },
+ {
+  "from": [
+   "M.full_config_fold"
+  ],
+  "provenance": [
+   {
+    "anchor": "w(G) = w(G_e) + ζ³w(G_o)",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.halving_law_w",
+  "verified_how": "the cocycle property gives the recursion down the address tree",
+  "via": [
+   "C.witt_cocycle"
+  ]
+ },
+ {
+  "from": [
+   "M.halving_law_w",
+   "M.deep_branch_criterion"
+  ],
+  "provenance": [
+   {
+    "anchor": "**`e₃(S) ∈ 𝔭₃ ⟺ G^q ≡ G (mod 𝔭₃²) ⟺ e₃(G) ≡ e₁(G)e₂(G)`**",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "standing": "REFUTED",
+  "to": "M.teichmuller_avoidance",
+  "verified_how": "the deep branch reduces to Teichmuller avoidance -- which is FALSE from h = 32, so this step is what carried the refutation into the branch",
+  "via": [
+   "C.witt_cocycle",
+   "C.three_adic_sieve"
+  ]
+ },
+ {
+  "from": [
+   "M.prime_choice_principle"
+  ],
+  "provenance": [
+   {
+    "anchor": "**prime-choice principle**: safety(3) ⟸ no phase word vanishes at one fixed prime ideal",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "standing": "REFUTED",
+  "to": "M.three_adic_unit_law",
+  "verified_how": "the principle is sound; the instance at the prime 3 is false from h = 64",
+  "via": [
+   "C.three_adic_sieve"
+  ]
+ },
+ {
+  "from": [
+   "M.quarter_fold"
+  ],
+  "provenance": [
+   {
+    "anchor": "`x^h + 1 = (x^{h/2} + x^{h/4} − 1)(x^{h/2} − x^{h/4} − 1)`",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.prime_choice_principle",
+  "verified_how": "the quarter-fold is what makes p_3-membership computable at all",
+  "via": [
+   "C.three_adic_sieve"
+  ]
  }
 ]

@@ -419,6 +419,27 @@
    "returns": "a count of arithmetic coincidences at a prime -- the object the earlier programme called the wall"
   }
  },
+ "O.kill_target": {
+  "defined_at": {
+   "anchor": "`t₀ = κ_A + κ_B`, `t₁ = κ_B`",
+   "commit": "cab6052",
+   "date": "2026-09-04",
+   "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+  },
+  "definition_quality": "WORKING",
+  "kin": [
+   "O.e_j",
+   "O.lift_operator"
+  ],
+  "name": "the kill target t",
+  "signature": {
+   "NOT": "NOT e_3 itself -- t is e_3 of the LIFT, halved and reduced mod 2, so it lives one octave up",
+   "of": [
+    "U"
+   ],
+   "returns": "t = e_3(U_+)/2 mod 2, a vector of w-digits; the born bound is a unit among its first six w-coordinates at 2, and the 3-adic law a unit leaf at 3"
+  }
+ },
  "O.ladder": {
   "defined_at": {
    "anchor": "**ladder** | `(3^{n/4} ± 1)/2`",
@@ -436,6 +457,49 @@
     "n"
    ],
    "returns": "a count: (3^{n/4} +- 1)/2, the antipodal pencil's exact count"
+  }
+ },
+ "O.leaf_coordinate": {
+  "defined_at": {
+   "anchor": "`e₃(T) = Σ ζ^j C_j`; phase = all `C_j` even",
+   "commit": "cab6052",
+   "date": "2026-09-04",
+   "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.e_j",
+   "O.kill_target"
+  ],
+  "name": "the leaf coordinates C_j of e_3",
+  "signature": {
+   "NOT": "NOT the w-digits, which are the 2-adic tower coordinates -- the leaf coordinates are a module decomposition over Z[zeta_8]",
+   "of": [
+    "T",
+    "j"
+   ],
+   "returns": "the coordinates of e_3(T) in the free Z[zeta_8]-basis {zeta^j}, j < h/4:  e_3(T) = sum_j zeta^j C_j.  Phase = every C_j even"
+  }
+ },
+ "O.lift_operator": {
+  "defined_at": {
+   "anchor": "**The lift operator.** `L = (1+e₂)·( ) + (1+σ₃) + e₁F`",
+   "commit": "cab6052",
+   "date": "2026-09-04",
+   "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.e_j",
+   "O.T"
+  ],
+  "name": "the lift operator L",
+  "signature": {
+   "NOT": "NOT the fold and NOT the Frobenius alone -- L is the composite whose kernel condition L(e_1) = e_3 = 0 IS the phase condition",
+   "of": [
+    "h"
+   ],
+   "returns": "an operator on R_h = F_2[w]/w^h:  L = (1+e_2)*( ) + (1+sigma_3) + e_1 F, with sigma_3(w) = w + w^2 + w^3 and v(T_j) = 2^{v_2(j)}"
   }
  },
  "O.line": {
@@ -534,6 +598,27 @@
     "h"
    ],
    "returns": "a subset of Z/h of size |T|, by pair-freeness; the image of the configuration one octave down"
+  }
+ },
+ "O.stratum": {
+  "defined_at": {
+   "anchor": "**G1 (shallow, 2-adic).** Every shallow member is a pair of odd difference plus",
+   "commit": "cab6052",
+   "date": "2026-09-04",
+   "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+  },
+  "definition_quality": "WORKING",
+  "kin": [
+   "O.T",
+   "O.antipodal_deficiency"
+  ],
+  "name": "the strata of the census (deep, shallow, odd-odd, full-like)",
+  "signature": {
+   "NOT": "NOT the rung and NOT the mass -- a stratum is a class of CONFIGURATIONS, and the two 2-adic residuals G1 and G2 are named by stratum, not by parameter",
+   "of": [
+    "S"
+   ],
+   "returns": "which of the four named strata a configuration lies in: deep, shallow (min(alpha,beta) = 1), odd-odd, or full-like (p_2 = 0, equivalently delta = 0)"
   }
  },
  "O.witness": {

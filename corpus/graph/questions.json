@@ -1,4 +1,55 @@
 {
+ "Q.G1_shallow": {
+  "about": [
+   "O.stratum",
+   "O.kill_target",
+   "O.safety"
+  ],
+  "asks": "G1: is every shallow member a pair of odd difference plus a dilated Z/16 minus Z -- equivalently kappa_deep = 1, equivalently the Hilbert-90 witness H = e_2 + e_1^2 fails to lift at its first free digit, equivalently the six wrap digits plus the sextic never all vanish?",
+  "buys": "historically, one of the two sentences safety(3) reduced to. BYPASSED by sections 77-79, which prove safety(3) without it -- so it is now a structural question about the shallow stratum, not an obligation",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.kill_is_a_carry"
+   },
+   {
+    "kind": "about",
+    "to": "M.sextic_kill_target"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "**G1 (shallow, 2-adic).** Every shallow member is a pair of odd difference plus",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "what_would_settle_it": "the four equivalent forms are all finite at a fixed conductor; section 55's route was to solve the quadratic system for |X| = 6 at h = 64 by linear algebra over F_2 after fixing the even digits"
+ },
+ "Q.G2_odd_odd": {
+  "about": [
+   "O.stratum",
+   "O.safety"
+  ],
+  "asks": "G2: are there odd sets with a^2 + a^{sigma_3 - 1} = y(b^2 + b^{sigma_3 - 1}) AND e_2(A) + y e_2(B) = a^2 + a^{sigma_3 - 1}?",
+  "buys": "historically, the second of the two sentences. BYPASSED by sections 77-79. A hit would have falsified (MK)",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.split_identity"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "**G2 (odd–odd, 2-adic).** No odd sets with",
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   }
+  ],
+  "what_would_settle_it": "a search at h = 64 with the Witt-digit equation as the filter, restricted by L2 (v(e_2(A)) <= H/2 - 4) and by section 57's parity law; no hit with those filters would make the odd-odd stratum a finite exception set to prove by hand"
+ },
  "Q.dust_list": {
   "about": [
    "O.dichotomy",
