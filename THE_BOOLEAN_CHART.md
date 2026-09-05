@@ -1037,6 +1037,13 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The prize modulo one hypothesis (O026 §108) `[P as marked]`:** `CHAIN_PAPER.md` Theorem B (`δ^* = 1 − ρ − a^*/n` at
+  `(256, ½, ≈255, 128)`) needed the collision law and cleanness at the named prime; the former is superseded by the SAFETY
+  statement, now ℤ-safety(3). Left: no ternary vector of weight `≤ 64` in `𝔭 = (p, ζ_{256} − g)` at an admissible prime
+  (`p ∈ (2^{254}, 2^{256})`, `256 \mid p − 1`, e.g. BLS12-381 `r`). Weight `≤ 15` certified by the floor; the rest follows from
+  `λ_1(𝔭)² > 64`, below the Gaussian `118`, decidable by exact enumeration, launched at `r`. Harness
+  `experiments/o026cr_theorem_b.py`.
+
 - **The residue per prime (O026 §107) `[T]`/`[C]`:** at the arena rank `\frac12\log_2 p` the residue is decided exactly
   where `3^{L/2}` is enumerable: BabyBear and KoalaBear (rank 16) and Goldilocks (rank 32; `μ_{64} = ⟨8⟩`, so TIVs are signed
   base-8 digit strings) are TIV-free by exhaustive and meet-in-the-middle search; the 256-bit prize fields (rank 128) stay
