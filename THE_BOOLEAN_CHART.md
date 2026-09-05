@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **Why the chain stops at coordinate lines (O026 §110) `[P]`+`[finite]`:** the fold sends a line to a conic,
+  `N(V_T·G) = (−1)^t V_{T²}(Y)(G_e² − Y G_o²)`, so the descent of THE_PROOF §§5–7 applies exactly to monomial lines; and at
+  `(16,8,3)`, `ρ = ½`, a three-term line has census `5 > 4`, so the coordinate line is not the adversary's optimum. O2 needs a
+  counting inequality over all lines or a two-dimensional (folded-pair) census. `PRIZE_GRAPH.md` §1½ now carries the safety
+  proof in general form. Harness `experiments/o026ct_fold_obstruction.py`.
+
 - **The chain in closed form, necessary and sufficient (O026 §109) `[P]`:** the syndromes are windows of the high
   coefficients against the records (`s_j = [X^{t+a−1−j}](V_T F_c)`), the close set is an arrangement of codimension-`a`
   record subspaces `W_T`, `|\mathrm{Bad}(ℓ)| = \#\text{pierced}/⟨\text{fibre}⟩`, and the coordinate line is the staircase.
