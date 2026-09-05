@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The transfer technique (O026 §100) `[P]`:** three places in one inequality. Dilations permute the primes above `p`, so
+  the fraction of configurations silent at a fixed prime equals `(1/h)` times the average number of primes above `p` dividing
+  the record (exact); ℤ-safety(3) makes the norm of the record a positive integer, and energy bounds it, so that fraction is
+  `≤ \frac12\log_p(\mathrm{avg}\,\mathrm{mean}_c|e₃|²) ≤ \frac52\log_p n` — at most `5/64` in the prize regime, unconditionally.
+  TIV is then `\mathrm{avg}_T v_p(N(e₃(T))) ≈ h/p` `[C]`. Harness `experiments/o026cj_transfer.py`.
+
 - **The polynomial `F_T` and the non-lacunarity conjecture (O026 §99) `[P]` + `[T-enum]`:** the records are the coefficients
   of `F_T(X) = Π(X − ζ^t)`; Newton, duality, the fold, pair-freeness, energy, digits and the unit criterion are its
   log-derivative, reversal, `F(X)F(−X) = ±F_{2T}(X²)`, coprimality, Parseval, expansion at `X = 1`, and divisibility; rung `j`

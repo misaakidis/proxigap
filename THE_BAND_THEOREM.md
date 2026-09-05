@@ -89,6 +89,7 @@ the theorem then applies verbatim, with the Pell equation of the system's own "r
 3. **Non-cyclic `p`-groups** `[C]`: proved for `ℤ/2^k × (ℤ/2)^r` (§83); open with two cyclic factors of order `≥ 4`, where
    the halves' ring is not a domain.
 4. **TIV** `[C]`: equidistribution of the first three power sums of a section over `μ_{2h} ⊆ 𝔽_ℓ^×`; a question about the
-   field, governed by the index of the subgroup. It is the prize.
+   field, governed by the index of the subgroup. It is the prize. **Unconditionally (§100): the Main Theorem plus the product formula bound the silent fraction by
+   `\frac12\log_ℓ(\mathrm{avg}\,\mathrm{mean}|e₃|²)`, a constant; TIV is the statement that `\mathrm{avg}_T v_ℓ(N(e₃(T))) ≈ h/ℓ`.**
 
 **The Main Theorem is proved. The prize is not.**

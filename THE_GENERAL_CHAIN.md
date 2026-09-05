@@ -85,6 +85,7 @@ distributes over the fold* — with the ledger of §11. Where the chain above si
 | the staircase is Lucas; base `3^{N/2}`; `a^*` | the census half, the attack half's construction | `[P as marked]` (rungs 3–4 entry factors measured) |
 | **the integral half of the residue**: no pair-free configuration has a silent record over `ℤ` | **ℤ-safety(3)**, links 1–4 | **`[P]` (§79)** |
 | **the modular-only residue**: records silent mod `p` but not over `ℤ` | TIV, **quantitative**: the count of `p`-silent configurations against the budget `ε^*|𝔽|` (exact avoidance is impossible once `3^h > p`, by counting) — main term `3^L/p` | main term `[P as marked]`; error term `[C]` = §6 |
+| **the unconditional TIV bound** (O026 §100): by the transfer identity and the product formula, ℤ-safety(3) gives that at most `\frac52\log_p n ≤ 5/64` of the pair-free configurations are silent at the deployed prime | `[P]` — a constant, not the budget |
 | the free-strata count's error term (exponential sums over `μ_N`, `N = p^{1/32}`) | why TIV has no general theorem yet | `[C]` (R537–R538) |
 
 Two fences, stated plainly. (i) The identification of the safety side's integral obligation with **rung 3** is the S
