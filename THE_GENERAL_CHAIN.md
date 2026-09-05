@@ -97,7 +97,7 @@ deterministic). The chain gives three different answers for three depths:
 | protocol depth | binding statement at the ramified place | status |
 |---|---|---|
 | two digits (`𝔽₂[w]/(w^n)` and `ℤ/4`, the protocol as written) | mod-4 safety(3) | `[T-enum]` `h ≤ 16`, `[M]` `h = 32`, **`[C]` above** |
-| `k = ⌈\log_2(C(h,3)+1)⌉ ≤ 3\log_2 h` digits (one machine word per coefficient) | ℤ-safety(3), because a mod-`2^k` zero of coefficients bounded by `C(h,3)` is an exact zero | **`[P]`** (§81(c); the compiler at depth `k` is the same unit-division argument, assert owed) |
+| `k = 2\log_2 h − 2` digits (§83(c); §81 had `3\log_2 h`) | ℤ-safety(3), because a mod-`2^k` zero of coefficients bounded by `n(n−1)/6` is an exact zero | **`[P]`** (§81(c), §83(c); the compiler at depth `k` is the same unit-division argument, assert owed) |
 | the deployed prime `𝔭 \| p` | ℤ-safety(3) **and** TIV: the count of `p`-silent records within the budget (quantitative — exact avoidance is impossible once `3^h > p`); this is the probabilistic budget of `CRYSTALLINE.md` §2(1) | `[P]` + `[C]` (§6) |
 
 Everything else in `CRYSTALLINE.md` is unconditional and unchanged: completeness, canonical transcripts, recursion, the
@@ -145,6 +145,9 @@ What the chain says to a STARK implementer:
 | safety(`j`) for fold-injective sets in `ℤ/p^a`, every `a`, every prime `p > C(j)` (rung 3: `p ≥ 13`) | `[P]` (§82(c)) |
 | fold-injective safety(3) at `p = 3, 5, 7, 11` | `[C]`; exhaustive at `N = 9, 27, 25`, sampled at `81, 125, 49` |
 | the mass bound for `j`-flat sets at arbitrary conductor `N` | `[P]` (§82(b)) |
+| the `p`-group statement (fold-injective `T` in a finite abelian `p`-group, no periodic triple count) | `[P]` cyclic 2-groups, cyclic `p ≥ 13`, `ℤ/2^k × (ℤ/2)^r`; mass `≤ 12` in every abelian 2-group; `[C]` elsewhere (§83) |
+| **failure outside `p`-groups** | `[finite]`: `\{2,5,7,8,9,16\} ⊆ ℤ/20`, the `(3,3)` split with `aa^* = φ^{±4}` (§83(b)) |
+| coefficient bound of `e₃`: `M_u ≤ n(n−1)/6`, interval attains `n(n−2)/8` | `[P]` (§83(c)); Crystalline binds at `2\log_2 h − 2` digits |
 | mod-4 safety(3) (elementary form; two-digit Crystalline) | `[T-enum]` `h ≤ 16`, `[M]` `h = 32`, `[C]` above |
 | Crystalline binding at `3\log_2 h` digits | `[P]` modulo the depth-`k` compiler assert (§81(c)) |
 | TIV: the count of `p`-silent records against the budget | main term `3^L/p` `[P as marked]`; error term `[C]` — (V) at `w = 3`, §6 |

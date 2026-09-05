@@ -943,6 +943,16 @@ Harness `experiments/o026_radial_escape.py`.
   Exhaustive at `N = 9, 27, 25`, none found at `81, 125, 49`; open at `p = 3, 5, 7, 11` (masses listed). Negative result:
   the archimedean bound does not descend into the halves. Harness `experiments/o026bs_general_conductor.py`.
 
+- **The theorem in the group ring (O026 §83) `[P + finite]`:** the general object is a finite abelian `p`-group `G`, a set `T`
+  on which `x ↦ px` is injective, and the question whether the triple-sum count is periodic under a subgroup. **It fails
+  outside `p`-groups**: `\{2,5,7,8,9,16\} ⊆ ℤ/20` is pair-free and gon-free with a 10-periodic count — the `(3,3)` split
+  realising §79's Pell relation in `ℚ(\sqrt5)`; at 20 the gon-free zeros are exactly `(3,3)` and `(4,4)`, the cases the
+  prime 2 kills on smooth domains. **Coefficient bound**: `M_u ≤ n(n−1)/6`, attained up to `4/3` by the interval
+  (`C(n/2,2)`); the linear conjecture is false; `2\log_2 h − 2` digits bind. **Non-cyclic 2-groups**: mass `≤ 12` in every
+  abelian 2-group (Theorem A), a resolving character reduces to §79 (Lemma B), `ℤ/2^k × (ℤ/2)^r` proved (Theorem C); open
+  where two factors have order `≥ 4`. **Records are one transform**: `e₃ = (p₁∗p₁∗p₁ − 3p₁∗p₂ + 2p₃)/6` in `ℤ[G]`.
+  Harness `experiments/o026bt_group_ring.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
