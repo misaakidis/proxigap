@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The audit (O026 §103) `[P]`:** the prize's residue (R537) is the rung-1 class product; §§101–102 prove the count in the
+  dense regime `L > 4\ln p`, but the prize's arena `3^L ≤ ε^*p` (`L = \frac12\log_2 p`) is sparse, where Parseval shows no
+  sup-norm Fourier bound can certify TIV-freeness — the difficulty is integrality, not the subgroup. **The residue is not
+  closed.** Reformulation: TIV-freeness at the arena is `Σ_{λ≠0}Ĝ(λ) = p − 3^L`, a cancellation statement.
+  Harness `experiments/o026cm_residue_audit.py`.
+
 - **Synthesis of §§88–102:** `SYNTHESIS_SESSION_O026_88_102_20260905.md` — one object (`F_T`), rung 3 as a cocycle, the
   five-step geometric proof, why 12 and why cases, the modular half as a theorem (transfer, TIV, explicit for `h > \sqrt p`),
   the three places each with one sentence, the ledger and what would close the rest.
