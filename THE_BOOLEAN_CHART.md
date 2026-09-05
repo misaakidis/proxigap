@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **Proving the prize — one bracket up (O026 §106) `[P as marked]`:** the residue is base injectivity on the `2^L` binary
+  configurations at rank `L = n/(2(a−1))` (B150(iv)); Minkowski certifies it iff `p > L^{L/2}`, never at the answer rung but
+  at rank 64 (256-bit fields), 16 (Goldilocks), 8 (BabyBear). Hence correlated agreement holds, as marked, up to
+  `δ' = 1 − ρ − a'/n` with `a' = 8193 / 32769 / 65537`, beyond Johnson in every menu row; the band `(δ', δ^*)` of width
+  `3.9·10^{−3}` stays conditional on per-prime dissociativity of `\{g^i\}`. Harness `experiments/o026cp_prize_bracket.py`.
+
 - **TIV-freeness structurally (O026 §104) `[P]`:** the residue at the arena is a short-vector statement in the prime ideal
   lattice `𝔭 = (p, ζ − g)` of `ℤ[ζ_{2L}]`; Minkowski/AM–GM gives `λ_1² ≥ p^{2/L}`, the 448-bit certificate, and at the arena
   `p^{2/L} = 16 < L` with the Gaussian heuristic at `0.94L`: an ideal-SVP certification, not a geometry-of-numbers theorem.

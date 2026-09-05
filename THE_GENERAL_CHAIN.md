@@ -168,6 +168,7 @@ What the chain says to a STARK implementer:
 | Crystalline binding at `3\log_2 h` digits | `[P]` modulo the depth-`k` compiler assert (§81(c)) |
 | TIV: the count of `p`-silent records against the budget | main term `3^L/p` `[P as marked]`; **error term now `[P as marked]` for `h > p^ε` (O026 §101, BGK + Bourgain–Mordell) and `[P]` explicit for `h > \sqrt p + 1` (§102)**; the prize's budget accounting not re-audited |
 | the prize's attack half, `δ^* = 1 − ρ − a^*/n` | `[P as marked]` (`THE_PROOF.md` §11) |
+| **the safety half one bracket up** (O026 §106): correlated agreement up to `δ' = 1 − ρ − a'/n`, `a' = 2a^* − 1` at 256-bit fields (`32769`, `65537` for Goldilocks, BabyBear), with the residue empty by Minkowski's bound | `[P as marked]` — inherits every mark of `THE_PROOF.md` §11 and B150(iv)'s identification |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row
