@@ -154,11 +154,28 @@ for j in range(3, 14):
         ev = [r for r in range(0, j + 1) if r % 2 == 0 and r <= p]
         assert len(oe) == min((p + 1) // 2, (j + 1) // 2)
         assert len(ev) == min(p // 2 + 1, j // 2 + 1)
-        if p <= 4: assert len(oe) <= 2          # odd-r is a binomial for p <= 4
-        if p <= 3: assert len(ev) <= 2          # even-r is a binomial for p <= 3
+        assert (len(oe) <= 2) == (p <= 4 or j <= 4)   # odd-r binomial iff p<=4 or j<=4
+        assert (len(ev) <= 2) == (p <= 3 or j <= 3)   # even-r binomial iff p<=3 or j<=3
 print("    odd-r is a binomial for p <= 4 and even-r for p <= 3, at EVERY j   OK")
 print("    p<=1: e_j(B) = 0 (descent);  p<=2: e_{j-1}(B) = 0 (Thm A);  p=3: two binomials (Thm B);")
 print("    p=4: |e_{j-1}(B)| = |e_{j-3}(B)|, which at j = 3 is 'e_2(B) is a root of unity' (§78)")
+# rung 4 is globally binomial in the odd-r equation, so N3(B) = |B| when |A| = 4
+for p in range(1, 20):
+    assert min((p + 1) // 2, (4 + 1) // 2) <= 2
+print("    and rung 4 is globally binomial in the odd-r equation, at EVERY half size:")
+print("    |A| = 4 then forces N3(B) = |B| exactly (duality cancels the A-factors pointwise)")
+def Nk(X, k, h):
+    return sum(x * x for x in es(X, k, h))
+for h in (16, 32):
+    for q in (4, 5):
+        vals = set()
+        for cb in itertools.combinations(range(1, h), q - 1):
+            B = (0,) + cb
+            if not pairfree(B, h): continue
+            vals.add(Nk(B, 3, h) == q)
+        if q == 4: assert vals == {True},  (h, q, vals)    # automatic by duality
+        if q == 5: assert vals == {False}, (h, q, vals)    # never: (4,5) is dead here
+    print(f"    h = {h:3d}: N3(B) = |B| always at |B| = 4, never at |B| = 5   OK")
 
 # ---------------------------------------------------------------- (4) duality and the floor
 print("(4) duality e_j(T) = e_n(T) e_{n-j}(-T), hence n >= j+4 given safety(1),(2),(3)")
