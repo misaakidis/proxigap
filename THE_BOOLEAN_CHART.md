@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The sporadics from the horizon (O026 §114) `[T]`:** the flat pair-free sets of §97 are Barker-2, Barker-3 (dilated) and
+  Barker-7 written on the antipodal classes; one fold down each is a regular gon minus one vertex, centroid a root of unity;
+  lifting the gon-minus-a-vertex with every sign word yields exactly the Barker-7 orbit at `h = 8` and nothing at `h = 16`.
+  No lattice point of the arena lies on the Minkowski boundary; the inflated boundary is the Barker/merit-factor gap.
+  Harness `experiments/o026cx_barker.py`.
+
 - **The modular residue identified (O026 §113) `[P]`:** the class product at frequency `λ` is the Galois conjugate `σ_λ(u_0)`
   of one unit `u_0 = ζ^{−Σx}·σ_3(η)/η` of the Gauss-period field, the multiplicative 3-cocycle of the cyclotomic unit
   `η = Π(1 − ζ^{x_i})` (twin of §98's additive cocycle); `1 + \#\mathrm{TIV} = (3^L + 2L\,\mathrm{Tr}_{K/ℚ}(u_0))/p`, so TIV-freeness is
