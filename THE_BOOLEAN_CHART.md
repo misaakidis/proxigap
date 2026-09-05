@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The fully geometric proof (O026 §96) `[P]`:** `THE_GEOMETRIC_PROOF.md` — safety(3) on the regular `2^m`-gon with four
+  tools only: the circle (law of cosines, averaging over dilations), Euclidean triangles, closed polygons on the `2h`-gon
+  (antipodal decomposition), and the binary tree (the isosceles rule, which is the 2-adic mass law; `\sqrt2` the only surd).
+  Six steps; Newton–Girard, Lam–Leung, Kronecker, Galois, valuations and the real subfield each named by their geometric
+  content. Harness `experiments/o026cf_isosceles.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
