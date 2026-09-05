@@ -112,6 +112,39 @@
   "verified_how": "386-D, by per-size Markov with budgets proportional to C(128,f)2^f",
   "why_closed": "TRUE and verified, but it leads nowhere for the question actually asked. The prize intends reading A -- a GIVEN field (K.coding.the_prize_intends_reading_A) -- and LANDING_DIGITAL retires prime-counting Markov arguments outright: they say NOTHING about a NAMED prime. Cite it freely as a density result; never build the safety argument on it."
  },
+ "K.coding.a_library_bug_claimed_the_wrong_law": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.mod3_incompatibility"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.T",
+  "payoff": "the only error class in this corpus that no amount of mathematical care prevents -- and the two things that caught it, a value-set diagnostic and a second implementation, are both cheap",
+  "provenance": [
+   {
+    "anchor": "`gcdex` unpacking bug",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "An unpacking bug in a library call produced an artifact that briefly claimed the WRONG mod-3 law. It was caught by a value-set diagnostic, corrected, and the true law cross-validated by a second implementation.",
+  "status": "PROVED",
+  "verified_how": "owned in the arc's corrections ledger, with the diagnostic that caught it named"
+ },
  "K.coding.a_vacuous_kill_is_worse_than_none": {
   "concepts": [
    "C.falsifier_run",
@@ -3689,6 +3722,42 @@
   "status": "THM",
   "verified_how": "[T]; stated among the structural facts"
  },
+ "K.coding.the_distance_is_four_items": {
+  "concepts": [
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.mod3_incompatibility"
+   },
+   {
+    "kind": "about",
+    "to": "M.terminal_spectrum"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "the longest pole is an assembly write-up that blocks nothing mathematical, which is the kind of fact a programme loses track of",
+  "provenance": [
+   {
+    "anchor": "one mod-3 law (in explicit reduction)",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The remaining distance is four items and only one is mathematics: one mod-3 law in explicit reduction, one bookkeeping document, one finite per-prime computation, and writing.",
+  "status": "DERIV",
+  "verified_how": "stated as the arc's roadmap, in order, with each item's dependency named"
+ },
  "K.coding.the_fibre_is_a_constant_weight_code": {
   "concepts": [
    "C.constant_weight_code",
@@ -4591,6 +4660,45 @@
   "status": "DERIV",
   "verified_how": "[P]; the agreement across the three derivations is what the round verifies"
  },
+ "K.coding.tiv_is_the_entire_prime_dependence": {
+  "concepts": [
+   "C.fermat_quotient",
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic",
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.good_reduction_away_from_2"
+   },
+   {
+    "kind": "about",
+    "to": "M.moore_tiv_min_weight"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "payoff": "isolates all characteristic-p content into one object, which is what makes the two halves of the programme separable at all",
+  "provenance": [
+   {
+    "anchor": "TIV = the entire prime-dependence",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The discriminants have 2-power norms, so there is good reduction away from 2 and the dichotomy is exact for every split prime: TIV is the ENTIRE prime-dependence of the problem, and everything else can be proved over the integers.",
+  "status": "DERIV",
+  "verified_how": "[P]; and the same Fermat-quotient layer is shown to carry the characteristic-zero rigidity as well"
+ },
  "K.coding.twelve_mechanisms_and_one_gate": {
   "concepts": [
    "C.the_comma",
@@ -4662,6 +4770,50 @@
   "statement": "The corpus's two coordinate systems -- parity halves and the antipodal fold -- are one equation: the fold equation is Newton's identity for the core, and its odd part is exactly the proportionality of the core's parity halves.",
   "status": "PROVED",
   "verified_how": "section 51, proved; harness o026av"
+ },
+ "K.coding.two_objects_are_called_the_weight_floor": {
+  "concepts": [
+   "C.naming_guard",
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.coding",
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.weight_floor"
+   },
+   {
+    "kind": "about",
+    "to": "M.ambiguity_weight_floor"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.T",
+  "payoff": "the refutation of one would silently kill the other if they were merged -- and the live one has a proved successor and a claim resting on it, so the merge would have propagated a false refutation into the lattice side",
+  "provenance": [
+   {
+    "anchor": "Weight floor refuted (B156, counterexample `(1−ζ)(1+ζ²)`)",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   },
+   {
+    "anchor": "**`w ≥ p^{2/d}`**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Two different statements are called the weight floor: a LIVE ideal-lattice minimum bounding a ternary vector's weight below by a power of the prime, and a REFUTED odd-tower claim that ambiguity has a weight threshold. They share the phrase and nothing else.",
+  "status": "PROVED",
+  "verified_how": "the two are stated in different documents with different expressions; the refuting round names the counterexample as a circular/Prouhet family, which is an ambiguity statement, not a lattice minimum"
  },
  "K.coding.two_retractions_inside_the_arc": {
   "concepts": [

@@ -153,6 +153,17 @@ v(1 + y^d) = 2^{v_2(d)}
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.ambiguity_weight_floor` — **REFUTED**
+
+```
+the AMBIGUITY weight floor: above some weight the family is unambiguous      [FALSE AS STATED -- counterexample (1 - zeta)(1 + zeta^2)]
+```
+- INEQUALITY, CONJ
+- holds when: NOT the lattice weight floor w >= p^{2/d} (M.weight_floor), which is live and proved. This one is the odd tower's claim that ambiguity has a weight threshold, and the circular/Prouhet family is ambiguous AT ANY WEIGHT
+- regimes: G.smooth
+- verified: refuted by an explicit two-factor counterexample; the replacement classification is stated in the same round
+- `b116b21` notes/SYNTHESIS_THE_ODD_TOWER_20260827.md
+
 ### `M.anchor_law`
 
 ```
@@ -302,6 +313,19 @@ proximity gaps on the smooth domain are arc geometry, with a sharp gap at the op
 - regimes: G.smooth
 - verified: Theorem 171-A
 - `796fd739` notes/PRIZE_PROOF_ROUND171_20260817.md
+
+### `M.arcsine_identity`
+
+```
+Lambda(s(c)) = -zeta^c,   exactly
+```
+- IDENTITY, DERIV
+- holds when: together with the Dirichlet-kernel calculus Lambda(D_alpha) = zeta^{2j+c} s((alpha-1)c) s((alpha+1)c) / s(c)^4
+- regimes: G.smooth
+- verified: [P] exact
+- derivations: 1 path(s), **1 independent**
+  - [M.sine_calculus] via C.sine_calculus
+- `b116b21` notes/SYNTHESIS_THE_ODD_TOWER_20260827.md
 
 ### `M.arf_route_closed` — **TERMINAL**
 
@@ -1287,6 +1311,17 @@ Ebar_j = e_j^2 - 2 D_j,   D_j = sum_{i>=1} (-1)^{i+1} e_{j-i} e_{j+i};   so Ebar
   - [M.frobenius_phase_descent] via C.frobenius
 - `c426586` SAFETY.md
 
+### `M.descent_is_berlekamp_massey`
+
+```
+the descent IS Berlekamp-Massey, with the carry as the connection polynomial;  and Res(A_e, A_o) = +- prod_{i<j} (t_i + t_j)
+```
+- IDENTITY, DERIV
+- holds when: with the copy/pinch/free trichotomy classifying the steps
+- regimes: G.smooth
+- verified: [P]
+- `b116b21` notes/SYNTHESIS_THE_ODD_TOWER_20260827.md
+
 ### `M.descent_lemma` — **SUPERSEDED**
 
 ```
@@ -2239,6 +2274,19 @@ class( F^i / F^{i+2} ) = i * chi_{-1}   -- adjacent digit planes glue by this
   - [M.lucas_basis_theorem] via C.lucas_basis,C.lucas → [M.master_equation] via C.mahler_moments,C.lucas → [M.moment_planes] via C.mahler_moments,C.character_panel
 - `c426586` SAFETY.md
 
+### `M.good_reduction_away_from_2`
+
+```
+the discriminants have 2-POWER NORMS, so there is good reduction away from 2 and the dichotomy is EXACT for every split prime
+```
+- EQUATION, DERIV
+- holds when: hence TIV is the ENTIRE prime-dependence of the problem
+- regimes: G.smooth
+- verified: [P]
+- derivations: 1 path(s), **1 independent**
+  - [M.kappa_ladder_is_fermat_quotient] via C.fermat_quotient
+- `b116b21` notes/SYNTHESIS_THE_ODD_TOWER_20260827.md
+
 ### `M.graeffe`
 
 ```
@@ -2619,6 +2667,17 @@ augmenting the absorption with occupied-shadow, the transpose kernel is { (mu, n
 - derivations: 1 path(s), **1 independent**
   - [M.psi_canonical] via C.fold → [M.projection_identity] via C.fold,C.kummer → [M.block_absorption_split] via C.twisted_kummer → [M.certificate_recursion] via C.phantom_pair
 - `c426586` SAFETY.md
+
+### `M.kappa_ladder_is_fermat_quotient`
+
+```
+the depth ladder is the DIGIT STREAM of the Fermat quotient at 3;  the sub-conductor rungs are sign-blind
+```
+- IDENTITY, DERIV
+- holds when: and the certificate dictionary is order plus Fermat-quotient nondegeneracy
+- regimes: G.smooth
+- verified: [P]
+- `b116b21` notes/SYNTHESIS_THE_ODD_TOWER_20260827.md
 
 ### `M.kernel_functional_law`
 
@@ -3250,6 +3309,19 @@ the mirror law      [FALSE at h = 32]
 - verified: refuted by counterexample at h = 32
 - `c426586` SAFETY.md
 
+### `M.mod3_incompatibility`
+
+```
+for circular sheets at residue masses (alpha, beta >= 3, alpha + beta = 2 mod 4, at least 10), the two congruences   e_3(A) = -zeta e_1(A) e_2(B)   and   e_3(B) = -zeta^{-1} e_2(A) e_1(B)   mod 3 NEVER HOLD SIMULTANEOUSLY
+```
+- EQUATION, MEASURED
+- holds when: individually satisfiable, jointly never. Exhaustive at conductors 16 and 32: 128 of 9,728 match one congruence, and ZERO match both
+- regimes: G.smooth
+- verified: [M] exhaustive at two scales and cross-validated by two implementations; it re-derives the closed theorems as a check. The proof is fully reduced to explicit sine identities on finitely-generated families
+- derivations: 1 path(s), **1 independent**
+  - [M.sine_calculus] via C.sine_calculus → [M.sine_calculus] via C.sine_calculus → [M.three_only_law+M.arcsine_identity] via C.sine_calculus,C.fermat_quotient
+- `b116b21` notes/SYNTHESIS_THE_ODD_TOWER_20260827.md
+
 ### `M.moment_planes`
 
 ```
@@ -3262,6 +3334,19 @@ over Z the Lucas coordinates of E_1 are the binomial/Mahler moments b_j = sum_x 
 - derivations: 1 path(s), **1 independent**
   - [M.lucas_basis_theorem] via C.lucas_basis,C.lucas → [M.master_equation] via C.mahler_moments,C.lucas
 - `c426586` SAFETY.md
+
+### `M.moore_tiv_min_weight`
+
+```
+Moore-freeness, TIV and injectivity are all the MINIMUM TERNARY WEIGHT of cyclotomic codes
+```
+- EQUATION, DERIV
+- holds when: three separately named conditions, one coding-theoretic quantity
+- regimes: G.smooth
+- verified: [P]
+- derivations: 1 path(s), **1 independent**
+  - [M.kappa_ladder_is_fermat_quotient] via C.fermat_quotient → [M.good_reduction_away_from_2] via C.certify_absence
+- `b116b21` notes/SYNTHESIS_THE_ODD_TOWER_20260827.md
 
 ### `M.movable`
 
@@ -3746,6 +3831,19 @@ e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F)
 - regimes: G.smooth
 - verified: 369
 - `85026ce2` notes/PRIZE_PROOF_ROUND369_20260819.md
+
+### `M.pell_conic_tower`
+
+```
+the circular family is a TOWER OF PELL CONICS -- torus orbits over the base camp, whose floor coordinates are (+-zeta_8^a, eta^m, w_8^e)
+```
+- IDENTITY, DERIV
+- holds when: norms telescope as iterated Pell forms, so the certificate is a finite Pell box
+- regimes: G.smooth
+- verified: [P]; a Pell-twist slip in the conic verification is owned in the arc's corrections ledger
+- derivations: 1 path(s), **1 independent**
+  - [M.sine_calculus] via C.sine_calculus → [M.three_only_law] via C.pell_ladder
+- `b116b21` notes/SYNTHESIS_THE_ODD_TOWER_20260827.md
 
 ### `M.pell_obstruction`
 
@@ -4530,6 +4628,17 @@ over Z[eta]:  e_3(T) = Ecal + zeta*Ocal  with Ecal = x_3(a) + a E_2, Ocal = eta 
 - verified: section 24, proved and checked 696/696; harness o026u_sign_operator.py
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.sine_calculus`
+
+```
+s(a) = 1 - zeta^a,  with three laws:  L1 the lowbit valuation, L2 sines norm to sines, and L3 odds act by index multiplication
+```
+- DEFINITION, DERIV
+- holds when: the whole apparatus of the odd tower compiles into this one function
+- regimes: G.smooth
+- verified: [P] -- the three laws are proved and the compilation is exhibited
+- `b116b21` notes/SYNTHESIS_THE_ODD_TOWER_20260827.md
+
 ### `M.single_coset_brightness`
 
 ```
@@ -4875,6 +4984,28 @@ a quarter-lift of n >= 2 points is never Teichmuller mod p_3^2      [FALSE]
 - derivations: 0 path(s), **0 independent**
 - `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
 
+### `M.teleport`
+
+```
+the sheet split closes the rung j = 2 at every mass and every conductor, in five lines
+```
+- EQUATION, DERIV
+- holds when: the teleport
+- regimes: G.smooth
+- verified: [P], five lines
+- `b116b21` notes/SYNTHESIS_THE_ODD_TOWER_20260827.md
+
+### `M.terminal_spectrum`
+
+```
+all remaining characteristic-zero content sits at conductor 256 with mass at most 128
+```
+- EQUATION, DERIV
+- holds when: the terminal spectrum -- the arena the per-prime object occupies
+- regimes: G.smooth
+- verified: [P]
+- `b116b21` notes/SYNTHESIS_THE_ODD_TOWER_20260827.md
+
 ### `M.the_one_law`
 
 ```
@@ -4950,6 +5081,19 @@ three-addend addition is a Markov chain with carry state in {0,1,2} -- a dimensi
 - derivations: 1 path(s), **1 independent**
   - [M.lucas_basis_theorem] via C.lucas_basis,C.lucas → [M.master_equation] via C.lucas_basis,C.transfer_channel
 - `c426586` SAFETY.md
+
+### `M.three_only_law`
+
+```
+the residue sheets are CIRCULAR everywhere -- sine-monomials
+```
+- EQUATION, DERIV
+- holds when: a two-line coefficient argument: the square root of -2 has exactly two monomials, and the projection realizes
+- regimes: G.smooth
+- verified: [P], two lines; confirmed on 43 million encodings at conductor 64 before being proved
+- derivations: 1 path(s), **1 independent**
+  - [M.sine_calculus] via C.sine_calculus
+- `b116b21` notes/SYNTHESIS_THE_ODD_TOWER_20260827.md
 
 ### `M.three_term_law`
 
@@ -5079,6 +5223,17 @@ Phi_n(x) = x^{n/2} + 1 = (x+1)^{n/2} mod 2; v_q(2) = n/2, R/q = F_2
   - [M.shell_is_ramification_depth] via C.total_ramification
   - [M.smoothness_is_ramification] via C.total_ramification
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.total_rigidity`
+
+```
+total rigidity at mass at most 7, at EVERY conductor
+```
+- INEQUALITY, DERIV
+- holds when: from the syzygy calculus, a complete decision procedure of global dimension 1; the mass-6 middle is closed
+- regimes: G.smooth
+- verified: [P]
+- `b116b21` notes/SYNTHESIS_THE_ODD_TOWER_20260827.md
 
 ### `M.transfer_determinant`
 
@@ -5313,6 +5468,8 @@ Delta(S) = sum_{i<j} 2^{v_2(a_i - a_j)} = v( prod_{i<j} (y^{a_i} + y^{a_j}) ),  
 - holds when: n_c^{(t)} = #{a in S : a = c mod 2^t}. The determinant reading holds until Delta reaches the wall
 - regimes: G.smooth
 - verified: both equalities verified on 900 sets at kappa = 3,4,5
+- derivations: 1 path(s), **1 independent**
+  - [M.descent_is_berlekamp_massey] via C.ultrametric_energy
 - `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.uncertainty_relation`
@@ -5425,7 +5582,7 @@ Voloch's d^{4/3} IS Corvaja-Zannier's n^{2/3}
 w >= p^{2/d};  no accident once p > (n/4)^{n/4}
 ```
 - INEQUALITY, PROVED
-- holds when: the ideal-lattice minimum applied to the ternary vector; unconditional above the floor
+- holds when: the ideal-lattice minimum applied to the ternary vector; unconditional above the floor. NOT the odd tower's ambiguity weight floor (M.ambiguity_weight_floor), which is a different statement in a different arc and is REFUTED -- the two share the phrase 'weight floor' and nothing else
 - regimes: G.smooth
 - verified: derived from M.lambda1
 - derivations: 3 path(s), **1 independent**

@@ -175,6 +175,10 @@
   "gloss": "before promoting a measured law, search exactly what it forbids and price the control rate beside it, so a null result is evidence rather than coverage. Adopted because promote-without-probe had already cost this programme three retractions",
   "name": "the falsifier run"
  },
+ "C.fermat_quotient": {
+  "gloss": "the depth ladder is the digit stream of the Fermat quotient at 3, with the sub-conductor rungs sign-blind -- and the same Fermat-quotient layer carries the characteristic-zero rigidity, so one object serves both the per-prime and the integral sides",
+  "name": "the Fermat quotient as the ladder"
+ },
  "C.fold": {
   "gloss": "pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is also the q-adic tree",
   "name": "the fold"
@@ -351,6 +355,10 @@
   "gloss": "fibring a family by splitting the configuration into its antipodal pairs and its pair-free core, so every family is graded by core size",
   "name": "peeling over pair-free cores"
  },
+ "C.pell_ladder": {
+  "gloss": "the unit 1 + sqrt 2 generates the floor's unit group, norms telescope as iterated Pell forms, and the circular family is a tower of Pell conics over that base -- so the certificate is a finite Pell box",
+  "name": "the Pell ladder and its conics"
+ },
  "C.phantom_pair": {
   "gloss": "the certificate space is the preimage of the complement-supported sources, and single phantoms are impossible by the even-boundary law, so the off-support half of the theory is entirely PAIRS -- which re-derives the 'invariant base plus bounded cherry' shape from inside the certificate theory, with the cherry as a virtual pair",
   "name": "phantom-pair certificates"
@@ -446,6 +454,10 @@
  "C.sign_in_the_ext": {
   "gloss": "-1 = 1 in F_2, so the sign exists in NO digit -- only in the extensions between digit planes. Phase spin-blindness, the kill as a first quantum correction, and the integral non-splitting of isotypic components all derive from that one identity",
   "name": "the sign lives in the Ext"
+ },
+ "C.sine_calculus": {
+  "gloss": "one function s(a) = 1 - zeta^a under three laws -- lowbit valuation, sines norming to sines, and odds acting by index multiplication. The whole apparatus of the odd tower compiles into it",
+  "name": "the sine calculus"
  },
  "C.spectral_gap": {
   "gloss": "solvability on a support read as a gap of prescribed length in an explicit Fourier window",

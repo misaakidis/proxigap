@@ -5955,5 +5955,140 @@
   "via": [
    "C.two_horn_budget"
   ]
+ },
+ {
+  "from": [
+   "M.sine_calculus"
+  ],
+  "provenance": [
+   {
+    "anchor": "**THE 3-ONLY LAW PROVED** (two-line coefficient argument",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.three_only_law",
+  "verified_how": "the two-monomial form of the square root of -2, read in the sine calculus",
+  "via": [
+   "C.sine_calculus"
+  ]
+ },
+ {
+  "from": [
+   "M.three_only_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "Circular family = a tower of **Pell conics**",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.pell_conic_tower",
+  "verified_how": "circular sheets are parametrised by the Pell ladder's torus orbits",
+  "via": [
+   "C.pell_ladder"
+  ]
+ },
+ {
+  "from": [
+   "M.sine_calculus"
+  ],
+  "provenance": [
+   {
+    "anchor": "Arcsine identity `Λ(s(c)) = −ζ^c` exact",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.arcsine_identity",
+  "verified_how": "the third sine law evaluated on the logarithm",
+  "via": [
+   "C.sine_calculus"
+  ]
+ },
+ {
+  "from": [
+   "M.three_only_law",
+   "M.arcsine_identity"
+  ],
+  "provenance": [
+   {
+    "anchor": "e_3(A) ≡ −ζe_1(A)e_2(B)",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.mod3_incompatibility",
+  "verified_how": "circularity makes the system explicit in sine-rationals, where the joint refusal is measured",
+  "via": [
+   "C.sine_calculus",
+   "C.fermat_quotient"
+  ]
+ },
+ {
+  "from": [
+   "M.kappa_ladder_is_fermat_quotient"
+  ],
+  "provenance": [
+   {
+    "anchor": "**Good reduction away from 2** (discriminants have 2-power norms)",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.good_reduction_away_from_2",
+  "verified_how": "the discriminants' 2-power norms leave every odd prime unramified",
+  "via": [
+   "C.fermat_quotient"
+  ]
+ },
+ {
+  "from": [
+   "M.good_reduction_away_from_2"
+  ],
+  "provenance": [
+   {
+    "anchor": "Moore/TIV/injectivity = min ternary weight of cyclotomic codes",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.moore_tiv_min_weight",
+  "verified_how": "with the prime-dependence isolated, the remaining condition is a minimum-weight question",
+  "via": [
+   "C.certify_absence"
+  ]
+ },
+ {
+  "from": [
+   "M.descent_is_berlekamp_massey"
+  ],
+  "provenance": [
+   {
+    "anchor": "Descent = Berlekamp–Massey (carry = connection polynomial)",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.ultrametric_energy",
+  "verified_how": "the resultant of the two halves is the product over pairs -- the same number as the energy",
+  "via": [
+   "C.ultrametric_energy"
+  ]
  }
 ]

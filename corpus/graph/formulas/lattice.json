@@ -360,7 +360,7 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "the ideal-lattice minimum applied to the ternary vector; unconditional above the floor",
+  "holds_when": "the ideal-lattice minimum applied to the ternary vector; unconditional above the floor. NOT the odd tower's ambiguity weight floor (M.ambiguity_weight_floor), which is a different statement in a different arc and is REFUTED -- the two share the phrase 'weight floor' and nothing else",
   "kind": "INEQUALITY",
   "provenance": [
    {

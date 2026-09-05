@@ -1,0 +1,366 @@
+{
+ "M.ambiguity_weight_floor": {
+  "area": "odd_tower",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.three_only_law"
+   }
+  ],
+  "expr": "the AMBIGUITY weight floor: above some weight the family is unambiguous      [FALSE AS STATED -- counterexample (1 - zeta)(1 + zeta^2)]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "NOT the lattice weight floor w >= p^{2/d} (M.weight_floor), which is live and proved. This one is the odd tower's claim that ambiguity has a weight threshold, and the circular/Prouhet family is ambiguous AT ANY WEIGHT",
+  "killed_by": "73c3e5ae",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "Weight floor refuted (B156, counterexample `(1−ζ)(1+ζ²)`)",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "T": "O.T",
+   "w": {
+    "range": "the weight of the configuration",
+    "role": "weight"
+   }
+  },
+  "verified_how": "refuted by an explicit two-factor counterexample; the replacement classification is stated in the same round",
+  "why_closed": "false as stated: the circular/Prouhet family is ambiguous at any weight, by the two-factor counterexample. Replaced by a corrected classification -- Parseval small support, the sampler-Moore dichotomy, and characteristic-3 Frobenius freeness"
+ },
+ "M.arcsine_identity": {
+  "area": "odd_tower",
+  "expr": "Lambda(s(c)) = -zeta^c,   exactly",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "together with the Dirichlet-kernel calculus Lambda(D_alpha) = zeta^{2j+c} s((alpha-1)c) s((alpha+1)c) / s(c)^4",
+  "kind": "IDENTITY",
+  "payoff": "makes every value in the remaining system a sine-rational, which is what reduces the open law to explicit identities",
+  "provenance": [
+   {
+    "anchor": "Arcsine identity `Λ(s(c)) = −ζ^c` exact",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T"
+  },
+  "verified_how": "[P] exact"
+ },
+ "M.descent_is_berlekamp_massey": {
+  "area": "odd_tower",
+  "expr": "the descent IS Berlekamp-Massey, with the carry as the connection polynomial;  and Res(A_e, A_o) = +- prod_{i<j} (t_i + t_j)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "with the copy/pinch/free trichotomy classifying the steps",
+  "kind": "IDENTITY",
+  "payoff": "names the descent as a classical algorithm, and its resultant as the same product over pairs the corpus already carries as the ultrametric energy",
+  "provenance": [
+   {
+    "anchor": "Descent = Berlekamp–Massey (carry = connection polynomial)",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T"
+  },
+  "verified_how": "[P]"
+ },
+ "M.good_reduction_away_from_2": {
+  "area": "odd_tower",
+  "expr": "the discriminants have 2-POWER NORMS, so there is good reduction away from 2 and the dichotomy is EXACT for every split prime",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "hence TIV is the ENTIRE prime-dependence of the problem",
+  "kind": "EQUATION",
+  "payoff": "isolates all characteristic-p content into one named object, so everything else can be proved over the integers",
+  "provenance": [
+   {
+    "anchor": "**Good reduction away from 2** (discriminants have 2-power norms)",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "O_dichotomy": "O.dichotomy",
+   "TIV": "O.TIV"
+  },
+  "verified_how": "[P]"
+ },
+ "M.kappa_ladder_is_fermat_quotient": {
+  "area": "odd_tower",
+  "expr": "the depth ladder is the DIGIT STREAM of the Fermat quotient at 3;  the sub-conductor rungs are sign-blind",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "and the certificate dictionary is order plus Fermat-quotient nondegeneracy",
+  "kind": "IDENTITY",
+  "payoff": "one classical object carries both the per-prime certificate and the characteristic-zero rigidity",
+  "provenance": [
+   {
+    "anchor": "κ-ladder = digit stream of the **Fermat quotient**",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "TIV": "O.TIV"
+  },
+  "verified_how": "[P]"
+ },
+ "M.mod3_incompatibility": {
+  "area": "odd_tower",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "e_3(A) ≡ −ζe_1(A)e_2(B)",
+      "commit": "b116b21",
+      "date": "2026-08-27",
+      "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.pair_equations",
+    "verified_how": "these are the node system's two identities read mod 3 -- the same pair of congruences, at a third prime"
+   }
+  ],
+  "expr": "for circular sheets at residue masses (alpha, beta >= 3, alpha + beta = 2 mod 4, at least 10), the two congruences   e_3(A) = -zeta e_1(A) e_2(B)   and   e_3(B) = -zeta^{-1} e_2(A) e_1(B)   mod 3 NEVER HOLD SIMULTANEOUSLY",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "individually satisfiable, jointly never. Exhaustive at conductors 16 and 32: 128 of 9,728 match one congruence, and ZERO match both",
+  "kind": "EQUATION",
+  "payoff": "if proved, the whole route becomes unconditional -- terminal j = 3, and with the odd machine every odd residue closes at every conductor with no computation",
+  "provenance": [
+   {
+    "anchor": "e_3(A) ≡ −ζe_1(A)e_2(B)",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[M] exhaustive at two scales and cross-validated by two implementations; it re-derives the closed theorems as a check. The proof is fully reduced to explicit sine identities on finitely-generated families"
+ },
+ "M.moore_tiv_min_weight": {
+  "area": "odd_tower",
+  "expr": "Moore-freeness, TIV and injectivity are all the MINIMUM TERNARY WEIGHT of cyclotomic codes",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "three separately named conditions, one coding-theoretic quantity",
+  "kind": "EQUATION",
+  "payoff": "puts the per-prime question in a form the coding literature already has vocabulary for",
+  "provenance": [
+   {
+    "anchor": "Moore/TIV/injectivity = min ternary weight of cyclotomic codes",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "O_code": "O.code",
+   "TIV": "O.TIV"
+  },
+  "verified_how": "[P]"
+ },
+ "M.pell_conic_tower": {
+  "area": "odd_tower",
+  "expr": "the circular family is a TOWER OF PELL CONICS -- torus orbits over the base camp, whose floor coordinates are (+-zeta_8^a, eta^m, w_8^e)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "norms telescope as iterated Pell forms, so the certificate is a finite Pell box",
+  "kind": "IDENTITY",
+  "payoff": "turns the classified solution space into an explicitly parametrised tower with a finite certificate",
+  "provenance": [
+   {
+    "anchor": "Circular family = a tower of **Pell conics**",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T"
+  },
+  "verified_how": "[P]; a Pell-twist slip in the conic verification is owned in the arc's corrections ledger"
+ },
+ "M.sine_calculus": {
+  "area": "odd_tower",
+  "canonical": true,
+  "expr": "s(a) = 1 - zeta^a,  with three laws:  L1 the lowbit valuation, L2 sines norm to sines, and L3 odds act by index multiplication",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the whole apparatus of the odd tower compiles into this one function",
+  "kind": "DEFINITION",
+  "payoff": "one function and three laws replace a stack of separately developed machinery",
+  "provenance": [
+   {
+    "anchor": "`s(a) = 1 − ζ^a` under L1 (lowbit valuation)",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "root of unity"
+   }
+  },
+  "verified_how": "[P] -- the three laws are proved and the compilation is exhibited"
+ },
+ "M.teleport": {
+  "area": "odd_tower",
+  "expr": "the sheet split closes the rung j = 2 at every mass and every conductor, in five lines",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the teleport",
+  "kind": "EQUATION",
+  "payoff": "an entire rung closed unconditionally and cheaply, which is the model the higher rungs are routed toward",
+  "provenance": [
+   {
+    "anchor": "**The teleport** (sheet split): `j = 2` closed at every mass and conductor in five lines",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "safety": "O.safety"
+  },
+  "verified_how": "[P], five lines"
+ },
+ "M.terminal_spectrum": {
+  "area": "odd_tower",
+  "expr": "all remaining characteristic-zero content sits at conductor 256 with mass at most 128",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the terminal spectrum -- the arena the per-prime object occupies",
+  "kind": "EQUATION",
+  "payoff": "bounds the remaining char-0 work to one conductor and one mass range",
+  "provenance": [
+   {
+    "anchor": "all remaining char-0 content at **conductor 256, mass ≤ 128**",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "TIV": "O.TIV"
+  },
+  "verified_how": "[P]"
+ },
+ "M.three_only_law": {
+  "area": "odd_tower",
+  "expr": "the residue sheets are CIRCULAR everywhere -- sine-monomials",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "a two-line coefficient argument: the square root of -2 has exactly two monomials, and the projection realizes",
+  "kind": "EQUATION",
+  "payoff": "classifies the solution space COMPLETELY at every conductor, which is what turns the residue from a search into a parametrised family",
+  "provenance": [
+   {
+    "anchor": "**THE 3-ONLY LAW PROVED** (two-line coefficient argument",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[P], two lines; confirmed on 43 million encodings at conductor 64 before being proved"
+ },
+ "M.total_rigidity": {
+  "area": "odd_tower",
+  "expr": "total rigidity at mass at most 7, at EVERY conductor",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "from the syzygy calculus, a complete decision procedure of global dimension 1; the mass-6 middle is closed",
+  "kind": "INEQUALITY",
+  "payoff": "an unconditional mass ceiling for rigidity, uniform in the conductor",
+  "provenance": [
+   {
+    "anchor": "total rigidity `m ≤ 7`, every conductor",
+    "commit": "b116b21",
+    "date": "2026-08-27",
+    "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T"
+  },
+  "verified_how": "[P]"
+ }
+}

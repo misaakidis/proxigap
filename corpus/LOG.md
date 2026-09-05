@@ -2963,3 +2963,72 @@ vacuous, stated as a theorem rather than an apology, which is the first thing a
 referee asks. `K.coding.every_domain_axiom_is_load_bearing`.
 
 **Batch bound:** commits — 25, the ceiling.
+
+---
+
+# BATCH 42 — gap backfill 22/29: the odd tower, R544–R572
+
+*25 commits. Source: `notes/SYNTHESIS_THE_ODD_TOWER_20260827.md` @ `b116b21`.*
+
+13 formulas, 7 steps, 4 claims, 3 concepts, 1 question, 1 refutation.
+
+## The linter caught me overwriting a live node, and it was right
+
+I banked the arc's *"weight floor refuted (counterexample `(1−ζ)(1+ζ²)`)"* under
+the id `M.weight_floor` — which **already existed**, LIVE and PROVED, from the
+original backfill. Two live things rest on it: `M.weight_floor_by_level` and
+`K.lattice.norm_route_saturated`. Invariant 15 refused both instantly.
+
+They are **two different statements sharing a phrase**:
+
+- `M.weight_floor` — `w ≥ p^{2/d}`, the **ideal-lattice minimum** applied to a
+  ternary vector, from the digital landing document. Live, proved, with a
+  by-level successor.
+- `M.ambiguity_weight_floor` — the odd tower's claim that **ambiguity** has a
+  weight threshold. Refuted: the circular/Prouhet family is ambiguous *at any
+  weight*.
+
+Restored the original unchanged, banked the refuted one under its own id, and
+added a `NOT:` line to each `holds_when` naming the other. Recorded as
+`K.coding.two_objects_are_called_the_weight_floor`.
+
+Had the merge stood, the refutation would have propagated a **false** kill into
+the lattice side and taken a proved successor and a live claim with it. That is
+the `δ*` failure — the one this whole rebuild was designed against — reproduced
+exactly, twenty-two batches in, by me. The linter caught it in one run because
+the node had downstream support edges, which is precisely why invariant 15 exists.
+
+## The arc
+
+`M.sine_calculus` — one function `s(a) = 1 − ζ^a` and three laws, into which the
+whole apparatus compiles. From it `M.three_only_law` (two lines: `√−2` has two
+monomials, so the residue sheets are **circular everywhere**) and
+`M.pell_conic_tower` (the circular family is a tower of Pell conics, so the
+certificate is a finite Pell box).
+
+`M.mod3_incompatibility` is the arc's open object — and it is
+`M.pair_equations` **read mod 3**, banked with a `refines` edge. That identity now
+carries attestations at the primes 2 and 3 and over `ℤ`, across three lanes.
+
+`M.good_reduction_away_from_2`: the discriminants have 2-power norms, so **TIV is
+the entire prime-dependence** — which is what makes the two halves of the
+programme separable at all.
+
+Also `M.total_rigidity` (mass ≤ 7, every conductor), `M.descent_is_berlekamp_massey`
+(and its resultant is the same product over pairs as the ultrametric energy),
+`M.teleport` (rung 2 closed everywhere in five lines),
+`M.kappa_ladder_is_fermat_quotient`, `M.arcsine_identity`,
+`M.moore_tiv_min_weight`, `M.terminal_spectrum`.
+
+## The error class no mathematical care prevents
+
+`K.coding.a_library_bug_claimed_the_wrong_law` — an unpacking bug in a library
+call produced an artifact that briefly claimed the *wrong* mod-3 law. Caught by a
+value-set diagnostic, corrected, and cross-validated by a second implementation.
+Both of the things that caught it are cheap, and neither is mathematics.
+
+And `K.coding.the_distance_is_four_items`: one mod-3 law, one bookkeeping
+document, one finite per-prime computation, and writing — **only one of which is
+mathematics**, and the longest pole blocks nothing.
+
+**Batch bound:** commits — 25, the ceiling.
