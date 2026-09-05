@@ -994,6 +994,13 @@ Harness `experiments/o026_radial_escape.py`.
   not a proof route; termination at odd `p` is the mod-`p` shadow: *no set is flat mod an odd prime*. Harness
   `experiments/o026by_arc_lemma.py`.
 
+- **The structure of silence at an odd prime (O026 §89) `[P + finite]`:** at `p = 3` multiplicity beyond mod 3 matters
+  (`e₃ = e₃(a \bmod 3) + Σ⌊a/3⌋x^{3u}`), which is the whole `(3,3,4)` mechanism; the level-1 silent multiplicity functions
+  are classified (`p = 3`: trivial only; `p = 5`: `1 + μ³ − μ⁴` and one more; `p = 7`: one); the leading-digit laws
+  `L₁(w) = 2·3^w − 3·2^w`, `L₂(w) = 2(3^w − 3·2^w + 3)` constrain `v(f − n)`; at level 2 fibres of size `< p` have unit
+  `e_k` and the full fibre contributes `(1, −½, ⅓)ν` in the socle. A proof of termination is a valuation-filtered induction
+  whose exceptions are exactly the level-1 list. Not proved. Harness `experiments/o026bz_termination_structure.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
