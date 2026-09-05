@@ -265,5 +265,23 @@ for n, p, q, r in tree:
     print(f"    mass {n:2d}, halves ({p},{q}) : killed by {r}")
 assert {(n, p, q) for n, p, q, _ in tree} == {(6, 3, 3), (10, 3, 7), (10, 4, 6),
                                               (10, 5, 5), (10, 6, 4), (10, 7, 3)}
+# ------------------------------------------------------------------ (9) anti-vacuity
+print("(9) the pair-free hypothesis is load-bearing, and the theorem is not vacuous")
+for h in (8, 16, 32):
+    T = [0, 1, h, h + 1]                       # two antipodal pairs
+    assert not any(esym(T, 3, 2 * h)), (h, T)  # e3 = 0: zeros exist without pair-freeness
+    w = cmath.exp(2j * cmath.pi / (2 * h))
+    m = sum(abs(sum(w ** ((c * t) % (2 * h)) for t in T)) ** 2
+            for c in range(2 * h) if c % 2) / h
+    assert abs(m) < 1e-9, (h, m)               # and the mean identity fails there (0, not 4)
+print("    T = {0, 1, h, h+1} has e3 = 0 and mean |e1|^2 = 0 (not |T|): the hypothesis is used   OK")
+for h in (128, 256):
+    for _ in range(30):
+        n = rng.randint(3, 12)
+        S = rng.sample(range(h), n)
+        T = [x + h * rng.randint(0, 1) for x in S]
+        assert any(esym(T, 3, 2 * h)), (h, T)
+print("    and 60 random pair-free T at h = 128, 256 all have e3 != 0   OK")
+
 print()
 print("all assertions passed -- §79: safety(3) is proved")
