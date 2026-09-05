@@ -127,6 +127,7 @@
 | M.norm_vanishing | e(x) e(-x) = P(x^2) | PROVED | LIVE |
 | M.one_surviving_term | e_63(T) = +- h_63(T) mod 2 at the prize instance | PROVED | LIVE |
 | M.pair_equations | (i) e_3(A) = -y*a*e_2(B);   (ii) e_2(A)*b = -y*e_3(B),   a = e_1(A), b = e_1(B), y = zeta^2 | PROVED | LIVE |
+| M.pair_quarter_affine | e_3(S) = e_3(S_0) + W * z^2 * cbar_1 * F(delta)     -- exactly affine | PROVED | LIVE |
 | M.parseval_hierarchy | sum_{c odd mod 2h} \\|p_{2^a}(c)\\|^2 = (h/2)*D_a,   D_a = sum_u (m_a(u) - m_a(u + N_a/2))^2,  N_a = 2h/2^a;   D_0 = 2n,  D_1 = 2*delta | PROVED | LIVE |
 | M.peeling | e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F) | PROVED | LIVE |
 | M.prime_choice_principle | safety(3)  <=  no phase word vanishes at ONE fixed prime ideal | PROVED | LIVE |
@@ -136,11 +137,19 @@
 | M.safety2 | e_2(T) != 0   for every T with \\|T\\| >= 2 | PROVED | LIVE |
 | M.safety3 | e_3(T) != 0   for every pair-free T subset Z/2h with \\|T\\| >= 3,  h = 2^m >= 4 | PROVED | LIVE |
 | M.sextic_kill_target | the fold's kill target is the sextic  e_2 e_4 + e_1 e_5 + e_6  of the support | PROVED | LIVE |
+| M.skeleton_identity | e_3(S_0) = z^2 * y * V^3 * (1 + z^2)      -- the six-point skeleton | PROVED | LIVE |
 | M.split_identity | e_3(S) = 0  <=>  c(a) = a*Etilde  AND  y*c(b) = b*Etilde,   A = S_even/2,  B = (S_odd - 1)/2,  a = e_1(A), b = e_1(B), Etilde = e_2(A) + y*e_2(B) | PROVED | LIVE |
 | M.teichmuller_avoidance | a quarter-lift of n >= 2 points is never Teichmuller mod p_3^2      [FALSE] | CONJ | REFUTED |
 | M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE |
 | M.theorem_B_splits | \\|A\\| = 3  =>  \\|B\\| not in {2j-2, 2j-4},   at every rung j | PROVED | LIVE |
 | M.three_adic_unit_law | every phase word has e_3 not in p_3      [FALSE] | CONJ | REFUTED |
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.coding.fifth_family_agrees_across_classifications | The misaligned members at h = 64 ARE the fifth family found by the parity classification: two independent routes -- the parity classification and the antipodal fold -- agree on the one object born at that conductor. | MEASURED | LIVE |
+| K.coding.two_coordinate_systems_are_one_equation | The corpus's two coordinate systems -- parity halves and the antipodal fold -- are one equation: the fold equation is Newton's identity for the core, and its odd part is exactly the proportionality of the core's parity halves. | PROVED | LIVE |
 
 ## `O.TIV` — the ternary ideal vector question TIV(n, p)
 
@@ -183,6 +192,22 @@
 | M.mass_bound_76 | (\\|T\\|-2)^2 <= (9h/4)*delta      [SUPERSEDED: the factor h/4 is spurious] | DERIV | SUPERSEDED |
 | M.parseval_hierarchy | sum_{c odd mod 2h} \\|p_{2^a}(c)\\|^2 = (h/2)*D_a,   D_a = sum_u (m_a(u) - m_a(u + N_a/2))^2,  N_a = 2h/2^a;   D_0 = 2n,  D_1 = 2*delta | PROVED | LIVE |
 
+## `O.circle` — the circles -- the <3>-orbits of Z/n
+
+- **of** ['n'] → the <3>-orbits of Z/n: two per level k <= m-4, then {n/8,3n/8}, {5n/8,7n/8}, {n/4,3n/4}, {n/2}, {0}; 2m-1 in all. Their span is R_n^{sigma_3}
+- **NOT** NOT the cells (antipodal pairs) and NOT the leaves -- a circle is a Galois orbit under multiplication by 3, the ANGULAR direction, where a cell is radial
+- definition: `FORMAL` at `1495f5f`
+- kin: O.T, O.stratum — separation: circles partition Z/n by the angular (Galois) action; cells pair x with -x, which is radial
+
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.antipodal_carry_equation | with pbar = w^{n-v} q the carry equation is  sigma_3(q) = q + q^2,   a LINEAR kernel Q_v = W_v * R_{v/2}^{sigma_3} | PROVED | LIVE |
+| M.born_bound_deep | d* <= 5 on every mixed deep member;  d* <= 1 with one odd circle;  spectrum {0,1,3,4,5}  (2 is impossible by the shape of V_6) | PROVED | LIVE |
+| M.crossing_is_odd | crossing count of a lifted circle = sum of its representatives over n/4 = 2^{M-3} -+ 1,  ODD | PROVED | LIVE |
+| M.lift_plane_V6 | the lift freedom mod w^6 is the fixed plane V_6 = <w^2 + w^3, w^4>;   digits 1 and 5 read the two odd circles:  (gamma_1, gamma_5) = (a_+ + a_-, a_-) | PROVED | LIVE |
+
 ## `O.code` — the code C = RS[F, mu_n, kappa]
 
 - **of** ['F', 'n', 'kappa'] → a linear code of rate rho = kappa/n
@@ -206,6 +231,23 @@
 | id | statement | status | standing |
 |---|---|---|---|
 | K.census.the_maximum_sits_on_the_condensate | The maximum is not in the bulk: X(z=0) is exactly the mu_{d0}-coset count and it IS Lambda_max, with the gas maximum staying below the condensate as s grows. | PROVED | LIVE |
+
+## `O.crossing_carry` — the crossing carry gamma(g)
+
+- **of** ['g'] → the second-order term of c on a lift in the square-zero extension: c(s(g) + W eps) = W(gamma(g) + g^2 eps + sigma_3 eps). It counts the number of times multiplication by 3 carries a lifted circle past the horizon
+- **NOT** NOT the Frobenius carry w at the prime 3 -- gamma is 2-adic and lives in the fold's square-zero extension; w is the deviation of e_3 from f^3/2 at 3
+- definition: `FORMAL` at `1495f5f`
+- kin: O.circle, O.kill_target — separation: gamma is the 2-adic crossing carry; the Witt cocycle w is the 3-adic Frobenius carry
+
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.antipodal_carry_equation | with pbar = w^{n-v} q the carry equation is  sigma_3(q) = q + q^2,   a LINEAR kernel Q_v = W_v * R_{v/2}^{sigma_3} | PROVED | LIVE |
+| M.circle_carry | gamma(1 + W'*delta) = beta_1 + W'*beta_2 + delta^2 + sigma_3(delta) + W'*(delta^3 + sigma_3(delta)) | PROVED | LIVE |
+| M.crossing_is_odd | crossing count of a lifted circle = sum of its representatives over n/4 = 2^{M-3} -+ 1,  ODD | PROVED | LIVE |
+| M.fold_square_zero | R_{2n} = R_n[W]/(W^2),  W = 1 + x^n = w^n;   c(s(g) + W*eps) = W*(gamma(g) + g^2*eps + sigma_3(eps)) | PROVED | LIVE |
+| M.lift_plane_V6 | the lift freedom mod w^6 is the fixed plane V_6 = <w^2 + w^3, w^4>;   digits 1 and 5 read the two odd circles:  (gamma_1, gamma_5) = (a_+ + a_-, a_-) | PROVED | LIVE |
 
 ## `O.crystal` — the crystal
 
@@ -391,9 +433,11 @@
 | M.mean_identity | (1/h) * sum_tau \\|e_1(T)\\|_tau^2 = \\|T\\|,  exactly | PROVED | LIVE |
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE |
 | M.newton_e3_criterion | e_3(T) = 0  <=>  2*sigma_3(f) = f*(3*p_2 - f^2),   f = e_1(T) | PROVED | LIVE |
+| M.newton_for_the_core | sigma_3(cbar_1)/u = w^v * (cbar_1^2 + e_2(Cbar) + F(pbar)) | PROVED | LIVE |
 | M.norm_vanishing | e(x) e(-x) = P(x^2) | PROVED | LIVE |
 | M.one_surviving_term | e_63(T) = +- h_63(T) mod 2 at the prize instance | PROVED | LIVE |
 | M.pair_equations | (i) e_3(A) = -y*a*e_2(B);   (ii) e_2(A)*b = -y*e_3(B),   a = e_1(A), b = e_1(B), y = zeta^2 | PROVED | LIVE |
+| M.pair_quarter_affine | e_3(S) = e_3(S_0) + W * z^2 * cbar_1 * F(delta)     -- exactly affine | PROVED | LIVE |
 | M.peeling | e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F) | PROVED | LIVE |
 | M.pencil_realization | a monomial pencil's bad set is exactly the set of distinct e_j values on the complement | PROVED | LIVE |
 | M.prime_choice_principle | safety(3)  <=  no phase word vanishes at ONE fixed prime ideal | PROVED | LIVE |
@@ -402,11 +446,13 @@
 | M.safety2 | e_2(T) != 0   for every T with \\|T\\| >= 2 | PROVED | LIVE |
 | M.safety3 | e_3(T) != 0   for every pair-free T subset Z/2h with \\|T\\| >= 3,  h = 2^m >= 4 | PROVED | LIVE |
 | M.sextic_kill_target | the fold's kill target is the sextic  e_2 e_4 + e_1 e_5 + e_6  of the support | PROVED | LIVE |
+| M.skeleton_identity | e_3(S_0) = z^2 * y * V^3 * (1 + z^2)      -- the six-point skeleton | PROVED | LIVE |
 | M.split_identity | e_3(S) = 0  <=>  c(a) = a*Etilde  AND  y*c(b) = b*Etilde,   A = S_even/2,  B = (S_odd - 1)/2,  a = e_1(A), b = e_1(B), Etilde = e_2(A) + y*e_2(B) | PROVED | LIVE |
 | M.symmetric_half_identity | e_2(B)*y^{-m} = rho + sum_{i<j} (y^{+-g_ij} + y^{+-d_ij}),  no exponent 0 or h/2;   so its constant coefficient -- its mean over the embeddings -- is rho = \\|B\\|/2 | PROVED | LIVE |
 | M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE |
 | M.theorem_B_splits | \\|A\\| = 3  =>  \\|B\\| not in {2j-2, 2j-4},   at every rung j | PROVED | LIVE |
 | M.three_adic_unit_law | every phase word has e_3 not in p_3      [FALSE] | CONJ | REFUTED |
+| M.triple_angle | e_3 = (1 - i) * (sigma_3(mu) - mu^3) / 3 | PROVED | LIVE |
 
 **Claims**
 
@@ -447,6 +493,20 @@
 
 - **of** ['F'] → a probability; 2^-128 in the application
 - definition: `FORMAL` at `bfc20210`
+
+## `O.escape_depth` — the escape depth d*
+
+- **of** ['S'] → d* = max_b v(e_3) - h: how far past the conductor the kill target survives. Safety(3) is d* < h on phase shadows of mass >= 6
+- **NOT** NOT the rung and NOT the valuation of e_1 -- d* is a depth of the TARGET, measured from the conductor, and lifts DOUBLE it
+- definition: `WORKING` at `1495f5f`
+- kin: O.kill_target, O.stratum
+
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.born_bound_deep | d* <= 5 on every mixed deep member;  d* <= 1 with one odd circle;  spectrum {0,1,3,4,5}  (2 is impossible by the shape of V_6) | PROVED | LIVE |
+| M.unreachable_digits | the digits the lift can never reach are  0,  2^k - 1,  3*2^k - 1 | PROVED | LIVE |
 
 ## `O.family` — the family F_j
 
@@ -601,6 +661,7 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.fold_square_zero | R_{2n} = R_n[W]/(W^2),  W = 1 + x^n = w^n;   c(s(g) + W*eps) = W*(gamma(g) + g^2*eps + sigma_3(eps)) | PROVED | LIVE |
 | M.lift_operator_kernel | L = (1 + e_2)*( ) + (1 + sigma_3) + e_1*F,   sigma_3(w) = w + w^2 + w^3,   L(e_1) = e_3 = 0 | PROVED | LIVE |
 
 ## `O.line` — a line {u + gamma v}
@@ -684,6 +745,7 @@
 | K.coding.density_bound_decides_the_h64_families | The Fourier density bound alone -- no census, no digits, no computation on the member -- proves safety(3) for 100/60/56% of the phase shadows at h = 8/16/32 and for every one of the 3808 non-lift members of the constructible h = 64 families. | PROVED | LIVE |
 | K.coding.endgame_kills_have_one_shape | Every endgame kill in the corpus has one shape: the pair equations plus duality force a symmetric function of a half to have all conjugates of modulus 1, Kronecker makes it a root of unity, and pair-freeness computes its coordinate norm and finds it above 1. | DERIV | LIVE |
 | K.coding.five_five_kill_is_mass_specific | The (5,5) argument does not prove too much: at \\|A\\| = m it asks for an element of Z[sqrt2] of trace 2m and norm 1, which EXISTS at m = 3 (N = 3 + 2 sqrt2) and fails at m = 5. So (3,3) genuinely needs the prime 2, and gets it. | MEASURED | LIVE |
+| K.coding.no_lane_had_a_complete_chain | At the section-53 audit no lane of the corpus -- O026, SAFETY, THE_PROOF/CHAIN -- had a complete chain, and a counterexample to safety(3) had to have v(e_1(S)) in {1,2} with its fibre representative determined by a core whose halves are proportional. | DERIV | SUPERSEDED |
 | K.coding.prime_choice_route_at_3_is_closed | The prime-choice route at 3 is closed: it had been the one route to safety(3) with no strata, and the refutation of the 3-adic unit law shuts it at 3 and, by sigma_{-1}, at its conjugate too. Safety(3) itself is untouched -- both witnesses have e_3 nonzero. | PROVED | LIVE |
 | K.coding.safety3_bypasses_the_open_links | Safety(3) is proved, and G1, G2, the completeness link and (MK) on mixed members are not solved but BYPASSED: the mass bound leaves them only finitely many masses to defend and they have none. | PROVED | LIVE |
 | K.coding.shallow_stratum_closed_at_h64 | The pair + quarter-turn family IS the shallow stratum, and at h = 64 all 16,777,216 phase words of its 1024 mass-14 mixed shadows have e_3 outside p_3 -- so a G1 stratum is closed at h = 64 by a computation at the prime 3. | MEASURED | LIVE |

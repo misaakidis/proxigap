@@ -123,6 +123,28 @@
    "returns": "an integer count: sum_u (m_a(u) - m_a(u + N_a/2))^2 over residues mod N_a = 2h/2^a, where m_a counts T in each class"
   }
  },
+ "O.circle": {
+  "defined_at": {
+   "anchor": "**Circles**: the `⟨3⟩`-orbits of `ℤ/n`",
+   "commit": "1495f5f",
+   "date": "2026-09-04",
+   "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.T",
+   "O.stratum"
+  ],
+  "name": "the circles -- the <3>-orbits of Z/n",
+  "separation": "circles partition Z/n by the angular (Galois) action; cells pair x with -x, which is radial",
+  "signature": {
+   "NOT": "NOT the cells (antipodal pairs) and NOT the leaves -- a circle is a Galois orbit under multiplication by 3, the ANGULAR direction, where a cell is radial",
+   "of": [
+    "n"
+   ],
+   "returns": "the <3>-orbits of Z/n: two per level k <= m-4, then {n/8,3n/8}, {5n/8,7n/8}, {n/4,3n/4}, {n/2}, {0}; 2m-1 in all. Their span is R_n^{sigma_3}"
+  }
+ },
  "O.code": {
   "defined_at": {
    "anchor": "evaluations of polynomials of degree `< κ`",
@@ -159,6 +181,28 @@
     "s"
    ],
    "returns": "the coset count that realises Lambda_max"
+  }
+ },
+ "O.crossing_carry": {
+  "defined_at": {
+   "anchor": "**The fold is a square-zero extension**: `R_{2n} = R_n[W]/(W²)`",
+   "commit": "1495f5f",
+   "date": "2026-09-04",
+   "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.circle",
+   "O.kill_target"
+  ],
+  "name": "the crossing carry gamma(g)",
+  "separation": "gamma is the 2-adic crossing carry; the Witt cocycle w is the 3-adic Frobenius carry",
+  "signature": {
+   "NOT": "NOT the Frobenius carry w at the prime 3 -- gamma is 2-adic and lives in the fold's square-zero extension; w is the deviation of e_3 from f^3/2 at 3",
+   "of": [
+    "g"
+   ],
+   "returns": "the second-order term of c on a lift in the square-zero extension: c(s(g) + W eps) = W(gamma(g) + g^2 eps + sigma_3 eps). It counts the number of times multiplication by 3 carries a lifted circle past the horizon"
   }
  },
  "O.crystal": {
@@ -330,6 +374,27 @@
     "F"
    ],
    "returns": "a probability; 2^-128 in the application"
+  }
+ },
+ "O.escape_depth": {
+  "defined_at": {
+   "anchor": "Hence every mixed deep member has `d^* ≤ 5`",
+   "commit": "1495f5f",
+   "date": "2026-09-04",
+   "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+  },
+  "definition_quality": "WORKING",
+  "kin": [
+   "O.kill_target",
+   "O.stratum"
+  ],
+  "name": "the escape depth d*",
+  "signature": {
+   "NOT": "NOT the rung and NOT the valuation of e_1 -- d* is a depth of the TARGET, measured from the conductor, and lifts DOUBLE it",
+   "of": [
+    "S"
+   ],
+   "returns": "d* = max_b v(e_3) - h: how far past the conductor the kill target survives. Safety(3) is d* < h on phase shadows of mass >= 6"
   }
  },
  "O.family": {

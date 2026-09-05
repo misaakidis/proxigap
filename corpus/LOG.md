@@ -1717,3 +1717,68 @@ structural reason to reach for one prime rather than the other on a given
 stratum — the kind of thing that was in a synthesis and nowhere queryable.
 
 **Batch bound:** commits — 17, ended at the §54 seam.
+
+---
+
+# BATCH 24 — gap backfill 4/29: O026 §§46–53, the circles and the crossing carry
+
+*Cursor `065e2f48` → `9f7809ec`, 10 commits. Source:
+`SYNTHESIS_SESSION_O026_46_53_20260904.md` @ `1495f5f`.*
+
+The most elementary form the safety half reached: one ring extension, one carry,
+one linear map, one pair of digits. Banked 12 formulas, 6 steps, 3 claims,
+3 objects, 3 concepts, 2 bridges.
+
+## The spine
+
+`M.fold_square_zero` — the fold is `R_{2n} = R_n[W]/(W²)`, so **phase is the
+first-order cancellation and the carry is the second-order term**. From it:
+`M.circle_carry` in closed form, `M.crossing_is_odd` (the crossing count of a
+lifted circle is `2^{M−3} ∓ 1`, odd), `M.structure_theorem` (every deep member is
+a rotation of *one point plus full circles*, at every `N`), `M.lift_plane_V6`
+(digits 1 and 5 read the two odd circles and the lift freedom is the fixed plane
+`⟨w²+w³, w⁴⟩`, which cannot touch them), and `M.born_bound_deep` (`d* ≤ 5`,
+spectrum `{0,1,3,4,5}` — 2 impossible by the shape of `V₆`).
+
+Then the antipodal branch: `M.antipodal_carry_equation` makes it **linear** in the
+circle coordinates, `M.pair_quarter_affine` makes the family's equation exactly
+affine (which is how it was exhausted to `h = 256` by linear algebra over `𝔽₂`),
+and `M.skeleton_identity` gives the base member in closed form at every conductor.
+
+## Two identifications worth the whole batch
+
+`M.unreachable_digits` — the digits the lift can never reach are `0, 2^k−1,
+3·2^k−1`, and **these are §4's shallow gaps and §39's exceptional depths**: two
+separately discovered digit sets are one object. That is exactly the
+"reinvented under a second name" failure, caught here by the source itself.
+
+`K.coding.two_coordinate_systems_are_one_equation` — the fold equation *is*
+Newton's identity for the core, and its odd part is the proportionality of the
+core's parity halves. So the corpus's two coordinate systems are one equation and
+a result in either transfers. Banked with `C.naming_guard` as a concept, because
+that is what the guard is for.
+
+## Three objects, each with a `NOT:` that separates a real collision
+
+- `O.circle` — the ⟨3⟩-orbits, **angular**; `NOT` the cells, which are radial.
+- `O.crossing_carry` γ — **2-adic**, in the fold's square-zero extension;
+  `NOT` the Witt cocycle `w`, which is the 3-adic Frobenius carry. Two objects
+  called "the carry", one batch apart, and both now in the registry with the
+  separation stated.
+- `O.escape_depth` `d*` — a depth of the *target* measured from the conductor,
+  `NOT` the rung and `NOT` `v(e₁)`.
+
+## Two bridges, both fenced
+
+`B.coding.physics.carry_is_holonomy` and
+`B.coding.combinatorics.escape_is_coset_leader`, both `SHARED-MECHANISM` with a
+fence saying the reading explains but does not prove — every proof in the arc
+runs on the algebra of the coinvariants.
+
+## Superseded
+
+`K.coding.no_lane_had_a_complete_chain` — the §52–53 cross-lane audit. True when
+written; superseded by §79, which completes the chain by a route none of the lanes
+was pursuing.
+
+**Batch bound:** commits — 10, ended at the §46 seam.

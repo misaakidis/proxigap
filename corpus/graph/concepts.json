@@ -63,6 +63,10 @@
   "gloss": "the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box",
   "name": "certifying absence"
  },
+ "C.coinvariants": {
+  "gloss": "R_n/Im(1 + sigma_3) is F_2 on the circles, and the map pi is weight parity on each circle; because the orbits are independent coordinates, windings never cancel across circles",
+  "name": "circle coinvariants"
+ },
  "C.condensate": {
   "gloss": "the z = 0 stratum that carries the maximum: exactly the mu_{d0}-coset count, and the extremal rather than a typical configuration",
   "name": "the condensate"
@@ -134,6 +138,10 @@
  "C.gv": {
   "gloss": "the classical random-coding threshold; the boundary delta* was first measured against",
   "name": "the Gilbert-Varshamov radius"
+ },
+ "C.holonomy": {
+  "gloss": "going once around a circle under multiplication by 3 picks up a quantised odd winding 2^{M-2}(2^{M-3} -+ 1) on its own orbit; the escape is that holonomy and it cannot be cancelled by the lift freedom",
+  "name": "the carry as a holonomy"
  },
  "C.horizon": {
   "gloss": "the dual face on which a word lives, one symbol per dimension, where rung 0 is exactly solvable",
@@ -310,6 +318,10 @@
  "C.spread_vs_cluster": {
   "gloss": "a family is spread if its members are pairwise far; the Spread Lemma caps any spread family, forcing the extremal family to be clustered",
   "name": "spread versus clustered families"
+ },
+ "C.square_zero_extension": {
+  "gloss": "R_{2n} = R_n[W]/(W^2) with W = 1 + x^n = w^n, so a lift is s(g) + W eps and c(s(g) + W eps) = W(gamma(g) + g^2 eps + sigma_3 eps): phase is the first-order cancellation and the carry is the second-order term",
+  "name": "the fold as a square-zero extension"
  },
  "C.subtraction": {
   "gloss": "two objects certified by one witness differ by a codeword with more zeros than its degree permits, hence coincide",

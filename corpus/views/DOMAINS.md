@@ -7,13 +7,13 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 81 claim(s)
+- 84 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
 binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of unity, subset counting.
 
-- 18 claim(s)
+- 19 claim(s)
 
 ## `D.complexity` — computational complexity
 
@@ -25,7 +25,7 @@ NP membership, decidability, genericity-vs-hardness.
 
 Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric the program actually lives in.
 
-- 25 claim(s)
+- 26 claim(s)
 
 ## `D.dynamics` — dynamical systems / arithmetic chaos
 
@@ -82,6 +82,8 @@ Nyquist sampling, mutual coherence, RIP, sparse recovery. Reached for when askin
 
 | id | type | domains | what crosses | fence |
 |---|---|---|---|---|
+| B.coding.combinatorics.escape_is_coset_leader | SHARED-MECHANISM | D.coding ↔ D.combinatorics | the escape depth is a coset-leader depth against the rank-2 code V_6; a dark member would be a codeword, and the odd circles are never in the code. The configurations are Prouhet-Tarry-Escott-like antichains under negation, and the Frobenius doubles depth | a reading of the same algebra in coding language; it is what makes the born bound look like a covering-radius statement, but no coding theorem is imported to prove it |
+| B.coding.physics.carry_is_holonomy | SHARED-MECHANISM | D.coding ↔ D.physics | the escape of a phase member is a holonomy: the fold is a square-zero extension, phase is the first-order cancellation at the origin and the carry is the second-order term. Going once around a circle under multiplication by 3 picks up a quantised odd winding on its own orbit, and because the orbits are independent coordinates of the coinvariants, windings never cancel across circles | intuition only: the holonomy reading explains WHY the odd circles cannot be cancelled, but every proof in the arc runs on the algebra of the coinvariants, not on the physical picture |
 | B.coding_chemistry.huckel | ANALOGY | D.coding ↔ D.physics | The syndrome equals the Huckel energy of the configuration's graph. | The identity holds and the CONCLUSION does not: the crystal is NOT aromatic, and no one-body translation-invariant reading survives. Kept so the energy analogy is not re-imported with aromaticity attached. |
 | B.coding_combinatorics.littlewood_offord | ISOMORPHISM | D.coding ↔ D.combinatorics | Both terminal statements ARE Littlewood-Offord problems; safety is anticoncentration and the crystal is the Erdos/Sperner extremal. |  |
 | B.coding_complexity.sos_barrier | SPECIALIZATION | D.coding ↔ D.complexity | Every condition in the chain has the shape SoS and Polynomial Calculus are proved unable to capture (divisibility). |  |

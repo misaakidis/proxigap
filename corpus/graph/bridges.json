@@ -1,4 +1,47 @@
 {
+ "B.coding.combinatorics.escape_is_coset_leader": {
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "fence": "a reading of the same algebra in coding language; it is what makes the born bound look like a covering-radius statement, but no coding theorem is imported to prove it",
+  "provenance": [
+   {
+    "anchor": "The escape is a coset-leader depth against the rank-2 code `V₆`",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "via": [
+   "C.pte",
+   "C.coinvariants"
+  ],
+  "what": "the escape depth is a coset-leader depth against the rank-2 code V_6; a dark member would be a codeword, and the odd circles are never in the code. The configurations are Prouhet-Tarry-Escott-like antichains under negation, and the Frobenius doubles depth"
+ },
+ "B.coding.physics.carry_is_holonomy": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "fence": "intuition only: the holonomy reading explains WHY the odd circles cannot be cancelled, but every proof in the arc runs on the algebra of the coinvariants, not on the physical picture",
+  "provenance": [
+   {
+    "anchor": "the orbits are independent",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "via": [
+   "C.holonomy",
+   "C.coinvariants",
+   "C.square_zero_extension"
+  ],
+  "what": "the escape of a phase member is a holonomy: the fold is a square-zero extension, phase is the first-order cancellation at the origin and the carry is the second-order term. Going once around a circle under multiplication by 3 picks up a quantised odd winding on its own orbit, and because the orbits are independent coordinates of the coinvariants, windings never cancel across circles"
+ },
  "B.coding_chemistry.huckel": {
   "domains": [
    "D.coding",

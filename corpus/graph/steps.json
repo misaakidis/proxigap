@@ -2239,5 +2239,124 @@
   "via": [
    "C.three_adic_sieve"
   ]
+ },
+ {
+  "from": [
+   "M.fold_square_zero"
+  ],
+  "provenance": [
+   {
+    "anchor": "`γ(1+W'δ) = β₁ + W'β₂ + δ² + σ₃δ + W'(δ³ + σ₃δ)`",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.circle_carry",
+  "verified_how": "the carry of a circle lift, computed in closed form in the square-zero extension",
+  "via": [
+   "C.square_zero_extension",
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.circle_carry",
+   "M.crossing_is_odd"
+  ],
+  "provenance": [
+   {
+    "anchor": "`K_N = \\ker(σ₃−3) = \\{x^t(1 + Wδ) : δ ∈ R_n^{σ₃}\\}`",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.structure_theorem",
+  "verified_how": "a lift is c-null iff pi(gamma) = 0, and the crossing count is odd on the invariant circles",
+  "via": [
+   "C.coinvariants",
+   "C.holonomy"
+  ]
+ },
+ {
+  "from": [
+   "M.structure_theorem",
+   "M.lift_plane_V6"
+  ],
+  "provenance": [
+   {
+    "anchor": "Hence every mixed deep member has `d^* ≤ 5`",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.born_bound_deep",
+  "verified_how": "digits 1 and 5 read the two odd circles and the lift plane V_6 cannot reach them",
+  "via": [
+   "C.holonomy",
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.antipodal_carry_equation"
+  ],
+  "provenance": [
+   {
+    "anchor": "`e₃(S) = e₃(S₀) + W·z²\\bar c₁F(δ)`",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.pair_quarter_affine",
+  "verified_how": "the linear kernel makes the family's equation exactly affine",
+  "via": [
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.newton_for_the_core"
+  ],
+  "provenance": [
+   {
+    "anchor": "`σ₃(\\bar c₁)/u = w^v(\\bar c₁² + e₂(\\bar C) + F(p̄))`",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.split_identity",
+  "verified_how": "the odd part of Newton for the core IS the proportionality of the parity halves",
+  "via": [
+   "C.angular_radial"
+  ]
+ },
+ {
+  "from": [
+   "M.triple_angle"
+  ],
+  "provenance": [
+   {
+    "anchor": "the triple-angle identity `e₃ = (1−i)(σ₃μ − μ³)/3`",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.deep_branch_criterion",
+  "verified_how": "the triple-angle identity is what turns the deep branch into a statement about the Frobenius carry",
+  "via": [
+   "C.frobenius"
+  ]
  }
 ]

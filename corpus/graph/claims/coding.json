@@ -852,6 +852,52 @@
   "status": "PROVED",
   "verified_how": "the ladder count against eps*|F| ~ 2^127"
  },
+ "K.coding.fifth_family_agrees_across_classifications": {
+  "concepts": [
+   "C.coinvariants",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.pair_quarter_affine"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "e4edb94",
+    "file": "experiments/o026at_near_kernel.py",
+    "kind": "COMPUTATION",
+    "measures": "which members of the pair + quarter family are misaligned at h = 64",
+    "null": "the independently derived fifth family of section 20(d)",
+    "scale": "exhaustive to h = 128",
+    "verdict": "the two agree on the one object born at 64"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "null": "the two classifications were built from different data -- parity halves versus the antipodal fold -- so agreement on the object born at 64 is not forced by construction",
+  "object": "O.T",
+  "provenance": [
+   {
+    "anchor": "the parity classification and the antipodal fold agree on the one object born at 64",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "scale": "the pair + quarter family exhausted to h = 128, with the point and the circles rotating independently",
+  "standing": "LIVE",
+  "statement": "The misaligned members at h = 64 ARE the fifth family found by the parity classification: two independent routes -- the parity classification and the antipodal fold -- agree on the one object born at that conductor.",
+  "status": "MEASURED",
+  "verified_how": "section 49; harness o026at_near_kernel.py, leads to n = 128"
+ },
  "K.coding.five_five_kill_is_mass_specific": {
   "concepts": [
    "C.galois_fixed_field",
@@ -1353,6 +1399,41 @@
   "status": "PROVED",
   "verified_how": "the 1-14 synthesis; R88 later confirms the conditioned form is the same object",
   "why_closed": "TRUE and exactly criterioned. Closed in both forms, so it does not need re-deriving; cite the criterion rather than re-running the method."
+ },
+ "K.coding.no_lane_had_a_complete_chain": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.newton_for_the_core"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "501df72",
+  "object": "O.safety",
+  "provenance": [
+   {
+    "anchor": "No lane of the corpus",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "SUPERSEDED",
+  "statement": "At the section-53 audit no lane of the corpus -- O026, SAFETY, THE_PROOF/CHAIN -- had a complete chain, and a counterexample to safety(3) had to have v(e_1(S)) in {1,2} with its fibre representative determined by a core whose halves are proportional.",
+  "status": "DERIV",
+  "superseded_by": "K.coding.safety3_bypasses_the_open_links",
+  "verified_how": "section 52-53's cross-lane audit, superseded by section 79",
+  "why_closed": "the section-79 theorem completes the chain by a route none of the lanes was pursuing"
  },
  "K.coding.no_purely_digital_eps_bound": {
   "concepts": [
@@ -2293,6 +2374,40 @@
   "statement": "The prime 3 is not an arbitrary choice: N(3) = 3^h is exactly the number of ternary words, so the residue field at 3 is the same size as the object being counted. At 7, 17, 31 and 97 the zeros arrive at the random rate; at 3 they do not.",
   "status": "MEASURED",
   "verified_how": "section 61 and section 64; harness o026ba_prime_choice.py"
+ },
+ "K.coding.two_coordinate_systems_are_one_equation": {
+  "concepts": [
+   "C.angular_radial",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.newton_for_the_core"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.T",
+  "payoff": "a result proved in either coordinate system transfers to the other for free, instead of being re-derived",
+  "provenance": [
+   {
+    "anchor": "The two coordinate systems of the corpus — parity halves and ant",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The corpus's two coordinate systems -- parity halves and the antipodal fold -- are one equation: the fold equation is Newton's identity for the core, and its odd part is exactly the proportionality of the core's parity halves.",
+  "status": "PROVED",
+  "verified_how": "section 51, proved; harness o026av"
  },
  "K.coding.universal_half_is_linear_geometry": {
   "concepts": [

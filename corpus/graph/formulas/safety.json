@@ -1,4 +1,30 @@
 {
+ "M.antipodal_carry_equation": {
+  "area": "safety",
+  "expr": "with pbar = w^{n-v} q the carry equation is  sigma_3(q) = q + q^2,   a LINEAR kernel Q_v = W_v * R_{v/2}^{sigma_3}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the antipodal / bare-pair branch. A bare-pair member is then pi^{-1}(U) | {r, r+d}: full cosets over circles of Z/(v/2) plus one law pair, and its escape target is again Gamma(U)",
+  "kind": "EQUATION",
+  "payoff": "makes the antipodal branch LINEAR in the circle coordinates, so it closes by the same computation as the deep branch",
+  "provenance": [
+   {
+    "anchor": "the carry equation is `σ₃(q) = q + q²`",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "O_circle": "O.circle",
+   "gamma": "O.crossing_carry"
+  },
+  "verified_how": "sections 47-48, 50; harness o026ar_bare_pair_branch.py"
+ },
  "M.binomial_ladder": {
   "area": "safety",
   "expr": "#terms(odd-r equation) = min(ceil(p/2), ceil(j/2)),   #terms(even-r equation) = min(floor(p/2)+1, floor(j/2)+1),   p = |A|",
@@ -32,6 +58,60 @@
   },
   "verified_how": "term counting on the rung split; harness experiments/o026bq_general_rung.py"
  },
+ "M.born_bound_deep": {
+  "area": "safety",
+  "expr": "d* <= 5 on every mixed deep member;  d* <= 1 with one odd circle;  spectrum {0,1,3,4,5}  (2 is impossible by the shape of V_6)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the deep branch; below w^8 the carry is linear in the circle coordinates",
+  "kind": "INEQUALITY",
+  "payoff": "the born bound on the deep stratum, proved rather than measured -- one of the two strata the chain needed",
+  "provenance": [
+   {
+    "anchor": "Hence every mixed deep member has `d^* ≤ 5`",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "O_circle": "O.circle",
+   "d_star": "O.escape_depth"
+  },
+  "verified_how": "sections 46-47; harness o026aq_structure_proof.py"
+ },
+ "M.circle_carry": {
+  "area": "safety",
+  "expr": "gamma(1 + W'*delta) = beta_1 + W'*beta_2 + delta^2 + sigma_3(delta) + W'*(delta^3 + sigma_3(delta))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "beta_q the carry sets of multiplication by 3 on the lifted circle; a lift is c-null iff pi(gamma) = 0",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "`γ(1+W'δ) = β₁ + W'β₂ + δ² + σ₃δ + W'(δ³ + σ₃δ)`",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "delta": {
+    "range": "R_n^{sigma_3}",
+    "role": "ring element"
+   },
+   "gamma": "O.crossing_carry"
+  },
+  "verified_how": "section 46, in closed form; harness o026aq_structure_proof.py"
+ },
  "M.corner_law": {
   "area": "safety",
   "expr": "leaves of size 1, 2 and 4 give 3-units;  the 3-adic law holds on every word of mass 6 and 10",
@@ -57,6 +137,32 @@
    "T": "O.T"
   },
   "verified_how": "sections 67-68; harnesses o026be_mass6_three_adic.py, o026bf_corner_law.py"
+ },
+ "M.crossing_is_odd": {
+  "area": "safety",
+  "expr": "crossing count of a lifted circle = sum of its representatives over n/4 = 2^{M-3} -+ 1,  ODD",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "on the +n/2-invariant circles, where pi(gamma)_O = a_{O'}",
+  "kind": "IDENTITY",
+  "payoff": "the parity that makes the structure theorem work: an odd winding on its own orbit cannot be cancelled, so no member of that shape is dark",
+  "provenance": [
+   {
+    "anchor": "`= 2^{M−3} ∓ 1`, **odd**",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "O_circle": "O.circle",
+   "gamma": "O.crossing_carry"
+  },
+  "verified_how": "section 46; the three top circles reduce to the universal n = 8 computation"
  },
  "M.deep_branch_criterion": {
   "area": "safety",
@@ -220,6 +326,32 @@
    "e_k": "O.e_j"
   },
   "verified_how": "section 62; harness o026bb_verifier_direction.py"
+ },
+ "M.fold_square_zero": {
+  "area": "safety",
+  "expr": "R_{2n} = R_n[W]/(W^2),  W = 1 + x^n = w^n;   c(s(g) + W*eps) = W*(gamma(g) + g^2*eps + sigma_3(eps))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "R_n = F_2[x]/(x^n - 1) = F_2[w]/(w^n), w = x+1, n = 2^m; c(f) = f^3 + sigma_3(f)",
+  "kind": "IDENTITY",
+  "payoff": "makes phase the first-order cancellation and the carry the second-order term, so the whole safety question becomes one carry",
+  "provenance": [
+   {
+    "anchor": "**The fold is a square-zero extension**: `R_{2n} = R_n[W]/(W²)`",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": "O.lift_operator",
+   "gamma": "O.crossing_carry"
+  },
+  "verified_how": "section 46; harness experiments/o026aq_structure_proof.py"
  },
  "M.full_config_fold": {
   "area": "safety",
@@ -490,6 +622,32 @@
   },
   "verified_how": "section 56; the lift operator IS the tripling operator, stated once"
  },
+ "M.lift_plane_V6": {
+  "area": "safety",
+  "expr": "the lift freedom mod w^6 is the fixed plane V_6 = <w^2 + w^3, w^4>;   digits 1 and 5 read the two odd circles:  (gamma_1, gamma_5) = (a_+ + a_-, a_-)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "below w^8, where gamma = Gamma(U) = ubar_8^2 + sigma_3(ubar_8) + beta_1 (the fold to Z/8 kills W')",
+  "kind": "IDENTITY",
+  "payoff": "the two odd circles are read VERBATIM on digits 1 and 5, which the lift can never touch -- that is the whole deep-branch kill",
+  "provenance": [
+   {
+    "anchor": "the fixed plane `V₆ = ⟨w²+w³, w⁴⟩`",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "O_circle": "O.circle",
+   "gamma": "O.crossing_carry"
+  },
+  "verified_how": "sections 46-47; harness o026aq_structure_proof.py"
+ },
  "M.mass_bound": {
   "area": "safety",
   "canonical": true,
@@ -697,6 +855,40 @@
   },
   "verified_how": "Newton's identity, elementary; the entry point of the archimedean argument"
  },
+ "M.newton_for_the_core": {
+  "area": "safety",
+  "canonical": true,
+  "expr": "sigma_3(cbar_1)/u = w^v * (cbar_1^2 + e_2(Cbar) + F(pbar))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the fold equation IS Newton's identity for the core. At v = 2 it SOLVES for the fibre representative as a function of the core, and its odd part is section 39's proportionality c''c(c') = x c' c(c'') for the core's parity halves",
+  "kind": "IDENTITY",
+  "payoff": "identifies the corpus's two coordinate systems -- parity halves and antipodal fold -- as one equation, so a result in either transfers",
+  "provenance": [
+   {
+    "anchor": "`σ₃(\\bar c₁)/u = w^v(\\bar c₁² + e₂(\\bar C) + F(p̄))`",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "cbar_1": {
+    "range": "e_1 of the core",
+    "role": "ring element"
+   },
+   "e_j": "O.e_j",
+   "pbar": {
+    "range": "e_1 of the fibre representative",
+    "role": "ring element"
+   }
+  },
+  "verified_how": "section 51; harness o026av"
+ },
  "M.newton_signed_halves": {
   "area": "safety",
   "expr": "sigma_3(a) = a*(a^2 - 3*Etilde),   sigma_3(b) = b*(b^2 - 3*y^{-1}*Etilde)",
@@ -800,6 +992,36 @@
    "e_3": "O.e_j"
   },
   "verified_how": "the j = 3 case of the rung split, verified over Z at h = 16, 32"
+ },
+ "M.pair_quarter_affine": {
+  "area": "safety",
+  "expr": "e_3(S) = e_3(S_0) + W * z^2 * cbar_1 * F(delta)     -- exactly affine",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the pair + quarter family, whose kernel fibres are x^t(1 + W'delta); the kernel of the affine map is the invariant unions of classes mod 2^{J-1}",
+  "kind": "EQUATION",
+  "payoff": "an exactly affine equation is solvable by linear algebra over F_2, which is how the family was exhausted to h = 256",
+  "provenance": [
+   {
+    "anchor": "`e₃(S) = e₃(S₀) + W·z²\\bar c₁F(δ)`",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S": "O.T",
+   "delta": {
+    "range": "R_n^{sigma_3}",
+    "role": "ring element"
+   },
+   "e_3": "O.e_j"
+  },
+  "verified_how": "sections 48, 50; harness o026as_pair_quarter_affine.py"
  },
  "M.parseval_hierarchy": {
   "area": "safety",
@@ -1061,6 +1283,32 @@
   },
   "verified_how": "section 62, proved; the shallow exception is [M]. Harness o026bb_verifier_direction.py"
  },
+ "M.skeleton_identity": {
+  "area": "safety",
+  "expr": "e_3(S_0) = z^2 * y * V^3 * (1 + z^2)      -- the six-point skeleton",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "S_0 the base member of the pair + quarter family; the identity makes it phase at EVERY conductor",
+  "kind": "IDENTITY",
+  "payoff": "one closed form covering every conductor, instead of a per-conductor check",
+  "provenance": [
+   {
+    "anchor": "`e₃(S₀) = z²yV³(1+z²)` makes the base member phase at every conductor",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "section 50; harness o026au_pair_quarter_closed_form.py"
+ },
  "M.split_identity": {
   "area": "safety",
   "expr": "e_3(S) = 0  <=>  c(a) = a*Etilde  AND  y*c(b) = b*Etilde,   A = S_even/2,  B = (S_odd - 1)/2,  a = e_1(A), b = e_1(B), Etilde = e_2(A) + y*e_2(B)",
@@ -1094,6 +1342,38 @@
    "e_3": "O.e_j"
   },
   "verified_how": "section 57; harness experiments/o026ax_split_operator.py"
+ },
+ "M.structure_theorem": {
+  "area": "safety",
+  "expr": "K_N = ker(sigma_3 - 3) = { x^t (1 + W*delta) : delta in R_n^{sigma_3} },   |K_N| = n^3/2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "all N. Every deep member (v(e_1) = h/2) is a rotation of ONE POINT PLUS FULL CIRCLES, and the fold of a kernel element is a rotation",
+  "kind": "IDENTITY",
+  "payoff": "closes the deep branch structurally: one point plus full circles, at every N",
+  "provenance": [
+   {
+    "anchor": "`K_N = \\ker(σ₃−3) = \\{x^t(1 + Wδ) : δ ∈ R_n^{σ₃}\\}`",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "K_N": {
+    "range": "ker(sigma_3 - 3) on the units of R_n",
+    "role": "module"
+   },
+   "delta": {
+    "range": "R_n^{sigma_3}, the span of the circles",
+    "role": "ring element"
+   }
+  },
+  "verified_how": "section 46, proved for all N; harness o026aq_structure_proof.py"
  },
  "M.symmetric_half_identity": {
   "area": "safety",
@@ -1262,6 +1542,35 @@
   "verified_how": "exhaustively true to h = 32 (all 20,645,233,664 phase words); refuted at h = 64 by o026bj_three_adic_refuted.py",
   "why_closed": "false at h = 64: a 62-point pair-free phase word with shadow Z/64 minus {17,49}. The supporting census (exhaustive h <= 16, 0 of 156,160) held mass <= 30 at h = 32; the witness has mass 62. This closed the prime-choice route at 3, which had been the one route to safety(3) with no strata"
  },
+ "M.triple_angle": {
+  "area": "safety",
+  "expr": "e_3 = (1 - i) * (sigma_3(mu) - mu^3) / 3",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the deep branch; this identity is the branch's whole arithmetic",
+  "kind": "IDENTITY",
+  "payoff": "reduces the deep branch to a single triple-angle identity, which is what makes the Frobenius carry the only object left",
+  "provenance": [
+   {
+    "anchor": "the triple-angle identity `e₃ = (1−i)(σ₃μ − μ³)/3`",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e_3": "O.e_j",
+   "mu": {
+    "range": "the locator of the configuration",
+    "role": "ring element"
+   }
+  },
+  "verified_how": "section 53's coding reading, stated as the branch's whole arithmetic"
+ },
  "M.two_orbits": {
   "area": "safety",
   "expr": "the odd c mod 2h form exactly two <3>-orbits, each of size h/2, each closed under c -> c + h;  their images mod h are disjoint sets of h/4 odd residues",
@@ -1293,5 +1602,30 @@
    }
   },
   "verified_how": "elementary from the order of 3 mod 2h"
+ },
+ "M.unreachable_digits": {
+  "area": "safety",
+  "expr": "the digits the lift can never reach are  0,  2^k - 1,  3*2^k - 1",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "these are exactly the shallow gaps of section 4 and the exceptional depths of section 39",
+  "kind": "EQUATION",
+  "payoff": "identifies two separately-discovered digit sets as one object, so the exceptional depths stop being a coincidence",
+  "provenance": [
+   {
+    "anchor": "The digits the lift can never reach are `0, 2^k−1, 3·2^k−1`",
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "d_star": "O.escape_depth"
+  },
+  "verified_how": "section 49; harness o026at_near_kernel.py"
  }
 }

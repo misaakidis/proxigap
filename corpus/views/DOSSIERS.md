@@ -176,12 +176,14 @@
 
 - **of** ['configuration'] → a subset of mu_n of size m = n - s; its elements are DOMAIN POINTS
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **41 live · 3 closed · 45 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
+- **45 live · 3 closed · 48 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.fifth_family_agrees_across_classifications | The misaligned members at h = 64 ARE the fifth family found by the parity classification: two independent routes -- the parity classification and the antipodal fold -- agree on the one object born at that conductor. | MEASURED | LIVE | NOTE |
+| K.coding.two_coordinate_systems_are_one_equation | The corpus's two coordinate systems -- parity halves and the antipodal fold -- are one equation: the fold equation is Newton's identity for the core, and its odd part is exactly the proportionality of the core's parity halves. | PROVED | LIVE | NOTE |
 | M.balance | sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0 | PROVED | LIVE | NOTE |
 | M.block2 | e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4 | PROVED | LIVE | NOTE |
 | M.carry_formula | e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2 | PROVED | LIVE | COMMIT |
@@ -211,6 +213,7 @@
 | M.norm_vanishing | e(x) e(-x) = P(x^2) | PROVED | LIVE | COMMIT |
 | M.one_surviving_term | e_63(T) = +- h_63(T) mod 2 at the prize instance | PROVED | LIVE | COMMIT |
 | M.pair_equations | (i) e_3(A) = -y*a*e_2(B);   (ii) e_2(A)*b = -y*e_3(B),   a = e_1(A), b = e_1(B), y = zeta^2 | PROVED | LIVE | NOTE |
+| M.pair_quarter_affine | e_3(S) = e_3(S_0) + W * z^2 * cbar_1 * F(delta)     -- exactly affine | PROVED | LIVE | NOTE |
 | M.parseval_hierarchy | sum_{c odd mod 2h} \\|p_{2^a}(c)\\|^2 = (h/2)*D_a,   D_a = sum_u (m_a(u) - m_a(u + N_a/2))^2,  N_a = 2h/2^a;   D_0 = 2n,  D_1 = 2*delta | PROVED | LIVE | NOTE |
 | M.peeling | e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F) | PROVED | LIVE | COMMIT |
 | M.prime_choice_principle | safety(3)  <=  no phase word vanishes at ONE fixed prime ideal | PROVED | LIVE | NOTE |
@@ -220,6 +223,7 @@
 | M.safety2 | e_2(T) != 0   for every T with \\|T\\| >= 2 | PROVED | LIVE | NOTE |
 | M.safety3 | e_3(T) != 0   for every pair-free T subset Z/2h with \\|T\\| >= 3,  h = 2^m >= 4 | PROVED | LIVE | NOTE |
 | M.sextic_kill_target | the fold's kill target is the sextic  e_2 e_4 + e_1 e_5 + e_6  of the support | PROVED | LIVE | NOTE |
+| M.skeleton_identity | e_3(S_0) = z^2 * y * V^3 * (1 + z^2)      -- the six-point skeleton | PROVED | LIVE | NOTE |
 | M.split_identity | e_3(S) = 0  <=>  c(a) = a*Etilde  AND  y*c(b) = b*Etilde,   A = S_even/2,  B = (S_odd - 1)/2,  a = e_1(A), b = e_1(B), Etilde = e_2(A) + y*e_2(B) | PROVED | LIVE | NOTE |
 | M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE | NOTE |
 | M.theorem_B_splits | \\|A\\| = 3  =>  \\|B\\| not in {2j-2, 2j-4},   at every rung j | PROVED | LIVE | NOTE |
@@ -281,6 +285,9 @@
 | M.halving_law_w+M.deep_branch_criterion | M.teichmuller_avoidance | C.witt_cocycle, C.three_adic_sieve | REFUTED | the deep branch reduces to Teichmuller avoidance -- which is FALSE from h = 32, so this step is what carried the refutation into the branch |
 | M.prime_choice_principle | M.three_adic_unit_law | C.three_adic_sieve | REFUTED | the principle is sound; the instance at the prime 3 is false from h = 64 |
 | M.quarter_fold | M.prime_choice_principle | C.three_adic_sieve | LIVE | the quarter-fold is what makes p_3-membership computable at all |
+| M.antipodal_carry_equation | M.pair_quarter_affine | C.coinvariants | LIVE | the linear kernel makes the family's equation exactly affine |
+| M.newton_for_the_core | M.split_identity | C.angular_radial | LIVE | the odd part of Newton for the core IS the proportionality of the parity halves |
+| M.triple_angle | M.deep_branch_criterion | C.frobenius | LIVE | the triple-angle identity is what turns the deep branch into a statement about the Frobenius carry |
 
 **Open questions**
 
@@ -386,6 +393,48 @@
 |---|---|
 | 1 | THE_BOOLEAN_CHART.md |
 
+## `O.circle` — the circles -- the <3>-orbits of Z/n
+
+- **of** ['n'] → the <3>-orbits of Z/n: two per level k <= m-4, then {n/8,3n/8}, {5n/8,7n/8}, {n/4,3n/4}, {n/2}, {0}; 2m-1 in all. Their span is R_n^{sigma_3}
+- **NOT** NOT the cells (antipodal pairs) and NOT the leaves -- a circle is a Galois orbit under multiplication by 3, the ANGULAR direction, where a cell is radial
+- definition: `FORMAL` at `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
+- kin: O.T, O.stratum — separation: circles partition Z/n by the angular (Galois) action; cells pair x with -x, which is radial
+- **4 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| M.antipodal_carry_equation | with pbar = w^{n-v} q the carry equation is  sigma_3(q) = q + q^2,   a LINEAR kernel Q_v = W_v * R_{v/2}^{sigma_3} | PROVED | LIVE | NOTE |
+| M.born_bound_deep | d* <= 5 on every mixed deep member;  d* <= 1 with one odd circle;  spectrum {0,1,3,4,5}  (2 is impossible by the shape of V_6) | PROVED | LIVE | NOTE |
+| M.crossing_is_odd | crossing count of a lifted circle = sum of its representatives over n/4 = 2^{M-3} -+ 1,  ODD | PROVED | LIVE | NOTE |
+| M.lift_plane_V6 | the lift freedom mod w^6 is the fixed plane V_6 = <w^2 + w^3, w^4>;   digits 1 and 5 read the two odd circles:  (gamma_1, gamma_5) = (a_+ + a_-, a_-) | PROVED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.circle_carry+M.crossing_is_odd | M.structure_theorem | C.coinvariants, C.holonomy | LIVE | a lift is c-null iff pi(gamma) = 0, and the crossing count is odd on the invariant circles |
+| M.structure_theorem+M.lift_plane_V6 | M.born_bound_deep | C.holonomy, C.coinvariants | LIVE | digits 1 and 5 read the two odd circles and the lift plane V_6 cannot reach them |
+| M.antipodal_carry_equation | M.pair_quarter_affine | C.coinvariants | LIVE | the linear kernel makes the family's equation exactly affine |
+
+**Not read yet** — 1460 mention(s) of 'circles -- the <3>-orbits of Z/n', 'circle' across 392 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 94 | refs/cho26_universal_caps_v12.txt |
+| 81 | notes/circle_covered_strip_transfer.md |
+| 81 | Proxigap/Domain/ROUTES.md |
+| 63 | notes/circle_ecfft_domains.md |
+| 43 | notes/PRIZE_PROOF_O026_20260902.md |
+| 41 | notes/circle_domain_frobenius.md |
+| 33 | refs/lit/hlp24_circle_starks.txt |
+| 29 | notes/judge_circle_transfer.md |
+| 26 | Proxigap/Domain/DEEP.md |
+| 23 | notes/xline_rs_transport_audit.md |
+| 16 | notes/fri_deployment_benchmark.md |
+| 15 | refs/lit/cghll26_stwo_whitepaper.txt |
+
 ## `O.code` — the code C = RS[F, mu_n, kappa]
 
 - **of** ['F', 'n', 'kappa'] → a linear code of rate rho = kappa/n
@@ -463,6 +512,39 @@
 | 19 | notes/RESULTS.md |
 | 18 | notes/translate_cluster_hierarchy.md |
 | 17 | notes/paper_background_pre_session.md |
+
+## `O.crossing_carry` — the crossing carry gamma(g)
+
+- **of** ['g'] → the second-order term of c on a lift in the square-zero extension: c(s(g) + W eps) = W(gamma(g) + g^2 eps + sigma_3 eps). It counts the number of times multiplication by 3 carries a lifted circle past the horizon
+- **NOT** NOT the Frobenius carry w at the prime 3 -- gamma is 2-adic and lives in the fold's square-zero extension; w is the deviation of e_3 from f^3/2 at 3
+- definition: `FORMAL` at `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
+- kin: O.circle, O.kill_target — separation: gamma is the 2-adic crossing carry; the Witt cocycle w is the 3-adic Frobenius carry
+- **5 live · 0 closed · 4 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| M.antipodal_carry_equation | with pbar = w^{n-v} q the carry equation is  sigma_3(q) = q + q^2,   a LINEAR kernel Q_v = W_v * R_{v/2}^{sigma_3} | PROVED | LIVE | NOTE |
+| M.circle_carry | gamma(1 + W'*delta) = beta_1 + W'*beta_2 + delta^2 + sigma_3(delta) + W'*(delta^3 + sigma_3(delta)) | PROVED | LIVE | NOTE |
+| M.crossing_is_odd | crossing count of a lifted circle = sum of its representatives over n/4 = 2^{M-3} -+ 1,  ODD | PROVED | LIVE | NOTE |
+| M.fold_square_zero | R_{2n} = R_n[W]/(W^2),  W = 1 + x^n = w^n;   c(s(g) + W*eps) = W*(gamma(g) + g^2*eps + sigma_3(eps)) | PROVED | LIVE | NOTE |
+| M.lift_plane_V6 | the lift freedom mod w^6 is the fixed plane V_6 = <w^2 + w^3, w^4>;   digits 1 and 5 read the two odd circles:  (gamma_1, gamma_5) = (a_+ + a_-, a_-) | PROVED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.fold_square_zero | M.circle_carry | C.square_zero_extension, C.coinvariants | LIVE | the carry of a circle lift, computed in closed form in the square-zero extension |
+| M.circle_carry+M.crossing_is_odd | M.structure_theorem | C.coinvariants, C.holonomy | LIVE | a lift is c-null iff pi(gamma) = 0, and the crossing count is odd on the invariant circles |
+| M.structure_theorem+M.lift_plane_V6 | M.born_bound_deep | C.holonomy, C.coinvariants | LIVE | digits 1 and 5 read the two odd circles and the lift plane V_6 cannot reach them |
+| M.antipodal_carry_equation | M.pair_quarter_affine | C.coinvariants | LIVE | the linear kernel makes the family's equation exactly affine |
+
+**Not read yet** — 3 mention(s) of 'crossing carry gamma(g)', 'crossing carry', 'crossing_carry' across 1 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 3 | notes/PRIZE_PROOF_O026_20260902.md |
 
 ## `O.crystal` — the crystal
 
@@ -772,7 +854,7 @@
 
 - **of** ['T', 'j'] → a ring element of Z[zeta_n]; its vanishing defines the family
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **41 live · 1 closed · 41 step(s) · 0 bridge(s) · 2 review(s) · 2 question(s)**
+- **45 live · 1 closed · 44 step(s) · 0 bridge(s) · 2 review(s) · 2 question(s)**
 
 **Live**
 
@@ -804,9 +886,11 @@
 | M.mean_identity | (1/h) * sum_tau \\|e_1(T)\\|_tau^2 = \\|T\\|,  exactly | PROVED | LIVE | NOTE |
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE | NOTE |
 | M.newton_e3_criterion | e_3(T) = 0  <=>  2*sigma_3(f) = f*(3*p_2 - f^2),   f = e_1(T) | PROVED | LIVE | NOTE |
+| M.newton_for_the_core | sigma_3(cbar_1)/u = w^v * (cbar_1^2 + e_2(Cbar) + F(pbar)) | PROVED | LIVE | NOTE |
 | M.norm_vanishing | e(x) e(-x) = P(x^2) | PROVED | LIVE | COMMIT |
 | M.one_surviving_term | e_63(T) = +- h_63(T) mod 2 at the prize instance | PROVED | LIVE | COMMIT |
 | M.pair_equations | (i) e_3(A) = -y*a*e_2(B);   (ii) e_2(A)*b = -y*e_3(B),   a = e_1(A), b = e_1(B), y = zeta^2 | PROVED | LIVE | NOTE |
+| M.pair_quarter_affine | e_3(S) = e_3(S_0) + W * z^2 * cbar_1 * F(delta)     -- exactly affine | PROVED | LIVE | NOTE |
 | M.peeling | e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F) | PROVED | LIVE | COMMIT |
 | M.pencil_realization | a monomial pencil's bad set is exactly the set of distinct e_j values on the complement | PROVED | LIVE | COMMIT |
 | M.prime_choice_principle | safety(3)  <=  no phase word vanishes at ONE fixed prime ideal | PROVED | LIVE | NOTE |
@@ -815,10 +899,12 @@
 | M.safety2 | e_2(T) != 0   for every T with \\|T\\| >= 2 | PROVED | LIVE | NOTE |
 | M.safety3 | e_3(T) != 0   for every pair-free T subset Z/2h with \\|T\\| >= 3,  h = 2^m >= 4 | PROVED | LIVE | NOTE |
 | M.sextic_kill_target | the fold's kill target is the sextic  e_2 e_4 + e_1 e_5 + e_6  of the support | PROVED | LIVE | NOTE |
+| M.skeleton_identity | e_3(S_0) = z^2 * y * V^3 * (1 + z^2)      -- the six-point skeleton | PROVED | LIVE | NOTE |
 | M.split_identity | e_3(S) = 0  <=>  c(a) = a*Etilde  AND  y*c(b) = b*Etilde,   A = S_even/2,  B = (S_odd - 1)/2,  a = e_1(A), b = e_1(B), Etilde = e_2(A) + y*e_2(B) | PROVED | LIVE | NOTE |
 | M.symmetric_half_identity | e_2(B)*y^{-m} = rho + sum_{i<j} (y^{+-g_ij} + y^{+-d_ij}),  no exponent 0 or h/2;   so its constant coefficient -- its mean over the embeddings -- is rho = \\|B\\|/2 | PROVED | LIVE | NOTE |
 | M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE | NOTE |
 | M.theorem_B_splits | \\|A\\| = 3  =>  \\|B\\| not in {2j-2, 2j-4},   at every rung j | PROVED | LIVE | NOTE |
+| M.triple_angle | e_3 = (1 - i) * (sigma_3(mu) - mu^3) / 3 | PROVED | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
 
@@ -871,6 +957,9 @@
 | M.halving_law_w+M.deep_branch_criterion | M.teichmuller_avoidance | C.witt_cocycle, C.three_adic_sieve | REFUTED | the deep branch reduces to Teichmuller avoidance -- which is FALSE from h = 32, so this step is what carried the refutation into the branch |
 | M.prime_choice_principle | M.three_adic_unit_law | C.three_adic_sieve | REFUTED | the principle is sound; the instance at the prime 3 is false from h = 64 |
 | M.quarter_fold | M.prime_choice_principle | C.three_adic_sieve | LIVE | the quarter-fold is what makes p_3-membership computable at all |
+| M.antipodal_carry_equation | M.pair_quarter_affine | C.coinvariants | LIVE | the linear kernel makes the family's equation exactly affine |
+| M.newton_for_the_core | M.split_identity | C.angular_radial | LIVE | the odd part of Newton for the core IS the proportionality of the parity halves |
+| M.triple_angle | M.deep_branch_criterion | C.frobenius | LIVE | the triple-angle identity is what turns the deep branch into a statement about the Frobenius carry |
 
 **Literature**
 
@@ -991,6 +1080,35 @@
 |---|---|---|---|---|
 | M.budget+M.crystal_count | M.dirt_bound | C.entropy_census | LIVE | the crystal census against the 2^127 allowance |
 | M.budget | M.field_requirement | C.entropy_census | LIVE | rearrangement |
+
+## `O.escape_depth` — the escape depth d*
+
+- **of** ['S'] → d* = max_b v(e_3) - h: how far past the conductor the kill target survives. Safety(3) is d* < h on phase shadows of mass >= 6
+- **NOT** NOT the rung and NOT the valuation of e_1 -- d* is a depth of the TARGET, measured from the conductor, and lifts DOUBLE it
+- definition: `WORKING` at `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
+- kin: O.kill_target, O.stratum
+- **2 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| M.born_bound_deep | d* <= 5 on every mixed deep member;  d* <= 1 with one odd circle;  spectrum {0,1,3,4,5}  (2 is impossible by the shape of V_6) | PROVED | LIVE | NOTE |
+| M.unreachable_digits | the digits the lift can never reach are  0,  2^k - 1,  3*2^k - 1 | PROVED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.structure_theorem+M.lift_plane_V6 | M.born_bound_deep | C.holonomy, C.coinvariants | LIVE | digits 1 and 5 read the two odd circles and the lift plane V_6 cannot reach them |
+
+**Not read yet** — 14 mention(s) of 'escape depth d*', 'escape depth', 'escape_depth' across 3 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 10 | notes/PRIZE_PROOF_O026_20260902.md |
+| 3 | THE_BOOLEAN_CHART.md |
+| 1 | notes/PRIZE_PROOF_ROUND635_20260828.md |
 
 ## `O.family` — the family F_j
 
@@ -1331,21 +1449,27 @@
 - **NOT** NOT the fold and NOT the Frobenius alone -- L is the composite whose kernel condition L(e_1) = e_3 = 0 IS the phase condition
 - definition: `FORMAL` at `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
 - kin: O.e_j, O.T
-- **1 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **2 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| M.fold_square_zero | R_{2n} = R_n[W]/(W^2),  W = 1 + x^n = w^n;   c(s(g) + W*eps) = W*(gamma(g) + g^2*eps + sigma_3(eps)) | PROVED | LIVE | NOTE |
 | M.lift_operator_kernel | L = (1 + e_2)*( ) + (1 + sigma_3) + e_1*F,   sigma_3(w) = w + w^2 + w^3,   L(e_1) = e_3 = 0 | PROVED | LIVE | NOTE |
 
-**Not read yet** — 6 mention(s) of 'lift operator L', 'lift operator', 'lift_operator' across 3 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.fold_square_zero | M.circle_carry | C.square_zero_extension, C.coinvariants | LIVE | the carry of a circle lift, computed in closed form in the square-zero extension |
+
+**Not read yet** — 5 mention(s) of 'lift operator L', 'lift operator', 'lift_operator' across 2 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 4 | notes/PRIZE_PROOF_O026_20260902.md |
 | 1 | THE_BOOLEAN_CHART.md |
-| 1 | SYNTHESIS_SESSION_O026_46_53_20260904.md |
 
 ## `O.line` — a line {u + gamma v}
 
@@ -1466,7 +1590,7 @@
 - **NOT** NOT the family F_j, which is the SET on which e_j vanishes -- safety(j) is the assertion that F_j has no pair-free member of size >= j. And NOT the MCA/list half of the prize, which this arc does not address
 - definition: `FORMAL` at `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 - kin: O.family, O.rho_sigma, O.e_j — separation: F_j is a set of configurations; safety(j) is a predicate on the whole conductor. rho_sigma is the arithmetic residual this half leaves, a single real number, not a yes/no
-- **15 live · 2 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 4 question(s)**
+- **15 live · 3 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 4 question(s)**
 
 **Live**
 
@@ -1494,6 +1618,7 @@
 |---|---|---|---|---|
 | K.coding.archimedean_triviality_retired | The belief that archimedean bounds are trivial on the <3>-orbit is retired: the same orbit closure that makes the arithmetic route hard is what makes the growth argument work, and it yields safety at rung 2, a flatness bound and the mass-6 floor. | DERIV | REFUTED | NOTE |
 | K.coding.chain_reduced_to_G1_and_G2 | Safety(3) was reduced to two sentences about the bottom address bit -- G1 on the shallow stratum and G2 on the odd-odd one -- with the deep stratum proved. That reduction is superseded: sections 77-79 prove safety(3) without settling either. | DERIV | SUPERSEDED | NOTE |
+| K.coding.no_lane_had_a_complete_chain | At the section-53 audit no lane of the corpus -- O026, SAFETY, THE_PROOF/CHAIN -- had a complete chain, and a counterexample to safety(3) had to have v(e_1(S)) in {1,2} with its fibre representative determined by a core whose halves are proportional. | DERIV | SUPERSEDED | NOTE |
 
 **Derivation steps**
 
@@ -1514,7 +1639,7 @@
 | Q.phase_word_p2_nonzero | Does every phase word with p_2 != 0 have e_3 outside p_3? With the full-like theorem this would give safety(3) with no strata. | historically: safety(3) with no stratification. Superseded as a route by the section-79 proof, but it remains the only surviving 3-adic statement and would give a second, independent proof |
 | Q.safety_j | Is safety(j) true for j >= 4 -- does every pair-free T with \\|T\\| >= j have e_j(T) != 0? | the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j |
 
-**Not read yet** — 1762 mention(s) of 'safety(j) — the safety half of the prize', 'safety' across 557 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1756 mention(s) of 'safety(j) — the safety half of the prize', 'safety' across 556 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1649,13 +1774,19 @@
 
 ten graded ways a thing can be missing -- refuted, not-posable, refused at typing, not invoked, not supplied -- each with attested exemplars, so 'we do not have it' is never one undifferentiated verdict
 
-- **1 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **1 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.method.absence_is_graded_not_binary | The earlier programme graded absence into ten kinds with attested exemplars -- refuted, not-posable, refused at typing, not invoked, not supplied -- so that 'we do not have it' is never one undifferentiated verdict. | PROVED | LIVE | COMMIT |
+
+**Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.no_lane_had_a_complete_chain | At the section-53 audit no lane of the corpus -- O026, SAFETY, THE_PROOF/CHAIN -- had a complete chain, and a counterexample to safety(3) had to have v(e_1(S)) in {1,2} with its fibre representative determined by a core whose halves are proportional. | DERIV | SUPERSEDED | NOTE |
 
 **Not read yet** — 9 mention(s) of 'absence taxonomy', 'absence_taxonomy' across 4 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -1747,13 +1878,14 @@ approximating the orbit sum by an almost-periodic function; here it collapses to
 
 angular = Galois, radial = fold: the two independent directions the domain offers, and the reason one cannot substitute for the other
 
-- **3 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **4 live · 0 closed · 4 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.coding.the_two_primes_are_complementary | The two primes are complementary and the reason is structural: both 2-adic residuals live in the odd label digits that the proportionality identity does not constrain, and the 3-adic law sees that same label bit as the quadratic character. | PROVED | LIVE | NOTE |
+| K.coding.two_coordinate_systems_are_one_equation | The corpus's two coordinate systems -- parity halves and the antipodal fold -- are one equation: the fold equation is Newton's identity for the core, and its odd part is exactly the proportionality of the core's parity halves. | PROVED | LIVE | NOTE |
 | K.cyclotomic.angular_is_galois_radial_is_fold | The domain offers two independent directions: angular is Galois, radial is the fold. That is why folding can never reach what only Galois sees, and it is the structural reason the two halves need different tools. | PROVED | LIVE | COMMIT |
 | K.dynamics.two_maps_share_the_name_fold | 'The fold' names TWO different dynamical systems. On exponents it is r -> 2r mod n: nilpotent at 2-power n, topological entropy ZERO, a 2-adic contraction. On points it is z -> z^2: a full 2-shift, entropy log 2, Haar, no attractor. | PROVED | LIVE | NOTE |
 
@@ -1764,6 +1896,7 @@ angular = Galois, radial = fold: the two independent directions the domain offer
 | M.two_functors | M.butterfly | C.angular_radial, C.fold | LIVE | the two functors are the angular and radial axes of the butterfly |
 | M.gamma_is_w_over_n | M.rung_is_eta_n | C.angular_radial | LIVE | gamma and the rung are the same gap in two normalisations |
 | M.bond_dimension_is_odd_part | M.two_functors | C.angular_radial | LIVE | the odd part is the angular content the two-functor split names |
+| M.newton_for_the_core | M.split_identity | C.angular_radial | LIVE | the odd part of Newton for the core IS the proportionality of the parity halves |
 
 ## `C.antitonicity` — antitonicity / one-rung monotonicity
 
@@ -2059,6 +2192,50 @@ the shape every register of the field question shares: not proving hardness, but
 | 1 | notes/PRIZE_PROOF_ROUND301_20260818.md |
 | 1 | The Markov correction.txt |
 | 1 | SESSION_331_356_FOR_THE_PRIZE.md |
+
+## `C.coinvariants` — circle coinvariants
+
+R_n/Im(1 + sigma_3) is F_2 on the circles, and the map pi is weight parity on each circle; because the orbits are independent coordinates, windings never cancel across circles
+
+- **1 live · 0 closed · 4 step(s) · 2 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.fifth_family_agrees_across_classifications | The misaligned members at h = 64 ARE the fifth family found by the parity classification: two independent routes -- the parity classification and the antipodal fold -- agree on the one object born at that conductor. | MEASURED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.fold_square_zero | M.circle_carry | C.square_zero_extension, C.coinvariants | LIVE | the carry of a circle lift, computed in closed form in the square-zero extension |
+| M.circle_carry+M.crossing_is_odd | M.structure_theorem | C.coinvariants, C.holonomy | LIVE | a lift is c-null iff pi(gamma) = 0, and the crossing count is odd on the invariant circles |
+| M.structure_theorem+M.lift_plane_V6 | M.born_bound_deep | C.holonomy, C.coinvariants | LIVE | digits 1 and 5 read the two odd circles and the lift plane V_6 cannot reach them |
+| M.antipodal_carry_equation | M.pair_quarter_affine | C.coinvariants | LIVE | the linear kernel makes the family's equation exactly affine |
+
+**Bridges**
+
+| id | type | domains | what crosses | fence |
+|---|---|---|---|---|
+| B.coding.combinatorics.escape_is_coset_leader | SHARED-MECHANISM | D.coding ↔ D.combinatorics | the escape depth is a coset-leader depth against the rank-2 code V_6; a dark member would be a codeword, and the odd circles are never in the code. The configurations are Prouhet-Tarry-Escott-like antichains under negation, and the Frobenius doubles depth | a reading of the same algebra in coding language; it is what makes the born bound look like a covering-radius statement, but no coding theorem is imported to prove it |
+| B.coding.physics.carry_is_holonomy | SHARED-MECHANISM | D.coding ↔ D.physics | the escape of a phase member is a holonomy: the fold is a square-zero extension, phase is the first-order cancellation at the origin and the carry is the second-order term. Going once around a circle under multiplication by 3 picks up a quantised odd winding on its own orbit, and because the orbits are independent coordinates of the coinvariants, windings never cancel across circles | intuition only: the holonomy reading explains WHY the odd circles cannot be cancelled, but every proof in the arc runs on the algebra of the coinvariants, not on the physical picture |
+
+**Not read yet** — 16 mention(s) of 'circle coinvariants', 'coinvariants' across 11 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 3 | notes/LITREVIEW_physics_20260831.md |
+| 2 | notes/PRIZE_PROOF_S054_20260830.md |
+| 2 | notes/PRIZE_PROOF_O026_20260902.md |
+| 2 | SAFETY.md |
+| 1 | notes/SYNTHESIS_THE_ONE_KERNEL_20260830.md |
+| 1 | notes/SYNTHESIS_THE_MASS_LAW_20260901.md |
+| 1 | notes/PRIZE_PROOF_S132_20260831.md |
+| 1 | notes/PRIZE_PROOF_S122_20260831.md |
+| 1 | notes/PRIZE_PROOF_S110_20260831.md |
+| 1 | SAFETY_2ADIC.md |
+| 1 | Proxigap/Domain/ROUTES.md |
 
 ## `C.condensate` — the condensate
 
@@ -2422,7 +2599,7 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 
 in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts on the degree as well as the domain
 
-- **0 live · 0 closed · 4 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **0 live · 0 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Derivation steps**
 
@@ -2432,6 +2609,7 @@ in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts o
 | M.butterfly | M.half_adder | C.butterfly, C.frobenius | LIVE | the butterfly stage is the fold |
 | M.graeffe | M.half_adder | C.graeffe, C.frobenius | LIVE | root-squaring is what squaring-is-doubling does to the generating polynomial |
 | M.split_identity | M.newton_signed_halves | C.frobenius | LIVE | the integral lift, with signs, of the mod-2 identity |
+| M.triple_angle | M.deep_branch_criterion | C.frobenius | LIVE | the triple-angle identity is what turns the deep branch into a statement about the Frobenius carry |
 
 **Not read yet** — 981 mention(s) of 'Frobenius / squaring-is-doubling', 'frobenius' across 354 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -2580,6 +2758,42 @@ the classical random-coding threshold; the boundary delta* was first measured ag
 | from | to | via | standing | verified |
 |---|---|---|---|---|
 | M.gv_half_coordinate | M.answer_point | C.gv | LIVE | the GV comparison is where the answer point was first located |
+
+## `C.holonomy` — the carry as a holonomy
+
+going once around a circle under multiplication by 3 picks up a quantised odd winding 2^{M-2}(2^{M-3} -+ 1) on its own orbit; the escape is that holonomy and it cannot be cancelled by the lift freedom
+
+- **0 live · 0 closed · 2 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.circle_carry+M.crossing_is_odd | M.structure_theorem | C.coinvariants, C.holonomy | LIVE | a lift is c-null iff pi(gamma) = 0, and the crossing count is odd on the invariant circles |
+| M.structure_theorem+M.lift_plane_V6 | M.born_bound_deep | C.holonomy, C.coinvariants | LIVE | digits 1 and 5 read the two odd circles and the lift plane V_6 cannot reach them |
+
+**Bridges**
+
+| id | type | domains | what crosses | fence |
+|---|---|---|---|---|
+| B.coding.physics.carry_is_holonomy | SHARED-MECHANISM | D.coding ↔ D.physics | the escape of a phase member is a holonomy: the fold is a square-zero extension, phase is the first-order cancellation at the origin and the carry is the second-order term. Going once around a circle under multiplication by 3 picks up a quantised odd winding on its own orbit, and because the orbits are independent coordinates of the coinvariants, windings never cancel across circles | intuition only: the holonomy reading explains WHY the odd circles cannot be cancelled, but every proof in the arc runs on the algebra of the coinvariants, not on the physical picture |
+
+**Not read yet** — 190 mention(s) of 'carry as a holonomy', 'holonomy' across 55 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 68 | Proxigap/Domain/ROUTES.md |
+| 13 | notes/ORCH_the_holonomy.md |
+| 12 | experiments/r146_gauge_theory_out.txt |
+| 10 | notes/PRIZE_PROOF_ROUND134_20260816.md |
+| 9 | notes/gauge_theory_review.md |
+| 5 | notes/warp_curvature_inverse_gauge.md |
+| 4 | notes/PRIZE_PROOF_S008_20260830.md |
+| 3 | notes/angular_topological_transfers.md |
+| 3 | experiments/r160_contraction_curvature_memory_flux_out.txt |
+| 3 | experiments/r155_flux_sector_binding_rows_out.txt |
+| 3 | experiments/r151_geometry_of_layers_out.txt |
+| 2 | notes/von_neumann_algebra_map.md |
 
 ## `C.horizon` — the horizon
 
@@ -3109,12 +3323,14 @@ the pencils whose bad set is read off a single symmetric function of the complem
 
 an explicit check that a borrowed name denotes the same object; three things called 'norm residue' turned out to be three distinct objects
 
-- **1 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **3 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.fifth_family_agrees_across_classifications | The misaligned members at h = 64 ARE the fifth family found by the parity classification: two independent routes -- the parity classification and the antipodal fold -- agree on the one object born at that conductor. | MEASURED | LIVE | NOTE |
+| K.coding.two_coordinate_systems_are_one_equation | The corpus's two coordinate systems -- parity halves and the antipodal fold -- are one equation: the fold equation is Newton's identity for the core, and its odd part is exactly the proportionality of the core's parity halves. | PROVED | LIVE | NOTE |
 | K.method.norm_residue_is_a_naming_collision | 'Norm residue' names three distinct objects here -- the Bloch-Kato norm residue isomorphism, the campaign's C1, and a third -- and they are NOT the same thing. The naming guard exists because the collision was live. | PROVED | LIVE | COMMIT |
 
 ## `C.newton_map` — the fold as a Newton map
@@ -3330,13 +3546,19 @@ lower bounds saying a proof SYSTEM cannot express a statement -- distinct from a
 
 equal sums of like powers; the barrier that appears on both sides of the campaign, and the shape a rank deficiency takes in characteristic 2
 
-- **1 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **1 live · 0 closed · 0 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.complexity.pte_is_the_barrier_on_both_sides | PTE is the barrier on both sides of the campaign, and the blocking instrument meant to get past it is itself blocked by an NP-hardness result. | PROVED | LIVE | COMMIT |
+
+**Bridges**
+
+| id | type | domains | what crosses | fence |
+|---|---|---|---|---|
+| B.coding.combinatorics.escape_is_coset_leader | SHARED-MECHANISM | D.coding ↔ D.combinatorics | the escape depth is a coset-leader depth against the rank-2 code V_6; a dark member would be a codeword, and the odd circles are never in the code. The configurations are Prouhet-Tarry-Escott-like antichains under negation, and the Frobenius doubles depth | a reading of the same algebra in coding language; it is what makes the born bound look like a covering-radius statement, but no coding theorem is imported to prove it |
 
 **Not read yet** — 479 mention(s) of 'Prouhet-Tarry-Escott', 'pte' across 109 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -3495,7 +3717,7 @@ the physical reading: paucity of resonant triples for free particles with quadra
 
 keeping retractions as a numbered standing list rather than as edits, so the count of what was withdrawn is itself visible
 
-- **2 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **2 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -3503,6 +3725,12 @@ keeping retractions as a numbered standing list rather than as edits, so the cou
 |---|---|---|---|---|
 | K.combinatorics.census_evidence_is_capped_by_mass | An exhaustive census is evidence for a conjecture only up to the mass it can hold. Both prime-3 refutations were invisible to the census supporting them for exactly that reason, so any successor conjecture should be stated with the mass its evidence reaches. | PROVED | LIVE | NOTE |
 | K.method.identities_survive_mechanisms_die | The programme's own meta-law, stated after a twelve-item retraction ledger: IDENTITIES SURVIVE, MECHANISMS DIE. Exact relations keep their value across reversals; the explanatory stories built on them do not. | PROVED | LIVE | COMMIT |
+
+**Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.no_lane_had_a_complete_chain | At the section-53 audit no lane of the corpus -- O026, SAFETY, THE_PROOF/CHAIN -- had a complete chain, and a counterexample to safety(3) had to have v(e_1(S)) in {1,2} with its fibre representative determined by a core whose halves are proportional. | DERIV | SUPERSEDED | NOTE |
 
 **Not read yet** — 5 mention(s) of 'retraction ledger', 'retraction_ledger' across 4 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -3911,6 +4139,24 @@ a family is spread if its members are pairwise far; the Spread Lemma caps any sp
 | from | to | via | standing | verified |
 |---|---|---|---|---|
 | M.expected_overlap | M.scheduled_margin_rung_squared | C.second_moment, C.spread_vs_cluster | REFUTED | R410's double count on the scheduled family |
+
+## `C.square_zero_extension` — the fold as a square-zero extension
+
+R_{2n} = R_n[W]/(W^2) with W = 1 + x^n = w^n, so a lift is s(g) + W eps and c(s(g) + W eps) = W(gamma(g) + g^2 eps + sigma_3 eps): phase is the first-order cancellation and the carry is the second-order term
+
+- **0 live · 0 closed · 1 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.fold_square_zero | M.circle_carry | C.square_zero_extension, C.coinvariants | LIVE | the carry of a circle lift, computed in closed form in the square-zero extension |
+
+**Bridges**
+
+| id | type | domains | what crosses | fence |
+|---|---|---|---|---|
+| B.coding.physics.carry_is_holonomy | SHARED-MECHANISM | D.coding ↔ D.physics | the escape of a phase member is a holonomy: the fold is a square-zero extension, phase is the first-order cancellation at the origin and the carry is the second-order term. Going once around a circle under multiplication by 3 picks up a quantised odd winding on its own orbit, and because the orbits are independent coordinates of the coinvariants, windings never cancel across circles | intuition only: the holonomy reading explains WHY the odd circles cannot be cancelled, but every proof in the arc runs on the algebra of the coinvariants, not on the physical picture |
 
 ## `C.subtraction` — the subtraction lemma
 
