@@ -934,6 +934,15 @@ Harness `experiments/o026_radial_escape.py`.
   eigen-law, the mass bound at every rung, the finite step), then the same chain as the prize's safety half, as Crystalline's
   binding at two / `3\log₂h` digits / the deployed prime, and as FRI soundness beyond Johnson; one ledger table.
 
+- **The chain simplified and generalized (O026 §82) `[P + finite]`:** the mass bound is Newton–Girard + Parseval of the
+  dilates + Hölder, with **no Galois action** (Galois enters only the endgame). Parseval is the Ramanujan identity
+  `Σ_c|p_ℓ(ω^c)|² = nφ(N) + Σ_{s≠t}c_N(ℓ(s−t))`, valid at every conductor, so `e_j(T) = 0 ⟹ |T| ≤ C(j)` for every
+  `j`-flat `T ⊆ ℤ/N`. At `N = p^a`, **fold-injective** sets (one point per coset of `(N/p)ℤ` — pair-free at `p = 2`) are flat
+  with `κ_ℓ = p^{\max(v_p(ℓ)−1,0)}`, so `C_p(3) = 12` at every prime, and Lucas (`e_j = 0 ⟹ p | C(n,j)`) gives
+  **safety(`j`) for fold-injective sets in `ℤ/p^a`, all `a`, for every prime `p > C(j)`** — rung 3 at every `p ≥ 13`.
+  Exhaustive at `N = 9, 27, 25`, none found at `81, 125, 49`; open at `p = 3, 5, 7, 11` (masses listed). Negative result:
+  the archimedean bound does not descend into the halves. Harness `experiments/o026bs_general_conductor.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's

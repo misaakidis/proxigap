@@ -29,14 +29,18 @@ symbolically · **[P as marked]** proved with named measured inputs · **[finite
 > the mean: `Σ_c |e₁(ω^c)|² = h|T|`, and for every `ℓ = 2^a m` (`m` odd) `Σ_c |p_ℓ(ω^c)|² ≤ κ_ℓ\,h\,|T|` with
 > `κ_ℓ = 2^{\max(a−1,0)}` (O026 §75(a), §80(c), §81(d)). Nothing in a generic subset of a generic group has this.
 
-> **Link 2 — the eigen-law `[P]`.** For odd `j`, `p_j = σ_j(e₁)` is a Galois conjugate, and even power sums are
-> `e₁` of fold-shadows. Newton–Girard therefore turns `e_j(T) = 0` into a polynomial relation among `f = e₁(T)`, its
-> conjugates and its shadows, with leading term `f^j` (O026 §60, §80(a), §81(d)). At `j = 3`: `2σ₃(f) = f(3p₂ − f²)`.
+> **Link 2 — the eigen-law `[P]`.** Newton–Girard turns `e_j(T) = 0` into a polynomial relation among the power sums
+> `p_ℓ = e₁(ℓT)` of the dilates, with leading term `f^j`, `f = p₁` (O026 §60, §80(a), §81(d)). At `j = 3`:
+> `2p₃ = f(3p₂ − f²)`. On the smooth domain the odd dilates are Galois conjugates (`p₃ = σ₃(f)`) and the even ones are
+> fold-shadows — a reading, not an ingredient: **link 3 never uses the Galois action** (§82(a)).
 
 > **Link 3 — the mass bound `[P]`, at every rung, uniform in `h`.** Read the eigen-law at every embedding, sum with
 > Hölder against link 1, divide by `Σ|f|^j ≥ h|T|^{j/2}`: every conductor cancels and every correction carries a negative
 > power of `\sqrt{|T|}`. Hence `|T| ≤ C(j)`: `12` at rung 3 (§77), `57, 483, 5581` at rungs 4, 5, 6 (§81(d), not sharp).
-> An exact zero is a **small** object at **every** conductor.
+> An exact zero is a **small** object at **every** conductor. **This holds at every `N`, not only smooth ones** (§82(b)):
+> the Parseval sum is the Ramanujan identity `Σ_c|p_ℓ|² = nφ(N) + Σ_{s≠t}c_N(ℓ(s−t))`, so the bound needs only that the
+> dilates of `T` be flat. Smoothness makes flatness checkable — at `N = p^a` it is **fold-injectivity** (one point per
+> coset of `(N/p)ℤ`; pair-freeness at `p = 2`), with `C_p(3) = 12` at every prime.
 
 > **Link 4 — the finite step `[P]` at `j = 3`; partial above.** With the mass bounded, the 2-adic digits (Kummer:
 > `j` is not a submask of `|T|`; the mass law `|T| ≡ 2 \pmod 4`; equal-parity halves) leave finitely many half-splits
@@ -45,6 +49,11 @@ symbolically · **[P as marked]** proved with named measured inputs · **[finite
 > it a root of unity, and pair-freeness (coordinate count) or a Pell condition in `ℤ[\sqrt2]` (trace `2|A|`, norm 1)
 > contradicts it (§§78–80). At rung 3 every split dies: **ℤ-safety(3) is a theorem** (§79). At rung `j ≥ 4` the endgame
 > is proved for a half of size `≤ 3` (§80 A, B) and open beyond — the binomial wall of §80(e′).
+
+> **Link 4 at large primes is three lines (§82(c)).** Digit 0 at `p` is Lucas: `e_j(T) = 0 ⟹ p \mid C(|T|, j)`. With
+> `|T| ≤ C(j)` this is impossible for `p > C(j)`: **safety(`j`) holds for fold-injective sets in `ℤ/p^a`, every `a`, every
+> prime `p > C(j)`** — at rung 3, every `p ≥ 13`. The hard primes are the small ones, `p = 2` hardest, because Lucas at `p`
+> says least there; `p = 2` is §§78–79, `p ∈ \{3,5,7,11\}` is open at rung 3 (exhaustive at `N = 9, 25, 27`).
 
 **Why there is no fifth link.** Both refuted conjectures of this arc (§§71–72) tried to close at a single non-archimedean
 place. The closing move is archimedean and Galois-theoretic: the fold makes `T` flat, the Galois orbit makes the rung a
@@ -133,6 +142,9 @@ What the chain says to a STARK implementer:
 | **ℤ-safety(3)** — no pair-free `T`, `|T| ≥ 3`, has `e₃(T) = 0` over `ℤ`, every `h = 2^m` | **`[P]`** (§79) |
 | mass bound at every rung, `|T| ≤ C(j)` independent of `h` | `[P]` (§77, §81(d)) |
 | ℤ-safety(`j`), `j ≥ 4` | `[C]` — finite step open past a half of size 3 (§80) |
+| safety(`j`) for fold-injective sets in `ℤ/p^a`, every `a`, every prime `p > C(j)` (rung 3: `p ≥ 13`) | `[P]` (§82(c)) |
+| fold-injective safety(3) at `p = 3, 5, 7, 11` | `[C]`; exhaustive at `N = 9, 27, 25`, sampled at `81, 125, 49` |
+| the mass bound for `j`-flat sets at arbitrary conductor `N` | `[P]` (§82(b)) |
 | mod-4 safety(3) (elementary form; two-digit Crystalline) | `[T-enum]` `h ≤ 16`, `[M]` `h = 32`, `[C]` above |
 | Crystalline binding at `3\log_2 h` digits | `[P]` modulo the depth-`k` compiler assert (§81(c)) |
 | TIV: the count of `p`-silent records against the budget | main term `3^L/p` `[P as marked]`; error term `[C]` — (V) at `w = 3`, §6 |
@@ -142,8 +154,10 @@ What the chain says to a STARK implementer:
 ## 6. What would close each open row
 
 - **ℤ-safety(`j`)**: a uniform-in-`j` endgame — the pair equations at rung `j` are `⌈(j+1)/2⌉`-term sums, and the
-  divide-by-the-conjugate move needs binomials. The candidate replacement is to apply link 3 *inside a half* (the halves
-  are pair-free in `ℤ/h` and inherit an eigen-law from the pair equations), descending the tower until a half is small.
+  divide-by-the-conjugate move needs binomials. Applying link 3 *inside a half* does **not** work: the other half enters
+  the half's eigen-multiplier at leading order with weight 3 (§82(d)), so the endgame is Galois-theoretic by necessity.
+  The remaining candidate is a uniform Galois descent: at rung `j` the pair equations still force a symmetric function of
+  a half into a proper subfield, and the question is which subfield and which norm form.
 - **Mod-4 safety(3)**: not reachable by the chain; a genuinely 2-adic statement. The census's kill depth `d^* ≤ 5 ≪ h`
   says it holds with an enormous margin where measured; a proof would have to explain the margin. Or bypass it: carry
   `3\log_2 h` digits.
