@@ -1037,6 +1037,10 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **Synthesis of §§88–102:** `SYNTHESIS_SESSION_O026_88_102_20260905.md` — one object (`F_T`), rung 3 as a cocycle, the
+  five-step geometric proof, why 12 and why cases, the modular half as a theorem (transfer, TIV, explicit for `h > \sqrt p`),
+  the three places each with one sentence, the ledger and what would close the rest.
+
 - **TIV improved by the geometry (O026 §102) `[P]`:** the modular error has two sources, the shadow (fold, `β`) and the signs
   (`α, γ`); convexity in `\cos θ` bounds every frequency by the shadow frequency alone, and the extremal frequency is the
   subset-sum frequency of the fold subgroup `μ_h`. The class-product identity holds at every rung (rung `j` sees the folds

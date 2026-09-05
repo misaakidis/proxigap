@@ -150,6 +150,10 @@ What the chain says to a STARK implementer:
 | **ℤ-safety(3)** — no pair-free `T`, `|T| ≥ 3`, has `e₃(T) = 0` over `ℤ`, every `h = 2^m` | **`[P]`** (§79) |
 | mass bound at every rung, `|T| ≤ C(j)` independent of `h` | `[P]` (§77, §81(d)) |
 | ℤ-safety(`j`), `j ≥ 4` | `[C]` — finite step open past a half of size 3 (§80) |
+| **non-lacunarity of `F_T`** (all rungs at once, O026 §99) | `[T-enum]` at `N = 16, 32, 25, 27` (every set), `49` (`n ≤ 7`); `[C]` |
+| the unit criterion `σ₃(e₁) = e₁(p₂ − e₂)`; Kummer + mass law as one parity (§98) | `[P]` |
+| the transfer bound: `p`-silent fraction `≤ \frac12\log_p C(n,3)` (§100) | `[P]` |
+| the alignment conjecture (one-dilation energy kills `n ≥ 6`) (§97) | `[M]` |
 | **safety(3) for fold-injective sets in `ℤ/p^a`, every prime `p`, every `a`** | **`[P]`** (§79 `p = 2`; §82 `p ≥ 13`; §84 `p = 7, 11`; §§85–86 `p = 3, 5`) |
 | safety(`j`) for fold-injective sets in `ℤ/p^a`, every prime `p > C(j)` | `[P]` (§82(c)) |
 | fold-injective safety(3) at `p = 3, 5, 7, 11` | `[C]`; exhaustive at `N = 9, 27, 25`, sampled at `81, 125, 49` |
@@ -161,7 +165,7 @@ What the chain says to a STARK implementer:
 | coefficient bound of `e₃`: `M_u ≤ n(n−1)/6`, interval attains `n(n−2)/8` | `[P]` (§83(c)); Crystalline binds at `2\log_2 h − 2` digits |
 | mod-4 safety(3) (elementary form; two-digit Crystalline) | `[T-enum]` `h ≤ 16`, `[M]` `h = 32`, `[C]` above |
 | Crystalline binding at `3\log_2 h` digits | `[P]` modulo the depth-`k` compiler assert (§81(c)) |
-| TIV: the count of `p`-silent records against the budget | main term `3^L/p` `[P as marked]`; error term `[C]` — (V) at `w = 3`, §6 |
+| TIV: the count of `p`-silent records against the budget | main term `3^L/p` `[P as marked]`; **error term now `[P as marked]` for `h > p^ε` (O026 §101, BGK + Bourgain–Mordell) and `[P]` explicit for `h > \sqrt p + 1` (§102)**; the prize's budget accounting not re-audited |
 | the prize's attack half, `δ^* = 1 − ρ − a^*/n` | `[P as marked]` (`THE_PROOF.md` §11) |
 | **the prize** | **not proved** |
 
