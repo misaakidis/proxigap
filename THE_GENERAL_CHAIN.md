@@ -143,7 +143,7 @@ What the chain says to a STARK implementer:
 | mass bound at every rung, `|T| ≤ C(j)` independent of `h` | `[P]` (§77, §81(d)) |
 | ℤ-safety(`j`), `j ≥ 4` | `[C]` — finite step open past a half of size 3 (§80) |
 | safety(3) for fold-injective sets in `ℤ/p^a`, every `a`, **every prime `p ≥ 7`** | `[P]` (§82(c) for `p ≥ 13`, §84 for `p = 7, 11`) |
-| safety(3) at `p = 5` (four residue patterns, masses 11–12) and `p = 3` (fourteen, masses 9–11) | `[C]`; the groups are 2–5-term equations (§84(d)) |
+| safety(3) at `p = 5` (two residue patterns left) and `p = 3` (thirteen left) | `[C]`; §85's three lemmas killed three; the rest are the three-halves pair equations |
 | safety(`j`) for fold-injective sets in `ℤ/p^a`, every prime `p > C(j)` | `[P]` (§82(c)) |
 | fold-injective safety(3) at `p = 3, 5, 7, 11` | `[C]`; exhaustive at `N = 9, 27, 25`, sampled at `81, 125, 49` |
 | the mass bound for `j`-flat sets at arbitrary conductor `N` | `[P]` (§82(b)) |

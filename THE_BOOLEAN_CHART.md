@@ -960,6 +960,12 @@ Harness `experiments/o026_radial_escape.py`.
   all binomial-to-quintic groups, `p = 5`'s containing a root-of-unity `e₂` of a 5-set (§78's entry point). Harness
   `experiments/o026bu_odd_prime_induction.py`.
 
+- **The uniform endgame (O026 §85) `[P]`:** every endgame kill has one shape — a unit relation against a counting or energy
+  identity. Lemma A: `e_k(X)` a root of unity ⟹ `C(|X|,k) ≡ 1 \pmod p`. Lemma B: `1 = |u₁ḡ + u₂|g|²|` ⟹ `|g| ≤ φ`, against
+  `Σ_c|e₁(X)|² = |X|φ(M)`. Lemma C: `Σ_c|e₁(D)|^{-2} = (M/3g)φ(M)` for a 2-set at `p = 3`. They kill `(0,1,1,5,5)`,
+  `(0,1,5,5,1)` at `p = 5` and `(1,2,8)` at `p = 3`; the singleton patterns at `p = 3` all reduce to `e₁(T₁)e₁(T₂) = y^{-1}`.
+  Left: two patterns at `p = 5`, thirteen at `p = 3`. Harness `experiments/o026bv_endgame_lemmas.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
