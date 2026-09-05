@@ -3428,3 +3428,47 @@ coverage — what stops the prover at that end is **scarcity, not concealment**)
 **Bound.** 0 problems with `--anchors`. One support-edge violation was raised by
 the linter and fixed correctly rather than around: a LIVE identity may not
 `refine` a REFUTED inequality, and the relation is history, not support.
+
+---
+
+## Batch 50 — rounds 441–461, and the history-free spine (gap backfill, 26 remaining)
+
+**Range** `e4fe7e9` … `f973093`, 30 commits.
+**Sources read**: `notes/PRIZE_PROOF_ROUND{450,453,461}*.md` @ `e4fe7e9`, and
+`CHAIN_PAPER.md` @ `3314cf8`.
+
+**The finding that justifies this whole corpus, stated by the repository itself.**
+`CHAIN_PAPER.md` — *"the spine the paper is written from"* — opens by saying it
+**carries no history: no supersessions, no retractions, no dead ends, no revision
+log**, and names two other files that do. So the artefact the paper is written
+from is structurally incapable of telling its writer that a statement was
+retracted, and the two that can are not the ones being written from. Banked as
+`K.method.the_paper_spine_carries_no_history`, edged to
+`K.coding.the_proof_md_is_deliberately_stale` — which is the same failure,
+observed later, in a second document.
+
+**The fifth vacuity theorem, and it is the sharpest.**
+`M.certificate_is_a_unit`: `cert = ±e_{j+1}(T) ≡ C(m,j+1) mod 𝔮`, so
+`v_𝔮(cert) = 0` whenever `C(m,j+1)` is odd — and at rate ½, rung 2 that is
+*always* the case on the alive pencils, by Lucas. The certificate carries **zero
+𝔮-depth**, so the product formula says nothing about it and the archimedean route
+is vacuous for its own reason. It retires depth, norm, volume and theta arguments
+in one line. Measured at depth 0 on every alive pencil tested — in a round whose
+main inference had just been falsified (0/392), and which says so.
+
+**A retraction pair, banked as a pair.** R453 corrected the direction — binding
+is an *attack* statement, and an upper bound on the image is a *lower* bound on
+the average fibre — and then concluded from it that safety needs collision
+abundance. The correction was right; the conclusion was killed seventeen rounds
+later by the stratified measurement banked in batch 49. Both are now in the
+graph: `K.coding.binding_was_the_wrong_target` LIVE, and
+`K.coding.safety_needs_collision_abundance` REFUTED with its `killed_by`.
+
+**Also banked**: `M.difference_sum_form` (the condition sees the antipodal
+differences, the certificate the antipodal sums — the half-adder at the level of
+the weights), `K.coding.the_route_is_assumption_free_by_repeated_choice` (with
+its own fence: assumption-free is not finished), and `K.method.two_places`
+— *never sum where the metric is an antichain; never classify where the metric
+cancels.*
+
+**Bound.** 0 problems with `--anchors`; closed nodes 47 → 48.

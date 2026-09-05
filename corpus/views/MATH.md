@@ -835,6 +835,17 @@ ring 37,376  +  phantom-pair 28,672  =  all 66,048 open vectors;  zero beyond pa
   - [M.source_lattice_theorem] via C.phantom_pair → [M.even_boundary_law] via C.phantom_pair
 - `c426586` SAFETY.md
 
+### `M.certificate_is_a_unit`
+
+```
+cert = +-e_{j+1}(T) = C(m, j+1) mod q,   so   v_q(cert) = 0 whenever C(m, j+1) is ODD -- and at rate 1/2, rung 2, that is ALWAYS the case on the alive pencils
+```
+- EQUATION, PROVED
+- holds when: m = 2^{k-1} - 2 has bits {1,...,k-2}; an alive j is odd, which is exactly why C(m,j) is even and the family survives, so j+1 is even with all bits inside {1,...,k-2} and C(m,j+1) is odd by Lucas. Measured: depth 0 on every family member at every alive pencil tested
+- regimes: G.smooth, G.rate_half
+- verified: [P] by the digital theorem plus Lucas, and measured at depth 0 on every alive pencil tested
+- `e4fe7e9` notes/PRIZE_PROOF_ROUND461_20260823.md
+
 ### `M.certificate_operator`
 
 ```
@@ -1552,6 +1563,17 @@ solvable => flattenable, at multiset scope      [FALSE]
 - regimes: G.smooth
 - verified: 61 counterexamples at 16 -> 32; exhaustive agreement at 8 -> 16
 - `c426586` SAFETY.md
+
+### `M.difference_sum_form`
+
+```
+with d_c := w_c - w_{c+h} and s_c := w_c + w_{c+h}  (w_c = e_{j-1}(T \ c)):   CONDITION:  sum_{c<h} x^c d_c = 0.   CERTIFICATE:  cert = - sum_{c<h} x^{2c} s_c
+```
+- IDENTITY, PROVED
+- holds when: because doubling addresses MERGES antipodal pairs (x^{2(c+h)} = x^{2c}). So the condition sees the antipodal DIFFERENCES and the certificate the antipodal SUMS -- the half-adder again, now at the level of the weights: difference is the sum bit, sum is the carry bit
+- regimes: G.smooth
+- verified: [P] an identity; it survived a round whose main inference was falsified
+- `e4fe7e9` notes/PRIZE_PROOF_ROUND461_20260823.md
 
 ### `M.digit1_law`
 

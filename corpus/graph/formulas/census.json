@@ -287,6 +287,45 @@
   },
   "verified_how": "stated as [P]"
  },
+ "M.certificate_is_a_unit": {
+  "area": "census",
+  "canonical": true,
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lucas_criterion"
+   },
+   {
+    "kind": "about",
+    "to": "M.digital_theorem"
+   }
+  ],
+  "expr": "cert = +-e_{j+1}(T) = C(m, j+1) mod q,   so   v_q(cert) = 0 whenever C(m, j+1) is ODD -- and at rate 1/2, rung 2, that is ALWAYS the case on the alive pencils",
+  "holds_in": [
+   "G.smooth",
+   "G.rate_half"
+  ],
+  "holds_when": "m = 2^{k-1} - 2 has bits {1,...,k-2}; an alive j is odd, which is exactly why C(m,j) is even and the family survives, so j+1 is even with all bits inside {1,...,k-2} and C(m,j+1) is odd by Lucas. Measured: depth 0 on every family member at every alive pencil tested",
+  "kind": "EQUATION",
+  "payoff": "THE FIFTH VACUITY THEOREM, and the sharpest: the certificate carries ZERO q-depth, so the product formula says nothing about it and the archimedean/lattice-point route is likewise vacuous. It retires depth, norm, volume and theta arguments in one line",
+  "provenance": [
+   {
+    "anchor": "so **`v_𝔮(cert) = 0` whenever `C(m,j+1)` is odd.**",
+    "commit": "e4fe7e9",
+    "date": "2026-08-23",
+    "file": "notes/PRIZE_PROOF_ROUND461_20260823.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "witness": "O.witness"
+  },
+  "verified_how": "[P] by the digital theorem plus Lucas, and measured at depth 0 on every alive pencil tested"
+ },
  "M.condensate_is_coset_count": {
   "area": "census",
   "expr": "X(z=0) is EXACTLY the mu_{d0}-coset count, and it IS Lambda_max",
@@ -519,6 +558,43 @@
    "crystal": "O.crystal"
   },
   "verified_how": "verified at all 98 cells"
+ },
+ "M.difference_sum_form": {
+  "area": "census",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.certificate_is_a_unit"
+   },
+   {
+    "kind": "about",
+    "to": "M.half_adder"
+   }
+  ],
+  "expr": "with d_c := w_c - w_{c+h} and s_c := w_c + w_{c+h}  (w_c = e_{j-1}(T \\ c)):   CONDITION:  sum_{c<h} x^c d_c = 0.   CERTIFICATE:  cert = - sum_{c<h} x^{2c} s_c",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "because doubling addresses MERGES antipodal pairs (x^{2(c+h)} = x^{2c}). So the condition sees the antipodal DIFFERENCES and the certificate the antipodal SUMS -- the half-adder again, now at the level of the weights: difference is the sum bit, sum is the carry bit",
+  "kind": "IDENTITY",
+  "payoff": "separates cleanly what the condition constrains from what the certificate reports, in one pair of formulas",
+  "provenance": [
+   {
+    "anchor": "condition: `Σ_{c<h} x^c d_c = 0`  ·  certificate: `cert = −Σ_{c<h} x^{2c} s_c`",
+    "commit": "e4fe7e9",
+    "date": "2026-08-23",
+    "file": "notes/PRIZE_PROOF_ROUND461_20260823.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "witness": "O.witness"
+  },
+  "verified_how": "[P] an identity; it survived a round whose main inference was falsified"
  },
  "M.distinct_value_growth": {
   "area": "census",

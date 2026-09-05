@@ -631,6 +631,43 @@
   "status": "PROVED",
   "verified_how": "[L] the witness family read at source"
  },
+ "K.coding.binding_was_the_wrong_target": {
+  "concepts": [
+   "C.naming_guard",
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.census_identity"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.abundance_is_binding_one_layer_up"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.family",
+  "payoff": "a direction correction: the programme had been proving the wrong inequality, and the identity |Bad| = |F|/<fibre> is what makes the direction visible",
+  "provenance": [
+   {
+    "anchor": "binding is the wrong target",
+    "commit": "e4fe7e9",
+    "date": "2026-08-23",
+    "file": "notes/PRIZE_PROOF_ROUND453_20260823.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Binding is an ATTACK statement, not a safety one: an upper bound on the image is equivalent to a LOWER bound on the average fibre of the certificate. Equivariance already gives every free orbit a fibre of exactly gcd(j+1, n), so proving more binding makes safety harder, not easier.",
+  "status": "PROVED",
+  "verified_how": "[P] R453 from the exact safety identity; the equivariant fibre is computed, not estimated"
+ },
  "K.coding.born_bound_not_inherited_along_padding": {
   "concepts": [
    "C.coinvariants"
@@ -3035,6 +3072,44 @@
   "verified_how": "the 1-14 synthesis; R88 later confirms the conditioned form is the same object",
   "why_closed": "TRUE and exactly criterioned. Closed in both forms, so it does not need re-deriving; cite the criterion rather than re-running the method."
  },
+ "K.coding.no_depth_bound_can_work": {
+  "concepts": [
+   "C.absence_taxonomy",
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.certificate_is_a_unit"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.the_vacuity_theorems_are_theorems"
+   }
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.rate_half"
+  ],
+  "object": "O.e_j",
+  "payoff": "retires an entire family of attempts -- depth, norm, volume, theta -- in one line, and it is the fifth such method-restricting theorem",
+  "provenance": [
+   {
+    "anchor": "**No depth-based bound on the census can work.**",
+    "commit": "e4fe7e9",
+    "date": "2026-08-23",
+    "file": "notes/PRIZE_PROOF_ROUND461_20260823.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "No depth-based bound on the census can work: the certificate carries ZERO q-depth on every alive pencil at the answer point. The product formula bounds how deep a bounded object can be and therefore says nothing here, and the archimedean route is vacuous for its own reason -- the Newton polygon constrains the CONDITIONS, never the OUTPUT.",
+  "status": "PROVED",
+  "verified_how": "[P] from the digital theorem and Lucas; the round that produced it had its own main inference falsified first, and says so"
+ },
  "K.coding.no_fixed_functional_carries_the_engine": {
   "concepts": [
    "C.representer_transport",
@@ -4101,6 +4176,48 @@
   "states": "M.safety3",
   "status": "PROVED",
   "verified_how": "the note's own reckoning of what the arc does to the old chain; closure banners added to SAFETY.md section 7 and SAFETY_CHAIN.md section 9"
+ },
+ "K.coding.safety_needs_collision_abundance": {
+  "concepts": [
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.binding_was_the_wrong_target"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.the_best_plans_are_not_the_most_numerous"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": {
+   "anchor": "470",
+   "commit": "1253aca",
+   "date": "2026-08-24",
+   "file": "notes/PRIZE_PROOF_ROUND470_20260824.md"
+  },
+  "object": "O.family",
+  "payoff": "cite for the history: the direction correction was right and the conclusion drawn from it was not, and the difference took a measurement to see",
+  "provenance": [
+   {
+    "anchor": "binding is the wrong target",
+    "commit": "e4fe7e9",
+    "date": "2026-08-23",
+    "file": "notes/PRIZE_PROOF_ROUND453_20260823.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "statement": "R453's correction concluded that safety needs COLLISION ABUNDANCE -- many plans per challenge. That inheritance was killed seventeen rounds later by a stratified measurement: the census is one trade-off along the carry grading, and the abundant strata are the redundant ones, not the dangerous ones.",
+  "status": "DERIV",
+  "verified_how": "[P as marked] at R453; killed by the exhaustive per-stratum fibre census at R470"
  },
  "K.coding.scope_and_ceiling_are_the_same_argument": {
   "domains": [
@@ -5980,6 +6097,43 @@
   "status": "PROVED",
   "verified_how": "[L] a one-page table, each row checked against the standard source's own definition"
  },
+ "K.coding.the_route_is_assumption_free_by_repeated_choice": {
+  "concepts": [
+   "C.certify_absence",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.lattice.the_sis_regime_is_inverted"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.p_as_marked_is_not_p_written"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.dichotomy",
+  "payoff": "names a design property worth claiming, and fences the overclaim it invites -- assumption-free is not the same as finished",
+  "provenance": [
+   {
+    "anchor": "unconditional throughout, incomplete at the membrane",
+    "commit": "e4fe7e9",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND450_20260820.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The chain is unconditional throughout and incomplete at the membrane: the statement is information-theoretic by nature, the route is assumption-free BY REPEATED CHOICE (three conditional paths retired), and the binding would be unconditional -- collisions beyond the listed units do not exist, rather than being hard to find.",
+  "status": "PROVED",
+  "verified_how": "[L] the assumption ledger, with each retired conditional path named and the fence stated in the same note"
+ },
  "K.coding.the_sampler_is_blind_to_exactly_the_tiv_line": {
   "concepts": [
    "C.character_panel",
@@ -7547,6 +7701,43 @@
   "status": "PROVED",
   "verified_how": "the post-retraction reassessment, written against a full ledger of 12 withdrawn items and the outcomes of four handoff ideas"
  },
+ "K.method.the_paper_spine_carries_no_history": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.the_proof_md_is_deliberately_stale"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.retired_routes_are_recorded_not_deleted"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.delta_star",
+  "payoff": "this is the exact structural reason a corpus is needed: the artefact that becomes the paper is the one that cannot tell you a statement was retracted, and the two documents that can are not the ones being written from",
+  "provenance": [
+   {
+    "anchor": "This document carries **no history** — no",
+    "commit": "3314cf8",
+    "date": "2026-08-23",
+    "file": "CHAIN_PAPER.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The document the paper is written from carries NO HISTORY by design -- no supersessions, no retractions, no dead ends, no revision log. The ledger of record is a different file, and the ten-line distillation is a third.",
+  "status": "PROVED",
+  "verified_how": "[L] stated in the spine document's own header, which names the two files that do carry the history"
+ },
  "K.method.the_rules_that_worked": {
   "concepts": [
    "C.adversarial_judging",
@@ -7583,6 +7774,43 @@
   "statement": "Four working rules are recorded as having produced the mechanisms: identities never estimates; prove at the edge and telescope; when something looks ugly the elementary explanation exists at the horizon; falsify eagerly. Every dead end in the session became the next round's mechanism.",
   "status": "PROVED",
   "verified_how": "[L] stated in the synthesis's own closing section, with the fork each rule decided named in a table"
+ },
+ "K.method.two_places": {
+  "concepts": [
+   "C.ultrametric",
+   "C.canonical_embedding"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.method.discipline"
+   },
+   {
+    "kind": "about",
+    "to": "M.certificate_is_a_unit"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.T",
+  "payoff": "never sum where the metric is an antichain, never classify where the metric cancels -- the single rule that decides which apparatus applies to which step",
+  "provenance": [
+   {
+    "anchor": "*Never sum where the metric is an antichain;",
+    "commit": "3314cf8",
+    "date": "2026-08-23",
+    "file": "CHAIN_PAPER.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The method is two rules. MECHANISM FIRST: every identity is an instance of a move, a symmetry or a valuation, and a manipulation that names no mechanism is not a finished proof. TWO PLACES: route sums, averages, residues and products to the complex place; route rigidity, ties and classification to the q-adic place.",
+  "status": "PROVED",
+  "verified_how": "[L] stated as the spine document's own method, and every part of that document is filed under it"
  },
  "K.programme.state": {
   "concepts": [],
