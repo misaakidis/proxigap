@@ -215,8 +215,24 @@ class F3d:
             self.exp[i] = cur; self.log[cur] = i; cur = smul(cur, g)
         assert cur == 1
         for i in range(self.n, 2 * self.n): self.exp[i] = self.exp[i - self.n]
-    def add(self, a, b): return self.frm([x + y for x, y in zip(self.dig(a), self.dig(b))])
-    def neg(self, a): return self.frm([-x for x in self.dig(a)])
+        self._tables()
+    def _tables(self):
+        d = self.d; k = (d + 1) // 2; self.M = M = 3 ** k
+        def blk(m):
+            T = [[0] * m for _ in range(m)]
+            for a in range(m):
+                for b in range(m):
+                    s_ = 0; p = 1; x, y = a, b
+                    while x or y:
+                        s_ += ((x % 3 + y % 3) % 3) * p; x //= 3; y //= 3; p *= 3
+                    T[a][b] = s_
+            return T
+        self.A0 = blk(M); self.A1 = blk(3 ** (d - k))
+        self.NEG = [self.frm([-x for x in self.dig(a)]) for a in range(self.q)]
+    def add(self, a, b):
+        M = self.M
+        return self.A0[a % M][b % M] + M * self.A1[a // M][b // M]
+    def neg(self, a): return self.NEG[a]
     def mul(self, a, b): return 0 if not (a and b) else self.exp[self.log[a] + self.log[b]]
     def inv(self, a): return self.exp[(self.n - self.log[a]) % self.n]
     def div(self, a, b): return self.mul(a, self.inv(b))

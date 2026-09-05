@@ -15,7 +15,9 @@
 >
 > **WHAT WAS GAINED (O026 §73).** On the full-like stratum (`p₂ = 0`, §§68–70's deep branch) `e₃(U) = 0 ⟺ σ₃(G) = G³` over `ℤ`,
 > which would make the quarter-lift a root of unity — impossible for `n ≥ 2`. **Safety(3) is proved there, at every conductor**,
-> in three lines. `experiments/o026bj_three_adic_refuted.py`, `experiments/o026bk_fulllike_safety.py`.
+> in three lines. And §75 adds an archimedean instrument: the mean identity `Σ_τ|e₁|_τ²/h = |T|`, safety at rung 2, a second
+> proof of §73, the flatness bound `‖e₁‖_∞² ≤ 3|T| + 2` on any exact zero, and `|A|, |B| ≥ 3`. §74 is the board after all this.
+> `experiments/o026bj_three_adic_refuted.py`, `o026bk_fulllike_safety.py`, `o026bl_archimedean.py`.
 
 Companion to `SYNTHESIS_SESSION_O026_46_53_20260904.md` (the structure theorem, the bare-pair branch, the pair + quarter family,
 Newton for the core). This note covers the second arc of the session: notes `notes/PRIZE_PROOF_O026_20260902.md` §§54–70,
@@ -106,6 +108,7 @@ Any one of items 2 + 3, or 5 alone, closes safety(3) given what is banked; item 
 `o026ba_prime_choice.py [e45]` (§61) · `o026bb_verifier_direction.py` (§62) · `o026bc_quarter_fold.py` (§65) ·
 `o026bd_leaf_coordinates.py` (§66) · `o026be_mass6_three_adic.py` (§67) · `o026bf_corner_law.py` (§68) ·
 `o026bg_deep_branch_carry3.py` (§69) · `o026bh_teichmuller_avoidance.py` (§70) ·
-`o026bi_teichmuller_refuted.py` (§71) · `o026bj_three_adic_refuted.py` (§72) · `o026bk_fulllike_safety.py` (§73).
+`o026bi_teichmuller_refuted.py` (§71) · `o026bj_three_adic_refuted.py` (§72) · `o026bk_fulllike_safety.py` (§73) ·
+`o026bl_archimedean.py` (§75).
 
 **Safety(3) is not proved; the prize is not proved.**

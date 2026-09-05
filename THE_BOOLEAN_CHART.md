@@ -869,6 +869,14 @@ Harness `experiments/o026_radial_escape.py`.
   and covering non-phase words too. Corollaries: the refuted law survives as a **sieve** (`w = 0 ⟹ w ∈ 𝔭₃`), and
   `e₃(T) = 0 ⟹ e₁(T) ∉ 𝔭₃` in one line. Harness `experiments/o026bk_fulllike_safety.py`.
 
+- **The archimedean instrument (O026 §75) `[P]`:** over `ℂ`, for a pair-free `T` the `h` Galois embeddings satisfy
+  `(1/h)Σ_τ|e₁|_τ² = |T|` exactly, and `e₃(T) = 0` is `2σ₃(e₁) = e₁(3p₂ − e₁²)`. Consequences, all in three lines each:
+  **`e₂(T) ≠ 0` for `|T| ≥ 2`** (safety at rung 2); a second proof of §73 (`p₂ = 0` gives `2M ≥ M³`, so `M² ≤ 2 ≥ |T|`);
+  the **flatness bound `‖e₁‖_∞² ≤ 3|T| + 2`** on any exact zero — which excludes 85% of configurations at `h = 64` and tightens
+  with the conductor; and **both halves of an exact zero have size `≥ 3`**, whence the mass-6 floor. §60(c)'s "archimedean bounds
+  are trivial on the `⟨3⟩`-orbit" is retired: the orbit closes, so `|e₁|` cannot grow around it.
+  Harness `experiments/o026bl_archimedean.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof.
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
