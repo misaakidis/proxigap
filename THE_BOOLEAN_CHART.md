@@ -982,6 +982,12 @@ Harness `experiments/o026_radial_escape.py`.
   cyclic `p`-group is four lines, and the same lines run at every rung and every abelian `p`-group. Harness
   `experiments/o026bx_jet_principle.py`.
 
+- **Synthesis of §§81–87:** `SYNTHESIS_SESSION_O026_81_87_20260905.md` — the theorem with no roots of unity (a triple
+  count is never `p^{a−1}`-periodic on a fold-injective set of a cyclic `p`-group; sharp at `ℤ/20`), the four primitives
+  (translation, dilation/Frobenius, reduction/jet, Lucas), the chain by primitive, why 2 is the hard prime (termination is
+  false there), where TIV appears (the three characteristic-zero inputs die mod `ℓ`), the band equation, and the four
+  remaining statements in elementary words.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's

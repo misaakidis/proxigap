@@ -1,6 +1,6 @@
 # THE GENERAL CHAIN — one proof chain for the smooth domain, read by the prize, by Crystalline, and by FRI/STARKs
 
-**2026-09-05.** Written after `notes/PRIZE_PROOF_O026_20260902.md` §§77–81. One chain of four links on the smooth
+**2026-09-05.** Written after `notes/PRIZE_PROOF_O026_20260902.md` §§77–81; elementary synthesis of §§81–87 in `SYNTHESIS_SESSION_O026_81_87_20260905.md`. One chain of four links on the smooth
 domain, then the same chain read three times: as the safety half of the EF Proximity Prize (ePrint 2026/680), as the
 binding theorem of Crystalline (`CRYSTALLINE.md`, `THE_PROTOCOL.md`), and as the soundness of FRI-style STARKs beyond
 the Johnson radius. Statuses inline, `SAFETY.md` vocabulary: **[T]** proved and machine-asserted · **[P]** proved
