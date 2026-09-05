@@ -156,7 +156,7 @@
 - **NOT** NOT four different operators. The mod-4 kill operator, the leave-one-out pair map, the lifting operator for the support tower and the census row generator are ALL Psi -- and the aliasing holds only on words supported on S, which is the operator's domain
 - definition: `FORMAL` at `c426586` SAFETY.md
 - kin: O.e_j, O.kill_target, O.lift_operator — separation: Psi acts on SIGN WORDS and its image is the reachable set; the lift operator L acts on records. Off-support inputs break the alias, by design
-- **76 live · 7 closed · 60 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **77 live · 7 closed · 62 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -235,6 +235,7 @@
 | M.transfer_determinant | det M_U = V_Ubar     -- the folded carry locator | THM | LIVE | NOTE |
 | M.triple_run_reduction | rho_7, rho_14, rho_15 lie in span{lower} + rowspace: digit indices containing three consecutive bits REDUCE, and no winding of any parity ever leads at 7, 14 or 15 | MEASURED | LIVE | NOTE |
 | M.truncation_criterion | reduction commutes with truncation, so  fold(R_Z k) in im A'(Y)  <=>  the LOW GAP COORDINATES of R_Z k vanish  --  shadow absorption IS low-gap vanishing | THM | LIVE | NOTE |
+| M.twist_is_a_non_residue | chi_{-2}(-2/3) = -1  --  the certificate operator's twist is a NON-RESIDUE | DERIV | LIVE | NOTE |
 | M.two_digit_affine_system | kill-failure  <=>  A*b = gamma + Q     (affine in the sign word);   injective phase-descent  <=>  A*d = Q.   ONE matrix, two targets differing by exactly gamma | THM | LIVE | NOTE |
 | M.visibility_filtration | lift-detection  <=>  fold(R k) not in im A'(Y)   -- so the three layers are INTRINSIC: how far the obstruction is visible (shadow / this scale's ring / this scale's support) | THM | LIVE | NOTE |
 | M.winding_ring_form | R_Z k = Ccal^{2H -> H}(k)   -- the winding in closed ring form, five terms, no triple loops | THM | LIVE | NOTE |
@@ -315,6 +316,8 @@
 | M.dark_equation | M.subword_split | C.no_self_halving | LIVE | trading the sub-word's cube for Newton and splitting e_1; the cross terms cancel |
 | M.toggle_lemma | M.kneser_ekr | C.join_confinement | UNVERIFIED | column supports in closed form make the span problem a down-set problem |
 | M.dark_equation | M.split_dark_equation | C.no_self_halving | LIVE | antisymmetrising the operator congruence under the gauge gives the elementary form back |
+| M.tiv_is_chi_minus2 | M.twist_is_a_non_residue | C.the_comma, C.twisted_kummer | LIVE | evaluating the character at the certificate operator's twist |
+| M.leak_ladder+M.twist_is_a_non_residue | M.tiv_freeness_gate | C.leak_ladder, C.the_comma | UNVERIFIED | the span assembles only graded leaks while the target needs the global bit |
 
 **Not read yet** — 168 mention(s) of 'operator Psi -- one object, four names', 'Psi' across 61 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -359,7 +362,7 @@
 
 - **of** ['configuration'] → a subset of mu_n of size m = n - s; its elements are DOMAIN POINTS
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **225 live · 12 closed · 190 step(s) · 0 bridge(s) · 0 review(s) · 2 question(s)**
+- **232 live · 12 closed · 200 step(s) · 0 bridge(s) · 0 review(s) · 2 question(s)**
 
 **Live**
 
@@ -413,6 +416,7 @@
 | M.chirality_invisible_mod2 | the tripling flow is ACHIRAL and its orbits are chiral-paired except in the deepest two shells;   conjugation acts trivially on every gap coordinate, so chirality is invisible mod 2 | THM | LIVE | NOTE |
 | M.circle_records | for a union of full circles G:   e_3(G) = e_1(G) = sum_r x^r w^{h-6},   e_2(G) = sum_r x^{2r} w^{h-12};   G \\| C is phase  <=>  e_3(C) + g*(e_2(C) + 1) + E*c_1 = 0 | PROVED | LIVE | NOTE |
 | M.collision_locus | L(S) = { m with an overlapping representation from the zeta support } | DERIV | LIVE | NOTE |
+| M.commas_birth | at conductor 4 the antipode IS in the sampler's group (-1 = 3), so there is NO free bit;  at conductor 8 the comma opens (-1 = 7 is not in {1,3}):  THE FREE BIT IS BORN AT CONDUCTOR 8 | DERIV | LIVE | NOTE |
 | M.complement_dual | e_3(Z/h minus M) = e_3(M) + m^3 + m_0 w^{h-2} + (1 + m_0 + m_1 + C(\\|M\\|,2)) w^{h-1} | PROVED | LIVE | NOTE |
 | M.condition_family_closed | the condition family C -> V -> Z STABILIZES IN TWO STEPS | THM | LIVE | NOTE |
 | M.conspiracy_problem | THE CONSPIRACY PROBLEM: no phase set has its 3-partition parity function spanned by its 2-partition point families | CONJ | UNVERIFIED | NOTE |
@@ -482,6 +486,7 @@
 | M.ladder_levels | e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t | PROVED | LIVE | COMMIT |
 | M.leaf_decomposition | e_3(T) = sum_{j < h/4} zeta^j * C_j,    phase  <=>  every C_j is even | PROVED | LIVE | NOTE |
 | M.leaf_theorems | a quarter-lift occupying at most three residue classes mod h/4 is never Teichmuller | PROVED | LIVE | NOTE |
+| M.leak_ladder | sigma_{3^k}(zeta^s) = -zeta^s   <=>   s(3^k - 1) = h  mod 2h;   so by LTE the sampler itself swaps exactly the quarter-turns, and shell-j fibres are antipoded exactly at sampler depth v_2(k) = kappa - 2 - j | DERIV | LIVE | NOTE |
 | M.level_below_criterion | phase at conductor 2h  <=>  A = B = 0  mod w^{h/2}   -- two record conditions ONE OCTAVE DOWN | PROVED | LIVE | NOTE |
 | M.level_zero_closed | digit_0(R k) = <rho, k>,   so the engine holds for every k with <rho, k> = 1 | THM | LIVE | NOTE |
 | M.lift_doubling | d*(2S) = d*(2S+1) = 2*d*(S),   word by word | PROVED | LIVE | NOTE |
@@ -531,6 +536,7 @@
 | M.qbinomial_forms | for the all-plus half-coset (q = zeta_m, e = 2h/m, q^{m/2} = -1):  e_j = q^{C(j,2)} * [m/2 choose j]_q,   with exact valuations  v(e_1) = h - e,  v(e_2) = h - 2e,  v(e_3) = h - e | DERIV | LIVE | NOTE |
 | M.quadratic_refinement | Wtilde(k XOR k') = Wtilde(k) + Wtilde(k') - 2 Wtilde(k AND k') | THM | LIVE | NOTE |
 | M.quarter_fold | over F_3:  x^h + 1 = (x^{h/2} + x^{h/4} - 1)(x^{h/2} - x^{h/4} - 1),   so p_3-membership is a QUARTER-fold with weights (1,0,1,-1) and (0,1,-1,-1) | PROVED | LIVE | NOTE |
+| M.quarter_turn_tower_constant | i = zeta_4 is the SAME element at every level;  sigma_3(i) = -i uniformly;  and a = 1 mod 8 implies i^a = i | DERIV | LIVE | NOTE |
 | M.rank_one_master | the rank-one master identity, forcing  e_1 divides e_3 | THM | LIVE | NOTE |
 | M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE | COMMIT |
 | M.record_vector_fold | e_k(X) = A_k(z^2) + (1+z) B_k(z^2) for k = 1,2,3 with   A_1 = e1bar(U), B_1 = e1bar(V);   A_2 = e2bar(U) + (1+w) e2bar(V), B_2 = e1bar(U) e1bar(V);   A_3 = e3bar(U) + (1+w) e2bar(V) e1bar(U), B_3 = e1bar(V) e2bar(U) + (1+w) e3bar(V) | PROVED | LIVE | NOTE |
@@ -546,10 +552,12 @@
 | M.safety3 | e_3(T) != 0   for every pair-free T subset Z/2h with \\|T\\| >= 3,  h = 2^m >= 4 | PROVED | LIVE | NOTE |
 | M.safety3_analytic_form | SAFETY(3), FINAL ANALYTIC FORM: the cubic E_3 of a pair-free configuration is NON-SINGULAR over the two-digit ring in the Lucas basis -- the gradient never vanishes mod the image | DERIV | LIVE | NOTE |
 | M.safety3_valuation_form | safety(3)  <=>  v(e_3(U)) < 2h  for every pair-free U | DERIV | LIVE | NOTE |
+| M.sampler_fixed_field | the sampler's fixed field is Q_2(sqrt -2):  sigma_3 fixes sqrt(-2) = zeta_8 - zeta_8^{-1}, and negates both i and sqrt 2 | DERIV | LIVE | NOTE |
 | M.sextic_kill_target | the fold's kill target is the sextic  e_2 e_4 + e_1 e_5 + e_6  of the support | PROVED | LIVE | NOTE |
 | M.shadow_sign_word | T <-> (S, sigma) with S subset F_2^kappa the shadow and sigma : S -> F_2 the sign word,  a = s + h*sigma(s);   pair-freeness = sigma being single-valued;   equivalently the top-bit derivative D_h 1_T = 1_T + 1_{T+h} is the cylinder 1_{pi^{-1}(S)} | PROVED | LIVE | NOTE |
 | M.shell_mismatch | THE SHELL-MISMATCH LEMMA: the target's leading unit carries the (1+q^2) factor -- the +-i shell -- while the spin columns' leading units live on the +-1 shell, so the shells mismatch and ultrametric non-cancellation gives no dark packet | CONJ | UNVERIFIED | NOTE |
 | M.sigma_n_plus_1_is_diagonal | sigma_{n+1} is DIAGONAL:  zeta^s -> (-1)^s zeta^s;   the set-negation is the SHIFT, and e_3(T+n) = -e_3(T) is a gauge-orbit identity, not a Galois eigenvalue | PROVED | LIVE | NOTE |
+| M.sign_lives_in_the_ext | sigma_{-1}(x)/x = 1  mod pi  on every graded piece, BECAUSE -1 = 1 in F_2:  the sign exists in NO digit, only in the extensions between digit planes | DERIV | LIVE | NOTE |
 | M.sign_word_operator | over Z[eta]:  e_3(T) = Ecal + zeta*Ocal  with Ecal = x_3(a) + a E_2, Ocal = eta x_3(b) + b E_2;   dark <=> both = 0 mod 4;   signs enter as 2L with L_Ecal, L_Ocal explicit in the flips | PROVED | LIVE | NOTE |
 | M.single_coset_brightness | v(e_3) = h - 2h/m  <  h = v(2):  no spin selection of a single coset is ever phase | DERIV | LIVE | NOTE |
 | M.skeleton_identity | e_3(S_0) = z^2 * y * V^3 * (1 + z^2)      -- the six-point skeleton | PROVED | LIVE | NOTE |
@@ -570,10 +578,12 @@
 | M.theorem_B_splits | \\|A\\| = 3  =>  \\|B\\| not in {2j-2, 2j-4},   at every rung j | PROVED | LIVE | NOTE |
 | M.three_level_emitter | three-addend addition is a Markov chain with carry state in {0,1,2} -- a dimension-3 transfer channel -- so the winding's digit ladder is the correlation ladder of a bounded-memory process | MEASURED | LIVE | NOTE |
 | M.three_term_law | a_k / 2 = m_k / 2 + wrap_k + L(epsilonhat)_k | PROVED | LIVE | NOTE |
+| M.tiv_is_chi_minus2 | the comma IS chi_{-2}(-1) = -1, with chi_{-2}(3) = +1 -- the sampler splits, the antipode is inert.   TIV = THE QUADRATIC CHARACTER OF -2: conductor 8, kernel {1, 3 mod 8}, norm form x^2 + 2y^2, 2-adic non-norms {5, 7 mod 8} | DERIV | LIVE | NOTE |
 | M.tiv_ramification | the breaks of the local Galois group sit at the RULER values, the deepest break is the half-turn, and <3>'s unique involution IS the half-turn while the antipode stays OUTSIDE:   TIV = the antipode's class in (Z/2h)^x / <3>  =  {+-1} | DERIV | LIVE | NOTE |
 | M.top_layer_law | every phase member has p_b = 0 for all b <= kappa - 3: the top ANF layer is supported on the two monomials omitting the TOP TWO variables | MEASURED | LIVE | NOTE |
 | M.top_triple_deposit | the cubic's top coordinate is a UNIT at sigma_max = x_1 + x_2 + x_3 (the three largest points, unique by the total order);  reduced, it deposits 2 times an odd number at h + (sigma_max - 2h) | DERIV | LIVE | NOTE |
 | M.transfer_determinant | det M_U = V_Ubar     -- the folded carry locator | THM | LIVE | NOTE |
+| M.transparency | chi_{-2} has conductor 8 and the whole tower above it (a = 1 mod 8) lies in ker chi_{-2}:  the free bit can be NEITHER CREATED NOR DESTROYED between 2h and 8 | DERIV | LIVE | NOTE |
 | M.transport_is_frobenius | doubling the conductor is phi: g(x) -> g(x^2), and e_k(2S) = phi(e_k(S)) over Z for all k;   system(2h) restricted to selections without the new level = phi(system(h)), term for term | THM | LIVE | NOTE |
 | M.triple_run_reduction | rho_7, rho_14, rho_15 lie in span{lower} + rowspace: digit indices containing three consecutive bits REDUCE, and no winding of any parity ever leads at 7, 14 or 15 | MEASURED | LIVE | NOTE |
 | M.truncation_criterion | reduction commutes with truncation, so  fold(R_Z k) in im A'(Y)  <=>  the LOW GAP COORDINATES of R_Z k vanish  --  shadow absorption IS low-gap vanishing | THM | LIVE | NOTE |
@@ -802,6 +812,16 @@
 | M.degree_collapse | M.shell_mismatch | C.ultrametric, C.coset_packet | UNVERIFIED | with the target reduced to first degree, the obstruction is a shell comparison |
 | M.address_ultrametric | M.tiv_ramification | C.frobenius, C.ramification_breaks | LIVE | the ruler values are the ramification breaks, and lifting the exponent places the involution |
 | M.tiv_ramification | M.two_digit_reduction | C.ramification_breaks | LIVE | phase is the sub-break regime and the kill is the last break's arithmetic |
+| M.sampler_fixed_field | M.tiv_is_chi_minus2 | C.the_comma | LIVE | the fixed field's character is the one the sampler cannot see |
+| M.tiv_ramification | M.tiv_is_chi_minus2 | C.the_comma, C.ramification_breaks | LIVE | the antipode's class modulo the sampler's group IS the character's value at -1 |
+| M.tiv_is_chi_minus2 | M.twist_is_a_non_residue | C.the_comma, C.twisted_kummer | LIVE | evaluating the character at the certificate operator's twist |
+| M.tiv_is_chi_minus2 | M.commas_birth | C.the_comma | LIVE | the character's conductor is 8, so below it the antipode is in the kernel |
+| M.tiv_is_chi_minus2 | M.transparency | C.the_comma | LIVE | everything above the conductor lies in the kernel |
+| M.address_ultrametric | M.leak_ladder | C.leak_ladder, C.frobenius | LIVE | lifting the exponent on the sampler's powers gives the per-shell antipodal depths |
+| M.leak_ladder+M.twist_is_a_non_residue | M.tiv_freeness_gate | C.leak_ladder, C.the_comma | UNVERIFIED | the span assembles only graded leaks while the target needs the global bit |
+| M.quarter_turn_tower_constant+M.transparency | M.functoriality_lemma | C.the_comma | LIVE | inflation-restriction, with the charge tower-constant and the tower above the conductor in the kernel |
+| M.sign_lives_in_the_ext | M.two_digit_reduction | C.sign_in_the_ext | LIVE | the sign being invisible in every digit is why phase is spin-blind and the kill is the first correction |
+| M.functoriality_lemma | M.commas_birth | C.the_comma | LIVE | a conductor-8 statement is settled in the pre-comma world, which the base enumerates |
 
 **Open questions**
 
@@ -820,7 +840,7 @@
 
 - **of** ['n', 'p'] → a yes/no: does the prime ideal contain a short nonzero ternary vector
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **15 live · 2 closed · 6 step(s) · 0 bridge(s) · 1 review(s) · 2 question(s)**
+- **26 live · 2 closed · 16 step(s) · 0 bridge(s) · 1 review(s) · 2 question(s)**
 
 **Live**
 
@@ -828,6 +848,7 @@
 |---|---|---|---|---|
 | K.coding.olane_tiv_is_not_the_corpus_tiv | The O lane's antipode symmetry is NOT the corpus's TIV. The normative statement puts TIV's seat in the sign word -- the datum quantified over -- while the O lane's object is a symmetry of the shadow; no identification is established. | PROVED | LIVE | NOTE |
 | K.coding.safety3_and_tiv_are_one_integer | Safety(3) and TIV are the same integer read at two primes: safety is a condition on the Witt components at 2, TIV the same object at an odd prime, and the certificate is the per-shape, per-conductor check that p does not divide N(e_3(T)/2). | DERIV | LIVE | NOTE |
+| K.coding.the_mod8_phenomena_are_one_conductor | The campaign's universal mod-8 phenomena -- the spectral exclusion local at octave 3, the selection rules, the mass conditions -- are the conductor of the character showing through. One conductor, several appearances. | DERIV | LIVE | NOTE |
 | K.complexity.tiv_in_np | TIV is in NP — the witness is the ternary vector, checked by one evaluation — and cleanness is its negation. | PROVED | LIVE | NOTE |
 | K.lattice.absence_not_hardness | It is genericity, not hardness: the ternary ball is smaller than p in the regime of interest, so absence is the generic case. Nothing is asked to be hard; something is asked to be absent, and absence for a fixed instance is decidable. | DERIV | LIVE | NOTE |
 | K.lattice.cleanness_is_single_level | Cleanness is a single-level problem: the weight floor strengthens as the tower descends, so fold once and the prime stops mattering. Only the top level n_t = 256 is open. | PROVED | LIVE | COMMIT |
@@ -836,11 +857,21 @@
 | K.lattice.prize_is_certified_absence | The prize's field question is one shape in four registers -- l-infinity SVP, cube emptiness, ternary Ring-SIS, density-0.502 knapsack -- and in every register the task is to CERTIFY ABSENCE, never to prove hardness. | PROVED | LIVE | COMMIT |
 | K.lattice.ring_sis_not_ntru | The field question is Ring-SIS, not NTRU: ours is one short element of a rank-1 ideal, NTRU is a short vector in a rank-2 module. So neither overstretched-NTRU attacks nor CDPR-style subexponential ideal-SVP transfer. | PROVED | LIVE | NOTE |
 | K.lattice.selection_problem_is_the_wall | The wall's final name is the SELECTION problem: the difficulty is not bounding the haystack but selecting, from it, the object that certifies. The flag is the rank, and the MCA residual contains no selection problem. | PROVED | LIVE | COMMIT |
+| M.commas_birth | at conductor 4 the antipode IS in the sampler's group (-1 = 3), so there is NO free bit;  at conductor 8 the comma opens (-1 = 7 is not in {1,3}):  THE FREE BIT IS BORN AT CONDUCTOR 8 | DERIV | LIVE | NOTE |
+| M.functoriality_lemma | by inflation-restriction: the subgroup fixing the charge lies in the character's kernel, so the obstruction's chi-component restricts trivially and is INFLATED from (Z/8)^x.   Hence TIV-freeness is a CONDUCTOR-8 STATEMENT | DERIV | LIVE | NOTE |
+| M.leak_ladder | sigma_{3^k}(zeta^s) = -zeta^s   <=>   s(3^k - 1) = h  mod 2h;   so by LTE the sampler itself swaps exactly the quarter-turns, and shell-j fibres are antipoded exactly at sampler depth v_2(k) = kappa - 2 - j | DERIV | LIVE | NOTE |
+| M.quarter_turn_tower_constant | i = zeta_4 is the SAME element at every level;  sigma_3(i) = -i uniformly;  and a = 1 mod 8 implies i^a = i | DERIV | LIVE | NOTE |
+| M.sampler_fixed_field | the sampler's fixed field is Q_2(sqrt -2):  sigma_3 fixes sqrt(-2) = zeta_8 - zeta_8^{-1}, and negates both i and sqrt 2 | DERIV | LIVE | NOTE |
+| M.sign_lives_in_the_ext | sigma_{-1}(x)/x = 1  mod pi  on every graded piece, BECAUSE -1 = 1 in F_2:  the sign exists in NO digit, only in the extensions between digit planes | DERIV | LIVE | NOTE |
 | M.split_dark_equation | E_3^K - E_3^{Kc} = E_2^K * H - E_2^{Kc} * G   mod 4 | DERIV | LIVE | NOTE |
 | M.sporadic_is_a_short_vector | a sporadic solution IS a nonzero short lattice vector | PROVED | LIVE | COMMIT |
 | M.the_one_law | safety(3)  <=>  x_3 != x_0 x_1  mod 4,   for the Witt components of the Teichmuller sum | DERIV | LIVE | NOTE |
 | M.tiv_answer | TIV IS THE GAUGE GROUP OF THE KILL LAYER: the spin word acts on e_3 mod 4 only through the affine term 2L(t), so the complete TIV-invariant is the exit class  [C_0/2]  mod span{N_x} | DERIV | LIVE | NOTE |
+| M.tiv_freeness_gate | THE ASSEMBLY: safety(3) holds modulo (G) THE TIV-FREENESS GATE -- the antipode-class target is never absorbed by the sampler-tower span -- and (V) the verification pass | CONJ | UNVERIFIED | NOTE |
+| M.tiv_is_chi_minus2 | the comma IS chi_{-2}(-1) = -1, with chi_{-2}(3) = +1 -- the sampler splits, the antipode is inert.   TIV = THE QUADRATIC CHARACTER OF -2: conductor 8, kernel {1, 3 mod 8}, norm form x^2 + 2y^2, 2-adic non-norms {5, 7 mod 8} | DERIV | LIVE | NOTE |
 | M.tiv_ramification | the breaks of the local Galois group sit at the RULER values, the deepest break is the half-turn, and <3>'s unique involution IS the half-turn while the antipode stays OUTSIDE:   TIV = the antipode's class in (Z/2h)^x / <3>  =  {+-1} | DERIV | LIVE | NOTE |
+| M.transparency | chi_{-2} has conductor 8 and the whole tower above it (a = 1 mod 8) lies in ker chi_{-2}:  the free bit can be NEITHER CREATED NOR DESTROYED between 2h and 8 | DERIV | LIVE | NOTE |
+| M.twist_is_a_non_residue | chi_{-2}(-2/3) = -1  --  the certificate operator's twist is a NON-RESIDUE | DERIV | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
 
@@ -859,6 +890,16 @@
 | M.dark_equation | M.split_dark_equation | C.no_self_halving | LIVE | antisymmetrising the operator congruence under the gauge gives the elementary form back |
 | M.address_ultrametric | M.tiv_ramification | C.frobenius, C.ramification_breaks | LIVE | the ruler values are the ramification breaks, and lifting the exponent places the involution |
 | M.tiv_ramification | M.two_digit_reduction | C.ramification_breaks | LIVE | phase is the sub-break regime and the kill is the last break's arithmetic |
+| M.sampler_fixed_field | M.tiv_is_chi_minus2 | C.the_comma | LIVE | the fixed field's character is the one the sampler cannot see |
+| M.tiv_ramification | M.tiv_is_chi_minus2 | C.the_comma, C.ramification_breaks | LIVE | the antipode's class modulo the sampler's group IS the character's value at -1 |
+| M.tiv_is_chi_minus2 | M.twist_is_a_non_residue | C.the_comma, C.twisted_kummer | LIVE | evaluating the character at the certificate operator's twist |
+| M.tiv_is_chi_minus2 | M.commas_birth | C.the_comma | LIVE | the character's conductor is 8, so below it the antipode is in the kernel |
+| M.tiv_is_chi_minus2 | M.transparency | C.the_comma | LIVE | everything above the conductor lies in the kernel |
+| M.address_ultrametric | M.leak_ladder | C.leak_ladder, C.frobenius | LIVE | lifting the exponent on the sampler's powers gives the per-shell antipodal depths |
+| M.leak_ladder+M.twist_is_a_non_residue | M.tiv_freeness_gate | C.leak_ladder, C.the_comma | UNVERIFIED | the span assembles only graded leaks while the target needs the global bit |
+| M.quarter_turn_tower_constant+M.transparency | M.functoriality_lemma | C.the_comma | LIVE | inflation-restriction, with the charge tower-constant and the tower above the conductor in the kernel |
+| M.sign_lives_in_the_ext | M.two_digit_reduction | C.sign_in_the_ext | LIVE | the sign being invisible in every digit is why phase is spin-blind and the kill is the first correction |
+| M.functoriality_lemma | M.commas_birth | C.the_comma | LIVE | a conductor-8 statement is settled in the pre-comma world, which the base enumerates |
 
 **Literature**
 
@@ -1416,7 +1457,7 @@
 
 - **of** ['T', 'j'] → a ring element of Z[zeta_n]; its vanishing defines the family
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **133 live · 4 closed · 140 step(s) · 0 bridge(s) · 2 review(s) · 2 question(s)**
+- **133 live · 4 closed · 141 step(s) · 0 bridge(s) · 2 review(s) · 2 question(s)**
 
 **Live**
 
@@ -1709,6 +1750,7 @@
 | M.safety1+M.isometry_isogeny | M.degree_collapse | C.coset_packet | LIVE | the cube image is pair-free, so safety(1) bounds the leading term |
 | M.degree_collapse | M.shell_mismatch | C.ultrametric, C.coset_packet | UNVERIFIED | with the target reduced to first degree, the obstruction is a shell comparison |
 | M.tiv_ramification | M.two_digit_reduction | C.ramification_breaks | LIVE | phase is the sub-break regime and the kill is the last break's arithmetic |
+| M.sign_lives_in_the_ext | M.two_digit_reduction | C.sign_in_the_ext | LIVE | the sign being invisible in every digit is why phase is spin-blind and the kill is the first correction |
 
 **Literature**
 
@@ -2452,7 +2494,7 @@
 - **NOT** NOT the family F_j, which is the SET on which e_j vanishes -- safety(j) is the assertion that F_j has no pair-free member of size >= j. And NOT the MCA/list half of the prize, which this arc does not address
 - definition: `FORMAL` at `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 - kin: O.family, O.rho_sigma, O.e_j — separation: F_j is a set of configurations; safety(j) is a predicate on the whole conductor. rho_sigma is the arithmetic residual this half leaves, a single real number, not a yes/no
-- **52 live · 5 closed · 36 step(s) · 0 bridge(s) · 0 review(s) · 4 question(s)**
+- **56 live · 5 closed · 39 step(s) · 0 bridge(s) · 0 review(s) · 4 question(s)**
 
 **Live**
 
@@ -2471,6 +2513,7 @@
 | K.coding.shallow_stratum_closed_at_h64 | The pair + quarter-turn family IS the shallow stratum, and at h = 64 all 16,777,216 phase words of its 1024 mass-14 mixed shadows have e_3 outside p_3 -- so a G1 stratum is closed at h = 64 by a computation at the prime 3. | MEASURED | LIVE | NOTE |
 | K.coding.sieve_residue_empty_is_a_proof | Because e_3 = 0 forces e_3 into p_3, a 3-adic non-vanishing sweep cuts the candidates for an integral zero -- and where the residue is empty that IS a proof of safety(3), which is how h <= 32 and the h = 64 shallow stratum were closed. | PROVED | LIVE | NOTE |
 | K.coding.superseded_is_not_wrong | Superseded is not wrong: the second-tier results were proved and their COVERAGE stands; what changed is that a later, shorter instrument reaches the same ground. Eighteen such findings are filed by the link they serve, each with a verdict. | PROVED | LIVE | NOTE |
+| K.coding.the_base_is_the_pre_comma_world | The enumerated base is the pre-comma world: at conductor 4 the antipode is inside the sampler's group and there is no free bit, and the comma opens at conductor 8. That is why a base exists at all and why enumeration suffices there. | DERIV | LIVE | NOTE |
 | K.coding.the_budget_is_the_injected_inequality | The invisibility budget is a candidate for the inequality the digit ladder cannot supply: the ladder's termination is equivalent to the theorem, so one bound must come from outside, and a nonzero move hiding only to the Vandermonde's depth is exactly such a bound. | DERIV | LIVE | NOTE |
 | K.coding.the_carry_of_the_sum_escapes_the_span | The mechanism, stated generally: an operator built from a set cannot have its own Euler-carry inside the image of its sub-words. Safety(3) is exactly that, as one congruence mod 4 -- the no-self-halving law. | DERIV | LIVE | NOTE |
 | K.coding.the_digit_ladder_is_circular | The digit ladder is a decision procedure, not a proof: it is exact but its termination is equivalent to the theorem, so one inequality must be injected from outside. Both executioners do exactly that -- exact LTE at 2, and the orbit-sum obstruction. | THM | LIVE | NOTE |
@@ -2480,6 +2523,7 @@
 | K.coding.three_is_the_elias_prime | The prime 3 is not an arbitrary choice: N(3) = 3^h is exactly the number of ternary words, so the residue field at 3 is the same size as the object being counted. At 7, 17, 31 and 97 the zeros arrive at the random rate; at 3 they do not. | MEASURED | LIVE | NOTE |
 | K.coding.three_proved_results_never_used | Three results are proved and have never been used against the open link: the flatness/complement dual (since taken up), the kernel window theorem (which computes the induction's branching factor), and the adder/Walsh dictionary. | PROVED | LIVE | NOTE |
 | K.coding.three_statements_are_one_equation | The operator collapse, the exit statement and the elementary form are one equation, verified as a single object from three sides -- so the chain's three vocabularies are three readings rather than three results. | DERIV | LIVE | NOTE |
+| K.coding.twelve_mechanisms_and_one_gate | The safety chain reduces to twelve mechanisms and one gate, stated with no sums, no Newton, no residuals and no combinatorics -- and the one gate is TIV-freeness, with its conditions named honestly. | DERIV | LIVE | NOTE |
 | K.combinatorics.census_evidence_is_capped_by_mass | An exhaustive census is evidence for a conjecture only up to the mass it can hold. Both prime-3 refutations were invisible to the census supporting them for exactly that reason, so any successor conjecture should be stated with the mass its evidence reaches. | PROVED | LIVE | NOTE |
 | K.complexity.the_proof_must_be_an_enumeration | The proof must be an enumeration: the <3> sampler has zero entropy and batching is provably unavailable, so soundness cannot be amplified. That is a theorem about the setting, not an apology for the method. | THM | LIVE | NOTE |
 | K.quantum.soundness_is_emptiness_so_no_find_hardness | The structural layer has no find-hardness anywhere: soundness is a statement that a set is EMPTY, and quantum computation accelerates finding, not existence. So the quantum delta is identically zero and what remains conditional is classical. | DERIV | LIVE | NOTE |
@@ -2494,6 +2538,7 @@
 | M.exit_theorem_boolean | safety(3)  <=>  for every shadow SET with C_0 = 0 mod 2:  [C_0/2] avoids the mod-2 column span | DERIV | LIVE | NOTE |
 | M.first_fold_exit | fold(F) not in im A_{h/2}(pi S)  on every phase member  -- ONE fold, closed-form image;   the 16/64/576 spectrum is the PERSISTENCE depth (exits form intervals from the first fold) | MEASURED | LIVE | NOTE |
 | M.forgery_compiler | any equivocation compiles DETERMINISTICALLY -- unit divisions, no extractor, no rewinding -- into a pair-free configuration violating safety(3) | DERIV | LIVE | NOTE |
+| M.functoriality_lemma | by inflation-restriction: the subgroup fixing the charge lies in the character's kernel, so the obstruction's chi-component restricts trivially and is INFLATED from (Z/8)^x.   Hence TIV-freeness is a CONDUCTOR-8 STATEMENT | DERIV | LIVE | NOTE |
 | M.interpolation_identity | g_k(T) = sum_i k_i u_i prod_{j != i} (T - u_j),   with g_k(u_i) = k_i u_i f'(u_i)   and coefficient ladder  [T^{n-1-j}] g_k = +- sum_i k_i u_i e_j(u minus i) | DERIV | LIVE | NOTE |
 | M.kill_statement | safety(3)  <=>  F not in Psi(V_S)  for every phase member,   F = (e_3)_Z / 2  mod 2 | THM | LIVE | NOTE |
 | M.no_dark_state | THE NO-DARK-STATE THEOREM (open): no pair-free -- maximally polarized -- chord can stay dark at the first quantum correction, mod 4; it must radiate into a band gap at some octave | CONJ | UNVERIFIED | NOTE |
@@ -2509,6 +2554,7 @@
 | M.the_one_law | safety(3)  <=>  x_3 != x_0 x_1  mod 4,   for the Witt components of the Teichmuller sum | DERIV | LIVE | NOTE |
 | M.the_pincer | THE PINCER: darkness owes archimedean SPREAD, 2-adic CLUSTERING, and exact counterfeits at every extremal rung -- two metrics, jointly infeasible above the enumerated base | CONJ | UNVERIFIED | NOTE |
 | M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE | NOTE |
+| M.tiv_freeness_gate | THE ASSEMBLY: safety(3) holds modulo (G) THE TIV-FREENESS GATE -- the antipode-class target is never absorbed by the sampler-tower span -- and (V) the verification pass | CONJ | UNVERIFIED | NOTE |
 | M.zero_quantum_discount | the structural layer takes ZERO quantum discount: a single quantum prover's value equals the classical unbounded value, so the quantum delta is identically zero IN EVERY WORLD | DERIV | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
@@ -2561,6 +2607,9 @@
 | M.rotation_rigidity+M.sparse_halving_law | M.the_pincer | C.gap_equalization, C.spread_vs_cluster | UNVERIFIED | the two horns: spread from rotation rigidity, clustering from the halved sumset |
 | M.safety1+M.isometry_isogeny | M.degree_collapse | C.coset_packet | LIVE | the cube image is pair-free, so safety(1) bounds the leading term |
 | M.degree_collapse | M.shell_mismatch | C.ultrametric, C.coset_packet | UNVERIFIED | with the target reduced to first degree, the obstruction is a shell comparison |
+| M.leak_ladder+M.twist_is_a_non_residue | M.tiv_freeness_gate | C.leak_ladder, C.the_comma | UNVERIFIED | the span assembles only graded leaks while the target needs the global bit |
+| M.quarter_turn_tower_constant+M.transparency | M.functoriality_lemma | C.the_comma | LIVE | inflation-restriction, with the charge tower-constant and the tower above the conductor in the kernel |
+| M.functoriality_lemma | M.commas_birth | C.the_comma | LIVE | a conductor-8 statement is settled in the pre-comma world, which the base enumerates |
 
 **Open questions**
 
@@ -2653,12 +2702,13 @@
 - **NOT** NOT the shadow, which is the support; and NOT a symmetry -- the corpus places TIV's seat here, in the datum quantified over, not in any group acting on the shadow
 - definition: `FORMAL` at `c426586` SAFETY.md
 - kin: O.shadow, O.TIV, O.Psi
-- **15 live · 0 closed · 27 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
+- **18 live · 0 closed · 33 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.the_difficulty_is_minus_one_equals_one | The programme's difficulty is one identity: -1 = 1 in F_2, so the sign exists in no digit and only in the extensions between digit planes. Phase spin-blindness, the kill as a first quantum correction, and the non-splitting of isotypic components all follow. | DERIV | LIVE | NOTE |
 | M.anf_ladder | e_3(U) = C_0 - 2 L(t) + 4 Q(t) - 8 Lambda(t)   EXACTLY   (C_0 the all-plus triple sum, L the columns, Q the pair-columns / Hessian, Lambda cubic) | DERIV | LIVE | NOTE |
 | M.conspiracy_problem | THE CONSPIRACY PROBLEM: no phase set has its 3-partition parity function spanned by its 2-partition point families | CONJ | UNVERIFIED | NOTE |
 | M.dark_equation | with Psi(f) = E_2 f - E_1 f^{(2)} + f^{(3)} over Z, a dark chord's entire condition collapses to ONE OPERATOR CONGRUENCE:  Psi(E_1) = 2 Psi(G) mod 4;   hence SAFETY(3) <=> THE NO-SELF-HALVING LAW:  Psi(E_1^S) != 2 Psi(G) mod 4  for every set S and sub-word G | DERIV | LIVE | NOTE |
@@ -2669,9 +2719,11 @@
 | M.layer_rule | THE LAYER RULE: ANF degree d lives at 2-adic depth d;  mod 4 sees d <= 1 (affine, for every j);  the ladder resolves at 2^{deg + 1} | DERIV | LIVE | NOTE |
 | M.one_bit_ascension | e_k(2X + delta) = z^{k*delta} * iota(e_k(X)),   exact over Z | THM | LIVE | NOTE |
 | M.psi_canonical | Psi_j = sum_{l=1}^{j} e_{j-l} * sigma_l,   sigma_l(d) = d(y^l);   at j = 3:  Psi(d) = sigma_3(d) + e_1 d^2 + e_2 d | THM | LIVE | NOTE |
+| M.sign_lives_in_the_ext | sigma_{-1}(x)/x = 1  mod pi  on every graded piece, BECAUSE -1 = 1 in F_2:  the sign exists in NO digit, only in the extensions between digit planes | DERIV | LIVE | NOTE |
 | M.split_dark_equation | E_3^K - E_3^{Kc} = E_2^K * H - E_2^{Kc} * G   mod 4 | DERIV | LIVE | NOTE |
 | M.subword_split | 3 E_3^S = 2[ (E_2^K + E_2^{Kc}) G + G G^{(2)} + G^{(3)} ]   mod 4,   splitting E_1 = G + H | DERIV | LIVE | NOTE |
 | M.tiv_answer | TIV IS THE GAUGE GROUP OF THE KILL LAYER: the spin word acts on e_3 mod 4 only through the affine term 2L(t), so the complete TIV-invariant is the exit class  [C_0/2]  mod span{N_x} | DERIV | LIVE | NOTE |
+| M.tiv_is_chi_minus2 | the comma IS chi_{-2}(-1) = -1, with chi_{-2}(3) = +1 -- the sampler splits, the antipode is inert.   TIV = THE QUADRATIC CHARACTER OF -2: conductor 8, kernel {1, 3 mod 8}, norm form x^2 + 2y^2, 2-adic non-norms {5, 7 mod 8} | DERIV | LIVE | NOTE |
 | M.two_digit_affine_system | kill-failure  <=>  A*b = gamma + Q     (affine in the sign word);   injective phase-descent  <=>  A*d = Q.   ONE matrix, two targets differing by exactly gamma | THM | LIVE | NOTE |
 | M.two_digit_reduction | e_3(U) != 0   follows from   e_3(U) != 0 mod 4,   which splits into the PHASE (digit 0: a condition on the support alone, signs invisible) and the KILL (digit 1: no sign word survives). No deeper layer is needed | THM | LIVE | NOTE |
 
@@ -2706,6 +2758,12 @@
 | M.wrap_weight_theorem | M.two_digit_reduction | C.co_ruler | LIVE | the mid band being the only barely-even window is why the kill layer sits where it does |
 | M.dark_equation | M.split_dark_equation | C.no_self_halving | LIVE | antisymmetrising the operator congruence under the gauge gives the elementary form back |
 | M.tiv_ramification | M.two_digit_reduction | C.ramification_breaks | LIVE | phase is the sub-break regime and the kill is the last break's arithmetic |
+| M.sampler_fixed_field | M.tiv_is_chi_minus2 | C.the_comma | LIVE | the fixed field's character is the one the sampler cannot see |
+| M.tiv_ramification | M.tiv_is_chi_minus2 | C.the_comma, C.ramification_breaks | LIVE | the antipode's class modulo the sampler's group IS the character's value at -1 |
+| M.tiv_is_chi_minus2 | M.twist_is_a_non_residue | C.the_comma, C.twisted_kummer | LIVE | evaluating the character at the certificate operator's twist |
+| M.tiv_is_chi_minus2 | M.commas_birth | C.the_comma | LIVE | the character's conductor is 8, so below it the antipode is in the kernel |
+| M.tiv_is_chi_minus2 | M.transparency | C.the_comma | LIVE | everything above the conductor lies in the kernel |
+| M.sign_lives_in_the_ext | M.two_digit_reduction | C.sign_in_the_ext | LIVE | the sign being invisible in every digit is why phase is spin-blind and the kill is the first correction |
 
 **Open questions**
 
@@ -2936,7 +2994,7 @@
 
 ten graded ways a thing can be missing -- refuted, not-posable, refused at typing, not invoked, not supplied -- each with attested exemplars, so 'we do not have it' is never one undifferentiated verdict
 
-- **10 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **11 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -2951,6 +3009,7 @@ ten graded ways a thing can be missing -- refuted, not-posable, refused at typin
 | K.coding.superseded_is_not_wrong | Superseded is not wrong: the second-tier results were proved and their COVERAGE stands; what changed is that a later, shorter instrument reaches the same ground. Eighteen such findings are filed by the link they serve, each with a verdict. | PROVED | LIVE | NOTE |
 | K.coding.the_spin_form_is_orthogonal_to_detection | The spin form is completely understood -- evenness, polarization, radical, degeneracy -- and measured ORTHOGONAL to the detection question: the Arf value is engine-independent, with absorbed and obstructed populations balanced across both classes. | MEASURED | LIVE | NOTE |
 | K.coding.three_proved_results_never_used | Three results are proved and have never been used against the open link: the flatness/complement dual (since taken up), the kernel window theorem (which computes the induction's branching factor), and the adder/Walsh dictionary. | PROVED | LIVE | NOTE |
+| K.coding.twelve_mechanisms_and_one_gate | The safety chain reduces to twelve mechanisms and one gate, stated with no sums, no Newton, no residuals and no combinatorics -- and the one gate is TIV-freeness, with its conditions named honestly. | DERIV | LIVE | NOTE |
 | K.method.absence_is_graded_not_binary | The earlier programme graded absence into ten kinds with attested exemplars -- refuted, not-posable, refused at typing, not invoked, not supplied -- so that 'we do not have it' is never one undifferentiated verdict. | PROVED | LIVE | COMMIT |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
@@ -3537,7 +3596,7 @@ an exhaustive census is evidence for a conjecture only up to the mass it can hol
 
 the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box
 
-- **7 live · 1 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **8 live · 1 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -3547,6 +3606,7 @@ the shape every register of the field question shares: not proving hardness, but
 | K.coding.safety3_and_tiv_are_one_integer | Safety(3) and TIV are the same integer read at two primes: safety is a condition on the Witt components at 2, TIV the same object at an odd prime, and the certificate is the per-shape, per-conductor check that p does not divide N(e_3(T)/2). | DERIV | LIVE | NOTE |
 | K.coding.safety3_bypasses_the_open_links | Safety(3) is proved, and G1, G2, the completeness link and (MK) on mixed members are not solved but BYPASSED: the mass bound leaves them only finitely many masses to defend and they have none. | PROVED | LIVE | NOTE |
 | K.coding.the_carry_of_the_sum_escapes_the_span | The mechanism, stated generally: an operator built from a set cannot have its own Euler-carry inside the image of its sub-words. Safety(3) is exactly that, as one congruence mod 4 -- the no-self-halving law. | DERIV | LIVE | NOTE |
+| K.coding.twelve_mechanisms_and_one_gate | The safety chain reduces to twelve mechanisms and one gate, stated with no sums, no Newton, no residuals and no combinatorics -- and the one gate is TIV-freeness, with its conditions named honestly. | DERIV | LIVE | NOTE |
 | K.complexity.the_proof_must_be_an_enumeration | The proof must be an enumeration: the <3> sampler has zero entropy and batching is provably unavailable, so soundness cannot be amplified. That is a theorem about the setting, not an apology for the method. | THM | LIVE | NOTE |
 | K.lattice.prize_is_certified_absence | The prize's field question is one shape in four registers -- l-infinity SVP, cube emptiness, ternary Ring-SIS, density-0.502 knapsack -- and in every register the task is to CERTIFY ABSENCE, never to prove hardness. | PROVED | LIVE | COMMIT |
 | K.quantum.soundness_is_emptiness_so_no_find_hardness | The structural layer has no find-hardness anywhere: soundness is a statement that a set is EMPTY, and quantum computation accelerates finding, not existence. So the quantum delta is identically zero and what remains conditional is classical. | DERIV | LIVE | NOTE |
@@ -3997,12 +4057,13 @@ reading the census as (n/2)H(delta) with a Stirling correction, which makes doma
 
 the <3> sampler has zero entropy and batching is provably unavailable, so soundness cannot be amplified: the proof must be an enumeration. That is a theorem about the setting, not an apology for the method
 
-- **3 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **4 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.the_base_is_the_pre_comma_world | The enumerated base is the pre-comma world: at conductor 4 the antipode is inside the sampler's group and there is no free bit, and the comma opens at conductor 8. That is why a base exists at all and why enumeration suffices there. | DERIV | LIVE | NOTE |
 | K.coding.the_budget_is_the_injected_inequality | The invisibility budget is a candidate for the inequality the digit ladder cannot supply: the ladder's termination is equivalent to the theorem, so one bound must come from outside, and a nonzero move hiding only to the Vandermonde's depth is exactly such a bound. | DERIV | LIVE | NOTE |
 | K.coding.the_digit_ladder_is_circular | The digit ladder is a decision procedure, not a proof: it is exact but its termination is equivalent to the theorem, so one inequality must be injected from outside. Both executioners do exactly that -- exact LTE at 2, and the orbit-sum obstruction. | THM | LIVE | NOTE |
 | K.complexity.the_proof_must_be_an_enumeration | The proof must be an enumeration: the <3> sampler has zero entropy and batching is provably unavailable, so soundness cannot be amplified. That is a theorem about the setting, not an apology for the method. | THM | LIVE | NOTE |
@@ -4164,7 +4225,7 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 
 in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts on the degree as well as the domain
 
-- **2 live · 0 closed · 18 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
+- **2 live · 0 closed · 19 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -4195,6 +4256,7 @@ in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts o
 | M.frobenius_phase_descent | M.exchange_rule | C.frobenius | LIVE | everything below the new digit is the Frobenius image of phase |
 | M.frobenius_phase_descent | M.descent_equations | C.frobenius | LIVE | the square-tower identity, with the diagonal term being the Frobenius phase |
 | M.address_ultrametric | M.tiv_ramification | C.frobenius, C.ramification_breaks | LIVE | the ruler values are the ramification breaks, and lifting the exponent places the involution |
+| M.address_ultrametric | M.leak_ladder | C.leak_ladder, C.frobenius | LIVE | lifting the exponent on the sampler's powers gives the per-shell antipodal depths |
 
 **Bridges**
 
@@ -4802,6 +4864,29 @@ Z[zeta_{2h}] is free over Z[zeta_8] on zeta^j for j < h/4, so e_3 reads as a vec
 |---|---|
 | 6 | notes/PRIZE_PROOF_O026_20260902.md |
 
+## `C.leak_ladder` — the leak ladder
+
+the sampler antipodes shell-j fibres at exactly one 2-adic depth, so the ruler shells and the sampler's depths are DUAL and the sign data is visible per shell, deepest first -- but the global antipode is the ladder's never-attained limit, because -1 is not in the sampler's group
+
+- **0 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.address_ultrametric | M.leak_ladder | C.leak_ladder, C.frobenius | LIVE | lifting the exponent on the sampler's powers gives the per-shell antipodal depths |
+| M.leak_ladder+M.twist_is_a_non_residue | M.tiv_freeness_gate | C.leak_ladder, C.the_comma | UNVERIFIED | the span assembles only graded leaks while the target needs the global bit |
+
+**Not read yet** — 11 mention(s) of 'leak ladder', 'leak_ladder' across 5 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 4 | notes/PRIZE_PROOF_S105_20260831.md |
+| 3 | SAFETY.md |
+| 2 | notes/SYNTHESIS_THE_ONE_CHARACTER_20260831.md |
+| 1 | notes/PRIZE_PROOF_S110_20260831.md |
+| 1 | SAFETY_2ADIC.md |
+
 ## `C.lee_yang` — Lee-Yang transition
 
 the point at which the zeros of a partition function pinch the real axis and a sign structure disappears
@@ -5125,7 +5210,7 @@ the pencils whose bad set is read off a single symmetric function of the complem
 
 an explicit check that a borrowed name denotes the same object; three things called 'norm residue' turned out to be three distinct objects
 
-- **16 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **17 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5140,6 +5225,7 @@ an explicit check that a borrowed name denotes the same object; three things cal
 | K.coding.re_derivation_is_the_cross_validation | The arc derived each core object four to six times in different vocabularies, and this is the corpus's main cross-validation mechanism, not redundancy to prune: where two derivations disagreed, a bug was found. | PROVED | LIVE | NOTE |
 | K.coding.retired_routes_are_recorded_not_deleted | The normative document keeps a do-not-redo list of retired routes with the reason for each -- false, vacuous, codimension too low, injective at the wrong node, or provably unavailable -- rather than deleting them. | PROVED | LIVE | NOTE |
 | K.coding.the_descent_lemma_was_trivial | A four-line Newton derivation turned out to restate a one-line Frobenius fact: e_j of the square is the square of e_j mod 2, so top phase alone forces shadow phase and the lemma never used the kill digit. The method warning was vindicated on the programme's own lemma. | PROVED | LIVE | NOTE |
+| K.coding.the_mod8_phenomena_are_one_conductor | The campaign's universal mod-8 phenomena -- the spectral exclusion local at octave 3, the selection rules, the mass conditions -- are the conductor of the character showing through. One conductor, several appearances. | DERIV | LIVE | NOTE |
 | K.coding.the_two_sixteens_are_different | Two different 16s were being conflated: the degree-driven 2^{j+1} from the ANF ladder and the hypothesis-driven 4x4 from the exchange rule. They coincide only at j = 3, and nothing about 16 is special. | DERIV | LIVE | NOTE |
 | K.coding.three_convention_hazards | Three conventions have each produced a documented bug -- the wrap sign (twice), level orientation, and transform direction -- so the normative document fixes all three and BANS the word 'horizon', which had been used in at least four incompatible senses. | PROVED | LIVE | NOTE |
 | K.coding.three_statements_are_one_equation | The operator collapse, the exit statement and the elementary form are one equation, verified as a single object from three sides -- so the chain's three vocabularies are three readings rather than three results. | DERIV | LIVE | NOTE |
@@ -5563,7 +5649,7 @@ the kernel of vanishing sums at order n reduces to the squarefree radical: K(mu_
 
 the breaks of the local Galois group sit at the ruler values, and the deepest break is the half-turn. Phase is the sub-break Frobenius regime, free; the kill is the last break's arithmetic -- which is the co-ruler's weight-1 window, the mid band, one fact
 
-- **0 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **0 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Derivation steps**
 
@@ -5571,6 +5657,7 @@ the breaks of the local Galois group sit at the ruler values, and the deepest br
 |---|---|---|---|---|
 | M.address_ultrametric | M.tiv_ramification | C.frobenius, C.ramification_breaks | LIVE | the ruler values are the ramification breaks, and lifting the exponent places the involution |
 | M.tiv_ramification | M.two_digit_reduction | C.ramification_breaks | LIVE | phase is the sub-break regime and the kill is the last break's arithmetic |
+| M.tiv_ramification | M.tiv_is_chi_minus2 | C.the_comma, C.ramification_breaks | LIVE | the antipode's class modulo the sampler's group IS the character's value at -1 |
 
 **Not read yet** — 4 mention(s) of 'ramification ladder as the ruler', 'ramification breaks', 'ramification_breaks' across 3 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -6062,6 +6149,31 @@ whether the signs of a signed sum conspire; the axis a whole class of proofs nee
 | 3 | notes/ORCH_the_stratification.md |
 | 1 | notes/SCAN_extreme_values_literature.md |
 
+## `C.sign_in_the_ext` — the sign lives in the Ext
+
+-1 = 1 in F_2, so the sign exists in NO digit -- only in the extensions between digit planes. Phase spin-blindness, the kill as a first quantum correction, and the integral non-splitting of isotypic components all derive from that one identity
+
+- **1 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.the_difficulty_is_minus_one_equals_one | The programme's difficulty is one identity: -1 = 1 in F_2, so the sign exists in no digit and only in the extensions between digit planes. Phase spin-blindness, the kill as a first quantum correction, and the non-splitting of isotypic components all follow. | DERIV | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.sign_lives_in_the_ext | M.two_digit_reduction | C.sign_in_the_ext | LIVE | the sign being invisible in every digit is why phase is spin-blind and the kill is the first correction |
+
+**Not read yet** — 3 mention(s) of 'sign lives in the Ext', 'sign in the ext', 'sign_in_the_ext' across 2 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 2 | notes/PRIZE_PROOF_S107_20260831.md |
+| 1 | notes/SYNTHESIS_THE_ONE_CHARACTER_20260831.md |
+
 ## `C.spectral_gap` — the spectral gap of a Fourier window
 
 solvability on a support read as a gap of prescribed length in an explicit Fourier window
@@ -6345,6 +6457,51 @@ the tower read as a tensor network; a TTN has no disentanglers, a MERA does, and
 | 1 | notes/THE_PICTURE_IN_WORDS_20260813.md |
 | 1 | notes/PRIZE_PROOF_ROUND306_20260818.md |
 
+## `C.the_comma` — the comma -- chi_{-2}
+
+the sampler's fixed field is Q_2(sqrt -2), the sampler splits in it and the antipode is inert, so the free bit the sampler cannot see is exactly the quadratic character of -2: conductor 8, kernel {1,3 mod 8}, norm form x^2 + 2y^2, non-norms {5,7 mod 8}
+
+- **4 live · 0 closed · 8 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.the_base_is_the_pre_comma_world | The enumerated base is the pre-comma world: at conductor 4 the antipode is inside the sampler's group and there is no free bit, and the comma opens at conductor 8. That is why a base exists at all and why enumeration suffices there. | DERIV | LIVE | NOTE |
+| K.coding.the_difficulty_is_minus_one_equals_one | The programme's difficulty is one identity: -1 = 1 in F_2, so the sign exists in no digit and only in the extensions between digit planes. Phase spin-blindness, the kill as a first quantum correction, and the non-splitting of isotypic components all follow. | DERIV | LIVE | NOTE |
+| K.coding.the_mod8_phenomena_are_one_conductor | The campaign's universal mod-8 phenomena -- the spectral exclusion local at octave 3, the selection rules, the mass conditions -- are the conductor of the character showing through. One conductor, several appearances. | DERIV | LIVE | NOTE |
+| K.coding.twelve_mechanisms_and_one_gate | The safety chain reduces to twelve mechanisms and one gate, stated with no sums, no Newton, no residuals and no combinatorics -- and the one gate is TIV-freeness, with its conditions named honestly. | DERIV | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.sampler_fixed_field | M.tiv_is_chi_minus2 | C.the_comma | LIVE | the fixed field's character is the one the sampler cannot see |
+| M.tiv_ramification | M.tiv_is_chi_minus2 | C.the_comma, C.ramification_breaks | LIVE | the antipode's class modulo the sampler's group IS the character's value at -1 |
+| M.tiv_is_chi_minus2 | M.twist_is_a_non_residue | C.the_comma, C.twisted_kummer | LIVE | evaluating the character at the certificate operator's twist |
+| M.tiv_is_chi_minus2 | M.commas_birth | C.the_comma | LIVE | the character's conductor is 8, so below it the antipode is in the kernel |
+| M.tiv_is_chi_minus2 | M.transparency | C.the_comma | LIVE | everything above the conductor lies in the kernel |
+| M.leak_ladder+M.twist_is_a_non_residue | M.tiv_freeness_gate | C.leak_ladder, C.the_comma | UNVERIFIED | the span assembles only graded leaks while the target needs the global bit |
+| M.quarter_turn_tower_constant+M.transparency | M.functoriality_lemma | C.the_comma | LIVE | inflation-restriction, with the charge tower-constant and the tower above the conductor in the kernel |
+| M.functoriality_lemma | M.commas_birth | C.the_comma | LIVE | a conductor-8 statement is settled in the pre-comma world, which the base enumerates |
+
+**Not read yet** — 25 mention(s) of 'comma -- chi_{-2}', 'the comma', 'the_comma' across 15 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 3 | notes/PRIZE_PROOF_S106_20260831.md |
+| 3 | notes/PRIZE_PROOF_S102_20260831.md |
+| 2 | notes/SYNTHESIS_THE_ONE_CHARACTER_20260831.md |
+| 2 | notes/PRIZE_PROOF_S110_20260831.md |
+| 2 | notes/PRIZE_PROOF_S104_20260831.md |
+| 2 | notes/PRIZE_PROOF_S103_20260831.md |
+| 2 | notes/PRIZE_PROOF_O018_20260901.md |
+| 2 | SAFETY_2ADIC.md |
+| 1 | notes/SYNTHESIS_THE_ONE_KERNEL_20260830.md |
+| 1 | notes/PRIZE_PROOF_S112_20260831.md |
+| 1 | notes/PRIZE_PROOF_S051_20260830.md |
+| 1 | notes/PRIZE_PROOF_O026_20260902.md |
+
 ## `C.three_adic_sieve` — the prime-3 sieve
 
 e_3 = 0 implies e_3 in p_3, so a 3-adic non-vanishing statement CUTS the candidates for an integral one; where the sieve's residue is empty that is itself a proof of safety(3)
@@ -6512,7 +6669,7 @@ v(e_1) >= 2^J iff the first J bit-columns of the support are J-orthogonal, and p
 
 the certificate operator is the twisted inverse-Kummer part plus a filtration-raising remainder, so the certificate space is a convergent triangular recursion -- and the leading twisted-Kummer part carries ALL the detection at the ring level, the triangular corrections adding none
 
-- **0 live · 0 closed · 4 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **0 live · 0 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Derivation steps**
 
@@ -6522,6 +6679,7 @@ the certificate operator is the twisted inverse-Kummer part plus a filtration-ra
 | M.certificate_operator | M.ring_sector_detection | C.twisted_kummer | LIVE | the triangular recursion's leading part is measured to carry all the detection |
 | M.certificate_dichotomy+M.source_lattice_theorem | M.engine_final_form | C.twisted_kummer, C.phantom_pair | LIVE | the two families exhaust the open set, so the engine is their disjunction |
 | M.block_absorption_split | M.certificate_recursion | C.twisted_kummer | LIVE | dualising the split gives the per-octave recursion with the stationary spectrum as the new layer |
+| M.tiv_is_chi_minus2 | M.twist_is_a_non_residue | C.the_comma, C.twisted_kummer | LIVE | evaluating the character at the certificate operator's twist |
 
 **Not read yet** — 6 mention(s) of 'twisted Kummer kernel', 'twisted kummer', 'twisted_kummer' across 3 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 

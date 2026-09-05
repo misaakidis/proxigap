@@ -476,6 +476,33 @@
   },
   "verified_how": "[P] -- symbolic"
  },
+ "M.commas_birth": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "at conductor 4 the antipode IS in the sampler's group (-1 = 3), so there is NO free bit;  at conductor 8 the comma opens (-1 = 7 is not in {1,3}):  THE FREE BIT IS BORN AT CONDUCTOR 8",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "so the enumerated base is the PRE-COMMA WORLD",
+  "kind": "EQUATION",
+  "payoff": "explains why a base exists and why enumeration suffices there -- the base is below the conductor at which the difficulty is created",
+  "provenance": [
+   {
+    "anchor": "**the free bit is born at conductor",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "TIV": "O.TIV"
+  },
+  "verified_how": "[P] -- pure mechanism"
+ },
  "M.conspiracy_problem": {
   "area": "engine",
   "expr": "THE CONSPIRACY PROBLEM: no phase set has its 3-partition parity function spanned by its 2-partition point families",
@@ -1094,6 +1121,32 @@
   },
   "verified_how": "[T], one line from Frobenius"
  },
+ "M.functoriality_lemma": {
+  "area": "engine",
+  "expr": "by inflation-restriction: the subgroup fixing the charge lies in the character's kernel, so the obstruction's chi-component restricts trivially and is INFLATED from (Z/8)^x.   Hence TIV-freeness is a CONDUCTOR-8 STATEMENT",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "granted the Ext-bookkeeping, whose filtered sense of 'chi-component per window' is named as owed",
+  "kind": "EQUATION",
+  "payoff": "the gate closes INTO the enumerated base: the base certifies that the bit shines at birth and transparency propagates it up",
+  "provenance": [
+   {
+    "anchor": "TIV-freeness is a conductor-8 statement",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "TIV": "O.TIV",
+   "safety": "O.safety"
+  },
+  "verified_how": "[P] -- proof shape given (inflation-restriction); the Ext-bookkeeping is explicitly owed"
+ },
  "M.gamma_discharge": {
   "area": "engine",
   "expr": "fold(gamma) = gamma'(pi S)",
@@ -1385,6 +1438,32 @@
    "e_j": "O.e_j"
   },
   "verified_how": "[P] -- symbolic"
+ },
+ "M.leak_ladder": {
+  "area": "engine",
+  "expr": "sigma_{3^k}(zeta^s) = -zeta^s   <=>   s(3^k - 1) = h  mod 2h;   so by LTE the sampler itself swaps exactly the quarter-turns, and shell-j fibres are antipoded exactly at sampler depth v_2(k) = kappa - 2 - j",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the ruler shells and the sampler's 2-adic depths are DUAL through the leak; the sign data is visible per shell, deepest first",
+  "kind": "EQUATION",
+  "payoff": "the global antipode is the ladder's never-attained limit, so TIV-freeness is exactly: the span assembles only graded leaks while the target needs the global bit",
+  "provenance": [
+   {
+    "anchor": "`σ_{3^k}(ζ^s) = −ζ^s ⟺ s(3^k−1) ≡ h (mod 2h)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "TIV": "O.TIV"
+  },
+  "verified_how": "[P]; a precision correction on the previous round's statement, owned"
  },
  "M.level_zero_closed": {
   "area": "engine",
@@ -1795,6 +1874,32 @@
   },
   "verified_how": "[T], 302/302"
  },
+ "M.quarter_turn_tower_constant": {
+  "area": "engine",
+  "expr": "i = zeta_4 is the SAME element at every level;  sigma_3(i) = -i uniformly;  and a = 1 mod 8 implies i^a = i",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "tower-constant and tower-fixed",
+  "kind": "IDENTITY",
+  "payoff": "the charged factor does not move as the conductor grows, which is what makes the inflation-restriction argument available",
+  "provenance": [
+   {
+    "anchor": "is the same element at",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "TIV": "O.TIV"
+  },
+  "verified_how": "[P] -- theorem B of the functoriality round"
+ },
  "M.ring_sector_detection": {
   "area": "engine",
   "expr": "ring-level detection covers 57% of the open set (37,376 of 66,048; 182 of 302 states with full ring parity representers);   and ker Theta_adj_tw detects IDENTICALLY",
@@ -1930,6 +2035,32 @@
   },
   "verified_how": "[P] -- derived and hand-verified twice; assert queued"
  },
+ "M.sampler_fixed_field": {
+  "area": "engine",
+  "expr": "the sampler's fixed field is Q_2(sqrt -2):  sigma_3 fixes sqrt(-2) = zeta_8 - zeta_8^{-1}, and negates both i and sqrt 2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "computed via zeta_8, with the Hilbert symbols checked",
+  "kind": "IDENTITY",
+  "payoff": "locates the sampler's blind spot in a named quadratic field rather than as a residual",
+  "provenance": [
+   {
+    "anchor": "the sampler's fixed field is",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "TIV": "O.TIV"
+  },
+  "verified_how": "[P] -- computed, symbols checked"
+ },
  "M.selection_rules_track_capacity": {
   "area": "engine",
   "expr": "safety(j)'s selection rules are the CHANNEL CAPACITY of its own addition: for 5-subsets (a 5-state carry channel) 4-runs reduce 70/70 while 3-runs are non-universal",
@@ -1982,6 +2113,35 @@
    "safety": "O.safety"
   },
   "verified_how": "none as a proof; named and its computation shape specified"
+ },
+ "M.sign_lives_in_the_ext": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "sigma_{-1}(x)/x = 1  mod pi  on every graded piece, BECAUSE -1 = 1 in F_2:  the sign exists in NO digit, only in the extensions between digit planes",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "every graded piece",
+  "kind": "IDENTITY",
+  "payoff": "phase spin-blindness, the kill as a first quantum correction, and the integral non-splitting of the isotypic components all derive from this one identity -- the programme's difficulty IS -1 = 1 mod 2",
+  "provenance": [
+   {
+    "anchor": "**`−1 = 1` in `𝔽₂`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "TIV": "O.TIV",
+   "b_sign": "O.sign_word"
+  },
+  "verified_how": "[P] -- one identity, three consequences"
  },
  "M.single_coset_brightness": {
   "area": "engine",
@@ -2305,6 +2465,60 @@
   },
   "verified_how": "[P] -- derived from the ANF ladder's affine layer"
  },
+ "M.tiv_freeness_gate": {
+  "area": "engine",
+  "expr": "THE ASSEMBLY: safety(3) holds modulo (G) THE TIV-FREENESS GATE -- the antipode-class target is never absorbed by the sampler-tower span -- and (V) the verification pass",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the chain is: statement layer, then the free layer, then the structure force, then the recursion, then the generic route, then the enumerated base. Every route reduces darkness to the span absorbing the one datum it structurally lacks",
+  "kind": "EQUATION",
+  "payoff": "ONE gate, because the comma is the only source of freedom: the sampler's tower holds the half-turn but not the antipode, and the target carries exactly the antipode-class datum",
+  "provenance": [
+   {
+    "anchor": "Safety(3) holds modulo (G) THE",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "UNVERIFIED",
+  "status": "CONJ",
+  "symbols": {
+   "TIV": "O.TIV",
+   "safety": "O.safety"
+  },
+  "verified_how": "none as a proof -- a conditional theorem with its residuals tabulated honestly in the note"
+ },
+ "M.tiv_is_chi_minus2": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "the comma IS chi_{-2}(-1) = -1, with chi_{-2}(3) = +1 -- the sampler splits, the antipode is inert.   TIV = THE QUADRATIC CHARACTER OF -2: conductor 8, kernel {1, 3 mod 8}, norm form x^2 + 2y^2, 2-adic non-norms {5, 7 mod 8}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Hilbert symbols checked. Hilbert 90 kills unfiltered cohomology, so the gate is invisible to crude cohomology -- but every filtration window has a one-bit H^1",
+  "kind": "EQUATION",
+  "payoff": "names TIV as a classical object with a conductor, a kernel and a norm form -- and the one-bit law's bond bit turns out to BE the filtered cohomology bit, which explains why every certificate in the corpus is a digit functional",
+  "provenance": [
+   {
+    "anchor": "**TIV = the quadratic character of −2**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "TIV": "O.TIV",
+   "b_sign": "O.sign_word"
+  },
+  "verified_how": "[P] -- computed with symbols checked; it unifies the gauge reading and the ramification reading"
+ },
  "M.tiv_ramification": {
   "area": "engine",
   "expr": "the breaks of the local Galois group sit at the RULER values, the deepest break is the half-turn, and <3>'s unique involution IS the half-turn while the antipode stays OUTSIDE:   TIV = the antipode's class in (Z/2h)^x / <3>  =  {+-1}",
@@ -2383,6 +2597,32 @@
   },
   "verified_how": "[P] -- derived"
  },
+ "M.transparency": {
+  "area": "engine",
+  "expr": "chi_{-2} has conductor 8 and the whole tower above it (a = 1 mod 8) lies in ker chi_{-2}:  the free bit can be NEITHER CREATED NOR DESTROYED between 2h and 8",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "so the only level where the bit is won or lost is the conductor-8 layer",
+  "kind": "EQUATION",
+  "payoff": "turns the quarter-turn descent chain from a computation into one sentence -- the last lemma's cost collapses",
+  "provenance": [
+   {
+    "anchor": "the free bit can be neither created",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "TIV": "O.TIV"
+  },
+  "verified_how": "[P] -- from the conductor of the character"
+ },
  "M.triple_run_reduction": {
   "area": "engine",
   "expr": "rho_7, rho_14, rho_15 lie in span{lower} + rowspace: digit indices containing three consecutive bits REDUCE, and no winding of any parity ever leads at 7, 14 or 15",
@@ -2435,6 +2675,32 @@
    "T": "O.T"
   },
   "verified_how": "[T]; part of the 544-state, 32,021-move verification"
+ },
+ "M.twist_is_a_non_residue": {
+  "area": "engine",
+  "expr": "chi_{-2}(-2/3) = -1  --  the certificate operator's twist is a NON-RESIDUE",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "one line",
+  "kind": "EQUATION",
+  "payoff": "explains the leading-completeness measured many rounds earlier: the mysterious -2/3 twist is the antipode's class in operator clothes, so the certificate operator is intrinsically flip-twisted",
+  "provenance": [
+   {
+    "anchor": "`χ_{−2}(−2/3) = −1`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "Psi": "O.Psi",
+   "TIV": "O.TIV"
+  },
+  "verified_how": "[P], one line"
  },
  "M.twisted_family": {
   "area": "engine",

@@ -351,6 +351,8 @@
    "O.TIV",
    "O.sign_word"
   ],
+  "answered": "RESOLVED, and the answer is a third object that subsumes both. TIV is the QUADRATIC CHARACTER OF -2: conductor 8, kernel {1,3 mod 8}, norm form x^2 + 2y^2. The ramification reading -- the antipode's class in (Z/2h)^x modulo <3> -- is that character evaluated at -1, since the sampler's group reduces to the kernel mod 8. The gauge reading -- the exit class modulo the column span -- is the same datum in operator clothes: the certificate operator's twist satisfies chi_{-2}(-2/3) = -1, which is the round's own identification of the twist with the antipode's class. So the two are faces of one character and the corpus carries one object, M.tiv_is_chi_minus2, with both readings as steps into it.",
+  "answered_by": "M.tiv_is_chi_minus2",
   "asks": "Are the two characterisations of TIV the same object? One says TIV is the GAUGE GROUP of the kill layer with complete invariant the exit class modulo the column span; the other says TIV is the antipode's class in (Z/2h)^x modulo <3>, which is {+-1}.",
   "buys": "if they are the same, the gauge freedom has a Galois-theoretic origin and the corpus can carry one object instead of two. If they are not, there are two distinct data both called TIV, which is the collision this registry exists to catch",
   "edges": [
@@ -361,6 +363,10 @@
    {
     "kind": "about",
     "to": "M.tiv_ramification"
+   },
+   {
+    "kind": "about",
+    "to": "M.tiv_is_chi_minus2"
    }
   ],
   "provenance": [
@@ -372,6 +378,18 @@
    },
    {
     "anchor": "TIV is the gauge group of the kill layer",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   },
+   {
+    "anchor": "**TIV = the quadratic character of −2**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   },
+   {
+    "anchor": "the mystery `−2/3` = the antipode's class in operator clothes",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"

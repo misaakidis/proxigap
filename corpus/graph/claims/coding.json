@@ -3186,6 +3186,44 @@
   "status": "PROVED",
   "verified_how": "three structural reasons, each independent; v(e_1,e_2,e_3) = (16,0,32) on both halves of every chirality doublet"
  },
+ "K.coding.the_base_is_the_pre_comma_world": {
+  "concepts": [
+   "C.the_comma",
+   "C.enumeration_is_forced"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.commas_birth"
+   },
+   {
+    "kind": "about",
+    "to": "M.transparency"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "explains a fact the campaign had been using without justification -- that the small conductors are genuinely easy rather than merely small",
+  "provenance": [
+   {
+    "anchor": "**the free bit is born at conductor",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The enumerated base is the pre-comma world: at conductor 4 the antipode is inside the sampler's group and there is no free bit, and the comma opens at conductor 8. That is why a base exists at all and why enumeration suffices there.",
+  "status": "DERIV",
+  "verified_how": "[P] -- from the conductor of the character"
+ },
  "K.coding.the_budget_is_the_injected_inequality": {
   "concepts": [
    "C.invisibility_budget",
@@ -3300,6 +3338,45 @@
   "statement": "A four-line Newton derivation turned out to restate a one-line Frobenius fact: e_j of the square is the square of e_j mod 2, so top phase alone forces shadow phase and the lemma never used the kill digit. The method warning was vindicated on the programme's own lemma.",
   "status": "PROVED",
   "verified_how": "the correction is stated in place with a banner on the original, and the one-line replacement is given"
+ },
+ "K.coding.the_difficulty_is_minus_one_equals_one": {
+  "concepts": [
+   "C.sign_in_the_ext",
+   "C.the_comma"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.sign_lives_in_the_ext"
+   },
+   {
+    "kind": "about",
+    "to": "M.two_digit_reduction"
+   }
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "object": "O.sign_word",
+  "payoff": "three separately-noticed obstructions become one, and it is the cheapest possible statement of why a 2-group has no character projector",
+  "provenance": [
+   {
+    "anchor": "the program's difficulty IS `−1 ≡ 1 (mod 2)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The programme's difficulty is one identity: -1 = 1 in F_2, so the sign exists in no digit and only in the extensions between digit planes. Phase spin-blindness, the kill as a first quantum correction, and the non-splitting of isotypic components all follow.",
+  "status": "DERIV",
+  "verified_how": "[P] -- one identity with its three consequences derived"
  },
  "K.coding.the_digit_ladder_is_circular": {
   "concepts": [
@@ -3512,6 +3589,44 @@
   "statement": "The quadrature ledgers are self-similar: each finer ledger's invariance analysis is the same two-digit problem one layer up, so refinements recur forever and the invariant sought is the tower's LIMIT rather than any one layer's functional.",
   "status": "MEASURED",
   "verified_how": "measured through three refinements, each of which closes most of the previous open set and reproduces the same question"
+ },
+ "K.coding.the_mod8_phenomena_are_one_conductor": {
+  "concepts": [
+   "C.the_comma",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.tiv_is_chi_minus2"
+   },
+   {
+    "kind": "about",
+    "to": "M.spectral_exclusion"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "payoff": "a convergence rather than a coincidence: three independently measured mod-8 laws are traced to one arithmetic source",
+  "provenance": [
+   {
+    "anchor": "the campaign's universal mod-8 phenomena",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The campaign's universal mod-8 phenomena -- the spectral exclusion local at octave 3, the selection rules, the mass conditions -- are the conductor of the character showing through. One conductor, several appearances.",
+  "status": "DERIV",
+  "verified_how": "[P] -- stated as a convergence, with each phenomenon named"
  },
  "K.coding.the_prize_intends_reading_A": {
   "concepts": [],
@@ -3967,6 +4082,44 @@
   "statement": "The operator collapse, the exit statement and the elementary form are one equation, verified as a single object from three sides -- so the chain's three vocabularies are three readings rather than three results.",
   "status": "DERIV",
   "verified_how": "[P]; the agreement across the three derivations is what the round verifies"
+ },
+ "K.coding.twelve_mechanisms_and_one_gate": {
+  "concepts": [
+   "C.the_comma",
+   "C.certify_absence",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.tiv_freeness_gate"
+   },
+   {
+    "kind": "about",
+    "to": "M.tiv_is_chi_minus2"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "a mechanism-level statement of the whole half, which is the form a final paper needs and the form no round note was in",
+  "provenance": [
+   {
+    "anchor": "twelve mechanisms and one gate",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The safety chain reduces to twelve mechanisms and one gate, stated with no sums, no Newton, no residuals and no combinatorics -- and the one gate is TIV-freeness, with its conditions named honestly.",
+  "status": "DERIV",
+  "verified_how": "[P] -- the capstone document; each mechanism carries its own round and status"
  },
  "K.coding.two_coordinate_systems_are_one_equation": {
   "concepts": [

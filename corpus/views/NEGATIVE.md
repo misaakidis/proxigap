@@ -57,3 +57,4 @@
 | STEP | M.toggle_lemma→M.kneser_ekr |  | C.join_confinement |  |  |
 | STEP | M.rotation_rigidity+M.sparse_halving_law→M.the_pincer |  | C.gap_equalization, C.spread_vs_cluster |  |  |
 | STEP | M.degree_collapse→M.shell_mismatch |  | C.ultrametric, C.coset_packet |  |  |
+| STEP | M.leak_ladder+M.twist_is_a_non_residue→M.tiv_freeness_gate |  | C.leak_ladder, C.the_comma |  |  |

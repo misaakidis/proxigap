@@ -2696,3 +2696,68 @@ with the computation that would settle it. This registry exists to catch exactly
 this, and the honest move is a question.
 
 **Batch bound:** commits — 25, the ceiling.
+
+---
+
+# BATCH 38 — gap backfill 18/29: the comma, and a question resolved
+
+*25 commits. Source: `SAFETY.md` §7 @ `c426586` (S103–S108).*
+
+10 formulas, 10 steps, 4 claims, 3 concepts, **1 question resolved**.
+
+## `Q.two_tiv_characterisations`, answered — and the answer is a third object
+
+Batch 37 refused to merge two characterisations of TIV: the **gauge group of the
+kill layer** (batch 35, from the ANF ladder's affine term) and the **antipode's
+class in `(ℤ/2h)^× / ⟨3⟩`** (batch 37, from ramification). Both `[P]`, neither
+citing the other, so the corpus recorded a question instead of a guess.
+
+Five rounds later in the same document: **`M.tiv_is_chi_minus2` — TIV is the
+quadratic character of `−2`**, conductor 8, kernel `{1,3 mod 8}`, norm form
+`x² + 2y²`. The ramification reading is that character at `−1`, since the
+sampler's group reduces to its kernel mod 8; the gauge reading is the same datum
+in operator clothes, because `χ_{−2}(−2/3) = −1` and the twist *is* the antipode's
+class. The question is resolved with both readings as steps into one object.
+
+Refusing to merge was right, and so was recording the question rather than
+dropping it: the answer came from the source, not from me.
+
+## The identity the whole programme runs into
+
+`M.sign_lives_in_the_ext`: `σ_{−1}(x)/x ≡ 1 (mod π)` on every graded piece,
+**because `−1 = 1` in `𝔽₂`**. The sign exists in no digit — only in the extensions
+*between* digit planes. Phase spin-blindness, the kill as a first quantum
+correction, and the integral non-splitting of the isotypic components are three
+faces of that one identity.
+
+`K.coding.the_difficulty_is_minus_one_equals_one`. Three separately-noticed
+obstructions, one line.
+
+## Why a base exists
+
+`M.commas_birth` — at conductor 4 the antipode *is* in the sampler's group, so
+there is no free bit; the comma opens at conductor 8. **The enumerated base is the
+pre-comma world.** With `M.transparency` (the character's conductor is 8 and
+everything above lies in its kernel, so the free bit can be neither created nor
+destroyed between `2h` and 8) the last lemma's cost collapses from a computation
+to a sentence, and `M.functoriality_lemma` closes the gate **into** the base.
+
+`K.coding.the_base_is_the_pre_comma_world` records the consequence: the small
+conductors are genuinely easy, not merely small.
+
+## One conductor, several appearances
+
+`K.coding.the_mod8_phenomena_are_one_conductor` — the spectral exclusion local at
+octave 3, the selection rules, the mass conditions: all the conductor of `χ_{−2}`
+showing through. Three independently measured mod-8 laws, one arithmetic source.
+
+## The assembly
+
+`M.tiv_freeness_gate` (`UNVERIFIED`): safety(3) modulo one gate and one
+verification pass, with the reason there is **one** gate — the comma is the only
+source of freedom, the sampler's tower holds the half-turn but not the antipode,
+and every route reduces darkness to the span absorbing the one datum it
+structurally lacks. And `K.coding.twelve_mechanisms_and_one_gate`, which is the
+form a final paper needs and the form no round note was in.
+
+**Batch bound:** commits — 25, the ceiling.

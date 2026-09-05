@@ -690,10 +690,11 @@ the kill class is the ternary shadow of the half-ball the defect AVOIDS;   W = [
 - holds when: the only closed-form account of WHICH certificate fires, rather than that one does
 - regimes: G.smooth
 - verified: [T]; filed as load-bearing
-- derivations: 3 path(s), **1 independent**
+- derivations: 4 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation,C.ultrametric
   - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation,C.ultrametric
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation,C.ultrametric
+  - [M.sign_lives_in_the_ext] via C.sign_in_the_ext → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation,C.ultrametric
 - `c426586` SAFETY.md
 
 ### `M.chebyshev_failure`
@@ -822,10 +823,11 @@ R_g is a PERMUTATION MODULE for Gamma = <3>, so R_g / im(sigma_3 + 1) = F_2^{#or
 - holds when: a (2 kappa - 1)-bit obstruction -- 39 bits at the prize conductor. Orbit-sums give a CONSTRAINT at a general level and an OBSTRUCTION only at the bottom, which is why the pushdown is mandatory rather than convenient
 - regimes: G.smooth, G.prize
 - verified: [D] -- symbolic only, with a backlog entry
-- derivations: 3 path(s), **1 independent**
+- derivations: 4 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown → [M.pushdown] via C.pushdown,C.maschke
   - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown → [M.pushdown] via C.pushdown,C.maschke
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown → [M.pushdown] via C.pushdown,C.maschke
+  - [M.sign_lives_in_the_ext] via C.sign_in_the_ext → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown → [M.pushdown] via C.pushdown,C.maschke
 - `c426586` SAFETY.md
 
 ### `M.collision_locus`
@@ -839,6 +841,22 @@ L(S) = { m with an overlapping representation from the zeta support }
 - verified: [P] -- symbolic
 - derivations: 1 path(s), **1 independent**
   - [M.carry_automaton] via C.carry_automaton
+- `c426586` SAFETY.md
+
+### `M.commas_birth`
+
+```
+at conductor 4 the antipode IS in the sampler's group (-1 = 3), so there is NO free bit;  at conductor 8 the comma opens (-1 = 7 is not in {1,3}):  THE FREE BIT IS BORN AT CONDUCTOR 8
+```
+- EQUATION, DERIV
+- holds when: so the enumerated base is the PRE-COMMA WORLD
+- regimes: G.smooth
+- verified: [P] -- pure mechanism
+- derivations: 4 path(s), **1 independent**
+  - [M.sampler_fixed_field] via C.the_comma → [M.tiv_is_chi_minus2] via C.the_comma
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.the_comma,C.ramification_breaks → [M.tiv_is_chi_minus2] via C.the_comma
+  - [M.sampler_fixed_field] via C.the_comma → [M.tiv_is_chi_minus2] via C.the_comma → [M.quarter_turn_tower_constant+M.transparency] via C.the_comma → [M.functoriality_lemma] via C.the_comma
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.the_comma,C.ramification_breaks → [M.tiv_is_chi_minus2] via C.the_comma → [M.quarter_turn_tower_constant+M.transparency] via C.the_comma → [M.functoriality_lemma] via C.the_comma
 - `c426586` SAFETY.md
 
 ### `M.complement_dual`
@@ -1178,10 +1196,11 @@ THE DESCENT LEMMA, for ANY multiset of 2h-th roots (no sieve, no pair-freeness, 
 - holds when: proof: Newton at k = 3 plus 2e_2 = p_1^2 - p_2 give 2p_3 + p_1^3 = 3 p_1 p_2 mod 8; square to mod 16 and reduce mod 8; the exact cancellation leaves p_6 + p_2^3 + p_2 E_2' = 0 mod 2, which the shadow's Newton converts to the shadow's phase
 - regimes: G.smooth, G.general
 - verified: [P] -- derived and hand-verified twice; assert queued
-- derivations: 3 path(s), **1 independent**
+- derivations: 4 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.ultrametric → [M.safety3_valuation_form] via C.frobenius,C.carry_law
   - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.ultrametric → [M.safety3_valuation_form] via C.frobenius,C.carry_law
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks → [M.two_digit_reduction] via C.ultrametric → [M.safety3_valuation_form] via C.frobenius,C.carry_law
+  - [M.sign_lives_in_the_ext] via C.sign_in_the_ext → [M.two_digit_reduction] via C.ultrametric → [M.safety3_valuation_form] via C.frobenius,C.carry_law
 - `c426586` SAFETY.md
 
 ### `M.determinant_is_matching_parity`
@@ -1465,10 +1484,11 @@ the phase forces eps(e_1) + eps(e_2) = 1, so eps kills the whole image of Psi;  
 - holds when: all conductors. The mass law forbids C(m,3) from being odd, so eps is IDENTICALLY INACTIVE on the symmetric stratum and active exactly on asymmetric data
 - regimes: G.smooth
 - verified: [T] at all conductors
-- derivations: 3 path(s), **1 independent**
+- derivations: 4 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation
   - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation
+  - [M.sign_lives_in_the_ext] via C.sign_in_the_ext → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation
 - `c426586` SAFETY.md
 
 ### `M.epsilon_is_symplectic`
@@ -1493,10 +1513,11 @@ eps(c*g) as a certificate      [VACUOUS -- eps is a ring homomorphism]
 - holds when: true and useless: because eps is a ring hom, eps(c*g) carries no information the factors do not already carry
 - regimes: G.smooth
 - verified: derived; recorded among the retired routes
-- derivations: 3 path(s), **1 independent**
+- derivations: 4 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation → [M.epsilon_certificate] via C.augmentation
   - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation → [M.epsilon_certificate] via C.augmentation
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation → [M.epsilon_certificate] via C.augmentation
+  - [M.sign_lives_in_the_ext] via C.sign_in_the_ext → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation → [M.epsilon_certificate] via C.augmentation
 - `c426586` SAFETY.md
 
 ### `M.escape_digit_law`
@@ -1946,6 +1967,20 @@ on p_2(U) = 0:  3 e_3(U) = sigma_3(e_1 U) + e_1(U)^3/2,  and with e_1(U) = (1+i)
 - derivations: 1 path(s), **1 independent**
   - [M.newton_e3_criterion] via C.f9_leaf_collapse
 - `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
+
+### `M.functoriality_lemma`
+
+```
+by inflation-restriction: the subgroup fixing the charge lies in the character's kernel, so the obstruction's chi-component restricts trivially and is INFLATED from (Z/8)^x.   Hence TIV-freeness is a CONDUCTOR-8 STATEMENT
+```
+- EQUATION, DERIV
+- holds when: granted the Ext-bookkeeping, whose filtered sense of 'chi-component per window' is named as owed
+- regimes: G.smooth
+- verified: [P] -- proof shape given (inflation-restriction); the Ext-bookkeeping is explicitly owed
+- derivations: 2 path(s), **1 independent**
+  - [M.sampler_fixed_field] via C.the_comma → [M.tiv_is_chi_minus2] via C.the_comma → [M.quarter_turn_tower_constant+M.transparency] via C.the_comma
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.the_comma,C.ramification_breaks → [M.tiv_is_chi_minus2] via C.the_comma → [M.quarter_turn_tower_constant+M.transparency] via C.the_comma
+- `c426586` SAFETY.md
 
 ### `M.gamma_discharge`
 
@@ -2500,10 +2535,11 @@ safety(3)  <=>  F not in Psi(V_S)  for every phase member,   F = (e_3)_Z / 2  mo
 - holds when: digit 1. The image of Psi over sign words is exactly what a configuration can reach
 - regimes: G.smooth
 - verified: [T]
-- derivations: 3 path(s), **1 independent**
+- derivations: 4 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants
   - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks → [M.two_digit_reduction] via C.coinvariants
+  - [M.sign_lives_in_the_ext] via C.sign_in_the_ext → [M.two_digit_reduction] via C.coinvariants
 - `c426586` SAFETY.md
 
 ### `M.kneser_ekr`
@@ -2628,6 +2664,19 @@ a quarter-lift occupying at most three residue classes mod h/4 is never Teichmul
 - regimes: G.smooth
 - verified: finite F9 check and an induction; harness o026bi_teichmuller_refuted.py
 - `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
+
+### `M.leak_ladder`
+
+```
+sigma_{3^k}(zeta^s) = -zeta^s   <=>   s(3^k - 1) = h  mod 2h;   so by LTE the sampler itself swaps exactly the quarter-turns, and shell-j fibres are antipoded exactly at sampler depth v_2(k) = kappa - 2 - j
+```
+- EQUATION, DERIV
+- holds when: the ruler shells and the sampler's 2-adic depths are DUAL through the leak; the sign data is visible per shell, deepest first
+- regimes: G.smooth
+- verified: [P]; a precision correction on the previous round's statement, owned
+- derivations: 1 path(s), **1 independent**
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.leak_ladder,C.frobenius
+- `c426586` SAFETY.md
 
 ### `M.level_below_criterion`
 
@@ -3643,10 +3692,11 @@ eps = w^{h/2} makes the Boolean ring an EXACT COMPLEX (eps^2 = 0, ker = im), so 
 - holds when: at h = 32, brute-force validated. ONE half-size test kills all 656; iterating, 576/656 persist four folds to R_2
 - regimes: G.smooth
 - verified: [T] at h = 32, brute-force validated; the spectrum is reproduced verbatim by the elementary system
-- derivations: 3 path(s), **1 independent**
+- derivations: 4 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown
   - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown
+  - [M.sign_lives_in_the_ext] via C.sign_in_the_ext → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown
 - `c426586` SAFETY.md
 
 ### `M.qbinomial_forms`
@@ -3681,6 +3731,17 @@ over F_3:  x^h + 1 = (x^{h/2} + x^{h/4} - 1)(x^{h/2} - x^{h/4} - 1),   so p_3-me
 - regimes: G.smooth
 - verified: section 65; harness o026bc_quarter_fold.py
 - `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
+
+### `M.quarter_turn_tower_constant`
+
+```
+i = zeta_4 is the SAME element at every level;  sigma_3(i) = -i uniformly;  and a = 1 mod 8 implies i^a = i
+```
+- IDENTITY, DERIV
+- holds when: tower-constant and tower-fixed
+- regimes: G.smooth
+- verified: [P] -- theorem B of the functoriality round
+- `c426586` SAFETY.md
 
 ### `M.radial_filtration_is_v2`
 
@@ -4001,10 +4062,22 @@ safety(3)  <=>  v(e_3(U)) < 2h  for every pair-free U
 - holds when: the integral basis plus v(2) = h. Phase is FREE: Frobenius makes p_1^2 = p_2, so 6e_3 = p_1^3 - 3p_1p_2 + 2p_3 is automatically even. Pair-free is equivalent to squaring being injective, to gcd(f(T), f(-T)) = 1, and to the norm form being squarefree
 - regimes: G.smooth
 - verified: [P] -- derived and hand-verified twice; assert queued
-- derivations: 3 path(s), **1 independent**
+- derivations: 4 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.ultrametric
   - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.ultrametric
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks → [M.two_digit_reduction] via C.ultrametric
+  - [M.sign_lives_in_the_ext] via C.sign_in_the_ext → [M.two_digit_reduction] via C.ultrametric
+- `c426586` SAFETY.md
+
+### `M.sampler_fixed_field`
+
+```
+the sampler's fixed field is Q_2(sqrt -2):  sigma_3 fixes sqrt(-2) = zeta_8 - zeta_8^{-1}, and negates both i and sqrt 2
+```
+- IDENTITY, DERIV
+- holds when: computed via zeta_8, with the Hilbert symbols checked
+- regimes: G.smooth
+- verified: [P] -- computed, symbols checked
 - `c426586` SAFETY.md
 
 ### `M.scheduled_margin_rung_squared` — **REFUTED**
@@ -4106,6 +4179,17 @@ sigma_{n+1} is DIAGONAL:  zeta^s -> (-1)^s zeta^s;   the set-negation is the SHI
 - verified: proved; the correction is recorded in the ledger with what it invalidates
 - `c426586` SAFETY.md
 
+### `M.sign_lives_in_the_ext`
+
+```
+sigma_{-1}(x)/x = 1  mod pi  on every graded piece, BECAUSE -1 = 1 in F_2:  the sign exists in NO digit, only in the extensions between digit planes
+```
+- IDENTITY, DERIV
+- holds when: every graded piece
+- regimes: G.smooth, G.general
+- verified: [P] -- one identity, three consequences
+- `c426586` SAFETY.md
+
 ### `M.sign_word_operator`
 
 ```
@@ -4140,10 +4224,11 @@ no single functional can certify: the obstruction has codimension >= 2;  and no 
 - holds when: proved. True and closed: it rules out a whole shape of certificate rather than one instance
 - regimes: G.smooth
 - verified: derived; recorded among the retired routes with the reason for each
-- derivations: 3 path(s), **1 independent**
+- derivations: 4 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.coinvariants
   - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.coinvariants
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.coinvariants
+  - [M.sign_lives_in_the_ext] via C.sign_in_the_ext → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.coinvariants
 - `c426586` SAFETY.md
 
 ### `M.skeleton_identity`
@@ -4563,6 +4648,32 @@ TIV IS THE GAUGE GROUP OF THE KILL LAYER: the spin word acts on e_3 mod 4 only t
   - [M.half_turn_unique] via C.anf_transform → [M.anf_ladder] via C.anf_ladder,C.naming_guard
 - `c426586` SAFETY.md
 
+### `M.tiv_freeness_gate` — **UNVERIFIED**
+
+```
+THE ASSEMBLY: safety(3) holds modulo (G) THE TIV-FREENESS GATE -- the antipode-class target is never absorbed by the sampler-tower span -- and (V) the verification pass
+```
+- EQUATION, CONJ
+- holds when: the chain is: statement layer, then the free layer, then the structure force, then the recursion, then the generic route, then the enumerated base. Every route reduces darkness to the span absorbing the one datum it structurally lacks
+- regimes: G.smooth
+- verified: none as a proof -- a conditional theorem with its residuals tabulated honestly in the note
+- derivations: 0 path(s), **0 independent**
+- `c426586` SAFETY.md
+
+### `M.tiv_is_chi_minus2`
+
+```
+the comma IS chi_{-2}(-1) = -1, with chi_{-2}(3) = +1 -- the sampler splits, the antipode is inert.   TIV = THE QUADRATIC CHARACTER OF -2: conductor 8, kernel {1, 3 mod 8}, norm form x^2 + 2y^2, 2-adic non-norms {5, 7 mod 8}
+```
+- EQUATION, DERIV
+- holds when: Hilbert symbols checked. Hilbert 90 kills unfiltered cohomology, so the gate is invisible to crude cohomology -- but every filtration window has a one-bit H^1
+- regimes: G.smooth
+- verified: [P] -- computed with symbols checked; it unifies the gauge reading and the ramification reading
+- derivations: 2 path(s), **1 independent**
+  - [M.sampler_fixed_field] via C.the_comma
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.the_comma,C.ramification_breaks
+- `c426586` SAFETY.md
+
 ### `M.tiv_ramification`
 
 ```
@@ -4638,6 +4749,20 @@ det M_U = V_Ubar     -- the folded carry locator
 - verified: [T]; filed as load-bearing in the second-tier ledger
 - `c426586` SAFETY.md
 
+### `M.transparency`
+
+```
+chi_{-2} has conductor 8 and the whole tower above it (a = 1 mod 8) lies in ker chi_{-2}:  the free bit can be NEITHER CREATED NOR DESTROYED between 2h and 8
+```
+- EQUATION, DERIV
+- holds when: so the only level where the bit is won or lost is the conductor-8 layer
+- regimes: G.smooth
+- verified: [P] -- from the conductor of the character
+- derivations: 2 path(s), **1 independent**
+  - [M.sampler_fixed_field] via C.the_comma → [M.tiv_is_chi_minus2] via C.the_comma
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.the_comma,C.ramification_breaks → [M.tiv_is_chi_minus2] via C.the_comma
+- `c426586` SAFETY.md
+
 ### `M.transport_is_frobenius`
 
 ```
@@ -4701,6 +4826,20 @@ reduction commutes with truncation, so  fold(R_Z k) in im A'(Y)  <=>  the LOW GA
   - [M.lucas_basis_theorem] via C.lucas_basis → [M.gap_sequence_hereditary] via C.one_ruler
 - `c426586` SAFETY.md
 
+### `M.twist_is_a_non_residue`
+
+```
+chi_{-2}(-2/3) = -1  --  the certificate operator's twist is a NON-RESIDUE
+```
+- EQUATION, DERIV
+- holds when: one line
+- regimes: G.smooth
+- verified: [P], one line
+- derivations: 2 path(s), **1 independent**
+  - [M.sampler_fixed_field] via C.the_comma → [M.tiv_is_chi_minus2] via C.the_comma,C.twisted_kummer
+  - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.the_comma,C.ramification_breaks → [M.tiv_is_chi_minus2] via C.the_comma,C.twisted_kummer
+- `c426586` SAFETY.md
+
 ### `M.twisted_family`
 
 ```
@@ -4747,10 +4886,11 @@ e_3(U) != 0   follows from   e_3(U) != 0 mod 4,   which splits into the PHASE (d
 - holds when: Z[zeta] localised at q is a DVR, so digits and depths are one expansion
 - regimes: G.smooth
 - verified: [T]; four independent re-derivations named in the document (arithmetic decode, the two-valuation frame, the ladder/mod-8 route which showed deeper digits are not needed, and the four-layer synthesis)
-- derivations: 3 path(s), **2 independent**
+- derivations: 4 path(s), **3 independent**
   - [M.elementary_form] via C.ultrametric
   - [M.wrap_weight_theorem] via C.co_ruler
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.ramification_breaks
+  - [M.sign_lives_in_the_ext] via C.sign_in_the_ext
 - `c426586` SAFETY.md
 
 ### `M.two_functors`

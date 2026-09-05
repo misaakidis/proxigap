@@ -5294,5 +5294,201 @@
   "via": [
    "C.ramification_breaks"
   ]
+ },
+ {
+  "from": [
+   "M.sampler_fixed_field"
+  ],
+  "provenance": [
+   {
+    "anchor": "**TIV = the quadratic character of −2**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.tiv_is_chi_minus2",
+  "verified_how": "the fixed field's character is the one the sampler cannot see",
+  "via": [
+   "C.the_comma"
+  ]
+ },
+ {
+  "from": [
+   "M.tiv_ramification"
+  ],
+  "provenance": [
+   {
+    "anchor": "**TIV = the quadratic character of −2**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.tiv_is_chi_minus2",
+  "verified_how": "the antipode's class modulo the sampler's group IS the character's value at -1",
+  "via": [
+   "C.the_comma",
+   "C.ramification_breaks"
+  ]
+ },
+ {
+  "from": [
+   "M.tiv_is_chi_minus2"
+  ],
+  "provenance": [
+   {
+    "anchor": "`χ_{−2}(−2/3) = −1`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.twist_is_a_non_residue",
+  "verified_how": "evaluating the character at the certificate operator's twist",
+  "via": [
+   "C.the_comma",
+   "C.twisted_kummer"
+  ]
+ },
+ {
+  "from": [
+   "M.tiv_is_chi_minus2"
+  ],
+  "provenance": [
+   {
+    "anchor": "**the free bit is born at conductor",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.commas_birth",
+  "verified_how": "the character's conductor is 8, so below it the antipode is in the kernel",
+  "via": [
+   "C.the_comma"
+  ]
+ },
+ {
+  "from": [
+   "M.tiv_is_chi_minus2"
+  ],
+  "provenance": [
+   {
+    "anchor": "the free bit can be neither created",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.transparency",
+  "verified_how": "everything above the conductor lies in the kernel",
+  "via": [
+   "C.the_comma"
+  ]
+ },
+ {
+  "from": [
+   "M.address_ultrametric"
+  ],
+  "provenance": [
+   {
+    "anchor": "`σ_{3^k}(ζ^s) = −ζ^s ⟺ s(3^k−1) ≡ h (mod 2h)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.leak_ladder",
+  "verified_how": "lifting the exponent on the sampler's powers gives the per-shell antipodal depths",
+  "via": [
+   "C.leak_ladder",
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.leak_ladder",
+   "M.twist_is_a_non_residue"
+  ],
+  "provenance": [
+   {
+    "anchor": "Safety(3) holds modulo (G) THE",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "UNVERIFIED",
+  "to": "M.tiv_freeness_gate",
+  "verified_how": "the span assembles only graded leaks while the target needs the global bit",
+  "via": [
+   "C.leak_ladder",
+   "C.the_comma"
+  ]
+ },
+ {
+  "from": [
+   "M.quarter_turn_tower_constant",
+   "M.transparency"
+  ],
+  "provenance": [
+   {
+    "anchor": "TIV-freeness is a conductor-8 statement",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.functoriality_lemma",
+  "verified_how": "inflation-restriction, with the charge tower-constant and the tower above the conductor in the kernel",
+  "via": [
+   "C.the_comma"
+  ]
+ },
+ {
+  "from": [
+   "M.sign_lives_in_the_ext"
+  ],
+  "provenance": [
+   {
+    "anchor": "**`−1 = 1` in `𝔽₂`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.two_digit_reduction",
+  "verified_how": "the sign being invisible in every digit is why phase is spin-blind and the kill is the first correction",
+  "via": [
+   "C.sign_in_the_ext"
+  ]
+ },
+ {
+  "from": [
+   "M.functoriality_lemma"
+  ],
+  "provenance": [
+   {
+    "anchor": "**the free bit is born at conductor",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.commas_birth",
+  "verified_how": "a conductor-8 statement is settled in the pre-comma world, which the base enumerates",
+  "via": [
+   "C.the_comma"
+  ]
  }
 ]

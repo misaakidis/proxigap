@@ -255,6 +255,10 @@
   "gloss": "Z[zeta_{2h}] is free over Z[zeta_8] on zeta^j for j < h/4, so e_3 reads as a vector of h/4 coordinates; both safety routes are the statement that some coordinate is a unit -- at 2 among the first six w-coordinates, at 3 a unit leaf",
   "name": "leaf coordinates over Z[zeta_8]"
  },
+ "C.leak_ladder": {
+  "gloss": "the sampler antipodes shell-j fibres at exactly one 2-adic depth, so the ruler shells and the sampler's depths are DUAL and the sign data is visible per shell, deepest first -- but the global antipode is the ladder's never-attained limit, because -1 is not in the sampler's group",
+  "name": "the leak ladder"
+ },
  "C.lee_yang": {
   "gloss": "the point at which the zeros of a partition function pinch the real axis and a sign structure disappears",
   "name": "Lee-Yang transition"
@@ -419,6 +423,10 @@
   "gloss": "whether the signs of a signed sum conspire; the axis a whole class of proofs needs and cannot have",
   "name": "sign coherence"
  },
+ "C.sign_in_the_ext": {
+  "gloss": "-1 = 1 in F_2, so the sign exists in NO digit -- only in the extensions between digit planes. Phase spin-blindness, the kill as a first quantum correction, and the integral non-splitting of isotypic components all derive from that one identity",
+  "name": "the sign lives in the Ext"
+ },
  "C.spectral_gap": {
   "gloss": "solvability on a support read as a gap of prescribed length in an explicit Fourier window",
   "name": "the spectral gap of a Fourier window"
@@ -454,6 +462,10 @@
  "C.tensor_network": {
   "gloss": "the tower read as a tensor network; a TTN has no disentanglers, a MERA does, and which one it is decides what the flatness means",
   "name": "tree tensor networks / MERA"
+ },
+ "C.the_comma": {
+  "gloss": "the sampler's fixed field is Q_2(sqrt -2), the sampler splits in it and the antipode is inert, so the free bit the sampler cannot see is exactly the quadratic character of -2: conductor 8, kernel {1,3 mod 8}, norm form x^2 + 2y^2, non-norms {5,7 mod 8}",
+  "name": "the comma -- chi_{-2}"
  },
  "C.three_adic_sieve": {
   "gloss": "e_3 = 0 implies e_3 in p_3, so a 3-adic non-vanishing statement CUTS the candidates for an integral one; where the sieve's residue is empty that is itself a proof of safety(3)",
