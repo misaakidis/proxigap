@@ -79,7 +79,7 @@ the theorem then applies verbatim, with the Pell equation of the system's own "r
 ## 5. What is open, precisely
 
 1. **Termination at odd `p`** `[C]`: no set of size `≥ 3` is silent in `𝔽_p[ℤ/p^m]`. Proved at level 1 for every `p` and at
-   level 2 for `p = 5` (all sizes, by the digit system); with it the Main Theorem at every odd prime is four lines and
+   level 2 for `p = 5, 7` (all sizes, by the digit system); with it the Main Theorem at every odd prime is four lines and
    runs at every rung and in every abelian `p`-group. False at `p = 2` at every rung (silent sets exist at rungs 2–6 at
    `h = 16`), which is exactly why `p = 2` needs Theorem D.
 2. **Rungs `j ≥ 4` at `p = 2`** `[C]`: Theorems A, B and the mass bound hold; the pair equations stop being binomials at
