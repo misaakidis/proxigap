@@ -3472,3 +3472,76 @@ its own fence: assumption-free is not finished), and `K.method.two_places`
 cancels.*
 
 **Bound.** 0 problems with `--anchors`; closed nodes 47 → 48.
+
+---
+
+## Batch 51 — the last 26 commits, and the precedent (gap backfill COMPLETE)
+
+**Range** `6ee32b7` … `bdd0790`. **The gap is closed: 714 of 714.**
+**Sources read**: `notes/SYSTEMATIZATION_410_430.md` @ `6ee32b7` and
+`notes/PRIZE_PROOF_ROUND429_20260820.md` @ `5940b46d`.
+
+**The precedent.** `SYSTEMATIZATION_410_430.md` is this corpus's method, run
+once before, in this repository, on a 22-commit window: *"Method: backwards. The
+window is walked newest-first, and a later statement always wins."* Survivors
+restated in current form; the rest filed in a supersession ledger and never
+quoted forward. Its stated rationale is the one this rebuild was given:
+**supersession recorded only in prose does not propagate** — the audit that
+prompted it had found a corrected constant still living in **six paper-facing
+files**.
+
+And its sharpest line, banked as `K.method.a_retraction_that_did_not_propagate`:
+a census figure survived three rounds after its basis was retracted, because a
+later round silently re-imported the retracted flip lemma through a numerical
+identity. *A retraction is not finished when it is written, only when everything
+resting on it has been re-checked.* That is the whole argument for this corpus,
+and the repository made it in August.
+
+**Also banked**: `M.theta_ratio` (the budget is a ratio, not a difference —
+`X + log₂(1+Θ) ≤ A`), `M.theta_first_stratum`, `M.folded_times_squarefree`,
+`K.coding.the_census_is_tight_not_a_bound` (the crystal is an exactly realised
+count, so no argument can reduce it and every remaining bit of effort belongs on
+the excess), and `K.coding.three_names_for_the_unpaired_part` — TIV, the carry
+word and the attack theorem's ternary vector are **one object**, identified
+inside the repository after three lanes had named the same support three times.
+
+**Checked, not assumed**: `M.budget`'s `log₂(1+N_0)` term against the ledger's
+"budget as a difference → budget as a ratio" supersession. They are the same
+statement in two notations (`Θ = N_0`), so nothing was superseded — recorded
+here so the next reader does not re-open it.
+
+---
+
+# GAP BACKFILL COMPLETE — 714/714, batches 20–51
+
+`STATE.json` moves to `mode: incremental`, watermark `c426586`, phase
+`3-gate-0-repair`. Formula budget raised 520 → 560, deliberately, for the chain
+lane's architecture — which was entirely unbanked and cannot be consolidated into
+the engine lane it assembles.
+
+**Counts, start → end of the gap backfill:**
+`{claims 174, formulas 449, objects 42, concepts 139, literature 14, closed 44}`
+→ `{claims 260, formulas 522, objects 43, concepts 145, literature 68,
+questions 20, closed 48}`.
+0 problems with `--anchors` at every one of the 32 batch bounds.
+
+**What the backwards order bought**, with the node that records each:
+
+1. `M.answer_point_general` — the general law arrived already knowing the banked
+   instance, so `a* = 4097` at `n = 2^20` became a `generalizes` edge onto
+   `a* = 2`, not a collision.
+2. `K.lattice.three_objects_are_called_the_weight_floor` — the third object is
+   dated **two days before** the note that established the first two.
+3. `M.base_constant_bracket` (REFUTED) — a "proved-modulo" floor of `0.82` that
+   the exact `log₂3/2 = 0.79248` violates, six rounds and two documents apart.
+4. `K.coding.gaps_are_not_local_properties` — [GG25] §5's obstruction, retracted
+   by its own §6.
+5. `K.method.a_commit_said_retracted_while_it_banked` — Gate 0 as a receipt.
+
+**Two cross-lane confirmations**, between nodes that do not cite each other:
+`M.instance_density` (`0.79 < 0.9408`) against `M.lit.low_density_threshold`;
+and `K.coding.the_certificate_map_expands` against
+`K.lattice.the_sis_regime_is_inverted`.
+
+**Next: P3, the Gate-0 repair sweep** — 148 nodes still carry
+`read_depth: COMMIT`, and `M.budget` was one of them.

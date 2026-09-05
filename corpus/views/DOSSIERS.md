@@ -89,7 +89,7 @@
 - **of** ['p', 'n'] → a count of nonzero ternary vectors of weight <= n/4 in the prime ideal — the arithmetic accidents at p
 - **NOT** a probability or a density; it is an integer for a NAMED prime
 - definition: `WORKING` at `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
-- **8 live · 3 closed · 10 step(s) · 0 bridge(s) · 0 review(s) · 2 question(s)**
+- **9 live · 3 closed · 10 step(s) · 0 bridge(s) · 0 review(s) · 2 question(s)**
 
 **Live**
 
@@ -103,6 +103,7 @@
 | M.field_requirement | log2 p >= E + X_extremal + log2(1 + N_0) ~ 254.63 at N_0 = 3 | PROVED | LIVE | COMMIT |
 | M.one_vector_one_prime | one ternary vector serves at most one prime (density 2^-113) | PROVED | LIVE | COMMIT |
 | M.phase_boundary | n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0) | PROVED | LIVE | COMMIT |
+| M.theta_ratio | X + log2(1 + Theta) <= A,   Theta = sum_{t >= 1} Xi_t / Xi_0   -- a RATIO, not a difference | PROVED | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
 
@@ -375,7 +376,7 @@
 
 - **of** ['configuration'] → a subset of mu_n of size m = n - s; its elements are DOMAIN POINTS
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **286 live · 18 closed · 229 step(s) · 0 bridge(s) · 1 review(s) · 6 question(s)**
+- **287 live · 18 closed · 229 step(s) · 0 bridge(s) · 1 review(s) · 6 question(s)**
 
 **Live**
 
@@ -492,6 +493,7 @@
 | M.fold_law | fold-fibre backgrounds have  e_1 = w^{h/2} pbar,  e_2 = (1 + w^{h/2}) F(pbar),  e_3 = w^{h/2} Gamma(pbar);   with deep circles, phase forces rho(core) = e_1(2 Pbar)  mod w^{h/2} | PROVED | LIVE | NOTE |
 | M.fold_of_core | e_3(Cbar) = F(pbar) * e_1(Cbar)   at h/2 -- the core is a host for the twist e_1(2 Pbar) | PROVED | LIVE | NOTE |
 | M.folded_carry_law | for every phase member,  fold(Q) not in im(fold(A)) | MEASURED | LIVE | NOTE |
+| M.folded_times_squarefree | splitting T into fully-paired cells P and unpaired points U, \\|T\\| = 2\\|P\\| + \\|U\\|:   E_T(z) = prod_{a in P} (1 - zeta^{2a} z^2) * prod_{u in U} (1 + zeta^u z)   -- A FOLDED PART TIMES A SQUARE-FREE PART | PROVED | LIVE | NOTE |
 | M.forgery_compiler | any equivocation compiles DETERMINISTICALLY -- unit divisions, no extractor, no rewinding -- into a pair-free configuration violating safety(3) | DERIV | LIVE | NOTE |
 | M.frobenius_phase_descent | e_j(U^2) = e_j(U)^2   mod 2,   for every j | THM | LIVE | NOTE |
 | M.full_config_fold | e_1^2 = 2 e_2   (a Pell locator);   e_3(F) = f^3/2 - w(f),  w the Frobenius carry at 3 | PROVED | LIVE | NOTE |
@@ -952,7 +954,7 @@
 
 - **of** ['n', 'p'] → a yes/no: does the prime ideal contain a short nonzero ternary vector
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **42 live · 2 closed · 28 step(s) · 0 bridge(s) · 1 review(s) · 3 question(s)**
+- **44 live · 2 closed · 28 step(s) · 0 bridge(s) · 1 review(s) · 3 question(s)**
 
 **Live**
 
@@ -962,6 +964,7 @@
 | K.coding.safety3_and_tiv_are_one_integer | Safety(3) and TIV are the same integer read at two primes: safety is a condition on the Witt components at 2, TIV the same object at an odd prime, and the certificate is the per-shape, per-conductor check that p does not divide N(e_3(T)/2). | DERIV | LIVE | NOTE |
 | K.coding.the_mod8_phenomena_are_one_conductor | The campaign's universal mod-8 phenomena -- the spectral exclusion local at octave 3, the selection rules, the mass conditions -- are the conductor of the character showing through. One conductor, several appearances. | DERIV | LIVE | NOTE |
 | K.coding.the_sampler_is_blind_to_exactly_the_tiv_line | The blindness is structural: the sampler sees only a rank-1 quotient of the three-character panel and corestriction is multiplication by two, hence zero -- so no sampler-equivariant construction can produce or cancel a TIV component. | DERIV | LIVE | NOTE |
+| K.coding.three_names_for_the_unpaired_part | The ternary ideal vector, the carry word, and the attack theorem's ternary vector are ONE OBJECT: the unpaired part U of the configuration. Three lanes named the same support three times before the identification was made. | PROVED | LIVE | NOTE |
 | K.coding.tiv_is_the_entire_prime_dependence | The discriminants have 2-power norms, so there is good reduction away from 2 and the dichotomy is exact for every split prime: TIV is the ENTIRE prime-dependence of the problem, and everything else can be proved over the integers. | DERIV | LIVE | NOTE |
 | K.complexity.tiv_in_np | TIV is in NP — the witness is the ternary vector, checked by one evaluation — and cleanness is its negation. | PROVED | LIVE | NOTE |
 | K.lattice.absence_not_hardness | It is genericity, not hardness: the ternary ball is smaller than p in the regime of interest, so absence is the generic case. Nothing is asked to be hard; something is asked to be absent, and absence for a fixed instance is decidable. | DERIV | LIVE | NOTE |
@@ -977,6 +980,7 @@
 | M.commas_birth | at conductor 4 the antipode IS in the sampler's group (-1 = 3), so there is NO free bit;  at conductor 8 the comma opens (-1 = 7 is not in {1,3}):  THE FREE BIT IS BORN AT CONDUCTOR 8 | DERIV | LIVE | NOTE |
 | M.coordinate_theorem | in G = <-1> x <3>, chi_{-2} is the ANTIPODE COORDINATE -- the unique character killing the whole sampler;  the kernel of restriction to <3> is exactly its line, and the sampler conflates the other two | DERIV | LIVE | NOTE |
 | M.flip_is_a_transposition | the adjoint sends sigma_3 to sigma_{1/3}, Frobenius to Verschiebung, and multiplication by g to multiplication by g(y^{-1}):  DUALITY INSERTS THE ANTIPODE.   Twist content (-1) * 2^{-1} * 3^{-1} = -2/3 mod squares, a non-residue | DERIV | LIVE | NOTE |
+| M.folded_times_squarefree | splitting T into fully-paired cells P and unpaired points U, \\|T\\| = 2\\|P\\| + \\|U\\|:   E_T(z) = prod_{a in P} (1 - zeta^{2a} z^2) * prod_{u in U} (1 + zeta^u z)   -- A FOLDED PART TIMES A SQUARE-FREE PART | PROVED | LIVE | NOTE |
 | M.functoriality_lemma | by inflation-restriction: the subgroup fixing the charge lies in the character's kernel, so the obstruction's chi-component restricts trivially and is INFLATED from (Z/8)^x.   Hence TIV-freeness is a CONDUCTOR-8 STATEMENT | DERIV | LIVE | NOTE |
 | M.gluing_cocycle | class( F^i / F^{i+2} ) = i * chi_{-1}   -- adjacent digit planes glue by this | DERIV | LIVE | NOTE |
 | M.good_reduction_away_from_2 | the discriminants have 2-POWER NORMS, so there is good reduction away from 2 and the dichotomy is EXACT for every split prime | DERIV | LIVE | NOTE |
@@ -1055,7 +1059,7 @@
 | Q.tiv | Does the prime ideal p of Z[zeta_n] contain a nonzero {0,+-1} vector of weight <= n/4 in the power basis? | removes all characteristic-p dependence from the chain |
 | Q.two_tiv_characterisations | Are the two characterisations of TIV the same object? One says TIV is the GAUGE GROUP of the kill layer with complete invariant the exit class modulo the column span; the other says TIV is the antipode's class in (Z/2h)^x modulo <3>, which is {+-1}. | if they are the same, the gauge freedom has a Galois-theoretic origin and the corpus can carry one object instead of two. If they are not, there are two distinct data both called TIV, which is the collision this registry exists to catch |
 
-**Not read yet** — 441 mention(s) of 'ternary ideal vector question TIV(n, p)', 'TIV' across 109 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 439 mention(s) of 'ternary ideal vector question TIV(n, p)', 'TIV' across 108 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1328,7 +1332,7 @@
 - **NOT** the ladder — the ladder is the antipodal pencil's exact count and is smaller by D, exponential in n (2^23.7 at n=256)
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
 - kin: O.ladder — separation: D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P, P = n/4
-- **47 live · 5 closed · 21 step(s) · 0 bridge(s) · 2 review(s) · 2 question(s)**
+- **50 live · 5 closed · 21 step(s) · 0 bridge(s) · 2 review(s) · 2 question(s)**
 
 **Live**
 
@@ -1344,11 +1348,13 @@
 | K.coding.one_object_six_languages | The program's object admits six equivalent languages -- coding, cyclotomic, p-adic, lattice, physical and dynamical -- and the unification is a table of contents rather than a source of deductions. | DERIV | LIVE | COMMIT |
 | K.coding.rung2_census_only | X is the rung-2 census ONLY: at rung a there are a-1 conditions, not all odd, and above the ceiling the capacity moves to a larger rung whose census the program has never computed. That is exactly why Johnson, a rung-Theta(n) theorem, is untouched. | PROVED | LIVE | COMMIT |
 | K.coding.the_base_constant_broke_its_own_floor | The base constant was bracketed as c in [0.82, H] with the floor 'proved-modulo'. Six rounds later the exact value is c = log2(3)/2 = 0.7925, which is BELOW that floor -- so the floor's modulo did not discharge. Which assumption failed is not stated anywhere. | PROVED | LIVE | NOTE |
+| K.coding.the_census_is_tight_not_a_bound | The crystal is not a bound to be improved: it is an EXACTLY REALISED count, because that many configurations genuinely de-cohere. So no argument can reduce the census, and the entire remaining question is the multiplicative excess over stratum zero. | PROVED | LIVE | NOTE |
 | K.coding.the_fibre_is_a_constant_weight_code | The one technique that fires: the fibre IS a constant-weight code, so the packing bound IS its Johnson bound -- and the Delsarte improvement on it is a theorem with exact rational dual witnesses at all 98 cells. | THM | LIVE | COMMIT |
 | K.combinatorics.crystal_is_the_littlewood_offord_extremal | Both terminal statements are Littlewood-Offord problems, and the crystal is the Erdos/Sperner extremal: safety IS anticoncentration. The Boolean lattice, the cellular automaton and the Sierpinski curve are one object. | PROVED | LIVE | COMMIT |
 | K.lattice.poisson_calibration_fences_the_evidence | With 3^L vectors and norms in [1, L^{L/2}], the Poisson estimate for the accident count is asymptotically right and LOCALLY MEANINGLESS. Every toy-scale measurement of the dirty side in this programme sits in the failing regime. | PROVED | LIVE | NOTE |
 | K.lattice.residue_is_blocked_for_stated_reasons | The general theorem for the residue is blocked by TWO INDEPENDENT STRUCTURAL OBSTRUCTIONS, not by unfinished effort: the subgroup is p^{1/32} where nontrivial Gauss-sum bounds need about p^{1/4}, and the ternary cube sits below the lattice's smoothing scale. Both say the same thing -- the count is a discrepancy question in exactly the regime where discrepancy is not controlled. | PROVED | LIVE | NOTE |
 | K.lattice.three_objects_are_called_the_weight_floor | THREE different statements are called the weight floor: the LIVE ideal-lattice minimum w >= p^{2/d} (16 at deployed parameters), the REFUTED odd-tower ambiguity threshold, and the EFFECTIVE floor w ~ 29 where the accident mass actually sits. The first two share only the phrase; the third refines the first by nearly a factor of two. | PROVED | LIVE | NOTE |
+| K.method.a_retraction_that_did_not_propagate | A census figure survived three rounds after its basis was retracted, because a later round silently re-imported the RETRACTED flip lemma through a numerical identity. The audit that found it names the mechanism directly: a retraction that did not propagate is how the superseded figure survived. | PROVED | LIVE | NOTE |
 | K.method.every_track_went_through_an_adversarial_judge | This era ran each track past an independent judge instructed to referee rather than summarise. All five verdicts came back SOUND-WITH-CORRECTIONS, and each track was then corrected in place with a dated CORRECTION block. | PROVED | LIVE | COMMIT |
 | K.method.identities_survive_mechanisms_die | The programme's own meta-law, stated after a twelve-item retraction ledger: IDENTITIES SURVIVE, MECHANISMS DIE. Exact relations keep their value across reversals; the explanatory stories built on them do not. | PROVED | LIVE | COMMIT |
 | K.physics.signs_vanish_at_a_lee_yang_point | The signs disappear exactly at x = 1/2, which is a Lee-Yang transition, and the campaign's weight q = 0.5 sits on it. The half-orbit is a quasicrystal's modular shadow. | DERIV | LIVE | COMMIT |
@@ -1372,6 +1378,7 @@
 | M.effective_weight_floor | the EFFECTIVE weight floor is w ~ 29, not the AM-GM floor of 16: at L = 128 and log2 p = 256, log2\\|N(v)\\| has mean (L/2) log2(w/e^gamma) and SD ~ 10.5, so 256 sits at +5.1 SD for w = 16 and -0.2 SD for w = 29 | MEASURED | LIVE | NOTE |
 | M.fibre_degeneracy | D: 'both' and 'neither' have the same sum, so the 4 states of an antipodal pair collapse to 3 | PROVED | LIVE | COMMIT |
 | M.fibre_is_constant_weight | the fibre IS a constant-weight code, and the packing bound IS its Johnson bound | PROVED | LIVE | COMMIT |
+| M.folded_times_squarefree | splitting T into fully-paired cells P and unpaired points U, \\|T\\| = 2\\|P\\| + \\|U\\|:   E_T(z) = prod_{a in P} (1 - zeta^{2a} z^2) * prod_{u in U} (1 + zeta^u z)   -- A FOLDED PART TIMES A SQUARE-FREE PART | PROVED | LIVE | NOTE |
 | M.graham_sloane_window | Graham-Sloane pins the packing problem to a 3-bit window; the combinatorial route is short by 108.6 bits | PROVED | LIVE | COMMIT |
 | M.instance_density | the base-rank instance has density  128 log2(3) / 256 = 0.79 < 0.9408,  so it is LOW-DENSITY SUBSET SUM, decided by lattice reduction in dimension 128 | PROVED | LIVE | NOTE |
 | M.log_D | log2 D = n(1/2 - (1/4)log2 3) - (1/2)log2(pi n/4) + 1 ~ 0.1038 n | PROVED | LIVE | COMMIT |
@@ -1432,7 +1439,7 @@
 | Q.keystone | Bound \\|F_j\\| for ODD j -- the combinatorial residue of the safety half. Splits into exactly two missing inequalities, K1 and K2. | the safety half, domain-only and prime-free |
 | Q.which_floor_assumption_failed | The base constant's lower bound 0.82 was 'proved-modulo' something, and the exact value 0.7925 is below it. Which of the floor's assumptions failed -- and does anything else in the chain rest on the same one? |  |
 
-**Not read yet** — 5566 mention(s) of 'crystal' across 918 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 5552 mention(s) of 'crystal' across 916 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1455,7 +1462,7 @@
 - **NOT** a list-decoding radius, and not the Johnson radius: it is the radius at which many bad challenges FORCE correlated agreement
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
 - kin: O.delta_star.LD — separation: the two Grand Challenges have DIFFERENT answers, exactly one rung apart (R142). delta_star here is the MCA/capacity sense; the list-decoding sense is a different, larger radius.
-- **50 live · 1 closed · 15 step(s) · 0 bridge(s) · 7 review(s) · 3 question(s)**
+- **52 live · 1 closed · 15 step(s) · 0 bridge(s) · 7 review(s) · 3 question(s)**
 
 **Live**
 
@@ -1485,6 +1492,8 @@
 | K.coding.two_sidedness_is_one_ball_count | Because the certificate map is an isometry and both metrics are ultrametric, covering numbers are exact partitions -- so safety and attack stop being two proofs. Two-sidedness collapses into one ball count. | PROVED | LIVE | NOTE |
 | K.coding.universal_half_is_linear_geometry | The whole universal half is one sentence of linear geometry: a syndrome line either lies in a codimension-2 subspace, which IS correlated agreement, or meets almost none of them. delta* is the first codimension a line can miss. | PROVED | LIVE | COMMIT |
 | K.method.a_commit_said_retracted_while_it_banked | Two commits in this range are titled 'r524 retracted' and 'r254 retracted' while their diffs APPEND the R524 construction and say 'Banked (R524, e1d21443) -- the attack half is now two monomials'. The commit message and the commit's content say opposite things. | PROVED | LIVE | NOTE |
+| K.method.backwards_systematization_is_prior_art | This corpus's method was run once before, in this repository, on a 22-commit window: walked newest-first, a later statement always wins, survivors restated in current form, the rest filed in a supersession ledger and never quoted forward. Its stated rationale was that supersession recorded only in prose does not propagate. | PROVED | LIVE | NOTE |
+| K.method.prose_supersession_does_not_propagate | The audit that prompted the backwards pass found a CORRECTED CONSTANT still living in six paper-facing files. That happens when supersession is recorded only in prose; the fix adopted was to make it a table. | PROVED | LIVE | NOTE |
 | K.method.the_paper_spine_carries_no_history | The document the paper is written from carries NO HISTORY by design -- no supersessions, no retractions, no dead ends, no revision log. The ledger of record is a different file, and the ten-line distillation is a third. | PROVED | LIVE | NOTE |
 | K.method.the_rules_that_worked | Four working rules are recorded as having produced the mechanisms: identities never estimates; prove at the edge and telescope; when something looks ugly the elementary explanation exists at the horizon; falsify eagerly. Every dead end in the session became the next round's mechanism. | PROVED | LIVE | NOTE |
 | K.programme.state | The attack side is finished and unconditional at every rate; the safety side is reduced to a domain-only characteristic-zero count and one NP lattice question. Nothing else is open, and the prize is not proved. | DERIV | LIVE | NOTE |
@@ -2224,7 +2233,7 @@
 
 - **of** ['F'] → a probability; 2^-128 in the application
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **16 live · 1 closed · 8 step(s) · 0 bridge(s) · 6 review(s) · 0 question(s)**
+- **17 live · 1 closed · 8 step(s) · 0 bridge(s) · 6 review(s) · 0 question(s)**
 
 **Live**
 
@@ -2246,6 +2255,7 @@
 | M.powers_cost_log_l | using one challenge and its POWERS, rather than l independent challenges, costs up to log2(l) bits of soundness;   the safety margin at delta* is 14.6 - log2(l), not 14.6 | PROVED | LIVE | NOTE |
 | M.pushdown | eps = w^{h/2} makes the Boolean ring an EXACT COMPLEX (eps^2 = 0, ker = im), so the kill is a cokernel class and pushing it down the fold is sound in one line;   depth spectrum {1:16, 2:64, 4:576} | THM | LIVE | NOTE |
 | M.safety_is_no_mixture | \\|Bad\\| <= sum_t \\|F^{(t)}\\| / fibre(t) <= eps* \\|field\\| | DERIV | LIVE | NOTE |
+| M.theta_ratio | X + log2(1 + Theta) <= A,   Theta = sum_{t >= 1} Xi_t / Xi_0   -- a RATIO, not a difference | PROVED | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
 
@@ -3383,7 +3393,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 - **NOT** NOT the rung and NOT the mass -- a stratum is a class of CONFIGURATIONS, and the two 2-adic residuals G1 and G2 are named by stratum, not by parameter
 - definition: `WORKING` at `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
 - kin: O.T, O.antipodal_deficiency
-- **9 live · 1 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 2 question(s)**
+- **11 live · 1 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 2 question(s)**
 
 **Live**
 
@@ -3398,6 +3408,8 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | M.pure_fibre_dichotomy | v(e_1(S)) = h/2   <=>   S is a pure fibre set Pbar \\| (Pbar + h/2);   otherwise v(e_1) < h/2, the antipodal-law regime | PROVED | LIVE | NOTE |
 | M.safety_is_no_mixture | \\|Bad\\| <= sum_t \\|F^{(t)}\\| / fibre(t) <= eps* \\|field\\| | DERIV | LIVE | NOTE |
 | M.telescoping_unique_decoding | for T != T' m-subsets of mu_n and F a coefficient readout with alive bits:  F(T) != F(T')  UNLESS the pair lies in the FAILURE GROUPOID generated by (i) grain -- the domain's rotations and the flip -- and (ii) strata identifications, which re-book by (a,u) -> (a+u)/2^tau | DERIV | LIVE | NOTE |
+| M.theta_first_stratum | log2( Xi_1 / Xi_0 ) = -(n/4) H(rho) + 2 log2(rho n) - 1/2 + o(1) | PROVED | LIVE | NOTE |
+| M.theta_ratio | X + log2(1 + Theta) <= A,   Theta = sum_{t >= 1} Xi_t / Xi_0   -- a RATIO, not a difference | PROVED | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
 
@@ -3428,7 +3440,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 |---|---|
 | the Mersenne-pinning theorem: false as stated, but its refutation is also suspect | re-run the verification with the depths tested JOINTLY on the 128 nodes at (8,13) and (13,8). If they survive, the theorem stands and its refutation is the error; if they do not, the refutation stands and the diagnosis needs replacing |
 
-**Not read yet** — 1950 mention(s) of 'strata of the census (deep, shallow, odd-odd, full-like)', 'stratum' across 562 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1946 mention(s) of 'strata of the census (deep, shallow, odd-odd, full-like)', 'stratum' across 561 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -4205,7 +4217,7 @@ an exhaustive census is evidence for a conjecture only up to the mass it can hol
 
 the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box
 
-- **20 live · 1 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **21 live · 1 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -4216,6 +4228,7 @@ the shape every register of the field question shares: not proving hardness, but
 | K.coding.safety3_and_tiv_are_one_integer | Safety(3) and TIV are the same integer read at two primes: safety is a condition on the Witt components at 2, TIV the same object at an odd prime, and the certificate is the per-shape, per-conductor check that p does not divide N(e_3(T)/2). | DERIV | LIVE | NOTE |
 | K.coding.safety3_bypasses_the_open_links | Safety(3) is proved, and G1, G2, the completeness link and (MK) on mixed members are not solved but BYPASSED: the mass bound leaves them only finitely many masses to defend and they have none. | PROVED | LIVE | NOTE |
 | K.coding.the_carry_of_the_sum_escapes_the_span | The mechanism, stated generally: an operator built from a set cannot have its own Euler-carry inside the image of its sub-words. Safety(3) is exactly that, as one congruence mod 4 -- the no-self-halving law. | DERIV | LIVE | NOTE |
+| K.coding.the_census_is_tight_not_a_bound | The crystal is not a bound to be improved: it is an EXACTLY REALISED count, because that many configurations genuinely de-cohere. So no argument can reduce the census, and the entire remaining question is the multiplicative excess over stratum zero. | PROVED | LIVE | NOTE |
 | K.coding.the_certificate_map_expands | The certificate map sends about 2^124 configurations into a field of 2^255 elements, so NOTHING FORCES A SINGLE COLLISION -- where collisions exist they are structural, and where the structure runs out there are none. A hash compresses and its collisions are forced; this map expands. | PROVED | LIVE | NOTE |
 | K.coding.the_load_path_shrank | The rethink removes four things from the load path: the gamma-side (explanation, not dependency), the classification (binding needs only one branch empty), multisets, and every ring beyond the two-digit one. The protocol is one theorem factoring through the exit. | DERIV | LIVE | NOTE |
 | K.coding.the_route_is_assumption_free_by_repeated_choice | The chain is unconditional throughout and incomplete at the membrane: the statement is information-theoretic by nature, the route is assumption-free BY REPEATED CHOICE (three conditional paths retired), and the binding would be unconditional -- collisions beyond the listed units do not exist, rather than being hard to find. | PROVED | LIVE | NOTE |
@@ -4701,7 +4714,7 @@ the optimisation whose extremal configuration the crystal is conjectured to be, 
 
 reading the census as (n/2)H(delta) with a Stirling correction, which makes domain size, soundness and field size commensurable in bits
 
-- **5 live · 0 closed · 11 step(s) · 0 bridge(s) · 2 review(s) · 0 question(s)**
+- **6 live · 0 closed · 11 step(s) · 0 bridge(s) · 2 review(s) · 0 question(s)**
 
 **Live**
 
@@ -4711,6 +4724,7 @@ reading the census as (n/2)H(delta) with a Stirling correction, which makes doma
 | K.coding.octave_explains_the_parameters | eps* = 2^-128 over a field below 2^256 is exactly the ratio that makes the undecided band one octave wide, hence exactly one undecided dyadic instance. The parameter choice is explained without reference to any prime. | PROVED | LIVE | COMMIT |
 | K.coding.problem_collapses_to_one_point | The budget equation collapses the open problem to a single instance, (n, rho) = (256, 1/2): everything below is provably clean, everything above provably unsafe, and rungs cannot buy back a dirty prime because the rung is quadratic and worth ~0.02 bits at the answer point. | DERIV | LIVE | COMMIT |
 | K.coding.rung2_census_only | X is the rung-2 census ONLY: at rung a there are a-1 conditions, not all odd, and above the ceiling the capacity moves to a larger rung whose census the program has never computed. That is exactly why Johnson, a rung-Theta(n) theorem, is untouched. | PROVED | LIVE | COMMIT |
+| K.coding.the_census_is_tight_not_a_bound | The crystal is not a bound to be improved: it is an EXACTLY REALISED count, because that many configurations genuinely de-cohere. So no argument can reduce the census, and the entire remaining question is the multiplicative excess over stratum zero. | PROVED | LIVE | NOTE |
 | K.coding.three_published_deficits_compete_with_s9 | Three published closed forms compete with s9's deficit and none is in THE_PROOF.md: [CS25] Claim 1, [DG25] eq. (3), and [ABF26] Table 9. s9's a*/n ~ H/A is RATE-INDEPENDENT and two of the three are not, which is visible at a glance and should be addressed head-on. | PROVED | LIVE | NOTE |
 
 **Derivation steps**
@@ -6162,7 +6176,7 @@ the pencils whose bad set is read off a single symmetric function of the complem
 
 an explicit check that a borrowed name denotes the same object; three things called 'norm residue' turned out to be three distinct objects
 
-- **37 live · 1 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **40 live · 1 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -6196,6 +6210,7 @@ an explicit check that a borrowed name denotes the same object; three things cal
 | K.coding.the_protocol_dictionary | Every private term has a standard one: configuration is the error support and its locator, family is the consistent agreement sets, certificate is the FORCED BATCHING COEFFICIENT gamma, image is the bad set of [ABF26] Def 4.3, fibre is gamma's multiplicity, rung is the gap to capacity in coordinates, and cell is a fibre of the FRI fold. | PROVED | LIVE | NOTE |
 | K.coding.the_two_sixteens_are_different | Two different 16s were being conflated: the degree-driven 2^{j+1} from the ANF ladder and the hypothesis-driven 4x4 from the exchange rule. They coincide only at j = 3, and nothing about 16 is special. | DERIV | LIVE | NOTE |
 | K.coding.three_convention_hazards | Three conventions have each produced a documented bug -- the wrap sign (twice), level orientation, and transform direction -- so the normative document fixes all three and BANS the word 'horizon', which had been used in at least four incompatible senses. | PROVED | LIVE | NOTE |
+| K.coding.three_names_for_the_unpaired_part | The ternary ideal vector, the carry word, and the attack theorem's ternary vector are ONE OBJECT: the unpaired part U of the configuration. Three lanes named the same support three times before the identification was made. | PROVED | LIVE | NOTE |
 | K.coding.three_statements_are_one_equation | The operator collapse, the exit statement and the elementary form are one equation, verified as a single object from three sides -- so the chain's three vocabularies are three readings rather than three results. | DERIV | LIVE | NOTE |
 | K.coding.two_coordinate_systems_are_one_equation | The corpus's two coordinate systems -- parity halves and the antipodal fold -- are one equation: the fold equation is Newton's identity for the core, and its odd part is exactly the proportionality of the core's parity halves. | PROVED | LIVE | NOTE |
 | K.coding.two_load_bearing_papers_were_lying_unread | Two load-bearing papers were sitting undigested in refs/: [GYXK26], the constructive converse of [GCXK25], absent from LANDING.md; and the moment-subset-sum paper, which is [ABF26] Def C.3's useful-family condition under a third name. Both were found by sweeping the local shelf, not by searching outward. | PROVED | LIVE | NOTE |
@@ -6203,6 +6218,8 @@ an explicit check that a borrowed name denotes the same object; three things cal
 | K.combinatorics.one_transform_not_several | The corpus's ruler, its Pascal-Lucas machinery, the rung equations read as up-set parities, and 'every readout is the unitriangular binomial transform' are ONE transform, and it is the Boolean one -- there is no QFT in characteristic two to be had. | PROVED | LIVE | NOTE |
 | K.lattice.three_objects_are_called_the_weight_floor | THREE different statements are called the weight floor: the LIVE ideal-lattice minimum w >= p^{2/d} (16 at deployed parameters), the REFUTED odd-tower ambiguity threshold, and the EFFECTIVE floor w ~ 29 where the accident mass actually sits. The first two share only the phrase; the third refines the first by nearly a factor of two. | PROVED | LIVE | NOTE |
 | K.method.a_commit_said_retracted_while_it_banked | Two commits in this range are titled 'r524 retracted' and 'r254 retracted' while their diffs APPEND the R524 construction and say 'Banked (R524, e1d21443) -- the attack half is now two monomials'. The commit message and the commit's content say opposite things. | PROVED | LIVE | NOTE |
+| K.method.a_retraction_that_did_not_propagate | A census figure survived three rounds after its basis was retracted, because a later round silently re-imported the RETRACTED flip lemma through a numerical identity. The audit that found it names the mechanism directly: a retraction that did not propagate is how the superseded figure survived. | PROVED | LIVE | NOTE |
+| K.method.backwards_systematization_is_prior_art | This corpus's method was run once before, in this repository, on a 22-commit window: walked newest-first, a later statement always wins, survivors restated in current form, the rest filed in a supersession ledger and never quoted forward. Its stated rationale was that supersession recorded only in prose does not propagate. | PROVED | LIVE | NOTE |
 | K.method.norm_residue_is_a_naming_collision | 'Norm residue' names three distinct objects here -- the Bloch-Kato norm residue isomorphism, the campaign's C1, and a third -- and they are NOT the same thing. The naming guard exists because the collision was live. | PROVED | LIVE | COMMIT |
 | K.method.the_paper_spine_carries_no_history | The document the paper is written from carries NO HISTORY by design -- no supersessions, no retractions, no dead ends, no revision log. The ledger of record is a different file, and the ten-line distillation is a third. | PROVED | LIVE | NOTE |
 
@@ -6913,7 +6930,7 @@ the physical reading: paucity of resonant triples for free particles with quadra
 
 keeping retractions as a numbered standing list rather than as edits, so the count of what was withdrawn is itself visible
 
-- **37 live · 3 closed · 0 step(s) · 0 bridge(s) · 1 review(s) · 0 question(s)**
+- **40 live · 3 closed · 0 step(s) · 0 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
@@ -6954,7 +6971,10 @@ keeping retractions as a numbered standing list rather than as edits, so the cou
 | K.combinatorics.census_evidence_is_capped_by_mass | An exhaustive census is evidence for a conjecture only up to the mass it can hold. Both prime-3 refutations were invisible to the census supporting them for exactly that reason, so any successor conjecture should be stated with the mass its evidence reaches. | PROVED | LIVE | NOTE |
 | K.lattice.three_objects_are_called_the_weight_floor | THREE different statements are called the weight floor: the LIVE ideal-lattice minimum w >= p^{2/d} (16 at deployed parameters), the REFUTED odd-tower ambiguity threshold, and the EFFECTIVE floor w ~ 29 where the accident mass actually sits. The first two share only the phrase; the third refines the first by nearly a factor of two. | PROVED | LIVE | NOTE |
 | K.method.a_commit_said_retracted_while_it_banked | Two commits in this range are titled 'r524 retracted' and 'r254 retracted' while their diffs APPEND the R524 construction and say 'Banked (R524, e1d21443) -- the attack half is now two monomials'. The commit message and the commit's content say opposite things. | PROVED | LIVE | NOTE |
+| K.method.a_retraction_that_did_not_propagate | A census figure survived three rounds after its basis was retracted, because a later round silently re-imported the RETRACTED flip lemma through a numerical identity. The audit that found it names the mechanism directly: a retraction that did not propagate is how the superseded figure survived. | PROVED | LIVE | NOTE |
+| K.method.backwards_systematization_is_prior_art | This corpus's method was run once before, in this repository, on a 22-commit window: walked newest-first, a later statement always wins, survivors restated in current form, the rest filed in a supersession ledger and never quoted forward. Its stated rationale was that supersession recorded only in prose does not propagate. | PROVED | LIVE | NOTE |
 | K.method.identities_survive_mechanisms_die | The programme's own meta-law, stated after a twelve-item retraction ledger: IDENTITIES SURVIVE, MECHANISMS DIE. Exact relations keep their value across reversals; the explanatory stories built on them do not. | PROVED | LIVE | COMMIT |
+| K.method.prose_supersession_does_not_propagate | The audit that prompted the backwards pass found a CORRECTED CONSTANT still living in six paper-facing files. That happens when supersession is recorded only in prose; the fix adopted was to make it a table. | PROVED | LIVE | NOTE |
 | K.method.the_paper_spine_carries_no_history | The document the paper is written from carries NO HISTORY by design -- no supersessions, no retractions, no dead ends, no revision log. The ledger of record is a different file, and the ten-line distillation is a third. | PROVED | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*

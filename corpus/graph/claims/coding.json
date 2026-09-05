@@ -5011,6 +5011,43 @@
   "status": "PROVED",
   "verified_how": "[P] R525, and the argument uses no smoothness, so it applies to every pair"
  },
+ "K.coding.the_census_is_tight_not_a_bound": {
+  "concepts": [
+   "C.certify_absence",
+   "C.entropy_census"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.theta_ratio"
+   },
+   {
+    "kind": "about",
+    "to": "M.crystal_count"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "retires every attempt to sharpen the census, and redirects the same effort onto the one quantity that can still move",
+  "provenance": [
+   {
+    "anchor": "de-cohere.** The crystal is not a bound to be improved; it is an exactly realised count.",
+    "commit": "5940b46d",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND429_20260820.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The crystal is not a bound to be improved: it is an EXACTLY REALISED count, because that many configurations genuinely de-cohere. So no argument can reduce the census, and the entire remaining question is the multiplicative excess over stratum zero.",
+  "status": "PROVED",
+  "verified_how": "[P] R429-F; the resulting allowance matches the reduction's own stated requirement to four decimal places"
+ },
  "K.coding.the_certificate_map_expands": {
   "concepts": [
    "C.certify_absence",
@@ -6825,6 +6862,42 @@
   "status": "MEASURED",
   "verified_how": "section 61 and section 64; harness o026ba_prime_choice.py"
  },
+ "K.coding.three_names_for_the_unpaired_part": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.folded_times_squarefree"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.safety3_and_tiv_are_one_integer"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "payoff": "the corpus's signature error, caught inside the repository itself -- and once identified, the Keystone becomes a single question about one factorisation",
+  "provenance": [
+   {
+    "anchor": "**TIV, 427-A's carry word, and Theorem A's ternary vector are one object.**",
+    "commit": "5940b46d",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND429_20260820.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The ternary ideal vector, the carry word, and the attack theorem's ternary vector are ONE OBJECT: the unpaired part U of the configuration. Three lanes named the same support three times before the identification was made.",
+  "status": "PROVED",
+  "verified_how": "[P] R429-G, by exhibiting the factorisation in which all three are the same support"
+ },
  "K.coding.three_proved_results_never_used": {
   "concepts": [
    "C.absence_taxonomy",
@@ -7518,6 +7591,43 @@
   "status": "PROVED",
   "verified_how": "both commits' diffs read; the appended text names the banking commit and states the result as live"
  },
+ "K.method.a_retraction_that_did_not_propagate": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.method.prose_supersession_does_not_propagate"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.four_claims_retracted_in_one_session"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.crystal",
+  "payoff": "the single most precise statement in this repository of what the corpus is for -- a retraction is not finished when it is written, only when everything resting on it has been re-checked",
+  "provenance": [
+   {
+    "anchor": "A retraction that did not propagate is how #1 survived",
+    "commit": "6ee32b7",
+    "date": "2026-08-20",
+    "file": "notes/SYSTEMATIZATION_410_430.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A census figure survived three rounds after its basis was retracted, because a later round silently re-imported the RETRACTED flip lemma through a numerical identity. The audit that found it names the mechanism directly: a retraction that did not propagate is how the superseded figure survived.",
+  "status": "PROVED",
+  "verified_how": "[L] the audit's finding F2, quoted with the numerical identity through which the re-import happened"
+ },
  "K.method.absence_is_graded_not_binary": {
   "concepts": [
    "C.absence_taxonomy"
@@ -7548,6 +7658,39 @@
   "statement": "The earlier programme graded absence into ten kinds with attested exemplars -- refuted, not-posable, refused at typing, not invoked, not supplied -- so that 'we do not have it' is never one undifferentiated verdict.",
   "status": "PROVED",
   "verified_how": "R261 (harith track) banks the taxonomy closed at ten grades with six discrimination tests"
+ },
+ "K.method.backwards_systematization_is_prior_art": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.method.the_paper_spine_carries_no_history"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.delta_star",
+  "payoff": "the method is not imported: the repository derived it from its own failure, and this corpus is that method run at the scale of the whole history",
+  "provenance": [
+   {
+    "anchor": "**Method: backwards.** The window is walked newest-first, and **a later statement always wins**.",
+    "commit": "6ee32b7",
+    "date": "2026-08-20",
+    "file": "notes/SYSTEMATIZATION_410_430.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "This corpus's method was run once before, in this repository, on a 22-commit window: walked newest-first, a later statement always wins, survivors restated in current form, the rest filed in a supersession ledger and never quoted forward. Its stated rationale was that supersession recorded only in prose does not propagate.",
+  "status": "PROVED",
+  "verified_how": "[L] the note states the method, the rationale, and the audit finding that produced it"
  },
  "K.method.discipline": {
   "concepts": [
@@ -7700,6 +7843,42 @@
   "statement": "The programme's own meta-law, stated after a twelve-item retraction ledger: IDENTITIES SURVIVE, MECHANISMS DIE. Exact relations keep their value across reversals; the explanatory stories built on them do not.",
   "status": "PROVED",
   "verified_how": "the post-retraction reassessment, written against a full ledger of 12 withdrawn items and the outcomes of four handoff ideas"
+ },
+ "K.method.prose_supersession_does_not_propagate": {
+  "concepts": [
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.method.backwards_systematization_is_prior_art"
+   },
+   {
+    "kind": "about",
+    "to": "K.method.the_paper_spine_carries_no_history"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.delta_star",
+  "payoff": "the measured cost of prose-only supersession, from this repository: one correction, six documents, and it was found by an audit rather than by reading",
+  "provenance": [
+   {
+    "anchor": "the window's own audit found a corrected constant still living in six paper-facing",
+    "commit": "6ee32b7",
+    "date": "2026-08-20",
+    "file": "notes/SYSTEMATIZATION_410_430.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The audit that prompted the backwards pass found a CORRECTED CONSTANT still living in six paper-facing files. That happens when supersession is recorded only in prose; the fix adopted was to make it a table.",
+  "status": "PROVED",
+  "verified_how": "[L] the count of six files is the note's own"
  },
  "K.method.the_paper_spine_carries_no_history": {
   "concepts": [

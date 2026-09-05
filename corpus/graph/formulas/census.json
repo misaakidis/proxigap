@@ -704,6 +704,39 @@
   },
   "verified_how": "the technique fires"
  },
+ "M.folded_times_squarefree": {
+  "area": "census",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.theta_ratio"
+   }
+  ],
+  "expr": "splitting T into fully-paired cells P and unpaired points U, |T| = 2|P| + |U|:   E_T(z) = prod_{a in P} (1 - zeta^{2a} z^2) * prod_{u in U} (1 + zeta^u z)   -- A FOLDED PART TIMES A SQUARE-FREE PART",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exact, not mod 2. U = the empty set is the crystal; U nonzero is the excess, and U is precisely the support of the ternary vector",
+  "kind": "IDENTITY",
+  "payoff": "the Keystone asks whether the square-free factor can conspire with the folded factor to cancel, and this factorisation is what makes that a single question",
+  "provenance": [
+   {
+    "anchor": "a folded part times a square-free part",
+    "commit": "5940b46d",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND429_20260820.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "TIV": "O.TIV",
+   "crystal": "O.crystal"
+  },
+  "verified_how": "[P] R429-G, exact"
+ },
  "M.four_ceilings": {
   "area": "census",
   "expr": "collapse n <= Q/H(1-rho); census n <= 2A/H(1-rho); attack n <= 4(A+1)/log2 3 (RATE-FREE, PROVED); cleanness (n/4)log2(n/4) < Q",
@@ -1349,6 +1382,87 @@
    }
   },
   "verified_how": "Corollary C.7, with the law documented exactly"
+ },
+ "M.theta_first_stratum": {
+  "area": "census",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.theta_ratio"
+   }
+  ],
+  "expr": "log2( Xi_1 / Xi_0 ) = -(n/4) H(rho) + 2 log2(rho n) - 1/2 + o(1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the first stratum's contribution to the excess ratio, computed rather than bounded",
+  "kind": "ASYMPTOTIC",
+  "payoff": "the leading term of Theta in closed form, so the excess question starts from a computed value rather than a bound",
+  "provenance": [
+   {
+    "anchor": "| `ACC.T1` | `log₂(Ξ₁/Ξ₀) = −(n/4)H(ρ) + 2log₂(ρn) − ½ + o(1)` | R430 (V.8) | proved |",
+    "commit": "6ee32b7",
+    "date": "2026-08-20",
+    "file": "notes/SYSTEMATIZATION_410_430.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "block length"
+   },
+   "rho": {
+    "range": "(0,1)",
+    "role": "rate"
+   },
+   "stratum": "O.stratum"
+  },
+  "verified_how": "[P] R430 (V.8)"
+ },
+ "M.theta_ratio": {
+  "area": "census",
+  "canonical": true,
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.budget"
+   },
+   {
+    "kind": "about",
+    "to": "M.dirt_bound"
+   }
+  ],
+  "expr": "X + log2(1 + Theta) <= A,   Theta = sum_{t >= 1} Xi_t / Xi_0   -- a RATIO, not a difference",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the census is TIGHT: no argument can reduce it below the crystal, because that many configurations genuinely de-cohere. So the only question is the EXCESS over stratum zero, and the allowance is multiplicative",
+  "kind": "INEQUALITY",
+  "payoff": "retires a whole line of attack: the census is not a bound to be improved, so effort belongs entirely on the excess ratio",
+  "provenance": [
+   {
+    "anchor": "| `ACC.RATIO` | `X + log₂(1 + Θ) ≤ A`, `Θ = Σ_{t≥1} Ξ_t/Ξ₀` — a **ratio**, not a difference | R429-F | proved |",
+    "commit": "6ee32b7",
+    "date": "2026-08-20",
+    "file": "notes/SYSTEMATIZATION_410_430.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A": {
+    "range": "A = log2(eps* |F|)",
+    "role": "the budget in bits"
+   },
+   "N_0": "O.N_0",
+   "eps_star": "O.eps_star",
+   "stratum": "O.stratum"
+  },
+  "verified_how": "[P] R429-F; the multiplicative allowance reproduces the reduction's own requirement to four decimal places"
  },
  "M.voloch_is_corvaja_zannier": {
   "area": "census",

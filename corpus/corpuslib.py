@@ -80,8 +80,12 @@ READ_DEPTH = ["COMMIT", "NOTE"]
 # eight zero-use entries were attached rather than merged. Nothing to
 # consolidate, so the raise is earned rather than assumed.
 BUDGETS = {"domains": 12, "regimes": 15, "objects": 80,
-           "concepts": 175, "formulas": 520}
-# Raised in gap-backfill batch 43, deliberately and for one reason: the external
+           "concepts": 175, "formulas": 560}
+# Raised again when the gap backfill closed (522 of 520 used): the same
+# reasoning applies to the chain lane, whose architecture -- the slack law,
+# the step theorem, the staircase, the transport isometry -- was entirely
+# unbanked and is not consolidatable into the engine lane it assembles.
+# Originally raised in gap-backfill batch 43, deliberately and for one reason: the external
 # literature lane is a SECOND population of closed forms.  A budget exists to
 # force consolidation of the programme's own formulas -- two names for one
 # mechanism is this corpus's signature failure -- but a published ceiling

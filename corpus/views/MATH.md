@@ -2313,6 +2313,17 @@ for every phase member,  fold(Q) not in im(fold(A))
   - [M.gamma_discharge] via C.fold
 - `c426586` SAFETY.md
 
+### `M.folded_times_squarefree`
+
+```
+splitting T into fully-paired cells P and unpaired points U, |T| = 2|P| + |U|:   E_T(z) = prod_{a in P} (1 - zeta^{2a} z^2) * prod_{u in U} (1 + zeta^u z)   -- A FOLDED PART TIMES A SQUARE-FREE PART
+```
+- IDENTITY, PROVED
+- holds when: exact, not mod 2. U = the empty set is the crystal; U nonzero is the excess, and U is precisely the support of the ternary vector
+- regimes: G.smooth
+- verified: [P] R429-G, exact
+- `5940b46d` notes/PRIZE_PROOF_ROUND429_20260820.md
+
 ### `M.forgery_compiler`
 
 ```
@@ -5782,6 +5793,28 @@ THE PINCER: darkness owes archimedean SPREAD, 2-adic CLUSTERING, and exact count
 - derivations: 1 path(s), **1 independent**
   - [M.inverse_set_identity] via C.reciprocity → [M.rung_split+M.reciprocity] via C.kronecker_endgame,C.reciprocity
 - `c426586` notes/PRIZE_PROOF_O026_20260902.md
+
+### `M.theta_first_stratum`
+
+```
+log2( Xi_1 / Xi_0 ) = -(n/4) H(rho) + 2 log2(rho n) - 1/2 + o(1)
+```
+- ASYMPTOTIC, PROVED
+- holds when: the first stratum's contribution to the excess ratio, computed rather than bounded
+- regimes: G.smooth
+- verified: [P] R430 (V.8)
+- `6ee32b7` notes/SYSTEMATIZATION_410_430.md
+
+### `M.theta_ratio`
+
+```
+X + log2(1 + Theta) <= A,   Theta = sum_{t >= 1} Xi_t / Xi_0   -- a RATIO, not a difference
+```
+- INEQUALITY, PROVED
+- holds when: the census is TIGHT: no argument can reduce it below the crystal, because that many configurations genuinely de-cohere. So the only question is the EXCESS over stratum zero, and the allowance is multiplicative
+- regimes: G.smooth
+- verified: [P] R429-F; the multiplicative allowance reproduces the reduction's own requirement to four decimal places
+- `6ee32b7` notes/SYSTEMATIZATION_410_430.md
 
 ### `M.third_generator`
 

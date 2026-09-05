@@ -224,7 +224,9 @@ Corpus merged onto the working branch; truncation removed and linted; `read`, `a
 `dossier` added; `DOSSIERS.md` generated. Exit test: `build.py --lint` at 0 problems with the
 truncation invariant live. **Met.**
 
-### P2 — the 714-commit gap, backwards, note-first
+### P2 — the 714-commit gap, backwards, note-first *(DONE — batches 20–51)*
+
+
 
 ~29 batches at the `PLAN.md` ceiling. Highest value in the repository and 0.0% swept: it is
 both the program's current position and the material the final paper is written from. Read
@@ -242,6 +244,46 @@ a claim about a formula (`PLAN.md` Part IIIc §1).
 near 1, the `read`/`anchor` tools have not changed the behaviour and the problem is not tooling.
 
 Exit test: watermark at `bdd0790`, 2026-08 and 2026-09 out of the sampling warning.
+
+**Result, measured.** 714 of 714 commits swept in 32 batches. The graph went from
+`{claims 174, formulas 449, objects 42, concepts 139, literature 14, closed 44}`
+to `{claims 260, formulas 522, objects 43, concepts 145, literature 68,
+questions 20, closed 48}`. Lint clean at 0 problems with `--anchors` at every
+batch bound.
+
+**What the backwards order actually bought** — five findings a forward sweep
+would have missed, each recorded with its node:
+
+1. `M.answer_point_general` — `δ* = 1 − ρ − a*/n` with `a*−1 = n/log₂|F|`. The
+   corpus held `δ* = (n−κ−2)/n`, i.e. `a* = 2`. Different numbers at `n = 2^20`.
+   Read newest-first, the general law arrives already knowing the instance, so
+   it was banked as a `generalizes` edge instead of a collision.
+2. `K.lattice.three_objects_are_called_the_weight_floor` — the third object is
+   dated **two days before** the note that established the first two. A forward
+   sweep banks the count of two and stops looking.
+3. `M.base_constant_bracket` (REFUTED) — a floor of `0.82`, "proved-modulo",
+   that the exact value `log₂3/2 = 0.79248` violates. The two numbers are six
+   rounds and two documents apart.
+4. `K.coding.gaps_are_not_local_properties` — [GG25] §5's obstruction, retracted
+   by its own §6. Forward, the obstruction is banked and the retraction never
+   met.
+5. `K.method.a_commit_said_retracted_while_it_banked` — two commits titled
+   "r524 retracted" whose diffs bank the attack. Gate 0 as a receipt rather than
+   an argument.
+
+**And two cross-lane confirmations**, both between nodes that do not cite each
+other: `M.instance_density`'s `0.79 < 0.9408` against
+`M.lit.low_density_threshold` (the literature entry that says both rounds
+compare against that number and neither cites it), and
+`K.coding.the_certificate_map_expands` against
+`K.lattice.the_sis_regime_is_inverted` — the same counting inversion, four days
+and two lanes apart.
+
+**The precedent.** `K.method.backwards_systematization_is_prior_art`: this method
+was run once before in this repository, on a 22-commit window, with the same
+rationale — *supersession recorded only in prose does not propagate* — after an
+audit found a corrected constant still living in six paper-facing files. This
+corpus is that method at the scale of the whole history.
 
 ### P3 — the Gate 0 repair sweep
 
