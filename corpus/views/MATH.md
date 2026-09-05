@@ -664,6 +664,19 @@ a*conj(b) = y^k,   k = sum(A) - sum(B) - 2,   a = e_1(A), b = e_1(B)
   - [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity
 - `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 
+### `M.flatness_bound`
+
+```
+||e_1(T)||_infty^2 <= 3|T| + 2,   on any exact zero
+```
+- INEQUALITY, PROVED
+- holds when: e_3(T) = 0. Excludes 85% of configurations at h = 64 and tightens with the conductor
+- regimes: G.smooth
+- verified: from the mean identity at the maximising embedding; harness o026bl_archimedean.py
+- derivations: 1 path(s), **1 independent**
+  - [M.mean_identity] via C.archimedean_growth
+- `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
+
 ### `M.fold_halves_the_pencil`
 
 ```
@@ -738,6 +751,19 @@ err_t = eps_mca(C_t, delta) + |Lambda(C_t^{=2}, delta)|/|F|
 - derivations: 1 path(s), **1 independent**
   - [M.eps_mca_alphabet_invariant] via C.correlated_agreement
 - `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
+
+### `M.fulllike_safety`
+
+```
+on p_2(U) = 0:  3 e_3(U) = sigma_3(e_1 U) + e_1(U)^3/2,  and with e_1(U) = (1+i)G,  e_3(U) = 0  <=>  sigma_3(G) = G^3  <=>  w(G) = 0   over Z
+```
+- EQUATION, PROVED
+- holds when: the full-like stratum p_2(U) = 0 (delta = 0), at every conductor, covering non-phase words too. sigma_3(G) = G^3 forces G^{3^{h/2}-1} = 1, so G is a root of unity, while a quarter-lift of n >= 2 points has exactly n non-zero coordinates in the basis {zeta^u}
+- regimes: G.smooth
+- verified: three lines over Z, plus a second archimedean proof at section 75; harness o026bk_fulllike_safety.py
+- derivations: 1 path(s), **1 independent**
+  - [M.newton_e3_criterion] via C.f9_leaf_collapse
+- `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
 
 ### `M.gamma_is_w_over_n`
 
@@ -858,6 +884,19 @@ e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T
 - regimes: G.general
 - verified: 377-B, a new char-0 theorem
 - `60ff500d` notes/PRIZE_PROOF_ROUND377_20260819.md
+
+### `M.halves_ge_3`
+
+```
+|A| >= 3  and  |B| >= 3,   for an exact zero at rung 3
+```
+- INEQUALITY, PROVED
+- holds when: e_3(T) = 0 at minimal conductor, T = 2A | (2B+1). This is where the mass-6 floor comes from
+- regimes: G.smooth
+- verified: section 75(e), from the archimedean instrument; harness o026bl_archimedean.py
+- derivations: 1 path(s), **1 independent**
+  - [M.mean_identity] via C.archimedean_growth,C.pair_free
+- `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
 
 ### `M.hard_cap`
 
@@ -1042,6 +1081,17 @@ the finite branch of Larsen is excluded, so G_geom(F_j) >= SL_2
 - verified: A2 completed
 - `b4ba1049` notes/a2_finite_branch.md
 
+### `M.leaf_theorems`
+
+```
+a quarter-lift occupying at most three residue classes mod h/4 is never Teichmuller
+```
+- EQUATION, PROVED
+- holds when: every conductor; proved by a finite F9 check plus an induction through the halving criterion. At h = 32 the counterexamples to the general statement need at least 7 of the 8 leaves
+- regimes: G.smooth
+- verified: finite F9 check and an induction; harness o026bi_teichmuller_refuted.py
+- `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
+
 ### `M.log_D`
 
 ```
@@ -1076,8 +1126,9 @@ n <= 2 + 3*sqrt(delta),   equivalently (n-2)^2 <= 9*delta;   and since delta <= 
 - holds when: e_3(T) = 0 for a pair-free T with |T| = n; delta = D_1/2 = the number of shadow points whose antipode is missing. delta = 0 returns the section-73 case
 - regimes: G.smooth
 - verified: summed Newton inequality: multiply by F(c) BEFORE summing, then Parseval twice, power mean and Cauchy-Schwarz; harness experiments/o026bn_mass_bound.py
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.newton_e3_criterion] via C.archimedean_growth → [M.growth_inequality+M.parseval_hierarchy] via C.archimedean_growth
+  - [M.two_orbits] via C.archimedean_growth
 - `500003c` notes/PRIZE_PROOF_O026_20260902.md
 - `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 
@@ -1090,6 +1141,8 @@ n <= 2 + 3*sqrt(delta),   equivalently (n-2)^2 <= 9*delta;   and since delta <= 
 - holds when: e_3(T) = 0, T pair-free, delta the number of shadow points whose antipode is missing. The h-dependence made it vacuous on the shallow stratum
 - regimes: G.smooth
 - verified: proved as stated at section 76; superseded one commit later, not refuted -- it is the same inequality with a worse constant
+- derivations: 1 path(s), **1 independent**
+  - [M.newton_e3_criterion+M.two_orbits+M.parseval_hierarchy] via C.archimedean_growth
 - `44d971d` notes/PRIZE_PROOF_O026_20260902.md
 
 ### `M.mass_is_6_or_10`
@@ -1101,8 +1154,10 @@ n in {6, 10}
 - holds when: e_3(T) = 0 at minimal conductor. n = 3 mod 4 excluded because the constant digit of e_3 is C(n,3); n = 0 mod 4 excluded because then E = 1 + e_2 is a unit and v(e_3) = v(e_1) < inf; |A| = |B| mod 2 forces n even; |A|,|B| >= 3 gives n >= 6; and n <= 12
 - regimes: G.smooth
 - verified: the mod-2 mass law plus the mass bound; harness o026bo_mass_ten.py
-- derivations: 1 path(s), **1 independent**
+- derivations: 3 path(s), **1 independent**
   - [M.newton_e3_criterion] via C.archimedean_growth → [M.growth_inequality+M.parseval_hierarchy] via C.archimedean_growth → [M.rung_split] via C.pair_free → [M.mass_bound+M.digit1_law+M.theorem_A_halves] via C.pair_free,C.lucas
+  - [M.two_orbits] via C.archimedean_growth → [M.rung_split] via C.pair_free → [M.mass_bound+M.digit1_law+M.theorem_A_halves] via C.pair_free,C.lucas
+  - [M.mean_identity] via C.archimedean_growth,C.pair_free → [M.halves_ge_3] via C.pair_free
 - `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 
 ### `M.max_class_law`
@@ -1126,6 +1181,17 @@ the Grand MCA answer holds unconditionally for all but a 2^-101.7 fraction of ad
 - regimes: G.smooth
 - verified: Theorem 143-A
 - `6bef1bea` THE_ANSWERS.md
+
+### `M.mean_identity`
+
+```
+(1/h) * sum_tau |e_1(T)|_tau^2 = |T|,  exactly
+```
+- IDENTITY, PROVED
+- holds when: T any subset of mu_{2h}; the sum is over the h odd embeddings. This is Parseval for the indicator of T, and it is the entry point of every archimedean argument in the safety half
+- regimes: G.smooth
+- verified: exact; harness experiments/o026bl_archimedean.py
+- `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
 
 ### `M.melting_curve`
 
@@ -1584,6 +1650,19 @@ Conj:SA is a LARGE-VALUES estimate for the quadratic Weyl sum over mu_n
   - [M.sa_incidence] via C.incidence
 - `0ea7dac5` notes/THE_LARGE_VALUES_REFORMULATION.md
 
+### `M.safety2`
+
+```
+e_2(T) != 0   for every T with |T| >= 2
+```
+- INEQUALITY, PROVED
+- holds when: T a subset of mu_{2h}, |T| >= 2. Safety at rung 2, unconditional in h
+- regimes: G.smooth
+- verified: one line from the mean identity; harness o026bl_archimedean.py
+- derivations: 1 path(s), **1 independent**
+  - [M.mean_identity] via C.archimedean_growth
+- `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
+
 ### `M.safety3`
 
 ```
@@ -1593,8 +1672,10 @@ e_3(T) != 0   for every pair-free T subset Z/2h with |T| >= 3,  h = 2^m >= 4
 - holds when: h = 2^m >= 4, zeta = zeta_{2h}, T pair-free (no two elements h apart), |T| >= 3. Equivalently: no antipode-free subset of a smooth domain mu_{2h} of size >= 3 is a Newton eigenvector of zeta -> zeta^3. The prize's other half is not addressed
 - regimes: G.smooth
 - verified: proved in three steps (mass <= 12, mass in {6,10}, six splits killed); harnesses experiments/o026bn_mass_bound.py, o026bo_mass_ten.py, o026bp_safety3.py all pass
-- derivations: 1 path(s), **1 independent**
+- derivations: 3 path(s), **1 independent**
   - [M.newton_e3_criterion] via C.archimedean_growth → [M.growth_inequality+M.parseval_hierarchy] via C.archimedean_growth → [M.rung_split] via C.pair_free → [M.mass_bound+M.digit1_law+M.theorem_A_halves] via C.pair_free,C.lucas → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity → [M.five_five_relation+M.newton_e3_criterion] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field → [M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction] via C.kronecker_endgame,C.pair_free
+  - [M.two_orbits] via C.archimedean_growth → [M.rung_split] via C.pair_free → [M.mass_bound+M.digit1_law+M.theorem_A_halves] via C.pair_free,C.lucas → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity → [M.five_five_relation+M.newton_e3_criterion] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field → [M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction] via C.kronecker_endgame,C.pair_free
+  - [M.mean_identity] via C.archimedean_growth,C.pair_free → [M.halves_ge_3] via C.pair_free → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity → [M.five_five_relation+M.newton_e3_criterion] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field → [M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction] via C.kronecker_endgame,C.pair_free
 - `501df72` notes/PRIZE_PROOF_O026_20260902.md
 - `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 
@@ -1750,6 +1831,17 @@ e_2(B)*y^{-m} = rho + sum_{i<j} (y^{+-g_ij} + y^{+-d_ij}),  no exponent 0 or h/2
   - [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame
 - `500003c` notes/PRIZE_PROOF_O026_20260902.md
 
+### `M.teichmuller_avoidance` — **REFUTED**
+
+```
+a quarter-lift of n >= 2 points is never Teichmuller mod p_3^2      [FALSE]
+```
+- EQUATION, CONJ
+- holds when: believed at every conductor; in fact false from h = 32 onward
+- regimes: G.smooth
+- verified: supported by an exhaustive h <= 16 census, 0 of 390,592; refuted by explicit counterexample in o026bi_teichmuller_refuted.py
+- `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
+
 ### `M.theorem_A_halves`
 
 ```
@@ -1775,6 +1867,17 @@ e_2(B)*y^{-m} = rho + sum_{i<j} (y^{+-g_ij} + y^{+-d_ij}),  no exponent 0 or h/2
 - derivations: 1 path(s), **1 independent**
   - [M.inverse_set_identity] via C.reciprocity → [M.rung_split+M.reciprocity] via C.kronecker_endgame,C.reciprocity
 - `c426586` notes/PRIZE_PROOF_O026_20260902.md
+
+### `M.three_adic_unit_law` — **REFUTED**
+
+```
+every phase word has e_3 not in p_3      [FALSE]
+```
+- EQUATION, CONJ
+- holds when: believed at every conductor; in fact false from h = 64 onward
+- regimes: G.smooth
+- verified: exhaustively true to h = 32 (all 20,645,233,664 phase words); refuted at h = 64 by o026bj_three_adic_refuted.py
+- `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
 
 ### `M.total_ramification`
 
@@ -1813,6 +1916,17 @@ the tower carries exactly two functors: radial (the fold) and angular (Galois)
 - derivations: 1 path(s), **1 independent**
   - [M.bond_dimension_is_odd_part] via C.angular_radial
 - `987b8ec1` notes/PRIZE_PROOF_ROUND17_20260815.md
+
+### `M.two_orbits`
+
+```
+the odd c mod 2h form exactly two <3>-orbits, each of size h/2, each closed under c -> c + h;  their images mod h are disjoint sets of h/4 odd residues
+```
+- EQUATION, PROVED
+- holds when: h = 2^m; because 3^{h/4} = h + 1 mod 2h. This is what makes the summed argument work
+- regimes: G.smooth
+- verified: elementary from the order of 3 mod 2h
+- `44d971d` notes/PRIZE_PROOF_O026_20260902.md
 
 ### `M.two_primes`
 

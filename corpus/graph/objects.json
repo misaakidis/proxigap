@@ -513,6 +513,29 @@
    "returns": "a yes/no: does every pair-free T subset Z/2h with |T| >= j have e_j(T) != 0"
   }
  },
+ "O.shadow": {
+  "defined_at": {
+   "anchor": "the number of `s ∈ S` whose antipode `s + h/2` is **not** in `S`",
+   "commit": "44d971d",
+   "date": "2026-09-05",
+   "file": "notes/PRIZE_PROOF_O026_20260902.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.T",
+   "O.antipodal_deficiency"
+  ],
+  "name": "the shadow S = T mod h",
+  "separation": "delta = |S| - 2k counts the shadow points whose antipode is missing",
+  "signature": {
+   "NOT": "NOT the fold of T and NOT the core -- the shadow is a reduction of INDICES mod h, taken because omega^{2ct} depends only on t mod h",
+   "of": [
+    "T",
+    "h"
+   ],
+   "returns": "a subset of Z/h of size |T|, by pair-freeness; the image of the configuration one octave down"
+  }
+ },
  "O.witness": {
   "defined_at": {
    "anchor": "A set `S` of positions on which a word agrees exactly with some codeword",

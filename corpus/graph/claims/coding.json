@@ -177,6 +177,44 @@
   "status": "MEASURED",
   "verified_how": "measured over monomial pencils; the n=32 run landed at 480 against a predicted 471, validating the closed form for the true antipodal image 3280 = (3^8-1)/2"
  },
+ "K.coding.archimedean_triviality_retired": {
+  "concepts": [
+   "C.archimedean_growth"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.mean_identity"
+   },
+   {
+    "kind": "about",
+    "to": "M.flatness_bound"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "28d8f48",
+  "object": "O.safety",
+  "provenance": [
+   {
+    "anchor": "is retired",
+    "commit": "5f9e9d6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "statement": "The belief that archimedean bounds are trivial on the <3>-orbit is retired: the same orbit closure that makes the arithmetic route hard is what makes the growth argument work, and it yields safety at rung 2, a flatness bound and the mass-6 floor.",
+  "status": "DERIV",
+  "verified_how": "stated as retired in the synthesis, with the three section-75 results that retire it",
+  "why_closed": "section 75 proved three consequences of exactly the bounds section 60(c) had written off"
+ },
  "K.coding.attack_finished": {
   "concepts": [
    "C.correlated_agreement"
@@ -540,6 +578,39 @@
   "status": "DERIV",
   "verified_how": "LANDING_DIGITAL's explicit omission list, written as a re-founding",
   "why_closed": "Superseded wholesale by the digital re-founding. Sporadics dissolve into torsion (R405), cylinders are vote cylinders exactly and the gravity stratum dissolves (R398), and every census constant quoted from a retracted input goes with them. Recorded so ~10 rounds of machinery are not re-derived."
+ },
+ "K.coding.density_bound_decides_the_h64_families": {
+  "concepts": [
+   "C.archimedean_growth"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.mass_bound_76"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "upgrades the born bound at h = 64 from [M] to [P] on every mixed member of the constructible families",
+  "provenance": [
+   {
+    "anchor": "all 3808 non-lift members",
+    "commit": "44d971d",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The Fourier density bound alone -- no census, no digits, no computation on the member -- proves safety(3) for 100/60/56% of the phase shadows at h = 8/16/32 and for every one of the 3808 non-lift members of the constructible h = 64 families.",
+  "status": "PROVED",
+  "verified_how": "harness experiments/o026bm_fourier_density.py; the two lift families are the h = 32 census one octave up"
  },
  "K.coding.deployments_already_price_queries_at_capacity": {
   "concepts": [],
@@ -1445,6 +1516,39 @@
   "status": "THM",
   "verified_how": "Lean, module Filtration (R370); review round 5 corrected the docstring's '~127-bit pigeonhole room' to 2.3/3.4 bits"
  },
+ "K.coding.prime_choice_route_at_3_is_closed": {
+  "concepts": [
+   "C.three_adic_sieve",
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.three_adic_unit_law"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "provenance": [
+   {
+    "anchor": "every phase word has `e₃ ∉ 𝔭₃`",
+    "commit": "5f9e9d6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The prime-choice route at 3 is closed: it had been the one route to safety(3) with no strata, and the refutation of the 3-adic unit law shuts it at 3 and, by sigma_{-1}, at its conjugate too. Safety(3) itself is untouched -- both witnesses have e_3 nonzero.",
+  "status": "PROVED",
+  "verified_how": "the synthesis's own reckoning of what the two refutations cost"
+ },
  "K.coding.problem_collapses_to_one_point": {
   "concepts": [
    "C.entropy_census"
@@ -1757,6 +1861,90 @@
   "states": "M.expected_overlap",
   "status": "PROVED",
   "verified_how": "a negative theorem"
+ },
+ "K.coding.shallow_stratum_closed_at_h64": {
+  "concepts": [
+   "C.three_adic_sieve",
+   "C.meet_in_the_middle"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.safety3"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "5b590b5",
+    "file": "experiments/o026bj_three_adic_refuted.py",
+    "kind": "COMPUTATION",
+    "measures": "whether every phase word of the shallow stratum has e_3 outside p_3",
+    "null": "off the full-like stratum, where the 3-adic unit law is false at h = 64",
+    "scale": "h = 64, 16,777,216 words; extended to h = 128, 67,108,864 words",
+    "verdict": "clean at both conductors"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "null": "the same sweep off the full-like stratum, where the surviving conjecture is untested and the law is known to fail at h = 64 -- so a clean sweep here is the first direct evidence for it, not a tautology",
+  "object": "O.safety",
+  "provenance": [
+   {
+    "anchor": "so all `2^{|S|}` words of a shadow are decided from",
+    "commit": "5f9e9d6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "scale": "h = 64: 1024 mass-14 mixed shadows, 16,777,216 sign words (44 s); h = 128: 4096 shadows, 67,108,864 words (758 s)",
+  "standing": "LIVE",
+  "statement": "The pair + quarter-turn family IS the shallow stratum, and at h = 64 all 16,777,216 phase words of its 1024 mass-14 mixed shadows have e_3 outside p_3 -- so a G1 stratum is closed at h = 64 by a computation at the prime 3.",
+  "status": "MEASURED",
+  "verified_how": "harness o026bj_three_adic_refuted.py part (5), 44 s at h = 64; the h = 128 sweep finished clean in 758 s and is recorded as historical"
+ },
+ "K.coding.sieve_residue_empty_is_a_proof": {
+  "concepts": [
+   "C.three_adic_sieve",
+   "C.meet_in_the_middle"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.safety3"
+   },
+   {
+    "kind": "about",
+    "to": "M.fulllike_safety"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "turns a computation at the prime 3 into an unconditional statement over Z",
+  "provenance": [
+   {
+    "anchor": "`e₃ = 0 ⟹ e₃ ∈ 𝔭₃`",
+    "commit": "5f9e9d6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Because e_3 = 0 forces e_3 into p_3, a 3-adic non-vanishing sweep cuts the candidates for an integral zero -- and where the residue is empty that IS a proof of safety(3), which is how h <= 32 and the h = 64 shallow stratum were closed.",
+  "status": "PROVED",
+  "verified_how": "harness o026bj_three_adic_refuted.py part (5): all 16,777,216 phase words of the h = 64 shallow stratum have e_3 outside p_3, in 44 s"
  },
  "K.coding.terminal_chain_machine_checked": {
   "concepts": [],

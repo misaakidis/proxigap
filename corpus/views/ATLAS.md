@@ -102,16 +102,20 @@
 | M.carry_formula | e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2 | PROVED | LIVE |
 | M.digital_theorem | e_j(T) = C(m, j) mod q, for EVERY T | PROVED | LIVE |
 | M.duplication | <T, T~> = p * 2^{-64} exact;  the signed stratum is 0 | PROVED | LIVE |
+| M.flatness_bound | \\|\\|e_1(T)\\|\\|_infty^2 <= 3\\|T\\| + 2,   on any exact zero | PROVED | LIVE |
 | M.fold_halves_the_pencil | e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0] | PROVED | LIVE |
 | M.graeffe | the Pell norm IS the root-squaring (Graeffe) transform | PROVED | LIVE |
 | M.growth_inequality | F(c)^3 <= 3*F(c)*\\|P(c)\\| + 2*F(3c)   at every odd c,   F(c) = \\|f(omega^c)\\|,  P(c) = Phat(c mod h) on the shadow S = T mod h | PROVED | LIVE |
 | M.half_adder | h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r | PROVED | LIVE |
 | M.half_line_theorem | e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T | PROVED | LIVE |
+| M.halves_ge_3 | \\|A\\| >= 3  and  \\|B\\| >= 3,   for an exact zero at rung 3 | PROVED | LIVE |
 | M.inverse_set_identity | e_{m-i}(T) = e_m(T) * e_i(T^{-1}) | PROVED | LIVE |
 | M.ladder_levels | e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t | PROVED | LIVE |
+| M.leaf_theorems | a quarter-lift occupying at most three residue classes mod h/4 is never Teichmuller | PROVED | LIVE |
 | M.mass_bound | n <= 2 + 3*sqrt(delta),   equivalently (n-2)^2 <= 9*delta;   and since delta <= n,  n <= 12 | PROVED | LIVE |
 | M.mass_bound_76 | (\\|T\\|-2)^2 <= (9h/4)*delta      [SUPERSEDED: the factor h/4 is spurious] | DERIV | SUPERSEDED |
 | M.mass_is_6_or_10 | n in {6, 10} | PROVED | LIVE |
+| M.mean_identity | (1/h) * sum_tau \\|e_1(T)\\|_tau^2 = \\|T\\|,  exactly | PROVED | LIVE |
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE |
 | M.newton_e3_criterion | e_3(T) = 0  <=>  2*sigma_3(f) = f*(3*p_2 - f^2),   f = e_1(T) | PROVED | LIVE |
 | M.norm_vanishing | e(x) e(-x) = P(x^2) | PROVED | LIVE |
@@ -121,9 +125,12 @@
 | M.peeling | e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F) | PROVED | LIVE |
 | M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE |
 | M.rung_split | e_j(T) = (E_j) + zeta*(O_j),   T = 2A \\| (2B+1),  y = zeta^2;  (E_j) = sum_{r = j mod 2} y^{(j-r)/2} e_r(A) e_{j-r}(B),  (O_j) = sum_{r != j mod 2} y^{(j-r-1)/2} e_r(A) e_{j-r}(B) | PROVED | LIVE |
+| M.safety2 | e_2(T) != 0   for every T with \\|T\\| >= 2 | PROVED | LIVE |
 | M.safety3 | e_3(T) != 0   for every pair-free T subset Z/2h with \\|T\\| >= 3,  h = 2^m >= 4 | PROVED | LIVE |
+| M.teichmuller_avoidance | a quarter-lift of n >= 2 points is never Teichmuller mod p_3^2      [FALSE] | CONJ | REFUTED |
 | M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE |
 | M.theorem_B_splits | \\|A\\| = 3  =>  \\|B\\| not in {2j-2, 2j-4},   at every rung j | PROVED | LIVE |
+| M.three_adic_unit_law | every phase word has e_3 not in p_3      [FALSE] | CONJ | REFUTED |
 
 ## `O.TIV` — the ternary ideal vector question TIV(n, p)
 
@@ -359,10 +366,14 @@
 | M.digital_theorem | e_j(T) = C(m, j) mod q, for EVERY T | PROVED | LIVE |
 | M.engine | Ebar_j = sum_r C(m-r, j-r) h_r,  h_r = e_r({phi_c}^{mu_c}) | PROVED | LIVE |
 | M.five_five_relation | a*conj(b) = y^k,   k = sum(A) - sum(B) - 2,   a = e_1(A), b = e_1(B) | PROVED | LIVE |
+| M.flatness_bound | \\|\\|e_1(T)\\|\\|_infty^2 <= 3\\|T\\| + 2,   on any exact zero | PROVED | LIVE |
 | M.fold_halves_the_pencil | e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0] | PROVED | LIVE |
+| M.fulllike_safety | on p_2(U) = 0:  3 e_3(U) = sigma_3(e_1 U) + e_1(U)^3/2,  and with e_1(U) = (1+i)G,  e_3(U) = 0  <=>  sigma_3(G) = G^3  <=>  w(G) = 0   over Z | PROVED | LIVE |
 | M.half_line_theorem | e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T | PROVED | LIVE |
+| M.halves_ge_3 | \\|A\\| >= 3  and  \\|B\\| >= 3,   for an exact zero at rung 3 | PROVED | LIVE |
 | M.inverse_set_identity | e_{m-i}(T) = e_m(T) * e_i(T^{-1}) | PROVED | LIVE |
 | M.ladder_levels | e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t | PROVED | LIVE |
+| M.mean_identity | (1/h) * sum_tau \\|e_1(T)\\|_tau^2 = \\|T\\|,  exactly | PROVED | LIVE |
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE |
 | M.newton_e3_criterion | e_3(T) = 0  <=>  2*sigma_3(f) = f*(3*p_2 - f^2),   f = e_1(T) | PROVED | LIVE |
 | M.norm_vanishing | e(x) e(-x) = P(x^2) | PROVED | LIVE |
@@ -372,10 +383,12 @@
 | M.pencil_realization | a monomial pencil's bad set is exactly the set of distinct e_j values on the complement | PROVED | LIVE |
 | M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE |
 | M.rung_split | e_j(T) = (E_j) + zeta*(O_j),   T = 2A \\| (2B+1),  y = zeta^2;  (E_j) = sum_{r = j mod 2} y^{(j-r)/2} e_r(A) e_{j-r}(B),  (O_j) = sum_{r != j mod 2} y^{(j-r-1)/2} e_r(A) e_{j-r}(B) | PROVED | LIVE |
+| M.safety2 | e_2(T) != 0   for every T with \\|T\\| >= 2 | PROVED | LIVE |
 | M.safety3 | e_3(T) != 0   for every pair-free T subset Z/2h with \\|T\\| >= 3,  h = 2^m >= 4 | PROVED | LIVE |
 | M.symmetric_half_identity | e_2(B)*y^{-m} = rho + sum_{i<j} (y^{+-g_ij} + y^{+-d_ij}),  no exponent 0 or h/2;   so its constant coefficient -- its mean over the embeddings -- is rho = \\|B\\|/2 | PROVED | LIVE |
 | M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE |
 | M.theorem_B_splits | \\|A\\| = 3  =>  \\|B\\| not in {2j-2, 2j-4},   at every rung j | PROVED | LIVE |
+| M.three_adic_unit_law | every phase word has e_3 not in p_3      [FALSE] | CONJ | REFUTED |
 
 **Claims**
 
@@ -600,17 +613,31 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.safety2 | e_2(T) != 0   for every T with \\|T\\| >= 2 | PROVED | LIVE |
 | M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE |
 
 **Claims**
 
 | id | statement | status | standing |
 |---|---|---|---|
+| K.coding.archimedean_triviality_retired | The belief that archimedean bounds are trivial on the <3>-orbit is retired: the same orbit closure that makes the arithmetic route hard is what makes the growth argument work, and it yields safety at rung 2, a flatness bound and the mass-6 floor. | DERIV | REFUTED |
+| K.coding.density_bound_decides_the_h64_families | The Fourier density bound alone -- no census, no digits, no computation on the member -- proves safety(3) for 100/60/56% of the phase shadows at h = 8/16/32 and for every one of the 3808 non-lift members of the constructible h = 64 families. | PROVED | LIVE |
 | K.coding.endgame_kills_have_one_shape | Every endgame kill in the corpus has one shape: the pair equations plus duality force a symmetric function of a half to have all conjugates of modulus 1, Kronecker makes it a root of unity, and pair-freeness computes its coordinate norm and finds it above 1. | DERIV | LIVE |
 | K.coding.five_five_kill_is_mass_specific | The (5,5) argument does not prove too much: at \\|A\\| = m it asks for an element of Z[sqrt2] of trace 2m and norm 1, which EXISTS at m = 3 (N = 3 + 2 sqrt2) and fails at m = 5. So (3,3) genuinely needs the prime 2, and gets it. | MEASURED | LIVE |
+| K.coding.prime_choice_route_at_3_is_closed | The prime-choice route at 3 is closed: it had been the one route to safety(3) with no strata, and the refutation of the 3-adic unit law shuts it at 3 and, by sigma_{-1}, at its conjugate too. Safety(3) itself is untouched -- both witnesses have e_3 nonzero. | PROVED | LIVE |
 | K.coding.safety3_bypasses_the_open_links | Safety(3) is proved, and G1, G2, the completeness link and (MK) on mixed members are not solved but BYPASSED: the mass bound leaves them only finitely many masses to defend and they have none. | PROVED | LIVE |
+| K.coding.shallow_stratum_closed_at_h64 | The pair + quarter-turn family IS the shallow stratum, and at h = 64 all 16,777,216 phase words of its 1024 mass-14 mixed shadows have e_3 outside p_3 -- so a G1 stratum is closed at h = 64 by a computation at the prime 3. | MEASURED | LIVE |
+| K.coding.sieve_residue_empty_is_a_proof | Because e_3 = 0 forces e_3 into p_3, a 3-adic non-vanishing sweep cuts the candidates for an integral zero -- and where the residue is empty that IS a proof of safety(3), which is how h <= 32 and the h = 64 shallow stratum were closed. | PROVED | LIVE |
 | K.coding.the_wall_is_the_trinomial | The method stops at \\|A\\| >= 5, uniformly in the rung: from there both equations of the split are trinomials or worse and no divide-by-the-conjugate move is available. That, and not the mass bound, is the wall above rung 3. | PROVED | LIVE |
 | K.coding.three_instruments_none_a_census | The proof runs on three independent instruments and none is a census: the archimedean bound on the mass, the duality that turns two splits into root-of-unity statements, and the Galois/prime-2 arguments that kill the six survivors. | PROVED | LIVE |
+| K.combinatorics.census_evidence_is_capped_by_mass | An exhaustive census is evidence for a conjecture only up to the mass it can hold. Both prime-3 refutations were invisible to the census supporting them for exactly that reason, so any successor conjecture should be stated with the mass its evidence reaches. | PROVED | LIVE |
+
+## `O.shadow` — the shadow S = T mod h
+
+- **of** ['T', 'h'] → a subset of Z/h of size |T|, by pair-freeness; the image of the configuration one octave down
+- **NOT** NOT the fold of T and NOT the core -- the shadow is a reduction of INDICES mod h, taken because omega^{2ct} depends only on t mod h
+- definition: `FORMAL` at `44d971d`
+- kin: O.T, O.antipodal_deficiency — separation: delta = |S| - 2k counts the shadow points whose antipode is missing
 
 ## `O.witness` — a witness set S
 

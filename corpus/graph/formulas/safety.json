@@ -113,6 +113,66 @@
   },
   "verified_how": "section 78 derived it; section 79 transports it. Harness o026bp_safety3.py"
  },
+ "M.flatness_bound": {
+  "area": "safety",
+  "expr": "||e_1(T)||_infty^2 <= 3|T| + 2,   on any exact zero",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "e_3(T) = 0. Excludes 85% of configurations at h = 64 and tightens with the conductor",
+  "kind": "INEQUALITY",
+  "payoff": "a cheap filter: any configuration whose e_1 is spiky at one embedding cannot be an exact zero",
+  "provenance": [
+   {
+    "anchor": "‖e₁‖_∞² ≤ 3|T| + 2",
+    "commit": "5f9e9d6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_1": "O.e_j"
+  },
+  "verified_how": "from the mean identity at the maximising embedding; harness o026bl_archimedean.py"
+ },
+ "M.fulllike_safety": {
+  "area": "safety",
+  "expr": "on p_2(U) = 0:  3 e_3(U) = sigma_3(e_1 U) + e_1(U)^3/2,  and with e_1(U) = (1+i)G,  e_3(U) = 0  <=>  sigma_3(G) = G^3  <=>  w(G) = 0   over Z",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the full-like stratum p_2(U) = 0 (delta = 0), at every conductor, covering non-phase words too. sigma_3(G) = G^3 forces G^{3^{h/2}-1} = 1, so G is a root of unity, while a quarter-lift of n >= 2 points has exactly n non-zero coordinates in the basis {zeta^u}",
+  "kind": "EQUATION",
+  "payoff": "proves safety(3) on the whole full-like stratum at every conductor, in three lines and unconditionally in h -- and it is the delta = 0 boundary case of the section-76 density bound",
+  "provenance": [
+   {
+    "anchor": "e₃(U) = 0 ⟺ σ₃(G) = G³ ⟺ w(G) = 0",
+    "commit": "5f9e9d6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": {
+    "range": "e_1(U)/(1+i)",
+    "role": "ring element"
+   },
+   "U": {
+    "range": "a full-like word, p_2(U) = 0",
+    "role": "configuration"
+   },
+   "e_1": "O.e_j",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "three lines over Z, plus a second archimedean proof at section 75; harness o026bk_fulllike_safety.py"
+ },
  "M.growth_inequality": {
   "area": "safety",
   "expr": "F(c)^3 <= 3*F(c)*|P(c)| + 2*F(3c)   at every odd c,   F(c) = |f(omega^c)|,  P(c) = Phat(c mod h) on the shadow S = T mod h",
@@ -144,6 +204,61 @@
    "T": "O.T"
   },
   "verified_how": "the Newton criterion evaluated at omega^c and read as an inequality"
+ },
+ "M.halves_ge_3": {
+  "area": "safety",
+  "expr": "|A| >= 3  and  |B| >= 3,   for an exact zero at rung 3",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "e_3(T) = 0 at minimal conductor, T = 2A | (2B+1). This is where the mass-6 floor comes from",
+  "kind": "INEQUALITY",
+  "payoff": "the mass-6 floor, hence with the mass bound the finite case list {6, 10}",
+  "provenance": [
+   {
+    "anchor": "both halves of an exact zero have",
+    "commit": "5f9e9d6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "section 75(e), from the archimedean instrument; harness o026bl_archimedean.py"
+ },
+ "M.leaf_theorems": {
+  "area": "safety",
+  "expr": "a quarter-lift occupying at most three residue classes mod h/4 is never Teichmuller",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "every conductor; proved by a finite F9 check plus an induction through the halving criterion. At h = 32 the counterexamples to the general statement need at least 7 of the 8 leaves",
+  "kind": "EQUATION",
+  "payoff": "salvages the true part of the refuted Teichmuller avoidance law: the counterexamples are all leaf-rich, so the law holds wherever the configuration is leaf-poor",
+  "provenance": [
+   {
+    "anchor": "occupying at most three residue classes mod `h/4`",
+    "commit": "5f9e9d6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "h": {
+    "range": "h = 2^m",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "finite F9 check and an induction; harness o026bi_teichmuller_refuted.py"
  },
  "M.mass_bound": {
   "area": "safety",
@@ -257,6 +372,36 @@
    }
   },
   "verified_how": "the mod-2 mass law plus the mass bound; harness o026bo_mass_ten.py"
+ },
+ "M.mean_identity": {
+  "area": "safety",
+  "expr": "(1/h) * sum_tau |e_1(T)|_tau^2 = |T|,  exactly",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "T any subset of mu_{2h}; the sum is over the h odd embeddings. This is Parseval for the indicator of T, and it is the entry point of every archimedean argument in the safety half",
+  "kind": "IDENTITY",
+  "payoff": "gives safety at rung 2, the flatness bound, and the mass-6 floor from one identity",
+  "provenance": [
+   {
+    "anchor": "`(1/h)Σ_τ|e₁|_τ² = |T|` exactly",
+    "commit": "5f9e9d6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_1": "O.e_j",
+   "h": {
+    "range": "h = 2^m",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "exact; harness experiments/o026bl_archimedean.py"
  },
  "M.newton_e3_criterion": {
   "area": "safety",
@@ -462,6 +607,34 @@
   },
   "verified_how": "verified over Z for j = 3..8 at h = 16, 32 (harness o026bq_general_rung.py)"
  },
+ "M.safety2": {
+  "area": "safety",
+  "canonical": true,
+  "expr": "e_2(T) != 0   for every T with |T| >= 2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "T a subset of mu_{2h}, |T| >= 2. Safety at rung 2, unconditional in h",
+  "kind": "INEQUALITY",
+  "payoff": "the base case of the safety induction: Theorem A at rung 3 needs exactly safety(2)",
+  "provenance": [
+   {
+    "anchor": "hence `e₂(T) ≠ 0` for `|T| ≥ 2`",
+    "commit": "5f9e9d6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_2": "O.e_j",
+   "safety": "O.safety"
+  },
+  "verified_how": "one line from the mean identity; harness o026bl_archimedean.py"
+ },
  "M.safety3": {
   "area": "safety",
   "canonical": true,
@@ -537,8 +710,54 @@
   },
   "verified_how": "section 78, from the duality; a real root of unity has constant coefficient +-1"
  },
+ "M.teichmuller_avoidance": {
+  "area": "safety",
+  "expr": "a quarter-lift of n >= 2 points is never Teichmuller mod p_3^2      [FALSE]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "believed at every conductor; in fact false from h = 32 onward",
+  "killed_by": "d017407",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "never Teichmüller mod `𝔭₃²`",
+    "commit": "5f9e9d6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "T": "O.T",
+   "h": {
+    "range": "h = 2^m",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "supported by an exhaustive h <= 16 census, 0 of 390,592; refuted by explicit counterexample in o026bi_teichmuller_refuted.py",
+  "why_closed": "false at h = 32: 2048 Teichmuller quarter-lifts, first {0,1,2,3,6,8,27,37,42,45,46,57,60} in Z/64 at n = 13. The supporting census (exhaustive h <= 16, 0 of 390592) could not reach it, because a quarter-lift at h = 16 has n <= 8"
+ },
  "M.theorem_A_halves": {
   "area": "safety",
+  "edges": [
+   {
+    "kind": "generalizes",
+    "provenance": [
+     {
+      "anchor": "§75(e) in one line",
+      "commit": "c426586",
+      "date": "2026-09-05",
+      "file": "notes/PRIZE_PROOF_O026_20260902.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.halves_ge_3",
+    "verified_how": "the note says so: at j = 3 Theorem A is section 75(e) in one line"
+   }
+  ],
   "expr": "|A| >= 3  and  |B| >= 3,   at every rung j",
   "holds_in": [
    "G.smooth"
@@ -597,5 +816,64 @@
    }
   },
   "verified_how": "duality on A and on B forces |e_1(A)|_tau = 1 at every embedding; Kronecker makes e_1(A) a root of unity, impossible because a pair-free A of size 3 gives e_1(A) exactly 3 non-zero coordinates"
+ },
+ "M.three_adic_unit_law": {
+  "area": "safety",
+  "expr": "every phase word has e_3 not in p_3      [FALSE]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "believed at every conductor; in fact false from h = 64 onward",
+  "killed_by": "baf02b7",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "every phase word has `e₃ ∉ 𝔭₃`",
+    "commit": "5f9e9d6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "exhaustively true to h = 32 (all 20,645,233,664 phase words); refuted at h = 64 by o026bj_three_adic_refuted.py",
+  "why_closed": "false at h = 64: a 62-point pair-free phase word with shadow Z/64 minus {17,49}. The supporting census (exhaustive h <= 16, 0 of 156,160) held mass <= 30 at h = 32; the witness has mass 62. This closed the prime-choice route at 3, which had been the one route to safety(3) with no strata"
+ },
+ "M.two_orbits": {
+  "area": "safety",
+  "expr": "the odd c mod 2h form exactly two <3>-orbits, each of size h/2, each closed under c -> c + h;  their images mod h are disjoint sets of h/4 odd residues",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "h = 2^m; because 3^{h/4} = h + 1 mod 2h. This is what makes the summed argument work",
+  "kind": "EQUATION",
+  "payoff": "the structural fact behind both the density bound and the mass bound: c -> 3c permutes the odd residues",
+  "provenance": [
+   {
+    "anchor": "each of size `h/2`, each closed under",
+    "commit": "44d971d",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c": {
+    "range": "odd residues mod 2h",
+    "role": "index"
+   },
+   "h": {
+    "range": "h = 2^m",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "elementary from the order of 3 mod 2h"
  }
 }

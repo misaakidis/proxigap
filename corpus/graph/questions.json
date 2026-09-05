@@ -182,6 +182,34 @@
   ],
   "settled_by": "the conjunction of Q.keystone and Q.tiv at that one instance. The octave theorem says eps* = 2^-128 over a sub-2^256 field is exactly the ratio making the undecided band ONE OCTAVE wide, so there is exactly one power of two inside it."
  },
+ "Q.phase_word_p2_nonzero": {
+  "about": [
+   "O.safety",
+   "O.e_j"
+  ],
+  "asks": "Does every phase word with p_2 != 0 have e_3 outside p_3? With the full-like theorem this would give safety(3) with no strata.",
+  "buys": "historically: safety(3) with no stratification. Superseded as a route by the section-79 proof, but it remains the only surviving 3-adic statement and would give a second, independent proof",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.three_adic_unit_law"
+   },
+   {
+    "kind": "about",
+    "to": "M.fulllike_safety"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "The decisive missing object is a **phase-shadow census at `h = 64`**",
+    "commit": "5f9e9d6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   }
+  ],
+  "status_note": "exhaustively true at h <= 32 for all strata; a TARGET, not a belief",
+  "what_would_settle_it": "a phase-shadow census at h = 64. O016's generator needs 2^32 half-words there; section 74(d) proposes a two-level meet-in-the-middle that would build it, and with it the born bound, d* and this conjecture all become exhaustive at h = 64"
+ },
  "Q.pinned_converse": {
   "about": [
    "O.family"

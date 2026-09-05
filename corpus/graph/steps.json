@@ -1926,5 +1926,144 @@
   "via": [
    "C.pair_free"
   ]
+ },
+ {
+  "from": [
+   "M.mean_identity"
+  ],
+  "provenance": [
+   {
+    "anchor": "hence `e₂(T) ≠ 0` for `|T| ≥ 2`",
+    "commit": "5f9e9d6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.safety2",
+  "verified_how": "one line at the maximising embedding",
+  "via": [
+   "C.archimedean_growth"
+  ]
+ },
+ {
+  "from": [
+   "M.mean_identity"
+  ],
+  "introduces_hypothesis": "e_3(T) = 0",
+  "provenance": [
+   {
+    "anchor": "‖e₁‖_∞² ≤ 3|T| + 2",
+    "commit": "5f9e9d6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.flatness_bound",
+  "verified_how": "the mean identity read at the maximising embedding of an exact zero",
+  "via": [
+   "C.archimedean_growth"
+  ]
+ },
+ {
+  "from": [
+   "M.mean_identity"
+  ],
+  "provenance": [
+   {
+    "anchor": "both halves of an exact zero have",
+    "commit": "5f9e9d6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.halves_ge_3",
+  "verified_how": "section 75(e); the archimedean instrument applied to each half",
+  "via": [
+   "C.archimedean_growth",
+   "C.pair_free"
+  ]
+ },
+ {
+  "from": [
+   "M.newton_e3_criterion"
+  ],
+  "introduces_hypothesis": "p_2(U) = 0 -- the full-like stratum",
+  "provenance": [
+   {
+    "anchor": "e₃(U) = 0 ⟺ σ₃(G) = G³ ⟺ w(G) = 0",
+    "commit": "5f9e9d6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.fulllike_safety",
+  "verified_how": "three lines over Z; a second, independent archimedean proof at section 75",
+  "via": [
+   "C.f9_leaf_collapse"
+  ]
+ },
+ {
+  "from": [
+   "M.newton_e3_criterion",
+   "M.two_orbits",
+   "M.parseval_hierarchy"
+  ],
+  "introduces_hypothesis": "e_3(T) = 0; T pair-free",
+  "provenance": [
+   {
+    "anchor": "`(n − 2)² ≤ \\tfrac{9h}{4}\\,δ`",
+    "commit": "44d971d",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.mass_bound_76",
+  "verified_how": "maximise F on each of the two orbits, use the Newton criterion at the maximiser, then Parseval and convexity",
+  "via": [
+   "C.archimedean_growth"
+  ]
+ },
+ {
+  "from": [
+   "M.two_orbits"
+  ],
+  "provenance": [
+   {
+    "anchor": "then **`n ≤ 2 + 3\\sqrt δ`**",
+    "commit": "500003c",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.mass_bound",
+  "verified_how": "the orbit closure is what makes sum_c F(3c) = sum_c F(c) after the multiplication by F(c)",
+  "via": [
+   "C.archimedean_growth"
+  ]
+ },
+ {
+  "from": [
+   "M.halves_ge_3"
+  ],
+  "provenance": [
+   {
+    "anchor": "both halves of an exact zero have",
+    "commit": "5f9e9d6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.mass_is_6_or_10",
+  "verified_how": "the mass-6 floor is exactly |A|, |B| >= 3",
+  "via": [
+   "C.pair_free"
+  ]
  }
 ]

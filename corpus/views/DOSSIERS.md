@@ -176,7 +176,7 @@
 
 - **of** ['configuration'] → a subset of mu_n of size m = n - s; its elements are DOMAIN POINTS
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **26 live · 1 closed · 30 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
+- **31 live · 3 closed · 37 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
 
 **Live**
 
@@ -187,15 +187,19 @@
 | M.carry_formula | e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2 | PROVED | LIVE | COMMIT |
 | M.digital_theorem | e_j(T) = C(m, j) mod q, for EVERY T | PROVED | LIVE | NOTE |
 | M.duplication | <T, T~> = p * 2^{-64} exact;  the signed stratum is 0 | PROVED | LIVE | COMMIT |
+| M.flatness_bound | \\|\\|e_1(T)\\|\\|_infty^2 <= 3\\|T\\| + 2,   on any exact zero | PROVED | LIVE | NOTE |
 | M.fold_halves_the_pencil | e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0] | PROVED | LIVE | COMMIT |
 | M.graeffe | the Pell norm IS the root-squaring (Graeffe) transform | PROVED | LIVE | COMMIT |
 | M.growth_inequality | F(c)^3 <= 3*F(c)*\\|P(c)\\| + 2*F(3c)   at every odd c,   F(c) = \\|f(omega^c)\\|,  P(c) = Phat(c mod h) on the shadow S = T mod h | PROVED | LIVE | NOTE |
 | M.half_adder | h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r | PROVED | LIVE | COMMIT |
 | M.half_line_theorem | e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T | PROVED | LIVE | COMMIT |
+| M.halves_ge_3 | \\|A\\| >= 3  and  \\|B\\| >= 3,   for an exact zero at rung 3 | PROVED | LIVE | NOTE |
 | M.inverse_set_identity | e_{m-i}(T) = e_m(T) * e_i(T^{-1}) | PROVED | LIVE | COMMIT |
 | M.ladder_levels | e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t | PROVED | LIVE | COMMIT |
+| M.leaf_theorems | a quarter-lift occupying at most three residue classes mod h/4 is never Teichmuller | PROVED | LIVE | NOTE |
 | M.mass_bound | n <= 2 + 3*sqrt(delta),   equivalently (n-2)^2 <= 9*delta;   and since delta <= n,  n <= 12 | PROVED | LIVE | NOTE |
 | M.mass_is_6_or_10 | n in {6, 10} | PROVED | LIVE | NOTE |
+| M.mean_identity | (1/h) * sum_tau \\|e_1(T)\\|_tau^2 = \\|T\\|,  exactly | PROVED | LIVE | NOTE |
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE | NOTE |
 | M.newton_e3_criterion | e_3(T) = 0  <=>  2*sigma_3(f) = f*(3*p_2 - f^2),   f = e_1(T) | PROVED | LIVE | NOTE |
 | M.norm_vanishing | e(x) e(-x) = P(x^2) | PROVED | LIVE | COMMIT |
@@ -205,6 +209,7 @@
 | M.peeling | e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F) | PROVED | LIVE | COMMIT |
 | M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE | COMMIT |
 | M.rung_split | e_j(T) = (E_j) + zeta*(O_j),   T = 2A \\| (2B+1),  y = zeta^2;  (E_j) = sum_{r = j mod 2} y^{(j-r)/2} e_r(A) e_{j-r}(B),  (O_j) = sum_{r != j mod 2} y^{(j-r-1)/2} e_r(A) e_{j-r}(B) | PROVED | LIVE | NOTE |
+| M.safety2 | e_2(T) != 0   for every T with \\|T\\| >= 2 | PROVED | LIVE | NOTE |
 | M.safety3 | e_3(T) != 0   for every pair-free T subset Z/2h with \\|T\\| >= 3,  h = 2^m >= 4 | PROVED | LIVE | NOTE |
 | M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE | NOTE |
 | M.theorem_B_splits | \\|A\\| = 3  =>  \\|B\\| not in {2j-2, 2j-4},   at every rung j | PROVED | LIVE | NOTE |
@@ -214,6 +219,8 @@
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | M.mass_bound_76 | (\\|T\\|-2)^2 <= (9h/4)*delta      [SUPERSEDED: the factor h/4 is spurious] | DERIV | SUPERSEDED | NOTE |
+| M.teichmuller_avoidance | a quarter-lift of n >= 2 points is never Teichmuller mod p_3^2      [FALSE] | CONJ | REFUTED | NOTE |
+| M.three_adic_unit_law | every phase word has e_3 not in p_3      [FALSE] | CONJ | REFUTED | NOTE |
 
 **Derivation steps**
 
@@ -249,6 +256,13 @@
 | M.rung_split | M.theorem_A_halves | C.pair_free | LIVE | one line from the odd-r equation and e_1(A) != 0 on a pair-free set |
 | M.rung_split+M.reciprocity | M.theorem_B_splits | C.kronecker_endgame, C.reciprocity | LIVE | duality on both halves, Kronecker, then the coordinate count on a pair-free 3-set |
 | M.rung_split | M.binomial_ladder | C.pair_free | LIVE | term counting on the split, uniform in j; harness o026bq_general_rung.py |
+| M.mean_identity | M.safety2 | C.archimedean_growth | LIVE | one line at the maximising embedding |
+| M.mean_identity | M.flatness_bound | C.archimedean_growth | LIVE | the mean identity read at the maximising embedding of an exact zero |
+| M.mean_identity | M.halves_ge_3 | C.archimedean_growth, C.pair_free | LIVE | section 75(e); the archimedean instrument applied to each half |
+| M.newton_e3_criterion | M.fulllike_safety | C.f9_leaf_collapse | LIVE | three lines over Z; a second, independent archimedean proof at section 75 |
+| M.newton_e3_criterion+M.two_orbits+M.parseval_hierarchy | M.mass_bound_76 | C.archimedean_growth | LIVE | maximise F on each of the two orbits, use the Newton criterion at the maximiser, then Parseval and convexity |
+| M.two_orbits | M.mass_bound | C.archimedean_growth | LIVE | the orbit closure is what makes sum_c F(3c) = sum_c F(c) after the multiplication by F(c) |
+| M.halves_ge_3 | M.mass_is_6_or_10 | C.pair_free | LIVE | the mass-6 floor is exactly \\|A\\|, \\|B\\| >= 3 |
 
 **Open questions**
 
@@ -324,7 +338,7 @@
 - **NOT** NOT delta*, which is a RADIUS -- a fraction of n. This is an integer count on the shadow of T. Same first letter, different type; delta here is D_1/2, the number of shadow points whose antipode is missing
 - definition: `FORMAL` at `c426586` notes/PRIZE_PROOF_O026_20260902.md
 - kin: O.delta_star, O.T — separation: delta* is a radius in [0,1]; D_a is a non-negative integer. D_0 = 2n by pair-freeness and D_1 = 2*delta
-- **2 live · 1 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **2 live · 1 closed · 4 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -345,6 +359,8 @@
 |---|---|---|---|---|
 | M.growth_inequality+M.parseval_hierarchy | M.mass_bound | C.archimedean_growth | LIVE | multiply by F(c) BEFORE summing so what must be controlled is sum_c F(3c) = sum_c F(c); then Parseval twice, power mean, Cauchy-Schwarz. Harness o026bn_mass_bound.py |
 | M.mass_bound+M.digit1_law+M.theorem_A_halves | M.mass_is_6_or_10 | C.pair_free, C.lucas | LIVE | the mod-2 mass law plus the mass bound plus \\|A\\|,\\|B\\| >= 3; harness o026bo_mass_ten.py |
+| M.newton_e3_criterion+M.two_orbits+M.parseval_hierarchy | M.mass_bound_76 | C.archimedean_growth | LIVE | maximise F on each of the two orbits, use the Newton criterion at the maximiser, then Parseval and convexity |
+| M.two_orbits | M.mass_bound | C.archimedean_growth | LIVE | the orbit closure is what makes sum_c F(3c) = sum_c F(c) after the multiplication by F(c) |
 
 **Not read yet** — 1 mention(s) of 'antipodal deficiency D_a(T) (delta at level 1)', 'antipodal deficiency', 'antipodal_deficiency' across 1 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -738,7 +754,7 @@
 
 - **of** ['T', 'j'] → a ring element of Z[zeta_n]; its vanishing defines the family
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **28 live · 0 closed · 28 step(s) · 0 bridge(s) · 2 review(s) · 1 question(s)**
+- **33 live · 1 closed · 34 step(s) · 0 bridge(s) · 2 review(s) · 2 question(s)**
 
 **Live**
 
@@ -755,10 +771,14 @@
 | M.digital_theorem | e_j(T) = C(m, j) mod q, for EVERY T | PROVED | LIVE | NOTE |
 | M.engine | Ebar_j = sum_r C(m-r, j-r) h_r,  h_r = e_r({phi_c}^{mu_c}) | PROVED | LIVE | NOTE |
 | M.five_five_relation | a*conj(b) = y^k,   k = sum(A) - sum(B) - 2,   a = e_1(A), b = e_1(B) | PROVED | LIVE | NOTE |
+| M.flatness_bound | \\|\\|e_1(T)\\|\\|_infty^2 <= 3\\|T\\| + 2,   on any exact zero | PROVED | LIVE | NOTE |
 | M.fold_halves_the_pencil | e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0] | PROVED | LIVE | COMMIT |
+| M.fulllike_safety | on p_2(U) = 0:  3 e_3(U) = sigma_3(e_1 U) + e_1(U)^3/2,  and with e_1(U) = (1+i)G,  e_3(U) = 0  <=>  sigma_3(G) = G^3  <=>  w(G) = 0   over Z | PROVED | LIVE | NOTE |
 | M.half_line_theorem | e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T | PROVED | LIVE | COMMIT |
+| M.halves_ge_3 | \\|A\\| >= 3  and  \\|B\\| >= 3,   for an exact zero at rung 3 | PROVED | LIVE | NOTE |
 | M.inverse_set_identity | e_{m-i}(T) = e_m(T) * e_i(T^{-1}) | PROVED | LIVE | COMMIT |
 | M.ladder_levels | e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t | PROVED | LIVE | COMMIT |
+| M.mean_identity | (1/h) * sum_tau \\|e_1(T)\\|_tau^2 = \\|T\\|,  exactly | PROVED | LIVE | NOTE |
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE | NOTE |
 | M.newton_e3_criterion | e_3(T) = 0  <=>  2*sigma_3(f) = f*(3*p_2 - f^2),   f = e_1(T) | PROVED | LIVE | NOTE |
 | M.norm_vanishing | e(x) e(-x) = P(x^2) | PROVED | LIVE | COMMIT |
@@ -768,10 +788,17 @@
 | M.pencil_realization | a monomial pencil's bad set is exactly the set of distinct e_j values on the complement | PROVED | LIVE | COMMIT |
 | M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE | COMMIT |
 | M.rung_split | e_j(T) = (E_j) + zeta*(O_j),   T = 2A \\| (2B+1),  y = zeta^2;  (E_j) = sum_{r = j mod 2} y^{(j-r)/2} e_r(A) e_{j-r}(B),  (O_j) = sum_{r != j mod 2} y^{(j-r-1)/2} e_r(A) e_{j-r}(B) | PROVED | LIVE | NOTE |
+| M.safety2 | e_2(T) != 0   for every T with \\|T\\| >= 2 | PROVED | LIVE | NOTE |
 | M.safety3 | e_3(T) != 0   for every pair-free T subset Z/2h with \\|T\\| >= 3,  h = 2^m >= 4 | PROVED | LIVE | NOTE |
 | M.symmetric_half_identity | e_2(B)*y^{-m} = rho + sum_{i<j} (y^{+-g_ij} + y^{+-d_ij}),  no exponent 0 or h/2;   so its constant coefficient -- its mean over the embeddings -- is rho = \\|B\\|/2 | PROVED | LIVE | NOTE |
 | M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE | NOTE |
 | M.theorem_B_splits | \\|A\\| = 3  =>  \\|B\\| not in {2j-2, 2j-4},   at every rung j | PROVED | LIVE | NOTE |
+
+**Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| M.three_adic_unit_law | every phase word has e_3 not in p_3      [FALSE] | CONJ | REFUTED | NOTE |
 
 **Derivation steps**
 
@@ -805,6 +832,12 @@
 | M.rung_split | M.theorem_A_halves | C.pair_free | LIVE | one line from the odd-r equation and e_1(A) != 0 on a pair-free set |
 | M.rung_split+M.reciprocity | M.theorem_B_splits | C.kronecker_endgame, C.reciprocity | LIVE | duality on both halves, Kronecker, then the coordinate count on a pair-free 3-set |
 | M.rung_split | M.binomial_ladder | C.pair_free | LIVE | term counting on the split, uniform in j; harness o026bq_general_rung.py |
+| M.mean_identity | M.safety2 | C.archimedean_growth | LIVE | one line at the maximising embedding |
+| M.mean_identity | M.flatness_bound | C.archimedean_growth | LIVE | the mean identity read at the maximising embedding of an exact zero |
+| M.mean_identity | M.halves_ge_3 | C.archimedean_growth, C.pair_free | LIVE | section 75(e); the archimedean instrument applied to each half |
+| M.newton_e3_criterion | M.fulllike_safety | C.f9_leaf_collapse | LIVE | three lines over Z; a second, independent archimedean proof at section 75 |
+| M.newton_e3_criterion+M.two_orbits+M.parseval_hierarchy | M.mass_bound_76 | C.archimedean_growth | LIVE | maximise F on each of the two orbits, use the Newton criterion at the maximiser, then Parseval and convexity |
+| M.halves_ge_3 | M.mass_is_6_or_10 | C.pair_free | LIVE | the mass-6 floor is exactly \\|A\\|, \\|B\\| >= 3 |
 
 **Literature**
 
@@ -817,6 +850,7 @@
 
 | id | asks | buys |
 |---|---|---|
+| Q.phase_word_p2_nonzero | Does every phase word with p_2 != 0 have e_3 outside p_3? With the full-like theorem this would give safety(3) with no strata. | historically: safety(3) with no stratification. Superseded as a route by the section-79 proof, but it remains the only surviving 3-adic statement and would give a second, independent proof |
 | Q.safety_j | Is safety(j) true for j >= 4 -- does every pair-free T with \\|T\\| >= j have e_j(T) != 0? | the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j |
 
 **Not read yet** — 643 mention(s) of 'elementary symmetric function e_j(T)', 'e j', 'e_j' across 213 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
@@ -1317,18 +1351,30 @@
 - **NOT** NOT the family F_j, which is the SET on which e_j vanishes -- safety(j) is the assertion that F_j has no pair-free member of size >= j. And NOT the MCA/list half of the prize, which this arc does not address
 - definition: `FORMAL` at `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 - kin: O.family, O.rho_sigma, O.e_j — separation: F_j is a set of configurations; safety(j) is a predicate on the whole conductor. rho_sigma is the arithmetic residual this half leaves, a single real number, not a yes/no
-- **6 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
+- **12 live · 1 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 2 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.density_bound_decides_the_h64_families | The Fourier density bound alone -- no census, no digits, no computation on the member -- proves safety(3) for 100/60/56% of the phase shadows at h = 8/16/32 and for every one of the 3808 non-lift members of the constructible h = 64 families. | PROVED | LIVE | NOTE |
 | K.coding.endgame_kills_have_one_shape | Every endgame kill in the corpus has one shape: the pair equations plus duality force a symmetric function of a half to have all conjugates of modulus 1, Kronecker makes it a root of unity, and pair-freeness computes its coordinate norm and finds it above 1. | DERIV | LIVE | NOTE |
 | K.coding.five_five_kill_is_mass_specific | The (5,5) argument does not prove too much: at \\|A\\| = m it asks for an element of Z[sqrt2] of trace 2m and norm 1, which EXISTS at m = 3 (N = 3 + 2 sqrt2) and fails at m = 5. So (3,3) genuinely needs the prime 2, and gets it. | MEASURED | LIVE | NOTE |
+| K.coding.prime_choice_route_at_3_is_closed | The prime-choice route at 3 is closed: it had been the one route to safety(3) with no strata, and the refutation of the 3-adic unit law shuts it at 3 and, by sigma_{-1}, at its conjugate too. Safety(3) itself is untouched -- both witnesses have e_3 nonzero. | PROVED | LIVE | NOTE |
 | K.coding.safety3_bypasses_the_open_links | Safety(3) is proved, and G1, G2, the completeness link and (MK) on mixed members are not solved but BYPASSED: the mass bound leaves them only finitely many masses to defend and they have none. | PROVED | LIVE | NOTE |
+| K.coding.shallow_stratum_closed_at_h64 | The pair + quarter-turn family IS the shallow stratum, and at h = 64 all 16,777,216 phase words of its 1024 mass-14 mixed shadows have e_3 outside p_3 -- so a G1 stratum is closed at h = 64 by a computation at the prime 3. | MEASURED | LIVE | NOTE |
+| K.coding.sieve_residue_empty_is_a_proof | Because e_3 = 0 forces e_3 into p_3, a 3-adic non-vanishing sweep cuts the candidates for an integral zero -- and where the residue is empty that IS a proof of safety(3), which is how h <= 32 and the h = 64 shallow stratum were closed. | PROVED | LIVE | NOTE |
 | K.coding.the_wall_is_the_trinomial | The method stops at \\|A\\| >= 5, uniformly in the rung: from there both equations of the split are trinomials or worse and no divide-by-the-conjugate move is available. That, and not the mass bound, is the wall above rung 3. | PROVED | LIVE | NOTE |
 | K.coding.three_instruments_none_a_census | The proof runs on three independent instruments and none is a census: the archimedean bound on the mass, the duality that turns two splits into root-of-unity statements, and the Galois/prime-2 arguments that kill the six survivors. | PROVED | LIVE | NOTE |
+| K.combinatorics.census_evidence_is_capped_by_mass | An exhaustive census is evidence for a conjecture only up to the mass it can hold. Both prime-3 refutations were invisible to the census supporting them for exactly that reason, so any successor conjecture should be stated with the mass its evidence reaches. | PROVED | LIVE | NOTE |
+| M.safety2 | e_2(T) != 0   for every T with \\|T\\| >= 2 | PROVED | LIVE | NOTE |
 | M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE | NOTE |
+
+**Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.archimedean_triviality_retired | The belief that archimedean bounds are trivial on the <3>-orbit is retired: the same orbit closure that makes the arithmetic route hard is what makes the growth argument work, and it yields safety at rung 2, a flatness bound and the mass-6 floor. | DERIV | REFUTED | NOTE |
 
 **Derivation steps**
 
@@ -1336,14 +1382,16 @@
 |---|---|---|---|---|
 | M.mass_bound+M.digit1_law+M.theorem_A_halves | M.mass_is_6_or_10 | C.pair_free, C.lucas | LIVE | the mod-2 mass law plus the mass bound plus \\|A\\|,\\|B\\| >= 3; harness o026bo_mass_ten.py |
 | M.rung_split | M.theorem_A_halves | C.pair_free | LIVE | one line from the odd-r equation and e_1(A) != 0 on a pair-free set |
+| M.mean_identity | M.safety2 | C.archimedean_growth | LIVE | one line at the maximising embedding |
 
 **Open questions**
 
 | id | asks | buys |
 |---|---|---|
+| Q.phase_word_p2_nonzero | Does every phase word with p_2 != 0 have e_3 outside p_3? With the full-like theorem this would give safety(3) with no strata. | historically: safety(3) with no stratification. Superseded as a route by the section-79 proof, but it remains the only surviving 3-adic statement and would give a second, independent proof |
 | Q.safety_j | Is safety(j) true for j >= 4 -- does every pair-free T with \\|T\\| >= j have e_j(T) != 0? | the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j |
 
-**Not read yet** — 1785 mention(s) of 'safety(j) — the safety half of the prize', 'safety' across 559 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1773 mention(s) of 'safety(j) — the safety half of the prize', 'safety' across 558 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1358,7 +1406,32 @@
 | 13 | notes/PRIZE_PROOF_S153_20260901.md |
 | 13 | CHAIN_PAPER.md |
 | 12 | notes/PRIZE_PROOF_O007_20260901.md |
-| 12 | SYNTHESIS_SESSION_O026_71_75_20260905.md |
+| 11 | notes/SYNTHESIS_THE_TWO_CHARTS_20260901.md |
+
+## `O.shadow` — the shadow S = T mod h
+
+- **of** ['T', 'h'] → a subset of Z/h of size |T|, by pair-freeness; the image of the configuration one octave down
+- **NOT** NOT the fold of T and NOT the core -- the shadow is a reduction of INDICES mod h, taken because omega^{2ct} depends only on t mod h
+- definition: `FORMAL` at `44d971d` notes/PRIZE_PROOF_O026_20260902.md
+- kin: O.T, O.antipodal_deficiency — separation: delta = |S| - 2k counts the shadow points whose antipode is missing
+- **0 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Not read yet** — 951 mention(s) of 'shadow S = T mod h', 'shadow' across 339 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 75 | Proxigap/Domain/ROUTES.md |
+| 54 | SAFETY.md |
+| 28 | Proxigap/Domain/DEEP.md |
+| 18 | notes/simulator_of_the_shadow.md |
+| 15 | notes/physical_crystal_of_the_domain.md |
+| 12 | notes/PRIZE_PROOF_S070_20260830.md |
+| 12 | CHAIN.md |
+| 11 | notes/ORCH_the_fold_descent.md |
+| 10 | notes/quantum_capabilities_shadow_simulator.md |
+| 10 | notes/physical_machine_engineering.md |
+| 9 | notes/PRIZE_PROOF_S085_20260831.md |
+| 9 | notes/PRIZE_PROOF_ROUND285_20260818.md |
 
 ## `O.witness` — a witness set S
 
@@ -1573,13 +1646,20 @@ safety at one radius propagating upward to every deeper radius, so a guarantee n
 
 read an exact-zero equation at every complex embedding as a GROWTH statement rather than an arithmetic one; the <3>-orbit of odd residues closes, so summing the pointwise inequality over the orbit -- after multiplying by F(c), which is the whole trick -- turns it into two Parseval identities and bounds the mass
 
-- **1 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **2 live · 1 closed · 7 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.density_bound_decides_the_h64_families | The Fourier density bound alone -- no census, no digits, no computation on the member -- proves safety(3) for 100/60/56% of the phase shadows at h = 8/16/32 and for every one of the 3808 non-lift members of the constructible h = 64 families. | PROVED | LIVE | NOTE |
 | K.coding.three_instruments_none_a_census | The proof runs on three independent instruments and none is a census: the archimedean bound on the mass, the duality that turns two splits into root-of-unity statements, and the Galois/prime-2 arguments that kill the six survivors. | PROVED | LIVE | NOTE |
+
+**Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.archimedean_triviality_retired | The belief that archimedean bounds are trivial on the <3>-orbit is retired: the same orbit closure that makes the arithmetic route hard is what makes the growth argument work, and it yields safety at rung 2, a flatness bound and the mass-6 floor. | DERIV | REFUTED | NOTE |
 
 **Derivation steps**
 
@@ -1587,13 +1667,17 @@ read an exact-zero equation at every complex embedding as a GROWTH statement rat
 |---|---|---|---|---|
 | M.newton_e3_criterion | M.growth_inequality | C.archimedean_growth | LIVE | the Newton criterion evaluated at one odd embedding and read as an inequality |
 | M.growth_inequality+M.parseval_hierarchy | M.mass_bound | C.archimedean_growth | LIVE | multiply by F(c) BEFORE summing so what must be controlled is sum_c F(3c) = sum_c F(c); then Parseval twice, power mean, Cauchy-Schwarz. Harness o026bn_mass_bound.py |
+| M.mean_identity | M.safety2 | C.archimedean_growth | LIVE | one line at the maximising embedding |
+| M.mean_identity | M.flatness_bound | C.archimedean_growth | LIVE | the mean identity read at the maximising embedding of an exact zero |
+| M.mean_identity | M.halves_ge_3 | C.archimedean_growth, C.pair_free | LIVE | section 75(e); the archimedean instrument applied to each half |
+| M.newton_e3_criterion+M.two_orbits+M.parseval_hierarchy | M.mass_bound_76 | C.archimedean_growth | LIVE | maximise F on each of the two orbits, use the Newton criterion at the maximiser, then Parseval and convexity |
+| M.two_orbits | M.mass_bound | C.archimedean_growth | LIVE | the orbit closure is what makes sum_c F(3c) = sum_c F(c) after the multiplication by F(c) |
 
-**Not read yet** — 6 mention(s) of 'archimedean instrument', 'archimedean growth', 'archimedean_growth' across 4 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 4 mention(s) of 'archimedean instrument', 'archimedean growth', 'archimedean_growth' across 3 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 2 | notes/PRIZE_PROOF_ROUND562_20260827.md |
-| 2 | SYNTHESIS_SESSION_O026_71_75_20260905.md |
 | 1 | THE_BOOLEAN_CHART.md |
 | 1 | SYNTHESIS_SESSION_O026_54_70_20260904.md |
 
@@ -1778,16 +1862,29 @@ a configuration that is a union of complete antipodal cells; the torsion locus, 
 | M.block2 | M.keystone_bound | C.cell_closed | LIVE | structure proved; the two inequalities remain open |
 | M.condensate_is_coset_count | M.crystal_count | C.condensate, C.cell_closed | LIVE | the condensate stratum is what the crystal counts |
 
-## `C.certify_absence` — certifying absence
+## `C.census_mass_horizon` — the mass horizon of a census
 
-the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box
+an exhaustive census is evidence for a conjecture only up to the mass it can hold; both of this programme's prime-3 refutations were invisible to the census that supported them, at masses the census could not reach. Any successor conjecture should be stated with the mass its evidence reaches
 
-- **2 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **1 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.combinatorics.census_evidence_is_capped_by_mass | An exhaustive census is evidence for a conjecture only up to the mass it can hold. Both prime-3 refutations were invisible to the census supporting them for exactly that reason, so any successor conjecture should be stated with the mass its evidence reaches. | PROVED | LIVE | NOTE |
+
+## `C.certify_absence` — certifying absence
+
+the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box
+
+- **3 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.prime_choice_route_at_3_is_closed | The prime-choice route at 3 is closed: it had been the one route to safety(3) with no strata, and the refutation of the 3-adic unit law shuts it at 3 and, by sigma_{-1}, at its conjugate too. Safety(3) itself is untouched -- both witnesses have e_3 nonzero. | PROVED | LIVE | NOTE |
 | K.coding.safety3_bypasses_the_open_links | Safety(3) is proved, and G1, G2, the completeness link and (MK) on mixed members are not solved but BYPASSED: the mass bound leaves them only finitely many masses to defend and they have none. | PROVED | LIVE | NOTE |
 | K.lattice.prize_is_certified_absence | The prize's field question is one shape in four registers -- l-infinity SVP, cube emptiness, ternary Ring-SIS, density-0.502 knapsack -- and in every register the task is to CERTIFY ABSENCE, never to prove hardness. | PROVED | LIVE | COMMIT |
 
@@ -2102,6 +2199,18 @@ anticoncentration read as flatness of a characteristic function; at x = 1/2 the 
 | 2 | SESSION_303_325_FOR_THE_PRIZE.md |
 | 1 | notes/ORCH_anticoncentration_adjudication.md |
 | 1 | THE_PHYSICS.md |
+
+## `C.f9_leaf_collapse` — the F9 leaf collapse
+
+1 + iota^b is in mu_8 for odd b, so mod 3 a two-point leaf sums to a root of unity and a doubled leaf contributes one root of unity and one label bit; turns the Teichmuller condition into a mod-3 counting statement on the 3-fold sumset of the leaf set
+
+- **0 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.newton_e3_criterion | M.fulllike_safety | C.f9_leaf_collapse | LIVE | three lines over Z; a second, independent archimedean proof at section 75 |
 
 ## `C.fold` — the fold
 
@@ -2695,6 +2804,26 @@ the group algebra being semisimple at an admissible prime, so the fold is an iso
 | 1 | notes/PRIZE_PROOF_ROUND380_20260819.md |
 | 1 | notes/PRIZE_PROOF_ROUND351_20260819.md |
 
+## `C.meet_in_the_middle` — meet-in-the-middle over lift or sign word
+
+split the object into two halves whose data determine the whole, so an exhaustive sweep costs the sum of the halves instead of the product: over the lift (level 2Q from level-Q data) and over the sign word (2^|S| words from 2^|S_e| + 2^|S_o| half-words)
+
+- **2 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.shallow_stratum_closed_at_h64 | The pair + quarter-turn family IS the shallow stratum, and at h = 64 all 16,777,216 phase words of its 1024 mass-14 mixed shadows have e_3 outside p_3 -- so a G1 stratum is closed at h = 64 by a computation at the prime 3. | MEASURED | LIVE | NOTE |
+| K.coding.sieve_residue_empty_is_a_proof | Because e_3 = 0 forces e_3 into p_3, a 3-adic non-vanishing sweep cuts the candidates for an integral zero -- and where the residue is empty that IS a proof of safety(3), which is how h <= 32 and the h = 64 shallow stratum were closed. | PROVED | LIVE | NOTE |
+
+**Not read yet** — 2 mention(s) of 'meet-in-the-middle over lift or sign word', 'meet in the middle', 'meet_in_the_middle' across 2 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 1 | notes/verify.py |
+| 1 | notes/THE_PICTURE_IN_WORDS_20260813.md |
+
 ## `C.merkle_readout` — the Merkle readout
 
 tree depth and q-adic depth are the same coordinate: the q-adic expansion of a certificate is the Merkle path of its configuration, read root-first
@@ -2868,7 +2997,7 @@ the line at which each cell is expected to be hit once; it predicts the bad n an
 
 excluding configurations that are unions of antipodal pairs; the removal of the kernel that satisfies every odd pencil automatically
 
-- **8 live · 0 closed · 8 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **8 live · 0 closed · 10 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -2895,6 +3024,8 @@ excluding configurations that are unions of antipodal pairs; the removal of the 
 | M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction | M.safety3 | C.kronecker_endgame, C.pair_free | LIVE | six splits, six kills: (3,3),(3,7),(7,3) at the prime 2; (4,6),(6,4) by the symmetric half; (5,5) by the Pell condition. Harness o026bp_safety3.py |
 | M.rung_split | M.theorem_A_halves | C.pair_free | LIVE | one line from the odd-r equation and e_1(A) != 0 on a pair-free set |
 | M.rung_split | M.binomial_ladder | C.pair_free | LIVE | term counting on the split, uniform in j; harness o026bq_general_rung.py |
+| M.mean_identity | M.halves_ge_3 | C.archimedean_growth, C.pair_free | LIVE | section 75(e); the archimedean instrument applied to each half |
+| M.halves_ge_3 | M.mass_is_6_or_10 | C.pair_free | LIVE | the mass-6 floor is exactly \\|A\\|, \\|B\\| >= 3 |
 
 **Not read yet** — 173 mention(s) of 'pair-freeness', 'pair free', 'pair_free' across 96 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -3162,12 +3293,13 @@ the physical reading: paucity of resonant triples for free particles with quadra
 
 keeping retractions as a numbered standing list rather than as edits, so the count of what was withdrawn is itself visible
 
-- **1 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **2 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.combinatorics.census_evidence_is_capped_by_mass | An exhaustive census is evidence for a conjecture only up to the mass it can hold. Both prime-3 refutations were invisible to the census supporting them for exactly that reason, so any successor conjecture should be stated with the mass its evidence reaches. | PROVED | LIVE | NOTE |
 | K.method.identities_survive_mechanisms_die | The programme's own meta-law, stated after a twelve-item retraction ledger: IDENTITIES SURVIVE, MECHANISMS DIE. Exact relations keep their value across reversals; the explanatory stories built on them do not. | PROVED | LIVE | COMMIT |
 
 **Not read yet** — 5 mention(s) of 'retraction ledger', 'retraction_ledger' across 4 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
@@ -3651,6 +3783,20 @@ the tower read as a tensor network; a TTN has no disentanglers, a MERA does, and
 | 1 | notes/fold_petz_recovery_probe.md |
 | 1 | notes/THE_PICTURE_IN_WORDS_20260813.md |
 | 1 | notes/PRIZE_PROOF_ROUND306_20260818.md |
+
+## `C.three_adic_sieve` — the prime-3 sieve
+
+e_3 = 0 implies e_3 in p_3, so a 3-adic non-vanishing statement CUTS the candidates for an integral one; where the sieve's residue is empty that is itself a proof of safety(3)
+
+- **3 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.prime_choice_route_at_3_is_closed | The prime-choice route at 3 is closed: it had been the one route to safety(3) with no strata, and the refutation of the 3-adic unit law shuts it at 3 and, by sigma_{-1}, at its conjugate too. Safety(3) itself is untouched -- both witnesses have e_3 nonzero. | PROVED | LIVE | NOTE |
+| K.coding.shallow_stratum_closed_at_h64 | The pair + quarter-turn family IS the shallow stratum, and at h = 64 all 16,777,216 phase words of its 1024 mass-14 mixed shadows have e_3 outside p_3 -- so a G1 stratum is closed at h = 64 by a computation at the prime 3. | MEASURED | LIVE | NOTE |
+| K.coding.sieve_residue_empty_is_a_proof | Because e_3 = 0 forces e_3 into p_3, a 3-adic non-vanishing sweep cuts the candidates for an integral zero -- and where the residue is empty that IS a proof of safety(3), which is how h <= 32 and the h = 64 shallow stratum were closed. | PROVED | LIVE | NOTE |
 
 ## `C.tiling_rigidity` — prime-power tiling rigidity
 

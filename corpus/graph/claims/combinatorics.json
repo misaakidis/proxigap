@@ -161,6 +161,44 @@
   "status": "PROVED",
   "verified_how": "delta = 0 kills every odd s"
  },
+ "K.combinatorics.census_evidence_is_capped_by_mass": {
+  "concepts": [
+   "C.census_mass_horizon",
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.teichmuller_avoidance"
+   },
+   {
+    "kind": "about",
+    "to": "M.three_adic_unit_law"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.safety",
+  "payoff": "a reusable reading rule: it converts every exhaustive-search confirmation in this corpus from a belief into a bounded one",
+  "provenance": [
+   {
+    "anchor": "an exhaustive census is evidence for a conjecture only up to the mass it can hold",
+    "commit": "5f9e9d6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "An exhaustive census is evidence for a conjecture only up to the mass it can hold. Both prime-3 refutations were invisible to the census supporting them for exactly that reason, so any successor conjecture should be stated with the mass its evidence reaches.",
+  "status": "PROVED",
+  "verified_how": "established by two independent instances in the same arc: the Teichmuller law (census reached n <= 8, counterexample at n = 13) and the 3-adic unit law (census reached mass 30, counterexample at mass 62)"
+ },
  "K.combinatorics.crystal_is_the_littlewood_offord_extremal": {
   "concepts": [
    "C.littlewood_offord",

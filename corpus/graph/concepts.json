@@ -55,6 +55,10 @@
   "gloss": "a configuration that is a union of complete antipodal cells; the torsion locus, and the stratum the crystal counts",
   "name": "cell-closedness"
  },
+ "C.census_mass_horizon": {
+  "gloss": "an exhaustive census is evidence for a conjecture only up to the mass it can hold; both of this programme's prime-3 refutations were invisible to the census that supported them, at masses the census could not reach. Any successor conjecture should be stated with the mass its evidence reaches",
+  "name": "the mass horizon of a census"
+ },
  "C.certify_absence": {
   "gloss": "the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box",
   "name": "certifying absence"
@@ -94,6 +98,10 @@
  "C.esseen": {
   "gloss": "anticoncentration read as flatness of a characteristic function; at x = 1/2 the inequality is an identity",
   "name": "Esseen / inverse Littlewood-Offord"
+ },
+ "C.f9_leaf_collapse": {
+  "gloss": "1 + iota^b is in mu_8 for odd b, so mod 3 a two-point leaf sums to a root of unity and a doubled leaf contributes one root of unity and one label bit; turns the Teichmuller condition into a mod-3 counting statement on the 3-fold sumset of the leaf set",
+  "name": "the F9 leaf collapse"
  },
  "C.fold": {
   "gloss": "pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is also the q-adic tree",
@@ -178,6 +186,10 @@
  "C.maschke": {
   "gloss": "the group algebra being semisimple at an admissible prime, so the fold is an isomorphism and carries no loss",
   "name": "Maschke / semisimplicity of the fold"
+ },
+ "C.meet_in_the_middle": {
+  "gloss": "split the object into two halves whose data determine the whole, so an exhaustive sweep costs the sum of the halves instead of the product: over the lift (level 2Q from level-Q data) and over the sign word (2^|S| words from 2^|S_e| + 2^|S_o| half-words)",
+  "name": "meet-in-the-middle over lift or sign word"
  },
  "C.merkle_readout": {
   "gloss": "tree depth and q-adic depth are the same coordinate: the q-adic expansion of a certificate is the Merkle path of its configuration, read root-first",
@@ -302,6 +314,10 @@
  "C.tensor_network": {
   "gloss": "the tower read as a tensor network; a TTN has no disentanglers, a MERA does, and which one it is decides what the flatness means",
   "name": "tree tensor networks / MERA"
+ },
+ "C.three_adic_sieve": {
+  "gloss": "e_3 = 0 implies e_3 in p_3, so a 3-adic non-vanishing statement CUTS the candidates for an integral one; where the sieve's residue is empty that is itself a proof of safety(3)",
+  "name": "the prime-3 sieve"
  },
  "C.tiling_rigidity": {
   "gloss": "Newman 1977, Coven-Meyerowitz T1/T2, Sands: the classification of tilings at n = p^k by a sequence of digit choices — the same ladder shape as the fold",

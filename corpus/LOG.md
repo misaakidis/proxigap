@@ -1583,3 +1583,70 @@ The checkpoint question from `APPROACH.md`, answered on the first batch:
 
 **Batch bound:** commits — 10 of a 25 ceiling, ended by the natural seam at §77
 (the §§71–75 refutations are one arc and belong together in batch 22).
+
+---
+
+# BATCH 22 — gap backfill 2/29: O026 §§71–76, two refutations at the prime 3
+
+*Cursor `500003c` → `d017407`, 7 commits. Source: `SYNTHESIS_SESSION_O026_71_75_20260905.md`
+@ `5f9e9d6` and `notes/PRIZE_PROOF_O026_20260902.md` @ `44d971d` (§76).*
+
+**Why backwards paid here, on the second batch.** This range refutes two laws
+that §§61–70 — which I have *not* reached yet — were built on. Read forward I
+would have banked `M.teichmuller_avoidance` and `M.three_adic_unit_law` as live
+conjectures with exhaustive support, then repaired them ten commits later. Read
+backwards they enter already `REFUTED`, with their counterexamples and their
+killing commits, and everything §§61–70 says about them will be adjudicated
+against that.
+
+## Closed
+
+- **`M.teichmuller_avoidance`** `[X]` — *a quarter-lift of n ≥ 2 points is never
+  Teichmüller mod 𝔭₃²*. False at `h = 32`; first counterexample
+  `{0,1,2,3,6,8,27,37,42,45,46,57,60} ⊆ ℤ/64`, `n = 13`. `killed_by d017407`.
+- **`M.three_adic_unit_law`** `[X]` — *every phase word has e₃ ∉ 𝔭₃*. False at
+  `h = 64`; a 62-point pair-free phase word, shadow `ℤ/64 ∖ {17,49}`.
+  `killed_by baf02b7`. This closed **the prime-choice route at 3**, which had
+  been the one route to safety(3) with no strata.
+- **`K.coding.archimedean_triviality_retired`** — §60(c)'s belief that
+  archimedean bounds are trivial on the ⟨3⟩-orbit, retired by §75 proving three
+  things from exactly those bounds.
+
+## The methodology claim, which is the batch's most reusable row
+
+`K.combinatorics.census_evidence_is_capped_by_mass`: **an exhaustive census is
+evidence for a conjecture only up to the mass it can hold.** Both refutations
+were invisible to the census supporting them for precisely that reason — the
+Teichmüller census reached `n ≤ 8` and the counterexample sits at `n = 13`; the
+3-adic census reached mass 30 and the counterexample has mass 62. Two independent
+instances in one arc, so it is banked `PROVED` rather than as an intuition, with
+`C.census_mass_horizon` registered as the concept.
+
+## Banked live
+
+`M.mean_identity` (`(1/h)Σ_τ|e₁|_τ² = |T|`, exact) and its three consequences —
+`M.safety2` (**safety at rung 2**, the base case Theorem A needs),
+`M.flatness_bound`, `M.halves_ge_3`; `M.fulllike_safety` (§73: three lines,
+unconditional in `h`, and the `δ = 0` boundary case of §76); `M.leaf_theorems`
+(the salvaged true part of the refuted law — leaf-poor quarter-lifts are still
+never Teichmüller); `M.two_orbits`. Three concepts for machinery the notes name:
+`C.f9_leaf_collapse`, `C.meet_in_the_middle`, `C.three_adic_sieve`. One object,
+`O.shadow`, with a `NOT:` line separating it from the fold and the core.
+
+## Gate 4 — the chain closed backwards
+
+`M.halves_ge_3` is §75(e); `M.theorem_A_halves` from §80 now carries a
+`generalizes` edge onto it, sourced to the note's own *"at j = 3 this is §75(e)
+in one line"*. And batch 21's `M.mass_bound_76` gained the derivation step that
+produces it (`M.newton_e3_criterion` + `M.two_orbits` + `M.parseval_hierarchy`),
+so the superseded bound now has a chain and is not a bare tombstone.
+
+## Deferred
+
+`Q.phase_word_p2_nonzero` records the one surviving 3-adic statement as a
+**target, not a belief** — exhaustively true at `h ≤ 32`, untested off the
+full-like stratum beyond that — together with the object that would settle it
+(a phase-shadow census at `h = 64`, needing §74(d)'s two-level
+meet-in-the-middle). Recorded rather than banked, because the note fences it.
+
+**Batch bound:** commits — 7, ended at the seam before §70.
