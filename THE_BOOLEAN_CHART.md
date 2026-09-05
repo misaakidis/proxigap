@@ -1037,6 +1037,14 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The reciprocal lines and the vanishing-sum principle (O026 §117) `[P]`+`[T]`:** for `X^m + εX^{hi−m}` the rows `i` and `a−i`
+  are conjugate, so the line imposes `⌈(a−1)/2⌉` conditions — the ternary runners-up at `n = 32` explained. `X^m(1+X)` is the
+  coordinate line on `T ⊎ {n/2}` with the middle record silent; its family grows 13 → 2797 from `n = 32` to `64` against the
+  two-term line's 113 → 277,537: one bracket below, and every solution contains an antipodal pair (Lam–Leung at a 2-power
+  conductor, the ramified place). O2 over `ℤ[ζ]` for cyclotomic lines is one conjecture: **an `(a−1)`-gap in `E_T E_D` forces
+  `T ⊎ D` periodic of order `≥ 2^{⌈log₂a⌉−1}` up to a census-free defect** `[C]`. Prize status table in §117(e).
+  Harness `experiments/o026da_reciprocal.py`.
+
 - **The periodic side of O2, closed (O026 §116) `[P]`+`[T]`:** the lines pierced by every `μ_M`-periodic set are exactly
   `span{X^{t+i} − (−1)^t ω X^i : a−M ≤ i ≤ M}` (dimension `2M+1−a`, empty beyond rung `2M`), and only the two-term direction carries
   a census — no line of any shape moves the bracket on periodic sets. Galois shells: `e_1 = ⋯ = e_{M−1} = 0 ⟺ μ_M`-periodic over
