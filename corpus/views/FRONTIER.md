@@ -28,3 +28,4 @@
 | id | statement | verified_how |
 |---|---|---|
 | M.one_octave | (ONE OCTAVE)  for every phase member there is a d < h/2 with fold(z^d A) having a ZERO ROW where fold(z^d t) is 1 | none as a proof -- verified on 656 + 44 + 32 members and stated as a conjecture in its own fence |
+| M.survival_law | THE SURVIVAL LAW: for every phase member and every odd kernel move, the winding's gap vector over the one ruler is NONZERO | none as a proof -- the boundary cases are theorems and the base is enumerated at two conductors, but the law itself is open |

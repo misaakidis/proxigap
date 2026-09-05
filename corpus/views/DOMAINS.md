@@ -7,7 +7,7 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 115 claim(s)
+- 117 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
@@ -19,7 +19,7 @@ binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of
 
 NP membership, decidability, genericity-vs-hardness.
 
-- 9 claim(s)
+- 10 claim(s)
 
 ## `D.cyclotomic` — cyclotomic arithmetic
 
@@ -61,7 +61,7 @@ partition functions, Bragg peaks, forbidden symmetries, crystallography. The voc
 
 QFT, Shor, bond dimension, tensor-network states. Reached for in rounds 306-316 when asking what the code looks like as a quantum object.
 
-- 2 claim(s)
+- 3 claim(s)
 
 ## `D.signal` — signal processing / compressed sensing
 
@@ -88,6 +88,7 @@ Nyquist sampling, mutual coherence, RIP, sparse recovery. Reached for when askin
 | B.coding.physics.triorthogonal_towers | SHARED-MECHANISM | D.coding ↔ D.physics | v(e_1) >= 2^J iff the first J bit-columns of the support are J-orthogonal, and phase iff the triple-sum bit-columns are totally orthogonal -- the triorthogonal matrices of magic-state distillation. Haah's towers are the lift tower, and the born bound is a no-go statement for born towers | a dictionary, not an import: the orthogonality conditions match term for term, but no distillation theorem is used to prove anything here and no bound here is claimed for distillation |
 | B.coding.physics.word_is_a_spinor | SHARED-MECHANISM | D.coding ↔ D.physics | the degree of freedom IS the spin: the word is a spinor on the fold double cover (a full base turn is -1), pair-freeness is the absence of filled orbitals -- maximally spin-polarized fermionic states -- the sign word is the spin word, kernel moves are spin-flip strings, and the open core is a spin-parity superselection statement whose mod-8 quantization meets the Fidkowski-Kitaev Z/8 | the dictionary is exact and it produced a genuinely new state invariant, so this is more than decoration -- but the invariant it produced is measured ORTHOGONAL to the detection question, so nothing on the proof path may rest on it. The Z/8 match is a coincidence of shape until a map is exhibited |
 | B.coding.quantum.carry_is_entanglement | SHARED-MECHANISM | D.coding ↔ D.quantum | entanglement is the carry: the exact Pauli-group extension 0 -> Z/4 -> P -> F_2^{2n} -> 0 has the quadrature tower as its phases and the symplectic form as its commutator, which is the frame the earlier Arf flag was reaching for. Words are Slater states, e_j is the j-particle amplitude, and set-land is Pauli exclusion | a frame, not an import: the extension is exact and the dictionary is term-for-term, but no quantum theorem is used to prove anything here and the corresponding mod-4 invariant was measured and found NOT to be an invariant (about 53/47 on the open set, owned) |
+| B.coding.quantum.state_is_a_stabilizer_state | ISOMORPHISM | D.coding ↔ D.quantum | the configuration's quantum state is a stabilizer state by EXPLICIT TABLEAU: generators i^{-q(a)-2<rho,a>} X(a) Z(rho AND a) over the kernel, plus Z of the orthogonal complement. The Wu meet-form diagonal is the X-to-Z coupling and ABK evenness is the absence of a magic phase |  |
 | B.coding_chemistry.huckel | ANALOGY | D.coding ↔ D.physics | The syndrome equals the Huckel energy of the configuration's graph. | The identity holds and the CONCLUSION does not: the crystal is NOT aromatic, and no one-body translation-invariant reading survives. Kept so the energy analogy is not re-imported with aromaticity attached. |
 | B.coding_combinatorics.littlewood_offord | ISOMORPHISM | D.coding ↔ D.combinatorics | Both terminal statements ARE Littlewood-Offord problems; safety is anticoncentration and the crystal is the Erdos/Sperner extremal. |  |
 | B.coding_complexity.sos_barrier | SPECIALIZATION | D.coding ↔ D.complexity | Every condition in the chain has the shape SoS and Polynomial Calculus are proved unable to capture (divisibility). |  |

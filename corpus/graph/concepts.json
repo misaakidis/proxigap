@@ -39,6 +39,10 @@
   "gloss": "the sum-of-coefficients functional. The phase forces eps(e_1) + eps(e_2) = 1 so eps kills the whole image of Psi; its blindness is derived, not observed -- on negation-closed data eps(C) = C(m,3) mod 2, which the mass law forbids from being odd",
   "name": "the augmentation epsilon"
  },
+ "C.band_dispersion": {
+  "gloss": "gaps are band gaps and survival is forbidden-band radiation; odd moves are units, e_2 is a unit, so the leading cancellation is the sampler beam against the pair beam with the interaction beam as the only corrector -- absent on the doubled stratum, which is the interference reading of the stratification",
+  "name": "the band dictionary"
+ },
  "C.bispectrum": {
   "gloss": "Shat(j) Shat(k) conj(Shat(j+k)) is rotation- and <3>-invariant and its imaginary part negates exactly under the antipode -- the only instrument in the corpus that sees chirality, and it sees it only as a RELATIVE sign, which any unordered signature destroys",
   "name": "the bispectrum as the angular chart"
@@ -275,6 +279,10 @@
   "gloss": "the line at which each cell is expected to be hit once; it predicts the bad n and the bad m independently",
   "name": "the occupancy-one critical line"
  },
+ "C.one_ruler": {
+  "gloss": "in w-coordinates the fold is truncation and truncation truncates depth profiles, so G(Y) = G(Z) intersect [0, H/2): the whole tower carries ONE gap sequence, read by octaves. Downward detection is then low-gap detection, and the visibility filtration is the depth filtration of the gap vector",
+  "name": "the one ruler -- gap sequences are hereditary"
+ },
  "C.pair_free": {
   "gloss": "excluding configurations that are unions of antipodal pairs; the removal of the kernel that satisfies every odd pencil automatically",
   "name": "pair-freeness"
@@ -446,5 +454,9 @@
  "C.witt_components": {
   "gloss": "with w(T) = sum [zeta^t] the records are e_1 = x_0, e_2 = -x_1, e_3 = x_3 - x_0 x_1, e_4 = x_0 x_3 - x_2; phase is x_3 = x_0 x_1 mod 2 and dark is the same mod 4, so the whole safety question is one congruence between two Witt components",
   "name": "Witt components of the Teichmuller sum"
+ },
+ "C.zero_quantum_discount": {
+  "gloss": "a soundness statement that says a set is EMPTY takes no quantum discount: a single quantum prover's value equals the classical unbounded value, so the quantum delta is identically zero in every world. Quantum accelerates finding, not existence",
+  "name": "zero quantum discount"
  }
 }

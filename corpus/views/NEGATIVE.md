@@ -34,6 +34,7 @@
 | SUPERSEDED | M.dirt_demand_26_4 | N_0 <= 2^26.4 |  | d98f100 | M.dirt_bound |
 | TERMINAL | M.echo_does_not_recurse | the folded system is NOT a smaller member's system (0/40), so (ONE OCTAVE) is FLAT, not inductive;   the second octave is strictly worse, 656 -> 640 |  |  | the natural induction is absent, which is why the other lanes route their octave inductions through mono-parity lifts and the minority-parity count instead |
 | TERMINAL | M.epsilon_of_product_certificate | eps(c*g) as a certificate      [VACUOUS -- eps is a ring homomorphism] |  |  | vacuous rather than false; cite it, never build on it |
+| TERMINAL | M.exact_completeness_fails | exact completeness FAILS on 248 of 544 states, on both strata -- the sufficient condition is strictly NOT necessary |  |  | a sufficient condition that is not necessary cannot be the mechanism, so this closes the route of proving it by proving completeness -- while leaving the sufficiency intact where it applies |
 | SUPERSEDED | M.exit_theorem | every phase member has a fold level j >= 1 with fold^j(F) not in L_j |  | c426586 | M.first_fold_exit |
 | REFUTED | M.hadamard_cascade | the digit-sum cross term as a RING PRODUCT      [FALSE -- it is the coefficientwise MEET] |  | c426586 | the cross term is the coefficientwise meet, not a ring product. The correct commutator is [beta,eps](g) = g AND x^h g, which is ZERO on sections -- so the whole cascade built on it was vacuous where it was not wrong |
 | SUPERSEDED | M.mass_bound_76 | (\\|T\\|-2)^2 <= (9h/4)*delta      [SUPERSEDED: the factor h/4 is spurious] |  | 500003c | M.mass_bound |
@@ -48,3 +49,4 @@
 | STEP | M.prime_choice_principle→M.three_adic_unit_law |  | C.three_adic_sieve |  |  |
 | STEP | M.digit_law+M.L2_theorem→M.L1_law |  | C.ultrametric, C.carry_law |  |  |
 | STEP | M.tritone_identity→M.one_octave |  | C.depth_replaces_frequency |  |  |
+| STEP | M.truncation_criterion+M.level_zero_closed→M.survival_law |  | C.one_ruler, C.band_dispersion |  |  |

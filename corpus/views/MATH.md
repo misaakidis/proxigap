@@ -291,6 +291,17 @@ sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0
 - verified: the certificate has its own centre of gravity
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.bell_surface`
+
+```
+a multi-prover game with POINT-MASS questions has entangled value = classical value, because shared randomness realizes every one-question correlation
+```
+- EQUATION, DERIV
+- holds when: so the deterministic structural rounds are split-prover-safe and the entangled-prover exposure is confined to the SAMPLED modes
+- regimes: G.general
+- verified: [P] -- a protocol-level derivation
+- `c426586` SAFETY.md
+
 ### `M.binomial_ladder`
 
 ```
@@ -314,6 +325,19 @@ e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4
 - regimes: G.smooth
 - verified: one universal polynomial Phi_C
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.block_absorption_split`
+
+```
+Psi(eps_Y x) = eps_Y * Theta(x)   (the comb kills the Frobenius term),  so absorption splits exactly into  digit 0: Psi_Y(p) = F   and   digit 1: Theta_Y(xi) = G + Ccal(p),  with the six-term carry form Ccal
+```
+- EQUATION, THM
+- holds when: the top digit of any absorption obeys KUMMER, because Frobenius is nilpotent upward
+- regimes: G.smooth
+- verified: [T]; verified in full with zero failures on all 544 tower states
+- derivations: 1 path(s), **1 independent**
+  - [M.psi_canonical] via C.fold → [M.projection_identity] via C.fold,C.kummer
+- `c426586` SAFETY.md
 
 ### `M.bond_dimension_is_odd_part`
 
@@ -375,6 +399,19 @@ d* <= 5 on every mixed-parity (non-lift) member
   - [M.lift_doubling] via C.frobenius
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.bound_state_law`
+
+```
+(L-row)  <=>  the bound-state law  ( p_k|_{unocc} in (pi ker Psi_Z)|_{unocc} )  <=>  occupied-shadow absorber;   implies containment, and equals it on K-surjective states
+```
+- EQUATION, MEASURED
+- holds when: K-surjectivity does NOT stratify by e_1 (96 against 64 on the stratum): on 64 stratum states the law is strictly STRONGER than the absorber-shadow lemma and still holds. The doubled failures sit exactly where the law degenerates to plain containment
+- regimes: G.smooth
+- verified: [M] 2,073/2,073 for the absorber law and 160/160 for the L-row; the theorem holds modulo one owed derivation
+- derivations: 1 path(s), **1 independent**
+  - [M.psi_canonical] via C.fold → [M.projection_identity] via C.fold,C.kummer → [M.block_absorption_split] via C.twisted_kummer → [M.certificate_recursion] via C.phantom_pair → [M.joint_certificate_theorem] via C.coinvariants → [M.boundary_identity] via C.coinvariants → [M.defect_theorem] via C.relative_engine
+- `c426586` SAFETY.md
+
 ### `M.boundary_block`
 
 ```
@@ -386,6 +423,19 @@ the new equations sit at fixed socle offsets {1, 2, 4, 5, 6, 10, 12} with kappa-
 - verified: [T]; the forms are identical at kappa = 6, 7, 8
 - derivations: 1 path(s), **1 independent**
   - [M.transport_is_frobenius] via C.frobenius
+- `c426586` SAFETY.md
+
+### `M.boundary_identity`
+
+```
+<lambda_H, R_Z k> = <delta, p|_{unocc}>
+```
+- IDENTITY, THM
+- holds when: a joint certificate reads EXACTLY the absorber's interior: xi dies by stationarity and the walls by Dirichlet. Absorber-independence follows from kernel silence, Ccal(pi ker Psi_Z) contained in im Theta_Y
+- regimes: G.smooth
+- verified: [T]
+- derivations: 1 path(s), **1 independent**
+  - [M.psi_canonical] via C.fold → [M.projection_identity] via C.fold,C.kummer → [M.block_absorption_split] via C.twisted_kummer → [M.certificate_recursion] via C.phantom_pair → [M.joint_certificate_theorem] via C.coinvariants
 - `c426586` SAFETY.md
 
 ### `M.budget`
@@ -556,6 +606,19 @@ Psi_adj = e_2 + F_adj(e_1 *) + y^{-2/3} sigma_3^{-1};   Psi_adj = Theta_adj_tw +
   - [M.jacobian_twist] via C.twisted_kummer
 - `c426586` SAFETY.md
 
+### `M.certificate_recursion`
+
+```
+ker(Psi_Z^ring)^T = { (mu, nu) : nu in ker Theta_Y^T,  Psi_Y^T mu = Ccal^T nu }
+```
+- RECURRENCE, THM
+- holds when: the NEW layer per octave is the stationary spectrum; the lifted certificates are the nu = 0 sector. The dimension formula is exact
+- regimes: G.smooth
+- verified: [T] with the dimension formula exact; zero failures on all 544 tower states
+- derivations: 1 path(s), **1 independent**
+  - [M.psi_canonical] via C.fold → [M.projection_identity] via C.fold,C.kummer → [M.block_absorption_split] via C.twisted_kummer
+- `c426586` SAFETY.md
+
 ### `M.certificates_lift`
 
 ```
@@ -654,6 +717,17 @@ M <= t + 1, up to capacity
 - regimes: G.smooth
 - verified: Theorem VII
 - `7eb72efa` notes/AFFINE_COLLAPSE_20260814.md
+
+### `M.coboundary_2power_law`
+
+```
+v(c(y^j)) = 2^{v_2(j) + 1}
+```
+- IDENTITY, THM
+- holds when: 6,016 asserts
+- regimes: G.smooth
+- verified: [T], 6,016 asserts
+- `c426586` SAFETY.md
 
 ### `M.coboundary_digit_law`
 
@@ -918,6 +992,19 @@ e_3(S) in p_3  <=>  G^q = G mod p_3^2  <=>  e_3(G) = e_1(G) e_2(G),   with e_1(S
 - derivations: 1 path(s), **1 independent**
   - [M.witt_dictionary] via C.witt_components,C.frobenius → [M.triple_angle] via C.frobenius
 - `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
+
+### `M.defect_theorem`
+
+```
+defects of joint certificates = ( (pi ker Psi_Z)|_{unocc} )^perp  exactly;  hence  joint = pair + wall-certificates  <=>  K-surjectivity
+```
+- IDENTITY, THM
+- holds when: derives the measured 544/544 correlation rather than restating it
+- regimes: G.smooth
+- verified: [T]
+- derivations: 1 path(s), **1 independent**
+  - [M.psi_canonical] via C.fold → [M.projection_identity] via C.fold,C.kummer → [M.block_absorption_split] via C.twisted_kummer → [M.certificate_recursion] via C.phantom_pair → [M.joint_certificate_theorem] via C.coinvariants → [M.boundary_identity] via C.coinvariants
+- `c426586` SAFETY.md
 
 ### `M.delsarte_dual_witnesses`
 
@@ -1309,6 +1396,17 @@ p_0 = 0 on every phase member: n_0 = |S intersect evens| is EVEN, hence n_1 is e
   - [M.boolean_fold_identity] via C.fold,C.carry_law → [M.record_vector_fold] via C.lucas → [M.localization_theorem+M.pairfree_class_cap] via C.anf_transform,C.pair_free
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.exact_completeness_fails` — **TERMINAL**
+
+```
+exact completeness FAILS on 248 of 544 states, on both strata -- the sufficient condition is strictly NOT necessary
+```
+- EQUATION, MEASURED
+- holds when: true and closed: the glue's true mechanism on the interacting stratum is finer, and open
+- regimes: G.smooth
+- verified: [M] 248/544, measured on both strata
+- `c426586` SAFETY.md
+
 ### `M.exc_bound`
 
 ```
@@ -1565,6 +1663,19 @@ for every phase member,  fold(Q) not in im(fold(A))
   - [M.gamma_discharge] via C.fold
 - `c426586` SAFETY.md
 
+### `M.forgery_compiler`
+
+```
+any equivocation compiles DETERMINISTICALLY -- unit divisions, no extractor, no rewinding -- into a pair-free configuration violating safety(3)
+```
+- EQUATION, DERIV
+- holds when: so breaking the protocol is disproving the conjecture, not circumventing it
+- regimes: G.general
+- verified: [P] -- a protocol-level derivation; the compilation is deterministic and explicit
+- derivations: 1 path(s), **1 independent**
+  - [M.quadratic_refinement] via C.spin_form → [M.stabilizer_tableau] via C.zero_quantum_discount → [M.zero_quantum_discount] via C.certify_absence
+- `c426586` SAFETY.md
+
 ### `M.four_ceilings`
 
 ```
@@ -1648,6 +1759,19 @@ v(R k) in G(Z)   =>   [R k] != 0
 - verified: [T]; the level functionals are the up-set winding parities, verified 276,384/276,384 at d = 1
 - derivations: 1 path(s), **1 independent**
   - [M.psi_as_coboundary_plus] via C.coinvariants
+- `c426586` SAFETY.md
+
+### `M.gap_sequence_hereditary`
+
+```
+G(Y) = G(Z) intersect [0, H/2)  --  THE GAP SEQUENCE IS HEREDITARY: the whole tower carries ONE ruler, read by octaves
+```
+- IDENTITY, THM
+- holds when: in w-coordinates the fold is truncation, and truncation truncates depth profiles (two lines from the 1-dimensional grading), with occupied equivariance fold(im A'(Z)) = im A'(Y)
+- regimes: G.smooth
+- verified: [T]; 544 states and 32,021 moves, zero failures
+- derivations: 1 path(s), **1 independent**
+  - [M.psi_as_coboundary_plus] via C.coinvariants → [M.gap_level_theorem] via C.one_ruler,C.fold
 - `c426586` SAFETY.md
 
 ### `M.gauss_periods_are_eigenvalues`
@@ -2008,6 +2132,19 @@ Johnson is non-vacuous iff a > n(sqrt(rho) - rho)
   - [M.fibre_is_constant_weight] via C.constant_weight_code,C.gram_convexity
   - [M.clique_bound] via C.gram_convexity
 - `e7b8671d` notes/PRIZE_PROOF_ROUND420_20260820.md
+
+### `M.joint_certificate_theorem`
+
+```
+augmenting the absorption with occupied-shadow, the transpose kernel is { (mu, nu) : nu in ker Theta_Y^T, (Psi_Y^T mu + Ccal^T nu)|_{occ(Y)} = 0 } -- the pair-certificate equation RELAXED OFF-SUPPORT
+```
+- IDENTITY, THM
+- holds when: the fibre symmetry forces nu stationary; the e_1 and b_1 terms of the restricted transpose are the interaction's seat
+- regimes: G.smooth
+- verified: [T]
+- derivations: 1 path(s), **1 independent**
+  - [M.psi_canonical] via C.fold → [M.projection_identity] via C.fold,C.kummer → [M.block_absorption_split] via C.twisted_kummer → [M.certificate_recursion] via C.phantom_pair
+- `c426586` SAFETY.md
 
 ### `M.kernel_generators`
 
@@ -3681,6 +3818,19 @@ the prize IS the square-root line;  the barrier is the ratio of two square roots
 - verified: R23
 - `9a1c218f` notes/PRIZE_PROOF_ROUND23_20260815.md
 
+### `M.stabilizer_tableau`
+
+```
+the state is a STABILIZER state by explicit tableau:  generators i^{-q(a) - 2<rho,a>} X(a) Z(rho AND a)  for a in ker A',  together with Z(K^perp)
+```
+- IDENTITY, THM
+- holds when: the Wu meet-form diagonal is the X-to-Z coupling, and ABK evenness is the statement that there is no magic phase
+- regimes: G.smooth
+- verified: [T] -- 550 states, 5,118 generators, 11.4M phase checks, zero failures
+- derivations: 1 path(s), **1 independent**
+  - [M.quadratic_refinement] via C.spin_form
+- `c426586` SAFETY.md
+
 ### `M.stationary_states_are_kummer`
 
 ```
@@ -3717,6 +3867,18 @@ the exact 3^{s/2} subset-sum law
 - regimes: G.general
 - verified: Corollary C.7, with the law documented exactly
 - `33c9c483` Proxigap/Instances/F97.lean
+
+### `M.survival_law` — **UNVERIFIED**
+
+```
+THE SURVIVAL LAW: for every phase member and every odd kernel move, the winding's gap vector over the one ruler is NONZERO
+```
+- EQUATION, CONJ
+- holds when: the remaining open problem of the S lane, stated exactly. Proved boundary: g_0 = <rho,k>; leading-depth-in-gap 76%; base enumerated at two conductors; the open set quantized to depths 2 and 4 mod 8. BYPASSED, not resolved: safety(3) was proved by a different route
+- regimes: G.smooth
+- verified: none as a proof -- the boundary cases are theorems and the base is enumerated at two conductors, but the law itself is open
+- derivations: 0 path(s), **0 independent**
+- `c426586` SAFETY.md
 
 ### `M.symmetric_half_identity`
 
@@ -3894,6 +4056,19 @@ e_3 = (1 - i) * (sigma_3(mu) - mu^3) / 3
 - regimes: G.smooth
 - verified: [T], with prior art at ROUND664
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.truncation_criterion`
+
+```
+reduction commutes with truncation, so  fold(R_Z k) in im A'(Y)  <=>  the LOW GAP COORDINATES of R_Z k vanish  --  shadow absorption IS low-gap vanishing
+```
+- EQUATION, THM
+- holds when: from the hereditary gap sequence
+- regimes: G.smooth
+- verified: [T]; part of the 544-state, 32,021-move verification
+- derivations: 1 path(s), **1 independent**
+  - [M.psi_as_coboundary_plus] via C.coinvariants → [M.gap_level_theorem] via C.one_ruler,C.fold → [M.gap_sequence_hereditary] via C.one_ruler
+- `c426586` SAFETY.md
 
 ### `M.two_challenges_one_rung`
 
@@ -4090,6 +4265,19 @@ w >= p^{4/n_t}; p > (n_t/4)^{n_t/4} whenever n_t <= 180
   - [M.esseen_identity] via C.littlewood_offord → [M.sparsity_floor_hadamard] via C.canonical_embedding → [M.weight_floor] via C.fold
 - `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
 
+### `M.winding_ring_form`
+
+```
+R_Z k = Ccal^{2H -> H}(k)   -- the winding in closed ring form, five terms, no triple loops
+```
+- IDENTITY, THM
+- holds when: G is the exactly-three-carries band
+- regimes: G.smooth
+- verified: [T]; zero failures on all 544 tower states
+- derivations: 1 path(s), **1 independent**
+  - [M.psi_canonical] via C.fold → [M.projection_identity] via C.fold,C.kummer → [M.block_absorption_split] via C.carry_law
+- `c426586` SAFETY.md
+
 ### `M.window_moments`
 
 ```
@@ -4139,3 +4327,16 @@ P_T - N = ((1+w)^h - 1) Q,   with wrap_k = Q_k mod 2:  the wrap is the carry QUO
   - [M.lift_operator_kernel] via C.frobenius → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law
   - [M.elementary_form] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.zero_quantum_discount`
+
+```
+the structural layer takes ZERO quantum discount: a single quantum prover's value equals the classical unbounded value, so the quantum delta is identically zero IN EVERY WORLD
+```
+- EQUATION, DERIV
+- holds when: soundness is a transcript-EMPTINESS statement, and the game-value equality mentions nothing about what the value is. The two hypotheses -- no computational assumption, single prover -- are exactly the two open exposure rows of the post-quantum ledger
+- regimes: G.general
+- verified: [P] -- a protocol-level derivation; the tableau it rests on is verified
+- derivations: 1 path(s), **1 independent**
+  - [M.quadratic_refinement] via C.spin_form → [M.stabilizer_tableau] via C.zero_quantum_discount
+- `c426586` SAFETY.md

@@ -1,4 +1,30 @@
 {
+ "M.bell_surface": {
+  "area": "quantum",
+  "expr": "a multi-prover game with POINT-MASS questions has entangled value = classical value, because shared randomness realizes every one-question correlation",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "so the deterministic structural rounds are split-prover-safe and the entangled-prover exposure is confined to the SAMPLED modes",
+  "kind": "EQUATION",
+  "payoff": "localises the entangled-prover exposure to exactly the sampled rounds, rather than leaving it global",
+  "provenance": [
+   {
+    "anchor": "**the Bell surface is the",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "eps_ca": "O.eps_ca",
+   "safety": "O.safety"
+  },
+  "verified_how": "[P] -- a protocol-level derivation"
+ },
  "M.bond_dimension_is_odd_part": {
   "area": "quantum",
   "expr": "bond dimension of the period state = the ODD part of the period;  RS states have bond dimension deg+1",
@@ -24,5 +50,83 @@
    }
   },
   "verified_how": "QUANTUM_ALGOS round 1, with a measured cost curve"
+ },
+ "M.forgery_compiler": {
+  "area": "quantum",
+  "expr": "any equivocation compiles DETERMINISTICALLY -- unit divisions, no extractor, no rewinding -- into a pair-free configuration violating safety(3)",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "so breaking the protocol is disproving the conjecture, not circumventing it",
+  "kind": "EQUATION",
+  "payoff": "removes the extractor and the rewinding loss from the security argument entirely, and identifies the attack surface with the mathematical statement",
+  "provenance": [
+   {
+    "anchor": "breaking Crystalline is disproving the conjecture",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "safety": "O.safety"
+  },
+  "verified_how": "[P] -- a protocol-level derivation; the compilation is deterministic and explicit"
+ },
+ "M.stabilizer_tableau": {
+  "area": "quantum",
+  "expr": "the state is a STABILIZER state by explicit tableau:  generators i^{-q(a) - 2<rho,a>} X(a) Z(rho AND a)  for a in ker A',  together with Z(K^perp)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the Wu meet-form diagonal is the X-to-Z coupling, and ABK evenness is the statement that there is no magic phase",
+  "kind": "IDENTITY",
+  "payoff": "makes the quantum reading exact rather than suggestive: the state is classically simulable, and the spin form is its tableau",
+  "provenance": [
+   {
+    "anchor": "generators `i^{−q(a)−2⟨ρ,a⟩}X(a)Z(ρ∧a)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T] -- 550 states, 5,118 generators, 11.4M phase checks, zero failures"
+ },
+ "M.zero_quantum_discount": {
+  "area": "quantum",
+  "expr": "the structural layer takes ZERO quantum discount: a single quantum prover's value equals the classical unbounded value, so the quantum delta is identically zero IN EVERY WORLD",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "soundness is a transcript-EMPTINESS statement, and the game-value equality mentions nothing about what the value is. The two hypotheses -- no computational assumption, single prover -- are exactly the two open exposure rows of the post-quantum ledger",
+  "kind": "EQUATION",
+  "payoff": "what is conditional is CLASSICAL soundness, which is mathematics with no adversary in it -- so the post-quantum question and the safety question are the same question",
+  "provenance": [
+   {
+    "anchor": "takes **zero quantum discount**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "eps_ca": "O.eps_ca",
+   "safety": "O.safety"
+  },
+  "verified_how": "[P] -- a protocol-level derivation; the tableau it rests on is verified"
  }
 }

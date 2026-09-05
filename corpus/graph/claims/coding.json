@@ -3141,6 +3141,55 @@
   "status": "THM",
   "verified_how": "the crystallography closure's surviving technique; Schrijver's SDP level 1 provably adds nothing, confirmed independently here and again at prize-track R272"
  },
+ "K.coding.the_interaction_term_is_load_bearing": {
+  "concepts": [
+   "C.band_dispersion",
+   "C.relative_engine"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.containment_law"
+   },
+   {
+    "kind": "about",
+    "to": "M.bound_state_law"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "c426586",
+    "file": "experiments/s071b_forensics.py",
+    "kind": "COMPUTATION",
+    "measures": "where the containment and disjointness laws fail",
+    "null": "the doubled stratum, where the interaction term is absent",
+    "scale": "544 tower states",
+    "verdict": "1,024 counterexamples, all on the doubled stratum; zero on the interacting one"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "null": "the doubled stratum itself, where the interaction term vanishes -- so the clean/failing split is exactly the presence or absence of one term, not a difference in size or depth",
+  "object": "O.Psi",
+  "provenance": [
+   {
+    "anchor": "the interaction term is load-bearing for the absorber-shadow law",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "scale": "544 tower states, split by stratum",
+  "standing": "LIVE",
+  "statement": "The interaction term is load-bearing for the absorber-shadow law: all 1,024 counterexamples sit on the doubled stratum where the interaction is absent, and there are zero on the stratum where it is present.",
+  "status": "MEASURED",
+  "verified_how": "[M]; the failures are census-triangulated against two other measurements"
+ },
  "K.coding.the_ledgers_are_self_similar": {
   "concepts": [
    "C.quadrature_tower",

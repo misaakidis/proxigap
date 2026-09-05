@@ -25,6 +25,84 @@
   },
   "verified_how": "[T] derived plus 430/430 and 180/180"
  },
+ "M.block_absorption_split": {
+  "area": "engine",
+  "expr": "Psi(eps_Y x) = eps_Y * Theta(x)   (the comb kills the Frobenius term),  so absorption splits exactly into  digit 0: Psi_Y(p) = F   and   digit 1: Theta_Y(xi) = G + Ccal(p),  with the six-term carry form Ccal",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the top digit of any absorption obeys KUMMER, because Frobenius is nilpotent upward",
+  "kind": "EQUATION",
+  "payoff": "derives WHY the twisted-Kummer certificates rule the ring sector, instead of observing that they do",
+  "provenance": [
+   {
+    "anchor": "`Ψ(ε_Yx) = ε_Y·Θ(x)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T]; verified in full with zero failures on all 544 tower states"
+ },
+ "M.bound_state_law": {
+  "area": "engine",
+  "expr": "(L-row)  <=>  the bound-state law  ( p_k|_{unocc} in (pi ker Psi_Z)|_{unocc} )  <=>  occupied-shadow absorber;   implies containment, and equals it on K-surjective states",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "K-surjectivity does NOT stratify by e_1 (96 against 64 on the stratum): on 64 stratum states the law is strictly STRONGER than the absorber-shadow lemma and still holds. The doubled failures sit exactly where the law degenerates to plain containment",
+  "kind": "EQUATION",
+  "payoff": "unifies three separately measured statements into one, and explains the failures as a degeneration rather than as exceptions",
+  "provenance": [
+   {
+    "anchor": "(L-row) ⟺ **the bound-state law**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[M] 2,073/2,073 for the absorber law and 160/160 for the L-row; the theorem holds modulo one owed derivation"
+ },
+ "M.boundary_identity": {
+  "area": "engine",
+  "expr": "<lambda_H, R_Z k> = <delta, p|_{unocc}>",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "a joint certificate reads EXACTLY the absorber's interior: xi dies by stationarity and the walls by Dirichlet. Absorber-independence follows from kernel silence, Ccal(pi ker Psi_Z) contained in im Theta_Y",
+  "kind": "IDENTITY",
+  "payoff": "makes the certificate a boundary reading of an interior, which is what the box frame is for",
+  "provenance": [
+   {
+    "anchor": "`⟨λ_H, R_Zk⟩ = ⟨δ, p|_{unocc}⟩`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T]"
+ },
  "M.carry_free_exchange": {
   "area": "engine",
   "expr": "b*c(a) + x*a*c(b) = a*b*(w + a^2 + x*b^2)",
@@ -157,6 +235,32 @@
   },
   "verified_how": "[T]; exact on 126/126 states"
  },
+ "M.certificate_recursion": {
+  "area": "engine",
+  "expr": "ker(Psi_Z^ring)^T = { (mu, nu) : nu in ker Theta_Y^T,  Psi_Y^T mu = Ccal^T nu }",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the NEW layer per octave is the stationary spectrum; the lifted certificates are the nu = 0 sector. The dimension formula is exact",
+  "kind": "RECURRENCE",
+  "payoff": "derives the visibility filtration and the leading-completeness shape, both of which had been measured",
+  "provenance": [
+   {
+    "anchor": "`ker(Ψ_Z^{ring})^T = {(μ,ν): ν ∈ ker Θ_Y^T, Ψ_Y^Tμ = 𝒞^Tν}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T] with the dimension formula exact; zero failures on all 544 tower states"
+ },
  "M.certificates_lift": {
   "area": "engine",
   "expr": "certificates LIFT by periodization (the certificate tower is nested, 544/544; lifted certificates test the folded winding),  and detection DESCENDS: [fold R_Z k] != 0 at the shadow implies [R_Z k] != 0 at Z",
@@ -209,6 +313,35 @@
   },
   "verified_how": "[T], 2498/2498; conjugation is a filtered automorphism and the graded pieces are 1-dimensional"
  },
+ "M.coboundary_2power_law": {
+  "area": "engine",
+  "expr": "v(c(y^j)) = 2^{v_2(j) + 1}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "6,016 asserts",
+  "kind": "IDENTITY",
+  "payoff": "the coboundary's own ruler, one step coarser than the unit ruler -- which is why depth 2 is never a gap",
+  "provenance": [
+   {
+    "anchor": "`v(c(y^j)) = 2^{v₂(j)+1}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "j": {
+    "range": "a rotation exponent",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "[T], 6,016 asserts"
+ },
  "M.containment_law": {
   "area": "engine",
   "expr": "ring-absorbable => fold absorbed      [FALSE AS UNIVERSAL; true on the interacting stratum]",
@@ -236,6 +369,32 @@
   },
   "verified_how": "12,288/12,288 as measured; 1,024 counterexamples on the stratum the measurement did not cover",
   "why_closed": "re-scoped rather than discarded: the absorber-shadow lemma is a theorem on the INTERACTING stratum and false on the doubled one. The exhaustive 12,288/12,288 evidence had not reached the stratum where e_1 vanishes"
+ },
+ "M.defect_theorem": {
+  "area": "engine",
+  "expr": "defects of joint certificates = ( (pi ker Psi_Z)|_{unocc} )^perp  exactly;  hence  joint = pair + wall-certificates  <=>  K-surjectivity",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "derives the measured 544/544 correlation rather than restating it",
+  "kind": "IDENTITY",
+  "payoff": "turns a measured coincidence into an equivalence",
+  "provenance": [
+   {
+    "anchor": "defects of joint certificates = `((π ker Ψ_Z)|_{unocc})^⊥`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T]"
  },
  "M.dihedral_band_laws": {
   "area": "engine",
@@ -341,6 +500,33 @@
    "T": "O.T"
   },
   "verified_how": "[T]; derived, and the J-case of the source lattice theorem"
+ },
+ "M.exact_completeness_fails": {
+  "area": "engine",
+  "expr": "exact completeness FAILS on 248 of 544 states, on both strata -- the sufficient condition is strictly NOT necessary",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "true and closed: the glue's true mechanism on the interacting stratum is finer, and open",
+  "kind": "EQUATION",
+  "payoff": "stops the next reader from trying to prove the sufficient condition universally",
+  "provenance": [
+   {
+    "anchor": "Exact completeness fails on 248/544 states",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "TERMINAL",
+  "status": "MEASURED",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[M] 248/544, measured on both strata",
+  "why_closed": "a sufficient condition that is not necessary cannot be the mechanism, so this closes the route of proving it by proving completeness -- while leaving the sufficiency intact where it applies"
  },
  "M.exit_theorem": {
   "area": "engine",
@@ -467,6 +653,33 @@
   },
   "verified_how": "[T]; the level functionals are the up-set winding parities, verified 276,384/276,384 at d = 1"
  },
+ "M.gap_sequence_hereditary": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "G(Y) = G(Z) intersect [0, H/2)  --  THE GAP SEQUENCE IS HEREDITARY: the whole tower carries ONE ruler, read by octaves",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "in w-coordinates the fold is truncation, and truncation truncates depth profiles (two lines from the 1-dimensional grading), with occupied equivariance fold(im A'(Z)) = im A'(Y)",
+  "kind": "IDENTITY",
+  "payoff": "collapses the whole tower's bookkeeping to one object: downward detection is low-gap detection, the visibility filtration is the depth filtration of the gap vector, and the persistence spectrum 16/64/576 is the leading gap-octave",
+  "provenance": [
+   {
+    "anchor": "THE GAP SEQUENCE IS HEREDITARY",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T]; 544 states and 32,021 moves, zero failures"
+ },
  "M.isosceles_bound": {
   "area": "engine",
   "expr": "d* = max_x v(R k + Psi x)  satisfies  d* <= H - 3  at both conductors",
@@ -521,6 +734,32 @@
    }
   },
   "verified_how": "[T] at 5 conductors. An earlier y^2 guess is OWNED as its mod-8 truncation -- right to three digits and wrong beyond, which is why it survived the small conductors"
+ },
+ "M.joint_certificate_theorem": {
+  "area": "engine",
+  "expr": "augmenting the absorption with occupied-shadow, the transpose kernel is { (mu, nu) : nu in ker Theta_Y^T, (Psi_Y^T mu + Ccal^T nu)|_{occ(Y)} = 0 } -- the pair-certificate equation RELAXED OFF-SUPPORT",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the fibre symmetry forces nu stationary; the e_1 and b_1 terms of the restricted transpose are the interaction's seat",
+  "kind": "IDENTITY",
+  "payoff": "isolates exactly where the interaction enters, which is what the doubled-stratum failures had been pointing at",
+  "provenance": [
+   {
+    "anchor": "{(μ,ν): ν ∈ ker Θ_Y^T, (Ψ_Y^Tμ + 𝒞^Tν)|_{occ(Y)} = 0}",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T]"
  },
  "M.level_zero_closed": {
   "area": "engine",
@@ -799,6 +1038,59 @@
   },
   "verified_how": "[P] -- a physics reading of proved identities, not an independent proof"
  },
+ "M.survival_law": {
+  "area": "engine",
+  "expr": "THE SURVIVAL LAW: for every phase member and every odd kernel move, the winding's gap vector over the one ruler is NONZERO",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the remaining open problem of the S lane, stated exactly. Proved boundary: g_0 = <rho,k>; leading-depth-in-gap 76%; base enumerated at two conductors; the open set quantized to depths 2 and 4 mod 8. BYPASSED, not resolved: safety(3) was proved by a different route",
+  "kind": "EQUATION",
+  "payoff": "the S lane's whole campaign compressed into one sentence over one object -- which is what makes it a target rather than a direction",
+  "provenance": [
+   {
+    "anchor": "for every phase member and every odd kernel move",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "UNVERIFIED",
+  "status": "CONJ",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T",
+   "safety": "O.safety"
+  },
+  "verified_how": "none as a proof -- the boundary cases are theorems and the base is enumerated at two conductors, but the law itself is open"
+ },
+ "M.truncation_criterion": {
+  "area": "engine",
+  "expr": "reduction commutes with truncation, so  fold(R_Z k) in im A'(Y)  <=>  the LOW GAP COORDINATES of R_Z k vanish  --  shadow absorption IS low-gap vanishing",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "from the hereditary gap sequence",
+  "kind": "EQUATION",
+  "payoff": "the bound-state law becomes 'ring-absorbable implies low-gap-clean', which the document then moves OFF the critical path as scaffolding",
+  "provenance": [
+   {
+    "anchor": "IS low-gap vanishing",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T]; part of the 544-state, 32,021-move verification"
+ },
  "M.visibility_filtration": {
   "area": "engine",
   "expr": "lift-detection  <=>  fold(R k) not in im A'(Y)   -- so the three layers are INTRINSIC: how far the obstruction is visible (shadow / this scale's ring / this scale's support)",
@@ -824,5 +1116,31 @@
    "T": "O.T"
   },
   "verified_how": "[T]"
+ },
+ "M.winding_ring_form": {
+  "area": "engine",
+  "expr": "R_Z k = Ccal^{2H -> H}(k)   -- the winding in closed ring form, five terms, no triple loops",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "G is the exactly-three-carries band",
+  "kind": "IDENTITY",
+  "payoff": "removes the last combinatorial description from the engine: the winding is a ring expression",
+  "provenance": [
+   {
+    "anchor": "**`R_Zk = 𝒞^{2H→H}(k)`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T]; zero failures on all 544 tower states"
  }
 }

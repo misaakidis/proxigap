@@ -40,5 +40,44 @@
   "status": "DERIV",
   "verified_how": "the session's own synthesis, and R327's audit of what it returned",
   "why_closed": "TRUE and worth having run -- the cost curve is measured, not impressionistic -- but it leads nowhere for the prize. Cite it to stop the question being re-opened; do not build on it."
+ },
+ "K.quantum.soundness_is_emptiness_so_no_find_hardness": {
+  "concepts": [
+   "C.zero_quantum_discount",
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.quantum",
+   "D.complexity",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.zero_quantum_discount"
+   },
+   {
+    "kind": "about",
+    "to": "M.forgery_compiler"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.safety",
+  "payoff": "collapses the post-quantum question into the mathematical one, so the protocol's security ledger has exactly one open row and it is safety(3)",
+  "provenance": [
+   {
+    "anchor": "find-hardness anywhere",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The structural layer has no find-hardness anywhere: soundness is a statement that a set is EMPTY, and quantum computation accelerates finding, not existence. So the quantum delta is identically zero and what remains conditional is classical.",
+  "status": "DERIV",
+  "verified_how": "[P]; derived from the game-value equality, which mentions nothing about what the value is"
  }
 }

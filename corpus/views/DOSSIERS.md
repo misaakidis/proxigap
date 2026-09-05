@@ -156,7 +156,7 @@
 - **NOT** NOT four different operators. The mod-4 kill operator, the leave-one-out pair map, the lifting operator for the support tower and the census row generator are ALL Psi -- and the aliasing holds only on words supported on S, which is the operator's domain
 - definition: `FORMAL` at `c426586` SAFETY.md
 - kin: O.e_j, O.kill_target, O.lift_operator — separation: Psi acts on SIGN WORDS and its image is the reachable set; the lift operator L acts on records. Off-support inputs break the alias, by design
-- **49 live · 6 closed · 31 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **62 live · 7 closed · 43 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -165,18 +165,25 @@
 | K.coding.abk_is_a_new_state_invariant | The Brown/ABK invariant of the spin form is a genuinely new state invariant: always even (never landing at 45 degrees), zero on a large stratum, and not reducible to any of the known dichotomies. | MEASURED | LIVE | NOTE |
 | K.coding.enumerate_kernels_never_sample_bases | A method rule, paid for: enumerate kernels, never sample bases for universal claims. A basis-sampling artifact produced a false avoidance law, and with it three further results were killed and owned in the same round. | PROVED | LIVE | NOTE |
 | K.coding.no_fixed_functional_carries_the_engine | Formula-guessing is closed: minimal representers are usually one gap coordinate but its location is state-determined, ten structured families all reach at most 80 of 390, and every single-level functional fails. The proof must be transport or pairing-nondegeneracy. | MEASURED | LIVE | NOTE |
+| K.coding.the_interaction_term_is_load_bearing | The interaction term is load-bearing for the absorber-shadow law: all 1,024 counterexamples sit on the doubled stratum where the interaction is absent, and there are zero on the stratum where it is present. | MEASURED | LIVE | NOTE |
 | K.coding.the_ledgers_are_self_similar | The quadrature ledgers are self-similar: each finer ledger's invariance analysis is the same two-digit problem one layer up, so refinements recur forever and the invariant sought is the tower's LIMIT rather than any one layer's functional. | MEASURED | LIVE | NOTE |
 | K.coding.the_spin_form_is_orthogonal_to_detection | The spin form is completely understood -- evenness, polarization, radical, degeneracy -- and measured ORTHOGONAL to the detection question: the Arf value is engine-independent, with absorbed and obstructed populations balanced across both classes. | MEASURED | LIVE | NOTE |
 | M.abk_evenness | ABK(Z) is always EVEN, and its axis is decided by  #mid mod 4  (0: real, ABK in {0,4};  2: imaginary, ABK in {2,6}) | THM | LIVE | NOTE |
+| M.block_absorption_split | Psi(eps_Y x) = eps_Y * Theta(x)   (the comb kills the Frobenius term),  so absorption splits exactly into  digit 0: Psi_Y(p) = F   and   digit 1: Theta_Y(xi) = G + Ccal(p),  with the six-term carry form Ccal | THM | LIVE | NOTE |
+| M.bound_state_law | (L-row)  <=>  the bound-state law  ( p_k\\|_{unocc} in (pi ker Psi_Z)\\|_{unocc} )  <=>  occupied-shadow absorber;   implies containment, and equals it on K-surjective states | MEASURED | LIVE | NOTE |
+| M.boundary_identity | <lambda_H, R_Z k> = <delta, p\\|_{unocc}> | THM | LIVE | NOTE |
 | M.carry_law_opened | fold(Q) = Q_2' + T_2(beta) + R*beta     -- second band + pair layer + middle band | THM | LIVE | NOTE |
 | M.certificate_dichotomy | ring 37,376  +  phantom-pair 28,672  =  all 66,048 open vectors;  zero beyond pairs | MEASURED | LIVE | NOTE |
 | M.certificate_operator | Psi_adj = e_2 + F_adj(e_1 *) + y^{-2/3} sigma_3^{-1};   Psi_adj = Theta_adj_tw + filtration-raising | THM | LIVE | NOTE |
+| M.certificate_recursion | ker(Psi_Z^ring)^T = { (mu, nu) : nu in ker Theta_Y^T,  Psi_Y^T mu = Ccal^T nu } | THM | LIVE | NOTE |
 | M.certificates_lift | certificates LIFT by periodization (the certificate tower is nested, 544/544; lifted certificates test the folded winding),  and detection DESCENDS: [fold R_Z k] != 0 at the shadow implies [R_Z k] != 0 at Z | THM | LIVE | NOTE |
 | M.certifier_law | the kill class is the ternary shadow of the half-ball the defect AVOIDS;   W = [t = a+1] | THM | LIVE | NOTE |
 | M.chirality_invisible_mod2 | the tripling flow is ACHIRAL and its orbits are chiral-paired except in the deepest two shells;   conjugation acts trivially on every gap coordinate, so chirality is invisible mod 2 | THM | LIVE | NOTE |
+| M.coboundary_2power_law | v(c(y^j)) = 2^{v_2(j) + 1} | THM | LIVE | NOTE |
 | M.coboundary_digit_law | Lambda(f) = sigma_3(f)/f = tau^{v(f)} * sigma_3(u)/u is always a UNIT, tau = 1 + x + x^2;   and   v(tau^d - 1) = 2^{v_2(d)} | THM | LIVE | NOTE |
 | M.cohomological_form | R_g is a PERMUTATION MODULE for Gamma = <3>, so R_g / im(sigma_3 + 1) = F_2^{#orbits} with an element's class = its vector of ORBIT-SUMS, and #orbits = 2 log_2 g - 1.   Safety at the root = that class is nonzero | DERIV | LIVE | NOTE |
 | M.condition_family_closed | the condition family C -> V -> Z STABILIZES IN TWO STEPS | THM | LIVE | NOTE |
+| M.defect_theorem | defects of joint certificates = ( (pi ker Psi_Z)\\|_{unocc} )^perp  exactly;  hence  joint = pair + wall-certificates  <=>  K-surjectivity | THM | LIVE | NOTE |
 | M.digit_lemma | A*b^{(d)} = K^{(d)} + s_d * c   for d < kappa   (boundary = class digit times count parity),   degenerating at d = kappa to K^{(kappa)} = Q | THM | LIVE | NOTE |
 | M.dihedral_band_laws | under reflection the bands swap 0 <-> 2 off the DC class and TWIST 1 <-> 2 on it;  columns are rho-equivariant, so reflection plus translations act dihedrally on the engine | THM | LIVE | NOTE |
 | M.engine_final_form | for every odd rho-orthogonal move, EITHER [R k] != 0 in coker Psi_ring, OR the absorber coset misses the occupied subspace | THM | LIVE | NOTE |
@@ -188,8 +195,10 @@
 | M.folded_carry_law | for every phase member,  fold(Q) not in im(fold(A)) | MEASURED | LIVE | NOTE |
 | M.gamma_discharge | fold(gamma) = gamma'(pi S) | THM | LIVE | NOTE |
 | M.gap_level_theorem | v(R k) in G(Z)   =>   [R k] != 0 | THM | LIVE | NOTE |
+| M.gap_sequence_hereditary | G(Y) = G(Z) intersect [0, H/2)  --  THE GAP SEQUENCE IS HEREDITARY: the whole tower carries ONE ruler, read by octaves | THM | LIVE | NOTE |
 | M.isosceles_bound | d* = max_x v(R k + Psi x)  satisfies  d* <= H - 3  at both conductors | MEASURED | LIVE | NOTE |
 | M.jacobian_twist | lambda . sigma_3 = lambda . (y^{-2/3} *)   -- the Nakayama twist of the sampler is rotation by -2 * 3^{-1}, the Jacobian of y -> y^3 | THM | LIVE | NOTE |
+| M.joint_certificate_theorem | augmenting the absorption with occupied-shadow, the transpose kernel is { (mu, nu) : nu in ker Theta_Y^T, (Psi_Y^T mu + Ccal^T nu)\\|_{occ(Y)} = 0 } -- the pair-certificate equation RELAXED OFF-SUPPORT | THM | LIVE | NOTE |
 | M.kernel_window | the kernel classes are exactly  rho = 3*beta  mod 2^a  -- the ternary shadow of the ball at its own scale | THM | LIVE | NOTE |
 | M.kill_statement | safety(3)  <=>  F not in Psi(V_S)  for every phase member,   F = (e_3)_Z / 2  mod 2 | THM | LIVE | NOTE |
 | M.level_zero_closed | digit_0(R k) = <rho, k>,   so the engine holds for every k with <rho, k> = 1 | THM | LIVE | NOTE |
@@ -207,10 +216,14 @@
 | M.quadratic_refinement | Wtilde(k XOR k') = Wtilde(k) + Wtilde(k') - 2 Wtilde(k AND k') | THM | LIVE | NOTE |
 | M.ring_sector_detection | ring-level detection covers 57% of the open set (37,376 of 66,048; 182 of 302 states with full ring parity representers);   and ker Theta_adj_tw detects IDENTICALLY | MEASURED | LIVE | NOTE |
 | M.source_lattice_theorem | realizable phantom sources = ( (ker Psi_ring) restricted to the unoccupied positions )^perp | THM | LIVE | NOTE |
+| M.stabilizer_tableau | the state is a STABILIZER state by explicit tableau:  generators i^{-q(a) - 2<rho,a>} X(a) Z(rho AND a)  for a in ker A',  together with Z(K^perp) | THM | LIVE | NOTE |
 | M.stationary_states_are_kummer | the stationary states are the Kummer kernels:  sigma_3 v = E_2 v  -- the eigenvalue equation, with E_2 the Bloch phase;  T-invariant ones only at the quarter-turn shells | DERIV | LIVE | NOTE |
+| M.survival_law | THE SURVIVAL LAW: for every phase member and every odd kernel move, the winding's gap vector over the one ruler is NONZERO | CONJ | UNVERIFIED | NOTE |
 | M.transfer_determinant | det M_U = V_Ubar     -- the folded carry locator | THM | LIVE | NOTE |
+| M.truncation_criterion | reduction commutes with truncation, so  fold(R_Z k) in im A'(Y)  <=>  the LOW GAP COORDINATES of R_Z k vanish  --  shadow absorption IS low-gap vanishing | THM | LIVE | NOTE |
 | M.two_digit_affine_system | kill-failure  <=>  A*b = gamma + Q     (affine in the sign word);   injective phase-descent  <=>  A*d = Q.   ONE matrix, two targets differing by exactly gamma | THM | LIVE | NOTE |
 | M.visibility_filtration | lift-detection  <=>  fold(R k) not in im A'(Y)   -- so the three layers are INTRINSIC: how far the obstruction is visible (shadow / this scale's ring / this scale's support) | THM | LIVE | NOTE |
+| M.winding_ring_form | R_Z k = Ccal^{2H -> H}(k)   -- the winding in closed ring form, five terms, no triple loops | THM | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
 
@@ -219,6 +232,7 @@
 | M.containment_law | ring-absorbable => fold absorbed      [FALSE AS UNIVERSAL; true on the interacting stratum] | MEASURED | SUPERSEDED | NOTE |
 | M.dichotomy_conjecture | solvable => flattenable, at multiset scope      [FALSE] | CONJ | REFUTED | NOTE |
 | M.epsilon_of_product_certificate | eps(c*g) as a certificate      [VACUOUS -- eps is a ring homomorphism] | DERIV | TERMINAL | NOTE |
+| M.exact_completeness_fails | exact completeness FAILS on 248 of 544 states, on both strata -- the sufficient condition is strictly NOT necessary | MEASURED | TERMINAL | NOTE |
 | M.exit_theorem | every phase member has a fold level j >= 1 with fold^j(F) not in L_j | CONJ | SUPERSEDED | NOTE |
 | M.hadamard_cascade | the digit-sum cross term as a RING PRODUCT      [FALSE -- it is the coefficientwise MEET] | DERIV | REFUTED | NOTE |
 | M.single_functional_is_insufficient | no single functional can certify: the obstruction has codimension >= 2;  and no certificate exists at a non-unit node, where L is injective;  digit_j alone and digit_{h/2} alone are both insufficient | THM | TERMINAL | NOTE |
@@ -258,6 +272,18 @@
 | M.projection_identity | M.certificates_lift | C.fold | LIVE | the fold being a ring homomorphism gives both the lift and the descent |
 | M.certificates_lift | M.visibility_filtration | C.fold | LIVE | the lift criterion, read as a property of the obstruction rather than of the bookkeeping |
 | M.psi_canonical | M.projection_identity | C.fold | LIVE | the fold is a ring homomorphism and every term of Psi is a ring operation |
+| M.projection_identity | M.block_absorption_split | C.fold, C.kummer | LIVE | the comb kills the Frobenius term, so the absorption splits by digit |
+| M.block_absorption_split | M.winding_ring_form | C.carry_law | LIVE | the six-term carry form, evaluated across the octave |
+| M.block_absorption_split | M.certificate_recursion | C.twisted_kummer | LIVE | dualising the split gives the per-octave recursion with the stationary spectrum as the new layer |
+| M.certificate_recursion | M.joint_certificate_theorem | C.phantom_pair | LIVE | relaxing the certificate equation off-support |
+| M.joint_certificate_theorem | M.boundary_identity | C.coinvariants | LIVE | stationarity kills the interior term and Dirichlet the walls |
+| M.boundary_identity | M.defect_theorem | C.coinvariants | LIVE | the boundary reading identifies the defect space exactly |
+| M.defect_theorem | M.bound_state_law | C.relative_engine | LIVE | three separately measured statements are shown equivalent |
+| M.gap_level_theorem | M.gap_sequence_hereditary | C.one_ruler, C.fold | LIVE | the fold is truncation in w-coordinates, and truncation truncates depth profiles |
+| M.gap_sequence_hereditary | M.truncation_criterion | C.one_ruler | LIVE | reduction commutes with truncation |
+| M.truncation_criterion+M.level_zero_closed | M.survival_law | C.one_ruler, C.band_dispersion | UNVERIFIED | the engine restated over the one ruler; the boundary cases are theorems and the law itself is not |
+| M.stabilizer_tableau | M.zero_quantum_discount | C.zero_quantum_discount | LIVE | the value equality is about emptiness, so it holds whatever the value is |
+| M.quadratic_refinement | M.stabilizer_tableau | C.spin_form | LIVE | the Wu meet-form diagonal is the X-to-Z coupling of the tableau |
 
 **Not read yet** — 168 mention(s) of 'operator Psi -- one object, four names', 'Psi' across 61 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -302,7 +328,7 @@
 
 - **of** ['configuration'] → a subset of mu_n of size m = n - s; its elements are DOMAIN POINTS
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **165 live · 10 closed · 131 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
+- **177 live · 11 closed · 144 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
 
 **Live**
 
@@ -331,9 +357,12 @@
 | M.antipodal_phase_conditions | phase  <=>  (fold) F(pbar)*cbar_1 = cbar_3   AND   (carry) c(pbar) + pbar*cbar_2 + cbar_3 + wrap(F(ptilde)c_1) + wrap(c_3) = 0 | PROVED | LIVE | NOTE |
 | M.balance | sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0 | PROVED | LIVE | NOTE |
 | M.block2 | e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4 | PROVED | LIVE | NOTE |
+| M.block_absorption_split | Psi(eps_Y x) = eps_Y * Theta(x)   (the comb kills the Frobenius term),  so absorption splits exactly into  digit 0: Psi_Y(p) = F   and   digit 1: Theta_Y(xi) = G + Ccal(p),  with the six-term carry form Ccal | THM | LIVE | NOTE |
 | M.boolean_fold_identity | e_3(X) = A(z^2) + (1+z) B(z^2)   with   A = e_3(P) + (1+w) e_2(Q) e_1(P),   B = e_1(Q) e_2(P) + (1+w) e_3(Q) | PROVED | LIVE | NOTE |
 | M.born_bound_measured | d* <= 5 on every mixed-parity (non-lift) member | MEASURED | LIVE | NOTE |
+| M.bound_state_law | (L-row)  <=>  the bound-state law  ( p_k\\|_{unocc} in (pi ker Psi_Z)\\|_{unocc} )  <=>  occupied-shadow absorber;   implies containment, and equals it on K-surjective states | MEASURED | LIVE | NOTE |
 | M.boundary_block | the new equations sit at fixed socle offsets {1, 2, 4, 5, 6, 10, 12} with kappa-independent forms (identical at kappa = 6, 7, 8) | THM | LIVE | NOTE |
+| M.boundary_identity | <lambda_H, R_Z k> = <delta, p\\|_{unocc}> | THM | LIVE | NOTE |
 | M.carry_formula | e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2 | PROVED | LIVE | COMMIT |
 | M.carry_free_exchange | b*c(a) + x*a*c(b) = a*b*(w + a^2 + x*b^2) | THM | LIVE | NOTE |
 | M.carry_law_opened | fold(Q) = Q_2' + T_2(beta) + R*beta     -- second band + pair layer + middle band | THM | LIVE | NOTE |
@@ -341,6 +370,7 @@
 | M.census_accounting | invariant(336)  union  branchA(112)  union  branchC(256)  =  the h = 32 census,  656 = 656 AS SETS | THM | LIVE | NOTE |
 | M.census_split_656 | 656 = 40 + 40 mono-parity + 576 MIXED;   the banked fold-depth spectrum {1:16, 2:64, 4:576} IS the parity split | PROVED | LIVE | NOTE |
 | M.certificate_dichotomy | ring 37,376  +  phantom-pair 28,672  =  all 66,048 open vectors;  zero beyond pairs | MEASURED | LIVE | NOTE |
+| M.certificate_recursion | ker(Psi_Z^ring)^T = { (mu, nu) : nu in ker Theta_Y^T,  Psi_Y^T mu = Ccal^T nu } | THM | LIVE | NOTE |
 | M.certificates_lift | certificates LIFT by periodization (the certificate tower is nested, 544/544; lifted certificates test the folded winding),  and detection DESCENDS: [fold R_Z k] != 0 at the shadow implies [R_Z k] != 0 at Z | THM | LIVE | NOTE |
 | M.certifier_law | the kill class is the ternary shadow of the half-ball the defect AVOIDS;   W = [t = a+1] | THM | LIVE | NOTE |
 | M.chebyshev_failure | phase = the failure of Chebyshev's T_3 for a sum, mod 4;   dark = the same, mod 8 | PROVED | LIVE | NOTE |
@@ -352,6 +382,7 @@
 | M.corner_law | leaves of size 1, 2 and 4 give 3-units;  the 3-adic law holds on every word of mass 6 and 10 | PROVED | LIVE | NOTE |
 | M.crosspair_born_bound | d* = [e_0 = o_0] <= 1 on every cross-pair member | PROVED | LIVE | NOTE |
 | M.deep_branch_criterion | e_3(S) in p_3  <=>  G^q = G mod p_3^2  <=>  e_3(G) = e_1(G) e_2(G),   with e_1(S) = (1+i)G and (1+i)^{q-1} = -2 mod 9 | PROVED | LIVE | NOTE |
+| M.defect_theorem | defects of joint certificates = ( (pi ker Psi_Z)\\|_{unocc} )^perp  exactly;  hence  joint = pair + wall-certificates  <=>  K-surjectivity | THM | LIVE | NOTE |
 | M.digit_law | gamma(a)_o = [nu even] * w'^{nu+1}   mod w'^{nu+2},   nu = v'(a'a'') | PROVED | LIVE | NOTE |
 | M.digit_lemma | A*b^{(d)} = K^{(d)} + s_d * c   for d < kappa   (boundary = class digit times count parity),   degenerating at d = kappa to K^{(kappa)} = Q | THM | LIVE | NOTE |
 | M.digital_theorem | e_j(T) = C(m, j) mod q, for EVERY T | PROVED | LIVE | NOTE |
@@ -373,9 +404,11 @@
 | M.fold_law | fold-fibre backgrounds have  e_1 = w^{h/2} pbar,  e_2 = (1 + w^{h/2}) F(pbar),  e_3 = w^{h/2} Gamma(pbar);   with deep circles, phase forces rho(core) = e_1(2 Pbar)  mod w^{h/2} | PROVED | LIVE | NOTE |
 | M.fold_of_core | e_3(Cbar) = F(pbar) * e_1(Cbar)   at h/2 -- the core is a host for the twist e_1(2 Pbar) | PROVED | LIVE | NOTE |
 | M.folded_carry_law | for every phase member,  fold(Q) not in im(fold(A)) | MEASURED | LIVE | NOTE |
+| M.forgery_compiler | any equivocation compiles DETERMINISTICALLY -- unit divisions, no extractor, no rewinding -- into a pair-free configuration violating safety(3) | DERIV | LIVE | NOTE |
 | M.full_config_fold | e_1^2 = 2 e_2   (a Pell locator);   e_3(F) = f^3/2 - w(f),  w the Frobenius carry at 3 | PROVED | LIVE | NOTE |
 | M.gamma_discharge | fold(gamma) = gamma'(pi S) | THM | LIVE | NOTE |
 | M.gap_level_theorem | v(R k) in G(Z)   =>   [R k] != 0 | THM | LIVE | NOTE |
+| M.gap_sequence_hereditary | G(Y) = G(Z) intersect [0, H/2)  --  THE GAP SEQUENCE IS HEREDITARY: the whole tower carries ONE ruler, read by octaves | THM | LIVE | NOTE |
 | M.gaussian_spine | B union (B+h) is a phase member at conductor 2h   <=>   sigma_3(f) = f^3  in F_2[x]/(x^h - 1),  f = e_1(B) | THM | LIVE | NOTE |
 | M.generic_born_bound | halves of even size with v(e_1(A)), v(e_1(B)) >= 2   =>   v(e3bar(T)) <= h+5 | PROVED | LIVE | NOTE |
 | M.graeffe | the Pell norm IS the root-squaring (Graeffe) transform | PROVED | LIVE | COMMIT |
@@ -390,6 +423,7 @@
 | M.integer_moment_law | escape_k = floor(P_k / 2) + P_{h+k} + L_k,   P_j = sum_{triples} C(t_1 + t_2 + t_3, j) | PROVED | LIVE | NOTE |
 | M.inverse_set_identity | e_{m-i}(T) = e_m(T) * e_i(T^{-1}) | PROVED | LIVE | COMMIT |
 | M.isometry_invariance | darkness is invariant under the full isometry group Z/h semidirect (Z/h)^x;   t(aS) + sigma_a(t(S)) in im A(aS)  and  t(S+r) + rho_{3r}(t(S)) in im A(S+r);   so S is dark <=> aS + r is dark | MEASURED | LIVE | NOTE |
+| M.joint_certificate_theorem | augmenting the absorption with occupied-shadow, the transpose kernel is { (mu, nu) : nu in ker Theta_Y^T, (Psi_Y^T mu + Ccal^T nu)\\|_{occ(Y)} = 0 } -- the pair-certificate equation RELAXED OFF-SUPPORT | THM | LIVE | NOTE |
 | M.kernel_window | the kernel classes are exactly  rho = 3*beta  mod 2^a  -- the ternary shadow of the ball at its own scale | THM | LIVE | NOTE |
 | M.kill_closed_form | Ecal = a*(gamma(a) + E_2),   Ocal = b*(y*gamma(b) + E_2),   v(e3bar(T)) = min( 2*v(Ecal + Ocal),  2*v(Ocal) + 1 );   darkness = E_2 matching BOTH spine defects, one twisted by y | PROVED | LIVE | NOTE |
 | M.kill_depth | kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  so  d*(S) = max_b kd(b) = max{d : t in im A + (z^d)} | PROVED | LIVE | NOTE |
@@ -457,7 +491,9 @@
 | M.smallest_born_object | halves A = [0,n), B = {q, q+g}:   v(Ocal) = n-2+g  (phase <=> g >= 2),   v(Ecal) = n-1+v(1 + u*y^c),  u = sigma_3(w)/w,  c = 2q+g+1;   hence d* = 0/5/4 for g = 2/4/>=8 | PROVED | LIVE | NOTE |
 | M.source_lattice_theorem | realizable phantom sources = ( (ker Psi_ring) restricted to the unoccupied positions )^perp | THM | LIVE | NOTE |
 | M.split_identity | e_3(S) = 0  <=>  c(a) = a*Etilde  AND  y*c(b) = b*Etilde,   A = S_even/2,  B = (S_odd - 1)/2,  a = e_1(A), b = e_1(B), Etilde = e_2(A) + y*e_2(B) | PROVED | LIVE | NOTE |
+| M.stabilizer_tableau | the state is a STABILIZER state by explicit tableau:  generators i^{-q(a) - 2<rho,a>} X(a) Z(rho AND a)  for a in ker A',  together with Z(K^perp) | THM | LIVE | NOTE |
 | M.stationary_states_are_kummer | the stationary states are the Kummer kernels:  sigma_3 v = E_2 v  -- the eigenvalue equation, with E_2 the Bloch phase;  T-invariant ones only at the quarter-turn shells | DERIV | LIVE | NOTE |
+| M.survival_law | THE SURVIVAL LAW: for every phase member and every odd kernel move, the winding's gap vector over the one ruler is NONZERO | CONJ | UNVERIFIED | NOTE |
 | M.syzygy_kernel | ker A = ker Psi  intersect  F_2^S | PROVED | LIVE | NOTE |
 | M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE | NOTE |
 | M.theorem_B_splits | \\|A\\| = 3  =>  \\|B\\| not in {2j-2, 2j-4},   at every rung j | PROVED | LIVE | NOTE |
@@ -465,11 +501,13 @@
 | M.top_layer_law | every phase member has p_b = 0 for all b <= kappa - 3: the top ANF layer is supported on the two monomials omitting the TOP TWO variables | MEASURED | LIVE | NOTE |
 | M.transfer_determinant | det M_U = V_Ubar     -- the folded carry locator | THM | LIVE | NOTE |
 | M.transport_is_frobenius | doubling the conductor is phi: g(x) -> g(x^2), and e_k(2S) = phi(e_k(S)) over Z for all k;   system(2h) restricted to selections without the new level = phi(system(h)), term for term | THM | LIVE | NOTE |
+| M.truncation_criterion | reduction commutes with truncation, so  fold(R_Z k) in im A'(Y)  <=>  the LOW GAP COORDINATES of R_Z k vanish  --  shadow absorption IS low-gap vanishing | THM | LIVE | NOTE |
 | M.two_digit_affine_system | kill-failure  <=>  A*b = gamma + Q     (affine in the sign word);   injective phase-descent  <=>  A*d = Q.   ONE matrix, two targets differing by exactly gamma | THM | LIVE | NOTE |
 | M.two_digit_reduction | e_3(U) != 0   follows from   e_3(U) != 0 mod 4,   which splits into the PHASE (digit 0: a condition on the support alone, signs invisible) and the KILL (digit 1: no sign word survives). No deeper layer is needed | THM | LIVE | NOTE |
 | M.ultrametric_energy | Delta(S) = sum_{i<j} 2^{v_2(a_i - a_j)} = v( prod_{i<j} (y^{a_i} + y^{a_j}) ),   with the closed form  Delta(S) = C(m,2) + sum_{t>=1} 2^{t-1} sum_{c in Z/2^t} C(n_c^{(t)}, 2) | PROVED | LIVE | NOTE |
 | M.v_e1_spectrum | v(e_1) spectrum on the full h = 32 census:  {2:256, 4:64, 8:96, 16:240} | MEASURED | LIVE | NOTE |
 | M.visibility_filtration | lift-detection  <=>  fold(R k) not in im A'(Y)   -- so the three layers are INTRINSIC: how far the obstruction is visible (shadow / this scale's ring / this scale's support) | THM | LIVE | NOTE |
+| M.winding_ring_form | R_Z k = Ccal^{2H -> H}(k)   -- the winding in closed ring form, five terms, no triple loops | THM | LIVE | NOTE |
 | M.window_theorem | the Boolean phase is the pair mod 2 -- ONE object | THM | LIVE | NOTE |
 | M.witt_dictionary | with w(T) = sum_t [zeta^t]:   e_1 = x_0,  e_2 = -x_1,  e_3 = x_3 - x_0 x_1,  e_4 = x_0 x_3 - x_2   in Witt components;   phase <=> x_3 = x_0 x_1 mod 2,   dark <=> mod 4 | PROVED | LIVE | NOTE |
 | M.wrap_law | P_T - N = ((1+w)^h - 1) Q,   with wrap_k = Q_k mod 2:  the wrap is the carry QUOTIENT between the integer triple moments (Newton over Z) and the mod-h triple moments | PROVED | LIVE | NOTE |
@@ -481,6 +519,7 @@
 | M.L1_law | m <= min(v(e_2(A)), v(e_2(B))) + 2      [FALSE for t >= 4] | MEASURED | REFUTED | NOTE |
 | M.containment_law | ring-absorbable => fold absorbed      [FALSE AS UNIVERSAL; true on the interacting stratum] | MEASURED | SUPERSEDED | NOTE |
 | M.dichotomy_conjecture | solvable => flattenable, at multiset scope      [FALSE] | CONJ | REFUTED | NOTE |
+| M.exact_completeness_fails | exact completeness FAILS on 248 of 544 states, on both strata -- the sufficient condition is strictly NOT necessary | MEASURED | TERMINAL | NOTE |
 | M.exit_theorem | every phase member has a fold level j >= 1 with fold^j(F) not in L_j | CONJ | SUPERSEDED | NOTE |
 | M.hadamard_cascade | the digit-sum cross term as a RING PRODUCT      [FALSE -- it is the coefficientwise MEET] | DERIV | REFUTED | NOTE |
 | M.mass_bound_76 | (\\|T\\|-2)^2 <= (9h/4)*delta      [SUPERSEDED: the factor h/4 is spurious] | DERIV | SUPERSEDED | NOTE |
@@ -624,6 +663,19 @@
 | M.projection_identity | M.certificates_lift | C.fold | LIVE | the fold being a ring homomorphism gives both the lift and the descent |
 | M.certificates_lift | M.visibility_filtration | C.fold | LIVE | the lift criterion, read as a property of the obstruction rather than of the bookkeeping |
 | M.psi_canonical | M.projection_identity | C.fold | LIVE | the fold is a ring homomorphism and every term of Psi is a ring operation |
+| M.projection_identity | M.block_absorption_split | C.fold, C.kummer | LIVE | the comb kills the Frobenius term, so the absorption splits by digit |
+| M.block_absorption_split | M.winding_ring_form | C.carry_law | LIVE | the six-term carry form, evaluated across the octave |
+| M.block_absorption_split | M.certificate_recursion | C.twisted_kummer | LIVE | dualising the split gives the per-octave recursion with the stationary spectrum as the new layer |
+| M.certificate_recursion | M.joint_certificate_theorem | C.phantom_pair | LIVE | relaxing the certificate equation off-support |
+| M.joint_certificate_theorem | M.boundary_identity | C.coinvariants | LIVE | stationarity kills the interior term and Dirichlet the walls |
+| M.boundary_identity | M.defect_theorem | C.coinvariants | LIVE | the boundary reading identifies the defect space exactly |
+| M.defect_theorem | M.bound_state_law | C.relative_engine | LIVE | three separately measured statements are shown equivalent |
+| M.gap_level_theorem | M.gap_sequence_hereditary | C.one_ruler, C.fold | LIVE | the fold is truncation in w-coordinates, and truncation truncates depth profiles |
+| M.gap_sequence_hereditary | M.truncation_criterion | C.one_ruler | LIVE | reduction commutes with truncation |
+| M.truncation_criterion+M.level_zero_closed | M.survival_law | C.one_ruler, C.band_dispersion | UNVERIFIED | the engine restated over the one ruler; the boundary cases are theorems and the law itself is not |
+| M.stabilizer_tableau | M.zero_quantum_discount | C.zero_quantum_discount | LIVE | the value equality is about emptiness, so it holds whatever the value is |
+| M.zero_quantum_discount | M.forgery_compiler | C.certify_absence | LIVE | with no extractor and no rewinding, equivocation compiles directly into a counterexample |
+| M.quadratic_refinement | M.stabilizer_tableau | C.spin_form | LIVE | the Wu meet-form diagonal is the X-to-Z coupling of the tableau |
 
 **Open questions**
 
@@ -1494,7 +1546,7 @@
 - **of** ['code', 'delta'] → an error probability over the challenge
 - definition: `WORKING` at `dc98856e` notes/PRIZE_PROOF_ROUND426_20260820.md
 - kin: O.eps_mca
-- **3 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **5 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -1503,6 +1555,15 @@
 | K.coding.eps_ca_is_the_pigeonhole | eps_ca IS a pigeonhole: two good z with the same agreement set give correlated agreement in two lines, with no size condition, no Johnson and no field size. So the census route is not one strategy among several — it is the pigeonhole, and the census constant is L. | PROVED | LIVE | COMMIT |
 | K.coding.no_purely_digital_eps_bound | No purely digital proof of any eps bound exists: Z[zeta_n] at the prime above 2 contains no p, so a digital argument concludes eps <= 1 or eps = 0, and eps = 0 is false. Digital produces the numerator of eps <= L/\\|F\\|, never the denominator. | PROVED | LIVE | COMMIT |
 | K.coding.pigeonhole_collapse_machine_checked | The proximity-gap dichotomy is machine-checked: a close set is either everything or exactly the fibre, so the pigeonhole collapse holds without a size condition. | THM | LIVE | COMMIT |
+| M.bell_surface | a multi-prover game with POINT-MASS questions has entangled value = classical value, because shared randomness realizes every one-question correlation | DERIV | LIVE | NOTE |
+| M.zero_quantum_discount | the structural layer takes ZERO quantum discount: a single quantum prover's value equals the classical unbounded value, so the quantum delta is identically zero IN EVERY WORLD | DERIV | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.stabilizer_tableau | M.zero_quantum_discount | C.zero_quantum_discount | LIVE | the value equality is about emptiness, so it holds whatever the value is |
+| M.zero_quantum_discount | M.forgery_compiler | C.certify_absence | LIVE | with no extractor and no rewinding, equivocation compiles directly into a counterexample |
 
 **Not read yet** — 54 mention(s) of 'correlated-agreement error eps_ca', 'eps ca', 'eps_ca' across 18 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -2188,7 +2249,7 @@
 - **NOT** NOT the family F_j, which is the SET on which e_j vanishes -- safety(j) is the assertion that F_j has no pair-free member of size >= j. And NOT the MCA/list half of the prize, which this arc does not address
 - definition: `FORMAL` at `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 - kin: O.family, O.rho_sigma, O.e_j — separation: F_j is a set of configurations; safety(j) is a predicate on the whole conductor. rho_sigma is the arithmetic residual this half leaves, a single real number, not a yes/no
-- **29 live · 5 closed · 15 step(s) · 0 bridge(s) · 0 review(s) · 4 question(s)**
+- **34 live · 5 closed · 18 step(s) · 0 bridge(s) · 0 review(s) · 4 question(s)**
 
 **Live**
 
@@ -2214,15 +2275,20 @@
 | K.coding.three_proved_results_never_used | Three results are proved and have never been used against the open link: the flatness/complement dual (since taken up), the kernel window theorem (which computes the induction's branching factor), and the adder/Walsh dictionary. | PROVED | LIVE | NOTE |
 | K.combinatorics.census_evidence_is_capped_by_mass | An exhaustive census is evidence for a conjecture only up to the mass it can hold. Both prime-3 refutations were invisible to the census supporting them for exactly that reason, so any successor conjecture should be stated with the mass its evidence reaches. | PROVED | LIVE | NOTE |
 | K.complexity.the_proof_must_be_an_enumeration | The proof must be an enumeration: the <3> sampler has zero entropy and batching is provably unavailable, so soundness cannot be amplified. That is a theorem about the setting, not an apology for the method. | THM | LIVE | NOTE |
+| K.quantum.soundness_is_emptiness_so_no_find_hardness | The structural layer has no find-hardness anywhere: soundness is a statement that a set is EMPTY, and quantum computation accelerates finding, not existence. So the quantum delta is identically zero and what remains conditional is classical. | DERIV | LIVE | NOTE |
+| M.bell_surface | a multi-prover game with POINT-MASS questions has entangled value = classical value, because shared randomness realizes every one-question correlation | DERIV | LIVE | NOTE |
 | M.cohomological_form | R_g is a PERMUTATION MODULE for Gamma = <3>, so R_g / im(sigma_3 + 1) = F_2^{#orbits} with an element's class = its vector of ORBIT-SUMS, and #orbits = 2 log_2 g - 1.   Safety at the root = that class is nonzero | DERIV | LIVE | NOTE |
 | M.elementary_form | e_3(U) = sum_{s<h} (M_s - M_{s+h}) zeta^s,  M_u = #{triples of T summing to u mod 2h};   so  e_3(U) = 0 mod 2^k  <=>  M_s = M_{s+h} mod 2^k;   hence SAFETY(3) <=> for every pair-free T the triple-sum count M is not h-PERIODIC | THM | LIVE | NOTE |
 | M.engine_final_form | for every odd rho-orthogonal move, EITHER [R k] != 0 in coker Psi_ring, OR the absorber coset misses the occupied subspace | THM | LIVE | NOTE |
 | M.first_fold_exit | fold(F) not in im A_{h/2}(pi S)  on every phase member  -- ONE fold, closed-form image;   the 16/64/576 spectrum is the PERSISTENCE depth (exits form intervals from the first fold) | MEASURED | LIVE | NOTE |
+| M.forgery_compiler | any equivocation compiles DETERMINISTICALLY -- unit divisions, no extractor, no rewinding -- into a pair-free configuration violating safety(3) | DERIV | LIVE | NOTE |
 | M.kill_statement | safety(3)  <=>  F not in Psi(V_S)  for every phase member,   F = (e_3)_Z / 2  mod 2 | THM | LIVE | NOTE |
 | M.prime_choice_principle | safety(3)  <=  no phase word vanishes at ONE fixed prime ideal | PROVED | LIVE | NOTE |
 | M.safety2 | e_2(T) != 0   for every T with \\|T\\| >= 2 | PROVED | LIVE | NOTE |
+| M.survival_law | THE SURVIVAL LAW: for every phase member and every odd kernel move, the winding's gap vector over the one ruler is NONZERO | CONJ | UNVERIFIED | NOTE |
 | M.the_one_law | safety(3)  <=>  x_3 != x_0 x_1  mod 4,   for the Witt components of the Teichmuller sum | DERIV | LIVE | NOTE |
 | M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE | NOTE |
+| M.zero_quantum_discount | the structural layer takes ZERO quantum discount: a single quantum prover's value equals the classical unbounded value, so the quantum delta is identically zero IN EVERY WORLD | DERIV | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
 
@@ -2253,6 +2319,9 @@
 | M.kill_statement | M.certifier_law | C.augmentation, C.ultrametric | LIVE | the kill class read as a shadow says which certificate fires |
 | M.kill_statement | M.single_functional_is_insufficient | C.coinvariants | LIVE | the obstruction has codimension at least 2, so one linear functional cannot see it |
 | M.certificate_dichotomy+M.source_lattice_theorem | M.engine_final_form | C.twisted_kummer, C.phantom_pair | LIVE | the two families exhaust the open set, so the engine is their disjunction |
+| M.truncation_criterion+M.level_zero_closed | M.survival_law | C.one_ruler, C.band_dispersion | UNVERIFIED | the engine restated over the one ruler; the boundary cases are theorems and the law itself is not |
+| M.stabilizer_tableau | M.zero_quantum_discount | C.zero_quantum_discount | LIVE | the value equality is about emptiness, so it holds whatever the value is |
+| M.zero_quantum_discount | M.forgery_compiler | C.certify_absence | LIVE | with no extractor and no rewinding, equivocation compiles directly into a counterexample |
 
 **Open questions**
 
@@ -2861,6 +2930,30 @@ the sum-of-coefficients functional. The phase forces eps(e_1) + eps(e_2) = 1 so 
 | 2 | SAFETY.md |
 | 2 | CHAIN.md |
 
+## `C.band_dispersion` — the band dictionary
+
+gaps are band gaps and survival is forbidden-band radiation; odd moves are units, e_2 is a unit, so the leading cancellation is the sampler beam against the pair beam with the interaction beam as the only corrector -- absent on the doubled stratum, which is the interference reading of the stratification
+
+- **1 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.the_interaction_term_is_load_bearing | The interaction term is load-bearing for the absorber-shadow law: all 1,024 counterexamples sit on the doubled stratum where the interaction is absent, and there are zero on the stratum where it is present. | MEASURED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.truncation_criterion+M.level_zero_closed | M.survival_law | C.one_ruler, C.band_dispersion | UNVERIFIED | the engine restated over the one ruler; the boundary cases are theorems and the law itself is not |
+
+**Not read yet** — 1 mention(s) of 'band dictionary', 'band dispersion', 'band_dispersion' across 1 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 1 | notes/PRIZE_PROOF_S079_20260831.md |
+
 ## `C.bispectrum` — the bispectrum as the angular chart
 
 Shat(j) Shat(k) conj(Shat(j+k)) is rotation- and <3>-invariant and its imaginary part negates exactly under the antipode -- the only instrument in the corpus that sees chirality, and it sees it only as a RELATIVE sign, which any unordered signature destroys
@@ -3023,7 +3116,7 @@ orthogonality of the canonical embedding plus AM-GM bounds the ideal-lattice min
 
 splitting multiplicities m_r = 2m'_r + delta_r makes the fold a half-adder: the odd multiplicities ARE the carry bits and the level vector transforms by upsample-then-filter
 
-- **1 live · 0 closed · 10 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **1 live · 0 closed · 11 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -3045,6 +3138,7 @@ splitting multiplicities m_r = 2m'_r + delta_r makes the fold a half-adder: the 
 | M.boolean_fold_identity | M.record_vector_fold | C.fold, C.carry_law | LIVE | running the fold on the whole record vector rather than on e_3 alone |
 | M.digit_lemma | M.two_digit_affine_system | C.carry_law | LIVE | the digit lemma is what identifies the affine system's target as the final carry term |
 | M.carry_law_opened | M.engine_lemma | C.carry_law | LIVE | the middle band is the deep quotient of the lifted operator, so absorption becomes operator divisibility |
+| M.block_absorption_split | M.winding_ring_form | C.carry_law | LIVE | the six-term carry form, evaluated across the octave |
 
 **Not read yet** — 59 mention(s) of 'carry law / half-adder', 'carry law', 'carry_law' across 28 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -3104,7 +3198,7 @@ an exhaustive census is evidence for a conjecture only up to the mass it can hol
 
 the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box
 
-- **5 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **6 live · 1 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -3115,12 +3209,19 @@ the shape every register of the field question shares: not proving hardness, but
 | K.coding.safety3_bypasses_the_open_links | Safety(3) is proved, and G1, G2, the completeness link and (MK) on mixed members are not solved but BYPASSED: the mass bound leaves them only finitely many masses to defend and they have none. | PROVED | LIVE | NOTE |
 | K.complexity.the_proof_must_be_an_enumeration | The proof must be an enumeration: the <3> sampler has zero entropy and batching is provably unavailable, so soundness cannot be amplified. That is a theorem about the setting, not an apology for the method. | THM | LIVE | NOTE |
 | K.lattice.prize_is_certified_absence | The prize's field question is one shape in four registers -- l-infinity SVP, cube emptiness, ternary Ring-SIS, density-0.502 knapsack -- and in every register the task is to CERTIFY ABSENCE, never to prove hardness. | PROVED | LIVE | COMMIT |
+| K.quantum.soundness_is_emptiness_so_no_find_hardness | The structural layer has no find-hardness anywhere: soundness is a statement that a set is EMPTY, and quantum computation accelerates finding, not existence. So the quantum delta is identically zero and what remains conditional is classical. | DERIV | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.coding.chain_reduced_to_G1_and_G2 | Safety(3) was reduced to two sentences about the bottom address bit -- G1 on the shallow stratum and G2 on the odd-odd one -- with the deep stratum proved. That reduction is superseded: sections 77-79 prove safety(3) without settling either. | DERIV | SUPERSEDED | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.zero_quantum_discount | M.forgery_compiler | C.certify_absence | LIVE | with no extractor and no rewinding, equivocation compiles directly into a counterexample |
 
 **Not read yet** — 6 mention(s) of 'certifying absence', 'certify absence', 'certify_absence' across 5 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -3173,7 +3274,7 @@ for a unit f, r(f) = F(f)(1 + f^{sigma_3 - 3}); sigma_3 - 3 kills x and sends 1 
 
 R_n/Im(1 + sigma_3) is F_2 on the circles, and the map pi is weight parity on each circle; because the orbits are independent coordinates, windings never cancel across circles
 
-- **5 live · 0 closed · 24 step(s) · 2 bridge(s) · 0 review(s) · 0 question(s)**
+- **5 live · 0 closed · 26 step(s) · 2 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -3213,6 +3314,8 @@ R_n/Im(1 + sigma_3) is F_2 on the circles, and the map pi is weight parity on ea
 | M.kill_statement | M.single_functional_is_insufficient | C.coinvariants | LIVE | the obstruction has codimension at least 2, so one linear functional cannot see it |
 | M.psi_as_coboundary_plus | M.gap_level_theorem | C.coinvariants | LIVE | the standing sector is coker c with 1-dimensional graded pieces, which is what makes the gap sequence a criterion |
 | M.gap_level_theorem | M.level_zero_closed | C.coinvariants | LIVE | level 0 is a gap by the contraction, so the criterion applies there outright |
+| M.joint_certificate_theorem | M.boundary_identity | C.coinvariants | LIVE | stationarity kills the interior term and Dirichlet the walls |
+| M.boundary_identity | M.defect_theorem | C.coinvariants | LIVE | the boundary reading identifies the defect space exactly |
 
 **Bridges**
 
@@ -3614,7 +3717,7 @@ before promoting a measured law, search exactly what it forbids and price the co
 
 pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is also the q-adic tree
 
-- **6 live · 0 closed · 16 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
+- **6 live · 0 closed · 18 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -3647,6 +3750,8 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 | M.projection_identity | M.certificates_lift | C.fold | LIVE | the fold being a ring homomorphism gives both the lift and the descent |
 | M.certificates_lift | M.visibility_filtration | C.fold | LIVE | the lift criterion, read as a property of the obstruction rather than of the bookkeeping |
 | M.psi_canonical | M.projection_identity | C.fold | LIVE | the fold is a ring homomorphism and every term of Psi is a ring operation |
+| M.projection_identity | M.block_absorption_split | C.fold, C.kummer | LIVE | the comb kills the Frobenius term, so the absorption splits by digit |
+| M.gap_level_theorem | M.gap_sequence_hereditary | C.one_ruler, C.fold | LIVE | the fold is truncation in w-coordinates, and truncation truncates depth profiles |
 
 **Bridges**
 
@@ -4139,7 +4244,7 @@ the single shape every endgame kill in this programme has: the pair equations pl
 
 the 2-adic valuation of a binomial coefficient counts carries; gives the fixed-mask criterion for the engine's weights
 
-- **0 live · 0 closed · 4 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **0 live · 0 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Derivation steps**
 
@@ -4149,6 +4254,7 @@ the 2-adic valuation of a binomial coefficient counts carries; gives the fixed-m
 | M.engine+M.kummer_mask | M.one_surviving_term | C.kummer | LIVE | m-j = 63 = 2^6-1 leaves a one-element subcube |
 | M.newton_flat_face | M.kummer_mask | C.kummer | LIVE | the flat face is where the mask criterion is read |
 | M.ord_u | M.kummer_mask | C.kummer | LIVE | the address digit is what the mask criterion reads |
+| M.projection_identity | M.block_absorption_split | C.fold, C.kummer | LIVE | the comb kills the Frobenius term, so the absorption splits by digit |
 
 **Not read yet** — 476 mention(s) of "Kummer's theorem", 'kummer' across 190 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -4591,6 +4697,34 @@ the line at which each cell is expected to be hit once; it predicts the bad n an
 | 6 | notes/s_census_pricing.md |
 | 5 | notes/entropy_clt_reading.md |
 
+## `C.one_ruler` — the one ruler -- gap sequences are hereditary
+
+in w-coordinates the fold is truncation and truncation truncates depth profiles, so G(Y) = G(Z) intersect [0, H/2): the whole tower carries ONE gap sequence, read by octaves. Downward detection is then low-gap detection, and the visibility filtration is the depth filtration of the gap vector
+
+- **0 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.gap_level_theorem | M.gap_sequence_hereditary | C.one_ruler, C.fold | LIVE | the fold is truncation in w-coordinates, and truncation truncates depth profiles |
+| M.gap_sequence_hereditary | M.truncation_criterion | C.one_ruler | LIVE | reduction commutes with truncation |
+| M.truncation_criterion+M.level_zero_closed | M.survival_law | C.one_ruler, C.band_dispersion | UNVERIFIED | the engine restated over the one ruler; the boundary cases are theorems and the law itself is not |
+
+**Not read yet** — 23 mention(s) of 'one ruler -- gap sequences are hereditary', 'one ruler', 'one_ruler' across 9 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 5 | notes/PRIZE_PROOF_S078_20260831.md |
+| 5 | SAFETY.md |
+| 4 | notes/SYNTHESIS_THE_EMITTER_20260831.md |
+| 3 | notes/PRIZE_PROOF_S082_20260831.md |
+| 2 | notes/PRIZE_PROOF_S111_20260831.md |
+| 1 | notes/SYNTHESIS_THE_ELEMENTARY_FORM_20260829.md |
+| 1 | notes/PRIZE_PROOF_S103_20260831.md |
+| 1 | notes/PRIZE_PROOF_S092_20260831.md |
+| 1 | notes/PRIZE_PROOF_S009_20260830.md |
+
 ## `C.pair_free` — pair-freeness
 
 excluding configurations that are unions of antipodal pairs; the removal of the kernel that satisfies every odd pencil automatically
@@ -4684,7 +4818,7 @@ fibring a family by splitting the configuration into its antipodal pairs and its
 
 the certificate space is the preimage of the complement-supported sources, and single phantoms are impossible by the even-boundary law, so the off-support half of the theory is entirely PAIRS -- which re-derives the 'invariant base plus bounded cherry' shape from inside the certificate theory, with the cherry as a virtual pair
 
-- **0 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **0 live · 0 closed · 4 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Derivation steps**
 
@@ -4693,6 +4827,7 @@ the certificate space is the preimage of the complement-supported sources, and s
 | M.even_boundary_law | M.certificate_dichotomy | C.phantom_pair | LIVE | single phantoms are impossible, so the off-support sector is exactly pairs |
 | M.source_lattice_theorem | M.even_boundary_law | C.phantom_pair | LIVE | the even-boundary law is the J-case of the source lattice theorem |
 | M.certificate_dichotomy+M.source_lattice_theorem | M.engine_final_form | C.twisted_kummer, C.phantom_pair | LIVE | the two families exhaust the open set, so the engine is their disjunction |
+| M.certificate_recursion | M.joint_certificate_theorem | C.phantom_pair | LIVE | relaxing the certificate equation off-support |
 
 **Not read yet** — 3 mention(s) of 'phantom-pair certificates', 'phantom pair', 'phantom_pair' across 2 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -4914,20 +5049,26 @@ the inverse-set identity applied to T itself, giving e_{m-j} in terms of e_j and
 
 absorbability at octave >= 2 forces kernel descent, and the absorber space is the DESCENDED IMAGE of the half system -- so the second octave is the first-octave problem of the RELATIVE operator, not of the half system. The engine is a tower of relative band operators, one per octave, same shape, twisted data
 
-- **0 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **1 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.the_interaction_term_is_load_bearing | The interaction term is load-bearing for the absorber-shadow law: all 1,024 counterexamples sit on the doubled stratum where the interaction is absent, and there are zero on the stratum where it is present. | MEASURED | LIVE | NOTE |
 
 **Derivation steps**
 
 | from | to | via | standing | verified |
 |---|---|---|---|---|
 | M.engine_lemma | M.octave_recursion | C.relative_engine, C.fold | LIVE | absorbability one octave deeper forces the kernel to descend, and the absorber space is the descended image |
+| M.defect_theorem | M.bound_state_law | C.relative_engine | LIVE | three separately measured statements are shown equivalent |
 
-**Not read yet** — 6 mention(s) of 'relative band engine', 'relative engine', 'relative_engine' across 4 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 4 mention(s) of 'relative band engine', 'relative engine', 'relative_engine' across 3 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 2 | notes/PRIZE_PROOF_S056_20260830.md |
-| 2 | SAFETY.md |
 | 1 | notes/PRIZE_PROOF_S059_20260830.md |
 | 1 | notes/PRIZE_PROOF_S058_20260830.md |
 
@@ -5459,7 +5600,7 @@ reading the census as a packing on the Johnson scheme, with kissing numbers and 
 
 the word is a spinor on the fold double cover, pair-freeness is the absence of filled orbitals, and the quadratic refinement is a spin form whose Brown/ABK Gauss sum is a state invariant -- completely understood (evenness, polarization, radical, degeneracy) and measured to be ORTHOGONAL to the detection question
 
-- **2 live · 0 closed · 2 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
+- **2 live · 0 closed · 3 step(s) · 2 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5474,12 +5615,14 @@ the word is a spinor on the fold double cover, pair-freeness is the absence of f
 |---|---|---|---|---|
 | M.quadratic_refinement | M.abk_evenness | C.spin_form | LIVE | the conjugation move shifts the quadratic form and kills one parity half of the Gauss sum |
 | M.quadratic_refinement | M.meet_form_diagonal | C.spin_form | LIVE | Wu's formula diagonalises the polarization in the winding weights |
+| M.quadratic_refinement | M.stabilizer_tableau | C.spin_form | LIVE | the Wu meet-form diagonal is the X-to-Z coupling of the tableau |
 
 **Bridges**
 
 | id | type | domains | what crosses | fence |
 |---|---|---|---|---|
 | B.coding.physics.word_is_a_spinor | SHARED-MECHANISM | D.coding ↔ D.physics | the degree of freedom IS the spin: the word is a spinor on the fold double cover (a full base turn is -1), pair-freeness is the absence of filled orbitals -- maximally spin-polarized fermionic states -- the sign word is the spin word, kernel moves are spin-flip strings, and the open core is a spin-parity superselection statement whose mod-8 quantization meets the Fidkowski-Kitaev Z/8 | the dictionary is exact and it produced a genuinely new state invariant, so this is more than decoration -- but the invariant it produced is measured ORTHOGONAL to the detection question, so nothing on the proof path may rest on it. The Z/8 match is a coincidence of shape until a map is exhibited |
+| B.coding.quantum.state_is_a_stabilizer_state | ISOMORPHISM | D.coding ↔ D.quantum | the configuration's quantum state is a stabilizer state by EXPLICIT TABLEAU: generators i^{-q(a)-2<rho,a>} X(a) Z(rho AND a) over the kernel, plus Z of the orthogonal complement. The Wu meet-form diagonal is the X-to-Z coupling and ABK evenness is the absence of a magic phase |  |
 
 **Not read yet** — 13 mention(s) of 'spin form and its Brown invariant', 'spin form', 'spin_form' across 5 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -5581,13 +5724,19 @@ quotienting a symplectic space by a group action with a moment map; the fold is 
 
 the tower read as a tensor network; a TTN has no disentanglers, a MERA does, and which one it is decides what the flatness means
 
-- **1 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **1 live · 0 closed · 0 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.physics.tower_is_a_ttn_not_a_mera | The tower is a tree tensor network, not a MERA, and the missing disentanglers explain the banked flatness. The de Sitter triple identity keeps only its rate, with the rest demoted to a fenced rhyme. | PROVED | LIVE | COMMIT |
+
+**Bridges**
+
+| id | type | domains | what crosses | fence |
+|---|---|---|---|---|
+| B.coding.quantum.state_is_a_stabilizer_state | ISOMORPHISM | D.coding ↔ D.quantum | the configuration's quantum state is a stabilizer state by EXPLICIT TABLEAU: generators i^{-q(a)-2<rho,a>} X(a) Z(rho AND a) over the kernel, plus Z of the orthogonal complement. The Wu meet-form diagonal is the X-to-Z coupling and ABK evenness is the absence of a magic phase |  |
 
 **Not read yet** — 10 mention(s) of 'tree tensor networks / MERA', 'tensor network', 'tensor_network' across 8 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -5740,7 +5889,7 @@ v(e_1) >= 2^J iff the first J bit-columns of the support are J-orthogonal, and p
 
 the certificate operator is the twisted inverse-Kummer part plus a filtration-raising remainder, so the certificate space is a convergent triangular recursion -- and the leading twisted-Kummer part carries ALL the detection at the ring level, the triangular corrections adding none
 
-- **0 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **0 live · 0 closed · 4 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Derivation steps**
 
@@ -5749,6 +5898,7 @@ the certificate operator is the twisted inverse-Kummer part plus a filtration-ra
 | M.jacobian_twist | M.certificate_operator | C.twisted_kummer | LIVE | the twist fixes the adjoint's rotation, which is the last unknown in the operator |
 | M.certificate_operator | M.ring_sector_detection | C.twisted_kummer | LIVE | the triangular recursion's leading part is measured to carry all the detection |
 | M.certificate_dichotomy+M.source_lattice_theorem | M.engine_final_form | C.twisted_kummer, C.phantom_pair | LIVE | the two families exhaust the open set, so the engine is their disjunction |
+| M.block_absorption_split | M.certificate_recursion | C.twisted_kummer | LIVE | dualising the split gives the per-octave recursion with the stationary spectrum as the new layer |
 
 **Not read yet** — 6 mention(s) of 'twisted Kummer kernel', 'twisted kummer', 'twisted_kummer' across 3 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -5929,3 +6079,27 @@ with w(T) = sum [zeta^t] the records are e_1 = x_0, e_2 = -x_1, e_3 = x_3 - x_0 
 |---|---|
 | 5 | notes/PRIZE_PROOF_O026_20260902.md |
 | 1 | notes/PRIZE_PROOF_ROUND667_20260829.md |
+
+## `C.zero_quantum_discount` — zero quantum discount
+
+a soundness statement that says a set is EMPTY takes no quantum discount: a single quantum prover's value equals the classical unbounded value, so the quantum delta is identically zero in every world. Quantum accelerates finding, not existence
+
+- **1 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.quantum.soundness_is_emptiness_so_no_find_hardness | The structural layer has no find-hardness anywhere: soundness is a statement that a set is EMPTY, and quantum computation accelerates finding, not existence. So the quantum delta is identically zero and what remains conditional is classical. | DERIV | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.stabilizer_tableau | M.zero_quantum_discount | C.zero_quantum_discount | LIVE | the value equality is about emptiness, so it holds whatever the value is |
+
+**Not read yet** — 2 mention(s) of 'zero quantum discount', 'zero_quantum_discount' across 1 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 2 | notes/PRIZE_PROOF_S072_20260830.md |

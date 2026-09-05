@@ -4150,5 +4150,256 @@
   "via": [
    "C.fold"
   ]
+ },
+ {
+  "from": [
+   "M.projection_identity"
+  ],
+  "provenance": [
+   {
+    "anchor": "`Ψ(ε_Yx) = ε_Y·Θ(x)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.block_absorption_split",
+  "verified_how": "the comb kills the Frobenius term, so the absorption splits by digit",
+  "via": [
+   "C.fold",
+   "C.kummer"
+  ]
+ },
+ {
+  "from": [
+   "M.block_absorption_split"
+  ],
+  "provenance": [
+   {
+    "anchor": "**`R_Zk = 𝒞^{2H→H}(k)`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.winding_ring_form",
+  "verified_how": "the six-term carry form, evaluated across the octave",
+  "via": [
+   "C.carry_law"
+  ]
+ },
+ {
+  "from": [
+   "M.block_absorption_split"
+  ],
+  "provenance": [
+   {
+    "anchor": "`ker(Ψ_Z^{ring})^T = {(μ,ν): ν ∈ ker Θ_Y^T, Ψ_Y^Tμ = 𝒞^Tν}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.certificate_recursion",
+  "verified_how": "dualising the split gives the per-octave recursion with the stationary spectrum as the new layer",
+  "via": [
+   "C.twisted_kummer"
+  ]
+ },
+ {
+  "from": [
+   "M.certificate_recursion"
+  ],
+  "provenance": [
+   {
+    "anchor": "{(μ,ν): ν ∈ ker Θ_Y^T, (Ψ_Y^Tμ + 𝒞^Tν)|_{occ(Y)} = 0}",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.joint_certificate_theorem",
+  "verified_how": "relaxing the certificate equation off-support",
+  "via": [
+   "C.phantom_pair"
+  ]
+ },
+ {
+  "from": [
+   "M.joint_certificate_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "`⟨λ_H, R_Zk⟩ = ⟨δ, p|_{unocc}⟩`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.boundary_identity",
+  "verified_how": "stationarity kills the interior term and Dirichlet the walls",
+  "via": [
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.boundary_identity"
+  ],
+  "provenance": [
+   {
+    "anchor": "defects of joint certificates = `((π ker Ψ_Z)|_{unocc})^⊥`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.defect_theorem",
+  "verified_how": "the boundary reading identifies the defect space exactly",
+  "via": [
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.defect_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "(L-row) ⟺ **the bound-state law**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.bound_state_law",
+  "verified_how": "three separately measured statements are shown equivalent",
+  "via": [
+   "C.relative_engine"
+  ]
+ },
+ {
+  "from": [
+   "M.gap_level_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "THE GAP SEQUENCE IS HEREDITARY",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.gap_sequence_hereditary",
+  "verified_how": "the fold is truncation in w-coordinates, and truncation truncates depth profiles",
+  "via": [
+   "C.one_ruler",
+   "C.fold"
+  ]
+ },
+ {
+  "from": [
+   "M.gap_sequence_hereditary"
+  ],
+  "provenance": [
+   {
+    "anchor": "IS low-gap vanishing",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.truncation_criterion",
+  "verified_how": "reduction commutes with truncation",
+  "via": [
+   "C.one_ruler"
+  ]
+ },
+ {
+  "from": [
+   "M.truncation_criterion",
+   "M.level_zero_closed"
+  ],
+  "provenance": [
+   {
+    "anchor": "for every phase member and every odd kernel move",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "UNVERIFIED",
+  "to": "M.survival_law",
+  "verified_how": "the engine restated over the one ruler; the boundary cases are theorems and the law itself is not",
+  "via": [
+   "C.one_ruler",
+   "C.band_dispersion"
+  ]
+ },
+ {
+  "from": [
+   "M.stabilizer_tableau"
+  ],
+  "provenance": [
+   {
+    "anchor": "takes **zero quantum discount**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.zero_quantum_discount",
+  "verified_how": "the value equality is about emptiness, so it holds whatever the value is",
+  "via": [
+   "C.zero_quantum_discount"
+  ]
+ },
+ {
+  "from": [
+   "M.zero_quantum_discount"
+  ],
+  "provenance": [
+   {
+    "anchor": "breaking Crystalline is disproving the conjecture",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.forgery_compiler",
+  "verified_how": "with no extractor and no rewinding, equivocation compiles directly into a counterexample",
+  "via": [
+   "C.certify_absence"
+  ]
+ },
+ {
+  "from": [
+   "M.quadratic_refinement"
+  ],
+  "provenance": [
+   {
+    "anchor": "generators `i^{−q(a)−2⟨ρ,a⟩}X(a)Z(ρ∧a)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.stabilizer_tableau",
+  "verified_how": "the Wu meet-form diagonal is the X-to-Z coupling of the tableau",
+  "via": [
+   "C.spin_form"
+  ]
  }
 ]

@@ -2362,3 +2362,73 @@ A corpus that recorded only the invariant and not the null would have left the
 next reader to re-run the campaign.
 
 **Batch bound:** commits — 25, the ceiling.
+
+---
+
+# BATCH 33 — gap backfill 13/29: the one ruler, and the post-quantum rounds
+
+*25 commits. Source: `SAFETY.md` §7 @ `c426586`, continued (S072–S079).*
+
+16 formulas, 13 steps, 2 claims, 3 concepts, 1 bridge.
+
+## A note on reading order
+
+`SAFETY.md` §7 is written in *increasing round order* while the cursor walks
+*decreasing commit order*, so the section is being read forwards while the
+traversal runs backwards. That is fine and worth stating once: the section is one
+blob at one commit, every anchor resolves there, and Gate 2 is satisfied because
+it is the HEAD document. The cursor's job is coverage of commits; the document's
+job is content. They meet at the bottom of the lane.
+
+## The result that collapses the tower
+
+**`M.gap_sequence_hereditary`** — in `w`-coordinates the fold *is* truncation and
+truncation truncates depth profiles, so `G(Y) = G(Z) ∩ [0, H/2)`: **the whole
+tower carries one gap sequence, read by octaves.** With
+`M.truncation_criterion` (shadow absorption *is* low-gap vanishing) this collapses
+three separately-developed objects at once — downward detection becomes low-gap
+detection, the visibility filtration becomes the depth filtration of the gap
+vector, and the 16/64/576 persistence spectrum becomes the leading gap-octave.
+The document then moves the bound-state law **off the critical path** as
+scaffolding, which is the kind of demotion a corpus usually loses.
+
+And `M.survival_law`, banked `UNVERIFIED`: *for every phase member and every odd
+kernel move, the winding's gap vector over the one ruler is nonzero.* One
+sentence over one object — the S lane's entire campaign, and its exact remaining
+target. Bypassed rather than resolved, since safety(3) fell to a different route.
+
+## The block, derived rather than measured
+
+`M.block_absorption_split` → `M.winding_ring_form` (the winding in closed ring
+form, five terms) → `M.certificate_recursion` (the new layer per octave is the
+stationary spectrum). This is the arc where the previously *measured* visibility
+filtration and leading-completeness shape become **derived**, and the S061 twist
+is identified as Nakayama conjugation past the Jacobian. Then
+`M.joint_certificate_theorem` → `M.boundary_identity` → `M.defect_theorem` →
+`M.bound_state_law`, which shows three separately measured statements equivalent.
+
+## The post-quantum rounds, which are load-bearing and easy to miss
+
+`M.zero_quantum_discount`: soundness here is a statement that a set is **empty**,
+and a single quantum prover's value equals the classical unbounded value — so the
+quantum delta is identically zero *in every world*. `M.forgery_compiler`: any
+equivocation compiles deterministically — no extractor, no rewinding — into a
+configuration violating safety(3). Together:
+`K.quantum.soundness_is_emptiness_so_no_find_hardness`, which collapses the
+protocol's post-quantum question into the mathematical one.
+
+`B.coding.quantum.state_is_a_stabilizer_state` is banked as an **ISOMORPHISM**
+rather than a shared mechanism — it is an explicit tableau verified on 550 states,
+5,118 generators and 11.4M phase checks, so it may carry deduction. It is the only
+bridge in the corpus so far that earns that type.
+
+## Two closures
+
+`M.exact_completeness_fails` (`TERMINAL`) — the sufficient condition is strictly
+not necessary, failing on 248 of 544 states, so it cannot be the mechanism.
+And `K.coding.the_interaction_term_is_load_bearing`: all 1,024 counterexamples to
+the containment law sit on the doubled stratum where the interaction term is
+absent, and there are **zero** where it is present. The null is the stratum
+itself, which is what makes the split diagnostic rather than descriptive.
+
+**Batch bound:** commits — 25, the ceiling.
