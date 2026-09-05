@@ -988,6 +988,12 @@ Harness `experiments/o026_radial_escape.py`.
   false there), where TIV appears (the three characteristic-zero inputs die mod `ℓ`), the band equation, and the four
   remaining statements in elementary words.
 
+- **The arc lemma (O026 §88) `[P]`:** a set inside an arc of length `< N/(2j)` has `e_j ≠ 0` at every conductor and every
+  rung, with no other hypothesis (the largest subset sum is unique and gons span `≥ N/2`). Silent sets are therefore
+  incompressible under every unit dilation — flatness in elementary form. Pigeonhole compression needs `N ≳ (2jp)^n` and is
+  not a proof route; termination at odd `p` is the mod-`p` shadow: *no set is flat mod an odd prime*. Harness
+  `experiments/o026by_arc_lemma.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's

@@ -21,8 +21,10 @@ def arc_len(pts, N):
 # (i) random sets in short arcs, composite and prime-power conductors, rungs 2, 3, 4: never a zero
 for N in (16, 20, 24, 27, 25, 36, 40, 60, 64, 90):
     for j in (2, 3, 4):
+        Lmax = math.ceil(N / (2 * j)) - 1          # arcs of length L < N/(2j)
+        if Lmax < j: continue                       # no set of size ≥ j fits
         for _ in range(60):
-            L = random.randint(j, max(j, math.ceil(N / (2 * j)) - 1)); start = random.randrange(N)
+            L = random.randint(j, Lmax); start = random.randrange(N)
             k = random.randint(j, min(L, 10)); T = [(start + x) % N for x in random.sample(range(L), k)]
             assert arc_len(T, N) < N / (2 * j) and not zero(T, N, j), (N, j, T)
 print("(i) no set inside an arc < N/(2j) has e_j = 0, at N = 16..90 (composite included), j = 2, 3, 4")
