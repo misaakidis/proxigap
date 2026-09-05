@@ -1037,6 +1037,13 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **TIV improved by the geometry (O026 §102) `[P]`:** the modular error has two sources, the shadow (fold, `β`) and the signs
+  (`α, γ`); convexity in `\cos θ` bounds every frequency by the shadow frequency alone, and the extremal frequency is the
+  subset-sum frequency of the fold subgroup `μ_h`. The class-product identity holds at every rung (rung `j` sees the folds
+  `μ_{2h/2^i}`), so TIV holds at every rung `[P as marked]`. For `h > \sqrt p + 1` Gauss and Weil make the constants explicit:
+  relative error `≤ p²e^{−(h−\sqrt p−1)/18}`; BabyBear is covered for `h ≥ 2^{16}`, Goldilocks (`h < \sqrt p`) is not.
+  Harness `experiments/o026cl_tiv_effective.py`.
+
 - **TIV at rung 3 is a theorem (O026 §101) `[P as marked]`:** over pair-free subsets of `μ_{2h} ⊆ 𝔽_p^×` the joint Fourier
   transform of the first three power sums is a product over the antipodal classes, the silent count is exactly `3^h/p + E`
   with `\|E\| ≤ p\max_{≠0}\|Ĝ\|`, and Bourgain–Glibichuk–Konyagin plus Bourgain's Mordell estimate bound every nonzero

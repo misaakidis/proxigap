@@ -88,6 +88,7 @@ distributes over the fold* — with the ledger of §11. Where the chain above si
 | **the unconditional TIV bound** (O026 §100): by the transfer identity and the product formula, ℤ-safety(3) gives that at most `\frac52\log_p n ≤ 5/64` of the pair-free configurations are silent at the deployed prime | `[P]` — a constant, not the budget |
 | the free-strata count's error term (exponential sums over `μ_N`, `N = p^{1/32}`) | why TIV has no general theorem yet | `[C]` (R537–R538) |
 | **the error term supplied** (O026 §101): the count of `p`-silent pair-free subsets of `μ_{2h}` is `(3^h/p)(1 + O(p²e^{−h/36}))` for `h > p^ε`, by the class-product formula and the subgroup exponential-sum estimates of Bourgain–Glibichuk–Konyagin and Bourgain (Mordell); fixed size likewise | `[P as marked]` — ineffective constants; the prize's budget accounting (§§8–9) to be re-read against it |
+| **explicit constants for `h > \sqrt p`** (O026 §102): Gauss and Weil replace Bourgain, relative error `≤ p²e^{−(h−\sqrt p−1)/18}`; the error is governed by the subset sums of the fold subgroup `μ_h` (convexity); every rung covered | `[P]` for `h > \sqrt p + 1` (BabyBear-type fields); Goldilocks-type (`h < \sqrt p`) stays `[P as marked]` |
 
 Two fences, stated plainly. (i) The identification of the safety side's integral obligation with **rung 3** is the S
 lane's reduction (`SAFETY_2ADIC.md`, `SAFETY_CHAIN.md` §0: "the whole prize obligation on the safety side"), at the
