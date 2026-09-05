@@ -1016,6 +1016,12 @@ Harness `experiments/o026_radial_escape.py`.
   a vanishing sum with `+1` coefficients, so its exponents pair antipodally with even totals, but the total is odd. Harness
   `experiments/o026cb_trigonometry.py`.
 
+- **The Pell step, uniform (O026 §92) `[P]`:** a fold-injective `k`-set with `|a_c||a_{3c}| = 1` at every embedding has
+  `N = a\bar a` a unit of relative norm 1 in the fixed field of `⟨9,−1⟩` with trace `2k`. At `2^m` the field is `ℚ(\sqrt2)`
+  and **`k` is a Pell number** (`1, 3, 17, 99, …`): `(5,5)` dies because 5 is not one, `(3,3)` survives only as the silver
+  triangles. At `p ≡ 3 \pmod 4` (3 primitive) the field is `ℚ` and `k = 1`; at `p ≡ 1 \pmod 4` it is `ℚ(\sqrt p)` and
+  `k² − pv² = 1`. Uniform in the mass and the prime power. Harness `experiments/o026cc_uniform_pell.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
