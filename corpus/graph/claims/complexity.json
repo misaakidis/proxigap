@@ -64,6 +64,44 @@
   "status": "PROVED",
   "verified_how": "99, cited from the literature as a fourth barrier class"
  },
+ "K.complexity.the_proof_must_be_an_enumeration": {
+  "concepts": [
+   "C.enumeration_is_forced",
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.complexity",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.cohomological_form"
+   },
+   {
+    "kind": "about",
+    "to": "M.census_accounting"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "rules out an entire class of approaches in advance, and reframes the census work as forced rather than as a failure of imagination",
+  "provenance": [
+   {
+    "anchor": "**The proof must be an enumeration**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The proof must be an enumeration: the <3> sampler has zero entropy and batching is provably unavailable, so soundness cannot be amplified. That is a theorem about the setting, not an apology for the method.",
+  "status": "THM",
+  "verified_how": "[T]; stated among the structural facts that decide what KIND of argument can work"
+ },
  "K.complexity.tiv_in_np": {
   "concepts": [],
   "domains": [

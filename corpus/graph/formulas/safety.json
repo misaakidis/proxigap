@@ -1967,6 +1967,12 @@
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
+   },
+   {
+    "anchor": "`(I) e₃(A) = x·e₁(A)e₂(B)`   `(II) x·e₃(B) = e₁(B)e₂(A)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
    }
   ],
   "read_depth": "NOTE",

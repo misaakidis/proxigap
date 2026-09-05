@@ -2078,3 +2078,81 @@ actually live in the two §§46–53 / §§54–70 synthesis notes. `build.py --
 because it is invariant 1 doing precisely the job it exists for — a provenance
 tuple that pointed at a real file and a real commit, and whose anchor was not in
 that blob, would have been invisible to every other check.
+
+---
+
+# BATCH 29 — gap backfill 9/29: the S lane's normative spine
+
+*25 commits, S155 down. Source: `SAFETY.md` @ `c426586` §§0–6 — the **normative**
+statement of the safety half, indexed by link rather than by round, and carrying
+its own SAFETY(3)-proved banner at the top.*
+
+22 formulas, 16 steps, 6 claims, 2 objects, 4 concepts.
+
+## Gate 4's best catch yet: the node system is the pair equations
+
+`SAFETY.md` §2 states the node system as
+`(I) e₃(A) = x·e₁(A)e₂(B)`, `(II) x·e₃(B) = e₁(B)e₂(A)`.
+That is `M.pair_equations`, already banked from O026 §60 — the *same two
+identities*, in a different lane, with a different letter for the twist. No new
+formula: a provenance tuple, which makes **four** independent attestations of one
+identity (O026 §60, §79's synthesis, the O-lane census generator read mod 2, and
+now the S lane's node system). The document says why that matters in its own
+voice — *"independent re-derivation is the corpus's main cross-validation
+mechanism… where two derivations disagreed a bug was found"* — banked as
+`K.coding.re_derivation_is_the_cross_validation`.
+
+## The elementary form, which should be the corpus's front page
+
+`M.elementary_form`: `e₃(U) = Σ(M_s − M_{s+h})ζ^s`, so **safety(3) ⟺ for every
+pair-free `T` the triple-sum count `M` is not `h`-periodic**. No ring, no
+valuation, no fold, no families. Everything else in the corpus is an instrument
+for proving that sentence.
+
+## The operator with four names
+
+`O.Psi` is registered with a `NOT:` that does real work: the mod-4 kill operator,
+the leave-one-out pair map, the lifting operator and the census row generator are
+**one object** — and the aliasing holds only on words supported on `S`, which is
+stated as the operator's domain rather than discovered later. With
+`M.psi_canonical`, `M.psi_splitting`, `M.psi_deepens` (whose fourth gain term the
+document records as *corrected* — the old transcription was the `v(d) = 0`
+normalisation) and `M.coboundary_digit_law`, the ruler that makes every reachable
+depth a 2-power.
+
+## Six structural claims, and they are the batch's centre of gravity
+
+`SAFETY.md` §2½ states properties of the *problem* that decide what kind of
+argument can work. Several were paid for with failed rounds, and none had a node:
+
+- **`K.complexity.the_proof_must_be_an_enumeration`** — the ⟨3⟩ sampler has zero
+  entropy and batching is provably unavailable, so soundness cannot be amplified.
+  *"A theorem about the setting, not an apology for the method."*
+- **`K.coding.identities_pin_but_never_refute`** — a derivation that only
+  re-expresses the equation can never close it. A test applicable to a candidate
+  argument before spending a round on it.
+- **`K.coding.the_digit_ladder_is_circular`** — exact, but its termination is
+  equivalent to the theorem, so one inequality must come from outside. Both known
+  executioners do exactly that.
+- **`K.coding.failure_never_descends`** — the structural permission for the whole
+  descent method.
+- **`K.coding.three_convention_hazards`** — the wrap sign (two documented bugs),
+  level orientation, transform direction; and the word *horizon* is **banned**,
+  having been used in at least four incompatible senses. The wrap sign is
+  invisible mod 2, so a carry-valued object computed without it is silently wrong.
+- **`K.coding.re_derivation_is_the_cross_validation`**.
+
+## The rest of the spine
+
+`M.two_digit_reduction`, `M.lift_form`, `M.two_digit_affine_system` (one matrix,
+two targets differing by exactly `γ` — and `γ` is the object whose nonvanishing
+refuted a conjectured identity), `M.folded_carry_law`, `M.ruler_identity`,
+`M.anchor_law` (with a count formula, `10·4^{κ−4} − 4`, not a census),
+`M.master_split_equation`, `M.census_accounting` (**656 = 656 as sets**, not as a
+count), `M.gaussian_spine`, `M.kill_statement`, `M.epsilon_certificate` (blind
+spot *derived*, not observed), `M.pushdown`, `M.cohomological_form` (39 bits at
+the prize conductor), `M.transport_is_frobenius` (recorded by the document itself
+as an **owned duplicate**), `M.boundary_block`, `M.fiber_law`,
+`M.no_injective_descent`.
+
+**Batch bound:** commits — 25, the ceiling.

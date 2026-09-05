@@ -35,6 +35,10 @@
   "gloss": "read an exact-zero equation at every complex embedding as a GROWTH statement rather than an arithmetic one; the <3>-orbit of odd residues closes, so summing the pointwise inequality over the orbit -- after multiplying by F(c), which is the whole trick -- turns it into two Parseval identities and bounds the mass",
   "name": "the archimedean instrument"
  },
+ "C.augmentation": {
+  "gloss": "the sum-of-coefficients functional. The phase forces eps(e_1) + eps(e_2) = 1 so eps kills the whole image of Psi; its blindness is derived, not observed -- on negation-closed data eps(C) = C(m,3) mod 2, which the mass law forbids from being odd",
+  "name": "the augmentation epsilon"
+ },
  "C.bispectrum": {
   "gloss": "Shat(j) Shat(k) conj(Shat(j+k)) is rotation- and <3>-invariant and its imaginary part negates exactly under the antipode -- the only instrument in the corpus that sees chirality, and it sees it only as a RELATIVE sign, which any unordered signature destroys",
   "name": "the bispectrum as the angular chart"
@@ -119,6 +123,10 @@
   "gloss": "reading the census as (n/2)H(delta) with a Stirling correction, which makes domain size, soundness and field size commensurable in bits",
   "name": "entropy counting of the census"
  },
+ "C.enumeration_is_forced": {
+  "gloss": "the <3> sampler has zero entropy and batching is provably unavailable, so soundness cannot be amplified: the proof must be an enumeration. That is a theorem about the setting, not an apology for the method",
+  "name": "enumeration is forced, not chosen"
+ },
  "C.equidistribution": {
   "gloss": "Chambert-Loir / Bilu style equidistribution of small points across all places at once; the analytic frame R221 reached for",
   "name": "adelic equidistribution"
@@ -170,6 +178,10 @@
  "C.gv": {
   "gloss": "the classical random-coding threshold; the boundary delta* was first measured against",
   "name": "the Gilbert-Varshamov radius"
+ },
+ "C.hilbert_90": {
+  "gloss": "sigma_3(f) = f H with H = e_2 + f^2 a unit forces N(H) = 1, whose first order is Tr(G) = 0 with Tr the orbit-sum operator -- so the phase constrains the FREE orbits only, and H^1 of <3> is a sum over the short orbits by Shapiro",
+  "name": "the phase as Hilbert 90"
  },
  "C.holonomy": {
   "gloss": "going once around a circle under multiplication by 3 picks up a quantised odd winding 2^{M-2}(2^{M-3} -+ 1) on its own orbit; the escape is that holonomy and it cannot be cancelled by the lift freedom",
@@ -282,6 +294,10 @@
  "C.pte": {
   "gloss": "equal sums of like powers; the barrier that appears on both sides of the campaign, and the shape a rank deficiency takes in characteristic 2",
   "name": "Prouhet-Tarry-Escott"
+ },
+ "C.pushdown": {
+  "gloss": "epsilon = w^{h/2} makes the Boolean ring an EXACT complex (epsilon^2 = 0, ker = im), so the kill is a cokernel class and pushing it down the fold is sound in one line -- one half-size test kills a whole census",
+  "name": "the pushdown"
  },
  "C.radical_law": {
   "gloss": "the kernel of vanishing sums at order n reduces to the squarefree radical: K(mu_n) = K(mu_rad)^{n/rad}",

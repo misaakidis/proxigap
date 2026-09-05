@@ -1,0 +1,606 @@
+{
+ "M.anchor_law": {
+  "area": "safety_chain",
+  "expr": "on <3>-orbit unions, collisions are exactly: fixed points paired; EXACTLY ONE ANCHOR (the core orbit, both fixed points, or one deepest half-shell); the two levels below it unanimous; every shallower level free.   Count = 10*4^{kappa-4} - 4 = 36 / 156 / 636 / 2556",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exhaustive at kappa = 5,6,7,8; anchors are exactly the orbits whose Frobenius carry is a unit",
+  "kind": "EQUATION",
+  "payoff": "a closed classification of the invariant stratum, with a count formula rather than a census",
+  "provenance": [
+   {
+    "anchor": "Count `10·4^{κ−4} − 4` = 36/156/636/2556",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "O_circle": "O.circle",
+   "T": "O.T"
+  },
+  "verified_how": "[T] exhaustive kappa = 5..8, and by induction at every conductor from kappa = 6 via the transport theorem"
+ },
+ "M.boundary_block": {
+  "area": "safety_chain",
+  "expr": "the new equations sit at fixed socle offsets {1, 2, 4, 5, 6, 10, 12} with kappa-independent forms (identical at kappa = 6, 7, 8)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "kappa = 5 is DEGENERATE -- the smallest object is a transient and is checked separately",
+  "kind": "EQUATION",
+  "payoff": "the anchor law holds at every conductor by induction from kappa = 6",
+  "provenance": [
+   {
+    "anchor": "**Boundary block** `[T]`: the new equations sit at fixed socle offsets",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "T": "O.T",
+   "kappa": {
+    "range": "the conductor exponent",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "[T]; the forms are identical at kappa = 6, 7, 8"
+ },
+ "M.census_accounting": {
+  "area": "safety_chain",
+  "expr": "invariant(336)  union  branchA(112)  union  branchC(256)  =  the h = 32 census,  656 = 656 AS SETS",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the taxonomy accounts for the census exactly, not merely numerically",
+  "kind": "EQUATION",
+  "payoff": "closes the classification at h = 32: nothing is left over and nothing is double-counted",
+  "provenance": [
+   {
+    "anchor": "invariant(336) ∪ branchA(112) ∪ branchC(256) = the h=32 census",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "O_stratum": "O.stratum",
+   "T": "O.T"
+  },
+  "verified_how": "[T]; set equality, not a count match"
+ },
+ "M.coboundary_digit_law": {
+  "area": "safety_chain",
+  "expr": "Lambda(f) = sigma_3(f)/f = tau^{v(f)} * sigma_3(u)/u is always a UNIT, tau = 1 + x + x^2;   and   v(tau^d - 1) = 2^{v_2(d)}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "sigma_3 preserves depth. This is the RULER: the reason every reachable depth is a 2-power, because the operator can only step by ruler amounts",
+  "kind": "IDENTITY",
+  "payoff": "the depth stamp in the gain formula, and the structural reason the depth spectrum is a set of 2-powers",
+  "provenance": [
+   {
+    "anchor": "`v(τ^d − 1) = 2^{v₂(d)}` — **the coboundary digit law**, the ruler",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "tau": {
+    "range": "1 + x + x^2 in R_h",
+    "role": "unit"
+   }
+  },
+  "verified_how": "[T]"
+ },
+ "M.cohomological_form": {
+  "area": "safety_chain",
+  "expr": "R_g is a PERMUTATION MODULE for Gamma = <3>, so R_g / im(sigma_3 + 1) = F_2^{#orbits} with an element's class = its vector of ORBIT-SUMS, and #orbits = 2 log_2 g - 1.   Safety at the root = that class is nonzero",
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "holds_when": "a (2 kappa - 1)-bit obstruction -- 39 bits at the prize conductor. Orbit-sums give a CONSTRAINT at a general level and an OBSTRUCTION only at the bottom, which is why the pushdown is mandatory rather than convenient",
+  "kind": "IDENTITY",
+  "payoff": "prices the whole obstruction: 39 bits at the prize instance, which is what makes an enumeration conceivable at all",
+  "provenance": [
+   {
+    "anchor": "`R_g/im(σ₃+1) ≅ 𝔽₂^{#orbits}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "Psi": "O.Psi",
+   "kappa": {
+    "range": "the conductor exponent",
+    "role": "parameter"
+   },
+   "safety": "O.safety"
+  },
+  "verified_how": "[D] -- symbolic only, with a backlog entry"
+ },
+ "M.elementary_form": {
+  "area": "safety_chain",
+  "canonical": true,
+  "expr": "e_3(U) = sum_{s<h} (M_s - M_{s+h}) zeta^s,  M_u = #{triples of T summing to u mod 2h};   so  e_3(U) = 0 mod 2^k  <=>  M_s = M_{s+h} mod 2^k;   hence SAFETY(3) <=> for every pair-free T the triple-sum count M is not h-PERIODIC",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "a signed point is zeta^s or zeta^{s+h} since -1 = zeta^h, so the sign word is the top address bit and a pair-free ternary configuration is exactly a set T in Z/2h with no two elements h apart. Phase = h-periodic mod 2; kill = its failure mod 4",
+  "kind": "IDENTITY",
+  "payoff": "states the whole safety half with NO ring, no valuation, no fold and no families -- those are instruments for proving it, not part of it",
+  "provenance": [
+   {
+    "anchor": "`e₃(U) = Σ_{s<h}(M_s − M_{s+h})·ζ^s`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "M_u": {
+    "range": "triples of T summing to u mod 2h",
+    "role": "count"
+   },
+   "T": "O.T",
+   "e_3": "O.e_j",
+   "safety": "O.safety"
+  },
+  "verified_how": "verified exhaustively over all 3^8 pair-free configurations at h = 8 and 4000 random at h = 16, identity and both k; experiments/r694_verify.py"
+ },
+ "M.epsilon_certificate": {
+  "area": "safety_chain",
+  "expr": "the phase forces eps(e_1) + eps(e_2) = 1, so eps kills the whole image of Psi;   eps(F) = 1  =>  dead.   Blindness, derived: on negation-closed data eps(C) = C(m,3) mod 2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "all conductors. The mass law forbids C(m,3) from being odd, so eps is IDENTICALLY INACTIVE on the symmetric stratum and active exactly on asymmetric data",
+  "kind": "EQUATION",
+  "payoff": "the cheapest certificate, with its blind spot DERIVED rather than observed -- so where it does not fire is a theorem, not a gap in the search",
+  "provenance": [
+   {
+    "anchor": "the phase forces `ε(e₁)+ε(e₂) = 1`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "e_j": "O.e_j",
+   "eps_star": "O.eps_star"
+  },
+  "verified_how": "[T] at all conductors"
+ },
+ "M.fiber_law": {
+  "area": "safety_chain",
+  "expr": "Psi is F_2-linear in d, so the member lifts over a coarse multiset state form EMPTY OR A COSET;   |census(16)| = 40 = 24 + 4*4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exhaustive at the 8 -> 16 merge; proved in general. Only 28 of 627 coarse multiset collisions are solvable and every solvable fibre is the full cube -- unique-or-free",
+  "kind": "EQUATION",
+  "payoff": "re-derives the census taxonomy from the merge alone, and the 16 -> 32 merge reconstructs all 656 through the tree",
+  "provenance": [
+   {
+    "anchor": "coset**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "[T] at the 8 -> 16 merge exhaustively; the 16 -> 32 merge gives 3^16 states -> 133,639 collisions -> 344 solvable -> sum of 2^dim = 656"
+ },
+ "M.folded_carry_law": {
+  "area": "safety_chain",
+  "expr": "for every phase member,  fold(Q) not in im(fold(A))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "after ONE fold gamma is gone -- fold^j(gamma) is in im(fold^j A) for every member and every j >= 1 -- so the two targets collapse to one. Measured equivalent to safety(3) on the whole known habitat",
+  "kind": "EQUATION",
+  "payoff": "the sharpened single target: the kill's fold-depth spectrum {1:16, 2:64, 4:576} equals the pushdown depth spectrum verbatim, so the elementary system IS the pushdown in elementary coordinates",
+  "provenance": [
+   {
+    "anchor": "**the folded carry law**: for every phase member, `fold(Q) ∉ im(fold(A))`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T",
+   "b_sign": "O.sign_word"
+  },
+  "verified_how": "[M] on the whole known habitat; the two targets' fold-depths are equal member by member"
+ },
+ "M.gaussian_spine": {
+  "area": "safety_chain",
+  "expr": "B union (B+h) is a phase member at conductor 2h   <=>   sigma_3(f) = f^3  in F_2[x]/(x^h - 1),  f = e_1(B)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "distinct-cell triples cancel 4/4 and only doubled-cell-plus-third triples survive, landing h-periodically at 2b+c. It is the phase equation with e_2 DELETED; solutions have odd |B| automatically",
+  "kind": "EQUATION",
+  "payoff": "the pullback stratum of the census (4/4, 24/40, 240/656) is the tower of this ONE equation -- a whole family reduced to a single condition",
+  "provenance": [
+   {
+    "anchor": "`B ∪ (B+h)` is a phase member at conductor",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "K_g": "O.spine_group",
+   "T": "O.T",
+   "e_1": "O.e_j"
+  },
+  "verified_how": "verified exhaustively at h = 4, 8, 16 with 4 / 24 / 240 solutions and zero mismatches"
+ },
+ "M.kill_statement": {
+  "area": "safety_chain",
+  "canonical": true,
+  "expr": "safety(3)  <=>  F not in Psi(V_S)  for every phase member,   F = (e_3)_Z / 2  mod 2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "digit 1. The image of Psi over sign words is exactly what a configuration can reach",
+  "kind": "EQUATION",
+  "payoff": "turns the kill into a membership question about one linear image, which is what every certificate then attacks",
+  "provenance": [
+   {
+    "anchor": "safety(3) ⟺ `F ∉ Ψ(V_S)` for every phase member",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "b_sign": "O.sign_word",
+   "e_3": "O.e_j",
+   "safety": "O.safety"
+  },
+  "verified_how": "[T]"
+ },
+ "M.lift_form": {
+  "area": "safety_chain",
+  "expr": "e_3(S) = w^g * ( C + Psi(d) ),   C = the middle-band wrap carry = (e3plus - e3minus)/2 mod 2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "revealing one address bit per point, with d the new-bit vector. The fine phase = the coarse phase PLUS EXACTLY ONE EQUATION in the ideal (w^g) -- the AIR quotient trick, and iterating it is the digit expansion of e_3 along the tree",
+  "kind": "IDENTITY",
+  "payoff": "makes level induction free: one modulus at every level",
+  "provenance": [
+   {
+    "anchor": "`e₃(S) = w^{g}·( C + Ψ(d) )`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "[D] -- symbolic only, with a backlog entry; the node system it sits under is verified exact on all 656 census children"
+ },
+ "M.master_split_equation": {
+  "area": "safety_chain",
+  "expr": "u(1 + u^2 + e_2 U + e_2 C) + gamma * e_2 U + e_3(C) = 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "one master split equation; |C| <= 2 are the free cherries (e_3(C) = 0). Branches: A (parity class | pair, collision iff v_2(gap) >= 2), C (the twin: a double-anchor base is carry-neutral and the pair must complete the anchor's square), padding, and one-orbit-base",
+  "kind": "EQUATION",
+  "payoff": "branch A unifies four previously separate classes, and branch C was PREDICTED then confirmed at h = 64 and 128",
+  "provenance": [
+   {
+    "anchor": "`u(1+u²+e₂U+e₂C) + γ·e₂U + e₃(C) = 0`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[T] at h = 32 and 64"
+ },
+ "M.no_injective_descent": {
+  "area": "safety_chain",
+  "expr": "every member's coarser shadow has a DOUBLED CELL -- injective states are sterile",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "4/4 at the 8 -> 16 merge, 40/40 at 16 -> 32, and 0/656 at 32 -> 64 over the member targets",
+  "kind": "EQUATION",
+  "payoff": "a universal sterility statement, strictly ahead of the partial epsilon certificate at the same point",
+  "provenance": [
+   {
+    "anchor": "injective states are sterile",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "exhaustive over all states at both merges"
+ },
+ "M.psi_canonical": {
+  "area": "safety_chain",
+  "canonical": true,
+  "expr": "Psi_j = sum_{l=1}^{j} e_{j-l} * sigma_l,   sigma_l(d) = d(y^l);   at j = 3:  Psi(d) = sigma_3(d) + e_1 d^2 + e_2 d",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "equal to the leave-one-out form ON WORDS SUPPORTED ON S -- the operator's domain. Off-support inputs break the alias, by design",
+  "kind": "IDENTITY",
+  "payoff": "collapses four separately named operators into one, and the general formula reproduces the banked j = 5 row verbatim -- a free cross-check across the whole arc",
+  "provenance": [
+   {
+    "anchor": "`Ψ_j = Σ_{l=1}^{j} e_{j−l}·σ_l`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "b_sign": "O.sign_word",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[T] at j = 3,5,7,9 with zero failures"
+ },
+ "M.psi_deepens": {
+  "area": "safety_chain",
+  "expr": "v(Psi(d)) >= v(d) + 1,   with gain >= min{ v(c(u)), 2^{v_2(v(d))}, v(e_2 + 1), v(e_1) + v(d) },  equality whenever the min is uniquely attained",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the extreme terms tie and cancel iff C(m, j-1) is odd; at j = 3 the phase law plus the mass sieve give m = 2 mod 4, so e_2 is a UNIT. Ties may cascade deeper -- the ultrametric law; equality measured about 71%",
+  "kind": "INEQUALITY",
+  "payoff": "the precision-window ledger derived from the operator instead of assembled per family",
+  "provenance": [
+   {
+    "anchor": "`v(Ψ(d)) ≥ v(d) + 1` — **Ψ strictly deepens**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[T]; the fourth term was CORRECTED -- v(e_1) + v(d), where an earlier transcription had v(e_1), which was the v(d) = 0 normalisation"
+ },
+ "M.psi_splitting": {
+  "area": "safety_chain",
+  "expr": "Psi(e_1(T)) = e_3(T) + e_1(T) e_2(S minus T)     for EVERY split",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the second expression e_3(S minus T) + e_2(T) e_1(S minus T) differs from it by exactly e3tilde(S), so the chained equality holds ON PHASE MEMBERS",
+  "kind": "IDENTITY",
+  "payoff": "the same bracket as the cross-carry system -- both come from splitting a set and counting triples",
+  "provenance": [
+   {
+    "anchor": "`Ψ(e₁(T)) = e₃(T) + e₁(T)e₂(S∖T)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[T]; verified that the two expressions always sum to e_3(S)"
+ },
+ "M.pushdown": {
+  "area": "safety_chain",
+  "expr": "eps = w^{h/2} makes the Boolean ring an EXACT COMPLEX (eps^2 = 0, ker = im), so the kill is a cokernel class and pushing it down the fold is sound in one line;   depth spectrum {1:16, 2:64, 4:576}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "at h = 32, brute-force validated. ONE half-size test kills all 656; iterating, 576/656 persist four folds to R_2",
+  "kind": "EQUATION",
+  "payoff": "one test at half size settles a whole census -- the single most economical instrument in the arc",
+  "provenance": [
+   {
+    "anchor": "`ε = w^{h/2}` makes the Boolean ring an",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T",
+   "eps_star": "O.eps_star"
+  },
+  "verified_how": "[T] at h = 32, brute-force validated; the spectrum is reproduced verbatim by the elementary system"
+ },
+ "M.ruler_identity": {
+  "area": "safety_chain",
+  "canonical": true,
+  "expr": "e_j = sum_{i=1}^{j} e_{j-i} * f^{2^{v_2(i)}}     (the ruler identity);   at j = 3:  c(f) = f (1 + f^2 + e_2),  c(f) = sigma_3(f) + f = the indicator of S xor 3S;   equivalently Theta(e_1) = e_2 with Theta(f) = sigma_3(f)/f + f^2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "one j-parametric law. Consequences: e_2 + e_1^2 is a unit, so |S| = 1 or 2 mod 4; with the mass sieve every real collision has |S| = 2 mod 4",
+  "kind": "IDENTITY",
+  "payoff": "one law covering every rung, with five independent re-derivations named in the document",
+  "provenance": [
+   {
+    "anchor": "`e_j = Σ_{i=1}^{j} e_{j−i}·f^{2^{v₂(i)}}` (**the ruler identity**, R667)",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[T]; five re-derivations, one of which the document records as literally 'the seam equation mod 2'"
+ },
+ "M.transport_is_frobenius": {
+  "area": "safety_chain",
+  "canonical": true,
+  "expr": "doubling the conductor is phi: g(x) -> g(x^2), and e_k(2S) = phi(e_k(S)) over Z for all k;   system(2h) restricted to selections without the new level = phi(system(h)), term for term",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "asserted 32 -> 64 and 64 -> 128. Digits double; the orbit lattice gains one shallowest level",
+  "kind": "IDENTITY",
+  "payoff": "makes every conductor-32 result a theorem at every conductor, by induction",
+  "provenance": [
+   {
+    "anchor": "`e_k(2S) = φ(e_k(S))` over",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[T]; recorded as an OWNED DUPLICATE -- the same transport was proved earlier as 'Frobenius descent bottoms at Lucas' and rediscovered later as phi, with the canonical form named"
+ },
+ "M.two_digit_affine_system": {
+  "area": "safety_chain",
+  "expr": "kill-failure  <=>  A*b = gamma + Q     (affine in the sign word);   injective phase-descent  <=>  A*d = Q.   ONE matrix, two targets differing by exactly gamma",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "with reps in [0,h), a triple lands at c_T + h(q_T XOR l_T(b)); per class A[s,u] = #{triples in s containing u} mod 2 -- the columns are the leave-one-out pair map, i.e. Psi elementarily",
+  "kind": "EQUATION",
+  "payoff": "gamma is precisely the object whose nonvanishing refuted the conjectured identity F = e3tilde/w^h -- so the two targets are not interchangeable, and unfolded they differ on 384 of 656",
+  "provenance": [
+   {
+    "anchor": "**kill-failure ⟺ `A·b = γ+Q`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T",
+   "b_sign": "O.sign_word"
+  },
+  "verified_how": "[T] derived and asserted with zero failures; gamma is in im(A) for all 44 members at h <= 16 but only 272/656 at h = 32"
+ },
+ "M.two_digit_reduction": {
+  "area": "safety_chain",
+  "expr": "e_3(U) != 0   follows from   e_3(U) != 0 mod 4,   which splits into the PHASE (digit 0: a condition on the support alone, signs invisible) and the KILL (digit 1: no sign word survives). No deeper layer is needed",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Z[zeta] localised at q is a DVR, so digits and depths are one expansion",
+  "kind": "EQUATION",
+  "payoff": "bounds the whole problem to two digits, which is what makes every later instrument finite",
+  "provenance": [
+   {
+    "anchor": "`e₃(U) ≠ 0` follows from `e₃(U) ≢ 0 (mod 4)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "T": "O.T",
+   "b_sign": "O.sign_word",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "[T]; four independent re-derivations named in the document (arithmetic decode, the two-valuation frame, the ladder/mod-8 route which showed deeper digits are not needed, and the four-layer synthesis)"
+ }
+}

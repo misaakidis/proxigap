@@ -1234,6 +1234,44 @@
   "status": "MEASURED",
   "verified_how": "measured 656/656; partial progress on a banked open item about the excess kernel dimensions"
  },
+ "K.coding.failure_never_descends": {
+  "concepts": [
+   "C.fold",
+   "C.coinvariants"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.fiber_law"
+   },
+   {
+    "kind": "about",
+    "to": "M.transport_is_frobenius"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.T",
+  "payoff": "the structural permission for the whole descent method; without it every small-object result would be heuristic",
+  "provenance": [
+   {
+    "anchor": "**Coherence — \"failure never descends\"**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A collision projects to a collision at every coarser conductor, so solutions are PATHS down the tower and the coarse gate is a COMPLETE filter -- which is what licenses proving at the smallest object rather than merely approximating there.",
+  "status": "THM",
+  "verified_how": "[T]; stated as a structural fact of the problem rather than a step of the argument"
+ },
  "K.coding.false_at_n512": {
   "concepts": [],
   "domains": [
@@ -1480,6 +1518,40 @@
   "statement": "The gate-chain rounds correct themselves roughly every third round: a mis-graded threshold, a factor-2 conflation, a void softening, a scope error and a sign-versus-field-condition confusion all inside R210-231.",
   "status": "DERIV",
   "verified_how": "R210 (R197's 2^230 mis-graded), R214 (factor-2 conflation), R227 (R218's 32-bit softening VOID), R231 (R228-230 scope), R213 (sign vs field condition)"
+ },
+ "K.coding.identities_pin_but_never_refute": {
+  "concepts": [
+   "C.naming_guard",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding",
+   "D.complexity"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.ruler_identity"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "a test that can be applied to a candidate argument before spending a round on it -- and the reason a long chain of correct restatements is not progress",
+  "provenance": [
+   {
+    "anchor": "*identities pin but never refute*",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Identities pin but never refute: a derivation that only re-expresses the equation can never close it. With Galois equivariance and matchability parity this is one of three filters any candidate proof must pass.",
+  "status": "THM",
+  "verified_how": "[T]; one of the three named proof-space filters"
  },
  "K.coding.infinity_is_exhausted_not_weak": {
   "concepts": [
@@ -2281,6 +2353,43 @@
   "verified_how": "323, computed; the mechanism is Prony degeneracy",
   "why_closed": "refuted by the experiment designed to confirm it -- the cleanest kind of closure the campaign produces"
  },
+ "K.coding.re_derivation_is_the_cross_validation": {
+  "concepts": [
+   "C.naming_guard",
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.psi_canonical"
+   },
+   {
+    "kind": "about",
+    "to": "M.transport_is_frobenius"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "justifies keeping the re-derivations as evidence, and gives the rule for when a duplicate is worth keeping: when it was reached independently",
+  "provenance": [
+   {
+    "anchor": "independent re-derivation is the corpus's main cross-validation",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The arc derived each core object four to six times in different vocabularies, and this is the corpus's main cross-validation mechanism, not redundancy to prune: where two derivations disagreed, a bug was found.",
+  "status": "PROVED",
+  "verified_how": "each link in the normative document names one canonical form and lists its independent derivations"
+ },
  "K.coding.residue_was_renamed_not_eliminated": {
   "concepts": [],
   "domains": [
@@ -2701,6 +2810,44 @@
   "status": "PROVED",
   "verified_how": "three structural reasons, each independent; v(e_1,e_2,e_3) = (16,0,32) on both halves of every chirality doublet"
  },
+ "K.coding.the_digit_ladder_is_circular": {
+  "concepts": [
+   "C.ultrametric",
+   "C.enumeration_is_forced"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.psi_deepens"
+   },
+   {
+    "kind": "about",
+    "to": "M.cohomological_form"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "names precisely what a working argument must supply that the ladder cannot, and confirms both known kills supply it",
+  "provenance": [
+   {
+    "anchor": "**The digit ladder is a decision procedure, not a proof**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The digit ladder is a decision procedure, not a proof: it is exact but its termination is equivalent to the theorem, so one inequality must be injected from outside. Both executioners do exactly that -- exact LTE at 2, and the orbit-sum obstruction.",
+  "status": "THM",
+  "verified_how": "[T]; stated among the structural facts"
+ },
  "K.coding.the_fibre_is_a_constant_weight_code": {
   "concepts": [
    "C.constant_weight_code",
@@ -2877,6 +3024,43 @@
   "states": "M.binomial_ladder",
   "status": "PROVED",
   "verified_how": "term counting on the rung split, uniform in j; harness experiments/o026bq_general_rung.py"
+ },
+ "K.coding.three_convention_hazards": {
+  "concepts": [
+   "C.naming_guard",
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.two_digit_affine_system"
+   },
+   {
+    "kind": "about",
+    "to": "M.elementary_form"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.T",
+  "payoff": "the cheapest error class to prevent and the most expensive to find: the wrap sign is invisible mod 2, so a carry-valued object computed without it is silently wrong",
+  "provenance": [
+   {
+    "anchor": "**Three convention hazards** — each has produced a documented bug",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Three conventions have each produced a documented bug -- the wrap sign (twice), level orientation, and transform direction -- so the normative document fixes all three and BANS the word 'horizon', which had been used in at least four incompatible senses.",
+  "status": "PROVED",
+  "verified_how": "each hazard is named with the round that produced its bug and the round that corrected it"
  },
  "K.coding.three_instruments_none_a_census": {
   "concepts": [

@@ -3363,5 +3363,313 @@
   "via": [
    "C.coinvariants"
   ]
+ },
+ {
+  "from": [
+   "M.elementary_form"
+  ],
+  "provenance": [
+   {
+    "anchor": "`e₃(U) ≠ 0` follows from `e₃(U) ≢ 0 (mod 4)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.two_digit_reduction",
+  "verified_how": "the DVR structure makes digits and depths one expansion, so two digits suffice",
+  "via": [
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.two_digit_reduction"
+  ],
+  "provenance": [
+   {
+    "anchor": "safety(3) ⟺ `F ∉ Ψ(V_S)` for every phase member",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.kill_statement",
+  "verified_how": "digit 1 is a membership question about the image of Psi over sign words",
+  "via": [
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.psi_canonical"
+  ],
+  "provenance": [
+   {
+    "anchor": "`Ψ(e₁(T)) = e₃(T) + e₁(T)e₂(S∖T)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.psi_splitting",
+  "verified_how": "splitting a set and counting triples, in the operator's own form",
+  "via": [
+   "C.pair_free"
+  ]
+ },
+ {
+  "from": [
+   "M.psi_canonical",
+   "M.coboundary_digit_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "`v(Ψ(d)) ≥ v(d) + 1` — **Ψ strictly deepens**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.psi_deepens",
+  "verified_how": "the ruler bounds each term's gain; e_2 is a unit by the mass law, so the extreme terms do not cancel",
+  "via": [
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.ruler_identity"
+  ],
+  "provenance": [
+   {
+    "anchor": "Count `10·4^{κ−4} − 4` = 36/156/636/2556",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.anchor_law",
+  "verified_how": "on orbit unions the phase equation classifies by anchor; anchors are the orbits with unit Frobenius carry",
+  "via": [
+   "C.frobenius",
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.ruler_identity"
+  ],
+  "provenance": [
+   {
+    "anchor": "`u(1+u²+e₂U+e₂C) + γ·e₂U + e₃(C) = 0`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.master_split_equation",
+  "verified_how": "the phase law written for a base plus a cherry",
+  "via": [
+   "C.pair_free"
+  ]
+ },
+ {
+  "from": [
+   "M.anchor_law",
+   "M.master_split_equation"
+  ],
+  "provenance": [
+   {
+    "anchor": "invariant(336) ∪ branchA(112) ∪ branchC(256) = the h=32 census",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.census_accounting",
+  "verified_how": "the invariant stratum and the two cherry branches exhaust the census as sets",
+  "via": [
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.ruler_identity"
+  ],
+  "provenance": [
+   {
+    "anchor": "`B ∪ (B+h)` is a phase member at conductor",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.gaussian_spine",
+  "verified_how": "the phase equation with e_2 deleted, which is what a spine set makes it",
+  "via": [
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.kill_statement"
+  ],
+  "provenance": [
+   {
+    "anchor": "the phase forces `ε(e₁)+ε(e₂) = 1`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.epsilon_certificate",
+  "verified_how": "the augmentation annihilates the image, so it is a certificate wherever it fires",
+  "via": [
+   "C.augmentation"
+  ]
+ },
+ {
+  "from": [
+   "M.kill_statement"
+  ],
+  "provenance": [
+   {
+    "anchor": "`ε = w^{h/2}` makes the Boolean ring an",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.pushdown",
+  "verified_how": "exactness of the complex makes the cokernel class push down soundly",
+  "via": [
+   "C.pushdown"
+  ]
+ },
+ {
+  "from": [
+   "M.pushdown"
+  ],
+  "provenance": [
+   {
+    "anchor": "`R_g/im(σ₃+1) ≅ 𝔽₂^{#orbits}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.cohomological_form",
+  "verified_how": "at the root the operator is the coboundary and the quotient is the orbit-sum vector",
+  "via": [
+   "C.pushdown",
+   "C.maschke"
+  ]
+ },
+ {
+  "from": [
+   "M.two_digit_affine_system"
+  ],
+  "provenance": [
+   {
+    "anchor": "**the folded carry law**: for every phase member, `fold(Q) ∉ im(fold(A))`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.folded_carry_law",
+  "verified_how": "after one fold gamma is gone, so the two targets collapse to one",
+  "via": [
+   "C.pushdown"
+  ]
+ },
+ {
+  "from": [
+   "M.pair_equations"
+  ],
+  "provenance": [
+   {
+    "anchor": "`e₃(S) = w^{g}·( C + Ψ(d) )`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.lift_form",
+  "verified_how": "revealing one address bit per point adds exactly one equation in the ideal (w^g)",
+  "via": [
+   "C.fold"
+  ]
+ },
+ {
+  "from": [
+   "M.psi_canonical"
+  ],
+  "provenance": [
+   {
+    "anchor": "coset**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.fiber_law",
+  "verified_how": "F_2-linearity of Psi in the new-bit vector makes every fibre empty or a coset",
+  "via": [
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.transport_is_frobenius"
+  ],
+  "provenance": [
+   {
+    "anchor": "**Boundary block** `[T]`: the new equations sit at fixed socle offsets",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.boundary_block",
+  "verified_how": "the tower recursion leaves only the new level's equations, and those are kappa-independent",
+  "via": [
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.elementary_form"
+  ],
+  "provenance": [
+   {
+    "anchor": "**Safety(3) ⟺ for every pair-free `T`, the triple-sum count `M` is not `h`-periodic.**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.phase_transformed",
+  "verified_how": "h-periodicity of the triple-sum count mod 2 is the up-set parity statement",
+  "via": [
+   "C.lucas"
+  ]
  }
 ]

@@ -52,6 +52,31 @@
    "returns": "a count of nonzero ternary vectors of weight <= n/4 in the prime ideal — the arithmetic accidents at p"
   }
  },
+ "O.Psi": {
+  "defined_at": {
+   "anchor": "`Ψ_j = Σ_{l=1}^{j} e_{j−l}·σ_l`",
+   "commit": "c426586",
+   "date": "2026-09-05",
+   "file": "SAFETY.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.e_j",
+   "O.kill_target",
+   "O.lift_operator"
+  ],
+  "name": "the operator Psi -- one object, four names",
+  "separation": "Psi acts on SIGN WORDS and its image is the reachable set; the lift operator L acts on records. Off-support inputs break the alias, by design",
+  "signature": {
+   "NOT": "NOT four different operators. The mod-4 kill operator, the leave-one-out pair map, the lifting operator for the support tower and the census row generator are ALL Psi -- and the aliasing holds only on words supported on S, which is the operator's domain",
+   "of": [
+    "S",
+    "j",
+    "d"
+   ],
+   "returns": "Psi_j(d) = sum_{l=1}^{j} e_{j-l} sigma_l(d) with sigma_l(d) = d(y^l); at j = 3, Psi(d) = sigma_3(d) + e_1 d^2 + e_2 d. Its image is the set of kill vectors a sign word can produce"
+  }
+ },
  "O.SA": {
   "defined_at": {
    "commit": "0ea7dac5",
@@ -684,6 +709,28 @@
     "h"
    ],
    "returns": "a subset of Z/h of size |T|, by pair-freeness; the image of the configuration one octave down"
+  }
+ },
+ "O.sign_word": {
+  "defined_at": {
+   "anchor": "the sign word is the **top address\nbit**",
+   "commit": "c426586",
+   "date": "2026-09-05",
+   "file": "SAFETY.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.shadow",
+   "O.TIV",
+   "O.Psi"
+  ],
+  "name": "the sign word b",
+  "signature": {
+   "NOT": "NOT the shadow, which is the support; and NOT a symmetry -- the corpus places TIV's seat here, in the datum quantified over, not in any group acting on the shadow",
+   "of": [
+    "S"
+   ],
+   "returns": "a vector in F_2^S: the top address bit of each point. The datum darkness is quantified over -- dark means SOME b survives"
   }
  },
  "O.spine_defect": {
