@@ -2514,5 +2514,217 @@
   "via": [
    "C.frobenius"
   ]
+ },
+ {
+  "from": [
+   "M.witt_dictionary"
+  ],
+  "provenance": [
+   {
+    "anchor": "safety(3) ⟺ `x₃ ≢ x₀x₁ (mod 4)` for the Witt components of the Teichmüller sum",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.the_one_law",
+  "verified_how": "reading the phase and dark conditions off the dictionary",
+  "via": [
+   "C.witt_components"
+  ]
+ },
+ {
+  "from": [
+   "M.witt_dictionary"
+  ],
+  "provenance": [
+   {
+    "anchor": "`e₃ = x₃ − x₀x₁`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.triple_angle",
+  "verified_how": "trig identities are Newton on {k,-k}; the half-angle is the carry e_2 = 1",
+  "via": [
+   "C.witt_components",
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.escape_digit_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "`a_k/2 = m_k/2 + \\mathrm{wrap}_k + L(ε̂)_k`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.three_term_law",
+  "verified_how": "the square-zero extension splits the digit into angular carry, wrap and lift freedom",
+  "via": [
+   "C.square_zero_extension"
+  ]
+ },
+ {
+  "from": [
+   "M.three_term_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "`P_T − N = ((1+w)^h − 1)Q`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.wrap_law",
+  "verified_how": "the wrap is the carry quotient between the integer and the mod-h triple moments",
+  "via": [
+   "C.carry_law"
+  ]
+ },
+ {
+  "from": [
+   "M.wrap_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "`\\text{escape}_k = ⌊P_k/2⌋ + P_{h+k} + L_k`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.integer_moment_law",
+  "verified_how": "expanding the quotient in binomial moments leaves the horizon as an index shift",
+  "via": [
+   "C.moment_method"
+  ]
+ },
+ {
+  "from": [
+   "M.integer_moment_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "`\\text{escape}_k = ⌊P_k/2⌋ + P_{h+k} + L_k`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.kill_depth",
+  "verified_how": "the escape written in moments is what makes F affine in the sign word",
+  "via": [
+   "C.moment_method",
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.multiplicative_coordinates"
+  ],
+  "provenance": [
+   {
+    "anchor": "`e₃(G) = e₁(G) = Σ x^{r}w^{h−6}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.circle_records",
+  "verified_how": "in circle coordinates a union of full circles has closed-form records",
+  "via": [
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.circle_records"
+  ],
+  "introduces_hypothesis": "measured to h = 64; uniform boundedness in the conductor is open",
+  "provenance": [
+   {
+    "anchor": "leaves a **core of ≤ 4 points**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.core_is_small",
+  "verified_how": "peeling full circles and antipodal pairs is what leaves a core at all",
+  "via": [
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.fold_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "`e₃(C̄) = F(p̄)e₁(C̄)` at",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.fold_of_core",
+  "verified_how": "with deep circles the core folds injectively, so the fold law descends to it",
+  "via": [
+   "C.fold"
+  ]
+ },
+ {
+  "from": [
+   "M.complement_dual"
+  ],
+  "provenance": [
+   {
+    "anchor": "`e₃(ℤ/h ∖ M) = e₃(M) + m³ + m₀w^{h−2}",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.circle_records",
+  "verified_how": "the dense end is the sparse end of the complement, so one closed form serves both",
+  "via": [
+   "C.dense_sparse_duality"
+  ]
+ },
+ {
+  "from": [
+   "M.point_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "an odd set with `e₂ ≡ 0` is a point",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.halves_ge_3",
+  "verified_how": "the point theorem closes the smallest odd-odd object, which is the mass floor's base case",
+  "via": [
+   "C.pair_free"
+  ]
  }
 ]

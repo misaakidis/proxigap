@@ -95,6 +95,10 @@
   "gloss": "linear and semidefinite programming bounds on packings in an association scheme; the standard tool for kissing-number-shaped questions",
   "name": "Delsarte LP / SDP hierarchy"
  },
+ "C.dense_sparse_duality": {
+  "gloss": "the complement dual e_3(Z/h minus M) = e_3(M) + m^3 + (two injected monomial counts) makes the two ends of the census one identity: sparse is e_3(C) = 0 and dense is e_3(M) = m F(m), with the middle being the fold telescope",
+  "name": "the sparse and dense ends"
+ },
  "C.dispersion": {
   "gloss": "the optimisation whose extremal configuration the crystal is conjectured to be, parameterised by a temperature",
   "name": "the dispersion problem"
@@ -359,6 +363,10 @@
   "gloss": "for n = 2^k the prime 2 is totally ramified in Z[zeta_n]; the residue field is F_2, so every domain point is 1 mod q",
   "name": "total ramification at 2"
  },
+ "C.triorthogonality": {
+  "gloss": "v(e_1) >= 2^J iff the first J bit-columns of the support are J-orthogonal, and phase iff the triple-sum bit-columns are totally orthogonal; Haah's towers are the lift tower and the born bound is a no-go for born towers",
+  "name": "triorthogonal bit-columns"
+ },
  "C.ultrametric": {
   "gloss": "|x+y| = max(|x|,|y|) unless the minimum is attained twice, so only differences inform and the only conclusion available is a tie",
   "name": "the ultrametric"
@@ -370,5 +378,9 @@
  "C.witt_cocycle": {
   "gloss": "the deviation w(f) of e_3 from f^3/2 on a full configuration is the Frobenius carry at 3; it is a Witt cocycle and obeys a halving law down the address tree, so it can be attacked by induction rather than by census",
   "name": "the Frobenius carry as a Witt cocycle"
+ },
+ "C.witt_components": {
+  "gloss": "with w(T) = sum [zeta^t] the records are e_1 = x_0, e_2 = -x_1, e_3 = x_3 - x_0 x_1, e_4 = x_0 x_3 - x_2; phase is x_3 = x_0 x_1 mod 2 and dark is the same mod 4, so the whole safety question is one congruence between two Witt components",
+  "name": "Witt components of the Teichmuller sum"
  }
 }

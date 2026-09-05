@@ -176,7 +176,7 @@
 
 - **of** ['configuration'] → a subset of mu_n of size m = n - s; its elements are DOMAIN POINTS
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **55 live · 3 closed · 55 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
+- **70 live · 3 closed · 66 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
 
 **Live**
 
@@ -185,44 +185,56 @@
 | K.coding.antipodal_law_is_a_three_rung_theorem | At v = 8 and h = 64 the antipodal law follows from three rungs of the fold-and-carry equations, each linear in the new representatives -- so the law is a finite tower of linear solves rather than a census. | MEASURED | LIVE | NOTE |
 | K.coding.fifth_family_agrees_across_classifications | The misaligned members at h = 64 ARE the fifth family found by the parity classification: two independent routes -- the parity classification and the antipodal fold -- agree on the one object born at that conductor. | MEASURED | LIVE | NOTE |
 | K.coding.two_coordinate_systems_are_one_equation | The corpus's two coordinate systems -- parity halves and the antipodal fold -- are one equation: the fold equation is Newton's identity for the core, and its odd part is exactly the proportionality of the core's parity halves. | PROVED | LIVE | NOTE |
+| K.coding.two_retractions_inside_the_arc | Two claims of this arc were withdrawn by their own author: the size-6 cores and collision alternative were a pairing artefact (the decomposition law had paired antipodes only within one sign circle), and a finite reduction to conductor 16 failed because the wrap is not fold data. | PROVED | LIVE | NOTE |
 | M.antipodal_phase_conditions | phase  <=>  (fold) F(pbar)*cbar_1 = cbar_3   AND   (carry) c(pbar) + pbar*cbar_2 + cbar_3 + wrap(F(ptilde)c_1) + wrap(c_3) = 0 | PROVED | LIVE | NOTE |
 | M.balance | sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0 | PROVED | LIVE | NOTE |
 | M.block2 | e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4 | PROVED | LIVE | NOTE |
 | M.born_bound_measured | d* <= 5 on every mixed-parity (non-lift) member | MEASURED | LIVE | NOTE |
 | M.carry_formula | e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2 | PROVED | LIVE | COMMIT |
 | M.chebyshev_failure | phase = the failure of Chebyshev's T_3 for a sum, mod 4;   dark = the same, mod 8 | PROVED | LIVE | NOTE |
+| M.circle_records | for a union of full circles G:   e_3(G) = e_1(G) = sum_r x^r w^{h-6},   e_2(G) = sum_r x^{2r} w^{h-12};   G \\| C is phase  <=>  e_3(C) + g*(e_2(C) + 1) + E*c_1 = 0 | PROVED | LIVE | NOTE |
+| M.complement_dual | e_3(Z/h minus M) = e_3(M) + m^3 + m_0 w^{h-2} + (1 + m_0 + m_1 + C(\\|M\\|,2)) w^{h-1} | PROVED | LIVE | NOTE |
+| M.core_is_small | removing full circles and antipodal pairs (across both sign circles) leaves a core of <= 4 points | MEASURED | LIVE | NOTE |
 | M.corner_law | leaves of size 1, 2 and 4 give 3-units;  the 3-adic law holds on every word of mass 6 and 10 | PROVED | LIVE | NOTE |
 | M.deep_branch_criterion | e_3(S) in p_3  <=>  G^q = G mod p_3^2  <=>  e_3(G) = e_1(G) e_2(G),   with e_1(S) = (1+i)G and (1+i)^{q-1} = -2 mod 9 | PROVED | LIVE | NOTE |
 | M.digital_theorem | e_j(T) = C(m, j) mod q, for EVERY T | PROVED | LIVE | NOTE |
 | M.duplication | <T, T~> = p * 2^{-64} exact;  the signed stratum is 0 | PROVED | LIVE | COMMIT |
+| M.escape_digit_law | in Z[x]/(x^h + 1) with w = x - 1:  e_3(T) = sum_k a_k w^k has v_pi = min_k (k + h * v_2(a_k));   w^h = 2(1 + w^{h/2}) mod 4;   a_k = m_k + 2 m_{k+h} | PROVED | LIVE | NOTE |
 | M.flatness_bound | \\|\\|e_1(T)\\|\\|_infty^2 <= 3\\|T\\| + 2,   on any exact zero | PROVED | LIVE | NOTE |
 | M.fold_AIR | e_k(U^2) = e_k^2 + 2*(-1)^k * sum_{i<k} (-1)^i * e_i * e_{2k-i} | PROVED | LIVE | NOTE |
 | M.fold_halves_the_pencil | e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0] | PROVED | LIVE | COMMIT |
+| M.fold_law | fold-fibre backgrounds have  e_1 = w^{h/2} pbar,  e_2 = (1 + w^{h/2}) F(pbar),  e_3 = w^{h/2} Gamma(pbar);   with deep circles, phase forces rho(core) = e_1(2 Pbar)  mod w^{h/2} | PROVED | LIVE | NOTE |
+| M.fold_of_core | e_3(Cbar) = F(pbar) * e_1(Cbar)   at h/2 -- the core is a host for the twist e_1(2 Pbar) | PROVED | LIVE | NOTE |
 | M.full_config_fold | e_1^2 = 2 e_2   (a Pell locator);   e_3(F) = f^3/2 - w(f),  w the Frobenius carry at 3 | PROVED | LIVE | NOTE |
 | M.graeffe | the Pell norm IS the root-squaring (Graeffe) transform | PROVED | LIVE | COMMIT |
 | M.growth_inequality | F(c)^3 <= 3*F(c)*\\|P(c)\\| + 2*F(3c)   at every odd c,   F(c) = \\|f(omega^c)\\|,  P(c) = Phat(c mod h) on the shadow S = T mod h | PROVED | LIVE | NOTE |
 | M.half_adder | h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r | PROVED | LIVE | COMMIT |
 | M.half_line_theorem | e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T | PROVED | LIVE | COMMIT |
 | M.halves_ge_3 | \\|A\\| >= 3  and  \\|B\\| >= 3,   for an exact zero at rung 3 | PROVED | LIVE | NOTE |
+| M.integer_moment_law | escape_k = floor(P_k / 2) + P_{h+k} + L_k,   P_j = sum_{triples} C(t_1 + t_2 + t_3, j) | PROVED | LIVE | NOTE |
 | M.inverse_set_identity | e_{m-i}(T) = e_m(T) * e_i(T^{-1}) | PROVED | LIVE | COMMIT |
 | M.kill_depth | kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  so  d*(S) = max_b kd(b) = max{d : t in im A + (z^d)} | PROVED | LIVE | NOTE |
 | M.ladder_levels | e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t | PROVED | LIVE | COMMIT |
 | M.leaf_decomposition | e_3(T) = sum_{j < h/4} zeta^j * C_j,    phase  <=>  every C_j is even | PROVED | LIVE | NOTE |
 | M.leaf_theorems | a quarter-lift occupying at most three residue classes mod h/4 is never Teichmuller | PROVED | LIVE | NOTE |
 | M.lift_doubling | d*(2S) = d*(2S+1) = 2*d*(S),   word by word | PROVED | LIVE | NOTE |
+| M.lift_subcase_mass2 | both odd-odd halves lifts of the same parity  =>  mass 2 | PROVED | LIVE | NOTE |
 | M.mass_bound | n <= 2 + 3*sqrt(delta),   equivalently (n-2)^2 <= 9*delta;   and since delta <= n,  n <= 12 | PROVED | LIVE | NOTE |
 | M.mass_is_6_or_10 | n in {6, 10} | PROVED | LIVE | NOTE |
 | M.mass_law_mod4 | mass = 2 mod 4;   \\|A\\| = \\|B\\| mod 2;   Etilde a unit;   alpha + beta odd | PROVED | LIVE | NOTE |
 | M.mean_identity | (1/h) * sum_tau \\|e_1(T)\\|_tau^2 = \\|T\\|,  exactly | PROVED | LIVE | NOTE |
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE | NOTE |
+| M.multiplicative_coordinates | t = 2^l * eps * 3^i puts Z/2^k on levels of two circles;   Frobenius = level shift,  sigma_3 = unit rotation,  antipode = the half-turn 3^{2^{k-3}} = 1 + 2^{k-1} | PROVED | LIVE | NOTE |
 | M.newton_e3_criterion | e_3(T) = 0  <=>  2*sigma_3(f) = f*(3*p_2 - f^2),   f = e_1(T) | PROVED | LIVE | NOTE |
 | M.norm_vanishing | e(x) e(-x) = P(x^2) | PROVED | LIVE | COMMIT |
 | M.odd_halves_theorem | both parity halves odd is impossible unless both cocycle depths sit at an exceptional depth >= 12 after a cancellation;  hence \\|S_odd\\| is even outside that case | PROVED | LIVE | NOTE |
 | M.one_surviving_term | e_63(T) = +- h_63(T) mod 2 at the prize instance | PROVED | LIVE | COMMIT |
 | M.pair_equations | (i) e_3(A) = -y*a*e_2(B);   (ii) e_2(A)*b = -y*e_3(B),   a = e_1(A), b = e_1(B), y = zeta^2 | PROVED | LIVE | NOTE |
+| M.pair_hosts | Z/16 has 16 pair-hosts (class mod 2 \\| four points), Z/32 has 32, all lifts of them;   a host is an odd set Z = X \\| {m} with gamma(z) = eta^m (z + eta^m)^2 / z, a shifted spine | PROVED | LIVE | NOTE |
 | M.pair_quarter_affine | e_3(S) = e_3(S_0) + W * z^2 * cbar_1 * F(delta)     -- exactly affine | PROVED | LIVE | NOTE |
 | M.parseval_hierarchy | sum_{c odd mod 2h} \\|p_{2^a}(c)\\|^2 = (h/2)*D_a,   D_a = sum_u (m_a(u) - m_a(u + N_a/2))^2,  N_a = 2h/2^a;   D_0 = 2n,  D_1 = 2*delta | PROVED | LIVE | NOTE |
 | M.peeling | e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F) | PROVED | LIVE | COMMIT |
+| M.point_theorem | an odd set with e_2 = 0 is a POINT;   hence one even point \\| an odd set is never phase at mass >= 6 | PROVED | LIVE | NOTE |
 | M.prime_choice_principle | safety(3)  <=  no phase word vanishes at ONE fixed prime ideal | PROVED | LIVE | NOTE |
 | M.primitive_lifted_dichotomy | the two-rung survivors at v = 8 are exactly the Frobenius-lifted R; primitive R (not in a coset of 2Z/v) die within six digits | MEASURED | LIVE | NOTE |
 | M.pure_fibre_dichotomy | v(e_1(S)) = h/2   <=>   S is a pure fibre set Pbar \\| (Pbar + h/2);   otherwise v(e_1) < h/2, the antipodal-law regime | PROVED | LIVE | NOTE |
@@ -237,6 +249,9 @@
 | M.split_identity | e_3(S) = 0  <=>  c(a) = a*Etilde  AND  y*c(b) = b*Etilde,   A = S_even/2,  B = (S_odd - 1)/2,  a = e_1(A), b = e_1(B), Etilde = e_2(A) + y*e_2(B) | PROVED | LIVE | NOTE |
 | M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE | NOTE |
 | M.theorem_B_splits | \\|A\\| = 3  =>  \\|B\\| not in {2j-2, 2j-4},   at every rung j | PROVED | LIVE | NOTE |
+| M.three_term_law | a_k / 2 = m_k / 2 + wrap_k + L(epsilonhat)_k | PROVED | LIVE | NOTE |
+| M.witt_dictionary | with w(T) = sum_t [zeta^t]:   e_1 = x_0,  e_2 = -x_1,  e_3 = x_3 - x_0 x_1,  e_4 = x_0 x_3 - x_2   in Witt components;   phase <=> x_3 = x_0 x_1 mod 2,   dark <=> mod 4 | PROVED | LIVE | NOTE |
+| M.wrap_law | P_T - N = ((1+w)^h - 1) Q,   with wrap_k = Q_k mod 2:  the wrap is the carry QUOTIENT between the integer triple moments (Newton over Z) and the mod-h triple moments | PROVED | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
 
@@ -305,6 +320,17 @@
 | M.chebyshev_failure | M.rung_law_linear | C.chebyshev_failure | LIVE | the triple-angle reading is what makes each rung's carry equation linear |
 | M.rung_law_linear | M.primitive_lifted_dichotomy | C.frobenius | LIVE | two linear rungs leave only the Frobenius-lifted patterns; the third kills those |
 | M.lift_doubling | M.born_bound_measured | C.frobenius | LIVE | lift doubling is why the born bound need only be checked on mixed-parity members |
+| M.witt_dictionary | M.the_one_law | C.witt_components | LIVE | reading the phase and dark conditions off the dictionary |
+| M.witt_dictionary | M.triple_angle | C.witt_components, C.frobenius | LIVE | trig identities are Newton on {k,-k}; the half-angle is the carry e_2 = 1 |
+| M.escape_digit_law | M.three_term_law | C.square_zero_extension | LIVE | the square-zero extension splits the digit into angular carry, wrap and lift freedom |
+| M.three_term_law | M.wrap_law | C.carry_law | LIVE | the wrap is the carry quotient between the integer and the mod-h triple moments |
+| M.wrap_law | M.integer_moment_law | C.moment_method | LIVE | expanding the quotient in binomial moments leaves the horizon as an index shift |
+| M.integer_moment_law | M.kill_depth | C.moment_method, C.coinvariants | LIVE | the escape written in moments is what makes F affine in the sign word |
+| M.multiplicative_coordinates | M.circle_records | C.coinvariants | LIVE | in circle coordinates a union of full circles has closed-form records |
+| M.circle_records | M.core_is_small | C.coinvariants | LIVE | peeling full circles and antipodal pairs is what leaves a core at all |
+| M.fold_law | M.fold_of_core | C.fold | LIVE | with deep circles the core folds injectively, so the fold law descends to it |
+| M.complement_dual | M.circle_records | C.dense_sparse_duality | LIVE | the dense end is the sparse end of the complement, so one closed form serves both |
+| M.point_theorem | M.halves_ge_3 | C.pair_free | LIVE | the point theorem closes the smallest odd-odd object, which is the mass floor's base case |
 
 **Open questions**
 
@@ -316,12 +342,13 @@
 
 - **of** ['n', 'p'] → a yes/no: does the prime ideal contain a short nonzero ternary vector
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **9 live · 2 closed · 1 step(s) · 0 bridge(s) · 1 review(s) · 1 question(s)**
+- **11 live · 2 closed · 2 step(s) · 0 bridge(s) · 1 review(s) · 1 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.safety3_and_tiv_are_one_integer | Safety(3) and TIV are the same integer read at two primes: safety is a condition on the Witt components at 2, TIV the same object at an odd prime, and the certificate is the per-shape, per-conductor check that p does not divide N(e_3(T)/2). | DERIV | LIVE | NOTE |
 | K.complexity.tiv_in_np | TIV is in NP — the witness is the ternary vector, checked by one evaluation — and cleanness is its negation. | PROVED | LIVE | NOTE |
 | K.lattice.absence_not_hardness | It is genericity, not hardness: the ternary ball is smaller than p in the regime of interest, so absence is the generic case. Nothing is asked to be hard; something is asked to be absent, and absence for a fixed instance is decidable. | DERIV | LIVE | NOTE |
 | K.lattice.cleanness_is_single_level | Cleanness is a single-level problem: the weight floor strengthens as the tower descends, so fold once and the prime stops mattering. Only the top level n_t = 256 is open. | PROVED | LIVE | COMMIT |
@@ -331,6 +358,7 @@
 | K.lattice.ring_sis_not_ntru | The field question is Ring-SIS, not NTRU: ours is one short element of a rank-1 ideal, NTRU is a short vector in a rank-2 module. So neither overstretched-NTRU attacks nor CDPR-style subexponential ideal-SVP transfer. | PROVED | LIVE | NOTE |
 | K.lattice.selection_problem_is_the_wall | The wall's final name is the SELECTION problem: the difficulty is not bounding the haystack but selecting, from it, the object that certifies. The flag is the rank, and the MCA residual contains no selection problem. | PROVED | LIVE | COMMIT |
 | M.sporadic_is_a_short_vector | a sporadic solution IS a nonzero short lattice vector | PROVED | LIVE | COMMIT |
+| M.the_one_law | safety(3)  <=>  x_3 != x_0 x_1  mod 4,   for the Witt components of the Teichmuller sum | DERIV | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
 
@@ -344,6 +372,7 @@
 | from | to | via | standing | verified |
 |---|---|---|---|---|
 | M.sporadic_is_a_short_vector | M.weight_floor | C.canonical_embedding | LIVE | the short-vector identification is what makes a lattice floor apply |
+| M.witt_dictionary | M.the_one_law | C.witt_components | LIVE | reading the phase and dark conditions off the dictionary |
 
 **Literature**
 
@@ -357,7 +386,7 @@
 |---|---|---|
 | Q.tiv | Does the prime ideal p of Z[zeta_n] contain a nonzero {0,+-1} vector of weight <= n/4 in the power basis? | removes all characteristic-p dependence from the chain |
 
-**Not read yet** — 508 mention(s) of 'ternary ideal vector question TIV(n, p)', 'TIV' across 113 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 503 mention(s) of 'ternary ideal vector question TIV(n, p)', 'TIV' across 112 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -416,7 +445,7 @@
 - **NOT** NOT the cells (antipodal pairs) and NOT the leaves -- a circle is a Galois orbit under multiplication by 3, the ANGULAR direction, where a cell is radial
 - definition: `FORMAL` at `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 - kin: O.T, O.stratum — separation: circles partition Z/n by the angular (Galois) action; cells pair x with -x, which is radial
-- **5 live · 0 closed · 7 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **8 live · 0 closed · 10 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -424,8 +453,11 @@
 |---|---|---|---|---|
 | M.antipodal_carry_equation | with pbar = w^{n-v} q the carry equation is  sigma_3(q) = q + q^2,   a LINEAR kernel Q_v = W_v * R_{v/2}^{sigma_3} | PROVED | LIVE | NOTE |
 | M.born_bound_deep | d* <= 5 on every mixed deep member;  d* <= 1 with one odd circle;  spectrum {0,1,3,4,5}  (2 is impossible by the shape of V_6) | PROVED | LIVE | NOTE |
+| M.circle_records | for a union of full circles G:   e_3(G) = e_1(G) = sum_r x^r w^{h-6},   e_2(G) = sum_r x^{2r} w^{h-12};   G \\| C is phase  <=>  e_3(C) + g*(e_2(C) + 1) + E*c_1 = 0 | PROVED | LIVE | NOTE |
+| M.core_is_small | removing full circles and antipodal pairs (across both sign circles) leaves a core of <= 4 points | MEASURED | LIVE | NOTE |
 | M.crossing_is_odd | crossing count of a lifted circle = sum of its representatives over n/4 = 2^{M-3} -+ 1,  ODD | PROVED | LIVE | NOTE |
 | M.lift_plane_V6 | the lift freedom mod w^6 is the fixed plane V_6 = <w^2 + w^3, w^4>;   digits 1 and 5 read the two odd circles:  (gamma_1, gamma_5) = (a_+ + a_-, a_-) | PROVED | LIVE | NOTE |
+| M.multiplicative_coordinates | t = 2^l * eps * 3^i puts Z/2^k on levels of two circles;   Frobenius = level shift,  sigma_3 = unit rotation,  antipode = the half-turn 3^{2^{k-3}} = 1 + 2^{k-1} | PROVED | LIVE | NOTE |
 | M.rung_law_linear | at the first odd rung the odd classes are fibres over a unit set R; the next rung sees a section of them as core, and its rung law is (fold) plus a carry equation LINEAR in the new representatives | PROVED | LIVE | NOTE |
 
 **Derivation steps**
@@ -439,6 +471,9 @@
 | M.kernel_generators+M.generator_carries | M.born_bound_deep | C.coinvariants, C.holonomy | LIVE | every generator carry is a unit, so the escape class depends only on a finite type |
 | M.chebyshev_failure | M.rung_law_linear | C.chebyshev_failure | LIVE | the triple-angle reading is what makes each rung's carry equation linear |
 | M.rung_law_linear | M.primitive_lifted_dichotomy | C.frobenius | LIVE | two linear rungs leave only the Frobenius-lifted patterns; the third kills those |
+| M.multiplicative_coordinates | M.circle_records | C.coinvariants | LIVE | in circle coordinates a union of full circles has closed-form records |
+| M.circle_records | M.core_is_small | C.coinvariants | LIVE | peeling full circles and antipodal pairs is what leaves a core at all |
+| M.complement_dual | M.circle_records | C.dense_sparse_duality | LIVE | the dense end is the sparse end of the complement, so one closed form serves both |
 
 **Not read yet** — 1451 mention(s) of 'circles -- the <3>-orbits of Z/n', 'circle' across 391 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -541,7 +576,7 @@
 - **NOT** NOT the Frobenius carry w at the prime 3 -- gamma is 2-adic and lives in the fold's square-zero extension; w is the deviation of e_3 from f^3/2 at 3
 - definition: `FORMAL` at `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 - kin: O.circle, O.kill_target — separation: gamma is the 2-adic crossing carry; the Witt cocycle w is the 3-adic Frobenius carry
-- **9 live · 0 closed · 7 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **12 live · 0 closed · 8 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -553,9 +588,12 @@
 | M.circle_carry | gamma(1 + W'*delta) = beta_1 + W'*beta_2 + delta^2 + sigma_3(delta) + W'*(delta^3 + sigma_3(delta)) | PROVED | LIVE | NOTE |
 | M.cocycle_ratio | r(f) = c(f)/f = F(f)*(1 + f^{sigma_3 - 3}),  c(f) = f^3 + sigma_3(f);   sigma_3 - 3 kills x and sends 1 + w^k to 1 + delta_k with delta_k = x^{(k+1)/2} w^{k+1} | PROVED | LIVE | NOTE |
 | M.crossing_is_odd | crossing count of a lifted circle = sum of its representatives over n/4 = 2^{M-3} -+ 1,  ODD | PROVED | LIVE | NOTE |
+| M.fold_law | fold-fibre backgrounds have  e_1 = w^{h/2} pbar,  e_2 = (1 + w^{h/2}) F(pbar),  e_3 = w^{h/2} Gamma(pbar);   with deep circles, phase forces rho(core) = e_1(2 Pbar)  mod w^{h/2} | PROVED | LIVE | NOTE |
 | M.fold_square_zero | R_{2n} = R_n[W]/(W^2),  W = 1 + x^n = w^n;   c(s(g) + W*eps) = W*(gamma(g) + g^2*eps + sigma_3(eps)) | PROVED | LIVE | NOTE |
 | M.generator_carries | gamma(g_i) = F^i(x/(1 + w + w^2)),    gamma(c_n) = 1 + w^2 + w^4  mod w^6 | PROVED | LIVE | NOTE |
 | M.lift_plane_V6 | the lift freedom mod w^6 is the fixed plane V_6 = <w^2 + w^3, w^4>;   digits 1 and 5 read the two odd circles:  (gamma_1, gamma_5) = (a_+ + a_-, a_-) | PROVED | LIVE | NOTE |
+| M.lift_subcase_mass2 | both odd-odd halves lifts of the same parity  =>  mass 2 | PROVED | LIVE | NOTE |
+| M.pair_hosts | Z/16 has 16 pair-hosts (class mod 2 \\| four points), Z/32 has 32, all lifts of them;   a host is an odd set Z = X \\| {m} with gamma(z) = eta^m (z + eta^m)^2 / z, a shifted spine | PROVED | LIVE | NOTE |
 
 **Derivation steps**
 
@@ -568,6 +606,7 @@
 | M.kill_depth+M.odd_shallow_gaps | M.lift_plane_V6 | C.coinvariants | LIVE | the image's lead depths lie in {2,4}, which is the plane V_6 |
 | M.cocycle_ratio | M.odd_halves_theorem | C.cocycle_ratio | LIVE | the universality lemma pins the depth of each half's record |
 | M.kernel_generators+M.generator_carries | M.born_bound_deep | C.coinvariants, C.holonomy | LIVE | every generator carry is a unit, so the escape class depends only on a finite type |
+| M.fold_law | M.fold_of_core | C.fold | LIVE | with deep circles the core folds injectively, so the fold law descends to it |
 
 **Not read yet** — 3 mention(s) of 'crossing carry gamma(g)', 'crossing carry', 'crossing_carry' across 1 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -883,7 +922,7 @@
 
 - **of** ['T', 'j'] → a ring element of Z[zeta_n]; its vanishing defines the family
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **49 live · 1 closed · 48 step(s) · 0 bridge(s) · 2 review(s) · 2 question(s)**
+- **60 live · 1 closed · 59 step(s) · 0 bridge(s) · 2 review(s) · 2 question(s)**
 
 **Live**
 
@@ -898,23 +937,30 @@
 | M.carry_formula | e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2 | PROVED | LIVE | COMMIT |
 | M.census_map | #{bad gamma} = \\|Phi(F_j)\\|, Phi(T) = (-1)^j e_{j+1}(T) | PROVED | LIVE | NOTE |
 | M.chebyshev_failure | phase = the failure of Chebyshev's T_3 for a sum, mod 4;   dark = the same, mod 8 | PROVED | LIVE | NOTE |
+| M.circle_records | for a union of full circles G:   e_3(G) = e_1(G) = sum_r x^r w^{h-6},   e_2(G) = sum_r x^{2r} w^{h-12};   G \\| C is phase  <=>  e_3(C) + g*(e_2(C) + 1) + E*c_1 = 0 | PROVED | LIVE | NOTE |
+| M.complement_dual | e_3(Z/h minus M) = e_3(M) + m^3 + m_0 w^{h-2} + (1 + m_0 + m_1 + C(\\|M\\|,2)) w^{h-1} | PROVED | LIVE | NOTE |
 | M.deep_branch_criterion | e_3(S) in p_3  <=>  G^q = G mod p_3^2  <=>  e_3(G) = e_1(G) e_2(G),   with e_1(S) = (1+i)G and (1+i)^{q-1} = -2 mod 9 | PROVED | LIVE | NOTE |
 | M.digit1_law | digit_0(e_k(X)) = C(m,k)   and   digit_1(e_k(X)) = C(m-1,k-1)*x_o,   for a set X of size m with x_o odd elements | PROVED | LIVE | NOTE |
 | M.digital_theorem | e_j(T) = C(m, j) mod q, for EVERY T | PROVED | LIVE | NOTE |
 | M.engine | Ebar_j = sum_r C(m-r, j-r) h_r,  h_r = e_r({phi_c}^{mu_c}) | PROVED | LIVE | NOTE |
+| M.escape_digit_law | in Z[x]/(x^h + 1) with w = x - 1:  e_3(T) = sum_k a_k w^k has v_pi = min_k (k + h * v_2(a_k));   w^h = 2(1 + w^{h/2}) mod 4;   a_k = m_k + 2 m_{k+h} | PROVED | LIVE | NOTE |
 | M.five_five_relation | a*conj(b) = y^k,   k = sum(A) - sum(B) - 2,   a = e_1(A), b = e_1(B) | PROVED | LIVE | NOTE |
 | M.flatness_bound | \\|\\|e_1(T)\\|\\|_infty^2 <= 3\\|T\\| + 2,   on any exact zero | PROVED | LIVE | NOTE |
 | M.fold_AIR | e_k(U^2) = e_k^2 + 2*(-1)^k * sum_{i<k} (-1)^i * e_i * e_{2k-i} | PROVED | LIVE | NOTE |
 | M.fold_halves_the_pencil | e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0] | PROVED | LIVE | COMMIT |
+| M.fold_law | fold-fibre backgrounds have  e_1 = w^{h/2} pbar,  e_2 = (1 + w^{h/2}) F(pbar),  e_3 = w^{h/2} Gamma(pbar);   with deep circles, phase forces rho(core) = e_1(2 Pbar)  mod w^{h/2} | PROVED | LIVE | NOTE |
+| M.fold_of_core | e_3(Cbar) = F(pbar) * e_1(Cbar)   at h/2 -- the core is a host for the twist e_1(2 Pbar) | PROVED | LIVE | NOTE |
 | M.full_config_fold | e_1^2 = 2 e_2   (a Pell locator);   e_3(F) = f^3/2 - w(f),  w the Frobenius carry at 3 | PROVED | LIVE | NOTE |
 | M.fulllike_safety | on p_2(U) = 0:  3 e_3(U) = sigma_3(e_1 U) + e_1(U)^3/2,  and with e_1(U) = (1+i)G,  e_3(U) = 0  <=>  sigma_3(G) = G^3  <=>  w(G) = 0   over Z | PROVED | LIVE | NOTE |
 | M.half_line_theorem | e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T | PROVED | LIVE | COMMIT |
 | M.halves_ge_3 | \\|A\\| >= 3  and  \\|B\\| >= 3,   for an exact zero at rung 3 | PROVED | LIVE | NOTE |
+| M.integer_moment_law | escape_k = floor(P_k / 2) + P_{h+k} + L_k,   P_j = sum_{triples} C(t_1 + t_2 + t_3, j) | PROVED | LIVE | NOTE |
 | M.inverse_set_identity | e_{m-i}(T) = e_m(T) * e_i(T^{-1}) | PROVED | LIVE | COMMIT |
 | M.kill_depth | kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  so  d*(S) = max_b kd(b) = max{d : t in im A + (z^d)} | PROVED | LIVE | NOTE |
 | M.ladder_levels | e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t | PROVED | LIVE | COMMIT |
 | M.leaf_decomposition | e_3(T) = sum_{j < h/4} zeta^j * C_j,    phase  <=>  every C_j is even | PROVED | LIVE | NOTE |
 | M.lift_operator_kernel | L = (1 + e_2)*( ) + (1 + sigma_3) + e_1*F,   sigma_3(w) = w + w^2 + w^3,   L(e_1) = e_3 = 0 | PROVED | LIVE | NOTE |
+| M.lift_subcase_mass2 | both odd-odd halves lifts of the same parity  =>  mass 2 | PROVED | LIVE | NOTE |
 | M.mean_identity | (1/h) * sum_tau \\|e_1(T)\\|_tau^2 = \\|T\\|,  exactly | PROVED | LIVE | NOTE |
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE | NOTE |
 | M.newton_e3_criterion | e_3(T) = 0  <=>  2*sigma_3(f) = f*(3*p_2 - f^2),   f = e_1(T) | PROVED | LIVE | NOTE |
@@ -925,6 +971,7 @@
 | M.pair_quarter_affine | e_3(S) = e_3(S_0) + W * z^2 * cbar_1 * F(delta)     -- exactly affine | PROVED | LIVE | NOTE |
 | M.peeling | e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F) | PROVED | LIVE | COMMIT |
 | M.pencil_realization | a monomial pencil's bad set is exactly the set of distinct e_j values on the complement | PROVED | LIVE | COMMIT |
+| M.point_theorem | an odd set with e_2 = 0 is a POINT;   hence one even point \\| an odd set is never phase at mass >= 6 | PROVED | LIVE | NOTE |
 | M.prime_choice_principle | safety(3)  <=  no phase word vanishes at ONE fixed prime ideal | PROVED | LIVE | NOTE |
 | M.pure_fibre_dichotomy | v(e_1(S)) = h/2   <=>   S is a pure fibre set Pbar \\| (Pbar + h/2);   otherwise v(e_1) < h/2, the antipodal-law regime | PROVED | LIVE | NOTE |
 | M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE | COMMIT |
@@ -937,7 +984,10 @@
 | M.symmetric_half_identity | e_2(B)*y^{-m} = rho + sum_{i<j} (y^{+-g_ij} + y^{+-d_ij}),  no exponent 0 or h/2;   so its constant coefficient -- its mean over the embeddings -- is rho = \\|B\\|/2 | PROVED | LIVE | NOTE |
 | M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE | NOTE |
 | M.theorem_B_splits | \\|A\\| = 3  =>  \\|B\\| not in {2j-2, 2j-4},   at every rung j | PROVED | LIVE | NOTE |
+| M.three_term_law | a_k / 2 = m_k / 2 + wrap_k + L(epsilonhat)_k | PROVED | LIVE | NOTE |
 | M.triple_angle | e_3 = (1 - i) * (sigma_3(mu) - mu^3) / 3 | PROVED | LIVE | NOTE |
+| M.witt_dictionary | with w(T) = sum_t [zeta^t]:   e_1 = x_0,  e_2 = -x_1,  e_3 = x_3 - x_0 x_1,  e_4 = x_0 x_3 - x_2   in Witt components;   phase <=> x_3 = x_0 x_1 mod 2,   dark <=> mod 4 | PROVED | LIVE | NOTE |
+| M.wrap_law | P_T - N = ((1+w)^h - 1) Q,   with wrap_k = Q_k mod 2:  the wrap is the carry QUOTIENT between the integer triple moments (Newton over Z) and the mod-h triple moments | PROVED | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
 
@@ -997,6 +1047,17 @@
 | M.kill_depth+M.odd_shallow_gaps | M.lift_plane_V6 | C.coinvariants | LIVE | the image's lead depths lie in {2,4}, which is the plane V_6 |
 | M.pure_fibre_dichotomy | M.structure_theorem | C.coinvariants | LIVE | the deep branch is exactly the pure-fibre sets, whose representatives form the kernel |
 | M.chebyshev_failure | M.rung_law_linear | C.chebyshev_failure | LIVE | the triple-angle reading is what makes each rung's carry equation linear |
+| M.witt_dictionary | M.the_one_law | C.witt_components | LIVE | reading the phase and dark conditions off the dictionary |
+| M.witt_dictionary | M.triple_angle | C.witt_components, C.frobenius | LIVE | trig identities are Newton on {k,-k}; the half-angle is the carry e_2 = 1 |
+| M.escape_digit_law | M.three_term_law | C.square_zero_extension | LIVE | the square-zero extension splits the digit into angular carry, wrap and lift freedom |
+| M.three_term_law | M.wrap_law | C.carry_law | LIVE | the wrap is the carry quotient between the integer and the mod-h triple moments |
+| M.wrap_law | M.integer_moment_law | C.moment_method | LIVE | expanding the quotient in binomial moments leaves the horizon as an index shift |
+| M.integer_moment_law | M.kill_depth | C.moment_method, C.coinvariants | LIVE | the escape written in moments is what makes F affine in the sign word |
+| M.multiplicative_coordinates | M.circle_records | C.coinvariants | LIVE | in circle coordinates a union of full circles has closed-form records |
+| M.circle_records | M.core_is_small | C.coinvariants | LIVE | peeling full circles and antipodal pairs is what leaves a core at all |
+| M.fold_law | M.fold_of_core | C.fold | LIVE | with deep circles the core folds injectively, so the fold law descends to it |
+| M.complement_dual | M.circle_records | C.dense_sparse_duality | LIVE | the dense end is the sparse end of the complement, so one closed form serves both |
+| M.point_theorem | M.halves_ge_3 | C.pair_free | LIVE | the point theorem closes the smallest odd-odd object, which is the mass floor's base case |
 
 **Literature**
 
@@ -1124,7 +1185,7 @@
 - **NOT** NOT the rung and NOT the valuation of e_1 -- d* is a depth of the TARGET, measured from the conductor, and lifts DOUBLE it
 - definition: `WORKING` at `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 - kin: O.kill_target, O.stratum
-- **7 live · 0 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **10 live · 0 closed · 8 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -1133,9 +1194,12 @@
 | K.coding.deep_branch_is_polynomial | The deep branch is polynomial in the conductor, so it was enumerated COMPLETELY: 2016 members at h = 64 and 16,320 at h = 128, of which 12,288 are mixed and every one has d* <= 5 with spectrum {0,1,3,4,5}. | MEASURED | LIVE | NOTE |
 | M.born_bound_deep | d* <= 5 on every mixed deep member;  d* <= 1 with one odd circle;  spectrum {0,1,3,4,5}  (2 is impossible by the shape of V_6) | PROVED | LIVE | NOTE |
 | M.born_bound_measured | d* <= 5 on every mixed-parity (non-lift) member | MEASURED | LIVE | NOTE |
+| M.escape_digit_law | in Z[x]/(x^h + 1) with w = x - 1:  e_3(T) = sum_k a_k w^k has v_pi = min_k (k + h * v_2(a_k));   w^h = 2(1 + w^{h/2}) mod 4;   a_k = m_k + 2 m_{k+h} | PROVED | LIVE | NOTE |
+| M.integer_moment_law | escape_k = floor(P_k / 2) + P_{h+k} + L_k,   P_j = sum_{triples} C(t_1 + t_2 + t_3, j) | PROVED | LIVE | NOTE |
 | M.kill_depth | kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  so  d*(S) = max_b kd(b) = max{d : t in im A + (z^d)} | PROVED | LIVE | NOTE |
 | M.lift_doubling | d*(2S) = d*(2S+1) = 2*d*(S),   word by word | PROVED | LIVE | NOTE |
 | M.odd_shallow_gaps | no image element has valuation 0, 1, 3, 5 or 7 | MEASURED | LIVE | NOTE |
+| M.pair_hosts | Z/16 has 16 pair-hosts (class mod 2 \\| four points), Z/32 has 32, all lifts of them;   a host is an odd set Z = X \\| {m} with gamma(z) = eta^m (z + eta^m)^2 / z, a shifted spine | PROVED | LIVE | NOTE |
 | M.unreachable_digits | the digits the lift can never reach are  0,  2^k - 1,  3*2^k - 1 | PROVED | LIVE | NOTE |
 
 **Derivation steps**
@@ -1147,6 +1211,9 @@
 | M.kill_depth+M.odd_shallow_gaps | M.lift_plane_V6 | C.coinvariants | LIVE | the image's lead depths lie in {2,4}, which is the plane V_6 |
 | M.kernel_generators+M.generator_carries | M.born_bound_deep | C.coinvariants, C.holonomy | LIVE | every generator carry is a unit, so the escape class depends only on a finite type |
 | M.lift_doubling | M.born_bound_measured | C.frobenius | LIVE | lift doubling is why the born bound need only be checked on mixed-parity members |
+| M.escape_digit_law | M.three_term_law | C.square_zero_extension | LIVE | the square-zero extension splits the digit into angular carry, wrap and lift freedom |
+| M.wrap_law | M.integer_moment_law | C.moment_method | LIVE | expanding the quotient in binomial moments leaves the horizon as an index shift |
+| M.integer_moment_law | M.kill_depth | C.moment_method, C.coinvariants | LIVE | the escape written in moments is what makes F affine in the sign word |
 
 **Not read yet** — 11 mention(s) of 'escape depth d*', 'escape depth', 'escape_depth' across 2 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -1390,12 +1457,13 @@
 - **NOT** NOT e_3 itself -- t is e_3 of the LIFT, halved and reduced mod 2, so it lives one octave up
 - definition: `WORKING` at `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
 - kin: O.e_j, O.lift_operator
-- **1 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
+- **2 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.every_kill_is_a_depth_condition | Every proved kill in the corpus has one shape: a depth condition on the sum fixes a carry digit that the sign operator cannot reach. The antipodal law is that statement's positive form. | DERIV | LIVE | NOTE |
 | M.kill_is_a_carry | t_0 = kappa_A + kappa_B,   t_1 = kappa_B | PROVED | LIVE | NOTE |
 
 **Open questions**
@@ -1404,13 +1472,12 @@
 |---|---|---|
 | Q.G1_shallow | G1: is every shallow member a pair of odd difference plus a dilated Z/16 minus Z -- equivalently kappa_deep = 1, equivalently the Hilbert-90 witness H = e_2 + e_1^2 fails to lift at its first free digit, equivalently the six wrap digits plus the sextic never all vanish? | historically, one of the two sentences safety(3) reduced to. BYPASSED by sections 77-79, which prove safety(3) without it -- so it is now a structural question about the shallow stratum, not an obligation |
 
-**Not read yet** — 17 mention(s) of 'kill target t', 'kill target', 'kill_target' across 7 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 14 mention(s) of 'kill target t', 'kill target', 'kill_target' across 6 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 7 | notes/PRIZE_PROOF_O026_20260902.md |
 | 3 | notes/ORCH_the_glassy_rung.md |
-| 3 | THE_BOOLEAN_CHART.md |
 | 1 | notes/PRIZE_PROOF_S022_20260830.md |
 | 1 | notes/PRIZE_PROOF_S010_20260830.md |
 | 1 | notes/PRIZE_PROOF_S002_20260829.md |
@@ -1494,27 +1561,32 @@
 - **NOT** NOT the fold and NOT the Frobenius alone -- L is the composite whose kernel condition L(e_1) = e_3 = 0 IS the phase condition
 - definition: `FORMAL` at `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
 - kin: O.e_j, O.T
-- **2 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **4 live · 0 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | M.fold_square_zero | R_{2n} = R_n[W]/(W^2),  W = 1 + x^n = w^n;   c(s(g) + W*eps) = W*(gamma(g) + g^2*eps + sigma_3(eps)) | PROVED | LIVE | NOTE |
+| M.integer_moment_law | escape_k = floor(P_k / 2) + P_{h+k} + L_k,   P_j = sum_{triples} C(t_1 + t_2 + t_3, j) | PROVED | LIVE | NOTE |
 | M.lift_operator_kernel | L = (1 + e_2)*( ) + (1 + sigma_3) + e_1*F,   sigma_3(w) = w + w^2 + w^3,   L(e_1) = e_3 = 0 | PROVED | LIVE | NOTE |
+| M.three_term_law | a_k / 2 = m_k / 2 + wrap_k + L(epsilonhat)_k | PROVED | LIVE | NOTE |
 
 **Derivation steps**
 
 | from | to | via | standing | verified |
 |---|---|---|---|---|
 | M.fold_square_zero | M.circle_carry | C.square_zero_extension, C.coinvariants | LIVE | the carry of a circle lift, computed in closed form in the square-zero extension |
+| M.escape_digit_law | M.three_term_law | C.square_zero_extension | LIVE | the square-zero extension splits the digit into angular carry, wrap and lift freedom |
+| M.three_term_law | M.wrap_law | C.carry_law | LIVE | the wrap is the carry quotient between the integer and the mod-h triple moments |
+| M.wrap_law | M.integer_moment_law | C.moment_method | LIVE | expanding the quotient in binomial moments leaves the horizon as an index shift |
+| M.integer_moment_law | M.kill_depth | C.moment_method, C.coinvariants | LIVE | the escape written in moments is what makes F affine in the sign word |
 
-**Not read yet** — 5 mention(s) of 'lift operator L', 'lift operator', 'lift_operator' across 2 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 4 mention(s) of 'lift operator L', 'lift operator', 'lift_operator' across 1 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 4 | notes/PRIZE_PROOF_O026_20260902.md |
-| 1 | THE_BOOLEAN_CHART.md |
 
 ## `O.line` — a line {u + gamma v}
 
@@ -1635,7 +1707,7 @@
 - **NOT** NOT the family F_j, which is the SET on which e_j vanishes -- safety(j) is the assertion that F_j has no pair-free member of size >= j. And NOT the MCA/list half of the prize, which this arc does not address
 - definition: `FORMAL` at `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 - kin: O.family, O.rho_sigma, O.e_j — separation: F_j is a set of configurations; safety(j) is a predicate on the whole conductor. rho_sigma is the arithmetic residual this half leaves, a single real number, not a yes/no
-- **15 live · 3 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 4 question(s)**
+- **16 live · 3 closed · 6 step(s) · 0 bridge(s) · 0 review(s) · 4 question(s)**
 
 **Live**
 
@@ -1655,6 +1727,7 @@
 | K.combinatorics.census_evidence_is_capped_by_mass | An exhaustive census is evidence for a conjecture only up to the mass it can hold. Both prime-3 refutations were invisible to the census supporting them for exactly that reason, so any successor conjecture should be stated with the mass its evidence reaches. | PROVED | LIVE | NOTE |
 | M.prime_choice_principle | safety(3)  <=  no phase word vanishes at ONE fixed prime ideal | PROVED | LIVE | NOTE |
 | M.safety2 | e_2(T) != 0   for every T with \\|T\\| >= 2 | PROVED | LIVE | NOTE |
+| M.the_one_law | safety(3)  <=>  x_3 != x_0 x_1  mod 4,   for the Witt components of the Teichmuller sum | DERIV | LIVE | NOTE |
 | M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
@@ -1674,6 +1747,7 @@
 | M.mean_identity | M.safety2 | C.archimedean_growth | LIVE | one line at the maximising embedding |
 | M.prime_choice_principle | M.three_adic_unit_law | C.three_adic_sieve | REFUTED | the principle is sound; the instance at the prime 3 is false from h = 64 |
 | M.quarter_fold | M.prime_choice_principle | C.three_adic_sieve | LIVE | the quarter-fold is what makes p_3-membership computable at all |
+| M.witt_dictionary | M.the_one_law | C.witt_components | LIVE | reading the phase and dark conditions off the dictionary |
 
 **Open questions**
 
@@ -1684,12 +1758,11 @@
 | Q.phase_word_p2_nonzero | Does every phase word with p_2 != 0 have e_3 outside p_3? With the full-like theorem this would give safety(3) with no strata. | historically: safety(3) with no stratification. Superseded as a route by the section-79 proof, but it remains the only surviving 3-adic statement and would give a second, independent proof |
 | Q.safety_j | Is safety(j) true for j >= 4 -- does every pair-free T with \\|T\\| >= j have e_j(T) != 0? | the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j |
 
-**Not read yet** — 1756 mention(s) of 'safety(j) — the safety half of the prize', 'safety' across 556 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1721 mention(s) of 'safety(j) — the safety half of the prize', 'safety' across 555 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 48 | CHAIN.md |
-| 35 | THE_BOOLEAN_CHART.md |
 | 24 | SAFETY_2ADIC.md |
 | 19 | notes/LITREV_20260830_techniques.md |
 | 19 | SAFETY_CHAIN.md |
@@ -1700,6 +1773,7 @@
 | 13 | CHAIN_PAPER.md |
 | 12 | notes/PRIZE_PROOF_O007_20260901.md |
 | 11 | notes/SYNTHESIS_THE_TWO_CHARTS_20260901.md |
+| 11 | notes/PRIZE_PROOF_ROUND121_20260816.md |
 
 ## `O.shadow` — the shadow S = T mod h
 
@@ -2157,7 +2231,7 @@ orthogonality of the canonical embedding plus AM-GM bounds the ideal-lattice min
 
 splitting multiplicities m_r = 2m'_r + delta_r makes the fold a half-adder: the odd multiplicities ARE the carry bits and the level vector transforms by upsample-then-filter
 
-- **0 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **0 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Derivation steps**
 
@@ -2165,6 +2239,7 @@ splitting multiplicities m_r = 2m'_r + delta_r makes the fold a half-adder: the 
 |---|---|---|---|---|
 | M.half_adder | M.carry_formula | C.carry_law, C.frobenius | LIVE | verified symbolically two ways against the independent 426-P route |
 | M.half_adder | M.fold_halves_the_pencil | C.carry_law, C.pair_free | LIVE | delta = 0 collapses the substitution |
+| M.three_term_law | M.wrap_law | C.carry_law | LIVE | the wrap is the carry quotient between the integer and the mod-h triple moments |
 
 **Not read yet** — 63 mention(s) of 'carry law / half-adder', 'carry law', 'carry_law' across 29 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -2224,13 +2299,14 @@ an exhaustive census is evidence for a conjecture only up to the mass it can hol
 
 the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box
 
-- **3 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **4 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.coding.prime_choice_route_at_3_is_closed | The prime-choice route at 3 is closed: it had been the one route to safety(3) with no strata, and the refutation of the 3-adic unit law shuts it at 3 and, by sigma_{-1}, at its conjugate too. Safety(3) itself is untouched -- both witnesses have e_3 nonzero. | PROVED | LIVE | NOTE |
+| K.coding.safety3_and_tiv_are_one_integer | Safety(3) and TIV are the same integer read at two primes: safety is a condition on the Witt components at 2, TIV the same object at an odd prime, and the certificate is the per-shape, per-conductor check that p does not divide N(e_3(T)/2). | DERIV | LIVE | NOTE |
 | K.coding.safety3_bypasses_the_open_links | Safety(3) is proved, and G1, G2, the completeness link and (MK) on mixed members are not solved but BYPASSED: the mass bound leaves them only finitely many masses to defend and they have none. | PROVED | LIVE | NOTE |
 | K.lattice.prize_is_certified_absence | The prize's field question is one shape in four registers -- l-infinity SVP, cube emptiness, ternary Ring-SIS, density-0.502 knapsack -- and in every register the task is to CERTIFY ABSENCE, never to prove hardness. | PROVED | LIVE | COMMIT |
 
@@ -2291,13 +2367,14 @@ for a unit f, r(f) = F(f)(1 + f^{sigma_3 - 3}); sigma_3 - 3 kills x and sends 1 
 
 R_n/Im(1 + sigma_3) is F_2 on the circles, and the map pi is weight parity on each circle; because the orbits are independent coordinates, windings never cancel across circles
 
-- **2 live · 0 closed · 8 step(s) · 2 bridge(s) · 0 review(s) · 0 question(s)**
+- **3 live · 0 closed · 11 step(s) · 2 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.coding.deep_branch_is_polynomial | The deep branch is polynomial in the conductor, so it was enumerated COMPLETELY: 2016 members at h = 64 and 16,320 at h = 128, of which 12,288 are mixed and every one has d* <= 5 with spectrum {0,1,3,4,5}. | MEASURED | LIVE | NOTE |
+| K.coding.every_kill_is_a_depth_condition | Every proved kill in the corpus has one shape: a depth condition on the sum fixes a carry digit that the sign operator cannot reach. The antipodal law is that statement's positive form. | DERIV | LIVE | NOTE |
 | K.coding.fifth_family_agrees_across_classifications | The misaligned members at h = 64 ARE the fifth family found by the parity classification: two independent routes -- the parity classification and the antipodal fold -- agree on the one object born at that conductor. | MEASURED | LIVE | NOTE |
 
 **Derivation steps**
@@ -2312,6 +2389,9 @@ R_n/Im(1 + sigma_3) is F_2 on the circles, and the map pi is weight parity on ea
 | M.kill_depth+M.odd_shallow_gaps | M.lift_plane_V6 | C.coinvariants | LIVE | the image's lead depths lie in {2,4}, which is the plane V_6 |
 | M.pure_fibre_dichotomy | M.structure_theorem | C.coinvariants | LIVE | the deep branch is exactly the pure-fibre sets, whose representatives form the kernel |
 | M.kernel_generators+M.generator_carries | M.born_bound_deep | C.coinvariants, C.holonomy | LIVE | every generator carry is a unit, so the escape class depends only on a finite type |
+| M.integer_moment_law | M.kill_depth | C.moment_method, C.coinvariants | LIVE | the escape written in moments is what makes F affine in the sign word |
+| M.multiplicative_coordinates | M.circle_records | C.coinvariants | LIVE | in circle coordinates a union of full circles has closed-form records |
+| M.circle_records | M.core_is_small | C.coinvariants | LIVE | peeling full circles and antipodal pairs is what leaves a core at all |
 
 **Bridges**
 
@@ -2506,6 +2586,18 @@ linear and semidefinite programming bounds on packings in an association scheme;
 | 3 | notes/PRIZE_PROOF_ROUND271_20260818.md |
 | 3 | notes/ORCH_the_spectral_form.md |
 
+## `C.dense_sparse_duality` — the sparse and dense ends
+
+the complement dual e_3(Z/h minus M) = e_3(M) + m^3 + (two injected monomial counts) makes the two ends of the census one identity: sparse is e_3(C) = 0 and dense is e_3(M) = m F(m), with the middle being the fold telescope
+
+- **0 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.complement_dual | M.circle_records | C.dense_sparse_duality | LIVE | the dense end is the sparse end of the complement, so one closed form serves both |
+
 ## `C.dispersion` — the dispersion problem
 
 the optimisation whose extremal configuration the crystal is conjectured to be, parameterised by a temperature
@@ -2654,7 +2746,7 @@ anticoncentration read as flatness of a characteristic function; at x = 1/2 the 
 
 pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is also the q-adic tree
 
-- **5 live · 0 closed · 6 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **5 live · 0 closed · 7 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -2676,6 +2768,7 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 | M.fold_is_quotient_schedule | M.ladder_levels | C.fold | LIVE | a quotient schedule is what makes the level-uniformity derivable |
 | M.radial_filtration_is_v2 | M.valuation_is_tree_metric | C.fold, C.ultrametric | LIVE | the radial filtration and the valuation coincide |
 | M.answer_point_drift | M.one_rung | C.antitonicity, C.fold | LIVE | the drift down the tower is why a single rung suffices |
+| M.fold_law | M.fold_of_core | C.fold | LIVE | with deep circles the core folds injectively, so the fold law descends to it |
 
 **Not read yet** — 8385 mention(s) of 'fold' across 1470 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -2698,7 +2791,7 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 
 in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts on the degree as well as the domain
 
-- **1 live · 0 closed · 7 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **1 live · 0 closed · 8 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -2717,6 +2810,13 @@ in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts o
 | M.triple_angle | M.deep_branch_criterion | C.frobenius | LIVE | the triple-angle identity is what turns the deep branch into a statement about the Frobenius carry |
 | M.rung_law_linear | M.primitive_lifted_dichotomy | C.frobenius | LIVE | two linear rungs leave only the Frobenius-lifted patterns; the third kills those |
 | M.lift_doubling | M.born_bound_measured | C.frobenius | LIVE | lift doubling is why the born bound need only be checked on mixed-parity members |
+| M.witt_dictionary | M.triple_angle | C.witt_components, C.frobenius | LIVE | trig identities are Newton on {k,-k}; the half-angle is the carry e_2 = 1 |
+
+**Bridges**
+
+| id | type | domains | what crosses | fence |
+|---|---|---|---|---|
+| B.coding.physics.triorthogonal_towers | SHARED-MECHANISM | D.coding ↔ D.physics | v(e_1) >= 2^J iff the first J bit-columns of the support are J-orthogonal, and phase iff the triple-sum bit-columns are totally orthogonal -- the triorthogonal matrices of magic-state distillation. Haah's towers are the lift tower, and the born bound is a no-go statement for born towers | a dictionary, not an import: the orthogonality conditions match term for term, but no distillation theorem is used to prove anything here and no bound here is claimed for distillation |
 
 **Not read yet** — 973 mention(s) of 'Frobenius / squaring-is-doubling', 'frobenius' across 353 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -3371,7 +3471,7 @@ tree depth and q-adic depth are the same coordinate: the q-adic expansion of a c
 
 bounding a list by matching moments of the agreement distribution; closed here with an exact criterion
 
-- **0 live · 2 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **0 live · 2 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
 
@@ -3379,6 +3479,13 @@ bounding a list by matching moments of the agreement distribution; closed here w
 |---|---|---|---|---|
 | K.coding.moment_method_closed_with_an_exact_criterion | The moment method is closed with an exact criterion (Theorem P-M1), and the conditioned second moment is the same statement -- so the method is shut in both of its forms. | PROVED | TERMINAL | COMMIT |
 | K.harith.accident_count_barriers | Four independent routes at the accident count are closed: the almost-periodic route is the trivial bound in disguise, the fourth-moment route is shut, sign coherence has a no-go against a whole class of proofs, and JL/RIP address the wrong axis entirely. | PROVED | TERMINAL | COMMIT |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.wrap_law | M.integer_moment_law | C.moment_method | LIVE | expanding the quotient in binomial moments leaves the horizon as an index shift |
+| M.integer_moment_law | M.kill_depth | C.moment_method, C.coinvariants | LIVE | the escape written in moments is what makes F affine in the sign word |
 
 **Not read yet** — 74 mention(s) of 'moment method', 'moment_method' across 58 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -3437,7 +3544,7 @@ the pencils whose bad set is read off a single symmetric function of the complem
 
 an explicit check that a borrowed name denotes the same object; three things called 'norm residue' turned out to be three distinct objects
 
-- **3 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **4 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -3445,6 +3552,7 @@ an explicit check that a borrowed name denotes the same object; three things cal
 |---|---|---|---|---|
 | K.coding.fifth_family_agrees_across_classifications | The misaligned members at h = 64 ARE the fifth family found by the parity classification: two independent routes -- the parity classification and the antipodal fold -- agree on the one object born at that conductor. | MEASURED | LIVE | NOTE |
 | K.coding.two_coordinate_systems_are_one_equation | The corpus's two coordinate systems -- parity halves and the antipodal fold -- are one equation: the fold equation is Newton's identity for the core, and its odd part is exactly the proportionality of the core's parity halves. | PROVED | LIVE | NOTE |
+| K.coding.two_retractions_inside_the_arc | Two claims of this arc were withdrawn by their own author: the size-6 cores and collision alternative were a pairing artefact (the decomposition law had paired antipodes only within one sign circle), and a finite reduction to conductor 16 failed because the wrap is not fold data. | PROVED | LIVE | NOTE |
 | K.method.norm_residue_is_a_naming_collision | 'Norm residue' names three distinct objects here -- the Bloch-Kato norm residue isomorphism, the campaign's C1, and a third -- and they are NOT the same thing. The naming guard exists because the collision was live. | PROVED | LIVE | COMMIT |
 
 ## `C.newton_map` — the fold as a Newton map
@@ -3527,7 +3635,7 @@ the line at which each cell is expected to be hit once; it predicts the bad n an
 
 excluding configurations that are unions of antipodal pairs; the removal of the kernel that satisfies every odd pencil automatically
 
-- **8 live · 0 closed · 12 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **8 live · 0 closed · 13 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -3558,6 +3666,7 @@ excluding configurations that are unions of antipodal pairs; the removal of the 
 | M.halves_ge_3 | M.mass_is_6_or_10 | C.pair_free | LIVE | the mass-6 floor is exactly \\|A\\|, \\|B\\| >= 3 |
 | M.split_identity | M.pair_equations | C.pair_free | LIVE | the mod-2 split identity is the reduction of the integral pair equations |
 | M.mass_law_mod4 | M.mass_is_6_or_10 | C.pair_free | LIVE | the mod-2 mass law, with the mass bound and the size floor |
+| M.point_theorem | M.halves_ge_3 | C.pair_free | LIVE | the point theorem closes the smallest odd-odd object, which is the mass floor's base case |
 
 **Not read yet** — 173 mention(s) of 'pair-freeness', 'pair free', 'pair_free' across 96 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -3831,12 +3940,13 @@ the physical reading: paucity of resonant triples for free particles with quadra
 
 keeping retractions as a numbered standing list rather than as edits, so the count of what was withdrawn is itself visible
 
-- **2 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **3 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.two_retractions_inside_the_arc | Two claims of this arc were withdrawn by their own author: the size-6 cores and collision alternative were a pairing artefact (the decomposition law had paired antipodes only within one sign circle), and a finite reduction to conductor 16 failed because the wrap is not fold data. | PROVED | LIVE | NOTE |
 | K.combinatorics.census_evidence_is_capped_by_mass | An exhaustive census is evidence for a conjecture only up to the mass it can hold. Both prime-3 refutations were invisible to the census supporting them for exactly that reason, so any successor conjecture should be stated with the mass its evidence reaches. | PROVED | LIVE | NOTE |
 | K.method.identities_survive_mechanisms_die | The programme's own meta-law, stated after a twelve-item retraction ledger: IDENTITIES SURVIVE, MECHANISMS DIE. Exact relations keep their value across reversals; the explanatory stories built on them do not. | PROVED | LIVE | COMMIT |
 
@@ -4258,13 +4368,14 @@ a family is spread if its members are pairwise far; the Spread Lemma caps any sp
 
 R_{2n} = R_n[W]/(W^2) with W = 1 + x^n = w^n, so a lift is s(g) + W eps and c(s(g) + W eps) = W(gamma(g) + g^2 eps + sigma_3 eps): phase is the first-order cancellation and the carry is the second-order term
 
-- **0 live · 0 closed · 1 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
+- **0 live · 0 closed · 2 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Derivation steps**
 
 | from | to | via | standing | verified |
 |---|---|---|---|---|
 | M.fold_square_zero | M.circle_carry | C.square_zero_extension, C.coinvariants | LIVE | the carry of a circle lift, computed in closed form in the square-zero extension |
+| M.escape_digit_law | M.three_term_law | C.square_zero_extension | LIVE | the square-zero extension splits the digit into angular carry, wrap and lift freedom |
 
 **Bridges**
 
@@ -4456,16 +4567,41 @@ for n = 2^k the prime 2 is totally ramified in Z[zeta_n]; the residue field is F
 | 2 | SYNTHESIS_SESSION_DIGITAL_20260820.md |
 | 1 | paper-chain/README.md |
 
+## `C.triorthogonality` — triorthogonal bit-columns
+
+v(e_1) >= 2^J iff the first J bit-columns of the support are J-orthogonal, and phase iff the triple-sum bit-columns are totally orthogonal; Haah's towers are the lift tower and the born bound is a no-go for born towers
+
+- **0 live · 0 closed · 0 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Bridges**
+
+| id | type | domains | what crosses | fence |
+|---|---|---|---|---|
+| B.coding.physics.triorthogonal_towers | SHARED-MECHANISM | D.coding ↔ D.physics | v(e_1) >= 2^J iff the first J bit-columns of the support are J-orthogonal, and phase iff the triple-sum bit-columns are totally orthogonal -- the triorthogonal matrices of magic-state distillation. Haah's towers are the lift tower, and the born bound is a no-go statement for born towers | a dictionary, not an import: the orthogonality conditions match term for term, but no distillation theorem is used to prove anything here and no bound here is claimed for distillation |
+
+**Not read yet** — 12 mention(s) of 'triorthogonal bit-columns', 'triorthogonality' across 7 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 4 | notes/heterogeneous_holographic_vs_our_crystals.md |
+| 2 | notes/magic_above_f_probe.md |
+| 2 | notes/f_vs_transversal_T_probe.md |
+| 1 | notes/rethink_and_ideas.md |
+| 1 | notes/machine_algebra_thread_synthesis.md |
+| 1 | notes/dimension_above_magic.md |
+| 1 | notes/PRIZE_PROOF_O026_20260902.md |
+
 ## `C.ultrametric` — the ultrametric
 
 |x+y| = max(|x|,|y|) unless the minimum is attained twice, so only differences inform and the only conclusion available is a tie
 
-- **3 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **4 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.every_kill_is_a_depth_condition | Every proved kill in the corpus has one shape: a depth condition on the sum fixes a carry digit that the sign operator cannot reach. The antipodal law is that statement's positive form. | DERIV | LIVE | NOTE |
 | K.coding.rung_is_the_height_of_cell_closure | The rung ladder IS the ultrametric tree: the rung is the height of cell-closure and equally the sparsity depth of the syndrome subspace, and the list problem needs one level deeper than MCA. | PROVED | LIVE | COMMIT |
 | K.method.discipline | Method: below the Johnson radius distance beats counting, at capacity only identities do; a claim about a digit must be proved digitally, not by shape; and in an ultrametric only differences inform, so subtract and look for a tie. | DERIV | LIVE | NOTE |
 | K.physics.the_absence_of_boosts_is_a_theorem | There are no boosts, and this is a theorem rather than a poverty of the model: the ultrametric's isometry group simply has none. | PROVED | LIVE | COMMIT |
@@ -4478,7 +4614,7 @@ for n = 2^k the prime 2 is totally ramified in Z[zeta_n]; the residue field is F
 | M.radial_filtration_is_v2 | M.valuation_is_tree_metric | C.fold, C.ultrametric | LIVE | the radial filtration and the valuation coincide |
 | M.honest_completion_is_Z2 | M.valuation_is_tree_metric | C.ultrametric | LIVE | Z_2 is the completion the tree metric lives in |
 
-**Not read yet** — 711 mention(s) of 'ultrametric' across 217 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 705 mention(s) of 'ultrametric' across 216 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -4566,3 +4702,30 @@ the deviation w(f) of e_3 from f^3/2 on a full configuration is the Frobenius ca
 | 2 | notes/PRIZE_PROOF_O026_20260902.md |
 | 1 | notes/jet_witt_carry_axis.md |
 | 1 | SYNTHESIS_SESSION_O026_54_70_20260904.md |
+
+## `C.witt_components` — Witt components of the Teichmuller sum
+
+with w(T) = sum [zeta^t] the records are e_1 = x_0, e_2 = -x_1, e_3 = x_3 - x_0 x_1, e_4 = x_0 x_3 - x_2; phase is x_3 = x_0 x_1 mod 2 and dark is the same mod 4, so the whole safety question is one congruence between two Witt components
+
+- **2 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.every_kill_is_a_depth_condition | Every proved kill in the corpus has one shape: a depth condition on the sum fixes a carry digit that the sign operator cannot reach. The antipodal law is that statement's positive form. | DERIV | LIVE | NOTE |
+| K.coding.safety3_and_tiv_are_one_integer | Safety(3) and TIV are the same integer read at two primes: safety is a condition on the Witt components at 2, TIV the same object at an odd prime, and the certificate is the per-shape, per-conductor check that p does not divide N(e_3(T)/2). | DERIV | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.witt_dictionary | M.the_one_law | C.witt_components | LIVE | reading the phase and dark conditions off the dictionary |
+| M.witt_dictionary | M.triple_angle | C.witt_components, C.frobenius | LIVE | trig identities are Newton on {k,-k}; the half-angle is the carry e_2 = 1 |
+
+**Not read yet** — 6 mention(s) of 'Witt components of the Teichmuller sum', 'witt components', 'witt_components' across 2 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 5 | notes/PRIZE_PROOF_O026_20260902.md |
+| 1 | notes/PRIZE_PROOF_ROUND667_20260829.md |

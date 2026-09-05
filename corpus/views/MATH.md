@@ -198,8 +198,8 @@ d* <= 5 on every mixed deep member;  d* <= 1 with one odd circle;  spectrum {0,1
 - regimes: G.smooth
 - verified: sections 46-47; harness o026aq_structure_proof.py
 - derivations: 3 path(s), **1 independent**
-  - [M.fold_square_zero] via C.square_zero_extension,C.coinvariants → [M.circle_carry+M.crossing_is_odd] via C.coinvariants,C.holonomy → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants → [M.structure_theorem+M.lift_plane_V6] via C.holonomy,C.coinvariants
-  - [M.pure_fibre_dichotomy] via C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants → [M.structure_theorem+M.lift_plane_V6] via C.holonomy,C.coinvariants
+  - [M.fold_square_zero] via C.square_zero_extension,C.coinvariants → [M.circle_carry+M.crossing_is_odd] via C.coinvariants,C.holonomy → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants → [M.structure_theorem+M.lift_plane_V6] via C.holonomy,C.coinvariants
+  - [M.pure_fibre_dichotomy] via C.coinvariants → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants → [M.structure_theorem+M.lift_plane_V6] via C.holonomy,C.coinvariants
   - [M.kernel_generators+M.generator_carries] via C.coinvariants,C.holonomy
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 
@@ -213,7 +213,7 @@ d* <= 5 on every mixed-parity (non-lift) member
 - regimes: G.smooth
 - verified: exhaustive at h = 32 and on the h = 64 families; the deep and bare-pair branches were later PROVED separately
 - derivations: 2 path(s), **2 independent**
-  - [M.kill_depth] via C.coinvariants
+  - [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth] via C.coinvariants
   - [M.lift_doubling] via C.frobenius
 - `c426586` THE_BOOLEAN_CHART.md
 
@@ -331,6 +331,20 @@ the covered-strip field budget is log2(p^2) = 62 bits, not 31
 - verified: Judge D: SOUND-WITH-CORRECTIONS, the 62-bit reading survives as arithmetic
 - `5dbbe441` notes/circle_covered_strip_transfer.md
 
+### `M.circle_records`
+
+```
+for a union of full circles G:   e_3(G) = e_1(G) = sum_r x^r w^{h-6},   e_2(G) = sum_r x^{2r} w^{h-12};   G | C is phase  <=>  e_3(C) + g*(e_2(C) + 1) + E*c_1 = 0
+```
+- IDENTITY, PROVED
+- holds when: since (w^{h-16}) needs at least h/16 monomials, for h > 16*C(|C|,3) the core is a phase set of its OWN mass under one finite compatibility
+- regimes: G.smooth
+- verified: section 32, proved; harness o026ab_two_coordinates.py
+- derivations: 2 path(s), **2 independent**
+  - [M.multiplicative_coordinates] via C.coinvariants
+  - [M.complement_dual] via C.dense_sparse_duality
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.clique_bound`
 
 ```
@@ -364,6 +378,17 @@ r(f) = c(f)/f = F(f)*(1 + f^{sigma_3 - 3}),  c(f) = f^3 + sigma_3(f);   sigma_3 
 - verified: section 39; harness experiments/o026ag_cocycle_ratio.py
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.complement_dual`
+
+```
+e_3(Z/h minus M) = e_3(M) + m^3 + m_0 w^{h-2} + (1 + m_0 + m_1 + C(|M|,2)) w^{h-1}
+```
+- IDENTITY, PROVED
+- holds when: for C(|M|,3) + |M|^2 < h/2 the complement is phase iff e_3(M) = m F(m), |M| even, and |M_odd| + C(|M|,2) = 1
+- regimes: G.smooth
+- verified: section 35, proved; harness o026ad_dense_end.py
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.condensate_is_coset_count`
 
 ```
@@ -376,6 +401,20 @@ X(z=0) is EXACTLY the mu_{d0}-coset count, and it IS Lambda_max
 - derivations: 1 path(s), **1 independent**
   - [M.E_C_exact+M.K_growth_logarithmic] via C.condensate
 - `fd2af4b9` experiments/condensate_exact_formula.py
+
+### `M.core_is_small`
+
+```
+removing full circles and antipodal pairs (across both sign circles) leaves a core of <= 4 points
+```
+- INEQUALITY, MEASURED
+- holds when: on every member at h <= 64; measured, not proved. The one remaining statement is that the core is bounded UNIFORMLY in the conductor
+- regimes: G.smooth
+- verified: measured on every member at h <= 64; harness o026aa_circle_coordinates.py
+- derivations: 2 path(s), **1 independent**
+  - [M.multiplicative_coordinates] via C.coinvariants → [M.circle_records] via C.coinvariants
+  - [M.complement_dual] via C.dense_sparse_duality → [M.circle_records] via C.coinvariants
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.corner_law`
 
@@ -519,7 +558,7 @@ e_3(S) in p_3  <=>  G^q = G mod p_3^2  <=>  e_3(G) = e_1(G) e_2(G),   with e_1(S
 - regimes: G.smooth
 - verified: section 70; proved for n <= 3, exhaustive at h = 16 (0 of 390,592)
 - derivations: 1 path(s), **1 independent**
-  - [M.triple_angle] via C.frobenius
+  - [M.witt_dictionary] via C.witt_components,C.frobenius → [M.triple_angle] via C.frobenius
 - `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
 
 ### `M.delsarte_dual_witnesses`
@@ -684,6 +723,17 @@ eps_mca is exactly alphabet-invariant
 - regimes: G.smooth
 - verified: Theorem R-A, from LANDING Thm 4.7
 - `bb0c32ef` notes/PRIZE_PROOF_ROUND76_20260815.md
+
+### `M.escape_digit_law`
+
+```
+in Z[x]/(x^h + 1) with w = x - 1:  e_3(T) = sum_k a_k w^k has v_pi = min_k (k + h * v_2(a_k));   w^h = 2(1 + w^{h/2}) mod 4;   a_k = m_k + 2 m_{k+h}
+```
+- IDENTITY, PROVED
+- holds when: m_k the digits of e_3(T) in the group ring (Z/4)[x]/(x^{2h} - 1), where the fold IS a ring homomorphism. m_0..m_5 are lift-independent 4-fold data -- the ANGULAR carry
+- regimes: G.smooth
+- verified: section 38, proved; harness experiments/o026af_escape_digit_law.py
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.esseen_identity`
 
@@ -860,6 +910,30 @@ the fold IS linear symplectic reduction by Z/2, with moment map = frequency pari
 - regimes: G.smooth
 - verified: R59 (Domain track)
 - `7da6b700` Proxigap/Domain/PREDICTIONS.md
+
+### `M.fold_law`
+
+```
+fold-fibre backgrounds have  e_1 = w^{h/2} pbar,  e_2 = (1 + w^{h/2}) F(pbar),  e_3 = w^{h/2} Gamma(pbar);   with deep circles, phase forces rho(core) = e_1(2 Pbar)  mod w^{h/2}
+```
+- IDENTITY, PROVED
+- holds when: an antipodal-pair set P = Pbar | (Pbar + h/2) as background; case (i)'s e_3(X) = eta^c x is the one-pair instance
+- regimes: G.smooth
+- verified: section 33, proved; harness o026ac_fold_law.py
+- `c426586` THE_BOOLEAN_CHART.md
+
+### `M.fold_of_core`
+
+```
+e_3(Cbar) = F(pbar) * e_1(Cbar)   at h/2 -- the core is a host for the twist e_1(2 Pbar)
+```
+- IDENTITY, PROVED
+- holds when: with deep circles the core folds injectively; holds on all 378 deep-circle members at h = 32. The member is a tower of fibre sets with two laws per level, fold law and carry law; square twists alone admit thousands of hosts at n = 16, so the carry law is load-bearing
+- regimes: G.smooth
+- verified: section 37; proved, checked on all 378 deep-circle members at h = 32. Harness o026ae_fold_of_core.py
+- derivations: 1 path(s), **1 independent**
+  - [M.fold_law] via C.fold
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.fold_on_exponents_is_nilpotent`
 
@@ -1073,8 +1147,9 @@ e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T
 - holds when: e_3(T) = 0 at minimal conductor, T = 2A | (2B+1). This is where the mass-6 floor comes from
 - regimes: G.smooth
 - verified: section 75(e), from the archimedean instrument; harness o026bl_archimedean.py
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.mean_identity] via C.archimedean_growth,C.pair_free
+  - [M.point_theorem] via C.pair_free
 - `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
 
 ### `M.halving_law_w`
@@ -1144,6 +1219,19 @@ a principal ideal lattice IS a free lattice field on Z/h
 - regimes: G.general
 - verified: Theorem 189-A
 - `cd7926e1` notes/PRIZE_PROOF_ROUND189_20260817.md
+
+### `M.integer_moment_law`
+
+```
+escape_k = floor(P_k / 2) + P_{h+k} + L_k,   P_j = sum_{triples} C(t_1 + t_2 + t_3, j)
+```
+- IDENTITY, PROVED
+- holds when: the horizon enters ONLY as the index shift -- that is the content of the law
+- regimes: G.smooth
+- verified: section 38, proved; harness o026af_escape_digit_law.py
+- derivations: 1 path(s), **1 independent**
+  - [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.inverse_set_identity`
 
@@ -1217,6 +1305,8 @@ kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  s
 - holds when: S a shadow, b a sign word. Because F is affine in b, the escape depth is EXACT LINEAR ALGEBRA -- the same as S050's class depth. Safety(3) is d* < h on every member
 - regimes: G.smooth
 - verified: harness experiments/o026_radial_escape.py; reproduces d* on the whole census
+- derivations: 1 path(s), **1 independent**
+  - [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants
 - `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.kill_is_a_carry`
@@ -1360,8 +1450,19 @@ the lift freedom mod w^6 is the fixed plane V_6 = <w^2 + w^3, w^4>;   digits 1 a
 - regimes: G.smooth
 - verified: sections 46-47; harness o026aq_structure_proof.py
 - derivations: 1 path(s), **1 independent**
-  - [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants
+  - [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law → [M.wrap_law] via C.moment_method → [M.integer_moment_law] via C.moment_method,C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
+
+### `M.lift_subcase_mass2`
+
+```
+both odd-odd halves lifts of the same parity  =>  mass 2
+```
+- EQUATION, PROVED
+- holds when: if one odd-odd half is a lift, the other must have y^{-1} e_2(B) and y^{-1} gamma(b) both squares. Clause (beta) at digit k+1 makes v'(b'') <= 2 impossible; clause (alpha) alone admits Galois-dilated intervals
+- regimes: G.smooth
+- verified: section 30, proved; harness o026z_lift_subcase.py
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.log_D`
 
@@ -1425,10 +1526,11 @@ n in {6, 10}
 - holds when: e_3(T) = 0 at minimal conductor. n = 3 mod 4 excluded because the constant digit of e_3 is C(n,3); n = 0 mod 4 excluded because then E = 1 + e_2 is a unit and v(e_3) = v(e_1) < inf; |A| = |B| mod 2 forces n even; |A|,|B| >= 3 gives n >= 6; and n <= 12
 - regimes: G.smooth
 - verified: the mod-2 mass law plus the mass bound; harness o026bo_mass_ten.py
-- derivations: 4 path(s), **1 independent**
+- derivations: 5 path(s), **1 independent**
   - [M.newton_e3_criterion] via C.archimedean_growth → [M.growth_inequality+M.parseval_hierarchy] via C.archimedean_growth → [M.rung_split] via C.pair_free → [M.mass_bound+M.digit1_law+M.theorem_A_halves] via C.pair_free,C.lucas
   - [M.two_orbits] via C.archimedean_growth → [M.rung_split] via C.pair_free → [M.mass_bound+M.digit1_law+M.theorem_A_halves] via C.pair_free,C.lucas
   - [M.mean_identity] via C.archimedean_growth,C.pair_free → [M.halves_ge_3] via C.pair_free
+  - [M.point_theorem] via C.pair_free → [M.halves_ge_3] via C.pair_free
   - [M.mass_law_mod4] via C.pair_free
 - `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 
@@ -1522,6 +1624,17 @@ a in T movable <=> e_{j-1}(T \ a) = 0
 - regimes: G.smooth
 - verified: verified at n = 16
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.multiplicative_coordinates`
+
+```
+t = 2^l * eps * 3^i puts Z/2^k on levels of two circles;   Frobenius = level shift,  sigma_3 = unit rotation,  antipode = the half-turn 3^{2^{k-3}} = 1 + 2^{k-1}
+```
+- IDENTITY, PROVED
+- holds when: multiplicative (Galois-orbit) coordinates on Z/2^k; additive classes mod 2^j on the odd level are the circle positions mod 2^{j-2}
+- regimes: G.smooth
+- verified: section 31, proved; harness experiments/o026aa_circle_coordinates.py
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.newton_e3_criterion`
 
@@ -1724,6 +1837,17 @@ ord_u(x^c - 1) = lowbit(c)
   - [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free
 - `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 
+### `M.pair_hosts`
+
+```
+Z/16 has 16 pair-hosts (class mod 2 | four points), Z/32 has 32, all lifts of them;   a host is an odd set Z = X | {m} with gamma(z) = eta^m (z + eta^m)^2 / z, a shifted spine
+```
+- EQUATION, PROVED
+- holds when: F preserves the digit-0 targets, so case (i) with a pair has d* = 0 at every conductor on LIFTED hosts. Open: hosts born above 32
+- regimes: G.smooth
+- verified: section 27, measured then proved for lifts; harness o026x_pair_hosts.py
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.pair_quarter_affine`
 
 ```
@@ -1843,6 +1967,17 @@ n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0)
 - derivations: 1 path(s), **1 independent**
   - [M.inverse_set_identity] via C.reciprocity → [M.reciprocity] via C.reciprocity
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.point_theorem`
+
+```
+an odd set with e_2 = 0 is a POINT;   hence one even point | an odd set is never phase at mass >= 6
+```
+- EQUATION, PROVED
+- holds when: in the tower e_2 = (E_2' + b'b'', b'b''), and a product of opposite-parity sub-half sums vanishes only if a sub-half is empty
+- regimes: G.smooth
+- verified: section 29, proved; harness experiments/o026y_point_theorem.py
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.pointwise_ceiling`
 
@@ -2083,7 +2218,7 @@ e_3(T) != 0   for every pair-free T subset Z/2h with |T| >= 3,  h = 2^m >= 4
 - holds when: h = 2^m >= 4, zeta = zeta_{2h}, T pair-free (no two elements h apart), |T| >= 3. Equivalently: no antipode-free subset of a smooth domain mu_{2h} of size >= 3 is a Newton eigenvector of zeta -> zeta^3. The prize's other half is not addressed
 - regimes: G.smooth
 - verified: proved in three steps (mass <= 12, mass in {6,10}, six splits killed); harnesses experiments/o026bn_mass_bound.py, o026bo_mass_ten.py, o026bp_safety3.py all pass
-- derivations: 24 path(s), **1 independent**
+- derivations: 30 path(s), **1 independent**
   - [M.newton_e3_criterion] via C.archimedean_growth → [M.growth_inequality+M.parseval_hierarchy] via C.archimedean_growth → [M.rung_split] via C.pair_free → [M.mass_bound+M.digit1_law+M.theorem_A_halves] via C.pair_free,C.lucas → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity → [M.five_five_relation+M.newton_e3_criterion] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field → [M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction] via C.kronecker_endgame,C.pair_free
   - [M.newton_e3_criterion] via C.archimedean_growth → [M.growth_inequality+M.parseval_hierarchy] via C.archimedean_growth → [M.rung_split] via C.pair_free → [M.mass_bound+M.digit1_law+M.theorem_A_halves] via C.pair_free,C.lucas → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame → [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity → [M.five_five_relation+M.newton_e3_criterion] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field → [M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction] via C.kronecker_endgame,C.pair_free
   - [M.newton_e3_criterion] via C.archimedean_growth → [M.growth_inequality+M.parseval_hierarchy] via C.archimedean_growth → [M.rung_split] via C.pair_free → [M.mass_bound+M.digit1_law+M.theorem_A_halves] via C.pair_free,C.lucas → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame → [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.frobenius → [M.newton_signed_halves] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field → [M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction] via C.kronecker_endgame,C.pair_free
@@ -2102,6 +2237,12 @@ e_3(T) != 0   for every pair-free T subset Z/2h with |T| >= 3,  h = 2^m >= 4
   - [M.mean_identity] via C.archimedean_growth,C.pair_free → [M.halves_ge_3] via C.pair_free → [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity → [M.five_five_relation+M.newton_e3_criterion] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field → [M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction] via C.kronecker_endgame,C.pair_free
   - [M.mean_identity] via C.archimedean_growth,C.pair_free → [M.halves_ge_3] via C.pair_free → [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame → [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity → [M.five_five_relation+M.newton_e3_criterion] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field → [M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction] via C.kronecker_endgame,C.pair_free
   - [M.mean_identity] via C.archimedean_growth,C.pair_free → [M.halves_ge_3] via C.pair_free → [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame → [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.frobenius → [M.newton_signed_halves] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field → [M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction] via C.kronecker_endgame,C.pair_free
+  - [M.point_theorem] via C.pair_free → [M.halves_ge_3] via C.pair_free → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity → [M.five_five_relation+M.newton_e3_criterion] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field → [M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction] via C.kronecker_endgame,C.pair_free
+  - [M.point_theorem] via C.pair_free → [M.halves_ge_3] via C.pair_free → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame → [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity → [M.five_five_relation+M.newton_e3_criterion] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field → [M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction] via C.kronecker_endgame,C.pair_free
+  - [M.point_theorem] via C.pair_free → [M.halves_ge_3] via C.pair_free → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame → [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.frobenius → [M.newton_signed_halves] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field → [M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction] via C.kronecker_endgame,C.pair_free
+  - [M.point_theorem] via C.pair_free → [M.halves_ge_3] via C.pair_free → [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity → [M.five_five_relation+M.newton_e3_criterion] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field → [M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction] via C.kronecker_endgame,C.pair_free
+  - [M.point_theorem] via C.pair_free → [M.halves_ge_3] via C.pair_free → [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame → [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity → [M.five_five_relation+M.newton_e3_criterion] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field → [M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction] via C.kronecker_endgame,C.pair_free
+  - [M.point_theorem] via C.pair_free → [M.halves_ge_3] via C.pair_free → [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame → [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.frobenius → [M.newton_signed_halves] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field → [M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction] via C.kronecker_endgame,C.pair_free
   - [M.mass_law_mod4] via C.pair_free → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity → [M.five_five_relation+M.newton_e3_criterion] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field → [M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction] via C.kronecker_endgame,C.pair_free
   - [M.mass_law_mod4] via C.pair_free → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame → [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity → [M.five_five_relation+M.newton_e3_criterion] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field → [M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction] via C.kronecker_endgame,C.pair_free
   - [M.mass_law_mod4] via C.pair_free → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame → [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.frobenius → [M.newton_signed_halves] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field → [M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction] via C.kronecker_endgame,C.pair_free
@@ -2326,6 +2467,19 @@ a quarter-lift of n >= 2 points is never Teichmuller mod p_3^2      [FALSE]
 - derivations: 0 path(s), **0 independent**
 - `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
 
+### `M.the_one_law`
+
+```
+safety(3)  <=>  x_3 != x_0 x_1  mod 4,   for the Witt components of the Teichmuller sum
+```
+- EQUATION, DERIV
+- holds when: [D] -- a derived restatement, not an independent proof. TIV is the SAME integer at an odd prime, and the certificate is the per-shape, per-conductor check p does not divide N(e_3(T)/2)
+- regimes: G.smooth
+- verified: section 28, derived from the Witt dictionary; the antipodal law is its positive form
+- derivations: 1 path(s), **1 independent**
+  - [M.witt_dictionary] via C.witt_components
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.theorem_A_halves`
 
 ```
@@ -2364,6 +2518,19 @@ every phase word has e_3 not in p_3      [FALSE]
 - derivations: 0 path(s), **0 independent**
 - `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
 
+### `M.three_term_law`
+
+```
+a_k / 2 = m_k / 2 + wrap_k + L(epsilonhat)_k
+```
+- IDENTITY, PROVED
+- holds when: R_{2h} = R_h[W]/(W^2) with W = 1 + x^h gives e_3(T) = e_3(S) + W L(epsilonhat), so m_{h+k} = wrap_k + L(epsilonhat)_k, the wrap being the top-bit carry of the triple sums
+- regimes: G.smooth
+- verified: section 38, proved; harness o026af_escape_digit_law.py
+- derivations: 1 path(s), **1 independent**
+  - [M.escape_digit_law] via C.square_zero_extension
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.total_ramification`
 
 ```
@@ -2387,6 +2554,8 @@ e_3 = (1 - i) * (sigma_3(mu) - mu^3) / 3
 - holds when: the deep branch; this identity is the branch's whole arithmetic
 - regimes: G.smooth
 - verified: section 53's coding reading, stated as the branch's whole arithmetic
+- derivations: 1 path(s), **1 independent**
+  - [M.witt_dictionary] via C.witt_components,C.frobenius
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 - `c426586` THE_BOOLEAN_CHART.md
 
@@ -2525,3 +2694,27 @@ sum_S t^{|S|} L_S(x) = (1 + tx)^n - t^n
 - derivations: 1 path(s), **1 independent**
   - [M.larsen_SL2] via C.equidistribution → [M.gauss_periods_are_eigenvalues] via C.butterfly
 - `3b747b97` notes/PRIZE_PROOF_ROUND409_20260820.md
+
+### `M.witt_dictionary`
+
+```
+with w(T) = sum_t [zeta^t]:   e_1 = x_0,  e_2 = -x_1,  e_3 = x_3 - x_0 x_1,  e_4 = x_0 x_3 - x_2   in Witt components;   phase <=> x_3 = x_0 x_1 mod 2,   dark <=> mod 4
+```
+- IDENTITY, PROVED
+- holds when: the Teichmuller sum of the support. The spine defect is 3 x_3 / x_0; the lift is Frobenius and the spine S | (S+h) is Verschiebung
+- regimes: G.smooth
+- verified: section 23, proved with a transfer table; harness experiments/o026-series
+- `c426586` THE_BOOLEAN_CHART.md
+
+### `M.wrap_law`
+
+```
+P_T - N = ((1+w)^h - 1) Q,   with wrap_k = Q_k mod 2:  the wrap is the carry QUOTIENT between the integer triple moments (Newton over Z) and the mod-h triple moments
+```
+- IDENTITY, PROVED
+- holds when: in the group ring; no single functional certifies the deep members
+- regimes: G.smooth
+- verified: section 38, proved; harness o026af_escape_digit_law.py
+- derivations: 1 path(s), **1 independent**
+  - [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law
+- `c426586` THE_BOOLEAN_CHART.md

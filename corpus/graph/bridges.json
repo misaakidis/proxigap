@@ -42,6 +42,27 @@
   ],
   "what": "the escape of a phase member is a holonomy: the fold is a square-zero extension, phase is the first-order cancellation at the origin and the carry is the second-order term. Going once around a circle under multiplication by 3 picks up a quantised odd winding on its own orbit, and because the orbits are independent coordinates of the coinvariants, windings never cancel across circles"
  },
+ "B.coding.physics.triorthogonal_towers": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "fence": "a dictionary, not an import: the orthogonality conditions match term for term, but no distillation theorem is used to prove anything here and no bound here is claimed for distillation",
+  "provenance": [
+   {
+    "anchor": "`v(e₁) ≥ 2^J` ⟺ the first `J`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "via": [
+   "C.triorthogonality",
+   "C.frobenius"
+  ],
+  "what": "v(e_1) >= 2^J iff the first J bit-columns of the support are J-orthogonal, and phase iff the triple-sum bit-columns are totally orthogonal -- the triorthogonal matrices of magic-state distillation. Haah's towers are the lift tower, and the born bound is a no-go statement for born towers"
+ },
  "B.coding_chemistry.huckel": {
   "domains": [
    "D.coding",

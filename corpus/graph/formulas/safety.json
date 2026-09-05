@@ -220,6 +220,33 @@
   },
   "verified_how": "section 46, in closed form; harness o026aq_structure_proof.py"
  },
+ "M.circle_records": {
+  "area": "safety",
+  "expr": "for a union of full circles G:   e_3(G) = e_1(G) = sum_r x^r w^{h-6},   e_2(G) = sum_r x^{2r} w^{h-12};   G | C is phase  <=>  e_3(C) + g*(e_2(C) + 1) + E*c_1 = 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "since (w^{h-16}) needs at least h/16 monomials, for h > 16*C(|C|,3) the core is a phase set of its OWN mass under one finite compatibility",
+  "kind": "IDENTITY",
+  "payoff": "separates the circles from the core, so a large-conductor member reduces to a small-conductor question about the core alone",
+  "provenance": [
+   {
+    "anchor": "`e₃(G) = e₁(G) = Σ x^{r}w^{h−6}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "O_circle": "O.circle",
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "section 32, proved; harness o026ab_two_coordinates.py"
+ },
  "M.cocycle_ratio": {
   "area": "safety",
   "expr": "r(f) = c(f)/f = F(f)*(1 + f^{sigma_3 - 3}),  c(f) = f^3 + sigma_3(f);   sigma_3 - 3 kills x and sends 1 + w^k to 1 + delta_k with delta_k = x^{(k+1)/2} w^{k+1}",
@@ -248,6 +275,62 @@
    }
   },
   "verified_how": "section 39; harness experiments/o026ag_cocycle_ratio.py"
+ },
+ "M.complement_dual": {
+  "area": "safety",
+  "expr": "e_3(Z/h minus M) = e_3(M) + m^3 + m_0 w^{h-2} + (1 + m_0 + m_1 + C(|M|,2)) w^{h-1}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "for C(|M|,3) + |M|^2 < h/2 the complement is phase iff e_3(M) = m F(m), |M| even, and |M_odd| + C(|M|,2) = 1",
+  "kind": "IDENTITY",
+  "payoff": "makes the two ends of the census one identity -- sparse e_3(C) = 0 and dense e_3(M) = m F(m), each one identity plus one injected monomial count",
+  "provenance": [
+   {
+    "anchor": "`e₃(ℤ/h ∖ M) = e₃(M) + m³ + m₀w^{h−2}",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M": {
+    "range": "the complement's support",
+    "role": "index set"
+   },
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "section 35, proved; harness o026ad_dense_end.py"
+ },
+ "M.core_is_small": {
+  "area": "safety",
+  "expr": "removing full circles and antipodal pairs (across both sign circles) leaves a core of <= 4 points",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "on every member at h <= 64; measured, not proved. The one remaining statement is that the core is bounded UNIFORMLY in the conductor",
+  "kind": "INEQUALITY",
+  "payoff": "if true uniformly, every member is a union of circles plus a bounded core, so the census is finite data plus a group action",
+  "provenance": [
+   {
+    "anchor": "leaves a **core of ≤ 4 points**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "O_circle": "O.circle",
+   "T": "O.T"
+  },
+  "verified_how": "measured on every member at h <= 64; harness o026aa_circle_coordinates.py"
  },
  "M.corner_law": {
   "area": "safety",
@@ -380,6 +463,34 @@
   },
   "verified_how": "stated and used at section 79; digit 0 re-derives the digital theorem, and the note records it as section 22's law re-derived in two lines"
  },
+ "M.escape_digit_law": {
+  "area": "safety",
+  "canonical": true,
+  "expr": "in Z[x]/(x^h + 1) with w = x - 1:  e_3(T) = sum_k a_k w^k has v_pi = min_k (k + h * v_2(a_k));   w^h = 2(1 + w^{h/2}) mod 4;   a_k = m_k + 2 m_{k+h}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "m_k the digits of e_3(T) in the group ring (Z/4)[x]/(x^{2h} - 1), where the fold IS a ring homomorphism. m_0..m_5 are lift-independent 4-fold data -- the ANGULAR carry",
+  "kind": "IDENTITY",
+  "payoff": "separates the angular carry from the wrap, and the escape turns out to be the wrap",
+  "provenance": [
+   {
+    "anchor": "`v_π = \\min_k(k + h v₂(a_k))`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "d_star": "O.escape_depth",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "section 38, proved; harness experiments/o026af_escape_digit_law.py"
+ },
  "M.five_five_relation": {
   "area": "safety",
   "expr": "a*conj(b) = y^k,   k = sum(A) - sum(B) - 2,   a = e_1(A), b = e_1(B)",
@@ -463,6 +574,59 @@
    "e_k": "O.e_j"
   },
   "verified_how": "section 62; harness o026bb_verifier_direction.py"
+ },
+ "M.fold_law": {
+  "area": "safety",
+  "expr": "fold-fibre backgrounds have  e_1 = w^{h/2} pbar,  e_2 = (1 + w^{h/2}) F(pbar),  e_3 = w^{h/2} Gamma(pbar);   with deep circles, phase forces rho(core) = e_1(2 Pbar)  mod w^{h/2}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "an antipodal-pair set P = Pbar | (Pbar + h/2) as background; case (i)'s e_3(X) = eta^c x is the one-pair instance",
+  "kind": "IDENTITY",
+  "payoff": "the core's triple-over-sum is the doubled pair representatives -- one equation linking core and background",
+  "provenance": [
+   {
+    "anchor": "phase forces `ρ(core) ≡ e₁(2P̄) \\pmod{w^{h/2}}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "gamma": "O.crossing_carry"
+  },
+  "verified_how": "section 33, proved; harness o026ac_fold_law.py"
+ },
+ "M.fold_of_core": {
+  "area": "safety",
+  "expr": "e_3(Cbar) = F(pbar) * e_1(Cbar)   at h/2 -- the core is a host for the twist e_1(2 Pbar)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "with deep circles the core folds injectively; holds on all 378 deep-circle members at h = 32. The member is a tower of fibre sets with two laws per level, fold law and carry law; square twists alone admit thousands of hosts at n = 16, so the carry law is load-bearing",
+  "kind": "IDENTITY",
+  "payoff": "reduces the core to a host problem one octave down, which is what makes the tower recursion work",
+  "provenance": [
+   {
+    "anchor": "`e₃(C̄) = F(p̄)e₁(C̄)` at",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "section 37; proved, checked on all 378 deep-circle members at h = 32. Harness o026ae_fold_of_core.py"
  },
  "M.fold_square_zero": {
   "area": "safety",
@@ -672,6 +836,34 @@
    }
   },
   "verified_how": "section 70(d), stated with its two-clause consequence; harness o026bh_teichmuller_avoidance.py"
+ },
+ "M.integer_moment_law": {
+  "area": "safety",
+  "expr": "escape_k = floor(P_k / 2) + P_{h+k} + L_k,   P_j = sum_{triples} C(t_1 + t_2 + t_3, j)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the horizon enters ONLY as the index shift -- that is the content of the law",
+  "kind": "IDENTITY",
+  "payoff": "reduces the escape to binomial moments of the triple sums, with the conductor appearing only as an offset",
+  "provenance": [
+   {
+    "anchor": "`\\text{escape}_k = ⌊P_k/2⌋ + P_{h+k} + L_k`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": "O.lift_operator",
+   "T": "O.T",
+   "d_star": "O.escape_depth",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "section 38, proved; harness o026af_escape_digit_law.py"
  },
  "M.kernel_generators": {
   "area": "safety",
@@ -901,6 +1093,33 @@
   },
   "verified_how": "sections 46-47; harness o026aq_structure_proof.py"
  },
+ "M.lift_subcase_mass2": {
+  "area": "safety",
+  "expr": "both odd-odd halves lifts of the same parity  =>  mass 2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "if one odd-odd half is a lift, the other must have y^{-1} e_2(B) and y^{-1} gamma(b) both squares. Clause (beta) at digit k+1 makes v'(b'') <= 2 impossible; clause (alpha) alone admits Galois-dilated intervals",
+  "kind": "EQUATION",
+  "payoff": "removes the lift sub-case of the odd-odd stratum without a census",
+  "provenance": [
+   {
+    "anchor": "both halves lifts of the same parity give mass 2 `[P]`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_2": "O.e_j",
+   "gamma": "O.crossing_carry"
+  },
+  "verified_how": "section 30, proved; harness o026z_lift_subcase.py"
+ },
  "M.mass_bound": {
   "area": "safety",
   "canonical": true,
@@ -1072,6 +1291,36 @@
    }
   },
   "verified_how": "exact; harness experiments/o026bl_archimedean.py"
+ },
+ "M.multiplicative_coordinates": {
+  "area": "safety",
+  "expr": "t = 2^l * eps * 3^i puts Z/2^k on levels of two circles;   Frobenius = level shift,  sigma_3 = unit rotation,  antipode = the half-turn 3^{2^{k-3}} = 1 + 2^{k-1}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "multiplicative (Galois-orbit) coordinates on Z/2^k; additive classes mod 2^j on the odd level are the circle positions mod 2^{j-2}",
+  "kind": "IDENTITY",
+  "payoff": "makes the three operations of the programme -- lift, cube, antipode -- three motions in one coordinate system, so a statement in one is readable in the others",
+  "provenance": [
+   {
+    "anchor": "the antipode = the half-turn `3^{2^{k−3}} = 1 + 2^{k−1}` `[P]`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "O_circle": "O.circle",
+   "T": "O.T",
+   "k": {
+    "range": "the conductor exponent",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "section 31, proved; harness experiments/o026aa_circle_coordinates.py"
  },
  "M.newton_e3_criterion": {
   "area": "safety",
@@ -1300,6 +1549,33 @@
   },
   "verified_how": "the j = 3 case of the rung split, verified over Z at h = 16, 32"
  },
+ "M.pair_hosts": {
+  "area": "safety",
+  "expr": "Z/16 has 16 pair-hosts (class mod 2 | four points), Z/32 has 32, all lifts of them;   a host is an odd set Z = X | {m} with gamma(z) = eta^m (z + eta^m)^2 / z, a shifted spine",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "F preserves the digit-0 targets, so case (i) with a pair has d* = 0 at every conductor on LIFTED hosts. Open: hosts born above 32",
+  "kind": "EQUATION",
+  "payoff": "closes case (i) with a pair on every lifted host, at every conductor",
+  "provenance": [
+   {
+    "anchor": "`ℤ/16` has 16 pair-hosts (class mod 2 ⊔ four points)",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "d_star": "O.escape_depth",
+   "gamma": "O.crossing_carry"
+  },
+  "verified_how": "section 27, measured then proved for lifts; harness o026x_pair_hosts.py"
+ },
  "M.pair_quarter_affine": {
   "area": "safety",
   "expr": "e_3(S) = e_3(S_0) + W * z^2 * cbar_1 * F(delta)     -- exactly affine",
@@ -1402,6 +1678,32 @@
    }
   },
   "verified_how": "section 79; the m = 3 solution is realised by exactly six pair-free 3-sets up to translation at each of h = 16, 32, 64, against zero 5-sets (harness o026bp_safety3.py)"
+ },
+ "M.point_theorem": {
+  "area": "safety",
+  "expr": "an odd set with e_2 = 0 is a POINT;   hence one even point | an odd set is never phase at mass >= 6",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "in the tower e_2 = (E_2' + b'b'', b'b''), and a product of opposite-parity sub-half sums vanishes only if a sub-half is empty",
+  "kind": "EQUATION",
+  "payoff": "closes the smallest odd-odd object outright",
+  "provenance": [
+   {
+    "anchor": "an odd set with `e₂ ≡ 0` is a point",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_2": "O.e_j"
+  },
+  "verified_how": "section 29, proved; harness experiments/o026y_point_theorem.py"
  },
  "M.prime_choice_principle": {
   "area": "safety",
@@ -1837,6 +2139,36 @@
   "verified_how": "supported by an exhaustive h <= 16 census, 0 of 390,592; refuted by explicit counterexample in o026bi_teichmuller_refuted.py",
   "why_closed": "false at h = 32: 2048 Teichmuller quarter-lifts, first {0,1,2,3,6,8,27,37,42,45,46,57,60} in Z/64 at n = 13. The supporting census (exhaustive h <= 16, 0 of 390592) could not reach it, because a quarter-lift at h = 16 has n <= 8"
  },
+ "M.the_one_law": {
+  "area": "safety",
+  "expr": "safety(3)  <=>  x_3 != x_0 x_1  mod 4,   for the Witt components of the Teichmuller sum",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "[D] -- a derived restatement, not an independent proof. TIV is the SAME integer at an odd prime, and the certificate is the per-shape, per-conductor check p does not divide N(e_3(T)/2)",
+  "kind": "EQUATION",
+  "payoff": "names safety(3) and TIV as one integer read at two primes, which is the cleanest statement of what the two halves of the prize share",
+  "provenance": [
+   {
+    "anchor": "safety(3) ⟺ `x₃ ≢ x₀x₁ (mod 4)` for the Witt components of the Teichmüller sum",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "TIV": "O.TIV",
+   "safety": "O.safety",
+   "x_i": {
+    "range": "the Witt vector of the Teichmuller sum",
+    "role": "Witt component"
+   }
+  },
+  "verified_how": "section 28, derived from the Witt dictionary; the antipodal law is its positive form"
+ },
  "M.theorem_A_halves": {
   "area": "safety",
   "edges": [
@@ -1941,6 +2273,33 @@
   "verified_how": "exhaustively true to h = 32 (all 20,645,233,664 phase words); refuted at h = 64 by o026bj_three_adic_refuted.py",
   "why_closed": "false at h = 64: a 62-point pair-free phase word with shadow Z/64 minus {17,49}. The supporting census (exhaustive h <= 16, 0 of 156,160) held mass <= 30 at h = 32; the witness has mass 62. This closed the prime-choice route at 3, which had been the one route to safety(3) with no strata"
  },
+ "M.three_term_law": {
+  "area": "safety",
+  "expr": "a_k / 2 = m_k / 2 + wrap_k + L(epsilonhat)_k",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "R_{2h} = R_h[W]/(W^2) with W = 1 + x^h gives e_3(T) = e_3(S) + W L(epsilonhat), so m_{h+k} = wrap_k + L(epsilonhat)_k, the wrap being the top-bit carry of the triple sums",
+  "kind": "IDENTITY",
+  "payoff": "the three terms are the three things that can move a digit: the angular carry, the wrap, and the lift freedom",
+  "provenance": [
+   {
+    "anchor": "`a_k/2 = m_k/2 + \\mathrm{wrap}_k + L(ε̂)_k`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": "O.lift_operator",
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "section 38, proved; harness o026af_escape_digit_law.py"
+ },
  "M.triple_angle": {
   "area": "safety",
   "expr": "e_3 = (1 - i) * (sigma_3(mu) - mu^3) / 3",
@@ -2032,5 +2391,62 @@
    "d_star": "O.escape_depth"
   },
   "verified_how": "section 49; harness o026at_near_kernel.py"
+ },
+ "M.witt_dictionary": {
+  "area": "safety",
+  "canonical": true,
+  "expr": "with w(T) = sum_t [zeta^t]:   e_1 = x_0,  e_2 = -x_1,  e_3 = x_3 - x_0 x_1,  e_4 = x_0 x_3 - x_2   in Witt components;   phase <=> x_3 = x_0 x_1 mod 2,   dark <=> mod 4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the Teichmuller sum of the support. The spine defect is 3 x_3 / x_0; the lift is Frobenius and the spine S | (S+h) is Verschiebung",
+  "kind": "IDENTITY",
+  "payoff": "puts the whole safety question in one congruence between two Witt components, and identifies the corpus's lift and spine operations as Frobenius and Verschiebung",
+  "provenance": [
+   {
+    "anchor": "`e₃ = x₃ − x₀x₁`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "x_i": {
+    "range": "the Witt vector of the Teichmuller sum",
+    "role": "Witt component"
+   }
+  },
+  "verified_how": "section 23, proved with a transfer table; harness experiments/o026-series"
+ },
+ "M.wrap_law": {
+  "area": "safety",
+  "expr": "P_T - N = ((1+w)^h - 1) Q,   with wrap_k = Q_k mod 2:  the wrap is the carry QUOTIENT between the integer triple moments (Newton over Z) and the mod-h triple moments",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "in the group ring; no single functional certifies the deep members",
+  "kind": "IDENTITY",
+  "payoff": "identifies the wrap -- the thing the escape actually is -- as a quotient of two moment systems, not as new data",
+  "provenance": [
+   {
+    "anchor": "`P_T − N = ((1+w)^h − 1)Q`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "section 38, proved; harness o026af_escape_digit_law.py"
  }
 }

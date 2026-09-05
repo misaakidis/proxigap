@@ -1839,3 +1839,72 @@ banked last batch from §53; §45's kernel description is `M.structure_theorem`,
 banked from §46. Both got provenance tuples rather than second nodes.
 
 **Batch bound:** commits — 13, ended at the §39 seam.
+
+---
+
+# BATCH 26 — gap backfill 6/29: O026 §§27–38, the Witt dictionary and the escape
+
+*Cursor `25a664e1` → `a676d9bd`, 14 commits. Source: `THE_BOOLEAN_CHART.md` §16
+@ `c426586`.*
+
+15 formulas, 11 steps, 3 claims, 3 concepts, 1 bridge.
+
+## The dictionary that makes the whole half one congruence
+
+`M.witt_dictionary` — in Witt components of the Teichmüller sum, `e₁ = x₀`,
+`e₂ = −x₁`, `e₃ = x₃ − x₀x₁`, `e₄ = x₀x₃ − x₂`; **phase is `x₃ ≡ x₀x₁ (2)` and
+dark is the same `(4)`**. The lift is Frobenius and the spine is Verschiebung, so
+two operations the programme had been treating as its own inventions are the two
+standard maps on Witt vectors.
+
+`M.the_one_law` reads safety(3) off it, and
+`K.coding.safety3_and_tiv_are_one_integer` records what falls out: **safety(3)
+and TIV are the same integer at two primes.** That is a link between the two
+halves of the prize, and it had no node.
+
+## The escape, in four identities
+
+`M.escape_digit_law` → `M.three_term_law` → `M.wrap_law` → `M.integer_moment_law`,
+each a step with its own provenance. The chain says something the corpus could
+not: the three things that can move a digit are the **angular carry**, the
+**wrap**, and the **lift freedom**; the escape *is* the wrap; and the wrap is not
+new data but the carry quotient between the integer triple moments and the mod-`h`
+ones. The chain then closes onto `M.kill_depth` from last batch — the moment form
+is why `F` is affine in the sign word.
+
+## Also banked
+
+`M.point_theorem` (an odd set with `e₂ ≡ 0` is a point — the smallest odd–odd
+object, closed), `M.lift_subcase_mass2`, `M.multiplicative_coordinates`
+(Frobenius = level shift, `σ₃` = unit rotation, antipode = half-turn: three
+motions in one coordinate system), `M.core_is_small`, `M.circle_records`,
+`M.fold_law`, `M.complement_dual`, `M.fold_of_core`, `M.pair_hosts`.
+
+## Two retractions, recorded as a claim rather than lost in prose
+
+`K.coding.two_retractions_inside_the_arc` — the size-6 cores were a pairing
+artefact (the decomposition law had paired antipodes only within one sign
+circle), and a finite reduction to conductor 16 failed because *the wrap is not
+fold data*. Both were caught by re-deriving rather than by a counterexample,
+which is worth having as a searchable row: it is the cheaper of the two ways to
+find an error, and this corpus is being built partly to make it cheaper still.
+
+## A budget raised deliberately, not silently
+
+`formulas` passed its soft budget of 250 in spirit (215 now, and the S and R
+lanes are still ahead). PLAN Part V.1 sets budgets so a registry can be
+**reloaded in full at the start of every batch** — and `formulas` is *sharded by
+area*, so it is never reloaded whole. The constraint binds on `domains`,
+`regimes`, `objects` and `concepts`, which are single files and are at 11 / 4 /
+37 / 96. Recorded here rather than adjusted quietly, per the same part.
+
+## One bridge, fenced
+
+`B.coding.physics.triorthogonal_towers` — `v(e₁) ≥ 2^J` iff the first `J`
+bit-columns are `J`-orthogonal, phase iff the triple-sum columns are totally
+orthogonal: the triorthogonal matrices of magic-state distillation, with Haah's
+towers as the lift tower. Fenced as a dictionary, not an import — the conditions
+match term for term, but no distillation theorem is used here and no bound here
+is claimed for distillation.
+
+**Batch bound:** commits — 14, ended at the §27 seam.

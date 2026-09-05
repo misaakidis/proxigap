@@ -906,6 +906,45 @@
   "status": "PROVED",
   "verified_how": "two lines"
  },
+ "K.coding.every_kill_is_a_depth_condition": {
+  "concepts": [
+   "C.witt_components",
+   "C.ultrametric",
+   "C.coinvariants"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.the_one_law"
+   },
+   {
+    "kind": "about",
+    "to": "M.kill_depth"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.kill_target",
+  "payoff": "a template: to kill a new stratum, find the digit the sign operator cannot reach and the depth condition that fixes it",
+  "provenance": [
+   {
+    "anchor": "every proved kill is \"a depth condition on the sum fixes a carry digit the sign operator cannot reach\"",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every proved kill in the corpus has one shape: a depth condition on the sum fixes a carry digit that the sign operator cannot reach. The antipodal law is that statement's positive form.",
+  "status": "DERIV",
+  "verified_how": "section 28, stated as an audit of every kill proved to that point"
+ },
  "K.coding.false_at_n512": {
   "concepts": [],
   "domains": [
@@ -2003,6 +2042,41 @@
   "status": "PROVED",
   "verified_how": "R366 and R360, exact 8/8"
  },
+ "K.coding.safety3_and_tiv_are_one_integer": {
+  "concepts": [
+   "C.witt_components",
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.lattice",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.the_one_law"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "payoff": "links the two halves of the prize through one integer, so a bound on either is a bound on the same quantity",
+  "provenance": [
+   {
+    "anchor": "safety(3) ⟺ `x₃ ≢ x₀x₁ (mod 4)` for the Witt components of the Teichmüller sum",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Safety(3) and TIV are the same integer read at two primes: safety is a condition on the Witt components at 2, TIV the same object at an odd prime, and the certificate is the per-shape, per-conductor check that p does not divide N(e_3(T)/2).",
+  "status": "DERIV",
+  "verified_how": "section 28, derived from the Witt dictionary; [D], not an independent proof"
+ },
  "K.coding.safety3_bypasses_the_open_links": {
   "concepts": [
    "C.pair_free",
@@ -2500,6 +2574,43 @@
   "statement": "The corpus's two coordinate systems -- parity halves and the antipodal fold -- are one equation: the fold equation is Newton's identity for the core, and its odd part is exactly the proportionality of the core's parity halves.",
   "status": "PROVED",
   "verified_how": "section 51, proved; harness o026av"
+ },
+ "K.coding.two_retractions_inside_the_arc": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.fold_of_core"
+   },
+   {
+    "kind": "about",
+    "to": "M.wrap_law"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.T",
+  "payoff": "both were caught by re-deriving rather than by a counterexample, which is the cheaper of the two ways and worth recording as a habit",
+  "provenance": [
+   {
+    "anchor": "the earlier \"size-6 cores / collision alternative\" was a pairing artefact, retracted",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Two claims of this arc were withdrawn by their own author: the size-6 cores and collision alternative were a pairing artefact (the decomposition law had paired antipodes only within one sign circle), and a finite reduction to conductor 16 failed because the wrap is not fold data.",
+  "status": "PROVED",
+  "verified_how": "both retractions are stated in the canonical chart, in place, with the reason"
  },
  "K.coding.universal_half_is_linear_geometry": {
   "concepts": [
