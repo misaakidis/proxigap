@@ -1001,6 +1001,13 @@ Harness `experiments/o026_radial_escape.py`.
   `e_k` and the full fibre contributes `(1, −½, ⅓)ν` in the socle. A proof of termination is a valuation-filtered induction
   whose exceptions are exactly the level-1 list. Not proved. Harness `experiments/o026bz_termination_structure.py`.
 
+- **Silence is a digit system (O026 §90) `[P + finite]`:** digit `k` of `Φ(n+g)` equals `L_n(k)·g_k + R_k(\text{lower})`
+  with `L_n(k) = 3n(n−1) − 3n·2^k + 2·3^k` mod `p` — the spectrum of the linearized Newton operator is a sum of geometric
+  sequences, and silent records are Hensel-lifted from its kernel (at rung `j`: `Σ_ℓ c_ℓ ℓ^k`). Level 1 is unobstructed:
+  `p^{|K₁|} + p^{|K₂|}` silent functions (50, 56, 1342, 2366 at `p = 5, 7, 11, 13`). Level 2 at `p = 5` is classified by a
+  depth-first search over the free digits (3125 + 46875 functions); the only `0/1` ones are singletons and pairs, so
+  **no set of any size ≥ 3 is silent in `F₅[ℤ/25]`**. Harness `experiments/o026ca_digit_system.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
