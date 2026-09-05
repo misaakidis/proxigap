@@ -5,8 +5,8 @@ K = Σ_r C(p₁,r)C(p₂,j−r) roots of unity of 2-power order with coefficient
 split into antipodal pairs {d, d+h/2}, each of even total for h ≥ 4. Hence
     (a) K is even,  and  (b) the exponent total  T = Σ_r [shift(r)·C(p₁,r)C(p₂,j−r) + C(p₁−1,r−1)C(p₂,j−r)·ΣA + C(p₁,r)C(p₂−1,j−r−1)·ΣB]
         is even — a condition on the split (p₁,p₂) and the parities of ΣA, ΣB only.
-Rung 3 check: the sieve kills (3,3), (3,7), (7,3) — exactly §79's digit-1 kills, now with no digits — and leaves (4,6), (5,5),
-which the mass law and §§78, 92 remove. At rung 4 it leaves 233 splits below the crude mass bound 57.
+Rung 3 check: the sieve kills every (3,m) split — §79's digit-1 kills (3,3), (3,7), (7,3) and more, with no digits — and
+leaves (4,6), (5,5) among masses ≡ 2 mod 4, which §§78, 92 remove. At rung 4 it leaves 233 splits below the crude mass bound 57.
 """
 from math import comb
 def c(n, k): return comb(n, k) if 0 <= k <= n else 0
@@ -34,10 +34,10 @@ r3 = alive(3, 12)
 assert (3, 3) not in r3 and (3, 7) not in r3 and (4, 6) in r3 and (5, 5) in r3
 assert [s for s in r3 if (s[0] + s[1]) % 4 == 2] == [(4, 6), (5, 5)]        # with the mass law n ≡ 2 (mod 4)
 print("rung 3: sieve + Kummer leave", r3, "; with the mass law n ≡ 2 (mod 4):", [s for s in r3 if (s[0] + s[1]) % 4 == 2])
-# the (3,m) kills of §91 in closed form: m ≡ 3 (mod 4) is exactly what the sieve kills among the (3,m) splits
+# with BOTH pair equations the sieve kills every (3,m) split at rung 3 (§91's single-equation parity gave only m ≡ 3 mod 4)
 for m in range(3, 40):
-    dead = not any(survives(3, 3, m, sA, sB) for sA in (0, 1) for sB in (0, 1))
-    assert dead == (m % 4 == 3) or (3 + m) & 3 == 3   # (Kummer handles n ≡ 3 mod 4 separately)
+    assert not any(survives(3, 3, m, sA, sB) for sA in (0, 1) for sB in (0, 1))
+print("rung 3: every (3,m) split, m = 3..39, dies under the two-equation sieve")
 r4 = alive(4, 57); print(f"rung 4: {len(r4)} splits survive Kummer + parity below the crude mass bound 57; smallest: {r4[:8]}")
 # numerical sanity: the exponent-total formula against a direct count on random halves (rung 3 and 4, h = 16)
 import random, itertools; random.seed(94)

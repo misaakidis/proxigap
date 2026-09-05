@@ -1027,6 +1027,11 @@ Harness `experiments/o026_radial_escape.py`.
   for every prime power, a section with `≥ 3` points has `e₃ ≠ 0`. §93 corrects the rung-2 remark: at `p = 2` silent sets
   exist at every rung (`h = 16`), so the field route is necessary there at every rung.
 
+- **The parity sieve (O026 §94) `[P]`:** every pair equation at every rung is a vanishing sum with `+1` coefficients, so
+  at 2-power conductors its term count and exponent total are even. At rung 3, on both equations, it kills every `(3,m)`
+  split with no digits; at rung 4 it is the first uniform constraint (233 splits left below the crude bound 57). Harness
+  `experiments/o026cd_parity_sieve.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
