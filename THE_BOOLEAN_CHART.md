@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The unit criterion (O026 §98) `[P]`:** rung 3 is the cocycle `σ₃(e₁) = e₁(p₂ − e₂)` (Newton with `p₃ = σ₃(e₁)`), so
+  `p₂ − e₂` is a unit; its odd augmentation `n(3−n)/2` is Kummer and the mass law in one parity (`n ≡ 1, 2 \pmod 4`),
+  killing `(6,6)` before any split; second digit `(n−1)ΣT ≡ v(e₁) \pmod 2`; at `p ≥ 5` rung 3 is the functional equation
+  `2σ₃f + f³ = 3fσ₂f` on the resultant alone. The 2-power proof is five steps with the tree used only to split.
+  Harness `experiments/o026ch_unit_criterion.py`.
+
 - **The constant 12 is rigid; the alignment conjecture (O026 §97) `[P]` + `[M]`:** the flat aligned profile satisfies the
   pointwise triangle inequality and the Parseval sums iff `n ≤ 12`, so no summed energy argument avoids the finite step;
   the one-dilation form (some `c` with `|f|³ > 3|f||f_{2c}| + 2|f_{3c}|`, every pair-free set with `n ≥ 6`) is measured,

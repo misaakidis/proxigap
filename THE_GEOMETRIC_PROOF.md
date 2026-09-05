@@ -60,6 +60,13 @@ violates enter — no pair-free set is flat, and its phases are constrained by t
 (exhaustive `h ≤ 16` at `n = 6, 7`, sampled to `h = 64`); with the duality `e₃ = ζ^{ΣT}\overline{e_{n−3}}` for `n ≤ 5`, that
 would be a two-step proof with no split. Its extremal set `{3,5,8,16,26,30}` lies on the 32-gon with margin `0.734`.
 
+**Simplification (§98).** Newton's identity with `p₃ = σ₃(f)` reads `e₃ = 0 ⟺ σ₃(f) = f·(p₂ − e₂)`, so `u = p₂ − e₂`
+is a unit — the signed polygon with `+1` at the doubled points and `−1` at the pair-sums has side-length product `1` over
+the dilations. Its signed count `n − C(n,2)` must then be odd (else `1 − ζ` divides it and the product is even), which is
+**Step 3's Kummer and Step 6's isosceles rule in one parity**: `n ≡ 1, 2 \pmod 4`, so of the masses `≤ 12` only `6, 9, 10`
+remain and `(6,6)` is dead before any split. The proof is then energy, parity, the polygon counts, the hexagon, Pell — five
+steps, the tree used only to split, no depth computed. Pell is the same criterion for a half: `σ₃(a)/a` of modulus one.
+
 ## What was replaced, and what was not
 
 Newton–Girard is the triple-angle identity of resultants (Step 1). Hölder is a triangle inequality integrated over the
