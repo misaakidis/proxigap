@@ -112,6 +112,52 @@
   "verified_how": "386-D, by per-size Markov with budgets proportional to C(128,f)2^f",
   "why_closed": "TRUE and verified, but it leads nowhere for the question actually asked. The prize intends reading A -- a GIVEN field (K.coding.the_prize_intends_reading_A) -- and LANDING_DIGITAL retires prime-counting Markov arguments outright: they say NOTHING about a NAMED prime. Cite it freely as a density result; never build the safety argument on it."
  },
+ "K.coding.antipodal_law_is_a_three_rung_theorem": {
+  "concepts": [
+   "C.chebyshev_failure",
+   "C.frobenius"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.primitive_lifted_dichotomy"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "7f2ed96",
+    "file": "experiments/o026an_third_rung.py",
+    "kind": "COMPUTATION",
+    "measures": "whether any member at v = 8, h = 64 survives three rungs",
+    "null": "the independent brute force over 33.5M patterns at v = 4",
+    "scale": "v = 8, h = 64; 21 R times 4096 section cores",
+    "verdict": "no member survives"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "null": "the brute-force sweep over 33.5M patterns at v = 4, which agrees with the two-rung verdict -- so the rung method is not simply re-deriving its own filter",
+  "object": "O.T",
+  "provenance": [
+   {
+    "anchor": "the antipodal law at `v = 8`, `h = 64` follows from three",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "scale": "v = 8 at h = 64: two rungs leave 192 of 1344 configurations, the third rung solves 21 R x 4096 section cores",
+  "standing": "LIVE",
+  "statement": "At v = 8 and h = 64 the antipodal law follows from three rungs of the fold-and-carry equations, each linear in the new representatives -- so the law is a finite tower of linear solves rather than a census.",
+  "status": "MEASURED",
+  "verified_how": "sections 43-44; harnesses o026am_two_rung_law.py, o026an_third_rung.py, o026ao_primitive_kill.py"
+ },
  "K.coding.antipodal_pencil_is_not_extremal": {
   "concepts": [
    "C.monomial_pencil",
@@ -613,6 +659,52 @@
   "status": "DERIV",
   "verified_how": "LANDING_DIGITAL's explicit omission list, written as a re-founding",
   "why_closed": "Superseded wholesale by the digital re-founding. Sporadics dissolve into torsion (R405), cylinders are vote cylinders exactly and the gravity stratum dissolves (R398), and every census constant quoted from a retracted input goes with them. Recorded so ~10 rounds of machinery are not re-derived."
+ },
+ "K.coding.deep_branch_is_polynomial": {
+  "concepts": [
+   "C.coinvariants",
+   "C.holonomy"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.born_bound_deep"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "8091594",
+    "file": "experiments/o026ai_kernel_census.py",
+    "kind": "COMPUTATION",
+    "measures": "the complete deep-branch census and its escape-depth spectrum",
+    "null": "the antipodal branch, enumerated separately and not polynomial",
+    "scale": "h = 64 and h = 128, complete",
+    "verdict": "all mixed members d* <= 5, spectrum {0,1,3,4,5}"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "null": "the antipodal branch, which is NOT polynomial and had to be enumerated by digit-lifting -- so completeness here is a property of the deep branch, not of the search",
+  "object": "O.escape_depth",
+  "provenance": [
+   {
+    "anchor": "2,016 members) and `h = 128` (16,320 members, 12,288 mixed, all",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "scale": "h = 64 (2016 members) and h = 128 (16,320 members, 12,288 mixed); generator patterns through h = 512",
+  "standing": "LIVE",
+  "statement": "The deep branch is polynomial in the conductor, so it was enumerated COMPLETELY: 2016 members at h = 64 and 16,320 at h = 128, of which 12,288 are mixed and every one has d* <= 5 with spectrum {0,1,3,4,5}.",
+  "status": "MEASURED",
+  "verified_how": "sections 40-41; harnesses o026ah_pure_fibre_kernel.py, o026ai_kernel_census.py"
  },
  "K.coding.density_bound_decides_the_h64_families": {
   "concepts": [

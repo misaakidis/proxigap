@@ -55,6 +55,17 @@ K's growth is LOGARITHMIC, not a power
 - verified: Lean, unconditional (Lean source read: Proxigap/D3Assembly.lean)
 - `214d1794` Proxigap/D3Assembly.lean
 
+### `M.anomaly_depth`
+
+```
+the anomaly's depth for the degree-k cocycle is 2^{v_2(k-1)} - 2,  a unit exactly at k = 3 mod 4
+```
+- EQUATION, MEASURED
+- holds when: measured on the generator patterns; harness o026ak
+- regimes: G.smooth
+- verified: measured through h = 512 on every generator pattern; harness o026ak
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.answer_point`
 
 ```
@@ -108,6 +119,17 @@ with pbar = w^{n-v} q the carry equation is  sigma_3(q) = q + q^2,   a LINEAR ke
 - regimes: G.smooth
 - verified: sections 47-48, 50; harness o026ar_bare_pair_branch.py
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
+
+### `M.antipodal_phase_conditions`
+
+```
+phase  <=>  (fold) F(pbar)*cbar_1 = cbar_3   AND   (carry) c(pbar) + pbar*cbar_2 + cbar_3 + wrap(F(ptilde)c_1) + wrap(c_3) = 0
+```
+- EQUATION, PROVED
+- holds when: S = P | C on the antipodal branch: fibres over Pbar plus a core that is the law pair {r, r+d}, or the law pair plus one quarter-turn pair {s, s + h/4}. For a bare pair c(pbar) = x^{2r+d} pbar + x^r F(pbar)/w^{n-v}
+- regimes: G.smooth
+- verified: section 42, proved; the decomposition into pair and pair+quarter is [M]. Harness o026al_antipodal_kernel.py
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.arc_gap`
 
@@ -175,9 +197,25 @@ d* <= 5 on every mixed deep member;  d* <= 1 with one odd circle;  spectrum {0,1
 - holds when: the deep branch; below w^8 the carry is linear in the circle coordinates
 - regimes: G.smooth
 - verified: sections 46-47; harness o026aq_structure_proof.py
-- derivations: 1 path(s), **1 independent**
-  - [M.fold_square_zero] via C.square_zero_extension,C.coinvariants → [M.circle_carry+M.crossing_is_odd] via C.coinvariants,C.holonomy → [M.structure_theorem+M.lift_plane_V6] via C.holonomy,C.coinvariants
+- derivations: 3 path(s), **1 independent**
+  - [M.fold_square_zero] via C.square_zero_extension,C.coinvariants → [M.circle_carry+M.crossing_is_odd] via C.coinvariants,C.holonomy → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants → [M.structure_theorem+M.lift_plane_V6] via C.holonomy,C.coinvariants
+  - [M.pure_fibre_dichotomy] via C.coinvariants → [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants → [M.structure_theorem+M.lift_plane_V6] via C.holonomy,C.coinvariants
+  - [M.kernel_generators+M.generator_carries] via C.coinvariants,C.holonomy
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
+
+### `M.born_bound_measured`
+
+```
+d* <= 5 on every mixed-parity (non-lift) member
+```
+- INEQUALITY, MEASURED
+- holds when: measured, not proved in this form: 576/576 at h = 32 and 2852/2852 mixed members of the h = 64 families. On the measured habitat d* = 2^j d*(core) with d*(core) in {0,1,3,4,5}, so d* <= 5h/16
+- regimes: G.smooth
+- verified: exhaustive at h = 32 and on the h = 64 families; the deep and bare-pair branches were later PROVED separately
+- derivations: 2 path(s), **2 independent**
+  - [M.kill_depth] via C.coinvariants
+  - [M.lift_doubling] via C.frobenius
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.budget`
 
@@ -258,6 +296,17 @@ census <= (1 + N_0(p)) * (a pure domain quantity)
   - [M.grain] via C.monomial_pencil
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.chebyshev_failure`
+
+```
+phase = the failure of Chebyshev's T_3 for a sum, mod 4;   dark = the same, mod 8
+```
+- EQUATION, PROVED
+- holds when: at every conductor; this is the triple-angle reading of the phase condition
+- regimes: G.smooth
+- verified: section 43, proved; harness experiments/o026am_two_rung_law.py
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.circle_carry`
 
 ```
@@ -303,6 +352,17 @@ the coboundary theorem: holography lands exactly; flat primes = Mersenne divisor
 - regimes: G.smooth
 - verified: the coboundary theorem
 - `38408783` notes/DEEP_ROUND_HOLOGRAPHY_20260814.md
+
+### `M.cocycle_ratio`
+
+```
+r(f) = c(f)/f = F(f)*(1 + f^{sigma_3 - 3}),  c(f) = f^3 + sigma_3(f);   sigma_3 - 3 kills x and sends 1 + w^k to 1 + delta_k with delta_k = x^{(k+1)/2} w^{k+1}
+```
+- IDENTITY, PROVED
+- holds when: f a unit. Universality lemma: with a unique minimal term, r(f) = x^{v/2} w^v mod w^{v+2}
+- regimes: G.smooth
+- verified: section 39; harness experiments/o026ag_cocycle_ratio.py
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.condensate_is_coset_count`
 
@@ -897,6 +957,17 @@ the Gauss periods ARE the Cayley-graph eigenvalues;  max_x|K| ~ sqrt(n log n)
   - [M.larsen_SL2] via C.equidistribution
 - `d48e938b` notes/PRIZE_PROOF_ROUND108_20260816.md
 
+### `M.generator_carries`
+
+```
+gamma(g_i) = F^i(x/(1 + w + w^2)),    gamma(c_n) = 1 + w^2 + w^4  mod w^6
+```
+- IDENTITY, PROVED
+- holds when: every generator carry is a UNIT; the survivor modulo the Jacobian is w^3 + w^5, the odd digits of the dense end's carry x/(1+x+x^2) = x w / sigma_3(w)
+- regimes: G.smooth
+- verified: section 41, proved; harness o026aj_kernel_generators.py
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.graeffe`
 
 ```
@@ -1100,6 +1171,17 @@ Johnson is non-vacuous iff a > n(sqrt(rho) - rho)
   - [M.clique_bound] via C.gram_convexity
 - `e7b8671d` notes/PRIZE_PROOF_ROUND420_20260820.md
 
+### `M.kernel_generators`
+
+```
+K_n = < x,  1 + e_1(2^i Z/n)  (i <= m-2),  F^j(c_{n/2^j})  (j <= m-4) >,   c_n = x^3 + w^{n-6} = {3} | 8Z/n | (8Z/n + 2)
+```
+- IDENTITY, PROVED
+- holds when: membership proved; generation measured to n = 128
+- regimes: G.smooth
+- verified: section 41; membership [P], generation [M] to n = 128. Harness o026aj_kernel_generators.py
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.keystone_bound`
 
 ```
@@ -1125,6 +1207,17 @@ solvable on S  <=>  v * L_S has a spectral gap of length f*;  delta* = the short
 - derivations: 1 path(s), **1 independent**
   - [M.peeling] via C.peeling,C.pair_free → [M.norm_vanishing] via C.spectral_gap,C.pair_free
 - `f72ef872` notes/PRIZE_PROOF_ROUND406_20260820.md
+
+### `M.kill_depth`
+
+```
+kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  so  d*(S) = max_b kd(b) = max{d : t in im A + (z^d)}
+```
+- DEFINITION, PROVED
+- holds when: S a shadow, b a sign word. Because F is affine in b, the escape depth is EXACT LINEAR ALGEBRA -- the same as S050's class depth. Safety(3) is d* < h on every member
+- regimes: G.smooth
+- verified: harness experiments/o026_radial_escape.py; reproduces d* on the whole census
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.kill_is_a_carry`
 
@@ -1235,6 +1328,17 @@ a quarter-lift occupying at most three residue classes mod h/4 is never Teichmul
 - verified: finite F9 check and an induction; harness o026bi_teichmuller_refuted.py
 - `5f9e9d6` SYNTHESIS_SESSION_O026_71_75_20260905.md
 
+### `M.lift_doubling`
+
+```
+d*(2S) = d*(2S+1) = 2*d*(S),   word by word
+```
+- IDENTITY, PROVED
+- holds when: the lift is the SAME element e_3 read in the totally ramified quadratic extension Q_2(zeta_{4h})/Q_2(zeta_{2h}) -- one line, no computation
+- regimes: G.smooth
+- verified: proved in one line; checked word by word at two octaves
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.lift_operator_kernel`
 
 ```
@@ -1255,6 +1359,8 @@ the lift freedom mod w^6 is the fixed plane V_6 = <w^2 + w^3, w^4>;   digits 1 a
 - holds when: below w^8, where gamma = Gamma(U) = ubar_8^2 + sigma_3(ubar_8) + beta_1 (the fold to Z/8 kills W')
 - regimes: G.smooth
 - verified: sections 46-47; harness o026aq_structure_proof.py
+- derivations: 1 path(s), **1 independent**
+  - [M.kill_depth+M.odd_shallow_gaps] via C.coinvariants
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 
 ### `M.log_D`
@@ -1517,6 +1623,30 @@ n_max / n_clean ~ A log2 Q / (2 H(1-rho) Q) = 1.99 at the instance; band empty o
   - [M.distinct_value_growth] via C.entropy_census → [M.census_exponent+M.ladder_exponent] via C.entropy_census
 - `36d27bc7` notes/PRIZE_PROOF_ROUND424_20260820.md
 
+### `M.odd_halves_theorem`
+
+```
+both parity halves odd is impossible unless both cocycle depths sit at an exceptional depth >= 12 after a cancellation;  hence |S_odd| is even outside that case
+```
+- EQUATION, PROVED
+- holds when: from the cocycle ratio and its universality lemma. These are the first two digits of the antipodal law
+- regimes: G.smooth
+- verified: section 39; harness o026ag_cocycle_ratio.py
+- derivations: 1 path(s), **1 independent**
+  - [M.cocycle_ratio] via C.cocycle_ratio
+- `c426586` THE_BOOLEAN_CHART.md
+
+### `M.odd_shallow_gaps`
+
+```
+no image element has valuation 0, 1, 3, 5 or 7
+```
+- EQUATION, MEASURED
+- holds when: 4828/4828 -- S053/S079's odd-depth law read at conductor 8. Below 6 the image's lead depths are contained in {2,4}, so the born statement is a rank-<=2 system in six digits
+- regimes: G.smooth
+- verified: 4828 of 4828 on the census; harness o026_radial_escape.py
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.one_condition_one_rung`
 
 ```
@@ -1753,6 +1883,30 @@ every prime ideal has norm 1 mod 256
   - [M.slater_is_unit] via C.siegel_units
 - `d36a52e1` notes/PRIZE_PROOF_ROUND115_20260816.md
 
+### `M.primitive_lifted_dichotomy`
+
+```
+the two-rung survivors at v = 8 are exactly the Frobenius-lifted R; primitive R (not in a coset of 2Z/v) die within six digits
+```
+- EQUATION, MEASURED
+- holds when: at v = 8, h = 64: two rungs leave 192 three-pair patterns alive and the third rung finds no member, so the antipodal law there follows from three rungs
+- regimes: G.smooth
+- verified: section 44; the third rung solves over 21 R x 4096 section cores at h = 64 and finds nothing. Harnesses o026an_third_rung.py, o026ao_primitive_kill.py
+- derivations: 1 path(s), **1 independent**
+  - [M.chebyshev_failure] via C.chebyshev_failure → [M.rung_law_linear] via C.frobenius
+- `c426586` THE_BOOLEAN_CHART.md
+
+### `M.pure_fibre_dichotomy`
+
+```
+v(e_1(S)) = h/2   <=>   S is a pure fibre set Pbar | (Pbar + h/2);   otherwise v(e_1) < h/2, the antipodal-law regime
+```
+- EQUATION, PROVED
+- holds when: the structural dichotomy of section 40; every deep member measured is pure-fibre
+- regimes: G.smooth
+- verified: section 40, proved; harness experiments/o026ah_pure_fibre_kernel.py
+- `c426586` THE_BOOLEAN_CHART.md
+
 ### `M.quarter_fold`
 
 ```
@@ -1847,6 +2001,19 @@ rung a = eta * n
 - derivations: 1 path(s), **1 independent**
   - [M.gamma_is_w_over_n] via C.angular_radial
 - `e45f6e88` notes/NOTE_THE_RUNG_20260818.md
+
+### `M.rung_law_linear`
+
+```
+at the first odd rung the odd classes are fibres over a unit set R; the next rung sees a section of them as core, and its rung law is (fold) plus a carry equation LINEAR in the new representatives
+```
+- EQUATION, PROVED
+- holds when: the two-rung setup at v = 4; linearity in the new representatives is what makes each rung solvable
+- regimes: G.smooth
+- verified: section 43, proved; harness o026am_two_rung_law.py
+- derivations: 1 path(s), **1 independent**
+  - [M.chebyshev_failure] via C.chebyshev_failure
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.rung_split`
 
@@ -2116,9 +2283,11 @@ K_N = ker(sigma_3 - 3) = { x^t (1 + W*delta) : delta in R_n^{sigma_3} },   |K_N|
 - holds when: all N. Every deep member (v(e_1) = h/2) is a rotation of ONE POINT PLUS FULL CIRCLES, and the fold of a kernel element is a rotation
 - regimes: G.smooth
 - verified: section 46, proved for all N; harness o026aq_structure_proof.py
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.fold_square_zero] via C.square_zero_extension,C.coinvariants → [M.circle_carry+M.crossing_is_odd] via C.coinvariants,C.holonomy
+  - [M.pure_fibre_dichotomy] via C.coinvariants
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.subset_sum_law`
 
@@ -2219,6 +2388,7 @@ e_3 = (1 - i) * (sigma_3(mu) - mu^3) / 3
 - regimes: G.smooth
 - verified: section 53's coding reading, stated as the branch's whole arithmetic
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
+- `c426586` THE_BOOLEAN_CHART.md
 
 ### `M.two_challenges_one_rung`
 

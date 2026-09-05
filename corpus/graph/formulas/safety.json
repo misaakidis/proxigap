@@ -1,4 +1,33 @@
 {
+ "M.anomaly_depth": {
+  "area": "safety",
+  "expr": "the anomaly's depth for the degree-k cocycle is 2^{v_2(k-1)} - 2,  a unit exactly at k = 3 mod 4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "measured on the generator patterns; harness o026ak",
+  "kind": "EQUATION",
+  "payoff": "says why the CUBE is the hard case: k = 3 is exactly where the anomaly is a unit",
+  "provenance": [
+   {
+    "anchor": "anomaly's depth for the degree-",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "gamma": "O.crossing_carry",
+   "k": {
+    "range": "the cocycle degree",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "measured through h = 512 on every generator pattern; harness o026ak"
+ },
  "M.antipodal_carry_equation": {
   "area": "safety",
   "expr": "with pbar = w^{n-v} q the carry equation is  sigma_3(q) = q + q^2,   a LINEAR kernel Q_v = W_v * R_{v/2}^{sigma_3}",
@@ -24,6 +53,33 @@
    "gamma": "O.crossing_carry"
   },
   "verified_how": "sections 47-48, 50; harness o026ar_bare_pair_branch.py"
+ },
+ "M.antipodal_phase_conditions": {
+  "area": "safety",
+  "expr": "phase  <=>  (fold) F(pbar)*cbar_1 = cbar_3   AND   (carry) c(pbar) + pbar*cbar_2 + cbar_3 + wrap(F(ptilde)c_1) + wrap(c_3) = 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "S = P | C on the antipodal branch: fibres over Pbar plus a core that is the law pair {r, r+d}, or the law pair plus one quarter-turn pair {s, s + h/4}. For a bare pair c(pbar) = x^{2r+d} pbar + x^r F(pbar)/w^{n-v}",
+  "kind": "EQUATION",
+  "payoff": "the two equations that enumerate the antipodal branch by digit-lifting: 416/416 at h = 32, and 4672 members at h = 64 of which 2560 are new beyond every previously known family",
+  "provenance": [
+   {
+    "anchor": "`S = P ⊔ C`, fibres over `P̄` plus a core that is the law pair",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S": "O.T",
+   "e_j": "O.e_j",
+   "gamma": "O.crossing_carry"
+  },
+  "verified_how": "section 42, proved; the decomposition into pair and pair+quarter is [M]. Harness o026al_antipodal_kernel.py"
  },
  "M.binomial_ladder": {
   "area": "safety",
@@ -84,6 +140,58 @@
   },
   "verified_how": "sections 46-47; harness o026aq_structure_proof.py"
  },
+ "M.born_bound_measured": {
+  "area": "safety",
+  "expr": "d* <= 5 on every mixed-parity (non-lift) member",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "measured, not proved in this form: 576/576 at h = 32 and 2852/2852 mixed members of the h = 64 families. On the measured habitat d* = 2^j d*(core) with d*(core) in {0,1,3,4,5}, so d* <= 5h/16",
+  "kind": "INEQUALITY",
+  "payoff": "safety(3) at every conductor follows from the born bound at every conductor -- and digits < 8 are the z-digits of the block fold to conductor 8, so the kill of a born member is decided there, in digits 4 and 5 at the latest",
+  "provenance": [
+   {
+    "anchor": "every **mixed-parity** (non-lift) member has **`d* ≤ 5`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "S": "O.T",
+   "d_star": "O.escape_depth"
+  },
+  "verified_how": "exhaustive at h = 32 and on the h = 64 families; the deep and bare-pair branches were later PROVED separately"
+ },
+ "M.chebyshev_failure": {
+  "area": "safety",
+  "expr": "phase = the failure of Chebyshev's T_3 for a sum, mod 4;   dark = the same, mod 8",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "at every conductor; this is the triple-angle reading of the phase condition",
+  "kind": "EQUATION",
+  "payoff": "names the safety question in classical terms -- how badly a Chebyshev polynomial fails on a sum of roots of unity",
+  "provenance": [
+   {
+    "anchor": "phase is the failure of Chebyshev's `T₃` for a sum mod 4, dark mod 8",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "section 43, proved; harness experiments/o026am_two_rung_law.py"
+ },
  "M.circle_carry": {
   "area": "safety",
   "expr": "gamma(1 + W'*delta) = beta_1 + W'*beta_2 + delta^2 + sigma_3(delta) + W'*(delta^3 + sigma_3(delta))",
@@ -111,6 +219,35 @@
    "gamma": "O.crossing_carry"
   },
   "verified_how": "section 46, in closed form; harness o026aq_structure_proof.py"
+ },
+ "M.cocycle_ratio": {
+  "area": "safety",
+  "expr": "r(f) = c(f)/f = F(f)*(1 + f^{sigma_3 - 3}),  c(f) = f^3 + sigma_3(f);   sigma_3 - 3 kills x and sends 1 + w^k to 1 + delta_k with delta_k = x^{(k+1)/2} w^{k+1}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "f a unit. Universality lemma: with a unique minimal term, r(f) = x^{v/2} w^v mod w^{v+2}",
+  "kind": "IDENTITY",
+  "payoff": "reads the depth of a record off its leading term, with no computation",
+  "provenance": [
+   {
+    "anchor": "`r(f) = c(f)/f = F(f)(1 + f^{σ₃−3})`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "gamma": "O.crossing_carry",
+   "r": {
+    "range": "the cocycle ratio on units of R_h",
+    "role": "map"
+   }
+  },
+  "verified_how": "section 39; harness experiments/o026ag_cocycle_ratio.py"
  },
  "M.corner_law": {
   "area": "safety",
@@ -417,6 +554,35 @@
   },
   "verified_how": "three lines over Z, plus a second archimedean proof at section 75; harness o026bk_fulllike_safety.py"
  },
+ "M.generator_carries": {
+  "area": "safety",
+  "expr": "gamma(g_i) = F^i(x/(1 + w + w^2)),    gamma(c_n) = 1 + w^2 + w^4  mod w^6",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "every generator carry is a UNIT; the survivor modulo the Jacobian is w^3 + w^5, the odd digits of the dense end's carry x/(1+x+x^2) = x w / sigma_3(w)",
+  "kind": "IDENTITY",
+  "payoff": "the mechanism behind the deep-branch born bound: a unit carry cannot be cancelled by the lift freedom",
+  "provenance": [
+   {
+    "anchor": "`γ(g_i) = F^i(x/(1+w+w²))`, `γ(c_n) = 1 + w² + w⁴ \\pmod{w⁶}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "K_n": {
+    "range": "the kernel",
+    "role": "module"
+   },
+   "gamma": "O.crossing_carry"
+  },
+  "verified_how": "section 41, proved; harness o026aj_kernel_generators.py"
+ },
  "M.growth_inequality": {
   "area": "safety",
   "expr": "F(c)^3 <= 3*F(c)*|P(c)| + 2*F(3c)   at every odd c,   F(c) = |f(omega^c)|,  P(c) = Phat(c mod h) on the shadow S = T mod h",
@@ -507,6 +673,66 @@
   },
   "verified_how": "section 70(d), stated with its two-clause consequence; harness o026bh_teichmuller_avoidance.py"
  },
+ "M.kernel_generators": {
+  "area": "safety",
+  "expr": "K_n = < x,  1 + e_1(2^i Z/n)  (i <= m-2),  F^j(c_{n/2^j})  (j <= m-4) >,   c_n = x^3 + w^{n-6} = {3} | 8Z/n | (8Z/n + 2)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "membership proved; generation measured to n = 128",
+  "kind": "IDENTITY",
+  "payoff": "an explicit generating set, so the deep branch's born bound reduces to a finite table on the generators",
+  "provenance": [
+   {
+    "anchor": "`K_n = ⟨x,\\ 1 + e₁(2^iℤ/n)\\ (i ≤ m−2),\\ F^j(c_{n/2^j})\\ (j ≤ m−4)⟩`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "K_n": {
+    "range": "ker(sigma_3 - 3) on the units of R_n",
+    "role": "module"
+   }
+  },
+  "verified_how": "section 41; membership [P], generation [M] to n = 128. Harness o026aj_kernel_generators.py"
+ },
+ "M.kill_depth": {
+  "area": "safety",
+  "canonical": true,
+  "expr": "kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  so  d*(S) = max_b kd(b) = max{d : t in im A + (z^d)}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "S a shadow, b a sign word. Because F is affine in b, the escape depth is EXACT LINEAR ALGEBRA -- the same as S050's class depth. Safety(3) is d* < h on every member",
+  "kind": "DEFINITION",
+  "payoff": "turns the safety question into a rank computation: the born bound is 't avoids im A + (z^6)', which a machine can check per shape",
+  "provenance": [
+   {
+    "anchor": "the **kill depth** is `kd(b) = v(e₃(U_b)) − h =",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S": "O.T",
+   "b": {
+    "range": "F_2^{|S|}",
+    "role": "sign word"
+   },
+   "d_star": "O.escape_depth",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "harness experiments/o026_radial_escape.py; reproduces d* on the whole census"
+ },
  "M.kill_is_a_carry": {
   "area": "safety",
   "expr": "t_0 = kappa_A + kappa_B,   t_1 = kappa_B",
@@ -595,6 +821,33 @@
    }
   },
   "verified_how": "finite F9 check and an induction; harness o026bi_teichmuller_refuted.py"
+ },
+ "M.lift_doubling": {
+  "area": "safety",
+  "canonical": true,
+  "expr": "d*(2S) = d*(2S+1) = 2*d*(S),   word by word",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the lift is the SAME element e_3 read in the totally ramified quadratic extension Q_2(zeta_{4h})/Q_2(zeta_{2h}) -- one line, no computation",
+  "kind": "IDENTITY",
+  "payoff": "reduces every lift family to the octave below, so a census at one conductor settles all its lifts; 80/80 at 16 to 32, 1312/1312 at 32 to 64",
+  "provenance": [
+   {
+    "anchor": "`d*(2S) = d*(2S{+}1) = 2\\,d*(S)`, word by word",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S": "O.T",
+   "d_star": "O.escape_depth"
+  },
+  "verified_how": "proved in one line; checked word by word at two octaves"
  },
  "M.lift_operator_kernel": {
   "area": "safety",
@@ -960,6 +1213,60 @@
   },
   "verified_how": "section 79, four lines from the pair equations and Newton in each half"
  },
+ "M.odd_halves_theorem": {
+  "area": "safety",
+  "expr": "both parity halves odd is impossible unless both cocycle depths sit at an exceptional depth >= 12 after a cancellation;  hence |S_odd| is even outside that case",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "from the cocycle ratio and its universality lemma. These are the first two digits of the antipodal law",
+  "kind": "EQUATION",
+  "payoff": "rules out the odd-odd stratum except at a finite list of exceptional depths",
+  "provenance": [
+   {
+    "anchor": "Odd-halves theorem: both parity halves odd is impossible",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S": "O.T",
+   "r": {
+    "range": "the cocycle ratio",
+    "role": "map"
+   }
+  },
+  "verified_how": "section 39; harness o026ag_cocycle_ratio.py"
+ },
+ "M.odd_shallow_gaps": {
+  "area": "safety",
+  "expr": "no image element has valuation 0, 1, 3, 5 or 7",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "4828/4828 -- S053/S079's odd-depth law read at conductor 8. Below 6 the image's lead depths are contained in {2,4}, so the born statement is a rank-<=2 system in six digits",
+  "kind": "EQUATION",
+  "payoff": "collapses the born bound to a rank-2 system in six digits, which is what makes it finite",
+  "provenance": [
+   {
+    "anchor": "no image element has valuation `0, 1, 3, 5, 7`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "d_star": "O.escape_depth"
+  },
+  "verified_how": "4828 of 4828 on the census; harness o026_radial_escape.py"
+ },
  "M.pair_equations": {
   "area": "safety",
   "expr": "(i) e_3(A) = -y*a*e_2(B);   (ii) e_2(A)*b = -y*e_3(B),   a = e_1(A), b = e_1(B), y = zeta^2",
@@ -1124,6 +1431,62 @@
   },
   "verified_how": "section 61; at 7, 17, 31 and 97 the zeros come at the random rate, at 3 they do not. Harness o026ba_prime_choice.py"
  },
+ "M.primitive_lifted_dichotomy": {
+  "area": "safety",
+  "expr": "the two-rung survivors at v = 8 are exactly the Frobenius-lifted R; primitive R (not in a coset of 2Z/v) die within six digits",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "at v = 8, h = 64: two rungs leave 192 three-pair patterns alive and the third rung finds no member, so the antipodal law there follows from three rungs",
+  "kind": "EQUATION",
+  "payoff": "gives the inductive shape of a proof of the antipodal law: a six-digit two-rung kill for primitive R, and Frobenius descent for lifted R",
+  "provenance": [
+   {
+    "anchor": "Primitive/lifted dichotomy",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "R": {
+    "range": "a unit set of odd classes",
+    "role": "index set"
+   },
+   "S": "O.T"
+  },
+  "verified_how": "section 44; the third rung solves over 21 R x 4096 section cores at h = 64 and finds nothing. Harnesses o026an_third_rung.py, o026ao_primitive_kill.py"
+ },
+ "M.pure_fibre_dichotomy": {
+  "area": "safety",
+  "expr": "v(e_1(S)) = h/2   <=>   S is a pure fibre set Pbar | (Pbar + h/2);   otherwise v(e_1) < h/2, the antipodal-law regime",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the structural dichotomy of section 40; every deep member measured is pure-fibre",
+  "kind": "EQUATION",
+  "payoff": "splits the whole census into exactly two branches, deep and antipodal, each closed by its own argument",
+  "provenance": [
+   {
+    "anchor": "`v(e₁(S)) = h/2` ⟺ `S` is a pure fibre set",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "O_stratum": "O.stratum",
+   "S": "O.T",
+   "e_1": "O.e_j"
+  },
+  "verified_how": "section 40, proved; harness experiments/o026ah_pure_fibre_kernel.py"
+ },
  "M.quarter_fold": {
   "area": "safety",
   "expr": "over F_3:  x^h + 1 = (x^{h/2} + x^{h/4} - 1)(x^{h/2} - x^{h/4} - 1),   so p_3-membership is a QUARTER-fold with weights (1,0,1,-1) and (0,1,-1,-1)",
@@ -1152,6 +1515,36 @@
    }
   },
   "verified_how": "section 65; harness o026bc_quarter_fold.py"
+ },
+ "M.rung_law_linear": {
+  "area": "safety",
+  "expr": "at the first odd rung the odd classes are fibres over a unit set R; the next rung sees a section of them as core, and its rung law is (fold) plus a carry equation LINEAR in the new representatives",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the two-rung setup at v = 4; linearity in the new representatives is what makes each rung solvable",
+  "kind": "EQUATION",
+  "payoff": "turns the antipodal law into a finite tower of linear solves, one per rung",
+  "provenance": [
+   {
+    "anchor": "its rung law is (fold) plus a carry equation *linear* in the new representatives",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "O_circle": "O.circle",
+   "R": {
+    "range": "a unit set of odd classes",
+    "role": "index set"
+   },
+   "S": "O.T"
+  },
+  "verified_how": "section 43, proved; harness o026am_two_rung_law.py"
  },
  "M.rung_split": {
   "area": "safety",
@@ -1358,6 +1751,12 @@
     "commit": "1495f5f",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   },
+   {
+    "anchor": "`K_N = \\{x^t(1 + Wδ) : δ ∈ R_n^{σ₃}\\}`, `W = 1 + x^n`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1557,6 +1956,12 @@
     "commit": "1495f5f",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
+   },
+   {
+    "anchor": "`e₃(T) = (1−i)(σ₃(μ) − μ³)/3`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "THE_BOOLEAN_CHART.md"
    }
   ],
   "read_depth": "NOTE",

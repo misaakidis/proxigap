@@ -1782,3 +1782,60 @@ written; superseded by §79, which completes the chain by a route none of the la
 was pursuing.
 
 **Batch bound:** commits — 10, ended at the §46 seam.
+
+---
+
+# BATCH 25 — gap backfill 5/29: O026 §§39–45, the kernel and the rung tower
+
+*Cursor `9f7809ec` → `25a664e1`, 13 commits. Source: `THE_BOOLEAN_CHART.md` §16
+@ `c426586` — the O lane's **canonical** document, declared so at `ecf1c9a0` and
+rewritten at `30aa4173` "to state only what stands".*
+
+## A source decision, recorded because it changes what the batch is
+
+§§39–45 have no synthesis note. They do have the chart, which is the lane's
+canonical document at HEAD and already carries its own corrections inline (§18's
+retraction of L1 appears there struck through, in place). Reading it satisfies
+Gate 0 — it is a note blob, not a commit message — and Gate 2 exactly, since it
+*is* the current understanding. Anchors resolve at `c426586`; where a statement
+originates in a specific section the harness name identifies it.
+
+## Banked
+
+`M.kill_depth` — the definition the whole safety half turns on: `kd(b) =
+v(e₃(U_b)) − h` and, because `F(b) = A·b + t` is **affine in the sign word**,
+`d*(S) = max{d : t ∈ im A + (z^d)}` is exact linear algebra. `M.lift_doubling`
+(`d*(2S) = 2 d*(S)`, one line — the lift is the same element in a totally
+ramified quadratic extension). `M.born_bound_measured`, `M.odd_shallow_gaps`
+(no image element has valuation 0,1,3,5,7, so the born statement is a rank-≤2
+system in six digits).
+
+Then the branch structure: `M.pure_fibre_dichotomy` (the census splits in two,
+exactly), `M.kernel_generators`, `M.generator_carries` (**every generator carry
+is a unit** — the mechanism behind the deep-branch bound), `M.anomaly_depth`,
+`M.antipodal_phase_conditions`, `M.cocycle_ratio` + `M.odd_halves_theorem`,
+`M.chebyshev_failure` (phase *is* the failure of Chebyshev's `T₃` mod 4),
+`M.rung_law_linear`, `M.primitive_lifted_dichotomy`.
+
+## The first real contradiction of the gap, quarantined
+
+**`|K| = n³/16` (§40) against `|K| = n³/2` (§§45–46).** A factor of 8, inside one
+arc, both stated without noticing. §40's is `ker(σ₃−3)` on the *units of* `R_n`
+and `[M]`; §45's is the pure-fibre *representative sets* and comes with a closed
+form. They may be the same object under different normalisation — units versus
+representatives modulo rotation, or an `N`/`n` convention — or two kernels
+sharing a letter.
+
+Not resolved, because I cannot source the resolution: it needs
+`o026ah_pure_fibre_kernel.py` read against `o026ap_kernel_structure.py`, and the
+corpus does not re-run computations. Quarantined with exactly that question. This
+is the case PLAN Part III is built around, and guessing "probably a
+normalisation" is what would have made it a confident wrong row.
+
+## Two attestations, no new nodes
+
+§40's quarter-spine identity `e₃(T) = (1−i)(σ₃μ − μ³)/3` is `M.triple_angle`,
+banked last batch from §53; §45's kernel description is `M.structure_theorem`,
+banked from §46. Both got provenance tuples rather than second nodes.
+
+**Batch bound:** commits — 13, ended at the §39 seam.

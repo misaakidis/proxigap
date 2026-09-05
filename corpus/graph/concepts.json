@@ -63,6 +63,14 @@
   "gloss": "the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box",
   "name": "certifying absence"
  },
+ "C.chebyshev_failure": {
+  "gloss": "phase is exactly the failure of the triple-angle identity T_3 for a sum, mod 4, and darkness the same mod 8 -- so the safety question is a statement about how badly a Chebyshev polynomial fails on a sum of roots of unity",
+  "name": "phase as the failure of Chebyshev T_3"
+ },
+ "C.cocycle_ratio": {
+  "gloss": "for a unit f, r(f) = F(f)(1 + f^{sigma_3 - 3}); sigma_3 - 3 kills x and sends 1 + w^k to 1 + delta_k, so with a unique minimal term r(f) is x^{v/2} w^v to two digits -- a universality lemma that reads the depth of a record off its leading term",
+  "name": "the cocycle ratio r(f) = c(f)/f"
+ },
  "C.coinvariants": {
   "gloss": "R_n/Im(1 + sigma_3) is F_2 on the circles, and the map pi is weight parity on each circle; because the orbits are independent coordinates, windings never cancel across circles",
   "name": "circle coinvariants"

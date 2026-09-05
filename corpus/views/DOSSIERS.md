@@ -176,17 +176,21 @@
 
 - **of** ['configuration'] → a subset of mu_n of size m = n - s; its elements are DOMAIN POINTS
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **45 live · 3 closed · 48 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
+- **55 live · 3 closed · 55 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.antipodal_law_is_a_three_rung_theorem | At v = 8 and h = 64 the antipodal law follows from three rungs of the fold-and-carry equations, each linear in the new representatives -- so the law is a finite tower of linear solves rather than a census. | MEASURED | LIVE | NOTE |
 | K.coding.fifth_family_agrees_across_classifications | The misaligned members at h = 64 ARE the fifth family found by the parity classification: two independent routes -- the parity classification and the antipodal fold -- agree on the one object born at that conductor. | MEASURED | LIVE | NOTE |
 | K.coding.two_coordinate_systems_are_one_equation | The corpus's two coordinate systems -- parity halves and the antipodal fold -- are one equation: the fold equation is Newton's identity for the core, and its odd part is exactly the proportionality of the core's parity halves. | PROVED | LIVE | NOTE |
+| M.antipodal_phase_conditions | phase  <=>  (fold) F(pbar)*cbar_1 = cbar_3   AND   (carry) c(pbar) + pbar*cbar_2 + cbar_3 + wrap(F(ptilde)c_1) + wrap(c_3) = 0 | PROVED | LIVE | NOTE |
 | M.balance | sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0 | PROVED | LIVE | NOTE |
 | M.block2 | e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4 | PROVED | LIVE | NOTE |
+| M.born_bound_measured | d* <= 5 on every mixed-parity (non-lift) member | MEASURED | LIVE | NOTE |
 | M.carry_formula | e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2 | PROVED | LIVE | COMMIT |
+| M.chebyshev_failure | phase = the failure of Chebyshev's T_3 for a sum, mod 4;   dark = the same, mod 8 | PROVED | LIVE | NOTE |
 | M.corner_law | leaves of size 1, 2 and 4 give 3-units;  the 3-adic law holds on every word of mass 6 and 10 | PROVED | LIVE | NOTE |
 | M.deep_branch_criterion | e_3(S) in p_3  <=>  G^q = G mod p_3^2  <=>  e_3(G) = e_1(G) e_2(G),   with e_1(S) = (1+i)G and (1+i)^{q-1} = -2 mod 9 | PROVED | LIVE | NOTE |
 | M.digital_theorem | e_j(T) = C(m, j) mod q, for EVERY T | PROVED | LIVE | NOTE |
@@ -201,9 +205,11 @@
 | M.half_line_theorem | e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T | PROVED | LIVE | COMMIT |
 | M.halves_ge_3 | \\|A\\| >= 3  and  \\|B\\| >= 3,   for an exact zero at rung 3 | PROVED | LIVE | NOTE |
 | M.inverse_set_identity | e_{m-i}(T) = e_m(T) * e_i(T^{-1}) | PROVED | LIVE | COMMIT |
+| M.kill_depth | kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  so  d*(S) = max_b kd(b) = max{d : t in im A + (z^d)} | PROVED | LIVE | NOTE |
 | M.ladder_levels | e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t | PROVED | LIVE | COMMIT |
 | M.leaf_decomposition | e_3(T) = sum_{j < h/4} zeta^j * C_j,    phase  <=>  every C_j is even | PROVED | LIVE | NOTE |
 | M.leaf_theorems | a quarter-lift occupying at most three residue classes mod h/4 is never Teichmuller | PROVED | LIVE | NOTE |
+| M.lift_doubling | d*(2S) = d*(2S+1) = 2*d*(S),   word by word | PROVED | LIVE | NOTE |
 | M.mass_bound | n <= 2 + 3*sqrt(delta),   equivalently (n-2)^2 <= 9*delta;   and since delta <= n,  n <= 12 | PROVED | LIVE | NOTE |
 | M.mass_is_6_or_10 | n in {6, 10} | PROVED | LIVE | NOTE |
 | M.mass_law_mod4 | mass = 2 mod 4;   \\|A\\| = \\|B\\| mod 2;   Etilde a unit;   alpha + beta odd | PROVED | LIVE | NOTE |
@@ -211,14 +217,18 @@
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE | NOTE |
 | M.newton_e3_criterion | e_3(T) = 0  <=>  2*sigma_3(f) = f*(3*p_2 - f^2),   f = e_1(T) | PROVED | LIVE | NOTE |
 | M.norm_vanishing | e(x) e(-x) = P(x^2) | PROVED | LIVE | COMMIT |
+| M.odd_halves_theorem | both parity halves odd is impossible unless both cocycle depths sit at an exceptional depth >= 12 after a cancellation;  hence \\|S_odd\\| is even outside that case | PROVED | LIVE | NOTE |
 | M.one_surviving_term | e_63(T) = +- h_63(T) mod 2 at the prize instance | PROVED | LIVE | COMMIT |
 | M.pair_equations | (i) e_3(A) = -y*a*e_2(B);   (ii) e_2(A)*b = -y*e_3(B),   a = e_1(A), b = e_1(B), y = zeta^2 | PROVED | LIVE | NOTE |
 | M.pair_quarter_affine | e_3(S) = e_3(S_0) + W * z^2 * cbar_1 * F(delta)     -- exactly affine | PROVED | LIVE | NOTE |
 | M.parseval_hierarchy | sum_{c odd mod 2h} \\|p_{2^a}(c)\\|^2 = (h/2)*D_a,   D_a = sum_u (m_a(u) - m_a(u + N_a/2))^2,  N_a = 2h/2^a;   D_0 = 2n,  D_1 = 2*delta | PROVED | LIVE | NOTE |
 | M.peeling | e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F) | PROVED | LIVE | COMMIT |
 | M.prime_choice_principle | safety(3)  <=  no phase word vanishes at ONE fixed prime ideal | PROVED | LIVE | NOTE |
+| M.primitive_lifted_dichotomy | the two-rung survivors at v = 8 are exactly the Frobenius-lifted R; primitive R (not in a coset of 2Z/v) die within six digits | MEASURED | LIVE | NOTE |
+| M.pure_fibre_dichotomy | v(e_1(S)) = h/2   <=>   S is a pure fibre set Pbar \\| (Pbar + h/2);   otherwise v(e_1) < h/2, the antipodal-law regime | PROVED | LIVE | NOTE |
 | M.quarter_fold | over F_3:  x^h + 1 = (x^{h/2} + x^{h/4} - 1)(x^{h/2} - x^{h/4} - 1),   so p_3-membership is a QUARTER-fold with weights (1,0,1,-1) and (0,1,-1,-1) | PROVED | LIVE | NOTE |
 | M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE | COMMIT |
+| M.rung_law_linear | at the first odd rung the odd classes are fibres over a unit set R; the next rung sees a section of them as core, and its rung law is (fold) plus a carry equation LINEAR in the new representatives | PROVED | LIVE | NOTE |
 | M.rung_split | e_j(T) = (E_j) + zeta*(O_j),   T = 2A \\| (2B+1),  y = zeta^2;  (E_j) = sum_{r = j mod 2} y^{(j-r)/2} e_r(A) e_{j-r}(B),  (O_j) = sum_{r != j mod 2} y^{(j-r-1)/2} e_r(A) e_{j-r}(B) | PROVED | LIVE | NOTE |
 | M.safety2 | e_2(T) != 0   for every T with \\|T\\| >= 2 | PROVED | LIVE | NOTE |
 | M.safety3 | e_3(T) != 0   for every pair-free T subset Z/2h with \\|T\\| >= 3,  h = 2^m >= 4 | PROVED | LIVE | NOTE |
@@ -288,6 +298,13 @@
 | M.antipodal_carry_equation | M.pair_quarter_affine | C.coinvariants | LIVE | the linear kernel makes the family's equation exactly affine |
 | M.newton_for_the_core | M.split_identity | C.angular_radial | LIVE | the odd part of Newton for the core IS the proportionality of the parity halves |
 | M.triple_angle | M.deep_branch_criterion | C.frobenius | LIVE | the triple-angle identity is what turns the deep branch into a statement about the Frobenius carry |
+| M.kill_depth | M.born_bound_measured | C.coinvariants | LIVE | the escape depth is exact linear algebra, so the born bound is a rank condition |
+| M.kill_depth+M.odd_shallow_gaps | M.lift_plane_V6 | C.coinvariants | LIVE | the image's lead depths lie in {2,4}, which is the plane V_6 |
+| M.cocycle_ratio | M.odd_halves_theorem | C.cocycle_ratio | LIVE | the universality lemma pins the depth of each half's record |
+| M.pure_fibre_dichotomy | M.structure_theorem | C.coinvariants | LIVE | the deep branch is exactly the pure-fibre sets, whose representatives form the kernel |
+| M.chebyshev_failure | M.rung_law_linear | C.chebyshev_failure | LIVE | the triple-angle reading is what makes each rung's carry equation linear |
+| M.rung_law_linear | M.primitive_lifted_dichotomy | C.frobenius | LIVE | two linear rungs leave only the Frobenius-lifted patterns; the third kills those |
+| M.lift_doubling | M.born_bound_measured | C.frobenius | LIVE | lift doubling is why the born bound need only be checked on mixed-parity members |
 
 **Open questions**
 
@@ -399,7 +416,7 @@
 - **NOT** NOT the cells (antipodal pairs) and NOT the leaves -- a circle is a Galois orbit under multiplication by 3, the ANGULAR direction, where a cell is radial
 - definition: `FORMAL` at `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 - kin: O.T, O.stratum — separation: circles partition Z/n by the angular (Galois) action; cells pair x with -x, which is radial
-- **4 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **5 live · 0 closed · 7 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -409,6 +426,7 @@
 | M.born_bound_deep | d* <= 5 on every mixed deep member;  d* <= 1 with one odd circle;  spectrum {0,1,3,4,5}  (2 is impossible by the shape of V_6) | PROVED | LIVE | NOTE |
 | M.crossing_is_odd | crossing count of a lifted circle = sum of its representatives over n/4 = 2^{M-3} -+ 1,  ODD | PROVED | LIVE | NOTE |
 | M.lift_plane_V6 | the lift freedom mod w^6 is the fixed plane V_6 = <w^2 + w^3, w^4>;   digits 1 and 5 read the two odd circles:  (gamma_1, gamma_5) = (a_+ + a_-, a_-) | PROVED | LIVE | NOTE |
+| M.rung_law_linear | at the first odd rung the odd classes are fibres over a unit set R; the next rung sees a section of them as core, and its rung law is (fold) plus a carry equation LINEAR in the new representatives | PROVED | LIVE | NOTE |
 
 **Derivation steps**
 
@@ -417,8 +435,12 @@
 | M.circle_carry+M.crossing_is_odd | M.structure_theorem | C.coinvariants, C.holonomy | LIVE | a lift is c-null iff pi(gamma) = 0, and the crossing count is odd on the invariant circles |
 | M.structure_theorem+M.lift_plane_V6 | M.born_bound_deep | C.holonomy, C.coinvariants | LIVE | digits 1 and 5 read the two odd circles and the lift plane V_6 cannot reach them |
 | M.antipodal_carry_equation | M.pair_quarter_affine | C.coinvariants | LIVE | the linear kernel makes the family's equation exactly affine |
+| M.kill_depth+M.odd_shallow_gaps | M.lift_plane_V6 | C.coinvariants | LIVE | the image's lead depths lie in {2,4}, which is the plane V_6 |
+| M.kernel_generators+M.generator_carries | M.born_bound_deep | C.coinvariants, C.holonomy | LIVE | every generator carry is a unit, so the escape class depends only on a finite type |
+| M.chebyshev_failure | M.rung_law_linear | C.chebyshev_failure | LIVE | the triple-angle reading is what makes each rung's carry equation linear |
+| M.rung_law_linear | M.primitive_lifted_dichotomy | C.frobenius | LIVE | two linear rungs leave only the Frobenius-lifted patterns; the third kills those |
 
-**Not read yet** — 1460 mention(s) of 'circles -- the <3>-orbits of Z/n', 'circle' across 392 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1451 mention(s) of 'circles -- the <3>-orbits of Z/n', 'circle' across 391 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -519,16 +541,20 @@
 - **NOT** NOT the Frobenius carry w at the prime 3 -- gamma is 2-adic and lives in the fold's square-zero extension; w is the deviation of e_3 from f^3/2 at 3
 - definition: `FORMAL` at `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 - kin: O.circle, O.kill_target — separation: gamma is the 2-adic crossing carry; the Witt cocycle w is the 3-adic Frobenius carry
-- **5 live · 0 closed · 4 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **9 live · 0 closed · 7 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| M.anomaly_depth | the anomaly's depth for the degree-k cocycle is 2^{v_2(k-1)} - 2,  a unit exactly at k = 3 mod 4 | MEASURED | LIVE | NOTE |
 | M.antipodal_carry_equation | with pbar = w^{n-v} q the carry equation is  sigma_3(q) = q + q^2,   a LINEAR kernel Q_v = W_v * R_{v/2}^{sigma_3} | PROVED | LIVE | NOTE |
+| M.antipodal_phase_conditions | phase  <=>  (fold) F(pbar)*cbar_1 = cbar_3   AND   (carry) c(pbar) + pbar*cbar_2 + cbar_3 + wrap(F(ptilde)c_1) + wrap(c_3) = 0 | PROVED | LIVE | NOTE |
 | M.circle_carry | gamma(1 + W'*delta) = beta_1 + W'*beta_2 + delta^2 + sigma_3(delta) + W'*(delta^3 + sigma_3(delta)) | PROVED | LIVE | NOTE |
+| M.cocycle_ratio | r(f) = c(f)/f = F(f)*(1 + f^{sigma_3 - 3}),  c(f) = f^3 + sigma_3(f);   sigma_3 - 3 kills x and sends 1 + w^k to 1 + delta_k with delta_k = x^{(k+1)/2} w^{k+1} | PROVED | LIVE | NOTE |
 | M.crossing_is_odd | crossing count of a lifted circle = sum of its representatives over n/4 = 2^{M-3} -+ 1,  ODD | PROVED | LIVE | NOTE |
 | M.fold_square_zero | R_{2n} = R_n[W]/(W^2),  W = 1 + x^n = w^n;   c(s(g) + W*eps) = W*(gamma(g) + g^2*eps + sigma_3(eps)) | PROVED | LIVE | NOTE |
+| M.generator_carries | gamma(g_i) = F^i(x/(1 + w + w^2)),    gamma(c_n) = 1 + w^2 + w^4  mod w^6 | PROVED | LIVE | NOTE |
 | M.lift_plane_V6 | the lift freedom mod w^6 is the fixed plane V_6 = <w^2 + w^3, w^4>;   digits 1 and 5 read the two odd circles:  (gamma_1, gamma_5) = (a_+ + a_-, a_-) | PROVED | LIVE | NOTE |
 
 **Derivation steps**
@@ -539,6 +565,9 @@
 | M.circle_carry+M.crossing_is_odd | M.structure_theorem | C.coinvariants, C.holonomy | LIVE | a lift is c-null iff pi(gamma) = 0, and the crossing count is odd on the invariant circles |
 | M.structure_theorem+M.lift_plane_V6 | M.born_bound_deep | C.holonomy, C.coinvariants | LIVE | digits 1 and 5 read the two odd circles and the lift plane V_6 cannot reach them |
 | M.antipodal_carry_equation | M.pair_quarter_affine | C.coinvariants | LIVE | the linear kernel makes the family's equation exactly affine |
+| M.kill_depth+M.odd_shallow_gaps | M.lift_plane_V6 | C.coinvariants | LIVE | the image's lead depths lie in {2,4}, which is the plane V_6 |
+| M.cocycle_ratio | M.odd_halves_theorem | C.cocycle_ratio | LIVE | the universality lemma pins the depth of each half's record |
+| M.kernel_generators+M.generator_carries | M.born_bound_deep | C.coinvariants, C.holonomy | LIVE | every generator carry is a unit, so the escape class depends only on a finite type |
 
 **Not read yet** — 3 mention(s) of 'crossing carry gamma(g)', 'crossing carry', 'crossing_carry' across 1 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -854,7 +883,7 @@
 
 - **of** ['T', 'j'] → a ring element of Z[zeta_n]; its vanishing defines the family
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **45 live · 1 closed · 44 step(s) · 0 bridge(s) · 2 review(s) · 2 question(s)**
+- **49 live · 1 closed · 48 step(s) · 0 bridge(s) · 2 review(s) · 2 question(s)**
 
 **Live**
 
@@ -862,11 +891,13 @@
 |---|---|---|---|---|
 | K.combinatorics.416A_is_lam_leung | The even-pencil kill is Lam-Leung: e_j(T) is a sum of C(m,j) roots of unity of order 2^k, and the prime-power structure theorem gives the exact counting identity N_s = N_{s+n/2}. That is pair-free support stated with no q at all. | PROVED | LIVE | COMMIT |
 | K.padic.mod_2_is_the_condition_not_an_approximation | The rung-a condition IS 'e_j = 0 mod 2' in Z[zeta_{2^a}], because v(2) = 2^{a-1} is exactly the demanded valuation. Working mod 2 is not a leading-order approximation — it is the condition, and everything derived at that precision is an identity. | PROVED | LIVE | COMMIT |
+| M.antipodal_phase_conditions | phase  <=>  (fold) F(pbar)*cbar_1 = cbar_3   AND   (carry) c(pbar) + pbar*cbar_2 + cbar_3 + wrap(F(ptilde)c_1) + wrap(c_3) = 0 | PROVED | LIVE | NOTE |
 | M.balance | sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0 | PROVED | LIVE | NOTE |
 | M.binomial_ladder | #terms(odd-r equation) = min(ceil(p/2), ceil(j/2)),   #terms(even-r equation) = min(floor(p/2)+1, floor(j/2)+1),   p = \\|A\\| | PROVED | LIVE | NOTE |
 | M.block2 | e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4 | PROVED | LIVE | NOTE |
 | M.carry_formula | e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2 | PROVED | LIVE | COMMIT |
 | M.census_map | #{bad gamma} = \\|Phi(F_j)\\|, Phi(T) = (-1)^j e_{j+1}(T) | PROVED | LIVE | NOTE |
+| M.chebyshev_failure | phase = the failure of Chebyshev's T_3 for a sum, mod 4;   dark = the same, mod 8 | PROVED | LIVE | NOTE |
 | M.deep_branch_criterion | e_3(S) in p_3  <=>  G^q = G mod p_3^2  <=>  e_3(G) = e_1(G) e_2(G),   with e_1(S) = (1+i)G and (1+i)^{q-1} = -2 mod 9 | PROVED | LIVE | NOTE |
 | M.digit1_law | digit_0(e_k(X)) = C(m,k)   and   digit_1(e_k(X)) = C(m-1,k-1)*x_o,   for a set X of size m with x_o odd elements | PROVED | LIVE | NOTE |
 | M.digital_theorem | e_j(T) = C(m, j) mod q, for EVERY T | PROVED | LIVE | NOTE |
@@ -880,6 +911,7 @@
 | M.half_line_theorem | e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T | PROVED | LIVE | COMMIT |
 | M.halves_ge_3 | \\|A\\| >= 3  and  \\|B\\| >= 3,   for an exact zero at rung 3 | PROVED | LIVE | NOTE |
 | M.inverse_set_identity | e_{m-i}(T) = e_m(T) * e_i(T^{-1}) | PROVED | LIVE | COMMIT |
+| M.kill_depth | kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  so  d*(S) = max_b kd(b) = max{d : t in im A + (z^d)} | PROVED | LIVE | NOTE |
 | M.ladder_levels | e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t | PROVED | LIVE | COMMIT |
 | M.leaf_decomposition | e_3(T) = sum_{j < h/4} zeta^j * C_j,    phase  <=>  every C_j is even | PROVED | LIVE | NOTE |
 | M.lift_operator_kernel | L = (1 + e_2)*( ) + (1 + sigma_3) + e_1*F,   sigma_3(w) = w + w^2 + w^3,   L(e_1) = e_3 = 0 | PROVED | LIVE | NOTE |
@@ -894,6 +926,7 @@
 | M.peeling | e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F) | PROVED | LIVE | COMMIT |
 | M.pencil_realization | a monomial pencil's bad set is exactly the set of distinct e_j values on the complement | PROVED | LIVE | COMMIT |
 | M.prime_choice_principle | safety(3)  <=  no phase word vanishes at ONE fixed prime ideal | PROVED | LIVE | NOTE |
+| M.pure_fibre_dichotomy | v(e_1(S)) = h/2   <=>   S is a pure fibre set Pbar \\| (Pbar + h/2);   otherwise v(e_1) < h/2, the antipodal-law regime | PROVED | LIVE | NOTE |
 | M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE | COMMIT |
 | M.rung_split | e_j(T) = (E_j) + zeta*(O_j),   T = 2A \\| (2B+1),  y = zeta^2;  (E_j) = sum_{r = j mod 2} y^{(j-r)/2} e_r(A) e_{j-r}(B),  (O_j) = sum_{r != j mod 2} y^{(j-r-1)/2} e_r(A) e_{j-r}(B) | PROVED | LIVE | NOTE |
 | M.safety2 | e_2(T) != 0   for every T with \\|T\\| >= 2 | PROVED | LIVE | NOTE |
@@ -960,6 +993,10 @@
 | M.antipodal_carry_equation | M.pair_quarter_affine | C.coinvariants | LIVE | the linear kernel makes the family's equation exactly affine |
 | M.newton_for_the_core | M.split_identity | C.angular_radial | LIVE | the odd part of Newton for the core IS the proportionality of the parity halves |
 | M.triple_angle | M.deep_branch_criterion | C.frobenius | LIVE | the triple-angle identity is what turns the deep branch into a statement about the Frobenius carry |
+| M.kill_depth | M.born_bound_measured | C.coinvariants | LIVE | the escape depth is exact linear algebra, so the born bound is a rank condition |
+| M.kill_depth+M.odd_shallow_gaps | M.lift_plane_V6 | C.coinvariants | LIVE | the image's lead depths lie in {2,4}, which is the plane V_6 |
+| M.pure_fibre_dichotomy | M.structure_theorem | C.coinvariants | LIVE | the deep branch is exactly the pure-fibre sets, whose representatives form the kernel |
+| M.chebyshev_failure | M.rung_law_linear | C.chebyshev_failure | LIVE | the triple-angle reading is what makes each rung's carry equation linear |
 
 **Literature**
 
@@ -975,7 +1012,7 @@
 | Q.phase_word_p2_nonzero | Does every phase word with p_2 != 0 have e_3 outside p_3? With the full-like theorem this would give safety(3) with no strata. | historically: safety(3) with no stratification. Superseded as a route by the section-79 proof, but it remains the only surviving 3-adic statement and would give a second, independent proof |
 | Q.safety_j | Is safety(j) true for j >= 4 -- does every pair-free T with \\|T\\| >= j have e_j(T) != 0? | the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j |
 
-**Not read yet** — 643 mention(s) of 'elementary symmetric function e_j(T)', 'e j', 'e_j' across 213 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 642 mention(s) of 'elementary symmetric function e_j(T)', 'e j', 'e_j' across 212 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1087,13 +1124,18 @@
 - **NOT** NOT the rung and NOT the valuation of e_1 -- d* is a depth of the TARGET, measured from the conductor, and lifts DOUBLE it
 - definition: `WORKING` at `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 - kin: O.kill_target, O.stratum
-- **2 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **7 live · 0 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.deep_branch_is_polynomial | The deep branch is polynomial in the conductor, so it was enumerated COMPLETELY: 2016 members at h = 64 and 16,320 at h = 128, of which 12,288 are mixed and every one has d* <= 5 with spectrum {0,1,3,4,5}. | MEASURED | LIVE | NOTE |
 | M.born_bound_deep | d* <= 5 on every mixed deep member;  d* <= 1 with one odd circle;  spectrum {0,1,3,4,5}  (2 is impossible by the shape of V_6) | PROVED | LIVE | NOTE |
+| M.born_bound_measured | d* <= 5 on every mixed-parity (non-lift) member | MEASURED | LIVE | NOTE |
+| M.kill_depth | kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  so  d*(S) = max_b kd(b) = max{d : t in im A + (z^d)} | PROVED | LIVE | NOTE |
+| M.lift_doubling | d*(2S) = d*(2S+1) = 2*d*(S),   word by word | PROVED | LIVE | NOTE |
+| M.odd_shallow_gaps | no image element has valuation 0, 1, 3, 5 or 7 | MEASURED | LIVE | NOTE |
 | M.unreachable_digits | the digits the lift can never reach are  0,  2^k - 1,  3*2^k - 1 | PROVED | LIVE | NOTE |
 
 **Derivation steps**
@@ -1101,13 +1143,16 @@
 | from | to | via | standing | verified |
 |---|---|---|---|---|
 | M.structure_theorem+M.lift_plane_V6 | M.born_bound_deep | C.holonomy, C.coinvariants | LIVE | digits 1 and 5 read the two odd circles and the lift plane V_6 cannot reach them |
+| M.kill_depth | M.born_bound_measured | C.coinvariants | LIVE | the escape depth is exact linear algebra, so the born bound is a rank condition |
+| M.kill_depth+M.odd_shallow_gaps | M.lift_plane_V6 | C.coinvariants | LIVE | the image's lead depths lie in {2,4}, which is the plane V_6 |
+| M.kernel_generators+M.generator_carries | M.born_bound_deep | C.coinvariants, C.holonomy | LIVE | every generator carry is a unit, so the escape class depends only on a finite type |
+| M.lift_doubling | M.born_bound_measured | C.frobenius | LIVE | lift doubling is why the born bound need only be checked on mixed-parity members |
 
-**Not read yet** — 14 mention(s) of 'escape depth d*', 'escape depth', 'escape_depth' across 3 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 11 mention(s) of 'escape depth d*', 'escape depth', 'escape_depth' across 2 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 10 | notes/PRIZE_PROOF_O026_20260902.md |
-| 3 | THE_BOOLEAN_CHART.md |
 | 1 | notes/PRIZE_PROOF_ROUND635_20260828.md |
 
 ## `O.family` — the family F_j
@@ -1687,7 +1732,19 @@
 - **NOT** NOT the rung and NOT the mass -- a stratum is a class of CONFIGURATIONS, and the two 2-adic residuals G1 and G2 are named by stratum, not by parameter
 - definition: `WORKING` at `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
 - kin: O.T, O.antipodal_deficiency
-- **0 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 2 question(s)**
+- **1 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 2 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| M.pure_fibre_dichotomy | v(e_1(S)) = h/2   <=>   S is a pure fibre set Pbar \\| (Pbar + h/2);   otherwise v(e_1) < h/2, the antipodal-law regime | PROVED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.pure_fibre_dichotomy | M.structure_theorem | C.coinvariants | LIVE | the deep branch is exactly the pure-fibre sets, whose representatives form the kernel |
 
 **Open questions**
 
@@ -1696,7 +1753,7 @@
 | Q.G1_shallow | G1: is every shallow member a pair of odd difference plus a dilated Z/16 minus Z -- equivalently kappa_deep = 1, equivalently the Hilbert-90 witness H = e_2 + e_1^2 fails to lift at its first free digit, equivalently the six wrap digits plus the sextic never all vanish? | historically, one of the two sentences safety(3) reduced to. BYPASSED by sections 77-79, which prove safety(3) without it -- so it is now a structural question about the shallow stratum, not an obligation |
 | Q.G2_odd_odd | G2: are there odd sets with a^2 + a^{sigma_3 - 1} = y(b^2 + b^{sigma_3 - 1}) AND e_2(A) + y e_2(B) = a^2 + a^{sigma_3 - 1}? | historically, the second of the two sentences. BYPASSED by sections 77-79. A hit would have falsified (MK) |
 
-**Not read yet** — 2009 mention(s) of 'strata of the census (deep, shallow, odd-odd, full-like)', 'stratum' across 566 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1994 mention(s) of 'strata of the census (deep, shallow, odd-odd, full-like)', 'stratum' across 565 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1710,8 +1767,8 @@
 | 20 | terminal-lean/STATUS.md |
 | 20 | notes/NARRATIVE_part_I_information_crystals.md |
 | 15 | notes/layer2_agent_report_2026-07-20.md |
-| 15 | THE_BOOLEAN_CHART.md |
 | 14 | notes/NARRATIVE_information_crystal_periodicities.md |
+| 14 | SAFETY_2ADIC.md |
 
 ## `O.witness` — a witness set S
 
@@ -2193,16 +2250,54 @@ the shape every register of the field question shares: not proving hardness, but
 | 1 | The Markov correction.txt |
 | 1 | SESSION_331_356_FOR_THE_PRIZE.md |
 
-## `C.coinvariants` — circle coinvariants
+## `C.chebyshev_failure` — phase as the failure of Chebyshev T_3
 
-R_n/Im(1 + sigma_3) is F_2 on the circles, and the map pi is weight parity on each circle; because the orbits are independent coordinates, windings never cancel across circles
+phase is exactly the failure of the triple-angle identity T_3 for a sum, mod 4, and darkness the same mod 8 -- so the safety question is a statement about how badly a Chebyshev polynomial fails on a sum of roots of unity
 
-- **1 live · 0 closed · 4 step(s) · 2 bridge(s) · 0 review(s) · 0 question(s)**
+- **1 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.antipodal_law_is_a_three_rung_theorem | At v = 8 and h = 64 the antipodal law follows from three rungs of the fold-and-carry equations, each linear in the new representatives -- so the law is a finite tower of linear solves rather than a census. | MEASURED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.chebyshev_failure | M.rung_law_linear | C.chebyshev_failure | LIVE | the triple-angle reading is what makes each rung's carry equation linear |
+
+## `C.cocycle_ratio` — the cocycle ratio r(f) = c(f)/f
+
+for a unit f, r(f) = F(f)(1 + f^{sigma_3 - 3}); sigma_3 - 3 kills x and sends 1 + w^k to 1 + delta_k, so with a unique minimal term r(f) is x^{v/2} w^v to two digits -- a universality lemma that reads the depth of a record off its leading term
+
+- **0 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.cocycle_ratio | M.odd_halves_theorem | C.cocycle_ratio | LIVE | the universality lemma pins the depth of each half's record |
+
+**Not read yet** — 5 mention(s) of 'cocycle ratio r(f) = c(f)/f', 'cocycle ratio', 'cocycle_ratio' across 2 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 4 | notes/PRIZE_PROOF_O026_20260902.md |
+| 1 | THE_BOOLEAN_CHART.md |
+
+## `C.coinvariants` — circle coinvariants
+
+R_n/Im(1 + sigma_3) is F_2 on the circles, and the map pi is weight parity on each circle; because the orbits are independent coordinates, windings never cancel across circles
+
+- **2 live · 0 closed · 8 step(s) · 2 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.deep_branch_is_polynomial | The deep branch is polynomial in the conductor, so it was enumerated COMPLETELY: 2016 members at h = 64 and 16,320 at h = 128, of which 12,288 are mixed and every one has d* <= 5 with spectrum {0,1,3,4,5}. | MEASURED | LIVE | NOTE |
 | K.coding.fifth_family_agrees_across_classifications | The misaligned members at h = 64 ARE the fifth family found by the parity classification: two independent routes -- the parity classification and the antipodal fold -- agree on the one object born at that conductor. | MEASURED | LIVE | NOTE |
 
 **Derivation steps**
@@ -2213,6 +2308,10 @@ R_n/Im(1 + sigma_3) is F_2 on the circles, and the map pi is weight parity on ea
 | M.circle_carry+M.crossing_is_odd | M.structure_theorem | C.coinvariants, C.holonomy | LIVE | a lift is c-null iff pi(gamma) = 0, and the crossing count is odd on the invariant circles |
 | M.structure_theorem+M.lift_plane_V6 | M.born_bound_deep | C.holonomy, C.coinvariants | LIVE | digits 1 and 5 read the two odd circles and the lift plane V_6 cannot reach them |
 | M.antipodal_carry_equation | M.pair_quarter_affine | C.coinvariants | LIVE | the linear kernel makes the family's equation exactly affine |
+| M.kill_depth | M.born_bound_measured | C.coinvariants | LIVE | the escape depth is exact linear algebra, so the born bound is a rank condition |
+| M.kill_depth+M.odd_shallow_gaps | M.lift_plane_V6 | C.coinvariants | LIVE | the image's lead depths lie in {2,4}, which is the plane V_6 |
+| M.pure_fibre_dichotomy | M.structure_theorem | C.coinvariants | LIVE | the deep branch is exactly the pure-fibre sets, whose representatives form the kernel |
+| M.kernel_generators+M.generator_carries | M.born_bound_deep | C.coinvariants, C.holonomy | LIVE | every generator carry is a unit, so the escape class depends only on a finite type |
 
 **Bridges**
 
@@ -2599,7 +2698,13 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 
 in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts on the degree as well as the domain
 
-- **0 live · 0 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **1 live · 0 closed · 7 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.antipodal_law_is_a_three_rung_theorem | At v = 8 and h = 64 the antipodal law follows from three rungs of the fold-and-carry equations, each linear in the new representatives -- so the law is a finite tower of linear solves rather than a census. | MEASURED | LIVE | NOTE |
 
 **Derivation steps**
 
@@ -2610,8 +2715,10 @@ in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts o
 | M.graeffe | M.half_adder | C.graeffe, C.frobenius | LIVE | root-squaring is what squaring-is-doubling does to the generating polynomial |
 | M.split_identity | M.newton_signed_halves | C.frobenius | LIVE | the integral lift, with signs, of the mod-2 identity |
 | M.triple_angle | M.deep_branch_criterion | C.frobenius | LIVE | the triple-angle identity is what turns the deep branch into a statement about the Frobenius carry |
+| M.rung_law_linear | M.primitive_lifted_dichotomy | C.frobenius | LIVE | two linear rungs leave only the Frobenius-lifted patterns; the third kills those |
+| M.lift_doubling | M.born_bound_measured | C.frobenius | LIVE | lift doubling is why the born bound need only be checked on mixed-parity members |
 
-**Not read yet** — 981 mention(s) of 'Frobenius / squaring-is-doubling', 'frobenius' across 354 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 973 mention(s) of 'Frobenius / squaring-is-doubling', 'frobenius' across 353 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -2763,7 +2870,13 @@ the classical random-coding threshold; the boundary delta* was first measured ag
 
 going once around a circle under multiplication by 3 picks up a quantised odd winding 2^{M-2}(2^{M-3} -+ 1) on its own orbit; the escape is that holonomy and it cannot be cancelled by the lift freedom
 
-- **0 live · 0 closed · 2 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
+- **1 live · 0 closed · 3 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.deep_branch_is_polynomial | The deep branch is polynomial in the conductor, so it was enumerated COMPLETELY: 2016 members at h = 64 and 16,320 at h = 128, of which 12,288 are mixed and every one has d* <= 5 with spectrum {0,1,3,4,5}. | MEASURED | LIVE | NOTE |
 
 **Derivation steps**
 
@@ -2771,6 +2884,7 @@ going once around a circle under multiplication by 3 picks up a quantised odd wi
 |---|---|---|---|---|
 | M.circle_carry+M.crossing_is_odd | M.structure_theorem | C.coinvariants, C.holonomy | LIVE | a lift is c-null iff pi(gamma) = 0, and the crossing count is odd on the invariant circles |
 | M.structure_theorem+M.lift_plane_V6 | M.born_bound_deep | C.holonomy, C.coinvariants | LIVE | digits 1 and 5 read the two odd circles and the lift plane V_6 cannot reach them |
+| M.kernel_generators+M.generator_carries | M.born_bound_deep | C.coinvariants, C.holonomy | LIVE | every generator carry is a unit, so the escape class depends only on a finite type |
 
 **Bridges**
 
