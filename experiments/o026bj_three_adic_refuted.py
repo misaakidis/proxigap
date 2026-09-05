@@ -25,7 +25,11 @@ WHAT THIS HARNESS ASSERTS
      e3 outside P3 -- so the law is true at h <= 32 and false at h = 64.
  (4) at h = 64, all sign words of the small-half full-like family members (2.19e11 phase words of
      mass 18-30 over all 512) also have e3 outside P3: the counterexamples need mass 62.
-Run: python3 experiments/o026bj_three_adic_refuted.py     (~10 min; FAST=1 does h <= 16 only, FAM64=n limits the h = 64 sweep)
+ (5) at h = 64, all 16,777,216 sign words of the 1024 mass-14 mixed members of the pair +
+     quarter-turn family -- the SHALLOW stratum, none of them full-like -- also have e3 outside
+     P3.  So safety(3) holds on all of them, and §74's surviving conjecture passes its first test
+     off the stratum where the law is known to fail.
+Run: python3 experiments/o026bj_three_adic_refuted.py     (~12 min; FAST=1 does h <= 16 only, FAM64=n limits the h = 64 sweeps)
 """
 import os, sys, itertools, time
 import numpy as np
@@ -263,4 +267,26 @@ if NMEM:
     print("(4) h = 64: %d full-like family members (mass %s), %d phase words, %d with e3 in P3   [%.0fs]"
           % (len(sel), sorted({len(S) for S in sel}), w64, z64, t64))
     print("(4)   (the h = 64 counterexamples are full-like of mass 62; nothing of mass <= 30 fails)")
+# ------------------------------------------------------------------ (5) the SHALLOW family at 64
+# The pair + quarter-turn family (§48) is the shallow stratum: at h = 32 it is the census's 256
+# shallow members, at h = 64 its mass-14 mixed members are 1024 shadows, NONE full-like.  This is
+# the one non-full-like h = 64 family whose halves are small enough to sweep exhaustively -- i.e.
+# the only direct test of §74's surviving conjecture off the stratum where it is known to fail.
+if NMEM:
+    import io, contextlib
+    with contextlib.redirect_stdout(io.StringIO()):
+        import o026as_pair_quarter_affine as _pq
+        _out, _orbs = _pq.family(32)
+    mem = set()
+    for _S in _out:
+        for _r in range(64): mem.add(tuple(sorted((x + _r) % 64 for x in _S)))
+    sh = [S for S in mem if len(S) == 14 and any(x % 2 for x in S) and any(x % 2 == 0 for x in S)]
+    assert len(sh) == 1024
+    assert all(not all((x + 32) % 64 in set(S) for x in S) for S in sh)      # none full-like
+    w5, z5, t5 = sweep(64, sh)
+    assert z5 == 0 and w5 == 1024 * 2 ** 14
+    print("(5) h = 64 SHALLOW stratum (pair + quarter-turn, mass 14, mixed, none full-like): %d "
+          "members, %d phase words, %d with e3 in P3   [%.0fs]" % (len(sh), w5, z5, t5))
+    print("(5)   => safety(3) holds on all of them (e3 = 0 would force e3 in P3), and §74's")
+    print("(5)   conjecture survives its first test off the full-like stratum at h = 64.")
 print("Safety(3) is not proved; the prize is not proved.")
