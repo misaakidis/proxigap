@@ -146,6 +146,20 @@ for j in range(3, 10):
     live = "  (mass 2j-1 < j+4, vacuous)" if 2 * j - 1 < j + 4 else ""
     print(f"      j = {j}: (3,{2*j-2}) kills mass {2*j+1};  (3,{2*j-4}) kills mass {2*j-1}{live}")
 
+# ---------------------------------------------------------------- (3b) the binomial ladder
+print("(3b) the binomial ladder: term counts as p grows, uniformly in j")
+for j in range(3, 14):
+    for p in range(0, j + 3):
+        oe = [r for r in range(0, j + 1) if r % 2 == 1 and r <= p]
+        ev = [r for r in range(0, j + 1) if r % 2 == 0 and r <= p]
+        assert len(oe) == min((p + 1) // 2, (j + 1) // 2)
+        assert len(ev) == min(p // 2 + 1, j // 2 + 1)
+        if p <= 4: assert len(oe) <= 2          # odd-r is a binomial for p <= 4
+        if p <= 3: assert len(ev) <= 2          # even-r is a binomial for p <= 3
+print("    odd-r is a binomial for p <= 4 and even-r for p <= 3, at EVERY j   OK")
+print("    p<=1: e_j(B) = 0 (descent);  p<=2: e_{j-1}(B) = 0 (Thm A);  p=3: two binomials (Thm B);")
+print("    p=4: |e_{j-1}(B)| = |e_{j-3}(B)|, which at j = 3 is 'e_2(B) is a root of unity' (§78)")
+
 # ---------------------------------------------------------------- (4) duality and the floor
 print("(4) duality e_j(T) = e_n(T) e_{n-j}(-T), hence n >= j+4 given safety(1),(2),(3)")
 for h in (16, 32):
