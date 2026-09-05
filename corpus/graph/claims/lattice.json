@@ -446,6 +446,79 @@
   "status": "PROVED",
   "verified_how": "the AM-GM equality case"
  },
+ "K.lattice.per_instance_stays_cheap": {
+  "concepts": [
+   "C.meet_in_the_middle"
+  ],
+  "domains": [
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.instance_density"
+   },
+   {
+    "kind": "about",
+    "to": "M.lit.low_density_threshold"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.dichotomy",
+  "payoff": "the general-theorem side is blocked for stated reasons while the instance side is decidable, which is a publishable state rather than a gap",
+  "provenance": [
+   {
+    "anchor": "\\frac{128·\\log_23}{256} = 0.79 < 0.9408",
+    "commit": "b697e03",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND537_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The per-instance question is cheap and stays cheap: the base-rank instance has density 0.79 < 0.9408, so it is low-density subset sum, decided by one BKZ run in dimension 128 per named prime. So the honest final form is the dichotomy -- MCA holds at delta* unless the named prime admits a short ternary vector at rank 128.",
+  "status": "PROVED",
+  "verified_how": "[P] R537 s5; the density figure is exact and the threshold is the published low-density one"
+ },
+ "K.lattice.poisson_calibration_fences_the_evidence": {
+  "concepts": [
+   "C.certify_absence",
+   "C.esseen"
+  ],
+  "domains": [
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.cube_below_smoothing_scale"
+   },
+   {
+    "kind": "about",
+    "to": "M.accident_refinement"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.crystal",
+  "payoff": "fences a large body of the programme's own numerical evidence, and gives the structural reason (the cube sits below the lattice's smoothing scale) rather than calling the data noisy",
+  "provenance": [
+   {
+    "anchor": "every toy-scale measurement of the dirty side in this program sits in the failing regime",
+    "commit": "988838d",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "With 3^L vectors and norms in [1, L^{L/2}], the Poisson estimate for the accident count is asymptotically right and LOCALLY MEANINGLESS. Every toy-scale measurement of the dirty side in this programme sits in the failing regime.",
+  "status": "PROVED",
+  "verified_how": "[M] R534's calibration finding, later explained structurally by R537's smoothing-parameter argument"
+ },
  "K.lattice.prize_is_certified_absence": {
   "concepts": [
    "C.certify_absence"
@@ -520,6 +593,43 @@
   "status": "DERIV",
   "verified_how": "the 111-131 synthesis; the number survives 300 rounds unchanged and reappears at HEAD as R429's 2^2.851 = 7.2147 = 1 + 6.2147"
  },
+ "K.lattice.residue_is_blocked_for_stated_reasons": {
+  "concepts": [
+   "C.absence_taxonomy",
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.subgroup_below_gauss_range"
+   },
+   {
+    "kind": "about",
+    "to": "M.cube_below_smoothing_scale"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.crystal",
+  "payoff": "turns 'we could not prove it' into 'here is which theorem would have to exist', which is the difference between a gap and a result",
+  "provenance": [
+   {
+    "anchor": "Two independent structural reasons, both saying the same thing",
+    "commit": "b697e03",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND537_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The general theorem for the residue is blocked by TWO INDEPENDENT STRUCTURAL OBSTRUCTIONS, not by unfinished effort: the subgroup is p^{1/32} where nontrivial Gauss-sum bounds need about p^{1/4}, and the ternary cube sits below the lattice's smoothing scale. Both say the same thing -- the count is a discrepancy question in exactly the regime where discrepancy is not controlled.",
+  "status": "PROVED",
+  "verified_how": "[P] R537; both obstructions cited against the known ranges, with the conclusion stated as reach-of-technology and not impossibility"
+ },
  "K.lattice.ring_sis_not_ntru": {
   "concepts": [],
   "domains": [
@@ -592,6 +702,62 @@
   "statement": "The wall's final name is the SELECTION problem: the difficulty is not bounding the haystack but selecting, from it, the object that certifies. The flag is the rank, and the MCA residual contains no selection problem.",
   "status": "PROVED",
   "verified_how": "300, a milestone round; 302 shows the residual is free of it"
+ },
+ "K.lattice.three_objects_are_called_the_weight_floor": {
+  "concepts": [
+   "C.naming_guard",
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.weight_floor"
+   },
+   {
+    "kind": "about",
+    "to": "M.ambiguity_weight_floor"
+   },
+   {
+    "kind": "about",
+    "to": "M.effective_weight_floor"
+   },
+   {
+    "kind": "supersedes",
+    "provenance": [
+     {
+      "anchor": "effective** weight floor is `w ≈ 29`, not the AM-GM floor of 16",
+      "commit": "b697e03",
+      "date": "2026-08-25",
+      "file": "notes/PRIZE_PROOF_ROUND537_20260825.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.coding.two_objects_are_called_the_weight_floor",
+    "verified_how": "the earlier claim counted two and is correct about both; it is superseded by count, not refuted"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.crystal",
+  "payoff": "the count was two and is three, found by reading backwards: the third predates the note that established the first two, so a forward sweep would have banked the wrong count and stopped looking",
+  "provenance": [
+   {
+    "anchor": "effective** weight floor is `w ≈ 29`, not the AM-GM floor of 16",
+    "commit": "b697e03",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND537_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "THREE different statements are called the weight floor: the LIVE ideal-lattice minimum w >= p^{2/d} (16 at deployed parameters), the REFUTED odd-tower ambiguity threshold, and the EFFECTIVE floor w ~ 29 where the accident mass actually sits. The first two share only the phrase; the third refines the first by nearly a factor of two.",
+  "status": "PROVED",
+  "verified_how": "the three are stated in three documents with three expressions; the effective floor is model-checked at rank 8 and model-based at the deployed rank, and its relation to the AM-GM floor is stated explicitly at source"
  },
  "K.lattice.tiv_is_an_ntru_object": {
   "concepts": [],

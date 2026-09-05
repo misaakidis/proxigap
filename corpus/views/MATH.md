@@ -140,6 +140,39 @@ ABK(Z) is always EVEN, and its axis is decided by  #mid mod 4  (0: real, ABK in 
   - [M.quadratic_refinement] via C.spin_form
 - `c426586` SAFETY.md
 
+### `M.accident_count_orthogonality`
+
+```
+#{v : v(omega) = 0} = (1/p) sum_{lambda in F_p} prod_{i<L} (1 + 2 cos(2 pi lambda omega^i / p))
+```
+- IDENTITY, PROVED
+- holds when: exact, by additive-character orthogonality. The lambda = 0 term is the main term 3^L/p, and the ERROR IS GOVERNED ENTIRELY BY EXPONENTIAL SUMS OVER THE MULTIPLICATIVE SUBGROUP mu_N -- the product is large only when lambda lies in a Bohr set of the domain
+- regimes: G.prize
+- verified: [P] orthogonality, exact
+- `b697e03` notes/PRIZE_PROOF_ROUND537_20260825.md
+
+### `M.accident_is_divisibility`
+
+```
+an accident is  p | N(v);  the norms are a fixed p-INDEPENDENT set, so accidents are pure divisibility.   Parseval + AM-GM give  |N(v)| <= w^{L/2},  verified attained
+```
+- INEQUALITY, PROVED
+- holds when: the equality case is SPECTRAL FLATNESS. So the ideal-lattice weight floor, the flatness observation and the dichotomy are ONE mechanism, not three results
+- regimes: G.prize
+- verified: [P] R534, with the bound verified attained
+- `988838d` SYNTHESIS_SESSION_517_536_20260825.md
+
+### `M.accident_refinement`
+
+```
+#accidents  ~  #{v : |N(v)| >= p} / p
+```
+- ASYMPTOTIC, PROVED
+- holds when: only vectors with |N(v)| >= p can be divisible by p. This INTERPOLATES CORRECTLY between the hard threshold (p > L^{L/2} => the set is empty => zero accidents) and the naive 3^L/p, when almost all vectors clear the threshold
+- regimes: G.prize
+- verified: [P] immediate from the divisibility form
+- `b697e03` notes/PRIZE_PROOF_ROUND537_20260825.md
+
 ### `M.address_ultrametric`
 
 ```
@@ -250,6 +283,17 @@ delta*_t = 1 - rho - 2/n_t
 - verified: E1 binds at the smallest level, E2-E4 at the largest
 - `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
 
+### `M.answer_point_general`
+
+```
+delta* = 1 - rho - a*/n   with   a* - 1 = n / log2|F|;   a* = 4097 at n = 2^20, giving delta*(1/2) = 0.496093, delta*(1/4) = 0.746093, delta*(1/8) = 0.871093
+```
+- IDENTITY, PROVED
+- holds when: a* is the rung, and the information accounting fixes it: the lie runs out of bits to pay its conditions at a* - 1 = n/log2|F|. The banked form delta* = (n - kappa - 2)/n is the a* = 2 case, which is n = log2|F| = 256 -- the same law, at the instance the problem collapses to
+- regimes: G.smooth
+- verified: [P] reached by three independent derivations that agree -- the structured census, the information accounting, and the list threshold
+- `988838d` SYNTHESIS_SESSION_517_536_20260825.md
+
 ### `M.answer_point_rung`
 
 ```
@@ -350,6 +394,17 @@ sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0
 - regimes: G.smooth
 - verified: the certificate has its own centre of gravity
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.base_count_exact`
+
+```
+|{e_1(B)}| = 3^{N/2}  exactly,   hence  c = log2(3)/2   and NOT  H(mu)
+```
+- EQUATION, PROVED
+- holds when: an exact integer, verified, and p-INDEPENDENT (255 / 8 / 25 at every prime tested) because a clean build never wraps. Retracts the earlier c = H(mu): that conflated the FAMILY (2^N) with the IMAGE (3^{N/2}) -- the fibre is exponential, not the unit orbit
+- regimes: G.smooth
+- verified: [P] R532, exact integer, verified at three primes; the retraction of the H(mu) form is recorded with its cause
+- `988838d` SYNTHESIS_SESSION_517_536_20260825.md
 
 ### `M.bell_surface`
 
@@ -511,6 +566,17 @@ the new equations sit at fixed socle offsets {1, 2, 4, 5, 6, 10, 12} with kappa-
 - derivations: 1 path(s), **1 independent**
   - [M.psi_canonical] via C.fold → [M.projection_identity] via C.fold,C.kummer → [M.block_absorption_split] via C.twisted_kummer → [M.certificate_recursion] via C.phantom_pair → [M.joint_certificate_theorem] via C.coinvariants
 - `c426586` SAFETY.md
+
+### `M.bridge_census_is_error`
+
+```
+for any line:  rank M(S) = 0  <=>  correlated agreement;  rank M(S) = 1  <=>  exactly one bad challenge, the ratio.   Hence  Bad(L) = image(S -> gamma_S)  -- an EQUALITY
+```
+- IDENTITY, PROVED
+- holds when: two lines of rank algebra. NO SMOOTHNESS is used and it holds for every pair, so the census IS the error rather than bounding it
+- regimes: G.general
+- verified: [P] R525, two lines of rank algebra, stated as an equality and used as one
+- `988838d` SYNTHESIS_SESSION_517_536_20260825.md
 
 ### `M.bright_line_theorem`
 
@@ -1176,6 +1242,17 @@ one crystal per Mobius involution of mu_n
 - verified: 174
 - `b7dbc603` notes/PRIZE_PROOF_ROUND174_20260817.md
 
+### `M.cube_below_smoothing_scale`
+
+```
+the ideal's dual contains Z^L, so lambda_1 <= 1 and the smoothing parameter obeys eta_eps >~ sqrt(ln(1/eps)/pi) ~ 1.3, while the ternary cube's per-coordinate spread is 1 < 1.3
+```
+- INEQUALITY, PROVED
+- holds when: so the volume/Gaussian heuristic is NOT JUSTIFIED -- which is precisely why the accident count is erratic at every measurable scale, explaining the earlier calibration finding
+- regimes: G.prize
+- verified: [P] a standard smoothing-parameter lower bound plus the dual containment
+- `b697e03` notes/PRIZE_PROOF_ROUND537_20260825.md
+
 ### `M.cube_local_max`
 
 ```
@@ -1520,6 +1597,17 @@ V(n,t,q) is a POWER of M,  b ~ 0.63
 - verified: R287 (harith track), measured
 - `e29479d8` Proxigap/Domain/ROUTES.md
 
+### `M.dual_is_the_locator`
+
+```
+h_j(S) = (-1)^j e_j(T),  so every dual functional is a linear form in the locator coefficients, and EVERY LINE IS A CODIMENSION-(a-1) LINEAR SECTION OF ONE VARIETY
+```
+- IDENTITY, PROVED
+- holds when: derived rather than posited -- it replaces an assumed correspondence with an identity
+- regimes: G.general
+- verified: [P] R526
+- `988838d` SYNTHESIS_SESSION_517_536_20260825.md
+
 ### `M.duplication`
 
 ```
@@ -1541,6 +1629,17 @@ the folded system is NOT a smaller member's system (0/40), so (ONE OCTAVE) is FL
 - regimes: G.smooth
 - verified: measured 0/40; the second-octave count is 640 against 656
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.effective_weight_floor`
+
+```
+the EFFECTIVE weight floor is w ~ 29, not the AM-GM floor of 16: at L = 128 and log2 p = 256, log2|N(v)| has mean (L/2) log2(w/e^gamma) and SD ~ 10.5, so 256 sits at +5.1 SD for w = 16 and -0.2 SD for w = 29
+```
+- INEQUALITY, MEASURED
+- holds when: a THIRD object called the weight floor. Model-checked at rank 8 only; the deployed table is model-based, not measured, and the small-w rows deviate as the Gaussian approximation predicts
+- regimes: G.prize
+- verified: [M] model checked at rank 8 against measured means for w = 2..8; deployed row model-based
+- `b697e03` notes/PRIZE_PROOF_ROUND537_20260825.md
 
 ### `M.elementary_form`
 
@@ -1972,6 +2071,17 @@ e_k(U^2) = e_k^2 + 2*(-1)^k * sum_{i<k} (-1)^i * e_i * e_{2k-i}
 - regimes: G.smooth
 - verified: section 62; harness o026bb_verifier_direction.py
 - `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
+
+### `M.fold_generating_identity`
+
+```
+prod (1 - t z) = A(z) B(z^2);   A(0) = 1 makes A invertible and B(z^2)^{-1} is even, so the rung-a condition  <=>  A's ODD coefficients vanish up to a,  plus the same problem at rung ceil(a/2)
+```
+- GENERATING-FUNCTION, PROVED
+- holds when: the whole fold collapses to this one identity. From it: the CARRY DICHOTOMY (u = 0 or u >= a, because an even polynomial has antipodal roots -- the antichain again) and F derived, closing the one formula an audit had found fitted
+- regimes: G.smooth
+- verified: [P] R533; F was fitted to eight data points before this and is now derived
+- `988838d` SYNTHESIS_SESSION_517_536_20260825.md
 
 ### `M.fold_halves_the_pencil`
 
@@ -2546,6 +2656,17 @@ a principal ideal lattice IS a free lattice field on Z/h
 - verified: Theorem 189-A
 - `cd7926e1` notes/PRIZE_PROOF_ROUND189_20260817.md
 
+### `M.instance_density`
+
+```
+the base-rank instance has density  128 log2(3) / 256 = 0.79 < 0.9408,  so it is LOW-DENSITY SUBSET SUM, decided by lattice reduction in dimension 128
+```
+- EQUATION, PROVED
+- holds when: a routine BKZ run per named prime, and classically cheaper than any quantum method. This is the escape that survives both obstructions to the general theorem
+- regimes: G.prize
+- verified: [P] the density figure is exact
+- `b697e03` notes/PRIZE_PROOF_ROUND537_20260825.md
+
 ### `M.integer_moment_law`
 
 ```
@@ -3047,6 +3168,17 @@ phase  <=>  (1+q)^h divides Etilde_3;   and then spread >= h, diameter >= h/3, w
 - regimes: G.smooth
 - verified: [T]
 - `c426586` SAFETY.md
+
+### `M.list_pays_one_more_condition`
+
+```
+MCA pays a - 1 conditions, the list pays a -- the same bill, one line longer.   MCA BINDS AT EVERY RATE, so delta* is set by MCA and the list follows;  DEEP comes free
+```
+- EQUATION, PROVED
+- holds when: both bounds verified. The list is therefore NOT a second open problem
+- regimes: G.smooth
+- verified: [P] R536, both bounds verified
+- `988838d` SYNTHESIS_SESSION_517_536_20260825.md
 
 ### `M.lit.aggz25_linear_alphabet`
 
@@ -5218,6 +5350,17 @@ K_N = ker(sigma_3 - 3) = { x^t (1 + W*delta) : delta in R_n^{sigma_3} },   |K_N|
   - [M.pure_fibre_dichotomy] via C.coinvariants
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.subgroup_below_gauss_range`
+
+```
+at the answer point the base domain is mu_256 in a field with log2 p = 256, i.e.  N = p^{1/32},  whereas nontrivial bounds over multiplicative subgroups require |G| > p^{delta} with delta around 1/4
+```
+- INEQUALITY, PROVED
+- holds when: two orders of magnitude of exponent below the known range -- the HARD regime of a long-standing analytic problem, not a gap in effort
+- regimes: G.prize
+- verified: [P] against the known ranges for subgroup Gauss-sum bounds; the conclusion is that current technology does not reach, not that a theorem is impossible
+- `b697e03` notes/PRIZE_PROOF_ROUND537_20260825.md
 
 ### `M.subset_sum_law`
 

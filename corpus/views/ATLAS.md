@@ -290,6 +290,7 @@
 | M.flatness_bound | \\|\\|e_1(T)\\|\\|_infty^2 <= 3\\|T\\| + 2,   on any exact zero | PROVED | LIVE |
 | M.flatness_condition | S collides  <=>  its MISSING SET has parity-flat triple sums;   restated on the missing set, e_3(M) = e_1(M)^3 + pi*Z, whose right side sits at the SOCLE -- a rigid target | DERIV | LIVE |
 | M.fold_AIR | e_k(U^2) = e_k^2 + 2*(-1)^k * sum_{i<k} (-1)^i * e_i * e_{2k-i} | PROVED | LIVE |
+| M.fold_generating_identity | prod (1 - t z) = A(z) B(z^2);   A(0) = 1 makes A invertible and B(z^2)^{-1} is even, so the rung-a condition  <=>  A's ODD coefficients vanish up to a,  plus the same problem at rung ceil(a/2) | PROVED | LIVE |
 | M.fold_halves_the_pencil | e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0] | PROVED | LIVE |
 | M.fold_law | fold-fibre backgrounds have  e_1 = w^{h/2} pbar,  e_2 = (1 + w^{h/2}) F(pbar),  e_3 = w^{h/2} Gamma(pbar);   with deep circles, phase forces rho(core) = e_1(2 Pbar)  mod w^{h/2} | PROVED | LIVE |
 | M.fold_of_core | e_3(Cbar) = F(pbar) * e_1(Cbar)   at h/2 -- the core is a host for the twist e_1(2 Pbar) | PROVED | LIVE |
@@ -491,7 +492,7 @@
 | K.coding.the_surgery_program_is_moves_plus_a_base | The classification is a surgery programme: an index given by the charge residue, three block moves -- lift, packet, parity-coset -- one anomaly-matching lemma per move, and an enumerated base. Two moves are closed and the third has exact counts. | DERIV | LIVE |
 | K.coding.three_convention_hazards | Three conventions have each produced a documented bug -- the wrap sign (twice), level orientation, and transform direction -- so the normative document fixes all three and BANS the word 'horizon', which had been used in at least four incompatible senses. | PROVED | LIVE |
 | K.coding.two_coordinate_systems_are_one_equation | The corpus's two coordinate systems -- parity halves and the antipodal fold -- are one equation: the fold equation is Newton's identity for the core, and its odd part is exactly the proportionality of the core's parity halves. | PROVED | LIVE |
-| K.coding.two_objects_are_called_the_weight_floor | Two different statements are called the weight floor: a LIVE ideal-lattice minimum bounding a ternary vector's weight below by a power of the prime, and a REFUTED odd-tower claim that ambiguity has a weight threshold. They share the phrase and nothing else. | PROVED | LIVE |
+| K.coding.two_objects_are_called_the_weight_floor | Two different statements are called the weight floor: a LIVE ideal-lattice minimum bounding a ternary vector's weight below by a power of the prime, and a REFUTED odd-tower claim that ambiguity has a weight threshold. They share the phrase and nothing else. | PROVED | SUPERSEDED |
 | K.coding.two_retractions_inside_the_arc | Two claims of this arc were withdrawn by their own author: the size-6 cores and collision alternative were a pairing artefact (the decomposition law had paired antipodes only within one sign circle), and a finite reduction to conductor 16 failed because the wrap is not fold data. | PROVED | LIVE |
 
 ## `O.TIV` — the ternary ideal vector question TIV(n, p)
@@ -667,6 +668,10 @@
 | id | expr | status | standing |
 |---|---|---|---|
 | M.D_ratio | D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P,  P = n/4 | PROVED | LIVE |
+| M.accident_count_orthogonality | #{v : v(omega) = 0} = (1/p) sum_{lambda in F_p} prod_{i<L} (1 + 2 cos(2 pi lambda omega^i / p)) | PROVED | LIVE |
+| M.accident_is_divisibility | an accident is  p \\| N(v);  the norms are a fixed p-INDEPENDENT set, so accidents are pure divisibility.   Parseval + AM-GM give  \\|N(v)\\| <= w^{L/2},  verified attained | PROVED | LIVE |
+| M.accident_refinement | #accidents  ~  #{v : \\|N(v)\\| >= p} / p | PROVED | LIVE |
+| M.base_count_exact | \\|{e_1(B)}\\| = 3^{N/2}  exactly,   hence  c = log2(3)/2   and NOT  H(mu) | PROVED | LIVE |
 | M.census_exponent | X(n,d) = log2 C(n/2, (n/2)d) = (n/2)H(d) - (1/2)log2(pi n d(1-d)) | PROVED | LIVE |
 | M.condensate_is_coset_count | X(z=0) is EXACTLY the mu_{d0}-coset count, and it IS Lambda_max | PROVED | LIVE |
 | M.crystal_count | \\|crystal\\| = C(n/2, n/4 - 1) | PROVED | LIVE |
@@ -674,11 +679,14 @@
 | M.crystal_involutions | exactly 129 crystals = antipode + 128 even reflections | PROVED | LIVE |
 | M.crystal_is_sperner_layer | the crystal IS Sperner's extremal layer;  rho picks which layer | PROVED | LIVE |
 | M.crystal_per_involution | one crystal per Mobius involution of mu_n | PROVED | LIVE |
+| M.cube_below_smoothing_scale | the ideal's dual contains Z^L, so lambda_1 <= 1 and the smoothing parameter obeys eta_eps >~ sqrt(ln(1/eps)/pi) ~ 1.3, while the ternary cube's per-coordinate spread is 1 < 1.3 | PROVED | LIVE |
 | M.cube_local_max | the cube is a strict local maximum of the dispersion problem, at every temperature | PROVED | LIVE |
 | M.delsarte_dual_witnesses | the Delsarte improvement holds with exact rational dual witnesses at all 98 cells | THM | LIVE |
+| M.effective_weight_floor | the EFFECTIVE weight floor is w ~ 29, not the AM-GM floor of 16: at L = 128 and log2 p = 256, log2\\|N(v)\\| has mean (L/2) log2(w/e^gamma) and SD ~ 10.5, so 256 sits at +5.1 SD for w = 16 and -0.2 SD for w = 29 | MEASURED | LIVE |
 | M.fibre_degeneracy | D: 'both' and 'neither' have the same sum, so the 4 states of an antipodal pair collapse to 3 | PROVED | LIVE |
 | M.fibre_is_constant_weight | the fibre IS a constant-weight code, and the packing bound IS its Johnson bound | PROVED | LIVE |
 | M.graham_sloane_window | Graham-Sloane pins the packing problem to a 3-bit window; the combinatorial route is short by 108.6 bits | PROVED | LIVE |
+| M.instance_density | the base-rank instance has density  128 log2(3) / 256 = 0.79 < 0.9408,  so it is LOW-DENSITY SUBSET SUM, decided by lattice reduction in dimension 128 | PROVED | LIVE |
 | M.log_D | log2 D = n(1/2 - (1/4)log2 3) - (1/2)log2(pi n/4) + 1 ~ 0.1038 n | PROVED | LIVE |
 | M.melting_curve | the melting curve = worst-case ground-state degeneracy of a circulant Dirichlet problem | DERIV | LIVE |
 | M.rule_60 | Rule 60: a_i' = a_i XOR a_{i-1}  =  multiplication by (1+x), NILPOTENT of index exactly n;  the crystal is 1_{mu_d} = (1+x)^{n - n/d} | PROVED | LIVE |
@@ -691,6 +699,7 @@
 |---|---|---|---|
 | K.coding.antipodal_pencil_is_not_extremal | The antipodal pencil is NOT the census extremal: monomial pencils reading the middle symmetric function of the complement beat it, and the middle-e family is the domain's other n involutions. | MEASURED | LIVE |
 | K.coding.bound_is_domain_invariant | The bound is a domain invariant but the safety is not: #bad gamma <= C(n/2, kappa/2+1) contains only (n, kappa) and no field data, yet the comparison against eps*\\|F\\| is archimedean. The object is produced entirely by q; infinity only measures it. | PROVED | LIVE |
+| K.coding.c_is_log2_3_over_2 | The base constant is c = log2(3)/2, not H(mu): the image has exactly 3^{N/2} elements, an exact verified integer, and the earlier form conflated the family (2^N) with the image. The fibre is exponential, not the unit orbit. | PROVED | LIVE |
 | K.coding.census_target_is_crystal | The census target is the crystal, not the ladder: the measured extremal tracks the crystal with no trend, and using the ladder overstates the margin by log2 D — 23.7 bits at n = 256. | MEASURED | LIVE |
 | K.coding.combinatorial_packing_route_is_dead | The whole sphere-packing route is dead and provably so: Graham-Sloane pins it to a 3-bit window, leaving it short by 108.6 bits, and the Delsarte LP and SDP hierarchy add nothing -- level-1 SDP IS Delsarte by Schrijver's identity. | PROVED | TERMINAL |
 | K.coding.crystal_classified_unconditionally | The crystal is classified unconditionally in two lines, by cancellation rather than averaging, and the two ways the reciprocals cancel ARE the two attack mechanisms. | PROVED | LIVE |
@@ -703,6 +712,9 @@
 | K.coding.rung2_census_only | X is the rung-2 census ONLY: at rung a there are a-1 conditions, not all odd, and above the ceiling the capacity moves to a larger rung whose census the program has never computed. That is exactly why Johnson, a rung-Theta(n) theorem, is untouched. | PROVED | LIVE |
 | K.coding.the_fibre_is_a_constant_weight_code | The one technique that fires: the fibre IS a constant-weight code, so the packing bound IS its Johnson bound -- and the Delsarte improvement on it is a theorem with exact rational dual witnesses at all 98 cells. | THM | LIVE |
 | K.combinatorics.crystal_is_the_littlewood_offord_extremal | Both terminal statements are Littlewood-Offord problems, and the crystal is the Erdos/Sperner extremal: safety IS anticoncentration. The Boolean lattice, the cellular automaton and the Sierpinski curve are one object. | PROVED | LIVE |
+| K.lattice.poisson_calibration_fences_the_evidence | With 3^L vectors and norms in [1, L^{L/2}], the Poisson estimate for the accident count is asymptotically right and LOCALLY MEANINGLESS. Every toy-scale measurement of the dirty side in this programme sits in the failing regime. | PROVED | LIVE |
+| K.lattice.residue_is_blocked_for_stated_reasons | The general theorem for the residue is blocked by TWO INDEPENDENT STRUCTURAL OBSTRUCTIONS, not by unfinished effort: the subgroup is p^{1/32} where nontrivial Gauss-sum bounds need about p^{1/4}, and the ternary cube sits below the lattice's smoothing scale. Both say the same thing -- the count is a discrepancy question in exactly the regime where discrepancy is not controlled. | PROVED | LIVE |
+| K.lattice.three_objects_are_called_the_weight_floor | THREE different statements are called the weight floor: the LIVE ideal-lattice minimum w >= p^{2/d} (16 at deployed parameters), the REFUTED odd-tower ambiguity threshold, and the EFFECTIVE floor w ~ 29 where the accident mass actually sits. The first two share only the phrase; the third refines the first by nearly a factor of two. | PROVED | LIVE |
 | K.method.every_track_went_through_an_adversarial_judge | This era ran each track past an independent judge instructed to referee rather than summarise. All five verdicts came back SOUND-WITH-CORRECTIONS, and each track was then corrected in place with a dated CORRECTION block. | PROVED | LIVE |
 | K.method.identities_survive_mechanisms_die | The programme's own meta-law, stated after a twelve-item retraction ledger: IDENTITIES SURVIVE, MECHANISMS DIE. Exact relations keep their value across reversals; the explanatory stories built on them do not. | PROVED | LIVE |
 | K.physics.signs_vanish_at_a_lee_yang_point | The signs disappear exactly at x = 1/2, which is a Lee-Yang transition, and the campaign's weight q = 0.5 sits on it. The half-orbit is a quasicrystal's modular shadow. | DERIV | LIVE |
@@ -722,12 +734,14 @@
 |---|---|---|---|
 | M.answer_point | delta* = (n - kappa - 2)/n | PROVED | LIVE |
 | M.answer_point_drift | delta*_t = 1 - rho - 2/n_t | PROVED | LIVE |
+| M.answer_point_general | delta* = 1 - rho - a*/n   with   a* - 1 = n / log2\\|F\\|;   a* = 4097 at n = 2^20, giving delta*(1/2) = 0.496093, delta*(1/4) = 0.746093, delta*(1/8) = 0.871093 | PROVED | LIVE |
 | M.arc_gap | proximity gaps on the smooth domain are arc geometry, with a sharp gap at the optimal constant | PROVED | LIVE |
 | M.budget | Q >= E + (n/2)H(delta) - (1/2)log2(pi n delta(1-delta)) + log2(1 + N_0(p)) | PROVED | LIVE |
 | M.clique_bound | M <= t + 1, up to capacity | PROVED | LIVE |
 | M.fri_round_error | err_t = eps_mca(C_t, delta) + \\|Lambda(C_t^{=2}, delta)\\|/\\|F\\| | PROVED | LIVE |
 | M.gv_half_coordinate | delta* and the q-ary GV radius differ by a half-coordinate law | PROVED | LIVE |
 | M.keystone_spectral_gap | solvable on S  <=>  v * L_S has a spectral gap of length f*;  delta* = the shortest nontrivial gap | PROVED | LIVE |
+| M.list_pays_one_more_condition | MCA pays a - 1 conditions, the list pays a -- the same bill, one line longer.   MCA BINDS AT EVERY RATE, so delta* is set by MCA and the list follows;  DEEP comes free | PROVED | LIVE |
 | M.lit.kkh26_instantiation | s = 256  lands on  n = 2^20, k = 2^19, delta* = 1/2  at gap 8192 | THM | LIVE |
 | M.lit.query_floor | query complexity  =  Omega(lambda)   for constant-rate codes   ([BMMS25b]) | THM | LIVE |
 | M.lit.tensorswitch_query | query complexity  =  lambda / (-log(1 - delta^2))      (TensorSwitch) | THM | LIVE |
@@ -741,8 +755,10 @@
 
 | id | statement | status | standing |
 |---|---|---|---|
+| K.coding.answer_point_has_a_third_named_triple | The answer point is now said to be reached by three independent derivations a THIRD time, with a third set of names: the structured census, the information accounting, and the list threshold. The chain's audit names geometry, arithmetic and dynamics; the digital landing document names linear geometry, tree and spectrum. | PROVED | LIVE |
 | K.coding.attack_finished | The attack side is finished: explicit words realise radius (n-kappa-1)/n at every rate, so capacity <= delta* unconditionally for every admissible field. What remains is the safety side at delta*. | PROVED | LIVE |
 | K.coding.deployments_already_price_queries_at_capacity | Every high-performance FRI deployment already prices its queries at capacity, so the capacity question is not academic: the ethSTARK absolute-bit calibration passes its own validation gate in the system's own units. | PROVED | LIVE |
+| K.coding.four_claims_retracted_in_one_session | The session retracted four claims, three of them its own: the rho = 1/2 edge 'resolving down' (omitted the rung-multiplicity term), coordinate-section extremality (false at 2 of 6 points, and the evidence had compared against RANDOM sections, never STRUCTURED ones), c = H(mu), and 'the converse is definitively false' -- which is prime-dependent, tracking norm divisibility exactly. | PROVED | LIVE |
 | K.coding.infinity_is_exhausted_not_weak | At capacity the archimedean place is exhausted, not weak: Johnson and Elias-Bassalygo extract everything infinity contains, they are theorems at rung Theta(n) while capacity sits at a = 2, and their square root is the price of a degree-2 statistic. Only q remains. | PROVED | LIVE |
 | K.coding.margin_is_a_cliff | A margin of x bits is really a distance in n to a cliff, so any argument proving safety robustly in n is therefore wrong. That is a free correctness test for every candidate proof. | PROVED | LIVE |
 | K.coding.mca_up_to_capacity_is_disproved | MCA up to capacity is DISPROVED, and the smooth domain is the mechanism: the unsafe half is proved unconditionally from round 1, and the safe half reduces to a single radius. | PROVED | LIVE |
@@ -750,6 +766,7 @@
 | K.coding.problem_collapses_to_one_point | The budget equation collapses the open problem to a single instance, (n, rho) = (256, 1/2): everything below is provably clean, everything above provably unsafe, and rungs cannot buy back a dirty prime because the rung is quadratic and worth ~0.02 bits at the answer point. | DERIV | LIVE |
 | K.coding.second_moment_blind | The second moment is blind at capacity: Johnson bites only because the code forces overlaps below the random baseline, which happens only below radius 1 - sqrt(rho), and capacity is far above it. | PROVED | LIVE |
 | K.coding.the_prize_intends_reading_A | Determined from the source: the prize intends reading A -- a GIVEN field, and 'every code' over it. Not a family statement and not an average over fields. | PROVED | LIVE |
+| K.coding.the_proof_md_is_deliberately_stale | THE_PROOF.md is deliberately stale and says so: it predates the last five chain entries and still carries ten references to the retracted c = H(mu). The literature review found the same staleness independently a day later, from the outside. | PROVED | LIVE |
 | K.coding.the_proof_s9_is_behind_the_repository_record | THE_PROOF.md s9 is behind the repository's own record: it states c = H(mu) as closed at R519, while a later commit records c = log2(3)/2 with the H(mu) form retracted. Flagged by the review, not touched. | PROVED | LIVE |
 | K.coding.the_two_challenges_are_different_questions | The two Grand Challenges have different answers, exactly one rung apart. The list threshold is strictly larger than the MCA capacity, so a bound proved for one does not transfer to the other. | PROVED | LIVE |
 | K.coding.the_two_refutations_fail_differently | The two refutations fail for entirely different reasons: [DG25] Thm 4.14 is a covering argument using nothing about RS beyond MDS-ness, so it holds for EVERY MDS code and its s5 must force k and the shortfall to Omega(n); [KKH26]'s failure is genuinely structural. A degenerate-parameter failure and a structural failure, refuting the same statement. | PROVED | LIVE |
@@ -770,6 +787,7 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.list_pays_one_more_condition | MCA pays a - 1 conditions, the list pays a -- the same bill, one line longer.   MCA BINDS AT EVERY RATE, so delta* is set by MCA and the list follows;  DEEP comes free | PROVED | LIVE |
 | M.lit.gcxk25_sqrt_loss | list-decodability  =>  MCA,  black-box, with a SQUARE-ROOT loss | THM | LIVE |
 | M.lit.generalized_singleton | delta <= (l/(l+1)) (1 - rho)      ([ST20]) | THM | LIVE |
 | M.two_challenges_one_rung | delta*_LD and delta*_MCA differ by exactly one rung | PROVED | LIVE |
@@ -780,6 +798,7 @@
 |---|---|---|---|
 | K.coding.both_challenges_are_needed | Both Grand Challenges are needed, and the reason is out-of-domain sampling: correlated agreement buys the batching round, the list size buys the out-of-domain round, and every deployed past-Johnson system runs one -- DEEP-FRI, STIR, WHIR, ARC, TensorSwitch twice, S-two's DEEP round. | PROVED | LIVE |
 | K.coding.the_list_half_is_not_optional | The soundness of the AIR-to-proximity reduction is 'truly governed by the list-decodability of C (for list size q)' -- the paper's own phrase, backed by Thm 1.17's attack, which uses a bad list-decoding centre to reach Omega(1/n) success. That is the sharpest statement in this corpus of why the list half of the prize is not optional. | PROVED | LIVE |
+| K.coding.the_list_is_not_a_second_open_problem | MCA binds at every rate, so delta* is set by MCA and the list follows one condition later; DEEP comes free. Both bounds are verified, so the list half is a corollary here rather than a second open problem. | PROVED | LIVE |
 
 ## `O.dichotomy` — the dichotomy (MCA-or-witness)
 
@@ -803,6 +822,7 @@
 | K.complexity.pte_is_the_barrier_on_both_sides | PTE is the barrier on both sides of the campaign, and the blocking instrument meant to get past it is itself blocked by an NP-hardness result. | PROVED | LIVE |
 | K.complexity.sos_and_pc_cannot_capture_divisibility | There is a proof-complexity barrier here, not merely a hard route: Bonacina-Galesi-Lauria show SoS and Polynomial Calculus cannot capture divisibility, which is the shape of every condition in the chain. | PROVED | LIVE |
 | K.lattice.dichotomy_theorem | Modulo the Keystone: every smooth domain together with an admissible prime either satisfies MCA at the answer point, or hands over an explicit ternary lattice witness. There is no third outcome. | DERIV | LIVE |
+| K.lattice.per_instance_stays_cheap | The per-instance question is cheap and stays cheap: the base-rank instance has density 0.79 < 0.9408, so it is low-density subset sum, decided by one BKZ run in dimension 128 per named prime. So the honest final form is the dichotomy -- MCA holds at delta* unless the named prime admits a short ternary vector at rank 128. | PROVED | LIVE |
 
 ## `O.domain` — the smooth domain D = mu_n
 
@@ -813,12 +833,14 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.accident_count_orthogonality | #{v : v(omega) = 0} = (1/p) sum_{lambda in F_p} prod_{i<L} (1 + 2 cos(2 pi lambda omega^i / p)) | PROVED | LIVE |
 | M.lit.aggz25_linear_alphabet | q >= n + k * 2^{10 L / eps}      ([AGGZ25]) | THM | LIVE |
 | M.lit.grs_dual_multipliers | the GRS dual's multipliers are 1/V_D'(x);   on mu_n this becomes x/n | THM | LIVE |
 | M.lit.gyxk26_perturbation | [GYXK26] Thm 2: the constructed code has the SAME BLOCK LENGTH and differs from the original in AT MOST ONE evaluation point -- \\|{omega_i} ∩ {omega'_i}\\| >= n - 1 | THM | LIVE |
 | M.lit.ht_stride_dyadic | Hartmann-Tzeng's stride condition gcd(c,n) < delta  reads  2^{v_2(c)} < delta   at n = 2^b | THM | LIVE |
 | M.lit.smooth_is_fft_friendly | "smooth" = "FFT-friendly";  the condition is literally  n \\| q - 1 | THM | LIVE |
 | M.smoothness_is_ramification | Z_D = X^n - 1 = (X-1)^n mod 2 | PROVED | LIVE |
+| M.subgroup_below_gauss_range | at the answer point the base domain is mu_256 in a field with log2 p = 256, i.e.  N = p^{1/32},  whereas nontrivial bounds over multiplicative subgroups require \\|G\\| > p^{delta} with delta around 1/4 | PROVED | LIVE |
 
 **Claims**
 
@@ -856,6 +878,7 @@
 | M.antipodal_law | v(e_1(S)) is a POWER OF TWO,  and  e_1(S) = y^r w^v  mod w^{2v}  for v < h/2:  one antipodal pair of odd classes at level 2v, one 2-mod-4 class per level below | MEASURED | LIVE |
 | M.antipodal_phase_conditions | phase  <=>  (fold) F(pbar)*cbar_1 = cbar_3   AND   (carry) c(pbar) + pbar*cbar_2 + cbar_3 + wrap(F(ptilde)c_1) + wrap(c_3) = 0 | PROVED | LIVE |
 | M.balance | sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0 | PROVED | LIVE |
+| M.base_count_exact | \\|{e_1(B)}\\| = 3^{N/2}  exactly,   hence  c = log2(3)/2   and NOT  H(mu) | PROVED | LIVE |
 | M.binomial_ladder | #terms(odd-r equation) = min(ceil(p/2), ceil(j/2)),   #terms(even-r equation) = min(floor(p/2)+1, floor(j/2)+1),   p = \\|A\\| | PROVED | LIVE |
 | M.block2 | e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4 | PROVED | LIVE |
 | M.boolean_fold_identity | e_3(X) = A(z^2) + (1+z) B(z^2)   with   A = e_3(P) + (1+w) e_2(Q) e_1(P),   B = e_1(Q) e_2(P) + (1+w) e_3(Q) | PROVED | LIVE |
@@ -876,6 +899,7 @@
 | M.descent_lemma | THE DESCENT LEMMA, for ANY multiset of 2h-th roots (no sieve, no pair-freeness, no mass):   e_3(U) = 0 mod 4   =>   e_3(U^2) = 0 mod 2   -- kill-failure at 2h forces PHASE at the shadow | DERIV | SUPERSEDED |
 | M.digit1_law | digit_0(e_k(X)) = C(m,k)   and   digit_1(e_k(X)) = C(m-1,k-1)*x_o,   for a set X of size m with x_o odd elements | PROVED | LIVE |
 | M.digital_theorem | e_j(T) = C(m, j) mod q, for EVERY T | PROVED | LIVE |
+| M.dual_is_the_locator | h_j(S) = (-1)^j e_j(T),  so every dual functional is a linear form in the locator coefficients, and EVERY LINE IS A CODIMENSION-(a-1) LINEAR SECTION OF ONE VARIETY | PROVED | LIVE |
 | M.elementary_form | e_3(U) = sum_{s<h} (M_s - M_{s+h}) zeta^s,  M_u = #{triples of T summing to u mod 2h};   so  e_3(U) = 0 mod 2^k  <=>  M_s = M_{s+h} mod 2^k;   hence SAFETY(3) <=> for every pair-free T the triple-sum count M is not h-PERIODIC | THM | LIVE |
 | M.engine | Ebar_j = sum_r C(m-r, j-r) h_r,  h_r = e_r({phi_c}^{mu_c}) | PROVED | LIVE |
 | M.epsilon_certificate | the phase forces eps(e_1) + eps(e_2) = 1, so eps kills the whole image of Psi;   eps(F) = 1  =>  dead.   Blindness, derived: on negation-closed data eps(C) = C(m,3) mod 2 | THM | LIVE |
@@ -1017,6 +1041,7 @@
 | id | expr | status | standing |
 |---|---|---|---|
 | M.bell_surface | a multi-prover game with POINT-MASS questions has entangled value = classical value, because shared randomness realizes every one-question correlation | DERIV | LIVE |
+| M.bridge_census_is_error | for any line:  rank M(S) = 0  <=>  correlated agreement;  rank M(S) = 1  <=>  exactly one bad challenge, the ratio.   Hence  Bad(L) = image(S -> gamma_S)  -- an EQUALITY | PROVED | LIVE |
 | M.lit.bchks25_error_is_tight_at_johnson | just below Johnson the MCA error is O_rho(n / eta^5);  EXACTLY AT Johnson it jumps to Omega(n^2 / \\|F\\|) | THM | LIVE |
 | M.lit.bchks25_weighted_ca | [BCHKS25] Cor 4.4 -- weighted correlated agreement up to Johnson -- sharpens FRI soundness past [BCIKS20] Thm 8.3, and [Sta23]'s best known prover success 1/q + (1-delta)^t becomes 1/(2n) + (1 - gamma_q)^t | THM | LIVE |
 | M.zero_quantum_discount | the structural layer takes ZERO quantum discount: a single quantum prover's value equals the classical unbounded value, so the quantum delta is identically zero IN EVERY WORLD | DERIV | LIVE |
@@ -1299,6 +1324,8 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.bridge_census_is_error | for any line:  rank M(S) = 0  <=>  correlated agreement;  rank M(S) = 1  <=>  exactly one bad challenge, the ratio.   Hence  Bad(L) = image(S -> gamma_S)  -- an EQUALITY | PROVED | LIVE |
+| M.dual_is_the_locator | h_j(S) = (-1)^j e_j(T),  so every dual functional is a linear form in the locator coefficients, and EVERY LINE IS A CODIMENSION-(a-1) LINEAR SECTION OF ONE VARIETY | PROVED | LIVE |
 | M.lit.line_ball_cap | [YZ26] Lemma 3.2:  if the affine line l is not contained in B_{E+} then  \\|l ∩ B_E\\| <= (E+ + 1)/(E+ - E + 1);   at E+ = E this reads  <= E + 1 | THM | LIVE |
 | M.lit.slack_is_necessary | [YZ26] Thm 3.3:  at ZERO SLACK (E+ = E) one cannot do better than error ~ E/q -- an explicit syndrome line violates the strong (E, E, (K-1)/q) proximity-gap conclusion for every linear code with d(C) >= 2E + 2 | THM | LIVE |
 
@@ -1307,6 +1334,7 @@
 | id | statement | status | standing |
 |---|---|---|---|
 | K.coding.gamma_is_gauge_on_words_and_a_dial_on_configurations | The challenge parameter gamma is gauge on words -- unobservable -- and a dial on configurations. The mixture IS the finding, not a defect in the measurement. | MEASURED | LIVE |
+| K.coding.the_census_is_the_error | The bridge is an EQUALITY, not a bound: rank M(S) = 0 is correlated agreement and rank 1 is exactly one bad challenge, so Bad(L) is the image of S -> gamma_S. Two lines of rank algebra, no smoothness, every pair -- which is what moved the chain from marked to derived. | PROVED | LIVE |
 
 ## `O.one_octave` — the (ONE OCTAVE) certificate
 
@@ -1379,9 +1407,12 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.answer_point_general | delta* = 1 - rho - a*/n   with   a* - 1 = n / log2\\|F\\|;   a* = 4097 at n = 2^20, giving delta*(1/2) = 0.496093, delta*(1/4) = 0.746093, delta*(1/8) = 0.871093 | PROVED | LIVE |
 | M.answer_point_rung | delta* <=> s = kappa + 2 <=> rung a = 2 | PROVED | LIVE |
 | M.elias_edge | rung 1 IS the Elias edge | PROVED | LIVE |
+| M.fold_generating_identity | prod (1 - t z) = A(z) B(z^2);   A(0) = 1 makes A invertible and B(z^2)^{-1} is even, so the rung-a condition  <=>  A's ODD coefficients vanish up to a,  plus the same problem at rung ceil(a/2) | PROVED | LIVE |
 | M.johnson_nonvacuous | Johnson is non-vacuous iff a > n(sqrt(rho) - rho) | PROVED | LIVE |
+| M.list_pays_one_more_condition | MCA pays a - 1 conditions, the list pays a -- the same bill, one line longer.   MCA BINDS AT EVERY RATE, so delta* is set by MCA and the list follows;  DEEP comes free | PROVED | LIVE |
 | M.memory_recursion | m\\|Z_a\\| = P' + (n - m + 1)\\|Z_{a+1}\\| | PROVED | LIVE |
 | M.one_condition_one_rung | one free condition = one rung | PROVED | LIVE |
 | M.one_rung | safety at rung a propagates upward to every deeper radius (antitonicity) | THM | LIVE |
@@ -1395,6 +1426,7 @@
 
 | id | statement | status | standing |
 |---|---|---|---|
+| K.coding.f_was_fitted_and_is_now_derived | One formula in the chain, F, was fitted to eight data points and had been carried as if derived; the audit found it and R533 derived it from the fold's generating identity. The instruction that found it was 'make sure you understand all mechanisms and have derived all formulas'. | PROVED | LIVE |
 | K.coding.one_lemma_one_dictionary_one_map_one_integer | The chain is cohesive by construction: one lemma drives every reduction including the digit calculus, one dictionary turns certification into symmetric functions, one map drives every descent and is derived rather than posited, and one integer is four things at once. | DERIV | LIVE |
 | K.coding.one_rung_suffices | Safety propagates upward from a single rung, so the safety half needs exactly one grid point and every deeper radius is free. The prize reduces to two integers: eps(129) > 2^-128 is done, eps(130) <= 2^-128 is the one remaining grid point. | THM | LIVE |
 | K.coding.rung_is_the_height_of_cell_closure | The rung ladder IS the ultrametric tree: the rung is the height of cell-closure and equally the sparsity depth of the syndrome subspace, and the list problem needs one level deeper than MCA. | PROVED | LIVE |
@@ -1609,7 +1641,9 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.bridge_census_is_error | for any line:  rank M(S) = 0  <=>  correlated agreement;  rank M(S) = 1  <=>  exactly one bad challenge, the ratio.   Hence  Bad(L) = image(S -> gamma_S)  -- an EQUALITY | PROVED | LIVE |
 | M.butterfly | the fold is the radix-2 NTT butterfly;  p_r(S) = indicator-hat(r) | PROVED | LIVE |
+| M.dual_is_the_locator | h_j(S) = (-1)^j e_j(T),  so every dual functional is a linear form in the locator coefficients, and EVERY LINE IS A CODIMENSION-(a-1) LINEAR SECTION OF ONE VARIETY | PROVED | LIVE |
 | M.keystone_spectral_gap | solvable on S  <=>  v * L_S has a spectral gap of length f*;  delta* = the shortest nontrivial gap | PROVED | LIVE |
 | M.lit.bchks25_conjecture_112 | [BCHKS25] Conjecture 1.12 is WEAKER than the infinitude of Mersenne primes | CONJ | LIVE |
 | M.lit.bchks25_two_monomial_pairs | the two witness pairs:   s7 (prime fields, multiplicative domains)  f = x^{n - lc}, g = x^{n - (l+1)c};   s5 (char 2, subspace domains)  f = x^{2^b}, g = x^{2^{b-1}} | THM | LIVE |

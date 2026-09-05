@@ -224,6 +224,43 @@
   "status": "MEASURED",
   "verified_how": "[M]; the evenness was subsequently derived, and the axis rule with it"
  },
+ "K.coding.answer_point_has_a_third_named_triple": {
+  "concepts": [
+   "C.naming_guard",
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.answer_point_independence"
+   },
+   {
+    "kind": "about",
+    "to": "M.answer_point_general"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "three triples with nine names may be three routes or nine; until the steps are entered, 'three independent derivations' is an unverified count, and this is the exact failure the corpus was rebuilt to prevent",
+  "provenance": [
+   {
+    "anchor": "independent derivations** that agree: the structured census (`c·n/2^{s^*} ≤ A`), the",
+    "commit": "988838d",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The answer point is now said to be reached by three independent derivations a THIRD time, with a third set of names: the structured census, the information accounting, and the list threshold. The chain's audit names geometry, arithmetic and dynamics; the digital landing document names linear geometry, tree and spectrum.",
+  "status": "PROVED",
+  "verified_how": "[L] three documents compared; no two of the nine names are matched to each other anywhere"
+ },
  "K.coding.antipodal_law_is_a_three_rung_theorem": {
   "concepts": [
    "C.chebyshev_failure",
@@ -650,6 +687,43 @@
   "statement": "The bound is a domain invariant but the safety is not: #bad gamma <= C(n/2, kappa/2+1) contains only (n, kappa) and no field data, yet the comparison against eps*|F| is archimedean. The object is produced entirely by q; infinity only measures it.",
   "status": "PROVED",
   "verified_how": "a dependency audit of every input to the chain"
+ },
+ "K.coding.c_is_log2_3_over_2": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.entropy_census"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.base_count_exact"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.the_proof_s9_is_behind_the_repository_record"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "removes the last fitted constant from the deficit and names the error that produced it",
+  "provenance": [
+   {
+    "anchor": "3^{N/2}` — an exact integer, verified — so",
+    "commit": "988838d",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The base constant is c = log2(3)/2, not H(mu): the image has exactly 3^{N/2} elements, an exact verified integer, and the earlier form conflated the family (2^N) with the image. The fibre is exponential, not the unit orbit.",
+  "status": "PROVED",
+  "verified_how": "[P] R532, exact and verified; the count is p-independent at every prime tested"
  },
  "K.coding.capacity_is_a_list_size_transition": {
   "concepts": [
@@ -1836,6 +1910,39 @@
   "status": "PROVED",
   "verified_how": "[L] each system read for which code, which agreement property, which radius, which field"
  },
+ "K.coding.f_was_fitted_and_is_now_derived": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.falsifier_run"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.fold_generating_identity"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.rung",
+  "payoff": "a worked example of the audit that distinguishes a derived formula from a fitted one, with the instruction that produced it",
+  "provenance": [
+   {
+    "anchor": "B117(ii)'s `F`",
+    "commit": "988838d",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "One formula in the chain, F, was fitted to eight data points and had been carried as if derived; the audit found it and R533 derived it from the fold's generating identity. The instruction that found it was 'make sure you understand all mechanisms and have derived all formulas'.",
+  "status": "PROVED",
+  "verified_how": "[P] R533 derives F from the generating identity that replaced the fold apparatus"
+ },
  "K.coding.failure_never_descends": {
   "concepts": [
    "C.fold",
@@ -2003,6 +2110,47 @@
   "statement": "The (5,5) argument does not prove too much: at |A| = m it asks for an element of Z[sqrt2] of trace 2m and norm 1, which EXISTS at m = 3 (N = 3 + 2 sqrt2) and fails at m = 5. So (3,3) genuinely needs the prime 2, and gets it.",
   "status": "MEASURED",
   "verified_how": "harness experiments/o026bp_safety3.py: exactly six pair-free 3-sets up to translation at each of h = 16, 32, 64, against zero 5-sets"
+ },
+ "K.coding.four_claims_retracted_in_one_session": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.adversarial_judging"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.c_is_log2_3_over_2"
+   },
+   {
+    "kind": "about",
+    "to": "M.accident_is_divisibility"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.f_was_fitted_and_is_now_derived"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "the retraction rate inside a single session is the corpus's best evidence that forward-only reading would bank refuted claims",
+  "provenance": [
+   {
+    "anchor": "## 3. The corrections (the immune system)",
+    "commit": "988838d",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The session retracted four claims, three of them its own: the rho = 1/2 edge 'resolving down' (omitted the rung-multiplicity term), coordinate-section extremality (false at 2 of 6 points, and the evidence had compared against RANDOM sections, never STRUCTURED ones), c = H(mu), and 'the converse is definitively false' -- which is prime-dependent, tracking norm divisibility exactly.",
+  "status": "PROVED",
+  "verified_how": "[L] the session's own corrections table, read in full, with the cause recorded for each"
  },
  "K.coding.gamma_is_gauge_on_words_and_a_dial_on_configurations": {
   "concepts": [
@@ -4323,6 +4471,43 @@
   "status": "DERIV",
   "verified_how": "[P] -- derived as the collapse of the dark chord's whole condition, with three mod-4 hand checks"
  },
+ "K.coding.the_census_is_the_error": {
+  "concepts": [
+   "C.incidence",
+   "C.correlated_agreement"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.bridge_census_is_error"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.yz26_is_the_same_shape_as_the_safety_half"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.line",
+  "payoff": "every downstream count inherits an identity instead of an inequality",
+  "provenance": [
+   {
+    "anchor": "**The bridge (R525).**",
+    "commit": "988838d",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The bridge is an EQUALITY, not a bound: rank M(S) = 0 is correlated agreement and rank 1 is exactly one bad challenge, so Bad(L) is the image of S -> gamma_S. Two lines of rank algebra, no smoothness, every pair -- which is what moved the chain from marked to derived.",
+  "status": "PROVED",
+  "verified_how": "[P] R525, and the argument uses no smoothness, so it applies to every pair"
+ },
  "K.coding.the_deployed_hazard_is_not_proximity": {
   "concepts": [
    "C.fiat_shamir"
@@ -4787,6 +4972,42 @@
   "status": "PROVED",
   "verified_how": "[L] read at source; the paper states 1/q as negligible and 1/n as NOTICEABLE at deployed parameters"
  },
+ "K.coding.the_list_is_not_a_second_open_problem": {
+  "concepts": [
+   "C.list_decoding"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.list_pays_one_more_condition"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.the_list_half_is_not_optional"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star.LD",
+  "payoff": "if it holds, it halves the prize -- and it is in direct tension with the incumbents' framing, which is worth stating rather than hiding",
+  "provenance": [
+   {
+    "anchor": "MCA pays `a−1` conditions, the list pays `a`",
+    "commit": "988838d",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "MCA binds at every rate, so delta* is set by MCA and the list follows one condition later; DEEP comes free. Both bounds are verified, so the list half is a corollary here rather than a second open problem.",
+  "status": "PROVED",
+  "verified_how": "[P] R536, both bounds verified"
+ },
  "K.coding.the_load_path_shrank": {
   "concepts": [
    "C.absence_taxonomy",
@@ -4996,6 +5217,43 @@
   "statement": "THE_PROOF.md names Lucas, Kummer, Bass, Ennola, Miller, Weber, Hensel and Kraft and cites none of them. Spine B supplies all ten entries with bibliographic data verified at source, so ss2-1/2, 3, 8 and 9 can be presented as standing on classical ground -- a stronger position, not a weaker one.",
   "status": "PROVED",
   "verified_how": "the ten Spine B entries exist and each is pinned to the section it serves"
+ },
+ "K.coding.the_proof_md_is_deliberately_stale": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.the_proof_s9_is_behind_the_repository_record"
+   },
+   {
+    "kind": "about",
+    "to": "M.base_count_exact"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "the document that is meant to become the paper is the one carrying the retracted form -- exactly the loss this corpus exists to stop",
+  "provenance": [
+   {
+    "anchor": "which is deliberately stale: it predates",
+    "commit": "988838d",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "THE_PROOF.md is deliberately stale and says so: it predates the last five chain entries and still carries ten references to the retracted c = H(mu). The literature review found the same staleness independently a day later, from the outside.",
+  "status": "PROVED",
+  "verified_how": "[L] stated in the session's own remaining-work list, and independently observed by the literature review"
  },
  "K.coding.the_proof_s9_is_behind_the_repository_record": {
   "concepts": [
@@ -6080,6 +6338,12 @@
   "holds_in": [
    "G.smooth"
   ],
+  "killed_by": {
+   "anchor": "effective** weight floor is `w ≈ 29`, not the AM-GM floor of 16",
+   "commit": "b697e03",
+   "date": "2026-08-25",
+   "file": "notes/PRIZE_PROOF_ROUND537_20260825.md"
+  },
   "object": "O.T",
   "payoff": "the refutation of one would silently kill the other if they were merged -- and the live one has a proved successor and a claim resting on it, so the merge would have propagated a false refutation into the lattice side",
   "provenance": [
@@ -6097,9 +6361,10 @@
    }
   ],
   "read_depth": "NOTE",
-  "standing": "LIVE",
+  "standing": "SUPERSEDED",
   "statement": "Two different statements are called the weight floor: a LIVE ideal-lattice minimum bounding a ternary vector's weight below by a power of the prime, and a REFUTED odd-tower claim that ambiguity has a weight threshold. They share the phrase and nothing else.",
   "status": "PROVED",
+  "superseded_by": "K.lattice.three_objects_are_called_the_weight_floor",
   "verified_how": "the two are stated in different documents with different expressions; the refuting round names the counterexample as a circular/Prouhet family, which is an ambiguity statement, not a lattice minimum"
  },
  "K.coding.two_retractions_inside_the_arc": {

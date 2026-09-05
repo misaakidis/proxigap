@@ -70,6 +70,56 @@
   },
   "verified_how": "E1 binds at the smallest level, E2-E4 at the largest"
  },
+ "M.answer_point_general": {
+  "area": "core",
+  "edges": [
+   {
+    "kind": "generalizes",
+    "provenance": [
+     {
+      "anchor": "independent derivations** that agree: the structured census (`c·n/2^{s^*} ≤ A`), the",
+      "commit": "988838d",
+      "date": "2026-08-25",
+      "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.answer_point",
+    "verified_how": "the banked (n - kappa - 2)/n is this law at a* = 2, i.e. n = log2|F| = 256; at n = 2^20 the same law gives a* = 4097, so the two are one statement at two instances and NOT two competing constants"
+   }
+  ],
+  "expr": "delta* = 1 - rho - a*/n   with   a* - 1 = n / log2|F|;   a* = 4097 at n = 2^20, giving delta*(1/2) = 0.496093, delta*(1/4) = 0.746093, delta*(1/8) = 0.871093",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "a* is the rung, and the information accounting fixes it: the lie runs out of bits to pay its conditions at a* - 1 = n/log2|F|. The banked form delta* = (n - kappa - 2)/n is the a* = 2 case, which is n = log2|F| = 256 -- the same law, at the instance the problem collapses to",
+  "kind": "IDENTITY",
+  "payoff": "makes the answer point a LAW in n and |F| rather than a number at one instance, which is what a paper has to state",
+  "provenance": [
+   {
+    "anchor": "now reached by **three",
+    "commit": "988838d",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "delta*": "O.delta_star",
+   "n": {
+    "range": "n = 2^k",
+    "role": "block length"
+   },
+   "rho": {
+    "range": "(0,1)",
+    "role": "rate"
+   },
+   "rung": "O.rung"
+  },
+  "verified_how": "[P] reached by three independent derivations that agree -- the structured census, the information accounting, and the list threshold"
+ },
  "M.answer_point_rung": {
   "area": "core",
   "canonical": false,
@@ -398,6 +448,49 @@
    }
   },
   "verified_how": "0.207n, 0.25n, 0.229n, 0.188n at rates 1/2, 1/4, 1/8, 1/16 — so a >= 54 at the prize, while CAPACITY SITS AT a = 2"
+ },
+ "M.list_pays_one_more_condition": {
+  "area": "core",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "MCA pays `a−1` conditions, the list pays `a`",
+      "commit": "988838d",
+      "date": "2026-08-25",
+      "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.two_challenges_one_rung",
+    "verified_how": "'one rung apart' is sharpened to WHICH side binds: MCA does, at every rate, so the larger list radius is a consequence"
+   }
+  ],
+  "expr": "MCA pays a - 1 conditions, the list pays a -- the same bill, one line longer.   MCA BINDS AT EVERY RATE, so delta* is set by MCA and the list follows;  DEEP comes free",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "both bounds verified. The list is therefore NOT a second open problem",
+  "kind": "EQUATION",
+  "payoff": "collapses the two Grand Challenges to one question plus a corollary, which is the strongest possible form of the scope claim if it holds",
+  "provenance": [
+   {
+    "anchor": "MCA pays `a−1` conditions, the list pays `a`",
+    "commit": "988838d",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "delta_star": "O.delta_star",
+   "delta_star.LD": "O.delta_star.LD",
+   "rung": "O.rung"
+  },
+  "verified_how": "[P] R536, both bounds verified"
  },
  "M.mca_almost_all_fields": {
   "area": "core",

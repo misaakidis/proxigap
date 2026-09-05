@@ -26,6 +26,65 @@
   "verified_how": "measured exhaustively at n = 32 with the full profile recorded",
   "why_closed": "family-level decay is dead: the profile peaks at t = 2 rather than decaying. The originally measured law can only ever have been an IMAGE-level statement, which is the fibre law's subject"
  },
+ "M.base_count_exact": {
+  "area": "chain",
+  "canonical": true,
+  "expr": "|{e_1(B)}| = 3^{N/2}  exactly,   hence  c = log2(3)/2   and NOT  H(mu)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "an exact integer, verified, and p-INDEPENDENT (255 / 8 / 25 at every prime tested) because a clean build never wraps. Retracts the earlier c = H(mu): that conflated the FAMILY (2^N) with the IMAGE (3^{N/2}) -- the fibre is exponential, not the unit orbit",
+  "kind": "EQUATION",
+  "payoff": "the last fitted constant in the deficit becomes an exact one, and the structured count is shown to be independent of the prime",
+  "provenance": [
+   {
+    "anchor": "3^{N/2}` — an exact integer, verified — so",
+    "commit": "988838d",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c": {
+    "range": "log2(3)/2",
+    "role": "the base constant"
+   },
+   "crystal": "O.crystal",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[P] R532, exact integer, verified at three primes; the retraction of the H(mu) form is recorded with its cause"
+ },
+ "M.bridge_census_is_error": {
+  "area": "chain",
+  "canonical": true,
+  "expr": "for any line:  rank M(S) = 0  <=>  correlated agreement;  rank M(S) = 1  <=>  exactly one bad challenge, the ratio.   Hence  Bad(L) = image(S -> gamma_S)  -- an EQUALITY",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "two lines of rank algebra. NO SMOOTHNESS is used and it holds for every pair, so the census IS the error rather than bounding it",
+  "kind": "IDENTITY",
+  "payoff": "upgrades every downstream count from a bound to an identity -- the single step that moved the chain from marked to derived",
+  "provenance": [
+   {
+    "anchor": "exactly one bad challenge, the ratio. Hence `\\mathrm{Bad}(L) = \\mathrm{image}(S ↦ γ_S)` — an",
+    "commit": "988838d",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "eps_ca": "O.eps_ca",
+   "line": "O.line",
+   "witness": "O.witness"
+  },
+  "verified_how": "[P] R525, two lines of rank algebra, stated as an equality and used as one"
+ },
  "M.collision_law": {
   "area": "chain",
   "expr": "the fold-hash is COLLISION-RESISTANT MODULO ITS OWN SYMMETRIES",
@@ -52,6 +111,39 @@
   },
   "verified_how": "[M] exact at the deepest strata; the dichotomy is [P+M] sharp in both directions with no dihedral collisions"
  },
+ "M.dual_is_the_locator": {
+  "area": "chain",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.bridge_census_is_error"
+   }
+  ],
+  "expr": "h_j(S) = (-1)^j e_j(T),  so every dual functional is a linear form in the locator coefficients, and EVERY LINE IS A CODIMENSION-(a-1) LINEAR SECTION OF ONE VARIETY",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "derived rather than posited -- it replaces an assumed correspondence with an identity",
+  "kind": "IDENTITY",
+  "payoff": "collapses a family of lines onto sections of a single variety, which is what makes a census of the family finite to state",
+  "provenance": [
+   {
+    "anchor": "h_j(S) = (−1)^je_j(T)",
+    "commit": "988838d",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e_j": "O.e_j",
+   "line": "O.line",
+   "witness": "O.witness"
+  },
+  "verified_how": "[P] R526"
+ },
  "M.fibre_collapse": {
   "area": "chain",
   "expr": "per-stratum image collapse: about 86x at t = 2, about 62x at t = 3, and EXACTLY about 8 for t >= 4;  stratum 0 holds only about 13% of the total image",
@@ -77,6 +169,39 @@
    "T": "O.T"
   },
   "verified_how": "measured at n = 32, exhaustive"
+ },
+ "M.fold_generating_identity": {
+  "area": "chain",
+  "canonical": true,
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.bridge_census_is_error"
+   }
+  ],
+  "expr": "prod (1 - t z) = A(z) B(z^2);   A(0) = 1 makes A invertible and B(z^2)^{-1} is even, so the rung-a condition  <=>  A's ODD coefficients vanish up to a,  plus the same problem at rung ceil(a/2)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the whole fold collapses to this one identity. From it: the CARRY DICHOTOMY (u = 0 or u >= a, because an even polynomial has antipodal roots -- the antichain again) and F derived, closing the one formula an audit had found fitted",
+  "kind": "GENERATING-FUNCTION",
+  "payoff": "one identity replaces the fold apparatus, and it is self-similar: the same problem reappears at rung ceil(a/2), which is the recursion the telescope runs on",
+  "provenance": [
+   {
+    "anchor": "∏(1−tz) = A(z)B(z²)",
+    "commit": "988838d",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "rung": "O.rung"
+  },
+  "verified_how": "[P] R533; F was fitted to eight data points before this and is now derived"
  },
  "M.kernel_functional_law": {
   "area": "chain",

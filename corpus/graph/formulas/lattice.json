@@ -1,4 +1,168 @@
 {
+ "M.accident_count_orthogonality": {
+  "area": "lattice",
+  "canonical": true,
+  "expr": "#{v : v(omega) = 0} = (1/p) sum_{lambda in F_p} prod_{i<L} (1 + 2 cos(2 pi lambda omega^i / p))",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "exact, by additive-character orthogonality. The lambda = 0 term is the main term 3^L/p, and the ERROR IS GOVERNED ENTIRELY BY EXPONENTIAL SUMS OVER THE MULTIPLICATIVE SUBGROUP mu_N -- the product is large only when lambda lies in a Bohr set of the domain",
+  "kind": "IDENTITY",
+  "payoff": "names the residue exactly: it is a subgroup exponential sum, which determines what KIND of object it is and therefore which literature could ever close it",
+  "provenance": [
+   {
+    "anchor": "\\#\\{v : v(ω) ≡ 0\\} = \\frac1p \\sum_{λ∈F_p} \\prod_{i<L}\\big(1 + 2\\cos(2πλω^i/p)\\big)",
+    "commit": "b697e03",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND537_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": {
+    "range": "L = 128 at the instance",
+    "role": "rank"
+   },
+   "crystal": "O.crystal",
+   "domain": "O.domain",
+   "p": {
+    "range": "log2 p = 256",
+    "role": "the named prime"
+   }
+  },
+  "verified_how": "[P] orthogonality, exact"
+ },
+ "M.accident_is_divisibility": {
+  "area": "lattice",
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "the norms are a fixed `p`-independent",
+      "commit": "988838d",
+      "date": "2026-08-25",
+      "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.weight_floor",
+    "verified_how": "Parseval + AM-GM give the same floor that was previously stated as an ideal-lattice minimum, so the floor is a consequence rather than an input"
+   }
+  ],
+  "expr": "an accident is  p | N(v);  the norms are a fixed p-INDEPENDENT set, so accidents are pure divisibility.   Parseval + AM-GM give  |N(v)| <= w^{L/2},  verified attained",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "the equality case is SPECTRAL FLATNESS. So the ideal-lattice weight floor, the flatness observation and the dichotomy are ONE mechanism, not three results",
+  "kind": "INEQUALITY",
+  "payoff": "derives the weight floor instead of positing it, and explains the flatness observation as its equality case",
+  "provenance": [
+   {
+    "anchor": "the norms are a fixed `p`-independent",
+    "commit": "988838d",
+    "date": "2026-08-25",
+    "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": {
+    "range": "L = 128 at the instance",
+    "role": "rank"
+   },
+   "crystal": "O.crystal",
+   "w": {
+    "range": "1 <= w <= L",
+    "role": "weight"
+   }
+  },
+  "verified_how": "[P] R534, with the bound verified attained"
+ },
+ "M.accident_refinement": {
+  "area": "lattice",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "`\\#\\text{accidents} ≈ \\#\\{v : |N(v)| ≥ p\\}\\,/\\,p`",
+      "commit": "b697e03",
+      "date": "2026-08-25",
+      "file": "notes/PRIZE_PROOF_ROUND537_20260825.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.accident_count_orthogonality",
+    "verified_how": "the same count with the main term replaced by one that respects the norm threshold"
+   }
+  ],
+  "expr": "#accidents  ~  #{v : |N(v)| >= p} / p",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "only vectors with |N(v)| >= p can be divisible by p. This INTERPOLATES CORRECTLY between the hard threshold (p > L^{L/2} => the set is empty => zero accidents) and the naive 3^L/p, when almost all vectors clear the threshold",
+  "kind": "ASYMPTOTIC",
+  "payoff": "a main term that is right at both ends of the range instead of only one",
+  "provenance": [
+   {
+    "anchor": "`\\#\\text{accidents} ≈ \\#\\{v : |N(v)| ≥ p\\}\\,/\\,p`",
+    "commit": "b697e03",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND537_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": {
+    "range": "L = 128",
+    "role": "rank"
+   },
+   "crystal": "O.crystal"
+  },
+  "verified_how": "[P] immediate from the divisibility form"
+ },
+ "M.cube_below_smoothing_scale": {
+  "area": "lattice",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.accident_refinement"
+   }
+  ],
+  "expr": "the ideal's dual contains Z^L, so lambda_1 <= 1 and the smoothing parameter obeys eta_eps >~ sqrt(ln(1/eps)/pi) ~ 1.3, while the ternary cube's per-coordinate spread is 1 < 1.3",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "so the volume/Gaussian heuristic is NOT JUSTIFIED -- which is precisely why the accident count is erratic at every measurable scale, explaining the earlier calibration finding",
+  "kind": "INEQUALITY",
+  "payoff": "explains an observed erraticism instead of treating it as noise, and does so from a standard lower bound",
+  "provenance": [
+   {
+    "anchor": "The ternary cube's per-coordinate spread is",
+    "commit": "b697e03",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND537_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": {
+    "range": "L = 128",
+    "role": "rank"
+   },
+   "crystal": "O.crystal"
+  },
+  "verified_how": "[P] a standard smoothing-parameter lower bound plus the dual containment"
+ },
  "M.dirt_bound": {
   "area": "lattice",
   "expr": "(1 + N_0) * 2^124.15 <= 2^127  =>  N_0(p) <= 6",
@@ -102,6 +266,62 @@
   },
   "verified_how": "340, consolidating the Half-A chain 281-340"
  },
+ "M.effective_weight_floor": {
+  "area": "lattice",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "effective** weight floor is `w ≈ 29`, not the AM-GM floor of 16",
+      "commit": "b697e03",
+      "date": "2026-08-25",
+      "file": "notes/PRIZE_PROOF_ROUND537_20260825.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.weight_floor",
+    "verified_how": "the AM-GM floor is the hard lower bound; this is where the mass actually is, and the two differ by a factor of nearly two"
+   }
+  ],
+  "evidence": [
+   {
+    "null": "the AM-GM floor of 16 is where accidents live",
+    "scale": "rank 8 measured, rank 128 modelled at log2 p = 256",
+    "verdict": "w = 16 sits at +5.1 SD; w = 29 at -0.2 SD -- the effective floor is 29"
+   }
+  ],
+  "expr": "the EFFECTIVE weight floor is w ~ 29, not the AM-GM floor of 16: at L = 128 and log2 p = 256, log2|N(v)| has mean (L/2) log2(w/e^gamma) and SD ~ 10.5, so 256 sits at +5.1 SD for w = 16 and -0.2 SD for w = 29",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "a THIRD object called the weight floor. Model-checked at rank 8 only; the deployed table is model-based, not measured, and the small-w rows deviate as the Gaussian approximation predicts",
+  "kind": "INEQUALITY",
+  "payoff": "weight-16 accidents require the extreme flat tail, so the object the residue actually depends on sits at w ~ 29 -- which is where no rigidity result is known",
+  "provenance": [
+   {
+    "anchor": "effective** weight floor is `w ≈ 29`, not the AM-GM floor of 16",
+    "commit": "b697e03",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND537_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "L": {
+    "range": "L = 128",
+    "role": "rank"
+   },
+   "crystal": "O.crystal",
+   "w": {
+    "range": "1 <= w <= L",
+    "role": "weight"
+   }
+  },
+  "verified_how": "[M] model checked at rank 8 against measured means for w = 2..8; deployed row model-based"
+ },
  "M.esseen_identity": {
   "area": "lattice",
   "edges": [
@@ -186,6 +406,41 @@
    }
   },
   "verified_how": "Theorem 189-A"
+ },
+ "M.instance_density": {
+  "area": "lattice",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lit.low_density_threshold"
+   }
+  ],
+  "expr": "the base-rank instance has density  128 log2(3) / 256 = 0.79 < 0.9408,  so it is LOW-DENSITY SUBSET SUM, decided by lattice reduction in dimension 128",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "a routine BKZ run per named prime, and classically cheaper than any quantum method. This is the escape that survives both obstructions to the general theorem",
+  "kind": "EQUATION",
+  "payoff": "makes the dichotomy operational: the residue is undecided in general and cheap per instance, which is a publishable state rather than a gap",
+  "provenance": [
+   {
+    "anchor": "\\frac{128·\\log_23}{256} = 0.79 < 0.9408",
+    "commit": "b697e03",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND537_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "crystal": "O.crystal",
+   "p": {
+    "range": "log2 p = 256",
+    "role": "the named prime"
+   }
+  },
+  "verified_how": "[P] the density figure is exact"
  },
  "M.lambda1": {
   "area": "lattice",
@@ -353,6 +608,41 @@
    "harith": "O.harith"
   },
   "verified_how": "harith track"
+ },
+ "M.subgroup_below_gauss_range": {
+  "area": "lattice",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.accident_count_orthogonality"
+   }
+  ],
+  "expr": "at the answer point the base domain is mu_256 in a field with log2 p = 256, i.e.  N = p^{1/32},  whereas nontrivial bounds over multiplicative subgroups require |G| > p^{delta} with delta around 1/4",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "two orders of magnitude of exponent below the known range -- the HARD regime of a long-standing analytic problem, not a gap in effort",
+  "kind": "INEQUALITY",
+  "payoff": "says WHY the general theorem is out of reach, in the units the analytic literature uses, so the blockage is checkable rather than asserted",
+  "provenance": [
+   {
+    "anchor": "N = p^{1/32}",
+    "commit": "b697e03",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND537_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "domain": "O.domain",
+   "p": {
+    "range": "log2 p = 256",
+    "role": "the named prime"
+   }
+  },
+  "verified_how": "[P] against the known ranges for subgroup Gauss-sum bounds; the conclusion is that current technology does not reach, not that a theorem is impossible"
  },
  "M.weight_floor": {
   "area": "lattice",

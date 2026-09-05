@@ -3163,3 +3163,67 @@ banked as a *claim about both*, not as a new formula.
 
 **Bound.** 0 problems with `--anchors`; isolated formulas back to the 23-node
 baseline after the literature rows were pointed at the equations they carry.
+
+---
+
+## Batch 45 — rounds 517–537, and the residue located (gap backfill 25/29)
+
+**Range** `217c5d1` … `3f2a9fd`, 25 commits. The `refs/lit/` lane ends here
+(`4a84956` is its first commit); the last four commits return to the programme's
+own mathematics.
+
+**Sources read**: `SYNTHESIS_SESSION_517_536_20260825.md` @ `988838d` (in full)
+and `notes/PRIZE_PROOF_ROUND537_20260825.md` @ `b697e03` (in full). The
+remaining `refs/lit` commits in this range fill entries batch 43 banked at index
+level and batch 44 banked at mechanism level.
+
+**The one that mattered — a generalisation, caught by Gate 4 rather than
+overwritten.** The synthesis states `δ* = 1 − ρ − a*/n` with `a* − 1 = n/log₂|F|`
+and `a* = 4097` at `n = 2^20`. The corpus already held `M.answer_point` as
+`δ* = (n − κ − 2)/n`, i.e. `a* = 2`. At `n = 2^20` those are different numbers —
+`0.4999981` against `0.496093` — and the mint guard would have refused the id.
+They are not competitors: `a* = 2` is the law at `n = log₂|F| = 256`, which is
+the instance `K.coding.problem_collapses_to_one_point` says the problem collapses
+to. Banked as `M.answer_point_general` with a `generalizes` edge onto the
+incumbent, which keeps its standing and its provenance. **Two months ago this
+would have been an overwrite.**
+
+**Banked — 13 formulas.** The six results of the session:
+`M.bridge_census_is_error` (R525 — the census *is* the error, an equality, two
+lines of rank algebra, no smoothness; this is also the `M(S)` rank dichotomy that
+batch 44's [YZ26] correspondence pointed at and could not find in the graph),
+`M.dual_is_the_locator` (R526), `M.base_count_exact` (R532 — `3^{N/2}`, hence
+`c = log₂3/2`), `M.fold_generating_identity` (R533 — the whole fold in
+`∏(1−tz) = A(z)B(z²)`), `M.accident_is_divisibility` (R534, with a
+`derives-from` edge onto `M.weight_floor`: the floor is now a consequence, not an
+input), `M.list_pays_one_more_condition` (R536). Then R537's residue:
+`M.accident_count_orthogonality`, `M.accident_refinement`,
+`M.effective_weight_floor`, `M.subgroup_below_gauss_range`,
+`M.cube_below_smoothing_scale`, `M.instance_density`.
+
+**A cross-lane confirmation, and it is the first one this rebuild has produced.**
+R537 computes the instance density as `0.79 < 0.9408` and calls it low-density
+subset sum. `M.lit.low_density_threshold` — banked two batches ago from
+`refs/lit/low_density_subset_sum.txt`, which records that *"both rounds compare
+against this number and neither cites it"* — is that threshold. The edge is now
+in the graph in both directions.
+
+**A supersession, and it is a naming one.**
+`K.coding.two_objects_are_called_the_weight_floor` is superseded by
+`K.lattice.three_objects_are_called_the_weight_floor`. The third is R537's
+**effective** floor `w ≈ 29` against the AM-GM floor of 16 — and it is dated
+2026-08-25, two days *before* the note that established the first two. A forward
+sweep would have banked the count of two and stopped looking.
+
+**Banked — 11 claims**, including the retraction ledger
+(`K.coding.four_claims_retracted_in_one_session` — three of the four were the
+session's own), the calibration fence
+(`K.lattice.poisson_calibration_fences_the_evidence` — every toy-scale
+measurement of the dirty side sits in the failing regime), and
+`K.coding.answer_point_has_a_third_named_triple`: "three independent
+derivations" is now asserted in three documents under **nine different names**,
+with no two matched to each other anywhere. `Q.answer_point_independence` is
+correspondingly worse, not better, and now says so.
+
+**Bound.** 0 problems with `--anchors`; isolated formulas at the 23-node
+baseline; one node moved to closed (45).
