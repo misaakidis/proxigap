@@ -50,6 +50,11 @@ symbolically · **[P as marked]** proved with named measured inputs · **[finite
 > contradicts it (§§78–80). At rung 3 every split dies: **ℤ-safety(3) is a theorem** (§79). At rung `j ≥ 4` the endgame
 > is proved for a half of size `≤ 3` (§80 A, B) and open beyond — the binomial wall of §80(e′).
 
+> **Link 4 is now closed at every prime for rung 3 (§§84–86).** Split by residue mod `p` into `p` halves; the shadow law,
+> descent and single-term groups kill everything at `p ≥ 7`; the patterns left at `p = 3, 5` die at the ramified prime within
+> the first `p` digits, one of them after a second fold. **Theorem: for every prime `p` and every `a`, a fold-injective
+> `T ⊆ ℤ/p^a` with `|T| ≥ 3` has `e₃(T) ≠ 0`.**
+
 > **Link 4 at large primes is three lines (§82(c)).** Digit 0 at `p` is Lucas: `e_j(T) = 0 ⟹ p \mid C(|T|, j)`. With
 > `|T| ≤ C(j)` this is impossible for `p > C(j)`: **safety(`j`) holds for fold-injective sets in `ℤ/p^a`, every `a`, every
 > prime `p > C(j)`** — at rung 3, every `p ≥ 13`. The hard primes are the small ones, `p = 2` hardest, because Lucas at `p`
@@ -142,8 +147,7 @@ What the chain says to a STARK implementer:
 | **ℤ-safety(3)** — no pair-free `T`, `|T| ≥ 3`, has `e₃(T) = 0` over `ℤ`, every `h = 2^m` | **`[P]`** (§79) |
 | mass bound at every rung, `|T| ≤ C(j)` independent of `h` | `[P]` (§77, §81(d)) |
 | ℤ-safety(`j`), `j ≥ 4` | `[C]` — finite step open past a half of size 3 (§80) |
-| safety(3) for fold-injective sets in `ℤ/p^a`, every `a`, **every prime `p ≥ 7`** | `[P]` (§82(c) for `p ≥ 13`, §84 for `p = 7, 11`) |
-| safety(3) at `p = 5` (two residue patterns left) and `p = 3` (thirteen left) | `[C]`; §85's three lemmas killed three; the rest are the three-halves pair equations |
+| **safety(3) for fold-injective sets in `ℤ/p^a`, every prime `p`, every `a`** | **`[P]`** (§79 `p = 2`; §82 `p ≥ 13`; §84 `p = 7, 11`; §§85–86 `p = 3, 5`) |
 | safety(`j`) for fold-injective sets in `ℤ/p^a`, every prime `p > C(j)` | `[P]` (§82(c)) |
 | fold-injective safety(3) at `p = 3, 5, 7, 11` | `[C]`; exhaustive at `N = 9, 27, 25`, sampled at `81, 125, 49` |
 | the mass bound for `j`-flat sets at arbitrary conductor `N` | `[P]` (§82(b)) |

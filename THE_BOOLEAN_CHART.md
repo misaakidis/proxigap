@@ -966,6 +966,13 @@ Harness `experiments/o026_radial_escape.py`.
   `(0,1,5,5,1)` at `p = 5` and `(1,2,8)` at `p = 3`; the singleton patterns at `p = 3` all reduce to `e₁(T₁)e₁(T₂) = y^{-1}`.
   Left: two patterns at `p = 5`, thirteen at `p = 3`. Harness `experiments/o026bv_endgame_lemmas.py`.
 
+- **SAFETY(3) ON EVERY CYCLIC `p`-GROUP (O026 §86) `[P]`:** at the ramified prime `E_ρ \bmod π^p` is a function of the
+  residues mod `p` of the halves alone (Lucas), so the remaining patterns are finite checks: twelve `p = 3` patterns die
+  mod `π³`; `(3,3,4)` survives only with `T₀, T₁` in single classes and `T₂` two pairs, and dies at the mod-9 split (a
+  single-term group with class sizes `≤ 3`); both `p = 5` patterns die mod `π⁵`. **Theorem: for every prime `p` and every
+  `a`, no `T ⊆ ℤ/p^a` on which `x ↦ px` is injective, `|T| ≥ 3`, has `e₃(T) = 0`.** The 2-power case is §79; every other
+  prime is Lucas at `p` plus the fold. Harness `experiments/o026bw_ramified_digits.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
