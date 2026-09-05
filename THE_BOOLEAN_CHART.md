@@ -900,10 +900,22 @@ Harness `experiments/o026_radial_escape.py`.
   a root of unity** — the `(5,5)` case, i.e. G2 at one mass. Exhaustively true at `h = 16, 32, 64` `[finite]`.
   Harness `experiments/o026bo_mass_ten.py`.
 
+- **SAFETY(3) IS PROVED (O026 §79) `[P]`:** the last surviving case is mass 10 with `|A| = |B| = 5`, where §78(e) makes the two
+  pair equations the single relation `a b^* = y^k`. Transporting it by `σ₃` — using Newton in each half, `σ₃(a) = a(a²−3Ẽ)` and
+  `σ₃(b) = b(b²−3y^{−1}Ẽ)` — gives `u_A u_B^* = y^{2k}`, and substituting `b^* = y^k/a` collapses to
+  `Ẽ^*·a·σ₃(a) = −Ẽ·y^{2k−1}`, hence **`|a_c|·|a_{3c}| = 1` at every embedding**. So `N = a a^*` satisfies `N σ₃(N) = 1`, is
+  fixed by `⟨9,−1⟩` (index 2 in `(ℤ/h)^×`) and by `−1`, and therefore lies in **`ℤ[√2]`** — with trace `2|A| = 10` (the mean
+  identity) and norm 1. That needs `v² = 12`. Contradiction. The argument is mass-specific: at `|A| = 3` it asks for
+  `N = 3 + 2√2 = (1+√2)²`, which exists (and exactly six pair-free 3-sets realise `|a_c||a_{3c}| = 1` at every `h` tested), so
+  `(3,3)` is killed at the prime 2 instead — by digit 1 of the even pair equation, which is identically `1` when both halves are
+  `≡ 3 mod 4`. **Theorem: for every `h = 2^m ≥ 4`, no `T ⊆ ℤ/2h` with `T ∩ (T+h) = ∅` and `|T| ≥ 3` has `e₃(T) = 0`.** G1 and G2
+  are not solved — they are bypassed, §77 having left them only finitely many masses to defend. Harness
+  `experiments/o026bp_safety3.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
 mono-parity ⟺ lift; the born bound is proved on the deep branch (§46), on the bare-pair antipodal branch under §42's decomposition (§47), and by §11 on every member with even halves of valuations ≥ 2; open are exactly G1 and G2 of §51; nothing here exhibits or
 excludes a dark member. *(`notes/PRIZE_PROOF_O026_20260902.md`.)*
 
-**Safety(3) is not proved. The prize is not proved.**
+**Safety(3) is proved (O026 §§77–79). The prize's other half is not addressed here.**

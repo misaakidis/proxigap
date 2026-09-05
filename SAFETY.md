@@ -772,6 +772,17 @@ rediscovered it as `φ` — **owned duplicate**, canonical form R666.
 
 ## 7. THE OPEN LINK — completeness
 
+> ### **CLOSED (O026 §79, 2026-09-05).** **Safety(3) is proved.** The open link below is
+> superseded, not resolved on its own terms: it is *bypassed*. O026 §77 bounds the mass of an
+> exact zero (`|T| ≤ 12`, from the summed Newton inequality `(|T|−2)² ≤ 9δ`), the mod-2 mass law
+> narrows it to `|T| ∈ {6, 10}`, and the surviving half-splits `(3,3), (3,7), (7,3)` (digit 1),
+> `(4,6), (6,4)` (O026 §78: a symmetric half cannot have a unit `e₂`) and `(5,5)` (O026 §79:
+> `a a^*` would be an element of `ℤ[√2]` of trace 10 and norm 1) are each impossible. So
+> completeness is no longer needed for safety(3); it remains an interesting statement about the
+> menu in its own right. Harnesses `o026bn_mass_bound.py`, `o026bo_mass_ten.py`,
+> `o026bp_safety3.py`.
+
+
 > **Statement.** Every phase member is a menu member: invariant base ⊔ bounded cherry.
 > Equivalently, at one node the exchange (`(I)` reads A's defect into B's carry, `(II)` reads back)
 > admits no fixed point beyond one borrow. Equivalently, the carry lies in `im Ψ` only in the
