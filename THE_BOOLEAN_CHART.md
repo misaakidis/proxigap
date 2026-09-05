@@ -953,6 +953,13 @@ Harness `experiments/o026_radial_escape.py`.
   where two factors have order `≥ 4`. **Records are one transform**: `e₃ = (p₁∗p₁∗p₁ − 3p₁∗p₂ + 2p₃)/6` in `ℤ[G]`.
   Harness `experiments/o026bt_group_ring.py`.
 
+- **The fold induction at an odd prime (O026 §84) `[P]`:** split `T` by residue mod `p` into `p` halves `T̃_r ⊆ ℤ/p^{a−1}`;
+  `e₃(T) = Σ_ρ ζ^ρ E_ρ` with `E_ρ = Σ_R y^{c(R)} Π e_{m_R(r)}(T̃_r)` over residue multisets `R` with sum `ρ` (carry `c`).
+  Shadow law (`y ↦ 1`), descent, and single-term kills (safety(1), (2), and induction on `a`) prove **safety(3) for
+  fold-injective sets in `ℤ/p^a` for every `p ≥ 7`**; `p = 5` is left with four residue patterns and `p = 3` with fourteen,
+  all binomial-to-quintic groups, `p = 5`'s containing a root-of-unity `e₂` of a 5-set (§78's entry point). Harness
+  `experiments/o026bu_odd_prime_induction.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
