@@ -1,3 +1,5 @@
+> **Superseded (2026-09-05).** Targets T1 and T2 below were refuted in O026 §§71–72 (Teichmüller avoidance fails at `h = 32`, the 3-adic unit law at `h = 64`), and safety(3) was then proved by a different route in §§77–79 (PR 10). Kept as the record of the direction that was handed off.
+
 # Prompt — the general theorem direction (3-adic unit law / Teichmüller avoidance)
 
 You are continuing a mathematical research campaign in the repository `misaakidis/proxigap` toward the safety half
