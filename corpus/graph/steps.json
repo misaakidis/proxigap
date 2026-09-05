@@ -1678,5 +1678,253 @@
   "via": [
    "C.angular_radial"
   ]
+ },
+ {
+  "from": [
+   "M.newton_e3_criterion"
+  ],
+  "introduces_hypothesis": "c odd; the <3>-orbit of odd residues closes",
+  "provenance": [
+   {
+    "anchor": "F(c)³ ≤ 3F(c)|P(c)| + 2F(3c)",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.growth_inequality",
+  "verified_how": "the Newton criterion evaluated at one odd embedding and read as an inequality",
+  "via": [
+   "C.archimedean_growth"
+  ]
+ },
+ {
+  "from": [
+   "M.growth_inequality",
+   "M.parseval_hierarchy"
+  ],
+  "introduces_hypothesis": "e_3(T) = 0; T pair-free",
+  "provenance": [
+   {
+    "anchor": "n ≤ 2 + 3\\sqrt δ",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.mass_bound",
+  "verified_how": "multiply by F(c) BEFORE summing so what must be controlled is sum_c F(3c) = sum_c F(c); then Parseval twice, power mean, Cauchy-Schwarz. Harness o026bn_mass_bound.py",
+  "via": [
+   "C.archimedean_growth"
+  ]
+ },
+ {
+  "from": [
+   "M.mass_bound",
+   "M.digit1_law",
+   "M.theorem_A_halves"
+  ],
+  "provenance": [
+   {
+    "anchor": "**`n ∈ \\{6, 10\\}`.**",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.mass_is_6_or_10",
+  "verified_how": "the mod-2 mass law plus the mass bound plus |A|,|B| >= 3; harness o026bo_mass_ten.py",
+  "via": [
+   "C.pair_free",
+   "C.lucas"
+  ]
+ },
+ {
+  "from": [
+   "M.rung_split"
+  ],
+  "provenance": [
+   {
+    "anchor": "at `j = 4` it reads",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.pair_equations",
+  "verified_how": "the j = 3 case of the split; verified over Z at h = 16, 32",
+  "via": [
+   "C.pair_free"
+  ]
+ },
+ {
+  "from": [
+   "M.pair_equations",
+   "M.reciprocity"
+  ],
+  "introduces_hypothesis": "the split is (4,6) or (6,4)",
+  "provenance": [
+   {
+    "anchor": "e₂(B)` is a root of unity",
+    "commit": "500003c",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.symmetric_half_identity",
+  "verified_how": "duality turns (i) into e_2(B) = -y^{sumA-1} conj(a)/a, of absolute value 1 everywhere, hence a root of unity by Kronecker; and (ii) into b = y^m conj(b)",
+  "via": [
+   "C.reciprocity",
+   "C.kronecker_endgame"
+  ]
+ },
+ {
+  "from": [
+   "M.pair_equations",
+   "M.reciprocity"
+  ],
+  "introduces_hypothesis": "the split is (5,5)",
+  "provenance": [
+   {
+    "anchor": "a\\,b^* = y^{k}",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.five_five_relation",
+  "verified_how": "the same duality collapses (i) and (ii) to a single relation",
+  "via": [
+   "C.reciprocity"
+  ]
+ },
+ {
+  "from": [
+   "M.five_five_relation",
+   "M.newton_e3_criterion"
+  ],
+  "provenance": [
+   {
+    "anchor": "hence  **`|a_c|·|a_{3c}| = 1` at every embedding.**",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.norm_transport",
+  "verified_how": "apply sigma_3 to the relation, substitute, clear denominators; four lines",
+  "via": [
+   "C.galois_fixed_field"
+  ]
+ },
+ {
+  "from": [
+   "M.norm_transport"
+  ],
+  "provenance": [
+   {
+    "anchor": "the group `⟨9,−1⟩` has **index 2**",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.pell_obstruction",
+  "verified_how": "N = a conj(a) satisfies N sigma_3(N) = 1 and is real, so it is fixed by <9,-1> of index 2, whose fixed field is Q(sqrt2); trace from the mean identity, norm from the relation",
+  "via": [
+   "C.galois_fixed_field"
+  ]
+ },
+ {
+  "from": [
+   "M.mass_is_6_or_10",
+   "M.digit1_law",
+   "M.symmetric_half_identity",
+   "M.pell_obstruction"
+  ],
+  "provenance": [
+   {
+    "anchor": "They are **bypassed**",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.safety3",
+  "verified_how": "six splits, six kills: (3,3),(3,7),(7,3) at the prime 2; (4,6),(6,4) by the symmetric half; (5,5) by the Pell condition. Harness o026bp_safety3.py",
+  "via": [
+   "C.kronecker_endgame",
+   "C.pair_free"
+  ]
+ },
+ {
+  "from": [
+   "M.rung_split"
+  ],
+  "introduces_hypothesis": "safety(j-1) -- the theorem is an induction on the rung",
+  "provenance": [
+   {
+    "anchor": "safety(`j−1`) holds, then `|A|, |B| ≥ 3`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.theorem_A_halves",
+  "verified_how": "one line from the odd-r equation and e_1(A) != 0 on a pair-free set",
+  "via": [
+   "C.pair_free"
+  ]
+ },
+ {
+  "from": [
+   "M.rung_split",
+   "M.reciprocity"
+  ],
+  "introduces_hypothesis": "safety(j-2)",
+  "provenance": [
+   {
+    "anchor": "with `|A| = 3`, then `|B| ∉ \\{2j−2,\\ 2j−4\\}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.theorem_B_splits",
+  "verified_how": "duality on both halves, Kronecker, then the coordinate count on a pair-free 3-set",
+  "via": [
+   "C.kronecker_endgame",
+   "C.reciprocity"
+  ]
+ },
+ {
+  "from": [
+   "M.rung_split"
+  ],
+  "provenance": [
+   {
+    "anchor": "the odd-`r` equation is a binomial for `p ≤ 4`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.binomial_ladder",
+  "verified_how": "term counting on the split, uniform in j; harness o026bq_general_rung.py",
+  "via": [
+   "C.pair_free"
+  ]
  }
 ]

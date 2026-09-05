@@ -100,6 +100,29 @@
    "returns": "a yes/no: does the prime ideal contain a short nonzero ternary vector"
   }
  },
+ "O.antipodal_deficiency": {
+  "defined_at": {
+   "anchor": "Σ_{c\\ odd\\ (2h)} |p_{2^a}(c)|² = \\tfrac h2 · D_a",
+   "commit": "c426586",
+   "date": "2026-09-05",
+   "file": "notes/PRIZE_PROOF_O026_20260902.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.delta_star",
+   "O.T"
+  ],
+  "name": "the antipodal deficiency D_a(T) (delta at level 1)",
+  "separation": "delta* is a radius in [0,1]; D_a is a non-negative integer. D_0 = 2n by pair-freeness and D_1 = 2*delta",
+  "signature": {
+   "NOT": "NOT delta*, which is a RADIUS -- a fraction of n. This is an integer count on the shadow of T. Same first letter, different type; delta here is D_1/2, the number of shadow points whose antipode is missing",
+   "of": [
+    "T",
+    "a"
+   ],
+   "returns": "an integer count: sum_u (m_a(u) - m_a(u + N_a/2))^2 over residues mod N_a = 2h/2^a, where m_a counts T in each class"
+  }
+ },
  "O.code": {
   "defined_at": {
    "anchor": "evaluations of polynomials of degree `< κ`",
@@ -464,6 +487,30 @@
     "kappa"
    ],
    "returns": "an integer, a = s - kappa"
+  }
+ },
+ "O.safety": {
+  "defined_at": {
+   "anchor": "> ### `e₃(T) = Σ_{\\{t,t',t''\\} ⊆ T} ζ^{t+t'+t''} ≠ 0.`",
+   "commit": "034a8e6",
+   "date": "2026-09-05",
+   "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.family",
+   "O.rho_sigma",
+   "O.e_j"
+  ],
+  "name": "safety(j) — the safety half of the prize",
+  "separation": "F_j is a set of configurations; safety(j) is a predicate on the whole conductor. rho_sigma is the arithmetic residual this half leaves, a single real number, not a yes/no",
+  "signature": {
+   "NOT": "NOT the family F_j, which is the SET on which e_j vanishes -- safety(j) is the assertion that F_j has no pair-free member of size >= j. And NOT the MCA/list half of the prize, which this arc does not address",
+   "of": [
+    "h",
+    "j"
+   ],
+   "returns": "a yes/no: does every pair-free T subset Z/2h with |T| >= j have e_j(T) != 0"
   }
  },
  "O.witness": {

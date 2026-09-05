@@ -1481,3 +1481,105 @@ Two schema questions are flagged in `APPROACH.md` Part IV and left open: whether
 the way `OBJECT` does.
 
 **Batch bound:** neither — an audit batch, ended by its own scope.
+
+---
+
+# BATCH 21 — gap backfill 1/29: O026 §§76–80, and safety(3)
+
+*Cursor `c426586` → `500003c`, 10 commits. First batch under the new workflow:
+every node read from a note blob with `batch.py read`, every provenance tuple
+anchored with `batch.py anchor`, and the neighbourhood pulled with `dossier`
+before anything was written.*
+
+**Sources read (all note blobs, none a commit message):**
+`SYNTHESIS_SESSION_O026_77_79_20260905.md` @ `034a8e6`;
+`notes/PRIZE_PROOF_O026_20260902.md` @ `c426586` (§80), `500003c` (§§77–78),
+`44d971d` (§76, for the tombstone); `SAFETY.md` @ `501df72` (the closure banner).
+
+## Gate 4 — the confrontation, before writing
+
+`dossier(O.e_j)` and `dossier(O.T)` returned 18 and 16 live nodes. **All of them
+are the census/pencil side** — `M.digital_theorem`, `M.reciprocity`,
+`M.carry_formula`, the family `F_j`. The safety half was present only as
+`O.rho_sigma` ("the whole arithmetic residual of the safety half", one number)
+and had no statement of its own. So this arc is genuinely new content, not a
+restatement — but it attaches: the duality it runs on is `C.reciprocity` and
+`M.reciprocity`, already banked, and `derivation(M.safety3)` now walks back
+through `M.inverse_set_identity` at `d56ea833`.
+
+**Two duplications avoided by the confrontation.** The note's
+`e_k(X) = y^{ΣX}e_{m−k}(X)^*` is `C.reciprocity`, already registered — no second
+concept minted. And digit 0 of the digit law **is** `M.digital_theorem`; only
+digit 1 is new, so `M.digit1_law` was minted `refines`-edged to it rather than as
+a fresh law. The note says so itself: *"§22's law, re-derived in two lines."*
+
+## Banked
+
+**2 objects.** `O.safety` — safety(j), with `NOT:` naming the two confusable
+neighbours (the family `F_j` is the *set* where `e_j` vanishes; safety(j) is the
+predicate) — and `O.antipodal_deficiency` `D_a(T)`, whose `NOT:` line is the one
+that matters here: **it is an integer count, not `δ*`, which is a radius.** Same
+letter, different type, and §80(c) generalises it to a whole ladder with
+`D_0 = 2n` (pair-freeness) and `D_1 = 2δ`.
+
+**3 concepts**, all mechanisms the notes name explicitly:
+`C.archimedean_growth` (read the exact-zero equation as growth over the ⟨3⟩-orbit
+and sum it — *after multiplying by `F(c)`*, which is the whole trick),
+`C.galois_fixed_field` (⟨9,−1⟩ has index 2, fixed field `ℚ(√2)`), and
+`C.kronecker_endgame` — §80(f) states the shared shape of every endgame kill in
+the programme *once, in its own voice*, which is exactly the kind of thing that
+had no node before.
+
+**17 formulas, 12 steps, 5 claims, 1 question.** The headline is `M.safety3`
+(`e₃(T) ≠ 0` for pair-free `|T| ≥ 3`), with the chain under it:
+`M.newton_e3_criterion` → `M.growth_inequality` + `M.parseval_hierarchy` →
+`M.mass_bound` (`n ≤ 2 + 3√δ`, so `n ≤ 12`) → `M.mass_is_6_or_10` → the six kills
+(`M.digit1_law` at the prime 2, `M.symmetric_half_identity` at (4,6)/(6,4),
+`M.pell_obstruction` at (5,5)). Plus the general rung: `M.rung_split`,
+`M.theorem_A_halves`, `M.theorem_B_splits`, `M.binomial_ladder`.
+
+`independence(M.safety3)` returns **1 live path, "single path"** — correct and
+worth having said out loud. This is one argument, not three.
+
+## Closed
+
+`M.mass_bound_76` — §76's `(|T|−2)² ≤ (9h/4)·δ` — **SUPERSEDED, not refuted**,
+`killed_by` `500003c`, successor `M.mass_bound`. §77 sharpened it by exactly the
+factor `h/4` that §76(e) had itself predicted was missing. The `h` was what made
+§76 vacuous on the shallow stratum; the tombstone records that, because a
+retracted constant that is deleted gets re-derived.
+
+## The one MEASURED claim, with its null
+
+`K.coding.five_five_kill_is_mass_specific` is filed `MEASURED` with a full
+evidence record, because the interesting part is that the argument **does not
+prove too much**: at `|A| = m` the Pell condition is `v² = (m²−1)/2`, which
+*exists* at `m = 3` (`N = 3 + 2√2`). Null: the same search on 5-sets. Scale:
+`h = 16, 32, 64`. Verdict: exactly six 3-sets at each `h`, zero 5-sets. Without
+the null this reads as a null result; with it, it is the check that `(3,3)`
+genuinely needs the prime 2 and gets it.
+
+## Did the workflow change take?
+
+The checkpoint question from `APPROACH.md`, answered on the first batch:
+
+| | batch 21 | the first 19 batches |
+|---|---|---|
+| new nodes at `read_depth: NOTE` | **34 of 34** | 33 of 134 formulas, 19 of 92 claims |
+| provenance tuples with an anchor | **41 of 41**, all verified by `--anchors` | 142 of 383 |
+
+## Deferred
+
+- `44d971d` (§76) was read only for the tombstone's anchor, not swept. Batch 22
+  starts at `5112cdb` and reaches it properly.
+- §80(g)'s `C(j)` mass-bound generalisation is `[audit]` in the note with the
+  constant a sketch (`≈ 8, 24, 45, 80` at `j = 3,4,5,6`). Recorded inside
+  `Q.safety_j`'s `what_would_settle_it`, **not** banked as a formula — the note
+  fences it and the corpus keeps the fence.
+- `M.pair_equations`, `M.newton_e3_criterion`, `M.growth_inequality`,
+  `M.norm_transport`, `M.five_five_relation` and `M.mass_is_6_or_10` carry no
+  `payoff`; the notes state consequences for the chain, not for the programme.
+  Left empty rather than invented.
+
+**Batch bound:** commits — 10 of a 25 ceiling, ended by the natural seam at §77
+(the §§71–75 refutations are one arc and belong together in batch 22).

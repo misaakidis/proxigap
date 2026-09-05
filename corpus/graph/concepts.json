@@ -27,6 +27,10 @@
   "gloss": "safety at one radius propagating upward to every deeper radius, so a guarantee needs a single grid point rather than a curve",
   "name": "antitonicity / one-rung monotonicity"
  },
+ "C.archimedean_growth": {
+  "gloss": "read an exact-zero equation at every complex embedding as a GROWTH statement rather than an arithmetic one; the <3>-orbit of odd residues closes, so summing the pointwise inequality over the orbit -- after multiplying by F(c), which is the whole trick -- turns it into two Parseval identities and bounds the mass",
+  "name": "the archimedean instrument"
+ },
  "C.blindness": {
   "gloss": "Z[zeta_n] at the prime above 2 contains no p, so a purely digital argument can produce the numerator of an error bound but never the denominator",
   "name": "digital blindness to field size"
@@ -99,6 +103,10 @@
   "gloss": "in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts on the degree as well as the domain",
   "name": "Frobenius / squaring-is-doubling"
  },
+ "C.galois_fixed_field": {
+  "gloss": "sigma_3 acts on Z[zeta_h]; ord_h(3) = h/4 and -1 is not in <3>, so <9,-1> has index 2 and its fixed field is Q(sqrt 2). An element fixed by it and real is forced into Z[sqrt 2], where trace and norm are two integer equations",
+  "name": "fixed fields of the cube map"
+ },
  "C.gauge_vs_dial": {
   "gloss": "a parameter that is unobservable on one object and controlling on another; gamma is gauge on words and a dial on configurations",
   "name": "gauge versus dial"
@@ -138,6 +146,10 @@
  "C.joukowski": {
   "gloss": "the degree-2 quotient identifying z with 1/z; the dimension drop under which short orbits appear as fixed loci",
   "name": "the Joukowski quotient"
+ },
+ "C.kronecker_endgame": {
+  "gloss": "the single shape every endgame kill in this programme has: the pair equations plus duality force some symmetric function of a half to have all conjugates of modulus 1; Kronecker makes it a root of unity; pair-freeness computes its coordinate norm and finds it larger than 1. Instances: e_2(B) at (4,6), a*conj(a) at (5,5), e_1(A) in Theorem B",
+  "name": "the Kronecker endgame"
  },
  "C.kummer": {
   "gloss": "the 2-adic valuation of a binomial coefficient counts carries; gives the fixed-mask criterion for the engine's weights",

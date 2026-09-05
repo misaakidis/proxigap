@@ -208,6 +208,37 @@
   ],
   "settled_by": "a proof, or a counterexample at n = 64"
  },
+ "Q.safety_j": {
+  "about": [
+   "O.safety",
+   "O.e_j"
+  ],
+  "asks": "Is safety(j) true for j >= 4 -- does every pair-free T with |T| >= j have e_j(T) != 0?",
+  "buys": "the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.safety3"
+   },
+   {
+    "kind": "about",
+    "to": "M.theorem_A_halves"
+   },
+   {
+    "kind": "about",
+    "to": "M.binomial_ladder"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "empirically `≈ 8, 24, 45, 80` at `j = 3,4,5,6`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "what_would_settle_it": "an endgame at |A| >= 5, where both equations of the split are trinomials. The mass bound generalises (|T| <= C(j) with C(j) independent of h, empirically about 8, 24, 45, 80 at j = 3,4,5,6); for j = 4 the ground left is (4,4) at mass 8 -- nothing at h = 16 by exhaustive search -- and masses 10, 11, 16 up to C(4)"
+ },
  "Q.tiv": {
   "about": [
    "O.TIV"

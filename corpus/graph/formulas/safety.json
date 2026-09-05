@@ -1,0 +1,601 @@
+{
+ "M.binomial_ladder": {
+  "area": "safety",
+  "expr": "#terms(odd-r equation) = min(ceil(p/2), ceil(j/2)),   #terms(even-r equation) = min(floor(p/2)+1, floor(j/2)+1),   p = |A|",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the rung-j split, uniformly in j. So the odd-r equation is a binomial for p <= 4 and the even-r one for p <= 3; from p >= 5 both are trinomials or worse and no divide-by-the-conjugate move is available",
+  "kind": "EQUATION",
+  "payoff": "names the wall exactly: p <= 1 gives descent, p <= 2 Theorem A, p = 3 two binomials (Theorem B), p = 4 recovers section 78's entry point at every rung, and p >= 5 is where the method stops",
+  "provenance": [
+   {
+    "anchor": "the odd-`r` equation is a binomial for `p ≤ 4`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e_j": "O.e_j",
+   "j": {
+    "range": "j >= 3, the rung",
+    "role": "parameter"
+   },
+   "p": {
+    "range": "p = |A|",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "term counting on the rung split; harness experiments/o026bq_general_rung.py"
+ },
+ "M.digit1_law": {
+  "area": "safety",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "§22's law, re-derived in two lines",
+      "commit": "034a8e6",
+      "date": "2026-09-05",
+      "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.digital_theorem",
+    "verified_how": "digit 0 of the same law IS the digital theorem; digit 1 is the new content"
+   }
+  ],
+  "expr": "digit_0(e_k(X)) = C(m,k)   and   digit_1(e_k(X)) = C(m-1,k-1)*x_o,   for a set X of size m with x_o odd elements",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "X subset Z/2h, digits taken in the 2-adic expansion in Z[zeta_{2h}]. Digit 0 is the digital theorem; digit 1 is what kills the odd-odd half-splits",
+  "kind": "IDENTITY",
+  "payoff": "kills (3,3), (3,7) and (7,3) in two lines at the prime 2",
+  "provenance": [
+   {
+    "anchor": "\\mathrm{digit}_1(e_k(X)) = C(m−1,k−1)x_o",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "X": {
+    "range": "a subset of Z/2h of size m",
+    "role": "index set"
+   },
+   "e_k": "O.e_j",
+   "x_o": {
+    "range": "the number of odd elements of X",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "stated and used at section 79; digit 0 re-derives the digital theorem, and the note records it as section 22's law re-derived in two lines"
+ },
+ "M.five_five_relation": {
+  "area": "safety",
+  "expr": "a*conj(b) = y^k,   k = sum(A) - sum(B) - 2,   a = e_1(A), b = e_1(B)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "e_3(T) = 0 at minimal conductor with |A| = |B| = 5; the duality collapses the two pair equations to this single relation",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "a\\,b^* = y^{k}",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A": {
+    "range": "pair-free subset of Z/h, |A| = 5",
+    "role": "index set"
+   },
+   "B": {
+    "range": "pair-free subset of Z/h, |B| = 5",
+    "role": "index set"
+   },
+   "e_1": "O.e_j"
+  },
+  "verified_how": "section 78 derived it; section 79 transports it. Harness o026bp_safety3.py"
+ },
+ "M.growth_inequality": {
+  "area": "safety",
+  "expr": "F(c)^3 <= 3*F(c)*|P(c)| + 2*F(3c)   at every odd c,   F(c) = |f(omega^c)|,  P(c) = Phat(c mod h) on the shadow S = T mod h",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "e_3(T) = 0; c odd; omega a primitive 2h-th root of unity. The inequality is the Newton criterion read at one embedding",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "F(c)³ ≤ 3F(c)|P(c)| + 2F(3c)",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F": {
+    "range": "|f| at the odd embeddings",
+    "role": "function"
+   },
+   "P": {
+    "range": "the shadow's Fourier transform",
+    "role": "function"
+   },
+   "T": "O.T"
+  },
+  "verified_how": "the Newton criterion evaluated at omega^c and read as an inequality"
+ },
+ "M.mass_bound": {
+  "area": "safety",
+  "canonical": true,
+  "edges": [
+   {
+    "kind": "supersedes",
+    "provenance": [
+     {
+      "anchor": "§76's `(n−2)² ≤ (9h/4)δ` sharpened by exactly the factor `h/4`",
+      "commit": "500003c",
+      "date": "2026-09-05",
+      "file": "notes/PRIZE_PROOF_O026_20260902.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.mass_bound_76",
+    "verified_how": "the same inequality sharpened by exactly the factor h/4 that section 76(e) predicted was missing"
+   }
+  ],
+  "expr": "n <= 2 + 3*sqrt(delta),   equivalently (n-2)^2 <= 9*delta;   and since delta <= n,  n <= 12",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "e_3(T) = 0 for a pair-free T with |T| = n; delta = D_1/2 = the number of shadow points whose antipode is missing. delta = 0 returns the section-73 case",
+  "kind": "INEQUALITY",
+  "payoff": "reduces safety(3) from an infinite question to a finite one: at most twelve masses to defend, and the old open links G1 and G2 have none of them",
+  "provenance": [
+   {
+    "anchor": "then **`n ≤ 2 + 3\\sqrt δ`**",
+    "commit": "500003c",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "n ≤ 2 + 3\\sqrt δ",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "delta": "O.antipodal_deficiency",
+   "n": {
+    "range": "n = |T| >= 3",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "summed Newton inequality: multiply by F(c) BEFORE summing, then Parseval twice, power mean and Cauchy-Schwarz; harness experiments/o026bn_mass_bound.py"
+ },
+ "M.mass_bound_76": {
+  "area": "safety",
+  "expr": "(|T|-2)^2 <= (9h/4)*delta      [SUPERSEDED: the factor h/4 is spurious]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "e_3(T) = 0, T pair-free, delta the number of shadow points whose antipode is missing. The h-dependence made it vacuous on the shallow stratum",
+  "killed_by": "500003c",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "(|T|−2)² ≤ (9h/4)·δ",
+    "commit": "44d971d",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "SUPERSEDED",
+  "status": "DERIV",
+  "superseded_by": "M.mass_bound",
+  "symbols": {
+   "T": "O.T",
+   "delta": "O.antipodal_deficiency",
+   "h": {
+    "range": "h = 2^m",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "proved as stated at section 76; superseded one commit later, not refuted -- it is the same inequality with a worse constant",
+  "why_closed": "section 77 sharpened it by exactly the factor h/4 that section 76(e) itself predicted was missing: multiplying the pointwise inequality by F(c) before summing removes the h"
+ },
+ "M.mass_is_6_or_10": {
+  "area": "safety",
+  "expr": "n in {6, 10}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "e_3(T) = 0 at minimal conductor. n = 3 mod 4 excluded because the constant digit of e_3 is C(n,3); n = 0 mod 4 excluded because then E = 1 + e_2 is a unit and v(e_3) = v(e_1) < inf; |A| = |B| mod 2 forces n even; |A|,|B| >= 3 gives n >= 6; and n <= 12",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**`n ∈ \\{6, 10\\}`.**",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "n": {
+    "range": "n = |T|",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "the mod-2 mass law plus the mass bound; harness o026bo_mass_ten.py"
+ },
+ "M.newton_e3_criterion": {
+  "area": "safety",
+  "expr": "e_3(T) = 0  <=>  2*sigma_3(f) = f*(3*p_2 - f^2),   f = e_1(T)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "T any subset of mu_{2h}; sigma_3 the cube map, p_2 the second power sum",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "Newton says `e₃(T) = 0 ⟺ 2σ₃(f) = f(3p₂ − f²)`",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j",
+   "f": {
+    "range": "e_1(T) in Z[zeta_{2h}]",
+    "role": "ring element"
+   }
+  },
+  "verified_how": "Newton's identity, elementary; the entry point of the archimedean argument"
+ },
+ "M.norm_transport": {
+  "area": "safety",
+  "expr": "Etilde* * a * sigma_3(a) = -Etilde * y^{2k-1},   hence |a_c| * |a_{3c}| = 1 at every embedding",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the (5,5) case: apply sigma_3 to a*conj(b) = y^k, use Newton in each half (sigma_3(a) = a*u_A, u_A = a^2 - 3*Etilde), substitute conj(b) = y^k/a and clear denominators",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "hence  **`|a_c|·|a_{3c}| = 1` at every embedding.**",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Etilde": {
+    "range": "e_2(A) + y*e_2(B)",
+    "role": "ring element"
+   },
+   "a": {
+    "range": "e_1(A) in Z[zeta_h]",
+    "role": "ring element"
+   },
+   "sigma_3": {
+    "range": "the cube map on Z[zeta_h]",
+    "role": "map"
+   }
+  },
+  "verified_how": "section 79, four lines from the pair equations and Newton in each half"
+ },
+ "M.pair_equations": {
+  "area": "safety",
+  "expr": "(i) e_3(A) = -y*a*e_2(B);   (ii) e_2(A)*b = -y*e_3(B),   a = e_1(A), b = e_1(B), y = zeta^2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "e_3(T) = 0 at MINIMAL conductor, so T is mixed: in the split T = 2A | (2B+1) both halves are non-empty. Identities in Z[zeta_h]",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "(i) e₃(A) = −y\\,a\\,e₂(B)",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A": {
+    "range": "pair-free subset of Z/h",
+    "role": "index set"
+   },
+   "B": {
+    "range": "pair-free subset of Z/h",
+    "role": "index set"
+   },
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "the j = 3 case of the rung split, verified over Z at h = 16, 32"
+ },
+ "M.parseval_hierarchy": {
+  "area": "safety",
+  "expr": "sum_{c odd mod 2h} |p_{2^a}(c)|^2 = (h/2)*D_a,   D_a = sum_u (m_a(u) - m_a(u + N_a/2))^2,  N_a = 2h/2^a;   D_0 = 2n,  D_1 = 2*delta",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "T pair-free of size n; m_a(u) = #{t in T : t = u mod N_a}. D_0 = 2n is exactly pair-freeness. Verified at h = 8..64, all a",
+  "kind": "IDENTITY",
+  "payoff": "makes the two Parseval identities the safety argument uses rungs 0 and 1 of ONE ladder, so the mass bound generalises to every rung",
+  "provenance": [
+   {
+    "anchor": "|p_{2^a}(c)|² = \\tfrac h2 · D_a",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D_a": "O.antipodal_deficiency",
+   "T": "O.T",
+   "a": {
+    "range": "0 <= a, the level",
+    "role": "parameter"
+   },
+   "n": {
+    "range": "n = |T|",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "verified at h = 8, 16, 32, 64 for every a (harness o026bq_general_rung.py)"
+ },
+ "M.pell_obstruction": {
+  "area": "safety",
+  "canonical": true,
+  "expr": "N = a*conj(a) in Z[sqrt2] with trace 2m and norm 1  =>  N = x + v*sqrt2 with x = m and x^2 - 2v^2 = 1,  i.e.  v^2 = (m^2 - 1)/2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "m = |A|; N real and fixed by <9,-1>, which has index 2 in (Z/h)^x because ord_h(3) = h/4 and -1 is not in <3>, so its fixed field is Q(sqrt2). Trace from the mean identity, norm from N*sigma_3(N) = 1",
+  "kind": "EQUATION",
+  "payoff": "kills (5,5) -- v^2 = 12 has no rational solution -- and shows the argument is mass-specific rather than proving too much: m = 3 gives v = 2, N = 3 + 2*sqrt2 = (1 + sqrt2)^2, which exists",
+  "provenance": [
+   {
+    "anchor": "v² = (m²−1)/2",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   },
+   {
+    "anchor": "25 − 2v² = 1",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N": {
+    "range": "a*conj(a), real, in Z[sqrt2]",
+    "role": "ring element"
+   },
+   "m": {
+    "range": "m = |A|, the size of a half",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "section 79; the m = 3 solution is realised by exactly six pair-free 3-sets up to translation at each of h = 16, 32, 64, against zero 5-sets (harness o026bp_safety3.py)"
+ },
+ "M.rung_split": {
+  "area": "safety",
+  "expr": "e_j(T) = (E_j) + zeta*(O_j),   T = 2A | (2B+1),  y = zeta^2;  (E_j) = sum_{r = j mod 2} y^{(j-r)/2} e_r(A) e_{j-r}(B),  (O_j) = sum_{r != j mod 2} y^{(j-r-1)/2} e_r(A) e_{j-r}(B)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "A, B subset Z/h both pair-free, {1, zeta} a Z[y]-basis of Z[zeta_{2h}]. So e_j(T) = 0 is EXACTLY (E_j) = (O_j) = 0. Verified over Z for j = 3..8 at h = 16, 32",
+  "kind": "IDENTITY",
+  "payoff": "makes the whole safety ladder one object: rung 3 is the only rung where BOTH equations are binomials, which is exactly why the divide-one-by-the-conjugate-of-the-other endgame worked there",
+  "provenance": [
+   {
+    "anchor": "e_j(T) = \\underbrace{Σ_{r ≡ j (2)}",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^m",
+    "role": "parameter"
+   },
+   "j": {
+    "range": "j >= 3, the rung",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "verified over Z for j = 3..8 at h = 16, 32 (harness o026bq_general_rung.py)"
+ },
+ "M.safety3": {
+  "area": "safety",
+  "canonical": true,
+  "expr": "e_3(T) != 0   for every pair-free T subset Z/2h with |T| >= 3,  h = 2^m >= 4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "h = 2^m >= 4, zeta = zeta_{2h}, T pair-free (no two elements h apart), |T| >= 3. Equivalently: no antipode-free subset of a smooth domain mu_{2h} of size >= 3 is a Newton eigenvector of zeta -> zeta^3. The prize's other half is not addressed",
+  "kind": "INEQUALITY",
+  "latex": "e_3(T)=\\sum_{\\{t,t',t''\\}\\subseteq T}\\zeta^{t+t'+t''}\\neq 0",
+  "payoff": "closes the safety half at rung 3 outright, and bypasses rather than solves G1, G2, SAFETY.md section 7's completeness link and SAFETY_CHAIN.md section 9's (MK) on mixed members",
+  "provenance": [
+   {
+    "anchor": "e₂(B)` is a root of unity",
+    "commit": "501df72",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "> ### `e₃(T) = Σ_{\\{t,t',t''\\} ⊆ T} ζ^{t+t'+t''} ≠ 0.`",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j",
+   "h": {
+    "range": "h = 2^m >= 4",
+    "role": "parameter"
+   },
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "root of unity"
+   }
+  },
+  "verified_how": "proved in three steps (mass <= 12, mass in {6,10}, six splits killed); harnesses experiments/o026bn_mass_bound.py, o026bo_mass_ten.py, o026bp_safety3.py all pass"
+ },
+ "M.symmetric_half_identity": {
+  "area": "safety",
+  "expr": "e_2(B)*y^{-m} = rho + sum_{i<j} (y^{+-g_ij} + y^{+-d_ij}),  no exponent 0 or h/2;   so its constant coefficient -- its mean over the embeddings -- is rho = |B|/2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "B pair-free and SYMMETRIC (B = m - B) of size 2*rho; a symmetric pair-free set has no fixed point. The duality e_k(X) = y^{sum X} e_{m-k}(X)* is what forces B = m - B",
+  "kind": "IDENTITY",
+  "payoff": "kills the even half-splits (4,6) and (6,4): rho = 3 while a real root of unity has +-1",
+  "provenance": [
+   {
+    "anchor": "e₂(B)` is a root of unity",
+    "commit": "500003c",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B": {
+    "range": "a symmetric pair-free subset of Z/h",
+    "role": "index set"
+   },
+   "e_2": "O.e_j",
+   "rho": {
+    "range": "|B|/2",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "section 78, from the duality; a real root of unity has constant coefficient +-1"
+ },
+ "M.theorem_A_halves": {
+  "area": "safety",
+  "expr": "|A| >= 3  and  |B| >= 3,   at every rung j",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "e_j(T) = 0 at minimal conductor AND safety(j-1) holds. The induction is the point: each safety(j-1) buys the floor at rung j",
+  "kind": "INEQUALITY",
+  "payoff": "at j = 3 this is section 75(e) in one line, from safety(2), where the original proof was a paragraph of case work",
+  "provenance": [
+   {
+    "anchor": "safety(`j−1`) holds, then `|A|, |B| ≥ 3`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "j": {
+    "range": "j >= 3, the rung",
+    "role": "parameter"
+   },
+   "safety": "O.safety"
+  },
+  "verified_how": "proof in the note: 1 <= |A| <= 2 forces the odd-r equation to read y^c e_1(A) e_{j-1}(B) = 0, and e_1(A) != 0 by pair-freeness, contradicting safety(j-1)"
+ },
+ "M.theorem_B_splits": {
+  "area": "safety",
+  "expr": "|A| = 3  =>  |B| not in {2j-2, 2j-4},   at every rung j",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "e_j(T) = 0 at minimal conductor, |A| = 3, q = |B| = n - 3 >= j+1, and safety(j-2). Mirrored by T -> T+1 with A and B exchanged. Live at every j >= 3 for 2j-2; from j >= 5 for 2j-4",
+  "kind": "EQUATION",
+  "payoff": "at j = 4 it removes mass 9 at the split (3,6)",
+  "provenance": [
+   {
+    "anchor": "with `|A| = 3`, then `|B| ∉ \\{2j−2,\\ 2j−4\\}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "j": {
+    "range": "j >= 3, the rung",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "duality on A and on B forces |e_1(A)|_tau = 1 at every embedding; Kronecker makes e_1(A) a root of unity, impossible because a pair-free A of size 3 gives e_1(A) exactly 3 non-zero coordinates"
+ }
+}

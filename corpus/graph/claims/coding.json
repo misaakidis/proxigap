@@ -625,6 +625,45 @@
   "verified_how": "R165 (compression REFUTED by measurement), R188 (log-convexity REFUTED by measurement), R161 (symmetrisation killed by a rung-1 counterexample), R144-B (plurality moments void at EVERY order), R168 (fibre tower loose by 2910x), R158 (the limit LP INFEASIBLE at n >= 48)",
   "why_closed": "every one of these is a correct computation and a closed route. Cite to stop them being retried; never build on them."
  },
+ "K.coding.endgame_kills_have_one_shape": {
+  "concepts": [
+   "C.kronecker_endgame",
+   "C.reciprocity",
+   "C.pair_free"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.safety3"
+   },
+   {
+    "kind": "about",
+    "to": "M.theorem_B_splits"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "names the reusable mechanism, so a rung-j endgame is a search for the right symmetric function rather than a fresh argument",
+  "provenance": [
+   {
+    "anchor": "pair-freeness computes its coordinate norm and finds it larger than 1",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every endgame kill in the corpus has one shape: the pair equations plus duality force a symmetric function of a half to have all conjugates of modulus 1, Kronecker makes it a root of unity, and pair-freeness computes its coordinate norm and finds it above 1.",
+  "status": "DERIV",
+  "verified_how": "stated once in the note as an audit item, with its three instances named: section 78 (e_2(B)), section 79 (a conj(a)), and Theorem B (e_1(A))"
+ },
  "K.coding.eps_ca_is_the_pigeonhole": {
   "concepts": [
    "C.blindness"
@@ -706,6 +745,52 @@
   "statement": "At n = 512 the antipodal pencil alone already exceeds the allowance, so safety at (n-kappa-2)/n is outright false there.",
   "status": "PROVED",
   "verified_how": "the ladder count against eps*|F| ~ 2^127"
+ },
+ "K.coding.five_five_kill_is_mass_specific": {
+  "concepts": [
+   "C.galois_fixed_field",
+   "C.pair_free"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.pell_obstruction"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "501df72",
+    "file": "experiments/o026bp_safety3.py",
+    "kind": "COMPUTATION",
+    "measures": "pair-free m-sets, up to translation, realising |a_c||a_{3c}| = 1 at every embedding",
+    "null": "5-sets, where v^2 = 12 has no rational solution",
+    "scale": "h = 16, 32, 64",
+    "verdict": "exactly six 3-sets at each h; zero 5-sets"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "null": "the same search run on 5-sets, where the Pell condition has no solution -- so a non-zero count on 3-sets against zero on 5-sets is the signal",
+  "object": "O.safety",
+  "provenance": [
+   {
+    "anchor": "six** pair-free 3-sets (up to translation)",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "scale": "h = 16, 32, 64",
+  "standing": "LIVE",
+  "statement": "The (5,5) argument does not prove too much: at |A| = m it asks for an element of Z[sqrt2] of trace 2m and norm 1, which EXISTS at m = 3 (N = 3 + 2 sqrt2) and fails at m = 5. So (3,3) genuinely needs the prime 2, and gets it.",
+  "status": "MEASURED",
+  "verified_how": "harness experiments/o026bp_safety3.py: exactly six pair-free 3-sets up to translation at each of h = 16, 32, 64, against zero 5-sets"
  },
  "K.coding.gamma_is_gauge_on_words_and_a_dial_on_configurations": {
   "concepts": [
@@ -1606,6 +1691,47 @@
   "status": "PROVED",
   "verified_how": "R366 and R360, exact 8/8"
  },
+ "K.coding.safety3_bypasses_the_open_links": {
+  "concepts": [
+   "C.pair_free",
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "states",
+    "to": "M.safety3"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "closes the safety half of the EF Proximity Prize at rung 3 without closing the two links the earlier chain was blocked on",
+  "provenance": [
+   {
+    "anchor": "They are **bypassed**",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   },
+   {
+    "anchor": "> ### **CLOSED (O026 §79, 2026-09-05).** **Safety(3) is proved.** The open link below is",
+    "commit": "501df72",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Safety(3) is proved, and G1, G2, the completeness link and (MK) on mixed members are not solved but BYPASSED: the mass bound leaves them only finitely many masses to defend and they have none.",
+  "states": "M.safety3",
+  "status": "PROVED",
+  "verified_how": "the note's own reckoning of what the arc does to the old chain; closure banners added to SAFETY.md section 7 and SAFETY_CHAIN.md section 9"
+ },
  "K.coding.second_moment_blind": {
   "concepts": [
    "C.second_moment"
@@ -1790,6 +1916,75 @@
   "states": "M.two_challenges_one_rung",
   "status": "PROVED",
   "verified_how": "THE_ANSWERS.md, R142; R366 fixes the offset at one tree level"
+ },
+ "K.coding.the_wall_is_the_trinomial": {
+  "concepts": [
+   "C.pair_free",
+   "C.kronecker_endgame"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "states",
+    "to": "M.binomial_ladder"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "isolates what is missing above rung 3 instead of leaving it diffuse: the mass bound generalises with |T| <= C(j) independent of h, but the endgame at the surviving masses does not",
+  "provenance": [
+   {
+    "anchor": "that, precisely, is the wall",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The method stops at |A| >= 5, uniformly in the rung: from there both equations of the split are trinomials or worse and no divide-by-the-conjugate move is available. That, and not the mass bound, is the wall above rung 3.",
+  "states": "M.binomial_ladder",
+  "status": "PROVED",
+  "verified_how": "term counting on the rung split, uniform in j; harness experiments/o026bq_general_rung.py"
+ },
+ "K.coding.three_instruments_none_a_census": {
+  "concepts": [
+   "C.archimedean_growth",
+   "C.reciprocity",
+   "C.galois_fixed_field"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.safety3"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "provenance": [
+   {
+    "anchor": "none is a census",
+    "commit": "034a8e6",
+    "date": "2026-09-05",
+    "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The proof runs on three independent instruments and none is a census: the archimedean bound on the mass, the duality that turns two splits into root-of-unity statements, and the Galois/prime-2 arguments that kill the six survivors.",
+  "status": "PROVED",
+  "verified_how": "stated as a table in the synthesis; each instrument is cited to its own section"
  },
  "K.coding.universal_half_is_linear_geometry": {
   "concepts": [

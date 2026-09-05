@@ -176,7 +176,7 @@
 
 - **of** ['configuration'] → a subset of mu_n of size m = n - s; its elements are DOMAIN POINTS
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **16 live · 0 closed · 19 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
+- **26 live · 1 closed · 30 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
 
 **Live**
 
@@ -189,15 +189,31 @@
 | M.duplication | <T, T~> = p * 2^{-64} exact;  the signed stratum is 0 | PROVED | LIVE | COMMIT |
 | M.fold_halves_the_pencil | e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0] | PROVED | LIVE | COMMIT |
 | M.graeffe | the Pell norm IS the root-squaring (Graeffe) transform | PROVED | LIVE | COMMIT |
+| M.growth_inequality | F(c)^3 <= 3*F(c)*\\|P(c)\\| + 2*F(3c)   at every odd c,   F(c) = \\|f(omega^c)\\|,  P(c) = Phat(c mod h) on the shadow S = T mod h | PROVED | LIVE | NOTE |
 | M.half_adder | h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r | PROVED | LIVE | COMMIT |
 | M.half_line_theorem | e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T | PROVED | LIVE | COMMIT |
 | M.inverse_set_identity | e_{m-i}(T) = e_m(T) * e_i(T^{-1}) | PROVED | LIVE | COMMIT |
 | M.ladder_levels | e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t | PROVED | LIVE | COMMIT |
+| M.mass_bound | n <= 2 + 3*sqrt(delta),   equivalently (n-2)^2 <= 9*delta;   and since delta <= n,  n <= 12 | PROVED | LIVE | NOTE |
+| M.mass_is_6_or_10 | n in {6, 10} | PROVED | LIVE | NOTE |
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE | NOTE |
+| M.newton_e3_criterion | e_3(T) = 0  <=>  2*sigma_3(f) = f*(3*p_2 - f^2),   f = e_1(T) | PROVED | LIVE | NOTE |
 | M.norm_vanishing | e(x) e(-x) = P(x^2) | PROVED | LIVE | COMMIT |
 | M.one_surviving_term | e_63(T) = +- h_63(T) mod 2 at the prize instance | PROVED | LIVE | COMMIT |
+| M.pair_equations | (i) e_3(A) = -y*a*e_2(B);   (ii) e_2(A)*b = -y*e_3(B),   a = e_1(A), b = e_1(B), y = zeta^2 | PROVED | LIVE | NOTE |
+| M.parseval_hierarchy | sum_{c odd mod 2h} \\|p_{2^a}(c)\\|^2 = (h/2)*D_a,   D_a = sum_u (m_a(u) - m_a(u + N_a/2))^2,  N_a = 2h/2^a;   D_0 = 2n,  D_1 = 2*delta | PROVED | LIVE | NOTE |
 | M.peeling | e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F) | PROVED | LIVE | COMMIT |
 | M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE | COMMIT |
+| M.rung_split | e_j(T) = (E_j) + zeta*(O_j),   T = 2A \\| (2B+1),  y = zeta^2;  (E_j) = sum_{r = j mod 2} y^{(j-r)/2} e_r(A) e_{j-r}(B),  (O_j) = sum_{r != j mod 2} y^{(j-r-1)/2} e_r(A) e_{j-r}(B) | PROVED | LIVE | NOTE |
+| M.safety3 | e_3(T) != 0   for every pair-free T subset Z/2h with \\|T\\| >= 3,  h = 2^m >= 4 | PROVED | LIVE | NOTE |
+| M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE | NOTE |
+| M.theorem_B_splits | \\|A\\| = 3  =>  \\|B\\| not in {2j-2, 2j-4},   at every rung j | PROVED | LIVE | NOTE |
+
+**Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| M.mass_bound_76 | (\\|T\\|-2)^2 <= (9h/4)*delta      [SUPERSEDED: the factor h/4 is spurious] | DERIV | SUPERSEDED | NOTE |
 
 **Derivation steps**
 
@@ -222,6 +238,17 @@
 | M.half_line_theorem | M.dispersion_torus | C.dispersion | LIVE | the half-line confinement is the char-0 face of the compact-torus moduli |
 | M.duplication | M.residual_is_one_number | C.semistability | LIVE | the duplication identity is one of the terms the residual collects |
 | M.norm_step_is_fermat | M.graeffe | C.graeffe | LIVE | the two-squares step is the norm the Graeffe transform takes |
+| M.newton_e3_criterion | M.growth_inequality | C.archimedean_growth | LIVE | the Newton criterion evaluated at one odd embedding and read as an inequality |
+| M.growth_inequality+M.parseval_hierarchy | M.mass_bound | C.archimedean_growth | LIVE | multiply by F(c) BEFORE summing so what must be controlled is sum_c F(3c) = sum_c F(c); then Parseval twice, power mean, Cauchy-Schwarz. Harness o026bn_mass_bound.py |
+| M.mass_bound+M.digit1_law+M.theorem_A_halves | M.mass_is_6_or_10 | C.pair_free, C.lucas | LIVE | the mod-2 mass law plus the mass bound plus \\|A\\|,\\|B\\| >= 3; harness o026bo_mass_ten.py |
+| M.rung_split | M.pair_equations | C.pair_free | LIVE | the j = 3 case of the split; verified over Z at h = 16, 32 |
+| M.pair_equations+M.reciprocity | M.symmetric_half_identity | C.reciprocity, C.kronecker_endgame | LIVE | duality turns (i) into e_2(B) = -y^{sumA-1} conj(a)/a, of absolute value 1 everywhere, hence a root of unity by Kronecker; and (ii) into b = y^m conj(b) |
+| M.pair_equations+M.reciprocity | M.five_five_relation | C.reciprocity | LIVE | the same duality collapses (i) and (ii) to a single relation |
+| M.five_five_relation+M.newton_e3_criterion | M.norm_transport | C.galois_fixed_field | LIVE | apply sigma_3 to the relation, substitute, clear denominators; four lines |
+| M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction | M.safety3 | C.kronecker_endgame, C.pair_free | LIVE | six splits, six kills: (3,3),(3,7),(7,3) at the prime 2; (4,6),(6,4) by the symmetric half; (5,5) by the Pell condition. Harness o026bp_safety3.py |
+| M.rung_split | M.theorem_A_halves | C.pair_free | LIVE | one line from the odd-r equation and e_1(A) != 0 on a pair-free set |
+| M.rung_split+M.reciprocity | M.theorem_B_splits | C.kronecker_endgame, C.reciprocity | LIVE | duality on both halves, Kronecker, then the coordinate count on a pair-free 3-set |
+| M.rung_split | M.binomial_ladder | C.pair_free | LIVE | term counting on the split, uniform in j; harness o026bq_general_rung.py |
 
 **Open questions**
 
@@ -290,6 +317,40 @@
 | 11 | notes/PRIZE_PROOF_ROUND632_20260828.md |
 | 10 | notes/PRIZE_PROOF_S028_20260830.md |
 | 10 | notes/PRIZE_PROOF_ROUND551_20260827.md |
+
+## `O.antipodal_deficiency` — the antipodal deficiency D_a(T) (delta at level 1)
+
+- **of** ['T', 'a'] → an integer count: sum_u (m_a(u) - m_a(u + N_a/2))^2 over residues mod N_a = 2h/2^a, where m_a counts T in each class
+- **NOT** NOT delta*, which is a RADIUS -- a fraction of n. This is an integer count on the shadow of T. Same first letter, different type; delta here is D_1/2, the number of shadow points whose antipode is missing
+- definition: `FORMAL` at `c426586` notes/PRIZE_PROOF_O026_20260902.md
+- kin: O.delta_star, O.T — separation: delta* is a radius in [0,1]; D_a is a non-negative integer. D_0 = 2n by pair-freeness and D_1 = 2*delta
+- **2 live · 1 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| M.mass_bound | n <= 2 + 3*sqrt(delta),   equivalently (n-2)^2 <= 9*delta;   and since delta <= n,  n <= 12 | PROVED | LIVE | NOTE |
+| M.parseval_hierarchy | sum_{c odd mod 2h} \\|p_{2^a}(c)\\|^2 = (h/2)*D_a,   D_a = sum_u (m_a(u) - m_a(u + N_a/2))^2,  N_a = 2h/2^a;   D_0 = 2n,  D_1 = 2*delta | PROVED | LIVE | NOTE |
+
+**Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| M.mass_bound_76 | (\\|T\\|-2)^2 <= (9h/4)*delta      [SUPERSEDED: the factor h/4 is spurious] | DERIV | SUPERSEDED | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.growth_inequality+M.parseval_hierarchy | M.mass_bound | C.archimedean_growth | LIVE | multiply by F(c) BEFORE summing so what must be controlled is sum_c F(3c) = sum_c F(c); then Parseval twice, power mean, Cauchy-Schwarz. Harness o026bn_mass_bound.py |
+| M.mass_bound+M.digit1_law+M.theorem_A_halves | M.mass_is_6_or_10 | C.pair_free, C.lucas | LIVE | the mod-2 mass law plus the mass bound plus \\|A\\|,\\|B\\| >= 3; harness o026bo_mass_ten.py |
+
+**Not read yet** — 1 mention(s) of 'antipodal deficiency D_a(T) (delta at level 1)', 'antipodal deficiency', 'antipodal_deficiency' across 1 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 1 | THE_BOOLEAN_CHART.md |
 
 ## `O.code` — the code C = RS[F, mu_n, kappa]
 
@@ -677,7 +738,7 @@
 
 - **of** ['T', 'j'] → a ring element of Z[zeta_n]; its vanishing defines the family
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **18 live · 0 closed · 18 step(s) · 0 bridge(s) · 2 review(s) · 0 question(s)**
+- **28 live · 0 closed · 28 step(s) · 0 bridge(s) · 2 review(s) · 1 question(s)**
 
 **Live**
 
@@ -686,21 +747,31 @@
 | K.combinatorics.416A_is_lam_leung | The even-pencil kill is Lam-Leung: e_j(T) is a sum of C(m,j) roots of unity of order 2^k, and the prime-power structure theorem gives the exact counting identity N_s = N_{s+n/2}. That is pair-free support stated with no q at all. | PROVED | LIVE | COMMIT |
 | K.padic.mod_2_is_the_condition_not_an_approximation | The rung-a condition IS 'e_j = 0 mod 2' in Z[zeta_{2^a}], because v(2) = 2^{a-1} is exactly the demanded valuation. Working mod 2 is not a leading-order approximation — it is the condition, and everything derived at that precision is an identity. | PROVED | LIVE | COMMIT |
 | M.balance | sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0 | PROVED | LIVE | NOTE |
+| M.binomial_ladder | #terms(odd-r equation) = min(ceil(p/2), ceil(j/2)),   #terms(even-r equation) = min(floor(p/2)+1, floor(j/2)+1),   p = \\|A\\| | PROVED | LIVE | NOTE |
 | M.block2 | e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4 | PROVED | LIVE | NOTE |
 | M.carry_formula | e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2 | PROVED | LIVE | COMMIT |
 | M.census_map | #{bad gamma} = \\|Phi(F_j)\\|, Phi(T) = (-1)^j e_{j+1}(T) | PROVED | LIVE | NOTE |
+| M.digit1_law | digit_0(e_k(X)) = C(m,k)   and   digit_1(e_k(X)) = C(m-1,k-1)*x_o,   for a set X of size m with x_o odd elements | PROVED | LIVE | NOTE |
 | M.digital_theorem | e_j(T) = C(m, j) mod q, for EVERY T | PROVED | LIVE | NOTE |
 | M.engine | Ebar_j = sum_r C(m-r, j-r) h_r,  h_r = e_r({phi_c}^{mu_c}) | PROVED | LIVE | NOTE |
+| M.five_five_relation | a*conj(b) = y^k,   k = sum(A) - sum(B) - 2,   a = e_1(A), b = e_1(B) | PROVED | LIVE | NOTE |
 | M.fold_halves_the_pencil | e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0] | PROVED | LIVE | COMMIT |
 | M.half_line_theorem | e_{m/2}(T) lies on u*R with u^2 = prod(T), for EVERY T | PROVED | LIVE | COMMIT |
 | M.inverse_set_identity | e_{m-i}(T) = e_m(T) * e_i(T^{-1}) | PROVED | LIVE | COMMIT |
 | M.ladder_levels | e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t | PROVED | LIVE | COMMIT |
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE | NOTE |
+| M.newton_e3_criterion | e_3(T) = 0  <=>  2*sigma_3(f) = f*(3*p_2 - f^2),   f = e_1(T) | PROVED | LIVE | NOTE |
 | M.norm_vanishing | e(x) e(-x) = P(x^2) | PROVED | LIVE | COMMIT |
 | M.one_surviving_term | e_63(T) = +- h_63(T) mod 2 at the prize instance | PROVED | LIVE | COMMIT |
+| M.pair_equations | (i) e_3(A) = -y*a*e_2(B);   (ii) e_2(A)*b = -y*e_3(B),   a = e_1(A), b = e_1(B), y = zeta^2 | PROVED | LIVE | NOTE |
 | M.peeling | e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F) | PROVED | LIVE | COMMIT |
 | M.pencil_realization | a monomial pencil's bad set is exactly the set of distinct e_j values on the complement | PROVED | LIVE | COMMIT |
 | M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE | COMMIT |
+| M.rung_split | e_j(T) = (E_j) + zeta*(O_j),   T = 2A \\| (2B+1),  y = zeta^2;  (E_j) = sum_{r = j mod 2} y^{(j-r)/2} e_r(A) e_{j-r}(B),  (O_j) = sum_{r != j mod 2} y^{(j-r-1)/2} e_r(A) e_{j-r}(B) | PROVED | LIVE | NOTE |
+| M.safety3 | e_3(T) != 0   for every pair-free T subset Z/2h with \\|T\\| >= 3,  h = 2^m >= 4 | PROVED | LIVE | NOTE |
+| M.symmetric_half_identity | e_2(B)*y^{-m} = rho + sum_{i<j} (y^{+-g_ij} + y^{+-d_ij}),  no exponent 0 or h/2;   so its constant coefficient -- its mean over the embeddings -- is rho = \\|B\\|/2 | PROVED | LIVE | NOTE |
+| M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE | NOTE |
+| M.theorem_B_splits | \\|A\\| = 3  =>  \\|B\\| not in {2j-2, 2j-4},   at every rung j | PROVED | LIVE | NOTE |
 
 **Derivation steps**
 
@@ -724,6 +795,16 @@
 | M.grain | M.census_map | C.monomial_pencil | LIVE | the grain is what makes the image a union of cosets |
 | M.movable+M.balance | M.crystal_fiber_pure | C.rigidity | LIVE | movability and the balance identity together pin the fibre |
 | M.half_line_theorem | M.dispersion_torus | C.dispersion | LIVE | the half-line confinement is the char-0 face of the compact-torus moduli |
+| M.newton_e3_criterion | M.growth_inequality | C.archimedean_growth | LIVE | the Newton criterion evaluated at one odd embedding and read as an inequality |
+| M.mass_bound+M.digit1_law+M.theorem_A_halves | M.mass_is_6_or_10 | C.pair_free, C.lucas | LIVE | the mod-2 mass law plus the mass bound plus \\|A\\|,\\|B\\| >= 3; harness o026bo_mass_ten.py |
+| M.rung_split | M.pair_equations | C.pair_free | LIVE | the j = 3 case of the split; verified over Z at h = 16, 32 |
+| M.pair_equations+M.reciprocity | M.symmetric_half_identity | C.reciprocity, C.kronecker_endgame | LIVE | duality turns (i) into e_2(B) = -y^{sumA-1} conj(a)/a, of absolute value 1 everywhere, hence a root of unity by Kronecker; and (ii) into b = y^m conj(b) |
+| M.pair_equations+M.reciprocity | M.five_five_relation | C.reciprocity | LIVE | the same duality collapses (i) and (ii) to a single relation |
+| M.five_five_relation+M.newton_e3_criterion | M.norm_transport | C.galois_fixed_field | LIVE | apply sigma_3 to the relation, substitute, clear denominators; four lines |
+| M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction | M.safety3 | C.kronecker_endgame, C.pair_free | LIVE | six splits, six kills: (3,3),(3,7),(7,3) at the prime 2; (4,6),(6,4) by the symmetric half; (5,5) by the Pell condition. Harness o026bp_safety3.py |
+| M.rung_split | M.theorem_A_halves | C.pair_free | LIVE | one line from the odd-r equation and e_1(A) != 0 on a pair-free set |
+| M.rung_split+M.reciprocity | M.theorem_B_splits | C.kronecker_endgame, C.reciprocity | LIVE | duality on both halves, Kronecker, then the coordinate count on a pair-free 3-set |
+| M.rung_split | M.binomial_ladder | C.pair_free | LIVE | term counting on the split, uniform in j; harness o026bq_general_rung.py |
 
 **Literature**
 
@@ -732,7 +813,13 @@
 | L.green_character_sums | NOT-FOUND | 2026-08-19 | ZERO leverage, for a nameable reason: companion matrices are a conjugation, so the character-sum machinery sees nothing the orbit structure does not already give. Priced at R267. |
 | L.prime_power_tiling | FOUND | 2026-08-20 | Newman 1977, Coven-Meyerowitz T1/T2, and Sands classify exactly this at n = p^k, by a sequence of digit choices — the same ladder shape. Flagged in R426 as a pointer the campaign has NOT connected. |
 
-**Not read yet** — 657 mention(s) of 'elementary symmetric function e_j(T)', 'e j', 'e_j' across 214 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Open questions**
+
+| id | asks | buys |
+|---|---|---|
+| Q.safety_j | Is safety(j) true for j >= 4 -- does every pair-free T with \\|T\\| >= j have e_j(T) != 0? | the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j |
+
+**Not read yet** — 643 mention(s) of 'elementary symmetric function e_j(T)', 'e j', 'e_j' across 213 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -741,13 +828,13 @@
 | 16 | notes/PRIZE_PROOF_ROUND585_20260827.md |
 | 15 | SAFETY.md |
 | 15 | Proxigap/Domain/ROUTES.md |
-| 14 | notes/PRIZE_PROOF_O026_20260902.md |
 | 13 | notes/PRIZE_PROOF_ROUND584_20260827.md |
 | 13 | notes/CHAIN_PARAMETRIC.md |
 | 11 | terminal-lean/STATUS.md |
 | 10 | notes/PRIZE_PROOF_ROUND578_20260827.md |
 | 10 | notes/LEAN_POLYPHASE_20260825.md |
 | 9 | notes/SYSTEMATIZATION_410_430.md |
+| 9 | notes/SYNTHESIS_THE_HORIZON_FOLD_20260827.md |
 
 ## `O.eps_ca` — the correlated-agreement error eps_ca
 
@@ -842,7 +929,7 @@
 
 - **of** ['n', 'm', 'j'] → the set of error supports on which e_j vanishes
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **10 live · 1 closed · 10 step(s) · 0 bridge(s) · 1 review(s) · 6 question(s)**
+- **10 live · 1 closed · 13 step(s) · 0 bridge(s) · 1 review(s) · 6 question(s)**
 
 **Live**
 
@@ -879,6 +966,9 @@
 | M.larsen_SL2 | M.gauss_periods_are_eigenvalues | C.equidistribution | LIVE | the monodromy identification is what makes the spectrum readable |
 | M.grain | M.census_map | C.monomial_pencil | LIVE | the grain is what makes the image a union of cosets |
 | M.movable+M.balance | M.crystal_fiber_pure | C.rigidity | LIVE | movability and the balance identity together pin the fibre |
+| M.pair_equations+M.reciprocity | M.symmetric_half_identity | C.reciprocity, C.kronecker_endgame | LIVE | duality turns (i) into e_2(B) = -y^{sumA-1} conj(a)/a, of absolute value 1 everywhere, hence a root of unity by Kronecker; and (ii) into b = y^m conj(b) |
+| M.pair_equations+M.reciprocity | M.five_five_relation | C.reciprocity | LIVE | the same duality collapses (i) and (ii) to a single relation |
+| M.rung_split+M.reciprocity | M.theorem_B_splits | C.kronecker_endgame, C.reciprocity | LIVE | duality on both halves, Kronecker, then the coordinate count on a pair-free 3-set |
 
 **Literature**
 
@@ -1221,6 +1311,55 @@
 | 36 | GEOMETRIC_PRIZE.md |
 | 32 | notes/ORCH_the_rung_ladder.md |
 
+## `O.safety` — safety(j) — the safety half of the prize
+
+- **of** ['h', 'j'] → a yes/no: does every pair-free T subset Z/2h with |T| >= j have e_j(T) != 0
+- **NOT** NOT the family F_j, which is the SET on which e_j vanishes -- safety(j) is the assertion that F_j has no pair-free member of size >= j. And NOT the MCA/list half of the prize, which this arc does not address
+- definition: `FORMAL` at `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
+- kin: O.family, O.rho_sigma, O.e_j — separation: F_j is a set of configurations; safety(j) is a predicate on the whole conductor. rho_sigma is the arithmetic residual this half leaves, a single real number, not a yes/no
+- **6 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.endgame_kills_have_one_shape | Every endgame kill in the corpus has one shape: the pair equations plus duality force a symmetric function of a half to have all conjugates of modulus 1, Kronecker makes it a root of unity, and pair-freeness computes its coordinate norm and finds it above 1. | DERIV | LIVE | NOTE |
+| K.coding.five_five_kill_is_mass_specific | The (5,5) argument does not prove too much: at \\|A\\| = m it asks for an element of Z[sqrt2] of trace 2m and norm 1, which EXISTS at m = 3 (N = 3 + 2 sqrt2) and fails at m = 5. So (3,3) genuinely needs the prime 2, and gets it. | MEASURED | LIVE | NOTE |
+| K.coding.safety3_bypasses_the_open_links | Safety(3) is proved, and G1, G2, the completeness link and (MK) on mixed members are not solved but BYPASSED: the mass bound leaves them only finitely many masses to defend and they have none. | PROVED | LIVE | NOTE |
+| K.coding.the_wall_is_the_trinomial | The method stops at \\|A\\| >= 5, uniformly in the rung: from there both equations of the split are trinomials or worse and no divide-by-the-conjugate move is available. That, and not the mass bound, is the wall above rung 3. | PROVED | LIVE | NOTE |
+| K.coding.three_instruments_none_a_census | The proof runs on three independent instruments and none is a census: the archimedean bound on the mass, the duality that turns two splits into root-of-unity statements, and the Galois/prime-2 arguments that kill the six survivors. | PROVED | LIVE | NOTE |
+| M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.mass_bound+M.digit1_law+M.theorem_A_halves | M.mass_is_6_or_10 | C.pair_free, C.lucas | LIVE | the mod-2 mass law plus the mass bound plus \\|A\\|,\\|B\\| >= 3; harness o026bo_mass_ten.py |
+| M.rung_split | M.theorem_A_halves | C.pair_free | LIVE | one line from the odd-r equation and e_1(A) != 0 on a pair-free set |
+
+**Open questions**
+
+| id | asks | buys |
+|---|---|---|
+| Q.safety_j | Is safety(j) true for j >= 4 -- does every pair-free T with \\|T\\| >= j have e_j(T) != 0? | the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j |
+
+**Not read yet** — 1785 mention(s) of 'safety(j) — the safety half of the prize', 'safety' across 559 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 48 | CHAIN.md |
+| 35 | THE_BOOLEAN_CHART.md |
+| 24 | SAFETY_2ADIC.md |
+| 19 | notes/LITREV_20260830_techniques.md |
+| 19 | SAFETY_CHAIN.md |
+| 17 | Proxigap/Domain/ROUTES.md |
+| 17 | PRIZE_GRAPH.md |
+| 16 | session_log_R168_R171.txt |
+| 13 | notes/PRIZE_PROOF_S153_20260901.md |
+| 13 | CHAIN_PAPER.md |
+| 12 | notes/PRIZE_PROOF_O007_20260901.md |
+| 12 | SYNTHESIS_SESSION_O026_71_75_20260905.md |
+
 ## `O.witness` — a witness set S
 
 - **of** ['word', 'codeword'] → the set of positions where a word agrees exactly with a codeword
@@ -1430,6 +1569,34 @@ safety at one radius propagating upward to every deeper radius, so a guarantee n
 | 1 | notes/LEAN_HANDOFF_20260820.md |
 | 1 | Proxigap/Domain/INSIGHTS.md |
 
+## `C.archimedean_growth` — the archimedean instrument
+
+read an exact-zero equation at every complex embedding as a GROWTH statement rather than an arithmetic one; the <3>-orbit of odd residues closes, so summing the pointwise inequality over the orbit -- after multiplying by F(c), which is the whole trick -- turns it into two Parseval identities and bounds the mass
+
+- **1 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.three_instruments_none_a_census | The proof runs on three independent instruments and none is a census: the archimedean bound on the mass, the duality that turns two splits into root-of-unity statements, and the Galois/prime-2 arguments that kill the six survivors. | PROVED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.newton_e3_criterion | M.growth_inequality | C.archimedean_growth | LIVE | the Newton criterion evaluated at one odd embedding and read as an inequality |
+| M.growth_inequality+M.parseval_hierarchy | M.mass_bound | C.archimedean_growth | LIVE | multiply by F(c) BEFORE summing so what must be controlled is sum_c F(3c) = sum_c F(c); then Parseval twice, power mean, Cauchy-Schwarz. Harness o026bn_mass_bound.py |
+
+**Not read yet** — 6 mention(s) of 'archimedean instrument', 'archimedean growth', 'archimedean_growth' across 4 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 2 | notes/PRIZE_PROOF_ROUND562_20260827.md |
+| 2 | SYNTHESIS_SESSION_O026_71_75_20260905.md |
+| 1 | THE_BOOLEAN_CHART.md |
+| 1 | SYNTHESIS_SESSION_O026_54_70_20260904.md |
+
 ## `C.blindness` — digital blindness to field size
 
 Z[zeta_n] at the prime above 2 contains no p, so a purely digital argument can produce the numerator of an error bound but never the denominator
@@ -1615,12 +1782,13 @@ a configuration that is a union of complete antipodal cells; the torsion locus, 
 
 the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box
 
-- **1 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **2 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.safety3_bypasses_the_open_links | Safety(3) is proved, and G1, G2, the completeness link and (MK) on mixed members are not solved but BYPASSED: the mass bound leaves them only finitely many masses to defend and they have none. | PROVED | LIVE | NOTE |
 | K.lattice.prize_is_certified_absence | The prize's field question is one shape in four registers -- l-infinity SVP, cube emptiness, ternary Ring-SIS, density-0.502 knapsack -- and in every register the task is to CERTIFY ABSENCE, never to prove hardness. | PROVED | LIVE | COMMIT |
 
 **Not read yet** — 6 mention(s) of 'certifying absence', 'certify absence', 'certify_absence' across 5 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
@@ -2010,6 +2178,26 @@ in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts o
 | 10 | SAFETY_2ADIC.md |
 | 9 | notes/isogenies_deeper.md |
 
+## `C.galois_fixed_field` — fixed fields of the cube map
+
+sigma_3 acts on Z[zeta_h]; ord_h(3) = h/4 and -1 is not in <3>, so <9,-1> has index 2 and its fixed field is Q(sqrt 2). An element fixed by it and real is forced into Z[sqrt 2], where trace and norm are two integer equations
+
+- **2 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.five_five_kill_is_mass_specific | The (5,5) argument does not prove too much: at \\|A\\| = m it asks for an element of Z[sqrt2] of trace 2m and norm 1, which EXISTS at m = 3 (N = 3 + 2 sqrt2) and fails at m = 5. So (3,3) genuinely needs the prime 2, and gets it. | MEASURED | LIVE | NOTE |
+| K.coding.three_instruments_none_a_census | The proof runs on three independent instruments and none is a census: the archimedean bound on the mass, the duality that turns two splits into root-of-unity statements, and the Galois/prime-2 arguments that kill the six survivors. | PROVED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.five_five_relation+M.newton_e3_criterion | M.norm_transport | C.galois_fixed_field | LIVE | apply sigma_3 to the relation, substitute, clear denominators; four lines |
+| M.norm_transport | M.pell_obstruction | C.galois_fixed_field | LIVE | N = a conj(a) satisfies N sigma_3(N) = 1 and is real, so it is fixed by <9,-1> of index 2, whose fixed field is Q(sqrt2); trace from the mean identity, norm from the relation |
+
 ## `C.gauge_vs_dial` — gauge versus dial
 
 a parameter that is unobservable on one object and controlling on another; gamma is gauge on words and a dial on configurations
@@ -2285,6 +2473,27 @@ the degree-2 quotient identifying z with 1/z; the dimension drop under which sho
 | 3 | notes/PRIZE_PROOF_ROUND174_20260817.md |
 | 3 | SYNTHESIS_SESSION_357_363_20260819.md |
 
+## `C.kronecker_endgame` — the Kronecker endgame
+
+the single shape every endgame kill in this programme has: the pair equations plus duality force some symmetric function of a half to have all conjugates of modulus 1; Kronecker makes it a root of unity; pair-freeness computes its coordinate norm and finds it larger than 1. Instances: e_2(B) at (4,6), a*conj(a) at (5,5), e_1(A) in Theorem B
+
+- **2 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.endgame_kills_have_one_shape | Every endgame kill in the corpus has one shape: the pair equations plus duality force a symmetric function of a half to have all conjugates of modulus 1, Kronecker makes it a root of unity, and pair-freeness computes its coordinate norm and finds it above 1. | DERIV | LIVE | NOTE |
+| K.coding.the_wall_is_the_trinomial | The method stops at \\|A\\| >= 5, uniformly in the rung: from there both equations of the split are trinomials or worse and no divide-by-the-conjugate move is available. That, and not the mass bound, is the wall above rung 3. | PROVED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.pair_equations+M.reciprocity | M.symmetric_half_identity | C.reciprocity, C.kronecker_endgame | LIVE | duality turns (i) into e_2(B) = -y^{sumA-1} conj(a)/a, of absolute value 1 everywhere, hence a root of unity by Kronecker; and (ii) into b = y^m conj(b) |
+| M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction | M.safety3 | C.kronecker_endgame, C.pair_free | LIVE | six splits, six kills: (3,3),(3,7),(7,3) at the prime 2; (4,6),(6,4) by the symmetric half; (5,5) by the Pell condition. Harness o026bp_safety3.py |
+| M.rung_split+M.reciprocity | M.theorem_B_splits | C.kronecker_endgame, C.reciprocity | LIVE | duality on both halves, Kronecker, then the coordinate count on a pair-free 3-set |
+
 ## `C.kummer` — Kummer's theorem
 
 the 2-adic valuation of a binomial coefficient counts carries; gives the fixed-mask criterion for the engine's weights
@@ -2392,7 +2601,7 @@ bounding how much mass a signed sum can put on one value; safety read as anticon
 
 C(m,j) is odd exactly when bits(j) are a submask of bits(m)
 
-- **1 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **1 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -2405,6 +2614,7 @@ C(m,j) is odd exactly when bits(j) are a submask of bits(m)
 | from | to | via | standing | verified |
 |---|---|---|---|---|
 | M.digital_theorem+M.lucas_criterion | M.even_pencils_empty | C.lucas | LIVE | verified exhaustively at n = 16 and n = 32 |
+| M.mass_bound+M.digit1_law+M.theorem_A_halves | M.mass_is_6_or_10 | C.pair_free, C.lucas | LIVE | the mod-2 mass law plus the mass bound plus \\|A\\|,\\|B\\| >= 3; harness o026bo_mass_ten.py |
 
 **Not read yet** — 581 mention(s) of "Lucas' theorem", 'lucas' across 215 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -2658,12 +2868,16 @@ the line at which each cell is expected to be hit once; it predicts the bad n an
 
 excluding configurations that are unions of antipodal pairs; the removal of the kernel that satisfies every odd pencil automatically
 
-- **4 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **8 live · 0 closed · 8 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.endgame_kills_have_one_shape | Every endgame kill in the corpus has one shape: the pair equations plus duality force a symmetric function of a half to have all conjugates of modulus 1, Kronecker makes it a root of unity, and pair-freeness computes its coordinate norm and finds it above 1. | DERIV | LIVE | NOTE |
+| K.coding.five_five_kill_is_mass_specific | The (5,5) argument does not prove too much: at \\|A\\| = m it asks for an element of Z[sqrt2] of trace 2m and norm 1, which EXISTS at m = 3 (N = 3 + 2 sqrt2) and fails at m = 5. So (3,3) genuinely needs the prime 2, and gets it. | MEASURED | LIVE | NOTE |
+| K.coding.safety3_bypasses_the_open_links | Safety(3) is proved, and G1, G2, the completeness link and (MK) on mixed members are not solved but BYPASSED: the mass bound leaves them only finitely many masses to defend and they have none. | PROVED | LIVE | NOTE |
+| K.coding.the_wall_is_the_trinomial | The method stops at \\|A\\| >= 5, uniformly in the rung: from there both equations of the split are trinomials or worse and no divide-by-the-conjugate move is available. That, and not the mass bound, is the wall above rung 3. | PROVED | LIVE | NOTE |
 | K.combinatorics.416A_is_lam_leung | The even-pencil kill is Lam-Leung: e_j(T) is a sum of C(m,j) roots of unity of order 2^k, and the prime-power structure theorem gives the exact counting identity N_s = N_{s+n/2}. That is pair-free support stated with no q at all. | PROVED | LIVE | COMMIT |
 | K.combinatorics.cell_paired_is_the_kernel | Cell-paired configurations satisfy the entire odd family automatically at every rung, so they are the trivial de-cohering solutions. Pair-free support is exactly the removal of this kernel — the hypothesis is structural, not a convenience. | PROVED | LIVE | COMMIT |
 | K.combinatorics.pinned_converse_falls_in_pieces | The j = 1 mod 4 converse does not fall whole, it falls in pieces: reciprocity pairs the pencils j <-> m-j as sets and halves the open cases, and a = 2 is then impossible at every pinned pencil. | PROVED | LIVE | COMMIT |
@@ -2676,13 +2890,16 @@ excluding configurations that are unions of antipodal pairs; the removal of the 
 | M.half_adder | M.fold_halves_the_pencil | C.carry_law, C.pair_free | LIVE | delta = 0 collapses the substitution |
 | M.norm_vanishing | M.keystone_spectral_gap | C.spectral_gap, C.pair_free | LIVE | R402 halves the Keystone |
 | M.peeling | M.norm_vanishing | C.peeling, C.pair_free | LIVE | peeling grades the family by pair-free core |
+| M.mass_bound+M.digit1_law+M.theorem_A_halves | M.mass_is_6_or_10 | C.pair_free, C.lucas | LIVE | the mod-2 mass law plus the mass bound plus \\|A\\|,\\|B\\| >= 3; harness o026bo_mass_ten.py |
+| M.rung_split | M.pair_equations | C.pair_free | LIVE | the j = 3 case of the split; verified over Z at h = 16, 32 |
+| M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction | M.safety3 | C.kronecker_endgame, C.pair_free | LIVE | six splits, six kills: (3,3),(3,7),(7,3) at the prime 2; (4,6),(6,4) by the symmetric half; (5,5) by the Pell condition. Harness o026bp_safety3.py |
+| M.rung_split | M.theorem_A_halves | C.pair_free | LIVE | one line from the odd-r equation and e_1(A) != 0 on a pair-free set |
+| M.rung_split | M.binomial_ladder | C.pair_free | LIVE | term counting on the split, uniform in j; harness o026bq_general_rung.py |
 
-**Not read yet** — 201 mention(s) of 'pair-freeness', 'pair free', 'pair_free' across 98 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 173 mention(s) of 'pair-freeness', 'pair free', 'pair_free' across 96 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
-| 18 | SAFETY.md |
-| 10 | notes/PRIZE_PROOF_O026_20260902.md |
 | 8 | notes/PRIZE_PROOF_ROUND654_20260828.md |
 | 7 | CHAIN.md |
 | 5 | notes/PRIZE_PROOF_ROUND421_20260820.md |
@@ -2693,6 +2910,8 @@ excluding configurations that are unions of antipodal pairs; the removal of the 
 | 4 | THE_PROOF.md |
 | 3 | notes/PRIZE_PROOF_S092_20260831.md |
 | 3 | notes/PRIZE_PROOF_S088_20260831.md |
+| 3 | notes/PRIZE_PROOF_S085_20260831.md |
+| 3 | notes/PRIZE_PROOF_S037_20260830.md |
 
 ## `C.peeling` — peeling over pair-free cores
 
@@ -2830,12 +3049,14 @@ the kernel of vanishing sums at order n reduces to the squarefree radical: K(mu_
 
 the inverse-set identity applied to T itself, giving e_{m-j} in terms of e_j and pairing the pencils j <-> m-j
 
-- **1 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **3 live · 0 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.endgame_kills_have_one_shape | Every endgame kill in the corpus has one shape: the pair equations plus duality force a symmetric function of a half to have all conjugates of modulus 1, Kronecker makes it a root of unity, and pair-freeness computes its coordinate norm and finds it above 1. | DERIV | LIVE | NOTE |
+| K.coding.three_instruments_none_a_census | The proof runs on three independent instruments and none is a census: the archimedean bound on the mass, the duality that turns two splits into root-of-unity statements, and the Galois/prime-2 arguments that kill the six survivors. | PROVED | LIVE | NOTE |
 | K.combinatorics.pinned_converse_falls_in_pieces | The j = 1 mod 4 converse does not fall whole, it falls in pieces: reciprocity pairs the pencils j <-> m-j as sets and halves the open cases, and a = 2 is then impossible at every pinned pencil. | PROVED | LIVE | COMMIT |
 
 **Derivation steps**
@@ -2844,6 +3065,9 @@ the inverse-set identity applied to T itself, giving e_{m-j} in terms of e_j and
 |---|---|---|---|---|
 | M.reciprocity | M.pinned_count | C.reciprocity | LIVE | pairs j <-> m-j, so the pinned count is symmetric about m/2 |
 | M.inverse_set_identity | M.reciprocity | C.reciprocity | LIVE | R419-A applies 377-A to T itself, using T^{-1} = conj(T) |
+| M.pair_equations+M.reciprocity | M.symmetric_half_identity | C.reciprocity, C.kronecker_endgame | LIVE | duality turns (i) into e_2(B) = -y^{sumA-1} conj(a)/a, of absolute value 1 everywhere, hence a root of unity by Kronecker; and (ii) into b = y^m conj(b) |
+| M.pair_equations+M.reciprocity | M.five_five_relation | C.reciprocity | LIVE | the same duality collapses (i) and (ii) to a single relation |
+| M.rung_split+M.reciprocity | M.theorem_B_splits | C.kronecker_endgame, C.reciprocity | LIVE | duality on both halves, Kronecker, then the coordinate count on a pair-free 3-set |
 
 **Not read yet** — 255 mention(s) of 'reciprocity on the configuration', 'reciprocity' across 70 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 

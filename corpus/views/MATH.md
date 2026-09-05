@@ -120,6 +120,19 @@ sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0
 - verified: the certificate has its own centre of gravity
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.binomial_ladder`
+
+```
+#terms(odd-r equation) = min(ceil(p/2), ceil(j/2)),   #terms(even-r equation) = min(floor(p/2)+1, floor(j/2)+1),   p = |A|
+```
+- EQUATION, PROVED
+- holds when: the rung-j split, uniformly in j. So the odd-r equation is a binomial for p <= 4 and the even-r one for p <= 3; from p >= 5 both are trinomials or worse and no divide-by-the-conjugate move is available
+- regimes: G.smooth
+- verified: term counting on the rung split; harness experiments/o026bq_general_rung.py
+- derivations: 1 path(s), **1 independent**
+  - [M.rung_split] via C.pair_free
+- `c426586` notes/PRIZE_PROOF_O026_20260902.md
+
 ### `M.block2`
 
 ```
@@ -386,6 +399,17 @@ the Delsarte improvement holds with exact rational dual witnesses at all 98 cell
 - verified: verified at all 98 cells
 - `c3d4df87` corpus/views/ATLAS.md
 
+### `M.digit1_law`
+
+```
+digit_0(e_k(X)) = C(m,k)   and   digit_1(e_k(X)) = C(m-1,k-1)*x_o,   for a set X of size m with x_o odd elements
+```
+- IDENTITY, PROVED
+- holds when: X subset Z/2h, digits taken in the 2-adic expansion in Z[zeta_{2h}]. Digit 0 is the digital theorem; digit 1 is what kills the odd-odd half-splits
+- regimes: G.smooth
+- verified: stated and used at section 79; digit 0 re-derives the digital theorem, and the note records it as section 22's law re-derived in two lines
+- `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
+
 ### `M.digital_theorem`
 
 ```
@@ -627,6 +651,19 @@ log2 p >= E + X_extremal + log2(1 + N_0) ~ 254.63 at N_0 = 3
   - [M.budget] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
 
+### `M.five_five_relation`
+
+```
+a*conj(b) = y^k,   k = sum(A) - sum(B) - 2,   a = e_1(A), b = e_1(B)
+```
+- IDENTITY, PROVED
+- holds when: e_3(T) = 0 at minimal conductor with |A| = |B| = 5; the duality collapses the two pair equations to this single relation
+- regimes: G.smooth
+- verified: section 78 derived it; section 79 transports it. Harness o026bp_safety3.py
+- derivations: 1 path(s), **1 independent**
+  - [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity
+- `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
+
 ### `M.fold_halves_the_pencil`
 
 ```
@@ -761,6 +798,19 @@ g = gcd(j+1, n); at rate 1/2 the middle index gives g = n/4
 - verified: grain measured 4/4 at every order tested
 - `bfc20210` LANDING_DIGITAL.md
 - `3c92eaea` SYNTHESIS_SESSION_357_363_20260819.md
+
+### `M.growth_inequality`
+
+```
+F(c)^3 <= 3*F(c)*|P(c)| + 2*F(3c)   at every odd c,   F(c) = |f(omega^c)|,  P(c) = Phat(c mod h) on the shadow S = T mod h
+```
+- INEQUALITY, PROVED
+- holds when: e_3(T) = 0; c odd; omega a primitive 2h-th root of unity. The inequality is the Newton criterion read at one embedding
+- regimes: G.smooth
+- verified: the Newton criterion evaluated at omega^c and read as an inequality
+- derivations: 1 path(s), **1 independent**
+  - [M.newton_e3_criterion] via C.archimedean_growth
+- `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 
 ### `M.gv_half_coordinate`
 
@@ -1017,6 +1067,44 @@ C(m, j) odd <=> bits(j) subset of bits(m)
 - verified: classical (Lucas / the Sierpinski pattern)
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.mass_bound`
+
+```
+n <= 2 + 3*sqrt(delta),   equivalently (n-2)^2 <= 9*delta;   and since delta <= n,  n <= 12
+```
+- INEQUALITY, PROVED
+- holds when: e_3(T) = 0 for a pair-free T with |T| = n; delta = D_1/2 = the number of shadow points whose antipode is missing. delta = 0 returns the section-73 case
+- regimes: G.smooth
+- verified: summed Newton inequality: multiply by F(c) BEFORE summing, then Parseval twice, power mean and Cauchy-Schwarz; harness experiments/o026bn_mass_bound.py
+- derivations: 1 path(s), **1 independent**
+  - [M.newton_e3_criterion] via C.archimedean_growth → [M.growth_inequality+M.parseval_hierarchy] via C.archimedean_growth
+- `500003c` notes/PRIZE_PROOF_O026_20260902.md
+- `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
+
+### `M.mass_bound_76` — **SUPERSEDED**
+
+```
+(|T|-2)^2 <= (9h/4)*delta      [SUPERSEDED: the factor h/4 is spurious]
+```
+- INEQUALITY, DERIV
+- holds when: e_3(T) = 0, T pair-free, delta the number of shadow points whose antipode is missing. The h-dependence made it vacuous on the shallow stratum
+- regimes: G.smooth
+- verified: proved as stated at section 76; superseded one commit later, not refuted -- it is the same inequality with a worse constant
+- `44d971d` notes/PRIZE_PROOF_O026_20260902.md
+
+### `M.mass_is_6_or_10`
+
+```
+n in {6, 10}
+```
+- EQUATION, PROVED
+- holds when: e_3(T) = 0 at minimal conductor. n = 3 mod 4 excluded because the constant digit of e_3 is C(n,3); n = 0 mod 4 excluded because then E = 1 + e_2 is a unit and v(e_3) = v(e_1) < inf; |A| = |B| mod 2 forces n even; |A|,|B| >= 3 gives n >= 6; and n <= 12
+- regimes: G.smooth
+- verified: the mod-2 mass law plus the mass bound; harness o026bo_mass_ten.py
+- derivations: 1 path(s), **1 independent**
+  - [M.newton_e3_criterion] via C.archimedean_growth → [M.growth_inequality+M.parseval_hierarchy] via C.archimedean_growth → [M.rung_split] via C.pair_free → [M.mass_bound+M.digit1_law+M.theorem_A_halves] via C.pair_free,C.lucas
+- `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
+
 ### `M.max_class_law`
 
 ```
@@ -1086,6 +1174,17 @@ a in T movable <=> e_{j-1}(T \ a) = 0
 - verified: verified at n = 16
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.newton_e3_criterion`
+
+```
+e_3(T) = 0  <=>  2*sigma_3(f) = f*(3*p_2 - f^2),   f = e_1(T)
+```
+- IDENTITY, PROVED
+- holds when: T any subset of mu_{2h}; sigma_3 the cube map, p_2 the second power sum
+- regimes: G.smooth
+- verified: Newton's identity, elementary; the entry point of the archimedean argument
+- `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
+
 ### `M.newton_flat_face`
 
 ```
@@ -1107,6 +1206,19 @@ the fold's norm step IS Fermat's two-squares
 - regimes: G.general
 - verified: 110, verified 1999/1999
 - `cecbef21` notes/PRIZE_PROOF_ROUND110_20260816.md
+
+### `M.norm_transport`
+
+```
+Etilde* * a * sigma_3(a) = -Etilde * y^{2k-1},   hence |a_c| * |a_{3c}| = 1 at every embedding
+```
+- IDENTITY, PROVED
+- holds when: the (5,5) case: apply sigma_3 to a*conj(b) = y^k, use Newton in each half (sigma_3(a) = a*u_A, u_A = a^2 - 3*Etilde), substitute conj(b) = y^k/a and clear denominators
+- regimes: G.smooth
+- verified: section 79, four lines from the pair equations and Newton in each half
+- derivations: 1 path(s), **1 independent**
+  - [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity → [M.five_five_relation+M.newton_e3_criterion] via C.galois_fixed_field
+- `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 
 ### `M.norm_vanishing`
 
@@ -1198,6 +1310,19 @@ ord_u(x^c - 1) = lowbit(c)
 - verified: verified
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.pair_equations`
+
+```
+(i) e_3(A) = -y*a*e_2(B);   (ii) e_2(A)*b = -y*e_3(B),   a = e_1(A), b = e_1(B), y = zeta^2
+```
+- IDENTITY, PROVED
+- holds when: e_3(T) = 0 at MINIMAL conductor, so T is mixed: in the split T = 2A | (2B+1) both halves are non-empty. Identities in Z[zeta_h]
+- regimes: G.smooth
+- verified: the j = 3 case of the rung split, verified over Z at h = 16, 32
+- derivations: 1 path(s), **1 independent**
+  - [M.rung_split] via C.pair_free
+- `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
+
 ### `M.parseval_bound`
 
 ```
@@ -1209,6 +1334,17 @@ N(g) <= sqrt(P_2(g)), exactly;  P_2(g) = #{(K,K') : prod_{y in K} phi_j(y) = pro
 - verified: Theorem 239-A, proved; the diagonal is 2^{187.3}
 - `bea8043b` notes/PRIZE_PROOF_ROUND239_20260818.md
 
+### `M.parseval_hierarchy`
+
+```
+sum_{c odd mod 2h} |p_{2^a}(c)|^2 = (h/2)*D_a,   D_a = sum_u (m_a(u) - m_a(u + N_a/2))^2,  N_a = 2h/2^a;   D_0 = 2n,  D_1 = 2*delta
+```
+- IDENTITY, PROVED
+- holds when: T pair-free of size n; m_a(u) = #{t in T : t = u mod N_a}. D_0 = 2n is exactly pair-freeness. Verified at h = 8..64, all a
+- regimes: G.smooth
+- verified: verified at h = 8, 16, 32, 64 for every a (harness o026bq_general_rung.py)
+- `c426586` notes/PRIZE_PROOF_O026_20260902.md
+
 ### `M.peeling`
 
 ```
@@ -1219,6 +1355,20 @@ e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F)
 - regimes: G.smooth
 - verified: 369
 - `85026ce2` notes/PRIZE_PROOF_ROUND369_20260819.md
+
+### `M.pell_obstruction`
+
+```
+N = a*conj(a) in Z[sqrt2] with trace 2m and norm 1  =>  N = x + v*sqrt2 with x = m and x^2 - 2v^2 = 1,  i.e.  v^2 = (m^2 - 1)/2
+```
+- EQUATION, PROVED
+- holds when: m = |A|; N real and fixed by <9,-1>, which has index 2 in (Z/h)^x because ord_h(3) = h/4 and -1 is not in <3>, so its fixed field is Q(sqrt2). Trace from the mean identity, norm from N*sigma_3(N) = 1
+- regimes: G.smooth
+- verified: section 79; the m = 3 solution is realised by exactly six pair-free 3-sets up to translation at each of h = 16, 32, 64, against zero 5-sets (harness o026bp_safety3.py)
+- derivations: 1 path(s), **1 independent**
+  - [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity → [M.five_five_relation+M.newton_e3_criterion] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field
+- `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
+- `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 
 ### `M.pencil_realization`
 
@@ -1388,6 +1538,17 @@ rung a = eta * n
   - [M.gamma_is_w_over_n] via C.angular_radial
 - `e45f6e88` notes/NOTE_THE_RUNG_20260818.md
 
+### `M.rung_split`
+
+```
+e_j(T) = (E_j) + zeta*(O_j),   T = 2A | (2B+1),  y = zeta^2;  (E_j) = sum_{r = j mod 2} y^{(j-r)/2} e_r(A) e_{j-r}(B),  (O_j) = sum_{r != j mod 2} y^{(j-r-1)/2} e_r(A) e_{j-r}(B)
+```
+- IDENTITY, PROVED
+- holds when: A, B subset Z/h both pair-free, {1, zeta} a Z[y]-basis of Z[zeta_{2h}]. So e_j(T) = 0 is EXACTLY (E_j) = (O_j) = 0. Verified over Z for j = 3..8 at h = 16, 32
+- regimes: G.smooth
+- verified: verified over Z for j = 3..8 at h = 16, 32 (harness o026bq_general_rung.py)
+- `c426586` notes/PRIZE_PROOF_O026_20260902.md
+
 ### `M.rung_value`
 
 ```
@@ -1422,6 +1583,20 @@ Conj:SA is a LARGE-VALUES estimate for the quadratic Weyl sum over mu_n
 - derivations: 1 path(s), **1 independent**
   - [M.sa_incidence] via C.incidence
 - `0ea7dac5` notes/THE_LARGE_VALUES_REFORMULATION.md
+
+### `M.safety3`
+
+```
+e_3(T) != 0   for every pair-free T subset Z/2h with |T| >= 3,  h = 2^m >= 4
+```
+- INEQUALITY, PROVED
+- holds when: h = 2^m >= 4, zeta = zeta_{2h}, T pair-free (no two elements h apart), |T| >= 3. Equivalently: no antipode-free subset of a smooth domain mu_{2h} of size >= 3 is a Newton eigenvector of zeta -> zeta^3. The prize's other half is not addressed
+- regimes: G.smooth
+- verified: proved in three steps (mass <= 12, mass in {6,10}, six splits killed); harnesses experiments/o026bn_mass_bound.py, o026bo_mass_ten.py, o026bp_safety3.py all pass
+- derivations: 1 path(s), **1 independent**
+  - [M.newton_e3_criterion] via C.archimedean_growth → [M.growth_inequality+M.parseval_hierarchy] via C.archimedean_growth → [M.rung_split] via C.pair_free → [M.mass_bound+M.digit1_law+M.theorem_A_halves] via C.pair_free,C.lucas → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame → [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity → [M.five_five_relation+M.newton_e3_criterion] via C.galois_fixed_field → [M.norm_transport] via C.galois_fixed_field → [M.mass_is_6_or_10+M.digit1_law+M.symmetric_half_identity+M.pell_obstruction] via C.kronecker_endgame,C.pair_free
+- `501df72` notes/PRIZE_PROOF_O026_20260902.md
+- `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 
 ### `M.scheduled_margin_rung_squared` — **REFUTED**
 
@@ -1561,6 +1736,45 @@ the exact 3^{s/2} subset-sum law
 - regimes: G.general
 - verified: Corollary C.7, with the law documented exactly
 - `33c9c483` Proxigap/Instances/F97.lean
+
+### `M.symmetric_half_identity`
+
+```
+e_2(B)*y^{-m} = rho + sum_{i<j} (y^{+-g_ij} + y^{+-d_ij}),  no exponent 0 or h/2;   so its constant coefficient -- its mean over the embeddings -- is rho = |B|/2
+```
+- IDENTITY, PROVED
+- holds when: B pair-free and SYMMETRIC (B = m - B) of size 2*rho; a symmetric pair-free set has no fixed point. The duality e_k(X) = y^{sum X} e_{m-k}(X)* is what forces B = m - B
+- regimes: G.smooth
+- verified: section 78, from the duality; a real root of unity has constant coefficient +-1
+- derivations: 1 path(s), **1 independent**
+  - [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame
+- `500003c` notes/PRIZE_PROOF_O026_20260902.md
+
+### `M.theorem_A_halves`
+
+```
+|A| >= 3  and  |B| >= 3,   at every rung j
+```
+- INEQUALITY, PROVED
+- holds when: e_j(T) = 0 at minimal conductor AND safety(j-1) holds. The induction is the point: each safety(j-1) buys the floor at rung j
+- regimes: G.smooth
+- verified: proof in the note: 1 <= |A| <= 2 forces the odd-r equation to read y^c e_1(A) e_{j-1}(B) = 0, and e_1(A) != 0 by pair-freeness, contradicting safety(j-1)
+- derivations: 1 path(s), **1 independent**
+  - [M.rung_split] via C.pair_free
+- `c426586` notes/PRIZE_PROOF_O026_20260902.md
+
+### `M.theorem_B_splits`
+
+```
+|A| = 3  =>  |B| not in {2j-2, 2j-4},   at every rung j
+```
+- EQUATION, PROVED
+- holds when: e_j(T) = 0 at minimal conductor, |A| = 3, q = |B| = n - 3 >= j+1, and safety(j-2). Mirrored by T -> T+1 with A and B exchanged. Live at every j >= 3 for 2j-2; from j >= 5 for 2j-4
+- regimes: G.smooth
+- verified: duality on A and on B forces |e_1(A)|_tau = 1 at every embedding; Kronecker makes e_1(A) a root of unity, impossible because a pair-free A of size 3 gives e_1(A) exactly 3 non-zero coordinates
+- derivations: 1 path(s), **1 independent**
+  - [M.inverse_set_identity] via C.reciprocity → [M.rung_split+M.reciprocity] via C.kronecker_endgame,C.reciprocity
+- `c426586` notes/PRIZE_PROOF_O026_20260902.md
 
 ### `M.total_ramification`
 
