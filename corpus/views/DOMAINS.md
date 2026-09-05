@@ -7,13 +7,13 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 132 claim(s)
+- 137 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
 binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of unity, subset counting.
 
-- 30 claim(s)
+- 31 claim(s)
 
 ## `D.complexity` — computational complexity
 
@@ -25,7 +25,7 @@ NP membership, decidability, genericity-vs-hardness.
 
 Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric the program actually lives in.
 
-- 31 claim(s)
+- 35 claim(s)
 
 ## `D.dynamics` — dynamical systems / arithmetic chaos
 

@@ -55,6 +55,14 @@
   "gloss": "Z[zeta_n] at the prime above 2 contains no p, so a purely digital argument can produce the numerator of an error bound but never the denominator",
   "name": "digital blindness to field size"
  },
+ "C.block_surgery": {
+  "gloss": "move between configurations by three block types -- lift, packet, parity-coset -- with one anomaly-matching lemma per move and an index given by the charge residue, reducing the whole classification to a finite set of moves plus an enumerated base",
+  "name": "block surgery"
+ },
+ "C.bockstein": {
+  "gloss": "the Bockstein kills the character of sqrt 2 and sends both others to the same square, so its kernel is one line and its image is one-dimensional: phase rides free along the beta-free direction and the kill charges only the square of the TIV character",
+  "name": "the Bockstein of the panel"
+ },
  "C.bond_dimension": {
   "gloss": "the tensor-network width of a state; for RS states it is deg+1, and for the period state it is the odd part",
   "name": "bond dimension"
@@ -86,6 +94,10 @@
  "C.certify_absence": {
   "gloss": "the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box",
   "name": "certifying absence"
+ },
+ "C.character_panel": {
+  "gloss": "above conductor 8 the squares are exactly the units congruent to 1 mod 8, so the whole tower has only THREE nontrivial F_2-characters -- the panel is conductor-8 and kappa-independent, and inflation between levels is an identity rather than an argument",
+  "name": "the character panel"
  },
  "C.chebyshev_failure": {
   "gloss": "phase is exactly the failure of the triple-angle identity T_3 for a sum, mod 4, and darkness the same mod 8 -- so the safety question is a statement about how badly a Chebyshev polynomial fails on a sum of roots of unity",

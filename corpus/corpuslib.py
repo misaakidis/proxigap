@@ -70,10 +70,17 @@ READ_DEPTH = ["COMMIT", "NOTE"]
 # rather than in a commit message: the O and S lanes are formula-dense by
 # nature (the programme's own meta-law is "identities survive, mechanisms die")
 # and the mathematics is the deliverable this corpus is being built for.
-# `concepts` is raised more cautiously, to 130: it IS reloaded in full, so the
-# next raise should be preceded by a consolidation pass rather than granted.
+# `concepts` is raised more cautiously: it IS reloaded in full, so a raise is
+# preceded by a consolidation pass rather than granted.
+#
+# 130 -> 160 at gap-backfill batch 39, WITH that pass run and recorded in
+# LOG.md: pairwise token overlap across all 133 entries found no pair above
+# 0.27 (the two nearest -- the radical law against vanishing sums, and the
+# condensate against the REM -- are genuinely distinct mechanisms), and the
+# eight zero-use entries were attached rather than merged. Nothing to
+# consolidate, so the raise is earned rather than assumed.
 BUDGETS = {"domains": 12, "regimes": 15, "objects": 80,
-           "concepts": 130, "formulas": 450}
+           "concepts": 160, "formulas": 450}
 
 # required-at-write-time core (PLAN Part IIIc section 7)
 REQUIRED = {

@@ -105,6 +105,32 @@
   },
   "verified_how": "[T]; verified in full with zero failures on all 544 tower states"
  },
+ "M.bockstein_table": {
+  "area": "engine",
+  "expr": "beta(chi_2) = 0  for kappa >= 3;   beta(chi_{-1}) = beta(chi_{-2}) = chi_{-2} cup chi_{-2};   so ker beta is one line and im beta is one-dimensional",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "with a birth-octave anomaly: at kappa = 2 even chi_2 pays, and at kappa = 1 there is no TIV line at all -- so the enumerated base's boundary is exactly where the Bockstein table changes",
+  "kind": "EQUATION",
+  "payoff": "PHASE RIDES FREE is the statement that the beta-free direction is the character of sqrt 2, and THE KILL CHARGES ONLY the square of the TIV character -- the two-digit split, derived cohomologically",
+  "provenance": [
+   {
+    "anchor": "`β(χ₂) = 0`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "TIV": "O.TIV"
+  },
+  "verified_how": "[P] -- derived; the base boundary falls out of the table's change"
+ },
  "M.bound_state_law": {
   "area": "engine",
   "expr": "(L-row)  <=>  the bound-state law  ( p_k|_{unocc} in (pi ker Psi_Z)|_{unocc} )  <=>  occupied-shadow absorber;   implies containment, and equals it on K-surjective states",
@@ -450,6 +476,33 @@
   },
   "verified_how": "[T], 6,016 asserts"
  },
+ "M.coinvariant_theorem": {
+  "area": "engine",
+  "expr": "coker(sigma_3 - 1) = F_2[C_2]^{+(kappa-2)}  +  F_2^{+3}   as antipode-modules;   dimension 2 kappa - 1",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "deep shells give two orbits swapped by the antipode -- one nonsplit regular block per deep shell with extension class exactly the TIV character -- and shallow shells give one orbit each, the three trivial blocks of the pre-comma region",
+  "kind": "IDENTITY",
+  "payoff": "no TIV eigenspace exists, so TIV per shell is an EXTENSION coordinate; and the leak ladder becomes an orbit count",
+  "provenance": [
+   {
+    "anchor": "coker(σ₃−1) ≅ 𝔽₂[C₂]",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T",
+   "TIV": "O.TIV"
+  },
+  "verified_how": "[P]; and the dimension is a CROSS-LANE MATCH -- the R lane derived the same (2 kappa - 1)-bit coinvariant space independently, with conventions to reconcile at paper phase"
+ },
  "M.collision_locus": {
   "area": "engine",
   "expr": "L(S) = { m with an overlapping representation from the zeta support }",
@@ -558,6 +611,32 @@
   "verified_how": "12,288/12,288 as measured; 1,024 counterexamples on the stratum the measurement did not cover",
   "why_closed": "re-scoped rather than discarded: the absorber-shadow lemma is a theorem on the INTERACTING stratum and false on the doubled one. The exhaustive 12,288/12,288 evidence had not reached the stratum where e_1 vanishes"
  },
+ "M.coordinate_theorem": {
+  "area": "engine",
+  "expr": "in G = <-1> x <3>, chi_{-2} is the ANTIPODE COORDINATE -- the unique character killing the whole sampler;  the kernel of restriction to <3> is exactly its line, and the sampler conflates the other two",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "so the sampler sees a rank-1 quotient of the panel; and corestriction is multiplication by 2, hence zero",
+  "kind": "IDENTITY",
+  "payoff": "no sampler-equivariant construction can produce or cancel a TIV component -- the blindness is structural, not a gap in the search",
+  "provenance": [
+   {
+    "anchor": "**`χ_{−2} = t`, the antipode coordinate**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "TIV": "O.TIV"
+  },
+  "verified_how": "[P] -- derived from the panel"
+ },
  "M.coset_computation": {
   "area": "engine",
   "canonical": true,
@@ -613,6 +692,33 @@
    "safety": "O.safety"
   },
   "verified_how": "[P] -- the collapse, with three mod-4 hand checks"
+ },
+ "M.dark_operator_identity": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "Psibar = sigma_3 + Ebar_1 * Frob + Ebar_2 = (sigma_3 - 1) + [(Ebar_2 + 1) + Ebar_1 * Frob]  --  the dark operator is the SAMPLER COBOUNDARY perturbed by mass data",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "f(y^3) IS the sampler acting on the shadow ring and f(y^2) the Frobenius isogeny. So <3> is the group of the j = 3 record; j >= 5 operators contain dilation by 5, which is antipode-composed-with-sampler since the character is -1 there -- born twisted; j = 1 has no dilation at all",
+  "kind": "IDENTITY",
+  "payoff": "explains why j = 3 is the FIRST purely sampler-sided record, and why safety(1) is pair-freeness in one glance -- the rung structure is read off the dilations' characters",
+  "provenance": [
+   {
+    "anchor": "`Ψ̄ = σ₃ + Ē₁·Frob + Ē₂ = (σ₃ − 1) + [(Ē₂+1) + Ē₁·Frob]`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "Psi": "O.Psi",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[P] -- an operator identity, mod 2"
  },
  "M.defect_theorem": {
   "area": "engine",
@@ -692,6 +798,32 @@
    "T": "O.T"
   },
   "verified_how": "[M] 544/544, split 486/58 between the two horns"
+ },
+ "M.depth_weight_bound": {
+  "area": "engine",
+  "expr": "v(m_A) <= h - h/|A|,   with equality iff A is a coset",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the local frame: the shadow ring's unique filtration is the ruler",
+  "kind": "INEQUALITY",
+  "payoff": "a depth ceiling from the weight alone, with the extremal case characterised -- and the literature flag notes it may be a known repeated-root cyclic-code theorem",
+  "provenance": [
+   {
+    "anchor": "`v(m_A) ≤ h − h/|A|`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[T] after the surgery arc's verification passes"
  },
  "M.descent_equations": {
   "area": "engine",
@@ -1093,6 +1225,32 @@
   },
   "verified_how": "[M] on all 700 members at three conductors and 2016/2016 out-of-census spine members at h = 64"
  },
+ "M.flip_is_a_transposition": {
+  "area": "engine",
+  "expr": "the adjoint sends sigma_3 to sigma_{1/3}, Frobenius to Verschiebung, and multiplication by g to multiplication by g(y^{-1}):  DUALITY INSERTS THE ANTIPODE.   Twist content (-1) * 2^{-1} * 3^{-1} = -2/3 mod squares, a non-residue",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "under the natural pairing on the shadow ring",
+  "kind": "IDENTITY",
+  "payoff": "the certificate twist and its non-residue property fall out of PURE TRANSPOSITION: detection is contravariant, and the missing symmetry is what dualization inserts",
+  "provenance": [
+   {
+    "anchor": "**duality inserts the antipode**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "Psi": "O.Psi",
+   "TIV": "O.TIV"
+  },
+  "verified_how": "[P] -- derived, and it explains a twist that had been measured and unexplained"
+ },
  "M.frobenius_phase_descent": {
   "area": "engine",
   "canonical": true,
@@ -1225,6 +1383,32 @@
    "T": "O.T"
   },
   "verified_how": "[T]; 544 states and 32,021 moves, zero failures"
+ },
+ "M.gluing_cocycle": {
+  "area": "engine",
+  "expr": "class( F^i / F^{i+2} ) = i * chi_{-1}   -- adjacent digit planes glue by this",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "derived from the unit expansion together with the digit identity C(a,2) = bit_1(a): THE MOMENT IDENTITY IS THE LADDER'S COCYCLE. The other two characters never appear in local glue -- they live at half-octave and octave scale",
+  "kind": "IDENTITY",
+  "payoff": "TIV is not a local ladder datum, which is why no per-digit functional could ever have carried it",
+  "provenance": [
+   {
+    "anchor": "`class(F^i/F^{i+2}) = i·χ_{−1}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "TIV": "O.TIV"
+  },
+  "verified_how": "[P] -- derived, and it identifies a moment identity banked three batches earlier as this cocycle"
  },
  "M.interpolation_identity": {
   "area": "engine",
@@ -1491,6 +1675,32 @@
   },
   "verified_how": "[T]"
  },
+ "M.line_laws": {
+  "area": "engine",
+  "expr": "phase  <=>  (1+q)^h divides Etilde_3;   and then spread >= h, diameter >= h/3, with the solo window and the companion law",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the line laws of the surgery arc",
+  "kind": "INEQUALITY",
+  "payoff": "geometric consequences of phase in the domain's own metric, which is the archimedean horn again",
+  "provenance": [
+   {
+    "anchor": "`(1+q)^h | Ẽ₃`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "[T]"
+ },
  "M.lucas_basis_theorem": {
   "area": "engine",
   "expr": "writing the integer triple polynomial in the basis (1+x)^D, Lucas inversion gives  c_m = sum_{sigma superset m} coeff_sigma,  so the three bands are the three COORDINATE BLOCKS: N_d = c_d, rho_d = c_{H+d}, and the q=2 band = c_{2H+d}",
@@ -1570,6 +1780,32 @@
    "T": "O.T"
   },
   "verified_how": "[T], 430/430 twice"
+ },
+ "M.mirror_law": {
+  "area": "engine",
+  "expr": "the mirror law      [FALSE at h = 32]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "one of four corrections owned inside the surgery arc",
+  "killed_by": "c426586",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "the mirror law REFUTED at h=32",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "T": "O.T"
+  },
+  "verified_how": "refuted by counterexample at h = 32",
+  "why_closed": "refuted at h = 32 and replaced by the block decomposition"
  },
  "M.moment_planes": {
   "area": "engine",
@@ -1701,6 +1937,33 @@
    "e_3": "O.e_j"
   },
   "verified_how": "[P] -- exact"
+ },
+ "M.panel_theorem": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "G^2 = {a = 1 mod 8}  (above conductor 8, the squares are exactly these),  so  Hom(G, F_2) = {1, chi_{-1}, chi_2, chi_{-2}}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "every F_2-extension datum in the tower, at every level, is one of the three conductor-8 characters. The panel is kappa-independent, and the half-turn is a square hence panel-invisible -- so the kill's break glues with no twist",
+  "kind": "EQUATION",
+  "payoff": "inflation between levels becomes an IDENTITY rather than an argument, which is what discharged the functoriality condition",
+  "provenance": [
+   {
+    "anchor": "**THE PANEL THEOREM**: `G² = {a ≡ 1 mod 8}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "TIV": "O.TIV"
+  },
+  "verified_how": "[P] -- derived; the two halves of the squares statement are the transparency and birth mechanisms"
  },
  "M.parity_representer": {
   "area": "engine",
@@ -2519,6 +2782,32 @@
   },
   "verified_how": "[P] -- computed with symbols checked; it unifies the gauge reading and the ramification reading"
  },
+ "M.tiv_is_topological_charge": {
+  "area": "engine",
+  "expr": "TIV = the TOPOLOGICAL PARITY CHARGE: superselected, non-radiating, and born at conductor 8",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "in the physics frame where the dispersion is the inverse 2-adic absolute value, bound states are the TIV ladder, and the uncertainty relation is |A|(h - v) >= h with the cosets as coherent states",
+  "kind": "EQUATION",
+  "payoff": "'the bit must shine' becomes topological protection, which is a statement about why the gate should close rather than that it does",
+  "provenance": [
+   {
+    "anchor": "**TIV = the topological parity charge**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "TIV": "O.TIV"
+  },
+  "verified_how": "[P] -- a physics frame over derived identities"
+ },
  "M.tiv_ramification": {
   "area": "engine",
   "expr": "the breaks of the local Galois group sit at the RULER values, the deepest break is the half-turn, and <3>'s unique involution IS the half-turn while the antipode stays OUTSIDE:   TIV = the antipode's class in (Z/2h)^x / <3>  =  {+-1}",
@@ -2754,6 +3043,31 @@
   },
   "verified_how": "[P] -- from the q-binomial valuations and the ultrametric"
  },
+ "M.uncertainty_relation": {
+  "area": "engine",
+  "expr": "|A| * (h - v) >= h,   with the cosets as the coherent states",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the physics frame; the dispersion is E(n) = 1/|n|_2",
+  "kind": "INEQUALITY",
+  "payoff": "a weight-depth tradeoff in one line, with its equality case named",
+  "provenance": [
+   {
+    "anchor": "uncertainty `|A|(h−v) ≥ h` with",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T"
+  },
+  "verified_how": "[P]; the literature flag notes the dispersion may be Vladimirov's spectrum"
+ },
  "M.unit_digit_ladder": {
   "area": "engine",
   "expr": "U_i / U_{i+1} = F_2, so equal-valuation elements ALWAYS cancel one step;  the units' own exchange rule: squaring doubles digits below the break h and shifts by h above",
@@ -2830,6 +3144,33 @@
    "T": "O.T"
   },
   "verified_how": "[T]; zero failures on all 544 tower states"
+ },
+ "M.window_criterion": {
+  "area": "engine",
+  "expr": "the window criterion      [RETRACTED -- image tails]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the gauge slide it rested on is vacuous",
+  "killed_by": "c426586",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "RETRACTED — image tails",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "DERIV",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T"
+  },
+  "verified_how": "retracted in place, with the replacement anchor named",
+  "why_closed": "retracted for image tails; the criterion was re-anchored to the proved off-support relaxation instead of being abandoned"
  },
  "M.wrap_weight_theorem": {
   "area": "engine",

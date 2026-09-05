@@ -5490,5 +5490,255 @@
   "via": [
    "C.the_comma"
   ]
+ },
+ {
+  "from": [
+   "M.tiv_is_chi_minus2"
+  ],
+  "provenance": [
+   {
+    "anchor": "**THE PANEL THEOREM**: `G² = {a ≡ 1 mod 8}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.panel_theorem",
+  "verified_how": "above the conductor the squares are the units congruent to 1, which fixes the panel",
+  "via": [
+   "C.character_panel"
+  ]
+ },
+ {
+  "from": [
+   "M.panel_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "**`χ_{−2} = t`, the antipode coordinate**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.coordinate_theorem",
+  "verified_how": "in the product decomposition the TIV character is the antipode coordinate",
+  "via": [
+   "C.character_panel",
+   "C.the_comma"
+  ]
+ },
+ {
+  "from": [
+   "M.panel_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "**THE PANEL THEOREM**: `G² = {a ≡ 1 mod 8}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.functoriality_lemma",
+  "verified_how": "the panel being kappa-independent makes inflation an identity",
+  "via": [
+   "C.character_panel"
+  ]
+ },
+ {
+  "from": [
+   "M.moment_planes"
+  ],
+  "provenance": [
+   {
+    "anchor": "`class(F^i/F^{i+2}) = i·χ_{−1}`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.gluing_cocycle",
+  "verified_how": "the digit identity for the binomial coefficient IS the ladder's gluing class",
+  "via": [
+   "C.mahler_moments",
+   "C.character_panel"
+  ]
+ },
+ {
+  "from": [
+   "M.panel_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "`β(χ₂) = 0`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.bockstein_table",
+  "verified_how": "computing the Bockstein on the three panel characters",
+  "via": [
+   "C.bockstein"
+  ]
+ },
+ {
+  "from": [
+   "M.bockstein_table"
+  ],
+  "provenance": [
+   {
+    "anchor": "the kill charges only TIV²",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.two_digit_reduction",
+  "verified_how": "the free direction is phase and the charged one is the kill",
+  "via": [
+   "C.bockstein"
+  ]
+ },
+ {
+  "from": [
+   "M.dark_equation"
+  ],
+  "provenance": [
+   {
+    "anchor": "`Ψ̄ = σ₃ + Ē₁·Frob + Ē₂ = (σ₃ − 1) + [(Ē₂+1) + Ē₁·Frob]`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.dark_operator_identity",
+  "verified_how": "reducing the dark operator mod 2 exhibits the sampler coboundary",
+  "via": [
+   "C.no_self_halving"
+  ]
+ },
+ {
+  "from": [
+   "M.dark_operator_identity"
+  ],
+  "provenance": [
+   {
+    "anchor": "coker(σ₃−1) ≅ 𝔽₂[C₂]",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.coinvariant_theorem",
+  "verified_how": "the coboundary's cokernel, computed by orbits and graded by shell",
+  "via": [
+   "C.coinvariants",
+   "C.the_comma"
+  ]
+ },
+ {
+  "from": [
+   "M.coinvariant_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "cross-lane match with the R lane's independently derived",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.cohomological_form",
+  "verified_how": "the same (2 kappa - 1)-bit space, reached from the orbit side",
+  "via": [
+   "C.coinvariants"
+  ]
+ },
+ {
+  "from": [
+   "M.coordinate_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "**duality inserts the antipode**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.flip_is_a_transposition",
+  "verified_how": "the adjoint inverts the sampler and the Frobenius, which composes to the antipode",
+  "via": [
+   "C.the_comma"
+  ]
+ },
+ {
+  "from": [
+   "M.flip_is_a_transposition"
+  ],
+  "provenance": [
+   {
+    "anchor": "**duality inserts the antipode**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.twist_is_a_non_residue",
+  "verified_how": "the twist content is computed from the three inversions and is a non-residue",
+  "via": [
+   "C.the_comma"
+  ]
+ },
+ {
+  "from": [
+   "M.depth_weight_bound"
+  ],
+  "provenance": [
+   {
+    "anchor": "`v(m_A) ≤ h − h/|A|`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.coset_computation",
+  "verified_how": "the equality case of the depth-weight bound is exactly the coset",
+  "via": [
+   "C.coset_packet"
+  ]
+ },
+ {
+  "from": [
+   "M.ruler_identity"
+  ],
+  "provenance": [
+   {
+    "anchor": "the phase is Hilbert 90",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.gaussian_spine",
+  "verified_how": "the phase IS Hilbert 90: sigma_3(f) = f H with H a unit forces the norm to be 1, whose first order is the orbit-sum condition",
+  "via": [
+   "C.hilbert_90"
+  ]
  }
 ]

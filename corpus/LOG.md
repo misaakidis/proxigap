@@ -2761,3 +2761,72 @@ structurally lacks. And `K.coding.twelve_mechanisms_and_one_gate`, which is the
 form a final paper needs and the form no round note was in.
 
 **Batch bound:** commits — 25, the ceiling.
+
+---
+
+# BATCH 39 — gap backfill 19/29: the Ext ledger, the dictionary, the surgery arc
+
+*25 commits. Source: `SAFETY.md` §7 @ `c426586` (S109–S140).*
+
+13 formulas, 13 steps, 5 claims, 3 concepts, 2 refutations.
+
+## The panel, and why every certificate had to fail
+
+`M.panel_theorem`: above conductor 8 the squares are exactly the units `≡ 1 mod
+8`, so the whole tower has only **three** nontrivial `𝔽₂`-characters. The panel is
+`κ`-independent, so **inflation between levels is an identity, not an argument** —
+which is what discharged the functoriality condition batch 38 left owed.
+
+`M.coordinate_theorem` then locates TIV as the *antipode coordinate*: the sampler
+sees a rank-1 quotient of the panel, and corestriction is multiplication by two,
+hence zero. `K.coding.the_sampler_is_blind_to_exactly_the_tiv_line` — **no
+sampler-equivariant construction can produce or cancel a TIV component.** That
+converts the corpus's long list of failed certificates into one theorem about why
+they had to fail, and tells the next reader that an equivariant construction is
+the wrong *shape*, not merely the wrong instance.
+
+## The two digits, cohomologically
+
+`M.bockstein_table`: `β` kills the character of `√2` and sends both others to the
+same square, so its kernel is one line and its image one-dimensional. **Phase
+rides free along the `β`-free direction; the kill charges only `TIV²`.** The
+corpus's oldest structural split gets a one-line reason — and the enumerated
+base's boundary turns out to be exactly where the Bockstein table changes.
+
+`M.gluing_cocycle` closes another loop: adjacent digit planes glue by
+`i·χ_{−1}`, derived from the digit identity `C(a,2) ≡ bit₁(a)` banked in batch 36.
+**The moment identity is the ladder's cocycle** — and the other two characters
+never appear in local glue, which is why TIV was never a per-digit datum and why
+no single-level functional could ever have carried it.
+
+## The rung structure, read off the dilations
+
+`M.dark_operator_identity`: the dark operator is the **sampler coboundary
+perturbed by mass data**. So `j = 1` has no dilation (safety(1) is pair-freeness
+in one glance), `j = 3` is the first purely sampler-sided record, and `j ≥ 5` is
+born twisted because dilation by 5 is antipode∘sampler. Banked as
+`K.coding.rung_structure_is_read_off_the_dilations` — it explains why the cube is
+the hard rung and predicts the character of every higher one.
+
+## An independent confirmation, flagged as unreconciled
+
+`M.coinvariant_theorem` computes `coker(σ₃−1)` as one nonsplit regular block per
+deep shell plus three trivial blocks — dimension `2κ−1`. That is the same number
+the R lane derived independently, and batch 29 banked from the S lane's
+permutation-module argument. `K.coding.cross_lane_coinvariant_match` records it as
+a genuine independent confirmation **and** records that the conventions are still
+to be reconciled at paper phase, which is the document's own caveat.
+
+## Two refutations and a consolidation pass
+
+`M.mirror_law` (`REFUTED` at `h = 32`, replaced by the block decomposition) and
+`M.window_criterion` (`REFUTED` for image tails, re-anchored to the proved
+off-support relaxation rather than abandoned).
+
+And the `concepts` budget: raised 130 → 160, **with the consolidation pass my own
+batch-28 note required.** Pairwise token overlap across all 133 entries found no
+pair above 0.27 — the two nearest are genuinely distinct mechanisms — and the
+eight zero-use entries were *attached* rather than merged, two of them mine from
+this session. Nothing to consolidate, so the raise is earned rather than assumed.
+
+**Batch bound:** commits — 25, the ceiling.

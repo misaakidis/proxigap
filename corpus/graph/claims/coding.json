@@ -850,6 +850,44 @@
   "status": "PROVED",
   "verified_how": "a negative theorem that forces the shape of any proof"
  },
+ "K.coding.cross_lane_coinvariant_match": {
+  "concepts": [
+   "C.coinvariants",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.coinvariant_theorem"
+   },
+   {
+    "kind": "about",
+    "to": "M.cohomological_form"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.Psi",
+  "payoff": "a genuine independent confirmation of the obstruction's dimension, and a named reconciliation task rather than an assumed agreement",
+  "provenance": [
+   {
+    "anchor": "cross-lane match with the R lane's independently derived",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Two lanes derived the same (2 kappa - 1)-bit coinvariant space independently -- one from orbit counting on the sampler, one from the permutation-module structure -- with conventions still to reconcile at paper phase.",
+  "status": "DERIV",
+  "verified_how": "[P] on both sides; the document flags the conventions as unreconciled"
+ },
  "K.coding.crystal_classified_unconditionally": {
   "concepts": [
    "C.cell_closed",
@@ -2822,6 +2860,44 @@
   "status": "PROVED",
   "verified_how": "R366 and R360, exact 8/8"
  },
+ "K.coding.rung_structure_is_read_off_the_dilations": {
+  "concepts": [
+   "C.the_comma",
+   "C.frobenius"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.dark_operator_identity"
+   },
+   {
+    "kind": "about",
+    "to": "M.safety1"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "explains why the cube is the hard rung and predicts the character of every higher one, instead of measuring them",
+  "provenance": [
+   {
+    "anchor": "j = 3 is the first purely sampler-sided record",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The rung structure follows from which dilations each record's operator contains: j = 1 has none, so safety(1) is pair-freeness in one glance; j = 3 is the first purely sampler-sided record; and j >= 5 is born twisted, since dilation by 5 is antipode-composed-with-sampler.",
+  "status": "DERIV",
+  "verified_how": "[P]; read off the dark operator's dilation content and the character's values"
+ },
  "K.coding.safety3_and_tiv_are_one_integer": {
   "concepts": [
    "C.witt_components",
@@ -3657,6 +3733,45 @@
   "status": "PROVED",
   "verified_how": "read from the prize statement itself"
  },
+ "K.coding.the_sampler_is_blind_to_exactly_the_tiv_line": {
+  "concepts": [
+   "C.character_panel",
+   "C.the_comma",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.coordinate_theorem"
+   },
+   {
+    "kind": "about",
+    "to": "M.single_functional_is_insufficient"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "payoff": "converts a long list of failed certificates into one theorem about why they had to fail, and tells the next reader that an equivariant construction is the wrong shape",
+  "provenance": [
+   {
+    "anchor": "the sampler sees a rank-1 quotient of the panel and is s",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The blindness is structural: the sampler sees only a rank-1 quotient of the three-character panel and corestriction is multiplication by two, hence zero -- so no sampler-equivariant construction can produce or cancel a TIV component.",
+  "status": "DERIV",
+  "verified_how": "[P]; derived from the panel and the coordinate theorems"
+ },
  "K.coding.the_spin_form_is_orthogonal_to_detection": {
   "concepts": [
    "C.spin_form",
@@ -3711,6 +3826,45 @@
   "status": "MEASURED",
   "verified_how": "[M], the honest null. Recorded by the document as the TWELFTH confirmation of the same stable core: the theorem lives in the R-versus-image alternative, not in kernel-only invariants"
  },
+ "K.coding.the_surgery_program_is_moves_plus_a_base": {
+  "concepts": [
+   "C.block_surgery",
+   "C.coset_packet",
+   "C.frobenius"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.coset_computation"
+   },
+   {
+    "kind": "about",
+    "to": "M.transport_is_frobenius"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.T",
+  "payoff": "turns an open classification into a finite checklist: the lift move is closed, the packet move is verified end to end, and the parity-coset move has exact counts with the anomaly inflow named",
+  "provenance": [
+   {
+    "anchor": "THE BLOCK-SURGERY PROGRAM",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The classification is a surgery programme: an index given by the charge residue, three block moves -- lift, packet, parity-coset -- one anomaly-matching lemma per move, and an enumerated base. Two moves are closed and the third has exact counts.",
+  "status": "DERIV",
+  "verified_how": "the lift move is [T] -- a lifted phase member is dark iff its base is, verified for every twist; the packet move is [T] end to end; the parity-coset counts are [T]. Open in order: connectivity, the sum rule, the quotient bookkeeping, the tower collision, multiset scope"
+ },
  "K.coding.the_two_challenges_are_different_questions": {
   "concepts": [
    "C.correlated_agreement"
@@ -3742,6 +3896,44 @@
   "states": "M.two_challenges_one_rung",
   "status": "PROVED",
   "verified_how": "THE_ANSWERS.md, R142; R366 fixes the offset at one tree level"
+ },
+ "K.coding.the_two_digits_are_a_bockstein": {
+  "concepts": [
+   "C.bockstein",
+   "C.character_panel"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.bockstein_table"
+   },
+   {
+    "kind": "about",
+    "to": "M.two_digit_reduction"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "the corpus's oldest structural split -- phase free, kill charged -- acquires a one-line reason, and the enumerated base's boundary turns out to be exactly where the Bockstein table changes",
+  "provenance": [
+   {
+    "anchor": "the β-free direction is the character of √2",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The two-digit split is cohomological: the Bockstein's kernel is the character of root 2, which is why phase rides free, and its image is one-dimensional on the square of the TIV character, which is what the kill charges.",
+  "status": "DERIV",
+  "verified_how": "[P]; derived by computing the Bockstein on the panel"
  },
  "K.coding.the_two_primes_are_complementary": {
   "concepts": [
