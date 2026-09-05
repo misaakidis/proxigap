@@ -2564,3 +2564,66 @@ and **the EKR star's centre is the programme's own anchor** — and
 the sporadics are identified with the double-matching locus.
 
 **Batch bound:** commits — 25, the ceiling.
+
+---
+
+# BATCH 36 — gap backfill 16/29: the descent equations and the dark equation
+
+*25 commits. Source: `SAFETY.md` §7 @ `c426586` (S091–S097).*
+
+10 formulas, 10 steps, 3 claims, 3 concepts.
+
+## Two closed-form equation families, one statement between them
+
+`M.descent_equations` — `Ē_j = e_j² − 2D_j` with `D_j = Σ(−1)^{i+1}e_{j−i}e_{j+i}`,
+exact over `ℤ[ζ]`, one equation per record per octave. **Phase rides free and the
+tower sells one digit**: given top phase, the shadow's kill digit is `D_j mod 2`,
+so kill-failure descends exactly when `e₂e₄ + e₁e₅ + e₆` vanishes. The per-octave
+toll booth, in closed form.
+
+And the document's own identification, banked as an `equivalent-to` edge: **the
+S037 norm equation IS this system** — `D₃ mod 2` is `M.sextic_kill_target`, banked
+in batch 23 from the O lane's §62. Two lanes, two derivations, one sextic.
+
+## The whole half as one congruence
+
+`M.dark_equation`: the kill class is the carry of the column sum (Euler makes the
+column sum `Ψ(E₁) = 3E₃`), so a dark chord's entire condition collapses to
+**`Ψ(E₁) ≡ 2Ψ(G) mod 4`** — and
+**safety(3) ⟺ the no-self-halving law: `Ψ(E₁^S) ≢ 2Ψ(G)` for every set and every
+sub-word.** Banked with the generalized mechanism as a claim:
+`K.coding.the_carry_of_the_sum_escapes_the_span`. It is stated in a form that
+mentions no roots of unity at all, which is why the document expects it uniform
+in `j`.
+
+## A convention becomes a theorem
+
+`M.wrap_weight_theorem`: over `ℤ` the reduction ideal is *not* a clean power. The
+wrap deposits with 2-adic weights `(κ+1) − v₂(j)` — **the co-ruler** — and the
+unique weight-1 coordinate is `j = h`. So the mid band is the only window where
+the wrap is barely even, and **the kill layer's location is derived in one line**
+from `C(2h,h) ≡ 2 (mod 4)`.
+
+That matters beyond the mathematics: the wrap sign is the first of the three
+convention hazards banked in batch 29, the one with two documented bugs. It is no
+longer a convention.
+
+## The moment planes, and a correction that is a lift
+
+`M.moment_planes` — over `ℤ` the Lucas coordinates are the binomial Mahler
+moments, and since `C(c,2)` is bit 1 of `c`, **phase constrains plane 0 and the
+kill is decided by plane 1**. The earlier up-set-count phrasing was the mod-2
+shadow of this, and the correction is banked as
+`K.coding.the_upset_counts_were_a_mod2_shadow` — not a repair but a lift: the old
+statement was true and the new one carries the plane structure the kill needs.
+
+## Also
+
+`M.bright_line_theorem` (the dark tuning is explicit and localized: a dark chord
+needs a mass-clone at the exact midpoint of its two leading harmonics),
+`M.toggle_lemma`, `M.top_triple_deposit` (an odd seed in the kill window fixed by
+the three largest points alone), `M.subword_split`, `M.E3_mod4`, and
+`M.no_dark_state` (`UNVERIFIED`) — the open problem as a physical impossibility
+with three named, priced tuning conditions.
+
+**Batch bound:** commits — 25, the ceiling.

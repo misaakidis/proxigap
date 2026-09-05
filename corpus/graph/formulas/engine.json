@@ -1,4 +1,30 @@
 {
+ "M.E3_mod4": {
+  "area": "engine",
+  "expr": "E_3 = E_1 E_2 + E_1^3 + 3 P_3   mod 4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "checked on 1-, 2- and 3-point configurations",
+  "kind": "IDENTITY",
+  "payoff": "the mod-4 expansion the dark equation runs on",
+  "provenance": [
+   {
+    "anchor": "**`E₃ ≡ E₁E₂ + E₁³ + 3P₃ (mod 4)`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[P] -- hand-checked on small configurations"
+ },
  "M.abk_evenness": {
   "area": "engine",
   "expr": "ABK(Z) is always EVEN, and its axis is decided by  #mid mod 4  (0: real, ABK in {0,4};  2: imaginary, ABK in {2,6})",
@@ -130,6 +156,33 @@
    "T": "O.T"
   },
   "verified_how": "[T]"
+ },
+ "M.bright_line_theorem": {
+  "area": "engine",
+  "expr": "for the top pair-coordinate m* = D_1 + D_2 of the zeta support:  coord_{m*}(E_2) = 1 + [2 | m*] * C(c_{m*/2}, 2)   mod 2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the extremal pair is unique by the total order and the midpoint is strictly between the top two, hence outside the support. So m* odd means ALIVE UNCONDITIONALLY, and m* even means dimmed iff c_{m*/2} = 2 mod 4",
+  "kind": "IDENTITY",
+  "payoff": "makes the dark-state tuning EXPLICIT, LOCALIZED and mass-shaped: a dark chord needs a mass-clone at the exact midpoint of its two leading harmonics, one coincidence per line per level",
+  "provenance": [
+   {
+    "anchor": "`coord_{m*}(E₂) ≡ 1 + [2|m*]·C(c_{m*/2},2) (mod 2)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "S_shadow": "O.shadow",
+   "T": "O.T",
+   "e_2": "O.e_j"
+  },
+  "verified_how": "[P] -- proved"
  },
  "M.carry_automaton": {
   "area": "engine",
@@ -478,6 +531,35 @@
   "verified_how": "12,288/12,288 as measured; 1,024 counterexamples on the stratum the measurement did not cover",
   "why_closed": "re-scoped rather than discarded: the absorber-shadow lemma is a theorem on the INTERACTING stratum and false on the doubled one. The exhaustive 12,288/12,288 evidence had not reached the stratum where e_1 vanishes"
  },
+ "M.dark_equation": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "with Psi(f) = E_2 f - E_1 f^{(2)} + f^{(3)} over Z, a dark chord's entire condition collapses to ONE OPERATOR CONGRUENCE:  Psi(E_1) = 2 Psi(G) mod 4;   hence SAFETY(3) <=> THE NO-SELF-HALVING LAW:  Psi(E_1^S) != 2 Psi(G) mod 4  for every set S and sub-word G",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the kill class is the CARRY OF THE COLUMN SUM (one-more-carry as a global identity, since Euler gives sum of columns = Psi(E_1) = 3E_3). G is the spin word, and K against its complement is the TIV gauge",
+  "kind": "EQUATION",
+  "payoff": "the whole safety half as ONE congruence mod 4, with the mod-2 part being phase -- and expected uniform in j",
+  "provenance": [
+   {
+    "anchor": "ONE OPERATOR CONGRUENCE: `Ψ(E₁) ≡ 2Ψ(G) (mod 4)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "Psi": "O.Psi",
+   "T": "O.T",
+   "b_sign": "O.sign_word",
+   "safety": "O.safety"
+  },
+  "verified_how": "[P] -- the collapse, with three mod-4 hand checks"
+ },
  "M.defect_theorem": {
   "area": "engine",
   "expr": "defects of joint certificates = ( (pi ker Psi_Z)|_{unocc} )^perp  exactly;  hence  joint = pair + wall-certificates  <=>  K-surjectivity",
@@ -529,6 +611,49 @@
    "T": "O.T"
   },
   "verified_how": "[M] 544/544, split 486/58 between the two horns"
+ },
+ "M.descent_equations": {
+  "area": "engine",
+  "canonical": true,
+  "edges": [
+   {
+    "kind": "equivalent-to",
+    "provenance": [
+     {
+      "anchor": "**The S037 norm equation IS this system**",
+      "commit": "c426586",
+      "date": "2026-09-05",
+      "file": "SAFETY.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.sextic_kill_target",
+    "verified_how": "D_3 mod 2 IS the sextic: the norm equation and the descent equations are one system"
+   }
+  ],
+  "expr": "Ebar_j = e_j^2 - 2 D_j,   D_j = sum_{i>=1} (-1)^{i+1} e_{j-i} e_{j+i};   so Ebar_3 = e_3^2 - 2(e_2 e_4 - e_1 e_5 + e_6)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exact over Z[zeta], one equation per record per octave, from prod(1 - s u_i^2) = E(sqrt s) E(-sqrt s). Phase rides free (Ebar_j = e_j^2 mod 2, the diagonal/Frobenius term) and the tower SELLS ONE DIGIT: given top phase, the shadow's kill digit is D_j mod 2",
+  "kind": "IDENTITY",
+  "payoff": "the per-octave toll booth in closed form -- kill-failure descends one octave exactly when D_3 = e_2e_4 + e_1e_5 + e_6 vanishes mod 2",
+  "provenance": [
+   {
+    "anchor": "**`Ē_j = e_j² − 2D_j`, `D_j = Σ_{i≥1}(−1)^{i+1}",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[P] exact, hand-verified twice, with checks on two small configurations"
  },
  "M.descent_lemma": {
   "area": "engine",
@@ -1287,6 +1412,59 @@
   },
   "verified_how": "[T], 430/430 twice"
  },
+ "M.moment_planes": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "over Z the Lucas coordinates of E_1 are the binomial/Mahler moments b_j = sum_x C(x,j);   THE DIGIT IDENTITY  C(c,2) = bit_1(c) mod 2;   hence the TWO-PLANE PRINCIPLE  coord_m(E_2) = Q_m(bit_0 b) + bit_1(b_{m/2})",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the state is ONE integer sequence, records are polynomials in it, and digits come by Kummer -- the p-adic Mahler frame. E_j is degree j in plane 0, descending in higher planes, and terminating",
+  "kind": "IDENTITY",
+  "payoff": "phase constrains plane 0 and the KILL IS DECIDED BY PLANE 1, so the open problem becomes: no admissible sequence can tune plane 1 against plane 0",
+  "provenance": [
+   {
+    "anchor": "**the binomial/Mahler moments `b_j = Σ_x C(x,j)`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[P]; and it OWNS a precision correction -- the earlier up-set-count phrasing was the mod-2 shadow of this"
+ },
+ "M.no_dark_state": {
+  "area": "engine",
+  "expr": "THE NO-DARK-STATE THEOREM (open): no pair-free -- maximally polarized -- chord can stay dark at the first quantum correction, mod 4; it must radiate into a band gap at some octave",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "every phase member is dark at LEADING order for free, by Frobenius. A dark chord would need, at every octave simultaneously: spectral confinement, evened matchings, and vanishing sideband tolls -- and then still meet the bright enumerated base",
+  "kind": "EQUATION",
+  "payoff": "states the open problem as a physical impossibility with three independent tuning conditions, each of which the corpus can now name and price",
+  "provenance": [
+   {
+    "anchor": "chord can stay dark at the first quantum",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "UNVERIFIED",
+  "status": "CONJ",
+  "symbols": {
+   "T": "O.T",
+   "safety": "O.safety"
+  },
+  "verified_how": "none as a proof -- a translation of the open problem into the wave/box framing"
+ },
  "M.octave_recursion": {
   "area": "engine",
   "expr": "absorbability at octave >= 2 forces kernel descent (pi(R k) = 0 implies x in ker Psi(pi Z)), and the absorber space is exactly the descended image q(ker Psi(pi Z)) with q(x) = Psi(Z) x / eps",
@@ -1699,6 +1877,33 @@
   },
   "verified_how": "[P] -- a physics reading of proved identities, not an independent proof"
  },
+ "M.subword_split": {
+  "area": "engine",
+  "expr": "3 E_3^S = 2[ (E_2^K + E_2^{Kc}) G + G G^{(2)} + G^{(3)} ]   mod 4,   splitting E_1 = G + H",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "cross-sector pairs GH CANCEL, so the dark payment is within-sector pair data",
+  "kind": "IDENTITY",
+  "payoff": "recovers the elementary form's within/across split from the operator side, with an exact closure check",
+  "provenance": [
+   {
+    "anchor": "`3E₃^S ≡ 2[(E₂^K + E₂^{K^c})G +",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "b_sign": "O.sign_word",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "[P] -- derived, closure check exact"
+ },
  "M.survival_law": {
   "area": "engine",
   "expr": "THE SURVIVAL LAW: for every phase member and every odd kernel move, the winding's gap vector over the one ruler is NONZERO",
@@ -1780,6 +1985,58 @@
    "e_3": "O.e_j"
   },
   "verified_how": "[P] -- derived from the ANF ladder's affine layer"
+ },
+ "M.toggle_lemma": {
+  "area": "engine",
+  "expr": "Shat(S minus x) = Shat  symmetric-difference  down-set(x)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "column supports in closed form",
+  "kind": "IDENTITY",
+  "payoff": "turns the span problem into a set-system problem -- down-sets against the support -- which is what feeds the extremal toolbox",
+  "provenance": [
+   {
+    "anchor": "`Ŝ(S∖x) = Ŝ Δ ↓x`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "Psi": "O.Psi",
+   "S_shadow": "O.shadow"
+  },
+  "verified_how": "[P] -- proved"
+ },
+ "M.top_triple_deposit": {
+  "area": "engine",
+  "expr": "the cubic's top coordinate is a UNIT at sigma_max = x_1 + x_2 + x_3 (the three largest points, unique by the total order);  reduced, it deposits 2 times an odd number at h + (sigma_max - 2h)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "an odd seed in the kill window determined by the three largest points ALONE",
+  "kind": "EQUATION",
+  "payoff": "gives the dark equation something concrete to counterfeit: the sub-word's pair data must reproduce a seed fixed by three points",
+  "provenance": [
+   {
+    "anchor": "an odd seed in the kill window determined",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j"
+  },
+  "verified_how": "[P] -- derived"
  },
  "M.triple_run_reduction": {
   "area": "engine",
@@ -1885,5 +2142,36 @@
    "T": "O.T"
   },
   "verified_how": "[T]; zero failures on all 544 tower states"
+ },
+ "M.wrap_weight_theorem": {
+  "area": "engine",
+  "canonical": true,
+  "expr": "over Z the reduction ideal is NOT (wtilde^{2h}):  wtilde^{2h} = - sum_j C(2h,j) wtilde^j   with   v_2 C(2h,j) = (kappa+1) - v_2(j);   so the wrap weights are the CO-RULER and the unique weight-1 coordinate is j = h",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "every overflow 2h + r deposits 2 times an odd number at h + r, plus weight-at-least-2 debris -- a shift-invariant 2-multiplier into the mid window",
+  "kind": "IDENTITY",
+  "payoff": "DERIVES the kill layer's location in one line from C(2h,h) = 2 mod 4: the mid band is the only window where the wrap is barely even. A convention the programme had been carrying becomes a theorem",
+  "provenance": [
+   {
+    "anchor": "`v₂C(2h,j) = (κ+1) − v₂(j)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "e_3": "O.e_j",
+   "h": {
+    "range": "h = 2^kappa",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "[P] -- a long push, derived"
  }
 }

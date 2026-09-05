@@ -3146,6 +3146,44 @@
   "status": "DERIV",
   "verified_how": "[P]; the block-level Cramer inequality that would make it a proof is explicitly owed"
  },
+ "K.coding.the_carry_of_the_sum_escapes_the_span": {
+  "concepts": [
+   "C.no_self_halving",
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.dark_equation"
+   },
+   {
+    "kind": "about",
+    "to": "M.top_triple_deposit"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "names the mechanism in a form that is not about roots of unity at all, which is what makes it plausible that the statement is uniform in j",
+  "provenance": [
+   {
+    "anchor": "the carry of the sum escapes the span of the summands",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The mechanism, stated generally: an operator built from a set cannot have its own Euler-carry inside the image of its sub-words. Safety(3) is exactly that, as one congruence mod 4 -- the no-self-halving law.",
+  "status": "DERIV",
+  "verified_how": "[P] -- derived as the collapse of the dark chord's whole condition, with three mod-4 hand checks"
+ },
  "K.coding.the_descent_lemma_was_trivial": {
   "concepts": [
    "C.retraction_ledger",
@@ -3311,6 +3349,40 @@
   "statement": "The interaction term is load-bearing for the absorber-shadow law: all 1,024 counterexamples sit on the doubled stratum where the interaction is absent, and there are zero on the stratum where it is present.",
   "status": "MEASURED",
   "verified_how": "[M]; the failures are census-triangulated against two other measurements"
+ },
+ "K.coding.the_kill_windows_location_is_derived": {
+  "concepts": [
+   "C.co_ruler",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.wrap_weight_theorem"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.kill_target",
+  "payoff": "a convention the programme had carried through three named hazards becomes a theorem, so the mid band stops being a choice",
+  "provenance": [
+   {
+    "anchor": "`v₂C(2h,j) = (κ+1) − v₂(j)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The kill layer's location is derived rather than conventional: over Z the wrap deposits with 2-adic weights that invert the ruler, and the unique weight-1 coordinate is the mid band -- one line from C(2h,h) being 2 mod 4.",
+  "status": "DERIV",
+  "verified_how": "[P]; derived from the binomial valuations of the wrap"
  },
  "K.coding.the_ledgers_are_self_similar": {
   "concepts": [
@@ -3554,6 +3626,43 @@
   "statement": "Two different 16s were being conflated: the degree-driven 2^{j+1} from the ANF ladder and the hypothesis-driven 4x4 from the exchange rule. They coincide only at j = 3, and nothing about 16 is special.",
   "status": "DERIV",
   "verified_how": "derived: the two moduli have different sources and different j-dependence"
+ },
+ "K.coding.the_upset_counts_were_a_mod2_shadow": {
+  "concepts": [
+   "C.mahler_moments",
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.moment_planes"
+   },
+   {
+    "kind": "about",
+    "to": "M.master_equation"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "the correction is not a repair but a lift: the mod-2 statement was true and the integral one carries the plane structure the kill needs",
+  "provenance": [
+   {
+    "anchor": "S083's phrasing was the mod-2 statement",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A precision correction, owned: the Lucas coordinates were phrased as up-set counts, which is the mod-2 shadow of the integral statement. Over Z they are the binomial Mahler moments, and the extra structure is what separates the phase plane from the kill plane.",
+  "status": "DERIV",
+  "verified_how": "stated as an owned precision note against the earlier phrasing"
  },
  "K.coding.the_wall_is_the_trinomial": {
   "concepts": [

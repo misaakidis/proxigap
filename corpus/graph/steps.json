@@ -4868,5 +4868,197 @@
   "via": [
    "C.incidence"
   ]
+ },
+ {
+  "from": [
+   "M.frobenius_phase_descent"
+  ],
+  "provenance": [
+   {
+    "anchor": "**`Ē_j = e_j² − 2D_j`, `D_j = Σ_{i≥1}(−1)^{i+1}",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.descent_equations",
+  "verified_how": "the square-tower identity, with the diagonal term being the Frobenius phase",
+  "via": [
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.descent_equations"
+  ],
+  "provenance": [
+   {
+    "anchor": "chord can stay dark at the first quantum",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "UNVERIFIED",
+  "to": "M.no_dark_state",
+  "verified_how": "the toll booth per octave, read as a radiation condition",
+  "via": [
+   "C.band_dispersion"
+  ]
+ },
+ {
+  "from": [
+   "M.master_equation"
+  ],
+  "provenance": [
+   {
+    "anchor": "`coord_{m*}(E₂) ≡ 1 + [2|m*]·C(c_{m*/2},2) (mod 2)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.bright_line_theorem",
+  "verified_how": "evaluating the master equation at the unique extremal pair coordinate",
+  "via": [
+   "C.join_confinement"
+  ]
+ },
+ {
+  "from": [
+   "M.master_equation"
+  ],
+  "provenance": [
+   {
+    "anchor": "**the binomial/Mahler moments `b_j = Σ_x C(x,j)`**",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.moment_planes",
+  "verified_how": "lifting the mod-2 up-set counts to their integral Mahler form",
+  "via": [
+   "C.mahler_moments",
+   "C.lucas"
+  ]
+ },
+ {
+  "from": [
+   "M.moment_planes"
+  ],
+  "provenance": [
+   {
+    "anchor": "**THE DIGIT IDENTITY**: `C(c,2) ≡ bit₁(c) (mod 2)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.bright_line_theorem",
+  "verified_how": "the digit identity turns the dimming condition into a single bit read",
+  "via": [
+   "C.mahler_moments"
+  ]
+ },
+ {
+  "from": [
+   "M.anf_ladder",
+   "M.E3_mod4"
+  ],
+  "provenance": [
+   {
+    "anchor": "ONE OPERATOR CONGRUENCE: `Ψ(E₁) ≡ 2Ψ(G) (mod 4)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.dark_equation",
+  "verified_how": "Euler makes the column sum the operator applied to e_1, and the kill class is its carry",
+  "via": [
+   "C.no_self_halving"
+  ]
+ },
+ {
+  "from": [
+   "M.dark_equation"
+  ],
+  "provenance": [
+   {
+    "anchor": "`3E₃^S ≡ 2[(E₂^K + E₂^{K^c})G +",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.subword_split",
+  "verified_how": "trading the sub-word's cube for Newton and splitting e_1; the cross terms cancel",
+  "via": [
+   "C.no_self_halving"
+  ]
+ },
+ {
+  "from": [
+   "M.wrap_weight_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "an odd seed in the kill window determined",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.top_triple_deposit",
+  "verified_how": "the co-ruler places the unit deposit in the mid window",
+  "via": [
+   "C.co_ruler"
+  ]
+ },
+ {
+  "from": [
+   "M.wrap_weight_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "`v₂C(2h,j) = (κ+1) − v₂(j)`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.two_digit_reduction",
+  "verified_how": "the mid band being the only barely-even window is why the kill layer sits where it does",
+  "via": [
+   "C.co_ruler"
+  ]
+ },
+ {
+  "from": [
+   "M.toggle_lemma"
+  ],
+  "provenance": [
+   {
+    "anchor": "`Ŝ(S∖x) = Ŝ Δ ↓x`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "standing": "UNVERIFIED",
+  "to": "M.kneser_ekr",
+  "verified_how": "column supports in closed form make the span problem a down-set problem",
+  "via": [
+   "C.join_confinement"
+  ]
  }
 ]

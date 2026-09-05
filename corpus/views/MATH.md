@@ -33,6 +33,17 @@ D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P,  P = n/4
   - [M.sliver_identity] via C.sperner → [M.subset_sum_law] via C.vanishing_sums → [M.crystal_count+M.ladder_count] via C.cell_closed
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.E3_mod4`
+
+```
+E_3 = E_1 E_2 + E_1^3 + 3 P_3   mod 4
+```
+- IDENTITY, DERIV
+- holds when: checked on 1-, 2- and 3-point configurations
+- regimes: G.smooth
+- verified: [P] -- hand-checked on small configurations
+- `c426586` SAFETY.md
+
 ### `M.E_C_exact`
 
 ```
@@ -451,6 +462,20 @@ the new equations sit at fixed socle offsets {1, 2, 4, 5, 6, 10, 12} with kappa-
   - [M.psi_canonical] via C.fold → [M.projection_identity] via C.fold,C.kummer → [M.block_absorption_split] via C.twisted_kummer → [M.certificate_recursion] via C.phantom_pair → [M.joint_certificate_theorem] via C.coinvariants
 - `c426586` SAFETY.md
 
+### `M.bright_line_theorem`
+
+```
+for the top pair-coordinate m* = D_1 + D_2 of the zeta support:  coord_{m*}(E_2) = 1 + [2 | m*] * C(c_{m*/2}, 2)   mod 2
+```
+- IDENTITY, DERIV
+- holds when: the extremal pair is unique by the total order and the midpoint is strictly between the top two, hence outside the support. So m* odd means ALIVE UNCONDITIONALLY, and m* even means dimmed iff c_{m*/2} = 2 mod 4
+- regimes: G.smooth
+- verified: [P] -- proved
+- derivations: 2 path(s), **1 independent**
+  - [M.lucas_basis_theorem] via C.lucas_basis,C.lucas → [M.master_equation] via C.join_confinement
+  - [M.lucas_basis_theorem] via C.lucas_basis,C.lucas → [M.master_equation] via C.mahler_moments,C.lucas → [M.moment_planes] via C.mahler_moments
+- `c426586` SAFETY.md
+
 ### `M.budget`
 
 ```
@@ -665,8 +690,9 @@ the kill class is the ternary shadow of the half-ball the defect AVOIDS;   W = [
 - holds when: the only closed-form account of WHICH certificate fires, rather than that one does
 - regimes: G.smooth
 - verified: [T]; filed as load-bearing
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation,C.ultrametric
+  - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation,C.ultrametric
 - `c426586` SAFETY.md
 
 ### `M.chebyshev_failure`
@@ -795,8 +821,9 @@ R_g is a PERMUTATION MODULE for Gamma = <3>, so R_g / im(sigma_3 + 1) = F_2^{#or
 - holds when: a (2 kappa - 1)-bit obstruction -- 39 bits at the prize conductor. Orbit-sums give a CONSTRAINT at a general level and an OBSTRUCTION only at the bottom, which is why the pushdown is mandatory rather than convenient
 - regimes: G.smooth, G.prize
 - verified: [D] -- symbolic only, with a backlog entry
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown → [M.pushdown] via C.pushdown,C.maschke
+  - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown → [M.pushdown] via C.pushdown,C.maschke
 - `c426586` SAFETY.md
 
 ### `M.collision_locus`
@@ -1029,6 +1056,19 @@ the cube is a strict local maximum of the dispersion problem, at every temperatu
 - verified: Theorem 190-A
 - `3e1a0a42` notes/PRIZE_PROOF_ROUND190_20260817.md
 
+### `M.dark_equation`
+
+```
+with Psi(f) = E_2 f - E_1 f^{(2)} + f^{(3)} over Z, a dark chord's entire condition collapses to ONE OPERATOR CONGRUENCE:  Psi(E_1) = 2 Psi(G) mod 4;   hence SAFETY(3) <=> THE NO-SELF-HALVING LAW:  Psi(E_1^S) != 2 Psi(G) mod 4  for every set S and sub-word G
+```
+- EQUATION, DERIV
+- holds when: the kill class is the CARRY OF THE COLUMN SUM (one-more-carry as a global identity, since Euler gives sum of columns = Psi(E_1) = 3E_3). G is the spin word, and K against its complement is the TIV gauge
+- regimes: G.smooth
+- verified: [P] -- the collapse, with three mod-4 hand checks
+- derivations: 1 path(s), **1 independent**
+  - [M.half_turn_unique] via C.anf_transform → [M.anf_ladder+M.E3_mod4] via C.no_self_halving
+- `c426586` SAFETY.md
+
 ### `M.deep_branch_criterion`
 
 ```
@@ -1090,6 +1130,19 @@ in R = F_2[Z]/(Z^N):   [Z^j] f = sum_i f_i C(i,j) = XOR_{i superset j} f_i   (Lu
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.descent_equations`
+
+```
+Ebar_j = e_j^2 - 2 D_j,   D_j = sum_{i>=1} (-1)^{i+1} e_{j-i} e_{j+i};   so Ebar_3 = e_3^2 - 2(e_2 e_4 - e_1 e_5 + e_6)
+```
+- IDENTITY, DERIV
+- holds when: exact over Z[zeta], one equation per record per octave, from prod(1 - s u_i^2) = E(sqrt s) E(-sqrt s). Phase rides free (Ebar_j = e_j^2 mod 2, the diagonal/Frobenius term) and the tower SELLS ONE DIGIT: given top phase, the shadow's kill digit is D_j mod 2
+- regimes: G.smooth
+- verified: [P] exact, hand-verified twice, with checks on two small configurations
+- derivations: 1 path(s), **1 independent**
+  - [M.frobenius_phase_descent] via C.frobenius
+- `c426586` SAFETY.md
+
 ### `M.descent_lemma` — **SUPERSEDED**
 
 ```
@@ -1099,8 +1152,9 @@ THE DESCENT LEMMA, for ANY multiset of 2h-th roots (no sieve, no pair-freeness, 
 - holds when: proof: Newton at k = 3 plus 2e_2 = p_1^2 - p_2 give 2p_3 + p_1^3 = 3 p_1 p_2 mod 8; square to mod 16 and reduce mod 8; the exact cancellation leaves p_6 + p_2^3 + p_2 E_2' = 0 mod 2, which the shadow's Newton converts to the shadow's phase
 - regimes: G.smooth, G.general
 - verified: [P] -- derived and hand-verified twice; assert queued
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.ultrametric → [M.safety3_valuation_form] via C.frobenius,C.carry_law
+  - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.ultrametric → [M.safety3_valuation_form] via C.frobenius,C.carry_law
 - `c426586` SAFETY.md
 
 ### `M.determinant_is_matching_parity`
@@ -1384,8 +1438,9 @@ the phase forces eps(e_1) + eps(e_2) = 1, so eps kills the whole image of Psi;  
 - holds when: all conductors. The mass law forbids C(m,3) from being odd, so eps is IDENTICALLY INACTIVE on the symmetric stratum and active exactly on asymmetric data
 - regimes: G.smooth
 - verified: [T] at all conductors
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation
+  - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation
 - `c426586` SAFETY.md
 
 ### `M.epsilon_is_symplectic`
@@ -1410,8 +1465,9 @@ eps(c*g) as a certificate      [VACUOUS -- eps is a ring homomorphism]
 - holds when: true and useless: because eps is a ring hom, eps(c*g) carries no information the factors do not already carry
 - regimes: G.smooth
 - verified: derived; recorded among the retired routes
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation → [M.epsilon_certificate] via C.augmentation
+  - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.augmentation → [M.epsilon_certificate] via C.augmentation
 - `c426586` SAFETY.md
 
 ### `M.escape_digit_law`
@@ -2404,8 +2460,9 @@ safety(3)  <=>  F not in Psi(V_S)  for every phase member,   F = (e_3)_Z / 2  mo
 - holds when: digit 1. The image of Psi over sign words is exactly what a configuration can reach
 - regimes: G.smooth
 - verified: [T]
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants
+  - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants
 - `c426586` SAFETY.md
 
 ### `M.kneser_ekr`
@@ -2844,6 +2901,19 @@ the Mersenne-pinning theorem (regime emptiness)      [FALSE AS STATED]
 - verified: 128/384 counterexamples reported; the diagnosis is flagged as suspect in the same ledger entry
 - `c426586` SAFETY.md
 
+### `M.moment_planes`
+
+```
+over Z the Lucas coordinates of E_1 are the binomial/Mahler moments b_j = sum_x C(x,j);   THE DIGIT IDENTITY  C(c,2) = bit_1(c) mod 2;   hence the TWO-PLANE PRINCIPLE  coord_m(E_2) = Q_m(bit_0 b) + bit_1(b_{m/2})
+```
+- IDENTITY, DERIV
+- holds when: the state is ONE integer sequence, records are polynomials in it, and digits come by Kummer -- the p-adic Mahler frame. E_j is degree j in plane 0, descending in higher planes, and terminating
+- regimes: G.smooth
+- verified: [P]; and it OWNS a precision correction -- the earlier up-set-count phrasing was the mod-2 shadow of this
+- derivations: 1 path(s), **1 independent**
+  - [M.lucas_basis_theorem] via C.lucas_basis,C.lucas → [M.master_equation] via C.mahler_moments,C.lucas
+- `c426586` SAFETY.md
+
 ### `M.movable`
 
 ```
@@ -2912,6 +2982,18 @@ sigma_3(a) = a*(a^2 - 3*Etilde),   sigma_3(b) = b*(b^2 - 3*y^{-1}*Etilde)
 - derivations: 1 path(s), **1 independent**
   - [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.frobenius
 - `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
+
+### `M.no_dark_state` — **UNVERIFIED**
+
+```
+THE NO-DARK-STATE THEOREM (open): no pair-free -- maximally polarized -- chord can stay dark at the first quantum correction, mod 4; it must radiate into a band gap at some octave
+```
+- EQUATION, CONJ
+- holds when: every phase member is dark at LEADING order for free, by Frobenius. A dark chord would need, at every octave simultaneously: spectral confinement, evened matchings, and vanishing sideband tolls -- and then still meet the bright enumerated base
+- regimes: G.smooth
+- verified: none as a proof -- a translation of the open problem into the wave/box framing
+- derivations: 0 path(s), **0 independent**
+- `c426586` SAFETY.md
 
 ### `M.no_injective_descent`
 
@@ -3507,8 +3589,9 @@ eps = w^{h/2} makes the Boolean ring an EXACT COMPLEX (eps^2 = 0, ker = im), so 
 - holds when: at h = 32, brute-force validated. ONE half-size test kills all 656; iterating, 576/656 persist four folds to R_2
 - regimes: G.smooth
 - verified: [T] at h = 32, brute-force validated; the spectrum is reproduced verbatim by the elementary system
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown
+  - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.pushdown
 - `c426586` SAFETY.md
 
 ### `M.quadratic_refinement`
@@ -3828,8 +3911,9 @@ safety(3)  <=>  v(e_3(U)) < 2h  for every pair-free U
 - holds when: the integral basis plus v(2) = h. Phase is FREE: Frobenius makes p_1^2 = p_2, so 6e_3 = p_1^3 - 3p_1p_2 + 2p_3 is automatically even. Pair-free is equivalent to squaring being injective, to gcd(f(T), f(-T)) = 1, and to the norm form being squarefree
 - regimes: G.smooth
 - verified: [P] -- derived and hand-verified twice; assert queued
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.ultrametric
+  - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.ultrametric
 - `c426586` SAFETY.md
 
 ### `M.scheduled_margin_rung_squared` — **REFUTED**
@@ -3939,8 +4023,9 @@ no single functional can certify: the obstruction has codimension >= 2;  and no 
 - holds when: proved. True and closed: it rules out a whole shape of certificate rather than one instance
 - regimes: G.smooth
 - verified: derived; recorded among the retired routes with the reason for each
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **1 independent**
   - [M.elementary_form] via C.ultrametric → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.coinvariants
+  - [M.wrap_weight_theorem] via C.co_ruler → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.coinvariants
 - `c426586` SAFETY.md
 
 ### `M.skeleton_identity`
@@ -4170,6 +4255,19 @@ the exact 3^{s/2} subset-sum law
 - verified: Corollary C.7, with the law documented exactly
 - `33c9c483` Proxigap/Instances/F97.lean
 
+### `M.subword_split`
+
+```
+3 E_3^S = 2[ (E_2^K + E_2^{Kc}) G + G G^{(2)} + G^{(3)} ]   mod 4,   splitting E_1 = G + H
+```
+- IDENTITY, DERIV
+- holds when: cross-sector pairs GH CANCEL, so the dark payment is within-sector pair data
+- regimes: G.smooth
+- verified: [P] -- derived, closure check exact
+- derivations: 1 path(s), **1 independent**
+  - [M.half_turn_unique] via C.anf_transform → [M.anf_ladder+M.E3_mod4] via C.no_self_halving → [M.dark_equation] via C.no_self_halving
+- `c426586` SAFETY.md
+
 ### `M.survival_law` — **UNVERIFIED**
 
 ```
@@ -4311,6 +4409,17 @@ TIV IS THE GAUGE GROUP OF THE KILL LAYER: the spin word acts on e_3 mod 4 only t
   - [M.half_turn_unique] via C.anf_transform → [M.anf_ladder] via C.anf_ladder,C.naming_guard
 - `c426586` SAFETY.md
 
+### `M.toggle_lemma`
+
+```
+Shat(S minus x) = Shat  symmetric-difference  down-set(x)
+```
+- IDENTITY, DERIV
+- holds when: column supports in closed form
+- regimes: G.smooth
+- verified: [P] -- proved
+- `c426586` SAFETY.md
+
 ### `M.top_layer_law`
 
 ```
@@ -4323,6 +4432,19 @@ every phase member has p_b = 0 for all b <= kappa - 3: the top ANF layer is supp
 - derivations: 1 path(s), **1 independent**
   - [M.anf_degree_law] via C.anf_transform
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.top_triple_deposit`
+
+```
+the cubic's top coordinate is a UNIT at sigma_max = x_1 + x_2 + x_3 (the three largest points, unique by the total order);  reduced, it deposits 2 times an odd number at h + (sigma_max - 2h)
+```
+- EQUATION, DERIV
+- holds when: an odd seed in the kill window determined by the three largest points ALONE
+- regimes: G.smooth
+- verified: [P] -- derived
+- derivations: 1 path(s), **1 independent**
+  - [M.wrap_weight_theorem] via C.co_ruler
+- `c426586` SAFETY.md
 
 ### `M.total_ramification`
 
@@ -4445,8 +4567,9 @@ e_3(U) != 0   follows from   e_3(U) != 0 mod 4,   which splits into the PHASE (d
 - holds when: Z[zeta] localised at q is a DVR, so digits and depths are one expansion
 - regimes: G.smooth
 - verified: [T]; four independent re-derivations named in the document (arithmetic decode, the two-valuation frame, the ladder/mod-8 route which showed deeper digits are not needed, and the four-layer synthesis)
-- derivations: 1 path(s), **1 independent**
+- derivations: 2 path(s), **2 independent**
   - [M.elementary_form] via C.ultrametric
+  - [M.wrap_weight_theorem] via C.co_ruler
 - `c426586` SAFETY.md
 
 ### `M.two_functors`
@@ -4669,6 +4792,17 @@ P_T - N = ((1+w)^h - 1) Q,   with wrap_k = Q_k mod 2:  the wrap is the carry QUO
   - [M.lift_operator_kernel] via C.frobenius → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law
   - [M.elementary_form] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension → [M.three_term_law] via C.carry_law
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.wrap_weight_theorem`
+
+```
+over Z the reduction ideal is NOT (wtilde^{2h}):  wtilde^{2h} = - sum_j C(2h,j) wtilde^j   with   v_2 C(2h,j) = (kappa+1) - v_2(j);   so the wrap weights are the CO-RULER and the unique weight-1 coordinate is j = h
+```
+- IDENTITY, DERIV
+- holds when: every overflow 2h + r deposits 2 times an odd number at h + r, plus weight-at-least-2 debris -- a shift-invariant 2-multiplier into the mid window
+- regimes: G.smooth
+- verified: [P] -- a long push, derived
+- `c426586` SAFETY.md
 
 ### `M.zero_quantum_discount`
 

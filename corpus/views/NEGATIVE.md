@@ -53,3 +53,5 @@
 | STEP | M.truncation_criterion+M.level_zero_closed→M.survival_law |  | C.one_ruler, C.band_dispersion |  |  |
 | STEP | M.collision_locus+M.exit_theorem_boolean→M.conspiracy_problem |  | C.join_confinement, C.sperner |  |  |
 | STEP | M.conspiracy_problem→M.kneser_ekr |  | C.join_confinement, C.sperner |  |  |
+| STEP | M.descent_equations→M.no_dark_state |  | C.band_dispersion |  |  |
+| STEP | M.toggle_lemma→M.kneser_ekr |  | C.join_confinement |  |  |

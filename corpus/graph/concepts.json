@@ -91,6 +91,10 @@
   "gloss": "phase is exactly the failure of the triple-angle identity T_3 for a sum, mod 4, and darkness the same mod 8 -- so the safety question is a statement about how badly a Chebyshev polynomial fails on a sum of roots of unity",
   "name": "phase as the failure of Chebyshev T_3"
  },
+ "C.co_ruler": {
+  "gloss": "over Z the reduction is not by a clean power: the wrap deposits C(2h,j) with 2-adic weight (kappa+1) - v_2(j), so the weights are the ruler read upside down and the UNIQUE weight-1 coordinate is j = h -- the mid band is the only window where the wrap is barely even",
+  "name": "the wrap weights as the co-ruler"
+ },
  "C.cocycle_ratio": {
   "gloss": "for a unit f, r(f) = F(f)(1 + f^{sigma_3 - 3}); sigma_3 - 3 kills x and sends 1 + w^k to 1 + delta_k, so with a unique minimal term r(f) is x^{v/2} w^v to two digits -- a universality lemma that reads the depth of a record off its leading term",
   "name": "the cocycle ratio r(f) = c(f)/f"
@@ -259,6 +263,10 @@
   "gloss": "writing the integer triple polynomial in the basis (1+x)^D and inverting by Lucas makes the three bands three coordinate BLOCKS of one system: rowspace is the low block and heredity is block truncation, so the whole engine has one coordinate system",
   "name": "the Lucas basis and its three blocks"
  },
+ "C.mahler_moments": {
+  "gloss": "over Z the Lucas coordinates of e_1 are the binomial/Mahler moments, so the state is ONE integer sequence and every record is a polynomial in it with digits by Kummer. Since C(c,2) is bit 1 of c, the kill separates cleanly: phase constrains plane 0 and the kill is decided by plane 1",
+  "name": "the moment planes"
+ },
  "C.markov_prime_counting": {
   "gloss": "bounding the density of bad primes by a Markov argument over size classes; delivers 'almost every prime' statements and nothing about a named one",
   "name": "per-size Markov over primes"
@@ -290,6 +298,10 @@
  "C.newton_map": {
   "gloss": "the fold read as Newton iteration; the certificate's looseness is the escape rate",
   "name": "the fold as a Newton map"
+ },
+ "C.no_self_halving": {
+  "gloss": "an operator built from a set cannot have its own Euler-carry inside the image of its sub-words: the carry of the sum escapes the span of the summands. Safety(3) is exactly this, as one congruence mod 4",
+  "name": "no self-halving"
  },
  "C.norm_two_factor": {
   "gloss": "1 + zeta^d has norm 2, so exhibiting it explicitly in a leaf coordinate shows that coordinate is 2 x (a unit at 3) -- the mechanism proved on the corner words and on the pair 1 + i, and the template for every stratum",

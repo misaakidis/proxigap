@@ -28,5 +28,6 @@
 | id | statement | verified_how |
 |---|---|---|
 | M.conspiracy_problem | THE CONSPIRACY PROBLEM: no phase set has its 3-partition parity function spanned by its 2-partition point families | none as a proof -- a reframing, with the descent and the base as its two closures |
+| M.no_dark_state | THE NO-DARK-STATE THEOREM (open): no pair-free -- maximally polarized -- chord can stay dark at the first quantum correction, mod 4; it must radiate into a band gap at some octave | none as a proof -- a translation of the open problem into the wave/box framing |
 | M.one_octave | (ONE OCTAVE)  for every phase member there is a d < h/2 with fold(z^d A) having a ZERO ROW where fold(z^d t) is 1 | none as a proof -- verified on 656 + 44 + 32 members and stated as a conjecture in its own fence |
 | M.survival_law | THE SURVIVAL LAW: for every phase member and every odd kernel move, the winding's gap vector over the one ruler is NONZERO | none as a proof -- the boundary cases are theorems and the base is enumerated at two conductors, but the law itself is open |
