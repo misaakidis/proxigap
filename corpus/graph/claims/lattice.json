@@ -1,0 +1,627 @@
+{
+ "K.harith.accident_count_barriers": {
+  "concepts": [
+   "C.almost_periodic",
+   "C.sign_coherence",
+   "C.moment_method"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.signal"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.harith"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "0076ca0",
+  "object": "O.harith",
+  "payoff": "four named routes that need no re-running",
+  "provenance": [
+   {
+    "commit": "12eca79b",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_bohr_barrier.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "TERMINAL",
+  "statement": "Four independent routes at the accident count are closed: the almost-periodic route is the trivial bound in disguise, the fourth-moment route is shut, sign coherence has a no-go against a whole class of proofs, and JL/RIP address the wrong axis entirely.",
+  "status": "PROVED",
+  "verified_how": "the Bohr barrier; the moment ceiling (which also caught a tautology in the campaign's own measurements); the stratification no-go; the sparse-recovery axis",
+  "why_closed": "each is a correct closure and none is a route. Cite them to stop the four being retried; the sign-coherence one is the strongest, being a no-go against a CLASS of proofs rather than one attempt."
+ },
+ "K.harith.four_closures_and_a_circular_retraction": {
+  "concepts": [],
+  "domains": [
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.harith"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "63c3e02",
+  "object": "O.harith",
+  "payoff": "four named dead ends, and a warning about partial verification",
+  "provenance": [
+   {
+    "commit": "63c3e02f",
+    "date": "2026-08-03",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "TERMINAL",
+  "statement": "Four routes at the accident count close: the resultant route is dead because monoprime saturation is generic, C1.RESIDUE fails on its sparseness clause as the exceptional set densifies, the fixed-m reduction cannot reach the open window, and one local recursion was retracted as CIRCULAR at 37 of 50 cells.",
+  "status": "PROVED",
+  "verified_how": "the retraction is the campaign catching its own circularity by measurement; the exceptional set densifies at 27%, 48%, 53% for n = 16, 32, 64",
+  "why_closed": "four correct closures, none a route. The circular-recursion retraction is the most instructive: a bound that verified at 13 of 50 cells was CIRCULAR at the other 37, so partial verification concealed it."
+ },
+ "K.harith.wall_survives_its_best_published_attack": {
+  "concepts": [],
+  "domains": [
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "3889526e",
+      "date": "2026-08-11",
+      "file": "notes/ORCH_the_resonance_probe.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.hard_cap"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "ab92d27",
+    "file": "",
+    "kind": "COMPUTATION",
+    "measures": "the wall against the resonance-method construction",
+    "null": "the published resonance/extreme-value bound",
+    "scale": "the wall's own parameters",
+    "verdict": "survives by 75 bits; the sign lead retired and the genre corrected"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.harith",
+  "provenance": [
+   {
+    "commit": "3889526e",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_resonance_probe.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The wall's truth survives its most credible published attack, by 75 bits, and the resonance-method lead from the literature sweep was retired by measurement.",
+  "status": "MEASURED",
+  "verified_how": "the resonance probe; the sweep's top lead retired by measurement and the wall's genre corrected"
+ },
+ "K.lattice.C0_and_northcott_closed": {
+  "concepts": [],
+  "domains": [
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.TIV"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "39d958e",
+  "object": "O.TIV",
+  "provenance": [
+   {
+    "commit": "39d958ea",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND305_20260818.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "statement": "C_0 evaluates to 2^222.6, which makes Northcott useless here, and the heuristic resting on it is refuted -- but the evaluation is what exposed the real obstruction.",
+  "status": "DERIV",
+  "verified_how": "305, computed",
+  "why_closed": "the constant is far too large for the Northcott route to bite. Kept because the evaluation is what named the selection problem."
+ },
+ "K.lattice.N0_at_most_524": {
+  "concepts": [],
+  "domains": [
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.N_0"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "9081877",
+  "object": "O.N_0",
+  "provenance": [
+   {
+    "commit": "9081877f",
+    "date": "2026-08-20",
+    "file": "notes/AUDIT_DOMAIN_AND_IDEAL_PROPERTIES_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "statement": "The per-prime dirt count satisfies N_0(p) <= 524 at every admissible prime.",
+  "status": "DERIV",
+  "verified_how": "R399-C's bound, re-imported by R412-B",
+  "why_closed": "AUDIT finding F2: R399-C is RETRACTED (write-up section 9), yet R412-B's headline census 2^111.1 = 525 * 2^100.44 * 2^1.6 silently re-imports it. The live bound is N_0 <= 6 (M.dirt_bound)."
+ },
+ "K.lattice.a_sporadic_is_a_short_lattice_vector": {
+  "concepts": [],
+  "domains": [
+   "D.lattice",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.harith",
+  "payoff": "the origin of TIV, three hundred rounds before it is named",
+  "provenance": [
+   {
+    "commit": "bd5a33d9",
+    "date": "2026-08-01",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "A sporadic solution IS a nonzero short lattice vector. That identification is where the entire lattice framing begins, and it is what later becomes the ternary ideal vector.",
+  "status": "PROVED",
+  "verified_how": "harith track, in dimensions 16 and 32"
+ },
+ "K.lattice.absence_not_hardness": {
+  "concepts": [],
+  "domains": [
+   "D.lattice",
+   "D.complexity"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "payoff": "compute it for a named prime; do not assume it",
+  "provenance": [
+   {
+    "anchor": "Nothing is asked to be *hard*; something is asked to be",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "commit": "20361aa7",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND311_20260818.md"
+   },
+   {
+    "commit": "c90000f0",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_closed_loop.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "It is genericity, not hardness: the ternary ball is smaller than p in the regime of interest, so absence is the generic case. Nothing is asked to be hard; something is asked to be absent, and absence for a fixed instance is decidable.",
+  "status": "DERIV",
+  "verified_how": "a counting observation plus decidability"
+ },
+ "K.lattice.bls12_381_condition": {
+  "concepts": [],
+  "domains": [
+   "D.lattice",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "d98f1006",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.field_requirement"
+   },
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "d98f1006",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.dirt_bound"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.N_0",
+  "payoff": "a concrete, checkable condition on a deployed curve",
+  "provenance": [
+   {
+    "commit": "d98f1006",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "BLS12-381 is safe at (256, 1/2) iff its ideal admits at most three ternary accidents: it clears by 0.23 bits at N_0 = 3 and fails at 4. This is what a kernel certificate should target.",
+  "status": "DERIV",
+  "verified_how": "254.857 - 128 - 124.63 = 2.227, so 1 + N_0 <= 4.68"
+ },
+ "K.lattice.cleanness_is_single_level": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "a1a8503c",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND423_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.weight_floor_by_level"
+   },
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.TIV",
+  "payoff": "confines all characteristic-p risk to one level",
+  "provenance": [
+   {
+    "commit": "a1a8503c",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND423_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Cleanness is a single-level problem: the weight floor strengthens as the tower descends, so fold once and the prime stops mattering. Only the top level n_t = 256 is open.",
+  "status": "PROVED",
+  "verified_how": "a floor computation, not a heuristic"
+ },
+ "K.lattice.dichotomy_theorem": {
+  "concepts": [
+   "C.pair_free"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   },
+   {
+    "kind": "about",
+    "to": "Q.keystone"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.dichotomy",
+  "payoff": "reduces all field-dependence to producing or excluding one witness",
+  "provenance": [
+   {
+    "commit": "85af366d",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND413_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Modulo the Keystone: every smooth domain together with an admissible prime either satisfies MCA at the answer point, or hands over an explicit ternary lattice witness. There is no third outcome.",
+  "status": "DERIV",
+  "verified_how": "conditional on the Keystone"
+ },
+ "K.lattice.dirt_is_modular": {
+  "concepts": [
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "provenance": [
+   {
+    "anchor": "**Dirt is a purely modular phenomenon.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Characteristic zero is a theorem: the kernel of Z[x]/(x^n-1) -> Z[zeta_n] is (x^{n/2}+1), so a pair-free ternary vector is never zero. Dirt is a purely modular phenomenon.",
+  "status": "PROVED",
+  "verified_how": "the kernel computation"
+ },
+ "K.lattice.norm_route_saturated": {
+  "concepts": [
+   "C.canonical_embedding"
+  ],
+  "domains": [
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "Its equality case is spectral flatness",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.weight_floor"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "provenance": [
+   {
+    "anchor": "so the norm route is saturated and the residual deficit is structural",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The equality case of the ideal-lattice minimum is spectral flatness — the perfect-sequence regime — so the norm route is saturated and the residual deficit is structural, not a missing trick.",
+  "status": "PROVED",
+  "verified_how": "the AM-GM equality case"
+ },
+ "K.lattice.prize_is_certified_absence": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.complexity"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "payoff": "says exactly which lattice tools apply and which (smoothing) must be refused",
+  "provenance": [
+   {
+    "commit": "3b05c083",
+    "date": "2026-08-19",
+    "file": "LATTICE_TRANSFER.md"
+   },
+   {
+    "commit": "d84ca347",
+    "date": "2026-08-18",
+    "file": "THE_ALGORITHM.md"
+   },
+   {
+    "commit": "c3a68ace",
+    "date": "2026-08-16",
+    "file": "notes/BRAINSTORM_PACKING_SPHERES_HOLES_20260816.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The prize's field question is one shape in four registers -- l-infinity SVP, cube emptiness, ternary Ring-SIS, density-0.502 knapsack -- and in every register the task is to CERTIFY ABSENCE, never to prove hardness.",
+  "status": "PROVED",
+  "verified_how": "349's three-register reading"
+ },
+ "K.lattice.residual_is_a_single_number": {
+  "concepts": [
+   "C.semistability"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.rho_sigma",
+  "payoff": "the whole field-dependence, as one comparison",
+  "provenance": [
+   {
+    "commit": "421eb147",
+    "date": "2026-08-16",
+    "file": "SYNTHESIS_SESSION_111_131_20260816.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The entire arithmetic residual of the safety half is one number, rho_sigma(p-nonzero) <= 6.2147, and the census budget compares against 1 + rho.",
+  "status": "DERIV",
+  "verified_how": "the 111-131 synthesis; the number survives 300 rounds unchanged and reappears at HEAD as R429's 2^2.851 = 7.2147 = 1 + 6.2147"
+ },
+ "K.lattice.ring_sis_not_ntru": {
+  "concepts": [],
+  "domains": [
+   "D.lattice",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.coding_lattice.tiv_is_ringsis"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "payoff": "rules out a family of attacks that would otherwise look applicable",
+  "provenance": [
+   {
+    "anchor": "**It is Ring-SIS, not NTRU.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "commit": "3b05c083",
+    "date": "2026-08-19",
+    "file": "LATTICE_TRANSFER.md"
+   },
+   {
+    "commit": "5d11286d",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND400_20260820.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The field question is Ring-SIS, not NTRU: ours is one short element of a rank-1 ideal, NTRU is a short vector in a rank-2 module. So neither overstretched-NTRU attacks nor CDPR-style subexponential ideal-SVP transfer.",
+  "status": "PROVED",
+  "verified_how": "structural: rank-1 ideal of determinant p vs rank-2 module"
+ },
+ "K.lattice.selection_problem_is_the_wall": {
+  "concepts": [
+   "C.selection_problem"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "payoff": "separates the part that is hard from the part that only looks hard",
+  "provenance": [
+   {
+    "commit": "fb17d267",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND300_20260818.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The wall's final name is the SELECTION problem: the difficulty is not bounding the haystack but selecting, from it, the object that certifies. The flag is the rank, and the MCA residual contains no selection problem.",
+  "status": "PROVED",
+  "verified_how": "300, a milestone round; 302 shows the residual is free of it"
+ },
+ "K.lattice.tiv_is_an_ntru_object": {
+  "concepts": [],
+  "domains": [
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.TIV"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "5d11286",
+  "object": "O.TIV",
+  "provenance": [
+   {
+    "commit": "85af366d",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND413_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "SUPERSEDED",
+  "statement": "The ternary ideal vector is an NTRU object.",
+  "status": "DERIV",
+  "superseded_by": "K.lattice.ring_sis_not_ntru",
+  "verified_how": "asserted when TIV was first named at R413",
+  "why_closed": "corrected at R417 / LANDING_DIGITAL: ours is one short element of a rank-1 IDEAL of determinant p, NTRU a short vector in a rank-2 MODULE. The distinction matters because overstretched-NTRU attacks and CDPR-style subexponential ideal-SVP transfer to one and not the other."
+ }
+}

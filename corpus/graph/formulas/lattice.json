@@ -1,0 +1,426 @@
+{
+ "M.dirt_bound": {
+  "area": "lattice",
+  "expr": "(1 + N_0) * 2^124.15 <= 2^127  =>  N_0(p) <= 6",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "the crystal census against the prize allowance. SUPERSEDES the figure N_0 <= 2^26.5, which was computed against the LADDER census 2^100.44",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "d98f1006",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_0": "O.N_0"
+  },
+  "verified_how": "a 24-bit tightening; against the heuristic max_p N_0 ~ 3 the margin is a FACTOR OF TWO, not 24 bits"
+ },
+ "M.dirt_demand_26_4": {
+  "area": "lattice",
+  "expr": "N_0 <= 2^26.4",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "priced against the ANTIPODAL LADDER census 2^100.44, via #bad gamma <= (1 + N_0) 2^100.44",
+  "killed_by": "d98f100",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "88bb450d",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND385_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "SUPERSEDED",
+  "status": "DERIV",
+  "superseded_by": "M.dirt_bound",
+  "symbols": {
+   "N_0": "O.N_0"
+  },
+  "verified_how": "386-C, itself correcting 385-B's 2^126 slip",
+  "why_closed": "the ladder is not the census. Re-priced against the CRYSTAL 2^124.15 at R425-D the demand is N_0 <= 6 -- a 24-bit tightening, and the margin against the heuristic max_p N_0 ~ 3 becomes a factor of two rather than 24 bits."
+ },
+ "M.dirt_observable": {
+  "area": "lattice",
+  "expr": "||T_{1/2}||_1 = p (1 + Xi_p);  'exact = p' IS cleanliness",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "unconditional. Xi_p is the per-prime dirt observable",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "88bb450d",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND385_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_0": "O.N_0",
+   "p": {
+    "range": "p = 1 mod n",
+    "role": "prime"
+   }
+  },
+  "verified_how": "386-A; corrects 385's citation"
+ },
+ "M.duplication": {
+  "area": "lattice",
+  "expr": "<T, T~> = p * 2^{-64} exact;  the signed stratum is 0",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "the duplication identity on the shifted spike set",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "0ee85491",
+    "date": "2026-08-19",
+    "file": "HANDOFF_COMPLETE_THE_PROOF.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "p": {
+    "range": "p = 1 mod n",
+    "role": "prime"
+   }
+  },
+  "verified_how": "340, consolidating the Half-A chain 281-340"
+ },
+ "M.esseen_identity": {
+  "area": "lattice",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.esseen"
+   }
+  ],
+  "expr": "Esseen's inequality is an IDENTITY exactly at x = 1/2",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "inverse Littlewood-Offord, Pascal and flatness are one object, and the extremal point is the half",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "212d928d",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND309_20260818.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "309, connective"
+ },
+ "M.field_requirement": {
+  "area": "lattice",
+  "expr": "log2 p >= E + X_extremal + log2(1 + N_0) ~ 254.63 at N_0 = 3",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "rearranged budget; tightens D2 from 'p > 2^254' to 'p is a 255-bit prime'",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "d98f1006",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_0": "O.N_0",
+   "p": {
+    "range": "p = 1 mod n",
+    "role": "prime"
+   }
+  },
+  "verified_how": "the bottom ~18% of the admissible window is excluded once N_0 >= 3"
+ },
+ "M.ideal_is_free_lattice_field": {
+  "area": "lattice",
+  "expr": "a principal ideal lattice IS a free lattice field on Z/h",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "verified isomorphism",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "cd7926e1",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND189_20260817.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "Theorem 189-A"
+ },
+ "M.lambda1": {
+  "area": "lattice",
+  "expr": "lambda_1(I) >= sqrt(d) * N(I)^{1/d}",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "orthogonality of the canonical embedding plus AM-GM; any ideal I",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "λ_1(I) ≥ \\sqrt d\\,N(I)^{1/d}",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "I": {
+    "range": "any ideal of Z[zeta_n]",
+    "role": "ideal"
+   },
+   "d": {
+    "range": "d = deg of the field",
+    "role": "degree"
+   }
+  },
+  "verified_how": "classical"
+ },
+ "M.one_vector_one_prime": {
+  "area": "lattice",
+  "expr": "one ternary vector serves at most one prime (density 2^-113)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the accident is not shared: a given short vector can be an accident for a single prime only",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "6d88bb7f",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND288_20260818.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_0": "O.N_0",
+   "p": {
+    "range": "p = 1 mod n",
+    "role": "prime"
+   }
+  },
+  "verified_how": "Theorem 288-A, correcting and repairing 278-A"
+ },
+ "M.residual_is_one_number": {
+  "area": "lattice",
+  "expr": "rho_sigma(p-nonzero) <= 6.2147",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "the whole residual of the safety half, reduced to a single number",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "421eb147",
+    "date": "2026-08-16",
+    "file": "SYNTHESIS_SESSION_111_131_20260816.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "p": {
+    "range": "p = 1 mod n",
+    "role": "prime"
+   },
+   "rho_sigma": "O.rho_sigma"
+  },
+  "verified_how": "the 111-131 synthesis; STILL LIVE at HEAD -- R429 computes the allowance as 2^2.851 = 7.2147 = 1 + 6.2147 exactly"
+ },
+ "M.semistable": {
+  "area": "lattice",
+  "expr": "cyclotomic ideal lattices are semistable",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "every cyclotomic ideal lattice; puts the residual inside the RSD conjecture",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "e7bbaf84",
+    "date": "2026-08-16",
+    "file": "THE_REDUCTION.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "Theorem 132-A"
+ },
+ "M.sparsity_floor_hadamard": {
+  "area": "lattice",
+  "expr": "the sparsity floor is Hadamard, and it is sharp-in-method",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "the flatness barrier: no method of this kind beats the Hadamard floor",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "08f152c1",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_flatness_barrier.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "the flatness barrier"
+ },
+ "M.sporadic_is_a_short_vector": {
+  "area": "lattice",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.aliasing"
+   }
+  ],
+  "expr": "a sporadic solution IS a nonzero short lattice vector",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "in dimensions 16 and 32; the ORIGIN of the whole lattice framing that later becomes TIV",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "bd5a33d9",
+    "date": "2026-08-01",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "TIV": "O.TIV",
+   "harith": "O.harith"
+  },
+  "verified_how": "harith track"
+ },
+ "M.weight_floor": {
+  "area": "lattice",
+  "expr": "w >= p^{2/d};  no accident once p > (n/4)^{n/4}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the ideal-lattice minimum applied to the ternary vector; unconditional above the floor",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "**`w ≥ p^{2/d}`**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "p": {
+    "range": "p = 1 mod n",
+    "role": "prime"
+   },
+   "w": {
+    "range": "w = weight of the ternary vector",
+    "role": "weight"
+   }
+  },
+  "verified_how": "derived from M.lambda1"
+ },
+ "M.weight_floor_by_level": {
+  "area": "lattice",
+  "expr": "w >= p^{4/n_t}; p > (n_t/4)^{n_t/4} whenever n_t <= 180",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "at level t the prime has residue degree 1, so N(p_t) = p and d_t = n_t/2; the floor STRENGTHENS as the tower descends",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "a1a8503c",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND423_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "p": {
+    "range": "p = 1 mod n",
+    "role": "prime"
+   },
+   "w": {
+    "range": "weight of the ternary vector",
+    "role": "weight"
+   }
+  },
+  "verified_how": "at the prize levels 128, 64, 32 are provably clean for EVERY admissible prime; only n_t = 256 is open"
+ }
+}

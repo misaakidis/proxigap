@@ -1,0 +1,44 @@
+{
+ "K.quantum.divergence_returned_almost_nothing": {
+  "concepts": [
+   "C.bond_dimension"
+  ],
+  "domains": [
+   "D.quantum",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.coding_quantum.fri_is_qft"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "50bb08e",
+  "provenance": [
+   {
+    "commit": "671db2b3",
+    "date": "2026-08-18",
+    "file": "IDEAL_LATTICE_CHALLENGE.md"
+   },
+   {
+    "commit": "7adf3749",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   },
+   {
+    "commit": "74b65c39",
+    "date": "2026-07-23",
+    "file": "notes/ads_cft_connection.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "TERMINAL",
+  "statement": "The qubit-factorisation divergence proved one thing and retracted three: it is not an alternative to Shor, RSA is untouched, and what came back to the prize was one channel, one framing and a mis-aimed flagship.",
+  "status": "DERIV",
+  "verified_how": "the session's own synthesis, and R327's audit of what it returned",
+  "why_closed": "TRUE and worth having run -- the cost curve is measured, not impressionistic -- but it leads nowhere for the prize. Cite it to stop the question being re-opened; do not build on it."
+ }
+}

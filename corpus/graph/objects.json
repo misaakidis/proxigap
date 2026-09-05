@@ -1,0 +1,486 @@
+{
+ "O.Exc": {
+  "defined_at": {
+   "commit": "0f598708",
+   "date": "2026-07-26",
+   "file": "notes/GAP_LEDGER.md"
+  },
+  "definition_quality": "WORKING",
+  "kin": [
+   "O.harith",
+   "O.N_0"
+  ],
+  "name": "the excess Exc",
+  "signature": {
+   "NOT": "the accident count harith and NOT the dirt count N_0 -- a third, distinct counting object belonging to the self-averaging programme",
+   "of": [
+    "n"
+   ],
+   "returns": "a count of excess collinearities / accidental coincidences on the domain"
+  }
+ },
+ "O.K_kernel": {
+  "defined_at": {
+   "commit": "6e60f7af",
+   "date": "2026-08-19",
+   "file": "INFORMATION_CRYSTALS.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the kernel K(mu_n) of vanishing sums",
+  "signature": {
+   "NOT": "the family F_j -- K is the ambient relation module, F_j a locus inside it",
+   "of": [
+    "n"
+   ],
+   "returns": "the lattice of integer relations among the n-th roots of unity"
+  }
+ },
+ "O.N_0": {
+  "defined_at": {
+   "commit": "d98f1006",
+   "date": "2026-08-20",
+   "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+  },
+  "definition_quality": "WORKING",
+  "name": "the dirt count N_0(p)",
+  "signature": {
+   "NOT": "a probability or a density; it is an integer for a NAMED prime",
+   "of": [
+    "p",
+    "n"
+   ],
+   "returns": "a count of nonzero ternary vectors of weight <= n/4 in the prime ideal — the arithmetic accidents at p"
+  }
+ },
+ "O.SA": {
+  "defined_at": {
+   "commit": "0ea7dac5",
+   "date": "2026-07-27",
+   "file": "notes/THE_LARGE_VALUES_REFORMULATION.md"
+  },
+  "definition_quality": "WORKING",
+  "name": "the self-averaging conjecture Conj:SA",
+  "signature": {
+   "of": [
+    "n"
+   ],
+   "returns": "the conjecture that the excess self-averages; equivalently a large-values estimate on a quadratic Weyl sum"
+  }
+ },
+ "O.T": {
+  "defined_at": {
+   "anchor": "Let `T` be the error support of a bad configuration",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the error support T",
+  "signature": {
+   "of": [
+    "configuration"
+   ],
+   "returns": "a subset of mu_n of size m = n - s; its elements are DOMAIN POINTS"
+  }
+ },
+ "O.TIV": {
+  "defined_at": {
+   "anchor": "Does the prime ideal `𝔭 ⊂ ℤ[ζ_n]` contain a nonzero",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the ternary ideal vector question TIV(n, p)",
+  "signature": {
+   "of": [
+    "n",
+    "p"
+   ],
+   "returns": "a yes/no: does the prime ideal contain a short nonzero ternary vector"
+  }
+ },
+ "O.code": {
+  "defined_at": {
+   "anchor": "evaluations of polynomials of degree `< κ`",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the code C = RS[F, mu_n, kappa]",
+  "signature": {
+   "of": [
+    "F",
+    "n",
+    "kappa"
+   ],
+   "returns": "a linear code of rate rho = kappa/n"
+  }
+ },
+ "O.condensate": {
+  "defined_at": {
+   "commit": "fd2af4b9",
+   "date": "2026-07-19",
+   "file": "experiments/condensate_exact_formula.py"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.crystal"
+  ],
+  "name": "the condensate (the z = 0 stratum)",
+  "signature": {
+   "NOT": "the 'condensate' of the later physics framing, which is a phase and not a count; this is a specific stratum with an exact cardinality",
+   "of": [
+    "n",
+    "s"
+   ],
+   "returns": "the coset count that realises Lambda_max"
+  }
+ },
+ "O.crystal": {
+  "defined_at": {
+   "anchor": "**crystal** | `\\binom{n/2}{\\,n/4−1\\,}`",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.ladder"
+  ],
+  "name": "the crystal",
+  "separation": "D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P, P = n/4",
+  "signature": {
+   "NOT": "the ladder — the ladder is the antipodal pencil's exact count and is smaller by D, exponential in n (2^23.7 at n=256)",
+   "of": [
+    "n"
+   ],
+   "returns": "a count: C(n/2, n/4 - 1); the number of cell-closed configurations"
+  }
+ },
+ "O.delta_star": {
+  "defined_at": {
+   "anchor": "the largest radius at which \"more than `ε^\\ast|𝔽|` bad challenges\"",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.delta_star.LD"
+  ],
+  "name": "capacity delta*",
+  "separation": "the two Grand Challenges have DIFFERENT answers, exactly one rung apart (R142). delta_star here is the MCA/capacity sense; the list-decoding sense is a different, larger radius.",
+  "signature": {
+   "NOT": "a list-decoding radius, and not the Johnson radius: it is the radius at which many bad challenges FORCE correlated agreement",
+   "of": [
+    "n",
+    "kappa",
+    "eps_star"
+   ],
+   "returns": "a radius, as a fraction of n"
+  }
+ },
+ "O.delta_star.LD": {
+  "defined_at": {
+   "commit": "65d41199",
+   "date": "2026-08-16",
+   "file": "THE_ANSWERS.md"
+  },
+  "definition_quality": "WORKING",
+  "kin": [
+   "O.delta_star"
+  ],
+  "name": "delta* in the LIST-DECODING sense",
+  "separation": "exactly one rung, per R142's THE_ANSWERS",
+  "signature": {
+   "NOT": "the MCA capacity O.delta_star, which is STRICTLY SMALLER. Conflating them is the error that cost the earlier corpus a factor of 2^128.8: the list threshold is not an MCA threshold.",
+   "of": [
+    "n",
+    "rho"
+   ],
+   "returns": "a radius, as a fraction of n -- the occupancy-1 / list threshold"
+  }
+ },
+ "O.dichotomy": {
+  "defined_at": {
+   "commit": "85af366d",
+   "date": "2026-08-20",
+   "file": "notes/PRIZE_PROOF_ROUND413_20260820.md"
+  },
+  "definition_quality": "WORKING",
+  "name": "the dichotomy (MCA-or-witness)",
+  "signature": {
+   "NOT": "a probabilistic statement — the outcome is determined for a named prime",
+   "of": [
+    "domain",
+    "prime"
+   ],
+   "returns": "one of two outcomes: MCA holds at the answer point, or an explicit ternary lattice witness"
+  }
+ },
+ "O.domain": {
+  "defined_at": {
+   "anchor": "the `n`-th roots of unity, with **`n = 2^k`**",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the smooth domain D = mu_n",
+  "signature": {
+   "of": [
+    "n",
+    "F"
+   ],
+   "returns": "the n-th roots of unity in F^x"
+  }
+ },
+ "O.e_j": {
+  "defined_at": {
+   "anchor": "let `e_j(T)` be the",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the elementary symmetric function e_j(T)",
+  "signature": {
+   "of": [
+    "T",
+    "j"
+   ],
+   "returns": "a ring element of Z[zeta_n]; its vanishing defines the family"
+  }
+ },
+ "O.eps_ca": {
+  "defined_at": {
+   "commit": "dc98856e",
+   "date": "2026-08-20",
+   "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+  },
+  "definition_quality": "WORKING",
+  "kin": [
+   "O.eps_mca"
+  ],
+  "name": "the correlated-agreement error eps_ca",
+  "signature": {
+   "of": [
+    "code",
+    "delta"
+   ],
+   "returns": "an error probability over the challenge"
+  }
+ },
+ "O.eps_mca": {
+  "defined_at": {
+   "commit": "a1a8503c",
+   "date": "2026-08-20",
+   "file": "notes/PRIZE_PROOF_ROUND423_20260820.md"
+  },
+  "definition_quality": "WORKING",
+  "kin": [
+   "O.eps_ca"
+  ],
+  "name": "the mutual-correlated-agreement error eps_mca",
+  "signature": {
+   "NOT": "eps_ca — mutual CA is the stronger conclusion FRI's Remark 6.7 insists on",
+   "of": [
+    "code",
+    "delta"
+   ],
+   "returns": "an error probability over the challenge"
+  }
+ },
+ "O.eps_star": {
+  "defined_at": {
+   "anchor": "`ε^\\ast = 2^{-128}` in the application",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the MCA error parameter eps*",
+  "signature": {
+   "of": [
+    "F"
+   ],
+   "returns": "a probability; 2^-128 in the application"
+  }
+ },
+ "O.family": {
+  "defined_at": {
+   "anchor": "`ℱ_j = \\{T ⊂ μ_n : |T| = m,\\ e_j(T) = 0\\}`",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the family F_j",
+  "signature": {
+   "of": [
+    "n",
+    "m",
+    "j"
+   ],
+   "returns": "the set of error supports on which e_j vanishes"
+  }
+ },
+ "O.grain": {
+  "defined_at": {
+   "anchor": "the **grain** [P]",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the grain g",
+  "signature": {
+   "of": [
+    "j",
+    "n"
+   ],
+   "returns": "gcd(j+1, n)"
+  }
+ },
+ "O.h_level": {
+  "defined_at": {
+   "commit": "769537b0",
+   "date": "2026-08-20",
+   "file": "notes/PRIZE_PROOF_ROUND427_20260820.md"
+  },
+  "definition_quality": "WORKING",
+  "name": "the level vector h_nu(T)",
+  "signature": {
+   "of": [
+    "T",
+    "nu"
+   ],
+   "returns": "complete homogeneous symmetric function of the configuration, mod 2 — the signal the fold acts on"
+  }
+ },
+ "O.h_max": {
+  "defined_at": {
+   "commit": "9cfe1796",
+   "date": "2026-07-27",
+   "file": "COORDINATION.md"
+  },
+  "definition_quality": "WORKING",
+  "name": "h_max",
+  "signature": {
+   "of": [
+    "n",
+    "p"
+   ],
+   "returns": "the maximum fibre size of the cubic phi_z over mu_n"
+  }
+ },
+ "O.harith": {
+  "defined_at": {
+   "commit": "c90000f0",
+   "date": "2026-08-11",
+   "file": "notes/ORCH_the_closed_loop.md"
+  },
+  "definition_quality": "WORKING",
+  "kin": [
+   "O.N_0"
+  ],
+  "name": "the arithmetic accident count (harith / the wall)",
+  "signature": {
+   "NOT": "the dirt count N_0 of the later programme, which counts TERNARY IDEAL VECTORS. Related in spirit, different objects; do not transfer bounds between them without re-deriving.",
+   "of": [
+    "p",
+    "n"
+   ],
+   "returns": "a count of arithmetic coincidences at a prime -- the object the earlier programme called the wall"
+  }
+ },
+ "O.ladder": {
+  "defined_at": {
+   "anchor": "**ladder** | `(3^{n/4} ± 1)/2`",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.crystal"
+  ],
+  "name": "the ladder",
+  "signature": {
+   "of": [
+    "n"
+   ],
+   "returns": "a count: (3^{n/4} +- 1)/2, the antipodal pencil's exact count"
+  }
+ },
+ "O.line": {
+  "defined_at": {
+   "anchor": "`\\{u + γv : γ ∈ 𝔽\\}` for two fixed words `u, v`",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "a line {u + gamma v}",
+  "signature": {
+   "of": [
+    "u",
+    "v"
+   ],
+   "returns": "a one-parameter family of words"
+  }
+ },
+ "O.rho_sigma": {
+  "defined_at": {
+   "commit": "421eb147",
+   "date": "2026-08-16",
+   "file": "SYNTHESIS_SESSION_111_131_20260816.md"
+  },
+  "definition_quality": "WORKING",
+  "name": "the residual rho_sigma(p-nonzero)",
+  "signature": {
+   "NOT": "a density or a probability -- it is a multiplicative allowance, and 1+rho is what the census budget compares against",
+   "of": [
+    "p",
+    "n"
+   ],
+   "returns": "a single real number: the whole arithmetic residual of the safety half"
+  }
+ },
+ "O.rung": {
+  "defined_at": {
+   "anchor": "**Rung.** `a := s − κ`. This one integer runs the whole program.",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "the rung a",
+  "signature": {
+   "of": [
+    "s",
+    "kappa"
+   ],
+   "returns": "an integer, a = s - kappa"
+  }
+ },
+ "O.witness": {
+  "defined_at": {
+   "anchor": "A set `S` of positions on which a word agrees exactly with some codeword",
+   "commit": "bfc20210",
+   "date": "2026-08-20",
+   "file": "LANDING_DIGITAL.md"
+  },
+  "definition_quality": "FORMAL",
+  "name": "a witness set S",
+  "signature": {
+   "of": [
+    "word",
+    "codeword"
+   ],
+   "returns": "the set of positions where a word agrees exactly with a codeword"
+  }
+ }
+}

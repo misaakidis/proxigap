@@ -1,0 +1,14 @@
+[
+ {
+  "provenance": [
+   {
+    "commit": "cbb23700",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "question": "No action needed for the corpus itself -- this is recorded as a READING WARNING. When a source cites a bare round number, resolve it by commit date before trusting the reference.",
+  "subject": "ROUND-NUMBER COLLISION: two tracks both number rounds 254-289",
+  "why": "The prize track's R254-289 (kissing catalogue, Musin cap, Baker certification, the parity supersession) are in batch 7. This batch's R254-289 (absence taxonomy, TTN-not-MERA, gamma gauge, the t-vs-q conflation sweep) are a DIFFERENT track entirely -- the harith programme -- committed months earlier. Same numbers, unrelated content. Nothing is mis-banked: every node here is anchored to a commit, so the two sets never touched. But any note or commit message citing 'R254' without a track is ambiguous."
+ }
+]

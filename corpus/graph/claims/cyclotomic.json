@@ -1,0 +1,312 @@
+{
+ "K.cyclotomic.a_lam_leung_overstatement_corrected": {
+  "concepts": [
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "e68bb94e",
+      "date": "2026-07-19",
+      "file": "Proxigap/Condensate.lean"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.radical_law"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.K_kernel",
+  "payoff": "the programme correcting the published literature, and then immediately fencing its own correction by characteristic",
+  "provenance": [
+   {
+    "commit": "e68bb94e",
+    "date": "2026-07-19",
+    "file": "Proxigap/Condensate.lean"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The converse holds on 2-power domains, which corrects a Lam-Leung overstatement -- and it is FALSE in general, with a sharp classification of which s admit it. The converse is also characteristic 0 and does not prove the F_p formula.",
+  "status": "PROVED",
+  "verified_how": "proved on 2-power domains; the general falsity classified at 29581b5 and the characteristic caveat added at a1d1421"
+ },
+ "K.cyclotomic.angular_is_galois_radial_is_fold": {
+  "concepts": [
+   "C.angular_radial",
+   "C.fold"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "0915a5cf",
+      "date": "2026-08-16",
+      "file": "notes/PRIZE_PROOF_ROUND97_20260816.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.butterfly"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.domain",
+  "payoff": "says in advance which direction a proposed tool can move",
+  "provenance": [
+   {
+    "commit": "0915a5cf",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND97_20260816.md"
+   },
+   {
+    "commit": "987b8ec1",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND17_20260815.md"
+   },
+   {
+    "commit": "67b8eff1",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/DEEP.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The domain offers two independent directions: angular is Galois, radial is the fold. That is why folding can never reach what only Galois sees, and it is the structural reason the two halves need different tools.",
+  "status": "PROVED",
+  "verified_how": "97, the transfer"
+ },
+ "K.cyclotomic.both_halves_live_in_one_group": {
+  "concepts": [
+   "C.siegel_units",
+   "C.equidistribution"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.dynamics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.cyclotomic_dynamics.equidistribution"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.K_kernel",
+  "payoff": "one algebraic home for objects that had looked unrelated",
+  "provenance": [
+   {
+    "commit": "91297bad",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND219_20260817.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Every object in both halves of the chain lives in a single group: the cyclotomic Siegel units. The two completions of that group are where the analytic chain terminates, as adelic equidistribution.",
+  "status": "PROVED",
+  "verified_how": "R219's unified chain; R221 identifies both completions as the Chambert-Loir setting, and the synthesis of 187-211 counts twenty-six proved reductions ending there"
+ },
+ "K.cyclotomic.coarse_statistics_blind": {
+  "concepts": [
+   "C.total_ramification"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "Everything the domain knows is in the digits above.",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.cyclotomic.domain_is_one_point"
+   },
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "anchor": "§3 is the\n   coding-theoretic symptom; this is the arithmetic cause.",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.coding.counting_is_vacuous"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.domain",
+  "provenance": [
+   {
+    "anchor": "**Any coarse-resolution statistic is measuring a single point.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Any coarse-resolution statistic is measuring a single point: densities, averages, equidistribution and second moments all return the same answer regardless of input. This is the arithmetic cause of the coding-theoretic vacuity.",
+  "status": "DERIV",
+  "verified_how": "derived from the one-point fact"
+ },
+ "K.cyclotomic.domain_is_one_point": {
+  "concepts": [
+   "C.total_ramification"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.domain",
+  "provenance": [
+   {
+    "anchor": "The domain is one point of multiplicity `n`",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Modulo q, every point of the domain equals 1: the domain is one point of multiplicity n. Everything the domain knows lives in the digits above.",
+  "states": "M.total_ramification",
+  "status": "PROVED",
+  "verified_how": "follows from total ramification and F_2^x = {1}"
+ },
+ "K.cyclotomic.no_finite_place_only_proof_can_exist": {
+  "concepts": [
+   "C.adelic_prohibition"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.complexity"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.harith"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.harith",
+  "payoff": "rules out an entire proof shape in advance -- and explains why the archimedean place keeps reappearing in a programme that would rather avoid it",
+  "provenance": [
+   {
+    "commit": "3832642c",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The adelic payoff is a PROHIBITION: no proof of the accident bound using only the finite places can exist. That is a barrier on proof shape, not a difficulty.",
+  "status": "PROVED",
+  "verified_how": "R44 (Domain track)"
+ },
+ "K.cyclotomic.two_powers_only": {
+  "concepts": [
+   "C.total_ramification"
+  ],
+  "domains": [
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "if and only if `n` is a power of two",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.total_ramification"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.domain",
+  "payoff": "R1: extrapolate only through 2-powers",
+  "provenance": [
+   {
+    "anchor": "Small non-2-power\n   orders are not miniature versions of this problem",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "2 is totally ramified in Q(zeta_n) iff n is a power of two. Small non-2-power orders are not miniature versions of this problem; they are different problems, and extrapolating through them misleads reliably.",
+  "status": "PROVED",
+  "verified_how": "at n = 20, 24, 28 the residue fields are F_16, F_4, F_8 and nothing transfers"
+ },
+ "K.method.norm_residue_is_a_naming_collision": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.harith"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.harith",
+  "payoff": "a terminology collision recorded rather than tripped over; the same hazard as delta_star, harith/N_0/Exc and the round-number clash",
+  "provenance": [
+   {
+    "commit": "c6233b1f",
+    "date": "2026-07-22",
+    "file": "notes/norm_residue_naming_guard.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "'Norm residue' names three distinct objects here -- the Bloch-Kato norm residue isomorphism, the campaign's C1, and a third -- and they are NOT the same thing. The naming guard exists because the collision was live.",
+  "status": "PROVED",
+  "verified_how": "the naming-guard commit"
+ }
+}

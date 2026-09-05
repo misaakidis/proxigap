@@ -1,0 +1,42 @@
+{
+ "G.general": {
+  "name": "any code, any domain",
+  "params": {
+   "scope": "unrestricted — any code, any domain, any characteristic"
+  }
+ },
+ "G.prize": {
+  "name": "the prize instance",
+  "note": "CORRECTED 2026-08-20 (SPINE-REVISION 1). An earlier draft of this regime said n = 2^20, kappa = 524288 -- imported from the mu_{2^20} KKH coset family, not from this program's prize instance. R429's pinned dictionary (Z[zeta_256], m = 126) and R424's octave theorem (the undecided band contains exactly one power of two, 256) both give n = 256.",
+  "params": {
+   "allowance": "2^127",
+   "eps_star": "2^-128",
+   "field": "~2^255 (a 255-bit prime)",
+   "kappa": 128,
+   "m": 126,
+   "n": 256,
+   "ring": "Z[zeta_256], v(2) = 128",
+   "rung_a": 2,
+   "s": 130
+  },
+  "parent": "G.rate_half"
+ },
+ "G.rate_half": {
+  "name": "rate 1/2",
+  "params": {
+   "kappa": "n/2",
+   "m": "n/2 - 2",
+   "rho": "1/2"
+  },
+  "parent": "G.smooth"
+ },
+ "G.smooth": {
+  "name": "smooth domain",
+  "params": {
+   "D": "mu_n",
+   "condition": "n | |F^x|",
+   "n": "2^k"
+  },
+  "parent": "G.general"
+ }
+}

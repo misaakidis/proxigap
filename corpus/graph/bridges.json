@@ -1,0 +1,427 @@
+{
+ "B.coding_chemistry.huckel": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "fence": "The identity holds and the CONCLUSION does not: the crystal is NOT aromatic, and no one-body translation-invariant reading survives. Kept so the energy analogy is not re-imported with aromaticity attached.",
+  "provenance": [
+   {
+    "commit": "2388954d",
+    "date": "2026-08-03",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "type": "ANALOGY",
+  "what": "The syndrome equals the Huckel energy of the configuration's graph."
+ },
+ "B.coding_combinatorics.littlewood_offord": {
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "on_proof_path": true,
+  "provenance": [
+   {
+    "commit": "77337724",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND160_20260817.md"
+   }
+  ],
+  "type": "ISOMORPHISM",
+  "what": "Both terminal statements ARE Littlewood-Offord problems; safety is anticoncentration and the crystal is the Erdos/Sperner extremal."
+ },
+ "B.coding_complexity.sos_barrier": {
+  "domains": [
+   "D.coding",
+   "D.complexity"
+  ],
+  "on_proof_path": true,
+  "provenance": [
+   {
+    "commit": "bb5d32d4",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND99_20260816.md"
+   }
+  ],
+  "type": "SPECIALIZATION",
+  "what": "Every condition in the chain has the shape SoS and Polynomial Calculus are proved unable to capture (divisibility)."
+ },
+ "B.coding_dynamics.lorenz": {
+  "domains": [
+   "D.coding",
+   "D.dynamics"
+  ],
+  "fence": "WRONG-BRIDGE. Our map is anti-Lorenz -- lossless with no attractor -- so Lorenz imports NOTHING. R348 also proved the naive mixing form false. The live analogue is the PARAMETER problem, not the dynamics.",
+  "provenance": [
+   {
+    "commit": "727c4273",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND348_20260819.md"
+   }
+  ],
+  "type": "ANALOGY",
+  "what": "The fold resembles a chaotic map, so dissipative-chaos tools should apply."
+ },
+ "B.coding_dynamics.newton": {
+  "domains": [
+   "D.coding",
+   "D.dynamics"
+  ],
+  "provenance": [
+   {
+    "commit": "e3078b02",
+    "date": "2026-08-17",
+    "file": "GEOMETRIC_PRIZE.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "what": "The fold is a Newton map as well as a power map, and the certificate's entire looseness is the escape rate."
+ },
+ "B.coding_dynamics.power_map": {
+  "domains": [
+   "D.coding",
+   "D.dynamics"
+  ],
+  "on_proof_path": true,
+  "provenance": [
+   {
+    "commit": "727c4273",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND348_20260819.md"
+   }
+  ],
+  "type": "ISOMORPHISM",
+  "what": "The fold IS a power map on the domain: full shift, lossless, no attractor."
+ },
+ "B.coding_dynamics.rule60": {
+  "domains": [
+   "D.coding",
+   "D.dynamics"
+  ],
+  "on_proof_path": true,
+  "provenance": [
+   {
+    "commit": "b3a4adc5",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND63_20260815.md"
+   }
+  ],
+  "type": "ISOMORPHISM",
+  "what": "The crystal IS a row of Pascal mod 2 -- the orbit of elementary cellular automaton Rule 60, which is additive as ours must be."
+ },
+ "B.coding_graph.sperner": {
+  "domains": [
+   "D.coding",
+   "D.graph"
+  ],
+  "provenance": [
+   {
+    "commit": "bd2a5e51",
+    "date": "2026-08-19",
+    "file": "GRAPH_PRIZE.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "what": "The free orbit of every cell is its own Sperner layer, putting the census in an extremal-combinatorics frame."
+ },
+ "B.coding_lattice.ntru": {
+  "domains": [
+   "D.coding",
+   "D.lattice"
+  ],
+  "fence": "WRONG-BRIDGE. Ours is a rank-1 ideal, NTRU a rank-2 module, so overstretched-NTRU attacks and CDPR-style subexponential ideal-SVP do NOT transfer. Recorded so the resemblance is not re-used.",
+  "provenance": [
+   {
+    "anchor": "neither overstretched-NTRU attacks nor",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "type": "ANALOGY",
+  "what": "TIV resembles NTRU — a short vector in a ring — and it is not one."
+ },
+ "B.coding_lattice.same_condition": {
+  "domains": [
+   "D.coding",
+   "D.lattice"
+  ],
+  "provenance": [
+   {
+    "anchor": "**Same condition**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "what": "FRI needs n | p-1; SWIFFT needs q = 1 mod 2n. The SAME condition — which is why proximity at capacity and lattice cryptography meet at all."
+ },
+ "B.coding_lattice.tiv_is_ringsis": {
+  "domains": [
+   "D.coding",
+   "D.lattice"
+  ],
+  "on_proof_path": true,
+  "provenance": [
+   {
+    "anchor": "**It is Ring-SIS, not NTRU.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "type": "ISOMORPHISM",
+  "what": "The program's whole characteristic-p dependence IS one Ring-SIS instance: a short element of a rank-1 ideal of determinant p."
+ },
+ "B.coding_padic.fold_is_the_tree": {
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "on_proof_path": true,
+  "provenance": [
+   {
+    "anchor": "**Merkle readout [P].**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "type": "ISOMORPHISM",
+  "what": "The tree FRI folds along IS the q-adic tree: the q-adic expansion of a certificate is the Merkle path of its configuration, read root-first. Tree depth and digit depth are one coordinate."
+ },
+ "B.coding_physics.crystal": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "fence": "VOCABULARY ONLY. The term is barred from theorem hypotheses -- there are zero occurrences of 'crystal' anywhere in the Lean development. Keep it as a table of contents and a fence against metaphor; never argue from it.",
+  "provenance": [
+   {
+    "commit": "c062174a",
+    "date": "2026-08-19",
+    "file": "THE_ADDRESS_ROWS.md"
+   }
+  ],
+  "type": "ANALOGY",
+  "what": "The configuration read as a crystal: species, orders, partition functions, Bragg peaks, forbidden symmetries."
+ },
+ "B.coding_physics.crystallography": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "provenance": [
+   {
+    "commit": "a8f407c8",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND43_20260815.md"
+   }
+  ],
+  "type": "SPECIALIZATION",
+  "what": "Systematic absences, extinction groups and Wilson statistics translate exactly onto band vanishing -- and the translated upper bound IS Johnson."
+ },
+ "B.coding_physics.desitter": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "fence": "FENCED RHYME, by the round's own verdict. Only the RATE survives; the delta = 0 leg was demoted because the two deltas are different objects. Kept so the resemblance is not re-imported whole.",
+  "provenance": [
+   {
+    "commit": "d4186d7f",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "type": "ANALOGY",
+  "what": "A de Sitter triple identity appeared to match the tower."
+ },
+ "B.coding_physics.grem": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "provenance": [
+   {
+    "commit": "85a1b711",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND60_20260815.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "what": "REM is the random domain and GREM the smooth one, with the fold tower as the hierarchy; the residual sits in the FROZEN phase."
+ },
+ "B.coding_physics.holography": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "fence": "WRONG-BRIDGE. q log2 p = n exactly, so the relation is CAPACITY and not an AREA LAW, and the Bruhat-Tits tree has the wrong boundary. R69 ran it and killed it.",
+  "provenance": [
+   {
+    "commit": "eab89c08",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND69_20260815.md"
+   }
+  ],
+  "type": "ANALOGY",
+  "what": "The tower resembles a holographic bulk with the domain as its boundary."
+ },
+ "B.coding_physics.lee_yang": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "provenance": [
+   {
+    "commit": "d3083dd5",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND284_20260818.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "what": "The disappearance of signs at x = 1/2 is a Lee-Yang transition; the half-orbit is a quasicrystal's modular shadow."
+ },
+ "B.coding_physics.rem": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "provenance": [
+   {
+    "commit": "e81a4595",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND138_20260816.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "what": "The residual is a FROZEN Random Energy Model: the extremal is a condensate, not a typical configuration, which is why averaging arguments miss it."
+ },
+ "B.coding_physics.resonances": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "provenance": [
+   {
+    "commit": "cce5d524",
+    "date": "2026-07-27",
+    "file": "notes/THE_PHYSICS_IT_IS.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "what": "Conj:SA is paucity of 3-to-3 resonances for free particles with quadratic dispersion."
+ },
+ "B.coding_physics.tensor_network": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "on_proof_path": true,
+  "provenance": [
+   {
+    "commit": "60f4beff",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "type": "ISOMORPHISM",
+  "what": "The fold tower is a TREE tensor network (TTN); the absence of disentanglers is what makes the banked C(k) flat."
+ },
+ "B.coding_physics.toe": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "fence": "DISMANTLED BY ITS OWN AUDIT. No fermions, no 137, no load-bearing validation row, mirror symmetry dead twice, Langlands spent. The pieces that survived are banked as MATHEMATICS, not as physics: symplectic reduction, the v_2 filtration, the ramification-depth shell, the adelic prohibition.",
+  "provenance": [
+   {
+    "commit": "7a857b87",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "type": "ANALOGY",
+  "what": "The domain read as a complete physical theory -- particles, gravity, Lorentz structure, instantons, branes, cosmological constants."
+ },
+ "B.coding_quantum.fri_is_qft": {
+  "domains": [
+   "D.coding",
+   "D.quantum"
+  ],
+  "fence": "EXPLORATORY. The reading is exact enough to compute bond dimensions, but the divergence it opened returned one channel and a mis-aimed flagship (K.quantum.divergence_returned_almost_nothing). Not a proof route.",
+  "provenance": [
+   {
+    "commit": "9eabf80d",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND306_20260818.md"
+   }
+  ],
+  "type": "ANALOGY",
+  "what": "The code is a one-qubit projector and FRI is the de-entangled QFT."
+ },
+ "B.coding_signal.aliasing": {
+  "domains": [
+   "D.coding",
+   "D.signal"
+  ],
+  "provenance": [
+   {
+    "commit": "ffd1846d",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_sampling_reading.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "what": "Mutual coherence is zero and Nyquist is exact, so an arithmetic accident is ALIASING rather than noise -- and accidents read as undetected errors."
+ },
+ "B.coding_signal.rip": {
+  "domains": [
+   "D.coding",
+   "D.signal"
+  ],
+  "fence": "WRONG AXIS. JL and RIP constrain the geometry of the measurement matrix; the difficulty here is arithmetic, on an axis they do not address. Ruled out explicitly rather than left as a plausible import.",
+  "provenance": [
+   {
+    "commit": "f3e96eb7",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_sparse_recovery_axis.md"
+   }
+  ],
+  "type": "ANALOGY",
+  "what": "Sparse recovery (JL / RIP) should bound the sparse arithmetic object."
+ },
+ "B.cyclotomic_dynamics.equidistribution": {
+  "domains": [
+   "D.cyclotomic",
+   "D.dynamics"
+  ],
+  "provenance": [
+   {
+    "commit": "5b3bc1bb",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND221_20260817.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "what": "Both completions of the Siegel-unit group are the Chambert-Loir adelic equidistribution setting, so the arithmetic chain terminates in a dynamical statement."
+ },
+ "B.lattice_factoring.nfs": {
+  "domains": [
+   "D.lattice",
+   "D.complexity"
+  ],
+  "provenance": [
+   {
+    "commit": "0b45ce8b",
+    "date": "2026-08-18",
+    "file": "FACTORING_ADJUSTED.md"
+   }
+  ],
+  "type": "ISOMORPHISM",
+  "what": "The seam's lattice IS the NFS polynomial-selection lattice -- the adjustment for factoring is exact, not an analogy."
+ }
+}

@@ -1,0 +1,654 @@
+{
+ "M.butterfly": {
+  "area": "digital",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.newton_map"
+   }
+  ],
+  "expr": "the fold is the radix-2 NTT butterfly;  p_r(S) = indicator-hat(r)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "addresses ARE the Fourier spectrum of the configuration's indicator, and the tower is the transform",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "c1f5f4a5",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND376_20260819.md"
+   },
+   {
+    "commit": "6a8ac017",
+    "date": "2026-08-16",
+    "file": "GEOMETRIC_PRIZE.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S": "O.witness",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "376"
+ },
+ "M.carry_formula": {
+  "area": "digital",
+  "expr": "e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "j odd, so m-j is odd and only ODD s survive the convolution. Different pencils are different FIR taps on the same folded signal",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "769537b0",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND427_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   }
+  },
+  "verified_how": "verified symbolically two ways against the independent 426-P route: j=63 gives a single tap, j=61 a prefix sum"
+ },
+ "M.digital_theorem": {
+  "area": "digital",
+  "expr": "e_j(T) = C(m, j) mod q, for EVERY T",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n = 2^k; every domain point is 1 mod q, so every monomial is 1",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "`e_j(T) ≡ \\binom{m}{j} \\pmod{𝔮}`",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   },
+   "m": {
+    "range": "m = n - s",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "seven lines, no computation, no prime, no estimate"
+ },
+ "M.engine": {
+  "area": "digital",
+  "expr": "Ebar_j = sum_r C(m-r, j-r) h_r,  h_r = e_r({phi_c}^{mu_c})",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "over F_2, theta = z/(1+z), phi_c = x^c - 1; squaring is doubling",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "\\bar E_j = \\sum_{r\\ge0}\\binom{m-r}{j-r}\\,h_r",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e_r": "O.e_j",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   },
+   "m": {
+    "range": "m = n - s",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "verified 15000/15000"
+ },
+ "M.even_pencils_empty": {
+  "area": "digital",
+  "expr": "F_j = empty set for every even j",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "2-power smooth domain at rate 1/2, where m = n/2 - 2 = 1...10 in binary, so every even j <= m is a submask",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "the family is **empty for every even `j`.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_j": "O.family",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   }
+  },
+  "verified_how": "verified exhaustively at n=16 and n=32 (471,435,600 configurations)"
+ },
+ "M.exotic_dichotomy": {
+  "area": "digital",
+  "expr": "K(mu_n) has exotics  <=>  n has at least 3 distinct prime factors",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "the kernel of vanishing sums; at n = 2^k there are NO exotics, which is why the 2-power case is the clean one",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "commit": "5db284b0",
+    "date": "2026-08-19",
+    "file": "INFORMATION_CRYSTALS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "any n",
+    "role": "order"
+   }
+  },
+  "verified_how": "356-A gives an explicit line-free construction for every such n; the odd 3-prime case settled at r=105 with a minimal size-14 certificate verified three ways"
+ },
+ "M.fold_halves_the_pencil": {
+  "area": "digital",
+  "expr": "e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "cell-paired configurations only; the pencil index HALVES as the domain folds",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "769537b0",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND427_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "the FRI tower and the pencil address are the same shift register"
+ },
+ "M.fold_is_quotient_schedule": {
+  "area": "digital",
+  "expr": "the fold tower is an exact QUOTIENT SCHEDULE, not a phase transition",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the vacuum never chooses: each level is a quotient taken on schedule, so nothing is spontaneously broken",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "4b653cdb",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "R260 (harith track)"
+ },
+ "M.fold_is_symplectic_reduction": {
+  "area": "digital",
+  "expr": "the fold IS linear symplectic reduction by Z/2, with moment map = frequency parity",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the fold as a group quotient rather than a map choice",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "7da6b700",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/PREDICTIONS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "R59 (Domain track)"
+ },
+ "M.fold_on_exponents_is_nilpotent": {
+  "area": "digital",
+  "expr": "on EXPONENTS the fold is r -> 2r mod n;  at n = 2^m it is nilpotent, topological entropy ZERO, and 2-adically a CONTRACTION",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n = 2^m. Chaotic at other n. Cylinder sets are cosets, and Theorem R-C says the only fold-invariant agreement sets are cylinders",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "THE FOLD IS NILPOTENT",
+    "commit": "24f7220c",
+    "date": "2026-08-15",
+    "file": "experiments/prize_round62_chaos_20260815.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "R62 section 1, note read; entropy tabulated per orbit"
+ },
+ "M.graeffe": {
+  "area": "digital",
+  "expr": "the Pell norm IS the root-squaring (Graeffe) transform",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the descent theorem, computed: M_K = prod of squared roots, so the descent is classical root-squaring rather than a new operation",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "594cf117",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND242_20260818.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T"
+  },
+  "verified_how": "242, computed"
+ },
+ "M.half_adder": {
+  "area": "digital",
+  "expr": "h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "mod 2, squares are Frobenius and w_r^2 = w_{2r}, so the squared factor IS the folded configuration. delta is the sum bit, m' the carry",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "769537b0",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND427_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "h": "O.h_level"
+  },
+  "verified_how": "the odd multiplicities ARE the carry bits"
+ },
+ "M.inverse_set_identity": {
+  "area": "digital",
+  "expr": "e_{m-i}(T) = e_m(T) * e_i(T^{-1})",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "field-free, every T and every i. Families are inversion-invariant with mirrored vanishing bands",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "60ff500d",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND377_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "i": {
+    "range": "0 <= i <= m",
+    "role": "index"
+   }
+  },
+  "verified_how": "377-A, field-free"
+ },
+ "M.kummer_mask": {
+  "area": "digital",
+  "expr": "C(m-r, j-r) odd <=> bits(j-r) & bits(m-j) = empty",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Kummer's theorem; the mask is FIXED, independent of r",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "is odd `\\iff \\mathrm{bits}(j-r)\\cap\\mathrm{bits}(m-j) = ∅`",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   },
+   "m": {
+    "range": "m = n - s",
+    "role": "parameter"
+   },
+   "r": {
+    "range": "r >= 0",
+    "role": "index"
+   }
+  },
+  "verified_how": "Kummer, applied to the engine's weights"
+ },
+ "M.ladder_levels": {
+  "area": "digital",
+  "expr": "e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "level-uniformity down the fold tower, DERIVED by evaluating the mask at eta of order 2^a < n. Rung 1 is 416-A; rung 2 is 418-E; rungs 3..k-1 untouched",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "commit": "dc98856e",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   },
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "the exact lemma the opening audit was told to hunt for"
+ },
+ "M.lucas_criterion": {
+  "area": "digital",
+  "expr": "C(m, j) odd <=> bits(j) subset of bits(m)",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "any m, j (Lucas' theorem mod 2)",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "is odd exactly when `\\mathrm{bits}(j) ⊆ \\mathrm{bits}(m)`",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   },
+   "m": {
+    "range": "m = n - s",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "classical (Lucas / the Sierpinski pattern)"
+ },
+ "M.newton_flat_face": {
+  "area": "digital",
+  "expr": "defect 4 collapses to a quadratic; roots of unity live on the flat face of the Newton polygon",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the Newton-polygon reading of the defect ladder",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "0c91cdbb",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_newton_polygon.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "the Newton polygon round"
+ },
+ "M.one_surviving_term": {
+  "area": "digital",
+  "expr": "e_63(T) = +- h_63(T) mod 2 at the prize instance",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "m = 126, j = 63, m - j = 63 = 2^6 - 1, so Kummer's subcube has exactly one element and every other term is deleted by an even coefficient",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "dc98856e",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "h": "O.h_level"
+  },
+  "verified_how": "the pencil with the largest mask popcount has the fewest terms — hardest by census is simplest by expansion"
+ },
+ "M.ord_u": {
+  "area": "digital",
+  "expr": "ord_u(x^c - 1) = lowbit(c)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the u-adic order of a domain difference reads the address's low bit",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "\\mathrm{ord}_u(x^c − 1) = \\mathrm{lowbit}(c)",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c": {
+    "range": "c in Z/(n/2)",
+    "role": "address"
+   }
+  },
+  "verified_how": "verified"
+ },
+ "M.peeling": {
+  "area": "digital",
+  "expr": "e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "X the antipodal pairs, F the pair-free core; fibres EVERY family over its pair-free cores",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "85026ce2",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND369_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   }
+  },
+  "verified_how": "369"
+ },
+ "M.radical_law": {
+  "area": "digital",
+  "expr": "K(mu_n) = K(mu_rad)^{n/rad}",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "every n; rad = the squarefree radical. Proved by a Galois degree count",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "6e60f7af",
+    "date": "2026-08-19",
+    "file": "INFORMATION_CRYSTALS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "K": "O.K_kernel",
+   "n": {
+    "range": "any n",
+    "role": "order"
+   }
+  },
+  "verified_how": "352-A; enumerator form verified on 13 orders"
+ },
+ "M.reciprocity": {
+  "area": "digital",
+  "expr": "e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "every j and every configuration; the inverse-set identity applied to T itself, using T^{-1} = conj(T). Since m = 2 mod 4 it preserves the mod-4 class",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "d56ea833",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND419_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_j": "O.family",
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   }
+  },
+  "verified_how": "one line; confirmed exactly by the n=32 ledger: |F_1| = |F_13| = 11440, |F_3| = |F_11| = 28048, |F_5| = |F_9| = 11440, j=7 self-paired"
+ },
+ "M.rule_60": {
+  "area": "digital",
+  "expr": "Rule 60: a_i' = a_i XOR a_{i-1}  =  multiplication by (1+x), NILPOTENT of index exactly n;  the crystal is 1_{mu_d} = (1+x)^{n - n/d}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n = 2^k. Rule 90 = x^{-1}(1+x)^2 is Rule 60 SQUARED, with nilpotency n/2. Our automaton must be ADDITIVE -- only 8 of the 256 elementary rules are -- which is why Rule 30 is the wrong picture",
+  "kind": "IDENTITY",
+  "payoff": "an exact closed form for the crystal indicator, and the nilpotency index that fixes the tower's depth",
+  "provenance": [
+   {
+    "anchor": "the crystal is a row of Pascal mod 2",
+    "commit": "b3a4adc5",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND63_20260815.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "crystal": "O.crystal",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "nilpotency verified n = 4..512, all pass; the crystal identity 1_{mu_d} = (1+x)^{n-n/d} verified 27/27"
+ }
+}

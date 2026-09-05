@@ -1,0 +1,263 @@
+{
+ "K.physics.crystallography_reaches_johnson_and_stops": {
+  "concepts": [
+   "C.crystallography",
+   "C.gram_convexity"
+  ],
+  "domains": [
+   "D.physics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.coding_physics.crystallography"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "bfc20210",
+  "object": "O.delta_star",
+  "payoff": "prices an entire discipline's toolkit against the problem, with a number",
+  "provenance": [
+   {
+    "commit": "a8f407c8",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND43_20260815.md"
+   },
+   {
+    "commit": "e68e84b5",
+    "date": "2026-08-03",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "TERMINAL",
+  "statement": "The crystallographic transfer is exact and it terminates at Johnson: crystallography's own upper bound IS the Johnson bound, and its four techniques come back three saturated and one needing an input the domain does not supply.",
+  "status": "PROVED",
+  "verified_how": "43; R49 prices the four techniques, R56 records crystallography's own verdict that absences are not enough",
+  "why_closed": "TRUE, and a genuinely useful translation -- the discipline that already solves 'infer structure from which reflections vanish' was worth asking. It reaches Johnson and no further, which is exactly where the archimedean place is exhausted. Cite it; never expect capacity from it."
+ },
+ "K.physics.signs_vanish_at_a_lee_yang_point": {
+  "concepts": [
+   "C.lee_yang",
+   "C.information_crystal"
+  ],
+  "domains": [
+   "D.physics",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.coding_physics.lee_yang"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "explains why the half is the extremal point rather than an arbitrary choice",
+  "provenance": [
+   {
+    "commit": "d3083dd5",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND284_20260818.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The signs disappear exactly at x = 1/2, which is a Lee-Yang transition, and the campaign's weight q = 0.5 sits on it. The half-orbit is a quasicrystal's modular shadow.",
+  "status": "DERIV",
+  "verified_how": "284-285, analytic"
+ },
+ "K.physics.sporadics_are_stealthy_hyperuniform_not_quasicrystals": {
+  "concepts": [
+   "C.hyperuniformity"
+  ],
+  "domains": [
+   "D.physics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "7159e3c5",
+      "date": "2026-08-15",
+      "file": "notes/PRIZE_PROOF_ROUND34_20260815.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.crystal_count"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "a corrected cross-domain identification, with the wrong one named",
+  "provenance": [
+   {
+    "commit": "7159e3c5",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND34_20260815.md"
+   },
+   {
+    "commit": "8111fca4",
+    "date": "2026-07-23",
+    "file": "notes/physical_crystal_of_the_domain.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The sporadics are stealthy hyperuniform glasses, not quasicrystals: the cut-and-project route is closed and the Barlow reading was run and killed.",
+  "status": "PROVED",
+  "verified_how": "34, correcting 33's quasicrystal identification in the next round"
+ },
+ "K.physics.the_absence_of_boosts_is_a_theorem": {
+  "concepts": [
+   "C.ultrametric",
+   "C.toe_transfer"
+  ],
+  "domains": [
+   "D.physics",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.domain"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.domain",
+  "payoff": "an absence with a proof, which is the only kind worth recording",
+  "provenance": [
+   {
+    "commit": "5280bca1",
+    "date": "2026-07-30",
+    "file": "Proxigap/Domain/PREDICTIONS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "There are no boosts, and this is a theorem rather than a poverty of the model: the ultrametric's isometry group simply has none.",
+  "status": "PROVED",
+  "verified_how": "R62 (Domain track)"
+ },
+ "K.physics.the_toe_dictionary_has_no_referents": {
+  "concepts": [
+   "C.toe_transfer"
+  ],
+  "domains": [
+   "D.physics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.coding_physics.toe"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "7a857b8",
+  "object": "O.domain",
+  "payoff": "stops the physical reading being rebuilt; the surviving pieces are named",
+  "provenance": [
+   {
+    "commit": "7a857b87",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "TERMINAL",
+  "statement": "The physics-dictionary transfer audits itself to nearly nothing: the particle table has no fermions, there is no 137 and none should exist, mirror symmetry dies twice, Langlands is GL(1) and already spent, and the validation table has NO load-bearing row -- flatness is a fit or a tautology.",
+  "status": "PROVED",
+  "verified_how": "the track's own adjudications: R50 (no fermions), R54 (no load-bearing row), R41 (mirror symmetry dies twice), R45 (Langlands spent), the alpha verdict",
+  "why_closed": "an unusually honest negative: the programme built the dictionary and then dismantled it row by row, keeping only what survived audit. What DID survive is banked separately as mathematics (symplectic reduction, the v_2 filtration, the ramification depth, the adelic prohibition) -- so the era's value is its identities, not its dictionary."
+ },
+ "K.physics.tower_is_a_ttn_not_a_mera": {
+  "concepts": [
+   "C.tensor_network"
+  ],
+  "domains": [
+   "D.physics",
+   "D.quantum",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.coding_physics.tensor_network"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.domain",
+  "payoff": "fixes which physical picture the tower actually is, and demotes three that it is not",
+  "provenance": [
+   {
+    "commit": "60f4beff",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   },
+   {
+    "commit": "810ea0cd",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/DEEP.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The tower is a tree tensor network, not a MERA, and the missing disentanglers explain the banked flatness. The de Sitter triple identity keeps only its rate, with the rest demoted to a fenced rhyme.",
+  "status": "PROVED",
+  "verified_how": "R263 (harith track); R259 demotes the de Sitter reading, R262 finds exactly one spent loop in the LQG inventory, R276 refuses the holography name outright"
+ },
+ "K.physics.universality_class_is_grem": {
+  "concepts": [
+   "C.grem",
+   "C.rem"
+  ],
+  "domains": [
+   "D.physics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.coding_physics.grem"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "says why averaging arguments miss the extremal, in one word: condensation",
+  "provenance": [
+   {
+    "commit": "85a1b711",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND60_20260815.md"
+   },
+   {
+    "commit": "fd2af4b9",
+    "date": "2026-07-19",
+    "file": "experiments/condensate_exact_formula.py"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The universality class is settled by the fold: REM is the random domain, GREM the smooth one with the fold tower as its hierarchy. The residual is a FROZEN model, so its extremal is a condensate rather than a typical configuration.",
+  "status": "PROVED",
+  "verified_how": "60; 138 identifies the frozen phase"
+ }
+}

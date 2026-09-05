@@ -1,0 +1,64 @@
+{
+ "_comment": "The cursor. A resuming session reads corpus/PLAN.md IN FULL, then this file, then the tail of LOG.md, then the four registries.",
+ "mode": "incremental",
+ "backfill": {
+  "_comment": "COMPLETE. Walked HEAD -> genesis in 19 batches, newest first, so every correction was read before the thing it corrects. cursor == target == genesis.",
+  "started_from_head": "bdd0790",
+  "cursor": "d083cd1",
+  "target": "d083cd1",
+  "commits_total": 3669,
+  "commits_processed": 3669,
+  "commits_remaining": 0,
+  "completed": true
+ },
+ "incremental": {
+  "_comment": "ACTIVE MODE. The backfill is done, so the corpus holds all history. New commits land on top of it and are processed FORWARD, oldest-first, from `watermark` to the new HEAD, advancing the watermark. Forward is correct here precisely because the history is already banked: a new commit that retracts something applies the retraction to a node that already exists. Do NOT process new commits backwards.",
+  "watermark": "bdd0790",
+  "watermark_date": "2026-08-20"
+ },
+ "phase": "3-sweeps",
+ "batch": 20,
+ "batch_size_ceiling": {
+  "commits": 25,
+  "substantive_notes": 8
+ },
+ "next_coherence_sweep_after_batch": 10,
+ "checkpoint_after_batch": "PASSED at batch 10 — see LOG.md",
+ "counts": {
+  "claims": 91,
+  "formulas": 133,
+  "steps": 64,
+  "objects": 27,
+  "concepts": 78,
+  "domains": 11,
+  "regimes": 4,
+  "bridges": 27,
+  "questions": 3,
+  "literature": 14,
+  "quarantined": 2,
+  "closed": 20
+ },
+ "saturation": {
+  "new_claims_last_batch": 3,
+  "consecutive_dry_batches": 0,
+  "note": "no dry batch ever occurred -- every one of the 19 batches yielded claims or closures"
+ },
+ "open_contradictions": [
+  "fold entropy: nilpotent (R62) vs full shift (R348) — quarantined, batch 11",
+  "round-number collision: prize track and harith track both number R254-289 — reading warning, batch 14"
+ ],
+ "deferred": [
+  {
+   "what": "the three derivations of the answer point (linear geometry, tree, spectrum)",
+   "action": "enter as independent steps once the notes behind LANDING_DIGITAL section 2 are reached"
+  },
+  {
+   "what": "R405, R408, R410, R411, R413 have empty commit bodies — mined from subjects only",
+   "action": "upgrade read_depth to NOTE if anything resting on them becomes load-bearing"
+  },
+  {
+   "what": "R425-D's superseded dirt figure: R386 CLOSED (M.dirt_demand_26_4)",
+   "action": "R400 (2^109.47) and R412 (2^111.1) still to close against M.crystal_count when reached"
+  }
+ ]
+}

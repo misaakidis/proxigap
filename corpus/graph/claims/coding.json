@@ -1,0 +1,2049 @@
+{
+ "K.census.the_maximum_sits_on_the_condensate": {
+  "concepts": [
+   "C.condensate",
+   "C.rem"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "commit": "fd2af4b9",
+      "date": "2026-07-19",
+      "file": "experiments/condensate_exact_formula.py"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.condensate_is_coset_count"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.condensate",
+  "payoff": "the earliest form of the finding that runs through the whole programme -- the extremal is a condensate, so averaging misses it",
+  "provenance": [
+   {
+    "commit": "fd2af4b9",
+    "date": "2026-07-19",
+    "file": "experiments/condensate_exact_formula.py"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The maximum is not in the bulk: X(z=0) is exactly the mu_{d0}-coset count and it IS Lambda_max, with the gas maximum staying below the condensate as s grows.",
+  "status": "PROVED",
+  "verified_how": "measured across the moment ladder r = 2..5; the tail is suppressed more than the variance, and a 'heavy tail' reading was RETRACTED when direct measurement showed under-dispersion"
+ },
+ "K.census.the_self_averaging_programme_corrected_itself_repeatedly": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.Exc"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.Exc",
+  "payoff": "the reading instruction for this era, and the reason v1's rows from it could not be trusted without re-attestation",
+  "provenance": [
+   {
+    "commit": "38581b66",
+    "date": "2026-07-27",
+    "file": "COORDINATION.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The self-averaging programme runs on self-correction: a claimed sup/mean was computed against the wrong divisor, an off-diagonal half was circular, a proposed salvage was refuted by its own run, and the clustering bound closed with a proof that went the OTHER way.",
+  "status": "PROVED",
+  "verified_how": "b9a71dd (divided by the floor, not the mean), 38581b6 (off-diagonal circular), 0378066 (own salvage refuted by the run), 8218038 (clustering bound closes against its own direction)"
+ },
+ "K.coding.T4_holds_for_almost_every_prime": {
+  "concepts": [
+   "C.markov_prime_counting"
+  ],
+  "domains": [
+   "D.coding",
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.the_prize_intends_reading_A",
+    "under": "reading A is WHY this is TERMINAL: the prize asks about a GIVEN field, so an almost-every-prime statement is true and insufficient"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "killed_by": "bfc20210",
+  "object": "O.N_0",
+  "provenance": [
+   {
+    "commit": "88bb450d",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND385_20260819.md"
+   },
+   {
+    "commit": "6bef1bea",
+    "date": "2026-08-16",
+    "file": "THE_ANSWERS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "TERMINAL",
+  "statement": "T4 for the dyadic pencil holds at every admissible prime outside an explicit set of at most 2^182.5 primes, a density of 2^-58.",
+  "status": "PROVED",
+  "verified_how": "386-D, by per-size Markov with budgets proportional to C(128,f)2^f",
+  "why_closed": "TRUE and verified, but it leads nowhere for the question actually asked. The prize intends reading A -- a GIVEN field (K.coding.the_prize_intends_reading_A) -- and LANDING_DIGITAL retires prime-counting Markov arguments outright: they say NOTHING about a NAMED prime. Cite it freely as a density result; never build the safety argument on it."
+ },
+ "K.coding.antipodal_pencil_is_not_extremal": {
+  "concepts": [
+   "C.monomial_pencil",
+   "C.cell_closed"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "commit": "5acfd58d",
+      "date": "2026-08-19",
+      "file": "notes/PRIZE_PROOF_ROUND362_20260819.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.crystal_count"
+   },
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "5acfd58d",
+      "date": "2026-08-19",
+      "file": "notes/PRIZE_PROOF_ROUND362_20260819.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.ladder_count",
+    "under": "the ladder count is EXACT and stays live -- what this narrows is its ROLE: it is the antipodal pencil's count, not the census maximum"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "2414153",
+    "file": "",
+    "kind": "COMPUTATION",
+    "measures": "the census extremal over monomial pencils, against the antipodal image",
+    "null": "the antipodal (ladder) count (3^{n/4}-1)/2",
+    "scale": "n = 32; small-p background 480 vs predicted 471",
+    "verdict": "the antipodal image is exactly 3280 = (3^8-1)/2 as predicted, but middle-e monomial pencils exceed it -- so the ladder is not the maximum"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "this is the overturning that made the census the CRYSTAL rather than the LADDER, and it is why the margin fell from ~17.5 bits to ~2.4",
+  "provenance": [
+   {
+    "commit": "5acfd58d",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND362_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The antipodal pencil is NOT the census extremal: monomial pencils reading the middle symmetric function of the complement beat it, and the middle-e family is the domain's other n involutions.",
+  "status": "MEASURED",
+  "verified_how": "measured over monomial pencils; the n=32 run landed at 480 against a predicted 471, validating the closed form for the true antipodal image 3280 = (3^8-1)/2"
+ },
+ "K.coding.attack_finished": {
+  "concepts": [
+   "C.correlated_agreement"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "provenance": [
+   {
+    "anchor": "**The attack side is finished**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "commit": "3fd5a82f",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND389_20260819.md"
+   },
+   {
+    "commit": "05b7525c",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND372_20260819.md"
+   },
+   {
+    "commit": "29b9c966",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND317_20260818.md"
+   },
+   {
+    "commit": "e00a1533",
+    "date": "2026-08-14",
+    "file": "notes/PRIZE_PROOF_ROUND1_20260814.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The attack side is finished: explicit words realise radius (n-kappa-1)/n at every rate, so capacity <= delta* unconditionally for every admissible field. What remains is the safety side at delta*.",
+  "states": "M.answer_point",
+  "status": "PROVED",
+  "verified_how": "explicit construction, every rate"
+ },
+ "K.coding.bound_is_domain_invariant": {
+  "concepts": [
+   "C.total_ramification"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "a14df528",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND422_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.census_factorization"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "provenance": [
+   {
+    "commit": "a14df528",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND422_20260820.md"
+   },
+   {
+    "commit": "51e0b0d9",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND405_20260820.md"
+   },
+   {
+    "commit": "25a1129e",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND388_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The bound is a domain invariant but the safety is not: #bad gamma <= C(n/2, kappa/2+1) contains only (n, kappa) and no field data, yet the comparison against eps*|F| is archimedean. The object is produced entirely by q; infinity only measures it.",
+  "status": "PROVED",
+  "verified_how": "a dependency audit of every input to the chain"
+ },
+ "K.coding.census_target_is_crystal": {
+  "concepts": [
+   "C.cell_closed"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "anchor": "**So the census target is the crystal.**",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.crystal_count"
+   },
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "anchor": "overstates the margin by",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.D_ratio"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "bfc20210",
+    "file": "LANDING_DIGITAL.md",
+    "kind": "COMPUTATION",
+    "measures": "max_j |Phi(F_j)|, the census extremal over pencils",
+    "null": "the crystal C(n/2, n/4-1) — and, as the rival null, the ladder (3^{n/4}-1)/2",
+    "scale": "n = 12, 16, 20, 24, 28, 32",
+    "verdict": "-0.21, -0.49, -0.18, +0.61, +0.13, +0.475 bits over the crystal with NO trend; against the ladder the same data climbs as log2 D. At n=32 the max is 15900 vs crystal 11440, ladder 3280."
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "honest margin at n=256 is ~2.4 bits",
+  "provenance": [
+   {
+    "anchor": "**So the census target is the crystal.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "commit": "9081877f",
+    "date": "2026-08-20",
+    "file": "notes/AUDIT_DOMAIN_AND_IDEAL_PROPERTIES_20260820.md"
+   },
+   {
+    "commit": "71898c9b",
+    "date": "2026-08-19",
+    "file": "SYNTHESIS_SESSION_357_363_20260819.md"
+   },
+   {
+    "commit": "5d11286d",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND400_20260820.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The census target is the crystal, not the ladder: the measured extremal tracks the crystal with no trend, and using the ladder overstates the margin by log2 D — 23.7 bits at n = 256.",
+  "status": "MEASURED",
+  "verified_how": "measured at n = 12,16,20,24,28,32: -0.21 to +0.61 bits over the crystal, no trend; against the ladder the same data climbs as log2 D"
+ },
+ "K.coding.combinatorial_packing_route_is_dead": {
+  "concepts": [
+   "C.sphere_packing",
+   "C.delsarte_lp"
+  ],
+  "domains": [
+   "D.coding",
+   "D.graph"
+  ],
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "commit": "f57d4b51",
+      "date": "2026-08-18",
+      "file": "SHAPES_OF_THE_PRIZE.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.counting_vacuous"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "killed_by": "bfc20210",
+  "object": "O.crystal",
+  "payoff": "closes roughly forty rounds of sphere-packing work with a number",
+  "provenance": [
+   {
+    "commit": "f57d4b51",
+    "date": "2026-08-18",
+    "file": "SHAPES_OF_THE_PRIZE.md"
+   },
+   {
+    "commit": "294a1127",
+    "date": "2026-08-17",
+    "file": "GEOMETRIC_PRIZE.md"
+   },
+   {
+    "commit": "0eb19053",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND114_20260816.md"
+   },
+   {
+    "commit": "7eb72efa",
+    "date": "2026-08-14",
+    "file": "notes/AFFINE_COLLAPSE_20260814.md"
+   },
+   {
+    "commit": "205f7d49",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_binary_reading.md"
+   },
+   {
+    "commit": "f35fb430",
+    "date": "2026-08-03",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "TERMINAL",
+  "statement": "The whole sphere-packing route is dead and provably so: Graham-Sloane pins it to a 3-bit window, leaving it short by 108.6 bits, and the Delsarte LP and SDP hierarchy add nothing -- level-1 SDP IS Delsarte by Schrijver's identity.",
+  "status": "PROVED",
+  "verified_how": "274 for the gap; 271-272 ran the full LP on the signed-Johnson scheme (18 classes, exact orbit decomposition) and the exact clique computation",
+  "why_closed": "TRUE and exhaustively computed -- the LP, the SDP level 1, the clique bound and the Graham-Sloane window all agree -- and it leads nowhere: 108.6 bits short. LANDING_DIGITAL retires design/Fisher/Johnson counting as proved vacuous. Cite it to stop the packing question being reopened; never build on it."
+ },
+ "K.coding.counting_is_vacuous": {
+  "concepts": [
+   "C.second_moment"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.witness",
+  "provenance": [
+   {
+    "anchor": "**Counting agreement sets is vacuous at every rate.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "commit": "3b747b97",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND409_20260820.md"
+   },
+   {
+    "commit": "2d8b3c68",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND270_20260818.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Counting agreement sets is vacuous at every rate: no design-theoretic argument can finish, because the double count a list bound needs is false for every constant rate.",
+  "states": "M.counting_vacuous",
+  "status": "PROVED",
+  "verified_how": "a negative theorem that forces the shape of any proof"
+ },
+ "K.coding.crystal_classified_unconditionally": {
+  "concepts": [
+   "C.cell_closed",
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "commit": "0e20e848",
+      "date": "2026-08-18",
+      "file": "notes/PRIZE_PROOF_ROUND281_20260818.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.crystal_count"
+   },
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "8196f558",
+      "date": "2026-08-17",
+      "file": "notes/PRIZE_PROOF_ROUND205_20260817.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.crystal_fiber_pure"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "the classification the census rests on, with no field input",
+  "provenance": [
+   {
+    "commit": "0e20e848",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND281_20260818.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The crystal is classified unconditionally in two lines, by cancellation rather than averaging, and the two ways the reciprocals cancel ARE the two attack mechanisms.",
+  "status": "PROVED",
+  "verified_how": "281, two lines"
+ },
+ "K.coding.cylinder_gravity_taxonomy_dissolved": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.family"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "bfc20210",
+  "object": "O.family",
+  "provenance": [
+   {
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "statement": "The window / cylinder / gravity / sporadic taxonomy built across rounds 390-400, together with the codeword-routing detour and its per-codeword constants, was dissolved rather than completed.",
+  "status": "DERIV",
+  "verified_how": "LANDING_DIGITAL's explicit omission list, written as a re-founding",
+  "why_closed": "Superseded wholesale by the digital re-founding. Sporadics dissolve into torsion (R405), cylinders are vote cylinders exactly and the gravity stratum dissolves (R398), and every census constant quoted from a retracted input goes with them. Recorded so ~10 rounds of machinery are not re-derived."
+ },
+ "K.coding.deployments_already_price_queries_at_capacity": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "8e5e77a0",
+      "date": "2026-07-23",
+      "file": "notes/fri_deployment_benchmark.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.answer_point"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "names who is affected by the answer, in deployed systems rather than in principle",
+  "provenance": [
+   {
+    "commit": "8e5e77a0",
+    "date": "2026-07-23",
+    "file": "notes/fri_deployment_benchmark.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Every high-performance FRI deployment already prices its queries at capacity, so the capacity question is not academic: the ethSTARK absolute-bit calibration passes its own validation gate in the system's own units.",
+  "status": "PROVED",
+  "verified_how": "the FRI deployment benchmark; Judge A reproduced the spine"
+ },
+ "K.coding.elementary_routes_priced_and_closed": {
+  "concepts": [
+   "C.second_moment"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "commit": "c70ffb04",
+      "date": "2026-08-17",
+      "file": "GEOMETRIC_PRIZE.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.counting_vacuous"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "c70ffb0",
+  "object": "O.crystal",
+  "payoff": "six named routes that do not need re-running",
+  "provenance": [
+   {
+    "commit": "c70ffb04",
+    "date": "2026-08-17",
+    "file": "GEOMETRIC_PRIZE.md"
+   },
+   {
+    "commit": "f8bffae6",
+    "date": "2026-08-15",
+    "file": "notes/SESSION_SYNTHESIS_20260815.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "TERMINAL",
+  "statement": "The elementary routes are priced and closed with exact constants: the log-convexity mechanism, the compression lemma, naive symmetrisation, plurality moments at every order, and the naive fibre tower all fail, most by measurement rather than by argument.",
+  "status": "PROVED",
+  "verified_how": "R165 (compression REFUTED by measurement), R188 (log-convexity REFUTED by measurement), R161 (symmetrisation killed by a rung-1 counterexample), R144-B (plurality moments void at EVERY order), R168 (fibre tower loose by 2910x), R158 (the limit LP INFEASIBLE at n >= 48)",
+  "why_closed": "every one of these is a correct computation and a closed route. Cite to stop them being retried; never build on them."
+ },
+ "K.coding.eps_ca_is_the_pigeonhole": {
+  "concepts": [
+   "C.blindness"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "commit": "dc98856e",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.census_map"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.eps_ca",
+  "payoff": "justifies the whole census campaign as forced rather than chosen",
+  "provenance": [
+   {
+    "commit": "dc98856e",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+   },
+   {
+    "commit": "09ed33c8",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND367_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "eps_ca IS a pigeonhole: two good z with the same agreement set give correlated agreement in two lines, with no size condition, no Johnson and no field size. So the census route is not one strategy among several — it is the pigeonhole, and the census constant is L.",
+  "status": "PROVED",
+  "verified_how": "two lines"
+ },
+ "K.coding.false_at_n512": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "at `n = 512` the antipodal pencil alone already exceeds the allowance",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.ladder_count"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.ladder",
+  "provenance": [
+   {
+    "anchor": "at `n = 512` the antipodal pencil alone already exceeds the allowance",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "At n = 512 the antipodal pencil alone already exceeds the allowance, so safety at (n-kappa-2)/n is outright false there.",
+  "status": "PROVED",
+  "verified_how": "the ladder count against eps*|F| ~ 2^127"
+ },
+ "K.coding.gamma_is_gauge_on_words_and_a_dial_on_configurations": {
+  "concepts": [
+   "C.gauge_vs_dial"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.line"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "26bd453",
+    "file": "",
+    "kind": "COMPUTATION",
+    "measures": "gamma-invariance across words and configurations",
+    "null": "full invariance (gamma unobservable everywhere)",
+    "scale": "the gamma-invariance sweep",
+    "verdict": "MIXED -- invariant on words, controlling on configurations"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "provenance": [
+   {
+    "commit": "5e98d775",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The challenge parameter gamma is gauge on words -- unobservable -- and a dial on configurations. The mixture IS the finding, not a defect in the measurement.",
+  "status": "MEASURED",
+  "verified_how": "R277 (harith track), a mixed sweep"
+ },
+ "K.coding.gate_chain_refounded_digitally": {
+  "concepts": [
+   "C.siegel_units"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.keystone"
+   },
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "5d11286d",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND400_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.crystal_fiber_pure"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "5d11286",
+  "object": "O.dichotomy",
+  "payoff": "resolves what an entire analytic era is worth: its identities, not its architecture",
+  "provenance": [
+   {
+    "commit": "5d11286d",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND400_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "SUPERSEDED",
+  "statement": "The gate chain's obligations were not carried forward but RE-FOUNDED: R417 re-derives the Keystone digitally as K1+K2 and corrects TIV to Ring-SIS/SWIFFT. The chain's self-contained identities survive; its two gates do not.",
+  "status": "PROVED",
+  "superseded_by": "Q.keystone",
+  "verified_how": "R417's merge commit, which adopted LANDING_DIGITAL and re-priced the margins",
+  "why_closed": "Superseded rather than refuted: the analytic machinery of R190-242 was correct enough to survive as identities (M.valuation_is_tree_metric, M.graeffe, M.parseval_bound, M.dispersion_torus, M.crystal_fiber_pure are all LIVE), but its OBLIGATIONS were replaced. The two gates became the digital K1 (count of horizon-passing cell-sets) and K2 (lower bound on rho(C)); the field question became TIV as Ring-SIS."
+ },
+ "K.coding.gate_era_correction_density": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.crystal"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "a rate to expect when reading anything from this range: assume the next round revised it",
+  "provenance": [
+   {
+    "commit": "a9a13354",
+    "date": "2026-08-17",
+    "file": "THE_ANSWERS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The gate-chain rounds correct themselves roughly every third round: a mis-graded threshold, a factor-2 conflation, a void softening, a scope error and a sign-versus-field-condition confusion all inside R210-231.",
+  "status": "DERIV",
+  "verified_how": "R210 (R197's 2^230 mis-graded), R214 (factor-2 conflation), R227 (R218's 32-bit softening VOID), R231 (R228-230 scope), R213 (sign vs field condition)"
+ },
+ "K.coding.infinity_is_exhausted_not_weak": {
+  "concepts": [
+   "C.gram_convexity",
+   "C.second_moment"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "e7b8671d",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND420_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.expected_overlap"
+   },
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "commit": "a14df528",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND422_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.johnson_nonvacuous"
+   },
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "9738b502",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND410_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.spread_lemma"
+   },
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "5d6d9edf",
+      "date": "2026-08-19",
+      "file": "notes/PRIZE_PROOF_ROUND341_20260819.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.elias_edge"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "provenance": [
+   {
+    "commit": "e7b8671d",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND420_20260820.md"
+   },
+   {
+    "commit": "a14df528",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND422_20260820.md"
+   },
+   {
+    "commit": "9738b502",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND410_20260820.md"
+   },
+   {
+    "commit": "f0b6f84e",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND377_20260819.md"
+   },
+   {
+    "commit": "a8f407c8",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND43_20260815.md"
+   },
+   {
+    "commit": "058136ff",
+    "date": "2026-08-03",
+    "file": "corpus/views/ATLAS.md"
+   },
+   {
+    "commit": "3832642c",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/ROUTES.md"
+   },
+   {
+    "commit": "dd3146e6",
+    "date": "2026-07-26",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "At capacity the archimedean place is exhausted, not weak: Johnson and Elias-Bassalygo extract everything infinity contains, they are theorems at rung Theta(n) while capacity sits at a = 2, and their square root is the price of a degree-2 statistic. Only q remains.",
+  "status": "PROVED",
+  "verified_how": "explains rather than extends: the classical bounds extract everything the place infinity contains"
+ },
+ "K.coding.keystone_must_be_exact": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "The honest margin there is `≈ 2.4` bits",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.coding.census_target_is_crystal"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.crystal",
+  "provenance": [
+   {
+    "anchor": "the Keystone must be near-exact, not lossy",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "commit": "9081877f",
+    "date": "2026-08-20",
+    "file": "notes/AUDIT_DOMAIN_AND_IDEAL_PROPERTIES_20260820.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The honest margin at n = 256 is about 2.4 bits, so a lossy classification does not suffice: the Keystone must be near-exact.",
+  "status": "DERIV",
+  "verified_how": "follows from the crystal census and the 2^127 allowance"
+ },
+ "K.coding.lossy_keystone_suffices": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.crystal"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "killed_by": "9081877",
+  "object": "O.crystal",
+  "provenance": [
+   {
+    "commit": "9081877f",
+    "date": "2026-08-20",
+    "file": "notes/AUDIT_DOMAIN_AND_IDEAL_PROPERTIES_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "SUPERSEDED",
+  "statement": "There are 26.6 bits of slack at the prize instance, so a lossy Keystone suffices.",
+  "status": "DERIV",
+  "superseded_by": "K.coding.keystone_must_be_exact",
+  "verified_how": "409-D's conclusion, quoted by the AUDIT as its most consequential victim",
+  "why_closed": "AUDIT F1: the slack was computed against the ladder census. Against the crystal the margin is ~2.4 bits and the Keystone must be essentially exact — the opposite operational conclusion."
+ },
+ "K.coding.margin_17_5_bits": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.crystal"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "killed_by": "9081877",
+  "object": "O.crystal",
+  "provenance": [
+   {
+    "commit": "9081877f",
+    "date": "2026-08-20",
+    "file": "notes/AUDIT_DOMAIN_AND_IDEAL_PROPERTIES_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "statement": "The census margin at the prize instance is 17.5 bits.",
+  "status": "DERIV",
+  "verified_how": "quoted from R400 and the write-up",
+  "why_closed": "AUDIT finding F1: the figure was priced against the ANTIPODAL LADDER 2^100.44, which R365-A/C/F identify as the ladder and not the census. Against the measured CRYSTAL 2^124.15 the honest margin is 2.2-2.85 bits. R400's 2^109.47, R412's 2^111.1 and skeleton item 60 carry the same error, 15-24 bits optimistic."
+ },
+ "K.coding.margin_is_a_cliff": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "the census grows with `n`",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.coding.census_target_is_crystal"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "a free falsification test for any candidate safety proof",
+  "provenance": [
+   {
+    "anchor": "Any argument that proves safety *robustly in `n`* is therefore wrong",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A margin of x bits is really a distance in n to a cliff, so any argument proving safety robustly in n is therefore wrong. That is a free correctness test for every candidate proof.",
+  "status": "PROVED",
+  "verified_how": "the census grows with n while the allowance does not"
+ },
+ "K.coding.mca_up_to_capacity_is_disproved": {
+  "concepts": [
+   "C.correlated_agreement"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "commit": "9984582d",
+      "date": "2026-08-14",
+      "file": "notes/LIMIT_DOMAIN_RATES_20260814.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.answer_point"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "the whole programme's starting point: there IS a gap, and the domain is what makes it",
+  "provenance": [
+   {
+    "commit": "9984582d",
+    "date": "2026-08-14",
+    "file": "notes/LIMIT_DOMAIN_RATES_20260814.md"
+   },
+   {
+    "commit": "3695e201",
+    "date": "2026-07-26",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "MCA up to capacity is DISPROVED, and the smooth domain is the mechanism: the unsafe half is proved unconditionally from round 1, and the safe half reduces to a single radius.",
+  "status": "PROVED",
+  "verified_how": "the founding result; R1 proves the unsafe half unconditionally and reduces the safe half to one radius"
+ },
+ "K.coding.moment_method_closed_with_an_exact_criterion": {
+  "concepts": [
+   "C.moment_method",
+   "C.second_moment"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "commit": "673d9802",
+      "date": "2026-08-15",
+      "file": "notes/PRIZE_SYNTHESIS_20260815.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.expected_overlap"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "673d980",
+  "object": "O.witness",
+  "provenance": [
+   {
+    "commit": "673d9802",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_SYNTHESIS_20260815.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "TERMINAL",
+  "statement": "The moment method is closed with an exact criterion (Theorem P-M1), and the conditioned second moment is the same statement -- so the method is shut in both of its forms.",
+  "status": "PROVED",
+  "verified_how": "the 1-14 synthesis; R88 later confirms the conditioned form is the same object",
+  "why_closed": "TRUE and exactly criterioned. Closed in both forms, so it does not need re-deriving; cite the criterion rather than re-running the method."
+ },
+ "K.coding.no_purely_digital_eps_bound": {
+  "concepts": [
+   "C.blindness"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "commit": "dc98856e",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.fri_round_error"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.eps_ca",
+  "payoff": "tells you which half of every bound the digital machinery can supply",
+  "provenance": [
+   {
+    "commit": "dc98856e",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "No purely digital proof of any eps bound exists: Z[zeta_n] at the prime above 2 contains no p, so a digital argument concludes eps <= 1 or eps = 0, and eps = 0 is false. Digital produces the numerator of eps <= L/|F|, never the denominator.",
+  "status": "PROVED",
+  "verified_how": "the blindness lemma"
+ },
+ "K.coding.octave_explains_the_parameters": {
+  "concepts": [
+   "C.entropy_census"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "36d27bc7",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.octave"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.delta_star",
+  "payoff": "explains why the prize's parameters are what they are",
+  "provenance": [
+   {
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "eps* = 2^-128 over a field below 2^256 is exactly the ratio that makes the undecided band one octave wide, hence exactly one undecided dyadic instance. The parameter choice is explained without reference to any prime.",
+  "status": "PROVED",
+  "verified_how": "derived from the octave ratio"
+ },
+ "K.coding.one_object_six_languages": {
+  "concepts": [
+   "C.information_crystal"
+  ],
+  "domains": [
+   "D.coding",
+   "D.physics",
+   "D.lattice",
+   "D.dynamics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.coding_physics.crystal"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "tells you which vocabulary to read a result in, and forbids arguing from the analogy",
+  "provenance": [
+   {
+    "commit": "f895d6fd",
+    "date": "2026-08-19",
+    "file": "HANDOFF_COMPLETE_THE_PROOF.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The program's object admits six equivalent languages -- coding, cyclotomic, p-adic, lattice, physical and dynamical -- and the unification is a table of contents rather than a source of deductions.",
+  "status": "DERIV",
+  "verified_how": "THE_UNIFICATION.md; the code-crystal coda is fenced by its own author as explicit speculation"
+ },
+ "K.coding.one_rung_suffices": {
+  "concepts": [
+   "C.antitonicity"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "3fd5a82f",
+      "date": "2026-08-19",
+      "file": "notes/PRIZE_PROOF_ROUND389_20260819.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.answer_point"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.rung",
+  "payoff": "localises all difficulty and all dirt into one rung -- but cannot dissolve it",
+  "provenance": [
+   {
+    "commit": "3fd5a82f",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND389_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Safety propagates upward from a single rung, so the safety half needs exactly one grid point and every deeper radius is free. The prize reduces to two integers: eps(129) > 2^-128 is done, eps(130) <= 2^-128 is the one remaining grid point.",
+  "states": "M.one_rung",
+  "status": "THM",
+  "verified_how": "machine-checked antitonicity"
+ },
+ "K.coding.pigeonhole_collapse_machine_checked": {
+  "concepts": [
+   "C.correlated_agreement"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "commit": "56e1c317",
+      "date": "2026-08-19",
+      "file": "notes/PRIZE_PROOF_ROUND370_20260819.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.census_map"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.eps_ca",
+  "payoff": "the one part of the chain that is machine-checked",
+  "provenance": [
+   {
+    "commit": "56e1c317",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND370_20260819.md"
+   },
+   {
+    "commit": "d11d0414",
+    "date": "2026-08-19",
+    "file": "terminal-lean/README.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The proximity-gap dichotomy is machine-checked: a close set is either everything or exactly the fibre, so the pigeonhole collapse holds without a size condition.",
+  "status": "THM",
+  "verified_how": "Lean, module Filtration (R370); review round 5 corrected the docstring's '~127-bit pigeonhole room' to 2.3/3.4 bits"
+ },
+ "K.coding.problem_collapses_to_one_point": {
+  "concepts": [
+   "C.entropy_census"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "d98f1006",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.octave"
+   },
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "36d27bc7",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.four_ceilings"
+   },
+   {
+    "kind": "about",
+    "to": "Q.keystone"
+   },
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "d98f1006",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.rung_value"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.delta_star",
+  "payoff": "reduces an open problem to one decidable instance",
+  "provenance": [
+   {
+    "commit": "d98f1006",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The budget equation collapses the open problem to a single instance, (n, rho) = (256, 1/2): everything below is provably clean, everything above provably unsafe, and rungs cannot buy back a dirty prime because the rung is quadratic and worth ~0.02 bits at the answer point.",
+  "status": "DERIV",
+  "verified_how": "from the ceilings and the octave theorem"
+ },
+ "K.coding.prony_rank_conjecture_refuted": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.witness"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "2dc5c56",
+    "file": "",
+    "kind": "COMPUTATION",
+    "measures": "list size against section depth",
+    "null": "the Prony-rank prediction",
+    "scale": "deep linear sections; 1001 agreement sets",
+    "verdict": "same depth, OPPOSITE list size; the sections are degenerate, one codeword"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "863731b",
+  "object": "O.witness",
+  "provenance": [
+   {
+    "commit": "863731bf",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND323_20260818.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "statement": "The Prony-rank conjecture is refuted by its own experiment: at the same section depth the list size goes the opposite way, and deep linear sections are degenerate -- 1001 agreement sets carrying ONE codeword.",
+  "status": "MEASURED",
+  "verified_how": "323, computed; the mechanism is Prony degeneracy",
+  "why_closed": "refuted by the experiment designed to confirm it -- the cleanest kind of closure the campaign produces"
+ },
+ "K.coding.residue_was_renamed_not_eliminated": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.keystone"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.dichotomy",
+  "payoff": "names what is actually left, against what the chain claims to have removed",
+  "provenance": [
+   {
+    "commit": "9081877f",
+    "date": "2026-08-20",
+    "file": "notes/AUDIT_DOMAIN_AND_IDEAL_PROPERTIES_20260820.md"
+   },
+   {
+    "commit": "c683f665",
+    "date": "2026-07-23",
+    "file": "notes/FLAGSHIP_PROOF_LEDGER.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The target architecture — axioms plus Keystone giving a dichotomy with TIV as the only field content — is structurally achieved and honest on the ideal side, but the combinatorial residue was not eliminated: it was renamed 'the Keystone'.",
+  "status": "PROVED",
+  "verified_how": "the AUDIT's read-only verdict over rounds 390-413"
+ },
+ "K.coding.rung2_census_only": {
+  "concepts": [
+   "C.entropy_census"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "36d27bc7",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.census_exponent"
+   },
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "36d27bc7",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.crystal_count"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "stops the census equations being applied outside rung 2",
+  "provenance": [
+   {
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "X is the rung-2 census ONLY: at rung a there are a-1 conditions, not all odd, and above the ceiling the capacity moves to a larger rung whose census the program has never computed. That is exactly why Johnson, a rung-Theta(n) theorem, is untouched.",
+  "status": "PROVED",
+  "verified_how": "a scope caveat stated so the equations are not misused"
+ },
+ "K.coding.rung_is_the_height_of_cell_closure": {
+  "concepts": [
+   "C.fold",
+   "C.ultrametric",
+   "C.cell_closed"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "b67ba50c",
+      "date": "2026-08-19",
+      "file": "notes/PRIZE_PROOF_ROUND366_20260819.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.one_rung"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.rung",
+  "payoff": "fixes the list-vs-MCA offset at exactly one tree level",
+  "provenance": [
+   {
+    "commit": "b67ba50c",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND366_20260819.md"
+   },
+   {
+    "commit": "5d6d9edf",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND341_20260819.md"
+   },
+   {
+    "commit": "e4cbe042",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND277_20260818.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The rung ladder IS the ultrametric tree: the rung is the height of cell-closure and equally the sparsity depth of the syndrome subspace, and the list problem needs one level deeper than MCA.",
+  "status": "PROVED",
+  "verified_how": "R366 and R360, exact 8/8"
+ },
+ "K.coding.second_moment_blind": {
+  "concepts": [
+   "C.second_moment"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.delta_star",
+  "provenance": [
+   {
+    "anchor": "**The second moment is blind at capacity.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The second moment is blind at capacity: Johnson bites only because the code forces overlaps below the random baseline, which happens only below radius 1 - sqrt(rho), and capacity is far above it.",
+  "states": "M.expected_overlap",
+  "status": "PROVED",
+  "verified_how": "a negative theorem"
+ },
+ "K.coding.terminal_chain_machine_checked": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "commit": "323051da",
+      "date": "2026-08-19",
+      "file": "terminal-lean/TerminalLean/Basic.lean"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.one_rung"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.dichotomy",
+  "payoff": "the machine-checked floor under the terminal chain",
+  "provenance": [
+   {
+    "commit": "323051da",
+    "date": "2026-08-19",
+    "file": "terminal-lean/TerminalLean/Basic.lean"
+   },
+   {
+    "commit": "c7aa184c",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain.lean"
+   },
+   {
+    "commit": "bce99294",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain.lean"
+   },
+   {
+    "commit": "f664fd75",
+    "date": "2026-07-15",
+    "file": "Proxigap.lean"
+   },
+   {
+    "commit": "8abf86f7",
+    "date": "2026-07-20",
+    "file": "Proxigap/Char0Assembly.lean"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "A self-contained Lean development covers the terminal chain: the prize definitions, T1-T5, 331-A1, the O1/O2 leaves and their compositions into T1/T2, with the Definition-2.8 bridge proved rather than assumed.",
+  "status": "THM",
+  "verified_how": "terminal-lean, across five review rounds; MuCard/MuSmooth give |mu_256| = 256 and the smoothness witness, Pencil.lean machine-checks T2's engine"
+ },
+ "K.coding.the_fibre_is_a_constant_weight_code": {
+  "concepts": [
+   "C.constant_weight_code",
+   "C.delsarte_lp"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "commit": "c3d4df87",
+      "date": "2026-08-03",
+      "file": "corpus/views/ATLAS.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.delsarte_dual_witnesses"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "the best certified bound the classical toolkit yields, and the reason it stops where Johnson does",
+  "provenance": [
+   {
+    "commit": "058136ff",
+    "date": "2026-08-03",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The one technique that fires: the fibre IS a constant-weight code, so the packing bound IS its Johnson bound -- and the Delsarte improvement on it is a theorem with exact rational dual witnesses at all 98 cells.",
+  "status": "THM",
+  "verified_how": "the crystallography closure's surviving technique; Schrijver's SDP level 1 provably adds nothing, confirmed independently here and again at prize-track R272"
+ },
+ "K.coding.the_prize_intends_reading_A": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.delta_star"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "settles the quantifier the whole programme is answering, and is why almost-every-prime theorems do not finish it",
+  "provenance": [
+   {
+    "commit": "5e830924",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_reading_determined.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Determined from the source: the prize intends reading A -- a GIVEN field, and 'every code' over it. Not a family statement and not an average over fields.",
+  "status": "PROVED",
+  "verified_how": "read from the prize statement itself"
+ },
+ "K.coding.the_two_challenges_are_different_questions": {
+  "concepts": [
+   "C.correlated_agreement"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.delta_star.LD"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "the single most expensive confusion available here -- conflating them costs a factor of 2^128.8 at rate 1/2",
+  "provenance": [
+   {
+    "commit": "65d41199",
+    "date": "2026-08-16",
+    "file": "THE_ANSWERS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The two Grand Challenges have different answers, exactly one rung apart. The list threshold is strictly larger than the MCA capacity, so a bound proved for one does not transfer to the other.",
+  "states": "M.two_challenges_one_rung",
+  "status": "PROVED",
+  "verified_how": "THE_ANSWERS.md, R142; R366 fixes the offset at one tree level"
+ },
+ "K.coding.universal_half_is_linear_geometry": {
+  "concepts": [
+   "C.correlated_agreement"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "cdaaf427",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND408_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.answer_point"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "the shortest statement of the proved half",
+  "provenance": [
+   {
+    "commit": "cdaaf427",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND408_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The whole universal half is one sentence of linear geometry: a syndrome line either lies in a codimension-2 subspace, which IS correlated agreement, or meets almost none of them. delta* is the first codimension a line can miss.",
+  "status": "PROVED",
+  "verified_how": "R408's step back; the incidence condition is one rank-4 quadric and the count is a subset-product in a torus"
+ },
+ "K.method.absence_is_graded_not_binary": {
+  "concepts": [
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.harith"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.harith",
+  "payoff": "the discipline this corpus's REFUTED / TERMINAL / SUPERSEDED / UNVERIFIED split is a coarser version of",
+  "provenance": [
+   {
+    "commit": "4de878c5",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The earlier programme graded absence into ten kinds with attested exemplars -- refuted, not-posable, refused at typing, not invoked, not supplied -- so that 'we do not have it' is never one undifferentiated verdict.",
+  "status": "PROVED",
+  "verified_how": "R261 (harith track) banks the taxonomy closed at ten grades with six discrimination tests"
+ },
+ "K.method.discipline": {
+  "concepts": [
+   "C.second_moment",
+   "C.total_ramification",
+   "C.subtraction",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "Below the Johnson radius, distance beats counting.",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.coding.counting_is_vacuous"
+   },
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "At capacity, only identities do.",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.coding.second_moment_blind"
+   },
+   {
+    "kind": "uses",
+    "to": "C.total_ramification"
+   },
+   {
+    "kind": "uses",
+    "to": "C.ultrametric"
+   },
+   {
+    "kind": "uses",
+    "to": "C.subtraction"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "payoff": "a cheap filter on candidate arguments",
+  "provenance": [
+   {
+    "anchor": "Below the Johnson radius, distance beats counting. At capacity, only identities do.",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "anchor": "**R2 — a claim about a digit must be proved digitally.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "anchor": "**R3 — the metric chooses the method.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "commit": "b22c3564",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND410_20260820.md"
+   },
+   {
+    "commit": "5ca54001",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND280_20260818.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Method: below the Johnson radius distance beats counting, at capacity only identities do; a claim about a digit must be proved digitally, not by shape; and in an ultrametric only differences inform, so subtract and look for a tie.",
+  "status": "DERIV",
+  "verified_how": "the operative consequence of the two negative theorems"
+ },
+ "K.method.every_track_went_through_an_adversarial_judge": {
+  "concepts": [
+   "C.adversarial_judging"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.crystal"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "the strongest self-audit discipline in the repository, and the reason this era's rows need less re-checking than the eras around it",
+  "provenance": [
+   {
+    "commit": "2d9099c4",
+    "date": "2026-07-23",
+    "file": "notes/judge_fri_deployment.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "This era ran each track past an independent judge instructed to referee rather than summarise. All five verdicts came back SOUND-WITH-CORRECTIONS, and each track was then corrected in place with a dated CORRECTION block.",
+  "status": "PROVED",
+  "verified_how": "Judges A-E on the FRI benchmark, the Diamantane note, the transformations survey, the circle transfer and the open-attack bundle; one MAJOR finding (a regime conflation) and errors clustering in the HARSH direction"
+ },
+ "K.method.identities_survive_mechanisms_die": {
+  "concepts": [
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.crystal"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "the single most useful reading rule for this repository, and the empirical case for a corpus whose MATH ledger is fine-grained and whose claim ledger is coarse",
+  "provenance": [
+   {
+    "commit": "e63caa9d",
+    "date": "2026-07-19",
+    "file": "notes/SESSION_2026-07-19_FINDINGS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The programme's own meta-law, stated after a twelve-item retraction ledger: IDENTITIES SURVIVE, MECHANISMS DIE. Exact relations keep their value across reversals; the explanatory stories built on them do not.",
+  "status": "PROVED",
+  "verified_how": "the post-retraction reassessment, written against a full ledger of 12 withdrawn items and the outcomes of four handoff ideas"
+ },
+ "K.programme.state": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.keystone"
+   },
+   {
+    "kind": "about",
+    "to": "Q.tiv"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.delta_star",
+  "provenance": [
+   {
+    "anchor": "**Nothing else is open.**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The attack side is finished and unconditional at every rate; the safety side is reduced to a domain-only characteristic-zero count and one NP lattice question. Nothing else is open, and the prize is not proved.",
+  "status": "DERIV",
+  "verified_how": "the document's own four-line summary"
+ }
+}

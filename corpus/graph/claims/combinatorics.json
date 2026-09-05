@@ -1,0 +1,310 @@
+{
+ "K.census.conj_SA_is_beyond_every_pointwise_bound": {
+  "concepts": [
+   "C.large_values",
+   "C.incidence"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "bounds",
+    "provenance": [
+     {
+      "commit": "9b3a570f",
+      "date": "2026-07-27",
+      "file": "notes/THE_LARGE_VALUES_REFORMULATION.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.sa_incidence"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.SA",
+  "payoff": "says in advance that no pointwise method can close it, which retires a whole class of attempts",
+  "provenance": [
+   {
+    "commit": "9b3a570f",
+    "date": "2026-07-27",
+    "file": "notes/THE_LARGE_VALUES_REFORMULATION.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Conj:SA is a large-values estimate, and the pointwise ceiling n^3 log n is exactly the interval -- so the conjecture lies strictly beyond every pointwise bound. It also has an exact incidence form on a self-dual configuration.",
+  "status": "PROVED",
+  "verified_how": "the layer-cake endpoint, corrected in the same round from n^3 to n^3 log n; the incidence equivalence measured at n = 128, 256"
+ },
+ "K.census.h_max_equals_2_is_false": {
+  "concepts": [],
+  "domains": [
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.h_max"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "9cfe179",
+    "file": "",
+    "kind": "COMPUTATION",
+    "measures": "h_max, the maximum fibre size of phi_z over mu_n",
+    "null": "the standing conjecture h_max = 2 at every n = 2^v",
+    "scale": "a single exhibited witness at n = 1024, p = 1492993 -- exhaustive search was not needed, because one counterexample settles a universal claim",
+    "verdict": "h_max = 3. The universal claim is FALSE."
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.h_max",
+  "payoff": "kills a target the programme moved four separate times; a single witness settles what repeated estimation could not",
+  "provenance": [
+   {
+    "commit": "9cfe1796",
+    "date": "2026-07-27",
+    "file": "COORDINATION.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "h_max = 2 at every n = 2^v is FALSE: h_max = 3 at n = 1024, p = 1492993, with the witness exhibited and verified.",
+  "states": "M.h_max_is_3",
+  "status": "MEASURED",
+  "verified_how": "an explicit witness, not a statistical argument"
+ },
+ "K.combinatorics.416A_is_lam_leung": {
+  "concepts": [
+   "C.vanishing_sums",
+   "C.pair_free"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "commit": "dc98856e",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.even_pencils_empty"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "provenance": [
+   {
+    "commit": "dc98856e",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The even-pencil kill is Lam-Leung: e_j(T) is a sum of C(m,j) roots of unity of order 2^k, and the prime-power structure theorem gives the exact counting identity N_s = N_{s+n/2}. That is pair-free support stated with no q at all.",
+  "status": "PROVED",
+  "verified_how": "the classification of vanishing sums at prime-power order"
+ },
+ "K.combinatorics.cell_paired_is_the_kernel": {
+  "concepts": [
+   "C.pair_free",
+   "C.cell_closed"
+  ],
+  "domains": [
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "commit": "769537b0",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND427_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.fold_halves_the_pencil"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.family",
+  "provenance": [
+   {
+    "commit": "769537b0",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND427_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Cell-paired configurations satisfy the entire odd family automatically at every rung, so they are the trivial de-cohering solutions. Pair-free support is exactly the removal of this kernel — the hypothesis is structural, not a convenience.",
+  "status": "PROVED",
+  "verified_how": "delta = 0 kills every odd s"
+ },
+ "K.combinatorics.crystal_is_the_littlewood_offord_extremal": {
+  "concepts": [
+   "C.littlewood_offord",
+   "C.sperner",
+   "C.sierpinski"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.coding",
+   "D.graph"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "B.coding_combinatorics.littlewood_offord"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "names the extremal problem the census actually is, and its classical solution",
+  "provenance": [
+   {
+    "commit": "77337724",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND160_20260817.md"
+   },
+   {
+    "commit": "9cc6a682",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND107_20260816.md"
+   },
+   {
+    "commit": "b3a4adc5",
+    "date": "2026-08-15",
+    "file": "notes/PRIZE_PROOF_ROUND63_20260815.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Both terminal statements are Littlewood-Offord problems, and the crystal is the Erdos/Sperner extremal: safety IS anticoncentration. The Boolean lattice, the cellular automaton and the Sierpinski curve are one object.",
+  "status": "PROVED",
+  "verified_how": "160 and 183; 186 identifies the three pictures; the measured max/mean collapse runs 2083 -> 4.25"
+ },
+ "K.combinatorics.pinned_converse_falls_in_pieces": {
+  "concepts": [
+   "C.reciprocity",
+   "C.pair_free",
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.pinned_converse"
+   }
+  ],
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "object": "O.family",
+  "payoff": "halves the remaining classification work and closes one case",
+  "provenance": [
+   {
+    "commit": "d56ea833",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND419_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The j = 1 mod 4 converse does not fall whole, it falls in pieces: reciprocity pairs the pencils j <-> m-j as sets and halves the open cases, and a = 2 is then impossible at every pinned pencil.",
+  "states": "M.reciprocity",
+  "status": "PROVED",
+  "verified_how": "reciprocity verified against the n=32 ledger; a=2 replaces R419-C's earlier term-count argument"
+ },
+ "K.combinatorics.trichotomy": {
+  "concepts": [
+   "C.lucas",
+   "C.cell_closed"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "**half are dead**",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.even_pencils_empty"
+   },
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "a quarter are pinned",
+      "commit": "bfc20210",
+      "date": "2026-08-20",
+      "file": "LANDING_DIGITAL.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.pinned_count"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "bfc20210",
+    "file": "LANDING_DIGITAL.md",
+    "kind": "COMPUTATION",
+    "measures": "|F_j| by the residue of j mod 4",
+    "null": "the cell-closed / torsion count C(n/2, n/4-1)",
+    "scale": "n = 16 and n = 32, exhaustive (471,435,600 configurations at 32)",
+    "verdict": "even j empty; j = 1 mod 4 equals the torsion locus exactly; j = 3 mod 4 carries extra non-torsion solutions"
+   }
+  ],
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "object": "O.family",
+  "provenance": [
+   {
+    "anchor": "**The trichotomy [P + M].**",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The pencils split three ways: half dead (j even, family empty), a quarter pinned (j = 1 mod 4, family exactly the torsion locus), a quarter free (j = 3 mod 4). The capacity is decided in the free quarter.",
+  "status": "MEASURED",
+  "verified_how": "verified at n = 16, 32; the pinned converse is open (R418-F)"
+ }
+}

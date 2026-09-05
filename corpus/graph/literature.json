@@ -1,0 +1,241 @@
+{
+ "L.coulangeon_designs": {
+  "about": [
+   "C.sphere_packing",
+   "C.dispersion"
+  ],
+  "as_of": "2026-08-17",
+  "provenance": [
+   {
+    "commit": "5e302dfc",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND187_20260817.md"
+   }
+  ],
+  "scope": "Does Coulangeon's design machinery apply to the dispersion problem?",
+  "summary": "The design machinery runs the COLD direction, which is ours -- but it does not reach the hot side the prize needs.",
+  "verdict": "PARTIAL"
+ },
+ "L.dvornicich_zannier": {
+  "about": [
+   "C.vanishing_sums",
+   "O.TIV",
+   "O.K_kernel"
+  ],
+  "as_of": "2026-08-16",
+  "provenance": [
+   {
+    "commit": "cb6edad8",
+    "date": "2026-08-16",
+    "file": "notes/LITSEARCH_TERNARY_CRITERION_20260816.md"
+   }
+  ],
+  "scope": "Is the ternary criterion a known problem?",
+  "summary": "It IS the classical problem of sums of roots of unity vanishing modulo a prime (Dvornicich-Zannier). R96 reads them and finds the gap STRUCTURAL and doubly forced by the prize's own hypotheses -- so the literature names the object but does not close it.",
+  "verdict": "FOUND"
+ },
+ "L.extreme_values_resonance": {
+  "about": [
+   "O.harith",
+   "C.almost_periodic"
+  ],
+  "as_of": "2026-08-03",
+  "provenance": [
+   {
+    "commit": "f920e420",
+    "date": "2026-08-11",
+    "file": "notes/SCAN_extreme_values_literature.md"
+   }
+  ],
+  "scope": "Do extreme-value / resonance methods reach the wall?",
+  "summary": "The most credible published attack falls 75 bits short, and the sweep's top lead was retired by measurement.",
+  "verdict": "NOT-FOUND"
+ },
+ "L.gauss_periods_units": {
+  "about": [
+   "O.harith",
+   "C.vanishing_sums"
+  ],
+  "as_of": "2026-08-03",
+  "provenance": [
+   {
+    "commit": "7729ecf0",
+    "date": "2026-08-11",
+    "file": "notes/SCAN_period_unit_literature.md"
+   }
+  ],
+  "scope": "Do Gauss periods / cyclotomic unit traces give the accident count?",
+  "summary": "The period-unit formula exists and is exact (Gauss/Ramanujan), so the count has a closed form rather than an estimate.",
+  "verdict": "FOUND"
+ },
+ "L.green_character_sums": {
+  "about": [
+   "C.gram_convexity",
+   "O.e_j"
+  ],
+  "as_of": "2026-08-19",
+  "provenance": [
+   {
+    "commit": "52805c6e",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND267_20260818.md"
+   }
+  ],
+  "scope": "Does the Green/character-sum literature give leverage on the coincidence count?",
+  "summary": "ZERO leverage, for a nameable reason: companion matrices are a conjugation, so the character-sum machinery sees nothing the orbit structure does not already give. Priced at R267.",
+  "verdict": "NOT-FOUND"
+ },
+ "L.green_tao": {
+  "about": [
+   "C.second_moment",
+   "O.witness"
+  ],
+  "as_of": "2026-07-20",
+  "provenance": [
+   {
+    "commit": "d55b93e5",
+    "date": "2026-08-14",
+    "file": "notes/GREEN_TAO_CHECK_20260814.md"
+   }
+  ],
+  "scope": "Do the Green-Tao hypotheses hold over F_q for this configuration?",
+  "summary": "They FAIL over F_q, and the framing that had rested on them was downgraded in the same commit.",
+  "verdict": "NOT-FOUND"
+ },
+ "L.kleitman_kruskal_katona": {
+  "about": [
+   "C.sperner",
+   "O.crystal"
+  ],
+  "as_of": "2026-08-17",
+  "provenance": [
+   {
+    "commit": "8af8269c",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND184_20260817.md"
+   }
+  ],
+  "scope": "Do Kleitman / Kruskal-Katona shadow bounds settle the crystal's classification?",
+  "summary": "VACUOUS for the conjecture as posed, and the reason corrected R182's dictionary: the shadow machinery bounds the wrong direction for this layer.",
+  "verdict": "NOT-FOUND"
+ },
+ "L.korobov_power_generator": {
+  "about": [
+   "O.harith"
+  ],
+  "as_of": "2026-08-03",
+  "provenance": [
+   {
+    "commit": "ccacc4c1",
+    "date": "2026-08-11",
+    "file": "notes/SCAN_power_generator_literature.md"
+   }
+  ],
+  "scope": "Does the power-generator / Korobov lattice literature bound N(p, omega)?",
+  "summary": "The literature addresses the same quantity but at the wrong uniformity for a named prime.",
+  "verdict": "PARTIAL"
+ },
+ "L.li_wan_sieve": {
+  "about": [
+   "C.second_moment",
+   "O.family"
+  ],
+  "as_of": "2026-08-17",
+  "provenance": [
+   {
+    "commit": "45ef1fb5",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND185_20260817.md"
+   }
+  ],
+  "scope": "Does the Li-Wan sieve give the sparse cancellation in the mean-one regime?",
+  "summary": "Its key quantity IS the campaign's Theorem A, so the sieve reproduces what is already in hand rather than extending it.",
+  "verdict": "FOUND"
+ },
+ "L.mason_abc": {
+  "about": [
+   "C.vanishing_sums",
+   "O.K_kernel"
+  ],
+  "as_of": "2026-08-19",
+  "provenance": [
+   {
+    "commit": "44f43cb3",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND244_20260818.md"
+   }
+  ],
+  "scope": "Does Mason/abc bound the torsion support in the Ritt program?",
+  "summary": "VACUOUS here -- torsion support defeats it. Arrow A of the Ritt program is priced at rank >= log3(T); arrow B is priced honestly and dies.",
+  "verdict": "NOT-FOUND"
+ },
+ "L.mmp_singularities": {
+  "about": [
+   "O.crystal",
+   "C.semistability"
+  ],
+  "as_of": "2026-08-16",
+  "provenance": [
+   {
+    "commit": "075e40b5",
+    "date": "2026-08-16",
+    "file": "notes/CHECK_MMP_SINGULARITIES_20260816.md"
+   }
+  ],
+  "scope": "Do MMP / minimal-model singularities bear on the prize?",
+  "summary": "Six candidate bridges checked, NONE load-bearing. The check was worth running because it corrected a claim elsewhere.",
+  "verdict": "NOT-FOUND"
+ },
+ "L.padic_newton_polygon_sweep": {
+  "about": [
+   "C.total_ramification",
+   "O.Exc"
+  ],
+  "as_of": "2026-07-25",
+  "provenance": [
+   {
+    "commit": "60684417",
+    "date": "2026-07-26",
+    "file": "notes/padic_sweep_the_ramification_is_backwards.md"
+   }
+  ],
+  "scope": "Does a p-adic Newton-polygon method apply to the excess?",
+  "summary": "STRUCTURALLY INAPPLICABLE, and for a stated reason: 'the ramification is backwards -- 2 is totally ramified'. Worth reading against the later digital programme, which makes that same total ramification its CENTRAL fact.",
+  "verdict": "NOT-FOUND"
+ },
+ "L.prime_power_tiling": {
+  "about": [
+   "C.tiling_rigidity",
+   "C.vanishing_sums",
+   "O.e_j"
+  ],
+  "as_of": "2026-08-20",
+  "provenance": [
+   {
+    "commit": "dc98856e",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+   }
+  ],
+  "scope": "Does a classification of vanishing sums / tilings at prime-power order n = p^k exist in the literature, matching the fold ladder?",
+  "summary": "Newman 1977, Coven-Meyerowitz T1/T2, and Sands classify exactly this at n = p^k, by a sequence of digit choices — the same ladder shape. Flagged in R426 as a pointer the campaign has NOT connected.",
+  "verdict": "FOUND"
+ },
+ "L.voloch_corvaja_zannier_osv": {
+  "about": [
+   "O.Exc",
+   "C.incidence"
+  ],
+  "as_of": "2026-07-25",
+  "provenance": [
+   {
+    "commit": "7b2066cc",
+    "date": "2026-07-27",
+    "file": "COORDINATION.md"
+   }
+  ],
+  "scope": "What is the published record for the excess bound, and can we beat it?",
+  "summary": "Voloch's d^{4/3} IS Corvaja-Zannier's n^{2/3} -- one bound in two normalisations, with measured lossiness. OSV 2024's n^{11/3} is the published record, and n^{18/5} would beat it.",
+  "verdict": "FOUND"
+ }
+}

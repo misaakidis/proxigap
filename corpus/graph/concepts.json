@@ -1,0 +1,314 @@
+{
+ "C.absence_taxonomy": {
+  "gloss": "ten graded ways a thing can be missing -- refuted, not-posable, refused at typing, not invoked, not supplied -- each with attested exemplars, so 'we do not have it' is never one undifferentiated verdict",
+  "name": "the absence taxonomy"
+ },
+ "C.adelic_prohibition": {
+  "gloss": "a product-formula argument showing no proof using only the finite places can exist -- a barrier, not a difficulty",
+  "name": "the adelic prohibition"
+ },
+ "C.adversarial_judging": {
+  "gloss": "handing each track to a judge instructed to referee rather than summarise, and requiring a dated CORRECTION block in the track itself",
+  "name": "independent adversarial judging"
+ },
+ "C.aliasing": {
+  "gloss": "an arithmetic accident read as a sampling failure: mutual coherence zero and Nyquist exact, so an accident is aliasing rather than noise",
+  "name": "the accident as aliasing"
+ },
+ "C.almost_periodic": {
+  "gloss": "approximating the orbit sum by an almost-periodic function; here it collapses to the trivial bound",
+  "name": "almost-periodic / Bohr methods"
+ },
+ "C.angular_radial": {
+  "gloss": "angular = Galois, radial = fold: the two independent directions the domain offers, and the reason one cannot substitute for the other",
+  "name": "the angular/radial split"
+ },
+ "C.antitonicity": {
+  "gloss": "safety at one radius propagating upward to every deeper radius, so a guarantee needs a single grid point rather than a curve",
+  "name": "antitonicity / one-rung monotonicity"
+ },
+ "C.blindness": {
+  "gloss": "Z[zeta_n] at the prime above 2 contains no p, so a purely digital argument can produce the numerator of an error bound but never the denominator",
+  "name": "digital blindness to field size"
+ },
+ "C.bond_dimension": {
+  "gloss": "the tensor-network width of a state; for RS states it is deg+1, and for the period state it is the odd part",
+  "name": "bond dimension"
+ },
+ "C.butterfly": {
+  "gloss": "the fold read as one butterfly stage: addresses are the Fourier spectrum of the configuration's indicator, and the tower is the transform",
+  "name": "the radix-2 NTT butterfly"
+ },
+ "C.canonical_embedding": {
+  "gloss": "orthogonality of the canonical embedding plus AM-GM bounds the ideal-lattice minimum from below",
+  "name": "the canonical embedding"
+ },
+ "C.carry_law": {
+  "gloss": "splitting multiplicities m_r = 2m'_r + delta_r makes the fold a half-adder: the odd multiplicities ARE the carry bits and the level vector transforms by upsample-then-filter",
+  "name": "the carry law / half-adder"
+ },
+ "C.cell_closed": {
+  "gloss": "a configuration that is a union of complete antipodal cells; the torsion locus, and the stratum the crystal counts",
+  "name": "cell-closedness"
+ },
+ "C.certify_absence": {
+  "gloss": "the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box",
+  "name": "certifying absence"
+ },
+ "C.condensate": {
+  "gloss": "the z = 0 stratum that carries the maximum: exactly the mu_{d0}-coset count, and the extremal rather than a typical configuration",
+  "name": "the condensate"
+ },
+ "C.constant_weight_code": {
+  "gloss": "codes whose words all have the same weight; the fibre turns out to be one, which is why the packing bound IS its Johnson bound",
+  "name": "constant-weight codes"
+ },
+ "C.correlated_agreement": {
+  "gloss": "one set S on which u and v each agree with a codeword; the strong conclusion a proximity test needs",
+  "name": "correlated agreement"
+ },
+ "C.crystallography": {
+  "gloss": "systematic absences, extinction groups, Wilson statistics, Rietveld refinement -- the discipline that already solves 'infer the structure from which reflections vanish'",
+  "name": "crystallographic method"
+ },
+ "C.delsarte_lp": {
+  "gloss": "linear and semidefinite programming bounds on packings in an association scheme; the standard tool for kissing-number-shaped questions",
+  "name": "Delsarte LP / SDP hierarchy"
+ },
+ "C.dispersion": {
+  "gloss": "the optimisation whose extremal configuration the crystal is conjectured to be, parameterised by a temperature",
+  "name": "the dispersion problem"
+ },
+ "C.entropy_census": {
+  "gloss": "reading the census as (n/2)H(delta) with a Stirling correction, which makes domain size, soundness and field size commensurable in bits",
+  "name": "entropy counting of the census"
+ },
+ "C.equidistribution": {
+  "gloss": "Chambert-Loir / Bilu style equidistribution of small points across all places at once; the analytic frame R221 reached for",
+  "name": "adelic equidistribution"
+ },
+ "C.esseen": {
+  "gloss": "anticoncentration read as flatness of a characteristic function; at x = 1/2 the inequality is an identity",
+  "name": "Esseen / inverse Littlewood-Offord"
+ },
+ "C.fold": {
+  "gloss": "pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is also the q-adic tree",
+  "name": "the fold"
+ },
+ "C.frobenius": {
+  "gloss": "in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts on the degree as well as the domain",
+  "name": "Frobenius / squaring-is-doubling"
+ },
+ "C.gauge_vs_dial": {
+  "gloss": "a parameter that is unobservable on one object and controlling on another; gamma is gauge on words and a dial on configurations",
+  "name": "gauge versus dial"
+ },
+ "C.graeffe": {
+  "gloss": "squaring the roots of a polynomial; the classical name for what the fold does to the configuration's generating polynomial",
+  "name": "the Graeffe / root-squaring transform"
+ },
+ "C.gram_convexity": {
+  "gloss": "Johnson's engine: an inequality on inner products of indicator vectors, referring to the code through one number and to the domain not at all",
+  "name": "Gram / convexity counting"
+ },
+ "C.grem": {
+  "gloss": "Derrida's Generalised REM: energies correlated along a tree. The fold tower is the hierarchy, which is what distinguishes the smooth domain from a random one",
+  "name": "GREM / hierarchical energy models"
+ },
+ "C.gv": {
+  "gloss": "the classical random-coding threshold; the boundary delta* was first measured against",
+  "name": "the Gilbert-Varshamov radius"
+ },
+ "C.horizon": {
+  "gloss": "the dual face on which a word lives, one symbol per dimension, where rung 0 is exactly solvable",
+  "name": "the horizon"
+ },
+ "C.hyperuniformity": {
+  "gloss": "point patterns with suppressed long-wavelength density fluctuations, without quasicrystalline order",
+  "name": "stealthy hyperuniformity"
+ },
+ "C.incidence": {
+  "gloss": "counting point-line incidences; Conj:SA is equivalent to a linear incidence bound on a self-dual configuration",
+  "name": "incidence geometry"
+ },
+ "C.information_crystal": {
+  "gloss": "the program's own framing of the object as a crystal with species, orders and forbidden symmetries. A vocabulary and a table of contents, BARRED from theorem hypotheses.",
+  "name": "the information crystal"
+ },
+ "C.joukowski": {
+  "gloss": "the degree-2 quotient identifying z with 1/z; the dimension drop under which short orbits appear as fixed loci",
+  "name": "the Joukowski quotient"
+ },
+ "C.kummer": {
+  "gloss": "the 2-adic valuation of a binomial coefficient counts carries; gives the fixed-mask criterion for the engine's weights",
+  "name": "Kummer's theorem"
+ },
+ "C.large_values": {
+  "gloss": "bounding how often an exponential sum is large, rather than bounding it pointwise; strictly stronger than any pointwise ceiling",
+  "name": "large-values estimates"
+ },
+ "C.lee_yang": {
+  "gloss": "the point at which the zeros of a partition function pinch the real axis and a sign structure disappears",
+  "name": "Lee-Yang transition"
+ },
+ "C.littlewood_offord": {
+  "gloss": "bounding how much mass a signed sum can put on one value; safety read as anticoncentration rather than as counting",
+  "name": "Littlewood-Offord / anticoncentration"
+ },
+ "C.lucas": {
+  "gloss": "C(m,j) is odd exactly when bits(j) are a submask of bits(m)",
+  "name": "Lucas' theorem"
+ },
+ "C.markov_prime_counting": {
+  "gloss": "bounding the density of bad primes by a Markov argument over size classes; delivers 'almost every prime' statements and nothing about a named one",
+  "name": "per-size Markov over primes"
+ },
+ "C.maschke": {
+  "gloss": "the group algebra being semisimple at an admissible prime, so the fold is an isomorphism and carries no loss",
+  "name": "Maschke / semisimplicity of the fold"
+ },
+ "C.merkle_readout": {
+  "gloss": "tree depth and q-adic depth are the same coordinate: the q-adic expansion of a certificate is the Merkle path of its configuration, read root-first",
+  "name": "the Merkle readout"
+ },
+ "C.moment_method": {
+  "gloss": "bounding a list by matching moments of the agreement distribution; closed here with an exact criterion",
+  "name": "the moment method"
+ },
+ "C.monomial_pencil": {
+  "gloss": "the pencils whose bad set is read off a single symmetric function of the complement; the family among which the census extremal actually lives",
+  "name": "monomial pencils"
+ },
+ "C.naming_guard": {
+  "gloss": "an explicit check that a borrowed name denotes the same object; three things called 'norm residue' turned out to be three distinct objects",
+  "name": "the naming guard"
+ },
+ "C.newton_map": {
+  "gloss": "the fold read as Newton iteration; the certificate's looseness is the escape rate",
+  "name": "the fold as a Newton map"
+ },
+ "C.occupancy": {
+  "gloss": "the line at which each cell is expected to be hit once; it predicts the bad n and the bad m independently",
+  "name": "the occupancy-one critical line"
+ },
+ "C.pair_free": {
+  "gloss": "excluding configurations that are unions of antipodal pairs; the removal of the kernel that satisfies every odd pencil automatically",
+  "name": "pair-freeness"
+ },
+ "C.peeling": {
+  "gloss": "fibring a family by splitting the configuration into its antipodal pairs and its pair-free core, so every family is graded by core size",
+  "name": "peeling over pair-free cores"
+ },
+ "C.power_map": {
+  "gloss": "the fold read dynamically: a full shift, lossless, with no attractor -- the opposite of a dissipative system",
+  "name": "the fold as a power map"
+ },
+ "C.proof_complexity": {
+  "gloss": "lower bounds saying a proof SYSTEM cannot express a statement -- distinct from a route being merely hard",
+  "name": "proof-complexity barriers"
+ },
+ "C.pte": {
+  "gloss": "equal sums of like powers; the barrier that appears on both sides of the campaign, and the shape a rank deficiency takes in characteristic 2",
+  "name": "Prouhet-Tarry-Escott"
+ },
+ "C.radical_law": {
+  "gloss": "the kernel of vanishing sums at order n reduces to the squarefree radical: K(mu_n) = K(mu_rad)^{n/rad}",
+  "name": "the radical law"
+ },
+ "C.reciprocity": {
+  "gloss": "the inverse-set identity applied to T itself, giving e_{m-j} in terms of e_j and pairing the pencils j <-> m-j",
+  "name": "reciprocity on the configuration"
+ },
+ "C.rem": {
+  "gloss": "Derrida's REM; the residual read as a frozen spin glass, where the extremal is a condensate rather than a typical configuration",
+  "name": "the Random Energy Model"
+ },
+ "C.resonance": {
+  "gloss": "the physical reading: paucity of resonant triples for free particles with quadratic dispersion",
+  "name": "3-to-3 resonances"
+ },
+ "C.retraction_ledger": {
+  "gloss": "keeping retractions as a numbered standing list rather than as edits, so the count of what was withdrawn is itself visible",
+  "name": "the retraction ledger"
+ },
+ "C.rigidity": {
+  "gloss": "a point of a solution is movable iff a lower symmetric function vanishes on the rest; bounds how deformable a solution can be",
+  "name": "rigidity / movability"
+ },
+ "C.rule_60": {
+  "gloss": "the elementary CA that draws Pascal mod 2; ours must be additive (only 8 of 256 are), which is why Rule 30 is the wrong picture",
+  "name": "Rule 60 / additive cellular automata"
+ },
+ "C.second_moment": {
+  "gloss": "double counting on agreement-set overlaps; the classical route to list bounds below the Johnson radius",
+  "name": "second-moment / counting arguments"
+ },
+ "C.selection_problem": {
+  "gloss": "the campaign's name for the wall: choosing, among a haystack of candidates, the one that certifies -- as opposed to bounding the haystack",
+  "name": "the selection problem"
+ },
+ "C.semistability": {
+  "gloss": "the Reverse Slope / semistable condition on a lattice; cyclotomic ideal lattices satisfy it, which is what puts the residual inside the RSD conjecture",
+  "name": "semistability / RSD"
+ },
+ "C.siegel_units": {
+  "gloss": "the units generated by 1 - zeta^a; the single group in which both halves of the chain were found to live",
+  "name": "cyclotomic Siegel units"
+ },
+ "C.sierpinski": {
+  "gloss": "the self-similar pattern Lucas' theorem draws in Pascal's triangle mod 2; the same object as the Boolean lattice and the cellular automaton",
+  "name": "the Sierpinski gasket / dyadic substitution"
+ },
+ "C.sign_coherence": {
+  "gloss": "whether the signs of a signed sum conspire; the axis a whole class of proofs needs and cannot have",
+  "name": "sign coherence"
+ },
+ "C.spectral_gap": {
+  "gloss": "solvability on a support read as a gap of prescribed length in an explicit Fourier window",
+  "name": "the spectral gap of a Fourier window"
+ },
+ "C.sperner": {
+  "gloss": "the largest antichain in a Boolean lattice is a middle layer; the rate picks which layer",
+  "name": "Sperner's theorem / the extremal layer"
+ },
+ "C.sphere_packing": {
+  "gloss": "reading the census as a packing on the Johnson scheme, with kissing numbers and deep holes as the vocabulary",
+  "name": "the sphere-packing frame"
+ },
+ "C.spread_vs_cluster": {
+  "gloss": "a family is spread if its members are pairwise far; the Spread Lemma caps any spread family, forcing the extremal family to be clustered",
+  "name": "spread versus clustered families"
+ },
+ "C.subtraction": {
+  "gloss": "two objects certified by one witness differ by a codeword with more zeros than its degree permits, hence coincide",
+  "name": "the subtraction lemma"
+ },
+ "C.symplectic_reduction": {
+  "gloss": "quotienting a symplectic space by a group action with a moment map; the fold is reduction by Z/2 with frequency parity as the moment map",
+  "name": "linear symplectic reduction"
+ },
+ "C.tensor_network": {
+  "gloss": "the tower read as a tensor network; a TTN has no disentanglers, a MERA does, and which one it is decides what the flatness means",
+  "name": "tree tensor networks / MERA"
+ },
+ "C.tiling_rigidity": {
+  "gloss": "Newman 1977, Coven-Meyerowitz T1/T2, Sands: the classification of tilings at n = p^k by a sequence of digit choices — the same ladder shape as the fold",
+  "name": "prime-power tiling rigidity"
+ },
+ "C.toe_transfer": {
+  "gloss": "the attempt to read the domain as a complete physical theory: particles, gravity, Lorentz structure, instantons, branes",
+  "name": "the physics-dictionary transfer"
+ },
+ "C.total_ramification": {
+  "gloss": "for n = 2^k the prime 2 is totally ramified in Z[zeta_n]; the residue field is F_2, so every domain point is 1 mod q",
+  "name": "total ramification at 2"
+ },
+ "C.ultrametric": {
+  "gloss": "|x+y| = max(|x|,|y|) unless the minimum is attained twice, so only differences inform and the only conclusion available is a tie",
+  "name": "the ultrametric"
+ },
+ "C.vanishing_sums": {
+  "gloss": "the classification of subsets of mu_n summing to zero; at 2-power order the kernel is (x^{n/2}+1) and every relation is antipodal",
+  "name": "vanishing sums of roots of unity"
+ }
+}

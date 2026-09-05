@@ -1,0 +1,1223 @@
+{
+ "M.D_ratio": {
+  "area": "census",
+  "expr": "D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P,  P = n/4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exponential in n; 2^23.7 at n = 256",
+  "kind": "ASYMPTOTIC",
+  "provenance": [
+   {
+    "anchor": "D := \\text{crystal}/\\text{ladder}",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P": {
+    "range": "P = n/4",
+    "role": "parameter"
+   },
+   "crystal": "O.crystal",
+   "ladder": "O.ladder",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "Stirling"
+ },
+ "M.E_C_exact": {
+  "area": "census",
+  "expr": "E_C = 15 s^3 - 45 s^2 + 40 s",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "closed UNCONDITIONALLY in Lean; all three fibre values proved",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "8abf86f7",
+    "date": "2026-07-20",
+    "file": "Proxigap/Char0Assembly.lean"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "s": {
+    "range": "s = (1-delta)n",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "Lean, unconditional; the log-vs-power verdict flipped on it (Lean source read: Proxigap/Char0Assembly.lean)"
+ },
+ "M.K_growth_logarithmic": {
+  "area": "census",
+  "expr": "K's growth is LOGARITHMIC, not a power",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "D_3 closed unconditionally in Lean",
+  "kind": "ASYMPTOTIC",
+  "provenance": [
+   {
+    "commit": "214d1794",
+    "date": "2026-07-19",
+    "file": "Proxigap/D3Assembly.lean"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "Lean, unconditional (Lean source read: Proxigap/D3Assembly.lean)"
+ },
+ "M.budget": {
+  "area": "census",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "O.eps_star"
+   }
+  ],
+  "expr": "Q >= E + (n/2)H(delta) - (1/2)log2(pi n delta(1-delta)) + log2(1 + N_0(p))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "safety as a single budget: income Q, tax E, rent (n/2)H, Stirling rebate, arithmetic surcharge log2(1+N_0)",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "d98f1006",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E": {
+    "range": "E = -log2 eps*",
+    "role": "soundness demand"
+   },
+   "N_0": "O.N_0",
+   "Q": {
+    "range": "Q = log2|F|",
+    "role": "field size in bits"
+   },
+   "delta": "O.delta_star",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "makes every resource commensurable in bits"
+ },
+ "M.census_exponent": {
+  "area": "census",
+  "expr": "X(n,d) = log2 C(n/2, (n/2)d) = (n/2)H(d) - (1/2)log2(pi n d(1-d))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Stirling; d the relative radius. GENERALISES the crystal count to any d",
+  "kind": "ASYMPTOTIC",
+  "payoff": "makes domain size, soundness and field size commensurable in bits, which is what turns four separate ceilings into one comparison",
+  "provenance": [
+   {
+    "anchor": "X(n,d) = (n/2)H(d) - (1/2)log2(pi n d(1-d))",
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "X": "O.crystal",
+   "d": {
+    "range": "0 < d < 1",
+    "role": "relative radius"
+   },
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "424-A; X is exact to the displayed precision by Stirling, and Y is R365-A, proved -- the round states both provenances itself"
+ },
+ "M.census_factorization": {
+  "area": "census",
+  "expr": "census <= (1 + N_0(p)) * (a pure domain quantity)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "cleanness is exactly the statement that the second factor is 1; modulo cleanness the capacity IS a domain invariant",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "a14df528",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND422_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_0": "O.N_0"
+  },
+  "verified_how": "R405-C made formal"
+ },
+ "M.census_map": {
+  "area": "census",
+  "expr": "#{bad gamma} = |Phi(F_j)|, Phi(T) = (-1)^j e_{j+1}(T)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "rung-2 pencils; the bad set is the image of one map on one locus",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "\\#\\{\\text{bad }γ\\} = |Φ(ℱ_j)|",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_j": "O.family",
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   }
+  },
+  "verified_how": "stated as [P]"
+ },
+ "M.condensate_is_coset_count": {
+  "area": "census",
+  "expr": "X(z=0) is EXACTLY the mu_{d0}-coset count, and it IS Lambda_max",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the condensate pinned: the maximum sits on the z = 0 stratum, not in the bulk",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "fd2af4b9",
+    "date": "2026-07-19",
+    "file": "experiments/condensate_exact_formula.py"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Lambda_max": "O.crystal",
+   "condensate": "O.condensate"
+  },
+  "verified_how": "measured across the moment ladder r = 2..5, with the tail suppressed more than the variance"
+ },
+ "M.critical_line_occupancy_one": {
+  "area": "census",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.occupancy"
+   }
+  ],
+  "expr": "the critical line is OCCUPANCY ONE",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "it predicts the bad n and the bad m INDEPENDENTLY, which is what makes it a line rather than a fit",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "1204ea24",
+    "date": "2026-08-01",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "harith": "O.harith",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "harith track"
+ },
+ "M.crystal_count": {
+  "area": "census",
+  "expr": "|crystal| = C(n/2, n/4 - 1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the cell-closed stratum; also the level-1 window space C(n/2, kappa/2+1)",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "**crystal** | `\\binom{n/2}{\\,n/4−1\\,}`",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "commit": "bf23d29f",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND246_20260818.md"
+   },
+   {
+    "commit": "cf86ca8e",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND94_20260816.md"
+   },
+   {
+    "commit": "5445a37b",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND90_20260816.md"
+   },
+   {
+    "commit": "cf86ca8e",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND94_20260816.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "crystal": "O.crystal",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "four coincident readings: cell-closed count, level-1 window space, the cell-closed injection bound, and the measured extremal"
+ },
+ "M.crystal_fiber_pure": {
+  "area": "census",
+  "expr": "the Phi-fibre of the crystal is pure, unconditionally",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "no field input, no genericity assumption",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "8196f558",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND205_20260817.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_j": "O.family",
+   "crystal": "O.crystal"
+  },
+  "verified_how": "Theorem 205-B"
+ },
+ "M.crystal_involutions": {
+  "area": "census",
+  "expr": "exactly 129 crystals = antipode + 128 even reflections",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "the involution inventory at the prize instance; ODD reflections die",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "bf23d29f",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND246_20260818.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "crystal": "O.crystal",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "246, inventory completed"
+ },
+ "M.crystal_is_sperner_layer": {
+  "area": "census",
+  "expr": "the crystal IS Sperner's extremal layer;  rho picks which layer",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the census read on the Boolean lattice of cells",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "152e7163",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND183_20260817.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "crystal": "O.crystal",
+   "rho": {
+    "range": "0 < rho < 1",
+    "role": "rate"
+   }
+  },
+  "verified_how": "183; Lucas draws the Sierpinski gasket on the same object"
+ },
+ "M.crystal_per_involution": {
+  "area": "census",
+  "expr": "one crystal per Mobius involution of mu_n",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the crystal is NOT unique -- the involutions are the fold's own symmetries",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "b7dbc603",
+    "date": "2026-08-17",
+    "file": "notes/PRIZE_PROOF_ROUND174_20260817.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "crystal": "O.crystal",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "174"
+ },
+ "M.delsarte_dual_witnesses": {
+  "area": "census",
+  "expr": "the Delsarte improvement holds with exact rational dual witnesses at all 98 cells",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "certified: exact rational witnesses, not numerical",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "c3d4df87",
+    "date": "2026-08-03",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "crystal": "O.crystal"
+  },
+  "verified_how": "verified at all 98 cells"
+ },
+ "M.distinct_value_growth": {
+  "area": "census",
+  "expr": "V(n,t,q) is a POWER of M,  b ~ 0.63",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "so the suppression is a CONSTANT rather than a growing gain",
+  "kind": "ASYMPTOTIC",
+  "provenance": [
+   {
+    "commit": "e29479d8",
+    "date": "2026-08-05",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "q": {
+    "range": "q >= 2",
+    "role": "alphabet"
+   }
+  },
+  "verified_how": "R287 (harith track), measured"
+ },
+ "M.exc_bound": {
+  "area": "census",
+  "expr": "Exc <= 512 n^{11/3} + O(n^2),  n >= 1024",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "via Vinogradov-Mordell Thm 2 on the bidegree-(2,2) conic",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "0f598708",
+    "date": "2026-07-26",
+    "file": "notes/GAP_LEDGER.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Exc": "O.Exc",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "M7, banked"
+ },
+ "M.fibre_degeneracy": {
+  "area": "census",
+  "expr": "D: 'both' and 'neither' have the same sum, so the 4 states of an antipodal pair collapse to 3",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the crystal's own kissing pair; this collapse is what produces the 3^{n/4} in the ladder count",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "59167b56",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND365_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "crystal": "O.crystal",
+   "ladder": "O.ladder"
+  },
+  "verified_how": "365"
+ },
+ "M.fibre_is_constant_weight": {
+  "area": "census",
+  "expr": "the fibre IS a constant-weight code, and the packing bound IS its Johnson bound",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the one live technique of the crystallography closure",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "058136ff",
+    "date": "2026-08-03",
+    "file": "corpus/views/ATLAS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "crystal": "O.crystal",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "the technique fires"
+ },
+ "M.four_ceilings": {
+  "area": "census",
+  "expr": "collapse n <= Q/H(1-rho); census n <= 2A/H(1-rho); attack n <= 4(A+1)/log2 3 (RATE-FREE, PROVED); cleanness (n/4)log2(n/4) < Q",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Q = log2|F|, E = -log2 eps*, A = Q - E. Census-vs-attack crosses at H(1-rho) = (log2 3)/2, i.e. rho ~ 0.24",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A": {
+    "range": "A = Q - E",
+    "role": "allowance in bits"
+   },
+   "Q": {
+    "range": "Q = log2|F|",
+    "role": "field size in bits"
+   },
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "rho": {
+    "range": "0 < rho < 1",
+    "role": "rate"
+   }
+  },
+  "verified_how": "rates 1/2 and 1/4 census-limited (~262, ~313); 1/8 and 1/16 attack-limited (323), where the ceiling is PROVED rather than measured"
+ },
+ "M.graham_sloane_window": {
+  "area": "census",
+  "expr": "Graham-Sloane pins the packing problem to a 3-bit window; the combinatorial route is short by 108.6 bits",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "the sphere-packing framing of the census, at the prize instance",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "f57d4b51",
+    "date": "2026-08-18",
+    "file": "SHAPES_OF_THE_PRIZE.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "crystal": "O.crystal",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "274, provably"
+ },
+ "M.grain": {
+  "area": "census",
+  "expr": "g = gcd(j+1, n); at rate 1/2 the middle index gives g = n/4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Phi is mu_n-equivariant of weight j+1, so its image is a union of mu_{n/g}-cosets",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "`g = \\gcd(j+1, n)`",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "commit": "3c92eaea",
+    "date": "2026-08-19",
+    "file": "SYNTHESIS_SESSION_357_363_20260819.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "g": "O.grain",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   },
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "grain measured 4/4 at every order tested"
+ },
+ "M.h_max_is_3": {
+  "area": "census",
+  "expr": "h_max = 3 at n = 1024, p = 1492993",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "an explicit exhibited witness. REFUTES 'h_max = 2 at every n = 2^v'",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "9cfe1796",
+    "date": "2026-07-27",
+    "file": "COORDINATION.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "h_max": "O.h_max",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "p": {
+    "range": "p = 1 mod n",
+    "role": "prime"
+   }
+  },
+  "verified_how": "witness exhibited and verified"
+ },
+ "M.ladder_count": {
+  "area": "census",
+  "expr": "|ladder| = (3^{n/4} - 1)/2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the ANTIPODAL pencil only; two subsets share a sum iff their symmetric difference splits into antipodal pairs. Exact, but NOT the census maximum -- middle-e monomial pencils exceed it (K.coding.antipodal_pencil_is_not_extremal), which is the whole ladder-vs-crystal correction",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "Hence exactly `(3^{n/4}−1)/2` values",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "commit": "59167b56",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND365_20260819.md"
+   },
+   {
+    "commit": "33c9c483",
+    "date": "2026-07-16",
+    "file": "Proxigap/Instances/F97.lean"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "ladder": "O.ladder",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "exact and classical: the 2-power case of the classification of vanishing sums of roots of unity"
+ },
+ "M.ladder_exponent": {
+  "area": "census",
+  "canonical": false,
+  "expr": "Y(n) = (n/4) log2 3 - 1  — RATE-FREE and rung-free",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the antipodal pencil; independent of rate",
+  "kind": "ASYMPTOTIC",
+  "provenance": [
+   {
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Y": "O.ladder",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "checked: Y = 100.44 at the instance"
+ },
+ "M.log_D": {
+  "area": "census",
+  "canonical": false,
+  "expr": "log2 D = n(1/2 - (1/4)log2 3) - (1/2)log2(pi n/4) + 1 ~ 0.1038 n",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the crystal-over-ladder gap, in bits",
+  "kind": "ASYMPTOTIC",
+  "provenance": [
+   {
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": "O.crystal",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "checked: log2 D = 23.73 at n = 256"
+ },
+ "M.max_class_law": {
+  "area": "census",
+  "expr": "M(n,s,q) = C(n/d0, s/d0),  d0 = the least power of two EXCEEDING q",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the max-class law over the smooth domain",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "993acd7d",
+    "date": "2026-08-16",
+    "file": "notes/PRIZE_PROOF_ROUND87_20260816.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "q": {
+    "range": "q >= 2",
+    "role": "alphabet"
+   },
+   "s": {
+    "range": "s = (1-delta)n",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "87, 31/31 exact"
+ },
+ "M.melting_curve": {
+  "area": "census",
+  "expr": "the melting curve = worst-case ground-state degeneracy of a circulant Dirichlet problem",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the Hamiltonian reading of the crystal's melting",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "d2a5641c",
+    "date": "2026-07-23",
+    "file": "notes/our_hamiltonian.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "crystal": "O.crystal",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "derived, then audited"
+ },
+ "M.octave": {
+  "area": "census",
+  "expr": "n_max / n_clean ~ A log2 Q / (2 H(1-rho) Q) = 1.99 at the instance; band empty once E >= Q(1 - 2H/log2 Q)",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "n_clean = 4x with x log2 x = Q; n_max = 2A/H. The band is safe-below, undecided-inside, unsafe-above",
+  "kind": "ASYMPTOTIC",
+  "provenance": [
+   {
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A": {
+    "range": "A = Q - E",
+    "role": "allowance"
+   },
+   "Q": {
+    "range": "Q = log2|F|",
+    "role": "field size in bits"
+   },
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "one octave wide, so exactly one power of two inside: 256 (128 provably clean, 512 provably unsafe)"
+ },
+ "M.parseval_bound": {
+  "area": "census",
+  "expr": "N(g) <= sqrt(P_2(g)), exactly;  P_2(g) = #{(K,K') : prod_{y in K} phi_j(y) = prod_{y in K'} phi_j(y) for all j = 1..16}  (ORDERED pairs, diagonal included)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "character orthogonality plus Cauchy-Schwarz, with phases KEPT. Exact -- no constants lost. The off-diagonal is a THETA FUNCTION of the coincidence lattice with Gaussian (binomial-tail) weights ~ 2^{-1.46 s}",
+  "kind": "INEQUALITY",
+  "payoff": "N_16 <= 2^{93.7} sqrt(1 + Theta_off) -- TWENTY-TWO BITS below the packing bound 2^{116.2}, for EVERY p and arbitrary nodes; the largest unconditional gain since R226",
+  "provenance": [
+   {
+    "anchor": "N(g) ≤ √{P₂(g)}",
+    "commit": "bea8043b",
+    "date": "2026-08-18",
+    "file": "notes/PRIZE_PROOF_ROUND239_20260818.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "Theorem 239-A, proved; the diagonal is 2^{187.3}"
+ },
+ "M.pencil_realization": {
+  "area": "census",
+  "expr": "a monomial pencil's bad set is exactly the set of distinct e_j values on the complement",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "monomial pencils; makes the census a count of distinct symmetric-function values",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "5e75c05b",
+    "date": "2026-08-19",
+    "file": "notes/PRIZE_PROOF_ROUND361_20260819.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   }
+  },
+  "verified_how": "proved, 10/10 against brute force"
+ },
+ "M.phase_boundary": {
+  "area": "census",
+  "expr": "n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "each dirt doubling costs 2 in domain size",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "d98f1006",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A": {
+    "range": "A = Q - E",
+    "role": "allowance"
+   },
+   "N_0": "O.N_0",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "N_0 = 6 lands exactly on n = 256"
+ },
+ "M.pinned_count": {
+  "area": "census",
+  "expr": "|F_j| = C(n/2, n/4 - 1) for j = 1 mod 4",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "rate 1/2; the family is EXACTLY the cell-closed/torsion locus. The CONVERSE is open (R418-F)",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "`|ℱ_j| = \\binom{n/2}{n/4−1}`",
+    "commit": "bfc20210",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "F_j": "O.family",
+   "j": {
+    "range": "0 <= j <= m",
+    "role": "index"
+   },
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "verified at n = 16, 32"
+ },
+ "M.pointwise_ceiling": {
+  "area": "census",
+  "expr": "the pointwise ceiling is n^3 log n, which IS the interval",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "so Conj:SA lies strictly beyond EVERY pointwise bound -- a structural statement about what kind of estimate can reach it",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "9b3a570f",
+    "date": "2026-07-27",
+    "file": "notes/THE_LARGE_VALUES_REFORMULATION.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "SA": "O.SA",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "the layer-cake endpoint corrected in the same round"
+ },
+ "M.rung_value": {
+  "area": "census",
+  "expr": "X(a) ~ n/2 - a^2/(n ln 2); buying B bits costs a ~ sqrt(4 + B n ln 2)",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "because H'(1/2) = 0 the rung is QUADRATIC, worth ~0.02 bits at the answer point",
+  "kind": "ASYMPTOTIC",
+  "provenance": [
+   {
+    "commit": "d98f1006",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": "O.rung",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "1 bit -> rung 13.5; 16 bits -> rung 53 (= Johnson); 26.5 bits -> rung 69, below Johnson"
+ },
+ "M.sa_incidence": {
+  "area": "census",
+  "expr": "Conj:SA  <=>  I(Q_G, L(Q_G)) = O(N),  for an explicit SELF-DUAL point-line configuration",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the incidence-geometry form; the incidence collapses to a hyperbola",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "commit": "02b0abc6",
+    "date": "2026-07-26",
+    "file": "notes/THE_OBJECT_AND_THE_GAP.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "SA": "O.SA"
+  },
+  "verified_how": "measured at n = 128 and 256 by a vectorised counter"
+ },
+ "M.sa_is_large_values": {
+  "area": "census",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.resonance"
+   }
+  ],
+  "expr": "Conj:SA is a LARGE-VALUES estimate for the quadratic Weyl sum over mu_n",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "equivalently: the quadratic Weyl sum is Gaussian at the sixth moment",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "commit": "0ea7dac5",
+    "date": "2026-07-27",
+    "file": "notes/THE_LARGE_VALUES_REFORMULATION.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "SA": "O.SA",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "restated at f685ce2 in moment form"
+ },
+ "M.sliver_identity": {
+  "area": "census",
+  "expr": "C(128,64) = 2 * C(127,63)",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "an IDENTITY, not a numerical agreement -- the distinction the round was making",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "ab3cd8c9",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/ROUTES.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "crystal": "O.crystal"
+  },
+  "verified_how": "R61 (Domain track)"
+ },
+ "M.subset_sum_law": {
+  "area": "census",
+  "expr": "the exact 3^{s/2} subset-sum law",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "antipodal families; GENESIS-ERA and Lean-formalised in the repository's first week. The ANCESTOR of the ladder count (3^{n/4} +- 1)/2",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "33c9c483",
+    "date": "2026-07-16",
+    "file": "Proxigap/Instances/F97.lean"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "s": {
+    "range": "s = (1-delta)n",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "Corollary C.7, with the law documented exactly"
+ },
+ "M.voloch_is_corvaja_zannier": {
+  "area": "census",
+  "expr": "Voloch's d^{4/3} IS Corvaja-Zannier's n^{2/3}",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "two published bounds that are one bound in two normalisations",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "f544eb60",
+    "date": "2026-07-27",
+    "file": "notes/THE_LARGE_VALUES_REFORMULATION.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Exc": "O.Exc",
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "and its lossiness is measured"
+ },
+ "M.window_moments": {
+  "area": "census",
+  "expr": "sum_S t^{|S|} L_S(x) = (1 + tx)^n - t^n",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the group supplies this identity, so ALL window moments are exact resultants — equidistribution is replaced by an identity",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "commit": "3b747b97",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND409_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "n": {
+    "range": "n = 2^k",
+    "role": "parameter"
+   },
+   "t": {
+    "range": "generating variable",
+    "role": "formal variable"
+   },
+   "x": {
+    "range": "the domain coordinate",
+    "role": "variable"
+   }
+  },
+  "verified_how": "R409's replacement of an equidistribution assumption"
+ }
+}

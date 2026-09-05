@@ -1,0 +1,1395 @@
+# Decision log
+
+*One entry per batch. Counters live in `STATE.json`; this file records what was
+**decided** and why, so a resuming context inherits the reasoning and not just
+the totals.*
+
+---
+
+## Phase 0 — scaffold — 2026-08-20
+
+Built `corpuslib.py` (schema + store + invariants), `build.py` (views, `--lint`,
+`--anchors`, `--schema`), `mcp_server.py` (29 tools, invariants enforced at write
+time by apply → lint → revert).
+
+**The schema is defined in code, and `SCHEMA.md` is generated from it**
+(`build.py --schema`), so the document cannot drift from the rules the linter
+actually runs. v1 had a hand-written schema and a separate linter.
+
+Store sharded: `graph/claims/<domain>.json`, `graph/formulas/<area>.json`,
+registries as single small files. v1's 5 MB single `ledger.json` meant every
+write rewrote everything.
+
+## Phase 1 — the spine, from the HEAD tree — 2026-08-20
+
+Seeded from `LANDING_DIGITAL.md` at `bfc20210`, read in full at
+`read_depth: NOTE` with every anchor pinned and verified — justified here and
+nowhere else, because this is the reference frame every later commit is judged
+against (Gate 2).
+
+**Banked:** 6 domains, 4 regimes, 15 objects, 14 concepts, 27 formulas, 7
+derivation steps, 20 claims, 3 questions, 4 bridges. Lints clean with
+`--anchors`.
+
+### Decisions worth inheriting
+
+**The linter caught 17 orphan claims in my own seeding.** That is v1's exact
+failure mode — 304 of 938 isolated — caught at write time rather than a year
+later. Fixing it was the real work of the phase, and it is the reason Gate 4
+merges confrontation with edge-drawing: the edges do not get drawn as an
+afterthought because the lint will not pass without them.
+
+**`M.answer_point_rung` is deliberately `canonical: false`.** `δ* = (n−κ−2)/n`,
+`s = κ+2` and `a = 2` are one statement in three costumes. `independence()`
+returns *"single path"* for the restatement, which is the correct answer and the
+thing v1 could not represent. The three genuine derivations (linear geometry,
+tree, spectrum) are not yet entered as steps — they are described but not
+written out in the source, so entering them would be inventing structure. That
+is the honest gap; see deferred.
+
+**`O.delta_star` carries a `NOT:` line** naming the confusion that cost v1 a
+factor of 2^128.8. There is currently only one `δ*` object because
+`LANDING_DIGITAL` uses only the capacity sense; the list-side/MCA split will be
+registered as `kin` when the traversal reaches the material that distinguishes
+them.
+
+**`B.coding_lattice.ntru` is a fenced ANALOGY, banked precisely because it is
+wrong.** `LANDING_DIGITAL` explicitly kills the NTRU reading (rank-1 ideal vs
+rank-2 module, so overstretched-NTRU and CDPR do not transfer). A wrong bridge
+that is deleted gets re-invented; one that is recorded and fenced stays dead.
+
+**`O.programme` is registered `WORKING`**, not `FORMAL` — it carries the method
+rules (R1–R3) and the state claim. Honest label for a node that is a container
+rather than a mathematical object.
+
+### Deferred
+
+- The three derivations of the answer point are stated but not written out at
+  the source; entering them as steps needs the notes behind §2.
+- `M.pinned_count` is `MEASURED` with the converse open (R418-F) — already a
+  `QUESTION`, `Q.pinned_converse`.
+- Objects for the post-§10 material (`TIV` is in; the Keystone's `rho(C)`,
+  `A(C)`, the horizon cell-set are referenced but not yet registered).
+- `STATE.md`, `THE_REDUCTION.md`, `INSIGHTS.md`, `INTUITIONS.md` not yet mined;
+  `LANDING_DIGITAL` alone was enough to fix the frame.
+
+### Open question for the user
+
+The spine is the reference frame for all ~146 later batches. **If it is wrong,
+everything downstream inherits the error** — so it is worth your review before
+the traversal starts. `corpus/views/MATH.md` and `ATLAS.md` are the readable
+forms.
+
+---
+
+## Batch 1 — `5940b46` (R429) → `e7b8671` (R420) — 2026-08-20
+
+18 commits: 8 were this corpus's own work (skipped — no program content), 10
+carried mathematics. All at `read_depth: COMMIT`, anchors unpinned.
+
+**Banked:** +16 formulas, +16 claims, +11 steps, +4 objects, +6 concepts, +1
+literature record. Totals 47 / 36 / 18.
+
+### SPINE-REVISION 1 — `G.prize` was wrong
+
+`G.prize` carried `n = 2^20, kappa = 524288`. **Both wrong.** I imported them
+from the `mu_{2^20}` KKH coset family in an older synthesis note, not from this
+program's prize instance, and `LANDING_DIGITAL` never states them.
+
+Two independent sources settle it at **n = 256**: R429's pinned dictionary
+(ambient ring `Z[zeta_256]`, `m = n - s = 126`, `v(2) = 128`, so `kappa = 128`,
+`s = 130`, rung `a = 2`), and R424's octave theorem (the undecided band is one
+octave wide and contains exactly one power of two, 256 — with 128 provably clean
+and 512 provably unsafe).
+
+Corrected, with the old values recorded in the regime's `note`. Nothing had yet
+been adjudicated against the wrong values, so no downstream re-check was needed —
+this is the cheapest a spine revision will ever be, and it is the argument for
+finding them early.
+
+*This is the wrong-object failure mode appearing in my own work within one batch,
+and being caught by the traversal. Exactly what Gate 2 is for.*
+
+### Decisions worth inheriting
+
+**`M.crystal_count` gained a hypothesis it did not have in the spine.** R424-D:
+*"X is the rung-2 census ONLY"* — at rung `a` there are `a-1` conditions, and
+above the ceiling capacity moves to a larger rung whose census was never
+computed. That is why Johnson, a rung-Θ(n) theorem, is untouched. Recorded as
+`K.coding.rung2_census_only` and as the step's `introduces_hypothesis`.
+`LANDING_DIGITAL` does not say this; the traversal supplied it.
+
+**A pending supersession, deferred.** R425-D corrects the dirt demand from
+`N_0 <= 2^26.5` to `N_0 <= 6` — a 24-bit tightening, because the old figure was
+computed against the *ladder* census and the right one is the *crystal*. The
+commit names three victims still carrying the old figure: **R386, R400, R412**.
+None is banked yet (all older). `M.dirt_bound` records the supersession in its
+`holds_when`; when the traversal reaches those rounds, close them against it. See
+`STATE.json` → `deferred`.
+
+**`M.ladder_exponent` and `M.log_D` are `canonical: false`** — they are the log
+forms of `M.ladder_count` and `M.D_ratio` already in the spine. Same content, and
+`independence()` must not read them as separate confirmation.
+
+**First literature record.** `L.prime_power_tiling` — Newman 1977,
+Coven–Meyerowitz T1/T2, Sands classify vanishing sums at `n = p^k` by a sequence
+of digit choices, *the same ladder shape as the fold*. R426 flags it as a pointer
+**the campaign has not connected**. Banked by subject, verdict FOUND.
+
+**Two claims that are load-bearing and worth reading properly later:**
+`K.coding.no_purely_digital_eps_bound` (the blindness lemma — digital supplies
+the numerator of an error bound and never the denominator) and
+`K.coding.eps_ca_is_the_pigeonhole` (which makes the whole census campaign forced
+rather than chosen). Both at `COMMIT` depth.
+
+**Nine orphans again**, fixed in the same batch. The pattern is now clear: claims
+mined from a commit message arrive without their edges, and drawing them is where
+the reasoning actually happens.
+
+---
+
+## Batch 2 — `d56ea83` (R419) → `277f777` (R401) — 2026-08-20
+
+25 commits. **+6 formulas, +8 claims, +4 steps, +1 object, +4 concepts, +4
+attestations.** Totals 53 / 38 / 22, with 5 nodes now closed.
+
+### GRANULARITY RULE — set mid-batch, and batches 1 + spine retro-consolidated
+
+Batch 1 minted 16 claims from 10 commits. Extrapolated over 3600 commits that
+reproduces the pile this corpus replaces. The rule now, in `PLAN.md` §2a:
+
+- **Formulas stay fine-grained.** An identity is genuinely atomic — its own
+  `holds_when`, its own symbols, its own derivation. Splitting them costs nothing
+  and gives a graph you can walk.
+- **Claims are coarse: one per FINDING, not one per sentence.** A claim earns a
+  node only if it changes what you would *do*. Restating a finding from another
+  angle is an **attestation**, not a new node. Target ≤1 per content commit, and
+  usually zero.
+
+Retro-consolidated 36 → 30 claims. The clearest case: *Johnson is a rung-Θ(n)
+theorem*, *infinity is exhausted not weak*, *the square root is a price*, and
+*ours is quantitative and Johnson's is not* were **one finding** — at capacity
+the archimedean place is exhausted. The distinctions between them live in
+`M.johnson_nonvacuous` and `M.expected_overlap` and the edges, which is where
+they belong. Also merged the three method rules (R1–R3) into `K.method.discipline`
+and folded the budget consequences into `K.coding.problem_collapses_to_one_point`.
+
+Batch 2 then ran at the new rate: **8 claims from 19 content commits**, with four
+commits (R405, R409, R410, R411) restating already-banked findings and recorded
+as attestations.
+
+### The negative ledger opens — five closed nodes
+
+The AUDIT commit `9081877` is unusually valuable because it *names its victims*,
+so closed routes could be banked before reaching the rounds that made them:
+
+- `M.scheduled_margin_rung_squared` — **REFUTED** by `b22c356`. R410-D claimed
+  the scheduled family carried a Johnson margin of the rung squared per cell;
+  R411 found the scheduled mean overlap **is** the Johnson threshold identically,
+  so the margin was a **dropped term**. Recorded also as a **refuted derivation
+  step**: both endpoints are fine, the step is not. This is the case the schema's
+  step-level standing exists for.
+- `K.coding.margin_17_5_bits` — REFUTED (AUDIT F1). Priced against the antipodal
+  **ladder** 2^100.44 when the census is the **crystal** 2^124.15. R400's
+  2^109.47, R412's 2^111.1 and skeleton item 60 carry the same error, 15–24 bits
+  optimistic.
+- `K.coding.lossy_keystone_suffices` — SUPERSEDED by
+  `K.coding.keystone_must_be_exact`. 409-D's "26.6 bits of slack" was the same
+  ladder-vs-crystal error, and it inverted the *operational* conclusion: lossy
+  suffices → must be essentially exact.
+- `K.lattice.N0_at_most_524` — REFUTED (AUDIT F2). R399-C is retracted, yet
+  R412-B's headline census silently re-imports it.
+- `K.lattice.tiv_is_an_ntru_object` — SUPERSEDED by
+  `K.lattice.ring_sis_not_ntru`. R413 named TIV an NTRU object; R417 corrected it
+  to Ring-SIS. This is why `B.coding_lattice.ntru` was banked as a fenced ANALOGY
+  in the spine — the wrong bridge is now attached to the claim that made it.
+
+### Worth inheriting
+
+**One AUDIT verdict is the most useful claim in the batch:**
+`K.coding.residue_was_renamed_not_eliminated` — the architecture is honest on the
+ideal side, but the combinatorial residue was not eliminated, it was **renamed
+"the Keystone"**. That is what is actually left, against what the chain claims to
+have removed.
+
+**Several commits in this range have empty message bodies** (subject + co-author
+only): R405, R408, R410, R411, R413. Their subjects are dense enough to mine, but
+they are the first candidates for a `read_depth: NOTE` upgrade if anything
+resting on them turns load-bearing.
+
+---
+
+## Batch 3 — `778113c` (write-up) → `c1f5f4a` (R376) — 2026-08-20
+
+30 commits. **+6 formulas, +3 claims, +3 steps, +3 concepts.** Ran at the new
+granularity: 3 claims from ~28 content commits.
+
+### Saturation arrives, in the form the plan predicted
+
+Most of this range is the **window / cylinder / gravity / sporadic** machinery of
+R390–400, and `LANDING_DIGITAL`'s omission list retires all of it by name. So
+almost nothing here is banked live: one claim,
+`K.coding.cylinder_gravity_taxonomy_dissolved`, **REFUTED**, covers roughly ten
+rounds of machinery in a single node. That is the right density for a dissolved
+era — the value is "do not re-derive this", not the machinery itself.
+
+This is the first batch where **Gate 2 did the work on its own**: the spine
+already knew this era was dead, so the traversal only had to record the closure
+rather than adjudicate anything.
+
+### A deferred item closed
+
+`M.dirt_demand_26_4` — R386-C's `N_0 <= 2^26.4` — is now **SUPERSEDED** by
+`M.dirt_bound` (`N_0 <= 6`), with `killed_by: d98f100`. This is the first of the
+three victims R425-D named. R386 also corrects R385-B's `2^126` in place, so that
+slip never needs a node of its own. **Two of the three deferred victims remain:
+R400 and R412.**
+
+### The most valuable survivor
+
+`K.coding.one_rung_suffices` (R389, machine-checked antitonicity): safety
+propagates *upward* from a single rung, so the safety half needs exactly one grid
+point. **The prize reduces to two integers** — `eps(129) > 2^-128` done,
+`eps(130) <= 2^-128` remaining. It also states its own limit honestly:
+monotonicity localises all difficulty and all dirt into the one rung but cannot
+dissolve it, and rung 1 cannot be the base because its overflow *is* the attack.
+
+### Two entries worth their fences
+
+**`M.half_line_theorem`** (377-B) carries an explicit `fence: ARCHIMEDEAN` — it
+is an input to char-0 *image* bounds and never a mod-p count. The round states
+that fence itself, which is the corpus's ideal case: the author fenced it, so the
+fence is recorded rather than inferred.
+
+**`K.coding.T4_holds_for_almost_every_prime`** (R386) is **TERMINAL, not
+refuted** — the distinction the schema exists for. The theorem is true and
+verified (density `2^-58`), but `LANDING_DIGITAL` retires prime-counting Markov
+arguments because *they say nothing about a named prime*, and the prize is posed
+at a named field. Cite it freely as a density result; never build safety on it.
+
+**`M.inverse_set_identity`** (377-A) turns out to be the parent of `M.reciprocity`
+banked last batch — R419-A is 377-A applied to `T` itself. The step is now drawn,
+so the derivation reaches back two batches.
+
+---
+
+## Batch 4 — `e916958` (R375) → `5db284b` (R356) — 2026-08-20
+
+40 commits, roughly half of them LaTeX drafting (skipped — no new mathematics).
+**+4 formulas, +4 claims, +3 steps, +3 concepts, +5 attestations.**
+
+### The origin of the correction that reorganised everything
+
+`K.coding.antipodal_pencil_is_not_extremal` (R362, synthesis at `71898c9`) is
+**where the ladder→crystal correction was born**. Monomial pencils reading the
+*middle* symmetric function of the complement beat the antipodal pencil, so the
+census maximum is not the ladder. Everything downstream — the AUDIT's F1, the
+17.5→2.4 bit margin collapse, R425's 24-bit dirt tightening — descends from this
+one measurement.
+
+The evidence record is worth reading: R368's n=32 run *confirmed* R365's closed
+form for the antipodal image (3280 = (3^8−1)/2, exactly as predicted) **and**
+found middle-e pencils above it. The prediction was right and the conclusion drawn
+from it was wrong — a good illustration of why `null` is a required field.
+
+### A mis-drawn edge, caught by the linter
+
+I first linked that claim to `M.ladder_count` with **`contradicts`**, which made
+two LIVE nodes contradict and failed lint. The linter was right and I was wrong:
+**the ladder count is exact and stays live.** (3^{n/4}−1)/2 *is* the antipodal
+pencil's count. What the claim narrows is its **role** — it is not the census
+maximum. Re-drawn as `refines`, with the distinction written into the formula's
+own `holds_when` so a reader meets it there.
+
+This is the difference between refuting a formula and refuting a formula's scope,
+and getting it wrong would have deleted a correct identity from the live graph.
+
+### Also banked
+
+- `M.peeling` (R369) — `e_j(T) = Σ_i (−1)^i e_i(X) e_{j−2i}(F)`, fibring every
+  family over its pair-free cores. The structural parent of the pair-free
+  discipline that runs through the whole later program.
+- `M.exotic_dichotomy` (R356) — `K(mu_n)` has exotics iff `n` has ≥3 distinct
+  primes. **At `n = 2^k` there are none**, which is a clean statement of why the
+  2-power case is the tractable one.
+- `K.coding.pigeonhole_collapse_machine_checked` (R370) — the one Lean-checked
+  link in the chain. Its own review round corrected the docstring's "~127-bit
+  pigeonhole room" to 2.3/3.4 bits, which is the same ladder-vs-crystal error
+  appearing in a docstring.
+- `M.grain` and `M.ladder_count` gained their originating attestations (R364,
+  R365) — both were banked from `LANDING_DIGITAL` in the spine and now reach back
+  to where they were derived.
+
+---
+
+## Batch 5 — `809b5ab` (R355) → `9a70cb5` (synthesis 303-325) — 2026-08-20
+
+45 commits, a third of them Lean development. **+4 formulas, +4 claims, +4
+bridges, +3 domains, +1 object, +4 concepts.**
+
+### This is the range the unification lives in
+
+Three new domains registered — `D.physics`, `D.dynamics`, `D.graph` — because
+R342–350 is where the program deliberately reached outward, and the spine (built
+from `LANDING_DIGITAL`, a deliberately narrow re-founding) had no vocabulary for
+any of it. **The registries being open is what made this batch possible**; a
+fixed six-domain list would have forced this material into the wrong bucket or
+dropped it.
+
+**Four bridges, and two of them are fences** — which is the point of typing them:
+
+| bridge | type | why |
+|---|---|---|
+| `B.coding_dynamics.power_map` | ISOMORPHISM | the fold *is* a power map: full shift, lossless, no attractor |
+| `B.coding_graph.sperner` | SHARED-MECHANISM | every cell's free orbit is its own Sperner layer |
+| `B.coding_physics.crystal` | **ANALOGY, fenced** | vocabulary only — barred from theorem hypotheses, and there are zero occurrences of "crystal" in the Lean development |
+| `B.coding_dynamics.lorenz` | **ANALOGY, fenced** | wrong bridge: ours is *anti*-Lorenz, so dissipative-chaos tools import nothing, and R348 proved the naive mixing form false |
+
+The Lorenz entry is the pattern worth keeping: a cross-domain reading that looks
+compelling, was tested, and failed. Deleted it gets re-invented; recorded with its
+fence it stays dead, and the round even names the live replacement — the
+*parameter* problem rather than the dynamics.
+
+### On the unification itself
+
+`K.coding.one_object_six_languages` records THE_UNIFICATION's claim — six
+languages for one object — with the author's own framing that this is **a table of
+contents, not a source of deductions**. The code-crystal coda is fenced as
+explicit speculation in the commit itself. That self-fencing is the ideal case:
+recorded, not inferred.
+
+### Also banked
+
+- `M.radical_law` (R352) — `K(mu_n) = K(mu_rad)^{n/rad}` by Galois degree count,
+  verified on 13 orders. Reduces every order to its squarefree part, and feeds
+  `M.exotic_dichotomy` from batch 4.
+- `M.elias_edge` (R341) — rung 1 *is* the Elias edge, the design coincidence in
+  its third independent appearance.
+- `K.lattice.prize_is_certified_absence` (R349) — the field question in four
+  registers (l∞-SVP, cube emptiness, ternary Ring-SIS, density-0.502 knapsack),
+  every one of them **certifying absence rather than proving hardness**. That is
+  what says which lattice tools apply and which (smoothing) must be refused.
+- `K.coding.terminal_chain_machine_checked` — the `terminal-lean` development
+  across five review rounds, with the Definition-2.8 bridge *proved* rather than
+  assumed.
+
+---
+
+## Batch 6 — `401c68f` (synthesis 312-325) → `6d88bb7` (R288) — 2026-08-20
+
+*(Cursor note: first `advance` call passed the batch's newest sha instead of its
+oldest and moved the cursor one commit. Corrected to `6d88bb7`; no content was
+affected, since the batch had already been read and written.)*
+
+50 commits. **+4 formulas, +4 claims, +2 bridges, +1 domain, +4 concepts.**
+
+### A helper bug, and why it mattered
+
+`seedlib.c(killed=...)` stored a key called `killed`, which the linter never
+reads — so a REFUTED claim silently lacked its `killed_by`. The linter caught the
+missing field, not the typo, which is the right order. Fixed by giving `seedlib`
+an explicit alias table (`killed → killed_by`, `why → why_closed`, `sup →
+superseded_by`, …) so a batch script **cannot** store a key the schema ignores,
+and normalised the six records already written.
+
+Worth noting because it is the class of error that makes a corpus quietly wrong:
+the write succeeds, the field looks present, and nothing points at it.
+
+### The quantum divergence, closed as TERMINAL
+
+Rounds 306–316 left the prize entirely for a qubit-factorisation reading.
+`K.quantum.divergence_returned_almost_nothing` is **TERMINAL, not refuted**: the
+session's own synthesis says it *"proved one thing and retracted three"*, R313
+states plainly that this is **not an alternative to Shor and RSA is untouched**,
+and R327's audit found it returned one channel, one framing and a mis-aimed
+flagship.
+
+The measurements are real (`M.bond_dimension_is_odd_part` — the period state's
+bond dimension is the odd part of the period, RS states are `deg+1`), so the work
+is cited freely and built on never. `B.coding_quantum.fri_is_qft` is banked as a
+fenced ANALOGY pointing at that verdict.
+
+### Two closures worth their nodes
+
+- `K.coding.prony_rank_conjecture_refuted` (R323) — **refuted by the experiment
+  designed to confirm it**: same section depth, opposite list size, and deep
+  linear sections turn out degenerate (1001 agreement sets carrying one codeword).
+  The cleanest kind of closure this campaign produces.
+- `K.lattice.C0_and_northcott_closed` (R305) — `C_0 = 2^222.6` makes Northcott
+  useless and refutes the heuristic resting on it. Kept because **the evaluation
+  is what named the selection problem**, which is now `K.lattice.selection_problem_is_the_wall`
+  (R300): the difficulty is not bounding the haystack but selecting from it.
+
+### And one bridge that is not an analogy
+
+`B.lattice_factoring.nfs` — the seam's lattice **is** the NFS polynomial-selection
+lattice. R315 says the adjustment for factoring is exact, so this is an
+ISOMORPHISM rather than a resemblance, and it is the second genuinely deductive
+cross-domain bridge in the corpus.
+
+---
+
+## Batch 7 — `5ac03ff` (R287) → `a69c791` (R243) — 2026-08-20
+
+50 commits, the **sphere-packing / kissing-number / Delsarte era**.
+**+4 formulas, +3 claims, +2 literature records, +1 bridge, +3 concepts.**
+
+`batch.py next` now prints the advance command with the batch's oldest sha, and
+`advance` warns if it moved fewer than five commits — after batch 6's cursor was
+set to the batch's *newest* sha and moved one commit instead of fifty.
+
+### Forty rounds closed with a number
+
+`K.coding.combinatorial_packing_route_is_dead` is **TERMINAL** and covers the
+bulk of this range: Graham–Sloane pins the packing problem to a 3-bit window,
+leaving the route **short by 108.6 bits**, and the machinery agrees from every
+side — the full Delsarte LP on the signed-Johnson scheme (18 classes, exact orbit
+decomposition), the exact clique computation, and level-1 SDP which **is**
+Delsarte by Schrijver's identity.
+
+TERMINAL rather than REFUTED, and the distinction is the whole point: every one of
+those computations is correct and worth citing. What is dead is the *route*.
+`LANDING_DIGITAL` retires design/Fisher/Johnson counting as proved vacuous, so
+Gate 2 confirms the closure from the other end.
+
+### A terminology fact worth a node
+
+`M.rung_is_eta_n` — the rung is `eta * n`, the literature's gap-to-capacity in
+integer units. The campaign's own note is exact about it: **"we introduced the
+name, not the object"**; `eta` is ABF26's and the integer index is nobody's.
+Recorded because a corpus that cannot tell a coined name from a coined object
+will eventually claim credit for the wrong one.
+
+### Two `[NOT FOUND]`s with reasons
+
+- `L.green_character_sums` — the Green/character-sum literature gives **zero**
+  leverage, *for a nameable reason*: companion matrices are a conjugation, so the
+  machinery sees nothing the orbit structure already gives.
+- `L.mason_abc` — Mason/abc is **vacuous** here because torsion support defeats
+  it, so arrow B of the Ritt program dies while arrow A survives at rank ≥ log₃T.
+
+A negative with a mechanism is worth far more than a bare one, and both of these
+carry theirs.
+
+### And a physics bridge that is not decoration
+
+`K.physics.signs_vanish_at_a_lee_yang_point` (R284–285): the signs disappear
+exactly at `x = 1/2`, which is a **Lee–Yang transition**, and the campaign's
+weight `q = 0.5` sits on it. Banked as SHARED-MECHANISM rather than ANALOGY —
+this explains *why the half is the extremal point* rather than merely resembling
+a physical phenomenon.
+
+---
+
+## Batch 8 — `594cf11` (R242) → `3e1a0a4` (R190) — 2026-08-20
+
+55 commits, the **gate / crystal-fibre / Siegel-unit / adelic** era.
+**+6 formulas, +2 claims, +1 bridge, +4 concepts, and the first quarantine entry.**
+
+### The orthogonal case, handled as the plan says
+
+This is the first range the spine can neither confirm nor retire.
+`LANDING_DIGITAL`'s omission list **names** the window/cylinder/gravity taxonomy,
+the codeword-routing detour, prime-counting Markov, design counting and sporadics
+— it says nothing about the gate chain. So Gate 2 returns "orthogonal", which the
+plan calls the dangerous case.
+
+Handled as written: **bank the self-contained mathematics, quarantine the
+chain-as-a-whole.** Six identities went in live because each stands alone and
+nothing later contradicts them:
+
+- `M.valuation_is_tree_metric` (208-A) — `v(ζ^a − ζ^b) = 2^{v₂(a−b)}`. **The
+  entry valuations *are* the dyadic tree metric**: the arithmetic and the tree are
+  one distance, not two. This is the ancestor of the spine's `M.merkle_depth`, now
+  stepped.
+- `M.graeffe` (242) — the Pell norm **is** the root-squaring transform, so the
+  descent is classical Graeffe rather than a new operation. Stepped into
+  `M.half_adder`: root-squaring is what squaring-is-doubling does to the
+  generating polynomial.
+- `M.parseval_bound` (239), `M.dispersion_torus` (196-A, Dirichlet's unit theorem
+  supplying the topology), `M.cube_local_max` (190-A, **local** maximality only —
+  recorded as the step's hypothesis), `M.crystal_fiber_pure` (205-B).
+
+The quarantine entry states the question that would settle it: **are R224's "two
+gates" the same obligations as `LANDING_DIGITAL`'s Keystone and TIV, or different
+ones?** — and names where to look (R417, the merge commit that adopted
+`LANDING_DIGITAL`). That is a commit I have already passed, so this is resolvable
+without waiting.
+
+### A rate worth knowing before reading this range
+
+`K.coding.gate_era_correction_density`: R210–231 corrects itself roughly every
+third round — a mis-graded 2^230 threshold, a factor-2 conflation, a *void* 32-bit
+softening, a scope error, and a sign-versus-field-condition confusion. Banked as a
+claim because it is the honest reading instruction for the whole era: **assume the
+next round revised it.**
+
+### And one genuine unification
+
+`K.cyclotomic.both_halves_live_in_one_group` (R219): every object in both halves
+lives in the **cyclotomic Siegel units**, and R221 identifies both completions of
+that group as the Chambert–Loir adelic equidistribution setting. The 187–211
+synthesis counts twenty-six proved reductions ending there. Bridged
+`D.cyclotomic ↔ D.dynamics` as SHARED-MECHANISM.
+
+### Quarantine resolved, same session
+
+R417's merge commit answers it in six words: **"Keystone re-founded digitally
+(K1+K2)"**, plus *"TIV corrected to Ring-SIS/SWIFFT"*. So the gate chain was
+**superseded, not refuted** — `K.coding.gate_chain_refounded_digitally`.
+
+The distinction is the whole value of the batch: the analytic machinery of
+R190–242 was correct enough that **its identities survive live**
+(`M.valuation_is_tree_metric`, `M.graeffe`, `M.parseval_bound`,
+`M.dispersion_torus`, `M.crystal_fiber_pure`), while **its architecture did
+not** — the two gates became the digital K1 and K2, and the field question became
+TIV as Ring-SIS. An era is worth its identities, not its framing.
+
+Quarantine back to empty.
+
+---
+
+## Batch 9 — `cd7926e` (R189) → `9456a47` (R140) — 2026-08-20
+
+60 commits, the **geometric / Littlewood-Offord / Sperner** campaign.
+**+6 formulas, +3 claims, +2 bridges, +3 literature records, +1 object.**
+
+### The distinction the earlier corpus got wrong, finally with a source
+
+R142's `THE_ANSWERS.md`: **the two Grand Challenges have different answers,
+exactly one rung apart.** That is the origin of the `δ*` confusion that cost v1 a
+factor of 2^128.8 — banking a *list-decoding* threshold as an *MCA* threshold.
+
+`O.delta_star.LD` is now registered as kin to `O.delta_star`, with the `NOT:` line
+naming the confusion at the point of definition, and `M.two_challenges_one_rung`
+records the separation. R366 (batch 5) already fixed the offset at exactly one
+tree level, so the two ends agree.
+
+**This is the payoff for typing objects.** The error is now unrepresentable: a
+claim about `O.delta_star.LD` cannot be silently used as one about
+`O.delta_star`, because the linter checks kin compatibility.
+
+### The census's classical name
+
+`K.combinatorics.crystal_is_the_littlewood_offord_extremal` (R160, R183, R186):
+both terminal statements **are** Littlewood–Offord problems, the crystal is the
+**Erdős/Sperner extremal layer** with the rate picking the layer, and the Boolean
+lattice, the cellular automaton and the Sierpinski curve are *one object* — Lucas
+being what draws the gasket. Bridged `D.coding ↔ D.combinatorics` as an
+ISOMORPHISM, on the proof path.
+
+This is the most useful kind of entry the corpus can hold: it names the classical
+problem the census actually is, so the literature becomes searchable.
+
+### Six routes closed with one claim
+
+`K.coding.elementary_routes_priced_and_closed` is TERMINAL and covers: the
+log-convexity mechanism (R188, refuted **by measurement**), the compression lemma
+(R165, likewise), naive symmetrisation (R161, killed by a rung-1 counterexample),
+plurality moments (R144-B, void at *every* order), the naive fibre tower (R168,
+loose by 2910×), and the limit LP (R158, infeasible at n ≥ 48).
+
+Note how many died by *measurement* rather than argument — R5 in the method claim
+(*"claims here die from being written in full or run at n = 16, 32"*) is visibly
+true of this range.
+
+### Three literature verdicts, all with mechanisms
+
+Kleitman/Kruskal–Katona **vacuous** (the shadow machinery bounds the wrong
+direction for this layer, and the reason corrected R182's dictionary); Coulangeon
+**partial** (the design machinery runs the cold direction, which is ours, but does
+not reach the hot side); Li–Wan **found but redundant** (its key quantity *is* the
+campaign's Theorem A).
+
+---
+
+## Batch 10 — `5ab2a82` (R139) → `f6e0e0b` (R88) — 2026-08-20
+
+60 commits. **+7 formulas, +3 claims, +2 bridges, +2 literature, +1 object.**
+
+Best find: `M.residual_is_one_number` — the whole arithmetic residual of the
+safety half is a single number, `rho_sigma(p-nonzero) <= 6.2147`, from the 111–131
+synthesis. **It survives 300 rounds unchanged and reappears at HEAD**: R429
+computes the allowance as `2^2.851 = 7.2147 = 1 + 6.2147` exactly. A number that
+old and that stable is the opposite of the volatile ones the corpus is built to
+track.
+
+Also: `L.dvornicich_zannier` — the ternary criterion **is** the classical problem
+of *sums of roots of unity vanishing modulo a prime*. R96 reads them and finds the
+gap **structural and doubly forced** by the prize's own hypotheses, so the
+literature names the object without closing it. And
+`K.complexity.sos_and_pc_cannot_capture_divisibility` — a genuine proof-complexity
+**barrier**, not a hard route: SoS and Polynomial Calculus provably cannot capture
+divisibility, which is the shape of every condition in the chain.
+
+---
+
+# CHECKPOINT (planned, after batch 10)
+
+**433 / 3669 commits (12%).** Lint clean. Counts: 64 claims, 93 formulas, 43
+steps, 22 objects, 53 concepts, 10 domains, 16 bridges, 8 literature records, 14
+closed nodes, 0 quarantined (1 raised, 1 resolved same session).
+
+### Does `ask` beat grepping the notes? — Yes, and demonstrably
+
+Query *"what is the census and is the margin safe"* returns, in order: the
+**REFUTED** `margin_17_5_bits` **marked refuted**, then the live
+`census_target_is_crystal` — i.e. you see the wrong answer *labelled wrong*
+rather than not seeing it. Alongside: four closed-nearby nodes each with its
+`killed_by` commit, and the relevant literature. Grep gives you the 17.5 figure
+with no indication it died.
+
+`independence(M.crystal_count)` = **4 independent of 4 paths** —
+*"genuinely independent confirmation"*. `derivation(M.dirt_bound)` = **1
+independent of 5** — five paths that all funnel through the same
+`M.budget + M.crystal_count` hop, correctly reported as *not* independent. This is
+the query v1 could not express, and it is working.
+
+### Quarantine rate — healthy
+
+One entry raised (the gate chain), one resolved in the same session. The gates are
+biting without blocking: the linter refused 17 orphan claims in the spine, 9 more
+in batch 1, a mis-drawn `contradicts` edge in batch 4, and a mis-keyed `killed_by`
+in batch 6.
+
+### Budgets — one is on track to overshoot
+
+| registry | now | budget | note |
+|---|---|---|---|
+| domains | 10 | 12 | fine |
+| objects | 22 | 80 | fine |
+| concepts | 53 | 100 | **watch** |
+| formulas | 93 | 250 | **on track to overshoot** |
+
+At 12% of history, 93 formulas extrapolates linearly to ~775. Saturation will cut
+that hard — batches 3, 7 and 8 were already mostly closures — but linear is not
+the right model and I should not assume saturation rescues it.
+
+**Mitigation, from here:** prefer attestation over new formulas whenever a round
+restates an identity already banked, and run a formula-consolidation sweep at
+batch 20 rather than waiting for the cap. The rule that a formula is atomic stays;
+what needs discipline is not minting the *same* identity twice under two rounds'
+notations.
+
+### Defect found and fixed at the checkpoint
+
+`ask` was returning **all eight** literature records for any query — the filter
+`q & tokens(about)` fired on any shared token in an id like `C.vanishing_sums`.
+Replaced with a real relevance score. The same query now returns
+`L.dvornicich_zannier` (0.167) and `L.prime_power_tiling` (0.10) and nothing else.
+
+### Verdict: continue
+
+The design is doing what it was built for, the failure modes it targets are being
+caught in my own work, and the cost is ~10k tokens per 50-60 commits. Continuing
+to genesis.
+
+---
+
+## Batch 11 — `1a31856` (R87) → `9cd0363` (R31) — 2026-08-20
+
+70 commits, the **crystallography / physics-transfer** era — where "information
+crystals" came from. **+5 formulas, +3 claims, +4 bridges, +4 concepts, +1
+quarantine.**
+
+### A contradiction, quarantined rather than reconciled
+
+R62 calls the fold **nilpotent** — zero entropy, 2-adic contraction, cosets as
+cylinder sets. R348 (banked in batch 5) calls it a **lossless power map** — full
+shift, no attractor, anti-Lorenz. **Zero entropy and full shift cannot both
+describe one map in one metric.**
+
+The obvious reconciliation is the angular/radial split from R97: contraction in
+the q-adic *radial* direction, full shift in the multiplicative *angular* one. It
+is probably right — and it is **my inference, not either round's statement**, so
+banking it would be exactly the plausible-bridge move this corpus exists to
+refuse. Quarantined with the question (*in which metric is each statement made?*)
+and the two single-file commits to read.
+
+This is the first genuine cross-batch contradiction the traversal has produced,
+286 rounds apart, and it was caught by the graph rather than by memory.
+
+### Four bridges, spanning the full range of the type system
+
+| bridge | type | |
+|---|---|---|
+| `B.coding_dynamics.rule60` | **ISOMORPHISM** | the crystal **is** a row of Pascal mod 2 — Rule 60's orbit, additive as ours must be (only 8 of 256 elementary rules are, so Rule 30 was the wrong picture) |
+| `B.coding_physics.crystallography` | **SPECIALIZATION** | systematic absences, extinction groups and Wilson statistics translate exactly onto band vanishing |
+| `B.coding_physics.grem` | **SHARED-MECHANISM** | REM is the random domain, GREM the smooth one with the fold tower as hierarchy; the residual sits in the **frozen** phase |
+| `B.coding_physics.holography` | **ANALOGY, fenced** | wrong bridge: `q log2 p = n` exactly, so the relation is *capacity*, not an area law, and the Bruhat–Tits tree has the wrong boundary |
+
+### The most useful closure in the batch
+
+`K.physics.crystallography_reaches_johnson_and_stops` — **crystallography's own
+upper bound IS the Johnson bound**. The discipline that already solves *"infer the
+structure from which reflections vanish"* was exactly the right thing to ask, its
+four techniques come back three saturated and one needing an input the domain does
+not supply, and crystallography's own verdict (R56) is that **absences are not
+enough**.
+
+TERMINAL: a genuinely useful translation that terminates precisely where the
+archimedean place is exhausted. That two independent disciplines stop at the same
+radius is the strongest evidence in the corpus that the radius is real.
+
+Also `K.physics.sporadics_are_stealthy_hyperuniform_not_quasicrystals` — R33 said
+quasicrystals, R34 corrected it to stealthy hyperuniform glasses in the very next
+round. The corrected identification is banked *with the wrong one named*.
+
+---
+
+## Batch 12 — `de7c4f6` (R31) → `a9100fa` — 2026-08-20
+
+200 commits, and **the regime changes here.** Everything older than round 31 is a
+different working style: hundreds of small `notes:` / `Domain:` / `WIP` /
+`experiments:` commits rather than one dense round per commit. Density per commit
+falls by an order of magnitude, so batches from here run at 200–300.
+
+**+5 formulas, +3 claims, +1 literature, +3 concepts.**
+
+### The founding results
+
+`K.coding.mca_up_to_capacity_is_disproved` — **MCA up to capacity is DISPROVED,
+and the smooth domain is the mechanism.** Round 1 proves the unsafe half
+unconditionally and reduces the safe half to a single radius. That is the whole
+programme's starting point, and the shape has held for 429 rounds: an attack side
+that closes early and a safety side that is one radius.
+
+`M.two_functors` (R17) — the tower carries exactly two functors, radial (the fold)
+and angular (Galois), **and the granularity is a theorem rather than a modelling
+choice**. This is the origin of `C.angular_radial` and of R97's later "angular =
+Galois, radial = fold", now stepped into `M.butterfly`.
+
+`M.square_root_line` (R23) — *the prize IS the square-root line, and the barrier
+is the ratio of two square roots*. Stepped into `M.sqrt_barrier` (R101), which
+sharpens it to **0.50 bits below sqrt|F|**. Eighty rounds apart, same object,
+better constant — the kind of chain the formula graph exists to make visible.
+
+### A supersession found by reading backwards
+
+`M.coboundary_holography` — *"holography lands exactly; flat primes = Mersenne
+divisors"*. Superseded by R69's `M.holography_is_capacity`, banked last batch:
+`q log2 p = n` exactly, so the relation is **capacity, not an area law**, and the
+Bruhat–Tits tree has the wrong boundary.
+
+Worth noting what is *not* refuted: the Mersenne-divisor observation stands. Only
+the holographic framing around it dies. Recorded that way, because deleting the
+whole node would lose a correct arithmetic fact.
+
+### Two barriers, both still live
+
+`K.complexity.pte_is_the_barrier_on_both_sides` (R27) — PTE appears on *both*
+halves, and the blocking instrument meant to get past it is itself blocked by an
+NP-hardness result. Together with `K.complexity.sos_and_pc_cannot_capture_divisibility`
+(batch 10), the corpus now holds two independent complexity-theoretic barriers,
+and neither has been retired by anything later.
+
+Also `K.coding.moment_method_closed_with_an_exact_criterion` — TERMINAL, closed in
+*both* forms (P-M1 at R14 and the conditioned second moment at R88), so the method
+never needs re-running: cite the criterion.
+
+---
+
+## Batch 13 — `2ebb184` → `1431201` — 2026-08-20
+
+300 commits, the **harith / accident-count / crystal-spectroscopy** era — the
+earlier programme, before the prize rounds. **+4 formulas, +3 claims, +2 bridges,
++3 literature, +1 domain, +1 object.**
+
+### The scoping fact the whole programme answers
+
+`K.coding.the_prize_intends_reading_A` — determined **from the source**: the prize
+intends a **given field**, and "every code" over it. Not a family statement, not
+an average over fields.
+
+That is why `K.coding.T4_holds_for_almost_every_prime` is TERMINAL rather than
+live, and the two are now linked. I first drew that edge as `contradicts`, which
+is wrong — the theorem is *true*. What reading A bounds is its **sufficiency**.
+Re-drawn — and the *second* attempt was wrong too: `refines` is a support edge, and
+the linter refused a LIVE node leaning on a TERMINAL one. Correct on the third try:
+the edge belongs on the **closed** node, pointing at the reason it is closed. T4
+now carries `about → reading A`, and its `why_closed` names the claim.
+
+Getting this wrong in the other direction is how a corpus ends up either deleting
+a correct theorem or quietly treating it as a proof.
+
+### A kin pair that must not be conflated
+
+`O.harith` (the accident count, this era's "wall") is registered kin to `O.N_0`
+(the later dirt count) with an explicit `NOT:` — **they are different objects**.
+One counts arithmetic coincidences, the other ternary ideal vectors. Related in
+spirit, and bounds do **not** transfer between them without re-derivation. The
+step from `M.period_unit` to `M.dirt_observable` carries that as its
+`introduces_hypothesis`.
+
+This is the same shape as the `δ*` error, caught before it could happen rather
+than after.
+
+### Four routes closed, one of them against a whole class
+
+`K.harith.accident_count_barriers` is TERMINAL and covers: the almost-periodic
+(Bohr) route — *the trivial bound in disguise*; the fourth-moment route — closed,
+and it **caught a tautology in the campaign's own measurements**; sign coherence —
+a **no-go against a whole class of proofs**, the strongest of the four; and JL/RIP
+— addressing **the wrong axis entirely**, which is now a fenced ANALOGY bridge to
+`D.signal` rather than a lingering idea.
+
+The live signal-processing bridge is worth keeping: mutual coherence zero, Nyquist
+exact, so **an arithmetic accident is aliasing rather than noise**, and accidents
+read as undetected errors.
+
+### And a number that stood
+
+`M.hard_cap`: `v_0 = pi^2/9` **exactly**, with the trace pinched two-sided — and
+the wall survives its most credible published attack by **75 bits**, with the
+resonance-method lead retired by measurement.
+
+---
+
+## Batch 14 — `cbb2370` → `5f205e5` — 2026-08-20
+
+350 commits, the **harith / QFT-transfer** era. **+3 formulas, +3 claims, +2
+bridges, +3 concepts, +1 quarantine.**
+
+### The round-number collision, found in the data
+
+This batch's rounds are numbered **R254–289**. So are the ones in batch 7 — the
+kissing catalogue, the Musin cap, the Baker certification, the parity
+supersession. **They are different tracks.** Batch 7's are the prize programme;
+these are the earlier *harith* programme, committed months before. Same numbers,
+unrelated content.
+
+Nothing is mis-banked: every node is anchored to a commit, so the two sets never
+touched. But this is the concrete vindication of dropping round numbers as
+bookkeeping — a corpus keyed on "R254" would have silently merged two unrelated
+research tracks, and the merge would have looked clean.
+
+Recorded as a quarantine entry that is a **reading warning** rather than an open
+question: when a source cites a bare round number, resolve it by commit date
+before trusting the reference.
+
+### A methodology this corpus is a coarser version of
+
+`K.method.absence_is_graded_not_binary` (R261, harith): the earlier programme
+graded absence into **ten kinds with attested exemplars and six discrimination
+tests** — refuted, not-posable, *refused at typing*, not invoked, not supplied.
+
+My `REFUTED / TERMINAL / SUPERSEDED / UNVERIFIED` split is a blunter version of
+the same instinct, and the source is worth knowing about: this programme had
+already worked out that *"we do not have it"* must never be one undifferentiated
+verdict.
+
+### Three physical pictures, one kept
+
+`K.physics.tower_is_a_ttn_not_a_mera` — the tower is a **tree** tensor network,
+and the missing disentanglers are what make the banked flatness flat. Meanwhile
+R259 demotes the de Sitter triple identity to a **fenced rhyme** keeping only its
+rate (the two deltas are different objects), R262 finds exactly **one spent loop**
+in the LQG inventory, and R276 **refuses the holography name outright** while
+banking the underlying three-legged fact without it.
+
+That last move — *bank the fact, refuse the name* — is the same discipline as this
+corpus's fenced bridges, arrived at independently.
+
+### And a finding that is a mixture
+
+`K.coding.gamma_is_gauge_on_words_and_a_dial_on_configurations`: gamma is
+unobservable on words and controlling on configurations, and **the mixture IS the
+finding** rather than a defect in the measurement. Recorded with its evidence,
+whose null was full invariance.
+
+---
+
+## Batch 15 — `3f2d5e8` → `0ebdac1` — 2026-08-20
+
+400 commits, the **harith accident-count** era. **+5 formulas, +3 claims, +1
+bridge, +2 concepts.**
+
+### The origin of TIV, three hundred rounds early
+
+`K.lattice.a_sporadic_is_a_short_lattice_vector` — *a sporadic solution **is** a
+nonzero short lattice vector*, in dimensions 16 and 32. That single
+identification is where the entire lattice framing begins, and it is what
+eventually becomes the ternary ideal vector of `Q.tiv`. Stepped into
+`M.weight_floor`: the short-vector reading is what makes a lattice minimum apply
+at all.
+
+Reading backwards makes this legible in a way reading forwards would not — the
+node at HEAD (`TIV ∈ NP`, Ring-SIS, decidable) now has a visible ancestor 300
+rounds back that says only "this is a short vector".
+
+### The one classical technique that fires
+
+`K.coding.the_fibre_is_a_constant_weight_code` — the fibre **is** a
+constant-weight code, so the packing bound **is** its Johnson bound, and the
+Delsarte improvement on it is a THEOREM with **exact rational dual witnesses at
+all 98 cells**. Schrijver's SDP level 1 provably adds nothing, confirmed here and
+again independently at prize-track R272.
+
+Two tracks, months apart, running the same computation and getting the same
+answer, is the strongest form of attestation in the corpus.
+
+### A retraction worth reading twice
+
+`K.harith.four_closures_and_a_circular_retraction` is TERMINAL and covers four
+dead ends, but one of them earns its own note: a local recursion **verified at 13
+of 50 cells and was CIRCULAR at the other 37**. Partial verification concealed
+it entirely.
+
+That is a warning the corpus should carry explicitly, and it is exactly why
+`verified_how` records *scale* rather than a bare "verified".
+
+### Also
+
+`M.gamma_is_w_over_n` — gamma = w/n, so **w = 2 is the strongest end**: a bound
+there gives every gamma, Johnson included. Stepped to `M.rung_is_eta_n`, since the
+rung and gamma are the same gap in two normalisations.
+
+`B.coding_chemistry.huckel` — the syndrome **equals** the Hückel energy, and the
+conclusion does *not* follow: the crystal is **not** aromatic and no one-body
+translation-invariant reading survives. Fenced so the energy identity is not
+re-imported with aromaticity attached.
+
+---
+
+## Batch 16 — `5280bca` → `60d0458` — 2026-08-20
+
+450 commits, the **"Domain" physics-dictionary** era. **+5 formulas, +3 claims,
++1 bridge, +3 concepts.**
+
+### An era that dismantled itself, honestly
+
+This range builds a complete physical reading of the domain — particles, gravity,
+Lorentz structure, instantons, branes, cosmological constants — and then **audits
+it to nearly nothing**: the particle table has **no fermions**, there is **no 137
+and none should exist**, mirror symmetry **dies twice**, Langlands is GL(1) and
+already spent, and the validation table has **no load-bearing row** because
+flatness is *a fit or a tautology*.
+
+`K.physics.the_toe_dictionary_has_no_referents` is TERMINAL and records that
+verdict. `B.coding_physics.toe` is the fenced bridge, with the fence naming what
+survived.
+
+**What survived is banked as mathematics, not physics** — and it is not nothing:
+
+- `M.fold_is_symplectic_reduction` — the fold **is** linear symplectic reduction
+  by Z/2, with **frequency parity as the moment map**. The fold as a group
+  quotient rather than a map someone chose.
+- `M.radial_filtration_is_v2` — the fold network's radial filtration **is** the
+  `v₂` filtration. Stepped into `M.valuation_is_tree_metric` from batch 8: three
+  eras, one filtration.
+- `M.shell_is_ramification_depth` — the shell **is** the ramification depth at 2.
+- `M.honest_completion_is_Z2` — the honest completion is `Z_2`; the continuum adds
+  nothing.
+
+### The barrier worth the whole batch
+
+`K.cyclotomic.no_finite_place_only_proof_can_exist` (R44) — the adelic payoff is a
+**prohibition**: no proof of the accident bound using only the finite places can
+exist. A barrier on **proof shape**, not a difficulty.
+
+That is the third independent barrier in the corpus (with PTE and SoS/PC), and it
+is the one that explains a pattern visible across the whole traversal — why the
+archimedean place keeps reappearing in a programme that would plainly rather work
+digitally.
+
+### And an absence with a proof
+
+`K.physics.the_absence_of_boosts_is_a_theorem` — there are no boosts, and this is
+a theorem, not a poverty of the model: the ultrametric's isometry group has none.
+An absence with a proof is the only kind worth recording.
+
+---
+
+## Batch 17 — `089f218` → `8de6cf3` — 2026-08-20
+
+500 commits, the **Conj:SA / self-averaging / excess** era — *this is the material
+v1's ledger was scoped to* ("sections 00–13, through self-averaging").
+**+6 formulas, +3 claims, +2 literature, +3 objects, +1 bridge.**
+
+### Where v1's wrong rows came from
+
+`K.census.h_max_equals_2_is_false` — **h_max = 2 at every n = 2^v is FALSE**:
+h_max = 3 at n = 1024, p = 1492993, **with the witness exhibited and verified**.
+v1's own schema notes that the `h_max` target moved *four times*; here is the
+commit that settled it, and it settled it with a single counterexample rather than
+more estimation.
+
+Its evidence record states the scale honestly: *one witness, exhaustive search not
+needed, because one counterexample settles a universal claim.* That is the right
+shape for a refutation and the wrong shape for a confirmation, and the field
+records which it is.
+
+### A third counting object, kept apart from the other two
+
+`O.Exc` is registered kin to **both** `O.harith` and `O.N_0`, with a `NOT:` saying
+plainly that it is a **third, distinct** counting object. Three eras, three counts,
+routinely conflated in prose. Bounds do not transfer.
+
+### The structural result of the era
+
+`K.census.conj_SA_is_beyond_every_pointwise_bound` — Conj:SA is a **large-values**
+estimate, and the pointwise ceiling `n^3 log n` **is** the interval, so the
+conjecture lies strictly beyond *every* pointwise bound. It also has an exact
+incidence form: `Conj:SA ⟺ I(Q_G, L(Q_G)) = O(N)` on an explicit **self-dual**
+point-line configuration, measured at n = 128 and 256.
+
+Saying in advance that no pointwise method can close it retires a whole class of
+attempts — the same service `K.coding.counting_is_vacuous` performs for the later
+programme.
+
+### A literature verdict that reads very differently now
+
+`L.padic_newton_polygon_sweep` — the p-adic Newton-polygon method was ruled
+**structurally inapplicable**, for a stated reason: *"the ramification is backwards
+— 2 is totally ramified."*
+
+**The later digital programme makes that exact fact its central theorem.** Same
+observation, opposite conclusion, ~300 rounds apart. I have recorded both without
+adjudicating: they are about different objects (`O.Exc` vs the pencil families),
+so this is not formally a contradiction — but it is the single most interesting
+thing the backwards traversal has surfaced, and it is now visible in one place.
+
+### And the era's reading instruction
+
+`K.census.the_self_averaging_programme_corrected_itself_repeatedly`: a sup/mean
+computed against the wrong divisor, an off-diagonal half that was circular, a
+proposed salvage refuted by its own run, and a clustering bound that closed with a
+proof **going the other way**. This is why v1's rows from this era could not be
+trusted without re-attestation.
+
+---
+
+## Batch 19 — `a1d1421` → `d083cd1` (GENESIS) — 2026-08-20
+
+412 commits, the **condensate / gas / Lean-formalisation** era, ending at the
+repository's first commit. **+6 formulas, +3 claims, +1 object, +2 concepts.**
+
+### The programme's own meta-law
+
+`K.method.identities_survive_mechanisms_die` — written at Findings §14 against a
+**twelve-item retraction ledger**:
+
+> **Identities survive, mechanisms die.**
+
+Exact relations keep their value across reversals; the explanatory stories built
+on them do not. That is the empirical case for this corpus's central design
+decision — a **fine-grained mathematics ledger and a coarse claim ledger** — and
+the programme reached it by itself, from its own retraction history, before any of
+this was built.
+
+Everything the traversal saw supports it. The eras that dissolved
+(cylinder/gravity, the gate chain, the TOE dictionary, the sphere-packing route)
+lost their *architecture* and kept their *identities* — `M.valuation_is_tree_metric`,
+`M.graeffe`, `M.fold_is_symplectic_reduction`, `M.parseval_bound` are all still
+live, banked out of eras that were otherwise closed.
+
+### Genesis still reaches HEAD
+
+`M.subset_sum_law` — the exact `3^{s/2}` subset-sum law, Lean-formalised in the
+repository's **first week** (Corollary C.7). It is the ancestor of
+`M.ladder_count = (3^{n/4} − 1)/2`, still live at HEAD 3669 commits later, and the
+step is now drawn.
+
+The very first mathematical content in the repository is still load-bearing. Two
+further genesis-week results are Lean-checked and unconditional: `M.E_C_exact`
+(`E_C = 15s³ − 45s² + 40s`) and `M.K_growth_logarithmic`.
+
+### And a correction to the literature, immediately fenced
+
+`K.cyclotomic.a_lam_leung_overstatement_corrected` — the converse holds on 2-power
+domains, which **corrects a Lam–Leung overstatement**; it is FALSE in general with
+a sharp classification of which `s` admit it; and it is characteristic 0, so it
+does **not** prove the `F_p` formula. Correcting the published literature and
+fencing your own correction by characteristic, within three commits.
+
+### One more defect, caught at the last batch
+
+Commit `fd2af4b` touches only `experiments/condensate_exact_formula.py`, and
+`seedlib` filtered provenance files to `.md`/`.lean` — so `file` came back empty
+and six records were written with unusable provenance. The linter refused all six.
+`seedlib` now accepts `.py`/`.tex` **and raises** if a commit yields no citable
+file, rather than silently writing an empty string.
+
+---
+
+# BACKFILL COMPLETE — `d083cd1` (genesis) reached
+
+**3669 / 3669 commits, 19 batches, lint clean with `--anchors`.**
+
+| | count |
+|---|---|
+| claims | 91 |
+| formulas | 133 |
+| derivation steps | 64 |
+| objects | 27 |
+| concepts | 78 |
+| domains | 11 |
+| regimes | 4 |
+| bridges | 27 |
+| literature records | 14 |
+| closed (REFUTED / SUPERSEDED / TERMINAL) | 20 |
+| quarantined | 2 |
+
+**Budgets held.** Formulas landed at 133 against a budget of 250 — the batch-10
+checkpoint worried they would overshoot on a linear extrapolation to ~775, and
+saturation cut it as the plan predicted. Objects 27/80, concepts 78/100, domains
+11/12.
+
+**Mode switched to `incremental`.** The watermark is the starting HEAD. New
+commits are now processed **forward**, oldest-first — correct precisely *because*
+the history is banked, so a new retraction applies to a node that already exists.
+
+### What the traversal caught in its own work
+
+The gates fired on me, repeatedly, and that is the evidence they work: 17 orphan
+claims in the spine and 9 more in batch 1; `G.prize` carrying `n = 2^20` when it
+is 256 (SPINE-REVISION 1); a claim granularity 4× too fine until flagged; a
+`contradicts` edge that should have been `refines`; a `killed` key the schema
+never reads; an edge drawn in the wrong direction twice before the linter forced
+the third, correct version; and provenance with an empty filename.
+
+None of those would have been caught by a corpus that recorded what commits said.
+
+### Still open
+
+- **2 quarantine entries** — the fold's entropy (nilpotent at R62 vs full shift at
+  R348, probably the angular/radial split but *not stated by either round*), and
+  the round-number collision between the prize and harith tracks (a reading
+  warning, not a defect).
+- **242 unpinned anchors** — by design; pin lazily when reasoning about a claim.
+- **153 PROVED/THM nodes at `read_depth: COMMIT`** — candidates for upgrade to
+  `NOTE` if anything resting on them turns load-bearing.
+
+---
+
+# PHASE 3 — connectivity sweep
+
+The backfill's own claim — *"the graph is a graph this time"* — needed measuring
+rather than asserting. Measured, it was **not yet true of formulas.**
+
+| type | nodes | isolated before | after |
+|---|---|---|---|
+| claim | 91 | 1 | **1** |
+| formula | 133 | **32** | **1** |
+| concept | 78 | 9 | 0 |
+| object | 27 | 2 | 0 |
+| **total** | 388 | 72 (19%) | **31 (8%)** |
+
+*(v1: 304 of 938 claims, 32%.)*
+
+**The lint invariant only covered claims**, so claims came out at 1/91 while
+formulas — never checked — came out at 32/133. Every formula was correctly
+*banked*; a quarter of them were never *connected*. The rule "drawing the edges is
+the work" was enforced on one node type and not the other.
+
+Fixed by drawing **28 real derivation steps** (not filler — each is a relation the
+sources state), attaching the 9 unused concepts to formulas that use them, and the
+2 unused objects to the formulas that define them.
+
+One of those steps was refused: `M.coboundary_holography → M.holography_is_capacity`,
+because a LIVE step may not derive from a SUPERSEDED node. The linter was right and
+the step was both redundant and invalid — supersession is already recorded by the
+`superseded_by` field, and re-stating it as a derivation would have made a dead
+node look load-bearing.
+
+**`connectivity()` is now part of `notices`**, reported by type on every lint run,
+so this is measured continuously instead of by an ad-hoc script at the end. It
+counts a node connected if anything points at it **by edge or by field** — object,
+concepts, domains, holds_in, kin, states, superseded_by, a symbol binding, a step,
+or a literature record's `about`.
+
+`literature` and `bridge` rows are reported separately rather than as orphans:
+they are leaves by design, retrieved through the `literature`, `bridges` and
+`domain_map` tools rather than by being pointed at.
+
+**Residue: 2 genuine isolates out of 388.**
+
+---
+
+# PHASE 3 — the query surface, tested and repaired
+
+Two defects, both found by actually running the tools rather than by reading them.
+
+**1. Registry rows outranked real content.** Asking *"can a counting or
+second-moment argument prove safety at capacity"* returned `C.second_moment` and
+`C.littlewood_offord` above the claim that answers it. A concept's gloss is one
+short line, so raw Jaccard scores it higher than a full claim. Fixed with a
+type weighting — claims and formulas at 1.0, registry rows at 0.4–0.5. The same
+query now returns, in order:
+
+1. `K.coding.counting_is_vacuous` (PROVED/LIVE)
+2. `K.coding.second_moment_blind` (PROVED/LIVE)
+3. `M.census_factorization` (PROVED/LIVE)
+4. `K.coding.moment_method_closed_with_an_exact_criterion` (PROVED/**TERMINAL**)
+
+The two negative theorems, then the identity, then the closed route with its
+status visible. That is the answer, and it is the answer grep cannot give.
+
+**2. Three tools were documented and never registered.** `bridges`, `domain_map`
+and `concept` were in the plan's tool list and absent from `TOOLS`. Now
+implemented — 32 tools.
+
+`concept` is the one that matters for the unification: `C.fold` returns 4 claims
+and 6 derivation steps across coding, p-adic analysis, physics and dynamics. **A
+concept appearing across several domains is where the unification actually
+lives**, and that is now a query.
+
+### The bridge census
+
+27 bridges: **7 ISOMORPHISM, 2 SPECIALIZATION, 9 SHARED-MECHANISM, 9 fenced
+ANALOGY.**
+
+The nine fences are the corpus's most distinctive asset — nine cross-domain
+readings that looked compelling, were tested, and failed, each recorded with the
+reason:
+
+| bridge | why it is fenced |
+|---|---|
+| `ntru` | rank-1 ideal vs rank-2 module — the attacks do not transfer |
+| `lorenz` | ours is *anti*-Lorenz: lossless, no attractor |
+| `holography` | `q log2 p = n` is capacity, not an area law |
+| `rip` | JL/RIP constrain the wrong axis |
+| `huckel` | the energy identity holds, the aromaticity conclusion does not |
+| `crystal` | vocabulary only — zero occurrences in the Lean development |
+| `desitter` | only the rate survives; the two deltas are different objects |
+| `toe` | dismantled by its own audit |
+| `fri_is_qft` | exact enough to compute with, not a proof route |
+
+Deleted, each of these gets re-invented. Recorded with its fence, each stays dead.
+
+---
+
+# IMPROVEMENT 1 — coverage honesty
+
+The traversal **read** all 3669 commits and **banked from 201 of them (5.5%)**.
+That is a defensible ratio — round-level commits were mined and the
+`notes:`/`WIP`/`experiments:` mass was skimmed — and it was **silent**, which is
+the failure mode this corpus exists to prevent.
+
+Worse, it is skewed against where the commits are:
+
+| week | commits | cited | |
+|---|---|---|---|
+| 2026-08-17 | 380 | 92 | **24.2%** |
+| 2026-08-10 | 533 | 52 | 9.8% |
+| 2026-08-03 | 510 | 16 | 3.1% |
+| 2026-07-27 | 833 | 20 | 2.4% |
+| 2026-07-20 | 1034 | 15 | **1.5%** |
+| 2026-07-13 | 404 | 6 | **1.5%** |
+
+**Four of six weeks are below 4%.** The harith, Domain/TOE, Conj:SA and condensate
+eras are *sampled*, not swept — and I had been describing the traversal as a
+sweep.
+
+### What is now true instead
+
+`coverage()` is in `corpuslib`, cached, computed from git and the graph. Three
+consequences:
+
+1. **`ask` returns a `coverage` block on every answer**, and each hit from a thin
+   stretch carries an `era_warning`: *"the week of 2026-07-27 has 833 commits and
+   only 2.4% are cited here. Treat absence of a result from this stretch as
+   UNSEARCHED, not as absence."*
+2. **A `coverage` tool** reports density by week or month, names the sampled
+   stretches, and returns **claims per domain** alongside — because that is
+   lopsided the same way: `D.coding` 66, then lattice 20, combinatorics 17,
+   cyclotomic 16, and a tail down to `D.signal` 1. Eleven domains is not eleven
+   *covered* domains.
+3. **A lint notice** names any month under 4% with more than 100 commits.
+
+Every hit now also flags **`sourcing`** when a PROVED/THM node was mined from a
+commit message without the note being read.
+
+The rule this encodes: **in a sampled stretch, absence is UNSEARCHED, not
+absent.** A knowledge base that cannot tell those apart will be confidently wrong
+in exactly the places it has looked least.
+
+---
+
+# IMPROVEMENT 2 — read_depth upgrade, and a contradiction resolved by it
+
+144 of 179 LIVE PROVED/THM nodes were at `read_depth: COMMIT`. Ranked by
+transitive `downstream` count, the top ones were read properly. The point was
+verification, not relabelling — and reading changed the content in every case:
+
+**`M.parseval_bound`** (17 downstream) — the commit message said
+`N(g) ≤ √P₂(g)`. The note gives `P₂` explicitly (**ordered** pairs, diagonal
+included), says the off-diagonal is a **theta function of the coincidence lattice
+with Gaussian weights ≈ 2^−1.46s**, and carries a payoff I had missed entirely:
+**`N₁₆ ≤ 2^93.7·√(1+Θ_off)` — twenty-two bits below the packing bound 2^116.2, for
+every p and arbitrary nodes**, the largest unconditional gain since R226.
+
+**`M.rule_60`** (13 downstream) — the commit said "the crystal is a row of Pascal
+mod 2". The note gives the automaton as **multiplication by (1+x), nilpotent of
+index exactly n**, verified n = 4…512; the crystal identity
+`1_{μ_d} = (1+x)^{n−n/d}` verified **27/27**; and Rule 90 as Rule 60 **squared**
+with nilpotency n/2.
+
+**`M.census_exponent`** (16) — confirmed, and the note states its own provenance:
+X exact by Stirling, Y is R365-A, proved.
+
+### And the quarantined contradiction resolved — from the sources
+
+Batch 11 quarantined R62's *nilpotent, entropy zero* against R348's *full shift,
+entropy log 2*, refusing to bank my guess that it was the angular/radial split.
+
+Reading both notes settles it, and **each round states its own domain explicitly**:
+
+- **R62 §1:** *"On exponents the fold is r → 2r mod n"* — nilpotent at 2-power n,
+  topological entropy **zero**, 2-adically a contraction.
+- **R348 §1:** *"f(z) = z²"* — full 2-shift, entropy **log 2**, Haar, no attractor.
+
+**Two different maps share the name "fold."** One acts on exponents, one on
+points. It was a *terminology* collision, not a mathematical one — the angular and
+radial faces of one construction, each with its own dynamics.
+
+Banked as `K.dynamics.two_maps_share_the_name_fold` at `read_depth: NOTE`, with
+`M.fold_on_exponents_is_nilpotent` added so both maps are now in the graph.
+Quarantine down to one.
+
+*The instinct was right and banking it would still have been wrong.* The
+difference between "probably the angular/radial split" and "both rounds say so in
+their first line" is the difference this corpus is built on.
+
+---
+
+# IMPROVEMENTS 4–6 — made detectable rather than bulk-filled
+
+Two of the six gaps could have been closed by writing content into empty fields.
+That would have been the wrong fix: `payoff` and `evidence` must come from what a
+source *states*, and inventing 128 payoffs would put unsourced prose into the one
+place the corpus is supposed to be trustworthy.
+
+So both are now **lint notices**, closable incrementally as sources are read:
+
+- **22 nodes describe a measurement in `verified_how`** — *"verified at n=32"*,
+  *"400/400"*, *"exhaustive"*, *"267 primes"* — **but are not filed `MEASURED` and
+  carry no evidence record**, so they have no `null` and no `scale`. Only 10 nodes
+  are filed MEASURED, 7 with full records. Nearly every measurement failure in
+  this programme traced to the **null**, not the data, so this is the discipline
+  that most needs exercising and is least exercised.
+- **128 LIVE formulas have no `payoff`** — nothing indexes them by what they buy.
+  I restored that field arguing it was the only one that does, then used it on 62
+  claims and 6 formulas.
+
+`ask` ranking was fixed earlier in this pass (type weighting, so a one-line
+concept gloss no longer outranks the claim that answers the question). Its
+remaining weakness stands and is worth naming: **it is token Jaccard**, so
+"anticoncentration" will not match "Littlewood–Offord" unless both strings appear.
+The `about`-keyed literature index and the concept registry mitigate this — a
+subject search finds the review even when the wording differs — but a synonym
+layer is the obvious next improvement.
+
+## Where the corpus stands after this pass
+
+| | |
+|---|---|
+| claims / formulas / steps | 92 / 134 / 91 |
+| questions | **8** (was 3) |
+| quarantined | **1** (was 2) |
+| isolated | 2 of 388 |
+| lint | **0 problems, 7 notices** |
+
+The seven notices are the honest to-do list, and every one of them names a real
+gap rather than a stylistic preference. That is the state I would rather hand over
+than a clean board.

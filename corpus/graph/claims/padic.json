@@ -1,0 +1,41 @@
+{
+ "K.padic.mod_2_is_the_condition_not_an_approximation": {
+  "concepts": [
+   "C.total_ramification"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "commit": "769537b0",
+      "date": "2026-08-20",
+      "file": "notes/PRIZE_PROOF_ROUND427_20260820.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.ladder_levels"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "provenance": [
+   {
+    "commit": "769537b0",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND427_20260820.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The rung-a condition IS 'e_j = 0 mod 2' in Z[zeta_{2^a}], because v(2) = 2^{a-1} is exactly the demanded valuation. Working mod 2 is not a leading-order approximation — it is the condition, and everything derived at that precision is an identity.",
+  "status": "PROVED",
+  "verified_how": "426-J's valuation count"
+ }
+}
