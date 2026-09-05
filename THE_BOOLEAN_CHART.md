@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **Ground truth in the sparse regime (O026 §118) `[T]`:** every line at conductor 16 over `𝔽_97` and `𝔽_113`: at rate ½ rung 4
+  the maximum census is 4, attained only by §116's periodic family, with a residue of 3 on generic lines; rungs 5–6 and rate ¼
+  rungs 8–9 have census 1 everywhere (only lines one point from the code are pierced by many sets, all with one certificate).
+  Conductor 32 at rate ½: rung 8 max 3 at the `μ_4` two-term line, rung 7 (`t` odd) max 3, the same `X^4 ± X^{12}` — the rung-8 family carried down by monotonicity (a superset of a pierced set pierces at every lower rung with the same certificate); every other line 1. O2 verified exactly for every
+  line at one conductor. Harness `experiments/o026db_ground_truth_pairs.py`.
+
 - **The reciprocal lines and the vanishing-sum principle (O026 §117) `[P]`+`[T]`:** for `X^m + εX^{hi−m}` the rows `i` and `a−i`
   are conjugate, so the line imposes `⌈(a−1)/2⌉` conditions — the ternary runners-up at `n = 32` explained. `X^m(1+X)` is the
   coordinate line on `T ⊎ {n/2}` with the middle record silent; its family grows 13 → 2797 from `n = 32` to `64` against the
