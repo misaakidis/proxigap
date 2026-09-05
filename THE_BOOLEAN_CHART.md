@@ -1037,6 +1037,15 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **TIV-freeness structurally (O026 §104) `[P]`:** the residue at the arena is a short-vector statement in the prime ideal
+  lattice `𝔭 = (p, ζ − g)` of `ℤ[ζ_{2L}]`; Minkowski/AM–GM gives `λ_1² ≥ p^{2/L}`, the 448-bit certificate, and at the arena
+  `p^{2/L} = 16 < L` with the Gaussian heuristic at `0.94L`: an ideal-SVP certification, not a geometry-of-numbers theorem.
+  Three exits: merit-factor bounds (open), certifying one ideal (infeasible), or design (`L ≤ 64`, or the dense regime).
+  Harness `experiments/o026cn_tiv_structural.py`.
+- **Full spark at prime powers (O026 §105) `[P]`+`[finite]`:** `2×2` minors vanish iff `v_2(Δt) + v_2(Δc) ≥ m+1`; every
+  vanishing `3×3`/`4×4` minor with fold-injective rows and columns has joint depth `≥ m+2`; none vanish at `N = 25, 27`.
+  Conjecture: joint depth `≤ a−1` at `p^a` ⟹ nonzero. Harness `experiments/o026co_spark.py`.
+
 - **The audit (O026 §103) `[P]`:** the prize's residue (R537) is the rung-1 class product; §§101–102 prove the count in the
   dense regime `L > 4\ln p`, but the prize's arena `3^L ≤ ε^*p` (`L = \frac12\log_2 p`) is sparse, where Parseval shows no
   sup-norm Fourier bound can certify TIV-freeness — the difficulty is integrality, not the subgroup. **The residue is not
