@@ -298,6 +298,39 @@
   "status": "MEASURED",
   "verified_how": "[M]; the evenness was subsequently derived, and the axis rule with it"
  },
+ "K.coding.abundance_is_binding_one_layer_up": {
+  "concepts": [
+   "C.fold",
+   "C.blindness"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.carry_grading_is_layer_locality"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.grain",
+  "payoff": "it was never the opposite of binding -- which retires the reading under which the abundant strata looked like the danger",
+  "provenance": [
+   {
+    "anchor": "**abundance is binding one layer up**",
+    "commit": "d496af5",
+    "date": "2026-08-24",
+    "file": "notes/PROTOCOL_DICTIONARY_20260824.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Abundance is binding one layer up: the certificate binds the FOLDED configuration and is blind to what the fold destroyed. At t = 0 it is literally the layer-down certificate, and at t = 1 the image is the entire problem one octave down, as a set.",
+  "status": "PROVED",
+  "verified_how": "[P] both extreme strata proved; the t = 1 set identity verified exact at two orders"
+ },
  "K.coding.answer_point_has_a_third_named_triple": {
   "concepts": [
    "C.naming_guard",
@@ -4609,6 +4642,50 @@
   "status": "DERIV",
   "verified_how": "[P] -- from the conductor of the character"
  },
+ "K.coding.the_best_plans_are_not_the_most_numerous": {
+  "concepts": [
+   "C.spread_vs_cluster"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.safety_is_no_mixture"
+   },
+   {
+    "kind": "about",
+    "to": "M.fibre_collapse"
+   }
+  ],
+  "evidence": [
+   {
+    "null": "the abundant strata are the dangerous ones",
+    "scale": "n = 32, rho = 1/2, rung 2, exhaustive over all strata",
+    "verdict": "concentrated corruption is abundant and redundant; spread corruption is scarce and efficient; the top stratum is empty (0 of 1,966,080)"
+   }
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.rate_half"
+  ],
+  "object": "O.stratum",
+  "payoff": "what stops the prover at the efficient end is SCARCITY, not concealment -- which is a different theorem from the one the abundance framing was reaching for",
+  "provenance": [
+   {
+    "anchor": "**The prover's best plans are not their most numerous.**",
+    "commit": "d496af5",
+    "date": "2026-08-24",
+    "file": "notes/PROTOCOL_DICTIONARY_20260824.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Measured exhaustively at the answer point (n = 32, rho = 1/2, rung 2): strata t = 2,3 hold 80 percent of the option set and buy 51 percent of the coverage, while strata t >= 4 hold 8 percent and buy 45 percent. At t >= 4 the fibre is exactly the rotation orbit, so the fold hides nothing and every distinct plan is a distinct challenge.",
+  "status": "MEASURED",
+  "verified_how": "[M] exhaustive at n = 32; the emptiness of the top stratum is also proved whenever the two missing cells sit at odd 2-adic distance"
+ },
  "K.coding.the_budget_cannot_close_on_the_kernel_alone": {
   "concepts": [
    "C.two_horn_budget",
@@ -4816,6 +4893,43 @@
   "statement": "The bridge is an EQUALITY, not a bound: rank M(S) = 0 is correlated agreement and rank 1 is exactly one bad challenge, so Bad(L) is the image of S -> gamma_S. Two lines of rank algebra, no smoothness, every pair -- which is what moved the chain from marked to derived.",
   "status": "PROVED",
   "verified_how": "[P] R525, and the argument uses no smoothness, so it applies to every pair"
+ },
+ "K.coding.the_certificate_map_expands": {
+  "concepts": [
+   "C.certify_absence",
+   "C.merkle_collision"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.lattice.the_sis_regime_is_inverted"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.the_merkle_intuition_inverts"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.T",
+  "payoff": "the reason the whole question is information-theoretic with no hardness assumption anywhere in the chain",
+  "provenance": [
+   {
+    "anchor": "**The map is expanding, not compressing.**",
+    "commit": "d496af5",
+    "date": "2026-08-24",
+    "file": "notes/PROTOCOL_DICTIONARY_20260824.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The certificate map sends about 2^124 configurations into a field of 2^255 elements, so NOTHING FORCES A SINGLE COLLISION -- where collisions exist they are structural, and where the structure runs out there are none. A hash compresses and its collisions are forced; this map expands.",
+  "status": "PROVED",
+  "verified_how": "[P] a counting comparison; the audit that found no hardness assumption in the chain is recorded separately"
  },
  "K.coding.the_chain_is_machine_checked_section_by_section": {
   "concepts": [
@@ -5473,6 +5587,39 @@
   "status": "PROVED",
   "verified_how": "[P] R531 s2; the l-dependence is an upper bound and is acknowledged as likely loose"
  },
+ "K.coding.the_merkle_intuition_inverts": {
+  "concepts": [
+   "C.merkle_collision",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.census_identity"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.T",
+  "payoff": "stops the reading under which abundance looks like weakness -- same tree, opposite sign, because the attack is equivocation in one case and coverage in the other",
+  "provenance": [
+   {
+    "anchor": "Same tree, opposite sign, because the attack",
+    "commit": "d496af5",
+    "date": "2026-08-24",
+    "file": "notes/PROTOCOL_DICTIONARY_20260824.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The cryptographic reflex misfires here and the reason is the QUANTIFIER, not the tree: a Merkle adversary wants one root with two openings, a proximity adversary must COVER a random gamma chosen after they commit. So their resource is image size, and every collision is wasted adversarial work.",
+  "status": "PROVED",
+  "verified_how": "[P] the two attack models set side by side, with the quantifier order identified as the difference"
+ },
  "K.coding.the_mod8_phenomena_are_one_conductor": {
   "concepts": [
    "C.the_comma",
@@ -5547,6 +5694,43 @@
   "statement": "The parity pincer is the node system read at the kill digit -- the SEVENTH independent derivation of that system, owned as a duplicate with the canonical form named rather than banked as new.",
   "status": "PROVED",
   "verified_how": "each derivation is named in the document with its round, and one canonical form is designated"
+ },
+ "K.coding.the_open_region_is_the_mixtures": {
+  "concepts": [
+   "C.spread_vs_cluster",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.safety_is_no_mixture"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.the_best_plans_are_not_the_most_numerous"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.stratum",
+  "payoff": "names the open set precisely, so 'what remains' is a region rather than a feeling",
+  "provenance": [
+   {
+    "anchor": "the open region is exactly the mixtures",
+    "commit": "d496af5",
+    "date": "2026-08-24",
+    "file": "notes/PROTOCOL_DICTIONARY_20260824.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The open region is exactly the mixtures -- the intermediate carry grading, where the band the stratum presents is wide enough to couple layer-down coefficients but not wide enough to resolve the configuration. In the chain's category language: width at least 2.",
+  "status": "PROVED",
+  "verified_how": "[P as marked] both ends closed, the middle open; the width criterion is the chain's own"
  },
  "K.coding.the_prize_intends_reading_A": {
   "concepts": [],
@@ -5754,6 +5938,47 @@
   "statement": "THE_PROOF.md s9 is behind the repository's own record: it states c = H(mu) as closed at R519, while a later commit records c = log2(3)/2 with the H(mu) form retracted. Flagged by the review, not touched.",
   "status": "PROVED",
   "verified_how": "the review compared the document against the commit that retracted the form"
+ },
+ "K.coding.the_protocol_dictionary": {
+  "concepts": [
+   "C.naming_guard",
+   "C.correlated_agreement"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.rung_is_excess_constraints"
+   },
+   {
+    "kind": "about",
+    "to": "M.census_identity"
+   },
+   {
+    "kind": "about",
+    "to": "L.abf26_prize_document"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.T",
+  "payoff": "the reader's bridge the paper owes, and the single artefact that stops the programme's vocabulary reading as private machinery",
+  "provenance": [
+   {
+    "anchor": "| certificate | the **forced batching coefficient** `γ` |",
+    "commit": "d496af5",
+    "date": "2026-08-24",
+    "file": "notes/PROTOCOL_DICTIONARY_20260824.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every private term has a standard one: configuration is the error support and its locator, family is the consistent agreement sets, certificate is the FORCED BATCHING COEFFICIENT gamma, image is the bad set of [ABF26] Def 4.3, fibre is gamma's multiplicity, rung is the gap to capacity in coordinates, and cell is a fibre of the FRI fold.",
+  "status": "PROVED",
+  "verified_how": "[L] a one-page table, each row checked against the standard source's own definition"
  },
  "K.coding.the_sampler_is_blind_to_exactly_the_tiv_line": {
   "concepts": [

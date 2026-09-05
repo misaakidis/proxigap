@@ -711,6 +711,17 @@ b*c(a) + x*a*c(b) = a*b*(w + a^2 + x*b^2)
   - [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.pair_equations] via C.pair_free
 - `c426586` SAFETY.md
 
+### `M.carry_grading_is_layer_locality`
+
+```
+t = m/2 - #{full cells}:   t counts how much of the corruption is LOCAL TO THIS FRI LAYER versus inherited from the layer below.   The certificate reads the tower at a height set by t
+```
+- EQUATION, PROVED
+- holds when: a full cell -- both siblings corrupted -- folds upward intact; a lone sibling stays at this layer. At t = 0 the certificate IS the layer-down certificate, cert(T) = +-e_{(j+1)/2}(pi T). At t = 1 the image is the whole problem one octave down, image(t=1)_n = Bad_{n/2} AS A SET
+- regimes: G.smooth
+- verified: [P] the two extreme strata proved; the t = 1 identity verified exact at two orders
+- `d496af5` notes/PROTOCOL_DICTIONARY_20260824.md
+
 ### `M.carry_law_opened`
 
 ```
@@ -770,6 +781,17 @@ census <= (1 + N_0(p)) * (a pure domain quantity)
 - regimes: G.smooth
 - verified: R405-C made formal
 - `a14df528` notes/PRIZE_PROOF_ROUND422_20260820.md
+
+### `M.census_identity`
+
+```
+|Bad| = |F| / <fibre>   EXACTLY,   and the soundness error is eps = |Bad| / |field|
+```
+- IDENTITY, PROVED
+- holds when: family = the prover's option set (error supports satisfying the a-1 excess constraints); certificate = the challenge that particular lie defeats; image = the challenges the prover can defeat at all; fibre = redundancy. The prover's advantage is not HOW MANY LIES THEY CAN BUILD but HOW MANY DISTINCT CHALLENGES those lies cover. The REFUTED Bad <= F is this identity with the fibre dropped to 1 -- which is exactly the step that made it vacuous at deployed scale
+- regimes: G.general
+- verified: [P] by definition of the three quantities; the fibre is the multiplicity of the certificate map
+- `d496af5` notes/PROTOCOL_DICTIONARY_20260824.md
 
 ### `M.census_map`
 
@@ -4887,6 +4909,17 @@ rung a = eta * n
   - [M.gamma_is_w_over_n] via C.angular_radial
 - `e45f6e88` notes/NOTE_THE_RUNG_20260818.md
 
+### `M.rung_is_excess_constraints`
+
+```
+s = kappa + a,  so s agreement points impose a - 1 EXCESS CONSTRAINTS.   a = 1: kappa+1 points and kappa+1 unknowns, exactly determined and always solvable -- THE ATTACK.   a = 2: one excess constraint, marginal -- WHERE THE PRIZE SITS.   a >= 3: comfortable.   And delta = 1 - rho - a/n
+```
+- EQUATION, PROVED
+- holds when: the entire source of difficulty, and the reason the answer point is a RUNG rather than a radius: the rung is the answer, in units of one evaluation point
+- regimes: G.general
+- verified: [P] a dimension count
+- `d496af5` notes/PROTOCOL_DICTIONARY_20260824.md
+
 ### `M.rung_law_linear`
 
 ```
@@ -5056,6 +5089,17 @@ safety(3)  <=>  (MK): no mixed-parity member is dark,  for kappa >= 4
 - derivations: 1 path(s), **1 independent**
   - [M.even_branch_mass] via C.pair_free,C.carry_law → [M.mass_quantization] via C.frobenius → [M.even_branch_mass] via C.pair_free,C.carry_law → [M.minimal_mass_safety+M.mass_quantization] via C.frobenius,C.pair_free
 - `c426586` SAFETY.md
+
+### `M.safety_is_no_mixture`
+
+```
+|Bad| <= sum_t |F^{(t)}| / fibre(t) <= eps* |field|
+```
+- INEQUALITY, DERIV
+- holds when: safety is the statement that NO MIXTURE of concentrating and spreading covers enough of the challenge space. Neither pure strategy works: concentration gives many plans defeating the same few challenges, spreading gives distinct challenges but almost no legal plans, and the top stratum is EMPTY
+- regimes: G.smooth
+- verified: [P as marked] the two ends are proved and the top stratum measured empty; the mixtures are the open region
+- `d496af5` notes/PROTOCOL_DICTIONARY_20260824.md
 
 ### `M.sampler_fixed_field`
 

@@ -232,9 +232,11 @@
 | M.carry_automaton | the three-addend carry automaton: states {0,1,2}; a rise 0 -> 1 needs t >= 2, a plateau at 1 needs t in {1,2}, an excursion 1 -> 2 needs t = 3, and 2 is unreachable from 0 | DERIV | LIVE |
 | M.carry_formula | e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2 | PROVED | LIVE |
 | M.carry_free_exchange | b*c(a) + x*a*c(b) = a*b*(w + a^2 + x*b^2) | THM | LIVE |
+| M.carry_grading_is_layer_locality | t = m/2 - #{full cells}:   t counts how much of the corruption is LOCAL TO THIS FRI LAYER versus inherited from the layer below.   The certificate reads the tower at a height set by t | PROVED | LIVE |
 | M.carry_law_opened | fold(Q) = Q_2' + T_2(beta) + R*beta     -- second band + pair layer + middle band | THM | LIVE |
 | M.cascade_collapse | v(G_k) = 2^{v_2(Delta)} * (2^{v_2(k)} - 1) | THM | LIVE |
 | M.census_accounting | invariant(336)  union  branchA(112)  union  branchC(256)  =  the h = 32 census,  656 = 656 AS SETS | THM | LIVE |
+| M.census_identity | \\|Bad\\| = \\|F\\| / <fibre>   EXACTLY,   and the soundness error is eps = \\|Bad\\| / \\|field\\| | PROVED | LIVE |
 | M.census_split_656 | 656 = 40 + 40 mono-parity + 576 MIXED;   the banked fold-depth spectrum {1:16, 2:64, 4:576} IS the parity split | PROVED | LIVE |
 | M.certificate_dichotomy | ring 37,376  +  phantom-pair 28,672  =  all 66,048 open vectors;  zero beyond pairs | MEASURED | LIVE |
 | M.certificate_recursion | ker(Psi_Z^ring)^T = { (mu, nu) : nu in ker Theta_Y^T,  Psi_Y^T mu = Ccal^T nu } | THM | LIVE |
@@ -499,6 +501,9 @@
 | K.coding.fifth_family_agrees_across_classifications | The misaligned members at h = 64 ARE the fifth family found by the parity classification: two independent routes -- the parity classification and the antipodal fold -- agree on the one object born at that conductor. | MEASURED | LIVE |
 | K.coding.no_single_reflection_is_bounded_alone | No single reflection equation bounds the odd-odd depth: each of the three reaches past its own phase level on 90k deep pairs per conductor, while the JOINT matching depth peaks at 13 of 16 and 10 of 32. The even-split law is a statement about the conjunction. | MEASURED | LIVE |
 | K.coding.the_antipode_is_invisible_to_even_invariants | No instrument in the radial chart can see the antipode: every isometry-invariant function is even while the antipode class is odd, det mod 2 is permutation-invariant so no determinantal certificate sees it, and valuations are automorphism-invariant. | PROVED | LIVE |
+| K.coding.the_certificate_map_expands | The certificate map sends about 2^124 configurations into a field of 2^255 elements, so NOTHING FORCES A SINGLE COLLISION -- where collisions exist they are structural, and where the structure runs out there are none. A hash compresses and its collisions are forced; this map expands. | PROVED | LIVE |
+| K.coding.the_merkle_intuition_inverts | The cryptographic reflex misfires here and the reason is the QUANTIFIER, not the tree: a Merkle adversary wants one root with two openings, a proximity adversary must COVER a random gamma chosen after they commit. So their resource is image size, and every collision is wasted adversarial work. | PROVED | LIVE |
+| K.coding.the_protocol_dictionary | Every private term has a standard one: configuration is the error support and its locator, family is the consistent agreement sets, certificate is the FORCED BATCHING COEFFICIENT gamma, image is the bad set of [ABF26] Def 4.3, fibre is gamma's multiplicity, rung is the gap to capacity in coordinates, and cell is a fibre of the FRI fold. | PROVED | LIVE |
 | K.coding.the_surgery_program_is_moves_plus_a_base | The classification is a surgery programme: an index given by the charge residue, three block moves -- lift, packet, parity-coset -- one anomaly-matching lemma per move, and an enumerated base. Two moves are closed and the third has exact counts. | DERIV | LIVE |
 | K.coding.three_convention_hazards | Three conventions have each produced a documented bug -- the wrap sign (twice), level orientation, and transform direction -- so the normative document fixes all three and BANS the word 'horizon', which had been used in at least four incompatible senses. | PROVED | LIVE |
 | K.coding.two_coordinate_systems_are_one_equation | The corpus's two coordinate systems -- parity halves and the antipodal fold -- are one equation: the fold equation is Newton's identity for the core, and its odd part is exactly the proportionality of the core's parity halves. | PROVED | LIVE |
@@ -620,6 +625,7 @@
 | M.lit.slack_is_necessary | [YZ26] Thm 3.3:  at ZERO SLACK (E+ = E) one cannot do better than error ~ E/q -- an explicit syndrome line violates the strong (E, E, (K-1)/q) proximity-gap conclusion for every linear code with d(C) >= 2E + 2 | THM | LIVE |
 | M.lit.syndrome_ball | for C = ker(H):   y is within Hamming distance E of C   <=>   Hy lies in the SYNDROME BALL  H_E := { Hx : wt(x) <= E } | THM | LIVE |
 | M.moore_tiv_min_weight | Moore-freeness, TIV and injectivity are all the MINIMUM TERNARY WEIGHT of cyclotomic codes | DERIV | LIVE |
+| M.rung_is_excess_constraints | s = kappa + a,  so s agreement points impose a - 1 EXCESS CONSTRAINTS.   a = 1: kappa+1 points and kappa+1 unknowns, exactly determined and always solvable -- THE ATTACK.   a = 2: one excess constraint, marginal -- WHERE THE PRIZE SITS.   a >= 3: comfortable.   And delta = 1 - rho - a/n | PROVED | LIVE |
 
 **Claims**
 
@@ -769,6 +775,7 @@
 | M.mca_almost_all_fields | the Grand MCA answer holds unconditionally for all but a 2^-101.7 fraction of admissible fields | PROVED | LIVE |
 | M.monomial_attack | the pair is two monomials:  f_1 = x^k (the classical deep hole), f_0 = x^{k+m},  m = a* - 1;   g_gamma = x^k (x^m + gamma).   With S the m-fold preimage of a base agreement set, V_S(X) = V_{S'}(X^m), and gamma = the numeral  makes  u := g_gamma - V_S  a codeword | PROVED | LIVE |
 | M.powers_cost_log_l | using one challenge and its POWERS, rather than l independent challenges, costs up to log2(l) bits of soundness;   the safety margin at delta* is 14.6 - log2(l), not 14.6 | PROVED | LIVE |
+| M.rung_is_excess_constraints | s = kappa + a,  so s agreement points impose a - 1 EXCESS CONSTRAINTS.   a = 1: kappa+1 points and kappa+1 unknowns, exactly determined and always solvable -- THE ATTACK.   a = 2: one excess constraint, marginal -- WHERE THE PRIZE SITS.   a >= 3: comfortable.   And delta = 1 - rho - a/n | PROVED | LIVE |
 | M.sqrt_barrier | the prize's threshold sits 0.50 bits BELOW sqrt\\|F\\| | PROVED | LIVE |
 | M.square_root_line | the prize IS the square-root line;  the barrier is the ratio of two square roots | PROVED | LIVE |
 | M.staircase | beta(a,n) = beta_free(n / 2^{ceil(log2 a)}) + O(1) -- CONSTANT ON DYADIC RUNG BRACKETS, halving at edges, dust only at bracket-entry rungs.   Hence a* = 2^{s*-1} + 1  with  s* = ceil(log2(c n / A)),  and  delta* = 1 - rho - a*/n | PROVED | LIVE |
@@ -1108,6 +1115,7 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.census_identity | \\|Bad\\| = \\|F\\| / <fibre>   EXACTLY,   and the soundness error is eps = \\|Bad\\| / \\|field\\| | PROVED | LIVE |
 | M.eps_mca_alphabet_invariant | eps_mca is exactly alphabet-invariant | PROVED | LIVE |
 | M.fri_round_error | err_t = eps_mca(C_t, delta) + \\|Lambda(C_t^{=2}, delta)\\|/\\|F\\| | PROVED | LIVE |
 | M.lit.bchks25_error_is_tight_at_johnson | just below Johnson the MCA error is O_rho(n / eta^5);  EXACTLY AT Johnson it jumps to Omega(n^2 / \\|F\\|) | THM | LIVE |
@@ -1144,6 +1152,7 @@
 | M.lit.tensorswitch_query | query complexity  =  lambda / (-log(1 - delta^2))      (TensorSwitch) | THM | LIVE |
 | M.powers_cost_log_l | using one challenge and its POWERS, rather than l independent challenges, costs up to log2(l) bits of soundness;   the safety margin at delta* is 14.6 - log2(l), not 14.6 | PROVED | LIVE |
 | M.pushdown | eps = w^{h/2} makes the Boolean ring an EXACT COMPLEX (eps^2 = 0, ker = im), so the kill is a cokernel class and pushing it down the fold is sound in one line;   depth spectrum {1:16, 2:64, 4:576} | THM | LIVE |
+| M.safety_is_no_mixture | \\|Bad\\| <= sum_t \\|F^{(t)}\\| / fibre(t) <= eps* \\|field\\| | DERIV | LIVE |
 
 **Claims**
 
@@ -1203,6 +1212,7 @@
 |---|---|---|---|
 | M.K2_family_decay | the family-level weight law: stratum profile decays in t      [FALSE]   measured at n = 32:  11440, 70560, 299648, 280960, 41728, 11776, 7168 -- PEAK AT t = 2 | MEASURED | REFUTED |
 | M.bad_le_family | Bad <= F  (the fibre is at least 1, and the grain factor is a bonus), so safety at rung a holds whenever the telescoped base family fits A - O(log^2 n) | DERIV | REFUTED |
+| M.census_identity | \\|Bad\\| = \\|F\\| / <fibre>   EXACTLY,   and the soundness error is eps = \\|Bad\\| / \\|field\\| | PROVED | LIVE |
 | M.census_map | #{bad gamma} = \\|Phi(F_j)\\|, Phi(T) = (-1)^j e_{j+1}(T) | PROVED | LIVE |
 | M.collision_law | the fold-hash is COLLISION-RESISTANT MODULO ITS OWN SYMMETRIES | MEASURED | LIVE |
 | M.crystal_fiber_pure | the Phi-fibre of the crystal is pure, unconditionally | PROVED | LIVE |
@@ -1214,6 +1224,7 @@
 | M.larsen_SL2 | the finite branch of Larsen is excluded, so G_geom(F_j) >= SL_2 | PROVED | LIVE |
 | M.pinned_count | \\|F_j\\| = C(n/2, n/4 - 1) for j = 1 mod 4 | MEASURED | LIVE |
 | M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE |
+| M.safety_is_no_mixture | \\|Bad\\| <= sum_t \\|F^{(t)}\\| / fibre(t) <= eps* \\|field\\| | DERIV | LIVE |
 
 **Claims**
 
@@ -1236,9 +1247,16 @@
 | id | expr | status | standing |
 |---|---|---|---|
 | M.bellman_seam | building and verifying are VALUE ITERATION FROM THE TWO ENDS OF ONE BELLMAN EQUATION on the pair's joint tree: the builder matches inside the smallest subtrees and promotes excess upward, the verifier peels digits shallow-to-deep | PROVED | LIVE |
+| M.carry_grading_is_layer_locality | t = m/2 - #{full cells}:   t counts how much of the corruption is LOCAL TO THIS FRI LAYER versus inherited from the layer below.   The certificate reads the tower at a height set by t | PROVED | LIVE |
 | M.grain | g = gcd(j+1, n); at rate 1/2 the middle index gives g = n/4 | PROVED | LIVE |
 | M.telescoping_unique_decoding | for T != T' m-subsets of mu_n and F a coefficient readout with alive bits:  F(T) != F(T')  UNLESS the pair lies in the FAILURE GROUPOID generated by (i) grain -- the domain's rotations and the flip -- and (ii) strata identifications, which re-book by (a,u) -> (a+u)/2^tau | DERIV | LIVE |
 | M.transport_isometry | the certificate map is an ISOMETRY -- up to grain, strata, and one h-shifted sign sheet -- from the 2-adic TRANSPORT metric on configurations to the q-adic metric on values | PROVED | LIVE |
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.coding.abundance_is_binding_one_layer_up | Abundance is binding one layer up: the certificate binds the FOLDED configuration and is blind to what the fold destroyed. At t = 0 it is literally the layer-down certificate, and at t = 1 the image is the entire problem one octave down, as a set. | PROVED | LIVE |
 
 ## `O.h_level` — the level vector h_nu(T)
 
@@ -1478,6 +1496,7 @@
 | M.renormalization | (a, u)  ->  (a + u) / 2^tau;   rate = readout depth;  the squaring cascade mu -> mu^{2^tau} | PROVED | LIVE |
 | M.rung | a := s - kappa | DEFINITION | LIVE |
 | M.rung_is_eta_n | rung a = eta * n | PROVED | LIVE |
+| M.rung_is_excess_constraints | s = kappa + a,  so s agreement points impose a - 1 EXCESS CONSTRAINTS.   a = 1: kappa+1 points and kappa+1 unknowns, exactly determined and always solvable -- THE ATTACK.   a = 2: one excess constraint, marginal -- WHERE THE PRIZE SITS.   a >= 3: comfortable.   And delta = 1 - rho - a/n | PROVED | LIVE |
 | M.rung_value | X(a) ~ n/2 - a^2/(n ln 2); buying B bits costs a ~ sqrt(4 + B n ln 2) | PROVED | LIVE |
 | M.scheduled_margin_rung_squared | on the scheduled family the Johnson margin is exactly the rung squared per cell | DERIV | REFUTED |
 | M.slack_law | sigma' = sigma/2 - u,   sigma = mass - rung.   Every telescope terminates within log2(sigma_0) folds: at sigma = 0 the CORNER (maximal gap => coset => torsor value), or at sigma < 0 OVERSHOOT, which is EMPTY | PROVED | LIVE |
@@ -1693,12 +1712,21 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.carry_grading_is_layer_locality | t = m/2 - #{full cells}:   t counts how much of the corruption is LOCAL TO THIS FRI LAYER versus inherited from the layer below.   The certificate reads the tower at a height set by t | PROVED | LIVE |
 | M.census_accounting | invariant(336)  union  branchA(112)  union  branchC(256)  =  the h = 32 census,  656 = 656 AS SETS | THM | LIVE |
 | M.census_split_656 | 656 = 40 + 40 mono-parity + 576 MIXED;   the banked fold-depth spectrum {1:16, 2:64, 4:576} IS the parity split | PROVED | LIVE |
 | M.halves_classification | with even halves, either one half has an odd number of odd elements (min(alpha,beta) = 1, v(e_1) = 2), or one half is: empty, a class mod 2 (forcing beta = 1), a cross pair of classes mod 4, or Z/n (padding) | PROVED | LIVE |
 | M.mersenne_pinning | the Mersenne-pinning theorem (regime emptiness)      [FALSE AS STATED] | CONJ | REFUTED |
 | M.pure_fibre_dichotomy | v(e_1(S)) = h/2   <=>   S is a pure fibre set Pbar \\| (Pbar + h/2);   otherwise v(e_1) < h/2, the antipodal-law regime | PROVED | LIVE |
+| M.safety_is_no_mixture | \\|Bad\\| <= sum_t \\|F^{(t)}\\| / fibre(t) <= eps* \\|field\\| | DERIV | LIVE |
 | M.telescoping_unique_decoding | for T != T' m-subsets of mu_n and F a coefficient readout with alive bits:  F(T) != F(T')  UNLESS the pair lies in the FAILURE GROUPOID generated by (i) grain -- the domain's rotations and the flip -- and (ii) strata identifications, which re-book by (a,u) -> (a+u)/2^tau | DERIV | LIVE |
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.coding.the_best_plans_are_not_the_most_numerous | Measured exhaustively at the answer point (n = 32, rho = 1/2, rung 2): strata t = 2,3 hold 80 percent of the option set and buy 51 percent of the coverage, while strata t >= 4 hold 8 percent and buy 45 percent. At t >= 4 the fibre is exactly the rotation orbit, so the fold hides nothing and every distinct plan is a distinct challenge. | MEASURED | LIVE |
+| K.coding.the_open_region_is_the_mixtures | The open region is exactly the mixtures -- the intermediate carry grading, where the band the stratum presents is wide enough to couple layer-down coefficients but not wide enough to resolve the configuration. In the chain's category language: width at least 2. | PROVED | LIVE |
 
 ## `O.witness` — a witness set S
 

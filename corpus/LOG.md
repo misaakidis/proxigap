@@ -3378,3 +3378,53 @@ and the check that found it was a *demand*, not a computation.
 
 **Bound.** 0 problems with `--anchors`; isolated formulas at the 23-node
 baseline; closed nodes 46 → 47.
+
+---
+
+## Batch 49 — the protocol dictionary (gap backfill 29/29 by count; the range is not yet exhausted)
+
+**Range** `d496af5` … `90e504c`, 30 commits (rounds 462–484 and the four lens
+notes).
+**Source read**: `notes/PROTOCOL_DICTIONARY_20260824.md` @ `d496af5`, in full.
+
+**Why this note above the twenty-three rounds in the range.** The rounds are
+summarised by the R470–516 synthesis banked in batch 47. The dictionary is not:
+it is the artefact that translates the programme's private vocabulary into
+`[ABF26]`'s, and the user's stated failure mode — *"many times we reinvent things
+with the same or equivalent framing"* — is exactly what a missing dictionary
+causes.
+
+**Banked — 4 formulas.** `M.census_identity` (`|Bad| = |ℱ|/⟨fibre⟩`, **exactly**),
+`M.rung_is_excess_constraints` (`s = κ + a`, so `a−1` excess constraints: `a = 1`
+is exactly determined and always solvable — that *is* the attack; `a = 2` is
+marginal and is where the prize sits), `M.carry_grading_is_layer_locality` (`t`
+counts how much corruption is local to this FRI layer, and the certificate reads
+the tower at a height set by it), `M.safety_is_no_mixture`.
+
+**`M.census_identity` corrects the record on a refuted node.** Batch 48 banked
+`M.bad_le_family` (REFUTED — true and vacuous at deployed scale). This identity
+shows *why*: `Bad ≤ ℱ` is the identity **with the fibre dropped to 1**. The
+fibre is not slack in a bound; it is the prover's wasted work, and discarding it
+is the step that emptied the theorem. Recorded on the live node, with an `about`
+edge rather than a support edge onto the refuted one.
+
+**A cross-lane confirmation, the second this rebuild has produced.**
+`K.coding.the_certificate_map_expands`: the certificate map sends ≈2^124
+configurations into a field of 2^255, so nothing forces a single collision.
+Batch 46 banked `K.lattice.the_sis_regime_is_inverted` from R528's SWIFFT
+dictionary — *SIS is interesting because the map compresses; TIV-freeness asks
+it to be injective.* Same observation, two lanes, four days and two documents
+apart, neither citing the other. The edge is now in the graph.
+
+**Banked — 6 claims**, including `K.coding.the_protocol_dictionary` (the
+translation table itself), `K.coding.the_merkle_intuition_inverts` (the
+difference is the *quantifier*: a Merkle adversary wants one root with two
+openings, a proximity adversary must cover a `γ` drawn after they commit — so
+collisions are wasted adversarial work), `K.coding.abundance_is_binding_one_layer_up`,
+and `K.coding.the_best_plans_are_not_the_most_numerous` (measured exhaustively at
+the answer point: strata `t ≥ 4` hold 8 % of the option set and buy 45 % of the
+coverage — what stops the prover at that end is **scarcity, not concealment**).
+
+**Bound.** 0 problems with `--anchors`. One support-edge violation was raised by
+the linter and fixed correctly rather than around: a LIVE identity may not
+`refine` a REFUTED inequality, and the relation is history, not support.

@@ -733,6 +733,43 @@
   },
   "verified_how": "checked against ABF26 itself"
  },
+ "M.rung_is_excess_constraints": {
+  "area": "core",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.rung"
+   },
+   {
+    "kind": "about",
+    "to": "M.answer_point_general"
+   }
+  ],
+  "expr": "s = kappa + a,  so s agreement points impose a - 1 EXCESS CONSTRAINTS.   a = 1: kappa+1 points and kappa+1 unknowns, exactly determined and always solvable -- THE ATTACK.   a = 2: one excess constraint, marginal -- WHERE THE PRIZE SITS.   a >= 3: comfortable.   And delta = 1 - rho - a/n",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "the entire source of difficulty, and the reason the answer point is a RUNG rather than a radius: the rung is the answer, in units of one evaluation point",
+  "kind": "EQUATION",
+  "payoff": "explains in three lines why capacity is unreachable and why the open problem sits at exactly one rung",
+  "provenance": [
+   {
+    "anchor": "> ### `s = κ + a`. The **rung** `a` is how many agreement points the prover must produce *in excess of the code's dimension*.",
+    "commit": "d496af5",
+    "date": "2026-08-24",
+    "file": "notes/PROTOCOL_DICTIONARY_20260824.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "code": "O.code",
+   "delta_star": "O.delta_star",
+   "rung": "O.rung"
+  },
+  "verified_how": "[P] a dimension count"
+ },
  "M.sqrt_barrier": {
   "area": "core",
   "expr": "the prize's threshold sits 0.50 bits BELOW sqrt|F|",
