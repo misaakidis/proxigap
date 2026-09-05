@@ -180,6 +180,49 @@
   },
   "verified_how": "Theorem 171-A"
  },
+ "M.ca_fails_by_degree_count": {
+  "area": "core",
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "nonzero polynomial of degree `k` has `≤ k` roots), and `k = ρn < κ + a^*−1`",
+      "commit": "9fc5b3c",
+      "date": "2026-08-25",
+      "file": "notes/PRIZE_PROOF_ROUND524_20260825.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.monomial_attack",
+    "verified_how": "the degree count applies to the pair the construction produces"
+   }
+  ],
+  "expr": "any codeword agrees with f_1 = x^k on at most k points (a nonzero polynomial of degree k has <= k roots),  and  k = rho n < kappa + a* - 1,  so there is NO correlated agreement at the radius",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "unconditionally, by a degree count, and the same argument applies to f_0",
+  "kind": "INEQUALITY",
+  "payoff": "the failure clause of the attack is one line and carries no arithmetic hypothesis at all",
+  "provenance": [
+   {
+    "anchor": "nonzero polynomial of degree `k` has `≤ k` roots), and `k = ρn < κ + a^*−1`",
+    "commit": "9fc5b3c",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND524_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "code": "O.code",
+   "delta_star": "O.delta_star",
+   "eps_ca": "O.eps_ca"
+  },
+  "verified_how": "[P] one line"
+ },
  "M.circle_field_budget": {
   "area": "core",
   "expr": "the covered-strip field budget is log2(p^2) = 62 bits, not 31",
@@ -555,6 +598,35 @@
    }
   },
   "verified_how": "290; rung 0 is exactly solvable four ways and the transfer laws are exact and classical"
+ },
+ "M.monomial_attack": {
+  "area": "core",
+  "canonical": true,
+  "expr": "the pair is two monomials:  f_1 = x^k (the classical deep hole), f_0 = x^{k+m},  m = a* - 1;   g_gamma = x^k (x^m + gamma).   With S the m-fold preimage of a base agreement set, V_S(X) = V_{S'}(X^m), and gamma = the numeral  makes  u := g_gamma - V_S  a codeword",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "agreement is |S| = m(K+1) = k + m = kappa + (a* - 1) exactly, so the radius is delta = 1 - rho - (a*-1)/n, JUST ABOVE delta*. The challenge IS the certificate: gamma is the numeral verbatim",
+  "kind": "EQUATION",
+  "payoff": "the attack half becomes a three-paragraph, fully explicit construction with closed-form witnesses -- no census, no existential",
+  "provenance": [
+   {
+    "anchor": "`f_1 = x^k` (the classical deep hole), `f_0 = x^{k+m}`, so `g_γ = f_0 + γf_1 = x^k(x^m + γ)`.",
+    "commit": "9fc5b3c",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND524_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "delta_star": "O.delta_star",
+   "e_j": "O.e_j",
+   "rung": "O.rung",
+   "witness": "O.witness"
+  },
+  "verified_how": "[P] degree counts, plus one end-to-end toy verification at (p,n,m,K) = (17,8,2,2): every witness exact, degree < k, agreement and disagreement exact"
  },
  "M.one_condition_one_rung": {
   "area": "core",

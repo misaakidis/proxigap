@@ -57,6 +57,50 @@
   },
   "verified_how": "[P] R532, exact integer, verified at three primes; the retraction of the H(mu) form is recorded with its cause"
  },
+ "M.batching_is_a_gcd": {
+  "area": "chain",
+  "canonical": true,
+  "edges": [
+   {
+    "kind": "generalizes",
+    "provenance": [
+     {
+      "anchor": "of degree `d` ⟺ **exactly `d` bad challenges** (its roots); `\\gcd = 1` ⟺ none.",
+      "commit": "9fc5b3c",
+      "date": "2026-08-25",
+      "file": "notes/PRIZE_PROOF_ROUND531_20260825.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.bridge_census_is_error",
+    "verified_how": "the rank dichotomy on a line is the degree of the gcd on a curve, at l = 2"
+   }
+  ],
+  "expr": "for a batched curve g_gamma = sum_j gamma^j f_j with P_i(gamma) := lambda_i(g_gamma):   all P_i = 0  <=>  correlated agreement;   gcd(P_0,...,P_{a-1}) of degree d  <=>  exactly d bad challenges, its roots;   gcd = 1  <=>  none",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "at l = 2 the P_i are linear and 'gcd nonconstant' is exactly 'all proportional', i.e. rank M <= 1 -- so the line bridge is the l = 2 case of this. The certificate is the shared root",
+  "kind": "IDENTITY",
+  "payoff": "extends the bridge from lines to the curves AIR batching actually uses, with the certificate still explicit",
+  "provenance": [
+   {
+    "anchor": "of degree `d` ⟺ **exactly `d` bad challenges** (its roots); `\\gcd = 1` ⟺ none.",
+    "commit": "9fc5b3c",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND531_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e_j": "O.e_j",
+   "eps_ca": "O.eps_ca",
+   "line": "O.line"
+  },
+  "verified_how": "[P] R531, one line"
+ },
  "M.bridge_census_is_error": {
   "area": "chain",
   "canonical": true,
@@ -229,5 +273,64 @@
    "e_j": "O.e_j"
   },
   "verified_how": "[P] at the first two strata; the general induction's depth bookkeeping is the single named obstacle"
+ },
+ "M.powers_cost_log_l": {
+  "area": "chain",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.batching_is_a_gcd"
+   }
+  ],
+  "expr": "using one challenge and its POWERS, rather than l independent challenges, costs up to log2(l) bits of soundness;   the safety margin at delta* is 14.6 - log2(l), not 14.6",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "a conservative upper bound, likely loose: attaining l - 1 roots needs all a syndrome polynomials proportional to a single degree-(l-1) polynomial. For a realistic AIR the margin is UNDER FIVE BITS",
+  "kind": "INEQUALITY",
+  "payoff": "a ledger correction to a number the programme had been quoting, and it moves the operating margin from comfortable to thin",
+  "provenance": [
+   {
+    "anchor": "costs up to `\\log_2ℓ` bits of soundness.",
+    "commit": "9fc5b3c",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND531_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "delta_star": "O.delta_star",
+   "eps_star": "O.eps_star"
+  },
+  "verified_how": "[P] R531, stated as an upper bound with its slack acknowledged"
+ },
+ "M.ternary_is_binary_through_the_involution": {
+  "area": "chain",
+  "expr": "4^{n/2} = 2^n configurations map to 3^{n/2} values: reducing mod X^{n/2}+1 sends the antipodal pair (i, i+n/2) to c_i = [i in T] - [i+n/2 in T] in {-1,0,+1}, and the four states per class read as three because empty and pair both read 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "so the alphabet follows from exactly two facts -- the configuration is a SET, and the fold has ORDER 2 -- and nothing else. Ternary is what one level sees; the fourth state is what it defers, and the ratio 2^n / 3^{n/2} is exactly the carry the fold recovers next level",
+  "kind": "IDENTITY",
+  "payoff": "removes 'why ternary?' as a mystery: it is forced, and its deficiency is accounted for rather than lost",
+  "provenance": [
+   {
+    "anchor": "Ternary is what one level sees; the fourth state is what it defers.",
+    "commit": "9fc5b3c",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND531_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "crystal": "O.crystal",
+   "shadow": "O.shadow"
+  },
+  "verified_how": "[P] R531 s0, an identification rather than a theorem"
  }
 }

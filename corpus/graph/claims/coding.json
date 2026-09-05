@@ -2417,6 +2417,38 @@
   "status": "PROVED",
   "verified_how": "[L] both passages read at source"
  },
+ "K.coding.independent_challenges_neither_help_nor_hurt": {
+  "concepts": [
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.batching_is_a_gcd"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.line",
+  "payoff": "corrects a claim that had been reasoned with but never banked, and the correction is what makes the batching curve the right generalisation",
+  "provenance": [
+   {
+    "anchor": "Independent challenges neither help nor hurt.",
+    "commit": "9fc5b3c",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND531_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A claim made in discussion -- that l > a collapses the analysis because the intersection has dimension at least l - a -- is WRONG: dimension is not the quantity, the fraction is. With l independent challenges the bad set is a kernel of fraction p^{-rank}, dominated by rank-1 configurations at 1/p each, identical to the line case.",
+  "status": "PROVED",
+  "verified_how": "[P] R531 s1, with the correct quantity identified"
+ },
  "K.coding.infinity_is_exhausted_not_weak": {
   "concepts": [
    "C.gram_convexity",
@@ -3332,6 +3364,43 @@
   "statement": "Of the three Fiat-Shamir defences in this corpus only one is both uncontested and deployable today: restricting the circuit is rebutted in print as 'highly impractical', XFS covers 3-message protocols only, and the third -- a non-algebraic CHALLENGE hash even when the tree hash is algebraic -- restricts the hash, not the circuit, so the objection does not reach it.",
   "status": "PROVED",
   "verified_how": "[L] all three read at source, with the rebuttal of the first quoted"
+ },
+ "K.coding.p_as_marked_is_not_p_written": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.adversarial_judging"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.four_claims_retracted_in_one_session"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.the_chain_is_machine_checked_section_by_section"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.delta_star",
+  "payoff": "names the exact stage at which this programme's errors occur, which is worth more than any individual correction",
+  "provenance": [
+   {
+    "anchor": "This program has retracted seven confident claims",
+    "commit": "78bbc0b",
+    "date": "2026-08-25",
+    "file": "R524_base-1-rung-incidence.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The programme distinguishes [P as marked] -- mechanism proved, assembly verified where computed, statuses honest -- from [P written], a theorem someone can referee line by line. It has retracted seven confident claims precisely at the 'surely the assembly is routine' stage, which is why the fence stays up until the assembly is on paper.",
+  "status": "PROVED",
+  "verified_how": "[L] stated by the programme itself, with the retraction count and the stage identified"
  },
  "K.coding.pair_freeness_bans_the_symmetric_dark_states": {
   "concepts": [
@@ -4271,6 +4340,46 @@
   "status": "PROVED",
   "verified_how": "three structural reasons, each independent; v(e_1,e_2,e_3) = (16,0,32) on both halves of every chirality doublet"
  },
+ "K.coding.the_attack_is_two_monomials": {
+  "concepts": [
+   "C.two_monomial_witness"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.monomial_attack"
+   },
+   {
+    "kind": "about",
+    "to": "M.ca_fails_by_degree_count"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.attack_finished"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "the two-sidedness argument is no longer census-existential anywhere: safety is the staircase and the attack is explicit",
+  "provenance": [
+   {
+    "anchor": "The attack half of the prize is now a three-paragraph construction",
+    "commit": "9fc5b3c",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND524_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The attack half is a three-paragraph construction: two monomials, the numerals as challenges, the spread sets as witnesses. Its only prime-dependent input is numeral distinctness mod p -- elementary on the radix family, and the open item otherwise.",
+  "status": "PROVED",
+  "verified_how": "[P] degree counts, verified end-to-end on a toy instance with every clause exact"
+ },
  "K.coding.the_barrier_stated_in_the_fields_own_words": {
   "concepts": [
    "C.list_decoding"
@@ -4507,6 +4616,46 @@
   "statement": "The bridge is an EQUALITY, not a bound: rank M(S) = 0 is correlated agreement and rank 1 is exactly one bad challenge, so Bad(L) is the image of S -> gamma_S. Two lines of rank algebra, no smoothness, every pair -- which is what moved the chain from marked to derived.",
   "status": "PROVED",
   "verified_how": "[P] R525, and the argument uses no smoothness, so it applies to every pair"
+ },
+ "K.coding.the_chain_is_machine_checked_section_by_section": {
+  "concepts": [
+   "C.proof_complexity"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.bridge_census_is_error"
+   },
+   {
+    "kind": "about",
+    "to": "M.answer_point_general"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.terminal_chain_machine_checked"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "moves the load-bearing identities from 'proved as marked' to 'machine-checked', which is the only form of the distinction that is not a matter of judgement",
+  "provenance": [
+   {
+    "anchor": "**3034 jobs, 0 sorries, 0 warnings**, every theorem `#print",
+    "commit": "f69cea7",
+    "date": "2026-08-25",
+    "file": "notes/LEAN_THE_PROOF_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Sixteen of THE_PROOF's statements are Lean theorems, including the bridge for EVERY PAIR and the grid-point identity for the general answer point. The build reports 3034 jobs, 0 sorries, 0 warnings, and every theorem is print-axioms clean.",
+  "status": "THM",
+  "verified_how": "[C] a Lean development with a section map; the build output is quoted with its job count and its zero sorries"
  },
  "K.coding.the_deployed_hazard_is_not_proximity": {
   "concepts": [
@@ -5045,6 +5194,43 @@
   "statement": "The rethink removes four things from the load path: the gamma-side (explanation, not dependency), the classification (binding needs only one branch empty), multisets, and every ring beyond the two-digit one. The protocol is one theorem factoring through the exit.",
   "status": "DERIV",
   "verified_how": "stated as the rethink's own conclusion, with the three remaining fronts ordered"
+ },
+ "K.coding.the_margin_at_delta_star_is_under_five_bits": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.invisibility_budget"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.powers_cost_log_l"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.margin_is_a_cliff"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.eps_star",
+  "payoff": "a thin margin changes what a proof has to establish, and the number was wrong in the safe direction",
+  "provenance": [
+   {
+    "anchor": "the safety margin at `δ*` is",
+    "commit": "9fc5b3c",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND531_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The safety margin at delta* is 14.6 - log2(l) bits, not 14.6, and for a realistic AIR that is under five. This is a ledger correction to a number the programme had been quoting.",
+  "status": "PROVED",
+  "verified_how": "[P] R531 s2; the l-dependence is an upper bound and is acknowledged as likely loose"
  },
  "K.coding.the_mod8_phenomena_are_one_conductor": {
   "concepts": [
@@ -6519,6 +6705,43 @@
   "statement": "[YZ26]'s machinery and the safety half are the same shape and the correspondence tabulates: syndromes to the GRS dual, a bad line's low-weight witness matrix to a gapped locator, rank-reduction to the full-row-rank resultant, and a union bound to an exact census. The 2 x a incidence matrix IS a witness matrix in [YZ26]'s sense.",
   "status": "PROVED",
   "verified_how": "[L] the correspondence built line by line against [YZ26] ss1.2, 3, 4 and 6"
+ },
+ "K.method.a_commit_said_retracted_while_it_banked": {
+  "concepts": [
+   "C.naming_guard",
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.the_attack_is_two_monomials"
+   },
+   {
+    "kind": "about",
+    "to": "M.monomial_attack"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.delta_star",
+  "payoff": "Gate 0 in one exhibit: a corpus mined from commit messages would have recorded the attack as retracted, and the attack is the load-bearing half of the two-sidedness argument",
+  "provenance": [
+   {
+    "anchor": "Banked (R524, e1d21443) — the attack half is now two monomials",
+    "commit": "78bbc0b",
+    "date": "2026-08-25",
+    "file": "R524_base-1-rung-incidence.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Two commits in this range are titled 'r524 retracted' and 'r254 retracted' while their diffs APPEND the R524 construction and say 'Banked (R524, e1d21443) -- the attack half is now two monomials'. The commit message and the commit's content say opposite things.",
+  "status": "PROVED",
+  "verified_how": "both commits' diffs read; the appended text names the banking commit and states the result as live"
  },
  "K.method.absence_is_graded_not_binary": {
   "concepts": [

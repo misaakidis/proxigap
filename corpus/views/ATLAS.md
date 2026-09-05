@@ -437,6 +437,7 @@
 | M.teichmuller_avoidance | a quarter-lift of n >= 2 points is never Teichmuller mod p_3^2      [FALSE] | CONJ | REFUTED |
 | M.teleport | the sheet split closes the rung j = 2 at every mass and every conductor, in five lines | DERIV | LIVE |
 | M.terminal_spectrum | all remaining characteristic-zero content sits at conductor 256 with mass at most 128 | DERIV | LIVE |
+| M.ternary_is_binary_through_the_involution | 4^{n/2} = 2^n configurations map to 3^{n/2} values: reducing mod X^{n/2}+1 sends the antipodal pair (i, i+n/2) to c_i = [i in T] - [i+n/2 in T] in {-1,0,+1}, and the four states per class read as three because empty and pair both read 0 | PROVED | LIVE |
 | M.the_pincer | THE PINCER: darkness owes archimedean SPREAD, 2-adic CLUSTERING, and exact counterfeits at every extremal rung -- two metrics, jointly infeasible above the enumerated base | CONJ | UNVERIFIED |
 | M.theorem_A_halves | \\|A\\| >= 3  and  \\|B\\| >= 3,   at every rung j | PROVED | LIVE |
 | M.theorem_B_splits | \\|A\\| = 3  =>  \\|B\\| not in {2j-2, 2j-4},   at every rung j | PROVED | LIVE |
@@ -524,12 +525,14 @@
 | M.terminal_spectrum | all remaining characteristic-zero content sits at conductor 256 with mass at most 128 | DERIV | LIVE |
 | M.the_one_law | safety(3)  <=>  x_3 != x_0 x_1  mod 4,   for the Witt components of the Teichmuller sum | DERIV | LIVE |
 | M.tiv_answer | TIV IS THE GAUGE GROUP OF THE KILL LAYER: the spin word acts on e_3 mod 4 only through the affine term 2L(t), so the complete TIV-invariant is the exit class  [C_0/2]  mod span{N_x} | DERIV | LIVE |
+| M.tiv_counting_crossing | the prime ideal is a full-rank sublattice of index p in Z^L, so a TIV is a short vector in an ideal lattice of COVOLUME p;  expected count 3^L/p, crossing 1 at  L* = log2(p)/log2(3) = 161.5  for a 256-bit prime | PROVED | LIVE |
 | M.tiv_freeness_gate | THE ASSEMBLY: safety(3) holds modulo (G) THE TIV-FREENESS GATE -- the antipode-class target is never absorbed by the sampler-tower span -- and (V) the verification pass | CONJ | UNVERIFIED |
 | M.tiv_is_chi_minus2 | the comma IS chi_{-2}(-1) = -1, with chi_{-2}(3) = +1 -- the sampler splits, the antipode is inert.   TIV = THE QUADRATIC CHARACTER OF -2: conductor 8, kernel {1, 3 mod 8}, norm form x^2 + 2y^2, 2-adic non-norms {5, 7 mod 8} | DERIV | LIVE |
 | M.tiv_is_topological_charge | TIV = the TOPOLOGICAL PARITY CHARGE: superselected, non-radiating, and born at conductor 8 | DERIV | LIVE |
 | M.tiv_ramification | the breaks of the local Galois group sit at the RULER values, the deepest break is the half-turn, and <3>'s unique involution IS the half-turn while the antipode stays OUTSIDE:   TIV = the antipode's class in (Z/2h)^x / <3>  =  {+-1} | DERIV | LIVE |
 | M.transparency | chi_{-2} has conductor 8 and the whole tower above it (a = 1 mod 8) lies in ker chi_{-2}:  the free bit can be NEITHER CREATED NOR DESTROYED between 2h and 8 | DERIV | LIVE |
 | M.twist_is_a_non_residue | chi_{-2}(-2/3) = -1  --  the certificate operator's twist is a NON-RESIDUE | DERIV | LIVE |
+| M.two_determinants | TRANSFER:  Res(A_U, B_U) = +- prod (u_i + u_j),  a UNIT mod the prime ideal unconditionally, governing rank, rigidity and the fold's descent.   LATTICE:  N(prime ideal) = p, the covolume, governing whether a short ternary vector lies in it | PROVED | LIVE |
 
 **Claims**
 
@@ -549,6 +552,7 @@
 | K.lattice.prize_is_certified_absence | The prize's field question is one shape in four registers -- l-infinity SVP, cube emptiness, ternary Ring-SIS, density-0.502 knapsack -- and in every register the task is to CERTIFY ABSENCE, never to prove hardness. | PROVED | LIVE |
 | K.lattice.ring_sis_not_ntru | The field question is Ring-SIS, not NTRU: ours is one short element of a rank-1 ideal, NTRU is a short vector in a rank-2 module. So neither overstretched-NTRU attacks nor CDPR-style subexponential ideal-SVP transfer. | PROVED | LIVE |
 | K.lattice.selection_problem_is_the_wall | The wall's final name is the SELECTION problem: the difficulty is not bounding the haystack but selecting, from it, the object that certifies. The flag is the rank, and the MCA residual contains no selection problem. | PROVED | LIVE |
+| K.lattice.the_sis_regime_is_inverted | The object is Ring-SIS in the SWIFFT ring, with the regime INVERTED: SIS is interesting because the map COMPRESSES, so collisions must exist and security rests on finding them; TIV-freeness asks the map to be INJECTIVE. Same ring, same shape, opposite side of the counting bound. | PROVED | LIVE |
 | K.lattice.tiv_is_an_ntru_object | The ternary ideal vector is an NTRU object. | DERIV | SUPERSEDED |
 
 ## `O.antipodal_deficiency` — the antipodal deficiency D_a(T) (delta at level 1)
@@ -597,6 +601,7 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.ca_fails_by_degree_count | any codeword agrees with f_1 = x^k on at most k points (a nonzero polynomial of degree k has <= k roots),  and  k = rho n < kappa + a* - 1,  so there is NO correlated agreement at the radius | PROVED | LIVE |
 | M.lit.correlated_agreement_is_row_weight | correlated agreement on a set of density 1 - E+/n   IS   a witness matrix X = [x_0\\|...\\|x_m] with H x_i = s_i and rowwt(X) <= E+   ([YZ26] Lemma 4.2) | THM | LIVE |
 | M.lit.grs_dual_multipliers | the GRS dual's multipliers are 1/V_D'(x);   on mu_n this becomes x/n | THM | LIVE |
 | M.lit.gyxk26_perturbation | [GYXK26] Thm 2: the constructed code has the SAME BLOCK LENGTH and differs from the original in AT MOST ONE evaluation point -- \\|{omega_i} ∩ {omega'_i}\\| >= n - 1 | THM | LIVE |
@@ -691,6 +696,8 @@
 | M.melting_curve | the melting curve = worst-case ground-state degeneracy of a circulant Dirichlet problem | DERIV | LIVE |
 | M.rule_60 | Rule 60: a_i' = a_i XOR a_{i-1}  =  multiplication by (1+x), NILPOTENT of index exactly n;  the crystal is 1_{mu_d} = (1+x)^{n - n/d} | PROVED | LIVE |
 | M.sliver_identity | C(128,64) = 2 * C(127,63) | THM | LIVE |
+| M.ternary_is_binary_through_the_involution | 4^{n/2} = 2^n configurations map to 3^{n/2} values: reducing mod X^{n/2}+1 sends the antipodal pair (i, i+n/2) to c_i = [i in T] - [i+n/2 in T] in {-1,0,+1}, and the four states per class read as three because empty and pair both read 0 | PROVED | LIVE |
+| M.tiv_counting_crossing | the prime ideal is a full-rank sublattice of index p in Z^L, so a TIV is a short vector in an ideal lattice of COVOLUME p;  expected count 3^L/p, crossing 1 at  L* = log2(p)/log2(3) = 161.5  for a 256-bit prime | PROVED | LIVE |
 | M.two_primes | q is the tree, p is the crystal | PROVED | LIVE |
 
 **Claims**
@@ -737,6 +744,7 @@
 | M.answer_point_general | delta* = 1 - rho - a*/n   with   a* - 1 = n / log2\\|F\\|;   a* = 4097 at n = 2^20, giving delta*(1/2) = 0.496093, delta*(1/4) = 0.746093, delta*(1/8) = 0.871093 | PROVED | LIVE |
 | M.arc_gap | proximity gaps on the smooth domain are arc geometry, with a sharp gap at the optimal constant | PROVED | LIVE |
 | M.budget | Q >= E + (n/2)H(delta) - (1/2)log2(pi n delta(1-delta)) + log2(1 + N_0(p)) | PROVED | LIVE |
+| M.ca_fails_by_degree_count | any codeword agrees with f_1 = x^k on at most k points (a nonzero polynomial of degree k has <= k roots),  and  k = rho n < kappa + a* - 1,  so there is NO correlated agreement at the radius | PROVED | LIVE |
 | M.clique_bound | M <= t + 1, up to capacity | PROVED | LIVE |
 | M.fri_round_error | err_t = eps_mca(C_t, delta) + \\|Lambda(C_t^{=2}, delta)\\|/\\|F\\| | PROVED | LIVE |
 | M.gv_half_coordinate | delta* and the q-ary GV radius differ by a half-coordinate law | PROVED | LIVE |
@@ -746,6 +754,8 @@
 | M.lit.query_floor | query complexity  =  Omega(lambda)   for constant-rate codes   ([BMMS25b]) | THM | LIVE |
 | M.lit.tensorswitch_query | query complexity  =  lambda / (-log(1 - delta^2))      (TensorSwitch) | THM | LIVE |
 | M.mca_almost_all_fields | the Grand MCA answer holds unconditionally for all but a 2^-101.7 fraction of admissible fields | PROVED | LIVE |
+| M.monomial_attack | the pair is two monomials:  f_1 = x^k (the classical deep hole), f_0 = x^{k+m},  m = a* - 1;   g_gamma = x^k (x^m + gamma).   With S the m-fold preimage of a base agreement set, V_S(X) = V_{S'}(X^m), and gamma = the numeral  makes  u := g_gamma - V_S  a codeword | PROVED | LIVE |
+| M.powers_cost_log_l | using one challenge and its POWERS, rather than l independent challenges, costs up to log2(l) bits of soundness;   the safety margin at delta* is 14.6 - log2(l), not 14.6 | PROVED | LIVE |
 | M.sqrt_barrier | the prize's threshold sits 0.50 bits BELOW sqrt\\|F\\| | PROVED | LIVE |
 | M.square_root_line | the prize IS the square-root line;  the barrier is the ratio of two square roots | PROVED | LIVE |
 | M.two_challenges_one_rung | delta*_LD and delta*_MCA differ by exactly one rung | PROVED | LIVE |
@@ -763,8 +773,11 @@
 | K.coding.margin_is_a_cliff | A margin of x bits is really a distance in n to a cliff, so any argument proving safety robustly in n is therefore wrong. That is a free correctness test for every candidate proof. | PROVED | LIVE |
 | K.coding.mca_up_to_capacity_is_disproved | MCA up to capacity is DISPROVED, and the smooth domain is the mechanism: the unsafe half is proved unconditionally from round 1, and the safe half reduces to a single radius. | PROVED | LIVE |
 | K.coding.octave_explains_the_parameters | eps* = 2^-128 over a field below 2^256 is exactly the ratio that makes the undecided band one octave wide, hence exactly one undecided dyadic instance. The parameter choice is explained without reference to any prime. | PROVED | LIVE |
+| K.coding.p_as_marked_is_not_p_written | The programme distinguishes [P as marked] -- mechanism proved, assembly verified where computed, statuses honest -- from [P written], a theorem someone can referee line by line. It has retracted seven confident claims precisely at the 'surely the assembly is routine' stage, which is why the fence stays up until the assembly is on paper. | PROVED | LIVE |
 | K.coding.problem_collapses_to_one_point | The budget equation collapses the open problem to a single instance, (n, rho) = (256, 1/2): everything below is provably clean, everything above provably unsafe, and rungs cannot buy back a dirty prime because the rung is quadratic and worth ~0.02 bits at the answer point. | DERIV | LIVE |
 | K.coding.second_moment_blind | The second moment is blind at capacity: Johnson bites only because the code forces overlaps below the random baseline, which happens only below radius 1 - sqrt(rho), and capacity is far above it. | PROVED | LIVE |
+| K.coding.the_attack_is_two_monomials | The attack half is a three-paragraph construction: two monomials, the numerals as challenges, the spread sets as witnesses. Its only prime-dependent input is numeral distinctness mod p -- elementary on the radix family, and the open item otherwise. | PROVED | LIVE |
+| K.coding.the_chain_is_machine_checked_section_by_section | Sixteen of THE_PROOF's statements are Lean theorems, including the bridge for EVERY PAIR and the grid-point identity for the general answer point. The build reports 3034 jobs, 0 sorries, 0 warnings, and every theorem is print-axioms clean. | THM | LIVE |
 | K.coding.the_prize_intends_reading_A | Determined from the source: the prize intends reading A -- a GIVEN field, and 'every code' over it. Not a family statement and not an average over fields. | PROVED | LIVE |
 | K.coding.the_proof_md_is_deliberately_stale | THE_PROOF.md is deliberately stale and says so: it predates the last five chain entries and still carries ten references to the retracted c = H(mu). The literature review found the same staleness independently a day later, from the outside. | PROVED | LIVE |
 | K.coding.the_proof_s9_is_behind_the_repository_record | THE_PROOF.md s9 is behind the repository's own record: it states c = H(mu) as closed at R519, while a later commit records c = log2(3)/2 with the H(mu) form retracted. Flagged by the review, not touched. | PROVED | LIVE |
@@ -773,6 +786,7 @@
 | K.coding.three_generations_of_the_conjecture | Three generations of the same conjecture, the first two disclaimed in print by their own proposers: [Hab22] s3.6 on Conjecture 8.4 ('stated isolated from any general conjectured properties on Reed-Solomon codes'), [DG25] s5 on its own amendment ('our confidence ... is rather low'), and [CGHLL26] Conjecture 1 -- the first with a stated mechanism and a calibration. | PROVED | LIVE |
 | K.coding.three_published_deficits_compete_with_s9 | Three published closed forms compete with s9's deficit and none is in THE_PROOF.md: [CS25] Claim 1, [DG25] eq. (3), and [ABF26] Table 9. s9's a*/n ~ H/A is RATE-INDEPENDENT and two of the three are not, which is visible at a glance and should be addressed head-on. | PROVED | LIVE |
 | K.coding.universal_half_is_linear_geometry | The whole universal half is one sentence of linear geometry: a syndrome line either lies in a codimension-2 subspace, which IS correlated agreement, or meets almost none of them. delta* is the first codimension a line can miss. | PROVED | LIVE |
+| K.method.a_commit_said_retracted_while_it_banked | Two commits in this range are titled 'r524 retracted' and 'r254 retracted' while their diffs APPEND the R524 construction and say 'Banked (R524, e1d21443) -- the attack half is now two monomials'. The commit message and the commit's content say opposite things. | PROVED | LIVE |
 | K.physics.crystallography_reaches_johnson_and_stops | The crystallographic transfer is exact and it terminates at Johnson: crystallography's own upper bound IS the Johnson bound, and its four techniques come back three saturated and one needing an input the domain does not supply. | PROVED | TERMINAL |
 | K.programme.state | The attack side is finished and unconditional at every rate; the safety side is reduced to a domain-only characteristic-zero count and one NP lattice question. Nothing else is open, and the prize is not proved. | DERIV | LIVE |
 
@@ -879,6 +893,7 @@
 | M.antipodal_phase_conditions | phase  <=>  (fold) F(pbar)*cbar_1 = cbar_3   AND   (carry) c(pbar) + pbar*cbar_2 + cbar_3 + wrap(F(ptilde)c_1) + wrap(c_3) = 0 | PROVED | LIVE |
 | M.balance | sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0 | PROVED | LIVE |
 | M.base_count_exact | \\|{e_1(B)}\\| = 3^{N/2}  exactly,   hence  c = log2(3)/2   and NOT  H(mu) | PROVED | LIVE |
+| M.batching_is_a_gcd | for a batched curve g_gamma = sum_j gamma^j f_j with P_i(gamma) := lambda_i(g_gamma):   all P_i = 0  <=>  correlated agreement;   gcd(P_0,...,P_{a-1}) of degree d  <=>  exactly d bad challenges, its roots;   gcd = 1  <=>  none | PROVED | LIVE |
 | M.binomial_ladder | #terms(odd-r equation) = min(ceil(p/2), ceil(j/2)),   #terms(even-r equation) = min(floor(p/2)+1, floor(j/2)+1),   p = \\|A\\| | PROVED | LIVE |
 | M.block2 | e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4 | PROVED | LIVE |
 | M.boolean_fold_identity | e_3(X) = A(z^2) + (1+z) B(z^2)   with   A = e_3(P) + (1+w) e_2(Q) e_1(P),   B = e_1(Q) e_2(P) + (1+w) e_3(Q) | PROVED | LIVE |
@@ -949,6 +964,7 @@
 | M.mean_identity | (1/h) * sum_tau \\|e_1(T)\\|_tau^2 = \\|T\\|,  exactly | PROVED | LIVE |
 | M.mod3_incompatibility | for circular sheets at residue masses (alpha, beta >= 3, alpha + beta = 2 mod 4, at least 10), the two congruences   e_3(A) = -zeta e_1(A) e_2(B)   and   e_3(B) = -zeta^{-1} e_2(A) e_1(B)   mod 3 NEVER HOLD SIMULTANEOUSLY | MEASURED | LIVE |
 | M.moment_planes | over Z the Lucas coordinates of E_1 are the binomial/Mahler moments b_j = sum_x C(x,j);   THE DIGIT IDENTITY  C(c,2) = bit_1(c) mod 2;   hence the TWO-PLANE PRINCIPLE  coord_m(E_2) = Q_m(bit_0 b) + bit_1(b_{m/2}) | DERIV | LIVE |
+| M.monomial_attack | the pair is two monomials:  f_1 = x^k (the classical deep hole), f_0 = x^{k+m},  m = a* - 1;   g_gamma = x^k (x^m + gamma).   With S the m-fold preimage of a base agreement set, V_S(X) = V_{S'}(X^m), and gamma = the numeral  makes  u := g_gamma - V_S  a codeword | PROVED | LIVE |
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE |
 | M.newton_e3_criterion | e_3(T) = 0  <=>  2*sigma_3(f) = f*(3*p_2 - f^2),   f = e_1(T) | PROVED | LIVE |
 | M.newton_for_the_core | sigma_3(cbar_1)/u = w^v * (cbar_1^2 + e_2(Cbar) + F(pbar)) | PROVED | LIVE |
@@ -1040,8 +1056,10 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.batching_is_a_gcd | for a batched curve g_gamma = sum_j gamma^j f_j with P_i(gamma) := lambda_i(g_gamma):   all P_i = 0  <=>  correlated agreement;   gcd(P_0,...,P_{a-1}) of degree d  <=>  exactly d bad challenges, its roots;   gcd = 1  <=>  none | PROVED | LIVE |
 | M.bell_surface | a multi-prover game with POINT-MASS questions has entangled value = classical value, because shared randomness realizes every one-question correlation | DERIV | LIVE |
 | M.bridge_census_is_error | for any line:  rank M(S) = 0  <=>  correlated agreement;  rank M(S) = 1  <=>  exactly one bad challenge, the ratio.   Hence  Bad(L) = image(S -> gamma_S)  -- an EQUALITY | PROVED | LIVE |
+| M.ca_fails_by_degree_count | any codeword agrees with f_1 = x^k on at most k points (a nonzero polynomial of degree k has <= k roots),  and  k = rho n < kappa + a* - 1,  so there is NO correlated agreement at the radius | PROVED | LIVE |
 | M.lit.bchks25_error_is_tight_at_johnson | just below Johnson the MCA error is O_rho(n / eta^5);  EXACTLY AT Johnson it jumps to Omega(n^2 / \\|F\\|) | THM | LIVE |
 | M.lit.bchks25_weighted_ca | [BCHKS25] Cor 4.4 -- weighted correlated agreement up to Johnson -- sharpens FRI soundness past [BCIKS20] Thm 8.3, and [Sta23]'s best known prover success 1/q + (1-delta)^t becomes 1/(2n) + (1 - gamma_q)^t | THM | LIVE |
 | M.zero_quantum_discount | the structural layer takes ZERO quantum discount: a single quantum prover's value equals the classical unbounded value, so the quantum delta is identically zero IN EVERY WORLD | DERIV | LIVE |
@@ -1100,6 +1118,7 @@
 | M.lit.query_floor | query complexity  =  Omega(lambda)   for constant-rate codes   ([BMMS25b]) | THM | LIVE |
 | M.lit.stwo_bits_per_query | 0.83 beta - 0.91 beta bits per query, where the legacy conjectures priced FRI at beta | MEASURED | LIVE |
 | M.lit.tensorswitch_query | query complexity  =  lambda / (-log(1 - delta^2))      (TensorSwitch) | THM | LIVE |
+| M.powers_cost_log_l | using one challenge and its POWERS, rather than l independent challenges, costs up to log2(l) bits of soundness;   the safety margin at delta* is 14.6 - log2(l), not 14.6 | PROVED | LIVE |
 | M.pushdown | eps = w^{h/2} makes the Boolean ring an EXACT COMPLEX (eps^2 = 0, ker = im), so the kill is a cokernel class and pushing it down the fold is sound in one line;   depth spectrum {1:16, 2:64, 4:576} | THM | LIVE |
 
 **Claims**
@@ -1107,6 +1126,7 @@
 | id | statement | status | standing |
 |---|---|---|---|
 | K.coding.eps_star_normalization_must_be_named | eps_mca <= 2^-128 is unreachable in one shot in the deployed system: S-two's extension is QM31 with log2\\|F\\| = 124, and security is stated PER QUERY at lambda = 100 with at most 26 bits of grinding. Any comparison with [ABF26]'s eps* = 2^-128 must name the normalization. | PROVED | LIVE |
+| K.coding.the_margin_at_delta_star_is_under_five_bits | The safety margin at delta* is 14.6 - log2(l) bits, not 14.6, and for a realistic AIR that is under five. This is a ledger correction to a number the programme had been quoting. | PROVED | LIVE |
 
 ## `O.escape_depth` — the escape depth d*
 
@@ -1324,6 +1344,7 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.batching_is_a_gcd | for a batched curve g_gamma = sum_j gamma^j f_j with P_i(gamma) := lambda_i(g_gamma):   all P_i = 0  <=>  correlated agreement;   gcd(P_0,...,P_{a-1}) of degree d  <=>  exactly d bad challenges, its roots;   gcd = 1  <=>  none | PROVED | LIVE |
 | M.bridge_census_is_error | for any line:  rank M(S) = 0  <=>  correlated agreement;  rank M(S) = 1  <=>  exactly one bad challenge, the ratio.   Hence  Bad(L) = image(S -> gamma_S)  -- an EQUALITY | PROVED | LIVE |
 | M.dual_is_the_locator | h_j(S) = (-1)^j e_j(T),  so every dual functional is a linear form in the locator coefficients, and EVERY LINE IS A CODIMENSION-(a-1) LINEAR SECTION OF ONE VARIETY | PROVED | LIVE |
 | M.lit.line_ball_cap | [YZ26] Lemma 3.2:  if the affine line l is not contained in B_{E+} then  \\|l ∩ B_E\\| <= (E+ + 1)/(E+ - E + 1);   at E+ = E this reads  <= E + 1 | THM | LIVE |
@@ -1334,6 +1355,7 @@
 | id | statement | status | standing |
 |---|---|---|---|
 | K.coding.gamma_is_gauge_on_words_and_a_dial_on_configurations | The challenge parameter gamma is gauge on words -- unobservable -- and a dial on configurations. The mixture IS the finding, not a defect in the measurement. | MEASURED | LIVE |
+| K.coding.independent_challenges_neither_help_nor_hurt | A claim made in discussion -- that l > a collapses the analysis because the intersection has dimension at least l - a -- is WRONG: dimension is not the quantity, the fraction is. With l independent challenges the bad set is a kernel of fraction p^{-rank}, dominated by rank-1 configurations at 1/p each, identical to the line case. | PROVED | LIVE |
 | K.coding.the_census_is_the_error | The bridge is an EQUALITY, not a bound: rank M(S) = 0 is correlated agreement and rank 1 is exactly one bad challenge, so Bad(L) is the image of S -> gamma_S. Two lines of rank algebra, no smoothness, every pair -- which is what moved the chain from marked to derived. | PROVED | LIVE |
 
 ## `O.one_octave` — the (ONE OCTAVE) certificate
@@ -1414,6 +1436,7 @@
 | M.johnson_nonvacuous | Johnson is non-vacuous iff a > n(sqrt(rho) - rho) | PROVED | LIVE |
 | M.list_pays_one_more_condition | MCA pays a - 1 conditions, the list pays a -- the same bill, one line longer.   MCA BINDS AT EVERY RATE, so delta* is set by MCA and the list follows;  DEEP comes free | PROVED | LIVE |
 | M.memory_recursion | m\\|Z_a\\| = P' + (n - m + 1)\\|Z_{a+1}\\| | PROVED | LIVE |
+| M.monomial_attack | the pair is two monomials:  f_1 = x^k (the classical deep hole), f_0 = x^{k+m},  m = a* - 1;   g_gamma = x^k (x^m + gamma).   With S the m-fold preimage of a base agreement set, V_S(X) = V_{S'}(X^m), and gamma = the numeral  makes  u := g_gamma - V_S  a codeword | PROVED | LIVE |
 | M.one_condition_one_rung | one free condition = one rung | PROVED | LIVE |
 | M.one_rung | safety at rung a propagates upward to every deeper radius (antitonicity) | THM | LIVE |
 | M.rung | a := s - kappa | DEFINITION | LIVE |
@@ -1538,6 +1561,7 @@
 | M.kneser_ekr | the alive lines live on the disjointness graph of the shadow -- an induced KNESER subgraph -- and join confinement's extreme case is the shadow being an INTERSECTING family, whose maximal forms are classified with the star canonical | DERIV | LIVE |
 | M.pairfree_class_cap | pair-freeness caps every depth-t class count at 2^{kappa - t} | PROVED | LIVE |
 | M.shadow_sign_word | T <-> (S, sigma) with S subset F_2^kappa the shadow and sigma : S -> F_2 the sign word,  a = s + h*sigma(s);   pair-freeness = sigma being single-valued;   equivalently the top-bit derivative D_h 1_T = 1_T + 1_{T+h} is the cylinder 1_{pi^{-1}(S)} | PROVED | LIVE |
+| M.ternary_is_binary_through_the_involution | 4^{n/2} = 2^n configurations map to 3^{n/2} values: reducing mod X^{n/2}+1 sends the antipodal pair (i, i+n/2) to c_i = [i in T] - [i+n/2 in T] in {-1,0,+1}, and the four states per class read as three because empty and pair both read 0 | PROVED | LIVE |
 | M.toggle_lemma | Shat(S minus x) = Shat  symmetric-difference  down-set(x) | DERIV | LIVE |
 | M.top_layer_law | every phase member has p_b = 0 for all b <= kappa - 3: the top ANF layer is supported on the two monomials omitting the TOP TWO variables | MEASURED | LIVE |
 | M.ultrametric_energy | Delta(S) = sum_{i<j} 2^{v_2(a_i - a_j)} = v( prod_{i<j} (y^{a_i} + y^{a_j}) ),   with the closed form  Delta(S) = C(m,2) + sum_{t>=1} 2^{t-1} sum_{c in Z/2^t} C(n_c^{(t)}, 2) | PROVED | LIVE |
@@ -1653,6 +1677,8 @@
 | M.lit.local_profile_dimension | [YZ26] Lemma 6.4:  a rank-t witness matrix with columns of weight <= E, and a b-dimensional U with X.U inside C, forces C to contain a local profile with  sum_i dim V_i  <=  t E | THM | LIVE |
 | M.lit.rank_reduction | rank-reduction ([YZ26] Thm 3.5):  an E-witness matrix of rank t >= 3 has a column subset of size >= K (d-E)/d that still witnesses the same syndrome line at rank t-1;  iterating t-2 times gives rank 2 with \\|J\\| >= K ((d-E)/d)^{t-2} | THM | LIVE |
 | M.lit.syndrome_ball | for C = ker(H):   y is within Hamming distance E of C   <=>   Hy lies in the SYNDROME BALL  H_E := { Hx : wt(x) <= E } | THM | LIVE |
+| M.monomial_attack | the pair is two monomials:  f_1 = x^k (the classical deep hole), f_0 = x^{k+m},  m = a* - 1;   g_gamma = x^k (x^m + gamma).   With S the m-fold preimage of a base agreement set, V_S(X) = V_{S'}(X^m), and gamma = the numeral  makes  u := g_gamma - V_S  a codeword | PROVED | LIVE |
+| M.two_determinants | TRANSFER:  Res(A_U, B_U) = +- prod (u_i + u_j),  a UNIT mod the prime ideal unconditionally, governing rank, rigidity and the fold's descent.   LATTICE:  N(prime ideal) = p, the covolume, governing whether a short ternary vector lies in it | PROVED | LIVE |
 
 **Claims**
 

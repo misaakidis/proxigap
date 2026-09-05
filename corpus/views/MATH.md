@@ -406,6 +406,17 @@ sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0
 - verified: [P] R532, exact integer, verified at three primes; the retraction of the H(mu) form is recorded with its cause
 - `988838d` SYNTHESIS_SESSION_517_536_20260825.md
 
+### `M.batching_is_a_gcd`
+
+```
+for a batched curve g_gamma = sum_j gamma^j f_j with P_i(gamma) := lambda_i(g_gamma):   all P_i = 0  <=>  correlated agreement;   gcd(P_0,...,P_{a-1}) of degree d  <=>  exactly d bad challenges, its roots;   gcd = 1  <=>  none
+```
+- IDENTITY, PROVED
+- holds when: at l = 2 the P_i are linear and 'gcd nonconstant' is exactly 'all proportional', i.e. rank M <= 1 -- so the line bridge is the l = 2 case of this. The certificate is the shared root
+- regimes: G.general
+- verified: [P] R531, one line
+- `9fc5b3c` notes/PRIZE_PROOF_ROUND531_20260825.md
+
 ### `M.bell_surface`
 
 ```
@@ -616,6 +627,17 @@ the fold is the radix-2 NTT butterfly;  p_r(S) = indicator-hat(r)
   - [M.bond_dimension_is_odd_part] via C.angular_radial → [M.two_functors] via C.angular_radial,C.fold
 - `c1f5f4a5` notes/PRIZE_PROOF_ROUND376_20260819.md
 - `6a8ac017` GEOMETRIC_PRIZE.md
+
+### `M.ca_fails_by_degree_count`
+
+```
+any codeword agrees with f_1 = x^k on at most k points (a nonzero polynomial of degree k has <= k roots),  and  k = rho n < kappa + a* - 1,  so there is NO correlated agreement at the radius
+```
+- INEQUALITY, PROVED
+- holds when: unconditionally, by a degree count, and the same argument applies to f_0
+- regimes: G.smooth
+- verified: [P] one line
+- `9fc5b3c` notes/PRIZE_PROOF_ROUND524_20260825.md
 
 ### `M.carry_automaton`
 
@@ -3775,6 +3797,17 @@ over Z the Lucas coordinates of E_1 are the binomial/Mahler moments b_j = sum_x 
   - [M.lucas_basis_theorem] via C.lucas_basis,C.lucas → [M.master_equation] via C.mahler_moments,C.lucas
 - `c426586` SAFETY.md
 
+### `M.monomial_attack`
+
+```
+the pair is two monomials:  f_1 = x^k (the classical deep hole), f_0 = x^{k+m},  m = a* - 1;   g_gamma = x^k (x^m + gamma).   With S the m-fold preimage of a base agreement set, V_S(X) = V_{S'}(X^m), and gamma = the numeral  makes  u := g_gamma - V_S  a codeword
+```
+- EQUATION, PROVED
+- holds when: agreement is |S| = m(K+1) = k + m = kappa + (a* - 1) exactly, so the radius is delta = 1 - rho - (a*-1)/n, JUST ABOVE delta*. The challenge IS the certificate: gamma is the numeral verbatim
+- regimes: G.smooth
+- verified: [P] degree counts, plus one end-to-end toy verification at (p,n,m,K) = (17,8,2,2): every witness exact, degree < k, agreement and disagreement exact
+- `9fc5b3c` notes/PRIZE_PROOF_ROUND524_20260825.md
+
 ### `M.moore_tiv_min_weight`
 
 ```
@@ -4397,6 +4430,17 @@ the pointwise ceiling is n^3 log n, which IS the interval
 - derivations: 1 path(s), **1 independent**
   - [M.sa_incidence] via C.incidence → [M.sa_is_large_values] via C.large_values
 - `9b3a570f` notes/THE_LARGE_VALUES_REFORMULATION.md
+
+### `M.powers_cost_log_l`
+
+```
+using one challenge and its POWERS, rather than l independent challenges, costs up to log2(l) bits of soundness;   the safety margin at delta* is 14.6 - log2(l), not 14.6
+```
+- INEQUALITY, PROVED
+- holds when: a conservative upper bound, likely loose: attaining l - 1 roots needs all a syndrome polynomials proportional to a single degree-(l-1) polynomial. For a realistic AIR the margin is UNDER FIVE BITS
+- regimes: G.prize
+- verified: [P] R531, stated as an upper bound with its slack acknowledged
+- `9fc5b3c` notes/PRIZE_PROOF_ROUND531_20260825.md
 
 ### `M.price_list`
 
@@ -5457,6 +5501,17 @@ all remaining characteristic-zero content sits at conductor 256 with mass at mos
 - verified: [P]
 - `b116b21` notes/SYNTHESIS_THE_ODD_TOWER_20260827.md
 
+### `M.ternary_is_binary_through_the_involution`
+
+```
+4^{n/2} = 2^n configurations map to 3^{n/2} values: reducing mod X^{n/2}+1 sends the antipodal pair (i, i+n/2) to c_i = [i in T] - [i+n/2 in T] in {-1,0,+1}, and the four states per class read as three because empty and pair both read 0
+```
+- IDENTITY, PROVED
+- holds when: so the alphabet follows from exactly two facts -- the configuration is a SET, and the fold has ORDER 2 -- and nothing else. Ternary is what one level sees; the fourth state is what it defers, and the ratio 2^n / 3^{n/2} is exactly the carry the fold recovers next level
+- regimes: G.smooth
+- verified: [P] R531 s0, an identification rather than a theorem
+- `9fc5b3c` notes/PRIZE_PROOF_ROUND531_20260825.md
+
 ### `M.the_one_law`
 
 ```
@@ -5573,6 +5628,17 @@ TIV IS THE GAUGE GROUP OF THE KILL LAYER: the spin word acts on e_3 mod 4 only t
 - derivations: 1 path(s), **1 independent**
   - [M.half_turn_unique] via C.anf_transform → [M.anf_ladder] via C.anf_ladder,C.naming_guard
 - `c426586` SAFETY.md
+
+### `M.tiv_counting_crossing`
+
+```
+the prime ideal is a full-rank sublattice of index p in Z^L, so a TIV is a short vector in an ideal lattice of COVOLUME p;  expected count 3^L/p, crossing 1 at  L* = log2(p)/log2(3) = 161.5  for a 256-bit prime
+```
+- EQUATION, PROVED
+- holds when: the right comparison is a CUBE AGAINST A COVOLUME. Root-Hermite and BKZ-style security metrics do not apply, because nothing is being asked to be hard
+- regimes: G.prize
+- verified: [P] R528, a covolume count
+- `9fc5b3c` notes/PRIZE_PROOF_ROUND528_20260825.md
 
 ### `M.tiv_freeness_gate` — **UNVERIFIED**
 
@@ -5830,6 +5896,17 @@ delta*_LD and delta*_MCA differ by exactly one rung
 - regimes: G.smooth
 - verified: THE_ANSWERS.md, R142
 - `65d41199` THE_ANSWERS.md
+
+### `M.two_determinants`
+
+```
+TRANSFER:  Res(A_U, B_U) = +- prod (u_i + u_j),  a UNIT mod the prime ideal unconditionally, governing rank, rigidity and the fold's descent.   LATTICE:  N(prime ideal) = p, the covolume, governing whether a short ternary vector lies in it
+```
+- IDENTITY, PROVED
+- holds when: each factor is u_i(1 + omega^e) with e != n/2 by pair-freeness and omega of exact order n, so no factor vanishes. The transfer determinant is a unit WITH OR WITHOUT a TIV -- it certifies TWO-TERM relations only, and a TIV is a LONG relation, invisible to it
+- regimes: G.prize
+- verified: [P] R528 s3, with the non-vanishing argued factor by factor
+- `9fc5b3c` notes/PRIZE_PROOF_ROUND528_20260825.md
 
 ### `M.two_digit_affine_system`
 

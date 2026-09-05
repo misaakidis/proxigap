@@ -3227,3 +3227,54 @@ correspondingly worse, not better, and now says so.
 
 **Bound.** 0 problems with `--anchors`; isolated formulas at the 23-node
 baseline; one node moved to closed (45).
+
+---
+
+## Batch 46 — rounds 522–534 at the mechanism, the Lean lane, one Gate-0 exhibit (gap backfill 26/29)
+
+**Range** `9fc5b3c` … `2760b27`, 25 commits — the round notes underneath the
+synthesis batch 45 banked, plus seven Lean commits.
+
+**Sources read**: `notes/PRIZE_PROOF_ROUND{524,528,531}_20260825.md` @ `9fc5b3c`,
+`notes/LEAN_THE_PROOF_20260825.md` @ `f69cea7`, and the diff of `78bbc0b`.
+
+**The Gate-0 exhibit.** Two commits in this range are titled **"r524 retracted"**
+and **"r254 retracted"**. Their diffs *append the R524 construction* and say
+`Banked (R524, e1d21443) — the attack half is now two monomials`. The message and
+the content say opposite things, and the content is the load-bearing half of the
+two-sidedness argument. A corpus mined from commit messages would have filed the
+attack as REFUTED. Banked as `K.method.a_commit_said_retracted_while_it_banked`
+— the first exhibit in this corpus where Gate 0 is not an argument but a
+receipt.
+
+**Banked — 7 formulas.** `M.monomial_attack` (R524: `f₁ = x^k`, `f₀ = x^{k+m}`,
+`m = a*−1`, the challenge *is* the numeral, agreement exactly `κ + (a*−1)`),
+`M.ca_fails_by_degree_count` (one line, no arithmetic hypothesis),
+`M.batching_is_a_gcd` (R531 — the bridge on a *curve*: `gcd(P₀…P_{a−1})` of degree
+`d` ⟺ exactly `d` bad challenges, with the line case at `ℓ = 2`, so this
+`generalizes` `M.bridge_census_is_error`), `M.powers_cost_log_l`,
+`M.ternary_is_binary_through_the_involution` (R531 §0 — the alphabet is forced by
+two facts and nothing else), `M.tiv_counting_crossing` (R528 — a cube against a
+covolume; `L* = 161.5` and the instance sits at `L = 128`), `M.two_determinants`.
+
+**The sharpest thing in the range** is R528 §3: the proof runs on the *transfer*
+determinant, which is a unit mod the prime ideal **with or without a TIV**,
+while the residue is governed by the *lattice* determinant. It certifies two-term
+relations; a TIV is a long one. That mismatch **is** the residue — which says
+why no amount of sharpening the transfer argument can ever reach it. Banked with
+its factor-by-factor non-vanishing.
+
+**Banked — 7 claims**, including two ledger corrections the programme made
+against itself (`K.coding.independent_challenges_neither_help_nor_hurt` — a claim
+reasoned with in discussion and never banked, and it was wrong; and
+`K.coding.the_margin_at_delta_star_is_under_five_bits` — 14.6 becomes
+`14.6 − log₂ℓ`), `K.lattice.the_sis_regime_is_inverted` (same ring as SWIFFT,
+opposite side of the counting bound, so Ring-SIS *hardness* is the wrong tool),
+`K.coding.the_chain_is_machine_checked_section_by_section` (16 sections, 3034
+jobs, 0 sorries, print-axioms clean — and it machine-checks
+`M.answer_point_general`, which batch 45 banked one batch earlier from a
+different document), and `K.coding.p_as_marked_is_not_p_written`, which names the
+stage at which this programme's errors occur: *"surely the assembly is routine"*.
+
+**Bound.** 0 problems with `--anchors`. Isolated formulas fell to 23 with no
+claims isolated — every node banked this batch is reachable.

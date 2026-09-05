@@ -703,6 +703,42 @@
   "status": "PROVED",
   "verified_how": "300, a milestone round; 302 shows the residual is free of it"
  },
+ "K.lattice.the_sis_regime_is_inverted": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.tiv_counting_crossing"
+   },
+   {
+    "kind": "about",
+    "to": "K.lattice.ring_sis_not_ntru"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.TIV",
+  "payoff": "Ring-SIS hardness is therefore the wrong tool -- 'hard to find' implies nothing about existence -- and what is needed is a coNP-type statement or the counting regime where existence is excluded outright",
+  "provenance": [
+   {
+    "anchor": "The regime is inverted.",
+    "commit": "9fc5b3c",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND528_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The object is Ring-SIS in the SWIFFT ring, with the regime INVERTED: SIS is interesting because the map COMPRESSES, so collisions must exist and security rests on finding them; TIV-freeness asks the map to be INJECTIVE. Same ring, same shape, opposite side of the counting bound.",
+  "status": "PROVED",
+  "verified_how": "[P] R528's dictionary, row by row, against SWIFFT's published parameters; at the safety rung the rings coincide"
+ },
  "K.lattice.three_objects_are_called_the_weight_floor": {
   "concepts": [
    "C.naming_guard",

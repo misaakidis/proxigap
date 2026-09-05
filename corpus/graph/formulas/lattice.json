@@ -644,6 +644,82 @@
   },
   "verified_how": "[P] against the known ranges for subgroup Gauss-sum bounds; the conclusion is that current technology does not reach, not that a theorem is impossible"
  },
+ "M.tiv_counting_crossing": {
+  "area": "lattice",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.lattice.absence_not_hardness"
+   }
+  ],
+  "expr": "the prime ideal is a full-rank sublattice of index p in Z^L, so a TIV is a short vector in an ideal lattice of COVOLUME p;  expected count 3^L/p, crossing 1 at  L* = log2(p)/log2(3) = 161.5  for a 256-bit prime",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "the right comparison is a CUBE AGAINST A COVOLUME. Root-Hermite and BKZ-style security metrics do not apply, because nothing is being asked to be hard",
+  "kind": "EQUATION",
+  "payoff": "locates the instance relative to the counting bound -- L = 128 sits BELOW L* = 161.5, which is why absence is the generic case here",
+  "provenance": [
+   {
+    "anchor": "crossing 1 at **`L^* = \\log_2p/\\log_23 = 161.5`** for a 256-bit prime",
+    "commit": "9fc5b3c",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND528_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": {
+    "range": "L = N/2, 128 at the instance",
+    "role": "rank"
+   },
+   "TIV": "O.TIV",
+   "crystal": "O.crystal",
+   "p": {
+    "range": "log2 p = 256",
+    "role": "the named prime"
+   }
+  },
+  "verified_how": "[P] R528, a covolume count"
+ },
+ "M.two_determinants": {
+  "area": "lattice",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.transfer_determinant"
+   },
+   {
+    "kind": "about",
+    "to": "M.tiv_counting_crossing"
+   }
+  ],
+  "expr": "TRANSFER:  Res(A_U, B_U) = +- prod (u_i + u_j),  a UNIT mod the prime ideal unconditionally, governing rank, rigidity and the fold's descent.   LATTICE:  N(prime ideal) = p, the covolume, governing whether a short ternary vector lies in it",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "each factor is u_i(1 + omega^e) with e != n/2 by pair-freeness and omega of exact order n, so no factor vanishes. The transfer determinant is a unit WITH OR WITHOUT a TIV -- it certifies TWO-TERM relations only, and a TIV is a LONG relation, invisible to it",
+  "kind": "IDENTITY",
+  "payoff": "the proof runs on one determinant and is governed by another, and that mismatch IS the residue -- which explains why no amount of sharpening the transfer argument can reach it",
+  "provenance": [
+   {
+    "anchor": "The proof runs on one determinant and is governed by another — that mismatch *is* the residue.",
+    "commit": "9fc5b3c",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND528_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "TIV": "O.TIV",
+   "witness": "O.witness"
+  },
+  "verified_how": "[P] R528 s3, with the non-vanishing argued factor by factor"
+ },
  "M.weight_floor": {
   "area": "lattice",
   "expr": "w >= p^{2/d};  no accident once p > (n/4)^{n/4}",
