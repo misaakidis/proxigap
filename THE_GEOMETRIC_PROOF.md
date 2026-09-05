@@ -52,6 +52,14 @@ Step 3 — and `5` is not.) (§§79, 92)
 three sides of depths `v(e₁)`, `> v(e₁)`, `3v(e₁) > v(e₁)` (`1 + e₂` is a unit because `1 + C(12,2)` is odd; `(1+σ₃)` raises
 depth; `n` even makes `v(e₁) ≥ 1`). A unique shortest side: `v(e₃) = v(e₁) < ∞`, so `e₃ ≠ 0`. Dead. (§§77, 96) ∎
 
+**Why `12`, and why the steps after it (§97).** Step 1 uses only the pointwise triangle inequality and three Parseval sums,
+and the flat aligned profile `|f| = |p₂| = |p₃| = \sqrt n` satisfies all of them exactly for `n ≤ 12`: the constant is the
+fixed point `n = 2 + 3\sqrt n`, and no weighting of Step 1 lowers it. Steps 2–6 are where the two facts the profile
+violates enter — no pair-free set is flat, and its phases are constrained by the tree. Measured but unproved: reading Step 1
+**at one dilation** (some `c` with `|f_c|³ > 3|f_c||f_{2c}| + 2|f_{3c}|`) already fails for every pair-free set with `n ≥ 6`
+(exhaustive `h ≤ 16` at `n = 6, 7`, sampled to `h = 64`); with the duality `e₃ = ζ^{ΣT}\overline{e_{n−3}}` for `n ≤ 5`, that
+would be a two-step proof with no split. Its extremal set `{3,5,8,16,26,30}` lies on the 32-gon with margin `0.734`.
+
 ## What was replaced, and what was not
 
 Newton–Girard is the triple-angle identity of resultants (Step 1). Hölder is a triangle inequality integrated over the

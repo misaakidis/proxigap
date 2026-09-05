@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The constant 12 is rigid; the alignment conjecture (O026 §97) `[P]` + `[M]`:** the flat aligned profile satisfies the
+  pointwise triangle inequality and the Parseval sums iff `n ≤ 12`, so no summed energy argument avoids the finite step;
+  the one-dilation form (some `c` with `|f|³ > 3|f||f_{2c}| + 2|f_{3c}|`, every pair-free set with `n ≥ 6`) is measured,
+  never violated (exhaustive `h ≤ 16` at `n = 6, 7`; sampled to `h = 64`), and would reduce the 2-power proof to energy plus
+  duality; its extremal set sits on the 32-gon with margin `0.734`. Harness `experiments/o026cg_alignment.py`.
+
 - **The fully geometric proof (O026 §96) `[P]`:** `THE_GEOMETRIC_PROOF.md` — safety(3) on the regular `2^m`-gon with four
   tools only: the circle (law of cosines, averaging over dilations), Euclidean triangles, closed polygons on the `2h`-gon
   (antipodal decomposition), and the binary tree (the isosceles rule, which is the 2-adic mass law; `\sqrt2` the only surd).
