@@ -1037,6 +1037,11 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The residue per prime (O026 §107) `[T]`/`[C]`:** at the arena rank `\frac12\log_2 p` the residue is decided exactly
+  where `3^{L/2}` is enumerable: BabyBear and KoalaBear (rank 16) and Goldilocks (rank 32; `μ_{64} = ⟨8⟩`, so TIVs are signed
+  base-8 digit strings) are TIV-free by exhaustive and meet-in-the-middle search; the 256-bit prize fields (rank 128) stay
+  open. Harness `experiments/o026cq_per_prime.py`.
+
 - **Proving the prize — one bracket up (O026 §106) `[P as marked]`:** the residue is base injectivity on the `2^L` binary
   configurations at rank `L = n/(2(a−1))` (B150(iv)); Minkowski certifies it iff `p > L^{L/2}`, never at the answer rung but
   at rank 64 (256-bit fields), 16 (Goldilocks), 8 (BabyBear). Hence correlated agreement holds, as marked, up to
