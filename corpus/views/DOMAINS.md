@@ -7,7 +7,7 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 149 claim(s)
+- 179 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
@@ -61,7 +61,7 @@ partition functions, Bragg peaks, forbidden symmetries, crystallography. The voc
 
 QFT, Shor, bond dimension, tensor-network states. Reached for in rounds 306-316 when asking what the code looks like as a quantum object.
 
-- 3 claim(s)
+- 4 claim(s)
 
 ## `D.signal` — signal processing / compressed sensing
 

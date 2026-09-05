@@ -6,17 +6,71 @@
 
 | id | about | scope | verdict | as of |
 |---|---|---|---|---|
+| L.abf26_prize_document | O.delta_star, O.delta_star.LD, O.eps_star, M.lit.elias_ceiling_values | What exactly do the two Grand Challenges ask, and what ceiling does the prize document itself state? | FOUND | 2026-08-26 |
+| L.acfy25_whir | O.eps_mca, C.correlated_agreement | Where does the MCA definition the prize inherits come from? | FOUND | 2026-08-26 |
+| L.aggz25_linear_alphabets | C.local_property, O.domain, M.lit.aggz25_linear_alphabet | What evidence sits under the S-two capacity conjecture, and over how large an alphabet? | FOUND | 2026-08-26 |
+| L.ahiv17_ligero | C.correlated_agreement | What is the final step of most correlated-agreement theorems? | FOUND | 2026-08-26 |
+| L.algebraic_fs_hashes | C.fiat_shamir | Is the algebraic Fiat-Shamir mechanism the round proposes reported anywhere in the literature? | FOUND | 2026-08-26 |
+| L.bad_words_structured_rs | C.two_monomial_witness, O.witness | What did the pre-2026 negative results already reach, and what gap did [KKH26] close? | FOUND | 2026-08-26 |
+| L.bbhr18_query_conjecture | O.eps_star, C.fiat_shamir | Where does the FRI query conjecture come from, and which [BBHR18] is which? | FOUND | 2026-08-26 |
+| L.bcfw25_accumulation | O.r_E, O.code | Whose list is it -- the extension code's or the interleaved base code's? | FOUND | 2026-08-26 |
+| L.bcgm25_generators | C.list_decoding, C.correlated_agreement | Which generators give MCA, and what does the field say limits every known analysis? | FOUND | 2026-08-26 |
+| L.bchks25_improved_gaps | O.eps_mca, C.list_decoding | What is the sharpest published proximity-gap error, and does list decoding remain necessary past Johnson? | FOUND | 2026-08-26 |
+| L.bciks20_proximity_gaps | C.correlated_agreement, O.eps_ca | What is the foundational positive result for proximity gaps on RS codes, and how is it proved? | FOUND | 2026-08-26 |
+| L.bgks20_deep_fri | C.correlated_agreement, C.list_decoding | Where does DEEP quotienting come from, and where is CA separated from list decoding? | FOUND | 2026-08-26 |
+| L.cghll26_stwo | O.delta_star, O.r_E, C.exposure_tier, M.lit.stwo_bits_per_query | What does the deployed system actually assume, and does the vendor state a prime-field conjecture? | FOUND | 2026-08-26 |
+| L.classical_decoding_dictionary | O.e_j, O.T, C.incidence, M.lit.grs_dual_multipliers | Do the objects THE_PROOF builds already have classical names? | FOUND | 2026-08-26 |
+| L.classical_rate_distance_bounds | O.r_E, C.gv | Which classical bound is 'the Elias bound', and where does RS actually sit among them? | FOUND | 2026-08-26 |
 | L.coulangeon_designs | C.sphere_packing, C.dispersion | Does Coulangeon's design machinery apply to the dispersion problem? | PARTIAL | 2026-08-17 |
+| L.cs25_crites_stewart | O.delta_star, C.entropy_census, M.lit.cs25_entropy_ceiling | What did Crites-Stewart refute, and what closed form do they put in its place? | FOUND | 2026-08-26 |
+| L.cyclic_bounds | O.e_j, C.lucas, M.lit.ht_stride_dyadic | Is a run of consecutive vanishing coefficients a known hypothesis? | PARTIAL | 2026-08-26 |
+| L.dg25_random_words | O.delta_star, C.prime_selection, M.lit.dg25_deficit | What is the second refutation of the capacity conjecture, and how far does its mechanism reach? | FOUND | 2026-08-26 |
 | L.dvornicich_zannier | C.vanishing_sums, O.TIV, O.K_kernel | Is the ternary criterion a known problem? | FOUND | 2026-08-16 |
 | L.extreme_values_resonance | O.harith, C.almost_periodic | Do extreme-value / resonance methods reach the wall? | NOT-FOUND | 2026-08-03 |
+| L.fast_decoding_smooth | O.domain, M.lit.smooth_is_fft_friendly | What does 'smooth' mean in the decoding literature, and what does char 2 buy? | FOUND | 2026-08-26 |
+| L.folded_rs_ring | C.fold, C.list_decoding | Do folded RS codes already solve the two Grand Challenges? | FOUND | 2026-08-26 |
+| L.fri18_protocol | C.fold, O.domain | Why must the evaluation domain be smooth? | FOUND | 2026-08-26 |
+| L.fs25_small_field_snargs | O.r_E, O.eps_star | Is the base-field effect on the Elias ceiling stated by a third party, at deployed parameters? | FOUND | 2026-08-26 |
+| L.fs_defences | C.fiat_shamir | What defences exist against the Fiat-Shamir attack line, and which of them reach FRI-family systems? | PARTIAL | 2026-08-26 |
 | L.gauss_periods_units | O.harith, C.vanishing_sums | Do Gauss periods / cyclotomic unit traces give the accident count? | FOUND | 2026-08-03 |
+| L.gcxk25_ld_to_gaps | C.list_decoding, O.eps_mca, M.lit.gcxk25_sqrt_loss | Can list-decodability be converted to MCA black-box, and at what price? | PARTIAL | 2026-08-26 |
+| L.gg25_optimal_gaps | O.delta_star, C.local_property | Does the optimal-proximity-gaps line reach the prize's code, and does its local-property obstruction stand? | PARTIAL | 2026-08-26 |
+| L.ggr11_interleaved | O.code, C.list_decoding | What does the interleaved list bound give at the prize's parameters? | PARTIAL | 2026-08-26 |
+| L.gottig_moment_subset_sum | O.e_j, C.pte | Does the gap condition e_1 = ... = e_{a-1} = 0 have a published name? | FOUND | 2026-08-26 |
 | L.green_character_sums | C.gram_convexity, O.e_j | Does the Green/character-sum literature give leverage on the coincidence count? | NOT-FOUND | 2026-08-19 |
 | L.green_tao | C.second_moment, O.witness | Do the Green-Tao hypotheses hold over F_q for this configuration? | NOT-FOUND | 2026-07-20 |
+| L.gyxk26_counterexamples | C.list_decoding, C.two_monomial_witness | Is there a constructive converse turning list-decoding counterexamples into MCA lower bounds? | FOUND | 2026-08-26 |
+| L.hab22_fri_chain | C.fold, C.fiat_shamir, O.eps_mca | How does a correlated-agreement theorem become a deployed security number? | FOUND | 2026-08-26 |
+| L.hab25_mca_johnson | O.eps_mca, C.correlated_agreement, M.lit.hab25_list_bound | What is the incumbent result for MCA on the exact code the prize names? | FOUND | 2026-08-26 |
+| L.hardness_of_decoding_rs | O.domain, O.code | Does the NP-hardness of RS decoding apply to a fixed 2-power coset of a prime field? | FOUND | 2026-08-26 |
+| L.hlp24_circle_starks | O.domain, C.correlated_agreement | Does correlated agreement transfer to circle codes, and at what cost? | FOUND | 2026-08-26 |
+| L.information_theory_capacity | C.list_decoding, C.entropy_census | What is the right information-theoretic frame for the capacity question, and is Shannon the right citation? | FOUND | 2026-08-26 |
+| L.jlr26_withdrawn | C.retraction_ledger, O.eps_mca | Is [JLR26] citable? | NOT-FOUND | 2026-08-26 |
+| L.jo26_interleaving | O.eps_mca, O.code | Does interleaving change the right object for a proximity statement? | FOUND | 2026-08-26 |
+| L.kam26_constants | O.delta_star | What are the explicit constants for the KKH route, and what is their scope? | PARTIAL | 2026-08-26 |
+| L.kkh26_failure | O.delta_star, C.two_monomial_witness, C.prime_selection, M.lit.kkh26_instantiation | What is the published counterexample nearest to the attack half, and at what parameters does it land? | FOUND | 2026-08-26 |
 | L.kleitman_kruskal_katona | C.sperner, O.crystal | Do Kleitman / Kruskal-Katona shadow bounds settle the crystal's classification? | NOT-FOUND | 2026-08-17 |
 | L.korobov_power_generator | O.harith | Does the power-generator / Korobov lattice literature bound N(p, omega)? | PARTIAL | 2026-08-03 |
+| L.kr26_survey | C.list_decoding | Is there a single citation that discharges the list-decoding background? | FOUND | 2026-08-26 |
+| L.krs25_fs_attack | C.fiat_shamir | Has Fiat-Shamir been broken for a protocol not designed to fail? | FOUND | 2026-08-26 |
 | L.li_wan_sieve | C.second_moment, O.family | Does the Li-Wan sieve give the sparse cancellation in the mean-one regime? | FOUND | 2026-08-17 |
+| L.list_recovery_ring | C.list_decoding | Where does 'constant list size' come from, and does any of it apply to plain RS on a smooth domain? | PARTIAL | 2026-08-26 |
+| L.lms25_local_equivalence | C.local_property | What is the probabilistic engine the 2025-26 proximity papers run on, and what is its true scope limit? | FOUND | 2026-08-26 |
+| L.low_density_subset_sum | C.prime_selection, C.meet_in_the_middle, M.lit.low_density_threshold | What is the published threshold both scope rounds compare against? | FOUND | 2026-08-26 |
 | L.mason_abc | C.vanishing_sums, O.K_kernel | Does Mason/abc bound the torsion support in the Ritt program? | NOT-FOUND | 2026-08-19 |
 | L.mmp_singularities | O.crystal, C.semistability | Do MMP / minimal-model singularities bear on the prize? | NOT-FOUND | 2026-08-16 |
 | L.padic_newton_polygon_sweep | C.total_ramification, O.Exc | Does a p-adic Newton-polygon method apply to the excess? | NOT-FOUND | 2026-07-25 |
+| L.pcs_ring | C.exposure_tier, O.code, M.lit.query_floor, M.lit.tensorswitch_query | Which deployed commitment schemes actually depend on a past-Johnson proximity statement? | FOUND | 2026-08-26 |
 | L.prime_power_tiling | C.tiling_rigidity, C.vanishing_sums, O.e_j | Does a classification of vanishing sums / tilings at prime-power order n = p^k exist in the literature, matching the fold ladder? | FOUND | 2026-08-20 |
+| L.prime_selection_lit | C.prime_selection | What prime-distribution theorems do the two refutations actually need? | FOUND | 2026-08-26 |
+| L.quantum_security_ring | C.fiat_shamir, M.lit.qrom_cubic | Does the quantum scope round survive the published QROM bounds? | MIXED | 2026-08-26 |
+| L.random_rs_capacity | O.domain, C.list_decoding | Does Reed-Solomon reach capacity? | FOUND | 2026-08-26 |
+| L.rs_mds_weight_enumerators | O.code, O.e_j, M.lit.grs_dual_multipliers | What is the exact weight enumerator of the code, and can it see the evaluation set? | FOUND | 2026-08-26 |
+| L.spine_b_arithmetic | C.lucas, C.kummer, C.vanishing_sums, C.siegel_units | Does THE_PROOF's arithmetic machinery have a bibliography? | FOUND | 2026-08-26 |
+| L.st20_singleton | C.list_decoding, O.code, M.lit.generalized_singleton | What is the generalized Singleton bound and what does attaining it cost? | FOUND | 2026-08-26 |
+| L.sta21_ethstark | O.eps_star, M.lit.ethstark_security | What baseline security does the reference documentation state? | FOUND | 2026-08-26 |
+| L.stir24_rate_shifting | O.eps_star | Is there a lever on argument size other than the proximity radius? | FOUND | 2026-08-26 |
+| L.transform_layer | C.fiat_shamir, O.eps_star | What does the IOP-to-argument transform cost, and where are the round-by-round errors defined? | FOUND | 2026-08-26 |
 | L.voloch_corvaja_zannier_osv | O.Exc, C.incidence | What is the published record for the excess bound, and can we beat it? | FOUND | 2026-07-25 |
+| L.yz26_syndrome_space | C.list_decoding, C.incidence | Does one actually need list-decoding theory to prove a proximity gap? | FOUND | 2026-08-26 |
+| L.zei24_khatam | C.correlated_agreement | Is there an independent origin for MCA? | FOUND | 2026-08-26 |

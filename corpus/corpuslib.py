@@ -80,7 +80,17 @@ READ_DEPTH = ["COMMIT", "NOTE"]
 # eight zero-use entries were attached rather than merged. Nothing to
 # consolidate, so the raise is earned rather than assumed.
 BUDGETS = {"domains": 12, "regimes": 15, "objects": 80,
-           "concepts": 160, "formulas": 450}
+           "concepts": 175, "formulas": 520}
+# Raised in gap-backfill batch 43, deliberately and for one reason: the external
+# literature lane is a SECOND population of closed forms.  A budget exists to
+# force consolidation of the programme's own formulas -- two names for one
+# mechanism is this corpus's signature failure -- but a published ceiling
+# ([CS25] Cor 1, [DG25] eq. 3, [ABF26] Table 9) is not a duplicate of the
+# programme's own deficit; it is the thing that deficit will be READ AGAINST,
+# and consolidating the two would destroy exactly the comparison the paper
+# needs.  Concepts went up for the same reason: the literature names mechanisms
+# (list decoding, the transform layer, local properties) that the programme's
+# own vocabulary had no word for.
 
 # required-at-write-time core (PLAN Part IIIc section 7)
 REQUIRED = {

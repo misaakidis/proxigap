@@ -3032,3 +3032,73 @@ document, one finite per-prime computation, and writing — **only one of which 
 mathematics**, and the longest pole blocks nothing.
 
 **Batch bound:** commits — 25, the ceiling.
+
+---
+
+## Batch 43 — the external literature lane (gap backfill 23/29)
+
+**Range** `0f40e9f` … `e6a5fc8`, 25 commits, all of them `refs/lit/`.
+**Source read** `refs/lit/README.md` @ `0f40e9f` — the curated index of the
+74-entry shelf built on 2026-08-26, carrying 44 numbered findings. Read as a
+note, in full; the commit messages were not banked.
+
+**Gate 4, before minting.** `dossier O.delta_star` and a grep of the whole graph
+for the twelve principal citation keys (`KKH26`, `BCHKS25`, `ABF26`, `CS25`,
+`DG25`, `Hab25`, `GG25`, `YZ26`, `CGHLL26`, `FS25`, `TensorSwitch`, `Thorner`).
+Result: **`ABF26` appeared once and nothing else appeared at all.** The internal
+mathematics is banked to 449 formulas; the external literature it will be
+measured against was, before this batch, absent from the corpus entirely. So
+there was no duplication to confront — the risk here was the opposite one, and
+it is recorded below.
+
+**Banked.**
+* **6 concepts** the programme's own vocabulary had no word for:
+  `C.list_decoding`, `C.fiat_shamir`, `C.local_property`, `C.prime_selection`,
+  `C.two_monomial_witness`, `C.exposure_tier`.
+* **1 object**, `O.r_E` — the Elias ceiling, with its `NOT` line saying what it
+  is not (not the Elias–Bassalygo bound, not `delta*`).
+* **54 literature nodes**, one per publication or per inseparable group, each
+  with the scope question it answers, its verdict, and its summary. The shelf
+  had 74 entries; the 54 banked are the load-bearing ones plus every entry that
+  carries a correction.
+* **17 formulas** in a new `literature` area — the published closed forms, as
+  first-class equations: `M.lit.cs25_entropy_ceiling`, `M.lit.dg25_deficit`,
+  `M.lit.elias_ceiling_values`, `M.lit.hab25_list_bound`,
+  `M.lit.tensorswitch_query`, `M.lit.query_floor`, `M.lit.stwo_bits_per_query`,
+  `M.lit.generalized_singleton`, `M.lit.qrom_cubic`,
+  `M.lit.ethstark_security`, `M.lit.kkh26_instantiation`,
+  `M.lit.aggz25_linear_alphabet`, `M.lit.low_density_threshold`,
+  `M.lit.grs_dual_multipliers`, `M.lit.smooth_is_fft_friendly`,
+  `M.lit.ht_stride_dyadic`, `M.lit.gcxk25_sqrt_loss`.
+* **31 claims**, the findings that change what the paper says rather than what
+  it cites, and **1 question**, `Q.s9_rate_independence`.
+
+**Three corrections the review forces on this corpus.**
+1. `K.coding.linnik_is_not_the_lever_in_kkh26` — the repository said [KKH26]
+   uses Linnik. It does not; no least-prime bound appears. The input is a
+   short-interval PNT in arithmetic progressions from a *third* Thorner–Zaman
+   paper the notes never had.
+2. `K.coding.citation_hazard_split_credit` — a joint credit `[Hab25; BCHKS25]`
+   on a linear error bound, where [Hab25] Thm 2 is quadratic and its own Remark
+   3 says so.
+3. `K.coding.the_proof_s9_is_behind_the_repository_record` — `THE_PROOF.md` §9
+   still states a form the repository retracted in a later commit. This is the
+   corpus's own reason for existing, observed in the document that is meant to
+   become the paper.
+
+And one correction the review forces on *itself*, banked as such:
+`K.coding.gaps_are_not_local_properties` keeps [YZ26] §1 as the live citation
+and drops [GG25] §5, because [GG25] §6 retracts it. A forward sweep would have
+banked the retracted claim and never met the retraction.
+
+**Budgets raised, deliberately.** `formulas` 450 → 520 and `concepts` 160 → 175,
+with the reasoning written into `corpuslib.BUDGETS`: the external literature is
+a *second population* of closed forms. A budget exists to force consolidation of
+the programme's own formulas, but a published ceiling is not a duplicate of the
+programme's deficit — it is the thing that deficit will be read against, and
+consolidating the two would destroy exactly the comparison the paper needs.
+
+**Bound.** Lint clean at 0 problems with `--anchors`; every one of the 100+ new
+provenance tuples resolves verbatim in `0f40e9f:refs/lit/README.md`. Isolated
+formulas returned to the pre-batch baseline of 23 after the literature rows were
+pointed at the equations they carry.

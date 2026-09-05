@@ -458,6 +458,35 @@
   "status": "PROVED",
   "verified_how": "explicit construction, every rate"
  },
+ "K.coding.bchks25_lemma_61_is_tight_so_w4_is_closed": {
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.bchks25_improved_gaps"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.eps_mca",
+  "payoff": "retires a whole line of attack on the basis of a published tightness result",
+  "provenance": [
+   {
+    "anchor": "**[BCHKS25] Lemma 6.1 is tight**, with an explicit witness family",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "[BCHKS25] Lemma 6.1 is TIGHT, with an explicit witness family. So the repository's 'W4' aim -- capping [KKH26] by an upper bound on the same expectation -- is closed, and closed negatively.",
+  "status": "PROVED",
+  "verified_how": "[L] the witness family read at source"
+ },
  "K.coding.born_bound_not_inherited_along_padding": {
   "concepts": [
    "C.coinvariants"
@@ -501,6 +530,77 @@
   "statement": "The born bound is not inherited along the padding edge, only re-established there: paddings equal the half's escape depth on the h <= 32 census but not at 64, where (3,1) and (4,10) occur.",
   "status": "MEASURED",
   "verified_how": "section 21; the section-25 proof later explains why, from three bits of Bbar"
+ },
+ "K.coding.both_challenges_are_needed": {
+  "concepts": [
+   "C.exposure_tier"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.pcs_ring"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.delta_star.LD",
+  "payoff": "the best available one-paragraph justification for covering both halves rather than one",
+  "provenance": [
+   {
+    "anchor": "**Both Grand Challenges are needed, and the reason is out-of-domain",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Both Grand Challenges are needed, and the reason is out-of-domain sampling: correlated agreement buys the batching round, the list size buys the out-of-domain round, and every deployed past-Johnson system runs one -- DEEP-FRI, STIR, WHIR, ARC, TensorSwitch twice, S-two's DEEP round.",
+  "status": "PROVED",
+  "verified_how": "[L] enumerated across the commitment-layer entry, system by system"
+ },
+ "K.coding.both_refutations_rest_on_prime_distribution": {
+  "concepts": [
+   "C.prime_selection"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.kkh26_failure"
+   },
+   {
+    "kind": "about",
+    "to": "L.dg25_random_words"
+   },
+   {
+    "kind": "about",
+    "to": "L.prime_selection_lit"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "payoff": "identifies prime distribution as a load-bearing input to the attack side, not a technicality",
+  "provenance": [
+   {
+    "anchor": "*both* refutations were",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The capacity conjecture was refuted twice and BOTH refutations were delivered by prime-distribution theorems: [KKH26] needs Thorner-Zaman-style prime selection to bring p down to poly(n), and [DG25] Lemma 4.3 needs Ingham's prime-gap theorem merely to make its parameter family non-empty.",
+  "status": "PROVED",
+  "verified_how": "both read at source; [DG25] Remark 4.4 draws its own boundary alpha < 1/2 via Baker-Harman-Pintz"
  },
  "K.coding.bound_is_domain_invariant": {
   "concepts": [
@@ -550,6 +650,37 @@
   "statement": "The bound is a domain invariant but the safety is not: #bad gamma <= C(n/2, kappa/2+1) contains only (n, kappa) and no field data, yet the comparison against eps*|F| is archimedean. The object is produced entirely by q; infinity only measures it.",
   "status": "PROVED",
   "verified_how": "a dependency audit of every input to the chain"
+ },
+ "K.coding.capacity_is_a_list_size_transition": {
+  "concepts": [
+   "C.list_decoding"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.information_theory_capacity"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "payoff": "the scope argument in one sentence, and it survives every capacity result in the literature",
+  "provenance": [
+   {
+    "anchor": "the capacity transition is a **list-size** transition, not a possibility one",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The capacity transition is a LIST-SIZE transition, not a possibility one -- which is what [KKH26], [DG25] and [CS25] actually prove. And the prize is QUENCHED where the random-code literature is ANNEALED, which is the shortest correct form of the scope argument.",
+  "status": "PROVED",
+  "verified_how": "[L] read in the information-theory entry, which also flags Shannon as the wrong citation for 'capacity' here"
  },
  "K.coding.census_target_is_crystal": {
   "concepts": [
@@ -737,6 +868,42 @@
   "status": "PROVED",
   "verified_how": "the canonical document states the identification in place and cites the S-lane theorem it re-derives"
  },
+ "K.coding.citation_hazard_split_credit": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lit.hab25_list_bound"
+   },
+   {
+    "kind": "about",
+    "to": "L.hab25_mca_johnson"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.eps_mca",
+  "payoff": "a miscitation that would have been caught in review, caught here instead",
+  "provenance": [
+   {
+    "anchor": "**A citation hazard in `LANDING.md` §11.**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The picture printed eps_mca <= O_rho(n/(eta^5|F|)) crediting [Hab25; BCHKS25] jointly, but [Hab25] Thm 2 is QUADRATIC and its own Remark 3 says so. Split the credit: radius to [Hab25], error to [BCHKS25] Thm 1.5.",
+  "status": "PROVED",
+  "verified_how": "read at source in the [Hab25] entry, against its Thm 2 and Remark 3"
+ },
  "K.coding.combinatorial_packing_route_is_dead": {
   "concepts": [
    "C.sphere_packing",
@@ -879,6 +1046,35 @@
   "statement": "The corrections ledger is forward-linked: each entry names what it invalidates, so a reader arriving at a superseded statement is carried to its correction rather than left to notice. Sixteen corrections are filed this way.",
   "status": "PROVED",
   "verified_how": "the ledger's own structure: a two-column table of correction against what it invalidates"
+ },
+ "K.coding.correlated_agreement_is_portable_because_it_is_weak": {
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.hlp24_circle_starks"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.domain",
+  "payoff": "states the real cost of using smoothness, before a reviewer states it",
+  "provenance": [
+   {
+    "anchor": "**Correlated agreement reaches circle codes for free — *because* it is",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Correlated agreement reaches circle codes for free BECAUSE it is domain-agnostic: [HLP24] App. A's Thms 4/5 make no assumption on the evaluation domain, so they perform no transfer at all. The incumbents are weaker (Johnson) but PORTABLE; a smoothness-exploiting theorem is stronger but NOT -- and that trade corrects a softer reading recorded a round earlier.",
+  "status": "PROVED",
+  "verified_how": "[L] Appendix A read at source; the earlier reading in this repository was wrong and is retracted here"
  },
  "K.coding.counting_is_vacuous": {
   "concepts": [
@@ -1201,6 +1397,43 @@
   "verified_how": "R165 (compression REFUTED by measurement), R188 (log-convexity REFUTED by measurement), R161 (symmetrisation killed by a rung-1 counterexample), R144-B (plurality moments void at EVERY order), R168 (fibre tower loose by 2910x), R158 (the limit LP INFEASIBLE at n >= 48)",
   "why_closed": "every one of these is a correct computation and a closed route. Cite to stop them being retried; never build on them."
  },
+ "K.coding.elias_ceiling_is_set_by_the_base_field": {
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lit.elias_ceiling_values"
+   },
+   {
+    "kind": "about",
+    "to": "L.fs25_small_field_snargs"
+   },
+   {
+    "kind": "about",
+    "to": "L.bcfw25_accumulation"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.r_E",
+  "payoff": "decides, before any proof is attempted, which field the theorem must be stated over",
+  "provenance": [
+   {
+    "anchor": "**The Elias ceiling is set by the *base* field, not the extension",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The Elias ceiling is set by the BASE field, not the extension field, because an extension code's list is the interleaved base code's list ([ABF26] Lem 2.21 = [BCFW25] Lem D.3). At rho = 1/2 that moves the ceiling from about 0.496 to about 0.468, so which field the theorem is stated for is a first-order scope decision.",
+  "status": "PROVED",
+  "verified_how": "[ABF26] Table 9 reproduced, and [FS25] gives the same effect at deployed parameters as 2^-116.5"
+ },
  "K.coding.endgame_kills_have_one_shape": {
   "concepts": [
    "C.kronecker_endgame",
@@ -1321,6 +1554,35 @@
   "statement": "eps_ca IS a pigeonhole: two good z with the same agreement set give correlated agreement in two lines, with no size condition, no Johnson and no field size. So the census route is not one strategy among several — it is the pigeonhole, and the census constant is L.",
   "status": "PROVED",
   "verified_how": "two lines"
+ },
+ "K.coding.eps_star_normalization_must_be_named": {
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.cghll26_stwo"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.eps_star",
+  "payoff": "prevents a comparison between two numbers that are not in the same units",
+  "provenance": [
+   {
+    "anchor": "**`ε_mca ≤ 2⁻¹²⁸` is unreachable in one shot in the deployed system.**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "eps_mca <= 2^-128 is unreachable in one shot in the deployed system: S-two's extension is QM31 with log2|F| = 124, and security is stated PER QUERY at lambda = 100 with at most 26 bits of grinding. Any comparison with [ABF26]'s eps* = 2^-128 must name the normalization.",
+  "status": "PROVED",
+  "verified_how": "[L] read from the S-two entry, against its Thm 22 and its stated parameters"
  },
  "K.coding.even_split_is_a_last_octave_statement": {
   "concepts": [
@@ -1539,6 +1801,41 @@
   "status": "MEASURED",
   "verified_how": "measured 656/656; partial progress on a banked open item about the excess kernel dimensions"
  },
+ "K.coding.exposure_has_three_tiers": {
+  "concepts": [
+   "C.exposure_tier"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lit.tensorswitch_query"
+   },
+   {
+    "kind": "about",
+    "to": "L.pcs_ring"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "payoff": "stops the demand-side argument being stated more broadly, or more narrowly, than it is true",
+  "provenance": [
+   {
+    "anchor": "**The scope claim has three tiers, not two.**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The scope claim has three tiers, not two: no exposure (Brakedown, Ligerito, Binius, Blaze's RAA layer), exposed via a conjecture with a published price (ARC, S-two), and exposed BY HYPOTHESIS (TensorSwitch). And tier one is not closed under composition -- code-switching decouples the encoding code from the proximity code.",
+  "status": "PROVED",
+  "verified_how": "[L] each system read for which code, which agreement property, which radius, which field"
+ },
  "K.coding.failure_never_descends": {
   "concepts": [
    "C.fold",
@@ -1748,6 +2045,45 @@
   "status": "MEASURED",
   "verified_how": "R277 (harith track), a mixed sweep"
  },
+ "K.coding.gaps_are_not_local_properties": {
+  "concepts": [
+   "C.local_property"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.gg25_optimal_gaps"
+   },
+   {
+    "kind": "about",
+    "to": "L.yz26_syndrome_space"
+   },
+   {
+    "kind": "about",
+    "to": "L.lms25_local_equivalence"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "payoff": "keeps a live claim and drops a retracted one -- the exact failure mode a backwards sweep exists to catch",
+  "provenance": [
+   {
+    "anchor": "**A correction to finding 20-era material: [GG25] does *not* say proximity",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Proximity gaps and correlated agreement are not local properties -- [YZ26] s1 states it flatly, and that is the live citation. [GG25]'s s5 obstruction is the pairwise-distinctness clause of [LMS25] Def 2.26 and its own s6 RETRACTS it, so the durable scope argument is the ensemble-vs-single-code axis, which no version of [GG25] touches.",
+  "status": "PROVED",
+  "verified_how": "[L] the retraction read at source in [GG25] s6; the live statement in [YZ26] s1.1"
+ },
  "K.coding.gate_chain_refounded_digitally": {
   "concepts": [
    "C.siegel_units"
@@ -1857,6 +2193,45 @@
   "statement": "Identities pin but never refute: a derivation that only re-expresses the equation can never close it. With Galois equivariance and matchability parity this is one of three filters any candidate proof must pass.",
   "status": "THM",
   "verified_how": "[T]; one of the three named proof-space filters"
+ },
+ "K.coding.incumbents_ask_whether_function_fields_are_needed": {
+  "concepts": [
+   "C.proof_complexity"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.bciks20_proximity_gaps"
+   },
+   {
+    "kind": "about",
+    "to": "L.hab25_mca_johnson"
+   },
+   {
+    "kind": "about",
+    "to": "L.yz26_syndrome_space"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "payoff": "a framing that survives even if the radius result is weaker than hoped",
+  "provenance": [
+   {
+    "anchor": "**[BCIKS20] Remark 5.1 and [Hab25] footnote 2 both pose, as open, whether the",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "[BCIKS20] Remark 5.1 and [Hab25] footnote 2 both pose, as OPEN, whether the conclusion can be reached without function fields and power series. A proof that avoids them therefore answers a question the incumbents asked -- the strongest available framing for the method, independent of radius.",
+  "status": "PROVED",
+  "verified_how": "[L] both passages read at source"
  },
  "K.coding.infinity_is_exhausted_not_weak": {
   "concepts": [
@@ -1969,6 +2344,37 @@
   "status": "PROVED",
   "verified_how": "explains rather than extends: the classical bounds extract everything the place infinity contains"
  },
+ "K.coding.jlr26_is_withdrawn": {
+  "concepts": [
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.jlr26_withdrawn"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "payoff": "removes a citation that would have been inherited from two sources at once",
+  "provenance": [
+   {
+    "anchor": "**[JLR26] is withdrawn.**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "[JLR26] is WITHDRAWN by its authors and must not be cited as a result. LANDING.md s12 and [ABF26] Thm 4.14's 'independently in part [JLR26]' both carry it without status.",
+  "status": "PROVED",
+  "verified_how": "[L] status checked at the source; the arXiv identifier 404s"
+ },
  "K.coding.kernel_window_names_two_objects": {
   "concepts": [
    "C.naming_guard",
@@ -2049,6 +2455,41 @@
   "statement": "The honest margin at n = 256 is about 2.4 bits, so a lossy classification does not suffice: the Keystone must be near-exact.",
   "status": "DERIV",
   "verified_how": "follows from the crystal census and the 2^127 allowance"
+ },
+ "K.coding.linnik_is_not_the_lever_in_kkh26": {
+  "concepts": [
+   "C.prime_selection"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.kkh26_failure"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.both_refutations_rest_on_prime_distribution"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "payoff": "corrects a load-bearing attribution the corpus had wrong until s2.3 was read at source",
+  "provenance": [
+   {
+    "anchor": "**Linnik is not the lever in [KKH26], and this corpus said otherwise",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "This corpus said [KKH26] uses Linnik, and it does not: no least-prime bound appears anywhere. Its Lemma 2 is a pigeonhole between two counts of primes, powered by [TZ24] Corollary 3.1 -- a short-interval PNT in arithmetic progressions, uniform over all phi(n) residue classes, stated for any smooth n.",
+  "status": "PROVED",
+  "verified_how": "[L] s2.3 read in full; the correct input is a THIRD Thorner-Zaman paper, absent from the repository's notes"
  },
  "K.coding.lossy_keystone_suffices": {
   "concepts": [],
@@ -2409,6 +2850,41 @@
   "status": "MEASURED",
   "verified_how": "section 19 addendum; harness o026o_reflection_depths.py"
  },
+ "K.coding.numbering_drift_is_a_miscitation_trap": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.bciks20_proximity_gaps"
+   },
+   {
+    "kind": "about",
+    "to": "L.cghll26_stwo"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "payoff": "three miscitations that a referee would find, removed before they are written",
+  "provenance": [
+   {
+    "anchor": "**Track numbering drift explicitly.**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Three separate numbering traps are now recorded where they would trigger: '[BCIKS20] Conjecture 1' is Conjecture 8.4 and there is no 'Lemma 3'; '[ABF26] item 4.7' names different statements in different versions; and [Sta25]'s published Theorem 22 is the BCS transform, not a correlated-agreement statement.",
+  "status": "PROVED",
+  "verified_how": "[L] each verified against the specific version consulted, including 2026-680.pdf for [ABF26]"
+ },
  "K.coding.octave_explains_the_parameters": {
   "concepts": [
    "C.entropy_census"
@@ -2597,6 +3073,45 @@
   "states": "M.one_rung",
   "status": "THM",
   "verified_how": "machine-checked antitonicity"
+ },
+ "K.coding.only_one_fs_defence_is_deployable": {
+  "concepts": [
+   "C.fiat_shamir"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.fs_defences"
+   },
+   {
+    "kind": "about",
+    "to": "L.krs25_fs_attack"
+   },
+   {
+    "kind": "about",
+    "to": "L.algebraic_fs_hashes"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "payoff": "the one recommendation in this area that survives its own literature",
+  "provenance": [
+   {
+    "anchor": "**Of the three Fiat–Shamir defences in this corpus, only one is both",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Of the three Fiat-Shamir defences in this corpus only one is both uncontested and deployable today: restricting the circuit is rebutted in print as 'highly impractical', XFS covers 3-message protocols only, and the third -- a non-algebraic CHALLENGE hash even when the tree hash is algebraic -- restricts the hash, not the circuit, so the objection does not reach it.",
+  "status": "PROVED",
+  "verified_how": "[L] all three read at source, with the rebuttal of the first quoted"
  },
  "K.coding.pair_freeness_bans_the_symmetric_dark_states": {
   "concepts": [
@@ -3154,6 +3669,35 @@
   "status": "PROVED",
   "verified_how": "the note's own reckoning of what the arc does to the old chain; closure banners added to SAFETY.md section 7 and SAFETY_CHAIN.md section 9"
  },
+ "K.coding.scope_and_ceiling_are_the_same_argument": {
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.elias_ceiling_is_set_by_the_base_field"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.r_E",
+  "payoff": "collapses two separate positioning arguments into one, sourced",
+  "provenance": [
+   {
+    "anchor": "**The scope argument and the ceiling argument are the same argument.**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The scope argument and the ceiling argument are the same argument: [Hab22] s5.3 explains that deployments sample challenges from an EXTENSION field because resampling FRI challenges costs proof size and extension sampling does not. That is exactly why the base field is small, and therefore why the small-base-field column is the relevant one at deployed parameters.",
+  "status": "PROVED",
+  "verified_how": "[L] read at source in the [Hab22] entry"
+ },
  "K.coding.scope_correction_on_the_active_depths": {
   "concepts": [
    "C.retraction_ledger",
@@ -3309,6 +3853,38 @@
   "status": "PROVED",
   "verified_how": "harness o026bj_three_adic_refuted.py part (5): all 16,777,216 phase words of the h = 64 shallow stratum have e_3 outside p_3, in 44 s"
  },
+ "K.coding.stwo_conjectures_prime_fields_are_different": {
+  "concepts": [
+   "C.adversarial_judging"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.cghll26_stwo"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.domain",
+  "payoff": "external corroboration of the direction, with the two caveats that keep the citation honest",
+  "provenance": [
+   {
+    "anchor": "**StarkWare's own whitepaper conjectures, in print, that prime fields may be",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "StarkWare's own whitepaper conjectures in print that prime fields may be different, naming THE ABSENCE OF NON-TRIVIAL ADDITIVE SUBGROUPS as the mechanism -- the closest published third-party statement to s3's thesis anywhere in this corpus. Same direction, DIFFERENT mechanism, and it is a SAFETY conjecture, so it must not be presented as endorsing a construction.",
+  "status": "PROVED",
+  "verified_how": "[L] quoted verbatim from [CGHLL26] Appendix A.5"
+ },
  "K.coding.superseded_is_not_wrong": {
   "concepts": [
    "C.retraction_ledger",
@@ -3441,6 +4017,41 @@
   "statement": "No instrument in the radial chart can see the antipode: every isometry-invariant function is even while the antipode class is odd, det mod 2 is permutation-invariant so no determinantal certificate sees it, and valuations are automorphism-invariant.",
   "status": "PROVED",
   "verified_how": "three structural reasons, each independent; v(e_1,e_2,e_3) = (16,0,32) on both halves of every chirality doublet"
+ },
+ "K.coding.the_barrier_stated_in_the_fields_own_words": {
+  "concepts": [
+   "C.list_decoding"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.bcgm25_generators"
+   },
+   {
+    "kind": "about",
+    "to": "M.lit.gcxk25_sqrt_loss"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "payoff": "the paper's own premise, asserted by a disinterested 2026 source",
+  "provenance": [
+   {
+    "anchor": "**[BCGM25] states the barrier in one sentence, from 2026**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "[BCGM25] states the barrier in one sentence, from 2026: 'all known analyses that establish distance preservation for generators (including those in this paper) are limited by the list-decoding bound of the given code C.' That is the sentence for the introduction.",
+  "status": "PROVED",
+  "verified_how": "[L] quoted verbatim from [BCGM25] s1"
  },
  "K.coding.the_base_is_the_pre_comma_world": {
   "concepts": [
@@ -3606,6 +4217,41 @@
   "statement": "The mechanism, stated generally: an operator built from a set cannot have its own Euler-carry inside the image of its sub-words. Safety(3) is exactly that, as one congruence mod 4 -- the no-self-halving law.",
   "status": "DERIV",
   "verified_how": "[P] -- derived as the collapse of the dark chord's whole condition, with three mod-4 hand checks"
+ },
+ "K.coding.the_deployed_hazard_is_not_proximity": {
+  "concepts": [
+   "C.fiat_shamir"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.krs25_fs_attack"
+   },
+   {
+    "kind": "about",
+    "to": "L.cghll26_stwo"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "payoff": "an honest positioning point that costs the paper nothing and buys credibility",
+  "provenance": [
+   {
+    "anchor": "**An orthogonal, already-demonstrated deployed hazard exists, and it is",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "An orthogonal, already-demonstrated deployed hazard exists and it is not about proximity gaps: [KRS25] breaks Fiat-Shamir for GKR + MLPCS, and [CGHLL26] s5.4 concedes 'it is hard to reason that certain circuits are not hiding the logic of the Fiat-Shamir round'. Naming it shows where the real deployed risk currently sits.",
+  "status": "PROVED",
+  "verified_how": "[L] both the break and the vendor's concession read at source"
  },
  "K.coding.the_descent_lemma_was_trivial": {
   "concepts": [
@@ -3798,6 +4444,74 @@
   "statement": "The one technique that fires: the fibre IS a constant-weight code, so the packing bound IS its Johnson bound -- and the Delsarte improvement on it is a theorem with exact rational dual witnesses at all 98 cells.",
   "status": "THM",
   "verified_how": "the crystallography closure's surviving technique; Schrijver's SDP level 1 provably adds nothing, confirmed independently here and again at prize-track R272"
+ },
+ "K.coding.the_field_is_routing_around_the_problem": {
+  "concepts": [
+   "C.exposure_tier"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.pcs_ring"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.code",
+  "payoff": "evidence that the bottleneck is real and currently priced, from the behaviour of the people paying it",
+  "provenance": [
+   {
+    "anchor": "**The field is routing around the problem the prize poses.**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The field is routing around the problem the prize poses: Blaze's RAA codes, SwitchFold's quasi-Abelian codes and Bolt's 'proof-system friendly' code are three new families in eighteen months, introduced because Reed-Solomon proximity theory is the bottleneck -- at the cost of codes whose own proximity properties are unproven.",
+  "status": "PROVED",
+  "verified_how": "[L] three families identified with their dates and their motivations as stated by their authors"
+ },
+ "K.coding.the_gap_condition_has_a_published_name": {
+  "concepts": [
+   "C.pte"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.gottig_moment_subset_sum"
+   },
+   {
+    "kind": "about",
+    "to": "L.abf26_prize_document"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.e_j",
+  "payoff": "converts an apparently exotic construction into a recognisable one at zero mathematical cost",
+  "provenance": [
+   {
+    "anchor": "**`THE_PROOF`'s §4 gap condition `e₁ = ⋯ = e_{a−1} = 0` is exactly a",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "THE_PROOF's s4 gap condition e_1 = ... = e_{a-1} = 0 is exactly an (G, r, a-1)-useful family in [ABF26] Def C.3's language, and the same object is the moment subset sum problem. Saying so gives the whole s4 normal form a published name in one sentence.",
+  "status": "PROVED",
+  "verified_how": "[L] Def C.3 read at source, and the moment-subset-sum paper identified on the undigested shelf"
  },
  "K.coding.the_interaction_term_is_load_bearing": {
   "concepts": [
@@ -4074,6 +4788,110 @@
   "status": "PROVED",
   "verified_how": "read from the prize statement itself"
  },
+ "K.coding.the_prize_is_the_one_unproved_link": {
+  "concepts": [
+   "C.fiat_shamir"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.hab22_fri_chain"
+   },
+   {
+    "kind": "about",
+    "to": "L.transform_layer"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "payoff": "states the stakes of the prize in the chain's own terms, with each other link citable",
+  "provenance": [
+   {
+    "anchor": "**The prize is the one unproved link in an otherwise complete chain.**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The prize is the one unproved link in an otherwise complete chain: [Hab22] s5.4 says the conjectured FRI soundness 'is not good enough to argue the security of DEEP-ALI beyond the Guruswami-Sudan list decoding bound', and the only route offered is now false. Every other link from the code to the deployed number is proved and citable.",
+  "status": "PROVED",
+  "verified_how": "[L] traced link by link in _tables/TABLE_3_protocol_chain.txt, whose top rung is sourced"
+ },
+ "K.coding.the_proof_has_no_bibliography": {
+  "concepts": [
+   "C.lucas",
+   "C.kummer",
+   "C.siegel_units"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.spine_b_arithmetic"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "payoff": "the largest single gain of the review: apparently exotic machinery becomes recognisable",
+  "provenance": [
+   {
+    "anchor": "**`THE_PROOF.md` has no bibliography.**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "THE_PROOF.md names Lucas, Kummer, Bass, Ennola, Miller, Weber, Hensel and Kraft and cites none of them. Spine B supplies all ten entries with bibliographic data verified at source, so ss2-1/2, 3, 8 and 9 can be presented as standing on classical ground -- a stronger position, not a weaker one.",
+  "status": "PROVED",
+  "verified_how": "the ten Spine B entries exist and each is pinned to the section it serves"
+ },
+ "K.coding.the_proof_s9_is_behind_the_repository_record": {
+  "concepts": [
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.s9_rate_independence"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.three_published_deficits_compete_with_s9"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.delta_star",
+  "payoff": "an instance of exactly the failure the corpus exists to prevent -- a retraction that did not propagate to the document that will become the paper",
+  "provenance": [
+   {
+    "anchor": "**`THE_PROOF.md` §9 is behind the repository's own record**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "THE_PROOF.md s9 is behind the repository's own record: it states c = H(mu) as closed at R519, while a later commit records c = log2(3)/2 with the H(mu) form retracted. Flagged by the review, not touched.",
+  "status": "PROVED",
+  "verified_how": "the review compared the document against the commit that retracted the form"
+ },
  "K.coding.the_sampler_is_blind_to_exactly_the_tiv_line": {
   "concepts": [
    "C.character_panel",
@@ -4112,6 +4930,42 @@
   "statement": "The blindness is structural: the sampler sees only a rank-1 quotient of the three-character panel and corestriction is multiplication by two, hence zero -- so no sampler-equivariant construction can produce or cancel a TIV component.",
   "status": "DERIV",
   "verified_how": "[P]; derived from the panel and the coordinate theorems"
+ },
+ "K.coding.the_shelf_is_swept_and_its_holes_are_named": {
+  "concepts": [
+   "C.certify_absence",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.jlr26_withdrawn"
+   },
+   {
+    "kind": "about",
+    "to": "L.aggz25_linear_alphabets"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "payoff": "absence from this shelf is now a SEARCHED absence with four named exceptions, which is the only form in which a literature negative is worth anything",
+  "provenance": [
+   {
+    "anchor": "**Reading gaps — all closed.** Fifty-four items opened, fifty-four discharged",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The literature review is complete on its own terms: 74 entries, fifty-four reading gaps opened and fifty-four discharged. Four primaries were NOT obtainable and are recorded with their reasons and their secondary sourcing -- [BKR10] (paywalled, reproduced in [AGGZ25] s5), [JLR26] (withdrawn), [HHM25] (unpublished), [Fis05] (sourced through [AY25] s1.1).",
+  "status": "PROVED",
+  "verified_how": "the ACTION_ITEMS backlog is closed item by item and each unobtainable primary carries its reason"
  },
  "K.coding.the_spin_form_is_orthogonal_to_detection": {
   "concepts": [
@@ -4316,6 +5170,39 @@
   "status": "PROVED",
   "verified_how": "section 59, from the digit structure of the proportionality identity"
  },
+ "K.coding.the_two_refutations_fail_differently": {
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.dg25_random_words"
+   },
+   {
+    "kind": "about",
+    "to": "L.kkh26_failure"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.delta_star",
+  "payoff": "separates a refutation that constrains the prize from one that only constrains degenerate parameters",
+  "provenance": [
+   {
+    "anchor": "**And they fail for entirely different reasons.**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The two refutations fail for entirely different reasons: [DG25] Thm 4.14 is a covering argument using nothing about RS beyond MDS-ness, so it holds for EVERY MDS code and its s5 must force k and the shortfall to Omega(n); [KKH26]'s failure is genuinely structural. A degenerate-parameter failure and a structural failure, refuting the same statement.",
+  "status": "PROVED",
+  "verified_how": "[L] both read at source, with the mechanism of each identified"
+ },
  "K.coding.the_two_sixteens_are_different": {
   "concepts": [
    "C.naming_guard",
@@ -4497,6 +5384,42 @@
   "status": "PROVED",
   "verified_how": "each hazard is named with the round that produced its bug and the round that corrected it"
  },
+ "K.coding.three_generations_of_the_conjecture": {
+  "concepts": [
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.hab22_fri_chain"
+   },
+   {
+    "kind": "about",
+    "to": "L.cghll26_stwo"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.delta_star",
+  "payoff": "the honest history of the statement being attacked, in the proposers' own words",
+  "provenance": [
+   {
+    "anchor": "**Three generations of the same conjecture, the first two disclaimed",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Three generations of the same conjecture, the first two disclaimed in print by their own proposers: [Hab22] s3.6 on Conjecture 8.4 ('stated isolated from any general conjectured properties on Reed-Solomon codes'), [DG25] s5 on its own amendment ('our confidence ... is rather low'), and [CGHLL26] Conjecture 1 -- the first with a stated mechanism and a calibration.",
+  "status": "PROVED",
+  "verified_how": "[L] all three disclaimers quoted at source"
+ },
  "K.coding.three_instruments_none_a_census": {
   "concepts": [
    "C.archimedean_growth",
@@ -4622,6 +5545,46 @@
   "statement": "Three results were listed as proved and never used against the open link: the flatness dual (since taken up), the kernel window theorem, and the adder/Walsh dictionary. The second was RETIRED by a later audit -- it conflated two objects that share the name -- so the standing list is two.",
   "status": "PROVED",
   "verified_how": "listed in the normative document as proved-but-unexploited; the kernel-window entry is withdrawn there by the disambiguation audit, and the withdrawal is recorded rather than the entry deleted"
+ },
+ "K.coding.three_published_deficits_compete_with_s9": {
+  "concepts": [
+   "C.entropy_census"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lit.cs25_entropy_ceiling"
+   },
+   {
+    "kind": "about",
+    "to": "M.lit.dg25_deficit"
+   },
+   {
+    "kind": "about",
+    "to": "Q.s9_rate_independence"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.delta_star",
+  "payoff": "names, in advance, the exact comparison a referee will construct if the paper does not",
+  "provenance": [
+   {
+    "anchor": "**Three published closed forms compete with §9's deficit**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Three published closed forms compete with s9's deficit and none is in THE_PROOF.md: [CS25] Claim 1, [DG25] eq. (3), and [ABF26] Table 9. s9's a*/n ~ H/A is RATE-INDEPENDENT and two of the three are not, which is visible at a glance and should be addressed head-on.",
+  "status": "PROVED",
+  "verified_how": "all three read at source and tabulated side by side in _tables/TABLE_1_deficit.txt"
  },
  "K.coding.three_statements_are_one_equation": {
   "concepts": [
@@ -4770,6 +5733,77 @@
   "statement": "The corpus's two coordinate systems -- parity halves and the antipodal fold -- are one equation: the fold equation is Newton's identity for the core, and its odd part is exactly the proportionality of the core's parity halves.",
   "status": "PROVED",
   "verified_how": "section 51, proved; harness o026av"
+ },
+ "K.coding.two_load_bearing_papers_were_lying_unread": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.gyxk26_counterexamples"
+   },
+   {
+    "kind": "about",
+    "to": "L.gottig_moment_subset_sum"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "payoff": "the cheapest search in this programme is the one over what is already downloaded, and it returned two Tier-1 items",
+  "provenance": [
+   {
+    "anchor": "**Two load-bearing papers were sitting undigested in `refs/`.**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Two load-bearing papers were sitting undigested in refs/: [GYXK26], the constructive converse of [GCXK25], absent from LANDING.md; and the moment-subset-sum paper, which is [ABF26] Def C.3's useful-family condition under a third name. Both were found by sweeping the local shelf, not by searching outward.",
+  "status": "PROVED",
+  "verified_how": "both identified in the Phase 4 sweep recorded in INVENTORY_local_shelf.md and promoted to full entries"
+ },
+ "K.coding.two_monomial_witness_is_the_field_template": {
+  "concepts": [
+   "C.two_monomial_witness"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.bad_words_structured_rs"
+   },
+   {
+    "kind": "about",
+    "to": "L.kkh26_failure"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.witness",
+  "payoff": "places R524 inside a recognised family, so its novelty is claimed only where it is real -- in the arithmetic input",
+  "provenance": [
+   {
+    "anchor": "**The two-monomial witness pair is the field's template, not any one paper's.**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The two-monomial witness pair is the field's template, not any one paper's: six constructions share it -- [BCHKS25] s5 and s7, [KKH26] s2 and s3, [ABF26] Cor C.7, and R524. Always two monomials whose exponent gap is the fold or coset size, with the certificate read off the first non-leading coefficient of a vanishing polynomial; only the arithmetic input differs.",
+  "status": "PROVED",
+  "verified_how": "[L] all six read at source and lined up on the shared template"
  },
  "K.coding.two_objects_are_called_the_weight_floor": {
   "concepts": [

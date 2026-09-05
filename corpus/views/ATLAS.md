@@ -596,12 +596,14 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.lit.grs_dual_multipliers | the GRS dual's multipliers are 1/V_D'(x);   on mu_n this becomes x/n | THM | LIVE |
 | M.moore_tiv_min_weight | Moore-freeness, TIV and injectivity are all the MINIMUM TERNARY WEIGHT of cyclotomic codes | DERIV | LIVE |
 
 **Claims**
 
 | id | statement | status | standing |
 |---|---|---|---|
+| K.coding.the_field_is_routing_around_the_problem | The field is routing around the problem the prize poses: Blaze's RAA codes, SwitchFold's quasi-Abelian codes and Bolt's 'proof-system friendly' code are three new families in eighteen months, introduced because Reed-Solomon proximity theory is the bottleneck -- at the cost of codes whose own proximity properties are unproven. | PROVED | LIVE |
 | K.coding.the_vacuity_theorems_are_theorems | The pigeonhole is PROVABLY vacuous and overlap counting provably vacuous at every rate, and these are stated as theorems rather than as apologies -- so the result is not a repackaged triviality and the open items are the only inputs the chain cannot supply itself. | PROVED | LIVE |
 
 ## `O.condensate` — the condensate (the z = 0 stratum)
@@ -720,6 +722,9 @@
 | M.fri_round_error | err_t = eps_mca(C_t, delta) + \\|Lambda(C_t^{=2}, delta)\\|/\\|F\\| | PROVED | LIVE |
 | M.gv_half_coordinate | delta* and the q-ary GV radius differ by a half-coordinate law | PROVED | LIVE |
 | M.keystone_spectral_gap | solvable on S  <=>  v * L_S has a spectral gap of length f*;  delta* = the shortest nontrivial gap | PROVED | LIVE |
+| M.lit.kkh26_instantiation | s = 256  lands on  n = 2^20, k = 2^19, delta* = 1/2  at gap 8192 | THM | LIVE |
+| M.lit.query_floor | query complexity  =  Omega(lambda)   for constant-rate codes   ([BMMS25b]) | THM | LIVE |
+| M.lit.tensorswitch_query | query complexity  =  lambda / (-log(1 - delta^2))      (TensorSwitch) | THM | LIVE |
 | M.mca_almost_all_fields | the Grand MCA answer holds unconditionally for all but a 2^-101.7 fraction of admissible fields | PROVED | LIVE |
 | M.sqrt_barrier | the prize's threshold sits 0.50 bits BELOW sqrt\\|F\\| | PROVED | LIVE |
 | M.square_root_line | the prize IS the square-root line;  the barrier is the ratio of two square roots | PROVED | LIVE |
@@ -739,7 +744,11 @@
 | K.coding.problem_collapses_to_one_point | The budget equation collapses the open problem to a single instance, (n, rho) = (256, 1/2): everything below is provably clean, everything above provably unsafe, and rungs cannot buy back a dirty prime because the rung is quadratic and worth ~0.02 bits at the answer point. | DERIV | LIVE |
 | K.coding.second_moment_blind | The second moment is blind at capacity: Johnson bites only because the code forces overlaps below the random baseline, which happens only below radius 1 - sqrt(rho), and capacity is far above it. | PROVED | LIVE |
 | K.coding.the_prize_intends_reading_A | Determined from the source: the prize intends reading A -- a GIVEN field, and 'every code' over it. Not a family statement and not an average over fields. | PROVED | LIVE |
+| K.coding.the_proof_s9_is_behind_the_repository_record | THE_PROOF.md s9 is behind the repository's own record: it states c = H(mu) as closed at R519, while a later commit records c = log2(3)/2 with the H(mu) form retracted. Flagged by the review, not touched. | PROVED | LIVE |
 | K.coding.the_two_challenges_are_different_questions | The two Grand Challenges have different answers, exactly one rung apart. The list threshold is strictly larger than the MCA capacity, so a bound proved for one does not transfer to the other. | PROVED | LIVE |
+| K.coding.the_two_refutations_fail_differently | The two refutations fail for entirely different reasons: [DG25] Thm 4.14 is a covering argument using nothing about RS beyond MDS-ness, so it holds for EVERY MDS code and its s5 must force k and the shortfall to Omega(n); [KKH26]'s failure is genuinely structural. A degenerate-parameter failure and a structural failure, refuting the same statement. | PROVED | LIVE |
+| K.coding.three_generations_of_the_conjecture | Three generations of the same conjecture, the first two disclaimed in print by their own proposers: [Hab22] s3.6 on Conjecture 8.4 ('stated isolated from any general conjectured properties on Reed-Solomon codes'), [DG25] s5 on its own amendment ('our confidence ... is rather low'), and [CGHLL26] Conjecture 1 -- the first with a stated mechanism and a calibration. | PROVED | LIVE |
+| K.coding.three_published_deficits_compete_with_s9 | Three published closed forms compete with s9's deficit and none is in THE_PROOF.md: [CS25] Claim 1, [DG25] eq. (3), and [ABF26] Table 9. s9's a*/n ~ H/A is RATE-INDEPENDENT and two of the three are not, which is visible at a glance and should be addressed head-on. | PROVED | LIVE |
 | K.coding.universal_half_is_linear_geometry | The whole universal half is one sentence of linear geometry: a syndrome line either lies in a codimension-2 subspace, which IS correlated agreement, or meets almost none of them. delta* is the first codimension a line can miss. | PROVED | LIVE |
 | K.physics.crystallography_reaches_johnson_and_stops | The crystallographic transfer is exact and it terminates at Johnson: crystallography's own upper bound IS the Johnson bound, and its four techniques come back three saturated and one needing an input the domain does not supply. | PROVED | TERMINAL |
 | K.programme.state | The attack side is finished and unconditional at every rate; the safety side is reduced to a domain-only characteristic-zero count and one NP lattice question. Nothing else is open, and the prize is not proved. | DERIV | LIVE |
@@ -755,7 +764,15 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.lit.gcxk25_sqrt_loss | list-decodability  =>  MCA,  black-box, with a SQUARE-ROOT loss | THM | LIVE |
+| M.lit.generalized_singleton | delta <= (l/(l+1)) (1 - rho)      ([ST20]) | THM | LIVE |
 | M.two_challenges_one_rung | delta*_LD and delta*_MCA differ by exactly one rung | PROVED | LIVE |
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.coding.both_challenges_are_needed | Both Grand Challenges are needed, and the reason is out-of-domain sampling: correlated agreement buys the batching round, the list size buys the out-of-domain round, and every deployed past-Johnson system runs one -- DEEP-FRI, STIR, WHIR, ARC, TensorSwitch twice, S-two's DEEP round. | PROVED | LIVE |
 
 ## `O.dichotomy` — the dichotomy (MCA-or-witness)
 
@@ -789,13 +806,19 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.lit.aggz25_linear_alphabet | q >= n + k * 2^{10 L / eps}      ([AGGZ25]) | THM | LIVE |
+| M.lit.grs_dual_multipliers | the GRS dual's multipliers are 1/V_D'(x);   on mu_n this becomes x/n | THM | LIVE |
+| M.lit.ht_stride_dyadic | Hartmann-Tzeng's stride condition gcd(c,n) < delta  reads  2^{v_2(c)} < delta   at n = 2^b | THM | LIVE |
+| M.lit.smooth_is_fft_friendly | "smooth" = "FFT-friendly";  the condition is literally  n \\| q - 1 | THM | LIVE |
 | M.smoothness_is_ramification | Z_D = X^n - 1 = (X-1)^n mod 2 | PROVED | LIVE |
 
 **Claims**
 
 | id | statement | status | standing |
 |---|---|---|---|
+| K.coding.correlated_agreement_is_portable_because_it_is_weak | Correlated agreement reaches circle codes for free BECAUSE it is domain-agnostic: [HLP24] App. A's Thms 4/5 make no assumption on the evaluation domain, so they perform no transfer at all. The incumbents are weaker (Johnson) but PORTABLE; a smoothness-exploiting theorem is stronger but NOT -- and that trade corrects a softer reading recorded a round earlier. | PROVED | LIVE |
 | K.coding.every_domain_axiom_is_load_bearing | Each domain axiom breaks a NAMED step if dropped -- the sparse domain, the 2-power size, and the rate relation -- so the hypotheses are load-bearing individually rather than as a package. | DERIV | LIVE |
+| K.coding.stwo_conjectures_prime_fields_are_different | StarkWare's own whitepaper conjectures in print that prime fields may be different, naming THE ABSENCE OF NON-TRIVIAL ADDITIVE SUBGROUPS as the mechanism -- the closest published third-party statement to s3's thesis anywhere in this corpus. Same direction, DIFFERENT mechanism, and it is a SAFETY conjecture, so it must not be presented as endorsing a construction. | PROVED | LIVE |
 | K.cyclotomic.angular_is_galois_radial_is_fold | The domain offers two independent directions: angular is Galois, radial is the fold. That is why folding can never reach what only Galois sees, and it is the structural reason the two halves need different tools. | PROVED | LIVE |
 | K.cyclotomic.coarse_statistics_blind | Any coarse-resolution statistic is measuring a single point: densities, averages, equidistribution and second moments all return the same answer regardless of input. This is the arithmetic cause of the coding-theoretic vacuity. | DERIV | LIVE |
 | K.cyclotomic.domain_is_one_point | Modulo q, every point of the domain equals 1: the domain is one point of multiplicity n. Everything the domain knows lives in the digits above. | PROVED | LIVE |
@@ -881,6 +904,8 @@
 | M.lift_operator_kernel | L = (1 + e_2)*( ) + (1 + sigma_3) + e_1*F,   sigma_3(w) = w + w^2 + w^3,   L(e_1) = e_3 = 0 | PROVED | LIVE |
 | M.lift_subcase_mass2 | both odd-odd halves lifts of the same parity  =>  mass 2 | PROVED | LIVE |
 | M.line_laws | phase  <=>  (1+q)^h divides Etilde_3;   and then spread >= h, diameter >= h/3, with the solo window and the companion law | THM | LIVE |
+| M.lit.grs_dual_multipliers | the GRS dual's multipliers are 1/V_D'(x);   on mu_n this becomes x/n | THM | LIVE |
+| M.lit.ht_stride_dyadic | Hartmann-Tzeng's stride condition gcd(c,n) < delta  reads  2^{v_2(c)} < delta   at n = 2^b | THM | LIVE |
 | M.localization_theorem | digit_i = #{ triples of T : (a+b+c mod 2h) contains i bitwise } mod 2,   and it depends ONLY on the occupancy of the residue classes mod 2^{bitlen(i)} | PROVED | LIVE |
 | M.mass_quantization | MASS QUANTIZATION: no phase set has mass = 0 mod 4 and none has mass = 1 mod 4, so every phase set has mass = 2 mod 4, with minimal mass 6 | THM | LIVE |
 | M.master_equation | c_m(E_2) = sum_{D < D', D + D' = m} c_D c_{D'}  +  C(c_{m/2}, 2)   mod 2   -- the winding is a QUADRATIC FORM in the support's up-set counts | DERIV | LIVE |
@@ -961,6 +986,7 @@
 | id | statement | status | standing |
 |---|---|---|---|
 | K.coding.the_descent_lemma_was_trivial | A four-line Newton derivation turned out to restate a one-line Frobenius fact: e_j of the square is the square of e_j mod 2, so top phase alone forces shadow phase and the lemma never used the kill digit. The method warning was vindicated on the programme's own lemma. | PROVED | LIVE |
+| K.coding.the_gap_condition_has_a_published_name | THE_PROOF's s4 gap condition e_1 = ... = e_{a-1} = 0 is exactly an (G, r, a-1)-useful family in [ABF26] Def C.3's language, and the same object is the moment subset sum problem. Saying so gives the whole s4 normal form a published name in one sentence. | PROVED | LIVE |
 | K.coding.the_node_system_has_seven_derivations | The parity pincer is the node system read at the kill digit -- the SEVENTH independent derivation of that system, owned as a duplicate with the canonical form named rather than banked as new. | PROVED | LIVE |
 | K.coding.the_two_sixteens_are_different | Two different 16s were being conflated: the degree-driven 2^{j+1} from the ANF ladder and the hypothesis-driven 4x4 from the exchange rule. They coincide only at j = 3, and nothing about 16 is special. | DERIV | LIVE |
 | K.coding.the_upset_counts_were_a_mod2_shadow | A precision correction, owned: the Lucas coordinates were phrased as up-set counts, which is the mod-2 shadow of the integral statement. Over Z they are the binomial Mahler moments, and the extra structure is what separates the phase plane from the kill plane. | DERIV | LIVE |
@@ -1002,6 +1028,15 @@
 |---|---|---|---|
 | M.eps_mca_alphabet_invariant | eps_mca is exactly alphabet-invariant | PROVED | LIVE |
 | M.fri_round_error | err_t = eps_mca(C_t, delta) + \\|Lambda(C_t^{=2}, delta)\\|/\\|F\\| | PROVED | LIVE |
+| M.lit.gcxk25_sqrt_loss | list-decodability  =>  MCA,  black-box, with a SQUARE-ROOT loss | THM | LIVE |
+| M.lit.hab25_list_bound | \\|E\\| <= (l^7 / 3) (rho n)^2      ([Hab25] Thm 2) | THM | LIVE |
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.coding.bchks25_lemma_61_is_tight_so_w4_is_closed | [BCHKS25] Lemma 6.1 is TIGHT, with an explicit witness family. So the repository's 'W4' aim -- capping [KKH26] by an upper bound on the same expectation -- is closed, and closed negatively. | PROVED | LIVE |
+| K.coding.citation_hazard_split_credit | The picture printed eps_mca <= O_rho(n/(eta^5\\|F\\|)) crediting [Hab25; BCHKS25] jointly, but [Hab25] Thm 2 is QUADRATIC and its own Remark 3 says so. Split the credit: radius to [Hab25], error to [BCHKS25] Thm 1.5. | PROVED | LIVE |
 
 ## `O.eps_star` — the MCA error parameter eps*
 
@@ -1016,7 +1051,19 @@
 | M.epsilon_certificate | the phase forces eps(e_1) + eps(e_2) = 1, so eps kills the whole image of Psi;   eps(F) = 1  =>  dead.   Blindness, derived: on negation-closed data eps(C) = C(m,3) mod 2 | THM | LIVE |
 | M.epsilon_is_symplectic | beta(x, f) = b_0(f) + b_0(1);   rank beta = 2 and \\|rad beta\\| = \\|K_g\\|/4 at every conductor, kappa-independent | MEASURED | LIVE |
 | M.epsilon_of_product_certificate | eps(c*g) as a certificate      [VACUOUS -- eps is a ring homomorphism] | DERIV | TERMINAL |
+| M.lit.ethstark_security | lambda >= min{zeta + R s, log2\\|K\\|} - 1      ([Sta21]) | THM | LIVE |
+| M.lit.low_density_threshold | the low-density subset-sum threshold is 0.9408      ([CJLOSS92]) | THM | LIVE |
+| M.lit.qrom_cubic | QROM soundness error  =  O(t^2 eps + t^3 / 2^lambda)      ([CMS19] Thm 8.6) | THM | LIVE |
+| M.lit.query_floor | query complexity  =  Omega(lambda)   for constant-rate codes   ([BMMS25b]) | THM | LIVE |
+| M.lit.stwo_bits_per_query | 0.83 beta - 0.91 beta bits per query, where the legacy conjectures priced FRI at beta | MEASURED | LIVE |
+| M.lit.tensorswitch_query | query complexity  =  lambda / (-log(1 - delta^2))      (TensorSwitch) | THM | LIVE |
 | M.pushdown | eps = w^{h/2} makes the Boolean ring an EXACT COMPLEX (eps^2 = 0, ker = im), so the kill is a cokernel class and pushing it down the fold is sound in one line;   depth spectrum {1:16, 2:64, 4:576} | THM | LIVE |
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.coding.eps_star_normalization_must_be_named | eps_mca <= 2^-128 is unreachable in one shot in the deployed system: S-two's extension is QM31 with log2\\|F\\| = 124, and security is stated PER QUERY at lambda = 100 with at most 26 bits of grinding. Any comparison with [ABF26]'s eps* = 2^-128 must name the normalization. | PROVED | LIVE |
 
 ## `O.escape_depth` — the escape depth d*
 
@@ -1260,6 +1307,25 @@
 | id | statement | status | standing |
 |---|---|---|---|
 | K.coding.certificate_blindness_is_correct | The certificate's blindness within an isometry orbit is correct, not a gap: darkness is constant on orbits, so a certificate need not distinguish within one. (ONE OCTAVE) has no known blind spot that matters. | DERIV | LIVE |
+
+## `O.r_E` — the Elias ceiling r_E
+
+- **of** ['rho', '|B|'] → a radius, as a fraction of n
+- definition: `FORMAL` at `0f40e9f`
+
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.lit.elias_ceiling_values | r_E = 0.4680 / 0.7225 / 0.8554 / 0.9252   at rho = 2^{-1..-4} over p = 2^31 - 1 | MEASURED | LIVE |
+| M.lit.stwo_bits_per_query | 0.83 beta - 0.91 beta bits per query, where the legacy conjectures priced FRI at beta | MEASURED | LIVE |
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.coding.elias_ceiling_is_set_by_the_base_field | The Elias ceiling is set by the BASE field, not the extension field, because an extension code's list is the interleaved base code's list ([ABF26] Lem 2.21 = [BCFW25] Lem D.3). At rho = 1/2 that moves the ceiling from about 0.496 to about 0.468, so which field the theorem is stated for is a first-order scope decision. | PROVED | LIVE |
+| K.coding.scope_and_ceiling_are_the_same_argument | The scope argument and the ceiling argument are the same argument: [Hab22] s5.3 explains that deployments sample challenges from an EXTENSION field because resampling FRI challenges costs proof size and extension sampling does not. That is exactly why the base field is small, and therefore why the small-base-field column is the relevant one at deployed parameters. | PROVED | LIVE |
 
 ## `O.rho_sigma` — the residual rho_sigma(p-nonzero)
 
@@ -1520,6 +1586,7 @@
 |---|---|---|---|
 | M.butterfly | the fold is the radix-2 NTT butterfly;  p_r(S) = indicator-hat(r) | PROVED | LIVE |
 | M.keystone_spectral_gap | solvable on S  <=>  v * L_S has a spectral gap of length f*;  delta* = the shortest nontrivial gap | PROVED | LIVE |
+| M.lit.kkh26_instantiation | s = 256  lands on  n = 2^20, k = 2^19, delta* = 1/2  at gap 8192 | THM | LIVE |
 
 **Claims**
 
@@ -1528,3 +1595,4 @@
 | K.coding.counting_is_vacuous | Counting agreement sets is vacuous at every rate: no design-theoretic argument can finish, because the double count a list bound needs is false for every constant rate. | PROVED | LIVE |
 | K.coding.moment_method_closed_with_an_exact_criterion | The moment method is closed with an exact criterion (Theorem P-M1), and the conditioned second moment is the same statement -- so the method is shut in both of its forms. | PROVED | TERMINAL |
 | K.coding.prony_rank_conjecture_refuted | The Prony-rank conjecture is refuted by its own experiment: at the same section depth the list size goes the opposite way, and deep linear sections are degenerate -- 1001 agreement sets carrying ONE codeword. | MEASURED | REFUTED |
+| K.coding.two_monomial_witness_is_the_field_template | The two-monomial witness pair is the field's template, not any one paper's: six constructions share it -- [BCHKS25] s5 and s7, [KKH26] s2 and s3, [ABF26] Cor C.7, and R524. Always two monomials whose exponent gap is the fold or coset size, with the certificate read off the first non-leading coefficient of a vanishing polynomial; only the arithmetic input differs. | PROVED | LIVE |

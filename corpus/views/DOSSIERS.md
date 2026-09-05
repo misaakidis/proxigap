@@ -375,7 +375,7 @@
 
 - **of** ['configuration'] → a subset of mu_n of size m = n - s; its elements are DOMAIN POINTS
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **267 live · 17 closed · 229 step(s) · 0 bridge(s) · 0 review(s) · 6 question(s)**
+- **267 live · 17 closed · 229 step(s) · 0 bridge(s) · 1 review(s) · 6 question(s)**
 
 **Live**
 
@@ -905,6 +905,12 @@
 | M.kappa_ladder_is_fermat_quotient | M.good_reduction_away_from_2 | C.fermat_quotient | LIVE | the discriminants' 2-power norms leave every odd prime unramified |
 | M.descent_is_berlekamp_massey | M.ultrametric_energy | C.ultrametric_energy | LIVE | the resultant of the two halves is the product over pairs -- the same number as the energy |
 
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.classical_decoding_dictionary | FOUND | 2026-08-26 | All of them: V_T is the error-locator, e_j(T) its coefficients, lambda_i the GRS syndrome map with the textbook multipliers 1/V_S'(x), and s2-3/4's rank-1 condition is two key equations sharing a locator. s5's Bezout/resultant argument is the Euclidean decoder's algebra RUN BACKWARDS. |
+
 **Open questions**
 
 | id | asks | buys |
@@ -1142,14 +1148,16 @@
 
 - **of** ['F', 'n', 'kappa'] → a linear code of rate rho = kappa/n
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **3 live · 0 closed · 6 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
+- **5 live · 0 closed · 6 step(s) · 0 bridge(s) · 7 review(s) · 1 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.the_field_is_routing_around_the_problem | The field is routing around the problem the prize poses: Blaze's RAA codes, SwitchFold's quasi-Abelian codes and Bolt's 'proof-system friendly' code are three new families in eighteen months, introduced because Reed-Solomon proximity theory is the bottleneck -- at the cost of codes whose own proximity properties are unproven. | PROVED | LIVE | NOTE |
 | K.coding.the_vacuity_theorems_are_theorems | The pigeonhole is PROVABLY vacuous and overlap counting provably vacuous at every rate, and these are stated as theorems rather than as apologies -- so the result is not a repackaged triviality and the open items are the only inputs the chain cannot supply itself. | PROVED | LIVE | NOTE |
 | M.answer_point | delta* = (n - kappa - 2)/n | PROVED | LIVE | NOTE |
+| M.lit.grs_dual_multipliers | the GRS dual's multipliers are 1/V_D'(x);   on mu_n this becomes x/n | THM | LIVE | NOTE |
 | M.moore_tiv_min_weight | Moore-freeness, TIV and injectivity are all the MINIMUM TERNARY WEIGHT of cyclotomic codes | DERIV | LIVE | NOTE |
 
 **Derivation steps**
@@ -1163,13 +1171,25 @@
 | M.critical_line_occupancy_one | M.answer_point | C.occupancy | LIVE | occupancy one is where the answer point sits |
 | M.good_reduction_away_from_2 | M.moore_tiv_min_weight | C.certify_absence | LIVE | with the prime-dependence isolated, the remaining condition is a minimum-weight question |
 
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.bcfw25_accumulation | FOUND | 2026-08-26 | Its Lemma D.3 is [ABF26] Lemma 2.21: an extension code's list IS the interleaved base code's list. That identity is what puts the base field, not the extension field, under the Elias ceiling. |
+| L.ggr11_interleaved | PARTIAL | 2026-08-26 | It degrades exactly where the prize lives, and its tightness is itself open ([ABF26] s7.3). |
+| L.hardness_of_decoding_rs | FOUND | 2026-08-26 | No: Guruswami-Vardy CONSTRUCTS its own evaluation set from the 3DM instance over F_{2^{3t}}, so it says nothing about a fixed 2-power coset of a prime field. And Cheng-Wan's g-hat window is this corpus's window, named in 2004. |
+| L.jo26_interleaving | FOUND | 2026-08-26 | Interleaving is free for MCA -- which is why a BASE-CODE delta* is the right object. Also carries the ABF26-versioning warning on 'item 4.7'. |
+| L.pcs_ring | FOUND | 2026-08-26 | The demand side: which code, which agreement property, which radius, which field, for each of Aurora, Brakedown, Blaze, Ligerito, ARC, TensorSwitch, Binius, ECFFT II. Three exposure tiers, code-switching's indirection, and TensorSwitch's lambda/(-log(1-delta^2)) -- the best published answer to 'what is a larger delta worth?' |
+| L.rs_mds_weight_enumerators | FOUND | 2026-08-26 | The GRS dual's multipliers are 1/V_D'(x) -- that IS s2-3/4's lambda_i, and on mu_n it becomes x/n. The exact MDS weight enumerator was verified here against brute force on four RS codes, and it CANNOT SEE THE EVALUATION SET; [DG25]'s Lemma 3.13 bound is already exact to 1 + O(1/q). |
+| L.st20_singleton | FOUND | 2026-08-26 | delta <= (l/(l+1))(1 - rho), with an EXPONENTIAL-ALPHABET price for attaining it. |
+
 **Open questions**
 
 | id | asks | buys |
 |---|---|---|
 | Q.answer_point_independence | Are the two triples of routes to the answer point the same three routes? The chain's audit says it is forced three independent ways -- geometry, arithmetic, dynamics -- while the digital landing document gives three derivations named linear geometry, tree and spectrum. | the difference between three independent confirmations and six, or between three and fewer than three. This is the exact failure the corpus was rebuilt to prevent: 'eight independent routes' that all stopped at the same bound because they were not eight routes |
 
-**Not read yet** — 3741 mention(s) of 'code C = RS[F, mu_n, kappa]', 'code' across 867 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 3711 mention(s) of 'code C = RS[F, mu_n, kappa]', 'code' across 866 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1387,7 +1407,7 @@
 - **NOT** a list-decoding radius, and not the Johnson radius: it is the radius at which many bad challenges FORCE correlated agreement
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
 - kin: O.delta_star.LD — separation: the two Grand Challenges have DIFFERENT answers, exactly one rung apart (R142). delta_star here is the MCA/capacity sense; the list-decoding sense is a different, larger radius.
-- **25 live · 1 closed · 15 step(s) · 0 bridge(s) · 0 review(s) · 2 question(s)**
+- **32 live · 1 closed · 15 step(s) · 0 bridge(s) · 7 review(s) · 3 question(s)**
 
 **Live**
 
@@ -1402,7 +1422,11 @@
 | K.coding.problem_collapses_to_one_point | The budget equation collapses the open problem to a single instance, (n, rho) = (256, 1/2): everything below is provably clean, everything above provably unsafe, and rungs cannot buy back a dirty prime because the rung is quadratic and worth ~0.02 bits at the answer point. | DERIV | LIVE | COMMIT |
 | K.coding.second_moment_blind | The second moment is blind at capacity: Johnson bites only because the code forces overlaps below the random baseline, which happens only below radius 1 - sqrt(rho), and capacity is far above it. | PROVED | LIVE | NOTE |
 | K.coding.the_prize_intends_reading_A | Determined from the source: the prize intends reading A -- a GIVEN field, and 'every code' over it. Not a family statement and not an average over fields. | PROVED | LIVE | COMMIT |
+| K.coding.the_proof_s9_is_behind_the_repository_record | THE_PROOF.md s9 is behind the repository's own record: it states c = H(mu) as closed at R519, while a later commit records c = log2(3)/2 with the H(mu) form retracted. Flagged by the review, not touched. | PROVED | LIVE | NOTE |
 | K.coding.the_two_challenges_are_different_questions | The two Grand Challenges have different answers, exactly one rung apart. The list threshold is strictly larger than the MCA capacity, so a bound proved for one does not transfer to the other. | PROVED | LIVE | COMMIT |
+| K.coding.the_two_refutations_fail_differently | The two refutations fail for entirely different reasons: [DG25] Thm 4.14 is a covering argument using nothing about RS beyond MDS-ness, so it holds for EVERY MDS code and its s5 must force k and the shortfall to Omega(n); [KKH26]'s failure is genuinely structural. A degenerate-parameter failure and a structural failure, refuting the same statement. | PROVED | LIVE | NOTE |
+| K.coding.three_generations_of_the_conjecture | Three generations of the same conjecture, the first two disclaimed in print by their own proposers: [Hab22] s3.6 on Conjecture 8.4 ('stated isolated from any general conjectured properties on Reed-Solomon codes'), [DG25] s5 on its own amendment ('our confidence ... is rather low'), and [CGHLL26] Conjecture 1 -- the first with a stated mechanism and a calibration. | PROVED | LIVE | NOTE |
+| K.coding.three_published_deficits_compete_with_s9 | Three published closed forms compete with s9's deficit and none is in THE_PROOF.md: [CS25] Claim 1, [DG25] eq. (3), and [ABF26] Table 9. s9's a*/n ~ H/A is RATE-INDEPENDENT and two of the three are not, which is visible at a glance and should be addressed head-on. | PROVED | LIVE | NOTE |
 | K.coding.universal_half_is_linear_geometry | The whole universal half is one sentence of linear geometry: a syndrome line either lies in a codimension-2 subspace, which IS correlated agreement, or meets almost none of them. delta* is the first codimension a line can miss. | PROVED | LIVE | COMMIT |
 | K.programme.state | The attack side is finished and unconditional at every rate; the safety side is reduced to a domain-only characteristic-zero count and one NP lattice question. Nothing else is open, and the prize is not proved. | DERIV | LIVE | NOTE |
 | M.answer_point | delta* = (n - kappa - 2)/n | PROVED | LIVE | NOTE |
@@ -1413,6 +1437,9 @@
 | M.fri_round_error | err_t = eps_mca(C_t, delta) + \\|Lambda(C_t^{=2}, delta)\\|/\\|F\\| | PROVED | LIVE | COMMIT |
 | M.gv_half_coordinate | delta* and the q-ary GV radius differ by a half-coordinate law | PROVED | LIVE | COMMIT |
 | M.keystone_spectral_gap | solvable on S  <=>  v * L_S has a spectral gap of length f*;  delta* = the shortest nontrivial gap | PROVED | LIVE | COMMIT |
+| M.lit.kkh26_instantiation | s = 256  lands on  n = 2^20, k = 2^19, delta* = 1/2  at gap 8192 | THM | LIVE | NOTE |
+| M.lit.query_floor | query complexity  =  Omega(lambda)   for constant-rate codes   ([BMMS25b]) | THM | LIVE | NOTE |
+| M.lit.tensorswitch_query | query complexity  =  lambda / (-log(1 - delta^2))      (TensorSwitch) | THM | LIVE | NOTE |
 | M.mca_almost_all_fields | the Grand MCA answer holds unconditionally for all but a 2^-101.7 fraction of admissible fields | PROVED | LIVE | COMMIT |
 | M.sqrt_barrier | the prize's threshold sits 0.50 bits BELOW sqrt\\|F\\| | PROVED | LIVE | COMMIT |
 | M.square_root_line | the prize IS the square-root line;  the barrier is the ratio of two square roots | PROVED | LIVE | COMMIT |
@@ -1445,12 +1472,25 @@
 | M.eps_mca_alphabet_invariant | M.fri_round_error | C.correlated_agreement | LIVE | alphabet invariance is what lets one round's error be quoted plainly |
 | M.mca_almost_all_fields | M.dirt_observable | C.markov_prime_counting | LIVE | the almost-all-fields theorem is the density form of the observable |
 
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.abf26_prize_document | FOUND | 2026-08-26 | The prize document. Both challenges, all definitions, the soundness formula (Lem 6.6), the linear floor (Lem 4.16), Table 9 -- the survey's OWN Elias ceiling at rho = 1/2 with the unfolded row included -- and Appendix C, the closest published relative of the R524 attack. |
+| L.cghll26_stwo | FOUND | 2026-08-26 | The deployed system (p = 2^31 - 1, QM31 so log2\\|F\\| = 124, circle domain). Appendix A.5 conjectures in print that prime fields may be different, naming the ABSENCE OF NON-TRIVIAL ADDITIVE SUBSPACES as the mechanism; and p.46 prices the [CS25]+[KKH26] damage at 0.83beta-0.91beta bits per query. |
+| L.cs25_crites_stewart | FOUND | 2026-08-26 | The refutations and the entropy-form conjectures. 'Our Conjecture 3' is the conjecture the prize lives under, and Cor 1's n - f - k <= n/log2 q is a published ceiling stated in THE_PROOF's own coordinate a*. |
+| L.dg25_random_words | FOUND | 2026-08-26 | Thm 2.5's characteristic-independent error lower bound, eq. (3)'s competing closed form for the deficit, Thm 3.10's four controllers (the fourth needs n - z = o(sqrt n), so it is a NEAR-COVERING-RADIUS result), Lemma 4.3's Ingham prime-gap argument, and Conjecture 5.1 with its authors' own disclaimer. |
+| L.gg25_optimal_gaps | PARTIAL | 2026-08-26 | Line- and curve-decodability; capacity for folded RS, multiplicity, random-domain RS, random linear/LDPC/AEL -- so it defines the shape of the HOLE the prize's code sits in. Carries a correction: its s5 local-property obstruction is technical and its own s6 retracts it. |
+| L.kam26_constants | PARTIAL | 2026-08-26 | Explicit constants for the KKH route. Its rho < 1/2 restriction is ITS OWN, not KKH's -- a scope trap worth recording once. |
+| L.kkh26_failure | FOUND | 2026-08-26 | The nearest neighbour of the attack half: full construction, Lemma 1, the TZ24 input, Remark 5, Appendix A, and the s = 256 instantiation landing on n = 2^20, k = 2^19, delta* = 1/2 at gap 8192. |
+
 **Open questions**
 
 | id | asks | buys |
 |---|---|---|
 | Q.answer_point_independence | Are the two triples of routes to the answer point the same three routes? The chain's audit says it is forced three independent ways -- geometry, arithmetic, dynamics -- while the digital landing document gives three derivations named linear geometry, tree and spectrum. | the difference between three independent confirmations and six, or between three and fewer than three. This is the exact failure the corpus was rebuilt to prevent: 'eight independent routes' that all stopped at the same bound because they were not eight routes |
 | Q.n256_decision | Is the single undecided instance (n, rho) = (256, 1/2) safe? Everything below 256 is provably clean and everything above is provably unsafe. | the prize |
+| Q.s9_rate_independence | s9's deficit a*/n ~ H/A is RATE-INDEPENDENT; [CS25] Claim 1 and [DG25] eq. (3) are not. Is the rate-independence a feature of the mechanism (the census is a domain quantity, so it should not see the rate) or a symptom that s9 is computing a different quantity from the two competitors? |  |
 
 **Not read yet** — 5 mention(s) of 'capacity delta*', 'delta star', 'delta_star' across 3 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -1466,13 +1506,16 @@
 - **NOT** the MCA capacity O.delta_star, which is STRICTLY SMALLER. Conflating them is the error that cost the earlier corpus a factor of 2^128.8: the list threshold is not an MCA threshold.
 - definition: `WORKING` at `65d41199` THE_ANSWERS.md
 - kin: O.delta_star — separation: exactly one rung, per R142's THE_ANSWERS
-- **2 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **5 live · 0 closed · 1 step(s) · 0 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.both_challenges_are_needed | Both Grand Challenges are needed, and the reason is out-of-domain sampling: correlated agreement buys the batching round, the list size buys the out-of-domain round, and every deployed past-Johnson system runs one -- DEEP-FRI, STIR, WHIR, ARC, TensorSwitch twice, S-two's DEEP round. | PROVED | LIVE | NOTE |
 | K.coding.the_two_challenges_are_different_questions | The two Grand Challenges have different answers, exactly one rung apart. The list threshold is strictly larger than the MCA capacity, so a bound proved for one does not transfer to the other. | PROVED | LIVE | COMMIT |
+| M.lit.gcxk25_sqrt_loss | list-decodability  =>  MCA,  black-box, with a SQUARE-ROOT loss | THM | LIVE | NOTE |
+| M.lit.generalized_singleton | delta <= (l/(l+1)) (1 - rho)      ([ST20]) | THM | LIVE | NOTE |
 | M.two_challenges_one_rung | delta*_LD and delta*_MCA differ by exactly one rung | PROVED | LIVE | COMMIT |
 
 **Derivation steps**
@@ -1480,6 +1523,12 @@
 | from | to | via | standing | verified |
 |---|---|---|---|---|
 | M.two_challenges_one_rung | M.one_rung | C.antitonicity | LIVE | one rung apart is what makes a single grid point sufficient for one of them |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.abf26_prize_document | FOUND | 2026-08-26 | The prize document. Both challenges, all definitions, the soundness formula (Lem 6.6), the linear floor (Lem 4.16), Table 9 -- the survey's OWN Elias ceiling at rho = 1/2 with the unfolded row included -- and Appendix C, the closest published relative of the R524 attack. |
 
 ## `O.dichotomy` — the dichotomy (MCA-or-witness)
 
@@ -1539,13 +1588,15 @@
 
 - **of** ['n', 'F'] → the n-th roots of unity in F^x
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **9 live · 1 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **15 live · 1 closed · 1 step(s) · 0 bridge(s) · 6 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.correlated_agreement_is_portable_because_it_is_weak | Correlated agreement reaches circle codes for free BECAUSE it is domain-agnostic: [HLP24] App. A's Thms 4/5 make no assumption on the evaluation domain, so they perform no transfer at all. The incumbents are weaker (Johnson) but PORTABLE; a smoothness-exploiting theorem is stronger but NOT -- and that trade corrects a softer reading recorded a round earlier. | PROVED | LIVE | NOTE |
 | K.coding.every_domain_axiom_is_load_bearing | Each domain axiom breaks a NAMED step if dropped -- the sparse domain, the 2-power size, and the rate relation -- so the hypotheses are load-bearing individually rather than as a package. | DERIV | LIVE | NOTE |
+| K.coding.stwo_conjectures_prime_fields_are_different | StarkWare's own whitepaper conjectures in print that prime fields may be different, naming THE ABSENCE OF NON-TRIVIAL ADDITIVE SUBGROUPS as the mechanism -- the closest published third-party statement to s3's thesis anywhere in this corpus. Same direction, DIFFERENT mechanism, and it is a SAFETY conjecture, so it must not be presented as endorsing a construction. | PROVED | LIVE | NOTE |
 | K.cyclotomic.angular_is_galois_radial_is_fold | The domain offers two independent directions: angular is Galois, radial is the fold. That is why folding can never reach what only Galois sees, and it is the structural reason the two halves need different tools. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.coarse_statistics_blind | Any coarse-resolution statistic is measuring a single point: densities, averages, equidistribution and second moments all return the same answer regardless of input. This is the arithmetic cause of the coding-theoretic vacuity. | DERIV | LIVE | NOTE |
 | K.cyclotomic.domain_is_one_point | Modulo q, every point of the domain equals 1: the domain is one point of multiplicity n. Everything the domain knows lives in the digits above. | PROVED | LIVE | NOTE |
@@ -1553,6 +1604,10 @@
 | K.dynamics.two_maps_share_the_name_fold | 'The fold' names TWO different dynamical systems. On exponents it is r -> 2r mod n: nilpotent at 2-power n, topological entropy ZERO, a 2-adic contraction. On points it is z -> z^2: a full 2-shift, entropy log 2, Haar, no attractor. | PROVED | LIVE | NOTE |
 | K.physics.the_absence_of_boosts_is_a_theorem | There are no boosts, and this is a theorem rather than a poverty of the model: the ultrametric's isometry group simply has none. | PROVED | LIVE | COMMIT |
 | K.physics.tower_is_a_ttn_not_a_mera | The tower is a tree tensor network, not a MERA, and the missing disentanglers explain the banked flatness. The de Sitter triple identity keeps only its rate, with the rest demoted to a fenced rhyme. | PROVED | LIVE | COMMIT |
+| M.lit.aggz25_linear_alphabet | q >= n + k * 2^{10 L / eps}      ([AGGZ25]) | THM | LIVE | NOTE |
+| M.lit.grs_dual_multipliers | the GRS dual's multipliers are 1/V_D'(x);   on mu_n this becomes x/n | THM | LIVE | NOTE |
+| M.lit.ht_stride_dyadic | Hartmann-Tzeng's stride condition gcd(c,n) < delta  reads  2^{v_2(c)} < delta   at n = 2^b | THM | LIVE | NOTE |
+| M.lit.smooth_is_fft_friendly | "smooth" = "FFT-friendly";  the condition is literally  n \\| q - 1 | THM | LIVE | NOTE |
 | M.smoothness_is_ramification | Z_D = X^n - 1 = (X-1)^n mod 2 | PROVED | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
@@ -1567,7 +1622,18 @@
 |---|---|---|---|---|
 | M.smoothness_is_ramification | M.total_ramification | C.total_ramification | LIVE | smoothness restated as ramification is the same statement |
 
-**Not read yet** — 3742 mention(s) of 'smooth domain D = mu_n', 'domain' across 1069 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.aggz25_linear_alphabets | FOUND | 2026-08-26 | Random RS at capacity with a LINEAR alphabet q >= n + k*2^{10L/eps}; the agreement-hypergraph / weak-partition-connectivity / Reduced Intersection Matrix framework (ancestor of [LMS25]'s local profiles); and s5's reproduction of [BKR10]'s subspace-polynomial mechanism, which is how the paywalled [BKR10] is sourced here. |
+| L.fast_decoding_smooth | FOUND | 2026-08-26 | 'Smooth' is 'FFT-friendly' -- the condition is literally n \\| q - 1. And in char 2 the additive structure buys BOTH the additive FFT AND the subspace-polynomial counterexamples, which sharpens [CGHLL26] A.5's conjecture into one mechanism with three consequences. |
+| L.fri18_protocol | FOUND | 2026-08-26 | Because the strictly-linear prover requires it. The protocol itself; the fold at a = 2 is s5's parity split verbatim. |
+| L.hardness_of_decoding_rs | FOUND | 2026-08-26 | No: Guruswami-Vardy CONSTRUCTS its own evaluation set from the 3DM instance over F_{2^{3t}}, so it says nothing about a fixed 2-power coset of a prime field. And Cheng-Wan's g-hat window is this corpus's window, named in 2004. |
+| L.hlp24_circle_starks | FOUND | 2026-08-26 | It reaches them FOR FREE -- and the earlier reading here was wrong. Appendix A performs NO transfer: Thms 4 and 5 reach circle codes because they make no assumption on the evaluation domain. So a theorem that DOES use smoothness gets no free ride. |
+| L.random_rs_capacity | FOUND | 2026-08-26 | Yes -- on a RANDOM domain. The prize's domain is maximally structured, so the whole difficulty is derandomisation. |
+
+**Not read yet** — 3728 mention(s) of 'smooth domain D = mu_n', 'domain' across 1068 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1588,13 +1654,14 @@
 
 - **of** ['T', 'j'] → a ring element of Z[zeta_n]; its vanishing defines the family
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **144 live · 4 closed · 160 step(s) · 0 bridge(s) · 2 review(s) · 3 question(s)**
+- **147 live · 4 closed · 160 step(s) · 0 bridge(s) · 6 review(s) · 3 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.coding.the_descent_lemma_was_trivial | A four-line Newton derivation turned out to restate a one-line Frobenius fact: e_j of the square is the square of e_j mod 2, so top phase alone forces shadow phase and the lemma never used the kill digit. The method warning was vindicated on the programme's own lemma. | PROVED | LIVE | NOTE |
+| K.coding.the_gap_condition_has_a_published_name | THE_PROOF's s4 gap condition e_1 = ... = e_{a-1} = 0 is exactly an (G, r, a-1)-useful family in [ABF26] Def C.3's language, and the same object is the moment subset sum problem. Saying so gives the whole s4 normal form a published name in one sentence. | PROVED | LIVE | NOTE |
 | K.coding.the_node_system_has_seven_derivations | The parity pincer is the node system read at the kill digit -- the SEVENTH independent derivation of that system, owned as a duplicate with the canonical form named rather than banked as new. | PROVED | LIVE | NOTE |
 | K.coding.the_two_sixteens_are_different | Two different 16s were being conflated: the degree-driven 2^{j+1} from the ANF ladder and the hypothesis-driven 4x4 from the exchange rule. They coincide only at j = 3, and nothing about 16 is special. | DERIV | LIVE | NOTE |
 | K.coding.the_upset_counts_were_a_mod2_shadow | A precision correction, owned: the Lucas coordinates were phrased as up-set counts, which is the mod-2 shadow of the integral statement. Over Z they are the binomial Mahler moments, and the extra structure is what separates the phase plane from the kill plane. | DERIV | LIVE | NOTE |
@@ -1666,6 +1733,8 @@
 | M.lift_operator_kernel | L = (1 + e_2)*( ) + (1 + sigma_3) + e_1*F,   sigma_3(w) = w + w^2 + w^3,   L(e_1) = e_3 = 0 | PROVED | LIVE | NOTE |
 | M.lift_subcase_mass2 | both odd-odd halves lifts of the same parity  =>  mass 2 | PROVED | LIVE | NOTE |
 | M.line_laws | phase  <=>  (1+q)^h divides Etilde_3;   and then spread >= h, diameter >= h/3, with the solo window and the companion law | THM | LIVE | NOTE |
+| M.lit.grs_dual_multipliers | the GRS dual's multipliers are 1/V_D'(x);   on mu_n this becomes x/n | THM | LIVE | NOTE |
+| M.lit.ht_stride_dyadic | Hartmann-Tzeng's stride condition gcd(c,n) < delta  reads  2^{v_2(c)} < delta   at n = 2^b | THM | LIVE | NOTE |
 | M.localization_theorem | digit_i = #{ triples of T : (a+b+c mod 2h) contains i bitwise } mod 2,   and it depends ONLY on the occupancy of the residue classes mod 2^{bitlen(i)} | PROVED | LIVE | NOTE |
 | M.mass_quantization | MASS QUANTIZATION: no phase set has mass = 0 mod 4 and none has mass = 1 mod 4, so every phase set has mass = 2 mod 4, with minimal mass 6 | THM | LIVE | NOTE |
 | M.master_equation | c_m(E_2) = sum_{D < D', D + D' = m} c_D c_{D'}  +  C(c_{m/2}, 2)   mod 2   -- the winding is a QUADRATIC FORM in the support's up-set counts | DERIV | LIVE | NOTE |
@@ -1917,8 +1986,12 @@
 
 | id | verdict | as of | summary |
 |---|---|---|---|
+| L.classical_decoding_dictionary | FOUND | 2026-08-26 | All of them: V_T is the error-locator, e_j(T) its coefficients, lambda_i the GRS syndrome map with the textbook multipliers 1/V_S'(x), and s2-3/4's rank-1 condition is two key equations sharing a locator. s5's Bezout/resultant argument is the Euclidean decoder's algebra RUN BACKWARDS. |
+| L.cyclic_bounds | PARTIAL | 2026-08-26 | It IS the BCH family's hypothesis. The hierarchy BCH < Hartmann-Tzeng < Roos < van Lint-Wilson is recorded, with HT's stride condition gcd(c,n) < delta reading 2^{v_2(c)} < delta at n = 2^b. The caveat is stated honestly: these bound a CODE's distance from its ZERO SET, not an ERROR SET. |
+| L.gottig_moment_subset_sum | FOUND | 2026-08-26 | Two: it is the MOMENT SUBSET SUM PROBLEM, and it is exactly [ABF26] Def C.3's (G, r, a-1)-useful family. Saying so gives the whole s4 normal form a published name in one sentence. |
 | L.green_character_sums | NOT-FOUND | 2026-08-19 | ZERO leverage, for a nameable reason: companion matrices are a conjugation, so the character-sum machinery sees nothing the orbit structure does not already give. Priced at R267. |
 | L.prime_power_tiling | FOUND | 2026-08-20 | Newman 1977, Coven-Meyerowitz T1/T2, and Sands classify exactly this at n = p^k, by a sequence of digit choices — the same ladder shape. Flagged in R426 as a pointer the campaign has NOT connected. |
+| L.rs_mds_weight_enumerators | FOUND | 2026-08-26 | The GRS dual's multipliers are 1/V_D'(x) -- that IS s2-3/4's lambda_i, and on mu_n it becomes x/n. The exact MDS weight enumerator was verified here against brute force on four RS codes, and it CANNOT SEE THE EVALUATION SET; [DG25]'s Lemma 3.13 bound is already exact to 1 + O(1/q). |
 
 **Open questions**
 
@@ -1928,7 +2001,7 @@
 | Q.phase_word_p2_nonzero | Does every phase word with p_2 != 0 have e_3 outside p_3? With the full-like theorem this would give safety(3) with no strata. | historically: safety(3) with no stratification. Superseded as a route by the section-79 proof, but it remains the only surviving 3-adic statement and would give a second, independent proof |
 | Q.safety_j | Is safety(j) true for j >= 4 -- does every pair-free T with \\|T\\| >= j have e_j(T) != 0? | the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j |
 
-**Not read yet** — 559 mention(s) of 'elementary symmetric function e_j(T)', 'e j', 'e_j' across 210 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 558 mention(s) of 'elementary symmetric function e_j(T)', 'e j', 'e_j' across 209 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1950,7 +2023,7 @@
 - **of** ['code', 'delta'] → an error probability over the challenge
 - definition: `WORKING` at `dc98856e` notes/PRIZE_PROOF_ROUND426_20260820.md
 - kin: O.eps_mca
-- **5 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **5 live · 0 closed · 2 step(s) · 0 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
@@ -1968,6 +2041,12 @@
 |---|---|---|---|---|
 | M.stabilizer_tableau | M.zero_quantum_discount | C.zero_quantum_discount | LIVE | the value equality is about emptiness, so it holds whatever the value is |
 | M.zero_quantum_discount | M.forgery_compiler | C.certify_absence | LIVE | with no extractor and no rewinding, equivocation compiles directly into a counterexample |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.bciks20_proximity_gaps | FOUND | 2026-08-26 | The foundational positive result: Thm 1.2/1.4, the repaired Polishchuk-Spielman Lemma 4.3, the eight-step Guruswami-Sudan-over-F_q(Z) proof, Claim 8.1 (folding) and Conjecture 8.4. Carries a numbering warning: there is no 'Conjecture 1' and no 'Lemma 3'. |
 
 **Not read yet** — 54 mention(s) of 'correlated-agreement error eps_ca', 'eps ca', 'eps_ca' across 18 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -1992,20 +2071,36 @@
 - **NOT** eps_ca — mutual CA is the stronger conclusion FRI's Remark 6.7 insists on
 - definition: `WORKING` at `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
 - kin: O.eps_ca
-- **2 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **6 live · 0 closed · 1 step(s) · 0 bridge(s) · 7 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.bchks25_lemma_61_is_tight_so_w4_is_closed | [BCHKS25] Lemma 6.1 is TIGHT, with an explicit witness family. So the repository's 'W4' aim -- capping [KKH26] by an upper bound on the same expectation -- is closed, and closed negatively. | PROVED | LIVE | NOTE |
+| K.coding.citation_hazard_split_credit | The picture printed eps_mca <= O_rho(n/(eta^5\\|F\\|)) crediting [Hab25; BCHKS25] jointly, but [Hab25] Thm 2 is QUADRATIC and its own Remark 3 says so. Split the credit: radius to [Hab25], error to [BCHKS25] Thm 1.5. | PROVED | LIVE | NOTE |
 | M.eps_mca_alphabet_invariant | eps_mca is exactly alphabet-invariant | PROVED | LIVE | COMMIT |
 | M.fri_round_error | err_t = eps_mca(C_t, delta) + \\|Lambda(C_t^{=2}, delta)\\|/\\|F\\| | PROVED | LIVE | COMMIT |
+| M.lit.gcxk25_sqrt_loss | list-decodability  =>  MCA,  black-box, with a SQUARE-ROOT loss | THM | LIVE | NOTE |
+| M.lit.hab25_list_bound | \\|E\\| <= (l^7 / 3) (rho n)^2      ([Hab25] Thm 2) | THM | LIVE | NOTE |
 
 **Derivation steps**
 
 | from | to | via | standing | verified |
 |---|---|---|---|---|
 | M.eps_mca_alphabet_invariant | M.fri_round_error | C.correlated_agreement | LIVE | alphabet invariance is what lets one round's error be quoted plainly |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.acfy25_whir | FOUND | 2026-08-26 | Source of the MCA definition and of Conjecture 4.12 -- the conjecture the prize inherits. |
+| L.bchks25_improved_gaps | FOUND | 2026-08-26 | The sharpest error (Thm 1.5, linear in n) and tight at Johnson (Cor 1.7). Thm 1.9 says list-decoding bounds are a PREREQUISITE past Johnson, and Defs 1.10/1.11 (admissibility) are the field's own name for the R523 arithmetic input. |
+| L.gcxk25_ld_to_gaps | PARTIAL | 2026-08-26 | List-decodability implies MCA, black-box, WITH A SQUARE-ROOT LOSS -- which is exactly why it cannot deliver the list half for free. |
+| L.hab22_fri_chain | FOUND | 2026-08-26 | The connective tissue: CA -> FRI -> PCS -> DEEP-ALI -> AIR with error bounds at each step; the fold in full; Thm 2's eps_C/eps_Q split; Remark 3 (affine batching of many costs what two costs); the 66/112/128-bit ledger; and s3.6's admission that Conjecture 8.4 was 'stated isolated from any general conjectured properties on Reed-Solomon codes'. |
+| L.hab25_mca_johnson | FOUND | 2026-08-26 | The incumbent for the exact code: MCA up to Johnson. Contains the Lemma 1 collinearity argument that is the published sibling of s2-3/4's bridge, and the citation hazard recorded in LANDING.md s11. Was NOT local; fetched. |
+| L.jlr26_withdrawn | NOT-FOUND | 2026-08-26 | No -- WITHDRAWN by the authors. LANDING.md s12 and [ABF26] Thm 4.14's 'independently in part [JLR26]' both carry it without status. |
+| L.jo26_interleaving | FOUND | 2026-08-26 | Interleaving is free for MCA -- which is why a BASE-CODE delta* is the right object. Also carries the ABF26-versioning warning on 'item 4.7'. |
 
 **Not read yet** — 91 mention(s) of 'mutual-correlated-agreement error eps_mca', 'eps mca', 'eps_mca' across 32 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -2028,16 +2123,23 @@
 
 - **of** ['F'] → a probability; 2^-128 in the application
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **5 live · 1 closed · 8 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **12 live · 1 closed · 8 step(s) · 0 bridge(s) · 6 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.eps_star_normalization_must_be_named | eps_mca <= 2^-128 is unreachable in one shot in the deployed system: S-two's extension is QM31 with log2\\|F\\| = 124, and security is stated PER QUERY at lambda = 100 with at most 26 bits of grinding. Any comparison with [ABF26]'s eps* = 2^-128 must name the normalization. | PROVED | LIVE | NOTE |
 | M.budget | Q >= E + (n/2)H(delta) - (1/2)log2(pi n delta(1-delta)) + log2(1 + N_0(p)) | PROVED | LIVE | COMMIT |
 | M.certifier_law | the kill class is the ternary shadow of the half-ball the defect AVOIDS;   W = [t = a+1] | THM | LIVE | NOTE |
 | M.epsilon_certificate | the phase forces eps(e_1) + eps(e_2) = 1, so eps kills the whole image of Psi;   eps(F) = 1  =>  dead.   Blindness, derived: on negation-closed data eps(C) = C(m,3) mod 2 | THM | LIVE | NOTE |
 | M.epsilon_is_symplectic | beta(x, f) = b_0(f) + b_0(1);   rank beta = 2 and \\|rad beta\\| = \\|K_g\\|/4 at every conductor, kappa-independent | MEASURED | LIVE | NOTE |
+| M.lit.ethstark_security | lambda >= min{zeta + R s, log2\\|K\\|} - 1      ([Sta21]) | THM | LIVE | NOTE |
+| M.lit.low_density_threshold | the low-density subset-sum threshold is 0.9408      ([CJLOSS92]) | THM | LIVE | NOTE |
+| M.lit.qrom_cubic | QROM soundness error  =  O(t^2 eps + t^3 / 2^lambda)      ([CMS19] Thm 8.6) | THM | LIVE | NOTE |
+| M.lit.query_floor | query complexity  =  Omega(lambda)   for constant-rate codes   ([BMMS25b]) | THM | LIVE | NOTE |
+| M.lit.stwo_bits_per_query | 0.83 beta - 0.91 beta bits per query, where the legacy conjectures priced FRI at beta | MEASURED | LIVE | NOTE |
+| M.lit.tensorswitch_query | query complexity  =  lambda / (-log(1 - delta^2))      (TensorSwitch) | THM | LIVE | NOTE |
 | M.pushdown | eps = w^{h/2} makes the Boolean ring an EXACT COMPLEX (eps^2 = 0, ker = im), so the kill is a cokernel class and pushing it down the fold is sound in one line;   depth spectrum {1:16, 2:64, 4:576} | THM | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
@@ -2058,6 +2160,17 @@
 | M.pushdown | M.cohomological_form | C.pushdown, C.maschke | LIVE | at the root the operator is the coboundary and the quotient is the orbit-sum vector |
 | M.kill_statement | M.certifier_law | C.augmentation, C.ultrametric | LIVE | the kill class read as a shadow says which certificate fires |
 | M.epsilon_certificate | M.epsilon_of_product_certificate | C.augmentation | LIVE | eps is a ring homomorphism, so the product form carries nothing new |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.abf26_prize_document | FOUND | 2026-08-26 | The prize document. Both challenges, all definitions, the soundness formula (Lem 6.6), the linear floor (Lem 4.16), Table 9 -- the survey's OWN Elias ceiling at rho = 1/2 with the unfolded row included -- and Appendix C, the closest published relative of the R524 attack. |
+| L.bbhr18_query_conjecture | FOUND | 2026-08-26 | Origin of the FRI query conjecture and of the 'factor about 2 in argument size' claim. There are TWO [BBHR18]s by the same four authors -- the STARK ePrint and the ICALP FRI paper -- so a bare key is a miscitation. |
+| L.fs25_small_field_snargs | FOUND | 2026-08-26 | Yes, and it is published: a list-decoding attack at deployed parameters giving 2^-116.5 where 128 bits were conjectured (rho = 1/2, t = 128, 31-bit base field). Promoted to Tier 1. |
+| L.sta21_ethstark | FOUND | 2026-08-26 | The toy problem, its conjectured security 1/\\|F\\| + rho^t, grinding, and lambda >= min{zeta + Rs, log2\\|K\\|} - 1 -- the baseline [BCHKS25] s8.3 beats. |
+| L.stir24_rate_shifting | FOUND | 2026-08-26 | Yes -- rate-shifting, already worth 1.25x-2.46x. It is the OTHER lever, and it is already deployed. |
+| L.transform_layer | FOUND | 2026-08-26 | The top rung of TABLE_3: state-restoration attacks, Thm 1.2 (IOP -> NIROP), Thm 1.5's tight binomial degradation -- WHY the field needs round-by-round -- CMS19 Defs 8.3-8.5, which is what every eps_pg / eps_ca / eps_mca finally refers to, and the quadratic quantum bound. |
 
 ## `O.escape_depth` — the escape depth d*
 
@@ -2578,6 +2691,49 @@
 | 3 | notes/PRIZE_PROOF_S152_20260901.md |
 | 3 | notes/PRIZE_PROOF_S088_20260831.md |
 | 3 | notes/PRIZE_PROOF_S085_20260831.md |
+
+## `O.r_E` — the Elias ceiling r_E
+
+the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it is the q-ary Johnson radius of the EB-extremal distance at rate rho. Its alphabet is the BASE field, not the extension -- so which field the theorem is stated for is a first-order scope decision
+
+- **of** ['rho', '|B|'] → a radius, as a fraction of n
+- definition: `FORMAL` at `0f40e9f` refs/lit/README.md
+- **4 live · 0 closed · 0 step(s) · 0 bridge(s) · 4 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.elias_ceiling_is_set_by_the_base_field | The Elias ceiling is set by the BASE field, not the extension field, because an extension code's list is the interleaved base code's list ([ABF26] Lem 2.21 = [BCFW25] Lem D.3). At rho = 1/2 that moves the ceiling from about 0.496 to about 0.468, so which field the theorem is stated for is a first-order scope decision. | PROVED | LIVE | NOTE |
+| K.coding.scope_and_ceiling_are_the_same_argument | The scope argument and the ceiling argument are the same argument: [Hab22] s5.3 explains that deployments sample challenges from an EXTENSION field because resampling FRI challenges costs proof size and extension sampling does not. That is exactly why the base field is small, and therefore why the small-base-field column is the relevant one at deployed parameters. | PROVED | LIVE | NOTE |
+| M.lit.elias_ceiling_values | r_E = 0.4680 / 0.7225 / 0.8554 / 0.9252   at rho = 2^{-1..-4} over p = 2^31 - 1 | MEASURED | LIVE | NOTE |
+| M.lit.stwo_bits_per_query | 0.83 beta - 0.91 beta bits per query, where the legacy conjectures priced FRI at beta | MEASURED | LIVE | NOTE |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.bcfw25_accumulation | FOUND | 2026-08-26 | Its Lemma D.3 is [ABF26] Lemma 2.21: an extension code's list IS the interleaved base code's list. That identity is what puts the base field, not the extension field, under the Elias ceiling. |
+| L.cghll26_stwo | FOUND | 2026-08-26 | The deployed system (p = 2^31 - 1, QM31 so log2\\|F\\| = 124, circle domain). Appendix A.5 conjectures in print that prime fields may be different, naming the ABSENCE OF NON-TRIVIAL ADDITIVE SUBSPACES as the mechanism; and p.46 prices the [CS25]+[KKH26] damage at 0.83beta-0.91beta bits per query. |
+| L.classical_rate_distance_bounds | FOUND | 2026-08-26 | It resolves a name collision: r_E is NOT the Elias-Bassalygo bound, it is the q-ary Johnson radius of the EB-extremal distance at rate rho (both = 0.467838 at rho = 1/2 over 2^31 - 1). Reframing: RS is Singleton-extremal but not EB-extremal, and the prize's window is the gap between the two extremalities. |
+| L.fs25_small_field_snargs | FOUND | 2026-08-26 | Yes, and it is published: a list-decoding attack at deployed parameters giving 2^-116.5 where 128 bits were conjectured (rho = 1/2, t = 128, 31-bit base field). Promoted to Tier 1. |
+
+**Not read yet** — 377 mention(s) of 'Elias ceiling r_E', 'r E', 'r_E' across 83 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 48 | notes/DERIVATION_the_best_bound_20260812.md |
+| 31 | refs/lit/cghll26_stwo_whitepaper.txt |
+| 26 | notes/PRIZE_SYSTEMATIZATION_20260812.md |
+| 13 | refs/lit/classical_rate_distance_bounds.txt |
+| 13 | HANDOFF.md |
+| 10 | notes/rung_theorem.md |
+| 10 | notes/data_tube_falsification_n64.txt |
+| 9 | notes/data_tube_falsification_n16.txt |
+| 9 | notes/data_theoremB_coset_rE.txt |
+| 9 | notes/THEOREM_B_norm_descent_20260812.md |
+| 8 | refs/lit/SYNTHESIS.md |
+| 8 | notes/s_census_pricing.md |
 
 ## `O.rho_sigma` — the residual rho_sigma(p-nonzero)
 
@@ -3144,15 +3300,17 @@
 
 - **of** ['word', 'codeword'] → the set of positions where a word agrees exactly with a codeword
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **3 live · 2 closed · 3 step(s) · 0 bridge(s) · 1 review(s) · 0 question(s)**
+- **5 live · 2 closed · 3 step(s) · 0 bridge(s) · 2 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.coding.counting_is_vacuous | Counting agreement sets is vacuous at every rate: no design-theoretic argument can finish, because the double count a list bound needs is false for every constant rate. | PROVED | LIVE | NOTE |
+| K.coding.two_monomial_witness_is_the_field_template | The two-monomial witness pair is the field's template, not any one paper's: six constructions share it -- [BCHKS25] s5 and s7, [KKH26] s2 and s3, [ABF26] Cor C.7, and R524. Always two monomials whose exponent gap is the fold or coset size, with the certificate read off the first non-leading coefficient of a vanishing polynomial; only the arithmetic input differs. | PROVED | LIVE | NOTE |
 | M.butterfly | the fold is the radix-2 NTT butterfly;  p_r(S) = indicator-hat(r) | PROVED | LIVE | COMMIT |
 | M.keystone_spectral_gap | solvable on S  <=>  v * L_S has a spectral gap of length f*;  delta* = the shortest nontrivial gap | PROVED | LIVE | COMMIT |
+| M.lit.kkh26_instantiation | s = 256  lands on  n = 2^20, k = 2^19, delta* = 1/2  at gap 8192 | THM | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
 
@@ -3173,9 +3331,10 @@
 
 | id | verdict | as of | summary |
 |---|---|---|---|
+| L.bad_words_structured_rs | FOUND | 2026-08-26 | The pre-2026 negative results with a MISS-TABLE showing exactly which gap [KKH26] closed -- so the novelty of the 2026 refutation is bounded and documented rather than assumed. |
 | L.green_tao | NOT-FOUND | 2026-07-20 | They FAIL over F_q, and the framing that had rested on them was downgraded in the same commit. |
 
-**Not read yet** — 1662 mention(s) of 'witness set S', 'witness' across 429 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1657 mention(s) of 'witness set S', 'witness' across 428 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -3201,7 +3360,7 @@
 
 ten graded ways a thing can be missing -- refuted, not-posable, refused at typing, not invoked, not supplied -- each with attested exemplars, so 'we do not have it' is never one undifferentiated verdict
 
-- **17 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **18 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -3219,6 +3378,7 @@ ten graded ways a thing can be missing -- refuted, not-posable, refused at typin
 | K.coding.the_distance_is_four_items | The remaining distance is four items and only one is mathematics: one mod-3 law in explicit reduction, one bookkeeping document, one finite per-prime computation, and writing. | DERIV | LIVE | NOTE |
 | K.coding.the_load_path_shrank | The rethink removes four things from the load path: the gamma-side (explanation, not dependency), the classification (binding needs only one branch empty), multisets, and every ring beyond the two-digit one. The protocol is one theorem factoring through the exit. | DERIV | LIVE | NOTE |
 | K.coding.the_sampler_is_blind_to_exactly_the_tiv_line | The blindness is structural: the sampler sees only a rank-1 quotient of the three-character panel and corestriction is multiplication by two, hence zero -- so no sampler-equivariant construction can produce or cancel a TIV component. | DERIV | LIVE | NOTE |
+| K.coding.the_shelf_is_swept_and_its_holes_are_named | The literature review is complete on its own terms: 74 entries, fifty-four reading gaps opened and fifty-four discharged. Four primaries were NOT obtainable and are recorded with their reasons and their secondary sourcing -- [BKR10] (paywalled, reproduced in [AGGZ25] s5), [JLR26] (withdrawn), [HHM25] (unpublished), [Fis05] (sourced through [AY25] s1.1). | PROVED | LIVE | NOTE |
 | K.coding.the_spin_form_is_orthogonal_to_detection | The spin form is completely understood -- evenness, polarization, radical, degeneracy -- and measured ORTHOGONAL to the detection question: the Arf value is engine-independent, with absorbed and obstructed populations balanced across both classes. | MEASURED | LIVE | NOTE |
 | K.coding.the_vacuity_theorems_are_theorems | The pigeonhole is PROVABLY vacuous and overlap counting provably vacuous at every rate, and these are stated as theorems rather than as apologies -- so the result is not a repackaged triviality and the open items are the only inputs the chain cannot supply itself. | PROVED | LIVE | NOTE |
 | K.coding.three_proved_results_never_used | Three results were listed as proved and never used against the open link: the flatness dual (since taken up), the kernel window theorem, and the adder/Walsh dictionary. The second was RETIRED by a later audit -- it conflated two objects that share the name -- so the standing list is two. | PROVED | LIVE | NOTE |
@@ -3256,12 +3416,13 @@ a product-formula argument showing no proof using only the finite places can exi
 
 handing each track to a judge instructed to referee rather than summarise, and requiring a dated CORRECTION block in the track itself
 
-- **1 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **2 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.stwo_conjectures_prime_fields_are_different | StarkWare's own whitepaper conjectures in print that prime fields may be different, naming THE ABSENCE OF NON-TRIVIAL ADDITIVE SUBGROUPS as the mechanism -- the closest published third-party statement to s3's thesis anywhere in this corpus. Same direction, DIFFERENT mechanism, and it is a SAFETY conjecture, so it must not be presented as endorsing a construction. | PROVED | LIVE | NOTE |
 | K.method.every_track_went_through_an_adversarial_judge | This era ran each track past an independent judge instructed to referee rather than summarise. All five verdicts came back SOUND-WITH-CORRECTIONS, and each track was then corrected in place with a dated CORRECTION block. | PROVED | LIVE | COMMIT |
 
 ## `C.aliasing` — the accident as aliasing
@@ -3870,7 +4031,7 @@ an exhaustive census is evidence for a conjecture only up to the mass it can hol
 
 the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box
 
-- **11 live · 1 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **12 live · 1 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -3881,6 +4042,7 @@ the shape every register of the field question shares: not proving hardness, but
 | K.coding.safety3_bypasses_the_open_links | Safety(3) is proved, and G1, G2, the completeness link and (MK) on mixed members are not solved but BYPASSED: the mass bound leaves them only finitely many masses to defend and they have none. | PROVED | LIVE | NOTE |
 | K.coding.the_carry_of_the_sum_escapes_the_span | The mechanism, stated generally: an operator built from a set cannot have its own Euler-carry inside the image of its sub-words. Safety(3) is exactly that, as one congruence mod 4 -- the no-self-halving law. | DERIV | LIVE | NOTE |
 | K.coding.the_load_path_shrank | The rethink removes four things from the load path: the gamma-side (explanation, not dependency), the classification (binding needs only one branch empty), multisets, and every ring beyond the two-digit one. The protocol is one theorem factoring through the exit. | DERIV | LIVE | NOTE |
+| K.coding.the_shelf_is_swept_and_its_holes_are_named | The literature review is complete on its own terms: 74 entries, fifty-four reading gaps opened and fifty-four discharged. Four primaries were NOT obtainable and are recorded with their reasons and their secondary sourcing -- [BKR10] (paywalled, reproduced in [AGGZ25] s5), [JLR26] (withdrawn), [HHM25] (unpublished), [Fis05] (sourced through [AY25] s1.1). | PROVED | LIVE | NOTE |
 | K.coding.the_vacuity_theorems_are_theorems | The pigeonhole is PROVABLY vacuous and overlap counting provably vacuous at every rate, and these are stated as theorems rather than as apologies -- so the result is not a repackaged triviality and the open items are the only inputs the chain cannot supply itself. | PROVED | LIVE | NOTE |
 | K.coding.tiv_is_the_entire_prime_dependence | The discriminants have 2-power norms, so there is good reduction away from 2 and the dichotomy is exact for every split prime: TIV is the ENTIRE prime-dependence of the problem, and everything else can be proved over the integers. | DERIV | LIVE | NOTE |
 | K.coding.twelve_mechanisms_and_one_gate | The safety chain reduces to twelve mechanisms and one gate, stated with no sums, no Newton, no residuals and no combinatorics -- and the one gate is TIV-freeness, with its conditions named honestly. | DERIV | LIVE | NOTE |
@@ -4138,7 +4300,7 @@ codes whose words all have the same weight; the fibre turns out to be one, which
 
 one set S on which u and v each agree with a codeword; the strong conclusion a proximity test needs
 
-- **5 live · 0 closed · 4 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **5 live · 0 closed · 4 step(s) · 0 bridge(s) · 8 review(s) · 0 question(s)**
 
 **Live**
 
@@ -4158,6 +4320,19 @@ one set S on which u and v each agree with a codeword; the strong conclusion a p
 | M.rung | M.answer_point | C.correlated_agreement | LIVE | delta* is stated in rung units; a = 2 is the answer point |
 | M.arc_gap | M.answer_point | C.correlated_agreement | LIVE | the sharp arc gap is an earlier, optimal-constant form of the answer point |
 | M.eps_mca_alphabet_invariant | M.fri_round_error | C.correlated_agreement | LIVE | alphabet invariance is what lets one round's error be quoted plainly |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.acfy25_whir | FOUND | 2026-08-26 | Source of the MCA definition and of Conjecture 4.12 -- the conjecture the prize inherits. |
+| L.ahiv17_ligero | FOUND | 2026-08-26 | The collinearity lemma (App. A) -- the final step of most CA theorems. |
+| L.bcgm25_generators | FOUND | 2026-08-26 | ALL polynomial generators have MCA for every linear code, isolating zero-evasion as the necessary condition. Its s1 states the barrier in the field's own words: every known analysis 'is limited by the list-decoding bound of the given code'. |
+| L.bciks20_proximity_gaps | FOUND | 2026-08-26 | The foundational positive result: Thm 1.2/1.4, the repaired Polishchuk-Spielman Lemma 4.3, the eight-step Guruswami-Sudan-over-F_q(Z) proof, Claim 8.1 (folding) and Conjecture 8.4. Carries a numbering warning: there is no 'Conjecture 1' and no 'Lemma 3'. |
+| L.bgks20_deep_fri | FOUND | 2026-08-26 | DEEP quotienting -- the root of every later attack -- 1.5 Johnson, Conjecture 2.3, and Lemma 3.3, the CA/list-decoding separation. |
+| L.hab25_mca_johnson | FOUND | 2026-08-26 | The incumbent for the exact code: MCA up to Johnson. Contains the Lemma 1 collinearity argument that is the published sibling of s2-3/4's bridge, and the citation hazard recorded in LANDING.md s11. Was NOT local; fetched. |
+| L.hlp24_circle_starks | FOUND | 2026-08-26 | It reaches them FOR FREE -- and the earlier reading here was wrong. Appendix A performs NO transfer: Thms 4 and 5 reach circle codes because they make no assumption on the evaluation domain. So a theorem that DOES use smoothness gets no free ride. |
+| L.zei24_khatam | FOUND | 2026-08-26 | Yes: 'strong correlated agreement', with 1.5 Johnson for ALL linear codes via set-intersection games. |
 
 **Not read yet** — 428 mention(s) of 'correlated agreement', 'correlated_agreement' across 155 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -4341,7 +4516,7 @@ the optimisation whose extremal configuration the crystal is conjectured to be, 
 
 reading the census as (n/2)H(delta) with a Stirling correction, which makes domain size, soundness and field size commensurable in bits
 
-- **3 live · 0 closed · 11 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **4 live · 0 closed · 11 step(s) · 0 bridge(s) · 2 review(s) · 0 question(s)**
 
 **Live**
 
@@ -4350,6 +4525,7 @@ reading the census as (n/2)H(delta) with a Stirling correction, which makes doma
 | K.coding.octave_explains_the_parameters | eps* = 2^-128 over a field below 2^256 is exactly the ratio that makes the undecided band one octave wide, hence exactly one undecided dyadic instance. The parameter choice is explained without reference to any prime. | PROVED | LIVE | COMMIT |
 | K.coding.problem_collapses_to_one_point | The budget equation collapses the open problem to a single instance, (n, rho) = (256, 1/2): everything below is provably clean, everything above provably unsafe, and rungs cannot buy back a dirty prime because the rung is quadratic and worth ~0.02 bits at the answer point. | DERIV | LIVE | COMMIT |
 | K.coding.rung2_census_only | X is the rung-2 census ONLY: at rung a there are a-1 conditions, not all odd, and above the ceiling the capacity moves to a larger rung whose census the program has never computed. That is exactly why Johnson, a rung-Theta(n) theorem, is untouched. | PROVED | LIVE | COMMIT |
+| K.coding.three_published_deficits_compete_with_s9 | Three published closed forms compete with s9's deficit and none is in THE_PROOF.md: [CS25] Claim 1, [DG25] eq. (3), and [ABF26] Table 9. s9's a*/n ~ H/A is RATE-INDEPENDENT and two of the three are not, which is visible at a glance and should be addressed head-on. | PROVED | LIVE | NOTE |
 
 **Derivation steps**
 
@@ -4366,6 +4542,13 @@ reading the census as (n/2)H(delta) with a Stirling correction, which makes doma
 | M.parseval_bound | M.census_exponent | C.entropy_census | LIVE | Parseval bounds the count the exponent measures |
 | M.distinct_value_growth | M.census_exponent | C.entropy_census | LIVE | the growth law prices the suppression the exponent assumes |
 | M.circle_field_budget | M.four_ceilings | C.entropy_census | LIVE | the corrected field budget feeds the ceiling comparison |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.cs25_crites_stewart | FOUND | 2026-08-26 | The refutations and the entropy-form conjectures. 'Our Conjecture 3' is the conjecture the prize lives under, and Cor 1's n - f - k <= n/log2 q is a published ceiling stated in THE_PROOF's own coordinate a*. |
+| L.information_theory_capacity | FOUND | 2026-08-26 | The capacity transition is a LIST-SIZE transition, not a possibility one -- which is what [KKH26], [DG25] and [CS25] actually prove. 'The prize is quenched, the random-code literature is annealed' is the shortest correct form of the scope argument. Shannon is flagged as the WRONG citation for 'capacity' here. |
 
 ## `C.enumeration_is_forced` — enumeration is forced, not chosen
 
@@ -4447,6 +4630,27 @@ anticoncentration read as flatness of a characteristic function; at x = 1/2 the 
 | 1 | notes/ORCH_anticoncentration_adjudication.md |
 | 1 | THE_PHYSICS.md |
 
+## `C.exposure_tier` — exposure tiers of deployed systems
+
+which deployed proof systems actually depend on a past-Johnson proximity statement: none, via a conjecture with a published price, or by hypothesis. The tiers are NOT closed under composition -- code-switching decouples the encoding code from the proximity code
+
+- **3 live · 0 closed · 0 step(s) · 0 bridge(s) · 2 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.both_challenges_are_needed | Both Grand Challenges are needed, and the reason is out-of-domain sampling: correlated agreement buys the batching round, the list size buys the out-of-domain round, and every deployed past-Johnson system runs one -- DEEP-FRI, STIR, WHIR, ARC, TensorSwitch twice, S-two's DEEP round. | PROVED | LIVE | NOTE |
+| K.coding.exposure_has_three_tiers | The scope claim has three tiers, not two: no exposure (Brakedown, Ligerito, Binius, Blaze's RAA layer), exposed via a conjecture with a published price (ARC, S-two), and exposed BY HYPOTHESIS (TensorSwitch). And tier one is not closed under composition -- code-switching decouples the encoding code from the proximity code. | PROVED | LIVE | NOTE |
+| K.coding.the_field_is_routing_around_the_problem | The field is routing around the problem the prize poses: Blaze's RAA codes, SwitchFold's quasi-Abelian codes and Bolt's 'proof-system friendly' code are three new families in eighteen months, introduced because Reed-Solomon proximity theory is the bottleneck -- at the cost of codes whose own proximity properties are unproven. | PROVED | LIVE | NOTE |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.cghll26_stwo | FOUND | 2026-08-26 | The deployed system (p = 2^31 - 1, QM31 so log2\\|F\\| = 124, circle domain). Appendix A.5 conjectures in print that prime fields may be different, naming the ABSENCE OF NON-TRIVIAL ADDITIVE SUBSPACES as the mechanism; and p.46 prices the [CS25]+[KKH26] damage at 0.83beta-0.91beta bits per query. |
+| L.pcs_ring | FOUND | 2026-08-26 | The demand side: which code, which agreement property, which radius, which field, for each of Aurora, Brakedown, Blaze, Ligerito, ARC, TensorSwitch, Binius, ECFFT II. Three exposure tiers, code-switching's indirection, and TensorSwitch's lambda/(-log(1-delta^2)) -- the best published answer to 'what is a larger delta worth?' |
+
 ## `C.f9_leaf_collapse` — the F9 leaf collapse
 
 1 + iota^b is in mu_8 for odd b, so mod 3 a two-point leaf sums to a root of unity and a doubled leaf contributes one root of unity and one label bit; turns the Teichmuller condition into a mod-3 counting statement on the 3-fold sumset of the leaf set
@@ -4505,11 +4709,38 @@ the depth ladder is the digit stream of the Fermat quotient at 3, with the sub-c
 | 1 | notes/PRIZE_PROOF_ROUND559_20260827.md |
 | 1 | notes/PRIZE_PROOF_ROUND558_20260827.md |
 
+## `C.fiat_shamir` — the Fiat-Shamir / transform layer
+
+where an IOP becomes an argument: BCS, state restoration, round-by-round error. Carries its own break ([KRS25], GKR+MLPCS) and its own defences, and is the layer at which every eps_pg / eps_ca / eps_mca is finally cashed into bits
+
+- **4 live · 0 closed · 0 step(s) · 0 bridge(s) · 7 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.only_one_fs_defence_is_deployable | Of the three Fiat-Shamir defences in this corpus only one is both uncontested and deployable today: restricting the circuit is rebutted in print as 'highly impractical', XFS covers 3-message protocols only, and the third -- a non-algebraic CHALLENGE hash even when the tree hash is algebraic -- restricts the hash, not the circuit, so the objection does not reach it. | PROVED | LIVE | NOTE |
+| K.coding.the_deployed_hazard_is_not_proximity | An orthogonal, already-demonstrated deployed hazard exists and it is not about proximity gaps: [KRS25] breaks Fiat-Shamir for GKR + MLPCS, and [CGHLL26] s5.4 concedes 'it is hard to reason that certain circuits are not hiding the logic of the Fiat-Shamir round'. Naming it shows where the real deployed risk currently sits. | PROVED | LIVE | NOTE |
+| K.coding.the_prize_is_the_one_unproved_link | The prize is the one unproved link in an otherwise complete chain: [Hab22] s5.4 says the conjectured FRI soundness 'is not good enough to argue the security of DEEP-ALI beyond the Guruswami-Sudan list decoding bound', and the only route offered is now false. Every other link from the code to the deployed number is proved and citable. | PROVED | LIVE | NOTE |
+| K.quantum.grover_is_a_ceiling_not_a_floor | Grover is a ceiling on a structured problem, never a floor: [BBBV97]'s Omega(sqrt N) optimality holds only for UNSTRUCTURED search. So 'both routes halve' should read 'both GENERIC routes halve', which is precisely why the algebraic Fiat-Shamir round matters. | PROVED | LIVE | NOTE |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.algebraic_fs_hashes | FOUND | 2026-08-26 | Yes, and it POSTDATES the round: two independent 2025-26 papers report the first examples where finding preimages is easier than solving the corresponding CICO problem -- the round's exact mechanism. Plus the Jarvis/Friday precedent and FreeLunch's lesson that system SHAPE, not nominal degree, decides the cost. |
+| L.bbhr18_query_conjecture | FOUND | 2026-08-26 | Origin of the FRI query conjecture and of the 'factor about 2 in argument size' claim. There are TWO [BBHR18]s by the same four authors -- the STARK ePrint and the ICALP FRI paper -- so a bare key is a miscitation. |
+| L.fs_defences | PARTIAL | 2026-08-26 | The two ends of [KRS25]: its unconditional 2019 prior art, and XFS -- which is 3-MESSAGE PROTOCOLS ONLY, so it does not yet cover FRI, STIR, WHIR or S-two. |
+| L.hab22_fri_chain | FOUND | 2026-08-26 | The connective tissue: CA -> FRI -> PCS -> DEEP-ALI -> AIR with error bounds at each step; the fold in full; Thm 2's eps_C/eps_Q split; Remark 3 (affine batching of many costs what two costs); the 66/112/128-bit ledger; and s3.6's admission that Conjecture 8.4 was 'stated isolated from any general conjectured properties on Reed-Solomon codes'. |
+| L.krs25_fs_attack | FOUND | 2026-08-26 | Yes: the first such break, on GKR + MLPCS. Construction 1 in four lines; Thm 2's functionally-equivalent backdoored circuit. Primary source for this repository's own algebraic-FS-risk note. |
+| L.quantum_security_ring | MIXED | 2026-08-26 | The headline survives, with one substantive correction: the proved QROM bound for BCS is CUBIC in the query budget on the hash term, so about (lambda - sigma)/3 not lambda/2, capping the GUARANTEE near 85 bits at h = 256 where the round quotes the GENERIC ATTACK figure. The cubic term shifts every row equally. |
+| L.transform_layer | FOUND | 2026-08-26 | The top rung of TABLE_3: state-restoration attacks, Thm 1.2 (IOP -> NIROP), Thm 1.5's tight binomial degradation -- WHY the field needs round-by-round -- CMS19 Defs 8.3-8.5, which is what every eps_pg / eps_ca / eps_mca finally refers to, and the quadratic quantum bound. |
+
 ## `C.fold` — the fold
 
 pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is also the q-adic tree
 
-- **7 live · 0 closed · 18 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
+- **7 live · 0 closed · 18 step(s) · 1 bridge(s) · 3 review(s) · 0 question(s)**
 
 **Live**
 
@@ -4551,6 +4782,14 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 | id | type | domains | what crosses | fence |
 |---|---|---|---|---|
 | B.coding.physics.music_dictionary | ANALOGY | D.coding ↔ D.physics | the trigonometric Klein group as an involution inventory -- antipode = antiphase, conjugate = same cosine, supplement = same sine with the quarter-turns as fixed points; the octave is the fold, persistence is octaves of audibility, and the sampler's harmonic lattice misses exactly the antiphase, a dyadic Pythagorean comma. The domain is a self-dual Dirac comb and the two-digit system is a CIC decimation chain | DECORATION. Barred from every proof path: it is a naming scheme that made the antiphase datum easy to point at, and nothing in it is load-bearing. Its one testable reading -- that the sought invariant is the antiphase datum the harmonics cannot reach -- restates the open problem rather than constraining it |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.folded_rs_ring | FOUND | 2026-08-26 | They solve BOTH -- and the obstruction is economic, not mathematical: Table 9's size column, with s = O(1/eta^2) inherent. |
+| L.fri18_protocol | FOUND | 2026-08-26 | Because the strictly-linear prover requires it. The protocol itself; the fold at a = 2 is s5's parity split verbatim. |
+| L.hab22_fri_chain | FOUND | 2026-08-26 | The connective tissue: CA -> FRI -> PCS -> DEEP-ALI -> AIR with error bounds at each step; the fold in full; Thm 2's eps_C/eps_Q split; Remark 3 (affine batching of many costs what two costs); the 66/112/128-bit ledger; and s3.6's admission that Conjecture 8.4 was 'stated isolated from any general conjectured properties on Reed-Solomon codes'. |
 
 **Not read yet** — 8150 mention(s) of 'fold' across 1468 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -4805,13 +5044,19 @@ Derrida's Generalised REM: energies correlated along a tree. The fold tower is t
 
 the classical random-coding threshold; the boundary delta* was first measured against
 
-- **0 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **0 live · 0 closed · 1 step(s) · 0 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Derivation steps**
 
 | from | to | via | standing | verified |
 |---|---|---|---|---|
 | M.gv_half_coordinate | M.answer_point | C.gv | LIVE | the GV comparison is where the answer point was first located |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.classical_rate_distance_bounds | FOUND | 2026-08-26 | It resolves a name collision: r_E is NOT the Elias-Bassalygo bound, it is the q-ary Johnson radius of the EB-extremal distance at rate rho (both = 0.467838 at rho = 1/2 over 2^31 - 1). Reframing: RS is Singleton-extremal but not EB-extremal, and the prize's window is the gap between the two extremalities. |
 
 ## `C.hilbert_90` — the phase as Hilbert 90
 
@@ -4951,7 +5196,7 @@ point patterns with suppressed long-wavelength density fluctuations, without qua
 
 counting point-line incidences; Conj:SA is equivalent to a linear incidence bound on a self-dual configuration
 
-- **1 live · 0 closed · 3 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
+- **1 live · 0 closed · 3 step(s) · 1 bridge(s) · 3 review(s) · 0 question(s)**
 
 **Live**
 
@@ -4977,7 +5222,9 @@ counting point-line incidences; Conj:SA is equivalent to a linear incidence boun
 
 | id | verdict | as of | summary |
 |---|---|---|---|
+| L.classical_decoding_dictionary | FOUND | 2026-08-26 | All of them: V_T is the error-locator, e_j(T) its coefficients, lambda_i the GRS syndrome map with the textbook multipliers 1/V_S'(x), and s2-3/4's rank-1 condition is two key equations sharing a locator. s5's Bezout/resultant argument is the Euclidean decoder's algebra RUN BACKWARDS. |
 | L.voloch_corvaja_zannier_osv | FOUND | 2026-07-25 | Voloch's d^{4/3} IS Corvaja-Zannier's n^{2/3} -- one bound in two normalisations, with measured lossiness. OSV 2024's n^{11/3} is the published record, and n^{18/5} would beat it. |
+| L.yz26_syndrome_space | FOUND | 2026-08-26 | [YZ26] asks exactly that in print and answers NO for random linear codes, via a syndrome reformulation, a low-weight witness matrix and a rank-reduction argument -- structurally what s2-3/4 and s5 do here. It also says why the structured case must differ: the final union bound over a random parity-check matrix is unavailable once the matrix is structured. |
 
 **Not read yet** — 600 mention(s) of 'incidence geometry', 'incidence' across 237 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -5134,7 +5381,13 @@ the single shape every endgame kill in this programme has: the pair equations pl
 
 the 2-adic valuation of a binomial coefficient counts carries; gives the fixed-mask criterion for the engine's weights
 
-- **0 live · 0 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **1 live · 0 closed · 5 step(s) · 0 bridge(s) · 1 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.the_proof_has_no_bibliography | THE_PROOF.md names Lucas, Kummer, Bass, Ennola, Miller, Weber, Hensel and Kraft and cites none of them. Spine B supplies all ten entries with bibliographic data verified at source, so ss2-1/2, 3, 8 and 9 can be presented as standing on classical ground -- a stronger position, not a weaker one. | PROVED | LIVE | NOTE |
 
 **Derivation steps**
 
@@ -5146,7 +5399,13 @@ the 2-adic valuation of a binomial coefficient counts carries; gives the fixed-m
 | M.ord_u | M.kummer_mask | C.kummer | LIVE | the address digit is what the mask criterion reads |
 | M.projection_identity | M.block_absorption_split | C.fold, C.kummer | LIVE | the comb kills the Frobenius term, so the absorption splits by digit |
 
-**Not read yet** — 476 mention(s) of "Kummer's theorem", 'kummer' across 190 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.spine_b_arithmetic | FOUND | 2026-08-26 | It had none -- THE_PROOF names Lucas, Kummer, Bass, Ennola, Miller, Weber, Hensel, Pell and Kraft and cites none of them. Spine B supplies all ten entries, bibliographic data verified at source, each pinned to the section it serves. |
+
+**Not read yet** — 472 mention(s) of "Kummer's theorem", 'kummer' across 189 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -5257,6 +5516,54 @@ the point at which the zeros of a partition function pinch the real axis and a s
 |---|---|---|---|---|
 | K.physics.signs_vanish_at_a_lee_yang_point | The signs disappear exactly at x = 1/2, which is a Lee-Yang transition, and the campaign's weight q = 0.5 sits on it. The half-orbit is a quasicrystal's modular shadow. | DERIV | LIVE | COMMIT |
 
+## `C.list_decoding` — list decoding and the list-size transition
+
+the radius beyond which a ball holds many codewords. The capacity transition is a LIST-SIZE transition, not a possibility one -- which is what [KKH26], [DG25] and [CS25] actually prove -- and every known generator analysis is capped by it ([BCGM25] s1)
+
+- **2 live · 0 closed · 0 step(s) · 0 bridge(s) · 13 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.capacity_is_a_list_size_transition | The capacity transition is a LIST-SIZE transition, not a possibility one -- which is what [KKH26], [DG25] and [CS25] actually prove. And the prize is QUENCHED where the random-code literature is ANNEALED, which is the shortest correct form of the scope argument. | PROVED | LIVE | NOTE |
+| K.coding.the_barrier_stated_in_the_fields_own_words | [BCGM25] states the barrier in one sentence, from 2026: 'all known analyses that establish distance preservation for generators (including those in this paper) are limited by the list-decoding bound of the given code C.' That is the sentence for the introduction. | PROVED | LIVE | NOTE |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.bcgm25_generators | FOUND | 2026-08-26 | ALL polynomial generators have MCA for every linear code, isolating zero-evasion as the necessary condition. Its s1 states the barrier in the field's own words: every known analysis 'is limited by the list-decoding bound of the given code'. |
+| L.bchks25_improved_gaps | FOUND | 2026-08-26 | The sharpest error (Thm 1.5, linear in n) and tight at Johnson (Cor 1.7). Thm 1.9 says list-decoding bounds are a PREREQUISITE past Johnson, and Defs 1.10/1.11 (admissibility) are the field's own name for the R523 arithmetic input. |
+| L.bgks20_deep_fri | FOUND | 2026-08-26 | DEEP quotienting -- the root of every later attack -- 1.5 Johnson, Conjecture 2.3, and Lemma 3.3, the CA/list-decoding separation. |
+| L.folded_rs_ring | FOUND | 2026-08-26 | They solve BOTH -- and the obstruction is economic, not mathematical: Table 9's size column, with s = O(1/eta^2) inherent. |
+| L.gcxk25_ld_to_gaps | PARTIAL | 2026-08-26 | List-decodability implies MCA, black-box, WITH A SQUARE-ROOT LOSS -- which is exactly why it cannot deliver the list half for free. |
+| L.ggr11_interleaved | PARTIAL | 2026-08-26 | It degrades exactly where the prize lives, and its tightness is itself open ([ABF26] s7.3). |
+| L.gyxk26_counterexamples | FOUND | 2026-08-26 | Yes, and it was sitting undigested on the local shelf: list-decoding counterexamples yield MCA error lower bounds, CONSTRUCTIVELY, with explicit witness pairs and a structure-preserving version. Absent from LANDING.md. |
+| L.information_theory_capacity | FOUND | 2026-08-26 | The capacity transition is a LIST-SIZE transition, not a possibility one -- which is what [KKH26], [DG25] and [CS25] actually prove. 'The prize is quenched, the random-code literature is annealed' is the shortest correct form of the scope argument. Shannon is flagged as the WRONG citation for 'capacity' here. |
+| L.kr26_survey | FOUND | 2026-08-26 | Yes -- the 2026 survey of list decoding of polynomial codes. |
+| L.list_recovery_ring | PARTIAL | 2026-08-26 | The pruning argument in full, the subspace-design dimension-decay condition and [BCDZ25a]'s discrete Brascamp-Lieb route -- but ALL of it is folded RS / subspace-design / random RS, NONE of it plain RS on a smooth domain. |
+| L.random_rs_capacity | FOUND | 2026-08-26 | Yes -- on a RANDOM domain. The prize's domain is maximally structured, so the whole difficulty is derandomisation. |
+| L.st20_singleton | FOUND | 2026-08-26 | delta <= (l/(l+1))(1 - rho), with an EXPONENTIAL-ALPHABET price for attaining it. |
+| L.yz26_syndrome_space | FOUND | 2026-08-26 | [YZ26] asks exactly that in print and answers NO for random linear codes, via a syndrome reformulation, a low-weight witness matrix and a rank-reduction argument -- structurally what s2-3/4 and s5 do here. It also says why the structured case must differ: the final union bound over a random parity-check matrix is unavailable once the matrix is structured. |
+
+**Not read yet** — 360 mention(s) of 'list decoding and the list-size transition', 'list decoding', 'list_decoding' across 163 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 10 | notes/boneh_transcript.md |
+| 10 | notes/DIGEST_the_prize_paper.md |
+| 9 | refs/lit/abf26_arnon_boneh_fenzi_open_problems.txt |
+| 8 | notes/transformations_survey.md |
+| 7 | refs/lit/ghsz02_combinatorial_bounds_list_decoding.txt |
+| 7 | refs/lit/ACTION_ITEMS.md |
+| 7 | LECTURES_ON_THE_PROXIMITY_PRIZE.md |
+| 7 | LANDING.md |
+| 6 | refs/lit/yz26_syndrome_space_approach.txt |
+| 6 | refs/DIGEST_cs25_2025-2046.md |
+| 6 | notes/primer_approach_680.md |
+| 6 | notes/SCAN_independent_research.md |
+
 ## `C.littlewood_offord` — Littlewood-Offord / anticoncentration
 
 bounding how much mass a signed sum can put on one value; safety read as anticoncentration rather than as counting
@@ -5281,16 +5588,54 @@ bounding how much mass a signed sum can put on one value; safety read as anticon
 |---|---|
 | 1 | notes/C1_convergence_and_bounds_map.md |
 
-## `C.lucas` — Lucas' theorem
+## `C.local_property` — local properties and the ensemble-vs-single-code axis
 
-C(m,j) is odd exactly when bits(j) are a submask of bits(m)
+[LMS25]'s b-local profiles reduce a random ENSEMBLE's behaviour to a finite optimisation. Proximity gaps and correlated agreement are not local properties ([YZ26] s1.1), so each paper builds its own bridge -- and the durable obstruction is the single-code/ensemble axis, not the technical clause [GG25] s5 raised and s6 retracted
 
-- **2 live · 0 closed · 10 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **1 live · 0 closed · 0 step(s) · 0 bridge(s) · 3 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.gaps_are_not_local_properties | Proximity gaps and correlated agreement are not local properties -- [YZ26] s1 states it flatly, and that is the live citation. [GG25]'s s5 obstruction is the pairwise-distinctness clause of [LMS25] Def 2.26 and its own s6 RETRACTS it, so the durable scope argument is the ensemble-vs-single-code axis, which no version of [GG25] touches. | PROVED | LIVE | NOTE |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.aggz25_linear_alphabets | FOUND | 2026-08-26 | Random RS at capacity with a LINEAR alphabet q >= n + k*2^{10L/eps}; the agreement-hypergraph / weak-partition-connectivity / Reduced Intersection Matrix framework (ancestor of [LMS25]'s local profiles); and s5's reproduction of [BKR10]'s subspace-polynomial mechanism, which is how the paywalled [BKR10] is sourced here. |
+| L.gg25_optimal_gaps | PARTIAL | 2026-08-26 | Line- and curve-decodability; capacity for folded RS, multiplicity, random-domain RS, random linear/LDPC/AEL -- so it defines the shape of the HOLE the prize's code sits in. Carries a correction: its s5 local-property obstruction is technical and its own s6 retracts it. |
+| L.lms25_local_equivalence | FOUND | 2026-08-26 | b-local profiles, Lemma 4.1, Example 4.2 (the first moment is NOT tight), Prop 4.3's min-over-subspaces fix, and s7's F_q(X) martingale. The durable scope point is the ENSEMBLE-VS-SINGLE-CODE axis, not the technical clause [GG25] s5 raised and s6 retracted. |
+
+**Not read yet** — 21 mention(s) of 'local properties and the ensemble-vs-single-code axis', 'local property', 'local_property' across 13 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 8 | refs/lit/gg25_optimal_proximity_gaps.txt |
+| 2 | refs/lit/random_rs_reaches_capacity.txt |
+| 1 | refs/lit/lms25_local_equivalence.txt |
+| 1 | refs/lit/abf26_arnon_boneh_fenzi_open_problems.txt |
+| 1 | refs/lit/SYNTHESIS.md |
+| 1 | refs/lit/ACTION_ITEMS.md |
+| 1 | notes/audit_refs_recent.md |
+| 1 | notes/SUBAGENT_LISTDECODING_SWEEP_20260816.md |
+| 1 | notes/PRIZE_PROOF_ROUND94_20260816.md |
+| 1 | notes/PRIZE_PROOF_ROUND70_20260815.md |
+| 1 | notes/PRIZE_PROOF_ROUND443_20260820.md |
+| 1 | notes/DIGEST_the_prize_paper.md |
+
+## `C.lucas` — Lucas' theorem
+
+C(m,j) is odd exactly when bits(j) are a submask of bits(m)
+
+- **3 live · 0 closed · 10 step(s) · 0 bridge(s) · 2 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.the_proof_has_no_bibliography | THE_PROOF.md names Lucas, Kummer, Bass, Ennola, Miller, Weber, Hensel and Kraft and cites none of them. Spine B supplies all ten entries with bibliographic data verified at source, so ss2-1/2, 3, 8 and 9 can be presented as standing on classical ground -- a stronger position, not a weaker one. | PROVED | LIVE | NOTE |
 | K.combinatorics.one_transform_not_several | The corpus's ruler, its Pascal-Lucas machinery, the rung equations read as up-set parities, and 'every readout is the unitriangular binomial transform' are ONE transform, and it is the Boolean one -- there is no QFT in characteristic two to be had. | PROVED | LIVE | NOTE |
 | K.combinatorics.trichotomy | The pencils split three ways: half dead (j even, family empty), a quarter pinned (j = 1 mod 4, family exactly the torsion locus), a quarter free (j = 3 mod 4). The capacity is decided in the free quarter. | MEASURED | LIVE | NOTE |
 
@@ -5309,7 +5654,14 @@ C(m,j) is odd exactly when bits(j) are a submask of bits(m)
 | M.lucas_basis_theorem | M.master_equation | C.lucas_basis, C.lucas | LIVE | expanding the window equations in the Lucas basis |
 | M.master_equation | M.moment_planes | C.mahler_moments, C.lucas | LIVE | lifting the mod-2 up-set counts to their integral Mahler form |
 
-**Not read yet** — 576 mention(s) of "Lucas' theorem", 'lucas' across 214 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.cyclic_bounds | PARTIAL | 2026-08-26 | It IS the BCH family's hypothesis. The hierarchy BCH < Hartmann-Tzeng < Roos < van Lint-Wilson is recorded, with HT's stride condition gcd(c,n) < delta reading 2^{v_2(c)} < delta at n = 2^b. The caveat is stated honestly: these bound a CODE's distance from its ZERO SET, not an ERROR SET. |
+| L.spine_b_arithmetic | FOUND | 2026-08-26 | It had none -- THE_PROOF names Lucas, Kummer, Bass, Ennola, Miller, Weber, Hensel, Pell and Kraft and cites none of them. Spine B supplies all ten entries, bibliographic data verified at source, each pinned to the section it serves. |
+
+**Not read yet** — 571 mention(s) of "Lucas' theorem", 'lucas' across 213 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -5448,7 +5800,7 @@ the group algebra being semisimple at an admissible prime, so the fold is an iso
 
 split the object into two halves whose data determine the whole, so an exhaustive sweep costs the sum of the halves instead of the product: over the lift (level 2Q from level-Q data) and over the sign word (2^|S| words from 2^|S_e| + 2^|S_o| half-words)
 
-- **2 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **2 live · 0 closed · 0 step(s) · 0 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5456,6 +5808,12 @@ split the object into two halves whose data determine the whole, so an exhaustiv
 |---|---|---|---|---|
 | K.coding.shallow_stratum_closed_at_h64 | The pair + quarter-turn family IS the shallow stratum, and at h = 64 all 16,777,216 phase words of its 1024 mass-14 mixed shadows have e_3 outside p_3 -- so a G1 stratum is closed at h = 64 by a computation at the prime 3. | MEASURED | LIVE | NOTE |
 | K.coding.sieve_residue_empty_is_a_proof | Because e_3 = 0 forces e_3 into p_3, a 3-adic non-vanishing sweep cuts the candidates for an integral zero -- and where the residue is empty that IS a proof of safety(3), which is how h <= 32 and the h = 64 shallow stratum were closed. | PROVED | LIVE | NOTE |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.low_density_subset_sum | FOUND | 2026-08-26 | The 0.9408 low-density subset-sum threshold, which both rounds compare against and neither cites, with the two caveats it needs: average-case, and ternary density. |
 
 **Not read yet** — 2 mention(s) of 'meet-in-the-middle over lift or sign word', 'meet in the middle', 'meet_in_the_middle' across 2 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -5594,7 +5952,7 @@ the pencils whose bad set is read off a single symmetric function of the complem
 
 an explicit check that a borrowed name denotes the same object; three things called 'norm residue' turned out to be three distinct objects
 
-- **25 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **28 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5602,6 +5960,7 @@ an explicit check that a borrowed name denotes the same object; three things cal
 |---|---|---|---|---|
 | K.coding.a_library_bug_claimed_the_wrong_law | An unpacking bug in a library call produced an artifact that briefly claimed the WRONG mod-3 law. It was caught by a value-set diagnostic, corrected, and the true law cross-validated by a second implementation. | PROVED | LIVE | NOTE |
 | K.coding.chirality_was_the_seventh_duplication | The O lane's chirality result re-derived a banked S-lane theorem: the doublet/orbit-count difference IS chirality, which S059 already banks. It was the session's seventh duplication and was caught only when the word was first grepped. | PROVED | LIVE | NOTE |
+| K.coding.citation_hazard_split_credit | The picture printed eps_mca <= O_rho(n/(eta^5\\|F\\|)) crediting [Hab25; BCHKS25] jointly, but [Hab25] Thm 2 is QUADRATIC and its own Remark 3 says so. Split the credit: radius to [Hab25], error to [BCHKS25] Thm 1.5. | PROVED | LIVE | NOTE |
 | K.coding.consult_the_coverage_table_first | A law was promoted without a probe and refuted two rounds later -- and the falsifier had been sitting in the coverage table's own branch definition all along. Standing fence: the coverage table is normative, and is to be consulted before any family work. | PROVED | LIVE | NOTE |
 | K.coding.corrections_are_forward_linked | The corrections ledger is forward-linked: each entry names what it invalidates, so a reader arriving at a superseded statement is carried to its correction rather than left to notice. Sixteen corrections are filed this way. | PROVED | LIVE | NOTE |
 | K.coding.cross_lane_coinvariant_match | Two lanes derived the same (2 kappa - 1)-bit coinvariant space independently -- one from orbit counting on the sampler, one from the permutation-module structure -- with conventions still to reconcile at paper phase. | DERIV | LIVE | NOTE |
@@ -5610,6 +5969,7 @@ an explicit check that a borrowed name denotes the same object; three things cal
 | K.coding.fifth_family_agrees_across_classifications | The misaligned members at h = 64 ARE the fifth family found by the parity classification: two independent routes -- the parity classification and the antipodal fold -- agree on the one object born at that conductor. | MEASURED | LIVE | NOTE |
 | K.coding.identities_pin_but_never_refute | Identities pin but never refute: a derivation that only re-expresses the equation can never close it. With Galois equivariance and matchability parity this is one of three filters any candidate proof must pass. | THM | LIVE | NOTE |
 | K.coding.kernel_window_names_two_objects | A disambiguation, owned: 'kernel window' names two different objects -- an address-class window proved only on the classified menu, hence circular for completeness, and a sign-word dimension range. A banked free-leverage item conflated them and is RETIRED. | PROVED | LIVE | NOTE |
+| K.coding.numbering_drift_is_a_miscitation_trap | Three separate numbering traps are now recorded where they would trigger: '[BCIKS20] Conjecture 1' is Conjecture 8.4 and there is no 'Lemma 3'; '[ABF26] item 4.7' names different statements in different versions; and [Sta25]'s published Theorem 22 is the BCS transform, not a correlated-agreement statement. | PROVED | LIVE | NOTE |
 | K.coding.olane_tiv_is_not_the_corpus_tiv | The O lane's antipode symmetry is NOT the corpus's TIV. The normative statement puts TIV's seat in the sign word -- the datum quantified over -- while the O lane's object is a symmetry of the shadow; no identification is established. | PROVED | LIVE | NOTE |
 | K.coding.one_lemma_one_dictionary_one_map_one_integer | The chain is cohesive by construction: one lemma drives every reduction including the digit calculus, one dictionary turns certification into symmetric functions, one map drives every descent and is derived rather than posited, and one integer is four things at once. | DERIV | LIVE | NOTE |
 | K.coding.re_derivation_is_the_cross_validation | The arc derived each core object four to six times in different vocabularies, and this is the corpus's main cross-validation mechanism, not redundancy to prune: where two derivations disagreed, a bug was found. | PROVED | LIVE | NOTE |
@@ -5621,6 +5981,7 @@ an explicit check that a borrowed name denotes the same object; three things cal
 | K.coding.three_convention_hazards | Three conventions have each produced a documented bug -- the wrap sign (twice), level orientation, and transform direction -- so the normative document fixes all three and BANS the word 'horizon', which had been used in at least four incompatible senses. | PROVED | LIVE | NOTE |
 | K.coding.three_statements_are_one_equation | The operator collapse, the exit statement and the elementary form are one equation, verified as a single object from three sides -- so the chain's three vocabularies are three readings rather than three results. | DERIV | LIVE | NOTE |
 | K.coding.two_coordinate_systems_are_one_equation | The corpus's two coordinate systems -- parity halves and the antipodal fold -- are one equation: the fold equation is Newton's identity for the core, and its odd part is exactly the proportionality of the core's parity halves. | PROVED | LIVE | NOTE |
+| K.coding.two_load_bearing_papers_were_lying_unread | Two load-bearing papers were sitting undigested in refs/: [GYXK26], the constructive converse of [GCXK25], absent from LANDING.md; and the moment-subset-sum paper, which is [ABF26] Def C.3's useful-family condition under a third name. Both were found by sweeping the local shelf, not by searching outward. | PROVED | LIVE | NOTE |
 | K.coding.two_objects_are_called_the_weight_floor | Two different statements are called the weight floor: a LIVE ideal-lattice minimum bounding a ternary vector's weight below by a power of the prime, and a REFUTED odd-tower claim that ambiguity has a weight threshold. They share the phrase and nothing else. | PROVED | LIVE | NOTE |
 | K.coding.two_retractions_inside_the_arc | Two claims of this arc were withdrawn by their own author: the size-6 cores and collision alternative were a pairing artefact (the decomposition law had paired antipodes only within one sign circle), and a finite reduction to conductor 16 failed because the wrap is not fold data. | PROVED | LIVE | NOTE |
 | K.combinatorics.one_transform_not_several | The corpus's ruler, its Pascal-Lucas machinery, the rung equations read as up-set parities, and 'every readout is the unitriangular binomial transform' are ONE transform, and it is the Boolean one -- there is no QFT in characteristic two to be had. | PROVED | LIVE | NOTE |
@@ -5927,16 +6288,50 @@ the fold read dynamically: a full shift, lossless, with no attractor -- the oppo
 | 1 | refs/lit/SYNTHESIS.md |
 | 1 | refs/lit/ASSESSMENT.md |
 
-## `C.proof_complexity` — proof-complexity barriers
+## `C.prime_selection` — prime distribution as an attack input
 
-lower bounds saying a proof SYSTEM cannot express a statement -- distinct from a route being merely hard
+Dirichlet, Linnik, Ingham, Thorner-Zaman: theorems that place a prime in a short interval or a residue class. BOTH refutations of the capacity conjecture are powered by one -- [KKH26] by TZ24 Cor 3.1, [DG25] Lemma 4.3 by Ingham -- which makes prime distribution a load-bearing input to the attack side, not a technicality
 
-- **2 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **2 live · 0 closed · 0 step(s) · 0 bridge(s) · 4 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.both_refutations_rest_on_prime_distribution | The capacity conjecture was refuted twice and BOTH refutations were delivered by prime-distribution theorems: [KKH26] needs Thorner-Zaman-style prime selection to bring p down to poly(n), and [DG25] Lemma 4.3 needs Ingham's prime-gap theorem merely to make its parameter family non-empty. | PROVED | LIVE | NOTE |
+| K.coding.linnik_is_not_the_lever_in_kkh26 | This corpus said [KKH26] uses Linnik, and it does not: no least-prime bound appears anywhere. Its Lemma 2 is a pigeonhole between two counts of primes, powered by [TZ24] Corollary 3.1 -- a short-interval PNT in arithmetic progressions, uniform over all phi(n) residue classes, stated for any smooth n. | PROVED | LIVE | NOTE |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.dg25_random_words | FOUND | 2026-08-26 | Thm 2.5's characteristic-independent error lower bound, eq. (3)'s competing closed form for the deficit, Thm 3.10's four controllers (the fourth needs n - z = o(sqrt n), so it is a NEAR-COVERING-RADIUS result), Lemma 4.3's Ingham prime-gap argument, and Conjecture 5.1 with its authors' own disclaimer. |
+| L.kkh26_failure | FOUND | 2026-08-26 | The nearest neighbour of the attack half: full construction, Lemma 1, the TZ24 input, Remark 5, Appendix A, and the s = 256 instantiation landing on n = 2^20, k = 2^19, delta* = 1/2 at gap 8192. |
+| L.low_density_subset_sum | FOUND | 2026-08-26 | The 0.9408 low-density subset-sum threshold, which both rounds compare against and neither cites, with the two caveats it needs: average-case, and ternary density. |
+| L.prime_selection_lit | FOUND | 2026-08-26 | Dirichlet gives an exponential prime and prime selection gives p in [n^beta, n^{2beta}] -- that is the arithmetic input putting [KKH26] in a deployable field size. [DG25] Lemma 4.3 independently needs Ingham's prime-gap theorem merely to make its parameter family non-empty. And [TZ23] is not [TZ19]. |
+
+**Not read yet** — 8 mention(s) of 'prime distribution as an attack input', 'prime selection', 'prime_selection' across 6 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 2 | refs/lit/prime_selection_thornerzaman_linnik_dirichlet.txt |
+| 2 | refs/lit/ACTION_ITEMS.md |
+| 1 | refs/lit/dg25_distances_of_random_words.txt |
+| 1 | refs/lit/SYNTHESIS.md |
+| 1 | notes/quantization_harmonics.md |
+| 1 | linter/README.md |
+
+## `C.proof_complexity` — proof-complexity barriers
+
+lower bounds saying a proof SYSTEM cannot express a statement -- distinct from a route being merely hard
+
+- **3 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.incumbents_ask_whether_function_fields_are_needed | [BCIKS20] Remark 5.1 and [Hab25] footnote 2 both pose, as OPEN, whether the conclusion can be reached without function fields and power series. A proof that avoids them therefore answers a question the incumbents asked -- the strongest available framing for the method, independent of radius. | PROVED | LIVE | NOTE |
 | K.complexity.pte_is_the_barrier_on_both_sides | PTE is the barrier on both sides of the campaign, and the blocking instrument meant to get past it is itself blocked by an NP-hardness result. | PROVED | LIVE | COMMIT |
 | K.complexity.sos_and_pc_cannot_capture_divisibility | There is a proof-complexity barrier here, not merely a hard route: Bonacina-Galesi-Lauria show SoS and Polynomial Calculus cannot capture divisibility, which is the shape of every condition in the chain. | PROVED | LIVE | COMMIT |
 
@@ -5976,12 +6371,13 @@ the kernel law's classical name: on 2-power domains, every kernel vector should 
 
 equal sums of like powers; the barrier that appears on both sides of the campaign, and the shape a rank deficiency takes in characteristic 2
 
-- **1 live · 0 closed · 0 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
+- **2 live · 0 closed · 0 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.the_gap_condition_has_a_published_name | THE_PROOF's s4 gap condition e_1 = ... = e_{a-1} = 0 is exactly an (G, r, a-1)-useful family in [ABF26] Def C.3's language, and the same object is the moment subset sum problem. Saying so gives the whole s4 normal form a published name in one sentence. | PROVED | LIVE | NOTE |
 | K.complexity.pte_is_the_barrier_on_both_sides | PTE is the barrier on both sides of the campaign, and the blocking instrument meant to get past it is itself blocked by an NP-hardness result. | PROVED | LIVE | COMMIT |
 
 **Bridges**
@@ -5989,6 +6385,12 @@ equal sums of like powers; the barrier that appears on both sides of the campaig
 | id | type | domains | what crosses | fence |
 |---|---|---|---|---|
 | B.coding.combinatorics.escape_is_coset_leader | SHARED-MECHANISM | D.coding ↔ D.combinatorics | the escape depth is a coset-leader depth against the rank-2 code V_6; a dark member would be a codeword, and the odd circles are never in the code. The configurations are Prouhet-Tarry-Escott-like antichains under negation, and the Frobenius doubles depth | a reading of the same algebra in coding language; it is what makes the born bound look like a covering-radius statement, but no coding theorem is imported to prove it |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.gottig_moment_subset_sum | FOUND | 2026-08-26 | Two: it is the MOMENT SUBSET SUM PROBLEM, and it is exactly [ABF26] Def C.3's (G, r, a-1)-useful family. Saying so gives the whole s4 normal form a published name in one sentence. |
 
 **Not read yet** — 479 mention(s) of 'Prouhet-Tarry-Escott', 'pte' across 109 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -6282,7 +6684,7 @@ the physical reading: paucity of resonant triples for free particles with quadra
 
 keeping retractions as a numbered standing list rather than as edits, so the count of what was withdrawn is itself visible
 
-- **20 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **23 live · 1 closed · 0 step(s) · 0 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
@@ -6294,6 +6696,7 @@ keeping retractions as a numbered standing list rather than as edits, so the cou
 | K.coding.consult_the_coverage_table_first | A law was promoted without a probe and refuted two rounds later -- and the falsifier had been sitting in the coverage table's own branch definition all along. Standing fence: the coverage table is normative, and is to be consulted before any family work. | PROVED | LIVE | NOTE |
 | K.coding.corrections_are_forward_linked | The corrections ledger is forward-linked: each entry names what it invalidates, so a reader arriving at a superseded statement is carried to its correction rather than left to notice. Sixteen corrections are filed this way. | PROVED | LIVE | NOTE |
 | K.coding.enumerate_kernels_never_sample_bases | A method rule, paid for: enumerate kernels, never sample bases for universal claims. A basis-sampling artifact produced a false avoidance law, and with it three further results were killed and owned in the same round. | PROVED | LIVE | NOTE |
+| K.coding.jlr26_is_withdrawn | [JLR26] is WITHDRAWN by its authors and must not be cited as a result. LANDING.md s12 and [ABF26] Thm 4.14's 'independently in part [JLR26]' both carry it without status. | PROVED | LIVE | NOTE |
 | K.coding.kernel_window_names_two_objects | A disambiguation, owned: 'kernel window' names two different objects -- an address-class window proved only on the classified menu, hence circular for completeness, and a sign-word dimension range. A banked free-leverage item conflated them and is RETIRED. | PROVED | LIVE | NOTE |
 | K.coding.re_derivation_is_the_cross_validation | The arc derived each core object four to six times in different vocabularies, and this is the corpus's main cross-validation mechanism, not redundancy to prune: where two derivations disagreed, a bug was found. | PROVED | LIVE | NOTE |
 | K.coding.retired_routes_are_recorded_not_deleted | The normative document keeps a do-not-redo list of retired routes with the reason for each -- false, vacuous, codimension too low, injective at the wrong node, or provably unavailable -- rather than deleting them. | PROVED | LIVE | NOTE |
@@ -6301,8 +6704,10 @@ keeping retractions as a numbered standing list rather than as edits, so the cou
 | K.coding.superseded_is_not_wrong | Superseded is not wrong: the second-tier results were proved and their COVERAGE stands; what changed is that a later, shorter instrument reaches the same ground. Eighteen such findings are filed by the link they serve, each with a verdict. | PROVED | LIVE | NOTE |
 | K.coding.the_descent_lemma_was_trivial | A four-line Newton derivation turned out to restate a one-line Frobenius fact: e_j of the square is the square of e_j mod 2, so top phase alone forces shadow phase and the lemma never used the kill digit. The method warning was vindicated on the programme's own lemma. | PROVED | LIVE | NOTE |
 | K.coding.the_node_system_has_seven_derivations | The parity pincer is the node system read at the kill digit -- the SEVENTH independent derivation of that system, owned as a duplicate with the canonical form named rather than banked as new. | PROVED | LIVE | NOTE |
+| K.coding.the_proof_s9_is_behind_the_repository_record | THE_PROOF.md s9 is behind the repository's own record: it states c = H(mu) as closed at R519, while a later commit records c = log2(3)/2 with the H(mu) form retracted. Flagged by the review, not touched. | PROVED | LIVE | NOTE |
 | K.coding.the_upset_counts_were_a_mod2_shadow | A precision correction, owned: the Lucas coordinates were phrased as up-set counts, which is the mod-2 shadow of the integral statement. Over Z they are the binomial Mahler moments, and the extra structure is what separates the phase plane from the kill plane. | DERIV | LIVE | NOTE |
 | K.coding.three_convention_hazards | Three conventions have each produced a documented bug -- the wrap sign (twice), level orientation, and transform direction -- so the normative document fixes all three and BANS the word 'horizon', which had been used in at least four incompatible senses. | PROVED | LIVE | NOTE |
+| K.coding.three_generations_of_the_conjecture | Three generations of the same conjecture, the first two disclaimed in print by their own proposers: [Hab22] s3.6 on Conjecture 8.4 ('stated isolated from any general conjectured properties on Reed-Solomon codes'), [DG25] s5 on its own amendment ('our confidence ... is rather low'), and [CGHLL26] Conjecture 1 -- the first with a stated mechanism and a calibration. | PROVED | LIVE | NOTE |
 | K.coding.three_proved_results_never_used | Three results were listed as proved and never used against the open link: the flatness dual (since taken up), the kernel window theorem, and the adder/Walsh dictionary. The second was RETIRED by a later audit -- it conflated two objects that share the name -- so the standing list is two. | PROVED | LIVE | NOTE |
 | K.coding.two_objects_are_called_the_weight_floor | Two different statements are called the weight floor: a LIVE ideal-lattice minimum bounding a ternary vector's weight below by a power of the prime, and a REFUTED odd-tower claim that ambiguity has a weight threshold. They share the phrase and nothing else. | PROVED | LIVE | NOTE |
 | K.coding.two_retractions_inside_the_arc | Two claims of this arc were withdrawn by their own author: the size-6 cores and collision alternative were a pairing artefact (the decomposition law had paired antipodes only within one sign circle), and a finite reduction to conductor 16 failed because the wrap is not fold data. | PROVED | LIVE | NOTE |
@@ -6314,6 +6719,12 @@ keeping retractions as a numbered standing list rather than as edits, so the cou
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.coding.no_lane_had_a_complete_chain | At the section-53 audit no lane of the corpus -- O026, SAFETY, THE_PROOF/CHAIN -- had a complete chain, and a counterexample to safety(3) had to have v(e_1(S)) in {1,2} with its fibre representative determined by a core whose halves are proportional. | DERIV | SUPERSEDED | NOTE |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.jlr26_withdrawn | NOT-FOUND | 2026-08-26 | No -- WITHDRAWN by the authors. LANDING.md s12 and [ABF26] Thm 4.14's 'independently in part [JLR26]' both carry it without status. |
 
 **Not read yet** — 5 mention(s) of 'retraction ledger', 'retraction_ledger' across 4 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -6517,12 +6928,13 @@ the Reverse Slope / semistable condition on a lattice; cyclotomic ideal lattices
 
 the units generated by 1 - zeta^a; the single group in which both halves of the chain were found to live
 
-- **1 live · 1 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **2 live · 1 closed · 1 step(s) · 0 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.the_proof_has_no_bibliography | THE_PROOF.md names Lucas, Kummer, Bass, Ennola, Miller, Weber, Hensel and Kraft and cites none of them. Spine B supplies all ten entries with bibliographic data verified at source, so ss2-1/2, 3, 8 and 9 can be presented as standing on classical ground -- a stronger position, not a weaker one. | PROVED | LIVE | NOTE |
 | K.cyclotomic.both_halves_live_in_one_group | Every object in both halves of the chain lives in a single group: the cyclotomic Siegel units. The two completions of that group are where the analytic chain terminates, as adelic equidistribution. | PROVED | LIVE | COMMIT |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
@@ -6536,6 +6948,12 @@ the units generated by 1 - zeta^a; the single group in which both halves of the 
 | from | to | via | standing | verified |
 |---|---|---|---|---|
 | M.slater_is_unit | M.prime_norm_mod_256 | C.siegel_units | LIVE | unit-ness at every admissible instance underlies the norm congruence |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.spine_b_arithmetic | FOUND | 2026-08-26 | It had none -- THE_PROOF names Lucas, Kummer, Bass, Ennola, Miller, Weber, Hensel, Pell and Kraft and cites none of them. Spine B supplies all ten entries, bibliographic data verified at source, each pinned to the section it serves. |
 
 **Not read yet** — 4 mention(s) of 'cyclotomic Siegel units', 'siegel units', 'siegel_units' across 3 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -7195,6 +7613,33 @@ the operative budget is IMAGE-level, not family-level: the family excess grows a
 | 1 | notes/PRIZE_PROOF_ROUND436_20260820.md |
 | 1 | notes/PRIZE_PROOF_ROUND435_20260820.md |
 
+## `C.two_monomial_witness` — the two-monomial witness pair
+
+the field's shared counterexample template: two monomials whose exponent gap is the fold or coset size, with the certificate read off the first non-leading coefficient of a vanishing polynomial. Six constructions share it; only the arithmetic input differs
+
+- **1 live · 0 closed · 0 step(s) · 0 bridge(s) · 3 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.two_monomial_witness_is_the_field_template | The two-monomial witness pair is the field's template, not any one paper's: six constructions share it -- [BCHKS25] s5 and s7, [KKH26] s2 and s3, [ABF26] Cor C.7, and R524. Always two monomials whose exponent gap is the fold or coset size, with the certificate read off the first non-leading coefficient of a vanishing polynomial; only the arithmetic input differs. | PROVED | LIVE | NOTE |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.bad_words_structured_rs | FOUND | 2026-08-26 | The pre-2026 negative results with a MISS-TABLE showing exactly which gap [KKH26] closed -- so the novelty of the 2026 refutation is bounded and documented rather than assumed. |
+| L.gyxk26_counterexamples | FOUND | 2026-08-26 | Yes, and it was sitting undigested on the local shelf: list-decoding counterexamples yield MCA error lower bounds, CONSTRUCTIVELY, with explicit witness pairs and a structure-preserving version. Absent from LANDING.md. |
+| L.kkh26_failure | FOUND | 2026-08-26 | The nearest neighbour of the attack half: full construction, Lemma 1, the TZ24 input, Remark 5, Appendix A, and the s = 256 instantiation landing on n = 2^20, k = 2^19, delta* = 1/2 at gap 8192. |
+
+**Not read yet** — 2 mention(s) of 'two-monomial witness pair', 'two monomial witness', 'two_monomial_witness' across 2 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 1 | refs/lit/_tables/TABLE_2_attacks.txt |
+| 1 | refs/lit/ACTION_ITEMS.md |
+
 ## `C.ultrametric` — the ultrametric
 
 |x+y| = max(|x|,|y|) unless the minimum is attained twice, so only differences inform and the only conclusion available is a tie
@@ -7292,7 +7737,7 @@ Delta(S) = sum_{i<j} 2^{v_2(a_i - a_j)} is the depth of the strong antichain's o
 
 the classification of subsets of mu_n summing to zero; at 2-power order the kernel is (x^{n/2}+1) and every relation is antipodal
 
-- **6 live · 0 closed · 4 step(s) · 0 bridge(s) · 4 review(s) · 0 question(s)**
+- **6 live · 0 closed · 4 step(s) · 0 bridge(s) · 5 review(s) · 0 question(s)**
 
 **Live**
 
@@ -7322,6 +7767,7 @@ the classification of subsets of mu_n summing to zero; at 2-power order the kern
 | L.gauss_periods_units | FOUND | 2026-08-03 | The period-unit formula exists and is exact (Gauss/Ramanujan), so the count has a closed form rather than an estimate. |
 | L.mason_abc | NOT-FOUND | 2026-08-19 | VACUOUS here -- torsion support defeats it. Arrow A of the Ritt program is priced at rank >= log3(T); arrow B is priced honestly and dies. |
 | L.prime_power_tiling | FOUND | 2026-08-20 | Newman 1977, Coven-Meyerowitz T1/T2, and Sands classify exactly this at n = p^k, by a sequence of digit choices — the same ladder shape. Flagged in R426 as a pointer the campaign has NOT connected. |
+| L.spine_b_arithmetic | FOUND | 2026-08-26 | It had none -- THE_PROOF names Lucas, Kummer, Bass, Ennola, Miller, Weber, Hensel, Pell and Kraft and cites none of them. Spine B supplies all ten entries, bibliographic data verified at source, each pinned to the section it serves. |
 
 **Not read yet** — 447 mention(s) of 'vanishing sums of roots of unity', 'vanishing sums', 'vanishing_sums' across 180 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 

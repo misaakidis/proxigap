@@ -630,6 +630,33 @@
    "returns": "a witness (s, d) with d < h/2 such that fold(z^d A) has a zero row where fold(z^d t) is 1; equivalently the firing set of the twisted probes"
   }
  },
+ "O.r_E": {
+  "NOT": "not the Elias-Bassalygo bound, and not delta*: it is a published CEILING that any delta* claim at rho = 1/2 will be read against first",
+  "defined_at": {
+   "anchor": "the q-ary Johnson radius of the EB-extremal distance at rate",
+   "commit": "0f40e9f",
+   "date": "2026-08-26",
+   "file": "refs/lit/README.md"
+  },
+  "definition_quality": "FORMAL",
+  "gloss": "the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it is the q-ary Johnson radius of the EB-extremal distance at rate rho. Its alphabet is the BASE field, not the extension -- so which field the theorem is stated for is a first-order scope decision",
+  "name": "the Elias ceiling r_E",
+  "provenance": [
+   {
+    "anchor": "`r_E` is *not* the Elias–Bassalygo bound",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "signature": {
+   "of": [
+    "rho",
+    "|B|"
+   ],
+   "returns": "a radius, as a fraction of n"
+  }
+ },
  "O.rho_sigma": {
   "defined_at": {
    "commit": "421eb147",

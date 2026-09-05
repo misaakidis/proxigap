@@ -1,4 +1,279 @@
 {
+ "L.abf26_prize_document": {
+  "about": [
+   "O.delta_star",
+   "O.delta_star.LD",
+   "O.eps_star",
+   "M.lit.elias_ceiling_values"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**the prize document.** Both challenges, all definitions",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What exactly do the two Grand Challenges ask, and what ceiling does the prize document itself state?",
+  "summary": "The prize document. Both challenges, all definitions, the soundness formula (Lem 6.6), the linear floor (Lem 4.16), Table 9 -- the survey's OWN Elias ceiling at rho = 1/2 with the unfolded row included -- and Appendix C, the closest published relative of the R524 attack.",
+  "verdict": "FOUND"
+ },
+ "L.acfy25_whir": {
+  "about": [
+   "O.eps_mca",
+   "C.correlated_agreement"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "source of the **MCA definition** and of **Conjecture 4.12**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Where does the MCA definition the prize inherits come from?",
+  "summary": "Source of the MCA definition and of Conjecture 4.12 -- the conjecture the prize inherits.",
+  "verdict": "FOUND"
+ },
+ "L.aggz25_linear_alphabets": {
+  "about": [
+   "C.local_property",
+   "O.domain",
+   "M.lit.aggz25_linear_alphabet"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**the load-bearing evidence under S-two Conjecture 1.**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What evidence sits under the S-two capacity conjecture, and over how large an alphabet?",
+  "summary": "Random RS at capacity with a LINEAR alphabet q >= n + k*2^{10L/eps}; the agreement-hypergraph / weak-partition-connectivity / Reduced Intersection Matrix framework (ancestor of [LMS25]'s local profiles); and s5's reproduction of [BKR10]'s subspace-polynomial mechanism, which is how the paywalled [BKR10] is sourced here.",
+  "verdict": "FOUND"
+ },
+ "L.ahiv17_ligero": {
+  "about": [
+   "C.correlated_agreement"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "the **collinearity lemma** (App. A)",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What is the final step of most correlated-agreement theorems?",
+  "summary": "The collinearity lemma (App. A) -- the final step of most CA theorems.",
+  "verdict": "FOUND"
+ },
+ "L.algebraic_fs_hashes": {
+  "about": [
+   "C.fiat_shamir"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**the strongest support in the corpus, and it postdates the round**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Is the algebraic Fiat-Shamir mechanism the round proposes reported anywhere in the literature?",
+  "summary": "Yes, and it POSTDATES the round: two independent 2025-26 papers report the first examples where finding preimages is easier than solving the corresponding CICO problem -- the round's exact mechanism. Plus the Jarvis/Friday precedent and FreeLunch's lesson that system SHAPE, not nominal degree, decides the cost.",
+  "verdict": "FOUND"
+ },
+ "L.bad_words_structured_rs": {
+  "about": [
+   "C.two_monomial_witness",
+   "O.witness"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "the pre-2026 negative results, with a **miss-table**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What did the pre-2026 negative results already reach, and what gap did [KKH26] close?",
+  "summary": "The pre-2026 negative results with a MISS-TABLE showing exactly which gap [KKH26] closed -- so the novelty of the 2026 refutation is bounded and documented rather than assumed.",
+  "verdict": "FOUND"
+ },
+ "L.bbhr18_query_conjecture": {
+  "about": [
+   "O.eps_star",
+   "C.fiat_shamir"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "origin of the **FRI query conjecture**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Where does the FRI query conjecture come from, and which [BBHR18] is which?",
+  "summary": "Origin of the FRI query conjecture and of the 'factor about 2 in argument size' claim. There are TWO [BBHR18]s by the same four authors -- the STARK ePrint and the ICALP FRI paper -- so a bare key is a miscitation.",
+  "verdict": "FOUND"
+ },
+ "L.bcfw25_accumulation": {
+  "about": [
+   "O.r_E",
+   "O.code"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "an extension code's list *is* the interleaved base code's list",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Whose list is it -- the extension code's or the interleaved base code's?",
+  "summary": "Its Lemma D.3 is [ABF26] Lemma 2.21: an extension code's list IS the interleaved base code's list. That identity is what puts the base field, not the extension field, under the Elias ceiling.",
+  "verdict": "FOUND"
+ },
+ "L.bcgm25_generators": {
+  "about": [
+   "C.list_decoding",
+   "C.correlated_agreement"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "isolates **zero-evasion** as the necessary condition",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Which generators give MCA, and what does the field say limits every known analysis?",
+  "summary": "ALL polynomial generators have MCA for every linear code, isolating zero-evasion as the necessary condition. Its s1 states the barrier in the field's own words: every known analysis 'is limited by the list-decoding bound of the given code'.",
+  "verdict": "FOUND"
+ },
+ "L.bchks25_improved_gaps": {
+  "about": [
+   "O.eps_mca",
+   "C.list_decoding"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "sharpest error (Thm 1.5, linear in `n`)",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What is the sharpest published proximity-gap error, and does list decoding remain necessary past Johnson?",
+  "summary": "The sharpest error (Thm 1.5, linear in n) and tight at Johnson (Cor 1.7). Thm 1.9 says list-decoding bounds are a PREREQUISITE past Johnson, and Defs 1.10/1.11 (admissibility) are the field's own name for the R523 arithmetic input.",
+  "verdict": "FOUND"
+ },
+ "L.bciks20_proximity_gaps": {
+  "about": [
+   "C.correlated_agreement",
+   "O.eps_ca"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "the foundational positive result. Thm 1.2/1.4",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What is the foundational positive result for proximity gaps on RS codes, and how is it proved?",
+  "summary": "The foundational positive result: Thm 1.2/1.4, the repaired Polishchuk-Spielman Lemma 4.3, the eight-step Guruswami-Sudan-over-F_q(Z) proof, Claim 8.1 (folding) and Conjecture 8.4. Carries a numbering warning: there is no 'Conjecture 1' and no 'Lemma 3'.",
+  "verdict": "FOUND"
+ },
+ "L.bgks20_deep_fri": {
+  "about": [
+   "C.correlated_agreement",
+   "C.list_decoding"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "DEEP quotienting (root of every later attack)",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Where does DEEP quotienting come from, and where is CA separated from list decoding?",
+  "summary": "DEEP quotienting -- the root of every later attack -- 1.5 Johnson, Conjecture 2.3, and Lemma 3.3, the CA/list-decoding separation.",
+  "verdict": "FOUND"
+ },
+ "L.cghll26_stwo": {
+  "about": [
+   "O.delta_star",
+   "O.r_E",
+   "C.exposure_tier",
+   "M.lit.stwo_bits_per_query"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**Appendix A.5's prime-field conjecture**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What does the deployed system actually assume, and does the vendor state a prime-field conjecture?",
+  "summary": "The deployed system (p = 2^31 - 1, QM31 so log2|F| = 124, circle domain). Appendix A.5 conjectures in print that prime fields may be different, naming the ABSENCE OF NON-TRIVIAL ADDITIVE SUBSPACES as the mechanism; and p.46 prices the [CS25]+[KKH26] damage at 0.83beta-0.91beta bits per query.",
+  "verdict": "FOUND"
+ },
+ "L.classical_decoding_dictionary": {
+  "about": [
+   "O.e_j",
+   "O.T",
+   "C.incidence",
+   "M.lit.grs_dual_multipliers"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**the dictionary**: `V_T` is the error-locator",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Do the objects THE_PROOF builds already have classical names?",
+  "summary": "All of them: V_T is the error-locator, e_j(T) its coefficients, lambda_i the GRS syndrome map with the textbook multipliers 1/V_S'(x), and s2-3/4's rank-1 condition is two key equations sharing a locator. s5's Bezout/resultant argument is the Euclidean decoder's algebra RUN BACKWARDS.",
+  "verdict": "FOUND"
+ },
+ "L.classical_rate_distance_bounds": {
+  "about": [
+   "O.r_E",
+   "C.gv"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**resolves the Elias name collision.**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Which classical bound is 'the Elias bound', and where does RS actually sit among them?",
+  "summary": "It resolves a name collision: r_E is NOT the Elias-Bassalygo bound, it is the q-ary Johnson radius of the EB-extremal distance at rate rho (both = 0.467838 at rho = 1/2 over 2^31 - 1). Reframing: RS is Singleton-extremal but not EB-extremal, and the prize's window is the gap between the two extremalities.",
+  "verdict": "FOUND"
+ },
  "L.coulangeon_designs": {
   "about": [
    "C.sphere_packing",
@@ -15,6 +290,63 @@
   "scope": "Does Coulangeon's design machinery apply to the dispersion problem?",
   "summary": "The design machinery runs the COLD direction, which is ours -- but it does not reach the hot side the prize needs.",
   "verdict": "PARTIAL"
+ },
+ "L.cs25_crites_stewart": {
+  "about": [
+   "O.delta_star",
+   "C.entropy_census",
+   "M.lit.cs25_entropy_ceiling"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "the refutations and the **entropy-form conjectures**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What did Crites-Stewart refute, and what closed form do they put in its place?",
+  "summary": "The refutations and the entropy-form conjectures. 'Our Conjecture 3' is the conjecture the prize lives under, and Cor 1's n - f - k <= n/log2 q is a published ceiling stated in THE_PROOF's own coordinate a*.",
+  "verdict": "FOUND"
+ },
+ "L.cyclic_bounds": {
+  "about": [
+   "O.e_j",
+   "C.lucas",
+   "M.lit.ht_stride_dyadic"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "a run of consecutive vanishing coefficients **is** the BCH family's hypothesis",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Is a run of consecutive vanishing coefficients a known hypothesis?",
+  "summary": "It IS the BCH family's hypothesis. The hierarchy BCH < Hartmann-Tzeng < Roos < van Lint-Wilson is recorded, with HT's stride condition gcd(c,n) < delta reading 2^{v_2(c)} < delta at n = 2^b. The caveat is stated honestly: these bound a CODE's distance from its ZERO SET, not an ERROR SET.",
+  "verdict": "PARTIAL"
+ },
+ "L.dg25_random_words": {
+  "about": [
+   "O.delta_star",
+   "C.prime_selection",
+   "M.lit.dg25_deficit"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "domain- and characteristic-independent; eq. (3), a competing closed form",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What is the second refutation of the capacity conjecture, and how far does its mechanism reach?",
+  "summary": "Thm 2.5's characteristic-independent error lower bound, eq. (3)'s competing closed form for the deficit, Thm 3.10's four controllers (the fourth needs n - z = o(sqrt n), so it is a NEAR-COVERING-RADIUS result), Lemma 4.3's Ingham prime-gap argument, and Conjecture 5.1 with its authors' own disclaimer.",
+  "verdict": "FOUND"
  },
  "L.dvornicich_zannier": {
   "about": [
@@ -51,6 +383,95 @@
   "summary": "The most credible published attack falls 75 bits short, and the sweep's top lead was retired by measurement.",
   "verdict": "NOT-FOUND"
  },
+ "L.fast_decoding_smooth": {
+  "about": [
+   "O.domain",
+   "M.lit.smooth_is_fft_friendly"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "***\"smooth\" is \"FFT-friendly\"***",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What does 'smooth' mean in the decoding literature, and what does char 2 buy?",
+  "summary": "'Smooth' is 'FFT-friendly' -- the condition is literally n | q - 1. And in char 2 the additive structure buys BOTH the additive FFT AND the subspace-polynomial counterexamples, which sharpens [CGHLL26] A.5's conjecture into one mechanism with three consequences.",
+  "verdict": "FOUND"
+ },
+ "L.folded_rs_ring": {
+  "about": [
+   "C.fold",
+   "C.list_decoding"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "folded RS solves **both** challenges; the obstruction is economic",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Do folded RS codes already solve the two Grand Challenges?",
+  "summary": "They solve BOTH -- and the obstruction is economic, not mathematical: Table 9's size column, with s = O(1/eta^2) inherent.",
+  "verdict": "FOUND"
+ },
+ "L.fri18_protocol": {
+  "about": [
+   "C.fold",
+   "O.domain"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "Strictly-linear prover is **why the domain must be smooth**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Why must the evaluation domain be smooth?",
+  "summary": "Because the strictly-linear prover requires it. The protocol itself; the fold at a = 2 is s5's parity split verbatim.",
+  "verdict": "FOUND"
+ },
+ "L.fs25_small_field_snargs": {
+  "about": [
+   "O.r_E",
+   "O.eps_star"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**promoted to Tier 1.** The published third-party version",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Is the base-field effect on the Elias ceiling stated by a third party, at deployed parameters?",
+  "summary": "Yes, and it is published: a list-decoding attack at deployed parameters giving 2^-116.5 where 128 bits were conjectured (rho = 1/2, t = 128, 31-bit base field). Promoted to Tier 1.",
+  "verdict": "FOUND"
+ },
+ "L.fs_defences": {
+  "about": [
+   "C.fiat_shamir"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**3-message protocols only**, so it does not yet cover FRI",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What defences exist against the Fiat-Shamir attack line, and which of them reach FRI-family systems?",
+  "summary": "The two ends of [KRS25]: its unconditional 2019 prior art, and XFS -- which is 3-MESSAGE PROTOCOLS ONLY, so it does not yet cover FRI, STIR, WHIR or S-two.",
+  "verdict": "PARTIAL"
+ },
  "L.gauss_periods_units": {
   "about": [
    "O.harith",
@@ -66,6 +487,79 @@
   ],
   "scope": "Do Gauss periods / cyclotomic unit traces give the accident count?",
   "summary": "The period-unit formula exists and is exact (Gauss/Ramanujan), so the count has a closed form rather than an estimate.",
+  "verdict": "FOUND"
+ },
+ "L.gcxk25_ld_to_gaps": {
+  "about": [
+   "C.list_decoding",
+   "O.eps_mca",
+   "M.lit.gcxk25_sqrt_loss"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "black-box, **with a square-root loss**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Can list-decodability be converted to MCA black-box, and at what price?",
+  "summary": "List-decodability implies MCA, black-box, WITH A SQUARE-ROOT LOSS -- which is exactly why it cannot deliver the list half for free.",
+  "verdict": "PARTIAL"
+ },
+ "L.gg25_optimal_gaps": {
+  "about": [
+   "O.delta_star",
+   "C.local_property"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**Defines the shape of the hole the prize's code sits in.**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Does the optimal-proximity-gaps line reach the prize's code, and does its local-property obstruction stand?",
+  "summary": "Line- and curve-decodability; capacity for folded RS, multiplicity, random-domain RS, random linear/LDPC/AEL -- so it defines the shape of the HOLE the prize's code sits in. Carries a correction: its s5 local-property obstruction is technical and its own s6 retracts it.",
+  "verdict": "PARTIAL"
+ },
+ "L.ggr11_interleaved": {
+  "about": [
+   "O.code",
+   "C.list_decoding"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**degrades exactly where the prize lives**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What does the interleaved list bound give at the prize's parameters?",
+  "summary": "It degrades exactly where the prize lives, and its tightness is itself open ([ABF26] s7.3).",
+  "verdict": "PARTIAL"
+ },
+ "L.gottig_moment_subset_sum": {
+  "about": [
+   "O.e_j",
+   "C.pte"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "the **moment subset sum problem**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Does the gap condition e_1 = ... = e_{a-1} = 0 have a published name?",
+  "summary": "Two: it is the MOMENT SUBSET SUM PROBLEM, and it is exactly [ABF26] Def C.3's (G, r, a-1)-useful family. Saying so gives the whole s4 normal form a published name in one sentence.",
   "verdict": "FOUND"
  },
  "L.green_character_sums": {
@@ -102,6 +596,189 @@
   "summary": "They FAIL over F_q, and the framing that had rested on them was downgraded in the same commit.",
   "verdict": "NOT-FOUND"
  },
+ "L.gyxk26_counterexamples": {
+  "about": [
+   "C.list_decoding",
+   "C.two_monomial_witness"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**Tier 1, found on the local shelf.** List-decoding counterexamples",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Is there a constructive converse turning list-decoding counterexamples into MCA lower bounds?",
+  "summary": "Yes, and it was sitting undigested on the local shelf: list-decoding counterexamples yield MCA error lower bounds, CONSTRUCTIVELY, with explicit witness pairs and a structure-preserving version. Absent from LANDING.md.",
+  "verdict": "FOUND"
+ },
+ "L.hab22_fri_chain": {
+  "about": [
+   "C.fold",
+   "C.fiat_shamir",
+   "O.eps_mca"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**the connective tissue.** CA → FRI → PCS → DEEP-ALI → AIR",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "How does a correlated-agreement theorem become a deployed security number?",
+  "summary": "The connective tissue: CA -> FRI -> PCS -> DEEP-ALI -> AIR with error bounds at each step; the fold in full; Thm 2's eps_C/eps_Q split; Remark 3 (affine batching of many costs what two costs); the 66/112/128-bit ledger; and s3.6's admission that Conjecture 8.4 was 'stated isolated from any general conjectured properties on Reed-Solomon codes'.",
+  "verdict": "FOUND"
+ },
+ "L.hab25_mca_johnson": {
+  "about": [
+   "O.eps_mca",
+   "C.correlated_agreement",
+   "M.lit.hab25_list_bound"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**the incumbent for the exact code**: MCA up to Johnson",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What is the incumbent result for MCA on the exact code the prize names?",
+  "summary": "The incumbent for the exact code: MCA up to Johnson. Contains the Lemma 1 collinearity argument that is the published sibling of s2-3/4's bridge, and the citation hazard recorded in LANDING.md s11. Was NOT local; fetched.",
+  "verdict": "FOUND"
+ },
+ "L.hardness_of_decoding_rs": {
+  "about": [
+   "O.domain",
+   "O.code"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**the scope result**: GV's NP-hardness *constructs its own evaluation set*",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Does the NP-hardness of RS decoding apply to a fixed 2-power coset of a prime field?",
+  "summary": "No: Guruswami-Vardy CONSTRUCTS its own evaluation set from the 3DM instance over F_{2^{3t}}, so it says nothing about a fixed 2-power coset of a prime field. And Cheng-Wan's g-hat window is this corpus's window, named in 2004.",
+  "verdict": "FOUND"
+ },
+ "L.hlp24_circle_starks": {
+  "about": [
+   "O.domain",
+   "C.correlated_agreement"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**scope-critical, and the earlier reading here was wrong.**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Does correlated agreement transfer to circle codes, and at what cost?",
+  "summary": "It reaches them FOR FREE -- and the earlier reading here was wrong. Appendix A performs NO transfer: Thms 4 and 5 reach circle codes because they make no assumption on the evaluation domain. So a theorem that DOES use smoothness gets no free ride.",
+  "verdict": "FOUND"
+ },
+ "L.information_theory_capacity": {
+  "about": [
+   "C.list_decoding",
+   "C.entropy_census"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "the capacity transition is a **list-size** transition",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What is the right information-theoretic frame for the capacity question, and is Shannon the right citation?",
+  "summary": "The capacity transition is a LIST-SIZE transition, not a possibility one -- which is what [KKH26], [DG25] and [CS25] actually prove. 'The prize is quenched, the random-code literature is annealed' is the shortest correct form of the scope argument. Shannon is flagged as the WRONG citation for 'capacity' here.",
+  "verdict": "FOUND"
+ },
+ "L.jlr26_withdrawn": {
+  "about": [
+   "C.retraction_ledger",
+   "O.eps_mca"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**withdrawn by the authors** — do not cite as a result",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Is [JLR26] citable?",
+  "summary": "No -- WITHDRAWN by the authors. LANDING.md s12 and [ABF26] Thm 4.14's 'independently in part [JLR26]' both carry it without status.",
+  "verdict": "NOT-FOUND"
+ },
+ "L.jo26_interleaving": {
+  "about": [
+   "O.eps_mca",
+   "O.code"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "interleaving is free for MCA",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Does interleaving change the right object for a proximity statement?",
+  "summary": "Interleaving is free for MCA -- which is why a BASE-CODE delta* is the right object. Also carries the ABF26-versioning warning on 'item 4.7'.",
+  "verdict": "FOUND"
+ },
+ "L.kam26_constants": {
+  "about": [
+   "O.delta_star"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "its `ρ < ½` restriction is its own, not KKH's",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What are the explicit constants for the KKH route, and what is their scope?",
+  "summary": "Explicit constants for the KKH route. Its rho < 1/2 restriction is ITS OWN, not KKH's -- a scope trap worth recording once.",
+  "verdict": "PARTIAL"
+ },
+ "L.kkh26_failure": {
+  "about": [
+   "O.delta_star",
+   "C.two_monomial_witness",
+   "C.prime_selection",
+   "M.lit.kkh26_instantiation"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**the nearest neighbour of the attack half.** Full construction",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What is the published counterexample nearest to the attack half, and at what parameters does it land?",
+  "summary": "The nearest neighbour of the attack half: full construction, Lemma 1, the TZ24 input, Remark 5, Appendix A, and the s = 256 instantiation landing on n = 2^20, k = 2^19, delta* = 1/2 at gap 8192.",
+  "verdict": "FOUND"
+ },
  "L.kleitman_kruskal_katona": {
   "about": [
    "C.sperner",
@@ -135,6 +812,40 @@
   "summary": "The literature addresses the same quantity but at the wrong uniformity for a named prime.",
   "verdict": "PARTIAL"
  },
+ "L.kr26_survey": {
+  "about": [
+   "C.list_decoding"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "the 2026 survey — one citation to discharge the background",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Is there a single citation that discharges the list-decoding background?",
+  "summary": "Yes -- the 2026 survey of list decoding of polynomial codes.",
+  "verdict": "FOUND"
+ },
+ "L.krs25_fs_attack": {
+  "about": [
+   "C.fiat_shamir"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**the first Fiat–Shamir break of a protocol not designed to fail**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Has Fiat-Shamir been broken for a protocol not designed to fail?",
+  "summary": "Yes: the first such break, on GKR + MLPCS. Construction 1 in four lines; Thm 2's functionally-equivalent backdoored circuit. Primary source for this repository's own algebraic-FS-risk note.",
+  "verdict": "FOUND"
+ },
  "L.li_wan_sieve": {
   "about": [
    "C.second_moment",
@@ -150,6 +861,59 @@
   ],
   "scope": "Does the Li-Wan sieve give the sparse cancellation in the mean-one regime?",
   "summary": "Its key quantity IS the campaign's Theorem A, so the sieve reproduces what is already in hand rather than extending it.",
+  "verdict": "FOUND"
+ },
+ "L.list_recovery_ring": {
+  "about": [
+   "C.list_decoding"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**All of it folded RS / subspace-design / random RS",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Where does 'constant list size' come from, and does any of it apply to plain RS on a smooth domain?",
+  "summary": "The pruning argument in full, the subspace-design dimension-decay condition and [BCDZ25a]'s discrete Brascamp-Lieb route -- but ALL of it is folded RS / subspace-design / random RS, NONE of it plain RS on a smooth domain.",
+  "verdict": "PARTIAL"
+ },
+ "L.lms25_local_equivalence": {
+  "about": [
+   "C.local_property"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "the probabilistic engine [YZ26] and [GG25] both run on",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What is the probabilistic engine the 2025-26 proximity papers run on, and what is its true scope limit?",
+  "summary": "b-local profiles, Lemma 4.1, Example 4.2 (the first moment is NOT tight), Prop 4.3's min-over-subspaces fix, and s7's F_q(X) martingale. The durable scope point is the ENSEMBLE-VS-SINGLE-CODE axis, not the technical clause [GG25] s5 raised and s6 retracted.",
+  "verdict": "FOUND"
+ },
+ "L.low_density_subset_sum": {
+  "about": [
+   "C.prime_selection",
+   "C.meet_in_the_middle",
+   "M.lit.low_density_threshold"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "the **0.9408** threshold both rounds compare against",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What is the published threshold both scope rounds compare against?",
+  "summary": "The 0.9408 low-density subset-sum threshold, which both rounds compare against and neither cites, with the two caveats it needs: average-case, and ternary density.",
   "verdict": "FOUND"
  },
  "L.mason_abc": {
@@ -203,6 +967,26 @@
   "summary": "STRUCTURALLY INAPPLICABLE, and for a stated reason: 'the ramification is backwards -- 2 is totally ramified'. Worth reading against the later digital programme, which makes that same total ramification its CENTRAL fact.",
   "verdict": "NOT-FOUND"
  },
+ "L.pcs_ring": {
+  "about": [
+   "C.exposure_tier",
+   "O.code",
+   "M.lit.query_floor",
+   "M.lit.tensorswitch_query"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**the demand side**: which code, which agreement property",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Which deployed commitment schemes actually depend on a past-Johnson proximity statement?",
+  "summary": "The demand side: which code, which agreement property, which radius, which field, for each of Aurora, Brakedown, Blaze, Ligerito, ARC, TensorSwitch, Binius, ECFFT II. Three exposure tiers, code-switching's indirection, and TensorSwitch's lambda/(-log(1-delta^2)) -- the best published answer to 'what is a larger delta worth?'",
+  "verdict": "FOUND"
+ },
  "L.prime_power_tiling": {
   "about": [
    "C.tiling_rigidity",
@@ -221,6 +1005,170 @@
   "summary": "Newman 1977, Coven-Meyerowitz T1/T2, and Sands classify exactly this at n = p^k, by a sequence of digit choices — the same ladder shape. Flagged in R426 as a pointer the campaign has NOT connected.",
   "verdict": "FOUND"
  },
+ "L.prime_selection_lit": {
+  "about": [
+   "C.prime_selection"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**the arithmetic input that puts [KKH26] in a deployable field size**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What prime-distribution theorems do the two refutations actually need?",
+  "summary": "Dirichlet gives an exponential prime and prime selection gives p in [n^beta, n^{2beta}] -- that is the arithmetic input putting [KKH26] in a deployable field size. [DG25] Lemma 4.3 independently needs Ingham's prime-gap theorem merely to make its parameter family non-empty. And [TZ23] is not [TZ19].",
+  "verdict": "FOUND"
+ },
+ "L.quantum_security_ring": {
+  "about": [
+   "C.fiat_shamir",
+   "M.lit.qrom_cubic"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**the one substantive correction to Round 529**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Does the quantum scope round survive the published QROM bounds?",
+  "summary": "The headline survives, with one substantive correction: the proved QROM bound for BCS is CUBIC in the query budget on the hash term, so about (lambda - sigma)/3 not lambda/2, capping the GUARANTEE near 85 bits at h = 256 where the round quotes the GENERIC ATTACK figure. The cubic term shifts every row equally.",
+  "verdict": "MIXED"
+ },
+ "L.random_rs_capacity": {
+  "about": [
+   "O.domain",
+   "C.list_decoding"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "RS **does** reach capacity — on a *random* domain",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Does Reed-Solomon reach capacity?",
+  "summary": "Yes -- on a RANDOM domain. The prize's domain is maximally structured, so the whole difficulty is derandomisation.",
+  "verdict": "FOUND"
+ },
+ "L.rs_mds_weight_enumerators": {
+  "about": [
+   "O.code",
+   "O.e_j",
+   "M.lit.grs_dual_multipliers"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**the code itself.** The GRS dual's multipliers",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What is the exact weight enumerator of the code, and can it see the evaluation set?",
+  "summary": "The GRS dual's multipliers are 1/V_D'(x) -- that IS s2-3/4's lambda_i, and on mu_n it becomes x/n. The exact MDS weight enumerator was verified here against brute force on four RS codes, and it CANNOT SEE THE EVALUATION SET; [DG25]'s Lemma 3.13 bound is already exact to 1 + O(1/q).",
+  "verdict": "FOUND"
+ },
+ "L.spine_b_arithmetic": {
+  "about": [
+   "C.lucas",
+   "C.kummer",
+   "C.vanishing_sums",
+   "C.siegel_units"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**and contains no bibliography at all**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Does THE_PROOF's arithmetic machinery have a bibliography?",
+  "summary": "It had none -- THE_PROOF names Lucas, Kummer, Bass, Ennola, Miller, Weber, Hensel, Pell and Kraft and cites none of them. Spine B supplies all ten entries, bibliographic data verified at source, each pinned to the section it serves.",
+  "verdict": "FOUND"
+ },
+ "L.st20_singleton": {
+  "about": [
+   "C.list_decoding",
+   "O.code",
+   "M.lit.generalized_singleton"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "the generalized Singleton bound",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What is the generalized Singleton bound and what does attaining it cost?",
+  "summary": "delta <= (l/(l+1))(1 - rho), with an EXPONENTIAL-ALPHABET price for attaining it.",
+  "verdict": "FOUND"
+ },
+ "L.sta21_ethstark": {
+  "about": [
+   "O.eps_star",
+   "M.lit.ethstark_security"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "the **toy problem**, its conjectured security",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What baseline security does the reference documentation state?",
+  "summary": "The toy problem, its conjectured security 1/|F| + rho^t, grinding, and lambda >= min{zeta + Rs, log2|K|} - 1 -- the baseline [BCHKS25] s8.3 beats.",
+  "verdict": "FOUND"
+ },
+ "L.stir24_rate_shifting": {
+  "about": [
+   "O.eps_star"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "the **other lever** on argument size",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Is there a lever on argument size other than the proximity radius?",
+  "summary": "Yes -- rate-shifting, already worth 1.25x-2.46x. It is the OTHER lever, and it is already deployed.",
+  "verdict": "FOUND"
+ },
+ "L.transform_layer": {
+  "about": [
+   "C.fiat_shamir",
+   "O.eps_star"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**the top rung of TABLE_3.** State-restoration attacks",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "What does the IOP-to-argument transform cost, and where are the round-by-round errors defined?",
+  "summary": "The top rung of TABLE_3: state-restoration attacks, Thm 1.2 (IOP -> NIROP), Thm 1.5's tight binomial degradation -- WHY the field needs round-by-round -- CMS19 Defs 8.3-8.5, which is what every eps_pg / eps_ca / eps_mca finally refers to, and the quadratic quantum bound.",
+  "verdict": "FOUND"
+ },
  "L.voloch_corvaja_zannier_osv": {
   "about": [
    "O.Exc",
@@ -236,6 +1184,41 @@
   ],
   "scope": "What is the published record for the excess bound, and can we beat it?",
   "summary": "Voloch's d^{4/3} IS Corvaja-Zannier's n^{2/3} -- one bound in two normalisations, with measured lossiness. OSV 2024's n^{11/3} is the published record, and n^{18/5} would beat it.",
+  "verdict": "FOUND"
+ },
+ "L.yz26_syndrome_space": {
+  "about": [
+   "C.list_decoding",
+   "C.incidence"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "**Tier 1, was missing entirely.** Proximity gaps and CA",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Does one actually need list-decoding theory to prove a proximity gap?",
+  "summary": "[YZ26] asks exactly that in print and answers NO for random linear codes, via a syndrome reformulation, a low-weight witness matrix and a rank-reduction argument -- structurally what s2-3/4 and s5 do here. It also says why the structured case must differ: the final union bound over a random parity-check matrix is unavailable once the matrix is structured.",
+  "verdict": "FOUND"
+ },
+ "L.zei24_khatam": {
+  "about": [
+   "C.correlated_agreement"
+  ],
+  "as_of": "2026-08-26",
+  "provenance": [
+   {
+    "anchor": "independent origin of MCA (\"strong correlated agreement\")",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "scope": "Is there an independent origin for MCA?",
+  "summary": "Yes: 'strong correlated agreement', with 1.5 Johnson for ALL linear codes via set-intersection games.",
   "verdict": "FOUND"
  }
 }

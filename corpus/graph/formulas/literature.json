@@ -1,0 +1,523 @@
+{
+ "M.lit.aggz25_linear_alphabet": {
+  "area": "literature",
+  "expr": "q >= n + k * 2^{10 L / eps}      ([AGGZ25])",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "random RS reaches capacity with a LINEAR alphabet at this size -- the load-bearing evidence under S-two Conjecture 1, and still a random-domain statement",
+  "kind": "INEQUALITY",
+  "payoff": "prices the best positive evidence for the conjecture, and shows it is priced in a variable the prize has fixed",
+  "provenance": [
+   {
+    "anchor": "**linear** alphabet `q ≥ n + k·2^{10L/ε}`",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "domain": "O.domain",
+   "k": {
+    "range": "< n",
+    "role": "dimension"
+   },
+   "n": {
+    "range": "a positive integer",
+    "role": "block length"
+   },
+   "q": {
+    "range": "a prime power",
+    "role": "alphabet size"
+   }
+  },
+  "verified_how": "[L] read from the entry"
+ },
+ "M.lit.cs25_entropy_ceiling": {
+  "area": "literature",
+  "expr": "n - f - k <= n / log2 q      ([CS25] Cor 1)",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "a published ceiling stated in THE_PROOF's OWN coordinate a*, so it is directly comparable and will be the first thing a referee checks s9 against",
+  "kind": "INEQUALITY",
+  "payoff": "turns 'is s9's deficit plausible?' into an arithmetic comparison against a published inequality",
+  "provenance": [
+   {
+    "anchor": "**Cor 1's `n−f−k ≤ n/log₂q`** is a published ceiling",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "k": {
+    "range": "< n",
+    "role": "dimension"
+   },
+   "n": {
+    "range": "a 2-power here",
+    "role": "block length"
+   },
+   "q": {
+    "range": "a prime power",
+    "role": "alphabet size"
+   }
+  },
+  "verified_how": "[L] read from the entry; Crites-Stewart Cor 1, recorded with its coordinate identified"
+ },
+ "M.lit.dg25_deficit": {
+  "area": "literature",
+  "expr": "deficit/n  ~  rho * log2(e/rho) / log2 q      ([DG25] eq. (3))",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "a competing closed form for the deficit. Unlike s9's a*/n ~ H/A it is RATE-DEPENDENT, and that difference is visible at a glance",
+  "kind": "ASYMPTOTIC",
+  "payoff": "one of the three published competitors s9 must be positioned against explicitly rather than left for a referee to construct",
+  "provenance": [
+   {
+    "anchor": "(`ρ log₂(e/ρ)/log₂q`), and [ABF26] Table 9",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "q": {
+    "range": "a prime power",
+    "role": "alphabet size"
+   },
+   "rho": {
+    "range": "(0,1)",
+    "role": "rate"
+   }
+  },
+  "verified_how": "[L] read from the entry; [DG25] eq. (3)"
+ },
+ "M.lit.elias_ceiling_values": {
+  "area": "literature",
+  "evidence": [
+   {
+    "null": "the three published tables disagree, or disagree with the computation",
+    "scale": "four rates rho = 2^{-1..-4}, field p = 2^31 - 1, n = 2^20",
+    "verdict": "agree to 3-4 decimals; [FS25] Table 1 gives 0.47 / 0.72 / 0.86 / 0.93"
+   }
+  ],
+  "expr": "r_E = 0.4680 / 0.7225 / 0.8554 / 0.9252   at rho = 2^{-1..-4} over p = 2^31 - 1",
+  "holds_in": [
+   "G.prize",
+   "G.rate_half"
+  ],
+  "holds_when": "the alphabet is the BASE field. Confirmed three independent ways: by reproducing [ABF26] Table 9 to three decimals, by matching [FS25] Table 1 at all four rates, and by inverting [CGHLL26] Table 6's own log2(1 - r_E) column",
+  "kind": "EQUATION",
+  "payoff": "the number every delta* claim at rho = 1/2 is read against first; the methodology is settled, so the comparison cannot be waved away",
+  "provenance": [
+   {
+    "anchor": "`r_E = 0.4680 / 0.7225 /",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "r_E": "O.r_E",
+   "rho": {
+    "range": "(0,1)",
+    "role": "rate"
+   }
+  },
+  "verified_how": "[M] computed and cross-checked against three independent published tables; Case B agrees to 3-4 decimals with all three"
+ },
+ "M.lit.ethstark_security": {
+  "area": "literature",
+  "expr": "lambda >= min{zeta + R s, log2|K|} - 1      ([Sta21])",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "the reference documentation's own baseline, with conjectured security 1/|F| + rho^t and grinding. It is the baseline [BCHKS25] s8.3 beats",
+  "kind": "INEQUALITY",
+  "payoff": "the deployed baseline in the deployment's own units, so a comparison need not be reconstructed",
+  "provenance": [
+   {
+    "anchor": "and `λ ≥ min{ζ+Rs, log₂\\|K\\|}−1`",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "eps_star": "O.eps_star"
+  },
+  "verified_how": "[L] read from the entry"
+ },
+ "M.lit.gcxk25_sqrt_loss": {
+  "area": "literature",
+  "expr": "list-decodability  =>  MCA,  black-box, with a SQUARE-ROOT loss",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "the black-box conversion exists but loses a square root, which is exactly why it cannot deliver the list half for free",
+  "kind": "ASYMPTOTIC",
+  "payoff": "closes the cheapest hoped-for shortcut between the two Grand Challenges, with the reason",
+  "provenance": [
+   {
+    "anchor": "black-box, **with a square-root loss**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "delta_star.LD": "O.delta_star.LD",
+   "eps_mca": "O.eps_mca"
+  },
+  "verified_how": "[L] read from the entry"
+ },
+ "M.lit.generalized_singleton": {
+  "area": "literature",
+  "expr": "delta <= (l/(l+1)) (1 - rho)      ([ST20])",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "the generalized Singleton bound; attaining it carries an EXPONENTIAL-ALPHABET price, which is why it does not settle the prize's instance",
+  "kind": "INEQUALITY",
+  "payoff": "the list-decoding side's own ceiling, in the same coordinates as delta*_LD",
+  "provenance": [
+   {
+    "anchor": "the generalized Singleton bound `δ ≤ (ℓ/(ℓ+1))(1−ρ)`",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "delta_star.LD": "O.delta_star.LD",
+   "l": {
+    "range": "a positive integer",
+    "role": "list size"
+   },
+   "rho": {
+    "range": "(0,1)",
+    "role": "rate"
+   }
+  },
+  "verified_how": "[L] read from the entry"
+ },
+ "M.lit.grs_dual_multipliers": {
+  "area": "literature",
+  "expr": "the GRS dual's multipliers are 1/V_D'(x);   on mu_n this becomes x/n",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "textbook GRS duality. It identifies s2-3/4's lambda_i with the classical syndrome map's multipliers -- the same object, under a private name",
+  "kind": "IDENTITY",
+  "payoff": "converts an apparently new construction into a recognisable classical one, which is a stronger position for the paper, not a weaker one",
+  "provenance": [
+   {
+    "anchor": "The GRS dual's multipliers are `1/V_D'(x)`",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "code": "O.code",
+   "domain": "O.domain",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[L] read from the entry; the specialisation to mu_n is stated there"
+ },
+ "M.lit.hab25_list_bound": {
+  "area": "literature",
+  "expr": "|E| <= (l^7 / 3) (rho n)^2      ([Hab25] Thm 2)",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "QUADRATIC, and its own Remark 3 says so. The corpus's picture printed eps_mca <= O_rho(n/(eta^5 |F|)) crediting [Hab25; BCHKS25] jointly, which is a citation hazard: the radius is [Hab25]'s, the LINEAR error is [BCHKS25] Thm 1.5's",
+  "kind": "INEQUALITY",
+  "payoff": "splits a joint citation that would have been caught in review",
+  "provenance": [
+   {
+    "anchor": "(`|E| ≤ (ℓ⁷/3)(ρn)²`), and its Remark 3 says so",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "eps_mca": "O.eps_mca",
+   "l": {
+    "range": "a positive integer",
+    "role": "list parameter"
+   },
+   "rho": {
+    "range": "(0,1)",
+    "role": "rate"
+   }
+  },
+  "verified_how": "[L] read from the entry, against [Hab25] Thm 2 and its Remark 3"
+ },
+ "M.lit.ht_stride_dyadic": {
+  "area": "literature",
+  "expr": "Hartmann-Tzeng's stride condition gcd(c,n) < delta  reads  2^{v_2(c)} < delta   at n = 2^b",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n is a 2-power. The caveat is stated honestly: BCH / HT / Roos / van Lint-Wilson bound a CODE's distance from its ZERO SET, not an ERROR SET, so this is a structural echo of s3's shell grading, not an importable theorem",
+  "kind": "INEQUALITY",
+  "payoff": "names the shell grading in the stride variable, and marks precisely why the classical bound does not transfer",
+  "provenance": [
+   {
+    "anchor": "reads `2^{v₂(c)} < δ`",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "c": {
+    "range": "1 <= c < n",
+    "role": "stride"
+   },
+   "domain": "O.domain",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[L] read from the entry, with the non-transfer caveat carried"
+ },
+ "M.lit.kkh26_instantiation": {
+  "area": "literature",
+  "expr": "s = 256  lands on  n = 2^20, k = 2^19, delta* = 1/2  at gap 8192",
+  "holds_in": [
+   "G.prize",
+   "G.rate_half"
+  ],
+  "holds_when": "the nearest published neighbour of the attack half, at deployable parameters. Its arithmetic input is [TZ24] Cor 3.1 -- a short-interval PNT in arithmetic progressions, NOT a least-prime bound",
+  "kind": "EQUATION",
+  "payoff": "fixes exactly which instance the published counterexample reaches, so the remaining window is stated in numbers",
+  "provenance": [
+   {
+    "anchor": "`n = 2^20, k = 2^19, δ* = ½` at **gap 8192**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "delta_star": "O.delta_star",
+   "witness": "O.witness"
+  },
+  "verified_how": "[L] read from the entry; construction, Lemma 1, Remark 5 and Appendix A recorded"
+ },
+ "M.lit.low_density_threshold": {
+  "area": "literature",
+  "expr": "the low-density subset-sum threshold is 0.9408      ([CJLOSS92])",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "average-case, and at ternary density -- two caveats that must travel with it. Both scope rounds compare against this number and neither cites it",
+  "kind": "EQUATION",
+  "payoff": "supplies the citation two rounds were already implicitly using",
+  "provenance": [
+   {
+    "anchor": "the **0.9408** threshold both rounds compare against",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "eps_star": "O.eps_star"
+  },
+  "verified_how": "[L] read from the entry, with both caveats recorded"
+ },
+ "M.lit.qrom_cubic": {
+  "area": "literature",
+  "expr": "QROM soundness error  =  O(t^2 eps + t^3 / 2^lambda)      ([CMS19] Thm 8.6)",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "the first term is the halving the quantum round assumes; the SECOND is cubic and caps the PROVED guarantee near 85 bits at h = 256, against the round's 2^{h/2} GENERIC ATTACK figure. Both are correct about different things, and the cubic term shifts every row of the round's table equally",
+  "kind": "INEQUALITY",
+  "payoff": "the one substantive correction the quantum scope round needed, with the headline surviving it",
+  "provenance": [
+   {
+    "anchor": "[CMS19] Thm 8.6 gives `O(t²ε + t³/2^λ)`",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "eps_star": "O.eps_star",
+   "lambda": {
+    "range": "h = 256 in the round",
+    "role": "hash output bits"
+   },
+   "t": {
+    "range": "a positive integer",
+    "role": "quantum query budget"
+   }
+  },
+  "verified_how": "[L] read from the quantum ring entry, against [CMS19] Thm 8.6"
+ },
+ "M.lit.query_floor": {
+  "area": "literature",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lit.tensorswitch_query"
+   }
+  ],
+  "expr": "query complexity  =  Omega(lambda)   for constant-rate codes   ([BMMS25b])",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "'when proving proximity to constant-rate codes, one cannot construct IOPPs with query complexity better than O(lambda)'. A better delta improves the CONSTANT in lambda/(-log(1-delta)); it never removes the lambda",
+  "kind": "ASYMPTOTIC",
+  "payoff": "bounds honestly what the prize can buy -- and quoting the ceiling makes the claim more credible, not less",
+  "provenance": [
+   {
+    "anchor": "proving proximity to constant-rate codes, one cannot construct IOPPs with",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "delta_star": "O.delta_star",
+   "eps_star": "O.eps_star"
+  },
+  "verified_how": "[L] read from the entry, quoted verbatim"
+ },
+ "M.lit.smooth_is_fft_friendly": {
+  "area": "literature",
+  "expr": "\"smooth\" = \"FFT-friendly\";  the condition is literally  n | q - 1",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the decoding literature's own definition. In characteristic 2 the additive structure buys BOTH the additive FFT AND the subspace-polynomial counterexamples -- one mechanism, three consequences, which sharpens [CGHLL26] A.5's conjecture",
+  "kind": "EQUATION",
+  "payoff": "gives the smoothness hypothesis a published meaning, and explains why char 2 is where every counterexample lives",
+  "provenance": [
+   {
+    "anchor": "the condition is literally `n \\| q−1`",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "domain": "O.domain",
+   "q": {
+    "range": "a prime power",
+    "role": "alphabet size"
+   }
+  },
+  "verified_how": "[L] read from the entry"
+ },
+ "M.lit.stwo_bits_per_query": {
+  "area": "literature",
+  "evidence": [
+   {
+    "null": "the refutations cost deployments nothing",
+    "scale": "the deployed S-two parameters",
+    "verdict": "9-17% per query, and about 2x in proof size at the extremes"
+   }
+  ],
+  "expr": "0.83 beta - 0.91 beta bits per query, where the legacy conjectures priced FRI at beta",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "the deployed cost of [CS25] + [KKH26], stated by the vendor: the Elias ceiling plus exponential list growth degrade the price, and the gap between proven-Johnson and conjectured-Elias security is roughly 2x in proof size",
+  "kind": "EQUATION",
+  "payoff": "the commercial value of the Grand Challenges, stated by the party that pays it",
+  "provenance": [
+   {
+    "anchor": "degrade this to **`0.83β–0.91β`**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "eps_star": "O.eps_star",
+   "r_E": "O.r_E"
+  },
+  "verified_how": "[M] the vendor's own figure, [CGHLL26] p.46"
+ },
+ "M.lit.tensorswitch_query": {
+  "area": "literature",
+  "expr": "query complexity  =  lambda / (-log(1 - delta^2))      (TensorSwitch)",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "the best published answer to 'what is a larger delta worth?'. TensorSwitch's main theorem is stated FOR ANY linear code with rate rho, list decoding and correlated agreement up to delta -- so it is exposed by hypothesis, the third exposure tier",
+  "kind": "EQUATION",
+  "payoff": "converts a radius improvement into a query count, which is the unit the demand side actually pays in",
+  "provenance": [
+   {
+    "anchor": "**TensorSwitch's `λ/(−log(1−δ²))`**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "delta_star": "O.delta_star",
+   "eps_star": "O.eps_star"
+  },
+  "verified_how": "[L] read from the commitment-layer entry"
+ }
+}

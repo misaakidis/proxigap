@@ -167,6 +167,10 @@
   "gloss": "anticoncentration read as flatness of a characteristic function; at x = 1/2 the inequality is an identity",
   "name": "Esseen / inverse Littlewood-Offord"
  },
+ "C.exposure_tier": {
+  "gloss": "which deployed proof systems actually depend on a past-Johnson proximity statement: none, via a conjecture with a published price, or by hypothesis. The tiers are NOT closed under composition -- code-switching decouples the encoding code from the proximity code",
+  "name": "exposure tiers of deployed systems"
+ },
  "C.f9_leaf_collapse": {
   "gloss": "1 + iota^b is in mu_8 for odd b, so mod 3 a two-point leaf sums to a root of unity and a doubled leaf contributes one root of unity and one label bit; turns the Teichmuller condition into a mod-3 counting statement on the 3-fold sumset of the leaf set",
   "name": "the F9 leaf collapse"
@@ -178,6 +182,10 @@
  "C.fermat_quotient": {
   "gloss": "the depth ladder is the digit stream of the Fermat quotient at 3, with the sub-conductor rungs sign-blind -- and the same Fermat-quotient layer carries the characteristic-zero rigidity, so one object serves both the per-prime and the integral sides",
   "name": "the Fermat quotient as the ladder"
+ },
+ "C.fiat_shamir": {
+  "gloss": "where an IOP becomes an argument: BCS, state restoration, round-by-round error. Carries its own break ([KRS25], GKR+MLPCS) and its own defences, and is the layer at which every eps_pg / eps_ca / eps_mca is finally cashed into bits",
+  "name": "the Fiat-Shamir / transform layer"
  },
  "C.fold": {
   "gloss": "pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is also the q-adic tree",
@@ -279,9 +287,17 @@
   "gloss": "the point at which the zeros of a partition function pinch the real axis and a sign structure disappears",
   "name": "Lee-Yang transition"
  },
+ "C.list_decoding": {
+  "gloss": "the radius beyond which a ball holds many codewords. The capacity transition is a LIST-SIZE transition, not a possibility one -- which is what [KKH26], [DG25] and [CS25] actually prove -- and every known generator analysis is capped by it ([BCGM25] s1)",
+  "name": "list decoding and the list-size transition"
+ },
  "C.littlewood_offord": {
   "gloss": "bounding how much mass a signed sum can put on one value; safety read as anticoncentration rather than as counting",
   "name": "Littlewood-Offord / anticoncentration"
+ },
+ "C.local_property": {
+  "gloss": "[LMS25]'s b-local profiles reduce a random ENSEMBLE's behaviour to a finite optimisation. Proximity gaps and correlated agreement are not local properties ([YZ26] s1.1), so each paper builds its own bridge -- and the durable obstruction is the single-code/ensemble axis, not the technical clause [GG25] s5 raised and s6 retracted",
+  "name": "local properties and the ensemble-vs-single-code axis"
  },
  "C.lucas": {
   "gloss": "C(m,j) is odd exactly when bits(j) are a submask of bits(m)",
@@ -366,6 +382,10 @@
  "C.power_map": {
   "gloss": "the fold read dynamically: a full shift, lossless, with no attractor -- the opposite of a dissipative system",
   "name": "the fold as a power map"
+ },
+ "C.prime_selection": {
+  "gloss": "Dirichlet, Linnik, Ingham, Thorner-Zaman: theorems that place a prime in a short interval or a residue class. BOTH refutations of the capacity conjecture are powered by one -- [KKH26] by TZ24 Cor 3.1, [DG25] Lemma 4.3 by Ingham -- which makes prime distribution a load-bearing input to the attack side, not a technicality",
+  "name": "prime distribution as an attack input"
  },
  "C.proof_complexity": {
   "gloss": "lower bounds saying a proof SYSTEM cannot express a statement -- distinct from a route being merely hard",
@@ -530,6 +550,10 @@
  "C.two_horn_budget": {
   "gloss": "the operative budget is IMAGE-level, not family-level: the family excess grows about 3.2 bits per doubling while the image excess stays flat, so a bound on the kernel alone cannot close it and the fibre side is the other required half",
   "name": "the two-horn budget"
+ },
+ "C.two_monomial_witness": {
+  "gloss": "the field's shared counterexample template: two monomials whose exponent gap is the fold or coset size, with the certificate read off the first non-leading coefficient of a vanishing polynomial. Six constructions share it; only the arithmetic input differs",
+  "name": "the two-monomial witness pair"
  },
  "C.ultrametric": {
   "gloss": "|x+y| = max(|x|,|y|) unless the minimum is attained twice, so only differences inform and the only conclusion available is a tie",

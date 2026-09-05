@@ -434,6 +434,24 @@
   ],
   "settled_by": "a proof, or a counterexample at n = 64"
  },
+ "Q.s9_rate_independence": {
+  "about": [
+   "O.delta_star",
+   "M.lit.cs25_entropy_ceiling",
+   "M.lit.dg25_deficit"
+  ],
+  "as_of": "2026-08-26",
+  "asks": "s9's deficit a*/n ~ H/A is RATE-INDEPENDENT; [CS25] Claim 1 and [DG25] eq. (3) are not. Is the rate-independence a feature of the mechanism (the census is a domain quantity, so it should not see the rate) or a symptom that s9 is computing a different quantity from the two competitors?",
+  "provenance": [
+   {
+    "anchor": "*rate-independent*; two of the three competitors are not",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "why_it_matters": "the three forms are tabulated side by side in TABLE_1 and will be compared by a referee; a one-sentence answer either way is worth more than the table"
+ },
  "Q.safety_j": {
   "about": [
    "O.safety",

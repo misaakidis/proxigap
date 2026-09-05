@@ -41,6 +41,41 @@
   "verified_how": "the session's own synthesis, and R327's audit of what it returned",
   "why_closed": "TRUE and worth having run -- the cost curve is measured, not impressionistic -- but it leads nowhere for the prize. Cite it to stop the question being re-opened; do not build on it."
  },
+ "K.quantum.grover_is_a_ceiling_not_a_floor": {
+  "concepts": [
+   "C.fiat_shamir"
+  ],
+  "domains": [
+   "D.quantum"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.quantum_security_ring"
+   },
+   {
+    "kind": "about",
+    "to": "M.lit.qrom_cubic"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "payoff": "removes a quantifier error that would have overstated a security floor",
+  "provenance": [
+   {
+    "anchor": "**Grover is a ceiling on a structured problem, never a floor.**",
+    "commit": "0f40e9f",
+    "date": "2026-08-26",
+    "file": "refs/lit/README.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Grover is a ceiling on a structured problem, never a floor: [BBBV97]'s Omega(sqrt N) optimality holds only for UNSTRUCTURED search. So 'both routes halve' should read 'both GENERIC routes halve', which is precisely why the algebraic Fiat-Shamir round matters.",
+  "status": "PROVED",
+  "verified_how": "[L] read at source in the quantum ring entry"
+ },
  "K.quantum.soundness_is_emptiness_so_no_find_hardness": {
   "concepts": [
    "C.zero_quantum_discount",

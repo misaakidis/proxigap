@@ -3048,6 +3048,193 @@ phase  <=>  (1+q)^h divides Etilde_3;   and then spread >= h, diameter >= h/3, w
 - verified: [T]
 - `c426586` SAFETY.md
 
+### `M.lit.aggz25_linear_alphabet`
+
+```
+q >= n + k * 2^{10 L / eps}      ([AGGZ25])
+```
+- INEQUALITY, THM
+- holds when: random RS reaches capacity with a LINEAR alphabet at this size -- the load-bearing evidence under S-two Conjecture 1, and still a random-domain statement
+- regimes: G.general
+- verified: [L] read from the entry
+- `0f40e9f` refs/lit/README.md
+
+### `M.lit.cs25_entropy_ceiling`
+
+```
+n - f - k <= n / log2 q      ([CS25] Cor 1)
+```
+- INEQUALITY, THM
+- holds when: a published ceiling stated in THE_PROOF's OWN coordinate a*, so it is directly comparable and will be the first thing a referee checks s9 against
+- regimes: G.general
+- verified: [L] read from the entry; Crites-Stewart Cor 1, recorded with its coordinate identified
+- `0f40e9f` refs/lit/README.md
+
+### `M.lit.dg25_deficit`
+
+```
+deficit/n  ~  rho * log2(e/rho) / log2 q      ([DG25] eq. (3))
+```
+- ASYMPTOTIC, THM
+- holds when: a competing closed form for the deficit. Unlike s9's a*/n ~ H/A it is RATE-DEPENDENT, and that difference is visible at a glance
+- regimes: G.general
+- verified: [L] read from the entry; [DG25] eq. (3)
+- `0f40e9f` refs/lit/README.md
+
+### `M.lit.elias_ceiling_values`
+
+```
+r_E = 0.4680 / 0.7225 / 0.8554 / 0.9252   at rho = 2^{-1..-4} over p = 2^31 - 1
+```
+- EQUATION, MEASURED
+- holds when: the alphabet is the BASE field. Confirmed three independent ways: by reproducing [ABF26] Table 9 to three decimals, by matching [FS25] Table 1 at all four rates, and by inverting [CGHLL26] Table 6's own log2(1 - r_E) column
+- regimes: G.prize, G.rate_half
+- verified: [M] computed and cross-checked against three independent published tables; Case B agrees to 3-4 decimals with all three
+- `0f40e9f` refs/lit/README.md
+
+### `M.lit.ethstark_security`
+
+```
+lambda >= min{zeta + R s, log2|K|} - 1      ([Sta21])
+```
+- INEQUALITY, THM
+- holds when: the reference documentation's own baseline, with conjectured security 1/|F| + rho^t and grinding. It is the baseline [BCHKS25] s8.3 beats
+- regimes: G.general
+- verified: [L] read from the entry
+- `0f40e9f` refs/lit/README.md
+
+### `M.lit.gcxk25_sqrt_loss`
+
+```
+list-decodability  =>  MCA,  black-box, with a SQUARE-ROOT loss
+```
+- ASYMPTOTIC, THM
+- holds when: the black-box conversion exists but loses a square root, which is exactly why it cannot deliver the list half for free
+- regimes: G.general
+- verified: [L] read from the entry
+- `0f40e9f` refs/lit/README.md
+
+### `M.lit.generalized_singleton`
+
+```
+delta <= (l/(l+1)) (1 - rho)      ([ST20])
+```
+- INEQUALITY, THM
+- holds when: the generalized Singleton bound; attaining it carries an EXPONENTIAL-ALPHABET price, which is why it does not settle the prize's instance
+- regimes: G.general
+- verified: [L] read from the entry
+- `0f40e9f` refs/lit/README.md
+
+### `M.lit.grs_dual_multipliers`
+
+```
+the GRS dual's multipliers are 1/V_D'(x);   on mu_n this becomes x/n
+```
+- IDENTITY, THM
+- holds when: textbook GRS duality. It identifies s2-3/4's lambda_i with the classical syndrome map's multipliers -- the same object, under a private name
+- regimes: G.smooth
+- verified: [L] read from the entry; the specialisation to mu_n is stated there
+- `0f40e9f` refs/lit/README.md
+
+### `M.lit.hab25_list_bound`
+
+```
+|E| <= (l^7 / 3) (rho n)^2      ([Hab25] Thm 2)
+```
+- INEQUALITY, THM
+- holds when: QUADRATIC, and its own Remark 3 says so. The corpus's picture printed eps_mca <= O_rho(n/(eta^5 |F|)) crediting [Hab25; BCHKS25] jointly, which is a citation hazard: the radius is [Hab25]'s, the LINEAR error is [BCHKS25] Thm 1.5's
+- regimes: G.general
+- verified: [L] read from the entry, against [Hab25] Thm 2 and its Remark 3
+- `0f40e9f` refs/lit/README.md
+
+### `M.lit.ht_stride_dyadic`
+
+```
+Hartmann-Tzeng's stride condition gcd(c,n) < delta  reads  2^{v_2(c)} < delta   at n = 2^b
+```
+- INEQUALITY, THM
+- holds when: n is a 2-power. The caveat is stated honestly: BCH / HT / Roos / van Lint-Wilson bound a CODE's distance from its ZERO SET, not an ERROR SET, so this is a structural echo of s3's shell grading, not an importable theorem
+- regimes: G.smooth
+- verified: [L] read from the entry, with the non-transfer caveat carried
+- `0f40e9f` refs/lit/README.md
+
+### `M.lit.kkh26_instantiation`
+
+```
+s = 256  lands on  n = 2^20, k = 2^19, delta* = 1/2  at gap 8192
+```
+- EQUATION, THM
+- holds when: the nearest published neighbour of the attack half, at deployable parameters. Its arithmetic input is [TZ24] Cor 3.1 -- a short-interval PNT in arithmetic progressions, NOT a least-prime bound
+- regimes: G.prize, G.rate_half
+- verified: [L] read from the entry; construction, Lemma 1, Remark 5 and Appendix A recorded
+- `0f40e9f` refs/lit/README.md
+
+### `M.lit.low_density_threshold`
+
+```
+the low-density subset-sum threshold is 0.9408      ([CJLOSS92])
+```
+- EQUATION, THM
+- holds when: average-case, and at ternary density -- two caveats that must travel with it. Both scope rounds compare against this number and neither cites it
+- regimes: G.general
+- verified: [L] read from the entry, with both caveats recorded
+- `0f40e9f` refs/lit/README.md
+
+### `M.lit.qrom_cubic`
+
+```
+QROM soundness error  =  O(t^2 eps + t^3 / 2^lambda)      ([CMS19] Thm 8.6)
+```
+- INEQUALITY, THM
+- holds when: the first term is the halving the quantum round assumes; the SECOND is cubic and caps the PROVED guarantee near 85 bits at h = 256, against the round's 2^{h/2} GENERIC ATTACK figure. Both are correct about different things, and the cubic term shifts every row of the round's table equally
+- regimes: G.general
+- verified: [L] read from the quantum ring entry, against [CMS19] Thm 8.6
+- `0f40e9f` refs/lit/README.md
+
+### `M.lit.query_floor`
+
+```
+query complexity  =  Omega(lambda)   for constant-rate codes   ([BMMS25b])
+```
+- ASYMPTOTIC, THM
+- holds when: 'when proving proximity to constant-rate codes, one cannot construct IOPPs with query complexity better than O(lambda)'. A better delta improves the CONSTANT in lambda/(-log(1-delta)); it never removes the lambda
+- regimes: G.general
+- verified: [L] read from the entry, quoted verbatim
+- `0f40e9f` refs/lit/README.md
+
+### `M.lit.smooth_is_fft_friendly`
+
+```
+"smooth" = "FFT-friendly";  the condition is literally  n | q - 1
+```
+- EQUATION, THM
+- holds when: the decoding literature's own definition. In characteristic 2 the additive structure buys BOTH the additive FFT AND the subspace-polynomial counterexamples -- one mechanism, three consequences, which sharpens [CGHLL26] A.5's conjecture
+- regimes: G.smooth
+- verified: [L] read from the entry
+- `0f40e9f` refs/lit/README.md
+
+### `M.lit.stwo_bits_per_query`
+
+```
+0.83 beta - 0.91 beta bits per query, where the legacy conjectures priced FRI at beta
+```
+- EQUATION, MEASURED
+- holds when: the deployed cost of [CS25] + [KKH26], stated by the vendor: the Elias ceiling plus exponential list growth degrade the price, and the gap between proven-Johnson and conjectured-Elias security is roughly 2x in proof size
+- regimes: G.prize
+- verified: [M] the vendor's own figure, [CGHLL26] p.46
+- `0f40e9f` refs/lit/README.md
+
+### `M.lit.tensorswitch_query`
+
+```
+query complexity  =  lambda / (-log(1 - delta^2))      (TensorSwitch)
+```
+- EQUATION, THM
+- holds when: the best published answer to 'what is a larger delta worth?'. TensorSwitch's main theorem is stated FOR ANY linear code with rate rho, list decoding and correlated agreement up to delta -- so it is exposed by hypothesis, the third exposure tier
+- regimes: G.general
+- verified: [L] read from the commitment-layer entry
+- `0f40e9f` refs/lit/README.md
+
 ### `M.localization_theorem`
 
 ```
