@@ -1037,6 +1037,13 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The chain in closed form, necessary and sufficient (O026 §109) `[P]`:** the syndromes are windows of the high
+  coefficients against the records (`s_j = [X^{t+a−1−j}](V_T F_c)`), the close set is an arrangement of codimension-`a`
+  record subspaces `W_T`, `|\mathrm{Bad}(ℓ)| = \#\text{pierced}/⟨\text{fibre}⟩`, and the coordinate line is the staircase.
+  `δ^*` is the answer iff `\max_ℓ N_{a^*} ≤ 2^A` and `\max_ℓ N_{a^*−1} > 2^A`; all but O2 is in hand, and O2 is the
+  gapped-multiple counting theorem (§99 with a multiplier). Two-term lines do not beat the monomial line at small parameters.
+  Harness `experiments/o026cs_o2_closed_form.py`.
+
 - **The prize modulo one hypothesis (O026 §108) `[P as marked]`:** `CHAIN_PAPER.md` Theorem B (`δ^* = 1 − ρ − a^*/n` at
   `(256, ½, ≈255, 128)`) needed the collision law and cleanness at the named prime; the former is superseded by the SAFETY
   statement, now ℤ-safety(3). Left: no ternary vector of weight `≤ 64` in `𝔭 = (p, ζ_{256} − g)` at an admissible prime
