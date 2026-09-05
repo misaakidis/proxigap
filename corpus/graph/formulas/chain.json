@@ -1,0 +1,108 @@
+{
+ "M.K2_family_decay": {
+  "area": "chain",
+  "expr": "the family-level weight law: stratum profile decays in t      [FALSE]   measured at n = 32:  11440, 70560, 299648, 280960, 41728, 11776, 7168 -- PEAK AT t = 2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "measured exhaustively; there is no decay through t = 3",
+  "killed_by": "c426586",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "Family-level K2 is dead",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "MEASURED",
+  "symbols": {
+   "O_family": "O.family",
+   "T": "O.T"
+  },
+  "verified_how": "measured exhaustively at n = 32 with the full profile recorded",
+  "why_closed": "family-level decay is dead: the profile peaks at t = 2 rather than decaying. The originally measured law can only ever have been an IMAGE-level statement, which is the fibre law's subject"
+ },
+ "M.collision_law": {
+  "area": "chain",
+  "expr": "the fold-hash is COLLISION-RESISTANT MODULO ITS OWN SYMMETRIES",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "a configuration is its Merkle tree of carry words; measured EXACT at the deepest strata -- every class rotation-closed, and the fibre exactly 8 from t >= 5",
+  "kind": "EQUATION",
+  "payoff": "unifies the kernel law and the fibre law into ONE statement about a hash, which contracts the open set to two items",
+  "provenance": [
+   {
+    "anchor": "the fold-hash is collision-resistant modulo its own symmetries",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "O_family": "O.family",
+   "T": "O.T"
+  },
+  "verified_how": "[M] exact at the deepest strata; the dichotomy is [P+M] sharp in both directions with no dihedral collisions"
+ },
+ "M.fibre_collapse": {
+  "area": "chain",
+  "expr": "per-stratum image collapse: about 86x at t = 2, about 62x at t = 3, and EXACTLY about 8 for t >= 4;  stratum 0 holds only about 13% of the total image",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "family excess grows about +3.2 bits per doubling (7x to 63x) while IMAGE excess stays flat",
+  "kind": "EQUATION",
+  "payoff": "so THE BUDGET CANNOT CLOSE ON THE KERNEL LAW ALONE -- the fibre side is not an optimisation but a required second half",
+  "provenance": [
+   {
+    "anchor": "per-stratum collapse ~86× (t=2), ~62× (t=3), exactly ≈8 (t≥4)",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "O_family": "O.family",
+   "T": "O.T"
+  },
+  "verified_how": "measured at n = 32, exhaustive"
+ },
+ "M.kernel_functional_law": {
+  "area": "chain",
+  "expr": "a kernel support B is exactly a SMALLER-GRADE FAMILY DEGENERACY, so the kernel law is RENORMALIZATION-CLOSED",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the Block-2 generators are moves, the horizon kernel always contains the universal global -1, and the base cases are proved at the first two strata",
+  "kind": "EQUATION",
+  "payoff": "makes the open question self-similar, so the remaining obstacle is bookkeeping across depths rather than a new mechanism at each",
+  "provenance": [
+   {
+    "anchor": "DEGENERACY — the law is renormalization-closed",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "O_family": "O.family",
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[P] at the first two strata; the general induction's depth bookkeeping is the single named obstacle"
+ }
+}

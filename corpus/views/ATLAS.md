@@ -206,6 +206,7 @@
 |---|---|---|---|
 | M.E3_mod4 | E_3 = E_1 E_2 + E_1^3 + 3 P_3   mod 4 | DERIV | LIVE |
 | M.E_and_N_laws | gamma(a)_e * N = P^2 gamma'(P) + w' N_A + w'^2 Q^2 gamma'(Q) + w'(P+Q) c'(Q);   gamma(a)_o * N = c'(N_A) + c'(Q) c'(a') + w' a' sigma_3'(Q);   hence  v'(gamma(a)_o) >= v'(a'a'') + 1 | PROVED | LIVE |
+| M.K2_family_decay | the family-level weight law: stratum profile decays in t      [FALSE]   measured at n = 32:  11440, 70560, 299648, 280960, 41728, 11776, 7168 -- PEAK AT t = 2 | MEASURED | REFUTED |
 | M.L1_law | m <= min(v(e_2(A)), v(e_2(B))) + 2      [FALSE for t >= 4] | MEASURED | REFUTED |
 | M.L1_shallow | L1 holds for t <= 3:   m <= min(v(e_2(A)), v(e_2(B))) + 2 | PROVED | LIVE |
 | M.L2_theorem | v(e_2(A)) <= H/2 - 4   for odd pair-free \\|A\\| >= 3,   with equality iff A = point \\| full section of the opposite class | PROVED | LIVE |
@@ -240,6 +241,7 @@
 | M.chirality_invisible_mod2 | the tripling flow is ACHIRAL and its orbits are chiral-paired except in the deepest two shells;   conjugation acts trivially on every gap coordinate, so chirality is invisible mod 2 | THM | LIVE |
 | M.circle_records | for a union of full circles G:   e_3(G) = e_1(G) = sum_r x^r w^{h-6},   e_2(G) = sum_r x^{2r} w^{h-12};   G \\| C is phase  <=>  e_3(C) + g*(e_2(C) + 1) + E*c_1 = 0 | PROVED | LIVE |
 | M.coinvariant_theorem | coker(sigma_3 - 1) = F_2[C_2]^{+(kappa-2)}  +  F_2^{+3}   as antipode-modules;   dimension 2 kappa - 1 | DERIV | LIVE |
+| M.collision_law | the fold-hash is COLLISION-RESISTANT MODULO ITS OWN SYMMETRIES | MEASURED | LIVE |
 | M.collision_locus | L(S) = { m with an overlapping representation from the zeta support } | DERIV | LIVE |
 | M.commas_birth | at conductor 4 the antipode IS in the sampler's group (-1 = 3), so there is NO free bit;  at conductor 8 the comma opens (-1 = 7 is not in {1,3}):  THE FREE BIT IS BORN AT CONDUCTOR 8 | DERIV | LIVE |
 | M.complement_dual | e_3(Z/h minus M) = e_3(M) + m^3 + m_0 w^{h-2} + (1 + m_0 + m_1 + C(\\|M\\|,2)) w^{h-1} | PROVED | LIVE |
@@ -280,6 +282,7 @@
 | M.exit_theorem | every phase member has a fold level j >= 1 with fold^j(F) not in L_j | CONJ | SUPERSEDED |
 | M.exit_theorem_boolean | safety(3)  <=>  for every shadow SET with C_0 = 0 mod 2:  [C_0/2] avoids the mod-2 column span | DERIV | LIVE |
 | M.fiber_law | Psi is F_2-linear in d, so the member lifts over a coarse multiset state form EMPTY OR A COSET;   \\|census(16)\\| = 40 = 24 + 4*4 | THM | LIVE |
+| M.fibre_collapse | per-stratum image collapse: about 86x at t = 2, about 62x at t = 3, and EXACTLY about 8 for t >= 4;  stratum 0 holds only about 13% of the total image | MEASURED | LIVE |
 | M.first_fold_exit | fold(F) not in im A_{h/2}(pi S)  on every phase member  -- ONE fold, closed-form image;   the 16/64/576 spectrum is the PERSISTENCE depth (exits form intervals from the first fold) | MEASURED | LIVE |
 | M.flatness_bound | \\|\\|e_1(T)\\|\\|_infty^2 <= 3\\|T\\| + 2,   on any exact zero | PROVED | LIVE |
 | M.flatness_condition | S collides  <=>  its MISSING SET has parity-flat triple sums;   restated on the missing set, e_3(M) = e_1(M)^3 + pi*Z, whose right side sits at the SOCLE -- a rigid target | DERIV | LIVE |
@@ -316,6 +319,7 @@
 | M.isometry_invariance | darkness is invariant under the full isometry group Z/h semidirect (Z/h)^x;   t(aS) + sigma_a(t(S)) in im A(aS)  and  t(S+r) + rho_{3r}(t(S)) in im A(S+r);   so S is dark <=> aS + r is dark | MEASURED | LIVE |
 | M.isometry_isogeny | CUBING (the sampler) is a ruler-ISOMETRY: v(g^3 - g'^3) = v(g - g');   SQUARING (the fold) is the 2:1 ISOGENY that halves the ruler | DERIV | LIVE |
 | M.joint_certificate_theorem | augmenting the absorption with occupied-shadow, the transpose kernel is { (mu, nu) : nu in ker Theta_Y^T, (Psi_Y^T mu + Ccal^T nu)\\|_{occ(Y)} = 0 } -- the pair-certificate equation RELAXED OFF-SUPPORT | THM | LIVE |
+| M.kernel_functional_law | a kernel support B is exactly a SMALLER-GRADE FAMILY DEGENERACY, so the kernel law is RENORMALIZATION-CLOSED | DERIV | LIVE |
 | M.kernel_window | the kernel classes are exactly  rho = 3*beta  mod 2^a  -- the ternary shadow of the ball at its own scale | THM | LIVE |
 | M.kill_closed_form | Ecal = a*(gamma(a) + E_2),   Ocal = b*(y*gamma(b) + E_2),   v(e3bar(T)) = min( 2*v(Ecal + Ocal),  2*v(Ocal) + 1 );   darkness = E_2 matching BOTH spine defects, one twisted by y | PROVED | LIVE |
 | M.kill_depth | kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  so  d*(S) = max_b kd(b) = max{d : t in im A + (z^d)} | PROVED | LIVE |
@@ -570,6 +574,12 @@
 - **of** ['F', 'n', 'kappa'] → a linear code of rate rho = kappa/n
 - definition: `FORMAL` at `bfc20210`
 
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.coding.the_vacuity_theorems_are_theorems | The pigeonhole is PROVABLY vacuous and overlap counting provably vacuous at every rate, and these are stated as theorems rather than as apologies -- so the result is not a repackaged triviality and the open items are the only inputs the chain cannot supply itself. | PROVED | LIVE |
+
 ## `O.condensate` — the condensate (the z = 0 stratum)
 
 - **of** ['n', 's'] → the coset count that realises Lambda_max
@@ -755,6 +765,7 @@
 
 | id | statement | status | standing |
 |---|---|---|---|
+| K.coding.every_domain_axiom_is_load_bearing | Each domain axiom breaks a NAMED step if dropped -- the sparse domain, the 2-power size, and the rate relation -- so the hypotheses are load-bearing individually rather than as a package. | DERIV | LIVE |
 | K.cyclotomic.angular_is_galois_radial_is_fold | The domain offers two independent directions: angular is Galois, radial is the fold. That is why folding can never reach what only Galois sees, and it is the structural reason the two halves need different tools. | PROVED | LIVE |
 | K.cyclotomic.coarse_statistics_blind | Any coarse-resolution statistic is measuring a single point: densities, averages, equidistribution and second moments all return the same answer regardless of input. This is the arithmetic cause of the coding-theoretic vacuity. | DERIV | LIVE |
 | K.cyclotomic.domain_is_one_point | Modulo q, every point of the domain equals 1: the domain is one point of multiplicity n. Everything the domain knows lives in the digits above. | PROVED | LIVE |
@@ -827,6 +838,7 @@
 | M.integer_moment_law | escape_k = floor(P_k / 2) + P_{h+k} + L_k,   P_j = sum_{triples} C(t_1 + t_2 + t_3, j) | PROVED | LIVE |
 | M.interpolation_identity | g_k(T) = sum_i k_i u_i prod_{j != i} (T - u_j),   with g_k(u_i) = k_i u_i f'(u_i)   and coefficient ladder  [T^{n-1-j}] g_k = +- sum_i k_i u_i e_j(u minus i) | DERIV | LIVE |
 | M.inverse_set_identity | e_{m-i}(T) = e_m(T) * e_i(T^{-1}) | PROVED | LIVE |
+| M.kernel_functional_law | a kernel support B is exactly a SMALLER-GRADE FAMILY DEGENERACY, so the kernel law is RENORMALIZATION-CLOSED | DERIV | LIVE |
 | M.kill_closed_form | Ecal = a*(gamma(a) + E_2),   Ocal = b*(y*gamma(b) + E_2),   v(e3bar(T)) = min( 2*v(Ecal + Ocal),  2*v(Ocal) + 1 );   darkness = E_2 matching BOTH spine defects, one twisted by y | PROVED | LIVE |
 | M.kill_depth | kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  so  d*(S) = max_b kd(b) = max{d : t in im A + (z^d)} | PROVED | LIVE |
 | M.kill_equation | dark  <=>  Z^h ebar_3(T) = 0  AND  Z^h P(T) = 0  at the doubled conductor, with P = sum_s C(M_s, 2) Y^s | DERIV | LIVE |
@@ -1020,9 +1032,13 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.K2_family_decay | the family-level weight law: stratum profile decays in t      [FALSE]   measured at n = 32:  11440, 70560, 299648, 280960, 41728, 11776, 7168 -- PEAK AT t = 2 | MEASURED | REFUTED |
 | M.census_map | #{bad gamma} = \\|Phi(F_j)\\|, Phi(T) = (-1)^j e_{j+1}(T) | PROVED | LIVE |
+| M.collision_law | the fold-hash is COLLISION-RESISTANT MODULO ITS OWN SYMMETRIES | MEASURED | LIVE |
 | M.crystal_fiber_pure | the Phi-fibre of the crystal is pure, unconditionally | PROVED | LIVE |
 | M.even_pencils_empty | F_j = empty set for every even j | PROVED | LIVE |
+| M.fibre_collapse | per-stratum image collapse: about 86x at t = 2, about 62x at t = 3, and EXACTLY about 8 for t >= 4;  stratum 0 holds only about 13% of the total image | MEASURED | LIVE |
+| M.kernel_functional_law | a kernel support B is exactly a SMALLER-GRADE FAMILY DEGENERACY, so the kernel law is RENORMALIZATION-CLOSED | DERIV | LIVE |
 | M.keystone_bound | \\|F_j\\| <= sum_{C horizon} 2^{\\|A(C)\\| - rho(C)} | DERIV | LIVE |
 | M.larsen_SL2 | the finite branch of Larsen is excluded, so G_geom(F_j) >= SL_2 | PROVED | LIVE |
 | M.pinned_count | \\|F_j\\| = C(n/2, n/4 - 1) for j = 1 mod 4 | MEASURED | LIVE |
@@ -1033,6 +1049,7 @@
 | id | statement | status | standing |
 |---|---|---|---|
 | K.coding.cylinder_gravity_taxonomy_dissolved | The window / cylinder / gravity / sporadic taxonomy built across rounds 390-400, together with the codeword-routing detour and its per-codeword constants, was dissolved rather than completed. | DERIV | REFUTED |
+| K.coding.the_budget_cannot_close_on_the_kernel_alone | The budget cannot close on the kernel law alone: family excess grows about 3.2 bits per doubling while image excess stays flat, so the per-stratum image bound is a required second half rather than an optimisation. | MEASURED | LIVE |
 | K.combinatorics.cell_paired_is_the_kernel | Cell-paired configurations satisfy the entire odd family automatically at every rung, so they are the trivial de-cohering solutions. Pair-free support is exactly the removal of this kernel — the hypothesis is structural, not a convenience. | PROVED | LIVE |
 | K.combinatorics.pinned_converse_falls_in_pieces | The j = 1 mod 4 converse does not fall whole, it falls in pieces: reciprocity pairs the pencils j <-> m-j as sets and halves the open cases, and a = 2 is then impossible at every pinned pencil. | PROVED | LIVE |
 | K.combinatorics.trichotomy | The pencils split three ways: half dead (j even, family empty), a quarter pinned (j = 1 mod 4, family exactly the torsion locus), a quarter free (j = 3 mod 4). The capacity is decided in the free quarter. | MEASURED | LIVE |
@@ -1255,6 +1272,7 @@
 
 | id | statement | status | standing |
 |---|---|---|---|
+| K.coding.one_lemma_one_dictionary_one_map_one_integer | The chain is cohesive by construction: one lemma drives every reduction including the digit calculus, one dictionary turns certification into symmetric functions, one map drives every descent and is derived rather than posited, and one integer is four things at once. | DERIV | LIVE |
 | K.coding.one_rung_suffices | Safety propagates upward from a single rung, so the safety half needs exactly one grid point and every deeper radius is free. The prize reduces to two integers: eps(129) > 2^-128 is done, eps(130) <= 2^-128 is the one remaining grid point. | THM | LIVE |
 | K.coding.rung_is_the_height_of_cell_closure | The rung ladder IS the ultrametric tree: the rung is the height of cell-closure and equally the sparsity depth of the syndrome subspace, and the list problem needs one level deeper than MCA. | PROVED | LIVE |
 

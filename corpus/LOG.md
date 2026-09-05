@@ -2900,3 +2900,66 @@ path. Telling the next reader what they may skip is rarer than telling them what
 to read.
 
 **Batch bound:** commits — 25, the ceiling.
+
+---
+
+# BATCH 41 — gap backfill 21/29: the R lane's spine
+
+*25 commits. Source: `CHAIN.md` @ `c426586` — Part D and the audit. The file is
+touched by **125 commits inside the gap**, so the HEAD blob is gap material, not
+inherited.*
+
+4 formulas, 3 steps, 4 claims, 3 concepts, **4 questions**, 1 refutation.
+
+## The open list, as questions with what would settle them
+
+`Q.K1_kernel_law` — is every kernel vector a symmetry? Classically **Prouhet
+rigidity on 2-power domains**, with ties as Prouhet–Tarry–Escott pairs. Settled by
+the depth bookkeeping of the renormalization induction, whose skeleton exists and
+whose composition is what remains. `Q.K6_fibre_law`, `Q.K3_cleanness` (with the
+fence that *no averaging over primes may be used* — a density argument is barred,
+not merely weak).
+
+## Why the budget needs both halves
+
+`M.K2_family_decay` is `REFUTED`: the family stratum profile does not decay, it
+**peaks at `t = 2`** (11440, 70560, 299648, 280960, 41728, 11776, 7168 at `n = 32`).
+The originally measured law can only ever have been image-level.
+
+`M.fibre_collapse` then measures the image side — 86×, 62×, then exactly ≈8 —
+and the decisive comparison: **family excess grows ≈3.2 bits per doubling while
+image excess stays flat.** So `K.coding.the_budget_cannot_close_on_the_kernel_alone`.
+The null is the previous reading of the same data, which is the strongest kind
+available here.
+
+`M.collision_law` then unifies both halves: **the fold-hash is collision-resistant
+modulo its own symmetries**, exact at the deepest strata.
+
+## The question this corpus was rebuilt to ask
+
+`Q.answer_point_independence`. The chain's audit says the answer point is *"forced
+three independent ways — geometry, arithmetic, dynamics."* The digital landing
+document says *"three derivations: linear geometry, tree, spectrum."* Two triples,
+two documents, and **nothing says whether they are the same three**.
+
+`PLAN.md` Part IIIb names this exact failure: *"eight independent routes that all
+stopped at the same bound because they were not eight routes."* The corpus has the
+machinery to answer it — `independence()` returns whether two live paths share an
+intermediate formula or a concept — and it does **not** have the steps, because the
+three derivations of the answer point were deferred in the original backfill and
+are deferred still.
+
+So the question is banked with exactly that: the query exists, the inputs do not,
+and entering those three derivations as steps is now a named piece of work rather
+than a note in a plan.
+
+## Also
+
+`K.coding.one_lemma_one_dictionary_one_map_one_integer` — the rung is
+simultaneously codimension, spectral gap, untouched-cell count and the fold's
+fixed point, so four quantities are one object.
+`K.coding.the_vacuity_theorems_are_theorems` — the pigeonhole is *provably*
+vacuous, stated as a theorem rather than an apology, which is the first thing a
+referee asks. `K.coding.every_domain_axiom_is_load_bearing`.
+
+**Batch bound:** commits — 25, the ceiling.

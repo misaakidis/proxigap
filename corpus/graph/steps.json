@@ -5898,5 +5898,62 @@
    "C.pair_free",
    "C.coinvariants"
   ]
+ },
+ {
+  "from": [
+   "M.fold_halves_the_pencil"
+  ],
+  "provenance": [
+   {
+    "anchor": "DEGENERACY — the law is renormalization-closed",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "CHAIN.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.kernel_functional_law",
+  "verified_how": "the fold sends a kernel support to a smaller-grade degeneracy",
+  "via": [
+   "C.prouhet_rigidity"
+  ]
+ },
+ {
+  "from": [
+   "M.kernel_functional_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "the fold-hash is collision-resistant modulo its own symmetries",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "CHAIN.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.collision_law",
+  "verified_how": "the kernel law and the fibre law are two readings of one collision statement",
+  "via": [
+   "C.merkle_collision"
+  ]
+ },
+ {
+  "from": [
+   "M.fibre_collapse"
+  ],
+  "provenance": [
+   {
+    "anchor": "Family-level K2 is dead",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "CHAIN.md"
+   }
+  ],
+  "standing": "REFUTED",
+  "to": "M.K2_family_decay",
+  "verified_how": "the image-level collapse is what the family-level profile was mistaken for",
+  "via": [
+   "C.two_horn_budget"
+  ]
  }
 ]

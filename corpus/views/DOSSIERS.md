@@ -89,7 +89,7 @@
 - **of** ['p', 'n'] → a count of nonzero ternary vectors of weight <= n/4 in the prime ideal — the arithmetic accidents at p
 - **NOT** a probability or a density; it is an integer for a NAMED prime
 - definition: `WORKING` at `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
-- **8 live · 3 closed · 10 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
+- **8 live · 3 closed · 10 step(s) · 0 bridge(s) · 0 review(s) · 2 question(s)**
 
 **Live**
 
@@ -131,6 +131,7 @@
 
 | id | asks | buys |
 |---|---|---|
+| Q.K3_cleanness | K3: is the named prime clean -- does the prime ideal avoid the short ternary vectors? | removes the last characteristic-p dependence from the chain |
 | Q.dust_list | The dust-list lemma: T4 = CA + dust lists, via codeword translation and the voting-point injection, with vacuum at weight <= 2. | the universal half's last combinatorial step |
 
 **Not read yet** — 365 mention(s) of 'dirt count N_0(p)', 'N 0', 'N_0' across 62 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
@@ -374,7 +375,7 @@
 
 - **of** ['configuration'] → a subset of mu_n of size m = n - s; its elements are DOMAIN POINTS
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **252 live · 15 closed · 220 step(s) · 0 bridge(s) · 0 review(s) · 2 question(s)**
+- **255 live · 16 closed · 223 step(s) · 0 bridge(s) · 0 review(s) · 5 question(s)**
 
 **Live**
 
@@ -430,6 +431,7 @@
 | M.chirality_invisible_mod2 | the tripling flow is ACHIRAL and its orbits are chiral-paired except in the deepest two shells;   conjugation acts trivially on every gap coordinate, so chirality is invisible mod 2 | THM | LIVE | NOTE |
 | M.circle_records | for a union of full circles G:   e_3(G) = e_1(G) = sum_r x^r w^{h-6},   e_2(G) = sum_r x^{2r} w^{h-12};   G \\| C is phase  <=>  e_3(C) + g*(e_2(C) + 1) + E*c_1 = 0 | PROVED | LIVE | NOTE |
 | M.coinvariant_theorem | coker(sigma_3 - 1) = F_2[C_2]^{+(kappa-2)}  +  F_2^{+3}   as antipode-modules;   dimension 2 kappa - 1 | DERIV | LIVE | NOTE |
+| M.collision_law | the fold-hash is COLLISION-RESISTANT MODULO ITS OWN SYMMETRIES | MEASURED | LIVE | NOTE |
 | M.collision_locus | L(S) = { m with an overlapping representation from the zeta support } | DERIV | LIVE | NOTE |
 | M.commas_birth | at conductor 4 the antipode IS in the sampler's group (-1 = 3), so there is NO free bit;  at conductor 8 the comma opens (-1 = 7 is not in {1,3}):  THE FREE BIT IS BORN AT CONDUCTOR 8 | DERIV | LIVE | NOTE |
 | M.complement_dual | e_3(Z/h minus M) = e_3(M) + m^3 + m_0 w^{h-2} + (1 + m_0 + m_1 + C(\\|M\\|,2)) w^{h-1} | PROVED | LIVE | NOTE |
@@ -465,6 +467,7 @@
 | M.exchange_rule | (y + 2^m t)^2 = y^2 + 2^{m+1} y t + ...   -- squaring gains EXACTLY ONE DIGIT, and everything below it is the Frobenius image of phase | DERIV | LIVE | NOTE |
 | M.exit_theorem_boolean | safety(3)  <=>  for every shadow SET with C_0 = 0 mod 2:  [C_0/2] avoids the mod-2 column span | DERIV | LIVE | NOTE |
 | M.fiber_law | Psi is F_2-linear in d, so the member lifts over a coarse multiset state form EMPTY OR A COSET;   \\|census(16)\\| = 40 = 24 + 4*4 | THM | LIVE | NOTE |
+| M.fibre_collapse | per-stratum image collapse: about 86x at t = 2, about 62x at t = 3, and EXACTLY about 8 for t >= 4;  stratum 0 holds only about 13% of the total image | MEASURED | LIVE | NOTE |
 | M.first_fold_exit | fold(F) not in im A_{h/2}(pi S)  on every phase member  -- ONE fold, closed-form image;   the 16/64/576 spectrum is the PERSISTENCE depth (exits form intervals from the first fold) | MEASURED | LIVE | NOTE |
 | M.flatness_bound | \\|\\|e_1(T)\\|\\|_infty^2 <= 3\\|T\\| + 2,   on any exact zero | PROVED | LIVE | NOTE |
 | M.flatness_condition | S collides  <=>  its MISSING SET has parity-flat triple sums;   restated on the missing set, e_3(M) = e_1(M)^3 + pi*Z, whose right side sits at the SOCLE -- a rigid target | DERIV | LIVE | NOTE |
@@ -499,6 +502,7 @@
 | M.isometry_invariance | darkness is invariant under the full isometry group Z/h semidirect (Z/h)^x;   t(aS) + sigma_a(t(S)) in im A(aS)  and  t(S+r) + rho_{3r}(t(S)) in im A(S+r);   so S is dark <=> aS + r is dark | MEASURED | LIVE | NOTE |
 | M.isometry_isogeny | CUBING (the sampler) is a ruler-ISOMETRY: v(g^3 - g'^3) = v(g - g');   SQUARING (the fold) is the 2:1 ISOGENY that halves the ruler | DERIV | LIVE | NOTE |
 | M.joint_certificate_theorem | augmenting the absorption with occupied-shadow, the transpose kernel is { (mu, nu) : nu in ker Theta_Y^T, (Psi_Y^T mu + Ccal^T nu)\\|_{occ(Y)} = 0 } -- the pair-certificate equation RELAXED OFF-SUPPORT | THM | LIVE | NOTE |
+| M.kernel_functional_law | a kernel support B is exactly a SMALLER-GRADE FAMILY DEGENERACY, so the kernel law is RENORMALIZATION-CLOSED | DERIV | LIVE | NOTE |
 | M.kernel_window | the kernel classes are exactly  rho = 3*beta  mod 2^a  -- the ternary shadow of the ball at its own scale | THM | LIVE | NOTE |
 | M.kill_closed_form | Ecal = a*(gamma(a) + E_2),   Ocal = b*(y*gamma(b) + E_2),   v(e3bar(T)) = min( 2*v(Ecal + Ocal),  2*v(Ocal) + 1 );   darkness = E_2 matching BOTH spine defects, one twisted by y | PROVED | LIVE | NOTE |
 | M.kill_depth | kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  so  d*(S) = max_b kd(b) = max{d : t in im A + (z^d)} | PROVED | LIVE | NOTE |
@@ -637,6 +641,7 @@
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| M.K2_family_decay | the family-level weight law: stratum profile decays in t      [FALSE]   measured at n = 32:  11440, 70560, 299648, 280960, 41728, 11776, 7168 -- PEAK AT t = 2 | MEASURED | REFUTED | NOTE |
 | M.L1_law | m <= min(v(e_2(A)), v(e_2(B))) + 2      [FALSE for t >= 4] | MEASURED | REFUTED | NOTE |
 | M.containment_law | ring-absorbable => fold absorbed      [FALSE AS UNIVERSAL; true on the interacting stratum] | MEASURED | SUPERSEDED | NOTE |
 | M.descent_lemma | THE DESCENT LEMMA, for ANY multiset of 2h-th roots (no sieve, no pair-freeness, no mass):   e_3(U) = 0 mod 4   =>   e_3(U^2) = 0 mod 2   -- kill-failure at 2h forces PHASE at the shadow | DERIV | SUPERSEDED | NOTE |
@@ -877,11 +882,17 @@
 | M.parity_pincer+M.safety_criterion | M.n1_equals_1_dead | C.pair_free | LIVE | a lone minority point makes the even branch contradict the previous conductor's safety |
 | M.depth_weight_bound | M.half_depth_corollary | C.constant_weight_code | LIVE | the sharp depth-weight law, specialised to phase members |
 | M.born_bound_measured+M.mass_quantization | M.two_MK_strata | C.pair_free, C.coinvariants | LIVE | the generic born bound plus the mass and odd-depth theorems leave exactly two strata |
+| M.fold_halves_the_pencil | M.kernel_functional_law | C.prouhet_rigidity | LIVE | the fold sends a kernel support to a smaller-grade degeneracy |
+| M.kernel_functional_law | M.collision_law | C.merkle_collision | LIVE | the kernel law and the fibre law are two readings of one collision statement |
+| M.fibre_collapse | M.K2_family_decay | C.two_horn_budget | REFUTED | the image-level collapse is what the family-level profile was mistaken for |
 
 **Open questions**
 
 | id | asks | buys |
 |---|---|---|
+| Q.K1_kernel_law | K1, the kernel law: is every kernel vector a symmetry -- rank = 2t - 1 - #(independent local symmetries), each deficiency re-embedding the configuration one stratum deeper, so that the excess telescopes? | half the budget, and with the fibre law the whole of it. Classically this is PROUHET RIGIDITY on 2-power domains, with ties as Prouhet-Tarry-Escott pairs |
+| Q.K3_cleanness | K3: is the named prime clean -- does the prime ideal avoid the short ternary vectors? | removes the last characteristic-p dependence from the chain |
+| Q.K6_fibre_law | K6, the fibre law: what are the per-stratum IMAGE bounds for the asymmetric deep strata? | the other half of the budget. The kernel law alone cannot close it, because family excess grows and image excess does not |
 | Q.tiv | Does the prime ideal p of Z[zeta_n] contain a nonzero {0,+-1} vector of weight <= n/4 in the power basis? | removes all characteristic-p dependence from the chain |
 | Q.two_tiv_characterisations | Are the two characterisations of TIV the same object? One says TIV is the GAUGE GROUP of the kill layer with complete invariant the exit class modulo the column span; the other says TIV is the antipode's class in (Z/2h)^x modulo <3>, which is {+-1}. | if they are the same, the gauge freedom has a Galois-theoretic origin and the corpus can carry one object instead of two. If they are not, there are two distinct data both called TIV, which is the collision this registry exists to catch |
 
@@ -895,7 +906,7 @@
 
 - **of** ['n', 'p'] → a yes/no: does the prime ideal contain a short nonzero ternary vector
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **34 live · 2 closed · 26 step(s) · 0 bridge(s) · 1 review(s) · 2 question(s)**
+- **34 live · 2 closed · 26 step(s) · 0 bridge(s) · 1 review(s) · 3 question(s)**
 
 **Live**
 
@@ -984,6 +995,7 @@
 
 | id | asks | buys |
 |---|---|---|
+| Q.K3_cleanness | K3: is the named prime clean -- does the prime ideal avoid the short ternary vectors? | removes the last characteristic-p dependence from the chain |
 | Q.tiv | Does the prime ideal p of Z[zeta_n] contain a nonzero {0,+-1} vector of weight <= n/4 in the power basis? | removes all characteristic-p dependence from the chain |
 | Q.two_tiv_characterisations | Are the two characterisations of TIV the same object? One says TIV is the GAUGE GROUP of the kill layer with complete invariant the exit class modulo the column span; the other says TIV is the antipode's class in (Z/2h)^x modulo <3>, which is {+-1}. | if they are the same, the gauge freedom has a Galois-theoretic origin and the corpus can carry one object instead of two. If they are not, there are two distinct data both called TIV, which is the collision this registry exists to catch |
 
@@ -1103,12 +1115,13 @@
 
 - **of** ['F', 'n', 'kappa'] → a linear code of rate rho = kappa/n
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **1 live · 0 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **2 live · 0 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.the_vacuity_theorems_are_theorems | The pigeonhole is PROVABLY vacuous and overlap counting provably vacuous at every rate, and these are stated as theorems rather than as apologies -- so the result is not a repackaged triviality and the open items are the only inputs the chain cannot supply itself. | PROVED | LIVE | NOTE |
 | M.answer_point | delta* = (n - kappa - 2)/n | PROVED | LIVE | NOTE |
 
 **Derivation steps**
@@ -1121,7 +1134,13 @@
 | M.arc_gap | M.answer_point | C.correlated_agreement | LIVE | the sharp arc gap is an earlier, optimal-constant form of the answer point |
 | M.critical_line_occupancy_one | M.answer_point | C.occupancy | LIVE | occupancy one is where the answer point sits |
 
-**Not read yet** — 3765 mention(s) of 'code C = RS[F, mu_n, kappa]', 'code' across 868 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Open questions**
+
+| id | asks | buys |
+|---|---|---|
+| Q.answer_point_independence | Are the two triples of routes to the answer point the same three routes? The chain's audit says it is forced three independent ways -- geometry, arithmetic, dynamics -- while the digital landing document gives three derivations named linear geometry, tree and spectrum. | the difference between three independent confirmations and six, or between three and fewer than three. This is the exact failure the corpus was rebuilt to prevent: 'eight independent routes' that all stopped at the same bound because they were not eight routes |
+
+**Not read yet** — 3741 mention(s) of 'code C = RS[F, mu_n, kappa]', 'code' across 867 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1339,7 +1358,7 @@
 - **NOT** a list-decoding radius, and not the Johnson radius: it is the radius at which many bad challenges FORCE correlated agreement
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
 - kin: O.delta_star.LD — separation: the two Grand Challenges have DIFFERENT answers, exactly one rung apart (R142). delta_star here is the MCA/capacity sense; the list-decoding sense is a different, larger radius.
-- **25 live · 1 closed · 15 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
+- **25 live · 1 closed · 15 step(s) · 0 bridge(s) · 0 review(s) · 2 question(s)**
 
 **Live**
 
@@ -1401,6 +1420,7 @@
 
 | id | asks | buys |
 |---|---|---|
+| Q.answer_point_independence | Are the two triples of routes to the answer point the same three routes? The chain's audit says it is forced three independent ways -- geometry, arithmetic, dynamics -- while the digital landing document gives three derivations named linear geometry, tree and spectrum. | the difference between three independent confirmations and six, or between three and fewer than three. This is the exact failure the corpus was rebuilt to prevent: 'eight independent routes' that all stopped at the same bound because they were not eight routes |
 | Q.n256_decision | Is the single undecided instance (n, rho) = (256, 1/2) safe? Everything below 256 is provably clean and everything above is provably unsafe. | the prize |
 
 **Not read yet** — 5 mention(s) of 'capacity delta*', 'delta star', 'delta_star' across 3 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
@@ -1482,12 +1502,13 @@
 
 - **of** ['n', 'F'] → the n-th roots of unity in F^x
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **8 live · 1 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **9 live · 1 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.every_domain_axiom_is_load_bearing | Each domain axiom breaks a NAMED step if dropped -- the sparse domain, the 2-power size, and the rate relation -- so the hypotheses are load-bearing individually rather than as a package. | DERIV | LIVE | NOTE |
 | K.cyclotomic.angular_is_galois_radial_is_fold | The domain offers two independent directions: angular is Galois, radial is the fold. That is why folding can never reach what only Galois sees, and it is the structural reason the two halves need different tools. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.coarse_statistics_blind | Any coarse-resolution statistic is measuring a single point: densities, averages, equidistribution and second moments all return the same answer regardless of input. This is the arithmetic cause of the coding-theoretic vacuity. | DERIV | LIVE | NOTE |
 | K.cyclotomic.domain_is_one_point | Modulo q, every point of the domain equals 1: the domain is one point of multiplicity n. Everything the domain knows lives in the digits above. | PROVED | LIVE | NOTE |
@@ -1509,11 +1530,10 @@
 |---|---|---|---|---|
 | M.smoothness_is_ramification | M.total_ramification | C.total_ramification | LIVE | smoothness restated as ramification is the same statement |
 
-**Not read yet** — 3804 mention(s) of 'smooth domain D = mu_n', 'domain' across 1070 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 3742 mention(s) of 'smooth domain D = mu_n', 'domain' across 1069 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
-| 62 | CHAIN.md |
 | 56 | Proxigap/Domain/GAPS.md |
 | 37 | notes/AUDIT_DOMAIN_AND_IDEAL_PROPERTIES_20260820.md |
 | 36 | Proxigap/Domain/INSIGHTS.md |
@@ -1525,12 +1545,13 @@
 | 20 | notes/PAPER_PART2_CHAINS_20260819.md |
 | 19 | refs/lit/ACTION_ITEMS.md |
 | 19 | notes/judge_xline_transport.md |
+| 19 | notes/domain_and_prime.md |
 
 ## `O.e_j` — the elementary symmetric function e_j(T)
 
 - **of** ['T', 'j'] → a ring element of Z[zeta_n]; its vanishing defines the family
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **141 live · 4 closed · 155 step(s) · 0 bridge(s) · 2 review(s) · 2 question(s)**
+- **142 live · 4 closed · 157 step(s) · 0 bridge(s) · 2 review(s) · 2 question(s)**
 
 **Live**
 
@@ -1595,6 +1616,7 @@
 | M.integer_moment_law | escape_k = floor(P_k / 2) + P_{h+k} + L_k,   P_j = sum_{triples} C(t_1 + t_2 + t_3, j) | PROVED | LIVE | NOTE |
 | M.interpolation_identity | g_k(T) = sum_i k_i u_i prod_{j != i} (T - u_j),   with g_k(u_i) = k_i u_i f'(u_i)   and coefficient ladder  [T^{n-1-j}] g_k = +- sum_i k_i u_i e_j(u minus i) | DERIV | LIVE | NOTE |
 | M.inverse_set_identity | e_{m-i}(T) = e_m(T) * e_i(T^{-1}) | PROVED | LIVE | COMMIT |
+| M.kernel_functional_law | a kernel support B is exactly a SMALLER-GRADE FAMILY DEGENERACY, so the kernel law is RENORMALIZATION-CLOSED | DERIV | LIVE | NOTE |
 | M.kill_closed_form | Ecal = a*(gamma(a) + E_2),   Ocal = b*(y*gamma(b) + E_2),   v(e3bar(T)) = min( 2*v(Ecal + Ocal),  2*v(Ocal) + 1 );   darkness = E_2 matching BOTH spine defects, one twisted by y | PROVED | LIVE | NOTE |
 | M.kill_depth | kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  so  d*(S) = max_b kd(b) = max{d : t in im A + (z^d)} | PROVED | LIVE | NOTE |
 | M.kill_equation | dark  <=>  Z^h ebar_3(T) = 0  AND  Z^h P(T) = 0  at the doubled conductor, with P = sum_s C(M_s, 2) Y^s | DERIV | LIVE | NOTE |
@@ -1846,6 +1868,8 @@
 | M.parity_pincer+M.safety_criterion | M.n1_equals_1_dead | C.pair_free | LIVE | a lone minority point makes the even branch contradict the previous conductor's safety |
 | M.depth_weight_bound | M.half_depth_corollary | C.constant_weight_code | LIVE | the sharp depth-weight law, specialised to phase members |
 | M.born_bound_measured+M.mass_quantization | M.two_MK_strata | C.pair_free, C.coinvariants | LIVE | the generic born bound plus the mass and odd-depth theorems leave exactly two strata |
+| M.fold_halves_the_pencil | M.kernel_functional_law | C.prouhet_rigidity | LIVE | the fold sends a kernel support to a smaller-grade degeneracy |
+| M.kernel_functional_law | M.collision_law | C.merkle_collision | LIVE | the kernel law and the fibre law are two readings of one collision statement |
 
 **Literature**
 
@@ -1861,11 +1885,10 @@
 | Q.phase_word_p2_nonzero | Does every phase word with p_2 != 0 have e_3 outside p_3? With the full-like theorem this would give safety(3) with no strata. | historically: safety(3) with no stratification. Superseded as a route by the section-79 proof, but it remains the only surviving 3-adic statement and would give a second, independent proof |
 | Q.safety_j | Is safety(j) true for j >= 4 -- does every pair-free T with \\|T\\| >= j have e_j(T) != 0? | the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j |
 
-**Not read yet** — 627 mention(s) of 'elementary symmetric function e_j(T)', 'e j', 'e_j' across 211 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 559 mention(s) of 'elementary symmetric function e_j(T)', 'e j', 'e_j' across 210 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
-| 68 | CHAIN.md |
 | 26 | CHAIN_PAPER.md |
 | 16 | notes/PRIZE_PROOF_ROUND585_20260827.md |
 | 15 | Proxigap/Domain/ROUTES.md |
@@ -1877,6 +1900,7 @@
 | 9 | notes/SYSTEMATIZATION_410_430.md |
 | 9 | notes/SYNTHESIS_THE_HORIZON_FOLD_20260827.md |
 | 8 | notes/random_self_reducibility_fibres.md |
+| 8 | notes/a1_newton_gauss_S.md |
 
 ## `O.eps_ca` — the correlated-agreement error eps_ca
 
@@ -2058,18 +2082,22 @@
 
 - **of** ['n', 'm', 'j'] → the set of error supports on which e_j vanishes
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **10 live · 1 closed · 13 step(s) · 0 bridge(s) · 1 review(s) · 6 question(s)**
+- **14 live · 2 closed · 16 step(s) · 0 bridge(s) · 1 review(s) · 8 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.the_budget_cannot_close_on_the_kernel_alone | The budget cannot close on the kernel law alone: family excess grows about 3.2 bits per doubling while image excess stays flat, so the per-stratum image bound is a required second half rather than an optimisation. | MEASURED | LIVE | NOTE |
 | K.combinatorics.cell_paired_is_the_kernel | Cell-paired configurations satisfy the entire odd family automatically at every rung, so they are the trivial de-cohering solutions. Pair-free support is exactly the removal of this kernel — the hypothesis is structural, not a convenience. | PROVED | LIVE | COMMIT |
 | K.combinatorics.pinned_converse_falls_in_pieces | The j = 1 mod 4 converse does not fall whole, it falls in pieces: reciprocity pairs the pencils j <-> m-j as sets and halves the open cases, and a = 2 is then impossible at every pinned pencil. | PROVED | LIVE | COMMIT |
 | K.combinatorics.trichotomy | The pencils split three ways: half dead (j even, family empty), a quarter pinned (j = 1 mod 4, family exactly the torsion locus), a quarter free (j = 3 mod 4). The capacity is decided in the free quarter. | MEASURED | LIVE | NOTE |
 | M.census_map | #{bad gamma} = \\|Phi(F_j)\\|, Phi(T) = (-1)^j e_{j+1}(T) | PROVED | LIVE | NOTE |
+| M.collision_law | the fold-hash is COLLISION-RESISTANT MODULO ITS OWN SYMMETRIES | MEASURED | LIVE | NOTE |
 | M.crystal_fiber_pure | the Phi-fibre of the crystal is pure, unconditionally | PROVED | LIVE | COMMIT |
 | M.even_pencils_empty | F_j = empty set for every even j | PROVED | LIVE | NOTE |
+| M.fibre_collapse | per-stratum image collapse: about 86x at t = 2, about 62x at t = 3, and EXACTLY about 8 for t >= 4;  stratum 0 holds only about 13% of the total image | MEASURED | LIVE | NOTE |
+| M.kernel_functional_law | a kernel support B is exactly a SMALLER-GRADE FAMILY DEGENERACY, so the kernel law is RENORMALIZATION-CLOSED | DERIV | LIVE | NOTE |
 | M.keystone_bound | \\|F_j\\| <= sum_{C horizon} 2^{\\|A(C)\\| - rho(C)} | DERIV | LIVE | NOTE |
 | M.larsen_SL2 | the finite branch of Larsen is excluded, so G_geom(F_j) >= SL_2 | PROVED | LIVE | COMMIT |
 | M.pinned_count | \\|F_j\\| = C(n/2, n/4 - 1) for j = 1 mod 4 | MEASURED | LIVE | NOTE |
@@ -2080,6 +2108,7 @@
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.coding.cylinder_gravity_taxonomy_dissolved | The window / cylinder / gravity / sporadic taxonomy built across rounds 390-400, together with the codeword-routing detour and its per-codeword constants, was dissolved rather than completed. | DERIV | REFUTED | COMMIT |
+| M.K2_family_decay | the family-level weight law: stratum profile decays in t      [FALSE]   measured at n = 32:  11440, 70560, 299648, 280960, 41728, 11776, 7168 -- PEAK AT t = 2 | MEASURED | REFUTED | NOTE |
 
 **Derivation steps**
 
@@ -2098,6 +2127,9 @@
 | M.pair_equations+M.reciprocity | M.symmetric_half_identity | C.reciprocity, C.kronecker_endgame | LIVE | duality turns (i) into e_2(B) = -y^{sumA-1} conj(a)/a, of absolute value 1 everywhere, hence a root of unity by Kronecker; and (ii) into b = y^m conj(b) |
 | M.pair_equations+M.reciprocity | M.five_five_relation | C.reciprocity | LIVE | the same duality collapses (i) and (ii) to a single relation |
 | M.rung_split+M.reciprocity | M.theorem_B_splits | C.kronecker_endgame, C.reciprocity | LIVE | duality on both halves, Kronecker, then the coordinate count on a pair-free 3-set |
+| M.fold_halves_the_pencil | M.kernel_functional_law | C.prouhet_rigidity | LIVE | the fold sends a kernel support to a smaller-grade degeneracy |
+| M.kernel_functional_law | M.collision_law | C.merkle_collision | LIVE | the kernel law and the fibre law are two readings of one collision statement |
+| M.fibre_collapse | M.K2_family_decay | C.two_horn_budget | REFUTED | the image-level collapse is what the family-level profile was mistaken for |
 
 **Literature**
 
@@ -2109,6 +2141,8 @@
 
 | id | asks | buys |
 |---|---|---|
+| Q.K1_kernel_law | K1, the kernel law: is every kernel vector a symmetry -- rank = 2t - 1 - #(independent local symmetries), each deficiency re-embedding the configuration one stratum deeper, so that the excess telescopes? | half the budget, and with the fibre law the whole of it. Classically this is PROUHET RIGIDITY on 2-power domains, with ties as Prouhet-Tarry-Escott pairs |
+| Q.K6_fibre_law | K6, the fibre law: what are the per-stratum IMAGE bounds for the asymmetric deep strata? | the other half of the budget. The kernel law alone cannot close it, because family excess grows and image excess does not |
 | Q.dust_list | The dust-list lemma: T4 = CA + dust lists, via codeword translation and the voting-point injection, with vacuum at weight <= 2. | the universal half's last combinatorial step |
 | Q.keystone | Bound \\|F_j\\| for ODD j -- the combinatorial residue of the safety half. Splits into exactly two missing inequalities, K1 and K2. | the safety half, domain-only and prime-free |
 | Q.keystone.K1 | How many cell-sets pass the horizon condition -- i.e. how many satisfy Ebar_j(C) = 0, equivalently N_r even for every r? | half of the Keystone |
@@ -2116,12 +2150,11 @@
 | Q.ladder_rungs | The fold ladder gives e_j(pi^t T) = 0 mod 2 at every level t. Rung 1 is 416-A and rung 2 is 418-E. What do rungs 3..k-1 give? | unknown -- and that is the point: the range was never touched, and the ladder's own round says reciprocity is what makes its range sufficient |
 | Q.pinned_converse | Is the converse true — is every solution at j = 1 mod 4 cell-closed, not merely counted by the same number? | closes a quarter of the pencils outright |
 
-**Not read yet** — 6397 mention(s) of 'family F_j', 'family' across 1442 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 6277 mention(s) of 'family F_j', 'family' across 1441 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 714 | Proxigap/Domain/ROUTES.md |
-| 120 | CHAIN.md |
 | 75 | refs/cho26_universal_caps_v12.txt |
 | 73 | notes/PRIZE_PROOF_O026_20260902.md |
 | 56 | Proxigap/Domain/PREDICTIONS.md |
@@ -2132,6 +2165,7 @@
 | 39 | Proxigap/Domain/GAPS.md |
 | 32 | notes/data_overnight_20260815.jsonl |
 | 31 | notes/exceptional_primes_residual_entropy.md |
+| 31 | COORDINATION.md |
 
 ## `O.grain` — the grain g
 
@@ -2528,12 +2562,13 @@
 
 - **of** ['s', 'kappa'] → an integer, a = s - kappa
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **12 live · 1 closed · 11 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **13 live · 1 closed · 11 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.one_lemma_one_dictionary_one_map_one_integer | The chain is cohesive by construction: one lemma drives every reduction including the digit calculus, one dictionary turns certification into symmetric functions, one map drives every descent and is derived rather than posited, and one integer is four things at once. | DERIV | LIVE | NOTE |
 | K.coding.one_rung_suffices | Safety propagates upward from a single rung, so the safety half needs exactly one grid point and every deeper radius is free. The prize reduces to two integers: eps(129) > 2^-128 is done, eps(130) <= 2^-128 is the one remaining grid point. | THM | LIVE | COMMIT |
 | K.coding.rung_is_the_height_of_cell_closure | The rung ladder IS the ultrametric tree: the rung is the height of cell-closure and equally the sparsity depth of the syndrome subspace, and the list problem needs one level deeper than MCA. | PROVED | LIVE | COMMIT |
 | M.answer_point_rung | delta* <=> s = kappa + 2 <=> rung a = 2 | PROVED | LIVE | NOTE |
@@ -2569,12 +2604,17 @@
 | M.clique_bound | M.johnson_nonvacuous | C.gram_convexity | LIVE | the clique bound is the classical envelope Johnson sharpens |
 | M.answer_point_drift | M.one_rung | C.antitonicity, C.fold | LIVE | the drift down the tower is why a single rung suffices |
 
-**Not read yet** — 5348 mention(s) of 'rung a', 'rung' across 845 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Open questions**
+
+| id | asks | buys |
+|---|---|---|
+| Q.K1_kernel_law | K1, the kernel law: is every kernel vector a symmetry -- rank = 2t - 1 - #(independent local symmetries), each deficiency re-embedding the configuration one stratum deeper, so that the excess telescopes? | half the budget, and with the fibre law the whole of it. Classically this is PROUHET RIGIDITY on 2-power domains, with ties as Prouhet-Tarry-Escott pairs |
+
+**Not read yet** — 5165 mention(s) of 'rung a', 'rung' across 844 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 543 | experiments/rung2_n16_output.txt |
-| 183 | CHAIN.md |
 | 150 | Proxigap/Domain/ROUTES.md |
 | 60 | CHAIN_PAPER.md |
 | 59 | notes/PRIZE_PROOF_O026_20260902.md |
@@ -2585,6 +2625,7 @@
 | 37 | SHAPES_OF_THE_PRIZE.md |
 | 36 | GEOMETRIC_PRIZE.md |
 | 32 | notes/ORCH_the_rung_ladder.md |
+| 31 | notes/descent_certificate_roadmap.md |
 
 ## `O.safety` — safety(j) — the safety half of the prize
 
@@ -3113,7 +3154,7 @@
 
 ten graded ways a thing can be missing -- refuted, not-posable, refused at typing, not invoked, not supplied -- each with attested exemplars, so 'we do not have it' is never one undifferentiated verdict
 
-- **14 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **16 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -3121,6 +3162,7 @@ ten graded ways a thing can be missing -- refuted, not-posable, refused at typin
 |---|---|---|---|---|
 | K.coding.a_vacuous_kill_is_worse_than_none | If the even-split law holds then the minority count is never odd, so the whole odd half of the minority-count induction is empty and a banked kill becomes true but VACUOUS. The law halves a quantifier and re-prices a kill; it does not move the frontier. | DERIV | LIVE | NOTE |
 | K.coding.certificate_blindness_is_correct | The certificate's blindness within an isometry orbit is correct, not a gap: darkness is constant on orbits, so a certificate need not distinguish within one. (ONE OCTAVE) has no known blind spot that matters. | DERIV | LIVE | NOTE |
+| K.coding.every_domain_axiom_is_load_bearing | Each domain axiom breaks a NAMED step if dropped -- the sparse domain, the 2-power size, and the rate relation -- so the hypotheses are load-bearing individually rather than as a package. | DERIV | LIVE | NOTE |
 | K.coding.identities_pin_but_never_refute | Identities pin but never refute: a derivation that only re-expresses the equation can never close it. With Galois equivariance and matchability parity this is one of three filters any candidate proof must pass. | THM | LIVE | NOTE |
 | K.coding.kernel_window_names_two_objects | A disambiguation, owned: 'kernel window' names two different objects -- an address-class window proved only on the classified menu, hence circular for completeness, and a sign-word dimension range. A banked free-leverage item conflated them and is RETIRED. | PROVED | LIVE | NOTE |
 | K.coding.no_fixed_functional_carries_the_engine | Formula-guessing is closed: minimal representers are usually one gap coordinate but its location is state-determined, ten structured families all reach at most 80 of 390, and every single-level functional fails. The proof must be transport or pairing-nondegeneracy. | MEASURED | LIVE | NOTE |
@@ -3130,6 +3172,7 @@ ten graded ways a thing can be missing -- refuted, not-posable, refused at typin
 | K.coding.the_load_path_shrank | The rethink removes four things from the load path: the gamma-side (explanation, not dependency), the classification (binding needs only one branch empty), multisets, and every ring beyond the two-digit one. The protocol is one theorem factoring through the exit. | DERIV | LIVE | NOTE |
 | K.coding.the_sampler_is_blind_to_exactly_the_tiv_line | The blindness is structural: the sampler sees only a rank-1 quotient of the three-character panel and corestriction is multiplication by two, hence zero -- so no sampler-equivariant construction can produce or cancel a TIV component. | DERIV | LIVE | NOTE |
 | K.coding.the_spin_form_is_orthogonal_to_detection | The spin form is completely understood -- evenness, polarization, radical, degeneracy -- and measured ORTHOGONAL to the detection question: the Arf value is engine-independent, with absorbed and obstructed populations balanced across both classes. | MEASURED | LIVE | NOTE |
+| K.coding.the_vacuity_theorems_are_theorems | The pigeonhole is PROVABLY vacuous and overlap counting provably vacuous at every rate, and these are stated as theorems rather than as apologies -- so the result is not a repackaged triviality and the open items are the only inputs the chain cannot supply itself. | PROVED | LIVE | NOTE |
 | K.coding.three_proved_results_never_used | Three results were listed as proved and never used against the open link: the flatness dual (since taken up), the kernel window theorem, and the adder/Walsh dictionary. The second was RETIRED by a later audit -- it conflated two objects that share the name -- so the standing list is two. | PROVED | LIVE | NOTE |
 | K.coding.twelve_mechanisms_and_one_gate | The safety chain reduces to twelve mechanisms and one gate, stated with no sums, no Newton, no residuals and no combinatorics -- and the one gate is TIV-freeness, with its conditions named honestly. | DERIV | LIVE | NOTE |
 | K.method.absence_is_graded_not_binary | The earlier programme graded absence into ten kinds with attested exemplars -- refuted, not-posable, refused at typing, not invoked, not supplied -- so that 'we do not have it' is never one undifferentiated verdict. | PROVED | LIVE | COMMIT |
@@ -3779,7 +3822,7 @@ an exhaustive census is evidence for a conjecture only up to the mass it can hol
 
 the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box
 
-- **9 live · 1 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **10 live · 1 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -3790,6 +3833,7 @@ the shape every register of the field question shares: not proving hardness, but
 | K.coding.safety3_bypasses_the_open_links | Safety(3) is proved, and G1, G2, the completeness link and (MK) on mixed members are not solved but BYPASSED: the mass bound leaves them only finitely many masses to defend and they have none. | PROVED | LIVE | NOTE |
 | K.coding.the_carry_of_the_sum_escapes_the_span | The mechanism, stated generally: an operator built from a set cannot have its own Euler-carry inside the image of its sub-words. Safety(3) is exactly that, as one congruence mod 4 -- the no-self-halving law. | DERIV | LIVE | NOTE |
 | K.coding.the_load_path_shrank | The rethink removes four things from the load path: the gamma-side (explanation, not dependency), the classification (binding needs only one branch empty), multisets, and every ring beyond the two-digit one. The protocol is one theorem factoring through the exit. | DERIV | LIVE | NOTE |
+| K.coding.the_vacuity_theorems_are_theorems | The pigeonhole is PROVABLY vacuous and overlap counting provably vacuous at every rate, and these are stated as theorems rather than as apologies -- so the result is not a repackaged triviality and the open items are the only inputs the chain cannot supply itself. | PROVED | LIVE | NOTE |
 | K.coding.twelve_mechanisms_and_one_gate | The safety chain reduces to twelve mechanisms and one gate, stated with no sums, no Newton, no residuals and no combinatorics -- and the one gate is TIV-freeness, with its conditions named honestly. | DERIV | LIVE | NOTE |
 | K.complexity.the_proof_must_be_an_enumeration | The proof must be an enumeration: the <3> sampler has zero entropy and batching is provably unavailable, so soundness cannot be amplified. That is a theorem about the setting, not an apology for the method. | THM | LIVE | NOTE |
 | K.lattice.prize_is_certified_absence | The prize's field question is one shape in four registers -- l-infinity SVP, cube emptiness, ternary Ring-SIS, density-0.502 knapsack -- and in every register the task is to CERTIFY ABSENCE, never to prove hardness. | PROVED | LIVE | COMMIT |
@@ -4383,13 +4427,14 @@ before promoting a measured law, search exactly what it forbids and price the co
 
 pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is also the q-adic tree
 
-- **6 live · 0 closed · 18 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
+- **7 live · 0 closed · 18 step(s) · 1 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.coding.failure_never_descends | A collision projects to a collision at every coarser conductor, so solutions are PATHS down the tower and the coarse gate is a COMPLETE filter -- which is what licenses proving at the smallest object rather than merely approximating there. | THM | LIVE | NOTE |
+| K.coding.one_lemma_one_dictionary_one_map_one_integer | The chain is cohesive by construction: one lemma drives every reduction including the digit calculus, one dictionary turns certification into symmetric functions, one map drives every descent and is derived rather than posited, and one integer is four things at once. | DERIV | LIVE | NOTE |
 | K.coding.rung_is_the_height_of_cell_closure | The rung ladder IS the ultrametric tree: the rung is the height of cell-closure and equally the sparsity depth of the syndrome subspace, and the list problem needs one level deeper than MCA. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.angular_is_galois_radial_is_fold | The domain offers two independent directions: angular is Galois, radial is the fold. That is why folding can never reach what only Galois sees, and it is the structural reason the two halves need different tools. | PROVED | LIVE | COMMIT |
 | K.dynamics.fold_is_a_lossless_power_map | Dynamically the fold is a power map: a full shift, lossless, with no attractor -- anti-Lorenz. That is why the skeleton is solvable, and it is why Lorenz-style chaos imports nothing. | PROVED | LIVE | COMMIT |
@@ -4425,12 +4470,11 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 |---|---|---|---|---|
 | B.coding.physics.music_dictionary | ANALOGY | D.coding ↔ D.physics | the trigonometric Klein group as an involution inventory -- antipode = antiphase, conjugate = same cosine, supplement = same sine with the quarter-turns as fixed points; the octave is the fold, persistence is octaves of audibility, and the sampler's harmonic lattice misses exactly the antiphase, a dyadic Pythagorean comma. The domain is a self-dual Dirac comb and the two-digit system is a CIC decimation chain | DECORATION. Barred from every proof path: it is a naming scheme that made the antiphase datum easy to point at, and nothing in it is load-bearing. Its one testable reading -- that the sought invariant is the antiphase datum the harmonics cannot reach -- restates the open problem rather than constraining it |
 
-**Not read yet** — 8307 mention(s) of 'fold' across 1469 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 8150 mention(s) of 'fold' across 1468 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 1114 | Proxigap/Domain/ROUTES.md |
-| 157 | CHAIN.md |
 | 138 | notes/PRIZE_PROOF_O026_20260902.md |
 | 72 | notes/signal_crystal_reality_and_qm_utility.md |
 | 65 | notes/descent_e2_dial_attempt.md |
@@ -4441,6 +4485,7 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 | 39 | notes/c1_pi_newton_identity.md |
 | 39 | notes/c1_automatic_norms.md |
 | 38 | THE_BOOLEAN_CHART.md |
+| 36 | notes/judge_open_attack_round.md |
 
 ## `C.frobenius` — Frobenius / squaring-is-doubling
 
@@ -5337,6 +5382,31 @@ split the object into two halves whose data determine the whole, so an exhaustiv
 | 1 | notes/verify.py |
 | 1 | notes/THE_PICTURE_IN_WORDS_20260813.md |
 
+## `C.merkle_collision` — the fold-hash and its collisions
+
+a configuration is its Merkle tree of carry words, and the collision law says the fold-hash is collision-resistant MODULO ITS OWN SYMMETRIES -- which unifies the kernel law and the fibre law into one statement about a hash
+
+- **1 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.the_budget_cannot_close_on_the_kernel_alone | The budget cannot close on the kernel law alone: family excess grows about 3.2 bits per doubling while image excess stays flat, so the per-stratum image bound is a required second half rather than an optimisation. | MEASURED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.kernel_functional_law | M.collision_law | C.merkle_collision | LIVE | the kernel law and the fibre law are two readings of one collision statement |
+
+**Not read yet** — 2 mention(s) of 'fold-hash and its collisions', 'merkle collision', 'merkle_collision' across 2 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 1 | notes/PRIZE_PROOF_ROUND545_20260827.md |
+| 1 | notes/PRIZE_PROOF_ROUND375_20260819.md |
+
 ## `C.merkle_readout` — the Merkle readout
 
 tree depth and q-adic depth are the same coordinate: the q-adic expansion of a certificate is the Merkle path of its configuration, read root-first
@@ -5442,7 +5512,7 @@ the pencils whose bad set is read off a single symmetric function of the complem
 
 an explicit check that a borrowed name denotes the same object; three things called 'norm residue' turned out to be three distinct objects
 
-- **21 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **23 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5453,10 +5523,12 @@ an explicit check that a borrowed name denotes the same object; three things cal
 | K.coding.corrections_are_forward_linked | The corrections ledger is forward-linked: each entry names what it invalidates, so a reader arriving at a superseded statement is carried to its correction rather than left to notice. Sixteen corrections are filed this way. | PROVED | LIVE | NOTE |
 | K.coding.cross_lane_coinvariant_match | Two lanes derived the same (2 kappa - 1)-bit coinvariant space independently -- one from orbit counting on the sampler, one from the permutation-module structure -- with conventions still to reconcile at paper phase. | DERIV | LIVE | NOTE |
 | K.coding.enumerate_kernels_never_sample_bases | A method rule, paid for: enumerate kernels, never sample bases for universal claims. A basis-sampling artifact produced a false avoidance law, and with it three further results were killed and owned in the same round. | PROVED | LIVE | NOTE |
+| K.coding.every_domain_axiom_is_load_bearing | Each domain axiom breaks a NAMED step if dropped -- the sparse domain, the 2-power size, and the rate relation -- so the hypotheses are load-bearing individually rather than as a package. | DERIV | LIVE | NOTE |
 | K.coding.fifth_family_agrees_across_classifications | The misaligned members at h = 64 ARE the fifth family found by the parity classification: two independent routes -- the parity classification and the antipodal fold -- agree on the one object born at that conductor. | MEASURED | LIVE | NOTE |
 | K.coding.identities_pin_but_never_refute | Identities pin but never refute: a derivation that only re-expresses the equation can never close it. With Galois equivariance and matchability parity this is one of three filters any candidate proof must pass. | THM | LIVE | NOTE |
 | K.coding.kernel_window_names_two_objects | A disambiguation, owned: 'kernel window' names two different objects -- an address-class window proved only on the classified menu, hence circular for completeness, and a sign-word dimension range. A banked free-leverage item conflated them and is RETIRED. | PROVED | LIVE | NOTE |
 | K.coding.olane_tiv_is_not_the_corpus_tiv | The O lane's antipode symmetry is NOT the corpus's TIV. The normative statement puts TIV's seat in the sign word -- the datum quantified over -- while the O lane's object is a symmetry of the shadow; no identification is established. | PROVED | LIVE | NOTE |
+| K.coding.one_lemma_one_dictionary_one_map_one_integer | The chain is cohesive by construction: one lemma drives every reduction including the digit calculus, one dictionary turns certification into symmetric functions, one map drives every descent and is derived rather than posited, and one integer is four things at once. | DERIV | LIVE | NOTE |
 | K.coding.re_derivation_is_the_cross_validation | The arc derived each core object four to six times in different vocabularies, and this is the corpus's main cross-validation mechanism, not redundancy to prune: where two derivations disagreed, a bug was found. | PROVED | LIVE | NOTE |
 | K.coding.retired_routes_are_recorded_not_deleted | The normative document keeps a do-not-redo list of retired routes with the reason for each -- false, vacuous, codimension too low, injective at the wrong node, or provably unavailable -- rather than deleting them. | PROVED | LIVE | NOTE |
 | K.coding.the_descent_lemma_was_trivial | A four-line Newton derivation turned out to restate a one-line Frobenius fact: e_j of the square is the square of e_j mod 2, so top phase alone forces shadow phase and the lemma never used the kill digit. The method warning was vindicated on the programme's own lemma. | PROVED | LIVE | NOTE |
@@ -5769,6 +5841,30 @@ lower bounds saying a proof SYSTEM cannot express a statement -- distinct from a
 | 2 | notes/SCAN_technique_sweep.md |
 | 2 | Proxigap/Domain/PREDICTIONS.md |
 | 1 | Proxigap/Domain/ROUTES.md |
+
+## `C.prouhet_rigidity` — Prouhet rigidity
+
+the kernel law's classical name: on 2-power domains, every kernel vector should be a symmetry, so ties are Prouhet-Tarry-Escott pairs and the rank deficiency counts independent local symmetries -- each deficiency re-embedding the configuration one stratum deeper
+
+- **0 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.fold_halves_the_pencil | M.kernel_functional_law | C.prouhet_rigidity | LIVE | the fold sends a kernel support to a smaller-grade degeneracy |
+
+**Not read yet** — 8 mention(s) of 'Prouhet rigidity', 'prouhet_rigidity' across 7 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 2 | CHAIN.md |
+| 1 | refs/lit/mm23_quadratic_vinogradov_finite_fields.txt |
+| 1 | notes/PRIZE_PROOF_S039_20260830.md |
+| 1 | notes/PRIZE_PROOF_ROUND553_20260827.md |
+| 1 | notes/PRIZE_PROOF_ROUND477_20260824.md |
+| 1 | notes/PRIZE_PROOF_ROUND431_20260820.md |
+| 1 | PRIZE_GRAPH.md |
 
 ## `C.pte` — Prouhet-Tarry-Escott
 
@@ -6620,20 +6716,20 @@ R_{2n} = R_n[W]/(W^2) with W = 1 + x^n = w^n, so a lift is s(g) + W eps and c(s(
 
 two objects certified by one witness differ by a codeword with more zeros than its degree permits, hence coincide
 
-- **1 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **2 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.one_lemma_one_dictionary_one_map_one_integer | The chain is cohesive by construction: one lemma drives every reduction including the digit calculus, one dictionary turns certification into symmetric functions, one map drives every descent and is derived rather than posited, and one integer is four things at once. | DERIV | LIVE | NOTE |
 | K.method.discipline | Method: below the Johnson radius distance beats counting, at capacity only identities do; a claim about a digit must be proved digitally, not by shape; and in an ultrametric only differences inform, so subtract and look for a tie. | DERIV | LIVE | NOTE |
 
-**Not read yet** — 136 mention(s) of 'subtraction lemma', 'subtraction' across 68 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 128 mention(s) of 'subtraction lemma', 'subtraction' across 67 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 8 | Proxigap/Domain/ROUTES.md |
-| 8 | CHAIN.md |
 | 7 | notes/PRIZE_PROOF_ROUND412_20260820.md |
 | 7 | CHAIN_PAPER.md |
 | 5 | notes/PRIZE_PROOF_ROUND411_20260820.md |
@@ -6644,6 +6740,7 @@ two objects certified by one witness differ by a codeword with more zeros than i
 | 3 | notes/PAPER_SKELETON_20260820.md |
 | 3 | notes/PAPER_DOMAIN_AXIOMS_20260820.md |
 | 3 | THE_BEAUTIFUL_CHAIN.md |
+| 3 | SYNTHESIS_SESSION_390_394_20260819.md |
 
 ## `C.symplectic_reduction` — linear symplectic reduction
 
@@ -6939,6 +7036,32 @@ the certificate operator is the twisted inverse-Kummer part plus a filtration-ra
 | 2 | notes/PRIZE_PROOF_S105_20260831.md |
 | 2 | notes/PRIZE_PROOF_S049_20260830.md |
 | 2 | SAFETY.md |
+
+## `C.two_horn_budget` — the two-horn budget
+
+the operative budget is IMAGE-level, not family-level: the family excess grows about 3.2 bits per doubling while the image excess stays flat, so a bound on the kernel alone cannot close it and the fibre side is the other required half
+
+- **1 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.the_budget_cannot_close_on_the_kernel_alone | The budget cannot close on the kernel law alone: family excess grows about 3.2 bits per doubling while image excess stays flat, so the per-stratum image bound is a required second half rather than an optimisation. | MEASURED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.fibre_collapse | M.K2_family_decay | C.two_horn_budget | REFUTED | the image-level collapse is what the family-level profile was mistaken for |
+
+**Not read yet** — 3 mention(s) of 'two-horn budget', 'two horn budget', 'two_horn_budget' across 3 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 1 | notes/PRIZE_PROOF_ROUND444_20260820.md |
+| 1 | notes/PRIZE_PROOF_ROUND436_20260820.md |
+| 1 | notes/PRIZE_PROOF_ROUND435_20260820.md |
 
 ## `C.ultrametric` — the ultrametric
 

@@ -68,6 +68,18 @@ gamma(a)_e * N = P^2 gamma'(P) + w' N_A + w'^2 Q^2 gamma'(Q) + w'(P+Q) c'(Q);   
   - [M.harmonic_form] via C.carry_law
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.K2_family_decay` — **REFUTED**
+
+```
+the family-level weight law: stratum profile decays in t      [FALSE]   measured at n = 32:  11440, 70560, 299648, 280960, 41728, 11776, 7168 -- PEAK AT t = 2
+```
+- EQUATION, MEASURED
+- holds when: measured exhaustively; there is no decay through t = 3
+- regimes: G.smooth
+- verified: measured exhaustively at n = 32 with the full profile recorded
+- derivations: 0 path(s), **0 independent**
+- `c426586` CHAIN.md
+
 ### `M.K_growth_logarithmic`
 
 ```
@@ -861,6 +873,20 @@ coker(sigma_3 - 1) = F_2[C_2]^{+(kappa-2)}  +  F_2^{+3}   as antipode-modules;  
 - derivations: 1 path(s), **1 independent**
   - [M.half_turn_unique] via C.anf_transform → [M.anf_ladder+M.E3_mod4] via C.no_self_halving → [M.dark_equation] via C.no_self_halving → [M.dark_operator_identity] via C.coinvariants,C.the_comma
 - `c426586` SAFETY.md
+
+### `M.collision_law`
+
+```
+the fold-hash is COLLISION-RESISTANT MODULO ITS OWN SYMMETRIES
+```
+- EQUATION, MEASURED
+- holds when: a configuration is its Merkle tree of carry words; measured EXACT at the deepest strata -- every class rotation-closed, and the fibre exactly 8 from t >= 5
+- regimes: G.smooth
+- verified: [M] exact at the deepest strata; the dichotomy is [P+M] sharp in both directions with no dihedral collisions
+- derivations: 2 path(s), **1 independent**
+  - [M.bond_dimension_is_odd_part] via C.angular_radial → [M.two_functors] via C.angular_radial,C.fold → [M.butterfly] via C.butterfly,C.frobenius → [M.half_adder] via C.carry_law,C.pair_free → [M.fold_halves_the_pencil] via C.prouhet_rigidity → [M.kernel_functional_law] via C.merkle_collision
+  - [M.norm_step_is_fermat] via C.graeffe → [M.graeffe] via C.graeffe,C.frobenius → [M.half_adder] via C.carry_law,C.pair_free → [M.fold_halves_the_pencil] via C.prouhet_rigidity → [M.kernel_functional_law] via C.merkle_collision
+- `c426586` CHAIN.md
 
 ### `M.collision_locus`
 
@@ -1790,6 +1816,17 @@ Psi is F_2-linear in d, so the member lifts over a coarse multiset state form EM
   - [M.psi_canonical] via C.coinvariants
 - `c426586` SAFETY.md
 
+### `M.fibre_collapse`
+
+```
+per-stratum image collapse: about 86x at t = 2, about 62x at t = 3, and EXACTLY about 8 for t >= 4;  stratum 0 holds only about 13% of the total image
+```
+- EQUATION, MEASURED
+- holds when: family excess grows about +3.2 bits per doubling (7x to 63x) while IMAGE excess stays flat
+- regimes: G.smooth
+- verified: measured at n = 32, exhaustive
+- `c426586` CHAIN.md
+
 ### `M.fibre_degeneracy`
 
 ```
@@ -2582,6 +2619,20 @@ augmenting the absorption with occupied-shadow, the transpose kernel is { (mu, n
 - derivations: 1 path(s), **1 independent**
   - [M.psi_canonical] via C.fold → [M.projection_identity] via C.fold,C.kummer → [M.block_absorption_split] via C.twisted_kummer → [M.certificate_recursion] via C.phantom_pair
 - `c426586` SAFETY.md
+
+### `M.kernel_functional_law`
+
+```
+a kernel support B is exactly a SMALLER-GRADE FAMILY DEGENERACY, so the kernel law is RENORMALIZATION-CLOSED
+```
+- EQUATION, DERIV
+- holds when: the Block-2 generators are moves, the horizon kernel always contains the universal global -1, and the base cases are proved at the first two strata
+- regimes: G.smooth
+- verified: [P] at the first two strata; the general induction's depth bookkeeping is the single named obstacle
+- derivations: 2 path(s), **1 independent**
+  - [M.bond_dimension_is_odd_part] via C.angular_radial → [M.two_functors] via C.angular_radial,C.fold → [M.butterfly] via C.butterfly,C.frobenius → [M.half_adder] via C.carry_law,C.pair_free → [M.fold_halves_the_pencil] via C.prouhet_rigidity
+  - [M.norm_step_is_fermat] via C.graeffe → [M.graeffe] via C.graeffe,C.frobenius → [M.half_adder] via C.carry_law,C.pair_free → [M.fold_halves_the_pencil] via C.prouhet_rigidity
+- `c426586` CHAIN.md
 
 ### `M.kernel_generators`
 

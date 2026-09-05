@@ -1385,6 +1385,43 @@
   "status": "MEASURED",
   "verified_how": "the falsifier run, with the control rate priced beside it; still [M], and the calibration against the programme's own record is stated -- two earlier laws died at the first conductor past their evidence base"
  },
+ "K.coding.every_domain_axiom_is_load_bearing": {
+  "concepts": [
+   "C.naming_guard",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.answer_point"
+   },
+   {
+    "kind": "about",
+    "to": "M.two_digit_reduction"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.domain",
+  "payoff": "tells the next reader which generalisation is available and which is not, per axiom",
+  "provenance": [
+   {
+    "anchor": "each domain axiom",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Each domain axiom breaks a NAMED step if dropped -- the sparse domain, the 2-power size, and the rate relation -- so the hypotheses are load-bearing individually rather than as a package.",
+  "status": "DERIV",
+  "verified_how": "stated in the audit with the broken step named for each axiom"
+ },
  "K.coding.every_kill_is_a_depth_condition": {
   "concepts": [
    "C.witt_components",
@@ -2416,6 +2453,44 @@
   "status": "PROVED",
   "verified_how": "stated in the canonical document as a fence; the O lane's sign word freedom is b -> b + ker A, which is not TIV's seat"
  },
+ "K.coding.one_lemma_one_dictionary_one_map_one_integer": {
+  "concepts": [
+   "C.subtraction",
+   "C.fold",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.boolean_fold_identity"
+   },
+   {
+    "kind": "about",
+    "to": "M.kernel_functional_law"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.rung",
+  "payoff": "the rung is simultaneously the codimension, the spectral gap, the count of untouched cells, and the fold's fixed point -- four quantities the corpus could otherwise carry as four objects",
+  "provenance": [
+   {
+    "anchor": "one integer (the rung) is simultaneously codimension, spectral gap",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The chain is cohesive by construction: one lemma drives every reduction including the digit calculus, one dictionary turns certification into symmetric functions, one map drives every descent and is derived rather than posited, and one integer is four things at once.",
+  "status": "DERIV",
+  "verified_how": "stated as the chain's own audit line, with each of the four identifications proved in its own item"
+ },
  "K.coding.one_object_six_languages": {
   "concepts": [
    "C.information_crystal"
@@ -3372,6 +3447,56 @@
   "status": "DERIV",
   "verified_how": "[P] -- from the conductor of the character"
  },
+ "K.coding.the_budget_cannot_close_on_the_kernel_alone": {
+  "concepts": [
+   "C.two_horn_budget",
+   "C.merkle_collision"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.fibre_collapse"
+   },
+   {
+    "kind": "about",
+    "to": "M.K2_family_decay"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "c426586",
+    "file": "experiments/r436_exhaustive.py",
+    "kind": "COMPUTATION",
+    "measures": "the family stratum profile and the per-stratum image collapse",
+    "null": "the family-level decay law, measured on the same censuses",
+    "scale": "exhaustive at n = 16 and 32",
+    "verdict": "no family-level decay through t = 3; image collapse 86x, 62x, then exactly 8"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "null": "the family-level law that had been believed, whose measured profile peaks at t = 2 instead of decaying -- so the null is the previous reading of the same data",
+  "object": "O.family",
+  "provenance": [
+   {
+    "anchor": "the budget CANNOT close on K1 alone",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "scale": "exhaustive at n = 16 and n = 32, across all strata",
+  "standing": "LIVE",
+  "statement": "The budget cannot close on the kernel law alone: family excess grows about 3.2 bits per doubling while image excess stays flat, so the per-stratum image bound is a required second half rather than an optimisation.",
+  "status": "MEASURED",
+  "verified_how": "[M] exhaustive; the profile is recorded stratum by stratum"
+ },
  "K.coding.the_budget_is_the_injected_inequality": {
   "concepts": [
    "C.invisibility_budget",
@@ -4196,6 +4321,40 @@
   "statement": "A precision correction, owned: the Lucas coordinates were phrased as up-set counts, which is the mod-2 shadow of the integral statement. Over Z they are the binomial Mahler moments, and the extra structure is what separates the phase plane from the kill plane.",
   "status": "DERIV",
   "verified_how": "stated as an owned precision note against the earlier phrasing"
+ },
+ "K.coding.the_vacuity_theorems_are_theorems": {
+  "concepts": [
+   "C.absence_taxonomy",
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.complexity"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.answer_point"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.code",
+  "payoff": "answers the first question a referee asks -- is the hypothesis doing any work -- with four theorems instead of a paragraph",
+  "provenance": [
+   {
+    "anchor": "the four vacuity theorems (A15–A18) are stated as theorems",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The pigeonhole is PROVABLY vacuous and overlap counting provably vacuous at every rate, and these are stated as theorems rather than as apologies -- so the result is not a repackaged triviality and the open items are the only inputs the chain cannot supply itself.",
+  "status": "PROVED",
+  "verified_how": "four vacuity theorems, each proved in its own item; the radius is separately attained by an explicit unconditional attack"
  },
  "K.coding.the_wall_is_the_trinomial": {
   "concepts": [

@@ -50,6 +50,119 @@
   ],
   "what_would_settle_it": "a search at h = 64 with the Witt-digit equation as the filter, restricted by L2 (v(e_2(A)) <= H/2 - 4) and by section 57's parity law; no hit with those filters would make the odd-odd stratum a finite exception set to prove by hand"
  },
+ "Q.K1_kernel_law": {
+  "about": [
+   "O.family",
+   "O.T",
+   "O.rung"
+  ],
+  "asks": "K1, the kernel law: is every kernel vector a symmetry -- rank = 2t - 1 - #(independent local symmetries), each deficiency re-embedding the configuration one stratum deeper, so that the excess telescopes?",
+  "buys": "half the budget, and with the fibre law the whole of it. Classically this is PROUHET RIGIDITY on 2-power domains, with ties as Prouhet-Tarry-Escott pairs",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.kernel_functional_law"
+   },
+   {
+    "kind": "about",
+    "to": "M.collision_law"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "every kernel vector is a symmetry",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "CHAIN.md"
+   },
+   {
+    "anchor": "the kernel law is PROUHET RIGIDITY on 2-power domains",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "CHAIN.md"
+   }
+  ],
+  "what_would_settle_it": "the depth bookkeeping of the renormalization induction -- the single named obstacle. A skeleton exists (parity per order, distinct leading orders forbidding kernels, collisions as tree coincidences), and what remains is composing it into the induction and turning the dimension gap into a rank statement. Done: the first stratum, and the second in closed form"
+ },
+ "Q.K3_cleanness": {
+  "about": [
+   "O.TIV",
+   "O.N_0"
+  ],
+  "asks": "K3: is the named prime clean -- does the prime ideal avoid the short ternary vectors?",
+  "buys": "removes the last characteristic-p dependence from the chain",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.field_requirement"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "cleanness at the named prime",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "CHAIN.md"
+   },
+   {
+    "anchor": "no averaging over primes may be used",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "CHAIN.md"
+   }
+  ],
+  "what_would_settle_it": "decidable per instance, and UNCONDITIONAL above the weight floor. The fence that matters: no averaging over primes may be used, so a density argument is barred rather than merely weak"
+ },
+ "Q.K6_fibre_law": {
+  "about": [
+   "O.family",
+   "O.T"
+  ],
+  "asks": "K6, the fibre law: what are the per-stratum IMAGE bounds for the asymmetric deep strata?",
+  "buys": "the other half of the budget. The kernel law alone cannot close it, because family excess grows and image excess does not",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.fibre_collapse"
+   },
+   {
+    "kind": "about",
+    "to": "M.collision_law"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "the budget CANNOT close on K1 alone",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "CHAIN.md"
+   }
+  ],
+  "what_would_settle_it": "the mechanism is that certificate fibres are TIES of the length-2 mid-index window, and anchor transport classifies the anchored ties -- the mid-index pair is the open case. First targets: the fibre-8 structure at depth 4 and above, and the image asymmetry between two named pencils"
+ },
+ "Q.answer_point_independence": {
+  "about": [
+   "O.delta_star",
+   "O.code"
+  ],
+  "asks": "Are the two triples of routes to the answer point the same three routes? The chain's audit says it is forced three independent ways -- geometry, arithmetic, dynamics -- while the digital landing document gives three derivations named linear geometry, tree and spectrum.",
+  "buys": "the difference between three independent confirmations and six, or between three and fewer than three. This is the exact failure the corpus was rebuilt to prevent: 'eight independent routes' that all stopped at the same bound because they were not eight routes",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.answer_point"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "the answer point is forced three independent ways (A12 geometry, B11 arithmetic",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "CHAIN.md"
+   }
+  ],
+  "what_would_settle_it": "run the independence query over the derivation steps once both triples are entered as steps: two paths are independent iff they share no intermediate formula and no concept. The corpus has the machinery and not yet the steps -- the three derivations of the answer point were deferred in the original backfill and are still deferred"
+ },
  "Q.dust_list": {
   "about": [
    "O.dichotomy",
