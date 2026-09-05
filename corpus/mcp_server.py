@@ -252,6 +252,42 @@ def t_object_forms(a):
                         if equiv > 1 else None)}
 
 
+
+def t_dossier(a):
+    """Everything held about one object or mechanism, in one call.
+
+    `ask` ranks across the whole graph; `dossier` is the opposite move -- fix the
+    subject and return its complete file. The `unbanked` block is the half that
+    keeps it honest: how much of the repository still discusses this that the
+    corpus has never read. Absence from a dossier is UNSEARCHED, not absent.
+    """
+    g = C.load()
+    d = C.dossier(g, a["id"], with_unbanked=a.get("unbanked", True))
+    if d.get("error"):
+        return d
+    def brief(m):
+        return {k: {"text": v.get("statement") or v.get("expr"),
+                    "status": v.get("status"), "standing": v.get("standing"),
+                    "read_depth": v.get("read_depth"),
+                    "verified_how": v.get("verified_how"),
+                    "provenance": v.get("provenance")}
+                for k, v in m.items()}
+    out = {"id": d["id"], "registry": d["registry"], "counts": d["counts"],
+           "live": brief(d["live"]), "closed": brief(d["closed"]),
+           "steps": d["steps"], "bridges": d["bridges"],
+           "literature": d["literature"], "questions": d["questions"],
+           "quarantine": d["quarantine"]}
+    if d.get("unbanked"):
+        u = d["unbanked"]
+        out["unbanked"] = {
+            "terms": u["terms"], "total_mentions": u["total"],
+            "files_not_cited": u["n_files"], "top_files": u["files"],
+            "_note": "these files mention the subject and nothing in the corpus "
+                     "cites them. Read them with `python3 corpus/batch.py read "
+                     "<sha>` before concluding anything is absent."}
+    return out
+
+
 def t_regime(a):
     g = C.load()
     r = a["regime"]
@@ -758,6 +794,12 @@ TOOLS = [
      obj(id="string", _required=["id"]), t_independence),
     ("downstream", "What breaks if this node or step falls. Run this before "
      "refuting anything.", obj(id="string", _required=["id"]), t_downstream),
+    ("dossier", "EVERYTHING held about one object or mechanism: live, closed "
+     "and why, the steps that touch it, its bridges, whether the literature was "
+     "searched -- plus how much of the repo still mentions it that the corpus "
+     "has never read. Call this BEFORE deriving anything about a subject; it is "
+     "what stops the same mechanism being re-derived under a second name.",
+     obj(id="string", unbanked="boolean", _required=["id"]), t_dossier),
     ("object_forms", "Every formulation of one object, flagging non-canonical "
      "forms so restatement is not counted as confirmation.",
      obj(object="string", _required=["object"]), t_object_forms),

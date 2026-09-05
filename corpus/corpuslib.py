@@ -806,3 +806,168 @@ def similar_ids(name, registry, threshold=0.55):
                 hits.append((round(j, 3), k, v.get("name", "")))
                 break
     return sorted(hits, reverse=True)
+
+
+# =====================================================================
+# DOSSIER — everything the corpus holds about one object or concept,
+# and an honest count of what it has not read.
+# =====================================================================
+#
+# The registries answer "is this thing registered?"; the views answer "what does
+# the graph look like?". Neither answers the question the corpus exists for:
+# *show me everything about this object.* Without it the material about one
+# object is scattered across nine claim shards, eight formula shards, steps.json,
+# bridges.json, literature.json and quarantine.json, and a fresh session has to
+# reassemble it from grep -- which is how the same mechanism gets re-derived
+# under a second name. `O020` in this repo's own history says it plainly:
+# "Seventh duplication of the session, caught only when 'chirality' was first
+# grepped."
+#
+# The `unbanked` half is the part that keeps the dossier honest. A dossier that
+# lists nine banked claims looks complete; the same dossier saying "and 340
+# mentions across 96 files that the corpus has never read" is the truth. Absence
+# from the corpus is UNSEARCHED, not absent -- the same rule coverage() applies
+# to time, applied to subject.
+
+def aliases_of(rec, node_id):
+    """Grep terms for a node: its declared aliases, its `name` with the leading
+    article stripped, and the id's own tail."""
+    terms = list(rec.get("aliases") or [])
+    name = (rec.get("name") or "").strip()
+    for art in ("the ", "a ", "an "):
+        if name.lower().startswith(art):
+            name = name[len(art):]
+            break
+    if name:
+        terms.append(name)
+    tail = node_id.split(".", 1)[1] if "." in node_id else node_id
+    terms.append(tail.replace("_", " "))
+    terms.append(tail)
+    seen, out = set(), []
+    for t in terms:
+        t = t.strip()
+        if len(t) >= 3 and t.lower() not in seen:
+            seen.add(t.lower())
+            out.append(t)
+    return out
+
+
+def unbanked_mentions(g, node_id, terms=None, limit=12):
+    """Where this node is talked about in the repo but not (yet) cited by it.
+
+    Counts occurrences of the node's alias terms across the HEAD tree's prose,
+    then subtracts the files the node's own provenance already cites. What comes
+    back is the reading list: the places that discuss this object which nothing
+    in the corpus rests on.
+    """
+    rec = registry_entry(g, node_id)
+    if rec is None:
+        return {"terms": [], "files": [], "total": 0, "cited": []}
+    terms = terms or aliases_of(rec, node_id)
+    cited = set()
+    for k, v in _nodes_referencing(g, node_id).items():
+        for t in (v.get("provenance") or []):
+            if t.get("file"):
+                cited.add(t["file"])
+    da = rec.get("defined_at") or {}
+    if da.get("file"):
+        cited.add(da["file"])
+    counts = {}
+    for term in terms:
+        try:
+            out = subprocess.run(
+                ["git", "grep", "-cFiw", "--", term, "HEAD", "--",
+                 "*.md", "*.txt", "notes/", ":(exclude)corpus/"],
+                cwd=ROOT, capture_output=True, timeout=90).stdout.decode(
+                    "utf-8", "replace")
+        except Exception:
+            continue
+        for line in out.split("\n"):
+            if ":" not in line:
+                continue
+            _, _, rest = line.partition(":")
+            path, _, n = rest.rpartition(":")
+            if not path or not n.isdigit():
+                continue
+            counts[path] = counts.get(path, 0) + int(n)
+    files = sorted(((n, f) for f, n in counts.items() if f not in cited),
+                   reverse=True)
+    return {"terms": terms, "total": sum(n for n, _ in files),
+            "n_files": len(files), "files": files[:limit],
+            "cited": sorted(cited)}
+
+
+def registry_entry(g, node_id):
+    for coll in ("objects", "concepts", "domains", "regimes"):
+        if node_id in g.get(coll, {}):
+            return g[coll][node_id]
+    return None
+
+
+def _nodes_referencing(g, node_id):
+    """Every claim/formula that names this node in any structural field."""
+    out = {}
+    for k, v in g["claims"].items():
+        if (v.get("object") == node_id
+                or node_id in (v.get("concepts") or [])
+                or node_id in (v.get("domains") or [])
+                or node_id in (v.get("holds_in") or [])
+                or any(e.get("to") == node_id for e in edges_of(v))):
+            out[k] = v
+    for k, v in g["formulas"].items():
+        if (node_id in (v.get("symbols") or {}).values()
+                or node_id in (v.get("holds_in") or [])
+                or any(e.get("to") == node_id for e in edges_of(v))):
+            out[k] = v
+    return out
+
+
+def dossier(g, node_id, with_unbanked=True):
+    """Everything about one object or concept, split live / closed / unresolved.
+
+    The three sections are not cosmetic. PLAN Part VIII says an answer that omits
+    what is closed nearby is worse than grep, because the reader re-walks a route
+    that already died; and an answer that does not separate LIVE from SUPERSEDED
+    is how a retracted constant travels downstream.
+    """
+    rec = registry_entry(g, node_id)
+    if rec is None:
+        return {"id": node_id, "error": "not registered",
+                "did_you_mean": [i for i, _ in
+                                 similar_ids(node_id, {**g["objects"],
+                                                       **g["concepts"]})]}
+    refs = _nodes_referencing(g, node_id)
+    live, closed = {}, {}
+    for k, v in refs.items():
+        (closed if v.get("standing") in ("REFUTED", "SUPERSEDED", "TERMINAL")
+         else live)[k] = v
+
+    steps = [s for s in g["steps"]
+             if node_id in (s.get("via") or [])
+             or s.get("to") in refs or any(f in refs for f in s.get("from", []))]
+    bridges = {k: v for k, v in g["bridges"].items()
+               if node_id in (v.get("via") or [])
+               or node_id in (v.get("concepts") or [])
+               or node_id in (v.get("objects") or [])
+               or node_id in (v.get("domains") or [])}
+    lit = {k: v for k, v in g["literature"].items()
+           if node_id in (v.get("about") or [])}
+    qs = {k: v for k, v in g["questions"].items()
+          if node_id in (v.get("about") or [])
+          or node_id in (v.get("objects") or [])
+          or node_id in json.dumps(v)}
+    quar = [q for q in g["quarantine"] if node_id in json.dumps(q)]
+
+    kin = rec.get("kin") or []
+    d = {"id": node_id, "registry": rec, "kin": kin,
+         "live": {k: refs[k] for k in sorted(live)},
+         "closed": {k: refs[k] for k in sorted(closed)},
+         "steps": steps, "bridges": bridges, "literature": lit,
+         "questions": qs, "quarantine": quar,
+         "counts": {"live": len(live), "closed": len(closed),
+                    "steps": len(steps), "bridges": len(bridges),
+                    "literature": len(lit), "questions": len(qs),
+                    "quarantine": len(quar)}}
+    if with_unbanked:
+        d["unbanked"] = unbanked_mentions(g, node_id)
+    return d

@@ -7,6 +7,9 @@
     python3 corpus/build.py --schema   regenerate SCHEMA.md from corpuslib
     python3 corpus/build.py --anchors  also verify pinned anchors (slow)
     python3 corpus/build.py --stats    counts, for STATE.json
+    python3 corpus/build.py --dossier O.crystal [C.fold ...]
+                                      everything held about one object or
+                                      mechanism, plus what has not been read
 """
 
 import os
@@ -191,6 +194,112 @@ def view_quarantine(g):
        + _t(rows, ["subject", "why", "question that settles it", "commit"]))
 
 
+
+def _dossier_md(g, k, d):
+    """One node's whole file. Nothing here is abbreviated -- the point of the
+    dossier is that it is what you read INSTEAD of nine shards and a grep."""
+    rec = d["registry"]
+    sig = rec.get("signature") or {}
+    out = [f"\n## `{k}` — {rec.get('name', '')}\n"]
+    if rec.get("gloss"):
+        out.append(f"{rec['gloss']}\n")
+    if sig:
+        out.append(f"- **of** {sig.get('of')} → {sig.get('returns')}")
+        if sig.get("NOT"):
+            out.append(f"- **NOT** {sig['NOT']}")
+    if rec.get("defined_at"):
+        out.append(f"- definition: `{rec.get('definition_quality')}` at "
+                   f"`{rec['defined_at'].get('commit', '?')}` "
+                   f"{rec['defined_at'].get('file', '')}")
+    if rec.get("kin"):
+        out.append(f"- kin: {', '.join(rec['kin'])}"
+                   + (f" — separation: {rec['separation']}"
+                      if rec.get("separation") else ""))
+    c = d["counts"]
+    out.append(f"- **{c['live']} live · {c['closed']} closed · {c['steps']} step(s)"
+               f" · {c['bridges']} bridge(s) · {c['literature']} review(s)"
+               f" · {c['questions']} question(s)**")
+
+    def block(title, items, note=""):
+        if not items:
+            return
+        out.append(f"\n**{title}**" + (f" — *{note}*" if note else "") + "\n")
+        out.append(_t([[i, _c(v.get("statement") or v.get("expr") or ""),
+                        v.get("status"), v.get("standing"),
+                        v.get("read_depth", "")]
+                       for i, v in sorted(items.items())],
+                      ["id", "statement / expr", "status", "standing", "read"]))
+
+    block("Live", d["live"])
+    block("Closed", d["closed"],
+          "refuted is false; terminal is true and leads nowhere; "
+          "superseded has a successor. Cite freely, build on none")
+    if d["steps"]:
+        out.append("\n**Derivation steps**\n")
+        out.append(_t([["+".join(s.get("from", [])), s.get("to"),
+                        ", ".join(s.get("via") or []), s.get("standing"),
+                        _c(s.get("verified_how", ""))]
+                       for s in d["steps"]],
+                      ["from", "to", "via", "standing", "verified"]))
+    if d["bridges"]:
+        out.append("\n**Bridges**\n")
+        out.append(_t([[i, v.get("type"), " ↔ ".join(v.get("domains", [])),
+                        _c(v.get("what", "")), _c(v.get("fence", ""))]
+                       for i, v in sorted(d["bridges"].items())],
+                      ["id", "type", "domains", "what crosses", "fence"]))
+    if d["literature"]:
+        out.append("\n**Literature**\n")
+        out.append(_t([[i, v.get("verdict"), v.get("as_of"), _c(v.get("summary", ""))]
+                       for i, v in sorted(d["literature"].items())],
+                      ["id", "verdict", "as of", "summary"]))
+    if d["questions"]:
+        out.append("\n**Open questions**\n")
+        out.append(_t([[i, _c(v.get("asks", "")), _c(v.get("buys", ""))]
+                       for i, v in sorted(d["questions"].items())],
+                      ["id", "asks", "buys"]))
+    if d["quarantine"]:
+        out.append("\n**In quarantine**\n")
+        out.append(_t([[_c(q.get("subject", "")), _c(q.get("question", ""))]
+                       for q in d["quarantine"]],
+                      ["subject", "question that settles it"]))
+    u = d.get("unbanked")
+    if u and u["total"]:
+        out.append(f"\n**Not read yet** — {u['total']} mention(s) of "
+                   f"{', '.join(repr(t) for t in u['terms'])} across "
+                   f"{u['n_files']} file(s) the corpus does not cite. "
+                   f"*Absence from the sections above is UNSEARCHED, not absent.*\n")
+        out.append(_t([[n, f] for n, f in u["files"]], ["hits", "file"]))
+    return "\n".join(out)
+
+
+def view_dossiers(g, deep=True):
+    """One file per registered object and concept, in one document.
+
+    The corpus's material about a single object lives in nine claim shards, eight
+    formula shards, steps.json, bridges.json, literature.json, questions.json and
+    quarantine.json. Nothing assembled it, so answering "what do we know about the
+    crystal?" meant grep -- and grep is what re-derives a mechanism under a second
+    name. This is the assembled answer, with the unread remainder named.
+    """
+    out = ["# Dossiers — everything held about each object and mechanism\n",
+           "*Generated. Each entry is the whole file: what is live, what is "
+           "closed and why, the derivation steps that touch it, the bridges it "
+           "carries, whether the literature was searched — and how much of the "
+           "repository still mentions it that the corpus has never read.*\n"]
+    objs = sorted(g["objects"].items())
+    cons = sorted(g["concepts"].items())
+    out.append("\n---\n\n# Objects\n")
+    for k, _ in objs:
+        out.append(_dossier_md(g, k, C.dossier(g, k, with_unbanked=deep)))
+    out.append("\n---\n\n# Mechanisms and concepts\n")
+    for k, _ in cons:
+        d = C.dossier(g, k, with_unbanked=deep)
+        if not any(d["counts"].values()) and not (d.get("unbanked") or {}).get("total"):
+            continue
+        out.append(_dossier_md(g, k, d))
+    _w("DOSSIERS.md", "\n".join(out))
+
+
 def stats(g):
     return {"claims": len(g["claims"]), "formulas": len(g["formulas"]),
             "steps": len(g["steps"]), "objects": len(g["objects"]),
@@ -250,6 +359,19 @@ def main():
     if "--stats" in args:
         print(json.dumps(stats(g), indent=1, sort_keys=True))
         return 0
+    dossier_of = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if "--dossier" in args:
+        if not dossier_of:
+            print("usage: build.py --dossier <O.x|C.x> [--shallow]")
+            return 2
+        for nid in dossier_of:
+            d = C.dossier(g, nid, with_unbanked="--shallow" not in args)
+            if d.get("error"):
+                print(f"{nid}: {d['error']}. did you mean: "
+                      f"{', '.join(d.get('did_you_mean') or []) or '(nothing close)'}")
+                return 2
+            print(_dossier_md(g, nid, d))
+        return 0
 
     problems = C.lint(g, deep="--fast" not in args,
                       anchors="--anchors" in args)
@@ -265,6 +387,9 @@ def main():
     for fn in (view_frontier, view_atlas, view_math, view_negative,
                view_domains, view_literature, view_quarantine):
         fn(g)
+    # the unbanked-mention scan greps the HEAD tree once per alias, so it is the
+    # slow part of a build; --fast skips it and the view says so by omission.
+    view_dossiers(g, deep="--fast" not in args)
     for x in problems:
         print("  ERROR   " + x)
     for x in notes:
