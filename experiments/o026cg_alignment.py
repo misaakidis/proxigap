@@ -57,4 +57,16 @@ N = 32; T = np.array([3, 5, 8, 16, 26, 30]); w = np.exp(2j*np.pi/N)
 m = max(abs((w**(c*T)).sum())**3 - 3*abs((w**(c*T)).sum())*abs((w**(2*c*T % N)).sum()) - 2*abs((w**(3*c*T % N)).sum()) for c in range(1, N, 2))
 assert abs(m - 0.734) < 1e-2 and abs(glob[0] - m) < 1e-6, (m, glob)
 print(f"(c) extremal margin {m:.3f} on the 32-gon at {tuple(T)}; least over all runs {glob[0]:.3f} at {glob[1]}")
+
+# (d) correction: exactly flat pair-free sets (D(k) = D(k+h) for all k != 0 mod h) exist for n = 2, 3, 7; none for n = 4, 5, 6, 8 at h <= 16
+def flat(T, h):
+    N = 2*h; D = [0]*N
+    for a in T:
+        for b in T:
+            if a != b: D[(a-b) % N] += 1
+    return all(D[k] == D[(k+h) % N] for k in range(1, h))
+for h in (8, 16):
+    have = {n: any(flat([s + h*e for s, e in zip(S, eps)], h) for S in itertools.combinations(range(h), n) for eps in itertools.product((0, 1), repeat=n)) for n in range(2, 9)}
+    assert have == {2: True, 3: True, 4: False, 5: False, 6: False, 7: True, 8: False}, have
+print("(d) flat pair-free sets exist exactly for n = 2, 3, 7 among n <= 8 at h = 8, 16; none at the surviving mass 6 [finite]")
 print("OK")
