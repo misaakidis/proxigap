@@ -2070,3 +2070,11 @@ isolates of this batch were given the edges the confrontation had already
 established. Back to the pre-existing 1 claim + 1 formula.
 
 **Batch bound:** commits — 25, the ceiling, and the O lane is complete.
+
+**Correction to batch 28, same day.** Three of the steps added while connecting
+the batch's isolates carried the *chart's* commit and path with anchors that
+actually live in the two §§46–53 / §§54–70 synthesis notes. `build.py --lint
+--anchors` refused all three by name. Fixed to their real blobs. Worth recording
+because it is invariant 1 doing precisely the job it exists for — a provenance
+tuple that pointed at a real file and a real commit, and whose anchor was not in
+that blob, would have been invisible to every other check.

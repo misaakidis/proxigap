@@ -3314,9 +3314,9 @@
   "provenance": [
    {
     "anchor": "the fold AIR `e_k(U²) = e_k² + 2(−1)^k Σ_{i<k}(−1)^i e_i e_{2k−i}`",
-    "commit": "c426586",
-    "date": "2026-09-05",
-    "file": "THE_BOOLEAN_CHART.md"
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
    }
   ],
   "standing": "LIVE",
@@ -3333,9 +3333,9 @@
   "provenance": [
    {
     "anchor": "**The lift operator.** `L = (1+e₂)·( ) + (1+σ₃) + e₁F`",
-    "commit": "c426586",
-    "date": "2026-09-05",
-    "file": "THE_BOOLEAN_CHART.md"
+    "commit": "cab6052",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
    }
   ],
   "standing": "LIVE",
@@ -3352,9 +3352,9 @@
   "provenance": [
    {
     "anchor": "`e₃(S₀) = z²yV³(1+z²)` makes the base member phase at every conductor",
-    "commit": "c426586",
-    "date": "2026-09-05",
-    "file": "THE_BOOLEAN_CHART.md"
+    "commit": "1495f5f",
+    "date": "2026-09-04",
+    "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
    }
   ],
   "standing": "LIVE",
