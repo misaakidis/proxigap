@@ -189,6 +189,25 @@ for h in (16, 32):
             assert (nz == 1) == (j == 0 or j == p), (h, A, j, nz)
     print(f"    h = {h:3d}: OK")
 
+# ---------------------------------------------------------------- (3d) Theorem D
+print("(3d) THEOREM D: elimination fails exactly at the self-dual splits p+q = 2j, p,q even")
+for j in range(3, 12):
+    sd = []
+    for p in range(3, 4 * j):
+        for q in range(3, 4 * j):
+            R = [r for r in range(0, j + 1) if (j - r) % 2 == 0 and r <= p and j - r <= q]
+            if not R: continue
+            if sorted(R) == sorted(p - r for r in R) and \
+               sorted(j - r for r in R) == sorted(q - (j - r) for r in R):
+                sd.append((p, q))
+    masses = {p + q for p, q in sd}
+    assert masses <= {2 * j}, (j, masses)
+    assert all(p % 2 == 0 and q % 2 == 0 for p, q in sd), (j, sd)
+    if j == 3: assert sd == [], sd            # rung 3 has NONE in range
+    else: assert sd == [(p, 2 * j - p) for p in range(4, 2 * j - 3, 2)], (j, sd)
+print("    every self-dual split has p+q = 2j with p,q even; rung 3 has none with both halves >= 3")
+print("    -> that is exactly why §§78-79 closed rung 3 and the same route stalls at rung 4")
+
 # ---------------------------------------------------------------- (4) duality and the floor
 print("(4) duality e_j(T) = e_n(T) e_{n-j}(-T), hence n >= j+4 given safety(1),(2),(3)")
 for h in (16, 32):
