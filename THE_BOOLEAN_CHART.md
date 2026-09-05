@@ -1037,6 +1037,14 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The two-term lines (O026 §115) `[P]`+`[T]`:** the line `x^{k+M} + εx^{n−j}`, `x^k` is pierced by every coset union of
+  `μ_M` obeying one sign condition `ζ^{ΣT} = −ε(−1)^t` (the top record is a root of unity and cancels the constant the first
+  monomial deposits), certificate `∓e_1(Y)`, at every rung `a ∈ [M+1, 2M]`: census `3^{n/2M}/(n/M)`, the coordinate staircase
+  one bracket up. Exact at `n = 32` (113 vs 49) and `n = 64` (277,537 vs 6561). At the menu the line `x^{k+4096} − x^{n−4096}`
+  attacks rung 8192 with census `2^{194.9}` against the budget `2^{128}`, hence every rung below it: **the answer point moves
+  from `a^* = 2^{s^*−1}+1 = 4097` (THE_PROOF §9) to `a^* = 2^{s^*}+1 = 8193`, `δ^* = 0.49219`**, the rung §106 certifies by
+  Minkowski for the 256-bit fields. O2 is open at the corrected rung. Harness `experiments/o026cy_two_term.py`.
+
 - **The sporadics from the horizon (O026 §114) `[T]`:** the flat pair-free sets of §97 are Barker-2, Barker-3 (dilated) and
   Barker-7 written on the antipodal classes; one fold down each is a regular gon minus one vertex, centroid a root of unity;
   lifting the gon-minus-a-vertex with every sign word yields exactly the Barker-7 orbit at `h = 8` and nothing at `h = 16`.
