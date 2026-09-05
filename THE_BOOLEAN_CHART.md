@@ -1037,6 +1037,13 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The polynomial `F_T` and the non-lacunarity conjecture (O026 §99) `[P]` + `[T-enum]`:** the records are the coefficients
+  of `F_T(X) = Π(X − ζ^t)`; Newton, duality, the fold, pair-freeness, energy, digits and the unit criterion are its
+  log-derivative, reversal, `F(X)F(−X) = ±F_{2T}(X²)`, coprimality, Parseval, expansion at `X = 1`, and divisibility; rung `j`
+  is a one-gap DFT minor. The whole ladder is one statement — *fold-injective at a prime power ⟹ non-lacunary* — a
+  Chebotarev-type conjecture, exhaustive at `N = 16, 32, 25, 27, 49`, sampled at `64, 81`; composite conductors fail it.
+  Harness `experiments/o026ci_polynomial.py`.
+
 - **The unit criterion (O026 §98) `[P]`:** rung 3 is the cocycle `σ₃(e₁) = e₁(p₂ − e₂)` (Newton with `p₃ = σ₃(e₁)`), so
   `p₂ − e₂` is a unit; its odd augmentation `n(3−n)/2` is Kummer and the mass law in one parity (`n ≡ 1, 2 \pmod 4`),
   killing `(6,6)` before any split; second digit `(n−1)ΣT ≡ v(e₁) \pmod 2`; at `p ≥ 5` rung 3 is the functional equation

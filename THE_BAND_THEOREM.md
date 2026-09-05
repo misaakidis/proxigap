@@ -83,7 +83,9 @@ the theorem then applies verbatim, with the Pell equation of the system's own "r
    runs at every rung and in every abelian `p`-group. False at `p = 2` at every rung (silent sets exist at rungs 2–6 at
    `h = 16`), which is exactly why `p = 2` needs Theorem D.
 2. **Rungs `j ≥ 4` at `p = 2`** `[C]`: Theorems A, B and the mass bound hold; the pair equations stop being binomials at
-   `|A| ≥ 5` (§80).
+   `|A| ≥ 5` (§80). **Stated once for all rungs (§99): the polynomial `F_T = Π(X − ζ^t)` of a fold-injective set at a
+   prime-power conductor is never lacunary — a Chebotarev-type conjecture on one-gap DFT minors; `[T-enum]` at `N = 16, 32, 25, 27, 49`,
+   sampled at `64, 81`; false at composite conductors (`X³ − 1` from a coset of `μ_3` in `ℤ/12`).**
 3. **Non-cyclic `p`-groups** `[C]`: proved for `ℤ/2^k × (ℤ/2)^r` (§83); open with two cyclic factors of order `≥ 4`, where
    the halves' ring is not a domain.
 4. **TIV** `[C]`: equidistribution of the first three power sums of a section over `μ_{2h} ⊆ 𝔽_ℓ^×`; a question about the
