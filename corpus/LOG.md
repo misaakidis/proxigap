@@ -1393,3 +1393,91 @@ layer is the obvious next improvement.
 The seven notices are the honest to-do list, and every one of them names a real
 gap rather than a stylistic preference. That is the state I would rather hand over
 than a clean board.
+
+---
+
+# BATCH 20 — the audit, and the workflow that produced the gaps
+
+*2026-09-05, against `origin/main` `c426586`. Minted nothing. Measured the first
+build, fixed the four things the measurement blamed, and pointed the cursor at
+the 714 unbanked commits. Full reasoning in `APPROACH.md`.*
+
+## Where the corpus was
+
+**On an unmerged branch.** `claude/admiring-edison-khsnq3`, tip `4e67f3a1`. PR #5
+merged that branch at `bdd0790` — the plan — and the 43 commits that actually
+built the corpus came after it and never landed, so `corpus/` on `main` held
+`PLAN.md` alone and the MCP server registered in `.mcp.json` had no script to run.
+Merged here unchanged; the branch touches `corpus/` only and `main` had not
+touched `corpus/` since `bdd0790`, so it applied clean.
+
+## What the measurement found
+
+| | |
+|---|---|
+| claims / formulas mined from a **commit message** | 73 of 92 · 101 of 134 |
+| PROVED/THM nodes at `read_depth: COMMIT` | **148** |
+| provenance tuples with **no anchor** | **241 of 383** |
+| sites where the presentation layer truncated text | **20** |
+| objects / formulas against `PLAN.md`'s own budgets | 27 of ~80 · 134 of ~250 |
+| concepts with ≤ 2 nodes attached | **49 of 78** |
+| commits since the watermark, swept | **0 of 714** |
+
+## The reading of it
+
+Not indiscipline. **The plan stated rules that the tools made expensive**, and in
+every case the cheap path won:
+
+- Gate 0 says the commit is a pointer and the note is the source. `batch.py` had
+  `next` (subjects) and `body` (the message) and **no command that showed a
+  note**. Two thirds of the corpus was mined from messages.
+- Provenance is unrottable because the anchor resolves in the blob. Getting an
+  anchor verbatim out of a 30k-char note by hand is fiddly, and there was no
+  helper, so 241 tuples have none and invariant 1 cannot run on them.
+- The near-duplicate refusal is the *"single most important anti-drift
+  mechanism"* (PLAN V.2) and it printed the candidate it wanted you to recognise
+  cut at 120 characters.
+- The corpus is subject-keyed in intent and had **no subject-keyed view**, so the
+  cheapest way to answer "what do we know about X" was to derive X again. `O020`
+  in this repo's own voice: *"Seventh duplication of the session, caught only
+  when 'chirality' was first grepped."*
+
+## What changed
+
+1. **No surface truncates.** All 20 sites render the whole field, and
+   `presentation_truncation()` makes a text-field slice in `build.py`,
+   `mcp_server.py`, `corpuslib.py` or `batch.py` a lint **problem**. It caught
+   three sites the manual pass missed.
+2. **`batch.py read <sha>`** prints the note text a commit added or changed, in
+   full, and says explicitly when a commit has no note — the case where the
+   message used to get banked instead. **`anchor <sha> <file> <text>`** verifies
+   an anchor in the blob and prints the verbatim line. `body` now warns first.
+3. **`dossier`** assembles everything held on one subject — live, closed and why,
+   steps, bridges, literature, questions — and ends with the **unread remainder**:
+   `C.fold` 5 banked against 8385 mentions in 1470 uncited files; `O.crystal` 37
+   against 5566 in 918. `views/DOSSIERS.md`, 105 entries. That count is the
+   reading list and the progress bar.
+4. **The 714-commit gap is a backfill, walked backwards.** `STATE.json` said
+   forward, on the reasoning that the history is banked so a retraction lands on
+   an existing node. True for a short increment; false here — the range retracts
+   itself at least six times in the commit subjects alone (O020's seventh
+   duplication, O021's withdrawn transfer, O024 reversing O023 on TIV, O025's
+   rewrite to state only what stands, the superseded pre-§77 fence line, the two
+   refutations at the prime 3). Forward would bank each and repair it after, which
+   is what PLAN VI's "Why backwards" exists to prevent. Cursor `c426586`, target
+   `bdd0790`. The threshold is now written down: **over ~50 commits is a
+   backfill.**
+
+## Not done, deliberately
+
+Nothing was banked, relabelled or bulk-filled. The 148 message-mined nodes stay
+flagged rather than being retitled `NOTE`, because clearing that notice without
+reading is the one unrecoverable mistake available here — improvement 2 read three
+of them and **the content changed in all three**, one of them surfacing an unnoticed
+22-bit gain. They are repaired in P3, by reading.
+
+Two schema questions are flagged in `APPROACH.md` Part IV and left open: whether a
+*thread of work* is a node, and whether `CONCEPT` should carry a graded citation
+the way `OBJECT` does.
+
+**Batch bound:** neither — an audit batch, ended by its own scope.

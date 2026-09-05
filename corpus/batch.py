@@ -179,14 +179,26 @@ def cmd_body(sha):
 
 def cmd_advance(sha):
     st = state()
-    total = st["backfill"]["commits_total"]
-    before = st["backfill"]["commits_processed"]
-    left = int(git("rev-list", "--count", sha).strip()) - 1
-    st["backfill"]["cursor"] = sha[:7]
-    st["backfill"]["commits_processed"] = total - left
-    st["backfill"]["commits_remaining"] = left
+    bf = st["backfill"]
+    total = bf["commits_total"]
+    before = bf["commits_processed"]
+    # A gap backfill stops at `target`, not at genesis, so "remaining" is the
+    # distance from the new cursor DOWN TO the target -- not the whole ancestry.
+    target = bf.get("target")
+    if target and target != "d083cd1":
+        left = int(git("rev-list", "--count", f"{target}..{sha}").strip()) - 1
+    else:
+        left = int(git("rev-list", "--count", sha).strip()) - 1
+    left = max(left, 0)
+    bf["cursor"] = sha[:7]
+    bf["commits_processed"] = total - left
+    bf["commits_remaining"] = left
     moved = (total - left) - before
     st["batch"] = st.get("batch", 0) + 1
+    if left == 0:
+        bf["completed"] = True
+        print("  GAP CLOSED. Set mode to `incremental` and the watermark to the "
+              "head this backfill started from.")
     put(st)
     if moved < 5:
         print(f"  !! WARNING: this advance moved only {moved} commit(s). "
