@@ -70,7 +70,9 @@ the full-like part of the deep stratum now has a second, independent proof. The 
 
 > **every phase word with `p₂ ≠ 0` has `e₃ ∉ 𝔭₃`** — which with §73 would give safety(3) with no strata,
 
-exhaustively true at `h ≤ 32` (all strata) and untested off the full-like stratum beyond that. It is a **target**, not a belief.
+exhaustively true at `h ≤ 32` (all strata); at `h = 64` it passes its one direct test off the full-like stratum — all
+16,777,216 sign words of the 1024 mass-14 mixed members of the pair + quarter-turn family (the **shallow stratum**) have
+`e₃ ∉ 𝔭₃`, so **safety(3) holds on all of them**. Elsewhere at `h = 64` it is untested. It is a **target**, not a belief.
 The decisive missing object is a **phase-shadow census at `h = 64`**: `O016`'s generator needs `2^{32}` half-words there, and
 §74(d) proposes the two-level meet-in-the-middle (split each half again by parity, so `(e₁,e₂,e₃)(A)` is an explicit function of
 the six symmetric functions of two `2^{16}` tables) that would build it. With that census, the born bound, `d*` and the 3-adic

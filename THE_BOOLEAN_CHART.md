@@ -858,7 +858,9 @@ Harness `experiments/o026_radial_escape.py`.
 - **The 3-adic unit law is false (O026 §72) `[X]`:** a 62-point pair-free **phase** word at `h = 64` — shadow `ℤ/64 ∖ {17,49}`,
   the full circle minus one antipodal pair — has `e₃ ∈ 𝔭₃` (and `e₃ ≠ 0`). So §61(c), §66(a)'s "the kill target has a unit leaf at
   3", target 5, and §71(c) all fall, and the **prime-choice route at the prime 3 is closed** (`\bar{𝔭}₃` too, by `σ₋₁`). The law is
-  exhaustively TRUE at `h ≤ 32` — all 20,645,233,664 phase words, decided by the mod-3 pair equations
+  exhaustively TRUE at `h ≤ 32` — all 20,645,233,664 phase words — and at `h = 64` on all 16,777,216 sign words of the 1024
+  mass-14 mixed members of the pair + quarter-turn family (the **shallow stratum**, none full-like), which are therefore all
+  **safe** `[finite]`; decided by the mod-3 pair equations
   `e₃(T) = [e₃(A) + y a e₂(B)] + ζ[e₂(A) b + y e₃(B)]` as a meet-in-the-middle over the sign word `[finite]`. Twice now a census
   stopped one octave short of the first counterexample. Harness `experiments/o026bj_three_adic_refuted.py`.
 
