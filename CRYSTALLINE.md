@@ -19,7 +19,7 @@ exit theorem exactly where marked.
 > digits (one machine word per coefficient) binds unconditionally from the proved theorem, because a mod-`2^k` zero of
 > coefficients bounded by `C(h,3)` is an exact zero (O026 §81(c); the compiler at depth `k` is the same unit-division
 > argument, assert owed). At the deployed prime, binding = ℤ-safety(3) (proved) + the TIV certificate (per prime, not
-> run). The footer below is superseded accordingly.
+> run). The footer below is superseded accordingly. The chain read for the prize, for Crystalline and for FRI: `THE_GENERAL_CHAIN.md`.
 
 ## 1. What Crystalline is, operationally
 

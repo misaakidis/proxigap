@@ -930,6 +930,10 @@ Harness `experiments/o026_radial_escape.py`.
   with `Σ_c|p_ℓ|² ≤ κ_ℓ h n` gives `|T| ≤ C(j)` independent of `h` (`12, 57, 483, 5581` at `j = 3…6`), §80(g) made rigorous.
   Harness `experiments/o026br_two_statements.py`.
 
+- **The general chain, read three ways:** `THE_GENERAL_CHAIN.md` — four links on the smooth domain (flatness, the Galois
+  eigen-law, the mass bound at every rung, the finite step), then the same chain as the prize's safety half, as Crystalline's
+  binding at two / `3\log₂h` digits / the deployed prime, and as FRI soundness beyond Johnson; one ledger table.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's
