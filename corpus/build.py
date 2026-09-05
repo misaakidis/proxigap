@@ -26,6 +26,18 @@ def _t(rows, head):
     return "\n".join(out) if rows else "*(none yet)*"
 
 
+def _c(x):
+    """A table cell. NEVER truncates.
+
+    v1 of these views cut `statement` at 90 and 110 characters, mid-word, so the
+    generated surface -- the thing a human actually reads -- silently dropped the
+    end of every finding. The store holds the whole text and the cap that keeps it
+    readable is the 400-char limit on `statement` itself, enforced at write time.
+    A view's job is to show what was banked, not an abbreviation of it.
+    """
+    return str(x).replace("|", "\\|").replace("\n", " ").strip()
+
+
 def _w(name, text):
     os.makedirs(VIEWS, exist_ok=True)
     with open(os.path.join(VIEWS, name), "w", encoding="utf-8") as fh:
@@ -36,14 +48,14 @@ def _w(name, text):
 def view_frontier(g):
     rows = []
     for k, v in sorted(g["questions"].items()):
-        rows.append([k, v.get("asks", "")[:110], v.get("buys", "")[:60],
+        rows.append([k, _c(v.get("asks", "")), _c(v.get("buys", "")),
                      C.volatility(g, k)])
-    open_claims = [[k, v["statement"][:110], v.get("object", ""),
+    open_claims = [[k, _c(v["statement"]), v.get("object", ""),
                     C.volatility(g, k)]
                    for k, v in sorted(g["claims"].items())
                    if v.get("status") == "OPEN" and v.get("standing") == "LIVE"]
-    unver = [[k, v.get("statement", v.get("expr", ""))[:110],
-              v.get("verified_how", "")[:60]]
+    unver = [[k, _c(v.get("statement", v.get("expr", ""))),
+              _c(v.get("verified_how", ""))]
              for k, v in sorted({**g["claims"], **g["formulas"]}.items())
              if v.get("standing") == "UNVERIFIED"]
     _w("FRONTIER.md",
@@ -69,10 +81,10 @@ def view_atlas(g):
             out.append(f"- kin: {', '.join(v['kin'])}"
                        + (f" — separation: {v['separation']}"
                           if v.get("separation") else ""))
-        fs = [[fk, fv.get("expr", "")[:90], fv.get("status"), fv.get("standing")]
+        fs = [[fk, _c(fv.get("expr", "")), fv.get("status"), fv.get("standing")]
               for fk, fv in sorted(g["formulas"].items())
               if k in (fv.get("symbols") or {}).values()]
-        cs = [[ck, cv["statement"][:90], cv.get("status"), cv.get("standing")]
+        cs = [[ck, _c(cv["statement"]), cv.get("status"), cv.get("standing")]
               for ck, cv in sorted(g["claims"].items())
               if cv.get("object") == k]
         if fs:
@@ -120,13 +132,13 @@ def view_negative(g):
     for k, v in sorted({**g["claims"], **g["formulas"]}.items()):
         if v.get("standing") in ("REFUTED", "TERMINAL", "SUPERSEDED"):
             rows.append([v["standing"], k,
-                         v.get("statement", v.get("expr", ""))[:90],
+                         _c(v.get("statement", v.get("expr", ""))),
                          ", ".join(v.get("concepts", []) or v.get("via", []) or []),
                          v.get("killed_by", ""),
-                         v.get("superseded_by", "") or v.get("why_closed", "")[:50]])
+                         _c(v.get("superseded_by", "") or v.get("why_closed", ""))])
     dead_steps = [["STEP", f"{'+'.join(s['from'])}→{s['to']}", "",
                    ", ".join(s.get("via") or []), s.get("killed_by", ""),
-                   s.get("why_closed", "")[:50]]
+                   _c(s.get("why_closed", ""))]
                   for s in g["steps"] if s.get("standing") != "LIVE"]
     _w("NEGATIVE.md",
        "# Closed routes — visible everywhere, citable nowhere\n\n"
@@ -150,14 +162,14 @@ def view_domains(g):
                   ["id", "name", "params", "parent"]))
     out.append("\n## Bridges\n")
     out.append(_t([[k, v.get("type"), " ↔ ".join(v.get("domains", [])),
-                    v.get("what", "")[:80], v.get("fence", "")]
+                    _c(v.get("what", "")), _c(v.get("fence", ""))]
                    for k, v in sorted(g["bridges"].items())],
                   ["id", "type", "domains", "what crosses", "fence"]))
     _w("DOMAINS.md", "\n".join(out))
 
 
 def view_literature(g):
-    rows = [[k, ", ".join(v.get("about", [])), v.get("scope", "")[:80],
+    rows = [[k, ", ".join(v.get("about", [])), _c(v.get("scope", "")),
              v.get("verdict"), v.get("as_of")]
             for k, v in sorted(g["literature"].items())]
     _w("LITERATURE.md",
@@ -168,8 +180,8 @@ def view_literature(g):
 
 
 def view_quarantine(g):
-    rows = [[q.get("subject", "")[:70], q.get("why", "")[:70],
-             q.get("question", "")[:70],
+    rows = [[_c(q.get("subject", "")), _c(q.get("why", "")),
+             _c(q.get("question", "")),
              (q.get("provenance") or [{}])[0].get("commit", "")]
             for q in g["quarantine"]]
     _w("QUARANTINE.md",

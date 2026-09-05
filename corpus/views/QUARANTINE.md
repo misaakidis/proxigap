@@ -6,4 +6,4 @@
 
 | subject | why | question that settles it | commit |
 |---|---|---|---|
-| ROUND-NUMBER COLLISION: two tracks both number rounds 254-289 | The prize track's R254-289 (kissing catalogue, Musin cap, Baker certif | No action needed for the corpus itself -- this is recorded as a READIN | cbb23700 |
+| ROUND-NUMBER COLLISION: two tracks both number rounds 254-289 | The prize track's R254-289 (kissing catalogue, Musin cap, Baker certification, the parity supersession) are in batch 7. This batch's R254-289 (absence taxonomy, TTN-not-MERA, gamma gauge, the t-vs-q conflation sweep) are a DIFFERENT track entirely -- the harith programme -- committed months earlier. Same numbers, unrelated content. Nothing is mis-banked: every node here is anchored to a commit, so the two sets never touched. But any note or commit message citing 'R254' without a track is ambiguous. | No action needed for the corpus itself -- this is recorded as a READING WARNING. When a source cites a bare round number, resolve it by commit date before trusting the reference. | cbb23700 |

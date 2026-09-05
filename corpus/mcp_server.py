@@ -108,7 +108,7 @@ def t_ask(a):
         hits.append(h)
 
     closed = [{"id": k, "standing": v["standing"],
-               "text": (v.get("statement") or v.get("expr"))[:160],
+               "text": v.get("statement") or v.get("expr"),
                "killed_by": v.get("killed_by"),
                "successor": v.get("superseded_by")}
               for k, v in ns.items()
@@ -160,7 +160,7 @@ def t_search(a):
         out.append({"id": k, "type": v["_type"], "status": v.get("status"),
                     "standing": v.get("standing"),
                     "text": (v.get("statement") or v.get("expr")
-                             or v.get("name") or "")[:200]})
+                             or v.get("name") or "")})
     return {"count": len(out), "results": out[:a.get("limit", 60)]}
 
 
@@ -320,7 +320,7 @@ def t_negative(a):
         if key and key not in blob:
             continue
         out.append({"id": k, "standing": v["standing"],
-                    "text": (v.get("statement") or v.get("expr"))[:200],
+                    "text": v.get("statement") or v.get("expr"),
                     "killed_by": v.get("killed_by"),
                     "why_closed": v.get("why_closed"),
                     "successor": v.get("superseded_by")})
@@ -348,8 +348,8 @@ def t_frontier(a):
                 | {e["to"] for e in C.edges_of(v)}) - ubiquitous
         tok = C.tokens(v.get("asks", "") + " " + v.get("settled_by", ""))
         closed = [{"id": ck, "standing": cv["standing"],
-                   "text": (cv.get("statement") or cv.get("expr"))[:150],
-                   "why": (cv.get("why_closed") or "")[:200]}
+                   "text": cv.get("statement") or cv.get("expr"),
+                   "why": cv.get("why_closed") or ""}
                   for ck, cv in ns.items()
                   if cv.get("standing") in ("REFUTED", "TERMINAL", "SUPERSEDED")
                   and (subj & (set(cv.get("about") or [])
@@ -358,13 +358,13 @@ def t_frontier(a):
                        or C.jaccard(tok, C.tokens(cv.get("statement")
                                                   or cv.get("expr") or "")) > 0.14)]
         lit = [{"id": lk, "verdict": lv["verdict"], "as_of": lv["as_of"],
-                "summary": lv.get("summary", "")[:150]}
+                "summary": lv.get("summary", "")}
                for lk, lv in g["literature"].items()
                if subj & set(lv.get("about") or [])]
         qs.append({"id": k, **v, "volatility": C.volatility(g, k),
                    "already_closed_on_this": closed[:6],
                    "literature_searched": lit})
-    unver = [{"id": k, "text": (v.get("statement") or v.get("expr"))[:160],
+    unver = [{"id": k, "text": v.get("statement") or v.get("expr"),
               "verified_how": v.get("verified_how")}
              for k, v in {**g["claims"], **g["formulas"]}.items()
              if v.get("standing") == "UNVERIFIED"]
@@ -380,7 +380,7 @@ def t_at_commit(a):
     sha = a["commit"]
     ns = C.nodes(g)
     out = [{"id": k, "type": v["_type"],
-            "text": (v.get("statement") or v.get("expr") or "")[:160]}
+            "text": v.get("statement") or v.get("expr") or ""}
            for k, v in ns.items()
            if any(t.get("commit", "").startswith(sha)
                   for t in v.get("provenance", []))]
@@ -669,7 +669,7 @@ def t_quarantine(a):
                                 ("subject", "why", "question", "provenance",
                                  "candidate")
                                 if k in a})
-        return {"quarantined": a.get("subject", "")[:80],
+        return {"quarantined": a.get("subject", ""),
                 "total": len(g["quarantine"])}
     return guarded(m, deep=False)
 

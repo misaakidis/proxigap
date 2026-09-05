@@ -248,7 +248,7 @@ def near_duplicates(statement, claims, threshold=DUPLICATE_THRESHOLD):
     for k, v in claims.items():
         j = jaccard(t, tokens(v.get("statement", "")))
         if j >= threshold:
-            hits.append((round(j, 3), k, v.get("statement", "")[:120]))
+            hits.append((round(j, 3), k, v.get("statement", "")))
     return sorted(hits, reverse=True)
 
 
@@ -333,6 +333,42 @@ def independent(g, target):
 # --------------------------------------------------------------------------
 # invariants
 # --------------------------------------------------------------------------
+
+# -- the presentation layer may not truncate ------------------------------
+#
+# Not a property of the store but of the code that renders it, and it belongs in
+# the linter because it is invisible in the data.  v1's views cut `statement` at
+# 90 and 110 characters and `ask` cut it at 160, mid-word, so every surface a
+# human or a fresh session actually read was an abbreviation of the corpus --
+# the store was whole and nothing that consulted it was.  The cap that keeps a
+# claim readable is STATEMENT_MAX_CHARS, enforced at write time; a reader-side
+# slice is a second, silent cap on top of it.
+TEXT_FIELDS = ("statement", "expr", "latex", "verified_how", "holds_when",
+               "payoff", "why_closed", "summary", "scope", "what", "asks",
+               "buys", "question", "subject", "why", "gloss", "name", "fence",
+               "separation", "returns", "NOT", "verdict", "measures", "null",
+               "scale", "anchor", "introduces_hypothesis")
+_TRUNC = re.compile(
+    r'(?:get\(\s*["\'](' + "|".join(TEXT_FIELDS) + r')["\'][^)]*\)'
+    r'|\[["\'](' + "|".join(TEXT_FIELDS) + r')["\']\])'
+    r'\s*(?:or\s+[^\[]*?)?\[:\s*\d+\s*\]')
+
+
+def presentation_truncation():
+    """Text-field slices in the code that renders the corpus.  Returns a list of
+    'file:line: source' strings; empty means every surface shows the whole
+    field."""
+    hits = []
+    for name in ("build.py", "mcp_server.py", "corpuslib.py", "batch.py"):
+        path = os.path.join(ROOT, "corpus", name)
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as fh:
+            for i, line in enumerate(fh, 1):
+                if _TRUNC.search(line):
+                    hits.append(f"{name}:{i}: {line.strip()}")
+    return hits
+
 
 def lint(g, deep=True, anchors=False):
     """Return a list of problems.  `deep=False` skips git blob verification,
@@ -569,6 +605,9 @@ def lint(g, deep=True, anchors=False):
                                        for s in g["steps"]):
                 p.append(f"{k}: orphan — no edges in or out")
 
+    for h in presentation_truncation():
+        p.append(f"presentation truncates a text field — {h}")
+
     return p
 
 
@@ -761,7 +800,7 @@ def similar_ids(name, registry, threshold=0.55):
     t = tokens(name)
     hits = []
     for k, v in registry.items():
-        for cand in (k, v.get("name", ""), v.get("gloss", "")[:80]):
+        for cand in (k, v.get("name", ""), v.get("gloss", "")):
             j = jaccard(t, tokens(str(cand)))
             if j >= threshold:
                 hits.append((round(j, 3), k, v.get("name", "")))
