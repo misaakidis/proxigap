@@ -384,6 +384,17 @@ b_1 has a NON-ZERO quasilinear part on rad beta from g = 16 up, so it is a SINGU
   - [M.spine_group_structure] via C.maschke
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.bad_le_family` — **REFUTED**
+
+```
+Bad <= F  (the fibre is at least 1, and the grain factor is a bonus), so safety at rung a holds whenever the telescoped base family fits A - O(log^2 n)
+```
+- INEQUALITY, DERIV
+- holds when: REFUTED one round later by pushing 'unconditional': the bound is VACUOUS at deployed scale (n = 2^41), because the polylog slack swamps the budget there. The hole was found and owned by the programme itself
+- regimes: G.smooth
+- verified: [P as marked] at R502, with its conditions enumerated; the deployed-scale hole was found at R503 and is recorded there
+- `9642137` notes/PRIZE_PROOF_ROUND502_20260825.md
+
 ### `M.balance`
 
 ```
@@ -438,6 +449,17 @@ a multi-prover game with POINT-MASS questions has entangled value = classical va
 - regimes: G.general
 - verified: [P] -- a protocol-level derivation
 - `c426586` SAFETY.md
+
+### `M.bellman_seam`
+
+```
+building and verifying are VALUE ITERATION FROM THE TWO ENDS OF ONE BELLMAN EQUATION on the pair's joint tree: the builder matches inside the smallest subtrees and promotes excess upward, the verifier peels digits shallow-to-deep
+```
+- RECURRENCE, PROVED
+- holds when: they meet at every rung because the equation is the same at every rung (self-similarity) and a well-founded recursion has ONE solution. Rigidity at every rung IS optimal substructure
+- regimes: G.smooth
+- verified: [P] R500; uniqueness of the dynamic program's value is what does the work
+- `9642137` notes/PRIZE_PROOF_ROUND500_20260825.md
 
 ### `M.binomial_ladder`
 
@@ -1419,6 +1441,17 @@ v(m_A) <= h - h/|A|,   with equality iff A is a coset
 - verified: [T] after the surgery arc's verification passes
 - `c426586` SAFETY.md
 
+### `M.depth_weight_law`
+
+```
+depth(S) <= h - h/2^{v_2(|S|)},   and the +1 lemma:   d(S) <= 2 min(d_e, d_o) + 1  --  CANCELLATION BUYS EXACTLY ONE DIGIT, NEVER MORE
+```
+- INEQUALITY, PROVED
+- holds when: in F_2[X]/(X^h - 1) = F_2[u]/(u^h) the ideal lattice is a CHAIN, so depth is a single number -- the strong antichain is what makes the law one-dimensional. The extremals are the domain's own cosets
+- regimes: G.smooth
+- verified: [P] R494, half a page, elementary; no counting and no statistics
+- `9642137` notes/PRIZE_PROOF_ROUND494_20260825.md
+
 ### `M.descent_equations`
 
 ```
@@ -1980,6 +2013,17 @@ E[overlap] = s^2/n for random sets of size s
 - regimes: G.general
 - verified: elementary
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.family_telescope`
+
+```
+F(N,a) = sum_u #{U-words}(u) * F^{banded(U)}(N/2, (a+u)/2)  -- EXACT, union-free, because configurations PARTITION by carry word.   Iterating: log2 F(n,a) <= log2 F(n/2^{s(a)-1}, 2) + O(log^2 n)
+```
+- RECURRENCE, DERIV
+- holds when: domination of minimal strata: each extra unit of carry adds about log2(N) bits of multiplicity but half a rung, and the engine's floor cuts the banded family by 2^{-chi N/2} with chi N/2 >> log2 N at every level of the regime
+- regimes: G.smooth
+- verified: [P] R502, every clause proved-modulo the marked residues; the telescope itself is exact and union-free
+- `9642137` notes/PRIZE_PROOF_ROUND502_20260825.md
 
 ### `M.fiber_law`
 
@@ -4516,6 +4560,17 @@ the two-rung survivors at v = 8 are exactly the Frobenius-lifted R; primitive R 
   - [M.chebyshev_failure] via C.chebyshev_failure → [M.rung_law_linear] via C.frobenius
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.product_difference_telescope`
+
+```
+V_A - V_B = sum_i (x_{b_i} - x_{a_i}) V_{A_{<i}} V_{B_{>i}},   with  v(x_b - x_a) = 2^{v_2(position difference)} = the pair's MEET SCALE in the tree
+```
+- IDENTITY, PROVED
+- holds when: a sum of w hybrid monic products, each weighted by one root displacement. This is the entire moment-difference vector in one line -- no chart, no parity, no stages
+- regimes: G.smooth
+- verified: [P] R499, the classical telescope in product form
+- `9642137` notes/PRIZE_PROOF_ROUND499_20260825.md
+
 ### `M.projection_identity`
 
 ```
@@ -5063,6 +5118,17 @@ cyclotomic ideal lattices are semistable
   - [M.ideal_is_free_lattice_field] via C.semistability
 - `e7bbaf84` THE_REDUCTION.md
 
+### `M.separation_lemma`
+
+```
+for T != T' m-subsets of mu_n, some coefficient of V_T - V_{T'} has v_q <= M(n,m) := h (ceil(log2(m+1)) + 1)
+```
+- INEQUALITY, PROVED
+- holds when: the 2-adic replacement for 'a degree-m polynomial has at most m roots', with the strong antichain doing all the work. Five lines. Depth of a product is a SUM OF PROXIMITIES, and a discrete domain caps how close a point can be to a set
+- regimes: G.smooth
+- verified: [P] R493, five lines, with the extremals identified
+- `9642137` notes/PRIZE_PROOF_ROUND493_20260825.md
+
 ### `M.sextic_kill_target`
 
 ```
@@ -5567,6 +5633,17 @@ the sheet split closes the rung j = 2 at every mass and every conductor, in five
 - verified: [P], five lines
 - `b116b21` notes/SYNTHESIS_THE_ODD_TOWER_20260827.md
 
+### `M.telescoping_unique_decoding`
+
+```
+for T != T' m-subsets of mu_n and F a coefficient readout with alive bits:  F(T) != F(T')  UNLESS the pair lies in the FAILURE GROUPOID generated by (i) grain -- the domain's rotations and the flip -- and (ii) strata identifications, which re-book by (a,u) -> (a+u)/2^tau
+```
+- EQUATION, DERIV
+- holds when: proved at the structural level, by a first-difference induction whose every branch is one of the chain's existing mechanisms. The separation depth TELESCOPES: an even difference separates at TWICE the level-down separation depth, so the induction terminates at the root
+- regimes: G.smooth
+- verified: [P] at the structural level; what remains quantitative is the orbit bookkeeping of an explicitly generated groupoid
+- `9642137` notes/PRIZE_PROOF_ROUND497_20260825.md
+
 ### `M.terminal_spectrum`
 
 ```
@@ -5875,6 +5952,17 @@ doubling the conductor is phi: g(x) -> g(x^2), and e_k(2S) = phi(e_k(S)) over Z 
 - regimes: G.smooth
 - verified: [T]; recorded as an OWNED DUPLICATE -- the same transport was proved earlier as 'Frobenius descent bottoms at Lucas' and rediscovered later as phi, with the canonical form named
 - `c426586` SAFETY.md
+
+### `M.transport_isometry`
+
+```
+the certificate map is an ISOMETRY -- up to grain, strata, and one h-shifted sign sheet -- from the 2-adic TRANSPORT metric on configurations to the q-adic metric on values
+```
+- IDENTITY, PROVED
+- holds when: both sides are ULTRAMETRIC, so covering numbers are exact partitions. The certificate does not merely detect differences, it PRICES them at the tree's own exchange rate: the first digit where two commitments differ is the cheapest move between them
+- regimes: G.smooth
+- verified: [P] R499, from the product-difference telescope; the exceptions (grain, strata, the sign sheet) are enumerated
+- `9642137` notes/PRIZE_PROOF_ROUND499_20260825.md
 
 ### `M.triple_angle`
 

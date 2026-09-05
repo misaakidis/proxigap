@@ -26,6 +26,48 @@
   "verified_how": "measured exhaustively at n = 32 with the full profile recorded",
   "why_closed": "family-level decay is dead: the profile peaks at t = 2 rather than decaying. The originally measured law can only ever have been an IMAGE-level statement, which is the fibre law's subject"
  },
+ "M.bad_le_family": {
+  "area": "chain",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.family_telescope"
+   }
+  ],
+  "expr": "Bad <= F  (the fibre is at least 1, and the grain factor is a bonus), so safety at rung a holds whenever the telescoped base family fits A - O(log^2 n)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "REFUTED one round later by pushing 'unconditional': the bound is VACUOUS at deployed scale (n = 2^41), because the polylog slack swamps the budget there. The hole was found and owned by the programme itself",
+  "killed_by": {
+   "anchor": "R502",
+   "commit": "065b0fc",
+   "date": "2026-08-25",
+   "file": "notes/PRIZE_PROOF_ROUND503_20260825.md"
+  },
+  "kind": "INEQUALITY",
+  "payoff": "cite for the history of the conditional answer theorem; it is the clearest example in the corpus of a bound that is true and useless",
+  "provenance": [
+   {
+    "anchor": "**safety at rung `a` holds",
+    "commit": "9642137",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND502_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "DERIV",
+  "symbols": {
+   "A": {
+    "range": "A = log2(eps* |F|)",
+    "role": "the budget in bits"
+   },
+   "family": "O.family",
+   "rung": "O.rung"
+  },
+  "verified_how": "[P as marked] at R502, with its conditions enumerated; the deployed-scale hole was found at R503 and is recorded there"
+ },
  "M.base_constant_bracket": {
   "area": "chain",
   "edges": [
@@ -152,6 +194,44 @@
   },
   "verified_how": "[P] R531, one line"
  },
+ "M.bellman_seam": {
+  "area": "chain",
+  "canonical": true,
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.transport_isometry"
+   },
+   {
+    "kind": "about",
+    "to": "M.slack_law"
+   }
+  ],
+  "expr": "building and verifying are VALUE ITERATION FROM THE TWO ENDS OF ONE BELLMAN EQUATION on the pair's joint tree: the builder matches inside the smallest subtrees and promotes excess upward, the verifier peels digits shallow-to-deep",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "they meet at every rung because the equation is the same at every rung (self-similarity) and a well-founded recursion has ONE solution. Rigidity at every rung IS optimal substructure",
+  "kind": "RECURRENCE",
+  "payoff": "closes the seam between the horizon view and the singularity view without reconciling them -- they were never two facts",
+  "provenance": [
+   {
+    "anchor": "they are **value iteration from the two ends of the same Bellman equation**",
+    "commit": "9642137",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND500_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "grain": "O.grain",
+   "rung": "O.rung"
+  },
+  "verified_how": "[P] R500; uniqueness of the dynamic program's value is what does the work"
+ },
  "M.bridge_census_is_error": {
   "area": "chain",
   "canonical": true,
@@ -238,6 +318,54 @@
   },
   "verified_how": "[P] exact, with the extremal case identified"
  },
+ "M.depth_weight_law": {
+  "area": "chain",
+  "canonical": true,
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "anchor": "the depth–weight law: `depth(S) ≤ h − h/2^{v_2(|S|)}`",
+      "commit": "9642137",
+      "date": "2026-08-25",
+      "file": "notes/PRIZE_PROOF_ROUND494_20260825.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.separation_lemma",
+    "verified_how": "the depth-weight law supplies the separation lemma's extremals -- both are the same one-digit accounting rule"
+   },
+   {
+    "kind": "about",
+    "to": "M.depth_recursion"
+   }
+  ],
+  "expr": "depth(S) <= h - h/2^{v_2(|S|)},   and the +1 lemma:   d(S) <= 2 min(d_e, d_o) + 1  --  CANCELLATION BUYS EXACTLY ONE DIGIT, NEVER MORE",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "in F_2[X]/(X^h - 1) = F_2[u]/(u^h) the ideal lattice is a CHAIN, so depth is a single number -- the strong antichain is what makes the law one-dimensional. The extremals are the domain's own cosets",
+  "kind": "INEQUALITY",
+  "payoff": "converts the last statistical residue -- the deep coincidences -- into a CLASSIFICATION, and it is the one mechanism behind the separation lemma's extremals, the engine's deficits and the strata",
+  "provenance": [
+   {
+    "anchor": "the depth–weight law: `depth(S) ≤ h − h/2^{v_2(|S|)}`",
+    "commit": "9642137",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND494_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "domain": "O.domain",
+   "escape_depth": "O.escape_depth"
+  },
+  "verified_how": "[P] R494, half a page, elementary; no counting and no statistics"
+ },
  "M.dual_is_the_locator": {
   "area": "chain",
   "edges": [
@@ -270,6 +398,46 @@
    "witness": "O.witness"
   },
   "verified_how": "[P] R526"
+ },
+ "M.family_telescope": {
+  "area": "chain",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.staircase"
+   },
+   {
+    "kind": "about",
+    "to": "M.renormalization"
+   }
+  ],
+  "expr": "F(N,a) = sum_u #{U-words}(u) * F^{banded(U)}(N/2, (a+u)/2)  -- EXACT, union-free, because configurations PARTITION by carry word.   Iterating: log2 F(n,a) <= log2 F(n/2^{s(a)-1}, 2) + O(log^2 n)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "domination of minimal strata: each extra unit of carry adds about log2(N) bits of multiplicity but half a rung, and the engine's floor cuts the banded family by 2^{-chi N/2} with chi N/2 >> log2 N at every level of the regime",
+  "kind": "RECURRENCE",
+  "payoff": "the family is its own telescope to polylog accuracy, which is what reduces safety at any rung to safety at the base",
+  "provenance": [
+   {
+    "anchor": "`ℱ(N,a) = Σ_u \\#\\{U\\text{-words}\\}(u)\\; ·\\; ℱ^{\\text{banded}(U)}(N/2, (a+u)/2)`",
+    "commit": "9642137",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND502_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "N": {
+    "range": "N = n/2^b",
+    "role": "length"
+   },
+   "family": "O.family",
+   "rung": "O.rung"
+  },
+  "verified_how": "[P] R502, every clause proved-modulo the marked residues; the telescope itself is exact and union-free"
  },
  "M.fibre_collapse": {
   "area": "chain",
@@ -389,6 +557,40 @@
   },
   "verified_how": "[P] R531, stated as an upper bound with its slack acknowledged"
  },
+ "M.product_difference_telescope": {
+  "area": "chain",
+  "canonical": true,
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.third_generator"
+   }
+  ],
+  "expr": "V_A - V_B = sum_i (x_{b_i} - x_{a_i}) V_{A_{<i}} V_{B_{>i}},   with  v(x_b - x_a) = 2^{v_2(position difference)} = the pair's MEET SCALE in the tree",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "a sum of w hybrid monic products, each weighted by one root displacement. This is the entire moment-difference vector in one line -- no chart, no parity, no stages",
+  "kind": "IDENTITY",
+  "payoff": "all k moments at once, which is what makes the case split on parity disappear",
+  "provenance": [
+   {
+    "anchor": "`V_A − V_B = Σ_i (x_{b_i} − x_{a_i})·V_{A_{<i}}·V_{B_{>i}}`",
+    "commit": "9642137",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND499_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "domain": "O.domain",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "[P] R499, the classical telescope in product form"
+ },
  "M.renormalization": {
   "area": "chain",
   "edges": [
@@ -427,6 +629,37 @@
    }
   },
   "verified_how": "[P] exact set identity"
+ },
+ "M.separation_lemma": {
+  "area": "chain",
+  "canonical": true,
+  "expr": "for T != T' m-subsets of mu_n, some coefficient of V_T - V_{T'} has v_q <= M(n,m) := h (ceil(log2(m+1)) + 1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the 2-adic replacement for 'a degree-m polynomial has at most m roots', with the strong antichain doing all the work. Five lines. Depth of a product is a SUM OF PROXIMITIES, and a discrete domain caps how close a point can be to a set",
+  "kind": "INEQUALITY",
+  "payoff": "gives the code a FINITE DECODING DEPTH -- the middle of the three layers under unique decodability, and the only new one",
+  "provenance": [
+   {
+    "anchor": "has `v_𝔮 ≤ M(n,m) := h·(⌈\\log_2(m+1)⌉ + 1)`",
+    "commit": "9642137",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND493_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "domain": "O.domain",
+   "m": {
+    "range": "m <= n",
+    "role": "configuration size"
+   }
+  },
+  "verified_how": "[P] R493, five lines, with the extremals identified"
  },
  "M.slack_law": {
   "area": "chain",
@@ -567,6 +800,53 @@
   },
   "verified_how": "[P] R515, computed; the general case is the same two lines"
  },
+ "M.telescoping_unique_decoding": {
+  "area": "chain",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "### (i) **grain** — the domain's rotations (and the flip);",
+      "commit": "9642137",
+      "date": "2026-08-25",
+      "file": "notes/PRIZE_PROOF_ROUND497_20260825.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.collision_law",
+    "verified_how": "the measured law says collision-resistant modulo its own symmetries; this names those symmetries as grain and strata and proves the telescoping"
+   },
+   {
+    "kind": "about",
+    "to": "M.separation_lemma"
+   }
+  ],
+  "expr": "for T != T' m-subsets of mu_n and F a coefficient readout with alive bits:  F(T) != F(T')  UNLESS the pair lies in the FAILURE GROUPOID generated by (i) grain -- the domain's rotations and the flip -- and (ii) strata identifications, which re-book by (a,u) -> (a+u)/2^tau",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "proved at the structural level, by a first-difference induction whose every branch is one of the chain's existing mechanisms. The separation depth TELESCOPES: an even difference separates at TWICE the level-down separation depth, so the induction terminates at the root",
+  "kind": "EQUATION",
+  "payoff": "names the failure set explicitly -- failures are the domain's own symmetries and its own strata, never amorphous -- and recovers the separation lemma as a corollary",
+  "provenance": [
+   {
+    "anchor": "an even difference separates at **twice** the level-down separation depth",
+    "commit": "9642137",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND497_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "T": "O.T",
+   "grain": "O.grain",
+   "stratum": "O.stratum"
+  },
+  "verified_how": "[P] at the structural level; what remains quantitative is the orbit bookkeeping of an explicitly generated groupoid"
+ },
  "M.ternary_is_binary_through_the_involution": {
   "area": "chain",
   "expr": "4^{n/2} = 2^n configurations map to 3^{n/2} values: reducing mod X^{n/2}+1 sends the antipodal pair (i, i+n/2) to c_i = [i in T] - [i+n/2 in T] in {-1,0,+1}, and the four states per class read as three because empty and pair both read 0",
@@ -625,5 +905,50 @@
    "e_j": "O.e_j"
   },
   "verified_how": "[P] an identity"
+ },
+ "M.transport_isometry": {
+  "area": "chain",
+  "canonical": true,
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "The first digit where two commitments differ is the cheapest move between them.",
+      "commit": "9642137",
+      "date": "2026-08-25",
+      "file": "notes/PRIZE_PROOF_ROUND499_20260825.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.product_difference_telescope",
+    "verified_how": "the telescope prices each move at its meet scale, which is exactly the isometry's statement"
+   }
+  ],
+  "expr": "the certificate map is an ISOMETRY -- up to grain, strata, and one h-shifted sign sheet -- from the 2-adic TRANSPORT metric on configurations to the q-adic metric on values",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "both sides are ULTRAMETRIC, so covering numbers are exact partitions. The certificate does not merely detect differences, it PRICES them at the tree's own exchange rate: the first digit where two commitments differ is the cheapest move between them",
+  "kind": "IDENTITY",
+  "payoff": "safety and attack stop being two proofs: two-sidedness becomes ONE BALL COUNT, which is why the staircase's two ends need no separate argument",
+  "provenance": [
+   {
+    "anchor": "**safety and attack stop being two proofs.**",
+    "commit": "9642137",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND499_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "escape_depth": "O.escape_depth",
+   "grain": "O.grain"
+  },
+  "verified_how": "[P] R499, from the product-difference telescope; the exceptions (grain, strata, the sign sheet) are enumerated"
  }
 }

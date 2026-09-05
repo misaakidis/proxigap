@@ -3334,3 +3334,47 @@ a measured ×2.8, exact from rung 4).
 
 **Bound.** 0 problems with `--anchors`; isolated formulas at the 23-node
 baseline; closed nodes 45 → 46.
+
+---
+
+## Batch 48 — rounds 485–502 at the mechanism (gap backfill 28/29)
+
+**Range** `9642137` … `2b973f4`, 25 commits. Batch 47 banked the architecture
+from the synthesis; this batch reads the rounds that built it.
+
+**Sources read**: `notes/PRIZE_PROOF_ROUND{493,494,497,499,500,502}_20260825.md`
+@ `9642137`.
+
+**Banked — 8 formulas.** `M.separation_lemma` (the 2-adic replacement for "a
+degree-`m` polynomial has at most `m` roots" — five lines, and the only new one
+of the three layers under unique decodability), `M.depth_weight_law`
+(`depth(S) ≤ h − h/2^{v₂(|S|)}` with the `+1` lemma: *cancellation buys exactly
+one digit, never more* — and it `implies` the separation lemma's extremals),
+`M.product_difference_telescope`, `M.transport_isometry`, `M.bellman_seam`,
+`M.telescoping_unique_decoding`, `M.family_telescope`, and one **REFUTED**.
+
+**The transport isometry is the one to remember.** The certificate map is an
+isometry from the 2-adic transport metric on configurations to the `𝔮`-adic
+metric on values, up to grain, strata and one `h`-shifted sign sheet. Both sides
+are ultrametric, so covering numbers are *exact partitions* — which is why
+two-sidedness collapses into one ball count and the staircase's two ends need no
+separate argument. The corpus had `M.staircase`'s claim that two-sidedness is
+automatic; it did not have the reason.
+
+**`M.telescoping_unique_decoding` closes a naming gap.** The corpus held
+`M.collision_law` — *"the fold-hash is collision-resistant modulo its own
+symmetries"*, MEASURED. This theorem **names those symmetries**: grain (the
+domain's rotations and the flip) and strata identifications, re-booking by
+`(a,u) ↦ (a+u)/2^τ`. Banked with a `refines` edge rather than as a second law.
+
+**The REFUTED one.** `M.bad_le_family` — R502's conditional answer theorem said
+safety at rung `a` holds whenever the telescoped base family fits
+`A − O(log²n)`. It is true, and **vacuous at deployed scale** (`n = 2^41`),
+because the polylog slack swamps the budget there. Found one round later by
+pushing "unconditional" at it, and owned. Banked as
+`K.coding.a_true_bound_that_is_vacuous_where_it_is_needed`: the clearest case in
+this corpus of a result that survives every check except the one that matters,
+and the check that found it was a *demand*, not a computation.
+
+**Bound.** 0 problems with `--anchors`; isolated formulas at the 23-node
+baseline; closed nodes 46 → 47.

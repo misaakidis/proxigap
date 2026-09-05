@@ -219,6 +219,7 @@
 | M.antipodal_phase_conditions | phase  <=>  (fold) F(pbar)*cbar_1 = cbar_3   AND   (carry) c(pbar) + pbar*cbar_2 + cbar_3 + wrap(F(ptilde)c_1) + wrap(c_3) = 0 | PROVED | LIVE |
 | M.arcsine_identity | Lambda(s(c)) = -zeta^c,   exactly | DERIV | LIVE |
 | M.balance | sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0 | PROVED | LIVE |
+| M.bellman_seam | building and verifying are VALUE ITERATION FROM THE TWO ENDS OF ONE BELLMAN EQUATION on the pair's joint tree: the builder matches inside the smallest subtrees and promotes excess upward, the verifier peels digits shallow-to-deep | PROVED | LIVE |
 | M.block2 | e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4 | PROVED | LIVE |
 | M.block_absorption_split | Psi(eps_Y x) = eps_Y * Theta(x)   (the comb kills the Frobenius term),  so absorption splits exactly into  digit 0: Psi_Y(p) = F   and   digit 1: Theta_Y(xi) = G + Ccal(p),  with the six-term carry form Ccal | THM | LIVE |
 | M.bockstein_table | beta(chi_2) = 0  for kappa >= 3;   beta(chi_{-1}) = beta(chi_{-2}) = chi_{-2} cup chi_{-2};   so ker beta is one line and im beta is one-dimensional | DERIV | LIVE |
@@ -262,6 +263,7 @@
 | M.depth6_dichotomy | either rho_6 reduces (horn A), OR the parity is captured below (horn B: the all-ones vector lies in span{rho_0..rho_5} + rowspace, so no odd move survives to depth 6) | MEASURED | LIVE |
 | M.depth_recursion | d = min( 2 d(Delta),  1 + 2 d(S_o) ) | PROVED | LIVE |
 | M.depth_weight_bound | v(m_A) <= h - h/\\|A\\|,   with equality iff A is a coset | THM | LIVE |
+| M.depth_weight_law | depth(S) <= h - h/2^{v_2(\\|S\\|)},   and the +1 lemma:   d(S) <= 2 min(d_e, d_o) + 1  --  CANCELLATION BUYS EXACTLY ONE DIGIT, NEVER MORE | PROVED | LIVE |
 | M.descent_equations | Ebar_j = e_j^2 - 2 D_j,   D_j = sum_{i>=1} (-1)^{i+1} e_{j-i} e_{j+i};   so Ebar_3 = e_3^2 - 2(e_2 e_4 - e_1 e_5 + e_6) | DERIV | LIVE |
 | M.descent_is_berlekamp_massey | the descent IS Berlekamp-Massey, with the carry as the connection polynomial;  and Res(A_e, A_o) = +- prod_{i<j} (t_i + t_j) | DERIV | LIVE |
 | M.descent_lemma | THE DESCENT LEMMA, for ANY multiset of 2h-th roots (no sieve, no pair-freeness, no mass):   e_3(U) = 0 mod 4   =>   e_3(U^2) = 0 mod 2   -- kill-failure at 2h forces PHASE at the shadow | DERIV | SUPERSEDED |
@@ -388,6 +390,7 @@
 | M.point_theorem | an odd set with e_2 = 0 is a POINT;   hence one even point \\| an odd set is never phase at mass >= 6 | PROVED | LIVE |
 | M.prime_choice_principle | safety(3)  <=  no phase word vanishes at ONE fixed prime ideal | PROVED | LIVE |
 | M.primitive_lifted_dichotomy | the two-rung survivors at v = 8 are exactly the Frobenius-lifted R; primitive R (not in a coset of 2Z/v) die within six digits | MEASURED | LIVE |
+| M.product_difference_telescope | V_A - V_B = sum_i (x_{b_i} - x_{a_i}) V_{A_{<i}} V_{B_{>i}},   with  v(x_b - x_a) = 2^{v_2(position difference)} = the pair's MEET SCALE in the tree | PROVED | LIVE |
 | M.projection_identity | fold . Psi_Z = Psi_Y . fold      -- the projection identity in ring form | DERIV | LIVE |
 | M.psi_splitting | Psi(e_1(T)) = e_3(T) + e_1(T) e_2(S minus T)     for EVERY split | THM | LIVE |
 | M.pure_fibre_dichotomy | v(e_1(S)) = h/2   <=>   S is a pure fibre set Pbar \\| (Pbar + h/2);   otherwise v(e_1) < h/2, the antipodal-law regime | PROVED | LIVE |
@@ -414,6 +417,7 @@
 | M.safety_criterion | safety(3)  <=>  (MK): no mixed-parity member is dark,  for kappa >= 4 | DERIV | LIVE |
 | M.sampler_fixed_field | the sampler's fixed field is Q_2(sqrt -2):  sigma_3 fixes sqrt(-2) = zeta_8 - zeta_8^{-1}, and negates both i and sqrt 2 | DERIV | LIVE |
 | M.section_word_lemma | every full-section +-1 word has  v(d) = n - 1  EXACTLY,  with d = -2[1 + (zeta - 1) g] / (zeta - 1) | DERIV | LIVE |
+| M.separation_lemma | for T != T' m-subsets of mu_n, some coefficient of V_T - V_{T'} has v_q <= M(n,m) := h (ceil(log2(m+1)) + 1) | PROVED | LIVE |
 | M.sextic_kill_target | the fold's kill target is the sextic  e_2 e_4 + e_1 e_5 + e_6  of the support | PROVED | LIVE |
 | M.shadow_sign_word | T <-> (S, sigma) with S subset F_2^kappa the shadow and sigma : S -> F_2 the sign word,  a = s + h*sigma(s);   pair-freeness = sigma being single-valued;   equivalently the top-bit derivative D_h 1_T = 1_T + 1_{T+h} is the cylinder 1_{pi^{-1}(S)} | PROVED | LIVE |
 | M.shell_mismatch | THE SHELL-MISMATCH LEMMA: the target's leading unit carries the (1+q^2) factor -- the +-i shell -- while the spin columns' leading units live on the +-1 shell, so the shells mismatch and ultrametric non-cancellation gives no dark packet | CONJ | UNVERIFIED |
@@ -438,6 +442,7 @@
 | M.syzygy_kernel | ker A = ker Psi  intersect  F_2^S | PROVED | LIVE |
 | M.teichmuller_avoidance | a quarter-lift of n >= 2 points is never Teichmuller mod p_3^2      [FALSE] | CONJ | REFUTED |
 | M.teleport | the sheet split closes the rung j = 2 at every mass and every conductor, in five lines | DERIV | LIVE |
+| M.telescoping_unique_decoding | for T != T' m-subsets of mu_n and F a coefficient readout with alive bits:  F(T) != F(T')  UNLESS the pair lies in the FAILURE GROUPOID generated by (i) grain -- the domain's rotations and the flip -- and (ii) strata identifications, which re-book by (a,u) -> (a+u)/2^tau | DERIV | LIVE |
 | M.terminal_spectrum | all remaining characteristic-zero content sits at conductor 256 with mass at most 128 | DERIV | LIVE |
 | M.ternary_is_binary_through_the_involution | 4^{n/2} = 2^n configurations map to 3^{n/2} values: reducing mod X^{n/2}+1 sends the antipodal pair (i, i+n/2) to c_i = [i in T] - [i+n/2 in T] in {-1,0,+1}, and the four states per class read as three because empty and pair both read 0 | PROVED | LIVE |
 | M.the_pincer | THE PINCER: darkness owes archimedean SPREAD, 2-adic CLUSTERING, and exact counterfeits at every extremal rung -- two metrics, jointly infeasible above the enumerated base | CONJ | UNVERIFIED |
@@ -457,6 +462,7 @@
 | M.transfer_determinant | det M_U = V_Ubar     -- the folded carry locator | THM | LIVE |
 | M.transparency | chi_{-2} has conductor 8 and the whole tower above it (a = 1 mod 8) lies in ker chi_{-2}:  the free bit can be NEITHER CREATED NOR DESTROYED between 2h and 8 | DERIV | LIVE |
 | M.transport_is_frobenius | doubling the conductor is phi: g(x) -> g(x^2), and e_k(2S) = phi(e_k(S)) over Z for all k;   system(2h) restricted to selections without the new level = phi(system(h)), term for term | THM | LIVE |
+| M.transport_isometry | the certificate map is an ISOMETRY -- up to grain, strata, and one h-shifted sign sheet -- from the 2-adic TRANSPORT metric on configurations to the q-adic metric on values | PROVED | LIVE |
 | M.triple_run_reduction | rho_7, rho_14, rho_15 lie in span{lower} + rowspace: digit indices containing three consecutive bits REDUCE, and no winding of any parity ever leads at 7, 14 or 15 | MEASURED | LIVE |
 | M.truncation_criterion | reduction commutes with truncation, so  fold(R_Z k) in im A'(Y)  <=>  the LOW GAP COORDINATES of R_Z k vanish  --  shadow absorption IS low-gap vanishing | THM | LIVE |
 | M.twisted_family | e_3(packet) = A p_3(P) + B p_2 p_1(P) + C p_1^3(P) + spin,   with A = E - W_2 W_1 + W_1^3/3,  B = W_2 W_1 - W_1^3/2,  C = W_1^3/6;   the original statement is the Newton point (2,-3,1)/6 | DERIV | LIVE |
@@ -498,6 +504,7 @@
 | K.coding.two_coordinate_systems_are_one_equation | The corpus's two coordinate systems -- parity halves and the antipodal fold -- are one equation: the fold equation is Newton's identity for the core, and its odd part is exactly the proportionality of the core's parity halves. | PROVED | LIVE |
 | K.coding.two_objects_are_called_the_weight_floor | Two different statements are called the weight floor: a LIVE ideal-lattice minimum bounding a ternary vector's weight below by a power of the prime, and a REFUTED odd-tower claim that ambiguity has a weight threshold. They share the phrase and nothing else. | PROVED | SUPERSEDED |
 | K.coding.two_retractions_inside_the_arc | Two claims of this arc were withdrawn by their own author: the size-6 cores and collision alternative were a pairing artefact (the decomposition law had paired antipodes only within one sign circle), and a finite reduction to conductor 16 failed because the wrap is not fold data. | PROVED | LIVE |
+| K.coding.unique_decodability_is_three_classical_facts | Unique decodability here is three nested classical facts and no cryptographic assumption: unique factorization (a monic polynomial IS its multiset of roots), separation (two different root sets cannot agree too deep), and partial reading (the certificate keeps one coefficient). The trie is the ramification tree of the factorization. | PROVED | LIVE |
 
 ## `O.TIV` — the ternary ideal vector question TIV(n, p)
 
@@ -793,6 +800,7 @@
 | K.coding.the_two_refutations_fail_differently | The two refutations fail for entirely different reasons: [DG25] Thm 4.14 is a covering argument using nothing about RS beyond MDS-ness, so it holds for EVERY MDS code and its s5 must force k and the shortfall to Omega(n); [KKH26]'s failure is genuinely structural. A degenerate-parameter failure and a structural failure, refuting the same statement. | PROVED | LIVE |
 | K.coding.three_generations_of_the_conjecture | Three generations of the same conjecture, the first two disclaimed in print by their own proposers: [Hab22] s3.6 on Conjecture 8.4 ('stated isolated from any general conjectured properties on Reed-Solomon codes'), [DG25] s5 on its own amendment ('our confidence ... is rather low'), and [CGHLL26] Conjecture 1 -- the first with a stated mechanism and a calibration. | PROVED | LIVE |
 | K.coding.three_published_deficits_compete_with_s9 | Three published closed forms compete with s9's deficit and none is in THE_PROOF.md: [CS25] Claim 1, [DG25] eq. (3), and [ABF26] Table 9. s9's a*/n ~ H/A is RATE-INDEPENDENT and two of the three are not, which is visible at a glance and should be addressed head-on. | PROVED | LIVE |
+| K.coding.two_sidedness_is_one_ball_count | Because the certificate map is an isometry and both metrics are ultrametric, covering numbers are exact partitions -- so safety and attack stop being two proofs. Two-sidedness collapses into one ball count. | PROVED | LIVE |
 | K.coding.universal_half_is_linear_geometry | The whole universal half is one sentence of linear geometry: a syndrome line either lies in a codimension-2 subspace, which IS correlated agreement, or meets almost none of them. delta* is the first codimension a line can miss. | PROVED | LIVE |
 | K.method.a_commit_said_retracted_while_it_banked | Two commits in this range are titled 'r524 retracted' and 'r254 retracted' while their diffs APPEND the R524 construction and say 'Banked (R524, e1d21443) -- the attack half is now two monomials'. The commit message and the commit's content say opposite things. | PROVED | LIVE |
 | K.method.the_rules_that_worked | Four working rules are recorded as having produced the mechanisms: identities never estimates; prove at the edge and telescope; when something looks ugly the elementary explanation exists at the horizon; falsify eagerly. Every dead end in the session became the next round's mechanism. | PROVED | LIVE |
@@ -857,11 +865,14 @@
 | id | expr | status | standing |
 |---|---|---|---|
 | M.accident_count_orthogonality | #{v : v(omega) = 0} = (1/p) sum_{lambda in F_p} prod_{i<L} (1 + 2 cos(2 pi lambda omega^i / p)) | PROVED | LIVE |
+| M.depth_weight_law | depth(S) <= h - h/2^{v_2(\\|S\\|)},   and the +1 lemma:   d(S) <= 2 min(d_e, d_o) + 1  --  CANCELLATION BUYS EXACTLY ONE DIGIT, NEVER MORE | PROVED | LIVE |
 | M.lit.aggz25_linear_alphabet | q >= n + k * 2^{10 L / eps}      ([AGGZ25]) | THM | LIVE |
 | M.lit.grs_dual_multipliers | the GRS dual's multipliers are 1/V_D'(x);   on mu_n this becomes x/n | THM | LIVE |
 | M.lit.gyxk26_perturbation | [GYXK26] Thm 2: the constructed code has the SAME BLOCK LENGTH and differs from the original in AT MOST ONE evaluation point -- \\|{omega_i} ∩ {omega'_i}\\| >= n - 1 | THM | LIVE |
 | M.lit.ht_stride_dyadic | Hartmann-Tzeng's stride condition gcd(c,n) < delta  reads  2^{v_2(c)} < delta   at n = 2^b | THM | LIVE |
 | M.lit.smooth_is_fft_friendly | "smooth" = "FFT-friendly";  the condition is literally  n \\| q - 1 | THM | LIVE |
+| M.product_difference_telescope | V_A - V_B = sum_i (x_{b_i} - x_{a_i}) V_{A_{<i}} V_{B_{>i}},   with  v(x_b - x_a) = 2^{v_2(position difference)} = the pair's MEET SCALE in the tree | PROVED | LIVE |
+| M.separation_lemma | for T != T' m-subsets of mu_n, some coefficient of V_T - V_{T'} has v_q <= M(n,m) := h (ceil(log2(m+1)) + 1) | PROVED | LIVE |
 | M.smoothness_is_ramification | Z_D = X^n - 1 = (X-1)^n mod 2 | PROVED | LIVE |
 | M.subgroup_below_gauss_range | at the answer point the base domain is mu_256 in a field with log2 p = 256, i.e.  N = p^{1/32},  whereas nontrivial bounds over multiplicative subgroups require \\|G\\| > p^{delta} with delta around 1/4 | PROVED | LIVE |
 
@@ -994,6 +1005,7 @@
 | M.point_theorem | an odd set with e_2 = 0 is a POINT;   hence one even point \\| an odd set is never phase at mass >= 6 | PROVED | LIVE |
 | M.price_list | THE PRICE LIST: phase descends FREE forever;  each further digit costs one squaring's new layer;  kill-failure has no spare digits, so iterated kill-descent is never free | DERIV | LIVE |
 | M.prime_choice_principle | safety(3)  <=  no phase word vanishes at ONE fixed prime ideal | PROVED | LIVE |
+| M.product_difference_telescope | V_A - V_B = sum_i (x_{b_i} - x_{a_i}) V_{A_{<i}} V_{B_{>i}},   with  v(x_b - x_a) = 2^{v_2(position difference)} = the pair's MEET SCALE in the tree | PROVED | LIVE |
 | M.psi_as_coboundary_plus | Psi = c + (e_2 + 1)*id + e_1*Frob   -- the COBOUNDARY plus two deep multipliers, both augmentation-zero on the sieve | THM | LIVE |
 | M.psi_canonical | Psi_j = sum_{l=1}^{j} e_{j-l} * sigma_l,   sigma_l(d) = d(y^l);   at j = 3:  Psi(d) = sigma_3(d) + e_1 d^2 + e_2 d | THM | LIVE |
 | M.psi_deepens | v(Psi(d)) >= v(d) + 1,   with gain >= min{ v(c(u)), 2^{v_2(v(d))}, v(e_2 + 1), v(e_1) + v(d) },  equality whenever the min is uniquely attained | THM | LIVE |
@@ -1032,6 +1044,7 @@
 | M.tiv_answer | TIV IS THE GAUGE GROUP OF THE KILL LAYER: the spin word acts on e_3 mod 4 only through the affine term 2L(t), so the complete TIV-invariant is the exit class  [C_0/2]  mod span{N_x} | DERIV | LIVE |
 | M.top_triple_deposit | the cubic's top coordinate is a UNIT at sigma_max = x_1 + x_2 + x_3 (the three largest points, unique by the total order);  reduced, it deposits 2 times an odd number at h + (sigma_max - 2h) | DERIV | LIVE |
 | M.transport_is_frobenius | doubling the conductor is phi: g(x) -> g(x^2), and e_k(2S) = phi(e_k(S)) over Z for all k;   system(2h) restricted to selections without the new level = phi(system(h)), term for term | THM | LIVE |
+| M.transport_isometry | the certificate map is an ISOMETRY -- up to grain, strata, and one h-shifted sign sheet -- from the 2-adic TRANSPORT metric on configurations to the q-adic metric on values | PROVED | LIVE |
 | M.triple_angle | e_3 = (1 - i) * (sigma_3(mu) - mu^3) / 3 | PROVED | LIVE |
 | M.twisted_family | e_3(packet) = A p_3(P) + B p_2 p_1(P) + C p_1^3(P) + spin,   with A = E - W_2 W_1 + W_1^3/3,  B = W_2 W_1 - W_1^3/2,  C = W_1^3/6;   the original statement is the Newton point (2,-3,1)/6 | DERIV | LIVE |
 | M.two_MK_strata | safety(3)  <=  G1 + G2;   a counterexample must have v(e_1(S)) in {1, 2}:   v(e_1) = 2 (one half with an odd number of odd points) and v(e_1) = 1 (both halves of odd size) | DERIV | LIVE |
@@ -1155,6 +1168,7 @@
 | M.cascade_collapse | v(G_k) = 2^{v_2(Delta)} * (2^{v_2(k)} - 1) | THM | LIVE |
 | M.crosspair_born_bound | d* = [e_0 = o_0] <= 1 on every cross-pair member | PROVED | LIVE |
 | M.depth_recursion | d = min( 2 d(Delta),  1 + 2 d(S_o) ) | PROVED | LIVE |
+| M.depth_weight_law | depth(S) <= h - h/2^{v_2(\\|S\\|)},   and the +1 lemma:   d(S) <= 2 min(d_e, d_o) + 1  --  CANCELLATION BUYS EXACTLY ONE DIGIT, NEVER MORE | PROVED | LIVE |
 | M.escape_digit_law | in Z[x]/(x^h + 1) with w = x - 1:  e_3(T) = sum_k a_k w^k has v_pi = min_k (k + h * v_2(a_k));   w^h = 2(1 + w^{h/2}) mod 4;   a_k = m_k + 2 m_{k+h} | PROVED | LIVE |
 | M.integer_moment_law | escape_k = floor(P_k / 2) + P_{h+k} + L_k,   P_j = sum_{triples} C(t_1 + t_2 + t_3, j) | PROVED | LIVE |
 | M.invisibility_budget | a nonzero move hides only up to v(Delta)  --  the invisibility budget | DERIV | LIVE |
@@ -1168,6 +1182,7 @@
 | M.pair_hosts | Z/16 has 16 pair-hosts (class mod 2 \\| four points), Z/32 has 32, all lifts of them;   a host is an odd set Z = X \\| {m} with gamma(z) = eta^m (z + eta^m)^2 / z, a shifted spine | PROVED | LIVE |
 | M.sign_word_operator | over Z[eta]:  e_3(T) = Ecal + zeta*Ocal  with Ecal = x_3(a) + a E_2, Ocal = eta x_3(b) + b E_2;   dark <=> both = 0 mod 4;   signs enter as 2L with L_Ecal, L_Ocal explicit in the flips | PROVED | LIVE |
 | M.smallest_born_object | halves A = [0,n), B = {q, q+g}:   v(Ocal) = n-2+g  (phase <=> g >= 2),   v(Ecal) = n-1+v(1 + u*y^c),  u = sigma_3(w)/w,  c = 2q+g+1;   hence d* = 0/5/4 for g = 2/4/>=8 | PROVED | LIVE |
+| M.transport_isometry | the certificate map is an ISOMETRY -- up to grain, strata, and one h-shifted sign sheet -- from the 2-adic TRANSPORT metric on configurations to the q-adic metric on values | PROVED | LIVE |
 | M.unreachable_digits | the digits the lift can never reach are  0,  2^k - 1,  3*2^k - 1 | PROVED | LIVE |
 
 **Claims**
@@ -1187,10 +1202,12 @@
 | id | expr | status | standing |
 |---|---|---|---|
 | M.K2_family_decay | the family-level weight law: stratum profile decays in t      [FALSE]   measured at n = 32:  11440, 70560, 299648, 280960, 41728, 11776, 7168 -- PEAK AT t = 2 | MEASURED | REFUTED |
+| M.bad_le_family | Bad <= F  (the fibre is at least 1, and the grain factor is a bonus), so safety at rung a holds whenever the telescoped base family fits A - O(log^2 n) | DERIV | REFUTED |
 | M.census_map | #{bad gamma} = \\|Phi(F_j)\\|, Phi(T) = (-1)^j e_{j+1}(T) | PROVED | LIVE |
 | M.collision_law | the fold-hash is COLLISION-RESISTANT MODULO ITS OWN SYMMETRIES | MEASURED | LIVE |
 | M.crystal_fiber_pure | the Phi-fibre of the crystal is pure, unconditionally | PROVED | LIVE |
 | M.even_pencils_empty | F_j = empty set for every even j | PROVED | LIVE |
+| M.family_telescope | F(N,a) = sum_u #{U-words}(u) * F^{banded(U)}(N/2, (a+u)/2)  -- EXACT, union-free, because configurations PARTITION by carry word.   Iterating: log2 F(n,a) <= log2 F(n/2^{s(a)-1}, 2) + O(log^2 n) | DERIV | LIVE |
 | M.fibre_collapse | per-stratum image collapse: about 86x at t = 2, about 62x at t = 3, and EXACTLY about 8 for t >= 4;  stratum 0 holds only about 13% of the total image | MEASURED | LIVE |
 | M.kernel_functional_law | a kernel support B is exactly a SMALLER-GRADE FAMILY DEGENERACY, so the kernel law is RENORMALIZATION-CLOSED | DERIV | LIVE |
 | M.keystone_bound | \\|F_j\\| <= sum_{C horizon} 2^{\\|A(C)\\| - rho(C)} | DERIV | LIVE |
@@ -1202,6 +1219,7 @@
 
 | id | statement | status | standing |
 |---|---|---|---|
+| K.coding.a_true_bound_that_is_vacuous_where_it_is_needed | The conditional answer theorem's safety clause -- Bad <= F, so safety holds whenever the telescoped base family fits the budget -- is TRUE and VACUOUS at deployed scale, where the polylog slack swamps the budget. The hole was found one round later by pushing 'unconditional', and owned. | PROVED | LIVE |
 | K.coding.cylinder_gravity_taxonomy_dissolved | The window / cylinder / gravity / sporadic taxonomy built across rounds 390-400, together with the codeword-routing detour and its per-codeword constants, was dissolved rather than completed. | DERIV | REFUTED |
 | K.coding.the_budget_cannot_close_on_the_kernel_alone | The budget cannot close on the kernel law alone: family excess grows about 3.2 bits per doubling while image excess stays flat, so the per-stratum image bound is a required second half rather than an optimisation. | MEASURED | LIVE |
 | K.combinatorics.cell_paired_is_the_kernel | Cell-paired configurations satisfy the entire odd family automatically at every rung, so they are the trivial de-cohering solutions. Pair-free support is exactly the removal of this kernel — the hypothesis is structural, not a convenience. | PROVED | LIVE |
@@ -1217,7 +1235,10 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.bellman_seam | building and verifying are VALUE ITERATION FROM THE TWO ENDS OF ONE BELLMAN EQUATION on the pair's joint tree: the builder matches inside the smallest subtrees and promotes excess upward, the verifier peels digits shallow-to-deep | PROVED | LIVE |
 | M.grain | g = gcd(j+1, n); at rate 1/2 the middle index gives g = n/4 | PROVED | LIVE |
+| M.telescoping_unique_decoding | for T != T' m-subsets of mu_n and F a coefficient readout with alive bits:  F(T) != F(T')  UNLESS the pair lies in the FAILURE GROUPOID generated by (i) grain -- the domain's rotations and the flip -- and (ii) strata identifications, which re-book by (a,u) -> (a+u)/2^tau | DERIV | LIVE |
+| M.transport_isometry | the certificate map is an ISOMETRY -- up to grain, strata, and one h-shifted sign sheet -- from the 2-adic TRANSPORT metric on configurations to the q-adic metric on values | PROVED | LIVE |
 
 ## `O.h_level` — the level vector h_nu(T)
 
@@ -1443,7 +1464,10 @@
 |---|---|---|---|
 | M.answer_point_general | delta* = 1 - rho - a*/n   with   a* - 1 = n / log2\\|F\\|;   a* = 4097 at n = 2^20, giving delta*(1/2) = 0.496093, delta*(1/4) = 0.746093, delta*(1/8) = 0.871093 | PROVED | LIVE |
 | M.answer_point_rung | delta* <=> s = kappa + 2 <=> rung a = 2 | PROVED | LIVE |
+| M.bad_le_family | Bad <= F  (the fibre is at least 1, and the grain factor is a bonus), so safety at rung a holds whenever the telescoped base family fits A - O(log^2 n) | DERIV | REFUTED |
+| M.bellman_seam | building and verifying are VALUE ITERATION FROM THE TWO ENDS OF ONE BELLMAN EQUATION on the pair's joint tree: the builder matches inside the smallest subtrees and promotes excess upward, the verifier peels digits shallow-to-deep | PROVED | LIVE |
 | M.elias_edge | rung 1 IS the Elias edge | PROVED | LIVE |
+| M.family_telescope | F(N,a) = sum_u #{U-words}(u) * F^{banded(U)}(N/2, (a+u)/2)  -- EXACT, union-free, because configurations PARTITION by carry word.   Iterating: log2 F(n,a) <= log2 F(n/2^{s(a)-1}, 2) + O(log^2 n) | DERIV | LIVE |
 | M.fold_generating_identity | prod (1 - t z) = A(z) B(z^2);   A(0) = 1 makes A invertible and B(z^2)^{-1} is even, so the rung-a condition  <=>  A's ODD coefficients vanish up to a,  plus the same problem at rung ceil(a/2) | PROVED | LIVE |
 | M.johnson_nonvacuous | Johnson is non-vacuous iff a > n(sqrt(rho) - rho) | PROVED | LIVE |
 | M.list_pays_one_more_condition | MCA pays a - 1 conditions, the list pays a -- the same bill, one line longer.   MCA BINDS AT EVERY RATE, so delta* is set by MCA and the list follows;  DEEP comes free | PROVED | LIVE |
@@ -1468,6 +1492,7 @@
 | K.coding.f_was_fitted_and_is_now_derived | One formula in the chain, F, was fitted to eight data points and had been carried as if derived; the audit found it and R533 derived it from the fold's generating identity. The instruction that found it was 'make sure you understand all mechanisms and have derived all formulas'. | PROVED | LIVE |
 | K.coding.one_lemma_one_dictionary_one_map_one_integer | The chain is cohesive by construction: one lemma drives every reduction including the digit calculus, one dictionary turns certification into symmetric functions, one map drives every descent and is derived rather than posited, and one integer is four things at once. | DERIV | LIVE |
 | K.coding.one_rung_suffices | Safety propagates upward from a single rung, so the safety half needs exactly one grid point and every deeper radius is free. The prize reduces to two integers: eps(129) > 2^-128 is done, eps(130) <= 2^-128 is the one remaining grid point. | THM | LIVE |
+| K.coding.rigidity_at_every_rung_is_optimal_substructure | Building from the horizon and verifying from the singularity are not two facts to be reconciled: they are value iteration from the two ends of one Bellman equation, and they meet at every rung because a well-founded recursion has one solution. Rigidity at every rung IS optimal substructure. | PROVED | LIVE |
 | K.coding.rung_is_the_height_of_cell_closure | The rung ladder IS the ultrametric tree: the rung is the height of cell-closure and equally the sparsity depth of the syndrome subspace, and the list problem needs one level deeper than MCA. | PROVED | LIVE |
 | K.coding.the_capacity_equation_has_a_quantization_threshold | The capacity equation is FALSE at rung 3's deep pencil, by a measured factor of about 2.8, and EXACT ON THE NOSE from rung 4 up. That is a measured quantization threshold, not a small-size artefact -- the slack law later predicted the rung-6 emptiness independently. | MEASURED | LIVE |
 
@@ -1673,6 +1698,7 @@
 | M.halves_classification | with even halves, either one half has an odd number of odd elements (min(alpha,beta) = 1, v(e_1) = 2), or one half is: empty, a class mod 2 (forcing beta = 1), a cross pair of classes mod 4, or Z/n (padding) | PROVED | LIVE |
 | M.mersenne_pinning | the Mersenne-pinning theorem (regime emptiness)      [FALSE AS STATED] | CONJ | REFUTED |
 | M.pure_fibre_dichotomy | v(e_1(S)) = h/2   <=>   S is a pure fibre set Pbar \\| (Pbar + h/2);   otherwise v(e_1) < h/2, the antipodal-law regime | PROVED | LIVE |
+| M.telescoping_unique_decoding | for T != T' m-subsets of mu_n and F a coefficient readout with alive bits:  F(T) != F(T')  UNLESS the pair lies in the FAILURE GROUPOID generated by (i) grain -- the domain's rotations and the flip -- and (ii) strata identifications, which re-book by (a,u) -> (a+u)/2^tau | DERIV | LIVE |
 
 ## `O.witness` — a witness set S
 

@@ -182,6 +182,43 @@
   "status": "PROVED",
   "verified_how": "[P] the depth-weight law; the connection to the published statement is an identification, not a theorem"
  },
+ "K.coding.a_true_bound_that_is_vacuous_where_it_is_needed": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.falsifier_run"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.bad_le_family"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.p_as_marked_is_not_p_written"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.family",
+  "payoff": "the clearest example in this corpus of a result that survives every check except the one that matters -- and the check that found it was a demand, not a computation",
+  "provenance": [
+   {
+    "anchor": "**safety at rung `a` holds",
+    "commit": "9642137",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND502_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The conditional answer theorem's safety clause -- Bad <= F, so safety holds whenever the telescoped base family fits the budget -- is TRUE and VACUOUS at deployed scale, where the polylog slack swamps the budget. The hole was found one round later by pushing 'unconditional', and owned.",
+  "status": "PROVED",
+  "verified_how": "[P] the bound at R502 with its conditions enumerated; the vacuity at n = 2^41 established at R503"
+ },
  "K.coding.a_vacuous_kill_is_worse_than_none": {
   "concepts": [
    "C.falsifier_run",
@@ -3777,6 +3814,43 @@
   "status": "PROVED",
   "verified_how": "the list names each route with its killing reason and, where applicable, the round that killed it"
  },
+ "K.coding.rigidity_at_every_rung_is_optimal_substructure": {
+  "concepts": [
+   "C.rem",
+   "C.fold"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.bellman_seam"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.the_prize_is_the_rg_fixed_point"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.rung",
+  "payoff": "closes a seam the programme had been owing, and does so by identification rather than by a new argument",
+  "provenance": [
+   {
+    "anchor": "*Rigidity at every rung = optimal substructure.*",
+    "commit": "9642137",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND500_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Building from the horizon and verifying from the singularity are not two facts to be reconciled: they are value iteration from the two ends of one Bellman equation, and they meet at every rung because a well-founded recursion has one solution. Rigidity at every rung IS optimal substructure.",
+  "status": "PROVED",
+  "verified_how": "[P] R500"
+ },
  "K.coding.rung2_census_only": {
   "concepts": [
    "C.entropy_census"
@@ -6837,6 +6911,80 @@
   "statement": "Two claims of this arc were withdrawn by their own author: the size-6 cores and collision alternative were a pairing artefact (the decomposition law had paired antipodes only within one sign circle), and a finite reduction to conductor 16 failed because the wrap is not fold data.",
   "status": "PROVED",
   "verified_how": "both retractions are stated in the canonical chart, in place, with the reason"
+ },
+ "K.coding.two_sidedness_is_one_ball_count": {
+  "concepts": [
+   "C.ultrametric",
+   "C.transfer_channel"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.transport_isometry"
+   },
+   {
+    "kind": "about",
+    "to": "M.staircase"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "the structural reason the staircase's two ends need no separate argument",
+  "provenance": [
+   {
+    "anchor": "**safety and attack stop being two proofs.**",
+    "commit": "9642137",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND499_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Because the certificate map is an isometry and both metrics are ultrametric, covering numbers are exact partitions -- so safety and attack stop being two proofs. Two-sidedness collapses into one ball count.",
+  "status": "PROVED",
+  "verified_how": "[P] R499, with the isometry's three exceptions enumerated rather than waved at"
+ },
+ "K.coding.unique_decodability_is_three_classical_facts": {
+  "concepts": [
+   "C.ultrametric",
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.separation_lemma"
+   },
+   {
+    "kind": "about",
+    "to": "M.depth_weight_law"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.T",
+  "payoff": "removes the Merkle analogy and replaces it with three theorems, one of which -- separation -- is new and five lines long",
+  "provenance": [
+   {
+    "anchor": "the 2-adic replacement for \"a degree-`m` polynomial has at most",
+    "commit": "9642137",
+    "date": "2026-08-25",
+    "file": "notes/PRIZE_PROOF_ROUND493_20260825.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Unique decodability here is three nested classical facts and no cryptographic assumption: unique factorization (a monic polynomial IS its multiset of roots), separation (two different root sets cannot agree too deep), and partial reading (the certificate keeps one coefficient). The trie is the ramification tree of the factorization.",
+  "status": "PROVED",
+  "verified_how": "[P] R493; only the middle layer is new, and it is proved there"
  },
  "K.coding.universal_half_is_linear_geometry": {
   "concepts": [
