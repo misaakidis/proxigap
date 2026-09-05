@@ -177,6 +177,18 @@ for h in (16, 32):
         if q == 5: assert vals == {False}, (h, q, vals)    # never: (4,5) is dead here
     print(f"    h = {h:3d}: N3(B) = |B| always at |B| = 4, never at |B| = 5   OK")
 
+# ---------------------------------------------------------------- (3c) Theorem C
+print("(3c) THEOREM C: e_k(X) is a monomial iff k in {0, |X|}, so |A| = j makes the")
+print("     remaining terms of (E_j) sum to a root of unity, past the binomial range")
+for h in (16, 32):
+    for _ in range(80):
+        p = rng.randint(2, 7); A = rng.sample(range(h), p)
+        if not pairfree(A, h): continue
+        for j in range(0, p + 1):
+            nz = sum(1 for x in es(A, j, h) if x)
+            assert (nz == 1) == (j == 0 or j == p), (h, A, j, nz)
+    print(f"    h = {h:3d}: OK")
+
 # ---------------------------------------------------------------- (4) duality and the floor
 print("(4) duality e_j(T) = e_n(T) e_{n-j}(-T), hence n >= j+4 given safety(1),(2),(3)")
 for h in (16, 32):
