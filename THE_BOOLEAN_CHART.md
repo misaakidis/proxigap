@@ -1037,6 +1037,13 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The Plücker coordinates of the descended set (O026 §141) `[P]`+`[D]`:** for a free-row pencil with monomial functionals, a half-coset
+  twist pierces iff one `2×2` minor of the even/odd record matrix of the descended 256-gon set `T''` vanishes, with certificate the
+  conjugate ratio of two even records; the `(0,j')` minors are odd records of `T''` augmented by minus its own sum; the `(0,1)` minor is
+  `−(p_3 − p_1^3)/3`, whose vanishing makes `e_1(T'')` Galois-equivariant under cubing, hence a root of unity, which the even size of the
+  pair-free part forbids: the `(e_0, e_1)` pencil has no twisted certificates over characteristic 0. Other minors remain. The prize is not
+  proved.
+
 - **The census-bearing pencil, reduced (O026 §140) `[P]`+`[D]`:** for §123's free-row pencils (sets containing the defect), small twists
   pierce only if the attacker's first top coefficients vanish and are then invisible; half-coset twists pierce iff the 2-plane spanned by the
   even and odd parts of the twisted base locator is Plücker-incident to the attacker's 2-plane, with certificate a ratio of two functionals

@@ -196,6 +196,7 @@ What the chain says to a STARK implementer:
 | **the self-pierced twists are the finer layer** (O026 §138): `[X]` Claim A; `𝐔 = XΛ`, two-MDS criterion; half-coset unions self-pierced; residue = finer layers under `2^r` conditions = (S1-rec) at the base conductor with the labels as twist; (A1′) stated | `[P]` (a)–(e); `[D]` (f) |
 | **the finer layer closes over the ring** (O026 §139): lift-minus-a-point sets of the class-`0` two-term line descend to `T'' ⊆ μ_{2N}` with (A′),(B); Lam–Leung ⟹ pair-free part `≤ 2` points, certificates functions of the pair part; census `≤ 2^{125}` over `ℤ[ζ]`; free-row pencils ⟹ `a_1b_2 = a_2b_1` (open) | `[P]` (a)–(c); `[P]`+`[D]` (d) |
 | **the census-bearing pencil, reduced** (O026 §140): free-row pencils — small twists invisible (top coefficients must vanish), half-coset twists ⟺ Plücker incidence `⟨Ω(W',c), Φ⟩ = 0`, certificate a ratio; remaining: incidence bound at conductor 256, `T ⊉ D`, deeper levels, (A1′), ★ | `[P]` (a)–(c); `[D]` (d) |
+| **the Plücker coordinates of the descended set** (O026 §141): monomial pencil `(j_1,j_2)` ⟺ minor `ω_{j_1j_2}(T'') = 0`, certificate `−\bar e_{2j_1}/\bar e_{2j_2}`; `ω_{0j'} = e_{2j'+1}(T''⊎\{−e_1\})`; `ω_{01} = 0 ⟹ σ_3(e_1) = e_1^3 ⟹` impossible for even pair-free part | `[P]` (a)–(c); `[D]` (d) |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row
