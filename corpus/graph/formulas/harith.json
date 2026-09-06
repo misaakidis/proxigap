@@ -1,0 +1,41 @@
+{
+ "M.explicit_moment_concentration": {
+  "area": "harith",
+  "expr": "rho <= e^{-n/2} + e^{-n/4} + (1/4) Int_0^n e^{-t/4} min(1, R_k^pm/(2^{2k}(n-t)^{2k})) dt ; at n=128 relation-free: rho <= 2^{-14.2}, 2^{-19.8}, 2^{-24.85}, 2^{-29.5} for k=2,3,4,5 (times R_k^pm/R_k^triv, plus 2^-33)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "a_1..a_n in Z/m, any m; rho = max_x Pr_{eps in {0,1}^n}[sum eps_i a_i = x]; R_k^pm = number of signed 2k-term relations sum eta_j a_{i_j} = 0 (ordered indices and signs); proof: Fourier bound by prod|cos|, |cos(pi t)| <= exp(-(1-cos 2 pi t)/4), exact moment sum_xi g^{2k} = m R_k^pm/2^{2k}, Markov level sets, integration by parts; no Halasz sumset step, constants exact",
+  "kind": "INEQUALITY",
+  "payoff": "closes (beta'') for coefficient-type pencils (phi1=[Y^0]+alpha[Y^61], phi2 two-point) whenever the attacker's two points carry at most 64x the trivial number of signed 8-term multiplicative relations among (y1-s)/(y2-s), s in mu_128",
+  "provenance": [
+   {
+    "commit": "0fa3de2f",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "R_k^pm": {
+    "range": "integers >= (2k)!/k! n^k",
+    "role": "signed 2k-term relation count"
+   },
+   "a_i": {
+    "range": "Z/m",
+    "role": "elements of a finite cyclic group, e.g. discrete logs of (y1-s)/(y2-s) in F_r^x"
+   },
+   "n": {
+    "range": "128 at the prize",
+    "role": "number of elements"
+   },
+   "rho": {
+    "range": "[0,1]",
+    "role": "concentration of the subset sum (subset product)"
+   }
+  },
+  "verified_how": "proof written in O026 §164(c); integral factors computed numerically (1.149, 1.243, 1.355, 1.491 for k=2..5 at n=128)"
+ }
+}
