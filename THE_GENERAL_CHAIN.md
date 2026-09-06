@@ -221,6 +221,7 @@ What the chain says to a STARK implementer:
 | **layer-1 census is the crux; Littlewood–Offord** (O026 §163): (β′) rank-2 layer-1 census `≤ 2^{114}`; two-point pencils → 1-dim subset-product concentration `2^{−20}` via Cauchy–Schwarz on collision energies; Halász `k=4`; relation counts ≤ 3× trivial | reductions proved; Halász in `ℤ/(r−1)` unwritten |
 | **the `π`-pencil; (β″); explicit moment inequality** (O026 §164): `[X]` §163(b),(β′); `π`-pencil census `0.94·C(128,62)` (verified at conductor 32); (β″) with multiplier `m_S(m_S−1)`; `ρ ≤ 2^{−24.85}·R_4^±/R_4^{triv}` proved; coefficient-type pencils conditional on relation counts | proved / conditional |
 | **twist invariants at 256; (β″) as aligned capture** (O026 §165): exact fibres (8064 polygon, ≤ 40 else; `I` all 4); polygon-ratio (β″) = locators of 61-sets with ≤ 1 odd point in `K_P`; constant term the only non-collapsing polynomial capture; conjecture (β″ sharp) | computed / conjecture |
+| **the geometric form** (O026 §166): even/odd lines vs a codim-2 flat; `(τ,I)`-arrangement (slopes, intercepts, infinity); Cauchy–Schwarz: excess = collisions of the annihilator map = aligned captures `N_60(K/q)`; fixed-point principle | proved / map |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row
