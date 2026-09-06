@@ -1037,6 +1037,13 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The overlap (O026 §128) `[P]`+`[D]`:** every word is a coordinate line on the multiset of the set together with the word's
+  transformed roots, so the set and the line are one configuration in the multiplicative group, folding by squaring; antipodal
+  pairs are symmetry, unpaired points are twist (a defect and an unpaired line root are the same object), and the origin, fixed by
+  every rotation and by squaring, is the free row. Aligned defects complete the line's cyclotomic roots into orbits and number at most
+  `2^{#partial orbits}`, so the aligned part of the keystone is closed; what remains is symmetry from lacunarity for one configuration
+  with a fixed part, up to a bounded exception count. The incidence relation is symmetric with Parseval on its diagonal. No harness.
+
 - **The four tools on what remains (O026 §127) `[P]`+`[D]`:** closed polygons give the Kummer law of a line — the alternating
   binomial sum of every row is even, the mass law on the shell window; the circle identifies the records of a set with the Fourier
   coefficients of its chord product `Π 2cos((φ+θ_u)/2)`, so non-lacunarity is "a pair-free chord product has no silent coefficient";

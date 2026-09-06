@@ -39,7 +39,11 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
    three records from each end of a pair-free set and stops at `j = 4`, where additive energy enters; Kummer holds on every row.
    The twist's price in the descent is the additive energy of the pair-free part. The missing inequality: pair-free sets of a
    given additive-energy profile against the base sets that profile admits.
-10. **The prize is not proved.** Every document says so in its last line; a later statement wins.
+10. **The overlap (§128).** Every line is a coordinate line on the set augmented by the line's transformed roots: one configuration
+    in the multiplicative group, folding by squaring; pairs are symmetry, unpaired points are twist, the origin is the free row.
+    Aligned defects complete the line's cyclotomic roots into orbits and are at most `2^{#partial orbits}`; the keystone is symmetry
+    from lacunarity for one configuration with a fixed part, up to a bounded exception count.
+11. **The prize is not proved.** Every document says so in its last line; a later statement wins.
 
 ## The live frontier: O2ℤ, the gap theorem
 
@@ -85,6 +89,7 @@ On the residue: a BKZ run is a search, not a certificate (§120(a)); do not laun
 | TIV in hand: exact even/odd descent; level-wise TIV; the field content located | §125 | none (symbolic, by instruction) |
 | the pencil descent: twisted base pencils with a shared certificate; (S1-rec) | §126 | none (symbolic, by instruction) |
 | the four tools on (S1-rec): Kummer law of a line, chord product, energy stops at `j = 4`, additive energy | §127 | none (symbolic, by instruction) |
+| the overlap: augmentation for every line; set and line as one configuration; aligned defects bounded | §128 | none (symbolic, by instruction) |
 
 Lean (`Proxigap/`): the reduction MCA ⇒ list kernel, interior/Newton majorization, the `R_2 = 2s²−s` energy — std axioms,
 0 sorry. Root `Proxigap.lean` is shared; do not commit it without sync.
