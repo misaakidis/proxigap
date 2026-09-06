@@ -217,6 +217,7 @@ What the chain says to a STARK implementer:
 | **the problem from all its faces** (O026 §159): four places, three domain structures, the prime's factorization, the rank face, all margins, what a safety proof must be; coset invariance and the height lemma | map; two lemmas |
 | **the transfers** (O026 §160): every transfer keeps the prime (accident) or forgets it (density); bounded-height lifting lemma; smoothness `n ∣ r−1` ⟺ Frobenius trivial on the polygon | map; two lemmas |
 | **the layer theorem; effectivity form** (O026 §161): census `≤ Σ_j C(128−2j,62−j)·N^{(j)}_{max}`, attacker-free layer maxima; allowance `Σ w_j N_j ≤ 4.92`; ineffective universality for large smooth primes; `(★′)` certificate `2^{55}` nodes | proved as stated; effective threshold open |
+| **the structural lines at layer 2** (O026 §162): five-set identity (five forced classes), reflection families (8064 on a line via layer-1 piercing), extremal census `≥ 1.35·C(128,62)`; residue = quadratic accidents + linear-capture concentration at `2^{−12}` (Halász regime) | identities proved; residue open |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row
