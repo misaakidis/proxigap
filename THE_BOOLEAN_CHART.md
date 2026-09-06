@@ -1037,6 +1037,13 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The census-bearing pencil, reduced (O026 §140) `[P]`+`[D]`:** for §123's free-row pencils (sets containing the defect), small twists
+  pierce only if the attacker's first top coefficients vanish and are then invisible; half-coset twists pierce iff the 2-plane spanned by the
+  even and odd parts of the twisted base locator is Plücker-incident to the attacker's 2-plane, with certificate a ratio of two functionals
+  of the even part. What remains of the safety half at 8193 is explicit and finite at conductor 256: an incidence bound for one family of
+  2-planes (field-side, K3-type), the sets not containing the defect, the deeper levels, and (A1′); off the safety half, ★. The prize is
+  not proved.
+
 - **The finer layer closes over the ring (O026 §139) `[P]`+`[D]`:** for the class-`0` two-term line through `x^k` at rung `M+1`, every
   pierced set that is a `μ_{M/2}`-periodic set minus one point descends to a set `T''` of the 256-gon with two rung-3 conditions and
   certificate `e_2(T'') + επ_{T''}`; Lam–Leung forces the pair-free part of `T''` to be reflection-symmetric and then to have at most two
