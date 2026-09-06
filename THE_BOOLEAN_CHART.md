@@ -1037,6 +1037,14 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The pencils (O026 §123) `[P]`+`[D]`:** the prize quantifies over pairs of words; a pencil is its Bezoutian and every line of
+  §§109–122 was the Hankel case (second word `x^k`). Free-row pencils — both words supported on one residue class mod `M` after the
+  defect factor, at rungs `a ≤ 2M−1` — are pierced by every periodic-plus-defect set of every sign class, with bad `γ` the ratio of two
+  arbitrary linear forms in the base records: census = the family size `C(N, r)`, fibre one. At the menu, rungs `4097…8191` are attacked
+  by about `2^254` bad values, rung 8192 by the ternary `2^195`, and rung 8193 has census `C(128,62) ≈ 2^124.2`: **the answer point stands
+  with 3.8 bits of margin, not 33**, matching the corpus's own family count. The safety half is fibre-free: bound the pierced sets of a
+  pencil by the largest periodic-plus-defect class, exactly. No harness, by instruction; the ground truths of §118 tested `x^k` lines only.
+
 - **Targeting (SPLIT) (O026 §122) `[P]`+`[D]`:** the line's fundamental pair is the apolar ideal of its binary form of degree
   `t+a−2` (generators' degrees sum to `t+a`), so (SPLIT) asks which binary forms have more than `2^A` cyclotomic Waring
   decompositions of length `t`. Two pierced sets with distinct certificates satisfy `|T ∩ T'| ≤ t − a` by the minimum distance of

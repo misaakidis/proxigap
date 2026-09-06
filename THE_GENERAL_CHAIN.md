@@ -178,6 +178,7 @@ What the chain says to a STARK implementer:
 | **lattice cost / terminal family / decimation** (O026 §120): search at `β ≈ 100` vs certificate at `2^{68}`–`2^{84}` nodes; terminal family `≥ 2^{27.6}` at `N = 64` (binomial `0.52N`), mirror theorem `[P]`; census = product of the prices of `M` decimated terminal conditions | `[T]`/`[P]`/`[D]` |
 | **the annihilator module** (O026 §121): piercing = the locator's recurrence on the line's sequence; `\mathrm{Ann}(s)` two-generated (Hankel kernel); O2 = (SPLIT), the completely split members of `\{Au_1 + Bu_2\}` with `\gcd = 1`; decimation of the recurrence = the descent on lines | `[P]` identities, `[D]` target |
 | **(SPLIT) targeted** (O026 §122): apolar pair with degrees summing to `t+a`; distance `⟹` bracket; energy-defect theorem (`e_2 = 0 ⟹ D ≤ \sqrt{2t}`, `e_3 = 0 ⟹ D ≤ 3\sqrt{2t}+2`); the unit rows as the blind spot; (S1) = abundance carries a unit relation | `[P]` for the three theorems; `[D]` target |
+| **the pencils** (O026 §123): free-row pencils (`a ≤ 2M−1`, words on one residue class mod `M` after the defect factor) are pierced by every periodic-plus-defect set of every class with `γ` a ratio of linear forms in the base records — census `= C(N, r)`, fibre one; rungs `4097…8191` attacked by `≈ 2^{254}`, rung 8193 census `≈ 2^{124.2}`: answer point `8193`, margin `3.8` bits; safety half = pierced sets of a pencil `≤` largest class, exactly | `[P]` construction; `[D]` landscape; scope correction of §§109–122 |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row
