@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The quadratic pencils force twists (O026 §146) `[P]`+`[D]`:** `[X]` on §142(d) — a pair-free twist can be forced for every pair part. For
+  `|c| = 2` the even/odd plane depends only on the pair part (one certificate per pair part, `≤ C(128,61)` unconditionally). For the pencils
+  with kernel `q·𝔽[Y]_{≤60}` (`q` quadratic) the incidence form is multiplicative in the pair part and a twist is forced iff `q` divides
+  `A_c − yB_c` for some `y`: a line (`|c| = 4`) or a curve in the plane of quadratics; two twist-classes can be designed together, four at
+  `β = 0`; every family forced for all pair parts arises this way. Extremal census at 8193 `≥ 1.25·C(128,62) ≈ 2^{124.4}` given distinctness,
+  margin `≈ 3.6` bits; (IB) refined to (IB′). The prize is not proved.
 - **The field statement, isolated (O026 §145) `[D]`:** (IB) — fewer than `2^{128} − C(128,62)` hyperplanes of the attacker's pencil through a
   codimension-2 subspace of `𝔽_p^{63}` contain the even/odd plane of a twisted 124-subset of the 256-gon; equivalently the decimated word is
   pierced at rung 2 at conductor 256 by a twisted set for fewer than that many `γ`. Sizes, heuristics (`2^{251.5}` twisted sets, `≈ 122`
