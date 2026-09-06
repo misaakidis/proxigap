@@ -920,6 +920,278 @@ Harness `experiments/o026_radial_escape.py`.
   pair-free 3-set gives it exactly 3 coordinates). Also the **Parseval hierarchy** `Σ_c|p_{2^a}(c)|² = (h/2)D_a`, `D_a` the
   antipodal deficiency at level `a`: §75(a) and §76(b2) are its rungs 0 and 1. Harness `experiments/o026bq_general_rung.py`.
 
+- **The two statements called safety(3), and Crystalline (O026 §81) `[audit + P]`:** §79 proved **ℤ-safety(3)** (`e₃(T) ≠ 0`
+  over `ℤ`, `SAFETY.md` §0). The elementary form of `SAFETY_CHAIN` §0 — the triple-sum count never `h`-periodic **mod 4** —
+  is strictly stronger and is what the two-digit Crystalline (`𝔽₂[w]/(w^n)` and `ℤ/4`) needs for binding at the ramified place;
+  it is `[T-enum]` at `h ≤ 16` (all 156,160 sign words of the 40 phase supports killed at digit 1), `[M]` at 32, open above.
+  **Depth-`k` corollary:** `|M_s − M_{s+h}| ≤ C(h,3)`, so with `2^k > C(h,3)` a mod-`2^k` zero is an exact zero: a record
+  carried to `⌈\log₂(C(h,3)+1)⌉ ≤ 3\log₂ h` digits binds from §79 (one machine word per coefficient). At the deployed prime,
+  binding = ℤ-safety(3) (proved) + the TIV certificate (per prime, not run). **Rung-`j` mass bound:** Hölder on Newton–Girard
+  with `Σ_c|p_ℓ|² ≤ κ_ℓ h n` gives `|T| ≤ C(j)` independent of `h` (`12, 57, 483, 5581` at `j = 3…6`), §80(g) made rigorous.
+  Harness `experiments/o026br_two_statements.py`.
+
+- **The general chain, read three ways:** `THE_GENERAL_CHAIN.md` — four links on the smooth domain (flatness, the Galois
+  eigen-law, the mass bound at every rung, the finite step), then the same chain as the prize's safety half, as Crystalline's
+  binding at two / `3\log₂h` digits / the deployed prime, and as FRI soundness beyond Johnson; one ledger table.
+
+- **The chain simplified and generalized (O026 §82) `[P + finite]`:** the mass bound is Newton–Girard + Parseval of the
+  dilates + Hölder, with **no Galois action** (Galois enters only the endgame). Parseval is the Ramanujan identity
+  `Σ_c|p_ℓ(ω^c)|² = nφ(N) + Σ_{s≠t}c_N(ℓ(s−t))`, valid at every conductor, so `e_j(T) = 0 ⟹ |T| ≤ C(j)` for every
+  `j`-flat `T ⊆ ℤ/N`. At `N = p^a`, **fold-injective** sets (one point per coset of `(N/p)ℤ` — pair-free at `p = 2`) are flat
+  with `κ_ℓ = p^{\max(v_p(ℓ)−1,0)}`, so `C_p(3) = 12` at every prime, and Lucas (`e_j = 0 ⟹ p | C(n,j)`) gives
+  **safety(`j`) for fold-injective sets in `ℤ/p^a`, all `a`, for every prime `p > C(j)`** — rung 3 at every `p ≥ 13`.
+  Exhaustive at `N = 9, 27, 25`, none found at `81, 125, 49`; open at `p = 3, 5, 7, 11` (masses listed). Negative result:
+  the archimedean bound does not descend into the halves. Harness `experiments/o026bs_general_conductor.py`.
+
+- **The theorem in the group ring (O026 §83) `[P + finite]`:** the general object is a finite abelian `p`-group `G`, a set `T`
+  on which `x ↦ px` is injective, and the question whether the triple-sum count is periodic under a subgroup. **It fails
+  outside `p`-groups**: `\{2,5,7,8,9,16\} ⊆ ℤ/20` is pair-free and gon-free with a 10-periodic count — the `(3,3)` split
+  realising §79's Pell relation in `ℚ(\sqrt5)`; at 20 the gon-free zeros are exactly `(3,3)` and `(4,4)`, the cases the
+  prime 2 kills on smooth domains. **Coefficient bound**: `M_u ≤ n(n−1)/6`, attained up to `4/3` by the interval
+  (`C(n/2,2)`); the linear conjecture is false; `2\log_2 h − 2` digits bind. **Non-cyclic 2-groups**: mass `≤ 12` in every
+  abelian 2-group (Theorem A), a resolving character reduces to §79 (Lemma B), `ℤ/2^k × (ℤ/2)^r` proved (Theorem C); open
+  where two factors have order `≥ 4`. **Records are one transform**: `e₃ = (p₁∗p₁∗p₁ − 3p₁∗p₂ + 2p₃)/6` in `ℤ[G]`.
+  Harness `experiments/o026bt_group_ring.py`.
+
+- **The fold induction at an odd prime (O026 §84) `[P]`:** split `T` by residue mod `p` into `p` halves `T̃_r ⊆ ℤ/p^{a−1}`;
+  `e₃(T) = Σ_ρ ζ^ρ E_ρ` with `E_ρ = Σ_R y^{c(R)} Π e_{m_R(r)}(T̃_r)` over residue multisets `R` with sum `ρ` (carry `c`).
+  Shadow law (`y ↦ 1`), descent, and single-term kills (safety(1), (2), and induction on `a`) prove **safety(3) for
+  fold-injective sets in `ℤ/p^a` for every `p ≥ 7`**; `p = 5` is left with four residue patterns and `p = 3` with fourteen,
+  all binomial-to-quintic groups, `p = 5`'s containing a root-of-unity `e₂` of a 5-set (§78's entry point). Harness
+  `experiments/o026bu_odd_prime_induction.py`.
+
+- **The uniform endgame (O026 §85) `[P]`:** every endgame kill has one shape — a unit relation against a counting or energy
+  identity. Lemma A: `e_k(X)` a root of unity ⟹ `C(|X|,k) ≡ 1 \pmod p`. Lemma B: `1 = |u₁ḡ + u₂|g|²|` ⟹ `|g| ≤ φ`, against
+  `Σ_c|e₁(X)|² = |X|φ(M)`. Lemma C: `Σ_c|e₁(D)|^{-2} = (M/3g)φ(M)` for a 2-set at `p = 3`. They kill `(0,1,1,5,5)`,
+  `(0,1,5,5,1)` at `p = 5` and `(1,2,8)` at `p = 3`; the singleton patterns at `p = 3` all reduce to `e₁(T₁)e₁(T₂) = y^{-1}`.
+  Left: two patterns at `p = 5`, thirteen at `p = 3`. Harness `experiments/o026bv_endgame_lemmas.py`.
+
+- **SAFETY(3) ON EVERY CYCLIC `p`-GROUP (O026 §86) `[P]`:** at the ramified prime `E_ρ \bmod π^p` is a function of the
+  residues mod `p` of the halves alone (Lucas), so the remaining patterns are finite checks: twelve `p = 3` patterns die
+  mod `π³`; `(3,3,4)` survives only with `T₀, T₁` in single classes and `T₂` two pairs, and dies at the mod-9 split (a
+  single-term group with class sizes `≤ 3`); both `p = 5` patterns die mod `π⁵`. **Theorem: for every prime `p` and every
+  `a`, no `T ⊆ ℤ/p^a` on which `x ↦ px` is injective, `|T| ≥ 3`, has `e₃(T) = 0`.** The 2-power case is §79; every other
+  prime is Lucas at `p` plus the fold. Harness `experiments/o026bw_ramified_digits.py`.
+
+- **The self-similarity lemma, true form (O026 §87) `[P + C]`:** the **jet principle** — `ζ ↦ x` is a ring map
+  `ℤ[ζ_{p^a}] → F_p[ℤ/p^m]` for `m ≤ a−1`, so an exact zero makes every reduction `T \bmod p^m` silent, and at `m = a−1`
+  the reduction of a fold-injective `T` is a **set**. Silence depends on `f = e₁` only (`6e₃ = f³ − 3fσ₂f + 2σ₃f`, `p ≥ 5`),
+  propagates by Frobenius (`p_{pk} = p_k^p`), forces `p ∤ n`, and its first three digits are in closed form (mass `≡ 2`
+  is the odd analogue of `n ≡ 2 \pmod 4`). **Odd-phase conjecture:** no set of size `≥ 3` is silent in `F_p[ℤ/p^m]`, `p`
+  odd (millions of sets checked, none; at `p = 2` the phase members are the silent sets). With it, safety(3) on every
+  cyclic `p`-group is four lines, and the same lines run at every rung and every abelian `p`-group. Harness
+  `experiments/o026bx_jet_principle.py`.
+
+- **Synthesis of §§81–87:** `SYNTHESIS_SESSION_O026_81_87_20260905.md` — the theorem with no roots of unity (a triple
+  count is never `p^{a−1}`-periodic on a fold-injective set of a cyclic `p`-group; sharp at `ℤ/20`), the four primitives
+  (translation, dilation/Frobenius, reduction/jet, Lucas), the chain by primitive, why 2 is the hard prime (termination is
+  false there), where TIV appears (the three characteristic-zero inputs die mod `ℓ`), the band equation, and the four
+  remaining statements in elementary words.
+
+- **The arc lemma (O026 §88) `[P]`:** a set inside an arc of length `< N/(2j)` has `e_j ≠ 0` at every conductor and every
+  rung, with no other hypothesis (the largest subset sum is unique and gons span `≥ N/2`). Silent sets are therefore
+  incompressible under every unit dilation — flatness in elementary form. Pigeonhole compression needs `N ≳ (2jp)^n` and is
+  not a proof route; termination at odd `p` is the mod-`p` shadow: *no set is flat mod an odd prime*. Harness
+  `experiments/o026by_arc_lemma.py`.
+
+- **The structure of silence at an odd prime (O026 §89) `[P + finite]`:** at `p = 3` multiplicity beyond mod 3 matters
+  (`e₃ = e₃(a \bmod 3) + Σ⌊a/3⌋x^{3u}`), which is the whole `(3,3,4)` mechanism; the level-1 silent multiplicity functions
+  are classified (`p = 3`: trivial only; `p = 5`: `1 + μ³ − μ⁴` and one more; `p = 7`: one); the leading-digit laws
+  `L₁(w) = 2·3^w − 3·2^w`, `L₂(w) = 2(3^w − 3·2^w + 3)` constrain `v(f − n)`; at level 2 fibres of size `< p` have unit
+  `e_k` and the full fibre contributes `(1, −½, ⅓)ν` in the socle. A proof of termination is a valuation-filtered induction
+  whose exceptions are exactly the level-1 list. Not proved. Harness `experiments/o026bz_termination_structure.py`.
+
+- **Silence is a digit system (O026 §90) `[P + finite]`:** digit `k` of `Φ(n+g)` equals `L_n(k)·g_k + R_k(\text{lower})`
+  with `L_n(k) = 3n(n−1) − 3n·2^k + 2·3^k` mod `p` — the spectrum of the linearized Newton operator is a sum of geometric
+  sequences, and silent records are Hensel-lifted from its kernel (at rung `j`: `Σ_ℓ c_ℓ ℓ^k`). Level 1 is unobstructed:
+  `p^{|K₁|} + p^{|K₂|}` silent functions (50, 56, 1342, 2366 at `p = 5, 7, 11, 13`). Level 2 at `p = 5` is classified by a
+  depth-first search over the free digits (3125 + 46875 functions); the only `0/1` ones are singletons and pairs, so
+  **no set of any size ≥ 3 is silent in `F₅[ℤ/25]`**. Harness `experiments/o026ca_digit_system.py`.
+
+- **The trigonometric picture (O026 §91) `[P]`:** flatness is the law of cosines averaged over dilations; the `(3,3)` split
+  is two inscribed triangles whose resultants are inverse-conjugate up to a rotation, `a\bar b = −y^{ΣA−ΣB−1}`. The
+  **silver triangles** `\{0,h/8,h/4\}`, `\{0,3h/8,6h/8\}` of the `2^m`-gon (resultants `1 ± \sqrt2`) satisfy the moduli and
+  fail the phase by an odd power of `ζ_h`; the **golden triangles** `\{1,4,8\}`, `\{2,3,4\}` of the decagon satisfy both
+  (the conductor-20 zero). **Parity proof** of the `(3,m)` kills, `m ≡ 3 \pmod 4`, at 2-power conductors: the pair equation is
+  a vanishing sum with `+1` coefficients, so its exponents pair antipodally with even totals, but the total is odd. Harness
+  `experiments/o026cb_trigonometry.py`.
+
+- **The Pell step, uniform (O026 §92) `[P]`:** a fold-injective `k`-set with `|a_c||a_{3c}| = 1` at every embedding has
+  `N = a\bar a` a unit of relative norm 1 in the fixed field of `⟨9,−1⟩` with trace `2k`. At `2^m` the field is `ℚ(\sqrt2)`
+  and **`k` is a Pell number** (`1, 3, 17, 99, …`): `(5,5)` dies because 5 is not one, `(3,3)` survives only as the silver
+  triangles. At `p ≡ 3 \pmod 4` (3 primitive) the field is `ℚ` and `k = 1`; at `p ≡ 1 \pmod 4` it is `ℚ(\sqrt p)` and
+  `k² − pv² = 1`. Uniform in the mass and the prime power. Harness `experiments/o026cc_uniform_pell.py`.
+
+- **The band theorem, stated once:** `THE_BAND_THEOREM.md` — tower, section, record; Theorems A (energy), B (counting),
+  C (the fold at odd `p`), D (the 2-power endgame), E (sharpness at 20), F (the jet principle), and the Main Theorem:
+  for every prime power, a section with `≥ 3` points has `e₃ ≠ 0`. §93 corrects the rung-2 remark: at `p = 2` silent sets
+  exist at every rung (`h = 16`), so the field route is necessary there at every rung.
+
+- **The parity sieve (O026 §94) `[P]`:** every pair equation at every rung is a vanishing sum with `+1` coefficients, so
+  at 2-power conductors its term count and exponent total are even. At rung 3, on both equations, it kills every `(3,m)`
+  split with no digits; at rung 4 it is the first uniform constraint (233 splits left below the crude bound 57). Harness
+  `experiments/o026cd_parity_sieve.py`.
+
+- **The geometric proof at 2-power conductors (O026 §95) `[P]`:** energy (`n ≤ 12`), Kummer, the parity sieve (every
+  `(3,m)`), the unit-vector count after the `|A| = 4` collapse (`(4,4), (4,5), (4,8)`), the symmetric hexagon (`(4,6)`), and
+  Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
+  `experiments/o026ce_geometric_proof.py`.
+
+- **The descent for the coordinate lines (O026 §119) `[T]`:** two consecutive silent records force periodicity only without
+  defects (`{0,1,4,8,12}` has `e_2 = e_3 = 0`); the certificate does not see the defect, so the gap theorem is about census.
+  For periodic sets the window halves at the base, ending at one silent record: at `N = 16` the sets with `e_2 = 0` are exactly
+  4 cosets of `μ_4` and 48 pair-and-mirror sets `{y, y+8, y±d}` (48 certificates: the census 49 of §115); at `N = 32` the sets with
+  `e_4 = 0` number 11,188 = `1.7·3^{N/4}`, all with an antipodal pair. O2ℤ for coordinate lines = (L1) classify the sets with one
+  silent record + (L2) count them by `N^{O(1)}3^{N/4}`. Harness `experiments/o026dc_descent.py`.
+
+- **Ground truth in the sparse regime (O026 §118) `[T]`:** every line at conductor 16 over `𝔽_97` and `𝔽_113`: at rate ½ rung 4
+  the maximum census is 4, attained only by §116's periodic family, with a residue of 3 on generic lines; rungs 5–6 and rate ¼
+  rungs 8–9 have census 1 everywhere (only lines one point from the code are pierced by many sets, all with one certificate).
+  Conductor 32 at rate ½: rung 8 max 3 at the `μ_4` two-term line, rung 7 (`t` odd) max 3, the same `X^4 ± X^{12}` — the rung-8 family carried down by monotonicity (a superset of a pierced set pierces at every lower rung with the same certificate); every other line 1. O2 verified exactly for every
+  line at one conductor. Harness `experiments/o026db_ground_truth_pairs.py`.
+
+- **The reciprocal lines and the vanishing-sum principle (O026 §117) `[P]`+`[T]`:** for `X^m + εX^{hi−m}` the rows `i` and `a−i`
+  are conjugate, so the line imposes `⌈(a−1)/2⌉` conditions — the ternary runners-up at `n = 32` explained. `X^m(1+X)` is the
+  coordinate line on `T ⊎ {n/2}` with the middle record silent; its family grows 13 → 2797 from `n = 32` to `64` against the
+  two-term line's 113 → 277,537: one bracket below, and every solution contains an antipodal pair (Lam–Leung at a 2-power
+  conductor, the ramified place). O2 over `ℤ[ζ]` for cyclotomic lines is one conjecture: **an `(a−1)`-gap in `E_T E_D` forces
+  `T ⊎ D` periodic of order `≥ 2^{⌈log₂a⌉−1}` up to a census-free defect** `[C]`. Prize status table in §117(e).
+  Harness `experiments/o026da_reciprocal.py`.
+
+- **The periodic side of O2, closed (O026 §116) `[P]`+`[T]`:** the lines pierced by every `μ_M`-periodic set are exactly
+  `span{X^{t+i} − (−1)^t ω X^i : a−M ≤ i ≤ M}` (dimension `2M+1−a`, empty beyond rung `2M`), and only the two-term direction carries
+  a census — no line of any shape moves the bracket on periodic sets. Galois shells: `e_1 = ⋯ = e_{M−1} = 0 ⟺ μ_M`-periodic over
+  `ℤ[ζ]`, so §115's censuses are exact and THE_PROOF §9's staircase is this theorem at the coordinate line. Ground truth at
+  `n = 16, k = 8` over `𝔽_17`, every line: max census 1 at rungs 5, 6 and **4 at rung 4, attained only by the periodic family**.
+  O2 = (O2ℤ) the gap principle over `ℂ` + (O2𝔭) the per-line residue. Harnesses `experiments/o026cz_periodic_lines.py`,
+  `experiments/o026cz_ground_truth16.py`.
+
+- **The two-term lines (O026 §115) `[P]`+`[T]`:** the line `x^{k+M} + εx^{n−j}`, `x^k` is pierced by every coset union of
+  `μ_M` obeying one sign condition `ζ^{ΣT} = −ε(−1)^t` (the top record is a root of unity and cancels the constant the first
+  monomial deposits), certificate `∓e_1(Y)`, at every rung `a ∈ [M+1, 2M]`: census `3^{n/2M}/(n/M)`, the coordinate staircase
+  one bracket up. Exact at `n = 32` (113 vs 49) and `n = 64` (277,537 vs 6561). At the menu the line `x^{k+4096} − x^{n−4096}`
+  attacks rung 8192 with census `2^{194.9}` against the budget `2^{128}`, hence every rung below it: **the answer point moves
+  from `a^* = 2^{s^*−1}+1 = 4097` (THE_PROOF §9) to `a^* = 2^{s^*}+1 = 8193`, `δ^* = 0.49219`**, the rung §106 certifies by
+  Minkowski for the 256-bit fields. O2 is open at the corrected rung. Harness `experiments/o026cy_two_term.py`.
+
+- **The sporadics from the horizon (O026 §114) `[T]`:** the flat pair-free sets of §97 are Barker-2, Barker-3 (dilated) and
+  Barker-7 written on the antipodal classes; one fold down each is a regular gon minus one vertex, centroid a root of unity;
+  lifting the gon-minus-a-vertex with every sign word yields exactly the Barker-7 orbit at `h = 8` and nothing at `h = 16`.
+  No lattice point of the arena lies on the Minkowski boundary; the inflated boundary is the Barker/merit-factor gap.
+  Harness `experiments/o026cx_barker.py`.
+
+- **The modular residue identified (O026 §113) `[P]`:** the class product at frequency `λ` is the Galois conjugate `σ_λ(u_0)`
+  of one unit `u_0 = ζ^{−Σx}·σ_3(η)/η` of the Gauss-period field, the multiplicative 3-cocycle of the cyclotomic unit
+  `η = Π(1 − ζ^{x_i})` (twin of §98's additive cocycle); `1 + \#\mathrm{TIV} = (3^L + 2L\,\mathrm{Tr}_{K/ℚ}(u_0))/p`, so TIV-freeness is
+  one trace taking one integer value; explicit when `3 ∈ H`. Identified, not computed. Harness `experiments/o026cw_trace_unit.py`.
+
+- **The integral/modular dichotomy of lines (O026 §112) `[T]`:** every line's census is an integral census (prime-free,
+  structured `T`, computable over `ℂ`) plus a modular residue (`≈ C(n,t)/p^{a−1}`, `≈ 1` per line at the answer rung, which is
+  B141's accounting). The census-5 lines of §110(b) were modular accidents of `p = 97`; the coordinate line's `4` is integral.
+  O2 splits into the integral statement (extremality of the coordinate line among integral lines, reopened) and a per-line
+  equidistribution of record windows mod `p`. Harness `experiments/o026cv_integral_lines.py`.
+
+- **What must be proved on the conic (O026 §111) `[P]`:** the folded line is the Veronese point `(1, γ, γ²)` in three folded
+  words; the coordinate line's conic is a double line, which is why its descent stays linear; the product gap does not
+  descend. O2 is a kernel descent with halving windows followed by Bézout at the base: `|\mathrm{Bad}| ≤ 2^{s^*}·3^L`, inside
+  the slack by 13 bits — an incidence count, not a boundary or a volume. Harness `experiments/o026cu_conic.py`.
+
+- **Why the chain stops at coordinate lines (O026 §110) `[P]`+`[finite]`:** the fold sends a line to a conic,
+  `N(V_T·G) = (−1)^t V_{T²}(Y)(G_e² − Y G_o²)`, so the descent of THE_PROOF §§5–7 applies exactly to monomial lines; and at
+  `(16,8,3)`, `ρ = ½`, a three-term line had census `5 > 4` at `p = 97` — **retracted in §112: a modular accident of the small
+  prime; over `ℂ` and at `p ≥ 1000` the coordinate line's integral `4` stands.** O2 needs a counting inequality over all lines. `PRIZE_GRAPH.md` §1½ now carries the safety
+  proof in general form. Harness `experiments/o026ct_fold_obstruction.py`.
+
+- **The chain in closed form, necessary and sufficient (O026 §109) `[P]`:** the syndromes are windows of the high
+  coefficients against the records (`s_j = [X^{t+a−1−j}](V_T F_c)`), the close set is an arrangement of codimension-`a`
+  record subspaces `W_T`, `|\mathrm{Bad}(ℓ)| = \#\text{pierced}/⟨\text{fibre}⟩`, and the coordinate line is the staircase.
+  `δ^*` is the answer iff `\max_ℓ N_{a^*} ≤ 2^A` and `\max_ℓ N_{a^*−1} > 2^A`; all but O2 is in hand, and O2 is the
+  gapped-multiple counting theorem (§99 with a multiplier). Two-term lines do not beat the monomial line at small parameters.
+  Harness `experiments/o026cs_o2_closed_form.py`.
+
+- **The prize modulo one hypothesis (O026 §108) `[P as marked]`:** `CHAIN_PAPER.md` Theorem B (`δ^* = 1 − ρ − a^*/n` at
+  `(256, ½, ≈255, 128)`) needed the collision law and cleanness at the named prime; the former is superseded by the SAFETY
+  statement, now ℤ-safety(3). Left: no ternary vector of weight `≤ 64` in `𝔭 = (p, ζ_{256} − g)` at an admissible prime
+  (`p ∈ (2^{254}, 2^{256})`, `256 \mid p − 1`, e.g. BLS12-381 `r`). Weight `≤ 15` certified by the floor; the rest follows from
+  `λ_1(𝔭)² > 64`, below the Gaussian `118`, decidable by exact enumeration — but the enumeration costs `≈ 2^{84}` nodes
+  on a BKZ-40 basis and was stopped: weight `≤ 15` certified, `16`–`64` open, expected `2^{−66}`. Harness
+  `experiments/o026cr_theorem_b.py`.
+
+- **The residue per prime (O026 §107) `[T]`/`[C]`:** at the arena rank `\frac12\log_2 p` the residue is decided exactly
+  where `3^{L/2}` is enumerable: BabyBear and KoalaBear (rank 16) and Goldilocks (rank 32; `μ_{64} = ⟨8⟩`, so TIVs are signed
+  base-8 digit strings) are TIV-free by exhaustive and meet-in-the-middle search; the 256-bit prize fields (rank 128) stay
+  open. Harness `experiments/o026cq_per_prime.py`.
+
+- **Proving the prize — one bracket up (O026 §106) `[P as marked]`:** the residue is base injectivity on the `2^L` binary
+  configurations at rank `L = n/(2(a−1))` (B150(iv)); Minkowski certifies it iff `p > L^{L/2}`, never at the answer rung but
+  at rank 64 (256-bit fields), 16 (Goldilocks), 8 (BabyBear). Hence correlated agreement holds, as marked, up to
+  `δ' = 1 − ρ − a'/n` with `a' = 8193 / 32769 / 65537`, beyond Johnson in every menu row; the band `(δ', δ^*)` of width
+  `3.9·10^{−3}` stays conditional on per-prime dissociativity of `\{g^i\}`. Harness `experiments/o026cp_prize_bracket.py`.
+
+- **TIV-freeness structurally (O026 §104) `[P]`:** the residue at the arena is a short-vector statement in the prime ideal
+  lattice `𝔭 = (p, ζ − g)` of `ℤ[ζ_{2L}]`; Minkowski/AM–GM gives `λ_1² ≥ p^{2/L}`, the 448-bit certificate, and at the arena
+  `p^{2/L} = 16 < L` with the Gaussian heuristic at `0.94L`: an ideal-SVP certification, not a geometry-of-numbers theorem.
+  Three exits: merit-factor bounds (open), certifying one ideal (infeasible), or design (`L ≤ 64`, or the dense regime).
+  Harness `experiments/o026cn_tiv_structural.py`.
+- **Full spark at prime powers (O026 §105) `[P]`+`[finite]`:** `2×2` minors vanish iff `v_2(Δt) + v_2(Δc) ≥ m+1`; every
+  vanishing `3×3`/`4×4` minor with fold-injective rows and columns has joint depth `≥ m+2`; none vanish at `N = 25, 27`.
+  Conjecture: joint depth `≤ a−1` at `p^a` ⟹ nonzero. Harness `experiments/o026co_spark.py`.
+
+- **The audit (O026 §103) `[P]`:** the prize's residue (R537) is the rung-1 class product; §§101–102 prove the count in the
+  dense regime `L > 4\ln p`, but the prize's arena `3^L ≤ ε^*p` (`L = \frac12\log_2 p`) is sparse, where Parseval shows no
+  sup-norm Fourier bound can certify TIV-freeness — the difficulty is integrality, not the subgroup. **The residue is not
+  closed.** Reformulation: TIV-freeness at the arena is `Σ_{λ≠0}Ĝ(λ) = p − 3^L`, a cancellation statement.
+  Harness `experiments/o026cm_residue_audit.py`.
+
+- **Synthesis of §§88–102:** `SYNTHESIS_SESSION_O026_88_102_20260905.md` — one object (`F_T`), rung 3 as a cocycle, the
+  five-step geometric proof, why 12 and why cases, the modular half as a theorem (transfer, TIV, explicit for `h > \sqrt p`),
+  the three places each with one sentence, the ledger and what would close the rest.
+
+- **TIV improved by the geometry (O026 §102) `[P]`:** the modular error has two sources, the shadow (fold, `β`) and the signs
+  (`α, γ`); convexity in `\cos θ` bounds every frequency by the shadow frequency alone, and the extremal frequency is the
+  subset-sum frequency of the fold subgroup `μ_h`. The class-product identity holds at every rung (rung `j` sees the folds
+  `μ_{2h/2^i}`), so TIV holds at every rung `[P as marked]`. For `h > \sqrt p + 1` Gauss and Weil make the constants explicit:
+  relative error `≤ p²e^{−(h−\sqrt p−1)/18}`; BabyBear is covered for `h ≥ 2^{16}`, Goldilocks (`h < \sqrt p`) is not.
+  Harness `experiments/o026cl_tiv_effective.py`.
+
+- **TIV at rung 3 is a theorem (O026 §101) `[P as marked]`:** over pair-free subsets of `μ_{2h} ⊆ 𝔽_p^×` the joint Fourier
+  transform of the first three power sums is a product over the antipodal classes, the silent count is exactly `3^h/p + E`
+  with `\|E\| ≤ p\max_{≠0}\|Ĝ\|`, and Bourgain–Glibichuk–Konyagin plus Bourgain's Mordell estimate bound every nonzero
+  frequency by `3^h e^{−h/36}` when `h > p^ε`. So `\#\{e₃ = 0\} = (3^h/p)(1 + O(p²e^{−h/36}))`, and the same at fixed size.
+  Exact at `p = 17`; relative error `10^{−17}` at `p = 257`, `h = 128`. Constants ineffective; the prize's accounting of the
+  budget is not re-audited. Harness `experiments/o026ck_tiv.py`.
+
+- **The transfer technique (O026 §100) `[P]`:** three places in one inequality. Dilations permute the primes above `p`, so
+  the fraction of configurations silent at a fixed prime equals `(1/h)` times the average number of primes above `p` dividing
+  the record (exact); ℤ-safety(3) makes the norm of the record a positive integer, and energy bounds it, so that fraction is
+  `≤ \frac12\log_p(\mathrm{avg}\,\mathrm{mean}_c|e₃|²) ≤ \frac52\log_p n` — at most `5/64` in the prize regime, unconditionally.
+  TIV is then `\mathrm{avg}_T v_p(N(e₃(T))) ≈ h/p` `[C]`. Harness `experiments/o026cj_transfer.py`.
+
+- **The polynomial `F_T` and the non-lacunarity conjecture (O026 §99) `[P]` + `[T-enum]`:** the records are the coefficients
+  of `F_T(X) = Π(X − ζ^t)`; Newton, duality, the fold, pair-freeness, energy, digits and the unit criterion are its
+  log-derivative, reversal, `F(X)F(−X) = ±F_{2T}(X²)`, coprimality, Parseval, expansion at `X = 1`, and divisibility; rung `j`
+  is a one-gap DFT minor. The whole ladder is one statement — *fold-injective at a prime power ⟹ non-lacunary* — a
+  Chebotarev-type conjecture, exhaustive at `N = 16, 32, 25, 27, 49`, sampled at `64, 81`; composite conductors fail it.
+  Harness `experiments/o026ci_polynomial.py`.
+
+- **The unit criterion (O026 §98) `[P]`:** rung 3 is the cocycle `σ₃(e₁) = e₁(p₂ − e₂)` (Newton with `p₃ = σ₃(e₁)`), so
+  `p₂ − e₂` is a unit; its odd augmentation `n(3−n)/2` is Kummer and the mass law in one parity (`n ≡ 1, 2 \pmod 4`),
+  killing `(6,6)` before any split; second digit `(n−1)ΣT ≡ v(e₁) \pmod 2`; at `p ≥ 5` rung 3 is the functional equation
+  `2σ₃f + f³ = 3fσ₂f` on the resultant alone. The 2-power proof is five steps with the tree used only to split.
+  Harness `experiments/o026ch_unit_criterion.py`.
+
+- **The constant 12 is rigid; the alignment conjecture (O026 §97) `[P]` + `[M]`:** the flat aligned profile satisfies the
+  pointwise triangle inequality and the Parseval sums iff `n ≤ 12`, so no summed energy argument avoids the finite step;
+  the one-dilation form (some `c` with `|f|³ > 3|f||f_{2c}| + 2|f_{3c}|`, every pair-free set with `n ≥ 6`) is measured,
+  never violated (exhaustive `h ≤ 16` at `n = 6, 7`; sampled to `h = 64`), and would reduce the 2-power proof to energy plus
+  duality; its extremal set sits on the 32-gon with margin `0.734`. Harness `experiments/o026cg_alignment.py`.
+
+- **The fully geometric proof (O026 §96) `[P]`:** `THE_GEOMETRIC_PROOF.md` — safety(3) on the regular `2^m`-gon with four
+  tools only: the circle (law of cosines, averaging over dilations), Euclidean triangles, closed polygons on the `2h`-gon
+  (antipodal decomposition), and the binary tree (the isosceles rule, which is the 2-adic mass law; `\sqrt2` the only surd).
+  Six steps; Newton–Girard, Lam–Leung, Kronecker, Galois, valuations and the real subfield each named by their geometric
+  content. Harness `experiments/o026cf_isosceles.py`.
+
 - **Synthesis of §§54–70:** `SYNTHESIS_SESSION_O026_54_70_20260904.md` — the three residual sentences (G1, G2, the 3-adic law) and the five targets that would close the proof. **Read with the corrections in `SYNTHESIS_SESSION_O026_71_75_20260905.md`: targets 1 and 5 are refuted, and the 3-adic alternative is closed.**
 
 **Fences.** `h = 64` is families (now five), not the census; "born = mixed" is the corpus's

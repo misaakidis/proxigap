@@ -23,6 +23,11 @@ wins. **The footer rule stands.**
 > because a symmetric half would need a unit `e₂`, `(5,5)` because `e₁(A)e₁(A)^*` would be an
 > element of `ℤ[√2]` of trace 10 and norm 1. **Everything below this banner predates the proof;
 > read it as the record of how the ground was cleared, not as an open problem.**
+>
+> **Precision (O026 §81, same day).** The theorem above is **ℤ-safety(3)**: `M` is never `h`-periodic over `ℤ`. The
+> statement of §0 below is the **mod-4** form (never `h`-periodic mod 4), which is strictly stronger and is **not** what
+> §79 proved: it is `[T-enum]` at `h ≤ 16` (`experiments/o026br_two_statements.py`), `[M]` at `h = 32`, open above. It is the
+> binding statement of the two-digit Crystalline; the `3\log₂ h`-digit protocol binds from the ℤ-theorem (§81(c)).
 
 ---
 
@@ -336,7 +341,7 @@ later statement wins — the open gate is now G1 + G2, not (MK) at large.
 ---
 
 **Provenance:** `SAFETY_2ADIC.md` (the mechanism chain, S083–S146) and the
-round notes `PRIZE_PROOF_S142…S147`. **Safety(3) is not proved; the prize
+round notes `PRIZE_PROOF_S142…S147`. **ℤ-safety(3) is proved (banner at the top); the mod-4 form of §0 is not; the prize
 is not proved. The chain is now three engines, two digits, one induction,
 and one gate — and the gate is written as two equations whose every symbol
 is elementary.**
