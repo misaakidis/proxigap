@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The link dichotomy (O026 §148) `[P]`+`[D]`:** for a fixed twist and a core of `m−1` pair labels, the incident one-label extensions are the
+  polygon points of a projective line meeting the Segre quadric: at most two, or the whole star (a ruling — locally forced with one free point,
+  or correlated on one set — or a plane section, three conditions on the pencil). Full stars over an `(m+2)`-label sub-polygon force the twist
+  globally (§147). Undesigned pencils have link degree `≤ 2`, bounding each twist's incidence family by `2C(124,m−1)/m`, a constant-factor
+  saving sharp for Steiner-like designs; the local method saturates at one label. (IB′) says the incidence hypergraphs are nowhere near
+  designs. The prize is not proved.
 - **The locator-spanning theorem (O026 §147) `[P]`:** the `D`-th symmetric powers of the `m`-subset locators of any `(m+D)`-point set form a
   basis of `\mathrm{Sym}^D` (characteristic `> D`), so no nonzero form of degree `D` vanishes on all `m`-subset locators of `≥ m+D` points. Hence a
   twist forced on the pair parts of any `(m+2)`-label sub-polygon is forced everywhere, by a quadratic pencil: §146's classification of
