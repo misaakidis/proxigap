@@ -1037,6 +1037,11 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The deeper levels and the polyphase form of self-piercing (O026 §144) `[P]`+`[D]`:** a level-`k` twist pierces a free-row pencil iff the
+  `2^k`-plane of residue parts of its descended locator lies in one hyperplane of the attacker's pencil (codimension `2^k − 1`); the monomial
+  `(0,1)` pencil at level `k` is a `(2^k−1)`-free-point statement with a `μ_{2^k}`-symmetric part (level 2 open). A twist is self-pierced iff
+  its polyphase matrix has rank `≤ q`, iff its locator times a `μ_M`-periodic factor has a full-block record gap; a linear factor is impossible;
+  unions of `2^kq` sub-cosets are self-pierced whenever `q ≥ 2^k`. (A1′) is the rank statement. The prize is not proved.
 - **The unaligned sets (O026 §143) `[P]`+`[D]`:** a set missing `m` defect points is pierced iff its completion is pierced at rung `M+1−m`
   by the same certificate and the part of the completed locator times the word above the window vanishes at every missing point; small
   non-gapped twists and restricted-block-independent twists then carry the certificate of an aligned set (the twist is arbitrary: §132's
