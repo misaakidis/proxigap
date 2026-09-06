@@ -1037,6 +1037,14 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The places of the descent (O026 §129) `[P]`+`[D]`:** the transfer determinant of the even/odd descent is
+  `\mathrm{Res}_Y(A_U,B_U) = ε·Π_{i<j}(u_i+u_j)`, zero iff the twist has an antipodal pair and otherwise of 2-power norm, as is every
+  Vandermonde on the polygon — the prime never enters the descent through a degeneracy, only through values. The odd frequencies of
+  `T = P ⊔ U` are those of the twist alone and the even ones are the fold's; over `ℤ[ζ]` every odd frequency of a nonempty pair-free
+  twist is nonzero (Lam–Leung), so the twist condition of (S1-rec) lives at the finite place with no archimedean shadow. The norm
+  transfer (§100) cleans a level iff `|U_k|^{φ(n_k)} < p`; at the prize this holds for no level of the tower (last level conductor 256,
+  `φ = 128`, `p ≈ 2^{128}`). The prize is not proved.
+
 - **The overlap (O026 §128) `[P]`+`[D]`:** every word is a coordinate line on the multiset of the set together with the word's
   transformed roots, so the set and the line are one configuration in the multiplicative group, folding by squaring; antipodal
   pairs are symmetry, unpaired points are twist (a defect and an unpaired line root are the same object), and the origin, fixed by

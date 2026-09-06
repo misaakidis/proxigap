@@ -184,6 +184,7 @@ What the chain says to a STARK implementer:
 | **the pencil descent** (O026 §126): rows = coefficients of `C(X)Ẽ_T(1/X)`; even/odd rows on `T` = rows of the twisted words `G_e, G_o` on the pair-base; a rung-`a` pencil = two twisted rung-`a/2` pencils with a shared certificate; `2^s` base pencils after `s` levels; (S1) = (S1-rec) | `[P]` descent; `[D]` recursion, open |
 | **the four tools on (S1-rec)** (O026 §127): Kummer law of a line; records = Fourier coefficients of the chord product; energy gives `u^{2−j/2} ≤ j·j!` (records `j ≤ 3`) and stops at `j = 4` where additive energy enters; the twist's price is the additive energy of the pair-free part | `[P]` for the three identities; `[D]` obligation |
 | **the overlap** (O026 §128): augmentation principle for every line (`T ⊎ R̂`); set and line one configuration in `\bar F^×`; pairs = symmetry, unpaired = twist, origin = free row; aligned defects `≤ 2^{\#\text{partial orbits}}`; keystone = symmetry from lacunarity with a fixed part | `[P]` augmentation and alignment bound; `[D]` reformulation |
+| **the places of the descent** (O026 §129): `\mathrm{Res}_Y(A_U,B_U) = ε·Π_{i<j}(u_i+u_j)`, a 2-unit when the twist is pair-free; the odd spectrum is the twist alone, the even spectrum the fold; the twist's odd frequencies are nonzero over `ℤ[ζ]`; the norm transfer cleans a level iff `|U_k|^{φ(n_k)} < p`, no level of the prize's tower | `[P]` determinant, split, reach of the transfer; `[D]` readings |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row

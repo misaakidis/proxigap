@@ -1,6 +1,6 @@
 # Current state and next action (handoff)
 
-*Snapshot of the Proximity Prize campaign at its live frontier, written after O026 §§77–119.
+*Snapshot of the Proximity Prize campaign at its live frontier, written after O026 §§77–129.
 Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for the scoreboard,
 `notes/PRIZE_PROOF_O026_20260902.md` for the round's numbered results (every claim tagged
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
@@ -43,7 +43,11 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
     in the multiplicative group, folding by squaring; pairs are symmetry, unpaired points are twist, the origin is the free row.
     Aligned defects complete the line's cyclotomic roots into orbits and are at most `2^{#partial orbits}`; the keystone is symmetry
     from lacunarity for one configuration with a fixed part, up to a bounded exception count.
-11. **The prize is not proved.** Every document says so in its last line; a later statement wins.
+11. **The places of the descent (§129).** Every determinant of the descent is a 2-unit (`\mathrm{Res}_Y(A_U,B_U) = ε·Π_{i<j}(u_i+u_j)`,
+    the Vandermonde on the polygon): the prime enters only through values. The odd frequencies of a set are its twist's alone, the even
+    ones its fold's; over `ℤ[ζ]` a nonempty pair-free twist has no vanishing odd frequency, so the twist condition of (S1-rec) has no
+    archimedean shadow. The norm transfer (§100) cleans a level iff `|U_k|^{φ(n_k)} < p` — true at no level of the prize's tower.
+12. **The prize is not proved.** Every document says so in its last line; a later statement wins.
 
 ## The live frontier: O2ℤ, the gap theorem
 
@@ -66,6 +70,8 @@ mod `𝔭` at conductor 256) is unavoidable at 8192 (§124(e)). Symbolic derivat
 
 Do **not** re-derive: §115(b), §116(a)–(b), §116(e), §117(a), §120(b), §121(a),(e), §122(b),(c), §123(b), §124(a)–(d) — all `[P]`.
 On the residue: a BKZ run is a search, not a certificate (§120(a)); do not launch the `2^{68}`–`2^{84}` enumeration.
+Do not repeat the norm/product-formula (Liouville) argument at any level of the prize's tower: it cleans a level only when
+`|U_k|^{φ(n_k)} < p`, and the last level is conductor 256 (§129(c)).
 
 ## What is proved and harnessed (do not redo)
 
@@ -90,6 +96,7 @@ On the residue: a BKZ run is a search, not a certificate (§120(a)); do not laun
 | the pencil descent: twisted base pencils with a shared certificate; (S1-rec) | §126 | none (symbolic, by instruction) |
 | the four tools on (S1-rec): Kummer law of a line, chord product, energy stops at `j = 4`, additive energy | §127 | none (symbolic, by instruction) |
 | the overlap: augmentation for every line; set and line as one configuration; aligned defects bounded | §128 | none (symbolic, by instruction) |
+| the places of the descent: transfer determinant a 2-unit; spectral split; twist's odd frequencies nonzero over `ℤ[ζ]`; reach of the norm transfer | §129 | none (symbolic, by instruction) |
 
 Lean (`Proxigap/`): the reduction MCA ⇒ list kernel, interior/Newton majorization, the `R_2 = 2s²−s` energy — std axioms,
 0 sorry. Root `Proxigap.lean` is shared; do not commit it without sync.
