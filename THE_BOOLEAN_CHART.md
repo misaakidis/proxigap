@@ -1037,6 +1037,11 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The energy bound closes (L2) for the second record (O026 §154) `[P]`+`[D]`:** the coefficient norm of the square of a cyclotomic integer is
+  the fourth moment of its embeddings, so a ternary element of weight `ρ` whose square has coordinates bounded by `B` has `ρ ≤ 8B`; an
+  `e_2`-silent subset of the 128-gon has a pair-free part of at most 18 points, the `e_2`-silent 61-sets number at most `2^{99.3}`, and the
+  `(e_0,e_3)` pencil's twisted census over `ℤ[ζ]` is below `2^{100}` — the first unconditional count of a twisted family. The same bound
+  controls the pair-free part at every tower level; it is archimedean and says nothing mod `p`. The prize is not proved.
 - **(L2) for the second record is a quadratic Littlewood–Offord problem (O026 §153) `[P]`+`[D]`:** sets with a prescribed first record are
   counted exactly (forced ternary representative plus a balanced set); a prescribed second record splits into a pair-free part and a
   first-record condition on the pair labels, with the pair-free part entering through the sign form `Q_Λ(ε) = Σ_{λ<λ'}ε_λε_{λ'}s_λs_{λ'}`; the count is

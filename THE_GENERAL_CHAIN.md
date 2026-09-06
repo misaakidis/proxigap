@@ -209,6 +209,7 @@ What the chain says to a STARK implementer:
 | **the two counts as problems** (O026 §151): attack ⟸ `N_p = \#(𝔭 ∩ \{−2..2\}^{128}) < 2^{74.9}` (knapsack/SIS enumeration, expected `2^{42}`); safety ⟺ `d_2(C_𝒱) > |𝒱| − 2^{127.88}` (generalized Hamming weight, Max-2-Lin); distinctness ★ not needed; both properties of `𝔭` | reformulated; open |
 | **the ring side is a count too** (O026 §152): `(e_0,e_3)` has `≥ 2^{35}` twisted certificates over `ℤ[ζ]`; pair split `e_k(S) = Σ(−1)^ie_i(L)e_{k−2i}(R)`; (L1) for `k=2` closed; monomial incidences = towers of weighted silent records; char-0 safety = (L2) over twists (monomial) / O2ℤ (general) | proved (a)–(c); count open |
 | **(L2) for the second record** (O026 §153): first record exact (Lam–Leung); `e_2(L) = σ ⟺ e_1(L_1) = Q_Λ(ε) − σ`; count dominated by near-silent sign forms; needs exponential quadratic Littlewood–Offord over `ℤ[ζ]`; local bound saves `N'−m+1` only | proved (a),(b),(d); anticoncentration open |
+| **the energy bound** (O026 §154): `‖x^2‖^2 = \tfrac1{64}Σ|ψ(x)|^4 ≥ ‖x‖^4` ⟹ ternary weight `ρ ≤ 8B`; `e_2`-silent sets have pair-free part `≤ 18`; `e_2`-silent 61-sets `≤ 2^{99.3}`; `(e_0,e_3)` twisted census over `ℤ[ζ]` `< 2^{100}`; tower levels controlled | proved; bookkeeping for all minors open |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row
