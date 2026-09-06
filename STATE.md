@@ -160,7 +160,8 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
    `μ_{2048}` class does not lead. The reciprocal words are *forced* (§148(h), proved): on a family whose only record relations are `M_0+1`
    dualities of one sign the `(1,0,−1)`-words are exactly `⟨G_0..G_{M_0}⟩`; the Lam–Leung families are such (codimensions `2/4/(r/2)`,
    conductors 16–64 exactly, 128 and 256 — the menu's base conductor — by sampling: there the proposition applies verbatim; the mirror
-   codimension is proved at every conductor, so on the mirror family the pencils are exactly the reciprocal pairs, a theorem). The (S1) frontier beyond the edge: the codimension statement at every conductor, and *non-linear record equations on a
+   codimension is proved at every conductor and `real1`'s for `n_b ≥ 32`, so on the mirror family the pencils are exactly the reciprocal
+   pairs and on `real1` exactly `P_ε`, theorems; `real12`'s codimension 4 is verified to 256, not proved). The (S1) frontier beyond the edge: the codimension statement at every conductor, and *non-linear record equations on a
    Lam–Leung family have few solutions*.
    The complete census of silence at conductor 32 (`1{,}099{,}351` sets): `99.0\%` of windows `≥ 2` are §120(c)'s block structure; the
    full-like terminal family (`|Y| = 16`, `e_8 = 0`) has `196{,}234` sets and `163{,}425` certificates, above `2^{N/2}`.

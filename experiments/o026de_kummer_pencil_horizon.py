@@ -78,7 +78,9 @@ over all C(32,13) sets) and twoterm_w2.c (all coordinate and two-term lines x^{k
     y -> 33y, y -> 31y + b and the anti-periodic level.  The codimensions 2 / 4 / r/2 / 1 (real1 / real12 / mirror / anti-periodic) persist at
     conductors 128 and 256 (sampled spans): at the menu's base conductor the proposition applies verbatim.
     The mirror codimension r/2 is a theorem: V_Y = Z^{r/2} prod (w - c_a), w = Z + 1/Z, and products of distinct linear factors with roots in a
-    set of size > r/2 span all polynomials of degree <= r/2, so the locators span exactly the self-reciprocal polynomials [P].
+    set of size > r/2 span all polynomials of degree <= r/2, so the locators span exactly the self-reciprocal polynomials [P].  real1's
+    codimension 2 follows the same way (n_b >= 32): the members with three flipped orbits contribute (1 - s1 Z^2 + s2 Z^4 + Z^6) S_{r-6} whose
+    span with S_r has dimension exactly r-1 [P].
 (E') [P]+[T] THE CLOSED FORM, THE EXACT FAMILIES, THE REACH, AND THE LINEAR FAMILIES OF THE ANSWER POINT.  With T ⊎ D' periodic of base Y'
     (|D'| = delta ∈ {0,1}, |Y'| = r', conductor nb = N/M) and C = V_{D'} Phi_M G(X^M), the window at rung a reads [Z^{floor(q/M)}](G V_{Y'}):
     base indices [r', r'+2] for delta = 0 and 2M+1 <= a <= 3M, [r'-1, r'+1] for delta = 1 and a = 2M+1 only — a rung-3 pencil on the base.
@@ -637,6 +639,34 @@ for nb, r in ((64, 30), (128, 62), (256, 126)):
         codims[(nb, fam)] = r + 1 - _rank(W, r + 1, p_)
     assert (codims[(nb, "real1")], codims[(nb, "real2")], codims[(nb, "mirror")], codims[(nb, "anti1")]) == (2, 4, r // 2, 1), (nb, codims)
     print(f"(E'') base conductor {nb}, r = {r}: locator-span codimensions real1 {codims[(nb, 'real1')]}, real12 {codims[(nb, 'real2')]}, mirror {codims[(nb, 'mirror')]} = r/2, anti-periodic {codims[(nb, 'anti1')]} (300-900 sampled members each) -> by the forced-word proposition the varying-certificate words are P_eps alone / G_0..G_3 / all reciprocal words / none [T]")
+
+# real1's codimension 2, proved: the three-flipped-orbit sub-span S_r + (1+Z^6) S_{r-6} + Z^2 S_{r-6} + Z^4 S_{r-6} has dimension exactly r-1 (exact over Q)
+from fractions import Fraction
+def _selfrec(deg, r):
+    B = []
+    for j in range(deg // 2 + 1):
+        v = [0] * (r + 1); v[j] += 1
+        if deg - j != j: v[deg - j] += 1
+        B.append(v)
+    return B
+def _rankQ(rows):
+    A = [list(map(Fraction, v)) for v in rows]; rk = 0; n = len(A[0])
+    for col in range(n):
+        pr = next((i for i in range(rk, len(A)) if A[i][col] != 0), None)
+        if pr is None: continue
+        A[rk], A[pr] = A[pr], A[rk]; piv = A[rk][col]; A[rk] = [x / piv for x in A[rk]]
+        for i in range(len(A)):
+            if i != rk and A[i][col] != 0: f = A[i][col]; A[i] = [a - f * b for a, b in zip(A[i], A[rk])]
+        rk += 1
+    return rk
+for r in (14, 30, 62):
+    s6 = _selfrec(r - 6, r); sh = lambda B, k: [[0] * k + v[:len(v) - k] for v in B]
+    sub = _selfrec(r, r) + [[a + b for a, b in zip(u, v)] for u, v in zip(s6, sh(s6, 6))] + sh(s6, 2) + sh(s6, 4)
+    assert _rankQ(sub) == r - 1, (r, _rankQ(sub))
+    s12 = _selfrec(r - 12, r); sub12 = _selfrec(r, r) + [[a + b for a, b in zip(u, v)] for u, v in zip(s12, sh(s12, 12))] + sh(s12, 4) + sh(s12, 8)
+    assert _rankQ(sub12) == r - 4, (r, _rankQ(sub12))
+print("(E'') real1's codimension 2 is a theorem (n_b >= 32): S_r + (1+Z^6)S_{r-6} + Z^2 S_{r-6} + Z^4 S_{r-6} has dimension exactly r-1 for r = 14, 30, 62 (exact over Q), the |B| = 3 flipped-orbit members supply it; the real12 analogue reaches r-4, one short of its verified codimension 4 [P]/[T]")
+print("(E'') quoted (scratch pencil_census.c): the defect-class pencil <G_0,G_2> at (32,14,5) over all C(32,13) sets: 780 pierced, 30 certificates (100 with G_2 alone silent) vs the family's 35 bases / 29 certificates; base rung 5 at r = 2 mod 4 over the 45-bit prime: (64,18) 1342 certificates (two-periodic sub-family 1365), (64,22) 2953 (3003), (64,26) 4959 (5005) [T]")
 
 # ---------- (C) the complete census of silence at N = 16 ----------
 N = 16; h = 8
