@@ -29,6 +29,8 @@ scoreboard; update it at every wave gate.
 > reduce the safety half to one field statement at conductor 256, **(IB)** (§145: fewer than `2^{128} − C(128,62)` hyperplanes of the
 > attacker's pencil contain a twisted 124-subset's even/odd plane), plus (A1′) and the §143 coincidence families; over `ℤ[ζ]` the linear and
 > `(e_0,e_1)` pencils are closed (§§139, 141). (IB) is TIV-shaped and has no known symbolic route.
+> **§146:** the quadratic pencils `K_φ = q𝔽[Y]` force every twist with `q ∣ A_c − yB_c` for all pair parts, so the extremal census at
+> `8193` is at least `≈ 1.25·C(128,62) ≈ 2^{124.4}` (given distinctness): margin `≈ 3.6` bits, and (IB) becomes (IB′).
 > **Scoreboard: O1 closed (ℤ-form); O3 reduced to one named computation of cost `2^{84}`; O2, O4, O5, O6 open. The prize is
 > not proved.**
 
