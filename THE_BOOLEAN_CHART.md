@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The field statement, isolated (O026 §145) `[D]`:** (IB) — fewer than `2^{128} − C(128,62)` hyperplanes of the attacker's pencil through a
+  codimension-2 subspace of `𝔽_p^{63}` contain the even/odd plane of a twisted 124-subset of the 256-gon; equivalently the decimated word is
+  pierced at rung 2 at conductor 256 by a twisted set for fewer than that many `γ`. Sizes, heuristics (`2^{251.5}` twisted sets, `≈ 122`
+  designable incidences, `2^{−3.5}` expected accidents), why no symbolic tool reaches it (no Galois over `𝔽_p`, non-additive, sparse, TIV-shaped),
+  and the complete list of non-symbolic obligations: (IB) at every level, the §143 coincidence families, (A1′)'s accidents, ★. The prize is
+  not proved.
 - **The deeper levels and the polyphase form of self-piercing (O026 §144) `[P]`+`[D]`:** a level-`k` twist pierces a free-row pencil iff the
   `2^k`-plane of residue parts of its descended locator lies in one hyperplane of the attacker's pencil (codimension `2^k − 1`); the monomial
   `(0,1)` pencil at level `k` is a `(2^k−1)`-free-point statement with a `μ_{2^k}`-symmetric part (level 2 open). A twist is self-pierced iff

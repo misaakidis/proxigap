@@ -25,6 +25,10 @@ scoreboard; update it at every wave gate.
 > `N_2`-certificate route stands. **(O2), (O5), (O6): untouched by O026.**
 > **(O2) corrected (O026 §115):** the two-term lines beat the coordinate staircase by one bracket; the answer point is
 > `a* = 2^{s*}+1`, not `2^{s*−1}+1`, and O2 is open at that rung. **The periodic side of O2 is closed (§116): no line of any shape reaches rung `2M+1` on `μ_M`-periodic sets, and at `(16, 8, 4)` over `𝔽_{17}` the periodic family is extremal among all `17^7` lines.** **O2 over `ℤ[ζ]` is now one conjecture, the gap theorem for augmented multisets (§117(d)), verified for every line at conductor 16 over `𝔽_{97}`, `𝔽_{113}` at rates ½ and ¼ (§118); its proof — structure from the vanishing-sum principle, count from the structure — is the safety half's remaining mathematics, together with the residues (O2𝔭), (O3) and the distinctness ★ at the prime ideal `(p, ζ_{256} − g)`.** **(O5), (O6): untouched by O026** (O5 inherits the shift).
+> **O2 at the answer point, after O026 §§136–145:** for the census-bearing free-row pencils at `8193` the block theorem and its descent
+> reduce the safety half to one field statement at conductor 256, **(IB)** (§145: fewer than `2^{128} − C(128,62)` hyperplanes of the
+> attacker's pencil contain a twisted 124-subset's even/odd plane), plus (A1′) and the §143 coincidence families; over `ℤ[ζ]` the linear and
+> `(e_0,e_1)` pencils are closed (§§139, 141). (IB) is TIV-shaped and has no known symbolic route.
 > **Scoreboard: O1 closed (ℤ-form); O3 reduced to one named computation of cost `2^{84}`; O2, O4, O5, O6 open. The prize is
 > not proved.**
 
