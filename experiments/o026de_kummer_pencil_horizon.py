@@ -18,6 +18,12 @@ over all C(32,13) sets) and twoterm_w2.c (all coordinate and two-term lines x^{k
     (16,8,3) — verified over F_97 on all C(16,5) sets by the rank test (over F_17: 29 = 21 + 8 modular accidents, dense regime);
     5005 sets / 2059 values at (32,16,3), verified over F_65537 on all C(32,13) sets (scratch).  Compare the x^k lines at (32,16,3):
     coordinate censuses 40 / 100 / 32 (m = 4, 8, 12), two-term max in (D).
+(B') [P] THE GENERAL FORM.  M = 2^s, a in [M+1, 2M-1], t ≡ 2M-a (mod M); D' a subset of size a-M of one mu_M-coset K, D = K \ D'.  The pencil
+    {V_{D'}(X)(1 + gamma X^M)} is pierced by T iff the multiset T ⊎ D' is mu_M-periodic, i.e. iff T = P ⊎ D with P mu_M-periodic disjoint from K:
+    the top coefficient of V_{T⊎D'} sits inside the window with M-1 zero columns above it, so rank 1 forces u_{top-1} = ... = u_{top-M+1} = 0,
+    i.e. e_1 = ... = e_{M-1} = 0 on T ⊎ D', and the shell theorem (§116(b); its proof never uses that T is a set) makes T ⊎ D' periodic.
+    Census = #{e_1(Y') != 0}, Y' = Y ∪ {kappa} the base of T ⊎ D' (kappa the base point of K).  Verified here at (16,4,a) for M=2 (a=3) and M=4 (a=5,6,7) over F_97, and quoted at (32,16,5/6/7)
+    over F_65537: 21 pierced = the class C(7,2), census 19 = #e_1(Y ∪ {0}), each — the first family of pencils whose census is a theorem at every M.
 (C) [T] THE COMPLETE CENSUS OF SILENCE AT CONDUCTOR 16 (recomputed here) AND 32 (quoted).  Every subset, every record.
 (D) [T] quoted N = 32 figures, with the mechanism classification of every silent window of length >= 2.
 """
@@ -71,7 +77,7 @@ def pencil_census(N, k, a, p, C1, C2, cls):
         if not any(w1) and not any(w2): continue
         if any((w1[i] * w2[j] - w1[j] * w2[i]) % p for i in range(a) for j in range(i + 1, a)): continue
         pierced += 1; incls += cls(T)
-        i = next(i for i in range(a) if w2[i]); gammas.add((-w1[i] * pow(w2[i], p - 2, p)) % p) if any(w2) else gammas.add("inf")
+        if any(w2): i = next(i for i in range(a) if w2[i]); gammas.add((-w1[i] * pow(w2[i], p - 2, p)) % p)   # gamma = inf (C2 alone in W_T) is not an affine bad point
     return pierced, incls, len(gammas)
 N, k, a = 16, 8, 3; hi = N - k
 C1 = [1, 1] + [0] * (hi - 2); C2 = [0, 0, 1, 1] + [0] * (hi - 4)            # (1+X), X^2 (1+X)
@@ -85,6 +91,31 @@ print(f"(B) pencil <(1+X), X^2(1+X)> at (16,8,3): over F_97 pierced {p97[0]} = t
 vals32 = {records((0,) + rest, 16, upto=1)[1].tobytes() for rest in itertools.combinations(range(1, 16), 6)}
 assert len(vals32) == 2059 and math.comb(15, 6) == 5005
 print(f"(B) at (32,16,3): class C(15,6) = 5005, predicted census #e_1(Y) = {len(vals32)} (scratch pencil_census.c over F_65537: see (D))")
+
+# ---------- (B') the general pencil <V_{D'}, X^M V_{D'}> at (16, 4, a) ----------
+def pencil_vd(N, k, a, p, M, Dp):
+    t = N - k - a; hi = N - k
+    g = next(x for x in range(2, p) if pow(x, N, p) == 1 and pow(x, N // 2, p) != 1); z = [pow(g, i, p) for i in range(N)]
+    V = [1]
+    for x in Dp: V = [((V[i - 1] if i > 0 else 0) - z[x] * (V[i] if i < len(V) else 0)) % p for i in range(len(V) + 1)]
+    C1 = V + [0] * (hi - len(V)); C2 = [0] * M + V + [0] * (hi - M - len(V))
+    K = sorted((Dp[0] + (N // M) * q) % N for q in range(M)); D = [x for x in K if x not in Dp]
+    def cls(T):
+        S = set(T)
+        if not set(D) <= S or set(Dp) & S: return 0
+        R = S - set(D); return int(all(((x + N // M) % N) in R for x in R))
+    return pencil_census(N, k, a, p, C1, C2, cls), K, D
+for M, alist in ((2, (3,)), (4, (5, 6, 7))):
+    for a in alist:
+        N, k, p = 16, 4, 97; t = N - k - a; d = 2 * M - a; Dp = [(N // M) * q for q in range(1, a - M + 1)]   # D' = {N/M, 2N/M, ...} in the coset of 0
+        assert (t - d) % M == 0
+        (pc, inc, cen), K, D = pencil_vd(N, k, a, p, M, Dp)
+        r = (t - d) // M; NM = N // M
+        # base of T ⊎ D' is Y ∪ {0} (K's base point); census = #{e_1(Y ∪ {0}) != 0}
+        vals = {records((0,) + Y, NM, upto=1)[1].tobytes() for Y in itertools.combinations(range(1, NM), r) if not is_zero(records((0,) + Y, NM, upto=1)[1])}
+        assert pc == inc == math.comb(NM - 1, r) and cen == len(vals), (M, a, pc, inc, cen, len(vals))
+        print(f"(B') (16,4,{a}) M={M} D'={Dp} D={D}: pierced {pc} = class C({NM-1},{r}) = {inc}, census {cen} = #e_1(Y ∪ {{0}}) [P]+[T]")
+print("(B') (32,16,a) M=4, a=5,6,7 over F_65537 (scratch pencil_census.c, all C(32,t) sets): pierced 21 = class C(7,2), census 19 = #e_1(Y), each [T]")
 
 # ---------- (C) the complete census of silence at N = 16 ----------
 N = 16; h = 8

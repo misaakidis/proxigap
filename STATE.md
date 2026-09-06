@@ -33,8 +33,9 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
    corpus's O3/K3 is the last level (conductor 256), the least clean and the only computable one; the higher levels are unlisted.
    With ★ at the base the attack at 8192 is closed; (S1) is field-independent and remains the whole of O2.
 8. **Kummer and the first pencil theorem (§126).** A silent window avoids the binary submasks of `t`: at rung `2^s+1`, rate ½, only the
-   coordinate lines `x^{k+m}` with `m ≡ 0 \pmod{2^{s+1}}` are pierced (31 lines at the menu). The free-row pencil `⟨(1+X), X^2(1+X)⟩` is
-   pierced *exactly* by its class (`5005` sets at `(32,16,3)`, census `2059 = \#\{e_1(Y)\}`, fibre `2.4`): (SPLIT‴) proved for `M = 2`, rung 3.
+   coordinate lines `x^{k+m}` with `m ≡ 0 \pmod{2^{s+1}}` are pierced (31 lines at the menu). The pencils `⟨V_{D'}, X^M V_{D'}⟩` (`D'` a subset
+   of size `a−M` of a `μ_M`-coset, `a ∈ (M, 2M)`) are pierced *exactly* by their class — rank 1 exposes a full shell of the multiset
+   `T ⊎ D'` — with ternary census (`5005/2059` at `(32,16,3)`; `21/19` at `(32,16,5/6/7)`): (SPLIT‴) proved for one pencil family at every `M`.
    The complete census of silence at conductor 32 (`1{,}099{,}351` sets): `99.0\%` of windows `≥ 2` are §120(c)'s block structure; the
    full-like terminal family (`|Y| = 16`, `e_8 = 0`) has `196{,}234` sets and `163{,}425` certificates, above `2^{N/2}`.
 9. **The prize is not proved.** Every document says so in its last line; a later statement wins.
