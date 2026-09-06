@@ -13,7 +13,14 @@ reducing `X^n − 1 = ∏_j(F̂ + (−1)^Mω_jG^*)` modulo `F̂ = X^sG` and usin
 unconditionally. Its `G`-adic part is `r^n − 1 = −G^*(r)^N` at every root of `G`; with
 `Res(G,G^*) = exp(−Σ_k|p_k|²/k)` this kills `d = M − s = 1`, in particular `M = 2`, `s = 1`, so the fold tower
 no longer cites Poonen–Rubinstein. Exhaustive search (`experiments/ns1002b_tiling_search.py`) finds only the
-coset tiling at `(n,M) = (8,2), (16,2), (16,4)`. Still open: `s = 1` with `d = M−1 ≥ 3`. Harness
+coset tiling at `(n,M) = (8,2), (16,2), (16,4)`. Still open: `s = 1` with `d = M−1 ≥ 3`. **NS1002 §22** does the same for the *first* branch (equal block products): the `λ_j` are
+collinear on a real line and, normalized, `F` and `E` are both `α`-self-inversive, so `σ = −F/E` maps the circle to
+`ℝ∪∞`; `E = X^{s'}Ẽ` with `deg Ẽ = M−2s'` even and `Ẽ` self-inversive, `p_k(F) = 0` for `k < s'` makes `F` lacunary
+(support `{0}∪[s',M−s']∪{M}`), and **`deg Ẽ = 0 ⟺ dihedral tilings** (blocks = two `μ_{M/2}`-cosets swapped by a
+reflection), so first-branch rigidity is `deg Ẽ = 0`. The Cayley transform unifies the two branches into one
+unimodular map `ρ = c∏(z−a_i)/(1−\bar a_iz)` of degree `M` with `n/M` full fibres tiling `μ_n`, block rigidity being a
+Ritt-type "power or Chebyshev" statement. Exhaustive over all pencils at `(n,M) = (8,2),(16,2),(16,4),(32,2),(64,2)`
+(`experiments/ns1002c_all_pencils_tiling.c`): only cosets (affine) and dihedral (first), with the predicted counts. Harness
 `experiments/ns1002a_master_congruence.py` PASS. The prize is not proved.
 
 ## The whole thing in six lines

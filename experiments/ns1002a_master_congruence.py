@@ -240,3 +240,98 @@ for (M, s, N) in [(2,1,5),(4,1,6),(4,2,4),(4,3,4),(8,1,5),(8,2,5),(8,5,3),(16,1,
     for seed in range(1, 4):
         synthetic(M, s, N, seed)
 print("ns1002a synthetic: reciprocity / general-star / Blaschke-fibre / Szego PASS")
+
+# ---------------------------------------------------------------------------
+# S22: the first branch (all block products equal).  On the dihedral tilings
+# (blocks = orbits of <mu_{M/2}, x -> w/x>, w = zeta^a with a odd) we check:
+# products equal; the pencil parameters are collinear on a real line; after the
+# normalisation F, E are both alpha-self-inversive with alpha = (-1)^M conj(w);
+# deg E = M - s', deg Etil = M - 2s' (= 0, dihedral); F lacunary with support in
+# {0} u [s', M-s'] u {M}; master congruence X^n - 1 = F^N mod E; sigma = -F/E real on T.
+# ---------------------------------------------------------------------------
+TOL=1e-7
+def mirror_tiling(n, M):
+    """dihedral tiling: blocks = orbits of <mu_{M/2}, x -> w/x> with w = z^a, a odd."""
+    z=cmath.exp(2j*cmath.pi/n); h=M//2
+    a=1
+    w=z**a                      # reflection x -> w/x
+    seen=set(); blocks=[]
+    pts=[z**k for k in range(n)]
+    idx={k:z**k for k in range(n)}
+    used=[False]*n
+    for k in range(n):
+        if used[k]: continue
+        orb=set()
+        for t in range(h):
+            j=(k + t*(n//h))%n; orb.add(j); orb.add((a-j)%n)
+        if len(orb)!=M: return None
+        for j in orb: used[j]=True
+        blocks.append([z**j for j in sorted(orb)])
+    return blocks
+def check_first_branch(n,M):
+    B=mirror_tiling(n,M)
+    assert B is not None and len(B)==n//M, (n,M,"bad blocks")
+    ws=[]
+    for Bj in B:
+        w=1+0j
+        for b in Bj: w*=b
+        ws.append(w)
+    assert max(abs(w-ws[0]) for w in ws)<TOL, (n,M,"products not equal",ws[:3])
+    om=ws[0]; alpha=((-1)**M)*om.conjugate()
+    V=[locator(Bj) for Bj in B]
+    # pencil F + t E ; E = V1 - V0 up to scale, all lambda real after normalisation
+    E0=[x-y for x,y in zip(V[0],V[1])]
+    # every V is F + lam*E0
+    lams=[]
+    # find first index where E0 nonzero
+    i0=next(i for i,c in enumerate(E0) if abs(c)>1e-9)
+    for Vj in V: lams.append((Vj[i0]-V[0][i0])/E0[i0])
+    for Vj,l in zip(V,lams):
+        assert max(abs(a2-(b2+l*c2)) for a2,b2,c2 in zip(Vj,V[0],E0))<1e-7,(n,M,"not a pencil")
+    # collinear lambdas: all differences on one real line
+    d=[l-lams[0] for l in lams[1:]]
+    tau=next(x for x in d if abs(x)>1e-9)
+    for x in d: assert abs((x/tau).imag)<1e-7,(n,M,"lambdas not collinear")
+    # normalised F, E
+    Fp=[b2+lams[0]*c2 for b2,c2 in zip(V[0],E0)]
+    Ep=[tau*c2 for c2 in E0]
+    for P,name in ((Fp,"F"),(Ep,"E")):
+        Ps=conj_recip(P,M)
+        assert max(abs(a2-alpha*b2) for a2,b2 in zip(Ps,P))<1e-7,(n,M,name,"not alpha-self-inversive")
+    # E = X^{s'} Etil, deg Etil = M - 2 s'
+    Et=trim(Ep); degE=len(Et)-1
+    sp=0
+    for c in reversed(Et):
+        if abs(c)<1e-9: sp+=1
+        else: break
+    assert degE==M-sp,(n,M,"deg E != M - s'",degE,sp)
+    degEt=degE-sp
+    assert degEt==M-2*sp,(n,M,"deg Etil")
+    assert sp==M//2 and degEt==0,(n,M,"dihedral should have s'=M/2, deg Etil=0",sp,degEt)
+    # lacunarity of F: supp in {0} u [s', M-s'] u {M}
+    for i in range(1,sp):
+        assert abs(Fp[i])<1e-7 and abs(Fp[M-i])<1e-7,(n,M,"F not lacunary at",i)
+    # master congruence  X^n - 1 = F^N mod E
+    Nn=n//M
+    Xn=[1+0j]+[0j]*(n-1)+[-1+0j]
+    FN=[1+0j]
+    for _ in range(Nn): FN=pmul(FN,Fp)
+    def rem(A,Bp):
+        A=list(A);Bp=trim(list(Bp))
+        while len(A)>=len(Bp):
+            c=A[0]/Bp[0]
+            for i in range(len(Bp)): A[i]-=c*Bp[i]
+            A.pop(0)
+        return A
+    r1=rem(Xn,Et); r2=rem(FN,Et)
+    r1=[0j]*(len(Et)-1-len(r1))+r1; r2=[0j]*(len(Et)-1-len(r2))+r2
+    assert max((abs(a2-b2) for a2,b2 in zip(r1,r2)), default=0)<1e-5,(n,M,"master congruence first branch")
+    # sigma real on the circle
+    zz=cmath.exp(2j*cmath.pi/(7*n))
+    s=-peval(Fp,zz)/peval(Ep,zz)
+    assert abs(s.imag)<1e-7,(n,M,"sigma not real on T",s)
+    return sp,degEt
+for (n,M) in [(8,2),(16,2),(16,4),(32,2),(32,4),(32,8),(64,4),(64,8),(64,16)]:
+    sp,de=check_first_branch(n,M)
+    print(f"  first branch (dihedral) n={n:3d} M={M:3d}: s'={sp} deg(Etil)={de}  all identities PASS")
+print("first-branch checks PASS")
