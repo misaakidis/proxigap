@@ -1038,6 +1038,16 @@ Harness `experiments/o026_radial_escape.py`.
   `experiments/o026ce_geometric_proof.py`.
 
 - **What would prove the prize; the joint rung; the core lemma for pencils (NS1001 §§1–6, `notes/PRIZE_PROOF_NS1001_20260906.md`) `[P]`+`[D]`:** the MCA bad set at rung `a` equals the exact-rung certificate set for every pencil over every field (agreement sets larger than `k+a` add nothing, by gluing joint codewords across `(k+a)`-subsets); the safety half quantifies over `𝔽_p`-words with no lift to `ℤ[ζ]`, so every Galois/vanishing-sum argument covers cyclotomic pencils only; distinct certificates of a pencil are `(a−a_0)`-separated with `a_0` the joint rung (O026 §126(c) needs `a − a_0`; hidden-codeword pencils are `a_0 = a−1`, free-row pencils attain `a_0 = 1`); same-certificate sets at distance `s ≤ a` share a core pierced at rung `a+s` and every `t`-set through it is in the fibre, over every field; the only field-free rung is unique decoding; the safety half is a property of the prime ideal with no feasible certificate (a generalized weight of a code of length `2^{251.5}p`) while the attack has a `2^{84}` one; the resolving statement is a subspace-design theorem over `𝔽_p` at exponential family size, not in the literature; designed twists above level one need rank-one polyphase residues mod the quadratic, which no 4-point level-2 twist has and an 8-point one has only under two ring identities, so the designed census at 8193 is pinned at `≈ 1.25·C(128,62)` and the attack side cannot move the answer point by design. **The prize is not proved.**
+- **The attack at 8192 on a generic-absence lattice statement (O026 §157) `[P]`+`[D]`:** restricting the two-term line's witnesses to base
+  sets whose ternary vector lives on 82 chosen antipodal pairs (a parity gadget and a binary gadget realize the sign condition for every
+  vector) gives census `≥ 3^{82} = 2^{129.96}` against the allowance `2^{126.86}`, and the only prime-dependent input is that an explicit
+  84-dimensional lattice of determinant `r` has no nonzero vector in `\{−2..2\}^{82}×\{−1,0,1\}^2`: box `2^{193.6}` against `r = 2^{254.9}`, absence
+  generic with 61 bits of margin, certified by one exact SVP in dimension 84. The `2^{84}` count with `2^{42}` short vectors is no longer
+  needed. The prize is not proved.
+- **The safety residue at `|c| = 4` as a point–line incidence (O026 §158) `[P]`+`[D]`:** the incidence form is `⟨β_S, I(c)⟩` with `I(c)` three
+  invariants of the twist and `β_S` three quadratic forms of the pair locator; (IB′) at `|c| = 4` says no line `I(c)^⊥` in `ℙ^2(𝔽_r)` carries
+  more than `2^{104.6}` of the `2^{124}` points `β_S`; designed pencils are the case where all `β_S` coincide. Locates, does not bound. The prize
+  is not proved.
 - **Which monomial pencils are census-bearing; the `|c| = 4` identity; the attack certificate's price (O026 §156) `[P]`+`[D]`:** the `(e_0,e_{j'})`
   certificate depends on one record, invariant under coset swaps for `M' > j'`, so small `j'` are far below budget and the dangerous monomial
   pencils are the middle ones, whose twisted incidences are weighted silent records of order `j'−1` (six tower levels, beyond §154's first-order
