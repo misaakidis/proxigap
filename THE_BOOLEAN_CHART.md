@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The chain in final form, budget corrected (O026 §155) `[P]`+`[D]`:** the prize's allowance is `ε*·|𝔽| = r/2^{128} = 2^{126.86}` at BLS12-381,
+  not `2^{128}`; the known extremal census `2^{124.41}` has `2.45` bits of room. Ten steps: certificates, periodic classes, twists, descent,
+  unaligned sets, forcing, local structure, the ring count (theorems), then (★_{8192}) `N_p < 2^{76.0}` (a short-vector count in `𝔭`) and (IB′)
+  `d_2(C_𝒱) > |𝒱| − 2^{126.57}`. No field-free chain exists: the answer point is a property of `𝔭` (radix fields make the attack elementary and
+  short-vector-rich ideals lower the point). (IB′) is a rank-drop, not a ternary witness, so the corpus's `N_0 ≤ 3` condition is superseded in
+  form. The prize is not proved.
 - **The energy bound closes (L2) for the second record (O026 §154) `[P]`+`[D]`:** the coefficient norm of the square of a cyclotomic integer is
   the fourth moment of its embeddings, so a ternary element of weight `ρ` whose square has coordinates bounded by `B` has `ρ ≤ 8B`; an
   `e_2`-silent subset of the 128-gon has a pair-free part of at most 18 points, the `e_2`-silent 61-sets number at most `2^{99.3}`, and the
