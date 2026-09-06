@@ -1,6 +1,6 @@
 # Current state and next action (handoff)
 
-*Snapshot of the Proximity Prize campaign at its live frontier, written after O026 §§77–124.
+*Snapshot of the Proximity Prize campaign at its live frontier, written after O026 §§77–135.
 Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for the scoreboard,
 `notes/PRIZE_PROOF_O026_20260902.md` for the round's numbered results (every claim tagged
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
@@ -43,18 +43,44 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
     in the multiplicative group, folding by squaring; pairs are symmetry, unpaired points are twist, the origin is the free row.
     Aligned defects complete the line's cyclotomic roots into orbits and are at most `2^{#partial orbits}`; the keystone is symmetry
     from lacunarity for one configuration with a fixed part, up to a bounded exception count.
-11. **Kummer and the first pencil theorem (§129).** A silent window avoids the binary submasks of `t`: at rung `2^s+1`, rate ½, only the
+11. **The places of the descent (§129).** Every determinant of the descent is a 2-unit (`\mathrm{Res}_Y(A_U,B_U) = ε·Π_{i<j}(u_i+u_j)`,
+    the Vandermonde on the polygon): the prime enters only through values. The odd frequencies of a set are its twist's alone, the even
+    ones its fold's; over `ℤ[ζ]` a nonempty pair-free twist has no vanishing odd frequency, so the twist condition of (S1-rec) has no
+    archimedean shadow. The norm transfer (§100) cleans a level iff `|U_k|^{φ(n_k)} < p` — true at no level of the prize's tower.
+12. **The twist condition, directly (§130).** TIV at level `k` is a negacyclic Reed–Solomon code of length `N_k/2` over `𝔽_p` with
+    `⌊h_k/2⌋` consecutive zeros having no ternary codeword; the BCH floor `⌊h_k/2⌋+1` and the Minkowski floor `16` (§125(d); corrects
+    §129(c)) are the only unconditional bounds, and the BCH bound is the only uncertainty principle at the finite place. The odd shell of
+    a set is a degree drop of its Wronskian with its mirror: `\mathrm{Wr}(V_U(X),V_U(−X)) = −2V_UV_U(−X)Σ_{m\ \mathrm{odd}}p_m(U)X^{−m−1}`;
+    on the shadow, `D_S \mid F^2 − YD_S'^2` with `\deg F ≤ u−1−h`.
+13. **The fibre theorem (§131).** On a line through `x^k` with word `F` of degree `d` (§109's conventions), pierced ⟺
+    `Ẽ_T ≡ L/F^{rev} \pmod{Z^d}` with `\deg L ≤ d−a`; pierced sets with the same low records `e_1..e_{d−a}` differ by whole cosets of the
+    subgroup of order `M_d` (least power of two `≥ d`); the certificate is constant on such a class unless `d = 2^j`. Words of degree
+    `≤ a` have census `≤ 1` (or `≤ 2^{n/d}` at `d = 2^j`), with any roots. O2 for the star is the count of classes in a Padé subspace.
+14. **Alternatives to counting (§132).** Two sets pierced by one word of degree `d` are `a`-separated or within `d−a`; close pairs share
+    a core pierced at rung `a+s`, and every `t`-set through the core is pierced at rung `a` with the same certificate, so the census is an
+    `a`-separated system of cores. The pierced sets are the torsion points of the gap variety `X_{F,a} ⊂ 𝔾_m^t`; Laurent's theorem gives
+    "finitely many torsion cosets of subtori", the periodic classes being the top ones — the keystone as a classification. Sperner, the
+    polynomial method (Johnson radius) and code bounds do not reach.
+15. **The free points (§133).** On a line through `x^k` with word of degree `d = a+r`, pierced ⟺ `p_m(T) = p_m(G) + p_m(Y)` for
+    `m ≤ d−1`, `Y` a configuration of at most `r` free complex points (the roots of `Ẽ_TF^{rev} \bmod Z^d`): the middle gap is a bottom gap of
+    the set augmented by the word's fixed part and diminished by `Y`; the certificate is the first discrepancy `p_d(T)+p_d(R̂)−p_d(Y)`.
+    Free points on the polygon force periodicity up to the parts; the fold gives `2y_ey_o = −p_2(G)_o` for one free point.
+16. **The free points are Galois-equivariant (§134).** For a cyclotomic word of degree `a+r`, `p_m(σ̃_cY) = p_m(Y^c)` for `cm ≤ d−1`;
+    if `r(r+1) ≤ d−1` the free points are polygon points, `1_T + 1_{R̂} − 1_Y` is `μ_{M_d}`-periodic, and census `≤ Σ_{j≤r}C(n+1,j)` — the
+    first unconditional O2ℤ theorem off the coordinate strata (`r ≤ 7` under budget, structure to `r ≤ 90` at the prize). General `r`:
+    PTE rigidity of `σ̃_cY` vs `Y^c` to order `(d−1)/c`. At odd rungs the coordinate word's certificate is `∓e_a(U)`, the twist alone.
+17. **Kummer and the first pencil theorem (§135).** A silent window avoids the binary submasks of `t`: at rung `2^s+1`, rate ½, only the
    coordinate lines `x^{k+m}` with `m ≡ 0 \pmod{2^{s+1}}` are pierced (31 lines at the menu). The pencils `⟨V_{D'}, X^M V_{D'}⟩` (`D'` a subset
    of size `a−M` of a `μ_M`-coset, `a ∈ (M, 2M)`) are pierced *exactly* by their class — rank 1 exposes a full shell of the multiset
    `T ⊎ D'` — with ternary census (`5005/2059` at `(32,16,3)`; `21/19` at `(32,16,5/6/7)`): (SPLIT‴) proved for one pencil family at every `M`; the general free-row pencil at rung 3 is its class plus
    one-condition families attached to special members, each with a single certificate (`733` extra sets, `10` certificates at `(32,16,3)`, the certificates being exactly the
    det-zero bases of the base pencil `⟨G_1,G_2⟩` at conductor `n/2`: `10 = 10`) — exactness fails for sets, not for the census. Beyond the bracket edge a class carries a varying certificate on its
    fixed-twist *mirror* sub-families for exactly two rungs (`2M+1`, `2M+2`; reciprocal-antisymmetric words), and on no polynomial-multiple
-   (proved) or silent-record family (§129(f), a complete decision procedure per sub-family); at the menu that is `\binom{127}{62} = 2^{123.1}`
+   (proved) or silent-record family (§135(f), a complete decision procedure per sub-family); at the menu that is `\binom{127}{62} = 2^{123.1}`
    at rungs 8193–8194, below the `μ_{8192}` class: the answer point stands, with sub-families now in the accounting.
    The complete census of silence at conductor 32 (`1{,}099{,}351` sets): `99.0\%` of windows `≥ 2` are §120(c)'s block structure; the
    full-like terminal family (`|Y| = 16`, `e_8 = 0`) has `196{,}234` sets and `163{,}425` certificates, above `2^{N/2}`.
-12. **The prize is not proved.** Every document says so in its last line; a later statement wins.
+18. **The prize is not proved.** Every document says so in its last line; a later statement wins.
 
 ## The live frontier: O2ℤ, the gap theorem
 
@@ -65,7 +91,7 @@ vanishing sum of roots of unity, hence antipodal pairing (Lam–Leung); for peri
 of every line is governed by the size of that terminal family — corrected since §119(d): binomial `2^{0.52N}` at `|Y| = N/4` (§120(b)) and above `2^{N/2}` at `|Y| = N/2` (§127(d)), not `3^{N/4}`.
 
 ### NEXT ACTION (the sharp checkpoint)
-**Prove (S1-rec) (O026 §126(d)): for every pair-free twist `U ≠ ∅`, the twisted base pair `(ℓ_e^U, ℓ_o^U)` with a shared certificate has census, summed over `U` of a given size, at most a constant times the class size — then (S1) follows by induction on the rung, giving at rung 8193 at most 14 classes (§124(e)).** Everything else on the integral side is now a theorem: pencils pierced by a whole class are
+**Prove, for the star through `x^k` (§§131–134), the PTE rigidity: a multiset `Y` with `σ̃_cY` and `Y^c` agreeing to order `(d−1)/c` for every odd `c` is `μ_M`-symmetric up to a bounded number of points (proved when `r(r+1) ≤ d−1`, §134(b)) — equivalently (S1-rec) (O026 §126(d)): for every pair-free twist `U ≠ ∅`, the twisted base pair `(ℓ_e^U, ℓ_o^U)` with a shared certificate has census, summed over `U` of a given size, at most a constant times the class size — then (S1) follows by induction on the rung, giving at rung 8193 at most 14 classes (§124(e)).** Everything else on the integral side is now a theorem: pencils pierced by a whole class are
 classified (§124(d): census `C(N,r)` below the bracket edge, ternary at it, 1 beyond; the rank-one lemma and the pair-variation
 nondegeneracy for `r ≤ (N−3)/2`), so the safety half is exactly the inverse statement that a pencil cannot be pierced by many sets
 outside a few classes. Attack it in the recurrence/annihilator form (§121: `V_T ∈ Ann(s)` for a two-generated module; for pencils, the
@@ -75,10 +101,14 @@ mirror theorems. The margin is 3.8 bits (§123): no polynomial loss is affordabl
 mod `𝔭` at conductor 256) is unavoidable at 8192 (§124(e)). Symbolic derivations only; no experiments or counts (instruction of
 2026-09-06).
 
-Do **not** re-derive: §115(b), §116(a)–(b), §116(e), §117(a), §120(b), §121(a),(e), §122(b),(c), §123(b), §124(a)–(d), Kummer pinning and the rung-3 pencil theorem (§129(a)–(b″)) — all `[P]`.
+Do **not** re-derive: §115(b), §116(a)–(b), §116(e), §117(a), §120(b), §121(a),(e), §122(b),(c), §123(b), §124(a)–(d), Kummer pinning and the rung-3 pencil theorem (§135(a)–(b″)) — all `[P]`.
 On the residue: a BKZ run is a search, not a certificate (§120(a)); do not launch the `2^{68}`–`2^{84}` enumeration.
+Do not repeat the norm/product-formula (Liouville) argument at any level of the prize's tower: it cleans a level only when
+`|U_k|^{φ(n_k)} < p`; with all of a level's primes it is the floor 16 of §125(d) (§130(a)). Do not repeat any norm- or
+uncertainty-based bound on TIV beyond the floors `16` and `⌊h_k/2⌋+1` (§130(b)).
+Do not repeat Newton–Galois on a word of degree `d > a`: it yields swap classes indexed by the free low records, not a count (§131(e)).
 
-**F001 lane, what §129 adds to (S1) (2026-09-06).** (i) Kummer: at rung `2^s+1`, rate ½, only the `x^k` lines `m ≡ 0 \pmod{2^{s+1}}` are
+**F001 lane, what §135 adds to (S1) (2026-09-06).** (i) Kummer: at rung `2^s+1`, rate ½, only the `x^k` lines `m ≡ 0 \pmod{2^{s+1}}` are
 pierced (31 lines at the menu); §125's exact descent is the window `[1, a−1]`, which is empty there — the live windows are mid-range with a
 defect. (ii) The pencils `⟨V_{D'}, X^M V_{D'}⟩` are pierced *exactly* by their class at every `M` and every `a ∈ (M, 2M)`: rank 1 exposes the full
 shell `e_1..e_{M−1}` of the multiset `T ⊎ D'` and the shell theorem finishes — the template for (S1) is *make the rank condition expose a
@@ -101,7 +131,7 @@ prime `𝔽_{65537}` (`ζ = 2` there). Harness `experiments/o026de_kummer_pencil
 | reciprocal lines; silent middle record; gap theorem stated | §117 | `o026da_reciprocal.py` |
 | ground truth, every line, `𝔽_97`/`𝔽_113`, rates ½ and ¼ | §118 | `o026db_ground_truth_pairs.py` |
 | the descent; terminal family at `N = 16, 32` | §119 | `o026dc_descent.py` |
-| Kummer pinning; the exact pencil families; the census of silence at conductor 32; the general free-row pencil | §129 | `o026de_kummer_pencil_horizon.py` |
+| Kummer pinning; the exact pencil families; the census of silence at conductor 32; the general free-row pencil | §135 | `o026de_kummer_pencil_horizon.py` |
 | lattice cost reconciled; terminal family at `N = 64`; mirror theorem; decimation | §120 | `o026dd_terminal64.py` |
 | the annihilator module; (SPLIT); decimation of the recurrence | §121 | none (symbolic, by instruction) |
 | apolarity; distance `⟹` bracket; energy-defect theorem; the unit rows | §122 | none (symbolic, by instruction) |
@@ -111,6 +141,12 @@ prime `𝔽_{65537}` (`ζ = 2` there). Harness `experiments/o026de_kummer_pencil
 | the pencil descent: twisted base pencils with a shared certificate; (S1-rec) | §126 | none (symbolic, by instruction) |
 | the four tools on (S1-rec): Kummer law of a line, chord product, energy stops at `j = 4`, additive energy | §127 | none (symbolic, by instruction) |
 | the overlap: augmentation for every line; set and line as one configuration; aligned defects bounded | §128 | none (symbolic, by instruction) |
+| the places of the descent: transfer determinant a 2-unit; spectral split; twist's odd frequencies nonzero over `ℤ[ζ]`; reach of the norm transfer | §129 | none (symbolic, by instruction) |
+| the twist condition directly: RS-code form of TIV, BCH floor, Wronskian theorem, shadow form | §130 | none (symbolic, by instruction; one identity check in-text) |
+| the fibre theorem: Padé form of the star, swap classes, class-constant certificate, census `≤ 1` for words of degree `≤ a` | §131 | none (symbolic, by instruction) |
+| alternatives to counting: distance dichotomy, cores and fibres, torsion-coset framing | §132 | none (symbolic, by instruction) |
+| the free points: middle gap = bottom gap with `d−a` free points, certificate = first discrepancy, fold hyperbola | §133 | none (symbolic, by instruction) |
+| Galois-equivariant free points: polygon free points and periodic pierced sets for `r(r+1) ≤ d−1`, census bound; odd-rung certificate | §134 | none (symbolic, by instruction) |
 
 Lean (`Proxigap/`): the reduction MCA ⇒ list kernel, interior/Newton majorization, the `R_2 = 2s²−s` energy — std axioms,
 0 sorry. Root `Proxigap.lean` is shared; do not commit it without sync.
