@@ -1037,6 +1037,10 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The valuation method (O026 §149) `[P]`+`[D]`:** the `(0,2)` minor identity on the augmented twist reads `6p_5 = 5p_3(p_2 + 2P)`, whose sides
+  have 2-adic valuations `128 + v(x)` and `≥ 129 + v(x)` in `ℤ[ζ_{256}]` (the factor `p_2 + 2P` is twice a sum of an even number of roots of unity), so
+  the `(e_0,e_2)` pencil has no twisted certificates in characteristic 0 — the first two-generator identity closed, by 2-adic size rather than
+  Galois-equivariance; general `(0,j')` is a finite digit-law comparison. The prize is not proved.
 - **The link dichotomy (O026 §148) `[P]`+`[D]`:** for a fixed twist and a core of `m−1` pair labels, the incident one-label extensions are the
   polygon points of a projective line meeting the Segre quadric: at most two, or the whole star (a ruling — locally forced with one free point,
   or correlated on one set — or a plane section, three conditions on the pencil). Full stars over an `(m+2)`-label sub-polygon force the twist

@@ -204,6 +204,7 @@ What the chain says to a STARK implementer:
 | **the quadratic pencils force twists** (O026 §146): `[X]` §142(d); `|c| = 2` ⟹ `≤ C(128,61)` certificates unconditionally; `K_φ = q𝔽[Y]` ⟹ `B_φ(W̃A_c,W̃B_c) = N_q(W̃)B_φ(A_c,B_c)`, twist forced iff `q ∣ A_c − yB_c`; two (four at `β=0`) twist-classes designable; extremal census `≥ 1.25·C(128,62) ≈ 2^{124.4}` given distinctness; (IB′) | proved; distinctness and (IB′) open |
 | **the locator-spanning theorem** (O026 §147): `\{V_S^{⊗D}\}` over `m`-subsets of an `(m+D)`-set is a basis of `\mathrm{Sym}^D`; no degree-`D` form vanishes on all `m`-subset locators of `≥ m+D` points; forcing on an `(m+2)`-label sub-polygon ⟹ forcing everywhere (quadratic pencil); §146(d) unconditional | proved |
 | **the link dichotomy** (O026 §148): incident one-label extensions of a core = polygon points of `ℙ(K ∩ U_g) ∩ 𝒬` (Segre): `≤ 2`, or ruling (locally forced / correlated), or full star; full stars on an `(m+2)`-sub-polygon ⟹ global forcing; link degree `≤ 2` ⟹ `|ℱ_c| ≤ 2C(124,m−1)/m`, sharp for designs; (IB′) = no design-like incidence | proved; (IB′) open |
+| **the valuation method** (O026 §149): `ω_{02} = 0 ⟺ 6p_5(c^+) = 5p_3(c^+)(p_2(c^+)+2P)`; valuations `128+v` vs `≥ 129+v` at `(1−ζ)` ⟹ impossible; `(e_0,e_2)` pencil twist-free in char 0; general `(0,j')` a digit-law comparison | proved |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row
