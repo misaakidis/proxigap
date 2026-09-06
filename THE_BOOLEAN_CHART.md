@@ -1037,6 +1037,10 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The block theorem for every census-bearing word (O026 §150) `[P]`+`[D]`:** a rank-one pattern word with an arbitrary direction on the rows
+  sees a twisted set through the polyphase blocks of the twist's locator convolved with the direction (`\mathrm{row}_i = Σ_λ g(λ)(V_UΔ)_{i+λM}`);
+  twists with independent convolved blocks are invisible, the residue is the `Δ`-self-pierced twists (rank at most twice the plain one), and
+  §§136–149 extend verbatim: every line pierced by a positive fraction of a periodic class at 8193 is covered. The prize is not proved.
 - **The valuation method (O026 §149) `[P]`+`[D]`:** the `(0,2)` minor identity on the augmented twist reads `6p_5 = 5p_3(p_2 + 2P)`, whose sides
   have 2-adic valuations `128 + v(x)` and `≥ 129 + v(x)` in `ℤ[ζ_{256}]` (the factor `p_2 + 2P` is twice a sum of an even number of roots of unity), so
   the `(e_0,e_2)` pencil has no twisted certificates in characteristic 0 — the first two-generator identity closed, by 2-adic size rather than

@@ -205,6 +205,7 @@ What the chain says to a STARK implementer:
 | **the locator-spanning theorem** (O026 §147): `\{V_S^{⊗D}\}` over `m`-subsets of an `(m+D)`-set is a basis of `\mathrm{Sym}^D`; no degree-`D` form vanishes on all `m`-subset locators of `≥ m+D` points; forcing on an `(m+2)`-label sub-polygon ⟹ forcing everywhere (quadratic pencil); §146(d) unconditional | proved |
 | **the link dichotomy** (O026 §148): incident one-label extensions of a core = polygon points of `ℙ(K ∩ U_g) ∩ 𝒬` (Segre): `≤ 2`, or ruling (locally forced / correlated), or full star; full stars on an `(m+2)`-sub-polygon ⟹ global forcing; link degree `≤ 2` ⟹ `|ℱ_c| ≤ 2C(124,m−1)/m`, sharp for designs; (IB′) = no design-like incidence | proved; (IB′) open |
 | **the valuation method** (O026 §149): `ω_{02} = 0 ⟺ 6p_5(c^+) = 5p_3(c^+)(p_2(c^+)+2P)`; valuations `128+v` vs `≥ 129+v` at `(1−ζ)` ⟹ impossible; `(e_0,e_2)` pencil twist-free in char 0; general `(0,j')` a digit-law comparison | proved |
+| **block theorem for every census-bearing word** (O026 §150): direction `Δ`, `\mathrm{row}_i = Σ_λ g(λ)(V_UΔ)_{i+λM}`; `Δ`-block-independent twists invisible; `Δ`-rank `≤ 2·`rank; §§136–149 extend with `V_U ↦ V_UΔ`; all rank-one words at 8193 covered | proved |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row
