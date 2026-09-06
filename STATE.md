@@ -1,6 +1,6 @@
 # Current state and next action (handoff)
 
-*Snapshot of the Proximity Prize campaign at its live frontier, written after O026 §§77–131.
+*Snapshot of the Proximity Prize campaign at its live frontier, written after O026 §§77–132.
 Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for the scoreboard,
 `notes/PRIZE_PROOF_O026_20260902.md` for the round's numbered results (every claim tagged
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
@@ -56,7 +56,12 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
     `Ẽ_T ≡ L/F^{rev} \pmod{Z^d}` with `\deg L ≤ d−a`; pierced sets with the same low records `e_1..e_{d−a}` differ by whole cosets of the
     subgroup of order `M_d` (least power of two `≥ d`); the certificate is constant on such a class unless `d = 2^j`. Words of degree
     `≤ a` have census `≤ 1` (or `≤ 2^{n/d}` at `d = 2^j`), with any roots. O2 for the star is the count of classes in a Padé subspace.
-14. **The prize is not proved.** Every document says so in its last line; a later statement wins.
+14. **Alternatives to counting (§132).** Two sets pierced by one word of degree `d` are `a`-separated or within `d−a`; close pairs share
+    a core pierced at rung `a+s`, and every `t`-set through the core is pierced at rung `a` with the same certificate, so the census is an
+    `a`-separated system of cores. The pierced sets are the torsion points of the gap variety `X_{F,a} ⊂ 𝔾_m^t`; Laurent's theorem gives
+    "finitely many torsion cosets of subtori", the periodic classes being the top ones — the keystone as a classification. Sperner, the
+    polynomial method (Johnson radius) and code bounds do not reach.
+15. **The prize is not proved.** Every document says so in its last line; a later statement wins.
 
 ## The live frontier: O2ℤ, the gap theorem
 
@@ -110,6 +115,7 @@ Do not repeat Newton–Galois on a word of degree `d > a`: it yields swap classe
 | the places of the descent: transfer determinant a 2-unit; spectral split; twist's odd frequencies nonzero over `ℤ[ζ]`; reach of the norm transfer | §129 | none (symbolic, by instruction) |
 | the twist condition directly: RS-code form of TIV, BCH floor, Wronskian theorem, shadow form | §130 | none (symbolic, by instruction; one identity check in-text) |
 | the fibre theorem: Padé form of the star, swap classes, class-constant certificate, census `≤ 1` for words of degree `≤ a` | §131 | none (symbolic, by instruction) |
+| alternatives to counting: distance dichotomy, cores and fibres, torsion-coset framing | §132 | none (symbolic, by instruction) |
 
 Lean (`Proxigap/`): the reduction MCA ⇒ list kernel, interior/Newton majorization, the `R_2 = 2s²−s` energy — std axioms,
 0 sorry. Root `Proxigap.lean` is shared; do not commit it without sync.

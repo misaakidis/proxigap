@@ -1037,6 +1037,14 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **Alternatives to counting (O026 §132) `[P]`+`[D]`:** two sets pierced by one word of degree `d` are either `a`-separated or within
+  `d−a`; close pairs share a core pierced at rung `a+s`, every `t`-set through the core is pierced at rung `a` with the same certificate,
+  so the census is an `a`-separated system of cores. The pierced sets are the `n`-torsion points of the gap variety `X_{F,a} ⊂ 𝔾_m^t`;
+  Laurent's theorem says they lie on finitely many torsion cosets of subtori, found by graded antipodal balancing, and the periodic
+  classes are the top cosets — the keystone as a structure theorem rather than a count (the known quantitative constants are useless).
+  Sperner returns the layer, the polynomial method stops at the Johnson radius, constant-weight code bounds are astronomically loose.
+  The prize is not proved.
+
 - **The fibre theorem (O026 §131) `[P]`+`[D]`:** on a line through `x^k` with word `F` of degree `d`, a set is pierced iff its record
   polynomial satisfies the Padé condition `Ẽ_T ≡ L/F^{rev} \pmod{Z^d}`, `\deg L ≤ d−a`; two pierced sets with the same low records
   `e_1..e_{d−a}` differ by whole cosets of the subgroup of order `M_d` (least power of two `≥ d`); the certificate is constant on such a
