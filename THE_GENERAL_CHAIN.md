@@ -224,6 +224,7 @@ What the chain says to a STARK implementer:
 | **the geometric form** (O026 §166): even/odd lines vs a codim-2 flat; `(τ,I)`-arrangement (slopes, intercepts, infinity); Cauchy–Schwarz: excess = collisions of the annihilator map = aligned captures `N_60(K/q)`; fixed-point principle | proved / map |
 | **ideal pencils in closed form** (O026 §167): forced ⟺ `μ`-product on the `μ`-curve; hubs; five-set census `1.35·C(128,62)` exact up to (α); certificate `= [O_T mod K]`; census = product-set size | proved |
 | **non-ideal pencils: induced small pencil, self-similar census** (O026 §168): `census = Σ_j Σ_S N_j(P∘W̃_S)`; degenerate loci and their cost; final form of the safety half | proved / statement |
+| **the shift recursion** (O026 §169): `P_n(φ) ≤ 1/(N+1−n) + joint`; two-point non-polygon zero-fibre `≤ 1/(N+1−n)` (theorem); layer-1 census = polygon roots of `Q_{S''}`; `2/69` bound, 0.6–2.5 bits short | proved; gap stated |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row
