@@ -27,12 +27,13 @@
     "file": "notes/PRIZE_PROOF_ROUND43_20260815.md"
    },
    {
-    "commit": "e68e84b5",
-    "date": "2026-08-03",
-    "file": "corpus/views/ATLAS.md"
+    "anchor": "crystallography's upper bound is the Johnson bound",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_ROUND43_20260815.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "TERMINAL",
   "statement": "The crystallographic transfer is exact and it terminates at Johnson: crystallography's own upper bound IS the Johnson bound, and its four techniques come back three saturated and one needing an input the domain does not supply.",
   "status": "PROVED",

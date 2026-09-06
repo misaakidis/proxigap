@@ -422,12 +422,13 @@
   "kind": "IDENTITY",
   "provenance": [
    {
-    "commit": "e2648b97",
-    "date": "2026-08-01",
-    "file": "corpus/views/ATLAS.md"
+    "anchor": "gap to capacity gamma = w/n = (1-rho) - delta",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "experiments/prize_claim_envelopes.py"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {

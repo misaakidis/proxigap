@@ -1178,12 +1178,13 @@
     "file": "notes/ORCH_the_binary_reading.md"
    },
    {
-    "commit": "f35fb430",
-    "date": "2026-08-03",
-    "file": "corpus/views/ATLAS.md"
+    "anchor": "Beating it does not require a cleverer packing bound — packing is exhausted.",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/CRACKING_JOHNSON.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "TERMINAL",
   "statement": "The whole sphere-packing route is dead and provably so: Graham-Sloane pins it to a 3-bit window, leaving it short by 108.6 bits, and the Delsarte LP and SDP hierarchy add nothing -- level-1 SDP IS Delsarte by Schrijver's identity.",
   "status": "PROVED",
@@ -2723,9 +2724,10 @@
     "file": "notes/PRIZE_PROOF_ROUND43_20260815.md"
    },
    {
-    "commit": "058136ff",
-    "date": "2026-08-03",
-    "file": "corpus/views/ATLAS.md"
+    "anchor": "So at capacity `∞` is not weak — it is **exhausted**, and only `𝔮` remains.",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_ROUND420_20260820.md"
    },
    {
     "commit": "3832642c",
@@ -2733,12 +2735,13 @@
     "file": "Proxigap/Domain/ROUTES.md"
    },
    {
-    "commit": "dd3146e6",
-    "date": "2026-07-26",
-    "file": "corpus/views/ATLAS.md"
+    "anchor": "So at capacity `∞` is not weak — it is **exhausted**, and only `𝔮` remains.",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_ROUND420_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "statement": "At capacity the archimedean place is exhausted, not weak: Johnson and Elias-Bassalygo extract everything infinity contains, they are theorems at rung Theta(n) while capacity sits at a = 2, and their square root is the price of a degree-2 statistic. Only q remains.",
   "status": "PROVED",
@@ -3097,12 +3100,13 @@
     "file": "notes/LIMIT_DOMAIN_RATES_20260814.md"
    },
    {
-    "commit": "3695e201",
-    "date": "2026-07-26",
-    "file": "corpus/views/ATLAS.md"
+    "anchor": "# THE THEORETICAL LIMIT: MCA-up-to-capacity is DISPROVED, the smooth domain is the reason",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/LIMIT_DOMAIN_RATES_20260814.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "statement": "MCA up to capacity is DISPROVED, and the smooth domain is the mechanism: the unsafe half is proved unconditionally from round 1, and the safe half reduces to a single radius.",
   "status": "PROVED",
@@ -5558,9 +5562,10 @@
     "kind": "bounds",
     "provenance": [
      {
-      "commit": "c3d4df87",
-      "date": "2026-08-03",
-      "file": "corpus/views/ATLAS.md"
+      "anchor": "a constant-weight code in J(n,m) whose nonzero",
+      "commit": "c426586",
+      "date": "2026-09-05",
+      "file": "notes/delsarte_lp.md"
      }
     ],
     "standing": "LIVE",
@@ -5574,12 +5579,13 @@
   "payoff": "the best certified bound the classical toolkit yields, and the reason it stops where Johnson does",
   "provenance": [
    {
-    "commit": "058136ff",
-    "date": "2026-08-03",
-    "file": "corpus/views/ATLAS.md"
+    "anchor": "a constant-weight code in J(n,m) whose nonzero",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/delsarte_lp.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "statement": "The one technique that fires: the fibre IS a constant-weight code, so the packing bound IS its Johnson bound -- and the Delsarte improvement on it is a theorem with exact rational dual witnesses at all 98 cells.",
   "status": "THM",

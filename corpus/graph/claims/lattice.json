@@ -54,12 +54,13 @@
   "payoff": "four named dead ends, and a warning about partial verification",
   "provenance": [
    {
-    "commit": "63c3e02f",
-    "date": "2026-08-03",
-    "file": "corpus/views/ATLAS.md"
+    "anchor": "monoprime saturation is generic",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/R299_sporadics_across_the_places.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "TERMINAL",
   "statement": "Four routes at the accident count close: the resultant route is dead because monoprime saturation is generic, C1.RESIDUE fails on its sparseness clause as the exceptional set densifies, the fixed-m reduction cannot reach the open window, and one local recursion was retracted as CIRCULAR at 37 of 50 cells.",
   "status": "PROVED",
@@ -192,12 +193,13 @@
   "payoff": "the origin of TIV, three hundred rounds before it is named",
   "provenance": [
    {
-    "commit": "bd5a33d9",
-    "date": "2026-08-01",
-    "file": "corpus/views/ATLAS.md"
+    "anchor": "A sporadic solution IS a nonzero short lattice vector",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/CONTEXT_w2_sporadic_sector.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "statement": "A sporadic solution IS a nonzero short lattice vector. That identification is where the entire lattice framing begins, and it is what later becomes the ternary ideal vector.",
   "status": "PROVED",

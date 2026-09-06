@@ -957,9 +957,10 @@
   ],
   "provenance": [
    {
-    "commit": "058136ff",
-    "date": "2026-08-03",
-    "file": "corpus/views/ATLAS.md"
+    "anchor": "a constant-weight code in J(n,m) whose nonzero",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/delsarte_lp.md"
    }
   ],
   "standing": "LIVE",
@@ -976,9 +977,10 @@
   ],
   "provenance": [
    {
-    "commit": "bd5a33d9",
-    "date": "2026-08-01",
-    "file": "corpus/views/ATLAS.md"
+    "anchor": "A sporadic solution IS a nonzero short lattice vector",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/CONTEXT_w2_sporadic_sector.md"
    }
   ],
   "standing": "LIVE",
@@ -994,9 +996,10 @@
   ],
   "provenance": [
    {
-    "commit": "e2648b97",
-    "date": "2026-08-01",
-    "file": "corpus/views/ATLAS.md"
+    "anchor": "gap to capacity gamma = w/n = (1-rho) - delta",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "experiments/prize_claim_envelopes.py"
    }
   ],
   "standing": "LIVE",
@@ -1377,9 +1380,10 @@
   ],
   "provenance": [
    {
-    "commit": "1204ea24",
-    "date": "2026-08-01",
-    "file": "corpus/views/ATLAS.md"
+    "anchor": "The occupancy-1 threshold",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "Proxigap/Domain/FoldRecursion.lean"
    }
   ],
   "standing": "LIVE",

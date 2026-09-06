@@ -994,7 +994,7 @@
 | M.sampler_fixed_field | the sampler's fixed field is Q_2(sqrt -2):  sigma_3 fixes sqrt(-2) = zeta_8 - zeta_8^{-1}, and negates both i and sqrt 2 | DERIV | LIVE | NOTE |
 | M.sign_lives_in_the_ext | sigma_{-1}(x)/x = 1  mod pi  on every graded piece, BECAUSE -1 = 1 in F_2:  the sign exists in NO digit, only in the extensions between digit planes | DERIV | LIVE | NOTE |
 | M.split_dark_equation | E_3^K - E_3^{Kc} = E_2^K * H - E_2^{Kc} * G   mod 4 | DERIV | LIVE | NOTE |
-| M.sporadic_is_a_short_vector | a sporadic solution IS a nonzero short lattice vector | PROVED | LIVE | COMMIT |
+| M.sporadic_is_a_short_vector | a sporadic solution IS a nonzero short lattice vector | PROVED | LIVE | NOTE |
 | M.terminal_spectrum | all remaining characteristic-zero content sits at conductor 256 with mass at most 128 | DERIV | LIVE | NOTE |
 | M.the_one_law | safety(3)  <=>  x_3 != x_0 x_1  mod 4,   for the Witt components of the Teichmuller sum | DERIV | LIVE | NOTE |
 | M.tiv_answer | TIV IS THE GAUGE GROUP OF THE KILL LAYER: the spin word acts on e_3 mod 4 only through the affine term 2L(t), so the complete TIV-invariant is the exit class  [C_0/2]  mod span{N_x} | DERIV | LIVE | NOTE |
@@ -1351,7 +1351,7 @@
 | K.coding.rung2_census_only | X is the rung-2 census ONLY: at rung a there are a-1 conditions, not all odd, and above the ceiling the capacity moves to a larger rung whose census the program has never computed. That is exactly why Johnson, a rung-Theta(n) theorem, is untouched. | PROVED | LIVE | NOTE |
 | K.coding.the_base_constant_broke_its_own_floor | The base constant was bracketed as c in [0.82, H] with the floor 'proved-modulo'. Six rounds later the exact value is c = log2(3)/2 = 0.7925, which is BELOW that floor -- so the floor's modulo did not discharge. Which assumption failed is not stated anywhere. | PROVED | LIVE | NOTE |
 | K.coding.the_census_is_tight_not_a_bound | The crystal is not a bound to be improved: it is an EXACTLY REALISED count, because that many configurations genuinely de-cohere. So no argument can reduce the census, and the entire remaining question is the multiplicative excess over stratum zero. | PROVED | LIVE | NOTE |
-| K.coding.the_fibre_is_a_constant_weight_code | The one technique that fires: the fibre IS a constant-weight code, so the packing bound IS its Johnson bound -- and the Delsarte improvement on it is a theorem with exact rational dual witnesses at all 98 cells. | THM | LIVE | COMMIT |
+| K.coding.the_fibre_is_a_constant_weight_code | The one technique that fires: the fibre IS a constant-weight code, so the packing bound IS its Johnson bound -- and the Delsarte improvement on it is a theorem with exact rational dual witnesses at all 98 cells. | THM | LIVE | NOTE |
 | K.combinatorics.crystal_is_the_littlewood_offord_extremal | Both terminal statements are Littlewood-Offord problems, and the crystal is the Erdos/Sperner extremal: safety IS anticoncentration. The Boolean lattice, the cellular automaton and the Sierpinski curve are one object. | PROVED | LIVE | COMMIT |
 | K.lattice.poisson_calibration_fences_the_evidence | With 3^L vectors and norms in [1, L^{L/2}], the Poisson estimate for the accident count is asymptotically right and LOCALLY MEANINGLESS. Every toy-scale measurement of the dirty side in this programme sits in the failing regime. | PROVED | LIVE | NOTE |
 | K.lattice.residue_is_blocked_for_stated_reasons | The general theorem for the residue is blocked by TWO INDEPENDENT STRUCTURAL OBSTRUCTIONS, not by unfinished effort: the subgroup is p^{1/32} where nontrivial Gauss-sum bounds need about p^{1/4}, and the ternary cube sits below the lattice's smoothing scale. Both say the same thing -- the count is a discrepancy question in exactly the regime where discrepancy is not controlled. | PROVED | LIVE | NOTE |
@@ -1376,10 +1376,10 @@
 | M.crystal_per_involution | one crystal per Mobius involution of mu_n | PROVED | LIVE | COMMIT |
 | M.cube_below_smoothing_scale | the ideal's dual contains Z^L, so lambda_1 <= 1 and the smoothing parameter obeys eta_eps >~ sqrt(ln(1/eps)/pi) ~ 1.3, while the ternary cube's per-coordinate spread is 1 < 1.3 | PROVED | LIVE | NOTE |
 | M.cube_local_max | the cube is a strict local maximum of the dispersion problem, at every temperature | PROVED | LIVE | COMMIT |
-| M.delsarte_dual_witnesses | the Delsarte improvement holds with exact rational dual witnesses at all 98 cells | THM | LIVE | COMMIT |
+| M.delsarte_dual_witnesses | the Delsarte improvement holds with exact rational dual witnesses at all 98 cells | THM | LIVE | NOTE |
 | M.effective_weight_floor | the EFFECTIVE weight floor is w ~ 29, not the AM-GM floor of 16: at L = 128 and log2 p = 256, log2\\|N(v)\\| has mean (L/2) log2(w/e^gamma) and SD ~ 10.5, so 256 sits at +5.1 SD for w = 16 and -0.2 SD for w = 29 | MEASURED | LIVE | NOTE |
 | M.fibre_degeneracy | D: 'both' and 'neither' have the same sum, so the 4 states of an antipodal pair collapse to 3 | PROVED | LIVE | COMMIT |
-| M.fibre_is_constant_weight | the fibre IS a constant-weight code, and the packing bound IS its Johnson bound | PROVED | LIVE | COMMIT |
+| M.fibre_is_constant_weight | the fibre IS a constant-weight code, and the packing bound IS its Johnson bound | PROVED | LIVE | NOTE |
 | M.folded_times_squarefree | splitting T into fully-paired cells P and unpaired points U, \\|T\\| = 2\\|P\\| + \\|U\\|:   E_T(z) = prod_{a in P} (1 - zeta^{2a} z^2) * prod_{u in U} (1 + zeta^u z)   -- A FOLDED PART TIMES A SQUARE-FREE PART | PROVED | LIVE | NOTE |
 | M.graham_sloane_window | Graham-Sloane pins the packing problem to a 3-bit window; the combinatorial route is short by 108.6 bits | PROVED | LIVE | COMMIT |
 | M.instance_density | the base-rank instance has density  128 log2(3) / 256 = 0.79 < 0.9408,  so it is LOW-DENSITY SUBSET SUM, decided by lattice reduction in dimension 128 | PROVED | LIVE | NOTE |
@@ -1395,7 +1395,7 @@
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
-| K.coding.combinatorial_packing_route_is_dead | The whole sphere-packing route is dead and provably so: Graham-Sloane pins it to a 3-bit window, leaving it short by 108.6 bits, and the Delsarte LP and SDP hierarchy add nothing -- level-1 SDP IS Delsarte by Schrijver's identity. | PROVED | TERMINAL | COMMIT |
+| K.coding.combinatorial_packing_route_is_dead | The whole sphere-packing route is dead and provably so: Graham-Sloane pins it to a 3-bit window, leaving it short by 108.6 bits, and the Delsarte LP and SDP hierarchy add nothing -- level-1 SDP IS Delsarte by Schrijver's identity. | PROVED | TERMINAL | NOTE |
 | K.coding.elementary_routes_priced_and_closed | The elementary routes are priced and closed with exact constants: the log-convexity mechanism, the compression lemma, naive symmetrisation, plurality moments at every order, and the naive fibre tower all fail, most by measurement rather than by argument. | PROVED | TERMINAL | COMMIT |
 | K.coding.lossy_keystone_suffices | There are 26.6 bits of slack at the prize instance, so a lossy Keystone suffices. | DERIV | SUPERSEDED | COMMIT |
 | K.coding.margin_17_5_bits | The census margin at the prize instance is 17.5 bits. | DERIV | REFUTED | COMMIT |
@@ -1475,9 +1475,9 @@
 | K.coding.deployed_n_is_above_the_rung2_ceiling | No deployed FRI can be operating at the rung-2 capacity: the antipodal pencil is an exact attack, so the answer point exists only while (n/4) log2(3) <= log2(eps*\\|F\\|) + 1, i.e. n <= 323, and deployments run at n = 2^20. Above the ceiling capacity moves to a larger rung, whose census has never been computed. | PROVED | LIVE | NOTE |
 | K.coding.deployments_already_price_queries_at_capacity | Every high-performance FRI deployment already prices its queries at capacity, so the capacity question is not academic: the ethSTARK absolute-bit calibration passes its own validation gate in the system's own units. | PROVED | LIVE | COMMIT |
 | K.coding.four_claims_retracted_in_one_session | The session retracted four claims, three of them its own: the rho = 1/2 edge 'resolving down' (omitted the rung-multiplicity term), coordinate-section extremality (false at 2 of 6 points, and the evidence had compared against RANDOM sections, never STRUCTURED ones), c = H(mu), and 'the converse is definitively false' -- which is prime-dependent, tracking norm divisibility exactly. | PROVED | LIVE | NOTE |
-| K.coding.infinity_is_exhausted_not_weak | At capacity the archimedean place is exhausted, not weak: Johnson and Elias-Bassalygo extract everything infinity contains, they are theorems at rung Theta(n) while capacity sits at a = 2, and their square root is the price of a degree-2 statistic. Only q remains. | PROVED | LIVE | COMMIT |
+| K.coding.infinity_is_exhausted_not_weak | At capacity the archimedean place is exhausted, not weak: Johnson and Elias-Bassalygo extract everything infinity contains, they are theorems at rung Theta(n) while capacity sits at a = 2, and their square root is the price of a degree-2 statistic. Only q remains. | PROVED | LIVE | NOTE |
 | K.coding.margin_is_a_cliff | A margin of x bits is really a distance in n to a cliff, so any argument proving safety robustly in n is therefore wrong. That is a free correctness test for every candidate proof. | PROVED | LIVE | NOTE |
-| K.coding.mca_up_to_capacity_is_disproved | MCA up to capacity is DISPROVED, and the smooth domain is the mechanism: the unsafe half is proved unconditionally from round 1, and the safe half reduces to a single radius. | PROVED | LIVE | COMMIT |
+| K.coding.mca_up_to_capacity_is_disproved | MCA up to capacity is DISPROVED, and the smooth domain is the mechanism: the unsafe half is proved unconditionally from round 1, and the safe half reduces to a single radius. | PROVED | LIVE | NOTE |
 | K.coding.octave_explains_the_parameters | eps* = 2^-128 over a field below 2^256 is exactly the ratio that makes the undecided band one octave wide, hence exactly one undecided dyadic instance. The parameter choice is explained without reference to any prime. | PROVED | LIVE | NOTE |
 | K.coding.p_as_marked_is_not_p_written | The programme distinguishes [P as marked] -- mechanism proved, assembly verified where computed, statuses honest -- from [P written], a theorem someone can referee line by line. It has retracted seven confident claims precisely at the 'surely the assembly is routine' stage, which is why the fence stays up until the assembly is on paper. | PROVED | LIVE | NOTE |
 | K.coding.problem_collapses_to_one_point | The budget equation collapses the open problem to a single instance, (n, rho) = (256, 1/2): everything below is provably clean, everything above provably unsafe, and rungs cannot buy back a dirty prime because the rung is quadratic and worth ~0.02 bits at the answer point. | DERIV | LIVE | NOTE |
@@ -1528,7 +1528,7 @@
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
-| K.physics.crystallography_reaches_johnson_and_stops | The crystallographic transfer is exact and it terminates at Johnson: crystallography's own upper bound IS the Johnson bound, and its four techniques come back three saturated and one needing an input the domain does not supply. | PROVED | TERMINAL | COMMIT |
+| K.physics.crystallography_reaches_johnson_and_stops | The crystallographic transfer is exact and it terminates at Johnson: crystallography's own upper bound IS the Johnson bound, and its four techniques come back three saturated and one needing an input the domain does not supply. | PROVED | TERMINAL | NOTE |
 
 **Derivation steps**
 
@@ -2561,20 +2561,20 @@
 |---|---|---|---|---|
 | K.cyclotomic.no_finite_place_only_proof_can_exist | The adelic payoff is a PROHIBITION: no proof of the accident bound using only the finite places can exist. That is a barrier on proof shape, not a difficulty. | PROVED | LIVE | COMMIT |
 | K.harith.wall_survives_its_best_published_attack | The wall's truth survives its most credible published attack, by 75 bits, and the resonance-method lead from the literature sweep was retired by measurement. | MEASURED | LIVE | COMMIT |
-| K.lattice.a_sporadic_is_a_short_lattice_vector | A sporadic solution IS a nonzero short lattice vector. That identification is where the entire lattice framing begins, and it is what later becomes the ternary ideal vector. | PROVED | LIVE | COMMIT |
+| K.lattice.a_sporadic_is_a_short_lattice_vector | A sporadic solution IS a nonzero short lattice vector. That identification is where the entire lattice framing begins, and it is what later becomes the ternary ideal vector. | PROVED | LIVE | NOTE |
 | K.method.absence_is_graded_not_binary | The earlier programme graded absence into ten kinds with attested exemplars -- refuted, not-posable, refused at typing, not invoked, not supplied -- so that 'we do not have it' is never one undifferentiated verdict. | PROVED | LIVE | COMMIT |
 | K.method.norm_residue_is_a_naming_collision | 'Norm residue' names three distinct objects here -- the Bloch-Kato norm residue isomorphism, the campaign's C1, and a third -- and they are NOT the same thing. The naming guard exists because the collision was live. | PROVED | LIVE | COMMIT |
-| M.critical_line_occupancy_one | the critical line is OCCUPANCY ONE | PROVED | LIVE | COMMIT |
+| M.critical_line_occupancy_one | the critical line is OCCUPANCY ONE | PROVED | LIVE | NOTE |
 | M.hard_cap | v_0 = pi^2/9, exactly | PROVED | LIVE | COMMIT |
 | M.period_unit | the accident count has an exact Gauss/Ramanujan period-unit formula | PROVED | LIVE | COMMIT |
-| M.sporadic_is_a_short_vector | a sporadic solution IS a nonzero short lattice vector | PROVED | LIVE | COMMIT |
+| M.sporadic_is_a_short_vector | a sporadic solution IS a nonzero short lattice vector | PROVED | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.harith.accident_count_barriers | Four independent routes at the accident count are closed: the almost-periodic route is the trivial bound in disguise, the fourth-moment route is shut, sign coherence has a no-go against a whole class of proofs, and JL/RIP address the wrong axis entirely. | PROVED | TERMINAL | COMMIT |
-| K.harith.four_closures_and_a_circular_retraction | Four routes at the accident count close: the resultant route is dead because monoprime saturation is generic, C1.RESIDUE fails on its sparseness clause as the exceptional set densifies, the fixed-m reduction cannot reach the open window, and one local recursion was retracted as CIRCULAR at 37 of 50 cells. | PROVED | TERMINAL | COMMIT |
+| K.harith.four_closures_and_a_circular_retraction | Four routes at the accident count close: the resultant route is dead because monoprime saturation is generic, C1.RESIDUE fails on its sparseness clause as the exceptional set densifies, the fixed-m reduction cannot reach the open window, and one local recursion was retracted as CIRCULAR at 37 of 50 cells. | PROVED | TERMINAL | NOTE |
 
 **Derivation steps**
 
@@ -2592,7 +2592,7 @@
 | L.gauss_periods_units | FOUND | 2026-08-03 | The period-unit formula exists and is exact (Gauss/Ramanujan), so the count has a closed form rather than an estimate. |
 | L.korobov_power_generator | PARTIAL | 2026-08-03 | The literature addresses the same quantity but at the wrong uniformity for a named prime. |
 
-**Not read yet** — 875 mention(s) of 'arithmetic accident count (harith / the wall)', 'harith' across 224 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 872 mention(s) of 'arithmetic accident count (harith / the wall)', 'harith' across 222 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -3631,7 +3631,7 @@ an arithmetic accident read as a sampling failure: mutual coherence zero and Nyq
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
-| M.sporadic_is_a_short_vector | a sporadic solution IS a nonzero short lattice vector | PROVED | LIVE | COMMIT |
+| M.sporadic_is_a_short_vector | a sporadic solution IS a nonzero short lattice vector | PROVED | LIVE | NOTE |
 
 **Derivation steps**
 
@@ -4485,7 +4485,7 @@ codes whose words all have the same weight; the fibre turns out to be one, which
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
-| K.coding.the_fibre_is_a_constant_weight_code | The one technique that fires: the fibre IS a constant-weight code, so the packing bound IS its Johnson bound -- and the Delsarte improvement on it is a theorem with exact rational dual witnesses at all 98 cells. | THM | LIVE | COMMIT |
+| K.coding.the_fibre_is_a_constant_weight_code | The one technique that fires: the fibre IS a constant-weight code, so the packing bound IS its Johnson bound -- and the Delsarte improvement on it is a theorem with exact rational dual witnesses at all 98 cells. | THM | LIVE | NOTE |
 
 **Derivation steps**
 
@@ -4515,7 +4515,7 @@ one set S on which u and v each agree with a codeword; the strong conclusion a p
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.coding.attack_finished | The attack side is finished: explicit words realise radius (n-kappa-1)/n at every rate, so capacity <= delta* unconditionally for every admissible field. What remains is the safety side at delta*. | PROVED | LIVE | NOTE |
-| K.coding.mca_up_to_capacity_is_disproved | MCA up to capacity is DISPROVED, and the smooth domain is the mechanism: the unsafe half is proved unconditionally from round 1, and the safe half reduces to a single radius. | PROVED | LIVE | COMMIT |
+| K.coding.mca_up_to_capacity_is_disproved | MCA up to capacity is DISPROVED, and the smooth domain is the mechanism: the unsafe half is proved unconditionally from round 1, and the safe half reduces to a single radius. | PROVED | LIVE | NOTE |
 | K.coding.pigeonhole_collapse_machine_checked | The proximity-gap dichotomy is machine-checked: a close set is either everything or exactly the fibre, so the pigeonhole collapse holds without a size condition. | THM | LIVE | COMMIT |
 | K.coding.the_census_is_the_error | The bridge is an EQUALITY, not a bound: rank M(S) = 0 is correlated agreement and rank 1 is exactly one bad challenge, so Bad(L) is the image of S -> gamma_S. Two lines of rank algebra, no smoothness, every pair -- which is what moved the chain from marked to derived. | PROVED | LIVE | NOTE |
 | K.coding.the_protocol_dictionary | Every private term has a standard one: configuration is the error support and its locator, family is the consistent agreement sets, certificate is the FORCED BATCHING COEFFICIENT gamma, image is the bad set of [ABF26] Def 4.3, fibre is gamma's multiplicity, rung is the gap to capacity in coordinates, and cell is a fibre of the FRI fold. | PROVED | LIVE | NOTE |
@@ -4598,7 +4598,7 @@ systematic absences, extinction groups, Wilson statistics, Rietveld refinement -
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
-| K.physics.crystallography_reaches_johnson_and_stops | The crystallographic transfer is exact and it terminates at Johnson: crystallography's own upper bound IS the Johnson bound, and its four techniques come back three saturated and one needing an input the domain does not supply. | PROVED | TERMINAL | COMMIT |
+| K.physics.crystallography_reaches_johnson_and_stops | The crystallographic transfer is exact and it terminates at Johnson: crystallography's own upper bound IS the Johnson bound, and its four techniques come back three saturated and one needing an input the domain does not supply. | PROVED | TERMINAL | NOTE |
 
 **Not read yet** — 163 mention(s) of 'crystallographic method', 'crystallography' across 77 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -4627,15 +4627,15 @@ linear and semidefinite programming bounds on packings in an association scheme;
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
-| K.coding.the_fibre_is_a_constant_weight_code | The one technique that fires: the fibre IS a constant-weight code, so the packing bound IS its Johnson bound -- and the Delsarte improvement on it is a theorem with exact rational dual witnesses at all 98 cells. | THM | LIVE | COMMIT |
+| K.coding.the_fibre_is_a_constant_weight_code | The one technique that fires: the fibre IS a constant-weight code, so the packing bound IS its Johnson bound -- and the Delsarte improvement on it is a theorem with exact rational dual witnesses at all 98 cells. | THM | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
-| K.coding.combinatorial_packing_route_is_dead | The whole sphere-packing route is dead and provably so: Graham-Sloane pins it to a 3-bit window, leaving it short by 108.6 bits, and the Delsarte LP and SDP hierarchy add nothing -- level-1 SDP IS Delsarte by Schrijver's identity. | PROVED | TERMINAL | COMMIT |
+| K.coding.combinatorial_packing_route_is_dead | The whole sphere-packing route is dead and provably so: Graham-Sloane pins it to a 3-bit window, leaving it short by 108.6 bits, and the Delsarte LP and SDP hierarchy add nothing -- level-1 SDP IS Delsarte by Schrijver's identity. | PROVED | TERMINAL | NOTE |
 
-**Not read yet** — 145 mention(s) of 'Delsarte LP / SDP hierarchy', 'delsarte lp', 'delsarte_lp' across 68 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 141 mention(s) of 'Delsarte LP / SDP hierarchy', 'delsarte lp', 'delsarte_lp' across 66 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -4645,12 +4645,12 @@ linear and semidefinite programming bounds on packings in an association scheme;
 | 5 | notes/PRIZE_PROOF_ROUND270_20260818.md |
 | 4 | notes/sos_status_narrowed.md |
 | 4 | SYNTHESIS_TERMINAL_226_272_20260818.md |
-| 3 | notes/delsarte_lp.md |
 | 3 | notes/audit_G0_orbit_correction.md |
 | 3 | notes/RECONCILIATION_with_the_validation_audit.md |
 | 3 | notes/REALITY_ARGUMENT.md |
 | 3 | notes/PRIZE_PROOF_ROUND271_20260818.md |
 | 3 | notes/ORCH_the_spectral_form.md |
+| 3 | experiments/results_r199_lp_push_toward_prize.md |
 
 ## `C.dense_sparse_duality` — the sparse and dense ends
 
@@ -5215,13 +5215,13 @@ Johnson's engine: an inequality on inner products of indicator vectors, referrin
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
-| K.coding.infinity_is_exhausted_not_weak | At capacity the archimedean place is exhausted, not weak: Johnson and Elias-Bassalygo extract everything infinity contains, they are theorems at rung Theta(n) while capacity sits at a = 2, and their square root is the price of a degree-2 statistic. Only q remains. | PROVED | LIVE | COMMIT |
+| K.coding.infinity_is_exhausted_not_weak | At capacity the archimedean place is exhausted, not weak: Johnson and Elias-Bassalygo extract everything infinity contains, they are theorems at rung Theta(n) while capacity sits at a = 2, and their square root is the price of a degree-2 statistic. Only q remains. | PROVED | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
-| K.physics.crystallography_reaches_johnson_and_stops | The crystallographic transfer is exact and it terminates at Johnson: crystallography's own upper bound IS the Johnson bound, and its four techniques come back three saturated and one needing an input the domain does not supply. | PROVED | TERMINAL | COMMIT |
+| K.physics.crystallography_reaches_johnson_and_stops | The crystallographic transfer is exact and it terminates at Johnson: crystallography's own upper bound IS the Johnson bound, and its four techniques come back three saturated and one needing an input the domain does not supply. | PROVED | TERMINAL | NOTE |
 
 **Derivation steps**
 
@@ -6328,7 +6328,7 @@ the line at which each cell is expected to be hit once; it predicts the bad n an
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
-| M.critical_line_occupancy_one | the critical line is OCCUPANCY ONE | PROVED | LIVE | COMMIT |
+| M.critical_line_occupancy_one | the critical line is OCCUPANCY ONE | PROVED | LIVE | NOTE |
 
 **Derivation steps**
 
@@ -7098,7 +7098,7 @@ double counting on agreement-set overlaps; the classical route to list bounds be
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.coding.counting_is_vacuous | Counting agreement sets is vacuous at every rate: no design-theoretic argument can finish, because the double count a list bound needs is false for every constant rate. | PROVED | LIVE | NOTE |
-| K.coding.infinity_is_exhausted_not_weak | At capacity the archimedean place is exhausted, not weak: Johnson and Elias-Bassalygo extract everything infinity contains, they are theorems at rung Theta(n) while capacity sits at a = 2, and their square root is the price of a degree-2 statistic. Only q remains. | PROVED | LIVE | COMMIT |
+| K.coding.infinity_is_exhausted_not_weak | At capacity the archimedean place is exhausted, not weak: Johnson and Elias-Bassalygo extract everything infinity contains, they are theorems at rung Theta(n) while capacity sits at a = 2, and their square root is the price of a degree-2 statistic. Only q remains. | PROVED | LIVE | NOTE |
 | K.coding.second_moment_blind | The second moment is blind at capacity: Johnson bites only because the code forces overlaps below the random baseline, which happens only below radius 1 - sqrt(rho), and capacity is far above it. | PROVED | LIVE | NOTE |
 | K.method.discipline | Method: below the Johnson radius distance beats counting, at capacity only identities do; a claim about a digit must be proved digitally, not by shape; and in an ultrametric only differences inform, so subtract and look for a tie. | DERIV | LIVE | NOTE |
 
@@ -7442,7 +7442,7 @@ reading the census as a packing on the Johnson scheme, with kissing numbers and 
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
-| K.coding.combinatorial_packing_route_is_dead | The whole sphere-packing route is dead and provably so: Graham-Sloane pins it to a 3-bit window, leaving it short by 108.6 bits, and the Delsarte LP and SDP hierarchy add nothing -- level-1 SDP IS Delsarte by Schrijver's identity. | PROVED | TERMINAL | COMMIT |
+| K.coding.combinatorial_packing_route_is_dead | The whole sphere-packing route is dead and provably so: Graham-Sloane pins it to a 3-bit window, leaving it short by 108.6 bits, and the Delsarte LP and SDP hierarchy add nothing -- level-1 SDP IS Delsarte by Schrijver's identity. | PROVED | TERMINAL | NOTE |
 
 **Derivation steps**
 

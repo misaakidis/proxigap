@@ -196,9 +196,10 @@
   "fence": "The identity holds and the CONCLUSION does not: the crystal is NOT aromatic, and no one-body translation-invariant reading survives. Kept so the energy analogy is not re-imported with aromaticity attached.",
   "provenance": [
    {
-    "commit": "2388954d",
-    "date": "2026-08-03",
-    "file": "corpus/views/ATLAS.md"
+    "anchor": "THE EXACT IDENTIFICATION.  For a cyclic polyene the Huckel Hamiltonian is H = alpha I +",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "experiments/huckel_energy_is_the_syndrome.py"
    }
   ],
   "type": "ANALOGY",

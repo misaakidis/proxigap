@@ -1229,7 +1229,7 @@ the critical line is OCCUPANCY ONE
 - holds when: it predicts the bad n and the bad m INDEPENDENTLY, which is what makes it a line rather than a fit
 - regimes: G.smooth
 - verified: harith track
-- `1204ea24` corpus/views/ATLAS.md
+- `c426586` Proxigap/Domain/FoldRecursion.lean
 
 ### `M.crossing_is_odd`
 
@@ -1426,7 +1426,7 @@ the Delsarte improvement holds with exact rational dual witnesses at all 98 cell
 - holds when: certified: exact rational witnesses, not numerical
 - regimes: G.smooth
 - verified: verified at all 98 cells
-- `c3d4df87` corpus/views/ATLAS.md
+- `c426586` experiments/delsarte_dual_certificates.py
 
 ### `M.depth6_dichotomy`
 
@@ -2113,7 +2113,7 @@ the fibre IS a constant-weight code, and the packing bound IS its Johnson bound
 - holds when: the one live technique of the crystallography closure
 - regimes: G.smooth
 - verified: the technique fires
-- `058136ff` corpus/views/ATLAS.md
+- `c426586` notes/delsarte_lp.md
 
 ### `M.field_requirement`
 
@@ -2434,7 +2434,7 @@ gamma = w/n, so w = 2 is the STRONGEST end
 - holds when: a bound at w = 2 gives every gamma, Johnson included
 - regimes: G.general
 - verified: harith track
-- `e2648b97` corpus/views/ATLAS.md
+- `c426586` experiments/prize_claim_envelopes.py
 
 ### `M.gap_level_theorem`
 
@@ -5504,7 +5504,7 @@ a sporadic solution IS a nonzero short lattice vector
 - holds when: in dimensions 16 and 32; the ORIGIN of the whole lattice framing that later becomes TIV
 - regimes: G.smooth
 - verified: harith track
-- `bd5a33d9` corpus/views/ATLAS.md
+- `c426586` notes/CONTEXT_w2_sporadic_sector.md
 
 ### `M.spread_lemma`
 

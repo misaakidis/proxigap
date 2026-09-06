@@ -599,12 +599,13 @@
   "kind": "IDENTITY",
   "provenance": [
    {
-    "commit": "bd5a33d9",
-    "date": "2026-08-01",
-    "file": "corpus/views/ATLAS.md"
+    "anchor": "A sporadic solution IS a nonzero short lattice vector",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/CONTEXT_w2_sporadic_sector.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {

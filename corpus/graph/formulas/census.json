@@ -368,12 +368,13 @@
   "kind": "IDENTITY",
   "provenance": [
    {
-    "commit": "1204ea24",
-    "date": "2026-08-01",
-    "file": "corpus/views/ATLAS.md"
+    "anchor": "The occupancy-1 threshold",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "Proxigap/Domain/FoldRecursion.lean"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {
@@ -548,12 +549,13 @@
   "kind": "INEQUALITY",
   "provenance": [
    {
-    "commit": "c3d4df87",
-    "date": "2026-08-03",
-    "file": "corpus/views/ATLAS.md"
+    "anchor": "SOLUTION certifies an upper bound, whether or not it is optimal.  So a rational dual",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "experiments/delsarte_dual_certificates.py"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "THM",
   "symbols": {
@@ -689,12 +691,13 @@
   "kind": "IDENTITY",
   "provenance": [
    {
-    "commit": "058136ff",
-    "date": "2026-08-03",
-    "file": "corpus/views/ATLAS.md"
+    "anchor": "a constant-weight code in J(n,m) whose nonzero",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/delsarte_lp.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {
