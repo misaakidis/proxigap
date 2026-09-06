@@ -207,6 +207,7 @@ What the chain says to a STARK implementer:
 | **the valuation method** (O026 §149): `ω_{02} = 0 ⟺ 6p_5(c^+) = 5p_3(c^+)(p_2(c^+)+2P)`; valuations `128+v` vs `≥ 129+v` at `(1−ζ)` ⟹ impossible; `(e_0,e_2)` pencil twist-free in char 0; general `(0,j')` a digit-law comparison | proved |
 | **block theorem for every census-bearing word** (O026 §150): direction `Δ`, `\mathrm{row}_i = Σ_λ g(λ)(V_UΔ)_{i+λM}`; `Δ`-block-independent twists invisible; `Δ`-rank `≤ 2·`rank; §§136–149 extend with `V_U ↦ V_UΔ`; all rank-one words at 8193 covered | proved |
 | **the two counts as problems** (O026 §151): attack ⟸ `N_p = \#(𝔭 ∩ \{−2..2\}^{128}) < 2^{74.9}` (knapsack/SIS enumeration, expected `2^{42}`); safety ⟺ `d_2(C_𝒱) > |𝒱| − 2^{127.88}` (generalized Hamming weight, Max-2-Lin); distinctness ★ not needed; both properties of `𝔭` | reformulated; open |
+| **the ring side is a count too** (O026 §152): `(e_0,e_3)` has `≥ 2^{35}` twisted certificates over `ℤ[ζ]`; pair split `e_k(S) = Σ(−1)^ie_i(L)e_{k−2i}(R)`; (L1) for `k=2` closed; monomial incidences = towers of weighted silent records; char-0 safety = (L2) over twists (monomial) / O2ℤ (general) | proved (a)–(c); count open |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row

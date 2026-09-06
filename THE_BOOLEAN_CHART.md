@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The ring side is a count too (O026 §152) `[P]`+`[D]`:** monomial pencils do have twisted certificates over `ℤ[ζ]` — the `(e_0,e_3)` pencil has
+  `≥ 2^{35}` of them from pair parts with a silent second record — so the characteristic-0 theorem bounds a count. A silent record splits along
+  antipodal pairs into a weighted silent record of the labels one conductor down, which classifies the `e_2`-silent sets completely (forced
+  ternary representative of `e_2` of the pair-free part plus any balanced set) and makes every monomial-pencil incidence a tower of weighted
+  silent records. The characteristic-0 safety theorem is (L2) summed over twists for monomial pencils and the O2ℤ conjecture for general
+  cyclotomic pencils. The prize is not proved.
 - **The two counts as problems and as conditions on the prime (O026 §151) `[P]`+`[D]`:** the answer point needs only the weak star at 8192 —
   the prime ideal `𝔭 = (p, ζ_{256} − g)` (a density-½ knapsack/SIS lattice) has fewer than `2^{74.9}` vectors of `ℓ_∞`-norm `≤ 2`, expected `2^{42}`,
   certifiable by a `2^{84}` bounded enumeration and not by any bound — and (IB′) at 8193, which is the second generalized Hamming weight of
