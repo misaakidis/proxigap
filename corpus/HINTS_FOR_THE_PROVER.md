@@ -62,6 +62,17 @@ Its only prime-dependent input is numeral distinctness mod `p`.
 with an admissible prime either satisfies MCA at the answer point or hands over an explicit
 ternary lattice witness. No third outcome.
 
+**The answer point moved on 2026-09-02 — check this before quoting any `δ*`.** O026 §115 shows the
+two-term family `x^{k+M} + εx^{n−j}, x^k` attacks rung 8192, so **the safety half at `δ = 0.49609`
+is false, by one explicit line**, and the answer point's safety statement moves one bracket to
+`a* = 2^{s*}+1 = 8193`, `δ* = 0.49219` (`M.answer_point_corrected`, superseding
+`M.answer_point_general`; `K.coding.the_safety_half_was_a_bracket_too_optimistic`). The attack half
+is untouched. **Nothing says 8193 is safe** — the bracket moved because an attack reached further,
+not because anything was proved safe (`K.coding.8193_is_not_known_safe`), and three-term lines are
+unexamined. The corrected rung **coincides with the Minkowski-certified rung**, so the census and
+the residue now sit on one bracket line (`K.coding.census_and_residue_land_on_one_bracket`) —
+worth explaining.
+
 **The list half is not a second open problem** (`K.coding.the_list_is_not_a_second_open_problem`):
 MCA binds at every rate, so `δ*` is set by MCA and the list follows one condition later.
 **Note the tension** — [BCHKS25] Thm 1.9 says list-decoding bounds are a *prerequisite* past

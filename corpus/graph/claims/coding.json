@@ -69,6 +69,43 @@
   "status": "PROVED",
   "verified_how": "b9a71dd (divided by the floor, not the mean), 38581b6 (off-diagonal circular), 0378066 (own salvage refuted by the run), 8218038 (clustering bound closes against its own direction)"
  },
+ "K.coding.8193_is_not_known_safe": {
+  "concepts": [
+   "C.absence_taxonomy",
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.the_safety_half_was_a_bracket_too_optimistic"
+   },
+   {
+    "kind": "about",
+    "to": "M.answer_point_corrected"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "stops the corrected answer point being read as a new safety result -- the bracket moved because an attack reached further, not because anything was proved safe",
+  "provenance": [
+   {
+    "anchor": "Nothing here says `8193` is safe: the two-term family is one",
+    "commit": "5b58d721",
+    "date": "2026-09-02",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Nothing in the correction says 8193 is SAFE. The two-term family is one family: three-term lines, and lines whose second term is not a monomial, are not examined, and O2 remains open in the corrected form.",
+  "status": "PROVED",
+  "verified_how": "the fence is the note's own, stated where the misreading would happen"
+ },
  "K.coding.T4_holds_for_almost_every_prime": {
   "concepts": [
    "C.markov_prime_counting"
@@ -899,6 +936,43 @@
   "statement": "The capacity transition is a LIST-SIZE transition, not a possibility one -- which is what [KKH26], [DG25] and [CS25] actually prove. And the prize is QUENCHED where the random-code literature is ANNEALED, which is the shortest correct form of the scope argument.",
   "status": "PROVED",
   "verified_how": "[L] read in the information-theory entry, which also flags Shannon as the wrong citation for 'capacity' here"
+ },
+ "K.coding.census_and_residue_land_on_one_bracket": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.answer_point_corrected"
+   },
+   {
+    "kind": "about",
+    "to": "O.TIV"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.delta_star",
+  "payoff": "two obstructions that had been tracked independently turn out to be one line -- which is either a coincidence worth explaining or the mechanism, and either way it is the sharpest structural fact the correction produced",
+  "provenance": [
+   {
+    "anchor": "The two obstructions — the census and the residue — now sit on the same bracket line.",
+    "commit": "5b58d721",
+    "date": "2026-09-02",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The corrected rung coincides with the Minkowski-certified rung for the 256-bit fields: the bracket the two-term line attacks is exactly the bracket whose TIV residue Minkowski could not certify, and the rung it cannot reach is the rung where the residue is already empty. The census and the residue now sit on the same bracket line.",
+  "status": "PROVED",
+  "verified_how": "[P] the two rungs are computed independently and coincide at a' = 2 a*_old - 1 = 8193"
  },
  "K.coding.census_target_is_crystal": {
   "concepts": [
@@ -6442,6 +6516,47 @@
   "statement": "The chain is unconditional throughout and incomplete at the membrane: the statement is information-theoretic by nature, the route is assumption-free BY REPEATED CHOICE (three conditional paths retired), and the binding would be unconditional -- collisions beyond the listed units do not exist, rather than being hard to find.",
   "status": "PROVED",
   "verified_how": "[L] the assumption ledger, with each retired conditional path named and the fence stated in the same note"
+ },
+ "K.coding.the_safety_half_was_a_bracket_too_optimistic": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.two_monomial_witness"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.answer_point_corrected"
+   },
+   {
+    "kind": "about",
+    "to": "M.answer_point_general"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.attack_finished"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "the coordinate staircase alone was not the whole census: the two-term family reaches a bracket the staircase said was safe, and it does so with an explicit line rather than a counting argument",
+  "provenance": [
+   {
+    "anchor": "the safety half at `δ = 0.49609` is false, exhibited by one explicit line.**",
+    "commit": "5b58d721",
+    "date": "2026-09-02",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The safety half at delta = 0.49609 is FALSE, exhibited by one explicit line -- so the answer point's safety statement moves one bracket, from a* = 2^{s*-1}+1 = 4097 to a* = 2^{s*}+1 = 8193. The attack half is untouched; this adds a bracket of new attacks to it.",
+  "status": "PROVED",
+  "verified_how": "[P] the two-term census 2^194.9 at rung 8192 against a 2^128 budget, with the attacking line named explicitly"
  },
  "K.coding.the_sampler_is_blind_to_exactly_the_tiv_line": {
   "concepts": [

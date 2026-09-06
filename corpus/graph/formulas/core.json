@@ -39,6 +39,57 @@
   },
   "verified_how": "three derivations given (linear geometry, tree, spectrum); attack side explicit at every rate"
  },
+ "M.answer_point_corrected": {
+  "area": "core",
+  "canonical": true,
+  "edges": [
+   {
+    "kind": "supersedes",
+    "provenance": [
+     {
+      "anchor": "> **The first rung the two-term family cannot reach is `a^* = 2^{s^*} + 1 = 8193`, `δ^* = 1 − ρ − 8193/n = 0.49219`.**",
+      "commit": "5b58d721",
+      "date": "2026-09-02",
+      "file": "notes/PRIZE_PROOF_O026_20260902.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.answer_point_general",
+    "verified_how": "same law, corrected value of a*: the coordinate staircase alone gave 2^{s*-1}+1, and the two-term family attacks that whole bracket"
+   }
+  ],
+  "expr": "delta* = 1 - rho - a*/n   with   a* = 2^{s*} + 1  =  8193 at n = 2^20,  giving  delta*(1/2) = 0.49219",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "ONE BRACKET BELOW the previously banked a* = 2^{s*-1} + 1 = 4097. The two-term family x^{k+M} + eps x^{n-j}, x^k is pierced by every coset union of mu_M, and at rung 8192 its census is 2^194.9 against a 2^128 budget -- so rung 8192, and hence every rung <= 8192, is ATTACKED, by the explicit line x^{k+4096} - x^{n-4096}. 8193 is the first rung the family cannot reach",
+  "kind": "IDENTITY",
+  "payoff": "moves the safety half's statement by one bracket, and the corrected rung COINCIDES with the Minkowski-certified rung for the 256-bit fields -- the census and the residue now sit on the same bracket line",
+  "provenance": [
+   {
+    "anchor": "> **The first rung the two-term family cannot reach is `a^* = 2^{s^*} + 1 = 8193`, `δ^* = 1 − ρ − 8193/n = 0.49219`.**",
+    "commit": "5b58d721",
+    "date": "2026-09-02",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "delta*": "O.delta_star",
+   "n": {
+    "range": "n = 2^k",
+    "role": "block length"
+   },
+   "rho": {
+    "range": "(0,1)",
+    "role": "rate"
+   },
+   "rung": "O.rung"
+  },
+  "verified_how": "[P] as row algebra for coset unions of mu_M, checked numerically at n = 64; exact [T] at n = 32 (rungs 3-6, all subsets) and n = 64 (coset unions). The prize-scale censuses carry <= 2^20 bits of slack against a 66-bit margin at rung 8192"
+ },
  "M.answer_point_drift": {
   "area": "core",
   "expr": "delta*_t = 1 - rho - 2/n_t",
@@ -94,7 +145,13 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "a* is the rung, and the information accounting fixes it: the lie runs out of bits to pay its conditions at a* - 1 = n/log2|F|. The banked form delta* = (n - kappa - 2)/n is the a* = 2 case, which is n = log2|F| = 256 -- the same law, at the instance the problem collapses to",
+  "holds_when": "a* is the rung, and the information accounting fixes it: the lie runs out of bits to pay its conditions at a* - 1 = n/log2|F|. The banked form delta* = (n - kappa - 2)/n is the a* = 2 case, which is n = log2|F| = 256 -- the same law, at the instance the problem collapses to. SUPERSEDED: within the two-term family's closed form this point is ONE BRACKET TOO OPTIMISTIC and the safety half at delta = 0.49609 is FALSE, exhibited by one explicit line. The ATTACK half is untouched",
+  "killed_by": {
+   "anchor": "the safety half at `δ = 0.49609` is false, exhibited by one explicit line.**",
+   "commit": "5b58d721",
+   "date": "2026-09-02",
+   "file": "notes/PRIZE_PROOF_O026_20260902.md"
+  },
   "kind": "IDENTITY",
   "payoff": "makes the answer point a LAW in n and |F| rather than a number at one instance, which is what a paper has to state",
   "provenance": [
@@ -106,8 +163,9 @@
    }
   ],
   "read_depth": "NOTE",
-  "standing": "LIVE",
+  "standing": "SUPERSEDED",
   "status": "PROVED",
+  "superseded_by": "M.answer_point_corrected",
   "symbols": {
    "delta*": "O.delta_star",
    "n": {

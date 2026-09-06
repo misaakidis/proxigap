@@ -700,25 +700,19 @@
   "canonical": true,
   "edges": [
    {
-    "kind": "implies",
-    "provenance": [
-     {
-      "anchor": "`β(a,n) = β_free(n/2^{⌈log₂a⌉}) + O(1)`",
-      "commit": "d4484d1",
-      "date": "2026-08-25",
-      "file": "SYNTHESIS_SESSION_470_516_20260825.md"
-     }
-    ],
-    "standing": "LIVE",
-    "to": "M.answer_point_general",
-    "verified_how": "the staircase's bracket entry point IS a*, and delta* = 1 - rho - a*/n is read off it"
+    "kind": "about",
+    "to": "M.answer_point_general"
+   },
+   {
+    "kind": "about",
+    "to": "M.answer_point_corrected"
    }
   ],
   "expr": "beta(a,n) = beta_free(n / 2^{ceil(log2 a)}) + O(1) -- CONSTANT ON DYADIC RUNG BRACKETS, halving at edges, dust only at bracket-entry rungs.   Hence a* = 2^{s*-1} + 1  with  s* = ceil(log2(c n / A)),  and  delta* = 1 - rho - a*/n",
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "dust measured at about x3 at rung 3 and identically 0 at rung 4 by overshoot. TWO-SIDEDNESS IS AUTOMATIC: the two sides are the two ends of one stair",
+  "holds_when": "dust measured at about x3 at rung 3 and identically 0 at rung 4 by overshoot. TWO-SIDEDNESS IS AUTOMATIC: the two sides are the two ends of one stair. SCOPE, after O026 s115: the bracket-entry point this staircase gives is the COORDINATE staircase's, a* = 2^{s*-1}+1, and the two-term family reaches one bracket further -- so the staircase supplies the SHAPE of the answer point and no longer fixes its bracket (M.answer_point_corrected)",
   "kind": "EQUATION",
   "payoff": "the answer point in two lines, and two-sidedness for free rather than as a second argument",
   "provenance": [

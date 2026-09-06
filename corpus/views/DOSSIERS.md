@@ -955,12 +955,13 @@
 
 - **of** ['n', 'p'] → a yes/no: does the prime ideal contain a short nonzero ternary vector
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **45 live · 2 closed · 28 step(s) · 0 bridge(s) · 1 review(s) · 3 question(s)**
+- **46 live · 2 closed · 28 step(s) · 0 bridge(s) · 1 review(s) · 3 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.census_and_residue_land_on_one_bracket | The corrected rung coincides with the Minkowski-certified rung for the 256-bit fields: the bracket the two-term line attacks is exactly the bracket whose TIV residue Minkowski could not certify, and the rung it cannot reach is the rung where the residue is already empty. The census and the residue now sit on the same bracket line. | PROVED | LIVE | NOTE |
 | K.coding.olane_tiv_is_not_the_corpus_tiv | The O lane's antipode symmetry is NOT the corpus's TIV. The normative statement puts TIV's seat in the sign word -- the datum quantified over -- while the O lane's object is a symmetry of the shadow; no identification is established. | PROVED | LIVE | NOTE |
 | K.coding.safety3_and_tiv_are_one_integer | Safety(3) and TIV are the same integer read at two primes: safety is a condition on the Witt components at 2, TIV the same object at an odd prime, and the certificate is the per-shape, per-conductor check that p does not divide N(e_3(T)/2). | DERIV | LIVE | NOTE |
 | K.coding.safety_cannot_be_domain_only_for_all_primes | Safety cannot be proved from the domain alone for all primes, and the reason is structural: q is the prime above 2 and every admissible p is odd, so p = 1 mod q -- MODULO THE PLACE WHERE THE ENTIRE DIGITAL MACHINERY LIVES, ALL ADMISSIBLE PRIMES ARE THE SAME ELEMENT. Dirty admissible primes exist, about 2^175 of them. | PROVED | LIVE | NOTE |
@@ -1061,11 +1062,10 @@
 | Q.tiv | Does the prime ideal p of Z[zeta_n] contain a nonzero {0,+-1} vector of weight <= n/4 in the power basis? | removes all characteristic-p dependence from the chain |
 | Q.two_tiv_characterisations | Are the two characterisations of TIV the same object? One says TIV is the GAUGE GROUP of the kill layer with complete invariant the exit class modulo the column span; the other says TIV is the antipode's class in (Z/2h)^x modulo <3>, which is {+-1}. | if they are the same, the gauge freedom has a Galois-theoretic origin and the corpus can carry one object instead of two. If they are not, there are two distinct data both called TIV, which is the collision this registry exists to catch |
 
-**Not read yet** — 534 mention(s) of 'ternary ideal vector question TIV(n, p)', 'TIV' across 113 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 461 mention(s) of 'ternary ideal vector question TIV(n, p)', 'TIV' across 112 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
-| 73 | notes/PRIZE_PROOF_O026_20260902.md |
 | 48 | CHAIN.md |
 | 23 | notes/PRIZE_PROOF_ROUND630_20260828.md |
 | 15 | notes/PRIZE_PROOF_O018_20260901.md |
@@ -1077,6 +1077,7 @@
 | 11 | notes/PRIZE_PROOF_ROUND632_20260828.md |
 | 10 | notes/PRIZE_PROOF_S028_20260830.md |
 | 10 | notes/PRIZE_PROOF_ROUND551_20260827.md |
+| 10 | notes/PRIZE_PROOF_O017_20260901.md |
 
 ## `O.antipodal_deficiency` — the antipodal deficiency D_a(T) (delta at level 1)
 
@@ -1464,14 +1465,16 @@
 - **NOT** a list-decoding radius, and not the Johnson radius: it is the radius at which many bad challenges FORCE correlated agreement
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
 - kin: O.delta_star.LD — separation: the two Grand Challenges have DIFFERENT answers, exactly one rung apart (R142). delta_star here is the MCA/capacity sense; the list-decoding sense is a different, larger radius.
-- **53 live · 1 closed · 15 step(s) · 0 bridge(s) · 7 review(s) · 3 question(s)**
+- **56 live · 2 closed · 15 step(s) · 0 bridge(s) · 7 review(s) · 3 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.8193_is_not_known_safe | Nothing in the correction says 8193 is SAFE. The two-term family is one family: three-term lines, and lines whose second term is not a monomial, are not examined, and O2 remains open in the corrected form. | PROVED | LIVE | NOTE |
 | K.coding.answer_point_has_a_third_named_triple | The answer point is now said to be reached by three independent derivations a THIRD time, with a third set of names: the structured census, the information accounting, and the list threshold. The chain's audit names geometry, arithmetic and dynamics; the digital landing document names linear geometry, tree and spectrum. | PROVED | LIVE | NOTE |
 | K.coding.attack_finished | The attack side is finished: explicit words realise radius (n-kappa-1)/n at every rate, so capacity <= delta* unconditionally for every admissible field. What remains is the safety side at delta*. | PROVED | LIVE | NOTE |
+| K.coding.census_and_residue_land_on_one_bracket | The corrected rung coincides with the Minkowski-certified rung for the 256-bit fields: the bracket the two-term line attacks is exactly the bracket whose TIV residue Minkowski could not certify, and the rung it cannot reach is the rung where the residue is already empty. The census and the residue now sit on the same bracket line. | PROVED | LIVE | NOTE |
 | K.coding.deployed_n_is_above_the_rung2_ceiling | No deployed FRI can be operating at the rung-2 capacity: the antipodal pencil is an exact attack, so the answer point exists only while (n/4) log2(3) <= log2(eps*\\|F\\|) + 1, i.e. n <= 323, and deployments run at n = 2^20. Above the ceiling capacity moves to a larger rung, whose census has never been computed. | PROVED | LIVE | NOTE |
 | K.coding.deployments_already_price_queries_at_capacity | Every high-performance FRI deployment already prices its queries at capacity, so the capacity question is not academic: the ethSTARK absolute-bit calibration passes its own validation gate in the system's own units. | PROVED | LIVE | COMMIT |
 | K.coding.four_claims_retracted_in_one_session | The session retracted four claims, three of them its own: the rho = 1/2 edge 'resolving down' (omitted the rung-multiplicity term), coordinate-section extremality (false at 2 of 6 points, and the evidence had compared against RANDOM sections, never STRUCTURED ones), c = H(mu), and 'the converse is definitively false' -- which is prime-dependent, tracking norm divisibility exactly. | PROVED | LIVE | NOTE |
@@ -1488,6 +1491,7 @@
 | K.coding.the_prize_intends_reading_A | Determined from the source: the prize intends reading A -- a GIVEN field, and 'every code' over it. Not a family statement and not an average over fields. | PROVED | LIVE | COMMIT |
 | K.coding.the_proof_md_is_deliberately_stale | THE_PROOF.md is deliberately stale and says so: it predates the last five chain entries and still carries ten references to the retracted c = H(mu). The literature review found the same staleness independently a day later, from the outside. | PROVED | LIVE | NOTE |
 | K.coding.the_proof_s9_is_behind_the_repository_record | THE_PROOF.md s9 is behind the repository's own record: it states c = H(mu) as closed at R519, while a later commit records c = log2(3)/2 with the H(mu) form retracted. Flagged by the review, not touched. | PROVED | LIVE | NOTE |
+| K.coding.the_safety_half_was_a_bracket_too_optimistic | The safety half at delta = 0.49609 is FALSE, exhibited by one explicit line -- so the answer point's safety statement moves one bracket, from a* = 2^{s*-1}+1 = 4097 to a* = 2^{s*}+1 = 8193. The attack half is untouched; this adds a bracket of new attacks to it. | PROVED | LIVE | NOTE |
 | K.coding.the_two_challenges_are_different_questions | The two Grand Challenges have different answers, exactly one rung apart. The list threshold is strictly larger than the MCA capacity, so a bound proved for one does not transfer to the other. | PROVED | LIVE | COMMIT |
 | K.coding.the_two_refutations_fail_differently | The two refutations fail for entirely different reasons: [DG25] Thm 4.14 is a covering argument using nothing about RS beyond MDS-ness, so it holds for EVERY MDS code and its s5 must force k and the shortfall to Omega(n); [KKH26]'s failure is genuinely structural. A degenerate-parameter failure and a structural failure, refuting the same statement. | PROVED | LIVE | NOTE |
 | K.coding.three_generations_of_the_conjecture | Three generations of the same conjecture, the first two disclaimed in print by their own proposers: [Hab22] s3.6 on Conjecture 8.4 ('stated isolated from any general conjectured properties on Reed-Solomon codes'), [DG25] s5 on its own amendment ('our confidence ... is rather low'), and [CGHLL26] Conjecture 1 -- the first with a stated mechanism and a calibration. | PROVED | LIVE | NOTE |
@@ -1501,8 +1505,8 @@
 | K.method.the_rules_that_worked | Four working rules are recorded as having produced the mechanisms: identities never estimates; prove at the edge and telescope; when something looks ugly the elementary explanation exists at the horizon; falsify eagerly. Every dead end in the session became the next round's mechanism. | PROVED | LIVE | NOTE |
 | K.programme.state | The attack side is finished and unconditional at every rate; the safety side is reduced to a domain-only characteristic-zero count and one NP lattice question. Nothing else is open, and the prize is not proved. | DERIV | LIVE | NOTE |
 | M.answer_point | delta* = (n - kappa - 2)/n | PROVED | LIVE | NOTE |
+| M.answer_point_corrected | delta* = 1 - rho - a*/n   with   a* = 2^{s*} + 1  =  8193 at n = 2^20,  giving  delta*(1/2) = 0.49219 | PROVED | LIVE | NOTE |
 | M.answer_point_drift | delta*_t = 1 - rho - 2/n_t | PROVED | LIVE | NOTE |
-| M.answer_point_general | delta* = 1 - rho - a*/n   with   a* - 1 = n / log2\\|F\\|;   a* = 4097 at n = 2^20, giving delta*(1/2) = 0.496093, delta*(1/4) = 0.746093, delta*(1/8) = 0.871093 | PROVED | LIVE | NOTE |
 | M.arc_gap | proximity gaps on the smooth domain are arc geometry, with a sharp gap at the optimal constant | PROVED | LIVE | COMMIT |
 | M.budget | Q >= E + (n/2)H(delta) - (1/2)log2(pi n delta(1-delta)) + log2(1 + N_0(p)) | PROVED | LIVE | NOTE |
 | M.ca_fails_by_degree_count | any codeword agrees with f_1 = x^k on at most k points (a nonzero polynomial of degree k has <= k roots),  and  k = rho n < kappa + a* - 1,  so there is NO correlated agreement at the radius | PROVED | LIVE | NOTE |
@@ -1529,6 +1533,7 @@
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.physics.crystallography_reaches_johnson_and_stops | The crystallographic transfer is exact and it terminates at Johnson: crystallography's own upper bound IS the Johnson bound, and its four techniques come back three saturated and one needing an input the domain does not supply. | PROVED | TERMINAL | NOTE |
+| M.answer_point_general | delta* = 1 - rho - a*/n   with   a* - 1 = n / log2\\|F\\|;   a* = 4097 at n = 2^20, giving delta*(1/2) = 0.496093, delta*(1/4) = 0.746093, delta*(1/8) = 0.871093 | PROVED | SUPERSEDED | NOTE |
 
 **Derivation steps**
 
@@ -2905,7 +2910,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 
 - **of** ['s', 'kappa'] → an integer, a = s - kappa
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **29 live · 2 closed · 11 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
+- **29 live · 3 closed · 11 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
 
 **Live**
 
@@ -2919,7 +2924,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | K.coding.rung_is_the_height_of_cell_closure | The rung ladder IS the ultrametric tree: the rung is the height of cell-closure and equally the sparsity depth of the syndrome subspace, and the list problem needs one level deeper than MCA. | PROVED | LIVE | COMMIT |
 | K.coding.the_capacity_equation_has_a_quantization_threshold | The capacity equation is FALSE at rung 3's deep pencil, by a measured factor of about 2.8, and EXACT ON THE NOSE from rung 4 up. That is a measured quantization threshold, not a small-size artefact -- the slack law later predicted the rung-6 emptiness independently. | MEASURED | LIVE | NOTE |
 | K.coding.the_kill_is_a_rate_half_phenomenon | The digital theorem's even-j kill fires only when n(1-rho) is a power of two, i.e. rho in {1/2, 3/4, 7/8, ...}. On the prize menu {1/2, 1/4, 1/8, 1/16} ONLY rho = 1/2 qualifies -- so the kill is a rate-1/2 phenomenon parametrically, not by accident of the instance. | PROVED | LIVE | NOTE |
-| M.answer_point_general | delta* = 1 - rho - a*/n   with   a* - 1 = n / log2\\|F\\|;   a* = 4097 at n = 2^20, giving delta*(1/2) = 0.496093, delta*(1/4) = 0.746093, delta*(1/8) = 0.871093 | PROVED | LIVE | NOTE |
+| M.answer_point_corrected | delta* = 1 - rho - a*/n   with   a* = 2^{s*} + 1  =  8193 at n = 2^20,  giving  delta*(1/2) = 0.49219 | PROVED | LIVE | NOTE |
 | M.answer_point_rung | delta* <=> s = kappa + 2 <=> rung a = 2 | PROVED | LIVE | NOTE |
 | M.bellman_seam | building and verifying are VALUE ITERATION FROM THE TWO ENDS OF ONE BELLMAN EQUATION on the pair's joint tree: the builder matches inside the smallest subtrees and promotes excess upward, the verifier peels digits shallow-to-deep | PROVED | LIVE | NOTE |
 | M.elias_edge | rung 1 IS the Elias edge | PROVED | LIVE | COMMIT |
@@ -2945,6 +2950,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| M.answer_point_general | delta* = 1 - rho - a*/n   with   a* - 1 = n / log2\\|F\\|;   a* = 4097 at n = 2^20, giving delta*(1/2) = 0.496093, delta*(1/4) = 0.746093, delta*(1/8) = 0.871093 | PROVED | SUPERSEDED | NOTE |
 | M.bad_le_family | Bad <= F  (the fibre is at least 1, and the grain factor is a bonus), so safety at rung a holds whenever the telescoped base family fits A - O(log^2 n) | DERIV | REFUTED | NOTE |
 | M.scheduled_margin_rung_squared | on the scheduled family the Johnson margin is exactly the rung squared per cell | DERIV | REFUTED | COMMIT |
 
@@ -2970,12 +2976,11 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 |---|---|---|
 | Q.K1_kernel_law | K1, the kernel law: is every kernel vector a symmetry -- rank = 2t - 1 - #(independent local symmetries), each deficiency re-embedding the configuration one stratum deeper, so that the excess telescopes? | half the budget, and with the fibre law the whole of it. Classically this is PROUHET RIGIDITY on 2-power domains, with ties as Prouhet-Tarry-Escott pairs |
 
-**Not read yet** — 5313 mention(s) of 'rung a', 'rung' across 843 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 5134 mention(s) of 'rung a', 'rung' across 842 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 543 | experiments/rung2_n16_output.txt |
-| 179 | notes/PRIZE_PROOF_O026_20260902.md |
 | 150 | Proxigap/Domain/ROUTES.md |
 | 60 | CHAIN_PAPER.md |
 | 57 | session_log_R168_R171.txt |
@@ -2986,6 +2991,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | 37 | SHAPES_OF_THE_PRIZE.md |
 | 36 | GEOMETRIC_PRIZE.md |
 | 32 | notes/ORCH_the_rung_ladder.md |
+| 31 | notes/descent_certificate_roadmap.md |
 
 ## `O.safety` — safety(j) — the safety half of the prize
 
@@ -3546,12 +3552,13 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 
 ten graded ways a thing can be missing -- refuted, not-posable, refused at typing, not invoked, not supplied -- each with attested exemplars, so 'we do not have it' is never one undifferentiated verdict
 
-- **26 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **27 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.8193_is_not_known_safe | Nothing in the correction says 8193 is SAFE. The two-term family is one family: three-term lines, and lines whose second term is not a monomial, are not examined, and O2 remains open in the corrected form. | PROVED | LIVE | NOTE |
 | K.coding.a_vacuous_kill_is_worse_than_none | If the even-split law holds then the minority count is never odd, so the whole odd half of the minority-count induction is empty and a banked kill becomes true but VACUOUS. The law halves a quantifier and re-prices a kill; it does not move the frontier. | DERIV | LIVE | NOTE |
 | K.coding.certificate_blindness_is_correct | The certificate's blindness within an isometry orbit is correct, not a gap: darkness is constant on orbits, so a certificate need not distinguish within one. (ONE OCTAVE) has no known blind spot that matters. | DERIV | LIVE | NOTE |
 | K.coding.every_domain_axiom_is_load_bearing | Each domain axiom breaks a NAMED step if dropped -- the sparse domain, the 2-power size, and the rate relation -- so the hypotheses are load-bearing individually rather than as a package. | DERIV | LIVE | NOTE |
@@ -4231,12 +4238,14 @@ an exhaustive census is evidence for a conjecture only up to the mass it can hol
 
 the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box
 
-- **22 live · 1 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **24 live · 1 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.8193_is_not_known_safe | Nothing in the correction says 8193 is SAFE. The two-term family is one family: three-term lines, and lines whose second term is not a monomial, are not examined, and O2 remains open in the corrected form. | PROVED | LIVE | NOTE |
+| K.coding.census_and_residue_land_on_one_bracket | The corrected rung coincides with the Minkowski-certified rung for the 256-bit fields: the bracket the two-term line attacks is exactly the bracket whose TIV residue Minkowski could not certify, and the rung it cannot reach is the rung where the residue is already empty. The census and the residue now sit on the same bracket line. | PROVED | LIVE | NOTE |
 | K.coding.no_depth_bound_can_work | No depth-based bound on the census can work: the certificate carries ZERO q-depth on every alive pencil at the answer point. The product formula bounds how deep a bounded object can be and therefore says nothing here, and the archimedean route is vacuous for its own reason -- the Newton polygon constrains the CONDITIONS, never the OUTPUT. | PROVED | LIVE | NOTE |
 | K.coding.prime_choice_route_at_3_is_closed | The prime-choice route at 3 is closed: it had been the one route to safety(3) with no strata, and the refutation of the 3-adic unit law shuts it at 3 and, by sigma_{-1}, at its conjugate too. Safety(3) itself is untouched -- both witnesses have e_3 nonzero. | PROVED | LIVE | NOTE |
 | K.coding.safety3_and_tiv_are_one_integer | Safety(3) and TIV are the same integer read at two primes: safety is a condition on the Witt components at 2, TIV the same object at an odd prime, and the certificate is the per-shape, per-conductor check that p does not divide N(e_3(T)/2). | DERIV | LIVE | NOTE |
@@ -6953,7 +6962,7 @@ the physical reading: paucity of resonant triples for free particles with quadra
 
 keeping retractions as a numbered standing list rather than as edits, so the count of what was withdrawn is itself visible
 
-- **41 live · 3 closed · 0 step(s) · 0 bridge(s) · 1 review(s) · 0 question(s)**
+- **42 live · 3 closed · 0 step(s) · 0 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
@@ -6985,6 +6994,7 @@ keeping retractions as a numbered standing list rather than as edits, so the cou
 | K.coding.the_node_system_has_seven_derivations | The parity pincer is the node system read at the kill digit -- the SEVENTH independent derivation of that system, owned as a duplicate with the canonical form named rather than banked as new. | PROVED | LIVE | NOTE |
 | K.coding.the_proof_md_is_deliberately_stale | THE_PROOF.md is deliberately stale and says so: it predates the last five chain entries and still carries ten references to the retracted c = H(mu). The literature review found the same staleness independently a day later, from the outside. | PROVED | LIVE | NOTE |
 | K.coding.the_proof_s9_is_behind_the_repository_record | THE_PROOF.md s9 is behind the repository's own record: it states c = H(mu) as closed at R519, while a later commit records c = log2(3)/2 with the H(mu) form retracted. Flagged by the review, not touched. | PROVED | LIVE | NOTE |
+| K.coding.the_safety_half_was_a_bracket_too_optimistic | The safety half at delta = 0.49609 is FALSE, exhibited by one explicit line -- so the answer point's safety statement moves one bracket, from a* = 2^{s*-1}+1 = 4097 to a* = 2^{s*}+1 = 8193. The attack half is untouched; this adds a bracket of new attacks to it. | PROVED | LIVE | NOTE |
 | K.coding.the_upset_counts_were_a_mod2_shadow | A precision correction, owned: the Lucas coordinates were phrased as up-set counts, which is the mod-2 shadow of the integral statement. Over Z they are the binomial Mahler moments, and the extra structure is what separates the phase plane from the kill plane. | DERIV | LIVE | NOTE |
 | K.coding.the_witness_is_an_extension_after_all | Completion-by-appending was FALSIFIED symbolically -- off the circle by exactly the augmentation -- and then partially resurrected: at 100 percent containment the witness IS an extension, the resolution being d-parity. On live pencils the gap propagates down and appending degenerates. | MEASURED | LIVE | NOTE |
 | K.coding.three_convention_hazards | Three conventions have each produced a documented bug -- the wrap sign (twice), level orientation, and transform direction -- so the normative document fixes all three and BANS the word 'horizon', which had been used in at least four incompatible senses. | PROVED | LIVE | NOTE |
@@ -7910,7 +7920,7 @@ the operative budget is IMAGE-level, not family-level: the family excess grows a
 
 the field's shared counterexample template: two monomials whose exponent gap is the fold or coset size, with the certificate read off the first non-leading coefficient of a vanishing polynomial. Six constructions share it; only the arithmetic input differs
 
-- **3 live · 0 closed · 0 step(s) · 0 bridge(s) · 3 review(s) · 0 question(s)**
+- **4 live · 0 closed · 0 step(s) · 0 bridge(s) · 3 review(s) · 0 question(s)**
 
 **Live**
 
@@ -7918,6 +7928,7 @@ the field's shared counterexample template: two monomials whose exponent gap is 
 |---|---|---|---|---|
 | K.coding.gyxk26_perturbs_the_code_and_that_is_the_opening | [GYXK26] proves a lower bound for a code C' that differs from C in at most one evaluation point, so it does not bound the prize's code and does not claim to. That single-point perturbation is also the OPPORTUNITY: a version whose perturbation stays inside the smooth-domain family would run the converse where it matters. | PROVED | LIVE | NOTE |
 | K.coding.the_attack_is_two_monomials | The attack half is a three-paragraph construction: two monomials, the numerals as challenges, the spread sets as witnesses. Its only prime-dependent input is numeral distinctness mod p -- elementary on the radix family, and the open item otherwise. | PROVED | LIVE | NOTE |
+| K.coding.the_safety_half_was_a_bracket_too_optimistic | The safety half at delta = 0.49609 is FALSE, exhibited by one explicit line -- so the answer point's safety statement moves one bracket, from a* = 2^{s*-1}+1 = 4097 to a* = 2^{s*}+1 = 8193. The attack half is untouched; this adds a bracket of new attacks to it. | PROVED | LIVE | NOTE |
 | K.coding.two_monomial_witness_is_the_field_template | The two-monomial witness pair is the field's template, not any one paper's: six constructions share it -- [BCHKS25] s5 and s7, [KKH26] s2 and s3, [ABF26] Cor C.7, and R524. Always two monomials whose exponent gap is the fold or coset size, with the certificate read off the first non-leading coefficient of a vanishing polynomial; only the arithmetic input differs. | PROVED | LIVE | NOTE |
 
 **Literature**

@@ -272,6 +272,17 @@ delta* = (n - kappa - 2)/n
   - [M.critical_line_occupancy_one] via C.occupancy
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.answer_point_corrected`
+
+```
+delta* = 1 - rho - a*/n   with   a* = 2^{s*} + 1  =  8193 at n = 2^20,  giving  delta*(1/2) = 0.49219
+```
+- IDENTITY, PROVED
+- holds when: ONE BRACKET BELOW the previously banked a* = 2^{s*-1} + 1 = 4097. The two-term family x^{k+M} + eps x^{n-j}, x^k is pierced by every coset union of mu_M, and at rung 8192 its census is 2^194.9 against a 2^128 budget -- so rung 8192, and hence every rung <= 8192, is ATTACKED, by the explicit line x^{k+4096} - x^{n-4096}. 8193 is the first rung the family cannot reach
+- regimes: G.smooth
+- verified: [P] as row algebra for coset unions of mu_M, checked numerically at n = 64; exact [T] at n = 32 (rungs 3-6, all subsets) and n = 64 (coset unions). The prize-scale censuses carry <= 2^20 bits of slack against a 66-bit margin at rung 8192
+- `5b58d721` notes/PRIZE_PROOF_O026_20260902.md
+
 ### `M.answer_point_drift`
 
 ```
@@ -283,13 +294,13 @@ delta*_t = 1 - rho - 2/n_t
 - verified: E1 binds at the smallest level, E2-E4 at the largest
 - `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
 
-### `M.answer_point_general`
+### `M.answer_point_general` — **SUPERSEDED**
 
 ```
 delta* = 1 - rho - a*/n   with   a* - 1 = n / log2|F|;   a* = 4097 at n = 2^20, giving delta*(1/2) = 0.496093, delta*(1/4) = 0.746093, delta*(1/8) = 0.871093
 ```
 - IDENTITY, PROVED
-- holds when: a* is the rung, and the information accounting fixes it: the lie runs out of bits to pay its conditions at a* - 1 = n/log2|F|. The banked form delta* = (n - kappa - 2)/n is the a* = 2 case, which is n = log2|F| = 256 -- the same law, at the instance the problem collapses to
+- holds when: a* is the rung, and the information accounting fixes it: the lie runs out of bits to pay its conditions at a* - 1 = n/log2|F|. The banked form delta* = (n - kappa - 2)/n is the a* = 2 case, which is n = log2|F| = 256 -- the same law, at the instance the problem collapses to. SUPERSEDED: within the two-term family's closed form this point is ONE BRACKET TOO OPTIMISTIC and the safety half at delta = 0.49609 is FALSE, exhibited by one explicit line. The ATTACK half is untouched
 - regimes: G.smooth
 - verified: [P] reached by three independent derivations that agree -- the structured census, the information accounting, and the list threshold
 - `988838d` SYNTHESIS_SESSION_517_536_20260825.md
@@ -5560,7 +5571,7 @@ the state is a STABILIZER state by explicit tableau:  generators i^{-q(a) - 2<rh
 beta(a,n) = beta_free(n / 2^{ceil(log2 a)}) + O(1) -- CONSTANT ON DYADIC RUNG BRACKETS, halving at edges, dust only at bracket-entry rungs.   Hence a* = 2^{s*-1} + 1  with  s* = ceil(log2(c n / A)),  and  delta* = 1 - rho - a*/n
 ```
 - EQUATION, PROVED
-- holds when: dust measured at about x3 at rung 3 and identically 0 at rung 4 by overshoot. TWO-SIDEDNESS IS AUTOMATIC: the two sides are the two ends of one stair
+- holds when: dust measured at about x3 at rung 3 and identically 0 at rung 4 by overshoot. TWO-SIDEDNESS IS AUTOMATIC: the two sides are the two ends of one stair. SCOPE, after O026 s115: the bracket-entry point this staircase gives is the COORDINATE staircase's, a* = 2^{s*-1}+1, and the two-term family reaches one bracket further -- so the staircase supplies the SHAPE of the answer point and no longer fixes its bracket (M.answer_point_corrected)
 - regimes: G.smooth
 - verified: [P] R516, given the marked residues; the bracket structure is measured at rungs 3 and 4
 - `d4484d1` SYNTHESIS_SESSION_470_516_20260825.md
