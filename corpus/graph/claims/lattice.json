@@ -283,16 +283,17 @@
   "payoff": "a concrete, checkable condition on a deployed curve",
   "provenance": [
    {
+    "anchor": "**N₀(r) ≤ 3** — safe iff its ideal admits at most three ternary accidents; clears by 0.23 bits at 3, fails at 4.",
     "commit": "d98f1006",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "statement": "BLS12-381 is safe at (256, 1/2) iff its ideal admits at most three ternary accidents: it clears by 0.23 bits at N_0 = 3 and fails at 4. This is what a kernel certificate should target.",
   "status": "DERIV",
-  "verified_how": "254.857 - 128 - 124.63 = 2.227, so 1 + N_0 <= 4.68"
+  "verified_how": "[P] arithmetic against the deployed scalar field: log2 r = 254.857, and 254.857 - 128 - 124.63 = 2.227, so 1 + N_0 <= 4.68. A concrete checkable statement about a real deployed field, and what the kernel certificate should be run against"
  },
  "K.lattice.cleanness_is_single_level": {
   "concepts": [
@@ -327,16 +328,17 @@
   "payoff": "confines all characteristic-p risk to one level",
   "provenance": [
    {
+    "anchor": "> ### E1 is the only requirement that binds at the *bottom*. Everything else binds at the top, because n_t halves. That asymmetry is the structure of the whole answer.",
     "commit": "a1a8503c",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND423_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "statement": "Cleanness is a single-level problem: the weight floor strengthens as the tower descends, so fold once and the prime stops mattering. Only the top level n_t = 256 is open.",
   "status": "PROVED",
-  "verified_how": "a floor computation, not a heuristic"
+  "verified_how": "[P] THEOREM 1 of the round: the weight floor strengthens down the tower and the arithmetic condition is discharged at every level below the top, so only n_0 is open"
  },
  "K.lattice.dichotomy_theorem": {
   "concepts": [

@@ -45,16 +45,18 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "down the FRI tower the RATE IS INVARIANT while n_t halves, so the answer point drifts and exactly one requirement binds at the bottom",
+  "holds_when": "down the FRI tower the RATE IS INVARIANT while n_t halves, so the answer point drifts DOWNWARD. Round t's MCA instance lives on level t+1, so rounds 0..r-1 invoke levels 1..r",
   "kind": "IDENTITY",
+  "payoff": "the rung is the only one of the five requirements that binds at the BOTTOM of the tower; every other binds at the top",
   "provenance": [
    {
+    "anchor": "Consequently the answer point drifts: **δ*_t = 1 − ρ − 2/n_t**, *decreasing* down the tower.",
     "commit": "a1a8503c",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND423_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {
@@ -390,16 +392,18 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "ABF26 Lemma 6.10; Remark 6.7 insists on MUTUAL correlated agreement. The fold is literally the line u + gamma v",
+  "holds_when": "the per-round error of [ABF26] Lemma 6.10, summed over r rounds with (1-delta)^s for s queries. Remark 6.7 is explicit that MUTUAL correlated agreement is required -- plain CA does not suffice, which is what makes the MCA challenge the load-bearing one for FRI",
   "kind": "IDENTITY",
+  "payoff": "the exact place a proximity theorem is cashed into protocol soundness, with the round-accumulation tax visible",
   "provenance": [
    {
+    "anchor": "> ### ε_FRI ≤ Σ_{t=1..r} [ ε_mca(𝒞_t, δ) + |Λ(𝒞_t^{≡2}, δ)|/|𝔽| ] + (1 − δ)^s",
     "commit": "a1a8503c",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND423_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {

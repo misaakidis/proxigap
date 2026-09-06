@@ -1531,6 +1531,46 @@
   "status": "PROVED",
   "verified_how": "harness experiments/o026bm_fourier_density.py; the two lift families are the h = 32 census one octave up"
  },
+ "K.coding.deployed_n_is_above_the_rung2_ceiling": {
+  "concepts": [
+   "C.exposure_tier"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.deployments_already_price_queries_at_capacity"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.johnson_is_untouched_by_the_parametric_system"
+   },
+   {
+    "kind": "about",
+    "to": "M.four_ceilings"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.delta_star",
+  "payoff": "sets against the benchmark finding that deployments already PRICE their queries at capacity: they price a rung-2 capacity that provably does not exist at their parameters, and what replaces it is uncomputed",
+  "provenance": [
+   {
+    "anchor": "no deployed FRI (`n = 2^20`) can be operating at capacity",
+    "commit": "a1a8503c",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND423_20260820.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "No deployed FRI can be operating at the rung-2 capacity: the antipodal pencil is an exact attack, so the answer point exists only while (n/4) log2(3) <= log2(eps*|F|) + 1, i.e. n <= 323, and deployments run at n = 2^20. Above the ceiling capacity moves to a larger rung, whose census has never been computed.",
+  "status": "PROVED",
+  "verified_how": "[P] from the exact antipodal count, which is an attack and not an estimate"
+ },
  "K.coding.deployments_already_price_queries_at_capacity": {
   "concepts": [],
   "domains": [
@@ -2735,6 +2775,43 @@
   "status": "PROVED",
   "verified_how": "[L] status checked at the source; the arXiv identifier 404s"
  },
+ "K.coding.johnson_is_untouched_by_the_parametric_system": {
+  "concepts": [
+   "C.absence_taxonomy",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.rung2_census_only"
+   },
+   {
+    "kind": "about",
+    "to": "M.johnson_nonvacuous"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.rung",
+  "payoff": "fences the whole parametric system against the misreading it most invites -- that it says something about Johnson. It does not, and the note says so where the misuse would happen",
+  "provenance": [
+   {
+    "anchor": "which is exactly why Johnson (a rung-Θ(n) theorem) is untouched by these equations.",
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Above the ceiling the answer point simply does not exist and capacity moves to a LARGER RUNG, whose census this programme has never computed. Nothing in the parametric system predicts capacity at rung much greater than 2 -- which is exactly why Johnson, a rung-Theta(n) theorem, is untouched by these equations.",
+  "status": "PROVED",
+  "verified_how": "[P] the scope is stated with the reason: X counts cell-closed configurations, which is a rung-2 statement"
+ },
  "K.coding.kernel_window_names_two_objects": {
   "concepts": [
    "C.naming_guard",
@@ -3072,6 +3149,43 @@
   "verified_how": "the 1-14 synthesis; R88 later confirms the conditioned form is the same object",
   "why_closed": "TRUE and exactly criterioned. Closed in both forms, so it does not need re-deriving; cite the criterion rather than re-running the method."
  },
+ "K.coding.more_soundness_is_easier": {
+  "concepts": [
+   "C.invisibility_budget",
+   "C.entropy_census"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.octave"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.octave_explains_the_parameters"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.eps_star",
+  "payoff": "weakening eps* is what CREATES the open problem -- so the prize's difficulty is a property of its chosen parameters and not of the question, which is the single most counter-intuitive fact in the parametric system",
+  "provenance": [
+   {
+    "anchor": "**At E ≳ 191 bits over a 255-bit field the capacity question is decided for every domain size, with no arithmetic input.** Weakening ε* is what creates the open problem.",
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Demanding MORE security makes the capacity question EASIER, not harder: it shrinks the allowance, shrinks n_max, and pushes the whole capacity regime below n_clean, where the weight floor makes cleanness unconditional. At E of about 191 bits over a 255-bit field the question is decided for every domain size with no arithmetic input.",
+  "status": "PROVED",
+  "verified_how": "[P] the band is empty when n_max <= n_clean, i.e. A <= 2H(1-rho)Q/log2 Q; the 191-bit figure is that inequality at H = 1, Q ~ 255"
+ },
  "K.coding.no_depth_bound_can_work": {
   "concepts": [
    "C.absence_taxonomy",
@@ -3347,16 +3461,17 @@
   "payoff": "explains why the prize's parameters are what they are",
   "provenance": [
    {
+    "anchor": "exactly one undecided dyadic instance.** The prize's parameters are, in this sense, the unique choice that leaves precisely one open case.",
     "commit": "36d27bc7",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "statement": "eps* = 2^-128 over a field below 2^256 is exactly the ratio that makes the undecided band one octave wide, hence exactly one undecided dyadic instance. The parameter choice is explained without reference to any prime.",
   "status": "PROVED",
-  "verified_how": "derived from the octave ratio"
+  "verified_how": "[P] solving n_max/n_clean = 2 for A/Q gives A/Q = 4H/log2 Q, i.e. E ~ Q/2 at H = 1 and Q ~ 255 -- which is eps* = 2^-128 over a field below 2^256, the prize's own parameters"
  },
  "K.coding.olane_tiv_is_not_the_corpus_tiv": {
   "concepts": [
@@ -3757,16 +3872,17 @@
   "payoff": "reduces an open problem to one decidable instance",
   "provenance": [
    {
+    "anchor": "> ### **(n, ρ) = (256, 1/2).**",
     "commit": "d98f1006",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "statement": "The budget equation collapses the open problem to a single instance, (n, rho) = (256, 1/2): everything below is provably clean, everything above provably unsafe, and rungs cannot buy back a dirty prime because the rung is quadratic and worth ~0.02 bits at the answer point.",
   "status": "DERIV",
-  "verified_how": "from the ceilings and the octave theorem"
+  "verified_how": "[P] evaluated across the whole rate menu: n = 256 is the answer-point ceiling at EVERY rate and n = 512 exceeds n_max at all four, hence is provably unsafe throughout. The margins at n = 256 run 2.85, 25.2, 58 and 82.9 bits at rho = 1/2, 1/4, 1/8, 1/16 -- so RATE 1/2 IS THE ONLY HARD RATE and cleanness only matters there"
  },
  "K.coding.prony_rank_conjecture_refuted": {
   "concepts": [],
@@ -4000,16 +4116,17 @@
   "payoff": "stops the census equations being applied outside rung 2",
   "provenance": [
    {
+    "anchor": "**So X is the census at rung 2 only.**",
     "commit": "36d27bc7",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "statement": "X is the rung-2 census ONLY: at rung a there are a-1 conditions, not all odd, and above the ceiling the capacity moves to a larger rung whose census the program has never computed. That is exactly why Johnson, a rung-Theta(n) theorem, is untouched.",
   "status": "PROVED",
-  "verified_how": "a scope caveat stated so the equations are not misused"
+  "verified_how": "[P] at rung 2 the pencil imposes ONE condition, free for odd j; at rung a there are a-1 conditions, not all odd, and the even ones reduce one level down instead of being free"
  },
  "K.coding.rung_is_the_height_of_cell_closure": {
   "concepts": [
@@ -4176,6 +4293,44 @@
   "states": "M.safety3",
   "status": "PROVED",
   "verified_how": "the note's own reckoning of what the arc does to the old chain; closure banners added to SAFETY.md section 7 and SAFETY_CHAIN.md section 9"
+ },
+ "K.coding.safety_cannot_be_domain_only_for_all_primes": {
+  "concepts": [
+   "C.certify_absence",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding",
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.lattice.dirt_is_modular"
+   },
+   {
+    "kind": "about",
+    "to": "K.lattice.dichotomy_theorem"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.TIV",
+  "payoff": "answers the standing question with a proof rather than a shrug, and it is why the only honest 'for all primes' statement is the dichotomy",
+  "provenance": [
+   {
+    "anchor": "MODULO THE PLACE WHERE THE ENTIRE DIGITAL MACHINERY LIVES ALL ADMISSIBLE PRIMES ARE THE SAME ELEMENT",
+    "commit": "a1a8503c",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND423_20260820.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Safety cannot be proved from the domain alone for all primes, and the reason is structural: q is the prime above 2 and every admissible p is odd, so p = 1 mod q -- MODULO THE PLACE WHERE THE ENTIRE DIGITAL MACHINERY LIVES, ALL ADMISSIBLE PRIMES ARE THE SAME ELEMENT. Dirty admissible primes exist, about 2^175 of them.",
+  "status": "PROVED",
+  "verified_how": "[P] N_0(p) = |ideal cap T| is a VARYING lattice met against a FIXED set, so the digital place cannot distinguish admissible primes"
  },
  "K.coding.safety_needs_collision_abundance": {
   "concepts": [
@@ -5278,6 +5433,43 @@
   "status": "DERIV",
   "verified_how": "[P] -- one identity with its three consequences derived"
  },
+ "K.coding.the_digit_ladder_cannot_finish": {
+  "concepts": [
+   "C.absence_taxonomy",
+   "C.rigidity"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.no_depth_bound_can_work"
+   },
+   {
+    "kind": "about",
+    "to": "M.reciprocity"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "a method-restricting theorem that redirects the finish rather than merely reporting a failure -- and it names what must replace the digits",
+  "provenance": [
+   {
+    "anchor": "the finish must be characteristic-zero rigidity on the self-inversive polynomial",
+    "commit": "d56ea833",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND419_20260820.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A no-go: the digit ladder cannot finish this converse, because the relevant index set has every bit-count even while being non-empty. The finish must be CHARACTERISTIC-ZERO RIGIDITY on the self-inversive polynomial, not more digits.",
+  "status": "PROVED",
+  "verified_how": "[P] R419-E, by exhibiting the index set whose bit-counts are all even"
+ },
  "K.coding.the_digit_ladder_is_circular": {
   "concepts": [
    "C.ultrametric",
@@ -5509,6 +5701,43 @@
   "statement": "The interaction term is load-bearing for the absorber-shadow law: all 1,024 counterexamples sit on the doubled stratum where the interaction is absent, and there are zero on the stratum where it is present.",
   "status": "MEASURED",
   "verified_how": "[M]; the failures are census-triangulated against two other measurements"
+ },
+ "K.coding.the_kill_is_a_rate_half_phenomenon": {
+  "concepts": [
+   "C.lucas",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lucas_criterion"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.problem_collapses_to_one_point"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.rung",
+  "payoff": "explains why every kill result in this programme is stated at rate 1/2 and why none of them transfers down the menu -- a scope fact that would otherwise look like an unexamined habit",
+  "provenance": [
+   {
+    "anchor": "kill is a rate-1/2 phenomenon, parametrically.",
+    "commit": "36d27bc7",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The digital theorem's even-j kill fires only when n(1-rho) is a power of two, i.e. rho in {1/2, 3/4, 7/8, ...}. On the prize menu {1/2, 1/4, 1/8, 1/16} ONLY rho = 1/2 qualifies -- so the kill is a rate-1/2 phenomenon parametrically, not by accident of the instance.",
+  "status": "PROVED",
+  "verified_how": "[P] the shape condition m = 2^t - 2 with m = n(1-rho) - 2 solves to rho = 1 - 2^{t-k}"
  },
  "K.coding.the_kill_windows_location_is_derived": {
   "concepts": [
@@ -5773,6 +6002,43 @@
   "statement": "The cryptographic reflex misfires here and the reason is the QUANTIFIER, not the tree: a Merkle adversary wants one root with two openings, a proximity adversary must COVER a random gamma chosen after they commit. So their resource is image size, and every collision is wasted adversarial work.",
   "status": "PROVED",
   "verified_how": "[P] the two attack models set side by side, with the quantifier order identified as the difference"
+ },
+ "K.coding.the_mod4_class_is_a_parity_obstruction": {
+  "concepts": [
+   "C.vanishing_sums",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.reciprocity"
+   },
+   {
+    "kind": "about",
+    "to": "M.lucas_criterion"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "converts an observed regularity into a mechanism, and with it a = 2 is excluded for EVERY j = 1 mod 4",
+  "provenance": [
+   {
+    "anchor": "the `j \\bmod 4` class is a parity-of-term-count obstruction, derived rather than observed",
+    "commit": "d56ea833",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND419_20260820.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The j mod 4 class is a PARITY-OF-TERM-COUNT obstruction, derived rather than observed: with two singles the coefficient factors as e_1(Z) e_i(Y), and e_i(Y) is a sum of C(I,i) roots of unity which is odd exactly when i is even -- and a vanishing sum of 2-power roots of unity must have an even number of terms.",
+  "status": "PROVED",
+  "verified_how": "[P] R419-C, with the domain supplying the vanishing-sum parity"
  },
  "K.coding.the_mod8_phenomena_are_one_conductor": {
   "concepts": [
@@ -7879,6 +8145,48 @@
   "statement": "The audit that prompted the backwards pass found a CORRECTED CONSTANT still living in six paper-facing files. That happens when supersession is recorded only in prose; the fix adopted was to make it a table.",
   "status": "PROVED",
   "verified_how": "[L] the count of six files is the note's own"
+ },
+ "K.method.the_2_26_5_figure_outlived_its_basis": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding",
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.dirt_bound"
+   },
+   {
+    "kind": "about",
+    "to": "K.method.a_retraction_that_did_not_propagate"
+   },
+   {
+    "kind": "about",
+    "to": "K.method.prose_supersession_does_not_propagate"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.N_0",
+  "payoff": "the second dated instance in this repository of a correction that did not propagate -- and this one is self-reported, in the very round that made the correction, which is as early as the failure can possibly be caught and it still was not fixed",
+  "provenance": [
+   {
+    "anchor": "**R386, R400 and R412 all still carry",
+    "commit": "d98f1006",
+    "date": "2026-08-20",
+    "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The note that corrected the dirt demand to N_0 <= 6 records, in the same paragraph, that THREE EARLIER ROUNDS STILL CARRY the superseded 2^26.5. A 24-bit correction was published and three documents resting on the old figure were left standing.",
+  "status": "PROVED",
+  "verified_how": "the note names the three rounds and the superseded figure explicitly"
  },
  "K.method.the_paper_spine_carries_no_history": {
   "concepts": [

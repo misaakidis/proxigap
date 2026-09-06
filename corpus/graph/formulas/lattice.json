@@ -169,16 +169,18 @@
   "holds_in": [
    "G.prize"
   ],
-  "holds_when": "the crystal census against the prize allowance. SUPERSEDES the figure N_0 <= 2^26.5, which was computed against the LADDER census 2^100.44",
+  "holds_when": "the crystal census against the prize allowance. A 24-BIT TIGHTENING of the ladder-era N_0 <= 2^26.5 -- but the margin against the heuristic max_p N_0 ~ 3 is A FACTOR OF 2, NOT 24 BITS, which puts the dirt in the same fragile class as the census margin itself. The exceptional set is restated with it: primes with N_0 > 6 number at most about 2^186.3, density about 2^-54.8",
   "kind": "INEQUALITY",
+  "payoff": "closes a 24-bit gap and simultaneously removes the comfort it appears to buy -- the tightened bound is the fragile one",
   "provenance": [
    {
+    "anchor": "> ### (1 + N₀)·2^124.15 ≤ 2^127  ⟹  **N₀(p) ≤ 6**",
     "commit": "d98f1006",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {
@@ -360,16 +362,18 @@
   "holds_in": [
    "G.prize"
   ],
-  "holds_when": "rearranged budget; tightens D2 from 'p > 2^254' to 'p is a 255-bit prime'",
+  "holds_when": "the budget rearranged, using the measured extremal (crystal + 0.475, extrapolated from n = 32). It tightens D2 from 'p > 2^254' to 'p is a 255-BIT PRIME', excluding the bottom about 18 percent of the admissible window once N_0 >= 3",
   "kind": "INEQUALITY",
+  "payoff": "turns a field-size condition into a test a deployed prime either passes or fails, which is what makes the BLS12-381 statement checkable",
   "provenance": [
    {
+    "anchor": "> ### log₂ p ≥ 128 + 124.63 + log₂(1+N₀) ≈ **254.63 at N₀ = 3**",
     "commit": "d98f1006",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {
@@ -761,16 +765,18 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "at level t the prime has residue degree 1, so N(p_t) = p and d_t = n_t/2; the floor STRENGTHENS as the tower descends",
+  "holds_when": "the weight floor w >= p^{4/n_t} STRENGTHENS as the tower descends, and p > (n_t/4)^{n_t/4} holds for every n_t <= 180 -- so at the prize the levels 128, 64, 32, ... are provably clean for EVERY admissible prime",
   "kind": "INEQUALITY",
+  "payoff": "only the starting domain is open: fold once and the prime stops mattering",
   "provenance": [
    {
+    "anchor": "fold once and the prime stops mattering",
     "commit": "a1a8503c",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND423_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {

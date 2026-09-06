@@ -278,7 +278,7 @@ delta* = (n - kappa - 2)/n
 delta*_t = 1 - rho - 2/n_t
 ```
 - IDENTITY, PROVED
-- holds when: down the FRI tower the RATE IS INVARIANT while n_t halves, so the answer point drifts and exactly one requirement binds at the bottom
+- holds when: down the FRI tower the RATE IS INVARIANT while n_t halves, so the answer point drifts DOWNWARD. Round t's MCA instance lives on level t+1, so rounds 0..r-1 invoke levels 1..r
 - regimes: G.smooth
 - verified: E1 binds at the smallest level, E2-E4 at the largest
 - `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
@@ -642,7 +642,7 @@ for the top pair-coordinate m* = D_1 + D_2 of the zeta support:  coord_{m*}(E_2)
 Q >= E + (n/2)H(delta) - (1/2)log2(pi n delta(1-delta)) + log2(1 + N_0(p))
 ```
 - INEQUALITY, PROVED
-- holds when: safety as a single budget: income Q, tax E, rent (n/2)H, Stirling rebate, arithmetic surcharge log2(1+N_0)
+- holds when: safety as a single budget, which makes every resource commensurable in bits: income Q (field bits), tax E (soundness demand), rent (n/2)H(delta) (domain entropy), Stirling rebate, arithmetic surcharge log2(1+N_0). At the instance it reads 255 >= 128 + 127.98 - 3.83 + log2(1+N_0). The marginal values are the point of writing it this way: +1 field bit is +1, +1 of soundness demand is -1, +1 in n is about -0.5, DOUBLING (1+N_0) is -1, and +1 rung is only +0.02 at a = 2
 - regimes: G.smooth
 - verified: makes every resource commensurable in bits
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
@@ -689,7 +689,7 @@ the three-addend carry automaton: states {0,1,2}; a rise 0 -> 1 needs t >= 2, a 
 e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2
 ```
 - IDENTITY, PROVED
-- holds when: j odd, so m-j is odd and only ODD s survive the convolution. Different pencils are different FIR taps on the same folded signal
+- holds when: the convolution law: the level vector of a configuration is the level vector of its FOLD, upsampled by two and filtered by the carry word. Mod 2 squares become Frobenius, and the squared factor IS the folded configuration
 - regimes: G.smooth
 - verified: verified symbolically two ways against the independent 426-P route: j=63 gives a single tap, j=61 a prefix sum
 - derivations: 2 path(s), **1 independent**
@@ -1643,7 +1643,7 @@ under reflection the bands swap 0 <-> 2 off the DC class and TWIST 1 <-> 2 on it
 (1 + N_0) * 2^124.15 <= 2^127  =>  N_0(p) <= 6
 ```
 - INEQUALITY, PROVED
-- holds when: the crystal census against the prize allowance. SUPERSEDES the figure N_0 <= 2^26.5, which was computed against the LADDER census 2^100.44
+- holds when: the crystal census against the prize allowance. A 24-BIT TIGHTENING of the ladder-era N_0 <= 2^26.5 -- but the margin against the heuristic max_p N_0 ~ 3 is A FACTOR OF 2, NOT 24 BITS, which puts the dirt in the same fragile class as the census margin itself. The exceptional set is restated with it: primes with N_0 > 6 number at most about 2^186.3, density about 2^-54.8
 - regimes: G.prize
 - verified: a 24-bit tightening; against the heuristic max_p N_0 ~ 3 the margin is a FACTOR OF TWO, not 24 bits
 - derivations: 11 path(s), **1 independent**
@@ -2121,7 +2121,7 @@ the fibre IS a constant-weight code, and the packing bound IS its Johnson bound
 log2 p >= E + X_extremal + log2(1 + N_0) ~ 254.63 at N_0 = 3
 ```
 - INEQUALITY, PROVED
-- holds when: rearranged budget; tightens D2 from 'p > 2^254' to 'p is a 255-bit prime'
+- holds when: the budget rearranged, using the measured extremal (crystal + 0.475, extrapolated from n = 32). It tightens D2 from 'p > 2^254' to 'p is a 255-BIT PRIME', excluding the bottom about 18 percent of the admissible window once N_0 >= 3
 - regimes: G.prize
 - verified: the bottom ~18% of the admissible window is excluded once N_0 >= 3
 - derivations: 1 path(s), **1 independent**
@@ -2343,7 +2343,7 @@ any equivocation compiles DETERMINISTICALLY -- unit divisions, no extractor, no 
 collapse n <= Q/H(1-rho); census n <= 2A/H(1-rho); attack n <= 4(A+1)/log2 3 (RATE-FREE, PROVED); cleanness (n/4)log2(n/4) < Q
 ```
 - INEQUALITY, PROVED
-- holds when: Q = log2|F|, E = -log2 eps*, A = Q - E. Census-vs-attack crosses at H(1-rho) = (log2 3)/2, i.e. rho ~ 0.24
+- holds when: Q = log2|F|, E = -log2 eps*, A = Q - E. Census-vs-attack crosses at H(1-rho) = log2(3)/2, i.e. rho ~ 0.24, so the prize menu SPLITS: rates 1/2 and 1/4 are census-limited, rates 1/8 and 1/16 are attack-limited. Collapse-vs-census is decided by Q against 2E, and the prize sits at Q/E ~ 1.99, just inside the census-limited side
 - regimes: G.smooth
 - verified: rates 1/2 and 1/4 census-limited (~262, ~313); 1/8 and 1/16 attack-limited (323), where the ceiling is PROVED rather than measured
 - derivations: 1 path(s), **1 independent**
@@ -2356,7 +2356,7 @@ collapse n <= Q/H(1-rho); census n <= 2A/H(1-rho); attack n <= 4(A+1)/log2 3 (RA
 err_t = eps_mca(C_t, delta) + |Lambda(C_t^{=2}, delta)|/|F|
 ```
 - IDENTITY, PROVED
-- holds when: ABF26 Lemma 6.10; Remark 6.7 insists on MUTUAL correlated agreement. The fold is literally the line u + gamma v
+- holds when: the per-round error of [ABF26] Lemma 6.10, summed over r rounds with (1-delta)^s for s queries. Remark 6.7 is explicit that MUTUAL correlated agreement is required -- plain CA does not suffice, which is what makes the MCA challenge the load-bearing one for FRI
 - regimes: G.smooth
 - verified: read off ABF26 sections 6/8
 - derivations: 1 path(s), **1 independent**
@@ -2628,7 +2628,7 @@ the digit-sum cross term as a RING PRODUCT      [FALSE -- it is the coefficientw
 h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r
 ```
 - IDENTITY, PROVED
-- holds when: mod 2, squares are Frobenius and w_r^2 = w_{2r}, so the squared factor IS the folded configuration. delta is the sum bit, m' the carry
+- holds when: an IDENTITY AT THE PRECISION OF THE CONDITION, not a leading-order approximation: the rung-a condition is literally e_j = 0 mod 2 in Z[zeta_{2^a}], because v(2) = 2^{a-1} is exactly the demanded valuation. Multiplicities split as m_r = 2 m'_r + delta_r with delta the sum bit and m' the carry
 - regimes: G.smooth
 - verified: the odd multiplicities ARE the carry bits
 - derivations: 2 path(s), **1 independent**
@@ -3124,7 +3124,7 @@ C(m-r, j-r) odd <=> bits(j-r) & bits(m-j) = empty
 Y(n) = (n/4) log2 3 - 1  — RATE-FREE and rung-free
 ```
 - ASYMPTOTIC, PROVED
-- holds when: the antipodal pencil; independent of rate
+- holds when: the antipodal pencil's EXACT count, independent of rate AND of rung. Checked at the instance: Y = 101.4 - 1 = 100.44
 - regimes: G.smooth
 - verified: checked: Y = 100.44 at the instance
 - `36d27bc7` notes/PRIZE_PROOF_ROUND424_20260820.md
@@ -3650,7 +3650,7 @@ digit_i = #{ triples of T : (a+b+c mod 2h) contains i bitwise } mod 2,   and it 
 log2 D = n(1/2 - (1/4)log2 3) - (1/2)log2(pi n/4) + 1 ~ 0.1038 n
 ```
 - ASYMPTOTIC, PROVED
-- holds when: the crystal-over-ladder gap, in bits
+- holds when: the crystal-over-ladder gap in bits -- and it is the quantity rounds 390-413 MISTOOK FOR THE CENSUS. Checked at the instance: log2 D = 23.73
 - regimes: G.smooth
 - verified: checked: log2 D = 23.73 at n = 256
 - derivations: 2 path(s), **1 independent**
@@ -4483,7 +4483,7 @@ the accident count has an exact Gauss/Ramanujan period-unit formula
 n_max(N_0) = 2A + log2(pi n/4) - 2 log2(1 + N_0)
 ```
 - IDENTITY, PROVED
-- holds when: each dirt doubling costs 2 in domain size
+- holds when: each doubling of (1 + N_0) costs exactly 2 in domain size. At N_0 = 6 it gives n_max = 256.04 -- THE INSTANCE SITS EXACTLY ON THE BOUNDARY CURVE, which is the dirt bound seen geometrically
 - regimes: G.smooth
 - verified: N_0 = 6 lands exactly on n = 256
 - derivations: 11 path(s), **1 independent**
@@ -4799,7 +4799,7 @@ the rank-one master identity, forcing  e_1 divides e_3
 e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS
 ```
 - IDENTITY, PROVED
-- holds when: every j and every configuration; the inverse-set identity applied to T itself, using T^{-1} = conj(T). Since m = 2 mod 4 it preserves the mod-4 class
+- holds when: one line, every j, every configuration, from the inverse-set identity applied to T itself since T^{-1} = conj(T). It HALVES THE OPEN CASES and preserves the mod-4 class because m = 2 mod 4. Confirmed exactly at n = 32: |F_1| = |F_13| = 11440, |F_3| = |F_11| = 28048, |F_5| = |F_9| = 11440, j = 7 self-paired
 - regimes: G.rate_half
 - verified: one line; confirmed exactly by the n=32 ledger: |F_1| = |F_13| = 11440, |F_3| = |F_11| = 28048, |F_5| = |F_9| = 11440, j=7 self-paired
 - derivations: 1 path(s), **1 independent**
@@ -4983,7 +4983,7 @@ e_j(T) = (E_j) + zeta*(O_j),   T = 2A | (2B+1),  y = zeta^2;  (E_j) = sum_{r = j
 X(a) ~ n/2 - a^2/(n ln 2); buying B bits costs a ~ sqrt(4 + B n ln 2)
 ```
 - ASYMPTOTIC, PROVED
-- holds when: because H'(1/2) = 0 the rung is QUADRATIC, worth ~0.02 bits at the answer point
+- holds when: because H'(1/2) = 0 the rung is QUADRATIC: X(a) ~ n/2 - a^2/(n ln 2), so dX/da ~ -2a/(n ln 2) is about 0.02 bits at a = 2. Buying 1 bit costs rung 13.5; 16 bits costs rung 53, which IS Johnson. So THE WHOLE GAP FROM THE ANSWER POINT TO JOHNSON IS WORTH ABOUT 16 BITS -- less than the dirt allowance ever was
 - regimes: G.prize
 - verified: 1 bit -> rung 13.5; 16 bits -> rung 53 (= Johnson); 26.5 bits -> rung 69, below Johnson
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
@@ -6400,7 +6400,7 @@ w >= p^{2/d};  no accident once p > (n/4)^{n/4}
 w >= p^{4/n_t}; p > (n_t/4)^{n_t/4} whenever n_t <= 180
 ```
 - INEQUALITY, PROVED
-- holds when: at level t the prime has residue degree 1, so N(p_t) = p and d_t = n_t/2; the floor STRENGTHENS as the tower descends
+- holds when: the weight floor w >= p^{4/n_t} STRENGTHENS as the tower descends, and p > (n_t/4)^{n_t/4} holds for every n_t <= 180 -- so at the prize the levels 128, 64, 32, ... are provably clean for EVERY admissible prime
 - regimes: G.smooth
 - verified: at the prize levels 128, 64, 32 are provably clean for EVERY admissible prime; only n_t = 256 is open
 - derivations: 3 path(s), **1 independent**

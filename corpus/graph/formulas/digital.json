@@ -43,16 +43,18 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "j odd, so m-j is odd and only ODD s survive the convolution. Different pencils are different FIR taps on the same folded signal",
+  "holds_when": "the convolution law: the level vector of a configuration is the level vector of its FOLD, upsampled by two and filtered by the carry word. Mod 2 squares become Frobenius, and the squared factor IS the folded configuration",
   "kind": "IDENTITY",
+  "payoff": "turns the level vector into a signal-processing object -- upsample then convolve -- from which the pair-free hypothesis, the pencil recursion and a square 32x32 Toeplitz system over F_2 all follow",
   "provenance": [
    {
+    "anchor": "i.e.  `h(T) = upsample₂( h(T̄) ) ⊛ d`.",
     "commit": "769537b0",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND427_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {
@@ -316,16 +318,18 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "mod 2, squares are Frobenius and w_r^2 = w_{2r}, so the squared factor IS the folded configuration. delta is the sum bit, m' the carry",
+  "holds_when": "an IDENTITY AT THE PRECISION OF THE CONDITION, not a leading-order approximation: the rung-a condition is literally e_j = 0 mod 2 in Z[zeta_{2^a}], because v(2) = 2^{a-1} is exactly the demanded valuation. Multiplicities split as m_r = 2 m'_r + delta_r with delta the sum bit and m' the carry",
   "kind": "IDENTITY",
+  "payoff": "the odd multiplicities ARE the carry bits, which is what makes the carry word a computable object rather than a metaphor",
   "provenance": [
    {
+    "anchor": "**One line.** The fold is a **half-adder**: multiplicities split as `m_r = 2m′_r + δ_r`, the odd part",
     "commit": "769537b0",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND427_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {
@@ -342,6 +346,7 @@
   ],
   "holds_when": "field-free, every T and every i. Families are inversion-invariant with mirrored vanishing bands",
   "kind": "IDENTITY",
+  "payoff": "the one-line source of reciprocity, and of the j = 1 <-> j = m-1 proof",
   "provenance": [
    {
     "commit": "60ff500d",
@@ -349,7 +354,7 @@
     "file": "notes/PRIZE_PROOF_ROUND377_20260819.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {
@@ -599,16 +604,18 @@
   "holds_in": [
    "G.rate_half"
   ],
-  "holds_when": "every j and every configuration; the inverse-set identity applied to T itself, using T^{-1} = conj(T). Since m = 2 mod 4 it preserves the mod-4 class",
+  "holds_when": "one line, every j, every configuration, from the inverse-set identity applied to T itself since T^{-1} = conj(T). It HALVES THE OPEN CASES and preserves the mod-4 class because m = 2 mod 4. Confirmed exactly at n = 32: |F_1| = |F_13| = 11440, |F_3| = |F_11| = 28048, |F_5| = |F_9| = 11440, j = 7 self-paired",
   "kind": "IDENTITY",
+  "payoff": "a symmetry the campaign had not used, and it halves the case list for free",
   "provenance": [
    {
+    "anchor": "> ### `\\;e_{m-j}(T) = e_m(T)\\cdot\\overline{e_j(T)},\\qquad e_m(T) = \\textstyle\\prod T ≠ 0\\;\\Longrightarrow\\; ℱ_j = ℱ_{m-j}\\ \\text{as sets.}`",
     "commit": "d56ea833",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND419_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {

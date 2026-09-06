@@ -100,16 +100,18 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "safety as a single budget: income Q, tax E, rent (n/2)H, Stirling rebate, arithmetic surcharge log2(1+N_0)",
+  "holds_when": "safety as a single budget, which makes every resource commensurable in bits: income Q (field bits), tax E (soundness demand), rent (n/2)H(delta) (domain entropy), Stirling rebate, arithmetic surcharge log2(1+N_0). At the instance it reads 255 >= 128 + 127.98 - 3.83 + log2(1+N_0). The marginal values are the point of writing it this way: +1 field bit is +1, +1 of soundness demand is -1, +1 in n is about -0.5, DOUBLING (1+N_0) is -1, and +1 rung is only +0.02 at a = 2",
   "kind": "INEQUALITY",
+  "payoff": "one inequality in which field size, soundness, domain size, radius and arithmetic cleanliness are all priced in the same unit -- which is what makes 'can rungs buy back a dirty prime?' an arithmetic question with a NO",
   "provenance": [
    {
+    "anchor": "> ### Q ≥ E + (n/2)·H(δ) − ½·log₂(π·n·δ(1−δ)) + log₂(1 + N₀(p))",
     "commit": "d98f1006",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {
@@ -176,10 +178,10 @@
   ],
   "holds_when": "Stirling; d the relative radius. GENERALISES the crystal count to any d",
   "kind": "ASYMPTOTIC",
-  "payoff": "makes domain size, soundness and field size commensurable in bits, which is what turns four separate ceilings into one comparison",
+  "payoff": "the census in closed form with no prime in it, so every ceiling below is an inequality in (n, rho, Q, E) alone",
   "provenance": [
    {
-    "anchor": "X(n,d) = (n/2)H(d) - (1/2)log2(pi n d(1-d))",
+    "anchor": "> ### X(n, δ) = log₂ C(n/2, (n/2)·δ) = (n/2)·H(δ) − ½·log₂(π·n·δ(1−δ))",
     "commit": "36d27bc7",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
@@ -743,16 +745,18 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "Q = log2|F|, E = -log2 eps*, A = Q - E. Census-vs-attack crosses at H(1-rho) = (log2 3)/2, i.e. rho ~ 0.24",
+  "holds_when": "Q = log2|F|, E = -log2 eps*, A = Q - E. Census-vs-attack crosses at H(1-rho) = log2(3)/2, i.e. rho ~ 0.24, so the prize menu SPLITS: rates 1/2 and 1/4 are census-limited, rates 1/8 and 1/16 are attack-limited. Collapse-vs-census is decided by Q against 2E, and the prize sits at Q/E ~ 1.99, just inside the census-limited side",
   "kind": "INEQUALITY",
+  "payoff": "at the low rates the ceiling is PROVED rather than measured, because the antipodal pencil is an exact attack -- strictly stronger than 'the collapse does not apply'",
   "provenance": [
    {
+    "anchor": "* **Census vs attack crosses at H(1−ρ) = log₂3/2 ≈ 0.7925, i.e. ρ ≈ 0.24.**",
     "commit": "36d27bc7",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {
@@ -915,16 +919,18 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "the antipodal pencil; independent of rate",
+  "holds_when": "the antipodal pencil's EXACT count, independent of rate AND of rung. Checked at the instance: Y = 101.4 - 1 = 100.44",
   "kind": "ASYMPTOTIC",
+  "payoff": "the attack side's count is rate-free, which is why the ceiling it gives is PROVED where the census ceiling is only measured",
   "provenance": [
    {
+    "anchor": "> ### Y(n) = log₂((3^(n/4) ± 1)/2) = (n/4)·log₂3 − 1",
     "commit": "36d27bc7",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {
@@ -943,16 +949,18 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "the crystal-over-ladder gap, in bits",
+  "holds_when": "the crystal-over-ladder gap in bits -- and it is the quantity rounds 390-413 MISTOOK FOR THE CENSUS. Checked at the instance: log2 D = 23.73",
   "kind": "ASYMPTOTIC",
+  "payoff": "names a 23.7-bit error that stood for twenty-three rounds, in the form that makes it a function of n alone",
   "provenance": [
    {
+    "anchor": "> ### log₂D(n) = X − Y = n·(½ − ¼·log₂3) − ½·log₂(π n/4) + 1 ≈ 0.1038·n − ½log₂(πn/4) + 1",
     "commit": "36d27bc7",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {
@@ -1033,14 +1041,16 @@
   ],
   "holds_when": "n_clean = 4x with x log2 x = Q; n_max = 2A/H. The band is safe-below, undecided-inside, unsafe-above",
   "kind": "ASYMPTOTIC",
+  "payoff": "the band contains exactly one power of two, and that is n = 256: n = 128 is provably clean and n = 512 provably unsafe. The prize's parameters are the unique choice leaving precisely one open case",
   "provenance": [
    {
+    "anchor": "> ### n_max / n_clean ≈ A·log₂Q / (2·H(1−ρ)·Q)",
     "commit": "36d27bc7",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND424_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {
@@ -1120,16 +1130,18 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "each dirt doubling costs 2 in domain size",
+  "holds_when": "each doubling of (1 + N_0) costs exactly 2 in domain size. At N_0 = 6 it gives n_max = 256.04 -- THE INSTANCE SITS EXACTLY ON THE BOUNDARY CURVE, which is the dirt bound seen geometrically",
   "kind": "IDENTITY",
+  "payoff": "shows the two constraints -- dirt and domain size -- are one curve, and that the prize instance is on it rather than inside it",
   "provenance": [
    {
+    "anchor": "> ### n_max(N₀) = 2A + log₂(π n/4) − 2·log₂(1 + N₀)",
     "commit": "d98f1006",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {
@@ -1210,16 +1222,18 @@
   "holds_in": [
    "G.prize"
   ],
-  "holds_when": "because H'(1/2) = 0 the rung is QUADRATIC, worth ~0.02 bits at the answer point",
+  "holds_when": "because H'(1/2) = 0 the rung is QUADRATIC: X(a) ~ n/2 - a^2/(n ln 2), so dX/da ~ -2a/(n ln 2) is about 0.02 bits at a = 2. Buying 1 bit costs rung 13.5; 16 bits costs rung 53, which IS Johnson. So THE WHOLE GAP FROM THE ANSWER POINT TO JOHNSON IS WORTH ABOUT 16 BITS -- less than the dirt allowance ever was",
   "kind": "ASYMPTOTIC",
+  "payoff": "rungs and primes are NOT exchangeable currencies near capacity: cleanness cannot be bought back with radius, and radius cannot be bought back with cleanness",
   "provenance": [
    {
+    "anchor": "> ### a ≈ √(4 + B·n·ln2)",
     "commit": "d98f1006",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {
