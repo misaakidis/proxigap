@@ -39,8 +39,8 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
    coordinate lines `x^{k+m}` with `m ≡ 0 \pmod{2^{s+1}}` are pierced (31 lines at the menu). The pencils `⟨V_{D'}, X^M V_{D'}⟩` (`D'` a subset
    of size `a−M` of a `μ_M`-coset, `a ∈ (M, 2M)`) are pierced *exactly* by their class — rank 1 exposes a full shell of the multiset
    `T ⊎ D'` — with ternary census (`5005/2059` at `(32,16,3)`; `21/19` at `(32,16,5/6/7)`): (SPLIT‴) proved for one pencil family at every `M`; the general free-row pencil at rung 3 is its class plus
-   one-condition families attached to special members, each with a single certificate (`733` extra sets, `10` certificates at `(32,16,3)`)
-   — exactness fails for sets, not for the census.
+   one-condition families attached to special members, each with a single certificate (`733` extra sets, `10` certificates at `(32,16,3)`, the certificates being exactly the
+   det-zero bases of the base pencil `⟨G_1,G_2⟩` at conductor `n/2`: `10 = 10`) — exactness fails for sets, not for the census.
    The complete census of silence at conductor 32 (`1{,}099{,}351` sets): `99.0\%` of windows `≥ 2` are §120(c)'s block structure; the
    full-like terminal family (`|Y| = 16`, `e_8 = 0`) has `196{,}234` sets and `163{,}425` certificates, above `2^{N/2}`.
 10. **The prize is not proved.** Every document says so in its last line; a later statement wins.

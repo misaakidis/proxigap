@@ -36,6 +36,10 @@ over all C(32,13) sets) and twoterm_w2.c (all coordinate and two-term lines x^{k
     census 4715 (fibre 1.06); over F_65537 19 extra sets — a Fermat-prime artefact (2 has order 32 there, so zeta = 2 and the records are
     small integers): use F_65537 with care.  So the C(N,r)-census pencils are pierced by their class plus special-member families of ONE
     certificate each: exactness of the class fails for special G, the census does not.  Checked here at (16,8,3) over F_97 and F_193.
+    THE EXTRAS' CERTIFICATES ARE THE BASE PENCIL'S: T ∉ class pierces with certificate gamma iff, for the base W' of its pair part (after
+    absorbing n/2), the top two coefficients of W'G_1 and W'G_2 are proportional with ratio -gamma — i.e. iff the base-level word
+    G_1 + gamma G_2 has a 2-gap at the top of W'(G_1 + gamma G_2).  So #(out-of-class certificates) = #(det-zero bases at conductor n/2):
+    10 = 10 at (32,16,3) for the first pencil (the 733 extras split 3 x 200 + 7 x 19 over those bases), 1 = 1 and 0 = 0 at (16,8,3).
 (C) [T] THE COMPLETE CENSUS OF SILENCE AT CONDUCTOR 16 (recomputed here) AND 32 (quoted).  Every subset, every record.
 (D) [T] quoted N = 32 figures, with the mechanism classification of every silent window of length >= 2.
 """
@@ -154,6 +158,26 @@ for G1, G2 in (([-1, -2, 1, -2], [-1, -2, 2, -2]), ([1, 2, -1, 1], [2, -1, 1, 1]
     print(f"(B'') (16,8,3) G1={G1} G2={G2}: pierced {len(r97)}/{len(r193)} over F_97/F_193, class members pierced {incl} of {len(cls16)}, integral extras {len(ex)} with {len(gam)} certificate(s); census {len(set(r97.values()))}/{len(set(r193.values()))}")
 assert res == [(93, 93, 21, 72, 1, 16, 16), (21, 21, 21, 0, 0, 21, 21), (1287, 1287, 15, 1272, 1, 1, 1)], res
 # the third pencil has G1 ± G2 both divisible by 1 + Y^2: a common factor V_K (K a coset of mu_8) — the hidden-codeword case of §121(b), census 1
+
+def detzero_bases(N2, r, G1, G2, p):
+    """bases W' = prod (Y - eta^y), Y ⊆ Z/N2 of size r, with [Y^r](W'G_1)[Y^{r+1}](W'G_2) = [Y^{r+1}](W'G_1)[Y^r](W'G_2): returns the set of -ratios."""
+    g = next(x for x in range(2, p) if pow(x, N2, p) == 1 and pow(x, N2 // 2, p) != 1)
+    def pm(A, B):
+        C = [0] * (len(A) + len(B) - 1)
+        for i, a_ in enumerate(A):
+            for j, b_ in enumerate(B): C[i + j] = (C[i + j] + a_ * b_) % p
+        return C
+    out = set()
+    for Yb in itertools.combinations(range(N2), r):
+        W = [1]
+        for y in Yb: W = [((W[i - 1] if i > 0 else 0) - pow(g, y, p) * (W[i] if i < len(W) else 0)) % p for i in range(len(W) + 1)]
+        P1, P2 = pm(W, [x % p for x in G1]), pm(W, [x % p for x in G2]); a1, b1, a2, b2 = P1[r], P1[r + 1], P2[r], P2[r + 1]
+        if (a1 * b2 - a2 * b1) % p == 0 and (a2 or b2): out.add((-(a1 * pow(a2, p - 2, p) if a2 else b1 * pow(b2, p - 2, p))) % p)
+    return out
+for (G1, G2), want in zip((([-1, -2, 1, -2], [-1, -2, 2, -2]), ([1, 2, -1, 1], [2, -1, 1, 1]), ([1, 1, 1, 1], [1, -1, 1, -1])), (1, 0, 1)):
+    dz = detzero_bases(8, 2, G1, G2, 193)          # base pencil at conductor 8, bases of size 2 (t = 5: 𝒰 = 6 points = 2 pairs + 2 defects)
+    assert len(dz) == want, (G1, G2, dz)
+print("(B'') the out-of-class certificates are the det-zero bases of the base pencil at conductor n/2: 1, 0, 1 at (16,8,3) = the certificate counts above; 10 = 10 at (32,16,3) (scratch) [P]+[T]")
 print("(B'') (32,16,3) scratch: G1=[-1,-2,1,-2,2,2,2,2], G2=[-1,-2,2,-2,2,2,-2,2]: 5738/5740 pierced over F_65537/F_40961, class 5005, 733 integral extras with 10 certificates, census 4793/4698; G1=[-2,-2,-2,1,-1,1,1,-1], G2=[-2,-1,2,2,1,2,1,-2]: exactly the class over F_40961, census 4715 [T]")
 
 # ---------- (C) the complete census of silence at N = 16 ----------
