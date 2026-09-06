@@ -175,6 +175,7 @@ What the chain says to a STARK implementer:
 | **O2 on periodic sets** (O026 §116): the lines pierced by every `μ_M`-periodic set are `span\{X^{t+i} − (−1)^tωX^i : a−M ≤ i ≤ M\}`, none beyond rung `2M`; Galois shells make the two-term and coordinate censuses exact over `ℤ[ζ]`; ground truth at `(16,8,4)/𝔽_{17}`: periodic family extremal | `[P]` + `[T]`; O2 off periodic sets (the gap principle, the residue) open |
 | **O2ℤ as a gap theorem** (O026 §117): an `(a−1)`-gap in `E_T E_D` forces `T ⊎ D` periodic of order `≥ 2^{⌈\log_2 a⌉−1}` up to a census-free defect; reciprocal lines impose `⌈(a−1)/2⌉` conditions; the silent-middle-record family is one bracket below the two-term line (13 → 2797 vs 113 → 277,537) | `[C]`; `[P]` on periodic sets and for `D = ∅`, cosets, `\{n/2\}` |
 | **the descent** (O026 §119): windows halve on periodic sets down to one silent record; the terminal family at `N = 16` is 4 cosets + 48 pair-and-mirror sets, at `N = 32` it has 11,188 members (`1.7·3^{N/4}`); O2ℤ for coordinate lines = (L1) classification + (L2) the count `≤ N^{O(1)}3^{N/4}` | `[T]`; (L2) open |
+| **lattice cost / terminal family / decimation** (O026 §120): search at `β ≈ 100` vs certificate at `2^{68}`–`2^{84}` nodes; terminal family `≥ 2^{27.6}` at `N = 64` (binomial `0.52N`), mirror theorem `[P]`; census = product of the prices of `M` decimated terminal conditions | `[T]`/`[P]`/`[D]` |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row

@@ -34,15 +34,17 @@ vanishing sum of roots of unity, hence antipodal pairing (Lam–Leung); for peri
 of every line is governed by the size of that terminal family, which is the staircase `3^{N/4}` up to a polynomial (§119(d)).
 
 ### NEXT ACTION (the sharp checkpoint)
-**Prove (L2): `#{Y ⊆ ℤ/N : |Y| = r, e_j(Y) = 0} ≤ N^{O(1)} 3^{N/4}` at 2-power conductors, with the same bound on the number of
-distinct `e_{j+1}(Y)`.** Start from the balanced-count form (§117(d): `N_j(s) = N_j(s+N/2)` for every `s`) and the exact
-classification at `N = 16` (§119(c)); measure the family at `N = 64` (`|Y| = 16`, `e_8 = 0`) by structured enumeration — periodic
-part + defects — before attempting the general count; the polynomial loss is affordable (`33` bits of margin at the answer point).
-With (L1)–(L2) the coordinate lines are done, the augmented lines follow by §116(e), and the non-cyclotomic lines are the
-reciprocal family of §117(a), one bracket down at every conductor measured.
+**Prove the decimation lemma and the terminal price bound (O026 §120(c)).** A gap of length `≥ M` on `T = P ⊎ D` (`P` `μ_M`-periodic
+with base locator `W`, `D` a defect) is `M` single-coefficient conditions `[Y^{q_r}](G_r·W) = 0` with cofactors `G_r` the
+`M`-decimations of `C·V_D`; a line's census is the product of their prices. (i) State and prove the lemma with defects (linear algebra
+in the base ring; §116(a) is the case `D = ∅`). (ii) Prove the terminal price bound `#{W : [Y^q](G·W) = 0} ≤ 2^{0.52N+o(N)}` for every
+cofactor that is not a reflection cofactor — **not** `3^{N/4}`: the terminal family is binomial (class A, top-record cancellation,
+`177,561,912` at `N = 64`; class M, anti-palindromes, `26,357,760`, by the mirror theorem). The margin at the answer point is
+`0.79N` against `0.52N` with `N = 128`: 35 bits.
 
 Do **not** re-derive: the row algebra (§115(b)), the periodic-line classification (§116(a)), the shell theorem (§116(b)), the
-augmentation principle (§116(e)), the duality collapse (§117(a)) — all `[P]` with harnesses.
+augmentation principle (§116(e)), the duality collapse (§117(a)), the mirror theorem (§120(b)) — all `[P]` with harnesses.
+On the residue: a BKZ run is a search, not a certificate (§120(a)); do not launch the `2^{68}`–`2^{84}` enumeration.
 
 ## What is proved and harnessed (do not redo)
 
@@ -58,6 +60,7 @@ augmentation principle (§116(e)), the duality collapse (§117(a)) — all `[P]`
 | reciprocal lines; silent middle record; gap theorem stated | §117 | `o026da_reciprocal.py` |
 | ground truth, every line, `𝔽_97`/`𝔽_113`, rates ½ and ¼ | §118 | `o026db_ground_truth_pairs.py` |
 | the descent; terminal family at `N = 16, 32` | §119 | `o026dc_descent.py` |
+| lattice cost reconciled; terminal family at `N = 64`; mirror theorem; decimation | §120 | `o026dd_terminal64.py` |
 
 Lean (`Proxigap/`): the reduction MCA ⇒ list kernel, interior/Newton majorization, the `R_2 = 2s²−s` energy — std axioms,
 0 sorry. Root `Proxigap.lean` is shared; do not commit it without sync.
@@ -69,6 +72,8 @@ Lean (`Proxigap/`): the reduction MCA ⇒ list kernel, interior/Newton majorizat
 - "The coordinate line is not extremal at ρ = ½" (§110(b)) — a modular accident at `p = 97`, retracted (§112).
 - "No pair-free set is flat" (§97) — false at `n = 2, 3, 7` (Barker), retracted; the sporadics are Barker sequences (§114).
 - The naive 2-gap lemma "`e_u = e_{u+1} = 0 ⟹ μ_2`-periodic" — false with defects (§119(a)); the gap theorem is about census.
+- §119's (L2) bound `N^{O(1)}3^{N/4}` on the terminal family — **false** at `N = 64` (§120(b)); the family is binomial, `2^{0.52N}`.
+- "One BKZ run decides the residue" (corpus) — a search guarantee, not a certificate; BKZ-40 does not even reach the Gaussian heuristic in dimension 128 (§120(a)).
 - The certified enumeration for O3 at BLS12-381 `r` costs `≈ 2^{84}` nodes on a BKZ-40 basis — do not launch it (§108 addendum).
 - No sup-norm Fourier bound certifies TIV-freeness in the prize's sparse regime (§103); the 3-adic unit laws were retracted
   at larger conductors (§§71–74).
