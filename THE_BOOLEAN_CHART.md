@@ -1037,6 +1037,14 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The four tools on what remains (O026 §127) `[P]`+`[D]`:** closed polygons give the Kummer law of a line — the alternating
+  binomial sum of every row is even, the mass law on the shell window; the circle identifies the records of a set with the Fourier
+  coefficients of its chord product `Π 2cos((φ+θ_u)/2)`, so non-lacunarity is "a pair-free chord product has no silent coefficient";
+  the energy argument proves `u^{2−j/2} ≤ j·j!` for a silent record `e_j` of a pair-free set — three records from each end — and stops
+  exactly at `j = 4`, where the additive energies of the set enter. In the pencil descent the twist is the pair-free part's chord
+  product, and (S1-rec) is an inequality between the number of pair-free sets of an additive-energy profile and the number of base
+  sets the profile admits. No harness, by instruction.
+
 - **The pencil descent (O026 §126) `[P]`+`[D]`:** the window rows of a word on a set are the coefficients of `C(X)·Ẽ_T(1/X)`; splitting
   the set into pairs and a pair-free part and the word by parity, the even rows become the rows of `C_e·A_U(1/Y) − C_o·B_U(1/Y)` on the
   pair-base and the odd rows those of `C_o·A_U(1/Y) − Y^{−1}C_e·B_U(1/Y)`. So a rung-`a` pencil on a set is two twisted rung-`a/2`

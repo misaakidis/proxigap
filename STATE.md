@@ -35,7 +35,11 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 8. **The pencil descent (§126).** A rung-`a` pencil on a set is two twisted rung-`a/2` pencils on its pair-base sharing the
    certificate, the twist being the pair-free part through `A_U(1/Y), B_U(1/Y)`; after `⌈log₂ a⌉` levels, `2^s` base pencils at rung
    `≤ 2` with one certificate. (S1) is the recursion **(S1-rec): a nonempty pair-free twist costs more than it buys, at every level.**
-9. **The prize is not proved.** Every document says so in its last line; a later statement wins.
+9. **The four tools on (S1-rec) (§127).** Records are the Fourier coefficients of the chord product; the energy tool decides
+   three records from each end of a pair-free set and stops at `j = 4`, where additive energy enters; Kummer holds on every row.
+   The twist's price in the descent is the additive energy of the pair-free part. The missing inequality: pair-free sets of a
+   given additive-energy profile against the base sets that profile admits.
+10. **The prize is not proved.** Every document says so in its last line; a later statement wins.
 
 ## The live frontier: O2ℤ, the gap theorem
 
@@ -80,6 +84,7 @@ On the residue: a BKZ run is a search, not a certificate (§120(a)); do not laun
 | pencils on a class classified; rank-one lemma; (ND₂) by pair variation; ★ unavoidable at 8192 | §124 | none (symbolic, by instruction) |
 | TIV in hand: exact even/odd descent; level-wise TIV; the field content located | §125 | none (symbolic, by instruction) |
 | the pencil descent: twisted base pencils with a shared certificate; (S1-rec) | §126 | none (symbolic, by instruction) |
+| the four tools on (S1-rec): Kummer law of a line, chord product, energy stops at `j = 4`, additive energy | §127 | none (symbolic, by instruction) |
 
 Lean (`Proxigap/`): the reduction MCA ⇒ list kernel, interior/Newton majorization, the `R_2 = 2s²−s` energy — std axioms,
 0 sorry. Root `Proxigap.lean` is shared; do not commit it without sync.

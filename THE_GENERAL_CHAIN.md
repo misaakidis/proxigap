@@ -182,6 +182,7 @@ What the chain says to a STARK implementer:
 | **pencils on a class** (O026 §124): rank-one lemma; outer-product coefficient array with coincidences; (ND₂) by pair variation for `r ≤ (N−3)/2`; census `C(N,r)` / ternary / 1 by bracket position; ★ unavoidable at `8192`; safety at `8193` = (S1) with `≤ 14` classes | `[P]`; (S1) open |
 | **TIV in hand** (O026 §125): exact even/odd descent (pair-free defect's odd power sums vanish/prescribed, pair-base prescribed by `A_U^{−1}`, free base); shell theorem without Galois; the prime enters as (TIV`^{(k)}`) at every level, density `0.79`, floor `16`, expected violations `2^{−52·2^{s−1−k}}`; corpus's `K3` = last level; ★ closes the attack at 8192 | `[P]` descent; `[D]` reading; higher levels unlisted, uncertified |
 | **the pencil descent** (O026 §126): rows = coefficients of `C(X)Ẽ_T(1/X)`; even/odd rows on `T` = rows of the twisted words `G_e, G_o` on the pair-base; a rung-`a` pencil = two twisted rung-`a/2` pencils with a shared certificate; `2^s` base pencils after `s` levels; (S1) = (S1-rec) | `[P]` descent; `[D]` recursion, open |
+| **the four tools on (S1-rec)** (O026 §127): Kummer law of a line; records = Fourier coefficients of the chord product; energy gives `u^{2−j/2} ≤ j·j!` (records `j ≤ 3`) and stops at `j = 4` where additive energy enters; the twist's price is the additive energy of the pair-free part | `[P]` for the three identities; `[D]` obligation |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row

@@ -82,4 +82,11 @@ and descent (§84), and Steps 4–6 as the first `p` digits of the tree (§§85�
 is proved for all levels. On the `2^m`-gon it does not: silent sets exist mod 2 at every rung (§93), which is exactly why
 the circle (Steps 1, 4, 5) is needed at the prime 2.
 
+**The same tools on the prize (O026 §127).** The records of a set are the Fourier coefficients of its chord product
+`Π_{u} 2\cos((φ+θ_u)/2)` (tool 1), Step 1's energy proves `u^{2−j/2} ≤ j·j!` for a silent `e_j` of a pair-free set — the three records
+nearest each end — and stops at `j = 4`, where the additive energies of the set enter (tool 2 needs the higher moments); Step 3's Kummer
+holds on every row of every integral line (tool 3); the descent of §§125–126 is Step 2 at every level (tool 4). What the prize needs
+beyond safety(3) is one inequality the four tools do not contain: the count of pair-free polygons of a given additive-energy profile
+against the count of base polygons that profile admits.
+
 **Safety(3) is proved on every regular `p^a`-gon. The prize is not proved.**
