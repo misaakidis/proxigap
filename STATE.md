@@ -74,10 +74,14 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
    of size `a−M` of a `μ_M`-coset, `a ∈ (M, 2M)`) are pierced *exactly* by their class — rank 1 exposes a full shell of the multiset
    `T ⊎ D'` — with ternary census (`5005/2059` at `(32,16,3)`; `21/19` at `(32,16,5/6/7)`): (SPLIT‴) proved for one pencil family at every `M`; the general free-row pencil at rung 3 is its class plus
    one-condition families attached to special members, each with a single certificate (`733` extra sets, `10` certificates at `(32,16,3)`, the certificates being exactly the
-   det-zero bases of the base pencil `⟨G_1,G_2⟩` at conductor `n/2`: `10 = 10`) — exactness fails for sets, not for the census. Beyond the bracket edge a class carries a varying certificate on its
-   fixed-twist *mirror* sub-families for exactly two rungs (`2M+1`, `2M+2`; reciprocal-antisymmetric words), and on no polynomial-multiple
-   (proved) or silent-record family (§135(f), a complete decision procedure per sub-family); at the menu that is `\binom{127}{62} = 2^{123.1}`
-   at rungs 8193–8194, below the `μ_{8192}` class: the answer point stands, with sub-families now in the accounting.
+   det-zero bases of the base pencil `⟨G_1,G_2⟩` at conductor `n/2`: `10 = 10`) — exactness fails for sets, not for the census. Beyond the bracket edge the rung-`a` window of a class is a rung-3 window of its
+   base, so the reciprocal words give a space of pencils with direction `(1,0,−1)` on the mirror bases (reach `[2M+1, 3M]`, one rung on the
+   one-point-defect class); the closed form `P_ε = ⟨Φ_M(1−X^{t+2M}), Φ_M X^M(1−εX^t)⟩` is pierced by exactly the Lam–Leung family
+   `F_ε = \{e_r = σ, e_1(Y) = σe_1(−Y)\}` with certificate `ε/e_1` (§135(f), proved). The sub-families that carry a varying certificate are cut by
+   *linear* conditions on the base pattern; the census is `3^{n_b/4}` when the certificate is linear in the pattern and the family size when it
+   is cubic. Exact sizes at the menu: mirror `\binom{127}{62} = 2^{123.13}`, `real12 = \{p_1, p_2 \text{ real}\}` `2^{124.14}` (cubic certificate,
+   nearly injective), `real1` `2^{154.25}` (census `≤ 2^{101.4}`): the answer point 8193 stands with `3.9` bits, level with the `μ_{8192}` class;
+   no polynomial-multiple (proved) or silent-record family carries one; a complete decision procedure per sub-family.
    The complete census of silence at conductor 32 (`1{,}099{,}351` sets): `99.0\%` of windows `≥ 2` are §120(c)'s block structure; the
    full-like terminal family (`|Y| = 16`, `e_8 = 0`) has `196{,}234` sets and `163{,}425` certificates, above `2^{N/2}`.
 18. **The prize is not proved.** Every document says so in its last line; a later statement wins.
@@ -114,8 +118,11 @@ defect. (ii) The pencils `⟨V_{D'}, X^M V_{D'}⟩` are pierced *exactly* by the
 shell `e_1..e_{M−1}` of the multiset `T ⊎ D'` and the shell theorem finishes — the template for (S1) is *make the rank condition expose a
 shell*. (iii) The general free-row pencil at rung 3 is its class plus one-condition families (`|D''| = 2`, a `2×2` determinant on the base)
 attached to special members, each with **one certificate**: (S1) should be stated for certificates, not sets — *a pencil's bad set is its
-class's ratio image plus at most (number of special members) points*. (iv) Sparse-regime primes for horizon tests: `𝔽_{40961}`, not the Fermat
-prime `𝔽_{65537}` (`ζ = 2` there). Harness `experiments/o026de_kummer_pencil_horizon.py`; scratch C programs named in its docstring.
+class's ratio image plus at most (number of special members) points*. (iv) Beyond the bracket edge the rung-`a` window of a class is a rung-3 window of its base, and the sub-families that carry a varying
+certificate are cut by *linear* (Lam–Leung) conditions on the base pattern: the census is `3^{n_b/4}` for a certificate linear in the pattern
+(`e_1`) and the family size for a cubic one — at the menu `real12 = \{p_1, p_2 \text{ real}\}` has `2^{124.14}` members, level with the
+`μ_{8192}` class, `3.9` bits under the budget; (S1) at the answer point is a statement about the linear families of every class. (v) Sparse-regime
+primes for horizon tests: `𝔽_{40961}`, not the Fermat prime `𝔽_{65537}` (`ζ = 2` there). Harness `experiments/o026de_kummer_pencil_horizon.py`; scratch C programs named in its docstring.
 
 ## What is proved and harnessed (do not redo)
 

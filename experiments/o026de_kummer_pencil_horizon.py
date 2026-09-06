@@ -1,7 +1,7 @@
 """O026 §135 — Kummer pins the window, the first pencil census is a theorem, and the complete census of silence at conductor 32.
 
 Exact arithmetic throughout: an element of Z[zeta_N] (N a power of two) is an integer vector over the basis zeta^0..zeta^{N/2-1},
-zeta^{N/2} = -1.  Runtime ~1 min.  The N = 32 figures quoted in (D) come from the C scratch programs enumall.c (all 2^31 subsets
+zeta^{N/2} = -1.  Runtime ~5 min.  The N = 32 figures quoted in (D) come from the C scratch programs enumall.c (all 2^31 subsets
 containing 0, every record), enumwin.c (all C(32,13), C(32,11) sets with a given window), termcensus.c, pencil_census.c (F_p rank test
 over all C(32,13) sets) and twoterm_w2.c (all coordinate and two-term lines x^{k+m1} + w x^{k+m2}, w in mu_32), run 2026-09-06.
 
@@ -60,6 +60,22 @@ over all C(32,13) sets) and twoterm_w2.c (all coordinate and two-term lines x^{k
       a = 7 = 2M+3 and a = 8, 9: mirror families, silent-record families e_J(Y) = 0 (J = 1, 2, 3), the class — none.
       (64, 31, 9), M = 4, a = 2M+1, F_193: all four fixed-twist mirror families carry a varying certificate; (64,27,9) with the twists
       mixed by parity does not (the span of two twists is the whole space).
+(E') [P]+[T] THE CLOSED FORM, THE EXACT FAMILIES, THE REACH, AND THE LINEAR FAMILIES OF THE ANSWER POINT.  With T ⊎ D' periodic of base Y'
+    (|D'| = delta ∈ {0,1}, |Y'| = r', conductor nb = N/M) and C = V_{D'} Phi_M G(X^M), the window at rung a reads [Z^{floor(q/M)}](G V_{Y'}):
+    base indices [r', r'+2] for delta = 0 and 2M+1 <= a <= 3M, [r'-1, r'+1] for delta = 1 and a = 2M+1 only — a rung-3 pencil on the base.
+    Reciprocal words G_i = Z^i - eps Z^{w+2-i} have rows alpha_i (1, 0, -1) on every base with v_{w+2-j} = eps v_j (the mirror bases), so
+    every pair <G_i, G_j> is pierced by the whole mirror family.  Aligned closed form P_eps = <Phi_M (1 - X^{t+2M}), Phi_M X^M (1 - eps X^t)>
+    (mod X^hi): rows ((-1)^r e_r, 0, -1) and ((-1)^{r-1} e_{r-1}, (-1)^r e_r - eps, eps e_1), so P_eps is pierced by EXACTLY the in-class family
+    F_eps = {e_r(Y) = sigma, e_1(Y) = sigma e_1(-Y)}, sigma = eps (-1)^r, certificate eps/e_1(Y) (1/e_1 with the monic locator used
+    here, which reads the blocks as e_{r-j}), at every rung 2M+1..3M, and by nothing at
+    3M+1: 39 = 39 bases, 26 certificates at (32,15,5), (32,14,6), (64,31,9), (64,28,12); 0 at (32,13,7), (64,27,13) (F_40961, both eps).
+    F_eps is a Lam–Leung family (the part c_u - sigma c_{-u} of the pattern is nb/2-periodic: no F_p accident at 40961) and e_1 is linear in
+    the pattern: census <= 3^(nb/4).  The next pencil <G_0,G_2> on the one-point-defect class needs p_1, p_2 real (real12, the antisymmetric
+    part nb/4-periodic) and has the CUBIC certificate -e_1/(e_3 - e_1): 6517 bases all pierced, 5739 certificates at (64,30,5) = (128,60,9);
+    on real1 (18337 bases) only the real12 part pierces it; rung 2M+2 at the defect class is dead (base rung 4).  Characteristic 0 at base
+    conductor 32, r = 14 (6435 mirror bases): <G_0,G_j> censuses 2187 = 3^7, 2640, 6029, 2675 — ternary for e_1, nearly injective for e_3.
+    Exact sizes at the menu (DP over orbits; 0 ∈ Y', |Y'| = 126, sum in {0,128}): mirror C(127,62) = 2^123.13, real12 2^124.14,
+    real1 2^154.25 (census <= 3^64 = 2^101.4).  The answer point 8193 stands with 3.9 bits, level with the mu_8192 class 2^124.1.
     So the reach of the mirror-reciprocal pencils is exactly 2M+2, and their census is the size of ONE axis-and-twist family,
     C(n/2M - 1, floor(r/2)) — at the menu (M = 4096, base conductor 256, r = 125): C(127, 62) = 2^123.1 at rungs 8193 and 8194, below the
     mu_8192 class (2^124.1) and the budget: the answer point 8193 stands; at every M the mirror family of the M-class is about half the
@@ -287,7 +303,150 @@ for Y in fam:
     ok += 1; i = next(i for i in range(a) if w2[i]); gam.add((-w1[i] * pow(w2[i], p - 2, p)) % p)
 assert (len(fam), ok, len(gam)) == (35, 32, 26)      # 3 bases have the second word alone in W_T (gamma = inf)
 print(f"(E) the mirror pencil <1+X-X^16, (1+X)X^2(1-X^12)> at (32,15,5) over F_40961: rank 1 on all 35 mirror bases ({ok} with a finite certificate), {len(gam)} certificates; full census over all C(32,12) sets: 79 pierced, 27 certificates (scratch) [T]")
-print("(E) at the menu: the mirror family of the mu_4096 class at rungs 8193-8194 is C(127,62) = 2^%.1f per axis-and-twist, below the mu_8192 class 2^%.1f and the budget 2^128: the answer point stands" % (math.log2(math.comb(127, 62)), math.log2(math.comb(128, 62))))
+print("(E) at the menu: the mirror family of the mu_4096 class (one missing point) at rung 8193 is C(127,62) = 2^%.1f per axis, below the mu_8192 class 2^%.1f and the budget 2^128; the general closed form, reach and the larger linear families follow in (E')" % (math.log2(math.comb(127, 62)), math.log2(math.comb(128, 62))))
+# ---------- (E') the closed form: reciprocal pencils, exact in-class families, reach, Lam-Leung families and their censuses ----------
+# Base picture (block structure, §120(c)): for T = P ⊎ D with T ⊎ D' periodic of base Y' (|Y'| = r', conductor nb = N/M), the window of
+# C = V_{D'}·Φ_M·G(X^M) on T at rung a reads the coefficients of G·V_{Y'} at base indices [r'-1, r'+1] (|D'| = 1) or [r', r'+2] (|D'| = 0):
+# a rung-3 pencil on the base.  Reciprocal words G_i = Z^i ∓ Z^{w+2-i} (w the first base index) have window ∝ (1, 0, -1) on every base with
+# v_{w+2-j} = ±v_j, and the whole picture is the mirror theorem + duality made linear.
+def _zroots(N, p):
+    g = next(x for x in range(2, p) if pow(x, N, p) == 1 and pow(x, N // 2, p) != 1); return [pow(g, i, p) for i in range(N)]
+def _mul(A, B, p):
+    C = [0] * (len(A) + len(B) - 1)
+    for u, x in enumerate(A):
+        if x:
+            for v, y in enumerate(B): C[u + v] = (C[u + v] + x * y) % p
+    return C
+def _loc(T, z, p):
+    V = [1]
+    for x in T: V = [((V[u - 1] if u > 0 else 0) - z[x] * (V[u] if u < len(V) else 0)) % p for u in range(len(V) + 1)]
+    return V
+def _window(C, V, t, a, hi, p): return [sum(V[u] * C[q - u] for u in range(len(V)) if 0 <= q - u < hi) % p for q in range(t, t + a)]
+def _rank1(w1, w2, a, p): return not any((w1[u] * w2[v] - w1[v] * w2[u]) % p for u in range(a) for v in range(u + 1, a))
+def _esym(pts, p):
+    E = [1]
+    for x in pts: E = [((E[u - 1] if u > 0 else 0) * x + (E[u] if u < len(E) else 0)) % p for u in range(len(E) + 1)]
+    return E
+def closed_form_aligned(N, k, a, p, M, eps):
+    """P_eps = <Φ_M(1 - X^{t+2M}), Φ_M X^M (1 - eps X^t)> (mod X^hi) on the M-class (M | t).  Returns (pierced in class, |F_eps|, agree, certs,
+    cert = 1/e_1 ok, char-0 pattern violations).  F_eps = {Y : e_r(Y) = sigma, e_1(Y) = sigma e_1(-Y)}, sigma = eps (-1)^r."""
+    t = N - k - a; hi = N - k; assert t % M == 0; r = t // M; nb = N // M; sigma = eps * (-1) ** r
+    z = _zroots(N, p); eta = [z[(M * y) % N] for y in range(nb)]
+    C1 = (_mul([1] * M, [1] + [0] * (t + 2 * M - 1) + [p - 1], p) + [0] * hi)[:hi]
+    C2 = (_mul([1] * M, [0] * M + [1] + [0] * (t - 1) + [(-eps) % p], p) + [0] * hi)[:hi]
+    pierced = fam = agree = bad = viol = 0; certs = set()
+    for Y in itertools.combinations(range(nb), r):
+        T = sorted((y + nb * u) % N for y in Y for u in range(M)); V = _loc(T, z, p)
+        w1, w2 = _window(C1, V, t, a, hi, p), _window(C2, V, t, a, hi, p); rk = _rank1(w1, w2, a, p)
+        E = _esym([eta[y] for y in Y], p); e1neg = sum(pow(eta[y], p - 2, p) for y in Y) % p
+        inf = (E[r] == sigma % p) and (E[1] == (sigma * e1neg) % p)
+        pierced += rk; fam += inf; agree += (rk == inf)
+        if rk and inf:
+            if E[1]:
+                u = next(u for u in range(a) if w2[u]); gam = (-w1[u] * pow(w2[u], p - 2, p)) % p; certs.add(gam); bad += (gam != pow(E[1], p - 2, p))     # monic locator here: blocks read e_{r-j}, certificate 1/e_1 for both eps (eps/e_1 with V_T = prod(1 - zeta^x X))
+            c = [1 if y in Y else 0 for y in range(nb)]; h = nb // 2       # Lam-Leung pattern of F_eps in characteristic 0
+            viol += not all((c[y] - sigma * c[(-y) % nb]) == (c[(y + h) % nb] - sigma * c[(-y - h) % nb]) for y in range(nb))
+    return pierced, fam, agree == math.comb(nb, r), len(certs), bad == 0, viol
+for (N, k, a, M), want in (((32, 15, 5, 2), 39), ((32, 14, 6, 2), 39), ((32, 13, 7, 2), 0), ((64, 31, 9, 4), 39), ((64, 28, 12, 4), 39), ((64, 27, 13, 4), 0)):
+    for eps in (1, -1):
+        res = closed_form_aligned(N, k, a, 40961, M, eps)
+        if want: assert res == (39, 39, True, 26, True, 0), (N, k, a, M, eps, res)      # exact: pierced in class = F_eps, 26 certificates eps/e_1, no F_p accident
+        else: assert res[0] == 0 and res[1] == 39, (N, k, a, M, eps, res)              # reach exactly 3M: dead at 3M+1
+        print(f"(E') P_{eps:+d} at ({N},{k},{a}) M={M} (a-2M={a-2*M}, 3M={3*M}): pierced in class {res[0]}, |F_eps| {res[1]}, exact {res[2]}, certificates {res[3]} (= 1/e_1 in the monic convention: {res[4]}), char-0 pattern violations {res[5]}; ternary bound 3^(nb/4) = {3 ** (N // M // 4)}")
+print("(E') the pencils P_eps are pierced by exactly F_eps = {e_r(Y) = sigma, e_1(Y) = sigma e_1(-Y)} at every rung 2M+1..3M and by nothing in the class at 3M+1 [P]; over F_40961 F_eps is the characteristic-0 Lam-Leung family (antisymmetric part of the pattern nb/2-periodic): no accident")
+
+def _orbits(nb, period):
+    seen = set(); out = []
+    for u in range(nb):
+        if u in seen: continue
+        orb = set(); st = [u]
+        while st:
+            x = st.pop()
+            if x in orb: continue
+            orb.add(x); st += [(-x) % nb, (x + period) % nb]
+        seen |= orb; out.append(sorted(orb))
+    return out
+def _linear_family(nb, r, period, sums):
+    """{Y' ∋ 0, |Y'| = r, ΣY' ∈ sums (mod nb), antisymmetric part c_u - c_{-u} periodic with the given period}: real1 (period nb/2), real12 (nb/4)."""
+    choices = []
+    for orb in _orbits(nb, period):
+        opts = []
+        for bits in itertools.product((0, 1), repeat=len(orb)):
+            c = dict(zip(orb, bits))
+            if 0 in c and c[0] != 1: continue
+            e = {u: c[u] - c[(-u) % nb] for u in orb}
+            if all(e[u] == e[(u + period) % nb] for u in orb): opts.append([u for u in orb if c[u]])
+        choices.append(opts)
+    for combo in itertools.product(*choices):
+        Y = sorted(u for part in combo for u in part)
+        if len(Y) == r and (sum(Y) % nb) in sums: yield tuple(Y)
+def closed_form_defect(N, k, a, p, M, i, j, period_div):
+    """Defect class D = K∖{0}: T ⊎ {0} periodic with base Y' ∋ 0.  Words C = (1 - X)·Φ_M·G_i(X^M), G_i = Z^i + eps Z^{r'-i}, eps = -(-1)^{r'} e_{r'}(Y').
+    Returns per family (all / mirror subset): size, rank-1 count, certificates."""
+    t = N - k - a; hi = N - k; tp = t + 1; assert tp % M == 0; rp = tp // M; nb = N // M
+    z = _zroots(N, p); eta = [z[(M * y) % N] for y in range(nb)]
+    def lift(G):
+        C = [0] * (M * (len(G) - 1) + 1)
+        for u, x in enumerate(G): C[M * u] = x
+        return (_mul(_mul(C, [1] * M, p), [1, p - 1], p) + [0] * hi)[:hi]
+    def Gi(i_, eps): G = [0] * (rp + 1); G[i_] = (G[i_] + 1) % p; G[rp - i_] = (G[rp - i_] + eps) % p; return G
+    st = {"all": [0, 0, set()], "mirror": [0, 0, set()]}
+    for Yp in _linear_family(nb, rp, nb // period_div, (0, nb // 2)):
+        E = _esym([eta[y] for y in Yp], p); sigma = 1 if E[rp] == 1 else -1; assert E[rp] in (1, p - 1)
+        eps = (-((-1) ** rp) * sigma) % p; C1, C2 = lift(Gi(i, eps)), lift(Gi(j, eps))
+        T = sorted(set((y + nb * u) % N for y in Yp for u in range(M)) - {0}); V = _loc(T, z, p)
+        w1, w2 = _window(C1, V, t, a, hi, p), _window(C2, V, t, a, hi, p); rk = _rank1(w1, w2, a, p)
+        for key in (["all", "mirror"] if all(((-y) % nb) in Yp for y in Yp) else ["all"]):
+            S = st[key]; S[0] += 1; S[1] += rk
+            if rk and any(w2): u = next(u for u in range(a) if w2[u]); S[2].add((-w1[u] * pow(w2[u], p - 2, p)) % p)
+    return {key: (S[0], S[1], len(S[2])) for key, S in st.items()}
+res_def = {}
+for (N, k, a, M, i, j, pd) in ((64, 30, 5, 2, 0, 2, 4), (64, 30, 5, 2, 0, 1, 4), (64, 30, 5, 2, 0, 2, 2), (64, 29, 6, 2, 0, 2, 4), (128, 60, 9, 4, 0, 2, 4)):
+    res_def[(N, k, a, M, i, j, pd)] = R = closed_form_defect(N, k, a, 40961, M, i, j, pd)
+    print(f"(E') defect class, ({N},{k},{a}) M={M} nb={N//M} r'={(N-k-a+1)//M}, pencil <G_{i},G_{j}> on {'real12' if pd == 4 else 'real1'}: all {R['all']}, mirror subset {R['mirror']}  (size, rank 1, certificates)")
+assert res_def[(64, 30, 5, 2, 0, 2, 4)] == {"all": (6517, 6517, 5739), "mirror": (6435, 6435, 5737)}       # the cubic-certificate pencil on the whole of real12
+assert res_def[(128, 60, 9, 4, 0, 2, 4)] == res_def[(64, 30, 5, 2, 0, 2, 4)]                                # the lift is the base problem: M = 4 reads the same numbers
+assert res_def[(64, 29, 6, 2, 0, 2, 4)]["all"][1] < 10                                                        # rung 2M+2 at the one-point-defect class is base rung 4: dead
+assert res_def[(64, 30, 5, 2, 0, 2, 2)]["all"][1] == 6517                                                     # on real1 (18337 bases) only the real12 part pierces <G_0,G_2>
+def linear_family_count(nb, r, period, sums, mirror=False):
+    """Exact size of the linear family by DP over the orbits of <u -> -u, u -> u + period> (0 in Y', |Y'| = r, ΣY' in sums)."""
+    from collections import defaultdict
+    dp = defaultdict(int); dp[(0, 0)] = 1
+    for orb in _orbits(nb, period):
+        pats = defaultdict(int)
+        for bits in itertools.product((0, 1), repeat=len(orb)):
+            c = dict(zip(orb, bits))
+            if 0 in c and c[0] != 1: continue
+            e = {u: c[u] - c[(-u) % nb] for u in orb}
+            if mirror and any(e.values()): continue
+            if not all(e[u] == e[(u + period) % nb] for u in orb): continue
+            pats[(sum(bits), sum(u * b for u, b in zip(orb, bits)) % nb)] += 1
+        new = defaultdict(int)
+        for (s, m), v in dp.items():
+            for (ds, dm), w in pats.items():
+                if s + ds <= r: new[(s + ds, (m + dm) % nb)] += v * w
+        dp = new
+    return sum(v for (s, m), v in dp.items() if s == r and m in sums)
+assert linear_family_count(32, 15, 8, (0, 16)) == 6517 and linear_family_count(32, 15, 16, (0, 16)) == 18337 and linear_family_count(32, 15, 16, (0, 16), mirror=True) == 6435
+menu = {name: linear_family_count(256, 126, per, (0, 128), mirror=mir) for name, per, mir in (("mirror", 128, True), ("real12", 64, False), ("real1", 128, False))}
+assert menu["mirror"] == math.comb(127, 62) and menu["real12"] == 23482431796715216679588824586767459703
+print("(E') at the menu (mu_4096 class with one missing point at rung 8193, base conductor 256, r' = 126): mirror family 2^%.2f = C(127,62), real12 2^%.2f, real1 2^%.2f; the mu_8192 class C(128,62) = 2^%.2f; budget 2^128" % tuple(math.log2(x) for x in (menu["mirror"], menu["real12"], menu["real1"], math.comb(128, 62))))
+# characteristic 0: the e_1 pencil is ternary (3^(nb/4-1) on the axis-free mirror family), the cubic pencil <G_0,G_3> is nearly injective
+import cmath
+def char0_census(nb, r):
+    eta = [cmath.exp(2j * math.pi * y / nb) for y in range(nb)]; vals = [set() for _ in range(4)]; fam = 0
+    for P in itertools.combinations(range(1, nb // 2), r // 2):
+        Y = [y for y in P] + [nb - y for y in P]; fam += 1
+        V = [1]
+        for y in Y: V = [((V[u - 1] if u > 0 else 0) - eta[y] * (V[u] if u < len(V) else 0)) for u in range(len(V) + 1)]
+        V += [0, 0, 0]
+        for j in range(1, 5): vals[j - 1].add(complex(round((V[r - j] - V[r + 2 - j]).real, 6), round((V[r - j] - V[r + 2 - j]).imag, 6)))
+    return fam, [len(s) for s in vals]
+fam0, cens0 = char0_census(32, 14)
+assert (fam0, cens0[0], cens0[2]) == (6435, 2187, 6029) and cens0[0] == 3 ** 7
+print(f"(E') characteristic 0, axis-free mirror family at base conductor 32, r = 14 ({fam0} bases): census of <G_0,G_j>, j = 1..4: {cens0} — the e_1 pencil saturates the ternary bound 3^(nb/4-1) = 2187, the cubic pencil <G_0,G_3> is nearly injective (6029/6435); at the menu the mirror/real12 censuses are bounded by the family sizes 2^123.1/2^124.1, the e_1 pencil by 3^64 = 2^101.4 on its 2^154.3-member exact family")
+print("(E') reading: beyond the bracket edge the answer point 8193 stands with 3.9 bits (real12 2^124.14 vs 2^128), the same margin as the mu_8192 class; the varying certificates on sub-families are cut by LINEAR (Lam-Leung) conditions on the base pattern, and the census is the family size when the certificate is a non-linear record function")
+
 
 # ---------- (C) the complete census of silence at N = 16 ----------
 N = 16; h = 8
