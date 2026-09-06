@@ -33,6 +33,8 @@ scoreboard; update it at every wave gate.
 > against `r = 2^{254.9}`) and one exact SVP certifies it; the census of the restricted family is `3^{82} = 2^{129.96}` against `ε*r = 2^{126.86}`.
 > **§146:** the quadratic pencils `K_φ = q𝔽[Y]` force every twist with `q ∣ A_c − yB_c` for all pair parts, so the extremal census at
 > `8193` is at least `≈ 1.25·C(128,62) ≈ 2^{124.4}` (given distinctness): margin `≈ 3.6` bits, and (IB) becomes (IB′).
+> **Scoreboard note (O026 §§162–164):** the five-set identity raises the extremal census at 8193 to `≥ 1.35·C(128,62) = 2^{124.5}` (margin 2.35 bits to `2^{126.86}`); the `π`-pencil is a second family at `0.94·C(128,62)`; §146(a)'s "layer 1 harmless" is retracted (layer-1-pierced sets carry the reflection family at layer 2); the layer-2 safety residue is (β″). The prize is not proved.
+
 > **Scoreboard: O1 closed (ℤ-form); O3 reduced to one named computation of cost `2^{84}`; O2, O4, O5, O6 open. The prize is
 > not proved.**
 

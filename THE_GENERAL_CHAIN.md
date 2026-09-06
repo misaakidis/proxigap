@@ -219,6 +219,7 @@ What the chain says to a STARK implementer:
 | **the layer theorem; effectivity form** (O026 §161): census `≤ Σ_j C(128−2j,62−j)·N^{(j)}_{max}`, attacker-free layer maxima; allowance `Σ w_j N_j ≤ 4.92`; ineffective universality for large smooth primes; `(★′)` certificate `2^{55}` nodes | proved as stated; effective threshold open |
 | **the structural lines at layer 2** (O026 §162): five-set identity (five forced classes), reflection families (8064 on a line via layer-1 piercing), extremal census `≥ 1.35·C(128,62)`; residue = quadratic accidents + linear-capture concentration at `2^{−12}` (Halász regime) | identities proved; residue open |
 | **layer-1 census is the crux; Littlewood–Offord** (O026 §163): (β′) rank-2 layer-1 census `≤ 2^{114}`; two-point pencils → 1-dim subset-product concentration `2^{−20}` via Cauchy–Schwarz on collision energies; Halász `k=4`; relation counts ≤ 3× trivial | reductions proved; Halász in `ℤ/(r−1)` unwritten |
+| **the `π`-pencil; (β″); explicit moment inequality** (O026 §164): `[X]` §163(b),(β′); `π`-pencil census `0.94·C(128,62)` (verified at conductor 32); (β″) with multiplier `m_S(m_S−1)`; `ρ ≤ 2^{−24.85}·R_4^±/R_4^{triv}` proved; coefficient-type pencils conditional on relation counts | proved / conditional |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row
