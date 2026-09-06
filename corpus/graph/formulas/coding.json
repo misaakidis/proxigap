@@ -1,0 +1,71 @@
+{
+ "M.five_set_identity": {
+  "area": "coding",
+  "expr": "A_{F\\x} - x*B_{F\\x} = B_F  for any five points F and x in F  (A, B = even/odd parts of the locator; B_F = Y^2 + e_2(F) Y + e_4(F))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field, any five distinct points; consequence: the quadratic pencil with kernel B_F*F[Y]_{<=60} forces the five 4-sub-twists of F for every pair part coprime to B_F (five distinct certificates) and the 6-supersets F+{x'} with one shared certificate; extremal census at 8193 >= 1.35*C(128,62) = 2^124.5",
+  "kind": "EQUATION",
+  "payoff": "corrects O026 §146(e)(i): the beta=0 design gives one mu_4-orbit (two classes), the five-set pencil gives five; extremal census at 8193 is 1.35*C(128,62), margin 2.35 bits to 2^126.86",
+  "provenance": [
+   {
+    "commit": "5624d2fa",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A,B": {
+    "range": "F[Y]",
+    "role": "even/odd parts of the locator of a point set"
+   },
+   "F": {
+    "range": "pair-free subset of mu_256, or any five field points",
+    "role": "five-point set"
+   },
+   "e_2,e_4": "O.e_j",
+   "x": {
+    "range": "F",
+    "role": "a point of F"
+   }
+  },
+  "verified_how": "symbolic: C_F = (X - x) C_c gives A_F = Y B_c - x A_c and B_F = A_c - x B_c; the 3x3 collinearity determinants of the J-vectors of F\\x vanish identically over Q(x_1..x_5) (sympy); five-point lines observed in the exhaustive collinearity classification at conductors 16 and 32"
+ },
+ "M.reflection_twist_line": {
+  "area": "coding",
+  "expr": "c = {x, k/x, x', k/x'}  =>  e_3(c) = k e_1(c), e_4(c) = k^2, B_c = -e_1(c)(Y + k) ; all such 4-twists lie on the line e_3 = k e_1 of P^2, and a pencil realizes that line on the pair part S iff (Y+k) W_S lies in its kernel, i.e. iff S is pierced at |c|=2 with record ratio -phi(Y W_S)/phi(W_S) = k",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field; for k in mu_256 of odd exponent the family has C(128,2) - 64 = 8064 pair-free members (4032 certificate classes), the largest fibre of e_3/e_1 (computed: C(N/2,2) - N/4 at N = 16, 32, 64); non-polygon fibres are at most 40 sets at N <= 64",
+  "kind": "EQUATION",
+  "payoff": "ties the |c|=4 census to the |c|=2 census: a layer-1-pierced rank-2 pair part carries up to m_S(m_S-1) <= 1122 twist classes at layer 2 (mean 308); the crude 'sets times maximum' bound of O026 §161 is vacuous",
+  "provenance": [
+   {
+    "commit": "5624d2fa",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "W_S": {
+    "range": "F[Y]_{<=60}",
+    "role": "pair-part locator"
+   },
+   "c": "O.T",
+   "e_1,e_3,e_4": "O.e_j",
+   "k": {
+    "range": "F_r^x, polygon point for the large family",
+    "role": "reflection centre"
+   }
+  },
+  "verified_how": "symbolic (product of X^2 - s X + k factors); exhaustive collinearity classification modulo 61-bit primes at conductors 16, 32, 64 (C program)"
+ }
+}

@@ -3817,6 +3817,32 @@
   "status": "DERIV",
   "verified_how": "[P] -- from the closed form of a full coset's polynomial"
  },
+ "K.coding.pi_pencil_layer1_not_harmless": {
+  "concepts": [
+   "C.correlated_agreement"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.delta_star",
+  "payoff": "the layer-2 safety statement at 8193 is (beta''): the sum over layer-1-pierced rank-2 pair parts of the compatible twists on their line is at most 2^126.4; the pi-pencil is the known extremal case of the mechanism at 2^124.0",
+  "provenance": [
+   {
+    "commit": "0fa3de2f",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A pair part pierced at |c|=2 with rank-2 image carries at |c|=4 the reflection family of its record ratio; the pi-pencil phi1=[Y^0]+alpha[Y^61], phi2=ev_{y3}+beta ev_{y4} (y4=alpha/pi0) pierces C(127,59)/128 = 2^115.7 pair parts this way, layer-2 census 0.94*C(128,62); O026 §146(a)'s 'layer 1 harmless' is retracted.",
+  "states": "M.reflection_twist_line",
+  "status": "PROVED",
+  "verified_how": "symbolic derivation (O026 §163(a), §164(a)); exhaustive check at conductor 32 (16 labels, |S|=6, all 29120 pair-free 4-twists, 41-bit prime): 2472 pierced pairs = predicted compatible reflection twists, 1236 distinct certificates, 0 pierced outside the family"
+ },
  "K.coding.pigeonhole_collapse_machine_checked": {
   "concepts": [
    "C.correlated_agreement"
