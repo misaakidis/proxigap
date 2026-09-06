@@ -17,7 +17,8 @@ over all C(32,13) sets) and twoterm_w2.c (all coordinate and two-term lines x^{k
     EXACTLY the class (size C(n/2-1, (t-1)/2)) and the census is #{e_1(Y) : Y ⊆ Z/(n/2), 0 ∈ Y, |Y| = (t+1)/2}: 21 sets / 19 values at
     (16,8,3) — verified over F_97 on all C(16,5) sets by the rank test (over F_17: 29 = 21 + 8 modular accidents, dense regime);
     5005 sets / 2059 values at (32,16,3), verified over F_65537 on all C(32,13) sets (scratch).  Compare the x^k lines at (32,16,3):
-    coordinate censuses 40 / 100 / 32 (m = 4, 8, 12), two-term max in (D).
+    coordinate censuses 40 / 100 / 8 (m = 4, 8, 12); every two-term line x^{k+m1} + w x^{k+m2} (w in mu_32) scanned: max 449 at the
+    reciprocal line x^{k+2} + w x^{k+14} (rung 5: max 4 = the coordinate line's).  Hierarchy: coordinate 100 < two-term 449 < pencil ~5000.
 (B') [P] THE GENERAL FORM.  M = 2^s, a in [M+1, 2M-1], t ≡ 2M-a (mod M); D' a subset of size a-M of one mu_M-coset K, D = K \ D'.  The pencil
     {V_{D'}(X)(1 + gamma X^M)} is pierced by T iff the multiset T ⊎ D' is mu_M-periodic, i.e. iff T = P ⊎ D with P mu_M-periodic disjoint from K:
     the top coefficient of V_{T⊎D'} sits inside the window with M-1 zero columns above it, so rank 1 forces u_{top-1} = ... = u_{top-M+1} = 0,
@@ -212,7 +213,8 @@ Q = dict(
     silent_sets_containing_0=1_099_351,                 # of 2^31 - 1 subsets containing 0 (enumall.c)
     middle_r16=(196_234, 163_425),                      # |Y|=16, e_8=0: sets, distinct e_9 (termcensus.c); 2^{N/2} = 65536
     middle_r8=(11_188, 9_697),                          # |Y|=8, e_4=0 (§119(d) count), distinct e_5
-    rate_half_rung3=dict(m4=(1120, 40), m8=(173_088, 100), m12=(1120, 32)),   # (32,16,3): pierced sets, census (enumwin.c)
+    rate_half_rung3=dict(m4=(1120, 40), m8=(173_088, 100), m12=(1120, 8)),    # (32,16,3): pierced sets, census (twoterm_w2.c, enumwin.c)
+    two_term_max_rung3=449, two_term_max_rung5=4,                                # max over all two-term lines x^{k+m1} + w x^{k+m2}, w in mu_32
     rate_half_rung5=dict(m8=(8096, 4)),                                        # (32,16,5)
     windows_ge2=(279_679, 276_999),                      # maximal silent windows of length >= 2: total, explained by block structure
     pencil_32_16_3=(5005, 5005, 2059),                   # (pierced, in class, census) over F_65537, pencil <(1+X), X^2(1+X)>
