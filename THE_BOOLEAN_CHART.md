@@ -1037,6 +1037,14 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The self-pierced twists are the finer layer (O026 §138) `[P]`+`[D]`:** `[X]` on §137(c): unions of at least four half-cosets in
+  distinct `μ_M`-cosets are coset-free and self-pierced. The block matrix factors as a Vandermonde times a label Reed–Solomon lift, so
+  self-piercedness is the intersection of two MDS codes and forces more than `M` missing points; the self-pierced twists collapse the
+  window to two conditions and move the certificate, and the residue of the block theorem at modulus `M` is the `μ_{M/2}`-layer under two
+  conditions, recursively the finer layers under `2^r` conditions (the layer squares per level: closable only through the certificate
+  map). The two conditions are §126's twisted base pencil with the half-coset labels as a pair-free twist: (S1-rec) at the base conductor,
+  with explicit vanishing-sum identities at conductor 256 at the prize. The prize is not proved.
+
 - **Self-pierced sets (O026 §137) `[P]`+`[D]`:** a coset-free set is self-pierced iff its coset interpolants span at most `q` dimensions,
   iff the complete-homogeneous blocks of the set `S` of points it lacks are dependent, iff some polynomial with a gap of length `M−1`
   followed by `q+1` monomials spaced by `M` vanishes on `S`. Cosets minus at most `M` points in total are never self-pierced, nor is any
