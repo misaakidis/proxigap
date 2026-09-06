@@ -1037,6 +1037,13 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The fibre theorem (O026 §131) `[P]`+`[D]`:** on a line through `x^k` with word `F` of degree `d`, a set is pierced iff its record
+  polynomial satisfies the Padé condition `Ẽ_T ≡ L/F^{rev} \pmod{Z^d}`, `\deg L ≤ d−a`; two pierced sets with the same low records
+  `e_1..e_{d−a}` differ by whole cosets of the subgroup of order `M_d` (least power of two `≥ d`); the certificate is constant on such a
+  class unless `d` is a power of two. So every word of degree `≤ a`, with any roots, has census `≤ 1` (or `≤ 2^{n/d}` at `d = 2^j`): single
+  words carry no census at the rungs `2^j+1`, and the middle-gap content of O2 for the star is the number of classes whose truncated
+  record polynomial lies in the word's Padé subspace. General pencils are not covered. The prize is not proved.
+
 - **The twist condition, directly (O026 §130) `[P]`+`[D]`:** `[X]` §129(c): the norm transfer with all of a level's conjugate primes is
   the Minkowski floor `16` of §125(d), at every level. TIV at level `k` is the negacyclic Reed–Solomon code of length `N_k/2` over `𝔽_p`
   with `⌊h_k/2⌋` consecutive zeros having no ternary codeword; the BCH bound gives the floor `⌊h_k/2⌋+1` (`4097` at the top level, `2` at
