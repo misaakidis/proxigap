@@ -24,6 +24,18 @@ over all C(32,13) sets) and twoterm_w2.c (all coordinate and two-term lines x^{k
     i.e. e_1 = ... = e_{M-1} = 0 on T ⊎ D', and the shell theorem (§116(b); its proof never uses that T is a set) makes T ⊎ D' periodic.
     Census = #{e_1(Y') != 0}, Y' = Y ∪ {kappa} the base of T ⊎ D' (kappa the base point of K).  Verified here at (16,4,a) for M=2 (a=3) and M=4 (a=5,6,7) over F_97, and quoted at (32,16,5/6/7)
     over F_65537: 21 pierced = the class C(7,2), census 19 = #e_1(Y ∪ {0}), each — the first family of pencils whose census is a theorem at every M.
+(B'') [T]+[P] THE GENERAL FREE-ROW PENCIL AT RUNG 3.  The nullspace of §123(b) at M=2, D={0} is exactly {(1+X) G(X^2)} (C(X)(X-1) has zero odd
+    coefficients iff c_{2j} = c_{2j+1}), so the general pencil is <(1+X)G_1(X^2), (1+X)G_2(X^2)>.  With U = T ⊎ {n/2}, V_U = A(X^2) + X B(X^2), the
+    rows are ([Y^m](B G_j), [Y^{m+1}](A G_j), [Y^{m+1}](B G_j)) (m = (t-1)/2), rank 1 iff proportional.  U = P' ⊎ D'' (pairs + pair-free part):
+    D'' = ∅ (the class, always pierced); |D''| = 2 gives A = (Y - c)W', B = c' W' up to units, so T pierces iff the 2x2 determinant of the top
+    two coefficients of W'G_1, W'G_2 vanishes — ONE quadratic condition on the base; |D''| >= 3 is two conditions.  At (32,16,3), all C(32,13)
+    sets over F_65537 and F_40961 (scratch pencil_census2.c): pencil G_1 = [-1,-2,1,-2,2,2,2,2], G_2 = [-1,-2,2,-2,2,2,-2,2]: pierced 5738/5740,
+    class 5005, 733 integral extras common to both primes (540 with |D''|=2 from D = {0,x,y}, 193 with D = {x}), carrying only 10 distinct
+    certificates (three of them 200 sets each) — the extras belong to special members of the pencil, e.g. G_1 - G_2 = Y^2(4Y^4 - 1);
+    census 4793/4698, fibre ≈ 1.05.  Pencil G_1 = [-2,-2,-2,1,-1,1,1,-1], G_2 = [-2,-1,2,2,1,2,1,-2]: pierced 5005 = the class over F_40961,
+    census 4715 (fibre 1.06); over F_65537 19 extra sets — a Fermat-prime artefact (2 has order 32 there, so zeta = 2 and the records are
+    small integers): use F_65537 with care.  So the C(N,r)-census pencils are pierced by their class plus special-member families of ONE
+    certificate each: exactness of the class fails for special G, the census does not.  Checked here at (16,8,3) over F_97 and F_193.
 (C) [T] THE COMPLETE CENSUS OF SILENCE AT CONDUCTOR 16 (recomputed here) AND 32 (quoted).  Every subset, every record.
 (D) [T] quoted N = 32 figures, with the mechanism classification of every silent window of length >= 2.
 """
@@ -116,6 +128,33 @@ for M, alist in ((2, (3,)), (4, (5, 6, 7))):
         assert pc == inc == math.comb(NM - 1, r) and cen == len(vals), (M, a, pc, inc, cen, len(vals))
         print(f"(B') (16,4,{a}) M={M} D'={Dp} D={D}: pierced {pc} = class C({NM-1},{r}) = {inc}, census {cen} = #e_1(Y ∪ {{0}}) [P]+[T]")
 print("(B') (32,16,a) M=4, a=5,6,7 over F_65537 (scratch pencil_census.c, all C(32,t) sets): pierced 21 = class C(7,2), census 19 = #e_1(Y), each [T]")
+
+# ---------- (B'') general free-row pencils at (16, 8, 3): integral G, two primes, extras and their certificates ----------
+def pencil_general(N, k, a, p, G1, G2):
+    t = N - k - a; hi = N - k
+    C1 = [G1[u // 2] % p for u in range(hi)]; C2 = [G2[u // 2] % p for u in range(hi)]   # (1+X) G(X^2)
+    g = next(x for x in range(2, p) if pow(x, N, p) == 1 and pow(x, N // 2, p) != 1); z = [pow(g, i, p) for i in range(N)]
+    out = {}
+    for T in itertools.combinations(range(N), t):
+        V = [1]
+        for x in T: V = [((V[i - 1] if i > 0 else 0) - z[x] * (V[i] if i < len(V) else 0)) % p for i in range(len(V) + 1)]
+        def win(C): return [sum(V[u] * C[t + i - u] for u in range(t + 1) if 0 <= t + i - u < hi) % p for i in range(a)]
+        w1, w2 = win(C1), win(C2)
+        if (not any(w1) and not any(w2)) or any((w1[i] * w2[j] - w1[j] * w2[i]) % p for i in range(a) for j in range(i + 1, a)): continue
+        if not any(w2): continue
+        i = next(i for i in range(a) if w2[i]); out[T] = (-w1[i] * pow(w2[i], p - 2, p)) % p
+    return out
+N, k, a = 16, 8, 3
+cls16 = {T for T in itertools.combinations(range(N), 5) if in_class(T)}; res = []
+for G1, G2 in (([-1, -2, 1, -2], [-1, -2, 2, -2]), ([1, 2, -1, 1], [2, -1, 1, 1]), ([1, 1, 1, 1], [1, -1, 1, -1])):
+    r97, r193 = pencil_general(N, k, a, 97, G1, G2), pencil_general(N, k, a, 193, G1, G2)
+    ex = (set(r97) - cls16) & (set(r193) - cls16)
+    gam = {r193[T] for T in ex}; incl = len(cls16 & set(r97) & set(r193))
+    res.append((len(r97), len(r193), incl, len(ex), len(gam), len(set(r97.values())), len(set(r193.values()))))
+    print(f"(B'') (16,8,3) G1={G1} G2={G2}: pierced {len(r97)}/{len(r193)} over F_97/F_193, class members pierced {incl} of {len(cls16)}, integral extras {len(ex)} with {len(gam)} certificate(s); census {len(set(r97.values()))}/{len(set(r193.values()))}")
+assert res == [(93, 93, 21, 72, 1, 16, 16), (21, 21, 21, 0, 0, 21, 21), (1287, 1287, 15, 1272, 1, 1, 1)], res
+# the third pencil has G1 ± G2 both divisible by 1 + Y^2: a common factor V_K (K a coset of mu_8) — the hidden-codeword case of §121(b), census 1
+print("(B'') (32,16,3) scratch: G1=[-1,-2,1,-2,2,2,2,2], G2=[-1,-2,2,-2,2,2,-2,2]: 5738/5740 pierced over F_65537/F_40961, class 5005, 733 integral extras with 10 certificates, census 4793/4698; G1=[-2,-2,-2,1,-1,1,1,-1], G2=[-2,-1,2,2,1,2,1,-2]: exactly the class over F_40961, census 4715 [T]")
 
 # ---------- (C) the complete census of silence at N = 16 ----------
 N = 16; h = 8
