@@ -13,7 +13,7 @@ build / verify / CLI tasks.
 | Lean formalization (primary product) | `Proxigap/`, `Proxigap.lean` | Machine-checked definitions, grand-challenge statements, and `native_decide` certified attack instances |
 | Rust reference impl | `rust/` (`diamantane`, `crystalline`) | Cargo workspace; syndrome compressor + FRI-style STARK prover/verifier. Zero external crates |
 | stark-lint | `linter/stark_lint.py` | Stdlib-only CLI parameter linter; verdicts backed by Lean theorems |
-| Experiments | `experiments/*.py` | ~541 ad-hoc verification scripts (optional) |
+| Experiments | `experiments/*.py` | verification harnesses, one per banked result (`o026*.py` for the current round); optional |
 
 ## Cursor Cloud specific instructions
 
@@ -46,6 +46,29 @@ Standard build/run commands live in `README.md` (Lean), `rust/README.md`, and
   it is intentionally not in the startup update script since experiments are optional.
 - **The `flake.nix` / `nix develop` CAS shell (Sage, PARI/GP) is optional** and only needed
   for heavy computer-algebra empirics. Nix is not installed by default.
+
+## Research workflow (the campaign's conventions)
+
+The mathematics lives in Markdown with harnesses; the conventions below are what every agent that banks a result follows.
+
+- **Where the state is.** `STATE.md` is the handoff (current frontier, next action, do-not-repeat list). `PRIZE_GRAPH.md` is
+  the scoreboard (the open items O1–O6 and the answer point). The round note `notes/PRIZE_PROOF_O026_20260902.md` holds the
+  numbered results; `THE_BOOLEAN_CHART.md` §16 has one bullet per result; `THE_GENERAL_CHAIN.md` is the ledger of statuses.
+- **Status tags** on every claim: `[P]` proved, `[T]` computed exactly (with the harness named), `[M]` measured/sampled,
+  `[C]` conjecture, `[D]` derived reading, `[X]` retracted. A retraction is written into the text with `[X]` and its reason;
+  nothing is deleted or rewritten. **A later statement wins** when two conflict.
+- **Banking a result** (in this order): a numbered section appended before `## AUDIT` in the round note, ending with a status
+  line that says whether the prize is proved (it is not); a row inserted at the top of the audit table; a bullet in
+  `THE_BOOLEAN_CHART.md` §16 before the most recent one; the scoreboard/ledger rows touched if the status of an open item
+  changed; a harness `experiments/o026XX_<name>.py` whose docstring states the claims and whose asserts encode the numbers
+  — **commits are gated on the harness passing**; then commit and push with a message that states the result, not the activity.
+- **Method.** Work symbolically first and measure only what has no closed form. Run every census from the horizon — the
+  smallest conductor where the phenomenon is visible — and state the closed form only after the exact numbers agree with it.
+  Fence every result by the place it uses (archimedean / ramified / unramified) so a failure points at one step.
+- **Long computations** go in the background with `nohup` and a log in the scratchpad; the harness that gets committed
+  should run in minutes (state the runtime in its docstring) and may assert numbers obtained by a longer scratch run,
+  naming that run. Kill your own processes with an anchored pattern (`pkill -f "^python3 name.py"`), never a bare word.
+- **Never** put a model identifier in a commit, a note, a comment, or a harness.
 
 ## Git rules — the remote is shared state
 
