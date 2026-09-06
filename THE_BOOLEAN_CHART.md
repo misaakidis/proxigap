@@ -1038,6 +1038,18 @@ Harness `experiments/o026_radial_escape.py`.
   `experiments/o026ce_geometric_proof.py`.
 
 - **What would prove the prize; the joint rung; the core lemma for pencils (NS1001 §§1–6, `notes/PRIZE_PROOF_NS1001_20260906.md`) `[P]`+`[D]`:** the MCA bad set at rung `a` equals the exact-rung certificate set for every pencil over every field (agreement sets larger than `k+a` add nothing, by gluing joint codewords across `(k+a)`-subsets); the safety half quantifies over `𝔽_p`-words with no lift to `ℤ[ζ]`, so every Galois/vanishing-sum argument covers cyclotomic pencils only; distinct certificates of a pencil are `(a−a_0)`-separated with `a_0` the joint rung (O026 §126(c) needs `a − a_0`; hidden-codeword pencils are `a_0 = a−1`, free-row pencils attain `a_0 = 1`); same-certificate sets at distance `s ≤ a` share a core pierced at rung `a+s` and every `t`-set through it is in the fibre, over every field; the only field-free rung is unique decoding; the safety half is a property of the prime ideal with no feasible certificate (a generalized weight of a code of length `2^{251.5}p`) while the attack has a `2^{84}` one; the resolving statement is a subspace-design theorem over `𝔽_p` at exponential family size, not in the literature; designed twists above level one need rank-one polyphase residues mod the quadratic, which no 4-point level-2 twist has and an 8-point one has only under two ring identities, so the designed census at 8193 is pinned at `≈ 1.25·C(128,62)` and the attack side cannot move the answer point by design. **The prize is not proved.**
+- **Which monomial pencils are census-bearing; the `|c| = 4` identity; the attack certificate's price (O026 §156) `[P]`+`[D]`:** the `(e_0,e_{j'})`
+  certificate depends on one record, invariant under coset swaps for `M' > j'`, so small `j'` are far below budget and the dangerous monomial
+  pencils are the middle ones, whose twisted incidences are weighted silent records of order `j'−1` (six tower levels, beyond §154's first-order
+  bound). At `|c| = 4` the incidence says a ratio of consecutive records of the pair labels equals a twist invariant. The attack certificate:
+  the `ℓ^1` Fourier bound on fibres is `2^{66.8}` under equidistribution of the `μ_{256}`-orbits (the corpus's `π^2/9` is the variance of
+  `\log|1+2\cos 2πx|`), moment certificates die on the diagonal `19^{128}`, and enumeration remains the only certificate. The prize is not proved.
+- **The chain in final form, budget corrected (O026 §155) `[P]`+`[D]`:** the prize's allowance is `ε*·|𝔽| = r/2^{128} = 2^{126.86}` at BLS12-381,
+  not `2^{128}`; the known extremal census `2^{124.41}` has `2.45` bits of room. Ten steps: certificates, periodic classes, twists, descent,
+  unaligned sets, forcing, local structure, the ring count (theorems), then (★_{8192}) `N_p < 2^{76.0}` (a short-vector count in `𝔭`) and (IB′)
+  `d_2(C_𝒱) > |𝒱| − 2^{126.57}`. No field-free chain exists: the answer point is a property of `𝔭` (radix fields make the attack elementary and
+  short-vector-rich ideals lower the point). (IB′) is a rank-drop, not a ternary witness, so the corpus's `N_0 ≤ 3` condition is superseded in
+  form. The prize is not proved.
 - **The energy bound closes (L2) for the second record (O026 §154) `[P]`+`[D]`:** the coefficient norm of the square of a cyclotomic integer is
   the fourth moment of its embeddings, so a ternary element of weight `ρ` whose square has coordinates bounded by `B` has `ρ ≤ 8B`; an
   `e_2`-silent subset of the 128-gon has a pair-free part of at most 18 points, the `e_2`-silent 61-sets number at most `2^{99.3}`, and the
