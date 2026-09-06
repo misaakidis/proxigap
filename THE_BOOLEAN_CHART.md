@@ -1037,6 +1037,13 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The descent for the coordinate lines (O026 §119) `[T]`:** two consecutive silent records force periodicity only without
+  defects (`{0,1,4,8,12}` has `e_2 = e_3 = 0`); the certificate does not see the defect, so the gap theorem is about census.
+  For periodic sets the window halves at the base, ending at one silent record: at `N = 16` the sets with `e_2 = 0` are exactly
+  4 cosets of `μ_4` and 48 pair-and-mirror sets `{y, y+8, y±d}` (48 certificates: the census 49 of §115); at `N = 32` the sets with
+  `e_4 = 0` number 11,188 = `1.7·3^{N/4}`, all with an antipodal pair. O2ℤ for coordinate lines = (L1) classify the sets with one
+  silent record + (L2) count them by `N^{O(1)}3^{N/4}`. Harness `experiments/o026dc_descent.py`.
+
 - **Ground truth in the sparse regime (O026 §118) `[T]`:** every line at conductor 16 over `𝔽_97` and `𝔽_113`: at rate ½ rung 4
   the maximum census is 4, attained only by §116's periodic family, with a residue of 3 on generic lines; rungs 5–6 and rate ¼
   rungs 8–9 have census 1 everywhere (only lines one point from the code are pierced by many sets, all with one certificate).
