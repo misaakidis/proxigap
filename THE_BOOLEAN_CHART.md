@@ -1037,6 +1037,14 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The culprit and the annihilator module (O026 §121) `[P]`+`[D]`:** a set pierces a line iff the line's coefficient sequence
+  satisfies the linear recurrence of the set's locator at `a−1` positions, the certificate being the recurrence's prediction for the
+  `x^k` slot. Because the window `t+a−1` is shorter than `2t`, the annihilators form a two-generated module (a Hankel kernel), not an
+  ideal; the two-term line's module is `{A(X^t − ε) + B X^{a−M}}`. The core problem, with nothing else in it: **count the completely
+  split members of a two-generated module with trivial gcd.** Pierced sets are the agreement sets of `u_1/u_2` with the module's
+  rational functions; decimating the recurrence is the descent on lines, an identity with no product-gap obstruction. No harness,
+  by instruction.
+
 - **Lattice cost reconciled, terminal family at `N = 64`, decimation (O026 §120) `[T]`+`[P]`+`[D]`:** at BLS12-381 `r` BKZ-40
   reaches norm² 341 against a Gaussian heuristic of 118 and a ternary target of 64; a planted witness would be found only from
   block size ≈ 100 (sieving), and certified absence costs `2^84` nodes after BKZ-40, `2^68` after BKZ-110 — the corpus's "one BKZ

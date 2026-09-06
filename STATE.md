@@ -34,16 +34,19 @@ vanishing sum of roots of unity, hence antipodal pairing (Lam–Leung); for peri
 of every line is governed by the size of that terminal family, which is the staircase `3^{N/4}` up to a polynomial (§119(d)).
 
 ### NEXT ACTION (the sharp checkpoint)
-**Prove the decimation lemma and the terminal price bound (O026 §120(c)).** A gap of length `≥ M` on `T = P ⊎ D` (`P` `μ_M`-periodic
-with base locator `W`, `D` a defect) is `M` single-coefficient conditions `[Y^{q_r}](G_r·W) = 0` with cofactors `G_r` the
-`M`-decimations of `C·V_D`; a line's census is the product of their prices. (i) State and prove the lemma with defects (linear algebra
-in the base ring; §116(a) is the case `D = ∅`). (ii) Prove the terminal price bound `#{W : [Y^q](G·W) = 0} ≤ 2^{0.52N+o(N)}` for every
-cofactor that is not a reflection cofactor — **not** `3^{N/4}`: the terminal family is binomial (class A, top-record cancellation,
-`177,561,912` at `N = 64`; class M, anti-palindromes, `26,357,760`, by the mirror theorem). The margin at the answer point is
-`0.79N` against `0.52N` with `N = 128`: 35 bits.
+**Work (SPLIT) symbolically (O026 §121).** Piercing is the recurrence `Σ_u v_u s_{m−u} = 0` of the locator `V_T` on the line's sequence at
+`a−1` positions; the annihilators form a two-generated module `{A u_1 + B u_2}` (Hankel kernel; the window `t+a−1 < 2t` is why it is not an
+ideal); the census is the number of completely split members, counted by the predicted `x^k` slot. Target: **(S1) structure from
+abundance** — more split members than the budget forces a periodic part on all but a negligible census (Galois closure of the pierced
+family for rational `u_1, u_2`; the vanishing-sum principle on the coefficients of `V_T − V_{T'} ∈ Ann_{<t}`; the power-sum criterion:
+`V` splits over `μ_n` iff its Newton sequence is the DFT of a 0/1 vector) — then **decimate the recurrence** (§121(e): filter by the defect
+locator, decimate mod `M`, each decimated sequence annihilated by the base locator; a descent on lines with no product-gap
+obstruction) down to **(S2) the terminal price** at rung `≤ 2` (the binomial classes of §120(b)). Symbolic derivations only; no
+experiments or counts (instruction of 2026-09-06).
 
 Do **not** re-derive: the row algebra (§115(b)), the periodic-line classification (§116(a)), the shell theorem (§116(b)), the
-augmentation principle (§116(e)), the duality collapse (§117(a)), the mirror theorem (§120(b)) — all `[P]` with harnesses.
+augmentation principle (§116(e)), the duality collapse (§117(a)), the mirror theorem (§120(b)), the recurrence form and the
+decimation of the recurrence (§121(a), (e)) — all `[P]`.
 On the residue: a BKZ run is a search, not a certificate (§120(a)); do not launch the `2^{68}`–`2^{84}` enumeration.
 
 ## What is proved and harnessed (do not redo)
@@ -61,6 +64,7 @@ On the residue: a BKZ run is a search, not a certificate (§120(a)); do not laun
 | ground truth, every line, `𝔽_97`/`𝔽_113`, rates ½ and ¼ | §118 | `o026db_ground_truth_pairs.py` |
 | the descent; terminal family at `N = 16, 32` | §119 | `o026dc_descent.py` |
 | lattice cost reconciled; terminal family at `N = 64`; mirror theorem; decimation | §120 | `o026dd_terminal64.py` |
+| the annihilator module; (SPLIT); decimation of the recurrence | §121 | none (symbolic, by instruction) |
 
 Lean (`Proxigap/`): the reduction MCA ⇒ list kernel, interior/Newton majorization, the `R_2 = 2s²−s` energy — std axioms,
 0 sorry. Root `Proxigap.lean` is shared; do not commit it without sync.
