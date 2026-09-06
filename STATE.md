@@ -32,13 +32,16 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
    `⌊a/2^{k+1}⌋` conjugate primes at conductor `n/2^k`", one statement per level, all of density `0.79` and weight floor `16`. The
    corpus's O3/K3 is the last level (conductor 256), the least clean and the only computable one; the higher levels are unlisted.
    With ★ at the base the attack at 8192 is closed; (S1) is field-independent and remains the whole of O2.
-8. **Kummer and the first pencil theorem (§126).** A silent window avoids the binary submasks of `t`: at rung `2^s+1`, rate ½, only the
+8. **The pencil descent (§126).** A rung-`a` pencil on a set is two twisted rung-`a/2` pencils on its pair-base sharing the
+   certificate, the twist being the pair-free part through `A_U(1/Y), B_U(1/Y)`; after `⌈log₂ a⌉` levels, `2^s` base pencils at rung
+   `≤ 2` with one certificate. (S1) is the recursion **(S1-rec): a nonempty pair-free twist costs more than it buys, at every level.**
+9. **Kummer and the first pencil theorem (§127).** A silent window avoids the binary submasks of `t`: at rung `2^s+1`, rate ½, only the
    coordinate lines `x^{k+m}` with `m ≡ 0 \pmod{2^{s+1}}` are pierced (31 lines at the menu). The pencils `⟨V_{D'}, X^M V_{D'}⟩` (`D'` a subset
    of size `a−M` of a `μ_M`-coset, `a ∈ (M, 2M)`) are pierced *exactly* by their class — rank 1 exposes a full shell of the multiset
    `T ⊎ D'` — with ternary census (`5005/2059` at `(32,16,3)`; `21/19` at `(32,16,5/6/7)`): (SPLIT‴) proved for one pencil family at every `M`.
    The complete census of silence at conductor 32 (`1{,}099{,}351` sets): `99.0\%` of windows `≥ 2` are §120(c)'s block structure; the
    full-like terminal family (`|Y| = 16`, `e_8 = 0`) has `196{,}234` sets and `163{,}425` certificates, above `2^{N/2}`.
-9. **The prize is not proved.** Every document says so in its last line; a later statement wins.
+10. **The prize is not proved.** Every document says so in its last line; a later statement wins.
 
 ## The live frontier: O2ℤ, the gap theorem
 
@@ -49,8 +52,7 @@ vanishing sum of roots of unity, hence antipodal pairing (Lam–Leung); for peri
 of every line is governed by the size of that terminal family, which is the staircase `3^{N/4}` up to a polynomial (§119(d)).
 
 ### NEXT ACTION (the sharp checkpoint)
-**Prove (S1, quantitative): at rung 8193 every pencil's pierced family lies in at most 14 periodic-plus-defect classes, up to a
-census below `2^{124}` (O026 §124(e)).** Everything else on the integral side is now a theorem: pencils pierced by a whole class are
+**Prove (S1-rec) (O026 §126(d)): for every pair-free twist `U ≠ ∅`, the twisted base pair `(ℓ_e^U, ℓ_o^U)` with a shared certificate has census, summed over `U` of a given size, at most a constant times the class size — then (S1) follows by induction on the rung, giving at rung 8193 at most 14 classes (§124(e)).** Everything else on the integral side is now a theorem: pencils pierced by a whole class are
 classified (§124(d): census `C(N,r)` below the bracket edge, ternary at it, 1 beyond; the rank-one lemma and the pair-variation
 nondegeneracy for `r ≤ (N−3)/2`), so the safety half is exactly the inverse statement that a pencil cannot be pierced by many sets
 outside a few classes. Attack it in the recurrence/annihilator form (§121: `V_T ∈ Ann(s)` for a two-generated module; for pencils, the
@@ -60,7 +62,7 @@ mirror theorems. The margin is 3.8 bits (§123): no polynomial loss is affordabl
 mod `𝔭` at conductor 256) is unavoidable at 8192 (§124(e)). Symbolic derivations only; no experiments or counts (instruction of
 2026-09-06).
 
-Do **not** re-derive: §115(b), §116(a)–(b), §116(e), §117(a), §120(b), §121(a),(e), §122(b),(c), §123(b), §124(a)–(d), Kummer pinning and the rung-3 pencil theorem (§126(a)–(b)) — all `[P]`.
+Do **not** re-derive: §115(b), §116(a)–(b), §116(e), §117(a), §120(b), §121(a),(e), §122(b),(c), §123(b), §124(a)–(d), Kummer pinning and the rung-3 pencil theorem (§127(a)–(b′)) — all `[P]`.
 On the residue: a BKZ run is a search, not a certificate (§120(a)); do not launch the `2^{68}`–`2^{84}` enumeration.
 
 ## What is proved and harnessed (do not redo)
@@ -83,6 +85,7 @@ On the residue: a BKZ run is a search, not a certificate (§120(a)); do not laun
 | the pencils: Bezoutian form, free-row pencils, fibre-free census, 3.8-bit margin | §123 | none (symbolic, by instruction) |
 | pencils on a class classified; rank-one lemma; (ND₂) by pair variation; ★ unavoidable at 8192 | §124 | none (symbolic, by instruction) |
 | TIV in hand: exact even/odd descent; level-wise TIV; the field content located | §125 | none (symbolic, by instruction) |
+| the pencil descent: twisted base pencils with a shared certificate; (S1-rec) | §126 | none (symbolic, by instruction) |
 
 Lean (`Proxigap/`): the reduction MCA ⇒ list kernel, interior/Newton majorization, the `R_2 = 2s²−s` energy — std axioms,
 0 sorry. Root `Proxigap.lean` is shared; do not commit it without sync.
