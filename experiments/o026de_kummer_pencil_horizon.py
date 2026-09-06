@@ -60,6 +60,14 @@ over all C(32,13) sets) and twoterm_w2.c (all coordinate and two-term lines x^{k
       a = 7 = 2M+3 and a = 8, 9: mirror families, silent-record families e_J(Y) = 0 (J = 1, 2, 3), the class — none.
       (64, 31, 9), M = 4, a = 2M+1, F_193: all four fixed-twist mirror families carry a varying certificate; (64,27,9) with the twists
       mixed by parity does not (the span of two twists is the whole space).
+(E'') [T] THE DECISION PROCEDURE OVER THE LAM-LEUNG AND AFFINE FAMILIES; BASE RUNG 5.  At base conductor 16 and 32 the varying-certificate
+    word space is 2-dimensional (P_eps only) on real1 = {sum Y = 0, p_1 real} and on imag1, 4-dimensional (G_0..G_3) on real12, the full
+    reciprocal space on the mirror family, and zero on the affine involution families y -> (nb/2 +- 1) y + b and on the anti-periodic level.
+    Base rung 5 (the M = 2048 class at the menu): the reciprocal pair (i,j) is rank 1 on the sub-family alpha_i beta_j = alpha_j beta_i with
+    alpha_i = u_i + u_{i-2}, beta_i = u_{i-1}, U = (1-Z^2)V_Y; every odd pair is rank 1 on the two-periodic bases (the 2M-class), and over a
+    45-bit prime the census is that of the 2M-class times 1.1-1.6 ((64,16): 1733 vs 1319; (64,20): 4240 vs <= 3003; (64,24): 7867 vs <= 5005; (128,12): 4896 vs <= 4495);
+    at r = 2 mod 4 (no two-periodic bases) the best pair has 79 certificates on 6435 bases, 72 of them on 96 unstructured bases.
+    Characteristic 0 on real12 at conductor 32: 6152/6187 certificates on 6517 bases.
 (E') [P]+[T] THE CLOSED FORM, THE EXACT FAMILIES, THE REACH, AND THE LINEAR FAMILIES OF THE ANSWER POINT.  With T ⊎ D' periodic of base Y'
     (|D'| = delta ∈ {0,1}, |Y'| = r', conductor nb = N/M) and C = V_{D'} Phi_M G(X^M), the window at rung a reads [Z^{floor(q/M)}](G V_{Y'}):
     base indices [r', r'+2] for delta = 0 and 2M+1 <= a <= 3M, [r'-1, r'+1] for delta = 1 and a = 2M+1 only — a rung-3 pencil on the base.
@@ -238,6 +246,14 @@ def subfamily_search(N, k, a, p, M, fam):
         c, na = map(int, fam[6:].split("_")); F = [Y for Y in allY if all(((2 * c - y) % NM) in Y for y in Y) and len({y for y in Y if (2 * y) % NM == (2 * c) % NM}) == na]
     elif fam.startswith("silent"): J = int(fam[6:]); F = [Y for Y in allY if locB(Y)[r - J] == 0]
     elif fam.startswith("contains"): A = list(map(int, fam[8:].split(","))); F = [Y for Y in allY if set(A) <= set(Y)]
+    elif fam.startswith("fix"):                        # fixed sets of the affine involution y -> c y + b
+        c, b = map(int, fam[3:].split("_")); F = [Y for Y in allY if all(((c * y + b) % NM) in Y for y in Y)]
+    elif fam.startswith("real") or fam.startswith("imag"):   # Lam-Leung families: e_u := c_u -/+ c_{-u} periodic with period NM/2^j, j <= m; sum Y = 0
+        m = int(fam[4:]); tau = 1 if fam.startswith("real") else -1; F = []
+        for Y in allY:
+            if sum(Y) % NM: continue
+            cc = [1 if y in Y else 0 for y in range(NM)]; e = [cc[y] - tau * cc[(-y) % NM] for y in range(NM)]
+            if all(all(e[y] == e[(y + NM // 2 ** j) % NM] for y in range(NM)) for j in range(1, m + 1)): F.append(Y)
     W = [locB(Y) for Y in F]
     def rowreduce(rows, n):
         A_ = [x[:] for x in rows]; piv = []; rnk = 0
@@ -447,6 +463,59 @@ assert (fam0, cens0[0], cens0[2]) == (6435, 2187, 6029) and cens0[0] == 3 ** 7
 print(f"(E') characteristic 0, axis-free mirror family at base conductor 32, r = 14 ({fam0} bases): census of <G_0,G_j>, j = 1..4: {cens0} — the e_1 pencil saturates the ternary bound 3^(nb/4-1) = 2187, the cubic pencil <G_0,G_3> is nearly injective (6029/6435); at the menu the mirror/real12 censuses are bounded by the family sizes 2^123.1/2^124.1, the e_1 pencil by 3^64 = 2^101.4 on its 2^154.3-member exact family")
 print("(E') reading: beyond the bracket edge the answer point 8193 stands with 3.9 bits (real12 2^124.14 vs 2^128), the same margin as the mu_8192 class; the varying certificates on sub-families are cut by LINEAR (Lam-Leung) conditions on the base pattern, and the census is the family size when the certificate is a non-linear record function")
 
+
+# ---------- (E'') the decision procedure over the Lam-Leung and affine families; base rung 5 and the 2M-class ----------
+res_E2 = {}
+for fam, want in (("real1", 2), ("imag1", 2), ("real2", 4), ("fix9_0", 0), ("fix7_0", 0), ("fix7_2", 0)):
+    nF, ell, dim, v = subfamily_search(32, 15, 5, 97, 2, fam); res_E2[fam] = (nF, ell, dim)
+    assert dim == want, (fam, nF, ell, dim, v)
+    print(f"(E'') (32,15,5) M=2 {fam}: {nF} bases, span dim {ell}, varying-certificate word space dim {dim} -> {'only P_eps' if dim == 2 else ('the reciprocal words' if dim > 2 else 'none')}")
+print("(E'') at base conductor 32 ((64,31,5), scratch, F_40961): real1 15907 bases -> dim 2 (P_eps only), imag1 15137 -> 2, {p_1 real, p_2 imaginary} 8843 -> 2, real12 6485 -> 4 (G_0..G_3), mirror 6435 -> 8 (all reciprocal words), the anti-periodic level (111085 bases) -> none, the affine involutions y -> 17y (1625472 bases), y -> 15y + b (11440) -> none [T]")
+# base rung 5 on the axis-free mirror family over a 45-bit prime (sparse regime): rows of G_i = Z^i - Z^{r+4-i} are (alpha_i, beta_i, 0, -beta_i, -alpha_i),
+# alpha_i = u_i + u_{i-2}, beta_i = u_{i-1}, U = (1 - Z^2) V_Y; the pair (i,j) is rank 1 iff alpha_i beta_j = alpha_j beta_i, certificate -beta_i/beta_j.
+# For a 2-periodic base (v_odd = 0) every odd pair is rank 1 (alpha_odd = 0): the rung-3 census of the 2M-class sits inside.
+def rung5_mirror(nb, r, p):
+    g = next(pow(h, (p - 1) // nb, p) for h in range(2, 100) if pow(pow(h, (p - 1) // nb, p), nb // 2, p) != 1); eta = [pow(g, i, p) for i in range(nb)]
+    imax = r // 2 + 3; pairs = [(i, j) for i in range(imax) for j in range(i + 1, imax)]
+    st = {pr: [0, set(), 0, set()] for pr in pairs}; fam = 0
+    for Pp in itertools.combinations(range(1, nb // 2), r // 2):
+        Y = [y for y in Pp] + [nb - y for y in Pp]; fam += 1; per2 = all(((y + nb // 2) % nb) in Y for y in Y)
+        V = [1]
+        for y in Y: V = [((V[u - 1] if u > 0 else 0) * (p - eta[y]) + (V[u] if u < len(V) else 0)) % p for u in range(len(V) + 1)]
+        v = lambda m: V[m] if 0 <= m <= r else 0
+        ab = {i: ((v(i) - v(i - 4)) % p, (v(i - 1) - v(i - 3)) % p) for i in range(imax)}
+        for (i, j) in pairs:
+            (a1, b1), (a2, b2) = ab[i], ab[j]
+            if (a1 * b2 - a2 * b1) % p == 0 and (a2 or b2):
+                gam = (-(a1 * pow(a2, p - 2, p) if a2 else b1 * pow(b2, p - 2, p))) % p; S = st[(i, j)]; S[0] += 1; S[1].add(gam)
+                if per2: S[2] += 1; S[3].add(gam)
+    best = sorted(((len(S[1]), S[0], S[2], len(S[3]), pr) for pr, S in st.items()), reverse=True)
+    return fam, best
+P45 = 35184372088961                                  # prime, 1 mod 128
+fam12, best12 = rung5_mirror(32, 12, P45); fam14, best14 = rung5_mirror(32, 14, P45)
+assert (fam12, best12[0]) == (5005, (48, 245, 35, 33, (5, 7))) and (fam14, best14[0]) == (6435, (79, 272, 4, 1, (5, 6))), (best12[0], best14[0])
+assert all(S2 == 35 for (_, _, S2, _, pr) in best12 if pr[0] % 2 and pr[1] % 2)      # every odd pair is rank 1 on all 35 two-periodic bases
+print(f"(E'') base rung 5, mirror family, 45-bit prime: nb=32 r=12 ({fam12} bases): best pair {best12[0][4]} {best12[0][0]} certificates on {best12[0][1]} pierced, of which the 35 two-periodic bases give {best12[0][3]}; r=14 ({fam14} bases, 4 two-periodic): best pair {best14[0][4]} {best14[0][0]} certificates on {best14[0][1]} pierced (144 with G_5 silent, one certificate; 96 unstructured bases with 72 certificates, scratch)")
+Q2 = {(64, 16): (7888725, 1733, 12112, 1319, 1365), (64, 20): (44352165, 4240, 33176, None, 3003), (64, 24): (141120525, 7867, 65065, None, 5005), (128, 12): (67945521, 4896, 31465, None, 4495)}
+for (nb, r), (fam, cert, pier, cert2, sub) in Q2.items():
+    assert fam == math.comb(nb // 2 - 1, r // 2) and sub == math.comb(nb // 4 - 1, r // 4)
+print("(E'') quoted (scratch rung5_big.c, 45-bit prime): (nb, r) = (64,16): best pair 1733 certificates on 12112 pierced of 7888725 bases, the 1365 two-periodic bases giving 1319; (64,20): 4240 of 44352165 (two-periodic sub-family 3003); (64,24): 7867 of 141120525 (sub-family 5005); (128,12): 4896 of 67945521 (sub-family 4495): the rung-5 census is the 2M-class's rung-3 census times 1.1-1.6 [T]")
+# characteristic 0: the real12 pencils at base conductor 32, r' = 15 (kappa' = 0), misaligned window: exact censuses
+def real12_char0(nb, rp):
+    import cmath
+    eta = [cmath.exp(2j * math.pi * y / nb) for y in range(nb)]; c02 = set(); c01 = set(); n = 0
+    key = lambda z: (round(z.real, 7), round(z.imag, 7))
+    for Yp in _linear_family(nb, rp, nb // 4, (0, nb // 2)):
+        n += 1; V = [1]
+        for y in Yp: V = [((V[i - 1] if i > 0 else 0) * (-eta[y]) + (V[i] if i < len(V) else 0)) for i in range(len(V) + 1)]
+        v = lambda m: V[m] if 0 <= m <= rp else 0
+        sigma = 1 if abs(V[rp] * (-1) ** rp - 1) < 1e-9 else -1; eps = -((-1) ** rp) * sigma
+        al = lambda i: v(rp - 1 - i) + eps * v(i - 1)
+        if abs(al(2)) > 1e-9: c02.add(key(-al(0) / al(2)))
+        if abs(al(1)) > 1e-9: c01.add(key(-al(0) / al(1)))
+    return n, len(c02), len(c01)
+r0 = real12_char0(32, 15); assert r0 == (6517, 6152, 6187), r0
+print(f"(E'') characteristic 0, real12 at base conductor 32, r' = 15: {r0[0]} bases, <G_0,G_2> {r0[1]} certificates, <G_0,G_1> {r0[2]} (F_40961 undercounts: 5739/5787, accidents at 2^15)")
 
 # ---------- (C) the complete census of silence at N = 16 ----------
 N = 16; h = 8

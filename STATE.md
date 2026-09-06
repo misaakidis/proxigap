@@ -93,6 +93,10 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
    is cubic. Exact sizes at the menu: mirror `\binom{127}{62} = 2^{123.13}`, `real12 = \{p_1, p_2 \text{ real}\}` `2^{124.14}` (cubic certificate,
    nearly injective), `real1` `2^{154.25}` (census `≤ 2^{101.4}`): the answer point 8193 stands with `3.9` bits, level with the `μ_{8192}` class;
    no polynomial-multiple (proved) or silent-record family carries one; a complete decision procedure per sub-family.
+   The decision procedure over the Lam–Leung and affine families (§137(g)): `P_ε` alone on `real1`/`imag1`, two more reciprocal words per
+   reality level, nothing on the affine involutions `y ↦ (n_b/2 ± 1)y + b`; at base rung 5 (the `μ_{2048}` class) a reciprocal pair is rank 1 on
+   one quadratic record condition, contains the `2M`-class's rung-3 census, and over a 45-bit prime is that census times `1.1`–`1.6`: the
+   `μ_{2048}` class does not lead. The (S1) frontier beyond the edge: *non-linear record equations on a Lam–Leung family have few solutions*.
    The complete census of silence at conductor 32 (`1{,}099{,}351` sets): `99.0\%` of windows `≥ 2` are §120(c)'s block structure; the
    full-like terminal family (`|Y| = 16`, `e_8 = 0`) has `196{,}234` sets and `163{,}425` certificates, above `2^{N/2}`.
 20. **The prize is not proved.** Every document says so in its last line; a later statement wins.
@@ -132,7 +136,8 @@ attached to special members, each with **one certificate**: (S1) should be state
 class's ratio image plus at most (number of special members) points*. (iv) Beyond the bracket edge the rung-`a` window of a class is a rung-3 window of its base, and the sub-families that carry a varying
 certificate are cut by *linear* (Lam–Leung) conditions on the base pattern: the census is `3^{n_b/4}` for a certificate linear in the pattern
 (`e_1`) and the family size for a cubic one — at the menu `real12 = \{p_1, p_2 \text{ real}\}` has `2^{124.14}` members, level with the
-`μ_{8192}` class, `3.9` bits under the budget; (S1) at the answer point is a statement about the linear families of every class. (v) Sparse-regime
+`μ_{8192}` class, `3.9` bits under the budget; (S1) at the answer point is a statement about the linear families of every class; the decision procedure finds nothing on the other
+order-two symmetries, and the rung-5 (`μ_{2048}`) censuses are the `μ_{4096}` ones times a small constant (§137(g)). (v) Sparse-regime
 primes for horizon tests: `𝔽_{40961}`, not the Fermat prime `𝔽_{65537}` (`ζ = 2` there). Harness `experiments/o026de_kummer_pencil_horizon.py`; scratch C programs named in its docstring.
 
 ## What is proved and harnessed (do not redo)
