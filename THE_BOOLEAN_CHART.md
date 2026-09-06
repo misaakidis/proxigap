@@ -1037,6 +1037,11 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The transfers (O026 §160) `[P]`+`[D]`:** decoding, Fourier, random-walk, Laurent, digital, number-theoretic, Galois and binary-field
+  transfers of the safety residue each either keep the prime and the accident or forget both; the attacker always lifts to a cyclotomic
+  pencil of bounded height (about the covering radius of `𝔭`, `≈ 11`), which pairs with wedges of height `2^{124}` and buys nothing; and the
+  smoothness hypothesis `n ∣ r − 1` is exactly the condition making Frobenius trivial on the polygon, so the prize's field is the one with
+  no Galois action. What transfers: the attack (size against `r`), the structure half, the characteristic-0 count. The prize is not proved.
 - **The problem from all its faces (O026 §159) `[P]`+`[D]`:** the safety residue is one coincidence, a polygon-derived vector lying in an
   attacker-chosen subspace; at the archimedean place it is rigid, at the prime over 2 it is the tree (field-independent, the structure half),
   under dilation it is equivariant (which dies at the finite place), and at `𝔭` the only tool is size against `r` — enough for the attack's
