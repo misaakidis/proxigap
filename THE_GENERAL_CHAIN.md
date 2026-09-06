@@ -190,6 +190,7 @@ What the chain says to a STARK implementer:
 | **alternatives to counting** (O026 §132): distance dichotomy `|T∖T'| ≥ a` or `≤ d−a`; cores pierced at rung `a+s`, fibres = stars through cores, certificates `a`-separated; pierced sets = torsion points on `X_{F,a}`, Laurent = periodic cosets + bounded exceptions | `[P]` dichotomy and cores; `[D]` torus framing, ranking |
 | **the free points** (O026 §133): pierced at degree `d = a+r` ⟺ `p_m(T) = p_m(G) + p_m(Y)`, `m ≤ d−1`, `Y` an `r'`-point configuration; middle gap = bottom gap of `T ⊎ R̂ ⊖ Y`; certificate = first discrepancy at `m = d`; fold hyperbola `2y_ey_o = −p_2(G)_o` | `[P]` (a), (b), (d); `[D]` (c) |
 | **the free points are Galois-equivariant** (O026 §134): `p_m(σ̃_cY) = p_m(Y^c)` for `cm ≤ d−1`; cyclotomic words with `r(r+1) ≤ d−1` have polygon free points, periodic pierced sets up to the parts, census `≤ Σ_{j≤r}C(n+1,j)`; general `r` = PTE rigidity; odd-rung certificate of `X^a` is `∓e_a(U)` | `[P]` (a)–(c), (e); `[D]` (d), (f) |
+| **Galois–norm compatibility** (O026 §135): (GN) subgroup; power sums of `Y` Galois-generated; odd part of `Y` = class multiset of `p_1` when `d ≥ 2r+2w`; top-supported cyclotomic words closed (`3^{n/2^{⌈\log_2 a⌉}}`); long words are the regime, statement = (BAL`_j`) | `[P]` (a)–(d); `[D]` (e) |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row
