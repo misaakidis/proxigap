@@ -48,7 +48,10 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
    of size `a−M` of a `μ_M`-coset, `a ∈ (M, 2M)`) are pierced *exactly* by their class — rank 1 exposes a full shell of the multiset
    `T ⊎ D'` — with ternary census (`5005/2059` at `(32,16,3)`; `21/19` at `(32,16,5/6/7)`): (SPLIT‴) proved for one pencil family at every `M`; the general free-row pencil at rung 3 is its class plus
    one-condition families attached to special members, each with a single certificate (`733` extra sets, `10` certificates at `(32,16,3)`, the certificates being exactly the
-   det-zero bases of the base pencil `⟨G_1,G_2⟩` at conductor `n/2`: `10 = 10`) — exactness fails for sets, not for the census.
+   det-zero bases of the base pencil `⟨G_1,G_2⟩` at conductor `n/2`: `10 = 10`) — exactness fails for sets, not for the census. Beyond the bracket edge a class carries a varying certificate on its
+   fixed-twist *mirror* sub-families for exactly two rungs (`2M+1`, `2M+2`; reciprocal-antisymmetric words), and on no polynomial-multiple
+   (proved) or silent-record family (§129(f), a complete decision procedure per sub-family); at the menu that is `\binom{127}{62} = 2^{123.1}`
+   at rungs 8193–8194, below the `μ_{8192}` class: the answer point stands, with sub-families now in the accounting.
    The complete census of silence at conductor 32 (`1{,}099{,}351` sets): `99.0\%` of windows `≥ 2` are §120(c)'s block structure; the
    full-like terminal family (`|Y| = 16`, `e_8 = 0`) has `196{,}234` sets and `163{,}425` certificates, above `2^{N/2}`.
 12. **The prize is not proved.** Every document says so in its last line; a later statement wins.

@@ -41,6 +41,30 @@ over all C(32,13) sets) and twoterm_w2.c (all coordinate and two-term lines x^{k
     absorbing n/2), the top two coefficients of W'G_1 and W'G_2 are proportional with ratio -gamma — i.e. iff the base-level word
     G_1 + gamma G_2 has a 2-gap at the top of W'(G_1 + gamma G_2).  So #(out-of-class certificates) = #(det-zero bases at conductor n/2):
     10 = 10 at (32,16,3) for the first pencil (the 733 extras split 3 x 200 + 7 x 19 over those bases), 1 = 1 and 0 = 0 at (16,8,3).
+(E) [P]+[T] BEYOND THE BRACKET EDGE: SUB-FAMILIES, AND THE MIRROR-RECIPROCAL PENCILS.  Fix a periodic class (M, no defect) and a
+    sub-family F of bases with locator span L.  By the rank-one lemma (§124) a pencil pierced by all of F with a non-constant certificate
+    has rows f_i(W)·v with a common direction v; the rows in one residue class mod M are consecutive coefficients of one decimated
+    product P_rho(Y)W(Y), so per class the direction v_rho ∈ P^{|J_rho|-1} determines a LINEAR space F_rho(v_rho) ⊆ L* of realisable f,
+    and a varying-certificate pencil exists iff some choice of directions has dim ∩_rho F_rho >= 2 (between-class scalars are absorbed
+    into the independent decimations).  This is a complete decision procedure per family; implemented below with structural directions
+    (entries in {0} ∪ ±mu_N) — the full projective enumeration at (32,15,5)/F_97 and (64,31,9)/F_193 gave the same answers.
+    Results at (32, k, a) with M = 2, t = 12, bases 6-subsets of Z/16 (F_97):
+      a = 5 = 2M+1: the full class — none (§124(d), the constant certificate beyond the edge); mirror families with a fixed twist (bases
+      symmetric about one axis with a fixed number of axis points: 35 or 21 bases) — a varying certificate EXISTS, direction (1, 0, -1)
+      in the three-row class (the middle row is the silent middle record of the mirror theorem, the outer rows are the duality collapse
+      of §117(a) made linear by the symmetry): 35 bases, 26 certificates; the words are reciprocal-antisymmetric, C1 = 1 + X - X^16,
+      C2 = (1+X) X^2 (1 - X^12) (over F_40961; the full census over all C(32,12) sets: 79 pierced, 27 certificates = the family's 26 + 1);
+      'Y ⊇ A' families (dim L = 4, 3) — none, and provably: three consecutive coefficient functionals proportional on W_A·{deg <= b}
+      force f to be an evaluation functional, so the two words are proportional.
+      a = 6 = 2M+2: mirror families — a varying certificate exists (both classes three-row, direction (1,0,-1) each).
+      a = 7 = 2M+3 and a = 8, 9: mirror families, silent-record families e_J(Y) = 0 (J = 1, 2, 3), the class — none.
+      (64, 31, 9), M = 4, a = 2M+1, F_193: all four fixed-twist mirror families carry a varying certificate; (64,27,9) with the twists
+      mixed by parity does not (the span of two twists is the whole space).
+    So the reach of the mirror-reciprocal pencils is exactly 2M+2, and their census is the size of ONE axis-and-twist family,
+    C(n/2M - 1, floor(r/2)) — at the menu (M = 4096, base conductor 256, r = 125): C(127, 62) = 2^123.1 at rungs 8193 and 8194, below the
+    mu_8192 class (2^124.1) and the budget: the answer point 8193 stands; at every M the mirror family of the M-class is about half the
+    2M-class, so it never leads.  What (S1) must now say: beyond the bracket edge a class carries a varying certificate on its
+    fixed-twist mirror sub-families (two rungs), on nothing else found; the decision procedure above settles any named family.
 (C) [T] THE COMPLETE CENSUS OF SILENCE AT CONDUCTOR 16 (recomputed here) AND 32 (quoted).  Every subset, every record.
 (D) [T] quoted N = 32 figures, with the mechanism classification of every silent window of length >= 2.
 """
@@ -180,6 +204,90 @@ for (G1, G2), want in zip((([-1, -2, 1, -2], [-1, -2, 2, -2]), ([1, 2, -1, 1], [
     assert len(dz) == want, (G1, G2, dz)
 print("(B'') the out-of-class certificates are the det-zero bases of the base pencil at conductor n/2: 1, 0, 1 at (16,8,3) = the certificate counts above; 10 = 10 at (32,16,3) (scratch) [P]+[T]")
 print("(B'') (32,16,3) scratch: G1=[-1,-2,1,-2,2,2,2,2], G2=[-1,-2,2,-2,2,2,-2,2]: 5738/5740 pierced over F_65537/F_40961, class 5005, 733 integral extras with 10 certificates, census 4793/4698; G1=[-2,-2,-2,1,-1,1,1,-1], G2=[-2,-1,2,2,1,2,1,-2]: exactly the class over F_40961, census 4715 [T]")
+
+# ---------- (E) sub-family search beyond the bracket edge ----------
+def subfamily_search(N, k, a, p, M, fam):
+    """Complete search (structural directions) for a varying-certificate pencil on a sub-family of the M-class (no defect); returns
+    (number of bases, dim L, best intersection dim, words or None)."""
+    t = N - k - a; hi = N - k; NM = N // M; assert t % M == 0; r = t // M
+    g = next(x for x in range(2, p) if pow(x, N, p) == 1 and pow(x, N // 2, p) != 1); zN = [pow(g, i, p) for i in range(N)]
+    eta = pow(g, M, p); zB = [pow(eta, i, p) for i in range(NM)]
+    def locB(Y):
+        V = [1]
+        for y in Y: V = [((V[i - 1] if i > 0 else 0) - zB[y] * (V[i] if i < len(V) else 0)) % p for i in range(len(V) + 1)]
+        return V
+    allY = list(itertools.combinations(range(NM), r))
+    if fam == "class": F = allY
+    elif fam.startswith("mirror"):
+        c, na = map(int, fam[6:].split("_")); F = [Y for Y in allY if all(((2 * c - y) % NM) in Y for y in Y) and len({y for y in Y if (2 * y) % NM == (2 * c) % NM}) == na]
+    elif fam.startswith("silent"): J = int(fam[6:]); F = [Y for Y in allY if locB(Y)[r - J] == 0]
+    elif fam.startswith("contains"): A = list(map(int, fam[8:].split(","))); F = [Y for Y in allY if set(A) <= set(Y)]
+    W = [locB(Y) for Y in F]
+    def rowreduce(rows, n):
+        A_ = [x[:] for x in rows]; piv = []; rnk = 0
+        for col in range(n):
+            pr = next((i for i in range(rnk, len(A_)) if A_[i][col] % p), None)
+            if pr is None: continue
+            A_[rnk], A_[pr] = A_[pr], A_[rnk]; inv = pow(A_[rnk][col], p - 2, p); A_[rnk] = [(v * inv) % p for v in A_[rnk]]
+            for i in range(len(A_)):
+                if i != rnk and A_[i][col]: f = A_[i][col]; A_[i] = [(A_[i][j] - f * A_[rnk][j]) % p for j in range(n)]
+            piv.append(col); rnk += 1
+        return A_[:rnk], piv
+    def nullspace(rows, n):
+        A_, piv = rowreduce(rows, n); B = []
+        for f in [c for c in range(n) if c not in piv]:
+            v = [0] * n; v[f] = 1
+            for i, c in enumerate(piv): v[c] = (-A_[i][f]) % p
+            B.append(v)
+        return B
+    Lb, _ = rowreduce(W, r + 1); ell = len(Lb)
+    classes = {}
+    for q in range(t, t + a): classes.setdefault(q % M, []).append(q // M)
+    rhos = sorted(classes)
+    def gvec(rho, j):
+        n_rho = len(range(rho, hi, M)); return [[(Lb[m][j - i] if 0 <= j - i <= r else 0) for i in range(n_rho)] for m in range(ell)], n_rho
+    def F_rho(rho, v):
+        J = classes[rho]; Gs = [gvec(rho, j)[0] for j in J]; n = gvec(rho, J[0])[1]; js = next(i for i in range(len(J)) if v[i])
+        rows = [[(Gs[idx][m][i] - v[idx] * Gs[js][m][i]) % p for i in range(n)] for idx in range(len(J)) if idx != js for m in range(ell)]
+        sols = nullspace(rows, n) if rows else [[1 if i == q else 0 for i in range(n)] for q in range(n)]
+        fs = [[sum(Gs[js][m][i] * C[i] for i in range(n)) % p for m in range(ell)] for C in sols]
+        return rowreduce(fs, ell)[0] if fs else []
+    vals = [0] + sorted(set(zN) | set((-x) % p for x in zN))
+    def dirs(s_):
+        for first in range(s_):
+            for rest in itertools.product(vals, repeat=s_ - 1 - first): yield tuple([0] * first + [1] + list(rest))
+    def inter(spaces):
+        if any(len(S) == 0 for S in spaces): return []
+        ann = [v for S in spaces for v in nullspace(S, ell)]
+        return nullspace(ann, ell) if ann else [[1 if i == q else 0 for i in range(ell)] for q in range(ell)]
+    good = {rho: [(v, F_rho(rho, v)) for v in dirs(len(classes[rho])) if len(F_rho(rho, v)) >= 2] for rho in rhos}
+    best = (0, None)
+    for combo in itertools.product(*[good[rho] for rho in rhos]):
+        I = inter([S for _, S in combo])
+        if len(I) > best[0]: best = (len(I), tuple(v for v, _ in combo))
+    return len(F), ell, best[0], best[1]
+res_E = {}
+for (N, k, a, fam, want) in ((32, 15, 5, "class", 0), (32, 15, 5, "mirror0_0", 4), (32, 15, 5, "mirror0_2", 3), (32, 15, 5, "contains1,2,3", 0),
+                             (32, 14, 6, "mirror0_0", 4), (32, 13, 7, "mirror0_0", 0), (32, 13, 7, "silent3", 0), (32, 11, 9, "mirror0_0", 0)):
+    nF, ell, dim, v = subfamily_search(N, k, a, 97, 2, fam); res_E[(N, k, a, fam)] = (nF, ell, dim, v)
+    assert (dim >= 2) == (want >= 2), (N, k, a, fam, nF, ell, dim, v)
+    print(f"(E) ({N},{k},{a}) M=2 {fam}: {nF} bases, span dim {ell}, best intersection dim {dim} {v if dim>=2 else ''} -> {'VARYING certificate' if dim>=2 else 'none'}")
+# the explicit mirror pencil at (32,15,5) over F_40961: rank 1 on all 35 bases of mirror0_0, 26 certificates; full census 79 sets / 27 (scratch pencil_census.c)
+N, k, a, p, M = 32, 15, 5, 40961, 2; t = N - k - a; hi = N - k
+g = next(x for x in range(2, p) if pow(x, N, p) == 1 and pow(x, N // 2, p) != 1); z = [pow(g, i, p) for i in range(N)]
+C1 = [1, 1] + [0] * 14 + [p - 1]; C2 = [0, 0, 1, 1] + [0] * 10 + [p - 1, p - 1, 0]
+fam = [Y for Y in itertools.combinations(range(16), 6) if all(((-y) % 16) in Y for y in Y) and 0 not in Y and 8 not in Y]
+gam = set(); ok = 0
+for Y in fam:
+    T = sorted(set(Y) | set((y + 16) % 32 for y in Y)); V = [1]
+    for x in T: V = [((V[i - 1] if i > 0 else 0) - z[x] * (V[i] if i < len(V) else 0)) % p for i in range(len(V) + 1)]
+    w = lambda C: [sum(V[u] * C[q - u] for u in range(len(V)) if 0 <= q - u < hi) % p for q in range(t, t + a)]
+    w1, w2 = w(C1), w(C2)
+    if any((w1[i] * w2[j] - w1[j] * w2[i]) % p for i in range(a) for j in range(i + 1, a)) or not any(w2): continue
+    ok += 1; i = next(i for i in range(a) if w2[i]); gam.add((-w1[i] * pow(w2[i], p - 2, p)) % p)
+assert (len(fam), ok, len(gam)) == (35, 32, 26)      # 3 bases have the second word alone in W_T (gamma = inf)
+print(f"(E) the mirror pencil <1+X-X^16, (1+X)X^2(1-X^12)> at (32,15,5) over F_40961: rank 1 on all 35 mirror bases ({ok} with a finite certificate), {len(gam)} certificates; full census over all C(32,12) sets: 79 pierced, 27 certificates (scratch) [T]")
+print("(E) at the menu: the mirror family of the mu_4096 class at rungs 8193-8194 is C(127,62) = 2^%.1f per axis-and-twist, below the mu_8192 class 2^%.1f and the budget 2^128: the answer point stands" % (math.log2(math.comb(127, 62)), math.log2(math.comb(128, 62))))
 
 # ---------- (C) the complete census of silence at N = 16 ----------
 N = 16; h = 8
