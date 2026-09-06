@@ -191,6 +191,25 @@ buried as a confirmation.
 | **O5** | the menu (a*(ρ) rows; ρ=1/16 fix; ρ=½ hypothesis; intermediate rungs) | Wave 5 | bookkeeping + attack instantiations |
 | **O6** | list side: interleaving (K5) [+ K4 absorption check] | Wave 5 | write-out + one verification gate |
 
+### Scoreboard note (NS1002 §§21–25, 2026-09-06) — **block rigidity in the affine branch is proved at the prize**
+
+The census-bearing block families of the safety half (NS1001 §15(b)) are the fibre families of a degree-`M` rational map
+`ρ` on the polygon. NS1001 §20 split them into the **affine branch** (block products pairwise distinct) and the **first
+branch** (all equal) and reduced the affine branch to "`s ≠ 1` at every level of the fold tower", open for `M ≥ 4` and
+resting on Poonen–Rubinstein at `M = 2`. NS1002 §24 closes the affine branch outright:
+
+> the Galois dilation `σ_a` of `ℚ(ζ_n)` carries the pencil of the blocks to the pencil of the dilated blocks, and since the
+> fibre values `ω_j = e_M(B_j)` are **roots of unity** it intertwines with the `a`-th power map: `ρ_a(x^a) = ρ(x)^a` on the
+> blocks. Clearing denominators gives a polynomial of degree `≤ 2a\,\deg G` vanishing at `rM` points, so for every odd
+> `a ≤ r/2` it vanishes identically: **`G(X)^a = σ_a(G)(X^a)`**, whence `a \mid \deg G` and `G ∈ ℂ[X^a]`. With
+> `\mathrm{lcm}\{3,5,7,11,13\} = 15015 > M − 1` and `r ≥ 26` this forces `\deg G = 0`: **every block is a coset of `μ_M`.**
+
+At the prize (`n = 2^{20}`, `M = 2^{13}`, `r = 128`) the hypotheses hold with room, so **O2's block-rigidity link is proved
+in the affine branch**, with no fold tower, no `2`-adic input and no external citation. What remains of block rigidity is
+the **first branch** (conjecture (FB3): three equal-product blocks are dihedral orbits — exhaustively true at
+`(16,2),(16,4),(32,2),(32,4)`), and then **propagation** (NS1001 §14(e)) from block rigidity to the census bound, plus
+`(E2)`'s effectivity and `(E4)`. The prize is not proved.
+
 ## 5. Non-blocking verification backlog ([D] → [T] chores)
 
 SAFETY §8 remaining after the S035 sweep: items 2–4 (**discharged S039** — `Ψ_j` canonical =

@@ -6,6 +6,17 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1002 §24 (2026-09-06) — BLOCK RIGIDITY IN THE AFFINE BRANCH IS PROVED AT THE PRIZE.** The Galois dilation `σ_a`
+carries the block pencil to the pencil of the dilated blocks, and because the fibre values `ω_j = e_M(B_j)` are roots of
+unity it intertwines with the `a`-th power map: `ρ_a(x^a) = ρ(x)^a` on the blocks. Clearing denominators gives a
+polynomial of degree `≤ 2a·deg G` vanishing at `rM` points, so for every odd `a ≤ r/2` it vanishes identically:
+**`G(X)^a = σ_a(G)(X^a)`**, hence `a | deg G` and `G ∈ ℂ[X^a]`. With `lcm{3,5,7,11,13} = 15015 > M−1` and `r ≥ 26`,
+`deg G = 0`: **every block is a coset of `μ_M`.** At the prize (`n = 2^20`, `M = 2^13`, `r = 128`) this holds with room,
+so NS1001 §20(d)'s open step (`s ≠ 1` at every level of the fold tower) and §20(e)'s Poonen–Rubinstein citation are both
+superseded — no tower, no 2-adic input, no external citation. Remaining in block rigidity: the **first branch**
+(conjecture (FB3), NS1002 §25 — exhaustively true at four conductors), then **propagation** (NS1001 §14(e)), then
+`(E2)` effectivity and `(E4)`. Harnesses `ns1002a`–`ns1002f`. The prize is not proved.
+
 **NS1002 (2026-09-06, `notes/PRIZE_PROOF_NS1002_20260906.md` §21).** The tiling pencil has a *master congruence*:
 reducing `X^n − 1 = ∏_j(F̂ + (−1)^Mω_jG^*)` modulo `F̂ = X^sG` and using `∏_jω_j = −1` gives
 `X^n − 1 ≡ −(G^*)^N (mod X^sG)`. Its `X`-adic part gives `p_k(G) = 0` for `k < s`, hence by Newton
