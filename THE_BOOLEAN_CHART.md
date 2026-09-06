@@ -1037,6 +1037,14 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **Targeting (SPLIT) (O026 §122) `[P]`+`[D]`:** the line's fundamental pair is the apolar ideal of its binary form of degree
+  `t+a−2` (generators' degrees sum to `t+a`), so (SPLIT) asks which binary forms have more than `2^A` cyclotomic Waring
+  decompositions of length `t`. Two pierced sets with distinct certificates satisfy `|T ∩ T'| ≤ t − a` by the minimum distance of
+  `RS[≤k]`; on the periodic family that is exactly `a ≤ 2M`, the bracket. The energy-defect theorem: `e_2 = 0` forces at most `√(2t)`
+  points outside antipodal pairs, `e_3 = 0` at most `3√(2t)+2` — Theorem A without the section hypothesis — and it fails for middle
+  records. Every census-bearing mechanism is a unit relation between records, invisible to the archimedean place; (S1) becomes
+  "abundance carries a unit relation", and the tool to build is a unit-relation calculus over `ℤ[ζ]`. No harness, by instruction.
+
 - **The culprit and the annihilator module (O026 §121) `[P]`+`[D]`:** a set pierces a line iff the line's coefficient sequence
   satisfies the linear recurrence of the set's locator at `a−1` positions, the certificate being the recurrence's prediction for the
   `x^k` slot. Because the window `t+a−1` is shorter than `2t`, the annihilators form a two-generated module (a Hankel kernel), not an

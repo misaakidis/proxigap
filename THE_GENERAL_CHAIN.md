@@ -177,6 +177,7 @@ What the chain says to a STARK implementer:
 | **the descent** (O026 §119): windows halve on periodic sets down to one silent record; the terminal family at `N = 16` is 4 cosets + 48 pair-and-mirror sets, at `N = 32` it has 11,188 members (`1.7·3^{N/4}`); O2ℤ for coordinate lines = (L1) classification + (L2) the count `≤ N^{O(1)}3^{N/4}` | `[T]`; (L2) open |
 | **lattice cost / terminal family / decimation** (O026 §120): search at `β ≈ 100` vs certificate at `2^{68}`–`2^{84}` nodes; terminal family `≥ 2^{27.6}` at `N = 64` (binomial `0.52N`), mirror theorem `[P]`; census = product of the prices of `M` decimated terminal conditions | `[T]`/`[P]`/`[D]` |
 | **the annihilator module** (O026 §121): piercing = the locator's recurrence on the line's sequence; `\mathrm{Ann}(s)` two-generated (Hankel kernel); O2 = (SPLIT), the completely split members of `\{Au_1 + Bu_2\}` with `\gcd = 1`; decimation of the recurrence = the descent on lines | `[P]` identities, `[D]` target |
+| **(SPLIT) targeted** (O026 §122): apolar pair with degrees summing to `t+a`; distance `⟹` bracket; energy-defect theorem (`e_2 = 0 ⟹ D ≤ \sqrt{2t}`, `e_3 = 0 ⟹ D ≤ 3\sqrt{2t}+2`); the unit rows as the blind spot; (S1) = abundance carries a unit relation | `[P]` for the three theorems; `[D]` target |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row
