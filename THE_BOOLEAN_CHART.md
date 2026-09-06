@@ -1037,6 +1037,13 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The free points are Galois-equivariant (O026 §134) `[P]`+`[D]`:** for a word with polygon fixed part and degree `a+r`, the free points
+  satisfy `p_m(σ̃_cY) = p_m(Y^c)` as far as the window reaches; when `r(r+1) ≤ a+r−1` they are polygon points (Kronecker), every pierced set
+  is periodic up to the fixed and free parts, and the census is at most the number of `≤ r`-subsets of the polygon — below `2^{128}` for
+  `r ≤ 7` at the prize, structure to `r ≤ 90`: the first unconditional O2ℤ result off the coordinate strata. The general `r` is a
+  Prouhet–Tarry–Escott rigidity for `σ̃_cY` against `Y^c`. At odd rungs the coordinate word's certificate is the twist's `a`-th record alone.
+  The prize is not proved.
+
 - **The free points (O026 §133) `[P]`+`[D]`:** on a line through `x^k` with word of degree `d = a + r`, a set is pierced iff its first
   `d−1` power sums are those of the word's fixed part plus an `r'`-point configuration `Y` (`r' ≤ r`), i.e. the middle gap of length `a−1`
   is a bottom gap of length `d−1` for the set augmented by the fixed part and diminished by the free points; the certificate is the first
