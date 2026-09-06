@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **(L2) for the second record is a quadratic Littlewood–Offord problem (O026 §153) `[P]`+`[D]`:** sets with a prescribed first record are
+  counted exactly (forced ternary representative plus a balanced set); a prescribed second record splits into a pair-free part and a
+  first-record condition on the pair labels, with the pair-free part entering through the sign form `Q_Λ(ε) = Σ_{λ<λ'}ε_λε_{λ'}s_λs_{λ'}`; the count is
+  dominated by pair-free parts whose sign form has small ternary support, and bounding it needs exponential anticoncentration of a quadratic
+  form in `±1` variables over `ℤ[ζ]`, open. The local extension bound saves only a factor `N'−m+1`. The characteristic-0 theorem is this
+  statement. The prize is not proved.
 - **The ring side is a count too (O026 §152) `[P]`+`[D]`:** monomial pencils do have twisted certificates over `ℤ[ζ]` — the `(e_0,e_3)` pencil has
   `≥ 2^{35}` of them from pair parts with a silent second record — so the characteristic-0 theorem bounds a count. A silent record splits along
   antipodal pairs into a weighted silent record of the labels one conductor down, which classifies the `e_2`-silent sets completely (forced
