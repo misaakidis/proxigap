@@ -1037,6 +1037,10 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The locator-spanning theorem (O026 §147) `[P]`:** the `D`-th symmetric powers of the `m`-subset locators of any `(m+D)`-point set form a
+  basis of `\mathrm{Sym}^D` (characteristic `> D`), so no nonzero form of degree `D` vanishes on all `m`-subset locators of `≥ m+D` points. Hence a
+  twist forced on the pair parts of any `(m+2)`-label sub-polygon is forced everywhere, by a quadratic pencil: §146's classification of
+  designable families is unconditional. With `D = 1`: no certificate fibre contains a full 63-label sub-family. The prize is not proved.
 - **The quadratic pencils force twists (O026 §146) `[P]`+`[D]`:** `[X]` on §142(d) — a pair-free twist can be forced for every pair part. For
   `|c| = 2` the even/odd plane depends only on the pair part (one certificate per pair part, `≤ C(128,61)` unconditionally). For the pencils
   with kernel `q·𝔽[Y]_{≤60}` (`q` quadratic) the incidence form is multiplicative in the pair part and a twist is forced iff `q` divides
