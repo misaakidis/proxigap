@@ -1,4 +1,4 @@
-"""O026 §148 — Kummer pins the window, the first pencil census is a theorem, and the complete census of silence at conductor 32.
+"""O026 §151 — Kummer pins the window, the first pencil census is a theorem, and the complete census of silence at conductor 32.
 
 Exact arithmetic throughout: an element of Z[zeta_N] (N a power of two) is an integer vector over the basis zeta^0..zeta^{N/2-1},
 zeta^{N/2} = -1.  Runtime ~5 min.  The N = 32 figures quoted in (D) come from the C scratch programs enumall.c (all 2^31 subsets
