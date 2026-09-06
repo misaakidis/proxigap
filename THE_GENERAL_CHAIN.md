@@ -223,6 +223,7 @@ What the chain says to a STARK implementer:
 | **twist invariants at 256; (β″) as aligned capture** (O026 §165): exact fibres (8064 polygon, ≤ 40 else; `I` all 4); polygon-ratio (β″) = locators of 61-sets with ≤ 1 odd point in `K_P`; constant term the only non-collapsing polynomial capture; conjecture (β″ sharp) | computed / conjecture |
 | **the geometric form** (O026 §166): even/odd lines vs a codim-2 flat; `(τ,I)`-arrangement (slopes, intercepts, infinity); Cauchy–Schwarz: excess = collisions of the annihilator map = aligned captures `N_60(K/q)`; fixed-point principle | proved / map |
 | **ideal pencils in closed form** (O026 §167): forced ⟺ `μ`-product on the `μ`-curve; hubs; five-set census `1.35·C(128,62)` exact up to (α); certificate `= [O_T mod K]`; census = product-set size | proved |
+| **non-ideal pencils: induced small pencil, self-similar census** (O026 §168): `census = Σ_j Σ_S N_j(P∘W̃_S)`; degenerate loci and their cost; final form of the safety half | proved / statement |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row
