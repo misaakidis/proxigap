@@ -97,3 +97,34 @@ for (k, a) in ((8, 4), (8, 3)):
         C1 = [0] * hi; C1[2] = 1; C1[t + 2] = (-1) % p; C2 = [0] * hi; C2[0] = 1
         cen, a0 = check(C1, C2, k, a, "two-term line X^2 - X^{t+2} vs x^k")
 print("NS1001 §2(b) and §3(a) hold on every instance tested")
+
+# ---- NS1001 §6: Bad_a (all S with |S| >= k+a, MCA definition) equals Cert_a (exact-size rank-one certificates) ----
+def bad_mca(C1, C2, k, a):
+    """gamma is bad iff exists S, |S| >= k+a, with f1+gamma f2 close on S and (f1,f2) not jointly close on S; closeness on S = window of length
+    a' = n-k-|T| on T = complement vanishes (O026 §109(a))."""
+    bad = set()
+    for tt in range(0, n - k - a + 1):            # |T| = tt <= t, |S| = n - tt >= k + a
+        aa = n - k - tt
+        for T in itertools.combinations(L, tt):
+            u, v = win(C1, T, tt, aa), win(C2, T, tt, aa)
+            joint = not any(u) and not any(v)
+            if joint: continue
+            # gammas with u + gamma v == 0
+            if not any(v):
+                continue                          # then u + gamma v = u != 0 for all gamma
+            j = next(i for i, x in enumerate(v) if x); gam = (-u[j] * pow(v[j], -1, p)) % p
+            if all((u[i] + gam * v[i]) % p == 0 for i in range(aa)): bad.add(gam)
+    return bad
+for (k, a) in ((8, 4), (8, 3), (8, 5)):
+    t = n - k - a; hi = n - k
+    for r in range(2):
+        C1 = [random.randrange(p) for _ in range(hi)]; C2 = [random.randrange(p) for _ in range(hi)]
+        assert bad_mca(C1, C2, k, a) == set(certificates(C1, C2, t, a)), ("§6", k, a, r)
+    Q = random.sample(range(n), t + 1); v1 = [0]*n; v2 = [0]*n
+    for i in Q: v1[i] = random.randrange(1, p); v2[i] = random.randrange(1, p)
+    def hp(vals): return [(pow(n, -1, p) * sum(vals[i] * pow(L[i], (-j) % n, p) for i in range(n))) % p for j in range(n)][k:]
+    assert bad_mca(hp(v1), hp(v2), k, a) == set(certificates(hp(v1), hp(v2), t, a)), ("§6 hidden", k, a)
+    if a == 4:
+        C1 = [0]*hi; C1[2] = 1; C1[t+2] = (-1) % p; C2 = [0]*hi; C2[0] = 1
+        assert bad_mca(C1, C2, k, a) == set(certificates(C1, C2, t, a)), "§6 two-term"
+print("NS1001 §6 holds: Bad_a (MCA definition, all |S| >= k+a) == Cert_a on every instance tested")
