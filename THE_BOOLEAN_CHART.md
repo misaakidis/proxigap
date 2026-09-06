@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **Which monomial pencils are census-bearing; the `|c| = 4` identity; the attack certificate's price (O026 §156) `[P]`+`[D]`:** the `(e_0,e_{j'})`
+  certificate depends on one record, invariant under coset swaps for `M' > j'`, so small `j'` are far below budget and the dangerous monomial
+  pencils are the middle ones, whose twisted incidences are weighted silent records of order `j'−1` (six tower levels, beyond §154's first-order
+  bound). At `|c| = 4` the incidence says a ratio of consecutive records of the pair labels equals a twist invariant. The attack certificate:
+  the `ℓ^1` Fourier bound on fibres is `2^{66.8}` under equidistribution of the `μ_{256}`-orbits (the corpus's `π^2/9` is the variance of
+  `\log|1+2\cos 2πx|`), moment certificates die on the diagonal `19^{128}`, and enumeration remains the only certificate. The prize is not proved.
 - **The chain in final form, budget corrected (O026 §155) `[P]`+`[D]`:** the prize's allowance is `ε*·|𝔽| = r/2^{128} = 2^{126.86}` at BLS12-381,
   not `2^{128}`; the known extremal census `2^{124.41}` has `2.45` bits of room. Ten steps: certificates, periodic classes, twists, descent,
   unaligned sets, forcing, local structure, the ring count (theorems), then (★_{8192}) `N_p < 2^{76.0}` (a short-vector count in `𝔭`) and (IB′)
