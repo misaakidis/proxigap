@@ -188,6 +188,7 @@ What the chain says to a STARK implementer:
 | **the twist condition, directly** (O026 §130): TIV`^{(k)}` = negacyclic RS code over `𝔽_p` with no ternary codeword, BCH floor `⌊h_k/2⌋+1`; Wronskian theorem `\mathrm{Wr}(V_U(X),V_U(−X)) = −2V_UV_U(−X)Σ_{m\ \mathrm{odd}}p_mX^{−m−1}`, odd shell ⟺ degree drop; shadow form `D_S \mid F^2 − YD_S'^2`; `[X]` §129(c) → floor 16 | `[P]` code, floors, Wronskian; `[D]` light/uncertainty reading |
 | **the fibre theorem** (O026 §131): line through `x^k` ⟺ Padé condition `Ẽ_T ≡ L/F^{rev} \pmod{Z^d}`; same low records ⟹ differ by cosets of order `M_d`; certificate class-constant unless `d = 2^j`; words of degree `≤ a` have census `≤ 1` or `≤ 2^{n/d}`; (O2ℤ-star) as an incidence count of classes in Padé subspaces | `[P]` (a)–(c); `[D]` (d)–(e) |
 | **alternatives to counting** (O026 §132): distance dichotomy `|T∖T'| ≥ a` or `≤ d−a`; cores pierced at rung `a+s`, fibres = stars through cores, certificates `a`-separated; pierced sets = torsion points on `X_{F,a}`, Laurent = periodic cosets + bounded exceptions | `[P]` dichotomy and cores; `[D]` torus framing, ranking |
+| **the free points** (O026 §133): pierced at degree `d = a+r` ⟺ `p_m(T) = p_m(G) + p_m(Y)`, `m ≤ d−1`, `Y` an `r'`-point configuration; middle gap = bottom gap of `T ⊎ R̂ ⊖ Y`; certificate = first discrepancy at `m = d`; fold hyperbola `2y_ey_o = −p_2(G)_o` | `[P]` (a), (b), (d); `[D]` (c) |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row

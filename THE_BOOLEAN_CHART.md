@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The free points (O026 §133) `[P]`+`[D]`:** on a line through `x^k` with word of degree `d = a + r`, a set is pierced iff its first
+  `d−1` power sums are those of the word's fixed part plus an `r'`-point configuration `Y` (`r' ≤ r`), i.e. the middle gap of length `a−1`
+  is a bottom gap of length `d−1` for the set augmented by the fixed part and diminished by the free points; the certificate is the first
+  power-sum discrepancy `p_d(T) + p_d(R̂) − p_d(Y)`; free points on the polygon force periodicity up to the parts; the fold gives the
+  hyperbola `2y_ey_o = −p_2(G)_o` in the halves of a single free point. The prize is not proved.
+
 - **Alternatives to counting (O026 §132) `[P]`+`[D]`:** two sets pierced by one word of degree `d` are either `a`-separated or within
   `d−a`; close pairs share a core pierced at rung `a+s`, every `t`-set through the core is pierced at rung `a` with the same certificate,
   so the census is an `a`-separated system of cores. The pierced sets are the `n`-torsion points of the gap variety `X_{F,a} ⊂ 𝔾_m^t`;
