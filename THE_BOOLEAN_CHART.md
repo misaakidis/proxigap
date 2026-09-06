@@ -1037,6 +1037,13 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The problem from all its faces (O026 §159) `[P]`+`[D]`:** the safety residue is one coincidence, a polygon-derived vector lying in an
+  attacker-chosen subspace; at the archimedean place it is rigid, at the prime over 2 it is the tree (field-independent, the structure half),
+  under dilation it is equivariant (which dies at the finite place), and at `𝔭` the only tool is size against `r` — enough for the attack's
+  small family, nothing for the safety's free subspace. The domain's coset offset is invisible (lemma); its group structure gives the block
+  theorem over every field; its tower continues upward in `𝔽_r` to `μ_{2^{32}}`, so every attacker functional is a ternary vector of unbounded
+  height and "cyclotomic versus field" is height (lemma). The prime-field absence of additive structure is why the heuristic is excellent
+  and why nothing proves it. The prize is not proved.
 - **The attack at 8192 on a generic-absence lattice statement (O026 §157) `[P]`+`[D]`:** restricting the two-term line's witnesses to base
   sets whose ternary vector lives on 82 chosen antipodal pairs (a parity gadget and a binary gadget realize the sign condition for every
   vector) gives census `≥ 3^{82} = 2^{129.96}` against the allowance `2^{126.86}`, and the only prime-dependent input is that an explicit
