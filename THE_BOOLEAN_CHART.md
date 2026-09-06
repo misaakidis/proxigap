@@ -1037,6 +1037,13 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The pencil descent (O026 §126) `[P]`+`[D]`:** the window rows of a word on a set are the coefficients of `C(X)·Ẽ_T(1/X)`; splitting
+  the set into pairs and a pair-free part and the word by parity, the even rows become the rows of `C_e·A_U(1/Y) − C_o·B_U(1/Y)` on the
+  pair-base and the odd rows those of `C_o·A_U(1/Y) − Y^{−1}C_e·B_U(1/Y)`. So a rung-`a` pencil on a set is two twisted rung-`a/2`
+  pencils on its pair-base sharing the certificate, and after `⌈log₂a⌉` levels, `2^s` twisted pencils at rung ≤ 2 with one certificate —
+  the periodic family when every twist is empty. The distance bound descends with the rung. (S1) becomes one recursive statement:
+  a nonempty pair-free twist costs more than it buys, at every level of the tree. No harness, by instruction.
+
 - **TIV in hand (O026 §125) `[P]`+`[D]`:** splitting a set into antipodal pairs and a pair-free part makes the record polynomial
   `W(X²)(A + XB)` with `W(0) = A(0) = 1`, so a set pierces the coordinate line at rung `a` exactly when the pair-free part's odd power
   sums vanish up to `2⌊a/2⌋−1` and the pair-base's first `⌈a/2⌉` records are prescribed by `A^{−1}`. Iterated, the pierced sets are
