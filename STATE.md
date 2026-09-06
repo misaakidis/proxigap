@@ -6,6 +6,16 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1002 (2026-09-06, `notes/PRIZE_PROOF_NS1002_20260906.md` §21).** The tiling pencil has a *master congruence*:
+reducing `X^n − 1 = ∏_j(F̂ + (−1)^Mω_jG^*)` modulo `F̂ = X^sG` and using `∏_jω_j = −1` gives
+`X^n − 1 ≡ −(G^*)^N (mod X^sG)`. Its `X`-adic part gives `p_k(G) = 0` for `k < s`, hence by Newton
+**`s ≥ (M+1)/2` ⟹ the blocks are the cosets of `μ_M`** — the upper half of NS1001 §20's `s`-range closed
+unconditionally. Its `G`-adic part is `r^n − 1 = −G^*(r)^N` at every root of `G`; with
+`Res(G,G^*) = exp(−Σ_k|p_k|²/k)` this kills `d = M − s = 1`, in particular `M = 2`, `s = 1`, so the fold tower
+no longer cites Poonen–Rubinstein. Exhaustive search (`experiments/ns1002b_tiling_search.py`) finds only the
+coset tiling at `(n,M) = (8,2), (16,2), (16,4)`. Still open: `s = 1` with `d = M−1 ≥ 3`. Harness
+`experiments/ns1002a_master_congruence.py` PASS. The prize is not proved.
+
 ## The whole thing in six lines
 
 1. **The prize** (`LANDING.md` §1.1): for `RS[𝔽, μ_n, k]` on a smooth domain, rate `ρ ∈ {½, ¼, ⅛, 1/16}`,
