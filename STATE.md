@@ -11,7 +11,7 @@ carries the block pencil to the pencil of the dilated blocks, and because the fi
 unity it intertwines with the `a`-th power map: `ρ_a(x^a) = ρ(x)^a` on the blocks. Clearing denominators gives a
 polynomial of degree `≤ 2a·deg G` vanishing at `rM` points, so for every odd `a ≤ r/2` it vanishes identically:
 **`G(X)^a = σ_a(G)(X^a)`**, hence `a | deg G` and `G ∈ ℂ[X^a]`. With `lcm{3,5,7,11,13} = 15015 > M−1` and `r ≥ 26`,
-`deg G = 0`: **every block is a coset of `μ_M`.** At the prize (`n = 2^20`, `M = 2^13`, `r = 128`) this holds with room,
+`deg G = 0`: **every block is a coset of `μ_M`.** At the prize (`n = 2^20`, `M = 2^13`; the family uses `r = 63` of the `N = 128` fibres, and `r ≥ 26` suffices) this holds with room,
 so NS1001 §20(d)'s open step (`s ≠ 1` at every level of the fold tower) and §20(e)'s Poonen–Rubinstein citation are both
 superseded — no tower, no 2-adic input, no external citation. Remaining in block rigidity: the **first branch**
 (conjecture (FB3), NS1002 §25 — exhaustively true at four conductors), then **propagation** (NS1001 §14(e)), then

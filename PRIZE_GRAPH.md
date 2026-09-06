@@ -204,7 +204,7 @@ resting on Poonen–Rubinstein at `M = 2`. NS1002 §24 closes the affine branch 
 > `a ≤ r/2` it vanishes identically: **`G(X)^a = σ_a(G)(X^a)`**, whence `a \mid \deg G` and `G ∈ ℂ[X^a]`. With
 > `\mathrm{lcm}\{3,5,7,11,13\} = 15015 > M − 1` and `r ≥ 26` this forces `\deg G = 0`: **every block is a coset of `μ_M`.**
 
-At the prize (`n = 2^{20}`, `M = 2^{13}`, `r = 128`) the hypotheses hold with room, so **O2's block-rigidity link is proved
+At the prize (`n = 2^{20}`, `M = 2^{13}`; the census-bearing family uses `r = 63` of the `N = 128` fibres, and `r ≥ 26` is all that is needed) the hypotheses hold with room, so **O2's block-rigidity link is proved
 in the affine branch**, with no fold tower, no `2`-adic input and no external citation. What remains of block rigidity is
 the **first branch** (conjecture (FB3): three equal-product blocks are dihedral orbits — exhaustively true at
 `(16,2),(16,4),(32,2),(32,4)`), and then **propagation** (NS1001 §14(e)) from block rigidity to the census bound, plus
