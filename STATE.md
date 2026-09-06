@@ -38,24 +38,18 @@ vanishing sum of roots of unity, hence antipodal pairing (Lam–Leung); for peri
 of every line is governed by the size of that terminal family, which is the staircase `3^{N/4}` up to a polynomial (§119(d)).
 
 ### NEXT ACTION (the sharp checkpoint)
-**Work (SPLIT) symbolically (O026 §121).** Piercing is the recurrence `Σ_u v_u s_{m−u} = 0` of the locator `V_T` on the line's sequence at
-`a−1` positions; the annihilators form a two-generated module `{A u_1 + B u_2}` (Hankel kernel; the window `t+a−1 < 2t` is why it is not an
-ideal); the census is the number of completely split members, counted by the predicted `x^k` slot. Target: **(S1) structure from
-abundance** — more split members than the budget forces a periodic part on all but a negligible census (Galois closure of the pierced
-family for rational `u_1, u_2`; the vanishing-sum principle on the coefficients of `V_T − V_{T'} ∈ Ann_{<t}`; the power-sum criterion:
-`V` splits over `μ_n` iff its Newton sequence is the DFT of a 0/1 vector) — then **decimate the recurrence** (§121(e): filter by the defect
-locator, decimate mod `M`, each decimated sequence annihilated by the base locator; a descent on lines with no product-gap
-obstruction) down to **(S2) the terminal price** at rung `≤ 2` (the binomial classes of §120(b)). **Sharpened (§122):** the pair `(u_1,u_2)` is the apolar ideal of the line's binary form; two pierced sets with distinct certificates
-have `|T ∩ T'| ≤ t − a` (the bracket `a ≤ 2M` is this distance bound on the periodic family); the energy-defect theorem gives
-antipodal symmetry up to `O(√t)` points from a silent low record, so lines with a low-record coefficient descend; **the blind spot is the
-unit rows** — relations between records through roots of unity, which no place sees quantitatively. (S1) is now: *abundance carries a
-unit relation*. Build the unit-relation calculus over `ℤ[ζ]`: the syzygies of the records under rotation, reflection and duality (proved
-directions: shell theorem, mirror theorem), and the inverse statement that a unit relation forces the symmetry up to a free defect.
-Symbolic derivations only; no experiments or counts (instruction of 2026-09-06).
+**Prove (S1, quantitative): at rung 8193 every pencil's pierced family lies in at most 14 periodic-plus-defect classes, up to a
+census below `2^{124}` (O026 §124(e)).** Everything else on the integral side is now a theorem: pencils pierced by a whole class are
+classified (§124(d): census `C(N,r)` below the bracket edge, ternary at it, 1 beyond; the rank-one lemma and the pair-variation
+nondegeneracy for `r ≤ (N−3)/2`), so the safety half is exactly the inverse statement that a pencil cannot be pierced by many sets
+outside a few classes. Attack it in the recurrence/annihilator form (§121: `V_T ∈ Ann(s)` for a two-generated module; for pencils, the
+wedge of the two window maps), with the tools that are proved: the distance bound `|T ∩ T'| ≤ t − a` for distinct certificates (§122(b)),
+the energy-defect theorem for rows with a low-index coefficient (§122(c)), the decimation of the recurrence (§121(e)), the shell and
+mirror theorems. The margin is 3.8 bits (§123): no polynomial loss is affordable. On the attack side, ★ (distinctness of ternary sums
+mod `𝔭` at conductor 256) is unavoidable at 8192 (§124(e)). Symbolic derivations only; no experiments or counts (instruction of
+2026-09-06).
 
-Do **not** re-derive: the row algebra (§115(b)), the periodic-line classification (§116(a)), the shell theorem (§116(b)), the
-augmentation principle (§116(e)), the duality collapse (§117(a)), the mirror theorem (§120(b)), the recurrence form and the
-decimation of the recurrence (§121(a), (e)) — all `[P]`.
+Do **not** re-derive: §115(b), §116(a)–(b), §116(e), §117(a), §120(b), §121(a),(e), §122(b),(c), §123(b), §124(a)–(d) — all `[P]`.
 On the residue: a BKZ run is a search, not a certificate (§120(a)); do not launch the `2^{68}`–`2^{84}` enumeration.
 
 ## What is proved and harnessed (do not redo)
@@ -76,6 +70,7 @@ On the residue: a BKZ run is a search, not a certificate (§120(a)); do not laun
 | the annihilator module; (SPLIT); decimation of the recurrence | §121 | none (symbolic, by instruction) |
 | apolarity; distance `⟹` bracket; energy-defect theorem; the unit rows | §122 | none (symbolic, by instruction) |
 | the pencils: Bezoutian form, free-row pencils, fibre-free census, 3.8-bit margin | §123 | none (symbolic, by instruction) |
+| pencils on a class classified; rank-one lemma; (ND₂) by pair variation; ★ unavoidable at 8192 | §124 | none (symbolic, by instruction) |
 
 Lean (`Proxigap/`): the reduction MCA ⇒ list kernel, interior/Newton majorization, the `R_2 = 2s²−s` energy — std axioms,
 0 sorry. Root `Proxigap.lean` is shared; do not commit it without sync.

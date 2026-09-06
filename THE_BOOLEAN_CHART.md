@@ -1037,6 +1037,15 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **Pencils on a class, classified (O026 §124) `[P]`:** if two linear maps into `F^a` are dependent at every point of a linear
+  family, one is a constant multiple of the other or both are scalar functionals times one fixed direction. On a periodic-plus-defect
+  class the coefficient array `c̃_{t+i−Mj}` of a word must be an outer product with coincidences along `(i,j) ↦ (i+M, j+1)`: below the
+  bracket edge the functional is arbitrary (census = class size `C(N,r)`), at the edge `a = 2M` it is affine in `e_1(Y)` or the base
+  locator evaluated at a point with a direction that cannot pair (census ternary), beyond it constant. The step from "pierced by every
+  set of the class" to "on the whole span" is a nondegeneracy of the record map, proved by pair variation for `r ≤ (N−3)/2` — the menu's
+  `r = 62` at rung 8193 is inside by one. So the attack at 8192 is necessarily ternary (★ unavoidable), and the safety half at 8193 is
+  one statement: every pencil's pierced family lies in at most 14 classes. No harness, by instruction.
+
 - **The pencils (O026 §123) `[P]`+`[D]`:** the prize quantifies over pairs of words; a pencil is its Bezoutian and every line of
   §§109–122 was the Hankel case (second word `x^k`). Free-row pencils — both words supported on one residue class mod `M` after the
   defect factor, at rungs `a ≤ 2M−1` — are pierced by every periodic-plus-defect set of every sign class, with bad `γ` the ratio of two
