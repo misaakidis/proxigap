@@ -1037,6 +1037,7 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The layer theorem and the effectivity form (O026 §161) `[P]`+`[D]`:** for every pencil the census at 8193 is at most a sum over twist sizes `2j` of pair-part counts times a polygon-only incidence maximum (largest number of twist subspaces met by one line of `ℙ^j(𝔽_r)`); allowance equation `Σ_j w_j N^{(j)}_{max} ≤ 4.92`, design `0.35`; the smooth domain makes every incidence a polynomial condition on a finite prime-independent configuration space, so safety holds for all sufficiently large smooth primes and only the effective threshold is missing; `(★′)` certificate costs `2^{55}` nodes. The prize is not proved.
 - **The transfers (O026 §160) `[P]`+`[D]`:** decoding, Fourier, random-walk, Laurent, digital, number-theoretic, Galois and binary-field
   transfers of the safety residue each either keep the prime and the accident or forget both; the attacker always lifts to a cyclotomic
   pencil of bounded height (about the covering radius of `𝔭`, `≈ 11`), which pairs with wedges of height `2^{124}` and buys nothing; and the
