@@ -1037,6 +1037,11 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The two counts as problems and as conditions on the prime (O026 §151) `[P]`+`[D]`:** the answer point needs only the weak star at 8192 —
+  the prime ideal `𝔭 = (p, ζ_{256} − g)` (a density-½ knapsack/SIS lattice) has fewer than `2^{74.9}` vectors of `ℓ_∞`-norm `≤ 2`, expected `2^{42}`,
+  certifiable by a `2^{84}` bounded enumeration and not by any bound — and (IB′) at 8193, which is the second generalized Hamming weight of
+  the evaluation code of the accidental augmented locators exceeding `|𝒱| − 2^{127.88}` (Max-2-Lin, NP-hard family). The corpus's distinctness
+  star is not needed. Both are properties of `𝔭`, so no `p`-independent proof exists. The prize is not proved.
 - **The block theorem for every census-bearing word (O026 §150) `[P]`+`[D]`:** a rank-one pattern word with an arbitrary direction on the rows
   sees a twisted set through the polyphase blocks of the twist's locator convolved with the direction (`\mathrm{row}_i = Σ_λ g(λ)(V_UΔ)_{i+λM}`);
   twists with independent convolved blocks are invisible, the residue is the `Δ`-self-pierced twists (rank at most twice the plain one), and
