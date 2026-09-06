@@ -1037,6 +1037,16 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The twist condition, directly (O026 §130) `[P]`+`[D]`:** `[X]` §129(c): the norm transfer with all of a level's conjugate primes is
+  the Minkowski floor `16` of §125(d), at every level. TIV at level `k` is the negacyclic Reed–Solomon code of length `N_k/2` over `𝔽_p`
+  with `⌊h_k/2⌋` consecutive zeros having no ternary codeword; the BCH bound gives the floor `⌊h_k/2⌋+1` (`4097` at the top level, `2` at
+  the base) and is the only uncertainty principle at the finite place. **Wronskian theorem:** the Wronskian of a set's locator with its
+  mirror image equals `−2V_U(X)V_U(−X)Σ_{m\ \mathrm{odd}}p_m(U)X^{−m−1}`, so the odd shell to `2h−1` is exactly a degree drop of `2h` in
+  that one polynomial; on the shadow, `D_S \mid F^2 − YD_S'^2` with `\deg F ≤ u−1−h`, the twists with a given shadow being the square roots of
+  `Y` in `𝔽_p[Y]/(D_S)` with `h` vanishing traces. Light: the records are the far field, pairs are dipoles dark at odd orders, Heisenberg is
+  the archimedean uncertainty that does not transfer; the spinor reading (sign bit = double cover, odd frequencies = antiperiodic modes)
+  is exact. The prize is not proved.
+
 - **The places of the descent (O026 §129) `[P]`+`[D]`:** the transfer determinant of the even/odd descent is
   `\mathrm{Res}_Y(A_U,B_U) = ε·Π_{i<j}(u_i+u_j)`, zero iff the twist has an antipodal pair and otherwise of 2-power norm, as is every
   Vandermonde on the polygon — the prime never enters the descent through a degeneracy, only through values. The odd frequencies of
