@@ -226,6 +226,7 @@ What the chain says to a STARK implementer:
 | **non-ideal pencils: induced small pencil, self-similar census** (O026 §168): `census = Σ_j Σ_S N_j(P∘W̃_S)`; degenerate loci and their cost; final form of the safety half | proved / statement |
 | **the shift recursion** (O026 §169): `P_n(φ) ≤ 1/(N+1−n) + joint`; two-point non-polygon zero-fibre `≤ 1/(N+1−n)` (theorem); layer-1 census = polygon roots of `Q_{S''}`; `2/69` bound, 0.6–2.5 bits short | proved; gap stated |
 | **Möbius rigidity; constant-term characterization; handoff** (O026 §170): record ratio = Möbius map of the last point; dihedral ⟺ shift-vanishing; residue = three-incidence loci | proved / residue |
+| **signed relation counts at `n=128`** (O026 §171): random trivial; odd polygon `4.2×` at `k=4`; antipodal `116×`; label degenerate | data |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row

@@ -1,6 +1,6 @@
 # Current state and next action (handoff)
 
-*Snapshot of the Proximity Prize campaign at its live frontier, written after O026 §§77–170.
+*Snapshot of the Proximity Prize campaign at its live frontier, written after O026 §§77–171.
 Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for the scoreboard,
 `notes/PRIZE_PROOF_O026_20260902.md` for the round's numbered results (every claim tagged
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
@@ -268,7 +268,10 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
     `𝔽[Y]_{≤59}` exactly for the constant-term functionals — the `π`-mechanism characterized. Residue: the point `(a_0:a_1:a_2)` on a
     three-incidence Möbius locus (`2^{45}` targets), the accident in final linear form. Session handoff: `notes/HANDOFF_O026_20260906.md`;
     scripts, bases and logs in `notes/o026_scripts/`.
-53. **The prize is not proved.** Every document says so in its last line; a later statement wins.
+53. **Signed relation counts at `n = 128` (§171).** Random point: exactly trivial. Odd polygon point: `1.49×, 2.44×, 4.18×` at `k = 2,3,4`
+    (`ρ ≤ 2^{−22.8}`; the coefficient-type closure of §164(d) holds). Antipodal point: `7.9×, 30.5×, 116×` (all unbalanced counts equal;
+    `ρ ≤ 2^{−18}`; harmless by pair-invisibility). Polygon+label: degenerate (`λ = 0` at the label). Data in `notes/o026_scripts/relk128.log`.
+54. **The prize is not proved.** Every document says so in its last line; a later statement wins.
 
 ## The live frontier: O2ℤ, the gap theorem
 
@@ -361,6 +364,7 @@ Do not repeat Newton–Galois on a word of degree `d > a`: it yields swap classe
 | non-ideal pencils: induced small pencil, self-similar census, degenerate loci | §168 | none (symbolic) |
 | the shift recursion; two-point anti-concentration; layer-1 = polygon roots of `Q_{S''}` | §169 | exact identity checks at conductor 32; layer-3 hub census |
 | Möbius rigidity; constant-term characterization; handoff | §170 | none (symbolic) |
+| signed relation counts at `n=128` (four points) | §171 | `relk.c`, 61-bit prime, ~50 min per point |
 
 Lean (`Proxigap/`): the reduction MCA ⇒ list kernel, interior/Newton majorization, the `R_2 = 2s²−s` energy — std axioms,
 0 sorry. Root `Proxigap.lean` is shared; do not commit it without sync.
