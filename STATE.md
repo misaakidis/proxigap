@@ -51,7 +51,7 @@ The mechanism is settled and verified from the horizon (conductors 16–64): a l
 when the weighted configuration on the agreement set is silent at frequencies `1..a−1`; silence at a 2-power conductor is a
 vanishing sum of roots of unity, hence antipodal pairing (Lam–Leung); for periodic sets the window halves at the base (§111,
 §119(b)); the terminal object is a single silent record whose solutions are "periodic part + mirror defects" (§119(c)); the census
-of every line is governed by the size of that terminal family, which is the staircase `3^{N/4}` up to a polynomial (§119(d)).
+of every line is governed by the size of that terminal family — corrected since §119(d): binomial `2^{0.52N}` at `|Y| = N/4` (§120(b)) and above `2^{N/2}` at `|Y| = N/2` (§127(d)), not `3^{N/4}`.
 
 ### NEXT ACTION (the sharp checkpoint)
 **Prove (S1-rec) (O026 §126(d)): for every pair-free twist `U ≠ ∅`, the twisted base pair `(ℓ_e^U, ℓ_o^U)` with a shared certificate has census, summed over `U` of a given size, at most a constant times the class size — then (S1) follows by induction on the rung, giving at rung 8193 at most 14 classes (§124(e)).** Everything else on the integral side is now a theorem: pencils pierced by a whole class are
@@ -67,6 +67,15 @@ mod `𝔭` at conductor 256) is unavoidable at 8192 (§124(e)). Symbolic derivat
 Do **not** re-derive: §115(b), §116(a)–(b), §116(e), §117(a), §120(b), §121(a),(e), §122(b),(c), §123(b), §124(a)–(d), Kummer pinning and the rung-3 pencil theorem (§127(a)–(b′)) — all `[P]`.
 On the residue: a BKZ run is a search, not a certificate (§120(a)); do not launch the `2^{68}`–`2^{84}` enumeration.
 
+**F001 lane, what §127 adds to (S1) (2026-09-06).** (i) Kummer: at rung `2^s+1`, rate ½, only the `x^k` lines `m ≡ 0 \pmod{2^{s+1}}` are
+pierced (31 lines at the menu); §125's exact descent is the window `[1, a−1]`, which is empty there — the live windows are mid-range with a
+defect. (ii) The pencils `⟨V_{D'}, X^M V_{D'}⟩` are pierced *exactly* by their class at every `M` and every `a ∈ (M, 2M)`: rank 1 exposes the full
+shell `e_1..e_{M−1}` of the multiset `T ⊎ D'` and the shell theorem finishes — the template for (S1) is *make the rank condition expose a
+shell*. (iii) The general free-row pencil at rung 3 is its class plus one-condition families (`|D''| = 2`, a `2×2` determinant on the base)
+attached to special members, each with **one certificate**: (S1) should be stated for certificates, not sets — *a pencil's bad set is its
+class's ratio image plus at most (number of special members) points*. (iv) Sparse-regime primes for horizon tests: `𝔽_{40961}`, not the Fermat
+prime `𝔽_{65537}` (`ζ = 2` there). Harness `experiments/o026de_kummer_pencil_horizon.py`; scratch C programs named in its docstring.
+
 ## What is proved and harnessed (do not redo)
 
 | result | where | harness |
@@ -81,6 +90,7 @@ On the residue: a BKZ run is a search, not a certificate (§120(a)); do not laun
 | reciprocal lines; silent middle record; gap theorem stated | §117 | `o026da_reciprocal.py` |
 | ground truth, every line, `𝔽_97`/`𝔽_113`, rates ½ and ¼ | §118 | `o026db_ground_truth_pairs.py` |
 | the descent; terminal family at `N = 16, 32` | §119 | `o026dc_descent.py` |
+| Kummer pinning; the exact pencil families; the census of silence at conductor 32; the general free-row pencil | §127 | `o026de_kummer_pencil_horizon.py` |
 | lattice cost reconciled; terminal family at `N = 64`; mirror theorem; decimation | §120 | `o026dd_terminal64.py` |
 | the annihilator module; (SPLIT); decimation of the recurrence | §121 | none (symbolic, by instruction) |
 | apolarity; distance `⟹` bracket; energy-defect theorem; the unit rows | §122 | none (symbolic, by instruction) |
