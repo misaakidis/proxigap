@@ -194,6 +194,7 @@ What the chain says to a STARK implementer:
 | **the block theorem** (O026 §136): decimated word at rung `M+1`: pierced ⟺ `𝐔𝐠' = 0`, certificate `g(0) + (\text{shifted row})·𝐠'`; small and block-independent twists invisible; residue only from self-pierced twists; census `≤ 2^{n/M} + R_{sp}` over every field | `[P]` (a)–(c); `[D]` (d) |
 | **self-pierced sets** (O026 §137): self-pierced ⟺ `g̃ + X^{|S|−1}Γ(X^M)` vanishes on the missing set `S`; closed for `|S| ≤ M` and `q = 1` over every field; Claim A = the general case, codimension `M−q−1` | `[P]` (a), (b), (d); `[D]` (c) |
 | **the self-pierced twists are the finer layer** (O026 §138): `[X]` Claim A; `𝐔 = XΛ`, two-MDS criterion; half-coset unions self-pierced; residue = finer layers under `2^r` conditions = (S1-rec) at the base conductor with the labels as twist; (A1′) stated | `[P]` (a)–(e); `[D]` (f) |
+| **the finer layer closes over the ring** (O026 §139): lift-minus-a-point sets of the class-`0` two-term line descend to `T'' ⊆ μ_{2N}` with (A′),(B); Lam–Leung ⟹ pair-free part `≤ 2` points, certificates functions of the pair part; census `≤ 2^{125}` over `ℤ[ζ]`; free-row pencils ⟹ `a_1b_2 = a_2b_1` (open) | `[P]` (a)–(c); `[P]`+`[D]` (d) |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row

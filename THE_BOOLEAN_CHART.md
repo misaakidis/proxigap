@@ -1037,6 +1037,14 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The finer layer closes over the ring (O026 §139) `[P]`+`[D]`:** for the class-`0` two-term line through `x^k` at rung `M+1`, every
+  pierced set that is a `μ_{M/2}`-periodic set minus one point descends to a set `T''` of the 256-gon with two rung-3 conditions and
+  certificate `e_2(T'') + επ_{T''}`; Lam–Leung forces the pair-free part of `T''` to be reflection-symmetric and then to have at most two
+  points, so every certificate is a function of the pair part and the half-coset twists of §138 contribute nothing over the ring: census
+  `≤ 2^{125}` at the prize for this line. §123's free-row pencils (two decimated words, sets containing the defect) reduce to a single
+  quadratic identity `a_1b_2 = a_2b_1` in the twist's even/odd parts, the next Lam–Leung target; sets not containing the defect remain.
+  The prize is not proved.
+
 - **The self-pierced twists are the finer layer (O026 §138) `[P]`+`[D]`:** `[X]` on §137(c): unions of at least four half-cosets in
   distinct `μ_M`-cosets are coset-free and self-pierced. The block matrix factors as a Vandermonde times a label Reed–Solomon lift, so
   self-piercedness is the intersection of two MDS codes and forces more than `M` missing points; the self-pierced twists collapse the
