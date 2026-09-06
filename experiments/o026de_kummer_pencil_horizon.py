@@ -77,6 +77,8 @@ over all C(32,13) sets) and twoterm_w2.c (all coordinate and two-term lines x^{k
     conductor 64 ((128,63,5), sampled spans) are 2 / 2 (imag1) / 4 / 16 (mirror; the real3 sample at r = 30 is the mirror family), zero on
     y -> 33y, y -> 31y + b and the anti-periodic level.  The codimensions 2 / 4 / r/2 / 1 (real1 / real12 / mirror / anti-periodic) persist at
     conductors 128 and 256 (sampled spans): at the menu's base conductor the proposition applies verbatim.
+    The mirror codimension r/2 is a theorem: V_Y = Z^{r/2} prod (w - c_a), w = Z + 1/Z, and products of distinct linear factors with roots in a
+    set of size > r/2 span all polynomials of degree <= r/2, so the locators span exactly the self-reciprocal polynomials [P].
 (E') [P]+[T] THE CLOSED FORM, THE EXACT FAMILIES, THE REACH, AND THE LINEAR FAMILIES OF THE ANSWER POINT.  With T ⊎ D' periodic of base Y'
     (|D'| = delta ∈ {0,1}, |Y'| = r', conductor nb = N/M) and C = V_{D'} Phi_M G(X^M), the window at rung a reads [Z^{floor(q/M)}](G V_{Y'}):
     base indices [r', r'+2] for delta = 0 and 2M+1 <= a <= 3M, [r'-1, r'+1] for delta = 1 and a = 2M+1 only — a rung-3 pencil on the base.
