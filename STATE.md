@@ -39,7 +39,11 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
    three records from each end of a pair-free set and stops at `j = 4`, where additive energy enters; Kummer holds on every row.
    The twist's price in the descent is the additive energy of the pair-free part. The missing inequality: pair-free sets of a
    given additive-energy profile against the base sets that profile admits.
-10. **Kummer and the first pencil theorem (§128).** A silent window avoids the binary submasks of `t`: at rung `2^s+1`, rate ½, only the
+10. **The overlap (§128).** Every line is a coordinate line on the set augmented by the line's transformed roots: one configuration
+    in the multiplicative group, folding by squaring; pairs are symmetry, unpaired points are twist, the origin is the free row.
+    Aligned defects complete the line's cyclotomic roots into orbits and are at most `2^{#partial orbits}`; the keystone is symmetry
+    from lacunarity for one configuration with a fixed part, up to a bounded exception count.
+11. **Kummer and the first pencil theorem (§129).** A silent window avoids the binary submasks of `t`: at rung `2^s+1`, rate ½, only the
    coordinate lines `x^{k+m}` with `m ≡ 0 \pmod{2^{s+1}}` are pierced (31 lines at the menu). The pencils `⟨V_{D'}, X^M V_{D'}⟩` (`D'` a subset
    of size `a−M` of a `μ_M`-coset, `a ∈ (M, 2M)`) are pierced *exactly* by their class — rank 1 exposes a full shell of the multiset
    `T ⊎ D'` — with ternary census (`5005/2059` at `(32,16,3)`; `21/19` at `(32,16,5/6/7)`): (SPLIT‴) proved for one pencil family at every `M`; the general free-row pencil at rung 3 is its class plus
@@ -47,7 +51,7 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
    det-zero bases of the base pencil `⟨G_1,G_2⟩` at conductor `n/2`: `10 = 10`) — exactness fails for sets, not for the census.
    The complete census of silence at conductor 32 (`1{,}099{,}351` sets): `99.0\%` of windows `≥ 2` are §120(c)'s block structure; the
    full-like terminal family (`|Y| = 16`, `e_8 = 0`) has `196{,}234` sets and `163{,}425` certificates, above `2^{N/2}`.
-11. **The prize is not proved.** Every document says so in its last line; a later statement wins.
+12. **The prize is not proved.** Every document says so in its last line; a later statement wins.
 
 ## The live frontier: O2ℤ, the gap theorem
 
@@ -68,10 +72,10 @@ mirror theorems. The margin is 3.8 bits (§123): no polynomial loss is affordabl
 mod `𝔭` at conductor 256) is unavoidable at 8192 (§124(e)). Symbolic derivations only; no experiments or counts (instruction of
 2026-09-06).
 
-Do **not** re-derive: §115(b), §116(a)–(b), §116(e), §117(a), §120(b), §121(a),(e), §122(b),(c), §123(b), §124(a)–(d), Kummer pinning and the rung-3 pencil theorem (§128(a)–(b″)) — all `[P]`.
+Do **not** re-derive: §115(b), §116(a)–(b), §116(e), §117(a), §120(b), §121(a),(e), §122(b),(c), §123(b), §124(a)–(d), Kummer pinning and the rung-3 pencil theorem (§129(a)–(b″)) — all `[P]`.
 On the residue: a BKZ run is a search, not a certificate (§120(a)); do not launch the `2^{68}`–`2^{84}` enumeration.
 
-**F001 lane, what §128 adds to (S1) (2026-09-06).** (i) Kummer: at rung `2^s+1`, rate ½, only the `x^k` lines `m ≡ 0 \pmod{2^{s+1}}` are
+**F001 lane, what §129 adds to (S1) (2026-09-06).** (i) Kummer: at rung `2^s+1`, rate ½, only the `x^k` lines `m ≡ 0 \pmod{2^{s+1}}` are
 pierced (31 lines at the menu); §125's exact descent is the window `[1, a−1]`, which is empty there — the live windows are mid-range with a
 defect. (ii) The pencils `⟨V_{D'}, X^M V_{D'}⟩` are pierced *exactly* by their class at every `M` and every `a ∈ (M, 2M)`: rank 1 exposes the full
 shell `e_1..e_{M−1}` of the multiset `T ⊎ D'` and the shell theorem finishes — the template for (S1) is *make the rank condition expose a
@@ -94,7 +98,7 @@ prime `𝔽_{65537}` (`ζ = 2` there). Harness `experiments/o026de_kummer_pencil
 | reciprocal lines; silent middle record; gap theorem stated | §117 | `o026da_reciprocal.py` |
 | ground truth, every line, `𝔽_97`/`𝔽_113`, rates ½ and ¼ | §118 | `o026db_ground_truth_pairs.py` |
 | the descent; terminal family at `N = 16, 32` | §119 | `o026dc_descent.py` |
-| Kummer pinning; the exact pencil families; the census of silence at conductor 32; the general free-row pencil | §128 | `o026de_kummer_pencil_horizon.py` |
+| Kummer pinning; the exact pencil families; the census of silence at conductor 32; the general free-row pencil | §129 | `o026de_kummer_pencil_horizon.py` |
 | lattice cost reconciled; terminal family at `N = 64`; mirror theorem; decimation | §120 | `o026dd_terminal64.py` |
 | the annihilator module; (SPLIT); decimation of the recurrence | §121 | none (symbolic, by instruction) |
 | apolarity; distance `⟹` bracket; energy-defect theorem; the unit rows | §122 | none (symbolic, by instruction) |
@@ -103,6 +107,7 @@ prime `𝔽_{65537}` (`ζ = 2` there). Harness `experiments/o026de_kummer_pencil
 | TIV in hand: exact even/odd descent; level-wise TIV; the field content located | §125 | none (symbolic, by instruction) |
 | the pencil descent: twisted base pencils with a shared certificate; (S1-rec) | §126 | none (symbolic, by instruction) |
 | the four tools on (S1-rec): Kummer law of a line, chord product, energy stops at `j = 4`, additive energy | §127 | none (symbolic, by instruction) |
+| the overlap: augmentation for every line; set and line as one configuration; aligned defects bounded | §128 | none (symbolic, by instruction) |
 
 Lean (`Proxigap/`): the reduction MCA ⇒ list kernel, interior/Newton majorization, the `R_2 = 2s²−s` energy — std axioms,
 0 sorry. Root `Proxigap.lean` is shared; do not commit it without sync.
