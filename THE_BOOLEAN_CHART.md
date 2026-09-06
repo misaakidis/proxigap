@@ -1037,6 +1037,13 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **Self-pierced sets (O026 §137) `[P]`+`[D]`:** a coset-free set is self-pierced iff its coset interpolants span at most `q` dimensions,
+  iff the complete-homogeneous blocks of the set `S` of points it lacks are dependent, iff some polynomial with a gap of length `M−1`
+  followed by `q+1` monomials spaced by `M` vanishes on `S`. Cosets minus at most `M` points in total are never self-pierced, nor is any
+  set with fewer than two full blocks, over every field; the general case (Claim A) has codimension `M−q−1` and is a gapped multiple of
+  the locator of the small set `S`. Self-pierced twists at the prize need at least `2M` points and more than `M` missing points. The prize
+  is not proved.
+
 - **The block theorem (O026 §136) `[P]`+`[D]`:** for a word on one residue class mod `M` at rung `M+1`, split a set into its full
   cosets `P` and the rest `U`; pierced ⟺ the block matrix of `E_U` kills the vector `(g(1), …)` of correlations of the word with the
   base's block records, and the certificate is `g(0)` plus the shifted first row dotted with that vector. Twists smaller than `M` are free
