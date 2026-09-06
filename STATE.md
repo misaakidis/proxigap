@@ -1,6 +1,6 @@
 # Current state and next action (handoff)
 
-*Snapshot of the Proximity Prize campaign at its live frontier, written after O026 §§77–141.
+*Snapshot of the Proximity Prize campaign at its live frontier, written after O026 §§77–146.
 Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for the scoreboard,
 `notes/PRIZE_PROOF_O026_20260902.md` for the round's numbered results (every claim tagged
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
@@ -102,7 +102,36 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
     `\mathrm{span}\{φ^{(1)}, φ^{(2)}\}`, certificate `−⟨W̃A_c,φ^{(1)}⟩/⟨W̃A_c,φ^{(2)}⟩`. **Remaining for safety at 8193:** the incidence bound
     at conductor 256 (field-side, K3-type: no attacker plane meets more than `2^{128} − |𝒫_F|` of the family's planes), the sets `T ⊉ D`,
     the deeper levels, (A1′); and ★ for the attack.
-23. **Kummer and the first pencil theorem (§141).** A silent window avoids the binary submasks of `t`: at rung `2^s+1`, rate ½, only the
+23. **The Plücker coordinates of the descended set (§141).** For monomial free-row pencils `(e_{j_1}, e_{j_2})`, half-coset twists pierce
+    iff `ω_{j_1j_2}(T'') = e_{2j_1}e_{2j_2+1} − e_{2j_2}e_{2j_1+1}` vanishes on the descended set `T'' ⊆ μ_{256}`, certificate
+    `−\bar e_{2j_1}/\bar e_{2j_2}`. `ω_{0j'}(T'') = e_{2j'+1}(T'' ⊎ \{−e_1(T'')\})`; `ω_{01} = −(p_3 − p_1^3)/3`, so its vanishing forces
+    `σ_3(e_1) = e_1^3`, `e_1(T'')` a root of unity, and the even size of the pair-free part forbids it: **the `(e_0,e_1)` pencil has no
+    twisted certificates in characteristic 0.** Other minors: open (an equivariant relation among power sums is needed).
+24. **One free point, two silent records (§142).** Augmentation lemma: `ω_{jj'}(S) = 0` ⟺ two silent even records of `S` or two silent odd
+    records of `S ⊎ \{y\}`. For every free-row pencil (any attacker functionals), a half-coset twist pierces iff `E − yO = O_{T''⊎\{y\}}` lies in
+    the codimension-2 kernel `K_φ` for some `y ∈ ℙ^1`: §133's free points with one point and a two-position window. The minor identities are
+    relations among the tower generators `x_a = p_{2^a}(T'')` and their dilation conjugates, single-generator only for `(0,1)`. Structured
+    attacker strategies are bigger defects or correlated lines; pair-free subconfigurations cannot be forced. **(IB)** (no codimension-2
+    kernel meets more than `2^{128} − C(128,62)` twisted planes with distinct certificates) is the field-side residue, at conductor 256,
+    self-similar under further descent.
+25. **The unaligned sets (§143).** A set `T ⊉ D` missing `m` defect points is pierced iff `T ∪ D_0` is pierced at rung `M+1−m` by the same
+    `γ` and the part of `V_PF_γ` above the window vanishes at every missing point (Vandermonde evaluation rows). Small non-gapped twists
+    force `ℓ_γ(W) = 0` and restricted-block-independent twists force all `g_γ(κ) = 0`: the certificate is an aligned set's, the twist is
+    arbitrary (§132's core). **Unaligned sets add no certificate** except through gapped small twists (records silent on `[m+i_0−M, i_0]`,
+    `m > M/2`) and restricted self-pierced twists, both overdetermined coincidences of (IB) type.
+26. **The deeper levels and the polyphase form of self-piercing (§144).** A level-`k` twist pierces iff the `2^k`-plane of residue parts of
+    its descended locator lies in one hyperplane `\ker φ^γ` (codimension `2^k − 1`); the monomial `(0,1)` pencil at level `k` is
+    `V^{rev} ≡ (\text{low})(1 + e_{2^k}Z^{2^k})` mod `Z^{2^{k+1}}`: `2^k − 1` free points plus a `μ_{2^k}`-symmetric part (level 2 open: three
+    relations among `p_1, p_2` and conjugates). A twist is self-pierced iff its polyphase matrix has rank `≤ q` iff `V_U\tilde G(X^M)` has a
+    full-block record gap; `\deg \tilde G = 1` is impossible; unions of `2^kq` sub-cosets are self-pierced whenever `q ≥ 2^k`. (A1′) = the rank
+    statement, open.
+27. **The field statement, isolated (§145).** (IB): fewer than `2^{128} − C(128,62) ≈ 2^{127.9}` members `H_γ` of the attacker's pencil of
+    hyperplanes through `K_φ ⊂ 𝔽_p^{63}` contain the even/odd plane of a twisted 124-subset of `μ_{256}` — equivalently the decimated word is
+    pierced at rung 2 at conductor 256 (the descent stops where the twist equals the modulus). `2^{251.5}` twisted sets, `≈ 122` designable
+    incidences, `≈ 2^{−3.5}` expected accidents, margin `2^{131}` in the count; no symbolic tool reaches it (no Galois over `𝔽_p`, the incidence is a
+    determinant, the family is sparse, the shape is TIV's). Complete list of non-symbolic obligations: (IB) at every level, the §143
+    coincidence families, (A1′)'s accidents, ★.
+28. **Kummer and the first pencil theorem (§146).** A silent window avoids the binary submasks of `t`: at rung `2^s+1`, rate ½, only the
    coordinate lines `x^{k+m}` with `m ≡ 0 \pmod{2^{s+1}}` are pierced (31 lines at the menu). The pencils `⟨V_{D'}, X^M V_{D'}⟩` (`D'` a subset
    of size `a−M` of a `μ_M`-coset, `a ∈ (M, 2M)`) are pierced *exactly* by their class — rank 1 exposes a full shell of the multiset
    `T ⊎ D'` — with ternary census (`5005/2059` at `(32,16,3)`; `21/19` at `(32,16,5/6/7)`): (SPLIT‴) proved for one pencil family at every `M`; the general free-row pencil at rung 3 is its class plus
@@ -110,21 +139,21 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
    det-zero bases of the base pencil `⟨G_1,G_2⟩` at conductor `n/2`: `10 = 10`) — exactness fails for sets, not for the census. Beyond the bracket edge the rung-`a` window of a class is a rung-3 window of its
    base, so the reciprocal words give a space of pencils with direction `(1,0,−1)` on the mirror bases (reach `[2M+1, 3M]`, one rung on the
    one-point-defect class); the closed form `P_ε = ⟨Φ_M(1−X^{t+2M}), Φ_M X^M(1−εX^t)⟩` is pierced by exactly the Lam–Leung family
-   `F_ε = \{e_r = σ, e_1(Y) = σe_1(−Y)\}` with certificate `ε/e_1` (§141(f), proved). The sub-families that carry a varying certificate are cut by
+   `F_ε = \{e_r = σ, e_1(Y) = σe_1(−Y)\}` with certificate `ε/e_1` (§146(f), proved). The sub-families that carry a varying certificate are cut by
    *linear* conditions on the base pattern; the census is `3^{n_b/4}` when the certificate is linear in the pattern and the family size when it
    is cubic. Exact sizes at the menu: mirror `\binom{127}{62} = 2^{123.13}`, `real12 = \{p_1, p_2 \text{ real}\}` `2^{124.14}` (cubic certificate,
    nearly injective), `real1` `2^{154.25}` (census `≤ 2^{101.4}`): the answer point 8193 stands with `3.9` bits, level with the `μ_{8192}` class;
    no polynomial-multiple (proved) or silent-record family carries one; a complete decision procedure per sub-family.
-   The decision procedure over the Lam–Leung and affine families (§141(g)): `P_ε` alone on `real1`/`imag1`, two more reciprocal words per
+   The decision procedure over the Lam–Leung and affine families (§146(g)): `P_ε` alone on `real1`/`imag1`, two more reciprocal words per
    reality level, nothing on the affine involutions `y ↦ (n_b/2 ± 1)y + b`; at base rung 5 (the `μ_{2048}` class) a reciprocal pair is rank 1 on
    one quadratic record condition, contains the `2M`-class's rung-3 census, and over a 45-bit prime is that census times `1.0`–`1.6`: the
-   `μ_{2048}` class does not lead. The reciprocal words are *forced* (§141(h), proved): on a family whose only record relations are `M_0+1`
+   `μ_{2048}` class does not lead. The reciprocal words are *forced* (§146(h), proved): on a family whose only record relations are `M_0+1`
    dualities of one sign the `(1,0,−1)`-words are exactly `⟨G_0..G_{M_0}⟩`; the Lam–Leung families are such (codimensions `2/4/(r/2)`,
    conductors 16–64 exactly, 128 and 256 — the menu's base conductor — by sampling: there the proposition applies verbatim). The (S1) frontier beyond the edge: the codimension statement at every conductor, and *non-linear record equations on a
    Lam–Leung family have few solutions*.
    The complete census of silence at conductor 32 (`1{,}099{,}351` sets): `99.0\%` of windows `≥ 2` are §120(c)'s block structure; the
    full-like terminal family (`|Y| = 16`, `e_8 = 0`) has `196{,}234` sets and `163{,}425` certificates, above `2^{N/2}`.
-24. **The prize is not proved.** Every document says so in its last line; a later statement wins.
+29. **The prize is not proved.** Every document says so in its last line; a later statement wins.
 
 ## The live frontier: O2ℤ, the gap theorem
 
@@ -135,7 +164,7 @@ vanishing sum of roots of unity, hence antipodal pairing (Lam–Leung); for peri
 of every line is governed by the size of that terminal family — corrected since §119(d): binomial `2^{0.52N}` at `|Y| = N/4` (§120(b)) and above `2^{N/2}` at `|Y| = N/2` (§127(d)), not `3^{N/4}`.
 
 ### NEXT ACTION (the sharp checkpoint)
-**NEXT (after §140): the incidence bound of §140(d) — over the ring for cyclotomic words by Lam–Leung on the bilinear vanishing sum `⟨Ω(W',c), Φ⟩ = 0`; at the prize (`𝔽_p`-words) it is a hyperplane-section bound for the Plücker image of the 256-gon's subsets, the field-side residue in its final form. Then `T ⊉ D`, deeper levels, (A1′). Earlier: NEXT (after §139): (i) close §123's free-row pencils over the ring: show `a_1b_2 = a_2b_1` (§139(d)) has no solutions with `|c| ≥ 4` by Lam–Leung on the product identity, and that sets not containing the defect `D` carry no census (§128(c) alignment); (ii) push the lift-minus-point descent to deeper levels (`μ_{M/4}`-periodic minus a point, four collapsed rows); (iii) (A1′); (iv) the field: the balancing steps are TIV-type accidents at conductor 256. Earlier text: `[X]` Claim A is false (§138(c)). NEXT: (i) prove (A1′) (§138(f)): a coset-free self-pierced `U` contains a `μ_{M/2}`-coset up to `f(q)` points (isotypic splitting of the two codes of §138(b)); (ii) the smallest object: bound the distinct certificates `g(0) + Σ_je_{2j}(c)g(j)` over `(W' ⊆ μ_{128}, c ⊂ μ_{256}$ pair-free, $|c| ≥ 4)` satisfying the two identities of §138(e) — over `ℤ[ζ_{256}]` by Lam–Leung rigidity of each product of sums, then mod `p`; this is (S1-rec) at the base conductor and the whole residue of the census-bearing lines at 8193. Superseded text:** Prove Claim A (§137(c)): no polynomial `g̃(X) + X^{|S|−1}Γ(X^M)` with `\deg g̃ ≤ |S|−M−1`, `0 ≠ Γ`, `\deg Γ ≤ q < M`, vanishes on a set `S ⊂ μ_n` lying in `k ≥ q+1` cosets of `μ_M` with `1 ≤ |S ∩ \text{coset}| ≤ M−1` each and `|S| > M` — closed for `|S| ≤ M` and `q = 1`; use the rotations `U ↦ ωU` and the coset-by-coset reduction `Ψ(X, z_i)|_{S_i} = 0`. This closes (S1) for words on one residue class mod `M` at rung `M+1` over every field (§136(c)). Then §138 (several residue classes, rungs in `(M, 2M]`) and §139 (general pencils). Then general words: (BAL`_j`) for long words (§135(e)): a middle gap of `a−1` consecutive records of `T ⊎ R̂` forces the power sums off `Mℤ` to vanish below `d` up to bounded defects, `M = 2^{⌊\log_2(a−1)⌋}` — the per-residue-class convolution form for words on one class mod `M`; for short words (`r ≤ a`) the free-point route (§§133–135) is the tool — equivalently the PTE rigidity: a multiset `Y` with `σ̃_cY` and `Y^c` agreeing to order `(d−1)/c` for every odd `c` is `μ_M`-symmetric up to a bounded number of points (proved when `r(r+1) ≤ d−1`, §134(b)) — equivalently (S1-rec) (O026 §126(d)): for every pair-free twist `U ≠ ∅`, the twisted base pair `(ℓ_e^U, ℓ_o^U)` with a shared certificate has census, summed over `U` of a given size, at most a constant times the class size — then (S1) follows by induction on the rung, giving at rung 8193 at most 14 classes (§124(e)).** Everything else on the integral side is now a theorem: pencils pierced by a whole class are
+**NEXT (after §145): the ring side is the only symbolic frontier left for the census-bearing pencils — (i) the multi-generator minor identities (§142(c): a two-level tower relation between `p_1(T'')` and `p_1(T''^2)` and their dilation conjugates; the target is a rigidity beyond Kronecker, e.g. via the fold identity `p_2 = p_1(T''^2)` on the difference `σ_3x − x^3`); (ii) level `≥ 2` (§144(a)); (iii) (A1′) as a polyphase-rank statement (§144(c)). The field side is (IB) (§145), TIV-shaped, with no known symbolic route. Earlier: NEXT (after §144): (iii) the field statement (IB) isolated with its equations, heuristics and the coincidence families (§145); then the ring side: the multi-generator identities (§142(c), §144(a)) and (A1′) as a rank statement (§144(c)). Earlier: NEXT (after §143): (ii) deeper levels and (A1′) (§144); (iii) the field statement (IB) isolated with its equations and heuristics, now including the gapped-twist and restricted self-pierced coincidence families of §143 (§145). Earlier: NEXT (after §142): (i) the sets `T ⊉ D` (§143): the missing defect points as free points on the polygon, via the augmentation `T ∪ D` pierced at rung `M+1−m` with `m` extra vanishing coefficients; (ii) deeper levels and (A1′) (§144); (iii) the field statement (IB) isolated with its equations and heuristics (§145). Over the ring, the multi-generator minor identities (§142(c)) need a rigidity beyond Kronecker (a two-level tower statement). Earlier: NEXT (after §140): the incidence bound of §140(d) — over the ring for cyclotomic words by Lam–Leung on the bilinear vanishing sum `⟨Ω(W',c), Φ⟩ = 0`; at the prize (`𝔽_p`-words) it is a hyperplane-section bound for the Plücker image of the 256-gon's subsets, the field-side residue in its final form. Then `T ⊉ D`, deeper levels, (A1′). Earlier: NEXT (after §139): (i) close §123's free-row pencils over the ring: show `a_1b_2 = a_2b_1` (§139(d)) has no solutions with `|c| ≥ 4` by Lam–Leung on the product identity, and that sets not containing the defect `D` carry no census (§128(c) alignment); (ii) push the lift-minus-point descent to deeper levels (`μ_{M/4}`-periodic minus a point, four collapsed rows); (iii) (A1′); (iv) the field: the balancing steps are TIV-type accidents at conductor 256. Earlier text: `[X]` Claim A is false (§138(c)). NEXT: (i) prove (A1′) (§138(f)): a coset-free self-pierced `U` contains a `μ_{M/2}`-coset up to `f(q)` points (isotypic splitting of the two codes of §138(b)); (ii) the smallest object: bound the distinct certificates `g(0) + Σ_je_{2j}(c)g(j)` over `(W' ⊆ μ_{128}, c ⊂ μ_{256}$ pair-free, $|c| ≥ 4)` satisfying the two identities of §138(e) — over `ℤ[ζ_{256}]` by Lam–Leung rigidity of each product of sums, then mod `p`; this is (S1-rec) at the base conductor and the whole residue of the census-bearing lines at 8193. Superseded text:** Prove Claim A (§137(c)): no polynomial `g̃(X) + X^{|S|−1}Γ(X^M)` with `\deg g̃ ≤ |S|−M−1`, `0 ≠ Γ`, `\deg Γ ≤ q < M`, vanishes on a set `S ⊂ μ_n` lying in `k ≥ q+1` cosets of `μ_M` with `1 ≤ |S ∩ \text{coset}| ≤ M−1` each and `|S| > M` — closed for `|S| ≤ M` and `q = 1`; use the rotations `U ↦ ωU` and the coset-by-coset reduction `Ψ(X, z_i)|_{S_i} = 0`. This closes (S1) for words on one residue class mod `M` at rung `M+1` over every field (§136(c)). Then §138 (several residue classes, rungs in `(M, 2M]`) and §139 (general pencils). Then general words: (BAL`_j`) for long words (§135(e)): a middle gap of `a−1` consecutive records of `T ⊎ R̂` forces the power sums off `Mℤ` to vanish below `d` up to bounded defects, `M = 2^{⌊\log_2(a−1)⌋}` — the per-residue-class convolution form for words on one class mod `M`; for short words (`r ≤ a`) the free-point route (§§133–135) is the tool — equivalently the PTE rigidity: a multiset `Y` with `σ̃_cY` and `Y^c` agreeing to order `(d−1)/c` for every odd `c` is `μ_M`-symmetric up to a bounded number of points (proved when `r(r+1) ≤ d−1`, §134(b)) — equivalently (S1-rec) (O026 §126(d)): for every pair-free twist `U ≠ ∅`, the twisted base pair `(ℓ_e^U, ℓ_o^U)` with a shared certificate has census, summed over `U` of a given size, at most a constant times the class size — then (S1) follows by induction on the rung, giving at rung 8193 at most 14 classes (§124(e)).** Everything else on the integral side is now a theorem: pencils pierced by a whole class are
 classified (§124(d): census `C(N,r)` below the bracket edge, ternary at it, 1 beyond; the rank-one lemma and the pair-variation
 nondegeneracy for `r ≤ (N−3)/2`), so the safety half is exactly the inverse statement that a pencil cannot be pierced by many sets
 outside a few classes. Attack it in the recurrence/annihilator form (§121: `V_T ∈ Ann(s)` for a two-generated module; for pencils, the
@@ -145,14 +174,14 @@ mirror theorems. The margin is 3.8 bits (§123): no polynomial loss is affordabl
 mod `𝔭` at conductor 256) is unavoidable at 8192 (§124(e)). Symbolic derivations only; no experiments or counts (instruction of
 2026-09-06).
 
-Do **not** re-derive: §115(b), §116(a)–(b), §116(e), §117(a), §120(b), §121(a),(e), §122(b),(c), §123(b), §124(a)–(d), Kummer pinning and the rung-3 pencil theorem (§141(a)–(b″)) — all `[P]`.
+Do **not** re-derive: §115(b), §116(a)–(b), §116(e), §117(a), §120(b), §121(a),(e), §122(b),(c), §123(b), §124(a)–(d), Kummer pinning and the rung-3 pencil theorem (§146(a)–(b″)) — all `[P]`.
 On the residue: a BKZ run is a search, not a certificate (§120(a)); do not launch the `2^{68}`–`2^{84}` enumeration.
 Do not repeat the norm/product-formula (Liouville) argument at any level of the prize's tower: it cleans a level only when
 `|U_k|^{φ(n_k)} < p`; with all of a level's primes it is the floor 16 of §125(d) (§130(a)). Do not repeat any norm- or
 uncertainty-based bound on TIV beyond the floors `16` and `⌊h_k/2⌋+1` (§130(b)).
 Do not repeat Newton–Galois on a word of degree `d > a`: it yields swap classes indexed by the free low records, not a count (§131(e)).
 
-**F001 lane, what §141 adds to (S1) (2026-09-06).** (i) Kummer: at rung `2^s+1`, rate ½, only the `x^k` lines `m ≡ 0 \pmod{2^{s+1}}` are
+**F001 lane, what §146 adds to (S1) (2026-09-06).** (i) Kummer: at rung `2^s+1`, rate ½, only the `x^k` lines `m ≡ 0 \pmod{2^{s+1}}` are
 pierced (31 lines at the menu); §125's exact descent is the window `[1, a−1]`, which is empty there — the live windows are mid-range with a
 defect. (ii) The pencils `⟨V_{D'}, X^M V_{D'}⟩` are pierced *exactly* by their class at every `M` and every `a ∈ (M, 2M)`: rank 1 exposes the full
 shell `e_1..e_{M−1}` of the multiset `T ⊎ D'` and the shell theorem finishes — the template for (S1) is *make the rank condition expose a
@@ -162,7 +191,7 @@ class's ratio image plus at most (number of special members) points*. (iv) Beyon
 certificate are cut by *linear* (Lam–Leung) conditions on the base pattern: the census is `3^{n_b/4}` for a certificate linear in the pattern
 (`e_1`) and the family size for a cubic one — at the menu `real12 = \{p_1, p_2 \text{ real}\}` has `2^{124.14}` members, level with the
 `μ_{8192}` class, `3.9` bits under the budget; (S1) at the answer point is a statement about the linear families of every class; the decision procedure finds nothing on the other
-order-two symmetries, and the rung-5 (`μ_{2048}`) censuses are the `μ_{4096}` ones times a small constant (§141(g)). (v) Sparse-regime
+order-two symmetries, and the rung-5 (`μ_{2048}`) censuses are the `μ_{4096}` ones times a small constant (§146(g)). (v) Sparse-regime
 primes for horizon tests: `𝔽_{40961}`, not the Fermat prime `𝔽_{65537}` (`ζ = 2` there). Harness `experiments/o026de_kummer_pencil_horizon.py`; scratch C programs named in its docstring.
 
 ## What is proved and harnessed (do not redo)
@@ -200,7 +229,12 @@ primes for horizon tests: `𝔽_{40961}`, not the Fermat prime `𝔽_{65537}` (`
 | the finer layer: `[X]` Claim A, factorization and two-MDS criterion, half-coset counterexample, self-similarity to (S1-rec) at the base conductor | §138 | none (symbolic, by instruction) |
 | the finer layer closes over the ring: lift-minus-point descent, (A′),(B), Lam–Leung `|c| ≤ 2`, census `≤ 2^{125}` for the class-0 two-term line; free-row pencil reduction | §139 | none (one identity check in-text) |
 | the census-bearing pencil reduced: attacker's free coefficients, small twists, Plücker incidence for half-coset twists, the map | §140 | none (symbolic, by instruction) |
-| Kummer pinning; the exact pencil families; the census of silence at conductor 32; the general free-row pencil | §141 | `o026de_kummer_pencil_horizon.py` |
+| Plücker coordinates of `T''`: monomial pencils ⟺ one minor of the even/odd record matrix; `(0,1)` closed by Newton–dilation–Kronecker | §141 | none (symbolic, by instruction) |
+| one free point, two silent records: augmentation lemma, `E − yO ∈ K_φ`, tower generators, structured attacks, (IB), self-similarity | §142 | none (symbolic, by instruction; two identity checks) |
+| the unaligned sets: completion at rung `M+1−m`, evaluation rows, aligned certificates for small/independent twists, gapped and restricted self-pierced residue | §143 | none (symbolic, by instruction; toy identity check) |
+| deeper levels (codim `2^k−1`), `(0,1)` at level `k` as free points, polyphase form of self-piercing, level-`k` unions, (A1′) as rank | §144 | none (symbolic, by instruction; exact identity checks) |
+| the field statement (IB) isolated: three forms, sizes, heuristics, why no symbolic tool reaches, obligations | §145 | none (map; binomial formulas) |
+| Kummer pinning; the exact pencil families; the census of silence at conductor 32; the general free-row pencil | §146 | `o026de_kummer_pencil_horizon.py` |
 
 Lean (`Proxigap/`): the reduction MCA ⇒ list kernel, interior/Newton majorization, the `R_2 = 2s²−s` energy — std axioms,
 0 sorry. Root `Proxigap.lean` is shared; do not commit it without sync.
