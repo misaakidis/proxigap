@@ -1037,6 +1037,15 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **TIV in hand (O026 §125) `[P]`+`[D]`:** splitting a set into antipodal pairs and a pair-free part makes the record polynomial
+  `W(X²)(A + XB)` with `W(0) = A(0) = 1`, so a set pierces the coordinate line at rung `a` exactly when the pair-free part's odd power
+  sums vanish up to `2⌊a/2⌋−1` and the pair-base's first `⌈a/2⌉` records are prescribed by `A^{−1}`. Iterated, the pierced sets are
+  chains of pair-free defects with prescribed odd power sums and a free base. Over `ℂ` this re-proves the shell theorem without Galois.
+  Mod `𝔭` the prime enters at one place per level: no ternary vector in the intersection of `⌊h_k/2⌋` conjugate primes at conductor
+  `n/2^k` — every level of density `0.79` and weight floor `16`, with expected violations `2^{−52·2^{s−1−k}}`; the corpus's `K3` is the
+  last level (conductor 256) and the least clean. With ★ at the base the attack at 8192 is closed; the safety half's field content is
+  the conjunction over levels, unlisted above the base; (S1) is untouched. No harness, by instruction.
+
 - **Pencils on a class, classified (O026 §124) `[P]`:** if two linear maps into `F^a` are dependent at every point of a linear
   family, one is a constant multiple of the other or both are scalar functionals times one fixed direction. On a periodic-plus-defect
   class the coefficient array `c̃_{t+i−Mj}` of a word must be an outer product with coincidences along `(i,j) ↦ (i+M, j+1)`: below the
