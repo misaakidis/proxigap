@@ -271,6 +271,8 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 53. **Signed relation counts at `n = 128` (§171).** Random point: exactly trivial. Odd polygon point: `1.49×, 2.44×, 4.18×` at `k = 2,3,4`
     (`ρ ≤ 2^{−22.8}`; the coefficient-type closure of §164(d) holds). Antipodal point: `7.9×, 30.5×, 116×` (all unbalanced counts equal;
     `ρ ≤ 2^{−18}`; harmless by pair-invisibility). Polygon+label: degenerate (`λ = 0` at the label). Data in `notes/o026_scripts/relk128.log`.
+    Conductor-64 line classification finished: genuine-quadratic lines carry ≤ 5 points (five-set lines 9 sets), reflection lines 480,
+    non-polygon `τ`-fibres 8 and 14 sets (`notes/o026_scripts/collin64.log`) — the hub classification holds at 16, 32, 64.
 54. **The prize is not proved.** Every document says so in its last line; a later statement wins.
 
 ## The live frontier: O2ℤ, the gap theorem
