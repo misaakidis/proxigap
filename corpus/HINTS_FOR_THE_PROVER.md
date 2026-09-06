@@ -193,7 +193,91 @@ step that made the conditional answer theorem true and vacuous
 
 ---
 
-## 7. Using the corpus
+## 7. What has consistently worked — measured, not remembered
+
+Across the 783 formulas and claims that carry a standing (735 live, 48 closed), the survival rate
+of a result depends almost entirely on **how it was justified**:
+
+| justification | nodes | died | rate |
+|---|---|---|---|
+| `[P]` — a proof | 181 | **1** (a supersession, not a refutation) | **0.6%** |
+| machine-checked / Lean | 17 | 0 | **0%** |
+| `THM` | 105 | 1 | 1.0% |
+| `PROVED` | 440 | 10 | 2.3% |
+| `MEASURED` | 70 | 6 | 8.6% |
+| *"measured"* in `verified_how` | 50 | 9 | 18% |
+| ***"exhaustive"*** in `verified_how` | 26 | **6** | **23%** |
+| `CONJ` | 10 | 9 | 90% |
+
+Base death rate is 6.1%. **Exhaustive computation is the least reliable evidence in this
+programme — four times the base rate, and worse than ordinary measurement.**
+
+**Why, and it is the same story every time: the counterexample lives one scale above the sweep.**
+
+- `M.three_adic_unit_law` — exhaustively true to `h = 32`, **all 20,645,233,664 phase words**.
+  Refuted at `h = 64`.
+- `M.teichmuller_avoidance` — exhaustive `h ≤ 16`, 0 of 390,592. Refuted by explicit counterexample.
+- `M.dichotomy_conjecture` — exhaustive agreement at `8 → 16`; 61 counterexamples at `16 → 32`.
+  **One octave short.**
+- `M.containment_law` — 12,288/12,288 measured; 1,024 counterexamples **on the stratum the
+  measurement did not cover**.
+- `M.L1_law` — exhaustive at `h = 16` over 10.7M pairs. Refuted.
+
+Twenty billion confirmations bought nothing at the next octave. And this is not bad luck: it is
+predicted by `K.lattice.poisson_calibration_fences_the_evidence` — with `3^L` vectors and norms in
+`[1, L^{L/2}]`, the estimate is asymptotically right and **locally meaningless**, so *every*
+toy-scale measurement of the dirty side sits in the failing regime. Two further measurement rules
+were paid for in blood: `K.coding.enumerate_kernels_never_sample_bases` (a basis-sampling artefact
+produced a false law and killed three results with it) and
+`K.coding.consult_the_coverage_table_first`.
+
+**What survived instead is short.** The recurring shape of a durable result here is a
+**one- to five-line identity that converts a search into a classification, or an inequality into
+an equality**. Twenty-six LIVE `PROVED`/`THM` nodes describe themselves that way, and they are
+disproportionately the load-bearing ones:
+
+- **valuation / the antichain** — `M.address_ultrametric`: `v(1 + y^d) = 2^{v₂(d)}`
+- **Frobenius mod 2** — `M.frobenius_phase_descent`: `e_j(U²) = e_j(U)² mod 2`
+- **duality / reciprocity** — `M.reciprocity`: `e_{m−j}(T) = e_m(T)·conj(e_j(T))`, so `ℱ_j = ℱ_{m−j}`
+  **as sets**. One line, every `j`, and it halves the open case list for free.
+- **a rank dichotomy** — `M.bridge_census_is_error`: `rank M(S) = 0 ⟺` correlated agreement,
+  `= 1 ⟺` exactly one bad challenge. Two lines of rank algebra, no smoothness, every pair.
+- **a degree count** — `M.ca_fails_by_degree_count`: the whole failure clause of the attack, in one
+  line, carrying no arithmetic hypothesis at all.
+- **a pigeonhole** — `K.coding.eps_ca_is_the_pigeonhole`
+- **a reformulation that is free** — `M.lit.correlated_agreement_is_row_weight` (proved in two
+  lines), `M.lit.syndrome_ball` (exact, one line)
+
+**The single sharpest lesson is an equality-versus-inequality one.** `M.census_identity` says
+`|Bad| = |ℱ| / ⟨fibre⟩`, **exactly**. `M.bad_le_family` is the *same content* with the fibre dropped
+to 1 — and it is REFUTED, true but vacuous at deployed scale
+(`K.coding.a_true_bound_that_is_vacuous_where_it_is_needed`). Dropping a factor to get an
+inequality is what emptied the theorem.
+
+**The programme's own four rules** (`K.method.the_rules_that_worked`), which the measurement
+above independently confirms: *identities never estimates; prove at the edge and telescope; when
+something looks ugly the elementary explanation exists at the horizon; falsify eagerly.*
+
+**Two cheap filters to apply before spending a round.**
+`K.coding.identities_pin_but_never_refute` — a derivation that only re-expresses the equation can
+never close it, so a long chain of correct restatements is not progress.
+`K.method.discipline` — below Johnson distance beats counting, at capacity **only identities do**;
+a claim about a digit must be proved digitally, not by shape; in an ultrametric only differences
+inform, so subtract and look for a tie.
+
+**And when a duplicate is worth keeping**: `K.coding.re_derivation_is_the_cross_validation` — core
+objects were derived four to six times in different vocabularies, and *where two derivations
+disagreed, a bug was found*. Independent re-derivation is this programme's main error-detection
+mechanism, not redundancy to prune. (But see trap 1: a duplicate reached by *reading* the first
+derivation is not independent, and the corpus has seven of those.)
+
+*Caveat on this section: it measures **durability**, not progress. 11% of the surviving
+`PROVED`/`THM` nodes are route-closures rather than advances. Short identities are what lasts;
+they are not by themselves what proves the prize.*
+
+---
+
+## 8. Using the corpus
 
 ```
 python3 corpus/build.py --dossier <id>     # everything about one subject, plus what is UNREAD
