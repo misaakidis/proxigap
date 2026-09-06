@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **One free point, two silent records (O026 §142) `[P]`+`[D]`:** a Plücker minor of the descended set vanishes iff the set augmented by one
+  point has two silent odd records (or the set itself two silent even ones); for every free-row pencil a half-coset twist pierces iff the
+  odd part of the augmented locator `E − yO` lies in the attacker's codimension-2 kernel for some `y ∈ ℙ^1` — §133's free points with one point
+  and a two-position window. The minor identities are relations among the tower generators `p_{2^a}(T'')` and their dilation conjugates;
+  only `(0,1)` is single-generator. The structured attacker strategies are bigger defects and correlated lines; pair-free subconfigurations
+  cannot be forced; the field-side bound (IB) sits at conductor 256 and no further descent shrinks it. The prize is not proved.
 - **The Plücker coordinates of the descended set (O026 §141) `[P]`+`[D]`:** for a free-row pencil with monomial functionals, a half-coset
   twist pierces iff one `2×2` minor of the even/odd record matrix of the descended 256-gon set `T''` vanishes, with certificate the
   conjugate ratio of two even records; the `(0,j')` minors are odd records of `T''` augmented by minus its own sum; the `(0,1)` minor is
