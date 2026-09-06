@@ -212,6 +212,8 @@ What the chain says to a STARK implementer:
 | **the energy bound** (O026 §154): `‖x^2‖^2 = \tfrac1{64}Σ|ψ(x)|^4 ≥ ‖x‖^4` ⟹ ternary weight `ρ ≤ 8B`; `e_2`-silent sets have pair-free part `≤ 18`; `e_2`-silent 61-sets `≤ 2^{99.3}`; `(e_0,e_3)` twisted census over `ℤ[ζ]` `< 2^{100}`; tower levels controlled | proved; bookkeeping for all minors open |
 | **the chain in final form** (O026 §155): budget `ε*|𝔽| = 2^{126.86}` at BLS12-381; extremal known census `2^{124.41}`, room `2.45` bits; steps 1–8 theorems; 9 = (★_{8192}) `N_p < 2^{76.0}`; 10 = (IB′) `d_2(C_𝒱) > |𝒱| − 2^{126.57}`; no field-free chain; corpus reconciled | map; two conditions on `𝔭` open |
 | **monomial pencils, `|c| = 4` identity, attack certificate price** (O026 §156): `(e_0,e_{j'})` fibres by coset swaps; `|c|=4`: `e_{j'−1}(L)/e_{j'−2}(L) = ρ(c)`; `ℓ^1` fibre bound `2^{66.8}` heuristic, `π^2/9` = variance of `\log|D_1|`; moments fail; enumeration only | proved (a),(b); (c) heuristic where labelled |
+| **attack at 8192 on a generic-absence lattice** (O026 §157): witnesses on 82 pairs, gadgets realize every ternary vector, census `≥ 3^{82} = 2^{129.96}` vs `2^{126.86}`; (★′) = rank-84 lattice has no vector in `\{−2..2\}^{82}×\{−1,0,1\}^2` (box `2^{193.6}` vs `r`; 61-bit margin; one SVP in dim 84) | proved modulo (★′); (★′) decidable, feasible |
+| **(IB′) at `|c|=4` as point–line incidence in `ℙ^2(𝔽_r)`** (O026 §158): `⟨β_S, I(c)⟩ = 0`, net of quadrics | reformulation |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row

@@ -1037,6 +1037,16 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The attack at 8192 on a generic-absence lattice statement (O026 §157) `[P]`+`[D]`:** restricting the two-term line's witnesses to base
+  sets whose ternary vector lives on 82 chosen antipodal pairs (a parity gadget and a binary gadget realize the sign condition for every
+  vector) gives census `≥ 3^{82} = 2^{129.96}` against the allowance `2^{126.86}`, and the only prime-dependent input is that an explicit
+  84-dimensional lattice of determinant `r` has no nonzero vector in `\{−2..2\}^{82}×\{−1,0,1\}^2`: box `2^{193.6}` against `r = 2^{254.9}`, absence
+  generic with 61 bits of margin, certified by one exact SVP in dimension 84. The `2^{84}` count with `2^{42}` short vectors is no longer
+  needed. The prize is not proved.
+- **The safety residue at `|c| = 4` as a point–line incidence (O026 §158) `[P]`+`[D]`:** the incidence form is `⟨β_S, I(c)⟩` with `I(c)` three
+  invariants of the twist and `β_S` three quadratic forms of the pair locator; (IB′) at `|c| = 4` says no line `I(c)^⊥` in `ℙ^2(𝔽_r)` carries
+  more than `2^{104.6}` of the `2^{124}` points `β_S`; designed pencils are the case where all `β_S` coincide. Locates, does not bound. The prize
+  is not proved.
 - **Which monomial pencils are census-bearing; the `|c| = 4` identity; the attack certificate's price (O026 §156) `[P]`+`[D]`:** the `(e_0,e_{j'})`
   certificate depends on one record, invariant under coset swaps for `M' > j'`, so small `j'` are far below budget and the dangerous monomial
   pencils are the middle ones, whose twisted incidences are weighted silent records of order `j'−1` (six tower levels, beyond §154's first-order
