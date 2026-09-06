@@ -65,9 +65,18 @@ over all C(32,13) sets) and twoterm_w2.c (all coordinate and two-term lines x^{k
     reciprocal space on the mirror family, and zero on the affine involution families y -> (nb/2 +- 1) y + b and on the anti-periodic level.
     Base rung 5 (the M = 2048 class at the menu): the reciprocal pair (i,j) is rank 1 on the sub-family alpha_i beta_j = alpha_j beta_i with
     alpha_i = u_i + u_{i-2}, beta_i = u_{i-1}, U = (1-Z^2)V_Y; every odd pair is rank 1 on the two-periodic bases (the 2M-class), and over a
-    45-bit prime the census is that of the 2M-class times 1.1-1.6 ((64,16): 1733 vs 1319; (64,20): 4240 vs <= 3003; (64,24): 7867 vs <= 5005; (128,12): 4896 vs <= 4495);
+    45-bit prime the census is that of the 2M-class times 1.0-1.6 ((64,16): 1733 vs 1319; (64,20): 4240 vs <= 3003; (64,24): 7867 vs <= 5005;
+    (64,30): 6380 vs <= 6435; (128,12): 4896 vs <= 4495);
     at r = 2 mod 4 (no two-periodic bases) the best pair has 79 certificates on 6435 bases, 72 of them on 96 unstructured bases.
     Characteristic 0 on real12 at conductor 32: 6152/6187 certificates on 6517 bases.
+    THE RECIPROCAL WORDS ARE FORCED [P]: if the locator span of a family is cut out by the dualities v_{r-m} = s v_m, m <= M0 (one sign s)
+    and nothing else, the words with direction (1,0,-1) on the family are exactly span{Z^i - s Z^{r+2-i} : i <= M0} (dimension M0+1; plus
+    G_{r/2} when M0 = r/2-1), the direction (1,0,+1) carries only 1 + s Z^{r+2} for M0 <= r/2-2 (alternating signs swap the two directions) — pure linear
+    algebra, verified for r = 14, 30 and every M0.  The
+    Lam-Leung families are of this kind: codimensions 2 (real1), 4 (real12), r/2 (mirror) at conductors 16/32/64, and the word spaces at
+    conductor 64 ((128,63,5), sampled spans) are 2 / 2 (imag1) / 4 / 16 (mirror; the real3 sample at r = 30 is the mirror family), zero on
+    y -> 33y, y -> 31y + b and the anti-periodic level.  The codimensions 2 / 4 / r/2 / 1 (real1 / real12 / mirror / anti-periodic) persist at
+    conductors 128 and 256 (sampled spans): at the menu's base conductor the proposition applies verbatim.
 (E') [P]+[T] THE CLOSED FORM, THE EXACT FAMILIES, THE REACH, AND THE LINEAR FAMILIES OF THE ANSWER POINT.  With T ⊎ D' periodic of base Y'
     (|D'| = delta ∈ {0,1}, |Y'| = r', conductor nb = N/M) and C = V_{D'} Phi_M G(X^M), the window at rung a reads [Z^{floor(q/M)}](G V_{Y'}):
     base indices [r', r'+2] for delta = 0 and 2M+1 <= a <= 3M, [r'-1, r'+1] for delta = 1 and a = 2M+1 only — a rung-3 pencil on the base.
@@ -496,10 +505,10 @@ fam12, best12 = rung5_mirror(32, 12, P45); fam14, best14 = rung5_mirror(32, 14, 
 assert (fam12, best12[0]) == (5005, (48, 245, 35, 33, (5, 7))) and (fam14, best14[0]) == (6435, (79, 272, 4, 1, (5, 6))), (best12[0], best14[0])
 assert all(S2 == 35 for (_, _, S2, _, pr) in best12 if pr[0] % 2 and pr[1] % 2)      # every odd pair is rank 1 on all 35 two-periodic bases
 print(f"(E'') base rung 5, mirror family, 45-bit prime: nb=32 r=12 ({fam12} bases): best pair {best12[0][4]} {best12[0][0]} certificates on {best12[0][1]} pierced, of which the 35 two-periodic bases give {best12[0][3]}; r=14 ({fam14} bases, 4 two-periodic): best pair {best14[0][4]} {best14[0][0]} certificates on {best14[0][1]} pierced (144 with G_5 silent, one certificate; 96 unstructured bases with 72 certificates, scratch)")
-Q2 = {(64, 16): (7888725, 1733, 12112, 1319, 1365), (64, 20): (44352165, 4240, 33176, None, 3003), (64, 24): (141120525, 7867, 65065, None, 5005), (128, 12): (67945521, 4896, 31465, None, 4495)}
+Q2 = {(64, 16): (7888725, 1733, 12112, 1319, 1365), (64, 20): (44352165, 4240, 33176, None, 3003), (64, 24): (141120525, 7867, 65065, None, 5005), (64, 30): (300540195, 6380, 6426, None, 6435), (128, 12): (67945521, 4896, 31465, None, 4495)}
 for (nb, r), (fam, cert, pier, cert2, sub) in Q2.items():
     assert fam == math.comb(nb // 2 - 1, r // 2) and sub == math.comb(nb // 4 - 1, r // 4)
-print("(E'') quoted (scratch rung5_big.c, 45-bit prime): (nb, r) = (64,16): best pair 1733 certificates on 12112 pierced of 7888725 bases, the 1365 two-periodic bases giving 1319; (64,20): 4240 of 44352165 (two-periodic sub-family 3003); (64,24): 7867 of 141120525 (sub-family 5005); (128,12): 4896 of 67945521 (sub-family 4495): the rung-5 census is the 2M-class's rung-3 census times 1.1-1.6 [T]")
+print("(E'') quoted (scratch rung5_big.c, 45-bit prime): (nb, r) = (64,16): best pair 1733 certificates on 12112 pierced of 7888725 bases, the 1365 two-periodic bases giving 1319; (64,20): 4240 of 44352165 (two-periodic sub-family 3003); (64,24): 7867 of 141120525 (sub-family 5005); (64,30): 6380 on 6426 pierced of 300540195 (sub-family 6435; even pairs are rank 1 on two-periodic bases too); (128,12): 4896 of 67945521 (sub-family 4495): the rung-5 census is the 2M-class's rung-3 census times 1.0-1.6 [T]")
 # characteristic 0: the real12 pencils at base conductor 32, r' = 15 (kappa' = 0), misaligned window: exact censuses
 def real12_char0(nb, rp):
     import cmath
@@ -516,6 +525,116 @@ def real12_char0(nb, rp):
     return n, len(c02), len(c01)
 r0 = real12_char0(32, 15); assert r0 == (6517, 6152, 6187), r0
 print(f"(E'') characteristic 0, real12 at base conductor 32, r' = 15: {r0[0]} bases, <G_0,G_2> {r0[1]} certificates, <G_0,G_1> {r0[2]} (F_40961 undercounts: 5739/5787, accidents at 2^15)")
+
+# the reciprocal words are forced: pure linear algebra on the annihilator {phi_m = v_{r-m} - s v_m : m <= M0}
+def forced_words(r, M0, s, d, p=40961):
+    def rowreduce(rows, n):
+        A = [x[:] for x in rows]; piv = []; rk = 0
+        for col in range(n):
+            pr = next((i for i in range(rk, len(A)) if A[i][col] % p), None)
+            if pr is None: continue
+            A[rk], A[pr] = A[pr], A[rk]; inv = pow(A[rk][col], p - 2, p); A[rk] = [(v * inv) % p for v in A[rk]]
+            for i in range(len(A)):
+                if i != rk and A[i][col]: f = A[i][col]; A[i] = [(A[i][j] - f * A[rk][j]) % p for j in range(n)]
+            piv.append(col); rk += 1
+        return A[:rk], piv
+    def nullspace(rows, n):
+        A, piv = rowreduce(rows, n); B = []
+        for f in [c for c in range(n) if c not in piv]:
+            v = [0] * n; v[f] = 1
+            for i, c in enumerate(piv): v[c] = (-A[i][f]) % p
+            B.append(v)
+        return B
+    rels = []
+    for m in range(M0 + 1):
+        row = [0] * (r + 1); row[r - m] = (row[r - m] + 1) % p; row[m] = (row[m] - s) % p; rels.append(row)
+    Lb = nullspace(rels, r + 1); nG = r + 3; rows = []
+    V = lambda v, m: v[m] if 0 <= m <= r else 0
+    for v in Lb:
+        rows.append([V(v, r + 1 - i) for i in range(nG)]); rows.append([(V(v, r - i) + d * V(v, r + 2 - i)) % p for i in range(nG)])
+    W = nullspace(rows, nG)
+    exp = []; extra = 1 if ((M0 >= r // 2 - 1 and s == 1) or M0 >= r // 2) else 0      # G_{r/2}: its relation phi_{r/2} is vacuous for s = +1, says v_{r/2} = 0 for s = -1
+    for i in range(min(M0, r // 2 - 1) + 1 + extra):
+        g = [0] * nG; g[i] = (g[i] + 1) % p; g[r + 2 - i] = (g[r + 2 - i] - s) % p; exp.append(g)
+    return len(W), len(rowreduce(exp, nG)[0]), len(rowreduce(W + exp, nG)[0])
+for r in (14, 30):
+    for M0 in range(r // 2 + 1):
+        for s in (1, -1):
+            if s == -1 and M0 >= r // 2 - 1: continue                            # fully constrained s = -1 families carry extra words (all-odd type); not the Lam-Leung case
+            dW, dE, dU = forced_words(r, M0, s, 1); assert dW == dE == dU == min(M0, r // 2 - 1) + 1 + (1 if M0 >= r // 2 - 1 else 0), (r, M0, s, dW, dE, dU)
+            if M0 <= r // 2 - 2: assert forced_words(r, M0, s, -1)[0] == 1, (r, M0, s)   # the direction (1,0,+1) carries only 1 + s Z^{r+2} (for s = -1 the fully constrained M0 >= r/2-1 adds the all-odd word)
+print("(E'') the reciprocal words are forced: for r = 14, 30, every M0 <= r/2 (M0 <= r/2-2 when s = -1) and both signs s, the (1,0,-1)-words on a family cut out by the dualities v_{r-m} = s v_m (m <= M0, one sign) are exactly span{Z^i - s Z^{r+2-i} : i <= M0} (+ G_{r/2} at M0 = r/2-1), and (1,0,+1) carries only 1 + s Z^{r+2} for M0 <= r/2-2; with alternating signs s_m = s_0 (-1)^m the same holds for the direction (1,0,+1) (scratch forced.py) [P]")
+print("(E'') at base conductor 64 ((128,63,5), M=2, r=30, sampled spans; scratch): codimensions of the locator span real1 2, imag1 2, real12 4, mirror 15 = r/2 (the real3 sample at r = 30 is the mirror family), anti-periodic 1, y->33y 0, y->31y 0; varying-certificate word spaces 2 / 2 / 4 / 16 / 0 / 0 / 0 [T]")
+
+# codimension of the locator span of the Lam-Leung families at base conductors 64, 128 and 256 (the menu's base conductor), sampled members
+import random
+def _sample_family(nb, r, fam, S, seed=11):
+    rnd = random.Random(seed)
+    if fam == "real1":                       # constructive: e = 0 orbits {±u, ±u+h} (sizes 0/2/2/4), k flipped orbits {u, u+h} or {-u, -u-h}, the last one fixing the sum
+        h = nb // 2; out = set(); tries = 0
+        while len(out) < S and tries < 200000:
+            tries += 1; k = rnd.randrange(0, 12); us = rnd.sample(range(1, nb // 4), k) if k else []
+            Y = []; R = 0
+            for idx, u in enumerate(us):
+                if idx == k - 1:                                          # choose (u, sign) to cancel the residual: 2u + h ≡ -R (mod nb), u in (0, h), u = nb/4 excluded
+                    need = (-(R + h)) % nb
+                    if need % 2: break
+                    uu = (need // 2) % h
+                    if uu == 0 or uu == nb // 4: break
+                    u, sgn = (uu, 1) if uu < nb // 4 else (h - uu, -1)          # {u, u+h} with u in (nb/4, h) is the sign -1 pattern of h - u
+                    if u in us[:-1]: break
+                    us[-1] = u
+                else: sgn = rnd.choice((1, -1))
+                pts = [u, u + h] if sgn == 1 else [(-u) % nb, (-u - h) % nb]; Y += pts; R = (R + sum(pts)) % nb
+            else:
+                used = set(abs(u) for u in us) | set((-u) % nb for u in us)
+                for u in range(1, nb // 4):
+                    if u in us or u in used: continue
+                    for pair in ((u, (-u) % nb), (u + h, (-u - h) % nb)):
+                        if rnd.random() < 0.5: Y += list(pair)
+                if rnd.random() < 0.5: Y += [nb // 4, 3 * nb // 4]
+                Y += [x for x in (0, h) if rnd.random() < 0.5]
+                if len(Y) == r == len(set(Y)) and sum(Y) % nb == 0: out.add(tuple(sorted(Y)))
+        return sorted(out)
+    if fam == "mirror":
+        gen = lambda: (lambda P: sorted(P + [nb - y for y in P]))(rnd.sample(range(1, nb // 2), r // 2)); cond = lambda Y: True
+    else:
+        m = int(fam[4:]); sgn = -1 if fam.startswith("anti") else 1
+        choices = []
+        for orb in _orbits(nb, nb // 2 ** m):
+            opts = []
+            for bits in itertools.product((0, 1), repeat=len(orb)):
+                c = dict(zip(orb, bits)); e = {u: c[u] - c[(-u) % nb] for u in orb}
+                if all(all(e[u] == (sgn if j == 1 else 1) * e[(u + nb // 2 ** j) % nb] for u in orb) for j in range(1, m + 1)): opts.append([u for u in orb if c[u]])
+            choices.append(opts)
+        gen = lambda: sorted(u for opts in choices for u in rnd.choice(opts)); cond = lambda Y: len(Y) == r and sum(Y) % nb == 0
+    out = set(); tries = 0
+    while len(out) < S and tries < 300000:
+        tries += 1; Y = tuple(gen())
+        if cond(Y): out.add(Y)
+    return sorted(out)
+def _rank(rows, n, p):
+    A = [x[:] for x in rows]; rk = 0
+    for col in range(n):
+        pr = next((i for i in range(rk, len(A)) if A[i][col] % p), None)
+        if pr is None: continue
+        A[rk], A[pr] = A[pr], A[rk]; inv = pow(A[rk][col], p - 2, p); A[rk] = [(v * inv) % p for v in A[rk]]
+        for i in range(len(A)):
+            if i != rk and A[i][col]: f = A[i][col]; A[i] = [(A[i][j] - f * A[rk][j]) % p for j in range(n)]
+        rk += 1
+    return rk
+codims = {}
+for nb, r in ((64, 30), (128, 62), (256, 126)):
+    p_ = 40961; g_ = next(pow(h, (p_ - 1) // nb, p_) for h in range(2, 100) if pow(pow(h, (p_ - 1) // nb, p_), nb // 2, p_) != 1); eta_ = [pow(g_, i, p_) for i in range(nb)]
+    for fam in ("real1", "real2", "mirror", "anti1"):
+        W = []
+        for Y in _sample_family(nb, r, fam, 300 if fam == 'mirror' else 900):
+            V = [1]
+            for y in Y: V = [((V[u - 1] if u > 0 else 0) * (p_ - eta_[y]) + (V[u] if u < len(V) else 0)) % p_ for u in range(len(V) + 1)]
+            W.append(V)
+        codims[(nb, fam)] = r + 1 - _rank(W, r + 1, p_)
+    assert (codims[(nb, "real1")], codims[(nb, "real2")], codims[(nb, "mirror")], codims[(nb, "anti1")]) == (2, 4, r // 2, 1), (nb, codims)
+    print(f"(E'') base conductor {nb}, r = {r}: locator-span codimensions real1 {codims[(nb, 'real1')]}, real12 {codims[(nb, 'real2')]}, mirror {codims[(nb, 'mirror')]} = r/2, anti-periodic {codims[(nb, 'anti1')]} (300-900 sampled members each) -> by the forced-word proposition the varying-certificate words are P_eps alone / G_0..G_3 / all reciprocal words / none [T]")
 
 # ---------- (C) the complete census of silence at N = 16 ----------
 N = 16; h = 8
