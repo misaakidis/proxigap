@@ -1,6 +1,6 @@
 # Current state and next action (handoff)
 
-*Snapshot of the Proximity Prize campaign at its live frontier, written after O026 §§77–119.
+*Snapshot of the Proximity Prize campaign at its live frontier, written after O026 §§77–124.
 Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for the scoreboard,
 `notes/PRIZE_PROOF_O026_20260902.md` for the round's numbered results (every claim tagged
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
@@ -27,7 +27,12 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
    pierced set as a distinct bad `γ` (census = family size `C(N, r)`, fibre one). At the menu: rungs `4097…8191` attacked by `≈ 2^{254}`,
    rung `8192` by `2^{195}`, rung `8193` has census `C(128,62) ≈ 2^{124.2}`. **The answer point `8193` stands with 3.8 bits of margin,
    not 33; the safety proof must be exact and fibre-free** (the corpus's own accounting, `keystone_must_be_exact`).
-7. **The prize is not proved.** Every document says so in its last line; a later statement wins.
+7. **Kummer and the first pencil theorem (§124).** A silent window avoids the binary submasks of `t`: at rung `2^s+1`, rate ½, only the
+   coordinate lines `x^{k+m}` with `m ≡ 0 \pmod{2^{s+1}}` are pierced (31 lines at the menu). The free-row pencil `⟨(1+X), X^2(1+X)⟩` is
+   pierced *exactly* by its class (`5005` sets at `(32,16,3)`, census `2059 = \#\{e_1(Y)\}`, fibre `2.4`): (SPLIT‴) proved for `M = 2`, rung 3.
+   The complete census of silence at conductor 32 (`1{,}099{,}351` sets): `99.0\%` of windows `≥ 2` are §120(c)'s block structure; the
+   full-like terminal family (`|Y| = 16`, `e_8 = 0`) has `196{,}234` sets and `163{,}425` certificates, above `2^{N/2}`.
+8. **The prize is not proved.** Every document says so in its last line; a later statement wins.
 
 ## The live frontier: O2ℤ, the gap theorem
 
@@ -53,7 +58,7 @@ unit relation*. Build the unit-relation calculus over `ℤ[ζ]`: the syzygies of
 directions: shell theorem, mirror theorem), and the inverse statement that a unit relation forces the symmetry up to a free defect.
 Symbolic derivations only; no experiments or counts (instruction of 2026-09-06).
 
-Do **not** re-derive: the row algebra (§115(b)), the periodic-line classification (§116(a)), the shell theorem (§116(b)), the
+Do **not** re-derive: Kummer pinning and the rung-3 pencil theorem (§124), the row algebra (§115(b)), the periodic-line classification (§116(a)), the shell theorem (§116(b)), the
 augmentation principle (§116(e)), the duality collapse (§117(a)), the mirror theorem (§120(b)), the recurrence form and the
 decimation of the recurrence (§121(a), (e)) — all `[P]`.
 On the residue: a BKZ run is a search, not a certificate (§120(a)); do not launch the `2^{68}`–`2^{84}` enumeration.
