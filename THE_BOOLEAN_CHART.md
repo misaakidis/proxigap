@@ -1037,6 +1037,12 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **The unaligned sets (O026 §143) `[P]`+`[D]`:** a set missing `m` defect points is pierced iff its completion is pierced at rung `M+1−m`
+  by the same certificate and the part of the completed locator times the word above the window vanishes at every missing point; small
+  non-gapped twists and restricted-block-independent twists then carry the certificate of an aligned set (the twist is arbitrary: §132's
+  core). The unaligned sets add no certificate except through gapped small twists (records silent on a middle window) and restricted
+  self-pierced twists, both overdetermined coincidences; periodic-minus-point gapped twists need a silent record of the labels. The prize
+  is not proved.
 - **One free point, two silent records (O026 §142) `[P]`+`[D]`:** a Plücker minor of the descended set vanishes iff the set augmented by one
   point has two silent odd records (or the set itself two silent even ones); for every free-row pencil a half-coset twist pierces iff the
   odd part of the augmented locator `E − yO` lies in the attacker's codimension-2 kernel for some `y ∈ ℙ^1` — §133's free points with one point
