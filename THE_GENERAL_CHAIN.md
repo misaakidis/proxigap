@@ -215,6 +215,7 @@ What the chain says to a STARK implementer:
 | **attack at 8192 on a generic-absence lattice** (O026 §157): witnesses on 82 pairs, gadgets realize every ternary vector, census `≥ 3^{82} = 2^{129.96}` vs `2^{126.86}`; (★′) = rank-84 lattice has no vector in `\{−2..2\}^{82}×\{−1,0,1\}^2` (box `2^{193.6}` vs `r`; 61-bit margin; one SVP in dim 84) | proved modulo (★′); (★′) decidable, feasible |
 | **(IB′) at `|c|=4` as point–line incidence in `ℙ^2(𝔽_r)`** (O026 §158): `⟨β_S, I(c)⟩ = 0`, net of quadrics | reformulation |
 | **the problem from all its faces** (O026 §159): four places, three domain structures, the prime's factorization, the rank face, all margins, what a safety proof must be; coset invariance and the height lemma | map; two lemmas |
+| **the transfers** (O026 §160): every transfer keeps the prime (accident) or forgets it (density); bounded-height lifting lemma; smoothness `n ∣ r−1` ⟺ Frobenius trivial on the polygon | map; two lemmas |
 | **the prize** | **not proved** |
 
 ## 6. What would close each open row
