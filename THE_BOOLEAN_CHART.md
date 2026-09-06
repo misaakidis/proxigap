@@ -1037,6 +1037,16 @@ Harness `experiments/o026_radial_escape.py`.
   Pell (`(5,5)`) kill every rung-3 split but `(6,6)`, which still needs the 2-adic mass law. Harness
   `experiments/o026ce_geometric_proof.py`.
 
+- **Lattice cost reconciled, terminal family at `N = 64`, decimation (O026 §120) `[T]`+`[P]`+`[D]`:** at BLS12-381 `r` BKZ-40
+  reaches norm² 341 against a Gaussian heuristic of 118 and a ternary target of 64; a planted witness would be found only from
+  block size ≈ 100 (sieving), and certified absence costs `2^84` nodes after BKZ-40, `2^68` after BKZ-110 — the corpus's "one BKZ
+  run decides" is the search, §108's figure is the certificate. The terminal family at `N = 64` has at least `2^27.6` members
+  (top-record cancellation `177,561,912`; anti-palindromes `26,357,760` by the mirror theorem, proved) against `3^{N/4} = 2^25.4`:
+  §119's (L2) is corrected to the binomial exponent `0.52N`, still below the two-term line's `0.79N`. Decimation: a gap of length
+  `≥ M` on a set with periodic part `μ_M` and defect `D` is `M` single-coefficient conditions on the base locator with cofactors the
+  `M`-decimations of `C·V_D`; a line's census is the product of their prices, and the two-term line's price is a sign.
+  Harness `experiments/o026dd_terminal64.py`.
+
 - **The descent for the coordinate lines (O026 §119) `[T]`:** two consecutive silent records force periodicity only without
   defects (`{0,1,4,8,12}` has `e_2 = e_3 = 0`); the certificate does not see the defect, so the gap theorem is about census.
   For periodic sets the window halves at the base, ending at one silent record: at `N = 16` the sets with `e_2 = 0` are exactly
