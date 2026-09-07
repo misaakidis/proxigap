@@ -210,6 +210,15 @@ the **first branch** (conjecture (FB3): three equal-product blocks are dihedral 
 `(16,2),(16,4),(32,2),(32,4)`), and then **propagation** (NS1001 §14(e)) from block rigidity to the census bound, plus
 `(E2)`'s effectivity and `(E4)`. The prize is not proved.
 
+### Scoreboard note (NS1003 §§32–33, 2026-09-07)
+
+Two faces of a record. **Archimedean** (§32): `Σ_{u∈(ℤ/n)^×}|σ_u(e_j)|^2 = \tfrac n2(R_j−R'_j)`, so O026 §99 is exactly
+`R_j > R'_j`; safety(`2`) follows in five lines at every conductor and settles precisely the ties the ramified ladder of
+§29 leaves. **Ramified** (§33): collinear locators make the blocks *equipotential sets* of `D(B,t) = Σ_s2^{v_2(s−t)}`.
+And the first branch folds — `s' ≥ 2` forces zero block sums, hence antipodal closure — so **(FB3) under (TIL) is exactly
+`s' ≠ 1`**, the mirror of the affine branch's `s ≠ 1`: both branches of block rigidity are now the one statement
+`ord_0 ρ̃ ≠ 1`. O026 §99 remains open at the middle coefficients `j ≈ k/2`. The prize is not proved.
+
 ### Scoreboard note (NS1003 §31, 2026-09-07) — the answer point for all four rates
 
 The two-term line's certificate is a **subset sum of roots of unity** (`e_M(T) = ∓e_1(Ŷ)` for a `μ_M`-coset union), so
