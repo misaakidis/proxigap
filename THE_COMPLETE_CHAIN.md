@@ -203,6 +203,24 @@ At `j = 4` the §79 template applies only to splits with a `3`-half (there `(P_4
 for `\min(p,q) ≥ 4` it is one equation short — the missing datum is `p_4`, the second-level Fourier datum, so the route
 is the double butterfly. `(K1′)` is open from `j = 4`.
 
+**The double butterfly, and what it settles (NS1003 §42).** Split by residue mod `D = 2^d` at once:
+`E_T(X) = ∏_{c<D}E_{V_c}(ζ^cX)` with `V_c = \{(t−c)/D : t ≡ c\}`, every part fold-injective at `N = n/D` and
+`Σ_c|V_c| = |T|` **exactly**. Then `e_j(T) = Σ_{i<D}ζ^iC_i` with `C_i ∈ ℤ[ξ]`, so `e_j(T) = 0` is `D` equations, and the
+**index lemma** says the pure term `e_j(V_c)` lands in `C_{jc \bmod D}`: when `D \mid j` all of them land in `C_0`, so
+`C_1,…,C_{D−1}` carry records of index `≤ j−1` only. *That is exactly the blocker §41(d) named, removed.* At `j = D`
+those equations are a `ξ^{−1}`-twisted **Hankel** system
+> `C = Hx + R + Δ·e_0`,  `x_c = ξ^ce_{j−1}(V_c)`,  `H = (A_{i+c})`,  `A_m = ξ^{−⌊m/D⌋}e_1(V_{m \bmod D})`,
+> `Δ = Σ_cξ^c[e_j(V_c) − e_1(V_c)e_{j−1}(V_c)]`,
+whose **symbol is the record itself**: `Hv^{(η)} = S(η)u^{(η)}` for `η^D = ξ`, with `S(ζθ) = Σ_{t∈T}θ^{t\bmod D}ζ^t`
+and `S(ζ) = e_1(T)`. All `D` symbols are nonzero for fold-injective `T` (`n ≥ D^2`, Lam–Leung), so `H` is **invertible**:
+`x = −H^{−1}(R + Δe_0)`. **The vanishing is transported, never destroyed** — safety(`j`) cannot be proved by exhibiting
+an inconsistency at one level; it needs a **descent with a monovariant**, and the mass is the only quantity the butterfly
+conserves exactly. New unconditional kill: a primitive fold-injective zero of `e_4` of mass `≥ 4` meets **at least three**
+of the four classes mod `4` (two classes make `C_1,C_2,C_3` single products, killed by safety(1),(2),(3)). **The
+keystone `(KS)`** is that the `σ_3`-semilinear system pins `N_V = e_1(V)\overline{e_1(V)}` for some part, whereupon
+`\mathrm{mean}_cσ_c(N_V) = |V|` collapses that part; the weaker "constant modulus" form of the lever is **false**
+(`V = \{0,1\} ⊂ ℤ/4`).
+
 ## 6. Status
 
 | link | status |
@@ -214,7 +232,7 @@ is the double butterfly. `(K1′)` is open from `j = 4`.
 | block rigidity, affine branch | **proved at the prize** (NS1002 §24) |
 | block rigidity, first branch | reduced to `s' ≠ 1` (NS1003 §33) |
 | gap localisation, imbalance bound, extremal coset case | **proved** (NS1003 §§34–35) |
-| **`(K1)`** O026 §99 at the middle coefficients — reduced to **`(K1′)`**, the butterfly non-cancellation lemma (NS1003 §37) | **open** |
+| **`(K1)`** O026 §99 at the middle coefficients — reduced to **`(K1′)`**, the butterfly non-cancellation lemma (NS1003 §37); closed at `j ≤ 3` (§39), reduced to 26 masses at `j = 4` (§40–41), and by §42 the depth-`d` system is **invertible**, so what is left is the descent's monovariant `(KS)` | **open** |
 | **`(K2)`** dissociativity of `μ_{n/M}` in `𝔽_p` | **open** |
 | propagation (NS1001 §14(b),(e)) | untouched |
 

@@ -6,6 +6,23 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §42 (2026-09-07) — the double butterfly: a record is a twisted-Hankel system whose symbol is the record.**
+Split `T` by residue mod `D = 2^d` at once: `E_T(X) = ∏_{c<D}E_{V_c}(ζ^cX)`, `V_c = \{(t−c)/D : t ≡ c\ (D)\}`, mass
+conserved **exactly** and every part fold-injective. Then `e_j(T) = Σ_{i<D}ζ^iC_i` over `ℤ[ξ]` and `e_j(T) = 0 ⟺` all
+`C_i = 0`. **Index lemma:** the pure term `e_j(V_c)` lands in `C_{jc\bmod D}`, so `D \mid j` puts every index-`j` record
+in `C_0` alone — *the exact blocker §41(d) named, removed at depth `\log_2 j`.* At `j = D` the equations are a
+`ξ^{−1}`-twisted **Hankel** system `C = Hx + R + Δe_0` (`x_c = ξ^ce_{j−1}(V_c)`, `A_m = ξ^{−⌊m/D⌋}e_1(V_{m\bmod D})`),
+and its **symbol is the record itself**: `Hv^{(η)} = S(η)u^{(η)}` with `S(ζθ) = Σ_tθ^{t\bmod D}ζ^t` and `S(ζ) = e_1(T)`.
+All `D` symbols are nonzero for fold-injective `T` (`n ≥ D^2`), so `H` is **invertible** and `x = −H^{−1}(R+Δe_0)`:
+**the vanishing is transported, never destroyed.** That is a negative verdict on a whole class of arguments — safety(`j`)
+cannot come from an inconsistency at one level, only from a **descent with a monovariant**, and the mass is the only
+quantity the butterfly conserves. New unconditional kill: a primitive fold-injective zero of `e_4` of mass `≥ 4` **meets
+at least three of the four classes mod `4`** (two classes give three single products, killed by safety(1),(2),(3)). The
+**keystone `(KS)`**: Newton makes the system `σ_3`-semilinear with coefficients conjugate to their own unknowns, and both
+closed instances degenerate to a pinning of `N_V = e_1(V)\overline{e_1(V)}`, collapsed by `\mathrm{mean}_cσ_c(N_V) = |V|`;
+`(KS)` says that always happens. `[X]` the constant-modulus form of the lever is false (`\{0,1\} ⊂ ℤ/4`). Harness
+`ns1003k`. The 26 masses are still not killed. The prize is not proved.
+
 **NS1003 §41 (2026-09-07) — the §79 template at `j = 4`: `(3,6)` killed, and the exact stopping point.**
 §78(e)'s manoeuvre needs **two** two-term pair equations. At `j = 4`, `(Q_4)` always is; `(P_4) = e_4(A) +
 y e_2(A)e_2(B) + y²e_4(B)` is two-term **iff** a half has exactly 3 points (since `e_2 ≠ 0` and `e_4(X) = 0 ⟺ |X| ≤ 3`,

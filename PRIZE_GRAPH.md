@@ -210,6 +210,24 @@ the **first branch** (conjecture (FB3): three equal-product blocks are dihedral 
 `(16,2),(16,4),(32,2),(32,4)`), and then **propagation** (NS1001 §14(e)) from block rigidity to the census bound, plus
 `(E2)`'s effectivity and `(E4)`. The prize is not proved.
 
+### Scoreboard note (NS1003 §§37–42, 2026-09-07) — safety(`j`) is a termination problem, not an existence problem
+
+The smooth domain's own recursion is the **radix-`2^d` split**, not the squaring fold: `E_T(X) = ∏_{c<2^d}E_{V_c}(ζ^cX)`
+with `V_c = \{(t−c)/2^d : t ≡ c\}`, mass conserved *exactly* and every part fold-injective. Reading `e_j(T) = 0` in the
+`ℚ(ξ)`-basis `1,ζ,…,ζ^{2^d−1}` gives `2^d` equations one `d`-fold conductor down, and the **index lemma** — the pure
+term `e_j(V_c)` lands in `C_{jc\bmod 2^d}` — puts *every* index-`j` record in `C_0` as soon as `2^d \mid j`. That is the
+exact obstruction §41(d) named at depth `1`, gone at depth `\log_2 j`. The remaining `2^d−1` equations are a
+`ξ^{−1}`-twisted **Hankel** system whose **symbol is the record itself** (`S(ζ) = e_1(T)`, the other symbols its twists
+by the characters of `ℤ/2^d`), and every symbol is nonzero for a fold-injective set. So the system is **invertible**:
+`e_j(T) = 0` *determines* the parts' `e_{j−1}` rather than obstructing them. **The vanishing is transported, never
+destroyed** — which rules out, for the whole campaign, any proof of safety(`j`) by exhibiting an inconsistency at one
+level. What is left is a **descent with a monovariant**, and the mass is the only quantity the butterfly conserves. New
+kills this round: `j = 3` closed outright (§39, O026 §79 transfers verbatim); `e_4(T) = 0 ⟹ |T| ≤ 57`, `26` masses
+(§40); the split `(3,6)` (§41); and a primitive fold-injective zero of `e_4` of mass `≥ 4` meets **at least three of the
+four classes mod `4`** (§42). The keystone `(KS)` is now a single sentence: the `σ_3`-semilinear butterfly system must
+pin `N_V = e_1(V)\overline{e_1(V)}` for some part, whereupon `\mathrm{mean}_cσ_c(N_V) = |V|` collapses it. The prize is
+not proved.
+
 ### Scoreboard note (NS1003 §§34–35 + THE_COMPLETE_CHAIN.md, 2026-09-07)
 
 `THE_COMPLETE_CHAIN.md` states the prize as **one parametric theorem with exactly two open hypotheses**: `(K1)`, O026
