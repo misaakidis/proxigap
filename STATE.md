@@ -6,6 +6,17 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §40 (2026-09-07) — safety(4): mass at most 57.**
+The `j = 3` engine runs at `j = 4` once the `L²` Parseval input is replaced by the **fourth moment**, which is exactly
+the antipodally signed additive energy: `Σ_{c odd}|σ_c(p_1)|⁴ = H(E − E') = (H/2)Σ_v(r(v)−r(v+n/2))² ≥ Hk²`. With
+`24e_4 = p_1⁴ − 6p_1²p_2 + 3p_2² + 8p_1p_3 − 6p_4` and the Parseval inputs (`Σ|p_2|² ≤ Hk`, `Σ|p_4|² ≤ 2Hk`,
+`ΣF(c)F(3c) ≤ Hk`), summing gives `W ≤ 6√(Wk) + 11k + 6√(2k)`, hence **`e_4(T) = 0 ⟹ |T| ≤ 57`**. `binom(k,4)` even
+leaves **26 masses**. The butterfly forces `min(|S|,|U|) ≥ 3` and gives `Q = e_3(S)e_1(U) + ξ e_1(S)e_3(U)` — a
+**two-term** relation, so `(e_3/e_1)(S) = −ξ(e_3/e_1)(U)` and `|σ_c e_3(S)||σ_c e_1(U)| = |σ_c e_1(S)||σ_c e_3(U)|` at
+every embedding: exactly the shape O026 §79(a) kills by Newton + fixed field + Pell. §39's constant is corrected to
+`binom(j,2)^{j/2}`, non-vacuous at the prize to `j ≤ 7`. Harness `ns1003j`. safety(4) is reduced, not closed. The prize
+is not proved.
+
 **NS1003 §39 (2026-09-07) — the `j = 3` step is closed, and the mass bound generalises.**
 O026 §60(b)'s pair equations `e_3(A) = −y a e_2(B)`, `e_2(A) b = −y e_3(B)` **are** the butterfly's `P = Q = 0` at
 `j = 3` (with `A = S`, `B = U`, `y = ξ`), so O026 §79(c)'s safety(3) closes that step of the induction

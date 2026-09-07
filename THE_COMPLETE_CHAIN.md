@@ -195,7 +195,11 @@ are `±1`, so **span `< n/2` forces `e_j ≠ 0`** and `e_1 ≠ 0` follows in one
 components verbatim, and O026 §79(c) proves safety(`3`) unconditionally (Pell: trace `2m`, norm `1` in `ℤ[\sqrt2]`).
 Moreover the engine generalises — the summed Newton inequality gives `|T| ≤ j(2j!)^{j/2}` whenever `e_j(T) = 0`, so
 **safety(`j`) is a finite verification for every fixed `j`**; at prize scale that threshold is exactly `j ≤ 3`, which is
-why the literature stops there. `(K1′)` is open from `j = 4`.
+why the literature stops there. **`j = 4` is reduced, not closed**: the fourth moment of `p_1` is the antipodally signed additive energy
+`Σ_cF^4 = H(E−E') ≥ Hk^2`, and the summed Newton inequality gives `e_4(T) = 0 ⟹ |T| ≤ 57`; with `\binom k4` even that
+leaves 26 masses, both butterfly halves have `≥ 3` points, and `Q = e_3(S)e_1(U) + ξe_1(S)e_3(U)` is a two-term relation
+of exactly the shape O026 §79 kills. The general constant is `\binom j2^{j/2}`, non-vacuous at the prize up to `j ≤ 7`.
+`(K1′)` is open from `j = 4`.
 
 ## 6. Status
 
