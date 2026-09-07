@@ -199,7 +199,9 @@ why the literature stops there. **`j = 4` is reduced, not closed**: the fourth m
 `Σ_cF^4 = H(E−E') ≥ Hk^2`, and the summed Newton inequality gives `e_4(T) = 0 ⟹ |T| ≤ 57`; with `\binom k4` even that
 leaves 26 masses, both butterfly halves have `≥ 3` points, and `Q = e_3(S)e_1(U) + ξe_1(S)e_3(U)` is a two-term relation
 of exactly the shape O026 §79 kills. The general constant is `\binom j2^{j/2}`, non-vacuous at the prize up to `j ≤ 7`.
-`(K1′)` is open from `j = 4`.
+At `j = 4` the §79 template applies only to splits with a `3`-half (there `(P_4)` is two-term); it kills `(3,6)`, and
+for `\min(p,q) ≥ 4` it is one equation short — the missing datum is `p_4`, the second-level Fourier datum, so the route
+is the double butterfly. `(K1′)` is open from `j = 4`.
 
 ## 6. Status
 

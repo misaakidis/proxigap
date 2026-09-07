@@ -6,6 +6,19 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §41 (2026-09-07) — the §79 template at `j = 4`: `(3,6)` killed, and the exact stopping point.**
+§78(e)'s manoeuvre needs **two** two-term pair equations. At `j = 4`, `(Q_4)` always is; `(P_4) = e_4(A) +
+y e_2(A)e_2(B) + y²e_4(B)` is two-term **iff** a half has exactly 3 points (since `e_2 ≠ 0` and `e_4(X) = 0 ⟺ |X| ≤ 3`,
+with `min(p,q) ≥ 3` from §40(d)). For the split `(3,q)` the two equations give `|e_4(B)_c| = |a_{−c}||e_2(B)_c|` and
+`|e_1(B)_c| = |a_c||e_3(B)_c|`, hence `|N(e_3e_4)| = |N(e_1e_2)|`. **At `q = 6` duality closes it**: `e_4(B) =
+y^{s_B}\overline{e_2(B)}` makes the first identity self-cancelling, forcing `|a_c||a_{−c}| = 1`, so `N = a\bar a` has all
+conjugates `1`, so `e_1(A)` is a root of unity — against `mean|a|² = |A| = 3`. **So `(3,6)` and `(6,3)` are impossible**,
+removing two of the four splits at mass `k = 9`. For `min(p,q) ≥ 4` the template is **one equation short**: at `j = 3`
+the pair equations put both `e_3`'s through the shared `Ẽ`, giving eigenvector equations `σ_3(a) = a u_A`; at `j = 4`
+`(Q_4)` only ties the two `e_3`'s to each other and `(P_4)` constrains the `e_4`'s, which never appear in `σ_3(e_1)`.
+The missing datum is `p_4` — not a Galois conjugate of `p_1` but the second-level Fourier datum `p_2(2X)` — so the
+constructive route is the **double butterfly**. The 26 masses are not killed. The prize is not proved.
+
 **NS1003 §40 (2026-09-07) — safety(4): mass at most 57.**
 The `j = 3` engine runs at `j = 4` once the `L²` Parseval input is replaced by the **fourth moment**, which is exactly
 the antipodally signed additive energy: `Σ_{c odd}|σ_c(p_1)|⁴ = H(E − E') = (H/2)Σ_v(r(v)−r(v+n/2))² ≥ Hk²`. With
