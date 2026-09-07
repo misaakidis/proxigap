@@ -6,6 +6,21 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §50 (2026-09-07) — the comb, the uncertainty principle, and the interference reading of `(CT)`.** The comb
+picture is the campaign's own (S051 §3½, R219–R222; combs saturate Donoho–Stark, Uncertainty.lean #91) and its one
+formula is §32(a); it adds nothing and the corpus fence stands. The physics phenomenon with a *theorem* is the
+**uncertainty principle**: `(K1)` is Chebotarev at prime-power order, and Chebotarev **is** Tao's sharp additive form
+`|\mathrm{supp}f|+|\mathrm{supp}\hat f| ≥ p+1` on `ℤ/p` [Tao 2005, `[S]`]. At `2`-power order the additive form is
+**false** (a comb has `d + n/d`), only Donoho–Stark survives, but **on the fold-injective locus the additive form holds
+for every set** (exhaustive `n = 8,16`): fold-injectivity is the hypothesis that replaces primality. **Why it does not
+transfer:** Frenkel's `p`-adic proof is §29's ramified ladder verbatim — it closes at prime order because the residue
+field is `𝔽_p`, and fails at `2`-power order because the residue field is `𝔽_2` and the leading coefficient is a parity
+(§29(e)). *The obstruction is the residue field, not the group.* Measured: `(CT)`'s interference cosine
+`⟨e_r,ξ^ae_{r−1}⟩/(‖e_r‖‖e_{r−1}‖)` has minima `−0.69…−0.76, −0.91…−0.93, −0.98, −0.99` for `r = 2..5` at `N = 32` — bounded for
+`r = 2` (§48), **nearly saturated for `r ≥ 4`**, and `= −1` iff an exact two-term relation between consecutive records;
+and §46's constant-modulus obstruction is exactly "the difference function is antipodally balanced", a finite
+Singer-like list (`[0],[0,4],[0,2,6],[0,1,2,4,5,7,11]` at `N = 16`, the same four shapes doubled at `N = 32`). Harness `ns1003r`. The prize is not proved.
+
 **NS1003 §49 (2026-09-07) — the geometric dictionary.** "Is the centre of gravity balanced?" has three objects and
 three answers: the **log-landscape** `\log|P(e^{iφ})|` is balanced *exactly, for every `T`* (Jensen; Mahler measure `1`)
 and is the wrong quantity; the **point cloud** `e_1/k` is *never* balanced (Lam–Leung); the **signed wave**

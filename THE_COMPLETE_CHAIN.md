@@ -289,6 +289,15 @@ coset and measured `≥ 2^{k−1}` for every half-system. `ℤ[ζ_{2^m}]` is cub
 there is no culprit lattice — only `(C𝔭)`'s covolume-`p` relation lattice over `𝔽_p`. The Fekete ground state is
 forbidden to every half-system, but its excess energy is not the monovariant.
 
+**The uncertainty principle, and why Chebotarev does not transfer (NS1003 §50).** `(K1)` is Chebotarev at
+prime-power order, and Chebotarev's minor theorem is Tao's sharp additive uncertainty principle
+`|\mathrm{supp}f| + |\mathrm{supp}\hat f| ≥ p+1` on `ℤ/p`. At `2`-power order the additive form is false (a comb has
+`d + n/d`) and only Donoho–Stark survives — but on the fold-injective locus the additive form holds for every set:
+**fold-injectivity is the hypothesis that replaces primality.** Frenkel's `p`-adic proof is §29's ramified ladder
+verbatim; it closes at prime order because the residue field is `𝔽_p` and fails at `2`-power order because it is
+`𝔽_2` (§29(e)). The obstruction is the residue field, not the group. Measured: `(CT)`'s interference cosine is nearly
+saturated for `r ≥ 4`, and the constant-modulus obstruction of §46 is a finite list of balanced-difference sets.
+
 ## 6. Status
 
 | link | status |
