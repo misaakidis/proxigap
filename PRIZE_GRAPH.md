@@ -210,6 +210,16 @@ the **first branch** (conjecture (FB3): three equal-product blocks are dihedral 
 `(16,2),(16,4),(32,2),(32,4)`), and then **propagation** (NS1001 §14(e)) from block rigidity to the census bound, plus
 `(E2)`'s effectivity and `(E4)`. The prize is not proved.
 
+### Scoreboard note (NS1003 §§34–35 + THE_COMPLETE_CHAIN.md, 2026-09-07)
+
+`THE_COMPLETE_CHAIN.md` states the prize as **one parametric theorem with exactly two open hypotheses**: `(K1)`, O026
+§99 (Chebotarev moved to prime-power order), and `(K2)`, dissociativity of `μ_{n/M}` in `𝔽_p`. Everything else is proved
+here. New this round: a gap has four count-free forms (Wronskian / Prony / Hankel / two-block squeeze), and the squeeze
+shows **the safety keystone and block rigidity are the same equation** — `T` is one full fibre of `X^{k−g}G^*/G`. The
+extremal case is a full `μ_k`-coset in two lines. The elementary Prony rigidity closes at `L ≥ k−2g`; the mirror forces
+`L ≤ k−2g−1`: **the subgroup families saturate it by exactly one**, which is why the keystone is hard. The prize is not
+proved.
+
 ### Scoreboard note (NS1003 §§32–33, 2026-09-07)
 
 Two faces of a record. **Archimedean** (§32): `Σ_{u∈(ℤ/n)^×}|σ_u(e_j)|^2 = \tfrac n2(R_j−R'_j)`, so O026 §99 is exactly

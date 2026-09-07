@@ -1,0 +1,181 @@
+# THE COMPLETE CHAIN
+
+*The Proximity Prize (`LANDING.md` §1.1) as one theorem with two hypotheses. Parametric in
+`(n, ρ, ε^*, |𝔽|)`; no enumeration anywhere in the argument; every step either proved in this
+repository (with its section) or isolated as one of exactly two open inputs. **The prize is
+not proved** — the two inputs are open. Written 2026-09-07, after NS1003 §§29–35.*
+
+---
+
+## 0. The object, in one line
+
+Fix `n = 2^m`, `𝔽 ⊇ μ_n`, `𝒞 = RS[𝔽, μ_n, k]`, `ρ = k/n`. For an agreement level `k+a` write
+`T ⊆ μ_n` for the complement of the agreement set, `t := |T| = n − k − a`, and
+
+> **`E_T(X) := ∏_{s∈T}(1 + ζ^sX) = Σ_j e_j(T)X^j`**  — the **record polynomial** of `T`.
+
+A line `ℓ = c_1 + γc_2` in the message space is **pierced** by `T` when the top `a−1` rows of the
+syndrome window vanish; the last row is then the **certificate** `γ(T)`, a fixed `𝔽`-linear form in
+the `e_j(T)`. Write `\mathrm{Cert}_a(ℓ) := \{γ(T) : T \text{ pierces } ℓ\}`.
+
+**Everything below is about one map**, the *syndrome hash*
+> **`H_a : \{t\text{-subsets of }μ_n\} → 𝔽^{a}, \qquad T ↦ (\text{records of }T\text{ in the window})`,**
+and the prize is a **regularity statement** for it: how far from uniform can one fibre-and-coordinate
+of `H_a` be? In cryptographic terms, `ε_{\mathrm{mca}}` *is* the collision advantage of `H_a`, safety
+is *structure resistance* (only the expected inputs collide with zero), and the attack is *collision
+resistance on the structured family* (the surviving inputs still spread the last coordinate).
+
+---
+
+## 1. `(E0)`: the prize is one functional `[P]` (NS1001 §6)
+
+> **`ε_{\mathrm{mca}}\big(𝒞,\ 1−ρ−a/n\big) \;=\; \max_ℓ \frac{|\mathrm{Cert}_a(ℓ)|}{|𝔽|}`.**
+
+Two-sided by construction: `δ^*` is determined by the rung `a^*` at which `\max_ℓ|\mathrm{Cert}_a(ℓ)|`
+crosses `ε^*|𝔽|`, and
+
+> **`δ^* = 1 − ρ − a^*/n`.**
+
+So the whole problem is: *count the image of one linear form on the pierced family.* It splits into
+
+| | **`(S)`** which `T` pierce | **`(C)`** how many distinct certificates they give |
+|---|---|---|
+| over `\barℚ` | §2 | §3 |
+| over `𝔽_p` | `(K2)` | `(K2)` |
+
+and **the attack is `(S)+(C)` for one explicit line, safety is `(S)+(C)` for every line.** `(E1)` and
+`(E3)` of the old chain are the same theorem at two quantifiers; `(E2)`/`(E4)` are the bottom row.
+
+---
+
+## 2. `(S)` over `\barℚ`: piercing is a gap
+
+By O026 §§116(e), 117(d), for a cyclotomic line `X^mE_D` at rung `a`,
+
+> **`T` pierces `ℓ` `⟺` `E_{T⊎D}` has `a−1` consecutive vanishing coefficients** — a **gap** of length `L = a−1`.
+
+A gap `e_{g+1} = ⋯ = e_{g+L} = 0` has four equivalent count-free forms (NS1003 §35). With
+`A := E_T(−X)`, `B` its degree-`g` truncation, `A = B + X^{g+L+1}C`:
+
+- **Wronskian.** `A'B − AB' = X^{g+L}[(g+L+1)CB + X(C'B−CB')]`, of degree exactly `k+g−1`; equivalently
+  `φ = B/A` has a critical point of multiplicity `g+L` at the centre, and Riemann–Hurwitz closes exactly:
+  `(g+L) + (k−L−1) + (k−g−1) = 2k−2`.
+- **Prony.** `p_r(T) = Σ_{i≤g}α_i^{\,r}` for `1 ≤ r ≤ g+L`: the Fourier data of `T` on a window of length
+  `g+L` is `g`-sparse.
+- **Hankel.** `\mathrm{rank}\,(p_{a+b+1})_{0≤a,b<h} ≤ g` whenever `2h−1 ≤ g+L`.
+- **Squeeze.** `E_T` is self-inversive, so the gap drags its mirror; once they meet (`2(g+L)+1 ≥ k`),
+  `E_T = G + ω X^{k−g}G^*` and **`T` is a single full fibre of `ρ = X^{k−g}G^*/G`** — verbatim the
+  block-locator pencil of NS1001 §20 / NS1002 §21.
+
+What is **proved** about gaps, all of it parametric and count-free:
+
+| statement | where |
+|---|---|
+| `L ≤ \mathrm{maxrun}(|T|)`; base-`M` recursion; **defect + gap `≤` period − 1**, sharp | NS1003 §30 |
+| `p_j` lie on a rank-`g` recurrence; **no gap at index 1 or 2** for pair-free `T`; `|T| ≲ g^2`; at the prize a run cannot begin before index `544` | NS1003 §34 |
+| the same bound on the **antipodal imbalance** `\mathcal E(T) = \tfrac12Σ_v(m_v−m_{v+n/2})^2 ≲ g^2` | NS1003 §34(f) |
+| the `𝔭`-adic Newton polygon of a record **is** the `2`-adic distance profile of `T`; a unique minimiser certifies `e_j ≠ 0` | NS1003 §29 |
+| Galois energy `\mathrm{mean}_u|e_j|^2 = R_j − R'_j`; **safety(2)** at every conductor | NS1003 §32 |
+| the fold descent (`L ↦ ⌊L/2⌋`), and the quadratic one at constant `|T|` | NS1002 §27, NS1003 §32(d) |
+| **extremal case:** `L = k−g−1`, `2g < k` `⟹` `T` is a full `μ_k`-coset (`k` a power of two) | NS1003 §35(d) |
+| **block rigidity, affine branch**, at the prize parameters | NS1002 §24 |
+| block rigidity, first branch, reduced to `s' ≠ 1` | NS1003 §33 |
+
+What is **open** is one statement, `(K1)`, isolated in §4.
+
+---
+
+## 3. `(C)` over `\barℚ`: the census is a distinct-subset-sums count `[P]` (NS1003 §31)
+
+For `T` a union of `μ_M`-cosets, `T = ⨆_{y∈Y}y\,μ_M`,
+> `E_T(X) = ∏_{y∈Y}\big(1 − (−1)^My^MX^M\big)`, so `e_M(T) = ∓\,e_1(\widehat Y)`, `\widehat Y = Y^M ⊆ μ_N`, `N = n/M`.
+
+**The certificate is a subset sum of roots of unity.** Lam–Leung (a vanishing `\{0,±1\}`-sum of `2`-power
+roots of unity is antipodally balanced) evaluates the count exactly: the sum depends only on the ternary
+state of each antipodal pair, so
+
+> **`\#\{\text{distinct subset sums of }μ_N\} = 3^{N/2}`, and under the size constraint `|\widehat Y| = s` the rate imposes,
+> `\mathrm{cen}(h,s) = Σ_{u ≥ d,\ u ≡ d\ (2)}\binom hu 2^{\,h−u}`, `h = N/2`, `d = |h−s|`.**
+
+*This is where the `3` in every census of the campaign comes from.* `(C)` over `\barℚ` is **proved**.
+
+---
+
+## 4. The theorem, with its two hypotheses
+
+> **`(K1)` (the `\barℚ` keystone).** *Let `T ⊂ ℤ/2^m` be fold-injective (no two elements antipodal). Then
+> `e_j(T) ≠ 0` for every `j`.*
+> Equivalently: among ordered pairs `(A,B)` of `j`-subsets of `T`, strictly more satisfy `ΣA = ΣB` than
+> `ΣB − ΣA = 2^{m−1}`. Equivalently: every DFT minor of `ℤ/2^m` with fold-injective rows and
+> interval-with-one-gap columns is nonzero — **Chebotarev's theorem moved to prime-power order**.
+
+> **`(K2)` (the modular keystone).** *For the `h = n/2M` antipodal-pair representatives `y_1,…,y_h` of
+> `μ_{n/M} ⊂ 𝔽_p`, the relation lattice `L = \{v ∈ ℤ^h : Σ v_iy_i ≡ 0 \bmod p\}` satisfies
+> `\#\big(L ∩ [−2,2]^h\big) ≤ ε^{-1}`* — i.e. the certificate map is essentially injective mod `p`.
+> At the prize: `h = 128`, `\det L = p ≈ 2^{254.857}`, budget `2^{68}`, expected `5^{128}/p ≈ 2^{42.4}`.
+
+> **THEOREM (conditional).** *Assume `(K1)` and `(K2)`. Then for `𝒞 = RS[𝔽,μ_n,k]` on a smooth domain,*
+> **`δ^*_𝒞 = 1 − ρ − a^*/n`, `a^* = 1 + \max\{\,2M = 2^{μ+1} : \mathrm{cen}\big(\tfrac n{2M},\ \tfrac{n−k−2M}{M}\big) > \tfrac nM·ε^*|𝔽|\,\}`,**
+> *two-sided: the attack at every rung `< a^*` is the two-term line `x^{k+M} + εx^{n−M}` of O026 §115(b), and
+> safety at every rung `≥ a^*` follows from `(K1)` through the descent of §2 and the count of §3.*
+
+At `n = 2^{20}`, `ε^* = 2^{−128}`, `|𝔽| = r_{\mathrm{BLS12-381}} ≈ 2^{254.857}`:
+
+| rate `ρ` | `1/2` | `1/4` | `1/8` | `1/16` |
+|---|---|---|---|---|
+| `a^*` | `8193` | `8193` | `8193` | `4097` |
+| **`δ^*`** | **`0.4921865`** | **`0.7421865`** | **`0.8671865`** | **`0.9335928`** |
+| Johnson `1−\sqrtρ` | `0.2929` | `0.5000` | `0.6464` | `0.7500` |
+
+Every `δ^*` sits far above Johnson and within `a^*/n ≈ 2^{−7}` of capacity `1−ρ`, which answers [ABF26] §1.3's
+headline question. The **attack half is unconditional over `\barℚ`** (§3, closed form, no enumeration) and needs
+only `(K2)` over `𝔽_p`; the **safety half** needs `(K1)`.
+
+---
+
+## 5. Why `(K1)` is exactly one bit short
+
+The elementary rigidity is *saturated by the subgroups, by exactly one*:
+
+- Prony/Vandermonde closes the argument as soon as the window `g+L` reaches the number `m` of distinct
+  nodes of `p_r(T) − Σα_i^r`; since `m ≥ k−g`, it needs `L ≥ k−2g`.
+- The mirror symmetry forces `L ≤ k−2g−1`.
+
+**Off by one — and the case of equality is precisely the coset (§35(d)).** That is the structural reason the
+problem is hard: the subgroup families are the extremal configurations for spectral-sparsity uniqueness, and
+no argument that does not see the `2`-adic arithmetic can separate them from a hypothetical impostor.
+
+Three faces have been brought to bear and all three fail at the *same* place — the middle coefficient
+`j ≈ k/2`, gap position `g ≈ \sqrt k`:
+
+| face | tool | why it stops |
+|---|---|---|
+| ramified `(1−ζ)` | Newton polygon = `2`-adic distance profile (§29) | the leading coefficient is a **parity** count in `𝔽_2` and can be even |
+| archimedean | Galois mean `= R_j − R'_j` (§32) | it is an **average**, not a pointwise bound |
+| Turán / power sums | rank-`g` recurrence (§34) | the bound `k ≲ g^2` goes vacuous at `g ≈ \sqrt k` |
+
+The standard short proof of Chebotarev at *prime* order (Frenkel) is the first of these, and it finishes only
+because the residue field is `𝔽_p` with `p` large enough that a Vandermonde-type leading term cannot vanish.
+**At `p = 2` that leading term is a parity count.** So the missing input is a *second-order Frenkel*: the next
+`𝔭`-adic layer when the parity count is even — a Kummer-carry-corrected Vandermonde. §29(c)'s
+`μ_i = \tfrac n2v_2\binom{k−i}{j−i} + v(\tilde e_i)` already carries the Kummer term; what is missing is the
+layer-`2` leading coefficient.
+
+---
+
+## 6. Status
+
+| link | status |
+|---|---|
+| `(E0)` exact rung | **proved** (NS1001 §6) |
+| `(C)` over `\barℚ` | **proved** (NS1003 §31; Lam–Leung) |
+| attack, closed form, all four rates | **proved over `\barℚ`** (NS1003 §31) |
+| defect count of `(S1-rec)` | **proved** (NS1003 §30) |
+| block rigidity, affine branch | **proved at the prize** (NS1002 §24) |
+| block rigidity, first branch | reduced to `s' ≠ 1` (NS1003 §33) |
+| gap localisation, imbalance bound, extremal coset case | **proved** (NS1003 §§34–35) |
+| **`(K1)`** O026 §99 at the middle coefficients | **open** |
+| **`(K2)`** dissociativity of `μ_{n/M}` in `𝔽_p` | **open** |
+| propagation (NS1001 §14(b),(e)) | untouched |
+
+**The prize is not proved.**

@@ -6,6 +6,17 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §35 + `THE_COMPLETE_CHAIN.md` (2026-09-07) — the chain written as one theorem with two hypotheses.**
+A gap has four equivalent count-free forms: Wronskian (`A'B−AB' = X^{g+L}[⋯]`, Riemann–Hurwitz closing exactly),
+Prony (`p_r = Σ_{i≤g}α_i^r`: the Fourier data is `g`-sparse), Hankel (`rank ≤ g`), and the **two-block squeeze** —
+`E_T` self-inversive drags the mirror gap along, and once they meet `E_T = G + ωX^{k−g}G^*`, so **`T` is one full fibre
+of `ρ = X^{k−g}G^*/G`: the safety keystone and block rigidity are the same equation.** Extremal case `L = k−g−1`,
+`2g < k`: `T` is a full `μ_k`-coset, in two lines. And the elementary Prony rigidity closes at `L ≥ k−2g` while the
+mirror forces `L ≤ k−2g−1` — **the subgroups saturate it by exactly one.** `THE_COMPLETE_CHAIN.md` now states the whole
+prize as one parametric theorem with exactly two open hypotheses, `(K1)` = O026 §99 (prime-power Chebotarev) and
+`(K2)` = dissociativity of `μ_{n/M}` in `F_p`, and gives `δ*` in closed form for all four rates. Harness `ns1003g`.
+The prize is not proved.
+
 **NS1003 §34 (2026-09-07) — a gap puts the power sums on a rank-`g` recurrence.**
 If `e_{g+1} = ⋯ = e_{g+L} = 0` then Newton looks back only `g` steps, so `p_j(T) = Σ_{i≤g}α_i^j` for every `j ≤ L' = g+L`
 (the `α_i` from the truncation `Σ_{j≤g}e_jX^j = ∏(1+α_iX)`). But `p_j = e_1(jT)` has `|p_j| ≤ k` at every place while
