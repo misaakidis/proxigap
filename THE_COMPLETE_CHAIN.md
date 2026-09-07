@@ -247,6 +247,17 @@ with §41(c)'s `(3,6)` the whole mass **`k = 9`**: safety(`4`) now has **25** ca
 by-product is the mod-`2` shadow **per butterfly component**, `Σ_{r∈R_i}∏_c\binom{n_c}{r_c} ≡ 0 \pmod 2` at every
 depth, strictly stronger than §28(b).
 
+**The currency, and why the group leaves no third mechanism (NS1003 §46).** `(E0)` is an equality —
+`ε_{\mathrm{mca}} = \max_ℓ|\mathrm{Cert}_a(ℓ)|/|𝔽|` — so the prize's quantity is a **count**, information-theoretic,
+proved against an unbounded prover. A SWIFFT-style worst-case-to-average-case *hardness* reduction cannot be
+substituted, and hardness of search never implies non-existence. **But the requirement is a threshold, not zero:**
+`\max_ℓ|\mathrm{Cert}_a(ℓ)|` must clear `ε^*|𝔽| = 2^{126.857}`, and safety(`j`) is an ingredient of `(S)` — it makes
+the count *be* the census — never the bound itself. On the algebra side, `(ℤ/2^m)^× = ⟨−1⟩ × ⟨3⟩`: the modulus profile
+`c ↦ |σ_c(x)|` is a function on the cyclic `⟨3⟩ ≅ ℤ/2^{m−2}`, duality (`σ_{−1}`) moves nothing in it, and Newton
+(`σ_3`) is the only vertical mechanism there is — so §45's dichotomy is a decomposition of the group and the missing
+datum at `j = 4` is exactly `p_4`. Finally `ℚ(\sqrt2)` is the **unique real quadratic subfield** of every
+`ℚ(ζ_{2^m})`, so O026 §79's Pell equation is forced by the field, uniformly in the conductor.
+
 ## 6. Status
 
 | link | status |

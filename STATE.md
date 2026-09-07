@@ -6,6 +6,27 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §46 (2026-09-07) — the soundness currency, and what the `2`-power Galois group allows.**
+Can the prize rest on SWIFFT-style safety? **No.** `(E0)` is an equality,
+`ε_{\mathrm{mca}}(𝒞,1−ρ−a/n) = \max_ℓ|\mathrm{Cert}_a(ℓ)|/|𝔽|` — a **count**, with no adversary and no running time
+in it; the IOP soundness it feeds is proved against an *unbounded* prover (computational assumptions enter only later,
+at Fiat–Shamir); the SIS regime is inverted; and **hardness of search never implies non-existence** (the temptation at
+`(C𝔭)` is a non-sequitur). **But the requirement is a threshold, not zero:** `\max_ℓ|\mathrm{Cert}_a(ℓ)|` must clear
+`ε^*|𝔽| = 2^{126.857}`, and safety(`j`) is an ingredient of `(S)` — "only the classified configurations pierce", so
+that the count *is* the census — never the bound itself. A conditional proof does not win the prize; "no collisions at
+all" is strictly more than is needed. **Algebra:** `(ℤ/2^m)^× = ⟨−1⟩ × ⟨3⟩` (verified to `m = 16`) — exactly the
+campaign's two operations, `σ_{−1}` = duality and `σ_3` = Newton — and since `|σ_c(x)| = |σ_{−c}(x)|` the **modulus
+profile is a function on the cyclic `⟨3⟩ ≅ ℤ/2^{m−2}`**. So §45's horizontal/vertical split is a *decomposition of the
+group*: there is no third mechanism, field descent's hypothesis is `⟨3⟩`-invariance of the profile, and **the missing
+datum at `j = 4` is `p_4`, which is not a `⟨3⟩`-translate of `p_1` because `4` is not a unit**. Corollary: `ℚ(\sqrt2)`
+is the **unique real quadratic subfield** of every `ℚ(ζ_{2^m})`, so O026 §79's Pell equation `m^2 − 2v^2 = 1` is forced
+by the field, uniformly in the conductor. **Fermat audit:** the little theorem is load-bearing and already in
+(`μ_n ⊆ 𝔽_p^×` iff `n \mid p−1` — the smooth domain, and SWIFFT's condition; `v_2(r−1) = 32` at the menu); the
+two-square theorem is the `m = 2` case of the field-descent norm condition, i.e. **a second arithmetic test on the
+energy value `R_j − R'_j`**, of exactly the kind §45's parity lemma is; Kummer/Lucas carries are already load-bearing;
+Fermat primes/Gauss–Wantzel is framing; FLT/regular primes is out of scope at `p = 2`. Harness `ns1003n`. The prize is
+not proved.
+
 **NS1003 §45 (2026-09-07) — the field descent applied: its hypothesis is absent, but the parity of the Galois
 energy kills the mass `k = 9`.** Schmidt's theorem consumes `α\barα = n ∈ ℤ`, and that hypothesis *is*, intrinsically,
 "`|σ_c(α)|` is constant over the embeddings". Recording the simplification it forces — `σ_{−c}` is the
