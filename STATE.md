@@ -6,6 +6,14 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §55 (2026-09-07) — the carry law, decomposed.** Split pairs collapse by Lucas to a doubled core and one
+block of `2^{a+1}` singles: `R = Σ_{2^a ≤ j}Σ_{|I|=j−2^a}u^{2ΣI}ē_{2^{a+1}}(T̃∖I)`. Divided by `ν` the law is a **half-arc
+identity in `𝔽_2[ℤ/h]`**: `4 \mid e_j(T) ⟺` deep and `Σ_{ΣS \bmod n < h}u^{ΣS} ≡ u^{h/2}Σ_{ΣS_1+ΣS_2\ \rm even}u^{(ΣS_1+ΣS_2)/2}`
+(`0` disagreements). **Antipodally closed sets satisfy it** (`512/512`, odd `j`, `n = 16`); **fold-injective sets never**
+(`0/259` deep pairs): `(K1^+)` is exactly "no antipodal pair breaks a parity identity the antipode establishes", and the
+`a = 0` block exhibits the matching `S ↦ (S∖d, \{d,d+h\})` that fold-injectivity removes. The separating identity is
+not proved. Harness `ns1003w`. The prize is not proved.
+
 **NS1003 §54 (2026-09-07) — the Frobenius tower.** For the integer lift `T̃ ⊂ [0,n)` of a fold-injective `T`, exactly
 `e_j^{(n)}(T) = e_j^{(2n)}(T̃)^2 + 2(−1)^jΣ_{i<j}(−1)^ie_i^{(2n)}(T̃)e_{2j−i}^{(2n)}(T̃)`: **the second `2`-adic layer at
 conductor `n` is the first layer at conductor `2n`** of the same integer set, and the `r`-th layer is the wrapping

@@ -342,6 +342,14 @@ section enters it only through its power sums `p_l(s)`, i.e. through `p_1(s)` un
 **`4 \mid e_j(T) ⟺ N_j(m) ≡ N_j(m+h) ≡ R_{2m−h} \pmod 2` for all `m`**. `(R1)` is the statement that a fold-injective
 `T` never satisfies it. Open.
 
+**The carry law, decomposed (NS1003 §55).** Lucas collapses the split pairs: `R = Σ_{2^a ≤ j}Σ_{|I|=j−2^a}u^{2ΣI}
+ē_{2^{a+1}}(T̃∖I)` — a doubled core and one block of `2^{a+1}` singles. Divided by `ν` the law is a half-arc identity
+in `𝔽_2[ℤ/h]`: `4 \mid e_j(T)` iff (deep and) the lower-half-arc shadow `Σ_{ΣS \bmod n<h}u^{ΣS}` equals `u^{h/2}`
+times the halved split-pair shadow `Σ_{ΣS_1+ΣS_2\ \rm even}u^{(ΣS_1+ΣS_2)/2}`. **Antipodally closed sets satisfy this
+identity (their odd records vanish); fold-injective sets never do in any test.** So `(K1^+)` — and with it `(K1)` — is
+the statement that a parity identity established by the antipode fails in its absence, and the `a = 0` block shows
+the matching `S ↦ (S∖\{d\}, \{d, d+h\})` that fold-injectivity removes. The separating identity is not proved.
+
 ## 6. Status
 
 | link | status |
