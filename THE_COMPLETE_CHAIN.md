@@ -350,6 +350,14 @@ identity (their odd records vanish); fold-injective sets never do in any test.**
 the statement that a parity identity established by the antipode fails in its absence, and the `a = 0` block shows
 the matching `S ↦ (S∖\{d\}, \{d, d+h\})` that fold-injectivity removes. The separating identity is not proved.
 
+**The integer form (NS1003 §56).** With the Eisenstein relation `z^h ≡ 2(1+z^{h/2}) \pmod 4` in `ℤ[ζ_n]/4` and the
+integer Hasse digits `D_m = Σ_{|S|=j}\binom{ΣS}{m}` of the lift, `e_j(T) ≡ Σ_{m<h}(D_m + 2D_{h+m} + 2[m≥h/2]D_{m+h/2})z^m`
+modulo `4`. **So `(K1^+)` — and through §53 the whole of `(K1)` at every tested conductor — is the statement that the
+Hasse counts of a set of integers with no two at distance `h` are never all even below `h` with
+`D_m/2 + D_{m+h} + [m≥h/2]D_{m+h/2}` also all even below `h`.** The half-arc identity needs the full group algebra for
+some pairs at `n = 32` (no coarse-level argument), and the first record is always shallow. This is the most
+elementary form the keystone has had; it is not proved.
+
 ## 6. Status
 
 | link | status |

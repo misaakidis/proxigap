@@ -6,6 +6,14 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §56 (2026-09-07) — the integer form of `(K1^+)`.** Eisenstein in `ℤ[ζ_n]/4`: `z^h ≡ 2(1+z^{h/2})`. With the
+integer Hasse digits `D_m = Σ_{|S|=j}\binom{ΣS}{m}`, `e_j(T) ≡ Σ_{m<h}(D_m + 2D_{h+m} + 2[m≥h/2]D_{m+h/2})z^m \pmod 4`:
+**`4 \mid e_j(T)` iff the `D_m` are even below `h` and `D_m/2 + D_{m+h} + [m≥h/2]D_{m+h/2}` are even below `h`** — never,
+for fold-injective `T`, in any test (`0` disagreements on `37 000` pairs). The half-arc identity fails at the
+augmentation for every deep pair at `n = 16` but needs full resolution for `≈ 6\%` at `n = 32`: no coarse-level
+argument can prove `(K1^+)`. `v(e_1(T)) = \min\{m : \#\{t : m ⊆ t\} \text{ odd}\}` always. The session ends with `(K1)`
+in its most elementary integer form, unproved. Harness `ns1003x`. The prize is not proved.
+
 **NS1003 §55 (2026-09-07) — the carry law, decomposed.** Split pairs collapse by Lucas to a doubled core and one
 block of `2^{a+1}` singles: `R = Σ_{2^a ≤ j}Σ_{|I|=j−2^a}u^{2ΣI}ē_{2^{a+1}}(T̃∖I)`. Divided by `ν` the law is a **half-arc
 identity in `𝔽_2[ℤ/h]`**: `4 \mid e_j(T) ⟺` deep and `Σ_{ΣS \bmod n < h}u^{ΣS} ≡ u^{h/2}Σ_{ΣS_1+ΣS_2\ \rm even}u^{(ΣS_1+ΣS_2)/2}`
