@@ -1159,7 +1159,7 @@
 | M.anchor_law+M.master_split_equation | M.census_accounting | C.coinvariants | LIVE | the invariant stratum and the two cherry branches exhaust the census as sets |
 | M.safety1+M.isometry_isogeny | M.degree_collapse | C.coset_packet | LIVE | the cube image is pair-free, so safety(1) bounds the leading term |
 
-**Not read yet** — 1513 mention(s) of 'circles -- the <3>-orbits of Z/n', 'circle' across 400 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1514 mention(s) of 'circles -- the <3>-orbits of Z/n', 'circle' across 400 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1658,7 +1658,7 @@
 |---|---|---|
 | Q.dust_list | The dust-list lemma: T4 = CA + dust lists, via codeword translation and the voting-point injection, with vacuum at weight <= 2. | the universal half's last combinatorial step |
 
-**Not read yet** — 1245 mention(s) of 'dichotomy (MCA-or-witness)', 'dichotomy' across 464 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1252 mention(s) of 'dichotomy (MCA-or-witness)', 'dichotomy' across 465 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1734,7 +1734,7 @@
 | L.hlp24_circle_starks | FOUND | 2026-08-26 | It reaches them FOR FREE -- and the earlier reading here was wrong. Appendix A performs NO transfer: Thms 4 and 5 reach circle codes because they make no assumption on the evaluation domain. So a theorem that DOES use smoothness gets no free ride. |
 | L.random_rs_capacity | FOUND | 2026-08-26 | Yes -- on a RANDOM domain. The prize's domain is maximally structured, so the whole difficulty is derandomisation. |
 
-**Not read yet** — 3804 mention(s) of 'smooth domain D = mu_n', 'domain' across 1072 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 3811 mention(s) of 'smooth domain D = mu_n', 'domain' across 1072 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1755,7 +1755,7 @@
 
 - **of** ['T', 'j'] → a ring element of Z[zeta_n]; its vanishing defines the family
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **162 live · 4 closed · 160 step(s) · 0 bridge(s) · 8 review(s) · 3 question(s)**
+- **162 live · 4 closed · 160 step(s) · 0 bridge(s) · 11 review(s) · 3 question(s)**
 
 **Live**
 
@@ -2104,9 +2104,12 @@
 |---|---|---|---|
 | L.classical_decoding_dictionary | FOUND | 2026-08-26 | All of them: V_T is the error-locator, e_j(T) its coefficients, lambda_i the GRS syndrome map with the textbook multipliers 1/V_S'(x), and s2-3/4's rank-1 condition is two key equations sharing a locator. s5's Bezout/resultant argument is the Euclidean decoder's algebra RUN BACKWARDS. |
 | L.cyclic_bounds | PARTIAL | 2026-08-26 | It IS the BCH family's hypothesis. The hierarchy BCH < Hartmann-Tzeng < Roos < van Lint-Wilson is recorded, with HT's stride condition gcd(c,n) < delta reading 2^{v_2(c)} < delta at n = 2^b. The caveat is stated honestly: these bound a CODE's distance from its ZERO SET, not an ERROR SET. |
+| L.delvaux_vanbarel_fourier_prime_power | PARTIAL | 2026-09-07 | S. Delvaux, M. Van Barel, Rank-deficient submatrices of Fourier matrices, Linear Algebra Appl. 429 (2008) 1587-1605: studies the MAXIMAL rank-deficient submatrices of F_{p^m} via a hierarchical subdivision into low-rank blocks, with connections to the FFT and to an uncertainty principle for finite abelian groups (abstract). The abstract states no nonsingularity criterion for one-per-coset row sets; the primary is paywalled and was not read locally, so whether their block structure implies (K1_p) is undetermined. [S]. NS1003 §51 found (K1_p) true exhaustively at 9, 27, 25, 49 and its mod-p shadow failing exactly on complements of partial cosets of the order-p subgroup -- the 'hierarchical' shape their title suggests. |
 | L.gottig_moment_subset_sum | FOUND | 2026-08-26 | Two: it is the MOMENT SUBSET SUM PROBLEM, and it is exactly [ABF26] Def C.3's (G, r, a-1)-useful family. Saying so gives the whole s4 normal form a published name in one sentence. |
 | L.green_character_sums | NOT-FOUND | 2026-08-19 | ZERO leverage, for a nameable reason: companion matrices are a conjugation, so the character-sum machinery sees nothing the orbit structure does not already give. Priced at R267. |
 | L.hash_safety_smooth_domain | MIXED | 2026-09-07 | A hash on literally our ring exists -- SWIFFT [LMPR08], the radix-2 FFT over Z_p[x]/(x^n+1) with q = 1 mod 2n, the SAME smooth-domain condition FRI needs -- but its safety theorem is a worst-case-to-average-case HARDNESS reduction and the map compresses, so collisions exist by counting: direction wrong, confirming K.lattice.the_sis_regime_is_inverted against the primary abstracts (same verdict for VSH [CLS06], also a reduction, whose 'smooth' means smooth integers). The one crypto line whose theorems are unconditional non-vanishing is the short-invertible-element line, [LS18] Lyubashevsky-Seiler EUROCRYPT 2018 and [ACX21] Attema-Cramer-Xing: every nonzero small-coefficient polynomial in Z_p[x]/(Phi_m) is invertible. Two things transfer -- its PART CRITERION ('if any part is invertible in the smaller fully-splitting ring then the element is invertible in the larger') is verbatim NS1003 s42(b)'s 'e_j(T) = 0 iff every C_i = 0', derived independently here; and its METHOD is a lambda_1 lower bound on an explicit lattice, the register (C_p) and K.lattice.prize_is_certified_absence already sit in. What does NOT transfer is the size hypothesis: e_j is a signed subset-sum count, short in no sense, and the characteristic-zero statement has no modulus. The literature that proves our CONCLUSION is not cryptography but the difference-set / field-descent school (Turyn 1965; Schmidt JAMS 1999 and LNM 1797; Leung-Schmidt 2012), already stubbed, whose named gap was 'field descent needs a norm hypothesis A Abar = n; we have a support hypothesis (pair-freeness)'. NS1003 s43 manufactures it: a fibre of size two gives A = -xi^delta B, hence A Abar = B Bbar at every embedding. That also explains the stopping point -- when B is a unit (a p-point half has e_p = prod zeta^t, a root of unity) Kronecker plus the mean identity close it, which is exactly O026 s79 (j = 3) and NS1003 s41(c) (the split (3,6)); when min(p,q) >= 4 no factor is a unit, and that is precisely field descent's own regime. Measured reach of the bridge (s43(e)): 100% / 96.8% / 54.8% of (T,j) pairs at n = 16 / 32 / 64 -- the right tool where it fires, not a route to the general theorem. DIGEST ONLY: primaries not read locally, and [LS18]'s coefficient inequality is deliberately not transcribed. |
+| L.loukaki_chebotarev_pq | FOUND | 2026-09-07 | M. Loukaki, Chebotarev's theorem for groups of order pq and an uncertainty principle, arXiv:2412.08600 (2024/2025): every PRINCIPAL submatrix of (zeta_n^{ij}) is nonsingular when n = pr, p, r distinct primes, p large with order r-1 in (Z/r)^*, with a corresponding uncertainty principle. Principal minors only, composite squarefree order; does not touch prime-power order or non-principal minors such as e_j(T). [S], abstract only. |
+| L.malavolta_rosen_ntt_uncertainty | FOUND | 2026-09-07 | G. Malavolta, A. Rosen, Uncertainty Principles for the Number Theoretic Transform, arXiv:2606.08662 (June 2026): for a fixed PRIME q and all but finitely many primes p = 1 mod q (an exceptional set B_q), every square submatrix of the NTT matrix M_{p,q,gamma} is nonsingular over F_p (Lemma 3.4), equivalently the additive uncertainty principle \\|supp v\\| + \\|supp Fv\\| >= q+1 holds over F_p (Thm 3.1, Lemma 3.2); a probabilistic version averaged over p; application to identity testing of sparse exponential polynomials. This is exactly the (E2) shape of the campaign -- Chebotarev descends to F_p for all but finitely many p with an ineffective exceptional set -- but at PRIME order q, where the characteristic-zero statement is Chebotarev's theorem; the prize needs 2-power order, where even the characteristic-zero statement (K1) is open. Cited from the arXiv abstract and HTML extraction; primary not read in full. [S] |
 | L.prime_power_tiling | FOUND | 2026-08-20 | Newman 1977, Coven-Meyerowitz T1/T2, and Sands classify exactly this at n = p^k, by a sequence of digit choices — the same ladder shape. Flagged in R426 as a pointer the campaign has NOT connected. |
 | L.rs_mds_weight_enumerators | FOUND | 2026-08-26 | The GRS dual's multipliers are 1/V_D'(x) -- that IS s2-3/4's lambda_i, and on mu_n it becomes x/n. The exact MDS weight enumerator was verified here against brute force on four RS codes, and it CANNOT SEE THE EVALUATION SET; [DG25]'s Lemma 3.13 bound is already exact to 1 + O(1/q). |
 | L.tao_uncertainty_chebotarev | FOUND | 2026-09-07 | Tao (Math. Res. Lett. 12 (2005), arXiv math/0308286) proves the sharp additive uncertainty principle \\|supp f\\| + \\|supp fhat\\| >= p+1 on Z/p, equivalent to Chebotarev's theorem that every minor of the DFT matrix of Z/p is invertible. So (K1) -- Chebotarev at prime-power order -- IS the additive uncertainty principle at 2-power order, where it is FALSE in general (a comb C_d has d + n/d < n+1; only Donoho-Stark's multiplicative form survives, with combs as equality cases) but holds on the fold-injective locus for every set at n = 8, 16 (exhaustive, NS1003 §50): fold-injectivity is the hypothesis that replaces primality. The proof does NOT transfer, and the reason is now precise: Frenkel's p-adic proof of Chebotarev (expand at (1 - zeta_p), read the minor's leading coefficient as a binomial product in the residue field) is NS1003 §29's ramified ladder verbatim; at prime order the residue field F_p is large enough that the product never vanishes, at 2-power order it is F_2 and the product is a parity, which §29(e) proved strictly weaker than the truth. Obstruction: the residue field, not the group. [S]: cited from the abstract; primary not read locally. |
@@ -2119,20 +2122,20 @@
 | Q.phase_word_p2_nonzero | Does every phase word with p_2 != 0 have e_3 outside p_3? With the full-like theorem this would give safety(3) with no strata. | historically: safety(3) with no stratification. Superseded as a route by the section-79 proof, but it remains the only surviving 3-adic statement and would give a second, independent proof |
 | Q.safety_j | Is safety(j) true for j >= 4 -- does every pair-free T with \\|T\\| >= j have e_j(T) != 0? | the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j |
 
-**Not read yet** — 728 mention(s) of 'elementary symmetric function e_j(T)', 'e j', 'e_j' across 222 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 762 mention(s) of 'elementary symmetric function e_j(T)', 'e j', 'e_j' across 222 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
-| 82 | notes/PRIZE_PROOF_NS1003_20260907.md |
+| 99 | notes/PRIZE_PROOF_NS1003_20260907.md |
 | 26 | CHAIN_PAPER.md |
-| 19 | STATE.md |
+| 24 | STATE.md |
+| 22 | THE_COMPLETE_CHAIN.md |
+| 17 | notes/HANDOFF_NS1003_20260907.md |
 | 16 | notes/PRIZE_PROOF_ROUND585_20260827.md |
-| 16 | THE_COMPLETE_CHAIN.md |
 | 15 | Proxigap/Domain/ROUTES.md |
+| 14 | THE_GENERAL_CHAIN.md |
 | 13 | notes/PRIZE_PROOF_ROUND584_20260827.md |
-| 13 | notes/HANDOFF_NS1003_20260907.md |
 | 13 | notes/CHAIN_PARAMETRIC.md |
-| 12 | THE_GENERAL_CHAIN.md |
 | 11 | terminal-lean/STATUS.md |
 | 10 | notes/PRIZE_PROOF_ROUND578_20260827.md |
 
@@ -2449,7 +2452,7 @@
 | Q.ladder_rungs | The fold ladder gives e_j(pi^t T) = 0 mod 2 at every level t. Rung 1 is 416-A and rung 2 is 418-E. What do rungs 3..k-1 give? | unknown -- and that is the point: the range was never touched, and the ladder's own round says reciprocity is what makes its range sufficient |
 | Q.pinned_converse | Is the converse true — is every solution at j = 1 mod 4 cell-closed, not merely counted by the same number? | closes a quarter of the pencils outright |
 
-**Not read yet** — 6514 mention(s) of 'family F_j', 'family' across 1450 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 6519 mention(s) of 'family F_j', 'family' across 1450 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -2462,8 +2465,8 @@
 | 45 | Proxigap/Domain/INSIGHTS.md |
 | 44 | notes/PRIZE_PROOF_NS1001_20260906.md |
 | 42 | CHAIN_PAPER.md |
+| 39 | THE_BOOLEAN_CHART.md |
 | 39 | Proxigap/Domain/GAPS.md |
-| 38 | THE_BOOLEAN_CHART.md |
 | 32 | notes/data_overnight_20260815.jsonl |
 
 ## `O.grain` — the grain g
@@ -2681,7 +2684,7 @@
 | M.fibre_degeneracy | M.ladder_count | C.vanishing_sums | LIVE | the 4-to-3 collapse per pair is the 3 in 3^{n/4} |
 | M.subset_sum_law | M.ladder_count | C.vanishing_sums | LIVE | the genesis-era subset-sum law IS the ladder count, in the first normalisation the repository used |
 
-**Not read yet** — 2486 mention(s) of 'ladder' across 727 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 2491 mention(s) of 'ladder' across 727 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -2694,9 +2697,9 @@
 | 20 | experiments/elastic_tensor_sweep_out.txt |
 | 20 | SAFETY_2ADIC.md |
 | 16 | notes/V_step2_k3_twist_run.md |
+| 16 | notes/PRIZE_PROOF_NS1003_20260907.md |
 | 15 | notes/PRIZE_PROOF_ROUND426_20260820.md |
 | 15 | Proxigap/Domain/PREDICTIONS.md |
-| 14 | notes/self_averaging_synthesis_2026-07-23.md |
 
 ## `O.leaf_coordinate` — the leaf coordinates C_j of e_3
 
@@ -2983,13 +2986,13 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 |---|---|---|
 | Q.K1_kernel_law | K1, the kernel law: is every kernel vector a symmetry -- rank = 2t - 1 - #(independent local symmetries), each deficiency re-embedding the configuration one stratum deeper, so that the excess telescopes? | half the budget, and with the fibre law the whole of it. Classically this is PROUHET RIGIDITY on 2-power domains, with ties as Prouhet-Tarry-Escott pairs |
 
-**Not read yet** — 5255 mention(s) of 'rung a', 'rung' across 850 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 5263 mention(s) of 'rung a', 'rung' across 850 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 543 | experiments/rung2_n16_output.txt |
 | 150 | Proxigap/Domain/ROUTES.md |
-| 62 | THE_BOOLEAN_CHART.md |
+| 63 | THE_BOOLEAN_CHART.md |
 | 60 | CHAIN_PAPER.md |
 | 57 | session_log_R168_R171.txt |
 | 51 | The Markov correction.txt |
@@ -3150,14 +3153,14 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | Q.phase_word_p2_nonzero | Does every phase word with p_2 != 0 have e_3 outside p_3? With the full-like theorem this would give safety(3) with no strata. | historically: safety(3) with no stratification. Superseded as a route by the section-79 proof, but it remains the only surviving 3-adic statement and would give a second, independent proof |
 | Q.safety_j | Is safety(j) true for j >= 4 -- does every pair-free T with \\|T\\| >= j have e_j(T) != 0? | the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j |
 
-**Not read yet** — 1967 mention(s) of 'safety(j) — the safety half of the prize', 'safety' across 570 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1974 mention(s) of 'safety(j) — the safety half of the prize', 'safety' across 570 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
-| 53 | notes/PRIZE_PROOF_NS1003_20260907.md |
+| 58 | notes/PRIZE_PROOF_NS1003_20260907.md |
 | 48 | CHAIN.md |
 | 39 | THE_GENERAL_CHAIN.md |
-| 38 | STATE.md |
+| 39 | STATE.md |
 | 33 | PRIZE_GRAPH.md |
 | 27 | notes/PRIZE_PROOF_NS1001_20260906.md |
 | 24 | SAFETY_2ADIC.md |
@@ -3165,7 +3168,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | 19 | notes/LITREV_20260830_techniques.md |
 | 17 | Proxigap/Domain/ROUTES.md |
 | 16 | session_log_R168_R171.txt |
-| 14 | THE_COMPLETE_CHAIN.md |
+| 15 | THE_COMPLETE_CHAIN.md |
 
 ## `O.shadow` — the shadow S = T mod h
 
@@ -3211,21 +3214,21 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | M.toggle_lemma | M.kneser_ekr | C.join_confinement | UNVERIFIED | column supports in closed form make the span problem a down-set problem |
 | M.descent_is_berlekamp_massey | M.ultrametric_energy | C.ultrametric_energy | LIVE | the resultant of the two halves is the product over pairs -- the same number as the energy |
 
-**Not read yet** — 933 mention(s) of 'shadow S = T mod h', 'shadow' across 348 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 952 mention(s) of 'shadow S = T mod h', 'shadow' across 348 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 75 | Proxigap/Domain/ROUTES.md |
 | 28 | Proxigap/Domain/DEEP.md |
+| 19 | notes/PRIZE_PROOF_NS1003_20260907.md |
 | 18 | notes/simulator_of_the_shadow.md |
 | 15 | notes/physical_crystal_of_the_domain.md |
 | 12 | notes/PRIZE_PROOF_S070_20260830.md |
+| 12 | THE_GENERAL_CHAIN.md |
 | 12 | CHAIN.md |
 | 11 | notes/ORCH_the_fold_descent.md |
 | 10 | notes/quantum_capabilities_shadow_simulator.md |
 | 10 | notes/physical_machine_engineering.md |
-| 10 | notes/PRIZE_PROOF_NS1003_20260907.md |
-| 10 | THE_GENERAL_CHAIN.md |
 | 9 | notes/PRIZE_PROOF_S085_20260831.md |
 
 ## `O.sign_word` — the sign word b
@@ -4077,11 +4080,11 @@ the fold read as one butterfly stage: addresses are the Fourier spectrum of the 
 | M.butterfly | M.half_adder | C.butterfly, C.frobenius | LIVE | the butterfly stage is the fold |
 | M.gauss_periods_are_eigenvalues | M.window_moments | C.butterfly | LIVE | the periods are the spectrum the window moments read |
 
-**Not read yet** — 216 mention(s) of 'radix-2 NTT butterfly', 'butterfly' across 68 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 217 mention(s) of 'radix-2 NTT butterfly', 'butterfly' across 68 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
-| 33 | notes/PRIZE_PROOF_NS1003_20260907.md |
+| 34 | notes/PRIZE_PROOF_NS1003_20260907.md |
 | 14 | notes/landauer_compression_band.md |
 | 10 | THE_COMPLETE_CHAIN.md |
 | 10 | STATE.md |
@@ -4820,7 +4823,7 @@ Chambert-Loir / Bilu style equidistribution of small points across all places at
 |---|---|---|---|---|
 | M.larsen_SL2 | M.gauss_periods_are_eigenvalues | C.equidistribution | LIVE | the monodromy identification is what makes the spectrum readable |
 
-**Not read yet** — 789 mention(s) of 'adelic equidistribution', 'equidistribution' across 304 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 790 mention(s) of 'adelic equidistribution', 'equidistribution' across 304 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -4984,7 +4987,7 @@ where an IOP becomes an argument: BCS, state restoration, round-by-round error. 
 
 pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is also the q-adic tree
 
-- **12 live · 0 closed · 18 step(s) · 1 bridge(s) · 5 review(s) · 0 question(s)**
+- **12 live · 0 closed · 18 step(s) · 1 bridge(s) · 6 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5036,21 +5039,22 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 
 | id | verdict | as of | summary |
 |---|---|---|---|
+| L.delvaux_vanbarel_fourier_prime_power | PARTIAL | 2026-09-07 | S. Delvaux, M. Van Barel, Rank-deficient submatrices of Fourier matrices, Linear Algebra Appl. 429 (2008) 1587-1605: studies the MAXIMAL rank-deficient submatrices of F_{p^m} via a hierarchical subdivision into low-rank blocks, with connections to the FFT and to an uncertainty principle for finite abelian groups (abstract). The abstract states no nonsingularity criterion for one-per-coset row sets; the primary is paywalled and was not read locally, so whether their block structure implies (K1_p) is undetermined. [S]. NS1003 §51 found (K1_p) true exhaustively at 9, 27, 25, 49 and its mod-p shadow failing exactly on complements of partial cosets of the order-p subgroup -- the 'hierarchical' shape their title suggests. |
 | L.folded_rs_ring | FOUND | 2026-08-26 | They solve BOTH -- and the obstruction is economic, not mathematical: Table 9's size column, with s = O(1/eta^2) inherent. |
 | L.fri18_protocol | FOUND | 2026-08-26 | Because the strictly-linear prover requires it. The protocol itself; the fold at a = 2 is s5's parity split verbatim. |
 | L.hab22_fri_chain | FOUND | 2026-08-26 | The connective tissue: CA -> FRI -> PCS -> DEEP-ALI -> AIR with error bounds at each step; the fold in full; Thm 2's eps_C/eps_Q split; Remark 3 (affine batching of many costs what two costs); the 66/112/128-bit ledger; and s3.6's admission that Conjecture 8.4 was 'stated isolated from any general conjectured properties on Reed-Solomon codes'. |
 | L.hash_safety_smooth_domain | MIXED | 2026-09-07 | A hash on literally our ring exists -- SWIFFT [LMPR08], the radix-2 FFT over Z_p[x]/(x^n+1) with q = 1 mod 2n, the SAME smooth-domain condition FRI needs -- but its safety theorem is a worst-case-to-average-case HARDNESS reduction and the map compresses, so collisions exist by counting: direction wrong, confirming K.lattice.the_sis_regime_is_inverted against the primary abstracts (same verdict for VSH [CLS06], also a reduction, whose 'smooth' means smooth integers). The one crypto line whose theorems are unconditional non-vanishing is the short-invertible-element line, [LS18] Lyubashevsky-Seiler EUROCRYPT 2018 and [ACX21] Attema-Cramer-Xing: every nonzero small-coefficient polynomial in Z_p[x]/(Phi_m) is invertible. Two things transfer -- its PART CRITERION ('if any part is invertible in the smaller fully-splitting ring then the element is invertible in the larger') is verbatim NS1003 s42(b)'s 'e_j(T) = 0 iff every C_i = 0', derived independently here; and its METHOD is a lambda_1 lower bound on an explicit lattice, the register (C_p) and K.lattice.prize_is_certified_absence already sit in. What does NOT transfer is the size hypothesis: e_j is a signed subset-sum count, short in no sense, and the characteristic-zero statement has no modulus. The literature that proves our CONCLUSION is not cryptography but the difference-set / field-descent school (Turyn 1965; Schmidt JAMS 1999 and LNM 1797; Leung-Schmidt 2012), already stubbed, whose named gap was 'field descent needs a norm hypothesis A Abar = n; we have a support hypothesis (pair-freeness)'. NS1003 s43 manufactures it: a fibre of size two gives A = -xi^delta B, hence A Abar = B Bbar at every embedding. That also explains the stopping point -- when B is a unit (a p-point half has e_p = prod zeta^t, a root of unity) Kronecker plus the mean identity close it, which is exactly O026 s79 (j = 3) and NS1003 s41(c) (the split (3,6)); when min(p,q) >= 4 no factor is a unit, and that is precisely field descent's own regime. Measured reach of the bridge (s43(e)): 100% / 96.8% / 54.8% of (T,j) pairs at n = 16 / 32 / 64 -- the right tool where it fires, not a route to the general theorem. DIGEST ONLY: primaries not read locally, and [LS18]'s coefficient inequality is deliberately not transcribed. |
 | L.tao_uncertainty_chebotarev | FOUND | 2026-09-07 | Tao (Math. Res. Lett. 12 (2005), arXiv math/0308286) proves the sharp additive uncertainty principle \\|supp f\\| + \\|supp fhat\\| >= p+1 on Z/p, equivalent to Chebotarev's theorem that every minor of the DFT matrix of Z/p is invertible. So (K1) -- Chebotarev at prime-power order -- IS the additive uncertainty principle at 2-power order, where it is FALSE in general (a comb C_d has d + n/d < n+1; only Donoho-Stark's multiplicative form survives, with combs as equality cases) but holds on the fold-injective locus for every set at n = 8, 16 (exhaustive, NS1003 §50): fold-injectivity is the hypothesis that replaces primality. The proof does NOT transfer, and the reason is now precise: Frenkel's p-adic proof of Chebotarev (expand at (1 - zeta_p), read the minor's leading coefficient as a binomial product in the residue field) is NS1003 §29's ramified ladder verbatim; at prime order the residue field F_p is large enough that the product never vanishes, at 2-power order it is F_2 and the product is a parity, which §29(e) proved strictly weaker than the truth. Obstruction: the residue field, not the group. [S]: cited from the abstract; primary not read locally. |
 
-**Not read yet** — 8507 mention(s) of 'fold' across 1479 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 8526 mention(s) of 'fold' across 1479 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 1114 | Proxigap/Domain/ROUTES.md |
 | 240 | notes/PRIZE_PROOF_O026_20260902.md |
+| 79 | notes/PRIZE_PROOF_NS1003_20260907.md |
 | 72 | notes/signal_crystal_reality_and_qm_utility.md |
-| 70 | THE_BOOLEAN_CHART.md |
-| 69 | notes/PRIZE_PROOF_NS1003_20260907.md |
+| 71 | THE_BOOLEAN_CHART.md |
 | 65 | notes/descent_e2_dial_attempt.md |
 | 55 | session_log_R168_R171.txt |
 | 50 | notes/fold_as_shortening.md |
@@ -5661,7 +5665,7 @@ the 2-adic valuation of a binomial coefficient counts carries; gives the fixed-m
 |---|---|---|---|
 | L.spine_b_arithmetic | FOUND | 2026-08-26 | It had none -- THE_PROOF names Lucas, Kummer, Bass, Ennola, Miller, Weber, Hensel, Pell and Kraft and cites none of them. Spine B supplies all ten entries, bibliographic data verified at source, each pinned to the section it serves. |
 
-**Not read yet** — 510 mention(s) of "Kummer's theorem", 'kummer' across 197 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 511 mention(s) of "Kummer's theorem", 'kummer' across 197 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -5925,7 +5929,7 @@ C(m,j) is odd exactly when bits(j) are a submask of bits(m)
 | L.cyclic_bounds | PARTIAL | 2026-08-26 | It IS the BCH family's hypothesis. The hierarchy BCH < Hartmann-Tzeng < Roos < van Lint-Wilson is recorded, with HT's stride condition gcd(c,n) < delta reading 2^{v_2(c)} < delta at n = 2^b. The caveat is stated honestly: these bound a CODE's distance from its ZERO SET, not an ERROR SET. |
 | L.spine_b_arithmetic | FOUND | 2026-08-26 | It had none -- THE_PROOF names Lucas, Kummer, Bass, Ennola, Miller, Weber, Hensel, Pell and Kraft and cites none of them. Spine B supplies all ten entries, bibliographic data verified at source, each pinned to the section it serves. |
 
-**Not read yet** — 599 mention(s) of "Lucas' theorem", 'lucas' across 220 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 605 mention(s) of "Lucas' theorem", 'lucas' across 220 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -5938,9 +5942,9 @@ C(m,j) is odd exactly when bits(j) are a submask of bits(m)
 | 9 | notes/PRIZE_PROOF_ROUND517_20260825.md |
 | 8 | terminal-lean/STATUS.md |
 | 8 | notes/PRIZE_PROOF_S009_20260830.md |
+| 8 | notes/PRIZE_PROOF_NS1003_20260907.md |
 | 7 | notes/SYNTHESIS_THE_HORIZON_FOLD_20260827.md |
 | 7 | notes/PRIZE_PROOF_S018_20260830.md |
-| 7 | notes/PRIZE_PROOF_ROUND574_20260827.md |
 
 ## `C.lucas_basis` — the Lucas basis and its three blocks
 
@@ -6579,7 +6583,7 @@ the fold read dynamically: a full shift, lossless, with no attractor -- the oppo
 
 Dirichlet, Linnik, Ingham, Thorner-Zaman: theorems that place a prime in a short interval or a residue class. BOTH refutations of the capacity conjecture are powered by one -- [KKH26] by TZ24 Cor 3.1, [DG25] Lemma 4.3 by Ingham -- which makes prime distribution a load-bearing input to the attack side, not a technicality
 
-- **2 live · 0 closed · 0 step(s) · 0 bridge(s) · 4 review(s) · 0 question(s)**
+- **2 live · 0 closed · 0 step(s) · 0 bridge(s) · 5 review(s) · 0 question(s)**
 
 **Live**
 
@@ -6595,6 +6599,7 @@ Dirichlet, Linnik, Ingham, Thorner-Zaman: theorems that place a prime in a short
 | L.dg25_random_words | FOUND | 2026-08-26 | Thm 2.5's characteristic-independent error lower bound, eq. (3)'s competing closed form for the deficit, Thm 3.10's four controllers (the fourth needs n - z = o(sqrt n), so it is a NEAR-COVERING-RADIUS result), Lemma 4.3's Ingham prime-gap argument, and Conjecture 5.1 with its authors' own disclaimer. |
 | L.kkh26_failure | FOUND | 2026-08-26 | The nearest neighbour of the attack half: full construction, Lemma 1, the TZ24 input, Remark 5, Appendix A, and the s = 256 instantiation landing on n = 2^20, k = 2^19, delta* = 1/2 at gap 8192. |
 | L.low_density_subset_sum | FOUND | 2026-08-26 | The 0.9408 low-density subset-sum threshold, which both rounds compare against and neither cites, with the two caveats it needs: average-case, and ternary density. |
+| L.malavolta_rosen_ntt_uncertainty | FOUND | 2026-09-07 | G. Malavolta, A. Rosen, Uncertainty Principles for the Number Theoretic Transform, arXiv:2606.08662 (June 2026): for a fixed PRIME q and all but finitely many primes p = 1 mod q (an exceptional set B_q), every square submatrix of the NTT matrix M_{p,q,gamma} is nonsingular over F_p (Lemma 3.4), equivalently the additive uncertainty principle \\|supp v\\| + \\|supp Fv\\| >= q+1 holds over F_p (Thm 3.1, Lemma 3.2); a probabilistic version averaged over p; application to identity testing of sparse exponential polynomials. This is exactly the (E2) shape of the campaign -- Chebotarev descends to F_p for all but finitely many p with an ineffective exceptional set -- but at PRIME order q, where the characteristic-zero statement is Chebotarev's theorem; the prize needs 2-power order, where even the characteristic-zero statement (K1) is open. Cited from the arXiv abstract and HTML extraction; primary not read in full. [S] |
 | L.prime_selection_lit | FOUND | 2026-08-26 | Dirichlet gives an exponential prime and prime selection gives p in [n^beta, n^{2beta}] -- that is the arithmetic input putting [KKH26] in a deployable field size. [DG25] Lemma 4.3 independently needs Ingham's prime-gap theorem merely to make its parameter family non-empty. And [TZ23] is not [TZ19]. |
 
 **Not read yet** — 8 mention(s) of 'prime distribution as an attack input', 'prime selection', 'prime_selection' across 6 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
@@ -8011,7 +8016,7 @@ the field's shared counterexample template: two monomials whose exponent gap is 
 |---|---|---|---|---|
 | B.coding.graph.matching_parity | SHARED-MECHANISM | D.coding ↔ D.graph | mod 2 the determinant is matching parity, the ultrametric echelon is the greedy leading matching and the isosceles law is its uniqueness; so a unique matching gives an odd permanent and the certificate exists. Safety becomes: some gap minor has odd matching parity, and the sporadics are the double-matching locus | Lindstrom-Gessel-Viennot mod 2 is used as a dictionary; the identification of the double-matching locus with the collision locus is derived, but no graph-theoretic theorem is invoked to prove safety, and the criterion remains an equivalent restatement |
 
-**Not read yet** — 701 mention(s) of 'ultrametric' across 219 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 708 mention(s) of 'ultrametric' across 220 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -8026,7 +8031,7 @@ the field's shared counterexample template: two monomials whose exponent gap is 
 | 8 | notes/ultrametric_computation_scan.md |
 | 8 | notes/AG_KNOTS_GRIDS_ULTRAMETRIC_20260813.md |
 | 7 | notes/experimental_contact_scan.md |
-| 6 | notes/ultrametric_lattice_harmonic.md |
+| 7 | notes/PRIZE_PROOF_NS1003_20260907.md |
 
 ## `C.ultrametric_energy` — the ultrametric energy Delta
 
@@ -8061,7 +8066,7 @@ Delta(S) = sum_{i<j} 2^{v_2(a_i - a_j)} is the depth of the strong antichain's o
 
 the classification of subsets of mu_n summing to zero; at 2-power order the kernel is (x^{n/2}+1) and every relation is antipodal
 
-- **7 live · 0 closed · 4 step(s) · 0 bridge(s) · 7 review(s) · 0 question(s)**
+- **7 live · 0 closed · 4 step(s) · 0 bridge(s) · 10 review(s) · 0 question(s)**
 
 **Live**
 
@@ -8088,15 +8093,18 @@ the classification of subsets of mu_n summing to zero; at 2-power order the kern
 
 | id | verdict | as of | summary |
 |---|---|---|---|
+| L.delvaux_vanbarel_fourier_prime_power | PARTIAL | 2026-09-07 | S. Delvaux, M. Van Barel, Rank-deficient submatrices of Fourier matrices, Linear Algebra Appl. 429 (2008) 1587-1605: studies the MAXIMAL rank-deficient submatrices of F_{p^m} via a hierarchical subdivision into low-rank blocks, with connections to the FFT and to an uncertainty principle for finite abelian groups (abstract). The abstract states no nonsingularity criterion for one-per-coset row sets; the primary is paywalled and was not read locally, so whether their block structure implies (K1_p) is undetermined. [S]. NS1003 §51 found (K1_p) true exhaustively at 9, 27, 25, 49 and its mod-p shadow failing exactly on complements of partial cosets of the order-p subgroup -- the 'hierarchical' shape their title suggests. |
 | L.dvornicich_zannier | FOUND | 2026-08-16 | It IS the classical problem of sums of roots of unity vanishing modulo a prime (Dvornicich-Zannier). R96 reads them and finds the gap STRUCTURAL and doubly forced by the prize's own hypotheses -- so the literature names the object but does not close it. |
 | L.gauss_periods_units | FOUND | 2026-08-03 | The period-unit formula exists and is exact (Gauss/Ramanujan), so the count has a closed form rather than an estimate. |
 | L.hash_safety_smooth_domain | MIXED | 2026-09-07 | A hash on literally our ring exists -- SWIFFT [LMPR08], the radix-2 FFT over Z_p[x]/(x^n+1) with q = 1 mod 2n, the SAME smooth-domain condition FRI needs -- but its safety theorem is a worst-case-to-average-case HARDNESS reduction and the map compresses, so collisions exist by counting: direction wrong, confirming K.lattice.the_sis_regime_is_inverted against the primary abstracts (same verdict for VSH [CLS06], also a reduction, whose 'smooth' means smooth integers). The one crypto line whose theorems are unconditional non-vanishing is the short-invertible-element line, [LS18] Lyubashevsky-Seiler EUROCRYPT 2018 and [ACX21] Attema-Cramer-Xing: every nonzero small-coefficient polynomial in Z_p[x]/(Phi_m) is invertible. Two things transfer -- its PART CRITERION ('if any part is invertible in the smaller fully-splitting ring then the element is invertible in the larger') is verbatim NS1003 s42(b)'s 'e_j(T) = 0 iff every C_i = 0', derived independently here; and its METHOD is a lambda_1 lower bound on an explicit lattice, the register (C_p) and K.lattice.prize_is_certified_absence already sit in. What does NOT transfer is the size hypothesis: e_j is a signed subset-sum count, short in no sense, and the characteristic-zero statement has no modulus. The literature that proves our CONCLUSION is not cryptography but the difference-set / field-descent school (Turyn 1965; Schmidt JAMS 1999 and LNM 1797; Leung-Schmidt 2012), already stubbed, whose named gap was 'field descent needs a norm hypothesis A Abar = n; we have a support hypothesis (pair-freeness)'. NS1003 s43 manufactures it: a fibre of size two gives A = -xi^delta B, hence A Abar = B Bbar at every embedding. That also explains the stopping point -- when B is a unit (a p-point half has e_p = prod zeta^t, a root of unity) Kronecker plus the mean identity close it, which is exactly O026 s79 (j = 3) and NS1003 s41(c) (the split (3,6)); when min(p,q) >= 4 no factor is a unit, and that is precisely field descent's own regime. Measured reach of the bridge (s43(e)): 100% / 96.8% / 54.8% of (T,j) pairs at n = 16 / 32 / 64 -- the right tool where it fires, not a route to the general theorem. DIGEST ONLY: primaries not read locally, and [LS18]'s coefficient inequality is deliberately not transcribed. |
+| L.loukaki_chebotarev_pq | FOUND | 2026-09-07 | M. Loukaki, Chebotarev's theorem for groups of order pq and an uncertainty principle, arXiv:2412.08600 (2024/2025): every PRINCIPAL submatrix of (zeta_n^{ij}) is nonsingular when n = pr, p, r distinct primes, p large with order r-1 in (Z/r)^*, with a corresponding uncertainty principle. Principal minors only, composite squarefree order; does not touch prime-power order or non-principal minors such as e_j(T). [S], abstract only. |
+| L.malavolta_rosen_ntt_uncertainty | FOUND | 2026-09-07 | G. Malavolta, A. Rosen, Uncertainty Principles for the Number Theoretic Transform, arXiv:2606.08662 (June 2026): for a fixed PRIME q and all but finitely many primes p = 1 mod q (an exceptional set B_q), every square submatrix of the NTT matrix M_{p,q,gamma} is nonsingular over F_p (Lemma 3.4), equivalently the additive uncertainty principle \\|supp v\\| + \\|supp Fv\\| >= q+1 holds over F_p (Thm 3.1, Lemma 3.2); a probabilistic version averaged over p; application to identity testing of sparse exponential polynomials. This is exactly the (E2) shape of the campaign -- Chebotarev descends to F_p for all but finitely many p with an ineffective exceptional set -- but at PRIME order q, where the characteristic-zero statement is Chebotarev's theorem; the prize needs 2-power order, where even the characteristic-zero statement (K1) is open. Cited from the arXiv abstract and HTML extraction; primary not read in full. [S] |
 | L.mason_abc | NOT-FOUND | 2026-08-19 | VACUOUS here -- torsion support defeats it. Arrow A of the Ritt program is priced at rank >= log3(T); arrow B is priced honestly and dies. |
 | L.prime_power_tiling | FOUND | 2026-08-20 | Newman 1977, Coven-Meyerowitz T1/T2, and Sands classify exactly this at n = p^k, by a sequence of digit choices — the same ladder shape. Flagged in R426 as a pointer the campaign has NOT connected. |
 | L.spine_b_arithmetic | FOUND | 2026-08-26 | It had none -- THE_PROOF names Lucas, Kummer, Bass, Ennola, Miller, Weber, Hensel, Pell and Kraft and cites none of them. Spine B supplies all ten entries, bibliographic data verified at source, each pinned to the section it serves. |
 | L.tao_uncertainty_chebotarev | FOUND | 2026-09-07 | Tao (Math. Res. Lett. 12 (2005), arXiv math/0308286) proves the sharp additive uncertainty principle \\|supp f\\| + \\|supp fhat\\| >= p+1 on Z/p, equivalent to Chebotarev's theorem that every minor of the DFT matrix of Z/p is invertible. So (K1) -- Chebotarev at prime-power order -- IS the additive uncertainty principle at 2-power order, where it is FALSE in general (a comb C_d has d + n/d < n+1; only Donoho-Stark's multiplicative form survives, with combs as equality cases) but holds on the fold-injective locus for every set at n = 8, 16 (exhaustive, NS1003 §50): fold-injectivity is the hypothesis that replaces primality. The proof does NOT transfer, and the reason is now precise: Frenkel's p-adic proof of Chebotarev (expand at (1 - zeta_p), read the minor's leading coefficient as a binomial product in the residue field) is NS1003 §29's ramified ladder verbatim; at prime order the residue field F_p is large enough that the product never vanishes, at 2-power order it is F_2 and the product is a parity, which §29(e) proved strictly weaker than the truth. Obstruction: the residue field, not the group. [S]: cited from the abstract; primary not read locally. |
 
-**Not read yet** — 453 mention(s) of 'vanishing sums of roots of unity', 'vanishing sums', 'vanishing_sums' across 181 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 454 mention(s) of 'vanishing sums of roots of unity', 'vanishing sums', 'vanishing_sums' across 182 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|

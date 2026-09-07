@@ -24,6 +24,7 @@
 | L.coulangeon_designs | C.sphere_packing, C.dispersion | Does Coulangeon's design machinery apply to the dispersion problem? | PARTIAL | 2026-08-17 |
 | L.cs25_crites_stewart | O.delta_star, C.entropy_census, M.lit.cs25_entropy_ceiling | What did Crites-Stewart refute, and what closed form do they put in its place? | FOUND | 2026-08-26 |
 | L.cyclic_bounds | O.e_j, C.lucas, M.lit.ht_stride_dyadic | Is a run of consecutive vanishing coefficients a known hypothesis? | PARTIAL | 2026-08-26 |
+| L.delvaux_vanbarel_fourier_prime_power | O.e_j, C.vanishing_sums, C.fold | Is there a known characterisation of nonsingular/rank-deficient submatrices of the DFT matrix of prime-power order that would settle (K1_p): rows one-per-coset of the order-p subgroup, columns an interval with one gap? | PARTIAL | 2026-09-07 |
 | L.dg25_random_words | O.delta_star, C.prime_selection, M.lit.dg25_deficit | What is the second refutation of the capacity conjecture, and how far does its mechanism reach? | FOUND | 2026-08-26 |
 | L.dvornicich_zannier | C.vanishing_sums, O.TIV, O.K_kernel | Is the ternary criterion a known problem? | FOUND | 2026-08-16 |
 | L.extreme_values_resonance | O.harith, C.almost_periodic | Do extreme-value / resonance methods reach the wall? | NOT-FOUND | 2026-08-03 |
@@ -57,7 +58,9 @@
 | L.li_wan_sieve | C.second_moment, O.family | Does the Li-Wan sieve give the sparse cancellation in the mean-one regime? | FOUND | 2026-08-17 |
 | L.list_recovery_ring | C.list_decoding | Where does 'constant list size' come from, and does any of it apply to plain RS on a smooth domain? | PARTIAL | 2026-08-26 |
 | L.lms25_local_equivalence | C.local_property | What is the probabilistic engine the 2025-26 proximity papers run on, and what is its true scope limit? | FOUND | 2026-08-26 |
+| L.loukaki_chebotarev_pq | O.e_j, C.vanishing_sums | What is known about Chebotarev-type nonvanishing of DFT minors at composite order? | FOUND | 2026-09-07 |
 | L.low_density_subset_sum | C.prime_selection, C.meet_in_the_middle, M.lit.low_density_threshold | What is the published threshold both scope rounds compare against? | FOUND | 2026-08-26 |
+| L.malavolta_rosen_ntt_uncertainty | O.e_j, C.vanishing_sums, C.prime_selection | Does the cryptographic literature prove a Chebotarev/uncertainty statement for the NTT over F_p, and at what order? | FOUND | 2026-09-07 |
 | L.mason_abc | C.vanishing_sums, O.K_kernel | Does Mason/abc bound the torsion support in the Ritt program? | NOT-FOUND | 2026-08-19 |
 | L.mmp_singularities | O.crystal, C.semistability | Do MMP / minimal-model singularities bear on the prize? | NOT-FOUND | 2026-08-16 |
 | L.padic_newton_polygon_sweep | C.total_ramification, O.Exc | Does a p-adic Newton-polygon method apply to the excess? | NOT-FOUND | 2026-07-25 |

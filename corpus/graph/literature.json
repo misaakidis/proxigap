@@ -334,6 +334,29 @@
   "summary": "It IS the BCH family's hypothesis. The hierarchy BCH < Hartmann-Tzeng < Roos < van Lint-Wilson is recorded, with HT's stride condition gcd(c,n) < delta reading 2^{v_2(c)} < delta at n = 2^b. The caveat is stated honestly: these bound a CODE's distance from its ZERO SET, not an ERROR SET.",
   "verdict": "PARTIAL"
  },
+ "L.delvaux_vanbarel_fourier_prime_power": {
+  "about": [
+   "O.e_j",
+   "C.vanishing_sums",
+   "C.fold"
+  ],
+  "as_of": "2026-09-07",
+  "found": "Delvaux-Van Barel LAA 429 (2008) 1587-1605 (abstract only).",
+  "provenance": [
+   {
+    "anchor": "## 51. THE PARAMETRIC GENERALISATIONS OF THE CORE PROBLEM",
+    "commit": "e5231acb5f28c4bbf0f70c266d5339bcb059c502",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "queries": [
+   "Delvaux Van Barel rank-deficient submatrices of Fourier matrices prime power hierarchical subdivision"
+  ],
+  "scope": "Is there a known characterisation of nonsingular/rank-deficient submatrices of the DFT matrix of prime-power order that would settle (K1_p): rows one-per-coset of the order-p subgroup, columns an interval with one gap?",
+  "summary": "S. Delvaux, M. Van Barel, Rank-deficient submatrices of Fourier matrices, Linear Algebra Appl. 429 (2008) 1587-1605: studies the MAXIMAL rank-deficient submatrices of F_{p^m} via a hierarchical subdivision into low-rank blocks, with connections to the FFT and to an uncertainty principle for finite abelian groups (abstract). The abstract states no nonsingularity criterion for one-per-coset row sets; the primary is paywalled and was not read locally, so whether their block structure implies (K1_p) is undetermined. [S]. NS1003 §51 found (K1_p) true exhaustively at 9, 27, 25, 49 and its mod-p shadow failing exactly on complements of partial cosets of the order-p subgroup -- the 'hierarchical' shape their title suggests.",
+  "verdict": "PARTIAL"
+ },
  "L.dg25_random_words": {
   "about": [
    "O.delta_star",
@@ -927,6 +950,28 @@
   "summary": "b-local profiles, Lemma 4.1, Example 4.2 (the first moment is NOT tight), Prop 4.3's min-over-subspaces fix, and s7's F_q(X) martingale. The durable scope point is the ENSEMBLE-VS-SINGLE-CODE axis, not the technical clause [GG25] s5 raised and s6 retracted.",
   "verdict": "FOUND"
  },
+ "L.loukaki_chebotarev_pq": {
+  "about": [
+   "O.e_j",
+   "C.vanishing_sums"
+  ],
+  "as_of": "2026-09-07",
+  "found": "arXiv:2412.08600, abstract.",
+  "provenance": [
+   {
+    "anchor": "## 51. THE PARAMETRIC GENERALISATIONS OF THE CORE PROBLEM",
+    "commit": "e5231acb5f28c4bbf0f70c266d5339bcb059c502",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "queries": [
+   "Loukaki Chebotarev's theorem for groups of order pq uncertainty principle principal submatrices"
+  ],
+  "scope": "What is known about Chebotarev-type nonvanishing of DFT minors at composite order?",
+  "summary": "M. Loukaki, Chebotarev's theorem for groups of order pq and an uncertainty principle, arXiv:2412.08600 (2024/2025): every PRINCIPAL submatrix of (zeta_n^{ij}) is nonsingular when n = pr, p, r distinct primes, p large with order r-1 in (Z/r)^*, with a corresponding uncertainty principle. Principal minors only, composite squarefree order; does not touch prime-power order or non-principal minors such as e_j(T). [S], abstract only.",
+  "verdict": "FOUND"
+ },
  "L.low_density_subset_sum": {
   "about": [
    "C.prime_selection",
@@ -944,6 +989,29 @@
   ],
   "scope": "What is the published threshold both scope rounds compare against?",
   "summary": "The 0.9408 low-density subset-sum threshold, which both rounds compare against and neither cites, with the two caveats it needs: average-case, and ternary density.",
+  "verdict": "FOUND"
+ },
+ "L.malavolta_rosen_ntt_uncertainty": {
+  "about": [
+   "O.e_j",
+   "C.vanishing_sums",
+   "C.prime_selection"
+  ],
+  "as_of": "2026-09-07",
+  "found": "arXiv:2606.08662, Thm 3.1, Lemma 3.2, Lemma 3.4, Thm 3.9.",
+  "provenance": [
+   {
+    "anchor": "## 51. THE PARAMETRIC GENERALISATIONS OF THE CORE PROBLEM",
+    "commit": "e5231acb5f28c4bbf0f70c266d5339bcb059c502",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "queries": [
+   "Malavolta Rosen Uncertainty Principles for the Number Theoretic Transform arXiv 2606.08662 hyperinvertibility finite field"
+  ],
+  "scope": "Does the cryptographic literature prove a Chebotarev/uncertainty statement for the NTT over F_p, and at what order?",
+  "summary": "G. Malavolta, A. Rosen, Uncertainty Principles for the Number Theoretic Transform, arXiv:2606.08662 (June 2026): for a fixed PRIME q and all but finitely many primes p = 1 mod q (an exceptional set B_q), every square submatrix of the NTT matrix M_{p,q,gamma} is nonsingular over F_p (Lemma 3.4), equivalently the additive uncertainty principle |supp v| + |supp Fv| >= q+1 holds over F_p (Thm 3.1, Lemma 3.2); a probabilistic version averaged over p; application to identity testing of sparse exponential polynomials. This is exactly the (E2) shape of the campaign -- Chebotarev descends to F_p for all but finitely many p with an ineffective exceptional set -- but at PRIME order q, where the characteristic-zero statement is Chebotarev's theorem; the prize needs 2-power order, where even the characteristic-zero statement (K1) is open. Cited from the arXiv abstract and HTML extraction; primary not read in full. [S]",
   "verdict": "FOUND"
  },
  "L.mason_abc": {
