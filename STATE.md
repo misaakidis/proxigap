@@ -6,6 +6,17 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §32 (2026-09-07) — the archimedean face; safety(2) unconditionally; §99 as one inequality.**
+Ramanujan sums give `Σ_{u∈(Z/n)^*}|σ_u(e_j(T))|² = (n/4)Σ_v(N_j(v)−N_j(v+n/2))² = (n/2)(R_j−R'_j)`, so the Galois
+mean of `|e_j|²` is the integer `R_j − R'_j` (equal-sum minus antipodal-sum pairs of `j`-subsets) and **O026 §99 is
+exactly `R_j > R'_j`**. Vanishing is dilation-stable. **safety(2) in five lines at every conductor**:
+`e_2 = 0 ⟺ e_1(T)² = e_1(2T)`, and for pair-free `T` the right side has modulus `< k` at every place while the left has
+Galois mean exactly `k`. That settles precisely the `(k,j) = (4,2)` ties §29's ramified ladder leaves — the two faces
+are complementary and together decide every pair-free coefficient at `n = 16`. Also the quadratic fold identity
+`Σ_i(−1)^i e_i e_{2j−i} = (−1)^j e_j(2T)`: the fold's records are the autocorrelation of `T`'s, and a gap descends to
+the fold at **constant** `|T|`. Harness `ns1003d`. **Next: §99 at the middle coefficients `j ≈ k/2` (the only residue
+left by ramified + archimedean + reversal + `j ≤ 3`), then (TOE), then (FB3).** The prize is not proved.
+
 **NS1003 §31 (2026-09-07) — both halves of the prize are one count, and the answer point for all four rates.**
 For a union of `μ_M`-cosets, `E_T(X) = ∏_{y∈Y}(1−(−1)^My^MX^M)`, so O026 §115(b)'s certificate
 `γ = −(−1)^Me_M(T)` equals `∓e_1(Ŷ)`, `Ŷ = Y^M ⊆ μ_{n/M}`: **the certificate is a subset sum of roots of unity and
