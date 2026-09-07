@@ -6,6 +6,29 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §47 (2026-09-07) — the parity lemma in general form, and its yield, measured.**
+§45's lemma is not about records. For **every** `x = Σ_{i<h}x_iz^i ∈ ℤ[ζ_N]`, `x\bar x` reaches `z^0` only on the
+diagonal, so `\mathrm{mean}_c|σ_c(x)|^2 = Σ_ix_i^2`, and mod `2` that is `Σ_ix_i = x \bmod 𝔭`:
+> **`\mathrm{mean}_c|σ_c(x)|^2 ≡ x \bmod (1−ζ)` — the Galois energy is odd exactly when `x` is a unit at the
+> ramified prime.**
+So **this is where §42(g)/§43(f)'s "the two faces must meet" actually happens**: §32's archimedean average and §29's
+ramified valuation are one object mod `2` — *and that is a warning*, because §29(e) already proved the mod-`2` shadow
+strictly weaker than the truth. The energy also **splits at every depth** (`R_j − R'_j = Σ_{i<D}\mathrm{mean}|C_i|^2`;
+§37 is `d = 1`), so every energy the chain names carries a parity. **Audited, all of them are automatically
+consistent** — `\mathrm{mean}|e_1|^2 = |V|`, `\mathrm{mean}|p_r|^2 = |T|` for odd `r`, the butterfly splitting, §40's
+fourth moment `E−E' ≡ |T|`, §42(d)'s symbols, and a gap's vanishing energies (which just recover §28(b)/§30). The
+lemma bites in exactly one place: **where two *different* energies are pinned equal**, i.e. §45's mechanism — now an
+engine (union-find on `\log|σ_c(e_r(V_c))|` with duality and the two-element fibres, plus the parity and unit tests),
+cross-checked against exact null-space linear algebra over `ℚ` on `1 206` profiles with **0 disagreements**. Unaided it
+rediscovers `(3,6)`, `(6,3)`, `(3,4)`, `(4,5)`, `(5,4)`, `(4,9)`, `(4,13)` — the `q ≡ 1 \bmod 4` rule *found* rather
+than assumed — and leaves the true survivors alone. **Yield, measured: at `j = 4`, over all splits, all depth-`2`
+profiles and depth `3` for `k ≤ 19`, exactly one mass dies — `k = 9`. 25 of 26 remain.** (`j = 3` kills `8`; `j = 5`
+kills `8, 9`; `j = 6, 7` kill nothing.) **So the parity lever is now fully exploited and exhausted**: any further
+interaction of the two faces must use the energy's *value*, not its residue, and the chain has only two value
+identities (`\mathrm{mean}|e_1|^2 = |V|` and §40's fourth moment). **A third — most naturally one pinning
+`\mathrm{mean}|e_2(V)|^2` — is the next thing to look for**, and §46(b) says it cannot come from a new Galois
+mechanism. Harness `ns1003o`. The prize is not proved.
+
 **NS1003 §46 (2026-09-07) — the soundness currency, and what the `2`-power Galois group allows.**
 Can the prize rest on SWIFFT-style safety? **No.** `(E0)` is an equality,
 `ε_{\mathrm{mca}}(𝒞,1−ρ−a/n) = \max_ℓ|\mathrm{Cert}_a(ℓ)|/|𝔽|` — a **count**, with no adversary and no running time

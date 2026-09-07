@@ -258,6 +258,17 @@ the count *be* the census — never the bound itself. On the algebra side, `(ℤ
 datum at `j = 4` is exactly `p_4`. Finally `ℚ(\sqrt2)` is the **unique real quadratic subfield** of every
 `ℚ(ζ_{2^m})`, so O026 §79's Pell equation is forced by the field, uniformly in the conductor.
 
+**The parity lever, exhausted (NS1003 §47).** The lemma is general: for every `x ∈ ℤ[ζ_{2^m}]`,
+`\mathrm{mean}_c|σ_c(x)|^2 = Σ_ix_i^2 ≡ x \bmod (1−ζ)` — **Parseval in the power basis is the ramified residue**, so
+the Galois energy is odd exactly when `x` is a `𝔭`-adic unit. That is where the archimedean face (§32) and the ramified
+face (§29) meet — *and only there*: it is the mod-`2` shadow, which §29(e) proved strictly weaker than the truth. The
+energy splits at every depth (`R_j − R'_j = Σ_{i<D}\mathrm{mean}|C_i|^2`), every energy the chain names is
+automatically parity-consistent, and the lemma bites only where two **different** energies are pinned equal. Automated
+(union-find on the log-moduli, cross-checked against exact `ℚ` linear algebra), that mechanism rediscovers every hand
+kill and yields exactly one mass at `j = 4`: `k = 9`. **So progress now needs a third *value* identity for the energy —
+most naturally one pinning `\mathrm{mean}|e_2(V)|^2` the way `\mathrm{mean}|e_1(V)|^2 = |V|` is pinned — and §46(b)
+says it cannot come from a new Galois mechanism.**
+
 ## 6. Status
 
 | link | status |
