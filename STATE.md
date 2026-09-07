@@ -6,6 +6,19 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §49 (2026-09-07) — the geometric dictionary.** "Is the centre of gravity balanced?" has three objects and
+three answers: the **log-landscape** `\log|P(e^{iφ})|` is balanced *exactly, for every `T`* (Jensen; Mahler measure `1`)
+and is the wrong quantity; the **point cloud** `e_1/k` is *never* balanced (Lam–Leung); the **signed wave**
+`\int Φ ∝ e_{k/2}` is balanced iff the core problem fails. The landscape is **hilly** (coset humps equal, half-system
+humps unequal by `≈ 4`); the spectrum is a **bell** (`\mathrm{mean}|e_j|^2 ≈ \binom kj`), so a lacuna is a hole in its
+middle. Moments `p_r = \widehat{μ_T}(r)`: odd `r` Galois, even `r` folds — **the fold is the second moment**; `‖p_r‖^2` is
+the antipodal imbalance of `rT`. **Total wave energy** `W = Σ_j‖e_j‖^2 = 2^k + Σ_{l≥2}2^{k−2l}(D_l−D'_l)` (the `l = 1`
+term vanishes by fold-injectivity); the coset has `W = 2`; `[M]` half-systems have `W_{\min}(k) = 4,8,14,20,32,64,128`
+for `k = 2..8` — **`W ≥ 2^{k−1}`**, tight at `k = 6,7,8`. **Lattice:** `ℤ[ζ_{2^m}]` is **cubic** under the trace form, so
+over `\barℚ` there is no culprit lattice; over `𝔽_p` it is `(C𝔭)`'s covolume-`p` relation lattice. **Ground state:**
+every Fekete minimiser contains an antipodal pair — forbidden to half-systems — but excess energy does not correlate
+with the middle coefficient. Harness `ns1003q`. The prize is not proved.
+
 **NS1003 §48 (2026-09-07) — the core problem geometrically, and the third value identity.**
 A fold-injective `T` is a **half-system** of `μ_n`: the `n/2` antipodal pairs are diameters and `T` takes at most one
 endpoint of each. On `|z| = 1`, `P(z) = ∏(z−ζ^t)` becomes `c\,e^{ikφ/2}Φ(φ)` with `Φ(φ) = ∏_t\sin\frac{φ−θ_t}2`

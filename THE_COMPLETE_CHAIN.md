@@ -281,6 +281,14 @@ factor `2` of the truth, and killing no new mass. The `L^2` recursion is **Pasca
 `(CT)`: a worst-case lower bound for `⟨e_r(V),ξ^ae_{r−1}(V)⟩`, which implies safety(`r`) by induction on `|V|` and is
 the sharpest form of the core problem the campaign has.
 
+**The geometric dictionary (NS1003 §49).** Three centres of gravity, three answers: the log-landscape `\log|P|` is
+balanced exactly and always (Jensen) — the wrong quantity; the point cloud never (Lam–Leung); the signed wave iff
+`e_{k/2} = 0`, the core problem. The landscape is hilly, the spectrum a bell, and a lacuna would be a hole in its middle.
+The fold is the second moment. The total wave energy `W = Σ_j‖e_j‖^2 = 2^k + Σ_{l≥2}2^{k−2l}(D_l−D'_l)` is `2` for the
+coset and measured `≥ 2^{k−1}` for every half-system. `ℤ[ζ_{2^m}]` is cubic under the trace form, so over `\barℚ`
+there is no culprit lattice — only `(C𝔭)`'s covolume-`p` relation lattice over `𝔽_p`. The Fekete ground state is
+forbidden to every half-system, but its excess energy is not the monovariant.
+
 ## 6. Status
 
 | link | status |
