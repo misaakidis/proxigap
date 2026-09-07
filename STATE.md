@@ -6,6 +6,15 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §34 (2026-09-07) — a gap puts the power sums on a rank-`g` recurrence.**
+If `e_{g+1} = ⋯ = e_{g+L} = 0` then Newton looks back only `g` steps, so `p_j(T) = Σ_{i≤g}α_i^j` for every `j ≤ L' = g+L`
+(the `α_i` from the truncation `Σ_{j≤g}e_jX^j = ∏(1+α_iX)`). But `p_j = e_1(jT)` has `|p_j| ≤ k` at every place while
+§32(a) pins its Galois mean at exactly `k`. So **`g ≤ 1` is impossible for pair-free `T` with `k ≥ 2`** —
+unconditional, containing `e_2 ≠ 0` and extending it to runs — and by Turán's power-sum method
+`k^{1−2/L'} ≤ g²(2eL'/g)^{2g/L'}`, i.e. `k ≲ g²`: a long gap sits only at positions `≳ √|T|`. At the prize a silent run
+cannot begin before index `544` nor end after `515 551`, so the gap is confined to the middle — exactly where §29 and
+§32 both lose their grip. Harness `ns1003f`. The prize is not proved.
+
 **NS1003 §33 (2026-09-07) — the 2-adic potential, and (FB3) reduced to `s' = 1`.**
 Collinear locators give `P_3(ζ^t) = θP_2(ζ^t)` for `t ∈ B_1`, so at the ramified prime the differences of
 `D(B,t) = Σ_{s∈B}2^{v_2(s−t)}` are constant on each block: **the blocks are equipotential sets of an ultrametric
