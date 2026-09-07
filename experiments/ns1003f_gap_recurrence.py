@@ -27,7 +27,14 @@ Let T be a set in Z/n (n = 2^m), k = |T|, and suppose the record polynomial has 
     LONG GAP AT A POSITION g MUCH BELOW sqrt(k).  By the reversal symmetry
     e_{k-j} = e_k conj(e_j) the same holds at the top.
 
-Runtime: about 3 minutes.
+(f) Nothing above needs T to be a set.  For a multiset with multiplicity function m,
+    §32(a) at j = 1 reads   mean_u |sigma_u(e_1(T))|^2 = (1/2) sum_v (m_v - m_{v+n/2})^2
+    -- the ANTIPODAL IMBALANCE E(T), equal to k - 2P for a set with P antipodal pairs.  So
+    (d) becomes E(T) <= g^2 [k (2 e L'/g)^g]^{2/L'} -> g^2: a long silent run at position g
+    forces all but about g^2 of the points of T to pair up antipodally -- the first step of
+    "periodic plus defect", with the defect bounded by the gap's position.
+
+Runtime: about 10 seconds.
 """
 from math import e as E_CONST, log
 
@@ -196,6 +203,31 @@ def main():
     print(f"   a gap cannot begin before index {gmin} -- and by the reversal symmetry")
     print(f"   e_(|T|-j) = e_(|T|) conj(e_j), cannot end after index {t_ - gmin}.")
     assert 400 < gmin < 700, gmin
+
+    # (f) the multiset form of the mean
+    import random
+    random.seed(9)
+    badf = 0
+    for n in (8, 16, 32):
+        R = ring(n)
+        e, mul, add, zeta, conj, one = R
+        for _ in range(3000):
+            T = [random.randrange(n) for _ in range(random.randint(1, 10))]
+            m = [0] * n
+            for s in T:
+                m[s] += 1
+            v = [0] * e
+            for s in T:
+                if s < e:
+                    v[s] += 1
+                else:
+                    v[s - e] -= 1
+            if mul(v, conj(v))[0] != sum((m[x] - m[(x + n // 2) % n]) ** 2
+                                         for x in range(n)) // 2:
+                badf += 1
+    print(f"\n(f) mean|e_1|^2 = antipodal imbalance (1/2)sum_v (m_v - m_(v+n/2))^2 on "
+          f"9000 random multisets: failures={badf}")
+    assert badf == 0
 
     print("\nPASS — NS1003 §34 (a),(b),(c); (d) as cited.  The prize is not proved.")
     return 0

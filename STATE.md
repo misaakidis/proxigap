@@ -13,7 +13,11 @@ If `e_{g+1} = ⋯ = e_{g+L} = 0` then Newton looks back only `g` steps, so `p_j(
 unconditional, containing `e_2 ≠ 0` and extending it to runs — and by Turán's power-sum method
 `k^{1−2/L'} ≤ g²(2eL'/g)^{2g/L'}`, i.e. `k ≲ g²`: a long gap sits only at positions `≳ √|T|`. At the prize a silent run
 cannot begin before index `544` nor end after `515 551`, so the gap is confined to the middle — exactly where §29 and
-§32 both lose their grip. Harness `ns1003f`. The prize is not proved.
+§32 both lose their grip. In multiset form the same argument bounds the **antipodal imbalance**
+`E(T) = (1/2)Σ_v(m_v−m_{v+n/2})² ≲ g²`: a long silent run makes all but `≈g²` of `T` pair up antipodally — the first
+step of periodic-plus-defect. At the prize the window where this says anything is `544 ≤ g ≲ √|T| = 718`, and **that
+narrow window is the whole of what is left of the structural half at this rung.** Harness `ns1003f`. The prize is not
+proved.
 
 **NS1003 §33 (2026-09-07) — the 2-adic potential, and (FB3) reduced to `s' = 1`.**
 Collinear locators give `P_3(ζ^t) = θP_2(ζ^t)` for `t ∈ B_1`, so at the ramified prime the differences of
