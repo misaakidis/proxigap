@@ -319,6 +319,16 @@ integral equation `e_j(V) ≠ 2e_j^{\mathrm{odd}}(V,s)`. Because the statement i
 can be essential only if it has a `p`-analogue: `⟨−1⟩×⟨3⟩`, `ℚ(\sqrt2)`, Pell, the orthogonal power basis and the
 parity-of-energy lemma have none, and O026 §79(c)'s Pell proof of safety(`3`) is a `2`-specific special case.
 
+**The section ladder (NS1003 §53) — the layer-`2` leading coefficient, identified.** The identity above expands
+exactly, `e_j(T_s) = Σ_{R⊂s}(−2)^{|R|}ζ^{ΣR}e_{j−|R|}(V∖R)`, so the `2`-adic blocks of `h` digits are graded by
+the order in the section and **rung `1` (mod `4`) is `𝔽_2`-linear in `s`**: given the shadow `e_j(V) = 2E'`, some
+section has `4 \mid e_j(T_s)` iff `E' \bmod 2 ∈ W = \mathrm{span}\{ζ^ve_{j−1}(V∖v) \bmod 2\} ⊂ 𝔽_2[ℤ/h]`, where
+`w_v = Ψ(u^v)` for the one polynomial `Ψ(Y) = Σ_{i<j}ē_i(V)Y^{j−i}`. Measured: **never** — at `n = 16` and `32`
+exhaustively and at `64` in every fold found — so `(K1)` at `n ≤ 32` is proved by two section-free rungs, and
+`4 ∤ e_j(T)` for every fold-injective `T` tested (extremal `v = 2h − 2` at the middle layer `(10,5)`). The
+"second-order Frenkel" of §5 is therefore the statement **`(R1)`: `E' ∉ W` whenever `ē_j(V) = 0`** — a
+linear-algebra statement in the group algebra, section-free, computable, and open.
+
 ## 6. Status
 
 | link | status |

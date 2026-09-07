@@ -6,6 +6,17 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §53 (2026-09-07) — the section ladder.** §52's identity expands exactly in the section,
+`e_j(T_s) = Σ_{R⊂s}(−2)^{|R|}ζ^{ΣR}e_{j−|R|}(V∖R)`: the `2`-adic blocks of `h` digits are graded by the order in `s`.
+**Rung `1` (mod `4`) is `𝔽_2`-linear**: some section has `4 \mid e_j(T_s)` iff `E' = e_j(V)/2 \bmod 2` lies in
+`W = \mathrm{span}\{ζ^ve_{j−1}(V∖v) \bmod 2\} ⊂ 𝔽_2[ℤ/h]`, with `w_v = Ψ(u^v)` for one polynomial
+`Ψ(Y) = Σ_{i<j}ē_i(V)Y^{j−i}`. **Measured: never** — `0/4` at `n = 16`, `0/564` at `n = 32` (exhaustive), `0/38` at
+`n = 64` — so **`(K1)` at `n ≤ 32` is proved by two section-free rungs** (`ē_j(V) ≠ 0` or `E' ∉ W`), and
+`(K1^+)`: `4 ∤ e_j(T)` for every fold-injective `T` holds everywhere tested (extremal `v = 2h−2` at `(10,5)`,
+`n = 32`; `2h−4` at `n = 64`). Valuation alone gives `156/564`. Odd `p`: depth `≤ 1` at `9, 25, 27, 49, 81`.
+**`(R1)`: `E' ∉ W`** is THE_COMPLETE_CHAIN §5's "layer-`2` leading coefficient", now identified, computable and
+section-free — and not proved. Harness `ns1003u`. The prize is not proved.
+
 **NS1003 §52 (2026-09-07) — the smooth-domain properties applied to the minimal core problem.** Minimal form:
 for a fold `V ⊂ [0,h)` and a section `s ∈ \{0,1\}^V`, `e_j(T_s) = Σ_{|S|=j}(−1)^{⟨s,1_S⟩}ζ^{ΣS}` is the Walsh
 coefficient of the layer wave `ζ^{ΣS}` on the cube, and `(K1)` = full Walsh support of every layer wave. The
