@@ -6,6 +6,23 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §43 (2026-09-07) — the sparsity criterion, and why sparsity cannot close the keystone.**
+Given full safety at conductor `n/2^d`, every part of the depth-`d` butterfly is fold-injective there, so in §42(b)'s
+`C_i = Σ_{r∈R_i}ξ^{⌊⟨r⟩/D⌋}∏_ce_{r_c}(V_c)` **every product indexed by the fibre `R_i` is a nonzero element of the
+domain `ℤ[ξ]`**. Hence **(SP)**: `e_j(T) = 0 ⟹ |R_i| ≠ 1` at every depth — *a singleton fibre is an outright
+contradiction, a two-element fibre is verbatim O026 §79's two-term relation*, i.e. §42(g)'s modulus rigidity handed
+over. Depth `1` has the closed form `|R| = ν + 1`, `ν = \min(j,|S|,|U|,|T|−j)`, so **`ν ≥ 3`** — which proves
+**safety(`1`), safety(`2`) and their duals with no analysis and no citation**, gives `\min(|S|,|U|) ≥ 3` for **every**
+`j` (§40(d) had it only at `j = 4`, via additive energy), and settles §41(a) as arithmetic on compositions (`ν = 3`
+splits `R` as `2+2`, both equations two-term; `ν = 4` splits `5 = 3+2`, exactly one). Maximal depth gives
+`|R_i| = 2N_j(i)` — every fibre even, the mod-`2` shadow of §36, recovering §28(b) — so the ladder inherits §29(e)'s
+ceiling. The fibre-size multiset is an **exact affine invariant**, closing the dilation-orbit direction. `[X]` And the
+criterion does **not** close the keystone: `T = \{0,…,5\} ⊂ ℤ/16`, `j = 3` has no singleton fibre at any depth or
+affine position yet `e_3 ≠ 0`, and the reach of (SP) + the two-term lever decays `100% → 96.8% → 54.8%` at
+`n = 16, 32, 64`. **§42(g)'s "(KS) is really a sparsity statement" is retracted.** What survives is the target §43(f)
+names: §42(e)'s inversion `x = −H^{−1}(R + Δe_0)` read as an *identity* in `e_1(T)` and its `D−1` character twists —
+objects the archimedean (§32(a)) and ramified (§29) faces both control. Harness `ns1003l`. The prize is not proved.
+
 **NS1003 §42 (2026-09-07) — the double butterfly: a record is a twisted-Hankel system whose symbol is the record.**
 Split `T` by residue mod `D = 2^d` at once: `E_T(X) = ∏_{c<D}E_{V_c}(ζ^cX)`, `V_c = \{(t−c)/D : t ≡ c\ (D)\}`, mass
 conserved **exactly** and every part fold-injective. Then `e_j(T) = Σ_{i<D}ζ^iC_i` over `ℤ[ξ]` and `e_j(T) = 0 ⟺` all

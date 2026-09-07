@@ -210,6 +210,22 @@ the **first branch** (conjecture (FB3): three equal-product blocks are dihedral 
 `(16,2),(16,4),(32,2),(32,4)`), and then **propagation** (NS1001 §14(e)) from block rigidity to the census bound, plus
 `(E2)`'s effectivity and `(E4)`. The prize is not proved.
 
+### Scoreboard note (NS1003 §43, 2026-09-07) — sparsity is a sufficient condition of vanishing density
+
+The butterfly equation `C_i = Σ_{r∈R_i}ξ^{⌊⟨r⟩/D⌋}∏_ce_{r_c}(V_c)` has, by induction on the conductor, **only nonzero
+terms**: every part is fold-injective one conductor down, so every admissible product is a unit multiple of a nonzero
+element of the domain `ℤ[ξ]`. Hence a **singleton fibre** contradicts `e_j(T) = 0` outright, and a **two-element
+fibre** is verbatim O026 §79's two-term relation. Depth `1` gives the closed form `|R| = \min(j,|S|,|U|,|T|−j) + 1`,
+so **safety(`1`), safety(`2`) and their duals follow with no analysis at all**, `\min(|S|,|U|) ≥ 3` holds for every `j`
+(not just `j = 4`), and §41(a)'s "the `§79` template needs a `3`-half" is arithmetic on compositions. Maximal depth is
+the mod-`2` shadow (every fibre even), recovering NS1002 §28(b). The fibre-size multiset is an exact affine invariant,
+so the dilation orbit is a closed direction. **But the criterion's reach decays with the conductor** — `100%` of
+`(T,j)` pairs at `n = 16`, `96.8%` at `n = 32`, `54.8%` at `n = 64`, with an explicit witness
+(`T = \{0,…,5\} ⊂ ℤ/16`, `j = 3`) that no depth and no affine position makes sparse. So the keystone is **not** a
+counting statement; §42(g)'s reading is retracted, and what is left is the fibre-`≥ 3` regime, where only the
+cancellation faces (§29 ramified, §32 archimedean) can work — on §42(e)'s inversion read as an identity. The prize is
+not proved.
+
 ### Scoreboard note (NS1003 §§37–42, 2026-09-07) — safety(`j`) is a termination problem, not an existence problem
 
 The smooth domain's own recursion is the **radix-`2^d` split**, not the squaring fold: `E_T(X) = ∏_{c<2^d}E_{V_c}(ζ^cX)`

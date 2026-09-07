@@ -221,6 +221,20 @@ keystone `(KS)`** is that the `σ_3`-semilinear system pins `N_V = e_1(V)\overli
 `\mathrm{mean}_cσ_c(N_V) = |V|` collapses that part; the weaker "constant modulus" form of the lever is **false**
 (`V = \{0,1\} ⊂ ℤ/4`).
 
+**The sparsity criterion, and its ceiling (NS1003 §43).** Because every part is fold-injective one conductor down,
+induction gives that **every term of every `C_i` is nonzero** — so `e_j(T) = 0` forces every fibre
+`R_i = \{r : Σ_cr_c = j,\ r_c ≤ |V_c|,\ ⟨r⟩ ≡ i\}` to have `|R_i| ≠ 1`, at every depth. *A singleton fibre kills
+outright; a two-element fibre is verbatim O026 §79's two-term relation, i.e. exactly the modulus rigidity `(KS)` asks
+for.* At depth `1` this is a closed form, `|R| = ν + 1` with `ν = \min(j,|S|,|U|,|T|−j)`, so `ν ≥ 3` — which proves
+**safety(`1`), safety(`2`) and their duals with no analysis and no citation**, upgrades §40(d)'s `\min(|S|,|U|) ≥ 3`
+from `j = 4` to every `j`, and settles §41(a) (`ν = 3` makes both equations two-term; `ν = 4` exactly one). At maximal
+depth `|R_i| = 2N_j(i)`, the mod-`2` shadow, recovering `\binom kj` even. The fibre-size multiset is an exact **affine
+invariant**, so the dilation orbit is a closed direction. `[X]` **But sparsity is not the keystone**: its reach decays
+with the conductor (`100%`, `96.8%`, `54.8%` at `n = 16, 32, 64`; witness `\{0,…,5\} ⊂ ℤ/16`, `j = 3`, sparse at no
+depth and in no affine position). What remains is the fibre-`≥ 3` regime, and the only structure that survives there is
+§42(e)'s inversion **read as an identity**: `e_{j−1}(V_c)` expressed through `e_1(T)` and its `D−1` character twists,
+which §32(a) and §29 both control.
+
 ## 6. Status
 
 | link | status |
@@ -232,7 +246,7 @@ keystone `(KS)`** is that the `σ_3`-semilinear system pins `N_V = e_1(V)\overli
 | block rigidity, affine branch | **proved at the prize** (NS1002 §24) |
 | block rigidity, first branch | reduced to `s' ≠ 1` (NS1003 §33) |
 | gap localisation, imbalance bound, extremal coset case | **proved** (NS1003 §§34–35) |
-| **`(K1)`** O026 §99 at the middle coefficients — reduced to **`(K1′)`**, the butterfly non-cancellation lemma (NS1003 §37); closed at `j ≤ 3` (§39), reduced to 26 masses at `j = 4` (§40–41), and by §42 the depth-`d` system is **invertible**, so what is left is the descent's monovariant `(KS)` | **open** |
+| **`(K1)`** O026 §99 at the middle coefficients — reduced to **`(K1′)`**, the butterfly non-cancellation lemma (NS1003 §37); closed at `j ≤ 3` (§39), reduced to 26 masses at `j = 4` (§40–41), and by §42 the depth-`d` system is **invertible**, so what is left is the descent's monovariant `(KS)`; §43 closes every fibre of size `1`, hands every fibre of size `2` to §79's two-term shape, and proves safety(`1`),(`2`) outright, but its reach decays with the conductor | **open** |
 | **`(K2)`** dissociativity of `μ_{n/M}` in `𝔽_p` | **open** |
 | propagation (NS1001 §14(b),(e)) | untouched |
 
