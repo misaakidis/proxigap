@@ -13,8 +13,9 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 bookkeeping, the depth `⌈log₂a⌉` reproves the staircase from the product structure, and `2^jL_j = L` is conserved.
 The conjecture's sharp shape `|D| + q = M − 1 − L` is exhaustive over all subsets at `n = 8, 16`; the base is O026
 §99 and the quantitative base is (TOE) (verified; its unrestricted form refuted). **§28 proves part of §99**:
-`e_j(T) = 0 ⟹ 2 | e_j(2T)` at conductor `n/2` ⟹ **`binom(|T|,j)` is even**, so `e_j(T) ≠ 0` whenever `binom(k,j)`
-is odd — every multiset, no fold-injectivity, sharp at `T = μ_n`, first infinite family `k = 2^a−1`. Harnesses
+`e_j(T) = 0 ⟺ N_j(v) = N_j(v+n/2)`, so every residue class of `j`-subset sums mod any `d | n/2` is hit an even number
+of times; `d = 1` gives **`binom(|T|,j)` even**, so `e_j(T) ≠ 0` whenever `binom(k,j)` is odd — every multiset, no
+fold-injectivity, uniform in the conductor, sharp at `T = μ_n`, first infinite family `k = 2^a−1`. Harnesses
 `ns1002g`, `ns1002h`. The prize is not proved.
 
 **NS1002 §24 (2026-09-06) — BLOCK RIGIDITY IN THE AFFINE BRANCH IS PROVED AT THE PRIZE.** The Galois dilation `σ_a`
