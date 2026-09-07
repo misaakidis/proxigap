@@ -6,6 +6,30 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §44 (2026-09-07) — the hash literature: what exists, and what actually transfers.**
+A hash on **literally our ring** exists and is well studied — **SWIFFT**, the radix-2 FFT over
+`ℤ_p[x]/(x^n+1)` with `p ≡ 1 \bmod 2n`, the *same* smooth-domain condition FRI imposes as `n \mid p−1`
+— but its safety theorem is a worst-case-to-average-case **hardness** reduction (collisions as hard as
+`SVP`/`SIVP`/`GDD` on ideal lattices) and the map compresses, so collisions exist by counting. Direction
+wrong; `K.lattice.the_sis_regime_is_inverted` and `HINTS_FOR_THE_PROVER.md`'s "Ring-SIS hardness — wrong
+tool" now confirmed against the primary abstracts. Same for VSH (also a reduction; its "smooth" means
+smooth *integers*). The one crypto line whose theorems are **unconditional non-vanishing** is
+Lyubashevsky–Seiler EUROCRYPT 2018 (+ Attema–Cramer–Xing): every nonzero small-coefficient polynomial in
+`ℤ_p[x]/(Φ_m)` is invertible. Two things transfer — its **part criterion** ("if any part is invertible in
+the smaller fully-splitting ring the element is invertible in the larger") is *verbatim* §42(b)'s
+`e_j(T) = 0 ⟺` every `C_i = 0`, derived independently here; and its **method** is a `λ_1` lower bound on
+an explicit lattice, the register `(C𝔭)` already sits in. Its size hypothesis does not transfer. **The
+literature that proves our conclusion is not cryptography** but the difference-set / **field-descent**
+school (Turyn 1965; Schmidt JAMS 1999, LNM 1797; Leung–Schmidt 2012), already stubbed with its gap named:
+*field descent needs a norm hypothesis `A\bar A = n`; we have a support hypothesis.* **§43 manufactures
+it**: a two-element fibre gives `A = −ξ^δB`, hence `A\bar A = B\bar B` at every embedding. That reading
+explains the campaign's own stopping point — when `B` is a unit (a `p`-point half has `e_p = ∏ζ^t`, a root
+of unity) Kronecker plus the mean identity close it, which is exactly O026 §79 (`j = 3`) and §41(c)
+(`(3,6)`); when `\min(p,q) ≥ 4` no factor is a unit, and **that is precisely field descent's own regime**.
+Reach of the bridge (§43(e)): `100% / 96.8% / 54.8%` at `n = 16/32/64` — the right tool where it fires, not
+a route to the general theorem. Digest only, primaries not read: `refs/lit/hash_safety_on_the_smooth_domain.txt`
+and the updated Turyn/Schmidt stub. Nothing new is proved. The prize is not proved.
+
 **NS1003 §43 (2026-09-07) — the sparsity criterion, and why sparsity cannot close the keystone.**
 Given full safety at conductor `n/2^d`, every part of the depth-`d` butterfly is fold-injective there, so in §42(b)'s
 `C_i = Σ_{r∈R_i}ξ^{⌊⟨r⟩/D⌋}∏_ce_{r_c}(V_c)` **every product indexed by the fibre `R_i` is a nonzero element of the

@@ -675,6 +675,31 @@
   "summary": "No: Guruswami-Vardy CONSTRUCTS its own evaluation set from the 3DM instance over F_{2^{3t}}, so it says nothing about a fixed 2-power coset of a prime field. And Cheng-Wan's g-hat window is this corpus's window, named in 2004.",
   "verdict": "FOUND"
  },
+ "L.hash_safety_smooth_domain": {
+  "about": [
+   "O.e_j",
+   "C.vanishing_sums",
+   "O.TIV",
+   "C.fold"
+  ],
+  "as_of": "2026-09-07",
+  "found": "SWIFFT [LMPR08] FSE 2008; VSH [CLS06] EUROCRYPT 2006; Lyubashevsky-Seiler [LS18] EUROCRYPT 2018 (1) 204-224, ePrint 2017/523; Attema-Cramer-Xing [ACX21] Math. Cryptology 1(1) 45-70, ePrint 2019/1200; plus the previously stubbed Turyn / Schmidt / Leung-Schmidt school.",
+  "provenance": [
+   {
+    "commit": "9b7dcb1",
+    "date": "2026-09-07",
+    "file": "refs/lit/hash_safety_on_the_smooth_domain.txt"
+   }
+  ],
+  "queries": [
+   "SWIFFT hash FFT ring Z_p[x]/(x^n+1) collision resistance worst-case ideal lattice reduction",
+   "Lyubashevsky Seiler short invertible elements partially splitting cyclotomic rings Eurocrypt 2018",
+   "Bernhard Schmidt cyclotomic integers finite geometry field descent absolute value difference sets"
+  ],
+  "scope": "Is there a cryptographic paper proving the SAFETY (non-existence of a vanishing record / of collisions) of a hash function on the 2-power smooth domain, i.e. on Z[x]/(x^h+1), and what transfers?",
+  "summary": "A hash on literally our ring exists -- SWIFFT [LMPR08], the radix-2 FFT over Z_p[x]/(x^n+1) with q = 1 mod 2n, the SAME smooth-domain condition FRI needs -- but its safety theorem is a worst-case-to-average-case HARDNESS reduction and the map compresses, so collisions exist by counting: direction wrong, confirming K.lattice.the_sis_regime_is_inverted against the primary abstracts (same verdict for VSH [CLS06], also a reduction, whose 'smooth' means smooth integers). The one crypto line whose theorems are unconditional non-vanishing is the short-invertible-element line, [LS18] Lyubashevsky-Seiler EUROCRYPT 2018 and [ACX21] Attema-Cramer-Xing: every nonzero small-coefficient polynomial in Z_p[x]/(Phi_m) is invertible. Two things transfer -- its PART CRITERION ('if any part is invertible in the smaller fully-splitting ring then the element is invertible in the larger') is verbatim NS1003 s42(b)'s 'e_j(T) = 0 iff every C_i = 0', derived independently here; and its METHOD is a lambda_1 lower bound on an explicit lattice, the register (C_p) and K.lattice.prize_is_certified_absence already sit in. What does NOT transfer is the size hypothesis: e_j is a signed subset-sum count, short in no sense, and the characteristic-zero statement has no modulus. The literature that proves our CONCLUSION is not cryptography but the difference-set / field-descent school (Turyn 1965; Schmidt JAMS 1999 and LNM 1797; Leung-Schmidt 2012), already stubbed, whose named gap was 'field descent needs a norm hypothesis A Abar = n; we have a support hypothesis (pair-freeness)'. NS1003 s43 manufactures it: a fibre of size two gives A = -xi^delta B, hence A Abar = B Bbar at every embedding. That also explains the stopping point -- when B is a unit (a p-point half has e_p = prod zeta^t, a root of unity) Kronecker plus the mean identity close it, which is exactly O026 s79 (j = 3) and NS1003 s41(c) (the split (3,6)); when min(p,q) >= 4 no factor is a unit, and that is precisely field descent's own regime. Measured reach of the bridge (s43(e)): 100% / 96.8% / 54.8% of (T,j) pairs at n = 16 / 32 / 64 -- the right tool where it fires, not a route to the general theorem. DIGEST ONLY: primaries not read locally, and [LS18]'s coefficient inequality is deliberately not transcribed.",
+  "verdict": "MIXED"
+ },
  "L.hlp24_circle_starks": {
   "about": [
    "O.domain",

@@ -1,0 +1,95 @@
+================================================================================
+HASH SAFETY ON THE SMOOTH DOMAIN — is there a cryptographic proof we can lift?
+[LMPR08] Lyubashevsky, Micciancio, Peikert, Rosen — SWIFFT: A MODEST PROPOSAL
+         FOR FFT HASHING.  FSE 2008.
+[LS18]   Lyubashevsky, Seiler — SHORT, INVERTIBLE ELEMENTS IN PARTIALLY SPLITTING
+         CYCLOTOMIC RINGS AND APPLICATIONS TO LATTICE-BASED ZERO-KNOWLEDGE
+         PROOFS.  EUROCRYPT 2018 (1) 204-224; ePrint 2017/523.
+[ACX21]  Attema, Cramer, Xing — A NOTE ON SHORT INVERTIBLE RING ELEMENTS (and
+         applications to cyclotomic and trinomial number fields).
+         Mathematical Cryptology 1(1) 45-70; ePrint 2019/1200.
+[CLS06]  Contini, Lenstra, Shparlinski — VSH, AN EFFICIENT AND PROVABLE
+         COLLISION-RESISTANT HASH FUNCTION.  EUROCRYPT 2006.
+================================================================================
+*** DIGEST FROM SEARCH-RESULT ABSTRACTS AND PUBLISHER PAGES (2026-09-07).
+PRIMARY PDFs NOT READ LOCALLY.  [LS18]'s exact coefficient bound is NOT
+transcribed here because the abstract page does not state it -- fetch the PDF
+before quoting any inequality.  Mark every statement below [S] when cited. ***
+
+QUESTION  Does cryptography contain a proved SAFETY theorem for a hash function
+          on our object -- the 2-power smooth domain / the ring Z[x]/(x^h + 1)?
+
+--------------------------------------------------------------------------------
+1.  YES, THE HASH EXISTS, AND IT IS ON LITERALLY OUR RING.
+--------------------------------------------------------------------------------
+[LMPR08] SWIFFT is a compression function built from the radix-2 FFT over
+Z_p[x]/(x^n + 1), n a power of two, p chosen so the transform exists -- i.e.
+q = 1 mod 2n.  That is the SAME condition FRI imposes (n | p-1); the corpus
+already banks the coincidence as B.coding_lattice.same_condition, and the ring as
+B.coding_lattice.tiv_is_ringsis.  Its butterfly IS the campaign's depth-d
+butterfly (NS1003 §37, §42): the NTT levels are the depths.
+
+BUT THE SAFETY THEOREM IS THE WRONG DIRECTION.  SWIFFT's security statement is a
+worst-case-to-average-case reduction: finding collisions on average is at least
+as hard as SVP/SIVP/GDD on ideal lattices over Z[a]/(a^n + 1), for approximation
+factors nearly linear in the dimension.  It asserts HARDNESS OF FINDING, not
+NON-EXISTENCE.  And the map compresses, so collisions must exist -- the corpus's
+K.lattice.the_sis_regime_is_inverted, and HINTS_FOR_THE_PROVER.md's "Ring-SIS
+hardness | wrong tool".  Nothing in the SIS/lattice-hash literature proves a
+statement of our kind.  Same remark for [CLS06] VSH: provable collision
+resistance, but again a reduction (to VSSR), and its "smooth" means smooth
+INTEGERS, not a 2-power multiplicative subgroup.  Do not chase the name.
+
+--------------------------------------------------------------------------------
+2.  THE ONE CRYPTO LINE WHOSE THEOREMS ARE THE RIGHT SHAPE.
+--------------------------------------------------------------------------------
+[LS18] proves, UNCONDITIONALLY, that every nonzero polynomial with small
+coefficients in Z_p[x]/(Phi_m(x)) is invertible, "small" depending on p and on
+the number of irreducible factors of Phi_m mod p.  That is a genuine
+non-vanishing theorem: no short element hits a zero of the NTT.  Two things
+transfer, and one does not.
+
+  TRANSFERS (a) THE PART CRITERION.  [ACX21]'s description of [LS18]: in a
+  partially-splitting ring an element is written as a sum of polynomials over
+  smaller, fully-splitting rings, and IF ANY PART IS INVERTIBLE IN THE SMALLER
+  RING THEN THE ELEMENT IS INVERTIBLE IN THE LARGER.  That is verbatim NS1003
+  §42(b): e_j(T) = sum_i zeta^i C_i over Z[xi], and e_j(T) = 0 iff EVERY C_i = 0.
+  The campaign derived it independently; the literature has the same device.
+
+  TRANSFERS (b) THE METHOD.  [LS18] constructs an explicit lattice and derives
+  the invertibility condition from a LOWER BOUND ON lambda_1 of that lattice.
+  That is exactly the register the campaign's (C_p) sits in
+  (K.lattice.prize_is_certified_absence: certify absence, four registers).  So
+  the campaign's "certify absence" framing has a published precedent that
+  succeeds -- at its own parameters.
+
+  DOES NOT TRANSFER: the quantitative hypothesis.  [LS18] needs the element to
+  be SHORT relative to p.  Our e_j(T) is a signed subset-sum count of size up to
+  binom(k, j) -- not short in any sense, and there is no modulus p in the
+  characteristic-zero statement at all.  The degree-and-norm form of the same
+  idea is what the campaign already has as NS1003 §38(c) (span criterion) and
+  §43 (sparsity); those are the honest analogues, and §43(e) measures their
+  reach decaying with the conductor.
+
+--------------------------------------------------------------------------------
+3.  THE LITERATURE THAT ACTUALLY PROVES OUR SHAPE IS NOT CRYPTOGRAPHY.
+--------------------------------------------------------------------------------
+It is the difference-set / finite-geometry school -- Turyn 1965, Schmidt JAMS
+1999 and LNM 1797 (2002), Leung-Schmidt 2012 -- which proves NON-EXISTENCE of
+cyclotomic integers of prescribed absolute value in Z[zeta_{2^k}].  Already
+stubbed at refs/lit/turyn1965_schmidt1999_school_stubs.txt with the gap named:
+FIELD DESCENT NEEDS A NORM HYPOTHESIS (A Abar = n); WE HAVE A SUPPORT HYPOTHESIS
+(pair-freeness).  See that stub for the bridge NS1003 §43 supplies.
+
+--------------------------------------------------------------------------------
+4.  ONE-LINE ANSWER FOR THE PAPER.
+--------------------------------------------------------------------------------
+"A hash function on this ring exists and is well studied (SWIFFT), but its
+safety theorem is a worst-case-to-average-case hardness reduction, and its map
+compresses, so collisions exist by counting.  The statement this programme needs
+-- unconditional non-existence of a zero of e_j on the fold-injective locus --
+has no counterpart in the hash literature; its nearest published relatives are
+[LS18]'s short-invertible-element theorems, which share the part criterion and
+the certify-absence method but not the size regime, and the difference-set
+school's field descent, which shares the conclusion but needs a norm hypothesis
+we do not have."

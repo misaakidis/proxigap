@@ -43,6 +43,7 @@
 | L.hab22_fri_chain | C.fold, C.fiat_shamir, O.eps_mca | How does a correlated-agreement theorem become a deployed security number? | FOUND | 2026-08-26 |
 | L.hab25_mca_johnson | O.eps_mca, C.correlated_agreement, M.lit.hab25_list_bound | What is the incumbent result for MCA on the exact code the prize names? | FOUND | 2026-08-26 |
 | L.hardness_of_decoding_rs | O.domain, O.code | Does the NP-hardness of RS decoding apply to a fixed 2-power coset of a prime field? | FOUND | 2026-08-26 |
+| L.hash_safety_smooth_domain | O.e_j, C.vanishing_sums, O.TIV, C.fold | Is there a cryptographic paper proving the SAFETY (non-existence of a vanishing record / of collisions) of a hash function on the 2-power smooth domain, i.e. on Z[x]/(x^h+1), and what transfers? | MIXED | 2026-09-07 |
 | L.hlp24_circle_starks | O.domain, C.correlated_agreement | Does correlated agreement transfer to circle codes, and at what cost? | FOUND | 2026-08-26 |
 | L.information_theory_capacity | C.list_decoding, C.entropy_census | What is the right information-theoretic frame for the capacity question, and is Shannon the right citation? | FOUND | 2026-08-26 |
 | L.jlr26_withdrawn | C.retraction_ledger, O.eps_mca | Is [JLR26] citable? | NOT-FOUND | 2026-08-26 |
