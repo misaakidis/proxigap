@@ -6,12 +6,20 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §58 (2026-09-07) — the exact growth law of the worst family.** Split `e_j = P + ζQ` (even/odd coefficient
+indices), `v(e_j) = \min(vP, vζQ)`; self-similarity `T_h = 2T_{h/2} ⊔ (2[0,h/2)+1)` gives `e_j(T_h) = Σ_lζ^{l^2}[h/2,l]_ξ e_{j−l}(T_{h/2})`.
+Measured: `v(ζQ_j) = h + 2^{v_2(j+1)+1} − 6 (+h/2 \text{ at the middle})` for every odd layer, `v(P_{\rm mid}) = h/2 + 2M(h/2)`;
+hence **`M(h) = \min(h/2 + 2M(h/2), 5h/2 − 6)`: `M = 2, 8, 24, 64, 154, 314, 634, 1274` at `h = 4..512`, `M(h) = 5h/2 − 6`
+for `h ≥ 64` — the depth saturates at `2`** (`[X]` §57's "unbounded" corrected). Exact `O(h^3)` evaluation via
+Gaussian-binomial units. Remaining symbolic step: the `Q`-law's `2^{b+1}−4`-digit finite-difference cancellation.
+Whether any fold-injective set reaches depth `3` is open. Harness `ns1003z`. The prize is not proved.
+
 **NS1003 §57 (2026-09-07) — the ground state, the twisted product, and the refutation of `(K1^+)`.** `e_l([0,h)) =
 ζ^{l(l−1)/2}\binom hl_ζ` with **`v = h − 2^{v_2 l}`** (Kummer-type identity), `E_H(X)E_H(−X) = 1 − X^n`; every fold-injective
 `T` is `E_H·E_s(−X)/(E_WE_s)`, the deep regime a tie among ground-state terms (`n = 16` by hand). **`(K1^+)` is false at
 `n = 64`**: `[0,32)∖\{0,16\}`, `j = 15`, `e_{15} ≠ 0`, all coefficients `≡ 0 \bmod 4`; the family `[0,h)∖\{0,h/2\}`,
-`j = h/2−1`, has `v/h = 0.5, 1, 1.5, 2, 2.4` at `n = 8..128` — the section ladder's depth is unbounded, no fixed number
-of `2`-adic layers proves `(K1)`. Retractions in place; identities and `n ≤ 32` theorems stand. Harness `ns1003y`.
+`j = h/2−1`, has `v/h = 0.5, 1, 1.5, 2, 2.4` at `n = 8..128` — `[X]` §58: the depth saturates at `2` (`M(h) = 5h/2 − 6`,
+`h ≥ 64`), not unbounded. Retractions in place; identities and `n ≤ 32` theorems stand. Harness `ns1003y`.
 The prize is not proved.
 
 **`[X]` (NS1003 §57, 2026-09-07):** the conjecture `(K1^+)` — `4 ∤ e_j(T)` for every fold-injective `T` — asserted as "holds everywhere tested" in §§53–56 below, **is false at `n = 64`**: `T = [0,32)∖\{0,16\}`, `j = 15`, has `e_{15}(T) ≠ 0` with every coefficient `≡ 0 \bmod 4`; the family `[0,h)∖\{0,h/2\}`, `j = h/2−1`, has `v/h = 0.5, 1, 1.5, 2, 2.4` at `n = 8..128`. The identities of §§53–56 stand; the `n ≤ 32` theorems stand; the claim that rung `1` is the last rung does not.

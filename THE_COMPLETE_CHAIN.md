@@ -366,8 +366,15 @@ full group algebra for some pairs at `n = 32` (no coarse-level argument), and th
 index — and every fold-injective `T` is `E_H` twisted at its defect: `E_T = E_H·E_s(−X)/(E_WE_s)`. The deep regime
 is a tie among ground-state terms. The worst sets are the ground state minus one coset of the order-`2` subgroup at
 the middle layer: `T_h = [0,h)∖\{0,h/2\}`, `j = h/2−1`, with `v/h = 0.5, 1, 1.5, 2, 2.4` at `n = 8..128` — `4 \mid e_{15}`
-at `n = 64` — so **the depth of the `2`-adic tower is unbounded and `(K1)` needs a global argument**, not a
-layer-by-layer certificate. `(K1)` is open beyond `n = 32`.
+at `n = 64` — `[X]` NS1003 §58: the exact law is `M(h) = \min(h/2 + 2M(h/2), 5h/2 − 6)`, so `M(h) = 5h/2 − 6` for
+`h ≥ 64` and **the depth of this family saturates at `2`** (`≡ 0 \bmod 4`, `≢ 0 \bmod 8`); rung `2` is reached, rung `3`
+is not, and whether any fold-injective set reaches rung `3` is open. `(K1)` is open beyond `n = 32`.
+
+**The exact growth law (NS1003 §58).** Splitting `e_j = P + ζQ` along `ℤ[ζ] = ℤ[ξ] ⊕ ζℤ[ξ]` and using the family's
+self-similarity `T_h = 2T_{h/2} ⊔ (2[0,h/2)+1)`: `v(ζQ_j) = h + 2^{v_2(j+1)+1} − 6` (`+h/2` at the middle) on every
+odd layer, `v(P_{\rm mid}) = h/2 + 2M(h/2)`, hence `M(h) = \min(h/2 + 2M(h/2), 5h/2 − 6)` — `2, 8, 24, 64, 154, 314,
+634, 1274` at `h = 4..512`, `5h/2 − 6` from `h = 64` on. The remaining symbolic step is the `Q`-law's
+`2^{b+1} − 4`-digit cancellation, a `2`-adic finite-difference identity among Gaussian binomials.
 
 ## 6. Status
 
