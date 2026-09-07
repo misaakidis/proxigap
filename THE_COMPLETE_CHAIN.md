@@ -329,6 +329,19 @@ exhaustively and at `64` in every fold found — so `(K1)` at `n ≤ 32` is prov
 "second-order Frenkel" of §5 is therefore the statement **`(R1)`: `E' ∉ W` whenever `ē_j(V) = 0`** — a
 linear-algebra statement in the group algebra, section-free, computable, and open.
 
+**The Frobenius tower (NS1003 §54).** For the integer lift `T̃ ⊂ [0,n)` of `T`, exactly
+`e_j^{(n)}(T) = e_j^{(2n)}(T̃)^2 + 2(−1)^jΣ_{i<j}(−1)^ie_i^{(2n)}(T̃)e_{2j−i}^{(2n)}(T̃)`, so the second `2`-adic layer
+at conductor `n` is the first layer at conductor `2n` of the same integer set, and the ramified digit line is the
+periodicity filtration of the tower, made exact. **Digit formula:** `ē_j(T̃) = Σ_md_mz^m` with
+`d_m = \#\{S ⊂ T̃ : |S| = j, m ⊆_{\rm bits} ΣS\} \bmod 2`; **shallow valuation law:** `v(e_j(T)) = \min\{m : d_m = 1\}`
+whenever it is `< h` — the closed form of §5's "first face", subsuming §28(b) and §29. With `ε = u^h`,
+**`4 \mid e_j(T) ⟺ ē_j(T̃) = νw` and `(1+ν)w^2 = Σ_{i<j}ē_i(T̃)ē_{2j−i}(T̃)` in `𝔽_2[ℤ/n]`** — the "second-order
+Frenkel" is a finite combinatorial statement in Lucas digits (the carry law), with no cyclotomic arithmetic; and the
+section enters it only through its power sums `p_l(s)`, i.e. through `p_1(s)` under Frobenius and Galois. The lemma
+`D(R) = F_j^{\rm os}F_j^{\rm es}` makes the carry law one equation, and in counts of the integer lift it reads
+**`4 \mid e_j(T) ⟺ N_j(m) ≡ N_j(m+h) ≡ R_{2m−h} \pmod 2` for all `m`**. `(R1)` is the statement that a fold-injective
+`T` never satisfies it. Open.
+
 ## 6. Status
 
 | link | status |

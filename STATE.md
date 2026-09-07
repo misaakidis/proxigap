@@ -6,6 +6,20 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §54 (2026-09-07) — the Frobenius tower.** For the integer lift `T̃ ⊂ [0,n)` of a fold-injective `T`, exactly
+`e_j^{(n)}(T) = e_j^{(2n)}(T̃)^2 + 2(−1)^jΣ_{i<j}(−1)^ie_i^{(2n)}(T̃)e_{2j−i}^{(2n)}(T̃)`: **the second `2`-adic layer at
+conductor `n` is the first layer at conductor `2n`** of the same integer set, and the `r`-th layer is the wrapping
+data at `2^{r−1}n`. **Digit formula** `ē_j(T̃) = Σ d_mz^m`, `d_m = \#\{S : m ⊆_{\rm bits} ΣS\} \bmod 2`, and the
+**shallow valuation law** `v(e_j(T)) = \min\{m : d_m = 1\}` whenever `< h` (proved; §29's ladder in closed form;
+`0` failures on `40 000` pairs). With `ε = (1−ζ_{2n})^n/2 ≡ u^h`, **`4 \mid e_j(T) ⟺ ē_j(T̃) = νw` and
+`(1+ν)w^2 = Σ_{i<j}ē_iē_{2j−i}` in `𝔽_2[ℤ/n]`** — `(K1^+)` is a finite statement in Lucas digits (the carry law), no
+cyclotomic arithmetic, `0` disagreements. `ν`-ladder `Ē_{T̃} = Ē_V + νĒ_{V∖s}Ē_s^{\rm odd}` and **Newton form**
+`G_i(s) = Σ_l ē_{i−l}(V)p_l(s)`: the section enters only through `p_1(s) = ē_1(s)` under Frobenius and Galois.
+**Lemma:** `D(R) = F_j^{\rm os}F_j^{\rm es}` (`D = u\,d/du`), so `R` is a Frobenius image throughout the deep regime and
+the carry law is one equation — **in counts, `4 \mid e_j(T) ⟺ N_j(m) ≡ N_j(m+h) ≡ R_{2m−h} \pmod 2` for all `m`**,
+`R_l` the split `2j`-subset-sum parities of the integer lift. `(R1)` = this never happens: open. Harness `ns1003v`.
+The prize is not proved.
+
 **NS1003 §53 (2026-09-07) — the section ladder.** §52's identity expands exactly in the section,
 `e_j(T_s) = Σ_{R⊂s}(−2)^{|R|}ζ^{ΣR}e_{j−|R|}(V∖R)`: the `2`-adic blocks of `h` digits are graded by the order in `s`.
 **Rung `1` (mod `4`) is `𝔽_2`-linear**: some section has `4 \mid e_j(T_s)` iff `E' = e_j(V)/2 \bmod 2` lies in
