@@ -185,6 +185,14 @@ So `(K1)` is now **one convolution lemma from an induction on the conductor**:
 
 Base cases `m ≤ 2` and `S = ∅` or `U = ∅` are immediate. `(K1′) ⟹ (K1)`.
 
+**`(K1′)` in its final form (NS1003 §38).** A fold-injective `T` *is* a ternary vector `ε ∈ \{0,±1\}^{n/2}`, with
+`E_T(X) = ∏_c(1+ε_cζ^cX)` — the same object the attack's census counts. Lifting `ζ` to a variable,
+`e_j(T) = 0 ⟺ (z^{n/2}+1) \mid \tilde E_j(z)`, `\tilde E_j` the signed subset-sum polynomial; its extreme coefficients
+are `±1`, so **span `< n/2` forces `e_j ≠ 0`** and `e_1 ≠ 0` follows in one line. The butterfly reads
+`\tilde E^ε_j(z) = Σ_r z^r\tilde E^α_{j−r}(z^2)\tilde E^β_r(z^2)`, and since `ℤ[Y]/(Φ_N) = ℤ[ξ]` is a **domain**,
+`(K1′)` says a `⌊j/2⌋+1`-term `ℤ[ξ]`-combination of nonzero products does not vanish. Single-term cases are free, giving
+`j ≤ 2` and `\min(a,b) ≤ 1` outright; **`j = 3` is the first two-term case** — exactly where the literature stops.
+
 ## 6. Status
 
 | link | status |
