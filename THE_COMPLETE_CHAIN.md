@@ -163,6 +163,28 @@ layer-`2` leading coefficient.
 
 ---
 
+## 5½. The smooth domain's own recursion (NS1003 §37)
+
+The one structural property of a smooth domain the campaign had not used is the **radix-2 split**, as opposed to the
+squaring fold. Split `T` by parity and set `S := T_e/2`, `U := (T_o−1)/2 ⊂ ℤ/(n/2)`. Then
+
+> **`E_T(X) = E_S(X)\,E_U(ζX)`**  (the Cooley–Tukey butterfly at the level of record polynomials), and
+> **`T` is fold-injective at `n` `⟺` `S` and `U` are fold-injective at `n/2`.**
+
+The second line is the point: the campaign's descent `T ↦ 2T` does **not** preserve fold-injectivity, which is exactly
+why the induction for `(K1)` never closed; the parity split does. It gives, one conductor down,
+
+- `ℤ[ζ_n] = ℤ[ξ] ⊕ ζℤ[ξ]`, so `e_j(T) = P + ζQ` and **`e_j(T) = 0 ⟺ P = Q = 0`**, with relative norm the anisotropic
+  form `P^2 − ξQ^2` (`ξ` is not a square in `ℚ(ξ)`);
+- **additive energy:** `R_j − R'_j = M(P) + M(Q)`, every cross term carrying a Ramanujan sum `c_n(\text{odd}) = 0`.
+
+So `(K1)` is now **one convolution lemma from an induction on the conductor**:
+
+> **(K1′) butterfly non-cancellation.** *`S, U ⊂ ℤ/2^{m−1}` fold-injective with every record nonzero `⟹` for every `j`,
+> `P` and `Q` are not both zero.*
+
+Base cases `m ≤ 2` and `S = ∅` or `U = ∅` are immediate. `(K1′) ⟹ (K1)`.
+
 ## 6. Status
 
 | link | status |
@@ -174,7 +196,7 @@ layer-`2` leading coefficient.
 | block rigidity, affine branch | **proved at the prize** (NS1002 §24) |
 | block rigidity, first branch | reduced to `s' ≠ 1` (NS1003 §33) |
 | gap localisation, imbalance bound, extremal coset case | **proved** (NS1003 §§34–35) |
-| **`(K1)`** O026 §99 at the middle coefficients | **open** |
+| **`(K1)`** O026 §99 at the middle coefficients — reduced to **`(K1′)`**, the butterfly non-cancellation lemma (NS1003 §37) | **open** |
 | **`(K2)`** dissociativity of `μ_{n/M}` in `𝔽_p` | **open** |
 | propagation (NS1001 §14(b),(e)) | untouched |
 

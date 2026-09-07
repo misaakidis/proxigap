@@ -6,6 +6,16 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §37 (2026-09-07) — the butterfly split: the recursion the smooth domain provides.**
+Split `T` by **parity**, not by folding: `S := T_e/2`, `U := (T_o−1)/2 ⊂ Z/(n/2)`. Then
+**`E_T(X) = E_S(X)E_U(ζX)`** (Cooley–Tukey, at the level of records) and — exactly — **`T` is fold-injective at `n` iff
+`S` and `U` are fold-injective at `n/2`**. The campaign's descent `T ↦ 2T` does NOT preserve fold-injectivity, which is
+why O026 §99's induction never closed; the parity split does. One conductor down: `e_j(T) = P + ζQ` with `P,Q ∈ Z[ξ]`
+and `e_j(T) = 0 ⟺ P = Q = 0` (relative norm the anisotropic `P² − ξQ²`), and the **Galois energy splits additively**,
+`R_j − R'_j = M(P) + M(Q)`, every cross term carrying `c_n(odd) = 0`. **So §99 is one convolution lemma — `(K1′)`, the
+butterfly non-cancellation — from an induction on the conductor.** Base cases `m ≤ 2` and `S` or `U` empty are
+immediate. Harness `ns1003i`. The prize is not proved.
+
 **NS1003 §35 + `THE_COMPLETE_CHAIN.md` (2026-09-07) — the chain written as one theorem with two hypotheses.**
 A gap has four equivalent count-free forms: Wronskian (`A'B−AB' = X^{g+L}[⋯]`, Riemann–Hurwitz closing exactly),
 Prony (`p_r = Σ_{i≤g}α_i^r`: the Fourier data is `g`-sparse), Hankel (`rank ≤ g`), and the **two-block squeeze** —
