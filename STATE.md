@@ -6,6 +6,23 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §§29–30 (2026-09-07) — the record calculus at the ramified prime, and the defect count closed.**
+Expanding `E_T(X) = ∏_{s∈T}(1+ζ^sX)` at any polygon point `−ζ^{−t}` gives the exact identity
+`e_j(T) = Σ_{i≤j}binom(k−i,j−i)ζ^{t(j−i)}·ẽ_i` with `ẽ_i = e_i({ζ^s−ζ^t})`. At the ramified prime `𝔭 = (1−ζ)`
+(`v(1−ζ) = 1`, `v(2) = n/2`, residue field `𝔽_2`) one has `v(ζ^s−ζ^t) = 2^{v_2(s−t)}`, so **the Newton polygon of a
+record is the 2-adic distance profile of `T`**, and every leading coefficient is a parity count: `v(ẽ_i) ≥ W_i` with
+equality iff the minimal-weight `i`-subsets are odd in number, and `v(e_j) = min_i μ_i`,
+`μ_i = (n/2)v_2(binom(k−i,j−i)) + v(ẽ_i)`, when the minimum is attained oddly — a unique minimiser certifies
+`e_j ≠ 0`. NS1002 §28(b) is the `i = 0` rung; the ladder decides 296/296 pair-free records at `n = 8` and
+41296/41552 at `n = 16`, and the mod-2 shadow `ℤ[ζ_n]/2 = 𝔽_2[ℤ/(n/2)]` is *strictly weaker* (4 counterexamples at
+`n = 16`, 564 at `n = 32`), so **no argument factoring through reduction mod 2 can prove O026 §99**. **§30 closes the
+third piece of (O2ℤ)**: a gap of length `L` is `L` consecutive non-submasks of `|T|`, hence `L ≤ maxrun(|T|)`;
+`maxrun(Mc+q) = max(maxrun(q), M(maxrun(c)+1)−q−1)` and `q + maxrun(q) ≤ M−1` give **`q + L ≤ M − 1` — defect + gap
+≤ period − 1** for `c = 2^t−1`, sharp with exactly NS1002 §27(c)'s extremal families (140, 112, 56, 16 at `n = 16`).
+At the prize (`a = 8193`, `L = 8192`) the period is forced up to `2^{14}` and the defect down to `≤ 8191`. This is the
+upper bound O026 §126(d)'s (S1-rec) was missing. Harnesses `ns1003a`, `ns1003b`. **Next: O026 §99 and (TOE) — the two
+remaining pieces of (O2ℤ) — and (FB3).** The prize is not proved.
+
 **NS1002 §§27–28 (2026-09-07) — the safety half's central conjecture, in exact form, plus a proved piece of its base.**
 (O2ℤ) (O026 §117(d)) is a statement about *gaps* of `E_S(X) = ∏(1+ζ^sX)`. **§27**: the fold lemma
 `[X^{2j}]F = [X^j](GH_e)`, `[X^{2j+1}]F = [X^j](GH_o)` turns one gap at conductor `n` into two at `n/2` with

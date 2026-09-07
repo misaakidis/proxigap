@@ -210,6 +210,18 @@ the **first branch** (conjecture (FB3): three equal-product blocks are dihedral 
 `(16,2),(16,4),(32,2),(32,4)`), and then **propagation** (NS1001 §14(e)) from block rigidity to the census bound, plus
 `(E2)`'s effectivity and `(E4)`. The prize is not proved.
 
+### Scoreboard note (NS1003 §§29–30, 2026-09-07)
+
+O026 §126(d)'s `(S1-rec)` needed an **upper bound on the defect**; NS1003 §30 proves it. A gap of length `L` in
+`E_T = ∏(1+ζ^sX)` forces `L` consecutive non-submasks of `|T|` (NS1002 §28(b) + Lucas), so `L ≤ maxrun(|T|)`, and the
+base-`M` recursion gives **defect + gap ≤ period − 1** (`q + L ≤ M − 1` for `|T|/M` a Mersenne number), sharp with
+exactly the extremal families §27(c) measured. At the prize's rung `a = 8193` this forces the period up to `2^{14}` and
+the defect down to `≤ 8191`. **So `(O2ℤ)` now has one of its three pieces proved**; the other two are O026 §99
+(non-lacunarity) and (TOE). NS1003 §29 supplies the tool — the `𝔭`-adic Newton polygon of a record is the `2`-adic
+distance profile of `T` — and also a negative result to respect: the reduction mod `2` of a record is strictly weaker
+than the record, so §99 cannot be proved by a mod-`2` argument. Block rigidity is unchanged: affine branch proved
+(NS1002 §24), first branch (FB3) open. The prize is not proved.
+
 ## 5. Non-blocking verification backlog ([D] → [T] chores)
 
 SAFETY §8 remaining after the S035 sweep: items 2–4 (**discharged S039** — `Ψ_j` canonical =
