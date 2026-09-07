@@ -191,7 +191,11 @@ Base cases `m ≤ 2` and `S = ∅` or `U = ∅` are immediate. `(K1′) ⟹ (K1)
 are `±1`, so **span `< n/2` forces `e_j ≠ 0`** and `e_1 ≠ 0` follows in one line. The butterfly reads
 `\tilde E^ε_j(z) = Σ_r z^r\tilde E^α_{j−r}(z^2)\tilde E^β_r(z^2)`, and since `ℤ[Y]/(Φ_N) = ℤ[ξ]` is a **domain**,
 `(K1′)` says a `⌊j/2⌋+1`-term `ℤ[ξ]`-combination of nonzero products does not vanish. Single-term cases are free, giving
-`j ≤ 2` and `\min(a,b) ≤ 1` outright; **`j = 3` is the first two-term case** — exactly where the literature stops.
+`j ≤ 2` and `\min(a,b) ≤ 1` outright. **`j = 3` is closed**: O026 §60(b)'s pair equations are the butterfly's two
+components verbatim, and O026 §79(c) proves safety(`3`) unconditionally (Pell: trace `2m`, norm `1` in `ℤ[\sqrt2]`).
+Moreover the engine generalises — the summed Newton inequality gives `|T| ≤ j(2j!)^{j/2}` whenever `e_j(T) = 0`, so
+**safety(`j`) is a finite verification for every fixed `j`**; at prize scale that threshold is exactly `j ≤ 3`, which is
+why the literature stops there. `(K1′)` is open from `j = 4`.
 
 ## 6. Status
 

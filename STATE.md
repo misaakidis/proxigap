@@ -6,6 +6,15 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §39 (2026-09-07) — the `j = 3` step is closed, and the mass bound generalises.**
+O026 §60(b)'s pair equations `e_3(A) = −y a e_2(B)`, `e_2(A) b = −y e_3(B)` **are** the butterfly's `P = Q = 0` at
+`j = 3` (with `A = S`, `B = U`, `y = ξ`), so O026 §79(c)'s safety(3) closes that step of the induction
+unconditionally: **(K1′) is open only from `j = 4`.** And the engine is not special to 3 — Newton–Waring plus the
+mean identity, Parseval and Hölder give **`e_j(T) = 0 ⟹ |T| ≤ j(2j!)^{j/2}`** for every `j`, so safety(`j`) is a finite
+verification at each fixed `j`. The threshold `C_j < k` holds while `j ≲ √(2 log k/log log k)`, which at the prize is
+exactly `j ≤ 3` — that is why the literature stops there. The concrete lever forward: replace the `L²` Parseval input by
+the fourth moment, `Σ_c|σ_c(p_1)|⁴ = H·E(T)`, the additive energy. The prize is not proved.
+
 **NS1003 §37 (2026-09-07) — the butterfly split: the recursion the smooth domain provides.**
 Split `T` by **parity**, not by folding: `S := T_e/2`, `U := (T_o−1)/2 ⊂ Z/(n/2)`. Then
 **`E_T(X) = E_S(X)E_U(ζX)`** (Cooley–Tukey, at the level of records) and — exactly — **`T` is fold-injective at `n` iff
