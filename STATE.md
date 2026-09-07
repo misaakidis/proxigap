@@ -6,6 +6,19 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §31 (2026-09-07) — both halves of the prize are one count, and the answer point for all four rates.**
+For a union of `μ_M`-cosets, `E_T(X) = ∏_{y∈Y}(1−(−1)^My^MX^M)`, so O026 §115(b)'s certificate
+`γ = −(−1)^Me_M(T)` equals `∓e_1(Ŷ)`, `Ŷ = Y^M ⊆ μ_{n/M}`: **the certificate is a subset sum of roots of unity and
+every census is a distinct-subset-sums count**. Lam–Leung evaluates it — the sum depends only on the ternary state of
+each antipodal pair — giving `3^{N/2}` (and `Σ_{u≥d,u≡d(2)}C(h,u)2^{h−u}` under the rate's size constraint), which is
+where the `3` in every census of the campaign comes from. Consequences: the attack at rung `8192` is closed-form
+algebra, so **(E1)'s `2^{55}`-node enumeration is unnecessary**; and the answer point is closed form —
+`δ* = 0.4921865` at `ρ = 1/2` (reproducing the corpus) and, new, `0.7421865`, `0.8671865`, `0.9335928` at `ρ = 1/4,
+1/8, 1/16`, all far above Johnson and within `≈2^-7` of capacity. Structurally the chain is `(S)` (which sets pierce)
+`+ (C)` (how many distinct certificates), each over `Q̄` and over `F_p`; attack and safety are the same theorem at
+different quantifiers, and **the named prime enters only through `(C𝔭)`**: `#(L ∩ [−2,2]^128) ≤ 2^67` for the relation
+lattice `L = {v : Σ v_i y_i ≡ 0 mod p}`, `det L = p`. Harness `ns1003c`. The prize is not proved.
+
 **NS1003 §§29–30 (2026-09-07) — the record calculus at the ramified prime, and the defect count closed.**
 Expanding `E_T(X) = ∏_{s∈T}(1+ζ^sX)` at any polygon point `−ζ^{−t}` gives the exact identity
 `e_j(T) = Σ_{i≤j}binom(k−i,j−i)ζ^{t(j−i)}·ẽ_i` with `ẽ_i = e_i({ζ^s−ζ^t})`. At the ramified prime `𝔭 = (1−ζ)`

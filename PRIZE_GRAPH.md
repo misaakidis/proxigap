@@ -210,6 +210,25 @@ the **first branch** (conjecture (FB3): three equal-product blocks are dihedral 
 `(16,2),(16,4),(32,2),(32,4)`), and then **propagation** (NS1001 §14(e)) from block rigidity to the census bound, plus
 `(E2)`'s effectivity and `(E4)`. The prize is not proved.
 
+### Scoreboard note (NS1003 §31, 2026-09-07) — the answer point for all four rates
+
+The two-term line's certificate is a **subset sum of roots of unity** (`e_M(T) = ∓e_1(Ŷ)` for a `μ_M`-coset union), so
+every census is a distinct-subset-sums count, evaluated exactly by Lam–Leung as `3^{N/2}` (size-restricted:
+`Σ_{u≥d,u≡d(2)}C(h,u)2^{h−u}`). The attack at rung `8192` therefore needs no enumeration, and the answer point is
+closed form. At `n = 2^{20}`, `ε* = 2^{−128}`, `|𝔽| = r_BLS12-381`:
+
+| rate | last attacked rung | `a*` | `δ*` | Johnson |
+|---|---|---|---|---|
+| `1/2` | 8192 | 8193 | **0.4921865** | 0.2929 |
+| `1/4` | 8192 | 8193 | **0.7421865** | 0.5000 |
+| `1/8` | 8192 | 8193 | **0.8671865** | 0.6464 |
+| `1/16` | 4096 | 4097 | **0.9335928** | 0.7500 |
+
+The `1/2` row reproduces this scoreboard's answer point; the other three are new (the prize asks for all four rates).
+These are the **attack** side — they upper-bound `δ*`; equality needs the safety half. The chain now reads `(S)`
+(structure of the pierced family) `+ (C)` (count of distinct certificates), over `ℚ̄` and over `𝔽_p`; the named prime
+enters only through `(C𝔭)`. The prize is not proved.
+
 ### Scoreboard note (NS1003 §§29–30, 2026-09-07)
 
 O026 §126(d)'s `(S1-rec)` needed an **upper bound on the defect**; NS1003 §30 proves it. A gap of length `L` in
