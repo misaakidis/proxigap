@@ -686,7 +686,7 @@
   "found": "SWIFFT [LMPR08] FSE 2008; VSH [CLS06] EUROCRYPT 2006; Lyubashevsky-Seiler [LS18] EUROCRYPT 2018 (1) 204-224, ePrint 2017/523; Attema-Cramer-Xing [ACX21] Math. Cryptology 1(1) 45-70, ePrint 2019/1200; plus the previously stubbed Turyn / Schmidt / Leung-Schmidt school.",
   "provenance": [
    {
-    "commit": "9b7dcb1",
+    "commit": "3e35de2",
     "date": "2026-09-07",
     "file": "refs/lit/hash_safety_on_the_smooth_domain.txt"
    }
