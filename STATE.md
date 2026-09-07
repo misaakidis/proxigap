@@ -6,6 +6,15 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §33 (2026-09-07) — the 2-adic potential, and (FB3) reduced to `s' = 1`.**
+Collinear locators give `P_3(ζ^t) = θP_2(ζ^t)` for `t ∈ B_1`, so at the ramified prime the differences of
+`D(B,t) = Σ_{s∈B}2^{v_2(s−t)}` are constant on each block: **the blocks are equipotential sets of an ultrametric
+potential** (selective: `12216/120120` triples at `(16,2)`, all `1328` collinear ones kept). And the **first branch
+folds**: `s' ≥ 2` makes all block sums equal, hence `0` under (TIL), hence every block antipodally closed (Lam–Leung),
+hence `F`, `E` even and the family folds with `M`, `s'`, `deg Ẽ` all halving. So `s'` is a power of two, `deg Ẽ = 2`
+forces `M = 4`, and **(FB3) under (TIL) is exactly `s' ≠ 1` for `M ≥ 4`** — the mirror of NS1001 §20(d)'s affine
+reduction, so both branches are the one statement `ord_0 ρ̃ ≠ 1`. Harness `ns1003e`. The prize is not proved.
+
 **NS1003 §32 (2026-09-07) — the archimedean face; safety(2) unconditionally; §99 as one inequality.**
 Ramanujan sums give `Σ_{u∈(Z/n)^*}|σ_u(e_j(T))|² = (n/4)Σ_v(N_j(v)−N_j(v+n/2))² = (n/2)(R_j−R'_j)`, so the Galois
 mean of `|e_j|²` is the integer `R_j − R'_j` (equal-sum minus antipodal-sum pairs of `j`-subsets) and **O026 §99 is
