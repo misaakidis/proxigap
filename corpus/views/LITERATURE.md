@@ -71,6 +71,7 @@
 | L.st20_singleton | C.list_decoding, O.code, M.lit.generalized_singleton | What is the generalized Singleton bound and what does attaining it cost? | FOUND | 2026-08-26 |
 | L.sta21_ethstark | O.eps_star, M.lit.ethstark_security | What baseline security does the reference documentation state? | FOUND | 2026-08-26 |
 | L.stir24_rate_shifting | O.eps_star | Is there a lever on argument size other than the proximity radius? | FOUND | 2026-08-26 |
+| L.tao_uncertainty_chebotarev | O.e_j, C.vanishing_sums, C.fold | Is there a physics phenomenon with a theorem behind it that matches (K1) = Chebotarev at prime-power order, and does the theorem's proof transfer? | FOUND | 2026-09-07 |
 | L.transform_layer | C.fiat_shamir, O.eps_star | What does the IOP-to-argument transform cost, and where are the round-by-round errors defined? | FOUND | 2026-08-26 |
 | L.voloch_corvaja_zannier_osv | O.Exc, C.incidence | What is the published record for the excess bound, and can we beat it? | FOUND | 2026-07-25 |
 | L.yz26_syndrome_space | C.list_decoding, C.incidence, M.lit.slack_is_necessary, M.lit.syndrome_ball | Does one actually need list-decoding theory to prove a proximity gap? | FOUND | 2026-08-26 |

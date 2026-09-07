@@ -1181,6 +1181,29 @@
   "summary": "Yes -- rate-shifting, already worth 1.25x-2.46x. It is the OTHER lever, and it is already deployed.",
   "verdict": "FOUND"
  },
+ "L.tao_uncertainty_chebotarev": {
+  "about": [
+   "O.e_j",
+   "C.vanishing_sums",
+   "C.fold"
+  ],
+  "as_of": "2026-09-07",
+  "found": "T. Tao, An uncertainty principle for cyclic groups of prime order, Math. Res. Lett. 12 (2005) 121-127; arXiv math/0308286. Chebotarev's minor theorem (Frenkel's p-adic proof) as the engine.",
+  "provenance": [
+   {
+    "anchor": "[Tao, MRL 12 (2005); arXiv math/0308286]",
+    "commit": "4259fa62f97e9acacfe94e14e8385373b4dd176b",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "queries": [
+   "Terence Tao An uncertainty principle for cyclic groups of prime order Chebotarev roots of unity minors Frenkel proof"
+  ],
+  "scope": "Is there a physics phenomenon with a theorem behind it that matches (K1) = Chebotarev at prime-power order, and does the theorem's proof transfer?",
+  "summary": "Tao (Math. Res. Lett. 12 (2005), arXiv math/0308286) proves the sharp additive uncertainty principle |supp f| + |supp fhat| >= p+1 on Z/p, equivalent to Chebotarev's theorem that every minor of the DFT matrix of Z/p is invertible. So (K1) -- Chebotarev at prime-power order -- IS the additive uncertainty principle at 2-power order, where it is FALSE in general (a comb C_d has d + n/d < n+1; only Donoho-Stark's multiplicative form survives, with combs as equality cases) but holds on the fold-injective locus for every set at n = 8, 16 (exhaustive, NS1003 §50): fold-injectivity is the hypothesis that replaces primality. The proof does NOT transfer, and the reason is now precise: Frenkel's p-adic proof of Chebotarev (expand at (1 - zeta_p), read the minor's leading coefficient as a binomial product in the residue field) is NS1003 §29's ramified ladder verbatim; at prime order the residue field F_p is large enough that the product never vanishes, at 2-power order it is F_2 and the product is a parity, which §29(e) proved strictly weaker than the truth. Obstruction: the residue field, not the group. [S]: cited from the abstract; primary not read locally.",
+  "verdict": "FOUND"
+ },
  "L.transform_layer": {
   "about": [
    "C.fiat_shamir",
