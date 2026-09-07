@@ -325,9 +325,12 @@ the order in the section and **rung `1` (mod `4`) is `𝔽_2`-linear in `s`**: g
 section has `4 \mid e_j(T_s)` iff `E' \bmod 2 ∈ W = \mathrm{span}\{ζ^ve_{j−1}(V∖v) \bmod 2\} ⊂ 𝔽_2[ℤ/h]`, where
 `w_v = Ψ(u^v)` for the one polynomial `Ψ(Y) = Σ_{i<j}ē_i(V)Y^{j−i}`. Measured: **never** — at `n = 16` and `32`
 exhaustively and at `64` in every fold found — so `(K1)` at `n ≤ 32` is proved by two section-free rungs, and
-`4 ∤ e_j(T)` for every fold-injective `T` tested (extremal `v = 2h − 2` at the middle layer `(10,5)`). The
-"second-order Frenkel" of §5 is therefore the statement **`(R1)`: `E' ∉ W` whenever `ē_j(V) = 0`** — a
-linear-algebra statement in the group algebra, section-free, computable, and open.
+`4 ∤ e_j(T)` for every fold-injective `T` tested there (extremal `v = 2h − 2` at the middle layer `(10,5)`). The
+"second-order Frenkel" of §5 is therefore, at `n ≤ 32`, the statement **`(R1)`: `E' ∉ W` whenever `ē_j(V) = 0`** — a
+linear-algebra statement in the group algebra, section-free, computable. `[X]` NS1003 §57: **at `n = 64` rung `1` is
+reached** (`T = [0,32)∖\{0,16\}`, `j = 15`, `4 \mid e_{15}(T) ≠ 0`), and the depth `⌊v/h⌋` of the family
+`[0,h)∖\{0,h/2\}`, `j = h/2−1`, grows with the conductor (`v/h = 0.5, 1, 1.5, 2, 2.4` at `n = 8..128`): **no fixed
+number of `2`-adic layers proves `(K1)`**; the layer-`2` term is not the missing input, the whole tower is.
 
 **The Frobenius tower (NS1003 §54).** For the integer lift `T̃ ⊂ [0,n)` of `T`, exactly
 `e_j^{(n)}(T) = e_j^{(2n)}(T̃)^2 + 2(−1)^jΣ_{i<j}(−1)^ie_i^{(2n)}(T̃)e_{2j−i}^{(2n)}(T̃)`, so the second `2`-adic layer
@@ -352,11 +355,19 @@ the matching `S ↦ (S∖\{d\}, \{d, d+h\})` that fold-injectivity removes. The 
 
 **The integer form (NS1003 §56).** With the Eisenstein relation `z^h ≡ 2(1+z^{h/2}) \pmod 4` in `ℤ[ζ_n]/4` and the
 integer Hasse digits `D_m = Σ_{|S|=j}\binom{ΣS}{m}` of the lift, `e_j(T) ≡ Σ_{m<h}(D_m + 2D_{h+m} + 2[m≥h/2]D_{m+h/2})z^m`
-modulo `4`. **So `(K1^+)` — and through §53 the whole of `(K1)` at every tested conductor — is the statement that the
+modulo `4`. **So `(K1^+)` — and through §53 the whole of `(K1)` at `n ≤ 32` — is the statement that the
 Hasse counts of a set of integers with no two at distance `h` are never all even below `h` with
-`D_m/2 + D_{m+h} + [m≥h/2]D_{m+h/2}` also all even below `h`.** The half-arc identity needs the full group algebra for
-some pairs at `n = 32` (no coarse-level argument), and the first record is always shallow. This is the most
-elementary form the keystone has had; it is not proved.
+`D_m/2 + D_{m+h} + [m≥h/2]D_{m+h/2}` also all even below `h`.** `[X]` §57: this statement is false at `n = 64`
+(`[0,32)∖\{0,16\}`, `j = 15`); the mod-`4` layer is one layer of an unbounded tower. The half-arc identity needs the
+full group algebra for some pairs at `n = 32` (no coarse-level argument), and the first record is always shallow.
+
+**The ground state (NS1003 §57).** The full half-system `H = [0,h)` has `e_l(H) = ζ^{l(l−1)/2}\binom hl_ζ` and
+`v(e_l(H)) = h − 2^{v_2 l}` — every ground-state record sits just below the shadow, at the `2`-adic weight of its
+index — and every fold-injective `T` is `E_H` twisted at its defect: `E_T = E_H·E_s(−X)/(E_WE_s)`. The deep regime
+is a tie among ground-state terms. The worst sets are the ground state minus one coset of the order-`2` subgroup at
+the middle layer: `T_h = [0,h)∖\{0,h/2\}`, `j = h/2−1`, with `v/h = 0.5, 1, 1.5, 2, 2.4` at `n = 8..128` — `4 \mid e_{15}`
+at `n = 64` — so **the depth of the `2`-adic tower is unbounded and `(K1)` needs a global argument**, not a
+layer-by-layer certificate. `(K1)` is open beyond `n = 32`.
 
 ## 6. Status
 

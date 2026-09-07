@@ -6,6 +6,16 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §57 (2026-09-07) — the ground state, the twisted product, and the refutation of `(K1^+)`.** `e_l([0,h)) =
+ζ^{l(l−1)/2}\binom hl_ζ` with **`v = h − 2^{v_2 l}`** (Kummer-type identity), `E_H(X)E_H(−X) = 1 − X^n`; every fold-injective
+`T` is `E_H·E_s(−X)/(E_WE_s)`, the deep regime a tie among ground-state terms (`n = 16` by hand). **`(K1^+)` is false at
+`n = 64`**: `[0,32)∖\{0,16\}`, `j = 15`, `e_{15} ≠ 0`, all coefficients `≡ 0 \bmod 4`; the family `[0,h)∖\{0,h/2\}`,
+`j = h/2−1`, has `v/h = 0.5, 1, 1.5, 2, 2.4` at `n = 8..128` — the section ladder's depth is unbounded, no fixed number
+of `2`-adic layers proves `(K1)`. Retractions in place; identities and `n ≤ 32` theorems stand. Harness `ns1003y`.
+The prize is not proved.
+
+**`[X]` (NS1003 §57, 2026-09-07):** the conjecture `(K1^+)` — `4 ∤ e_j(T)` for every fold-injective `T` — asserted as "holds everywhere tested" in §§53–56 below, **is false at `n = 64`**: `T = [0,32)∖\{0,16\}`, `j = 15`, has `e_{15}(T) ≠ 0` with every coefficient `≡ 0 \bmod 4`; the family `[0,h)∖\{0,h/2\}`, `j = h/2−1`, has `v/h = 0.5, 1, 1.5, 2, 2.4` at `n = 8..128`. The identities of §§53–56 stand; the `n ≤ 32` theorems stand; the claim that rung `1` is the last rung does not.
+
 **NS1003 §56 (2026-09-07) — the integer form of `(K1^+)`.** Eisenstein in `ℤ[ζ_n]/4`: `z^h ≡ 2(1+z^{h/2})`. With the
 integer Hasse digits `D_m = Σ_{|S|=j}\binom{ΣS}{m}`, `e_j(T) ≡ Σ_{m<h}(D_m + 2D_{h+m} + 2[m≥h/2]D_{m+h/2})z^m \pmod 4`:
 **`4 \mid e_j(T)` iff the `D_m` are even below `h` and `D_m/2 + D_{m+h} + [m≥h/2]D_{m+h/2}` are even below `h`** — never,
