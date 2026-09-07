@@ -298,6 +298,27 @@ verbatim; it closes at prime order because the residue field is `𝔽_p` and fai
 `𝔽_2` (§29(e)). The obstruction is the residue field, not the group. Measured: `(CT)`'s interference cosine is nearly
 saturated for `r ≥ 4`, and the constant-modulus obstruction of §46 is a finite list of balanced-difference sets.
 
+**The parametric generalisations of `(K1)` (NS1003 §51).** With positive *real* weights `e_j(a_tζ^t)` vanishes
+(already at `j = 1` when the rays positively span the plane; at every `j ≥ 2` for a third of the classes at
+`N = 16`): `(K1)` is a statement about `ℤ`-coefficients in the basis `\{ζ^u\}`, and no convexity or potential-theory
+argument can prove it. With positive *integer* weights or multiplicities it holds everywhere tested — the parametric
+object is the monoid `⟨1 + aζ^tX : a ∈ ℤ_{>0}, t ∈ T⟩`. It is a **prime-power** statement: `T ⊂ ℤ/p^m` meeting each
+coset of the order-`p` subgroup at most once `⟹ e_j(T) ≠ 0` (exhaustive at `9, 27, 25, 49`), so the essential
+structure is the chain of subgroups of a cyclic `p`-group. Its mod-`p` shadow is the group-algebra statement
+`Σ(p,M)` — some `j`-subset-sum count of `V ⊂ ℤ/M` is `≢ 0 \pmod p` — **proved at `M = p`** for every `p` (hence
+`(K1_p)` at `m = 2`), and failing above at every `p`, seeded by the complement of a partial coset of the order-`p` subgroup
+(the full group's record is the nilpotent norm element) and proliferating at `p = 2` (`564` failures at `M = 16`). The carry formulation — `e_j(T_s) = 0` iff carry
+`+ ⟨s,1_{S̄}⟩` is equidistributed mod `p` on every residue fibre — is the uniform parametric form of the problem.
+
+**The smooth-domain properties on the minimal core problem (NS1003 §52).** For a fold `V ⊂ [0,h)` and a section
+`s`, `e_j(T_s) = Σ_{|S|=j}(−1)^{⟨s,1_S⟩}ζ^{ΣS}` is the Walsh coefficient of the layer wave `ζ^{ΣS}` on the cube, so
+`(K1)` is *full Walsh support of every layer wave*. The strong antichain makes it a count statement and kills runs of
+holes but not one hole; the fold forgets the section; "signs cost `h` digits" is the exact identity
+`e_j(T_s) = e_j(V) − 2e_j^{\mathrm{odd}}(V,s)`, so the shadow is the sign-free part and the core problem is the
+integral equation `e_j(V) ≠ 2e_j^{\mathrm{odd}}(V,s)`. Because the statement is a prime-power one (§51), a mechanism
+can be essential only if it has a `p`-analogue: `⟨−1⟩×⟨3⟩`, `ℚ(\sqrt2)`, Pell, the orthogonal power basis and the
+parity-of-energy lemma have none, and O026 §79(c)'s Pell proof of safety(`3`) is a `2`-specific special case.
+
 ## 6. Status
 
 | link | status |

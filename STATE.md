@@ -6,6 +6,35 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §52 (2026-09-07) — the smooth-domain properties applied to the minimal core problem.** Minimal form:
+for a fold `V ⊂ [0,h)` and a section `s ∈ \{0,1\}^V`, `e_j(T_s) = Σ_{|S|=j}(−1)^{⟨s,1_S⟩}ζ^{ΣS}` is the Walsh
+coefficient of the layer wave `ζ^{ΣS}` on the cube, and `(K1)` = full Walsh support of every layer wave. The
+ultrametric is Pascal + §29's ladder; the **strong antichain** makes the problem a count statement and kills *runs*
+of holes (an even polynomial has antipodal roots) but not one hole; the **fold forgets the section** (`2T_s = 2V`);
+the split is the cube's two-block recursion; **"signs cost `h` digits" is exact: `e_j(T_s) = e_j(V) − 2e_j^{\mathrm{odd}}(V,s)`**,
+so the shadow is the sign-free part and the core problem is the integral equation `e_j(V) ≠ 2e_j^{\mathrm{odd}}`;
+duality is complementation; the carry dichotomy is the problem at run length `1`. **Filter** (§51(d)): `⟨−1⟩×⟨3⟩`,
+`ℚ(\sqrt2)`, Pell, the orthogonal power basis and parity of energy have no `p`-analogue (cyclic group, non-orthogonal
+trace form at odd `p`) and cannot be essential — O026 §79(c)'s Pell proof of safety(`3`) and §45's `k = 9` are
+`2`-specific; ultrametric, antichain, fold, split, digit cost, Lucas, duality, carry, periodicity, uncertainty
+survive. Section-free rungs certify every pair at `n = 16`; survivors at `n = 27` and beyond are dense folds at
+middle layers. Harness `ns1003t`. The prize is not proved.
+
+**NS1003 §51 (2026-09-07) — the parametric generalisations of the core problem.** Which extensions of `(K1)`
+are true decides what a structural proof may use. **Real weights: false** — with positive real `a_t`, `e_1(a_tζ^t) = 0`
+iff the rays positively span the plane (`\{0,2,5\} ⊂ ℤ/8`, `a = (1,1,\sqrt2)`, exact) and zeros exist at every `j ≥ 2`
+(`71/217` classes at `N = 16`): `(K1)` is a statement about `ℤ`-coefficients in the basis `\{ζ^u\}`, and **no
+convexity, Jensen, interlacing or potential-theory argument can prove it**. **Integer weights/multiplicities: true**
+everywhere tested; the parametric object is the monoid `⟨1 + aζ^tX⟩`. **Prime powers: true** — one-per-coset
+`T ⊂ ℤ/p^m ⟹ e_j(T) ≠ 0` exhaustively at `n = 9, 27, 25, 49`; the essential structure is the chain of subgroups of
+a cyclic `p`-group, not the antipode. **The shadow** is the group-algebra statement `Σ(p,M)`; `Σ(p,p)` is proved for
+every `p` (so `(K1_p)` at `m = 2`); above it `Σ` fails at every `p`, seeded by the complement of a partial coset of the
+order-`p` subgroup (all `4` at `(2,8)`, all `90` at `(3,27)`, `|W| ≤ 3`) — the nilpotent norm element of the full
+group — and proliferating at `p = 2` (`564` at `(2,16)`, only `24` of the seed shape). **Carry formulation:** `e_j(T_s) = 0` iff carry `+ ⟨s,1_{S̄}⟩`
+is equidistributed mod `p` on every residue fibre. `[S]` Delvaux–Van Barel 2008, Loukaki 2024, Malavolta–Rosen 2026
+(NTT hyperinvertibility at prime order for all but finitely many `𝔽_p` — the `(E2)` shape). Harness `ns1003s`.
+The prize is not proved.
+
 **NS1003 §50 (2026-09-07) — the comb, the uncertainty principle, and the interference reading of `(CT)`.** The comb
 picture is the campaign's own (S051 §3½, R219–R222; combs saturate Donoho–Stark, Uncertainty.lean #91) and its one
 formula is §32(a); it adds nothing and the corpus fence stands. The physics phenomenon with a *theorem* is the
