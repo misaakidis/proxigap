@@ -6,6 +6,24 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §45 (2026-09-07) — the field descent applied: its hypothesis is absent, but the parity of the Galois
+energy kills the mass `k = 9`.** Schmidt's theorem consumes `α\barα = n ∈ ℤ`, and that hypothesis *is*, intrinsically,
+"`|σ_c(α)|` is constant over the embeddings". Recording the simplification it forces — `σ_{−c}` is the
+complex-conjugate embedding of `σ_c`, so **`|σ_c(\bar x)| = |σ_c(x)| = |σ_{−c}(x)|` always** — duality reads
+`f_V(r) = f_V(|V|−r)` and §43's two-term relation reads `f_S(3)f_U(1) = f_S(1)f_U(3)`, **both at a fixed embedding**.
+Every modulus relation the depth-`1` system yields is **horizontal in `c`**; field descent needs a **vertical** one, and
+the campaign's only vertical mechanism is Newton's `p_r = σ_r(p_1)` — §41(d)'s missing equation. **So field descent does
+not apply at `\min(p,q) ≥ 4`; §44(c)(ii) is retracted `[X]`.** What works instead is new and cheap: **the parity of the
+Galois energy**, `\mathrm{mean}_c|σ_c(e_j(V))|^2 = R_j − R'_j ≡ \binom{|V|}{j} \pmod 2`, of which NS1002 §28(b) is the
+`e_j = 0` case — strictly stronger, since it constrains the energy's *value*; verified on all `417 027` pairs at
+`N = 8,16`. Three kills follow, all one template — a duality coincidence collapses the two-term relation onto **one**
+part, the mean identity evaluates its energy, the parity lemma refuses the value: **`p = 4` forces
+`\mathrm{mean}|e_3(U)|^2 = q`, impossible for `q ≡ 1 \bmod 4`**; `(3,6)` becomes §41(c) in one line; `(3,4)` makes
+`e_2(S)e_2(U)` a unit against `v(e_2(U)) ≥ 1`. **At `k = 9` all four admissible splits `(3,6),(4,5),(5,4),(6,3)` die, so
+the mass `k = 9` is dead and §40's 26 masses become 25.** By-product: the mod-`2` shadow **per butterfly component**,
+`Σ_{r∈R_i}∏_c\binom{n_c}{r_c} ≡ 0 \pmod 2` at every depth — strictly stronger than §28(b), leaving only `(4,4)` at
+`k = 8`. Harness `ns1003m`. The prize is not proved.
+
 **NS1003 §44 (2026-09-07) — the hash literature: what exists, and what actually transfers.**
 A hash on **literally our ring** exists and is well studied — **SWIFFT**, the radix-2 FFT over
 `ℤ_p[x]/(x^n+1)` with `p ≡ 1 \bmod 2n`, the *same* smooth-domain condition FRI imposes as `n \mid p−1`

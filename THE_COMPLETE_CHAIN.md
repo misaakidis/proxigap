@@ -235,6 +235,18 @@ depth and in no affine position). What remains is the fibre-`≥ 3` regime, and 
 §42(e)'s inversion **read as an identity**: `e_{j−1}(V_c)` expressed through `e_1(T)` and its `D−1` character twists,
 which §32(a) and §29 both control.
 
+**The field descent does not apply — and the parity of the Galois energy (NS1003 §45).** Schmidt's theorem consumes
+`α\barα = n ∈ ℤ`, which is *intrinsically* "`|σ_c(α)|` is constant over the embeddings". But `σ_{−c}` is the
+complex-conjugate embedding of `σ_c`, so `|σ_c(\bar x)| = |σ_c(x)|` always: duality reads `f_V(r) = f_V(|V|−r)` and
+§43's two-term relation reads `f_S(3)f_U(1) = f_S(1)f_U(3)`, **both at a fixed embedding**. Every modulus relation the
+depth-`1` system yields is **horizontal in `c`**; field descent needs a **vertical** one, and the only vertical
+mechanism is Newton's `p_r = σ_r(p_1)` — §41(d)'s missing equation. What works instead is
+> **`\mathrm{mean}_c|σ_c(e_j(V))|^2 = R_j − R'_j ≡ \binom{|V|}{j} \pmod 2`,**
+of which NS1002 §28(b) is the `e_j = 0` case. With duality it kills the split `(4,q)` for every `q ≡ 1 \bmod 4`, and
+with §41(c)'s `(3,6)` the whole mass **`k = 9`**: safety(`4`) now has **25** candidate masses, not 26. A second
+by-product is the mod-`2` shadow **per butterfly component**, `Σ_{r∈R_i}∏_c\binom{n_c}{r_c} ≡ 0 \pmod 2` at every
+depth, strictly stronger than §28(b).
+
 ## 6. Status
 
 | link | status |
