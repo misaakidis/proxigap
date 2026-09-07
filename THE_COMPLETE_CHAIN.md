@@ -269,6 +269,18 @@ kill and yields exactly one mass at `j = 4`: `k = 9`. **So progress now needs a 
 most naturally one pinning `\mathrm{mean}|e_2(V)|^2` the way `\mathrm{mean}|e_1(V)|^2 = |V|` is pinned — and §46(b)
 says it cannot come from a new Galois mechanism.**
 
+**The geometric form, and the cross-term problem (NS1003 §48).** A fold-injective `T` is a **half-system** of `μ_n`, and
+on `|z| = 1` the record polynomial is `P(e^{iφ}) = c\,e^{ikφ/2}Φ(φ)` with `Φ(φ) = ∏_t\sin\frac{φ−θ_t}2` **real**, of
+degree `k/2`, with `k` simple zeros — **extremal**. Since `e_{k−j}(T) = ±c\widehatΦ(j−k/2)`, the core problem reads:
+*an extremal sine product with dyadic, antipodal-free zeros has full Fourier support*; fold-injectivity is exactly what
+excludes the sparse extremal `\sin(dφ)`, whose zeros form a coset and whose humps are all equal
+(`|e_{k/2}| = 2^k|Σ_i(−1)^iA_i|`, zero for a coset). §47's identity makes the `L^2` norm the Euclidean norm of the
+coefficient vector, and Newton's `2e_2 = e_1^2−p_2` then gives the **third value identity**
+`\mathrm{mean}|e_2(V)|^2 ≥ (|V|−\sqrt{|V|})^2/4` — quadratic where `\mathrm{mean}|e_1|^2 = |V|` is linear, within a
+factor `2` of the truth, and killing no new mass. The `L^2` recursion is **Pascal on average**, so everything turns on
+`(CT)`: a worst-case lower bound for `⟨e_r(V),ξ^ae_{r−1}(V)⟩`, which implies safety(`r`) by induction on `|V|` and is
+the sharpest form of the core problem the campaign has.
+
 ## 6. Status
 
 | link | status |

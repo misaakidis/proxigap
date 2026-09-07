@@ -6,6 +6,29 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §48 (2026-09-07) — the core problem geometrically, and the third value identity.**
+A fold-injective `T` is a **half-system** of `μ_n`: the `n/2` antipodal pairs are diameters and `T` takes at most one
+endpoint of each. On `|z| = 1`, `P(z) = ∏(z−ζ^t)` becomes `c\,e^{ikφ/2}Φ(φ)` with `Φ(φ) = ∏_t\sin\frac{φ−θ_t}2`
+**real** — a trigonometric polynomial of degree `k/2` whose `k` zeros are all real and simple, i.e. **extremal for the
+zero count** — and `e_{k−j}(T) = (−1)^{k−j}c\,\widehatΦ(j−k/2)`. So
+> **the core problem is: an extremal sine product whose zeros are `2`-power roots of unity, no two antipodal, has FULL
+> FOURIER SUPPORT**,
+and fold-injectivity is *exactly* the hypothesis that excludes the sparse extremal `\sin(dφ)` — extremal with only two
+nonzero coefficients, zero set a full coset, saturated with antipodal pairs. The middle coefficient is an **alternating
+sum of hump areas**, `|e_{k/2}| = 2^k|Σ_i(−1)^iA_i|`, and for the coset `\{0,4,8,12\} ⊂ ℤ/16` every hump is equal to
+within `10^{−17}`, the alternating sum is `0`, and `e_2 = 0`: **the enemy is equal humps.** Since by §47 the `L^2` norm
+`‖x‖^2 = \mathrm{mean}_c|σ_c(x)|^2 = Σ_ix_i^2` **is** the Euclidean norm of the coefficient vector, Newton's
+`2e_2 = e_1^2 − p_2` with `‖e_1(V)‖^2 = |V|`, `‖e_1^2‖ ≥ ‖e_1‖^2` (equality **iff** constant modulus — §46(b)'s
+`⟨3⟩`-invariance) and `‖p_2‖ ≤ \sqrt{|V|}` gives
+> **`\mathrm{mean}_c|σ_c(e_2(V))|^2 ≥ \tfrac14(|V| − \sqrt{|V|})^2`** — §32(c)'s safety(`2`) made quantitative, and
+> **the third *value* identity §47(f) asked for**: linear `\mathrm{mean}|e_1|^2` against at least quadratic
+> `\mathrm{mean}|e_2|^2`. `0` violations over `12 615` sets, worst ratio `1.93`, generic value `\binom{|V|}2`.
+And the `L^2` recursion is **Pascal on average** (`Σ_aξ^a = 0` kills the cross term), so the generic energy is
+`\binom{|V|}r` and **the whole difficulty is the cross term `⟨e_r(V),ξ^ae_{r−1}(V)⟩`** — stated as `(CT)`, whose
+worst-case lower bound would give safety(`r`) by induction on `|V|`. **Measured yield: adding the value tests to §47's
+engine changes nothing at `j = 4`, depths 1–2 — 25 of 26 masses either way.** Harness `ns1003p`. The prize is not
+proved.
+
 **NS1003 §47 (2026-09-07) — the parity lemma in general form, and its yield, measured.**
 §45's lemma is not about records. For **every** `x = Σ_{i<h}x_iz^i ∈ ℤ[ζ_N]`, `x\bar x` reaches `z^0` only on the
 diagonal, so `\mathrm{mean}_c|σ_c(x)|^2 = Σ_ix_i^2`, and mod `2` that is `Σ_ix_i = x \bmod 𝔭`:
