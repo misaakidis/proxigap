@@ -30,10 +30,10 @@ by Lam–Leung, distinct modulo `𝔭` iff no ternary vector lies in the ideal l
 | **L3** `(C/ℚ̄)` | `3^{N/2}` distinct certificates | Lam–Leung | **proved** (§31) |
 | **L4** propagation | the fold tower transports piercing between conductors (NS1001 §14(b),(e)) | the transport identity on null sets | open, untouched |
 | **L5** `(E1)` attack | the two-term line has `> 2^{126.857}` distinct certificates at the rung | **§71**: Plotkin's clique bound needs only `λ_1(L_I) > 13.5` on `\|I\| = 84` (`≥ 2^{127.55}`), not the full radius `18.11` | **closes with one enumeration of hours** (running); radius `14` certified on `\|I\| = 82` |
-| **L6** `(S/𝔽_p)` `=` `(O2𝔭)` | accidental pierced sets at the named prime are few enough on every line | descent to conductor `2n/a = 256` (§59): they are ternary vectors of the odd-window ideals, energy floor `p^{2a/n} = 16` at every level; **`(Θ4)`**: `\#(𝔭 ∩ [−2,2]^{128}) ≤ 2^{67}` | open; heuristic `5^{128}/p = 2^{42}`; no symmetry (§66) |
+| **L6** `(S/𝔽_p)` `=` `(O2𝔭)` | accidental pierced sets at the named prime are few enough on every line | the residue at the base is the ternary count `\#(𝔭 ∩ \{0,±1\}^{128})` (B140); **§72**: the sub-box clique bound gives `≤ 5·3^{46} = 2^{75.2}` from the certified radius `14`, `51` bits below budget | **closed today** (inheriting B138/B140/B150's identification of the residue `[P as marked]`); the `\{−2..2\}` count `(Θ4)` is no longer needed on this reading |
 | **L7** `(E2)/(E4)` effectivity | the `ℚ̄` theorem transfers to `r_{\rm BLS12-381}` | `=` L5 + L6; no other route exists (§66: any equivariant argument treats all `n/2` primes at once, i.e. is the norm) | open `=` L6 |
 
-**Proved:** L1, L3, half of L2, `(E0)`. **One computation, hours (§71):** L5 — the lower half of the prize. **Two theorems:** `(Θ1)` and `(Θ4)`. **Two
+**Proved:** L1, L3, half of L2, `(E0)`, and (§72) L6 on the free-strata reading. **One computation, hours (§71):** L5 — the lower half of the prize. **What remains is characteristic zero:** `(Θ1)`, `s' ≠ 1`, L4; `(Θ4)` only if NS1003's own descent needs the `\{−2..2\}` count on the safety side. **Two
 structural links:** `s' ≠ 1` and L4.
 
 ## 2. `(Θ1)` — the bounded-depth theorem (the `2`-power Chebotarev)

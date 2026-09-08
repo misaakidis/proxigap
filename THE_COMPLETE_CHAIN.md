@@ -490,6 +490,13 @@ enumeration, not months — gives at least `2^{127.55}` distinct certificates. W
 two-sided answer, `ε_{\rm mca}(δ) > 2^{−128}` for every `δ > δ^*` at the named prime, is unconditional. The modular
 keystone is also certified outright at the bracket `h = 64` (`λ_1 > 16`, one minute).
 
+**The safety half's named-prime residue, bounded by the same certificate (NS1003 §72).** At the base the residue is
+the number of ternary vectors in `𝔭` at rank `128` (the free-strata count, by orthogonality — B140), and the sub-box
+clique bound turns the certified radius `14` on `82` coordinates into `\#(𝔭 ∩ \{0,±1\}^{128}) ≤ 5·3^{46} = 2^{75.2}`,
+`51` bits below the budget. So the two halves are one certificate, the named prime drops out of the safety half,
+and what remains open is exactly the characteristic-zero structure theorem of the smooth domain: `(K1)`, `s' ≠ 1`,
+propagation.
+
 ## 6. Status
 
 | link | status |
