@@ -6,6 +6,19 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §61 (2026-09-08) — the sign condition costs `2`, not `2^8`; the dimension-`82` certificate under reduction; no depth `3` at `n = 128`.**
+O026 §115's piercing condition is `ΣY ≡ s_0 \pmod{256}` on the coset set `Y`; a ternary signature with `z` zeros has
+`\binom{z}{(z−2)/2}` realisations whose "both" pairs contribute the **even** `2a_i+128`, so the condition is a support
+parity (**factor `2`**) plus an even residue reached in full by the `b`-subset sums (all `128`, `80` random cases). `[X]`
+§60(b)'s `|I| = 86` reading is superseded: the admissible subfamily on **`82`** coordinates has `2^{127.97} ≥ 2^{126.857}`
+members and **the certificate is `λ_1(L_I) > 18.11`, Gaussian `18.89`, ratio `1.043`.** With `fpylll` installed in-session,
+`L_I` for `I = [0,82)` at `r_{\rm BLS12-381}` was reduced: shortest basis vector `35.06 → 29.38 → 24.66 → 23.69 → 22.14`
+through BKZ-`40`, no vector in the box — evidence, not a certificate (that needs exact enumeration to `0.96 × \text{GH}`).
+O026's "`≤ n/M`" tax is the worst case; for the bulk it is `2`, raising §46(c)'s census by `7` bits, `a^*, δ^*` unchanged.
+**Depth `3`:** all `T = [0,64)∖\{0,w\}`, all `j`, `n = 128`: `3 843` nonzero records, histogram `\{0: 3794, 1: 48, 2: 1\}`,
+unique depth-`2` at §58's `(32,31)`, `v = 154`. Harnesses `ns1003ad_depth3_scan128.py`, `ns1003ae_sign_condition.py`.
+**The prize is not proved.**
+
 **NS1003 §60 (2026-09-08) — the effective routes to the named prime, mapped; `[X]` the Coleman reading corrected.** The
 certificate coordinates are forced (§46(b)–(d): subset sums of the half-system of `μ_{256}`), so the only finite
 certificate is an **injective subfamily**: all ternary vectors on an index set `I` are injective mod `p` **iff**

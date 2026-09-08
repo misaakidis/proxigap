@@ -401,6 +401,14 @@ points has difference radius equal to the lattice's Gaussian shortest vector to 
 term is cheap (`λ_1^{\rm GH} = 43.3` against `22.6`). `[X]` The Coleman reading of the 2026-09-08 review is corrected in
 §60(e): §54's norm is in the evaluation variable, and the "norm-coherent family" lead is withdrawn. `(E2)`, `(E4)` open.
 
+**The certificate, sharpened and reduced (NS1003 §61).** The sign condition that §60 could not place is a condition on
+the coset set, not on the ternary signature, and its "both" pairs contribute even amounts; so it costs the injective
+subfamily a factor `2`, the admissible family on `82` coordinates has `2^{127.97}` members against the `2^{126.857}` budget,
+and the finite certificate for the attack half's use of the named prime is `λ_1(L_I) > 18.11` in dimension `82`
+(Gaussian `18.89`, ratio `1.043`). Lattice reduction run in-session finds nothing below `22.14` through BKZ-`40` and no
+box vector — evidence, not a certificate. On the keystone, every two-point defect at conductor `128` and every layer
+stays below depth `3`, with the single depth-`2` record the one §58 computed. `(C𝔭)`, `(E2)`, `(E4)` open.
+
 ## 6. Status
 
 | link | status |
