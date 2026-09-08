@@ -26,11 +26,18 @@ pieces do exist, in three different languages, and no document held them at once
 | arc | dates | framing | its live ledger |
 |---|---|---|---|
 | **S-series** | 08-30 → 09-01 | Crystalline / TIV at the ramified prime; `(MK)`, mass quantization, phase sets | `SAFETY_2ADIC.md`, `SAFETY_CHAIN.md`, `CRYSTALLINE.md` |
-| **O026** | 09-01 → 09-06 | twist / pencil / census / the layer theorem | `PRIZE_GRAPH.md` |
+| **O lane (O001 → O026)** | 08-31 → 09-06 | *two* framings in one arc: the **Boolean chart** (sets, ANF, the up-set transform, the digit tower) and then twist / pencil / census / the layer theorem | `THE_BOOLEAN_CHART.md` (canonical), `PRIZE_GRAPH.md` |
 | **NS1001 → NS1003** | 09-06 → 09-08 | block rigidity / butterfly / the spectral gap | `THE_COMPLETE_CHAIN.md` |
 
 `PRIZE_GRAPH.md` already performed one such reconciliation (`76515a51`, S039) under
 later-statement-wins. §1 below performs the second, across all three arcs.
+
+> **`[X]` "three arcs" — corrected 2026-09-08 (second pass).** The first draft of this document read
+> the O lane through `PRIZE_GRAPH.md` alone and so saw only its *late* rounds. The lane's **canonical
+> document is `THE_BOOLEAN_CHART.md`** (opened `821f5285`, 2026-09-01, O001: *"the safety record read
+> as Boolean functions — sets, ANF, the up-set transform — with no ring theory, no Galois theory and
+> no valuations named as such"*), and its §§1–8 are a **fourth framing**, not a rehearsal of the
+> third. §1b is the missing column. The audit is §9's second recovery pass.
 
 ---
 
@@ -136,6 +143,38 @@ campaign has given it. Where an arc has no entry, the fact had no name there.*
 **Reconciliation rule.** Where two arcs state the same fact, the NS1003 form governs (it is the
 latest), but the earlier form is *not* thereby refuted, and may carry content the later form
 dropped. The recovery pass (§9) is the audit of exactly that.
+
+---
+
+## §1b. The fourth column — the Boolean chart (O001–O026, `THE_BOOLEAN_CHART.md`)
+
+*Added 2026-09-08 by the second recovery pass (§9). The O lane's early rounds state the same objects
+with **no ring theory, no Galois theory and no valuations named as such** — sets, indicator vectors,
+ANF, the Möbius/up-set transform. Three of its laws turn out to be laws the current arc is already
+using under other names, one of them **unknowingly**.*
+
+| the fact | Boolean-chart name | current-arc name | verdict |
+|---|---|---|---|
+| **the valuation algorithm** | **the escape-digit law** §16 (O026 §38) `[P]`: in `ℤ[x]/(x^h+1)`, `w = x−1`, `e₃(T) = Σ_k a_k w^k` has `v_π = min_k(k + h·v₂(a_k))` | the "π-basis valuation trick" of `ns1004a`–`ns1004g` — *the same formula*, stated for every `j` and generalized to `ℤ[x]/Φ_{p^m}` as `v = min_k(d·v_p(c_k) + k)`, `d = φ(p^m)` | **the same law.** NS1004 re-derived a corpus item already tagged `PROVED`/`LIVE` (`M.escape_digit_law`). What NS1004 adds is only the generalization in `j` and in `p` — worth keeping, but it is **not** a new tool. |
+| **depth = the lowest surviving Möbius coefficient** | **the depth theorem** §2 `[T]`: in `𝔽₂[Z]/(Z^N)`, `[Z^j]f = Σ_i f_i binom(i,j) = ⊕_{i⊇j} f_i` (Lucas), so `v(f) = min{j : the up-set parity of j is odd}` | NS1003 §54's digit formula `d_m = #{S : |S| = j, m ⊆_bits ΣS} mod 2` and its shallow law `v(e_j(T)) = min{m < h : d_m = 1}` | **the same law**; §54 is its `e_j` instance. The Boolean form is the general one. |
+| the leading digit is a **parity count** | the up-set parity *is* the ruler (§2) | NS1004 §4 `(P1)`: `v(x) = v₀ ⟺ #{minimal terms of (CE)} is odd` | **same principle, different expansion.** Both are "the residue field is `𝔽₂`, so every unit is `≡ 1` and the leading digit is a count mod 2". (P1) applies it to the complement expansion; the depth theorem applies it to the Möbius transform. Not one statement — do not cite either as proving the other. |
+| the address ultrametric | §2 `[T]`: `1 + y^d = (1+y^{odd})^{2^{v₂(d)}}`, so `v(1+y^d) = 2^{v₂(d)}` (S111, one line) | the ingredient of `ns1004e`, `v(1−ζ^a) = 2^{v₂(a)}`, generalized there to `p^{v_p(a)}` at every prime | same |
+| **why no mod-2 argument can decide the keystone** | §2 `[T]`: the Hadamard butterfly is `(1 1; 1 1) mod 2` — **rank 1, singular**; Maschke fails and the character basis collapses. Exactly one butterfly survives, the unitriangular `M = (1 0; 1 1)`: *ANF is the QFT of characteristic two* | §29(e)'s "no argument factoring through reduction mod 2 can prove §99" (4 counterexamples at `n = 16`, 564 at `n = 32`) | **the Boolean form is the reason, the NS form is the count.** §29(e) is a measured obstruction; §2 says *why* — there is no character theory left at `p = 2`, only a filtration. Cite §2 alongside §29(e). |
+| the fold, Boolean form | §4 `[T]`: `e₃(X) = A(z²) + (1+z)B(z²)`, and the **level-below criterion** `phase at 2h ⟺ A ≡ B ≡ 0 mod w^{h/2}` — two record conditions one octave down | §37's butterfly split `E_T = E_S · E_U(ζ·)` | the same descent at `j = 3` in ANF coordinates; §37 is the general-`j` form |
+| **pair-freeness at every depth** | §7 `[T, one line]`: a class mod `2^t` inside `ℤ/2h` holds `2^{κ+1−t}` points forming `2^{κ−t}` antipodal pairs, so pair-freeness **caps every depth-`t` class count at `2^{κ−t}`** | — (no current-arc name) | **a quantitative form of fold-injectivity the current arc does not use.** `t = κ` gives back "the shadow is a set"; every `t < κ` is extra. |
+| the ultrametric energy | §3 `[T]`: `Δ(S) = Σ_{i<j} 2^{v₂(a_i−a_j)} = v(∏_{i<j}(y^{a_i}+y^{a_j}))`, closed form by class counts; a **complete invariant of the isometry orbit** (§13) | — | the 2-adic counterpart of the archimedean `‖D‖²` that S155 proved blind. Still **no proved relation to darkness** (§8's own fence). |
+| the digit tower | §7 `[T]` (O002): `digit_i = #{triples with a+b+c ⊇ i bitwise} mod 2`, depending only on occupancy mod `2^{bitlen(i)}` — the **localization theorem**; generated by the record-vector fold on `(e₁,e₂,e₃)` | — | the digits climb the 2-adic tree, one level per bit of `i` |
+| the even-split law | §6 `[M]`: `n₀ = |S ∩ evens|` and `n₁` are **both even** on every phase member. Exhaustive to `h = 16`; 1.4M targeted shadows at 32 and 880k at 64, zero hits | — | `[M]`, and it stays `[M]`: the route through L1 was **refuted** (O026 §18, excess 6 at conductor 32). §7's own table shows it is **not a bounded-depth statement**. |
+| **the born bound** | §16 `[M]`: every **mixed-parity** (non-lift) member has escape depth `d* ≤ 5`, uniformly in the conductor — and *`safety(3) at every conductor ⟸ the born bound at every conductor`*. Proved on the **padding** edge (O026 §25) and the **cross-pair** edge (O026 §26); lifts double exactly `[P]` | `(Θ1)`/`(K1⁺⁺)` — bounded depth | **the strongest hit of this pass. See §9's second pass.** |
+| the kernel / the deep branch | §16 (O026 §40–41): a lift is `T = T' ⊔ iT'`, phase ⟺ `p̄ ∈ K_n = ker(σ₃−3)`; `K_n` in closed generators, `|K_n| = n³/16` `[M]`, enumerated complete at `h = 64` (2 016) and `h = 128` (16 320, all `d* ≤ 5`) | — | the deep branch is **polynomial**, not exponential — the one place a bounded-depth statement was actually *enumerated* rather than sampled |
+| the cocycle ratio | §16 (O026 §39) `[P]`: `r(f) = c(f)/f = F(f)(1 + f^{σ₃−3})`, `c(f) = f³ + σ₃(f)`; universality lemma `r(f) ≡ x^{v/2}w^v mod w^{v+2}` at a unique minimal term | the monovariant `(KS)` asks for | **the closest thing the campaign has to `(KS)`, and it is `j = 3`-only** — the same verdict §9 already gave S142's mass quantization, reached independently. |
+| the carry automaton | S087 `[D]`: the three-addend carry automaton, states `{0,1,2}`; a rise `0→1` needs `t ≥ 2`, an excursion `1→2` needs `t = 3`, and **`2` is unreachable from `0`** | NS1003 §55–56's carry law | the `j = 3` state machine behind the carry law |
+| the conspiracy problem | S088 `[C, unverified]`: *no phase set has its 3-partition parity function spanned by its 2-partition point families* | — | safety(3) reframed in the extremal set theory of the strong antichain. A reframing, not a proof — and safety(3) is now closed outright by §39, so this is of interest only as a **template** for `j ≥ 4`. |
+
+**What this column does *not* contain.** Every result above is at **`j = 3`**, and safety(3) is now
+closed unconditionally (§39, O026 §79(c)). So the lane's *conclusions* are subsumed; what was worth
+recovering is its **machinery and its vocabulary**, and — one item — a proved statement of exactly
+the shape `(Θ1)` needs. Nothing here moves `δ*`.
 
 ---
 
@@ -569,6 +608,61 @@ more than the hits.*
 > conclusion — the first proved quantitative statement on the modular half — **has never been
 > restated in NS1003 vocabulary.** Far from the `≈ 1/p` budget, but proved.
 
+### The second recovery pass — the Boolean / digit lane (2026-09-08)
+
+*The first pass audited eight retired **results**. It did not audit a retired **language**. The O
+lane's canonical document `THE_BOOLEAN_CHART.md` (O001, 2026-09-01) was cited in this file's source
+list at §16 only — its §§1–8, the chart itself, were absent from the dictionary. §1b is the
+correction. Four findings, one of them a correction to this document's own recent work.*
+
+**1. `[X]` NS1004 re-derived a proved corpus law without knowing it.** The valuation algorithm used
+throughout `ns1004a`–`ns1004g` — *"in the π-basis the values `d·v_p(c_k) + k` are pairwise distinct
+mod `d`, so there are no ties and `v = min_k(d·v_p(c_k)+k)`"* — **is** `M.escape_digit_law`
+(O026 §38, `THE_BOOLEAN_CHART.md` §16), tagged `PROVED`/`LIVE` in `corpus/views/ATLAS.md`, stated
+there as `v_π = min_k(k + h·v₂(a_k))`. It was presented in the NS1004 harness headers as a trick of
+that lane's own. **It is not new.** What survives as NS1004's own is only the *generalization*: the
+same law for every `j` (not just `j = 3`) and at every prime power (`d = φ(p^m)` in place of `h`).
+The harness docstrings are corrected in place. *This is the third time in the campaign that a lane
+re-derived another lane's banked law; the standing lesson — read `THE_BOOLEAN_CHART.md` and
+`corpus/views/ATLAS.md` before naming a tool — is now written in §9 rather than learned again.*
+
+**2. The one hit: the born bound is `(Θ1)` at `j = 3`, and three of its four edges are proved.**
+`(Θ1)`/`(K1⁺⁺)` asks for **bounded depth, uniformly in the conductor**. `THE_BOOLEAN_CHART.md` §16
+states exactly that shape at `j = 3` — *every mixed-parity member has escape depth `d* ≤ 5`, at
+every conductor* — and unlike every other bounded-depth claim in this campaign it is **not** a
+sampled classification: the lift edge doubles exactly `[P]`, the **padding** edge is proved
+(O026 §25), the **cross-pair** edge is proved (O026 §26), and the deep branch is *enumerated
+complete* at `h = 64` and `h = 128` because `K_n = ker(σ₃−3)` is polynomial (`|K_n| = n³/16`). Only
+case (i) and the even-split law remain. **This is the template `(Θ1)` has been missing** — and it is
+a template, not a transfer: it is `j = 3`-only, and §9's standing objection applies (it lives
+entirely in the ramified place, with no archimedean ingredient, which §29(e)/§47(f) show is
+necessary). *Read it for its shape — edge-by-edge, with the deep branch made finite by a kernel —
+not for its numbers.*
+
+**3. `[D]` The two lanes together make the open problem's shape quantitative.** Put §16's bound and
+§58's growth law in the same normalization (layer `= h`, conductor `2h`):
+
+| `j` | the cap | depth | **excess above the last full layer** |
+|---|---|---|---|
+| `3` | `v(ē₃(T)) ≤ h + 5` (born bound `[M]`, three edges `[P]`) | 1 | **`5` — an absolute constant** |
+| `h/2 − 1` | `M(h) = 5h/2 − 6` (§58 `[M]`) | 2 | **`h/2 − 6` — `Θ(h)`** |
+
+So a cap exists at **both** ends of the `j` range, and what degrades with `j` is not its existence
+but its excess term: `O(1)` at the bottom rung, `Θ(h)` at the middle layer. `(Θ1)` asserts the
+*depth* stays `≤ 2` throughout — i.e. that the excess never reaches a third layer. **The open
+problem "why does the cancellation cap at `4h − 12`" is the middle-layer instance of a phenomenon
+whose bottom-rung instance is largely proved.** `[D]` — a reading across two lanes' normalizations,
+not a theorem, and the two `j`'s are not connected by any argument yet. It is the first statement
+this campaign has that makes the cap look like one law rather than two coincidences.
+
+**4. Everything else in the lane is `j = 3` and is subsumed.** Safety(3) is closed unconditionally
+(§39). The cocycle ratio (O026 §39) is a genuine monovariant for `j = 3` and no more — **the same
+verdict §9 gave S142's mass quantization, reached independently by a second route**, which is
+itself evidence the verdict is right. The even-split law is `[M]` and its proof route was refuted
+(O026 §18). The conspiracy problem (S088) is a reframing of a now-closed statement. Δ, the digit
+tower and the depth-`t` class-count cap are **live vocabulary with no current consumer** — §1b
+records them so the next lane does not re-derive them a fourth time.
+
 ---
 
 ## §10. Status, and the loose threads
@@ -630,5 +724,7 @@ more than the hits.*
 
 *Sources: `notes/PRIZE_PROOF_NS1003_20260907.md` (§§29–69), `notes/HANDOFF_NS1003_20260907.md`,
 `THE_COMPLETE_CHAIN.md`, `THE_GENERAL_CHAIN.md`, `PRIZE_GRAPH.md`, `STATE.md`,
-`THE_BOOLEAN_CHART.md` §16, and the round notes of NS1001, NS1002 and O026. Harnesses:
+`THE_BOOLEAN_CHART.md` (**all of it** — §§1–8 the chart, §§9–15 the certificate, §16 the radial
+law), `corpus/views/ATLAS.md`, `notes/PRIZE_PROOF_S086`–`S088`, and the round notes of NS1001, NS1002,
+NS1004 and O026. Harnesses:
 `experiments/ns1003*.py`, `experiments/o026*.py`.*

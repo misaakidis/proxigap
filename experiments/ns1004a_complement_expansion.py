@@ -43,10 +43,13 @@ CLAIMS ASSERTED HERE (all exact, no sampling except where stated):
      {0..10, 12..21, 24, 28}.  What survives is only that the attained set has gaps
      (11, 22, 23, 25, 27 never occur at h = 16 or 32).
 
-Valuation algorithm: in Z[zeta_{2h}] = Z[x]/(x^h + 1) write alpha in the pi-basis,
-pi = 1 - zeta.  The values h*v_2(c_k) + k are pairwise distinct modulo h, so there are
-no ties and v(alpha) = min_k (h*v_2(c_k) + k) exactly.  Normalisation v(1-zeta) = 1,
-v(2) = h.
+Valuation algorithm -- NOT NEW, and named here as what it is.  In Z[zeta_{2h}] = Z[x]/(x^h + 1)
+write alpha in the pi-basis, pi = 1 - zeta.  The values h*v_2(c_k) + k are pairwise distinct modulo
+h, so there are no ties and v(alpha) = min_k (h*v_2(c_k) + k) exactly.  Normalisation
+v(1-zeta) = 1, v(2) = h.  This IS the escape-digit law (THE_BOOLEAN_CHART section 16, O026
+section 38; corpus item M.escape_digit_law, tagged PROVED/LIVE), which states it for e_3 as
+v_pi = min_k(k + h*v_2(a_k)).  It was banked in the O lane before this lane restated it; the only
+thing new here is that the same law is used for every j, and in ns1004e for every prime power.
 
 Runtime: about 3 minutes.  The prize is not proved.
 """

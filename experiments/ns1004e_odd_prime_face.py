@@ -57,7 +57,9 @@ fold-injectivity).  q := p^{m-1}; v normalised so v(1 - zeta) = 1 and v(p) = d :
 
 Valuation algorithm: in Z[x]/Phi_{p^m} write alpha in the pi-basis, pi = 1 - zeta.  The values
 d*v_p(c_k) + k are pairwise distinct modulo d, so there are no ties and
-v(alpha) = min_k (d*v_p(c_k) + k) exactly.
+v(alpha) = min_k (d*v_p(c_k) + k) exactly.  At p = 2 this is the O lane's escape-digit law
+(THE_BOOLEAN_CHART section 16 / O026 section 38, M.escape_digit_law, PROVED) with d = h; the
+generalisation to every prime power is what this file adds, not the law.
 
 Runtime: about 5 minutes.  The prize is not proved, and none of this bears on p = 2 beyond
 explaining why it is the exceptional prime.

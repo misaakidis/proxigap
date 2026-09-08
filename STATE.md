@@ -938,6 +938,9 @@ Lean (`Proxigap/`): the reduction MCA ⇒ list kernel, interior/Newton majorizat
 - "One BKZ run decides the residue" (corpus) — a search guarantee, not a certificate; BKZ-40 does not even reach the Gaussian heuristic in dimension 128 (§120(a)).
 - Every margin computed on `x^k` lines (§§119–122: "33 bits", "`2^{67}` vs `2^{128}`") — **`[X]`**: pencils leave 3.8 bits (§123). The ground truths of §116(c), §118 tested `x^k` lines only.
 - The certified enumeration for O3 at BLS12-381 `r` costs `≈ 2^{84}` nodes on a BKZ-40 basis — do not launch it (§108 addendum).
+- **Read `THE_BOOLEAN_CHART.md` and `corpus/views/ATLAS.md` before naming a tool as a lane's own.** NS1004's "π-basis
+  valuation trick" is `M.escape_digit_law` (O026 §38), banked `PROVED` a week earlier; only its generalization to every
+  `j` and every prime power is new (NS1004 §10, `THE_SYNTHESIS.md` §1b). Third such re-derivation in the campaign.
 - No sup-norm Fourier bound certifies TIV-freeness in the prize's sparse regime (§103); the 3-adic unit laws were retracted
   at larger conductors (§§71–74).
 
