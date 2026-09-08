@@ -460,6 +460,14 @@ the records of any fold-injective set are the multiset-sum distributions of the 
 first half of the depth-`1` condition depends on the fold alone (`v_2(j+1) + v_2(a−b) ≥ \log_2h` for two removed
 points). `(DR′)` is the other half — the deep records of the full section against the complement's sums.
 
+**The first theorem of the depth classification (NS1003 §68).** Depth `≥ 1` depends on the fold alone, and for a
+fold missing two points the complement expansion is a sum of terms of known `2`-adic order, so a leading-term
+argument decides it: `2 \mid e_j(T)` iff `v_2(j+1) + v_2(a−b) ≥ \log_2h + 1`, one more than the shallow criterion,
+with the exact order of the shadow otherwise. The antipodal coset is the unique pair with the lowest threshold,
+which is the structural reason the rigid family is the worst. The ties that block the general Toeplitz argument
+are here only among the odd indices and cancel by parity. `(DR′)` for two points is now a statement about the
+second `2`-adic digit on the divisible layers, in the same calculus one layer up.
+
 ## 6. Status
 
 | link | status |
