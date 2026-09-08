@@ -162,5 +162,31 @@ So the two theorems are genuinely open, and the arcs converge: the same ideal, t
 (`j = 1` proved sharp, `j` general open), the same effectivity gap (`2^{1000}` vs `2^{255}`). **Do not re-derive**:
 §104 = §59 (energy floor), Cor 35.1 = safety(1)'s depth form, Thm 34–35 = §54 at `j = 1`.
 
+
+## 7. The characteristic-zero half — two chains, one decisive audit (added 2026-09-08, after §§72–74)
+
+The two chains do not need the same characteristic-zero input:
+
+- **NS1003's chain** (THE_COMPLETE_CHAIN §2) lets the gap of `E_{T⊎D}` sit **anywhere** (Prony/Hankel/Wronskian
+  forms; §34: at the prize a silent run begins no earlier than index `544`), so a general line needs `(TOE)`, whose
+  base case is `(K1)` for **every** `j` — the open keystone.
+- **THE_PROOF's chain** (`THE_PROOF.md` §§4–9, `CHAIN.md` A9, B126–B151) writes the rung-`a` failure as a locator whose
+  **first `a−1` coefficients vanish** (`e_1 = ⋯ = e_{a−1} = 0`, the gap at the bottom — A9 for the monomial pair; for a
+  general line the *proportionality* `Λ_{f_0} = −γΛ_{f_1}` of syndrome polynomials, §2¾), and descends it by the
+  parity split with the window always at the bottom (`Ā(y)B(y) ≡ 1 \bmod y^{⌈a/2⌉}`, §6). At every level the only
+  non-vanishing it uses is **`e_1` of a pair-free carry** (Lam–Leung, the antichain) plus the slack law; its
+  characteristic-zero residue is "horizon-corner rigidity at conductor `≤ 256`" (B151(iv)) and the **measured** entry
+  factors at rungs `3–4` (§11) — **no `(K1)` for general `j` anywhere**. Its terminal cells (B151(iii)) are the
+  `e_1`-face of the base injectivity, which is why B140's residue count is the ternary count (§72 bounds it).
+
+**The decisive audit.** Whether THE_PROOF's descent covers a general line `(f_0, f_1)` — i.e. whether the "shared
+locator / truncated band stack" of §5 and the free-branch row rank of B151(i) hold for arbitrary words, or only for the
+monomial pair on which A9's bottom-gap form is derived — decides which residue the prize actually has: `(K1)` for all
+`j` (NS1003) or corner rigidity at conductor `≤ 256` plus two measured factors (THE_PROOF). §74 shows the general-`j`
+depth route has no leading-term proof; §§32/38/O026 §79 prove the `e_1, e_2, e_3` faces at every conductor. **If the
+audit passes, the characteristic-zero half is one finite conductor-`256` statement plus the replacement of two measured
+factors by proofs; if it fails at a named step, that step is the exact place where `(K1)` beyond `j ≤ 3` is forced.**
+Do this audit before any further work on `(K1)`.
+
 **The prize is not proved.** The chain above is complete in the sense that nothing else is needed; it is
 conditional on `(Θ1)`, `(Θ4)`, `s' ≠ 1`, L4, and the finite computation `(Θ2)`.
