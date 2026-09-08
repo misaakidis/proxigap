@@ -468,6 +468,14 @@ which is the structural reason the rigid family is the worst. The ties that bloc
 are here only among the odd indices and cancel by parity. `(DR′)` for two points is now a statement about the
 second `2`-adic digit on the divisible layers, in the same calculus one layer up.
 
+**The depth-`2` locus, exactly, and a retraction (NS1003 §69).** Whether any section over a fold reaches depth `2` on a
+layer is whether one explicit vector (the second digit of the fold's record) lies in one explicit subspace (the image
+of the section map) — decidable exactly. For two removed points at `h ≤ 128` the answer is: the middle layer, and
+`16 \mid (a − b)` — so `(DR′)` (§63: antipodal cosets only) is false from `h = 64` on, where the fold `\{0, 16\}`
+carries depth-`2` sections (`v = 138`; `266`, `282` at `h = 128`), all still below `5h/2 − 6`. Three removed points
+never reach depth `2` at `h ≤ 64`. The corrected conjecture `(DR_2)` keeps the route to `(K1^{++})` and `(K1)`, now
+with the sectioned maximum over the `16 \mid d` families as its second input.
+
 ## 6. Status
 
 | link | status |
