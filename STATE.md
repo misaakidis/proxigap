@@ -942,6 +942,8 @@ Lean (`Proxigap/`): the reduction MCA ⇒ list kernel, interior/Newton majorizat
   as `(T2)` (the `Q`-law) and the needed shape as `(T4)` (an *upper* bound on `v₂(e_j)`, which proves `(K1)` outright), and
   its review lists the one upper-bound-shaped tool found (KMM 2013 Lemma 5). NS1004 §§1–10 re-walked that wall in three
   coordinate systems without citing it (NS1004 §11, `THE_SYNTHESIS.md` §9 third pass).
+- `[X]` **§58's `5h/2 − 6` is not an Iwasawa `μp^a + λa + ν`**, and **`q`-Lucas is vacuous on `binom(h,l)_ζ`** — the two
+  tools most obviously suggested by `(T2)`'s shape are both already closed by the 2026-09-08 review.
 - **The Stickelberger / Ax–Katz / McEliece / Moreno–Moreno / Adolphson–Sperber family gives LOWER bounds only** — floors,
   not ceilings. It provably cannot supply `(T4)`. Documented dead end, do not re-search it.
 - **Read `THE_BOOLEAN_CHART.md` and `corpus/views/ATLAS.md` before naming a tool as a lane's own.** NS1004's "π-basis

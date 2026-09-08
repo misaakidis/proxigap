@@ -296,7 +296,11 @@ This is the most elementary form of `(K1)`.
 coefficient `≡ 0 mod 4` (`v = 64 = 2h`).
 
 **§58 The exact growth law** `[P]` `[M]` `[X]`. On the rigid family `T_h = [0,h)∖{0,h/2}`,
-`j = h/2 − 1`:
+`j = h/2 − 1`. **`[X]` Corrected 2026-09-08:** the first draft of this entry transcribed only the
+`min(…)` formula and dropped the two branches that give it meaning. `STATE.md`'s own §58 paragraph
+carries them: split `e_j = P + ζQ` on even/odd coefficient indices, so `v(e_j) = min(v(P), v(ζQ))`,
+with `v(ζQ_j) = h + 2^{v₂(j+1)+1} − 6 (+h/2` at the middle`)` — **the `Q`-law**, the remaining
+symbolic step — and `v(P_mid)` the self-similar branch. See §9's third pass and NS1004 §11:
 > **`M(h) = min(h/2 + 2M(h/2), 5h/2 − 6)`, `M(4) = 2`; `M = 2, 8, 24, 64, 154, 314, 634, 1274`
 > at `h = 4..512`; `M(h) = 5h/2 − 6` for `h ≥ 64`.**
 
@@ -567,6 +571,12 @@ are aperiodic. `[X]` the constant-modulus form of unit collapse is false (`V = {
   as §57→§58's growth-law error. **Widen the family and the conductor before conjecturing a
   classification** — and prefer the *inequality* `(K1⁺⁺)` (depth `≤ 2`, values in `[2h, 5h/2−6]`),
   which has survived both refutations, over any statement naming which folds are extremal.
+- **`[!]` "K1" names three different open statements in this repo.** NS1003's `(K1)` is fold-injective
+  non-vanishing of `e_j(T)`. `CHAIN.md`/`FRONTIER.md`'s **`Q.K1_kernel_law`** is *"is every kernel vector
+  a symmetry — rank `= 2t − 1 − #(independent local symmetries)"*, classically **Prouhet rigidity on
+  2-power domains**, and it comes with its own warning that *"the budget CANNOT close on K1 alone"*
+  (its partner is `Q.K6_fibre_law`, per-stratum image bounds). `FRONTIER.md`'s **`Q.keystone`** splits
+  `|F_j|` for odd `j` into a third pair also called `K1`/`K2`. **Never cite "K1" bare.**
 - **A margin of `x` bits is a distance in `n` to a cliff**, so *any argument that proves safety
   robustly in `n` is wrong.* A free correctness test for every candidate proof.
 
@@ -703,8 +713,25 @@ campaign's standing error, caught before banking rather than after.
    anywhere."*
 4. **Hasse–Schmidt generalized Leibniz rule** — §56's `D_m` are literally Hasse derivatives at 1.
 
-**Documented dead end — do not re-walk.** Stickelberger, Ax–Katz, McEliece, Moreno–Moreno,
-Adolphson–Sperber are **lower** bounds on valuations, i.e. obstructions. `(T4)` needs a ceiling, so
+**The one ceiling-shaped rung the campaign already owns, and never cites** `[P]` `[T]`. From the
+review's broad sweep: our vanishing condition **is** cyclotomic divisibility of a subset-sum mask —
+the object of the **integer-tiling** literature. With `A_j(x) = Σ_{|S|=j}x^{ΣS}` (`A_j(1) = binom(|T|,j)`),
+`e_j(T mod 2^a) = 0 ⟺ Φ_{2^a} ∣ A_j`, and Coven–Meyerowitz Lemma 1.1(4) gives `Φ_{2^a}(1) = 2`. Hence
+
+> **`e_j(T mod 2^a) = 0` at `r` distinct levels `a` ⟹ `2^r ∣ binom(|T|,j)`.**
+
+Two lines from unique factorisation in `ℤ[x]`; §28(b) is `r = 1`. `experiments/ns1003aa_tiling_corollary.py`,
+re-run: PASS, `{r=1: 6573, r=2: 1976, r=3: 408, r=4: 12}`, zero violations. It bounds vanishing **across
+the fold tower**, not `v(e_j)` at one conductor, so it is not `(T4)` — but it is the only statement in
+the corpus that bounds a *number of vanishing levels* by an independently computable arithmetic
+quantity, and it is unreferenced everywhere else in this document.
+
+**Documented dead ends — do not re-walk.** Stickelberger, Ax–Katz, McEliece, Moreno–Moreno,
+Adolphson–Sperber are **lower** bounds on valuations, i.e. obstructions.
+`[X]` **§58's `5h/2 − 6` is not an Iwasawa `μp^a + λa + ν`** — Weierstrass preparation over `Λ = ℤ₂[[T]]`
+was transcribed from two primaries and does not give the shape needed; that closes the Λ-algebra lane.
+`[X]` **`q`-Lucas is vacuous on `binom(h,l)_ζ`** — which kills the first tool anyone would reach for at
+`(T2)`, since `(T2)` *is* an identity among Gaussian binomials at a root of unity. `(T4)` needs a ceiling, so
 that entire family provably cannot supply it. (Aubry–Langevin 2006 is the closest published relative
 of §54's digit formula and is still the wrong direction.)
 
