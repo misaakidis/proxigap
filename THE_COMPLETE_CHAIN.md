@@ -505,6 +505,13 @@ the depth program of §§66–70 is the `2`-adic Taylor expansion of the minor i
 Measured: no vanishing minor and depth `≤ 2` at `n = 16` (exhaustive), `32`, `64` — `(TOE^{++})`. The keystone is
 unchanged in content and now has one classical name; the chain's status below is unchanged.
 
+**The row rung (NS1003 §78).** The DFT-minor form is symmetric in rows and columns; on the row side the reduction at
+`𝔭` is Chebotarev's own argument: `\det F_n[S,M] = a_δ(ζ^M)s_{λ_S}(ζ^M)` and `s_{λ_S}(ζ^M) ≡ ∏_{s<s'}(s'−s)/∏(k'−k)`.
+A set with the `2`-adic difference profile of an interval is therefore full-spark, with `v(\det F_n[S,M]) =
+Σ_{μ<μ'}2^{v_2(μ'−μ)}` exactly — and every full section and every odd-step-AP fold has that profile. So the keystone
+`(K1)`/`(TOE)` at conductor `256` is **closed at `\|U\| = 128`** and on the AP-fold family for every `\|U\|`, with every
+`𝔭`-adic digit in closed form; what remains is the doubly-even pairs (`S` and the window both of even Weyl dimension).
+
 ## 6. Status
 
 | link | status |
