@@ -71,6 +71,14 @@ is the no-tie statement off the middle layer and the norm-parity statement on it
 computations at any conductor (the `τ ∈ \mathrm{im}\,L_V` test of §69 is the depth-`2` version) and the symbolic
 proof is the open work.
 
+**Added 2026-09-08 (NS1003 §77) — the object, named.** `(Θ1)`'s minors are the rectangular Schur functions
+`s_{((q+1)^j)}(ζ^S)`, i.e. the minors of the `2^k`-point DFT with pair-free rows and two-interval columns — so the
+"`2`-power Chebotarev" above is literally a Chebotarev-type statement about `F_{2^k}`. Rung `0` of its `2`-adic ladder is
+the Weyl dimension mod `2` (empty at `m = 128`), Lascoux's expansion is the whole ladder, and the depth tower is the
+`2`-adic Taylor expansion of the minor in the top-bit signs over the fold (depth `2` = §69's linear layer). The
+bounded-depth statement is now `(TOE^{++})`, measured to `n = 64`; the proof shape to try next is the decimation
+recursion `[A \| ΣD_0B]` (transversality at conductor `h`), and the external check is Delvaux–Van Barel (2008).
+
 ## 3. `(Θ2)` — the certificate (one computation)
 
 `λ_1(L_I) > 18.11` for `I = [0,82)` and two random `82`-subsets, `L_I = 𝔭 ∩ ℤ^I` the prime ideal `(p, ζ_{256} − g)`
