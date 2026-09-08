@@ -69,6 +69,7 @@ recursion — reducing the census to asymmetric-at-top counts at a single generi
 | 17 | `notes/V2_iterated_fold_law_20260813.md` | **Theorem V**: `v₂(d₁(A)) = ord_{x=1}(P_A mod 2)` — the ramified fibre computed. |
 | — | `refs/REFS_THE_LANDSCAPE.md` + digests (incl. `DIGEST_gs99…`, `DIGEST_glstw…`) | Sources; the `ε ↔ h/n` dictionary; convention warnings. |
 | — | `notes/LIT_RESEARCH_PROMPT_20260813.md` | **Next action #1, ready to hand off.** Self-contained brief for a literature agent: the Stepanov/unlikely-intersections fetch, the [CS25]/[KKH26] novelty check, then circulants, equidistribution, pattern theorems, RM. |
+| — | `notes/LIT_RESEARCH_PROMPT_SMOOTH_DOMAIN_20260908.md` | **Ready to hand off (2026-09-08).** Self-contained brief for a literature agent on the *arithmetic of the smooth domain*: which properties of `μ_{2^m}` / `ℤ[ζ_{2^m}]` the `(K1)` programme (NS1003 §51–§58) has not used — prime-power uncertainty and vanishing coefficients (is the keystone already in the literature?), exact `2`-adic valuations (Stickelberger, Ax–Katz/McEliece, `q`-binomial supercongruences for the `Q`-law), the cyclotomic `ℤ_2`-tower (Coleman's norm operator, Iwasawa at `2`, cyclotomic units), `𝔽_2[ℤ/2^a]` and `ℤ_4`-negacyclic codes, zero-sum counting over `ℤ/2^m`, cyclic sieving — plus a broad scan of how smooth domains are used in lattice crypto, STARKs, quantum synthesis, sequences, signal processing, physics and combinatorics, deliverable a property map. |
 
 ## 2. The proof chain, with honest status
 
