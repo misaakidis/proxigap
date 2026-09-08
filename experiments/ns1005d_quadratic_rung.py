@@ -24,12 +24,17 @@ Because (-2)^{|R|} = 0 mod 8 for |R| >= 3, MODULO 8 THE LADDER TRUNCATES AT |R| 
           -- QUADRATIC in 1_s.  The left side is the CARRY of the linear rung, which is exactly
           why (P1) does not iterate (NS1004 s5).
 
-    (Theta1)  <=>  for every fold V and every s in ker L_V, (r3) FAILS.
+    (Theta1)  <=>  for every fold V and every s in the COSET s0 + ker L_V, (r3) FAILS.
+    (rung 2 is affine: L_V(1_s) = alpha'.  When alpha' is not in im L_V the fold carries no
+     depth-2 section at all and (r3) is vacuous there.)
 
-dim ker L_V is about 7h/8 against h quadratic equations.  That is the heuristic reason (Theta1)
-holds -- and it is falsifiable: by the affine Ax-Katz/Warning count, if the effective rank of the
-quadratic system on ker L_V dropped below about dim/2, solutions would be FORCED and (Theta1)
-would be false.  This harness measures that margin.
+dim ker L_V is about 7h/8 against h quadratic equations -- the heuristic reason (Theta1) holds.
+[X] An earlier version of this docstring claimed affine Ax-Katz/Warning FORCES solutions once the
+rank drops below dim/2, so that a low rank would refute (Theta1).  That is wrong: Chevalley-Warning
+bounds the NUMBER of common zeros (p divides it), and 0 is divisible by p.  For a HOMOGENEOUS system
+that forces a nontrivial zero because the trivial one exists; ours is AFFINE, so the theorem is
+silent on an empty solution set.  There is no falsification test here -- only a measure of how
+overdetermined the system is.
 
 WHAT IS ASSERTED.  (a) the mod-8 truncation (Q), coefficientwise, on every (V, s, j) tested;
 (b) rank L_V = h/8 + 2 on the rigid fold at h = 32, 64, 128 -- reproducing s63's 6, 10, 18, which
