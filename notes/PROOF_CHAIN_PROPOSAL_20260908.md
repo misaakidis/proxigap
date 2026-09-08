@@ -75,8 +75,11 @@ proof is the open work.
 
 `λ_1(L_I) > 18.11` for `I = [0,82)` and two random `82`-subsets, `L_I = 𝔭 ∩ ℤ^I` the prime ideal `(p, ζ_{256} − g)`
 in the power basis (§59–§62). Certified: radius `12` on all three (§62), **radius `14` on `I = [0,82)`** (today,
-`8571` s from a BKZ-`40` basis). Cost `∝ R^{22}`: the remaining factor is `(18.11/14)^{22} ≈ 2^{8.2}`, i.e. a
-workstation-month at this speed, or days on a BKZ-`60` basis. Expected to hold with probability `≈ 1 − 2^{−9}`
+`8571` s from a BKZ-`40` basis). Measured scaling from radius `12` to `14` is `75× ≈ (14/12)^{28}`, not
+`R^{22}`: the remaining factor to `18.11` is `≈ 2^{10.4}`, i.e. **months of one core at this speed**, and O026 §161(a)
+prices the full Gama–Nguyen–Regev enumeration on a BKZ-`40` basis at `2^{55.5}` nodes `≈ 70` core-years; a BKZ-`60`
+basis cuts bits, not orders of magnitude. `[X]` §62's "workstation-week" and this note's first "workstation-month"
+are both too optimistic. Expected to hold with probability `≈ 1 − 2^{−9}`
 (GH `18.89`). This closes L5, the attack half at the named prime, with no further theory.
 
 ## 4. `(Θ4)` — the named-prime safety count (the wall)
@@ -123,6 +126,39 @@ independently. The first thing to do on this link is the synthesis's thread 4: c
    **descent of `(Θ4)` itself** — whether the count at conductor `256` is a sum over conductor-`128` counts with
    the same energy floor (the family `𝓛(n,a)`, §65(c)); (iii) **the sub-box union** — whether `[−2,2]^{128}` is
    covered by `2^{c}` sub-boxes of dimension `≤ 83` on which `(Θ2)`-type certificates apply, with `c ≤ 67 − 42`.
+
+
+## 6. Prior art in the other arcs — has any of this been proved already? (checked 2026-09-08 against `THE_SYNTHESIS.md`, the O026 note, the S-series ledgers and the prize-track arc)
+
+**`(Θ1)` — no.** No arc proves a depth ceiling beyond `j = 1`. The closest proved results:
+- **Prize-track Corollary 35.1**: `v_λ(σ_1(S)) ≤ u/2 − 1` for every antipodal-free `S` — a *sharp* depth ceiling at
+  `j = 1` (attained by the half-subgroup, Theorem 37: `v_λ(σ_1(S_m)) = (u/2)(1 − 1/m)`); Theorems 34–35 (submask
+  inversion, `= §54`'s shallow law at `j = 1`); Theorem 36 (separation at `a ≡ 6 \pmod 8`: `v(σ_3) ≥ v(σ_1) + 1` by
+  Newton's identity and "every unit is `≡ 1 \pmod λ`") — the same leading-term calculus as §68, at `j ≤ 3`.
+- **S-series `[P, S113]` depth–weight bound**: `v(m_A) ≤ h − h/|A|` with equality **iff `A` is a coset of a
+  `2`-power subgroup** — a five-line parity-split induction, in the shadow ring, at `j = 1`.
+- **NS1003 §29(e)** already recorded that every mod-`2` counterexample sits **at the middle coefficient
+  `j = k/2`** — the middle-layer phenomenon was seen in the shadow before §69–§70 saw it in the depth.
+- **Constraints on any proof** (`THE_SYNTHESIS.md` §9): no argument factoring through the mod-`2` shadow (§29(e)); the
+  parity lever is exhausted (§47(f)) — a proof must use *values* beyond mod `2`. The proof shape of §2 above complies:
+  it works with exact valuations through the Frobenius tower, and its middle-layer input (reciprocity `= ⟨−1⟩`, the
+  duality face) is the second face the synthesis says is necessary.
+
+**`(Θ4)` — no.** Not proved; three proved neighbours, none of which reaches the answer rung:
+- **O026 §106** `[P as marked]`: injectivity at the unramified place is exactly "no ternary vector in `𝔭 = (p, ζ−g)`";
+  Minkowski certifies it iff `p > L^{L/2}`, i.e. at rank `L_{cert} = 64` for 256-bit fields — **correlated agreement
+  unconditionally at `δ' = 1 − ρ − a'/n`, `a' = 2a^* − 1 = 16385`** (hmm: `a' = 8193` vs `a^* = 8193` — the table gives
+  `a'` binary `8193`, `\{−2..2\}` reading `16385`), beyond Johnson in every menu row. The band to `δ^*` is the open part.
+- **O026 §100** `[P]`: the `𝔭`-silent fraction of pair-free configurations is `≤ (5/2)\log_p n ≤ 5/64` — the one proved
+  quantitative statement on the modular half (its hypothesis, ℤ-safety(3), is now unconditional by §39).
+- **O026 §161** `[P]+[D]`: the layer theorem — safety for all sufficiently large `r ≡ 1 \pmod{256}` given the char-`0`
+  count, with the effective threshold **`r_0 ≈ 2^{10^3}` provable** against `r ≈ 2^{255}`; and pigeonhole: on all `128`
+  coordinates a nonzero `d ∈ \{−2..2\}^{128}` with `Σ d_ag^a ≡ 0` *exists* for every prime `< 2^{256}`, so `(Θ4)` is a
+  count, never an emptiness — the attack's `84` coordinates sit `61` bits below the pigeonhole threshold.
+
+So the two theorems are genuinely open, and the arcs converge: the same ideal, the same rung, the same ceiling shape
+(`j = 1` proved sharp, `j` general open), the same effectivity gap (`2^{1000}` vs `2^{255}`). **Do not re-derive**:
+§104 = §59 (energy floor), Cor 35.1 = safety(1)'s depth form, Thm 34–35 = §54 at `j = 1`.
 
 **The prize is not proved.** The chain above is complete in the sense that nothing else is needed; it is
 conditional on `(Θ1)`, `(Θ4)`, `s' ≠ 1`, L4, and the finite computation `(Θ2)`.
