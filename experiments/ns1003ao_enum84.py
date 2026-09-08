@@ -1,3 +1,7 @@
+#!/usr/bin/env python3
+"""
+NS1003 section 71 [R] -- the dimension-84 certificate for the Plotkin closure: usage  ns1003ao_enum84.py 84 12 13.5 14
+"""
 """Certificate on I = [0, 84) at radii 12, 13.5, 14: lambda_1(L_I) > R by exact enumeration after BKZ-40.
 With Plotkin's clique bound every collision class of the ternary family on I has <= N(R) members,
 N(R) = floor((R^2+1)/(R^2+1-2|I|)), so the distinct certificates number >= |F|/N(R)."""
@@ -17,7 +21,7 @@ BKZ.reduction(B, BKZ.Param(block_size=40, max_loops=8, flags=BKZ.AUTO_ABORT | BK
 M = GSO.Mat(B, float_type="ld"); M.update_gso()
 gh = math.sqrt(d / (2 * math.pi * math.e)) * r ** (1.0 / d)
 print(f"I=[0,{d}): BKZ-40 shortest basis vector {math.sqrt(M.get_r(0,0)):.3f}, GH {gh:.2f}, box radius {2*math.sqrt(d):.2f}  [{time.time()-t0:.0f}s]", flush=True)
-with open(f"{sys.argv[0].rsplit('/',1)[0]}/basis{d}_bkz40.txt", "w") as f: f.write(str(B))
+with open(f"/tmp/basis{d}_bkz40.txt", "w") as f: f.write(str(B))
 for R in radii:
     t0 = time.time()
     try:

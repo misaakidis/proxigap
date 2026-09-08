@@ -1,3 +1,7 @@
+#!/usr/bin/env python3
+"""
+NS1003 section 71 [T] -- (K2) certified outright at ranks 32, 64, 72, 80: no nonzero {-2..2}-vector in the ideal lattice at conductor 2h.
+"""
 """(K2) at rank h = 64 (conductor 128) for r_BLS12-381: is there a nonzero v in {-2..2}^64 with sum v_i g^i = 0 mod r,
 g of order 128?  Lattice L = {v : sum v_i g^i = 0 mod r}, det r, dimension 64; box radius 2*sqrt(64) = 16;
 GH = sqrt(64/(2 pi e)) r^{1/64} ~ 30.7.  Certify lambda_1 > 16 by exact enumeration after BKZ.  Also rank 80 and 84."""
