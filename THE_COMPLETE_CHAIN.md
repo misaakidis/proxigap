@@ -483,6 +483,13 @@ grows harder as `v_2(d)` falls. The exact test of §69 applied to four-point fol
 2c, c + h/2\}` on the layer `h/2 − 2` — so the depth-`2` locus is not a short list; what stands is `(K1^{++})`,
 depth `≤ 2`, with every depth-`2` value seen in `[2h, 5h/2 − 6]` and the rigid family the maximum.
 
+**The attack half closes from a partial certificate (NS1003 §71).** The attack does not need the certificate map to
+be injective; it needs more than `2^{126.857}` distinct values, and Plotkin's clique bound turns any certified radius
+`R` with `R^2 + 1 > 2|I|` into a bound on every collision class. On `|I| = 84` the radius `13.5` — hours of exact
+enumeration, not months — gives at least `2^{127.55}` distinct certificates. With that run the lower half of the
+two-sided answer, `ε_{\rm mca}(δ) > 2^{−128}` for every `δ > δ^*` at the named prime, is unconditional. The modular
+keystone is also certified outright at the bracket `h = 64` (`λ_1 > 16`, one minute).
+
 ## 6. Status
 
 | link | status |
