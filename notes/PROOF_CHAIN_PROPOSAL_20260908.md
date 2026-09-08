@@ -60,7 +60,7 @@ hold (Tao's uncertainty principle fails for combs, §50). Why it is the natural 
   `ζ^{−ΣT/2}e_{k/2}` lies in the real subfield, where valuations are even. This is why depth `2` is confined to the
   middle layer and why every depth-`2` valuation is even.
 
-**Proposed proof shape.** Induction on the conductor through the Frobenius identity: assume depth `≤ 2` at `n`
+**Proposed proof shape** `[X]` **(NS1003 §74: false as stated — on every divisible record the convolution's minimal terms tie and its valuation exceeds the minimum; the second layer is cancellation, §§55–56's carry law, not a leading term).** Induction on the conductor through the Frobenius identity: assume depth `≤ 2` at `n`
 for all fold-injective sets; at `2n`, depth `3` of `e_j(T̃)` needs `v(Σ_{i<j}(−1)^ie_ie_{2j−i}) ≥ 5h` with every
 factor of depth `≤ 2`; off the middle layer the pairs `(i, 2j−i)` are not reciprocal and the leading term of the
 convolution is a single product (to be proved: no ties); on the middle layer the sum is a sum of norms and the
