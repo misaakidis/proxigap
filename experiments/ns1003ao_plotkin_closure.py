@@ -16,7 +16,8 @@ and sign conditions of section 61), and gamma(v) = gamma(v') iff v - v' lies in 
   inside I, (3^83 - 1)/2 of them; the sign parity halves that, exactly (3^83 - 1)/4 -+ 2^64): R = 14 gives N <= 6 and
   |F|/6 = 2^126.967 > 2^126.857 -- 0.11 bits to spare.  THE CERTIFICATE THAT LANDED: exact enumeration on I = [0,83) at
   radius 14 returned NONE (ns1003ao_enum84.py 83 14, BKZ-40 basis, 18 899 s; scratch enum83.log).  So the attack half
-  at r_BLS12-381 is closed by that run; the |I| = 84 run (radii 13.5, 14) continues only to widen the margin.
+  at r_BLS12-381 is closed by that run.  The |I| = 84 run then also returned NONE at radius 13.5 (24 918 s; scratch
+  enum84.log): N <= 12, |F|/12 = 2^127.55, 0.7 bits to spare; its radius-14 pass continues.
   The full injectivity radius 2 sqrt(|I|) is NOT needed; the radius 14 certified on |I| = 82 (section 62, 8571 s) gives
   N <= 5 there and 2^125.65 -- 1.2 bits short -- which is why |I| >= 83 is used.
 Checks: (a) the clique bound against brute force on a small instance (all ternary vectors, all collision classes, the true
