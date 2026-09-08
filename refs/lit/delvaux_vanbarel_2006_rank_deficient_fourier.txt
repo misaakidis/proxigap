@@ -1,0 +1,144 @@
+================================================================================
+[DVB08]  Delvaux & Van Barel — RANK-DEFICIENT SUBMATRICES OF FOURIER MATRICES
+================================================================================
+TIER 1 — Spine B (arithmetic machinery).
+ROLE    *** The paper NS1003 §51 could not obtain (paywalled, cited [S] from the
+        abstract).  Obtained 2026-09-08 as the authors' KU Leuven technical
+        report TW470 and read in full.  It is the closest published sibling of
+        the campaign's keystone (K1_p): it studies exactly which submatrices of
+        the prime-power Fourier matrix F_{p^m} are rank-deficient, and its
+        extremal examples are built from cosets of the order-p^{m-k} subgroup —
+        the "unless = cosets" shape (K1_p) conjectures.  It does NOT contain
+        (K1) or (K1_p): its object is a MINOR det F(I,J), a two-index-set
+        object; ours is e_j(T), the elementary symmetric function of ONE index
+        set.  §51's [S] tag can now be replaced by a read citation, and §51's
+        sentence "their abstract does not state a nonsingularity criterion for
+        one-per-coset rows" is confirmed against the full text. ***
+STATUS  Published.  Read status: PRIMARY, READ IN FULL (2006 report text).
+
+--------------------------------------------------------------------------------
+1. BIB ENTRY
+--------------------------------------------------------------------------------
+@article{DelvauxVanBarel2008,
+  author  = {Steven Delvaux and Marc Van Barel},
+  title   = {Rank-deficient submatrices of {F}ourier matrices},
+  journal = {Linear Algebra and its Applications},
+  volume  = {429},
+  pages   = {1587--1605},
+  year    = {2008}
+}
+Preprint actually read: Report TW470, Dept. of Computer Science, K.U. Leuven,
+28 September 2006, https://www.cs.kuleuven.be/publicaties/rapporten/tw/TW470.pdf
+
+WHICH VERSION TO CITE.  Cite the LAA 2008 article; quote theorem numbers as
+"TW470 Thm N".  The report and the journal version share title, abstract and
+theorem numbering through Theorem 13, but they were NOT diffed against the
+published pagination — do not attribute page numbers in 1587–1605 to a specific
+theorem without checking the offprint.
+
+--------------------------------------------------------------------------------
+2. NOTATION AS THAT PAPER FIXES IT
+--------------------------------------------------------------------------------
+F_n            the n x n Fourier (DFT) matrix, entries omega^{ij}, omega = zeta_n.
+F(I,J)         the submatrix on row set I and column set J.
+H(v)           Hamming weight (number of nonzero entries) of a vector v.
+H_{F_{p^m}}(d) the "Hamming number": the minimal number of rows that must be
+               deleted so that the remaining submatrix on ANY d columns is
+               guaranteed rank-deficient.
+CLASH WITH OUR NOTATION: their H is a Hamming weight / Hamming number; our H is
+the half-arc [0,h) (the ground state).  Their n is the matrix order (our n).
+
+--------------------------------------------------------------------------------
+3. THE WORK
+--------------------------------------------------------------------------------
+The paper asks, for F_n with n a prime power, how large a submatrix can be while
+still being rank-deficient, and exhibits the extremal configurations.  The answer
+is exact at every prime power and every column count, and the extremal
+configurations are coset-built.
+
+--------------------------------------------------------------------------------
+4. METHODOLOGY
+--------------------------------------------------------------------------------
+Generalized Vandermonde determinants factor as (Vandermonde) x (Schur function)
+[their Thm 3, Mitchell 1881 reproved], with an explicit formula for the sum of
+the coefficients of the Schur factor.  Nonvanishing is then forced by a
+divisibility invariant: a vanishing integer polynomial in omega = zeta_{p^m} must
+have its number of terms divisible by p [their Lemma 9].  The achievability half
+is a block decomposition of F_{p^m} under the digit-reversing permutation
+[their Lemma 8].
+
+--------------------------------------------------------------------------------
+5. CONTRIBUTIONS (every numbered item that matters to us)
+--------------------------------------------------------------------------------
+Thm 1   For F = F_{n_1} (x) ... (x) F_{n_k}, n = n_1...n_k, and any nonzero v:
+        H(Fv) * H(v) >= n.   ATTRIBUTED TO MATOLCSI & SZUCS 1973.
+        *** This corrects a repo assumption: the general (non-sharp) Kronecker
+        uncertainty principle predates Tao 2005 by three decades; Tao is cited
+        by DVB only for the sharp PRIME-order refinement. ***
+Thm 3   (Mitchell 1881) generalized Vandermonde = Vandermonde x Schur, with an
+        explicit sum-of-coefficients formula for the Schur factor (their eq. 8).
+Thm 5   CHEBOTAREV, full strength: "Let p be a prime number.  Then the Fourier
+        matrix F_p does not contain any singular square submatrix."  EVERY square
+        submatrix F(I,J) — not only the principal ones.  Origin attributed to
+        Chebotarev 1926 via Frenkel; alternate proof credited to Evans-Isaacs.
+Lemma 8 The digit-reversing permutation P exhibits P F_{p^m} P as a
+        p^{m-k} x p^k grid of RANK-ONE blocks, for every k = 1..m-1: every
+        extremal rank-deficient submatrix is built by collecting whole
+        p^k-residue-class blocks, i.e. cosets of the order-p^{m-k} subgroup.
+Lemma 9 For n = p^m the minimal polynomial of zeta_n is
+        1 + omega^{p^{m-1}} + ... + omega^{(p-1)p^{m-1}}, hence any vanishing
+        integer polynomial in omega has its number of terms divisible by p.
+        *** This is exactly the campaign's "mod-p shadow" (§29(e), §51(f)).  DVB
+        use it at EVERY m, not only m <= 2 — but only to bound the SIZE of a
+        rank-deficient submatrix, never to characterise which e_j vanish. ***
+Thm 10  THE KEY EXACT RESULT.  For p^m a prime power and d with
+        c*p^k <= d < (c+1)*p^k, c in {1..p-1}, k in {0..m-1}:
+              H_{F_{p^m}}(d) = (p - c + 1) * p^{m-k-1},   EXACTLY.
+        Achievability = Lemma 8's coset construction; sharpness = the same
+        mod-p divisibility mechanism as Thm 5.
+Rmk 11  Identifies Meshulam's 2003 general bound ("grid points must lie on or
+        above the polyline through the divisor points") as the general form, and
+        notes Thm 10 shows the polyline is EXACTLY attained at every p^m.
+Thm 13  For n ODD, F_n is unitarily similar to a real block-diagonal diag(C,S)
+        via Givens rotations pairing k with n-k.  The authors say they could not
+        find a reference for it.  (n odd — does not apply to our 2-power case.)
+
+--------------------------------------------------------------------------------
+6. LIMITATIONS (as they bear on us)
+--------------------------------------------------------------------------------
+L1  OBJECT MISMATCH, decisive.  Everything is about minors det F(I,J): a
+    TWO-index-set object.  Our e_j(T) is the elementary symmetric function of
+    ONE index set.  Both descend from the generalized-Vandermonde/Schur toolbox,
+    but DVB never specialise to e_j and no statement of theirs implies (K1_p).
+L2  Thm 10 bounds the SIZE of the largest rank-deficient submatrix; it does not
+    classify which (I,J) are singular.  A set-level "unless" clause is therefore
+    NOT available from this paper.
+L3  Direction: Thm 10 is exact on sizes, but carries no p-adic valuation
+    statement — nothing here bears on (T4)'s need for an upper bound on v.
+L4  The text read is the 2006 report, not the 2008 offprint (see §1).
+
+--------------------------------------------------------------------------------
+7. RELATION TO THE CAMPAIGN
+--------------------------------------------------------------------------------
+INCUMBENT for "what is known about singular submatrices of F_{p^m}".  Cite it in
+NS1003 §51(d) in place of the [S] abstract-only citation, and wherever the
+mod-p shadow is introduced (§29(e), §51(f)) — Lemma 9 is that shadow, published,
+and used at every m.
+PRECEDENT for the shape of a sharp answer: Thm 10 + Lemma 8 say that at every
+prime power the extremal degenerate configuration is coset-built.  That is the
+"unless" clause (K1_p) conjectures, proved for a neighbouring object.
+NOT A HAZARD: it neither proves nor contradicts (K1)/(K1_p).
+WHERE TO CITE: the related-work paragraph of any write-up of the keystone, and
+§51's literature sentence.
+
+--------------------------------------------------------------------------------
+8. CONVENTION / NUMBERING WARNINGS
+--------------------------------------------------------------------------------
+- Theorem numbers here are TW470's.  Verify against LAA 429 before final citation.
+- Their H is Hamming, ours is the half-arc.  Do not let the letter collide in a
+  write-up that quotes both.
+- Thm 1 is Matolcsi-Szucs 1973, NOT Tao.  Attribute the sharp prime-order
+  statement to Tao 2005 and the general Kronecker inequality to Matolcsi-Szucs.
+- Tao's own paper is reported (by our item-1 scan) to misspell Evans-Isaacs as
+  "Evans-Stark" and to misdate it 1977; the correct reference is Evans & Isaacs
+  1976.  Do not propagate Tao's typo.

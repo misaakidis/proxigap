@@ -6,6 +6,24 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**Literature review of the smooth domain (2026-09-08) — the Frobenius tower is Coleman's norm operator; the keystone is not published.**
+Six scanners ran `notes/LIT_RESEARCH_PROMPT_SMOOTH_DOMAIN_20260908.md`, plus one in-session broad sweep; report
+`notes/LITREVIEW_20260908_smooth_domain.md`, detail in `notes/litreview_20260908/`. **(a)** §54's identity
+`E_T(−Y^2) = E_{T̃}(Y)E_{T̃}(−Y)` is, letter-for-letter, **Coleman's norm operator** at `p = 2` (Coates–Sujatha
+Def. 2.2.1 / Prop. 2.2.3, after Coleman 1979) with the twist resolved to `𝒩f = f`; Coleman's interpolation theorem
+is about **units**, and our records are not units, so "is any family norm-coherent up the tower?" is the new top lead.
+**(b)** `(K1)`/`(K1_p)` are **not** in the literature — it studies Fourier **minors** `\det F(I,J)` (two index sets),
+never `e_j(T)` (one). Delvaux–Van Barel was **obtained in full** (KU Leuven TW470): its Lemma 9 *is* our mod-`p`
+shadow, used at every `m`; its Thm 10 + Lemma 8 give the exact extremal **coset-built** configuration; digest in
+`refs/lit/`. **(c)** §58's `5h/2 − 6` is **not** an Iwasawa `μp^a + λa + ν`. **(d)** Every divisibility theorem in
+range (Ax–Katz, McEliece, Stickelberger, Gross–Koblitz at `p=2`) is a **floor**; `(T4)` needs a ceiling, and the only
+upper-bound-shaped technique found is Kliuchnikov–Maslov–Mosca 2013 Lemma 5. **(e)** `q`-Lucas is **vacuous** on
+`\binom hl_ζ`. **(f)** Broad sweep (`..._broad.md`): our vanishing condition *is* cyclotomic divisibility of a
+subset-sum mask — the object of the integer-tiling literature — and Coven–Meyerowitz's `(T1)` bookkeeping yields a
+**new rung**: vanishing at `r` levels of the fold tower forces `2^r \mid \binom{|T|}{j}`
+(`experiments/ns1003aa_tiling_corollary.py`, PASS, `r = 4` observed), with §28(b) the case `r = 1`. Twelve citation
+corrections; five documented dead ends. **The prize is not proved.**
+
 **NS1003 §58 (2026-09-07) — the exact growth law of the worst family.** Split `e_j = P + ζQ` (even/odd coefficient
 indices), `v(e_j) = \min(vP, vζQ)`; self-similarity `T_h = 2T_{h/2} ⊔ (2[0,h/2)+1)` gives `e_j(T_h) = Σ_lζ^{l^2}[h/2,l]_ξ e_{j−l}(T_{h/2})`.
 Measured: `v(ζQ_j) = h + 2^{v_2(j+1)+1} − 6 (+h/2 \text{ at the middle})` for every odd layer, `v(P_{\rm mid}) = h/2 + 2M(h/2)`;
