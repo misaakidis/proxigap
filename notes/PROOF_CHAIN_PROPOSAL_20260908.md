@@ -79,6 +79,11 @@ the Weyl dimension mod `2` (empty at `m = 128`), Lascoux's expansion is the whol
 bounded-depth statement is now `(TOE^{++})`, measured to `n = 64`; the proof shape to try next is the decimation
 recursion `[A \| ΣD_0B]` (transversality at conductor `h`), and the external check is Delvaux–Van Barel (2008).
 
+**Added 2026-09-08 (NS1003 §78) — the row rung.** The DFT-minor form is symmetric; on the row side Chebotarev's
+argument gives: a set with the `2`-adic difference profile of an interval is full-spark in `F_{2^k}`, with every
+`𝔭`-adic digit of every minor in closed form. Every full section and every odd-step-AP fold has the profile, so
+`(Θ1)` is **closed at `\|U\| = 128`** and on the AP-fold family; the remaining case is the doubly-even pairs.
+
 ## 3. `(Θ2)` — the certificate (one computation)
 
 `λ_1(L_I) > 18.11` for `I = [0,82)` and two random `82`-subsets, `L_I = 𝔭 ∩ ℤ^I` the prime ideal `(p, ζ_{256} − g)`
