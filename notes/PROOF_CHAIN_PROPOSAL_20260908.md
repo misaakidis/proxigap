@@ -30,10 +30,10 @@ by Lam–Leung, distinct modulo `𝔭` iff no ternary vector lies in the ideal l
 | **L3** `(C/ℚ̄)` | `3^{N/2}` distinct certificates | Lam–Leung | **proved** (§31) |
 | **L4** propagation | the fold tower transports piercing between conductors (NS1001 §14(b),(e)) | the transport identity on null sets | open, untouched |
 | **L5** `(E1)` attack | the two-term line has `> 2^{126.857}` distinct certificates at the rung | **§71**: Plotkin's clique bound needs only `λ_1(L_I) > 13.5` on `\|I\| = 84` (`≥ 2^{127.55}`), not the full radius `18.11` | **closes with one enumeration of hours** (running); radius `14` certified on `\|I\| = 82` |
-| **L6** `(S/𝔽_p)` `=` `(O2𝔭)` | accidental pierced sets at the named prime are few enough on every line | the residue at the base is the ternary count `\#(𝔭 ∩ \{0,±1\}^{128})` (B140); **§72**: the sub-box clique bound gives `≤ 5·3^{46} = 2^{75.2}` from the certified radius `14`, `51` bits below budget | **closed today** (inheriting B138/B140/B150's identification of the residue `[P as marked]`); the `\{−2..2\}` count `(Θ4)` is no longer needed on this reading |
+| **L6** `(S/𝔽_p)` `=` `(O2𝔭)` | accidental pierced sets at the named prime are few enough on every line | the residue at the base is the ternary count `\#(𝔭 ∩ \{0,±1\}^{128})` (B140); **§72**: the sub-box clique bound gives `≤ 5·3^{46} = 2^{75.2}` from the certified radius `14`, `51` bits below budget | **closed for the coordinate-section lines** (§72; the attack's family included); **open for general lines** (§76: the base residue is a rung-`j` silence against the line's data — the modular `(TOE)` at conductor `256`) |
 | **L7** `(E2)/(E4)` effectivity | the `ℚ̄` theorem transfers to `r_{\rm BLS12-381}` | `=` L5 + L6; no other route exists (§66: any equivariant argument treats all `n/2` primes at once, i.e. is the norm) | open `=` L6 |
 
-**Proved:** L1, L3, half of L2, `(E0)`, and (§72) L6 on the free-strata reading. **One computation, hours (§71):** L5 — the lower half of the prize. **What remains is characteristic zero:** `(Θ1)`, `s' ≠ 1`, L4; `(Θ4)` only if NS1003's own descent needs the `\{−2..2\}` count on the safety side. **Two
+**Proved:** L1, L3, half of L2, `(E0)`, and (§72) L6 for the coordinate-section lines (§76 for the scope). **One computation, hours (§71):** L5 — the lower half of the prize. **What remains is characteristic zero:** `(Θ1)`, `s' ≠ 1`, L4; `(Θ4)` only if NS1003's own descent needs the `\{−2..2\}` count on the safety side. **Two
 structural links:** `s' ≠ 1` and L4.
 
 ## 2. `(Θ1)` — the bounded-depth theorem (the `2`-power Chebotarev)
@@ -60,7 +60,7 @@ hold (Tao's uncertainty principle fails for combs, §50). Why it is the natural 
   `ζ^{−ΣT/2}e_{k/2}` lies in the real subfield, where valuations are even. This is why depth `2` is confined to the
   middle layer and why every depth-`2` valuation is even.
 
-**Proposed proof shape.** Induction on the conductor through the Frobenius identity: assume depth `≤ 2` at `n`
+**Proposed proof shape** `[X]` **(NS1003 §74: false as stated — on every divisible record the convolution's minimal terms tie and its valuation exceeds the minimum; the second layer is cancellation, §§55–56's carry law, not a leading term).** Induction on the conductor through the Frobenius identity: assume depth `≤ 2` at `n`
 for all fold-injective sets; at `2n`, depth `3` of `e_j(T̃)` needs `v(Σ_{i<j}(−1)^ie_ie_{2j−i}) ≥ 5h` with every
 factor of depth `≤ 2`; off the middle layer the pairs `(i, 2j−i)` are not reciprocal and the leading term of the
 convolution is a single product (to be proved: no ties); on the middle layer the sum is a sum of norms and the
@@ -161,6 +161,34 @@ independently. The first thing to do on this link is the synthesis's thread 4: c
 So the two theorems are genuinely open, and the arcs converge: the same ideal, the same rung, the same ceiling shape
 (`j = 1` proved sharp, `j` general open), the same effectivity gap (`2^{1000}` vs `2^{255}`). **Do not re-derive**:
 §104 = §59 (energy floor), Cor 35.1 = safety(1)'s depth form, Thm 34–35 = §54 at `j = 1`.
+
+
+## 7. The characteristic-zero half — two chains, one decisive audit (added 2026-09-08, after §§72–74)
+
+The two chains do not need the same characteristic-zero input:
+
+- **NS1003's chain** (THE_COMPLETE_CHAIN §2) lets the gap of `E_{T⊎D}` sit **anywhere** (Prony/Hankel/Wronskian
+  forms; §34: at the prize a silent run begins no earlier than index `544`), so a general line needs `(TOE)`, whose
+  base case is `(K1)` for **every** `j` — the open keystone.
+- **THE_PROOF's chain** (`THE_PROOF.md` §§4–9, `CHAIN.md` A9, B126–B151) writes the rung-`a` failure as a locator whose
+  **first `a−1` coefficients vanish** (`e_1 = ⋯ = e_{a−1} = 0`, the gap at the bottom — A9 for the monomial pair; for a
+  general line the *proportionality* `Λ_{f_0} = −γΛ_{f_1}` of syndrome polynomials, §2¾), and descends it by the
+  parity split with the window always at the bottom (`Ā(y)B(y) ≡ 1 \bmod y^{⌈a/2⌉}`, §6). At every level the only
+  non-vanishing it uses is **`e_1` of a pair-free carry** (Lam–Leung, the antichain) plus the slack law; its
+  characteristic-zero residue is "horizon-corner rigidity at conductor `≤ 256`" (B151(iv)) and the **measured** entry
+  factors at rungs `3–4` (§11) — **no `(K1)` for general `j` anywhere**. Its terminal cells (B151(iii)) are the
+  `e_1`-face of the base injectivity, which is why B140's residue count is the ternary count (§72 bounds it).
+
+**The decisive audit.** Whether THE_PROOF's descent covers a general line `(f_0, f_1)` — i.e. whether the "shared
+locator / truncated band stack" of §5 and the free-branch row rank of B151(i) hold for arbitrary words, or only for the
+monomial pair on which A9's bottom-gap form is derived — decides which residue the prize actually has: `(K1)` for all
+`j` (NS1003) or corner rigidity at conductor `≤ 256` plus two measured factors (THE_PROOF). §74 shows the general-`j`
+depth route has no leading-term proof; §§32/38/O026 §79 prove the `e_1, e_2, e_3` faces at every conductor. **If the
+audit passes, the characteristic-zero half is one finite conductor-`256` statement plus the replacement of two measured
+factors by proofs; if it fails at a named step, that step is the exact place where `(K1)` beyond `j ≤ 3` is forced.**
+Do this audit before any further work on `(K1)`.
+
+**Audit done (NS1003 §75, `notes/AUDIT_THEPROOF_GENERAL_LINE_20260908.md`): `[X]` the conditional above fails.** THE_PROOF's descent covers only the coordinate-section lines (its normal form is the monomial specialization); a general line would need B129(b)'s extremality (retracted on measurement) or a section-free bound (open); and its terminals are `(K1)` at conductor `≤ 256` for every interior `j`. **Both chains rest on `(K1)`.** The characteristic-zero core of the prize is: `(K1)` at conductor `256`, `|U| ≤ 128`, interior `j` (proved for `j ∈ \{1,2,m−2,m−1\}`, `j = 3` reduced); plus `(TOE)` or a section-free bound for general lines; plus `s' ≠ 1` and propagation.
 
 **The prize is not proved.** The chain above is complete in the sense that nothing else is needed; it is
 conditional on `(Θ1)`, `(Θ4)`, `s' ≠ 1`, L4, and the finite computation `(Θ2)`.
