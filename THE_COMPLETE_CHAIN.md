@@ -497,6 +497,14 @@ clique bound turns the certified radius `14` on `82` coordinates into `\#(𝔭 �
 and what remains open is exactly the characteristic-zero structure theorem of the smooth domain: `(K1)`, `s' ≠ 1`,
 propagation.
 
+**The elegant object (NS1003 §77).** The base object of the general line — the records of a pair-free `U ⊂ μ_{256}`
+against a polynomial of smaller degree — is the family of rectangular Schur functions `s_{((q+1)^j)}(ζ^U)`, equivalently
+the minors of the `256`-point DFT with pair-free rows and two-interval columns; `(K1)` is the one-column case. Its
+`2`-adic ladder is Lascoux's binomial expansion, with rung `0` the Weyl dimension mod `2` (empty at `\|U\| = 128`), and
+the depth program of §§66–70 is the `2`-adic Taylor expansion of the minor in the top-bit signs of `U` over its fold.
+Measured: no vanishing minor and depth `≤ 2` at `n = 16` (exhaustive), `32`, `64` — `(TOE^{++})`. The keystone is
+unchanged in content and now has one classical name; the chain's status below is unchanged.
+
 ## 6. Status
 
 | link | status |
