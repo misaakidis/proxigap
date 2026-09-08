@@ -433,6 +433,14 @@ now theorems by counting periods: multiples of `4` are in the kernel, and the cl
 `z^{h−4}(1+z^2)`. Reflection and the pairing law are half-period identities, verified to conductor `1024` and not yet
 written out; with them the rank `h/8 + 2` is derived. `(DR′)` itself is untouched.
 
+**The generalized structural fact (NS1003 §65).** Over the rationals, the Fourier transform of any function on a cyclic
+`2`-group has a zero set that is a union of `2`-adic shells, and a spectral gap of `a` consecutive frequencies anywhere
+forces periodicity under the subgroup of order `2^{⌊\log_2a⌋}`. The proof is five lines of Galois, or Lam–Leung plus the
+fold. It is Theorem A for every window and every rational weight, and it is the whole of the characteristic-zero safety
+structure of the moment-map line at every rung and conductor. General lines need the Toeplitz form (TOE), true where
+tested and without a straightforward proof. At the named prime the theorem's mechanism moves the zero to a different
+prime above `p`, and the accidental solutions are exactly its failures modulo one prime.
+
 ## 6. Status
 
 | link | status |

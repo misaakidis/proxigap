@@ -6,6 +6,18 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §65 (2026-09-08) — the spectral gap theorem on a cyclic `2`-group (shell closure): the generalized structural fact behind the char-`0` safety half, proved in five lines.**
+For `f : ℤ/2^m → ℚ`: `\hat f(i) = 0 ⟹ \hat f(bi) = 0` (`b` odd) — the zero set of `\hat f` is a union of `2`-adic shells — and
+a gap of `a` consecutive nonzero frequencies *anywhere* forces period `n/2^{⌊\log_2a⌋}` (`n/2^{⌊\log_2a⌋+1}` for the top
+window). Proof: `σ_b(\hat f(i)) = \hat f(bi)`; a window of length `a` hits every shell `s` with `2^{s+1} ≤ a`. Theorem A is
+the case `f = 1_A`, top window; this holds for every rational weight and every window, and it is the entire char-`0`
+structure theorem of the moment-map line at every rung (pierced at `a` ⟹ cosets of `μ_{2^{⌊\log_2a⌋+1}}`). Checked on all
+`65\,536` `0/1` functions at `n = 16` (every window) and samples at `32`. **General lines** need (TOE): at `n = 16` no
+Toeplitz minor of a pair-free set vanishes; the leading-term mechanism decides every unique-minimum case and none of
+the tie cases (`5, 33, 56\%` at sizes `2, 3, 4`). **At `p`:** shell closure moves the zero to a *different* prime above `p`;
+the accidental solutions are its failures modulo one prime, the family `𝓛(n,a)` of §§59–62. Harness
+`ns1003ai_gap_theorem.py`. **The prize is not proved.**
+
 **NS1003 §64 (2026-09-08) — the kernel laws are carried by the shallow term; two proved, the exact value `z^{h−4}(1+z^2)`.**
 In `A = 𝔽_2[z]/(z^h)`, `u = 1+z`, the ground-state twist splits the section map exactly: `e_{j−1}(V∖v) ≡ g_N(v) + D(v)`,
 `g_N(v) = Σ_{c≤N}(N−c+1)u^{vc} + z^{h/2}Σ_{c≤N}\binom{N−c+1}{2}u^{vc}` (**no ground-state records**), `D(v)` deep
