@@ -417,6 +417,15 @@ depth-`2` configuration is the ground state minus one antipodal coset at the mid
 target: `(DR)`, that the mod-`4` half-arc identity has no other fold-injective solution, which with the exact law
 `5h/2 − 6` gives `8 ∤ e_j(T)` and hence `(K1)` at every conductor — a classification, not a count. Unproved.
 
+**The depth-`2` sections, and the conjecture moved to the fold (NS1003 §63).** §53's ladder makes the mod-`4` condition
+linear in the section once the fold has depth `2`, so the depth-`2` sections of the rigid family are a subspace; its
+kernel is described `2`-adically (multiples of `4` free, reflection symmetry, a pairing law) and has codimension
+`h/8 + 2` at every conductor computed. Sections keep the depth and lower the record. At conductor `64`, every two-point
+fold with sections was tested: depth `2` occurs over exactly the sixteen antipodal cosets and nowhere else, and a hundred
+thousand random fold-injective sets produced none. §62's conjecture is corrected in place to `(DR′)`: a depth-`2` record
+forces the fold to be the ground state minus one antipodal coset, at the middle layer, with the section in the kernel.
+The route to `(K1^{++})` and `(K1)` stands on `(DR′)` plus the exact law `5h/2 − 6`. Unproved.
+
 ## 6. Status
 
 | link | status |

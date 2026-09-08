@@ -6,6 +6,16 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §63 (2026-09-08) — the depth-`2` sections are a linear subspace of codimension `h/8 + 2`; depth `2` at `n = 64` only over antipodal-coset folds; `(DR)` restated on the fold.**
+§53 modulo `4`: `e_j(T_s) = e_j(V) − 2Σ_{v∈s}ζ^ve_{j−1}(V∖v)`, so for `4 \mid e_j(V)`, **`4 \mid e_j(T_s) ⟺ Σ_{v∈s}\bar w_v = 0`**
+in `𝔽_2[z]/(z^h)` — the depth-`2` sections are the kernel of a linear map. For `V = H∖\{0,h/2\}`, `j = h/2−1` (`h = 32, 64,
+128`): `\bar w_v = 0` iff `4 \mid v`; `\bar w_v = \bar w_{−v}`; one class on `2 \bmod 4`; pairing law `\bar w_a + \bar w_{h/2−a}
+= ` const; **rank `h/8 + 2` (`6, 10, 18`)**; confirmed on all `466` small sections and `675/40\,000` random ones. Kernel
+sections at `n = 128` have `v ∈ \{130, 132, 138\} < 154`; non-kernel `≤ 98`. **All `496` two-point folds at `n = 64`
+with sections: depth `2` exactly over the `16` antipodal cosets `\{c, c+16\}`, no other; `0` hits in `100\,000` random
+fold-injective sets.** `[X]` §62's `(DR)` → **`(DR′)`: `4 \mid e_j(T)` ⟹ fold `= H∖\{c,c+h/2\}`, `j = h/2−1`, `s ∈ \ker L_V`.**
+Route to `(K1^{++})`/`(K1)` unchanged. Harness `ns1003ag_section_map.py`. **The prize is not proved.**
+
 **NS1003 §62 (2026-09-08) — the first certified radii at the named prime, the three-point defects, and the depth-rigidity route.**
 Exact unpruned enumeration on BKZ-`40` bases **certifies `λ_1(L_I) > 12`** at `p = r_{\rm BLS12-381}` for `I = [0,82)` and two
 random `82`-subsets (`114`–`335` s; reproducible harness `ns1003af_certificate_radius.py`, `141` s, long-double GSO): **no two
