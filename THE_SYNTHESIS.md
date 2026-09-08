@@ -119,7 +119,10 @@ campaign has given it. Where an arc has no entry, the fact had no name there.*
 | the fact | S-series (Crystalline/TIV) | O026 (twist/pencil) | NS1001–1003 (current) | outside name |
 |---|---|---|---|---|
 | the non-vanishing keystone | "K1 Prouhet rigidity"; the exit theorem `O1` | §99 non-lacunarity | **`(K1)`**, reduced to `(K1′)` §37 | Chebotarev at prime-power order; Tao's additive uncertainty principle on the fold-injective locus |
-| the ramified/modular bridge | "safety is TIV at the ramified prime" (S028) — one integer vector, `4∣·` vs `p∣·` | cleanness of `(p, ζ₂₅₆−g)`, `O3` | `(C𝔭)` = `(K2)` §59 | — |
+| **TIV** — record-silence at the deployed prime (rung 3): is `e_j(T)` divisible by `p`? | "safety is TIV at the ramified prime" (S028) — one integer vector, `4∣·` vs `p∣·` | TIV / cleanness of `(p, ζ₂₅₆−g)`, `O3`; the `5/64` bound §100 | (no NS1003 name — **not re-derived**) | — |
+| **`(C𝔭)`** — certificate-collision count at the attack's rung `8193` | — | the census residue | `(C𝔭)` = `(K2)` §59 | ideal-SVP / box count in `𝔭` |
+| the prime ideal the named prime lives in | — | `𝔭 = (p, ζ−g)` in the power basis, `λ₁² ≥ p^{2/L}` (§104, and "R404's weight floor" before it) | the same ideal, energy floor `Σv_i² ≥ p^{2/h}` §59 | — |
+| the **section** — a genuine false friend | a **full residue class** (e.g. "the evens"); the section-word lemma needs *completeness* to pin depth (S151) | — | an **arbitrary perturbing subset** `s ⊂ V` with `T_s = (V∖s)∪(s+h)`; §53's ladder, `L_V`, `(DR′)`, `(DR₂)` are all about *partial* sections | — |
 | the pair-free condition | phase set / "no antipodal pair" | pair-freeness | **fold-injectivity** | half-system of `μ_n` (§48) |
 | the record | the crystal's coefficient vector | locator coefficient `e_j` | `e_j(T)`, the record | elementary symmetric function of `ζ^s` |
 | the fold-tower step | the octave / "one conductor down" | the fold `T ↦ 2T` | the **butterfly split** `E_T = E_S·E_U(ζ·)` §37 (parity, not squaring — the fold that inherits pair-freeness) | Cooley–Tukey radix-2 |
@@ -367,6 +370,29 @@ Lying in `k` primes needs `p^{2k/h}`, so `k = 3` is impossible and `T = hA − B
 
 > **`(C𝔭)` is a phase-cancellation statement, not a size statement.**
 
+**`[X]` Priority correction (recovery pass, 2026-09-08).** §59 banks the energy floor as "the first
+effective, unconditional statement at the named prime." It is not the first. **O026 §104**
+(`e8c16857`, three days earlier) already identifies the kernel lattice as the prime ideal
+`𝔭 = (p, ζ−g)` in the power basis and proves `λ₁(Λ)² ≥ p^{2/L}` by Minkowski/AM–GM, with
+`p^{2/L} = 16` for every field at the arena `L = ½log₂p` — the same ideal, the same bound, the
+same numeric value at the same rank; `THE_PROOF.md` credits it further back still, as "R404's
+weight floor, derived in two lines." §59's genuine additions are the Galois-transitivity argument
+(all `h` box-counts equal) and the two exactly priced-out routes. *This is the clearest single
+instance of the loss this document exists to repair: a headline result rediscovered three days
+later, in a different vocabulary, and banked as a first.*
+
+**O026 §106 `[P as marked]`, unexploited.** The same arc proved, **for every deployed field**, that
+the safety obligation at the unramified place is exactly *"no ternary vector in the prime ideal
+`𝔭 = (p, ζ−g)`"*, and that Minkowski certifies it iff `p > L^{L/2}` — never at the answer rung
+(`L = ½log₂p`) but at rank `64` for 256-bit fields, `16` for Goldilocks, `8` for BabyBear. Hence
+**correlated agreement holds unconditionally one rank-bracket below `δ*`**, at
+`δ' = 1 − ρ − a'/n` with `a' = 8193 / 32769 / 65537`, **beyond Johnson in every menu row**, leaving
+the band `(δ', δ*)` — of width `a*/n ≈ 3.9 × 10⁻³` — conditional on per-prime dissociativity.
+Two independent arcs thus landed on the same prime ideal at the same rung `a* = 8193` for
+BLS12-381, which is real convergent evidence rather than a naming artifact. **Open and concrete:
+whether §106's `L_cert(p)` bracket and §62's dimension-82 BKZ certificate certify the *same*
+lattice at different rigor levels, or different lattices sharing `𝔭`, has never been checked.**
+
 **§60–§61 The certificate, sharpened** `[P]` `[T]` `[X]`. The certificate coordinates are forced;
 the only freedom is the subfamily on which injectivity is claimed, and injectivity mod `p` is
 exactly `L_I ∩ [−2,2]^I = {0}`. `[X]` The sign condition costs a factor **2, not `2^8`** (it is a
@@ -505,8 +531,43 @@ are aperiodic. `[X]` the constant-modulus form of unit collapse is false (`V = {
 - **A margin of `x` bits is a distance in `n` to a cliff**, so *any argument that proves safety
   robustly in `n` is wrong.* A free correctness test for every candidate proof.
 
-*The recovery pass over the retired arcs (§1's first three columns) is in progress; its findings —
-including the documented "independent, because …" verdicts — land here and in §10.*
+### The recovery pass over the retired arcs (2026-09-08)
+
+*Eight retired-but-not-refuted bricks, each read in its own note and asked one question: does it
+close, shorten, or bear on a currently-open link? Six are independent, and the reasons are worth
+more than the hits.*
+
+> **The standing objection, stated once so it is not re-litigated per brick.** Four of the eight
+> (S142, S138, S151, and S028's positive face) live **entirely inside the ramified place** — the
+> shadow ring `ℤ[ζ]/(2) = 𝔽₂[z]/(z^h)`, or a divisibility test in `𝔭` — with **no archimedean
+> ingredient at all**. NS1003 has since shown twice (§29(e), §47(f)) that the ramified place alone
+> is provably insufficient to decide the keystone: the archimedean face is not an optional
+> strengthening but a necessary second input. **That single fact is why none of the four closes or
+> shortens anything, and it is the standing objection to any future retired-brick recovery.**
+
+| brick | target link | verdict | reason |
+|---|---|---|---|
+| S142 mass quantization | `(KS)` | **independent** | a genuine monovariant, but a *conductor* induction for `j = 3` alone (the cube cocycle `c(f) = f³+σ₃(f)`), inside the mod-2 shadow, never generalized past `j = 3` even within its own arc — S151 leaves `j ≥ 2` queued. `(KS)` needs a monovariant for the *depth-`d` butterfly*, indexed by `j`. |
+| S138 minimal-mass safety | safety(4)'s 25 masses | **independent** | wrong `j` (it is safety(3), now closed outright by §39) *and* wrong mass — 6 is not among the 25 open `j = 4` masses. **Do not port mass results across `j`.** |
+| S151 `(MK)` + section-word lemma | §53's section ladder | **independent — a false friend** | "section" means a *full residue class* there (completeness is what pins the depth) and an *arbitrary perturbing subset* in §53. The hypothesis does not transfer. |
+| S028 TIV bridge | `(C𝔭)` | **bears on — but a different object** | see below |
+| O026 §161 layer theorem | `(K2)` | **bears on structurally; shortens nothing** | reaches the same *shape* — a char-0 count forces safety for all large smooth primes, leaving an effectivity gap — by Schubert calculus on Plücker coordinates, in a vocabulary none of whose numbers translate into `𝔭`, dimension 82, radius 18.11 without full re-derivation. A real convergence, not a transfer. |
+| O026 §106 Minkowski bracket | `(K2)` | **bears on — the strongest hit** | see §6 |
+| O026 §147 locator-spanning | `(TOE)` | **independent** | it rules out a form vanishing *identically across a family*; `(TOE)` needs the value of a manifestly-nonzero form at *one specific point*. Different logical type — **do not attempt `(TOE)`'s tie locus by a spanning/Nullstellensatz argument.** |
+| O026 §154 energy bound | `(CT)` | **independent (family resemblance only)** | same mechanism class as §40 — an archimedean 4th-moment/power-mean bound — but it bounds the *coefficient weight of a ternary element* for attack-census bookkeeping, not `|T|` from `e_j(T) = 0`. No transferable formula. |
+
+> **The dictionary error this pass caught.** `(C𝔭)` and **TIV** were being treated as one row. They
+> are two different named-prime objects: TIV is *record-silence at rung 3* — is `e_j(T)` divisible
+> by `p` — while `(C𝔭)` is the *certificate-collision census at rung 8193*, about `e₁` of a coset
+> set. S028's bridge is about TIV, not `(C𝔭)`. §1 is corrected.
+>
+> **And the live, already-proved result that correction exposes:** **O026 §100** (`bed97241`) proves
+> — unconditionally, by a Galois transfer identity plus the product formula — that the fraction of
+> `𝔭`-silent pair-free configurations is `≤ (5/2)log_p n`, i.e. **at most `5/64` in the prize
+> regime, for every deployed prime**. Its hypothesis was ℤ-safety(3), which NS1003 §39 has since
+> made unconditional for every `h`. So the chain **S028 → O026 §100 → NS1003 §39 closes**, and its
+> conclusion — the first proved quantitative statement on the modular half — **has never been
+> restated in NS1003 vocabulary.** Far from the `≈ 1/p` budget, but proved.
 
 ---
 
@@ -551,9 +612,19 @@ including the documented "independent, because …" verdicts — land here and i
    makes the general Toeplitz argument silent — but §68 *resolves* the ties in the two-point case,
    by parity of their count among the odd indices. Whether that parity mechanism generalizes is a
    precise, answerable question.
-4. **A monovariant for `(KS)`.** §42 says safety needs a descent with a monovariant and that mass is
-   the only exactly-conserved quantity. The retired S-series proved a mass-quantization theorem by
-   induction with no per-level walls. The two have never been compared. *(Under audit.)*
+4. **Reconcile O026 §106's bracket against NS1003 §62's certificate.** Both certify a statement about
+   ternary vectors in the *same* prime ideal `𝔭 = (p, ζ−g)` at the *same* rung for BLS12-381, from
+   two arcs that never cited each other. Whether they are the same lattice at two rigor levels, or
+   two lattices sharing `𝔭`, is concrete and answerable — and §106 additionally carries a table
+   across **every** deployed field, which the NS1003 treatment does not. **Do this before writing
+   any further named-prime section.**
+5. **Restate O026 §100's `5/64` TIV bound in NS1003 vocabulary.** Its hypothesis is now
+   unconditional (§39). It is the first proved quantitative statement on the modular half and it is
+   currently invisible to the live chain.
+6. `[X]` **A monovariant for `(KS)` from S142 — closed, negative.** The audit's verdict: S142's
+   mass quantization *is* a genuine monovariant, but it is a conductor induction for `j = 3` alone
+   inside the mod-2 shadow, and `(KS)` needs one for the depth-`d` butterfly indexed by `j`. It also
+   uses no archimedean ingredient, which §29(e)/§47(f) show is necessary. **Do not re-attempt.**
 
 ---
 
