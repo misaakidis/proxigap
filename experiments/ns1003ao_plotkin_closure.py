@@ -12,12 +12,17 @@ and sign conditions of section 61), and gamma(v) = gamma(v') iff v - v' lies in 
        so (R^2 + 1) |C|(|C| - 1)/2 <= |I| |C|^2, i.e.  |C| <= N(R) := floor((R^2+1)/(R^2+1-2|I|))  when R^2 + 1 > 2|I|.
        Hence #distinct certificates >= |F| / N(R).
   With |I| = 84: R = 13.5 gives N <= 12 and |F|/12 = 2^127.55 > 2^126.857 = eps* |F_p|; R = 14 gives N <= 6, 2^128.55.
-  The full injectivity radius 2 sqrt(|I|) = 18.33 is NOT needed; the radius 14 already certified on |I| = 82 (section 62,
-  8571 s) gives N <= 5 there and 2^125.65 -- 1.2 bits short -- which is why |I| = 84 is used.
+  With |I| = 83 (complement of odd size 45, so the parity constraint keeps the signatures with an ODD number of zeros
+  inside I, (3^83 - 1)/2 of them; the sign parity halves that, exactly (3^83 - 1)/4 -+ 2^64): R = 14 gives N <= 6 and
+  |F|/6 = 2^126.967 > 2^126.857 -- 0.11 bits to spare.  THE CERTIFICATE THAT LANDED: exact enumeration on I = [0,83) at
+  radius 14 returned NONE (ns1003ao_enum84.py 83 14, BKZ-40 basis, 18 899 s; scratch enum83.log).  So the attack half
+  at r_BLS12-381 is closed by that run; the |I| = 84 run (radii 13.5, 14) continues only to widen the margin.
+  The full injectivity radius 2 sqrt(|I|) is NOT needed; the radius 14 certified on |I| = 82 (section 62, 8571 s) gives
+  N <= 5 there and 2^125.65 -- 1.2 bits short -- which is why |I| >= 83 is used.
 Checks: (a) the clique bound against brute force on a small instance (all ternary vectors, all collision classes, the true
 box-restricted lambda_1); (b) the section-61 coverage condition (the sign condition costs exactly a factor 2) for
 I = [0,84) by dynamic programming; (c) the arithmetic of the closure.  With --certify R it reproduces the certificate itself
-(fpylll; BKZ-40 then exact enumeration; hours at R = 13.5-14 in dimension 84).  Marked [R] for the certificate.
+(fpylll; BKZ-40 then exact enumeration; `--certify 14 83` reproduces the landed certificate, about five hours).  Marked [C].
 """
 import sys, os, math, random, itertools
 
@@ -97,8 +102,9 @@ if __name__ == "__main__":
     small_instance_check(5, rng); small_instance_check(6, rng, need=1)
     print("(b) the sign-condition coverage:")
     coverage_check(list(range(84)), 128, rng, (44, 46, 48, 50), 20)
-    print("(c) the closure arithmetic (family (3^|I|+1)/4, budget 2^126.857):")
-    for d in (82, 84):
+    coverage_check(list(range(83)), 128, rng, (46, 48, 50, 52), 20)
+    print("(c) the closure arithmetic (family (3^|I| +- 1)/4, budget 2^126.857):")
+    for d in (82, 83, 84):
         fam = d * math.log2(3) - 2
         for R in (14.0, 13.5):
             N = plotkin_N(R, d)
@@ -107,6 +113,13 @@ if __name__ == "__main__":
     assert 84 * math.log2(3) - 2 - math.log2(plotkin_N(13.5, 84)) > budget
     assert 84 * math.log2(3) - 2 - math.log2(plotkin_N(14.0, 84)) > budget
     assert not (82 * math.log2(3) - 2 - math.log2(plotkin_N(14.0, 82)) > budget)
+    # the exact family on |I| = 83 (odd complement): zero set Z inside I with |Z| odd, support-label parity fixed
+    F83 = {par: sum(math.comb(42, a) * math.comb(41, b) * 2 ** (83 - a - b) for a in range(43) for b in range(42)
+                    if (a + b) % 2 == 1 and (42 - a) % 2 == par) for par in (0, 1)}
+    for par in (0, 1):
+        assert abs(F83[par] - (3 ** 83 - 1) // 4) < 2 ** 65 and math.log2(F83[par] / plotkin_N(14.0, 83)) > budget
+    print(f"  |I| = 83 exactly: |F| = (3^83-1)/4 -+ 2^64 for either sign parity; |F|/N(14) = 2^{math.log2(F83[0]/6):.3f} > 2^{budget}")
     if "--certify" in sys.argv:
-        R = float(sys.argv[sys.argv.index("--certify") + 1]); certify(84, R)
-    print("PASS: Plotkin closure -- lambda_1(L_I) > 13.5 on |I| = 84 gives >= 2^127.55 distinct certificates")
+        k = sys.argv.index("--certify"); R = float(sys.argv[k + 1]); d = int(sys.argv[k + 2]) if len(sys.argv) > k + 2 else 83
+        certify(d, R)
+    print("PASS: Plotkin closure -- lambda_1(L_I) > 14 on |I| = 83 (certified, enum83.log) gives >= 2^126.967 > 2^126.857 distinct certificates")

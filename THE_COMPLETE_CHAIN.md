@@ -488,7 +488,7 @@ be injective; it needs more than `2^{126.857}` distinct values, and Plotkin's cl
 `R` with `R^2 + 1 > 2|I|` into a bound on every collision class. On `|I| = 84` the radius `13.5` — hours of exact
 enumeration, not months — gives at least `2^{127.55}` distinct certificates. With that run the lower half of the
 two-sided answer, `ε_{\rm mca}(δ) > 2^{−128}` for every `δ > δ^*` at the named prime, is unconditional. The modular
-keystone is also certified outright at the bracket `h = 64` (`λ_1 > 16`, one minute).
+keystone is also certified outright at the bracket `h = 64` (`λ_1 > 16`, one minute). **The run landed (2026-09-08): `λ_1(L_{[0,83)}) > 14` by exact enumeration (`18\,899` s), `N ≤ 6`, `≥ 2^{126.967} > 2^{126.857}` distinct certificates — the lower half is proved at `r_{\rm BLS12-381}`, with `0.11` bits to spare.**
 
 **The safety half's named-prime residue, bounded by the same certificate (NS1003 §72).** At the base the residue is
 the number of ternary vectors in `𝔭` at rank `128` (the free-strata count, by orthogonality — B140), and the sub-box
