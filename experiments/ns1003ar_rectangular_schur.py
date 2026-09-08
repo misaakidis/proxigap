@@ -12,7 +12,9 @@ S ⊂ ℤ/n pair-free, n = 2h, |S| = m ≤ h; the ring ℤ[ζ_n] is represented 
          depth-2 layer is linear in the flipped set (mod 4)
 Census: every rectangular minor (q+1 ≤ 4) of every pair-free S at n = 16 is nonzero; the ladder decides 98.9 % of them
 (parity alone 33.7 %); depth (⌊v/h⌋) ≤ 2, and depth 2 occurs only at (m, q+1, j) = (8, 4, 4).  Sampled n = 32.
-Scratch runs (schur2.py, signpoly.py) extend the census to n = 64 and to full sign classes.  Runs in ≈ 3 minutes."""
+  (LAP)  the generalised-Laplace (decimation) expansion over the fold ties at its minimal valuation in ≈ 99.5 % of the windows,
+         and every tie cancels — the conductor ladder is not a leading-term mechanism
+Scratch runs (schur2.py, signpoly.py, laplace.py) extend the census to n = 64, full sign classes, n = 32 Laplace.  Runs in ≈ 3.5 minutes."""
 import sys, os, itertools, random, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ns1003y_ground_state import erec, val, mul, add, mono, v2
@@ -199,4 +201,26 @@ for q1 in (1, 2, 3, 4):
     cover[q1] = (cov, tot, bym[127], bym[128])
     print(f"D. parity rung, m ≤ 128, q+1 = {q1}: {cov}/{tot} = {100*cov/tot:.1f}% of (m, j) windows; m = 127: {bym[127]}/126; m = 128: {bym[128]}/127", flush=True)
 assert cover[1][2] == 126 and cover[1][3] == 0 and all(cover[q][3] == 0 for q in cover)
+# ---------- E. the conductor ladder (generalised Laplace over the fold) ties ----------
+def dft_minor(rows, cols, n, L): return det_ring([[mono(r * c, L) for c in cols] for r in rows], L)
+n = 16; h = 8; L = h; Lh = h // 2; lap = {}
+for m in range(2, 6):
+    for S in pairfree_sets(n, m, rng, 10 ** 6):
+        V = [s % h for s in S]
+        for q in (0, 1):
+            if q + 1 > m: continue
+            for j in range(1, m):
+                M = [mu for mu in range(m + q + 1) if not (m - j <= mu <= m - j + q)]
+                Me = [mu // 2 for mu in M if mu % 2 == 0]; Mo = [(mu - 1) // 2 for mu in M if mu % 2 == 1]
+                vals = []
+                for R in itertools.combinations(range(m), len(Me)):
+                    Rc = [i for i in range(m) if i not in R]
+                    va = val(dft_minor([V[i] for i in R], Me, h, Lh), Lh); vb = val(dft_minor([V[i] for i in Rc], Mo, h, Lh), Lh)
+                    if va < CAP and vb < CAP: vals.append(2 * (va + vb))
+                best = min(vals); cnt = vals.count(best); vD = val(dft_minor(list(S), M, n, L), L)
+                key = (q + 1, cnt == 1); st = lap.setdefault(key, [0, 0]); st[0] += 1; st[1] += (vD == best)
+                assert vD < CAP and (vD == best if cnt == 1 else vD > best), ("Laplace", S, M, vals, vD)
+for key in sorted(lap):
+    print(f"E. n=16 width {key[0]}, minimal Laplace term {'unique' if key[1] else 'tied  '}: {lap[key][0]} windows, v(det) = min in {lap[key][1]}, cancellation in the rest  [{time.time()-t0:.0f}s]", flush=True)
+assert all(lap[k][1] == 0 for k in lap if not k[1]) and all(lap[k][1] == lap[k][0] for k in lap if k[1])
 print(f"PASS ns1003ar_rectangular_schur  [{time.time()-t0:.0f}s]")
