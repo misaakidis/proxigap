@@ -6,6 +6,8 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §66 (2026-09-08) — Frobenius closure over `𝔽_{p^f}`: §65 in the finite field, exact on the fold tower.** For prime-field-valued `f_0` with `μ_n ⊂ 𝔽_{p^f}`, `\hat f_0(i) = 0 ⟹ \hat f_0(pi) = 0`; a gap of `a` frequencies closes every shell with `2^{s+e(p)} ≤ a`, `e(p) = \min\{e : 1 + 2^eℤ/n ⊆ ⟨p⟩\}` (`= v_2(p−1)` or `v_2(p+1)+1`, capped at `m`), and this is sharp: the field loses exactly `e(p) − 1` levels of the tower. `e(p) = m ⟺ p ≡ 1, −1, n/2 − 1 \pmod n` — the NTT-friendly and circle-friendly primes lose every level; at the prize's field the symmetry mechanism is identically trivial, and a symmetry proof of one level at rung `2^{13}` would need `𝔽_{p^{128}}`. T3 of the flagship ledger on the tower; `[P]` two lines each, `[T]` `ns1003aj_frobenius_shells.py` (`5` s). The `n = 64` depth scans are final (`(DR′)` stands; `58 = 1+6+15+28+8` kernel sections of size `≤ 2`). Delineation only. **The prize is not proved.**
+
 **NS1003 §65 (2026-09-08) — the spectral gap theorem on a cyclic `2`-group (shell closure): the generalized structural fact behind the char-`0` safety half, proved in five lines.**
 For `f : ℤ/2^m → ℚ`: `\hat f(i) = 0 ⟹ \hat f(bi) = 0` (`b` odd) — the zero set of `\hat f` is a union of `2`-adic shells — and
 a gap of `a` consecutive nonzero frequencies *anywhere* forces period `n/2^{⌊\log_2a⌋}` (`n/2^{⌊\log_2a⌋+1}` for the top

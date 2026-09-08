@@ -441,6 +441,16 @@ structure of the moment-map line at every rung and conductor. General lines need
 tested and without a straightforward proof. At the named prime the theorem's mechanism moves the zero to a different
 prime above `p`, and the accidental solutions are exactly its failures modulo one prime.
 
+**The finite-field form (NS1003 §66).** Over `𝔽_{p^f}` the only symmetry is Frobenius, and for prime-field-valued
+data — every vector of the prize's code — it closes the zero set of the transform under multiplication by `p`. A gap of
+`a` frequencies then closes every shell with `2^{s+e(p)} ≤ a`, where `e(p)` is the level at which `⟨p⟩` contains the
+full principal congruence subgroup; this is sharp, so the finite field loses exactly `e(p) − 1` levels of the fold tower
+relative to the rationals, and `e(p) = m` — no level survives at any rung — happens exactly for `p ≡ 1, −1, n/2 − 1
+\pmod n`: the NTT-friendly and circle-friendly primes. At the prize's field the symmetry mechanism is identically
+trivial; a symmetry proof of even one level at its rung would need the code in `𝔽_{p^{128}}`. This is the T3
+delineation of the flagship ledger made exact, and it is why the named prime admits only the norm (ineffective at
+conductor `n`) or a certificate.
+
 ## 6. Status
 
 | link | status |
