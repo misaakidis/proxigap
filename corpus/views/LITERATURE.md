@@ -22,7 +22,7 @@
 | L.cghll26_stwo | O.delta_star, O.r_E, C.exposure_tier, M.lit.stwo_bits_per_query | What does the deployed system actually assume, and does the vendor state a prime-field conjecture? | FOUND | 2026-08-26 |
 | L.classical_decoding_dictionary | O.e_j, O.T, C.incidence, M.lit.grs_dual_multipliers | Do the objects THE_PROOF builds already have classical names? | FOUND | 2026-08-26 |
 | L.classical_rate_distance_bounds | O.r_E, C.gv | Which classical bound is 'the Elias bound', and where does RS actually sit among them? | FOUND | 2026-08-26 |
-| L.coleman_norm_operator | O.e_j, C.frobenius, Q.keystone.K1 | Is NS1003 s54's relative-norm identity Coleman's norm operator, and does Iwasawa/Coleman theory bound the valuation along the tower? | FOUND | 2026-09-08 |
+| L.coleman_norm_operator | O.e_j, C.frobenius, Q.keystone.K1 | Is NS1003 s54's relative-norm identity Coleman's norm operator, and does Iwasawa/Coleman theory bound the valuation along the tower? | PARTIAL | 2026-09-08 |
 | L.coulangeon_designs | C.sphere_packing, C.dispersion | Does Coulangeon's design machinery apply to the dispersion problem? | PARTIAL | 2026-08-17 |
 | L.coven_meyerowitz_tiling | O.e_j, O.crystal, C.vanishing_sums, C.fold | Is the campaign's vanishing condition an instance of the integer-tiling literature's cyclotomic-divisibility bookkeeping? | FOUND | 2026-09-08 |
 | L.cs25_crites_stewart | O.delta_star, C.entropy_census, M.lit.cs25_entropy_ceiling | What did Crites-Stewart refute, and what closed form do they put in its place? | FOUND | 2026-08-26 |

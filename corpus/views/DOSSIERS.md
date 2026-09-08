@@ -1735,7 +1735,7 @@
 | L.hlp24_circle_starks | FOUND | 2026-08-26 | It reaches them FOR FREE -- and the earlier reading here was wrong. Appendix A performs NO transfer: Thms 4 and 5 reach circle codes because they make no assumption on the evaluation domain. So a theorem that DOES use smoothness gets no free ride. |
 | L.random_rs_capacity | FOUND | 2026-08-26 | Yes -- on a RANDOM domain. The prize's domain is maximally structured, so the whole difficulty is derandomisation. |
 
-**Not read yet** — 3860 mention(s) of 'smooth domain D = mu_n', 'domain' across 1078 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 3861 mention(s) of 'smooth domain D = mu_n', 'domain' across 1078 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1746,8 +1746,8 @@
 | 34 | session_log_R168_R171.txt |
 | 30 | refs/cho26_universal_caps_v12.txt |
 | 27 | notes/air_spacetime_crystal.md |
+| 23 | notes/PRIZE_PROOF_NS1003_20260907.md |
 | 22 | refs/lit/pcs_ring_the_commitment_layer.txt |
-| 22 | notes/PRIZE_PROOF_NS1003_20260907.md |
 | 21 | notes/general_crystal_theorems_G1-G4.md |
 | 20 | notes/PAPER_PART2_CHAINS_20260819.md |
 | 19 | refs/lit/ACTION_ITEMS.md |
@@ -2105,7 +2105,7 @@
 |---|---|---|---|
 | L.aubry_langevin_stickelberger_p2 | PARTIAL | 2026-09-08 | Aubry-Langevin (LNCS 2006), read in full, chains Stickelberger -> Gross-Koblitz at p=2 -> Ax's theorem to bound multiplicities of 2-adically deep codewords, using a 2-adic digit expansion of a sum of roots of unity layer by layer -- methodologically the closest published relative of NS1003 s54's digit formula. Stickelberger is EXACT, and its digit-sum form is the closest structural analogue of s57's ground-state law v(e_l(H)) = h - 2^{v_2 l}; but no source identifies our law as a specialisation, and the objects differ (finite-field character sums vs symmetric functions of roots of unity). DECISIVE LIMITATION: every theorem in this family -- Ax-Katz, McEliece, Moreno-Moreno, Adolphson-Sperber (sharpness case: Zhu 2014) -- is a LOWER bound on the valuation, i.e. an obstruction. (T4) needs an upper bound, so this family cannot supply it. Recorded as a documented dead end. |
 | L.classical_decoding_dictionary | FOUND | 2026-08-26 | All of them: V_T is the error-locator, e_j(T) its coefficients, lambda_i the GRS syndrome map with the textbook multipliers 1/V_S'(x), and s2-3/4's rank-1 condition is two key equations sharing a locator. s5's Bezout/resultant argument is the Euclidean decoder's algebra RUN BACKWARDS. |
-| L.coleman_norm_operator | FOUND | 2026-09-08 | Coleman 1979 (Division values in local fields, Invent. Math. 53), as printed in Coates-Sujatha, Cyclotomic Fields and Zeta Values (2006), Def. 2.2.1 / Prop. 2.2.3. CONFIRMED letter-for-letter: NS1003 s54's identity E_T(-Y^2) = E_T~(Y)E_T~(-Y), i.e. (N g)((1+U)^2-1) = g(U)g(-2-U), is the p=2 case of Coleman's norm operator for the formal group Ghat_m; verified independently by specialising Anderson's Lubin-Tate formula (arXiv math/0510355). The 'Nf = f vs f^phi' ambiguity resolves to Nf = f, no twist, since k = H = Q_2 has no unramified part. SCOPE CAVEAT: Coleman's interpolation theorem (norm-coherent UNIT sequences <-> fixed points of N) does not apply to our records, which are generically not units -- their positive valuation is what s58 measures. Open and newly askable: is any family (e.g. T_h) norm-coherent up the tower? Separately NEGATIVE: s58's law v = 5h/2 - 6 (h = 2^a) is NOT of Iwasawa shape mu*p^a + lambda*a + nu (5/2 is not an integer, and there is no linear-in-a term); Weierstrass preparation over Z_2[[T]] transcribed from two primaries. Also: the standard structure theory of local units assumes p odd at the load-bearing step, and Kummer's lemma has no clean p=2 analogue found. |
+| L.coleman_norm_operator | PARTIAL | 2026-09-08 | Coleman 1979 (Division values in local fields, Invent. Math. 53), as printed in Coates-Sujatha, Cyclotomic Fields and Zeta Values (2006), Def. 2.2.1 / Prop. 2.2.3. CONFIRMED letter-for-letter: NS1003 s54's identity E_T(-Y^2) = E_T~(Y)E_T~(-Y), i.e. (N g)((1+U)^2-1) = g(U)g(-2-U), is the p=2 case of Coleman's norm operator for the formal group Ghat_m; verified independently by specialising Anderson's Lubin-Tate formula (arXiv math/0510355). The 'Nf = f vs f^phi' ambiguity resolves to Nf = f, no twist, since k = H = Q_2 has no unramified part. SCOPE CAVEAT: Coleman's interpolation theorem (norm-coherent UNIT sequences <-> fixed points of N) does not apply to our records, which are generically not units -- their positive valuation is what s58 measures. Open and newly askable: is any family (e.g. T_h) norm-coherent up the tower? Separately NEGATIVE: s58's law v = 5h/2 - 6 (h = 2^a) is NOT of Iwasawa shape mu*p^a + lambda*a + nu (5/2 is not an integer, and there is no linear-in-a term); Weierstrass preparation over Z_2[[T]] transcribed from two primaries. Also: the standard structure theory of local units assumes p odd at the load-bearing step, and Kummer's lemma has no clean p=2 analogue found. [X] CORRECTED (NS1003 s60(e), 2026-09-08): the FORMULA matches Coleman's operator, but the norm in s54's identity is taken in the evaluation variable Y (the involution Y -> -Y), not in the tower parameter zeta - 1: E_T~(-Y) is the Galois conjugate of E_T~(Y) only when every element of T~ is odd (3 of 4 test sets differ, ns1003ac). Coleman's theorem's setting does not transfer, and the 'norm-coherent family' lead is withdrawn as posed. |
 | L.coven_meyerowitz_tiling | FOUND | 2026-09-08 | E. M. Coven, A. Meyerowitz, Tiling the integers with translates of one finite set, arXiv:math/9802122 (J. Algebra 212 (1999) 161-174); pages 1-6 read as a primary. Mask A(x) = sum_{a in A} x^a, S_A = prime powers s with Phi_s \\| A(x). (T1): A(1) = prod_{s in S_A} Phi_s(1). (T2): s_1..s_m in S_A powers of distinct primes ==> Phi_{s_1...s_m} \\| A. Thm A: (T1)+(T2) ==> A tiles Z. Thm B1: tiles ==> (T1) always. Thm B2: tiles and #A has at most two prime factors ==> (T2). Prime-power #A: (T2) follows from (T1) and the case was solved earlier by Newman, J. Number Theory 9 (1977) 107-111. Lemma 1.1(4): Phi_s(1) = q for s a power of the prime q, else 1 (or 0 at s=1). Lemma 1.1(7) is the downward fold transfer, mirroring NS1003 s54's upward tower. Lemma 1.2 (Hajos, de Bruijn, Swenson, Newman): every tiling by a finite set is periodic. DICTIONARY: e_j(T) = 0 <=> Phi_{2^m} divides the j-subset-sum mask A_j(x) = sum_{\\|S\\|=j} x^{sum S}, and A_j(zeta_{2^a}) = e_j of the a-th fold of T. CONSEQUENCE (ours): vanishing at r distinct fold levels forces 2^r \\| binom(\\|T\\|,j), of which s28(b) is r = 1 (experiments/ns1003aa_tiling_corollary.py, PASS, r = 4 observed). NEGATIVE: the tiling literature studies 0-1 masks; masks generated by j-subsets of a fixed set appear unstudied. |
 | L.cyclic_bounds | PARTIAL | 2026-08-26 | It IS the BCH family's hypothesis. The hierarchy BCH < Hartmann-Tzeng < Roos < van Lint-Wilson is recorded, with HT's stride condition gcd(c,n) < delta reading 2^{v_2(c)} < delta at n = 2^b. The caveat is stated honestly: these bound a CODE's distance from its ZERO SET, not an ERROR SET. |
 | L.delvaux_vanbarel_fourier_prime_power | FOUND | 2026-09-08 | S. Delvaux, M. Van Barel, Rank-deficient submatrices of Fourier matrices, LAA 429 (2008) 1587-1605. PRIMARY OBTAINED AND READ IN FULL 2026-09-08 as KU Leuven report TW470 (2006), replacing the earlier abstract-only [S] citation of NS1003 s51. Thm 5 is Chebotarev at full strength (NO square submatrix of F_p is singular, not merely principal minors). Lemma 9 IS the campaign's mod-p shadow (a vanishing integer polynomial in zeta_{p^m} has its number of terms divisible by p), and they use it at EVERY m. Lemma 8 + Thm 10 give the exact extremal rank-deficient submatrix size H(d) = (p-c+1)p^{m-k-1} with extremal configurations built from cosets of the order-p^{m-k} subgroup -- the 'unless = cosets' shape (K1_p) conjectures, proved for a neighbouring object. DOES NOT contain (K1)/(K1_p): its object is a minor det F(I,J), a two-index-set object, never the elementary symmetric function e_j(T) of one set. Thm 1 is attributed to Matolcsi-Szucs 1973, correcting the repo's attribution of the general Kronecker uncertainty principle to Tao. Digest: refs/lit/delvaux_vanbarel_2006_rank_deficient_fourier.txt. |
@@ -2131,11 +2131,11 @@
 | Q.phase_word_p2_nonzero | Does every phase word with p_2 != 0 have e_3 outside p_3? With the full-like theorem this would give safety(3) with no strata. | historically: safety(3) with no stratification. Superseded as a route by the section-79 proof, but it remains the only surviving 3-adic statement and would give a second, independent proof |
 | Q.safety_j | Is safety(j) true for j >= 4 -- does every pair-free T with \\|T\\| >= j have e_j(T) != 0? | the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j |
 
-**Not read yet** — 908 mention(s) of 'elementary symmetric function e_j(T)', 'e j', 'e_j' across 233 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 909 mention(s) of 'elementary symmetric function e_j(T)', 'e j', 'e_j' across 233 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
-| 142 | notes/PRIZE_PROOF_NS1003_20260907.md |
+| 143 | notes/PRIZE_PROOF_NS1003_20260907.md |
 | 38 | STATE.md |
 | 33 | THE_COMPLETE_CHAIN.md |
 | 29 | notes/HANDOFF_NS1003_20260907.md |
@@ -4127,7 +4127,7 @@ orthogonality of the canonical embedding plus AM-GM bounds the ideal-lattice min
 | M.sporadic_is_a_short_vector | M.weight_floor | C.canonical_embedding | LIVE | the short-vector identification is what makes a lattice floor apply |
 | M.sparsity_floor_hadamard | M.weight_floor | C.canonical_embedding | LIVE | the Hadamard floor and the lattice floor bound the same weight |
 
-**Not read yet** — 26 mention(s) of 'canonical embedding', 'canonical_embedding' across 19 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 27 mention(s) of 'canonical embedding', 'canonical_embedding' across 19 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -4135,6 +4135,7 @@ orthogonality of the canonical embedding plus AM-GM bounds the ideal-lattice min
 | 3 | notes/PRIZE_PROOF_ROUND132_20260816.md |
 | 2 | notes/pq_crystals_connections.md |
 | 2 | notes/STATUS_WHAT_REMAINS_20260820.md |
+| 2 | notes/PRIZE_PROOF_NS1003_20260907.md |
 | 2 | notes/PAPER_PART3_CHAINS_20260820.md |
 | 1 | notes/litreview_20260908/item7a_crypto_starks_quantum.md |
 | 1 | notes/SUBAGENT_SEMISTABILITY_20260816.md |
@@ -4142,7 +4143,6 @@ orthogonality of the canonical embedding plus AM-GM bounds the ideal-lattice min
 | 1 | notes/R300_ideal_lattice_zeta_stability.md |
 | 1 | notes/PRIZE_PROOF_ROUND420_20260820.md |
 | 1 | notes/PRIZE_PROOF_ROUND417_20260820.md |
-| 1 | notes/PRIZE_PROOF_ROUND413_20260820.md |
 
 ## `C.carry_automaton` — the three-addend carry automaton
 
@@ -5135,7 +5135,7 @@ in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts o
 
 | id | verdict | as of | summary |
 |---|---|---|---|
-| L.coleman_norm_operator | FOUND | 2026-09-08 | Coleman 1979 (Division values in local fields, Invent. Math. 53), as printed in Coates-Sujatha, Cyclotomic Fields and Zeta Values (2006), Def. 2.2.1 / Prop. 2.2.3. CONFIRMED letter-for-letter: NS1003 s54's identity E_T(-Y^2) = E_T~(Y)E_T~(-Y), i.e. (N g)((1+U)^2-1) = g(U)g(-2-U), is the p=2 case of Coleman's norm operator for the formal group Ghat_m; verified independently by specialising Anderson's Lubin-Tate formula (arXiv math/0510355). The 'Nf = f vs f^phi' ambiguity resolves to Nf = f, no twist, since k = H = Q_2 has no unramified part. SCOPE CAVEAT: Coleman's interpolation theorem (norm-coherent UNIT sequences <-> fixed points of N) does not apply to our records, which are generically not units -- their positive valuation is what s58 measures. Open and newly askable: is any family (e.g. T_h) norm-coherent up the tower? Separately NEGATIVE: s58's law v = 5h/2 - 6 (h = 2^a) is NOT of Iwasawa shape mu*p^a + lambda*a + nu (5/2 is not an integer, and there is no linear-in-a term); Weierstrass preparation over Z_2[[T]] transcribed from two primaries. Also: the standard structure theory of local units assumes p odd at the load-bearing step, and Kummer's lemma has no clean p=2 analogue found. |
+| L.coleman_norm_operator | PARTIAL | 2026-09-08 | Coleman 1979 (Division values in local fields, Invent. Math. 53), as printed in Coates-Sujatha, Cyclotomic Fields and Zeta Values (2006), Def. 2.2.1 / Prop. 2.2.3. CONFIRMED letter-for-letter: NS1003 s54's identity E_T(-Y^2) = E_T~(Y)E_T~(-Y), i.e. (N g)((1+U)^2-1) = g(U)g(-2-U), is the p=2 case of Coleman's norm operator for the formal group Ghat_m; verified independently by specialising Anderson's Lubin-Tate formula (arXiv math/0510355). The 'Nf = f vs f^phi' ambiguity resolves to Nf = f, no twist, since k = H = Q_2 has no unramified part. SCOPE CAVEAT: Coleman's interpolation theorem (norm-coherent UNIT sequences <-> fixed points of N) does not apply to our records, which are generically not units -- their positive valuation is what s58 measures. Open and newly askable: is any family (e.g. T_h) norm-coherent up the tower? Separately NEGATIVE: s58's law v = 5h/2 - 6 (h = 2^a) is NOT of Iwasawa shape mu*p^a + lambda*a + nu (5/2 is not an integer, and there is no linear-in-a term); Weierstrass preparation over Z_2[[T]] transcribed from two primaries. Also: the standard structure theory of local units assumes p odd at the load-bearing step, and Kummer's lemma has no clean p=2 analogue found. [X] CORRECTED (NS1003 s60(e), 2026-09-08): the FORMULA matches Coleman's operator, but the norm in s54's identity is taken in the evaluation variable Y (the involution Y -> -Y), not in the tower parameter zeta - 1: E_T~(-Y) is the Galois conjugate of E_T~(Y) only when every element of T~ is odd (3 of 4 test sets differ, ns1003ac). Coleman's theorem's setting does not transfer, and the 'norm-coherent family' lead is withdrawn as posed. |
 
 **Not read yet** — 1020 mention(s) of 'Frobenius / squaring-is-doubling', 'frobenius' across 368 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 

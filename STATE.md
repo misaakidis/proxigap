@@ -6,6 +6,20 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §60 (2026-09-08) — the effective routes to the named prime, mapped; `[X]` the Coleman reading corrected.** The
+certificate coordinates are forced (§46(b)–(d): subset sums of the half-system of `μ_{256}`), so the only finite
+certificate is an **injective subfamily**: all ternary vectors on an index set `I` are injective mod `p` **iff**
+`L_I ∩ [−2,2]^I = \{0\}`, `L_I = 𝔭 ∩ ℤ^I` (`\det = p`), certified by `λ_1(L_I) > 2\sqrt{|I|}` (verified on every `I` at
+six small parameters). At the prize `|I| = 81` (`2^{127.38} ≥ 2^{126.857}`): GH `λ_1 = 19.28` vs radius `18.00`, ratio
+`1.071`, `2^{−12}` expected bad points — **a finite SVP-type certificate in dimension `81`, marginal, not run**; with
+§46(c)'s `2^8` sign tax `|I| = 86` and `17.50 < 18.55`, expected to fail. **The `\sqrt p` threshold:** the budget is
+`p^{0.498}` and a family of that size has difference radius `= λ_1^{\rm GH}(𝔭)` to three decimals (`10.95` vs `10.88`),
+so emptiness is structurally marginal and the counting form `(C𝔭)` is the only one with slack. **`B`-term** cheap
+(`λ_1^{\rm GH} = 43.3` vs `22.6`; `B = 0` makes `A = T/128`). **`[X]`** the review's gloss "§54's identity is the relative
+norm `N_{ℚ(ζ_{2n})/ℚ(ζ_n)}`" is wrong: `E_{T̃}(−Y)` is the Galois conjugate of `E_{T̃}(Y)` only when every element is
+odd; the norm is in the *evaluation* variable `Y`, Coleman's operator matches in form only, and the "norm-coherent
+family" lead is withdrawn. Harness `ns1003ac_effective_routes.py`. **The prize is not proved.**
+
 **NS1003 §59 (2026-09-08) — the named prime: `(C𝔭)` is an ideal-lattice count.** The one place `|𝔽|` enters the chain
 (§46(d)) asks `\#(L∩[−2,2]^{128}) ≤ 2^{67}` for the covolume-`p` lattice `L = \{v : Σv_iy_i ≡ 0 \bmod p\}`. `\det L = p`
 forces the `y_i` to be a **half-system** of `μ_{2h}`, so `\{ζ^{a_i}\}` is the power basis up to signs and `v ↦ Σv_iζ^{a_i}`

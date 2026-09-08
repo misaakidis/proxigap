@@ -30,10 +30,9 @@ abstract/review only, or second-hand. Anything derived here rather than cited is
    prime-power uncertainty family studies **minors** `\det F(I,J)` — a two-index-set object — never
    the elementary symmetric function `e_j(T)` of one index set. Do not expect a citation to close
    `(T1)`.
-2. **Identity (iv) is Coleman's norm operator, confirmed letter-for-letter** at `p = 2`. Our
-   Frobenius tower is a known object with a developed theory attached to it. The theory's *payload*
-   (Coleman's interpolation theorem) does **not** apply to us as things stand, because our records
-   are not units — which is precisely what §58 measures.
+2. **Identity (iv) matches Coleman's norm operator in form, confirmed letter-for-letter** at `p = 2`.
+   `[X]` §60(e): the variable is the *evaluation* variable, not the tower parameter, so the theory
+   attached to the operator does not transfer; the norm-coherence lead is withdrawn (see §2).
 3. **The valuation literature is the wrong direction, provably.** Stickelberger is exact but for
    Gauss sums; Ax–Katz, McEliece, Moreno–Moreno, Adolphson–Sperber are all **floors** on valuations.
    `(T4)` needs a ceiling, and no theorem found supplies one for our object.
@@ -82,6 +81,14 @@ and Zeta Values* (2006), Definition 2.2.1 / Proposition 2.2.3 (their exposition 
 *Division values in local fields*). Verified twice: by direct substitution at `p = 2`, and by
 specialising Anderson's general Lubin–Tate formula. The brief's "`𝒩f = f` or `f^φ`?" ambiguity
 resolves to **`𝒩f = f`, no twist**, because our tower has `k = H = ℚ_2` with no unramified part.
+
+**`[X]` Correction (NS1003 §60(e), same day).** The formula matches, but the gloss "identity (iv) is the relative
+norm `N_{ℚ(ζ_{2n})/ℚ(ζ_n)}`" is wrong: `E_{T̃}(−Y)` is the Galois conjugate of `E_{T̃}(Y)` only when every element of
+`T̃` is odd (checked exactly in `ℤ[ζ_{16}][Y]`; `3` of `4` test sets differ). The norm in (iv) is taken in the
+**evaluation variable** `Y` (the involution `Y ↦ −Y`), and Coleman's operator appears with `Y − 1` as its variable —
+in his theory the variable is the tower parameter `ζ − 1`. So the operator coincides in form, the setting of his
+theorem does not, and the "norm-coherent family" lead below is withdrawn as posed: every integer set gives a
+`(Y ↦ −Y)`-coherent sequence trivially. The paragraphs that follow are kept as written.
 
 **What it does not buy, stated precisely.** Coleman's *interpolation theorem* — norm-coherent unit
 sequences correspond to fixed points of `𝒩` — is about genuine local **units** forming one

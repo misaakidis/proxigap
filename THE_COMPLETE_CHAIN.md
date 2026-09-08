@@ -390,6 +390,17 @@ sum `p^{−1}Σ_k∏_iD(ky_i)` by absolute values gives `2^{91.6}` against a bud
 statement about phase cancellation in an ideal lattice of a `2`-power cyclotomic ring, and the `25` bits of slack in the
 main term are not available to pay for an error term. `(E2)` and `(E4)` remain open.
 
+**The effective routes, mapped (NS1003 §60).** With the certificate coordinates forced, the only finite certificate at the
+named prime is an *injective subfamily*: ternary vectors supported on `81` coordinates are mapped injectively mod `p`
+iff the rank-`81` sublattice `𝔭 ∩ ℤ^I` has no nonzero point in `[−2,2]^{81}`, which a shortest vector longer than
+`18` certifies; the Gaussian heuristic predicts `19.28`. That is an exact shortest-vector computation in dimension
+`81`, marginal (ratio `1.07`) and not run, and it fails if §46(c)'s sign tax applies to a subfamily (`|I| = 86`,
+`17.50 < 18.55`). The marginality is structural: the budget `2^{126.857}` is `p^{0.498}`, and a family of `\sqrt p`
+points has difference radius equal to the lattice's Gaussian shortest vector to three decimals. So the counting form
+`(C𝔭)` is the only one with slack, and §59 showed that slack cannot be spent on absolute values. The double-divisibility
+term is cheap (`λ_1^{\rm GH} = 43.3` against `22.6`). `[X]` The Coleman reading of the 2026-09-08 review is corrected in
+§60(e): §54's norm is in the evaluation variable, and the "norm-coherent family" lead is withdrawn. `(E2)`, `(E4)` open.
+
 ## 6. Status
 
 | link | status |
