@@ -409,6 +409,14 @@ and the finite certificate for the attack half's use of the named prime is `λ_1
 box vector — evidence, not a certificate. On the keystone, every two-point defect at conductor `128` and every layer
 stays below depth `3`, with the single depth-`2` record the one §58 computed. `(C𝔭)`, `(E2)`, `(E4)` open.
 
+**The first certificates, and the route (NS1003 §62).** Exact enumeration certifies that the dimension-`82` lattice has no
+vector of norm `≤ 12` at the named prime, for three index sets, reproducibly: no two admissible certificates differing in
+at most `36` coordinates collide. The full box radius `18.11` costs about a workstation-week on the present bases and is
+expected to hold. On the keystone, every three-point defect at conductor `128` stays at depth `≤ 1`, so the only known
+depth-`2` configuration is the ground state minus one antipodal coset at the middle layer. That fixes the parametric
+target: `(DR)`, that the mod-`4` half-arc identity has no other fold-injective solution, which with the exact law
+`5h/2 − 6` gives `8 ∤ e_j(T)` and hence `(K1)` at every conductor — a classification, not a count. Unproved.
+
 ## 6. Status
 
 | link | status |

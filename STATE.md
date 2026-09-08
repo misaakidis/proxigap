@@ -6,6 +6,20 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §62 (2026-09-08) — the first certified radii at the named prime, the three-point defects, and the depth-rigidity route.**
+Exact unpruned enumeration on BKZ-`40` bases **certifies `λ_1(L_I) > 12`** at `p = r_{\rm BLS12-381}` for `I = [0,82)` and two
+random `82`-subsets (`114`–`335` s; reproducible harness `ns1003af_certificate_radius.py`, `141` s, long-double GSO): **no two
+admissible certificates on `I` differing in `≤ 36` of `82` coordinates collide mod `p`** — effective, unconditional, `9×`
+beyond §59's energy floor. Cost `∝ R^{22}` on these bases: radius `14` ≈ `1` h, `16` ≈ `1` d, the full `18.11` ≈ `2` weeks of
+one core (a BKZ-`60`+ basis cuts it by orders of magnitude); expected to hold with probability `≈ 1 − 2^{−9}`. `𝔭_1𝔭_3`
+(dim `128`, det `p^2`): BKZ-`40` shortest `78.5` vs GH `43.3`, radius `8` certified; `22.63` running. **All `1\,953`
+three-point defects at `n = 128`, all layers:** no zero record, histogram `\{0: 116\,862, 1: 318\}`, max `v = 90 < 2h` —
+enlarging the defect *lowers* the depth; every known depth-`2` record is `H∖\{c, c+h/2\}` at the middle layer. **Route:**
+`(K1)` at conductor `n` is `v < ∞`, the data say the ceiling is `3h`, so the target is **`(K1^{++})`: `8 ∤ e_j(T)`**, via
+**`(DR)`**: the fold-injective solutions of the mod-`4` half-arc identity in `𝔽_2[ℤ/h]` are exactly the rigid family, plus
+§58's exact `5h/2 − 6 < 3h`. Counting-free, floor-free, parametric if fold-hereditary. Next: exhaustive mod-`4` scan at
+`n = 64` with sections; fold-heredity of the identity. **The prize is not proved.**
+
 **NS1003 §61 (2026-09-08) — the sign condition costs `2`, not `2^8`; the dimension-`82` certificate under reduction; no depth `3` at `n = 128`.**
 O026 §115's piercing condition is `ΣY ≡ s_0 \pmod{256}` on the coset set `Y`; a ternary signature with `z` zeros has
 `\binom{z}{(z−2)/2}` realisations whose "both" pairs contribute the **even** `2a_i+128`, so the condition is a support
