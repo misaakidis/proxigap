@@ -3,7 +3,7 @@
 *One document for the whole campaign: the objects, the dictionary that reconciles three arcs of
 vocabulary, the safety half assembled top-down from its generalized structural fact, the attack
 half, and the exact residue. Written 2026-09-08 after NS1003 §69, by backtracking the git log
-from HEAD across 4658 commits.*
+from HEAD across 4658 commits; brought forward to §70 the same day.*
 
 *This is a **living** document and the working surface for closing the residue. It banks no new
 mathematics: every claim below is transcribed from a banked section and carries its tag and its
@@ -299,9 +299,25 @@ still `< 5h/2 − 6 < 3h`. Corrected:
 > **`(DR₂)` `[C]`: `4 ∣ e_j(T)` ⟹ the fold misses exactly two points `a, b` with `16 ∣ (a−b)`, and
 > `j = h/2 − 1`.**
 
-**The route this opens** (§62): `(DR₂)` + §58's exact law `5h/2 − 6 < 3h` would give
-**`(K1⁺⁺)`: `8 ∤ e_j(T)`**, hence `(K1)` at every conductor at once — *a classification, not a
-count; counting-free, floor-free, parametric in `m`.* That is the current best route to safety.
+**The route this opened** (§62): `(DR₂)` + §58's exact law `5h/2 − 6 < 3h` would give
+**`(K1⁺⁺)`: `8 ∤ e_j(T)`**, hence `(K1)` at every conductor at once — a classification, not a
+count. `[X]` **But `(DR₂)` is itself false** — see §70.
+
+**§70 Divided differences, the Taylor form, and a second correction** `[P]` `[T]` `[X]`.
+Partial fractions make **every record with `w` removed points a divided difference of unit
+one-point records**: `e_j(T) = Σ_w c_w e_j(S∖γ_w)`, with `e_j(S∖γ) = p_j(γ)` a polynomial in the
+removed root. For two points this gives a Taylor form with Hasse derivatives,
+`e_j(T) = Σ_{k≥1} D^k q(α)(απ)^{k−1}` in `π = ζ^{−d} − 1`, whose terms are multiple-removal
+records, and hence
+
+> **`v(e_j(T)) = v(q(α) − q(β)) − 2^{v₂ d}`.**
+
+`[X]` **§69's `(DR₂)` is false**: applying §69's exact test to *four*-point folds finds depth-2
+sections over `{0, c, 2c, c + h/2}` on layer `h/2 − 2` (`v = 64` at `h = 32`; `128, 144, 136, 128`
+at `h = 64`), verified by exact valuation. What survives, and is now the statement carrying the
+route: **every depth-2 value ever seen lies in `[2h, 5h/2 − 6]`**, sectioned maxima at `h = 64`
+being `144, 150 < 154`. So `(K1⁺⁺)` — **depth `≤ 2`** — stands, and the depth-2 locus is an
+**exact finite test per conductor** rather than a classification.
 
 ---
 
@@ -417,9 +433,14 @@ Poonen–Rubinstein citation** the earlier chain depended on `[P]` NS1002 §21.
 > — no `(q+1)`-minor of the Toeplitz matrix of records vanishes. True where tested at `n = 16`;
 > **the unrestricted form was refuted** (NS1002 §27(d)); the tie locus grows with the minor. **Open.**
 
-> **`(DR₂)`.** `4 ∣ e_j(T)` ⟹ the fold misses exactly two points `a, b` with `16 ∣ (a−b)`, and
-> `j = h/2 − 1`. With §58's `5h/2 − 6 < 3h` this gives `(K1⁺⁺)`, hence `(K1)` at every conductor.
-> **Conjecture** — and note the threshold `16` is **measured, not derived** (see §10).
+> **`(K1⁺⁺)` — depth `≤ 2`.** `8 ∤ e_j(T)` for every fold-injective `T`. With §58's exact law
+> `5h/2 − 6 < 3h` this gives `(K1)` at every conductor at once.
+> **Known:** every depth-2 value ever computed lies in `[2h, 5h/2 − 6]`; no depth 3 at `h = 128`
+> over two- or three-point defects; the depth-2 locus is an exact finite test per conductor (§69),
+> and §70 gives the divided-difference/Taylor calculus for the records that enter it. **Open.**
+> `[X]` The two attempts to replace this by a *classification* of the depth-2 locus both failed —
+> §63's `(DR′)` (killed by §69) and §69's `(DR₂)` (killed by §70) — each by widening the family of
+> folds tested. See §9.
 
 > **`(K2)` = `(C𝔭)`.** `#(𝔭 ∩ [−2,2]^{128}) ≤ 2^{67}` at `r_BLS12-381`. Reduced to a finite
 > certificate `λ₁(L_I) > 18.11` in dimension 82; **certified to radius 12**. A phase-cancellation
@@ -438,8 +459,9 @@ Poonen–Rubinstein citation** the earlier chain depended on `[P]` NS1002 §21.
 
 *Refuted routes and priced-out mechanisms. Read before proposing anything.*
 
-**Retractions, later-statement-wins.** `[X]` §69 kills §63's `(DR′)` (its `n = 64` test was one
-conductor too low). `[X]` §58 corrects §57's "unbounded depth" — depth saturates at 2. `[X]` §57
+**Retractions, later-statement-wins.** `[X]` §70 kills §69's `(DR₂)` (four-point folds
+`{0,c,2c,c+h/2}` reach depth 2 on layer `h/2 − 2`). `[X]` §69 kills §63's `(DR′)` (its `n = 64`
+test was one conductor too low). `[X]` §58 corrects §57's "unbounded depth" — depth saturates at 2. `[X]` §57
 kills `(K1⁺)` (`T = [0,32)∖{0,16}`, `j = 15`, `n = 64`). `[X]` §43(e) kills §42(g)'s "the keystone
 is a sparsity statement" — reach decays `100% → 96.8% → 54.8%` at `n = 16, 32, 64`. `[X]` §45 kills
 §44(c)(ii)'s field descent: the hypothesis is constant modulus, which is *horizontal* in `c`, and
@@ -473,6 +495,13 @@ are aperiodic. `[X]` the constant-modulus form of unit collapse is false (`V = {
 - **Sparsity does not close safety(`j`)** (§43(e)); the fibre-size multiset is an exact affine
   invariant, so **do not search the dilation orbit** for a sparser presentation (§43(d)).
 - **Do not extrapolate growth laws from fewer than seven points** — §57's error, caught by §58.
+- **Do not classify the depth-2 locus from a truncated family.** It has now been mis-classified
+  twice, each time by testing too narrow a family and each time refuted within a day: §63's
+  `(DR′)` (antipodal cosets only) died at `h = 64` on two-point folds with `16 ∣ d`; §69's
+  `(DR₂)` (two removed points) died on four-point folds `{0,c,2c,c+h/2}`. The pattern is the same
+  as §57→§58's growth-law error. **Widen the family and the conductor before conjecturing a
+  classification** — and prefer the *inequality* `(K1⁺⁺)` (depth `≤ 2`, values in `[2h, 5h/2−6]`),
+  which has survived both refutations, over any statement naming which folds are extremal.
 - **A margin of `x` bits is a distance in `n` to a cliff**, so *any argument that proves safety
   robustly in `n` is wrong.* A free correctness test for every candidate proof.
 
@@ -499,18 +528,22 @@ including the documented "independent, because …" verdicts — land here and i
 | the kernel laws; the two-point depth-1 law | **proved** — §67, §68 |
 | exact growth law; depth saturates at 2 | **proved** — §58 |
 | energy floor at the named prime; `λ₁ > 12` certified in dim 82 | **proved / certified** — §59, §62 |
-| **`(K1)` in general**, `(KS)`, `(CT)`, `(TOE)`, `(DR₂)` | **open** |
+| **`(K1)` in general**, `(KS)`, `(CT)`, `(TOE)`, `(K1⁺⁺)` | **open** |
 | **`(K2)`/`(C𝔭)`** at the named prime | **open**, certified to radius 12 of 18.11 |
 | `s' ≠ 1`; `(E2)`, `(E4)`; O5, O6; propagation | **open** / untouched |
 
 ### Loose threads — the nearest things to a new result
 
-1. **§69's threshold `16 ∣ (a−b)` is measured, not derived.** The order bookkeeping *is* derived —
-   `min_v ord_z(w̄_v) = 2^{v₂(j+1)} − 2`, so `im L_V ⊆ z^{2^b−2}A`; `rank L_V = h/8 + 2` at the middle
-   layer for every `e ≥ 2`; the target's order there is `h/2 + 2^e − 6`, with `e = 2` excluded by
-   order and `e = 3` by finer structure. Deriving the constant `16` turns `(DR₂)` from a conjecture
-   into a candidate theorem, and `(DR₂)` + §58 gives `(K1)` at every conductor at once. **This is the
-   shortest visible path to the safety half.**
+1. **Prove the depth ceiling as an inequality, not a classification.** `(K1⁺⁺)` — depth `≤ 2`, with
+   every value in `[2h, 5h/2 − 6]` — has survived both refutations that killed the classification
+   attempts (§63's `(DR′)`, §69's `(DR₂)`), and with §58's `5h/2 − 6 < 3h` it alone gives `(K1)` at
+   every conductor at once. **This is the shortest visible path to the safety half, and the form to
+   attack it in is the bound, not the extremal family.** The tools are now in place: §70's
+   divided-difference calculus writes any `w`-point record as a divided difference of unit one-point
+   records, and its two-point Taylor form gives the valuation outright as
+   `v(e_j(T)) = v(q(α) − q(β)) − 2^{v₂ d}`. Generalizing that valuation formula from two removed
+   points to `w` — i.e. bounding the divided difference's valuation — is the concrete next step, and
+   it is uniform in the family in exactly the way the classification route was not.
 2. **§64's reflection and pairing on odd `v` were verified to `h = 512`, not derived** — and §67 then
    proved exactly those two laws for the rigid fold. Audit whether §67 fully discharges §64's pending
    half or whether a gap survives between them.
