@@ -942,6 +942,10 @@ Lean (`Proxigap/`): the reduction MCA ⇒ list kernel, interior/Newton majorizat
   as `(T2)` (the `Q`-law) and the needed shape as `(T4)` (an *upper* bound on `v₂(e_j)`, which proves `(K1)` outright), and
   its review lists the one upper-bound-shaped tool found (KMM 2013 Lemma 5). NS1004 §§1–10 re-walked that wall in three
   coordinate systems without citing it (NS1004 §11, `THE_SYNTHESIS.md` §9 third pass).
+- **`(T4)` is already proved at `j = 1`** — `notes/ORCH_the_submask_inversion.md` Cor 35.1, `v(e₁) ≤ h−1` or `e₁ = 0`
+  (2026-08-11), with Thm 34 identifying the zero locus as the antipodally closed sets. **And its own §0(b) names why it
+  stops: only `j = 1` is wraparound-free.** Read that note, and `ORCH_the_valuation_ladder.md` (Thm 41) and
+  `HANDOFF_ONE_VALUATION_20260828.md`, before any further work on `(T4)` — none is cited by NS1003/NS1004/O026.
 - `[X]` **§58's `5h/2 − 6` is not an Iwasawa `μp^a + λa + ν`**, and **`q`-Lucas is vacuous on `binom(h,l)_ζ`** — the two
   tools most obviously suggested by `(T2)`'s shape are both already closed by the 2026-09-08 review.
 - **The Stickelberger / Ax–Katz / McEliece / Moreno–Moreno / Adolphson–Sperber family gives LOWER bounds only** — floors,

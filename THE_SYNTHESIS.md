@@ -167,7 +167,7 @@ using under other names, one of them **unknowingly**.*
 | the even-split law | §6 `[M]`: `n₀ = |S ∩ evens|` and `n₁` are **both even** on every phase member. Exhaustive to `h = 16`; 1.4M targeted shadows at 32 and 880k at 64, zero hits | — | `[M]`, and it stays `[M]`: the route through L1 was **refuted** (O026 §18, excess 6 at conductor 32). §7's own table shows it is **not a bounded-depth statement**. |
 | **the born bound** | §16 `[M]`: every **mixed-parity** (non-lift) member has escape depth `d* ≤ 5`, uniformly in the conductor — and *`safety(3) at every conductor ⟸ the born bound at every conductor`*. Proved on the **padding** edge (O026 §25) and the **cross-pair** edge (O026 §26); lifts double exactly `[P]` | `(Θ1)`/`(K1⁺⁺)` — bounded depth | **the strongest hit of this pass. See §9's second pass.** |
 | the kernel / the deep branch | §16 (O026 §40–41): a lift is `T = T' ⊔ iT'`, phase ⟺ `p̄ ∈ K_n = ker(σ₃−3)`; `K_n` in closed generators, enumerated complete at `h = 64` (2 016) and `h = 128` (16 320, all `d* ≤ 5`). **`[!]` its size is in quarantine**: §40 gives `|K_n| = n³/16` for `ker(σ₃−3)` on the *units* of `R_n`, §§45–46 give `|K_N| = n·2^{2log₂n−1} = n³/2` for the *pure-fibre representative sets* — a factor of 8 apart, in the same arc, neither noting the other (`o026ah_pure_fibre_kernel.py` against `o026ap_kernel_structure.py` would settle it) | — | the deep branch is **polynomial**, not exponential — the one place a bounded-depth statement was actually *enumerated* rather than sampled |
-| the cocycle ratio | §16 (O026 §39) `[P]`: `r(f) = c(f)/f = F(f)(1 + f^{σ₃−3})`, `c(f) = f³ + σ₃(f)`; universality lemma `r(f) ≡ x^{v/2}w^v mod w^{v+2}` at a unique minimal term | the monovariant `(KS)` asks for | **the closest thing the campaign has to `(KS)`, and it is `j = 3`-only** — the same verdict §9 already gave S142's mass quantization, reached independently. |
+| the cocycle ratio | §16 (O026 §39) `[P]`: `r(f) = c(f)/f = F(f)(1 + f^{σ₃−3})`, `c(f) = f³ + σ₃(f)`; universality lemma `r(f) ≡ x^{v/2}w^v mod w^{v+2}` at a unique minimal term | the monovariant `(KS)` asks for | **the closest thing the campaign has to `(KS)`, and it is `j = 3`-only** — the same verdict §9 already gave S142's mass quantization, reached independently. `[X]` **but see the fourth pass**: `ORCH_the_valuation_ladder.md`'s Theorem 41 *is* a `j`-indexed separation, for one shape. |
 | the carry automaton | S087 `[D]`: the three-addend carry automaton, states `{0,1,2}`; a rise `0→1` needs `t ≥ 2`, an excursion `1→2` needs `t = 3`, and **`2` is unreachable from `0`** | NS1003 §55–56's carry law | the `j = 3` state machine behind the carry law |
 | the conspiracy problem | S088 `[C, unverified]`: *no phase set has its 3-partition parity function spanned by its 2-partition point families* | — | safety(3) reframed in the extremal set theory of the strong antichain. A reframing, not a proof — and safety(3) is now closed outright by §39, so this is of interest only as a **template** for `j ≥ 4`. |
 
@@ -664,6 +664,57 @@ problem "why does the cancellation cap at `4h − 12`" is the middle-layer insta
 whose bottom-rung instance is largely proved.** `[D]` — a reading across two lanes' normalizations,
 not a theorem, and the two `j`'s are not connected by any argument yet. It is the first statement
 this campaign has that makes the cap look like one law rather than two coincidences.
+
+### The fourth recovery pass — the August corpus (2026-09-08)
+
+*`notes/` swept end to end, 2385 files, dated against `git log --diff-filter=A`. "Fold-injective" is
+coined only from 2026-09-02, so it returns no earlier hits by construction; the **object** has a dense
+August history under "pair-free", "the Keystone", "safety". None of it is cited by NS1003, NS1004,
+O026 or this document. Detail and quotes: NS1004 §12.*
+
+> **`(T4)` is proved at `j = 1`, and has been since 2026-08-11.** `ORCH_the_submask_inversion.md`
+> (their `u = n = 2h`, `λ = 1−ζ`, `v(2) = h` — our normalization). With `N_m(S) := #{q ∈ S : m ⊆_bits q} mod 2`:
+> **Thm 34** `N_m(S) = 0` for all `m < u/2` ⟺ `S` antipodally closed; **Thm 35** `v_λ(σ₁(S)) = min{m : N_m(S) = 1}`;
+> **Cor 35.1** *"`v_λ(σ₁(S)) ≤ u/2 − 1` or `σ₁(S) = 0`."* Exact at `u = 8, 16, 32`.
+> So for fold-injective `T`: `e₁(T) ≠ 0` **and `v(e₁(T)) ≤ h − 1`** — `(T4)` at `j = 1`, with a ceiling
+> that §38's safety(1) does not give. The number `h − 1` is also the maximum of §57's ground-state law
+> and of NS1004 §7's `q − p^{v_p(l)}`: three routes, same ceiling.
+
+**`[X]` And why it stops — the obstruction has a name.** That note's own §0(b): *"**Only `j = 1` is
+wraparound-free**, because `q < u` for every `q ∈ S`."* At `j ≥ 2` the subset sums exceed `u`, `ζ^{ΣS'}`
+wraps, the finite `λ`-expansion is no longer exact, and the general-`j` formula is **false**. Any
+general-`j` `(T4)` must handle wraparound past the horizon; §§1–9 of NS1004 never knew this had a name.
+
+**A second proved law, reused in the S-series and never connected here** `[P]`.
+`ORCH_the_valuation_ladder.md` **Theorem 41**: for non-lift `A` at shape `a = u/2−2`, `s := v_λ(σ₁(A))`,
+`v_λ(σ_j) = s` for `j ≡ 1 (mod 4)` and `> s` for `j ≡ 3 (mod 4)` — strong induction on odd `j`, Newton
+split by the parity of `m`, the Galois handle `p_m = τ_m(σ₁)`, and the fact that even power sums live in
+`ℤ[ζ_{u/2}]` where valuations are even. Verified `u = 16, 32, 64`; imported by S044. Hence
+`v_λ(σ_j) ≠ v_λ(σ_{j+2})` always. **This is the closest thing to `(KS)` outside the `j = 3` cocycle** —
+a parity class of `j` forcing strict separation — and §9's "no `j`-indexed monovariant anywhere in the
+corpus" is corrected: there is one, at odd `j`, for one shape.
+
+**`[X]` The Iwasawa lane is closed three times, independently.** `rung_as_norm_divisibility.md`
+(2026-07-21) engages Sinnott / Ferrero–Washington `μ = 0` and diagnoses the failure — *"the fold's
+term-growth `6→18` per level — a non-linear recurrence … precisely the obstruction to a
+constant-coefficient linear recurrence (= to rationality)"*; `lambda_module_stability.md` (2026-08-04)
+measures a level-graded 2-power tower with the same `Λ = ℤ₂[[T]]` machinery and returns a **"SHARP
+NULL"**; the 2026-09-08 review adds *"§58's `5h/2 − 6` is not an Iwasawa `μp^a + λa + ν`"*. **Do not reopen.**
+
+**`[!]` An open three-point fit that is `M(h)`'s twin.** The August cluster conjectures
+`D(u) = (κ−1)(κ−2)` for measured `σ₁`-depths `D = 2, 6, 12` at `u = 8, 16, 32`, against Cor 35.1's proved
+ceiling `u/2 − 1 = 3, 7, 15`, warning in every file that it is *"a fit to three points, nothing more."*
+Unresolved through 2026-08-28, and never connected to `M(h)` despite the identical shape.
+
+**`[!]` The systemic finding.** `HANDOFF_ONE_VALUATION_20260828.md` — an active multi-week campaign on
+this exact object, with its own self-refutation at R638 (*"the parity dichotomy REFUTED by the complete
+`h = 32` census — 384 of 656 collisions have both parity classes proper"*) — the `ROUND602`–`ROUND638`
+cluster, `ORCH_the_submask_inversion.md`, `ORCH_the_valuation_ladder.md` and
+`V2_iterated_fold_law_20260813.md` (Theorem V, a **third** independent proof of the digit/Lucas
+valuation rule, with `v₂(d₁(A)) ≤ n/2 − 1`) are cited by **none** of NS1003, NS1004, O026 or this file.
+**NS1003 §30 re-derives Lucas/Kummer submask machinery built, tested and partly falsified a month
+earlier.** With §9's escape-digit law and the `P/Q` split already in `STATE.md`, that is three
+rediscoveries in three days — not three accidents.
 
 ### The third recovery pass — the literature brief nobody in this arc cited (2026-09-08)
 
