@@ -102,69 +102,70 @@ def pairs_form(v, vp, hp):
     if r == rp or (r % 2 == 0 and rp % 2 == 0): return [0] * hp
     if r % 2 == 1 and rp % 2 == 1: return ypow_z(1, hp - 2, hp)
     return ypow_z(1, hp - 3, hp) if {r, rp} in ({1, 0}, {3, 2}) else ypow_z(2, hp - 3, hp)
-# ================= (1) the mod-2 lemmas, exactly, in 𝔽_2[ℤ/h']
-for hp, dlist, pcap in ((16, (16, 8, 0), 10 ** 6), (32, (16, 48, 8, 32), 10 ** 6), (64, (16, 48, 80, 24), 150)):
-    ns = npairs = 0
-    for d in dlist:
-        pts = [v for v in range(1, hp) if v != d % hp] if d % hp else list(range(1, hp))
-        for v in pts:
-            g = shift(hs_grp([0, d, v], hp - 2, hp), v, hp)
-            assert g == (ypow_z(1, hp - 2, hp) if v % 2 else [0] * hp), ("singles", hp, d, v); ns += 1
-        allp = list(itertools.combinations(pts, 2)); sel = allp if len(allp) <= pcap else rng.sample(allp, pcap)
-        for v, vp in sel:
-            g = shift(hs_grp([0, d, v, vp], hp - 3, hp), v + vp, hp)
-            assert g == pairs_form(v, vp, hp), ("pairs", hp, d, v, vp); npairs += 1
-            assert not any(g[c] for c in range(0, hp, 4))
-    print(f"h'={hp}: the mod-2 lemmas hold exactly — {ns} singles ([v odd]·y z^(h'-2)) and {npairs} pairs (the four-line table; never supported on 4ℤ) over d ∈ {dlist}  [{time.time()-t0:.0f}s]", flush=True)
-# ================= (2) the divided-difference identities in ℤ[ζ_{2h}]
-for h in (16, 32, 64):
-    hp = h // 2; ok = 0
-    for d in range(4, h, 4):
-        for v in rng.sample([x for x in range(1, h) if x != d], 3):
-            A = hs_zeta([0, d, v], hp - 2, h)
-            lhs = zmul(zmul(A, zsub(zpow(v, h), zpow(0, h)), h), zsub(zpow(v, h), zpow(d, h)), h)
-            assert lhs == zsub(zpow(v * hp, h), zpow(0, h)); ok += 1
-            vp = rng.choice([x for x in range(1, h) if x not in (d, v)]); Ap = hs_zeta([0, d, vp], hp - 2, h)
-            P = zmul(zpow(v + vp, h), hs_zeta([0, d, v, vp], hp - 3, h), h)
-            assert zmul(P, zsub(zpow(v, h), zpow(vp, h)), h) == zmul(zpow(v + vp, h), zsub(A, Ap), h)
-    print(f"h={h}: A_v(ζ^v−1)(ζ^v−ζ^d) = i^v − 1 and P_vv'(ζ^v−ζ^v') = ζ^(v+v')(A_v − A_v') exactly, {ok} (d, v, v') triples  [{time.time()-t0:.0f}s]", flush=True)
-# ================= (3) the component certificate, and (5) the trace positions
-def certificate(h, d, qs, pair_cap):
-    j = h // 2 - 1; V = [v for v in range(h) if v not in (0, d)]; m = len(V); D0 = delta_exact(V, [0] * m, h, j)
-    G = {q: val_component(D0, h, q) for q in qs}; mins = {q: 10 ** 6 for q in qs}; viol = set(); Dv = {}
-    for idx in range(m):
-        e = [0] * m; e[idx] = 1; Dv[idx] = delta_exact(V, e, h, j); D1 = [(a - b) // 2 for a, b in zip(D0, Dv[idx])]
-        for q in qs: mins[q] = min(mins[q], val_component(D1, h, q))
-        F1 = [D1[c] + D1[c + h // 2] for c in range(h // 2)]; viol |= {c for c in range(0, h // 2, 8) if F1[c] % 4}
-    minp = {q: 10 ** 6 for q in qs}; allp = list(itertools.combinations(range(m), 2)); sel = allp if len(allp) <= pair_cap else rng.sample(allp, pair_cap)
-    for a, b in sel:
-        e2 = [0] * m; e2[a] = 1; e2[b] = 1; Dvv = delta_exact(V, e2, h, j); D2 = [(x - y - z + w) // 4 for x, y, z, w in zip(Dvv, Dv[a], Dv[b], D0)]
-        for q in qs: minp[q] = min(minp[q], val_component(D2, h, q))
-    return val(D0, h), G, mins, minp, len(sel), len(allp), sorted(viol)
-vfull, G, mins, minp, ns, na, viol = certificate(32, 16, (8, 16), 10 ** 6)
-assert G[8] == 64 and mins[8] == 48 > G[8] - 32 and minp[8] == 16 > G[8] - 64 and viol == []
-print(f"h=32 d=16: v(e_j(V))={vfull}; q=h/4=8: G={G[8]} < 3h, all 30 singles v(π_8 D_1) ≥ {mins[8]} > G−h, all 435 pairs v(π_8 D_2) ≥ {minp[8]} > G−2h — every one of the 2^30 sections has v(π_8 e_j(T)) = {G[8]}: depth ≤ 2 at conductor 64  [{time.time()-t0:.0f}s]", flush=True)
-vfull, G, mins, minp, ns, na, viol = certificate(64, 16, (8, 16), 300)
-assert vfull == 106 and G[16] == 144 and mins[16] == 112 > G[16] - 64 and minp[16] > G[16] - 128 and G[8] == 144 and mins[8] == 96 > 80 and viol == []
-print(f"h=64 d=16: v(e_j(V))={vfull} = 3h/2+16−6; q=h/4=16: G={G[16]}, all 62 singles v(π_16 D_1) ≥ {mins[16]} > G−h={G[16]-64}, {ns}/{na} pairs v(π_16 D_2) ≥ {minp[16]} (the lemma gives ≥ h/2 = 32 > G−2h={G[16]-128}) — every one of the 2^62 sections has v(π_16 e_j(T)) = 144 = 9h/4: depth ≤ 2 at conductor 128; the ℤ[ζ_16]-component (q=8) certifies too (G=144, singles ≥ 96)  [{time.time()-t0:.0f}s]", flush=True)
-vfull, G, mins, minp, ns, na, viol = certificate(128, 16, (8, 16, 32), 40)
-assert vfull == 202 and G[16] == 304 and mins[16] == 208 > G[16] - 128 and mins[8] == 160 <= G[8] - 128 and viol == [8, 40]
-assert G[32] == 288 and mins[32] == 192 > G[32] - 128
-print(f"h=128 d=16: v(e_j(V))={vfull} = 3h/2+16−6; q=16 (ℤ[ζ_16]): G={G[16]} = 5h/2−16 < 3h, all 126 singles v(π_16 D_1) ≥ {mins[16]} > G−h={G[16]-128}, pairs by the lemma (≥ 64 > {G[16]-256}; {ns} sampled: ≥ {minp[16]}) — every one of the 2^126 sections of ℤ/128∖{{0,16}} (and of ℤ/128∖{{0,d}}, d = 16·odd, by Galois dilation) has v(π_16 e_j(T)) = 304: depth ≤ 2 at conductor 256, the prize conductor; the ℤ[ζ_32]-component (q=8) does NOT certify (singles reach {mins[8]} ≤ {G[8]-128}); q=32 (ℤ[ζ_8]): G={G[32]}, singles ≥ {mins[32]}  [{time.time()-t0:.0f}s]", flush=True)
-print(f"   [X] for §84(b): at h=128 the trace drop-out F_1^v(c) ≡ 0 (mod 4) fails at c ∈ {viol} (and holds at c = 0, so §84(c)'s c = 0 certificate stands)", flush=True)
-# ================= (3') the elementary certificate r_1 = Δ(h/4) + 2Δ(h/2) + 3Δ(3h/4) ≡ 4 (mod 8) on random sections
-def r1(D, h): return D[h // 4] + 2 * D[h // 2] + 3 * D[3 * h // 4]
-for h, nsec in ((64, 20), (128, 6)):
-    j = h // 2 - 1; V = [v for v in range(h) if v not in (0, 16)]; m = len(V); seen = set()
-    for _ in range(nsec):
-        eps = [rng.randint(0, 1) for _ in range(m)]; D = delta_exact(V, eps, h, j); seen.add(r1(D, h) % 8)
-        assert r1(D, h) % 8 == 4 and val_component(D, h, h // 4) == 9 * h // 4
-    print(f"h={h}: r_1(Δ_T) = Δ(h/4)+2Δ(h/2)+3Δ(3h/4) ≡ 4 (mod 8) and v(π_(h/4) e_j(T)) = 9h/4 on {nsec} random sections (values mod 8 seen: {sorted(seen)})  [{time.time()-t0:.0f}s]", flush=True)
-# ================= (4) the ground-state law
-for h in (64, 128):
-    j = h // 2 - 1; law = {}
-    for d in range(8, h // 2, 8):
-        V = [v for v in range(h) if v not in (0, d)]; vv = val(delta_exact(V, [0] * len(V), h, j), h)
-        assert vv == 3 * h // 2 + 2 ** v2(d) - 6, (h, d, vv); law[d] = vv
-    print(f"h={h}: v(e_j(ℤ/h∖{{0,d}})) = 3h/2 + 2^v2(d) − 6 for every non-antipodal d ∈ 8ℤ: {law}  [{time.time()-t0:.0f}s]", flush=True)
-print(f"PASS ns1003az_component  [{time.time()-t0:.0f}s]")
+if __name__ == "__main__":
+    # ================= (1) the mod-2 lemmas, exactly, in 𝔽_2[ℤ/h']
+    for hp, dlist, pcap in ((16, (16, 8, 0), 10 ** 6), (32, (16, 48, 8, 32), 10 ** 6), (64, (16, 48, 80, 24), 150)):
+        ns = npairs = 0
+        for d in dlist:
+            pts = [v for v in range(1, hp) if v != d % hp] if d % hp else list(range(1, hp))
+            for v in pts:
+                g = shift(hs_grp([0, d, v], hp - 2, hp), v, hp)
+                assert g == (ypow_z(1, hp - 2, hp) if v % 2 else [0] * hp), ("singles", hp, d, v); ns += 1
+            allp = list(itertools.combinations(pts, 2)); sel = allp if len(allp) <= pcap else rng.sample(allp, pcap)
+            for v, vp in sel:
+                g = shift(hs_grp([0, d, v, vp], hp - 3, hp), v + vp, hp)
+                assert g == pairs_form(v, vp, hp), ("pairs", hp, d, v, vp); npairs += 1
+                assert not any(g[c] for c in range(0, hp, 4))
+        print(f"h'={hp}: the mod-2 lemmas hold exactly — {ns} singles ([v odd]·y z^(h'-2)) and {npairs} pairs (the four-line table; never supported on 4ℤ) over d ∈ {dlist}  [{time.time()-t0:.0f}s]", flush=True)
+    # ================= (2) the divided-difference identities in ℤ[ζ_{2h}]
+    for h in (16, 32, 64):
+        hp = h // 2; ok = 0
+        for d in range(4, h, 4):
+            for v in rng.sample([x for x in range(1, h) if x != d], 3):
+                A = hs_zeta([0, d, v], hp - 2, h)
+                lhs = zmul(zmul(A, zsub(zpow(v, h), zpow(0, h)), h), zsub(zpow(v, h), zpow(d, h)), h)
+                assert lhs == zsub(zpow(v * hp, h), zpow(0, h)); ok += 1
+                vp = rng.choice([x for x in range(1, h) if x not in (d, v)]); Ap = hs_zeta([0, d, vp], hp - 2, h)
+                P = zmul(zpow(v + vp, h), hs_zeta([0, d, v, vp], hp - 3, h), h)
+                assert zmul(P, zsub(zpow(v, h), zpow(vp, h)), h) == zmul(zpow(v + vp, h), zsub(A, Ap), h)
+        print(f"h={h}: A_v(ζ^v−1)(ζ^v−ζ^d) = i^v − 1 and P_vv'(ζ^v−ζ^v') = ζ^(v+v')(A_v − A_v') exactly, {ok} (d, v, v') triples  [{time.time()-t0:.0f}s]", flush=True)
+    # ================= (3) the component certificate, and (5) the trace positions
+    def certificate(h, d, qs, pair_cap):
+        j = h // 2 - 1; V = [v for v in range(h) if v not in (0, d)]; m = len(V); D0 = delta_exact(V, [0] * m, h, j)
+        G = {q: val_component(D0, h, q) for q in qs}; mins = {q: 10 ** 6 for q in qs}; viol = set(); Dv = {}
+        for idx in range(m):
+            e = [0] * m; e[idx] = 1; Dv[idx] = delta_exact(V, e, h, j); D1 = [(a - b) // 2 for a, b in zip(D0, Dv[idx])]
+            for q in qs: mins[q] = min(mins[q], val_component(D1, h, q))
+            F1 = [D1[c] + D1[c + h // 2] for c in range(h // 2)]; viol |= {c for c in range(0, h // 2, 8) if F1[c] % 4}
+        minp = {q: 10 ** 6 for q in qs}; allp = list(itertools.combinations(range(m), 2)); sel = allp if len(allp) <= pair_cap else rng.sample(allp, pair_cap)
+        for a, b in sel:
+            e2 = [0] * m; e2[a] = 1; e2[b] = 1; Dvv = delta_exact(V, e2, h, j); D2 = [(x - y - z + w) // 4 for x, y, z, w in zip(Dvv, Dv[a], Dv[b], D0)]
+            for q in qs: minp[q] = min(minp[q], val_component(D2, h, q))
+        return val(D0, h), G, mins, minp, len(sel), len(allp), sorted(viol)
+    vfull, G, mins, minp, ns, na, viol = certificate(32, 16, (8, 16), 10 ** 6)
+    assert G[8] == 64 and mins[8] == 48 > G[8] - 32 and minp[8] == 16 > G[8] - 64 and viol == []
+    print(f"h=32 d=16: v(e_j(V))={vfull}; q=h/4=8: G={G[8]} < 3h, all 30 singles v(π_8 D_1) ≥ {mins[8]} > G−h, all 435 pairs v(π_8 D_2) ≥ {minp[8]} > G−2h — every one of the 2^30 sections has v(π_8 e_j(T)) = {G[8]}: depth ≤ 2 at conductor 64  [{time.time()-t0:.0f}s]", flush=True)
+    vfull, G, mins, minp, ns, na, viol = certificate(64, 16, (8, 16), 300)
+    assert vfull == 106 and G[16] == 144 and mins[16] == 112 > G[16] - 64 and minp[16] > G[16] - 128 and G[8] == 144 and mins[8] == 96 > 80 and viol == []
+    print(f"h=64 d=16: v(e_j(V))={vfull} = 3h/2+16−6; q=h/4=16: G={G[16]}, all 62 singles v(π_16 D_1) ≥ {mins[16]} > G−h={G[16]-64}, {ns}/{na} pairs v(π_16 D_2) ≥ {minp[16]} (the lemma gives ≥ h/2 = 32 > G−2h={G[16]-128}) — every one of the 2^62 sections has v(π_16 e_j(T)) = 144 = 9h/4: depth ≤ 2 at conductor 128; the ℤ[ζ_16]-component (q=8) certifies too (G=144, singles ≥ 96)  [{time.time()-t0:.0f}s]", flush=True)
+    vfull, G, mins, minp, ns, na, viol = certificate(128, 16, (8, 16, 32), 40)
+    assert vfull == 202 and G[16] == 304 and mins[16] == 208 > G[16] - 128 and mins[8] == 160 <= G[8] - 128 and viol == [8, 40]
+    assert G[32] == 288 and mins[32] == 192 > G[32] - 128
+    print(f"h=128 d=16: v(e_j(V))={vfull} = 3h/2+16−6; q=16 (ℤ[ζ_16]): G={G[16]} = 5h/2−16 < 3h, all 126 singles v(π_16 D_1) ≥ {mins[16]} > G−h={G[16]-128}, pairs by the lemma (≥ 64 > {G[16]-256}; {ns} sampled: ≥ {minp[16]}) — every one of the 2^126 sections of ℤ/128∖{{0,16}} (and of ℤ/128∖{{0,d}}, d = 16·odd, by Galois dilation) has v(π_16 e_j(T)) = 304: depth ≤ 2 at conductor 256, the prize conductor; the ℤ[ζ_32]-component (q=8) does NOT certify (singles reach {mins[8]} ≤ {G[8]-128}); q=32 (ℤ[ζ_8]): G={G[32]}, singles ≥ {mins[32]}  [{time.time()-t0:.0f}s]", flush=True)
+    print(f"   [X] for §84(b): at h=128 the trace drop-out F_1^v(c) ≡ 0 (mod 4) fails at c ∈ {viol} (and holds at c = 0, so §84(c)'s c = 0 certificate stands)", flush=True)
+    # ================= (3') the elementary certificate r_1 = Δ(h/4) + 2Δ(h/2) + 3Δ(3h/4) ≡ 4 (mod 8) on random sections
+    def r1(D, h): return D[h // 4] + 2 * D[h // 2] + 3 * D[3 * h // 4]
+    for h, nsec in ((64, 20), (128, 6)):
+        j = h // 2 - 1; V = [v for v in range(h) if v not in (0, 16)]; m = len(V); seen = set()
+        for _ in range(nsec):
+            eps = [rng.randint(0, 1) for _ in range(m)]; D = delta_exact(V, eps, h, j); seen.add(r1(D, h) % 8)
+            assert r1(D, h) % 8 == 4 and val_component(D, h, h // 4) == 9 * h // 4
+        print(f"h={h}: r_1(Δ_T) = Δ(h/4)+2Δ(h/2)+3Δ(3h/4) ≡ 4 (mod 8) and v(π_(h/4) e_j(T)) = 9h/4 on {nsec} random sections (values mod 8 seen: {sorted(seen)})  [{time.time()-t0:.0f}s]", flush=True)
+    # ================= (4) the ground-state law
+    for h in (64, 128):
+        j = h // 2 - 1; law = {}
+        for d in range(8, h // 2, 8):
+            V = [v for v in range(h) if v not in (0, d)]; vv = val(delta_exact(V, [0] * len(V), h, j), h)
+            assert vv == 3 * h // 2 + 2 ** v2(d) - 6, (h, d, vv); law[d] = vv
+        print(f"h={h}: v(e_j(ℤ/h∖{{0,d}})) = 3h/2 + 2^v2(d) − 6 for every non-antipodal d ∈ 8ℤ: {law}  [{time.time()-t0:.0f}s]", flush=True)
+    print(f"PASS ns1003az_component  [{time.time()-t0:.0f}s]")
