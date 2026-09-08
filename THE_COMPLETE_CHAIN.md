@@ -451,6 +451,15 @@ trivial; a symmetry proof of even one level at its rung would need the code in `
 delineation of the flagship ledger made exact, and it is why the named prime admits only the norm (ineffective at
 conductor `n`) or a certificate.
 
+**The kernel of the rigid family, derived (NS1003 §67).** All four laws of the depth-`2` section map are now
+theorems: the ground-state law comes from the translation invariance of `H` (an annihilator condition on the
+mod-`2` records), reflection from a consecutive-layer identity whose right side `R_H` is a sum of `h/4` copies of
+`z^{h−1}`, pairing from translation by `h/2` and the low part of the shallow term; the rank is at most `h/8 + 2`.
+The same consecutive-layer mechanism applied to a whole fold gives the full-section identity: modulo `z^{h/2}`
+the records of any fold-injective set are the multiset-sum distributions of the complement of its fold, so the
+first half of the depth-`1` condition depends on the fold alone (`v_2(j+1) + v_2(a−b) ≥ \log_2h` for two removed
+points). `(DR′)` is the other half — the deep records of the full section against the complement's sums.
+
 ## 6. Status
 
 | link | status |
