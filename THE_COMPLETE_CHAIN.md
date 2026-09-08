@@ -476,6 +476,13 @@ carries depth-`2` sections (`v = 138`; `266`, `282` at `h = 128`), all still bel
 never reach depth `2` at `h ≤ 64`. The corrected conjecture `(DR_2)` keeps the route to `(K1^{++})` and `(K1)`, now
 with the sectioned maximum over the `16 \mid d` families as its second input.
 
+**The divided-difference structure, and a second correction (NS1003 §70).** A record with `w` removed points is a
+divided difference of one-point records, which are units; for two points it is a Taylor series in `π = ζ^{−d} − 1`
+whose terms are multiple-removal records, so depth is cancellation between units at `2`-adically close roots and
+grows harder as `v_2(d)` falls. The exact test of §69 applied to four-point folds finds depth `2` again — `\{0, c,
+2c, c + h/2\}` on the layer `h/2 − 2` — so the depth-`2` locus is not a short list; what stands is `(K1^{++})`,
+depth `≤ 2`, with every depth-`2` value seen in `[2h, 5h/2 − 6]` and the rigid family the maximum.
+
 ## 6. Status
 
 | link | status |
