@@ -426,6 +426,13 @@ thousand random fold-injective sets produced none. §62's conjecture is correcte
 forces the fold to be the ground state minus one antipodal coset, at the middle layer, with the section in the kernel.
 The route to `(K1^{++})` and `(K1)` stands on `(DR′)` plus the exact law `5h/2 − 6`. Unproved.
 
+**The kernel laws, derived (NS1003 §64).** The section map of the rigid fold splits exactly into a shallow term with no
+ground-state records — sums of geometric progressions in the group algebra over the field with two elements — and a
+deep term that vanishes on every even `v`. The shallow term alone carries every law of the kernel. Two of them are
+now theorems by counting periods: multiples of `4` are in the kernel, and the class `2 \bmod 4` takes the single value
+`z^{h−4}(1+z^2)`. Reflection and the pairing law are half-period identities, verified to conductor `1024` and not yet
+written out; with them the rank `h/8 + 2` is derived. `(DR′)` itself is untouched.
+
 ## 6. Status
 
 | link | status |

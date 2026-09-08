@@ -6,6 +6,15 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §64 (2026-09-08) — the kernel laws are carried by the shallow term; two proved, the exact value `z^{h−4}(1+z^2)`.**
+In `A = 𝔽_2[z]/(z^h)`, `u = 1+z`, the ground-state twist splits the section map exactly: `e_{j−1}(V∖v) ≡ g_N(v) + D(v)`,
+`g_N(v) = Σ_{c≤N}(N−c+1)u^{vc} + z^{h/2}Σ_{c≤N}\binom{N−c+1}{2}u^{vc}` (**no ground-state records**), `D(v)` deep
+(`\bar e_l(H) ∈ z^{h/2}A`). **The shallow term alone has every law of §63(b)** (`h = 32..512`; orders `h/2−2`, `h−4`, `∞`
+by `v \bmod 4`); **`D(v) = 0` on all even `v`**. Proved: `4 \mid v ⟹ \bar w_v = 0` (both sums cover an even number of
+full periods of an element of order `≤ h/8`); `v ≡ 2 \pmod 4 ⟹ g_N(v) = Σ_{i<h/4}u^{4i} = ∏_k(1+u^{4·2^k}) = z^{h−4}` and
+**`\bar w_v = z^{h−4}(1+z^2)`** exactly. Odd `v`: half-period Dirichlet sums; reflection and pairing verified on the
+shallow term to `h = 512`, derivation pending. Harness `ns1003ah_shallow_term.py`. **The prize is not proved.**
+
 **NS1003 §63 (2026-09-08) — the depth-`2` sections are a linear subspace of codimension `h/8 + 2`; depth `2` at `n = 64` only over antipodal-coset folds; `(DR)` restated on the fold.**
 §53 modulo `4`: `e_j(T_s) = e_j(V) − 2Σ_{v∈s}ζ^ve_{j−1}(V∖v)`, so for `4 \mid e_j(V)`, **`4 \mid e_j(T_s) ⟺ Σ_{v∈s}\bar w_v = 0`**
 in `𝔽_2[z]/(z^h)` — the depth-`2` sections are the kernel of a linear map. For `V = H∖\{0,h/2\}`, `j = h/2−1` (`h = 32, 64,
