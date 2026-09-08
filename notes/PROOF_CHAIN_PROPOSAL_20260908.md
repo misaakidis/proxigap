@@ -147,8 +147,10 @@ independently. The first thing to do on this link is the synthesis's thread 4: c
 **`(Θ4)` — no.** Not proved; three proved neighbours, none of which reaches the answer rung:
 - **O026 §106** `[P as marked]`: injectivity at the unramified place is exactly "no ternary vector in `𝔭 = (p, ζ−g)`";
   Minkowski certifies it iff `p > L^{L/2}`, i.e. at rank `L_{cert} = 64` for 256-bit fields — **correlated agreement
-  unconditionally at `δ' = 1 − ρ − a'/n`, `a' = 2a^* − 1 = 16385`** (hmm: `a' = 8193` vs `a^* = 8193` — the table gives
-  `a'` binary `8193`, `\{−2..2\}` reading `16385`), beyond Johnson in every menu row. The band to `δ^*` is the open part.
+  unconditionally at `δ' = 1 − ρ − a'/n`** — `a' = 16385 = 2a^* − 1` under the correct reading (census
+  differences are ternary, so `d ∈ \{−2..2\}^L`, rank `L_{cert} = 32`), one bracket below `δ^*`; the binary reading in
+  §106's table (`L_{cert} = 64`, `a' = 8193 = a^*`) would reach the answer rung but does not apply. Beyond Johnson in
+  every menu row either way; the band `(δ', δ^*)` is the open part.
 - **O026 §100** `[P]`: the `𝔭`-silent fraction of pair-free configurations is `≤ (5/2)\log_p n ≤ 5/64` — the one proved
   quantitative statement on the modular half (its hypothesis, ℤ-safety(3), is now unconditional by §39).
 - **O026 §161** `[P]+[D]`: the layer theorem — safety for all sufficiently large `r ≡ 1 \pmod{256}` given the char-`0`
