@@ -100,6 +100,15 @@ unity in `𝔽_p`. Three facts fix what a proof can and cannot be:
 So the honest shape of L6 is: the `ℚ̄` theorem (L1–L4) plus `(Θ4)`; and `(Θ4)` is where the prize is genuinely
 open at the named prime, independent of everything on the `2`-adic side.
 
+**What `THE_SYNTHESIS.md` (pushed by the parallel session, 2026-09-08) adds to this link.** O026 §106 proved, for
+every deployed field, that the safety obligation at the unramified place *is* "no ternary vector in the prime ideal
+`𝔭 = (p, ζ − g)`" — so the bottom row of the `2×2` is **one** statement, `(K2) = (C𝔭)`, for both halves — and that
+Minkowski certifies it one rank-bracket below the answer rung (`a' = 8193` for BLS12-381): correlated agreement
+holds **unconditionally** at `δ' = 1 − ρ − a'/n`, beyond Johnson in every menu row, and the band `(δ', δ*)` of
+width `≈ 3.9 × 10^{−3}` is exactly what `(Θ4)` must close. Two arcs landed on the same ideal at the same rung
+independently. The first thing to do on this link is the synthesis's thread 4: check whether §106's bracket and
+§62's dimension-`82` certificate are the same lattice at two rigor levels.
+
 ## 5. Order of work, and what to stop doing
 
 1. **Finish `(Θ2)`** off-session on a BKZ-`60` basis (scripts and bases in the scratchpad must be copied out).
