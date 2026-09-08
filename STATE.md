@@ -6,6 +6,24 @@ Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for t
 `[P]`/`[T]`/`[M]`/`[C]`/`[X]`, every section ending with a status line), and
 `THE_BOOLEAN_CHART.md` §16 for one bullet per result. 2026-09-06.*
 
+**NS1003 §59 (2026-09-08) — the named prime: `(C𝔭)` is an ideal-lattice count.** The one place `|𝔽|` enters the chain
+(§46(d)) asks `\#(L∩[−2,2]^{128}) ≤ 2^{67}` for the covolume-`p` lattice `L = \{v : Σv_iy_i ≡ 0 \bmod p\}`. `\det L = p`
+forces the `y_i` to be a **half-system** of `μ_{2h}`, so `\{ζ^{a_i}\}` is the power basis up to signs and `v ↦ Σv_iζ^{a_i}`
+carries the box onto itself and **`L` onto the prime ideal `𝔭 = (p, ζ−g)` of `ℤ[ζ_{2h}]`**, `N(𝔭) = p`. Since `2h \mid p−1`
+(`r_{\rm BLS12-381}` has `2`-adicity `32`) `p` **splits completely**, `\mathrm{Gal}` permutes the `h` primes simply
+transitively and acts by signed permutations of the power basis, so **the box is Galois-stable and all box-counts are
+equal**. Effective consequences: **(i)** `p = N(𝔭) \mid N(α) ≠ 0` against `|N(α)| = |\mathrm{Res}(V,X^h+1)| ≤ M(V)^h ≤
+‖v‖_2^h` gives the **energy floor `Σv_i^2 ≥ p^{2/h}`, at the prize `≥ 16`, attained at `(2,5),(4,41),(4,73),(8,17),(8,97)`
+— the first effective, unconditional statement at the named prime**, certifying `2^{78.6}` box vectors as non-relations
+(above the `2^{67}` budget, so not vacuous). **(ii)** `k` primes need energy `p^{2k/h}`, so `k = 3` is impossible
+(`3947 > 4h = 512`) and `T = hA − B` exactly, `B` on energies `≥ 250`. **(iii)** Two mechanisms priced out with exact
+deficits: **packing** needs `λ_1 ≥ 103.5` while Minkowski caps `λ_1 ≤ \sqrt h p^{1/h} = 44.98` (fails by `2^{61.6}`, for
+every prime of this size), and **absolute values** on the exact identity `\#(L∩\text{box}) = p^{−1}Σ_k∏_iD(ky_i)` give
+`1.6422^{128} = 2^{91.6}` against the budget `2^{67}` (overshoot `2^{24.6}`) while the main term `5^h/p = 2^{42.35}` sits
+`2^{24.65}` below it. **So `(C𝔭)` is a phase-cancellation statement in an ideal lattice of a `2`-power cyclotomic ring —
+the Ring-LWE object — and §46(d)'s `25` bits of slack are exactly consumed by the `L^1` loss of the kernel.**
+Harness `ns1003ab_ideal_lattice_descent.py`. `(E2)`/`(E4)` remain open. **The prize is not proved.**
+
 **Literature review of the smooth domain (2026-09-08) — the Frobenius tower is Coleman's norm operator; the keystone is not published.**
 Six scanners ran `notes/LIT_RESEARCH_PROMPT_SMOOTH_DOMAIN_20260908.md`, plus one in-session broad sweep; report
 `notes/LITREVIEW_20260908_smooth_domain.md`, detail in `notes/litreview_20260908/`. **(a)** §54's identity

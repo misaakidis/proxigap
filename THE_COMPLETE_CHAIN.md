@@ -376,6 +376,20 @@ odd layer, `v(P_{\rm mid}) = h/2 + 2M(h/2)`, hence `M(h) = \min(h/2 + 2M(h/2), 5
 634, 1274` at `h = 4..512`, `5h/2 − 6` from `h = 64` on. The remaining symbolic step is the `Q`-law's
 `2^{b+1} − 4`-digit cancellation, a `2`-adic finite-difference identity among Gaussian binomials.
 
+**The named prime, structurally (NS1003 §59).** `(C𝔭)` is the only place `|𝔽|` enters, and its relation lattice is not
+generic: `\det L = p` forces the certificate coordinates to be a half-system of `μ_{2h}`, whence `v ↦ Σ_iv_iζ^{a_i}`
+carries `[−2,2]^h` onto itself and `L` onto the prime ideal `𝔭 = (p, ζ − g)` of `ℤ[ζ_{2h}]`, `N(𝔭) = p`. Because
+`2h \mid p − 1`, `p` splits completely; the Galois group permutes the `h` primes simply transitively and acts on the
+power basis by signed permutations, so the box is Galois-stable and every prime has the same box-count. Three effective
+consequences follow at `r_{\rm BLS12-381}`. The **energy floor** `Σ_iv_i^2 ≥ p^{2/h} = 15.8` (so `≥ 16`), from
+`p \mid N(α)` against `|N(α)| ≤ ‖v‖_2^h`, is the first unconditional statement this chain has ever made at the named
+prime, and it is sharp at small parameters. **Triple divisibility is impossible** (`p^{6/h} = 3947 > 4h = 512`), so the
+norm-form count and the per-prime count differ by exactly two terms. And **two mechanisms are priced out with exact
+deficits**: packing bounds need `λ_1 ≥ 103.5` where Minkowski permits at most `44.98`, and bounding the exact character
+sum `p^{−1}Σ_k∏_iD(ky_i)` by absolute values gives `2^{91.6}` against a budget of `2^{67}`. `(C𝔭)` is therefore a
+statement about phase cancellation in an ideal lattice of a `2`-power cyclotomic ring, and the `25` bits of slack in the
+main term are not available to pay for an error term. `(E2)` and `(E4)` remain open.
+
 ## 6. Status
 
 | link | status |
