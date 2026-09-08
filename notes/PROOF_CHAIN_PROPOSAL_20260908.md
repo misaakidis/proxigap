@@ -188,5 +188,7 @@ audit passes, the characteristic-zero half is one finite conductor-`256` stateme
 factors by proofs; if it fails at a named step, that step is the exact place where `(K1)` beyond `j ≤ 3` is forced.**
 Do this audit before any further work on `(K1)`.
 
+**Audit done (NS1003 §75, `notes/AUDIT_THEPROOF_GENERAL_LINE_20260908.md`): `[X]` the conditional above fails.** THE_PROOF's descent covers only the coordinate-section lines (its normal form is the monomial specialization); a general line would need B129(b)'s extremality (retracted on measurement) or a section-free bound (open); and its terminals are `(K1)` at conductor `≤ 256` for every interior `j`. **Both chains rest on `(K1)`.** The characteristic-zero core of the prize is: `(K1)` at conductor `256`, `|U| ≤ 128`, interior `j` (proved for `j ∈ \{1,2,m−2,m−1\}`, `j = 3` reduced); plus `(TOE)` or a section-free bound for general lines; plus `s' ≠ 1` and propagation.
+
 **The prize is not proved.** The chain above is complete in the sense that nothing else is needed; it is
 conditional on `(Θ1)`, `(Θ4)`, `s' ≠ 1`, L4, and the finite computation `(Θ2)`.
