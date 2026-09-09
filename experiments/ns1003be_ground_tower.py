@@ -8,7 +8,9 @@ lowest layer of the ground section at h = 1024 and 2048 through the recursion L_
     at h = 1024 the two odd terms are minimal (v = 7, N = 2) and the second-digit parity fires, v_8(L_0) = 8 (exact);
     at h = 2048 (from the slices at 512: N = 2, P + M even) the rule gives ≥ 8 and the exact value is 9 again;
   the ground tail π_q e_j − L_0 has v_8 = 10, 10 at h = 128, 256 and ≥ 9 at 1024 (component 8 = L_0 there).
-Runs in ≈ 1.5 minutes (plus the import of ns1003ba_decimation)."""
+  the involution c ↦ 16−c of the fold gives r_h(a) = r_h(16−a) for the rotation spectrum r_h(a) = v_8 π_q(ζ^a e_j(V)) (proved), so the
+    odd feeding slices s_1 = r(4), s_3 = r(12) always tie — the ground lowest layer is decided by the seam digit of that pair.
+Runs in ≈ 2.5 minutes (plus the import of ns1003ba_decimation)."""
 import sys, os, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ns1003ba_decimation import mul8, add8, val8, z8pow, class_records
@@ -67,4 +69,18 @@ for h in (128, 256, 512, 1024, 2048):
         tail = [a - b for a, b in zip(G[h], L0[h])]; print(f"         tail π_q e_j − L_0: v_8 = {val8(tail)}", flush=True)
         check(val8(tail) > val8(L0[h]), f"tail domination h={h}")
 check(val8(L0[1024]) == 8 and val8(L0[2048]) == 9, "L_0 at 1024, 2048")
+print("(c) the ground rotation spectrum r_h(a) = v_8 π_q(ζ^a e_j(V)) and the involution r(a) = r(16 − a), h = 64 … 512", flush=True)
+def shift(D, s, h):
+    out = [0] * h
+    for c, x in enumerate(D):
+        cc = c + s; sg = 1
+        while cc >= h: cc -= h; sg = -sg
+        out[cc] += sg * x
+    return out
+for h in (64, 128, 256, 512):
+    j = h // 2 - 1; V = [v for v in range(h) if v not in (0, 16)]; D = record_packed(V, [0] * len(V), h, j); q = h // 4
+    r = [val8(comp(shift(D, a, h), h)) for a in range(h)]
+    check(all(r[a] == r[(16 - a) % h] for a in range(h)), f"involution h={h}")
+    check([r[0], r[4], r[8], r[12]] == [val8(s) for s in S[h]], f"feeding slices = r(0), r(4), r(8), r(12) at h={h}")
+    print(f"  h={h}: r(a) = r(16−a) for all a; (r(0), r(4), r(8), r(12)) = {(r[0], r[4], r[8], r[12])} = the feeding slices; min_a r(a) = {min(r)}; r on 16ℤ: {sorted(set(r[a] for a in range(0, h, 16)))}  [{time.time()-t0:.0f}s]", flush=True)
 print("FAIL" if fails else "PASS", f"[{time.time()-t0:.0f}s]", flush=True)
