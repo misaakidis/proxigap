@@ -16,7 +16,8 @@ slices of the middle record of the class-product section T' one level down (§86
   (g) domination: the per-configuration layer identity Σ_configs = L_2 (exact), the valuation histogram of the weight-2 configurations
       (cancellation across the even classes, not termwise), and the collapse identity
       Σ_{ρ even, ρ ∉ {0, q/2}} sl_{2ρ+φ}(β) = (1+ζ_8)·[ceil_φ(β) − sl_φ(β)] for every β ∈ ℤ[ζ_{2q}], φ ≡ 0 mod 4.
-Runs in ≈ 2 minutes."""
+Runs in ≈ 2.5 minutes (plus the import of ns1003ba_decimation).  (g5): the tail R = π_q e_j − L_0 is multilinear in the signs; its perturbative
+certificate (ground 10, all 126 singles ≥ 6, sampled pairs ≥ 2; all pairs ≥ 2 by Lemma P and the chain rule) gives v_8(R(T)) ≥ 10 for all 2^126 sections."""
 import sys, os, random, time, itertools
 from math import comb
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -230,4 +231,37 @@ for qq in (32, 64):
             rhs = mul8([1, 1, 0, 0], add8(ceil_phi(beta, qq, phi), [-c for c in sl(beta, qq, phi)]))
             check(lhs == rhs, f"collapse q={qq} phi={phi}")
 print(f"  verified  [{time.time()-t0:.0f}s]", flush=True)
+# ---------------------------------------------------------------- (g5) domination at the prize conductor: the tail R = π_q e_j − L_0 over all 2^126 sections
+print("(g5) conductor 128, d = 16: perturbative certificate of the tail R(T) = π_q(e_j(T)) − L_0(T) (multilinear in the 126 signs)", flush=True)
+FB = 128   # bit-packed exact subset-sum counts: one 128-bit field per residue (counts ≤ binom(126,63) < 2^123)
+def component_exact(V, eps, h, j):   # the ℤ[ζ_8]-component of e_j(T), exact, via packed big integers
+    n = 2 * h; T = [v + h * e for v, e in zip(V, eps)]; mask = (1 << (FB * n)) - 1; N = [0] * (j + 1); N[0] = 1
+    for s in T:
+        sh = FB * s; sh2 = FB * (n - s)
+        for jj in range(j, 0, -1): x = N[jj - 1]; N[jj] += ((x << sh) | (x >> sh2)) & mask
+    fld = lambda c: (N[j] >> (FB * c)) & ((1 << FB) - 1)
+    return [fld(c) - fld(c + h) for c in (0, h // 4, h // 2, 3 * h // 4)]
+def sym(x): return list(x)
+W = {0, 16}; V = [v for v in range(h) if v not in W]; m = len(V)
+eps = [rng.randint(0, 1) for _ in range(m)]; Dx = delta_exact(V, eps, h, j)
+check([Dx[c] for c in (0, 32, 64, 96)] == component_exact(V, eps, h, j), "component_exact vs delta_exact")
+def R(eps):   # the tail π_q(e_j(T)) − L_0(T), exact
+    P = component_exact(V, eps, h, j); L0 = layers(h, W, eps, j, 0)[0]; return [a - b for a, b in zip(P, L0)]
+def v8m(x): return val8(x)
+R0 = R([0] * m); g = v8m(R0)
+singles = {}
+for idx in range(m):
+    e = [0] * m; e[idx] = 1; Rv = R(e); c1 = [(a - b) for a, b in zip(R0, Rv)]
+    check(all(c % 2 == 0 for c in c1), f"single {idx} parity"); singles[V[idx]] = v8m([c // 2 for c in c1])
+pairs = []
+Rs = {}
+for _ in range(40):
+    a, b = sorted(rng.sample(range(m), 2)); e = [0] * m; e[a] = 1; e[b] = 1; Rab = R(e)
+    for idx in (a, b):
+        if idx not in Rs: ee = [0] * m; ee[idx] = 1; Rs[idx] = R(ee)
+    c2 = [(w - x - y + z) for w, x, y, z in zip(R0, Rs[a], Rs[b], Rab)]
+    check(all(c % 4 == 0 for c in c2), f"pair {a},{b} parity"); pairs.append(v8m([c // 4 for c in c2]))
+spot = [v8m(R([rng.randint(0, 1) for _ in range(m)])) for _ in range(10)]
+print(f"  ground v_8(R(V)) = {g}; all 126 singles v_8(c_v) ≥ {min(singles.values())} (values {sorted(set(singles.values()))}); 40 sampled pairs v_8(c_vv') ≥ {min(pairs)}; 10 random sections v_8(R(T)) = {spot}  [{time.time()-t0:.0f}s]", flush=True)
+check(g >= 10 and min(singles.values()) >= 6 and min(pairs) >= 2 and min(spot) >= 10, "tail certificate")
 print("FAIL" if fails else "PASS", f"[{time.time()-t0:.0f}s]", flush=True)

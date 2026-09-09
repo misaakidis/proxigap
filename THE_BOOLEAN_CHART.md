@@ -1043,9 +1043,10 @@ Harness `experiments/o026_radial_escape.py`.
   (parity of the number of minimal terms, then of the second digits; carry-free to fourth order) — proved. At conductor `128`
   the four feeding terms pair, the unit sums have valuation exactly `1` (exhaustive), and the two conductor-`64` slice facts are
   finite perturbative theorems over all `2^{30}` sections: `v_8(L_0) = 9` for every section of every fold
-  `ℤ/128∖\{0,16·\text{odd}\}` — the transition `64 → 128` of the coarse automaton is a theorem. The domination of the lowest
-  layer is not termwise (weight-`2` configurations at valuation `8` cancel to `10`); it is a global cancellation over the even
-  classes whose first digit is the collapse identity `Σ_ρ\mathrm{sl}_{2ρ+φ} = (1+ζ_8)(⌈·⌉_φ − \mathrm{sl}_φ)` (proved) and whose
+  `ℤ/128∖\{0,16·\text{odd}\}` — the transition `64 → 128` of the coarse automaton is a theorem — and the domination at the
+  prize conductor is a theorem too (the tail `π_qe_j − L_0` is multilinear in the signs; its perturbative certificate closes:
+  `v_8 ≥ 10` for all `2^{126}` sections). Parametrically the domination is not termwise (weight-`2` configurations at
+  valuation `8` cancel to `10`); it is a global cancellation over the even classes whose first digit is the collapse identity `Σ_ρ\mathrm{sl}_{2ρ+φ} = (1+ζ_8)(⌈·⌉_φ − \mathrm{sl}_φ)` (proved) and whose
   second digit is open. `[P]`+`[T]`+`[D]`.
 - **The transducer on the tower (NS1003 §88):** state = the four feeding slices of the middle record mod `8`, output = the
   `ℤ[ζ_8]`-component mod `8`. The output alphabet is four phases, `4ζ_8^a(1+ζ_8)`: valuation exactly `9h/4` for every section.
