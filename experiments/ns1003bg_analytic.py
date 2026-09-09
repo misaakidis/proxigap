@@ -7,7 +7,11 @@
       component is half the alternating sum of the one-wall components over the orbit of the wall;
   (d) the plain coset counts P_c = N_c + N_{c+h} of the one-wall set are explicit by q-Lucas: P_c = h^{-1} Σ_{u∈μ_h} u^{−c} u^{j+j(j−1)/2}[h−1;j]_u
       with [h−1;j]_u = binom(h/o−1, h/(2o)−1) for ord u = o ≤ h/2 and (−1)^j u^{−j(j+1)/2} for o = h — exact in ℤ[ζ_h];
-      the antipodal difference Δ_c = 2N_c − P_c, i.e. N_c mod 4, is what (C0) needs and what no expansion supplies.
+      the antipodal difference Δ_c = 2N_c − P_c, i.e. N_c mod 4, is what (C0) needs and what no expansion supplies;
+  (e) the one-wall record is a cotangent product: e_j([1,h)) = ∏_{m≤j}(1+ζ^m)/(1−ζ^m) = i^j ∏_{m≤j} cot(πm/2h), so the residual parity is a
+      cotangent-product sum over the dilations, Δ_c = (i^j/h) Σ_{a odd} ζ^{−ac} ∏_m cot(πam/2h);
+  (f) the one-wall counts obey a mod-16 law off 4ℤ: N_c ≡ 0 (4) for c ≡ ±3, ≡ 2 for c ≡ ±5, odd for c ≡ ±1, ±2, ±7, even for c ≡ ±6 (mod 16),
+      while on c ≡ 0 mod 4 — exactly the positions of the component — all residues occur (h = 32 … 256).
 Runs in ≈ 3 minutes (the h = 1024 record; plus the import of ns1003ba_decimation)."""
 import sys, os, time
 from math import comb, gcd
@@ -87,4 +91,19 @@ for h in (64, 128, 256):
         ok &= all(x % h == 0 for x in tot) and tot[0] // h == N[c] + N[c + h] and all(x == 0 for x in tot[1:])
     check(ok, f"q-Lucas coset counts h={h}")
     print(f"  h={h}: P_c = N_c + N_(c+h) by q-Lucas (binomials × root-of-unity sums) for 7 positions: {ok}  [{time.time()-t0:.0f}s]", flush=True)
+print("(e) the cotangent form e_j([1,h)) = ∏_{m≤j}(1+ζ^m)/(1−ζ^m) = i^j ∏ cot(πm/2h), exact; (f) the mod-16 law of the one-wall counts N_c mod 4", flush=True)
+import cmath, math
+LAW = {1: {1, 3}, 15: {1, 3}, 7: {1, 3}, 9: {1, 3}, 2: {1, 3}, 14: {1, 3}, 3: {0}, 13: {0}, 5: {2}, 11: {2}, 6: {0, 2}, 10: {0, 2}}
+for h in (32, 64, 128, 256):
+    j = h // 2 - 1; A, N = record_packed(list(range(1, h)), h, j)
+    if h <= 128:
+        num = unit(h); den = unit(h)
+        for m in range(1, j + 1):
+            num = cmul(num, [x + y for x, y in zip(unit(h), cshift(unit(h), m, h))], h); den = cmul(den, [x - y for x, y in zip(unit(h), cshift(unit(h), m, h))], h)
+        check(cmul(A, den, h) == num, f"cotangent product h={h}")
+    emb = sum(A[c] * cmath.exp(1j * math.pi * c / h) for c in range(h)); cotp = (1j) ** j * math.prod(1 / math.tan(math.pi * m / (2 * h)) for m in range(1, j + 1))
+    check(abs(emb - cotp) < 1e-9 * abs(cotp), f"cotangent embedding h={h}")
+    law = all(N[c] % 4 in LAW[c % 16] for c in range(2 * h) if c % 4 != 0); check(law, f"mod-16 law h={h}")
+    free = sorted(set(N[c] % 4 for c in range(0, 2 * h, 4)))
+    print(f"  h={h}: product exact (h ≤ 128) and embedding = i^j ∏cot: True; N_c mod 4 obeys the mod-16 law off 4ℤ: {law}; on 4ℤ the residues {free}  [{time.time()-t0:.0f}s]", flush=True)
 print("FAIL" if fails else "PASS", f"[{time.time()-t0:.0f}s]", flush=True)
