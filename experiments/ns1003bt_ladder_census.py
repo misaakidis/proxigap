@@ -12,7 +12,7 @@ Checked here: h = 32 (d = 1…16, j = 1…29): D0 452, D1 11, D2 1 — the D2 ca
   (the quadratic parts of the 128 coordinates span only 32 = h/4 dimensions, giving 96 affine combinations); (64, 63), the antipodal pair, is SAT:
   depth-3 sections exist (≥ 20 000 found, differences of rank 73, sampled valuations 384…406 = 3h…3h + 22, no zero record); (32, 63) see
   census_mod4_128.log / d2c_128_32.log.  Three-wall sets: h = 32, 465 sets, 13 020 cases, D0 12 966, D1 54, no D2; h = 64, 1 953 sets,
-  117 180 cases, D0 116 862, D1 318, no D2 (census3_mod4.py); h = 128, 8 001 sets, 992 124 cases, D0 990 558 (census3_d0.py), D1 pass census3_d1.py.
+  117 180 cases, D0 116 862, D1 318, no D2 (census3_mod4.py); h = 128, 8 001 sets, 992 124 cases, D0 990 558 (census3_d0.py), the remaining 1 566 all D1 (census3_d1.py): no D2.
 Runs in ≈ 2 min (+ the D2 SAT passes)."""
 import sys, os, time, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

@@ -1043,7 +1043,7 @@ Harness `experiments/o026_radial_escape.py`.
   explicit quadratic map on the affine space of sections `≡ 0 (mod 4)` (its quadratic parts span only `h/4` dimensions), decided by
   affine reduction and a SAT solver. Every wall pair and every three-wall set, every layer, every section, closes at conductors `64`
   and `128`; at `256` every wall pair closes except the antipodal one, which has `≥ 20\,000` depth-`3` sections (valuations
-  `384…406`, none zero — the `(1+i)`-rung is next), and the three-wall sets close at depth `≤ 1` in every case processed. `[P]`+`[T]`.
+  `384…406`, none zero — the `(1+i)`-rung is next), and every three-wall set closes at depth `≤ 1`. `[P]`+`[T]`.
 - **Uncertified is not a collision (NS1003 §105):** the fold of the tree is FRI's fold and the horizon is the bottom; at
   conductor `256` the depth-`5` and depth-`6` families lose the band test for half their sections while every record keeps the
   same finite valuation `≈ 3h/2` as the safe family — what stops past depth `4` is the three-digit test, not the keystone; a
