@@ -7889,6 +7889,36 @@
   "status": "PROVED",
   "verified_how": "[L] both descents read at source and set side by side, step for step"
  },
+ "K.coding.two_incompatible_localizations_close_the_affine_branch": {
+  "concepts": [
+   "C.large_values",
+   "C.ultrametric_energy"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics",
+   "D.signal"
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.line",
+  "payoff": "A closure by squeezing rather than by classification, and the numeric margin is recorded -- so it is clear how much room the argument actually has at the deployed parameters.",
+  "provenance": [
+   {
+    "commit": "3a7663d3",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_NS1002_20260906.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Two identities pin the Blaschke radius from opposite sides: a tiling pushes the pencil's roots AWAY from the origin, while the star identity at the extremal root and a collective bound push them away from the circle. The two localisations are incompatible in an explicit finite range, which closes the affine branch for degree of order the square root of the log.",
+  "states": "M.galois_dilation_intertwines_with_the_power_map",
+  "status": "PROVED",
+  "verified_how": "The energy identity and the harmonic identity together force a strict positivity, and a Newton bound converts it into a lower bound on the root modulus; exhaustive all-pencil search extended to the (32,4) case. At the prize some root sits within 3e-5 of the circle, which is why the two-sided squeeze is delicate."
+ },
  "K.coding.two_load_bearing_papers_were_lying_unread": {
   "concepts": [
    "C.naming_guard"

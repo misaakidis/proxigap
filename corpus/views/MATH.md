@@ -2613,6 +2613,17 @@ by inflation-restriction: the subgroup fixing the charge lies in the character's
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.the_comma,C.ramification_breaks → [M.tiv_is_chi_minus2] via C.character_panel → [M.panel_theorem] via C.character_panel
 - `c426586` SAFETY.md
 
+### `M.galois_dilation_intertwines_with_the_power_map`
+
+```
+rho_a(x^a) = rho(x)^a on the blocks;  hence G(X)^a = sigma_a(G)(X^a),  a | deg G,  and lcm{odd a &lt;= r/2} &gt; M - 1 forces deg G = 0
+```
+- IDENTITY, PROVED
+- holds when: The affine branch, where the fibre values are ROOTS OF UNITY -- that is what lets the Galois dilation of the cyclotomic field intertwine with the a-th power map. Clearing denominators gives a polynomial of degree at most 2ad vanishing at rM points, so it vanishes identically for every odd a at most r/2. Degenerates in the first branch, where the fibre values are not roots of unity.
+- regimes: G.prize, G.smooth
+- verified: Proved. Concretely r at least 26 and M at most 15015 suffice, and the deployed parameters satisfy that, so every block is a coset of the subgroup -- block rigidity in the affine branch is a theorem there.
+- `84ac04ea` notes/PRIZE_PROOF_NS1002_20260906.md
+
 ### `M.galois_energy_is_a_pair_count`
 
 ```

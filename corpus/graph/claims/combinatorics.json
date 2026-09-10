@@ -289,6 +289,47 @@
   "status": "PROVED",
   "verified_how": "160 and 183; 186 identifies the three pictures; the measured max/mean collapse runs 2083 -> 4.25"
  },
+ "K.combinatorics.first_branch_rigidity_is_one_degree_being_zero": {
+  "concepts": [
+   "C.large_values"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.cyclotomic"
+  ],
+  "evidence": [
+   {
+    "harness": "the section's exhaustive pencil search",
+    "null": "positive degree is compatible with arbitrarily many blocks, so first-branch rigidity would need more than a degree condition",
+    "scale": "exhaustive over all first-branch pencils at four parameter pairs",
+    "verdict": "positive degree forces at most two blocks in every case, so three disjoint equal-product blocks appear to force the dihedral structure",
+    "what": "whether a positive residual degree is compatible with three or more disjoint equal-product blocks"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "Reduces the remaining branch to a single scalar condition, and says what would have to replace the Galois argument there -- the parameters lying in the maximal totally real subfield, a strong-antichain condition.",
+  "provenance": [
+   {
+    "commit": "bda9311d",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_NS1002_20260906.md"
+   },
+   {
+    "commit": "e06e9358",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_NS1002_20260906.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "In the first branch equal block products force a self-inversive pencil after one normalisation, and rigidity reduces to a single residual degree being zero -- equivalently to the dihedral tilings. Measured exhaustively, a positive degree forces at most two blocks, so three disjoint equal-product blocks already appear to force the dihedral structure.",
+  "states": "M.galois_dilation_intertwines_with_the_power_map",
+  "status": "MEASURED",
+  "verified_how": "The self-inversive normalisation and the lacunary support are proved; the block bound is measured exhaustively. The Cayley transform unifies both branches into one unimodular degree-M map whose full fibres tile the domain."
+ },
  "K.combinatorics.one_transform_not_several": {
   "concepts": [
    "C.anf_transform",
@@ -560,6 +601,34 @@
   "states": "M.galois_energy_is_a_pair_count",
   "status": "PROVED",
   "verified_how": "Proved in two lines from the antipodal balance; verified on all 4741 vanishing records over all subsets at the tested conductors. Sharp, with the full circle as the extremal case. It gives the first infinite family -- mass 2^a - 1 -- for which the non-lacunarity conjecture is a theorem. The full strength of the descent is n/4 mod-2 conditions one conductor down."
+ },
+ "K.combinatorics.the_master_congruence_of_a_tiling_pencil": {
+  "concepts": [
+   "C.large_values"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.cyclotomic",
+   "D.signal"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "Removes a literature dependency by proving the case directly, and supplies the energy identity that the two-sided Blaschke localisation then uses.",
+  "provenance": [
+   {
+    "commit": "74ed9eba",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_NS1002_20260906.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "A tiling pencil satisfies a master congruence whose X-adic part forces the low power sums to vanish -- so a large enough support forces the cosets outright -- and whose root-wise part gives a star identity, a resultant product and the Szego formula. Together they kill the degree-one case in four lines, removing an external citation from the fold tower.",
+  "states": "M.galois_dilation_intertwines_with_the_power_map",
+  "status": "PROVED",
+  "verified_how": "Proved, with the upper half of the support range closed unconditionally, superseding an earlier partial statement. The Szego formula expresses the resultant as an exponential of a power-sum energy, and the energy identity follows; the Poisson-kernel form, Lowner measure preservation and a per-block reciprocal-derivative identity are recorded with it."
  },
  "K.combinatorics.the_minors_are_rectangular_schur_functions": {
   "concepts": [

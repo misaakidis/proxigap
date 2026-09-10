@@ -4074,3 +4074,38 @@ unity and every census is a distinct-subset-sums count, evaluated exactly.
 make the blocks **equipotential** sets for the ultrametric potential.
 
 `--lint`: 0 problems.
+
+## Batch 66 — NS1002 §§21–26 and NS1001 §20: one branch discharged, and why the other resists
+
+**Span** `5a5a534` → `74ed9eb` (13 commits, 9 notes).
+Cursor `4b757ee` → `74ed9eb`; 182/258 processed, 76 remaining.
+
+**§24 discharges block rigidity in the affine branch outright, at the prize's own
+parameters.** The fibre values there are *roots of unity*, so the Galois dilation
+intertwines with the `a`-th power map; clearing denominators gives a polynomial of degree
+`≤ 2ad` vanishing at `rM` points, hence identically, forcing `a | deg G` for every odd
+`a ≤ r/2` and so `deg G = 0` — every block is a coset. Explicit sufficient bounds
+(`r ≥ 26`, `M ≤ 15015`) that the deployed parameters meet.
+
+**And §25 says why the other branch resists, in the same breath**: there the fibre
+values are *not* roots of unity, so the Galois argument degenerates; the replacement is
+that the parameters lie in the maximal totally real subfield — a strong-antichain
+condition. That pairing is worth more than either half alone, so both are filed against
+the same formula.
+
+**§21 removes a literature dependency by proving the case.** The master congruence's
+`X`-adic part forces the low power sums to vanish (closing the upper support range
+unconditionally); its root-wise part gives the star identity, a resultant product and
+the Szegő formula, which kill degree one in four lines.
+
+**§23 closes the affine branch by squeezing, and records the margin.** The energy and
+harmonic identities push the pencil's roots away from the origin; the star identity at
+the extremal root pushes them away from the circle; the two are incompatible in an
+explicit finite range. At the prize some root sits within `3e−5` of the circle — the
+argument's actual room, written down rather than left implicit.
+
+**§22 + §25** reduce the first branch to one residual degree being zero, equivalently the
+dihedral tilings, with exhaustive evidence that a positive degree admits at most two
+blocks.
+
+`--lint`: 0 problems.

@@ -3,11 +3,11 @@
  "backfill": {
   "_comment": "GAP BACKFILL 3, ACTIVE. The 258 commits from 6437fbe5 (2026-09-10, HEAD) down to c426586 (2026-09-05, the previous watermark) are walked BACKWARDS, newest first, so every correction is read before the thing it corrects. The span is O026 SS122-171, NS1001 SS1-20, NS1002 SS21-28, NS1004 SS1-12 and NS1003 SS29-125 -- five parallel lanes that merge, so the backwards order matters more here than usual: the later lanes retract each other in place.",
   "batches": 0,
-  "commits_processed": 169,
-  "commits_remaining": 89,
+  "commits_processed": 182,
+  "commits_remaining": 76,
   "commits_total": 258,
   "completed": false,
-  "cursor": "4b757ee",
+  "cursor": "74ed9eb",
   "prior_backfill": {
    "_comment": "GAP BACKFILL, COMPLETE. The 714 commits from bdd0790 (2026-08-20) to c426586 (2026-09-05) were walked BACKWARDS, newest first, in batches 20-51 -- so every correction was read before the thing it corrects. That ordering paid: it caught the answer point's general law generalising rather than colliding with the banked instance, a third object called the weight floor dated two days BEFORE the note that established the first two, a base-constant floor the exact value violates, and [GG25]'s own section 6 retracting the local-property obstruction its section 5 raised. See LOG.md batches 20-51.",
    "batches": 32,
@@ -29,7 +29,7 @@
   "started_from_head": "6437fbe5",
   "target": "c426586"
  },
- "batch": 65,
+ "batch": 66,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
@@ -37,11 +37,11 @@
  "checkpoint_after_batch": "PASSED at batch 10 of the first backfill. NEXT: after 5 gap batches, on PLAN Part VI's questions plus one -- what fraction of new nodes are at read_depth NOTE with a pinned anchor? If not near 1, the tools were not the cause.",
  "counts": {
   "bridges": 36,
-  "claims": 338,
+  "claims": 342,
   "closed": 57,
   "concepts": 145,
   "domains": 11,
-  "formulas": 552,
+  "formulas": 553,
   "literature": 81,
   "objects": 44,
   "quarantined": 3,

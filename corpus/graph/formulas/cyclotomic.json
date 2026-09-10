@@ -333,6 +333,50 @@
   },
   "verified_how": "Proved in the note; checked exactly at h = 16, 32 for d in {1,2,3,4,h/2,h/2+2} and random sections, harness experiments/ns1003ch_merkle.py."
  },
+ "M.galois_dilation_intertwines_with_the_power_map": {
+  "area": "cyclotomic",
+  "expr": "rho_a(x^a) = rho(x)^a on the blocks;  hence G(X)^a = sigma_a(G)(X^a),  a | deg G,  and lcm{odd a &lt;= r/2} &gt; M - 1 forces deg G = 0",
+  "holds_in": [
+   "G.prize",
+   "G.smooth"
+  ],
+  "holds_when": "The affine branch, where the fibre values are ROOTS OF UNITY -- that is what lets the Galois dilation of the cyclotomic field intertwine with the a-th power map. Clearing denominators gives a polynomial of degree at most 2ad vanishing at rM points, so it vanishes identically for every odd a at most r/2. Degenerates in the first branch, where the fibre values are not roots of unity.",
+  "kind": "IDENTITY",
+  "payoff": "Block rigidity proved in one branch, at the prize's own parameters, by a Galois argument whose one hypothesis -- fibre values are roots of unity -- also explains exactly why the other branch resists it.",
+  "provenance": [
+   {
+    "commit": "84ac04ea",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_NS1002_20260906.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": {
+    "range": "Z[zeta_n][X]",
+    "role": "the pencil's defining polynomial"
+   },
+   "M": {
+    "range": "powers of 2 at the prize",
+    "role": "the block size"
+   },
+   "r": {
+    "range": "positive integers",
+    "role": "the number of blocks"
+   },
+   "rho": {
+    "range": "unimodular degree-M maps",
+    "role": "the fibre map"
+   },
+   "sigma_a": {
+    "range": "(Z/n)^*",
+    "role": "the Galois dilation"
+   }
+  },
+  "verified_how": "Proved. Concretely r at least 26 and M at most 15015 suffice, and the deployed parameters satisfy that, so every block is a coset of the subgroup -- block rigidity in the affine branch is a theorem there."
+ },
  "M.ground_state_law_at_every_prime": {
   "area": "cyclotomic",
   "expr": "v(e_l([0,q))) = q - p^{v_p(l)},   q = p^{m-1},  v(p) = phi(p^m);   prod_{i&lt;p} E_S(omega^i X) = 1 - (-1)^{p^m} X^{p^m}",
