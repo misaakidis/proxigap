@@ -601,6 +601,35 @@
   "status": "PROVED",
   "verified_how": "Pell gives every 4-set the valuation profile (0,3,2,3,0) and every 3-set unit records, proved; the lowest-weight layer carries the invariant for every section at h = 64, 128, 256; the one-step recursion proved and checked. Harness experiments/ns1003ba_decimation.py. Scope recorded: the component certificate covers three-point and mu_4-coset folds but NOT the rigid or c &lt; h/4 four-point folds."
  },
+ "K.padic.the_two_adic_place_alone_cannot_finish": {
+  "concepts": [
+   "C.ultrametric",
+   "C.quadrature_tower"
+  ],
+  "domains": [
+   "D.padic",
+   "D.combinatorics",
+   "D.graph"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "A decisive fence: it says the campaign's principal instrument is insufficient BY ITSELF for this obligation, which is why the affine branch had to be closed by a Galois argument and an archimedean squeeze instead.",
+  "provenance": [
+   {
+    "commit": "a125f202",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_NS1001_20260906.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Tree-uniformity is satisfied by EVERY orbit partition of the binary tree, so the 2-adic place alone cannot finish block rigidity -- no condition read off the tree distinguishes the intended partitions from the rest. Galois covers are cyclic or dihedral by Klein, and rotation against elliptic is a torsion-point question, so the finishing input has to come from elsewhere.",
+  "states": "M.galois_dilation_intertwines_with_the_power_map",
+  "status": "PROVED",
+  "verified_how": "The blocks are the fibres of one degree-M rational function and the half-polygon locator is a binary form; the top two records give a dichotomy, and flatness turns the affine branch into a constant law. Tree-uniformity's vacuity is checked directly against orbit partitions."
+ },
  "K.padic.the_two_lemma_proof_shape_is_dead": {
   "concepts": [
    "C.ultrametric",
@@ -638,6 +667,34 @@
   "states": "M.frobenius_identity_minimal_terms_always_tie",
   "status": "MEASURED",
   "verified_how": "Exhaustive over the divisible layers of the sample; the chain proposal's route resting on it was withdrawn in place the same day."
+ },
+ "K.padic.the_ultrametric_localises_every_profile_difference": {
+  "concepts": [
+   "C.ultrametric",
+   "C.fold"
+  ],
+  "domains": [
+   "D.padic",
+   "D.combinatorics"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "Says which of the smooth domain's symmetries carry information in this frame and which do not -- the half rotation gives nothing, the quarter and eighth do -- which saves testing them again.",
+  "provenance": [
+   {
+    "commit": "c2293bec",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_NS1001_20260906.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "In the block frame the strong antichain makes the pencil condition a collinearity of record vectors and each block identity a perfect antipodal matching, and the ultrametric localises every 2-adic profile difference to two sibling subtrees. The half rotation imposes nothing; the quarter rotation transfers the partition on antipodes, and the eighth root gives a quarter-orbit decoupling.",
+  "states": "M.galois_dilation_intertwines_with_the_power_map",
+  "status": "PROVED",
+  "verified_how": "The sibling-subtree localisation is exhaustive at n = 64. The residue at odd primes is identified in the same frame as the finite-place failure of the antichain, with the sporadic cases living in the sign sector the frame factors out."
  },
  "K.padic.the_valuation_is_tie_free_hence_exact": {
   "concepts": [

@@ -2842,7 +2842,7 @@
 
 - **of** ['u', 'v'] → a one-parameter family of words
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **13 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **16 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -2855,14 +2855,17 @@
 | K.combinatorics.first_branch_rigidity_is_one_degree_being_zero | In the first branch equal block products force a self-inversive pencil after one normalisation, and rigidity reduces to a single residual degree being zero -- equivalently to the dihedral tilings. Measured exhaustively, a positive degree forces at most two blocks, so three disjoint equal-product blocks already appear to force the dihedral structure. | MEASURED | LIVE | COMMIT |
 | K.combinatorics.the_master_congruence_of_a_tiling_pencil | A tiling pencil satisfies a master congruence whose X-adic part forces the low power sums to vanish -- so a large enough support forces the cosets outright -- and whose root-wise part gives a star identity, a resultant product and the Szego formula. Together they kill the degree-one case in four lines, removing an external citation from the fold tower. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.block_rigidity_is_proved_in_the_affine_branch | In the affine branch the fibre values are roots of unity, so the Galois dilation intertwines with the power map; clearing denominators gives a polynomial of degree at most 2ad vanishing at rM points, hence identically. That forces the pencil's polynomial to be constant and every block to be a coset -- and the deployed parameters satisfy the hypothesis, so block rigidity is a theorem there. | PROVED | LIVE | COMMIT |
+| K.graph.the_graph_tools_see_only_packing | Colouring, clique and bipartite-graph tools see only PACKING and cannot reach the census. The right object is the block-locator pencil: a family is census-bearing when the blocks are full fibres of a degree-M rational function. For M = 2 a Lang-type theorem forces antipodal or mirror pairs; for general M the torsion-point bounds fall short by about 1.4. | DERIV | LIVE | COMMIT |
 | K.padic.blocks_are_equipotential_sets | Collinear locators force the differences of the ultrametric potential to be constant on each block: the blocks are EQUIPOTENTIAL sets, the p-adic shadow of the blocks being level sets of a rational map. It holds in both branches with no tiling hypothesis and is selective, admitting only about a tenth of disjoint triples while keeping all collinear ones. | PROVED | LIVE | COMMIT |
+| K.padic.the_two_adic_place_alone_cannot_finish | Tree-uniformity is satisfied by EVERY orbit partition of the binary tree, so the 2-adic place alone cannot finish block rigidity -- no condition read off the tree distinguishes the intended partitions from the rest. Galois covers are cyclic or dihedral by Klein, and rotation against elliptic is a torsion-point question, so the finishing input has to come from elsewhere. | PROVED | LIVE | COMMIT |
+| K.padic.the_ultrametric_localises_every_profile_difference | In the block frame the strong antichain makes the pencil condition a collinearity of record vectors and each block identity a perfect antipodal matching, and the ultrametric localises every 2-adic profile difference to two sibling subtrees. The half rotation imposes nothing; the quarter rotation transfers the partition on antipodes, and the eighth root gives a quarter-orbit decoupling. | PROVED | LIVE | COMMIT |
 | M.batching_is_a_gcd | for a batched curve g_gamma = sum_j gamma^j f_j with P_i(gamma) := lambda_i(g_gamma):   all P_i = 0  <=>  correlated agreement;   gcd(P_0,...,P_{a-1}) of degree d  <=>  exactly d bad challenges, its roots;   gcd = 1  <=>  none | PROVED | LIVE | NOTE |
 | M.bridge_census_is_error | for any line:  rank M(S) = 0  <=>  correlated agreement;  rank M(S) = 1  <=>  exactly one bad challenge, the ratio.   Hence  Bad(L) = image(S -> gamma_S)  -- an EQUALITY | PROVED | LIVE | NOTE |
 | M.dual_is_the_locator | h_j(S) = (-1)^j e_j(T),  so every dual functional is a linear form in the locator coefficients, and EVERY LINE IS A CODIMENSION-(a-1) LINEAR SECTION OF ONE VARIETY | PROVED | LIVE | NOTE |
 | M.lit.line_ball_cap | [YZ26] Lemma 3.2:  if the affine line l is not contained in B_{E+} then  \\|l ∩ B_E\\| <= (E+ + 1)/(E+ - E + 1);   at E+ = E this reads  <= E + 1 | THM | LIVE | NOTE |
 | M.lit.slack_is_necessary | [YZ26] Thm 3.3:  at ZERO SLACK (E+ = E) one cannot do better than error ~ E/q -- an explicit syndrome line violates the strong (E, E, (K-1)/q) proximity-gap conclusion for every linear code with d(C) >= 2E + 2 | THM | LIVE | NOTE |
 
-**Not read yet** — 5693 mention(s) of 'line {u + gamma v}', 'line' across 1546 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 5672 mention(s) of 'line {u + gamma v}', 'line' across 1545 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -3647,13 +3650,14 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 
 - **of** ['word', 'codeword'] → the set of positions where a word agrees exactly with a codeword
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **22 live · 2 closed · 3 step(s) · 0 bridge(s) · 2 review(s) · 0 question(s)**
+- **23 live · 2 closed · 3 step(s) · 0 bridge(s) · 2 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.coding.counting_is_vacuous | Counting agreement sets is vacuous at every rate: no design-theoretic argument can finish, because the double count a list bound needs is false for every constant rate. | PROVED | LIVE | NOTE |
+| K.coding.propagation_must_be_a_characteristic_zero_argument | Null sets are abundant over the prime field -- roughly 2^60545 accidental ones per clique -- and structured over the algebraic closure, so propagation cannot be argued modulo the prime and must be a characteristic-zero argument. The syzygy criterion makes every census-bearing family an excess intersection whose only known source is the fold. | PROVED | LIVE | COMMIT |
 | K.coding.the_witness_is_an_extension_after_all | Completion-by-appending was FALSIFIED symbolically -- off the circle by exactly the augmentation -- and then partially resurrected: at 100 percent containment the witness IS an extension, the resolution being d-parity. On live pencils the gap propagates down and appending degenerates. | MEASURED | LIVE | NOTE |
 | K.coding.two_descents_differ_in_what_they_pay_per_step | Both deterministic cores are a descent with a shrinkage factor and an explicit terminal case, and they differ in what they pay: [YZ26] reduces RANK at a cost (d-E)/d set by the CODE'S DISTANCE, terminating at rank 2 capped by B_{E,E+}; the fold reduces SLACK at a cost 1/2 set by the FOLD, terminating at a rigid corner. | PROVED | LIVE | NOTE |
 | K.coding.two_monomial_witness_is_the_field_template | The two-monomial witness pair is the field's template, not any one paper's: six constructions share it -- [BCHKS25] s5 and s7, [KKH26] s2 and s3, [ABF26] Cor C.7, and R524. Always two monomials whose exponent gap is the fold or coset size, with the certificate read off the first non-leading coefficient of a vanishing polynomial; only the arithmetic input differs. | PROVED | LIVE | NOTE |
@@ -5185,7 +5189,7 @@ where an IOP becomes an argument: BCS, state restoration, round-by-round error. 
 
 pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is also the q-adic tree
 
-- **32 live · 3 closed · 18 step(s) · 1 bridge(s) · 6 review(s) · 0 question(s)**
+- **33 live · 3 closed · 18 step(s) · 1 bridge(s) · 6 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5222,6 +5226,7 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 | K.padic.the_depth_saturates_at_two | For the worst family at the middle layer the maximal valuation obeys M(h) = min(h/2 + 2M(h/2), 5h/2 - 6), so from conductor 64 on it is 5h/2 - 6 -- divisible by 4 and not by 8. The depth therefore SATURATES at 2, and the earlier reading of unbounded depth is refuted. | MEASURED | LIVE | COMMIT |
 | K.padic.the_fifth_fold_is_a_crossing_not_a_period | The band of a wall pair depends only on v_2(d) and is 1 + 2 v_2(d) to depth 4. Two speeds run inside it -- the trunk advances two digits per fold, the residual one from the different floor -- so they cross at depth 5, which is why the certificate stops at the fifth fold: a crossing, not a period. The prize family is four folds above an odd horizon, the deepest safe tree. | MEASURED | LIVE | COMMIT |
 | K.padic.the_open_ground_state_statements_are_self_similar | The Z[zeta_8]-component of the middle record is an exact weighted composition sum over the 16 signed 4-sets of 8th roots of unity, and its lowest-weight layer alone carries the invariant for every section. That layer is an exact unit-combination of four slices of the same two-point family one conductor-step down, so the open ground-state statements are self-similar across conductors. | PROVED | LIVE | COMMIT |
+| K.padic.the_ultrametric_localises_every_profile_difference | In the block frame the strong antichain makes the pencil condition a collinearity of record vectors and each block identity a perfect antipodal matching, and the ultrametric localises every 2-adic profile difference to two sibling subtrees. The half rotation imposes nothing; the quarter rotation transfers the partition on antipodes, and the eighth root gives a quarter-orbit decoupling. | PROVED | LIVE | COMMIT |
 | K.padic.two_dual_trees_under_the_kummer_pairing | The campaign has two ultrametric trees, not one: the position tree whose balls are the cosets of 2^a Z/2h, and the value tree whose balls are the rungs e_j(T) mod 2^{t+1}. They are dual under the Kummer pairing -- roots of unity act on positions, the Galois group on values -- and the atom is a horofunction with the horoball rule as its triangle law. | PROVED | LIVE | COMMIT |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
@@ -5272,7 +5277,7 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 | L.hash_safety_smooth_domain | MIXED | 2026-09-07 | A hash on literally our ring exists -- SWIFFT [LMPR08], the radix-2 FFT over Z_p[x]/(x^n+1) with q = 1 mod 2n, the SAME smooth-domain condition FRI needs -- but its safety theorem is a worst-case-to-average-case HARDNESS reduction and the map compresses, so collisions exist by counting: direction wrong, confirming K.lattice.the_sis_regime_is_inverted against the primary abstracts (same verdict for VSH [CLS06], also a reduction, whose 'smooth' means smooth integers). The one crypto line whose theorems are unconditional non-vanishing is the short-invertible-element line, [LS18] Lyubashevsky-Seiler EUROCRYPT 2018 and [ACX21] Attema-Cramer-Xing: every nonzero small-coefficient polynomial in Z_p[x]/(Phi_m) is invertible. Two things transfer -- its PART CRITERION ('if any part is invertible in the smaller fully-splitting ring then the element is invertible in the larger') is verbatim NS1003 s42(b)'s 'e_j(T) = 0 iff every C_i = 0', derived independently here; and its METHOD is a lambda_1 lower bound on an explicit lattice, the register (C_p) and K.lattice.prize_is_certified_absence already sit in. What does NOT transfer is the size hypothesis: e_j is a signed subset-sum count, short in no sense, and the characteristic-zero statement has no modulus. The literature that proves our CONCLUSION is not cryptography but the difference-set / field-descent school (Turyn 1965; Schmidt JAMS 1999 and LNM 1797; Leung-Schmidt 2012), already stubbed, whose named gap was 'field descent needs a norm hypothesis A Abar = n; we have a support hypothesis (pair-freeness)'. NS1003 s43 manufactures it: a fibre of size two gives A = -xi^delta B, hence A Abar = B Bbar at every embedding. That also explains the stopping point -- when B is a unit (a p-point half has e_p = prod zeta^t, a root of unity) Kronecker plus the mean identity close it, which is exactly O026 s79 (j = 3) and NS1003 s41(c) (the split (3,6)); when min(p,q) >= 4 no factor is a unit, and that is precisely field descent's own regime. Measured reach of the bridge (s43(e)): 100% / 96.8% / 54.8% of (T,j) pairs at n = 16 / 32 / 64 -- the right tool where it fires, not a route to the general theorem. DIGEST ONLY: primaries not read locally, and [LS18]'s coefficient inequality is deliberately not transcribed. |
 | L.tao_uncertainty_chebotarev | FOUND | 2026-09-07 | Tao (Math. Res. Lett. 12 (2005), arXiv math/0308286) proves the sharp additive uncertainty principle \\|supp f\\| + \\|supp fhat\\| >= p+1 on Z/p, equivalent to Chebotarev's theorem that every minor of the DFT matrix of Z/p is invertible. So (K1) -- Chebotarev at prime-power order -- IS the additive uncertainty principle at 2-power order, where it is FALSE in general (a comb C_d has d + n/d < n+1; only Donoho-Stark's multiplicative form survives, with combs as equality cases) but holds on the fold-injective locus for every set at n = 8, 16 (exhaustive, NS1003 §50): fold-injectivity is the hypothesis that replaces primality. The proof does NOT transfer, and the reason is now precise: Frenkel's p-adic proof of Chebotarev (expand at (1 - zeta_p), read the minor's leading coefficient as a binomial product in the residue field) is NS1003 §29's ramified ladder verbatim; at prime order the residue field F_p is large enough that the product never vanishes, at 2-power order it is F_2 and the product is a parity, which §29(e) proved strictly weaker than the truth. Obstruction: the residue field, not the group. [S]: cited from the abstract; primary not read locally. |
 
-**Not read yet** — 8720 mention(s) of 'fold' across 1489 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 8697 mention(s) of 'fold' across 1488 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -5939,7 +5944,7 @@ the 2-adic valuation of a binomial coefficient counts carries; gives the fixed-m
 
 bounding how often an exponential sum is large, rather than bounding it pointwise; strictly stronger than any pointwise ceiling
 
-- **10 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **11 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5954,6 +5959,7 @@ bounding how often an exponential sum is large, rather than bounding it pointwis
 | K.combinatorics.safety_is_equal_sums_outnumbering_antipodal_sums | The Galois mean of the squared record is the non-negative integer R_j - R'_j, the difference between the numbers of ordered pairs of j-subsets with equal and with antipodal sums. So the safety condition is exactly the strict inequality R_j &gt; R'_j -- a combinatorial statement with no analysis in it -- and vanishing is stable under every dilation. | PROVED | LIVE | COMMIT |
 | K.combinatorics.the_master_congruence_of_a_tiling_pencil | A tiling pencil satisfies a master congruence whose X-adic part forces the low power sums to vanish -- so a large enough support forces the cosets outright -- and whose root-wise part gives a star identity, a resultant product and the Szego formula. Together they kill the degree-one case in four lines, removing an external citation from the fold tower. | PROVED | LIVE | COMMIT |
 | K.complexity.the_currency_is_a_count_with_a_threshold | The prize's quantity is an equality, not a hardness: a maximum of a probability over affine spaces, information-theoretic, feeding soundness proved against an unbounded prover. Computational assumptions enter the deployed system only later, at the commitment layer, and the lattice regime is inverted relative to the hash literature -- so the prize cannot rest on hash-style safety. | DERIV | LIVE | COMMIT |
+| K.graph.the_graph_tools_see_only_packing | Colouring, clique and bipartite-graph tools see only PACKING and cannot reach the census. The right object is the block-locator pencil: a family is census-bearing when the blocks are full fibres of a degree-M rational function. For M = 2 a Lang-type theorem forces antipodal or mirror pairs; for general M the torsion-point bounds fall short by about 1.4. | DERIV | LIVE | COMMIT |
 | K.lattice.the_lower_half_is_proved_at_the_named_prime | Exact enumeration on I = [0,83) returns no lattice vector at radius 14, so every collision class of the ternary family has at most 6 members and the family yields at least 2^126.967 distinct certificates against a requirement of 2^126.857. The lower half of the prize is proved at the named prime, with 0.11 bits to spare. | PROVED | LIVE | COMMIT |
 
 **Derivation steps**
@@ -7035,7 +7041,7 @@ epsilon = w^{h/2} makes the Boolean ring an EXACT complex (epsilon^2 = 0, ker = 
 
 each finer mod-2^k ledger's invariance analysis is the same two-digit problem one layer up, so the ledgers are self-similar and the invariant sought is the tower's LIMIT rather than any one layer's functional
 
-- **10 live · 0 closed · 0 step(s) · 3 bridge(s) · 0 review(s) · 0 question(s)**
+- **11 live · 0 closed · 0 step(s) · 3 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -7051,6 +7057,7 @@ each finer mod-2^k ledger's invariance analysis is the same two-digit problem on
 | K.padic.the_fifth_fold_is_a_crossing_not_a_period | The band of a wall pair depends only on v_2(d) and is 1 + 2 v_2(d) to depth 4. Two speeds run inside it -- the trunk advances two digits per fold, the residual one from the different floor -- so they cross at depth 5, which is why the certificate stops at the fifth fold: a crossing, not a period. The prize family is four folds above an odd horizon, the deepest safe tree. | MEASURED | LIVE | COMMIT |
 | K.padic.the_frobenius_tower_moves_a_layer_to_a_conductor | Squaring relates the conductors exactly, so the r-th 2-adic layer at conductor n is the wrapping data of the same integer set at conductor 2^{r-1} n -- a layer becomes a conductor. With the Lucas digit formula this gives a shallow valuation law, the valuation being the least digit index where a submask count is odd, proved and with no failures on 40 000 pairs. | PROVED | LIVE | COMMIT |
 | K.padic.the_open_ground_state_statements_are_self_similar | The Z[zeta_8]-component of the middle record is an exact weighted composition sum over the 16 signed 4-sets of 8th roots of unity, and its lowest-weight layer alone carries the invariant for every section. That layer is an exact unit-combination of four slices of the same two-point family one conductor-step down, so the open ground-state statements are self-similar across conductors. | PROVED | LIVE | COMMIT |
+| K.padic.the_two_adic_place_alone_cannot_finish | Tree-uniformity is satisfied by EVERY orbit partition of the binary tree, so the 2-adic place alone cannot finish block rigidity -- no condition read off the tree distinguishes the intended partitions from the rest. Galois covers are cyclic or dihedral by Klein, and rotation against elliptic is a torsion-point question, so the finishing input has to come from elsewhere. | PROVED | LIVE | COMMIT |
 
 **Bridges**
 
@@ -7223,13 +7230,14 @@ Derrida's REM; the residual read as a frozen spin glass, where the extremal is a
 
 the engine at a state is equivalent to the existence of a dual vector mu* in ker Psi^T with R^T mu* congruent to the all-ones vector modulo the rowspace -- so the proof target is a CONSTRUCTION, and no coarse symmetry class of states suffices; the step is transporting the representer down the tower
 
-- **5 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **6 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.coding.no_fixed_functional_carries_the_engine | Formula-guessing is closed: minimal representers are usually one gap coordinate but its location is state-determined, ten structured families all reach at most 80 of 390, and every single-level functional fails. The proof must be transport or pairing-nondegeneracy. | MEASURED | LIVE | NOTE |
+| K.coding.propagation_must_be_a_characteristic_zero_argument | Null sets are abundant over the prime field -- roughly 2^60545 accidental ones per clique -- and structured over the algebraic closure, so propagation cannot be argued modulo the prime and must be a characteristic-zero argument. The syzygy criterion makes every census-bearing family an excess intersection whose only known source is the fold. | PROVED | LIVE | COMMIT |
 | K.coding.the_descent_covers_only_coordinate_section_lines | An audit found the existing descent covers only the coordinate-section lines; for a general line the base residue is a rung-j silence against the line's own data, which no chain reduces to a count. So the named prime drops out of the safety half on the structured family only, and the characteristic-zero terminal is the safety condition at conductor at most 256 for every interior layer. | PROVED | LIVE | COMMIT |
 | K.coding.the_ledgers_are_self_similar | The quadrature ledgers are self-similar: each finer ledger's invariance analysis is the same two-digit problem one layer up, so refinements recur forever and the invariant sought is the tower's LIMIT rather than any one layer's functional. | MEASURED | LIVE | NOTE |
 | K.method.a_new_name_hides_a_dense_prior_history | Two repo sweeps found the same failure twice: the term fold-injective is coined only on 2026-09-02, so it returns no earlier hits by construction, while the OBJECT has a dense August history under pair-free, the Keystone and safety, cited by none of the current lanes. A literature brief written for this exact problem had zero citations in the lanes that needed it. | DERIV | LIVE | COMMIT |
@@ -8280,7 +8288,7 @@ the field's shared counterexample template: two monomials whose exponent gap is 
 
 |x+y| = max(|x|,|y|) unless the minimum is attained twice, so only differences inform and the only conclusion available is a tie
 
-- **33 live · 3 closed · 18 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
+- **35 live · 3 closed · 18 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
@@ -8316,6 +8324,8 @@ the field's shared counterexample template: two monomials whose exponent gap is 
 | K.padic.the_antipodal_coset_is_why_the_rigid_family_is_worst | Depth at least 1 is a property of the fold alone, and for a fold missing two points every term of the complement expansion has known 2-adic order, so a leading-term argument closes with the only ties cancelling by parity. The antipodal coset is the UNIQUE pair whose threshold is v_2(j+1) at least 2 -- which is why the rigid family is the worst case throughout the campaign. | PROVED | LIVE | COMMIT |
 | K.padic.the_domain_is_invisible_for_three_quarters_of_an_octave | Every non-constant coefficient of the domain's generating function sits at valuation h - 2^{v_2 t} &gt;= 3h/4, so to three quarters of an octave the domain is invisible and the record of a wall set equals the record of its NEGATIVE -- a complete homogeneous polynomial at the wall roots alone. The depth-0 rung of every census is the parity of that polynomial. | PROVED | LIVE | COMMIT |
 | K.padic.the_newton_polygon_is_the_distance_profile | Expanding the record polynomial at a polygon point gives an exact triangular identity in the displacements, and since v(zeta^s - zeta^t) = 2^{v_2(s-t)}, the p-adic Newton polygon of a record IS the 2-adic distance profile of the set from that point. Because the residue field is F_2, every leading coefficient is a parity count. | PROVED | LIVE | COMMIT |
+| K.padic.the_two_adic_place_alone_cannot_finish | Tree-uniformity is satisfied by EVERY orbit partition of the binary tree, so the 2-adic place alone cannot finish block rigidity -- no condition read off the tree distinguishes the intended partitions from the rest. Galois covers are cyclic or dihedral by Klein, and rotation against elliptic is a torsion-point question, so the finishing input has to come from elsewhere. | PROVED | LIVE | COMMIT |
+| K.padic.the_ultrametric_localises_every_profile_difference | In the block frame the strong antichain makes the pencil condition a collinearity of record vectors and each block identity a perfect antipodal matching, and the ultrametric localises every 2-adic profile difference to two sibling subtrees. The half rotation imposes nothing; the quarter rotation transfers the partition on antipodes, and the eighth root gives a quarter-orbit decoupling. | PROVED | LIVE | COMMIT |
 | K.padic.the_valuation_is_tie_free_hence_exact | In the Hasse-derivative coordinates the record's valuation is the minimum of i + h v_2(r_i), and that minimum is attained exactly once because the terms are pairwise distinct mod h. So the valuation is an exact formula, not a bound, and the safety condition becomes a statement about integer subset-sum counts: depth is the number of low-order bits on which the antipodal counts agree. | PROVED | LIVE | COMMIT |
 | K.padic.two_dual_trees_under_the_kummer_pairing | The campaign has two ultrametric trees, not one: the position tree whose balls are the cosets of 2^a Z/2h, and the value tree whose balls are the rungs e_j(T) mod 2^{t+1}. They are dual under the Kummer pairing -- roots of unity act on positions, the Galois group on values -- and the atom is a horofunction with the horoball rule as its triangle law. | PROVED | LIVE | COMMIT |
 | K.physics.the_absence_of_boosts_is_a_theorem | There are no boosts, and this is a theorem rather than a poverty of the model: the ultrametric's isometry group simply has none. | PROVED | LIVE | COMMIT |
@@ -8363,7 +8373,7 @@ the field's shared counterexample template: two monomials whose exponent gap is 
 |---|---|---|---|
 | L.kmm_exact_synthesis_valuation | FOUND | 2026-09-08 | V. Kliuchnikov, D. Maslov, M. Mosca, Fast and efficient exact synthesis of single qubit unitaries generated by Clifford and T gates (2013); read in full. Their Lemma 5 is a two-sided, floor-function bound on the valuation of a SUM in terms of its summands' valuations plus an explicit cross-term correction, in Z[zeta_8][1/sqrt2], proved by a real quadratic-form route and verified by a finite mod-8 case search. This is the ONLY upper-bound-shaped valuation technique found in the whole 2026-09-08 review, and the shape (T4) needs. Note the correction: their 'denominator exponent' is measured against sqrt2, not (1 - zeta_8) -- a factor of 2 in the natural p-adic normalisation. Companion: Forest-Gosset-Kliuchnikov-McKinnon 2015, Exact synthesis over Clifford-cyclotomic gate sets, Thm 4.1, an EXACT p-adic denominator-exponent pattern at the prime above 2 in Z[zeta_{2n}], proved by per-generator unit-coprimality plus additive bookkeeping -- the closest external analogue of the campaign's v-ladder, for a different object. |
 
-**Not read yet** — 719 mention(s) of 'ultrametric' across 223 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 714 mention(s) of 'ultrametric' across 222 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|

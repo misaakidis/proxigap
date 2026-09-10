@@ -4087,6 +4087,34 @@
   "verified_how": "323, computed; the mechanism is Prony degeneracy",
   "why_closed": "refuted by the experiment designed to confirm it -- the cleanest kind of closure the campaign produces"
  },
+ "K.coding.propagation_must_be_a_characteristic_zero_argument": {
+  "concepts": [
+   "C.representer_transport"
+  ],
+  "domains": [
+   "D.coding",
+   "D.lattice",
+   "D.complexity"
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.witness",
+  "payoff": "Rules out an entire style of argument for one of the chain's links, and gives the reason -- the prime field has too many accidents for a structural statement to survive reduction.",
+  "provenance": [
+   {
+    "commit": "68ccfc8c",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_NS1001_20260906.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Null sets are abundant over the prime field -- roughly 2^60545 accidental ones per clique -- and structured over the algebraic closure, so propagation cannot be argued modulo the prime and must be a characteristic-zero argument. The syzygy criterion makes every census-bearing family an excess intersection whose only known source is the fold.",
+  "states": "M.galois_dilation_intertwines_with_the_power_map",
+  "status": "PROVED",
+  "verified_how": "The transport identity and the constancy of the fibre function on null supersets are checked; the syzygy realizability criterion is checked at the smallest conductor. The accidental-null count is an explicit estimate per clique."
+ },
  "K.coding.re_derivation_is_the_cross_validation": {
   "concepts": [
    "C.naming_guard",

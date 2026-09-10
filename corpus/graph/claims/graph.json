@@ -1,0 +1,30 @@
+{
+ "K.graph.the_graph_tools_see_only_packing": {
+  "concepts": [
+   "C.large_values"
+  ],
+  "domains": [
+   "D.graph",
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "Fences a whole toolbox with a reason, and names the numeric shortfall of the nearest alternative -- so it is clear how much improvement would be needed rather than merely whether the route is open.",
+  "provenance": [
+   {
+    "commit": "4a2f7d70",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_NS1001_20260906.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Colouring, clique and bipartite-graph tools see only PACKING and cannot reach the census. The right object is the block-locator pencil: a family is census-bearing when the blocks are full fibres of a degree-M rational function. For M = 2 a Lang-type theorem forces antipodal or mirror pairs; for general M the torsion-point bounds fall short by about 1.4.",
+  "states": "M.galois_dilation_intertwines_with_the_power_map",
+  "status": "DERIV",
+  "verified_how": "Stated with the shortfall quantified: the torsion-point bounds for general M are short by a factor of roughly 1.4, so the classification route is close but not closing. The fold is the degree-M map in the intended case."
+ }
+}

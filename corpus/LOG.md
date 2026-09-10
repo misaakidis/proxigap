@@ -4109,3 +4109,36 @@ dihedral tilings, with exhaustive evidence that a positive degree admits at most
 blocks.
 
 `--lint`: 0 problems.
+
+## Batch 67 — NS1001 §§14–20 and O026 §§166–170: what each instrument cannot do
+
+**Span** `f22935d` → `68ccfc8` (22 commits, 9 notes — several merges).
+Cursor `74ed9eb` → `68ccfc8`; 204/258 processed, 54 remaining.
+
+This stretch is unusually rich in **fences with reasons**, which is the most valuable
+kind of node the corpus can carry, and three of them are about the campaign's own
+principal tools.
+
+**NS1001 §19: the 2-adic place alone cannot finish.** Tree-uniformity is satisfied by
+*every* orbit partition of the binary tree, so no condition read off the tree
+distinguishes the intended partitions. That is why the affine branch had to be closed by
+a Galois argument (§24) and an archimedean squeeze (§23) rather than p-adically.
+
+**NS1001 §14: propagation must be characteristic-zero.** Null sets are abundant over the
+prime field — about `2^60545` accidental ones per clique — and structured only over the
+algebraic closure. So that link cannot be argued modulo the prime, and the syzygy
+criterion makes every census-bearing family an excess intersection whose only known
+source is the fold.
+
+**NS1001 §15: the graph tools see only packing**, so colouring and clique methods cannot
+reach the census. The right object is the block-locator pencil; for `M = 2` a Lang-type
+theorem forces antipodal or mirror pairs, and for general `M` the torsion-point bounds
+fall short **by about 1.4** — the shortfall quantified, so it is clear what improvement
+would be needed rather than merely that the route is open.
+
+**NS1001 §17** says which of the domain's symmetries carry information in the block
+frame: the half rotation imposes nothing, the quarter rotation transfers the antipodal
+partition, and the eighth root decouples quarter-orbits; the ultrametric localises every
+profile difference to two sibling subtrees (exhaustive at `n = 64`).
+
+`--lint`: 0 problems.
