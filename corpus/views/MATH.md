@@ -395,6 +395,17 @@ b_1 has a NON-ZERO quasilinear part on rad beta from g = 16 up, so it is a SINGU
   - [M.spine_group_structure] via C.maschke
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.atom_and_its_ruler`
+
+```
+q_m = 2/(1 - zeta^m) = prod_{a &lt; k - v_2 m} (1 + zeta^{2^a m}) = 1 + i cot(pi m / 2h);  v(q_m) = h - 2^{v_2 m};  q_m + q_{-m} = 2;  q_m + q_{m+h} = q_m q_{m+h} = 2 q_{2m}
+```
+- IDENTITY, PROVED
+- holds when: h = 2^k, zeta = zeta_{2h}, m not congruent to 0. The atom is an INTEGER of Z[zeta] (not a fraction) and is the Cayley transform of the root; the ruler v(q_m) = h - 2^{v_2 m} is derived from the fold law. Also p_r = q_r prod_{m&lt;r}(1 + zeta^m q_m) and [n]_{zeta^d} = q_d / q_{dn}, so every ground of every wall set is a Laurent polynomial in atoms.
+- regimes: G.smooth
+- verified: All exact, checked at h = 16..128; harness experiments/ns1003cc_atoms.py (45 s).
+- `34acfc2d` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.bad_le_family` — **REFUTED**
 
 ```
@@ -416,6 +427,18 @@ sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0
 - regimes: G.smooth
 - verified: the certificate has its own centre of gravity
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.band_law_and_the_two_speeds`
+
+```
+band(V_d) = 1 + 2 v_2(d)  for depth &lt;= 4;  band_{2h}(x) = (1/2) band_h(x + sigma x);  [h; h/2]_zeta = i sqrt2 (1 + O(p^{3h/4})),  v([h;h/2] - i sqrt2) = 5h/4
+```
+- EQUATION, MEASURED
+- holds when: sigma is the Galois conjugation zeta_{4h} -&gt; -zeta_{4h}, so x + sigma x is the centre of gravity of the Galois pair (that step is proved and exact). The band law itself is measured at every odd multiplier and every level tested. TWO SPEEDS: the trunk (the central q-binomial i sqrt2) advances two digits per fold and is exactly periodic in the half-octave, while the residual rises one digit per fold from the different floor 6 -- so they CROSS at depth 5.
+- regimes: G.smooth, G.prize
+- verified: Bands v = 7, 30, 92, 194, 394 on the chains (odd 2^k, 16 2^k); the chain of bands (1,16),(2,32),(4,64),(8,128),(16,256) is 1,3,5,7,9; the residual floor 4, 6, 9, 10, 11, 12 at depths 1..6; v([h;h/2] - i sqrt2) = 5h/4 exact at h = 16..128. Harnesses experiments/ns1003br_depth.py and ns1003bp_horizon.py.
+- `cb47c2d3` notes/PRIZE_PROOF_NS1003_20260907.md
+- `629d7417` notes/PRIZE_PROOF_NS1003_20260907.md
 
 ### `M.base_constant_bracket` — **REFUTED**
 
@@ -1119,6 +1142,17 @@ e_3(Z/h minus M) = e_3(M) + m^3 + m_0 w^{h-2} + (1 + m_0 + m_1 + C(|M|,2)) w^{h-
 - verified: section 35, proved; harness o026ad_dense_end.py
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.complement_identity_for_records`
+
+```
+e_j(T) = (-1)^j h_j(zeta^{T^c}),  since prod_{s &lt; 2h} (1 + zeta^s X) = 1 - X^{2h}
+```
+- IDENTITY, PROVED
+- holds when: Any subset T of mu_{2h}; T^c its complement in Z/2h; h_j the complete homogeneous symmetric polynomial. For a SECTION the complement is the defect (walls and flipped points) plus the crystal (the antipodal half minus the flips' antipodes). Exact.
+- regimes: G.smooth
+- verified: Proved; checked on random sections of two-, three- and four-wall sets; harness experiments/ns1003bw_complement.py.
+- `b144ee69` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.condensate_is_coset_count`
 
 ```
@@ -1507,6 +1541,17 @@ in R = F_2[Z]/(Z^N):   [Z^j] f = sum_i f_i C(i,j) = XOR_{i superset j} f_i   (Lu
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.depth_theorem_term_valuations`
+
+```
+e_j(V_d) = sum_{r &lt;= j} 1_{&lt;r&gt;} [j+1-r]_{zeta^d} mod 2,   val(r) = [r&gt;0](h - 2^{v_2 r}) + 2^{v_2 d}(2^{v_2(j+1-r)} - 1)
+```
+- IDENTITY, PROVED
+- holds when: Wall pair V_d at h = 2^k, every layer j. The r = 0 term (the crystal [j+1]_{zeta^d}) is the UNIQUE minimal term as soon as v_2(d) + v_2(j+1) &lt; k; inside the corner v_2(d) + v_2(j+1) &gt;= k the depth-0 rung is the parity of the number of terms tying at the minimal valuation.
+- regimes: G.smooth
+- verified: Proved; checked for every (d,j) at h = 32, 64, 128 and sampled walls at 256; harness experiments/ns1003ca_depth_theorem.py (20 s).
+- `a01b5388` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.depth_weight_bound`
 
 ```
@@ -1750,6 +1795,17 @@ the dispersion moduli is a COMPACT TORUS
 - derivations: 1 path(s), **1 independent**
   - [M.half_line_theorem] via C.dispersion
 - `1a116d07` notes/PRIZE_PROOF_ROUND196_20260817.md
+
+### `M.displacement_calculus`
+
+```
+h_m(zeta^S) = sum_l C(m+n-1, l+n-1) h_l(w_S),  w_s = zeta^s - 1;  a flip is the substitution w_v -&gt; w_v - 2 zeta^v;  v_2 C(3h/2, b) = log_2(h/2) - v_2(b)
+```
+- IDENTITY, PROVED
+- holds when: Exact for any S of size n. The record of a section is a complete homogeneous polynomial in the DISPLACEMENTS with binomial weights, and the digit ladder is the 2-adic Taylor expansion in those variables; by Kummer the t-th digit reads exactly the layers at the t-th dyadic refinement of the half-octave -- the fold in the LAYER index rather than the position index.
+- regimes: G.smooth
+- verified: Exact and proved; the crystal-plus-nilpotent-defect form of every k-flip record checked at h = 32, 64, 128. The singles' rank h/8 + 2 is a THEOREM for all h, from theta = a(psi + b^{h/4-1}) in F_2[G] = F_2[a,b]/(a^2, b^{h/4}) with v_b(psi) = h/8 - 1 because 5^{h/8} = 1 + h/2 mod h.
+- `ae83d30a` notes/PRIZE_PROOF_NS1003_20260907.md
 
 ### `M.distinct_value_growth`
 
@@ -2291,6 +2347,17 @@ e_k(U^2) = e_k^2 + 2*(-1)^k * sum_{i<k} (-1)^i * e_i * e_{2k-i}
 - regimes: G.smooth
 - verified: section 62; harness o026bb_verifier_direction.py
 - `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
+
+### `M.fold_factorisation_of_a_deep_wall`
+
+```
+E_{V_d} = E^{(q)}_{V'_{d'}} . prod_{c=1}^{2^a - 1} P^{(q)}_{h/2^a}(zeta^c X),   a = v_2(d), d' = d/2^a
+```
+- IDENTITY, PROVED
+- holds when: A wall of depth a is the ODD wall d/2^a at the level h/2^a folded up, times 2^a - 1 spectator half-circles. Exact, proved at seven (h,d). Distinct from the tower factorisation of section 125, which partitions the ROOTS by 2-adic level instead of folding the domain up.
+- regimes: G.smooth
+- verified: Exact, proved at seven (h,d); the corner valuation law it supports tested on every corner class to conductor 512; harness experiments/ns1003cb_corner_law.py (30 s).
+- `cdb03d39` notes/PRIZE_PROOF_NS1003_20260907.md
 
 ### `M.fold_forgets_the_section`
 
@@ -3861,6 +3928,17 @@ c_m(E_2) = sum_{D < D', D + D' = m} c_D c_{D'}  +  C(c_{m/2}, 2)   mod 2   -- th
   - [M.lucas_basis_theorem] via C.lucas_basis,C.lucas
 - `c426586` SAFETY.md
 
+### `M.master_equation_for_every_record`
+
+```
+e_j(T) = (-1)^j sum_{F subset F_0} 2^{|F|} zeta^{sum F} Delta_{W_0 union F}[x^{|W_0|-2} Lambda_j],   Lambda_j(x) = sum_{t &lt;= j} (-1)^t zeta^{C(t,2)} [h;t]_zeta x^{j+1-t}
+```
+- IDENTITY, PROVED
+- holds when: Every record of every section (walls W_0, flipped set F_0) at every layer j. Lambda_j is the truncated q-binomial theorem reversed -- the upper half of prod_{s&lt;h}(x - zeta^s) -- and Delta is the Newton divided difference. Proved in three steps: a flip is a wall of weight -2 lowering the layer, walls are divided differences by Lagrange, and the layer shift is annihilated by the divided difference.
+- regimes: G.smooth
+- verified: Proved; exact at h = 32, 64 for wall sets of size 1-4 and three layers; harness experiments/ns1003bn_master.py. Modulo 8 the Newton series stops at third order (section 93's Theorem 1 with named coefficients, checked at h = 64, 128).
+- `b76725ce` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.master_split_equation`
 
 ```
@@ -4724,6 +4802,18 @@ V_A - V_B = sum_i (x_{b_i} - x_{a_i}) V_{A_{<i}} V_{B_{>i}},   with  v(x_b - x_a
 - regimes: G.smooth
 - verified: [P] R499, the classical telescope in product form
 - `9642137` notes/PRIZE_PROOF_ROUND499_20260825.md
+
+### `M.product_formula_ties_2adic_content_to_archimedean_size`
+
+```
+sum_a log_2 |sigma_a(x)| = v(x) + log_2 m ;  |N(e_j(T))| &lt;= C(h, h/2)^h
+```
+- EQUATION, PROVED
+- holds when: Sum over the Galois orbit; m is the odd part of the norm. So the 2-adic content is the total archimedean size over the orbit minus an odd part. m = 1 exactly for d &lt;= 4 (2 sqrt2 per embedding) and m &gt; 1 for the prize family and every section, supported on primes congruent to +-1 mod 2h -- which is where the residue (E4) lives. The size bound is the one structural exclusion of the named prime.
+- regimes: G.smooth
+- verified: The product formula is machine-checked along with the band = (4/h) trace identity; the size bound is proved and removes the named prime exactly at conductors &lt;= 32 (log_2 = 49.0 and 218.4 at h = 8, 16 against 254.857) and NOT from conductor 64 (933.2). Harnesses experiments/ns1003bm_three_numbers.py and ns1003bq_landing.py.
+- `8a679752` notes/PRIZE_PROOF_NS1003_20260907.md
+- `78906640` notes/PRIZE_PROOF_NS1003_20260907.md
 
 ### `M.projection_identity`
 
@@ -5863,6 +5953,17 @@ all remaining characteristic-zero content sits at conductor 256 with mass at mos
 - regimes: G.smooth
 - verified: [P] R531 s0, an identification rather than a theorem
 - `9fc5b3c` notes/PRIZE_PROOF_ROUND531_20260825.md
+
+### `M.the_one_equation_with_three_costs`
+
+```
+prod_s (A_s + c B_s) = sum_S c^{|S|} prod_{s in S} B_s prod_{s not in S} A_s
+```
+- IDENTITY, PROVED
+- holds when: Read three ways with three costs c. c = 2 on the SIGNS is the section flip and costs one octave (section 93's ladder is its truncation). c = 1 + i on the ANTIPODAL PAIRS is the radix-2 tower step and costs half an octave, giving the exact product form E_V = (1+iX)(1+i zeta^d X) prod [(1 + i zeta^{2s} X^2) + (1+i) zeta^s X]. Division by the wall factors gives the bounces.
+- regimes: G.smooth
+- verified: Exact; the tower reading's k = 0 term is i^{(j+1)/2}(1 + zeta^16) e_{j'}(V') exactly and carries the ground band digit 9 alone (remainder at v_8 &gt;= 11). Harness experiments/ns1003bi_equation.py. Recorded negative: the naive finite state on residues of the deleted point FAILS.
+- `59e35688` notes/PRIZE_PROOF_NS1003_20260907.md
 
 ### `M.the_one_law`
 

@@ -408,6 +408,44 @@
   "status": "MEASURED",
   "verified_how": "[M]; and the same test at j = 5 shows the window tracks the carry-state count rather than the sieve"
  },
+ "K.combinatorics.the_rank_law_and_the_two_structural_conditions": {
+  "concepts": [
+   "C.lucas",
+   "C.frobenius"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.padic",
+   "D.coding"
+  ],
+  "evidence": [
+   {
+    "harness": "experiments/ns1003bu_rank_law.py",
+    "null": "the dimensions could depend on the wall pair, or fail to accumulate a fixed fraction of h per rung",
+    "scale": "h = 32, 64, 128 with d = 8, 16, 32, 48, 64; k = 1..4",
+    "verdict": "dimensions h/8+2, 3h/8+3, then 20 and 21 at h = 32 and 36 at h = 64, saturating near 2h/3 and INDEPENDENT of the wall pair; the quadratic parts span exactly h/4, equal to the pairs' parities, the carries adding nothing",
+    "what": "F_2-dimension of the span of the k-flip records mod 2, and of the quadratic parts on the affine space of sections congruent to 0 mod 4"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.ladder",
+  "payoff": "Splits the open problem cleanly in two: the rank half is mod-2 and provable, the transversality half is generic but not structural -- and it is the half still open at section 125.",
+  "provenance": [
+   {
+    "commit": "30cdc7d7",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The k-flip records mod 2 span F_2-subspaces of dimension h/8 + 2, 3h/8 + 3, then saturating near 2h/3, independently of the wall pair. Each rung is crystalline shape plus affine content, and the rungs accumulate a fixed fraction of h, so the general structural condition for safety is (R) the rank law, provable mod 2, plus (T) transversality at the exhausting rung.",
+  "states": "M.displacement_calculus",
+  "status": "MEASURED",
+  "verified_how": "Measured at h = 32, 64, 128 over five wall pairs; the k = 1 rank h/8 + 2 is upgraded to a theorem for all h in section 110 via the group-ring computation in F_2[G]."
+ },
  "K.combinatorics.trichotomy": {
   "concepts": [
    "C.lucas",

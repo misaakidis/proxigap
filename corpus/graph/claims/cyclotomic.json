@@ -69,6 +69,35 @@
   "status": "PROVED",
   "verified_how": "proved on 2-power domains; the general falsity classified at 29581b5 and the characteristic caveat added at a1d1421"
  },
+ "K.cyclotomic.a_record_is_its_complements_homogeneous_polynomial": {
+  "concepts": [
+   "C.ultrametric",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.combinatorics",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Turns a symmetric function of h-2 roots into one of a handful, so the mechanism becomes the ultrametric calculus of weights 2^{v_2} over F_2 -- minimal weight decides unless the count of minimal terms is even, then the next digit does.",
+  "provenance": [
+   {
+    "commit": "b144ee69",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Because the full circle multiplies out to 1 - X^{2h}, the record of any set is the complete homogeneous polynomial of its COMPLEMENT. For a section the complement splits as defect (walls and flipped points) plus crystal (the antipodal half minus the flips' antipodes), which is the split every later rung argument uses.",
+  "states": "M.complement_identity_for_records",
+  "status": "PROVED",
+  "verified_how": "Proved and checked on random sections of two-, three- and four-wall sets; harness experiments/ns1003bw_complement.py. The note also records what the language still lacks: transversality is not a theorem in it."
+ },
  "K.cyclotomic.angular_is_galois_radial_is_fold": {
   "concepts": [
    "C.angular_radial",
@@ -271,6 +300,73 @@
   "status": "MEASURED",
   "verified_how": "Witnesses asserted in experiments/ns1003cm_tower.py: h = 16, d = 8, j = 7 with trivial ball lifts gives 24 with no flips and 22 flipping only class 1; h = 32, d = 8, j = 15 with both witnesses flipping eight odd classes gives 50 and 56; h = 32, d = 16, j = 7 has a section of depth 49 above V = 48; the tree-distance deficit reaches -16."
  },
+ "K.cyclotomic.galois_fixed_sections_force_an_even_survivor_count": {
+  "concepts": [
+   "C.frobenius",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic",
+   "D.combinatorics"
+  ],
+  "evidence": [
+   {
+    "harness": "experiments/ns1003ce_fixed_sections.py",
+    "null": "a fixed section could match the ground only up to a root of unity, or could exceed the ground's depth",
+    "scale": "all 2^{k-1} fixed sections at h = 32, 64, 128, plus full enumeration of all sections at h = 16",
+    "verdict": "every fixed section sits at exactly 5h/2 - 6; full enumeration at h = 16 finds NO section beyond the ground's depth",
+    "what": "p-adic valuation of the middle-layer record over the Galois-fixed sections of the antipodal wall"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "The one forcing consequence symmetry does give: a parity constraint on the survivor count. A symmetry proof of the safety condition would still have to produce a nonzero invariant, the norm being the candidate.",
+  "provenance": [
+   {
+    "commit": "80a39edb",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The 2^{k-1} Galois-fixed sections of the antipodal wall (flip whole 2-adic levels) all have record valuation exactly the ground's 5h/2 - 6 -- not the ground up to a root of unity. So no fixed section survives rung 2, and orbit counting for the 2-group makes the number of sections surviving rung 2 or deeper even.",
+  "states": "M.corner_valuation_splits_into_three",
+  "status": "MEASURED",
+  "verified_how": "Measured at h = 32, 64, 128 on the fixed sections and by full enumeration at h = 16; harness experiments/ns1003ce_fixed_sections.py."
+ },
+ "K.cyclotomic.middle_layer_is_safe_whenever_four_does_not_divide_d": {
+  "concepts": [
+   "C.carry_law",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "The middle layer -- the deepest and hardest layer -- is closed outright for three quarters of walls, leaving 4 | d as the whole of the middle-layer problem.",
+  "provenance": [
+   {
+    "commit": "1d5ab5ce",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "At the middle layer the ground is [h/2]_{zeta^d} plus a defect that is present exactly when d is odd, so its valuation is h/2 - 1, h - 2 or infinite as d is odd, 2 mod 4 or 0 mod 4. Hence every section of every wall pair with 4 not dividing d has a nonvanishing middle-layer record, for all h, parametrically.",
+  "states": "M.depth_theorem_term_valuations",
+  "status": "PROVED",
+  "verified_how": "Proved and parametric; checked for every d at h = 16..512; harness experiments/ns1003bz_ground.py (25 s). The same section retracts in place section 111(c)'s naive K-filtration conjecture: the second rung at the antipodal wall is a full correlation system with bilinear radical of dimension 7 and 13 at h = 32, 64 and no orbit move inside."
+ },
  "K.cyclotomic.no_finite_place_only_proof_can_exist": {
   "concepts": [
    "C.adelic_prohibition"
@@ -303,6 +399,63 @@
   "status": "PROVED",
   "verified_how": "R44 (Domain track)"
  },
+ "K.cyclotomic.one_polynomial_generates_every_record": {
+  "concepts": [
+   "C.fold",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Reduces the 2^{h-2} sections to one divided-difference table, and states the safety condition as a single trace test rather than a census.",
+  "provenance": [
+   {
+    "commit": "b76725ce",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Every record of every section at every layer is a weighted sum of Newton divided differences of ONE polynomial at the wall nodes, with the flipped points entering as further nodes at successive octaves. Modulo 8 the Newton series stops at third order, so the safety condition for a family is that the relative trace to Q(zeta_8) of a three-term series is nonzero for every flip set.",
+  "states": "M.master_equation_for_every_record",
+  "status": "PROVED",
+  "verified_how": "Proved in three steps and exact at h = 32, 64 for wall sets of size 1-4 and three layers; harness experiments/ns1003bn_master.py."
+ },
+ "K.cyclotomic.one_wall_function_generates_every_record": {
+  "concepts": [
+   "C.fold",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "The predecessor of section 100's master equation, four sections earlier and in the wall variable rather than the layer variable -- so the divided-difference reading was arrived at twice, from two directions.",
+  "provenance": [
+   {
+    "commit": "d9db96ca",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The smooth domain read 2-adically is one polynomial in the wall position with Gaussian-binomial coefficients, and every record of every fold, deletion set and flip is its Newton divided difference at the wall positions. The two-wall record has a simple 2-adic zero along the coincidence diagonal, and the band digit is carried by a single term.",
+  "states": "M.master_equation_for_every_record",
+  "status": "PROVED",
+  "verified_how": "Proved by Lagrange and checked for 2, 3 and 4 walls; v(Q(zeta^d)) = 3h/2 - 6 + v(1 - zeta^d) for 8 &lt;= v &lt;= h/4, the coincident value at 2h - 6 and the antipodal wall at 5h/2 - 6 by a tie; band digits 11, 12, 15, 16 at h = 64..512. Harness experiments/ns1003bk_wall.py. The archimedean picture (one cosine, Catalan's constant) gives the shape and no digits; section 96(f) records that the wall moments' Taylor series converges too slowly in the band."
+ },
  "K.cyclotomic.rigidity_is_flip_independent": {
   "concepts": [
    "C.ultrametric",
@@ -330,6 +483,63 @@
   "states": "M.every_transversal_is_rigid",
   "status": "PROVED",
   "verified_how": "Proved from section 115 plus section 123's Blaschke step; exhaustive at h = 8 (all 256 transversals share one profile), sampled to h = 64, in experiments/ns1003cm_tower.py."
+ },
+ "K.cyclotomic.the_atom_generates_every_ground": {
+  "concepts": [
+   "C.fold",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Collapses the flip ladder into inclusion-exclusion over multi-wall grounds: the section problem and the multi-wall ground problem are the same problem, so results on one transfer.",
+  "provenance": [
+   {
+    "commit": "34acfc2d",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The atom q_m = 2/(1 - zeta^m) is an integer of Z[zeta] and the Cayley transform of the root, with reflection and fold laws and the ruler v(q_m) = h - 2^{v_2 m}. Every ground of every wall set is a Laurent polynomial in atoms of the wall differences and of the half circle, and at the middle layer an involution makes every k-flip record the ground of a (k+2)-wall set of the mirror pair.",
+  "states": "M.atom_and_its_ruler",
+  "status": "PROVED",
+  "verified_how": "Exact, checked at h = 16..128 (ns1003cc_atoms.py); the involution proved and checked exactly for six walls and |G| &lt;= 2."
+ },
+ "K.cyclotomic.the_band_certificate_is_prime_blind": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.safety",
+  "payoff": "Says plainly what the band certificate can and cannot decide, and fences the pairwise-cancellation reading of the residual, which is the natural first guess and is false.",
+  "provenance": [
+   {
+    "commit": "78906640",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The band certificate is prime-blind: a prime enters only through the odd part of the norm, and the one structural exclusion available is size, which removes the named prime at conductors up to 32 and not from 64 onward. The residual lands one to two digits above the different bound by a collective parity ladder over all branches -- computable per level, not fixed by structure.",
+  "states": "M.product_formula_ties_2adic_content_to_archimedean_size",
+  "status": "PROVED",
+  "verified_how": "Size bound proved; halved landings 10, 10, 8, 10 at h = 256..2048 for the prize family; the branch pairing (m, m + h/2) is shown to FAIL at leading order, so the cancellation is collective, not pairwise. Harness experiments/ns1003bq_landing.py. The note is explicit that the certificate fails only if the residual equals the trunk to three digits, which nothing forbids and nothing forces."
  },
  "K.cyclotomic.the_corner_is_a_containment_and_self_similar": {
   "concepts": [

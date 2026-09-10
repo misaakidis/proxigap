@@ -1,4 +1,46 @@
 {
+ "M.band_law_and_the_two_speeds": {
+  "area": "padic",
+  "expr": "band(V_d) = 1 + 2 v_2(d)  for depth &lt;= 4;  band_{2h}(x) = (1/2) band_h(x + sigma x);  [h; h/2]_zeta = i sqrt2 (1 + O(p^{3h/4})),  v([h;h/2] - i sqrt2) = 5h/4",
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "holds_when": "sigma is the Galois conjugation zeta_{4h} -&gt; -zeta_{4h}, so x + sigma x is the centre of gravity of the Galois pair (that step is proved and exact). The band law itself is measured at every odd multiplier and every level tested. TWO SPEEDS: the trunk (the central q-binomial i sqrt2) advances two digits per fold and is exactly periodic in the half-octave, while the residual rises one digit per fold from the different floor 6 -- so they CROSS at depth 5.",
+  "kind": "EQUATION",
+  "payoff": "Explains WHY the fifth fold is where the certificate stops: it is a crossing of two speeds, not a period. And it says the prize family, four folds above an odd horizon, is the deepest safe tree.",
+  "provenance": [
+   {
+    "commit": "cb47c2d3",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "commit": "629d7417",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "V_d": "O.wall_pair",
+   "band": {
+    "range": "small positive integers",
+    "role": "the band certificate's digit count"
+   },
+   "d": {
+    "range": "1 <= d < h",
+    "role": "the wall's second point"
+   },
+   "sigma": {
+    "range": "Gal(Q(zeta_{4h})/Q(zeta_{2h}))",
+    "role": "Galois conjugation of the quadratic step"
+   }
+  },
+  "verified_how": "Bands v = 7, 30, 92, 194, 394 on the chains (odd 2^k, 16 2^k); the chain of bands (1,16),(2,32),(4,64),(8,128),(16,256) is 1,3,5,7,9; the residual floor 4, 6, 9, 10, 11, 12 at depths 1..6; v([h;h/2] - i sqrt2) = 5h/4 exact at h = 16..128. Harnesses experiments/ns1003br_depth.py and ns1003bp_horizon.py."
+ },
  "M.corner_valuation_splits_into_three": {
   "area": "padic",
   "expr": "v(e_j(V_d)) = (2^{min(k, a+b)} - 2^a) + 2^a + min_{0 &lt;= n &lt; 2^b} ( n . 2^a + f(2^b - 1 - n) ),  a = v_2 d, b = v_2(j+1)",
@@ -36,5 +78,78 @@
    }
   },
   "verified_how": "Comb part proved from section 113 and checked on all 195 and 899 pairs (d,j) at h = 16, 32; the reassembly checked on every off-diagonal corner class at h = 32, 64, 128, harness experiments/ns1003ci_constants.py; the profile f derived in section 122, harness experiments/ns1003cj_profile.py."
+ },
+ "M.depth_theorem_term_valuations": {
+  "area": "padic",
+  "expr": "e_j(V_d) = sum_{r &lt;= j} 1_{&lt;r&gt;} [j+1-r]_{zeta^d} mod 2,   val(r) = [r&gt;0](h - 2^{v_2 r}) + 2^{v_2 d}(2^{v_2(j+1-r)} - 1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Wall pair V_d at h = 2^k, every layer j. The r = 0 term (the crystal [j+1]_{zeta^d}) is the UNIQUE minimal term as soon as v_2(d) + v_2(j+1) &lt; k; inside the corner v_2(d) + v_2(j+1) &gt;= k the depth-0 rung is the parity of the number of terms tying at the minimal valuation.",
+  "kind": "IDENTITY",
+  "payoff": "Gives the safety condition at all layers for the three quarters of wall pairs with 4 not dividing d, for ALL h and all sections -- an unconditional parametric slice, not a census.",
+  "provenance": [
+   {
+    "commit": "a01b5388",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "V_d": "O.wall_pair",
+   "d": {
+    "range": "1 <= d < h",
+    "role": "the wall's second point"
+   },
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 <= j <= h-2",
+    "role": "the layer"
+   },
+   "val": {
+    "range": "non-negative integers",
+    "role": "valuation of the term at index r"
+   }
+  },
+  "verified_how": "Proved; checked for every (d,j) at h = 32, 64, 128 and sampled walls at 256; harness experiments/ns1003ca_depth_theorem.py (20 s)."
+ },
+ "M.displacement_calculus": {
+  "area": "padic",
+  "expr": "h_m(zeta^S) = sum_l C(m+n-1, l+n-1) h_l(w_S),  w_s = zeta^s - 1;  a flip is the substitution w_v -&gt; w_v - 2 zeta^v;  v_2 C(3h/2, b) = log_2(h/2) - v_2(b)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Exact for any S of size n. The record of a section is a complete homogeneous polynomial in the DISPLACEMENTS with binomial weights, and the digit ladder is the 2-adic Taylor expansion in those variables; by Kummer the t-th digit reads exactly the layers at the t-th dyadic refinement of the half-octave -- the fold in the LAYER index rather than the position index.",
+  "kind": "IDENTITY",
+  "payoff": "Makes the rank law of section 107 a property of the crystal rather than a measurement, and turns the flip into a substitution, so the whole section cube is one algebraic object.",
+  "provenance": [
+   {
+    "commit": "ae83d30a",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e_j": "O.e_j",
+   "h_m": {
+    "range": "Z[zeta]",
+    "role": "complete homogeneous symmetric polynomial"
+   },
+   "n": {
+    "range": "positive integers",
+    "role": "size of the set"
+   },
+   "w_s": {
+    "range": "the maximal ideal of Z[zeta]",
+    "role": "the displacement zeta^s - 1"
+   }
+  },
+  "verified_how": "Exact and proved; the crystal-plus-nilpotent-defect form of every k-flip record checked at h = 32, 64, 128. The singles' rank h/8 + 2 is a THEOREM for all h, from theta = a(psi + b^{h/4-1}) in F_2[G] = F_2[a,b]/(a^2, b^{h/4}) with v_b(psi) = h/8 - 1 because 5^{h/8} = 1 + h/2 mod h."
  }
 }

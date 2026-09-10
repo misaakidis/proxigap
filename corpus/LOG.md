@@ -3603,3 +3603,163 @@ produce at all). Recorded because the failure's shape — the units decide, not 
 metric — is what the next model has to respect.
 
 Five anchors pinned and verified verbatim at their commits. `--lint`: 0 problems.
+
+## Batch 53 — NS1003 §§112–118: where the ultrametric closes, and where it stops
+
+**Span** `20d5507` → `1d5ab5c` (8 commits, 8 substantive notes).
+Cursor `8e8876e` → `1d5ab5c`; 26/258 processed, 232 remaining.
+
+**The load-bearing find is §113's depth theorem.** Every term of the wall-pair
+ground has an explicit valuation `val(r) = [r>0](h − 2^{v₂r}) + 2^{v₂d}(2^{v₂(j+1−r)} − 1)`,
+and the crystal is the **unique** minimal term as soon as `v₂d + v₂(j+1) < k`. A unique
+minimum cannot cancel, so this closes the safety condition, for all `h` and **all
+sections**, on the three quarters of wall pairs with `4 ∤ d`. Parametric, not a census.
+
+**An independence, recorded as an edge rather than a duplicate.** §113 and §120 reach
+the same off-corner conclusion by genuinely different routes seven sections apart —
+§113 from the displacement expansion (crystal is the unique minimal term), §120 from
+the fold identity (folded ground dominates twice the quadratic form). Filed as
+`equivalent-to` with the two derivations named in `verified_how`, so `independence`
+will report two costumes and not one.
+
+**§112 closes the middle layer for `4 ∤ d`** — the hardest layer, three quarters of the
+walls, proved parametrically and checked to `h = 512`. It also retracts §111(c)'s naive
+K-filtration conjecture in place: the second rung at the antipodal wall is a full
+correlation system with no orbit move inside.
+
+**§114** folds a depth-`a` wall down to the odd wall `d/2^a` plus spectator half-circles,
+which is where the corner law's dependence on `v₂d` alone comes from; it closes
+`v₂d = 2` for every section and localises the middle-layer problem to `16 | d`.
+
+**§115's atom is the generator of the whole ledger.** `q_m = 2/(1 − ζ^m)` is an
+*integer* and the Cayley transform of the root, and its ruler `v(q_m) = h − 2^{v₂m}` is
+the *same* exponent as §115's half-circle law and §125's flip-independent rigidity —
+three appearances of one fact, now filed as one formula.
+
+**Two method notes.** §118: every closed case closes by a unique minimum, and the
+rung-2 systems are far too underdetermined for Chevalley–Warning or Ax–Katz to say
+anything — fenced so they are not tried again. §117: transversality is an *absence*,
+not a symmetry; the one thing symmetry does force is a parity — all `2^{k−1}`
+Galois-fixed sections of the antipodal wall sit at exactly the ground's `5h/2 − 6`, so
+the survivor count at rung 2 is even.
+
+**Not banked**: §116's Hopf reading (three Hopf algebras, the uniserial first rung,
+the wild second rung). Real, but the one lead it offers — quantum groups at a root of
+unity for the `−6` — is superseded by §121/§122, which derive the `−6` outright.
+
+`--lint`: 0 problems.
+
+## Batch 54 — NS1003 §§106–111: the language the later sections speak
+
+**Span** `f1015a8` → `62e39c9` (9 commits, 8 substantive notes).
+Cursor `1d5ab5c` → `62e39c9`; 35/258 processed, 223 remaining.
+
+This is where the vocabulary of §§112–125 is built, so it had to be read *after* them
+and was: the backwards order meant every term was already familiar from its use.
+
+**§109 is the identity everything else is written in.** `∏_{s<2h}(1+ζ^sX) = 1 − X^{2h}`,
+so `e_j(T) = (−1)^j h_j(ζ^{T^c})` — a record is the complete homogeneous polynomial of
+its **complement**. For a section the complement splits as defect plus crystal, which
+is the split every later rung argument uses without re-deriving.
+
+**§110 turns that into a calculus.** `h_m(ζ^S) = Σ_l C(m+n−1,l+n−1)h_l(w_S)` with
+`w_s = ζ^s−1`: the digit ladder is the 2-adic Taylor expansion in the displacements, a
+flip is the substitution `w_v ↦ w_v − 2ζ^v`, and by Kummer the `t`-th digit reads the
+layers at the `t`-th dyadic refinement — **the fold in the layer index**, dual to the
+fold in the position index. It also upgrades §107's `k = 1` rank to a theorem for all
+`h` via `F_2[G] = F_2[a,b]/(a², b^{h/4})`.
+
+**§108 is why the crystal picture works at all**: every non-constant coefficient of the
+domain's generating function sits at `h − 2^{v₂t} ≥ 3h/4`, so for three quarters of an
+octave *the domain is invisible* and a wall set's record is its negative's.
+
+**§107** measures the rank law and states the two structural conditions the campaign
+has been chasing ever since — **(R)** the rank law, mod 2 and provable, and **(T)**
+transversality at the exhausting rung, generic but not structural. (T) is still what
+is open at §125, five days and eighteen sections later; filing it here makes that
+visible.
+
+**§111** gives the antipodal wall's first rung in closed form — every Klein quadruple
+of odd positions carries an even number of flips, plus two global parities — and the
+reading that matters for the literature: pair records are Galois translates, so every
+rung is an autocorrelation and **safety at the antipodal wall is a perfect-sequence
+statement**. That names a shelf (difference sets, perfect sequences) the campaign has
+not searched.
+
+**§106** is the census those mechanisms are meant to replace: all wall pairs and
+three-wall sets, all interior layers, all sections, closed at conductors 64 and 128.
+
+**Not banked**: `THE_STORY_FOR_A_NEWCOMER.md` (both commits). Exposition, no new
+result — but note its stated mechanism, *total ramification: one chain, residue field
+`𝔽_2`, a 2-group Galois group*, is the same observation that §125 turns into
+`K.method.f2_turns_every_tie_into_a_census`. Written down for a newcomer four days
+before it was used.
+
+`--lint`: 0 problems.
+
+## Batch 55 — NS1003 §§98–105: the band certificate, and what it cannot see
+
+**Span** `5c2681e` → `44bf8d9` (8 commits, 8 substantive notes).
+Cursor `62e39c9` → `44bf8d9`; 43/258 processed, 215 remaining.
+
+**§100's master equation is the biggest single result in this stretch.** *One*
+polynomial generates every record of every section at every layer, as a weighted sum
+of Newton divided differences at the wall nodes with the flipped points entering as
+further nodes at successive octaves — proved in three steps. Mod 8 the Newton series
+stops at third order, so the safety condition for a family becomes a single trace
+test to `ℚ(ζ_8)`. The `2^{h−2}` sections are a divided-difference table.
+
+**§104 explains the fifth fold.** `band = 1 + 2v₂(d)` to depth 4; inside it two speeds
+run — the trunk two digits per fold, the residual one from the different floor — and
+they **cross** at depth 5. So the certificate's stopping point is a crossing, not a
+period, and the prize family sits four folds above an odd horizon: the deepest safe
+tree. Design rules for a safe crystalline Merkle tree over a smooth domain fall out.
+
+**§105 corrects a reading the campaign could easily have carried.** The fold of the
+tree *is* FRI's fold. Past depth 4 what fails is the three-digit band test, not
+safety: every record still has finite valuation in the same range as the certified
+family's. §86's no-list is a no-list of **certificates**, not of safety.
+
+**§103 + §99 locate `(E4)` exactly.** The product formula makes 2-adic content the
+total archimedean size over the Galois orbit minus an odd part `m`; `m = 1` for
+`d ≤ 4` and `m > 1` for the prize family, supported on primes `≡ ±1 mod 2h`. The band
+certificate is prime-blind, and the only structural exclusion is size — which already
+fails from conductor 64. Also fenced: the residual's branches cancel **collectively,
+not pairwise** — the natural first guess `(m, m+h/2)` fails at leading order.
+
+**§101's honest negative, kept**: the singles are spread over shells with cancellations
+among them, so the residual is real and safety for all `h` is *not* proved by the
+tower form. Recorded rather than smoothed over.
+
+`--lint`: 0 problems.
+
+## Batch 56 — NS1003 §§90–97: one identity under both ladders
+
+**Span** `3f71c23` → `4c35ff3` (8 commits, 8 substantive notes).
+Cursor `44bf8d9` → `4c35ff3`; 51/258 processed, 207 remaining.
+
+**§94 is the unification.** `∏(A_s + cB_s) = Σ_S c^{|S|}∏B∏A`, read with three costs:
+`c = 2` on the signs is a **flip** (one octave), `c = 1+i` on the antipodal pairs is a
+**tower step** (half an octave), and dividing by the wall factors gives the bounces.
+The campaign's two ladders are one identity at two costs — which is why a flip and a
+fold are commensurable at all, and where the recurring half-octave comes from.
+Recorded negative: the naive finite state on residues of the deleted point *fails*.
+
+**§93 replaces a census with a test.** Mod 8 the band record is a quadratic Walsh
+polynomial in the flips; pairs and triples are invisible in tie-free coordinates and
+singles enter only through half-bits, so **depth ≤ 2 for every section is one affine
+condition** `γ ∉ span{β_v}` — verified at conductor 1024 for all `2^510` sections.
+
+**§96 arrives at the divided-difference reading from the other side.** One polynomial
+in the *wall position* with Gaussian-binomial coefficients, every record its Newton
+divided difference at the wall positions. §100 does the same four sections later in
+the *layer* variable. Two directions, one structure — filed so `independence` sees it.
+
+**§97 is the third independent statement of one diagnosis.** It says the uncertainty
+principle is open for smooth domains *because the residue field is `𝔽_2`*.
+`THE_STORY_FOR_A_NEWCOMER` said it a day earlier as total ramification; §125 says it
+twenty-eight sections later as *a tie can only be broken by a parity*. None cites
+another. Linked as `kin` (not support — neither is derived from the other), so the
+corpus reports one diagnosis found three times rather than three findings.
+
+`--lint`: 0 problems.

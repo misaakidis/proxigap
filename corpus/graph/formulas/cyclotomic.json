@@ -1,4 +1,76 @@
 {
+ "M.atom_and_its_ruler": {
+  "area": "cyclotomic",
+  "expr": "q_m = 2/(1 - zeta^m) = prod_{a &lt; k - v_2 m} (1 + zeta^{2^a m}) = 1 + i cot(pi m / 2h);  v(q_m) = h - 2^{v_2 m};  q_m + q_{-m} = 2;  q_m + q_{m+h} = q_m q_{m+h} = 2 q_{2m}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "h = 2^k, zeta = zeta_{2h}, m not congruent to 0. The atom is an INTEGER of Z[zeta] (not a fraction) and is the Cayley transform of the root; the ruler v(q_m) = h - 2^{v_2 m} is derived from the fold law. Also p_r = q_r prod_{m&lt;r}(1 + zeta^m q_m) and [n]_{zeta^d} = q_d / q_{dn}, so every ground of every wall set is a Laurent polynomial in atoms.",
+  "kind": "IDENTITY",
+  "payoff": "One generator for the whole ledger: the ruler v(q_m) = h - 2^{v_2 m} is the same exponent that appears in the half-circle law and in flip-independent rigidity, so those are one fact seen three times.",
+  "provenance": [
+   {
+    "commit": "34acfc2d",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "h": {
+    "range": "powers of 2",
+    "role": "half the conductor"
+   },
+   "q_m": {
+    "range": "units and non-units of Z[zeta_{2h}]",
+    "role": "the atom"
+   },
+   "v": {
+    "range": "non-negative integers",
+    "role": "p-adic valuation, v(2) = h"
+   },
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "primitive 2h-th root of unity"
+   }
+  },
+  "verified_how": "All exact, checked at h = 16..128; harness experiments/ns1003cc_atoms.py (45 s)."
+ },
+ "M.complement_identity_for_records": {
+  "area": "cyclotomic",
+  "expr": "e_j(T) = (-1)^j h_j(zeta^{T^c}),  since prod_{s &lt; 2h} (1 + zeta^s X) = 1 - X^{2h}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Any subset T of mu_{2h}; T^c its complement in Z/2h; h_j the complete homogeneous symmetric polynomial. For a SECTION the complement is the defect (walls and flipped points) plus the crystal (the antipodal half minus the flips' antipodes). Exact.",
+  "kind": "IDENTITY",
+  "payoff": "Elementary symmetric functions of a big set become complete homogeneous functions of a small one -- the whole ladder becomes a Taylor expansion at zeta = 1, which is where the digits and carries come from.",
+  "provenance": [
+   {
+    "commit": "b144ee69",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "h_j": {
+    "range": "Z[zeta]",
+    "role": "complete homogeneous symmetric polynomial"
+   },
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "primitive 2h-th root of unity"
+   }
+  },
+  "verified_how": "Proved; checked on random sections of two-, three- and four-wall sets; harness experiments/ns1003bw_complement.py."
+ },
  "M.corner_depth_recursion_refuted": {
   "area": "cyclotomic",
   "expr": "v(e_j(T)) &lt;= V = (v_2(d) + v_2(j+1) - k + 2) . 2^{k-1} - 2^{v_2(d)}   [REFUTED]",
@@ -147,6 +219,42 @@
   },
   "verified_how": "Full Walsh transform at h = 8, eigen-equation at h = 16, 32; harness experiments/ns1003ck_walsh.py. Caveat recorded in the note: level-j functions can vanish, so the eigenfunction reading is not itself the safety condition."
  },
+ "M.fold_factorisation_of_a_deep_wall": {
+  "area": "cyclotomic",
+  "expr": "E_{V_d} = E^{(q)}_{V'_{d'}} . prod_{c=1}^{2^a - 1} P^{(q)}_{h/2^a}(zeta^c X),   a = v_2(d), d' = d/2^a",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "A wall of depth a is the ODD wall d/2^a at the level h/2^a folded up, times 2^a - 1 spectator half-circles. Exact, proved at seven (h,d). Distinct from the tower factorisation of section 125, which partitions the ROOTS by 2-adic level instead of folding the domain up.",
+  "kind": "IDENTITY",
+  "payoff": "Reduces a depth-a wall to an odd wall one level down plus spectators, which is the source of the corner law's dependence on v_2(d) alone.",
+  "provenance": [
+   {
+    "commit": "cdb03d39",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E_{V_d}": "O.wall_pair",
+   "P": {
+    "range": "Z[zeta][X]",
+    "role": "half-circle record polynomial at conductor h/2^a"
+   },
+   "a": {
+    "range": "0 <= a <= k-1",
+    "role": "v_2 of the wall's second point"
+   },
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "primitive 2h-th root of unity"
+   }
+  },
+  "verified_how": "Exact, proved at seven (h,d); the corner valuation law it supports tested on every corner class to conductor 512; harness experiments/ns1003cb_corner_law.py (30 s)."
+ },
  "M.fold_forgets_the_section": {
   "area": "cyclotomic",
   "expr": "E_T(X) E_T(-X) = (1 - X^{2h}) / ((1 - X^2)(1 - zeta^{2d} X^2)),  and  e_j(T)^2 = (-1)^j ([j+1]_{zeta^{2d}} - 2 Q_j(T))",
@@ -184,6 +292,115 @@
    }
   },
   "verified_how": "Proved in the note; checked exactly at h = 16, 32 for d in {1,2,3,4,h/2,h/2+2} and random sections, harness experiments/ns1003ch_merkle.py."
+ },
+ "M.master_equation_for_every_record": {
+  "area": "cyclotomic",
+  "expr": "e_j(T) = (-1)^j sum_{F subset F_0} 2^{|F|} zeta^{sum F} Delta_{W_0 union F}[x^{|W_0|-2} Lambda_j],   Lambda_j(x) = sum_{t &lt;= j} (-1)^t zeta^{C(t,2)} [h;t]_zeta x^{j+1-t}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every record of every section (walls W_0, flipped set F_0) at every layer j. Lambda_j is the truncated q-binomial theorem reversed -- the upper half of prod_{s&lt;h}(x - zeta^s) -- and Delta is the Newton divided difference. Proved in three steps: a flip is a wall of weight -2 lowering the layer, walls are divided differences by Lagrange, and the layer shift is annihilated by the divided difference.",
+  "kind": "IDENTITY",
+  "payoff": "ONE polynomial generates every record of every section at every layer, so the section cube is a divided-difference table and the safety condition for a family becomes: the relative trace to Q(zeta_8) of a three-term Newton series is nonzero for every flip set.",
+  "provenance": [
+   {
+    "commit": "b76725ce",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Delta": {
+    "range": "Z[zeta]",
+    "role": "Newton divided difference at the wall nodes"
+   },
+   "F_0": "O.sign_word",
+   "Lambda_j": {
+    "range": "Z[zeta][x]",
+    "role": "the truncated reversed q-binomial polynomial"
+   },
+   "T": "O.wall_pair",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "Proved; exact at h = 32, 64 for wall sets of size 1-4 and three layers; harness experiments/ns1003bn_master.py. Modulo 8 the Newton series stops at third order (section 93's Theorem 1 with named coefficients, checked at h = 64, 128)."
+ },
+ "M.product_formula_ties_2adic_content_to_archimedean_size": {
+  "area": "cyclotomic",
+  "expr": "sum_a log_2 |sigma_a(x)| = v(x) + log_2 m ;  |N(e_j(T))| &lt;= C(h, h/2)^h",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Sum over the Galois orbit; m is the odd part of the norm. So the 2-adic content is the total archimedean size over the orbit minus an odd part. m = 1 exactly for d &lt;= 4 (2 sqrt2 per embedding) and m &gt; 1 for the prize family and every section, supported on primes congruent to +-1 mod 2h -- which is where the residue (E4) lives. The size bound is the one structural exclusion of the named prime.",
+  "kind": "EQUATION",
+  "payoff": "Locates (E4) precisely: it is the odd part m, invisible to the 2-adic ladder, and the only structural handle on it is size -- which is already exhausted by conductor 64.",
+  "provenance": [
+   {
+    "commit": "8a679752",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "commit": "78906640",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "m": {
+    "range": "odd positive integers",
+    "role": "odd part of the norm"
+   },
+   "sigma_a": {
+    "range": "(Z/2h)^*",
+    "role": "the Galois embeddings"
+   },
+   "v": {
+    "range": "non-negative integers",
+    "role": "p-adic valuation, v(2) = h"
+   }
+  },
+  "verified_how": "The product formula is machine-checked along with the band = (4/h) trace identity; the size bound is proved and removes the named prime exactly at conductors &lt;= 32 (log_2 = 49.0 and 218.4 at h = 8, 16 against 254.857) and NOT from conductor 64 (933.2). Harnesses experiments/ns1003bm_three_numbers.py and ns1003bq_landing.py."
+ },
+ "M.the_one_equation_with_three_costs": {
+  "area": "cyclotomic",
+  "expr": "prod_s (A_s + c B_s) = sum_S c^{|S|} prod_{s in S} B_s prod_{s not in S} A_s",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Read three ways with three costs c. c = 2 on the SIGNS is the section flip and costs one octave (section 93's ladder is its truncation). c = 1 + i on the ANTIPODAL PAIRS is the radix-2 tower step and costs half an octave, giving the exact product form E_V = (1+iX)(1+i zeta^d X) prod [(1 + i zeta^{2s} X^2) + (1+i) zeta^s X]. Division by the wall factors gives the bounces.",
+  "kind": "IDENTITY",
+  "payoff": "One identity underlies both ladders the campaign runs -- the flip ladder and the tower ladder -- differing only in the cost, one octave against half an octave. That is why a flip and a fold are commensurable at all.",
+  "provenance": [
+   {
+    "commit": "59e35688",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E_V": "O.wall_pair",
+   "c": {
+    "range": "2 for a flip, 1+i for a tower step",
+    "role": "the cost of choosing B over A"
+   },
+   "e_j": "O.e_j",
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "primitive 2h-th root of unity"
+   }
+  },
+  "verified_how": "Exact; the tower reading's k = 0 term is i^{(j+1)/2}(1 + zeta^16) e_{j'}(V') exactly and carries the ground band digit 9 alone (remainder at v_8 &gt;= 11). Harness experiments/ns1003bi_equation.py. Recorded negative: the naive finite state on residues of the deleted point FAILS."
  },
  "M.tower_factorisation_of_a_wall_record": {
   "area": "cyclotomic",

@@ -516,6 +516,35 @@
   "status": "MEASURED",
   "verified_how": "measured over monomial pencils; the n=32 run landed at 480 against a predicted 471, validating the closed form for the true antipodal image 3280 = (3^8-1)/2"
  },
+ "K.coding.antipodal_wall_safety_is_a_perfect_sequence_statement": {
+  "concepts": [
+   "C.lucas",
+   "C.frobenius"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics",
+   "D.signal"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Names a literature the campaign can borrow from: if the rungs are autocorrelations of a binary pattern against explicit constants, perfect-sequence and difference-set theory is the right shelf, not cyclotomy.",
+  "provenance": [
+   {
+    "commit": "f1015a86",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "At the antipodal wall the first rung is a theorem in closed form: in Galois coordinates it says every Klein quadruple of odd positions carries an even number of flips, plus two global parities. The pair records are Galois translates, so every rung is a correlation -- safety at the antipodal wall is a statement of perfect-sequence type.",
+  "states": "M.displacement_calculus",
+  "status": "PROVED",
+  "verified_how": "Proved for all h via the group-ring form and Lucas with 5^{h/8} = 1 + h/2; kernel verified to conductor 512; the Galois-translate law for pair records proved and checked. The D1 solution set is exactly those patterns (2^108 at conductor 256)."
+ },
  "K.coding.archimedean_rigidity_from_a_2adic_sieve": {
   "concepts": [
    "C.gap_equalization",
@@ -5753,6 +5782,44 @@
   "status": "PROVED",
   "verified_how": "[L] three families identified with their dates and their motivations as stated by their authors"
  },
+ "K.coding.the_full_vector_ladder_census_closes_to_conductor_128": {
+  "concepts": [
+   "C.lucas"
+  ],
+  "domains": [
+   "D.coding",
+   "D.complexity",
+   "D.combinatorics"
+  ],
+  "evidence": [
+   {
+    "harness": "experiments/ns1003bt_ladder_census.py, with CryptoMiniSat on the t-form",
+    "null": "some (wall set, layer, section) triple has a record divisible by 8, which would open the way to a vanishing record",
+    "scale": "conductors 64 and 128: 464 + 1952 pair cases and 13020 + 117180 three-wall cases; conductor 256: 7920 D0, 76 D1 and four quadratic cases at the middle layer",
+    "verdict": "NO record 0 mod 8 at 64 or 128; at 256 the pairs (16,63) and (48,63) are UNSAT by affine combinations alone and the antipodal (64,63) is SAT with at least 20000 depth-3 sections of finite valuation 384..406, none zero",
+    "what": "exhaustive rung-by-rung decision of whether any section's record is 0 mod 8, over all wall pairs and three-wall sets and all interior layers"
+   }
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.safety",
+  "payoff": "This is the census the later sections are trying to replace with a mechanism: it is what makes the finite terminal of section 73 checkable, and its residue at conductor 256 is the antipodal middle layer.",
+  "provenance": [
+   {
+    "commit": "62e39c92",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "On the full coefficient vector the ladder has three rungs, each a statement about all 2^{h-2} sections at once: parity of the ground, one F_2-membership test, and an explicit quadratic map. Every wall pair and every three-wall set, every interior layer, every section closes at conductors 64 and 128 -- no record is 0 mod 8.",
+  "states": "M.displacement_calculus",
+  "status": "MEASURED",
+  "verified_how": "Exhaustive at conductors 64 and 128; partial at 256 with the three-wall depth-1 pass completed in the amendment b46cda15 (all 1566 even-parity cases)."
+ },
  "K.coding.the_gap_condition_has_a_published_name": {
   "concepts": [
    "C.pte"
@@ -7428,6 +7495,50 @@
   "status": "PROVED",
   "verified_how": "all three read at source and tabulated side by side in _tables/TABLE_1_deficit.txt"
  },
+ "K.coding.three_regimes_and_why_the_window_is_open": {
+  "concepts": [
+   "C.ultrametric",
+   "C.large_values"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic",
+   "D.signal"
+  ],
+  "edges": [
+   {
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "20484b1c",
+      "date": "2026-09-09",
+      "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+     }
+    ],
+    "to": "K.method.f2_turns_every_tie_into_a_census",
+    "verified_how": "Two statements of one diagnosis, a day and twenty-eight sections apart, neither citing the other: section 97 says the uncertainty principle is open for smooth domains BECAUSE the residue field is F_2; section 125 says a valuation tie can only be broken by a parity BECAUSE the residue field is F_2. THE_STORY_FOR_A_NEWCOMER states the same mechanism as total ramification a day earlier still. Filed as kin, not as support, since neither is derived from the other."
+   }
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.safety",
+  "payoff": "Third independent statement of one diagnosis: the residue field being F_2 is why the window is open. Section 97 says it of the uncertainty principle, THE_STORY_FOR_A_NEWCOMER of total ramification, section 125 of why every corner tie becomes a parity count.",
+  "provenance": [
+   {
+    "commit": "20484b1c",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Johnson is what section-independent energy can certify, so it is blind to sections and to the safety condition; Elias is the archimedean bulk, where the lower half is proved. The open window is the 2-adic fine structure of the antipodal imbalance -- an uncertainty principle at prime-power order, open for smooth domains because the residue field is F_2.",
+  "states": "M.product_formula_ties_2adic_content_to_archimedean_size",
+  "status": "DERIV",
+  "verified_how": "A reading, filed as such. It places each of the campaign's three instruments against what it can see, and names the depth ladder as what supplies the missing digits -- cancellation by at most two octaves and one digit."
+ },
  "K.coding.three_statements_are_one_equation": {
   "concepts": [
    "C.naming_guard",
@@ -7843,6 +7954,44 @@
   "statement": "Because the certificate map is an isometry and both metrics are ultrametric, covering numbers are exact partitions -- so safety and attack stop being two proofs. Two-sidedness collapses into one ball count.",
   "status": "PROVED",
   "verified_how": "[P] R499, with the isometry's three exceptions enumerated rather than waved at"
+ },
+ "K.coding.uncertified_is_not_a_collision": {
+  "concepts": [
+   "C.fold",
+   "C.frobenius"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "evidence": [
+   {
+    "harness": "experiments/ns1003bs_uncertified.py",
+    "null": "a family failing the band test could be failing because a record vanishes -- a genuine collision",
+    "scale": "conductor 256: depth-4 family 40/40 sections pass; depth-5 families d = 32, 96 fail for 15-21 of 40; the antipodal depth-6 family fails for 21/40",
+    "verdict": "NO collision anywhere -- every record keeps a finite valuation in 190..206, the same range as the safe family's; a collision would need about 3h/2 further digits to cancel and none is known",
+    "what": "band test outcome versus actual record valuation, on the deep families at conductor 256"
+   }
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.safety",
+  "payoff": "Separates two things the campaign had been reading as one: the certificate's silence is a limit of the instrument, not evidence of a vanishing record. Section 86's no-list is a no-list of certificates, not of safety.",
+  "provenance": [
+   {
+    "commit": "5c2681e7",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The fold of the tree is FRI's own fold, x -&gt; x^2 with the trace summing over the fibre, so depth is the number of FRI folds a configuration survives before becoming crystalline. Past depth 4 what fails is the three-digit band test, not the safety condition: every record still keeps a finite valuation in the same range as the certified family's.",
+  "states": "M.band_law_and_the_two_speeds",
+  "status": "MEASURED",
+  "verified_how": "Measured at conductor 256 across depth-4, -5 and -6 families, 40 sections each."
  },
  "K.coding.unique_decodability_is_three_classical_facts": {
   "concepts": [
