@@ -43,6 +43,20 @@
    "D.combinatorics",
    "D.coding"
   ],
+  "edges": [
+   {
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "4259fa62",
+      "date": "2026-09-07",
+      "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+     }
+    ],
+    "to": "K.combinatorics.safety_is_chebotarev_at_prime_power_order",
+    "verified_how": "Section 50 (2026-09-07) is the EARLIEST of four independent statements of one diagnosis, and the most precise: Frenkel's p-adic proof of Chebotarev is the campaign's own ladder, and it fails at 2-power order because the residue field is F_2. Section 97 restates it of the uncertainty principle on 2026-09-09, THE_STORY_FOR_A_NEWCOMER as total ramification on 2026-09-10, and section 125 as a tie broken only by parity the same day. None cites another. Kin, not support: no one of them is derived from any other."
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -301,6 +315,71 @@
   "status": "PROVED",
   "verified_how": "426-J's valuation count"
  },
+ "K.padic.the_antipodal_coset_is_why_the_rigid_family_is_worst": {
+  "concepts": [
+   "C.ultrametric",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.padic",
+   "D.combinatorics"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Explains, rather than observes, why the antipodal wall is the hard case everywhere in the campaign: it is the unique two-point fold whose depth-1 threshold is not immediate.",
+  "provenance": [
+   {
+    "commit": "6f42006f",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Depth at least 1 is a property of the fold alone, and for a fold missing two points every term of the complement expansion has known 2-adic order, so a leading-term argument closes with the only ties cancelling by parity. The antipodal coset is the UNIQUE pair whose threshold is v_2(j+1) at least 2 -- which is why the rigid family is the worst case throughout the campaign.",
+  "states": "M.depth_theorem_term_valuations",
+  "status": "PROVED",
+  "verified_how": "Exhaustive to h = 64, sampled at 128; harness experiments/ns1003al_two_point_law.py. Section 67 supplies the complement expansion and the fold-only criterion it rests on."
+ },
+ "K.padic.the_depth_saturates_at_two": {
+  "concepts": [
+   "C.fold",
+   "C.quadrature_tower"
+  ],
+  "domains": [
+   "D.padic",
+   "D.coding"
+  ],
+  "evidence": [
+   {
+    "harness": "the section's own measurement, later re-derived through the band certificate",
+    "null": "section 57's reading that the depth grows without bound",
+    "scale": "h = 4 to 512, with the two halves of the split measured separately at h = 8 to 64",
+    "verdict": "M = 2, 8, 24, 64, 154, 314, 634, 1274 -- the recurrence's second branch wins from h = 64, giving 5h/2 - 6, which is 0 mod 4 and not 0 mod 8, so depth saturates at 2 and the unbounded reading is FALSE",
+    "what": "the maximal record valuation of the rigid fold at the middle layer, along the conductor tower"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.escape_depth",
+  "payoff": "Turns the safety half from a search for a vanishing record into a bounded-depth theorem: a uniform valuation bound proves it outright, and this says the bound is 2.",
+  "provenance": [
+   {
+    "commit": "e9dc2aa4",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "For the worst family at the middle layer the maximal valuation obeys M(h) = min(h/2 + 2M(h/2), 5h/2 - 6), so from conductor 64 on it is 5h/2 - 6 -- divisible by 4 and not by 8. The depth therefore SATURATES at 2, and the earlier reading of unbounded depth is refuted.",
+  "states": "M.exact_growth_law_depth_saturates",
+  "status": "MEASURED",
+  "verified_how": "Exact measurement along the tower plus the self-similar split; the growth law is what later sections call the Q-law and try to promote to a theorem."
+ },
  "K.padic.the_domain_is_invisible_for_three_quarters_of_an_octave": {
   "concepts": [
    "C.lucas",
@@ -368,6 +447,35 @@
   "states": "M.band_law_and_the_two_speeds",
   "status": "MEASURED",
   "verified_how": "Measured at every odd multiplier and level tested; the recursive horizon is an exact Merkle sum over paths of q-binomials, parametric in form but not a shortcut."
+ },
+ "K.padic.the_frobenius_tower_moves_a_layer_to_a_conductor": {
+  "concepts": [
+   "C.frobenius",
+   "C.lucas",
+   "C.quadrature_tower"
+  ],
+  "domains": [
+   "D.padic",
+   "D.combinatorics"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.ladder",
+  "payoff": "Trades depth for conductor: a hard statement about the second layer at one conductor becomes a statement about the first layer at the next, which is the self-similarity every later section uses.",
+  "provenance": [
+   {
+    "commit": "dd35c339",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Squaring relates the conductors exactly, so the r-th 2-adic layer at conductor n is the wrapping data of the same integer set at conductor 2^{r-1} n -- a layer becomes a conductor. With the Lucas digit formula this gives a shallow valuation law, the valuation being the least digit index where a submask count is odd, proved and with no failures on 40 000 pairs.",
+  "states": "M.tie_free_coordinates",
+  "status": "PROVED",
+  "verified_how": "The identity is exact; the shallow valuation law is proved with 0 failures on 40 000 pairs, and the deep-regime law holds unless there is a tie. The mod-4 criterion is stated with no cyclotomic arithmetic at all, purely in the group algebra over F_2."
  },
  "K.padic.the_ground_component_law_broke_where_its_own_rule_predicted": {
   "concepts": [
@@ -501,6 +609,48 @@
   "states": "M.tie_free_coordinates",
   "status": "PROVED",
   "verified_how": "Exact on 20 496 pair-free records at n = 16 and 3 441 arbitrary-set records at n = 16, 32, 64; harness experiments/ns1003aw_tie_free.py."
+ },
+ "K.padic.two_depth_conjectures_died_one_after_the_other": {
+  "concepts": [
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.padic",
+   "D.combinatorics"
+  ],
+  "evidence": [
+   {
+    "harness": "experiments/ns1003am_depth2_locus.py, ns1003an_divided_difference.py",
+    "null": "successively: no fold reaches depth 2 (the first conjecture); only two-point folds do (the corrected second)",
+    "scale": "two- and three-point folds at h = 16 to 128; four-point folds by the same exact test",
+    "verdict": "BOTH false -- two-point folds with 16 dividing the difference reach depth 2 at the middle layer (valuations 138, 266, 282 verified exactly), and four-point folds of shape {0,c,2c,c+h/2} reach it on layer h/2 - 2; three-point folds never do",
+    "what": "which folds and layers carry a section of depth 2, decided exactly by Gaussian elimination for every section at once"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "6604ddf7",
+  "object": "O.escape_depth",
+  "payoff": "Two refutations one section apart, both of the campaign's own conjectures, both found by pushing the exact test one family further. The pattern is the same as the drop-out claim's: a locus conjecture read off the smallest cases.",
+  "provenance": [
+   {
+    "commit": "eb9eeb64",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "commit": "6604ddf7",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "statement": "Two successive conjectures about where depth 2 can occur were each refuted by exact computation within a section of being stated: the first by two-point folds with 16 dividing the difference, at the middle layer only; the corrected second by four-point folds of one shape reaching depth 2 on a layer two below the middle. The depth-at-most-2 statement itself stands.",
+  "states": "M.depth_theorem_term_valuations",
+  "status": "MEASURED",
+  "verified_how": "Each retracted in place in the section that refuted it, with the witnessing valuations computed exactly. Every depth-2 value seen lies in the band [2h, 5h/2 - 6], so the depth-at-most-2 statement is untouched."
  },
  "K.padic.two_dual_trees_under_the_kummer_pairing": {
   "concepts": [

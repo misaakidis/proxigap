@@ -695,6 +695,17 @@ the fold is the radix-2 NTT butterfly;  p_r(S) = indicator-hat(r)
 - `c1f5f4a5` notes/PRIZE_PROOF_ROUND376_20260819.md
 - `6a8ac017` GEOMETRIC_PRIZE.md
 
+### `M.butterfly_split_by_parity`
+
+```
+E_T(X) = E_S(X) . E_U(zeta X),   S = T_even/2,  U = (T_odd - 1)/2;   T fold-injective at n  &lt;=&gt;  S AND U fold-injective at n/2
+```
+- IDENTITY, PROVED
+- holds when: Split T by PARITY of the exponent rather than by folding. Since zeta^{2t} = xi^t and zeta^{2t+1} = zeta xi^t, this is the Cooley-Tukey butterfly at the level of record polynomials. The equivalence holds because two evens differ by n/2 iff their halves differ by n/4, likewise two odds, and an even and an odd differ by an odd number and so never by n/2.
+- regimes: G.smooth
+- verified: Exact and proved, with the fold-injectivity equivalence proved from the parity argument. The point recorded alongside it: the campaign's earlier descent T -&gt; 2T does NOT preserve fold-injectivity, which is exactly why an induction built on that descent never closed.
+- `2e398725` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.ca_fails_by_degree_count`
 
 ```
@@ -2094,6 +2105,17 @@ exact completeness FAILS on 248 of 544 states, on both strata -- the sufficient 
 - regimes: G.smooth
 - verified: [M] 248/544, measured on both strata
 - `c426586` SAFETY.md
+
+### `M.exact_growth_law_depth_saturates`
+
+```
+M(h) = min( h/2 + 2 M(h/2),  5h/2 - 6 ),  M(4) = 2;  so M(h) = 5h/2 - 6 for h &gt;= 64
+```
+- RECURRENCE, MEASURED
+- holds when: M(h) is the maximal record valuation of the worst family -- the rigid fold [0,h) minus {0, h/2} at the middle layer. Derived by splitting the record along Z[zeta] = Z[xi] + zeta Z[xi] and using the self-similarity T_h = 2 T_{h/2} union (2[0,h/2)+1). Since 5h/2 - 6 is congruent to 0 mod 4 and not mod 8, the DEPTH saturates at 2.
+- regimes: G.smooth
+- verified: Measured exactly: the odd half sits at h + 2^{v_2(j+1)+1} - 6 for every odd layer at h = 8 to 64, and the even half at h/2 + 2 M(h/2). The sequence is M = 2, 8, 24, 64, 154, 314, 634, 1274 at h = 4 to 512. Section 57's earlier reading of unbounded depth is refuted by it.
+- `e9dc2aa4` notes/PRIZE_PROOF_NS1003_20260907.md
 
 ### `M.exc_bound`
 
@@ -4625,6 +4647,17 @@ sum_{c odd mod 2h} |p_{2^a}(c)|^2 = (h/2)*D_a,   D_a = sum_u (m_a(u) - m_a(u + N
 - verified: verified at h = 8, 16, 32, 64 for every a (harness o026bq_general_rung.py)
 - `c426586` notes/PRIZE_PROOF_O026_20260902.md
 
+### `M.parseval_is_the_ramified_residue`
+
+```
+mean_c |sigma_c(x)|^2 = sum_i x_i^2 = x   (mod (1 - zeta));  so the Galois energy is ODD iff v_p(x) = 0
+```
+- IDENTITY, PROVED
+- holds when: Any x = sum_{i&lt;h} x_i z^i in Z[z]/(z^h+1) = Z[zeta_N]. The product x times its conjugate reaches z^0 only on the diagonal, so the mean of the squared absolute values over the Galois orbit is the sum of squares; mod 2 that is the sum of the coefficients, which is x modulo the ramified prime, whose residue field is F_2. The lemma is about ELEMENTS, not about records.
+- regimes: G.general, G.smooth
+- verified: Verified on 1200 random elements at N at most 64 and on all 95 204 cases of the exhaustive family. The record case recovers the binomial residue already banked as the Lucas criterion.
+- `14755c89` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.peeling`
 
 ```
@@ -5701,6 +5734,17 @@ v(R k) mod 8 not in {6, 7},  for odd kernel moves
 - derivations: 1 path(s), **1 independent**
   - [M.lucas_basis_theorem] via C.lucas_basis,C.lucas → [M.master_equation] via C.lucas_basis,C.transfer_channel → [M.three_level_emitter] via C.transfer_channel → [M.triple_run_reduction+M.depth6_dichotomy] via C.transfer_channel
 - `c426586` SAFETY.md
+
+### `M.spectral_gap_theorem_on_a_cyclic_2group`
+
+```
+fhat(i) = 0 =&gt; fhat(b i) = 0 for every odd b;  a gap of a consecutive nonzero frequencies forces period n / 2^{floor(log_2 a)}
+```
+- IDENTITY, PROVED
+- holds when: f : Z/n -&gt; Q with n = 2^m. The zero set of the transform is a union of 2-adic SHELLS, because sigma_b(fhat(i)) = fhat(b i) when f is rational. The period drops one further level, to n/2^{floor(log_2 a)+1}, when the window contains a multiple of 2^{floor(log_2 a)} of exact valuation. Five-line proof; equivalently Lam-Leung plus the fold.
+- regimes: G.general, G.smooth
+- verified: Proved in five lines; checked on all 65 536 zero-one functions at n = 16, every window, and samples at n = 32. Harness experiments/ns1003ai_gap_theorem.py. The campaign's earlier gap theorem is the special case of an indicator function in the top window.
+- `d0417d29` notes/PRIZE_PROOF_NS1003_20260907.md
 
 ### `M.spine_group_structure`
 

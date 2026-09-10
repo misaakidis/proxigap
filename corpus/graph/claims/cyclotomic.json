@@ -541,6 +541,36 @@
   "status": "PROVED",
   "verified_how": "Size bound proved; halved landings 10, 10, 8, 10 at h = 256..2048 for the prize family; the branch pairing (m, m + h/2) is shown to FAIL at leading order, so the cancellation is collective, not pairwise. Harness experiments/ns1003bq_landing.py. The note is explicit that the certificate fails only if the residual equals the trunk to three digits, which nothing forbids and nothing forces."
  },
+ "K.cyclotomic.the_butterfly_is_the_recursion_the_domain_provides": {
+  "concepts": [
+   "C.frobenius",
+   "C.fold",
+   "C.quadrature_tower"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.combinatorics",
+   "D.signal"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.domain",
+  "payoff": "Names the correct recursion and the reason the previous one failed, in one place -- and it is the single step whose iteration becomes the tower factorisation eighteen sections later.",
+  "provenance": [
+   {
+    "commit": "2e398725",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Splitting by parity rather than by folding gives the Cooley-Tukey butterfly on record polynomials, and fold-injectivity is preserved exactly: T is fold-injective at n iff both halves are at n/2. The campaign's earlier descent by doubling does NOT preserve it, which is why an induction built on that descent could never close.",
+  "states": "M.butterfly_split_by_parity",
+  "status": "PROVED",
+  "verified_how": "Both the identity and the fold-injectivity equivalence are proved; the parity argument is three lines. Diagnosis of the failed earlier induction recorded in the same section."
+ },
  "K.cyclotomic.the_corner_is_a_containment_and_self_similar": {
   "concepts": [
    "C.quadrature_tower",
@@ -598,6 +628,36 @@
   "states": "M.fold_forgets_the_section",
   "status": "PROVED",
   "verified_how": "Proved, with q-Legendre energies of the free modes and the resummation (1 - zeta^d) e_j(V) = e_j(V_0) - zeta^d e_j(V_d), both one-wall records units. Harness experiments/ns1003bf_waves.py. Recorded negative in the same section: the bounce expansion is exact but totally overlapping in Z[zeta_8], so it gives no digits."
+ },
+ "K.cyclotomic.the_galois_energy_and_the_ramified_residue_are_one": {
+  "concepts": [
+   "C.ultrametric_energy",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic",
+   "D.signal"
+  ],
+  "holds_in": [
+   "G.general",
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Explains why the campaign's archimedean and p-adic instruments keep returning the same information, and therefore why neither alone will decide the tie that blocks the corner.",
+  "provenance": [
+   {
+    "commit": "14755c89",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "For any element of the cyclotomic ring, the mean squared modulus over the Galois orbit equals the element modulo the ramified prime. So the Galois energy is odd exactly when the element is a unit there -- the archimedean energy and the 2-adic residue are one quantity read two ways, and the parity lemma is about elements, not about records.",
+  "states": "M.parseval_is_the_ramified_residue",
+  "status": "PROVED",
+  "verified_how": "Proved in two lines and verified on 1200 random elements at N at most 64 and on all 95 204 cases of the exhaustive family; run against every energy value the chain computes, and exhausted there."
  },
  "K.cyclotomic.the_galois_tree_is_a_merkle_tree": {
   "concepts": [
@@ -657,6 +717,36 @@
   "status": "PROVED",
   "verified_how": "Exact at 11 conductors over p = 2, 3, 5, 7, 11, 13; harnesses for the odd-prime-power face and the Frobenius tower at every prime were committed alongside."
  },
+ "K.cyclotomic.the_ntt_friendly_primes_lose_the_whole_fold_tower": {
+  "concepts": [
+   "C.frobenius",
+   "C.fold"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding",
+   "D.complexity"
+  ],
+  "holds_in": [
+   "G.general",
+   "G.prize"
+  ],
+  "object": "O.domain",
+  "payoff": "Says precisely how much the campaign loses by working over a finite field rather than in characteristic zero -- and that the primes engineered for fast transforms are the worst possible case, losing the entire tower. That is a fact about deployed systems, not only about this proof.",
+  "provenance": [
+   {
+    "commit": "99014d69",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Over a finite field the transform's zero set is closed under multiplication by p, and a gap closes every shell with 2^{s+e(p)} at most the gap, sharply, where e(p) is the level at which the powers of p contain the full principal congruence subgroup. e(p) is maximal exactly for p congruent to 1, -1 or n/2 - 1 mod n -- the NTT- and circle-friendly primes -- where no shell closes at any rung.",
+  "states": "M.spectral_gap_theorem_on_a_cyclic_2group",
+  "status": "PROVED",
+  "verified_how": "Proved and sharp; exhaustive at n = 16 over five fields and sampled at n = 32; harness experiments/ns1003aj_frobenius_shells.py. The finite field loses exactly e(p) - 1 levels of the fold tower."
+ },
  "K.cyclotomic.the_qi_trace_form_of_the_dropout_is_dead": {
   "concepts": [
    "C.fold"
@@ -693,6 +783,44 @@
   "states": "M.tie_free_coordinates",
   "status": "MEASURED",
   "verified_how": "Retracted in place one section after it was banked, by extending the same computation one conductor further. The replacement invariant carries a proved certificate and the mod-2 half is proved at every conductor, because the linear and quadratic layers are divided differences of x^{h/2} at the removed points with closed forms that never land on 4Z."
+ },
+ "K.cyclotomic.the_strengthened_safety_condition_is_false": {
+  "concepts": [
+   "C.fold",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "evidence": [
+   {
+    "harness": "the section's own exhaustive search",
+    "null": "no record is divisible by 4 -- the strengthened condition",
+    "scale": "exhaustive over the two-point defect family at n = 64",
+    "verdict": "FALSE: the rigid fold at the middle layer has a nonzero record with every coefficient divisible by 4; the same family's valuations run 2, 8, 24, ... which is the growth law section 58 then pins down",
+    "what": "whether any fold-injective set has a record divisible by 4"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "c01ad9ca",
+  "object": "O.safety",
+  "payoff": "Sets the ceiling the campaign then spends twenty sections establishing: the depth is at least 2, so the target is a bound of exactly 2 rather than of 1.",
+  "provenance": [
+   {
+    "commit": "c01ad9ca",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "statement": "The strengthened safety condition -- that no record is divisible by 4 -- is refuted by exhaustive search of the two-point defect family at conductor 64: the rigid fold at the middle layer has a nonzero record with every coefficient divisible by 4. The ground state itself is a q-binomial with valuation h - 2^{v_2 l}.",
+  "states": "M.exact_growth_law_depth_saturates",
+  "status": "MEASURED",
+  "verified_how": "Exhaustive at n = 64; the ground-state closed form and its valuation law are proved from the q-binomial theorem in the same section. The section's own further reading that the tower's depth is unbounded is itself refuted one section later by the growth law."
  },
  "K.cyclotomic.two_powers_only": {
   "concepts": [
@@ -745,6 +873,21 @@
    "D.cyclotomic",
    "D.padic",
    "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "generalizes",
+    "provenance": [
+     {
+      "commit": "ba0f6f08",
+      "date": "2026-09-10",
+      "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.cyclotomic.the_butterfly_is_the_recursion_the_domain_provides",
+    "verified_how": "Section 125's tower factorisation P_T = prod_i G_i(zeta^{2^i}X) is section 37's butterfly E_T(X) = E_S(X) E_U(zeta X) ITERATED to the bottom, with the extra content being the bookkeeping: the levels of [0,h) minus {0} are exactly full, one transversal per level, so removing d shortens exactly the level v_2(d) and the removed class 0 is the tower's bottom. Recorded because section 125 does not cite section 37 and the single step was already banked eighteen sections earlier."
+   }
   ],
   "holds_in": [
    "G.smooth"

@@ -38,6 +38,46 @@
   },
   "verified_how": "All exact, checked at h = 16..128; harness experiments/ns1003cc_atoms.py (45 s)."
  },
+ "M.butterfly_split_by_parity": {
+  "area": "cyclotomic",
+  "expr": "E_T(X) = E_S(X) . E_U(zeta X),   S = T_even/2,  U = (T_odd - 1)/2;   T fold-injective at n  &lt;=&gt;  S AND U fold-injective at n/2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Split T by PARITY of the exponent rather than by folding. Since zeta^{2t} = xi^t and zeta^{2t+1} = zeta xi^t, this is the Cooley-Tukey butterfly at the level of record polynomials. The equivalence holds because two evens differ by n/2 iff their halves differ by n/4, likewise two odds, and an even and an odd differ by an odd number and so never by n/2.",
+  "kind": "IDENTITY",
+  "payoff": "The recursion the smooth domain actually provides, as against the one the campaign had been trying to use. Iterating it is the tower factorisation of section 125, eighteen sections later.",
+  "provenance": [
+   {
+    "commit": "2e398725",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E_T": "O.wall_pair",
+   "S": {
+    "range": "subsets of Z/(n/2)",
+    "role": "the halved even part"
+   },
+   "U": {
+    "range": "subsets of Z/(n/2)",
+    "role": "the halved odd part"
+   },
+   "xi": {
+    "range": "mu_{n/2}",
+    "role": "zeta squared"
+   },
+   "zeta": {
+    "range": "mu_n",
+    "role": "primitive n-th root of unity"
+   }
+  },
+  "verified_how": "Exact and proved, with the fold-injectivity equivalence proved from the parity argument. The point recorded alongside it: the campaign's earlier descent T -&gt; 2T does NOT preserve fold-injectivity, which is exactly why an induction built on that descent never closed."
+ },
  "M.complement_identity_for_records": {
   "area": "cyclotomic",
   "expr": "e_j(T) = (-1)^j h_j(zeta^{T^c}),  since prod_{s &lt; 2h} (1 + zeta^s X) = 1 - X^{2h}",
@@ -365,6 +405,43 @@
   },
   "verified_how": "Proved; exact at h = 32, 64 for wall sets of size 1-4 and three layers; harness experiments/ns1003bn_master.py. Modulo 8 the Newton series stops at third order (section 93's Theorem 1 with named coefficients, checked at h = 64, 128)."
  },
+ "M.parseval_is_the_ramified_residue": {
+  "area": "cyclotomic",
+  "expr": "mean_c |sigma_c(x)|^2 = sum_i x_i^2 = x   (mod (1 - zeta));  so the Galois energy is ODD iff v_p(x) = 0",
+  "holds_in": [
+   "G.general",
+   "G.smooth"
+  ],
+  "holds_when": "Any x = sum_{i&lt;h} x_i z^i in Z[z]/(z^h+1) = Z[zeta_N]. The product x times its conjugate reaches z^0 only on the diagonal, so the mean of the squared absolute values over the Galois orbit is the sum of squares; mod 2 that is the sum of the coefficients, which is x modulo the ramified prime, whose residue field is F_2. The lemma is about ELEMENTS, not about records.",
+  "kind": "IDENTITY",
+  "payoff": "Identifies the archimedean energy and the 2-adic residue as ONE quantity read two ways, which is why the campaign's archimedean and p-adic instruments keep returning the same information -- and why neither alone can decide a tie.",
+  "provenance": [
+   {
+    "commit": "14755c89",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e_j": "O.e_j",
+   "sigma_c": {
+    "range": "(Z/N)^*",
+    "role": "the Galois embeddings"
+   },
+   "v_p": {
+    "range": "non-negative integers",
+    "role": "valuation at the ramified prime"
+   },
+   "x": {
+    "range": "Z[zeta_N]",
+    "role": "any element of the cyclotomic ring"
+   }
+  },
+  "verified_how": "Verified on 1200 random elements at N at most 64 and on all 95 204 cases of the exhaustive family. The record case recovers the binomial residue already banked as the Lucas criterion."
+ },
  "M.product_formula_ties_2adic_content_to_archimedean_size": {
   "area": "cyclotomic",
   "expr": "sum_a log_2 |sigma_a(x)| = v(x) + log_2 m ;  |N(e_j(T))| &lt;= C(h, h/2)^h",
@@ -406,6 +483,46 @@
    }
   },
   "verified_how": "The product formula is machine-checked along with the band = (4/h) trace identity; the size bound is proved and removes the named prime exactly at conductors &lt;= 32 (log_2 = 49.0 and 218.4 at h = 8, 16 against 254.857) and NOT from conductor 64 (933.2). Harnesses experiments/ns1003bm_three_numbers.py and ns1003bq_landing.py."
+ },
+ "M.spectral_gap_theorem_on_a_cyclic_2group": {
+  "area": "cyclotomic",
+  "expr": "fhat(i) = 0 =&gt; fhat(b i) = 0 for every odd b;  a gap of a consecutive nonzero frequencies forces period n / 2^{floor(log_2 a)}",
+  "holds_in": [
+   "G.general",
+   "G.smooth"
+  ],
+  "holds_when": "f : Z/n -&gt; Q with n = 2^m. The zero set of the transform is a union of 2-adic SHELLS, because sigma_b(fhat(i)) = fhat(b i) when f is rational. The period drops one further level, to n/2^{floor(log_2 a)+1}, when the window contains a multiple of 2^{floor(log_2 a)} of exact valuation. Five-line proof; equivalently Lam-Leung plus the fold.",
+  "kind": "IDENTITY",
+  "payoff": "The generalized structural fact behind the characteristic-zero safety half at every rung, and the statement whose failure at the named prime is exactly what section 66 then measures.",
+  "provenance": [
+   {
+    "commit": "d0417d29",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": {
+    "range": "1 <= a <= n",
+    "role": "the gap length"
+   },
+   "f": {
+    "range": "Q^{Z/n}",
+    "role": "a rational-valued function on the cyclic 2-group"
+   },
+   "fhat": {
+    "range": "Q(zeta)",
+    "role": "its transform"
+   },
+   "n": {
+    "range": "powers of 2",
+    "role": "the group order"
+   }
+  },
+  "verified_how": "Proved in five lines; checked on all 65 536 zero-one functions at n = 16, every window, and samples at n = 32. Harness experiments/ns1003ai_gap_theorem.py. The campaign's earlier gap theorem is the special case of an indicator function in the top window."
  },
  "M.the_one_equation_with_three_costs": {
   "area": "cyclotomic",

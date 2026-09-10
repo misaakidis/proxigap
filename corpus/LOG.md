@@ -3902,3 +3902,140 @@ then get conflated or re-proved — which is precisely what a provenance-carryin
 is for.
 
 `--lint`: 0 problems; closed 54 → 55.
+
+## Batch 61 — NS1003 §§66–71 and the chain proposal: the general theorem, and two conjectures dying in sequence
+
+**Span** `aecb517` → `99014d6` (16 commits, 8 substantive notes).
+Cursor `e73f926` → `99014d6`; 118/258 processed, 140 remaining.
+
+**§65 is the general theorem the campaign had been using in special cases.** For any
+rational `f` on a cyclic 2-group, the transform's zero set is a union of **2-adic
+shells** (`σ_b(f̂(i)) = f̂(bi)`), and a gap of `a` consecutive frequencies forces period
+`n/2^{⌊log₂a⌋}`. Five lines. The campaign's earlier gap theorem is the indicator-function
+case in the top window. Checked on all 65 536 zero-one functions at `n = 16`.
+
+**§66 turns that into a statement about deployed systems.** Over `𝔽_{p^f}` a gap closes
+every shell with `2^{s+e(p)} ≤ a`, sharply, and `e(p)` is maximal — *no shell closes at
+any rung* — exactly for `p ≡ 1, −1, n/2−1 (mod n)`: **the NTT- and circle-friendly
+primes lose the entire fold tower.** That is a fact about the primes STARK systems
+actually pick, not only about this proof.
+
+**§68 explains the antipodal wall instead of observing it.** Depth ≥ 1 is a fold
+property, the two-point complement expansion has every term's order known, and the
+antipodal coset is the **unique** pair with threshold `v₂(j+1) ≥ 2`. That is why the
+rigid family is the worst case everywhere in the campaign.
+
+**§§69–70 are two conjectures dying one section apart, both the campaign's own.**
+`(DR′)` falls to two-point folds with `16 | (a−b)` at the middle layer (valuations 138,
+266, 282 verified exactly); its corrected successor `(DR_2)` falls to four-point folds
+`{0,c,2c,c+h/2}` on layer `h/2−2`. Same pattern as the drop-out claim two batches
+later in reading order and two days earlier in time: a locus conjecture read off the
+smallest cases. Depth-at-most-2 itself is untouched, every value lying in `[2h, 5h/2−6]`.
+
+`--lint`: 0 problems; closed 55 → 56.
+
+## Batch 62 — NS1003 §§58–65: bounded depth, and the named prime as an ideal
+
+**Span** `d0417d2` → `e9dc2aa` (12 commits, 8 substantive notes).
+Cursor `99014d6` → `e9dc2aa`; **130/258 processed — halfway** — 128 remaining.
+
+**§58 is the result that changed the safety half's shape.** `M(h) = min(h/2 + 2M(h/2),
+5h/2 − 6)` with `M(4) = 2`, so from `h = 64` on it is `5h/2 − 6` — divisible by 4 and
+not by 8. **The depth saturates at 2**, and §57's reading of unbounded depth is refuted
+by it. `M = 2, 8, 24, 64, 154, 314, 634, 1274` at `h = 4…512`. From here the target
+stops being "search for a vanishing record" and becomes "prove this recurrence": a
+uniform valuation bound proves safety outright.
+
+**§59 identifies the named-prime object.** The count is not a generic covolume-`p`
+sublattice — the determinant forces a half-system of roots of unity, so the lattice is
+**exactly the prime ideal `(p, ζ−g)`** of `ℤ[ζ_{2h}]`. The deployed prime has 2-adicity
+32, so the conductor divides `p−1`, `p` splits completely, and the Galois group permutes
+the primes simply transitively. That identification is what makes the certified-radius
+route possible at all.
+
+**§63–64 replace a census with linear algebra, for the first time in the campaign.**
+Mod 4 the flip ladder is linear, so the depth-2 sections are the *kernel* of an
+`𝔽_2`-linear map — codimension `h/8 + 2` for the rigid family — and §64 shows the
+**shallow term alone** carries every kernel law, proving two of them by parity of
+periods in `𝔽_2[ℤ/h]`.
+
+**Boundary note.** This batch reaches `1239913`/`c4df75b`, the 2026-09-08 literature
+review and its nine corpus entries — the newest commits the corpus had *already*
+cited. From here down, the backfill runs into territory the previous sweep sampled
+rather than swept, so absence below this point means unsearched, not absent.
+
+`--lint`: 0 problems.
+
+## Batch 63 — NS1003 §§46–57: the diagnosis, dated to its earliest statement
+
+**Span** `c01ad9c` → `fcba35d` (13 commits, 8 substantive notes).
+Cursor `e9dc2aa` → `fcba35d`; 143/258 processed, 115 remaining.
+
+**§50 is the earliest statement of the campaign's central diagnosis, and the most
+precise.** The safety condition *is* Chebotarev at prime-power order; Chebotarev is
+Tao's additive uncertainty principle, false for combs at 2-power order and restored on
+the fold-injective locus; and **Frenkel's p-adic proof is this campaign's own ladder
+verbatim, failing at 2-power order because the residue field is `𝔽_2`.** Dated
+2026-09-07 — three days before §125 says the same thing about a tie. Linked `kin` to the
+other three statements, so the corpus now dates the diagnosis to its origin rather than
+to its most recent restatement.
+
+**§47 identifies two of the campaign's instruments as one.** For any element of the
+ring, `mean_c|σ_c(x)|² = x (mod 𝔭)` — the Galois energy is odd exactly when the element
+is a unit at the ramified prime. The archimedean energy and the 2-adic residue are one
+quantity read two ways, which is why the two instruments keep returning the same
+information and why neither alone will break a tie.
+
+**§46 fences a whole class of routes before any effort went into them.** The prize's
+quantity is an *equality* — a maximum of a probability over affine spaces,
+information-theoretic, against an unbounded prover — so it cannot rest on hash-style
+hardness, and the lattice regime is inverted relative to that literature.
+
+**§54 trades depth for conductor**: the `r`-th 2-adic layer at conductor `n` is the
+wrapping data of the same integer set at conductor `2^{r−1}n`. A layer becomes a
+conductor. That is the self-similarity every later section uses.
+
+**§57 sets the ceiling.** Exhaustive search at `n = 64` refutes the strengthened
+condition: the rigid fold's middle-layer record is nonzero with every coefficient
+divisible by 4. So the target is a depth bound of exactly 2, not 1 — which §58 then
+supplies. (§57's own further reading, that the depth is unbounded, dies one section
+later.)
+
+`--lint`: 0 problems; closed 56 → 57.
+
+## Batch 64 — NS1003 §§34–45: the recursion the domain actually provides
+
+**Span** `b77d25c` → `d118bed` (15 commits, 8 substantive notes).
+Cursor `fcba35d` → `d118bed`; 158/258 processed, 100 remaining.
+
+**§37 is the structural find, and it dates §125's tower.** Splitting by **parity**
+rather than by folding gives `E_T(X) = E_S(X)·E_U(ζX)` — Cooley–Tukey on record
+polynomials — and fold-injectivity is preserved *exactly*: `T` is fold-injective at `n`
+iff both halves are at `n/2`. The section also diagnoses the failure it replaces: the
+campaign's earlier descent `T ↦ 2T` does **not** preserve fold-injectivity, which is
+why an induction built on it never closed.
+
+**Linked `generalizes`:** §125's tower factorisation *is* this butterfly iterated to
+the bottom. §125 does not cite §37. The new content in §125 is the bookkeeping — the
+levels of `[0,h)∖{0}` are exactly full, one transversal per level, so removing `d`
+shortens exactly level `v₂(d)` and the removed `0` is the tower's bottom — but the
+single step was banked eighteen sections earlier. Recorded so the corpus reports one
+mechanism with a later refinement, not two independent discoveries.
+
+**§§34–35 close the gap question as count-free.** A gap has four equivalent forms —
+Wronskian critical point closing Riemann–Hurwitz on the nose, Prony sparsity, Hankel
+rank drop, rank-`g` recurrence — and **none of them counts anything**; no gap can occur
+at index 1 or 2. That is why the campaign's counting instruments were the wrong ones
+here, and why the keystone was restated as block rigidity.
+
+**§40 makes the residue finite.** The fourth moment of the first power sum *is* the
+antipodally signed additive energy, so an exact zero of `e_4` has mass ≤ 57. A vanishing
+record becomes a bound on the set's **mass** — the archimedean half of the pair §47
+later shows is one quantity.
+
+**§45 fences field descent with a reason.** Schmidt's theorem needs `α·ᾱ ∈ ℤ`,
+equivalently `|σ_c(α)|` constant over embeddings — an archimedean flatness the record
+system does not supply. Stated intrinsically, so it is clear what would have to be
+proved for the technique to apply.
+
+`--lint`: 0 problems.

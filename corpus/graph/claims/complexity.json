@@ -64,6 +64,34 @@
   "status": "PROVED",
   "verified_how": "99, cited from the literature as a fourth barrier class"
  },
+ "K.complexity.the_currency_is_a_count_with_a_threshold": {
+  "concepts": [
+   "C.large_values"
+  ],
+  "domains": [
+   "D.complexity",
+   "D.lattice",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.eps_mca",
+  "payoff": "Fences an entire class of routes -- importing hardness assumptions from the hash literature -- as category errors about what the prize's quantity is, and does so before any effort was spent on them.",
+  "provenance": [
+   {
+    "commit": "fcba35d4",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The prize's quantity is an equality, not a hardness: a maximum of a probability over affine spaces, information-theoretic, feeding soundness proved against an unbounded prover. Computational assumptions enter the deployed system only later, at the commitment layer, and the lattice regime is inverted relative to the hash literature -- so the prize cannot rest on hash-style safety.",
+  "states": "M.parseval_is_the_ramified_residue",
+  "status": "DERIV",
+  "verified_how": "Three separate reasons given, and the complementary point recorded: the campaign does not need a no-collisions statement either. The group structure of the units modulo a 2-power leaves no third mechanism beyond the two the campaign already runs."
+ },
  "K.complexity.the_proof_must_be_an_enumeration": {
   "concepts": [
    "C.enumeration_is_forced",

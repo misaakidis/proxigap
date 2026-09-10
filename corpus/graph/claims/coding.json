@@ -5815,6 +5815,40 @@
   "status": "PROVED",
   "verified_how": "[L] three families identified with their dates and their motivations as stated by their authors"
  },
+ "K.coding.the_fourth_moment_bounds_the_mass_of_a_vanishing_record": {
+  "concepts": [
+   "C.large_values",
+   "C.ultrametric_energy"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics",
+   "D.signal"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "Converts a vanishing record into a bound on the set's MASS, which is what makes the remaining problem finite -- and it is the archimedean half of the pair of instruments section 47 later shows are one quantity.",
+  "provenance": [
+   {
+    "commit": "45fe8514",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "commit": "63004461",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The fourth moment of the first power sum is exactly the antipodally signed additive energy of the set, so the engine that closed the third layer runs at the fourth once Parseval is replaced by that moment. An exact zero of the fourth record therefore has mass at most 57, and the mass bound generalises to every layer.",
+  "states": "M.parseval_is_the_ramified_residue",
+  "status": "PROVED",
+  "verified_how": "The moment identity is exact; the bound follows by summing a pointwise inequality over the odd embeddings with the second and fourth power sums controlled by class counts. The third layer is closed unconditionally for every conductor and every pair-free set of mass at least 3, so the open range starts at the fourth layer."
+ },
  "K.coding.the_full_vector_ladder_census_closes_to_conductor_128": {
   "concepts": [
    "C.lucas"

@@ -410,6 +410,33 @@
   "status": "PROVED",
   "verified_how": "the kernel computation"
  },
+ "K.lattice.field_descent_needs_a_hypothesis_the_system_cannot_give": {
+  "concepts": [
+   "C.ultrametric_energy"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.cyclotomic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "Fences a named external technique with a reason rather than a failed attempt, and states exactly what would have to be established for it to apply -- constancy of the archimedean profile.",
+  "provenance": [
+   {
+    "commit": "b77d25c9",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Schmidt's field descent needs an element whose product with its conjugate is a rational integer -- equivalently whose absolute value is CONSTANT over all embeddings. That is an archimedean flatness hypothesis the record system does not supply, so field descent does not transfer; what does survive is that the parity of the Galois energy kills one mass.",
+  "states": "M.parseval_is_the_ramified_residue",
+  "status": "DERIV",
+  "verified_how": "The hypothesis is characterised intrinsically: the product with the conjugate is conjugation-fixed and its embeddings are the squared absolute values, so an algebraic integer whose conjugates all coincide is rational. The campaign's records have no such flatness. The companion literature note records that a hash on literally this ring exists but proves the opposite direction."
+ },
  "K.lattice.norm_route_saturated": {
   "concepts": [
    "C.canonical_embedding"
@@ -734,6 +761,34 @@
   "states": "M.product_formula_ties_2adic_content_to_archimedean_size",
   "status": "PROVED",
   "verified_how": "Exact enumeration, 18 899 s, returning NONE at radius 14 on I = [0,83); the odd-complement family (3^83 - 1)/4 computed exactly; coverage exhaustive at z = 46, 48. Harness experiments/ns1003ao_plotkin_closure.py with --certify 14 83. A later run at dimension 84 and radius 13.5 (24 918 s) widens the margin to 2^127.55."
+ },
+ "K.lattice.the_named_prime_count_is_an_ideal_lattice": {
+  "concepts": [
+   "C.frobenius"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.N_0",
+  "payoff": "Converts a generic lattice-counting problem into a question about one prime ideal of a cyclotomic field, which is why an effective radius certificate on 82 coordinates could then bound it.",
+  "provenance": [
+   {
+    "commit": "de8afa94",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The named-prime count is not a generic covolume-p sublattice but an IDEAL lattice: the determinant forces the coefficients to be a half-system of roots of unity, so the lattice is exactly the prime ideal (p, zeta - g) of Z[zeta_2h]. Since the conductor divides p - 1 -- the deployed prime has 2-adicity 32 -- p splits completely and the Galois group permutes the primes simply transitively.",
+  "states": "M.product_formula_ties_2adic_content_to_archimedean_size",
+  "status": "PROVED",
+  "verified_how": "Proved: the determinant condition forces the half-system, the coordinate map carries the ternary box onto itself, and the lattice is identified with the prime ideal of norm p. The identification is what makes the Galois-transitivity argument and the certified-radius route available at all."
  },
  "K.lattice.the_sis_regime_is_inverted": {
   "concepts": [
