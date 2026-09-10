@@ -293,6 +293,82 @@
   },
   "verified_how": "Proved in the note; checked exactly at h = 16, 32 for d in {1,2,3,4,h/2,h/2+2} and random sections, harness experiments/ns1003ch_merkle.py."
  },
+ "M.master_equation_for_every_record": {
+  "area": "cyclotomic",
+  "expr": "e_j(T) = (-1)^j sum_{F subset F_0} 2^{|F|} zeta^{sum F} Delta_{W_0 union F}[x^{|W_0|-2} Lambda_j],   Lambda_j(x) = sum_{t &lt;= j} (-1)^t zeta^{C(t,2)} [h;t]_zeta x^{j+1-t}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every record of every section (walls W_0, flipped set F_0) at every layer j. Lambda_j is the truncated q-binomial theorem reversed -- the upper half of prod_{s&lt;h}(x - zeta^s) -- and Delta is the Newton divided difference. Proved in three steps: a flip is a wall of weight -2 lowering the layer, walls are divided differences by Lagrange, and the layer shift is annihilated by the divided difference.",
+  "kind": "IDENTITY",
+  "payoff": "ONE polynomial generates every record of every section at every layer, so the section cube is a divided-difference table and the safety condition for a family becomes: the relative trace to Q(zeta_8) of a three-term Newton series is nonzero for every flip set.",
+  "provenance": [
+   {
+    "commit": "b76725ce",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Delta": {
+    "range": "Z[zeta]",
+    "role": "Newton divided difference at the wall nodes"
+   },
+   "F_0": "O.sign_word",
+   "Lambda_j": {
+    "range": "Z[zeta][x]",
+    "role": "the truncated reversed q-binomial polynomial"
+   },
+   "T": "O.wall_pair",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "Proved; exact at h = 32, 64 for wall sets of size 1-4 and three layers; harness experiments/ns1003bn_master.py. Modulo 8 the Newton series stops at third order (section 93's Theorem 1 with named coefficients, checked at h = 64, 128)."
+ },
+ "M.product_formula_ties_2adic_content_to_archimedean_size": {
+  "area": "cyclotomic",
+  "expr": "sum_a log_2 |sigma_a(x)| = v(x) + log_2 m ;  |N(e_j(T))| &lt;= C(h, h/2)^h",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Sum over the Galois orbit; m is the odd part of the norm. So the 2-adic content is the total archimedean size over the orbit minus an odd part. m = 1 exactly for d &lt;= 4 (2 sqrt2 per embedding) and m &gt; 1 for the prize family and every section, supported on primes congruent to +-1 mod 2h -- which is where the residue (E4) lives. The size bound is the one structural exclusion of the named prime.",
+  "kind": "EQUATION",
+  "payoff": "Locates (E4) precisely: it is the odd part m, invisible to the 2-adic ladder, and the only structural handle on it is size -- which is already exhausted by conductor 64.",
+  "provenance": [
+   {
+    "commit": "8a679752",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "commit": "78906640",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "m": {
+    "range": "odd positive integers",
+    "role": "odd part of the norm"
+   },
+   "sigma_a": {
+    "range": "(Z/2h)^*",
+    "role": "the Galois embeddings"
+   },
+   "v": {
+    "range": "non-negative integers",
+    "role": "p-adic valuation, v(2) = h"
+   }
+  },
+  "verified_how": "The product formula is machine-checked along with the band = (4/h) trace identity; the size bound is proved and removes the named prime exactly at conductors &lt;= 32 (log_2 = 49.0 and 218.4 at h = 8, 16 against 254.857) and NOT from conductor 64 (933.2). Harnesses experiments/ns1003bm_three_numbers.py and ns1003bq_landing.py."
+ },
  "M.tower_factorisation_of_a_wall_record": {
   "area": "cyclotomic",
   "expr": "P_T(X) = prod_{i=0}^{k-1} G_i(zeta^{2^i} X)",

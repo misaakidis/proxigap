@@ -3696,3 +3696,39 @@ result — but note its stated mechanism, *total ramification: one chain, residu
 before it was used.
 
 `--lint`: 0 problems.
+
+## Batch 55 — NS1003 §§98–105: the band certificate, and what it cannot see
+
+**Span** `5c2681e` → `44bf8d9` (8 commits, 8 substantive notes).
+Cursor `62e39c9` → `44bf8d9`; 43/258 processed, 215 remaining.
+
+**§100's master equation is the biggest single result in this stretch.** *One*
+polynomial generates every record of every section at every layer, as a weighted sum
+of Newton divided differences at the wall nodes with the flipped points entering as
+further nodes at successive octaves — proved in three steps. Mod 8 the Newton series
+stops at third order, so the safety condition for a family becomes a single trace
+test to `ℚ(ζ_8)`. The `2^{h−2}` sections are a divided-difference table.
+
+**§104 explains the fifth fold.** `band = 1 + 2v₂(d)` to depth 4; inside it two speeds
+run — the trunk two digits per fold, the residual one from the different floor — and
+they **cross** at depth 5. So the certificate's stopping point is a crossing, not a
+period, and the prize family sits four folds above an odd horizon: the deepest safe
+tree. Design rules for a safe crystalline Merkle tree over a smooth domain fall out.
+
+**§105 corrects a reading the campaign could easily have carried.** The fold of the
+tree *is* FRI's fold. Past depth 4 what fails is the three-digit band test, not
+safety: every record still has finite valuation in the same range as the certified
+family's. §86's no-list is a no-list of **certificates**, not of safety.
+
+**§103 + §99 locate `(E4)` exactly.** The product formula makes 2-adic content the
+total archimedean size over the Galois orbit minus an odd part `m`; `m = 1` for
+`d ≤ 4` and `m > 1` for the prize family, supported on primes `≡ ±1 mod 2h`. The band
+certificate is prime-blind, and the only structural exclusion is size — which already
+fails from conductor 64. Also fenced: the residual's branches cancel **collectively,
+not pairwise** — the natural first guess `(m, m+h/2)` fails at leading order.
+
+**§101's honest negative, kept**: the singles are spread over shells with cancellations
+among them, so the residual is real and safety for all `h` is *not* proved by the
+tower form. Recorded rather than smoothed over.
+
+`--lint`: 0 problems.

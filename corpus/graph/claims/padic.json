@@ -239,6 +239,44 @@
   "status": "PROVED",
   "verified_how": "Proved, precision exact at r = h/4, for two-, three- and four-wall sets; reproduces section 106's censuses set for set (12, 32, 80 pair cases and 54, 318, 1566 three-wall cases). Harness experiments/ns1003bv_crystal.py. For a wall pair the parity is the q-integer [j+1]_{zeta^d}, even exactly when 2^{v_2 d}(2^{v_2(j+1)} - 1) &gt;= h -- the pair's depth times the layer's depth against one octave."
  },
+ "K.padic.the_fifth_fold_is_a_crossing_not_a_period": {
+  "concepts": [
+   "C.fold",
+   "C.quadrature_tower"
+  ],
+  "domains": [
+   "D.padic",
+   "D.coding"
+  ],
+  "evidence": [
+   {
+    "harness": "experiments/ns1003br_depth.py",
+    "null": "the band could depend on the odd multiplier or on the level, or the two rates could be equal so that the stop at depth 5 would be a period rather than a crossing",
+    "scale": "every odd multiplier and every level tested, chains (odd 2^k) and (16 2^k), bands v = 7, 30, 92, 194, 394; residual floors 4, 6, 9, 10, 11, 12 at depths 1..6",
+    "verdict": "band = 1 + 2 v_2(d) to depth 4, independent of the odd multiplier; trunk two digits per fold, residual one, crossing at depth 5; from depth 6 the residual decides",
+    "what": "the band digit of a wall pair as a function of v_2(d) and of the level, and the separate advance rates of trunk and residual"
+   }
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Design rules for a safe crystalline Merkle tree over a smooth domain, and the reason the prize's own parameters sit exactly at the edge of what the band certificate can see.",
+  "provenance": [
+   {
+    "commit": "cb47c2d3",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The band of a wall pair depends only on v_2(d) and is 1 + 2 v_2(d) to depth 4. Two speeds run inside it -- the trunk advances two digits per fold, the residual one from the different floor -- so they cross at depth 5, which is why the certificate stops at the fifth fold: a crossing, not a period. The prize family is four folds above an odd horizon, the deepest safe tree.",
+  "states": "M.band_law_and_the_two_speeds",
+  "status": "MEASURED",
+  "verified_how": "Measured at every odd multiplier and level tested; the recursive horizon is an exact Merkle sum over paths of q-binomials, parametric in form but not a shortcut."
+ },
  "K.padic.two_dual_trees_under_the_kummer_pairing": {
   "concepts": [
    "C.ultrametric",

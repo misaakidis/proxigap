@@ -7911,6 +7911,44 @@
   "status": "PROVED",
   "verified_how": "[P] R499, with the isometry's three exceptions enumerated rather than waved at"
  },
+ "K.coding.uncertified_is_not_a_collision": {
+  "concepts": [
+   "C.fold",
+   "C.frobenius"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "evidence": [
+   {
+    "harness": "experiments/ns1003bs_uncertified.py",
+    "null": "a family failing the band test could be failing because a record vanishes -- a genuine collision",
+    "scale": "conductor 256: depth-4 family 40/40 sections pass; depth-5 families d = 32, 96 fail for 15-21 of 40; the antipodal depth-6 family fails for 21/40",
+    "verdict": "NO collision anywhere -- every record keeps a finite valuation in 190..206, the same range as the safe family's; a collision would need about 3h/2 further digits to cancel and none is known",
+    "what": "band test outcome versus actual record valuation, on the deep families at conductor 256"
+   }
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.safety",
+  "payoff": "Separates two things the campaign had been reading as one: the certificate's silence is a limit of the instrument, not evidence of a vanishing record. Section 86's no-list is a no-list of certificates, not of safety.",
+  "provenance": [
+   {
+    "commit": "5c2681e7",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The fold of the tree is FRI's own fold, x -&gt; x^2 with the trace summing over the fibre, so depth is the number of FRI folds a configuration survives before becoming crystalline. Past depth 4 what fails is the three-digit band test, not the safety condition: every record still keeps a finite valuation in the same range as the certified family's.",
+  "states": "M.band_law_and_the_two_speeds",
+  "status": "MEASURED",
+  "verified_how": "Measured at conductor 256 across depth-4, -5 and -6 families, 40 sections each."
+ },
  "K.coding.unique_decodability_is_three_classical_facts": {
   "concepts": [
    "C.ultrametric",

@@ -428,6 +428,18 @@ sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0
 - verified: the certificate has its own centre of gravity
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.band_law_and_the_two_speeds`
+
+```
+band(V_d) = 1 + 2 v_2(d)  for depth &lt;= 4;  band_{2h}(x) = (1/2) band_h(x + sigma x);  [h; h/2]_zeta = i sqrt2 (1 + O(p^{3h/4})),  v([h;h/2] - i sqrt2) = 5h/4
+```
+- EQUATION, MEASURED
+- holds when: sigma is the Galois conjugation zeta_{4h} -&gt; -zeta_{4h}, so x + sigma x is the centre of gravity of the Galois pair (that step is proved and exact). The band law itself is measured at every odd multiplier and every level tested. TWO SPEEDS: the trunk (the central q-binomial i sqrt2) advances two digits per fold and is exactly periodic in the half-octave, while the residual rises one digit per fold from the different floor 6 -- so they CROSS at depth 5.
+- regimes: G.smooth, G.prize
+- verified: Bands v = 7, 30, 92, 194, 394 on the chains (odd 2^k, 16 2^k); the chain of bands (1,16),(2,32),(4,64),(8,128),(16,256) is 1,3,5,7,9; the residual floor 4, 6, 9, 10, 11, 12 at depths 1..6; v([h;h/2] - i sqrt2) = 5h/4 exact at h = 16..128. Harnesses experiments/ns1003br_depth.py and ns1003bp_horizon.py.
+- `cb47c2d3` notes/PRIZE_PROOF_NS1003_20260907.md
+- `629d7417` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.base_constant_bracket` — **REFUTED**
 
 ```
@@ -3916,6 +3928,17 @@ c_m(E_2) = sum_{D < D', D + D' = m} c_D c_{D'}  +  C(c_{m/2}, 2)   mod 2   -- th
   - [M.lucas_basis_theorem] via C.lucas_basis,C.lucas
 - `c426586` SAFETY.md
 
+### `M.master_equation_for_every_record`
+
+```
+e_j(T) = (-1)^j sum_{F subset F_0} 2^{|F|} zeta^{sum F} Delta_{W_0 union F}[x^{|W_0|-2} Lambda_j],   Lambda_j(x) = sum_{t &lt;= j} (-1)^t zeta^{C(t,2)} [h;t]_zeta x^{j+1-t}
+```
+- IDENTITY, PROVED
+- holds when: Every record of every section (walls W_0, flipped set F_0) at every layer j. Lambda_j is the truncated q-binomial theorem reversed -- the upper half of prod_{s&lt;h}(x - zeta^s) -- and Delta is the Newton divided difference. Proved in three steps: a flip is a wall of weight -2 lowering the layer, walls are divided differences by Lagrange, and the layer shift is annihilated by the divided difference.
+- regimes: G.smooth
+- verified: Proved; exact at h = 32, 64 for wall sets of size 1-4 and three layers; harness experiments/ns1003bn_master.py. Modulo 8 the Newton series stops at third order (section 93's Theorem 1 with named coefficients, checked at h = 64, 128).
+- `b76725ce` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.master_split_equation`
 
 ```
@@ -4779,6 +4802,18 @@ V_A - V_B = sum_i (x_{b_i} - x_{a_i}) V_{A_{<i}} V_{B_{>i}},   with  v(x_b - x_a
 - regimes: G.smooth
 - verified: [P] R499, the classical telescope in product form
 - `9642137` notes/PRIZE_PROOF_ROUND499_20260825.md
+
+### `M.product_formula_ties_2adic_content_to_archimedean_size`
+
+```
+sum_a log_2 |sigma_a(x)| = v(x) + log_2 m ;  |N(e_j(T))| &lt;= C(h, h/2)^h
+```
+- EQUATION, PROVED
+- holds when: Sum over the Galois orbit; m is the odd part of the norm. So the 2-adic content is the total archimedean size over the orbit minus an odd part. m = 1 exactly for d &lt;= 4 (2 sqrt2 per embedding) and m &gt; 1 for the prize family and every section, supported on primes congruent to +-1 mod 2h -- which is where the residue (E4) lives. The size bound is the one structural exclusion of the named prime.
+- regimes: G.smooth
+- verified: The product formula is machine-checked along with the band = (4/h) trace identity; the size bound is proved and removes the named prime exactly at conductors &lt;= 32 (log_2 = 49.0 and 218.4 at h = 8, 16 against 254.857) and NOT from conductor 64 (933.2). Harnesses experiments/ns1003bm_three_numbers.py and ns1003bq_landing.py.
+- `8a679752` notes/PRIZE_PROOF_NS1003_20260907.md
+- `78906640` notes/PRIZE_PROOF_NS1003_20260907.md
 
 ### `M.projection_identity`
 

@@ -399,6 +399,35 @@
   "status": "PROVED",
   "verified_how": "R44 (Domain track)"
  },
+ "K.cyclotomic.one_polynomial_generates_every_record": {
+  "concepts": [
+   "C.fold",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Reduces the 2^{h-2} sections to one divided-difference table, and states the safety condition as a single trace test rather than a census.",
+  "provenance": [
+   {
+    "commit": "b76725ce",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Every record of every section at every layer is a weighted sum of Newton divided differences of ONE polynomial at the wall nodes, with the flipped points entering as further nodes at successive octaves. Modulo 8 the Newton series stops at third order, so the safety condition for a family is that the relative trace to Q(zeta_8) of a three-term series is nonzero for every flip set.",
+  "states": "M.master_equation_for_every_record",
+  "status": "PROVED",
+  "verified_how": "Proved in three steps and exact at h = 32, 64 for wall sets of size 1-4 and three layers; harness experiments/ns1003bn_master.py."
+ },
  "K.cyclotomic.rigidity_is_flip_independent": {
   "concepts": [
    "C.ultrametric",
@@ -454,6 +483,35 @@
   "states": "M.atom_and_its_ruler",
   "status": "PROVED",
   "verified_how": "Exact, checked at h = 16..128 (ns1003cc_atoms.py); the involution proved and checked exactly for six walls and |G| &lt;= 2."
+ },
+ "K.cyclotomic.the_band_certificate_is_prime_blind": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.safety",
+  "payoff": "Says plainly what the band certificate can and cannot decide, and fences the pairwise-cancellation reading of the residual, which is the natural first guess and is false.",
+  "provenance": [
+   {
+    "commit": "78906640",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The band certificate is prime-blind: a prime enters only through the odd part of the norm, and the one structural exclusion available is size, which removes the named prime at conductors up to 32 and not from 64 onward. The residual lands one to two digits above the different bound by a collective parity ladder over all branches -- computable per level, not fixed by structure.",
+  "states": "M.product_formula_ties_2adic_content_to_archimedean_size",
+  "status": "PROVED",
+  "verified_how": "Size bound proved; halved landings 10, 10, 8, 10 at h = 256..2048 for the prize family; the branch pairing (m, m + h/2) is shown to FAIL at leading order, so the cancellation is collective, not pairwise. Harness experiments/ns1003bq_landing.py. The note is explicit that the certificate fails only if the residual equals the trunk to three digits, which nothing forbids and nothing forces."
  },
  "K.cyclotomic.the_corner_is_a_containment_and_self_similar": {
   "concepts": [
