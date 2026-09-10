@@ -5702,6 +5702,17 @@ v(R k) mod 8 not in {6, 7},  for odd kernel moves
   - [M.lucas_basis_theorem] via C.lucas_basis,C.lucas → [M.master_equation] via C.lucas_basis,C.transfer_channel → [M.three_level_emitter] via C.transfer_channel → [M.triple_run_reduction+M.depth6_dichotomy] via C.transfer_channel
 - `c426586` SAFETY.md
 
+### `M.spectral_gap_theorem_on_a_cyclic_2group`
+
+```
+fhat(i) = 0 =&gt; fhat(b i) = 0 for every odd b;  a gap of a consecutive nonzero frequencies forces period n / 2^{floor(log_2 a)}
+```
+- IDENTITY, PROVED
+- holds when: f : Z/n -&gt; Q with n = 2^m. The zero set of the transform is a union of 2-adic SHELLS, because sigma_b(fhat(i)) = fhat(b i) when f is rational. The period drops one further level, to n/2^{floor(log_2 a)+1}, when the window contains a multiple of 2^{floor(log_2 a)} of exact valuation. Five-line proof; equivalently Lam-Leung plus the fold.
+- regimes: G.general, G.smooth
+- verified: Proved in five lines; checked on all 65 536 zero-one functions at n = 16, every window, and samples at n = 32. Harness experiments/ns1003ai_gap_theorem.py. The campaign's earlier gap theorem is the special case of an indicator function in the top window.
+- `d0417d29` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.spine_group_structure`
 
 ```

@@ -1687,7 +1687,7 @@
 
 - **of** ['n', 'F'] → the n-th roots of unity in F^x
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **25 live · 1 closed · 1 step(s) · 0 bridge(s) · 6 review(s) · 0 question(s)**
+- **26 live · 1 closed · 1 step(s) · 0 bridge(s) · 6 review(s) · 0 question(s)**
 
 **Live**
 
@@ -1703,6 +1703,7 @@
 | K.cyclotomic.angular_is_galois_radial_is_fold | The domain offers two independent directions: angular is Galois, radial is the fold. That is why folding can never reach what only Galois sees, and it is the structural reason the two halves need different tools. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.coarse_statistics_blind | Any coarse-resolution statistic is measuring a single point: densities, averages, equidistribution and second moments all return the same answer regardless of input. This is the arithmetic cause of the coding-theoretic vacuity. | DERIV | LIVE | NOTE |
 | K.cyclotomic.domain_is_one_point | Modulo q, every point of the domain equals 1: the domain is one point of multiplicity n. Everything the domain knows lives in the digits above. | PROVED | LIVE | NOTE |
+| K.cyclotomic.the_ntt_friendly_primes_lose_the_whole_fold_tower | Over a finite field the transform's zero set is closed under multiplication by p, and a gap closes every shell with 2^{s+e(p)} at most the gap, sharply, where e(p) is the level at which the powers of p contain the full principal congruence subgroup. e(p) is maximal exactly for p congruent to 1, -1 or n/2 - 1 mod n -- the NTT- and circle-friendly primes -- where no shell closes at any rung. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.two_powers_only | 2 is totally ramified in Q(zeta_n) iff n is a power of two. Small non-2-power orders are not miniature versions of this problem; they are different problems, and extrapolating through them misleads reliably. | PROVED | LIVE | NOTE |
 | K.dynamics.two_maps_share_the_name_fold | 'The fold' names TWO different dynamical systems. On exponents it is r -> 2r mod n: nilpotent at 2-power n, topological entropy ZERO, a 2-adic contraction. On points it is z -> z^2: a full 2-shift, entropy log 2, Haar, no attractor. | PROVED | LIVE | NOTE |
 | K.physics.the_absence_of_boosts_is_a_theorem | There are no boosts, and this is a theorem rather than a poverty of the model: the ultrametric's isometry group simply has none. | PROVED | LIVE | COMMIT |
@@ -1742,12 +1743,11 @@
 | L.hlp24_circle_starks | FOUND | 2026-08-26 | It reaches them FOR FREE -- and the earlier reading here was wrong. Appendix A performs NO transfer: Thms 4 and 5 reach circle codes because they make no assumption on the evaluation domain. So a theorem that DOES use smoothness gets no free ride. |
 | L.random_rs_capacity | FOUND | 2026-08-26 | Yes -- on a RANDOM domain. The prize's domain is maximally structured, so the whole difficulty is derandomisation. |
 
-**Not read yet** — 3907 mention(s) of 'smooth domain D = mu_n', 'domain' across 1080 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 3862 mention(s) of 'smooth domain D = mu_n', 'domain' across 1079 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 56 | Proxigap/Domain/GAPS.md |
-| 45 | notes/PRIZE_PROOF_NS1003_20260907.md |
 | 39 | notes/PRIZE_PROOF_O026_20260902.md |
 | 37 | notes/AUDIT_DOMAIN_AND_IDEAL_PROPERTIES_20260820.md |
 | 36 | Proxigap/Domain/INSIGHTS.md |
@@ -1758,6 +1758,7 @@
 | 21 | notes/general_crystal_theorems_G1-G4.md |
 | 20 | notes/PAPER_PART2_CHAINS_20260819.md |
 | 19 | refs/lit/ACTION_ITEMS.md |
+| 19 | notes/judge_xline_transport.md |
 
 ## `O.e_j` — the elementary symmetric function e_j(T)
 
@@ -2355,7 +2356,7 @@
 - **NOT** NOT the rung and NOT the valuation of e_1 -- d* is a depth of the TARGET, measured from the conductor, and lifts DOUBLE it
 - definition: `WORKING` at `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 - kin: O.kill_target, O.stratum
-- **23 live · 0 closed · 17 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **23 live · 1 closed · 17 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -2384,6 +2385,12 @@
 | M.smallest_born_object | halves A = [0,n), B = {q, q+g}:   v(Ocal) = n-2+g  (phase <=> g >= 2),   v(Ecal) = n-1+v(1 + u*y^c),  u = sigma_3(w)/w,  c = 2q+g+1;   hence d* = 0/5/4 for g = 2/4/>=8 | PROVED | LIVE | NOTE |
 | M.transport_isometry | the certificate map is an ISOMETRY -- up to grain, strata, and one h-shifted sign sheet -- from the 2-adic TRANSPORT metric on configurations to the q-adic metric on values | PROVED | LIVE | NOTE |
 | M.unreachable_digits | the digits the lift can never reach are  0,  2^k - 1,  3*2^k - 1 | PROVED | LIVE | NOTE |
+
+**Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.padic.two_depth_conjectures_died_one_after_the_other | Two successive conjectures about where depth 2 can occur were each refuted by exact computation within a section of being stated: the first by two-point folds with 16 dividing the difference, at the middle layer only; the corrected second by four-point folds of one shape reaching depth 2 on a layer two below the middle. The depth-at-most-2 statement itself stands. | MEASURED | REFUTED | COMMIT |
 
 **Derivation steps**
 
@@ -3558,7 +3565,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 - **NOT** NOT a subset of mu_{2h}: a section is a set-theoretic section of mu_{2h} -> mu_h, so 2^{h-2} distinct sections share one class set and the ground is only one of them; NOT the accident count O.harith despite the name wall; NOT the error support O.T
 - definition: `FORMAL` at `ae83d30a` notes/PRIZE_PROOF_NS1003_20260907.md
 - kin: O.e_j, O.domain, O.safety
-- **27 live · 2 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **28 live · 2 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -3573,6 +3580,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | K.cyclotomic.wall_record_factors_along_the_tower | Sorting the circle by the 2-adic level of each class factors a wall record polynomial into one transversal per level. Exactly one level is deficient, i = v_2(d), and the removed class 0 never appears at any level -- it is the bottom of the tower, which is why the tower has k levels and not k+1. | PROVED | LIVE | NOTE |
 | K.padic.corner_constants_are_one_universal_profile | Every corner valuation of the ground splits into a comb part (proved from section 113's D0 law at every lower conductor), a step in the wall's own atom 2^{v_2 d}, and one h-independent profile f. The -6 running through section 114's constants is f(2^b - 1) - 2^{b+1}, a value of that profile, and nothing else. | PROVED | LIVE | NOTE |
 | K.padic.depth_two_walls_are_closed_for_every_section | A wall of depth a folds up to the odd wall d/2^a one level down times spectator half-circles. For v_2(d) = 2 the ground dominates every flip term, so every section has v(e_{h/2-1}(T)) = 3h/2 - 4 exactly; and the first rung at the middle layer is solvable only when 16 divides d, confining the open case there to one sixteenth of the wall pairs. | PROVED | LIVE | COMMIT |
+| K.padic.the_antipodal_coset_is_why_the_rigid_family_is_worst | Depth at least 1 is a property of the fold alone, and for a fold missing two points every term of the complement expansion has known 2-adic order, so a leading-term argument closes with the only ties cancelling by parity. The antipodal coset is the UNIQUE pair whose threshold is v_2(j+1) at least 2 -- which is why the rigid family is the worst case throughout the campaign. | PROVED | LIVE | COMMIT |
 | K.padic.the_fifth_fold_is_a_crossing_not_a_period | The band of a wall pair depends only on v_2(d) and is 1 + 2 v_2(d) to depth 4. Two speeds run inside it -- the trunk advances two digits per fold, the residual one from the different floor -- so they cross at depth 5, which is why the certificate stops at the fifth fold: a crossing, not a period. The prize family is four folds above an odd horizon, the deepest safe tree. | MEASURED | LIVE | COMMIT |
 | K.padic.two_dual_trees_under_the_kummer_pairing | The campaign has two ultrametric trees, not one: the position tree whose balls are the cosets of 2^a Z/2h, and the value tree whose balls are the rungs e_j(T) mod 2^{t+1}. They are dual under the Kummer pairing -- roots of unity act on positions, the Galois group on values -- and the atom is a horofunction with the horoball rule as its triangle law. | PROVED | LIVE | COMMIT |
 | M.band_law_and_the_two_speeds | band(V_d) = 1 + 2 v_2(d)  for depth &lt;= 4;  band_{2h}(x) = (1/2) band_h(x + sigma x);  [h; h/2]_zeta = i sqrt2 (1 + O(p^{3h/4})),  v([h;h/2] - i sqrt2) = 5h/4 | MEASURED | LIVE | COMMIT |
@@ -5149,7 +5157,7 @@ where an IOP becomes an argument: BCS, state restoration, round-by-round error. 
 
 pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is also the q-adic tree
 
-- **28 live · 2 closed · 18 step(s) · 1 bridge(s) · 6 review(s) · 0 question(s)**
+- **29 live · 2 closed · 18 step(s) · 1 bridge(s) · 6 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5174,6 +5182,7 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 | K.cyclotomic.the_corner_is_a_containment_and_self_similar | The corner h \\| d(j+1) is not a divisibility hypothesis but a containment: the layer names the subgroup Lambda_{v_2(j+1)} and the corner is the wall pair lying inside it. Inside, the record factors as P_sub times rigid factors with P_sub the SAME wall problem on the subgroup, so the self-dual middle layer is the deepest containment, b = k-1, not a special case. | PROVED | LIVE | NOTE |
 | K.cyclotomic.the_energy_identity_predates_its_fold_reading | The energy identity E_T(X)E_T(-X) = (1 - X^{2h})/((1-X^2)(1-zeta^{2d}X^2)) for every section is proved here in the wave picture, a day before section 120 re-derives it as the norm of the Kummer step. It carries a middle Pell relation on the whole section cube, and global hyperbolicity holds in the section direction while failing in the conductor direction. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.the_galois_tree_is_a_merkle_tree | The binary tree of subfields under Q(zeta_{2h}) is a Merkle tree whose hash is the relative norm and whose root is N_Q(e_j(T)) in Z; depth is preserved at every node, so the safety condition is exactly "root hash nonzero" and the rung ladder is its 2-adic expansion. Its odd part is the residue (E4), and (E4) is not empty. | PROVED | LIVE | NOTE |
+| K.cyclotomic.the_ntt_friendly_primes_lose_the_whole_fold_tower | Over a finite field the transform's zero set is closed under multiplication by p, and a gap closes every shell with 2^{s+e(p)} at most the gap, sharply, where e(p) is the level at which the powers of p contain the full principal congruence subgroup. e(p) is maximal exactly for p congruent to 1, -1 or n/2 - 1 mod n -- the NTT- and circle-friendly primes -- where no shell closes at any rung. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.wall_record_factors_along_the_tower | Sorting the circle by the 2-adic level of each class factors a wall record polynomial into one transversal per level. Exactly one level is deficient, i = v_2(d), and the removed class 0 never appears at any level -- it is the bottom of the tower, which is why the tower has k levels and not k+1. | PROVED | LIVE | NOTE |
 | K.dynamics.fold_is_a_lossless_power_map | Dynamically the fold is a power map: a full shift, lossless, with no attractor -- anti-Lorenz. That is why the skeleton is solvable, and it is why Lorenz-style chaos imports nothing. | PROVED | LIVE | COMMIT |
 | K.dynamics.two_maps_share_the_name_fold | 'The fold' names TWO different dynamical systems. On exponents it is r -> 2r mod n: nilpotent at 2-power n, topological entropy ZERO, a 2-adic contraction. On points it is z -> z^2: a full 2-shift, entropy log 2, Haar, no attractor. | PROVED | LIVE | NOTE |
@@ -5252,7 +5261,7 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 
 in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts on the degree as well as the domain
 
-- **12 live · 1 closed · 21 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
+- **13 live · 1 closed · 21 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5268,6 +5277,7 @@ in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts o
 | K.cyclotomic.galois_fixed_sections_force_an_even_survivor_count | The 2^{k-1} Galois-fixed sections of the antipodal wall (flip whole 2-adic levels) all have record valuation exactly the ground's 5h/2 - 6 -- not the ground up to a root of unity. So no fixed section survives rung 2, and orbit counting for the 2-group makes the number of sections surviving rung 2 or deeper even. | MEASURED | LIVE | COMMIT |
 | K.cyclotomic.the_galois_tree_is_a_merkle_tree | The binary tree of subfields under Q(zeta_{2h}) is a Merkle tree whose hash is the relative norm and whose root is N_Q(e_j(T)) in Z; depth is preserved at every node, so the safety condition is exactly "root hash nonzero" and the rung ladder is its 2-adic expansion. Its odd part is the residue (E4), and (E4) is not empty. | PROVED | LIVE | NOTE |
 | K.cyclotomic.the_ground_state_law_is_not_a_two_adic_accident | The ground-state law and the Frobenius tower hold at EVERY prime, not just at 2, in two lines from the q-binomial theorem. So the campaign's difficulty is not that these laws are 2-adic accidents; measured, the law also holds for every full section, strengthening an earlier inequality to an equality. | PROVED | LIVE | COMMIT |
+| K.cyclotomic.the_ntt_friendly_primes_lose_the_whole_fold_tower | Over a finite field the transform's zero set is closed under multiplication by p, and a gap closes every shell with 2^{s+e(p)} at most the gap, sharply, where e(p) is the level at which the powers of p contain the full principal congruence subgroup. e(p) is maximal exactly for p congruent to 1, -1 or n/2 - 1 mod n -- the NTT- and circle-friendly primes -- where no shell closes at any rung. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.wall_record_factors_along_the_tower | Sorting the circle by the 2-adic level of each class factors a wall record polynomial into one transversal per level. Exactly one level is deficient, i = v_2(d), and the removed class 0 never appears at any level -- it is the bottom of the tower, which is why the tower has k levels and not k+1. | PROVED | LIVE | NOTE |
 | K.padic.the_domain_is_invisible_for_three_quarters_of_an_octave | Every non-constant coefficient of the domain's generating function sits at valuation h - 2^{v_2 t} &gt;= 3h/4, so to three quarters of an octave the domain is invisible and the record of a wall set equals the record of its NEGATIVE -- a complete homogeneous polynomial at the wall roots alone. The depth-0 rung of every census is the parity of that polynomial. | PROVED | LIVE | COMMIT |
 
@@ -6103,7 +6113,7 @@ bounding how much mass a signed sum can put on one value; safety read as anticon
 
 C(m,j) is odd exactly when bits(j) are a submask of bits(m)
 
-- **20 live · 0 closed · 10 step(s) · 0 bridge(s) · 5 review(s) · 0 question(s)**
+- **21 live · 0 closed · 10 step(s) · 0 bridge(s) · 5 review(s) · 0 question(s)**
 
 **Live**
 
@@ -6128,6 +6138,7 @@ C(m,j) is odd exactly when bits(j) are a submask of bits(m)
 | K.method.f2_turns_every_tie_into_a_census | Off the containment the ultrametric isosceles law makes one term strictly minimal and the valuation decides; inside it the valuations tie and the decision passes to the units. Because the residue field at the ramified prime is F_2, a tie can only be broken by a parity -- which is why every corner attack in this campaign has turned into a count. | DERIV | LIVE | NOTE |
 | K.padic.corner_constants_are_one_universal_profile | Every corner valuation of the ground splits into a comb part (proved from section 113's D0 law at every lower conductor), a step in the wall's own atom 2^{v_2 d}, and one h-independent profile f. The -6 running through section 114's constants is f(2^b - 1) - 2^{b+1}, a value of that profile, and nothing else. | PROVED | LIVE | NOTE |
 | K.padic.depth_two_for_all_sections_is_one_affine_condition | Modulo 8 the band record of a section is a quadratic Walsh polynomial in the flips, and in tie-free coordinates pairs and triples are invisible while singles enter only through half-bits. So depth at most 2 for EVERY section is the single affine condition gamma not in the span of the singles -- verified at conductor 1024, where it holds for all 2^510 sections. | PROVED | LIVE | COMMIT |
+| K.padic.the_antipodal_coset_is_why_the_rigid_family_is_worst | Depth at least 1 is a property of the fold alone, and for a fold missing two points every term of the complement expansion has known 2-adic order, so a leading-term argument closes with the only ties cancelling by parity. The antipodal coset is the UNIQUE pair whose threshold is v_2(j+1) at least 2 -- which is why the rigid family is the worst case throughout the campaign. | PROVED | LIVE | COMMIT |
 | K.padic.the_domain_is_invisible_for_three_quarters_of_an_octave | Every non-constant coefficient of the domain's generating function sits at valuation h - 2^{v_2 t} &gt;= 3h/4, so to three quarters of an octave the domain is invisible and the record of a wall set equals the record of its NEGATIVE -- a complete homogeneous polynomial at the wall roots alone. The depth-0 rung of every census is the parity of that polynomial. | PROVED | LIVE | COMMIT |
 
 **Derivation steps**
@@ -8209,7 +8220,7 @@ the field's shared counterexample template: two monomials whose exponent gap is 
 
 |x+y| = max(|x|,|y|) unless the minimum is attained twice, so only differences inform and the only conclusion available is a tie
 
-- **29 live · 2 closed · 18 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
+- **30 live · 3 closed · 18 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
@@ -8240,6 +8251,7 @@ the field's shared counterexample template: two monomials whose exponent gap is 
 | K.padic.corner_constants_are_one_universal_profile | Every corner valuation of the ground splits into a comb part (proved from section 113's D0 law at every lower conductor), a step in the wall's own atom 2^{v_2 d}, and one h-independent profile f. The -6 running through section 114's constants is f(2^b - 1) - 2^{b+1}, a value of that profile, and nothing else. | PROVED | LIVE | NOTE |
 | K.padic.depth_theorem_gives_safety_for_three_quarters_of_walls | Every term of the wall-pair ground has an explicit valuation, and the crystal is the unique minimal one as soon as v_2(d) + v_2(j+1) &lt; log_2 h. A unique minimum cannot cancel, so every section of every such wall pair has a nonvanishing record at every such layer, for all h -- the safety condition unconditionally for the three quarters of wall pairs with 4 not dividing d. | PROVED | LIVE | COMMIT |
 | K.padic.depth_two_walls_are_closed_for_every_section | A wall of depth a folds up to the odd wall d/2^a one level down times spectator half-circles. For v_2(d) = 2 the ground dominates every flip term, so every section has v(e_{h/2-1}(T)) = 3h/2 - 4 exactly; and the first rung at the middle layer is solvable only when 16 divides d, confining the open case there to one sixteenth of the wall pairs. | PROVED | LIVE | COMMIT |
+| K.padic.the_antipodal_coset_is_why_the_rigid_family_is_worst | Depth at least 1 is a property of the fold alone, and for a fold missing two points every term of the complement expansion has known 2-adic order, so a leading-term argument closes with the only ties cancelling by parity. The antipodal coset is the UNIQUE pair whose threshold is v_2(j+1) at least 2 -- which is why the rigid family is the worst case throughout the campaign. | PROVED | LIVE | COMMIT |
 | K.padic.the_domain_is_invisible_for_three_quarters_of_an_octave | Every non-constant coefficient of the domain's generating function sits at valuation h - 2^{v_2 t} &gt;= 3h/4, so to three quarters of an octave the domain is invisible and the record of a wall set equals the record of its NEGATIVE -- a complete homogeneous polynomial at the wall roots alone. The depth-0 rung of every census is the parity of that polynomial. | PROVED | LIVE | COMMIT |
 | K.padic.the_valuation_is_tie_free_hence_exact | In the Hasse-derivative coordinates the record's valuation is the minimum of i + h v_2(r_i), and that minimum is attained exactly once because the terms are pairwise distinct mod h. So the valuation is an exact formula, not a bound, and the safety condition becomes a statement about integer subset-sum counts: depth is the number of low-order bits on which the antipodal counts agree. | PROVED | LIVE | COMMIT |
 | K.padic.two_dual_trees_under_the_kummer_pairing | The campaign has two ultrametric trees, not one: the position tree whose balls are the cosets of 2^a Z/2h, and the value tree whose balls are the rungs e_j(T) mod 2^{t+1}. They are dual under the Kummer pairing -- roots of unity act on positions, the Galois group on values -- and the atom is a horofunction with the horoball rule as its triangle law. | PROVED | LIVE | COMMIT |
@@ -8251,6 +8263,7 @@ the field's shared counterexample template: two monomials whose exponent gap is 
 |---|---|---|---|---|
 | K.cyclotomic.four_corner_depth_models_are_dead | Four models of the corner depth are refuted with explicit witnesses: it is not a sum of tree distances (the deficit goes negative), not a function of the ball's lifts, not a function of those plus one flip-parity per outer shell, and the self-similar recursion is not even an upper bound. Do not retry these. | MEASURED | REFUTED | NOTE |
 | K.padic.the_two_lemma_proof_shape_is_dead | The two-lemma proof shape is dead: in the Frobenius identity the convolution's minimal-valuation terms ALWAYS tie, so the second layer is cancellation and not a leading term that could be read off. Checked on every divisible layer of 260 random fold-injective sets, with no exception. | MEASURED | REFUTED | COMMIT |
+| K.padic.two_depth_conjectures_died_one_after_the_other | Two successive conjectures about where depth 2 can occur were each refuted by exact computation within a section of being stated: the first by two-point folds with 16 dividing the difference, at the middle layer only; the corrected second by four-point folds of one shape reaching depth 2 on a layer two below the middle. The depth-at-most-2 statement itself stands. | MEASURED | REFUTED | COMMIT |
 
 **Derivation steps**
 

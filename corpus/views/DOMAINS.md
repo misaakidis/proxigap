@@ -7,25 +7,25 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 268 claim(s)
+- 269 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
 binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of unity, subset counting.
 
-- 47 claim(s)
+- 49 claim(s)
 
 ## `D.complexity` — computational complexity
 
 NP membership, decidability, genericity-vs-hardness.
 
-- 17 claim(s)
+- 18 claim(s)
 
 ## `D.cyclotomic` — cyclotomic arithmetic
 
 Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric the program actually lives in.
 
-- 64 claim(s)
+- 65 claim(s)
 
 ## `D.dynamics` — dynamical systems / arithmetic chaos
 
@@ -49,7 +49,7 @@ ideal lattices, Ring-SIS, SWIFFT, short-vector questions.
 
 q-adic valuation, the ultrametric, digit expansions, the tree.
 
-- 57 claim(s)
+- 59 claim(s)
 
 ## `D.physics` — statistical physics
 

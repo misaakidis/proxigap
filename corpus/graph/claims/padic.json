@@ -301,6 +301,34 @@
   "status": "PROVED",
   "verified_how": "426-J's valuation count"
  },
+ "K.padic.the_antipodal_coset_is_why_the_rigid_family_is_worst": {
+  "concepts": [
+   "C.ultrametric",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.padic",
+   "D.combinatorics"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Explains, rather than observes, why the antipodal wall is the hard case everywhere in the campaign: it is the unique two-point fold whose depth-1 threshold is not immediate.",
+  "provenance": [
+   {
+    "commit": "6f42006f",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Depth at least 1 is a property of the fold alone, and for a fold missing two points every term of the complement expansion has known 2-adic order, so a leading-term argument closes with the only ties cancelling by parity. The antipodal coset is the UNIQUE pair whose threshold is v_2(j+1) at least 2 -- which is why the rigid family is the worst case throughout the campaign.",
+  "states": "M.depth_theorem_term_valuations",
+  "status": "PROVED",
+  "verified_how": "Exhaustive to h = 64, sampled at 128; harness experiments/ns1003al_two_point_law.py. Section 67 supplies the complement expansion and the fold-only criterion it rests on."
+ },
  "K.padic.the_domain_is_invisible_for_three_quarters_of_an_octave": {
   "concepts": [
    "C.lucas",
@@ -501,6 +529,48 @@
   "states": "M.tie_free_coordinates",
   "status": "PROVED",
   "verified_how": "Exact on 20 496 pair-free records at n = 16 and 3 441 arbitrary-set records at n = 16, 32, 64; harness experiments/ns1003aw_tie_free.py."
+ },
+ "K.padic.two_depth_conjectures_died_one_after_the_other": {
+  "concepts": [
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.padic",
+   "D.combinatorics"
+  ],
+  "evidence": [
+   {
+    "harness": "experiments/ns1003am_depth2_locus.py, ns1003an_divided_difference.py",
+    "null": "successively: no fold reaches depth 2 (the first conjecture); only two-point folds do (the corrected second)",
+    "scale": "two- and three-point folds at h = 16 to 128; four-point folds by the same exact test",
+    "verdict": "BOTH false -- two-point folds with 16 dividing the difference reach depth 2 at the middle layer (valuations 138, 266, 282 verified exactly), and four-point folds of shape {0,c,2c,c+h/2} reach it on layer h/2 - 2; three-point folds never do",
+    "what": "which folds and layers carry a section of depth 2, decided exactly by Gaussian elimination for every section at once"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "6604ddf7",
+  "object": "O.escape_depth",
+  "payoff": "Two refutations one section apart, both of the campaign's own conjectures, both found by pushing the exact test one family further. The pattern is the same as the drop-out claim's: a locus conjecture read off the smallest cases.",
+  "provenance": [
+   {
+    "commit": "eb9eeb64",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "commit": "6604ddf7",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "statement": "Two successive conjectures about where depth 2 can occur were each refuted by exact computation within a section of being stated: the first by two-point folds with 16 dividing the difference, at the middle layer only; the corrected second by four-point folds of one shape reaching depth 2 on a layer two below the middle. The depth-at-most-2 statement itself stands.",
+  "states": "M.depth_theorem_term_valuations",
+  "status": "MEASURED",
+  "verified_how": "Each retracted in place in the section that refuted it, with the witnessing valuations computed exactly. Every depth-2 value seen lies in the band [2h, 5h/2 - 6], so the depth-at-most-2 statement is untouched."
  },
  "K.padic.two_dual_trees_under_the_kummer_pairing": {
   "concepts": [

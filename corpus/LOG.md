@@ -3902,3 +3902,34 @@ then get conflated or re-proved — which is precisely what a provenance-carryin
 is for.
 
 `--lint`: 0 problems; closed 54 → 55.
+
+## Batch 61 — NS1003 §§66–71 and the chain proposal: the general theorem, and two conjectures dying in sequence
+
+**Span** `aecb517` → `99014d6` (16 commits, 8 substantive notes).
+Cursor `e73f926` → `99014d6`; 118/258 processed, 140 remaining.
+
+**§65 is the general theorem the campaign had been using in special cases.** For any
+rational `f` on a cyclic 2-group, the transform's zero set is a union of **2-adic
+shells** (`σ_b(f̂(i)) = f̂(bi)`), and a gap of `a` consecutive frequencies forces period
+`n/2^{⌊log₂a⌋}`. Five lines. The campaign's earlier gap theorem is the indicator-function
+case in the top window. Checked on all 65 536 zero-one functions at `n = 16`.
+
+**§66 turns that into a statement about deployed systems.** Over `𝔽_{p^f}` a gap closes
+every shell with `2^{s+e(p)} ≤ a`, sharply, and `e(p)` is maximal — *no shell closes at
+any rung* — exactly for `p ≡ 1, −1, n/2−1 (mod n)`: **the NTT- and circle-friendly
+primes lose the entire fold tower.** That is a fact about the primes STARK systems
+actually pick, not only about this proof.
+
+**§68 explains the antipodal wall instead of observing it.** Depth ≥ 1 is a fold
+property, the two-point complement expansion has every term's order known, and the
+antipodal coset is the **unique** pair with threshold `v₂(j+1) ≥ 2`. That is why the
+rigid family is the worst case everywhere in the campaign.
+
+**§§69–70 are two conjectures dying one section apart, both the campaign's own.**
+`(DR′)` falls to two-point folds with `16 | (a−b)` at the middle layer (valuations 138,
+266, 282 verified exactly); its corrected successor `(DR_2)` falls to four-point folds
+`{0,c,2c,c+h/2}` on layer `h/2−2`. Same pattern as the drop-out claim two batches
+later in reading order and two days earlier in time: a locus conjecture read off the
+smallest cases. Depth-at-most-2 itself is untouched, every value lying in `[2h, 5h/2−6]`.
+
+`--lint`: 0 problems; closed 55 → 56.

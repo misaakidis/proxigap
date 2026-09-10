@@ -407,6 +407,46 @@
   },
   "verified_how": "The product formula is machine-checked along with the band = (4/h) trace identity; the size bound is proved and removes the named prime exactly at conductors &lt;= 32 (log_2 = 49.0 and 218.4 at h = 8, 16 against 254.857) and NOT from conductor 64 (933.2). Harnesses experiments/ns1003bm_three_numbers.py and ns1003bq_landing.py."
  },
+ "M.spectral_gap_theorem_on_a_cyclic_2group": {
+  "area": "cyclotomic",
+  "expr": "fhat(i) = 0 =&gt; fhat(b i) = 0 for every odd b;  a gap of a consecutive nonzero frequencies forces period n / 2^{floor(log_2 a)}",
+  "holds_in": [
+   "G.general",
+   "G.smooth"
+  ],
+  "holds_when": "f : Z/n -&gt; Q with n = 2^m. The zero set of the transform is a union of 2-adic SHELLS, because sigma_b(fhat(i)) = fhat(b i) when f is rational. The period drops one further level, to n/2^{floor(log_2 a)+1}, when the window contains a multiple of 2^{floor(log_2 a)} of exact valuation. Five-line proof; equivalently Lam-Leung plus the fold.",
+  "kind": "IDENTITY",
+  "payoff": "The generalized structural fact behind the characteristic-zero safety half at every rung, and the statement whose failure at the named prime is exactly what section 66 then measures.",
+  "provenance": [
+   {
+    "commit": "d0417d29",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": {
+    "range": "1 <= a <= n",
+    "role": "the gap length"
+   },
+   "f": {
+    "range": "Q^{Z/n}",
+    "role": "a rational-valued function on the cyclic 2-group"
+   },
+   "fhat": {
+    "range": "Q(zeta)",
+    "role": "its transform"
+   },
+   "n": {
+    "range": "powers of 2",
+    "role": "the group order"
+   }
+  },
+  "verified_how": "Proved in five lines; checked on all 65 536 zero-one functions at n = 16, every window, and samples at n = 32. Harness experiments/ns1003ai_gap_theorem.py. The campaign's earlier gap theorem is the special case of an indicator function in the top window."
+ },
  "M.the_one_equation_with_three_costs": {
   "area": "cyclotomic",
   "expr": "prod_s (A_s + c B_s) = sum_S c^{|S|} prod_{s in S} B_s prod_{s not in S} A_s",
