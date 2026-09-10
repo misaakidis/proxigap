@@ -3,7 +3,7 @@
     val(r) = [r>0]·(h − 2^{v_2 r}) + 2^{v_2 d}(2^{v_2(j+1−r)} − 1)   (∞ when d(j+1−r) ≡ 0 mod 2h).
 (a) D0 holds whenever v_2(d) + v_2(j+1) < log2 h (the r = 0 term is the unique minimum): every section of the wall pair has a
     nonvanishing record at every such layer.  Checked for all (d, j) at h = 32, 64, 128 and sampled d at h = 256.
-(b) odd count of terms at the minimal valuation ⟹ D0 (proved); and at h = 32, 64, 128 the converse holds for every (d, j): D0 ⟺ odd count.
+(b) the complete law: D0 fails iff 2h | d(j+1), i.e. v_2 d + v_2(j+1) ≥ log2 h + 1 (proved); equivalently the tie at the minimum is even.
 (c) the antipodal wall: D0 fails exactly at the layers j ≡ 3 (mod 4) (from the explicit product of §110(e)).
 Runs in ≈ 2 min."""
 import sys, os, time, random
@@ -54,6 +54,8 @@ for h in (32, 64, 128, 256):
             if a + b < k: oka = oka and D0 and odd
             if odd: okb = okb and D0
             conv = conv and (D0 == odd)
+            law = (d * (j + 1)) % (2 * h) == 0
+            conv = conv and ((not D0) == law)
             if not D0: n_fail += 1
             if d == h // 2: okc = okc and (D0 == (j % 4 != 3))
     print(f"h={h}: formula e_j(V_d) ≡ Σ_r 1_<r>[j+1−r]: {okf}; (a) v2 d + v2(j+1) < k ⟹ D0: {oka}; (b) odd count ⟹ D0: {okb}, converse for all (d,j): {conv}; D0 failures {n_fail} of {tot}; (c) antipodal law j≢3(4): {okc}  [{time.time()-t0:.0f}s]", flush=True)

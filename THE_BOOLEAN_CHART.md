@@ -1042,8 +1042,8 @@ Harness `experiments/o026_radial_escape.py`.
 - **The depth theorem for wall pairs (NS1003 §113):** `e_j(V_d) ≡ Σ_r 1_{⟨r⟩}[j+1−r]_{ζ^d}` with every term's valuation
   explicit (proved); **every section of every wall pair has a nonvanishing record at every layer with
   `v_2(d) + v_2(j+1) < log2 h`** (proved, all `h`) — "two depths against one octave" is a theorem, and `(K1)` holds at
-  all layers for `4 ∤ d`. In the corner, D0 is the parity of the number of terms at the minimal valuation (sufficient
-  proved; exact at every `(d, j)` to conductor 256). Antipodal wall: D0 fails exactly at `j ≡ 3 (mod 4)`. `[P]`+`[T]`.
+  all layers for `4 ∤ d`. Complete law: **the depth-0 rung of a wall pair is silent iff `ζ^{d(j+1)} = 1`, i.e.
+  `v_2 d + v_2(j+1) ≥ log2 h + 1`** (proved, all `h`, `d`, `j`). Antipodal wall: `j ≡ 3 (mod 4)`. `[P]`.
 - **The ground of every wall set mod 2 (NS1003 §112):** `e_j([0,h)∖W_0) ≡ Σ_r 1_{⟨r⟩} h_{j−r}(ζ^{W_0})` (proved); at the
   middle layer `e_j(V_d) ≡ [h/2]_{ζ^d} + [d odd]u^{h−1}`, so **every section of every wall pair with `4 ∤ d` has a
   nonvanishing middle-layer record, for all `h`** (proved, checked to `h = 512`). For every `4 | d` the first rung is
