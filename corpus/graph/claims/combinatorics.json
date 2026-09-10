@@ -289,6 +289,47 @@
   "status": "PROVED",
   "verified_how": "160 and 183; 186 identifies the three pictures; the measured max/mean collapse runs 2083 -> 4.25"
  },
+ "K.combinatorics.first_branch_rigidity_is_one_degree_being_zero": {
+  "concepts": [
+   "C.large_values"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.cyclotomic"
+  ],
+  "evidence": [
+   {
+    "harness": "the section's exhaustive pencil search",
+    "null": "positive degree is compatible with arbitrarily many blocks, so first-branch rigidity would need more than a degree condition",
+    "scale": "exhaustive over all first-branch pencils at four parameter pairs",
+    "verdict": "positive degree forces at most two blocks in every case, so three disjoint equal-product blocks appear to force the dihedral structure",
+    "what": "whether a positive residual degree is compatible with three or more disjoint equal-product blocks"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "Reduces the remaining branch to a single scalar condition, and says what would have to replace the Galois argument there -- the parameters lying in the maximal totally real subfield, a strong-antichain condition.",
+  "provenance": [
+   {
+    "commit": "bda9311d",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_NS1002_20260906.md"
+   },
+   {
+    "commit": "e06e9358",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_NS1002_20260906.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "In the first branch equal block products force a self-inversive pencil after one normalisation, and rigidity reduces to a single residual degree being zero -- equivalently to the dihedral tilings. Measured exhaustively, a positive degree forces at most two blocks, so three disjoint equal-product blocks already appear to force the dihedral structure.",
+  "states": "M.galois_dilation_intertwines_with_the_power_map",
+  "status": "MEASURED",
+  "verified_how": "The self-inversive normalisation and the lacunary support are proved; the block bound is measured exhaustively. The Cayley transform unifies both branches into one unimodular degree-M map whose full fibres tile the domain."
+ },
  "K.combinatorics.one_transform_not_several": {
   "concepts": [
    "C.anf_transform",
@@ -327,6 +368,41 @@
   "statement": "The corpus's ruler, its Pascal-Lucas machinery, the rung equations read as up-set parities, and 'every readout is the unitriangular binomial transform' are ONE transform, and it is the Boolean one -- there is no QFT in characteristic two to be had.",
   "status": "PROVED",
   "verified_how": "the Hadamard butterfly is rank 1 mod 2; the unitriangular one is the Mobius transform, verified at N = 8, 16, 32"
+ },
+ "K.combinatorics.only_self_pierced_twists_can_move_the_certificate": {
+  "concepts": [
+   "C.fold",
+   "C.large_values"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.witness",
+  "payoff": "Narrows the attack surface from all twists to one identifiable family, and the size requirement at the prize -- at least twice the modulus in points -- is what makes the residue small enough to isolate.",
+  "provenance": [
+   {
+    "commit": "624a3e84",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "commit": "d8824138",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "For a word on one residue class, twists smaller than the modulus are free and invisible, block-independent twists are invisible and cost one condition per block, and ONLY self-pierced twists can move the certificate. Self-piercing has three equivalent forms, never occurs for cosets missing few points, and at the prize needs at least twice the modulus in points.",
+  "states": "M.galois_dilation_intertwines_with_the_power_map",
+  "status": "PROVED",
+  "verified_how": "Three equivalent characterisations of self-piercing -- a span bound on coset interpolants, dependence of the complete-homogeneous blocks of the missing set, and an explicit gapped-polynomial form from the Vandermonde kernel -- with the never-self-pierced families identified over every field. The census bound holds over every field. Later extended to arbitrary rank-one directions, so the safety map covers ALL census-bearing lines."
  },
  "K.combinatorics.pinned_converse_falls_in_pieces": {
   "concepts": [
@@ -421,6 +497,35 @@
   "status": "PROVED",
   "verified_how": "Exhaustive at n = 8 and 16 for the failure on combs and the restoration on the fold-injective locus. The identification of Frenkel's p-adic argument with the campaign's ladder is line by line."
  },
+ "K.combinatorics.safety_is_equal_sums_outnumbering_antipodal_sums": {
+  "concepts": [
+   "C.ultrametric_energy",
+   "C.large_values"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.cyclotomic",
+   "D.signal"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "The cleanest of the campaign's reformulations of the safety condition, and the one that makes the archimedean and combinatorial faces the same statement.",
+  "provenance": [
+   {
+    "commit": "dee5897b",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The Galois mean of the squared record is the non-negative integer R_j - R'_j, the difference between the numbers of ordered pairs of j-subsets with equal and with antipodal sums. So the safety condition is exactly the strict inequality R_j &gt; R'_j -- a combinatorial statement with no analysis in it -- and vanishing is stable under every dilation.",
+  "states": "M.galois_energy_is_a_pair_count",
+  "status": "PROVED",
+  "verified_how": "Exact, from Ramanujan sums at a 2-power conductor; safety at the second layer follows in five lines. Dilation stability means a counterexample would have to be a whole orbit, not a single set."
+ },
  "K.combinatorics.selection_rules_are_sieve_free": {
   "concepts": [
    "C.transfer_channel"
@@ -502,6 +607,63 @@
   "states": "M.exact_growth_law_depth_saturates",
   "status": "PROVED",
   "verified_how": "The kernel computed from the closed formula at h = 32, 64, 128: the twist vanishes exactly on 4 | v, with reflection, one class on v = 2 mod 4, and a pairing law over odd v. Section 64 then proves two of those laws by parity of periods in F_2[Z/h] and identifies the exact value, showing the SHALLOW term alone carries every law."
+ },
+ "K.combinatorics.the_lucas_criterion_needs_no_hypothesis": {
+  "concepts": [
+   "C.lucas",
+   "C.frobenius"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.cyclotomic"
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "object": "O.safety",
+  "payoff": "The only unconditional, hypothesis-free safety statement in the campaign, and the one that later sections keep recovering as a corollary -- from the balance criterion, from the mod-p shadow of the tower, and from the Walsh expansion.",
+  "provenance": [
+   {
+    "commit": "199f1262",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1002_20260906.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "A vanishing record forces the subset-sum counts to be antipodally balanced, so doubling the set makes the record even one conductor down, and reducing modulo the prime above 2 makes the binomial coefficient even. Hence the record is nonzero whenever C(k,j) is odd -- for EVERY multiset on a 2-power polygon, with no fold-injectivity hypothesis, and sharply.",
+  "states": "M.galois_energy_is_a_pair_count",
+  "status": "PROVED",
+  "verified_how": "Proved in two lines from the antipodal balance; verified on all 4741 vanishing records over all subsets at the tested conductors. Sharp, with the full circle as the extremal case. It gives the first infinite family -- mass 2^a - 1 -- for which the non-lacunarity conjecture is a theorem. The full strength of the descent is n/4 mod-2 conditions one conductor down."
+ },
+ "K.combinatorics.the_master_congruence_of_a_tiling_pencil": {
+  "concepts": [
+   "C.large_values"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.cyclotomic",
+   "D.signal"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "Removes a literature dependency by proving the case directly, and supplies the energy identity that the two-sided Blaschke localisation then uses.",
+  "provenance": [
+   {
+    "commit": "74ed9eba",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_NS1002_20260906.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "A tiling pencil satisfies a master congruence whose X-adic part forces the low power sums to vanish -- so a large enough support forces the cosets outright -- and whose root-wise part gives a star identity, a resultant product and the Szego formula. Together they kill the degree-one case in four lines, removing an external citation from the fold tower.",
+  "states": "M.galois_dilation_intertwines_with_the_power_map",
+  "status": "PROVED",
+  "verified_how": "Proved, with the upper half of the support range closed unconditionally, superseding an earlier partial statement. The Szego formula expresses the resultant as an exponential of a power-sum energy, and the energy identity follows; the Poisson-kernel form, Lowner measure preservation and a per-block reciprocal-derivative identity are recorded with it."
  },
  "K.combinatorics.the_minors_are_rectangular_schur_functions": {
   "concepts": [

@@ -4039,3 +4039,199 @@ system does not supply. Stated intrinsically, so it is clear what would have to 
 proved for the technique to apply.
 
 `--lint`: 0 problems.
+
+## Batch 65 — NS1003 §§29–33 and NS1002 §§26–28: the safety condition as a pair count
+
+**Span** `d762f1e` → `4b757ee` (11 commits, 10 notes — two are ledger/handoff).
+Cursor `d118bed` → `4b757ee`; 169/258 processed, 89 remaining.
+
+**§32 is the cleanest reformulation in the whole campaign.** From Ramanujan sums at a
+2-power conductor, the Galois mean of the squared record is the **non-negative integer**
+`R_j − R'_j` — ordered pairs of `j`-subsets with equal sums, minus those with antipodal
+sums. So the safety condition is exactly `R_j > R'_j`: *equal-sum pairs strictly
+outnumber antipodal-sum pairs*. No analysis in it at all. Safety at the second layer
+follows in five lines, and vanishing is dilation-stable, so any counterexample is a
+whole orbit.
+
+**§§29–30 is the root of the valuation machinery, and the earliest `𝔽_2` statement yet.**
+`v(ζ^s − ζ^t) = 2^{v₂(s−t)}`, so the p-adic Newton polygon of a record **is** the 2-adic
+distance profile of the set from that point — and *because the residue field is `𝔽_2`,
+every leading coefficient is a parity count*. Dated 2026-09-07, at the very start of the
+NS1003 arc. The diagnosis §125 states was written down in the arc's opening section.
+
+**NS1002 §28 is the campaign's only hypothesis-free safety statement.** A vanishing
+record forces antipodal balance of the subset-sum counts, so the record is nonzero
+whenever `C(k,j)` is odd — **every** multiset on a 2-power polygon, no fold-injectivity,
+sharp. Verified on all 4741 vanishing records over all subsets at the tested conductors.
+Later sections keep recovering it as a corollary (balance criterion, mod-`𝔭` shadow of
+the tower, Walsh expansion); this is where it is actually proved.
+
+**§31 unifies the prize's two halves as one count**: for a coset union the record
+polynomial is a polynomial in `X^M`, so the certificate is a subset sum of roots of
+unity and every census is a distinct-subset-sums count, evaluated exactly.
+
+**§33** gives block rigidity a p-adic form with no tiling hypothesis: collinear locators
+make the blocks **equipotential** sets for the ultrametric potential.
+
+`--lint`: 0 problems.
+
+## Batch 66 — NS1002 §§21–26 and NS1001 §20: one branch discharged, and why the other resists
+
+**Span** `5a5a534` → `74ed9eb` (13 commits, 9 notes).
+Cursor `4b757ee` → `74ed9eb`; 182/258 processed, 76 remaining.
+
+**§24 discharges block rigidity in the affine branch outright, at the prize's own
+parameters.** The fibre values there are *roots of unity*, so the Galois dilation
+intertwines with the `a`-th power map; clearing denominators gives a polynomial of degree
+`≤ 2ad` vanishing at `rM` points, hence identically, forcing `a | deg G` for every odd
+`a ≤ r/2` and so `deg G = 0` — every block is a coset. Explicit sufficient bounds
+(`r ≥ 26`, `M ≤ 15015`) that the deployed parameters meet.
+
+**And §25 says why the other branch resists, in the same breath**: there the fibre
+values are *not* roots of unity, so the Galois argument degenerates; the replacement is
+that the parameters lie in the maximal totally real subfield — a strong-antichain
+condition. That pairing is worth more than either half alone, so both are filed against
+the same formula.
+
+**§21 removes a literature dependency by proving the case.** The master congruence's
+`X`-adic part forces the low power sums to vanish (closing the upper support range
+unconditionally); its root-wise part gives the star identity, a resultant product and
+the Szegő formula, which kill degree one in four lines.
+
+**§23 closes the affine branch by squeezing, and records the margin.** The energy and
+harmonic identities push the pencil's roots away from the origin; the star identity at
+the extremal root pushes them away from the circle; the two are incompatible in an
+explicit finite range. At the prize some root sits within `3e−5` of the circle — the
+argument's actual room, written down rather than left implicit.
+
+**§22 + §25** reduce the first branch to one residual degree being zero, equivalently the
+dihedral tilings, with exhaustive evidence that a positive degree admits at most two
+blocks.
+
+`--lint`: 0 problems.
+
+## Batch 67 — NS1001 §§14–20 and O026 §§166–170: what each instrument cannot do
+
+**Span** `f22935d` → `68ccfc8` (22 commits, 9 notes — several merges).
+Cursor `74ed9eb` → `68ccfc8`; 204/258 processed, 54 remaining.
+
+This stretch is unusually rich in **fences with reasons**, which is the most valuable
+kind of node the corpus can carry, and three of them are about the campaign's own
+principal tools.
+
+**NS1001 §19: the 2-adic place alone cannot finish.** Tree-uniformity is satisfied by
+*every* orbit partition of the binary tree, so no condition read off the tree
+distinguishes the intended partitions. That is why the affine branch had to be closed by
+a Galois argument (§24) and an archimedean squeeze (§23) rather than p-adically.
+
+**NS1001 §14: propagation must be characteristic-zero.** Null sets are abundant over the
+prime field — about `2^60545` accidental ones per clique — and structured only over the
+algebraic closure. So that link cannot be argued modulo the prime, and the syzygy
+criterion makes every census-bearing family an excess intersection whose only known
+source is the fold.
+
+**NS1001 §15: the graph tools see only packing**, so colouring and clique methods cannot
+reach the census. The right object is the block-locator pencil; for `M = 2` a Lang-type
+theorem forces antipodal or mirror pairs, and for general `M` the torsion-point bounds
+fall short **by about 1.4** — the shortfall quantified, so it is clear what improvement
+would be needed rather than merely that the route is open.
+
+**NS1001 §17** says which of the domain's symmetries carry information in the block
+frame: the half rotation imposes nothing, the quarter rotation transfers the antipodal
+partition, and the eighth root decouples quarter-orbits; the ultrametric localises every
+profile difference to two sibling subtrees (exhaustive at `n = 64`).
+
+`--lint`: 0 problems.
+
+## Batch 68 — NS1001 §§1–13 and O026 §§146–161: what the problem is, in one sentence
+
+**Span** `3bad14f` → `a16ba6b` (21 commits, 8 substantive notes).
+Cursor `68ccfc8` → `a16ba6b`; 225/258 processed, 33 remaining.
+
+**NS1001 §13 is the best one-sentence statement of the whole problem in the campaign.**
+*The smooth domain enters exactly once, as the subgroup whose cosets are the fibres of
+the pencil; the fold supplies the attack; and the safety half is the assertion that
+nothing else supplies large fibres.* The periodic attack is precisely fold-invariance of
+the fibre function at every null set — absent on polygons without subgroups. Banked as
+`K.coding.the_smooth_domain_enters_exactly_once`.
+
+**§§9–10 says exactly what a characteristic-zero proof would buy, and what it would
+not.** The piercing count is upper semicontinuous, the bound is one first-order
+sentence, so a proof over `ℂ` gives the safety half over `𝔽_p` for all large `p` — but
+the threshold is **ineffective**. The attack side transfers effectively. So a deployed
+guarantee needs a proof *at* the named prime, not a transfer.
+
+**§§1–3 constrains the safety programme at the outset.** Over `𝔽_p` there are words with
+no lift to `ℤ[ζ]`, which makes every Galois and vanishing-sum argument inapplicable: the
+safety half must be **field-free**. That is precisely the class of argument the campaign
+is strongest at, which is why the ineffective transfer above matters so much. It also
+carries a correction: distinct certificates are separated by a *difference* of rungs,
+not by one.
+
+**§7 fences five routes as TERMINAL**, each at a named step rather than abandoned; and
+§8 records that every algebraic-geometric count of this kind is **at least a million bits
+off**, local structure saving only a constant.
+
+**O026 §154** gives the campaign's first *unconditional* twisted census, below `2^100`,
+from the same fourth-moment lever that bounds the mass of a vanishing record — one
+instrument, two uses.
+
+`--lint`: 0 problems; closed 57 → 58.
+
+## Batch 69 — O026 §§122–153: the residual isolated, and GAP BACKFILL 3 CLOSED
+
+**Span** `9f985fe` → `6d7e4ae` (33 commits, 8 substantive notes).
+Cursor `a16ba6b` → `6d7e4ae`; **258/258 processed, 0 remaining. The gap is closed.**
+
+**§145 is the most comprehensive fence in the corpus.** The residual is isolated as a
+subspace-design bound — how many hyperplanes of the attacker's pencil contain a twisted
+plane — equivalent to rung-2 piercing of the decimated word, which is exactly where the
+descent stops. Six named techniques are each followed to where they stop: Galois and
+vanishing-sum arguments, character sums, subspace designs, MacWilliams, norm floors,
+counting. With the sizes recorded (`2^251.5` twisted sets, ~122 designable incidences,
+`2^−3.5` expected accidents). That is what makes it a research problem rather than a gap
+nobody has pushed on.
+
+**§123 corrects the margin by widening the object, not by finding an error.** The prize
+quantifies over *pairs*; the earlier sections counted one word. The answer point stands
+with **3.8 bits of margin, not 33**.
+
+**§§136–137, extended in §150**, narrow the attack surface: twists below the modulus are
+free, block-independent twists cost one condition per block, and **only self-pierced
+twists can move the certificate** — with three equivalent characterisations and a
+size floor at the prize. §150 extends it to arbitrary rank-one directions, so the safety
+map covers *all* census-bearing lines.
+
+**§151 separates the two remaining counts by kind**: the lower rung is a lattice
+enumeration (later carried out), the answer rung a second-generalized-Hamming-weight
+condition in an NP-hard family.
+
+---
+
+### Gap backfill 3, closed — batches 52–69, 258 commits
+
+`{claims 260, formulas 522, objects 43, closed 48}` → `{claims 355, formulas 553,
+objects 44, closed 58}`. 0 problems at every one of the 18 batch bounds.
+
+**What the backwards order bought**, with the node that records each:
+
+1. `K.combinatorics.safety_is_chebotarev_at_prime_power_order` — the campaign's central
+   diagnosis (*the residue field is `𝔽_2`*) dated to **§50, 2026-09-07**, at the arc's
+   opening, not to its fourth restatement three days later. Three later statements
+   linked `kin` to it.
+2. `K.cyclotomic.wall_record_factors_along_the_tower` `generalizes`
+   `K.cyclotomic.the_butterfly_is_the_recursion_the_domain_provides` — §125's tower is
+   §37's butterfly iterated, **eighteen sections earlier**, uncited.
+3. `K.coding.the_descent_covers_only_coordinate_section_lines` — §§75–76 correct the
+   scope of §§72–73 one and two days *after* they were banked; read in the right order.
+4. `K.cyclotomic.the_qi_trace_form_of_the_dropout_is_dead` — a section-independence claim
+   established at two conductors and false at the third.
+5. `K.padic.the_two_lemma_proof_shape_is_dead` with §§80, 97, 125 — **one tie seen four
+   ways**, not four obstructions.
+
+**Ten closures**, each with a reproducible witness or a named stopping step. **Three
+priority corrections**: the energy identity (§91 before §120), the divided-difference
+reading (§96 before §100), the diagnosis (§50 before §§97, 125).
+
+`STATE.json` → `mode: incremental`, watermark `6437fbe5`. The commits above that
+watermark are corpus batches 52–69 themselves and carry no mathematics to sweep.

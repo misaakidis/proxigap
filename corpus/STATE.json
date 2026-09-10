@@ -1,13 +1,13 @@
 {
  "_comment": "The cursor. A resuming session reads corpus/PLAN.md IN FULL, then corpus/APPROACH.md (what the first build measured, and the four changes that follow), then this file, then the tail of LOG.md, then the four registries. Before writing about any subject, call `dossier` on it.",
  "backfill": {
-  "_comment": "GAP BACKFILL 3, ACTIVE. The 258 commits from 6437fbe5 (2026-09-10, HEAD) down to c426586 (2026-09-05, the previous watermark) are walked BACKWARDS, newest first, so every correction is read before the thing it corrects. The span is O026 SS122-171, NS1001 SS1-20, NS1002 SS21-28, NS1004 SS1-12 and NS1003 SS29-125 -- five parallel lanes that merge, so the backwards order matters more here than usual: the later lanes retract each other in place.",
+  "_comment": "GAP BACKFILL 3, COMPLETE. The 258 commits from 6437fbe5 (2026-09-10, HEAD) down to c426586 (2026-09-05) were walked BACKWARDS, newest first, in batches 52-69 -- so every correction was read before the thing it corrects. That ordering paid repeatedly: it dated the campaign's central diagnosis (the residue field is F_2) to section 50 on 2026-09-07 rather than to its fourth restatement three days later; it found the tower factorisation of section 125 to be section 37's butterfly iterated, eighteen sections earlier; it caught two scope corrections landing one and two days AFTER the sections they correct; and it read four independent sightings of one tie as one obstruction rather than four. See LOG.md batches 52-69.",
   "batches": 0,
-  "commits_processed": 158,
-  "commits_remaining": 100,
+  "commits_processed": 258,
+  "commits_remaining": 0,
   "commits_total": 258,
-  "completed": false,
-  "cursor": "d118bed",
+  "completed": true,
+  "cursor": "6d7e4ae",
   "prior_backfill": {
    "_comment": "GAP BACKFILL, COMPLETE. The 714 commits from bdd0790 (2026-08-20) to c426586 (2026-09-05) were walked BACKWARDS, newest first, in batches 20-51 -- so every correction was read before the thing it corrects. That ordering paid: it caught the answer point's general law generalising rather than colliding with the banked instance, a third object called the weight floor dated two days BEFORE the note that established the first two, a base-constant floor the exact value violates, and [GG25]'s own section 6 retracting the local-property obstruction its section 5 raised. See LOG.md batches 20-51.",
    "batches": 32,
@@ -29,7 +29,7 @@
   "started_from_head": "6437fbe5",
   "target": "c426586"
  },
- "batch": 64,
+ "batch": 69,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
@@ -37,11 +37,11 @@
  "checkpoint_after_batch": "PASSED at batch 10 of the first backfill. NEXT: after 5 gap batches, on PLAN Part VI's questions plus one -- what fraction of new nodes are at read_depth NOTE with a pinned anchor? If not near 1, the tools were not the cause.",
  "counts": {
   "bridges": 36,
-  "claims": 333,
-  "closed": 57,
+  "claims": 355,
+  "closed": 58,
   "concepts": 145,
   "domains": 11,
-  "formulas": 551,
+  "formulas": 553,
   "literature": 81,
   "objects": 44,
   "quarantined": 3,
@@ -64,12 +64,12 @@
   }
  ],
  "incremental": {
-  "_comment": "ACTIVE. The gap backfill reached bdd0790, so the watermark moves to c426586 -- the head the backfill started from. From here forward is an increment: under ~50 commits may be walked forward, because the history beneath is banked and a retraction lands on a node that already exists. Over that, it is a backfill and is walked backwards.",
+  "_comment": "ACTIVE. Gap backfill 3 reached c426586, so the watermark moves to 6437fbe5 -- the head that backfill started from. The commits ABOVE that watermark in this session are corpus batches 52-69 themselves, which carry no new mathematics and need no sweep. From 6437fbe5 forward is an increment: under ~50 commits may be walked forward, because the history beneath is banked and a retraction lands on a node that already exists. Over that, it is a backfill and is walked backwards.",
   "backfill_threshold_commits": 50,
-  "watermark": "c426586",
-  "watermark_date": "2026-09-05"
+  "watermark": "6437fbe5",
+  "watermark_date": "2026-09-10"
  },
- "mode": "backfill",
+ "mode": "incremental",
  "next_coherence_sweep_after_batch": 10,
  "open_contradictions": [
   "fold entropy: nilpotent (R62) vs full shift (R348) — quarantined, batch 11",
@@ -79,7 +79,7 @@
  "saturation": {
   "consecutive_dry_batches": 0,
   "new_claims_last_batch": 4,
-  "note": "gap backfill 3, batches 52-60: 45 claims, 22 formulas, 1 object, 2 edges, 6 closures; no dry batch has ever occurred"
+  "note": "gap backfill 3, batches 52-69: 95 claims, 22 formulas, 1 object, 4 edges, 10 closures over 258 commits; no dry batch has ever occurred across 69 batches"
  },
  "workflow": {
   "before_writing_about_a_subject": "dossier(<id>)  /  python3 corpus/build.py --dossier <id>",
