@@ -1,4 +1,41 @@
 {
+ "M.galois_energy_is_a_pair_count": {
+  "area": "combinatorics",
+  "expr": "sum_{u in (Z/n)^*} |sigma_u(e_j(T))|^2 = (n/4) sum_v (N_j(v) - N_j(v+n/2))^2 = (n/2) (R_j - R'_j)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Exact, from the Ramanujan sums of a 2-power conductor. R_j and R'_j are the numbers of ORDERED pairs of j-subsets of T with equal, respectively antipodal, sums. So the Galois mean of the squared record is the non-negative INTEGER R_j - R'_j, and the safety condition is exactly the strict inequality R_j &gt; R'_j: equal-sum pairs strictly outnumber antipodal-sum pairs.",
+  "kind": "IDENTITY",
+  "payoff": "The archimedean face of the safety condition in one line, with no analysis in it: a strict inequality between two integer pair counts.",
+  "provenance": [
+   {
+    "commit": "dee5897b",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_j": {
+    "range": "non-negative integers",
+    "role": "count of j-subsets with a given sum"
+   },
+   "R_j": {
+    "range": "non-negative integers",
+    "role": "ordered equal-sum pairs"
+   },
+   "T": "O.witness",
+   "e_j": "O.e_j",
+   "sigma_u": {
+    "range": "(Z/n)^*",
+    "role": "the Galois embeddings"
+   }
+  },
+  "verified_how": "Exact identity; it turns the campaign's non-lacunarity conjecture into a combinatorial inequality about subset-sum pair counts, and vanishing is stable under every dilation, so any counterexample would be a whole dilation orbit."
+ },
  "M.record_is_a_vanishing_sum_of_roots_of_unity": {
   "area": "combinatorics",
   "expr": "e_j(T_x) = sum_{|S| = j} zeta^{sigma(S)} prod_{s in S} x_s ;  e_j(T) = 0 &lt;=&gt; N_a = N_{a+h} for all a &lt;=&gt; (1 + q^h) | sum_a N_a q^a",

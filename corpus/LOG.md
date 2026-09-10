@@ -4039,3 +4039,38 @@ system does not supply. Stated intrinsically, so it is clear what would have to 
 proved for the technique to apply.
 
 `--lint`: 0 problems.
+
+## Batch 65 — NS1003 §§29–33 and NS1002 §§26–28: the safety condition as a pair count
+
+**Span** `d762f1e` → `4b757ee` (11 commits, 10 notes — two are ledger/handoff).
+Cursor `d118bed` → `4b757ee`; 169/258 processed, 89 remaining.
+
+**§32 is the cleanest reformulation in the whole campaign.** From Ramanujan sums at a
+2-power conductor, the Galois mean of the squared record is the **non-negative integer**
+`R_j − R'_j` — ordered pairs of `j`-subsets with equal sums, minus those with antipodal
+sums. So the safety condition is exactly `R_j > R'_j`: *equal-sum pairs strictly
+outnumber antipodal-sum pairs*. No analysis in it at all. Safety at the second layer
+follows in five lines, and vanishing is dilation-stable, so any counterexample is a
+whole orbit.
+
+**§§29–30 is the root of the valuation machinery, and the earliest `𝔽_2` statement yet.**
+`v(ζ^s − ζ^t) = 2^{v₂(s−t)}`, so the p-adic Newton polygon of a record **is** the 2-adic
+distance profile of the set from that point — and *because the residue field is `𝔽_2`,
+every leading coefficient is a parity count*. Dated 2026-09-07, at the very start of the
+NS1003 arc. The diagnosis §125 states was written down in the arc's opening section.
+
+**NS1002 §28 is the campaign's only hypothesis-free safety statement.** A vanishing
+record forces antipodal balance of the subset-sum counts, so the record is nonzero
+whenever `C(k,j)` is odd — **every** multiset on a 2-power polygon, no fold-injectivity,
+sharp. Verified on all 4741 vanishing records over all subsets at the tested conductors.
+Later sections keep recovering it as a corollary (balance criterion, mod-`𝔭` shadow of
+the tower, Walsh expansion); this is where it is actually proved.
+
+**§31 unifies the prize's two halves as one count**: for a coset union the record
+polynomial is a polynomial in `X^M`, so the certificate is a subset sum of roots of
+unity and every census is a distinct-subset-sums count, evaluated exactly.
+
+**§33** gives block rigidity a p-adic form with no tiling hypothesis: collinear locators
+make the blocks **equipotential** sets for the ultrametric potential.
+
+`--lint`: 0 problems.

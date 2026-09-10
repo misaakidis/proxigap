@@ -76,6 +76,35 @@
   "status": "DERIV",
   "verified_how": "A reading, not a theorem. Supported by the four refuted corner models of the same section, whose common feature is that each tries to compute the corner depth from a metric or parity statistic; and by section 120(e)'s F_257 counterexample, which shows the unramified face where 2 is invertible is one-directional."
  },
+ "K.padic.blocks_are_equipotential_sets": {
+  "concepts": [
+   "C.ultrametric",
+   "C.ultrametric_energy"
+  ],
+  "domains": [
+   "D.padic",
+   "D.lattice",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "Gives block rigidity a p-adic form that needs no tiling hypothesis, and reduces the first branch to a single scalar condition.",
+  "provenance": [
+   {
+    "commit": "e8ec27f1",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Collinear locators force the differences of the ultrametric potential to be constant on each block: the blocks are EQUIPOTENTIAL sets, the p-adic shadow of the blocks being level sets of a rational map. It holds in both branches with no tiling hypothesis and is selective, admitting only about a tenth of disjoint triples while keeping all collinear ones.",
+  "states": "M.tie_free_coordinates",
+  "status": "PROVED",
+  "verified_how": "Derived by taking valuations at the ramified prime of the collinearity relation, using the distance law for differences of roots of unity. Selectivity measured: it admits 12 216 of 120 120 disjoint triples and keeps all 1 328 collinear ones at the tested parameters."
+ },
  "K.padic.corner_constants_are_one_universal_profile": {
   "concepts": [
    "C.carry_law",
@@ -514,6 +543,35 @@
   "states": "M.ground_component_law_9h_over_4_refuted",
   "status": "MEASURED",
   "verified_how": "Direct computation at 2048 with tail 10; the feeding slices drift (odd slices descend 9, 8, 7, 6 from h = 64 to 512), which is the mechanism."
+ },
+ "K.padic.the_newton_polygon_is_the_distance_profile": {
+  "concepts": [
+   "C.ultrametric",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic",
+   "D.combinatorics"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "The root of the whole valuation machinery, and the EARLIEST place the campaign writes down that the residue field being F_2 turns every leading coefficient into a parity -- the diagnosis four later sections restate.",
+  "provenance": [
+   {
+    "commit": "6f666dea",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Expanding the record polynomial at a polygon point gives an exact triangular identity in the displacements, and since v(zeta^s - zeta^t) = 2^{v_2(s-t)}, the p-adic Newton polygon of a record IS the 2-adic distance profile of the set from that point. Because the residue field is F_2, every leading coefficient is a parity count.",
+  "states": "M.tie_free_coordinates",
+  "status": "PROVED",
+  "verified_how": "Exact triangular identity; the valuation of a displaced record is at least the minimal weight with equality iff the number of minimal-weight subsets is ODD, and the record's valuation is the minimum over the expansion."
  },
  "K.padic.the_open_ground_state_statements_are_self_similar": {
   "concepts": [

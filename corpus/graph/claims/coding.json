@@ -810,6 +810,35 @@
   "status": "PROVED",
   "verified_how": "[L] enumerated across the commitment-layer entry, system by system"
  },
+ "K.coding.both_halves_of_the_prize_are_one_count": {
+  "concepts": [
+   "C.lucas"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics",
+   "D.cyclotomic"
+  ],
+  "holds_in": [
+   "G.prize",
+   "G.smooth"
+  ],
+  "object": "O.eps_mca",
+  "payoff": "Unifies the prize's two halves as one counting problem, and puts the answer point in closed form -- which is what makes the margin at the deployed parameters computable rather than estimated.",
+  "provenance": [
+   {
+    "commit": "489852d8",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "For a union of cosets the record polynomial is a polynomial in X^M, so the two-term line's certificate is a SUBSET SUM of roots of unity and every census in the campaign is a distinct-subset-sums count. Two subsets have the same sum iff their signed difference is antipodally balanced, so the count depends only on the ternary state of each antipodal pair.",
+  "states": "M.galois_energy_is_a_pair_count",
+  "status": "PROVED",
+  "verified_how": "The coset record polynomial factors exactly; the distinct-sum count is evaluated by the vanishing-sums theorem for 2-power roots of unity, giving a clean power of three, and the answer point follows in closed form for all four rates."
+ },
  "K.coding.both_refutations_rest_on_prime_distribution": {
   "concepts": [
    "C.prime_selection"

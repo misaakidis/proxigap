@@ -2613,6 +2613,17 @@ by inflation-restriction: the subgroup fixing the charge lies in the character's
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.the_comma,C.ramification_breaks → [M.tiv_is_chi_minus2] via C.character_panel → [M.panel_theorem] via C.character_panel
 - `c426586` SAFETY.md
 
+### `M.galois_energy_is_a_pair_count`
+
+```
+sum_{u in (Z/n)^*} |sigma_u(e_j(T))|^2 = (n/4) sum_v (N_j(v) - N_j(v+n/2))^2 = (n/2) (R_j - R'_j)
+```
+- IDENTITY, PROVED
+- holds when: Exact, from the Ramanujan sums of a 2-power conductor. R_j and R'_j are the numbers of ORDERED pairs of j-subsets of T with equal, respectively antipodal, sums. So the Galois mean of the squared record is the non-negative INTEGER R_j - R'_j, and the safety condition is exactly the strict inequality R_j &gt; R'_j: equal-sum pairs strictly outnumber antipodal-sum pairs.
+- regimes: G.smooth
+- verified: Exact identity; it turns the campaign's non-lacunarity conjecture into a combinatorial inequality about subset-sum pair counts, and vanishing is stable under every dilation, so any counterexample would be a whole dilation orbit.
+- `dee5897b` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.gamma_discharge`
 
 ```

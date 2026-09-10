@@ -421,6 +421,35 @@
   "status": "PROVED",
   "verified_how": "Exhaustive at n = 8 and 16 for the failure on combs and the restoration on the fold-injective locus. The identification of Frenkel's p-adic argument with the campaign's ladder is line by line."
  },
+ "K.combinatorics.safety_is_equal_sums_outnumbering_antipodal_sums": {
+  "concepts": [
+   "C.ultrametric_energy",
+   "C.large_values"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.cyclotomic",
+   "D.signal"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "The cleanest of the campaign's reformulations of the safety condition, and the one that makes the archimedean and combinatorial faces the same statement.",
+  "provenance": [
+   {
+    "commit": "dee5897b",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The Galois mean of the squared record is the non-negative integer R_j - R'_j, the difference between the numbers of ordered pairs of j-subsets with equal and with antipodal sums. So the safety condition is exactly the strict inequality R_j &gt; R'_j -- a combinatorial statement with no analysis in it -- and vanishing is stable under every dilation.",
+  "states": "M.galois_energy_is_a_pair_count",
+  "status": "PROVED",
+  "verified_how": "Exact, from Ramanujan sums at a 2-power conductor; safety at the second layer follows in five lines. Dilation stability means a counterexample would have to be a whole orbit, not a single set."
+ },
  "K.combinatorics.selection_rules_are_sieve_free": {
   "concepts": [
    "C.transfer_channel"
@@ -502,6 +531,35 @@
   "states": "M.exact_growth_law_depth_saturates",
   "status": "PROVED",
   "verified_how": "The kernel computed from the closed formula at h = 32, 64, 128: the twist vanishes exactly on 4 | v, with reflection, one class on v = 2 mod 4, and a pairing law over odd v. Section 64 then proves two of those laws by parity of periods in F_2[Z/h] and identifies the exact value, showing the SHALLOW term alone carries every law."
+ },
+ "K.combinatorics.the_lucas_criterion_needs_no_hypothesis": {
+  "concepts": [
+   "C.lucas",
+   "C.frobenius"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.cyclotomic"
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "object": "O.safety",
+  "payoff": "The only unconditional, hypothesis-free safety statement in the campaign, and the one that later sections keep recovering as a corollary -- from the balance criterion, from the mod-p shadow of the tower, and from the Walsh expansion.",
+  "provenance": [
+   {
+    "commit": "199f1262",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1002_20260906.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "A vanishing record forces the subset-sum counts to be antipodally balanced, so doubling the set makes the record even one conductor down, and reducing modulo the prime above 2 makes the binomial coefficient even. Hence the record is nonzero whenever C(k,j) is odd -- for EVERY multiset on a 2-power polygon, with no fold-injectivity hypothesis, and sharply.",
+  "states": "M.galois_energy_is_a_pair_count",
+  "status": "PROVED",
+  "verified_how": "Proved in two lines from the antipodal balance; verified on all 4741 vanishing records over all subsets at the tested conductors. Sharp, with the full circle as the extremal case. It gives the first infinite family -- mass 2^a - 1 -- for which the non-lacunarity conjecture is a theorem. The full strength of the descent is n/4 mod-2 conditions one conductor down."
  },
  "K.combinatorics.the_minors_are_rectangular_schur_functions": {
   "concepts": [
