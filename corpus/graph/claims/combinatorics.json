@@ -446,6 +446,43 @@
   "status": "MEASURED",
   "verified_how": "Measured at h = 32, 64, 128 over five wall pairs; the k = 1 rank h/8 + 2 is upgraded to a theorem for all h in section 110 via the group-ring computation in F_2[G]."
  },
+ "K.combinatorics.the_tie_wall_recurs_in_every_coordinate_system": {
+  "concepts": [
+   "C.ultrametric",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.padic"
+  ],
+  "evidence": [
+   {
+    "harness": "experiments/ns1003au_decimation.py",
+    "null": "the merge either decides everything, or its failures are numerical rather than structural",
+    "scale": "1358 windows across h = 8 to 128",
+    "verdict": "no mismatch anywhere it decides, but coverage falls 62.5 to 33.6 percent as h grows -- the undecided cases are structural ties, not noise",
+    "what": "fraction of Toeplitz windows the decimation merge decides, and whether it ever disagrees where it decides"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.ladder",
+  "payoff": "Names the recurring obstruction as ONE wall seen in several coordinate systems rather than several obstructions -- which is the same conclusion sections 97 and 125 reach for a different reason, and it is why a tie-breaking mechanism, not a better coordinate system, is what is needed.",
+  "provenance": [
+   {
+    "commit": "223092e6",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The decimation merge with the row rung one level down is exact wherever it decides -- 1358 windows, no mismatch -- but it decides only 62.5 percent of windows at h = 8 falling to 33.6 percent at h = 128. The undecided cases are structural ties, and this is the THIRD independent instance of the same wall in a third coordinate system.",
+  "states": "M.tie_free_coordinates",
+  "status": "MEASURED",
+  "verified_how": "Measured; coverage of the two rungs on the row side was separately 78.0 percent of windows at n = 16."
+ },
  "K.combinatorics.trichotomy": {
   "concepts": [
    "C.lucas",

@@ -3831,3 +3831,39 @@ certificates — proved at the named prime with 0.11 bits to spare, later widene
 **safety** half.
 
 `--lint`: 0 problems; closed 53 → 54.
+
+## Batch 59 — NS1003 §§78–81 and NS1004 §§6–12: the wall is one wall, and the corpus's own reason to exist
+
+**Span** `dcb5480` → `dba4279` (13 commits, 10 notes — two are sweeps, one a synthesis
+rewrite).  Cursor `40b8709` → `dba4279`; 94/258 processed, 164 remaining.
+
+**NS1004 §§7–9 separates what is about the prime 2 from what is not.** The ground-state
+law and the Frobenius tower hold at **every** prime — two lines from the q-binomial
+theorem — and at `p = 2` the general law *is* §57's `h − 2^{v₂l}`, which the campaign
+had stated only at 2. Exact at 11 conductors over `p = 2,3,5,7,11,13`. So the
+difficulty is **not** that these laws are 2-adic accidents; by elimination it is the
+residue field, which is where §97 and §125 independently arrive.
+
+**§80 records the third sighting of one wall.** The decimation merge never disagrees
+where it decides (1358 windows, no mismatch) but its coverage falls 62.5 → 33.6 percent
+as `h` grows, and the undecided cases are *structural ties*. Filed as one wall seen in
+a third coordinate system, not a third obstruction — which is why what is needed is a
+tie-breaking mechanism, not a better coordinate system.
+
+**§78–79 close a family outright.** A set with the 2-adic difference profile of an
+interval is full-spark with exact valuations; every full section and every odd-step AP
+fold has that profile, so safety closes on that family at *every* 2-power conductor.
+Three names — interval profile, 2-adically balanced fold, complement-balanced — turn
+out to be one condition.
+
+**And the batch documents the corpus's own justification, from inside the campaign.**
+NS1004 §§11–12's repo sweeps found that `fold-injective`, coined 2026-09-02, returns no
+earlier hits *by construction*, while the object has a dense August history under
+`pair-free`, `the Keystone` and `safety` — cited by none of the four then-current lanes.
+And a literature brief written on 2026-09-08 *for this exact problem* had **zero**
+occurrences in the lanes that needed it; one lane's wall was another lane's wall in a
+third coordinate system. Banked as `K.method.a_new_name_hides_a_dense_prior_history`:
+absence under a name is not absence of the object, which is why a dossier's unread
+count matters more than its hit list.
+
+`--lint`: 0 problems.

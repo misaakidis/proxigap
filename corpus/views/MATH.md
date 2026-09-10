@@ -2753,6 +2753,17 @@ G(h) = 9h/4   [REFUTED at h = 2048, where G = 2h]
 - verified: Exact ground records computed to h = 1024 with bit-packed subset-sum counts: the component is 9 digits at 128-1024 and 8 at 2048, confirmed directly (tail 10). Section 89's cancellation rule on the drifting feeding slices reproduces 9, 9, 9 and PREDICTS the 8 at 2048, and gives at least 8 at 4096 where the recursion would give 9 -- a second-order cancellation. Harness experiments/ns1003be_ground_tower.py.
 - `fcf2215b` notes/PRIZE_PROOF_NS1003_20260907.md
 
+### `M.ground_state_law_at_every_prime`
+
+```
+v(e_l([0,q))) = q - p^{v_p(l)},   q = p^{m-1},  v(p) = phi(p^m);   prod_{i&lt;p} E_S(omega^i X) = 1 - (-1)^{p^m} X^{p^m}
+```
+- IDENTITY, PROVED
+- holds when: Any prime p, not only p = 2. Two lines from the q-binomial theorem, v(1 - zeta^a) = p^{v_p(a)}, and v_p(q - j) = v_p(j) for 0 &lt; j &lt; q, telescoping through F(x) = sum_{t &lt;= x} p^{v_p(t)}. At p = 2 with q = h this IS the half-circle law h - 2^{v_2 l}, which the campaign had stated only at p = 2.
+- regimes: G.general, G.smooth
+- verified: Exact at 11 conductors over p = 2, 3, 5, 7, 11, 13. Measured to hold for EVERY full section, which strengthens the earlier bound v(e_i(S)) &gt;= h/2 to an equality. The telescoping identity is proved at every prime from the bijection s -&gt; ps.
+- `c1bcfe8d` notes/PRIZE_PROOF_NS1004_20260908.md
+
 ### `M.growth_inequality`
 
 ```
