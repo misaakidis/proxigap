@@ -6113,6 +6113,17 @@ a_k / 2 = m_k / 2 + wrap_k + L(epsilonhat)_k
   - [M.elementary_form] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.tie_free_coordinates`
+
+```
+e_j(T) = sum_i r_i (zeta - 1)^i,   v(e_j(T)) = min_i ( i + h . v_2(r_i) )  exactly, with NO ties
+```
+- IDENTITY, PROVED
+- holds when: r_i are the integer Hasse derivatives of the antipodal-difference vector of the subset-sum counts. The minimum is attained ONCE because the quantities i + h v_2(r_i) are pairwise distinct modulo h for i in [0,h), so the valuation formula is exact rather than a bound. Depth is the number of low-order bits on which the antipodal counts agree; the safety condition is Delta not zero, and its strengthening is 8 not dividing Delta.
+- regimes: G.smooth
+- verified: Exact on all 20 496 records of pair-free sets with m at most 6 at n = 16, and on 3 441 records of arbitrary sets at n = 16, 32, 64; harness experiments/ns1003aw_tie_free.py (2 s). The rigid family's 5h/2 - 6 reads as 2h + (h/2 - 6) in these coordinates.
+- `40b87098` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.tiv_answer`
 
 ```

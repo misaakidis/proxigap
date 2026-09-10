@@ -3798,3 +3798,36 @@ invariant it rests on; §92's analytic reduction, whose residual (`N_c mod 4`) i
 superseded by the later ladder work.
 
 `--lint`: 0 problems; closed count 51 → 53.
+
+## Batch 58 — NS1003 §§82–86, and the prize's lower half landing
+
+**Span** `c122bb8` → `40b8709` (9 commits, 8 substantive notes).
+Cursor `3e22ac0` → `40b8709`; 73/258 processed, 185 remaining.
+
+**§82 is the foundation every later valuation stands on and almost never cites.** In
+the Hasse-derivative coordinates `e_j(T) = Σ r_i(ζ−1)^i` and
+`v(e_j(T)) = min_i(i + h·v₂(r_i))` **exactly, with no ties** — because the terms are
+pairwise distinct mod `h`. That tie-freeness is *why* an exact valuation exists at all,
+and therefore why the unique-minimum argument of §§113, 118, 120, 125 ever decides.
+Banked as a formula so the later nodes have something to rest on.
+
+**§85 retracts §84(b) one section after it was banked**, and the shape of the failure
+is worth keeping: the section was claimed to drop out of the `ℚ(i)`-trace on the
+evidence of conductors 32 and 64; at 128 there are **192 single-flip violations**. The
+surviving invariant is the `ℤ[ζ_8]`-component, whose mod-2 half *is* a theorem at every
+conductor. Filed with the moral attached — test a drop-out claim one conductor past
+where it looks safe.
+
+**§86's self-similarity is the same shape §125 finds later by a different route.** The
+lowest-weight layer of the component is an exact unit-combination of four slices of the
+same family one conductor-step down, so `(C0)`/`(C1)` are self-similar across
+conductors. §125 reaches "the same problem one level down" through subgroup
+containment; §86 reaches it through decimation. Two routes to one structure.
+
+**The prize's lower half landed in this span** (`2d0bc31`): exact enumeration at radius
+14 on `[0,83)` returns NONE after 18 899 s, giving `≥ 2^126.967 > 2^126.857` distinct
+certificates — proved at the named prime with 0.11 bits to spare, later widened to
+`2^127.55`. Banked, because it is the reason the whole remaining problem is the
+**safety** half.
+
+`--lint`: 0 problems; closed 53 → 54.

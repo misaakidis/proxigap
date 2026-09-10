@@ -707,6 +707,34 @@
   "status": "PROVED",
   "verified_how": "300, a milestone round; 302 shows the residual is free of it"
  },
+ "K.lattice.the_lower_half_is_proved_at_the_named_prime": {
+  "concepts": [
+   "C.large_values"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.coding",
+   "D.complexity"
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.eps_mca",
+  "payoff": "One of the prize's two halves, closed at the named prime. It is the reason the whole remaining problem is the SAFETY half, and it is what makes the campaign's residue finite.",
+  "provenance": [
+   {
+    "commit": "2d0bc31c",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Exact enumeration on I = [0,83) returns no lattice vector at radius 14, so every collision class of the ternary family has at most 6 members and the family yields at least 2^126.967 distinct certificates against a requirement of 2^126.857. The lower half of the prize is proved at the named prime, with 0.11 bits to spare.",
+  "states": "M.product_formula_ties_2adic_content_to_archimedean_size",
+  "status": "PROVED",
+  "verified_how": "Exact enumeration, 18 899 s, returning NONE at radius 14 on I = [0,83); the odd-complement family (3^83 - 1)/4 computed exactly; coverage exhaustive at z = 46, 48. Harness experiments/ns1003ao_plotkin_closure.py with --certify 14 83. A later run at dimension 84 and radius 13.5 (24 918 s) widens the margin to 2^127.55."
+ },
  "K.lattice.the_sis_regime_is_inverted": {
   "concepts": [
    "C.certify_absence"

@@ -628,6 +628,43 @@
   "status": "PROVED",
   "verified_how": "Depth preservation checked at the Q(zeta_8) node and at the root for the grounds at h = 16, 32, 64 (valuations 24, 64, 154) and a stored depth-3 witness at h = 128 (384). (E4) non-emptiness: in F_257 exactly the dilates t = 55 and t = -55 of the antipodal ground at conductor 128 have e_31 = 0, while over Z[zeta] that section has valuation 154 and is nonzero. Harness experiments/ns1003ch_merkle.py."
  },
+ "K.cyclotomic.the_qi_trace_form_of_the_dropout_is_dead": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "evidence": [
+   {
+    "harness": "experiments/ns1003ay_dropout.py, ns1003az_component.py",
+    "null": "the trace coordinate is a ground-state quantity mod 8 for every section, as section 84(b) claimed from conductors 32 and 64",
+    "scale": "all single-flip sections at conductor 128",
+    "verdict": "FALSE at 128 -- 192 single-flip violations at c = 8 and c = 40; the claim was an artefact of stopping at conductor 64",
+    "what": "whether the Q(i)-trace coordinate of the record is independent of the section"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "4ab71e45",
+  "object": "O.leaf_coordinate",
+  "payoff": "The clearest instance in this span of the campaign's own failure mode: a section-independence claim established at two conductors and false at the third. Any new drop-out claim should be tested one conductor past where it looks safe.",
+  "provenance": [
+   {
+    "commit": "4ab71e45",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "statement": "Section 84(b)'s claim that the section drops out of the Q(i)-trace is retracted in place: at conductor 128 there are 192 single-flip violations. The surviving section-independent invariant is the Z[zeta_8]-component -- the four coefficients at 0, h/4, h/2, 3h/4 -- with a proved certificate theorem, and the mod-2 half of the drop-out is a theorem at every conductor.",
+  "states": "M.tie_free_coordinates",
+  "status": "MEASURED",
+  "verified_how": "Retracted in place one section after it was banked, by extending the same computation one conductor further. The replacement invariant carries a proved certificate and the mod-2 half is proved at every conductor, because the linear and quadratic layers are divided differences of x^{h/2} at the removed points with closed forms that never land on 4Z."
+ },
  "K.cyclotomic.two_powers_only": {
   "concepts": [
    "C.total_ramification"
