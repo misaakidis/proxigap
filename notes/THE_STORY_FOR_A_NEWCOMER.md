@@ -6,13 +6,15 @@ parities, folds and carries; where `±i`, `√2`, `ζ_8` and `π` live; which of
 Boolean/ANF, Euclidean, trigonometric) are the same thing and which are not. It is written after
 `notes/PRIZE_PROOF_NS1003_20260907.md` §§98–110 and uses only what is proved there or measured there, with the
 status of every claim marked: **[P]** proved, **[T]** tested (measured at the conductors named), **[D]** discussion.
-It does not restate the proof chain; for that read `THE_GENERAL_CHAIN.md`. It ends, as every document of this
+Part I gives the mechanism; Part II (§§8–11) takes the framings and the words one by one. It does not restate the proof chain; for that read `THE_GENERAL_CHAIN.md`. It ends, as every document of this
 campaign ends, with the line that is still true: **the prize is not proved.**
 
 Read it with a pencil. Every picture below is at `h = 16` (roots of unity of order `2h = 32`), small enough to
 check by hand and large enough to show the pattern.
 
 ---
+
+# Part I — the mechanism
 
 ## 0. What the objects are, in one page
 
@@ -31,7 +33,7 @@ the safety half of the prize into a question about these numbers: *can a record 
 `2`-power roots of unity is always a sum of antipodal pairs `ζ^s + ζ^{s+h} = 0` (Rédei, de Bruijn, Lam–Leung), so the
 sets that matter are the **pair-free** ones, with no two positions `h` apart. **Safety(`j`)** is the statement that
 no pair-free `T` with `|T| ≥ j` has `e_j(T) = 0`. This document is about *why that statement has the shape it has*,
-not about whether it is proved (it is not, in general; see §9).
+not about whether it is proved (it is not, in general; see §12).
 
 **The fold.** Squaring, `ζ^s ↦ ζ^{2s}`, maps `μ_{2h}` onto `μ_h`. Its fibres are the antipodal pairs
 `{ζ^s, −ζ^s}`. A pair-free set is exactly a **section** of the fold: it picks at most one point over each point of
@@ -317,7 +319,287 @@ top bit of `t` plus a function of the lower bits*, an odometer's top wheel. That
 
 ---
 
-## 8. Your words, and what they are here
+# Part II — the framings and the words, one by one
+
+The author of the campaign put the question this way: *do you understand why it works this way on smooth domains?
+how can I think about it in a 2-adic or digital/Boolean/ANF/(Euclidean) framing, and are they all the same? is the
+ultrametric a "strong anti-chain"? are the fold, the (anti)symmetries, the cycle/ring, mod 2, the odds,
+induction/recursion, harmonics/octaves, ±i, √2, π, halves/quarters/thirds/cliques, reflections, images, holography,
+syzygies, trigonometry what makes the digits behave this way?* Part I gave the mechanism. This part takes the
+question literally: first the causal chain, then each framing, then each word, then a verdict. Status tags as in
+Part I; the pictures are again at `h = 16`.
+
+---
+
+## 8. Why it works this way on smooth domains: the causal chain
+
+Everything descends from one line of algebra. The minimal polynomial of `ζ` (order `2h = 2^{k+1}`) is
+`Φ_{2h}(X) = X^h + 1`, and `Φ_{2h}(1) = 2`. So `1 − ζ` has norm `2`, the ideal `(1 − ζ)` is a prime of norm `2`, and
+because the degree is `h`, the whole of `2` is its `h`-th power. Then, in order **[P]**:
+
+```
+smooth:  2h = 2^{k+1}
+  │
+  ├─ X^h + 1 is the minimal polynomial
+  │      ⟹ Σ_s a_s ζ^s = 0  iff  the coefficient vector is h-periodic (a_s = a_{s+h})
+  │      ⟹ the only vanishing sums are sums of antipodal pairs: no other regular polygon exists
+  │      ⟹ the sets that matter are pair-free, i.e. sections of the fold                          (§0, §1)
+  │
+  └─ Φ_{2h}(1) = 2   ⟹   2 = (unit)·(1−ζ)^h : total ramification
+         │
+         ├─ one prime above 2   ⟹  one chain of ideals (u^n)  ⟹  one tree, one notion of depth        (§2)
+         ├─ residue field 𝔽_2   ⟹  leading digits carry no coefficients  ⟹  every cancellation is a parity  (§4)
+         ├─ v(1 − ζ^s) = 2^{v_2 s}  ⟹  the weight of a root is the 2-part of its exponent
+         │                          ⟹  the fold tower of §1 and the weight tree of §2 are the same tree
+         └─ (ℤ/2h)^× = ⟨−1⟩×⟨5⟩ is a 2-group  ⟹  mod 2 its group algebra is local, it has no characters
+                                             ⟹  digits replace frequencies                              (§3, §9)
+```
+
+Now put an odd prime `p` into the conductor. `Φ_n(1) = 1` when `n` is not a prime power, so `1 − ζ_n` is a unit
+and nothing above 2 is forced to ramify totally: there are `φ(m)/f` primes above `2` (`m` the odd part, `f` the
+order of `2` modulo `m`), each with residue field `𝔽_{2^f}`; regular `p`-gons `1 + ω + ⋯ + ω^{p−1} = 0` are new
+vanishing sums; and the Galois group acquires characters of odd order that survive reduction mod `2`. Every arrow
+above breaks at once. So "smooth" is not a convenience for FFTs that happens to be available: it is precisely the
+hypothesis under which the arithmetic of records is a *digital* arithmetic.
+
+---
+
+## 9. The framings: which are the same, which are dual
+
+### 9.1 The 2-adic framing
+
+The natural home of the valuation is the completion `ℚ_2(ζ)`, with `|x| = 2^{−v(x)/h}`. Two ultrametrics appear,
+one on the ring and one on the positions, and they are the same tree seen from its two ends:
+
+- on **positions** `s ∈ ℤ/2h`: `d(s,s') = 2^{−v_2(s−s')}`. Its balls are the cosets of the subgroups
+  `2^a ℤ/2h`; the smallest balls (radius `2^{−k}`) are the pairs `{s, s+h}` — **the fibres of the fold**. The tree of
+  balls is the fold tower of §1, read from the leaves.
+- on **roots**: `v(1 − ζ^s) = 2^{v_2(s)} = 1/d(s,0)` in the exponent — *the closer an exponent is to `0`
+  `2`-adically, the closer the root is to `1` in the ring.* This is the weight of §2.
+
+So a statement "`v(x) ≥ n`" about a record is a statement about which bits of which exponents are set. Kummer's
+theorem (carries when adding binary numbers) and Lucas's theorem (binomials mod `2` are bit inclusions) are the
+two tools, and they are the whole of the `2`-adic framing. Example, at `h = 16`: `v_2 C(24, b) = 3 − v_2(b)` for
+`0 < b < 8` (§5), i.e. the layer `j − b` enters the record at the digit `3 − v_2(b)` octaves down.
+
+### 9.2 The digital framing
+
+Reduce mod `2`. The ring is `𝔽_2[u]/(u^h)`: `h` digits, one octave, and *one octave is not one bit*. Three levels of
+"mod 2" must be kept apart:
+
+```
+   mod 𝔭        one digit      the leading parity            (§4's rule at the first order)
+   mod 2 = 𝔭^h  h digits       one octave: the whole position structure of a set   (§3, §6, §7)
+   mod 2^t       t octaves      t rungs of the ladder: the flip bits enter t at a time (§4)
+```
+
+In this framing the roots are cellular automata. Multiplication by `ζ = 1 + u` sends the digit vector `x` to
+`x_n + x_{n−1}` at every `n` — Pascal's rule mod `2` — so the digits of `ζ^s` are **row `s` of Pascal's triangle
+mod `2`, the Sierpiński triangle**:
+
+```
+   ζ^0 : 1
+   ζ^1 : 11
+   ζ^2 : 1.1
+   ζ^3 : 1111
+   ζ^4 : 1...1
+   ζ^5 : 11..11
+   ζ^6 : 1.1.1.1
+   ζ^7 : 11111111
+```
+
+Addition is digitwise XOR; squaring sends digit `n` to digit `2n` (Frobenius). A record mod `2` is a finite XOR of
+Sierpiński rows, and its valuation is the first column where the XOR is `1`. That is the entire digital calculus.
+
+### 9.3 The Boolean / ANF framing
+
+Positions `x ∈ ℤ/h` are `k`-bit strings, the vertices of a hypercube; a `0/1` vector on positions is the truth
+table of a Boolean function `f` of the `k` bits; and by Lucas (§3) digit `n` of that vector is `Σ_{x ⊇ n} f(x)`,
+the sum over the subcube on which the bits of `n` are forced to `1` — the Möbius (Reed–Muller) transform, i.e. the
+**algebraic normal form** in the complemented variables. Two differences from the textbook Boolean world:
+
+1. **Order.** Reed–Muller filters monomials by degree. The ring filters digits by the *integer value* of the mask
+   `n`. The two orders agree on which digit is first only when the lowest mask is also lowest in degree, which it
+   need not be; the ring's order is the one with a meaning (it is the chain of ideals).
+2. **Carries.** With `y_b = u^{2^b}` the cyclic algebra has `y_b² = y_{b+1}` where the Boolean cube's algebra has
+   `y_b² = 0`. This is the arithmetic of `ℤ/2^k` against `(ℤ/2)^k`: `1 + 1 = 10`. In the ladder the carries are the
+   elementary symmetric functions of the flip bits.
+
+**A more intuitive framing, in this language (the author's preferred picture).** A record is
+`e_j(T) = Σ_x c(x) ζ^x` with `c(x)` the number of `j`-subsets of `T` summing to `x`. Since `ζ^{x+h} = −ζ^x`, only the
+**antipodal imbalance** `δ(x) = c(x) − c(x+h)`, `x ∈ ℤ/h`, matters, and `e_j(T) = 0` iff `δ ≡ 0`. Draw `δ` on the
+hypercube of positions. Then **[P]**:
+
+```
+   digit n of e_j(T)  (n < h)  =  parity of  Σ_{x ⊇ n} δ(x)        — the imbalance summed over a subcube
+   the record vanishes mod 2   ⟺  the imbalance is balanced (even) on every subcube {x ⊇ n}
+   the fold                    =   forget the top bit of the position (x and x+h have the same lower bits)
+   the Galois group            =   multiplication of positions by odd numbers: an affine odometer on the bits
+                                  (5 acts on the top bit as a flip after h/8 steps, §7)
+   the deeper rungs (mod 4, 8) =   the second, third binary digits of the counts c(x): the carries
+```
+
+Read this way, a record is a *balance sheet on a hypercube* and the ladder audits it one subcube-order at a time.
+Transversality (§12) becomes: *for a pair-free `T` the sheet cannot balance on every subcube at every order at
+once.* The picture makes the statement visible; it does not prove it.
+
+### 9.4 The Euclidean framing, in both senses
+
+**Euclid's algorithm.** The local ring is a discrete valuation ring: every element is `u^v·(unit)`, and repeated
+division with remainder by `u` produces the digits. The `2`-adic expansion *is* the Euclidean algorithm run in the
+ring, and the "Euclidean size" that decides which remainder is smaller is the integer order of the digit index.
+In this sense "Euclidean" is the same framing as "digital".
+
+**Euclidean geometry.** The chord `|1 − ζ^s| = 2 sin(πs/2h)` is a real length, and it is *not* the weight: the
+weight orders the odd roots as the farthest from `1`, the chord orders `ζ^1` as the nearest. The two orders are
+different faces of one number field, the non-archimedean and the archimedean, and they are tied by the **product
+formula**: for a unit or `S`-unit `x`, the sum of `log_2` of the chord lengths of all its Galois images equals its
+`2`-adic weight, up to the odd part of its norm (§99 **[P]**). Example: the `h/2` odd positions in `[0,h)` have weight
+`1` each, total `h/2 = v(√2)`; and indeed `∏_{s odd < h}(1 − ζ^s) = ±ζ^c·√2` (§99), so the product of those
+`h/2` chord lengths is `√2`. A `2`-adic count of odd positions and a trigonometric product of sines are the same
+sentence read at two places.
+
+### 9.5 The trigonometric framing, and π
+
+Everything archimedean is trigonometry: chords are sines, the half-system indicator `Σ_{m odd < h/2} ζ^{sm}` is a
+Dirichlet-type kernel, and the singles of §7 are, in this face, cosecants `1/(ζ^{s−d} − ζ^{d−s})` (§110(h)). `π`
+lives here and only here: it is the length of the unit circle, it enters through `sin(πs/2h)`, and it never appears
+in a digit. The deployed prime `r` enters the story through this face too (the odd part of a norm, §99, §103):
+the digits give certificates, the sizes give the norms.
+
+### 9.6 Verdict
+
+```
+       positions (truth table on ℤ/h)  ──── Lucas / Möbius ────▶  digits (ANF, integer order)
+              │                                                          │
+        Frobenius = fold                                           n ↦ 2n = carry
+              │                                                          │
+       positions at level h/2        ─────────────────────────▶  digits at level h/2
+
+   2-adic  =  digital  =  Euclid's algorithm  =  Boolean-with-carries        one ring, three bases   [P]
+   Euclidean geometry  =  trigonometry  =  the Fourier-dual face (sizes, characters), tied by the product formula
+```
+
+Over `ℂ` the characters `x ↦ ζ^{sx}` diagonalise the cyclic group algebra and one thinks in frequencies. Modulo
+`2` on a `2`-group nothing diagonalises, the algebra is local, and one thinks in digits. Neither face contains the
+other. Both are needed, and the campaign's ledgers use both: the digits for certificates and parities, the sizes
+for the unit products and the prime.
+
+---
+
+## 10. The words, one by one
+
+**10.1 Ultrametric — and is it a "strong anti-chain"?** No, and the confusion is worth clearing. *Ultrametric* means
+the **strong triangle inequality** `|x + y| ≤ max(|x|, |y|)`, equivalently `v(x + y) ≥ min(v(x), v(y))`; "strong"
+belongs to the inequality, not to a chain. Its geometric content is that every triangle is isosceles with the two
+longer sides equal: two elements of *different* weights add to the smaller weight exactly (`v(w_1 + w_2) = 1`),
+two of the *same* weight may cancel to something deeper (`v(w_1 + w_3) ≥ 2`). Add the residue field `𝔽_2` and "may
+cancel" becomes "cancel iff the count is even": that is §4's rule. Its combinatorial content is a **tree**, not an
+antichain: balls are nested or disjoint, never overlapping. Across one level the balls do form an antichain (the
+cosets of `2^a ℤ/2h` partition the positions); along a branch they form a chain; and in the ring itself the ideals
+form a *single* chain, the strongest form of all. Nothing here is an antichain in the load-bearing sense. **[P]**
+
+**10.2 The fold.** Squaring, `ζ^s ↦ ζ^{2s}`. Four faces of one map: on the circle it identifies antipodes (§1); on
+the ring mod `2` it is the Frobenius `x ↦ x²`, which doubles every digit index (§9.2); on the weight tree it merges
+the leaves and doubles every weight (§2); on the ladder it halves the mesh at which the layers are sampled
+(§5). FRI's fold is this map applied to the domain. In characteristic `0` the fold is not a homomorphism, and the
+tower lemma of §101 (`[2h;2t]_q` against `[h;t]_{q²}`) is the price of lifting it. **[P]**
+
+**10.3 The (anti)symmetries.** Three, and they are different. The **antipode** `s ↦ s + h` is the sign
+`ζ^h = −1`; it is invisible mod `2`, which is exactly why a flip costs one octave of weight and why pair-free is the
+right hypothesis. The **reflection** `s ↦ −s` is complex conjugation; it makes `E_T` palindromic up to a root of
+unity and gives §98's `c_n = iR_n + (−1)^nF_n`. The **Galois group** `s ↦ as`, `a` odd, permutes the roots without
+respecting the circular order; mod `2` it acts unipotently (it is a `2`-group), and at the antipodal wall the
+single records are one of its orbits (§7). The *antisymmetric* objects are the functions with `f(x+h) = −f(x)`;
+the characters among them are `x ↦ ζ^{cx}` with `c` odd, i.e. the Galois images of `ζ`, and the square wave `±1` on
+the two half-arcs is the half-plane functional that appears in §7 as the sign of `5^t`. **[P]**
+
+**10.4 The cycle and the ring.** Both senses at once. The domain is the cyclic group `ℤ/2h` and the algebra is its
+group ring; over `ℂ` that ring is a product of `2h` copies of `ℂ` (the discrete Fourier transform), mod `2` it is
+the local ring `𝔽_2[u]/(u^h)` with no idempotents at all. The subgroup lattice of a cyclic `2`-group is a chain,
+`ℤ/h ⊃ 2ℤ/h ⊃ 4ℤ/h ⊃ ⋯`, and it is the *same* chain as the ideals `(u^n)` at the powers of two (`1_{2^aℤ/h} =
+u^{h−2^a}`, §6). The half-system `H` (odd residues in `(0,h/2)`) is a set of representatives of the cycle modulo the
+antipode, and its translates `sH` are the singles' crystals. **[P]**
+
+**10.5 Mod 2.** See the three levels in §9.2. The one to remember: reduction mod `2` loses nothing about *which
+positions* a set occupies (the position vector survives intact in `𝔽_2[ℤ/h]`); it loses only the *multiplicities*
+beyond parity. That is why so much of the structure is visible mod `2`, and why the census results of §106 needed
+mod `8`: the multiplicities are the flip bits' carries. **[P]**
+
+**10.6 The odds.** Five appearances, all the same odd. Odd *positions* are the units of `ℤ/2h`, the primitive
+roots, the weight-`1` layer, the horizon at the bottom of the tree. Odd *counts* survive (§4). Odd *multipliers* are
+the Galois group. Odd *layers* `j = h/2 − 1` and odd `j+1`-structure enter through Kummer carries. And the odd
+*part* of a norm is where the deployed prime hides (§9.5). **[P]**
+
+**10.7 Induction and recursion.** Mod `2` the recursion is Frobenius descent: square an identity at level `h` and it
+becomes the same identity at level `h/2` with doubled positions. That is the "horizon" method of §102 — descend to
+the odd horizon where `h_j` is a single `q`-binomial, then climb. In characteristic `0` the descent is the tower
+lemma (§101). The same shape recurs in the closed forms: `H_m(x,y) = (x+y)^{2^m−2} + xy·H_{m−1}(x², y²)` (§110(h)),
+"level `m` is the Frobenius of level `m−1` twisted by a low-weight factor". **[P]**
+
+**10.8 Harmonics and octaves.** One octave is `v(2) = h` digits, one fold. Within the half-octave of layers
+`(0, h/2)` below the middle, the `t`-th digit of the ladder samples at mesh `h/2^{t+1}`: half, quarter, eighth —
+the dyadic harmonics of the half-octave (§5). The word is exact for powers of two and for nothing else: there is
+no third harmonic on a smooth domain (10.11). **[P]**
+
+**10.9 ±i, √2, ζ_8, and 8.** They are the names of the top of the weight tree. `i = ζ^{h/2}` and `v(1 − i) = h/2`:
+half an octave from `1`. `√2 = ζ_8 + ζ_8^{−1}` and `v(√2) = h/2` because `(√2)² = 2`. These are not two facts but
+one: `1 − i = √2·ζ_8^{−1}` exactly (`|1 − i| = √2` at the archimedean place, the same associate seen there), so
+`1 − i` and `√2` differ by an eighth root of unity and have the same size at every place. `ζ_8 = ζ^{h/4}` and
+`v(1 − ζ_8) = h/4`, a quarter-octave; `8 = (√2)^6` is three octaves; and the field `ℚ(ζ_8)` is where the campaign's
+certificate digit lives (the band, §85, §98). Mod `2`: `i ≡ 1 + u^{h/2}`, `√2 ≡ u^{h/2}·(unit)`, `1 − ζ_8 ≡ u^{h/4}·(unit)`.
+**[P]**
+
+**10.10 π and trigonometry.** §9.5. One sentence: `π` measures the circle in the archimedean face, the weights
+measure it in the `2`-adic face, and the product formula is the dictionary between them; no digit ever contains
+`π`. **[P]**
+
+**10.11 Halves, quarters, thirds, cliques.** Halves and quarters are the subgroup chain and its first two steps:
+the fold (halves), and `ℚ(ζ_8) ⊂ ℚ(ζ_{2h})` (the quarter-octave field of the certificate). *Thirds* would need
+`3 | 2h`; there is no third of a smooth circle, no cube root of unity in the field, and no element of weight `h/3`.
+*Cliques*, in the sense of the theory of vanishing sums of roots of unity, are the regular `p`-gons
+`1 + ω + ⋯ + ω^{p−1} = 0`, the minimal vanishing sums (Lam–Leung); on a smooth domain the only one is the `2`-gon,
+the antipodal pair. Their absence is what makes "pair-free" the complete hypothesis. **[P]** for the facts; the
+naming is **[D]**.
+
+**10.12 Reflections and images.** The complement identity `e_j(T) = ±h_j(T^c)` (§5) is the reflection `e ↔ h`,
+the involution `ω` of symmetric functions, and its exact form is the syzygy `E_T(X)·E_{T^c}(X) = 1 − X^{2h}`. The
+Galois *images* `σ_a(x)` of an element are its conjugates; the product formula sums over them; §99's unit products
+are products over images. The reflection `s ↦ −s` is 10.3. **[P]**
+
+**10.13 Holography.** Two precise facts wear this name. (i) A set and its complement determine each other's
+records exactly (the syzygy above: the bulk is the boundary's inverse). (ii) The crystal — the antipodal half of
+the complement — is invisible to `3h/4` (§108, §110(e)): the first three quarters of the digits of a record depend
+only on the defect, the walls and the flipped points, and the bulk of the circle contributes a nilpotent at the
+top. The information is on the boundary. **[P]** for both facts; the word is **[D]**.
+
+**10.14 Syzygies.** Three kinds. The symmetric-function syzygies `Σ_i (−1)^i e_i h_{m−i} = 0` behind the complement
+identity; the syzygy `E_T E_{T^c} = 1 − X^{2h}` between a set and its complement; and the linear relations among
+the records of a family, which are the annihilator `Ann(θ)` in the group algebra `𝔽_2[G]` (§7). The rank law counts
+the last kind: at the antipodal wall the singles have `3h/8 − 1` independent syzygies and `h/8 + 1` independent
+records, and the count is the valuation of one polynomial, forced by `5^{h/8} ≡ 1 + h/2`. **[P]** at `d = h/2`,
+`k = 1`; **[T]** beyond.
+
+---
+
+## 11. The verdict: what makes the bits behave this way
+
+Three causes, all consequences of `X^h + 1` and `Φ_{2h}(1) = 2`:
+
+1. **Total ramification** — one prime, one chain, one tree: everything has a depth, and it is the `2`-part of an
+   exponent.
+2. **Residue field `𝔽_2`** — no coefficients at the leading digit: every cancellation is a parity, every valuation a
+   count.
+3. **A `2`-group Galois group** — no characters mod `2`: digits and carries replace frequencies, and symmetry acts
+   as an odometer.
+
+Everything else in the list is either a *name* for a level of the tree (`±i`, `√2`, `ζ_8`, halves, quarters,
+octaves), a *consequence* of the three causes (the fold as Frobenius, the parity rule, the ladder, the crystal's
+invisibility, the syzygy count), the *dual face* of the same numbers (trigonometry, `π`, the product formula), or an
+*absence* that is itself part of the mechanism (thirds, cliques). The ultrametric is the inequality that makes 1
+and 2 usable; it is a tree, not an antichain.
+
+The dictionary of Part I, for reference:
 
 | the word | what it is in this story | status |
 |---|---|---|
@@ -339,20 +621,11 @@ top bit of `t` plus a function of the lower bits*, an odometer's top wheel. That
 | Euclidean (geometry), trigonometry, π | the archimedean face: chords `2 sin(πs/2h)`, cosecants, Dirichlet kernels; tied to the weights by the product formula (§99); the only place the prime `r` enters | [P] |
 | ANF, Boolean, digital | the `u`-basis; Lucas = Möbius = Reed–Muller; ordered by integer value, not degree | [P] |
 
-**Are the framings the same?** The 2-adic, digital and Boolean/ANF framings are one ring seen in three bases,
-provided the Boolean one is taken *with carries*. The Euclidean (geometric, trigonometric) framing is not the same:
-it is the **Fourier dual**. Over `ℂ` the characters `ζ^{sx}` diagonalise the cyclic group algebra, and one thinks in
-frequencies; modulo `2` on a `2`-group nothing diagonalises, the algebra is local, and one thinks in digits. The two
-faces are linked by the product formula and both are needed: the digits give certificates (valuations, parities),
-the sizes give the norms through which the deployed prime enters.
-
-**The most intuitive single picture** the author has: *a finite Taylor expansion around the point `ζ = 1` in one
-nilpotent variable, with a parity rule at every order, the fold acting as squaring, and the Galois group turning
-the top layer of positions like an odometer.*
-
 ---
 
-## 9. What is proved, what is measured, what is open
+# Part III — status and pointers
+
+## 12. What is proved, what is measured, what is open
 
 **Proved [P]** (all machine-checked, `experiments/ns1003bw_complement.py`, `experiments/ns1003bx_displacement.py`):
 the complement identity; the displacement identity; the fold grading of the digits (Kummer); the half-circle's
@@ -376,7 +649,7 @@ ineffective constant `(E2)` and the naming of the prize's `256`-bit prime `(E4)`
 
 ---
 
-## 10. Where to read next
+## 13. Where to read next
 
 - `LANDING.md` — the problem statement and the published landscape, nothing of ours.
 - `LANDING_DIGITAL.md` — the program in the metric it lives in; the answer point `δ*`.
