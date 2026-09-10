@@ -3965,3 +3965,40 @@ cited. From here down, the backfill runs into territory the previous sweep sampl
 rather than swept, so absence below this point means unsearched, not absent.
 
 `--lint`: 0 problems.
+
+## Batch 63 — NS1003 §§46–57: the diagnosis, dated to its earliest statement
+
+**Span** `c01ad9c` → `fcba35d` (13 commits, 8 substantive notes).
+Cursor `e9dc2aa` → `fcba35d`; 143/258 processed, 115 remaining.
+
+**§50 is the earliest statement of the campaign's central diagnosis, and the most
+precise.** The safety condition *is* Chebotarev at prime-power order; Chebotarev is
+Tao's additive uncertainty principle, false for combs at 2-power order and restored on
+the fold-injective locus; and **Frenkel's p-adic proof is this campaign's own ladder
+verbatim, failing at 2-power order because the residue field is `𝔽_2`.** Dated
+2026-09-07 — three days before §125 says the same thing about a tie. Linked `kin` to the
+other three statements, so the corpus now dates the diagnosis to its origin rather than
+to its most recent restatement.
+
+**§47 identifies two of the campaign's instruments as one.** For any element of the
+ring, `mean_c|σ_c(x)|² = x (mod 𝔭)` — the Galois energy is odd exactly when the element
+is a unit at the ramified prime. The archimedean energy and the 2-adic residue are one
+quantity read two ways, which is why the two instruments keep returning the same
+information and why neither alone will break a tie.
+
+**§46 fences a whole class of routes before any effort went into them.** The prize's
+quantity is an *equality* — a maximum of a probability over affine spaces,
+information-theoretic, against an unbounded prover — so it cannot rest on hash-style
+hardness, and the lattice regime is inverted relative to that literature.
+
+**§54 trades depth for conductor**: the `r`-th 2-adic layer at conductor `n` is the
+wrapping data of the same integer set at conductor `2^{r−1}n`. A layer becomes a
+conductor. That is the self-similarity every later section uses.
+
+**§57 sets the ceiling.** Exhaustive search at `n = 64` refutes the strengthened
+condition: the rigid fold's middle-layer record is nonzero with every coefficient
+divisible by 4. So the target is a depth bound of exactly 2, not 1 — which §58 then
+supplies. (§57's own further reading, that the depth is unbounded, dies one section
+later.)
+
+`--lint`: 0 problems; closed 56 → 57.

@@ -359,6 +359,35 @@
   "status": "PROVED",
   "verified_how": "Exhaustive at h = 8 over all 2 240 triples, sampled at h = 16; harness experiments/ns1003cl_rootsum.py. Amendment 59fdd791 notes the criterion needs only Phi_{2h}(q) = q^h + 1, not the general Lam-Leung theorem."
  },
+ "K.combinatorics.safety_is_chebotarev_at_prime_power_order": {
+  "concepts": [
+   "C.ultrametric",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.cyclotomic",
+   "D.signal"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "The EARLIEST statement of the campaign's central diagnosis, on 2026-09-07: the obstruction is that the residue field is F_2, and it is stated here as the precise reason a classical theorem does not transfer. Sections 97, 125 and the newcomer document reach it again over the following three days.",
+  "provenance": [
+   {
+    "commit": "4259fa62",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The safety condition IS Chebotarev at prime-power order. Chebotarev is Tao's additive uncertainty principle, false for combs at 2-power order and restored on the fold-injective locus; and Frenkel's p-adic proof is this campaign's own ladder verbatim, failing at 2-power order precisely because the residue field is F_2.",
+  "states": "M.parseval_is_the_ramified_residue",
+  "status": "PROVED",
+  "verified_how": "Exhaustive at n = 8 and 16 for the failure on combs and the restoration on the fold-injective locus. The identification of Frenkel's p-adic argument with the campaign's ladder is line by line."
+ },
  "K.combinatorics.selection_rules_are_sieve_free": {
   "concepts": [
    "C.transfer_channel"

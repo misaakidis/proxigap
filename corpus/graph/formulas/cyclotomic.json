@@ -365,6 +365,43 @@
   },
   "verified_how": "Proved; exact at h = 32, 64 for wall sets of size 1-4 and three layers; harness experiments/ns1003bn_master.py. Modulo 8 the Newton series stops at third order (section 93's Theorem 1 with named coefficients, checked at h = 64, 128)."
  },
+ "M.parseval_is_the_ramified_residue": {
+  "area": "cyclotomic",
+  "expr": "mean_c |sigma_c(x)|^2 = sum_i x_i^2 = x   (mod (1 - zeta));  so the Galois energy is ODD iff v_p(x) = 0",
+  "holds_in": [
+   "G.general",
+   "G.smooth"
+  ],
+  "holds_when": "Any x = sum_{i&lt;h} x_i z^i in Z[z]/(z^h+1) = Z[zeta_N]. The product x times its conjugate reaches z^0 only on the diagonal, so the mean of the squared absolute values over the Galois orbit is the sum of squares; mod 2 that is the sum of the coefficients, which is x modulo the ramified prime, whose residue field is F_2. The lemma is about ELEMENTS, not about records.",
+  "kind": "IDENTITY",
+  "payoff": "Identifies the archimedean energy and the 2-adic residue as ONE quantity read two ways, which is why the campaign's archimedean and p-adic instruments keep returning the same information -- and why neither alone can decide a tie.",
+  "provenance": [
+   {
+    "commit": "14755c89",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e_j": "O.e_j",
+   "sigma_c": {
+    "range": "(Z/N)^*",
+    "role": "the Galois embeddings"
+   },
+   "v_p": {
+    "range": "non-negative integers",
+    "role": "valuation at the ramified prime"
+   },
+   "x": {
+    "range": "Z[zeta_N]",
+    "role": "any element of the cyclotomic ring"
+   }
+  },
+  "verified_how": "Verified on 1200 random elements at N at most 64 and on all 95 204 cases of the exhaustive family. The record case recovers the binomial residue already banked as the Lucas criterion."
+ },
  "M.product_formula_ties_2adic_content_to_archimedean_size": {
   "area": "cyclotomic",
   "expr": "sum_a log_2 |sigma_a(x)| = v(x) + log_2 m ;  |N(e_j(T))| &lt;= C(h, h/2)^h",

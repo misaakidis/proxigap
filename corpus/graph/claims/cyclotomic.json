@@ -599,6 +599,36 @@
   "status": "PROVED",
   "verified_how": "Proved, with q-Legendre energies of the free modes and the resummation (1 - zeta^d) e_j(V) = e_j(V_0) - zeta^d e_j(V_d), both one-wall records units. Harness experiments/ns1003bf_waves.py. Recorded negative in the same section: the bounce expansion is exact but totally overlapping in Z[zeta_8], so it gives no digits."
  },
+ "K.cyclotomic.the_galois_energy_and_the_ramified_residue_are_one": {
+  "concepts": [
+   "C.ultrametric_energy",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic",
+   "D.signal"
+  ],
+  "holds_in": [
+   "G.general",
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Explains why the campaign's archimedean and p-adic instruments keep returning the same information, and therefore why neither alone will decide the tie that blocks the corner.",
+  "provenance": [
+   {
+    "commit": "14755c89",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "For any element of the cyclotomic ring, the mean squared modulus over the Galois orbit equals the element modulo the ramified prime. So the Galois energy is odd exactly when the element is a unit there -- the archimedean energy and the 2-adic residue are one quantity read two ways, and the parity lemma is about elements, not about records.",
+  "states": "M.parseval_is_the_ramified_residue",
+  "status": "PROVED",
+  "verified_how": "Proved in two lines and verified on 1200 random elements at N at most 64 and on all 95 204 cases of the exhaustive family; run against every energy value the chain computes, and exhausted there."
+ },
  "K.cyclotomic.the_galois_tree_is_a_merkle_tree": {
   "concepts": [
    "C.frobenius",
@@ -723,6 +753,44 @@
   "states": "M.tie_free_coordinates",
   "status": "MEASURED",
   "verified_how": "Retracted in place one section after it was banked, by extending the same computation one conductor further. The replacement invariant carries a proved certificate and the mod-2 half is proved at every conductor, because the linear and quadratic layers are divided differences of x^{h/2} at the removed points with closed forms that never land on 4Z."
+ },
+ "K.cyclotomic.the_strengthened_safety_condition_is_false": {
+  "concepts": [
+   "C.fold",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "evidence": [
+   {
+    "harness": "the section's own exhaustive search",
+    "null": "no record is divisible by 4 -- the strengthened condition",
+    "scale": "exhaustive over the two-point defect family at n = 64",
+    "verdict": "FALSE: the rigid fold at the middle layer has a nonzero record with every coefficient divisible by 4; the same family's valuations run 2, 8, 24, ... which is the growth law section 58 then pins down",
+    "what": "whether any fold-injective set has a record divisible by 4"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "c01ad9ca",
+  "object": "O.safety",
+  "payoff": "Sets the ceiling the campaign then spends twenty sections establishing: the depth is at least 2, so the target is a bound of exactly 2 rather than of 1.",
+  "provenance": [
+   {
+    "commit": "c01ad9ca",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "statement": "The strengthened safety condition -- that no record is divisible by 4 -- is refuted by exhaustive search of the two-point defect family at conductor 64: the rigid fold at the middle layer has a nonzero record with every coefficient divisible by 4. The ground state itself is a q-binomial with valuation h - 2^{v_2 l}.",
+  "states": "M.exact_growth_law_depth_saturates",
+  "status": "MEASURED",
+  "verified_how": "Exhaustive at n = 64; the ground-state closed form and its valuation law are proved from the q-binomial theorem in the same section. The section's own further reading that the tower's depth is unbounded is itself refuted one section later by the growth law."
  },
  "K.cyclotomic.two_powers_only": {
   "concepts": [

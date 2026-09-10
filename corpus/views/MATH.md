@@ -4636,6 +4636,17 @@ sum_{c odd mod 2h} |p_{2^a}(c)|^2 = (h/2)*D_a,   D_a = sum_u (m_a(u) - m_a(u + N
 - verified: verified at h = 8, 16, 32, 64 for every a (harness o026bq_general_rung.py)
 - `c426586` notes/PRIZE_PROOF_O026_20260902.md
 
+### `M.parseval_is_the_ramified_residue`
+
+```
+mean_c |sigma_c(x)|^2 = sum_i x_i^2 = x   (mod (1 - zeta));  so the Galois energy is ODD iff v_p(x) = 0
+```
+- IDENTITY, PROVED
+- holds when: Any x = sum_{i&lt;h} x_i z^i in Z[z]/(z^h+1) = Z[zeta_N]. The product x times its conjugate reaches z^0 only on the diagonal, so the mean of the squared absolute values over the Galois orbit is the sum of squares; mod 2 that is the sum of the coefficients, which is x modulo the ramified prime, whose residue field is F_2. The lemma is about ELEMENTS, not about records.
+- regimes: G.general, G.smooth
+- verified: Verified on 1200 random elements at N at most 64 and on all 95 204 cases of the exhaustive family. The record case recovers the binomial residue already banked as the Lucas criterion.
+- `14755c89` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.peeling`
 
 ```

@@ -43,6 +43,20 @@
    "D.combinatorics",
    "D.coding"
   ],
+  "edges": [
+   {
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "4259fa62",
+      "date": "2026-09-07",
+      "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+     }
+    ],
+    "to": "K.combinatorics.safety_is_chebotarev_at_prime_power_order",
+    "verified_how": "Section 50 (2026-09-07) is the EARLIEST of four independent statements of one diagnosis, and the most precise: Frenkel's p-adic proof of Chebotarev is the campaign's own ladder, and it fails at 2-power order because the residue field is F_2. Section 97 restates it of the uncertainty principle on 2026-09-09, THE_STORY_FOR_A_NEWCOMER as total ramification on 2026-09-10, and section 125 as a tie broken only by parity the same day. None cites another. Kin, not support: no one of them is derived from any other."
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -433,6 +447,35 @@
   "states": "M.band_law_and_the_two_speeds",
   "status": "MEASURED",
   "verified_how": "Measured at every odd multiplier and level tested; the recursive horizon is an exact Merkle sum over paths of q-binomials, parametric in form but not a shortcut."
+ },
+ "K.padic.the_frobenius_tower_moves_a_layer_to_a_conductor": {
+  "concepts": [
+   "C.frobenius",
+   "C.lucas",
+   "C.quadrature_tower"
+  ],
+  "domains": [
+   "D.padic",
+   "D.combinatorics"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.ladder",
+  "payoff": "Trades depth for conductor: a hard statement about the second layer at one conductor becomes a statement about the first layer at the next, which is the self-similarity every later section uses.",
+  "provenance": [
+   {
+    "commit": "dd35c339",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Squaring relates the conductors exactly, so the r-th 2-adic layer at conductor n is the wrapping data of the same integer set at conductor 2^{r-1} n -- a layer becomes a conductor. With the Lucas digit formula this gives a shallow valuation law, the valuation being the least digit index where a submask count is odd, proved and with no failures on 40 000 pairs.",
+  "states": "M.tie_free_coordinates",
+  "status": "PROVED",
+  "verified_how": "The identity is exact; the shallow valuation law is proved with 0 failures on 40 000 pairs, and the deep-regime law holds unless there is a tie. The mod-4 criterion is stated with no cyclotomic arithmetic at all, purely in the group algebra over F_2."
  },
  "K.padic.the_ground_component_law_broke_where_its_own_rule_predicted": {
   "concepts": [
