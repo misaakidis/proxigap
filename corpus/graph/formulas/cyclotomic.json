@@ -1,0 +1,229 @@
+{
+ "M.corner_depth_recursion_refuted": {
+  "area": "cyclotomic",
+  "expr": "v(e_j(T)) &lt;= V = (v_2(d) + v_2(j+1) - k + 2) . 2^{k-1} - 2^{v_2(d)}   [REFUTED]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Proposed for the corner v_2(d) + v_2(j+1) &gt;= k by iterating the self-similar corner factorisation: one factor h/2 from the interior coefficient that bridges the grid gap, then the subgroup's own middle layer. It matches the maximal observed depth in almost every parameter class and is FALSE in a thin set.",
+  "killed_by": "ba0f6f08",
+  "kind": "INEQUALITY",
+  "payoff": "Records the exact shape of the failure -- an odd valuation the recursion structurally cannot produce -- so the next model is not built on the same term accounting.",
+  "provenance": [
+   {
+    "commit": "ba0f6f08",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "T": "O.wall_pair",
+   "V": {
+    "range": "positive integers",
+    "role": "the proposed depth bound"
+   },
+   "e_j": "O.e_j",
+   "k": {
+    "range": "k >= 3",
+    "role": "log_2 h"
+   }
+  },
+  "verified_how": "REFUTED by explicit witness: at h = 32, d = 16, j = 7 the section flipping {1,2,3,6,9,10,17,20,23,26,27,28,29,31} has v = 49 while V = 48, and 49 is ODD, which the recursion cannot produce at all. Four such exceptions in 3 728 976 triples, all V+1, all at v_2(d) = 4, v_2(j+1) = 3 (scratch run explore175.py); the witness is asserted in experiments/ns1003cm_tower.py."
+ },
+ "M.corner_is_a_subgroup_containment": {
+  "area": "cyclotomic",
+  "expr": "h | d(j+1)  &lt;=&gt;  v_2(d) + v_2(j+1) &gt;= k  &lt;=&gt;  {0,d} contained in Lambda_{v_2(j+1)}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "h = 2^k; Lambda_b is the subgroup of the 2^b classes divisible by 2^{k-b}, b = v_2(j+1). Off the containment, in the corner factorisation P_T = P_sub . prod_{p&gt;=b} H_p the linear factor of the deleted point sits in the RIGID part; inside it, it sits in Lambda_b and P_sub is the same wall problem at conductor 2^{b+1}.",
+  "kind": "EQUATION",
+  "payoff": "Recasts the campaign's corner condition as an intrinsic containment: the layer names a ball of the 2-adic tree and the corner is the wall lying inside it, so the corner is self-similar rather than a family of cases.",
+  "provenance": [
+   {
+    "commit": "ba0f6f08",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "H_p": {
+    "range": "degree 2^p",
+    "role": "rigid transversal factor of tower level p"
+   },
+   "Lambda_b": {
+    "range": "order 2^b",
+    "role": "the subgroup of classes divisible by 2^{k-b}"
+   },
+   "P_sub": "O.wall_pair",
+   "d": {
+    "range": "1 <= d < h",
+    "role": "the wall's second point"
+   },
+   "j": {
+    "range": "0 <= j <= h-2",
+    "role": "the layer"
+   }
+  },
+  "verified_how": "Equivalence checked on ALL (d,j) at h = 8, 16, 32 and the corner factorisation P_T = P_sub . prod_{p&gt;=b} H_p exact on 71 corner triples, in experiments/ns1003cm_tower.py."
+ },
+ "M.every_transversal_is_rigid": {
+  "area": "cyclotomic",
+  "expr": "v(e_r(U)) = M - 2^{v_2 r} for 0 &lt; r &lt; M, and v(e_0) = v(e_M) = 0, for EVERY lift pattern",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "U is any full transversal of mu_{2M} (one lift of each of the M antipodal pairs), v the p-adic valuation normalised by v(2) = M. The profile does NOT depend on the 2^M choices of lift. Section 115's half-circle law v(N_r) = M - 2^{v_2 r} is the ground case.",
+  "kind": "IDENTITY",
+  "payoff": "Makes every tower factor a binomial to depth h/2, which is what produces the Thue-Morse skeleton; and gives section 70's one-point-records-are-units in one line.",
+  "provenance": [
+   {
+    "commit": "ba0f6f08",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M": {
+    "range": "powers of 2",
+    "role": "half the conductor"
+   },
+   "U": {
+    "range": "2^M lift patterns",
+    "role": "full transversal of mu_{2M}"
+   },
+   "e_r": "O.e_j",
+   "v": {
+    "range": "non-negative integers",
+    "role": "p-adic valuation, v(2) = M"
+   }
+  },
+  "verified_how": "Proved: section 115's half circle is the base, a flip is section 123's Blaschke factor whose perturbation carries a factor 2 and so has v >= M while the record sits at M - 2^{v_2 r} < M, so the ultrametric pins it; induct over the flip pattern. Harness ns1003cm_tower.py: exhaustive at h = 8, where all 256 transversals share the one profile (0,7,6,7,4,7,6,7,0), sampled at h = 16, 32, 64."
+ },
+ "M.flip_is_a_blaschke_factor": {
+  "area": "cyclotomic",
+  "expr": "E_{T'}(X) = E_T(X) (1 - zeta^s X)/(1 + zeta^s X),  i.e.  e_j(T') = e_j(T) - 2 zeta^s e_{j-1}(T minus s);  sum_s e_j(T^{(s)}) = (n - 2j) e_j(T)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "T' is T with the lift at the class of s flipped, n = |T| = h - 2. Euler's identity sum_{|G| = t} zeta^{sigma G} e_{j-t}(T minus G) = C(j,t) e_j(T) closes the ladder, so Lucas on C(j,t) decides the silent rungs. The eigen-equation says the record, read on the flip cube, is a Walsh eigenfunction of level EXACTLY j.",
+  "kind": "IDENTITY",
+  "payoff": "One flip costs exactly one octave, which is the step that proves rigidity of every transversal; and the 2^{h-2} sections stop being a census -- they are one homogeneous function with C(n,j) coefficients.",
+  "provenance": [
+   {
+    "anchor": "The record is a Walsh eigenfunction",
+    "commit": "dc610c5f",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E_T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 <= j <= n",
+    "role": "the layer"
+   },
+   "n": {
+    "range": "even",
+    "role": "the class count h - 2"
+   },
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "primitive 2h-th root of unity"
+   }
+  },
+  "verified_how": "Full Walsh transform at h = 8, eigen-equation at h = 16, 32; harness experiments/ns1003ck_walsh.py. Caveat recorded in the note: level-j functions can vanish, so the eigenfunction reading is not itself the safety condition."
+ },
+ "M.fold_forgets_the_section": {
+  "area": "cyclotomic",
+  "expr": "E_T(X) E_T(-X) = (1 - X^{2h}) / ((1 - X^2)(1 - zeta^{2d} X^2)),  and  e_j(T)^2 = (-1)^j ([j+1]_{zeta^{2d}} - 2 Q_j(T))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "For EVERY section T of the wall pair V_d, h = 2^k. Proof: (1+zeta^s X)(1-zeta^s X) = 1 - zeta^{2s} X^2, the residues mod h of a section are Z/h minus {0,d}, and prod_{s in Z/h}(1 - q^s Y) = 1 - Y^h for q = zeta^2. Q_j(T) = sum_{a&lt;j} (-1)^a e_a(T) e_{2j-a}(T) is the quadratic form in the OTHER layers.",
+  "kind": "IDENTITY",
+  "payoff": "One line of domination then gives the safety condition (K1) for every (d,j) with h not dividing d(j+1), for every section: the whole off-corner half of safety.",
+  "provenance": [
+   {
+    "anchor": "The fold forgets the section in one step",
+    "commit": "1c47d7e1",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E_T": "O.wall_pair",
+   "Q_j": {
+    "range": "Z[zeta]",
+    "role": "the fold's quadratic form in the other layers"
+   },
+   "d": {
+    "range": "1 <= d < h",
+    "role": "the wall's second point"
+   },
+   "e_j": "O.e_j",
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "primitive 2h-th root of unity"
+   }
+  },
+  "verified_how": "Proved in the note; checked exactly at h = 16, 32 for d in {1,2,3,4,h/2,h/2+2} and random sections, harness experiments/ns1003ch_merkle.py."
+ },
+ "M.tower_factorisation_of_a_wall_record": {
+  "area": "cyclotomic",
+  "expr": "P_T(X) = prod_{i=0}^{k-1} G_i(zeta^{2^i} X)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "h = 2^k, zeta = zeta_{2h}, T any section of any class set inside [0,h); G_i is the record polynomial of the classes of 2-adic level exactly i, a transversal at conductor 2^{k-i}. For the wall pair V_d exactly one level is short a point, i = v_2(d); for the one-deletion set [0,h) minus {0} every level is full and the level sizes h/2^{i+1} sum to h-1.",
+  "kind": "IDENTITY",
+  "payoff": "The section's structure is a partition of the roots by 2-adic level, which makes the corner reduction self-similar and gives the Thue-Morse skeleton.",
+  "provenance": [
+   {
+    "commit": "ba0f6f08",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G_i": {
+    "range": "Z[zeta_{2^{k-i}}][X]",
+    "role": "transversal record polynomial of level i"
+   },
+   "P_T": "O.wall_pair",
+   "d": {
+    "range": "1 <= d < h",
+    "role": "the wall's second point"
+   },
+   "e_j": "O.e_j",
+   "k": {
+    "range": "k >= 2",
+    "role": "log_2 of the conductor half"
+   },
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "primitive 2h-th root of unity"
+   }
+  },
+  "verified_how": "Harness experiments/ns1003cm_tower.py: exact on 142 (wall, section) pairs at h = 8, 16, 32, 64, with the unique deficient level asserted to be v_2(d) in every case; scratch run explore167.py over all d and all sampled sections at h = 8..64."
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "M.corner_valuation_splits_into_three": {
+  "area": "padic",
+  "expr": "v(e_j(V_d)) = (2^{min(k, a+b)} - 2^a) + 2^a + min_{0 &lt;= n &lt; 2^b} ( n . 2^a + f(2^b - 1 - n) ),  a = v_2 d, b = v_2(j+1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "The GROUND V_d (not a general section), off the antipodal diagonal a = b = k-1. The comb part 2^{min(k,a+b)} - 2^a is PROVED from section 113's D0 law read at every lower conductor; it is sharp off the corner, where it reads 2^a(2^b - 1). f(i) = v(displaced record of [1,h)) - h is one h-INDEPENDENT integer sequence with f(m) = m + lowbit(m+1) - 5 for odd m.",
+  "kind": "EQUATION",
+  "payoff": "The -6 that ran through section 114's corner constants is not a constant of the wall problem at all: it is f(2^b - 1) - 2^{b+1}, one value of a universal half-circle profile.",
+  "provenance": [
+   {
+    "anchor": "The comb part, proved",
+    "commit": "661cab48",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "V_d": "O.wall_pair",
+   "a": {
+    "range": "0 <= a <= k-1",
+    "role": "v_2 of the wall's second point"
+   },
+   "b": {
+    "range": "0 <= b <= k-1",
+    "role": "v_2(j+1)"
+   },
+   "e_j": "O.e_j",
+   "f": {
+    "range": "integers, |f(i)| < h",
+    "role": "the universal h-independent profile"
+   }
+  },
+  "verified_how": "Comb part proved from section 113 and checked on all 195 and 899 pairs (d,j) at h = 16, 32; the reassembly checked on every off-diagonal corner class at h = 32, 64, 128, harness experiments/ns1003ci_constants.py; the profile f derived in section 122, harness experiments/ns1003cj_profile.py."
+ }
+}

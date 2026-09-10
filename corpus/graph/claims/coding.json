@@ -4478,6 +4478,36 @@
   "status": "DERIV",
   "verified_how": "[P as marked] at R453; killed by the exhaustive per-stratum fibre census at R470"
  },
+ "K.coding.safety_off_the_corner_by_domination": {
+  "concepts": [
+   "C.fold",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "This is the whole off-corner half of the safety condition, for all 2^{h-2} sections at once and in one line -- what remains open is only the corner h | d(j+1), where the identity degenerates to v(e_j) = h/2 + v(Q_j)/2 and (K1) becomes Q_j(T) != 0.",
+  "provenance": [
+   {
+    "anchor": "The fold forgets the section in one step",
+    "commit": "1c47d7e1",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The fold X -&gt; -X forgets the section in one step, and reading its X^{2j} coefficient gives e_j(T)^2 = (-1)^j([j+1]_{zeta^{2d}} - 2Q_j(T)). Since v([j+1]) = 2 . 2^{v_2 d}(2^{v_2(j+1)} - 1) &lt; h &lt;= v(2Q_j) whenever h does not divide d(j+1), every section then has v(e_j(T)) = 2^{v_2 d}(2^{v_2(j+1)} - 1) and (K1) holds there.",
+  "states": "M.fold_forgets_the_section",
+  "status": "PROVED",
+  "verified_how": "Proved in the note; the valuation of [j+1]_{zeta^{2d}} checked for all d, j with h not dividing d(j+1) at h = 16, 32, 64, and the domination on 15-17 random sections per h, harness experiments/ns1003ch_merkle.py. Section 125 re-verified the resulting depth law on 3 439 200 triples with sections exhaustive at h = 8, 16."
+ },
  "K.coding.scope_and_ceiling_are_the_same_argument": {
   "domains": [
    "D.coding"

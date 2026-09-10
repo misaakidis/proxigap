@@ -1194,6 +1194,28 @@ removing full circles and antipodal pairs (across both sign circles) leaves a co
   - [M.complement_dual] via C.dense_sparse_duality → [M.circle_records] via C.coinvariants
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.corner_depth_recursion_refuted` — **REFUTED**
+
+```
+v(e_j(T)) &lt;= V = (v_2(d) + v_2(j+1) - k + 2) . 2^{k-1} - 2^{v_2(d)}   [REFUTED]
+```
+- INEQUALITY, CONJ
+- holds when: Proposed for the corner v_2(d) + v_2(j+1) &gt;= k by iterating the self-similar corner factorisation: one factor h/2 from the interior coefficient that bridges the grid gap, then the subgroup's own middle layer. It matches the maximal observed depth in almost every parameter class and is FALSE in a thin set.
+- regimes: G.smooth
+- verified: REFUTED by explicit witness: at h = 32, d = 16, j = 7 the section flipping {1,2,3,6,9,10,17,20,23,26,27,28,29,31} has v = 49 while V = 48, and 49 is ODD, which the recursion cannot produce at all. Four such exceptions in 3 728 976 triples, all V+1, all at v_2(d) = 4, v_2(j+1) = 3 (scratch run explore175.py); the witness is asserted in experiments/ns1003cm_tower.py.
+- `ba0f6f08` notes/PRIZE_PROOF_NS1003_20260907.md
+
+### `M.corner_is_a_subgroup_containment`
+
+```
+h | d(j+1)  &lt;=&gt;  v_2(d) + v_2(j+1) &gt;= k  &lt;=&gt;  {0,d} contained in Lambda_{v_2(j+1)}
+```
+- EQUATION, PROVED
+- holds when: h = 2^k; Lambda_b is the subgroup of the 2^b classes divisible by 2^{k-b}, b = v_2(j+1). Off the containment, in the corner factorisation P_T = P_sub . prod_{p&gt;=b} H_p the linear factor of the deleted point sits in the RIGID part; inside it, it sits in Lambda_b and P_sub is the same wall problem at conductor 2^{b+1}.
+- regimes: G.smooth
+- verified: Equivalence checked on ALL (d,j) at h = 8, 16, 32 and the corner factorisation P_T = P_sub . prod_{p&gt;=b} H_p exact on 71 corner triples, in experiments/ns1003cm_tower.py.
+- `ba0f6f08` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.corner_law`
 
 ```
@@ -1206,6 +1228,17 @@ leaves of size 1, 2 and 4 give 3-units;  the 3-adic law holds on every word of m
 - derivations: 1 path(s), **1 independent**
   - [M.leaf_decomposition] via C.leaf_coordinates,C.norm_two_factor
 - `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
+
+### `M.corner_valuation_splits_into_three`
+
+```
+v(e_j(V_d)) = (2^{min(k, a+b)} - 2^a) + 2^a + min_{0 &lt;= n &lt; 2^b} ( n . 2^a + f(2^b - 1 - n) ),  a = v_2 d, b = v_2(j+1)
+```
+- EQUATION, PROVED
+- holds when: The GROUND V_d (not a general section), off the antipodal diagonal a = b = k-1. The comb part 2^{min(k,a+b)} - 2^a is PROVED from section 113's D0 law read at every lower conductor; it is sharp off the corner, where it reads 2^a(2^b - 1). f(i) = v(displaced record of [1,h)) - h is one h-INDEPENDENT integer sequence with f(m) = m + lowbit(m+1) - 5 for odd m.
+- regimes: G.smooth
+- verified: Comb part proved from section 113 and checked on all 195 and 899 pairs (d,j) at h = 16, 32; the reassembly checked on every off-diagonal corner class at h = 32, 64, 128, harness experiments/ns1003ci_constants.py; the profile f derived in section 122, harness experiments/ns1003cj_profile.py.
+- `661cab48` notes/PRIZE_PROOF_NS1003_20260907.md
 
 ### `M.coset_computation`
 
@@ -1984,6 +2017,17 @@ p_0 = 0 on every phase member: n_0 = |S intersect evens| is EVEN, hence n_1 is e
   - [M.boolean_fold_identity] via C.fold,C.carry_law → [M.record_vector_fold] via C.lucas → [M.localization_theorem+M.pairfree_class_cap] via C.anf_transform,C.pair_free
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.every_transversal_is_rigid`
+
+```
+v(e_r(U)) = M - 2^{v_2 r} for 0 &lt; r &lt; M, and v(e_0) = v(e_M) = 0, for EVERY lift pattern
+```
+- IDENTITY, PROVED
+- holds when: U is any full transversal of mu_{2M} (one lift of each of the M antipodal pairs), v the p-adic valuation normalised by v(2) = M. The profile does NOT depend on the 2^M choices of lift. Section 115's half-circle law v(N_r) = M - 2^{v_2 r} is the ground case.
+- regimes: G.smooth
+- verified: Proved: section 115's half circle is the base, a flip is section 123's Blaschke factor whose perturbation carries a factor 2 and so has v >= M while the record sits at M - 2^{v_2 r} < M, so the ultrametric pins it; induct over the flip pattern. Harness ns1003cm_tower.py: exhaustive at h = 8, where all 256 transversals share the one profile (0,7,6,7,4,7,6,7,0), sampled at h = 16, 32, 64.
+- `ba0f6f08` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.exact_completeness_fails` — **TERMINAL**
 
 ```
@@ -2212,6 +2256,17 @@ S collides  <=>  its MISSING SET has parity-flat triple sums;   restated on the 
   - [M.complement_dual] via C.dense_sparse_duality
 - `c426586` SAFETY.md
 
+### `M.flip_is_a_blaschke_factor`
+
+```
+E_{T'}(X) = E_T(X) (1 - zeta^s X)/(1 + zeta^s X),  i.e.  e_j(T') = e_j(T) - 2 zeta^s e_{j-1}(T minus s);  sum_s e_j(T^{(s)}) = (n - 2j) e_j(T)
+```
+- IDENTITY, PROVED
+- holds when: T' is T with the lift at the class of s flipped, n = |T| = h - 2. Euler's identity sum_{|G| = t} zeta^{sigma G} e_{j-t}(T minus G) = C(j,t) e_j(T) closes the ladder, so Lucas on C(j,t) decides the silent rungs. The eigen-equation says the record, read on the flip cube, is a Walsh eigenfunction of level EXACTLY j.
+- regimes: G.smooth
+- verified: Full Walsh transform at h = 8, eigen-equation at h = 16, 32; harness experiments/ns1003ck_walsh.py. Caveat recorded in the note: level-j functions can vanish, so the eigenfunction reading is not itself the safety condition.
+- `dc610c5f` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.flip_is_a_transposition`
 
 ```
@@ -2236,6 +2291,17 @@ e_k(U^2) = e_k^2 + 2*(-1)^k * sum_{i<k} (-1)^i * e_i * e_{2k-i}
 - regimes: G.smooth
 - verified: section 62; harness o026bb_verifier_direction.py
 - `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
+
+### `M.fold_forgets_the_section`
+
+```
+E_T(X) E_T(-X) = (1 - X^{2h}) / ((1 - X^2)(1 - zeta^{2d} X^2)),  and  e_j(T)^2 = (-1)^j ([j+1]_{zeta^{2d}} - 2 Q_j(T))
+```
+- IDENTITY, PROVED
+- holds when: For EVERY section T of the wall pair V_d, h = 2^k. Proof: (1+zeta^s X)(1-zeta^s X) = 1 - zeta^{2s} X^2, the residues mod h of a section are Z/h minus {0,d}, and prod_{s in Z/h}(1 - q^s Y) = 1 - Y^h for q = zeta^2. Q_j(T) = sum_{a&lt;j} (-1)^a e_a(T) e_{2j-a}(T) is the quadratic form in the OTHER layers.
+- regimes: G.smooth
+- verified: Proved in the note; checked exactly at h = 16, 32 for d in {1,2,3,4,h/2,h/2+2} and random sections, harness experiments/ns1003ch_merkle.py.
+- `1c47d7e1` notes/PRIZE_PROOF_NS1003_20260907.md
 
 ### `M.fold_generating_identity`
 
@@ -4839,6 +4905,17 @@ e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} 
   - [M.inverse_set_identity] via C.reciprocity
 - `d56ea833` notes/PRIZE_PROOF_ROUND419_20260820.md
 
+### `M.record_is_a_vanishing_sum_of_roots_of_unity`
+
+```
+e_j(T_x) = sum_{|S| = j} zeta^{sigma(S)} prod_{s in S} x_s ;  e_j(T) = 0 &lt;=&gt; N_a = N_{a+h} for all a &lt;=&gt; (1 + q^h) | sum_a N_a q^a
+```
+- EQUATION, PROVED
+- holds when: x in {+1,-1}^{V_d} the flip vector, sigma(S) the exponent sum, N_a = #{S : |S| = j, sigma(S) = a mod 2h}. The criterion needs only the minimal polynomial Phi_{2h}(q) = q^h + 1, whose module of integer relations among the 2h-th roots of unity is spanned by w + (-w) = 0; Lam-Leung is needed only for the general prime-power statement.
+- regimes: G.smooth
+- verified: Exhaustive at h = 8 over all 2 240 (wall, section, layer) triples and sampled at h = 16; the base case extended to 984 832 transversal-layer pairs and 3 194 880 wall-pair triples at h = 16, 32 in the amendment. Harness experiments/ns1003cl_rootsum.py.
+- `068e4e22` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.record_vector_fold`
 
 ```
@@ -6059,6 +6136,17 @@ total rigidity at mass at most 7, at EVERY conductor
 - regimes: G.smooth
 - verified: [P]
 - `b116b21` notes/SYNTHESIS_THE_ODD_TOWER_20260827.md
+
+### `M.tower_factorisation_of_a_wall_record`
+
+```
+P_T(X) = prod_{i=0}^{k-1} G_i(zeta^{2^i} X)
+```
+- IDENTITY, PROVED
+- holds when: h = 2^k, zeta = zeta_{2h}, T any section of any class set inside [0,h); G_i is the record polynomial of the classes of 2-adic level exactly i, a transversal at conductor 2^{k-i}. For the wall pair V_d exactly one level is short a point, i = v_2(d); for the one-deletion set [0,h) minus {0} every level is full and the level sizes h/2^{i+1} sum to h-1.
+- regimes: G.smooth
+- verified: Harness experiments/ns1003cm_tower.py: exact on 142 (wall, section) pairs at h = 8, 16, 32, 64, with the unique deficient level asserted to be v_2(d) in every case; scratch run explore167.py over all d and all sampled sections at h = 8..64.
+- `ba0f6f08` notes/PRIZE_PROOF_NS1003_20260907.md
 
 ### `M.transfer_determinant`
 

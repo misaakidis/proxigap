@@ -1,4 +1,34 @@
 {
+ "K.cyclotomic.a_flip_is_a_blaschke_factor_costing_one_octave": {
+  "concepts": [
+   "C.lucas",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.combinatorics",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "The one-octave cost is the induction step behind flip-independent rigidity, which is what makes the tower factorisation usable.",
+  "provenance": [
+   {
+    "anchor": "The record is a Walsh eigenfunction",
+    "commit": "dc610c5f",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Changing one lift multiplies the record polynomial by a unimodular Blaschke factor, so a flip costs exactly one octave; Euler's identity closes the ladder with a binomial and Lucas decides the silent rungs. Hence the record is a Walsh eigenfunction of level exactly j and the sections are one homogeneous function, not a census.",
+  "states": "M.flip_is_a_blaschke_factor",
+  "status": "PROVED",
+  "verified_how": "Full Walsh transform at h = 8, eigen-equation at h = 16, 32; harness experiments/ns1003ck_walsh.py. The note records the caveat that level-j functions can vanish, so this is not yet the safety condition."
+ },
  "K.cyclotomic.a_lam_leung_overstatement_corrected": {
   "concepts": [
    "C.vanishing_sums"
@@ -204,6 +234,43 @@
   "status": "PROVED",
   "verified_how": "follows from total ramification and F_2^x = {1}"
  },
+ "K.cyclotomic.four_corner_depth_models_are_dead": {
+  "concepts": [
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "evidence": [
+   {
+    "harness": "experiments/ns1003cm_tower.py; scratch runs explore173.py, explore175.py, explore176.py, explore177.py",
+    "null": "each model predicts a single value per parameter class, so any two sections in one class with different depth kills it; for the recursion the null is v(e_j) <= V",
+    "scale": "3 728 976 (wall, section, layer) triples at h = 8, 16, 32, 64, sections exhaustive at h = 8 and 16",
+    "verdict": "all four models FALSIFIED; the recursion fails on exactly 4 triples, all V+1 and all of odd valuation",
+    "what": "exact p-adic valuations of e_j(T) over corner triples, compared against each candidate model"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "ba0f6f08",
+  "object": "O.wall_pair",
+  "payoff": "Four dead ends fenced with reproducible witnesses; together they say the corner depth depends on the units, not on any metric or parity statistic of the section.",
+  "provenance": [
+   {
+    "commit": "ba0f6f08",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "statement": "Four models of the corner depth are refuted with explicit witnesses: it is not a sum of tree distances (the deficit goes negative), not a function of the ball's lifts, not a function of those plus one flip-parity per outer shell, and the self-similar recursion is not even an upper bound. Do not retry these.",
+  "states": "M.corner_depth_recursion_refuted",
+  "status": "MEASURED",
+  "verified_how": "Witnesses asserted in experiments/ns1003cm_tower.py: h = 16, d = 8, j = 7 with trivial ball lifts gives 24 with no flips and 22 flipping only class 1; h = 32, d = 8, j = 15 with both witnesses flipping eight odd classes gives 50 and 56; h = 32, d = 16, j = 7 has a section of depth 49 above V = 48; the tree-distance deficit reaches -16."
+ },
  "K.cyclotomic.no_finite_place_only_proof_can_exist": {
   "concepts": [
    "C.adelic_prohibition"
@@ -235,6 +302,93 @@
   "statement": "The adelic payoff is a PROHIBITION: no proof of the accident bound using only the finite places can exist. That is a barrier on proof shape, not a difficulty.",
   "status": "PROVED",
   "verified_how": "R44 (Domain track)"
+ },
+ "K.cyclotomic.rigidity_is_flip_independent": {
+  "concepts": [
+   "C.ultrametric",
+   "C.fold"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "The flip-independence is what lets a whole tower level be replaced by a binomial: it is the reason the skeleton exists at all.",
+  "provenance": [
+   {
+    "commit": "ba0f6f08",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every full transversal of mu_{2M} has the same valuation profile v(e_r) = M - 2^{v_2 r}, independently of which of the 2^M lift patterns is chosen. Section 115's half-circle law is only the ground case; the flips cost an octave each and the ultrametric pins the profile.",
+  "states": "M.every_transversal_is_rigid",
+  "status": "PROVED",
+  "verified_how": "Proved from section 115 plus section 123's Blaschke step; exhaustive at h = 8 (all 256 transversals share one profile), sampled to h = 64, in experiments/ns1003cm_tower.py."
+ },
+ "K.cyclotomic.the_corner_is_a_containment_and_self_similar": {
+  "concepts": [
+   "C.quadrature_tower",
+   "C.ultrametric",
+   "C.fold"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Collapses the corner from a family of cases to one self-similar mechanism, and identifies the antipodal/middle-layer difficulty of sections 106, 114 and 121(g) as its extreme rather than a separate phenomenon.",
+  "provenance": [
+   {
+    "commit": "ba0f6f08",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The corner h | d(j+1) is not a divisibility hypothesis but a containment: the layer names the subgroup Lambda_{v_2(j+1)} and the corner is the wall pair lying inside it. Inside, the record factors as P_sub times rigid factors with P_sub the SAME wall problem on the subgroup, so the self-dual middle layer is the deepest containment, b = k-1, not a special case.",
+  "states": "M.corner_is_a_subgroup_containment",
+  "status": "PROVED",
+  "verified_how": "Equivalence on all (d,j) at h = 8, 16, 32; factorisation exact on 71 corner triples, in experiments/ns1003cm_tower.py. Reading: deg P_sub = 2^b - 2 while the rigid grid has spacing 2^b, so the layer j+1 = 2^b m falls in the gap, which is why the corner is deep."
+ },
+ "K.cyclotomic.the_galois_tree_is_a_merkle_tree": {
+  "concepts": [
+   "C.frobenius",
+   "C.fold"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "A fence: a proof over Qbar cannot descend to a prime field by valuation alone, because a genuine vanishing record exists over F_257. Any unramified certificate for the corner is therefore one-directional and place-dependent.",
+  "provenance": [
+   {
+    "commit": "1c47d7e1",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The binary tree of subfields under Q(zeta_{2h}) is a Merkle tree whose hash is the relative norm and whose root is N_Q(e_j(T)) in Z; depth is preserved at every node, so the safety condition is exactly \"root hash nonzero\" and the rung ladder is its 2-adic expansion. Its odd part is the residue (E4), and (E4) is not empty.",
+  "states": "M.fold_forgets_the_section",
+  "status": "PROVED",
+  "verified_how": "Depth preservation checked at the Q(zeta_8) node and at the root for the grounds at h = 16, 32, 64 (valuations 24, 64, 154) and a stored depth-3 witness at h = 128 (384). (E4) non-emptiness: in F_257 exactly the dilates t = 55 and t = -55 of the antipodal ground at conductor 128 have e_31 = 0, while over Z[zeta] that section has valuation 154 and is nonzero. Harness experiments/ns1003ch_merkle.py."
  },
  "K.cyclotomic.two_powers_only": {
   "concepts": [
@@ -276,6 +430,36 @@
   "statement": "2 is totally ramified in Q(zeta_n) iff n is a power of two. Small non-2-power orders are not miniature versions of this problem; they are different problems, and extrapolating through them misleads reliably.",
   "status": "PROVED",
   "verified_how": "at n = 20, 24, 28 the residue fields are F_16, F_4, F_8 and nothing transfers"
+ },
+ "K.cyclotomic.wall_record_factors_along_the_tower": {
+  "concepts": [
+   "C.fold",
+   "C.quadrature_tower",
+   "C.frobenius"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Turns section 120's position tree from a norm into a product of factors: the structure is a partition of the ROOTS by 2-adic level, which is what makes the corner reduction self-similar.",
+  "provenance": [
+   {
+    "commit": "ba0f6f08",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Sorting the circle by the 2-adic level of each class factors a wall record polynomial into one transversal per level. Exactly one level is deficient, i = v_2(d), and the removed class 0 never appears at any level -- it is the bottom of the tower, which is why the tower has k levels and not k+1.",
+  "states": "M.tower_factorisation_of_a_wall_record",
+  "status": "PROVED",
+  "verified_how": "Proved in the note; harness experiments/ns1003cm_tower.py checks the factorisation and the unique deficient level exactly on 142 (wall, section) pairs at h = 8, 16, 32, 64; scratch run explore167.py over all d and all sampled sections at h = 8..64."
  },
  "K.method.norm_residue_is_a_naming_collision": {
   "concepts": [

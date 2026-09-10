@@ -825,6 +825,29 @@
    "returns": "which of the four named strata a configuration lies in: deep, shallow (min(alpha,beta) = 1), odd-odd, or full-like (p_2 = 0, equivalently delta = 0)"
   }
  },
+ "O.wall_pair": {
+  "defined_at": {
+   "commit": "ae83d30a",
+   "date": "2026-09-10",
+   "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.e_j",
+   "O.domain",
+   "O.safety"
+  ],
+  "name": "the wall pair V_d and its sections",
+  "signature": {
+   "NOT": "NOT a subset of mu_{2h}: a section is a set-theoretic section of mu_{2h} -> mu_h, so 2^{h-2} distinct sections share one class set and the ground is only one of them; NOT the accident count O.harith despite the name wall; NOT the error support O.T",
+   "of": [
+    "h = 2^k",
+    "d in [1,h)",
+    "a section T"
+   ],
+   "returns": "the class set V_d = [0,h) minus {0,d} in Z/h, together with a SECTION T -- one lift s_c in {zeta^c, -zeta^c} of mu_{2h} per class -- and its records e_j(T); parameters a = v_2(d), b = v_2(j+1)"
+  }
+ },
  "O.witness": {
   "defined_at": {
    "anchor": "A set `S` of positions on which a word agrees exactly with some codeword",
