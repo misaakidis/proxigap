@@ -3867,3 +3867,38 @@ absence under a name is not absence of the object, which is why a dossier's unre
 count matters more than its hit list.
 
 `--lint`: 0 problems.
+
+## Batch 60 — NS1003 §§72–77 and the audit: the tie, a fourth time, and two scope corrections
+
+**Span** `93ca985` → `e73f926` (8 commits, 8 substantive notes).
+Cursor `dba4279` → `e73f926`; 102/258 processed, 156 remaining.
+
+**§74 is the fourth independent sighting of the tie**, and the sharpest: in the
+Frobenius identity the convolution's minimal-valuation terms **always** tie — checked
+on every divisible layer of 260 random fold-injective sets, no exception — so the
+second layer is cancellation, never a readable leading term. The two-lemma proof shape
+has no instance, and the chain proposal's route resting on it was withdrawn the same
+day. With §80 (decimation coverage collapsing on structural ties), §97 (`𝔽_2` and the
+uncertainty principle) and §125 (a tie broken only by parity), the corpus now records
+one obstruction seen four ways rather than four obstructions.
+
+**§§75–76 correct the scope of §§72–73 in place, one and two days after banking them.**
+The descent covers only the **coordinate-section lines**; for a general line the base
+residue is a rung-`j` silence against that line's own data, which no chain reduces to a
+count. The `2^75.2` sub-box bound stands on the structured family — every line the
+attack actually uses — and the characteristic-zero terminal is the safety condition at
+conductor ≤ 256 for every interior layer, which is finite and therefore checkable.
+
+**§77 names the object in symmetric-function language.** The minors are rectangular
+Schur functions at roots of unity; **Lascoux's expansion *is* the 2-adic ladder**. The
+exhaustive census at `n = 16` — 113 280 rectangular minors, all pair-free sets — finds
+**no zero**, with the ladder deciding 98.9%.
+
+**The recovery pass (`7f75598`) is banked as method**, because it found the same
+failure mode twice more: a dictionary conflating two different named-prime objects, and
+a "first effective statement at the named prime" that had been proved on the same ideal
+three days earlier. Results retire under a vocabulary the next arc stops citing, and
+then get conflated or re-proved — which is precisely what a provenance-carrying ledger
+is for.
+
+`--lint`: 0 problems; closed 54 → 55.

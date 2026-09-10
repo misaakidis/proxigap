@@ -2529,6 +2529,17 @@ err_t = eps_mca(C_t, delta) + |Lambda(C_t^{=2}, delta)|/|F|
   - [M.eps_mca_alphabet_invariant] via C.correlated_agreement
 - `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
 
+### `M.frobenius_identity_minimal_terms_always_tie`
+
+```
+(-1)^j e_j(T)^2 + 2 Phi_j(T) = (-1)^j e_j^{(h)}(V),   and the minimal-valuation terms of Phi_j ALWAYS tie
+```
+- IDENTITY, PROVED
+- holds when: Every divisible layer. The identity itself is exact; what is refuted is the PROOF SHAPE built on it -- that the second layer could be read off as a leading term. The convolution's minimal terms always tie, so v(Phi_j) strictly exceeds the minimum and the second layer is cancellation, not a leading term.
+- regimes: G.smooth
+- verified: Checked exactly on every divisible layer of 260 random fold-injective sets: on EVERY one the minimal-valuation terms of Phi_j tie and v(Phi_j) exceeds the minimum. Scratch script ns1003aq_frobenius_ties.py.
+- `71fe87ef` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.frobenius_phase_descent`
 
 ```

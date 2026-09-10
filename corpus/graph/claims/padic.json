@@ -435,6 +435,44 @@
   "status": "PROVED",
   "verified_how": "Pell gives every 4-set the valuation profile (0,3,2,3,0) and every 3-set unit records, proved; the lowest-weight layer carries the invariant for every section at h = 64, 128, 256; the one-step recursion proved and checked. Harness experiments/ns1003ba_decimation.py. Scope recorded: the component certificate covers three-point and mu_4-coset folds but NOT the rigid or c &lt; h/4 four-point folds."
  },
+ "K.padic.the_two_lemma_proof_shape_is_dead": {
+  "concepts": [
+   "C.ultrametric",
+   "C.frobenius"
+  ],
+  "domains": [
+   "D.padic",
+   "D.coding"
+  ],
+  "evidence": [
+   {
+    "harness": "ns1003aq_frobenius_ties.py",
+    "null": "on some layer the minimum is attained once, so the second layer has a readable leading term",
+    "scale": "every divisible layer of 260 random fold-injective sets",
+    "verdict": "the minimal terms tie on EVERY one; v(Phi_j) always exceeds the minimum -- the proof shape has no instance",
+    "what": "whether the minimal-valuation terms of the convolution Phi_j are ever unique, which the proof shape needed"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "71fe87ef",
+  "object": "O.safety",
+  "payoff": "A fourth independent sighting of the tie -- with sections 80, 97 and 125 -- which together say the obstruction is one thing, not four, and that no reformulation removes it.",
+  "provenance": [
+   {
+    "commit": "71fe87ef",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "statement": "The two-lemma proof shape is dead: in the Frobenius identity the convolution's minimal-valuation terms ALWAYS tie, so the second layer is cancellation and not a leading term that could be read off. Checked on every divisible layer of 260 random fold-injective sets, with no exception.",
+  "states": "M.frobenius_identity_minimal_terms_always_tie",
+  "status": "MEASURED",
+  "verified_how": "Exhaustive over the divisible layers of the sample; the chain proposal's route resting on it was withdrawn in place the same day."
+ },
  "K.padic.the_valuation_is_tie_free_hence_exact": {
   "concepts": [
    "C.ultrametric",

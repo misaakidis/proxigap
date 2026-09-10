@@ -857,5 +857,32 @@
   "superseded_by": "K.lattice.ring_sis_not_ntru",
   "verified_how": "asserted when TIV was first named at R413",
   "why_closed": "corrected at R417 / LANDING_DIGITAL: ours is one short element of a rank-1 IDEAL of determinant p, NTRU a short vector in a rank-2 MODULE. The distinction matters because overstretched-NTRU attacks and CDPR-style subexponential ideal-SVP transfer to one and not the other."
+ },
+ "K.method.the_recovery_pass_found_a_conflation_and_a_rediscovery": {
+  "concepts": [
+   "C.representer_transport"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.TIV",
+  "payoff": "Two more instances of the same failure the naming sweep documents: results retire under a vocabulary the next arc stops citing, and then get either conflated with a neighbour or proved again. Both are exactly what a provenance-carrying ledger prevents.",
+  "provenance": [
+   {
+    "commit": "7f755983",
+    "date": "2026-09-08",
+    "file": "THE_SYNTHESIS.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "A recovery pass over eight retired-but-not-refuted results found two corrections to banked claims: the dictionary had conflated two different named-prime objects -- record-silence at one rung versus a certificate-collision census at another -- and a claimed first effective statement at the named prime was a rediscovery of a result proved on the same ideal three days earlier.",
+  "states": "M.product_formula_ties_2adic_content_to_archimedean_size",
+  "status": "DERIV",
+  "verified_how": "Each of the eight retired results was read in its own note and asked one question -- does it close, shorten or bear on a currently-open link. Six were found independent; the two corrections were written into the synthesis in place. Two live, already-proved, unexploited results were surfaced in the same pass."
  }
 }

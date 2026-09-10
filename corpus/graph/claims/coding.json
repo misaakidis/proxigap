@@ -5519,6 +5519,39 @@
   "status": "PROVED",
   "verified_how": "[L] both the break and the vendor's concession read at source"
  },
+ "K.coding.the_descent_covers_only_coordinate_section_lines": {
+  "concepts": [
+   "C.representer_transport"
+  ],
+  "domains": [
+   "D.coding",
+   "D.lattice",
+   "D.complexity"
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.safety",
+  "payoff": "Corrects the scope of two already-banked sections rather than letting them stand, and states the finite characteristic-zero terminal precisely -- which is what makes the remaining problem checkable at all.",
+  "provenance": [
+   {
+    "commit": "d7db59dd",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "commit": "e4d8f43a",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "An audit found the existing descent covers only the coordinate-section lines; for a general line the base residue is a rung-j silence against the line's own data, which no chain reduces to a count. So the named prime drops out of the safety half on the structured family only, and the characteristic-zero terminal is the safety condition at conductor at most 256 for every interior layer.",
+  "states": "M.frobenius_identity_minimal_terms_always_tie",
+  "status": "PROVED",
+  "verified_how": "A dedicated audit note with quotations and line numbers (notes/AUDIT_THEPROOF_GENERAL_LINE_20260908.md). The 2^75.2 sub-box bound stands and closes the named-prime residue on the structured family -- every line the attack uses -- while the general line descends by the minor recursion to a rung-j silence at conductor 256, open over Z and modulo the prime alike. Scope marks were added in place to the two sections that had inherited the wider reading."
+ },
  "K.coding.the_descent_lemma_was_trivial": {
   "concepts": [
    "C.retraction_ledger",

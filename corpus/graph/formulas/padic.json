@@ -152,6 +152,39 @@
   },
   "verified_how": "Exact and proved; the crystal-plus-nilpotent-defect form of every k-flip record checked at h = 32, 64, 128. The singles' rank h/8 + 2 is a THEOREM for all h, from theta = a(psi + b^{h/4-1}) in F_2[G] = F_2[a,b]/(a^2, b^{h/4}) with v_b(psi) = h/8 - 1 because 5^{h/8} = 1 + h/2 mod h."
  },
+ "M.frobenius_identity_minimal_terms_always_tie": {
+  "area": "padic",
+  "expr": "(-1)^j e_j(T)^2 + 2 Phi_j(T) = (-1)^j e_j^{(h)}(V),   and the minimal-valuation terms of Phi_j ALWAYS tie",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every divisible layer. The identity itself is exact; what is refuted is the PROOF SHAPE built on it -- that the second layer could be read off as a leading term. The convolution's minimal terms always tie, so v(Phi_j) strictly exceeds the minimum and the second layer is cancellation, not a leading term.",
+  "kind": "IDENTITY",
+  "payoff": "Kills the two-lemma proof shape and, with sections 80, 97 and 125, makes the tie the campaign's single recurring obstruction rather than an accident of one route.",
+  "provenance": [
+   {
+    "commit": "71fe87ef",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Phi_j": {
+    "range": "Z[zeta]",
+    "role": "the convolution in the other layers"
+   },
+   "T": "O.wall_pair",
+   "V": {
+    "range": "subsets of Z/h",
+    "role": "the fold's ground"
+   },
+   "e_j": "O.e_j"
+  },
+  "verified_how": "Checked exactly on every divisible layer of 260 random fold-injective sets: on EVERY one the minimal-valuation terms of Phi_j tie and v(Phi_j) exceeds the minimum. Scratch script ns1003aq_frobenius_ties.py."
+ },
  "M.ground_component_law_9h_over_4_refuted": {
   "area": "padic",
   "expr": "G(h) = 9h/4   [REFUTED at h = 2048, where G = 2h]",

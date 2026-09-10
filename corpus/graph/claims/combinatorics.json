@@ -408,6 +408,35 @@
   "status": "MEASURED",
   "verified_how": "[M]; and the same test at j = 5 shows the window tracks the carry-state count rather than the sieve"
  },
+ "K.combinatorics.the_minors_are_rectangular_schur_functions": {
+  "concepts": [
+   "C.lucas",
+   "C.anf_transform"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "payoff": "Names the object in the language of symmetric-function theory, which supplies Lascoux's expansion as the ladder rather than something to be built -- and gives an exhaustive census with no vanishing minor.",
+  "provenance": [
+   {
+    "commit": "368db6e2",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The minor condition's minors are rectangular Schur functions at the roots of unity -- the minors of the 2^k-point DFT with pair-free rows and two-interval columns. Lascoux's expansion IS the 2-adic ladder, rung 0 is the Weyl dimension mod 2, and the depth programme is the Taylor expansion of the minor in the top-bit signs.",
+  "states": "M.tie_free_coordinates",
+  "status": "PROVED",
+  "verified_how": "Jacobi-Trudi, bialternant, Lascoux and Weyl-dimension identities at n = 16; exhaustive census at n = 16 over 113 280 rectangular minors of all pair-free sets at widths at most 4 -- NO zero, the ladder decides 98.9 percent, depth at most 2 with depth 2 only at one shape; sampled at n = 32 with depth 1 fold-invariant and the depth-2 layer linear in the flips. Harness experiments/ns1003ar_rectangular_schur.py."
+ },
  "K.combinatorics.the_rank_law_and_the_two_structural_conditions": {
   "concepts": [
    "C.lucas",
