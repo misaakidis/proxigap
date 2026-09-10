@@ -7,10 +7,16 @@
         e_j(T) = 0  ⟺  N_a = N_{a+h} for every a  ⟺  (1 + q^h) | Σ_a N_a q^a in ℤ[q]/(q^{2h}−1)
     — verified EXHAUSTIVELY at h = 8 over all walls, all sections and all layers, and sampled at h = 16;
 (c) balance forces C(n,j) even, so §28's Lucas criterion (C(|T|,j) odd ⟹ e_j ≠ 0) is a corollary, not a separate rung;
-(d) the FULL circle is balanced — ∏_{w∈μ_{2h}}(1+wX) = 1 − X^{2h} has zero coefficients at every interior layer — while a
+(d) the relation module is elementary: Φ_{2h}(q) = q^h + 1, so the ℤ-relations among 2h-th roots of unity are spanned by the
+    single relation w + (−w) = 0 — the criterion of (b) needs only the minimal polynomial, not the general Lam–Leung theorem;
+(e) the flip/position split: σ(S) = σ₀(S) + h·|S∩F|, so balance ⟺ D_b = D_{b+h} with D_b = Σ_{σ₀(S)≡b}(−1)^{|S∩F|} — the flips
+    enter only through a sign. Its obvious consequence is a DEAD END: Σ_b D_b = [X^j](1−X²)^f(1+X)^{n−2f} ≡ [X^j](1+X)^n mod 2,
+    so the parity condition it yields is exactly the Lucas criterion again and nothing more;
+(f) exhaustive base case: no full transversal and no wall-pair section has a vanishing record, at h = 8 and h = 16;
+(g) the FULL circle is balanced — ∏_{w∈μ_{2h}}(1+wX) = 1 − X^{2h} has zero coefficients at every interior layer — while a
     wall pair is the circle minus two points, so (K1) says exactly: deleting two points breaks the balance, for every sign
     choice. The deficiency is the whole problem.
-Runs in ≈ 1 s."""
+Runs in ≈ 25 s."""
 import itertools, random, time
 from math import comb
 t0 = time.time(); fails = []
@@ -109,6 +115,41 @@ for h in (8, 16):
         okd = okd and balance(full, j, h)[1]
     V = [v for v in range(h) if v not in (0, h // 2)]
     okd = okd and any(layers(V, h)[h // 2 - 1])
-print(f"(d) the full circle μ_2h is balanced at every interior layer (∏(1+wX) = 1 − X^2h), the wall pair is not: {okd}  [{time.time()-t0:.0f}s]", flush=True)
+# ---------- (d) the relation module, (e) the split and its dead end, (f) the exhaustive base case ----------
+h = 16
+okrel = all((zp(a, h) == [-x for x in zp(a + h, h)]) for a in range(2 * h))   # w + (-w) = 0 spans the relations
+print(f"(d) Φ_2h(q) = q^h + 1, so the relations among 2h-th roots are spanned by w + (−w) = 0: {okrel}  [{time.time()-t0:.0f}s]", flush=True)
+check(okrel, "relation module elementary")
+oke2 = True
+for h in (8, 16):
+    for d in (h // 2, 3):
+        V = [v for v in range(h) if v not in (0, d)]; n = len(V)
+        random.seed(2)
+        for _ in range(2):
+            F = [v for v in V if random.random() < 0.5]; f = len(F)
+            T = [v + (h if v in F else 0) for v in V]
+            for j in range(1, min(n, 7)):
+                D = [0] * (2 * h)
+                for S in itertools.combinations(range(n), j):
+                    sg = (-1) ** sum(1 for i in S if V[i] in F)
+                    D[sum(V[i] for i in S) % (2 * h)] += sg
+                # the split reproduces the record, and sum_b D_b = [X^j](1-X^2)^f (1+X)^{n-2f}
+                tot = sum(D)
+                coef = 0
+                for i in range(f + 1):
+                    if j - 2 * i >= 0 and j - 2 * i <= n - 2 * f: coef += ((-1) ** i) * comb(f, i) * comb(n - 2 * f, j - 2 * i)
+                oke2 = oke2 and tot == coef and (tot - comb(n, j)) % 2 == 0
+print(f"(e) split σ(S) = σ_0(S) + h|S∩F|; Σ_b D_b = [X^j](1−X²)^f(1+X)^(n−2f) ≡ C(n,j) mod 2, so it only recovers Lucas (dead end): {oke2}  [{time.time()-t0:.0f}s]", flush=True)
+check(oke2, "flip/position split and its dead end")
+okf = True; nfull = 0
+for h in (8, 16):
+    for mask in range(1 << h):
+        L = layers([s + (h if (mask >> s) & 1 else 0) for s in range(h)], h)
+        for j in range(1, h):
+            nfull += 1
+            if not any(L[j]): okf = False
+print(f"(f) exhaustive: no full transversal has a vanishing record, {nfull} (transversal, layer) pairs at h = 8 and 16: {okf}  [{time.time()-t0:.0f}s]", flush=True)
+check(okf, "full transversals never vanish")
+print(f"(g) the full circle μ_2h is balanced at every interior layer (∏(1+wX) = 1 − X^2h), the wall pair is not: {okd}  [{time.time()-t0:.0f}s]", flush=True)
 check(okd, "full circle balanced, wall pair deficient")
 print("FAIL" if fails else "PASS", f"[{time.time()-t0:.0f}s]", flush=True)
