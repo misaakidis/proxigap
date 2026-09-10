@@ -541,6 +541,36 @@
   "status": "PROVED",
   "verified_how": "Size bound proved; halved landings 10, 10, 8, 10 at h = 256..2048 for the prize family; the branch pairing (m, m + h/2) is shown to FAIL at leading order, so the cancellation is collective, not pairwise. Harness experiments/ns1003bq_landing.py. The note is explicit that the certificate fails only if the residual equals the trunk to three digits, which nothing forbids and nothing forces."
  },
+ "K.cyclotomic.the_butterfly_is_the_recursion_the_domain_provides": {
+  "concepts": [
+   "C.frobenius",
+   "C.fold",
+   "C.quadrature_tower"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.combinatorics",
+   "D.signal"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.domain",
+  "payoff": "Names the correct recursion and the reason the previous one failed, in one place -- and it is the single step whose iteration becomes the tower factorisation eighteen sections later.",
+  "provenance": [
+   {
+    "commit": "2e398725",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Splitting by parity rather than by folding gives the Cooley-Tukey butterfly on record polynomials, and fold-injectivity is preserved exactly: T is fold-injective at n iff both halves are at n/2. The campaign's earlier descent by doubling does NOT preserve it, which is why an induction built on that descent could never close.",
+  "states": "M.butterfly_split_by_parity",
+  "status": "PROVED",
+  "verified_how": "Both the identity and the fold-injectivity equivalence are proved; the parity argument is three lines. Diagnosis of the failed earlier induction recorded in the same section."
+ },
  "K.cyclotomic.the_corner_is_a_containment_and_self_similar": {
   "concepts": [
    "C.quadrature_tower",
@@ -843,6 +873,21 @@
    "D.cyclotomic",
    "D.padic",
    "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "generalizes",
+    "provenance": [
+     {
+      "commit": "ba0f6f08",
+      "date": "2026-09-10",
+      "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.cyclotomic.the_butterfly_is_the_recursion_the_domain_provides",
+    "verified_how": "Section 125's tower factorisation P_T = prod_i G_i(zeta^{2^i}X) is section 37's butterfly E_T(X) = E_S(X) E_U(zeta X) ITERATED to the bottom, with the extra content being the bookkeeping: the levels of [0,h) minus {0} are exactly full, one transversal per level, so removing d shortens exactly the level v_2(d) and the removed class 0 is the tower's bottom. Recorded because section 125 does not cite section 37 and the single step was already banked eighteen sections earlier."
+   }
   ],
   "holds_in": [
    "G.smooth"

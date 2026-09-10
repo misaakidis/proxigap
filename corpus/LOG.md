@@ -4002,3 +4002,40 @@ supplies. (§57's own further reading, that the depth is unbounded, dies one sec
 later.)
 
 `--lint`: 0 problems; closed 56 → 57.
+
+## Batch 64 — NS1003 §§34–45: the recursion the domain actually provides
+
+**Span** `b77d25c` → `d118bed` (15 commits, 8 substantive notes).
+Cursor `fcba35d` → `d118bed`; 158/258 processed, 100 remaining.
+
+**§37 is the structural find, and it dates §125's tower.** Splitting by **parity**
+rather than by folding gives `E_T(X) = E_S(X)·E_U(ζX)` — Cooley–Tukey on record
+polynomials — and fold-injectivity is preserved *exactly*: `T` is fold-injective at `n`
+iff both halves are at `n/2`. The section also diagnoses the failure it replaces: the
+campaign's earlier descent `T ↦ 2T` does **not** preserve fold-injectivity, which is
+why an induction built on it never closed.
+
+**Linked `generalizes`:** §125's tower factorisation *is* this butterfly iterated to
+the bottom. §125 does not cite §37. The new content in §125 is the bookkeeping — the
+levels of `[0,h)∖{0}` are exactly full, one transversal per level, so removing `d`
+shortens exactly level `v₂(d)` and the removed `0` is the tower's bottom — but the
+single step was banked eighteen sections earlier. Recorded so the corpus reports one
+mechanism with a later refinement, not two independent discoveries.
+
+**§§34–35 close the gap question as count-free.** A gap has four equivalent forms —
+Wronskian critical point closing Riemann–Hurwitz on the nose, Prony sparsity, Hankel
+rank drop, rank-`g` recurrence — and **none of them counts anything**; no gap can occur
+at index 1 or 2. That is why the campaign's counting instruments were the wrong ones
+here, and why the keystone was restated as block rigidity.
+
+**§40 makes the residue finite.** The fourth moment of the first power sum *is* the
+antipodally signed additive energy, so an exact zero of `e_4` has mass ≤ 57. A vanishing
+record becomes a bound on the set's **mass** — the archimedean half of the pair §47
+later shows is one quantity.
+
+**§45 fences field descent with a reason.** Schmidt's theorem needs `α·ᾱ ∈ ℤ`,
+equivalently `|σ_c(α)|` constant over embeddings — an archimedean flatness the record
+system does not supply. Stated intrinsically, so it is clear what would have to be
+proved for the technique to apply.
+
+`--lint`: 0 problems.

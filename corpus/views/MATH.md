@@ -695,6 +695,17 @@ the fold is the radix-2 NTT butterfly;  p_r(S) = indicator-hat(r)
 - `c1f5f4a5` notes/PRIZE_PROOF_ROUND376_20260819.md
 - `6a8ac017` GEOMETRIC_PRIZE.md
 
+### `M.butterfly_split_by_parity`
+
+```
+E_T(X) = E_S(X) . E_U(zeta X),   S = T_even/2,  U = (T_odd - 1)/2;   T fold-injective at n  &lt;=&gt;  S AND U fold-injective at n/2
+```
+- IDENTITY, PROVED
+- holds when: Split T by PARITY of the exponent rather than by folding. Since zeta^{2t} = xi^t and zeta^{2t+1} = zeta xi^t, this is the Cooley-Tukey butterfly at the level of record polynomials. The equivalence holds because two evens differ by n/2 iff their halves differ by n/4, likewise two odds, and an even and an odd differ by an odd number and so never by n/2.
+- regimes: G.smooth
+- verified: Exact and proved, with the fold-injectivity equivalence proved from the parity argument. The point recorded alongside it: the campaign's earlier descent T -&gt; 2T does NOT preserve fold-injectivity, which is exactly why an induction built on that descent never closed.
+- `2e398725` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.ca_fails_by_degree_count`
 
 ```

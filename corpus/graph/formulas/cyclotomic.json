@@ -38,6 +38,46 @@
   },
   "verified_how": "All exact, checked at h = 16..128; harness experiments/ns1003cc_atoms.py (45 s)."
  },
+ "M.butterfly_split_by_parity": {
+  "area": "cyclotomic",
+  "expr": "E_T(X) = E_S(X) . E_U(zeta X),   S = T_even/2,  U = (T_odd - 1)/2;   T fold-injective at n  &lt;=&gt;  S AND U fold-injective at n/2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Split T by PARITY of the exponent rather than by folding. Since zeta^{2t} = xi^t and zeta^{2t+1} = zeta xi^t, this is the Cooley-Tukey butterfly at the level of record polynomials. The equivalence holds because two evens differ by n/2 iff their halves differ by n/4, likewise two odds, and an even and an odd differ by an odd number and so never by n/2.",
+  "kind": "IDENTITY",
+  "payoff": "The recursion the smooth domain actually provides, as against the one the campaign had been trying to use. Iterating it is the tower factorisation of section 125, eighteen sections later.",
+  "provenance": [
+   {
+    "commit": "2e398725",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E_T": "O.wall_pair",
+   "S": {
+    "range": "subsets of Z/(n/2)",
+    "role": "the halved even part"
+   },
+   "U": {
+    "range": "subsets of Z/(n/2)",
+    "role": "the halved odd part"
+   },
+   "xi": {
+    "range": "mu_{n/2}",
+    "role": "zeta squared"
+   },
+   "zeta": {
+    "range": "mu_n",
+    "role": "primitive n-th root of unity"
+   }
+  },
+  "verified_how": "Exact and proved, with the fold-injectivity equivalence proved from the parity argument. The point recorded alongside it: the campaign's earlier descent T -&gt; 2T does NOT preserve fold-injectivity, which is exactly why an induction built on that descent never closed."
+ },
  "M.complement_identity_for_records": {
   "area": "cyclotomic",
   "expr": "e_j(T) = (-1)^j h_j(zeta^{T^c}),  since prod_{s &lt; 2h} (1 + zeta^s X) = 1 - X^{2h}",

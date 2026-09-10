@@ -122,6 +122,39 @@
   "status": "PROVED",
   "verified_how": "the classification of vanishing sums at prime-power order"
  },
+ "K.combinatorics.a_gap_has_four_equivalent_forms_and_none_counts": {
+  "concepts": [
+   "C.large_values"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.signal",
+   "D.cyclotomic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.Exc",
+  "payoff": "Four reformulations of the same phenomenon, established as equivalent and established as count-free -- which is why the campaign's counting instruments were the wrong ones for it, and why the keystone had to be restated as block rigidity instead.",
+  "provenance": [
+   {
+    "commit": "d118bed3",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "commit": "12bafaca",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "A gap in the record polynomial has four equivalent forms -- a Wronskian critical point closing Riemann-Hurwitz exactly, a Prony sparsity of the Fourier data on a window, a Hankel rank drop, and a rank-g recurrence on the power sums -- and NONE of them counts anything. No gap can occur at index 1 or 2.",
+  "states": "M.butterfly_split_by_parity",
+  "status": "PROVED",
+  "verified_how": "The rank-g recurrence verified exactly on 16 602 checks over all subsets at n = 8 and 16. The exclusion at index 1 and 2 follows from a collision between the archimedean bound on power sums and the Galois-mean identity that pins them."
+ },
  "K.combinatorics.cell_paired_is_the_kernel": {
   "concepts": [
    "C.pair_free",
