@@ -4,7 +4,7 @@
     than the ground iff its flip sum enters the ground's horoball.
 (b) the flip sum's floor: v(Δ) ≥ 3h/2 − 2 for every section (the singles' floor h/2 − 2 plus one octave), so no section is deeper than the
     ground unless the flip sum cancels internally by v(c_∅) − (3h/2 − 2) = h − 4 digits.
-(c) if the witness file of the rung-3 probe at (128, 64, 63) is present: every stored depth-3 witness has a nonzero fourth digit, the stored
+(c) from the stored witness file experiments/data/d3_witnesses_128_64.json of the rung-3 probe at (128, 64, 63) (3 500 depth-3 sections): every stored depth-3 witness has a nonzero fourth digit, the stored
     separating functional λ gives λ·F3 = 1 on all of them, and the fourth digits span a proper subspace (dimension reported).
 Runs in ≈ 20 s."""
 import sys, os, time, random, json
@@ -40,9 +40,9 @@ for h in (32, 64):
     print(f"(a,b) h={h}: ground v={vg}; isosceles/horoball rule on 40 random sections: {oka} (deeper than the ground: {deeper}); flip-sum floor v(Δ) ≥ 3h/2−2: {okb}  [{time.time()-t0:.0f}s]", flush=True)
     check(oka and okb, f"horoball rule h={h}")
 # (c) the stored witnesses of the rung-3 probe
-wf = '/tmp/claude-0/-home-user-proxigap/2316d6b0-1a54-5d7d-82ae-006a2911f53a/scratchpad/d3_witnesses_128_64.json'
+wf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'd3_witnesses_128_64.json')
 if os.path.exists(wf):
-    W = json.load(open(wf)); h = W['h']; F3 = W['F3']
+    W = json.load(open(wf)); h = W['h']; F3 = [int(x, 16) for x in W['F3']]
     def rank_of(vs):
         basis = {}
         for v in vs:
