@@ -200,6 +200,40 @@
   "status": "PROVED",
   "verified_how": "The corner valuation law tested on every corner class to conductor 512; the v_2(d) = 2 domination proved from the law and checked on random sections; the 16 | d solvability checked at h = 32..256. Harness experiments/ns1003cb_corner_law.py. The note records that the derivation of the -6 from the fold factorisation is still owed -- section 121 later supplies it as a value of the universal profile."
  },
+ "K.padic.domination_is_global_not_termwise": {
+  "concepts": [
+   "C.carry_automaton",
+   "C.carry_law"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.ladder",
+  "payoff": "Fences the natural reading -- that domination should hold term by term -- which is false, and replaces it with a global statement over the even classes whose second digit is the actual open point.",
+  "provenance": [
+   {
+    "commit": "cc632b20",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "commit": "dc8c40a0",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The cancellation rule on the coarse states is the digit calculus of Z[zeta_8], carry-free to fourth order. Domination is NOT termwise -- weight-2 configurations at valuation 8 cancel to 10 -- it is a global cancellation over the even classes whose first digit is the collapse identity and whose second digit is open.",
+  "states": "M.ground_component_law_9h_over_4_refuted",
+  "status": "PROVED",
+  "verified_how": "Rule proved and carry-free to fourth order; at conductor 128 the four feeding terms pair and the unit sums have valuation exactly 1, exhaustively. The domination at the prize conductor is a THEOREM: the tail is multilinear in the 126 signs and its perturbative certificate closes (ground at 10, all 126 singles at least 6, pairs at least 2), so the tail is at least 10 for all 2^126 sections of each fold. Harness experiments/ns1003bd_cancellation.py."
+ },
  "K.padic.flip_ladder_and_tower_ladder_are_one_identity": {
   "concepts": [
    "C.fold",
@@ -334,6 +368,44 @@
   "states": "M.band_law_and_the_two_speeds",
   "status": "MEASURED",
   "verified_how": "Measured at every odd multiplier and level tested; the recursive horizon is an exact Merkle sum over paths of q-binomials, parametric in form but not a shortcut."
+ },
+ "K.padic.the_ground_component_law_broke_where_its_own_rule_predicted": {
+  "concepts": [
+   "C.carry_automaton",
+   "C.fold"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "evidence": [
+   {
+    "harness": "experiments/ns1003be_ground_tower.py",
+    "null": "G = 9h/4 as an identity in h, i.e. a constant 9 digits at every conductor",
+    "scale": "exact ground records to h = 1024 by bit-packed subset-sum counts, and a direct computation at 2048",
+    "verdict": "9 digits at 128, 256, 512, 1024; EIGHT at 2048 -- the identity is false, and section 89's cancellation rule predicts exactly that break and at least 8 at 4096",
+    "what": "the digit count of the ground component along the conductor tower"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "fcf2215b",
+  "object": "O.crystal",
+  "payoff": "A worked example of the programme's own meta-law -- identities survive, mechanisms die, and here it was the other way round: the mechanism outlived the identity it had produced.",
+  "provenance": [
+   {
+    "commit": "fcf2215b",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "statement": "The ground component's law G = 9h/4 holds as a digit count at conductors 128 to 1024 and fails at 2048, where it is 2h -- so it is retracted as an identity. The cancellation rule banked one section earlier reproduces the run and predicts the break, so the refutation came from the campaign's own mechanism rather than from a surprise.",
+  "states": "M.ground_component_law_9h_over_4_refuted",
+  "status": "MEASURED",
+  "verified_how": "Direct computation at 2048 with tail 10; the feeding slices drift (odd slices descend 9, 8, 7, 6 from h = 64 to 512), which is the mechanism."
  },
  "K.padic.two_dual_trees_under_the_kummer_pairing": {
   "concepts": [

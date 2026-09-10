@@ -2742,6 +2742,17 @@ g = gcd(j+1, n); at rate 1/2 the middle index gives g = n/4
 - `bfc20210` LANDING_DIGITAL.md
 - `3c92eaea` SYNTHESIS_SESSION_357_363_20260819.md
 
+### `M.ground_component_law_9h_over_4_refuted` — **REFUTED**
+
+```
+G(h) = 9h/4   [REFUTED at h = 2048, where G = 2h]
+```
+- EQUATION, MEASURED
+- holds when: Proposed in section 85 as an identity for the ground component's valuation. True as a DIGIT COUNT (9 digits) at conductors 128 to 1024, but it is 8 digits = 2h at conductor 2048, so it is not an identity in h. Retracted in place in sections 85(f) and 87(b).
+- regimes: G.smooth
+- verified: Exact ground records computed to h = 1024 with bit-packed subset-sum counts: the component is 9 digits at 128-1024 and 8 at 2048, confirmed directly (tail 10). Section 89's cancellation rule on the drifting feeding slices reproduces 9, 9, 9 and PREDICTS the 8 at 2048, and gives at least 8 at 4096 where the recursion would give 9 -- a second-order cancellation. Harness experiments/ns1003be_ground_tower.py.
+- `fcf2215b` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.growth_inequality`
 
 ```

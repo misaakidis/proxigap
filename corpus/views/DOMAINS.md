@@ -19,13 +19,13 @@ binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of
 
 NP membership, decidability, genericity-vs-hardness.
 
-- 13 claim(s)
+- 14 claim(s)
 
 ## `D.cyclotomic` — cyclotomic arithmetic
 
 Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric the program actually lives in.
 
-- 57 claim(s)
+- 60 claim(s)
 
 ## `D.dynamics` — dynamical systems / arithmetic chaos
 
@@ -49,13 +49,13 @@ ideal lattices, Ring-SIS, SWIFFT, short-vector questions.
 
 q-adic valuation, the ultrametric, digit expansions, the tree.
 
-- 45 claim(s)
+- 49 claim(s)
 
 ## `D.physics` — statistical physics
 
 partition functions, Bragg peaks, forbidden symmetries, crystallography. The vocabulary the 'information crystal' framing is borrowed from.
 
-- 11 claim(s)
+- 12 claim(s)
 
 ## `D.quantum` — quantum algorithms
 

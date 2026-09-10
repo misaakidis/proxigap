@@ -3763,3 +3763,38 @@ another. Linked as `kin` (not support — neither is derived from the other), so
 corpus reports one diagnosis found three times rather than three findings.
 
 `--lint`: 0 problems.
+
+## Batch 57 — NS1003 §§87–92: a law that broke where its own rule said it would
+
+**Span** `a3de455` → `3e22ac0` (13 commits, 8 substantive notes).
+Cursor `4c35ff3` → `3e22ac0`; 64/258 processed, 194 remaining.
+
+**The closure of this stretch is `G = 9h/4`.** §85 banked it as an identity; it holds
+as a digit count at 128, 256, 512, 1024 and **fails at 2048**, where it is `2h`.
+Retracted in place in §§85(f), 87(b). What makes it worth a node rather than a
+footnote: **§89's cancellation rule, banked one section earlier, reproduces the run
+and predicts the break** — and predicts `≥ 8` at 4096 by a second-order cancellation.
+The mechanism outlived the identity it produced, which is the programme's own meta-law
+running backwards.
+
+**§89 fences the natural reading of domination.** It is *not* termwise — weight-2
+configurations at valuation 8 cancel to 10 — but a global cancellation over the even
+classes, whose first digit is the collapse identity and whose second is open. Its
+(g5) is a genuine theorem at the prize conductor: the tail is multilinear in the 126
+signs and its perturbative certificate closes for all `2^126` sections.
+
+**§88 kills a bounded-memory reading before it could be built on.** The fine
+transducer state **quadruples** per level (16, 64, ≥172) — not bounded. Only the coarse
+state is stable at 10–12, and a section's fine part moves the phase and never the
+valuation. The coarse automaton stays alive as the thing worth pursuing.
+
+**A dating correction.** §91 proves `E_T(X)E_T(−X) = (1−X^{2h})/((1−X²)(1−ζ^{2d}X²))`
+in the wave picture on 2026-09-09; §120 presents the same identity a day later as the
+fold being the norm of the Kummer step. One result found twice from two pictures, not
+a result and its corollary — recorded on the earlier node so the priority is right.
+
+**Not banked**: §87's `G(h) = 4G(h/4)` tiling recursion, since §90 retracts the
+invariant it rests on; §92's analytic reduction, whose residual (`N_c mod 4`) is
+superseded by the later ladder work.
+
+`--lint`: 0 problems; closed count 51 → 53.
