@@ -293,6 +293,44 @@
   },
   "verified_how": "Proved in the note; checked exactly at h = 16, 32 for d in {1,2,3,4,h/2,h/2+2} and random sections, harness experiments/ns1003ch_merkle.py."
  },
+ "M.ground_state_law_at_every_prime": {
+  "area": "cyclotomic",
+  "expr": "v(e_l([0,q))) = q - p^{v_p(l)},   q = p^{m-1},  v(p) = phi(p^m);   prod_{i&lt;p} E_S(omega^i X) = 1 - (-1)^{p^m} X^{p^m}",
+  "holds_in": [
+   "G.general",
+   "G.smooth"
+  ],
+  "holds_when": "Any prime p, not only p = 2. Two lines from the q-binomial theorem, v(1 - zeta^a) = p^{v_p(a)}, and v_p(q - j) = v_p(j) for 0 &lt; j &lt; q, telescoping through F(x) = sum_{t &lt;= x} p^{v_p(t)}. At p = 2 with q = h this IS the half-circle law h - 2^{v_2 l}, which the campaign had stated only at p = 2.",
+  "kind": "IDENTITY",
+  "payoff": "Separates what is genuinely about the prime 2 from what is not: the ground-state law and the Frobenius tower are general, so the campaign's difficulty is NOT that these laws are 2-adic accidents.",
+  "provenance": [
+   {
+    "commit": "c1bcfe8d",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1004_20260908.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E_S": "O.wall_pair",
+   "e_l": "O.e_j",
+   "p": {
+    "range": "any prime",
+    "role": "the residue characteristic"
+   },
+   "q": {
+    "range": "prime powers",
+    "role": "p^{m-1}"
+   },
+   "v": {
+    "range": "non-negative integers",
+    "role": "valuation normalised by v(p) = phi(p^m)"
+   }
+  },
+  "verified_how": "Exact at 11 conductors over p = 2, 3, 5, 7, 11, 13. Measured to hold for EVERY full section, which strengthens the earlier bound v(e_i(S)) &gt;= h/2 to an equality. The telescoping identity is proved at every prime from the bijection s -&gt; ps."
+ },
  "M.master_equation_for_every_record": {
   "area": "cyclotomic",
   "expr": "e_j(T) = (-1)^j sum_{F subset F_0} 2^{|F|} zeta^{sum F} Delta_{W_0 union F}[x^{|W_0|-2} Lambda_j],   Lambda_j(x) = sum_{t &lt;= j} (-1)^t zeta^{C(t,2)} [h;t]_zeta x^{j+1-t}",

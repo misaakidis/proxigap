@@ -5519,6 +5519,39 @@
   "status": "PROVED",
   "verified_how": "[L] both the break and the vendor's concession read at source"
  },
+ "K.coding.the_descent_covers_only_coordinate_section_lines": {
+  "concepts": [
+   "C.representer_transport"
+  ],
+  "domains": [
+   "D.coding",
+   "D.lattice",
+   "D.complexity"
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.safety",
+  "payoff": "Corrects the scope of two already-banked sections rather than letting them stand, and states the finite characteristic-zero terminal precisely -- which is what makes the remaining problem checkable at all.",
+  "provenance": [
+   {
+    "commit": "d7db59dd",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "commit": "e4d8f43a",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "An audit found the existing descent covers only the coordinate-section lines; for a general line the base residue is a rung-j silence against the line's own data, which no chain reduces to a count. So the named prime drops out of the safety half on the structured family only, and the characteristic-zero terminal is the safety condition at conductor at most 256 for every interior layer.",
+  "states": "M.frobenius_identity_minimal_terms_always_tie",
+  "status": "PROVED",
+  "verified_how": "A dedicated audit note with quotations and line numbers (notes/AUDIT_THEPROOF_GENERAL_LINE_20260908.md). The 2^75.2 sub-box bound stands and closes the named-prime residue on the structured family -- every line the attack uses -- while the general line descends by the minor recursion to a rung-j silence at conductor 256, open over Z and modulo the prime alike. Scope marks were added in place to the two sections that had inherited the wider reading."
+ },
  "K.coding.the_descent_lemma_was_trivial": {
   "concepts": [
    "C.retraction_ledger",
@@ -6639,6 +6672,40 @@
   "statement": "The chain is unconditional throughout and incomplete at the membrane: the statement is information-theoretic by nature, the route is assumption-free BY REPEATED CHOICE (three conditional paths retired), and the binding would be unconditional -- collisions beyond the listed units do not exist, rather than being hard to find.",
   "status": "PROVED",
   "verified_how": "[L] the assumption ledger, with each retired conditional path named and the fence stated in the same note"
+ },
+ "K.coding.the_row_rung_closes_the_interval_profile_families": {
+  "concepts": [
+   "C.carry_law",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "A whole family closed at every conductor by a combinatorial condition on difference profiles -- and three names for one condition reconciled, which is a small instance of the naming failure the same batch documents.",
+  "provenance": [
+   {
+    "commit": "dba42797",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "commit": "5cbad563",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "A set with the 2-adic difference profile of an interval is full-spark, with exact valuations. Every full section and every odd-step arithmetic-progression fold has that profile, so the safety condition and the minor condition close at mass 128 and on the AP-fold family at every 2-power conductor. Interval profile, 2-adically balanced fold and complement-balanced are the same condition.",
+  "states": "M.tie_free_coordinates",
+  "status": "PROVED",
+  "verified_how": "Checked on all full sections at n = 16 and samples at 32, and on 2144 AP folds; exact valuation on every Toeplitz window of interval-profile sets, by Bareiss over Z[zeta]; carry valuations of 18 496 records of all 3 904 balanced-fold sets at n = 16 and 6 121 at n = 32. Harnesses ns1003as_row_rung.py and ns1003at_balance.py. Section 77(b)'s clause that every interior record of a full section is even was corrected in place here."
  },
  "K.coding.the_safety_half_was_a_bracket_too_optimistic": {
   "concepts": [
@@ -8182,6 +8249,38 @@
   "statement": "Two commits in this range are titled 'r524 retracted' and 'r254 retracted' while their diffs APPEND the R524 construction and say 'Banked (R524, e1d21443) -- the attack half is now two monomials'. The commit message and the commit's content say opposite things.",
   "status": "PROVED",
   "verified_how": "both commits' diffs read; the appended text names the banking commit and states the result as live"
+ },
+ "K.method.a_new_name_hides_a_dense_prior_history": {
+  "concepts": [
+   "C.representer_transport"
+  ],
+  "domains": [
+   "D.coding",
+   "D.complexity"
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.safety",
+  "payoff": "The exact failure mode the corpus exists to prevent, documented from inside the campaign: absence under a name is not absence of the object. It is why a dossier's unread count matters more than its hit list.",
+  "provenance": [
+   {
+    "commit": "8b47629e",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1004_20260908.md"
+   },
+   {
+    "commit": "0fdcb1b6",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1004_20260908.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Two repo sweeps found the same failure twice: the term fold-injective is coined only on 2026-09-02, so it returns no earlier hits by construction, while the OBJECT has a dense August history under pair-free, the Keystone and safety, cited by none of the current lanes. A literature brief written for this exact problem had zero citations in the lanes that needed it.",
+  "states": "M.ground_state_law_at_every_prime",
+  "status": "DERIV",
+  "verified_how": "Sweep of 2385 files under notes/, dated against git log. The literature brief and review of 2026-09-08 and its six scanner files had ZERO occurrences in the lanes then working on the same growth law; and one lane's wall turned out to be another lane's wall in a third coordinate system."
  },
  "K.method.a_retraction_that_did_not_propagate": {
   "concepts": [

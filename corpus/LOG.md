@@ -3798,3 +3798,107 @@ invariant it rests on; §92's analytic reduction, whose residual (`N_c mod 4`) i
 superseded by the later ladder work.
 
 `--lint`: 0 problems; closed count 51 → 53.
+
+## Batch 58 — NS1003 §§82–86, and the prize's lower half landing
+
+**Span** `c122bb8` → `40b8709` (9 commits, 8 substantive notes).
+Cursor `3e22ac0` → `40b8709`; 73/258 processed, 185 remaining.
+
+**§82 is the foundation every later valuation stands on and almost never cites.** In
+the Hasse-derivative coordinates `e_j(T) = Σ r_i(ζ−1)^i` and
+`v(e_j(T)) = min_i(i + h·v₂(r_i))` **exactly, with no ties** — because the terms are
+pairwise distinct mod `h`. That tie-freeness is *why* an exact valuation exists at all,
+and therefore why the unique-minimum argument of §§113, 118, 120, 125 ever decides.
+Banked as a formula so the later nodes have something to rest on.
+
+**§85 retracts §84(b) one section after it was banked**, and the shape of the failure
+is worth keeping: the section was claimed to drop out of the `ℚ(i)`-trace on the
+evidence of conductors 32 and 64; at 128 there are **192 single-flip violations**. The
+surviving invariant is the `ℤ[ζ_8]`-component, whose mod-2 half *is* a theorem at every
+conductor. Filed with the moral attached — test a drop-out claim one conductor past
+where it looks safe.
+
+**§86's self-similarity is the same shape §125 finds later by a different route.** The
+lowest-weight layer of the component is an exact unit-combination of four slices of the
+same family one conductor-step down, so `(C0)`/`(C1)` are self-similar across
+conductors. §125 reaches "the same problem one level down" through subgroup
+containment; §86 reaches it through decimation. Two routes to one structure.
+
+**The prize's lower half landed in this span** (`2d0bc31`): exact enumeration at radius
+14 on `[0,83)` returns NONE after 18 899 s, giving `≥ 2^126.967 > 2^126.857` distinct
+certificates — proved at the named prime with 0.11 bits to spare, later widened to
+`2^127.55`. Banked, because it is the reason the whole remaining problem is the
+**safety** half.
+
+`--lint`: 0 problems; closed 53 → 54.
+
+## Batch 59 — NS1003 §§78–81 and NS1004 §§6–12: the wall is one wall, and the corpus's own reason to exist
+
+**Span** `dcb5480` → `dba4279` (13 commits, 10 notes — two are sweeps, one a synthesis
+rewrite).  Cursor `40b8709` → `dba4279`; 94/258 processed, 164 remaining.
+
+**NS1004 §§7–9 separates what is about the prime 2 from what is not.** The ground-state
+law and the Frobenius tower hold at **every** prime — two lines from the q-binomial
+theorem — and at `p = 2` the general law *is* §57's `h − 2^{v₂l}`, which the campaign
+had stated only at 2. Exact at 11 conductors over `p = 2,3,5,7,11,13`. So the
+difficulty is **not** that these laws are 2-adic accidents; by elimination it is the
+residue field, which is where §97 and §125 independently arrive.
+
+**§80 records the third sighting of one wall.** The decimation merge never disagrees
+where it decides (1358 windows, no mismatch) but its coverage falls 62.5 → 33.6 percent
+as `h` grows, and the undecided cases are *structural ties*. Filed as one wall seen in
+a third coordinate system, not a third obstruction — which is why what is needed is a
+tie-breaking mechanism, not a better coordinate system.
+
+**§78–79 close a family outright.** A set with the 2-adic difference profile of an
+interval is full-spark with exact valuations; every full section and every odd-step AP
+fold has that profile, so safety closes on that family at *every* 2-power conductor.
+Three names — interval profile, 2-adically balanced fold, complement-balanced — turn
+out to be one condition.
+
+**And the batch documents the corpus's own justification, from inside the campaign.**
+NS1004 §§11–12's repo sweeps found that `fold-injective`, coined 2026-09-02, returns no
+earlier hits *by construction*, while the object has a dense August history under
+`pair-free`, `the Keystone` and `safety` — cited by none of the four then-current lanes.
+And a literature brief written on 2026-09-08 *for this exact problem* had **zero**
+occurrences in the lanes that needed it; one lane's wall was another lane's wall in a
+third coordinate system. Banked as `K.method.a_new_name_hides_a_dense_prior_history`:
+absence under a name is not absence of the object, which is why a dossier's unread
+count matters more than its hit list.
+
+`--lint`: 0 problems.
+
+## Batch 60 — NS1003 §§72–77 and the audit: the tie, a fourth time, and two scope corrections
+
+**Span** `93ca985` → `e73f926` (8 commits, 8 substantive notes).
+Cursor `dba4279` → `e73f926`; 102/258 processed, 156 remaining.
+
+**§74 is the fourth independent sighting of the tie**, and the sharpest: in the
+Frobenius identity the convolution's minimal-valuation terms **always** tie — checked
+on every divisible layer of 260 random fold-injective sets, no exception — so the
+second layer is cancellation, never a readable leading term. The two-lemma proof shape
+has no instance, and the chain proposal's route resting on it was withdrawn the same
+day. With §80 (decimation coverage collapsing on structural ties), §97 (`𝔽_2` and the
+uncertainty principle) and §125 (a tie broken only by parity), the corpus now records
+one obstruction seen four ways rather than four obstructions.
+
+**§§75–76 correct the scope of §§72–73 in place, one and two days after banking them.**
+The descent covers only the **coordinate-section lines**; for a general line the base
+residue is a rung-`j` silence against that line's own data, which no chain reduces to a
+count. The `2^75.2` sub-box bound stands on the structured family — every line the
+attack actually uses — and the characteristic-zero terminal is the safety condition at
+conductor ≤ 256 for every interior layer, which is finite and therefore checkable.
+
+**§77 names the object in symmetric-function language.** The minors are rectangular
+Schur functions at roots of unity; **Lascoux's expansion *is* the 2-adic ladder**. The
+exhaustive census at `n = 16` — 113 280 rectangular minors, all pair-free sets — finds
+**no zero**, with the ladder deciding 98.9%.
+
+**The recovery pass (`7f75598`) is banked as method**, because it found the same
+failure mode twice more: a dictionary conflating two different named-prime objects, and
+a "first effective statement at the named prime" that had been proved on the same ideal
+three days earlier. Results retire under a vocabulary the next arc stops citing, and
+then get conflated or re-proved — which is precisely what a provenance-carrying ledger
+is for.
+
+`--lint`: 0 problems; closed 54 → 55.

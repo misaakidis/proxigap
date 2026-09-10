@@ -152,6 +152,39 @@
   },
   "verified_how": "Exact and proved; the crystal-plus-nilpotent-defect form of every k-flip record checked at h = 32, 64, 128. The singles' rank h/8 + 2 is a THEOREM for all h, from theta = a(psi + b^{h/4-1}) in F_2[G] = F_2[a,b]/(a^2, b^{h/4}) with v_b(psi) = h/8 - 1 because 5^{h/8} = 1 + h/2 mod h."
  },
+ "M.frobenius_identity_minimal_terms_always_tie": {
+  "area": "padic",
+  "expr": "(-1)^j e_j(T)^2 + 2 Phi_j(T) = (-1)^j e_j^{(h)}(V),   and the minimal-valuation terms of Phi_j ALWAYS tie",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every divisible layer. The identity itself is exact; what is refuted is the PROOF SHAPE built on it -- that the second layer could be read off as a leading term. The convolution's minimal terms always tie, so v(Phi_j) strictly exceeds the minimum and the second layer is cancellation, not a leading term.",
+  "kind": "IDENTITY",
+  "payoff": "Kills the two-lemma proof shape and, with sections 80, 97 and 125, makes the tie the campaign's single recurring obstruction rather than an accident of one route.",
+  "provenance": [
+   {
+    "commit": "71fe87ef",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Phi_j": {
+    "range": "Z[zeta]",
+    "role": "the convolution in the other layers"
+   },
+   "T": "O.wall_pair",
+   "V": {
+    "range": "subsets of Z/h",
+    "role": "the fold's ground"
+   },
+   "e_j": "O.e_j"
+  },
+  "verified_how": "Checked exactly on every divisible layer of 260 random fold-injective sets: on EVERY one the minimal-valuation terms of Phi_j tie and v(Phi_j) exceeds the minimum. Scratch script ns1003aq_frobenius_ties.py."
+ },
  "M.ground_component_law_9h_over_4_refuted": {
   "area": "padic",
   "expr": "G(h) = 9h/4   [REFUTED at h = 2048, where G = 2h]",
@@ -184,5 +217,39 @@
    }
   },
   "verified_how": "Exact ground records computed to h = 1024 with bit-packed subset-sum counts: the component is 9 digits at 128-1024 and 8 at 2048, confirmed directly (tail 10). Section 89's cancellation rule on the drifting feeding slices reproduces 9, 9, 9 and PREDICTS the 8 at 2048, and gives at least 8 at 4096 where the recursion would give 9 -- a second-order cancellation. Harness experiments/ns1003be_ground_tower.py."
+ },
+ "M.tie_free_coordinates": {
+  "area": "padic",
+  "expr": "e_j(T) = sum_i r_i (zeta - 1)^i,   v(e_j(T)) = min_i ( i + h . v_2(r_i) )  exactly, with NO ties",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "r_i are the integer Hasse derivatives of the antipodal-difference vector of the subset-sum counts. The minimum is attained ONCE because the quantities i + h v_2(r_i) are pairwise distinct modulo h for i in [0,h), so the valuation formula is exact rather than a bound. Depth is the number of low-order bits on which the antipodal counts agree; the safety condition is Delta not zero, and its strengthening is 8 not dividing Delta.",
+  "kind": "IDENTITY",
+  "payoff": "The tie-freeness is what makes every later valuation computation exact rather than a lower bound -- it is the reason the ultrametric argument decides at all, and it converts the safety condition into a statement about integer subset-sum counts.",
+  "provenance": [
+   {
+    "commit": "40b87098",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Delta": "O.antipodal_deficiency",
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "r_i": {
+    "range": "Z",
+    "role": "integer Hasse derivative of the antipodal-difference vector"
+   },
+   "v": {
+    "range": "non-negative integers",
+    "role": "p-adic valuation, v(2) = h"
+   }
+  },
+  "verified_how": "Exact on all 20 496 records of pair-free sets with m at most 6 at n = 16, and on 3 441 records of arbitrary sets at n = 16, 32, 64; harness experiments/ns1003aw_tie_free.py (2 s). The rigid family's 5h/2 - 6 reads as 2h + (h/2 - 6) in these coordinates."
  }
 }

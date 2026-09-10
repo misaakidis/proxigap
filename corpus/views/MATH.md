@@ -2529,6 +2529,17 @@ err_t = eps_mca(C_t, delta) + |Lambda(C_t^{=2}, delta)|/|F|
   - [M.eps_mca_alphabet_invariant] via C.correlated_agreement
 - `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
 
+### `M.frobenius_identity_minimal_terms_always_tie`
+
+```
+(-1)^j e_j(T)^2 + 2 Phi_j(T) = (-1)^j e_j^{(h)}(V),   and the minimal-valuation terms of Phi_j ALWAYS tie
+```
+- IDENTITY, PROVED
+- holds when: Every divisible layer. The identity itself is exact; what is refuted is the PROOF SHAPE built on it -- that the second layer could be read off as a leading term. The convolution's minimal terms always tie, so v(Phi_j) strictly exceeds the minimum and the second layer is cancellation, not a leading term.
+- regimes: G.smooth
+- verified: Checked exactly on every divisible layer of 260 random fold-injective sets: on EVERY one the minimal-valuation terms of Phi_j tie and v(Phi_j) exceeds the minimum. Scratch script ns1003aq_frobenius_ties.py.
+- `71fe87ef` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.frobenius_phase_descent`
 
 ```
@@ -2752,6 +2763,17 @@ G(h) = 9h/4   [REFUTED at h = 2048, where G = 2h]
 - regimes: G.smooth
 - verified: Exact ground records computed to h = 1024 with bit-packed subset-sum counts: the component is 9 digits at 128-1024 and 8 at 2048, confirmed directly (tail 10). Section 89's cancellation rule on the drifting feeding slices reproduces 9, 9, 9 and PREDICTS the 8 at 2048, and gives at least 8 at 4096 where the recursion would give 9 -- a second-order cancellation. Harness experiments/ns1003be_ground_tower.py.
 - `fcf2215b` notes/PRIZE_PROOF_NS1003_20260907.md
+
+### `M.ground_state_law_at_every_prime`
+
+```
+v(e_l([0,q))) = q - p^{v_p(l)},   q = p^{m-1},  v(p) = phi(p^m);   prod_{i&lt;p} E_S(omega^i X) = 1 - (-1)^{p^m} X^{p^m}
+```
+- IDENTITY, PROVED
+- holds when: Any prime p, not only p = 2. Two lines from the q-binomial theorem, v(1 - zeta^a) = p^{v_p(a)}, and v_p(q - j) = v_p(j) for 0 &lt; j &lt; q, telescoping through F(x) = sum_{t &lt;= x} p^{v_p(t)}. At p = 2 with q = h this IS the half-circle law h - 2^{v_2 l}, which the campaign had stated only at p = 2.
+- regimes: G.general, G.smooth
+- verified: Exact at 11 conductors over p = 2, 3, 5, 7, 11, 13. Measured to hold for EVERY full section, which strengthens the earlier bound v(e_i(S)) &gt;= h/2 to an equality. The telescoping identity is proved at every prime from the bijection s -&gt; ps.
+- `c1bcfe8d` notes/PRIZE_PROOF_NS1004_20260908.md
 
 ### `M.growth_inequality`
 
@@ -6112,6 +6134,17 @@ a_k / 2 = m_k / 2 + wrap_k + L(epsilonhat)_k
   - [M.lift_operator_kernel] via C.frobenius → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension
   - [M.elementary_form] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.tie_free_coordinates`
+
+```
+e_j(T) = sum_i r_i (zeta - 1)^i,   v(e_j(T)) = min_i ( i + h . v_2(r_i) )  exactly, with NO ties
+```
+- IDENTITY, PROVED
+- holds when: r_i are the integer Hasse derivatives of the antipodal-difference vector of the subset-sum counts. The minimum is attained ONCE because the quantities i + h v_2(r_i) are pairwise distinct modulo h for i in [0,h), so the valuation formula is exact rather than a bound. Depth is the number of low-order bits on which the antipodal counts agree; the safety condition is Delta not zero, and its strengthening is 8 not dividing Delta.
+- regimes: G.smooth
+- verified: Exact on all 20 496 records of pair-free sets with m at most 6 at n = 16, and on 3 441 records of arbitrary sets at n = 16, 32, 64; harness experiments/ns1003aw_tie_free.py (2 s). The rigid family's 5h/2 - 6 reads as 2h + (h/2 - 6) in these coordinates.
+- `40b87098` notes/PRIZE_PROOF_NS1003_20260907.md
 
 ### `M.tiv_answer`
 

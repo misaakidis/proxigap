@@ -407,6 +407,101 @@
   "status": "MEASURED",
   "verified_how": "Direct computation at 2048 with tail 10; the feeding slices drift (odd slices descend 9, 8, 7, 6 from h = 64 to 512), which is the mechanism."
  },
+ "K.padic.the_open_ground_state_statements_are_self_similar": {
+  "concepts": [
+   "C.fold",
+   "C.quadrature_tower"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "Self-similarity across conductors is the same shape section 125 later finds in the corner -- the same problem one level down -- reached here through decimation rather than through subgroup containment.",
+  "provenance": [
+   {
+    "commit": "1ba41de1",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The Z[zeta_8]-component of the middle record is an exact weighted composition sum over the 16 signed 4-sets of 8th roots of unity, and its lowest-weight layer alone carries the invariant for every section. That layer is an exact unit-combination of four slices of the same two-point family one conductor-step down, so the open ground-state statements are self-similar across conductors.",
+  "states": "M.tie_free_coordinates",
+  "status": "PROVED",
+  "verified_how": "Pell gives every 4-set the valuation profile (0,3,2,3,0) and every 3-set unit records, proved; the lowest-weight layer carries the invariant for every section at h = 64, 128, 256; the one-step recursion proved and checked. Harness experiments/ns1003ba_decimation.py. Scope recorded: the component certificate covers three-point and mu_4-coset folds but NOT the rigid or c &lt; h/4 four-point folds."
+ },
+ "K.padic.the_two_lemma_proof_shape_is_dead": {
+  "concepts": [
+   "C.ultrametric",
+   "C.frobenius"
+  ],
+  "domains": [
+   "D.padic",
+   "D.coding"
+  ],
+  "evidence": [
+   {
+    "harness": "ns1003aq_frobenius_ties.py",
+    "null": "on some layer the minimum is attained once, so the second layer has a readable leading term",
+    "scale": "every divisible layer of 260 random fold-injective sets",
+    "verdict": "the minimal terms tie on EVERY one; v(Phi_j) always exceeds the minimum -- the proof shape has no instance",
+    "what": "whether the minimal-valuation terms of the convolution Phi_j are ever unique, which the proof shape needed"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "71fe87ef",
+  "object": "O.safety",
+  "payoff": "A fourth independent sighting of the tie -- with sections 80, 97 and 125 -- which together say the obstruction is one thing, not four, and that no reformulation removes it.",
+  "provenance": [
+   {
+    "commit": "71fe87ef",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "statement": "The two-lemma proof shape is dead: in the Frobenius identity the convolution's minimal-valuation terms ALWAYS tie, so the second layer is cancellation and not a leading term that could be read off. Checked on every divisible layer of 260 random fold-injective sets, with no exception.",
+  "states": "M.frobenius_identity_minimal_terms_always_tie",
+  "status": "MEASURED",
+  "verified_how": "Exhaustive over the divisible layers of the sample; the chain proposal's route resting on it was withdrawn in place the same day."
+ },
+ "K.padic.the_valuation_is_tie_free_hence_exact": {
+  "concepts": [
+   "C.ultrametric",
+   "C.carry_law"
+  ],
+  "domains": [
+   "D.padic",
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "This is why every valuation the campaign computes is exact and why a unique minimum ever exists to argue from. Every later section's val() rests on it, usually without citing it.",
+  "provenance": [
+   {
+    "commit": "40b87098",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "In the Hasse-derivative coordinates the record's valuation is the minimum of i + h v_2(r_i), and that minimum is attained exactly once because the terms are pairwise distinct mod h. So the valuation is an exact formula, not a bound, and the safety condition becomes a statement about integer subset-sum counts: depth is the number of low-order bits on which the antipodal counts agree.",
+  "states": "M.tie_free_coordinates",
+  "status": "PROVED",
+  "verified_how": "Exact on 20 496 pair-free records at n = 16 and 3 441 arbitrary-set records at n = 16, 32, 64; harness experiments/ns1003aw_tie_free.py."
+ },
  "K.padic.two_dual_trees_under_the_kummer_pairing": {
   "concepts": [
    "C.ultrametric",
