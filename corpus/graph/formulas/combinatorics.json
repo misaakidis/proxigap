@@ -1,0 +1,37 @@
+{
+ "M.record_is_a_vanishing_sum_of_roots_of_unity": {
+  "area": "combinatorics",
+  "expr": "e_j(T_x) = sum_{|S| = j} zeta^{sigma(S)} prod_{s in S} x_s ;  e_j(T) = 0 &lt;=&gt; N_a = N_{a+h} for all a &lt;=&gt; (1 + q^h) | sum_a N_a q^a",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "x in {+1,-1}^{V_d} the flip vector, sigma(S) the exponent sum, N_a = #{S : |S| = j, sigma(S) = a mod 2h}. The criterion needs only the minimal polynomial Phi_{2h}(q) = q^h + 1, whose module of integer relations among the 2h-th roots of unity is spanned by w + (-w) = 0; Lam-Leung is needed only for the general prime-power statement.",
+  "kind": "EQUATION",
+  "payoff": "Removes the cyclotomic ring, the valuation, the ladder and the rungs from the STATEMENT of the safety condition: it becomes a balance condition on a distribution of integers, with section 28's Lucas criterion a corollary.",
+  "provenance": [
+   {
+    "anchor": "N_a = N_{a+h}",
+    "commit": "068e4e22",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_a": {
+    "range": "non-negative integers",
+    "role": "subset-sum count at residue a"
+   },
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "x": "O.sign_word",
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "primitive 2h-th root of unity"
+   }
+  },
+  "verified_how": "Exhaustive at h = 8 over all 2 240 (wall, section, layer) triples and sampled at h = 16; the base case extended to 984 832 transversal-layer pairs and 3 194 880 wall-pair triples at h = 16, 32 in the amendment. Harness experiments/ns1003cl_rootsum.py."
+ }
+}

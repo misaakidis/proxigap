@@ -957,6 +957,8 @@
 | M.chebyshev_failure | phase = the failure of Chebyshev's T_3 for a sum, mod 4;   dark = the same, mod 8 | PROVED | LIVE |
 | M.circle_records | for a union of full circles G:   e_3(G) = e_1(G) = sum_r x^r w^{h-6},   e_2(G) = sum_r x^{2r} w^{h-12};   G \\| C is phase  <=>  e_3(C) + g*(e_2(C) + 1) + E*c_1 = 0 | PROVED | LIVE |
 | M.complement_dual | e_3(Z/h minus M) = e_3(M) + m^3 + m_0 w^{h-2} + (1 + m_0 + m_1 + C(\\|M\\|,2)) w^{h-1} | PROVED | LIVE |
+| M.corner_depth_recursion_refuted | v(e_j(T)) &lt;= V = (v_2(d) + v_2(j+1) - k + 2) . 2^{k-1} - 2^{v_2(d)}   [REFUTED] | CONJ | REFUTED |
+| M.corner_valuation_splits_into_three | v(e_j(V_d)) = (2^{min(k, a+b)} - 2^a) + 2^a + min_{0 &lt;= n &lt; 2^b} ( n . 2^a + f(2^b - 1 - n) ),  a = v_2 d, b = v_2(j+1) | PROVED | LIVE |
 | M.coset_computation | a full coset's polynomial is T^m - g^m, so e_1 = ... = e_{m-1} = 0;  unions of full m-cosets have e_3 = 0 for every 2-power m >= 2:  FULL COSETS ARE TOTALLY DARK | DERIV | LIVE |
 | M.dark_operator_identity | Psibar = sigma_3 + Ebar_1 * Frob + Ebar_2 = (sigma_3 - 1) + [(Ebar_2 + 1) + Ebar_1 * Frob]  --  the dark operator is the SAMPLER COBOUNDARY perturbed by mass data | DERIV | LIVE |
 | M.deep_branch_criterion | e_3(S) in p_3  <=>  G^q = G mod p_3^2  <=>  e_3(G) = e_1(G) e_2(G),   with e_1(S) = (1+i)G and (1+i)^{q-1} = -2 mod 9 | PROVED | LIVE |
@@ -973,12 +975,15 @@
 | M.epsilon_certificate | the phase forces eps(e_1) + eps(e_2) = 1, so eps kills the whole image of Psi;   eps(F) = 1  =>  dead.   Blindness, derived: on negation-closed data eps(C) = C(m,3) mod 2 | THM | LIVE |
 | M.escape_digit_law | in Z[x]/(x^h + 1) with w = x - 1:  e_3(T) = sum_k a_k w^k has v_pi = min_k (k + h * v_2(a_k));   w^h = 2(1 + w^{h/2}) mod 4;   a_k = m_k + 2 m_{k+h} | PROVED | LIVE |
 | M.even_split_law | v(e_1(S)) = 1   =>   v(e3bar(S)) <= h-5,   i.e. odd-odd matching depth m <= n-3  (max 1, 5, 13 at n = 4, 8, 16) | MEASURED | LIVE |
+| M.every_transversal_is_rigid | v(e_r(U)) = M - 2^{v_2 r} for 0 &lt; r &lt; M, and v(e_0) = v(e_M) = 0, for EVERY lift pattern | PROVED | LIVE |
 | M.exchange_rule | (y + 2^m t)^2 = y^2 + 2^{m+1} y t + ...   -- squaring gains EXACTLY ONE DIGIT, and everything below it is the Frobenius image of phase | DERIV | LIVE |
 | M.five_five_relation | a*conj(b) = y^k,   k = sum(A) - sum(B) - 2,   a = e_1(A), b = e_1(B) | PROVED | LIVE |
 | M.five_set_identity | A_{F\x} - x*B_{F\x} = B_F  for any five points F and x in F  (A, B = even/odd parts of the locator; B_F = Y^2 + e_2(F) Y + e_4(F)) | PROVED | LIVE |
 | M.flatness_bound | \\|\\|e_1(T)\\|\\|_infty^2 <= 3\\|T\\| + 2,   on any exact zero | PROVED | LIVE |
 | M.flatness_condition | S collides  <=>  its MISSING SET has parity-flat triple sums;   restated on the missing set, e_3(M) = e_1(M)^3 + pi*Z, whose right side sits at the SOCLE -- a rigid target | DERIV | LIVE |
+| M.flip_is_a_blaschke_factor | E_{T'}(X) = E_T(X) (1 - zeta^s X)/(1 + zeta^s X),  i.e.  e_j(T') = e_j(T) - 2 zeta^s e_{j-1}(T minus s);  sum_s e_j(T^{(s)}) = (n - 2j) e_j(T) | PROVED | LIVE |
 | M.fold_AIR | e_k(U^2) = e_k^2 + 2*(-1)^k * sum_{i<k} (-1)^i * e_i * e_{2k-i} | PROVED | LIVE |
+| M.fold_forgets_the_section | E_T(X) E_T(-X) = (1 - X^{2h}) / ((1 - X^2)(1 - zeta^{2d} X^2)),  and  e_j(T)^2 = (-1)^j ([j+1]_{zeta^{2d}} - 2 Q_j(T)) | PROVED | LIVE |
 | M.fold_halves_the_pencil | e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0] | PROVED | LIVE |
 | M.fold_law | fold-fibre backgrounds have  e_1 = w^{h/2} pbar,  e_2 = (1 + w^{h/2}) F(pbar),  e_3 = w^{h/2} Gamma(pbar);   with deep circles, phase forces rho(core) = e_1(2 Pbar)  mod w^{h/2} | PROVED | LIVE |
 | M.fold_of_core | e_3(Cbar) = F(pbar) * e_1(Cbar)   at h/2 -- the core is a host for the twist e_1(2 Pbar) | PROVED | LIVE |
@@ -1047,6 +1052,7 @@
 | M.qbinomial_forms | for the all-plus half-coset (q = zeta_m, e = 2h/m, q^{m/2} = -1):  e_j = q^{C(j,2)} * [m/2 choose j]_q,   with exact valuations  v(e_1) = h - e,  v(e_2) = h - 2e,  v(e_3) = h - e | DERIV | LIVE |
 | M.rank_one_master | the rank-one master identity, forcing  e_1 divides e_3 | THM | LIVE |
 | M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE |
+| M.record_is_a_vanishing_sum_of_roots_of_unity | e_j(T_x) = sum_{\\|S\\| = j} zeta^{sigma(S)} prod_{s in S} x_s ;  e_j(T) = 0 &lt;=&gt; N_a = N_{a+h} for all a &lt;=&gt; (1 + q^h) \\| sum_a N_a q^a | PROVED | LIVE |
 | M.record_vector_fold | e_k(X) = A_k(z^2) + (1+z) B_k(z^2) for k = 1,2,3 with   A_1 = e1bar(U), B_1 = e1bar(V);   A_2 = e2bar(U) + (1+w) e2bar(V), B_2 = e1bar(U) e1bar(V);   A_3 = e3bar(U) + (1+w) e2bar(V) e1bar(U), B_3 = e1bar(V) e2bar(U) + (1+w) e3bar(V) | PROVED | LIVE |
 | M.reflection_system | (C) gamma(a) = y gamma(b);   (Ro) E_2'_B = N_A + gamma(a)_o;   (Re) E_2'_A + E_2'_B = gamma(a)_e + N_A + y' N_B;   hence  E_2'_A = y'(N_B + gamma(b)_o) | PROVED | LIVE |
 | M.reflection_twist_line | c = {x, k/x, x', k/x'}  =>  e_3(c) = k e_1(c), e_4(c) = k^2, B_c = -e_1(c)(Y + k) ; all such 4-twists lie on the line e_3 = k e_1 of P^2, and a pencil realizes that line on the pair part S iff (Y+k) W_S lies in its kernel, i.e. iff S is pierced at \\|c\\|=2 with record ratio -phi(Y W_S)/phi(W_S) = k | PROVED | LIVE |
@@ -1077,6 +1083,7 @@
 | M.three_term_law | a_k / 2 = m_k / 2 + wrap_k + L(epsilonhat)_k | PROVED | LIVE |
 | M.tiv_answer | TIV IS THE GAUGE GROUP OF THE KILL LAYER: the spin word acts on e_3 mod 4 only through the affine term 2L(t), so the complete TIV-invariant is the exit class  [C_0/2]  mod span{N_x} | DERIV | LIVE |
 | M.top_triple_deposit | the cubic's top coordinate is a UNIT at sigma_max = x_1 + x_2 + x_3 (the three largest points, unique by the total order);  reduced, it deposits 2 times an odd number at h + (sigma_max - 2h) | DERIV | LIVE |
+| M.tower_factorisation_of_a_wall_record | P_T(X) = prod_{i=0}^{k-1} G_i(zeta^{2^i} X) | PROVED | LIVE |
 | M.transport_is_frobenius | doubling the conductor is phi: g(x) -> g(x^2), and e_k(2S) = phi(e_k(S)) over Z for all k;   system(2h) restricted to selections without the new level = phi(system(h)), term for term | THM | LIVE |
 | M.transport_isometry | the certificate map is an ISOMETRY -- up to grain, strata, and one h-shifted sign sheet -- from the 2-adic TRANSPORT metric on configurations to the q-adic metric on values | PROVED | LIVE |
 | M.triple_angle | e_3 = (1 - i) * (sigma_3(mu) - mu^3) / 3 | PROVED | LIVE |
@@ -1105,6 +1112,9 @@
 | K.coding.the_upset_counts_were_a_mod2_shadow | A precision correction, owned: the Lucas coordinates were phrased as up-set counts, which is the mod-2 shadow of the integral statement. Over Z they are the binomial Mahler moments, and the extra structure is what separates the phase plane from the kill plane. | DERIV | LIVE |
 | K.combinatorics.416A_is_lam_leung | The even-pencil kill is Lam-Leung: e_j(T) is a sum of C(m,j) roots of unity of order 2^k, and the prime-power structure theorem gives the exact counting identity N_s = N_{s+n/2}. That is pair-free support stated with no q at all. | PROVED | LIVE |
 | K.combinatorics.one_transform_not_several | The corpus's ruler, its Pascal-Lucas machinery, the rung equations read as up-set parities, and 'every readout is the unitriangular binomial transform' are ONE transform, and it is the Boolean one -- there is no QFT in characteristic two to be had. | PROVED | LIVE |
+| K.cyclotomic.a_flip_is_a_blaschke_factor_costing_one_octave | Changing one lift multiplies the record polynomial by a unimodular Blaschke factor, so a flip costs exactly one octave; Euler's identity closes the ladder with a binomial and Lucas decides the silent rungs. Hence the record is a Walsh eigenfunction of level exactly j and the sections are one homogeneous function, not a census. | PROVED | LIVE |
+| K.cyclotomic.rigidity_is_flip_independent | Every full transversal of mu_{2M} has the same valuation profile v(e_r) = M - 2^{v_2 r}, independently of which of the 2^M lift patterns is chosen. Section 115's half-circle law is only the ground case; the flips cost an octave each and the ultrametric pins the profile. | PROVED | LIVE |
+| K.cyclotomic.the_galois_tree_is_a_merkle_tree | The binary tree of subfields under Q(zeta_{2h}) is a Merkle tree whose hash is the relative norm and whose root is N_Q(e_j(T)) in Z; depth is preserved at every node, so the safety condition is exactly "root hash nonzero" and the rung ladder is its 2-adic expansion. Its odd part is the residue (E4), and (E4) is not empty. | PROVED | LIVE |
 | K.padic.mod_2_is_the_condition_not_an_approximation | The rung-a condition IS 'e_j = 0 mod 2' in Z[zeta_{2^a}], because v(2) = 2^{a-1} is exactly the demanded valuation. Working mod 2 is not a leading-order approximation — it is the condition, and everything derived at that precision is an identity. | PROVED | LIVE |
 
 ## `O.eps_ca` — the correlated-agreement error eps_ca
@@ -1619,6 +1629,7 @@
 | K.coding.retired_routes_are_recorded_not_deleted | The normative document keeps a do-not-redo list of retired routes with the reason for each -- false, vacuous, codimension too low, injective at the wrong node, or provably unavailable -- rather than deleting them. | PROVED | LIVE |
 | K.coding.rung_structure_is_read_off_the_dilations | The rung structure follows from which dilations each record's operator contains: j = 1 has none, so safety(1) is pair-freeness in one glance; j = 3 is the first purely sampler-sided record; and j >= 5 is born twisted, since dilation by 5 is antipode-composed-with-sampler. | DERIV | LIVE |
 | K.coding.safety3_bypasses_the_open_links | Safety(3) is proved, and G1, G2, the completeness link and (MK) on mixed members are not solved but BYPASSED: the mass bound leaves them only finitely many masses to defend and they have none. | PROVED | LIVE |
+| K.coding.safety_off_the_corner_by_domination | The fold X -&gt; -X forgets the section in one step, and reading its X^{2j} coefficient gives e_j(T)^2 = (-1)^j([j+1]_{zeta^{2d}} - 2Q_j(T)). Since v([j+1]) = 2 . 2^{v_2 d}(2^{v_2(j+1)} - 1) &lt; h &lt;= v(2Q_j) whenever h does not divide d(j+1), every section then has v(e_j(T)) = 2^{v_2 d}(2^{v_2(j+1)} - 1) and (K1) holds there. | PROVED | LIVE |
 | K.coding.shallow_stratum_closed_at_h64 | The pair + quarter-turn family IS the shallow stratum, and at h = 64 all 16,777,216 phase words of its 1024 mass-14 mixed shadows have e_3 outside p_3 -- so a G1 stratum is closed at h = 64 by a computation at the prime 3. | MEASURED | LIVE |
 | K.coding.sieve_residue_empty_is_a_proof | Because e_3 = 0 forces e_3 into p_3, a 3-adic non-vanishing sweep cuts the candidates for an integral zero -- and where the residue is empty that IS a proof of safety(3), which is how h <= 32 and the h = 64 shallow stratum were closed. | PROVED | LIVE |
 | K.coding.superseded_is_not_wrong | Superseded is not wrong: the second-tier results were proved and their COVERAGE stands; what changed is that a later, shorter instrument reaches the same ground. Eighteen such findings are filed by the link they serve, each with a verdict. | PROVED | LIVE |
@@ -1637,7 +1648,9 @@
 | K.coding.three_statements_are_one_equation | The operator collapse, the exit statement and the elementary form are one equation, verified as a single object from three sides -- so the chain's three vocabularies are three readings rather than three results. | DERIV | LIVE |
 | K.coding.twelve_mechanisms_and_one_gate | The safety chain reduces to twelve mechanisms and one gate, stated with no sums, no Newton, no residuals and no combinatorics -- and the one gate is TIV-freeness, with its conditions named honestly. | DERIV | LIVE |
 | K.combinatorics.census_evidence_is_capped_by_mass | An exhaustive census is evidence for a conjecture only up to the mass it can hold. Both prime-3 refutations were invisible to the census supporting them for exactly that reason, so any successor conjecture should be stated with the mass its evidence reaches. | PROVED | LIVE |
+| K.combinatorics.safety_is_a_balance_condition | A record is a sum of C(n,j) roots of unity of 2-power order, so it vanishes exactly when its terms pair off as {w, -w} -- i.e. when the subset-sum counts are h-balanced. Ring, valuation and rungs drop out of the statement, and section 28's Lucas criterion becomes a corollary. | PROVED | LIVE |
 | K.complexity.the_proof_must_be_an_enumeration | The proof must be an enumeration: the <3> sampler has zero entropy and batching is provably unavailable, so soundness cannot be amplified. That is a theorem about the setting, not an apology for the method. | THM | LIVE |
+| K.method.f2_turns_every_tie_into_a_census | Off the containment the ultrametric isosceles law makes one term strictly minimal and the valuation decides; inside it the valuations tie and the decision passes to the units. Because the residue field at the ramified prime is F_2, a tie can only be broken by a parity -- which is why every corner attack in this campaign has turned into a count. | DERIV | LIVE |
 | K.quantum.soundness_is_emptiness_so_no_find_hardness | The structural layer has no find-hardness anywhere: soundness is a statement that a set is EMPTY, and quantum computation accelerates finding, not existence. So the quantum delta is identically zero and what remains conditional is classical. | DERIV | LIVE |
 
 ## `O.shadow` — the shadow S = T mod h
@@ -1685,6 +1698,7 @@
 | M.layer_rule | THE LAYER RULE: ANF degree d lives at 2-adic depth d;  mod 4 sees d <= 1 (affine, for every j);  the ladder resolves at 2^{deg + 1} | DERIV | LIVE |
 | M.one_bit_ascension | e_k(2X + delta) = z^{k*delta} * iota(e_k(X)),   exact over Z | THM | LIVE |
 | M.psi_canonical | Psi_j = sum_{l=1}^{j} e_{j-l} * sigma_l,   sigma_l(d) = d(y^l);   at j = 3:  Psi(d) = sigma_3(d) + e_1 d^2 + e_2 d | THM | LIVE |
+| M.record_is_a_vanishing_sum_of_roots_of_unity | e_j(T_x) = sum_{\\|S\\| = j} zeta^{sigma(S)} prod_{s in S} x_s ;  e_j(T) = 0 &lt;=&gt; N_a = N_{a+h} for all a &lt;=&gt; (1 + q^h) \\| sum_a N_a q^a | PROVED | LIVE |
 | M.section_word_lemma | every full-section +-1 word has  v(d) = n - 1  EXACTLY,  with d = -2[1 + (zeta - 1) g] / (zeta - 1) | DERIV | LIVE |
 | M.sign_linearization | F(delta) = C + 2 sum_i delta_i R(x_i)   mod q^{2h}   -- the DIGITAL LITTLEWOOD-OFFORD | PROVED | LIVE |
 | M.sign_lives_in_the_ext | sigma_{-1}(x)/x = 1  mod pi  on every graded piece, BECAUSE -1 = 1 in F_2:  the sign exists in NO digit, only in the extensions between digit planes | DERIV | LIVE |
@@ -1766,6 +1780,35 @@
 |---|---|---|---|
 | K.coding.the_best_plans_are_not_the_most_numerous | Measured exhaustively at the answer point (n = 32, rho = 1/2, rung 2): strata t = 2,3 hold 80 percent of the option set and buy 51 percent of the coverage, while strata t >= 4 hold 8 percent and buy 45 percent. At t >= 4 the fibre is exactly the rotation orbit, so the fold hides nothing and every distinct plan is a distinct challenge. | MEASURED | LIVE |
 | K.coding.the_open_region_is_the_mixtures | The open region is exactly the mixtures -- the intermediate carry grading, where the band the stratum presents is wide enough to couple layer-down coefficients but not wide enough to resolve the configuration. In the chain's category language: width at least 2. | PROVED | LIVE |
+
+## `O.wall_pair` — the wall pair V_d and its sections
+
+- **of** ['h = 2^k', 'd in [1,h)', 'a section T'] → the class set V_d = [0,h) minus {0,d} in Z/h, together with a SECTION T -- one lift s_c in {zeta^c, -zeta^c} of mu_{2h} per class -- and its records e_j(T); parameters a = v_2(d), b = v_2(j+1)
+- **NOT** NOT a subset of mu_{2h}: a section is a set-theoretic section of mu_{2h} -> mu_h, so 2^{h-2} distinct sections share one class set and the ground is only one of them; NOT the accident count O.harith despite the name wall; NOT the error support O.T
+- definition: `FORMAL` at `ae83d30a`
+- kin: O.e_j, O.domain, O.safety
+
+**Formulas**
+
+| id | expr | status | standing |
+|---|---|---|---|
+| M.corner_depth_recursion_refuted | v(e_j(T)) &lt;= V = (v_2(d) + v_2(j+1) - k + 2) . 2^{k-1} - 2^{v_2(d)}   [REFUTED] | CONJ | REFUTED |
+| M.corner_is_a_subgroup_containment | h \\| d(j+1)  &lt;=&gt;  v_2(d) + v_2(j+1) &gt;= k  &lt;=&gt;  {0,d} contained in Lambda_{v_2(j+1)} | PROVED | LIVE |
+| M.corner_valuation_splits_into_three | v(e_j(V_d)) = (2^{min(k, a+b)} - 2^a) + 2^a + min_{0 &lt;= n &lt; 2^b} ( n . 2^a + f(2^b - 1 - n) ),  a = v_2 d, b = v_2(j+1) | PROVED | LIVE |
+| M.flip_is_a_blaschke_factor | E_{T'}(X) = E_T(X) (1 - zeta^s X)/(1 + zeta^s X),  i.e.  e_j(T') = e_j(T) - 2 zeta^s e_{j-1}(T minus s);  sum_s e_j(T^{(s)}) = (n - 2j) e_j(T) | PROVED | LIVE |
+| M.fold_forgets_the_section | E_T(X) E_T(-X) = (1 - X^{2h}) / ((1 - X^2)(1 - zeta^{2d} X^2)),  and  e_j(T)^2 = (-1)^j ([j+1]_{zeta^{2d}} - 2 Q_j(T)) | PROVED | LIVE |
+| M.record_is_a_vanishing_sum_of_roots_of_unity | e_j(T_x) = sum_{\\|S\\| = j} zeta^{sigma(S)} prod_{s in S} x_s ;  e_j(T) = 0 &lt;=&gt; N_a = N_{a+h} for all a &lt;=&gt; (1 + q^h) \\| sum_a N_a q^a | PROVED | LIVE |
+| M.tower_factorisation_of_a_wall_record | P_T(X) = prod_{i=0}^{k-1} G_i(zeta^{2^i} X) | PROVED | LIVE |
+
+**Claims**
+
+| id | statement | status | standing |
+|---|---|---|---|
+| K.cyclotomic.four_corner_depth_models_are_dead | Four models of the corner depth are refuted with explicit witnesses: it is not a sum of tree distances (the deficit goes negative), not a function of the ball's lifts, not a function of those plus one flip-parity per outer shell, and the self-similar recursion is not even an upper bound. Do not retry these. | MEASURED | REFUTED |
+| K.cyclotomic.the_corner_is_a_containment_and_self_similar | The corner h \\| d(j+1) is not a divisibility hypothesis but a containment: the layer names the subgroup Lambda_{v_2(j+1)} and the corner is the wall pair lying inside it. Inside, the record factors as P_sub times rigid factors with P_sub the SAME wall problem on the subgroup, so the self-dual middle layer is the deepest containment, b = k-1, not a special case. | PROVED | LIVE |
+| K.cyclotomic.wall_record_factors_along_the_tower | Sorting the circle by the 2-adic level of each class factors a wall record polynomial into one transversal per level. Exactly one level is deficient, i = v_2(d), and the removed class 0 never appears at any level -- it is the bottom of the tower, which is why the tower has k levels and not k+1. | PROVED | LIVE |
+| K.padic.corner_constants_are_one_universal_profile | Every corner valuation of the ground splits into a comb part (proved from section 113's D0 law at every lower conductor), a step in the wall's own atom 2^{v_2 d}, and one h-independent profile f. The -6 running through section 114's constants is f(2^b - 1) - 2^{b+1}, a value of that profile, and nothing else. | PROVED | LIVE |
+| K.padic.two_dual_trees_under_the_kummer_pairing | The campaign has two ultrametric trees, not one: the position tree whose balls are the cosets of 2^a Z/2h, and the value tree whose balls are the rungs e_j(T) mod 2^{t+1}. They are dual under the Kummer pairing -- roots of unity act on positions, the Galois group on values -- and the atom is a horofunction with the horoball rule as its triangle law. | PROVED | LIVE |
 
 ## `O.witness` — a witness set S
 

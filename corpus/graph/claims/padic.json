@@ -1,4 +1,68 @@
 {
+ "K.method.f2_turns_every_tie_into_a_census": {
+  "concepts": [
+   "C.ultrametric",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.padic",
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "Explains the campaign's own history rather than a fact about the objects: the recurring censuses are what F_2 does to a tie, so a corner proof must either break the tie before reducing, or work where 2 is invertible.",
+  "provenance": [
+   {
+    "commit": "ba0f6f08",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Off the containment the ultrametric isosceles law makes one term strictly minimal and the valuation decides; inside it the valuations tie and the decision passes to the units. Because the residue field at the ramified prime is F_2, a tie can only be broken by a parity -- which is why every corner attack in this campaign has turned into a count.",
+  "states": "M.corner_is_a_subgroup_containment",
+  "status": "DERIV",
+  "verified_how": "A reading, not a theorem. Supported by the four refuted corner models of the same section, whose common feature is that each tries to compute the corner depth from a metric or parity statistic; and by section 120(e)'s F_257 counterexample, which shows the unramified face where 2 is invertible is one-directional."
+ },
+ "K.padic.corner_constants_are_one_universal_profile": {
+  "concepts": [
+   "C.carry_law",
+   "C.lucas",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Turns section 114's measured corner table into a formula whose every constant is named, and localises what is still measured to a single universal sequence.",
+  "provenance": [
+   {
+    "anchor": "The comb part, proved",
+    "commit": "661cab48",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "commit": "dba28191",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every corner valuation of the ground splits into a comb part (proved from section 113's D0 law at every lower conductor), a step in the wall's own atom 2^{v_2 d}, and one h-independent profile f. The -6 running through section 114's constants is f(2^b - 1) - 2^{b+1}, a value of that profile, and nothing else.",
+  "states": "M.corner_valuation_splits_into_three",
+  "status": "PROVED",
+  "verified_how": "Comb part proved and checked on all 195 and 899 pairs at h = 16, 32 (ns1003ci_constants.py); the profile f(m) = m + lowbit(m+1) - 5 for odd m proved in section 122 by induction on the bits, the step self-referential and the carry case Lucas (ns1003cj_profile.py); reassembly checked on every off-diagonal corner class at h = 32, 64, 128."
+ },
  "K.padic.mod_2_is_the_condition_not_an_approximation": {
   "concepts": [
    "C.total_ramification"
@@ -37,5 +101,35 @@
   "statement": "The rung-a condition IS 'e_j = 0 mod 2' in Z[zeta_{2^a}], because v(2) = 2^{a-1} is exactly the demanded valuation. Working mod 2 is not a leading-order approximation — it is the condition, and everything derived at that precision is an identity.",
   "status": "PROVED",
   "verified_how": "426-J's valuation count"
+ },
+ "K.padic.two_dual_trees_under_the_kummer_pairing": {
+  "concepts": [
+   "C.ultrametric",
+   "C.ultrametric_energy",
+   "C.fold"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Separates two things the campaign had been conflating -- a fold is not a rung -- and gives the strong triangle inequality as the engine behind every proved case, which is exactly what the corner's tie breaks.",
+  "provenance": [
+   {
+    "anchor": "The horoball rule",
+    "commit": "8e8876ed",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The campaign has two ultrametric trees, not one: the position tree whose balls are the cosets of 2^a Z/2h, and the value tree whose balls are the rungs e_j(T) mod 2^{t+1}. They are dual under the Kummer pairing -- roots of unity act on positions, the Galois group on values -- and the atom is a horofunction with the horoball rule as its triangle law.",
+  "states": "M.fold_forgets_the_section",
+  "status": "PROVED",
+  "verified_how": "Proved in the note; the horoball rule stated and checked there, with the 3 500 depth-3 witnesses of the antipodal pair at conductor 256 stored under experiments/data in the follow-up commit bd767364."
  }
 }

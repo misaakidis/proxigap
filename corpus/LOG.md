@@ -3545,3 +3545,61 @@ and `K.coding.the_certificate_map_expands` against
 
 **Next: P3, the Gate-0 repair sweep** — 148 nodes still carry
 `read_depth: COMMIT`, and `M.budget` was one of them.
+
+## Batch 52 — gap backfill 3 opens at HEAD: NS1003 §§119–125
+
+**Span** `ba0f6f0` → `8e8876e` (13 commits, 8 substantive notes — the ceiling).
+Cursor `6437fbe5` → `8e8876e`; 18/258 processed, 240 remaining.
+
+The previous backfill's watermark was `c426586` (2026-09-05) and HEAD is now 258
+commits above it — over the 50-commit threshold, so this is a **backfill and is
+walked backwards**, not an increment. `STATE.json`'s `backfill` block is
+re-opened as *gap backfill 3* with the old one demoted to `prior_backfill`.
+
+**What the span contains.** Five lanes ran in parallel over these four days —
+O026 §§122–171, NS1001 §§1–20, NS1002 §§21–28, NS1004 §§1–12 and NS1003
+§§29–125 — and they merge into each other repeatedly. The backwards order matters
+more here than usual because the later lanes retract each other *in place*.
+
+**New object.** `O.wall_pair` — the wall pair `V_d` and its sections. Registered
+with an explicit `NOT:` because the natural misreading is fatal: a section is a
+set-theoretic section of `mu_{2h} → mu_h`, so **2^{h−2} distinct sections share one
+class set** and the ground is only one of them. Several banked laws (§67's
+ground-state law, §115's half circle, §121's corner decomposition) are about the
+GROUND; the corresponding all-sections statements are separate results and are
+filed separately.
+
+**Nine claims, six formulas.** The load-bearing ones:
+
+1. `K.coding.safety_off_the_corner_by_domination` — §120. The fold is the norm of
+   `X ↦ −X` and forgets the section, so `e_j(T)² = (−1)^j([j+1] − 2Q_j)` and one
+   line of domination gives `(K1)` for **every section** whenever `h ∤ d(j+1)`.
+   This is the whole off-corner half of safety and it was **not** in the corpus.
+2. `K.cyclotomic.wall_record_factors_along_the_tower` — §125. `P_T = ∏_i G_i(ζ^{2^i}X)`,
+   exactly one deficient level `i = v₂d`, the removed class `0` being the bottom
+   of the tower.
+3. `K.cyclotomic.rigidity_is_flip_independent` — §125. Extends §115's half-circle
+   law off the ground: **all `2^M` lift patterns share one profile.**
+4. `K.cyclotomic.the_corner_is_a_containment_and_self_similar` — §125. `h | d(j+1)`
+   is `{0,d} ⊆ Λ_{v₂(j+1)}`, and inside it the record factors as the same problem
+   on the subgroup. The middle layer is the extreme case `b = k−1`, not a case.
+5. `K.combinatorics.safety_is_a_balance_condition` — §124. Ring, valuation and
+   rungs drop out of the statement of `(K1)`.
+
+**Two fences, both recorded rather than re-derived later.**
+`K.cyclotomic.the_galois_tree_is_a_merkle_tree` carries §120(e)'s genuine vanishing
+record over `𝔽_257` — so a proof over `ℚ̄` cannot descend to a prime field by
+valuation alone, and any unramified certificate is one-directional. And
+`K.method.f2_turns_every_tie_into_a_census` names why the corner keeps producing
+censuses: inside the ball the valuations tie, and over `𝔽_2` a tie can only be
+broken by a parity.
+
+**One closure.** `M.corner_depth_recursion_refuted` / `K.cyclotomic.four_corner_depth_models_are_dead`
+— four models of the corner depth killed with reproducible witnesses (tree-distance
+sums; ball-lifts-only; ball lifts plus shell parities; and the self-similar
+recursion `V = (a+b−k+2)2^{k−1} − 2^a`, which fails at `h = 32, d = 16, j = 7` where
+a section has depth `49 > V = 48`, and `49` is **odd**, which the recursion cannot
+produce at all). Recorded because the failure's shape — the units decide, not the
+metric — is what the next model has to respect.
+
+Five anchors pinned and verified verbatim at their commits. `--lint`: 0 problems.

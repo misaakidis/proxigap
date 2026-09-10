@@ -1,24 +1,35 @@
 {
  "_comment": "The cursor. A resuming session reads corpus/PLAN.md IN FULL, then corpus/APPROACH.md (what the first build measured, and the four changes that follow), then this file, then the tail of LOG.md, then the four registries. Before writing about any subject, call `dossier` on it.",
  "backfill": {
-  "_comment": "GAP BACKFILL, COMPLETE. The 714 commits from bdd0790 (2026-08-20) to c426586 (2026-09-05) were walked BACKWARDS, newest first, in batches 20-51 -- so every correction was read before the thing it corrects. That ordering paid: it caught the answer point's general law generalising rather than colliding with the banked instance, a third object called the weight floor dated two days BEFORE the note that established the first two, a base-constant floor the exact value violates, and [GG25]'s own section 6 retracting the local-property obstruction its section 5 raised. See LOG.md batches 20-51.",
-  "batches": 32,
-  "commits_processed": 714,
-  "commits_remaining": 0,
-  "commits_total": 714,
-  "completed": true,
-  "cursor": "bdd0790",
+  "_comment": "GAP BACKFILL 3, ACTIVE. The 258 commits from 6437fbe5 (2026-09-10, HEAD) down to c426586 (2026-09-05, the previous watermark) are walked BACKWARDS, newest first, so every correction is read before the thing it corrects. The span is O026 SS122-171, NS1001 SS1-20, NS1002 SS21-28, NS1004 SS1-12 and NS1003 SS29-125 -- five parallel lanes that merge, so the backwards order matters more here than usual: the later lanes retract each other in place.",
+  "batches": 0,
+  "commits_processed": 18,
+  "commits_remaining": 240,
+  "commits_total": 258,
+  "completed": false,
+  "cursor": "8e8876e",
   "prior_backfill": {
-   "batches": 19,
-   "commits_total": 3669,
+   "_comment": "GAP BACKFILL, COMPLETE. The 714 commits from bdd0790 (2026-08-20) to c426586 (2026-09-05) were walked BACKWARDS, newest first, in batches 20-51 -- so every correction was read before the thing it corrects. That ordering paid: it caught the answer point's general law generalising rather than colliding with the banked instance, a third object called the weight floor dated two days BEFORE the note that established the first two, a base-constant floor the exact value violates, and [GG25]'s own section 6 retracting the local-property obstruction its section 5 raised. See LOG.md batches 20-51.",
+   "batches": 32,
+   "commits_processed": 714,
+   "commits_remaining": 0,
+   "commits_total": 714,
    "completed": true,
-   "started_from_head": "bdd0790",
-   "target": "d083cd1"
+   "cursor": "bdd0790",
+   "prior_backfill": {
+    "batches": 19,
+    "commits_total": 3669,
+    "completed": true,
+    "started_from_head": "bdd0790",
+    "target": "d083cd1"
+   },
+   "started_from_head": "c426586",
+   "target": "bdd0790"
   },
-  "started_from_head": "c426586",
-  "target": "bdd0790"
+  "started_from_head": "6437fbe5",
+  "target": "c426586"
  },
- "batch": 51,
+ "batch": 52,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
@@ -26,13 +37,13 @@
  "checkpoint_after_batch": "PASSED at batch 10 of the first backfill. NEXT: after 5 gap batches, on PLAN Part VI's questions plus one -- what fraction of new nodes are at read_depth NOTE with a pinned anchor? If not near 1, the tools were not the cause.",
  "counts": {
   "bridges": 36,
-  "claims": 260,
-  "closed": 48,
+  "claims": 283,
+  "closed": 51,
   "concepts": 145,
   "domains": 11,
-  "formulas": 522,
-  "literature": 68,
-  "objects": 43,
+  "formulas": 534,
+  "literature": 81,
+  "objects": 44,
   "quarantined": 3,
   "questions": 20,
   "regimes": 4,
@@ -45,7 +56,7 @@
   },
   {
    "action": "upgrade read_depth to NOTE if anything resting on them becomes load-bearing",
-   "what": "R405, R408, R410, R411, R413 have empty commit bodies \u2014 mined from subjects only"
+   "what": "R405, R408, R410, R411, R413 have empty commit bodies — mined from subjects only"
   },
   {
    "action": "R400 (2^109.47) and R412 (2^111.1) still to close against M.crystal_count when reached",
@@ -58,17 +69,17 @@
   "watermark": "c426586",
   "watermark_date": "2026-09-05"
  },
- "mode": "incremental",
+ "mode": "backfill",
  "next_coherence_sweep_after_batch": 10,
  "open_contradictions": [
-  "fold entropy: nilpotent (R62) vs full shift (R348) \u2014 quarantined, batch 11",
-  "round-number collision: prize track and harith track both number R254-289 \u2014 reading warning, batch 14"
+  "fold entropy: nilpotent (R62) vs full shift (R348) — quarantined, batch 11",
+  "round-number collision: prize track and harith track both number R254-289 — reading warning, batch 14"
  ],
  "phase": "3-gate-0-repair",
  "saturation": {
   "consecutive_dry_batches": 0,
-  "new_claims_last_batch": 3,
-  "note": "no dry batch ever occurred -- every one of the 19 batches yielded claims or closures"
+  "new_claims_last_batch": 9,
+  "note": "gap backfill 3 batch 1: 9 claims, 6 formulas, 1 new object; no dry batch has ever occurred"
  },
  "workflow": {
   "before_writing_about_a_subject": "dossier(<id>)  /  python3 corpus/build.py --dossier <id>",

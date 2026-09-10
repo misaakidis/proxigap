@@ -330,6 +330,35 @@
   "status": "PROVED",
   "verified_how": "reciprocity verified against the n=32 ledger; a=2 replaces R419-C's earlier term-count argument"
  },
+ "K.combinatorics.safety_is_a_balance_condition": {
+  "concepts": [
+   "C.lucas"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "Sharp form of what is open: the full circle is balanced, so the safety condition says that deleting two points breaks the balance for every sign choice.",
+  "provenance": [
+   {
+    "anchor": "N_a = N_{a+h}",
+    "commit": "068e4e22",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "A record is a sum of C(n,j) roots of unity of 2-power order, so it vanishes exactly when its terms pair off as {w, -w} -- i.e. when the subset-sum counts are h-balanced. Ring, valuation and rungs drop out of the statement, and section 28's Lucas criterion becomes a corollary.",
+  "states": "M.record_is_a_vanishing_sum_of_roots_of_unity",
+  "status": "PROVED",
+  "verified_how": "Exhaustive at h = 8 over all 2 240 triples, sampled at h = 16; harness experiments/ns1003cl_rootsum.py. Amendment 59fdd791 notes the criterion needs only Phi_{2h}(q) = q^h + 1, not the general Lam-Leung theorem."
+ },
  "K.combinatorics.selection_rules_are_sieve_free": {
   "concepts": [
    "C.transfer_channel"
