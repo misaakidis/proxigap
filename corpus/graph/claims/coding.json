@@ -4839,6 +4839,35 @@
   "status": "PROVED",
   "verified_how": "harness o026bj_three_adic_refuted.py part (5): all 16,777,216 phase words of the h = 64 shallow stratum have e_3 outside p_3, in 44 s"
  },
+ "K.coding.six_named_techniques_do_not_reach_the_field_statement": {
+  "concepts": [
+   "C.large_values",
+   "C.representer_transport"
+  ],
+  "domains": [
+   "D.coding",
+   "D.lattice",
+   "D.complexity"
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.safety",
+  "payoff": "The most comprehensive fence in the corpus: one residual statement with six standard approaches individually accounted for, which is what makes it a research problem rather than a gap someone has not yet tried hard enough on.",
+  "provenance": [
+   {
+    "commit": "ace8d96d",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The residual field statement is isolated as a subspace-design bound on how many hyperplanes of an attacker's pencil contain a twisted plane, equivalent to rung-2 piercing of the decimated word where the descent stops. Six named techniques are recorded as not reaching it: Galois and vanishing-sum arguments, character sums, subspace designs, MacWilliams, norm floors and counting.",
+  "states": "M.galois_dilation_intertwines_with_the_power_map",
+  "status": "DERIV",
+  "verified_how": "The statement is isolated with its sizes: about 2^251.5 twisted sets, roughly 122 designable incidences, and an expected accident rate of about 2^-3.5. Each of the six techniques is followed to where it stops rather than merely listed."
+ },
  "K.coding.stwo_conjectures_prime_fields_are_different": {
   "concepts": [
    "C.adversarial_judging"
@@ -4964,6 +4993,33 @@
   "statement": "A self-contained Lean development covers the terminal chain: the prize definitions, T1-T5, 331-A1, the O1/O2 leaves and their compositions into T1/T2, with the Definition-2.8 bridge proved rather than assumed.",
   "status": "THM",
   "verified_how": "terminal-lean, across five review rounds; MuCard/MuSmooth give |mu_256| = 256 and the smoothness witness, Pencil.lean machine-checks T2's engine"
+ },
+ "K.coding.the_answer_point_has_3_8_bits_of_margin_not_33": {
+  "concepts": [
+   "C.large_values"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.rung",
+  "payoff": "Corrects the margin at the deployed parameters by an order of magnitude in bits, and does so by widening the object rather than by finding an error -- the earlier count was right for what it counted.",
+  "provenance": [
+   {
+    "commit": "2ba74b74",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The prize quantifies over PAIRS, and the earlier sections treated only one word, so the pencil census is the right object. At the menu rungs the counts are about 2^254, 2^195 and 2^124.2, so the answer point stands with 3.8 bits of margin rather than the 33 previously read off -- a scope correction, not a refutation.",
+  "states": "M.galois_dilation_intertwines_with_the_power_map",
+  "status": "PROVED",
+  "verified_how": "A pencil is its Bezoutian, with the single-word case the Hankel specialisation; free-row pencils are pierced by every periodic-plus-defect set of every sign class, with census the family size and fibre one. The margin is recomputed at the menu rungs from that census."
  },
  "K.coding.the_antipode_is_invisible_to_even_invariants": {
   "concepts": [

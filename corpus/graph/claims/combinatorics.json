@@ -369,6 +369,41 @@
   "status": "PROVED",
   "verified_how": "the Hadamard butterfly is rank 1 mod 2; the unitriangular one is the Mobius transform, verified at N = 8, 16, 32"
  },
+ "K.combinatorics.only_self_pierced_twists_can_move_the_certificate": {
+  "concepts": [
+   "C.fold",
+   "C.large_values"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.witness",
+  "payoff": "Narrows the attack surface from all twists to one identifiable family, and the size requirement at the prize -- at least twice the modulus in points -- is what makes the residue small enough to isolate.",
+  "provenance": [
+   {
+    "commit": "624a3e84",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "commit": "d8824138",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "For a word on one residue class, twists smaller than the modulus are free and invisible, block-independent twists are invisible and cost one condition per block, and ONLY self-pierced twists can move the certificate. Self-piercing has three equivalent forms, never occurs for cosets missing few points, and at the prize needs at least twice the modulus in points.",
+  "states": "M.galois_dilation_intertwines_with_the_power_map",
+  "status": "PROVED",
+  "verified_how": "Three equivalent characterisations of self-piercing -- a span bound on coset interpolants, dependence of the complete-homogeneous blocks of the missing set, and an explicit gapped-polynomial form from the Vandermonde kernel -- with the never-self-pierced families identified over every field. The census bound holds over every field. Later extended to arbitrary rank-one directions, so the safety map covers ALL census-bearing lines."
+ },
  "K.combinatorics.pinned_converse_falls_in_pieces": {
   "concepts": [
    "C.reciprocity",

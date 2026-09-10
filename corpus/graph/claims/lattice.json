@@ -855,6 +855,34 @@
   "status": "PROVED",
   "verified_how": "[P] R528's dictionary, row by row, against SWIFFT's published parameters; at the safety rung the rings coincide"
  },
+ "K.lattice.the_two_counts_as_conditions_on_the_prime": {
+  "concepts": [
+   "C.large_values"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.complexity",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.N_0",
+  "payoff": "Separates the two remaining counts by difficulty and by kind -- one is a lattice enumeration that was subsequently done, the other is a coding-theoretic bound in a family known to be hard -- so effort could be aimed at the one that would close.",
+  "provenance": [
+   {
+    "commit": "4fc6a1aa",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The answer point needs only the weak statement at the lower rung: the degree-one prime ideal is a density-one-half knapsack lattice with fewer than 2^74.9 short vectors, certifiable by bounded enumeration rather than by generic bounds. The statement at the answer rung is a second generalized Hamming weight condition, in an NP-hard family.",
+  "states": "M.product_formula_ties_2adic_content_to_archimedean_size",
+  "status": "PROVED",
+  "verified_how": "The count is bounded by the ratio of the ternary box to the index, with the expected value about 2^42.2, and its Poisson form is a subgroup equidistribution statement at the relevant order. The certification route is the bounded enumeration that the campaign later carries out."
+ },
  "K.lattice.three_objects_are_called_the_weight_floor": {
   "concepts": [
    "C.naming_guard",

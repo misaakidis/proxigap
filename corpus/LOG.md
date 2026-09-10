@@ -4177,3 +4177,61 @@ from the same fourth-moment lever that bounds the mass of a vanishing record —
 instrument, two uses.
 
 `--lint`: 0 problems; closed 57 → 58.
+
+## Batch 69 — O026 §§122–153: the residual isolated, and GAP BACKFILL 3 CLOSED
+
+**Span** `9f985fe` → `6d7e4ae` (33 commits, 8 substantive notes).
+Cursor `a16ba6b` → `6d7e4ae`; **258/258 processed, 0 remaining. The gap is closed.**
+
+**§145 is the most comprehensive fence in the corpus.** The residual is isolated as a
+subspace-design bound — how many hyperplanes of the attacker's pencil contain a twisted
+plane — equivalent to rung-2 piercing of the decimated word, which is exactly where the
+descent stops. Six named techniques are each followed to where they stop: Galois and
+vanishing-sum arguments, character sums, subspace designs, MacWilliams, norm floors,
+counting. With the sizes recorded (`2^251.5` twisted sets, ~122 designable incidences,
+`2^−3.5` expected accidents). That is what makes it a research problem rather than a gap
+nobody has pushed on.
+
+**§123 corrects the margin by widening the object, not by finding an error.** The prize
+quantifies over *pairs*; the earlier sections counted one word. The answer point stands
+with **3.8 bits of margin, not 33**.
+
+**§§136–137, extended in §150**, narrow the attack surface: twists below the modulus are
+free, block-independent twists cost one condition per block, and **only self-pierced
+twists can move the certificate** — with three equivalent characterisations and a
+size floor at the prize. §150 extends it to arbitrary rank-one directions, so the safety
+map covers *all* census-bearing lines.
+
+**§151 separates the two remaining counts by kind**: the lower rung is a lattice
+enumeration (later carried out), the answer rung a second-generalized-Hamming-weight
+condition in an NP-hard family.
+
+---
+
+### Gap backfill 3, closed — batches 52–69, 258 commits
+
+`{claims 260, formulas 522, objects 43, closed 48}` → `{claims 355, formulas 553,
+objects 44, closed 58}`. 0 problems at every one of the 18 batch bounds.
+
+**What the backwards order bought**, with the node that records each:
+
+1. `K.combinatorics.safety_is_chebotarev_at_prime_power_order` — the campaign's central
+   diagnosis (*the residue field is `𝔽_2`*) dated to **§50, 2026-09-07**, at the arc's
+   opening, not to its fourth restatement three days later. Three later statements
+   linked `kin` to it.
+2. `K.cyclotomic.wall_record_factors_along_the_tower` `generalizes`
+   `K.cyclotomic.the_butterfly_is_the_recursion_the_domain_provides` — §125's tower is
+   §37's butterfly iterated, **eighteen sections earlier**, uncited.
+3. `K.coding.the_descent_covers_only_coordinate_section_lines` — §§75–76 correct the
+   scope of §§72–73 one and two days *after* they were banked; read in the right order.
+4. `K.cyclotomic.the_qi_trace_form_of_the_dropout_is_dead` — a section-independence claim
+   established at two conductors and false at the third.
+5. `K.padic.the_two_lemma_proof_shape_is_dead` with §§80, 97, 125 — **one tie seen four
+   ways**, not four obstructions.
+
+**Ten closures**, each with a reproducible witness or a named stopping step. **Three
+priority corrections**: the energy identity (§91 before §120), the divided-difference
+reading (§96 before §100), the diagnosis (§50 before §§97, 125).
+
+`STATE.json` → `mode: incremental`, watermark `6437fbe5`. The commits above that
+watermark are corpus batches 52–69 themselves and carry no mathematics to sweep.
