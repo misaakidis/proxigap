@@ -1,4 +1,38 @@
 {
+ "K.method.a_unique_minimum_is_the_engine_of_every_proved_case": {
+  "concepts": [
+   "C.ultrametric",
+   "C.ultrametric_energy"
+  ],
+  "domains": [
+   "D.padic",
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "Names the only mechanism that has ever closed a case, and fences two standard tools as vacuous on these systems, so they are not tried again.",
+  "provenance": [
+   {
+    "commit": "20d55075",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "commit": "80a39edb",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Every closed case of the safety condition closes the same way: a unique minimal term cannot cancel. Transversality is an ABSENCE -- the emptiness of the common zero set of the rungs on the section cube -- not a symmetry, and the rung-2 systems have far too few conditions for Chevalley-Warning or Ax-Katz to say anything.",
+  "states": "M.depth_theorem_term_valuations",
+  "status": "DERIV",
+  "verified_how": "Rung 0 closes by domination, rung 1 for 16 not dividing d by an element outside the singles' span, rung 2 for the antipodal pair at h = 32 by four inconsistent affine coordinates; harnesses ns1003cf_ultrametric.py and ns1003ce_fixed_sections.py. The rung-2 systems have r = 16, 29 independent conditions on 24- and 52-dimensional spaces at h = 32, 64, so the two counting theorems are vacuous there."
+ },
  "K.method.f2_turns_every_tie_into_a_census": {
   "concepts": [
    "C.ultrametric",
@@ -63,6 +97,79 @@
   "status": "PROVED",
   "verified_how": "Comb part proved and checked on all 195 and 899 pairs at h = 16, 32 (ns1003ci_constants.py); the profile f(m) = m + lowbit(m+1) - 5 for odd m proved in section 122 by induction on the bits, the step self-referential and the carry case Lucas (ns1003cj_profile.py); reassembly checked on every off-diagonal corner class at h = 32, 64, 128."
  },
+ "K.padic.depth_theorem_gives_safety_for_three_quarters_of_walls": {
+  "concepts": [
+   "C.ultrametric",
+   "C.carry_law"
+  ],
+  "domains": [
+   "D.padic",
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "equivalent-to",
+    "provenance": [
+     {
+      "commit": "1c47d7e1",
+      "date": "2026-09-10",
+      "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.coding.safety_off_the_corner_by_domination",
+    "verified_how": "Two INDEPENDENT derivations of the same off-corner conclusion, seven sections apart: section 113 argues from the displacement expansion, where the crystal is the unique minimal term; section 120 argues from the fold identity e_j^2 = (-1)^j([j+1] - 2Q_j), where the folded ground dominates twice the quadratic form. Both give v(e_j(T)) = 2^{v_2 d}(2^{v_2(j+1)} - 1) for every section whenever h does not divide d(j+1). Section 120's is strictly stronger in scope (it states the exact valuation for every section directly); section 113's covers all layers of 4-not-dividing-d walls including some corner layers."
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "Parametric in h, so it is not a census: it removes three quarters of the wall pairs from the open problem outright and localises what is left to 4 | d inside the corner.",
+  "provenance": [
+   {
+    "commit": "a01b5388",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Every term of the wall-pair ground has an explicit valuation, and the crystal is the unique minimal one as soon as v_2(d) + v_2(j+1) &lt; log_2 h. A unique minimum cannot cancel, so every section of every such wall pair has a nonvanishing record at every such layer, for all h -- the safety condition unconditionally for the three quarters of wall pairs with 4 not dividing d.",
+  "states": "M.depth_theorem_term_valuations",
+  "status": "PROVED",
+  "verified_how": "Proved and checked for every (d,j) at h = 32, 64, 128, sampled walls at 256; harness experiments/ns1003ca_depth_theorem.py. Independent of section 120's route to the same off-corner conclusion, which argues from the fold identity rather than the displacement expansion."
+ },
+ "K.padic.depth_two_walls_are_closed_for_every_section": {
+  "concepts": [
+   "C.fold",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Another parametric slice removed from the open problem, and the first statement that localises the middle-layer difficulty to 16 | d.",
+  "provenance": [
+   {
+    "commit": "cdb03d39",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "A wall of depth a folds up to the odd wall d/2^a one level down times spectator half-circles. For v_2(d) = 2 the ground dominates every flip term, so every section has v(e_{h/2-1}(T)) = 3h/2 - 4 exactly; and the first rung at the middle layer is solvable only when 16 divides d, confining the open case there to one sixteenth of the wall pairs.",
+  "states": "M.fold_factorisation_of_a_deep_wall",
+  "status": "PROVED",
+  "verified_how": "The corner valuation law tested on every corner class to conductor 512; the v_2(d) = 2 domination proved from the law and checked on random sections; the 16 | d solvability checked at h = 32..256. Harness experiments/ns1003cb_corner_law.py. The note records that the derivation of the -6 from the fold factorisation is still owed -- section 121 later supplies it as a value of the universal profile."
+ },
  "K.padic.mod_2_is_the_condition_not_an_approximation": {
   "concepts": [
    "C.total_ramification"
@@ -101,6 +208,36 @@
   "statement": "The rung-a condition IS 'e_j = 0 mod 2' in Z[zeta_{2^a}], because v(2) = 2^{a-1} is exactly the demanded valuation. Working mod 2 is not a leading-order approximation — it is the condition, and everything derived at that precision is an identity.",
   "status": "PROVED",
   "verified_how": "426-J's valuation count"
+ },
+ "K.padic.the_domain_is_invisible_for_three_quarters_of_an_octave": {
+  "concepts": [
+   "C.lucas",
+   "C.frobenius",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic",
+   "D.combinatorics"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "States the general law without the campaign's baggage: crystal (q-binomials in shells) plus defect (homogeneous polynomials of walls and moved flips), the rungs being the digits of that expansion.",
+  "provenance": [
+   {
+    "commit": "cc092a08",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Every non-constant coefficient of the domain's generating function sits at valuation h - 2^{v_2 t} &gt;= 3h/4, so to three quarters of an octave the domain is invisible and the record of a wall set equals the record of its NEGATIVE -- a complete homogeneous polynomial at the wall roots alone. The depth-0 rung of every census is the parity of that polynomial.",
+  "states": "M.displacement_calculus",
+  "status": "PROVED",
+  "verified_how": "Proved, precision exact at r = h/4, for two-, three- and four-wall sets; reproduces section 106's censuses set for set (12, 32, 80 pair cases and 54, 318, 1566 three-wall cases). Harness experiments/ns1003bv_crystal.py. For a wall pair the parity is the q-integer [j+1]_{zeta^d}, even exactly when 2^{v_2 d}(2^{v_2(j+1)} - 1) &gt;= h -- the pair's depth times the layer's depth against one octave."
  },
  "K.padic.two_dual_trees_under_the_kummer_pairing": {
   "concepts": [

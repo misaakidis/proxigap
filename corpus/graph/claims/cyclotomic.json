@@ -69,6 +69,35 @@
   "status": "PROVED",
   "verified_how": "proved on 2-power domains; the general falsity classified at 29581b5 and the characteristic caveat added at a1d1421"
  },
+ "K.cyclotomic.a_record_is_its_complements_homogeneous_polynomial": {
+  "concepts": [
+   "C.ultrametric",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.combinatorics",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Turns a symmetric function of h-2 roots into one of a handful, so the mechanism becomes the ultrametric calculus of weights 2^{v_2} over F_2 -- minimal weight decides unless the count of minimal terms is even, then the next digit does.",
+  "provenance": [
+   {
+    "commit": "b144ee69",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Because the full circle multiplies out to 1 - X^{2h}, the record of any set is the complete homogeneous polynomial of its COMPLEMENT. For a section the complement splits as defect (walls and flipped points) plus crystal (the antipodal half minus the flips' antipodes), which is the split every later rung argument uses.",
+  "states": "M.complement_identity_for_records",
+  "status": "PROVED",
+  "verified_how": "Proved and checked on random sections of two-, three- and four-wall sets; harness experiments/ns1003bw_complement.py. The note also records what the language still lacks: transversality is not a theorem in it."
+ },
  "K.cyclotomic.angular_is_galois_radial_is_fold": {
   "concepts": [
    "C.angular_radial",
@@ -271,6 +300,73 @@
   "status": "MEASURED",
   "verified_how": "Witnesses asserted in experiments/ns1003cm_tower.py: h = 16, d = 8, j = 7 with trivial ball lifts gives 24 with no flips and 22 flipping only class 1; h = 32, d = 8, j = 15 with both witnesses flipping eight odd classes gives 50 and 56; h = 32, d = 16, j = 7 has a section of depth 49 above V = 48; the tree-distance deficit reaches -16."
  },
+ "K.cyclotomic.galois_fixed_sections_force_an_even_survivor_count": {
+  "concepts": [
+   "C.frobenius",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic",
+   "D.combinatorics"
+  ],
+  "evidence": [
+   {
+    "harness": "experiments/ns1003ce_fixed_sections.py",
+    "null": "a fixed section could match the ground only up to a root of unity, or could exceed the ground's depth",
+    "scale": "all 2^{k-1} fixed sections at h = 32, 64, 128, plus full enumeration of all sections at h = 16",
+    "verdict": "every fixed section sits at exactly 5h/2 - 6; full enumeration at h = 16 finds NO section beyond the ground's depth",
+    "what": "p-adic valuation of the middle-layer record over the Galois-fixed sections of the antipodal wall"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "The one forcing consequence symmetry does give: a parity constraint on the survivor count. A symmetry proof of the safety condition would still have to produce a nonzero invariant, the norm being the candidate.",
+  "provenance": [
+   {
+    "commit": "80a39edb",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The 2^{k-1} Galois-fixed sections of the antipodal wall (flip whole 2-adic levels) all have record valuation exactly the ground's 5h/2 - 6 -- not the ground up to a root of unity. So no fixed section survives rung 2, and orbit counting for the 2-group makes the number of sections surviving rung 2 or deeper even.",
+  "states": "M.corner_valuation_splits_into_three",
+  "status": "MEASURED",
+  "verified_how": "Measured at h = 32, 64, 128 on the fixed sections and by full enumeration at h = 16; harness experiments/ns1003ce_fixed_sections.py."
+ },
+ "K.cyclotomic.middle_layer_is_safe_whenever_four_does_not_divide_d": {
+  "concepts": [
+   "C.carry_law",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "The middle layer -- the deepest and hardest layer -- is closed outright for three quarters of walls, leaving 4 | d as the whole of the middle-layer problem.",
+  "provenance": [
+   {
+    "commit": "1d5ab5ce",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "At the middle layer the ground is [h/2]_{zeta^d} plus a defect that is present exactly when d is odd, so its valuation is h/2 - 1, h - 2 or infinite as d is odd, 2 mod 4 or 0 mod 4. Hence every section of every wall pair with 4 not dividing d has a nonvanishing middle-layer record, for all h, parametrically.",
+  "states": "M.depth_theorem_term_valuations",
+  "status": "PROVED",
+  "verified_how": "Proved and parametric; checked for every d at h = 16..512; harness experiments/ns1003bz_ground.py (25 s). The same section retracts in place section 111(c)'s naive K-filtration conjecture: the second rung at the antipodal wall is a full correlation system with bilinear radical of dimension 7 and 13 at h = 32, 64 and no orbit move inside."
+ },
  "K.cyclotomic.no_finite_place_only_proof_can_exist": {
   "concepts": [
    "C.adelic_prohibition"
@@ -330,6 +426,34 @@
   "states": "M.every_transversal_is_rigid",
   "status": "PROVED",
   "verified_how": "Proved from section 115 plus section 123's Blaschke step; exhaustive at h = 8 (all 256 transversals share one profile), sampled to h = 64, in experiments/ns1003cm_tower.py."
+ },
+ "K.cyclotomic.the_atom_generates_every_ground": {
+  "concepts": [
+   "C.fold",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Collapses the flip ladder into inclusion-exclusion over multi-wall grounds: the section problem and the multi-wall ground problem are the same problem, so results on one transfer.",
+  "provenance": [
+   {
+    "commit": "34acfc2d",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The atom q_m = 2/(1 - zeta^m) is an integer of Z[zeta] and the Cayley transform of the root, with reflection and fold laws and the ruler v(q_m) = h - 2^{v_2 m}. Every ground of every wall set is a Laurent polynomial in atoms of the wall differences and of the half circle, and at the middle layer an involution makes every k-flip record the ground of a (k+2)-wall set of the mirror pair.",
+  "states": "M.atom_and_its_ruler",
+  "status": "PROVED",
+  "verified_how": "Exact, checked at h = 16..128 (ns1003cc_atoms.py); the involution proved and checked exactly for six walls and |G| &lt;= 2."
  },
  "K.cyclotomic.the_corner_is_a_containment_and_self_similar": {
   "concepts": [

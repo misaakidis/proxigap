@@ -1,4 +1,76 @@
 {
+ "M.atom_and_its_ruler": {
+  "area": "cyclotomic",
+  "expr": "q_m = 2/(1 - zeta^m) = prod_{a &lt; k - v_2 m} (1 + zeta^{2^a m}) = 1 + i cot(pi m / 2h);  v(q_m) = h - 2^{v_2 m};  q_m + q_{-m} = 2;  q_m + q_{m+h} = q_m q_{m+h} = 2 q_{2m}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "h = 2^k, zeta = zeta_{2h}, m not congruent to 0. The atom is an INTEGER of Z[zeta] (not a fraction) and is the Cayley transform of the root; the ruler v(q_m) = h - 2^{v_2 m} is derived from the fold law. Also p_r = q_r prod_{m&lt;r}(1 + zeta^m q_m) and [n]_{zeta^d} = q_d / q_{dn}, so every ground of every wall set is a Laurent polynomial in atoms.",
+  "kind": "IDENTITY",
+  "payoff": "One generator for the whole ledger: the ruler v(q_m) = h - 2^{v_2 m} is the same exponent that appears in the half-circle law and in flip-independent rigidity, so those are one fact seen three times.",
+  "provenance": [
+   {
+    "commit": "34acfc2d",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "h": {
+    "range": "powers of 2",
+    "role": "half the conductor"
+   },
+   "q_m": {
+    "range": "units and non-units of Z[zeta_{2h}]",
+    "role": "the atom"
+   },
+   "v": {
+    "range": "non-negative integers",
+    "role": "p-adic valuation, v(2) = h"
+   },
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "primitive 2h-th root of unity"
+   }
+  },
+  "verified_how": "All exact, checked at h = 16..128; harness experiments/ns1003cc_atoms.py (45 s)."
+ },
+ "M.complement_identity_for_records": {
+  "area": "cyclotomic",
+  "expr": "e_j(T) = (-1)^j h_j(zeta^{T^c}),  since prod_{s &lt; 2h} (1 + zeta^s X) = 1 - X^{2h}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Any subset T of mu_{2h}; T^c its complement in Z/2h; h_j the complete homogeneous symmetric polynomial. For a SECTION the complement is the defect (walls and flipped points) plus the crystal (the antipodal half minus the flips' antipodes). Exact.",
+  "kind": "IDENTITY",
+  "payoff": "Elementary symmetric functions of a big set become complete homogeneous functions of a small one -- the whole ladder becomes a Taylor expansion at zeta = 1, which is where the digits and carries come from.",
+  "provenance": [
+   {
+    "commit": "b144ee69",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "h_j": {
+    "range": "Z[zeta]",
+    "role": "complete homogeneous symmetric polynomial"
+   },
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "primitive 2h-th root of unity"
+   }
+  },
+  "verified_how": "Proved; checked on random sections of two-, three- and four-wall sets; harness experiments/ns1003bw_complement.py."
+ },
  "M.corner_depth_recursion_refuted": {
   "area": "cyclotomic",
   "expr": "v(e_j(T)) &lt;= V = (v_2(d) + v_2(j+1) - k + 2) . 2^{k-1} - 2^{v_2(d)}   [REFUTED]",
@@ -146,6 +218,42 @@
    }
   },
   "verified_how": "Full Walsh transform at h = 8, eigen-equation at h = 16, 32; harness experiments/ns1003ck_walsh.py. Caveat recorded in the note: level-j functions can vanish, so the eigenfunction reading is not itself the safety condition."
+ },
+ "M.fold_factorisation_of_a_deep_wall": {
+  "area": "cyclotomic",
+  "expr": "E_{V_d} = E^{(q)}_{V'_{d'}} . prod_{c=1}^{2^a - 1} P^{(q)}_{h/2^a}(zeta^c X),   a = v_2(d), d' = d/2^a",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "A wall of depth a is the ODD wall d/2^a at the level h/2^a folded up, times 2^a - 1 spectator half-circles. Exact, proved at seven (h,d). Distinct from the tower factorisation of section 125, which partitions the ROOTS by 2-adic level instead of folding the domain up.",
+  "kind": "IDENTITY",
+  "payoff": "Reduces a depth-a wall to an odd wall one level down plus spectators, which is the source of the corner law's dependence on v_2(d) alone.",
+  "provenance": [
+   {
+    "commit": "cdb03d39",
+    "date": "2026-09-10",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E_{V_d}": "O.wall_pair",
+   "P": {
+    "range": "Z[zeta][X]",
+    "role": "half-circle record polynomial at conductor h/2^a"
+   },
+   "a": {
+    "range": "0 <= a <= k-1",
+    "role": "v_2 of the wall's second point"
+   },
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "primitive 2h-th root of unity"
+   }
+  },
+  "verified_how": "Exact, proved at seven (h,d); the corner valuation law it supports tested on every corner class to conductor 512; harness experiments/ns1003cb_corner_law.py (30 s)."
  },
  "M.fold_forgets_the_section": {
   "area": "cyclotomic",

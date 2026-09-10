@@ -3603,3 +3603,96 @@ produce at all). Recorded because the failure's shape — the units decide, not 
 metric — is what the next model has to respect.
 
 Five anchors pinned and verified verbatim at their commits. `--lint`: 0 problems.
+
+## Batch 53 — NS1003 §§112–118: where the ultrametric closes, and where it stops
+
+**Span** `20d5507` → `1d5ab5c` (8 commits, 8 substantive notes).
+Cursor `8e8876e` → `1d5ab5c`; 26/258 processed, 232 remaining.
+
+**The load-bearing find is §113's depth theorem.** Every term of the wall-pair
+ground has an explicit valuation `val(r) = [r>0](h − 2^{v₂r}) + 2^{v₂d}(2^{v₂(j+1−r)} − 1)`,
+and the crystal is the **unique** minimal term as soon as `v₂d + v₂(j+1) < k`. A unique
+minimum cannot cancel, so this closes the safety condition, for all `h` and **all
+sections**, on the three quarters of wall pairs with `4 ∤ d`. Parametric, not a census.
+
+**An independence, recorded as an edge rather than a duplicate.** §113 and §120 reach
+the same off-corner conclusion by genuinely different routes seven sections apart —
+§113 from the displacement expansion (crystal is the unique minimal term), §120 from
+the fold identity (folded ground dominates twice the quadratic form). Filed as
+`equivalent-to` with the two derivations named in `verified_how`, so `independence`
+will report two costumes and not one.
+
+**§112 closes the middle layer for `4 ∤ d`** — the hardest layer, three quarters of the
+walls, proved parametrically and checked to `h = 512`. It also retracts §111(c)'s naive
+K-filtration conjecture in place: the second rung at the antipodal wall is a full
+correlation system with no orbit move inside.
+
+**§114** folds a depth-`a` wall down to the odd wall `d/2^a` plus spectator half-circles,
+which is where the corner law's dependence on `v₂d` alone comes from; it closes
+`v₂d = 2` for every section and localises the middle-layer problem to `16 | d`.
+
+**§115's atom is the generator of the whole ledger.** `q_m = 2/(1 − ζ^m)` is an
+*integer* and the Cayley transform of the root, and its ruler `v(q_m) = h − 2^{v₂m}` is
+the *same* exponent as §115's half-circle law and §125's flip-independent rigidity —
+three appearances of one fact, now filed as one formula.
+
+**Two method notes.** §118: every closed case closes by a unique minimum, and the
+rung-2 systems are far too underdetermined for Chevalley–Warning or Ax–Katz to say
+anything — fenced so they are not tried again. §117: transversality is an *absence*,
+not a symmetry; the one thing symmetry does force is a parity — all `2^{k−1}`
+Galois-fixed sections of the antipodal wall sit at exactly the ground's `5h/2 − 6`, so
+the survivor count at rung 2 is even.
+
+**Not banked**: §116's Hopf reading (three Hopf algebras, the uniserial first rung,
+the wild second rung). Real, but the one lead it offers — quantum groups at a root of
+unity for the `−6` — is superseded by §121/§122, which derive the `−6` outright.
+
+`--lint`: 0 problems.
+
+## Batch 54 — NS1003 §§106–111: the language the later sections speak
+
+**Span** `f1015a8` → `62e39c9` (9 commits, 8 substantive notes).
+Cursor `1d5ab5c` → `62e39c9`; 35/258 processed, 223 remaining.
+
+This is where the vocabulary of §§112–125 is built, so it had to be read *after* them
+and was: the backwards order meant every term was already familiar from its use.
+
+**§109 is the identity everything else is written in.** `∏_{s<2h}(1+ζ^sX) = 1 − X^{2h}`,
+so `e_j(T) = (−1)^j h_j(ζ^{T^c})` — a record is the complete homogeneous polynomial of
+its **complement**. For a section the complement splits as defect plus crystal, which
+is the split every later rung argument uses without re-deriving.
+
+**§110 turns that into a calculus.** `h_m(ζ^S) = Σ_l C(m+n−1,l+n−1)h_l(w_S)` with
+`w_s = ζ^s−1`: the digit ladder is the 2-adic Taylor expansion in the displacements, a
+flip is the substitution `w_v ↦ w_v − 2ζ^v`, and by Kummer the `t`-th digit reads the
+layers at the `t`-th dyadic refinement — **the fold in the layer index**, dual to the
+fold in the position index. It also upgrades §107's `k = 1` rank to a theorem for all
+`h` via `F_2[G] = F_2[a,b]/(a², b^{h/4})`.
+
+**§108 is why the crystal picture works at all**: every non-constant coefficient of the
+domain's generating function sits at `h − 2^{v₂t} ≥ 3h/4`, so for three quarters of an
+octave *the domain is invisible* and a wall set's record is its negative's.
+
+**§107** measures the rank law and states the two structural conditions the campaign
+has been chasing ever since — **(R)** the rank law, mod 2 and provable, and **(T)**
+transversality at the exhausting rung, generic but not structural. (T) is still what
+is open at §125, five days and eighteen sections later; filing it here makes that
+visible.
+
+**§111** gives the antipodal wall's first rung in closed form — every Klein quadruple
+of odd positions carries an even number of flips, plus two global parities — and the
+reading that matters for the literature: pair records are Galois translates, so every
+rung is an autocorrelation and **safety at the antipodal wall is a perfect-sequence
+statement**. That names a shelf (difference sets, perfect sequences) the campaign has
+not searched.
+
+**§106** is the census those mechanisms are meant to replace: all wall pairs and
+three-wall sets, all interior layers, all sections, closed at conductors 64 and 128.
+
+**Not banked**: `THE_STORY_FOR_A_NEWCOMER.md` (both commits). Exposition, no new
+result — but note its stated mechanism, *total ramification: one chain, residue field
+`𝔽_2`, a 2-group Galois group*, is the same observation that §125 turns into
+`K.method.f2_turns_every_tie_into_a_census`. Written down for a newcomer four days
+before it was used.
+
+`--lint`: 0 problems.

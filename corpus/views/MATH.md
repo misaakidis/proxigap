@@ -395,6 +395,17 @@ b_1 has a NON-ZERO quasilinear part on rad beta from g = 16 up, so it is a SINGU
   - [M.spine_group_structure] via C.maschke
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.atom_and_its_ruler`
+
+```
+q_m = 2/(1 - zeta^m) = prod_{a &lt; k - v_2 m} (1 + zeta^{2^a m}) = 1 + i cot(pi m / 2h);  v(q_m) = h - 2^{v_2 m};  q_m + q_{-m} = 2;  q_m + q_{m+h} = q_m q_{m+h} = 2 q_{2m}
+```
+- IDENTITY, PROVED
+- holds when: h = 2^k, zeta = zeta_{2h}, m not congruent to 0. The atom is an INTEGER of Z[zeta] (not a fraction) and is the Cayley transform of the root; the ruler v(q_m) = h - 2^{v_2 m} is derived from the fold law. Also p_r = q_r prod_{m&lt;r}(1 + zeta^m q_m) and [n]_{zeta^d} = q_d / q_{dn}, so every ground of every wall set is a Laurent polynomial in atoms.
+- regimes: G.smooth
+- verified: All exact, checked at h = 16..128; harness experiments/ns1003cc_atoms.py (45 s).
+- `34acfc2d` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.bad_le_family` — **REFUTED**
 
 ```
@@ -1119,6 +1130,17 @@ e_3(Z/h minus M) = e_3(M) + m^3 + m_0 w^{h-2} + (1 + m_0 + m_1 + C(|M|,2)) w^{h-
 - verified: section 35, proved; harness o026ad_dense_end.py
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.complement_identity_for_records`
+
+```
+e_j(T) = (-1)^j h_j(zeta^{T^c}),  since prod_{s &lt; 2h} (1 + zeta^s X) = 1 - X^{2h}
+```
+- IDENTITY, PROVED
+- holds when: Any subset T of mu_{2h}; T^c its complement in Z/2h; h_j the complete homogeneous symmetric polynomial. For a SECTION the complement is the defect (walls and flipped points) plus the crystal (the antipodal half minus the flips' antipodes). Exact.
+- regimes: G.smooth
+- verified: Proved; checked on random sections of two-, three- and four-wall sets; harness experiments/ns1003bw_complement.py.
+- `b144ee69` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.condensate_is_coset_count`
 
 ```
@@ -1507,6 +1529,17 @@ in R = F_2[Z]/(Z^N):   [Z^j] f = sum_i f_i C(i,j) = XOR_{i superset j} f_i   (Lu
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.depth_theorem_term_valuations`
+
+```
+e_j(V_d) = sum_{r &lt;= j} 1_{&lt;r&gt;} [j+1-r]_{zeta^d} mod 2,   val(r) = [r&gt;0](h - 2^{v_2 r}) + 2^{v_2 d}(2^{v_2(j+1-r)} - 1)
+```
+- IDENTITY, PROVED
+- holds when: Wall pair V_d at h = 2^k, every layer j. The r = 0 term (the crystal [j+1]_{zeta^d}) is the UNIQUE minimal term as soon as v_2(d) + v_2(j+1) &lt; k; inside the corner v_2(d) + v_2(j+1) &gt;= k the depth-0 rung is the parity of the number of terms tying at the minimal valuation.
+- regimes: G.smooth
+- verified: Proved; checked for every (d,j) at h = 32, 64, 128 and sampled walls at 256; harness experiments/ns1003ca_depth_theorem.py (20 s).
+- `a01b5388` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.depth_weight_bound`
 
 ```
@@ -1750,6 +1783,17 @@ the dispersion moduli is a COMPACT TORUS
 - derivations: 1 path(s), **1 independent**
   - [M.half_line_theorem] via C.dispersion
 - `1a116d07` notes/PRIZE_PROOF_ROUND196_20260817.md
+
+### `M.displacement_calculus`
+
+```
+h_m(zeta^S) = sum_l C(m+n-1, l+n-1) h_l(w_S),  w_s = zeta^s - 1;  a flip is the substitution w_v -&gt; w_v - 2 zeta^v;  v_2 C(3h/2, b) = log_2(h/2) - v_2(b)
+```
+- IDENTITY, PROVED
+- holds when: Exact for any S of size n. The record of a section is a complete homogeneous polynomial in the DISPLACEMENTS with binomial weights, and the digit ladder is the 2-adic Taylor expansion in those variables; by Kummer the t-th digit reads exactly the layers at the t-th dyadic refinement of the half-octave -- the fold in the LAYER index rather than the position index.
+- regimes: G.smooth
+- verified: Exact and proved; the crystal-plus-nilpotent-defect form of every k-flip record checked at h = 32, 64, 128. The singles' rank h/8 + 2 is a THEOREM for all h, from theta = a(psi + b^{h/4-1}) in F_2[G] = F_2[a,b]/(a^2, b^{h/4}) with v_b(psi) = h/8 - 1 because 5^{h/8} = 1 + h/2 mod h.
+- `ae83d30a` notes/PRIZE_PROOF_NS1003_20260907.md
 
 ### `M.distinct_value_growth`
 
@@ -2291,6 +2335,17 @@ e_k(U^2) = e_k^2 + 2*(-1)^k * sum_{i<k} (-1)^i * e_i * e_{2k-i}
 - regimes: G.smooth
 - verified: section 62; harness o026bb_verifier_direction.py
 - `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
+
+### `M.fold_factorisation_of_a_deep_wall`
+
+```
+E_{V_d} = E^{(q)}_{V'_{d'}} . prod_{c=1}^{2^a - 1} P^{(q)}_{h/2^a}(zeta^c X),   a = v_2(d), d' = d/2^a
+```
+- IDENTITY, PROVED
+- holds when: A wall of depth a is the ODD wall d/2^a at the level h/2^a folded up, times 2^a - 1 spectator half-circles. Exact, proved at seven (h,d). Distinct from the tower factorisation of section 125, which partitions the ROOTS by 2-adic level instead of folding the domain up.
+- regimes: G.smooth
+- verified: Exact, proved at seven (h,d); the corner valuation law it supports tested on every corner class to conductor 512; harness experiments/ns1003cb_corner_law.py (30 s).
+- `cdb03d39` notes/PRIZE_PROOF_NS1003_20260907.md
 
 ### `M.fold_forgets_the_section`
 
