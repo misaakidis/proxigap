@@ -4142,3 +4142,38 @@ partition, and the eighth root decouples quarter-orbits; the ultrametric localis
 profile difference to two sibling subtrees (exhaustive at `n = 64`).
 
 `--lint`: 0 problems.
+
+## Batch 68 — NS1001 §§1–13 and O026 §§146–161: what the problem is, in one sentence
+
+**Span** `3bad14f` → `a16ba6b` (21 commits, 8 substantive notes).
+Cursor `68ccfc8` → `a16ba6b`; 225/258 processed, 33 remaining.
+
+**NS1001 §13 is the best one-sentence statement of the whole problem in the campaign.**
+*The smooth domain enters exactly once, as the subgroup whose cosets are the fibres of
+the pencil; the fold supplies the attack; and the safety half is the assertion that
+nothing else supplies large fibres.* The periodic attack is precisely fold-invariance of
+the fibre function at every null set — absent on polygons without subgroups. Banked as
+`K.coding.the_smooth_domain_enters_exactly_once`.
+
+**§§9–10 says exactly what a characteristic-zero proof would buy, and what it would
+not.** The piercing count is upper semicontinuous, the bound is one first-order
+sentence, so a proof over `ℂ` gives the safety half over `𝔽_p` for all large `p` — but
+the threshold is **ineffective**. The attack side transfers effectively. So a deployed
+guarantee needs a proof *at* the named prime, not a transfer.
+
+**§§1–3 constrains the safety programme at the outset.** Over `𝔽_p` there are words with
+no lift to `ℤ[ζ]`, which makes every Galois and vanishing-sum argument inapplicable: the
+safety half must be **field-free**. That is precisely the class of argument the campaign
+is strongest at, which is why the ineffective transfer above matters so much. It also
+carries a correction: distinct certificates are separated by a *difference* of rungs,
+not by one.
+
+**§7 fences five routes as TERMINAL**, each at a named step rather than abandoned; and
+§8 records that every algebraic-geometric count of this kind is **at least a million bits
+off**, local structure saving only a constant.
+
+**O026 §154** gives the campaign's first *unconditional* twisted census, below `2^100`,
+from the same fourth-moment lever that bounds the mass of a vanishing record — one
+instrument, two uses.
+
+`--lint`: 0 problems; closed 57 → 58.

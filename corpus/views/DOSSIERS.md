@@ -1689,7 +1689,7 @@
 
 - **of** ['n', 'F'] → the n-th roots of unity in F^x
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **27 live · 1 closed · 1 step(s) · 0 bridge(s) · 6 review(s) · 0 question(s)**
+- **28 live · 1 closed · 1 step(s) · 0 bridge(s) · 6 review(s) · 0 question(s)**
 
 **Live**
 
@@ -1700,6 +1700,7 @@
 | K.coding.every_domain_axiom_is_load_bearing | Each domain axiom breaks a NAMED step if dropped -- the sparse domain, the 2-power size, and the rate relation -- so the hypotheses are load-bearing individually rather than as a package. | DERIV | LIVE | NOTE |
 | K.coding.gyxk26_perturbs_the_code_and_that_is_the_opening | [GYXK26] proves a lower bound for a code C' that differs from C in at most one evaluation point, so it does not bound the prize's code and does not claim to. That single-point perturbation is also the OPPORTUNITY: a version whose perturbation stays inside the smooth-domain family would run the converse where it matters. | PROVED | LIVE | NOTE |
 | K.coding.stwo_conjectures_prime_fields_are_different | StarkWare's own whitepaper conjectures in print that prime fields may be different, naming THE ABSENCE OF NON-TRIVIAL ADDITIVE SUBGROUPS as the mechanism -- the closest published third-party statement to s3's thesis anywhere in this corpus. Same direction, DIFFERENT mechanism, and it is a SAFETY conjecture, so it must not be presented as endorsing a construction. | PROVED | LIVE | NOTE |
+| K.coding.the_smooth_domain_enters_exactly_once | The unified statement: the smooth domain enters the problem exactly ONCE, as the subgroup whose cosets are the fibres of the pencil. The fold supplies the attack, and the safety half is the assertion that nothing else supplies large fibres. The periodic attack is precisely fold-invariance of the fibre function at every null set, which is absent on polygons without subgroups. | PROVED | LIVE | COMMIT |
 | K.coding.the_structured_case_must_count_exactly | [YZ26] says exactly where the structured case must differ and why: for random linear codes the last step is a union bound over the parity-check matrix, and for random RS that is unavailable BECAUSE THE MATRIX IS STRUCTURED, so [LMS25]'s local-profile theorem substitutes. A smooth domain has no randomness left, so the count must be exact. | PROVED | LIVE | NOTE |
 | K.coding.yz26_is_a_precedent_not_a_theorem | Nothing in [YZ26] applies to a smooth domain, which has neither a random parity-check matrix nor a random evaluation set. It is a METHODOLOGICAL precedent, not a transferable theorem, and its own constant-alphabet result respects rather than beats the entropy ceiling H_q(rho) < 1 - R. | PROVED | LIVE | NOTE |
 | K.cyclotomic.angular_is_galois_radial_is_fold | The domain offers two independent directions: angular is Galois, radial is the fold. That is why folding can never reach what only Galois sees, and it is the structural reason the two halves need different tools. | PROVED | LIVE | COMMIT |
@@ -1746,7 +1747,7 @@
 | L.hlp24_circle_starks | FOUND | 2026-08-26 | It reaches them FOR FREE -- and the earlier reading here was wrong. Appendix A performs NO transfer: Thms 4 and 5 reach circle codes because they make no assumption on the evaluation domain. So a theorem that DOES use smoothness gets no free ride. |
 | L.random_rs_capacity | FOUND | 2026-08-26 | Yes -- on a RANDOM domain. The prize's domain is maximally structured, so the whole difficulty is derandomisation. |
 
-**Not read yet** — 3862 mention(s) of 'smooth domain D = mu_n', 'domain' across 1079 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 3847 mention(s) of 'smooth domain D = mu_n', 'domain' across 1078 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -2247,7 +2248,7 @@
 - **NOT** eps_ca — mutual CA is the stronger conclusion FRI's Remark 6.7 insists on
 - definition: `WORKING` at `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
 - kin: O.eps_ca
-- **12 live · 0 closed · 1 step(s) · 0 bridge(s) · 7 review(s) · 0 question(s)**
+- **13 live · 0 closed · 1 step(s) · 0 bridge(s) · 7 review(s) · 0 question(s)**
 
 **Live**
 
@@ -2258,6 +2259,7 @@
 | K.coding.citation_hazard_split_credit | The picture printed eps_mca <= O_rho(n/(eta^5\\|F\\|)) crediting [Hab25; BCHKS25] jointly, but [Hab25] Thm 2 is QUADRATIC and its own Remark 3 says so. Split the credit: radius to [Hab25], error to [BCHKS25] Thm 1.5. | PROVED | LIVE | NOTE |
 | K.coding.lemma_61_appears_three_times_in_the_chain | [BCHKS25] Lemma 6.1 appears three times in the chain -- in its own Thm 1.9, inside [KKH26], and again in the tightness argument -- so it is a shared ingredient rather than three independent results. [KKH26] is precisely the discharge of the conjecture Thm 1.9 leaves open, via its Lemma 1, and not via the list-size route. | PROVED | LIVE | NOTE |
 | K.complexity.the_currency_is_a_count_with_a_threshold | The prize's quantity is an equality, not a hardness: a maximum of a probability over affine spaces, information-theoretic, feeding soundness proved against an unbounded prover. Computational assumptions enter the deployed system only later, at the commitment layer, and the lattice regime is inverted relative to the hash literature -- so the prize cannot rest on hash-style safety. | DERIV | LIVE | COMMIT |
+| K.lattice.the_first_unconditional_twisted_census | The coefficient norm of the square of a cyclotomic integer is the fourth moment of its embeddings, so a ternary element whose square has bounded coordinates has bounded weight. That makes a silent subset's pair-free part at most 18 points, bounds the silent 61-sets, and gives the first UNCONDITIONAL count of a twisted family, below 2^100. | PROVED | LIVE | COMMIT |
 | K.lattice.the_lower_half_is_proved_at_the_named_prime | Exact enumeration on I = [0,83) returns no lattice vector at radius 14, so every collision class of the ternary family has at most 6 members and the family yields at least 2^126.967 distinct certificates against a requirement of 2^126.857. The lower half of the prize is proved at the named prime, with 0.11 bits to spare. | PROVED | LIVE | COMMIT |
 | M.census_identity | \\|Bad\\| = \\|F\\| / <fibre>   EXACTLY,   and the soundness error is eps = \\|Bad\\| / \\|field\\| | PROVED | LIVE | NOTE |
 | M.eps_mca_alphabet_invariant | eps_mca is exactly alphabet-invariant | PROVED | LIVE | COMMIT |
@@ -3091,7 +3093,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 - **NOT** NOT the family F_j, which is the SET on which e_j vanishes -- safety(j) is the assertion that F_j has no pair-free member of size >= j. And NOT the MCA/list half of the prize, which this arc does not address
 - definition: `FORMAL` at `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 - kin: O.family, O.rho_sigma, O.e_j — separation: F_j is a set of configurations; safety(j) is a predicate on the whole conductor. rho_sigma is the arithmetic residual this half leaves, a single real number, not a yes/no
-- **84 live · 7 closed · 46 step(s) · 0 bridge(s) · 0 review(s) · 5 question(s)**
+- **86 live · 8 closed · 46 step(s) · 0 bridge(s) · 0 review(s) · 5 question(s)**
 
 **Live**
 
@@ -3123,6 +3125,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | K.coding.the_full_vector_ladder_census_closes_to_conductor_128 | On the full coefficient vector the ladder has three rungs, each a statement about all 2^{h-2} sections at once: parity of the ground, one F_2-membership test, and an explicit quadratic map. Every wall pair and every three-wall set, every interior layer, every section closes at conductors 64 and 128 -- no record is 0 mod 8. | MEASURED | LIVE | COMMIT |
 | K.coding.the_load_path_shrank | The rethink removes four things from the load path: the gamma-side (explanation, not dependency), the classification (binding needs only one branch empty), multisets, and every ring beyond the two-digit one. The protocol is one theorem factoring through the exit. | DERIV | LIVE | NOTE |
 | K.coding.the_row_rung_closes_the_interval_profile_families | A set with the 2-adic difference profile of an interval is full-spark, with exact valuations. Every full section and every odd-step arithmetic-progression fold has that profile, so the safety condition and the minor condition close at mass 128 and on the AP-fold family at every 2-power conductor. Interval profile, 2-adically balanced fold and complement-balanced are the same condition. | PROVED | LIVE | COMMIT |
+| K.coding.the_safety_half_must_be_field_free | Over the prime field there are words with no lift to the cyclotomic ring, which makes every Galois and vanishing-sum argument inapplicable, so the safety half must be proved FIELD-FREE. Distinct certificates of a pencil are separated by the difference of two rungs rather than by one, correcting an earlier statement, and hidden-codeword pencils are the extreme case. | PROVED | LIVE | COMMIT |
 | K.coding.the_two_digits_are_a_bockstein | The two-digit split is cohomological: the Bockstein's kernel is the character of root 2, which is why phase rides free, and its image is one-dimensional on the square of the TIV character, which is what the kill charges. | DERIV | LIVE | NOTE |
 | K.coding.the_two_primes_are_complementary | The two primes are complementary and the reason is structural: both 2-adic residuals live in the odd label digits that the proportionality identity does not constrain, and the 3-adic law sees that same label bit as the quadratic character. | PROVED | LIVE | NOTE |
 | K.coding.the_wall_is_the_trinomial | The method stops at \\|A\\| >= 5, uniformly in the rung: from there both equations of the split are trinomials or worse and no divide-by-the-conjugate move is available. That, and not the mass bound, is the wall above rung 3. | PROVED | LIVE | NOTE |
@@ -3139,6 +3142,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | K.combinatorics.safety_is_equal_sums_outnumbering_antipodal_sums | The Galois mean of the squared record is the non-negative integer R_j - R'_j, the difference between the numbers of ordered pairs of j-subsets with equal and with antipodal sums. So the safety condition is exactly the strict inequality R_j &gt; R'_j -- a combinatorial statement with no analysis in it -- and vanishing is stable under every dilation. | PROVED | LIVE | COMMIT |
 | K.combinatorics.the_lucas_criterion_needs_no_hypothesis | A vanishing record forces the subset-sum counts to be antipodally balanced, so doubling the set makes the record even one conductor down, and reducing modulo the prime above 2 makes the binomial coefficient even. Hence the record is nonzero whenever C(k,j) is odd -- for EVERY multiset on a 2-power polygon, with no fold-injectivity hypothesis, and sharply. | PROVED | LIVE | COMMIT |
 | K.complexity.the_proof_must_be_an_enumeration | The proof must be an enumeration: the <3> sampler has zero entropy and batching is provably unavailable, so soundness cannot be amplified. That is a theorem about the setting, not an apology for the method. | THM | LIVE | NOTE |
+| K.complexity.the_safety_half_transfers_from_characteristic_zero_but_ineffectively | The piercing count is upper semicontinuous with the complex maximum attained at number-field pencils, and the bound is a single first-order sentence, so a proof over the complex numbers gives the safety half over the prime field for all large p -- but the threshold is INEFFECTIVE, by completeness and compactness. The attack side transfers effectively. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.middle_layer_is_safe_whenever_four_does_not_divide_d | At the middle layer the ground is [h/2]_{zeta^d} plus a defect that is present exactly when d is odd, so its valuation is h/2 - 1, h - 2 or infinite as d is odd, 2 mod 4 or 0 mod 4. Hence every section of every wall pair with 4 not dividing d has a nonvanishing middle-layer record, for all h, parametrically. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.the_band_certificate_is_prime_blind | The band certificate is prime-blind: a prime enters only through the odd part of the norm, and the one structural exclusion available is size, which removes the named prime at conductors up to 32 and not from 64 onward. The residual lands one to two digits above the different bound by a collective parity ladder over all branches -- computable per level, not fixed by structure. | PROVED | LIVE | COMMIT |
 | K.lattice.field_descent_needs_a_hypothesis_the_system_cannot_give | Schmidt's field descent needs an element whose product with its conjugate is a rational integer -- equivalently whose absolute value is CONSTANT over all embeddings. That is an archimedean flatness hypothesis the record system does not supply, so field descent does not transfer; what does survive is that the parity of the Galois energy kills one mass. | DERIV | LIVE | COMMIT |
@@ -3188,6 +3192,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 |---|---|---|---|---|
 | K.coding.archimedean_triviality_retired | The belief that archimedean bounds are trivial on the <3>-orbit is retired: the same orbit closure that makes the arithmetic route hard is what makes the growth argument work, and it yields safety at rung 2, a flatness bound and the mass-6 floor. | DERIV | REFUTED | NOTE |
 | K.coding.chain_reduced_to_G1_and_G2 | Safety(3) was reduced to two sentences about the bottom address bit -- G1 on the shallow stratum and G2 on the odd-odd one -- with the deep stratum proved. That reduction is superseded: sections 77-79 prove safety(3) without settling either. | DERIV | SUPERSEDED | NOTE |
+| K.coding.five_routes_to_the_safety_half_are_terminal | Five routes to the safety half are each closed at a named step: the transposed-matrix reading falls below unique decoding, extension-field Frobenius has order at most 8 and only for rational pencils, the small-conductor triviality stops at 128, effective specialization needs thresholds far above the field size, and the tensor-code syndrome is a restatement. Recorded TERMINAL. | DERIV | TERMINAL | COMMIT |
 | K.coding.no_lane_had_a_complete_chain | At the section-53 audit no lane of the corpus -- O026, SAFETY, THE_PROOF/CHAIN -- had a complete chain, and a counterexample to safety(3) had to have v(e_1(S)) in {1,2} with its fibre representative determined by a core whose halves are proportional. | DERIV | SUPERSEDED | NOTE |
 | K.cyclotomic.the_strengthened_safety_condition_is_false | The strengthened safety condition -- that no record is divisible by 4 -- is refuted by exhaustive search of the two-point defect family at conductor 64: the rigid fold at the middle layer has a nonzero record with every coefficient divisible by 4. The ground state itself is a q-binomial with valuation h - 2^{v_2 l}. | MEASURED | REFUTED | COMMIT |
 | K.padic.the_two_lemma_proof_shape_is_dead | The two-lemma proof shape is dead: in the Frobenius identity the convolution's minimal-valuation terms ALWAYS tie, so the second layer is cancellation and not a leading term that could be read off. Checked on every divisible layer of 260 random fold-injective sets, with no exception. | MEASURED | REFUTED | COMMIT |
@@ -3255,7 +3260,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | Q.phase_word_p2_nonzero | Does every phase word with p_2 != 0 have e_3 outside p_3? With the full-like theorem this would give safety(3) with no strata. | historically: safety(3) with no stratification. Superseded as a route by the section-79 proof, but it remains the only surviving 3-adic statement and would give a second, independent proof |
 | Q.safety_j | Is safety(j) true for j >= 4 -- does every pair-free T with \\|T\\| >= j have e_j(T) != 0? | the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j |
 
-**Not read yet** — 1982 mention(s) of 'safety(j) — the safety half of the prize', 'safety' across 573 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1955 mention(s) of 'safety(j) — the safety half of the prize', 'safety' across 572 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -3264,13 +3269,13 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | 43 | THE_GENERAL_CHAIN.md |
 | 33 | PRIZE_GRAPH.md |
 | 31 | THE_SYNTHESIS.md |
-| 27 | notes/PRIZE_PROOF_NS1001_20260906.md |
 | 24 | SAFETY_2ADIC.md |
 | 20 | SAFETY_CHAIN.md |
 | 19 | notes/LITREV_20260830_techniques.md |
 | 18 | notes/HANDOFF_NS1003_20260907.md |
 | 18 | THE_COMPLETE_CHAIN.md |
 | 17 | Proxigap/Domain/ROUTES.md |
+| 16 | session_log_R168_R171.txt |
 
 ## `O.shadow` — the shadow S = T mod h
 
@@ -5189,7 +5194,7 @@ where an IOP becomes an argument: BCS, state restoration, round-by-round error. 
 
 pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is also the q-adic tree
 
-- **33 live · 3 closed · 18 step(s) · 1 bridge(s) · 6 review(s) · 0 question(s)**
+- **34 live · 3 closed · 18 step(s) · 1 bridge(s) · 6 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5203,6 +5208,7 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 | K.coding.safety_off_the_corner_by_domination | The fold X -&gt; -X forgets the section in one step, and reading its X^{2j} coefficient gives e_j(T)^2 = (-1)^j([j+1]_{zeta^{2d}} - 2Q_j(T)). Since v([j+1]) = 2 . 2^{v_2 d}(2^{v_2(j+1)} - 1) &lt; h &lt;= v(2Q_j) whenever h does not divide d(j+1), every section then has v(e_j(T)) = 2^{v_2 d}(2^{v_2(j+1)} - 1) and (K1) holds there. | PROVED | LIVE | NOTE |
 | K.coding.the_chain_is_six_steps | The proof architecture is six steps -- gap, stack, pin-or-pay, corner, staircase, delta* -- with ONE determinant, ONE budget (the slack law), ONE eigenvalue (1/2), and the answer point in two lines. Everything else in the programme is a supporting law under one of the six. | PROVED | LIVE | NOTE |
 | K.coding.the_prize_is_the_rg_fixed_point | Reed-Solomon self-similarity makes the prize the RENORMALIZATION-GROUP FIXED POINT of the protocol's own step: the fold is the step, and the question is what survives iterating it. That is why one eigenvalue, 1/2, governs the whole telescope. | DERIV | LIVE | NOTE |
+| K.coding.the_smooth_domain_enters_exactly_once | The unified statement: the smooth domain enters the problem exactly ONCE, as the subgroup whose cosets are the fibres of the pencil. The fold supplies the attack, and the safety half is the assertion that nothing else supplies large fibres. The periodic attack is precisely fold-invariance of the fibre function at every null set, which is absent on polygons without subgroups. | PROVED | LIVE | COMMIT |
 | K.coding.two_descents_differ_in_what_they_pay_per_step | Both deterministic cores are a descent with a shrinkage factor and an explicit terminal case, and they differ in what they pay: [YZ26] reduces RANK at a cost (d-E)/d set by the CODE'S DISTANCE, terminating at rank 2 capped by B_{E,E+}; the fold reduces SLACK at a cost 1/2 set by the FOLD, terminating at a rigid corner. | PROVED | LIVE | NOTE |
 | K.coding.uncertified_is_not_a_collision | The fold of the tree is FRI's own fold, x -&gt; x^2 with the trace summing over the fibre, so depth is the number of FRI folds a configuration survives before becoming crystalline. Past depth 4 what fails is the three-digit band test, not the safety condition: every record still keeps a finite valuation in the same range as the certified family's. | MEASURED | LIVE | COMMIT |
 | K.cyclotomic.angular_is_galois_radial_is_fold | The domain offers two independent directions: angular is Galois, radial is the fold. That is why folding can never reach what only Galois sees, and it is the structural reason the two halves need different tools. | PROVED | LIVE | COMMIT |
@@ -5944,7 +5950,7 @@ the 2-adic valuation of a binomial coefficient counts carries; gives the fixed-m
 
 bounding how often an exponential sum is large, rather than bounding it pointwise; strictly stronger than any pointwise ceiling
 
-- **11 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **12 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5960,6 +5966,7 @@ bounding how often an exponential sum is large, rather than bounding it pointwis
 | K.combinatorics.the_master_congruence_of_a_tiling_pencil | A tiling pencil satisfies a master congruence whose X-adic part forces the low power sums to vanish -- so a large enough support forces the cosets outright -- and whose root-wise part gives a star identity, a resultant product and the Szego formula. Together they kill the degree-one case in four lines, removing an external citation from the fold tower. | PROVED | LIVE | COMMIT |
 | K.complexity.the_currency_is_a_count_with_a_threshold | The prize's quantity is an equality, not a hardness: a maximum of a probability over affine spaces, information-theoretic, feeding soundness proved against an unbounded prover. Computational assumptions enter the deployed system only later, at the commitment layer, and the lattice regime is inverted relative to the hash literature -- so the prize cannot rest on hash-style safety. | DERIV | LIVE | COMMIT |
 | K.graph.the_graph_tools_see_only_packing | Colouring, clique and bipartite-graph tools see only PACKING and cannot reach the census. The right object is the block-locator pencil: a family is census-bearing when the blocks are full fibres of a degree-M rational function. For M = 2 a Lang-type theorem forces antipodal or mirror pairs; for general M the torsion-point bounds fall short by about 1.4. | DERIV | LIVE | COMMIT |
+| K.lattice.the_first_unconditional_twisted_census | The coefficient norm of the square of a cyclotomic integer is the fourth moment of its embeddings, so a ternary element whose square has bounded coordinates has bounded weight. That makes a silent subset's pair-free part at most 18 points, bounds the silent 61-sets, and gives the first UNCONDITIONAL count of a twisted family, below 2^100. | PROVED | LIVE | COMMIT |
 | K.lattice.the_lower_half_is_proved_at_the_named_prime | Exact enumeration on I = [0,83) returns no lattice vector at radius 14, so every collision class of the ternary family has at most 6 members and the family yields at least 2^126.967 distinct certificates against a requirement of 2^126.857. The lower half of the prize is proved at the named prime, with 0.11 bits to spare. | PROVED | LIVE | COMMIT |
 
 **Derivation steps**
@@ -7230,7 +7237,7 @@ Derrida's REM; the residual read as a frozen spin glass, where the extremal is a
 
 the engine at a state is equivalent to the existence of a dual vector mu* in ker Psi^T with R^T mu* congruent to the all-ones vector modulo the rowspace -- so the proof target is a CONSTRUCTION, and no coarse symmetry class of states suffices; the step is transporting the representer down the tower
 
-- **6 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **9 live · 1 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -7240,8 +7247,17 @@ the engine at a state is equivalent to the existence of a dual vector mu* in ker
 | K.coding.propagation_must_be_a_characteristic_zero_argument | Null sets are abundant over the prime field -- roughly 2^60545 accidental ones per clique -- and structured over the algebraic closure, so propagation cannot be argued modulo the prime and must be a characteristic-zero argument. The syzygy criterion makes every census-bearing family an excess intersection whose only known source is the fold. | PROVED | LIVE | COMMIT |
 | K.coding.the_descent_covers_only_coordinate_section_lines | An audit found the existing descent covers only the coordinate-section lines; for a general line the base residue is a rung-j silence against the line's own data, which no chain reduces to a count. So the named prime drops out of the safety half on the structured family only, and the characteristic-zero terminal is the safety condition at conductor at most 256 for every interior layer. | PROVED | LIVE | COMMIT |
 | K.coding.the_ledgers_are_self_similar | The quadrature ledgers are self-similar: each finer ledger's invariance analysis is the same two-digit problem one layer up, so refinements recur forever and the invariant sought is the tower's LIMIT rather than any one layer's functional. | MEASURED | LIVE | NOTE |
+| K.coding.the_safety_half_must_be_field_free | Over the prime field there are words with no lift to the cyclotomic ring, which makes every Galois and vanishing-sum argument inapplicable, so the safety half must be proved FIELD-FREE. Distinct certificates of a pencil are separated by the difference of two rungs rather than by one, correcting an earlier statement, and hidden-codeword pencils are the extreme case. | PROVED | LIVE | COMMIT |
+| K.coding.the_smooth_domain_enters_exactly_once | The unified statement: the smooth domain enters the problem exactly ONCE, as the subgroup whose cosets are the fibres of the pencil. The fold supplies the attack, and the safety half is the assertion that nothing else supplies large fibres. The periodic attack is precisely fold-invariance of the fibre function at every null set, which is absent on polygons without subgroups. | PROVED | LIVE | COMMIT |
+| K.complexity.the_safety_half_transfers_from_characteristic_zero_but_ineffectively | The piercing count is upper semicontinuous with the complex maximum attained at number-field pencils, and the bound is a single first-order sentence, so a proof over the complex numbers gives the safety half over the prime field for all large p -- but the threshold is INEFFECTIVE, by completeness and compactness. The attack side transfers effectively. | PROVED | LIVE | COMMIT |
 | K.method.a_new_name_hides_a_dense_prior_history | Two repo sweeps found the same failure twice: the term fold-injective is coined only on 2026-09-02, so it returns no earlier hits by construction, while the OBJECT has a dense August history under pair-free, the Keystone and safety, cited by none of the current lanes. A literature brief written for this exact problem had zero citations in the lanes that needed it. | DERIV | LIVE | COMMIT |
 | K.method.the_recovery_pass_found_a_conflation_and_a_rediscovery | A recovery pass over eight retired-but-not-refuted results found two corrections to banked claims: the dictionary had conflated two different named-prime objects -- record-silence at one rung versus a certificate-collision census at another -- and a claimed first effective statement at the named prime was a rediscovery of a result proved on the same ideal three days earlier. | DERIV | LIVE | COMMIT |
+
+**Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.five_routes_to_the_safety_half_are_terminal | Five routes to the safety half are each closed at a named step: the transposed-matrix reading falls below unique decoding, extension-field Frobenius has order at most 8 and only for rational pencils, the small-conductor triviality stops at 128, effective specialization needs thresholds far above the field size, and the tensor-code syndrome is a restatement. Recorded TERMINAL. | DERIV | TERMINAL | COMMIT |
 
 **Derivation steps**
 
@@ -8394,7 +8410,7 @@ the field's shared counterexample template: two monomials whose exponent gap is 
 
 Delta(S) = sum_{i<j} 2^{v_2(a_i - a_j)} is the depth of the strong antichain's own determinant: how much of the digit budget the configuration's clustering has already spent. A complete invariant of the isometry orbit, and with no proved relation to darkness
 
-- **10 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **11 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -8407,6 +8423,7 @@ Delta(S) = sum_{i<j} 2^{v_2(a_i - a_j)} is the depth of the strong antichain's o
 | K.combinatorics.safety_is_equal_sums_outnumbering_antipodal_sums | The Galois mean of the squared record is the non-negative integer R_j - R'_j, the difference between the numbers of ordered pairs of j-subsets with equal and with antipodal sums. So the safety condition is exactly the strict inequality R_j &gt; R'_j -- a combinatorial statement with no analysis in it -- and vanishing is stable under every dilation. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.the_galois_energy_and_the_ramified_residue_are_one | For any element of the cyclotomic ring, the mean squared modulus over the Galois orbit equals the element modulo the ramified prime. So the Galois energy is odd exactly when the element is a unit there -- the archimedean energy and the 2-adic residue are one quantity read two ways, and the parity lemma is about elements, not about records. | PROVED | LIVE | COMMIT |
 | K.lattice.field_descent_needs_a_hypothesis_the_system_cannot_give | Schmidt's field descent needs an element whose product with its conjugate is a rational integer -- equivalently whose absolute value is CONSTANT over all embeddings. That is an archimedean flatness hypothesis the record system does not supply, so field descent does not transfer; what does survive is that the parity of the Galois energy kills one mass. | DERIV | LIVE | COMMIT |
+| K.lattice.the_first_unconditional_twisted_census | The coefficient norm of the square of a cyclotomic integer is the fourth moment of its embeddings, so a ternary element whose square has bounded coordinates has bounded weight. That makes a silent subset's pair-free part at most 18 points, bounds the silent 61-sets, and gives the first UNCONDITIONAL count of a twisted family, below 2^100. | PROVED | LIVE | COMMIT |
 | K.method.a_unique_minimum_is_the_engine_of_every_proved_case | Every closed case of the safety condition closes the same way: a unique minimal term cannot cancel. Transversality is an ABSENCE -- the emptiness of the common zero set of the rungs on the section cube -- not a symmetry, and the rung-2 systems have far too few conditions for Chevalley-Warning or Ax-Katz to say anything. | DERIV | LIVE | COMMIT |
 | K.padic.blocks_are_equipotential_sets | Collinear locators force the differences of the ultrametric potential to be constant on each block: the blocks are EQUIPOTENTIAL sets, the p-adic shadow of the blocks being level sets of a rational map. It holds in both branches with no tiling hypothesis and is selective, admitting only about a tenth of disjoint triples while keeping all collinear ones. | PROVED | LIVE | COMMIT |
 | K.padic.two_dual_trees_under_the_kummer_pairing | The campaign has two ultrametric trees, not one: the position tree whose balls are the cosets of 2^a Z/2h, and the value tree whose balls are the rungs e_j(T) mod 2^{t+1}. They are dual under the Kummer pairing -- roots of unity act on positions, the Galois group on values -- and the atom is a horofunction with the horoball rule as its triangle law. | PROVED | LIVE | COMMIT |

@@ -2428,6 +2428,34 @@
   "status": "MEASURED",
   "verified_how": "harness experiments/o026bp_safety3.py: exactly six pair-free 3-sets up to translation at each of h = 16, 32, 64, against zero 5-sets"
  },
+ "K.coding.five_routes_to_the_safety_half_are_terminal": {
+  "concepts": [
+   "C.representer_transport"
+  ],
+  "domains": [
+   "D.coding",
+   "D.complexity"
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "killed_by": "6642dbd6",
+  "object": "O.safety",
+  "payoff": "Five dead ends fenced with their failure points, which is what makes them safe to skip rather than merely unattractive.",
+  "provenance": [
+   {
+    "commit": "6642dbd6",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_NS1001_20260906.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "TERMINAL",
+  "statement": "Five routes to the safety half are each closed at a named step: the transposed-matrix reading falls below unique decoding, extension-field Frobenius has order at most 8 and only for rational pencils, the small-conductor triviality stops at 128, effective specialization needs thresholds far above the field size, and the tensor-code syndrome is a restatement. Recorded TERMINAL.",
+  "states": "M.galois_dilation_intertwines_with_the_power_map",
+  "status": "DERIV",
+  "verified_how": "Each route is followed to the precise step where it stops, and the stopping step is named rather than the route merely being abandoned. A companion result adds that every algebraic-geometric count of this kind is at least a million bits off, local linear-algebraic structure saving only a constant factor."
+ },
  "K.coding.four_claims_retracted_in_one_session": {
   "concepts": [
    "C.retraction_ledger",
@@ -6798,6 +6826,33 @@
   "status": "PROVED",
   "verified_how": "Checked on all full sections at n = 16 and samples at 32, and on 2144 AP folds; exact valuation on every Toeplitz window of interval-profile sets, by Bareiss over Z[zeta]; carry valuations of 18 496 records of all 3 904 balanced-fold sets at n = 16 and 6 121 at n = 32. Harnesses ns1003as_row_rung.py and ns1003at_balance.py. Section 77(b)'s clause that every interior record of a full section is even was corrected in place here."
  },
+ "K.coding.the_safety_half_must_be_field_free": {
+  "concepts": [
+   "C.representer_transport"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.safety",
+  "payoff": "Constrains the whole safety programme at the outset: the arguments the campaign is best at -- Galois, vanishing sums, cyclotomic valuations -- are exactly the ones that do not survive over the prime field, which is why the characteristic-zero transfer matters so much.",
+  "provenance": [
+   {
+    "commit": "a16ba6b4",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_NS1001_20260906.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Over the prime field there are words with no lift to the cyclotomic ring, which makes every Galois and vanishing-sum argument inapplicable, so the safety half must be proved FIELD-FREE. Distinct certificates of a pencil are separated by the difference of two rungs rather than by one, correcting an earlier statement, and hidden-codeword pencils are the extreme case.",
+  "states": "M.galois_dilation_intertwines_with_the_power_map",
+  "status": "PROVED",
+  "verified_how": "The non-liftable words are exhibited; the separation correction is proved, and the core lemma for pencils holds over every field -- same-certificate sets at small distance share a core pierced at a higher rung, with every set through it in the fibre."
+ },
  "K.coding.the_safety_half_was_a_bracket_too_optimistic": {
   "concepts": [
    "C.retraction_ledger",
@@ -6913,6 +6968,36 @@
   "statement": "The literature review is complete on its own terms: 74 entries, fifty-four reading gaps opened and fifty-four discharged. Four primaries were NOT obtainable and are recorded with their reasons and their secondary sourcing -- [BKR10] (paywalled, reproduced in [AGGZ25] s5), [JLR26] (withdrawn), [HHM25] (unpublished), [Fis05] (sourced through [AY25] s1.1).",
   "status": "PROVED",
   "verified_how": "the ACTION_ITEMS backlog is closed item by item and each unobtainable primary carries its reason"
+ },
+ "K.coding.the_smooth_domain_enters_exactly_once": {
+  "concepts": [
+   "C.fold",
+   "C.representer_transport"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics",
+   "D.cyclotomic"
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.domain",
+  "payoff": "The single best one-sentence statement of what the whole problem is: smoothness contributes one subgroup, that subgroup gives the attack, and safety says there is no second source of large fibres.",
+  "provenance": [
+   {
+    "commit": "2eea9d15",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_NS1001_20260906.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The unified statement: the smooth domain enters the problem exactly ONCE, as the subgroup whose cosets are the fibres of the pencil. The fold supplies the attack, and the safety half is the assertion that nothing else supplies large fibres. The periodic attack is precisely fold-invariance of the fibre function at every null set, which is absent on polygons without subgroups.",
+  "states": "M.galois_dilation_intertwines_with_the_power_map",
+  "status": "PROVED",
+  "verified_how": "The quotient criterion is exact and the counting identity relating the piercing count to a double sum over null sets and colours is checked at n = 16. Dilation-equivariance holds for rational pencils."
  },
  "K.coding.the_spin_form_is_orthogonal_to_detection": {
   "concepts": [

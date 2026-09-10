@@ -734,6 +734,35 @@
   "status": "PROVED",
   "verified_how": "300, a milestone round; 302 shows the residual is free of it"
  },
+ "K.lattice.the_first_unconditional_twisted_census": {
+  "concepts": [
+   "C.large_values",
+   "C.ultrametric_energy"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.eps_mca",
+  "payoff": "The first census in the campaign that needs no hypothesis, and it comes from the same fourth-moment lever that bounds the mass of a vanishing record -- one instrument, two uses.",
+  "provenance": [
+   {
+    "commit": "42ab6573",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The coefficient norm of the square of a cyclotomic integer is the fourth moment of its embeddings, so a ternary element whose square has bounded coordinates has bounded weight. That makes a silent subset's pair-free part at most 18 points, bounds the silent 61-sets, and gives the first UNCONDITIONAL count of a twisted family, below 2^100.",
+  "states": "M.parseval_is_the_ramified_residue",
+  "status": "PROVED",
+  "verified_how": "The moment identity gives a norm inequality between the square and the fourth power, which converts a coordinate bound into a weight bound; the resulting silent-set bound is explicit and the census follows. The same bound controls the pair-free part at every tower level."
+ },
  "K.lattice.the_lower_half_is_proved_at_the_named_prime": {
   "concepts": [
    "C.large_values"

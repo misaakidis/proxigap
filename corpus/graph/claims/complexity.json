@@ -130,6 +130,34 @@
   "status": "THM",
   "verified_how": "[T]; stated among the structural facts that decide what KIND of argument can work"
  },
+ "K.complexity.the_safety_half_transfers_from_characteristic_zero_but_ineffectively": {
+  "concepts": [
+   "C.representer_transport"
+  ],
+  "domains": [
+   "D.complexity",
+   "D.coding",
+   "D.lattice"
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.safety",
+  "payoff": "Says exactly what a characteristic-zero proof would and would not buy: the safety half yes, but with a threshold no argument of this kind can make explicit -- so a proof AT the named prime is needed for a deployed guarantee.",
+  "provenance": [
+   {
+    "commit": "f08ef763",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_NS1001_20260906.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The piercing count is upper semicontinuous with the complex maximum attained at number-field pencils, and the bound is a single first-order sentence, so a proof over the complex numbers gives the safety half over the prime field for all large p -- but the threshold is INEFFECTIVE, by completeness and compactness. The attack side transfers effectively.",
+  "states": "M.galois_dilation_intertwines_with_the_power_map",
+  "status": "PROVED",
+  "verified_how": "Semicontinuity and the first-order form are established; the attack side transfers with an explicit threshold well below the deployed prime. The harness checks a quadratic free-row pencil at the smallest interesting parameters. The ideal-dependence of the answer point is identified as a small-prime phenomenon."
+ },
  "K.complexity.the_transducers_fine_state_is_not_bounded": {
   "concepts": [
    "C.carry_automaton",
