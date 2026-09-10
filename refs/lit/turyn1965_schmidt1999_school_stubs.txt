@@ -65,3 +65,53 @@ BIB (from the litrev; verify volumes/pages against primaries when fetched):
 @article{LeungSchmidt2012, author={K. H. Leung and B. Schmidt}, title={New
   restrictions on possible orders of circulant Hadamard matrices},
   journal={Des. Codes Cryptogr.}, volume={64}, year={2012}, pages={143--151}}
+
+================================================================================
+UPDATE 2026-09-07 (NS1003 §43) — THE MISSING NORM HYPOTHESIS IS NOW MANUFACTURED
+================================================================================
+The litrev's named gap was: "field descent needs an ABSOLUTE-VALUE hypothesis
+(A Abar = n); we have a SUPPORT hypothesis (pair-freeness), and I found no
+version of field descent that runs from a support hypothesis alone."
+
+NS1003 §43 supplies the missing datum, on a set of configurations it can name.
+At depth d the butterfly equation is C_i = sum_{r in R_i} xi^{floor(<r>/D)}
+prod_c e_{r_c}(V_c), and by induction on the conductor EVERY term is nonzero.
+So a fibre R_i of size TWO is a two-term relation
+
+    A := prod_c e_{r_c}(V_c)  =  -xi^delta * prod_c e_{r'_c}(V_c)  =:  -xi^delta B,
+
+whence  |sigma(A)| = |sigma(B)| at EVERY embedding, i.e.
+
+    A Abar = B Bbar        (an identity of algebraic integers in Q(zeta)^+).
+
+That IS a prescribed-absolute-value hypothesis -- relative rather than rational.
+Consequences, and the exact place the school's tools should be applied:
+
+  (i)  If B is a UNIT (a root of unity), then alpha = A/B is an algebraic integer
+       with all archimedean absolute values 1, so Kronecker makes it a root of
+       unity and NS1003 §32(a)'s mean identity mean_c |sigma_c(e_1(V))|^2 = |V|
+       collapses the mass.  THIS IS EXACTLY WHY O026 §79 (j = 3) AND NS1003
+       §41(c) (the split (3,6)) CLOSE: a half with exactly p points has
+       e_p(V) = prod zeta^t, a root of unity.  Both are hand-rolled special
+       cases of the school's method.
+  (ii) For min(p,q) >= 4 no factor is a unit, alpha = A/B is not integral, and
+       Kronecker does not apply.  THAT IS PRECISELY THE REGIME FIELD DESCENT WAS
+       BUILT FOR -- non-unit prescribed absolute values.  So the concrete
+       transfer target is: run [Sch99]'s F(v,n) descent (and [LS12]'s
+       anti-field-descent, which bounds |alpha| FROM BELOW and therefore collides
+       with the mean identity in the useful direction) on the relation A Abar =
+       B Bbar, after pushing it to a rational prescribed value -- e.g. via the
+       algebraic norm, which gives |N(A)| = |N(B)| (NS1003 §41(b)'s norm
+       identity), or via the relative norm to Q(zeta_{n/2^d}) that NS1003 §37
+       already computes as the anisotropic form P^2 - xi Q^2.
+  (iii) Ma's lemma (2-groups) remains untranscribed and untried.
+
+REACH, MEASURED (NS1003 §43(e)).  The two-term fibre is available for 100% of
+(T, j) pairs at n = 16, 96.8% at n = 32, 54.8% at n = 64 -- so this bridge is
+NOT a route to the general theorem; it is the right tool on the configurations
+where it fires.  Fibres of size >= 3 remain outside every method the school has.
+
+FENCES UNCHANGED.  Primaries still not read locally; the circulant-Hadamard
+nonexistence genre contains retracted "proofs" -- cite Jungnickel-Schmidt's
+survey, never that genre, as support.  Turyn's corollary remains an identity at
+a totally ramified prime and gives nothing on its own.

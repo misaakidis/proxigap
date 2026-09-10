@@ -91,6 +91,30 @@
   "summary": "Yes, and it POSTDATES the round: two independent 2025-26 papers report the first examples where finding preimages is easier than solving the corresponding CICO problem -- the round's exact mechanism. Plus the Jarvis/Friday precedent and FreeLunch's lesson that system SHAPE, not nominal degree, decides the cost.",
   "verdict": "FOUND"
  },
+ "L.aubry_langevin_stickelberger_p2": {
+  "about": [
+   "O.e_j",
+   "C.kummer",
+   "C.lucas",
+   "C.total_ramification"
+  ],
+  "as_of": "2026-09-08",
+  "found": "Aubry-Langevin LNCS 2006 (full); Zhu arXiv:1408.3224 (intro).",
+  "provenance": [
+   {
+    "anchor": "## 3. Exact laws versus floors — why item 2 does not reach `(T4)`",
+    "commit": "1239913bbde95f914c44159f44b437f66f90c744",
+    "date": "2026-09-08",
+    "file": "notes/LITREVIEW_20260908_smooth_domain.md"
+   }
+  ],
+  "queries": [
+   "Aubry Langevin Stickelberger Gross-Koblitz p=2 McEliece divisibility weights cyclic codes digit sum"
+  ],
+  "scope": "Do Stickelberger/Gross-Koblitz/Ax-Katz give the valuation of sums of 2-power roots of unity, and in which direction?",
+  "summary": "Aubry-Langevin (LNCS 2006), read in full, chains Stickelberger -> Gross-Koblitz at p=2 -> Ax's theorem to bound multiplicities of 2-adically deep codewords, using a 2-adic digit expansion of a sum of roots of unity layer by layer -- methodologically the closest published relative of NS1003 s54's digit formula. Stickelberger is EXACT, and its digit-sum form is the closest structural analogue of s57's ground-state law v(e_l(H)) = h - 2^{v_2 l}; but no source identifies our law as a specialisation, and the objects differ (finite-field character sums vs symmetric functions of roots of unity). DECISIVE LIMITATION: every theorem in this family -- Ax-Katz, McEliece, Moreno-Moreno, Adolphson-Sperber (sharpness case: Zhu 2014) -- is a LOWER bound on the valuation, i.e. an obstruction. (T4) needs an upper bound, so this family cannot supply it. Recorded as a documented dead end.",
+  "verdict": "PARTIAL"
+ },
  "L.bad_words_structured_rs": {
   "about": [
    "C.two_monomial_witness",
@@ -279,6 +303,29 @@
   "summary": "It resolves a name collision: r_E is NOT the Elias-Bassalygo bound, it is the q-ary Johnson radius of the EB-extremal distance at rate rho (both = 0.467838 at rho = 1/2 over 2^31 - 1). Reframing: RS is Singleton-extremal but not EB-extremal, and the prize's window is the gap between the two extremalities.",
   "verdict": "FOUND"
  },
+ "L.coleman_norm_operator": {
+  "about": [
+   "O.e_j",
+   "C.frobenius",
+   "Q.keystone.K1"
+  ],
+  "as_of": "2026-09-08",
+  "found": "Coates-Sujatha Def. 2.2.1, Prop. 2.2.3, Thm 2.1.3, Thm 4.4.1 (odd p); Anderson arXiv math/0510355.",
+  "provenance": [
+   {
+    "anchor": "## 2. The Frobenius tower is Coleman's norm operator — and what that does and does not buy",
+    "commit": "1239913bbde95f914c44159f44b437f66f90c744",
+    "date": "2026-09-08",
+    "file": "notes/LITREVIEW_20260908_smooth_domain.md"
+   }
+  ],
+  "queries": [
+   "Coleman norm operator division values in local fields cyclotomic Z_p tower Coates Sujatha proposition 2.2.3"
+  ],
+  "scope": "Is NS1003 s54's relative-norm identity Coleman's norm operator, and does Iwasawa/Coleman theory bound the valuation along the tower?",
+  "summary": "Coleman 1979 (Division values in local fields, Invent. Math. 53), as printed in Coates-Sujatha, Cyclotomic Fields and Zeta Values (2006), Def. 2.2.1 / Prop. 2.2.3. CONFIRMED letter-for-letter: NS1003 s54's identity E_T(-Y^2) = E_T~(Y)E_T~(-Y), i.e. (N g)((1+U)^2-1) = g(U)g(-2-U), is the p=2 case of Coleman's norm operator for the formal group Ghat_m; verified independently by specialising Anderson's Lubin-Tate formula (arXiv math/0510355). The 'Nf = f vs f^phi' ambiguity resolves to Nf = f, no twist, since k = H = Q_2 has no unramified part. SCOPE CAVEAT: Coleman's interpolation theorem (norm-coherent UNIT sequences <-> fixed points of N) does not apply to our records, which are generically not units -- their positive valuation is what s58 measures. Open and newly askable: is any family (e.g. T_h) norm-coherent up the tower? Separately NEGATIVE: s58's law v = 5h/2 - 6 (h = 2^a) is NOT of Iwasawa shape mu*p^a + lambda*a + nu (5/2 is not an integer, and there is no linear-in-a term); Weierstrass preparation over Z_2[[T]] transcribed from two primaries. Also: the standard structure theory of local units assumes p odd at the load-bearing step, and Kummer's lemma has no clean p=2 analogue found. [X] CORRECTED (NS1003 s60(e), 2026-09-08): the FORMULA matches Coleman's operator, but the norm in s54's identity is taken in the evaluation variable Y (the involution Y -> -Y), not in the tower parameter zeta - 1: E_T~(-Y) is the Galois conjugate of E_T~(Y) only when every element of T~ is odd (3 of 4 test sets differ, ns1003ac). Coleman's theorem's setting does not transfer, and the 'norm-coherent family' lead is withdrawn as posed.",
+  "verdict": "PARTIAL"
+ },
  "L.coulangeon_designs": {
   "about": [
    "C.sphere_packing",
@@ -295,6 +342,30 @@
   "scope": "Does Coulangeon's design machinery apply to the dispersion problem?",
   "summary": "The design machinery runs the COLD direction, which is ours -- but it does not reach the hot side the prize needs.",
   "verdict": "PARTIAL"
+ },
+ "L.coven_meyerowitz_tiling": {
+  "about": [
+   "O.e_j",
+   "O.crystal",
+   "C.vanishing_sums",
+   "C.fold"
+  ],
+  "as_of": "2026-09-08",
+  "found": "arXiv:math/9802122: (T1), (T2), Thm A, Thm B1, Thm B2, Lemmas 1.1-1.4.",
+  "provenance": [
+   {
+    "anchor": "## 1. The tiling / cyclotomic-divisibility frame — the closest published relative of `(K1)`",
+    "commit": "1239913bbde95f914c44159f44b437f66f90c744",
+    "date": "2026-09-08",
+    "file": "notes/LITREVIEW_20260908_smooth_domain_broad.md"
+   }
+  ],
+  "queries": [
+   "Coven Meyerowitz tiling the integers translates finite set cyclotomic divisibility T1 T2 Newman prime power"
+  ],
+  "scope": "Is the campaign's vanishing condition an instance of the integer-tiling literature's cyclotomic-divisibility bookkeeping?",
+  "summary": "E. M. Coven, A. Meyerowitz, Tiling the integers with translates of one finite set, arXiv:math/9802122 (J. Algebra 212 (1999) 161-174); pages 1-6 read as a primary. Mask A(x) = sum_{a in A} x^a, S_A = prime powers s with Phi_s | A(x). (T1): A(1) = prod_{s in S_A} Phi_s(1). (T2): s_1..s_m in S_A powers of distinct primes ==> Phi_{s_1...s_m} | A. Thm A: (T1)+(T2) ==> A tiles Z. Thm B1: tiles ==> (T1) always. Thm B2: tiles and #A has at most two prime factors ==> (T2). Prime-power #A: (T2) follows from (T1) and the case was solved earlier by Newman, J. Number Theory 9 (1977) 107-111. Lemma 1.1(4): Phi_s(1) = q for s a power of the prime q, else 1 (or 0 at s=1). Lemma 1.1(7) is the downward fold transfer, mirroring NS1003 s54's upward tower. Lemma 1.2 (Hajos, de Bruijn, Swenson, Newman): every tiling by a finite set is periodic. DICTIONARY: e_j(T) = 0 <=> Phi_{2^m} divides the j-subset-sum mask A_j(x) = sum_{|S|=j} x^{sum S}, and A_j(zeta_{2^a}) = e_j of the a-th fold of T. CONSEQUENCE (ours): vanishing at r distinct fold levels forces 2^r | binom(|T|,j), of which s28(b) is r = 1 (experiments/ns1003aa_tiling_corollary.py, PASS, r = 4 observed). NEGATIVE: the tiling literature studies 0-1 masks; masks generated by j-subsets of a fixed set appear unstudied.",
+  "verdict": "FOUND"
  },
  "L.cs25_crites_stewart": {
   "about": [
@@ -334,6 +405,29 @@
   "summary": "It IS the BCH family's hypothesis. The hierarchy BCH < Hartmann-Tzeng < Roos < van Lint-Wilson is recorded, with HT's stride condition gcd(c,n) < delta reading 2^{v_2(c)} < delta at n = 2^b. The caveat is stated honestly: these bound a CODE's distance from its ZERO SET, not an ERROR SET.",
   "verdict": "PARTIAL"
  },
+ "L.delvaux_vanbarel_fourier_prime_power": {
+  "about": [
+   "O.e_j",
+   "C.vanishing_sums",
+   "Q.keystone.K1"
+  ],
+  "as_of": "2026-09-08",
+  "found": "TW470 Thm 1, Thm 3, Thm 5, Lemma 8, Lemma 9, Thm 10, Rmk 11, Thm 13.",
+  "provenance": [
+   {
+    "anchor": "## 1. The keystone is not published — and the object mismatch is the reason",
+    "commit": "1239913bbde95f914c44159f44b437f66f90c744",
+    "date": "2026-09-08",
+    "file": "notes/LITREVIEW_20260908_smooth_domain.md"
+   }
+  ],
+  "queries": [
+   "Delvaux Van Barel rank-deficient submatrices Fourier matrices KU Leuven TW470 technical report"
+  ],
+  "scope": "Is there a known characterisation of singular submatrices of the DFT matrix of prime-power order that settles (K1_p)?",
+  "summary": "S. Delvaux, M. Van Barel, Rank-deficient submatrices of Fourier matrices, LAA 429 (2008) 1587-1605. PRIMARY OBTAINED AND READ IN FULL 2026-09-08 as KU Leuven report TW470 (2006), replacing the earlier abstract-only [S] citation of NS1003 s51. Thm 5 is Chebotarev at full strength (NO square submatrix of F_p is singular, not merely principal minors). Lemma 9 IS the campaign's mod-p shadow (a vanishing integer polynomial in zeta_{p^m} has its number of terms divisible by p), and they use it at EVERY m. Lemma 8 + Thm 10 give the exact extremal rank-deficient submatrix size H(d) = (p-c+1)p^{m-k-1} with extremal configurations built from cosets of the order-p^{m-k} subgroup -- the 'unless = cosets' shape (K1_p) conjectures, proved for a neighbouring object. DOES NOT contain (K1)/(K1_p): its object is a minor det F(I,J), a two-index-set object, never the elementary symmetric function e_j(T) of one set. Thm 1 is attributed to Matolcsi-Szucs 1973, correcting the repo's attribution of the general Kronecker uncertainty principle to Tao. Digest: refs/lit/delvaux_vanbarel_2006_rank_deficient_fourier.txt.",
+  "verdict": "FOUND"
+ },
  "L.dg25_random_words": {
   "about": [
    "O.delta_star",
@@ -351,6 +445,29 @@
   ],
   "scope": "What is the second refutation of the capacity conjecture, and how far does its mechanism reach?",
   "summary": "Thm 2.5's characteristic-independent error lower bound, eq. (3)'s competing closed form for the deficit, Thm 3.10's four controllers (the fourth needs n - z = o(sqrt n), so it is a NEAR-COVERING-RADIUS result), Lemma 4.3's Ingham prime-gap argument, and Conjecture 5.1 with its authors' own disclaimer.",
+  "verdict": "FOUND"
+ },
+ "L.dougherty_bliss_elizalde_necklaces": {
+  "about": [
+   "O.e_j",
+   "C.vanishing_sums",
+   "C.lucas"
+  ],
+  "as_of": "2026-09-08",
+  "found": "arXiv:2603.15830, Thm 4.7.",
+  "provenance": [
+   {
+    "anchor": "## 4. The tools worth importing, ranked",
+    "commit": "1239913bbde95f914c44159f44b437f66f90c744",
+    "date": "2026-09-08",
+    "file": "notes/LITREVIEW_20260908_smooth_domain.md"
+   }
+  ],
+  "queries": [
+   "Dougherty-Bliss Elizalde necklaces subset sums cyclic permutations arXiv 2603.15830 Ramanujan sum 2-adic"
+  ],
+  "scope": "Is there a closed form or a 2-adically graded recursion for the subset-sum counts N_j(u)?",
+  "summary": "R. Dougherty-Bliss, S. Elizalde, Necklaces, subset sums, and cyclic permutations, arXiv:2603.15830 (2026); read in full. Gives an exact Ramanujan-sum closed form for N_j(u) on FULL INTERVALS and an exact v_2-graded obstruction/recursion (their Thm 4.7) -- the same shape of result the campaign's (T2) needs, but for intervals rather than the worst family H\\W. Independently confirms our case is open: Chan's necklace/subset-sum bijection requires gcd(q,n) = 1, which excludes q = 2, n = 2^m.",
   "verdict": "FOUND"
  },
  "L.dvornicich_zannier": {
@@ -675,6 +792,31 @@
   "summary": "No: Guruswami-Vardy CONSTRUCTS its own evaluation set from the 3DM instance over F_{2^{3t}}, so it says nothing about a fixed 2-power coset of a prime field. And Cheng-Wan's g-hat window is this corpus's window, named in 2004.",
   "verdict": "FOUND"
  },
+ "L.hash_safety_smooth_domain": {
+  "about": [
+   "O.e_j",
+   "C.vanishing_sums",
+   "O.TIV",
+   "C.fold"
+  ],
+  "as_of": "2026-09-07",
+  "found": "SWIFFT [LMPR08] FSE 2008; VSH [CLS06] EUROCRYPT 2006; Lyubashevsky-Seiler [LS18] EUROCRYPT 2018 (1) 204-224, ePrint 2017/523; Attema-Cramer-Xing [ACX21] Math. Cryptology 1(1) 45-70, ePrint 2019/1200; plus the previously stubbed Turyn / Schmidt / Leung-Schmidt school.",
+  "provenance": [
+   {
+    "commit": "3e35de2",
+    "date": "2026-09-07",
+    "file": "refs/lit/hash_safety_on_the_smooth_domain.txt"
+   }
+  ],
+  "queries": [
+   "SWIFFT hash FFT ring Z_p[x]/(x^n+1) collision resistance worst-case ideal lattice reduction",
+   "Lyubashevsky Seiler short invertible elements partially splitting cyclotomic rings Eurocrypt 2018",
+   "Bernhard Schmidt cyclotomic integers finite geometry field descent absolute value difference sets"
+  ],
+  "scope": "Is there a cryptographic paper proving the SAFETY (non-existence of a vanishing record / of collisions) of a hash function on the 2-power smooth domain, i.e. on Z[x]/(x^h+1), and what transfers?",
+  "summary": "A hash on literally our ring exists -- SWIFFT [LMPR08], the radix-2 FFT over Z_p[x]/(x^n+1) with q = 1 mod 2n, the SAME smooth-domain condition FRI needs -- but its safety theorem is a worst-case-to-average-case HARDNESS reduction and the map compresses, so collisions exist by counting: direction wrong, confirming K.lattice.the_sis_regime_is_inverted against the primary abstracts (same verdict for VSH [CLS06], also a reduction, whose 'smooth' means smooth integers). The one crypto line whose theorems are unconditional non-vanishing is the short-invertible-element line, [LS18] Lyubashevsky-Seiler EUROCRYPT 2018 and [ACX21] Attema-Cramer-Xing: every nonzero small-coefficient polynomial in Z_p[x]/(Phi_m) is invertible. Two things transfer -- its PART CRITERION ('if any part is invertible in the smaller fully-splitting ring then the element is invertible in the larger') is verbatim NS1003 s42(b)'s 'e_j(T) = 0 iff every C_i = 0', derived independently here; and its METHOD is a lambda_1 lower bound on an explicit lattice, the register (C_p) and K.lattice.prize_is_certified_absence already sit in. What does NOT transfer is the size hypothesis: e_j is a signed subset-sum count, short in no sense, and the characteristic-zero statement has no modulus. The literature that proves our CONCLUSION is not cryptography but the difference-set / field-descent school (Turyn 1965; Schmidt JAMS 1999 and LNM 1797; Leung-Schmidt 2012), already stubbed, whose named gap was 'field descent needs a norm hypothesis A Abar = n; we have a support hypothesis (pair-freeness)'. NS1003 s43 manufactures it: a fibre of size two gives A = -xi^delta B, hence A Abar = B Bbar at every embedding. That also explains the stopping point -- when B is a unit (a p-point half has e_p = prod zeta^t, a root of unity) Kronecker plus the mean identity close it, which is exactly O026 s79 (j = 3) and NS1003 s41(c) (the split (3,6)); when min(p,q) >= 4 no factor is a unit, and that is precisely field descent's own regime. Measured reach of the bridge (s43(e)): 100% / 96.8% / 54.8% of (T,j) pairs at n = 16 / 32 / 64 -- the right tool where it fires, not a route to the general theorem. DIGEST ONLY: primaries not read locally, and [LS18]'s coefficient inequality is deliberately not transcribed.",
+  "verdict": "MIXED"
+ },
  "L.hlp24_circle_starks": {
   "about": [
    "O.domain",
@@ -801,6 +943,29 @@
   "summary": "VACUOUS for the conjecture as posed, and the reason corrected R182's dictionary: the shadow machinery bounds the wrong direction for this layer.",
   "verdict": "NOT-FOUND"
  },
+ "L.kmm_exact_synthesis_valuation": {
+  "about": [
+   "O.e_j",
+   "C.total_ramification",
+   "C.ultrametric"
+  ],
+  "as_of": "2026-09-08",
+  "found": "KMM13 Lemma 2, Lemma 5, Prop. 1; FGKM15 Thm 4.1, Lemma 6.1, Thm 5.1/Cor 5.5.",
+  "provenance": [
+   {
+    "anchor": "## 4. The tools worth importing, ranked",
+    "commit": "1239913bbde95f914c44159f44b437f66f90c744",
+    "date": "2026-09-08",
+    "file": "notes/LITREVIEW_20260908_smooth_domain.md"
+   }
+  ],
+  "queries": [
+   "Kliuchnikov Maslov Mosca exact synthesis single qubit unitaries denominator exponent valuation lemma"
+  ],
+  "scope": "Does any literature bound a p-adic valuation of a SUM from above -- the direction (T4) needs?",
+  "summary": "V. Kliuchnikov, D. Maslov, M. Mosca, Fast and efficient exact synthesis of single qubit unitaries generated by Clifford and T gates (2013); read in full. Their Lemma 5 is a two-sided, floor-function bound on the valuation of a SUM in terms of its summands' valuations plus an explicit cross-term correction, in Z[zeta_8][1/sqrt2], proved by a real quadratic-form route and verified by a finite mod-8 case search. This is the ONLY upper-bound-shaped valuation technique found in the whole 2026-09-08 review, and the shape (T4) needs. Note the correction: their 'denominator exponent' is measured against sqrt2, not (1 - zeta_8) -- a factor of 2 in the natural p-adic normalisation. Companion: Forest-Gosset-Kliuchnikov-McKinnon 2015, Exact synthesis over Clifford-cyclotomic gate sets, Thm 4.1, an EXACT p-adic denominator-exponent pattern at the prime above 2 in Z[zeta_{2n}], proved by per-generator unit-coprimality plus additive bookkeeping -- the closest external analogue of the campaign's v-ladder, for a different object.",
+  "verdict": "FOUND"
+ },
  "L.korobov_power_generator": {
   "about": [
    "O.harith"
@@ -902,6 +1067,28 @@
   "summary": "b-local profiles, Lemma 4.1, Example 4.2 (the first moment is NOT tight), Prop 4.3's min-over-subspaces fix, and s7's F_q(X) martingale. The durable scope point is the ENSEMBLE-VS-SINGLE-CODE axis, not the technical clause [GG25] s5 raised and s6 retracted.",
   "verdict": "FOUND"
  },
+ "L.loukaki_chebotarev_pq": {
+  "about": [
+   "O.e_j",
+   "C.vanishing_sums"
+  ],
+  "as_of": "2026-09-07",
+  "found": "arXiv:2412.08600, abstract.",
+  "provenance": [
+   {
+    "anchor": "## 51. THE PARAMETRIC GENERALISATIONS OF THE CORE PROBLEM",
+    "commit": "e5231acb5f28c4bbf0f70c266d5339bcb059c502",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "queries": [
+   "Loukaki Chebotarev's theorem for groups of order pq uncertainty principle principal submatrices"
+  ],
+  "scope": "What is known about Chebotarev-type nonvanishing of DFT minors at composite order?",
+  "summary": "M. Loukaki, Chebotarev's theorem for groups of order pq and an uncertainty principle, arXiv:2412.08600 (2024/2025): every PRINCIPAL submatrix of (zeta_n^{ij}) is nonsingular when n = pr, p, r distinct primes, p large with order r-1 in (Z/r)^*, with a corresponding uncertainty principle. Principal minors only, composite squarefree order; does not touch prime-power order or non-principal minors such as e_j(T). [S], abstract only.",
+  "verdict": "FOUND"
+ },
  "L.low_density_subset_sum": {
   "about": [
    "C.prime_selection",
@@ -921,6 +1108,29 @@
   "summary": "The 0.9408 low-density subset-sum threshold, which both rounds compare against and neither cites, with the two caveats it needs: average-case, and ternary density.",
   "verdict": "FOUND"
  },
+ "L.malavolta_rosen_ntt_uncertainty": {
+  "about": [
+   "O.e_j",
+   "C.vanishing_sums",
+   "C.prime_selection"
+  ],
+  "as_of": "2026-09-07",
+  "found": "arXiv:2606.08662, Thm 3.1, Lemma 3.2, Lemma 3.4, Thm 3.9.",
+  "provenance": [
+   {
+    "anchor": "## 51. THE PARAMETRIC GENERALISATIONS OF THE CORE PROBLEM",
+    "commit": "e5231acb5f28c4bbf0f70c266d5339bcb059c502",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "queries": [
+   "Malavolta Rosen Uncertainty Principles for the Number Theoretic Transform arXiv 2606.08662 hyperinvertibility finite field"
+  ],
+  "scope": "Does the cryptographic literature prove a Chebotarev/uncertainty statement for the NTT over F_p, and at what order?",
+  "summary": "G. Malavolta, A. Rosen, Uncertainty Principles for the Number Theoretic Transform, arXiv:2606.08662 (June 2026): for a fixed PRIME q and all but finitely many primes p = 1 mod q (an exceptional set B_q), every square submatrix of the NTT matrix M_{p,q,gamma} is nonsingular over F_p (Lemma 3.4), equivalently the additive uncertainty principle |supp v| + |supp Fv| >= q+1 holds over F_p (Thm 3.1, Lemma 3.2); a probabilistic version averaged over p; application to identity testing of sparse exponential polynomials. This is exactly the (E2) shape of the campaign -- Chebotarev descends to F_p for all but finitely many p with an ineffective exceptional set -- but at PRIME order q, where the characteristic-zero statement is Chebotarev's theorem; the prize needs 2-power order, where even the characteristic-zero statement (K1) is open. Cited from the arXiv abstract and HTML extraction; primary not read in full. [S]",
+  "verdict": "FOUND"
+ },
  "L.mason_abc": {
   "about": [
    "C.vanishing_sums",
@@ -937,6 +1147,51 @@
   "scope": "Does Mason/abc bound the torsion support in the Ritt program?",
   "summary": "VACUOUS here -- torsion support defeats it. Arrow A of the Ritt program is priced at rank >= log3(T); arrow B is priced honestly and dies.",
   "verdict": "NOT-FOUND"
+ },
+ "L.massey_costello_justesen_weights": {
+  "about": [
+   "O.e_j",
+   "C.lucas",
+   "C.carry_law"
+  ],
+  "as_of": "2026-09-08",
+  "found": "MCJ 1973 Thm 1.1, Thm 2.",
+  "provenance": [
+   {
+    "anchor": "## 4. The tools worth importing, ranked",
+    "commit": "1239913bbde95f914c44159f44b437f66f90c744",
+    "date": "2026-09-08",
+    "file": "notes/LITREVIEW_20260908_smooth_domain.md"
+   }
+  ],
+  "queries": [
+   "Massey Costello Justesen polynomial weights and code constructions binary cyclic codes length 2^a minimum weight radical"
+  ],
+  "scope": "What is the minimum weight of the radical power (z^i) in F_2[z]/(z^{2^a}) -- does a specific word lie in a specific power?",
+  "summary": "J. L. Massey, D. J. Costello, J. Justesen, Polynomial weights and code constructions, IEEE Trans. Inform. Theory (1973); read in full. Their Theorem 1.1 (the weight-retaining property) together with Theorem 2 and Lucas gives an EXACT minimum weight for the ideal (z^i) in F_2[z]/(z^{2^a}): min over i <= j < 2^a of 2^{popcount(j)}, attained at i itself exactly when i's binary form is 1^{u-1}0^{m-u}1 (giving d = 2^u). Ready-made for NS1003 s55-s56's question whether an explicit word lies in a given power of the radical. Correction recorded: Kasami-Lin-Peterson treat punctured ODD-length cyclic Reed-Muller codes, not the even-length 2^a regime; Berman 1967 and this paper are the right sources.",
+  "verdict": "FOUND"
+ },
+ "L.meshulam_uncertainty_abelian": {
+  "about": [
+   "O.e_j",
+   "C.vanishing_sums"
+  ],
+  "as_of": "2026-09-08",
+  "found": "arXiv:math/0312407; EJC 27 (2006) 63-67.",
+  "provenance": [
+   {
+    "anchor": "## 1. The keystone is not published — and the object mismatch is the reason",
+    "commit": "1239913bbde95f914c44159f44b437f66f90c744",
+    "date": "2026-09-08",
+    "file": "notes/LITREVIEW_20260908_smooth_domain.md"
+   }
+  ],
+  "queries": [
+   "Meshulam uncertainty inequality finite abelian groups divisor lattice sharp support bound"
+  ],
+  "scope": "What is the best published support/uncertainty inequality on Z/2^m, and is it coset-free?",
+  "summary": "R. Meshulam, An uncertainty inequality for finite abelian groups, European J. Combin. 27 (2006) 63-67 (arXiv:math/0312407); read in full. For consecutive divisors d1 < d2 of n with d1 <= |supp f| <= d2: |supp fhat| >= (n/(d1 d2))(d1 + d2 - |supp f|). Sharp -- Delvaux-Van Barel Thm 10 attains it at every prime power -- and valid on every finite abelian group including Z/2^m. It bounds SUPPORT SIZES under a divisor-lattice hypothesis, not individual e_j under 'no antipodal pair', so it is the benchmark any statement of (K1) must say what it adds to, not a proof of it.",
+  "verdict": "FOUND"
  },
  "L.mmp_singularities": {
   "about": [
@@ -1156,6 +1411,29 @@
   "summary": "Yes -- rate-shifting, already worth 1.25x-2.46x. It is the OTHER lever, and it is already deployed.",
   "verdict": "FOUND"
  },
+ "L.tao_uncertainty_chebotarev": {
+  "about": [
+   "O.e_j",
+   "C.vanishing_sums",
+   "C.fold"
+  ],
+  "as_of": "2026-09-07",
+  "found": "T. Tao, An uncertainty principle for cyclic groups of prime order, Math. Res. Lett. 12 (2005) 121-127; arXiv math/0308286. Chebotarev's minor theorem (Frenkel's p-adic proof) as the engine.",
+  "provenance": [
+   {
+    "anchor": "[Tao, MRL 12 (2005); arXiv math/0308286]",
+    "commit": "4259fa62f97e9acacfe94e14e8385373b4dd176b",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "queries": [
+   "Terence Tao An uncertainty principle for cyclic groups of prime order Chebotarev roots of unity minors Frenkel proof"
+  ],
+  "scope": "Is there a physics phenomenon with a theorem behind it that matches (K1) = Chebotarev at prime-power order, and does the theorem's proof transfer?",
+  "summary": "Tao (Math. Res. Lett. 12 (2005), arXiv math/0308286) proves the sharp additive uncertainty principle |supp f| + |supp fhat| >= p+1 on Z/p, equivalent to Chebotarev's theorem that every minor of the DFT matrix of Z/p is invertible. So (K1) -- Chebotarev at prime-power order -- IS the additive uncertainty principle at 2-power order, where it is FALSE in general (a comb C_d has d + n/d < n+1; only Donoho-Stark's multiplicative form survives, with combs as equality cases) but holds on the fold-injective locus for every set at n = 8, 16 (exhaustive, NS1003 §50): fold-injectivity is the hypothesis that replaces primality. The proof does NOT transfer, and the reason is now precise: Frenkel's p-adic proof of Chebotarev (expand at (1 - zeta_p), read the minor's leading coefficient as a binomial product in the residue field) is NS1003 §29's ramified ladder verbatim; at prime order the residue field F_p is large enough that the product never vanishes, at 2-power order it is F_2 and the product is a parity, which §29(e) proved strictly weaker than the truth. Obstruction: the residue field, not the group. [S]: cited from the abstract; primary not read locally.",
+  "verdict": "FOUND"
+ },
  "L.transform_layer": {
   "about": [
    "C.fiat_shamir",
@@ -1189,6 +1467,29 @@
   ],
   "scope": "What is the published record for the excess bound, and can we beat it?",
   "summary": "Voloch's d^{4/3} IS Corvaja-Zannier's n^{2/3} -- one bound in two normalisations, with measured lossiness. OSV 2024's n^{11/3} is the published record, and n^{18/5} would beat it.",
+  "verdict": "FOUND"
+ },
+ "L.wagon_wilf_subset_sums": {
+  "about": [
+   "O.e_j",
+   "C.vanishing_sums",
+   "C.equidistribution"
+  ],
+  "as_of": "2026-09-08",
+  "found": "Electron. J. Combin. 1 (1994) #R3.",
+  "provenance": [
+   {
+    "anchor": "## 4. The tools worth importing, ranked",
+    "commit": "1239913bbde95f914c44159f44b437f66f90c744",
+    "date": "2026-09-08",
+    "file": "notes/LITREVIEW_20260908_smooth_domain.md"
+   }
+  ],
+  "queries": [
+   "Wagon Wilf when are subset sums equidistributed modulo m Electronic Journal of Combinatorics 1994"
+  ],
+  "scope": "Is there an iff criterion for the subset-sum counts N_j(u) to be balanced modulo m?",
+  "summary": "S. Wagon, H. Wilf, When are subset sums equidistributed modulo m?, Electron. J. Combin. 1 (1994) #R3: an exact IFF criterion for equidistribution of subset sums via Gaussian-binomial/cyclotomic divisibility, of which antipodal balance is the d = 2 case. Corroborated across three independent fetches; the PDF itself could not be parsed by the tooling, so the statement is [S] pending a primary read. Not named in LIT_RESEARCH_PROMPT_SMOOTH_DOMAIN_20260908.md; it is the best match found for the counting form of (K1), and NOTE that the brief's own lead for this question (Z.-W. Sun's unified theory, 2003/2009) was read in full and does NOT contain a theorem of that shape.",
   "verdict": "FOUND"
  },
  "L.yz26_syndrome_space": {

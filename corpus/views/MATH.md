@@ -2069,6 +2069,17 @@ E[overlap] = s^2/n for random sets of size s
 - verified: elementary
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.explicit_moment_concentration`
+
+```
+rho <= e^{-n/2} + e^{-n/4} + (1/4) Int_0^n e^{-t/4} min(1, R_k^pm/(2^{2k}(n-t)^{2k})) dt ; at n=128 relation-free: rho <= 2^{-14.2}, 2^{-19.8}, 2^{-24.85}, 2^{-29.5} for k=2,3,4,5 (times R_k^pm/R_k^triv, plus 2^-33)
+```
+- INEQUALITY, PROVED
+- holds when: a_1..a_n in Z/m, any m; rho = max_x Pr_{eps in {0,1}^n}[sum eps_i a_i = x]; R_k^pm = number of signed 2k-term relations sum eta_j a_{i_j} = 0 (ordered indices and signs); proof: Fourier bound by prod|cos|, |cos(pi t)| <= exp(-(1-cos 2 pi t)/4), exact moment sum_xi g^{2k} = m R_k^pm/2^{2k}, Markov level sets, integration by parts; no Halasz sumset step, constants exact
+- regimes: G.smooth
+- verified: proof written in O026 §164(c); integral factors computed numerically (1.149, 1.243, 1.355, 1.491 for k=2..5 at n=128)
+- `0fa3de2f` notes/PRIZE_PROOF_O026_20260902.md
+
 ### `M.family_telescope`
 
 ```
@@ -2163,6 +2174,17 @@ a*conj(b) = y^k,   k = sum(A) - sum(B) - 2,   a = e_1(A), b = e_1(B)
   - [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity
   - [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity
 - `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
+
+### `M.five_set_identity`
+
+```
+A_{F\x} - x*B_{F\x} = B_F  for any five points F and x in F  (A, B = even/odd parts of the locator; B_F = Y^2 + e_2(F) Y + e_4(F))
+```
+- EQUATION, PROVED
+- holds when: any field, any five distinct points; consequence: the quadratic pencil with kernel B_F*F[Y]_{<=60} forces the five 4-sub-twists of F for every pair part coprime to B_F (five distinct certificates) and the 6-supersets F+{x'} with one shared certificate; extremal census at 8193 >= 1.35*C(128,62) = 2^124.5
+- regimes: G.smooth
+- verified: symbolic: C_F = (X - x) C_c gives A_F = Y B_c - x A_c and B_F = A_c - x B_c; the 3x3 collinearity determinants of the J-vectors of F\x vanish identically over Q(x_1..x_5) (sympy); five-point lines observed in the exhaustive collinearity classification at conductors 16 and 32
+- `5624d2fa` notes/PRIZE_PROOF_O026_20260902.md
 
 ### `M.flatness_bound`
 
@@ -4842,6 +4864,17 @@ e_k(X) = A_k(z^2) + (1+z) B_k(z^2) for k = 1,2,3 with   A_1 = e1bar(U), B_1 = e1
 - derivations: 1 path(s), **1 independent**
   - [M.harmonic_form] via C.carry_law
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.reflection_twist_line`
+
+```
+c = {x, k/x, x', k/x'}  =>  e_3(c) = k e_1(c), e_4(c) = k^2, B_c = -e_1(c)(Y + k) ; all such 4-twists lie on the line e_3 = k e_1 of P^2, and a pencil realizes that line on the pair part S iff (Y+k) W_S lies in its kernel, i.e. iff S is pierced at |c|=2 with record ratio -phi(Y W_S)/phi(W_S) = k
+```
+- EQUATION, PROVED
+- holds when: any field; for k in mu_256 of odd exponent the family has C(128,2) - 64 = 8064 pair-free members (4032 certificate classes), the largest fibre of e_3/e_1 (computed: C(N/2,2) - N/4 at N = 16, 32, 64); non-polygon fibres are at most 40 sets at N <= 64
+- regimes: G.smooth
+- verified: symbolic (product of X^2 - s X + k factors); exhaustive collinearity classification modulo 61-bit primes at conductors 16, 32, 64 (C program)
+- `5624d2fa` notes/PRIZE_PROOF_O026_20260902.md
 
 ### `M.renormalization`
 

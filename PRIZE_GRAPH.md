@@ -191,6 +191,109 @@ buried as a confirmation.
 | **O5** | the menu (a*(ρ) rows; ρ=1/16 fix; ρ=½ hypothesis; intermediate rungs) | Wave 5 | bookkeeping + attack instantiations |
 | **O6** | list side: interleaving (K5) [+ K4 absorption check] | Wave 5 | write-out + one verification gate |
 
+### Scoreboard note (NS1002 §§21–25, 2026-09-06) — **block rigidity in the affine branch is proved at the prize**
+
+The census-bearing block families of the safety half (NS1001 §15(b)) are the fibre families of a degree-`M` rational map
+`ρ` on the polygon. NS1001 §20 split them into the **affine branch** (block products pairwise distinct) and the **first
+branch** (all equal) and reduced the affine branch to "`s ≠ 1` at every level of the fold tower", open for `M ≥ 4` and
+resting on Poonen–Rubinstein at `M = 2`. NS1002 §24 closes the affine branch outright:
+
+> the Galois dilation `σ_a` of `ℚ(ζ_n)` carries the pencil of the blocks to the pencil of the dilated blocks, and since the
+> fibre values `ω_j = e_M(B_j)` are **roots of unity** it intertwines with the `a`-th power map: `ρ_a(x^a) = ρ(x)^a` on the
+> blocks. Clearing denominators gives a polynomial of degree `≤ 2a\,\deg G` vanishing at `rM` points, so for every odd
+> `a ≤ r/2` it vanishes identically: **`G(X)^a = σ_a(G)(X^a)`**, whence `a \mid \deg G` and `G ∈ ℂ[X^a]`. With
+> `\mathrm{lcm}\{3,5,7,11,13\} = 15015 > M − 1` and `r ≥ 26` this forces `\deg G = 0`: **every block is a coset of `μ_M`.**
+
+At the prize (`n = 2^{20}`, `M = 2^{13}`; the census-bearing family uses `r = 63` of the `N = 128` fibres, and `r ≥ 26` is all that is needed) the hypotheses hold with room, so **O2's block-rigidity link is proved
+in the affine branch**, with no fold tower, no `2`-adic input and no external citation. What remains of block rigidity is
+the **first branch** (conjecture (FB3): three equal-product blocks are dihedral orbits — exhaustively true at
+`(16,2),(16,4),(32,2),(32,4)`), and then **propagation** (NS1001 §14(e)) from block rigidity to the census bound, plus
+`(E2)`'s effectivity and `(E4)`. The prize is not proved.
+
+### Scoreboard note (NS1003 §43, 2026-09-07) — sparsity is a sufficient condition of vanishing density
+
+The butterfly equation `C_i = Σ_{r∈R_i}ξ^{⌊⟨r⟩/D⌋}∏_ce_{r_c}(V_c)` has, by induction on the conductor, **only nonzero
+terms**: every part is fold-injective one conductor down, so every admissible product is a unit multiple of a nonzero
+element of the domain `ℤ[ξ]`. Hence a **singleton fibre** contradicts `e_j(T) = 0` outright, and a **two-element
+fibre** is verbatim O026 §79's two-term relation. Depth `1` gives the closed form `|R| = \min(j,|S|,|U|,|T|−j) + 1`,
+so **safety(`1`), safety(`2`) and their duals follow with no analysis at all**, `\min(|S|,|U|) ≥ 3` holds for every `j`
+(not just `j = 4`), and §41(a)'s "the `§79` template needs a `3`-half" is arithmetic on compositions. Maximal depth is
+the mod-`2` shadow (every fibre even), recovering NS1002 §28(b). The fibre-size multiset is an exact affine invariant,
+so the dilation orbit is a closed direction. **But the criterion's reach decays with the conductor** — `100%` of
+`(T,j)` pairs at `n = 16`, `96.8%` at `n = 32`, `54.8%` at `n = 64`, with an explicit witness
+(`T = \{0,…,5\} ⊂ ℤ/16`, `j = 3`) that no depth and no affine position makes sparse. So the keystone is **not** a
+counting statement; §42(g)'s reading is retracted, and what is left is the fibre-`≥ 3` regime, where only the
+cancellation faces (§29 ramified, §32 archimedean) can work — on §42(e)'s inversion read as an identity. The prize is
+not proved.
+
+### Scoreboard note (NS1003 §§37–42, 2026-09-07) — safety(`j`) is a termination problem, not an existence problem
+
+The smooth domain's own recursion is the **radix-`2^d` split**, not the squaring fold: `E_T(X) = ∏_{c<2^d}E_{V_c}(ζ^cX)`
+with `V_c = \{(t−c)/2^d : t ≡ c\}`, mass conserved *exactly* and every part fold-injective. Reading `e_j(T) = 0` in the
+`ℚ(ξ)`-basis `1,ζ,…,ζ^{2^d−1}` gives `2^d` equations one `d`-fold conductor down, and the **index lemma** — the pure
+term `e_j(V_c)` lands in `C_{jc\bmod 2^d}` — puts *every* index-`j` record in `C_0` as soon as `2^d \mid j`. That is the
+exact obstruction §41(d) named at depth `1`, gone at depth `\log_2 j`. The remaining `2^d−1` equations are a
+`ξ^{−1}`-twisted **Hankel** system whose **symbol is the record itself** (`S(ζ) = e_1(T)`, the other symbols its twists
+by the characters of `ℤ/2^d`), and every symbol is nonzero for a fold-injective set. So the system is **invertible**:
+`e_j(T) = 0` *determines* the parts' `e_{j−1}` rather than obstructing them. **The vanishing is transported, never
+destroyed** — which rules out, for the whole campaign, any proof of safety(`j`) by exhibiting an inconsistency at one
+level. What is left is a **descent with a monovariant**, and the mass is the only quantity the butterfly conserves. New
+kills this round: `j = 3` closed outright (§39, O026 §79 transfers verbatim); `e_4(T) = 0 ⟹ |T| ≤ 57`, `26` masses
+(§40); the split `(3,6)` (§41); and a primitive fold-injective zero of `e_4` of mass `≥ 4` meets **at least three of the
+four classes mod `4`** (§42). The keystone `(KS)` is now a single sentence: the `σ_3`-semilinear butterfly system must
+pin `N_V = e_1(V)\overline{e_1(V)}` for some part, whereupon `\mathrm{mean}_cσ_c(N_V) = |V|` collapses it. The prize is
+not proved.
+
+### Scoreboard note (NS1003 §§34–35 + THE_COMPLETE_CHAIN.md, 2026-09-07)
+
+`THE_COMPLETE_CHAIN.md` states the prize as **one parametric theorem with exactly two open hypotheses**: `(K1)`, O026
+§99 (Chebotarev moved to prime-power order), and `(K2)`, dissociativity of `μ_{n/M}` in `𝔽_p`. Everything else is proved
+here. New this round: a gap has four count-free forms (Wronskian / Prony / Hankel / two-block squeeze), and the squeeze
+shows **the safety keystone and block rigidity are the same equation** — `T` is one full fibre of `X^{k−g}G^*/G`. The
+extremal case is a full `μ_k`-coset in two lines. The elementary Prony rigidity closes at `L ≥ k−2g`; the mirror forces
+`L ≤ k−2g−1`: **the subgroup families saturate it by exactly one**, which is why the keystone is hard. The prize is not
+proved.
+
+### Scoreboard note (NS1003 §§32–33, 2026-09-07)
+
+Two faces of a record. **Archimedean** (§32): `Σ_{u∈(ℤ/n)^×}|σ_u(e_j)|^2 = \tfrac n2(R_j−R'_j)`, so O026 §99 is exactly
+`R_j > R'_j`; safety(`2`) follows in five lines at every conductor and settles precisely the ties the ramified ladder of
+§29 leaves. **Ramified** (§33): collinear locators make the blocks *equipotential sets* of `D(B,t) = Σ_s2^{v_2(s−t)}`.
+And the first branch folds — `s' ≥ 2` forces zero block sums, hence antipodal closure — so **(FB3) under (TIL) is exactly
+`s' ≠ 1`**, the mirror of the affine branch's `s ≠ 1`: both branches of block rigidity are now the one statement
+`ord_0 ρ̃ ≠ 1`. O026 §99 remains open at the middle coefficients `j ≈ k/2`. The prize is not proved.
+
+### Scoreboard note (NS1003 §31, 2026-09-07) — the answer point for all four rates
+
+The two-term line's certificate is a **subset sum of roots of unity** (`e_M(T) = ∓e_1(Ŷ)` for a `μ_M`-coset union), so
+every census is a distinct-subset-sums count, evaluated exactly by Lam–Leung as `3^{N/2}` (size-restricted:
+`Σ_{u≥d,u≡d(2)}C(h,u)2^{h−u}`). The attack at rung `8192` therefore needs no enumeration, and the answer point is
+closed form. At `n = 2^{20}`, `ε* = 2^{−128}`, `|𝔽| = r_BLS12-381`:
+
+| rate | last attacked rung | `a*` | `δ*` | Johnson |
+|---|---|---|---|---|
+| `1/2` | 8192 | 8193 | **0.4921865** | 0.2929 |
+| `1/4` | 8192 | 8193 | **0.7421865** | 0.5000 |
+| `1/8` | 8192 | 8193 | **0.8671865** | 0.6464 |
+| `1/16` | 4096 | 4097 | **0.9335928** | 0.7500 |
+
+The `1/2` row reproduces this scoreboard's answer point; the other three are new (the prize asks for all four rates).
+These are the **attack** side — they upper-bound `δ*`; equality needs the safety half. The chain now reads `(S)`
+(structure of the pierced family) `+ (C)` (count of distinct certificates), over `ℚ̄` and over `𝔽_p`; the named prime
+enters only through `(C𝔭)`. The prize is not proved.
+
+### Scoreboard note (NS1003 §§29–30, 2026-09-07)
+
+O026 §126(d)'s `(S1-rec)` needed an **upper bound on the defect**; NS1003 §30 proves it. A gap of length `L` in
+`E_T = ∏(1+ζ^sX)` forces `L` consecutive non-submasks of `|T|` (NS1002 §28(b) + Lucas), so `L ≤ maxrun(|T|)`, and the
+base-`M` recursion gives **defect + gap ≤ period − 1** (`q + L ≤ M − 1` for `|T|/M` a Mersenne number), sharp with
+exactly the extremal families §27(c) measured. At the prize's rung `a = 8193` this forces the period up to `2^{14}` and
+the defect down to `≤ 8191`. **So `(O2ℤ)` now has one of its three pieces proved**; the other two are O026 §99
+(non-lacunarity) and (TOE). NS1003 §29 supplies the tool — the `𝔭`-adic Newton polygon of a record is the `2`-adic
+distance profile of `T` — and also a negative result to respect: the reduction mod `2` of a record is strictly weaker
+than the record, so §99 cannot be proved by a mod-`2` argument. Block rigidity is unchanged: affine branch proved
+(NS1002 §24), first branch (FB3) open. The prize is not proved.
+
 ## 5. Non-blocking verification backlog ([D] → [T] chores)
 
 SAFETY §8 remaining after the S035 sweep: items 2–4 (**discharged S039** — `Ψ_j` canonical =
