@@ -3933,3 +3933,35 @@ later in reading order and two days earlier in time: a locus conjecture read off
 smallest cases. Depth-at-most-2 itself is untouched, every value lying in `[2h, 5h/2−6]`.
 
 `--lint`: 0 problems; closed 55 → 56.
+
+## Batch 62 — NS1003 §§58–65: bounded depth, and the named prime as an ideal
+
+**Span** `d0417d2` → `e9dc2aa` (12 commits, 8 substantive notes).
+Cursor `99014d6` → `e9dc2aa`; **130/258 processed — halfway** — 128 remaining.
+
+**§58 is the result that changed the safety half's shape.** `M(h) = min(h/2 + 2M(h/2),
+5h/2 − 6)` with `M(4) = 2`, so from `h = 64` on it is `5h/2 − 6` — divisible by 4 and
+not by 8. **The depth saturates at 2**, and §57's reading of unbounded depth is refuted
+by it. `M = 2, 8, 24, 64, 154, 314, 634, 1274` at `h = 4…512`. From here the target
+stops being "search for a vanishing record" and becomes "prove this recurrence": a
+uniform valuation bound proves safety outright.
+
+**§59 identifies the named-prime object.** The count is not a generic covolume-`p`
+sublattice — the determinant forces a half-system of roots of unity, so the lattice is
+**exactly the prime ideal `(p, ζ−g)`** of `ℤ[ζ_{2h}]`. The deployed prime has 2-adicity
+32, so the conductor divides `p−1`, `p` splits completely, and the Galois group permutes
+the primes simply transitively. That identification is what makes the certified-radius
+route possible at all.
+
+**§63–64 replace a census with linear algebra, for the first time in the campaign.**
+Mod 4 the flip ladder is linear, so the depth-2 sections are the *kernel* of an
+`𝔽_2`-linear map — codimension `h/8 + 2` for the rigid family — and §64 shows the
+**shallow term alone** carries every kernel law, proving two of them by parity of
+periods in `𝔽_2[ℤ/h]`.
+
+**Boundary note.** This batch reaches `1239913`/`c4df75b`, the 2026-09-08 literature
+review and its nine corpus entries — the newest commits the corpus had *already*
+cited. From here down, the backfill runs into territory the previous sweep sampled
+rather than swept, so absence below this point means unsearched, not absent.
+
+`--lint`: 0 problems.

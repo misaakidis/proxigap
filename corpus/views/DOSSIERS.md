@@ -89,13 +89,14 @@
 - **of** ['p', 'n'] → a count of nonzero ternary vectors of weight <= n/4 in the prime ideal — the arithmetic accidents at p
 - **NOT** a probability or a density; it is an integer for a NAMED prime
 - definition: `WORKING` at `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
-- **10 live · 3 closed · 10 step(s) · 0 bridge(s) · 0 review(s) · 2 question(s)**
+- **11 live · 3 closed · 10 step(s) · 0 bridge(s) · 0 review(s) · 2 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.lattice.bls12_381_condition | BLS12-381 is safe at (256, 1/2) iff its ideal admits at most three ternary accidents: it clears by 0.23 bits at N_0 = 3 and fails at 4. This is what a kernel certificate should target. | DERIV | LIVE | NOTE |
+| K.lattice.the_named_prime_count_is_an_ideal_lattice | The named-prime count is not a generic covolume-p sublattice but an IDEAL lattice: the determinant forces the coefficients to be a half-system of roots of unity, so the lattice is exactly the prime ideal (p, zeta - g) of Z[zeta_2h]. Since the conductor divides p - 1 -- the deployed prime has 2-adicity 32 -- p splits completely and the Galois group permutes the primes simply transitively. | PROVED | LIVE | COMMIT |
 | K.method.the_2_26_5_figure_outlived_its_basis | The note that corrected the dirt demand to N_0 <= 6 records, in the same paragraph, that THREE EARLIER ROUNDS STILL CARRY the superseded 2^26.5. A 24-bit correction was published and three documents resting on the old figure were left standing. | PROVED | LIVE | NOTE |
 | M.budget | Q >= E + (n/2)H(delta) - (1/2)log2(pi n delta(1-delta)) + log2(1 + N_0(p)) | PROVED | LIVE | NOTE |
 | M.census_factorization | census <= (1 + N_0(p)) * (a pure domain quantity) | PROVED | LIVE | COMMIT |
@@ -1764,7 +1765,7 @@
 
 - **of** ['T', 'j'] → a ring element of Z[zeta_n]; its vanishing defines the family
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **184 live · 6 closed · 160 step(s) · 0 bridge(s) · 19 review(s) · 3 question(s)**
+- **185 live · 6 closed · 160 step(s) · 0 bridge(s) · 19 review(s) · 3 question(s)**
 
 **Live**
 
@@ -1829,6 +1830,7 @@
 | M.escape_digit_law | in Z[x]/(x^h + 1) with w = x - 1:  e_3(T) = sum_k a_k w^k has v_pi = min_k (k + h * v_2(a_k));   w^h = 2(1 + w^{h/2}) mod 4;   a_k = m_k + 2 m_{k+h} | PROVED | LIVE | NOTE |
 | M.even_split_law | v(e_1(S)) = 1   =>   v(e3bar(S)) <= h-5,   i.e. odd-odd matching depth m <= n-3  (max 1, 5, 13 at n = 4, 8, 16) | MEASURED | LIVE | NOTE |
 | M.every_transversal_is_rigid | v(e_r(U)) = M - 2^{v_2 r} for 0 &lt; r &lt; M, and v(e_0) = v(e_M) = 0, for EVERY lift pattern | PROVED | LIVE | NOTE |
+| M.exact_growth_law_depth_saturates | M(h) = min( h/2 + 2 M(h/2),  5h/2 - 6 ),  M(4) = 2;  so M(h) = 5h/2 - 6 for h &gt;= 64 | MEASURED | LIVE | COMMIT |
 | M.exchange_rule | (y + 2^m t)^2 = y^2 + 2^{m+1} y t + ...   -- squaring gains EXACTLY ONE DIGIT, and everything below it is the Frobenius image of phase | DERIV | LIVE | NOTE |
 | M.five_five_relation | a*conj(b) = y^k,   k = sum(A) - sum(B) - 2,   a = e_1(A), b = e_1(B) | PROVED | LIVE | NOTE |
 | M.five_set_identity | A_{F\x} - x*B_{F\x} = B_F  for any five points F and x in F  (A, B = even/odd parts of the locator; B_F = Y^2 + e_2(F) Y + e_4(F)) | PROVED | LIVE | NOTE |
@@ -2356,7 +2358,7 @@
 - **NOT** NOT the rung and NOT the valuation of e_1 -- d* is a depth of the TARGET, measured from the conductor, and lifts DOUBLE it
 - definition: `WORKING` at `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 - kin: O.kill_target, O.stratum
-- **23 live · 1 closed · 17 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **25 live · 1 closed · 17 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -2364,6 +2366,8 @@
 |---|---|---|---|---|
 | K.coding.born_bound_not_inherited_along_padding | The born bound is not inherited along the padding edge, only re-established there: paddings equal the half's escape depth on the h <= 32 census but not at 64, where (3,1) and (4,10) occur. | MEASURED | LIVE | NOTE |
 | K.coding.deep_branch_is_polynomial | The deep branch is polynomial in the conductor, so it was enumerated COMPLETELY: 2016 members at h = 64 and 16,320 at h = 128, of which 12,288 are mixed and every one has d* <= 5 with spectrum {0,1,3,4,5}. | MEASURED | LIVE | NOTE |
+| K.combinatorics.the_depth_two_sections_form_a_linear_subspace | Modulo 4 the flip ladder is linear, so whenever the ground is divisible by 4 the sections whose record is too form the KERNEL of an F_2-linear map -- a subspace of codimension h/8 + 2 for the rigid family. Depth 2 at conductor 64 occurs only over antipodal-coset folds, and the kernel laws are carried entirely by the shallow term of the ground-state twist. | PROVED | LIVE | COMMIT |
+| K.padic.the_depth_saturates_at_two | For the worst family at the middle layer the maximal valuation obeys M(h) = min(h/2 + 2M(h/2), 5h/2 - 6), so from conductor 64 on it is 5h/2 - 6 -- divisible by 4 and not by 8. The depth therefore SATURATES at 2, and the earlier reading of unbounded depth is refuted. | MEASURED | LIVE | COMMIT |
 | M.born_bound_deep | d* <= 5 on every mixed deep member;  d* <= 1 with one odd circle;  spectrum {0,1,3,4,5}  (2 is impossible by the shape of V_6) | PROVED | LIVE | NOTE |
 | M.born_bound_measured | d* <= 5 on every mixed-parity (non-lift) member | MEASURED | LIVE | NOTE |
 | M.cascade_collapse | v(G_k) = 2^{v_2(Delta)} * (2^{v_2(k)} - 1) | THM | LIVE | NOTE |
@@ -3565,7 +3569,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 - **NOT** NOT a subset of mu_{2h}: a section is a set-theoretic section of mu_{2h} -> mu_h, so 2^{h-2} distinct sections share one class set and the ground is only one of them; NOT the accident count O.harith despite the name wall; NOT the error support O.T
 - definition: `FORMAL` at `ae83d30a` notes/PRIZE_PROOF_NS1003_20260907.md
 - kin: O.e_j, O.domain, O.safety
-- **28 live · 2 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **29 live · 2 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -3588,6 +3592,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | M.corner_is_a_subgroup_containment | h \\| d(j+1)  &lt;=&gt;  v_2(d) + v_2(j+1) &gt;= k  &lt;=&gt;  {0,d} contained in Lambda_{v_2(j+1)} | PROVED | LIVE | NOTE |
 | M.corner_valuation_splits_into_three | v(e_j(V_d)) = (2^{min(k, a+b)} - 2^a) + 2^a + min_{0 &lt;= n &lt; 2^b} ( n . 2^a + f(2^b - 1 - n) ),  a = v_2 d, b = v_2(j+1) | PROVED | LIVE | NOTE |
 | M.depth_theorem_term_valuations | e_j(V_d) = sum_{r &lt;= j} 1_{&lt;r&gt;} [j+1-r]_{zeta^d} mod 2,   val(r) = [r&gt;0](h - 2^{v_2 r}) + 2^{v_2 d}(2^{v_2(j+1-r)} - 1) | PROVED | LIVE | COMMIT |
+| M.exact_growth_law_depth_saturates | M(h) = min( h/2 + 2 M(h/2),  5h/2 - 6 ),  M(4) = 2;  so M(h) = 5h/2 - 6 for h &gt;= 64 | MEASURED | LIVE | COMMIT |
 | M.flip_is_a_blaschke_factor | E_{T'}(X) = E_T(X) (1 - zeta^s X)/(1 + zeta^s X),  i.e.  e_j(T') = e_j(T) - 2 zeta^s e_{j-1}(T minus s);  sum_s e_j(T^{(s)}) = (n - 2j) e_j(T) | PROVED | LIVE | COMMIT |
 | M.fold_factorisation_of_a_deep_wall | E_{V_d} = E^{(q)}_{V'_{d'}} . prod_{c=1}^{2^a - 1} P^{(q)}_{h/2^a}(zeta^c X),   a = v_2(d), d' = d/2^a | PROVED | LIVE | COMMIT |
 | M.fold_forgets_the_section | E_T(X) E_T(-X) = (1 - X^{2h}) / ((1 - X^2)(1 - zeta^{2d} X^2)),  and  e_j(T)^2 = (-1)^j ([j+1]_{zeta^{2d}} - 2 Q_j(T)) | PROVED | LIVE | NOTE |
@@ -3864,7 +3869,7 @@ e_3 expands EXACTLY as an alternating (-2)-adic series in the spin word, of degr
 
 the Hadamard butterfly is rank 1 mod 2 so there is no QFT here; the one surviving butterfly is unitriangular, M = [[1,0],[1,1]], and M^{tensor kappa} is the Mobius / ANF transform -- the campaign's own filtration, its Pascal-Lucas machinery and its up-set parities are this one transform
 
-- **5 live · 0 closed · 6 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **6 live · 0 closed · 6 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -3873,6 +3878,7 @@ the Hadamard butterfly is rank 1 mod 2 so there is no QFT here; the one survivin
 | K.coding.even_split_is_a_last_octave_statement | The even-split law is not a bounded-depth statement: at high mass the digit system alone forces it one octave before the top, and at masses 6 and 10 it does not -- the survivors there are exactly the maximally clustered class vectors. | MEASURED | LIVE | NOTE |
 | K.coding.even_split_law_survived_its_own_falsifier | The even-split law was probed rather than promoted: a targeted search over exactly what it forbids found 0 of 1,428,051 shadows at h = 32 against about 6,219 expected at the control rate, and 0 of 880,235 at h = 64 against about 977. | MEASURED | LIVE | NOTE |
 | K.combinatorics.one_transform_not_several | The corpus's ruler, its Pascal-Lucas machinery, the rung equations read as up-set parities, and 'every readout is the unitriangular binomial transform' are ONE transform, and it is the Boolean one -- there is no QFT in characteristic two to be had. | PROVED | LIVE | NOTE |
+| K.combinatorics.the_depth_two_sections_form_a_linear_subspace | Modulo 4 the flip ladder is linear, so whenever the ground is divisible by 4 the sections whose record is too form the KERNEL of an F_2-linear map -- a subspace of codimension h/8 + 2 for the rigid family. Depth 2 at conductor 64 occurs only over antipodal-coset folds, and the kernel laws are carried entirely by the shallow term of the ground-state twist. | PROVED | LIVE | COMMIT |
 | K.combinatorics.the_minors_are_rectangular_schur_functions | The minor condition's minors are rectangular Schur functions at the roots of unity -- the minors of the 2^k-point DFT with pair-free rows and two-interval columns. Lascoux's expansion IS the 2-adic ladder, rung 0 is the Weyl dimension mod 2, and the depth programme is the Taylor expansion of the minor in the top-bit signs. | PROVED | LIVE | COMMIT |
 | K.padic.depth_two_for_all_sections_is_one_affine_condition | Modulo 8 the band record of a section is a quadratic Walsh polynomial in the flips, and in tie-free coordinates pairs and triples are invisible while singles enter only through half-bits. So depth at most 2 for EVERY section is the single affine condition gamma not in the span of the singles -- verified at conductor 1024, where it holds for all 2^510 sections. | PROVED | LIVE | COMMIT |
 
@@ -5157,7 +5163,7 @@ where an IOP becomes an argument: BCS, state restoration, round-by-round error. 
 
 pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is also the q-adic tree
 
-- **29 live · 2 closed · 18 step(s) · 1 bridge(s) · 6 review(s) · 0 question(s)**
+- **30 live · 2 closed · 18 step(s) · 1 bridge(s) · 6 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5189,6 +5195,7 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 | K.lattice.cleanness_is_single_level | Cleanness is a single-level problem: the weight floor strengthens as the tower descends, so fold once and the prime stops mattering. Only the top level n_t = 256 is open. | PROVED | LIVE | NOTE |
 | K.padic.depth_two_walls_are_closed_for_every_section | A wall of depth a folds up to the odd wall d/2^a one level down times spectator half-circles. For v_2(d) = 2 the ground dominates every flip term, so every section has v(e_{h/2-1}(T)) = 3h/2 - 4 exactly; and the first rung at the middle layer is solvable only when 16 divides d, confining the open case there to one sixteenth of the wall pairs. | PROVED | LIVE | COMMIT |
 | K.padic.flip_ladder_and_tower_ladder_are_one_identity | One product identity underlies both ladders, differing only in the cost of a choice: c = 2 on the signs is a section flip and costs one octave, c = 1+i on the antipodal pairs is a radix-2 tower step and costs half an octave. That is why a flip and a fold are commensurable, and it gives an exact product form for the record polynomial. | PROVED | LIVE | COMMIT |
+| K.padic.the_depth_saturates_at_two | For the worst family at the middle layer the maximal valuation obeys M(h) = min(h/2 + 2M(h/2), 5h/2 - 6), so from conductor 64 on it is 5h/2 - 6 -- divisible by 4 and not by 8. The depth therefore SATURATES at 2, and the earlier reading of unbounded depth is refuted. | MEASURED | LIVE | COMMIT |
 | K.padic.the_fifth_fold_is_a_crossing_not_a_period | The band of a wall pair depends only on v_2(d) and is 1 + 2 v_2(d) to depth 4. Two speeds run inside it -- the trunk advances two digits per fold, the residual one from the different floor -- so they cross at depth 5, which is why the certificate stops at the fifth fold: a crossing, not a period. The prize family is four folds above an odd horizon, the deepest safe tree. | MEASURED | LIVE | COMMIT |
 | K.padic.the_open_ground_state_statements_are_self_similar | The Z[zeta_8]-component of the middle record is an exact weighted composition sum over the 16 signed 4-sets of 8th roots of unity, and its lowest-weight layer alone carries the invariant for every section. That layer is an exact unit-combination of four slices of the same two-point family one conductor-step down, so the open ground-state statements are self-similar across conductors. | PROVED | LIVE | COMMIT |
 | K.padic.two_dual_trees_under_the_kummer_pairing | The campaign has two ultrametric trees, not one: the position tree whose balls are the cosets of 2^a Z/2h, and the value tree whose balls are the rungs e_j(T) mod 2^{t+1}. They are dual under the Kummer pairing -- roots of unity act on positions, the Galois group on values -- and the atom is a horofunction with the horoball rule as its triangle law. | PROVED | LIVE | COMMIT |
@@ -5261,7 +5268,7 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 
 in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts on the degree as well as the domain
 
-- **13 live · 1 closed · 21 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
+- **14 live · 1 closed · 21 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5279,6 +5286,7 @@ in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts o
 | K.cyclotomic.the_ground_state_law_is_not_a_two_adic_accident | The ground-state law and the Frobenius tower hold at EVERY prime, not just at 2, in two lines from the q-binomial theorem. So the campaign's difficulty is not that these laws are 2-adic accidents; measured, the law also holds for every full section, strengthening an earlier inequality to an equality. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.the_ntt_friendly_primes_lose_the_whole_fold_tower | Over a finite field the transform's zero set is closed under multiplication by p, and a gap closes every shell with 2^{s+e(p)} at most the gap, sharply, where e(p) is the level at which the powers of p contain the full principal congruence subgroup. e(p) is maximal exactly for p congruent to 1, -1 or n/2 - 1 mod n -- the NTT- and circle-friendly primes -- where no shell closes at any rung. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.wall_record_factors_along_the_tower | Sorting the circle by the 2-adic level of each class factors a wall record polynomial into one transversal per level. Exactly one level is deficient, i = v_2(d), and the removed class 0 never appears at any level -- it is the bottom of the tower, which is why the tower has k levels and not k+1. | PROVED | LIVE | NOTE |
+| K.lattice.the_named_prime_count_is_an_ideal_lattice | The named-prime count is not a generic covolume-p sublattice but an IDEAL lattice: the determinant forces the coefficients to be a half-system of roots of unity, so the lattice is exactly the prime ideal (p, zeta - g) of Z[zeta_2h]. Since the conductor divides p - 1 -- the deployed prime has 2-adicity 32 -- p splits completely and the Galois group permutes the primes simply transitively. | PROVED | LIVE | COMMIT |
 | K.padic.the_domain_is_invisible_for_three_quarters_of_an_octave | Every non-constant coefficient of the domain's generating function sits at valuation h - 2^{v_2 t} &gt;= 3h/4, so to three quarters of an octave the domain is invisible and the record of a wall set equals the record of its NEGATIVE -- a complete homogeneous polynomial at the wall roots alone. The depth-0 rung of every census is the parity of that polynomial. | PROVED | LIVE | COMMIT |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
@@ -6113,7 +6121,7 @@ bounding how much mass a signed sum can put on one value; safety read as anticon
 
 C(m,j) is odd exactly when bits(j) are a submask of bits(m)
 
-- **21 live · 0 closed · 10 step(s) · 0 bridge(s) · 5 review(s) · 0 question(s)**
+- **22 live · 0 closed · 10 step(s) · 0 bridge(s) · 5 review(s) · 0 question(s)**
 
 **Live**
 
@@ -6127,6 +6135,7 @@ C(m,j) is odd exactly when bits(j) are a submask of bits(m)
 | K.coding.the_row_rung_closes_the_interval_profile_families | A set with the 2-adic difference profile of an interval is full-spark, with exact valuations. Every full section and every odd-step arithmetic-progression fold has that profile, so the safety condition and the minor condition close at mass 128 and on the AP-fold family at every 2-power conductor. Interval profile, 2-adically balanced fold and complement-balanced are the same condition. | PROVED | LIVE | COMMIT |
 | K.combinatorics.one_transform_not_several | The corpus's ruler, its Pascal-Lucas machinery, the rung equations read as up-set parities, and 'every readout is the unitriangular binomial transform' are ONE transform, and it is the Boolean one -- there is no QFT in characteristic two to be had. | PROVED | LIVE | NOTE |
 | K.combinatorics.safety_is_a_balance_condition | A record is a sum of C(n,j) roots of unity of 2-power order, so it vanishes exactly when its terms pair off as {w, -w} -- i.e. when the subset-sum counts are h-balanced. Ring, valuation and rungs drop out of the statement, and section 28's Lucas criterion becomes a corollary. | PROVED | LIVE | COMMIT |
+| K.combinatorics.the_depth_two_sections_form_a_linear_subspace | Modulo 4 the flip ladder is linear, so whenever the ground is divisible by 4 the sections whose record is too form the KERNEL of an F_2-linear map -- a subspace of codimension h/8 + 2 for the rigid family. Depth 2 at conductor 64 occurs only over antipodal-coset folds, and the kernel laws are carried entirely by the shallow term of the ground-state twist. | PROVED | LIVE | COMMIT |
 | K.combinatorics.the_minors_are_rectangular_schur_functions | The minor condition's minors are rectangular Schur functions at the roots of unity -- the minors of the 2^k-point DFT with pair-free rows and two-interval columns. Lascoux's expansion IS the 2-adic ladder, rung 0 is the Weyl dimension mod 2, and the depth programme is the Taylor expansion of the minor in the top-bit signs. | PROVED | LIVE | COMMIT |
 | K.combinatorics.the_rank_law_and_the_two_structural_conditions | The k-flip records mod 2 span F_2-subspaces of dimension h/8 + 2, 3h/8 + 3, then saturating near 2h/3, independently of the wall pair. Each rung is crystalline shape plus affine content, and the rungs accumulate a fixed fraction of h, so the general structural condition for safety is (R) the rank law, provable mod 2, plus (T) transversality at the exhausting rung. | MEASURED | LIVE | COMMIT |
 | K.combinatorics.the_tie_wall_recurs_in_every_coordinate_system | The decimation merge with the row rung one level down is exact wherever it decides -- 1358 windows, no mismatch -- but it decides only 62.5 percent of windows at h = 8 falling to 33.6 percent at h = 128. The undecided cases are structural ties, and this is the THIRD independent instance of the same wall in a third coordinate system. | MEASURED | LIVE | COMMIT |
@@ -6978,7 +6987,7 @@ epsilon = w^{h/2} makes the Boolean ring an EXACT complex (epsilon^2 = 0, ker = 
 
 each finer mod-2^k ledger's invariance analysis is the same two-digit problem one layer up, so the ledgers are self-similar and the invariant sought is the tower's LIMIT rather than any one layer's functional
 
-- **7 live · 0 closed · 0 step(s) · 3 bridge(s) · 0 review(s) · 0 question(s)**
+- **8 live · 0 closed · 0 step(s) · 3 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -6989,6 +6998,7 @@ each finer mod-2^k ledger's invariance analysis is the same two-digit problem on
 | K.cyclotomic.the_ground_state_law_is_not_a_two_adic_accident | The ground-state law and the Frobenius tower hold at EVERY prime, not just at 2, in two lines from the q-binomial theorem. So the campaign's difficulty is not that these laws are 2-adic accidents; measured, the law also holds for every full section, strengthening an earlier inequality to an equality. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.wall_record_factors_along_the_tower | Sorting the circle by the 2-adic level of each class factors a wall record polynomial into one transversal per level. Exactly one level is deficient, i = v_2(d), and the removed class 0 never appears at any level -- it is the bottom of the tower, which is why the tower has k levels and not k+1. | PROVED | LIVE | NOTE |
 | K.padic.flip_ladder_and_tower_ladder_are_one_identity | One product identity underlies both ladders, differing only in the cost of a choice: c = 2 on the signs is a section flip and costs one octave, c = 1+i on the antipodal pairs is a radix-2 tower step and costs half an octave. That is why a flip and a fold are commensurable, and it gives an exact product form for the record polynomial. | PROVED | LIVE | COMMIT |
+| K.padic.the_depth_saturates_at_two | For the worst family at the middle layer the maximal valuation obeys M(h) = min(h/2 + 2M(h/2), 5h/2 - 6), so from conductor 64 on it is 5h/2 - 6 -- divisible by 4 and not by 8. The depth therefore SATURATES at 2, and the earlier reading of unbounded depth is refuted. | MEASURED | LIVE | COMMIT |
 | K.padic.the_fifth_fold_is_a_crossing_not_a_period | The band of a wall pair depends only on v_2(d) and is 1 + 2 v_2(d) to depth 4. Two speeds run inside it -- the trunk advances two digits per fold, the residual one from the different floor -- so they cross at depth 5, which is why the certificate stops at the fifth fold: a crossing, not a period. The prize family is four folds above an odd horizon, the deepest safe tree. | MEASURED | LIVE | COMMIT |
 | K.padic.the_open_ground_state_statements_are_self_similar | The Z[zeta_8]-component of the middle record is an exact weighted composition sum over the 16 signed 4-sets of 8th roots of unity, and its lowest-weight layer alone carries the invariant for every section. That layer is an exact unit-combination of four slices of the same two-point family one conductor-step down, so the open ground-state statements are self-similar across conductors. | PROVED | LIVE | COMMIT |
 

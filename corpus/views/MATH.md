@@ -2095,6 +2095,17 @@ exact completeness FAILS on 248 of 544 states, on both strata -- the sufficient 
 - verified: [M] 248/544, measured on both strata
 - `c426586` SAFETY.md
 
+### `M.exact_growth_law_depth_saturates`
+
+```
+M(h) = min( h/2 + 2 M(h/2),  5h/2 - 6 ),  M(4) = 2;  so M(h) = 5h/2 - 6 for h &gt;= 64
+```
+- RECURRENCE, MEASURED
+- holds when: M(h) is the maximal record valuation of the worst family -- the rigid fold [0,h) minus {0, h/2} at the middle layer. Derived by splitting the record along Z[zeta] = Z[xi] + zeta Z[xi] and using the self-similarity T_h = 2 T_{h/2} union (2[0,h/2)+1). Since 5h/2 - 6 is congruent to 0 mod 4 and not mod 8, the DEPTH saturates at 2.
+- regimes: G.smooth
+- verified: Measured exactly: the odd half sits at h + 2^{v_2(j+1)+1} - 6 for every odd layer at h = 8 to 64, and the even half at h/2 + 2 M(h/2). The sequence is M = 2, 8, 24, 64, 154, 314, 634, 1274 at h = 4 to 512. Section 57's earlier reading of unbounded depth is refuted by it.
+- `e9dc2aa4` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.exc_bound`
 
 ```

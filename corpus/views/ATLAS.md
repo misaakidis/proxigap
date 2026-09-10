@@ -69,6 +69,7 @@
 | K.coding.T4_holds_for_almost_every_prime | T4 for the dyadic pencil holds at every admissible prime outside an explicit set of at most 2^182.5 primes, a density of 2^-58. | PROVED | TERMINAL |
 | K.lattice.N0_at_most_524 | The per-prime dirt count satisfies N_0(p) <= 524 at every admissible prime. | DERIV | REFUTED |
 | K.lattice.bls12_381_condition | BLS12-381 is safe at (256, 1/2) iff its ideal admits at most three ternary accidents: it clears by 0.23 bits at N_0 = 3 and fails at 4. This is what a kernel certificate should target. | DERIV | LIVE |
+| K.lattice.the_named_prime_count_is_an_ideal_lattice | The named-prime count is not a generic covolume-p sublattice but an IDEAL lattice: the determinant forces the coefficients to be a half-system of roots of unity, so the lattice is exactly the prime ideal (p, zeta - g) of Z[zeta_2h]. Since the conductor divides p - 1 -- the deployed prime has 2-adicity 32 -- p splits completely and the Galois group permutes the primes simply transitively. | PROVED | LIVE |
 | K.method.the_2_26_5_figure_outlived_its_basis | The note that corrected the dirt demand to N_0 <= 6 records, in the same paragraph, that THREE EARLIER ROUNDS STILL CARRY the superseded 2^26.5. A 24-bit correction was published and three documents resting on the old figure were left standing. | PROVED | LIVE |
 
 ## `O.Psi` — the operator Psi -- one object, four names
@@ -987,6 +988,7 @@
 | M.escape_digit_law | in Z[x]/(x^h + 1) with w = x - 1:  e_3(T) = sum_k a_k w^k has v_pi = min_k (k + h * v_2(a_k));   w^h = 2(1 + w^{h/2}) mod 4;   a_k = m_k + 2 m_{k+h} | PROVED | LIVE |
 | M.even_split_law | v(e_1(S)) = 1   =>   v(e3bar(S)) <= h-5,   i.e. odd-odd matching depth m <= n-3  (max 1, 5, 13 at n = 4, 8, 16) | MEASURED | LIVE |
 | M.every_transversal_is_rigid | v(e_r(U)) = M - 2^{v_2 r} for 0 &lt; r &lt; M, and v(e_0) = v(e_M) = 0, for EVERY lift pattern | PROVED | LIVE |
+| M.exact_growth_law_depth_saturates | M(h) = min( h/2 + 2 M(h/2),  5h/2 - 6 ),  M(4) = 2;  so M(h) = 5h/2 - 6 for h &gt;= 64 | MEASURED | LIVE |
 | M.exchange_rule | (y + 2^m t)^2 = y^2 + 2^{m+1} y t + ...   -- squaring gains EXACTLY ONE DIGIT, and everything below it is the Frobenius image of phase | DERIV | LIVE |
 | M.five_five_relation | a*conj(b) = y^k,   k = sum(A) - sum(B) - 2,   a = e_1(A), b = e_1(B) | PROVED | LIVE |
 | M.five_set_identity | A_{F\x} - x*B_{F\x} = B_F  for any five points F and x in F  (A, B = even/odd parts of the locator; B_F = Y^2 + e_2(F) Y + e_4(F)) | PROVED | LIVE |
@@ -1265,6 +1267,8 @@
 |---|---|---|---|
 | K.coding.born_bound_not_inherited_along_padding | The born bound is not inherited along the padding edge, only re-established there: paddings equal the half's escape depth on the h <= 32 census but not at 64, where (3,1) and (4,10) occur. | MEASURED | LIVE |
 | K.coding.deep_branch_is_polynomial | The deep branch is polynomial in the conductor, so it was enumerated COMPLETELY: 2016 members at h = 64 and 16,320 at h = 128, of which 12,288 are mixed and every one has d* <= 5 with spectrum {0,1,3,4,5}. | MEASURED | LIVE |
+| K.combinatorics.the_depth_two_sections_form_a_linear_subspace | Modulo 4 the flip ladder is linear, so whenever the ground is divisible by 4 the sections whose record is too form the KERNEL of an F_2-linear map -- a subspace of codimension h/8 + 2 for the rigid family. Depth 2 at conductor 64 occurs only over antipodal-coset folds, and the kernel laws are carried entirely by the shallow term of the ground-state twist. | PROVED | LIVE |
+| K.padic.the_depth_saturates_at_two | For the worst family at the middle layer the maximal valuation obeys M(h) = min(h/2 + 2M(h/2), 5h/2 - 6), so from conductor 64 on it is 5h/2 - 6 -- divisible by 4 and not by 8. The depth therefore SATURATES at 2, and the earlier reading of unbounded depth is refuted. | MEASURED | LIVE |
 | K.padic.two_depth_conjectures_died_one_after_the_other | Two successive conjectures about where depth 2 can occur were each refuted by exact computation within a section of being stated: the first by two-point folds with 16 dividing the difference, at the middle layer only; the corrected second by four-point folds of one shape reaching depth 2 on a layer two below the middle. The depth-at-most-2 statement itself stands. | MEASURED | REFUTED |
 
 ## `O.family` — the family F_j
@@ -1845,6 +1849,7 @@
 | M.corner_is_a_subgroup_containment | h \\| d(j+1)  &lt;=&gt;  v_2(d) + v_2(j+1) &gt;= k  &lt;=&gt;  {0,d} contained in Lambda_{v_2(j+1)} | PROVED | LIVE |
 | M.corner_valuation_splits_into_three | v(e_j(V_d)) = (2^{min(k, a+b)} - 2^a) + 2^a + min_{0 &lt;= n &lt; 2^b} ( n . 2^a + f(2^b - 1 - n) ),  a = v_2 d, b = v_2(j+1) | PROVED | LIVE |
 | M.depth_theorem_term_valuations | e_j(V_d) = sum_{r &lt;= j} 1_{&lt;r&gt;} [j+1-r]_{zeta^d} mod 2,   val(r) = [r&gt;0](h - 2^{v_2 r}) + 2^{v_2 d}(2^{v_2(j+1-r)} - 1) | PROVED | LIVE |
+| M.exact_growth_law_depth_saturates | M(h) = min( h/2 + 2 M(h/2),  5h/2 - 6 ),  M(4) = 2;  so M(h) = 5h/2 - 6 for h &gt;= 64 | MEASURED | LIVE |
 | M.flip_is_a_blaschke_factor | E_{T'}(X) = E_T(X) (1 - zeta^s X)/(1 + zeta^s X),  i.e.  e_j(T') = e_j(T) - 2 zeta^s e_{j-1}(T minus s);  sum_s e_j(T^{(s)}) = (n - 2j) e_j(T) | PROVED | LIVE |
 | M.fold_factorisation_of_a_deep_wall | E_{V_d} = E^{(q)}_{V'_{d'}} . prod_{c=1}^{2^a - 1} P^{(q)}_{h/2^a}(zeta^c X),   a = v_2(d), d' = d/2^a | PROVED | LIVE |
 | M.fold_forgets_the_section | E_T(X) E_T(-X) = (1 - X^{2h}) / ((1 - X^2)(1 - zeta^{2d} X^2)),  and  e_j(T)^2 = (-1)^j ([j+1]_{zeta^{2d}} - 2 Q_j(T)) | PROVED | LIVE |

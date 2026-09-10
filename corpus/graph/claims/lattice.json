@@ -735,6 +735,34 @@
   "status": "PROVED",
   "verified_how": "Exact enumeration, 18 899 s, returning NONE at radius 14 on I = [0,83); the odd-complement family (3^83 - 1)/4 computed exactly; coverage exhaustive at z = 46, 48. Harness experiments/ns1003ao_plotkin_closure.py with --certify 14 83. A later run at dimension 84 and radius 13.5 (24 918 s) widens the margin to 2^127.55."
  },
+ "K.lattice.the_named_prime_count_is_an_ideal_lattice": {
+  "concepts": [
+   "C.frobenius"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.N_0",
+  "payoff": "Converts a generic lattice-counting problem into a question about one prime ideal of a cyclotomic field, which is why an effective radius certificate on 82 coordinates could then bound it.",
+  "provenance": [
+   {
+    "commit": "de8afa94",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The named-prime count is not a generic covolume-p sublattice but an IDEAL lattice: the determinant forces the coefficients to be a half-system of roots of unity, so the lattice is exactly the prime ideal (p, zeta - g) of Z[zeta_2h]. Since the conductor divides p - 1 -- the deployed prime has 2-adicity 32 -- p splits completely and the Galois group permutes the primes simply transitively.",
+  "states": "M.product_formula_ties_2adic_content_to_archimedean_size",
+  "status": "PROVED",
+  "verified_how": "Proved: the determinant condition forces the half-system, the coordinate map carries the ternary box onto itself, and the lattice is identified with the prime ideal of norm p. The identification is what makes the Galois-transitivity argument and the certified-radius route available at all."
+ },
  "K.lattice.the_sis_regime_is_inverted": {
   "concepts": [
    "C.certify_absence"

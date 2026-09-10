@@ -408,6 +408,39 @@
   "status": "MEASURED",
   "verified_how": "[M]; and the same test at j = 5 shows the window tracks the carry-state count rather than the sieve"
  },
+ "K.combinatorics.the_depth_two_sections_form_a_linear_subspace": {
+  "concepts": [
+   "C.anf_transform",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.escape_depth",
+  "payoff": "Linearity mod 4 is what makes every section decidable at once rather than one at a time -- the first time the campaign replaced a census over sections by linear algebra.",
+  "provenance": [
+   {
+    "commit": "0d1cdc17",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "commit": "e028005d",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Modulo 4 the flip ladder is linear, so whenever the ground is divisible by 4 the sections whose record is too form the KERNEL of an F_2-linear map -- a subspace of codimension h/8 + 2 for the rigid family. Depth 2 at conductor 64 occurs only over antipodal-coset folds, and the kernel laws are carried entirely by the shallow term of the ground-state twist.",
+  "states": "M.exact_growth_law_depth_saturates",
+  "status": "PROVED",
+  "verified_how": "The kernel computed from the closed formula at h = 32, 64, 128: the twist vanishes exactly on 4 | v, with reflection, one class on v = 2 mod 4, and a pairing law over odd v. Section 64 then proves two of those laws by parity of periods in F_2[Z/h] and identifies the exact value, showing the SHALLOW term alone carries every law."
+ },
  "K.combinatorics.the_minors_are_rectangular_schur_functions": {
   "concepts": [
    "C.lucas",

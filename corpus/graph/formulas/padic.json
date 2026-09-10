@@ -152,6 +152,39 @@
   },
   "verified_how": "Exact and proved; the crystal-plus-nilpotent-defect form of every k-flip record checked at h = 32, 64, 128. The singles' rank h/8 + 2 is a THEOREM for all h, from theta = a(psi + b^{h/4-1}) in F_2[G] = F_2[a,b]/(a^2, b^{h/4}) with v_b(psi) = h/8 - 1 because 5^{h/8} = 1 + h/2 mod h."
  },
+ "M.exact_growth_law_depth_saturates": {
+  "area": "padic",
+  "expr": "M(h) = min( h/2 + 2 M(h/2),  5h/2 - 6 ),  M(4) = 2;  so M(h) = 5h/2 - 6 for h &gt;= 64",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "M(h) is the maximal record valuation of the worst family -- the rigid fold [0,h) minus {0, h/2} at the middle layer. Derived by splitting the record along Z[zeta] = Z[xi] + zeta Z[xi] and using the self-similarity T_h = 2 T_{h/2} union (2[0,h/2)+1). Since 5h/2 - 6 is congruent to 0 mod 4 and not mod 8, the DEPTH saturates at 2.",
+  "kind": "RECURRENCE",
+  "payoff": "Bounded depth is the whole safety half's shape: a uniform bound on the valuation proves the safety condition outright, and this law says the bound is 2 -- so the campaign's target became proving this recurrence rather than searching for a vanishing record.",
+  "provenance": [
+   {
+    "commit": "e9dc2aa4",
+    "date": "2026-09-07",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "M": {
+    "range": "positive integers",
+    "role": "maximal record valuation of the worst family"
+   },
+   "T_h": "O.wall_pair",
+   "e_j": "O.e_j",
+   "h": {
+    "range": "powers of 2",
+    "role": "half the conductor"
+   }
+  },
+  "verified_how": "Measured exactly: the odd half sits at h + 2^{v_2(j+1)+1} - 6 for every odd layer at h = 8 to 64, and the even half at h/2 + 2 M(h/2). The sequence is M = 2, 8, 24, 64, 154, 314, 634, 1274 at h = 4 to 512. Section 57's earlier reading of unbounded depth is refuted by it."
+ },
  "M.frobenius_identity_minimal_terms_always_tie": {
   "area": "padic",
   "expr": "(-1)^j e_j(T)^2 + 2 Phi_j(T) = (-1)^j e_j^{(h)}(V),   and the minimal-valuation terms of Phi_j ALWAYS tie",
