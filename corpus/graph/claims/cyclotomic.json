@@ -571,6 +571,34 @@
   "status": "PROVED",
   "verified_how": "Equivalence on all (d,j) at h = 8, 16, 32; factorisation exact on 71 corner triples, in experiments/ns1003cm_tower.py. Reading: deg P_sub = 2^b - 2 while the rigid grid has spacing 2^b, so the layer j+1 = 2^b m falls in the gap, which is why the corner is deep."
  },
+ "K.cyclotomic.the_energy_identity_predates_its_fold_reading": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.physics",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Dates the identity correctly. Section 120 presents it as the fold being the norm of X to -X; the same identity was already proved a day earlier as an energy conservation law in the wave picture, so the two are one result found twice, not a result and its corollary.",
+  "provenance": [
+   {
+    "commit": "7078096d",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The energy identity E_T(X)E_T(-X) = (1 - X^{2h})/((1-X^2)(1-zeta^{2d}X^2)) for every section is proved here in the wave picture, a day before section 120 re-derives it as the norm of the Kummer step. It carries a middle Pell relation on the whole section cube, and global hyperbolicity holds in the section direction while failing in the conductor direction.",
+  "states": "M.fold_forgets_the_section",
+  "status": "PROVED",
+  "verified_how": "Proved, with q-Legendre energies of the free modes and the resummation (1 - zeta^d) e_j(V) = e_j(V_0) - zeta^d e_j(V_d), both one-wall records units. Harness experiments/ns1003bf_waves.py. Recorded negative in the same section: the bounce expansion is exact but totally overlapping in Z[zeta_8], so it gives no digits."
+ },
  "K.cyclotomic.the_galois_tree_is_a_merkle_tree": {
   "concepts": [
    "C.frobenius",

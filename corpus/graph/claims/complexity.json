@@ -102,6 +102,43 @@
   "status": "THM",
   "verified_how": "[T]; stated among the structural facts that decide what KIND of argument can work"
  },
+ "K.complexity.the_transducers_fine_state_is_not_bounded": {
+  "concepts": [
+   "C.carry_automaton",
+   "C.transfer_channel"
+  ],
+  "domains": [
+   "D.complexity",
+   "D.padic"
+  ],
+  "evidence": [
+   {
+    "harness": "experiments/ns1003bc_transducer.py",
+    "null": "a bounded-memory automaton would keep both state counts constant along the tower",
+    "scale": "conductors 64, 128, 256",
+    "verdict": "fine state 16, 64, at least 172 -- quadrupling, so NOT bounded; coarse state stable at 10-12; for h at least 64 the component is 4 zeta_8^a (1 + zeta_8) mod 8 in every section, at valuation exactly 9h/4",
+    "what": "the number of distinct fine and coarse transducer states reachable at each conductor"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.crystal",
+  "payoff": "Kills the bounded-memory reading of the fine state before it can be built on, while keeping the coarse automaton alive as the thing worth pursuing.",
+  "provenance": [
+   {
+    "commit": "886a2212",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "On the tower the certificate reads as a transducer with a four-phase output alphabet, and a section's fine part moves the phase and never the valuation. But the fine state quadruples per level -- 16, 64, at least 172 at conductors 64, 128, 256 -- so it is not bounded; only the coarse state is stable, at 10 to 12.",
+  "states": "M.ground_component_law_9h_over_4_refuted",
+  "status": "MEASURED",
+  "verified_how": "Measured at three conductors; the note records that a COARSE finite automaton for the certificate remains plausible, owing the cancellation rule and the layer domination -- both of which section 89 then supplies."
+ },
  "K.complexity.tiv_in_np": {
   "concepts": [],
   "domains": [

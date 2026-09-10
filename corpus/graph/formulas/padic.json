@@ -151,5 +151,38 @@
    }
   },
   "verified_how": "Exact and proved; the crystal-plus-nilpotent-defect form of every k-flip record checked at h = 32, 64, 128. The singles' rank h/8 + 2 is a THEOREM for all h, from theta = a(psi + b^{h/4-1}) in F_2[G] = F_2[a,b]/(a^2, b^{h/4}) with v_b(psi) = h/8 - 1 because 5^{h/8} = 1 + h/2 mod h."
+ },
+ "M.ground_component_law_9h_over_4_refuted": {
+  "area": "padic",
+  "expr": "G(h) = 9h/4   [REFUTED at h = 2048, where G = 2h]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Proposed in section 85 as an identity for the ground component's valuation. True as a DIGIT COUNT (9 digits) at conductors 128 to 1024, but it is 8 digits = 2h at conductor 2048, so it is not an identity in h. Retracted in place in sections 85(f) and 87(b).",
+  "killed_by": "fcf2215b",
+  "kind": "EQUATION",
+  "payoff": "A measured law that held over four conductors and then broke -- and the mechanism that broke it had already been banked, so the refutation was predicted rather than discovered by surprise. Depth at most 2 is unaffected, with the margin growing.",
+  "provenance": [
+   {
+    "commit": "fcf2215b",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "REFUTED",
+  "status": "MEASURED",
+  "symbols": {
+   "G": {
+    "range": "positive integers",
+    "role": "valuation of the ground component"
+   },
+   "e_j": "O.e_j",
+   "h": {
+    "range": "powers of 2",
+    "role": "half the conductor"
+   }
+  },
+  "verified_how": "Exact ground records computed to h = 1024 with bit-packed subset-sum counts: the component is 9 digits at 128-1024 and 8 at 2048, confirmed directly (tail 10). Section 89's cancellation rule on the drifting feeding slices reproduces 9, 9, 9 and PREDICTS the 8 at 2048, and gives at least 8 at 4096 where the recursion would give 9 -- a second-order cancellation. Harness experiments/ns1003be_ground_tower.py."
  }
 }
