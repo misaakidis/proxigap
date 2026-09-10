@@ -3732,3 +3732,34 @@ among them, so the residual is real and safety for all `h` is *not* proved by th
 tower form. Recorded rather than smoothed over.
 
 `--lint`: 0 problems.
+
+## Batch 56 — NS1003 §§90–97: one identity under both ladders
+
+**Span** `3f71c23` → `4c35ff3` (8 commits, 8 substantive notes).
+Cursor `44bf8d9` → `4c35ff3`; 51/258 processed, 207 remaining.
+
+**§94 is the unification.** `∏(A_s + cB_s) = Σ_S c^{|S|}∏B∏A`, read with three costs:
+`c = 2` on the signs is a **flip** (one octave), `c = 1+i` on the antipodal pairs is a
+**tower step** (half an octave), and dividing by the wall factors gives the bounces.
+The campaign's two ladders are one identity at two costs — which is why a flip and a
+fold are commensurable at all, and where the recurring half-octave comes from.
+Recorded negative: the naive finite state on residues of the deleted point *fails*.
+
+**§93 replaces a census with a test.** Mod 8 the band record is a quadratic Walsh
+polynomial in the flips; pairs and triples are invisible in tie-free coordinates and
+singles enter only through half-bits, so **depth ≤ 2 for every section is one affine
+condition** `γ ∉ span{β_v}` — verified at conductor 1024 for all `2^510` sections.
+
+**§96 arrives at the divided-difference reading from the other side.** One polynomial
+in the *wall position* with Gaussian-binomial coefficients, every record its Newton
+divided difference at the wall positions. §100 does the same four sections later in
+the *layer* variable. Two directions, one structure — filed so `independence` sees it.
+
+**§97 is the third independent statement of one diagnosis.** It says the uncertainty
+principle is open for smooth domains *because the residue field is `𝔽_2`*.
+`THE_STORY_FOR_A_NEWCOMER` said it a day earlier as total ramification; §125 says it
+twenty-eight sections later as *a tie can only be broken by a parity*. None cites
+another. Linked as `kin` (not support — neither is derived from the other), so the
+corpus reports one diagnosis found three times rather than three findings.
+
+`--lint`: 0 problems.

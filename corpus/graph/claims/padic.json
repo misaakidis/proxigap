@@ -141,6 +141,36 @@
   "status": "PROVED",
   "verified_how": "Proved and checked for every (d,j) at h = 32, 64, 128, sampled walls at 256; harness experiments/ns1003ca_depth_theorem.py. Independent of section 120's route to the same off-corner conclusion, which argues from the fold identity rather than the displacement expansion."
  },
+ "K.padic.depth_two_for_all_sections_is_one_affine_condition": {
+  "concepts": [
+   "C.anf_transform",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.padic",
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.ladder",
+  "payoff": "Replaces a per-section census at one conductor with a single affine test, and names the parametric problem exactly: gamma(h) not in W(h).",
+  "provenance": [
+   {
+    "commit": "69e93aa5",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Modulo 8 the band record of a section is a quadratic Walsh polynomial in the flips, and in tie-free coordinates pairs and triples are invisible while singles enter only through half-bits. So depth at most 2 for EVERY section is the single affine condition gamma not in the span of the singles -- verified at conductor 1024, where it holds for all 2^510 sections.",
+  "states": "M.the_one_equation_with_three_costs",
+  "status": "PROVED",
+  "verified_how": "Three theorems, exact; order-three flips carry 8, so the quadratic form is the whole content mod 8. At conductor 1024 -- where the earlier gap argument fails -- gamma = (0,1) and the bad set is {0,(1,1)} with all 128 bad singles computed, so the condition holds for all 2^510 sections. Harness experiments/ns1003bh_ladder.py."
+ },
  "K.padic.depth_two_walls_are_closed_for_every_section": {
   "concepts": [
    "C.fold",
@@ -169,6 +199,34 @@
   "states": "M.fold_factorisation_of_a_deep_wall",
   "status": "PROVED",
   "verified_how": "The corner valuation law tested on every corner class to conductor 512; the v_2(d) = 2 domination proved from the law and checked on random sections; the 16 | d solvability checked at h = 32..256. Harness experiments/ns1003cb_corner_law.py. The note records that the derivation of the -6 from the fold factorisation is still owed -- section 121 later supplies it as a value of the universal profile."
+ },
+ "K.padic.flip_ladder_and_tower_ladder_are_one_identity": {
+  "concepts": [
+   "C.fold",
+   "C.quadrature_tower"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.ladder",
+  "payoff": "Explains the campaign's recurring half-octave: it is the cost of a tower step, against the octave a flip costs, in one and the same identity.",
+  "provenance": [
+   {
+    "commit": "59e35688",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "One product identity underlies both ladders, differing only in the cost of a choice: c = 2 on the signs is a section flip and costs one octave, c = 1+i on the antipodal pairs is a radix-2 tower step and costs half an octave. That is why a flip and a fold are commensurable, and it gives an exact product form for the record polynomial.",
+  "states": "M.the_one_equation_with_three_costs",
+  "status": "PROVED",
+  "verified_how": "Exact and machine-checked; harness experiments/ns1003bi_equation.py. The k = 0 tower term carries the ground band digit alone, with the remainder two digits below."
  },
  "K.padic.mod_2_is_the_condition_not_an_approximation": {
   "concepts": [

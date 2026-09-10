@@ -5954,6 +5954,17 @@ all remaining characteristic-zero content sits at conductor 256 with mass at mos
 - verified: [P] R531 s0, an identification rather than a theorem
 - `9fc5b3c` notes/PRIZE_PROOF_ROUND531_20260825.md
 
+### `M.the_one_equation_with_three_costs`
+
+```
+prod_s (A_s + c B_s) = sum_S c^{|S|} prod_{s in S} B_s prod_{s not in S} A_s
+```
+- IDENTITY, PROVED
+- holds when: Read three ways with three costs c. c = 2 on the SIGNS is the section flip and costs one octave (section 93's ladder is its truncation). c = 1 + i on the ANTIPODAL PAIRS is the radix-2 tower step and costs half an octave, giving the exact product form E_V = (1+iX)(1+i zeta^d X) prod [(1 + i zeta^{2s} X^2) + (1+i) zeta^s X]. Division by the wall factors gives the bounces.
+- regimes: G.smooth
+- verified: Exact; the tower reading's k = 0 term is i^{(j+1)/2}(1 + zeta^16) e_{j'}(V') exactly and carries the ground band digit 9 alone (remainder at v_8 &gt;= 11). Harness experiments/ns1003bi_equation.py. Recorded negative: the naive finite state on residues of the deleted point FAILS.
+- `59e35688` notes/PRIZE_PROOF_NS1003_20260907.md
+
 ### `M.the_one_law`
 
 ```

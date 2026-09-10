@@ -7495,6 +7495,50 @@
   "status": "PROVED",
   "verified_how": "all three read at source and tabulated side by side in _tables/TABLE_1_deficit.txt"
  },
+ "K.coding.three_regimes_and_why_the_window_is_open": {
+  "concepts": [
+   "C.ultrametric",
+   "C.large_values"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic",
+   "D.signal"
+  ],
+  "edges": [
+   {
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "20484b1c",
+      "date": "2026-09-09",
+      "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+     }
+    ],
+    "to": "K.method.f2_turns_every_tie_into_a_census",
+    "verified_how": "Two statements of one diagnosis, a day and twenty-eight sections apart, neither citing the other: section 97 says the uncertainty principle is open for smooth domains BECAUSE the residue field is F_2; section 125 says a valuation tie can only be broken by a parity BECAUSE the residue field is F_2. THE_STORY_FOR_A_NEWCOMER states the same mechanism as total ramification a day earlier still. Filed as kin, not as support, since neither is derived from the other."
+   }
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.safety",
+  "payoff": "Third independent statement of one diagnosis: the residue field being F_2 is why the window is open. Section 97 says it of the uncertainty principle, THE_STORY_FOR_A_NEWCOMER of total ramification, section 125 of why every corner tie becomes a parity count.",
+  "provenance": [
+   {
+    "commit": "20484b1c",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Johnson is what section-independent energy can certify, so it is blind to sections and to the safety condition; Elias is the archimedean bulk, where the lower half is proved. The open window is the 2-adic fine structure of the antipodal imbalance -- an uncertainty principle at prime-power order, open for smooth domains because the residue field is F_2.",
+  "states": "M.product_formula_ties_2adic_content_to_archimedean_size",
+  "status": "DERIV",
+  "verified_how": "A reading, filed as such. It places each of the campaign's three instruments against what it can see, and names the depth ladder as what supplies the missing digits -- cancellation by at most two octaves and one digit."
+ },
  "K.coding.three_statements_are_one_equation": {
   "concepts": [
    "C.naming_guard",

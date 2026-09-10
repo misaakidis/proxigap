@@ -369,6 +369,39 @@
   },
   "verified_how": "The product formula is machine-checked along with the band = (4/h) trace identity; the size bound is proved and removes the named prime exactly at conductors &lt;= 32 (log_2 = 49.0 and 218.4 at h = 8, 16 against 254.857) and NOT from conductor 64 (933.2). Harnesses experiments/ns1003bm_three_numbers.py and ns1003bq_landing.py."
  },
+ "M.the_one_equation_with_three_costs": {
+  "area": "cyclotomic",
+  "expr": "prod_s (A_s + c B_s) = sum_S c^{|S|} prod_{s in S} B_s prod_{s not in S} A_s",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Read three ways with three costs c. c = 2 on the SIGNS is the section flip and costs one octave (section 93's ladder is its truncation). c = 1 + i on the ANTIPODAL PAIRS is the radix-2 tower step and costs half an octave, giving the exact product form E_V = (1+iX)(1+i zeta^d X) prod [(1 + i zeta^{2s} X^2) + (1+i) zeta^s X]. Division by the wall factors gives the bounces.",
+  "kind": "IDENTITY",
+  "payoff": "One identity underlies both ladders the campaign runs -- the flip ladder and the tower ladder -- differing only in the cost, one octave against half an octave. That is why a flip and a fold are commensurable at all.",
+  "provenance": [
+   {
+    "commit": "59e35688",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E_V": "O.wall_pair",
+   "c": {
+    "range": "2 for a flip, 1+i for a tower step",
+    "role": "the cost of choosing B over A"
+   },
+   "e_j": "O.e_j",
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "primitive 2h-th root of unity"
+   }
+  },
+  "verified_how": "Exact; the tower reading's k = 0 term is i^{(j+1)/2}(1 + zeta^16) e_{j'}(V') exactly and carries the ground band digit 9 alone (remainder at v_8 &gt;= 11). Harness experiments/ns1003bi_equation.py. Recorded negative: the naive finite state on residues of the deleted point FAILS."
+ },
  "M.tower_factorisation_of_a_wall_record": {
   "area": "cyclotomic",
   "expr": "P_T(X) = prod_{i=0}^{k-1} G_i(zeta^{2^i} X)",

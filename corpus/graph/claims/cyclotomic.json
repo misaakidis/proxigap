@@ -428,6 +428,34 @@
   "status": "PROVED",
   "verified_how": "Proved in three steps and exact at h = 32, 64 for wall sets of size 1-4 and three layers; harness experiments/ns1003bn_master.py."
  },
+ "K.cyclotomic.one_wall_function_generates_every_record": {
+  "concepts": [
+   "C.fold",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "The predecessor of section 100's master equation, four sections earlier and in the wall variable rather than the layer variable -- so the divided-difference reading was arrived at twice, from two directions.",
+  "provenance": [
+   {
+    "commit": "d9db96ca",
+    "date": "2026-09-09",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The smooth domain read 2-adically is one polynomial in the wall position with Gaussian-binomial coefficients, and every record of every fold, deletion set and flip is its Newton divided difference at the wall positions. The two-wall record has a simple 2-adic zero along the coincidence diagonal, and the band digit is carried by a single term.",
+  "states": "M.master_equation_for_every_record",
+  "status": "PROVED",
+  "verified_how": "Proved by Lagrange and checked for 2, 3 and 4 walls; v(Q(zeta^d)) = 3h/2 - 6 + v(1 - zeta^d) for 8 &lt;= v &lt;= h/4, the coincident value at 2h - 6 and the antipodal wall at 5h/2 - 6 by a tie; band digits 11, 12, 15, 16 at h = 64..512. Harness experiments/ns1003bk_wall.py. The archimedean picture (one cosine, Catalan's constant) gives the shape and no digits; section 96(f) records that the wall moments' Taylor series converges too slowly in the band."
+ },
  "K.cyclotomic.rigidity_is_flip_independent": {
   "concepts": [
    "C.ultrametric",
