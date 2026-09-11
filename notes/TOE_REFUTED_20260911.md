@@ -95,12 +95,25 @@ Every family the campaign actually closed is parity-balanced:
 No banked closed case is contradicted. The conjecture survived because every family ever tested was
 either parity-balanced or too small to reach the rectangle.
 
-**(c) The repaired hypothesis.** What the evidence supports is
-> **`(TOE‖)`** — for **parity-balanced** folds `V` (`\#\text{even} = \#\text{odd}`), every Toeplitz
-> minor `τ(Q,w)` with `Q ≤ m` is nonzero.
+**(c) The repaired hypothesis, and it is the aliasing threshold.** The bialternant exponents of
+`τ(Q,w)` all lie in `[0, Q+m-1]`. Two of them differ by `h` — the only thing the proof above uses —
+only if `Q+m-1 ≥ h`. Below that the involution `D` has nothing to act on. So the clean repair is a
+**window** condition, not a parity condition:
 
-`0/38` balanced folds vanish in the scan; outside the rectangle the accidental-zero rate is
-`8/10\,768 ≈ 0.07\%` and every observed accidental zero is at an unbalanced fold.
+> **`(TOE≤)`** — if `Q + m ≤ h` then `τ(Q,w) ≠ 0`, for every pair-free `S` and every window `w`.
+
+Measured: **`6620` cells with `Q+m ≤ h`, `0` vanishing**; above the threshold `44/19\,360 ≈ 0.23\%`
+vanish. The weaker parity form `(TOE‖)` (balanced folds never vanish) also survives, `0/38`.
+
+**This is the wall, and it is the box.** `ζ^h = -1` is the boundary condition; an exponent window of
+width `h` is exactly the point at which the frequency support reaches the wall and **aliases** onto
+itself, `s_c^{e+h} = (-1)^c s_c^{e}`. Below the threshold the record is a sum over a window that
+fits inside the box and nothing folds; at the threshold the window touches both walls, the columns
+pair up under the reflection `D`, and the eigenspaces — which are just the even and odd classes of
+the fold — are the two parities of the standing wave. Parity imbalance is the statement that the
+two standing-wave families have different multiplicities, so one of them is over-determined. That is
+the precise content of the "particle in a box" reading: **the walls are `ζ^h = -1`, and safety is
+the statement that the window never reaches them.**
 
 ---
 
@@ -111,6 +124,18 @@ base" of the fold descent, and NS1003 §76(b) calls it "the keystone's difficult
 That route is now dead **as stated**: for the prize's own range (conductor `256`, `h = 128`,
 pair-free `U` with `|U| ≤ 128`), the rectangle is non-empty whenever `2|U| ≥ 128 + μ + 1`, i.e. for
 essentially every parity-unbalanced `U` of size `≥ 65`.
+
+**It kills the route, not the conclusion.** What a failing minor produces is a pair `(S,H)` with a
+`q+1` gap. For that to be an actual safety violation, `H` would have to be the polynomial of an
+actual line in the prize's geometry, not an arbitrary kernel vector — and nothing here shows that.
+So the honest statement is: the *quantitative base of the descent is false as stated*, and the
+descent's conclusion `(O2ℤ)` no longer follows from it. Whether a line can realise such an `H` is
+open and is the natural next audit.
+
+**The prize's own rung is far below the threshold.** At the prize, `2h = 2^{20}` and the rung is
+`a^* = 8193`, against `h = 2^{19} = 524\,288`: the window is smaller than the box by six orders of
+magnitude. The aliasing family lives at `Q + m > h`. What has to be checked is the *descent's* base,
+where the conductor has come down to `256` and `Q + m > h = 128` is reachable.
 
 Consequences, stated conservatively:
 

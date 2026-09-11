@@ -526,8 +526,23 @@ width.
   `64:64`; odd-step AP folds alternate parity so `|\#\text{even}-\#\text{odd}| ≤ 1`; and the `n = 16`
   scans (`62\,704` and `138\,128` minors) stop at sizes `Q ≤ 4` while `m = 6` in `ℤ/8` forces `μ ≥ 2`,
   so the rectangle there starts at `Q = 5`. **No banked closed case is contradicted.**
-- The repaired hypothesis is `(TOE‖)`: *for parity-balanced folds, every `τ(Q,w)` with `Q ≤ m` is
-  nonzero* — `[M]` only, `0/38` balanced folds vanish in the scan.
+- **The repaired hypothesis is the aliasing threshold `[M]`.** The exponents lie in `[0,Q+m-1]`, and
+  two of them differ by `h` — all the proof uses — only if `Q+m-1 ≥ h`. So:
+  > **`(TOE≤)`** *if `Q + m ≤ h` then `τ(Q,w) ≠ 0`, every pair-free `S`, every window.*
+
+  Measured `6620` cells below the threshold, **`0` vanishing**; above it `44/19\,360` vanish.
+
+  **This closes the "walls" question.** `ζ^h = -1` *is* the wall of the box. An exponent window of
+  width `h` is exactly where the frequency support reaches the wall and aliases onto itself,
+  `s_c^{e+h} = (-1)^cs_c^e`; the two `D`-eigenspaces are the even and odd classes of the fold, i.e.
+  the two parities of the standing wave, and parity imbalance says one family is over-determined.
+  **Safety is the statement that the window never reaches the wall**, and the prize's own rung
+  (`a^* = 8193` against `h = 2^{19}`) is six orders of magnitude below it — the exposure is in the
+  *descent's* base, at conductor `256`, where `Q+m > 128` is reachable.
+- **It kills the route, not the conclusion `[D]`.** A failing minor produces a pair `(S,H)` with a
+  `q+1` gap; for an actual safety violation `H` would have to be a real line's polynomial, not an
+  arbitrary kernel vector. Nothing here shows that. The descent's *quantitative base* is false as
+  stated; whether a line can realise such an `H` is open and is the natural next audit.
 
 **What it costs `[D]`.** `(TOE)` is the general-line coverage of the safety half (NS1002 §27's
 "quantitative base"; NS1003 §76(b)'s "the keystone's difficulty in Toeplitz form"). At the prize's

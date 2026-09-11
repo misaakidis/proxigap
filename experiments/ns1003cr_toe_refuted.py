@@ -1,6 +1,6 @@
 """NS1003 -- (TOE) IS FALSE.  The parity-imbalance rectangle.
 
-Runtime approximately 3 s.  Stdlib only.
+Runtime approximately 5 s.  Stdlib only.
 
 NS1003 section 77 states the hypothesis: at conductor n = 2h, for pair-free S (|S| = m <= h) and
 every H with deg H = q < m and H(0) != 0, the product E_S * H has no q+1 consecutive vanishing
@@ -43,6 +43,17 @@ WHAT IT BREAKS, AND WHAT IT DOES NOT.
     w = 1, mu = 0 for Q = 1; but |V| = h means V = Z/h, whose parity split is exactly balanced,
     mu = h/2.  So (K1) is never inside the rectangle.
   * Parity-BALANCED folds (mu = m/2) have an empty rectangle, and no forced vanishing at all.
+
+THE REPAIRED HYPOTHESIS IS THE ALIASING THRESHOLD.  All bialternant exponents lie in [0, Q+m-1],
+and two of them differ by h -- the only thing the proof uses -- only if Q+m-1 >= h.  So
+
+     (TOE<=)   Q + m <= h   ==>   tau(Q,w) != 0,  every pair-free S, every window w,
+
+which is measured clean below the threshold and violated only above it.  zeta^h = -1 IS the wall of
+the box: an exponent window of width h is exactly where the frequency support reaches the wall and
+ALIASES onto itself, s_c^{e+h} = (-1)^c s_c^e.  The two D-eigenspaces are the even and odd classes
+of the fold -- the two parities of the standing wave -- and parity imbalance says one family is
+over-determined.  Safety is the statement that the window never reaches the wall.
 
 The prize is not proved.
 """
@@ -241,6 +252,29 @@ for k in range(3, 13):
 print("R5  Q = 1 (that is (K1)) never lies in the rectangle : %s" % k1_safe)
 if not k1_safe: fails.append("R5 (K1) inside the rectangle")
 
+# ---- R6 : the aliasing threshold -- the repaired hypothesis --------------------------------
+# All bialternant exponents lie in [0, Q+m-1].  Two of them differ by h -- all the proof uses --
+# only if Q+m-1 >= h.  (TOE<=): Q + m <= h  ==>  tau(Q,w) != 0.
+below = 0; below_zero = 0; above = 0; above_zero = 0
+for k in (3, 4, 5):
+    h = 1 << k; p = findprime(h, 10 ** 6); z = root(p, h)
+    for trial in range(14):
+        m = random.randrange(2, h + 1)
+        V = sorted(random.sample(range(h), m))
+        for si in range(2):
+            eps = [1] * m if si == 0 else [random.choice([1, -1]) for _ in V]
+            alph = [(sg % p) * pow(z, c, p) % p for sg, c in zip(eps, V)]
+            e = esym(alph, p)
+            for Q in range(1, m + 1):
+                for w in range(0, m + 1):
+                    t = taumod(e, m, Q, w, p)
+                    if Q + m <= h: below += 1; below_zero += (t == 0)
+                    else: above += 1; above_zero += (t == 0)
+print("R6  (TOE<=) no aliasing, Q+m <= h : %d cells, %d vanish   |   Q+m > h : %d cells, %d vanish"
+      % (below, below_zero, above, above_zero))
+if below_zero: fails.append("R6 (TOE<=) failed below the aliasing threshold")
+
 print()
-print("FAIL: %s" % fails[:6] if fails else "PASS  (R1 R2 R3 R4 R5)  --  (TOE) as stated is REFUTED")
+print("FAIL: %s" % fails[:6] if fails else
+      "PASS  (R1 R2 R3 R4 R5 R6)  --  (TOE) as stated is REFUTED; (TOE<=) survives")
 print("The prize is not proved.")
