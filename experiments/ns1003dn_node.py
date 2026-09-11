@@ -54,6 +54,15 @@ TESTS
   N4  the convolution min-rule on a balanced binary tree, its ties, and the PARITY RULE
   N5  d odd  =>  the entire tree including the root is section-free
   N6  the parity rule subsumes Lucas and the antipodal b = 1 row
+  N7  below the octave a node is exactly h bits and the merge is carry-free convolution
+
+THE NODE STATE, EXACTLY.  R/2 = F_2[t]/(t^h) as a RING, so modulo 2 the whole tower is polynomial
+arithmetic on h-bit words: a node is h bits per layer, the merge is a carry-free convolution, and the
+valuation is the lowest set bit.  That is a genuine BOUNDED-STATE Merkle step -- and it is exact for
+exactly ONE OCTAVE.  When a layer's h bits all cancel the state is exhausted, the integer carry takes
+over, and the step stops being h bits; that is precisely where section 88 measured the fine state
+growing like 4^level.  So the Merkle intuition is right, with a sharp boundary: h bits per node buys
+one octave, and the open problem lives at the boundary.
 """
 import random, sys
 from math import comb
@@ -281,6 +290,49 @@ print("N6  the parity rule SUBSUMES what was found piecemeal : %d cells : %s" %
       (n6, "PASS" if not any(f.startswith("N6") for f in fails) else "FAIL"))
 print("    (a) Lucas: e_j's C(m,j) monomials are all units, so v = 0 iff C(m,j) is odd")
 print("    (b) antipodal b = 1: h/2 - 1 terms all at h/2, an ODD count, so v = h/2 exactly")
+
+# ---------------------------------------------------------------- N7 the node state IS h bits
+def tmul(a, b, h):
+    """multiplication in F_2[t]/(t^h) -- carry-free, h bits in, h bits out."""
+    o = 0
+    for i in range(h):
+        if (b >> i) & 1: o ^= (a << i)
+    return o & ((1 << h) - 1)
+
+n7 = 0
+for k in (3, 4):
+    h = 1 << k; V = [c for c in range(h) if c not in (0, 1 << (k - 1))]
+    for trial in range(3):
+        F = set(c for c in V if random.randint(0, 1)) if trial else set()
+        nodes = [([c], prodleaves([c + (h if c in F else 0)], h)) for c in V]
+        while len(nodes) > 1:
+            nxt = []
+            for i in range(0, len(nodes) - 1, 2):
+                (su, Pu), (sw, Pw) = nodes[i], nodes[i + 1]
+                S = su + sw; PP = mulp(Pu, Pw, h)
+                bu = [tbits(x, h) for x in Pu]; bw = [tbits(x, h) for x in Pw]
+                for j in range(len(PP)):
+                    acc = 0
+                    for a in range(len(bu)):
+                        l = j - a
+                        if 0 <= l < len(bw): acc ^= tmul(bu[a], bw[l], h)
+                    n7 += 1
+                    # the h-bit state merges by carry-free convolution in F_2[t]/(t^h) ...
+                    if tbits(PP[j], h) != acc: fails.append("N7 %d %s %d" % (k, S, j))
+                    # ... and the valuation is its lowest set bit, EXACTLY while that is < h
+                    v = valof(PP[j], h)
+                    if acc:
+                        if v != (acc & -acc).bit_length() - 1: fails.append("N7v %d %s %d" % (k, S, j))
+                    else:
+                        if v < h: fails.append("N7o %d %s %d" % (k, S, j))
+                nxt.append((S, PP))
+            if len(nodes) % 2: nxt.append(nodes[-1])
+            nodes = nxt
+print("N7  below the octave the node state is exactly h BITS, and the merge is carry-free")
+print("    convolution in F_2[t]/(t^h) : %d cells : %s"
+      % (n7, "PASS" if not any(f.startswith("N7") for f in fails) else "FAIL"))
+print("    (acc = 0 means the node has crossed the octave: the h-bit state is exhausted and the")
+print("     integer carry takes over -- that is exactly where section 88's fine state grows)")
 
 print()
 if fails:

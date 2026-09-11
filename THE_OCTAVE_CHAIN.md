@@ -2173,11 +2173,28 @@ concentrated in the last merge.** A corollary worth stating on its own (N5): **f
 no layer ever reaches the octave, so the whole tree — root included — is section-free and all
 `2^{h-2}` sections have identical valuations.**
 
+#### The node state, exactly: `h` bits, and they buy exactly one octave
+
+`R/2 = \mathbb F_2[t]/(t^h)` **as a ring**, so modulo `2` the entire tower is polynomial arithmetic on
+`h`-bit words:
+
+> a node is `h` bits per layer, the merge is a **carry-free convolution** in `\mathbb F_2[t]/(t^h)`,
+> and the valuation is the **lowest set bit**.
+
+N7 verifies all three on the balanced tree (`264` cells). That is a genuine **bounded-state Merkle
+step** — `h` bits in, `h` bits out, no hash, no carry — and the parity rule is just its lowest bit.
+
+And it is exact for **exactly one octave**. When a layer's `h` bits all cancel, the state is
+exhausted, the integer carry takes over, and the step stops being `h` bits. That is precisely where
+`§88` measured the fine state growing like `4^{\text{level}}`. **So the Merkle intuition is right,
+with a sharp boundary: `h` bits per node buys one octave, and the open problem lives at the boundary.**
+
 #### What this settles, and what it does not
 
-It settles the shape the user asked for: the tower is one recursion, a node is one number, build and
-verify are the two evaluation orders, and the induction step is minimum-plus-parity. It also localises
-the difficulty precisely — everything below the last merge is deterministic.
+It settles the shape the user asked for: the tower is one recursion, a node is `h` bits, build and
+verify are the two evaluation orders, and the induction step is a carry-free convolution whose lowest
+bit is the parity rule. It also localises the difficulty precisely — everything below the last merge
+is deterministic, and everything within one octave is a bounded-state automaton.
 
 It does **not** close the corner, and the reason is now sharp: when a tie has **even** multiplicity
 the profile alone does not determine the parent — you need the next digit of the minimising units,
@@ -2185,8 +2202,9 @@ which is exactly `§88`'s **fine state**, and `§88` measured that state to be *
 conductor (`16, 64, \ge172 \approx 4^{\text{level}}`). The parity rule is the complete first-order
 answer; the even-tie case is the open stratum, and it is not a bounded-state automaton.
 
-**Fence.** N1–N6 proved and verified. The merge rule is exact at unique minima and at odd ties; even
-ties are open and are the same object as the corner.
+**Fence.** N1–N7 proved and verified. The merge rule is exact at unique minima and at odd ties, and
+the `h`-bit carry-free step is exact for one octave; even ties past the octave are open and are the
+same object as the corner.
 
 **The prize is not proved.**
 
