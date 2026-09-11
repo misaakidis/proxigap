@@ -2646,6 +2646,19 @@ class `c∈V`; `F = \{c : ε_c = -1\}`. Put `a = v_2(d)`, `b = v_2(j+1)`, `η = 
 | **11** | level `r` of the ladder is `e_r(\{w_c\}_{c∈F})`: level 1 `\mathbb F_2`-affine (`=S1'`), level 2 the Witt carry `(e_1^2-p_2)/2` | expand 10 |
 | **12** | `\sum_T e_j(T)^2 = 2^m(-1)^jq_j` (zero **exactly** in the corner); `\sum_T e_j\overline{e_j} = 2^m\binom mj` | `(1+ζ^cX)(1+ζ^cY)+(1-\cdot)(1-\cdot) = 2(1+ζ^{2c}XY)` |
 | **13** | `v(\binom hj_ζ) = h-2^{v_2(j)}`, so the ground is an explicit convolution | termwise cancellation except `i=j`, which gives `v(2)` |
+| **14** | `q_n = h_n(ζ_h^{\,w}:w\in R)` for **any** removal set `R`; `|R|=1` makes it a unit | `Q_R=(1-Y^h)/\prod_{w\in R}(1-ζ_h^wY)` |
+| **15** | one node = one distance: merging leaves `c_1,c_2` gives `(0,2^{v_2(c_1-c_2)},0)`, sign-free | `v(1\pm ζ^t)=2^{v_2(t)}`, `0<\|t\|<h` |
+| **16** | merge rule = **ultrametric minimum + parity count**: a tied minimum of multiplicity `c` survives iff `c` is odd | every unit is `1` mod `\mathfrak p` |
+| **17** | a node is exactly `h` **bits**; the merge is carry-free convolution in `\mathbb F_2[t]/(t^h)`; valuation = lowest set bit | `R/2 = \mathbb F_2[t]/(t^h)` as a ring |
+
+**The tower, in one sentence.** Lines 15–17 make the whole thing one recursion: a node is `h` bits,
+the merge is a carry-free convolution, the valuation is the lowest set bit, and build = verify are the
+two evaluation orders — a genuine bounded-state Merkle step that is exact for **exactly one octave**.
+Line 16's parity count subsumes Lucas (line 8), T1's level payments (line 5) and the antipodal `b=1`
+row. Every node whose depths stay under `h` is **section-blind**, and measurement puts that threshold
+at the very top: at `h=16` only the complete `14`-leaf set splits, at `h=32` only the complete `30`.
+**So the entire section-dependence sits in the last merge**, and for every **odd** wall `d` it never
+arrives at all — the whole tree is section-free.
 
 **What is therefore proved — the wall-pair theorem.** `e_j(T)\ne 0` with `v(e_j(T))` known exactly,
 for **every** section, in four cases: `j` even (Lucas, line 8); `a+b<k` (line 5); ground under one
@@ -2669,7 +2682,9 @@ $$\textbf{(D)}\qquad v(e_j(T)) \;\le\; 2\,v_h(e_{j'}(A)) + h/2$$
 would close the stratum and, with it, `(K1)` on the whole wall-pair family at every conductor.
 **(D) is measured, not proved**: `33\,668` sections, exhaustive at `h=16`, no counterexample, and
 `[X]` its domination derivation is refuted (the ultrametric minimum sits at the *even* layers and
-cancels). `[T]` Exhaustively, at conductors `16` and `32`, no layer of any section vanishes —
+cancels). In the tree language of lines 15–17 the open stratum is exactly an **even tie past the
+octave**: the `h`-bit state is exhausted, the integer carry takes over, and `§88` measured that state
+to be unbounded in the conductor. `[T]` Exhaustively, at conductors `16` and `32`, no layer of any section vanishes —
 `494\,656` pairs in the harness, `3\,689\,536` in the full background scan, zero vanishings.
 
 **Three negatives this run settled, all against previously carried routes.**
