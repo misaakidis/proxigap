@@ -1194,6 +1194,44 @@ The `a = 5` cell is under test — coset sampling reaches `148` against a law va
 ceiling of `154`, so it is not yet settled either way. **Nothing here refutes `(K1^{++})`; it is a
 flag on the closing inequality, and it is the next thing to settle.**
 
+### The product invariant — one line, no cases, no constants `[P]`+`[T]` (new, 2026-09-11)
+
+*Asked for a certificate in the simplest possible style. Harness `experiments/ns1003dd_product.py`,
+PASS.*
+
+By Lam–Leung a vanishing sum of `2`-power roots of unity is an `ℕ`-combination of antipodal
+relations, so writing each term of `e_j(T)` as a single root of unity `ζ^{τ(A)}` (absorb the sign
+into the exponent),
+$$e_j(T)=0 \iff \{\,τ(A) : |A|=j\,\}\ \text{is a union of \textbf{antipodal pairs}}.$$
+Take the **product** of that multiset. Each `c` lies in `\binom{m-1}{j-1}` of the `j`-subsets, so
+$$\prod_{|A|=j}\ \prod_{c∈A}s_c \;=\;\Big(\prod_c s_c\Big)^{q}=ζ^{qu},\qquad
+q=\tbinom{m-1}{j-1},\quad u=σ(V)+h|F| ,$$
+verified exactly (`104/104`), while pairing antipodally gives `ζ^{2Σv + hN}`. **Comparing mod `2`
+kills the unknown `Σv`, and `h` is even so the section's `|F|` dies too:**
+$$e_j(T)=0 \ \Longrightarrow\ \tbinom{m-1}{j-1}\,σ(V)\equiv 0 \pmod 2 .$$
+
+> **Certificate.** `\binom{m-1}{j-1}` odd **and** `σ(V)` odd `⟹ e_j(T) ≠ 0` for every section.
+
+One product and one parity — no cases, no constants, no counting. And safety is translation
+invariant (`e_j(T+t) = ζ^{jt}e_j(T)`) while `σ(V+t) = σ(V)+mt`, so for **odd `m`** the `σ` condition
+can always be arranged by translating and `\binom{m-1}{j-1}` odd suffices alone. Coverage `38.5\%`
+of cells at `h = 8` and `29\%` at `h = 16`, with **zero** vanishing records anywhere it fires
+(`3168` exhaustive checks).
+
+### Why the max law *is* the theorem `[D]`
+
+The digit ladder made the certificates case-free; the remaining question is what single statement
+closes it. It is this:
+$$\max_F v\big(e_j(T)\big) < ∞ \quad\textbf{is}\quad \text{safety.}$$
+A finite maximum says no section vanishes — there is nothing else to prove. So a **closed form for
+the maximum**, with no cases, would be the theorem rather than a step toward it; and at the middle
+layer we have one, `(a+1)h/2 - 2^a`, fitting eleven of eleven cells. Two things follow:
+
+- the digit ladder needs `\lceil\max_F v/h\rceil - 1` levels, so a proved max law fixes the digit
+  budget parametrically — `∼ k/2` levels, i.e. `O(\log h)`, matching CRYSTALLINE.md's `3\log_2 h`;
+- the search has to be done inside the S1′ coset, since that is where the deep sections are — blind
+  sampling and hill climbing both under-report, which is how the law was missed before.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
