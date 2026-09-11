@@ -35,6 +35,71 @@
   },
   "verified_how": "symbolic: C_F = (X - x) C_c gives A_F = Y B_c - x A_c and B_F = A_c - x B_c; the 3x3 collinearity determinants of the J-vectors of F\\x vanish identically over Q(x_1..x_5) (sympy); five-point lines observed in the exhaustive collinearity classification at conductors 16 and 32"
  },
+ "M.parity_imbalance_rectangle": {
+  "area": "coding",
+  "evidence": [
+   {
+    "commit": "37d9826b",
+    "file": "experiments/ns1003cr_toe_refuted.py",
+    "kind": "COMPUTATION",
+    "measures": "the predicted vanishing minors, and whether the kernel vector produces a genuine lacunary product E_S . H",
+    "null": "the conjecture itself -- each cell is a construction, so a failure to produce the gap would refute the refutation rather than merely weaken it",
+    "scale": "13 cells at h = 16, 32, 64; separately 6620 cells below the aliasing threshold and 19 360 above it",
+    "verdict": "13 of 13 cells exhibit the gap; below the threshold 0 of 6620 vanish, above it 44 of 19 360"
+   }
+  ],
+  "expr": "with V = fold(S), mu = min(#even classes, #odd classes):  tau(Q,w) = 0  whenever  mu &lt; w &lt;= m/2  AND  h-m+w &lt;= Q &lt;= h-w  -- for EVERY pair-free lift, every section, every choice of signs",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Any pair-free S with fold V of size m. The bialternant exponent set of tau(Q,w) = s_{(Q^w)} is top = {Q+m-1,...,Q+m-w} together with bottom = {m-w-1,...,0}, and the two-sided constraint on Q says exactly top contained in bottom + h. Since h is EVEN, s_c^{e+h} = (-1)^c s_c^e, so every top column is D applied to a bottom column with D = diag((-1)^{c_i}) and D^2 = I; splitting into D-eigencomponents, the m columns span fewer than m dimensions exactly when w exceeds mu. Dependent columns, vanishing alternant, nonvanishing Vandermonde.",
+  "kind": "IDENTITY",
+  "payoff": "THE PHASES NEVER ENTER -- eps_c^h = 1 because h is even -- so this is the one place in the campaign where the 2^m sections are provably irrelevant. It refutes the conclusion and not merely the criterion: the kernel of the singular Toeplitz system yields an H with both h_0 and h_q nonzero, and the q+1 consecutive vanishing coefficients are exhibited.",
+  "provenance": [
+   {
+    "anchor": "**The phases never enter** — `ε_c^h = 1` because `h` is even. This is the one place in the campaign",
+    "commit": "37d9826b",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Q": {
+    "range": "1 .. m",
+    "role": "the minor size"
+   },
+   "S": "O.T",
+   "V": {
+    "range": "subsets of Z/h",
+    "role": "the fold of S"
+   },
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "m": {
+    "range": "at most h",
+    "role": "|V|"
+   },
+   "mu": {
+    "range": "0 .. m/2",
+    "role": "the smaller parity class count of the fold"
+   },
+   "tau": {
+    "range": "Z[zeta_{2h}]",
+    "role": "the Toeplitz minor of size Q at window w"
+   },
+   "w": {
+    "range": "non-negative integers",
+    "role": "the window offset"
+   }
+  },
+  "verified_how": "Proved in the note in four lines. The exhibited counterexamples: 13 of 13 cells at h = 16, 32, 64 produce a pair-free S and a polynomial H of degree q &lt; |S| with H(0) nonzero for which E_S . H is lacunary at the forbidden width. Harness experiments/ns1003cr_toe_refuted.py (3 s), full write-up notes/TOE_REFUTED_20260911.md, banked in the same commit."
+ },
  "M.reflection_twist_line": {
   "area": "coding",
   "expr": "c = {x, k/x, x', k/x'}  =>  e_3(c) = k e_1(c), e_4(c) = k^2, B_c = -e_1(c)(Y + k) ; all such 4-twists lie on the line e_3 = k e_1 of P^2, and a pencil realizes that line on the pair part S iff (Y+k) W_S lies in its kernel, i.e. iff S is pierced at |c|=2 with record ratio -phi(Y W_S)/phi(W_S) = k",
@@ -67,5 +132,113 @@
    }
   },
   "verified_how": "symbolic (product of X^2 - s X + k factors); exhaustive collinearity classification modulo 61-bit primes at conductors 16, 32, 64 (C program)"
+ },
+ "M.toe": {
+  "area": "coding",
+  "expr": "(TOE)  for pair-free S with |S| = m at most h, every Toeplitz minor tau(Q,w) = det(e_{w+j-i}(S)) of size Q at most m is NONZERO;  equivalently E_S . H has no q+1 consecutive vanishing coefficients for deg H = q &lt; m, H(0) nonzero      [REFUTED]",
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "holds_when": "Proposed for every pair-free S. Section 77 observed that Q at most m is NECESSARY and took it to be SUFFICIENT; that step is the error. Recorded as a tombstone because (TOE) is the general-line coverage of the safety half -- NS1002 section 27's \"quantitative base\" and NS1003 section 76(b)'s \"the keystone's difficulty in Toeplitz form\".",
+  "killed_by": "37d9826b",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "$$\\boxed{\\;τ(Q,w)=0\\quad\\text{whenever}\\quad μ < w \\le m/2\\ \\text{ and }\\ h-m+w \\le Q \\le h-w.\\;}$$",
+    "commit": "37d9826b",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "E_S": {
+    "range": "Z[zeta_{2h}][X]",
+    "role": "the error locator polynomial of S"
+   },
+   "Q": {
+    "range": "1 .. m",
+    "role": "the minor size, q+1"
+   },
+   "S": "O.T",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "m": {
+    "range": "at most h",
+    "role": "|S|"
+   },
+   "tau": {
+    "range": "Z[zeta_{2h}]",
+    "role": "the Toeplitz minor det(e_{w+j-i}(S)) of size Q"
+   },
+   "w": {
+    "range": "non-negative integers",
+    "role": "the window offset"
+   }
+  },
+  "verified_how": "none that survives -- refuted by a PROOF plus 13 explicit witnesses. It looked true because every family the campaign ever closed is parity-balanced, and the n = 16 scans (62 704 and 138 128 minors) stop at sizes where the counterexample rectangle has not yet opened.",
+  "why_closed": "FALSE, by a proof and 13 explicit witnesses. The parity-imbalance rectangle: with mu the smaller parity class count of the fold, tau(Q,w) = 0 whenever mu &lt; w &lt;= m/2 and h-m+w &lt;= Q &lt;= h-w, for every pair-free lift and every section -- the phases never enter, since eps_c^h = 1 for even h. The kernel of the singular system yields an H with h_0 and h_q both nonzero and the q+1 consecutive vanishing coefficients are exhibited, 13 of 13 cells at h = 16, 32, 64. Why it looked true: every family the campaign ever closed is parity-balanced (|U| = 128 at conductor 256 is V = Z/128, split 64:64; odd-step AP folds alternate parity), and the n = 16 scans stop at sizes below where the rectangle opens -- NO banked closed case is contradicted. What survives: (K1) is untouched (Q = 1 in the rectangle forces m = h, whose split is h/2 : h/2, a contradiction); the repaired hypotheses are M.toe_aliasing_threshold and the parity-balanced form (TOE-parallel), 0 of 38 balanced folds vanishing."
+ },
+ "M.toe_aliasing_threshold": {
+  "area": "coding",
+  "evidence": [
+   {
+    "commit": "9e5778c7",
+    "file": "experiments/ns1003cr_toe_refuted.py",
+    "kind": "COMPUTATION",
+    "measures": "vanishing of tau(Q,w) on either side of the aliasing threshold Q + m = h",
+    "null": "the threshold itself -- the two sides are reported separately, so the claim is falsified by any vanishing BELOW it and is not a global rate",
+    "scale": "6620 cells below the threshold, 19 360 above; separately 38 parity-balanced folds",
+    "verdict": "0 of 6620 vanish below the threshold; 44 of 19 360 above it; 0 of 38 balanced folds vanish"
+   }
+  ],
+  "expr": "(TOE&lt;=)   Q + m &lt;= h   =&gt;   tau(Q,w) != 0,  for every pair-free S and every window w",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "The clean repair of the refuted (TOE), and it is a WINDOW condition rather than a parity condition. The bialternant exponents of tau(Q,w) all lie in [0, Q+m-1]; two of them differ by h -- the only thing the refutation's proof uses -- only if Q+m-1 is at least h. Below that the involution D has nothing to act on. MEASURED, not proved.",
+  "kind": "INEQUALITY",
+  "payoff": "Turns the walls question into a theorem-shaped statement: zeta^h = -1 IS the wall of the box, an exponent window of width h is exactly where the frequency support reaches the wall and aliases onto itself, and the two D-eigenspaces are the even and odd classes of the fold -- the two parities of the standing wave. Safety becomes \"the window never reaches the wall\". The prize's own rung, a* = 8193 against h = 2^19, is six orders of magnitude below the threshold; the exposure is in the DESCENT's base, at conductor 256, where Q+m &gt; 128 is reachable.",
+  "provenance": [
+   {
+    "anchor": "> **`(TOE≤)`** *if `Q + m ≤ h` then `τ(Q,w) ≠ 0`, every pair-free `S`, every window.*",
+    "commit": "9e5778c7",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "Q": {
+    "range": "positive integers",
+    "role": "the minor size"
+   },
+   "S": "O.T",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "m": {
+    "range": "at most h",
+    "role": "|S|"
+   },
+   "tau": {
+    "range": "Z[zeta_{2h}]",
+    "role": "the Toeplitz minor of size Q at window w"
+   },
+   "w": {
+    "range": "non-negative integers",
+    "role": "the window offset"
+   }
+  },
+  "verified_how": "Measured: 6620 cells with Q+m at most h, ZERO vanishing; above the threshold 44 of 19 360 vanish, about 0.23 percent. The weaker parity form -- balanced folds never vanish -- also survives at 0 of 38. Harness experiments/ns1003cr_toe_refuted.py (3 s)."
  }
 }

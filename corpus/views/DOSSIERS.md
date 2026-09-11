@@ -381,7 +381,7 @@
 
 - **of** ['configuration'] → a subset of mu_n of size m = n - s; its elements are DOMAIN POINTS
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **288 live · 18 closed · 229 step(s) · 0 bridge(s) · 1 review(s) · 6 question(s)**
+- **290 live · 19 closed · 229 step(s) · 0 bridge(s) · 1 review(s) · 6 question(s)**
 
 **Live**
 
@@ -577,6 +577,7 @@
 | M.pair_quarter_affine | e_3(S) = e_3(S_0) + W * z^2 * cbar_1 * F(delta)     -- exactly affine | PROVED | LIVE | NOTE |
 | M.pairfree_class_cap | pair-freeness caps every depth-t class count at 2^{kappa - t} | PROVED | LIVE | NOTE |
 | M.panel_theorem | G^2 = {a = 1 mod 8}  (above conductor 8, the squares are exactly these),  so  Hom(G, F_2) = {1, chi_{-1}, chi_2, chi_{-2}} | DERIV | LIVE | NOTE |
+| M.parity_imbalance_rectangle | with V = fold(S), mu = min(#even classes, #odd classes):  tau(Q,w) = 0  whenever  mu &lt; w &lt;= m/2  AND  h-m+w &lt;= Q &lt;= h-w  -- for EVERY pair-free lift, every section, every choice of signs | PROVED | LIVE | NOTE |
 | M.parity_pincer | Z[zeta_{2h}] = Z[zeta_h] + zeta Z[zeta_h] splits darkness into   (D-even) e_3(U_0) + e_1(U_0) e_2(U_1) = 0 mod 4   AND   (D-odd) e_2(U_0) e_1(U_1) + e_3(U_1) = 0 mod 4 | DERIV | LIVE | NOTE |
 | M.parity_representer | the engine at Z   <=>   there exists mu* in ker Psi^T with R^T mu* = all-ones  mod rowspace(Psi) | THM | LIVE | NOTE |
 | M.parseval_hierarchy | sum_{c odd mod 2h} \\|p_{2^a}(c)\\|^2 = (h/2)*D_a,   D_a = sum_u (m_a(u) - m_a(u + N_a/2))^2,  N_a = 2h/2^a;   D_0 = 2n,  D_1 = 2*delta | PROVED | LIVE | NOTE |
@@ -651,6 +652,7 @@
 | M.tiv_is_chi_minus2 | the comma IS chi_{-2}(-1) = -1, with chi_{-2}(3) = +1 -- the sampler splits, the antipode is inert.   TIV = THE QUADRATIC CHARACTER OF -2: conductor 8, kernel {1, 3 mod 8}, norm form x^2 + 2y^2, 2-adic non-norms {5, 7 mod 8} | DERIV | LIVE | NOTE |
 | M.tiv_is_topological_charge | TIV = the TOPOLOGICAL PARITY CHARGE: superselected, non-radiating, and born at conductor 8 | DERIV | LIVE | NOTE |
 | M.tiv_ramification | the breaks of the local Galois group sit at the RULER values, the deepest break is the half-turn, and <3>'s unique involution IS the half-turn while the antipode stays OUTSIDE:   TIV = the antipode's class in (Z/2h)^x / <3>  =  {+-1} | DERIV | LIVE | NOTE |
+| M.toe_aliasing_threshold | (TOE&lt;=)   Q + m &lt;= h   =&gt;   tau(Q,w) != 0,  for every pair-free S and every window w | MEASURED | LIVE | NOTE |
 | M.top_layer_law | every phase member has p_b = 0 for all b <= kappa - 3: the top ANF layer is supported on the two monomials omitting the TOP TWO variables | MEASURED | LIVE | NOTE |
 | M.top_triple_deposit | the cubic's top coordinate is a UNIT at sigma_max = x_1 + x_2 + x_3 (the three largest points, unique by the total order);  reduced, it deposits 2 times an odd number at h + (sigma_max - 2h) | DERIV | LIVE | NOTE |
 | M.total_rigidity | total rigidity at mass at most 7, at EVERY conductor | DERIV | LIVE | NOTE |
@@ -696,6 +698,7 @@
 | M.mirror_law | the mirror law      [FALSE at h = 32] | CONJ | REFUTED | NOTE |
 | M.teichmuller_avoidance | a quarter-lift of n >= 2 points is never Teichmuller mod p_3^2      [FALSE] | CONJ | REFUTED | NOTE |
 | M.three_adic_unit_law | every phase word has e_3 not in p_3      [FALSE] | CONJ | REFUTED | NOTE |
+| M.toe | (TOE)  for pair-free S with \\|S\\| = m at most h, every Toeplitz minor tau(Q,w) = det(e_{w+j-i}(S)) of size Q at most m is NONZERO;  equivalently E_S . H has no q+1 consecutive vanishing coefficients for deg H = q &lt; m, H(0) nonzero      [REFUTED] | CONJ | REFUTED | NOTE |
 | M.valuation_descent_invariant | v(e_3) <= v(e_1) + v(e_2)      [FALSE] | CONJ | REFUTED | NOTE |
 | M.window_criterion | the window criterion      [RETRACTED -- image tails] | DERIV | REFUTED | NOTE |
 
@@ -1692,7 +1695,7 @@
 
 - **of** ['n', 'F'] → the n-th roots of unity in F^x
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **28 live · 1 closed · 1 step(s) · 0 bridge(s) · 6 review(s) · 0 question(s)**
+- **29 live · 1 closed · 1 step(s) · 0 bridge(s) · 6 review(s) · 0 question(s)**
 
 **Live**
 
@@ -1713,6 +1716,7 @@
 | K.cyclotomic.the_ntt_friendly_primes_lose_the_whole_fold_tower | Over a finite field the transform's zero set is closed under multiplication by p, and a gap closes every shell with 2^{s+e(p)} at most the gap, sharply, where e(p) is the level at which the powers of p contain the full principal congruence subgroup. e(p) is maximal exactly for p congruent to 1, -1 or n/2 - 1 mod n -- the NTT- and circle-friendly primes -- where no shell closes at any rung. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.two_powers_only | 2 is totally ramified in Q(zeta_n) iff n is a power of two. Small non-2-power orders are not miniature versions of this problem; they are different problems, and extrapolating through them misleads reliably. | PROVED | LIVE | NOTE |
 | K.dynamics.two_maps_share_the_name_fold | 'The fold' names TWO different dynamical systems. On exponents it is r -> 2r mod n: nilpotent at 2-power n, topological entropy ZERO, a 2-adic contraction. On points it is z -> z^2: a full 2-shift, entropy log 2, Haar, no attractor. | PROVED | LIVE | NOTE |
+| K.padic.safety_is_the_window_never_reaching_the_wall | zeta^h = -1 IS the wall of the box: an exponent window of width h is exactly where the frequency support reaches the wall and aliases onto itself, and the two eigenspaces of that aliasing are the even and odd classes of the fold -- the two parities of the standing wave. Safety is the statement that the window never reaches the wall. | MEASURED | LIVE | NOTE |
 | K.physics.the_absence_of_boosts_is_a_theorem | There are no boosts, and this is a theorem rather than a poverty of the model: the ultrametric's isometry group simply has none. | PROVED | LIVE | COMMIT |
 | K.physics.tower_is_a_ttn_not_a_mera | The tower is a tree tensor network, not a MERA, and the missing disentanglers explain the banked flatness. The de Sitter triple identity keeps only its rate, with the rest demoted to a fenced rhyme. | PROVED | LIVE | COMMIT |
 | M.accident_count_orthogonality | #{v : v(omega) = 0} = (1/p) sum_{lambda in F_p} prod_{i<L} (1 + 2 cos(2 pi lambda omega^i / p)) | PROVED | LIVE | NOTE |
@@ -1750,7 +1754,7 @@
 | L.hlp24_circle_starks | FOUND | 2026-08-26 | It reaches them FOR FREE -- and the earlier reading here was wrong. Appendix A performs NO transfer: Thms 4 and 5 reach circle codes because they make no assumption on the evaluation domain. So a theorem that DOES use smoothness gets no free ride. |
 | L.random_rs_capacity | FOUND | 2026-08-26 | Yes -- on a RANDOM domain. The prize's domain is maximally structured, so the whole difficulty is derandomisation. |
 
-**Not read yet** — 3850 mention(s) of 'smooth domain D = mu_n', 'domain' across 1079 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 3847 mention(s) of 'smooth domain D = mu_n', 'domain' across 1078 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1771,7 +1775,7 @@
 
 - **of** ['T', 'j'] → a ring element of Z[zeta_n]; its vanishing defines the family
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **222 live · 12 closed · 167 step(s) · 0 bridge(s) · 19 review(s) · 3 question(s)**
+- **223 live · 12 closed · 167 step(s) · 0 bridge(s) · 19 review(s) · 3 question(s)**
 
 **Live**
 
@@ -1806,6 +1810,7 @@
 | M.L2_theorem | v(e_2(A)) <= H/2 - 4   for odd pair-free \\|A\\| >= 3,   with equality iff A = point \\| full section of the opposite class | PROVED | LIVE | NOTE |
 | M.T1_constant_is_a_sum_of_level_payments | 2^a (2^b - 1) = 2^a + 2^{a+1} + ... + 2^{a+b-1},  one term per level of the tower;  and  a + b &lt; k  &lt;=&gt;  b &lt;= k-1-a:  the corner is exactly RUNNING OUT OF LEVELS | PROVED | LIVE | NOTE |
 | M.T1_is_a_tree_distance | v(e_j(V_d)) = 2^{a+b} - 2^a = v(1 - zeta^{d(j+1)}) - v(1 - zeta^d) | PROVED | LIVE | NOTE |
+| M.T2_corner_b2 | at the corner stratum b = 2 (4 divides j+1):  v(e_j(T)) = h  for EVERY section, every wall, every conductor | PROVED | LIVE | NOTE |
 | M.anf_ladder | e_3(U) = C_0 - 2 L(t) + 4 Q(t) - 8 Lambda(t)   EXACTLY   (C_0 the all-plus triple sum, L the columns, Q the pair-columns / Hessian, Lambda cubic) | DERIV | LIVE | NOTE |
 | M.antipodal_ladder_graded_by_merges | at d = h/2:  P_T(X) = prod_{c=1}^{h/2-1} (1 + delta_c X + u_c X^2) with v(delta_c) = h/2 exactly, so an odd e_j uses an ODD number r of deltas and its r-merge term sits at v &gt;= r h/2; the r = 1 term determines everything below 3h/2 | PROVED | LIVE | NOTE |
 | M.antipodal_law | v(e_1(S)) is a POWER OF TWO,  and  e_1(S) = y^r w^v  mod w^{2v}  for v < h/2:  one antipodal pair of odd classes at level 2v, one 2-mod-4 class per level below | MEASURED | LIVE | NOTE |
@@ -3144,7 +3149,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 - **NOT** NOT the family F_j, which is the SET on which e_j vanishes -- safety(j) is the assertion that F_j has no pair-free member of size >= j. And NOT the MCA/list half of the prize, which this arc does not address
 - definition: `FORMAL` at `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 - kin: O.family, O.rho_sigma, O.e_j — separation: F_j is a set of configurations; safety(j) is a predicate on the whole conductor. rho_sigma is the arithmetic residual this half leaves, a single real number, not a yes/no
-- **91 live · 8 closed · 46 step(s) · 0 bridge(s) · 0 review(s) · 5 question(s)**
+- **92 live · 8 closed · 46 step(s) · 0 bridge(s) · 0 review(s) · 5 question(s)**
 
 **Live**
 
@@ -3187,6 +3192,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | K.coding.three_proved_results_never_used | Three results were listed as proved and never used against the open link: the flatness dual (since taken up), the kernel window theorem, and the adder/Walsh dictionary. The second was RETIRED by a later audit -- it conflated two objects that share the name -- so the standing list is two. | PROVED | LIVE | NOTE |
 | K.coding.three_regimes_and_why_the_window_is_open | Johnson is what section-independent energy can certify, so it is blind to sections and to the safety condition; Elias is the archimedean bulk, where the lower half is proved. The open window is the 2-adic fine structure of the antipodal imbalance -- an uncertainty principle at prime-power order, open for smooth domains because the residue field is F_2. | DERIV | LIVE | COMMIT |
 | K.coding.three_statements_are_one_equation | The operator collapse, the exit statement and the elementary form are one equation, verified as a single object from three sides -- so the chain's three vocabularies are three readings rather than three results. | DERIV | LIVE | NOTE |
+| K.coding.toe_is_false_and_the_s2_row_loses_an_owner | (TOE), the general-line coverage of the safety half, is FALSE -- proved, not sampled -- and at the prize's own range the counterexample rectangle is non-empty for essentially every parity-unbalanced pair-free set of size at least 65. The S2 row therefore loses one of its two candidate owners; the survivor is the O026 pencil line, which does not route through (TOE). | PROVED | LIVE | NOTE |
 | K.coding.twelve_mechanisms_and_one_gate | The safety chain reduces to twelve mechanisms and one gate, stated with no sums, no Newton, no residuals and no combinatorics -- and the one gate is TIV-freeness, with its conditions named honestly. | DERIV | LIVE | NOTE |
 | K.coding.uncertified_is_not_a_collision | The fold of the tree is FRI's own fold, x -&gt; x^2 with the trace summing over the fibre, so depth is the number of FRI folds a configuration survives before becoming crystalline. Past depth 4 what fails is the three-digit band test, not the safety condition: every record still keeps a finite valuation in the same range as the certified family's. | MEASURED | LIVE | COMMIT |
 | K.combinatorics.census_evidence_is_capped_by_mass | An exhaustive census is evidence for a conjecture only up to the mass it can hold. Both prime-3 refutations were invisible to the census supporting them for exactly that reason, so any successor conjecture should be stated with the mass its evidence reaches. | PROVED | LIVE | NOTE |
@@ -3653,7 +3659,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 - **NOT** NOT a subset of mu_{2h}: a section is a set-theoretic section of mu_{2h} -> mu_h, so 2^{h-2} distinct sections share one class set and the ground is only one of them; NOT the accident count O.harith despite the name wall; NOT the error support O.T
 - definition: `FORMAL` at `ae83d30a` notes/PRIZE_PROOF_NS1003_20260907.md
 - kin: O.e_j, O.domain, O.safety
-- **62 live · 8 closed · 7 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
+- **64 live · 8 closed · 7 step(s) · 0 bridge(s) · 0 review(s) · 2 question(s)**
 
 **Live**
 
@@ -3666,6 +3672,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | K.cyclotomic.the_atom_generates_every_ground | The atom q_m = 2/(1 - zeta^m) is an integer of Z[zeta] and the Cayley transform of the root, with reflection and fold laws and the ruler v(q_m) = h - 2^{v_2 m}. Every ground of every wall set is a Laurent polynomial in atoms of the wall differences and of the half circle, and at the middle layer an involution makes every k-flip record the ground of a (k+2)-wall set of the mirror pair. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.the_corner_is_a_containment_and_self_similar | The corner h \\| d(j+1) is not a divisibility hypothesis but a containment: the layer names the subgroup Lambda_{v_2(j+1)} and the corner is the wall pair lying inside it. Inside, the record factors as P_sub times rigid factors with P_sub the SAME wall problem on the subgroup, so the self-dual middle layer is the deepest containment, b = k-1, not a special case. | PROVED | LIVE | NOTE |
 | K.cyclotomic.the_energy_identity_predates_its_fold_reading | The energy identity E_T(X)E_T(-X) = (1 - X^{2h})/((1-X^2)(1-zeta^{2d}X^2)) for every section is proved here in the wave picture, a day before section 120 re-derives it as the norm of the Kummer step. It carries a middle Pell relation on the whole section cube, and global hyperbolicity holds in the section direction while failing in the conductor direction. | PROVED | LIVE | COMMIT |
+| K.cyclotomic.the_residual_corner_is_thirteen_cells | T2 closes the corner stratum b = 2 and section 114 separately closes a = 2, so on the wall-pair family the residual open corner is exactly a at least 3 AND b at least 3 with a+b greater than k. At the prize's conductor 256 that is thirteen cells -- a finite list, not a parametric family. | PROVED | LIVE | NOTE |
 | K.cyclotomic.the_wall_pair_theorem | Four proved mechanisms -- Lucas at even layers, the fold when a+b is under k, octave rigidity when the ground is under one octave, and the F_2-affine level-1 residue -- give e_j(T) nonzero with its valuation EXACTLY, for every section, on all but one stratum. (K1) is therefore proved on the wall-pair family at conductors 16, 32 and 64, and everywhere except the middle layer with a at least 4. | PROVED | LIVE | NOTE |
 | K.cyclotomic.wall_record_factors_along_the_tower | Sorting the circle by the 2-adic level of each class factors a wall record polynomial into one transversal per level. Exactly one level is deficient, i = v_2(d), and the removed class 0 never appears at any level -- it is the bottom of the tower, which is why the tower has k levels and not k+1. | PROVED | LIVE | NOTE |
 | K.method.one_cell_carries_two_different_refutations | One cell carries both refutations: h = 32, d = 16, j = 7 has sections at v = 49, which on 2026-09-10 broke the corner-depth recursion (49 exceeds V = 48 and is odd, which the recursion cannot produce) and on 2026-09-11 broke the tie-freeness reading with a Newton edge of slope -1/h. A proposed corner law should be tested there first. | MEASURED | LIVE | NOTE |
@@ -3680,6 +3687,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | K.padic.two_dual_trees_under_the_kummer_pairing | The campaign has two ultrametric trees, not one: the position tree whose balls are the cosets of 2^a Z/2h, and the value tree whose balls are the rungs e_j(T) mod 2^{t+1}. They are dual under the Kummer pairing -- roots of unity act on positions, the Galois group on values -- and the atom is a horofunction with the horoball rule as its triangle law. | PROVED | LIVE | COMMIT |
 | M.T1_constant_is_a_sum_of_level_payments | 2^a (2^b - 1) = 2^a + 2^{a+1} + ... + 2^{a+b-1},  one term per level of the tower;  and  a + b &lt; k  &lt;=&gt;  b &lt;= k-1-a:  the corner is exactly RUNNING OUT OF LEVELS | PROVED | LIVE | NOTE |
 | M.T1_is_a_tree_distance | v(e_j(V_d)) = 2^{a+b} - 2^a = v(1 - zeta^{d(j+1)}) - v(1 - zeta^d) | PROVED | LIVE | NOTE |
+| M.T2_corner_b2 | at the corner stratum b = 2 (4 divides j+1):  v(e_j(T)) = h  for EVERY section, every wall, every conductor | PROVED | LIVE | NOTE |
 | M.antipodal_ladder_graded_by_merges | at d = h/2:  P_T(X) = prod_{c=1}^{h/2-1} (1 + delta_c X + u_c X^2) with v(delta_c) = h/2 exactly, so an odd e_j uses an ODD number r of deltas and its r-merge term sits at v &gt;= r h/2; the r = 1 term determines everything below 3h/2 | PROVED | LIVE | NOTE |
 | M.band_law_and_the_two_speeds | band(V_d) = 1 + 2 v_2(d)  for depth &lt;= 4;  band_{2h}(x) = (1/2) band_h(x + sigma x);  [h; h/2]_zeta = i sqrt2 (1 + O(p^{3h/4})),  v([h;h/2] - i sqrt2) = 5h/4 | MEASURED | LIVE | COMMIT |
 | M.binomial_form | e_j(T) = sum_i (-1)^i N_i p^i,   N_i = sum_{\\|S\\|=j} eps_S C(sigma(S), i)  in Z;   v(e_j(T)) >= min_i ( h . v_2(N_i) + i ) | PROVED | LIVE | NOTE |
@@ -3752,6 +3760,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | id | asks | buys |
 |---|---|---|
 | Q.orbit_count_of_L_32 | How many affine orbits does the locus L_32 = {V subset Z/32 : e_3(V) = 0 in F_2[y]/(y^32 - 1)} have, and is every orbit an antipodal wall pair or a decimation of a smaller locus? L_8 is exactly one orbit (the wall pair); L_16 is four, containing the wall pair and 2.L_8 plus two orbits not yet identified. | It decides whether the two-digit binding statement is a theorem or a census. If the orbit count stays small and every orbit is a wall pair or a decimation, the decimation induction closes (2D) parametrically; if it grows with h, (2D) likely has no parametric proof and stays conductor-by-conductor. The note calls it the single most informative number in the plan. |
+| Q.the_corner_diagonal_clause | Which reading of section 114's diagonal clause is right, and does the diagonal law survive? L14's table agrees with the off-diagonal law h + 2^b + 2^min(a,b) - 6 on all 21 cells in its regime but disagrees with the diagonal clause "one 2^a - 2 deeper" on 5 of 8 cells: (k,a,b) = (4,3,3) measured 24 vs 32, (5,3,3) 40 vs 48, (5,4,4) 64 vs 72, (6,5,5) 154 vs 152, (7,6,6) 314 vs 312. Four of the five are a = b = k-1, the edge of the family. | The diagonal is where the deepest corner values live, so it is where any bound on the corner maximum is decided. Until it is settled, the diagonal cells of the residual corner rest on two incompatible numbers. |
 
 **Not read yet** — 30 mention(s) of 'wall pair V_d and its sections', 'wall pair', 'wall_pair' across 6 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -3847,7 +3856,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 
 ten graded ways a thing can be missing -- refuted, not-posable, refused at typing, not invoked, not supplied -- each with attested exemplars, so 'we do not have it' is never one undifferentiated verdict
 
-- **28 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **29 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -3877,6 +3886,7 @@ ten graded ways a thing can be missing -- refuted, not-posable, refused at typin
 | K.coding.the_spin_form_is_orthogonal_to_detection | The spin form is completely understood -- evenness, polarization, radical, degeneracy -- and measured ORTHOGONAL to the detection question: the Arf value is engine-independent, with absorbed and obstructed populations balanced across both classes. | MEASURED | LIVE | NOTE |
 | K.coding.the_vacuity_theorems_are_theorems | The pigeonhole is PROVABLY vacuous and overlap counting provably vacuous at every rate, and these are stated as theorems rather than as apologies -- so the result is not a repackaged triviality and the open items are the only inputs the chain cannot supply itself. | PROVED | LIVE | NOTE |
 | K.coding.three_proved_results_never_used | Three results were listed as proved and never used against the open link: the flatness dual (since taken up), the kernel window theorem, and the adder/Walsh dictionary. The second was RETIRED by a later audit -- it conflated two objects that share the name -- so the standing list is two. | PROVED | LIVE | NOTE |
+| K.coding.toe_is_false_and_the_s2_row_loses_an_owner | (TOE), the general-line coverage of the safety half, is FALSE -- proved, not sampled -- and at the prize's own range the counterexample rectangle is non-empty for essentially every parity-unbalanced pair-free set of size at least 65. The S2 row therefore loses one of its two candidate owners; the survivor is the O026 pencil line, which does not route through (TOE). | PROVED | LIVE | NOTE |
 | K.coding.twelve_mechanisms_and_one_gate | The safety chain reduces to twelve mechanisms and one gate, stated with no sums, no Newton, no residuals and no combinatorics -- and the one gate is TIV-freeness, with its conditions named honestly. | DERIV | LIVE | NOTE |
 | K.lattice.residue_is_blocked_for_stated_reasons | The general theorem for the residue is blocked by TWO INDEPENDENT STRUCTURAL OBSTRUCTIONS, not by unfinished effort: the subgroup is p^{1/32} where nontrivial Gauss-sum bounds need about p^{1/4}, and the ternary cube sits below the lattice's smoothing scale. Both say the same thing -- the count is a discrepancy question in exactly the regime where discrepancy is not controlled. | PROVED | LIVE | NOTE |
 | K.method.absence_is_graded_not_binary | The earlier programme graded absence into ten kinds with attested exemplars -- refuted, not-posable, refused at typing, not invoked, not supplied -- so that 'we do not have it' is never one undifferentiated verdict. | PROVED | LIVE | COMMIT |
@@ -3931,12 +3941,13 @@ handing each track to a judge instructed to referee rather than summarise, and r
 
 an arithmetic accident read as a sampling failure: mutual coherence zero and Nyquist exact, so an accident is aliasing rather than noise
 
-- **1 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **2 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.padic.safety_is_the_window_never_reaching_the_wall | zeta^h = -1 IS the wall of the box: an exponent window of width h is exactly where the frequency support reaches the wall and aliases onto itself, and the two eigenspaces of that aliasing are the even and odd classes of the fold -- the two parities of the standing wave. Safety is the statement that the window never reaches the wall. | MEASURED | LIVE | NOTE |
 | M.sporadic_is_a_short_vector | a sporadic solution IS a nonzero short lattice vector | PROVED | LIVE | NOTE |
 
 **Derivation steps**
@@ -3945,7 +3956,7 @@ an arithmetic accident read as a sampling failure: mutual coherence zero and Nyq
 |---|---|---|---|---|
 | M.sporadic_is_a_short_vector | M.weight_floor | C.canonical_embedding | LIVE | the short-vector identification is what makes a lattice floor apply |
 
-**Not read yet** — 60 mention(s) of 'accident as aliasing', 'aliasing' across 24 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 59 mention(s) of 'accident as aliasing', 'aliasing' across 23 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -4057,7 +4068,7 @@ the Hadamard butterfly is rank 1 mod 2 so there is no QFT here; the one survivin
 
 angular = Galois, radial = fold: the two independent directions the domain offers, and the reason one cannot substitute for the other
 
-- **6 live · 0 closed · 4 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **7 live · 0 closed · 4 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -4069,6 +4080,7 @@ angular = Galois, radial = fold: the two independent directions the domain offer
 | K.coding.two_coordinate_systems_are_one_equation | The corpus's two coordinate systems -- parity halves and the antipodal fold -- are one equation: the fold equation is Newton's identity for the core, and its odd part is exactly the proportionality of the core's parity halves. | PROVED | LIVE | NOTE |
 | K.cyclotomic.angular_is_galois_radial_is_fold | The domain offers two independent directions: angular is Galois, radial is the fold. That is why folding can never reach what only Galois sees, and it is the structural reason the two halves need different tools. | PROVED | LIVE | COMMIT |
 | K.dynamics.two_maps_share_the_name_fold | 'The fold' names TWO different dynamical systems. On exponents it is r -> 2r mod n: nilpotent at 2-power n, topological entropy ZERO, a 2-adic contraction. On points it is z -> z^2: a full 2-shift, entropy log 2, Haar, no attractor. | PROVED | LIVE | NOTE |
+| K.padic.safety_is_the_window_never_reaching_the_wall | zeta^h = -1 IS the wall of the box: an exponent window of width h is exactly where the frequency support reaches the wall and aliases onto itself, and the two eigenspaces of that aliasing are the even and odd classes of the fold -- the two parities of the standing wave. Safety is the statement that the window never reaches the wall. | MEASURED | LIVE | NOTE |
 
 **Derivation steps**
 
@@ -5329,7 +5341,7 @@ where an IOP becomes an argument: BCS, state restoration, round-by-round error. 
 
 pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is also the q-adic tree
 
-- **38 live · 3 closed · 19 step(s) · 1 bridge(s) · 6 review(s) · 0 question(s)**
+- **39 live · 3 closed · 19 step(s) · 1 bridge(s) · 6 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5361,6 +5373,7 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 | K.cyclotomic.the_energy_identity_predates_its_fold_reading | The energy identity E_T(X)E_T(-X) = (1 - X^{2h})/((1-X^2)(1-zeta^{2d}X^2)) for every section is proved here in the wave picture, a day before section 120 re-derives it as the norm of the Kummer step. It carries a middle Pell relation on the whole section cube, and global hyperbolicity holds in the section direction while failing in the conductor direction. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.the_galois_tree_is_a_merkle_tree | The binary tree of subfields under Q(zeta_{2h}) is a Merkle tree whose hash is the relative norm and whose root is N_Q(e_j(T)) in Z; depth is preserved at every node, so the safety condition is exactly "root hash nonzero" and the rung ladder is its 2-adic expansion. Its odd part is the residue (E4), and (E4) is not empty. | PROVED | LIVE | NOTE |
 | K.cyclotomic.the_ntt_friendly_primes_lose_the_whole_fold_tower | Over a finite field the transform's zero set is closed under multiplication by p, and a gap closes every shell with 2^{s+e(p)} at most the gap, sharply, where e(p) is the level at which the powers of p contain the full principal congruence subgroup. e(p) is maximal exactly for p congruent to 1, -1 or n/2 - 1 mod n -- the NTT- and circle-friendly primes -- where no shell closes at any rung. | PROVED | LIVE | COMMIT |
+| K.cyclotomic.the_residual_corner_is_thirteen_cells | T2 closes the corner stratum b = 2 and section 114 separately closes a = 2, so on the wall-pair family the residual open corner is exactly a at least 3 AND b at least 3 with a+b greater than k. At the prize's conductor 256 that is thirteen cells -- a finite list, not a parametric family. | PROVED | LIVE | NOTE |
 | K.cyclotomic.the_wall_pair_theorem | Four proved mechanisms -- Lucas at even layers, the fold when a+b is under k, octave rigidity when the ground is under one octave, and the F_2-affine level-1 residue -- give e_j(T) nonzero with its valuation EXACTLY, for every section, on all but one stratum. (K1) is therefore proved on the wall-pair family at conductors 16, 32 and 64, and everywhere except the middle layer with a at least 4. | PROVED | LIVE | NOTE |
 | K.cyclotomic.wall_record_factors_along_the_tower | Sorting the circle by the 2-adic level of each class factors a wall record polynomial into one transversal per level. Exactly one level is deficient, i = v_2(d), and the removed class 0 never appears at any level -- it is the bottom of the tower, which is why the tower has k levels and not k+1. | PROVED | LIVE | NOTE |
 | K.dynamics.fold_is_a_lossless_power_map | Dynamically the fold is a power map: a full shift, lossless, with no attractor -- anti-Lorenz. That is why the skeleton is solvable, and it is why Lorenz-style chaos imports nothing. | PROVED | LIVE | COMMIT |
@@ -6317,7 +6330,7 @@ bounding how much mass a signed sum can put on one value; safety read as anticon
 
 C(m,j) is odd exactly when bits(j) are a submask of bits(m)
 
-- **34 live · 1 closed · 12 step(s) · 0 bridge(s) · 5 review(s) · 0 question(s)**
+- **35 live · 1 closed · 12 step(s) · 0 bridge(s) · 5 review(s) · 0 question(s)**
 
 **Live**
 
@@ -6346,6 +6359,7 @@ C(m,j) is odd exactly when bits(j) are a submask of bits(m)
 | K.cyclotomic.one_identity_replaces_the_wall_calculus | The fold is forced by the two lifts of a class being negatives of each other, and everything built by hand above it is a corollary: the wall function is its ground in two lines, T1 is three lines, octave rigidity is minus-one equals one mod two, and every h the campaign tracked is the single v(2) in one identity. The constants were never parameters. | PROVED | LIVE | NOTE |
 | K.cyclotomic.one_polynomial_generates_every_record | Every record of every section at every layer is a weighted sum of Newton divided differences of ONE polynomial at the wall nodes, with the flipped points entering as further nodes at successive octaves. Modulo 8 the Newton series stops at third order, so the safety condition for a family is that the relative trace to Q(zeta_8) of a three-term series is nonzero for every flip set. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.the_galois_energy_and_the_ramified_residue_are_one | For any element of the cyclotomic ring, the mean squared modulus over the Galois orbit equals the element modulo the ramified prime. So the Galois energy is odd exactly when the element is a unit there -- the archimedean energy and the 2-adic residue are one quantity read two ways, and the parity lemma is about elements, not about records. | PROVED | LIVE | COMMIT |
+| K.cyclotomic.the_residual_corner_is_thirteen_cells | T2 closes the corner stratum b = 2 and section 114 separately closes a = 2, so on the wall-pair family the residual open corner is exactly a at least 3 AND b at least 3 with a+b greater than k. At the prize's conductor 256 that is thirteen cells -- a finite list, not a parametric family. | PROVED | LIVE | NOTE |
 | K.cyclotomic.the_skeleton_leaves_the_same_residue | Four one-line identities -- the lift form, the Frobenius tower, duality, and the proved low layers -- leave an EMPTY residue at h = 8, so safety at conductor 16 is proved outright with no census and no section enumeration. At h = 16 the residue is 59 of 36 016 cells, every one within 1 of the middle layer, and the largest family is exactly the corner wall pairs. | PROVED | LIVE | NOTE |
 | K.cyclotomic.the_wall_pair_theorem | Four proved mechanisms -- Lucas at even layers, the fold when a+b is under k, octave rigidity when the ground is under one octave, and the F_2-affine level-1 residue -- give e_j(T) nonzero with its valuation EXACTLY, for every section, on all but one stratum. (K1) is therefore proved on the wall-pair family at conductors 16, 32 and 64, and everywhere except the middle layer with a at least 4. | PROVED | LIVE | NOTE |
 | K.method.f2_turns_every_tie_into_a_census | Off the containment the ultrametric isosceles law makes one term strictly minimal and the valuation decides; inside it the valuations tie and the decision passes to the units. Because the residue field at the ramified prime is F_2, a tie can only be broken by a parity -- which is why every corner attack in this campaign has turned into a count. | DERIV | LIVE | NOTE |
@@ -7483,7 +7497,7 @@ the physical reading: paucity of resonant triples for free particles with quadra
 
 keeping retractions as a numbered standing list rather than as edits, so the count of what was withdrawn is itself visible
 
-- **47 live · 3 closed · 0 step(s) · 0 bridge(s) · 1 review(s) · 0 question(s)**
+- **48 live · 3 closed · 0 step(s) · 0 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
@@ -7521,6 +7535,7 @@ keeping retractions as a numbered standing list rather than as edits, so the cou
 | K.coding.three_convention_hazards | Three conventions have each produced a documented bug -- the wrap sign (twice), level orientation, and transform direction -- so the normative document fixes all three and BANS the word 'horizon', which had been used in at least four incompatible senses. | PROVED | LIVE | NOTE |
 | K.coding.three_generations_of_the_conjecture | Three generations of the same conjecture, the first two disclaimed in print by their own proposers: [Hab22] s3.6 on Conjecture 8.4 ('stated isolated from any general conjectured properties on Reed-Solomon codes'), [DG25] s5 on its own amendment ('our confidence ... is rather low'), and [CGHLL26] Conjecture 1 -- the first with a stated mechanism and a calibration. | PROVED | LIVE | NOTE |
 | K.coding.three_proved_results_never_used | Three results were listed as proved and never used against the open link: the flatness dual (since taken up), the kernel window theorem, and the adder/Walsh dictionary. The second was RETIRED by a later audit -- it conflated two objects that share the name -- so the standing list is two. | PROVED | LIVE | NOTE |
+| K.coding.toe_is_false_and_the_s2_row_loses_an_owner | (TOE), the general-line coverage of the safety half, is FALSE -- proved, not sampled -- and at the prize's own range the counterexample rectangle is non-empty for essentially every parity-unbalanced pair-free set of size at least 65. The S2 row therefore loses one of its two candidate owners; the survivor is the O026 pencil line, which does not route through (TOE). | PROVED | LIVE | NOTE |
 | K.coding.two_retractions_inside_the_arc | Two claims of this arc were withdrawn by their own author: the size-6 cores and collision alternative were a pairing artefact (the decomposition law had paired antipodes only within one sign circle), and a finite reduction to conductor 16 failed because the wrap is not fold data. | PROVED | LIVE | NOTE |
 | K.combinatorics.census_evidence_is_capped_by_mass | An exhaustive census is evidence for a conjecture only up to the mass it can hold. Both prime-3 refutations were invisible to the census supporting them for exactly that reason, so any successor conjecture should be stated with the mass its evidence reaches. | PROVED | LIVE | NOTE |
 | K.lattice.three_objects_are_called_the_weight_floor | THREE different statements are called the weight floor: the LIVE ideal-lattice minimum w >= p^{2/d} (16 at deployed parameters), the REFUTED odd-tower ambiguity threshold, and the EFFECTIVE floor w ~ 29 where the accident mass actually sits. The first two share only the phrase; the third refines the first by nearly a factor of two. | PROVED | LIVE | NOTE |
@@ -7826,7 +7841,13 @@ the self-similar pattern Lucas' theorem draws in Pascal's triangle mod 2; the sa
 
 whether the signs of a signed sum conspire; the axis a whole class of proofs needs and cannot have
 
-- **0 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **1 live · 1 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.coding.toe_is_false_and_the_s2_row_loses_an_owner | (TOE), the general-line coverage of the safety half, is FALSE -- proved, not sampled -- and at the prize's own range the counterexample rectangle is non-empty for essentially every parity-unbalanced pair-free set of size at least 65. The S2 row therefore loses one of its two candidate owners; the survivor is the O026 pencil line, which does not route through (TOE). | PROVED | LIVE | NOTE |
 
 **Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
 
@@ -7895,7 +7916,13 @@ one function s(a) = 1 - zeta^a under three laws -- lowbit valuation, sines normi
 
 solvability on a support read as a gap of prescribed length in an explicit Fourier window
 
-- **0 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **1 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.padic.safety_is_the_window_never_reaching_the_wall | zeta^h = -1 IS the wall of the box: an exponent window of width h is exactly where the frequency support reaches the wall and aliases onto itself, and the two eigenspaces of that aliasing are the even and odd classes of the fold -- the two parities of the standing wave. Safety is the statement that the window never reaches the wall. | MEASURED | LIVE | NOTE |
 
 **Derivation steps**
 
@@ -8486,7 +8513,7 @@ the field's shared counterexample template: two monomials whose exponent gap is 
 
 |x+y| = max(|x|,|y|) unless the minimum is attained twice, so only differences inform and the only conclusion available is a tie
 
-- **43 live · 3 closed · 22 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
+- **44 live · 3 closed · 22 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
@@ -8512,6 +8539,7 @@ the field's shared counterexample template: two monomials whose exponent gap is 
 | K.cyclotomic.rigidity_is_flip_independent | Every full transversal of mu_{2M} has the same valuation profile v(e_r) = M - 2^{v_2 r}, independently of which of the 2^M lift patterns is chosen. Section 115's half-circle law is only the ground case; the flips cost an octave each and the ultrametric pins the profile. | PROVED | LIVE | NOTE |
 | K.cyclotomic.the_atom_generates_every_ground | The atom q_m = 2/(1 - zeta^m) is an integer of Z[zeta] and the Cayley transform of the root, with reflection and fold laws and the ruler v(q_m) = h - 2^{v_2 m}. Every ground of every wall set is a Laurent polynomial in atoms of the wall differences and of the half circle, and at the middle layer an involution makes every k-flip record the ground of a (k+2)-wall set of the mirror pair. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.the_corner_is_a_containment_and_self_similar | The corner h \\| d(j+1) is not a divisibility hypothesis but a containment: the layer names the subgroup Lambda_{v_2(j+1)} and the corner is the wall pair lying inside it. Inside, the record factors as P_sub times rigid factors with P_sub the SAME wall problem on the subgroup, so the self-dual middle layer is the deepest containment, b = k-1, not a special case. | PROVED | LIVE | NOTE |
+| K.cyclotomic.the_residual_corner_is_thirteen_cells | T2 closes the corner stratum b = 2 and section 114 separately closes a = 2, so on the wall-pair family the residual open corner is exactly a at least 3 AND b at least 3 with a+b greater than k. At the prize's conductor 256 that is thirteen cells -- a finite list, not a parametric family. | PROVED | LIVE | NOTE |
 | K.cyclotomic.the_wall_pair_theorem | Four proved mechanisms -- Lucas at even layers, the fold when a+b is under k, octave rigidity when the ground is under one octave, and the F_2-affine level-1 residue -- give e_j(T) nonzero with its valuation EXACTLY, for every section, on all but one stratum. (K1) is therefore proved on the wall-pair family at conductors 16, 32 and 64, and everywhere except the middle layer with a at least 4. | PROVED | LIVE | NOTE |
 | K.cyclotomic.two_routes_land_on_the_same_residue_locus | S1 + S2 + S1' certify every (fold, layer) cell in every scan except the middle layer of the wall pairs with 16 dividing d -- one family, one layer, per conductor. NS1003 section 114 reached exactly that locus by a completely different route, as "the first rung at the middle layer is solvable if and only if 16 divides d". Neither cites the other. | PROVED | LIVE | NOTE |
 | K.method.a_unique_minimum_is_the_engine_of_every_proved_case | Every closed case of the safety condition closes the same way: a unique minimal term cannot cancel. Transversality is an ABSENCE -- the emptiness of the common zero set of the rungs on the section cube -- not a symmetry, and the rung-2 systems have far too few conditions for Chevalley-Warning or Ax-Katz to say anything. | DERIV | LIVE | COMMIT |

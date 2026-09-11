@@ -7982,6 +7982,38 @@
   "status": "DERIV",
   "verified_how": "[P]; and the same Fermat-quotient layer is shown to carry the characteristic-zero rigidity as well"
  },
+ "K.coding.toe_is_false_and_the_s2_row_loses_an_owner": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.sign_coherence",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic",
+   "D.combinatorics"
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.safety",
+  "payoff": "Closes a route the campaign had been carrying since section 77 and says exactly what it cost: NS1002 section 27's quantitative base is false as stated, so the descent's base is unowned by this argument. It also fences the damage -- (K1) is untouched, no banked closed case is contradicted, and the repaired hypothesis is a window condition rather than a parity one. What remains genuinely open is narrower: a failing minor yields a pair (S,H) with a gap, but for a real safety violation H would have to be an actual line's polynomial, and nothing shows that.",
+  "provenance": [
+   {
+    "anchor": "for essentially every parity-unbalanced `U` of size `≥ 65`. So the `S2` row loses one of its two",
+    "commit": "37d9826b",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "(TOE), the general-line coverage of the safety half, is FALSE -- proved, not sampled -- and at the prize's own range the counterexample rectangle is non-empty for essentially every parity-unbalanced pair-free set of size at least 65. The S2 row therefore loses one of its two candidate owners; the survivor is the O026 pencil line, which does not route through (TOE).",
+  "states": "M.parity_imbalance_rectangle",
+  "status": "PROVED",
+  "verified_how": "Proved by the parity-imbalance rectangle, with 13 of 13 exhibited counterexamples at h = 16, 32, 64 producing the lacunary product directly. The fencing is checked: Q = 1 inside the rectangle forces m = h, whose parity split is h/2 : h/2, a contradiction, so (K1) cannot be reached; and every family the campaign closed is parity-balanced, so the 62 704 and 138 128 minor scans at n = 16 are not contradicted. Harness experiments/ns1003cr_toe_refuted.py (3 s), write-up notes/TOE_REFUTED_20260911.md."
+ },
  "K.coding.twelve_mechanisms_and_one_gate": {
   "concepts": [
    "C.the_comma",

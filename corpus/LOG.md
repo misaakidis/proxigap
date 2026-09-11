@@ -4467,3 +4467,45 @@ another. The correction it carries: *more room toward the root* is true of the c
 and **false** of the fold tower, where conditions are conserved and no level can be cheap.
 
 `--lint`: 0 problems. `{claims 368→372, formulas 592→598, questions 20→21}`.
+
+## Batch 75 — (TOE) is false, and the wall is a threshold
+
+**Span** `08ca7623` → `99035831` (8 commits, 6 substantive notes).
+Cursor `1d19eff0` → `08ca7623`; 48/60 processed, 12 remaining.
+
+**A named campaign hypothesis is refuted, by a proof.** `(TOE)` — §77's "every Toeplitz minor
+of size `Q ≤ m` is nonzero", the **general-line coverage of the safety half** — is FALSE.
+`M.parity_imbalance_rectangle`: with `μ` the smaller parity class of the fold,
+`τ(Q,w) = 0` whenever `μ < w ≤ m/2` and `h−m+w ≤ Q ≤ h−w`, for **every** pair-free lift. The
+phases never enter, since `ε_c^h = 1` for even `h` — *the one place in the campaign where the
+`2^m` sections are provably irrelevant.* `13/13` cells at `h = 16, 32, 64` exhibit the lacunary
+product directly, so the **conclusion** falls, not just the criterion. `(TOE)` was never banked;
+it goes in now as a tombstone with its refutation attached.
+
+**Why it looked true, checked rather than asserted.** Every family the campaign ever closed is
+parity-*balanced* — `|U| = 128` at conductor `256` is `V = ℤ/128`, split `64:64`; odd-step AP
+folds alternate parity — and the `n = 16` scans (`62 704` and `138 128` minors) stop below the
+size where the rectangle opens. **No banked closed case is contradicted**, and `(K1)` is
+untouched (`Q = 1` inside the rectangle forces `m = h`, whose split is `h/2 : h/2`).
+
+**The repair is a threshold, and it answers the standing "walls" question.**
+`M.toe_aliasing_threshold`: `Q + m ≤ h ⟹ τ(Q,w) ≠ 0` — `6620` cells below, **zero** vanishing;
+`44/19 360` above. `ζ^h = −1` **is** the wall of the box, and the two eigenspaces of the
+aliasing are the even and odd classes of the fold. The prize's own rung (`a* = 8193` against
+`h = 2^19`) sits six orders of magnitude below the threshold; **the exposure is in the
+descent's base**, at conductor `256`, where `Q+m > 128` is reachable.
+
+**And the corner shrinks to a list.** `M.half_circle_functional_equation`
+(`Φ(ζX)(1+X) = Φ(X)(1−X)`, so `v(φ_t) = h − 2^{v₂(t)}` — **a measured law, now three lines**)
+supplies the ground that `T2` needed, `M.T2_corner_b2` closes the whole `b = 2` stratum for
+every section and every conductor, and with §114's `a = 2` the residual open corner is exactly
+`a ≥ 3` **and** `b ≥ 3` — **thirteen cells at conductor `256`**.
+
+**One contradiction recorded, not resolved.** L14's table agrees with §114's *off-diagonal* law
+on all `21` cells in its regime — an independent confirmation — and **disagrees with its
+diagonal clause on `5` of `8`**. The clause's wording admits two readings that coincide on
+exactly the three agreeing cells, and the two scans reach different conductors. Filed as
+`Q.the_corner_diagonal_clause` and added to `open_contradictions`: **reconciliation, not
+retraction**, and it matters because the diagonal is where the deepest corner values live.
+
+`--lint`: 0 problems. `{claims 372→375, formulas 598→603, questions 21→22, closed 64→65}`.

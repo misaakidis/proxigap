@@ -2,12 +2,12 @@
  "_comment": "The cursor. A resuming session reads corpus/PLAN.md IN FULL, then corpus/APPROACH.md (what the first build measured, and the four changes that follow), then this file, then the tail of LOG.md, then the four registries. Before writing about any subject, call `dossier` on it.",
  "backfill": {
   "_comment": "GAP BACKFILL 4, IN PROGRESS. 77 commits sit above the watermark 6437fbe5. Seventeen of them (f4e40714..f9d2ee20) are corpus batches 52-69 themselves and carry no mathematics to sweep; the other 60 (88a3b01d..a1d49811, all 2026-09-11) are one continuous prize run on THE_OCTAVE_CHAIN.md. 60 exceeds backfill_threshold_commits = 50, so by this file's own rule the increment is a BACKFILL and is walked BACKWARDS from HEAD. That rule paid on the first batch: the run's own retractions (32e7c5a7, f65e3125, 2c54cc73) were read before the sections they retract, and the tie they exhibit refutes M.tie_free_coordinates -- banked PROVED and LIVE on 2026-09-08, three days earlier, on an argument its own holds_when confines to one octave.",
-  "batches": 5,
-  "commits_processed": 40,
-  "commits_remaining": 20,
+  "batches": 6,
+  "commits_processed": 48,
+  "commits_remaining": 12,
   "commits_total": 60,
   "completed": false,
-  "cursor": "1d19eff0",
+  "cursor": "08ca7623",
   "prior_backfill": {
    "_comment": "GAP BACKFILL 3, COMPLETE. The 258 commits from 6437fbe5 (2026-09-10, HEAD) down to c426586 (2026-09-05) were walked BACKWARDS, newest first, in batches 52-69 -- so every correction was read before the thing it corrects. That ordering paid repeatedly: it dated the campaign's central diagnosis (the residue field is F_2) to section 50 on 2026-09-07 rather than to its fourth restatement three days later; it found the tower factorisation of section 125 to be section 37's butterfly iterated, eighteen sections earlier; it caught two scope corrections landing one and two days AFTER the sections they correct; and it read four independent sightings of one tie as one obstruction rather than four. See LOG.md batches 52-69.",
    "batches": 0,
@@ -40,7 +40,7 @@
   "started_from_head": "a1d49811",
   "target": "6437fbe5"
  },
- "batch": 74,
+ "batch": 75,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
@@ -48,15 +48,15 @@
  "checkpoint_after_batch": "PASSED at batch 10 of the first backfill. NEXT: after 5 gap batches, on PLAN Part VI's questions plus one -- what fraction of new nodes are at read_depth NOTE with a pinned anchor? If not near 1, the tools were not the cause.",
  "counts": {
   "bridges": 36,
-  "claims": 372,
-  "closed": 64,
+  "claims": 375,
+  "closed": 65,
   "concepts": 145,
   "domains": 11,
-  "formulas": 598,
+  "formulas": 603,
   "literature": 81,
   "objects": 44,
   "quarantined": 3,
-  "questions": 21,
+  "questions": 22,
   "regimes": 4,
   "steps": 325
  },
@@ -83,14 +83,15 @@
  "mode": "backfill",
  "next_coherence_sweep_after_batch": 10,
  "open_contradictions": [
-  "fold entropy: nilpotent (R62) vs full shift (R348) \u2014 quarantined, batch 11",
-  "round-number collision: prize track and harith track both number R254-289 \u2014 reading warning, batch 14"
+  "fold entropy: nilpotent (R62) vs full shift (R348) - quarantined, batch 11",
+  "round-number collision: prize track and harith track both number R254-289 - reading warning, batch 14",
+  "the corner DIAGONAL: L14's table (to h=128) disagrees with section 114's diagonal clause on 5 of 8 cells while agreeing with its off-diagonal law on all 21 - Q.the_corner_diagonal_clause, batch 75; the clause's wording admits two readings that coincide on exactly the three agreeing cells, so this is a reconciliation and not a retraction"
  ],
  "phase": "3-gate-0-repair",
  "saturation": {
   "consecutive_dry_batches": 0,
-  "new_claims_last_batch": 4,
-  "note": "gap backfill 4, batch 74: 6 formulas, 4 claims, 1 question over 8 commits; commit-bound"
+  "new_claims_last_batch": 3,
+  "note": "gap backfill 4, batch 75: 5 formulas, 3 claims, 2 questions, 1 refutation of a NAMED campaign hypothesis over 8 commits"
  },
  "workflow": {
   "before_writing_about_a_subject": "dossier(<id>)  /  python3 corpus/build.py --dossier <id>",

@@ -531,6 +531,49 @@
   "status": "PROVED",
   "verified_how": "426-J's valuation count"
  },
+ "K.padic.safety_is_the_window_never_reaching_the_wall": {
+  "concepts": [
+   "C.aliasing",
+   "C.spectral_gap",
+   "C.angular_radial"
+  ],
+  "domains": [
+   "D.padic",
+   "D.signal",
+   "D.coding"
+  ],
+  "evidence": [
+   {
+    "commit": "9e5778c7",
+    "file": "experiments/ns1003cr_toe_refuted.py",
+    "kind": "COMPUTATION",
+    "measures": "minor vanishing on either side of Q + m = h",
+    "null": "the threshold -- the two sides are counted separately, so any vanishing below it falsifies the reading outright",
+    "scale": "6620 cells below, 19 360 above",
+    "verdict": "0 below, 44 above (0.23 percent)"
+   }
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.domain",
+  "payoff": "Settles the campaign's standing \"walls\" question with a threshold rather than a picture, and locates the exposure precisely: the prize's own rung a* = 8193 against h = 2^19 is six orders of magnitude below the threshold, so the instance itself is safe on this count -- the exposure is in the DESCENT's base, at conductor 256, where Q + m greater than 128 is reachable.",
+  "provenance": [
+   {
+    "anchor": "**This closes the \"walls\" question.** `ζ^h = -1` *is* the wall of the box. An exponent window of",
+    "commit": "9e5778c7",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "zeta^h = -1 IS the wall of the box: an exponent window of width h is exactly where the frequency support reaches the wall and aliases onto itself, and the two eigenspaces of that aliasing are the even and odd classes of the fold -- the two parities of the standing wave. Safety is the statement that the window never reaches the wall.",
+  "states": "M.toe_aliasing_threshold",
+  "status": "MEASURED",
+  "verified_how": "Measured: 6620 cells with Q + m at most h, zero vanishing; 44 of 19 360 vanish above the threshold. The mechanism is proved -- s_c^{e+h} = (-1)^c s_c^e for even h, so below the threshold the involution has nothing to act on. Harness experiments/ns1003cr_toe_refuted.py (3 s); write-up notes/TOE_REFUTED_20260911.md."
+ },
  "K.padic.the_antipodal_coset_is_why_the_rigid_family_is_worst": {
   "concepts": [
    "C.ultrametric",

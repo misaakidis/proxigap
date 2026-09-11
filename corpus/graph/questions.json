@@ -503,6 +503,25 @@
   ],
   "what_would_settle_it": "an endgame at |A| >= 5, where both equations of the split are trinomials. The mass bound generalises (|T| <= C(j) with C(j) independent of h, empirically about 8, 24, 45, 80 at j = 3,4,5,6); for j = 4 the ground left is (4,4) at mass 8 -- nothing at h = 16 by exhaustive search -- and masses 10, 11, 16 up to C(4)"
  },
+ "Q.the_corner_diagonal_clause": {
+  "about": [
+   "M.corner_valuation_splits_into_three",
+   "K.padic.corner_constants_are_one_universal_profile",
+   "O.wall_pair",
+   "M.corner_max_middle_layer_law"
+  ],
+  "asks": "Which reading of section 114's diagonal clause is right, and does the diagonal law survive? L14's table agrees with the off-diagonal law h + 2^b + 2^min(a,b) - 6 on all 21 cells in its regime but disagrees with the diagonal clause \"one 2^a - 2 deeper\" on 5 of 8 cells: (k,a,b) = (4,3,3) measured 24 vs 32, (5,3,3) 40 vs 48, (5,4,4) 64 vs 72, (6,5,5) 154 vs 152, (7,6,6) 314 vs 312. Four of the five are a = b = k-1, the edge of the family.",
+  "buys": "The diagonal is where the deepest corner values live, so it is where any bound on the corner maximum is decided. Until it is settled, the diagonal cells of the residual corner rest on two incompatible numbers.",
+  "provenance": [
+   {
+    "anchor": "Four of the five are `a = b = k−1`, the edge of the family. This is flagged for **reconciliation,",
+    "commit": "99035831",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "settled_by": "Fix the reading first -- \"one 2^a - 2 deeper\" is ambiguous between relative to the off-diagonal formula at (a,a) and relative to the neighbouring cell (a+1,a), and the two readings coincide on exactly the three cells that AGREE. Then re-run the diagonal at h = 256 and 512: the L14 scan reaches h = 128 while section 114 reports testing to conductor 512, so the disagreement may be a range effect."
+ },
  "Q.tiv": {
   "about": [
    "O.TIV"

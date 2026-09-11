@@ -164,6 +164,17 @@ v(e_j(V_d)) = 2^{a+b} - 2^a = v(1 - zeta^{d(j+1)}) - v(1 - zeta^d)
 - verified: Proved from v(1 - zeta^m) = 2^{v_2(m)}; checked in experiments/ns1003ct_balltree.py (10 s), banked in the same commit.
 - `1d19eff0` THE_OCTAVE_CHAIN.md
 
+### `M.T2_corner_b2`
+
+```
+at the corner stratum b = 2 (4 divides j+1):  v(e_j(T)) = h  for EVERY section, every wall, every conductor
+```
+- IDENTITY, PROVED
+- holds when: The wall pair with b = v_2(j+1) = 2. Three terms of the flip expansion: the ground sits at h by the half-circle functional equation; the t = 1 term has v at least h+1 because mod p the inner sum is |F| . C(h-3, j-1) and h-3 has bit 1 clear, so Lucas makes that binomial EVEN for j = 3 mod 4; and t at least 2 has v at least 2h since each term carries (-2)^t with v(2) = h.
+- regimes: G.smooth
+- verified: Proved: the only missing piece was that the ground sits at h, and the half-circle functional equation supplies it in three lines. Harness experiments/ns1003cs_corner_b2.py (15 s), banked in the same commit.
+- `40040b02` THE_OCTAVE_CHAIN.md
+
 ### `M.abk_evenness`
 
 ```
@@ -3097,6 +3108,17 @@ h(T) = upsample_2(h(Tbar)) convolved with d;  m_r = 2m'_r + delta_r
   - [M.norm_step_is_fermat] via C.graeffe → [M.graeffe] via C.graeffe,C.frobenius
 - `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
 
+### `M.half_circle_functional_equation`
+
+```
+Phi(zeta X) (1 + X) = Phi(X) (1 - X),   Phi(X) = prod_{c &lt; h} (1 + zeta^c X);   hence phi_t = (-1)^t prod_{s &lt;= t} (zeta^{s-1}+1)/(zeta^s-1)  and  v(phi_t) = h - 2^{v_2(t)}
+```
+- IDENTITY, PROVED
+- holds when: The half circle at any conductor. Shifting c by one permutes the half circle and trades the factor (1+X) at c = 0 for (1-X) at c = h, because zeta^h = -1. Coefficientwise phi_t(zeta^t - 1) = -phi_{t-1}(zeta^{t-1} + 1), and the two telescoping valuation sums differ only in the s = 1 term, which contributes v(2) = h.
+- regimes: G.smooth, G.general
+- verified: Proved in three lines in the note; checked in experiments/ns1003cs_corner_b2.py (15 s), banked in the same commit. The second-digit alternation of the odd-t units follows from the same equation.
+- `40040b02` THE_OCTAVE_CHAIN.md
+
 ### `M.half_depth_corollary`
 
 ```
@@ -4986,6 +5008,17 @@ v(e_j(T)) = min_i ( h . v_2(N_i) + i )   &lt;=&gt;   the number of minimisers is
   - [M.binomial_form] via C.total_ramification,C.ultrametric
 - `a1d49811` THE_OCTAVE_CHAIN.md
 
+### `M.parity_imbalance_rectangle`
+
+```
+with V = fold(S), mu = min(#even classes, #odd classes):  tau(Q,w) = 0  whenever  mu &lt; w &lt;= m/2  AND  h-m+w &lt;= Q &lt;= h-w  -- for EVERY pair-free lift, every section, every choice of signs
+```
+- IDENTITY, PROVED
+- holds when: Any pair-free S with fold V of size m. The bialternant exponent set of tau(Q,w) = s_{(Q^w)} is top = {Q+m-1,...,Q+m-w} together with bottom = {m-w-1,...,0}, and the two-sided constraint on Q says exactly top contained in bottom + h. Since h is EVEN, s_c^{e+h} = (-1)^c s_c^e, so every top column is D applied to a bottom column with D = diag((-1)^{c_i}) and D^2 = I; splitting into D-eigencomponents, the m columns span fewer than m dimensions exactly when w exceeds mu. Dependent columns, vanishing alternant, nonvanishing Vandermonde.
+- regimes: G.smooth, G.general
+- verified: Proved in the note in four lines. The exhibited counterexamples: 13 of 13 cells at h = 16, 32, 64 produce a pair-free S and a polynomial H of degree q &lt; |S| with H(0) nonzero for which E_S . H is lacunary at the forbidden width. Harness experiments/ns1003cr_toe_refuted.py (3 s), full write-up notes/TOE_REFUTED_20260911.md, banked in the same commit.
+- `37d9826b` THE_OCTAVE_CHAIN.md
+
 ### `M.parity_pincer`
 
 ```
@@ -6755,6 +6788,28 @@ the breaks of the local Galois group sit at the RULER values, the deepest break 
 - derivations: 1 path(s), **1 independent**
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks
 - `c426586` SAFETY.md
+
+### `M.toe` — **REFUTED**
+
+```
+(TOE)  for pair-free S with |S| = m at most h, every Toeplitz minor tau(Q,w) = det(e_{w+j-i}(S)) of size Q at most m is NONZERO;  equivalently E_S . H has no q+1 consecutive vanishing coefficients for deg H = q &lt; m, H(0) nonzero      [REFUTED]
+```
+- INEQUALITY, CONJ
+- holds when: Proposed for every pair-free S. Section 77 observed that Q at most m is NECESSARY and took it to be SUFFICIENT; that step is the error. Recorded as a tombstone because (TOE) is the general-line coverage of the safety half -- NS1002 section 27's "quantitative base" and NS1003 section 76(b)'s "the keystone's difficulty in Toeplitz form".
+- regimes: G.smooth, G.prize
+- verified: none that survives -- refuted by a PROOF plus 13 explicit witnesses. It looked true because every family the campaign ever closed is parity-balanced, and the n = 16 scans (62 704 and 138 128 minors) stop at sizes where the counterexample rectangle has not yet opened.
+- `37d9826b` THE_OCTAVE_CHAIN.md
+
+### `M.toe_aliasing_threshold`
+
+```
+(TOE&lt;=)   Q + m &lt;= h   =&gt;   tau(Q,w) != 0,  for every pair-free S and every window w
+```
+- INEQUALITY, MEASURED
+- holds when: The clean repair of the refuted (TOE), and it is a WINDOW condition rather than a parity condition. The bialternant exponents of tau(Q,w) all lie in [0, Q+m-1]; two of them differ by h -- the only thing the refutation's proof uses -- only if Q+m-1 is at least h. Below that the involution D has nothing to act on. MEASURED, not proved.
+- regimes: G.smooth, G.general
+- verified: Measured: 6620 cells with Q+m at most h, ZERO vanishing; above the threshold 44 of 19 360 vanish, about 0.23 percent. The weaker parity form -- balanced folds never vanish -- also survives at 0 of 38. Harness experiments/ns1003cr_toe_refuted.py (3 s).
+- `9e5778c7` THE_OCTAVE_CHAIN.md
 
 ### `M.toggle_lemma`
 

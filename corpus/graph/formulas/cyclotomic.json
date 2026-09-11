@@ -92,6 +92,44 @@
   },
   "verified_how": "L1-L8 proved and verified, with the b = 1 and b = 2 rows checked against every sampled section and L5's tower step checked on random trees. Harness experiments/ns1003dl_merge.py (1.4 s), banked in the same commit."
  },
+ "M.T2_corner_b2": {
+  "area": "cyclotomic",
+  "expr": "at the corner stratum b = 2 (4 divides j+1):  v(e_j(T)) = h  for EVERY section, every wall, every conductor",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "The wall pair with b = v_2(j+1) = 2. Three terms of the flip expansion: the ground sits at h by the half-circle functional equation; the t = 1 term has v at least h+1 because mod p the inner sum is |F| . C(h-3, j-1) and h-3 has bit 1 clear, so Lucas makes that binomial EVEN for j = 3 mod 4; and t at least 2 has v at least 2h since each term carries (-2)^t with v(2) = h.",
+  "kind": "IDENTITY",
+  "payoff": "(K1) proved outright on a whole corner stratum, every section, every conductor -- and it makes T1-prime, which was conditional on exactly this ground law, UNCONDITIONAL. With section 114's separate closure of a = 2, the residual open corner becomes a at least 3 AND b at least 3, which at the prize's conductor 256 is thirteen cells: a finite list.",
+  "provenance": [
+   {
+    "anchor": "### T2 — THE CORNER STRATUM `b = 2` CLOSES `[P]`+`[T]` (new, 2026-09-11)",
+    "commit": "40040b02",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F": {
+    "range": "subsets of V",
+    "role": "the flip set"
+   },
+   "T": "O.wall_pair",
+   "b": {
+    "range": "2",
+    "role": "v_2(j+1), here 2"
+   },
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   }
+  },
+  "verified_how": "Proved: the only missing piece was that the ground sits at h, and the half-circle functional equation supplies it in three lines. Harness experiments/ns1003cs_corner_b2.py (15 s), banked in the same commit."
+ },
  "M.antipodal_ladder_graded_by_merges": {
   "area": "cyclotomic",
   "expr": "at d = h/2:  P_T(X) = prod_{c=1}^{h/2-1} (1 + delta_c X + u_c X^2) with v(delta_c) = h/2 exactly, so an odd e_j uses an ODD number r of deltas and its r-merge term sits at v &gt;= r h/2; the r = 1 term determines everything below 3h/2",
@@ -1226,6 +1264,51 @@
    }
   },
   "verified_how": "Exact at 11 conductors over p = 2, 3, 5, 7, 11, 13. Measured to hold for EVERY full section, which strengthens the earlier bound v(e_i(S)) &gt;= h/2 to an equality. The telescoping identity is proved at every prime from the bijection s -&gt; ps."
+ },
+ "M.half_circle_functional_equation": {
+  "area": "cyclotomic",
+  "expr": "Phi(zeta X) (1 + X) = Phi(X) (1 - X),   Phi(X) = prod_{c &lt; h} (1 + zeta^c X);   hence phi_t = (-1)^t prod_{s &lt;= t} (zeta^{s-1}+1)/(zeta^s-1)  and  v(phi_t) = h - 2^{v_2(t)}",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "The half circle at any conductor. Shifting c by one permutes the half circle and trades the factor (1+X) at c = 0 for (1-X) at c = h, because zeta^h = -1. Coefficientwise phi_t(zeta^t - 1) = -phi_{t-1}(zeta^{t-1} + 1), and the two telescoping valuation sums differ only in the s = 1 term, which contributes v(2) = h.",
+  "kind": "IDENTITY",
+  "payoff": "Turns a MEASURED law into a three-line proof: v(phi_t) = h - 2^{v_2(t)} was the half-circle ruler and is now derived from one functional equation, which also gives every phi_t digit by digit and so opens the corner to a digit-level attack. It is the ground law that T2 needed.",
+  "provenance": [
+   {
+    "anchor": "**That is L2′, proved in three lines** — it had been a measured law.",
+    "commit": "40040b02",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Phi": {
+    "range": "Z[zeta_{2h}][X]",
+    "role": "the half-circle generating polynomial"
+   },
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "phi_t": {
+    "range": "Z[zeta_{2h}]",
+    "role": "its t-th coefficient"
+   },
+   "t": {
+    "range": "0 .. h",
+    "role": "the coefficient index"
+   },
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "primitive 2h-th root of unity"
+   }
+  },
+  "verified_how": "Proved in three lines in the note; checked in experiments/ns1003cs_corner_b2.py (15 s), banked in the same commit. The second-digit alternation of the odd-t units follows from the same equation."
  },
  "M.master_equation_for_every_record": {
   "area": "cyclotomic",

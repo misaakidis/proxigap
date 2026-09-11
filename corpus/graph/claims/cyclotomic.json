@@ -877,6 +877,38 @@
   "status": "MEASURED",
   "verified_how": "Retracted in place one section after it was banked, by extending the same computation one conductor further. The replacement invariant carries a proved certificate and the mod-2 half is proved at every conductor, because the linear and quadratic layers are divided differences of x^{h/2} at the removed points with closed forms that never land on 4Z."
  },
+ "K.cyclotomic.the_residual_corner_is_thirteen_cells": {
+  "concepts": [
+   "C.lucas",
+   "C.fold",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Converts the residue from a parametric obligation into an enumerable one at the conductor the prize names, and makes T1-prime unconditional by supplying the ground law it assumed. The half-circle functional equation that closes b = 2 also gives every coefficient digit by digit, so the remaining thirteen cells are open to a digit-level attack rather than a search.",
+  "provenance": [
+   {
+    "anchor": "> **The residual open corner is exactly `a ≥ 3` **and** `b ≥ 3` (with `a+b > k`).**",
+    "commit": "99035831",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "T2 closes the corner stratum b = 2 and section 114 separately closes a = 2, so on the wall-pair family the residual open corner is exactly a at least 3 AND b at least 3 with a+b greater than k. At the prize's conductor 256 that is thirteen cells -- a finite list, not a parametric family.",
+  "states": "M.T2_corner_b2",
+  "status": "PROVED",
+  "verified_how": "b = 2 is proved (three terms of the flip expansion, with the ground at h from the functional equation and the t = 1 term killed by Lucas); a = 2 is section 114's domination, confirmed by L14's table on all five a = 2 cells to h = 128. Harness experiments/ns1003cs_corner_b2.py (15 s). The same table AGREES with section 114's off-diagonal law on all 21 cells in its regime -- an independent confirmation -- and DISAGREES on 5 of 8 diagonal cells; that discrepancy is recorded as a question, not a retraction."
+ },
  "K.cyclotomic.the_skeleton_leaves_the_same_residue": {
   "concepts": [
    "C.frobenius",
