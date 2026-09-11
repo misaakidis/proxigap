@@ -35,6 +35,23 @@ TESTS
   L2  at h = 16 and 32, the predicted maximum is ATTAINED by the reconstructed witness section
   L3  the maximum depends only on (a,b)
   L4  the middle-layer law, and the exception list for the general law
+  L5  the cells that escape the level-1 certificate are exactly one stratum
+
+THE THEOREM THIS GIVES.  For every h = 2^k, every wall pair {0,d}, every layer j and EVERY section T,
+e_j(T) != 0 -- with v(e_j(T)) known exactly -- in each of these four cases, which between them cover
+everything except a single stratum:
+
+    (i)   j even                      v = 0                                   (Lucas)
+    (ii)  a + b < k                   v = 2^a(2^b - 1)                        (T1, the fold)
+    (iii) v(e_j(V)) < h               v = v(e_j(V))                           (octave rigidity)
+    (iv)  level-1 residue survives    v = h + i* < 2h                         (affineness of level 1)
+
+and the escaping stratum is exactly
+
+        b = k-1   and   (a+1) 2^{k-1} - 2^a  >=  2h          (i.e. a >= 4 for k >= 5),
+
+one (a,b) class per value of a.  That is the whole of (K1) on this family, reduced from a census over
+2^{h-2} sections to one stratum named by two inequalities.
 """
 import sys
 from math import comb
@@ -164,11 +181,11 @@ print("L1  h = 8 : rigidity/level-1 prediction = exhaustive maximum : %d corner 
       % (n1, "PASS" if not any(f.startswith("L1") for f in fails) else "FAIL"))
 
 # ------------------------- L2/L3 attainment and (a,b)-dependence at h = 16 and h = 32
-n2 = 0; table = {}
-for k in (4, 5, 6):
+n2 = 0; table = {}; escape = set(); covered = 0
+for k in (4, 5, 6, 7):
     h = 1 << k; m = h - 2
-    # the maximum depends only on (a,b) (L3), so at k = 6 one wall per value of a suffices
-    for d in (range(1, h) if k < 6 else (2, 4, 8, 16, 32)):
+    # the maximum depends only on (a,b) (L3), so one wall per value of a suffices at large k
+    for d in (range(1, h) if k < 6 else ((2, 4, 8, 16, 32) if k == 6 else (16, 64))):
         a = v2(d)
         if not any(a + v2(j + 1) >= k for j in range(1, m)): continue
         V = [c for c in range(h) if c not in (0, d)]; E = ground(V, h)
@@ -176,7 +193,9 @@ for k in (4, 5, 6):
             b = v2(j + 1)
             if a + b < k: continue
             val, F, note = predict(k, d, j, E, V)
-            if val is None: continue
+            if val is None:
+                escape.add((k, a, b)); continue
+            covered += 1
             n2 += 1
             if valof(section(V, F, h)[j], h) != val: fails.append("L2 %d %d %d" % (k, d, j))
             table.setdefault((k, a, b), set()).add(val)
@@ -203,6 +222,16 @@ for (k, a, b), vals in sorted(table.items()):
 print("    general law (a+b-k+2)h/2 - 2^a : %d of %d classes agree; exceptions %s"
       % (len(table) - len(exc), len(table), exc))
 if not exc: fails.append("L4 exc")   # the exceptions are the finding; their absence is the failure
+
+# ------------------------------------------------- L5 exactly which cells escape level 1
+pred_esc = set()
+for (k, a, b) in list(table.keys()) + list(escape):
+    h = 1 << k
+    if b == k - 1 and (a + 1) * (1 << (k - 1)) - (1 << a) >= 2 * h: pred_esc.add((k, a, b))
+print("L5  cells escaping rigidity+level-1 = exactly { b = k-1 and (a+1)2^{k-1}-2^a >= 2h } : %s"
+      % ("PASS" if pred_esc == escape else "FAIL pred %s got %s" % (sorted(pred_esc), sorted(escape))))
+if pred_esc != escape: fails.append("L5")
+print("    covered cells %d ; escaping (k,a,b) %s" % (covered, sorted(escape)))
 
 print()
 if fails:

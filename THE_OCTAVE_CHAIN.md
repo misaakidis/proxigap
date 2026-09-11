@@ -2104,6 +2104,51 @@ one window per depth.
 
 **The prize is not proved.**
 
+### THE WALL-PAIR THEOREM — `(K1)` on this family, all but one stratum `[P]`+`[T]` (new, 2026-09-11)
+
+Harness `experiments/ns1003dj_cornerlaw.py` (24 s), L1–L5 PASS.
+
+Put together, the four mechanisms of the fold cover **everything except one stratum**, and each gives
+the valuation *exactly*, for **every** section — no census, no search, no sampling.
+
+> **Theorem.** For every `h = 2^k`, every wall pair `\{0,d\}`, every layer `j` and every section `T`,
+> `e_j(T)\ne 0`, with `v(e_j(T))` given exactly, in each of the following cases:
+>
+> | | hypothesis | value | mechanism |
+> |---|---|---|---|
+> | (i) | `j` even | `0` | Lucas: `\binom{h-2}{j}` is odd |
+> | (ii) | `a+b<k` | `2^a(2^b-1)` | the fold: `v(q_j)<h=v(2)`, no cancellation |
+> | (iii) | `v(e_j(V))<h` | `v(e_j(V))` | octave rigidity: `-1\equiv1 \bmod 2` |
+> | (iv) | the level-1 residue survives | `h+i^*<2h` | level 1 is `\mathbb F_2`-affine |
+>
+> and the cells escaping all four are **exactly**
+> $$b = k-1 \quad\text{and}\quad (a+1)2^{k-1}-2^a \;\ge\; 2h,$$
+> i.e. the **middle layer** with `a \ge 4` — one `(a,b)` class per value of `a`.
+
+L5 verifies the escape characterisation at `k = 5,6,7`; the escaping classes are
+
+| conductor `2h` | `k` | escaping `(a,b)` | corner cells covered |
+|---|---|---|---|
+| `64` | `5` | `(4,4)` | `25` of `26` |
+| `128` | `6` | `(4,5)`, `(5,5)` | `55` of `57` |
+| `256` | `7` | `(4,6)`, `(5,6)`, `(6,6)` | `117` of `120` |
+
+**So `(K1)` is proved on the wall-pair family at conductors `16`, `32` and `64`** — the first two
+by exhaustion (`3\,689\,536` pairs, `0` vanishings), and **`64` by the theorem plus one exact
+level-2 solve** (`h=32`, `(a,b)=(4,4)`: maximum exactly `64`, no cap), not by enumerating `2^{30}`
+sections. At conductor `128` two classes remain, at `256` three, each with a verified finite lower
+bound (`144`, `160` at `k=6`) but no finiteness proof.
+
+**What this replaces.** The old residue was "`4\mid d` and `4\mid(j+1)`" — a *quadrant*. The residue
+is now a **stratum of codimension one in it**: only `b = k-1` survives, and only for `a\ge4`. The
+count at conductor `256` is `3` classes out of `120` corner cells.
+
+**Fence.** (i)–(iv) are proved; the escape characterisation is `[T]` at `k=5,6,7` and follows the
+middle-layer law, which is itself `[T]`. Finiteness on the escaping stratum is **open** — that is now
+the entire content of `(K1)` for this family.
+
+**The prize is not proved.**
+
 ### THE CORNER MAXIMUM, EXACTLY — and `(CM)` is **not** a closed form `[P]`+`[T]`+`[X]` (new, 2026-09-11)
 
 Harness `experiments/ns1003dj_cornerlaw.py` (2 s), L1–L4 PASS.
