@@ -1064,6 +1064,48 @@ digit — depth `2`, §93's quadratic Walsh form mod `8` — is where it has to 
 
 
 
+### S2′ — the singles certificate, and the residue is **one valuation tie** `[P]`+`[T]` (new, 2026-09-11)
+
+*Harness `experiments/ns1003da_singles.py`, 31 s, PASS. The residue family — the middle layer of the
+wall pairs with `16 \mid d` — taken apart with nothing but the flip expansion and `𝔽_2`.*
+
+Write the **singles** `λ_s = ζ^se_{j-1}(V∖s)`. The flip expansion
+`e_j(T) = e_j(V) - 2L(F) + 4Q(F) - \cdots` with `L(F) = Σ_{s∈F}λ_s` puts the `t`-th block at
+`t\,h + v(\text{inner sum})`, so the record is a **minimum of blocks**.
+
+**The parity law `[P]`.** Let `w = \min_s v(λ_s)` and `V_w = \{s : v(λ_s) = w\}`. Every `λ_s` with
+`s ∈ V_w` has leading digit `1` (one unit in `𝔽_2`), so
+$$v(L(F)) = w \iff |F ∩ V_w| \ \text{is ODD}.$$
+Verified `160/160`. Measured on every residue cell: `w = h/2 - 2` and `|V_w| = h/2` — exactly half
+the fold.
+
+> **S2′.** If `|F ∩ V_w|` is odd and `h + w < v(e_j(V))` then `v(e_j(T)) = h + w = 3h/2 - 2`, so
+> `e_j(T) ≠ 0`. **Half the sections at the residue, certified by one parity, with no linear algebra.**
+
+Verified `79/79` where it fires.
+
+**And the minimum law pins the rest `[T]`.** Off the tie,
+$$v(e_j(T)) \;=\; \min\big(v(e_j(V)),\ h + v(L(F))\big)\qquad\text{— verified }160/160,$$
+so the record is nonzero whenever that minimum is attained once:
+
+| case | outcome |
+|---|---|
+| `h + v(L) < v(\text{ground})` | `v(e_j(T)) = h + v(L)` — S2′ and its deeper digits |
+| `h + v(L) > v(\text{ground})` | the ground wins, `v(e_j(T)) = v(e_j(V))` |
+| `h + v(L) = v(\text{ground})` | **a tie** — and only here is another digit needed |
+
+Since `v(L) ≥ w` and the chain stops once `h + v(L)` passes the ground, the number of digits that
+can matter is at most `v(e_j(V)) - h - w` — finite and explicit (`18` at `h = 32`).
+
+> **On the residue family, safety is ONE valuation coincidence: `h + v(L(F)) = v(e_j(V))`.**
+
+| `h` | `d` | `j` | `w` | `\|V_w\|` | `h+w` | `v(\text{ground})` |
+|---|---|---|---|---|---|---|
+| `16` | `8` | `7` | `6` | `8` | `22` | `24` |
+| `32` | `16` | `15` | `14` | `16` | `46` | `64` |
+| `64` | `32` | `31` | `30` | `32` | `94` | `154` |
+| `64` | `16` | `31` | `30` | `32` | `94` | `106` |
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
