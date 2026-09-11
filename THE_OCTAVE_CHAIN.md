@@ -2164,11 +2164,36 @@ $$a+b<k \iff b \le k-1-a:\qquad \textbf{the corner is exactly running out of lev
 That is the whole dichotomy, with no constants left unexplained: `h` counts leaves, `h/2` is one
 merge, `2^a` is the orphan pair, and `b` counts how many levels the layer can pay for.
 
-**What it does not do.** It does not touch the corner itself. Once `b` exceeds the height there are
-no more level payments, the section stops being invisible, and the open stratum begins. The merge
-tree explains *why* the corner is where it is; it does not evaluate it.
+#### Into the corner: the antipodal ladder is graded by the number of merges
 
-**Fence.** W1, W2, L1–L8 proved and verified. The corner remains open exactly as before.
+At the antipodal wall `d = h/2` **both removals fall in the same pair**, so there are no orphans and
+
+$$P_T(X) \;=\; \prod_{c=1}^{h/2-1}\bigl(1+\delta_cX+u_cX^2\bigr),\qquad v(\delta_c) = h/2 \text{ exactly}.$$
+
+An odd coefficient `e_j` must use an **odd number `r` of the `\delta`'s**, so its `r`-merge term sits
+at valuation `\ge r\,h/2`: the ladder is graded, in units of a half-octave, by *how many merges the
+layer spends* (M3). The `r=1` term already determines everything below `3h/2`:
+
+$$e_j(T) \;=\; \sum_c \delta_c\,[Y^{(j-1)/2}]E_c \pmod{\mathfrak p^{3h/2}},\qquad
+ E=\prod_c(1+u_cY),$$
+
+and its valuation *is* `v(e_j)` whenever it is under `3h/2` (M1, M2). **This separates the section
+variables**: rewriting each pair as (leaf sign `ε_c`, alignment bit `σ_c`), `\delta_c = ε_cζ^c w_0
+i^{σ_c}` is **linear in `ε`** for fixed alignment, while `E` depends **only on `σ`** — and `E` is
+itself a section one conductor down. So the first level is linear algebra in `ε`, and the recursion
+is carried entirely by `σ`.
+
+`[T]` One structural surprise: the class set of `E` is `[0,h/2)\setminus\{h/4\}` — **a single point
+removed, not a pair** (M4). The antipodal wall descends to the *one-point* family, so the induction
+leaves the wall-pair family at its last step. That is a concrete reason the antipodal cells are the
+ones that escape every certificate.
+
+**What it does not do.** It does not close the corner. Once `b` exceeds the height there are no more
+level payments, the section stops being invisible, and the open stratum begins; the `r=1` expansion
+reaches only `3h/2`, while the antipodal maxima sit at `(k-1)h/2`. The merge tree explains *why* the
+corner is where it is and *how* its ladder is graded; it does not evaluate it.
+
+**Fence.** W1, W2, L1–L8 and M1–M4 proved and verified. The corner remains open exactly as before.
 
 **The prize is not proved.**
 

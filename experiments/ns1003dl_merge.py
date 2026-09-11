@@ -56,6 +56,11 @@ TESTS
   L2  the fold is multiplicative over any merge tree  L8  v(2) = h = the number of leaves
   L3  antipodal merge: v = h/2, all four signs
   L4  orphans: v = 2^a, all signs; none iff d = h/2
+
+  M1  antipodal wall: the one-merge term determines e_j mod p^{3h/2}
+  M2  and gives v(e_j) exactly below 3h/2
+  M3  the ladder is graded by the ODD number of merges used, h/2 apiece
+  M4  the antipodal wall descends to a ONE-point removal, not a wall pair
 """
 import random, sys
 from math import comb
@@ -277,6 +282,60 @@ for k in (3, 4, 5):
     if P != want: fails.append("L8 %d" % k)
 print("L8  2 = prod over the h primitive 2h-th roots of (1 - zeta^c), so v(2) = h = #leaves : %d : %s"
       % (n8, "PASS" if not any(f.startswith("L8") for f in fails) else "FAIL"))
+
+# ---------------------------------------------------------------- M1-M4 the antipodal ladder
+def addv(A, B): return [x + y for x, y in zip(A, B)]
+def subv(A, B): return [x - y for x, y in zip(A, B)]
+nm = 0
+for k in (4, 5):
+    h = 1 << k; d = h // 2; V = [c for c in range(h) if c not in (0, d)]; m = len(V)
+    one = [1 if i == 0 else 0 for i in range(h)]
+    for trial in range(2):
+        F = set(c for c in V if random.randint(0, 1)) if trial else set()
+        P = prodleaves([c + (h if c in F else 0) for c in V], h)
+        pairs = list(range(1, h // 2)); delta = []; u = []
+        for c in pairs:
+            e1 = c + (h if c in F else 0); e2 = c + h // 2 + (h if (c + h // 2) in F else 0)
+            dl = addv(zp(e1, h), zp(e2, h)); delta.append(dl)
+            nm += 1
+            if valof(dl, h) != h // 2: fails.append("M3 %d %d" % (k, c))   # every merge pays h/2
+            sg = -1 if ((c in F) != ((c + h // 2) in F)) else 1
+            u.append([sg * x for x in zp(2 * c + h // 2, h)])
+        def polyprod(idxs):
+            E = [one]
+            for t in idxs:
+                Q = [[0] * h for _ in range(len(E) + 1)]
+                for i2 in range(len(E)):
+                    Q[i2] = addv(Q[i2], E[i2]); Q[i2 + 1] = addv(Q[i2 + 1], mul(E[i2], u[t], h))
+                E = Q
+            return E
+        allidx = list(range(len(pairs)))
+        for j in range(1, m + 1, 2):
+            i2 = (j - 1) // 2; acc = [0] * h
+            for t in allidx:
+                Ec = polyprod([x for x in allidx if x != t])
+                if i2 < len(Ec): acc = addv(acc, mul(delta[t], Ec[i2], h))
+            nm += 1
+            if valof(subv(P[j], acc), h) < 3 * h // 2: fails.append("M1 %d %d" % (k, j))
+            if valof(acc, h) < h // 2: fails.append("M2a %d %d" % (k, j))
+            if valof(acc, h) < 3 * h // 2 and valof(P[j], h) != valof(acc, h):
+                fails.append("M2 %d %d" % (k, j))
+print("M1  antipodal wall: e_j = sum_c delta_c [Y^{(j-1)/2}] E_c  mod p^{3h/2}, odd j : %d : %s"
+      % (nm, "PASS" if not any(f.startswith("M1") for f in fails) else "FAIL"))
+print("M2  and that sum gives v(e_j) exactly whenever it is below 3h/2 : %s"
+      % ("PASS" if not any(f.startswith("M2") for f in fails) else "FAIL"))
+print("M3  every merged pair pays exactly h/2, so an r-merge term sits at >= r h/2 ; j odd")
+print("    forces r odd, so the antipodal ladder is graded by ODD numbers of merges : %s"
+      % ("PASS" if not any(f.startswith("M3") for f in fails) else "FAIL"))
+nm4 = 0
+for k in (4, 5, 6):
+    h = 1 << k
+    cls = sorted(((c + h // 4) % (h // 2)) for c in range(1, h // 2))
+    nm4 += 1
+    if cls != sorted(c for c in range(h // 2) if c != h // 4): fails.append("M4 %d" % k)
+print("M4  the antipodal wall descends to a ONE-point removal [0,h/2) minus {h/4}, not a wall")
+print("    pair: the induction LEAVES the family at the last step : %d : %s"
+      % (nm4, "PASS" if not any(f.startswith("M4") for f in fails) else "FAIL"))
 
 print()
 if fails:
