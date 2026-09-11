@@ -2104,6 +2104,54 @@ one window per depth.
 
 **The prize is not proved.**
 
+### THE CORNER MAXIMUM, EXACTLY — and `(CM)` is **not** a closed form `[P]`+`[T]`+`[X]` (new, 2026-09-11)
+
+Harness `experiments/ns1003dj_cornerlaw.py` (2 s), L1–L4 PASS.
+
+Because level 1 of the ladder is `\mathbb F_2`-**affine** (a theorem, ns1003dg F6), whenever its
+residue survives the greedy elimination the maximum is **exact, with no search**:
+
+$$\max_F v(e_j(T)) \;=\; h + i^*,\qquad i^* = \text{the filtration distance from } e_j(V)/2
+ \text{ to the span of the single-flip columns.}$$
+
+With rigidity (`ground < h \Rightarrow \max = \text{ground}`) this **determines every corner cell**
+except the few whose level-1 residue is killed. L1 checks it against the exhaustive maximum at
+`h = 8`; L2 checks at `h = 16, 32, 64` that the predicted value is *attained* by the reconstructed
+witness section — `120` cells, every one confirmed by direct evaluation.
+
+**(1) The maximum depends only on `(a,b)`** — not on which wall or which layer realises them. `28`
+classes, L3.
+
+**(2) The middle layer `b = k-1` obeys the law, exactly, at every `a` and every `k` tested:**
+
+$$\max_F v(e_j(T)) \;=\; (a+1)2^{k-1}-2^a \qquad (k = 4,5,6;\ \ a = 1,\dots,k-1).$$
+
+At `k=6` that is `62, 92, 120, 144, 160` for `a = 1,\dots,5`.
+
+**(3) `[X]` There is no simple two-parameter closed form off the middle layer.** The natural
+extension of (2), `(a+b-k+2)\,h/2 - 2^a` (which is (2) rewritten with `e = a+b-k`), agrees at `23` of
+`28` classes and **fails** at
+
+| `k` | `(a,b)` | law | true |
+|---|---|---|---|
+| `5` | `(4,3)` | `48` | **`49`** |
+| `6` | `(4,3)` | `80` | **`81`** |
+| `6` | `(4,4)` | `112` | **`104`** |
+| `6` | `(5,3)` | `96` | **`80`** |
+| `6` | `(5,4)` | `128` | **`104`** |
+
+every one verified by direct evaluation of a witness section. The true values are **not monotone in
+`a`**: at `k = 6`, `b = 3` gives `56, 81, 80` for `a = 3,4,5`, and two of them are odd.
+
+`[X]` **The campaign's habit of fitting a polynomial in `(k,a,b)` to the corner maximum is retired.**
+The middle layer has a law; the corner as a whole does not. What the corner *does* have is an exact
+`O(m^2)` algorithm — the level-1 filtration distance — and that is the right object.
+
+**Fence.** The table is exact and independently attained. `(CM)` as a *formula* is refuted; `(CM)` as
+the *finiteness* statement (`\max_F v < ∞`, i.e. `e_j(T)\ne0`) is untouched and still open.
+
+**The prize is not proved.**
+
 ### THE REAL FORM — the corner middle layer has no 2-adics in it at all `[P]`+`[T]` (new, 2026-09-11)
 
 Harness `experiments/ns1003di_realform.py` (0.3 s), R1–R7 PASS.
