@@ -2062,7 +2062,7 @@ repository's chains evaluate it only on one class. Splitting by line type:
 |---|---|---|
 | **S1** | **cyclotomic lines `X^mE_D`.** Piercing `⟺ E_{T⊎D}` has a gap of length `a−1` (O026 §§116(e), 117(d)) | the only class any chain evaluates |
 | S1a | *structure*: a gap forces periodicity — the fold descent, `L ↦ ⌊L/2⌋`, `n ↦ n/2` | `[P]` NS1002 §27(b), **and tight** (Finding 3) |
-| S1b | *base*: pair-free ⟹ no gap at all = O026 §99 = `(K1)` | **open**; `j ≤ 3` closed at every prime power (O026 §79, §86, sharp); and **T1** closes the wall-pair family wherever `2h ∤ d(j+1)` |
+| S1b | *base*: pair-free ⟹ no gap at all = O026 §99 = `(K1)` | **open in general**; `j ≤ 3` closed at every prime power (O026 §79, §86, sharp). On the **wall-pair family** the fold now closes everything except one stratum: proved at conductors `16, 32, 64`, and at every conductor except `b = k−1` with `a ≥ 4` (`117` of `120` corner cells at conductor `256`) — see **THE WALL-PAIR THEOREM**. That stratum reduces to the single inequality **(D)** of **THE CRYSTALLINE DESCENT**, measured on `33 668` sections, unproved |
 | S1c | *quantitative base*: `(TOE)`, Toeplitz-minor non-vanishing for `q < |S|` (unrestricted form refuted) | **open** |
 | S1d | *defect count*: `defect + gap ≤ period − 1`, sharp | `[P]` NS1003 §30 |
 | S1e | *modular residue* `(O2𝔭)`: per-line record-window equidistribution mod `p` | **open** |
@@ -2077,8 +2077,11 @@ repository's chains evaluate it only on one class. Splitting by line type:
 - **Sufficient** for the safety half: S1b + S1c + S1e + **S2** + S3 + S4.
 - **Not sufficient**: S1 alone — which is exactly what `THE_COMPLETE_CHAIN.md` claims, and why its
   "two hypotheses" headline is wrong (Finding 1).
-- The elegant parametric residue of `(K1)` on the wall-pair family, after T1:
-  $$\textbf{open exactly on } 4 \mid d \ \textbf{ and } \ 4 \mid (j+1).$$
+- The elegant parametric residue of `(K1)` on the wall-pair family: after T1 it was the *quadrant*
+  `4 \mid d` and `4 \mid (j+1)`; after the fold it is a **stratum of codimension one inside it**,
+  $$\textbf{open exactly on } \; b = k-1 \ \textbf{ and } \ (a+1)2^{k-1}-2^a \ge 2h,$$
+  i.e. the middle layer with `a ≥ 4` — three `(a,b)` classes out of `120` corner cells at conductor
+  `256` — and that stratum in turn reduces to the one inequality **(D)**.
 
 ### 4.5 What this run added
 
@@ -2340,27 +2343,43 @@ class `c∈V`; `F = \{c : ε_c = -1\}`. Put `a = v_2(d)`, `b = v_2(j+1)`, `η = 
 | **12** | `\sum_T e_j(T)^2 = 2^m(-1)^jq_j` (zero **exactly** in the corner); `\sum_T e_j\overline{e_j} = 2^m\binom mj` | `(1+ζ^cX)(1+ζ^cY)+(1-\cdot)(1-\cdot) = 2(1+ζ^{2c}XY)` |
 | **13** | `v(\binom hj_ζ) = h-2^{v_2(j)}`, so the ground is an explicit convolution | termwise cancellation except `i=j`, which gives `v(2)` |
 
-**What is therefore proved.** Every layer off the corner, for every section, at every conductor:
-`v(e_j(T)) = 2^a(2^b-1)`, hence `e_j(T)\ne 0`. Every even layer, free. Every layer whose **ground**
-sits under one octave, rigid. The corner is exactly `q_j = 0`, and there the depth is `h/2` plus half
-the depth of the neighbouring-layer convolution.
+**What is therefore proved — the wall-pair theorem.** `e_j(T)\ne 0` with `v(e_j(T))` known exactly,
+for **every** section, in four cases: `j` even (Lucas, line 8); `a+b<k` (line 5); ground under one
+octave (line 7); and the level-1 residue surviving, where level 1's `\mathbb F_2`-affineness gives
+`\max_F v = h+i^*` exactly (line 11). Between them these cover **every** corner cell except
 
-**What is not.** `(CM)`, the corner maximum on `a+b\ge k` with ground `\ge h`. Equivalently
-`e_j(T)\ne 0` there. The obstruction is **named**: level 2 of the ladder is a ring-valued quadratic
-form over `\mathbb F_2` (the Witt carry of the level-1 affine form), and a quadratic form is exactly
-where a census is unavoidable unless a further identity breaks it. `[T]` Exhaustively, at conductors
-`16` and `32`, no layer of any section vanishes — `494\,656` pairs in the harness, `3\,689\,536` in
-the full background scan, zero vanishings.
+$$b = k-1\quad\text{and}\quad (a+1)2^{k-1}-2^a \ge 2h \qquad(\text{i.e. } a\ge4),$$
 
-**Two negatives this run settled, both against previously carried routes.**
+one `(a,b)` class per `a`: `25` of `26` cells at conductor `64`, `55` of `57` at `128`, `117` of
+`120` at `256`. `(K1)` on this family is therefore **proved at conductors `16`, `32` and `64`** —
+the last by the theorem plus one exact level-2 solve, not by enumerating `2^{30}` sections.
+
+**The descent — and what is not proved.** The last stratum descends into itself: `V` splits by parity
+into the *same wall pair one conductor down* (`a\mapsto a-1`) and a rigid odd part whose interior
+valuations `h-2^{v_2(w)+1}` are section-free and minimal, uniquely, at `w = h/4`. That gives the
+arithmetic recursion `\max(k,a) = 2\max(k-1,a-1)+h/2` with base `\max(k,1)=h-2` (a *rigid* cell),
+which reproduces the middle-layer law and is **finite** — so the inequality
+
+$$\textbf{(D)}\qquad v(e_j(T)) \;\le\; 2\,v_h(e_{j'}(A)) + h/2$$
+
+would close the stratum and, with it, `(K1)` on the whole wall-pair family at every conductor.
+**(D) is measured, not proved**: `33\,668` sections, exhaustive at `h=16`, no counterexample, and
+`[X]` its domination derivation is refuted (the ultrametric minimum sits at the *even* layers and
+cancels). `[T]` Exhaustively, at conductors `16` and `32`, no layer of any section vanishes —
+`494\,656` pairs in the harness, `3\,689\,536` in the full background scan, zero vanishings.
+
+**Three negatives this run settled, all against previously carried routes.**
+`[X]` `(CM)` is **not a closed form**: the exact corner maxima are not a polynomial in `(k,a,b)` —
+five verified exceptions, and the values are not monotone in `a`.
 `[X]` `(K1^{++})` is **false** at `k=6`: a single flip gives `160 > 5h/2-6 = 154`. The digit budget
 is `\Theta(\log h)`, not constant — CRYSTALLINE.md's `3\log_2h` is the right shape.
 `[X]` Bounded flip weight does **not** suffice: exhaustive at `h=8,16`, but at `h=32` a pair is
 needed and at `h=64` more than a pair.
 
-**Does this prove Crystalline safety?** **No.** It proves the off-corner and even rows of `S1b`
-unconditionally and parametrically, reduces the rest to one inequality, and fixes the budget at
-`O(\log h)`. Crystalline's rung 3 needs `(CM)` (or `(K1)` directly) on the corner.
+**Does this prove Crystalline safety?** **No.** It proves `S1b` on the wall-pair family at
+conductors `16, 32, 64`, proves four of the five mechanisms parametrically at every conductor,
+reduces the residue to **one stratum and one inequality (D)**, and fixes the budget at `O(\log h)`.
+Crystalline's rung 3 needs (D) — or `(K1)` directly — on that stratum.
 
 **What the prize needs beyond `(K1)`.** Unchanged and honest, from §4.3: `S1c` (the repaired
 `(TOE\le)`), `S1e` (`(O2\mathfrak p)`), **`S2` — general lines, a separate and unowned obligation**,
