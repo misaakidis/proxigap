@@ -2107,6 +2107,57 @@ one window per depth.
 
 **The prize is not proved.**
 
+### THE KRAWTCHOUK CONSTRAINT — a gap forces the flip weight, for **any** leaf set `[P]`+`[T]` (new, 2026-09-11)
+
+Harness `experiments/ns1003dq_krawtchouk.py` (4 s), KR1–KR5 PASS. This is the first result of the run
+that never mentions the wall, the conductor, or the exponents.
+
+The binomial form's **first** coefficient does not see the exponents at all:
+
+$$N_0 \;=\; \sum_{|S|=j}\varepsilon_S \;=\; [z^j]\,(1-z)^{f}(1+z)^{m-f} \;=\; K_j(f;m),
+\qquad f = |F|,$$
+
+the **Krawtchouk polynomial** (KR1, exhaustive to `m = 12`). So for any leaf set of size `m`, any
+layer and any section,
+
+$$\textbf{(KR)}\qquad K_j(|F|;m)\ne 0 \;\Longrightarrow\; e_j(T)\ne 0 .$$
+
+**A gap forces `|F|` to be an integer root of `K_j`** — the object in **Lloyd's theorem** for perfect
+codes. Two root families exist and **both are proved**, by palindromy of `P(z)=(1-z)^f(1+z)^{m-f}`,
+whose reciprocal is `z^mP(1/z) = (-1)^fP(z)`:
+
+| | | proof |
+|---|---|---|
+| `j` **odd** | `f = m/2` is a root | `K_j(m-x;m) = (-1)^jK_j(x;m)`, so `K_j(m/2) = -K_j(m/2)` |
+| `f` **odd** | `j = m/2` is a root | `P` is **anti**-palindromic, `P_j = -P_{m-j}`, so `P_{m/2}=0` |
+
+`[T]` **And for `m = 2^k-2` with `k \le 8` there are no other integer roots** (KR3, every root
+enumerated). Hence, for the leaf sets this campaign cares about:
+
+- **every even layer is free** — `K_j` has no integer root at all — for *every* leaf set and section
+  (KR5, `43\,428` cells; an independent second proof of the Lucas row);
+- a gap at an odd layer `j\ne m/2` forces **`|F| = m/2` exactly**;
+- a gap at the middle layer `j = m/2` forces **`|F|` odd**.
+
+**`(K1)` is reduced to one weight class, for every family at once.**
+
+#### The next moment pins more
+
+`N_1 = \sum_S\varepsilon_S\sigma(S)` also has a closed form (KR4): splitting by which leaf is present,
+
+$$N_1 \;=\; B\,K_{j-1}(f;m-1)\;-\;A\,K_{j-1}(f-1;m-1),\qquad
+ A=\sum_{c\in F}c,\ \ B=\sum_{c\notin F}c,$$
+
+so a gap pins the flip set's **exponent sum** as well as its size. Each further `N_i = 0` pins one
+more moment of `F`, and there are far more equations than `F` has degrees of freedom — which is why
+gaps are hard to build. **That last sentence is a heuristic, not a proof**, and is recorded as such.
+
+**Fence.** KR1, KR2, KR4, KR5 are proved and verified; KR3 (no other integer roots for
+`m = 2^k-2`, `k\le8`) is `[T]` measured. (KR) does not close `(K1)` — it reduces it to the weight
+class `|F| = m/2` (odd `|F|` at the middle layer), which is still exponentially large.
+
+**The prize is not proved.**
+
 ### THE BINOMIAL FORM — one formula, every depth, corner included `[P]`+`[T]` (new, 2026-09-11)
 
 Harness `experiments/ns1003dp_binomial.py` (5 s), B1–B6 PASS. The digit section above works inside
