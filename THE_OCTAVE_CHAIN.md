@@ -2159,16 +2159,30 @@ $$(i,v_2(N_i)) = (10,1)\ \text{ and }\ (42,0),\qquad 32\cdot1+10 \;=\; 32\cdot0+
 a horizontal span of exactly `h` with a drop of exactly `1` — **an edge of slope `-1/h`**. The `17`
 counterexamples of NP5 were the same phenomenon: `v>i_0` forces `v>\min`, and `v>\min` forces a tie.
 
-So the binomial form gives
+#### What replaces it: a **proved dichotomy**
 
-$$v(e_j(T)) \;\ge\; \min_i\bigl(h\,v_2(N_i)+i\bigr),$$
+Ties are not an obstruction to be measured around — they are settled outright. Let `M` be the minimum.
+Every minimising term has `h\,v_2(N_i)+i = M`, so writing `N_i = 2^{a_i}u_i` with `u_i` odd and
+`\mathfrak p^h = 2\pi` with `\pi` a unit, `i = M - h\,a_i` and
 
-with **equality exactly when the minimum is attained once** — which is *proved* below the octave (the
-first odd `N_i` wins outright) and **false in general**. `(K1)` is **not** reduced to `(U)`.
+$$(-1)^iN_i\mathfrak p^{\,i} \;=\; (-1)^i2^{a_i}u_i\mathfrak p^{\,M-h a_i}
+ \;=\; (-1)^iu_i\pi^{-a_i}\,\mathfrak p^{\,M}:$$
 
-**Fence.** NP1 and NP2 are proved; NP3, NP6 are `[T]`; NP4's absence of `-1/h` edges is a fact about
-`h=8,16` only. `[X]` both `v\le i_0` and `(U)` are refuted with explicit witnesses. The corner is open
-exactly as before, and the binomial form bounds `v` from below rather than computing it there.
+**every minimising term is `\mathfrak p^M` times a unit.** The residue field is `\mathbb F_2`, so each
+such unit is `1` mod `\mathfrak p` and they sum to `c` mod `\mathfrak p`, where `c` is the number of
+minimisers. Therefore
+
+$$\boxed{\;v(e_j(T)) = \min_i\bigl(h\,v_2(N_i)+i\bigr)\ \iff\ \text{the number of minimisers is ODD},\;}$$
+
+and is **strictly greater** when that number is even. **Proved, not measured** — B8 confirms it
+(`1069` odd cells all equal, `9` even cells all strictly greater, none the other way). It is the same
+parity rule as the merge tree, in binomial coordinates, and it subsumes both the unique-minimum case
+(`c=1`) and the sub-octave case (`c=1` at the first odd `N_i`).
+
+**Fence.** NP1, NP2 and the parity dichotomy are **proved**; NP3, NP6 are `[T]`; NP4's absence of
+`-1/h` edges is a fact about `h=8,16` only. `[X]` both `v\le i_0` and `(U)` are refuted with explicit
+witnesses. The dichotomy computes `v` outright whenever the minimiser count is odd; the corner is open
+exactly as before, and is now precisely *"can the minimiser count stay even all the way down"*.
 
 **The prize is not proved.**
 
@@ -2885,7 +2899,9 @@ everything before it carries a factor `2` and everything after it sits deeper. A
 
 `[X]` I proposed that uniqueness — "`(U)`" — as the single open statement of `(K1)`. **It is false**:
 at `h=32`, `d=16`, `j=7` the minimisers `(10,1)` and `(42,0)` both give `42`, an edge of slope
-`-1/h`. `[X]` I also proposed the finite bound `v \le i_0`, which would have closed `(K1)` outright
+`-1/h`. What replaces it is **proved**: every minimising term is `\mathfrak p^{\min}` times a unit, so
+they sum to `c` mod `\mathfrak p`, and `v = \min` **iff the minimiser count `c` is odd** — the merge
+tree's parity rule again. `[X]` I also proposed the finite bound `v \le i_0`, which would have closed `(K1)` outright
 since `i_0` is provably finite; **that is false too**, with `17` explicit counterexamples. `[X]` And a
 Lloyd-style deduction from line 20 was claimed and retracted. All three are recorded in the
 Krawtchouk and Newton-polygon sections. The corner stands open exactly where it did.
