@@ -2107,6 +2107,58 @@ one window per depth.
 
 **The prize is not proved.**
 
+### THE DIGITS — below the octave the whole theory is ONE LUCAS SUBSET COUNT `[P]`+`[T]` (new, 2026-09-11)
+
+Harness `experiments/ns1003do_digits.py` (0.8 s), D1–D6 PASS. This is the simplest form the
+sub-octave theory has taken: no fold, no wall function, no sections — one binomial parity.
+
+#### Carries jump a full octave, so the digits of `ζ^e` are Lucas
+
+Every element has a `\mathfrak p`-adic expansion `x = \sum_i d_i\mathfrak p^i` with `d_i\in\{0,1\}`
+(the residue field is `\mathbb F_2`). And `1+1 = 2 = \text{unit}\cdot\mathfrak p^h`, so **a carry out of
+digit `i` lands at digit `i+h`, not `i+1`** — within one octave the digit arithmetic is carry-free.
+Since `ζ = 1-\mathfrak p`, `ζ^e = \sum_i\binom{e}{i}(-\mathfrak p)^i`, and with no carries below the
+octave:
+
+$$\boxed{\;\operatorname{digit}_i(ζ^e) \;=\; \binom{e}{i}\bmod 2 \;=\; [\,i\subseteq e\,]\qquad (i<h)\;}$$
+
+D2 verifies this at `h = 8,16,32` and exhibits the first divergence, which never occurs below `i=h`.
+
+#### Hence the valuation is a subset count
+
+`e_j(T) = \sum_{|S|=j}ε_Sζ^{σ(S)}` is a sum of `\binom mj` **units**, so with `n_i` the number of them
+whose digit `i` is `1`:
+
+$$e_j(T) = \sum_i n_i\,\mathfrak p^{\,i},\qquad v(e_j(T)) = \min_i\bigl(h\,v_2(n_i)+i\bigr),$$
+
+the minimum attained once (D3, `90` trials, `0` ties). Below the octave `n_i \bmod 2` is a plain
+subset count and Lucas evaluates it:
+
+$$v(e_j(T)) \;=\; \min\{\,i : n_i \text{ odd}\,\},\qquad
+ n_i = \#\{\,S,\ |S|=j \ :\ i\subseteq σ(S)\bmod h\,\},$$
+
+whenever that minimum is `<h`. D4: `268` layers, exact.
+
+#### Two corollaries, immediately
+
+- **Rigidity, re-proved from Lucas.** `i<h` uses only bits below `k`, so the `+h` that a flip adds to
+  an exponent is **invisible**: `n_i` does not depend on the section at all.
+- **T1, re-proved as a binomial parity.** On *every* off-corner layer the count evaluates to
+  `2^a(2^b-1)` (D5: `252` layers). The wall calculus, the fold, the merge tree and this count are four
+  readings of one binomial.
+
+#### And the count stops exactly at the octave
+
+When no `n_i` (`i<h`) is odd, the element is divisible by `2`, the carry from the first paragraph
+arrives, and the explicit Lucas digits run out (D6). **That boundary is the corner** — the same
+boundary as "the `h`-bit node state is exhausted" and as "an even tie past the octave". Every road in
+this run arrives at the same wall, which is now described four independent ways.
+
+**Fence.** D1–D6 proved and verified. Below the octave everything is a binomial parity; at the
+octave the Lucas digits stop and the open stratum begins.
+
+**The prize is not proved.**
+
 ### ONE NODE, THEN INDUCT — the merge rule is **minimum plus parity** `[P]`+`[T]` (new, 2026-09-11)
 
 Harness `experiments/ns1003dn_node.py` (1.5 s), N1–N6 PASS. This is the simplification the campaign
