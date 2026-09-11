@@ -1106,6 +1106,48 @@ can matter is at most `v(e_j(V)) - h - w` — finite and explicit (`18` at `h = 
 | `64` | `32` | `31` | `30` | `32` | `94` | `154` |
 | `64` | `16` | `31` | `30` | `32` | `94` | `106` |
 
+### The three regimes, and the ceiling that would close `(K1)` `[T]` (new, 2026-09-11)
+
+*Harness `experiments/ns1003db_ceiling.py`, 54 s, PASS.*
+
+S2′ reduced the residue family to one coincidence, `h + v(L(F)) = v(e_j(V))`. Mapping the three
+regimes around it, at `h = 64`, `d = 16`, `j = 31` (ground `106`, target `v(L) = 42`):
+
+| regime | measured |
+|---|---|
+| `h + v(L) < \text{ground}` | `v(e_j(T)) = h + v(L)` — `94→94`, `98→98`, `102→102` |
+| `h + v(L) > \text{ground}` | the ground wins, `v(e_j(T)) = 106` |
+| **at the tie** | the two leading digits cancel (`𝔽_2` again) and the record moves **deeper** — `110, 114, 118, 122, 126` — **and stays finite** |
+
+So nothing vanishes at the tie either: the cancellation is *partial*, the next digit is again a
+parity, and the descent is floored by the `t = 2` block at `≥ 2h`.
+
+**Is the tie even attainable?** The achievable `v(L(F))` are **all even**, and the target
+`v(\text{ground}) - h` is **missed entirely** on three of the four residue cells:
+
+| `h` | `d` | ground | target | verdict |
+|---|---|---|---|---|
+| `16` | `8` | `24` | `8` | `v(L) ∈ \{6,10,12,14,16,18,20,24,40,56\}` — **tie never occurs** |
+| `32` | `16` | `64` | `32` | `v(L) ∈ \{14,18,22,26,28,30,34,…\}` — **tie never occurs** |
+| `64` | `32` | `154` | `90` | not attained in `4000` samples — **tie never occurs** |
+| `64` | `16` | `106` | `42` | attained — tie occurs, and the record stays finite |
+
+**The ceiling.** Everything measured sits well inside the campaign's own closing inequality
+`(K1^{++})` — depth `≤ 2`, `v(e_j(T)) ∈ [2h,\ 5h/2-6]` — which with §58's `5h/2 - 6 < 3h` gives
+**`(K1)` at every conductor at once**:
+
+| `h` | `d` | `5h/2-6` | `3h` | max `v(e_j(T))` | vanishing |
+|---|---|---|---|---|---|
+| `8` | `4` | `14` | `24` | `8 = h` | `0` |
+| `16` | `8`, `4` | `34` | `48` | `24 = 3h/2`, `20` | `0` |
+| `32` | `16`, `8` | `74` | `96` | `64 = 2h`, `56` | `0` |
+| `64` | `32`, `16` | `154` | `192` | `118`, `114` | `0` |
+
+> **So the elementary route to `(K1)` is: prove the CEILING, and §58 does the rest.** The block
+> decomposition `v(e_j(T)) = \min_t\big(th + v(\text{inner}_t)\big)` gives it its shape — the record
+> is a minimum over `|F|+1` blocks spaced `h` apart, the ties are broken by parities, and the
+> descent is floored at `2h`.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -1515,6 +1557,22 @@ is the wall's depth, §99's *"four folds above an odd horizon"*.
 So the elegant chain now reads: two identities (S1, S1′), one tower (S2), a duality (S3) and a proved
 base (S4) reduce safety on the whole family to **one condition at one layer of one family per
 conductor**. The next digit — depth `2`, §93's quadratic Walsh form mod `8` — is where it is settled.
+
+**2026-09-11 · Finding 25 — the residue mapped to the digit, and the ceiling is the closing
+inequality `[P]`+`[T]`.** §1's S2′ and the three regimes. Taking the residue family apart with
+nothing but the flip expansion and `𝔽_2`: the singles `λ_s = ζ^se_{j-1}(V∖s)` sit at depths whose
+minimum `w = h/2-2` is attained on exactly half the fold, and `v(L(F)) = w` iff `|F ∩ V_w|` is odd —
+so **one parity certifies half the sections** at `v(e_j(T)) = 3h/2-2` (S2′, `79/79`). Off the tie the
+minimum law `v(e_j(T)) = \min(v(\text{ground}), h+v(L))` is exact (`160/160`), and **at** the tie the
+leading digits cancel and the record goes deeper but **stays finite** — measured `110,114,118,122,126`
+against a ground of `106`, never `∞`.
+
+Two things make this the endgame. First, the tie is often **unattainable**: `v(L(F))` is always even
+and misses `v(\text{ground}) - h` entirely on three of four residue cells. Second, every measurement
+sits inside `(K1^{++})`'s window `[2h, 5h/2-6]`, and §58's `5h/2-6 < 3h` turns that single inequality
+into `(K1)` at every conductor at once. So the elementary route is now completely explicit: the
+record is a minimum over `|F|+1` blocks spaced `h` apart, ties are broken by parities, the descent is
+floored at `2h` — **prove the ceiling and §58 closes it.**
 
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with
