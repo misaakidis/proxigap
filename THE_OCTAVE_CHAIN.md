@@ -484,6 +484,58 @@ every `k` tested (`b = 2`, `a = k−1`). Therefore
 That is the sharp statement of *where* safety can fail, and it agrees to the digit with L1: the
 octave gap is not a convenience of the proof, it is the exact extent of the protected zone.
 
+### L15 — `(TOE)` is **FALSE** `[X]`: the parity-imbalance rectangle `[P]`+`[T]` (new, 2026-09-11)
+
+*Full write-up: `notes/TOE_REFUTED_20260911.md`. Harness `experiments/ns1003cr_toe_refuted.py`, 3 s,
+PASS. This refutes a named campaign hypothesis. It does **not** touch `(K1)`.*
+
+§77 states `(TOE)`: for pair-free `S` (`|S| = m ≤ h`) and every `H` with `\deg H = q < m`,
+`H(0) ≠ 0`, the product `E_S·H` has no `q+1` consecutive vanishing coefficients — equivalently
+every Toeplitz minor `τ(Q,w) = \det(e_{w+j-i}(S))_{Q×Q}` with `Q = q+1 ≤ m` is nonzero. §77 notes
+that `Q ≤ m` is *necessary* and takes it to be *sufficient*.
+
+**L15 `[P]`.** Let `V = \mathrm{fold}(S) ⊂ ℤ/h`, `|V| = m`, and
+`μ = \min(\#\{\text{even } c ∈ V\}, \#\{\text{odd } c ∈ V\})`. Then for **every** pair-free lift —
+every section, every choice of signs —
+$$\boxed{\;τ(Q,w)=0\quad\text{whenever}\quad μ < w \le m/2\ \text{ and }\ h-m+w \le Q \le h-w.\;}$$
+
+*Proof.* The bialternant exponent set of `τ(Q,w) = s_{(Q^w)}` is
+`\mathrm{top} = \{Q+m-1,…,Q+m-w\}` together with `\mathrm{bottom} = \{m-w-1,…,0\}`, and the
+two-sided constraint on `Q` says exactly `\mathrm{top} ⊆ \mathrm{bottom}+h`. For `s_c = ε_cζ^c` with
+`ε_c = ±1` and `h` **even**,
+$$s_c^{\,e+h} = ε_c^{\,e+h}ζ^{c(e+h)} = ε_c^{\,e}ζ^{ce}(ζ^h)^c = (-1)^c s_c^{\,e},$$
+so every top column is `D` applied to a bottom column, `D = \mathrm{diag}((-1)^{c_i})`, `D^2 = I`.
+Splitting into `D`-eigencomponents, the `m` columns span at most
+`\min(w,\dim^+)+\min(w,\dim^-)+(m-2w) < m` dimensions exactly when `w > μ`. Dependent columns,
+vanishing alternant, nonvanishing Vandermonde. ∎
+
+**The phases never enter** — `ε_c^h = 1` because `h` is even. This is the one place in the campaign
+where the `2^{m}` sections are provably irrelevant.
+
+**It refutes the conclusion, not just the criterion `[T]`.** The kernel of the singular Toeplitz
+system yields `H` with `h_0 ≠ 0` **and** `h_q ≠ 0`, and the `q+1` consecutive vanishing coefficients
+of `E_S·H` are exhibited: `13/13` cells at `h = 16, 32, 64`. There really are pair-free `S` and
+polynomials `H` of degree `q < |S|` with `H(0) ≠ 0` for which `E_S·H` is lacunary at the forbidden
+width.
+
+**What survives.**
+- **`(K1)` is untouched `[P]`.** `Q = 1` in the rectangle needs `w ≤ m-h+1`, forcing `m = h`, `w = 1`,
+  `μ = 0`; but `m = h` means `V = ℤ/h`, whose split is `h/2 : h/2`. Contradiction.
+- **Parity-balanced folds are untouched**, and that is *why the conjecture looked true*: every family
+  the campaign ever closed is parity-balanced — `|U| = 128` at conductor `256` is `V = ℤ/128`, split
+  `64:64`; odd-step AP folds alternate parity so `|\#\text{even}-\#\text{odd}| ≤ 1`; and the `n = 16`
+  scans (`62\,704` and `138\,128` minors) stop at sizes `Q ≤ 4` while `m = 6` in `ℤ/8` forces `μ ≥ 2`,
+  so the rectangle there starts at `Q = 5`. **No banked closed case is contradicted.**
+- The repaired hypothesis is `(TOE‖)`: *for parity-balanced folds, every `τ(Q,w)` with `Q ≤ m` is
+  nonzero* — `[M]` only, `0/38` balanced folds vanish in the scan.
+
+**What it costs `[D]`.** `(TOE)` is the general-line coverage of the safety half (NS1002 §27's
+"quantitative base"; NS1003 §76(b)'s "the keystone's difficulty in Toeplitz form"). At the prize's
+own range — conductor `256`, `h = 128`, pair-free `U` with `|U| ≤ 128` — the rectangle is non-empty
+for essentially every parity-unbalanced `U` of size `≥ 65`. So the `S2` row loses one of its two
+candidate owners; the survivor is the O026 pencil line (§123 → `(IB′)`), which does not route
+through `(TOE)`.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -710,6 +762,26 @@ sections at `h = 16`, at every wall and window**. The Smith profile of a window 
 section moves individual minors, not the commitment. So the induction must run on the *minor
 recursion*, not on the tiles — which is what L10 does.
 
+**2026-09-11 · Finding 16 — `(TOE)` is false `[X]`+`[P]`+`[T]`.** §1's L15, and
+`notes/TOE_REFUTED_20260911.md`. Chasing the Merkle induction of Finding 15 to the point where the
+commitment tree actually has a dead node turned up a proved, parametric, section-free family of
+**vanishing** Toeplitz minors inside `(TOE)`'s own claimed range `Q ≤ m`. The criterion is a parity
+count on the fold: `μ = \min(\#\text{even}, \#\text{odd})`, and the whole rectangle
+`μ < w ≤ m/2`, `h-m+w ≤ Q ≤ h-w` vanishes for every section. The mechanism is one line —
+`s_c^{e+h} = (-1)^c s_c^e` because `h` is even — so the exponent window, once it spans `h`, folds the
+alternant's columns onto an involution with unequal eigenspaces.
+
+This was **not** a hunt for a counterexample; it fell out of L13. L13 said the Merkle induction can
+only fail at the palindromic centre, where the step is *square versus norm*; the zero-set scan then
+found the failures at exactly `w = m/2` — the centre — and nowhere else that is forced. **The
+prediction and the failure coincide**, which is the best evidence so far that L10–L13 identify the
+real mechanism rather than a re-description.
+
+Three independent verifications: exact arithmetic in `ℤ[ζ_{2h}]`, reduction mod primes
+`p ≡ 1 \pmod{2h}`, and the eigenspace proof. And the refutation is *sharp*: `(K1)` (`Q = 1`) is
+provably outside the rectangle, and every family the campaign actually closed is parity-balanced,
+hence outside it too — which explains why the conjecture survived `200\,000`-odd tested minors.
+
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with
 the reason. `HANDOFF.md` (2026-08-13) predates the (O1)–(O6) scoreboard entirely and speaks a
@@ -729,6 +801,8 @@ centre), **L14(b)** (T1 is exactly sharp).
 depends only on `(k,a,b)`).
 **Closed negative:** the fold descent concedes nothing (Finding 3); the `4×4` Smith profile is
 section-free, so the tiling does not refine into a usable induction (Finding 15).
+**Refuted `[X]`:** `(TOE)` (Finding 16, L15) — a proved section-free family of vanishing Toeplitz
+minors inside its own claimed range. `(K1)` survives; parity-balanced folds survive.
 **Corrected:** `THE_COMPLETE_CHAIN`'s scope (Finding 1); my own extrapolation from it (Finding 4).
 
 **The one live obligation this run created, and it is small.** T1′ closes the stratum `d = h/2`,
