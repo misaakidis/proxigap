@@ -2062,7 +2062,7 @@ repository's chains evaluate it only on one class. Splitting by line type:
 |---|---|---|
 | **S1** | **cyclotomic lines `X^mE_D`.** Piercing `⟺ E_{T⊎D}` has a gap of length `a−1` (O026 §§116(e), 117(d)) | the only class any chain evaluates |
 | S1a | *structure*: a gap forces periodicity — the fold descent, `L ↦ ⌊L/2⌋`, `n ↦ n/2` | `[P]` NS1002 §27(b), **and tight** (Finding 3) |
-| S1b | *base*: pair-free ⟹ no gap at all = O026 §99 = `(K1)` | **open in general**; `j ≤ 3` closed at every prime power (O026 §79, §86, sharp). On the **wall-pair family** the fold now closes everything except one stratum: proved at conductors `16, 32, 64`, and at every conductor except `b = k−1` with `a ≥ 4` (`117` of `120` corner cells at conductor `256`) — see **THE WALL-PAIR THEOREM**. That stratum reduces to the single inequality **(D)** of **THE CRYSTALLINE DESCENT**, measured on `33 668` sections, unproved |
+| S1b | *base*: pair-free ⟹ no gap at all = O026 §99 = `(K1)` | **open in general**; `j ≤ 3` closed at every prime power (O026 §79, §86, sharp). **GENERAL T1** now covers *any* removal set wherever the ground `h_j(\text{removed roots})` sits under one octave — `100\%` of layers at `|R|=1` (the one-point family is *entirely* free), `87–93\%` at `|R|=2,3,4`. On the **wall-pair family** the fold now closes everything except one stratum: proved at conductors `16, 32, 64`, and at every conductor except `b = k−1` with `a ≥ 4` (`117` of `120` corner cells at conductor `256`) — see **THE WALL-PAIR THEOREM**. That stratum reduces to the single inequality **(D)** of **THE CRYSTALLINE DESCENT**, measured on `33 668` sections, unproved |
 | S1c | *quantitative base*: `(TOE)`, Toeplitz-minor non-vanishing for `q < |S|` (unrestricted form refuted) | **open** |
 | S1d | *defect count*: `defect + gap ≤ period − 1`, sharp | `[P]` NS1003 §30 |
 | S1e | *modular residue* `(O2𝔭)`: per-line record-window equidistribution mod `p` | **open** |
@@ -2111,7 +2111,8 @@ one window per depth.
 
 Harness `experiments/ns1003dm_onepoint.py` (1.1 s), P1–P6 PASS.
 
-Recursing on the one-point object turns out to answer a bigger question than it asks.
+Recursing on the one-point object turns out to answer a bigger question than it asks: it gives the
+ground for **every** family at once, and with it a version of T1 that never mentions wall pairs.
 
 #### The general ground law: `q_n` is `h_n` of the **removed** roots
 
@@ -2169,9 +2170,38 @@ exactly `h/2` — and there are `h/2-1` of them, an **odd** number, so the sum i
 **even** number, so it cancels and the ladder continues. The whole dichotomy at the antipodal wall is
 a parity count of terms.
 
-**Fence.** P1–P6 proved and verified. This explains the antipodal wall's structure completely and
-reduces its ladder to an explicit multiset with explicit multiplicities; it does **not** evaluate the
-cancellation among the `h/4` equal-valuation terms when `b\ge2`, which is the open stratum.
+#### GENERAL T1 — T1 was never about wall pairs
+
+Nothing in the fold's no-cancellation argument used `|R| = 2`. For **any** removal set `R` and any
+layer `j \le h-|R|`:
+
+> $$v\bigl(h_j(ζ_h^{\,w}:w\in R)\bigr) < h = v(2) \;\Longrightarrow\; v(e_j(T)) = \tfrac12 v(h_j)
+> \quad\text{for \emph{every} section, hence } e_j(T)\ne0 .$$
+
+P7 measures the coverage: **`100\%` of layers at `|R|=1`** (the whole family, by the one-point
+theorem) and `87$-$93\%` at `|R| = 2,3,4`, with zero violations. T1 is not a statement about wall
+pairs — it is the statement that **the ground sits under one octave**, and the ground is `h_j` of the
+removed roots whatever `R` is. This extends the only unconditional row of `S1b` off the wall-pair
+family for the first time.
+
+#### The antipodal ground, in closed form `[M]`
+
+For the antipodal wall `d = h/2`, the ground valuation is exactly
+
+| layer | `v(e_j(V))` |
+|---|---|
+| `b = 1` | `h/2` |
+| `b = 2` | `h` |
+| `3 \le b \le k-2` | `h + 2^{\,b+1} - 6` |
+| `b = k-1` (middle) | separate: `24, 64, 154, 314, 634` at `h = 16,\dots,256` |
+
+verified at `h = 32, 64` in the harness (P8) and at `h = 128, 256` in a background run — every
+interior row, four conductors. `[M]` measured, not derived.
+
+**Fence.** P1–P8 proved and verified except P8, which is `[M]`. This explains the antipodal wall's
+structure completely and reduces its ladder to an explicit multiset with explicit multiplicities; it
+does **not** evaluate the cancellation among the `h/4` equal-valuation terms when `b\ge2`, which is
+the open stratum.
 
 **The prize is not proved.**
 

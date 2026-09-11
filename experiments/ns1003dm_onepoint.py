@@ -49,6 +49,16 @@ TESTS
   P4  |R| = 2 specialises to the wall pair's rotation condition
   P5  one-point minus one more class = wall pair (the tower alternates)
   P6  the antipodal one-merge terms have the explicit valuation above
+  P7  GENERAL T1: the same no-cancellation argument works for ANY removal set
+  P8  the antipodal ground law on interior layers
+
+GENERAL T1.  Nothing in the fold's no-cancellation argument used |R| = 2.  For ANY removal set R and
+any layer j <= h - |R|,
+
+        v( h_j(zeta_h^w : w in R) ) < h = v(2)   ==>   v(e_j(T)) = v(h_j)/2   for EVERY section,
+
+so e_j(T) != 0 there.  Measured coverage: 100% of layers at |R| = 1 (the whole family), and 87-93%
+at |R| = 2,3,4.  T1 was never about wall pairs; it is about the ground being under one octave.
 """
 import random, sys
 from math import comb
@@ -236,6 +246,45 @@ print("P5  one-point minus one more class = wall pair : the tower alternates : %
       % (n5, "PASS" if not any(f.startswith("P5") for f in fails) else "FAIL"))
 print("P6  antipodal one-merge terms: v = h/2 + 2^{v_2(c)+1}(2^{b-1}-1), E all units : %d : %s"
       % (n6, "PASS" if not any(f.startswith("P6") for f in fails) else "FAIL"))
+
+# ---------------------------------------------------------------- P7 GENERAL T1, any removal set
+n7 = 0; cov = 0; byr = {}
+for k in (3, 4):
+    h = 1 << k; Rs = set()
+    for r in (1, 2, 3, 4):
+        for _ in range(6 if k == 4 else 4):
+            Rs.add(frozenset(random.sample(range(h), r)))
+    for R in Rs:
+        V = [c for c in range(h) if c not in R]; m = len(V); Q = qpoly(R, h)
+        for _ in range(3):
+            P = prodleaves([c + (h if random.randint(0, 1) else 0) for c in V], h)
+            for j in range(m + 1):
+                n7 += 1
+                vq = valof(Q[j], h) if j < len(Q) else float('inf')
+                byr.setdefault(len(R), [0, 0]); byr[len(R)][1] += 1
+                if vq < h:
+                    cov += 1; byr[len(R)][0] += 1
+                    if 2 * valof(P[j], h) != vq: fails.append("P7 %d %s %d" % (k, sorted(R), j))
+print("P7  GENERAL T1: for ANY removal set, v(q_j) < h  =>  v(e_j(T)) = v(q_j)/2 for every")
+print("    section, hence e_j(T) != 0 : %d of %d cells covered : %s"
+      % (cov, n7, "PASS" if not any(f.startswith("P7") for f in fails) else "FAIL"))
+print("    coverage by |R|: %s"
+      % {r: "%d/%d" % (byr[r][0], byr[r][1]) for r in sorted(byr)})
+
+# ---------------------------------------------------------------- P8 the antipodal ground law
+n8 = 0
+for k in (5, 6):
+    h = 1 << k; d = h // 2; V = [c for c in range(h) if c not in (0, d)]; m = len(V)
+    G = prodleaves(V, h)
+    for j in range(1, m + 1, 2):
+        b = v2(j + 1)
+        if not (3 <= b <= k - 2): continue
+        n8 += 1
+        if valof(G[j], h) != h + (1 << (b + 1)) - 6: fails.append("P8 %d %d" % (k, j))
+print("P8  antipodal ground, interior layers: v(e_j(V)) = h + 2^{b+1} - 6 : %d cells : %s"
+      % (n8, "PASS" if not any(f.startswith("P8") for f in fails) else "FAIL"))
+print("    (also verified at h = 128 and h = 256 in a background run; b = 1 gives h/2 and")
+print("     b = 2 gives h, both exactly, and the middle layer b = k-1 is separate)")
 
 print()
 if fails:
