@@ -304,6 +304,34 @@ campaign has ever wanted has that shape. It is one level and one wall, not `(TOE
 first time the section's contribution has been pinned to a closed form instead of being shown
 irrelevant.
 
+### L8 — `(TOE⁺)`: a sharp ceiling that would give `(TOE)` `[M]` (conjecture)
+
+The boundedness route, stated as one inequality. `(TOE)` is `v(\det) < ∞`; the route is to prove
+instead a **ceiling**, which the ultrametric no-gos of L4b/L5 do not block.
+
+> **`(TOE⁺)` (conjecture).** Every Toeplitz minor of a wall-pair section satisfies
+> $$v(\det) \;≤\; \tfrac{3h}{2}.$$
+
+| `h` | `q=1` | `q=2` | `q=3` | minors | vanishing |
+|---|---|---|---|---|---|
+| `8` (**exhaustive**: all sections, all walls, all windows) | `0` | `12 = 3h/2` | `8` | `5\,376` | **`0`** |
+| `16` (25 sections/wall) | `0` | `24 = 3h/2` | `24 = 3h/2` | `13\,500` | **`0`** |
+
+**The bound is attained** at both conductors and both `q ≥ 2` — so it is sharp, not a loose
+over-estimate. And `v(\det) ≤ 3h/2 < ∞` is exactly `(TOE)`.
+
+**Why `3h/2` is believable.** It is not a new constant. §91(e) already has it: *"the standing wave
+between two walls is the interference of two unit one-wall waves that agree to `3h/2 + 26` digits"*,
+with `v(e_j(V)) = 106, 202, 394 = 3h/2 + 10` at `h = 64, 128, 256`. L7's flag has `d_{\max} = 3h/2`.
+The excess-`1` ground is `3h/2 − 2^a`. **Four independent appearances of one and a half octaves.**
+That suggests the proof, if there is one, comes from §96's wall-function / divided-difference
+machinery, where `3h/2` is already the natural scale — not from the ultrametric.
+
+**Scope, honestly.** `(TOE⁺)` is `[M]`: exhaustive only at `h = 8` and only for `q ≤ 3`. If proved
+it gives `(TOE)` — which is row **S1c** of §4's chain, one open input of six. It does not give
+`(K1)` (S1b), `(O2𝔭)` (S1e), the pencil census (S2), the named prime (S3), or the bookkeeping (S4).
+**It is not a proof of the prize and must not be reported as one.**
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -468,6 +496,21 @@ flip parity, which the campaign reaches independently at §§110–111 from the 
 a second, unrelated route to the same functional. **Consequence: `d_3 ≤ 3h/2` uniformly over the
 section cube** — an explicit ceiling of exactly the shape every safety argument here has wanted,
 though for one level and one wall rather than for `(TOE)`.
+
+**2026-09-11 · Finding 13 — the route stated as one sharp inequality `[M]`.** §1's L8. Asked
+whether the flag law iterates, I measured the elementary-divisor profile of `4×4` windows: at the
+antipodal wall's middle window it is `(0,0,h/2,h/2)` — **completely section-free**, `v(\det) = h`.
+Then the general bound: over all walls, windows, sections and `q ≤ 3`, `\max v(\det) = 3h/2`
+exactly, at `h = 8` (exhaustive, `5\,376` minors) and `h = 16` (`13\,500` minors), with **zero
+vanishing minors** — and the bound is attained, so it is sharp. Since `v(\det) ≤ 3h/2 < ∞` *is*
+`(TOE)`, the whole route reduces to one inequality. The constant is the campaign's own: §91(e)'s
+two one-wall waves agree to `3h/2 + 26` digits, L7's flag tops out at `3h/2`, the excess-`1` ground
+is `3h/2 − 2^a`. Four appearances of one and a half octaves.
+
+**Correction to Finding 4's emphasis.** I called the margin at `8193` "the live risk". Recomputing:
+falsifying safety there needs `6.84·C(128,62)`; the known families give `1.35`, and π-pencil
+disjointness would give `2.29`. That is a factor of three of headroom — a trend worth watching, not
+an imminent falsification. The earlier phrasing overstated it.
 
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with

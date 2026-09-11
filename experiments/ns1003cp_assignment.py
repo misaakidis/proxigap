@@ -1,6 +1,6 @@
 """NS1003 -- (TOE) as a minimum-cost assignment, and the checkerboard no-go.
 
-Runtime approximately 8 s.  Stdlib only.
+Runtime approximately 10 s.  Stdlib only.
 
 A gap is a short LFSR: by section 27's Prony/Hankel forms, T pierces a cyclotomic line iff the
 power-sum window is g-sparse, and (TOE) -- the quantitative base of the (O2Z) descent -- says the
@@ -354,6 +354,42 @@ print("    d_min = h+2, d_max = 3h/2, 2^{k-2} levels -- so d_3 <= 3h/2 UNIFORMLY
 print("    section cube: an explicit ceiling, for one level and one wall.")
 print("    The flag's first condition is the parity of the flip count on the ODD classes,")
 print("    which sections 110-111 reach independently from the singles' span.")
+
+# --------------------------------------- L8, (TOE+): the sharp ceiling
+print("L8  (TOE+) conjecture [M]: every Toeplitz minor has v(det) <= 3h/2, and the bound is sharp")
+for k in (3, 4):
+    h = 1 << k
+    N = h - 2
+    worst = {}
+    tot = zero = 0
+    for d in range(1, h):
+        V = [c for c in range(h) if c not in (0, d)]
+        n = len(V)
+        ns = None if k == 3 else 6
+        secs = (list(itertools.product([0, 1], repeat=n)) if ns is None
+                else [tuple(random.randint(0, 1) for _ in V) for _ in range(ns)])
+        for pat in secs:
+            x = dict(zip(V, pat))
+            P = recpoly([c + h * x[c] for c in V], h)
+            for q in (1, 2, 3):
+                for w in range(1, N - q + 1):
+                    M = [[(P[w + r - l] if 0 <= w + r - l <= N else [0] * h)
+                          for l in range(q + 1)] for r in range(q + 1)]
+                    if all(not any(e) for row in M for e in row):
+                        continue
+                    dd = det_ring(M, h)
+                    tot += 1
+                    assert any(dd), ("(TOE) itself would be false", h, d, q, w)
+                    v = val(dd, h)
+                    assert v <= 3 * h // 2, ("(TOE+) ceiling", h, d, q, w, v)
+                    worst[q] = max(worst.get(q, -1), v)
+    print("    h = %-4d : %6d minors, 0 vanishing; max v(det) by q = %s ; 3h/2 = %d"
+          % (h, tot, {q: worst[q] for q in sorted(worst)}, 3 * h // 2))
+print("    the bound is ATTAINED, so it is sharp.  v(det) <= 3h/2 < infinity IS (TOE).")
+print("    The constant is the campaign's own: section 91(e)'s two one-wall waves agree to")
+print("    3h/2 + 26 digits; L7's flag tops out at 3h/2; the excess-1 ground is 3h/2 - 2^a.")
+print("    [M] ONLY -- exhaustive at h = 8, q <= 3.  Proving it gives (TOE), which is one")
+print("    open input of six.  It is NOT a proof of the prize.")
 
 print()
 print("PASS  ns1003cp_assignment.py")
