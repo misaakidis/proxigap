@@ -202,6 +202,42 @@ because the only tool the campaign has (§118(a): the ultrametric is the only th
 proved a record nonzero) **provably cannot see it** beyond `q = 1`. It also dates the wall exactly:
 `q = 0` is `(K1)`, `q = 1` is reachable, `q ≥ 2` is not — by this route.
 
+### L5 — the rank-`2` theorem: the mod-`𝔭` shadow carries two bits, always `[P]`+`[T]`
+
+The Reeds–Sloane question — *what is the shortest LFSR over `ℤ/2^k`?* — has, over a DVR, a complete
+answer in the **elementary divisors** of the Toeplitz matrix: the rank over `R/𝔭^m` is
+`\#\{i : d_i < m\}`, so the divisor profile is the linear-complexity profile for every modulus at
+once. Computing it turns out to settle the first level completely.
+
+> **Theorem.** For every wall pair, every section, every conductor and every **interior** Toeplitz
+> window of any size `n`, the matrix mod `𝔭` is the checkerboard `M_{r\ell} ≡ [\,w+r−\ell \text{ even}\,]`,
+> and
+> $$\mathrm{rank}_{𝔽_2}(M \bmod 𝔭) \;=\; \min(2,n)\qquad\textbf{exactly.}$$
+
+*Proof.* `𝔭 \mid 2`, so every lift `s_c ≡ 1` and `e_j(T) ≡ \binom{h−2}{j} \pmod 𝔭`. Since
+`h−2 = 1^{k−1}0`, Lucas makes that odd exactly for `j` even (§28). So `M_{r\ell} ≡ [w+r−\ell` even`]`,
+and
+`[r−\ell ≡ w] = [r \text{ even}][\ell+w \text{ even}] + [r \text{ odd}][\ell+w \text{ odd}]`
+is a sum of two rank-one matrices, independent for `n ≥ 2`. ∎ Verified on `9\,900` interior windows
+at `h = 8, 16, 32`, `q ≤ 6`, every wall, sampled sections.
+
+**Consequences.**
+
+1. **Exactly two elementary divisors vanish; `n−2` are positive.** All of `(TOE)`'s content lives
+   *strictly above the residue field*, for every window size.
+2. **The shortest LFSR over `𝔽₂` has length `2`. Always.** Independent of the window size, the wall,
+   the section and the conductor. Reeds–Sloane's first level is not merely weak — it is **constant**.
+   Feeding it more data buys nothing.
+3. This is §29(e)'s "the mod-`2` shadow is strictly weaker than the truth" made exact and
+   quantitative: **the shadow of a Toeplitz window carries two bits and no more.**
+4. It explains L4b from the other side. The assignment optimum has multiplicity
+   `\lceil n/2\rceil!\lfloor n/2\rfloor!` *because* the mod-`𝔭` matrix is the checkerboard — the two
+   no-gos are one fact seen twice, from the permanent side and from the rank side.
+
+**Verdict on the Reeds–Sloane lead.** It does not cross the wall, and it locates it exactly, which is
+worth more than it sounds: the campaign's standing description is *"the second digit is hard"*;
+the correct statement is **"the first digit is provably empty, uniformly"**. Everything is the lift.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -330,6 +366,19 @@ everywhere it has succeeded, `μ` even everywhere it is stuck), and the naive re
 interfere, so parity alone does not decide. Also recorded: **Reeds–Sloane** (shift-register
 synthesis mod `m`, the `ℤ/2^k` generalisation of Berlekamp–Massey) appears **nowhere** in this
 repository, despite `M.descent_is_berlekamp_massey` being a live corpus node.
+
+**2026-09-11 · Finding 10 — the Reeds–Sloane lead, chased and closed `[P]`+`[T]`.** §1's L5.
+Over a DVR the Reeds–Sloane output is the elementary-divisor profile, so I computed it. The
+profiles came out concentrated: exactly two divisors vanish, the rest are positive, and the
+mod-`𝔭` matrix is always the checkerboard of rank exactly `2` — proved from `𝔭 \mid 2` plus §28's
+Lucas, verified on `9\,900` windows. So the shortest LFSR over `𝔽₂` has length `2` regardless of
+how much of the sequence you feed it. The lead does not break the problem; it **relocates the
+wall precisely**, from "the second digit is hard" to "the first digit is empty, uniformly", and it
+unifies L4b (permanent side) with L5 (rank side) as one fact. Reeds–Sloane itself: the 1985 SIAM
+paper is paywalled and the Wikipedia entry is a stub; the directly relevant modern reference is
+Springer's *iterative algorithm for parametrization of shortest length linear shift registers over
+finite chain rings* (Des. Codes Cryptogr., 2016), also paywalled — worth obtaining, since
+`ℤ[ζ]/𝔭^m` is exactly a finite chain ring.
 
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with

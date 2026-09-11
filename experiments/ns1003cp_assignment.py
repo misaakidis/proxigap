@@ -1,6 +1,6 @@
 """NS1003 -- (TOE) as a minimum-cost assignment, and the checkerboard no-go.
 
-Runtime approximately 2 s.  Stdlib only.
+Runtime approximately 3 s.  Stdlib only.
 
 A gap is a short LFSR: by section 27's Prony/Hankel forms, T pierces a cyclotomic line iff the
 power-sum window is g-sparse, and (TOE) -- the quantitative base of the (O2Z) descent -- says the
@@ -223,6 +223,50 @@ for a in range(0, 5):
             assert s0 == sa and opta == (1 << a) * opt0, (a, q, w)
 print("    and the WALL does not matter: for any a the cost matrix is 2^a times the same")
 print("    ruler matrix, and min-cost assignment is scale-invariant -- same optima, same mu.")
+
+# ------------------------------------------------- L5, the rank-2 theorem
+print("L5  the mod-p shadow of a Toeplitz window is the checkerboard, rank exactly 2")
+
+
+def rank_f2(A):
+    A = [row[:] for row in A]
+    n, m, r = len(A), len(A[0]), 0
+    for c in range(m):
+        piv = next((i for i in range(r, n) if A[i][c]), None)
+        if piv is None:
+            continue
+        A[r], A[piv] = A[piv], A[r]
+        for i in range(n):
+            if i != r and A[i][c]:
+                A[i] = [(x + y) % 2 for x, y in zip(A[i], A[r])]
+        r += 1
+    return r
+
+
+n_rk = 0
+for k in (3, 4, 5):
+    h = 1 << k
+    for d in range(1, h):
+        V = [c for c in range(h) if c not in (0, d)]
+        pat = {c: random.randint(0, 1) for c in V}
+        P = recpoly([c + h * pat[c] for c in V], h)
+        N = len(P) - 1
+        for q in range(1, 6):
+            n = q + 1
+            for w in range(q, N - q):
+                if w - q < 0 or w + q > N:
+                    continue
+                A = [[(1 if any(P[w + r - l]) and val(P[w + r - l], h) == 0 else 0)
+                      for l in range(n)] for r in range(n)]
+                for r in range(n):
+                    for l in range(n):
+                        assert A[r][l] == (1 if (w + r - l) % 2 == 0 else 0), "checkerboard"
+                assert rank_f2(A) == min(2, n), ("rank", h, d, q, w)
+                n_rk += 1
+print("    exact on %d interior windows, h = 8, 16, 32, q <= 5, every wall." % n_rk)
+print("    So the shortest LFSR over F_2 has length 2 -- independent of the window size, the")
+print("    wall, the section and the conductor.  Reeds-Sloane's first level is CONSTANT, and")
+print("    all of (TOE) lives strictly above the residue field.")
 
 print()
 print("PASS  ns1003cp_assignment.py")
