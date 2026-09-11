@@ -735,6 +735,64 @@ still usable: the width is finite and modest at any fixed conductor, and **the p
 conductor**. The induction has to be run as a finite computation at `256`, not as a parametric
 automaton.
 
+### L17 — what the Merkle proof looks like `[P]`+`[T]` (new, 2026-09-11)
+
+*Asked: show the proof object. Harness `experiments/ns1003cu_merkle_proof.py`, 39 s, PASS — it
+prints the transcript and checks every line.*
+
+Since `O_K/𝔭 = 𝔽_2`, a record **is** a binary digit string and the ball tree **is** the binary tree
+(L16(a)). So the proof object is forced:
+
+> **A proof that `e_j(T) ≠ 0` is a digit index `D` together with an authentication path showing that
+> digit `D` of `e_j(T)` is `1`.**
+
+Every combine on the path is a parity — an XOR in `𝔽_2` — and every step is checked *locally*, a node
+against its own inputs only, never against the whole object. For T2 the claim is `D = h` and the path
+is **four levels**:
+
+```
+MERKLE PROOF that e_j(T) != 0      h = 32,  wall d = 16,  layer j = 11,  |flips| = 5
+   CLAIM: digit 32 of e_j(T) is 1   (so v = h = 32 and the record is nonzero)
+
+   level 0  LEAVES     phi_t(zeta^t - 1) = -phi_{t-1}(zeta^{t-1} + 1)
+      t=1   v=31   unit digits 10   d_t=0   chain OK  law OK
+      t=3   v=31   unit digits 11   d_t=1   chain OK  law OK
+      t=5   v=31   unit digits 10   d_t=0   chain OK  law OK
+      t=7   v=31   unit digits 11   d_t=1   chain OK  law OK
+      ... 6 leaves in all
+   level 1  AGGREGATE  T_j = sum_{t odd <= j} phi_t
+      6 leaves at depth 31, leading digits all 1, count EVEN -> depth 31 cancels
+      surviving digit at depth 32 = XOR of d_t = #{t=3 mod 4} = (j+1)/4 = 3 -> 1
+      measured v(T_j) = 32   OK
+   level 2  WALL PAIR  e_j(V_16) = i S_1 + S_3 - 2 S_2/(1-i)
+      |S_1| = |S_3| = (j+1)/4 = 3 terms, ODD -> v(S_1) = v(S_3) = 31
+      corrections at v = 47 and 46, both deeper than 32
+      measured v(e_j(V_16)) = 32   OK
+   level 3  SECTION    e_j(T) = sum_G (-2)^{|G|} zeta^{sigma G} e_{j-|G|}(V_d \ G)
+      |G|=1 : C(h-3, j-1) even by Lucas (h-3 = 0b11101 has bit 1 clear) -> v >= 33, measured 34
+      |G|>=2: each carries (-2)^t, v >= 2h = 64
+   ROOT                v(e_j(T)) = 32, digit 1  ==>  e_j(T) != 0   VERIFIED
+```
+
+Read as a commitment scheme: the **leaves** are the half-circle records `φ_t`, chained by the
+functional equation — each leaf authenticated from its predecessor, one hash step per `t`; the
+**internal combines** are XOR of a single digit; the **opening** of a record is its digit at depth
+`h`; and the **verifier** touches only a node and its own inputs. Verified on `54` (layer, section)
+instances at `h = 8, 16, 32, 64`.
+
+Three things about this object are worth stating plainly.
+
+- **It does not enumerate sections.** The section enters exactly once, at level `3`, and only to be
+  shown deeper than the claim. The `2^{h-2}` sections never appear.
+- **It is four lines long.** The whole content is: an even count kills depth `h−1`, an odd count
+  survives at depth `h`, and two corrections plus the flip terms are deeper. That is the entire
+  proof of a corner stratum.
+- **The missing paths are the residue.** This transcript is a proof only where the level-`2` line is
+  pinned: `b = 2` (T2 here), `a = 2` (§114). On the residual corner `a ≥ 3` **and** `b ≥ 3` the
+  level-`2` valuation is unknown, so there is no path — that is exactly what "open" means now. And
+  by L16(h) the combine is **not** a bounded-state automaton, so the missing paths cannot be derived
+  uniformly: they have to be built one stratum at a time, at the prize's single conductor.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -1040,6 +1098,19 @@ Smith profile that measures that room is **section-free** — the balls fit and 
 cannot tell them apart. The coordinate that can is the **unit depth** of L12, which at `h = 8`,
 `q = 1` takes four values where the valuation takes one. So the tiling induction is real, and it has
 to be run below the valuation. That is the most useful thing this reading produced.
+
+**2026-09-11 · Finding 19 — the proof object, printed `[P]`+`[T]`.** §1's L17. Because the residue
+field is `𝔽_2`, a proof of `e_j(T) ≠ 0` can only be *a digit index plus an authentication path to
+that digit*, with every combine an XOR and every check local. For T2 the path is four levels — half-
+circle leaves chained by the functional equation, an XOR aggregation that kills depth `h−1` and
+survives at depth `h`, two divided differences for the wall pair, and one line putting every flip
+term deeper. It verifies on `54` (layer, section) instances to `h = 64`, and it never enumerates a
+section: the section appears once, only to be shown deeper.
+
+This makes "open" concrete. A stratum is closed exactly when its level-`2` line — the ground
+valuation — is pinned; `b = 2` by T2 and `a = 2` by §114. On `a ≥ 3` and `b ≥ 3` there is no path,
+and by L16(h) there is no uniform way to manufacture one, so the remaining `13` cells at conductor
+`256` have to be done one at a time.
 
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with
