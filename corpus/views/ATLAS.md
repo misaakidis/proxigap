@@ -950,6 +950,7 @@
 | id | expr | status | standing |
 |---|---|---|---|
 | M.E3_mod4 | E_3 = E_1 E_2 + E_1^3 + 3 P_3   mod 4 | DERIV | LIVE |
+| M.K1pp_ceiling | (K1++)  max_F v(e_j(T))  lies in the window [ 2h, 5h/2 - 6 ]      [REFUTED at k = 6] | CONJ | REFUTED |
 | M.L1_law | m <= min(v(e_2(A)), v(e_2(B))) + 2      [FALSE for t >= 4] | MEASURED | REFUTED |
 | M.L1_shallow | L1 holds for t <= 3:   m <= min(v(e_2(A)), v(e_2(B))) + 2 | PROVED | LIVE |
 | M.L2_theorem | v(e_2(A)) <= H/2 - 4   for odd pair-free \\|A\\| >= 3,   with equality iff A = point \\| full section of the opposite class | PROVED | LIVE |
@@ -966,6 +967,7 @@
 | M.binomial_ladder | #terms(odd-r equation) = min(ceil(p/2), ceil(j/2)),   #terms(even-r equation) = min(floor(p/2)+1, floor(j/2)+1),   p = \\|A\\| | PROVED | LIVE |
 | M.block2 | e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4 | PROVED | LIVE |
 | M.boolean_fold_identity | e_3(X) = A(z^2) + (1+z) B(z^2)   with   A = e_3(P) + (1+w) e_2(Q) e_1(P),   B = e_1(Q) e_2(P) + (1+w) e_3(Q) | PROVED | LIVE |
+| M.bounded_flip_weight_suffices | max over all 2^{h-2} sections is attained by the ground or by a section of bounded flip weight      [REFUTED] | CONJ | REFUTED |
 | M.bright_line_theorem | for the top pair-coordinate m* = D_1 + D_2 of the zeta support:  coord_{m*}(E_2) = 1 + [2 \\| m*] * C(c_{m*/2}, 2)   mod 2 | DERIV | LIVE |
 | M.carry_formula | e_j(T) = sum_{s odd} d_s * etilde^{(rho)}_{(j-s)/2}(Tbar) mod 2,  rho = (m-j-1)/2 | PROVED | LIVE |
 | M.carry_free_exchange | b*c(a) + x*a*c(b) = a*b*(w + a^2 + x*b^2) | THM | LIVE |
@@ -977,6 +979,9 @@
 | M.complement_dual | e_3(Z/h minus M) = e_3(M) + m^3 + m_0 w^{h-2} + (1 + m_0 + m_1 + C(\\|M\\|,2)) w^{h-1} | PROVED | LIVE |
 | M.complement_identity_for_records | e_j(T) = (-1)^j h_j(zeta^{T^c}),  since prod_{s &lt; 2h} (1 + zeta^s X) = 1 - X^{2h} | PROVED | LIVE |
 | M.corner_depth_recursion_refuted | v(e_j(T)) &lt;= V = (v_2(d) + v_2(j+1) - k + 2) . 2^{k-1} - 2^{v_2(d)}   [REFUTED] | CONJ | REFUTED |
+| M.corner_max_is_level1_filtration_distance | max_F v(e_j(T)) = h + i*,  i* = the filtration distance from e_j(V)/2 to the span of the single-flip columns;  and the maximum depends only on (a,b), not on which wall or layer realises them | PROVED | LIVE |
+| M.corner_max_middle_layer_law | at the middle layer b = k-1:   max_F v(e_j(T)) = (a+1) 2^{k-1} - 2^a     (k = 4,5,6;  a = 1..k-1);  at k = 6 that is 62, 92, 120, 144, 160 | MEASURED | LIVE |
+| M.corner_max_two_parameter_law | max_F v(e_j(T)) = (a + b - k + 2) h/2 - 2^a      [REFUTED off the middle layer] | CONJ | REFUTED |
 | M.corner_valuation_splits_into_three | v(e_j(V_d)) = (2^{min(k, a+b)} - 2^a) + 2^a + min_{0 &lt;= n &lt; 2^b} ( n . 2^a + f(2^b - 1 - n) ),  a = v_2 d, b = v_2(j+1) | PROVED | LIVE |
 | M.coset_computation | a full coset's polynomial is T^m - g^m, so e_1 = ... = e_{m-1} = 0;  unions of full m-cosets have e_3 = 0 for every 2-power m >= 2:  FULL COSETS ARE TOTALLY DARK | DERIV | LIVE |
 | M.dark_operator_identity | Psibar = sigma_3 + Ebar_1 * Frob + Ebar_2 = (sigma_3 - 1) + [(Ebar_2 + 1) + Ebar_1 * Frob]  --  the dark operator is the SAMPLER COBOUNDARY perturbed by mass data | DERIV | LIVE |
@@ -1082,6 +1087,7 @@
 | M.price_list | THE PRICE LIST: phase descends FREE forever;  each further digit costs one squaring's new layer;  kill-failure has no spare digits, so iterated kill-descent is never free | DERIV | LIVE |
 | M.prime_choice_principle | safety(3)  <=  no phase word vanishes at ONE fixed prime ideal | PROVED | LIVE |
 | M.product_difference_telescope | V_A - V_B = sum_i (x_{b_i} - x_{a_i}) V_{A_{<i}} V_{B_{>i}},   with  v(x_b - x_a) = 2^{v_2(position difference)} = the pair's MEET SCALE in the tree | PROVED | LIVE |
+| M.product_form_and_the_witt_ladder | P_T(X) = P_V(X) prod_{c in F} (1 - 2 w_c),   w_c = zeta^c X/(1 + zeta^c X);  level r of the digit ladder is e_r({w_c}_{c in F}), the divided-power (Witt) grading | PROVED | LIVE |
 | M.product_formula_ties_2adic_content_to_archimedean_size | sum_a log_2 \\|sigma_a(x)\\| = v(x) + log_2 m ;  \\|N(e_j(T))\\| &lt;= C(h, h/2)^h | PROVED | LIVE |
 | M.psi_as_coboundary_plus | Psi = c + (e_2 + 1)*id + e_1*Frob   -- the COBOUNDARY plus two deep multipliers, both augmentation-zero on the sieve | THM | LIVE |
 | M.psi_canonical | Psi_j = sum_{l=1}^{j} e_{j-l} * sigma_l,   sigma_l(d) = d(y^l);   at j = 3:  Psi(d) = sigma_3(d) + e_1 d^2 + e_2 d | THM | LIVE |
@@ -1090,6 +1096,7 @@
 | M.pure_fibre_dichotomy | v(e_1(S)) = h/2   <=>   S is a pure fibre set Pbar \\| (Pbar + h/2);   otherwise v(e_1) < h/2, the antipodal-law regime | PROVED | LIVE |
 | M.qbinomial_forms | for the all-plus half-coset (q = zeta_m, e = 2h/m, q^{m/2} = -1):  e_j = q^{C(j,2)} * [m/2 choose j]_q,   with exact valuations  v(e_1) = h - e,  v(e_2) = h - 2e,  v(e_3) = h - e | DERIV | LIVE |
 | M.rank_one_master | the rank-one master identity, forcing  e_1 divides e_3 | THM | LIVE |
+| M.real_form_middle_layer | with nu_u = \\|e_u(T)\\|^2 :  sum_u (-1)^u nu_u = e_m . conj(q_{m/2});  and at the corner middle layer (q_{m/2} = 0, j = m/2 odd)  nu_j = 2( nu_0 - nu_1 + nu_2 - ... + nu_{j-1} ),  so  e_j(T) = 0  iff  A_{j-1} = 0 | PROVED | LIVE |
 | M.reciprocity | e_{m-j}(T) = e_m(T) * conj(e_j(T)),  e_m(T) = prod T != 0;  hence F_j = F_{m-j} AS SETS | PROVED | LIVE |
 | M.record_is_a_vanishing_sum_of_roots_of_unity | e_j(T_x) = sum_{\\|S\\| = j} zeta^{sigma(S)} prod_{s in S} x_s ;  e_j(T) = 0 &lt;=&gt; N_a = N_{a+h} for all a &lt;=&gt; (1 + q^h) \\| sum_a N_a q^a | PROVED | LIVE |
 | M.record_vector_fold | e_k(X) = A_k(z^2) + (1+z) B_k(z^2) for k = 1,2,3 with   A_1 = e1bar(U), B_1 = e1bar(V);   A_2 = e2bar(U) + (1+w) e2bar(V), B_2 = e1bar(U) e1bar(V);   A_3 = e3bar(U) + (1+w) e2bar(V) e1bar(U), B_3 = e1bar(V) e2bar(U) + (1+w) e3bar(V) | PROVED | LIVE |
@@ -1104,6 +1111,7 @@
 | M.safety3 | e_3(T) != 0   for every pair-free T subset Z/2h with \\|T\\| >= 3,  h = 2^m >= 4 | PROVED | LIVE |
 | M.safety3_analytic_form | SAFETY(3), FINAL ANALYTIC FORM: the cubic E_3 of a pair-free configuration is NON-SINGULAR over the two-digit ring in the Lucas basis -- the gradient never vanishes mod the image | DERIV | LIVE |
 | M.safety3_valuation_form | safety(3)  <=>  v(e_3(U)) < 2h  for every pair-free U | DERIV | LIVE |
+| M.section_moments | sum_T e_j(T)^2 = 2^m (-1)^j q_j     (zero EXACTLY in the corner);     sum_T e_j(T) conj(e_j(T)) = 2^m C(m,j) | PROVED | LIVE |
 | M.sextic_kill_target | the fold's kill target is the sextic  e_2 e_4 + e_1 e_5 + e_6  of the support | PROVED | LIVE |
 | M.sigma_n_plus_1_is_diagonal | sigma_{n+1} is DIAGONAL:  zeta^s -> (-1)^s zeta^s;   the set-negation is the SHIFT, and e_3(T+n) = -e_3(T) is a gauge-orbit identity, not a Galois eigenvalue | PROVED | LIVE |
 | M.sign_word_operator | over Z[eta]:  e_3(T) = Ecal + zeta*Ocal  with Ecal = x_3(a) + a E_2, Ocal = eta x_3(b) + b E_2;   dark <=> both = 0 mod 4;   signs enter as 2L with L_Ecal, L_Ocal explicit in the flips | PROVED | LIVE |
@@ -1136,6 +1144,7 @@
 | M.v_e1_spectrum | v(e_1) spectrum on the full h = 32 census:  {2:256, 4:64, 8:96, 16:240} | MEASURED | LIVE |
 | M.v_le_i0 | v(e_j(T)) &lt;= i_0 = min{ i : N_i odd }     [REFUTED] | CONJ | REFUTED |
 | M.valuation_descent_invariant | v(e_3) <= v(e_1) + v(e_2)      [FALSE] | CONJ | REFUTED |
+| M.wall_pair_escape_stratum | the cells escaping all four mechanisms (Lucas even j; a+b &lt; k; ground under one octave; level-1 residue survives) are EXACTLY  b = k-1  and  (a+1)2^{k-1} - 2^a &gt;= 2h  -- the middle layer with a &gt;= 4, one (a,b) class per a | MEASURED | LIVE |
 | M.window_theorem | the Boolean phase is the pair mod 2 -- ONE object | THM | LIVE |
 | M.witt_dictionary | with w(T) = sum_t [zeta^t]:   e_1 = x_0,  e_2 = -x_1,  e_3 = x_3 - x_0 x_1,  e_4 = x_0 x_3 - x_2   in Witt components;   phase <=> x_3 = x_0 x_1 mod 2,   dark <=> mod 4 | PROVED | LIVE |
 | M.wrap_law | P_T - N = ((1+w)^h - 1) Q,   with wrap_k = Q_k mod 2:  the wrap is the carry QUOTIENT between the integer triple moments (Newton over Z) and the mod-h triple moments | PROVED | LIVE |
@@ -1895,14 +1904,19 @@
 
 | id | expr | status | standing |
 |---|---|---|---|
+| M.K1pp_ceiling | (K1++)  max_F v(e_j(T))  lies in the window [ 2h, 5h/2 - 6 ]      [REFUTED at k = 6] | CONJ | REFUTED |
 | M.T1_constant_is_a_sum_of_level_payments | 2^a (2^b - 1) = 2^a + 2^{a+1} + ... + 2^{a+b-1},  one term per level of the tower;  and  a + b &lt; k  &lt;=&gt;  b &lt;= k-1-a:  the corner is exactly RUNNING OUT OF LEVELS | PROVED | LIVE |
 | M.antipodal_ladder_graded_by_merges | at d = h/2:  P_T(X) = prod_{c=1}^{h/2-1} (1 + delta_c X + u_c X^2) with v(delta_c) = h/2 exactly, so an odd e_j uses an ODD number r of deltas and its r-merge term sits at v &gt;= r h/2; the r = 1 term determines everything below 3h/2 | PROVED | LIVE |
 | M.band_law_and_the_two_speeds | band(V_d) = 1 + 2 v_2(d)  for depth &lt;= 4;  band_{2h}(x) = (1/2) band_h(x + sigma x);  [h; h/2]_zeta = i sqrt2 (1 + O(p^{3h/4})),  v([h;h/2] - i sqrt2) = 5h/4 | MEASURED | LIVE |
 | M.binomial_form | e_j(T) = sum_i (-1)^i N_i p^i,   N_i = sum_{\\|S\\|=j} eps_S C(sigma(S), i)  in Z;   v(e_j(T)) >= min_i ( h . v_2(N_i) + i ) | PROVED | LIVE |
+| M.bounded_flip_weight_suffices | max over all 2^{h-2} sections is attained by the ground or by a section of bounded flip weight      [REFUTED] | CONJ | REFUTED |
 | M.butterfly_split_by_parity | E_T(X) = E_S(X) . E_U(zeta X),   S = T_even/2,  U = (T_odd - 1)/2;   T fold-injective at n  &lt;=&gt;  S AND U fold-injective at n/2 | PROVED | LIVE |
 | M.complement_identity_for_records | e_j(T) = (-1)^j h_j(zeta^{T^c}),  since prod_{s &lt; 2h} (1 + zeta^s X) = 1 - X^{2h} | PROVED | LIVE |
 | M.corner_depth_recursion_refuted | v(e_j(T)) &lt;= V = (v_2(d) + v_2(j+1) - k + 2) . 2^{k-1} - 2^{v_2(d)}   [REFUTED] | CONJ | REFUTED |
 | M.corner_is_a_subgroup_containment | h \\| d(j+1)  &lt;=&gt;  v_2(d) + v_2(j+1) &gt;= k  &lt;=&gt;  {0,d} contained in Lambda_{v_2(j+1)} | PROVED | LIVE |
+| M.corner_max_is_level1_filtration_distance | max_F v(e_j(T)) = h + i*,  i* = the filtration distance from e_j(V)/2 to the span of the single-flip columns;  and the maximum depends only on (a,b), not on which wall or layer realises them | PROVED | LIVE |
+| M.corner_max_middle_layer_law | at the middle layer b = k-1:   max_F v(e_j(T)) = (a+1) 2^{k-1} - 2^a     (k = 4,5,6;  a = 1..k-1);  at k = 6 that is 62, 92, 120, 144, 160 | MEASURED | LIVE |
+| M.corner_max_two_parameter_law | max_F v(e_j(T)) = (a + b - k + 2) h/2 - 2^a      [REFUTED off the middle layer] | CONJ | REFUTED |
 | M.corner_valuation_splits_into_three | v(e_j(V_d)) = (2^{min(k, a+b)} - 2^a) + 2^a + min_{0 &lt;= n &lt; 2^b} ( n . 2^a + f(2^b - 1 - n) ),  a = v_2 d, b = v_2(j+1) | PROVED | LIVE |
 | M.crystalline_parity_split | P_T(X) = A(X) . B(X):  the EVEN classes of V_d = [0,h) minus {0,d} are exactly the same wall pair one conductor down with a -&gt; a-1, and the ODD classes are all h/2 of them with no wall | PROVED | LIVE |
 | M.depth_theorem_term_valuations | e_j(V_d) = sum_{r &lt;= j} 1_{&lt;r&gt;} [j+1-r]_{zeta^d} mod 2,   val(r) = [r&gt;0](h - 2^{v_2 r}) + 2^{v_2 d}(2^{v_2(j+1-r)} - 1) | PROVED | LIVE |
@@ -1921,13 +1935,17 @@
 | M.newton_polygon_of_the_slice_polynomial | with Phi_j(x) = sum_{\\|S\\|=j} eps_S (1-x)^{sigma(S)} = sum_i (-1)^i N_i x^i  and  e_j(T) = Phi_j(p):  v(e_j(T)) is the support value of the 2-adic Newton polygon of Phi_j in direction (1,h), and a TIE is exactly an edge of slope -1/h | PROVED | LIVE |
 | M.one_point_family_is_free | \\|R\\| = 1  =&gt;  q_j = zeta_h^{wj} is a UNIT at every layer  =&gt;  v(e_j(T)) = 0  for every section and every layer | PROVED | LIVE |
 | M.parity_dichotomy | v(e_j(T)) = min_i ( h . v_2(N_i) + i )   &lt;=&gt;   the number of minimisers is ODD;   and v is STRICTLY GREATER when that number is even | PROVED | LIVE |
+| M.product_form_and_the_witt_ladder | P_T(X) = P_V(X) prod_{c in F} (1 - 2 w_c),   w_c = zeta^c X/(1 + zeta^c X);  level r of the digit ladder is e_r({w_c}_{c in F}), the divided-power (Witt) grading | PROVED | LIVE |
 | M.product_formula_ties_2adic_content_to_archimedean_size | sum_a log_2 \\|sigma_a(x)\\| = v(x) + log_2 m ;  \\|N(e_j(T))\\| &lt;= C(h, h/2)^h | PROVED | LIVE |
+| M.real_form_middle_layer | with nu_u = \\|e_u(T)\\|^2 :  sum_u (-1)^u nu_u = e_m . conj(q_{m/2});  and at the corner middle layer (q_{m/2} = 0, j = m/2 odd)  nu_j = 2( nu_0 - nu_1 + nu_2 - ... + nu_{j-1} ),  so  e_j(T) = 0  iff  A_{j-1} = 0 | PROVED | LIVE |
 | M.record_is_a_vanishing_sum_of_roots_of_unity | e_j(T_x) = sum_{\\|S\\| = j} zeta^{sigma(S)} prod_{s in S} x_s ;  e_j(T) = 0 &lt;=&gt; N_a = N_{a+h} for all a &lt;=&gt; (1 + q^h) \\| sum_a N_a q^a | PROVED | LIVE |
+| M.section_moments | sum_T e_j(T)^2 = 2^m (-1)^j q_j     (zero EXACTLY in the corner);     sum_T e_j(T) conj(e_j(T)) = 2^m C(m,j) | PROVED | LIVE |
 | M.suboctave_first_odd_wins | if some N_i with i &lt; h is ODD then  v(e_j(T)) = i_0 = min{ i : N_i odd };   equivalently the CORNER is exactly "N_i is even for every i &lt; h" | PROVED | LIVE |
 | M.the_one_equation_with_three_costs | prod_s (A_s + c B_s) = sum_S c^{\\|S\\|} prod_{s in S} B_s prod_{s not in S} A_s | PROVED | LIVE |
 | M.tie_free_coordinates | e_j(T) = sum_i r_i (zeta - 1)^i,   v(e_j(T)) = min_i ( i + h . v_2(r_i) )  exactly, with NO ties | PROVED | SUPERSEDED |
 | M.tower_factorisation_of_a_wall_record | P_T(X) = prod_{i=0}^{k-1} G_i(zeta^{2^i} X) | PROVED | LIVE |
 | M.v_le_i0 | v(e_j(T)) &lt;= i_0 = min{ i : N_i odd }     [REFUTED] | CONJ | REFUTED |
+| M.wall_pair_escape_stratum | the cells escaping all four mechanisms (Lucas even j; a+b &lt; k; ground under one octave; level-1 residue survives) are EXACTLY  b = k-1  and  (a+1)2^{k-1} - 2^a &gt;= 2h  -- the middle layer with a &gt;= 4, one (a,b) class per a | MEASURED | LIVE |
 
 **Claims**
 
@@ -1940,13 +1958,16 @@
 | K.cyclotomic.the_atom_generates_every_ground | The atom q_m = 2/(1 - zeta^m) is an integer of Z[zeta] and the Cayley transform of the root, with reflection and fold laws and the ruler v(q_m) = h - 2^{v_2 m}. Every ground of every wall set is a Laurent polynomial in atoms of the wall differences and of the half circle, and at the middle layer an involution makes every k-flip record the ground of a (k+2)-wall set of the mirror pair. | PROVED | LIVE |
 | K.cyclotomic.the_corner_is_a_containment_and_self_similar | The corner h \\| d(j+1) is not a divisibility hypothesis but a containment: the layer names the subgroup Lambda_{v_2(j+1)} and the corner is the wall pair lying inside it. Inside, the record factors as P_sub times rigid factors with P_sub the SAME wall problem on the subgroup, so the self-dual middle layer is the deepest containment, b = k-1, not a special case. | PROVED | LIVE |
 | K.cyclotomic.the_energy_identity_predates_its_fold_reading | The energy identity E_T(X)E_T(-X) = (1 - X^{2h})/((1-X^2)(1-zeta^{2d}X^2)) for every section is proved here in the wave picture, a day before section 120 re-derives it as the norm of the Kummer step. It carries a middle Pell relation on the whole section cube, and global hyperbolicity holds in the section direction while failing in the conductor direction. | PROVED | LIVE |
+| K.cyclotomic.the_wall_pair_theorem | Four proved mechanisms -- Lucas at even layers, the fold when a+b is under k, octave rigidity when the ground is under one octave, and the F_2-affine level-1 residue -- give e_j(T) nonzero with its valuation EXACTLY, for every section, on all but one stratum. (K1) is therefore proved on the wall-pair family at conductors 16, 32 and 64, and everywhere except the middle layer with a at least 4. | PROVED | LIVE |
 | K.cyclotomic.wall_record_factors_along_the_tower | Sorting the circle by the 2-adic level of each class factors a wall record polynomial into one transversal per level. Exactly one level is deficient, i = v_2(d), and the removed class 0 never appears at any level -- it is the bottom of the tower, which is why the tower has k levels and not k+1. | PROVED | LIVE |
 | K.method.one_cell_carries_two_different_refutations | One cell carries both refutations: h = 32, d = 16, j = 7 has sections at v = 49, which on 2026-09-10 broke the corner-depth recursion (49 exceeds V = 48 and is odd, which the recursion cannot produce) and on 2026-09-11 broke the tie-freeness reading with a Newton edge of slope -1/h. A proposed corner law should be tested there first. | MEASURED | LIVE |
+| K.method.the_corner_maximum_is_not_a_polynomial | The campaign's habit of fitting a polynomial in (k, a, b) to the corner maximum is retired: the middle layer has a law, the corner as a whole does not, and the true values are not even monotone in a and are sometimes odd. The right object is the exact O(m^2) level-1 filtration distance, and separately, bounded flip weight does not suffice to find the maximiser. | MEASURED | LIVE |
 | K.padic.corner_constants_are_one_universal_profile | Every corner valuation of the ground splits into a comb part (proved from section 113's D0 law at every lower conductor), a step in the wall's own atom 2^{v_2 d}, and one h-independent profile f. The -6 running through section 114's constants is f(2^b - 1) - 2^{b+1}, a value of that profile, and nothing else. | PROVED | LIVE |
 | K.padic.depth_two_walls_are_closed_for_every_section | A wall of depth a folds up to the odd wall d/2^a one level down times spectator half-circles. For v_2(d) = 2 the ground dominates every flip term, so every section has v(e_{h/2-1}(T)) = 3h/2 - 4 exactly; and the first rung at the middle layer is solvable only when 16 divides d, confining the open case there to one sixteenth of the wall pairs. | PROVED | LIVE |
 | K.padic.the_antipodal_coset_is_why_the_rigid_family_is_worst | Depth at least 1 is a property of the fold alone, and for a fold missing two points every term of the complement expansion has known 2-adic order, so a leading-term argument closes with the only ties cancelling by parity. The antipodal coset is the UNIQUE pair whose threshold is v_2(j+1) at least 2 -- which is why the rigid family is the worst case throughout the campaign. | PROVED | LIVE |
 | K.padic.the_descent_inequality_has_no_mechanism | (D) is the last stratum of (K1) on the wall-pair family and it has 33 868 confirming sections and NO mechanism. Its obvious derivation -- read (D) off the ultrametric minimum, the j' term dominating -- is retracted: the minimum sits at the EVEN layers, where units pair with odd indices, far below the j' term. | MEASURED | LIVE |
 | K.padic.the_fifth_fold_is_a_crossing_not_a_period | The band of a wall pair depends only on v_2(d) and is 1 + 2 v_2(d) to depth 4. Two speeds run inside it -- the trunk advances two digits per fold, the residual one from the different floor -- so they cross at depth 5, which is why the certificate stops at the fifth fold: a crossing, not a period. The prize family is four folds above an odd horizon, the deepest safe tree. | MEASURED | LIVE |
+| K.padic.the_saturation_law_is_a_ground_not_a_ceiling | 5h/2 - 6 is the GROUND of one family at the middle layer, measured over conductors, and it was carried since 2026-09-07 as if it bounded the maximum over sections. It does not: at h = 64, a = b = 5 a single flip reaches 160. The depth saturating at 2 is a fact about that family's untwisted section only. | PROVED | LIVE |
 | K.padic.two_dual_trees_under_the_kummer_pairing | The campaign has two ultrametric trees, not one: the position tree whose balls are the cosets of 2^a Z/2h, and the value tree whose balls are the rungs e_j(T) mod 2^{t+1}. They are dual under the Kummer pairing -- roots of unity act on positions, the Galois group on values -- and the atom is a horofunction with the horoball rule as its triangle law. | PROVED | LIVE |
 
 ## `O.witness` — a witness set S

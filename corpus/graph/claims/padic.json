@@ -788,6 +788,53 @@
   "status": "PROVED",
   "verified_how": "Pell gives every 4-set the valuation profile (0,3,2,3,0) and every 3-set unit records, proved; the lowest-weight layer carries the invariant for every section at h = 64, 128, 256; the one-step recursion proved and checked. Harness experiments/ns1003ba_decimation.py. Scope recorded: the component certificate covers three-point and mu_4-coset folds but NOT the rigid or c &lt; h/4 four-point folds."
  },
+ "K.padic.the_saturation_law_is_a_ground_not_a_ceiling": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.naming_guard",
+   "C.ramification_breaks"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "$$\\boxed{\\;(K1^{++})\\ \\text{fails at } k = 6.\\;}$$",
+      "commit": "3e349af6",
+      "date": "2026-09-11",
+      "file": "THE_OCTAVE_CHAIN.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.exact_growth_law_depth_saturates",
+    "verified_how": "Narrows the older node's scope without killing it. Section 58 at commit e9dc2aa4 defines M(h) as v(e_j(T_h)) for the single family T_h = [0,h) minus {0,h/2} at the middle layer -- one section, not a maximum over sections -- so M(h) = 5h/2 - 6 for h at least 64 stands exactly as measured. The 160 at h = 64, a = b = 5 is a maximum over sections and does not contradict it; what it contradicts is the ceiling reading, which lived in the prose and not in the node."
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Repairs the scope of a live node rather than killing it: M.exact_growth_law_depth_saturates stands as a statement about the family [0,h) minus {0,h/2} at the middle layer, and its own note says so (\"the worst family known has v(e_j) = 5h/2 - 6\"). What falls is the reading of it as a ceiling, and with it section 58's 5h/2-6 &lt; 3h route to (K1) and any constant-depth certificate for this family -- the ladder needs Theta(log h) levels.",
+  "provenance": [
+   {
+    "anchor": "$$\\boxed{\\;(K1^{++})\\ \\text{fails at } k = 6.\\;}$$",
+    "commit": "3e349af6",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "5h/2 - 6 is the GROUND of one family at the middle layer, measured over conductors, and it was carried since 2026-09-07 as if it bounded the maximum over sections. It does not: at h = 64, a = b = 5 a single flip reaches 160. The depth saturating at 2 is a fact about that family's untwisted section only.",
+  "states": "M.corner_max_middle_layer_law",
+  "status": "PROVED",
+  "verified_how": "Read at source. Section 58 (commit e9dc2aa4, 2026-09-07) defines M(h) as v(e_j(T_h)) for T_h = [0,h) minus {0,h/2} at the middle layer j = h/2 - 1 -- one section, not a maximum -- and gives M = 2, 8, 24, 64, 154, 314, 634, 1274 at h = 4..512. The 160 is a two-term hand check: the single flip F = {8} at h = 64, d = 32, j = 31, where e_j(T) = e_j(V) - 2 zeta^8 e_{j-1}(V minus 8) exactly. Both figures agree with the antipodal ground table (24, 64, 154, 314, 634 at h = 16..256) banked from P8."
+ },
  "K.padic.the_tower_is_one_recursion_of_h_bits": {
   "concepts": [
    "C.merkle_readout",

@@ -1,4 +1,43 @@
 {
+ "M.K1pp_ceiling": {
+  "area": "cyclotomic",
+  "expr": "(K1++)  max_F v(e_j(T))  lies in the window [ 2h, 5h/2 - 6 ]      [REFUTED at k = 6]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Proposed for the wall-pair family, and carried by the campaign since section 58 as the route to (K1): a ceiling 5h/2 - 6 &lt; 3h would bound the digit ladder by a constant. Recorded as a tombstone -- and note the scope trap it rests on, which is that 5h/2 - 6 is the GROUND of one family at the middle layer, not a bound over sections.",
+  "killed_by": "3e349af6",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "$$\\boxed{\\;(K1^{++})\\ \\text{fails at } k = 6.\\;}$$",
+    "commit": "3e349af6",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "F": {
+    "range": "subsets of V",
+    "role": "the flip set"
+   },
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "k": {
+    "range": "positive integers",
+    "role": "log_2 h"
+   }
+  },
+  "verified_how": "none that survives -- refuted by a two-term hand check. At h = 64, d = 32, j = 31 the single flip F = {8} gives e_j(T) = e_j(V) - 2 zeta^8 e_{j-1}(V minus 8) exactly, with v = 160, against a window whose top is 5h/2 - 6 = 154.",
+  "why_closed": "FALSE at k = 6, by a two-term hand check that is certain. At h = 64, d = 32 (a = 5), j = 31 (b = 5), the section flipping the SINGLE class s = 8 has e_j(T) = e_j(V) - 2 zeta^8 e_{j-1}(V minus 8) exactly, with v = 160, while the window's top is 5h/2 - 6 = 154 (the flips {16},{24},{40},{56} give 160 too; {4} gives 152, {2} 124, {1} 94). Section 58's 5h/2 - 6 &lt; 3h route to (K1) falls with it. The scope error underneath: 5h/2 - 6 is the GROUND of the family [0,h) minus {0,h/2} at the middle layer, measured over conductors, and was read as a ceiling over SECTIONS. What replaces it is the middle-layer maximum law (a+1)2^{k-1} - 2^a, which predicts exactly 160 here and is attained -- so at a = k-1 the ladder needs Theta(log h) levels and no constant-depth certificate exists for this family. (K1) itself is untouched: this kills a route, not the statement."
+ },
  "M.T1_constant_is_a_sum_of_level_payments": {
   "area": "cyclotomic",
   "expr": "2^a (2^b - 1) = 2^a + 2^{a+1} + ... + 2^{a+b-1},  one term per level of the tower;  and  a + b &lt; k  &lt;=&gt;  b &lt;= k-1-a:  the corner is exactly RUNNING OUT OF LEVELS",
@@ -176,6 +215,41 @@
    }
   },
   "verified_how": "All exact, checked at h = 16..128; harness experiments/ns1003cc_atoms.py (45 s)."
+ },
+ "M.bounded_flip_weight_suffices": {
+  "area": "cyclotomic",
+  "expr": "max over all 2^{h-2} sections is attained by the ground or by a section of bounded flip weight      [REFUTED]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "True exhaustively at h = 8 and h = 16 over every wall and every layer -- which is exactly why it was believed. Recorded as a tombstone because it breaks at h = 32 and breaks harder at h = 64.",
+  "killed_by": "3e349af6",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "give `106`, while deep sections reach `144`. So `[X]` **\"bounded flip weight suffices\" is false** —",
+    "commit": "3e349af6",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "F": {
+    "range": "subsets of V",
+    "role": "the flip set, whose size is the flip weight"
+   },
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   }
+  },
+  "verified_how": "none that survives. At h = 32, d = 8, j = 15 the ground and every single flip give 50 while the pair {1,3} gives 56. At h = 64, d = 16, j = 31 the ground, every single flip AND every pair give 106, while deep sections reach 144.",
+  "why_closed": "FALSE from h = 32 on, though exhaustively TRUE at h = 8 and h = 16 over every wall and every layer -- a small-conductor accident. At h = 32, d = 8, j = 15 the ground and every single flip give 50 while the pair {1,3} gives 56. At h = 64, d = 16, j = 31 the ground, every single flip and every PAIR all give 106, while deep sections reach 144. The deep sections at large h are genuinely high weight, and that is why the census kept reappearing: there is no low-weight witness class to search instead."
  },
  "M.brahmagupta_composition": {
   "area": "cyclotomic",
@@ -368,6 +442,161 @@
    }
   },
   "verified_how": "Equivalence checked on ALL (d,j) at h = 8, 16, 32 and the corner factorisation P_T = P_sub . prod_{p&gt;=b} H_p exact on 71 corner triples, in experiments/ns1003cm_tower.py."
+ },
+ "M.corner_max_is_level1_filtration_distance": {
+  "area": "cyclotomic",
+  "expr": "max_F v(e_j(T)) = h + i*,  i* = the filtration distance from e_j(V)/2 to the span of the single-flip columns;  and the maximum depends only on (a,b), not on which wall or layer realises them",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Whenever the level-1 residue survives the greedy elimination -- level 1 of the ladder is F_2-AFFINE, which is a theorem. Together with rigidity (ground under one octave implies max equals ground) this determines every corner cell except the few whose level-1 residue is killed. It is an exact O(m^2) algorithm, not a closed form.",
+  "kind": "IDENTITY",
+  "payoff": "The right object for the corner maximum: exact, with no search, and computable in O(m^2). It is what replaces the campaign's attempts to fit a polynomial in (k,a,b), which are refuted separately.",
+  "provenance": [
+   {
+    "anchor": "$$\\max_F v(e_j(T)) \\;=\\; h + i^*,\\qquad i^* = \\text{the filtration distance from } e_j(V)/2",
+    "commit": "6f65b5d5",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F": {
+    "range": "subsets of V",
+    "role": "the flip set of the section"
+   },
+   "T": "O.wall_pair",
+   "V": {
+    "range": "[0,h) minus {0,d}",
+    "role": "the class set, the ground section"
+   },
+   "a": {
+    "range": "0 .. k-1",
+    "role": "v_2(d)"
+   },
+   "b": {
+    "range": "0 .. k-1",
+    "role": "v_2(j+1)"
+   },
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "i*": {
+    "range": "non-negative integers",
+    "role": "the filtration distance to the single-flip span"
+   }
+  },
+  "verified_how": "L1 checks it against the EXHAUSTIVE maximum at h = 8; L2 checks at h = 16, 32, 64 that the predicted value is attained by the reconstructed witness section -- 120 cells, every one confirmed by direct evaluation; L3 checks the (a,b)-dependence on 28 classes. Harness experiments/ns1003dj_cornerlaw.py (2 s), banked in the same commit."
+ },
+ "M.corner_max_middle_layer_law": {
+  "area": "cyclotomic",
+  "edges": [
+   {
+    "kind": "specializes",
+    "provenance": [
+     {
+      "anchor": "$$\\max_F v(e_j(T)) \\;=\\; (a+1)2^{k-1}-2^a \\qquad (k = 4,5,6;\\ \\ a = 1,\\dots,k-1).$$",
+      "commit": "6f65b5d5",
+      "date": "2026-09-11",
+      "file": "THE_OCTAVE_CHAIN.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.corner_max_is_level1_filtration_distance",
+    "verified_how": "The filtration distance is exact wherever the level-1 residue survives; at the middle layer b = k-1 its value is the closed form (a+1)2^{k-1} - 2^a at every a and every k tested. L2 attains each value by reconstructing the witness section, so the specialisation is checked against direct evaluation and not only against the algorithm."
+   }
+  ],
+  "expr": "at the middle layer b = k-1:   max_F v(e_j(T)) = (a+1) 2^{k-1} - 2^a     (k = 4,5,6;  a = 1..k-1);  at k = 6 that is 62, 92, 120, 144, 160",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "The MIDDLE layer only, b = k-1. Measured exactly at every a and every k tested (k = 4, 5, 6), with each value independently attained by a reconstructed witness section. It does NOT extend off the middle layer -- the natural two-parameter extension is refuted separately. The maximum is over SECTIONS; it is not the ground, and at k = 6, a = 5 it exceeds the ground 154.",
+  "kind": "IDENTITY",
+  "payoff": "Decides the escaping stratum's size: the law is under two octaves exactly when a is at most 3, since (a+1)2^{k-1} - 2^a &lt; 2^{k+1} iff a &lt;= 3 -- so \"a at most 3\" is not a case distinction but the statement that the law fits in two octaves. At a = k-1 the law is about k.h/2, so the digit ladder needs Theta(log h) levels and a constant-depth certificate for this family does not exist.",
+  "provenance": [
+   {
+    "anchor": "$$\\max_F v(e_j(T)) \\;=\\; (a+1)2^{k-1}-2^a \\qquad (k = 4,5,6;\\ \\ a = 1,\\dots,k-1).$$",
+    "commit": "6f65b5d5",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "F": {
+    "range": "subsets of V",
+    "role": "the flip set"
+   },
+   "T": "O.wall_pair",
+   "a": {
+    "range": "1 .. k-1",
+    "role": "v_2(d)"
+   },
+   "b": {
+    "range": "k-1",
+    "role": "v_2(j+1), here k-1"
+   },
+   "e_j": "O.e_j",
+   "k": {
+    "range": "4, 5, 6 tested",
+    "role": "log_2 h"
+   }
+  },
+  "verified_how": "L2 confirms the value by direct evaluation of a reconstructed witness at every cell; the 160 at k = 6, a = 5 is independently confirmed by a two-term hand check on the single flip F = {8}. MEASURED at k = 4, 5, 6 only. The claim that 160 is the MAXIMUM at that cell is explicitly NOT proved -- the level-2 solver's branch list was capped, so what is established is max &gt;= 160."
+ },
+ "M.corner_max_two_parameter_law": {
+  "area": "cyclotomic",
+  "expr": "max_F v(e_j(T)) = (a + b - k + 2) h/2 - 2^a      [REFUTED off the middle layer]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Proposed as the natural extension of the middle-layer law to all corner cells -- it is that law rewritten with e = a + b - k. Recorded as a tombstone: it agrees at 23 of 28 classes and fails at five, each verified by direct evaluation of a witness section.",
+  "killed_by": "6f65b5d5",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "**(3) `[X]` There is no simple two-parameter closed form off the middle layer.** The natural",
+    "commit": "6f65b5d5",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "F": {
+    "range": "subsets of V",
+    "role": "the flip set"
+   },
+   "T": "O.wall_pair",
+   "a": {
+    "range": "0 .. k-1",
+    "role": "v_2(d)"
+   },
+   "b": {
+    "range": "0 .. k-1",
+    "role": "v_2(j+1)"
+   },
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "k": {
+    "range": "positive integers",
+    "role": "log_2 h"
+   }
+  },
+  "verified_how": "none that survives -- fitted to 23 of 28 classes and refuted at five by direct evaluation. The five: k=5 (4,3) law 48 true 49; k=6 (4,3) law 80 true 81; k=6 (4,4) law 112 true 104; k=6 (5,3) law 96 true 80; k=6 (5,4) law 128 true 104. The true values are not even monotone in a -- at k=6, b=3 they run 56, 81, 80 for a = 3, 4, 5, and two of them are ODD.",
+  "why_closed": "FALSE off the middle layer, with five witnesses each verified by direct evaluation of a witness section: k=5 (4,3) law 48 true 49; k=6 (4,3) law 80 true 81; k=6 (4,4) law 112 true 104; k=6 (5,3) law 96 true 80; k=6 (5,4) law 128 true 104. The true values are not monotone in a -- at k=6, b=3 they run 56, 81, 80 for a = 3, 4, 5 -- and two of them are ODD, which no law of this shape can produce. The middle layer has a law; the corner as a whole does not. What survives is an exact O(m^2) algorithm, the level-1 filtration distance. (CM) as the FINITENESS statement is untouched and still open; only (CM) as a formula is refuted."
  },
  "M.crystalline_parity_split": {
   "area": "cyclotomic",
@@ -926,6 +1155,48 @@
   },
   "verified_how": "Verified on 1200 random elements at N at most 64 and on all 95 204 cases of the exhaustive family. The record case recovers the binomial residue already banked as the Lucas criterion."
  },
+ "M.product_form_and_the_witt_ladder": {
+  "area": "cyclotomic",
+  "expr": "P_T(X) = P_V(X) prod_{c in F} (1 - 2 w_c),   w_c = zeta^c X/(1 + zeta^c X);  level r of the digit ladder is e_r({w_c}_{c in F}), the divided-power (Witt) grading",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Any section, from (1-z)/(1+z) = 1 - 2z/(1+z) applied one flip at a time. Every factor is 1 mod 2, which makes octave rigidity visible on the page rather than an argument. Level 1 is LINEAR and is exactly S1'; level 2 is e_2, whose F_2 form is the Witt carry (e_1^2 - p_2)/2 -- a genuine quadratic form.",
+  "kind": "IDENTITY",
+  "payoff": "Names the precise reason the census kept coming back: level 2 of the ladder is a genuine quadratic form over F_2, not an affine condition, so the level-1 certificate cannot be iterated. It also makes the ladder's grading the divided-power one, which is why the Witt carry appears.",
+  "provenance": [
+   {
+    "anchor": "**(P) The product form.** Flipping class `c` multiplies `P` by `(1-ζ^cX)/(1+ζ^cX) = 1 - 2w_c` with",
+    "commit": "1c65ca31",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F": {
+    "range": "subsets of V",
+    "role": "the flip set"
+   },
+   "P_T": {
+    "range": "Z[zeta_{2h}][X]",
+    "role": "the record polynomial of the section"
+   },
+   "P_V": {
+    "range": "Z[zeta_{2h}][X]",
+    "role": "the record polynomial of the ground"
+   },
+   "T": "O.wall_pair",
+   "e_r": "O.e_j",
+   "w_c": {
+    "range": "Z[zeta_{2h}][[X]]",
+    "role": "the Blaschke variable of class c"
+   }
+  },
+  "verified_how": "M1-M5 in experiments/ns1003dh_moments.py, banked in the same commit; the level-1 affineness is a separate theorem (ns1003dg F6)."
+ },
  "M.product_formula_ties_2adic_content_to_archimedean_size": {
   "area": "cyclotomic",
   "expr": "sum_a log_2 |sigma_a(x)| = v(x) + log_2 m ;  |N(e_j(T))| &lt;= C(h, h/2)^h",
@@ -967,6 +1238,96 @@
    }
   },
   "verified_how": "The product formula is machine-checked along with the band = (4/h) trace identity; the size bound is proved and removes the named prime exactly at conductors &lt;= 32 (log_2 = 49.0 and 218.4 at h = 8, 16 against 254.857) and NOT from conductor 64 (933.2). Harnesses experiments/ns1003bm_three_numbers.py and ns1003bq_landing.py."
+ },
+ "M.real_form_middle_layer": {
+  "area": "cyclotomic",
+  "expr": "with nu_u = |e_u(T)|^2 :  sum_u (-1)^u nu_u = e_m . conj(q_{m/2});  and at the corner middle layer (q_{m/2} = 0, j = m/2 odd)  nu_j = 2( nu_0 - nu_1 + nu_2 - ... + nu_{j-1} ),  so  e_j(T) = 0  iff  A_{j-1} = 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Any section of the wall pair. P_T is self-reciprocal up to the unit e_m, so e_{m-u}(T) = e_m conj(e_u(T)) and nu_u is a palindrome of totally non-negative reals. Correlating P_T against its own reflection, P_T(z) conj(P_T(-z)) = z^{-m} e_m prod_{c in V}(z^2 - zeta_h^{-c}) on |z| = 1 -- the SIGNS SQUARE AWAY, so the whole alternating correlation sequence is e_m times a section-free constant and vanishes at every odd shift.",
+  "kind": "IDENTITY",
+  "payoff": "The corner middle layer has NO 2-adics in it at all -- it is a cancellation among squared absolute values, no digits and no census -- and the reduction e_j(T) = 0 iff A_{j-1} = 0 is exact. It also gives the honest reason (K1) is not a soft consequence of averaging: every even-index term is strictly positive by Lucas so the halves balance and some odd layer is non-zero, but the alternating sum vanishing does not forbid ONE individual nu_j from vanishing.",
+  "provenance": [
+   {
+    "anchor": "$$\\boxed{\\;ν_j \\;=\\; 2\\bigl(ν_0-ν_1+ν_2-\\cdots+ν_{j-1}\\bigr)\\;}$$",
+    "commit": "f9ae5d64",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "`(1+s_cz)(1-\\bar s_c/z) = z^{-1}s_c(z^2-\\bar s_c^{\\,2})`, and **the signs square away**:",
+    "commit": "f9ae5d64",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A_{j-1}": {
+    "range": "non-negative reals",
+    "role": "the partial alternating sum nu_0 - nu_1 + ... + nu_{j-2}"
+   },
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "e_m": {
+    "range": "units",
+    "role": "the top coefficient, a unit"
+   },
+   "m": {
+    "range": "h-2",
+    "role": "the number of classes, h-2"
+   },
+   "nu_u": {
+    "range": "non-negative reals",
+    "role": "|e_u(T)|^2, a palindrome of non-negative reals"
+   },
+   "q": {
+    "range": "Z[zeta_h]",
+    "role": "the ground coefficient"
+   }
+  },
+  "verified_how": "R1-R7 proved and verified, including R7's automatic non-negativity of the partial alternating sum at every archimedean place and R5's strict positivity of the even-index terms. Harness experiments/ns1003di_realform.py (0.3 s), banked in the same commit. A LOWER BOUND on A_{j-1} is not proved and is now the cleanest form of the open statement at the middle layer."
+ },
+ "M.section_moments": {
+  "area": "cyclotomic",
+  "expr": "sum_T e_j(T)^2 = 2^m (-1)^j q_j     (zero EXACTLY in the corner);     sum_T e_j(T) conj(e_j(T)) = 2^m C(m,j)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Summing over all 2^m sections of the wall pair, at any layer. Free, because (1 + zeta^c X)(1 + zeta^c Y) + (1 - zeta^c X)(1 - zeta^c Y) = 2(1 + zeta^{2c} X Y).",
+  "kind": "IDENTITY",
+  "payoff": "The first moment vanishes EXACTLY in the corner -- the same dividing line the fold gives, reached independently, so the corner is not an artefact of the fold's bookkeeping. The second is a Parseval identity and is positive, so SOME section is non-degenerate at every layer -- and it says nothing about the minimum, which is the honest reason (K1) is not a soft consequence of any averaging argument.",
+  "provenance": [
+   {
+    "anchor": "$$\\sum_T e_j(T)^2 \\;=\\; 2^m(-1)^j q_j,\\qquad\\qquad \\sum_T e_j(T)\\overline{e_j(T)} \\;=\\; 2^m\\binom{m}{j}.$$",
+    "commit": "1c65ca31",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 .. m",
+    "role": "the layer"
+   },
+   "m": {
+    "range": "h-2",
+    "role": "the number of classes, h-2"
+   },
+   "q_j": {
+    "range": "Z[zeta_h]",
+    "role": "the ground coefficient"
+   }
+  },
+  "verified_how": "M1-M5 in experiments/ns1003dh_moments.py, banked in the same commit; both identities follow in one line from the displayed two-variable identity."
  },
  "M.spectral_gap_theorem_on_a_cyclic_2group": {
   "area": "cyclotomic",
@@ -1081,5 +1442,58 @@
    }
   },
   "verified_how": "Harness experiments/ns1003cm_tower.py: exact on 142 (wall, section) pairs at h = 8, 16, 32, 64, with the unique deficient level asserted to be v_2(d) in every case; scratch run explore167.py over all d and all sampled sections at h = 8..64."
+ },
+ "M.wall_pair_escape_stratum": {
+  "area": "cyclotomic",
+  "evidence": [
+   {
+    "commit": "29fcb9a9",
+    "file": "experiments/ns1003dj_cornerlaw.py",
+    "kind": "COMPUTATION",
+    "measures": "which corner cells are covered by each of the four mechanisms, and which escape all four",
+    "null": "exhaustive enumeration of the (a,b) classes at each conductor, so an escaping class cannot be missed by sampling; conductors 16 and 32 are checked by full exhaustion over sections",
+    "scale": "k = 5, 6, 7; 3 689 536 (wall, section, layer) triples at h = 8, 16",
+    "verdict": "L1-L5 PASS; 0 vanishings by exhaustion at conductors 16 and 32; 1, 2 and 3 escaping classes at conductors 64, 128, 256"
+   }
+  ],
+  "expr": "the cells escaping all four mechanisms (Lucas even j; a+b &lt; k; ground under one octave; level-1 residue survives) are EXACTLY  b = k-1  and  (a+1)2^{k-1} - 2^a &gt;= 2h  -- the middle layer with a &gt;= 4, one (a,b) class per a",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "The wall pair, every h = 2^k, every wall, every layer, every section. The four covering mechanisms are each PROVED and each gives the valuation exactly; the escape characterisation is [T] at k = 5, 6, 7 and follows the middle-layer maximum law, which is itself measured. Finiteness ON the escaping stratum is open, and is the entire remaining content of (K1) for this family.",
+  "kind": "IDENTITY",
+  "payoff": "Replaces a QUADRANT by a codimension-one stratum inside it. The old residue was \"4 | d and 4 | (j+1)\"; now only b = k-1 survives, and only for a at least 4 -- 1 escaping class at conductor 64, 2 at 128, 3 at 256, against 120 corner cells at 256. It also proves (K1) on the wall-pair family outright at conductors 16, 32 and 64, the last by the theorem plus one exact level-2 solve rather than by enumerating 2^30 sections.",
+  "provenance": [
+   {
+    "anchor": "> and the cells escaping all four are **exactly**",
+    "commit": "29fcb9a9",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "T": "O.wall_pair",
+   "a": {
+    "range": "0 .. k-1",
+    "role": "v_2(d)"
+   },
+   "b": {
+    "range": "0 .. k-1",
+    "role": "v_2(j+1)"
+   },
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "k": {
+    "range": "positive integers",
+    "role": "log_2 h"
+   }
+  },
+  "verified_how": "L5 verifies the escape characterisation at k = 5, 6, 7: the escaping classes are (4,4) at conductor 64 covering 25 of 26 corner cells, (4,5) and (5,5) at 128 covering 55 of 57, and (4,6), (5,6), (6,6) at 256 covering 117 of 120. Conductors 16 and 32 are closed by exhaustion -- 3 689 536 pairs, 0 vanishings. Harness experiments/ns1003dj_cornerlaw.py (24 s), banked in the same commit."
  }
 }

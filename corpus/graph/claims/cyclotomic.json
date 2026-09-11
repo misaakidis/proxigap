@@ -883,6 +883,44 @@
   "status": "MEASURED",
   "verified_how": "Exhaustive at n = 64; the ground-state closed form and its valuation law are proved from the q-binomial theorem in the same section. The section's own further reading that the tower's depth is unbounded is itself refuted one section later by the growth law."
  },
+ "K.cyclotomic.the_wall_pair_theorem": {
+  "concepts": [
+   "C.fold",
+   "C.lucas",
+   "C.ultrametric",
+   "C.total_ramification"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Turns the safety decomposition's S1b row from \"open\" into \"open on one stratum of one family\": the old residue was a quadrant (4 | d and 4 | j+1), the new one is a codimension-one stratum inside it -- 3 escaping classes out of 120 corner cells at the keystone conductor 256. And the escaping stratum reduces to the single inequality (D), so what is owed is one statement, not a programme.",
+  "provenance": [
+   {
+    "anchor": "> and the cells escaping all four are **exactly**",
+    "commit": "29fcb9a9",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "**What is therefore proved — the wall-pair theorem.** `e_j(T)\\ne 0` with `v(e_j(T))` known exactly,",
+    "commit": "618aff92",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Four proved mechanisms -- Lucas at even layers, the fold when a+b is under k, octave rigidity when the ground is under one octave, and the F_2-affine level-1 residue -- give e_j(T) nonzero with its valuation EXACTLY, for every section, on all but one stratum. (K1) is therefore proved on the wall-pair family at conductors 16, 32 and 64, and everywhere except the middle layer with a at least 4.",
+  "states": "M.wall_pair_escape_stratum",
+  "status": "PROVED",
+  "verified_how": "The four mechanisms are each proved. Conductors 16 and 32 close by exhaustion (3 689 536 pairs, 0 vanishings); conductor 64 closes by the theorem plus one exact level-2 solve at (a,b) = (4,4) giving maximum exactly 64, not by enumerating 2^30 sections. The escape characterisation is [T] at k = 5, 6, 7 and rests on the middle-layer maximum law, itself measured. At conductors 128 and 256 the escaping classes have verified finite lower bounds (144, 160 at k = 6) but NO finiteness proof. Harness experiments/ns1003dj_cornerlaw.py (24 s)."
+ },
  "K.cyclotomic.two_powers_only": {
   "concepts": [
    "C.total_ramification"
@@ -1000,5 +1038,53 @@
   "statement": "'Norm residue' names three distinct objects here -- the Bloch-Kato norm residue isomorphism, the campaign's C1, and a third -- and they are NOT the same thing. The naming guard exists because the collision was live.",
   "status": "PROVED",
   "verified_how": "the naming-guard commit"
+ },
+ "K.method.the_corner_maximum_is_not_a_polynomial": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.falsifier_run",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic",
+   "D.combinatorics"
+  ],
+  "evidence": [
+   {
+    "commit": "6f65b5d5",
+    "file": "experiments/ns1003dj_cornerlaw.py",
+    "kind": "COMPUTATION",
+    "measures": "the exact corner maximum per (a,b) class, against the fitted two-parameter law and against the maximum over bounded-weight sections",
+    "null": "the fitted law and the bounded-weight restriction are the two nulls; each cell's true maximum is computed by the exact level-1 filtration distance and then ATTAINED by reconstructing the witness section, so a disagreement is a refutation and not a sampling gap",
+    "scale": "28 (a,b) classes at k = 4, 5, 6; exhaustive over sections at h = 8 and h = 16; 120 cells attained at h = 16, 32, 64",
+    "verdict": "the two-parameter law agrees at 23 of 28 and fails at 5, with true values non-monotone in a and two of them odd; bounded flip weight is exhaustively true at h = 8, 16 and false from h = 32"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Two search strategies retired at once, each with a witness, so neither is retried: no two-parameter closed form (5 failures in 28 classes, values non-monotone and odd) and no bounded-weight search (true exhaustively at h = 8, 16 and false from h = 32). The latter is also the reason the census kept reappearing -- there is no low-weight witness class to search instead.",
+  "provenance": [
+   {
+    "anchor": "**(3) `[X]` There is no simple two-parameter closed form off the middle layer.** The natural",
+    "commit": "6f65b5d5",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "give `106`, while deep sections reach `144`. So `[X]` **\"bounded flip weight suffices\" is false** —",
+    "commit": "3e349af6",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The campaign's habit of fitting a polynomial in (k, a, b) to the corner maximum is retired: the middle layer has a law, the corner as a whole does not, and the true values are not even monotone in a and are sometimes odd. The right object is the exact O(m^2) level-1 filtration distance, and separately, bounded flip weight does not suffice to find the maximiser.",
+  "states": "M.corner_max_is_level1_filtration_distance",
+  "status": "MEASURED",
+  "verified_how": "Every value verified by direct evaluation of a witness section. The two-parameter failures: k=5 (4,3) 48 vs 49; k=6 (4,3) 80 vs 81, (4,4) 112 vs 104, (5,3) 96 vs 80, (5,4) 128 vs 104. The bounded-weight failures: h=32 d=8 j=15 pair {1,3} gives 56 over 50; h=64 d=16 j=31 deep sections reach 144 over 106. Harnesses experiments/ns1003dj_cornerlaw.py and ns1003dh_moments.py."
  }
 }

@@ -4337,3 +4337,42 @@ section-free. `K.cyclotomic.T1_was_never_about_wall_pairs`.
 like it works and does not.
 
 `--lint`: 0 problems. `{claims 359→362, formulas 564→576, steps 322→325}`.
+
+## Batch 72 — the wall-pair theorem, and a four-day-old ceiling that was a ground
+
+**Span** `3e349af6` → `618aff92` (8 commits, 6 substantive notes — commit-bound; `2c54cc73`
+and `bab08d86` were read in batch 71's diff context and are anchored there).
+Cursor `92d1eaa3` → `3e349af6`; 24/60 processed, 36 remaining.
+
+**The scope finding, and it is the batch's most valuable row.** `(K1⁺⁺)` — *the maximum lies
+in `[2h, 5h/2−6]`* — is refuted at `k=6` by a **two-line hand check**: at `h=64, d=32, j=31`
+the section flipping the **single** class `8` has `e_j(T) = e_j(V) − 2ζ^8e_{j−1}(V∖8)` exactly,
+with `v = 160` against a ceiling of `154`. Read at source, `M.exact_growth_law_depth_saturates`
+(2026-09-07) defines `M(h)` as `v(e_j(T_h))` for **one family at one layer** — `T_h = [0,h)∖
+{0,h/2}`, `j = h/2−1` — so `5h/2−6` is a **ground**, and it had been carried as a **ceiling over
+sections**. The older node is therefore **not** refuted: it is `refines`d, its scope written
+down, and `K.padic.the_saturation_law_is_a_ground_not_a_ceiling` records the distinction.
+§58's `5h/2−6 < 3h` route to `(K1)` falls, and with it any constant-depth certificate for this
+family — the ladder needs `Θ(log h)` levels.
+
+Three tombstones this batch, each with a witness: `M.K1pp_ceiling`,
+`M.corner_max_two_parameter_law` (`(a+b−k+2)h/2−2^a`; agrees at 23 of 28 classes, fails at 5,
+and the true values are **non-monotone in `a`** and sometimes **odd**), and
+`M.bounded_flip_weight_suffices` — exhaustively **true** at `h=8,16` and false from `h=32`,
+which is the small-conductor accident that kept the census coming back.
+
+**What it bought.** `K.cyclotomic.the_wall_pair_theorem`: four proved mechanisms give
+`e_j(T) ≠ 0` with the valuation **exactly**, for every section, on all but one stratum. The
+old residue was a quadrant (`4∣d` and `4∣j+1`); the new one is codimension one inside it —
+`b = k−1` with `a ≥ 4`, three escaping classes out of `120` corner cells at conductor `256`.
+`(K1)` is closed on this family at conductors `16, 32, 64`, the last by the theorem plus one
+exact level-2 solve rather than by enumerating `2^30` sections.
+
+Also banked: `M.corner_max_is_level1_filtration_distance` (the right object — exact, `O(m²)`,
+no search), `M.real_form_middle_layer` (the corner middle layer has **no 2-adics in it at
+all**: `ν_j = 2A_{j−1}` and `e_j(T)=0 ⟺ A_{j−1}=0`, a cancellation among squared absolute
+values), `M.product_form_and_the_witt_ladder` (level 2 is a genuine **quadratic** form over
+`F_2` — the precise reason the census kept returning), and `M.section_moments`, whose first
+moment vanishes **exactly in the corner**, reached independently of the fold.
+
+`--lint`: 0 problems. `{claims 362→365, formulas 576→585, closed 61→64}`.

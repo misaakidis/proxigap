@@ -68,6 +68,17 @@ gamma(a)_e * N = P^2 gamma'(P) + w' N_A + w'^2 Q^2 gamma'(Q) + w'(P+Q) c'(Q);   
   - [M.harmonic_form] via C.carry_law
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.K1pp_ceiling` — **REFUTED**
+
+```
+(K1++)  max_F v(e_j(T))  lies in the window [ 2h, 5h/2 - 6 ]      [REFUTED at k = 6]
+```
+- INEQUALITY, CONJ
+- holds when: Proposed for the wall-pair family, and carried by the campaign since section 58 as the route to (K1): a ceiling 5h/2 - 6 &lt; 3h would bound the digit ladder by a constant. Recorded as a tombstone -- and note the scope trap it rests on, which is that 5h/2 - 6 is the GROUND of one family at the middle layer, not a bound over sections.
+- regimes: G.smooth
+- verified: none that survives -- refuted by a two-term hand check. At h = 64, d = 32, j = 31 the single flip F = {8} gives e_j(T) = e_j(V) - 2 zeta^8 e_{j-1}(V minus 8) exactly, with v = 160, against a window whose top is 5h/2 - 6 = 154.
+- `3e349af6` THE_OCTAVE_CHAIN.md
+
 ### `M.K2_family_decay` — **REFUTED**
 
 ```
@@ -691,6 +702,17 @@ the new equations sit at fixed socle offsets {1, 2, 4, 5, 6, 10, 12} with kappa-
 - derivations: 1 path(s), **1 independent**
   - [M.psi_canonical] via C.fold → [M.projection_identity] via C.fold,C.kummer → [M.block_absorption_split] via C.twisted_kummer → [M.certificate_recursion] via C.phantom_pair → [M.joint_certificate_theorem] via C.coinvariants
 - `c426586` SAFETY.md
+
+### `M.bounded_flip_weight_suffices` — **REFUTED**
+
+```
+max over all 2^{h-2} sections is attained by the ground or by a section of bounded flip weight      [REFUTED]
+```
+- INEQUALITY, CONJ
+- holds when: True exhaustively at h = 8 and h = 16 over every wall and every layer -- which is exactly why it was believed. Recorded as a tombstone because it breaks at h = 32 and breaks harder at h = 64.
+- regimes: G.smooth
+- verified: none that survives. At h = 32, d = 8, j = 15 the ground and every single flip give 50 while the pair {1,3} gives 56. At h = 64, d = 16, j = 31 the ground, every single flip AND every pair give 106, while deep sections reach 144.
+- `3e349af6` THE_OCTAVE_CHAIN.md
 
 ### `M.brahmagupta_composition`
 
@@ -1331,6 +1353,39 @@ leaves of size 1, 2 and 4 give 3-units;  the 3-adic law holds on every word of m
 - derivations: 1 path(s), **1 independent**
   - [M.leaf_decomposition] via C.leaf_coordinates,C.norm_two_factor
 - `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
+
+### `M.corner_max_is_level1_filtration_distance`
+
+```
+max_F v(e_j(T)) = h + i*,  i* = the filtration distance from e_j(V)/2 to the span of the single-flip columns;  and the maximum depends only on (a,b), not on which wall or layer realises them
+```
+- IDENTITY, PROVED
+- holds when: Whenever the level-1 residue survives the greedy elimination -- level 1 of the ladder is F_2-AFFINE, which is a theorem. Together with rigidity (ground under one octave implies max equals ground) this determines every corner cell except the few whose level-1 residue is killed. It is an exact O(m^2) algorithm, not a closed form.
+- regimes: G.smooth
+- verified: L1 checks it against the EXHAUSTIVE maximum at h = 8; L2 checks at h = 16, 32, 64 that the predicted value is attained by the reconstructed witness section -- 120 cells, every one confirmed by direct evaluation; L3 checks the (a,b)-dependence on 28 classes. Harness experiments/ns1003dj_cornerlaw.py (2 s), banked in the same commit.
+- `6f65b5d5` THE_OCTAVE_CHAIN.md
+
+### `M.corner_max_middle_layer_law`
+
+```
+at the middle layer b = k-1:   max_F v(e_j(T)) = (a+1) 2^{k-1} - 2^a     (k = 4,5,6;  a = 1..k-1);  at k = 6 that is 62, 92, 120, 144, 160
+```
+- IDENTITY, MEASURED
+- holds when: The MIDDLE layer only, b = k-1. Measured exactly at every a and every k tested (k = 4, 5, 6), with each value independently attained by a reconstructed witness section. It does NOT extend off the middle layer -- the natural two-parameter extension is refuted separately. The maximum is over SECTIONS; it is not the ground, and at k = 6, a = 5 it exceeds the ground 154.
+- regimes: G.smooth
+- verified: L2 confirms the value by direct evaluation of a reconstructed witness at every cell; the 160 at k = 6, a = 5 is independently confirmed by a two-term hand check on the single flip F = {8}. MEASURED at k = 4, 5, 6 only. The claim that 160 is the MAXIMUM at that cell is explicitly NOT proved -- the level-2 solver's branch list was capped, so what is established is max &gt;= 160.
+- `6f65b5d5` THE_OCTAVE_CHAIN.md
+
+### `M.corner_max_two_parameter_law` — **REFUTED**
+
+```
+max_F v(e_j(T)) = (a + b - k + 2) h/2 - 2^a      [REFUTED off the middle layer]
+```
+- IDENTITY, CONJ
+- holds when: Proposed as the natural extension of the middle-layer law to all corner cells -- it is that law rewritten with e = a + b - k. Recorded as a tombstone: it agrees at 23 of 28 classes and fails at five, each verified by direct evaluation of a witness section.
+- regimes: G.smooth
+- verified: none that survives -- fitted to 23 of 28 classes and refuted at five by direct evaluation. The five: k=5 (4,3) law 48 true 49; k=6 (4,3) law 80 true 81; k=6 (4,4) law 112 true 104; k=6 (5,3) law 96 true 80; k=6 (5,4) law 128 true 104. The true values are not even monotone in a -- at k=6, b=3 they run 56, 81, 80 for a = 3, 4, 5, and two of them are ODD.
+- `6f65b5d5` THE_OCTAVE_CHAIN.md
 
 ### `M.corner_valuation_splits_into_three`
 
@@ -5123,6 +5178,17 @@ V_A - V_B = sum_i (x_{b_i} - x_{a_i}) V_{A_{<i}} V_{B_{>i}},   with  v(x_b - x_a
 - verified: [P] R499, the classical telescope in product form
 - `9642137` notes/PRIZE_PROOF_ROUND499_20260825.md
 
+### `M.product_form_and_the_witt_ladder`
+
+```
+P_T(X) = P_V(X) prod_{c in F} (1 - 2 w_c),   w_c = zeta^c X/(1 + zeta^c X);  level r of the digit ladder is e_r({w_c}_{c in F}), the divided-power (Witt) grading
+```
+- IDENTITY, PROVED
+- holds when: Any section, from (1-z)/(1+z) = 1 - 2z/(1+z) applied one flip at a time. Every factor is 1 mod 2, which makes octave rigidity visible on the page rather than an argument. Level 1 is LINEAR and is exactly S1'; level 2 is e_2, whose F_2 form is the Witt carry (e_1^2 - p_2)/2 -- a genuine quadratic form.
+- regimes: G.smooth
+- verified: M1-M5 in experiments/ns1003dh_moments.py, banked in the same commit; the level-1 affineness is a separate theorem (ns1003dg F6).
+- `1c65ca31` THE_OCTAVE_CHAIN.md
+
 ### `M.product_formula_ties_2adic_content_to_archimedean_size`
 
 ```
@@ -5301,6 +5367,18 @@ the rank-one master identity, forcing  e_1 divides e_3
 - regimes: G.smooth
 - verified: [T]; filed as load-bearing
 - `c426586` SAFETY.md
+
+### `M.real_form_middle_layer`
+
+```
+with nu_u = |e_u(T)|^2 :  sum_u (-1)^u nu_u = e_m . conj(q_{m/2});  and at the corner middle layer (q_{m/2} = 0, j = m/2 odd)  nu_j = 2( nu_0 - nu_1 + nu_2 - ... + nu_{j-1} ),  so  e_j(T) = 0  iff  A_{j-1} = 0
+```
+- IDENTITY, PROVED
+- holds when: Any section of the wall pair. P_T is self-reciprocal up to the unit e_m, so e_{m-u}(T) = e_m conj(e_u(T)) and nu_u is a palindrome of totally non-negative reals. Correlating P_T against its own reflection, P_T(z) conj(P_T(-z)) = z^{-m} e_m prod_{c in V}(z^2 - zeta_h^{-c}) on |z| = 1 -- the SIGNS SQUARE AWAY, so the whole alternating correlation sequence is e_m times a section-free constant and vanishes at every odd shift.
+- regimes: G.smooth
+- verified: R1-R7 proved and verified, including R7's automatic non-negativity of the partial alternating sum at every archimedean place and R5's strict positivity of the even-index terms. Harness experiments/ns1003di_realform.py (0.3 s), banked in the same commit. A LOWER BOUND on A_{j-1} is not proved and is now the cleanest form of the open statement at the middle layer.
+- `f9ae5d64` THE_OCTAVE_CHAIN.md
+- `f9ae5d64` THE_OCTAVE_CHAIN.md
 
 ### `M.reciprocity`
 
@@ -5687,6 +5765,17 @@ on the scheduled family the Johnson margin is exactly the rung squared per cell
 - verified: asserted at R410 (410-D), withdrawn at R411
 - derivations: 0 path(s), **0 independent**
 - `9738b502` notes/PRIZE_PROOF_ROUND410_20260820.md
+
+### `M.section_moments`
+
+```
+sum_T e_j(T)^2 = 2^m (-1)^j q_j     (zero EXACTLY in the corner);     sum_T e_j(T) conj(e_j(T)) = 2^m C(m,j)
+```
+- IDENTITY, PROVED
+- holds when: Summing over all 2^m sections of the wall pair, at any layer. Free, because (1 + zeta^c X)(1 + zeta^c Y) + (1 - zeta^c X)(1 - zeta^c Y) = 2(1 + zeta^{2c} X Y).
+- regimes: G.smooth
+- verified: M1-M5 in experiments/ns1003dh_moments.py, banked in the same commit; both identities follow in one line from the displayed two-variable identity.
+- `1c65ca31` THE_OCTAVE_CHAIN.md
 
 ### `M.section_word_lemma`
 
@@ -6989,6 +7078,17 @@ Voloch's d^{4/3} IS Corvaja-Zannier's n^{2/3}
 - regimes: G.general
 - verified: and its lossiness is measured
 - `f544eb60` notes/THE_LARGE_VALUES_REFORMULATION.md
+
+### `M.wall_pair_escape_stratum`
+
+```
+the cells escaping all four mechanisms (Lucas even j; a+b &lt; k; ground under one octave; level-1 residue survives) are EXACTLY  b = k-1  and  (a+1)2^{k-1} - 2^a &gt;= 2h  -- the middle layer with a &gt;= 4, one (a,b) class per a
+```
+- IDENTITY, MEASURED
+- holds when: The wall pair, every h = 2^k, every wall, every layer, every section. The four covering mechanisms are each PROVED and each gives the valuation exactly; the escape characterisation is [T] at k = 5, 6, 7 and follows the middle-layer maximum law, which is itself measured. Finiteness ON the escaping stratum is open, and is the entire remaining content of (K1) for this family.
+- regimes: G.smooth
+- verified: L5 verifies the escape characterisation at k = 5, 6, 7: the escaping classes are (4,4) at conductor 64 covering 25 of 26 corner cells, (4,5) and (5,5) at 128 covering 55 of 57, and (4,6), (5,6), (6,6) at 256 covering 117 of 120. Conductors 16 and 32 are closed by exhaustion -- 3 689 536 pairs, 0 vanishings. Harness experiments/ns1003dj_cornerlaw.py (24 s), banked in the same commit.
+- `29fcb9a9` THE_OCTAVE_CHAIN.md
 
 ### `M.weight_floor`
 
