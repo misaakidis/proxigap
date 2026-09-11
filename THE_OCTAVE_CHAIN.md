@@ -160,6 +160,44 @@ that at `e = 1` they cancel *exactly one* digit and no more. That is the whole o
 obligation for the stratum, and it now mentions neither the wall, nor the section, nor the corner,
 nor the conductor.
 
+### L4 — the assignment lemma `[P]`+`[T]`, and the checkerboard no-go `[P]`
+
+A gap is a short LFSR, so `(TOE)` — the quantitative base of the whole `(O2ℤ)` descent — says the
+Berlekamp–Massey **discrepancy never vanishes**: every Toeplitz minor `\det(e_{i−l}(S))` is
+nonzero. Put the valuations in a cost matrix and this becomes an assignment problem.
+
+> **Lemma (assignment).** Let `M` be square over `ℤ[ζ]` with `v(M_{r\ell}) = C_{r\ell}`, let
+> `m = \min_σ Σ_r C_{r,σ(r)}` and `μ = \#\{σ : \mathrm{cost}(σ) = m\}`. Then
+> `v(\det M) = m` if `μ` is **odd**, and `> m` if `μ` is **even**.
+
+*Proof.* `\det M = Σ_σ \mathrm{sgn}(σ)∏_rM_{r,σ(r)}`; each term has valuation `\mathrm{cost}(σ)`.
+The terms at `m` are `π^m·(\text{unit})` with `\mathrm{sgn}(σ) ≡ 1` and units `≡ 1 \pmod 𝔭`, so they
+sum to `π^m(μ + O(𝔭))`; everything else is deeper. ∎ Verified `1116/1116`.
+
+This is the campaign's entire mechanism restated with no ring in it: **every case ever proved is
+`μ = 1`; every open case is `μ` even.** Now compute `μ`.
+
+For an **odd** wall (`a = 0`) T1 applies at every layer, so the cost matrix is exactly the
+**ruler–Toeplitz** matrix `C_{r\ell} = 2^{v₂(w+r−\ell+1)} − 1`, `n = q+1`.
+
+> **Theorem (checkerboard).** `C_{r\ell} = 0 ⟺ r−\ell ≡ w \pmod 2`: the zero entries are one
+> diagonal parity class. A zero-cost `σ` needs `σ(r) ≡ r−w \pmod 2` for all `r`, so it exists iff
+> `nw` is even, and the optimal assignments are then exactly the parity-respecting bijections:
+> $$μ \;=\; \lceil n/2\rceil!\,\lfloor n/2\rfloor!\,,$$
+> **which is odd iff `n ≤ 2`.** Hence the assignment bound is tight **iff `q ≤ 1`**.
+
+Verified: `0` mismatches in `280` `(q,w)` pairs, `q ≤ 7`; and when no zero assignment exists
+(`w` odd, `n` odd) the multiplicity is still even throughout.
+
+> **The no-go.** `(TOE)` is *invisible to the first-order ultrametric method for every `q ≥ 2`*, and
+> for a purely combinatorial reason: the ruler matrix's zero set is a checkerboard, and permutations
+> inside a checkerboard come factorially many — even past size two.
+
+This is why §27(d)'s `(TOE)` was verified exhaustively and never proved: not for want of trying, but
+because the only tool the campaign has (§118(a): the ultrametric is the only thing that has ever
+proved a record nonzero) **provably cannot see it** beyond `q = 1`. It also dates the wall exactly:
+`q = 0` is `(K1)`, `q = 1` is reachable, `q ≥ 2` is not — by this route.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -274,6 +312,20 @@ the residue into a complete law whose value depends on `v₂((j+1)/2)` alone and
 exact at `h = 8…128`. The `b = 2` ground law is its `e = 1` line. This is the night's sharpest
 reduction: an `[M]` that began as "the second digit of a corner ground" is now "an even number of
 equal-depth half-circle records cancel exactly one digit".
+
+**2026-09-11 · Finding 9 — the Berlekamp framing, and a no-go for the campaign's only tool
+`[P]`+`[T]`.** §1's L4. Asked whether the problem is an algorithm over bits: it is — a gap is a
+short LFSR, `(TOE)` is "the BM discrepancy never vanishes", and by the assignment lemma that is a
+minimum-cost assignment whose tightness is decided by the **parity of the optimum's multiplicity**.
+For an odd wall the cost matrix is the ruler–Toeplitz matrix, its zero set is a **checkerboard**,
+and the optimal count is `\lceil n/2\rceil!\lfloor n/2\rfloor!` — factorial, hence even for
+`n ≥ 3`. So the ultrametric method is tight exactly at `q ≤ 1` and blind for `q ≥ 2`. Two
+by-products: the assignment lemma is the campaign's mechanism with the ring removed (`μ = 1`
+everywhere it has succeeded, `μ` even everywhere it is stuck), and the naive refinement
+"`v(\det) = ` the least cost level of odd multiplicity" is **false** (`480/1116`) — the levels
+interfere, so parity alone does not decide. Also recorded: **Reeds–Sloane** (shift-register
+synthesis mod `m`, the `ℤ/2^k` generalisation of Berlekamp–Massey) appears **nowhere** in this
+repository, despite `M.descent_is_berlekamp_massey` being a live corpus node.
 
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with
