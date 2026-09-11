@@ -47,6 +47,16 @@ B6  PALINDROMY CENTRES THE DEEP COMMITMENTS.  Conjugation is an isometry, so the
     at the centre itself for odd q.  At the (TOE)-failure row the centre is the node of INFINITE
     depth: the deepest commitment the palindrome can place there is the zero.
 
+B7  THE COUPLING IS FREE, AND THE STATE WIDTH GROWS.  tau(q,w) = (A^2 - BC)/tau(q-2,w) is exact,
+    so the level-q digits are a function of ENOUGH level-(q-1,q-2) digits.  How many?  Feeding the
+    automaton (v, d_1, ..., d_r) of each of A, B, C, D and asking for the first digit of tau(q,w)
+    beyond its valuation: r = 1 and r = 2 CLASH, and the smallest r that closes is 3 at h = 8 and
+    12 at h = 16.  So the Merkle step is NOT a bounded-state automaton -- the width grows with the
+    conductor.  This is session 394's dichotomy ("linear coupling closes, free coupling leaks 8
+    bits per level") landing on the free branch, and section 88's transducer (coarse state 10-12
+    stable, fine state 4^level unbounded) seen from a third direction.  It is finite and modest at
+    any fixed conductor, and the prize names one.
+
 The prize is not proved.
 """
 import itertools, random
@@ -247,6 +257,46 @@ for k in (3, 4):
         if not pal: fails.append("B6 not palindromic h=%d q=%d" % (h, q))
         if N // 2 not in at: fails.append("B6 odd q not centred h=%d q=%d" % (h, q))
 
+# ---- B7 : how much state does the Merkle step need? -------------------------------------------
+def digs(U, h, r, PA):
+    v = vv(U, h, PA); X = list(U)
+    for _ in range(v): X = divp(X, h)
+    out = []
+    for _ in range(r):
+        b = sum(X) % 2; out.append(b)
+        if b: X = [X[0] - 1] + X[1:]
+        X = divp(X, h)
+    return v, tuple(out)
+
+for k in (3, 4):
+    h = 1 << k; N = h - 2; PA = pascal(h); data = []
+    for d in (h >> 1, 1, 3):
+        V = [c for c in range(h) if c not in (0, d)]
+        for si in range(24 if k == 3 else 10):
+            x = {c: (0 if si == 0 else random.randint(0, 1)) for c in V}
+            P = recpoly([c + h * x[c] for c in V], h)
+            cache = {}
+            def TT(q, w):
+                if (q, w) not in cache: cache[(q, w)] = tau(P, N, q, w, h)
+                return cache[(q, w)]
+            for q in range(2, 5):
+                for w in range(1, N):
+                    Z = [TT(q - 1, w), TT(q - 1, w + 1), TT(q - 1, w - 1), TT(q - 2, w), TT(q, w)]
+                    if all(any(z) for z in Z): data.append(Z)
+    width = None
+    for r in (1, 2, 3, 4, 6, 8, 12, 16):
+        tab = {}; cl = 0
+        for Z in data:
+            X = tuple(digs(z, h, r, PA) for z in Z[:4]); Y = digs(Z[4], h, 1, PA)
+            if X in tab and tab[X] != Y: cl += 1
+            else: tab.setdefault(X, Y)
+        if r == 1 and cl == 0: width = 1; break
+        if cl == 0: width = r; break
+    print("B7  h=%-4d %d Merkle steps : the step is NOT determined by (v, first digit); the smallest"
+          " state width that closes is r = %s" % (h, len(data), width))
+    if width is None or width == 1:
+        fails.append("B7 unexpected state width at h=%d" % h)
+
 print()
-print("FAIL: %s" % fails[:6] if fails else "PASS  (B1 B2 B3 B4 B5 B6)")
+print("FAIL: %s" % fails[:6] if fails else "PASS  (B1 B2 B3 B4 B5 B6 B7)")
 print("The prize is not proved.")

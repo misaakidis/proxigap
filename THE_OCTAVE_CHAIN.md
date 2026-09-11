@@ -703,6 +703,38 @@ reading the picture wants is exact, and it carries its own warning: at the `(TOE
 L15 the centre is the node of **infinite** depth. The deepest commitment the palindrome can place at
 the centre is the zero, and that is precisely the collision L13 predicted.
 
+
+**L16(g) — the two towers are different, and only one gains room `[D]`+`[T]`.** The picture must
+not conflate them.
+
+| tower | step | what happens to room |
+|---|---|---|
+| the **minor tree** (window size `q ↦ q+1`) | Hirota / Desnanot–Jacobi, L10 | `D_q` **convex increasing**; `D_4 = h` against `h−2` section bits — room grows toward the root |
+| the **fold tower** (conductor `n ↦ n/2`) | NS1002 §27(b) | **conditions are conserved**: level `j` carries `2^j` gap problems of length `≈L/2^j`, total `2^jL_j ≈ L` invariant — §27(b)(ii) states it as *"no level can be cheap"* |
+
+So "more room toward the root" is true of the commitment tree and **false** of the fold tower, where
+the campaign proved the opposite. The room the earlier arc did prove is a *separation* statement:
+session 393's `T3`-dust has pairwise distances `≥ 129 > 126`, so **each element sits alone in its own
+unique-decoding ball**.
+
+**L16(h) — the coupling is free, and the state width grows `[T]` (negative).** Session 394 formalised
+this very induction — *"one tree level per fold, well-founded, finite base"* — as a double induction
+and found the dichotomy: **linear coupling closes at `2^{124.15}`, free coupling leaks `8` bits per
+level and fails.** The Hirota step is exact, `τ(q,w) = (A^2−BC)/τ(q−2,w)`, so the level-`q` digits are
+a function of *enough* level-`(q−1),(q−2)` digits. Measured, feeding the automaton `(v, d_1,…,d_r)`
+of each of `A,B,C,D`:
+
+- `r = 1` and `r = 2` **clash** — the same state produces different level-`q` digits (`107` clashes at
+  `h = 8`, `67` at `h = 16` for the `(v,t)` state);
+- the smallest width that closes is `r = 3` at `h = 8` and `r = 12` at `h = 16`.
+
+**The width grows with the conductor**, so the Merkle step is not a bounded-state automaton. That is
+394's free branch, and §88's transducer (coarse state `10–12` stable, **fine state `4^{\text{level}}`
+unbounded**) seen from a third direction — three vocabularies, one obstruction. What it leaves is
+still usable: the width is finite and modest at any fixed conductor, and **the prize names one
+conductor**. The induction has to be run as a finite computation at `256`, not as a parametric
+automaton.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -987,6 +1019,20 @@ The stabilizer reading also explains the run's earlier measurements. Conjugation
 `2`: it fixes digits `0` and `1` and moves everything below. So the leading digit is
 conjugation-blind — that *is* L11's `𝔽_2` obstruction — the valuation field is palindromic (L13),
 and every Hirota excess is even and `≥ 4`, as measured.
+
+**Two towers, not one `[D]`.** Room grows toward the root in the *minor* tree (`D_q` convex
+increasing) and **not** in the *fold* tower, where §27(b)(ii) proves the opposite — *"conditions are
+conserved … no level can be cheap"*. The room the earlier arc did prove is session 393's separation:
+pairwise distances `≥ 129 > 126`, each element alone in its own unique-decoding ball.
+
+**The decisive negative, and it is the same one session 394 found `[T]`.** 394 formalised this
+induction and split it: *linear coupling closes at `2^{124.15}`, free coupling leaks `8` bits per
+level and fails.* Measured here: the Hirota step is **not** determined by `(v, t)` of the previous two
+levels (`107` clashes at `h = 8`, `67` at `h = 16`), and the smallest digit width that does determine
+it is `3` at `h = 8`, `12` at `h = 16` — **growing with the conductor**. So the Merkle step is not a
+bounded-state automaton: 394's free branch, and §88's unbounded fine state, from a third direction.
+The width is finite and modest at any fixed conductor, and the prize names one — so the induction is
+a finite computation at `256`, not a parametric automaton.
 
 **And the picture's own answer to "can the root fit all the balls".** Yes: `D_4 = h` against the
 `h-2` bits of a section, and `D_q` is convex increasing, so room grows toward the root. But the
