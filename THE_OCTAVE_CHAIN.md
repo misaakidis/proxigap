@@ -1267,6 +1267,39 @@ sections reach `56`.
 > `\max_F v(e_j(T))` inside the corner `a+b > k`. That formula **is** safety — a finite value says no
 > section vanishes — and at the middle layer it is `(a+1)h/2 - 2^a`, eleven of eleven.
 
+### THE CORNER SCAN — the residue is the middle layer with `a ≥ 4`, and the law predicts it `[P]`+`[T]` (new, 2026-09-11)
+
+*Harness `experiments/ns1003df_cornermax.py`, PASS. Step 1 of the corner-max plan.*
+
+**The search has to happen in the S1′ coset.** The deep sections live in `Ψ_j(F) = C_j`; blind
+sampling and hill-climbing both *under*-report, which is how the law was missed. Solve the coset,
+then hill-climb along kernel directions inside it.
+
+**The corner scan.** At `h = 32`, over every wall class and every corner layer, **S1′ certifies every
+cell but one** — `(d,a,j,b) = (16,4,15,4)`. At `h = 64` the same: every `a = 5` cell with `b = 2,3,4`
+is certified (`C ∉ \operatorname{im}Ψ_j`); only `b = 5` survives. So
+
+> **the residue is the middle layer `b = k-1` with `a ≥ 4`** — one `(a,b)` class per value of `a`.
+
+**And the middle-layer law predicts S1′'s own boundary, with no extra input.** On `b = k-1`,
+$$\max_F v(e_j(T)) \;=\; (a+1)2^{k-1}-2^{a},$$
+and S1′ certifies exactly when that is below `2h`:
+
+| `h` | `a` | law | `2h` | predicted | observed |
+|---|---|---|---|---|---|
+| `32` | `2`,`3` | `44`, `56` | `64` | certifies | certifies |
+| `32` | `4` | `64` | `64` | FAILS | FAILS |
+| `64` | `2`,`3` | `92`, `120` | `128` | certifies | certifies |
+| `64` | `4`,`5` | `144`, `160` | `128` | FAILS | FAILS |
+
+**Seven of seven.** That is the final form of the user's point: `a ≤ 3` is not a case distinction, it
+is *"the law is under two octaves"*. `(a+1)2^{k-1}-2^a < 2^{k+1} \iff a \le 3`.
+
+**Status of the decisive cell `[M]`.** `h = 64`, `a = b = 5`: ground `154`, law `160`, `(K1^{++})`
+ceiling `5h/2-6 = 154`. Coset search over a `52`-dimensional kernel has reached `146` so far. If the
+law holds here, `(K1^{++})`'s window fails at `k = 6` and §58's `5h/2-6 < 3h` route to `(K1)` falls
+with it; the `O(\log h)` digit budget would be the correct shape. **Not settled.**
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
