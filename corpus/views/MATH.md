@@ -2597,6 +2597,17 @@ e_k(U^2) = e_k^2 + 2*(-1)^k * sum_{i<k} (-1)^i * e_i * e_{2k-i}
 - verified: section 62; harness o026bb_verifier_direction.py
 - `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
 
+### `M.fold_descent_is_tight`
+
+```
+NS1002 section 27(b)'s certified period M = 2^{ceil log_2(L+1)} for a gap of length L is ATTAINED, not conservative: for every attained gap length the MINIMUM actual period over all sets with that gap equals the certificate exactly
+```
+- IDENTITY, MEASURED
+- holds when: Measured exhaustively over ALL 2^n subsets at n = 8 and n = 16, for L = 1..7 and L = 15, with zero sets below the certificate. So the fold descent concedes nothing.
+- regimes: G.smooth, G.general
+- verified: Exhaustive over all 2^n subsets at n = 8 and n = 16; 0 sets below the certificate at any attained gap length. Scratch run explore192.py, recorded in the note.
+- `db706085` THE_OCTAVE_CHAIN.md
+
 ### `M.fold_factorisation_of_a_deep_wall`
 
 ```
@@ -4545,6 +4556,17 @@ for circular sheets at residue masses (alpha, beta >= 3, alpha + beta = 2 mod 4,
 - derivations: 1 path(s), **1 independent**
   - [M.sine_calculus] via C.sine_calculus → [M.sine_calculus] via C.sine_calculus → [M.three_only_law+M.arcsine_identity] via C.sine_calculus,C.fermat_quotient
 - `b116b21` notes/SYNTHESIS_THE_ODD_TOWER_20260827.md
+
+### `M.mod4_law`
+
+```
+for every h = 2^k at least 4, every wall V_d = [0,h) minus {0,d}, every section T and every layer j, with a = v_2(d):   v(e_j(T)) = 0  for j even;  = 2^a  for j = 1 mod 4;  &gt; 2^a  for j = 3 mod 4
+```
+- IDENTITY, PROVED
+- holds when: Every conductor, every wall, every section, every layer -- NO branch on the corner, none on d, none on the flip pattern, and no census over the 2^{h-2} sections. The engine is ORCH's Theorem 41 (notes/ORCH_the_valuation_ladder.md, 2026-08-30), whose three hypotheses are the wall-pair shape verbatim: size u/2 - 2 = h - 2 = |T|, h - 2 even, and non-lift (a section is pair-free, hence not antipodally closed, hence e_1 nonzero). Its entire content is THE PARITY OF A COUNT OF GALOIS CONJUGATES: 2h is a 2-power, so every odd m is invertible and p_m is a Galois conjugate of e_1, putting all odd power sums at one depth; every even m puts p_m in the index-2 subring, whose valuations are even, and p_m = |T| = h-2 = 0 mod p, so the even half of Newton's identity is strictly deeper. Newton's (j+1)/2 surviving odd terms then decide by parity, and (j+1)/2 is odd exactly when j = 1 mod 4.
+- regimes: G.smooth, G.prize
+- verified: Proved via ORCH Theorem 41 plus the new v(e_1) = 2^{v_2 d}. Exhaustive at h = 8 (all 64 sections, both layers) and at h = 16 (all 2^14 sections, 212 992 interior records, none vanishing, Theorem 41's row exact on every one), sampled at h = 32 and 64. Harness experiments/ns1003cn_ladder.py. Theorem 41 gives v(e_j) &gt; 2^a on the open row but NO CEILING, and supplying one is the same second-digit wall as sections 74, 77(g) and 80.
+- `88a3b01d` THE_GENERAL_CHAIN.md
 
 ### `M.moment_planes`
 
@@ -7264,6 +7286,17 @@ the digits the lift can never reach are  0,  2^k - 1,  3*2^k - 1
 - regimes: G.smooth
 - verified: section 49; harness o026at_near_kernel.py
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
+
+### `M.v_e1_is_two_to_the_a`
+
+```
+v(e_1(T)) = 2^{v_2(d)},  INCLUDING at the corner:  e_1(T) = 2/(1-zeta) - (1+zeta^d) - 2 sum_{c in F} zeta^c  has term valuations h-1, 2^{v_2(d+h)} = 2^a and at least h, and 2^a &lt;= h/2 &lt; h-1, so the middle term is the unique minimum
+```
+- IDENTITY, PROVED
+- holds when: Every wall, every section, every conductor -- the corner included, which is what makes it new. Three lines, read off by the ultrametric from a unique minimum.
+- regimes: G.smooth
+- verified: Proved in three lines. The column it closes is verified exhaustively at h = 8 (all 64 sections, both layers) and h = 16 (all 2^14 sections, 212 992 interior records, none vanishing), sampled at h = 32 and 64. Harness experiments/ns1003cn_ladder.py.
+- `88a3b01d` notes/PRIZE_PROOF_NS1003_20260907.md
 
 ### `M.v_e1_spectrum`
 

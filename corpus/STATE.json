@@ -1,13 +1,13 @@
 {
  "_comment": "The cursor. A resuming session reads corpus/PLAN.md IN FULL, then corpus/APPROACH.md (what the first build measured, and the four changes that follow), then this file, then the tail of LOG.md, then the four registries. Before writing about any subject, call `dossier` on it.",
  "backfill": {
-  "_comment": "GAP BACKFILL 4, IN PROGRESS. 77 commits sit above the watermark 6437fbe5. Seventeen of them (f4e40714..f9d2ee20) are corpus batches 52-69 themselves and carry no mathematics to sweep; the other 60 (88a3b01d..a1d49811, all 2026-09-11) are one continuous prize run on THE_OCTAVE_CHAIN.md. 60 exceeds backfill_threshold_commits = 50, so by this file's own rule the increment is a BACKFILL and is walked BACKWARDS from HEAD. That rule paid on the first batch: the run's own retractions (32e7c5a7, f65e3125, 2c54cc73) were read before the sections they retract, and the tie they exhibit refutes M.tie_free_coordinates -- banked PROVED and LIVE on 2026-09-08, three days earlier, on an argument its own holds_when confines to one octave.",
-  "batches": 7,
-  "commits_processed": 56,
-  "commits_remaining": 4,
+  "_comment": "GAP BACKFILL 4, COMPLETE. The 60 prize commits from a1d49811 (HEAD) down to 88a3b01d, all dated 2026-09-11, were walked BACKWARDS in batches 70-77 -- so every correction was read before the thing it corrects. The other 17 commits above the watermark 6437fbe5 are corpus batches 52-69 themselves and carry no mathematics. The backwards order paid five times: it superseded M.tie_free_coordinates, banked PROVED three days earlier, whose own holds_when confines its tie-freeness argument to i in [0,h) while the tie sits at i = 10 and i' = 42 = 10 + h; it dated the parity rule to M.assignment_lemma and found the merge rule, the singles parity and the proved parity dichotomy to be one fact in four coordinate systems, none citing another; it read the (K1++) refutation before the commit that flagged the contradiction and could not settle it because a hill climb returned 148, below that cell's own ground of 154; it read the correction that the general line IS owned before the audit it corrects; and it repriced the residue, since binding at the ramified place already holds unconditionally at 3 log_2 h digits, so what is open there is efficiency and not security. Two contradictions were recorded rather than resolved: the corner diagonal clause and the answer-point margin. See LOG.md batches 70-77.",
+  "batches": 8,
+  "commits_processed": 60,
+  "commits_remaining": 0,
   "commits_total": 60,
-  "completed": false,
-  "cursor": "7bb63e0d",
+  "completed": true,
+  "cursor": "88a3b01d",
   "prior_backfill": {
    "_comment": "GAP BACKFILL 3, COMPLETE. The 258 commits from 6437fbe5 (2026-09-10, HEAD) down to c426586 (2026-09-05) were walked BACKWARDS, newest first, in batches 52-69 -- so every correction was read before the thing it corrects. That ordering paid repeatedly: it dated the campaign's central diagnosis (the residue field is F_2) to section 50 on 2026-09-07 rather than to its fourth restatement three days later; it found the tower factorisation of section 125 to be section 37's butterfly iterated, eighteen sections earlier; it caught two scope corrections landing one and two days AFTER the sections they correct; and it read four independent sightings of one tie as one obstruction rather than four. See LOG.md batches 52-69.",
    "batches": 0,
@@ -40,7 +40,7 @@
   "started_from_head": "a1d49811",
   "target": "6437fbe5"
  },
- "batch": 76,
+ "batch": 77,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
@@ -48,11 +48,11 @@
  "checkpoint_after_batch": "PASSED at batch 10 of the first backfill. NEXT: after 5 gap batches, on PLAN Part VI's questions plus one -- what fraction of new nodes are at read_depth NOTE with a pinned anchor? If not near 1, the tools were not the cause.",
  "counts": {
   "bridges": 36,
-  "claims": 377,
+  "claims": 379,
   "closed": 65,
   "concepts": 145,
   "domains": 11,
-  "formulas": 608,
+  "formulas": 611,
   "literature": 81,
   "objects": 44,
   "quarantined": 3,
@@ -75,12 +75,12 @@
   }
  ],
  "incremental": {
-  "_comment": "ACTIVE. Gap backfill 3 reached c426586, so the watermark moves to 6437fbe5 -- the head that backfill started from. The commits ABOVE that watermark in this session are corpus batches 52-69 themselves, which carry no new mathematics and need no sweep. From 6437fbe5 forward is an increment: under ~50 commits may be walked forward, because the history beneath is banked and a retraction lands on a node that already exists. Over that, it is a backfill and is walked backwards.",
+  "_comment": "ACTIVE. Gap backfill 4 reached 88a3b01d, so the watermark moves to a1d49811 -- the head that backfill started from. The commits ABOVE that watermark are corpus batches 70-77 themselves, which carry no new mathematics and need no sweep. From a1d49811 forward is an increment: under ~50 commits may be walked forward, because the history beneath is banked and a retraction lands on a node that already exists. Over that, it is a backfill and is walked backwards.",
   "backfill_threshold_commits": 50,
-  "watermark": "6437fbe5",
-  "watermark_date": "2026-09-10"
+  "watermark": "a1d49811",
+  "watermark_date": "2026-09-11"
  },
- "mode": "backfill",
+ "mode": "incremental",
  "next_coherence_sweep_after_batch": 10,
  "open_contradictions": [
   "fold entropy: nilpotent (R62) vs full shift (R348) - quarantined, batch 11",
@@ -92,7 +92,7 @@
  "saturation": {
   "consecutive_dry_batches": 0,
   "new_claims_last_batch": 2,
-  "note": "gap backfill 4, batch 76: 5 formulas, 2 claims, 1 question, 1 kin edge dating the parity mechanism, over 8 commits"
+  "note": "gap backfill 4, batches 70-77: 24 claims, 58 formulas, 4 steps, 11 edges, 2 questions, 7 closures over 60 commits; no dry batch has ever occurred across 77 batches"
  },
  "workflow": {
   "before_writing_about_a_subject": "dossier(<id>)  /  python3 corpus/build.py --dossier <id>",

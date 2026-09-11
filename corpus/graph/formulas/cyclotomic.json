@@ -1400,6 +1400,60 @@
   },
   "verified_how": "Proved; exact at h = 32, 64 for wall sets of size 1-4 and three layers; harness experiments/ns1003bn_master.py. Modulo 8 the Newton series stops at third order (section 93's Theorem 1 with named coefficients, checked at h = 64, 128)."
  },
+ "M.mod4_law": {
+  "area": "cyclotomic",
+  "evidence": [
+   {
+    "commit": "88a3b01d",
+    "file": "experiments/ns1003cn_ladder.py",
+    "kind": "COMPUTATION",
+    "measures": "the valuation of every interior record against the three mod-4 rows, over all sections",
+    "null": "exhaustive enumeration over sections at h = 8 and 16, so a violation of any row would be found rather than sampled past",
+    "scale": "all 64 sections at h = 8; all 2^14 sections and 212 992 interior records at h = 16; sampled at h = 32, 64",
+    "verdict": "the row is exact on every record and none vanishes; the open row is corner triples with j = 3 mod 4 and j at least 7"
+   }
+  ],
+  "expr": "for every h = 2^k at least 4, every wall V_d = [0,h) minus {0,d}, every section T and every layer j, with a = v_2(d):   v(e_j(T)) = 0  for j even;  = 2^a  for j = 1 mod 4;  &gt; 2^a  for j = 3 mod 4",
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "holds_when": "Every conductor, every wall, every section, every layer -- NO branch on the corner, none on d, none on the flip pattern, and no census over the 2^{h-2} sections. The engine is ORCH's Theorem 41 (notes/ORCH_the_valuation_ladder.md, 2026-08-30), whose three hypotheses are the wall-pair shape verbatim: size u/2 - 2 = h - 2 = |T|, h - 2 even, and non-lift (a section is pair-free, hence not antipodally closed, hence e_1 nonzero). Its entire content is THE PARITY OF A COUNT OF GALOIS CONJUGATES: 2h is a 2-power, so every odd m is invertible and p_m is a Galois conjugate of e_1, putting all odd power sums at one depth; every even m puts p_m in the index-2 subring, whose valuations are even, and p_m = |T| = h-2 = 0 mod p, so the even half of Newton's identity is strictly deeper. Newton's (j+1)/2 surviving odd terms then decide by parity, and (j+1)/2 is odd exactly when j = 1 mod 4.",
+  "kind": "IDENTITY",
+  "payoff": "Three quarters of every wall's layers carry an explicit finite valuation with the uniform ceiling 2^a at most h/2, hence are nonzero -- one formula, three residues mod 4, no subcases. It leaves exactly one open row: corner triples with j = 3 mod 4 and j at least 7, which is 9 175 038 of 1 099 507 433 475 interior pairs at h = 2^20 (0.000834 percent) and is EMPTY at h = 8, where the wall-pair problem is closed outright. safety(3) is NOT an instance of anything proved here -- 3 = 3 mod 4 puts it in the open row, and it was closed separately by the endgame kill.",
+  "provenance": [
+   {
+    "anchor": "| **the `mod 4` law** (NS1003 §126): for every `h = 2^k ≥ 4`, every wall `V_d`, every section `T` and every layer `j`, with `a = v_2d` — `v(e_j(T)) = 0` (`j` even, Lucas), `= 2^a` (`j ≡ 1 \\bmod 4`), `> 2^a` (`j ≡ 3 \\bmod 4`).",
+    "commit": "88a3b01d",
+    "date": "2026-09-11",
+    "file": "THE_GENERAL_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.wall_pair",
+   "a": {
+    "range": "0 .. k-1",
+    "role": "v_2(d)"
+   },
+   "d": {
+    "range": "[1,h)",
+    "role": "the wall separation"
+   },
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k, at least 4",
+    "role": "half the conductor"
+   },
+   "j": {
+    "range": "interior",
+    "role": "the layer"
+   }
+  },
+  "verified_how": "Proved via ORCH Theorem 41 plus the new v(e_1) = 2^{v_2 d}. Exhaustive at h = 8 (all 64 sections, both layers) and at h = 16 (all 2^14 sections, 212 992 interior records, none vanishing, Theorem 41's row exact on every one), sampled at h = 32 and 64. Harness experiments/ns1003cn_ladder.py. Theorem 41 gives v(e_j) &gt; 2^a on the open row but NO CEILING, and supplying one is the same second-digit wall as sections 74, 77(g) and 80."
+ },
  "M.one_point_family_is_free": {
   "area": "cyclotomic",
   "expr": "|R| = 1  =&gt;  q_j = zeta_h^{wj} is a UNIT at every layer  =&gt;  v(e_j(T)) = 0  for every section and every layer",
@@ -1931,6 +1985,52 @@
    }
   },
   "verified_how": "Harness experiments/ns1003cm_tower.py: exact on 142 (wall, section) pairs at h = 8, 16, 32, 64, with the unique deficient level asserted to be v_2(d) in every case; scratch run explore167.py over all d and all sampled sections at h = 8..64."
+ },
+ "M.v_e1_is_two_to_the_a": {
+  "area": "cyclotomic",
+  "expr": "v(e_1(T)) = 2^{v_2(d)},  INCLUDING at the corner:  e_1(T) = 2/(1-zeta) - (1+zeta^d) - 2 sum_{c in F} zeta^c  has term valuations h-1, 2^{v_2(d+h)} = 2^a and at least h, and 2^a &lt;= h/2 &lt; h-1, so the middle term is the unique minimum",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every wall, every section, every conductor -- the corner included, which is what makes it new. Three lines, read off by the ultrametric from a unique minimum.",
+  "kind": "IDENTITY",
+  "payoff": "Closes the whole corner column d = h/2 with j = 1 mod 4 -- THE FIRST CORNER CLOSURE IN THE CAMPAIGN FROM A PARAMETRIC STATEMENT RATHER THAN A SCAN. It matters because both existing routes stop short of exactly that column: section 120(c)(ii) assumes h does not divide d(j+1) by hypothesis, and section 125(d)'s isosceles law needs a point of Lambda_b minus {0} outside the wall, which at b = 1, d = h/2 is empty.",
+  "provenance": [
+   {
+    "anchor": "**(e) The `b = 1` corner column, closed `[P]`+`[T]` — new.**",
+    "commit": "88a3b01d",
+    "date": "2026-09-11",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F": {
+    "range": "subsets of V",
+    "role": "the flip set"
+   },
+   "T": "O.wall_pair",
+   "a": {
+    "range": "0 .. k-1",
+    "role": "v_2(d)"
+   },
+   "d": {
+    "range": "[1,h)",
+    "role": "the wall separation"
+   },
+   "e_1": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "primitive 2h-th root of unity"
+   }
+  },
+  "verified_how": "Proved in three lines. The column it closes is verified exhaustively at h = 8 (all 64 sections, both layers) and h = 16 (all 2^14 sections, 212 992 interior records, none vanishing), sampled at h = 32 and 64. Harness experiments/ns1003cn_ladder.py."
  },
  "M.wall_pair_escape_stratum": {
   "area": "cyclotomic",

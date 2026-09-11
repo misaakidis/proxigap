@@ -35,6 +35,54 @@
   },
   "verified_how": "symbolic: C_F = (X - x) C_c gives A_F = Y B_c - x A_c and B_F = A_c - x B_c; the 3x3 collinearity determinants of the J-vectors of F\\x vanish identically over Q(x_1..x_5) (sympy); five-point lines observed in the exhaustive collinearity classification at conductors 16 and 32"
  },
+ "M.fold_descent_is_tight": {
+  "area": "coding",
+  "evidence": [
+   {
+    "commit": "db706085",
+    "file": "THE_OCTAVE_CHAIN.md",
+    "kind": "COMPUTATION",
+    "measures": "the minimum actual period over all sets attaining each gap length, against the certified period",
+    "null": "the certificate itself -- a single set below it would show the bound conservative, and the search is exhaustive so none can be missed",
+    "scale": "all 2^n subsets at n = 8 and n = 16; L = 1..7 and 15",
+    "verdict": "the minimum equals the certificate at every attained gap length; 0 sets below it. Probe closed negative"
+   }
+  ],
+  "expr": "NS1002 section 27(b)'s certified period M = 2^{ceil log_2(L+1)} for a gap of length L is ATTAINED, not conservative: for every attained gap length the MINIMUM actual period over all sets with that gap equals the certificate exactly",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Measured exhaustively over ALL 2^n subsets at n = 8 and n = 16, for L = 1..7 and L = 15, with zero sets below the certificate. So the fold descent concedes nothing.",
+  "kind": "IDENTITY",
+  "payoff": "Closes a probe NEGATIVE and thereby fences a suspicion: T1's off-by-one made it look as though arguments phrased on the fold are systematically one octave weak, and that turns out to be SPECIFIC to section 120's energy identity, not a habit of the campaign. So there is no octave to recover by rephrasing the descent.",
+  "provenance": [
+   {
+    "anchor": "(`L = 1,…,7,15`; `0` sets below the certificate). The bound is attained, not conservative. So the",
+    "commit": "db706085",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "L": {
+    "range": "positive integers",
+    "role": "the gap length"
+   },
+   "M": {
+    "range": "powers of 2",
+    "role": "the certified period"
+   },
+   "n": {
+    "range": "8, 16 tested",
+    "role": "the conductor"
+   }
+  },
+  "verified_how": "Exhaustive over all 2^n subsets at n = 8 and n = 16; 0 sets below the certificate at any attained gap length. Scratch run explore192.py, recorded in the note."
+ },
  "M.parity_imbalance_rectangle": {
   "area": "coding",
   "evidence": [

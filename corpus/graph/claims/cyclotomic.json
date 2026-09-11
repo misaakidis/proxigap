@@ -1027,6 +1027,39 @@
   "status": "PROVED",
   "verified_how": "The four mechanisms are each proved. Conductors 16 and 32 close by exhaustion (3 689 536 pairs, 0 vanishings); conductor 64 closes by the theorem plus one exact level-2 solve at (a,b) = (4,4) giving maximum exactly 64, not by enumerating 2^30 sections. The escape characterisation is [T] at k = 5, 6, 7 and rests on the middle-layer maximum law, itself measured. At conductors 128 and 256 the escaping classes have verified finite lower bounds (144, 160 at k = 6) but NO finiteness proof. Harness experiments/ns1003dj_cornerlaw.py (24 s)."
  },
+ "K.cyclotomic.three_quarters_of_every_wall_closes_by_one_formula": {
+  "concepts": [
+   "C.lucas",
+   "C.frobenius",
+   "C.galois_fixed_field",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Reduces the wall-pair problem to an accounting with one open cell type, and closes the first corner column ever closed from a parametric statement rather than a scan. It also corrects an expectation: safety(3) sits in the OPEN row, since 3 is 3 mod 4, so it is not a consequence of anything proved here and was closed separately by the endgame kill. And the open row has no ceiling -- Theorem 41 gives only a strict lower bound there, which is the same second-digit wall as sections 74, 77(g) and 80.",
+  "provenance": [
+   {
+    "anchor": "**What is open.** `(K1)` at corner triples with `j ≡ 3 \\pmod 4` and `j ≥ 7`",
+    "commit": "88a3b01d",
+    "date": "2026-09-11",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "One closed form settles three quarters of every wall's layers, with no branch on the corner, on d, or on the flip pattern, and no census over the 2^{h-2} sections. What is left is one row -- corner triples with j congruent to 3 mod 4 and j at least 7 -- which is 0.000834 percent of interior pairs at h = 2^20 and is EMPTY at h = 8. safety(3) is not an instance of it.",
+  "states": "M.mod4_law",
+  "status": "PROVED",
+  "verified_how": "Exhaustive at h = 8 (all 64 sections) and h = 16 (all 2^14 sections, 212 992 interior records, none vanishing, the mod-4 row exact on every one), sampled at h = 32 and 64. Harness experiments/ns1003cn_ladder.py. The accounting: j even by Lucas; j = 1 mod 4 by this law, corner column included; j = 3 mod 4 off-corner by section 120(c)(ii); j = 3 by O026 section 79(c). Open: 9 175 038 of 1 099 507 433 475 interior pairs at h = 2^20."
+ },
  "K.cyclotomic.two_powers_only": {
   "concepts": [
    "C.total_ramification"
@@ -1239,5 +1272,36 @@
   "states": "M.corner_max_is_level1_filtration_distance",
   "status": "MEASURED",
   "verified_how": "Every value verified by direct evaluation of a witness section. The two-parameter failures: k=5 (4,3) 48 vs 49; k=6 (4,3) 80 vs 81, (4,4) 112 vs 104, (5,3) 96 vs 80, (5,4) 128 vs 104. The bounded-weight failures: h=32 d=8 j=15 pair {1,3} gives 56 over 50; h=64 d=16 j=31 deep sections reach 144 over 106. Harnesses experiments/ns1003dj_cornerlaw.py and ns1003dh_moments.py."
+ },
+ "K.method.the_corpus_sweep_surfaced_the_engine": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.naming_guard",
+   "C.adversarial_judging"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "The concrete answer to whether indexing what is already known pays: it produced a result, not just a retrieval. Theorem 41's three hypotheses are the wall-pair shape VERBATIM -- size u/2 - 2 = h - 2 = |T|, h - 2 even, non-lift -- so the match was exact and had simply never been seen, which is the duplication failure running the other way round.",
+  "provenance": [
+   {
+    "anchor": "2026-08-30) — surfaced by the corpus sweep, cited by no lane before. Its content is the parity",
+    "commit": "88a3b01d",
+    "date": "2026-09-11",
+    "file": "notes/HANDOFF_NS1003_20260907.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The mod-4 law's engine is ORCH's Theorem 41, banked on 2026-08-30 and cited by no NS or O026 section until now -- the corpus sweep that closed gap backfill 3 is what surfaced it. A systematisation pass, run to index what was already known, put a two-week-old theorem in front of the lane that needed it, and it closed three quarters of every wall.",
+  "states": "M.mod4_law",
+  "status": "PROVED",
+  "verified_how": "Stated at source in the note and in the handoff: \"banked there and cited by no NS or O026 section until now; the corpus sweep that closed gap backfill 3 is what surfaced it\". The theorem is notes/ORCH_the_valuation_ladder.md Theorem 41, dated 2026-08-30; the law it drives is verified exhaustively at h = 8 and 16 and sampled at 32 and 64 in experiments/ns1003cn_ladder.py."
  }
 }

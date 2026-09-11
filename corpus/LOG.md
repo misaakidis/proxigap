@@ -4560,3 +4560,75 @@ Also `M.half_circle_partial_sum_law`: `D = 0, 1, 2^{e+2}−5` by `e = v₂((j+1)
 statement mentions neither wall, section, corner nor conductor.
 
 `--lint`: 0 problems. `{claims 375→377, formulas 603→608, questions 22→23}`.
+
+## Batch 77 — the mod-4 law, and the corpus surfacing its own engine
+
+**Span** `88a3b01d` → `db706085` (4 commits, 4 substantive notes).
+Cursor `7bb63e0d` → `88a3b01d`; **60/60 processed, 0 remaining. The gap is closed.**
+
+**The run's foundation, met last.** `M.mod4_law` (§126): for every `h`, every wall, every section
+and every layer, `v(e_j(T)) = 0` for `j` even, `= 2^a` for `j ≡ 1 (mod 4)`, `> 2^a` for
+`j ≡ 3 (mod 4)`. One formula, three residues — **no corner branch, no `d`-cases, no census over
+the `2^{h−2}` sections**. Three quarters of every wall's layers get an explicit finite valuation
+with the uniform ceiling `2^a ≤ h/2`.
+
+**And the corpus is cited as its cause.** The engine is ORCH's **Theorem 41**, banked
+2026-08-30 and *"cited by no NS or O026 section until now; the corpus sweep that closed gap
+backfill 3 is what surfaced it."* Its three hypotheses are the wall-pair shape **verbatim**. The
+content is *the parity of a count of Galois conjugates*: odd power sums are one Galois orbit at
+`v(e_1)`, even ones sit in the index-2 subring and are deeper, so Newton's `(j+1)/2` surviving
+terms decide — and `(j+1)/2` is odd exactly when `j ≡ 1 (mod 4)`. Banked as
+`K.method.the_corpus_sweep_surfaced_the_engine`: the systematisation produced a **result**, not
+just a retrieval.
+
+`M.v_e1_is_two_to_the_a` closes the corner column `d = h/2`, `j ≡ 1 (mod 4)` — **the first corner
+closure in the campaign from a parametric statement rather than a scan** — precisely because both
+existing routes are silent there: §120(c)(ii) excludes it by hypothesis and §125(d)'s isosceles
+law has an empty exterior at `b = 1, d = h/2`. And `safety(3)` is **not** an instance: `3 ≡ 3
+(mod 4)` puts it in the open row.
+
+`M.fold_descent_is_tight` closes a probe **negative**: NS1002 §27(b)'s certified period is
+attained at every gap length over all `2^n` subsets at `n = 8, 16`, so the descent concedes
+nothing and T1's off-by-one is specific to §120's energy identity, not a habit.
+
+---
+
+### Gap backfill 4, closed — batches 70–77, 60 commits
+
+`{claims 355, formulas 553, objects 44, closed 58, questions 20}` → `{claims 379, formulas 611,
+objects 44, closed 65, questions 23}`. **0 problems at every one of the 8 batch bounds.**
+
+**What the backwards order bought**, with the node that records each:
+
+1. `M.tie_free_coordinates` — banked **PROVED, LIVE** on 2026-09-08 as *"with NO ties"*. Its own
+   `holds_when` confines the argument to `i ∈ [0,h)`; the tie sits at `i = 10`, `i' = 42 = 10+h`.
+   **Superseded** by `M.parity_dichotomy`. Forwards, the run would have re-banked it as `(U)` and
+   the three-day-old node would still be live.
+2. `M.assignment_lemma` — the parity rule's earliest in-run form, *"every case ever proved is
+   `μ = 1`; every open case is `μ` even"*. With the singles parity, the merge rule and the proved
+   dichotomy: **one fact in four coordinate systems, none citing another.** Read backwards, the
+   proof came first and its origin last, which is how they were seen to be one.
+3. `K.method.the_search_under_reported_and_delayed_the_refutation` — the `(K1⁺⁺)` flag was raised
+   two commits *before* the refutation and could not conclude, because a hill climb returned `148`
+   **below that cell's own ground of `154`**.
+4. `K.coding.the_live_risk_is_that_safety_at_8193_may_be_false` — the correction that the general
+   line **is** owned, read before the audit it corrects; what is exposed is the margin, running
+   `2.78 → 2.45 → 2.34` bits.
+5. `K.coding.crystalline_binding_is_an_efficiency_question` — binding at the ramified place
+   already holds unconditionally at `≈3log₂h` digits, so the two-digit residue is efficiency, not
+   security.
+
+**Seven closures**, each with a witness or a proof: `(U)`/tie-freeness, `v ≤ i_0`, the Lloyd-style
+deduction, the `(K1⁺⁺)` ceiling, the two-parameter corner-max law, bounded flip weight, and
+**`(TOE)` itself** — a named campaign hypothesis, refuted by proof with `13/13` exhibited
+counterexamples.
+
+**Two contradictions recorded, not resolved** — the corner diagonal clause and the answer-point
+margin — both with the question that would settle them and both in `open_contradictions`.
+
+**And one row the other way.** `K.method.the_corpus_sweep_surfaced_the_engine`: gap backfill 3
+put a two-week-old theorem in front of the lane that needed it, and it closed three quarters of
+every wall. That is the first time the systematisation is cited, at source, as the cause of a
+mathematical result.
+
+`STATE.json` → `mode: incremental`, watermark `a1d49811`.
