@@ -2107,6 +2107,74 @@ one window per depth.
 
 **The prize is not proved.**
 
+### THE ONE-POINT OBJECT — and the law it is the degenerate case of `[P]`+`[T]` (new, 2026-09-11)
+
+Harness `experiments/ns1003dm_onepoint.py` (1.1 s), P1–P6 PASS.
+
+Recursing on the one-point object turns out to answer a bigger question than it asks.
+
+#### The general ground law: `q_n` is `h_n` of the **removed** roots
+
+For any removal set `R`, `V = [0,h)\setminus R`, the fold gives
+`Q_R(Y) = (1-Y^h)/\prod_{w\in R}(1-ζ_h^wY)`, and since
+`1/\prod(1-x_iY) = \sum_n h_n(x)Y^n`, for every `n \le h-|R|`
+
+$$\boxed{\;q_n \;=\; h_n\bigl(ζ_h^{\,w} : w\in R\bigr)\;}$$
+
+the **complete homogeneous symmetric function of the removed roots**. That is the entire ground, for
+every family at once, and it grades the whole problem by `|R|` alone:
+
+| `\|R\|` | `q_n` | corner |
+|---|---|---|
+| `0` | `[n=0]` | full circle, trivial |
+| `1` | `x^n` — **a unit, never zero** | **none at all** |
+| `2` | `(x^{n+1}-y^{n+1})/(x-y)` | zero iff `(x/y)^{n+1}=1` — the wall pair's full rotation |
+| `\ge 3` | `s_{(n)}(x,\dots)` | a Schur vanishing condition |
+
+P1 checks it at `|R| = 1,2,3`; P4 recovers the wall pair's rotation condition as the `|R|=2` row.
+
+#### The one-point theorem, in three lines
+
+With `|R| = 1` the ground `q_j = ζ_h^{wj}` is a **unit** at every layer, so `v(q_j) = 0 < h = v(2)`
+and the fold's no-cancellation argument applies at *every* layer:
+
+$$v\bigl(e_j(T)\bigr) \;=\; 0 \qquad\text{for every section and every layer.}$$
+
+**The one-point family is completely free** — every coefficient is a unit, so it can never vanish,
+and there is no corner, no ladder, and nothing to certify. P3: `11\,776` cells, exhaustive at `h=8`.
+
+#### What that does to the open stratum
+
+The antipodal wall `d = h/2` has no orphans, and its merged even part `E = \prod_c(1+u_cY)` is
+**exactly a one-point object** (class set `[0,h/2)\setminus\{h/4\}`). So **all of `E`'s coefficients
+are units and carry no depth at all** (P6). The depth sits entirely in the leave-one-out factors
+`E_c = E/(1+u_cY)` — and removing one more class from a one-point object gives a **wall pair** again,
+with separation exactly `c` (P5). So the tower alternates
+
+$$\text{wall pair} \xrightarrow{\ \text{antipodal merge}\ } \text{one-point}
+ \xrightarrow{\ \text{leave one out}\ } \text{wall pair},$$
+
+and the one-merge expansion of the antipodal wall acquires a **fully explicit valuation multiset**:
+
+$$v\bigl(\delta_c\,E_{c,(j-1)/2}\bigr) \;=\; \frac h2 \;+\; 2^{\,v_2(c)+1}\bigl(2^{\,b-1}-1\bigr),
+\qquad b = v_2(j+1),$$
+
+whenever `v_2(c)+b<k` (off the corner one conductor down), with `h/2^{r+2}` terms at each
+`r = v_2(c)`. The `h/2` is the merge; everything else is the wall-pair law one level down. P6:
+`552` cells.
+
+**Why `b=1` terminates, in one line.** At `b=1` the exponent `2^{b-1}-1 = 0`, so *every* term sits at
+exactly `h/2` — and there are `h/2-1` of them, an **odd** number, so the sum is a unit times
+`\mathfrak p^{h/2}` and `v(e_j) = h/2` exactly. For `b\ge2` the minimal group has `h/4` terms, an
+**even** number, so it cancels and the ladder continues. The whole dichotomy at the antipodal wall is
+a parity count of terms.
+
+**Fence.** P1–P6 proved and verified. This explains the antipodal wall's structure completely and
+reduces its ladder to an explicit multiset with explicit multiplicities; it does **not** evaluate the
+cancellation among the `h/4` equal-valuation terms when `b\ge2`, which is the open stratum.
+
+**The prize is not proved.**
+
 ### THE MERGE TREE — the wall is a full rotation, and every constant is a leaf count `[P]`+`[T]` (new, 2026-09-11)
 
 Harness `experiments/ns1003dl_merge.py` (1.4 s), W1–W2 and L1–L8 PASS. Two questions, both yes.
