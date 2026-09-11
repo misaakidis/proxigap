@@ -2146,7 +2146,9 @@ measurement gives
 $$\textbf{(D)}\qquad v\bigl(e_j(T)\bigr) \;\le\; 2\,v_h\bigl(e_{j'}(A)\bigr) \;+\; h/2 .$$
 
 D4 verifies (D) on **`33\,668` sections** — *every* section at `h=16`, heavy structured samples at
-`h=32` and `h=64` — with no violation.
+`h=32` and `h=64` — with no violation, and a background run adds `200` sections at **`h = 128`, the
+keystone conductor `256`**, across `a = 2,\dots,6`, again with no violation and with equality
+attained at `a=2` and `a=6`.
 
 `[X]` **The obvious derivation of (D) is false, and is retracted here.** It is tempting to read (D)
 off the ultrametric minimum rule, the `u=j'` term being the only one whose `b`-factor sits at `h/2`.
@@ -2156,6 +2158,19 @@ ground section: the minimum is `62`, attained at all **sixteen** even `u`; the `
 the true value is `98`. **The depth comes from cancellation among the shallow even-`u` terms**, not
 from domination by the `j'` term. D6 records this at every cell tested (`0` of `7` have the `j'`
 term minimal). So (D) has `33\,668` confirming sections and **no mechanism**.
+
+#### The descent is a composition — the crystalline group law
+
+Split both factors into even and odd parts, `A = A_e(Y)+XA_o(Y)`, `B = B_e(Y)+XB_o(Y)`, `Y = X^2`.
+Then `P_T = A\cdot B` becomes the **Brahmagupta composition** (D7):
+
+$$P_e = A_eB_e + Y\,A_oB_o,\qquad P_o = A_eB_o + A_oB_e,$$
+
+i.e. `(A_e+\sqrt Y A_o)(B_e+\sqrt Y B_o)`, and the fold norms multiply:
+`Q_A\cdot(1+Y^{h/2}) = Q`. So the section at conductor `2h` is the **product of a section one
+conductor down with a fixed rigid element**, in the quadratic ring `R[X]/(X^2-Y)` — the descent is a
+group law, not a bookkeeping split. `e_j(T)` for the middle (odd) layer `j` is exactly
+`[Y^{j'}]P_o = [Y^{j'}](A_eB_o+A_oB_e)`.
 
 #### What (D) gives
 

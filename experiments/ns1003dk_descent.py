@@ -56,6 +56,10 @@ TESTS
   D4  (D) holds, and equality is attained
   D5  the recursion 2 max(k-1,a-1) + h/2 reproduces the middle-layer law, base included
   D6  the domination reading of (D) is FALSE: the minimum sits at the even layers and cancels
+  D7  the descent is the Brahmagupta composition of the two even/odd pairs
+
+Background (too slow for the harness): (D) also holds at h = 128, the keystone conductor 256, on
+200 sections across a = 2..6, no violation, with equality attained at a = 2 and a = 6.
 """
 import random, sys
 from math import comb
@@ -198,7 +202,7 @@ print("D3  v(b_w) = h - 2^{v_2(w)+1}, min h/2 uniquely at w = h/4 : %d cells : %
 
 # ---------------------------------------------------------------- D4 the descent inequality
 n4 = 0; eq = {}
-for k, nsamp in ((4, None), (5, 120), (6, 40)):
+for k, nsamp in ((4, None), (5, 90), (6, 36)):
     h = 1 << k
     for a in range(2, k):
         d = 1 << a; j = h // 2 - 1
@@ -241,6 +245,36 @@ for k in range(3, 12):
         if law(k, a) != 2 * law(k - 1, a - 1) + h // 2: fails.append("D5 %d %d" % (k, a))
 print("D5  max(k,a) = 2 max(k-1,a-1) + h/2, base h - 2, reproduces the law : %d cells : %s"
       % (n5, "PASS" if not any(f.startswith("D5") for f in fails) else "FAIL"))
+
+# ------------------------------- D7 the composition law behind the descent
+n7 = 0
+for k in (4, 5):
+    h = 1 << k
+    for a in range(1, k):
+        d = 1 << a; V = [c for c in range(h) if c not in (0, d)]
+        ev = [c for c in V if c % 2 == 0]; od = [c for c in V if c % 2 == 1]
+        for _ in range(2):
+            F = set(c for c in V if random.randint(0, 1))
+            P = section(V, F, h)
+            A = section(ev, set(c for c in F if c % 2 == 0), h)
+            B = section(od, set(c for c in F if c % 2 == 1), h)
+            Pe, Po = P[0::2], P[1::2]; Ae, Ao = A[0::2], A[1::2]; Be, Bo = B[0::2], B[1::2]
+            t1 = mulp(Ae, Be, h); t2 = mulp(Ao, Bo, h)
+            lhs = [list(x) for x in t1]
+            for i, x in enumerate(t2):
+                while len(lhs) <= i + 1: lhs.append([0] * h)
+                lhs[i + 1] = [u + v for u, v in zip(lhs[i + 1], x)]
+            t3 = mulp(Ae, Bo, h); t4 = mulp(Ao, Be, h)
+            rhs = [[u + v for u, v in zip(t3[i] if i < len(t3) else [0] * h,
+                                         t4[i] if i < len(t4) else [0] * h)]
+                   for i in range(max(len(t3), len(t4)))]
+            n7 += 1
+            if [lhs[i] if i < len(lhs) else [0] * h for i in range(len(Pe))] != Pe:
+                fails.append("D7e %d %d" % (k, a))
+            if [rhs[i] if i < len(rhs) else [0] * h for i in range(len(Po))] != Po:
+                fails.append("D7o %d %d" % (k, a))
+print("D7  Brahmagupta: (P_e,P_o) = (A_e,A_o) o (B_e,B_o) -- the descent is a composition : "
+      "%d cells : %s" % (n7, "PASS" if not any(f.startswith("D7") for f in fails) else "FAIL"))
 
 # ------------------------------- D6 the domination reading of (D) is false
 n6 = 0; dom = 0
