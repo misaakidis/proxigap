@@ -131,6 +131,32 @@ descent concedes nothing, and the suspicion T1 generated — that arguments phra
 systematically one octave weak — is **specific to §120's energy identity, not a habit of the
 campaign**. Probe closed negative (`explore192.py`).
 
+**2026-09-11 · Finding 4 — S2 is owned, and the answer point itself is the live risk `[M]`+`[D]`.**
+Correcting my own Finding 1's extrapolation: the 2026-09-08 audit was auditing `THE_PROOF` and
+`THE_COMPLETE_CHAIN`, and was right that *those* are scoped to cyclotomic lines. But the O026 lane
+had already moved to **general pencils** at §123 (2026-09-06), where it retracts the coordinate-line
+margin `[X]` — "this is the `x^k` coordinate line; free-row pencils reach `C(128,62)`" — and carries
+the census-bearing free-row pencils through §§124–125, 136–146 to one field statement at conductor
+`256`, `(IB′)` (§145). So the general line is owned. **What is exposed instead is quantitative, and
+it is worse.** At the answer point `a^* = 8193` the extremal census is a multiple of
+`C(128,62) = 2^{124.082}` against the budget `ε^*|𝔽| = 2^{126.857}`, and every round of analysis has
+found more families:
+
+| round | extremal census | margin |
+|---|---|---|
+| §123 | `1.00·C(128,62) = 2^{124.08}` | `+2.78` bits |
+| §146 (quadratic pencils) | `1.25·C = 2^{124.40}` | `+2.45` bits |
+| §§162–164 (five-set identity) | `1.35·C = 2^{124.52}` | `+2.34` bits |
+| *if the `π`-pencil's `0.94·C` is disjoint* | `2.29·C = 2^{125.28}` | `+1.58` bits |
+| **safety at 8193 is FALSE at** | `6.84·C = 2^{126.857}` | `0` |
+
+Reproduced independently; my arithmetic matches the scoreboard's to rounding. **The binding risk is
+not that safety at `8193` is unprovable — it is that safety at `8193` may be false.** There is
+precedent: §115 already moved the answer point once, from `a^* = 4097` to `8193`, when the two-term
+lines were found to pierce. The trajectory `1.00 → 1.25 → 1.35`, with a second family at `0.94`
+whose disjointness is exactly the open "distinctness" question, is the live front. A factor of `6.84`
+kills it.
+
 ---
 
 ## 3. Direction — reassessed after T1
@@ -214,7 +240,7 @@ repository's chains evaluate it only on one class. Splitting by line type:
 | S1c | *quantitative base*: `(TOE)`, Toeplitz-minor non-vanishing for `q < |S|` (unrestricted form refuted) | **open** |
 | S1d | *defect count*: `defect + gap ≤ period − 1`, sharp | `[P]` NS1003 §30 |
 | S1e | *modular residue* `(O2𝔭)`: per-line record-window equidistribution mod `p` | **open** |
-| **S2** | **general lines.** Piercing is a codim-`(a−1)` **linear section** of the locator variety (B129(iii)), *not* a coordinate window. The bridge is B129(b)'s extremality clause — **retracted on measurement** (B130, verified at source: `(16,4,4)` count `9 >` the spread-`4` count; `(32,25,3)` count `65`). Surviving options: **(A)** extremality with `a/n → 0` + Lucas alignment as explicit hypotheses, or **(B)** a **section-free** uniform bound | **open, and unowned.** THE_PROOF's own open item 3 calls (B) "the right target" |
+| **S2** | **general lines.** Piercing is a codim-`(a−1)` **linear section** of the locator variety (B129(iii)), *not* a coordinate window. `THE_PROOF`/`THE_COMPLETE_CHAIN` do not cover this (Finding 1); their bridge, B129(b)'s extremality clause, is **retracted on measurement** (B130, verified at source: `(16,4,4)` count `9 >` the spread-`4` count; `(32,25,3)` count `65`). **But it is owned — by the O026 pencil line** (Finding 4): §123 treats the prize's pairs as *pencils*, retracts the coordinate-line margin `[X]`, and §§124–125, 136–146, 162–164 carry the census-bearing **free-row pencils** to one field statement at conductor 256, **(IB′)** (§145) | **open, owned, and quantitative** — see Finding 4 |
 | **S3** | the named prime: `(K2)`/`(O3)` cleanness. Closed form `1 + \#\mathrm{TIV} = (3^L + 2L\,\mathrm{Tr}(u_0))/p` (O026 §113); weight `≤ 15` certified by Minkowski; the rest is exact enumeration at `≈ 2^{84}` nodes | finite and decided, out of reach |
 | **S4** | bookkeeping: propagation (NS1001 §14(b),(e)) **untouched**; `s' ≠ 1` (FB3, first branch); `(O5)` the menu; `(O6)` interleaving — the List Challenge otherwise follows MCA (`[P]`, R536) | open |
 
