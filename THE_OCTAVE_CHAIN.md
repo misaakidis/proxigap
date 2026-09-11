@@ -332,6 +332,41 @@ it gives `(TOE)` — which is row **S1c** of §4's chain, one open input of six.
 `(K1)` (S1b), `(O2𝔭)` (S1e), the pencil census (S2), the named prime (S3), or the bookkeeping (S4).
 **It is not a proof of the prize and must not be reported as one.**
 
+### L9 — the Vandermonde is section-free `[P]`+`[T]`, and the §77 bialternant route is **not viable** `[X]`
+
+*Attempted at the user's request: prove `(TOE⁺)` with §96's wall-function machinery. **It did not
+work.** What the attempt produced is one lemma and one quantitative reason the route fails.*
+
+**The route.** §96(a) makes every record a Newton divided difference of one polynomial `G_m`;
+§77 identifies the Toeplitz minor as a rectangular Schur function `s_λ(ζ^S)`. The bialternant
+formula `s_λ = a_{λ+δ}/a_δ` then gives
+$$v(\det) \;=\; v(a_{λ+δ}) \;−\; v(a_δ),\qquad a_δ = \prod_{i<j}(s_i−s_j).$$
+
+**L9, the lemma `[P]`.** For any section `s_c = ε_cζ^c` of a wall pair,
+$$v(s_i − s_j) \;=\; 2^{v_2(c_i−c_j)}\qquad\text{independently of the signs.}$$
+*Proof.* Equal signs give `ε(ζ^{c_i}−ζ^{c_j})`. Opposite signs give `ε(ζ^{c_i}−ζ^{c_j+h})`, and
+`v_2(c_i−c_j−h) = v_2(c_i−c_j)` because `0 < |c_i−c_j| < h` forces `v_2(c_i−c_j) < k = v_2(h)`.
+Either way `v = 2^{v_2(c_i−c_j)}`. ∎ Exact on `44\,865` pairs at `h = 8, 16, 32`.
+
+Summing, with `S(n) = Σ_{i≤n}2^{v_2i}` and `Σ_{m<h}(h−m)2^{v_2m} = kh^2/4`:
+$$\boxed{\;v(a_δ) \;=\; \frac{k\,h\,(h−4)}{4} \;+\; 2^{v_2d}\;}$$
+exact for **every** wall at `h = 8,…,512`. **The Vandermonde — the bulk of the valuation — is
+section-free**, and all section dependence of the minor sits in `a_{λ+δ}` alone.
+
+**Why the route then fails `[X]`.** `v(a_δ) ∼ kh^2/4`, while the target is `3h/2`. So proving
+`(TOE⁺)` this way requires bounding `v(a_{λ+δ})` to **relative precision `6/(k(h−4))`**:
+
+| `h` | `v(a_δ)` | target `3h/2` | relative precision needed |
+|---|---|---|---|
+| `32` | `1\,120` | `48` | `4.3\%` |
+| `128` | `27\,776` | `192` | `0.69\%` |
+| `512` | `585\,216` | `768` | `0.13\%` |
+| `1024` | `2\,611\,200` | `1\,536` | `0.059\%` |
+
+The bialternant is structurally correct and numerically hopeless: it asks for an `O(h)` residue of
+an `O(kh^2)` quantity, with the precision demand *shrinking* as `h` grows. **This route is closed.**
+Recorded so it is not retried.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -511,6 +546,16 @@ is `3h/2 − 2^a`. Four appearances of one and a half octaves.
 falsifying safety there needs `6.84·C(128,62)`; the known families give `1.35`, and π-pencil
 disjointness would give `2.29`. That is a factor of three of headroom — a trend worth watching, not
 an imminent falsification. The earlier phrasing overstated it.
+
+**2026-09-11 · Finding 14 — `(TOE⁺)` attempted via §96, NOT proved; the bialternant route closed
+`[P]`+`[X]`.** §1's L9. Asked to prove `(TOE⁺)` with the wall-function machinery, I took §96(a)'s
+divided-difference identity together with §77's Schur identification and the bialternant
+`s_λ = a_{λ+δ}/a_δ`. The attempt produced a genuine lemma — `v(s_i−s_j) = 2^{v_2(c_i−c_j)}`
+regardless of the signs, hence `v(a_δ) = kh(h−4)/4 + 2^{v_2d}`, **section-free**, exact for every
+wall to `h = 512` — which isolates all section dependence of a Toeplitz minor into `a_{λ+δ}`. But
+it also kills the route: `v(a_δ) ∼ kh^2/4` against a target of `3h/2`, so the bialternant needs
+relative precision `6/(k(h−4))`, which *shrinks* with `h` (`0.059\%` at `h = 1024`). Structurally
+correct, numerically hopeless. `(TOE⁺)` remains `[M]`.
 
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with
