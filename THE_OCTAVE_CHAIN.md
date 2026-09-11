@@ -2107,6 +2107,71 @@ one window per depth.
 
 **The prize is not proved.**
 
+### THE MERGE TREE — the wall is a full rotation, and every constant is a leaf count `[P]`+`[T]` (new, 2026-09-11)
+
+Harness `experiments/ns1003dl_merge.py` (1.4 s), W1–W2 and L1–L8 PASS. Two questions, both yes.
+
+#### (W) The wall **is** a full rotation on the cycle
+
+With `η = ζ_h^d`, the ground coefficient `q_j = 1+η+\cdots+η^j` is the **partial sum along the walk**
+`0, d, 2d, \dots, jd` in `ℤ/h`. One complete rotation visits every element of `\langle d\rangle =
+\langle 2^a\rangle` exactly once, so it contributes a full set of `s`-th roots of unity
+(`s = h/2^a = \mathrm{ord}(η)`) and **sums to zero**. Therefore
+
+$$q_j = 0 \iff h \mid d(j+1) \iff \text{the walk closes into whole rotations} \iff a+b\ge k,$$
+
+and `q_n` depends only on `n \bmod s`: the fold sees **only the incomplete last arc**. W1: `1235`
+cells. "The corner", "`q_j=0`" and "the walk closes" are three names for one thing.
+
+#### (M) Building from a merge of two leaves explains every constant
+
+**The fold is born at a leaf.** For one leaf, `(1+sX)(1-sX) = 1-ζ^{2c}X^2` because `ε^2=1` — the
+sign dies at a single merge with its own reflection (L1). The fold is a **norm**, hence
+multiplicative, hence it holds at **every node of every merge tree** (L2, checked on random trees).
+There is no induction hypothesis beyond "leaves merge". That is the entire content of
+`P_T(X)P_T(-X)=Q(X^2)`.
+
+**`v(2) = h` is a leaf count.** `2 = \prod_{c\ \mathrm{odd}}(1-ζ^c)` over the `h` primitive `2h`-th
+roots, each factor of valuation `1` (L8). So the octave is the **degree of the field = the number of
+leaves in the full tree**. It was never a parameter.
+
+**`h/2` is one antipodal merge.** Merging leaves `c` and `c+h/2` gives `1+\delta X+uX^2` with
+`\delta = ε_cζ^c(1\pm ζ^{h/2})`, and `v(1-ζ^{h/2}) = v(1+ζ^{h/2}) = 2^{k-1}`, so `v(\delta) = h/2`
+for **all four sign choices** (L3). Section-independent, by the merge alone.
+
+**`2^a` is the two orphan leaves.** `V = [0,h)\setminus\{0,d\}` loses one leaf from the pair
+`\{0,h/2\}` and one from the pair containing `d`, leaving the orphans `ζ^{h/2}` and `ζ^{d+h/2}`,
+whose sum has `v = 2^a` for all signs (L4). When `d = h/2` both removals fall in the **same** pair
+and there are **no orphans at all** — which is exactly why the antipodal wall is the clean case.
+
+**The tower.** After merging, the quadratic factors are `u_p = \pm ζ_h^{\,c+h/4}`: the **same wall
+pair one conductor down**, with `d' = d \bmod h/2` and `v_2(d') = a`. So `a` is *preserved*, `k`
+drops by one, and the tower has height `k-1-a`, ending at the orphan-free antipodal wall (L5).
+
+**T1's constant is a sum of level payments.** Each level pays its orphan sum, and valuations double
+going up one conductor, so
+
+$$2^a(2^b-1) \;=\; 2^a + 2^{a+1} + \cdots + 2^{a+b-1},$$
+
+one term per level (L7, and the `b=1` and `b=2` rows checked against every sampled section). And
+
+$$a+b<k \iff b \le k-1-a:\qquad \textbf{the corner is exactly running out of levels.}$$
+
+#### The two pictures are one
+
+> **The walk closes into full rotations** `\iff` **`b` exceeds the tower height.**
+
+That is the whole dichotomy, with no constants left unexplained: `h` counts leaves, `h/2` is one
+merge, `2^a` is the orphan pair, and `b` counts how many levels the layer can pay for.
+
+**What it does not do.** It does not touch the corner itself. Once `b` exceeds the height there are
+no more level payments, the section stops being invisible, and the open stratum begins. The merge
+tree explains *why* the corner is where it is; it does not evaluate it.
+
+**Fence.** W1, W2, L1–L8 proved and verified. The corner remains open exactly as before.
+
+**The prize is not proved.**
+
 ### THE CRYSTALLINE DESCENT — one conductor per step, half an octave per step `[P]`+`[M]`+`[T]` (new, 2026-09-11)
 
 Harness `experiments/ns1003dk_descent.py` (49 s), D1–D5 PASS. **This is the inductive mechanism the
