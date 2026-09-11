@@ -106,6 +106,38 @@ cancellation of `(j+1)/2` terms at `u^{h−1}`, i.e. the campaign's standing wal
 hypothesis fails. Beyond that the flips genuinely compete with the ground — §111's kernel is where
 the depth-`1` and depth-`2` sections live — and no refinement of "the ground dominates" can work.
 
+### L2′ — the half-circle ruler, derived; and the `b = 2` ground reduced `[P]`+`[T]`
+
+From §91(b)'s `q`-Legendre valuation `v(p_t) = S(h) − S(t) − S(h−t)`, `S(n) = Σ_{i≤n}2^{v₂i}`, the
+identity `S(h−t) = S(h) − h − S(t−1)` (for `0 < t < h`, because `v₂(h−r) = v₂(r)` for `0 < r < h`)
+collapses it to
+$$v(p_t) \;=\; h + S(t−1) − S(t) \;=\; h − 2^{v₂ t},$$
+which is §125(b)'s transversal rigidity re-derived from the `q`-binomial side — an independent
+cross-check of both. Verified for every `t ∈ [1,h)` at `h = 8…64`.
+
+Now take the antipodal wall. `E_{V_{h/2}} = P_h/((1+X)(1+iX))` with `i = ζ^{h/2}`, and
+`1/((1+X)(1+iX)) = Σ_m(−1)^mh_m(1,i)X^m` with `h_m(1,i) = (1−i^{m+1})/(1−i)` cycling
+`1,\,1+i,\,i,\,0`. So `e_j(V_{h/2}) = Σ_{m≤j}(−1)^mh_m(1,i)\,p_{j−m}`, and for `j ≡ 3 \pmod 4`:
+
+| `m \bmod 4` | `h_m(1,i)` | `j−m` | valuation |
+|---|---|---|---|
+| `0` | `1` | odd | `h−1` |
+| `2` | `i` | odd | `h−1` |
+| `1` | `1+i` | `≡ 2 \bmod 4` | `3h/2 − 2` |
+| `3` | `0` | — | — |
+
+The even-`m` terms are `(j+1)/2` in number — **even**, so they cancel at `h−1` — and since
+`v(i−1) = h/2 ≥ 2`, every `h_m ≡ 1 \pmod{𝔭^2}`. Hence
+
+> **`v(e_j(V_{h/2})) = h−1 + v\big(Σ_{t \text{ odd},\, t ≤ j} p_t\big) − (h−1)`**, i.e. the `b = 2`
+> ground law "`= h`" is exactly `v\big(Σ_{t \text{ odd} ≤ j} p_t\big) = h`.
+
+Verified at `h = 8…64` on every layer `j ≡ 3 \pmod 8`. **This is progress on the `[M]`:** the open
+statement no longer mentions the wall, the section, or the corner. It is one fact about the
+half-circle alone — *the odd half-circle records, summed up to any cutoff, land exactly one digit
+below each of them.* Each `p_t` (`t` odd) sits at `h−1`; an even number of them cancel the leading
+digit; the claim is that they never cancel the next one.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -205,6 +237,14 @@ triples at `h = 8, 16, 32` with sections exhaustive at `h = 8, 16` (`t = 1`), an
 consequence T1′ is aimed exactly at the open row `j ≡ 3 \pmod 4`, and closes the stratum
 `d = h/2`, `j ≡ 3 \pmod 8` **conditional on** `v(\text{ground}) = h` there, which I re-measured to
 `h = 256` but which remains `[M]` (§114), its proof being the standing second-digit wall.
+
+**2026-09-11 · Finding 7 — T1′ reaches exactly one stratum, and the `[M]` it rests on is now
+wall-free `[T]`+`[P]`.** Scanned the whole deep region `a+b ≥ k+1` for `v(\text{ground})`
+(grounds only, cheap): every deep stratum lies in `j ≡ 3 \pmod 4` (which is C1 restated), and
+`v(\text{ground}) ≤ h` happens **only** at `b = 2`. So T1′'s reach is one stratum, measured rather
+than hoped. Its conditional input then reduced, in §1's L2′, to a statement about the half-circle
+alone. Two by-products: `v(p_t) = h − 2^{v₂t}` derived from the `q`-Legendre formula (independent
+re-derivation of §125(b)), and the term table above.
 
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with

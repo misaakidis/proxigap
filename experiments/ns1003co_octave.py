@@ -226,6 +226,40 @@ print("    v(ground) = h exactly, h = 8..64 here and to h = 256 in explore194.py
 print("    layer j = 3 mod 8 -- re-measured, not relayed from section 114.")
 print("    With T1' every section of that stratum sits at h; conditional on the [M] ground value.")
 
+# ------------------- L2', the half-circle ruler and the b=2 reduction
+print("L2' v(p_t) = h - 2^{v2 t} for the half circle, derived from q-Legendre")
+
+
+def Ssum(n):
+    return sum(1 << v2(i) for i in range(1, n + 1))
+
+
+for k in (3, 4, 5, 6):
+    h = 1 << k
+    P = recpoly(list(range(h)), h)
+    for t in range(1, h):
+        assert Ssum(h) - Ssum(t) - Ssum(h - t) == h - (1 << v2(t))     # the collapse
+        assert val(P[t], h) == h - (1 << v2(t))                        # and it is the truth
+print("    exact for every t in [1,h) at h = 8..64; this re-derives section 125(b)'s")
+print("    transversal rigidity from the q-binomial side.")
+
+print("L2' the b = 2 ground law is now a statement about the HALF CIRCLE alone:")
+for k in (3, 4, 5, 6):
+    h = 1 << k
+    d = h >> 1
+    P = recpoly(list(range(h)), h)
+    G = recpoly([c for c in range(h) if c not in (0, d)], h)
+    for j in range(1, h - 2):
+        if v2(j + 1) != 2:
+            continue
+        acc = [0] * h
+        for t in range(1, j + 1, 2):
+            acc = add(acc, P[t])
+        assert val(acc, h) == h and val(G[j], h) == h, (h, j)
+print("    v(sum_{t odd <= j} p_t) = h  <=>  v(e_j(V_{h/2})) = h, at h = 8..64, every j = 3 mod 8.")
+print("    Each p_t (t odd) sits at h-1; an even number of them cancel the leading digit;")
+print("    the open claim is that they never cancel the next one.  No wall, no section.")
+
 # --------------------------------------- the dividing line, stated two ways
 print("the true corner is 2h | d(j+1), not h | d(j+1)")
 for k in (3, 4, 5, 10, 20):
