@@ -23,13 +23,22 @@ in j = j' + h/4.  That single index is the source of the "+ h/2".
 
 THE DESCENT.  Writing e_j(T) = sum_u a_u b_{j-u}, the u = j' term has valuation exactly
 2 v_h(a_{j'}) + h/2 (valuations double going up one conductor), and every other term has
-v(b_{j-u}) >= 3h/4.  So by the ultrametric minimum rule,
+v(b_{j-u}) >= 3h/4.  Measurement then gives
 
-   (D)      v(e_j(T))  <=  2 v_h(e_{j'}(A))  +  h/2 ,
+   (D)      v(e_j(T))  <=  2 v_h(e_{j'}(A))  +  h/2 .
 
-with equality whenever the minimum is attained once.  (D) is verified below on every section at
-h = 16 and on heavy samples at h = 32 and h = 64.  Equality at every cell is not a sampling claim:
-it follows from the exact maxima of ns1003dj_cornerlaw.py together with the arithmetic identity D5.
+(D) is verified below on every section at h = 16 and on heavy samples at h = 32 and h = 64.
+Equality at every cell is not a sampling claim: it follows from the exact maxima of
+ns1003dj_cornerlaw.py together with the arithmetic identity D5.
+
+(D) IS MEASURED, NOT PROVED, AND THE OBVIOUS DERIVATION IS FALSE.  It is tempting to read (D) off
+the ultrametric minimum rule, since the u = j' term is the only one whose b-factor sits at h/2.
+That argument does not work: the minimum over terms is NOT at u = j'.  A's EVEN layers are units
+(v_h(a_u) = 0 by Lucas) and they pair with odd w, where v(b_w) = h-2, so those terms sit at h-2,
+far below the j' term.  At h = 64, a = 3, the ground section: the minimum is 62, attained at all
+SIXTEEN even u; the j' term is at 120; and the true value is 98.  The depth comes from cancellation
+among the shallow even-u terms, not from domination by the j' term.  So (D) has no proof here --
+only 33 668 confirming sections.  D6 records the failure of the domination reading.
 
 WHAT (D) WOULD GIVE.  max(k,a) = 2 max(k-1,a-1) + h/2 with base max(k,1) = h - 2 (that cell is
 rigid: a + b = k, ground = h - 2^a < h), and the induction yields the middle-layer law
@@ -46,6 +55,7 @@ TESTS
   D3  v(b_w) = h - 2^{v_2(w)+1}, section-free, minimal and unique at w = h/4
   D4  (D) holds, and equality is attained
   D5  the recursion 2 max(k-1,a-1) + h/2 reproduces the middle-layer law, base included
+  D6  the domination reading of (D) is FALSE: the minimum sits at the even layers and cancels
 """
 import random, sys
 from math import comb
@@ -232,8 +242,34 @@ for k in range(3, 12):
 print("D5  max(k,a) = 2 max(k-1,a-1) + h/2, base h - 2, reproduces the law : %d cells : %s"
       % (n5, "PASS" if not any(f.startswith("D5") for f in fails) else "FAIL"))
 
+# ------------------------------- D6 the domination reading of (D) is false
+n6 = 0; dom = 0
+for k in (5, 6):
+    h = 1 << k
+    for a in range(2, k):
+        d = 1 << a; j = h // 2 - 1
+        hp = h // 2; Vp = [c for c in range(hp) if c not in (0, d // 2)]; jp = hp // 2 - 1
+        V = [c for c in range(h) if c not in (0, d)]
+        od = [c for c in range(h) if c % 2 == 1]
+        A = section(Vp, set(), hp); B = section(od, set(), h)
+        terms = []
+        for u in range(len(Vp) + 1):
+            w = j - u
+            if w < 0 or w > len(od): continue
+            va = valof(A[u], hp)
+            if va == float('inf'): continue
+            terms.append((u, 2 * va + valof(B[w], h)))
+        mn = min(t[1] for t in terms)
+        arg = [u for u, t in terms if t == mn]
+        n6 += 1
+        if jp in arg: dom += 1
+print("D6  the u = j' term is NOT the ultrametric minimum (so (D) is not domination) : "
+      "%d of %d cells have it minimal : %s" % (dom, n6, "PASS" if dom == 0 else "FAIL"))
+if dom: fails.append("D6")
+
 print()
 if fails:
     print("FAILURES:", fails[:10]); sys.exit(1)
 print("PASS  --  the descent: the odd part is rigid and contributes h/2 at one index, the even part")
-print("          is the same problem one conductor down, and (D) would close the last stratum")
+print("          is the same problem one conductor down, and (D) -- measured, not proved, and NOT a")
+print("          domination argument -- would close the last stratum")

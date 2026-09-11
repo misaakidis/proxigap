@@ -2137,13 +2137,22 @@ with `j'`. (D3.) *That single index is the entire source of the `+h/2`.*
 #### The descent
 
 Writing `e_j(T) = \sum_u a_u b_{j-u}`: the `u = j'` term has valuation exactly `2v_h(a_{j'}) + h/2`
-(valuations double going up one conductor), and **every other term has `v(b_{j-u}) \ge 3h/4`**. By the
-ultrametric minimum rule,
+(valuations double going up one conductor), and **every other term has `v(b_{j-u}) \ge 3h/4`**. And
+measurement gives
 
-$$\textbf{(D)}\qquad v\bigl(e_j(T)\bigr) \;\le\; 2\,v_h\bigl(e_{j'}(A)\bigr) \;+\; h/2 ,$$
+$$\textbf{(D)}\qquad v\bigl(e_j(T)\bigr) \;\le\; 2\,v_h\bigl(e_{j'}(A)\bigr) \;+\; h/2 .$$
 
-with equality whenever the minimum is attained once. D4 verifies (D) on **`33\,668` sections** —
-*every* section at `h=16`, heavy structured samples at `h=32` and `h=64` — with no violation.
+D4 verifies (D) on **`33\,668` sections** — *every* section at `h=16`, heavy structured samples at
+`h=32` and `h=64` — with no violation.
+
+`[X]` **The obvious derivation of (D) is false, and is retracted here.** It is tempting to read (D)
+off the ultrametric minimum rule, the `u=j'` term being the only one whose `b`-factor sits at `h/2`.
+**The minimum is not at `u=j'`.** `A`'s *even* layers are units (`v_h(a_u)=0`, Lucas) and they pair
+with odd `w`, where `v(b_w) = h-2`, so those terms sit far *below* the `j'` term. At `h=64`, `a=3`,
+ground section: the minimum is `62`, attained at all **sixteen** even `u`; the `j'` term is at `120`;
+the true value is `98`. **The depth comes from cancellation among the shallow even-`u` terms**, not
+from domination by the `j'` term. D6 records this at every cell tested (`0` of `7` have the `j'`
+term minimal). So (D) has `33\,668` confirming sections and **no mechanism**.
 
 #### What (D) gives
 
@@ -2159,16 +2168,16 @@ $$\textbf{(K1) on the whole wall-pair family, at every conductor.}$$
 
 #### What is still missing, exactly
 
-`[M]` **(D) is not proved.** The only way it can fail is a **tie in the ultrametric minimum** whose
-cancellation reaches past the `u=j'` term. That is one non-degeneracy — and it is the same object
-`S2′` called "the residue is one valuation tie", now placed where it belongs: not a census over
-sections, but a statement about an explicit, section-free list of valuations
-`\{2v_h(a_u) + h - 2^{v_2(j-u)+1}\}_u`.
+`[M]` **(D) is not proved, and no mechanism for it is claimed.** The domination reading is refuted
+above. What (D) *is*, concretely: the shallow even-`u` terms cancel down through `h/2 - 2` digits
+of room, and (D) asserts that after that cancellation the result never beats the `j'` term. Finding
+the reason is the open problem; the honest status is `33\,668` sections with no counterexample, and
+every conductor from `16` to `128` consistent.
 
-**Fence.** D1, D2, D3, D5 are proved and verified; the split, the rigidity of the odd part and the
-uniqueness of the minimising index are theorems. **(D) is measured, not proved** (`33\,668`
-sections, exhaustive at `h=16`). The chain from (D) to `(K1)` on this family is complete and written
-above; without (D) the stratum `b=k-1`, `a\ge4` stays open.
+**Fence.** D1, D2, D3, D5, D6 are proved and verified; the split, the rigidity of the odd part, the
+`b`-valuation law and the uniqueness of the index `w = h/4` are theorems. **(D) is measured, not
+proved**, and `[X]` its domination derivation is withdrawn. The chain from (D) to `(K1)` on this
+family is complete and written above; without (D) the stratum `b=k-1`, `a\ge4` stays open.
 
 **The prize is not proved.**
 
