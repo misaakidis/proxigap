@@ -2107,6 +2107,89 @@ one window per depth.
 
 **The prize is not proved.**
 
+### ONE NODE, THEN INDUCT — the merge rule is **minimum plus parity** `[P]`+`[T]` (new, 2026-09-11)
+
+Harness `experiments/ns1003dn_node.py` (1.5 s), N1–N6 PASS. This is the simplification the campaign
+was missing: the whole tower is one recursion, each node carries one number, and the induction step
+is two lines.
+
+#### A node carries one number
+
+Merge two leaves `c_1 \ne c_2`. Then `s_1+s_2 = s_1(1+s_2/s_1)` with `s_2/s_1 = \pm ζ^{c_2-c_1}`, and
+`v(1\pm ζ^t) = 2^{v_2(t)}` for `0<|t|<h` (both signs, since `v_2(t) = v_2(t+h)` when `v_2(t)<k`). So
+the node's coefficient valuation profile is
+
+$$\bigl(0,\;2^{\,v_2(c_1-c_2)},\;0\bigr)\qquad\text{for \emph{all four} sign choices.}$$
+
+**One node = one ultrametric distance.** N1: `2576` cells. Nothing else is stored, and the lifts are
+already invisible.
+
+#### The induction step: ultrametric minimum, then a parity count
+
+For a node `u\cup w`, `e_j(u\cup w) = \sum_i e_i(u)e_{j-i}(w)`, so the parent profile is the
+convolution minimum `\min_i\bigl(v_u(i)+v_w(j-i)\bigr)`. N4 on a balanced binary tree: when the
+minimum is attained **once** it is exact — `174` of `174` cells. When it is **tied**, the residue
+field settles it:
+
+> **The parity rule.** Every unit of `R` is `\equiv 1 \pmod{\mathfrak p}` (the residue field is
+> `\mathbb F_2`), so `c` terms of equal valuation `v` sum to `c \bmod 2` in the residue field:
+> $$\textbf{a tied minimum of multiplicity } c \textbf{ survives at } v \iff c \textbf{ is ODD},$$
+> and when `c` is even the node goes strictly deeper.
+
+N4 verifies this on all `90` tied cells (`3` odd, `87` even). So the merge rule in full is
+
+$$\textbf{parent} \;=\; \textbf{ultrametric minimum} \;+\; \textbf{parity count of the minimisers.}$$
+
+`[X]` Note what this is *not*: it is **not** a domination argument. The analogous reading of the
+descent inequality was refuted earlier in this chain, and the tie set here is measured — ties are
+**common, not rare** (`90` of `264` cells), and `87` of `90` go deeper.
+
+#### It subsumes what was found piecemeal
+
+N6 checks two instances:
+
+- **Lucas is the parity rule at the bottom.** `e_j`'s `\binom{m}{j}` monomials are all units, so they
+  all sit at valuation `0` and the minimum survives iff `\binom{m}{j}` is odd. That is exactly
+  "even layers are free".
+- **The antipodal `b=1` row is the parity rule with count `h/2-1`.** All `h/2-1` terms sit at `h/2`,
+  an **odd** count, so `v(e_j) = h/2` exactly; at `b\ge2` the minimal group has `h/4` terms, an
+  **even** count, so it cancels. The dichotomy is a parity count of terms, nothing more.
+
+T1's level payments are the same rule applied once per level of the tower.
+
+#### Where the section is, and where it is not
+
+`e_j(S;T) \equiv e_j(S;V) \pmod 2` holds at **every node**, and `v(2)=h`, so **a node whose depths
+all stay under one octave is section-blind**: every section gives the identical profile (N2). Build =
+verify is deterministic there, with nothing to choose. And the threshold sits at the very top:
+
+| | |
+|---|---|
+| `h=16` | every *proper* subset of the `14` leaves is section-free; only the **complete** set splits |
+| `h=32` | sign-free through `29` of `30` leaves |
+
+(N3, and measured again during planning.) So **the entire section-dependence of the problem is
+concentrated in the last merge.** A corollary worth stating on its own (N5): **for every odd wall `d`
+no layer ever reaches the octave, so the whole tree — root included — is section-free and all
+`2^{h-2}` sections have identical valuations.**
+
+#### What this settles, and what it does not
+
+It settles the shape the user asked for: the tower is one recursion, a node is one number, build and
+verify are the two evaluation orders, and the induction step is minimum-plus-parity. It also localises
+the difficulty precisely — everything below the last merge is deterministic.
+
+It does **not** close the corner, and the reason is now sharp: when a tie has **even** multiplicity
+the profile alone does not determine the parent — you need the next digit of the minimising units,
+which is exactly `§88`'s **fine state**, and `§88` measured that state to be *unbounded* in the
+conductor (`16, 64, \ge172 \approx 4^{\text{level}}`). The parity rule is the complete first-order
+answer; the even-tie case is the open stratum, and it is not a bounded-state automaton.
+
+**Fence.** N1–N6 proved and verified. The merge rule is exact at unique minima and at odd ties; even
+ties are open and are the same object as the corner.
+
+**The prize is not proved.**
+
 ### THE ONE-POINT OBJECT — and the law it is the degenerate case of `[P]`+`[T]` (new, 2026-09-11)
 
 Harness `experiments/ns1003dm_onepoint.py` (1.1 s), P1–P6 PASS.
