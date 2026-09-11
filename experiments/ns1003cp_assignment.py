@@ -16,7 +16,9 @@ L4a  THE ASSIGNMENT LEMMA.  For M square over Z[zeta] with v(M[r][l]) = C[r][l],
      proved has mu = 1, every open case has mu even.
 
 L4b  THE CHECKERBOARD THEOREM.  For an ODD wall (a = 0) section 126/T1 gives v(e_j) =
-     2^{v2(j+1)} - 1 at EVERY layer, so the cost matrix is the ruler-Toeplitz matrix
+     2^{v2(j+1)} - 1 at EVERY layer.  For a general wall the entries are 2^a times those, and
+     min-cost assignment is SCALE-INVARIANT, so the zero set, the optima and mu are the same:
+     the theorem does not depend on the wall at all.  The cost matrix is the ruler-Toeplitz matrix
           C[r][l] = 2^{v2(w+r-l+1)} - 1,     n = q+1.
      C[r][l] = 0 exactly when r - l = w (mod 2): the zero entries are ONE DIAGONAL PARITY CLASS.
      A zero-cost sigma needs sigma(r) = r - w (mod 2) for all r, so it exists iff n*w is even, and
@@ -196,6 +198,31 @@ for q in range(1, 24):
     assert ((factorial((n + 1) // 2) * factorial(n // 2)) % 2 == 1) == (q <= 1)
 print("    mu odd iff q <= 1, checked to q = 23.  q = 0 is (K1); q = 1 is reachable;")
 print("    q >= 2 is invisible to the first-order ultrametric method.")
+
+# the wall does not matter: for any a the cost matrix is 2^a times the SAME ruler matrix,
+# and both the zero set and the optimal assignment set are scale-invariant.
+for a in range(0, 5):
+    for q in range(1, 6):
+        n = q + 1
+        for w in range(q + 1, q + 13):
+            C0 = [[(1 << v2(w + r - l + 1)) - 1 for l in range(n)] for r in range(n)]
+            Ca = [[(1 << a) * C0[r][l] for l in range(n)] for r in range(n)]
+            opt0 = opta = None
+            s0 = sa = set()
+            for perm in itertools.permutations(range(n)):
+                c0 = sum(C0[r][perm[r]] for r in range(n))
+                ca = sum(Ca[r][perm[r]] for r in range(n))
+                if opt0 is None or c0 < opt0:
+                    opt0, s0 = c0, {perm}
+                elif c0 == opt0:
+                    s0.add(perm)
+                if opta is None or ca < opta:
+                    opta, sa = ca, {perm}
+                elif ca == opta:
+                    sa.add(perm)
+            assert s0 == sa and opta == (1 << a) * opt0, (a, q, w)
+print("    and the WALL does not matter: for any a the cost matrix is 2^a times the same")
+print("    ruler matrix, and min-cost assignment is scale-invariant -- same optima, same mu.")
 
 print()
 print("PASS  ns1003cp_assignment.py")

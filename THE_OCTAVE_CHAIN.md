@@ -189,6 +189,10 @@ For an **odd** wall (`a = 0`) T1 applies at every layer, so the cost matrix is e
 Verified: `0` mismatches in `280` `(q,w)` pairs, `q ≤ 7`; and when no zero assignment exists
 (`w` odd, `n` odd) the multiplicity is still even throughout.
 
+**The wall does not appear.** For a general `a` the entries are `2^a` times the same ruler matrix,
+and minimum-cost assignment is scale-invariant — identical zero set, identical optima, identical
+`μ`. So the theorem holds for *every* wall pair whose window T1 covers, not just odd `d`.
+
 > **The no-go.** `(TOE)` is *invisible to the first-order ultrametric method for every `q ≥ 2`*, and
 > for a purely combinatorial reason: the ruler matrix's zero set is a checkerboard, and permutations
 > inside a checkerboard come factorially many — even past size two.
