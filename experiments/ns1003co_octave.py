@@ -260,6 +260,25 @@ print("    v(sum_{t odd <= j} p_t) = h  <=>  v(e_j(V_{h/2})) = h, at h = 8..64, 
 print("    Each p_t (t odd) sits at h-1; an even number of them cancel the leading digit;")
 print("    the open claim is that they never cancel the next one.  No wall, no section.")
 
+# ------------------------- L3, the partial-sum law of the half circle
+print("L3  partial sums of the odd half-circle records: D depends on v2((j+1)/2) ALONE")
+for k in (3, 4, 5, 6):
+    h = 1 << k
+    P = recpoly(list(range(h)), h)
+    seen = {}
+    for j in range(1, h - 1, 2):
+        acc = [0] * h
+        for t in range(1, j + 1, 2):
+            acc = add(acc, P[t])
+        D = val(acc, h) - (h - 1)
+        e = v2((j + 1) // 2)
+        pred = 0 if e == 0 else (1 if e == 1 else (1 << (e + 2)) - 5)
+        assert D == pred, ("L3", h, j, e, D, pred)
+        seen.setdefault(e, set()).add(D)
+    print("    h = %-4d : e -> D  %s" % (h, {e: sorted(v) for e, v in sorted(seen.items())}))
+print("    D = 0, 1, 2^{e+2}-5 for e = 0, 1, >=2 -- and D does NOT depend on h.")
+print("    e = 1 is j = 3 mod 8, i.e. b = 2: the b=2 ground law is this one line of L3.")
+
 # --------------------------------------- the dividing line, stated two ways
 print("the true corner is 2h | d(j+1), not h | d(j+1)")
 for k in (3, 4, 5, 10, 20):

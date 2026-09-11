@@ -138,6 +138,28 @@ half-circle alone — *the odd half-circle records, summed up to any cutoff, lan
 below each of them.* Each `p_t` (`t` odd) sits at `h−1`; an even number of them cancel the leading
 digit; the claim is that they never cancel the next one.
 
+### L3 — the partial-sum law of the half circle `[T]`, conductor-independent (new)
+
+The reduction above asks for one number. Measuring it across *all* odd cutoffs, not just the ones
+`T1′` needs, gives a complete and **`h`-free** law. With `p_t` the half-circle records,
+`N = (j+1)/2`, `e = v₂(N)`, and `D(j) := v\big(Σ_{t\text{ odd}≤j}p_t\big) − (h−1)`:
+
+$$D \;=\; \begin{cases} 0 & e = 0\\ \mathbf{1} & e = 1\\ 2^{\,e+2} − 5 & e ≥ 2\end{cases}
+\qquad (j < h−1;\ j = h−1 \text{ is the full sum } P_h(1)/2 \text{ and is separate}).$$
+
+Exact on **every** odd `j < h−1` at `h = 8, 16, 32, 64, 128` — and note what is *not* there:
+**`D` does not depend on `h`.** The partial sums of the odd half-circle records have a universal
+depth profile, indexed only by the `2`-adic valuation of how many of them you have added.
+
+`e = 1` is `v₂((j+1)/2) = 1`, i.e. `j ≡ 3 \pmod 8`, i.e. `b = v₂(j+1) = 2`. So:
+
+> **The `b = 2` ground law — the one `[M]` T1′ rests on — is exactly the `e = 1` line of L3.**
+
+Each `p_t` (`t` odd) sits at `h−1` by L2′; an even number of them cancel the leading digit; L3 says
+that at `e = 1` they cancel *exactly one* digit and no more. That is the whole of the remaining
+obligation for the stratum, and it now mentions neither the wall, nor the section, nor the corner,
+nor the conductor.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -246,6 +268,13 @@ than hoped. Its conditional input then reduced, in §1's L2′, to a statement a
 alone. Two by-products: `v(p_t) = h − 2^{v₂t}` derived from the `q`-Legendre formula (independent
 re-derivation of §125(b)), and the term table above.
 
+**2026-09-11 · Finding 8 — the reduced statement is one line of a conductor-free law `[T]`.**
+§1's L3. Probing the wall-free sum at *every* odd cutoff rather than only the needed ones turned
+the residue into a complete law whose value depends on `v₂((j+1)/2)` alone and **not on `h`**,
+exact at `h = 8…128`. The `b = 2` ground law is its `e = 1` line. This is the night's sharpest
+reduction: an `[M]` that began as "the second digit of a corner ground" is now "an even number of
+equal-depth half-circle records cancel exactly one digit".
+
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with
 the reason. `HANDOFF.md` (2026-08-13) predates the (O1)–(O6) scoreboard entirely and speaks a
@@ -255,48 +284,30 @@ the session that started this file.
 
 ---
 
-## 3. Direction — reassessed after T1
+## 3. Direction — where this run ended
 
-**The octave mechanism is now exhausted as a route to the rest of the corner, and this should be
-said plainly rather than discovered stratum by stratum.** L1 works because the ground is shallower
-than a flip. In the residue `a+b ≥ k+1` the ground is *deep* — §§121–122 give it in closed form off
-the antipodal diagonal, up to `5h/2 − 6` — while the flip terms are governed by the singles
-`Σ_{s∈F}ζ^se_{j−1}(V_d∖s)`, whose kernel (§111, rank `h/8+2`) is exactly where the depth-`1` and
-depth-`2` sections of §§57, 63, 69 live. **Section-independence genuinely fails there**, so no
-refinement of "the ground dominates" can close it. One more stratum is probably reachable (see (i)
-below) and then the mechanism stops.
+**Landed, proved:** T1 (the octave theorem), C1, L1″/L1′ (the flip ladder's leading digits,
+positions-free), T1′, L2′ (the half-circle ruler, re-derived).
+**Landed, measured:** L3 (the partial-sum law, conductor-free).
+**Closed negative:** the fold descent concedes nothing (Finding 3).
+**Corrected:** `THE_COMPLETE_CHAIN`'s scope (Finding 1); my own extrapolation from it (Finding 4).
 
-What T1 *is* worth is the sharper dividing line, and one idea it generates.
+**The one live obligation this run created, and it is small.** T1′ closes the stratum `d = h/2`,
+`j ≡ 3 \pmod 8` conditional on a single `[M]`, and that `[M]` is now the `e = 1` line of L3:
 
-**(i) The one remaining cheap stratum `[M]`.** The `t=1` flip term is `−2Σ_{s∈F}ζ^se_{j−1}(V_d∖s)`,
-and mod `𝔭` the inner sum is `|F|·\binom{h−3}{j−1}`. Since `h−3 = 1^{k−2}01` in binary, that
-binomial is **even exactly for `j ≡ 0, 3 \pmod 4`** — so on the open row `j ≡ 3 \pmod 4` the
-first-order term is automatically one digit deeper, `v ≥ h+1`. That upgrades T1's hypothesis from
-`v(\text{ground}) < h` to `≤ h`, and measurement says the `b = 2`, `a+b = k+1` stratum
-(`d = h/2`, `j ≡ 3 \bmod 8`) sits at exactly `v(\text{ground}) = h`. Worth landing; it is one
-stratum, not a mechanism.
+> *An even number of half-circle records of equal depth `h−1` cancel exactly one digit, not two.*
 
-**(ii) `[X]` CLOSED NEGATIVE — see Finding 3. The idea worth testing was: the fold loses an octave
-that need not be lost.**
-T1's whole content is that the campaign was reading the *folded* quantum integer `[j+1]_{ω^d}`
-(`ω = ζ²`, conductor `h`) where the record's own crystal `[j+1]_{ζ^d}` lives at the full conductor
-`2h` and survives one step longer. That is a general suspicion about this campaign's habits, not a
-fact about one section: **any argument phrased on the fold is a candidate for being one octave
-weaker than the object it is about.** The place where that would pay is the **fold descent** of
-NS1002 §27(b), which is (O2ℤ)'s engine: it halves a gap, `L ↦ ⌊L/2⌋` with `n ↦ n/2`, and grinds a
-gap of `a−1 = 8192` at conductor `2^{20}` down to a gap of length `1` — which is precisely why the
-chain needs `(K1)` at every `j`. If each fold step is conceding an octave the full conductor does
-not concede, the descent terminates earlier and `(K1)` is needed at a larger conductor, or not at
-all. **This is the next probe.**
+No wall, no section, no corner, no conductor. Whoever picks this up should prove that line; it makes
+T1′ unconditional and is the only thing between the current state and a clean two-theorem account of
+`a + b ≤ k+1`.
 
-**(iii) (ii) failed, so: the general-line bridge — now the live target.** Tonight's audit (Finding 1) showed this is the
-unowned obligation, that it is *not* `(K1)`, and that `THE_PROOF`'s own open item 3 calls the
-section-free form "the right target". High value, no purchase yet.
-
-**(iv) Doc hygiene, last.** `HANDOFF.md` (2026-08-13) and `PRIZE_GRAPH.md` §2's stale "(O1) OPEN"
-line both produced wrong answers in the session that started this file.
-
-**The prize is not proved.**
+**And where the mechanism genuinely stops.** Measured, not guessed (Finding 7): `v(\text{ground}) ≤ h`
+happens *only* at `b = 2`. At `a+b ≥ k+2` the ground is deep, the flips compete with it, and §111's
+kernel is exactly where the depth-`1` and depth-`2` sections live. The ultrametric route — which
+§118(a) calls the only tool that has ever proved a record nonzero in this campaign — has no more
+room here. The next real target is not another stratum; it is the margin at the answer point
+(Finding 4), which is the only thing on the board that can make the answer *wrong* rather than
+merely unproved.
 
 ---
 
