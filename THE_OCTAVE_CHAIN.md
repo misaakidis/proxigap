@@ -2104,6 +2104,74 @@ one window per depth.
 
 **The prize is not proved.**
 
+### THE CRYSTALLINE DESCENT — one conductor per step, half an octave per step `[P]`+`[M]`+`[T]` (new, 2026-09-11)
+
+Harness `experiments/ns1003dk_descent.py` (49 s), D1–D5 PASS. **This is the inductive mechanism the
+run was looking for**, and it reduces the last open stratum to a single non-degeneracy.
+
+#### The split — the wall pair contains itself, one conductor down
+
+`V = [0,h)\setminus\{0,d\}` splits by **parity**. The even classes are `c = 2c'` with
+`c'∈[0,h/2)\setminus\{0,d/2\}`, and `ζ^{2c'} = ζ_h^{c'}`: that is **exactly the same wall pair one
+conductor down**, with `a \mapsto a-1`. The odd classes are all `h/2` of them, with no wall. So
+
+$$P_T(X) \;=\; A(X)\cdot B(X),\qquad A = \text{a section at conductor } h,\quad B = \text{an odd section},$$
+
+`\deg A = h/2-2`, `\deg B = h/2`, and the **middle layer `j = h/2-1` of `T` sits directly above the
+middle layer `j' = h/4-1` of `A`**, since `j = j' + h/4`. (D1.)
+
+#### The odd part is completely rigid, and contributes exactly one half-octave
+
+Apply the fold to `B` alone: the odd classes give `\prod_{c\ \mathrm{odd}}(1-ζ_h^cY) = 1+Y^{h/2}`, so
+
+$$B(X)B(-X) \;=\; 1+X^h \qquad\text{for \emph{every} odd section} \tag{D2}$$
+
+hence `q^B_w = 0` for all `0<w<h/2` — the odd part is *entirely* corner. Its ground valuations are
+
+$$v(b_w) \;=\; h - 2^{\,v_2(w)+1}\qquad (0<w<h/2),$$
+
+all `< h`, so by **octave rigidity they are the same for every odd section**. The minimum over
+interior `w` is `h/2`, attained **uniquely at `w = h/4`** — and `h/4` is exactly the index that pairs
+with `j'`. (D3.) *That single index is the entire source of the `+h/2`.*
+
+#### The descent
+
+Writing `e_j(T) = \sum_u a_u b_{j-u}`: the `u = j'` term has valuation exactly `2v_h(a_{j'}) + h/2`
+(valuations double going up one conductor), and **every other term has `v(b_{j-u}) \ge 3h/4`**. By the
+ultrametric minimum rule,
+
+$$\textbf{(D)}\qquad v\bigl(e_j(T)\bigr) \;\le\; 2\,v_h\bigl(e_{j'}(A)\bigr) \;+\; h/2 ,$$
+
+with equality whenever the minimum is attained once. D4 verifies (D) on **`33\,668` sections** —
+*every* section at `h=16`, heavy structured samples at `h=32` and `h=64` — with no violation.
+
+#### What (D) gives
+
+`(D)` plus attainment is the recursion, and D5 checks the arithmetic to `k = 11`:
+
+$$\max(k,a) \;=\; 2\max(k-1,a-1) + h/2,\qquad \max(k,1) = h-2,$$
+
+and the base is a **proved** cell: at `a = 1` the middle layer has `a+b = k`, ground `h-2^a = h-2 < h`,
+so it is rigid. The induction then yields the middle-layer law `(a+1)2^{k-1}-2^a` — **finite**. Being
+finite, it closes the escaping stratum of the wall-pair theorem, and with it
+
+$$\textbf{(K1) on the whole wall-pair family, at every conductor.}$$
+
+#### What is still missing, exactly
+
+`[M]` **(D) is not proved.** The only way it can fail is a **tie in the ultrametric minimum** whose
+cancellation reaches past the `u=j'` term. That is one non-degeneracy — and it is the same object
+`S2′` called "the residue is one valuation tie", now placed where it belongs: not a census over
+sections, but a statement about an explicit, section-free list of valuations
+`\{2v_h(a_u) + h - 2^{v_2(j-u)+1}\}_u`.
+
+**Fence.** D1, D2, D3, D5 are proved and verified; the split, the rigidity of the odd part and the
+uniqueness of the minimising index are theorems. **(D) is measured, not proved** (`33\,668`
+sections, exhaustive at `h=16`). The chain from (D) to `(K1)` on this family is complete and written
+above; without (D) the stratum `b=k-1`, `a\ge4` stays open.
+
+**The prize is not proved.**
+
 ### THE WALL-PAIR THEOREM — `(K1)` on this family, all but one stratum `[P]`+`[T]` (new, 2026-09-11)
 
 Harness `experiments/ns1003dj_cornerlaw.py` (24 s), L1–L5 PASS.
