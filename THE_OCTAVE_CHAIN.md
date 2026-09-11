@@ -926,6 +926,64 @@ flags as open above `h = 32` is an *optimisation*, not a dependency.
 empty at every rung the tower touches — `(K1)` at every interior `j`, proved for
 `j ∈ \{1,2,3,m-2,m-1\}` and open in between. This closes rung `3` and nothing more.
 
+### L20 — crystalline as a boolean circuit: XOR, AND and rotations, no multiplier `[P]`+`[T]` (new, 2026-09-11)
+
+*Asked: implement it with boolean operations and bit shifts. Harness
+`experiments/ns1003cx_bitcrystalline.py`, PASS.*
+
+`CRYSTALLINE.md` utility 5 says the verifier is *"a fixed straight-line ring computation (fold
+butterflies and unit divisions — NTT-shaped arithmetic), with no transcript-dependent branching"*.
+Taken literally that says **boolean circuit**, and it is — a small one.
+
+**The representation.** `R = ℤ[ζ_{2h}] = ℤ[y]/(y^h+1)`: `h` coefficients, two's complement,
+**bit-sliced** — `plane[b]` is an `h`-bit word whose bit `c` is bit `b` of coefficient `c`. A ring
+element is `K` words of `h` bits, and every ring operation acts on whole words, all `h` coefficients
+in parallel.
+
+| operation | circuit | cost |
+|---|---|---|
+| add | ripple carry **across planes**: `s = a^b^c`, `c' = (a&b)\|(c&(a^b))` | `5` word-ops per plane |
+| negate | two's complement under a mask: `t = a^sel`, then add `sel` with carry | `3` word-ops per plane |
+| `×ζ^e` | **negacyclic rotation**: rotate every plane by `e`, then negate the `e` wrapped coefficients, because `y^h = -1` | rotation is wiring; one masked negate |
+| halve | **drop plane `0`** and sign-extend | **`0` gates — it is rewiring** |
+| legality | `plane[0] == 0` | **one word test** |
+
+So the crystalline merge `f'(x^2) = (f(x)+f(-x))/2` is *one ripple-carry add, one test that the
+bottom plane is zero, and a rewire*. Measured at `h = K = 16`:
+
+```
+ONE MERGE    {xor 32, and 32, or 16, not 0, rot 0, test 1}  =  81 word-ops  ->  1296 gates
+ONE WITNESS  {xor 128, and 80, or 16, not 0, rot 16, test 1} = 241 word-ops ->  3856 gates
+```
+
+**There is no multiplier and no divider anywhere.** Multiplication by `ζ^e` is a rotation; division
+by `2` — the unit division the whole protocol is built on — is a *rewire*. That is the arithmetic
+consequence of `v(2) = h`: the uniformizer's `h`-th power is `2`, and dividing by it is dropping a
+bit-plane.
+
+**The whole path.** Five levels at `h = 16`: `{xor 160, and 160, or 80, test 5}` — the complete
+verifier for one opening, checked against the integer implementation of L18 bit for bit
+(`1500` arithmetic cases, `0` failures).
+
+**Straight-line, verified `[T]`.** Three different words — including one with coefficients an order
+of magnitude larger — give **identical** op counts. There is no data-dependent branching, which is
+exactly what makes the circuit recursion-friendly. Utility 5's claim, checked rather than asserted.
+
+**The `𝔽_2` layer is one word.** L19's vs-zero certificates live in `𝔽_2[y]/(y^h-1)`, i.e. in a
+**single `h`-bit word**: addition is XOR, multiplication is a convolution built from rotations, the
+Frobenius `d ↦ d^2` is the bit permutation `c ↦ 2c`, and `σ_l` is `c ↦ lc`. So
+$$Ψ(d)\;=\;σ_3(d)\;\oplus\;e_1{\cdot}d^2\;\oplus\;e_2{\cdot}d$$
+is three rotate-and-XOR chains, matched against the reference on `60` cases. The **digit-`0`
+certificate is one word test**: `F = e_3 \bmod 2 ≠ 0` and the vs-zero branch is empty — for
+`V = [2,3,4,5,6]`, `F = \mathtt{0xc600}`, done in a single comparison. When `F = 0` (measured, on
+`[1,5,7,9,13,15]` — the odd residues minus an antipodal pair, the decimated wall pair again) the
+circuit computes `\operatorname{rank}Ψ = 3` of `m = 6` and the fiber is empty or a coset of
+dimension `3`.
+
+> **Binding at a node costs a handful of word operations.** The security of the structural layer is
+> one `h`-bit test and, on the wall pairs, one rank computation over `𝔽_2` — no hash, no sampling,
+> no challenge.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -1283,6 +1341,25 @@ it unconditional for a finite protocol: coefficients bounded by `\binom{m}{3}` m
 is an exact zero for `k ≥ \lceil\log_2(\binom{m}{3}+1)\rceil ≤ 3\log_2h`, so the mod-`4` statement
 `CRYSTALLINE.md` flags as open above `h = 32` is an optimisation, not a dependency. Rung `3` only;
 the other interior rungs are still open.
+
+**2026-09-11 · Finding 22 — crystalline is a boolean circuit, and a small one `[P]`+`[T]`.** §1's
+L20. Bit-slicing `ℤ[y]/(y^h+1)` — `plane[b]` an `h`-bit word holding bit `b` of every coefficient —
+turns every ring operation into whole-word booleans: add is a ripple carry across planes, `×ζ^e` is a
+**negacyclic rotation** (rotate, then negate the wrapped coefficients, because `y^h = -1`), and
+**halving is dropping plane `0` — zero gates, pure rewiring.** That last one is `v(2) = h` cashed out
+in hardware: the unit division the whole protocol rests on is a rewire, and its legality test is one
+word comparison.
+
+Measured at `h = K = 16`: one merge is `81` word-ops (`1296` gates), one witness `241` (`3856`), a
+full five-level path `405` word-ops. Checked against L18's integer implementation bit for bit,
+`1500` cases, `0` failures. **No multiplier and no divider appear anywhere.**
+
+Two things worth keeping. The verifier is **straight-line**: three different words, including one
+with much larger coefficients, give identical op counts — utility 5's "no transcript-dependent
+branching" checked rather than asserted. And the `𝔽_2` layer of L19 collapses to **one `h`-bit
+word**: `Ψ(d) = σ_3(d) ⊕ e_1d^2 ⊕ e_2d` is three rotate-and-XOR chains, and the digit-`0` certificate
+is a single comparison `F ≠ 0`. Binding at a node costs a handful of word operations — no hash, no
+sampling, no challenge.
 
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with
