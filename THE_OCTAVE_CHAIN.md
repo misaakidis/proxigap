@@ -1027,6 +1027,43 @@ one fact. What the skeleton adds is that the first three are *not needed* to sta
 two identities, a duality and a proved base get you to the corner, and the corner is where every
 route stops.
 
+### S1′ — the digit-1 certificate, at every layer, and the residue is ONE family `[P]`+`[T]`
+
+L19 built the digit-`1` test only at `j = 3`. It generalises verbatim, and it is the step that
+collapses the residue. S1 gives `e_j(T) = e_j(V) - 2Φ_j(d)` with
+`Φ_j(d) = Σ_{|A|=j,\,|A∩d|\text{ odd}}ζ^{σ(A)}`, and `Ψ_j = Φ_j \bmod 2` is **`𝔽_2`-linear** by the
+same one line. So a vanishing record needs **both** `e_j(V) ≡ 0 \pmod 2` *and* `Ψ_j(d) = C_j` with
+`C_j = (e_j(V)/2)\bmod 2`:
+$$\textbf{S1}'\qquad C_j ∉ \operatorname{im}Ψ_j \;\Longrightarrow\; e_j(T) ≠ 0 \ \text{ for every section.}$$
+On a single flip the canonical form gives the column in `O(j)` word operations,
+`Ψ_j(e_s) = Σ_{l=1}^{j}e_{j-l}(V)\,y^{ls}` — checked against the direct sum, `702/702`.
+
+**What it leaves.** S1 + S2 + S1′ certify **every** (fold, layer) cell in every scan —
+`h = 8` exhaustive, and samples at `16, 32, 64` — **except one family**:
+
+| `h` | `d` | `j = m/2` | `a` | `b` | verdict |
+|---|---|---|---|---|---|
+| `8` | `4` | `3` | `2` | `2` | certified by S1′ |
+| `16` | `8`, `4` | `7` | `3`, `2` | `3` | certified by S1′ |
+| `32` | `16` | `15` | `4` | `4` | **UNCERTIFIED** |
+| `32` | `8`, `4` | `15` | `3`, `2` | `4` | certified by S1′ |
+| `64` | `32`, `16` | `31` | `5`, `4` | `5` | **UNCERTIFIED** |
+| `64` | `8` | `31` | `3` | `5` | certified by S1′ |
+
+> **Every uncertified cell has `16 \mid d`, and every certified one does not.** The residue of the
+> whole elegant chain is *the middle layer of the wall pairs with `16 \mid d`* — **one family, one
+> layer, per conductor.**
+
+**And that locus is already named.** NS1003 §114, banked independently and by a completely different
+route: *"at the middle layer the first rung is solvable if and only if `16 \mid d`"*. Two
+derivations with nothing in common land on the same set. `16 = 2^4` is the wall's depth `a ≥ 4` —
+**"four folds above an odd horizon"**, which is §99's reading of the prize family.
+
+So the chain reduces safety to a single condition at a single layer of a single family, and the next
+digit — depth `2`, §93's quadratic Walsh form mod `8` — is where it has to be settled.
+
+
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -1421,6 +1458,21 @@ So two independent routes — the octave chain (T1, T2, L14) and the skeleton �
 place. That is the strongest evidence this run produced that the corner at the middle layer *is* the
 problem, not an artefact of one method. Everything else banked today is commentary on these four
 lines.
+
+**2026-09-11 · Finding 24 — the residue is one family: the middle layer with `16 \mid d` `[P]`+`[T]`.**
+Generalising L19's digit-`1` test from `j = 3` to every layer (it is the same one-line
+`𝔽_2`-linearity) collapses the skeleton's residue almost completely. S1 + S2 + S1′ certify every
+(fold, layer) cell in every scan — `h = 8` exhaustive, samples at `16, 32, 64` — **except the middle
+layer of the wall pairs with `16 \mid d`**. Every uncertified cell has `a = v_2(d) ≥ 4`; every
+certified one has `a ≤ 3`.
+
+That is exactly NS1003 §114's locus — *"at the middle layer the first rung is solvable if and only
+if `16 \mid d`"* — reached from a completely different direction, which confirms both. And `16 = 2^4`
+is the wall's depth, §99's *"four folds above an odd horizon"*.
+
+So the elegant chain now reads: two identities (S1, S1′), one tower (S2), a duality (S3) and a proved
+base (S4) reduce safety on the whole family to **one condition at one layer of one family per
+conductor**. The next digit — depth `2`, §93's quadratic Walsh form mod `8` — is where it is settled.
 
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with
