@@ -353,6 +353,17 @@ delta* = 1 - rho - a*/n   with   a* - 1 = n / log2|F|;   a* = 4097 at n = 2^20, 
 - verified: [P] reached by three independent derivations that agree -- the structured census, the information accounting, and the list threshold
 - `988838d` SYNTHESIS_SESSION_517_536_20260825.md
 
+### `M.answer_point_margin_trajectory`
+
+```
+at a* = 8193, extremal census against the budget eps*|F| = 2^126.857:  section 123  1.00.C(128,62) = 2^124.08  (+2.78 bits);  section 146 quadratic pencils  1.25.C = 2^124.40  (+2.45);  sections 162-164 five-set identity  1.35.C = 2^124.52  (+2.34);  if the pi-pencil's 0.94.C is disjoint  2.29.C = 2^125.28  (+1.58);  SAFETY IS FALSE at 6.84.C
+```
+- ASYMPTOTIC, MEASURED
+- holds when: The prize instance at the answer point a* = 8193. Each row is a count of census-bearing families found by one round of analysis, so the trajectory is a lower bound that has only moved UP. Reproduced independently against the scoreboard, matching to rounding. The last row is conditional: the disjointness of the pi-pencil's 0.94.C is exactly the open distinctness question.
+- regimes: G.prize
+- verified: Reproduced independently in the note, matching the scoreboard's arithmetic to rounding. Each row is sourced to its own section: 123 for the free-row pencil census, 146 for the quadratic pencils, 162-164 for the five-set identity. Note the earlier banked figure of 3.8 bits at the menu rungs: this trajectory gives 2.78 at section 123, so the two disagree and the discrepancy is filed as a question rather than resolved here.
+- `7bb63e0d` THE_OCTAVE_CHAIN.md
+
 ### `M.answer_point_rung`
 
 ```
@@ -464,6 +475,17 @@ b_1 has a NON-ZERO quasilinear part on rad beta from g = 16 up, so it is a SINGU
 - derivations: 1 path(s), **1 independent**
   - [M.spine_group_structure] via C.maschke
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.assignment_lemma`
+
+```
+for M square over Z[zeta] with v(M_{r,l}) = C_{r,l}, m = min_sigma sum_r C_{r,sigma(r)} and mu = #{sigma : cost(sigma) = m}:   v(det M) = m if mu is ODD, and &gt; m if mu is EVEN
+```
+- IDENTITY, PROVED
+- holds when: Any square matrix over the ramified cyclotomic ring. det M = sum_sigma sgn(sigma) prod_r M_{r,sigma(r)}, each term of valuation cost(sigma); the terms at the minimum are pi^m times units with sgn(sigma) = 1 and units = 1 mod p, so they sum to pi^m (mu + O(p)), and everything else is deeper.
+- regimes: G.smooth, G.general
+- verified: Proved in three lines; verified 1116 of 1116 in experiments/ns1003cp_assignment.py, banked in the same commit.
+- `90935ebd` THE_OCTAVE_CHAIN.md
 
 ### `M.atom_and_its_ruler`
 
@@ -1061,6 +1083,18 @@ phase = the failure of Chebyshev's T_3 for a sum, mod 4;   dark = the same, mod 
 - regimes: G.smooth
 - verified: section 43, proved; harness experiments/o026am_two_rung_law.py
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.checkerboard_multiplicity`
+
+```
+on the ruler-Toeplitz cost matrix C_{r,l} = 2^{v_2(w+r-l+1)} - 1:  the zero entries are ONE DIAGONAL PARITY CLASS, a zero-cost assignment exists iff nw is even, and then  mu = ceil(n/2)! floor(n/2)!  -- which is ODD iff n &lt;= 2
+```
+- IDENTITY, PROVED
+- holds when: Every wall pair whose window T1 covers, not just odd walls: for general a the entries are 2^a times the same ruler matrix, and minimum-cost assignment is SCALE-INVARIANT -- identical zero set, identical optima, identical mu. When no zero assignment exists (w odd, n odd) the multiplicity is still even throughout.
+- regimes: G.smooth
+- verified: Proved; 0 mismatches in 280 (q,w) pairs with q at most 7, and the even-multiplicity fallback checked where no zero assignment exists. Harness experiments/ns1003cp_assignment.py, banked in the same commit; the wall-independence is a separate two-line scale-invariance argument banked one commit later.
+- `90935ebd` THE_OCTAVE_CHAIN.md
+- `e373fcfc` THE_OCTAVE_CHAIN.md
 
 ### `M.chirality_invisible_mod2`
 
@@ -3118,6 +3152,17 @@ Phi(zeta X) (1 + X) = Phi(X) (1 - X),   Phi(X) = prod_{c &lt; h} (1 + zeta^c X);
 - regimes: G.smooth, G.general
 - verified: Proved in three lines in the note; checked in experiments/ns1003cs_corner_b2.py (15 s), banked in the same commit. The second-digit alternation of the odd-t units follows from the same equation.
 - `40040b02` THE_OCTAVE_CHAIN.md
+
+### `M.half_circle_partial_sum_law`
+
+```
+with p_t the half-circle records, N = (j+1)/2, e = v_2(N),  D(j) = v( sum_{t odd &lt;= j} p_t ) - (h-1):   D = 0 if e = 0,  D = 1 if e = 1,  D = 2^{e+2} - 5 if e &gt;= 2   -- and D DOES NOT DEPEND ON h
+```
+- IDENTITY, MEASURED
+- holds when: Every odd j below h-1; j = h-1 is the full sum and is separate. Exact at h = 8, 16, 32, 64, 128. Each p_t with t odd sits at h-1, an even number of them cancel the leading digit, and D says how many further digits cancel -- indexed only by the 2-adic valuation of how many have been added.
+- regimes: G.smooth, G.general
+- verified: Exact on EVERY odd j below h-1 at h = 8, 16, 32, 64, 128 -- found by probing the wall-free sum at every odd cutoff rather than only the needed ones. Harness experiments/ns1003cn (the L3 harness of the same commit).
+- `a54e7d8b` THE_OCTAVE_CHAIN.md
 
 ### `M.half_depth_corollary`
 
@@ -5490,6 +5535,17 @@ sigma_a(pi) - pi = zeta - zeta^a = zeta(1 - zeta^{a-1}),  v = 2^{v_2(a-1)};   so
 - regimes: G.smooth, G.general
 - verified: Proved, and verified on EVERY automorphism at h = 8, 16, 32, 64, 128. Harness experiments/ns1003ct_balltree.py (10 s), banked in the same commit.
 - `1d19eff0` THE_OCTAVE_CHAIN.md
+
+### `M.rank2_theorem`
+
+```
+for every wall pair, every section, every conductor and every INTERIOR Toeplitz window of any size n:  M mod p is the checkerboard M_{r,l} = [w+r-l even],  and  rank_{F_2}(M mod p) = min(2, n)  EXACTLY
+```
+- IDENTITY, PROVED
+- holds when: Interior windows at any conductor. Since p divides 2, every lift is 1 mod p and e_j(T) = C(h-2, j) mod p; with h-2 = 1^{k-1}0, Lucas makes that odd exactly for j EVEN, so the reduced matrix is the checkerboard, which is a sum of two rank-one matrices, independent for n at least 2.
+- regimes: G.smooth
+- verified: Proved by Lucas in three lines; verified on 9900 interior windows at h = 8, 16, 32 with q at most 6, every wall, sampled sections. Harness experiments/ns1003cp_assignment.py, banked in the same commit. This makes section 29(e)'s "the mod-2 shadow is strictly weaker than the truth" exact and quantitative: the shadow carries two bits and no more.
+- `b3855b8a` THE_OCTAVE_CHAIN.md
 
 ### `M.rank_one_master`
 

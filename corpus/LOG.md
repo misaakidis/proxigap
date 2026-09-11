@@ -4509,3 +4509,54 @@ exactly the three agreeing cells, and the two scans reach different conductors. 
 retraction**, and it matters because the diagonal is where the deepest corner values live.
 
 `--lint`: 0 problems. `{claims 372→375, formulas 598→603, questions 21→22, closed 64→65}`.
+
+## Batch 76 — the parity rule dated to its earliest form, and the margin is the front
+
+**Span** `7bb63e0d` → `e9285202` (8 commits, 7 substantive notes).
+Cursor `08ca7623` → `7bb63e0d`; 56/60 processed, 4 remaining.
+
+**The dating, which is what the backwards walk exists for.** `M.assignment_lemma` (`90935ebd`):
+*`v(det M) = m` if the minimum-cost multiplicity `μ` is **odd**, and `> m` if **even**.* The note
+calls it *"the campaign's entire mechanism restated with no ring in it: every case ever proved is
+`μ = 1`; every open case is `μ` even."* That is the **earliest in-run statement of the parity
+rule** — and the singles parity (batch 73), the merge rule (batch 71) and the **proved** parity
+dichotomy (batch 70) are the same fact in three later coordinate systems, **none citing another**.
+Read backwards, the proof arrived first and its earliest form last, which is how the four sightings
+were seen to be one. Linked `kin`, with the date recorded.
+
+**Two no-gos on the campaign's own tools, both proved.** `M.checkerboard_multiplicity`: the
+optimum's multiplicity is `⌈n/2⌉!⌊n/2⌋!`, **odd iff `n ≤ 2`**, so the assignment bound is tight
+**iff `q ≤ 1`** — and *the wall does not appear*, since for general `a` the cost matrix is `2^a`
+times the same ruler matrix and assignment is scale-invariant. `M.rank2_theorem`: the mod-`𝔭`
+shadow of any interior window is the checkerboard, of rank **exactly `min(2,n)`** — so the shortest
+LFSR over `F_2` has length `2` *always*, Reeds–Sloane's first level is not weak but **constant**,
+and all of `(TOE)`'s content lives strictly above the residue field.
+
+**The correction that reprices the programme.** `7bb63e0d` corrects the run's own Finding 1: the
+2026-09-08 audit was right that `THE_PROOF` and `THE_COMPLETE_CHAIN` are scoped to cyclotomic
+lines, but **the O026 lane had already moved to general pencils at §123** and carries the
+census-bearing free-row pencils to one field statement at conductor `256`. So the general line
+**is** owned. What is exposed instead is quantitative and worse:
+
+| round | extremal census | margin |
+|---|---|---|
+| §123 | `1.00·C(128,62) = 2^{124.08}` | `+2.78` bits |
+| §146 | `1.25·C` | `+2.45` |
+| §§162–164 | `1.35·C` | `+2.34` |
+| *conditional* | `2.29·C` | `+1.58` |
+| **false at** | `6.84·C = 2^{126.857}` | `0` |
+
+**The binding risk is not that safety at `8193` is unprovable — it is that it may be FALSE**, and
+§115 already moved the answer point once, from `4097` to `8193`. Banked with its trajectory.
+
+**A second contradiction, recorded not resolved.** The corpus holds
+`K.coding.the_answer_point_has_3_8_bits_of_margin_not_33`; this reproduction gives **2.78** at the
+same §123 and says it matches the scoreboard to rounding. They may be measuring different menu
+rungs. `Q.which_margin_holds_at_the_answer_point`, and into `open_contradictions` — the gap
+between the two figures is **larger than everything three rounds of family-finding consumed**.
+
+Also `M.half_circle_partial_sum_law`: `D = 0, 1, 2^{e+2}−5` by `e = v₂((j+1)/2)` alone, exact at
+`h = 8…128` and **independent of `h`** — the `b = 2` ground law is its `e = 1` line, and the
+statement mentions neither wall, section, corner nor conductor.
+
+`--lint`: 0 problems. `{claims 375→377, formulas 603→608, questions 22→23}`.

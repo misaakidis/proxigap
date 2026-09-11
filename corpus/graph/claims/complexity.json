@@ -92,6 +92,44 @@
   "status": "DERIV",
   "verified_how": "Three separate reasons given, and the complementary point recorded: the campaign does not need a no-collisions statement either. The group structure of the units modulo a 2-power leaves no third mechanism beyond the two the campaign already runs."
  },
+ "K.complexity.the_first_order_ultrametric_method_cannot_see_toe": {
+  "concepts": [
+   "C.absence_taxonomy",
+   "C.ultrametric",
+   "C.lucas",
+   "C.proof_complexity"
+  ],
+  "domains": [
+   "D.complexity",
+   "D.padic",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Closes two search directions with reasons rather than exhaustion. The first-order ultrametric method -- the only mechanism that has ever closed a case here -- provably cannot reach (TOE) beyond q = 1, so any proof must live strictly above the residue field; and Reeds-Sloane's first level is not merely weak but CONSTANT, so feeding it more data buys nothing. Both explain the same fact from two sides: the mod-p matrix is the checkerboard.",
+  "provenance": [
+   {
+    "anchor": "> **which is odd iff `n ≤ 2`.** Hence the assignment bound is tight **iff `q ≤ 1`**.",
+    "commit": "90935ebd",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "Feeding it more data buys nothing.",
+    "commit": "b3855b8a",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Two proved no-gos on the campaign's own tools. The assignment bound on the Toeplitz determinant is tight only for q at most 1, since the optimum's multiplicity is a product of two factorials, even beyond that -- and the wall does not appear, so no choice of wall escapes it. And the mod-2 shadow of any interior window has rank exactly 2.",
+  "states": "M.checkerboard_multiplicity",
+  "status": "PROVED",
+  "verified_how": "The assignment lemma is verified 1116 of 1116; the multiplicity formula has 0 mismatches in 280 (q,w) pairs with q at most 7, and the even-multiplicity fallback is checked where no zero-cost assignment exists; the rank-2 theorem is verified on 9900 interior windows at h = 8, 16, 32, q at most 6, every wall and sampled sections. The wall-independence is a two-line scale-invariance argument. Harness experiments/ns1003cp_assignment.py."
+ },
  "K.complexity.the_merkle_step_has_no_bounded_state_automaton": {
   "concepts": [
    "C.transfer_channel",

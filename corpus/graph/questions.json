@@ -619,5 +619,24 @@
   ],
   "what_would_settle_it": "read the round that stated the bracket and identify what the 'modulo' was; then grep the chain for other nodes carrying it",
   "why_it_matters": "a floor that the exact answer violates is either a wrong proof or an undischarged hypothesis, and the corpus cannot tell which from the documents it has. Anything else resting on the same hypothesis is currently unaudited"
+ },
+ "Q.which_margin_holds_at_the_answer_point": {
+  "about": [
+   "M.answer_point_margin_trajectory",
+   "K.coding.the_answer_point_has_3_8_bits_of_margin_not_33",
+   "O.safety",
+   "O.rung"
+  ],
+  "asks": "Is the margin at the answer point a* = 8193 equal to 3.8 bits or to 2.78 bits before the later families, and what accounts for the difference? The banked claim gives 3.8 bits from the counts 2^254, 2^195 and 2^124.2 at the menu rungs; the 2026-09-11 reproduction gives 1.00 x C(128,62) = 2^124.08 against 2^126.857, i.e. 2.78 bits, at section 123 and says it matches the scoreboard to rounding.",
+  "buys": "The margin is the number that decides whether the answer point survives. A bit and a half of discrepancy is a third of the remaining slack, and the trajectory 2.78 to 2.34 means the difference between the two figures is larger than everything the last three rounds of family-finding consumed.",
+  "provenance": [
+   {
+    "anchor": "Reproduced independently; my arithmetic matches the scoreboard's to rounding. **The binding risk is",
+    "commit": "7bb63e0d",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "settled_by": "Recompute the extremal census and the budget at a* = 8193 from the scoreboard's own figures, stating which rung each count belongs to. The two statements may be measuring different rungs of the menu rather than disagreeing; if so, say which rung binds. If they disagree at the same rung, the later reproduction wins and the 3.8 figure is superseded."
  }
 }

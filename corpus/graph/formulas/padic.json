@@ -41,6 +41,51 @@
   },
   "verified_how": "Proved from v(1 - zeta^m) = 2^{v_2(m)}; checked in experiments/ns1003ct_balltree.py (10 s), banked in the same commit."
  },
+ "M.assignment_lemma": {
+  "area": "padic",
+  "expr": "for M square over Z[zeta] with v(M_{r,l}) = C_{r,l}, m = min_sigma sum_r C_{r,sigma(r)} and mu = #{sigma : cost(sigma) = m}:   v(det M) = m if mu is ODD, and &gt; m if mu is EVEN",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Any square matrix over the ramified cyclotomic ring. det M = sum_sigma sgn(sigma) prod_r M_{r,sigma(r)}, each term of valuation cost(sigma); the terms at the minimum are pi^m times units with sgn(sigma) = 1 and units = 1 mod p, so they sum to pi^m (mu + O(p)), and everything else is deeper.",
+  "kind": "IDENTITY",
+  "payoff": "The campaign's entire mechanism restated with NO RING IN IT: every case ever proved is mu = 1, and every open case is mu even. That is the earliest statement of the parity rule inside this run -- the merge rule, the singles parity and the proved parity dichotomy are the same fact in three later coordinate systems, and none of them cites this one.",
+  "provenance": [
+   {
+    "anchor": "> `v(\\det M) = m` if `μ` is **odd**, and `> m` if `μ` is **even**.",
+    "commit": "90935ebd",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C": {
+    "range": "non-negative integers",
+    "role": "the valuation cost matrix"
+   },
+   "M": {
+    "range": "matrices over Z[zeta_{2h}]",
+    "role": "a square matrix of records"
+   },
+   "m": {
+    "range": "non-negative integers",
+    "role": "the assignment optimum"
+   },
+   "mu": {
+    "range": "positive integers",
+    "role": "the number of minimum-cost assignments"
+   },
+   "v": {
+    "range": "non-negative integers",
+    "role": "the p-adic valuation"
+   }
+  },
+  "verified_how": "Proved in three lines; verified 1116 of 1116 in experiments/ns1003cp_assignment.py, banked in the same commit."
+ },
  "M.band_law_and_the_two_speeds": {
   "area": "padic",
   "expr": "band(V_d) = 1 + 2 v_2(d)  for depth &lt;= 4;  band_{2h}(x) = (1/2) band_h(x + sigma x);  [h; h/2]_zeta = i sqrt2 (1 + O(p^{3h/4})),  v([h;h/2] - i sqrt2) = 5h/4",
@@ -145,6 +190,60 @@
    }
   },
   "verified_how": "B1 checks the identity as ring elements; B2 checks the valuation line on 598 cells at h = 8, 16, 32 with corner layers included; B4 checks the Walsh reading; B5 checks the generating product. Harness experiments/ns1003dp_binomial.py (5 s), banked in the same commit."
+ },
+ "M.checkerboard_multiplicity": {
+  "area": "padic",
+  "expr": "on the ruler-Toeplitz cost matrix C_{r,l} = 2^{v_2(w+r-l+1)} - 1:  the zero entries are ONE DIAGONAL PARITY CLASS, a zero-cost assignment exists iff nw is even, and then  mu = ceil(n/2)! floor(n/2)!  -- which is ODD iff n &lt;= 2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every wall pair whose window T1 covers, not just odd walls: for general a the entries are 2^a times the same ruler matrix, and minimum-cost assignment is SCALE-INVARIANT -- identical zero set, identical optima, identical mu. When no zero assignment exists (w odd, n odd) the multiplicity is still even throughout.",
+  "kind": "IDENTITY",
+  "payoff": "A NO-GO for the campaign's own tool: the assignment bound is tight iff q at most 1, so (TOE) is invisible to the first-order ultrametric method for every q at least 2 -- and the wall does not appear, so the no-go is not escaped by choosing a different wall. It also explains the rank-2 theorem from the other side: the optimum has that multiplicity BECAUSE the mod-p matrix is the checkerboard.",
+  "provenance": [
+   {
+    "anchor": "> **which is odd iff `n ≤ 2`.** Hence the assignment bound is tight **iff `q ≤ 1`**.",
+    "commit": "90935ebd",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "**The wall does not appear.** For a general `a` the entries are `2^a` times the same ruler matrix,",
+    "commit": "e373fcfc",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C": {
+    "range": "non-negative integers",
+    "role": "the ruler-Toeplitz cost matrix"
+   },
+   "a": {
+    "range": "0 .. k-1",
+    "role": "v_2(d)"
+   },
+   "mu": {
+    "range": "positive integers",
+    "role": "the number of minimum-cost assignments"
+   },
+   "n": {
+    "range": "positive integers",
+    "role": "the matrix size, q+1"
+   },
+   "q": {
+    "range": "non-negative integers",
+    "role": "the degree of H"
+   },
+   "w": {
+    "range": "non-negative integers",
+    "role": "the window offset"
+   }
+  },
+  "verified_how": "Proved; 0 mismatches in 280 (q,w) pairs with q at most 7, and the even-multiplicity fallback checked where no zero assignment exists. Harness experiments/ns1003cp_assignment.py, banked in the same commit; the wall-independence is a separate two-line scale-invariance argument banked one commit later."
  },
  "M.corner_valuation_splits_into_three": {
   "area": "padic",
@@ -638,6 +737,22 @@
  },
  "M.parity_dichotomy": {
   "area": "padic",
+  "edges": [
+   {
+    "kind": "kin",
+    "provenance": [
+     {
+      "anchor": "This is the campaign's entire mechanism restated with no ring in it: **every case ever proved is",
+      "commit": "90935ebd",
+      "date": "2026-09-11",
+      "file": "THE_OCTAVE_CHAIN.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.assignment_lemma",
+    "verified_how": "Kin, not support, and it DATES the mechanism. The assignment lemma is the earliest statement inside this run -- \"every case ever proved is mu = 1; every open case is mu even\" -- and the singles parity, the merge rule and the proved parity dichotomy are the same fact in three later coordinate systems, none citing another. Read backwards, the dichotomy arrives first and the lemma last, which is how the duplication was seen at all. The common cause is that the residue field at the ramified prime is F_2."
+   }
+  ],
   "evidence": [
    {
     "commit": "a1d49811",
@@ -735,6 +850,47 @@
    }
   },
   "verified_how": "Proved, and verified on EVERY automorphism at h = 8, 16, 32, 64, 128. Harness experiments/ns1003ct_balltree.py (10 s), banked in the same commit."
+ },
+ "M.rank2_theorem": {
+  "area": "padic",
+  "expr": "for every wall pair, every section, every conductor and every INTERIOR Toeplitz window of any size n:  M mod p is the checkerboard M_{r,l} = [w+r-l even],  and  rank_{F_2}(M mod p) = min(2, n)  EXACTLY",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Interior windows at any conductor. Since p divides 2, every lift is 1 mod p and e_j(T) = C(h-2, j) mod p; with h-2 = 1^{k-1}0, Lucas makes that odd exactly for j EVEN, so the reduced matrix is the checkerboard, which is a sum of two rank-one matrices, independent for n at least 2.",
+  "kind": "IDENTITY",
+  "payoff": "Settles the Reeds-Sloane question at the first level and closes it: over a DVR the rank mod p^m is #{i : d_i &lt; m}, so the elementary-divisor profile IS the linear-complexity profile for every modulus at once -- and here exactly TWO divisors vanish while n-2 are positive. The shortest LFSR over F_2 has length 2 ALWAYS, independent of window size, wall, section and conductor, so feeding it more data buys nothing. All of (TOE)'s content lives strictly above the residue field.",
+  "provenance": [
+   {
+    "anchor": "> $$\\mathrm{rank}_{𝔽_2}(M \\bmod 𝔭) \\;=\\; \\min(2,n)\\qquad\\textbf{exactly.}$$",
+    "commit": "b3855b8a",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M": {
+    "range": "matrices over Z[zeta_{2h}]",
+    "role": "the interior Toeplitz window of records"
+   },
+   "e_j": "O.e_j",
+   "n": {
+    "range": "positive integers",
+    "role": "the window size"
+   },
+   "p": {
+    "range": "v(p) = 1",
+    "role": "the ramified prime"
+   },
+   "w": {
+    "range": "non-negative integers",
+    "role": "the window offset"
+   }
+  },
+  "verified_how": "Proved by Lucas in three lines; verified on 9900 interior windows at h = 8, 16, 32 with q at most 6, every wall, sampled sections. Harness experiments/ns1003cp_assignment.py, banked in the same commit. This makes section 29(e)'s \"the mod-2 shadow is strictly weaker than the truth\" exact and quantitative: the shadow carries two bits and no more."
  },
  "M.suboctave_first_odd_wins": {
   "area": "padic",

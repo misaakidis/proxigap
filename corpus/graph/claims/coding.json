@@ -6338,6 +6338,48 @@
   "status": "PROVED",
   "verified_how": "[P] R536, both bounds verified"
  },
+ "K.coding.the_live_risk_is_that_safety_at_8193_may_be_false": {
+  "concepts": [
+   "C.census_mass_horizon",
+   "C.entropy_census",
+   "C.invisibility_budget"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics",
+   "D.complexity"
+  ],
+  "evidence": [
+   {
+    "commit": "7bb63e0d",
+    "file": "THE_OCTAVE_CHAIN.md",
+    "kind": "COMPUTATION",
+    "measures": "the extremal census at a* = 8193 after each round of family-finding, as a multiple of C(128,62), against the budget",
+    "null": "the budget eps*|F| = 2^126.857; the census figure is a LOWER bound, so every revision can only shrink the margin and never widen it",
+    "scale": "the prize instance; four rounds (sections 123, 146, 162-164, and the conditional pi-pencil)",
+    "verdict": "margin 2.78, 2.45, 2.34 bits, and 1.58 conditionally; safety at 8193 is false at 6.84 x C(128,62)"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.safety",
+  "payoff": "Redirects effort. Two days of work went into whether the general line is covered; it is, and the real front is the census count at the answer point, where the margin has run 2.78, 2.45, 2.34 bits as families were found and would go to 1.58 if one more is disjoint. A factor of 6.84 makes safety at 8193 false outright, and section 115 already moved the answer point once, from 4097 to 8193, when the two-term lines were found to pierce.",
+  "provenance": [
+   {
+    "anchor": "not that safety at `8193` is unprovable — it is that safety at `8193` may be false.** There is",
+    "commit": "7bb63e0d",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The general line IS owned -- the O026 lane moved to pencils at section 123 and carries the census-bearing free-row pencils to one field statement at conductor 256 -- so the earlier reading that it was unscoped is corrected. What is exposed instead is quantitative and worse: every round of analysis finds more families, and the binding risk is that safety at 8193 may be FALSE.",
+  "states": "M.answer_point_margin_trajectory",
+  "status": "MEASURED",
+  "verified_how": "Read at source and reproduced independently, matching the scoreboard's arithmetic to rounding. The ownership correction is sourced to O026 section 123 (2026-09-06), which retracts the coordinate-line margin in text and carries free-row pencils through sections 124-125, 136-146 to (IB-prime) at section 145. The margin rows are sourced to sections 123, 146 and 162-164 separately. The conditional row depends on the pi-pencil's disjointness, which is OPEN."
+ },
  "K.coding.the_load_path_shrank": {
   "concepts": [
    "C.absence_taxonomy",

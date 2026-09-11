@@ -1310,6 +1310,62 @@
   },
   "verified_how": "Proved in three lines in the note; checked in experiments/ns1003cs_corner_b2.py (15 s), banked in the same commit. The second-digit alternation of the odd-t units follows from the same equation."
  },
+ "M.half_circle_partial_sum_law": {
+  "area": "cyclotomic",
+  "evidence": [
+   {
+    "commit": "a54e7d8b",
+    "file": "THE_OCTAVE_CHAIN.md",
+    "kind": "COMPUTATION",
+    "measures": "the excess depth D(j) of the odd half-circle partial sums, at every odd cutoff",
+    "null": "the law is fitted on all cutoffs and then checked for h-dependence -- the point of the measurement is that h does NOT appear, which a per-conductor fit could not have shown",
+    "scale": "every odd j below h-1 at h = 8, 16, 32, 64, 128",
+    "verdict": "exact everywhere; D depends only on v_2((j+1)/2) and not on h"
+   }
+  ],
+  "expr": "with p_t the half-circle records, N = (j+1)/2, e = v_2(N),  D(j) = v( sum_{t odd &lt;= j} p_t ) - (h-1):   D = 0 if e = 0,  D = 1 if e = 1,  D = 2^{e+2} - 5 if e &gt;= 2   -- and D DOES NOT DEPEND ON h",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Every odd j below h-1; j = h-1 is the full sum and is separate. Exact at h = 8, 16, 32, 64, 128. Each p_t with t odd sits at h-1, an even number of them cancel the leading digit, and D says how many further digits cancel -- indexed only by the 2-adic valuation of how many have been added.",
+  "kind": "IDENTITY",
+  "payoff": "The b = 2 ground law -- the one measured input T1-prime rested on -- is exactly the e = 1 line of this law. And the statement mentions neither the wall, nor the section, nor the corner, nor the conductor, so the remaining obligation for that stratum is conductor-free.",
+  "provenance": [
+   {
+    "anchor": "**`D` does not depend on `h`.** The partial sums of the odd half-circle records have a universal",
+    "commit": "a54e7d8b",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "D": {
+    "range": "non-negative integers",
+    "role": "the excess depth of the partial sum over h-1"
+   },
+   "e": {
+    "range": "non-negative integers",
+    "role": "v_2((j+1)/2)"
+   },
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "j": {
+    "range": "odd, below h-1",
+    "role": "the odd cutoff"
+   },
+   "p_t": {
+    "range": "Z[zeta_{2h}]",
+    "role": "the t-th half-circle record"
+   }
+  },
+  "verified_how": "Exact on EVERY odd j below h-1 at h = 8, 16, 32, 64, 128 -- found by probing the wall-free sum at every odd cutoff rather than only the needed ones. Harness experiments/ns1003cn (the L3 harness of the same commit)."
+ },
  "M.master_equation_for_every_record": {
   "area": "cyclotomic",
   "expr": "e_j(T) = (-1)^j sum_{F subset F_0} 2^{|F|} zeta^{sum F} Delta_{W_0 union F}[x^{|W_0|-2} Lambda_j],   Lambda_j(x) = sum_{t &lt;= j} (-1)^t zeta^{C(t,2)} [h;t]_zeta x^{j+1-t}",
