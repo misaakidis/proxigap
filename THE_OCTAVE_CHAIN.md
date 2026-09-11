@@ -1300,6 +1300,127 @@ ceiling `5h/2-6 = 154`. Coset search over a `52`-dimensional kernel has reached 
 law holds here, `(K1^{++})`'s window fails at `k = 6` and §58's `5h/2-6 < 3h` route to `(K1)` falls
 with it; the `O(\log h)` digit budget would be the correct shape. **Not settled.**
 
+### THE FOLD — one identity, and the wall calculus is gone `[P]`+`[T]` (new, 2026-09-11)
+
+Harness `experiments/ns1003dg_fold.py` (15 s, stdlib), F1–F7 all PASS.
+
+Everything above this line was built by hand: divided differences, wall functions, displacement
+calculus, census, coset search. All of it is a corollary of **one identity**, and the identity is
+forced by the fact that the two lifts of a class are *negatives of each other*.
+
+#### (F) The fold
+
+For a section `T` with `s_c = ε_cζ^c`, put `P_T(X) = \prod_{c∈V}(1+ε_cζ^cX) = \sum_j e_j(T)X^j`.
+Then `(1+ε_cζ^cX)(1-ε_cζ^cX) = 1-ζ^{2c}X^2`, with `ε_c^2 = 1` — **the sign cancels**. Hence
+
+$$\boxed{\;P_T(X)\cdot P_T(-X) \;=\; \prod_{c∈V}\bigl(1-ζ^{2c}X^2\bigr) \;=\; Q(X^2)\;}$$
+
+and the right-hand side **does not depend on the section**. Comparing coefficients of `X^{2n}`
+(odd coefficients cancel identically):
+
+$$\textbf{(F)}\qquad \sum_{u+w=2n}(-1)^u e_u(T)\,e_w(T) \;=\; q_n .$$
+
+This is the crystalline fold made exact: `P_T \mapsto Q` is Frobenius, `P_T(X)P_T(-X)` is its norm,
+and `Q` is the ground one octave down. `S2`'s Frobenius tower is exactly **(F) read mod 2**.
+
+#### (G) The ground, in closed form, with no wall function
+
+`Q(Y) = (1-Y^h)/\bigl((1-Y)(1-ηY)\bigr)` with `η = ζ^{2d}`, so for `n ≤ h-2`
+
+$$\textbf{(G)}\qquad q_n \;=\; 1+η+\cdots+η^n \;=\; \frac{1-η^{\,n+1}}{1-η},\qquad
+ v(q_n)=v(1-ζ^{2d(n+1)})-v(1-ζ^{2d}).$$
+
+With `v(1-ζ^t) = 2^{\min(v_2(t),k)}` and `∞` iff `2h \mid t`, and `a = v_2(d)`, `b = v_2(n+1)`:
+
+| | |
+|---|---|
+| `a+b < k` | `q_n ≠ 0` and `v(q_n) = 2^{a+1}(2^b-1)` |
+| `a+b ≥ k` | `q_n = 0`, **exactly** |
+
+No cap case ever occurs: the cap and the vanishing are the same condition. F2 checks all `1235`
+cells at `h = 8,16,32`. **This is `§96`'s wall function, derived in two lines instead of measured.**
+
+#### T1, with no case analysis, no phases, no census
+
+Take `n = j` in (F) and split off the diagonal `u = w = j`:
+
+$$\textbf{(\*)}\qquad (-1)^j e_j(T)^2 \;+\; 2\,Σ_j(T) \;=\; q_j,\qquad
+  Σ_j(T)=\sum_{u<j}(-1)^u e_u(T)e_{2j-u}(T).$$
+
+**Off the corner** (`a+b<k`): `v(q_j) = 2^{a+1}(2^b-1) < 2^{a+b+1} \le 2^k = h = v(2)`, so
+`v(2Σ_j) \ge h > v(q_j)` and the two terms of `(\*)` **cannot cancel**. Therefore
+
+$$2v(e_j(T)) = v(q_j),\qquad\text{i.e.}\qquad v(e_j(T)) = 2^a(2^b-1)\quad\text{for EVERY section.}$$
+
+That is T1 — previously a `[P]` with a hand-built proof and an octave-gap lemma — in **three lines**,
+and the hypothesis `2h \nmid d(j+1)` is revealed as nothing but `q_j ≠ 0`. F3: `6192` cells, PASS.
+
+#### The corner is exactly `q_j = 0`, and there (\*) becomes a recursion
+
+**In the corner** (`a+b ≥ k`) `q_j` vanishes identically and `(\*)` collapses to `e_j(T)^2 = \mp 2Σ_j(T)`:
+
+$$\textbf{(C)}\qquad 2\,v(e_j(T)) \;=\; h \;+\; v\bigl(Σ_j(T)\bigr).$$
+
+The octave `h` in (C) **is** `v(2)`. Every "`h`" that this campaign has been tracking — the octave
+gap, the protected zone, the `2h` and `3h` thresholds of the digit ladder — is this one `v(2)`
+appearing in this one identity. F4: `728` cells, PASS.
+
+#### Octave rigidity — the only mechanism there ever was
+
+`-1 ≡ 1 \pmod 2`, so flipping a lift changes `e_j` by a multiple of `2`:
+`e_j(T) ≡ e_j(V) \pmod 2` (this is `S1`). Since `v(2) = h`:
+
+$$\textbf{(R)}\qquad v(e_j(V)) < h \;\Longrightarrow\; v(e_j(T)) = v(e_j(V))\ \text{ for every section.}$$
+
+**Below one octave the section is invisible.** F5: `8352` cells, PASS. Together with T1 (whose value
+`2^a(2^b-1) < 2^{a+b} \le h` is *always* under the octave) this says: the max equals the ground
+except in the corner *and* above the octave. `L1`, `§120`'s domination, and the "protected zone" of
+`L14(b)` are all this one line.
+
+#### Even layers are free, by Lucas, in one line
+
+`m = h-2 = \underbrace{1\cdots1}_{k-1}0` in binary, so `\binom{m}{j}` is odd exactly when `j` is
+even. With `e_j(T) ≡ \binom{m}{j} \pmod{\mathfrak p}`: **`v(e_j(T)) = 0` for every even `j` and every
+section**, hence `e_j(T) ≠ 0` there with no argument at all. F7. Half of `(K1)` is free.
+
+#### The ladder, and the honest frontier
+
+By the flip expansion `e_j(T)=\sum_{G⊆F}(-2)^{|G|}ζ^{σ(G)}e_{j-|G|}(V\setminus G)`, the class of
+`e_j(T)` mod `2^{r+1}` is a polynomial of **degree `\le r`** in the flip indicator `f∈\mathbb F_2^V`:
+
+| level | the map `F \mapsto e_j(T)/2^r \bmod 2` | consequence |
+|---|---|---|
+| `0` | **constant** (`= e_j(V)`) | rigidity (R) |
+| `1` | `\mathbb F_2`-**affine**: `e_j(V)/2 - \sum_{s∈F}ζ^se_{j-1}(V\setminus s)` | `\max_F v = h+i^*`, `i^*` a greedy `\mathbb F_2` distance — **`S1′` derived, not guessed** |
+| `2` | **quadratic** — the carry of the level-1 form | open; *this is where the census came from* |
+
+F6 verifies level-1 affinity directly and checks `h+i^*` against exhaustive maxima. At `h=16`, wall
+`d=8`, layer `j=7` the exhaustive profile is `\{22:8192,\;24:8192\}` — a single `\mathbb F_2`
+condition splitting the `2^{14}` sections exactly in half, which is precisely what an affine level-1
+map predicts.
+
+#### What this retires, and what it does not
+
+Retired as *derived corollaries*, not deleted: `L1` (octave gap) `⊂` (R); `T1` `⊂` (\*) off the corner;
+`§96`'s wall function `⊂` (G); `S2`'s Frobenius tower `=` (F) mod 2; `S1′` `=` level 1 of the ladder;
+`L14(b)`'s protected zone `=` `v(q_j)<h`. The `4,8,16` of §§114/`S1′` are, finally, `v(2)=h`.
+
+**Not retired.** The corner max above the octave — `(CM)` — is still open, and the fold says exactly
+why: level `2` of the ladder is quadratic over `\mathbb F_2`, and a quadratic form is where a
+"census" is unavoidable unless something else breaks it. The hill-climb reported in the decisive-cell
+note above is now understood to be **unreliable**: at `h=64`, `d=32`, `j=31` it returned `148`, which
+is *below the ground* `154`, because a `52`-dimensional single-flip hill climb cannot reach an
+isolated deep point. `[X]` — **the `146`/`148` samples for that cell are withdrawn; they were local
+optima, not evidence about the law.** The cell's true max is `\ge 154` (the ground attains it) and
+`(K1^{++})`'s ceiling `5h/2-6 = 154` is therefore **met, not yet exceeded**; whether it is exceeded
+is exactly whether the law's `160` is attained. **Still not settled.**
+
+**Fence.** (F), (G), (\*), (C), (R) and level-1 affinity are proved and verified. `(CM)` is open. The
+corner above the octave is one quadratic `\mathbb F_2` problem, named and localized, not a census
+over `2^{h-2}` sections.
+
+**The prize is not proved.**
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
