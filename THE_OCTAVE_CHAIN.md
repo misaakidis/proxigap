@@ -121,6 +121,18 @@ way round (Theorem 41 plus an explicit evaluation of `e_1`); T1 subsumes that an
 
 ---
 
+**2026-09-11 · Finding 3 — the fold descent is tight; T1's off-by-one does not recur `[T]` (dead end).**
+Probe (ii) below, executed. NS1002 §27(b) descends a gap of length `L` at conductor `n` to gaps of
+`⌊L/2⌋` at `n/2` and certifies period `M = 2^{⌈\log_2(L+1)⌉}`; its consequence (ii) claims tightness.
+Measured exhaustively over **all** `2^n` subsets at `n = 8` and `n = 16`: for every attained gap
+length, the *minimum* actual period over all sets with that gap equals the certified period exactly
+(`L = 1,…,7,15`; `0` sets below the certificate). The bound is attained, not conservative. So the
+descent concedes nothing, and the suspicion T1 generated — that arguments phrased on the fold are
+systematically one octave weak — is **specific to §120's energy identity, not a habit of the
+campaign**. Probe closed negative (`explore192.py`).
+
+---
+
 ## 3. Direction — reassessed after T1
 
 **The octave mechanism is now exhausted as a route to the rest of the corner, and this should be
@@ -142,7 +154,8 @@ first-order term is automatically one digit deeper, `v ≥ h+1`. That upgrades T
 (`d = h/2`, `j ≡ 3 \bmod 8`) sits at exactly `v(\text{ground}) = h`. Worth landing; it is one
 stratum, not a mechanism.
 
-**(ii) The idea worth more than the stratum: the fold loses an octave that need not be lost.**
+**(ii) `[X]` CLOSED NEGATIVE — see Finding 3. The idea worth testing was: the fold loses an octave
+that need not be lost.**
 T1's whole content is that the campaign was reading the *folded* quantum integer `[j+1]_{ω^d}`
 (`ω = ζ²`, conductor `h`) where the record's own crystal `[j+1]_{ζ^d}` lives at the full conductor
 `2h` and survives one step longer. That is a general suspicion about this campaign's habits, not a
@@ -154,11 +167,70 @@ chain needs `(K1)` at every `j`. If each fold step is conceding an octave the fu
 not concede, the descent terminates earlier and `(K1)` is needed at a larger conductor, or not at
 all. **This is the next probe.**
 
-**(iii) If (ii) fails: the general-line bridge.** Tonight's audit (Finding 1) showed this is the
+**(iii) (ii) failed, so: the general-line bridge — now the live target.** Tonight's audit (Finding 1) showed this is the
 unowned obligation, that it is *not* `(K1)`, and that `THE_PROOF`'s own open item 3 calls the
 section-free form "the right target". High value, no purchase yet.
 
 **(iv) Doc hygiene, last.** `HANDOFF.md` (2026-08-13) and `PRIZE_GRAPH.md` §2's stale "(O1) OPEN"
 line both produced wrong answers in the session that started this file.
+
+**The prize is not proved.**
+
+---
+
+## 4. The chain, sufficient and necessary
+
+*Every link below was read at source during this run, not relayed from a summary. Marks are mine.*
+
+### 4.1 The necessary-and-sufficient statement — proved
+
+**`(E0)` the exact-rung lemma `[P]`** (NS1001 §6; verified at source — a two-inclusion proof, the
+`⊆` direction by a connectivity/gluing argument on `(k+a)`-subsets, consequence (c)(i)):
+$$\varepsilon_{\mathrm{mca}}\big(𝒞,\ 1−ρ−a/n\big)\;=\;\max_ℓ\frac{|\mathrm{Cert}_a(ℓ)|}{|𝔽|}\qquad\text{exactly, every pencil, every field.}$$
+
+> **The prize is: determine `\max_ℓ|\mathrm{Cert}_a(ℓ)|` two-sidedly.** There is no lossy step
+> between the two — no `\sqrt{}` loss, no union bound. This is not a route to the problem; it *is*
+> the problem, and `δ^* = 1−ρ−a^*/n` with `a^*` the rung where the max crosses `ε^*|𝔽|`.
+
+Everything else in this section is the evaluation of that one quantity.
+
+### 4.2 The attack half — done `[P]`
+
+`\max_ℓ|\mathrm{Cert}_a(ℓ)| > ε^*|𝔽|` for `a < a^*`: THE_PROOF §11 = CHAIN_PAPER item 66 Theorem A,
+unconditional, **every rate, every field containing `μ_n`**, modulo `(O4)` (★ numeral distinctness
+mod `p`; instant at Goldilocks, `N_2`-certificate at BLS12-381 `r`). At `n = 2^{20}`, `ρ = 1/2`:
+`a^* = 8193`, `δ^* = 1/2 − 8193/2^{20} = 0.4921865`.
+
+### 4.3 The safety half — the honest decomposition
+
+`\max_ℓ|\mathrm{Cert}_a(ℓ)| ≤ ε^*|𝔽|` for `a ≥ a^*`. **The max is over *all* lines**, and the
+repository's chains evaluate it only on one class. Splitting by line type:
+
+| | statement | status |
+|---|---|---|
+| **S1** | **cyclotomic lines `X^mE_D`.** Piercing `⟺ E_{T⊎D}` has a gap of length `a−1` (O026 §§116(e), 117(d)) | the only class any chain evaluates |
+| S1a | *structure*: a gap forces periodicity — the fold descent, `L ↦ ⌊L/2⌋`, `n ↦ n/2` | `[P]` NS1002 §27(b), **and tight** (Finding 3) |
+| S1b | *base*: pair-free ⟹ no gap at all = O026 §99 = `(K1)` | **open**; `j ≤ 3` closed at every prime power (O026 §79, §86, sharp); and **T1** closes the wall-pair family wherever `2h ∤ d(j+1)` |
+| S1c | *quantitative base*: `(TOE)`, Toeplitz-minor non-vanishing for `q < |S|` (unrestricted form refuted) | **open** |
+| S1d | *defect count*: `defect + gap ≤ period − 1`, sharp | `[P]` NS1003 §30 |
+| S1e | *modular residue* `(O2𝔭)`: per-line record-window equidistribution mod `p` | **open** |
+| **S2** | **general lines.** Piercing is a codim-`(a−1)` **linear section** of the locator variety (B129(iii)), *not* a coordinate window. The bridge is B129(b)'s extremality clause — **retracted on measurement** (B130, verified at source: `(16,4,4)` count `9 >` the spread-`4` count; `(32,25,3)` count `65`). Surviving options: **(A)** extremality with `a/n → 0` + Lucas alignment as explicit hypotheses, or **(B)** a **section-free** uniform bound | **open, and unowned.** THE_PROOF's own open item 3 calls (B) "the right target" |
+| **S3** | the named prime: `(K2)`/`(O3)` cleanness. Closed form `1 + \#\mathrm{TIV} = (3^L + 2L\,\mathrm{Tr}(u_0))/p` (O026 §113); weight `≤ 15` certified by Minkowski; the rest is exact enumeration at `≈ 2^{84}` nodes | finite and decided, out of reach |
+| **S4** | bookkeeping: propagation (NS1001 §14(b),(e)) **untouched**; `s' ≠ 1` (FB3, first branch); `(O5)` the menu; `(O6)` interleaving — the List Challenge otherwise follows MCA (`[P]`, R536) | open |
+
+### 4.4 Verdict
+
+- **Necessary and sufficient**, with no slack: determine `\max_ℓ|\mathrm{Cert}_a(ℓ)|` two-sidedly.
+  `(E0)` makes this an identity, not a reduction.
+- **Sufficient** for the safety half: S1b + S1c + S1e + **S2** + S3 + S4.
+- **Not sufficient**: S1 alone — which is exactly what `THE_COMPLETE_CHAIN.md` claims, and why its
+  "two hypotheses" headline is wrong (Finding 1).
+- The elegant parametric residue of `(K1)` on the wall-pair family, after T1:
+  $$\textbf{open exactly on } 4 \mid d \ \textbf{ and } \ 4 \mid (j+1).$$
+
+### 4.5 What this run added
+
+`(E0)` verified at source · **T1** and its corollary C1 · Finding 1 (S2 is a separate, unowned
+obligation and is *not* `(K1)`) · Finding 3 (S1a is tight; T1's off-by-one does not recur).
 
 **The prize is not proved.**
