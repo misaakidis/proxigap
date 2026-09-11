@@ -122,6 +122,38 @@
   "status": "PROVED",
   "verified_how": "the classification of vanishing sums at prime-power order"
  },
+ "K.combinatorics.a_gap_forces_one_weight_class": {
+  "concepts": [
+   "C.constant_weight_code",
+   "C.lucas",
+   "C.delsarte_lp"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.coding",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.general",
+   "G.smooth"
+  ],
+  "object": "O.family",
+  "payoff": "Narrows the search for a gap from all 2^m sections to one Hamming sphere, for every family at once, and connects the safety condition to Lloyd's theorem for perfect codes -- the flip weight must be an integer root of a Krawtchouk polynomial. It does not close (K1): the class |F| = m/2 is exponentially large.",
+  "provenance": [
+   {
+    "anchor": "codes. Two root families exist and **both are proved**, by palindromy of `P(z)=(1-z)^f(1+z)^{m-f}`,",
+    "commit": "8363a696",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A gap at an odd layer other than the middle forces the flip weight to be exactly m/2; a gap at the middle layer forces it odd; every even layer is free. This holds for ANY leaf set, section and conductor -- the first result of the run that never mentions the wall or the exponents -- and reduces (K1) to one weight class, which is still exponentially large.",
+  "states": "M.krawtchouk_root_families",
+  "status": "PROVED",
+  "verified_how": "Both root families are proved by palindromy of (1-z)^f (1+z)^{m-f}; KR2 confirms them and KR5 checks the even-layer consequence on 43 428 cells. KR3 -- that there are no OTHER integer roots for m = 2^k - 2 -- is measured at k at most 8 and is not proved. Harness experiments/ns1003dq_krawtchouk.py (4 s)."
+ },
  "K.combinatorics.a_gap_has_four_equivalent_forms_and_none_counts": {
   "concepts": [
    "C.large_values"

@@ -6094,5 +6094,89 @@
   "via": [
    "C.ultrametric_energy"
   ]
+ },
+ {
+  "from": [
+   "M.binomial_form"
+  ],
+  "introduces_hypothesis": "none -- the step uses only that the residue field at the ramified prime is F_2, which holds at every conductor of the family",
+  "provenance": [
+   {
+    "anchor": "**every minimising term is `\\mathfrak p^M` times a unit.** The residue field is `\\mathbb F_2`, so each",
+    "commit": "a1d49811",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.parity_dichotomy",
+  "verified_how": "Two lines in the note: write N_i = 2^{a_i} u_i with u_i odd and p^h = 2.pi with pi a unit, so a minimising term is (-1)^i u_i pi^{-a_i} p^M -- p^M times a unit. Every unit is 1 mod p because the residue field is F_2, so the minimising terms sum to c mod p. Confirmed on 1078 cells by B8 in experiments/ns1003dp_binomial.py.",
+  "via": [
+   "C.total_ramification",
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.krawtchouk_first_moment"
+  ],
+  "introduces_hypothesis": "silently assumes sum_i (-1)^i N_i p^i is a UNIQUE representation of the element -- which is false, since p^h is an associate of 2",
+  "provenance": [
+   {
+    "anchor": "$$\\textbf{(KR)}\\qquad K_j(|F|;m)\\ne 0 \\;\\Longrightarrow\\; e_j(T)\\ne 0 .",
+    "commit": "8363a696",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "standing": "REFUTED",
+  "to": "M.krawtchouk_forces_nonvanishing",
+  "verified_how": "none -- the step is the error, and both endpoints are fine. M.krawtchouk_first_moment is proved exhaustively; the conclusion is a tombstone. Retracted at f65e3125 with KR6 as the witness: 41 of 78 cells at h = 16 have K_j != 0 together with v(e_j) &gt; 0.",
+  "via": [
+   "C.lucas",
+   "C.constant_weight_code"
+  ]
+ },
+ {
+  "from": [
+   "M.lucas_digits_of_zeta",
+   "M.binomial_form"
+  ],
+  "introduces_hypothesis": "some N_i with i &lt; h is odd -- i.e. the cell is BELOW the octave; the step says nothing in the corner",
+  "provenance": [
+   {
+    "anchor": "| **19** | if some `N_i` with `i<h` is **odd** then `v(e_j(T)) = \\min\\{i:N_i\\text{ odd}\\}`, **proved** | terms `i<i_0` have `v\\ge h+i>i_0`; terms `i>i_0` have `v\\ge i>i_0` |",
+    "commit": "f0ee7599",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.suboctave_first_odd_wins",
+  "verified_how": "One line each way in the note: terms with i &lt; i_0 carry a factor 2 so sit at v &gt;= h + i &gt; i_0, terms with i &gt; i_0 sit at v &gt;= i &gt; i_0. Checked at D4 on 268 layers exactly and at B6 for the corner characterisation.",
+  "via": [
+   "C.lucas",
+   "C.carry_law"
+  ]
+ },
+ {
+  "from": [
+   "M.binomial_form"
+  ],
+  "introduces_hypothesis": "none -- specialising the binomial moment to i = 0, where C(sigma(S), 0) = 1 and the exponents drop out entirely",
+  "provenance": [
+   {
+    "anchor": "the **Krawtchouk polynomial** (KR1, exhaustive to `m = 12`). So for any leaf set of size `m`, any",
+    "commit": "8363a696",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.krawtchouk_first_moment",
+  "verified_how": "KR1 checks the resulting identity exhaustively to m = 12 in experiments/ns1003dq_krawtchouk.py.",
+  "via": [
+   "C.constant_weight_code"
+  ]
  }
 ]

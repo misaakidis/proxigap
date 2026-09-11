@@ -76,6 +76,145 @@
   "status": "DERIV",
   "verified_how": "A reading, not a theorem. Supported by the four refuted corner models of the same section, whose common feature is that each tries to compute the corner depth from a metric or parity statistic; and by section 120(e)'s F_257 counterexample, which shows the unramified face where 2 is invertible is one-directional."
  },
+ "K.method.one_cell_carries_two_different_refutations": {
+  "concepts": [
+   "C.falsifier_run",
+   "C.ultrametric",
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "evidence": [
+   {
+    "commit": "32e7c5a7",
+    "file": "experiments/ns1003dr_newton.py",
+    "kind": "COMPUTATION",
+    "measures": "ties in the minimum of h.v_2(N_i)+i, searched for as Newton-polygon edges of slope -1/h",
+    "null": "the earlier sample -- 460 polygons at h = 8, 16 and 1146 cells overall -- which found zero ties; the retraction is the first search that went to h = 32",
+    "scale": "h = 32, d = 16, j = 7, a section with |F| = 13",
+    "verdict": "NP7 exhibits the tie: minimisers (10,1) and (42,0) both give 42 while the true valuation is 49"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Names the cheapest falsifier the campaign has. Two proposed corner laws, a day apart and in different coordinate systems, died at the same (h,d,j) -- so a candidate law can be killed in seconds rather than by a scan, and a law that survives there has cleared the only cell known to have broken anything.",
+  "provenance": [
+   {
+    "anchor": "strength of zero ties in a sample. **The sample was too narrow and `(U)` is false.** NP7 exhibits a",
+    "commit": "32e7c5a7",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "One cell carries both refutations: h = 32, d = 16, j = 7 has sections at v = 49, which on 2026-09-10 broke the corner-depth recursion (49 exceeds V = 48 and is odd, which the recursion cannot produce) and on 2026-09-11 broke the tie-freeness reading with a Newton edge of slope -1/h. A proposed corner law should be tested there first.",
+  "states": "M.newton_polygon_of_the_slice_polynomial",
+  "status": "MEASURED",
+  "verified_how": "Recorded, not re-run. M.corner_depth_recursion_refuted's witness is asserted in experiments/ns1003cm_tower.py at that cell with v = 49 against V = 48; NP7 in experiments/ns1003dr_newton.py exhibits a section of the same cell with v = 49 against a minimum of 42, minimisers (10,1) and (42,0). Whether the two witnesses are the SAME section is not established by either source."
+ },
+ "K.method.three_objects_are_called_N": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.padic",
+   "D.coding",
+   "D.lattice"
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.N_0",
+  "payoff": "Stops the campaign's signature error at the point where it would bite: a reader who meets N_0 in the binomial form and reaches for the dirt count, or for the occupancy criterion's balance condition, gets a wrong object. The newcomer is banked under its own name (M.binomial_form's N_i) rather than sharing an id.",
+  "provenance": [
+   {
+    "anchor": "- **Rigidity is \"the signs vanish mod 2\".** `\\varepsilon_S = \\pm1`, so `N_i \\bmod 2` is section-free",
+    "commit": "f3007c7c",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Three distinct objects are written N here: the dirt count N_0(p) of ternary ideal vectors, the exponent-occupancy counts N_a of the vanishing-sum criterion, and the integer binomial moments N_i of the signed slice. The last two collide at N_0, which is a Krawtchouk value and not a count. Separately Phi_j names both the slice polynomial and the Frobenius identity's correction term.",
+  "states": "M.binomial_form",
+  "status": "PROVED",
+  "verified_how": "Read off the three nodes directly: O.N_0's registry signature (a count of nonzero ternary ideal vectors for a NAMED prime), M.record_is_a_vanishing_sum_of_roots_of_unity's N_a = N_{a+h} criterion, and M.binomial_form's N_i. The Phi_j collision is between M.newton_polygon_of_the_slice_polynomial and M.frobenius_identity_minimal_terms_always_tie."
+ },
+ "K.padic.a_tie_at_the_ramified_prime_is_broken_by_parity": {
+  "concepts": [
+   "C.ultrametric",
+   "C.total_ramification",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.padic",
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "kin",
+    "provenance": [
+     {
+      "anchor": "**every minimising term is `\\mathfrak p^M` times a unit.** The residue field is `\\mathbb F_2`, so each",
+      "commit": "a1d49811",
+      "date": "2026-09-11",
+      "file": "THE_OCTAVE_CHAIN.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.method.f2_turns_every_tie_into_a_census",
+    "verified_how": "Kin, not support. The 2026-09-10 claim is a READING, explicitly fenced there as \"a reading, not a theorem\": because the residue field at the ramified prime is F_2, a tie can only be broken by a parity. The 2026-09-11 proof is exactly that statement made exact -- minimising terms are p^min times units, units are 1 mod p, so the sum is the minimiser count mod p -- and it does not cite the reading. Neither is derived from the other; the second dates the first."
+   },
+   {
+    "kind": "generalizes",
+    "provenance": [
+     {
+      "anchor": "$$\\boxed{\\;v(e_j(T)) = \\min_i\\bigl(h\\,v_2(N_i)+i\\bigr)\\ \\iff\\ \\text{the number of minimisers is ODD},\\;}$$",
+      "commit": "a1d49811",
+      "date": "2026-09-11",
+      "file": "THE_OCTAVE_CHAIN.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.method.a_unique_minimum_is_the_engine_of_every_proved_case",
+    "verified_how": "The earlier claim names the only mechanism that had ever closed a case: a UNIQUE minimal term cannot cancel. The dichotomy widens it from one minimiser to any ODD number of them, with the same two-line reason, and shows the unique case is the c = 1 instance. Verified by reading both statements against each other; the widening is what B8's 1069 odd cells measure."
+   }
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "object": "O.e_j",
+  "payoff": "Promotes the campaign's standing READING -- that at F_2 a tie can only be broken by a parity, which is why every corner attack turns into a count -- to a theorem, and restates the open corner as exactly one question: can the minimiser count stay EVEN all the way down. It also widens the mechanism that closed every previous case (a unique minimal term cannot cancel) from c = 1 to every odd c.",
+  "provenance": [
+   {
+    "anchor": "exactly as before, and is now precisely *\"can the minimiser count stay even all the way down\"*.",
+    "commit": "a1d49811",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "a horizontal span of exactly `h` with a drop of exactly `1` — **an edge of slope `-1/h`**. The `17`",
+    "commit": "32e7c5a7",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Uniqueness of the minimal term was banked twice as settled -- PROVED on 2026-09-08, then restated as (U) and measured on 1146 cells -- and it is false. What is true is proved in two lines: every minimising term is p^min times a unit, every unit is 1 mod p, so v equals the minimum exactly when the minimiser count is ODD.",
+  "states": "M.parity_dichotomy",
+  "status": "PROVED",
+  "verified_how": "Proved in the note in two lines from the residue field being F_2; B8 confirms on 1078 cells (1069 odd all equal, 9 even all strictly greater, none the other way), harness experiments/ns1003dp_binomial.py. The refutation of the earlier reading is an explicit witness, not a sampling gap: h = 32, d = 16, j = 7 has minimisers at i = 10 and i = 42 = 10 + h."
+ },
  "K.padic.blocks_are_equipotential_sets": {
   "concepts": [
    "C.ultrametric",

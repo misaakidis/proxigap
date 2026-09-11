@@ -41,6 +41,69 @@
   },
   "verified_how": "Bands v = 7, 30, 92, 194, 394 on the chains (odd 2^k, 16 2^k); the chain of bands (1,16),(2,32),(4,64),(8,128),(16,256) is 1,3,5,7,9; the residual floor 4, 6, 9, 10, 11, 12 at depths 1..6; v([h;h/2] - i sqrt2) = 5h/4 exact at h = 16..128. Harnesses experiments/ns1003br_depth.py and ns1003bp_horizon.py."
  },
+ "M.binomial_form": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "f3007c7c",
+    "file": "experiments/ns1003dp_binomial.py",
+    "kind": "COMPUTATION",
+    "measures": "the binomial expansion (B), the valuation line (V), section-freeness of N_i mod 2, the Walsh reading, and the generating product",
+    "null": "direct ring arithmetic in Z[zeta_{2h}] -- each identity is checked against the element computed from its definition, not against a model",
+    "scale": "598 (h,d,j,section) cells at h = 8, 16, 32, corner layers included",
+    "verdict": "B1-B6 PASS; the minimum was attained uniquely in every cell tested, which was later shown NOT to hold in general"
+   }
+  ],
+  "expr": "e_j(T) = sum_i (-1)^i N_i p^i,   N_i = sum_{|S|=j} eps_S C(sigma(S), i)  in Z;   v(e_j(T)) >= min_i ( h . v_2(N_i) + i )",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Any class set V inside [0,h), any section T (one lift eps_c zeta^c per class c), every layer j, no octave restriction and no corner case. p = 1 - zeta is the ramified prime of Z[zeta_{2h}] with v(2) = h; the expansion is exact and finite because zeta^e = sum_i C(e,i)(-p)^i. The valuation line is an INEQUALITY in general -- it is an equality exactly under the parity condition of M.parity_dichotomy.",
+  "kind": "IDENTITY",
+  "latex": "e_j(T)=\\sum_i(-1)^iN_i\\mathfrak p^{\\,i},\\qquad N_i=\\sum_{|S|=j}\\varepsilon_S\\binom{\\sigma(S)}{i}\\in\\mathbb Z",
+  "payoff": "Replaces the census as a COMPUTATION and not merely as a framing: eps_S = (-1)^{|S cap F|}, so N_i(F) is the Walsh-Fourier coefficient at the flip set F of S -> C(sigma(S), i) on the j-th slice of the cube, and max_F v(e_j(T)) becomes a statement about 2-adic valuations of Walsh coefficients. A single bivariate product prod_c (1 + eps_c x y^c) yields every N_i at every layer with no enumeration.",
+  "provenance": [
+   {
+    "anchor": "$$\\textbf{(B)}\\qquad e_j(T) \\;=\\; \\sum_i (-1)^i N_i\\,\\mathfrak p^{\\,i},",
+    "commit": "f3007c7c",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_i": {
+    "range": "Z",
+    "role": "integer binomial moment of the signed j-th slice"
+   },
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "eps_S": {
+    "range": "{+1,-1}",
+    "role": "product of the section's signs over S"
+   },
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "p": {
+    "range": "v(p) = 1, v(2) = h",
+    "role": "the ramified prime 1 - zeta of Z[zeta_{2h}]"
+   },
+   "sigma(S)": {
+    "range": "non-negative integers",
+    "role": "sum of the exponents of S"
+   },
+   "v": {
+    "range": "non-negative integers, v(2) = h",
+    "role": "the p-adic valuation"
+   }
+  },
+  "verified_how": "B1 checks the identity as ring elements; B2 checks the valuation line on 598 cells at h = 8, 16, 32 with corner layers included; B4 checks the Walsh reading; B5 checks the generating product. Harness experiments/ns1003dp_binomial.py (5 s), banked in the same commit."
+ },
  "M.corner_valuation_splits_into_three": {
   "area": "padic",
   "expr": "v(e_j(V_d)) = (2^{min(k, a+b)} - 2^a) + 2^a + min_{0 &lt;= n &lt; 2^b} ( n . 2^a + f(2^b - 1 - n) ),  a = v_2 d, b = v_2(j+1)",
@@ -251,6 +314,293 @@
   },
   "verified_how": "Exact ground records computed to h = 1024 with bit-packed subset-sum counts: the component is 9 digits at 128-1024 and 8 at 2048, confirmed directly (tail 10). Section 89's cancellation rule on the drifting feeding slices reproduces 9, 9, 9 and PREDICTS the 8 at 2048, and gives at least 8 at 4096 where the recursion would give 9 -- a second-order cancellation. Harness experiments/ns1003be_ground_tower.py."
  },
+ "M.i0_is_finite_and_section_free": {
+  "area": "padic",
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "$$i_0 := \\min\\{\\,i : N_i \\text{ odd}\\,\\}\\quad\\text{is FINITE},\\qquad i_0 \\le \\deg\\Phi_j.$$",
+      "commit": "44446ad9",
+      "date": "2026-09-11",
+      "file": "THE_OCTAVE_CHAIN.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.binomial_form",
+    "verified_how": "Finiteness is the statement that the slice polynomial's leading coefficient is +-1, which holds because the maximum of sigma(S) over j-subsets is attained by the UNIQUE subset of the j largest classes; section-freeness is the binomial form's own observation that the signs vanish mod 2. NP1 and NP2 check both in experiments/ns1003dr_newton.py."
+   }
+  ],
+  "expr": "i_0 := min{ i : N_i odd }  is FINITE, i_0 &lt;= deg Phi_j;  and i_0 is SECTION-FREE, computed by a superset zeta transform mod 2 of the slice-parity vector",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Any class set, any section, every layer. Finiteness holds because the maximum of sigma(S) over j-subsets is attained by the UNIQUE subset of the j largest classes, so the leading coefficient of Phi_j(x) = sum_{|S|=j} eps_S (1-x)^{sigma(S)} is +-1 and the Newton polygon ends at height 0. Section-freeness holds because the signs eps_S vanish mod 2. Computable with no enumeration and no big integers.",
+  "kind": "IDENTITY",
+  "payoff": "A computable, section-free LOWER bound on the corner maximum: on the 11 cells whose exact maximum is known, i_0 equals the ground in 10, equals the maximum in 4, and satisfies i_0 &lt;= max in all 11 -- including the decisive cell h = 64, d = 32, j = 31 where i_0 = 160 = max while the ground is only 154. It is NOT a closed form and NOT an upper bound (see M.v_le_i0, refuted).",
+  "provenance": [
+   {
+    "anchor": "$$i_0 := \\min\\{\\,i : N_i \\text{ odd}\\,\\}\\quad\\text{is FINITE},\\qquad i_0 \\le \\deg\\Phi_j.$$",
+    "commit": "44446ad9",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_i": {
+    "range": "Z",
+    "role": "integer binomial moment of the signed j-th slice"
+   },
+   "Phi_j": {
+    "range": "Z[x]",
+    "role": "the slice polynomial sum_{|S|=j} eps_S (1-x)^{sigma(S)}, NOT the Phi_j of M.frobenius_identity_minimal_terms_always_tie"
+   },
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "i_0": {
+    "range": "non-negative integers",
+    "role": "the index of the first odd binomial moment"
+   }
+  },
+  "verified_how": "NP1 (finiteness, from the unique maximising subset) and NP2 (the superset zeta transform mod 2) are proved in the note and checked in the harness; NP6 compares i_0 against the 11 cells with a known exact maximum and is [T] measured. Harness experiments/ns1003dr_newton.py (54 s), banked in the same commit."
+ },
+ "M.lucas_digits_of_zeta": {
+  "area": "padic",
+  "edges": [
+   {
+    "kind": "kin",
+    "provenance": [
+     {
+      "anchor": "(the residue field is `\\mathbb F_2`). And `1+1 = 2 = \\text{unit}\\cdot\\mathfrak p^h`, so **a carry out of",
+      "commit": "161b630b",
+      "date": "2026-09-11",
+      "file": "THE_OCTAVE_CHAIN.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.depth_theorem",
+    "verified_how": "Kin, not equivalence: both say a valuation is the first index whose up-set parity is odd, and both get there by Lucas -- but M.depth_theorem lives in the Boolean ring F_2[Z]/(Z^N) and this one in Z[zeta_{2h}] below the octave, where the reason is a CARRY statement (1+1 = unit . p^h) rather than characteristic two. The second is not derived from the first and does not cite it; it is the same transform met in a ramified ring."
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "161b630b",
+    "file": "experiments/ns1003do_digits.py",
+    "kind": "COMPUTATION",
+    "measures": "the p-adic digits of zeta^e against C(e,i) mod 2, and the resulting subset-count valuation against the element's true valuation",
+    "null": "the digit expansion computed directly in Z[zeta_{2h}] -- the check locates the FIRST divergence rather than testing agreement on a sample",
+    "scale": "h = 8, 16, 32; 268 layers for the valuation, 252 off-corner layers for T1",
+    "verdict": "D1-D6 PASS; the first divergence never occurs below i = h"
+   }
+  ],
+  "expr": "digit_i(zeta^e) = C(e,i) mod 2 = [ i subset e ]   for i &lt; h;   and hence  e_j(T) = sum_i n_i p^i  with  n_i = #{ S, |S| = j : i subset sigma(S) mod h }",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Strictly below the octave, i &lt; h. The reason is a carry statement, not an approximation: the residue field is F_2 so every digit is 0 or 1, and 1+1 = 2 = unit . p^h, so a carry out of digit i lands at digit i+h and NOT at digit i+1 -- within one octave the digit arithmetic is carry-free. Above the octave the carry arrives and the explicit Lucas digits stop.",
+  "kind": "IDENTITY",
+  "payoff": "Below the octave the entire theory collapses to ONE binomial parity: no fold, no wall function, no sections. It re-proves rigidity in one line (i &lt; h uses only bits below k, so the +h a flip adds to an exponent is invisible and n_i does not depend on the section at all) and re-proves T1 as the evaluation 2^a(2^b - 1) of that count.",
+  "provenance": [
+   {
+    "anchor": "(the residue field is `\\mathbb F_2`). And `1+1 = 2 = \\text{unit}\\cdot\\mathfrak p^h`, so **a carry out of",
+    "commit": "161b630b",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.wall_pair",
+   "e": {
+    "range": "non-negative integers",
+    "role": "an exponent"
+   },
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "n_i": {
+    "range": "non-negative integers",
+    "role": "the number of j-subsets whose exponent sum has bit i set"
+   },
+   "p": {
+    "range": "v(p) = 1, v(2) = h",
+    "role": "the ramified prime 1 - zeta"
+   },
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "primitive 2h-th root of unity"
+   }
+  },
+  "verified_how": "D2 verifies the digit identity at h = 8, 16, 32 and exhibits the first divergence, which never occurs below i = h; D4 checks the subset-count valuation exactly on 268 layers; D5 checks the T1 evaluation on 252 off-corner layers. Harness experiments/ns1003do_digits.py (0.8 s), banked in the same commit."
+ },
+ "M.newton_polygon_of_the_slice_polynomial": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "44446ad9",
+    "file": "experiments/ns1003dr_newton.py",
+    "kind": "COMPUTATION",
+    "measures": "the lower convex hull of {(i, v_2(N_i))} and its edge slopes against the element's true valuation",
+    "null": "the true valuation computed directly in Z[zeta_{2h}]; the slope census is exhaustive over the sampled cells rather than a spot check",
+    "scale": "460 polygons at h = 8 and h = 16; the retraction adds h = 32 and h = 64",
+    "verdict": "NP3, NP4 PASS at h = 8, 16 with zero -1/h edges -- and NP7 later exhibits one at h = 32, so the absence is a fact about small conductors and not a theorem"
+   }
+  ],
+  "expr": "with Phi_j(x) = sum_{|S|=j} eps_S (1-x)^{sigma(S)} = sum_i (-1)^i N_i x^i  and  e_j(T) = Phi_j(p):  v(e_j(T)) is the support value of the 2-adic Newton polygon of Phi_j in direction (1,h), and a TIE is exactly an edge of slope -1/h",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Any class set, any section, every layer. 1/h is the ramification slope of p in Z[zeta_{2h}], which is why the one slope that can defeat the bound is exactly the ramification slope and no other.",
+  "kind": "IDENTITY",
+  "payoff": "Makes the obstruction geometric and therefore falsifiable: an edge of slope -1/h is a horizontal span of exactly h with a drop of exactly 1, and looking for one is what found the counterexample that refuted (U). The observed slopes at h = 8, 16 are -3, -2, -1, -1/2, -1/3, -1/4, -1/6, -1/8, -1/10, -1/12, -1/14, 0 -- the ramification slope appears at h = 32 and not below.",
+  "provenance": [
+   {
+    "anchor": "### THE NEWTON POLYGON — and `[X]` the refutation of the obvious bound `[P]`+`[T]`+`[X]` (new, 2026-09-11)",
+    "commit": "44446ad9",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_i": {
+    "range": "Z",
+    "role": "integer binomial moment of the signed j-th slice"
+   },
+   "Phi_j": {
+    "range": "Z[x]",
+    "role": "the slice polynomial, NOT the Phi_j of M.frobenius_identity_minimal_terms_always_tie"
+   },
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "p": {
+    "range": "v(p) = 1, v(2) = h",
+    "role": "the ramified prime 1 - zeta"
+   }
+  },
+  "verified_how": "NP3 checks the polygon reading; NP4 found 0 edges of slope -1/h in 460 polygons at h = 8, 16 -- a fact about those two conductors ONLY, since NP7 exhibits such an edge at h = 32. Harness experiments/ns1003dr_newton.py (54 s), banked in the same commit."
+ },
+ "M.parity_dichotomy": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "a1d49811",
+    "file": "experiments/ns1003dp_binomial.py",
+    "kind": "COMPUTATION",
+    "measures": "for each cell, the minimiser count c of h.v_2(N_i)+i against whether v equals the minimum",
+    "null": "the two-sided alternative -- the check would fail if any odd-c cell exceeded the minimum or any even-c cell attained it",
+    "scale": "1078 cells at h = 8, 16, 32; 1069 odd, 9 even",
+    "verdict": "B8 PASS -- all 1069 odd cells equal, all 9 even cells strictly greater, no cell the other way"
+   }
+  ],
+  "expr": "v(e_j(T)) = min_i ( h . v_2(N_i) + i )   &lt;=&gt;   the number of minimisers is ODD;   and v is STRICTLY GREATER when that number is even",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Any class set, any section, every layer, every conductor -- the same scope as M.binomial_form, with no octave restriction. The proof is two lines and uses only that the residue field at the ramified prime is F_2: writing N_i = 2^{a_i} u_i with u_i odd and p^h = 2 . pi with pi a unit, every minimising term equals (-1)^i u_i pi^{-a_i} p^M, i.e. p^M times a unit; every unit is 1 mod p, so the minimising terms sum to c mod p where c is the number of them.",
+  "kind": "IDENTITY",
+  "latex": "v(e_j(T))=\\min_i\\bigl(h\\,v_2(N_i)+i\\bigr)\\iff\\#\\{\\text{minimisers}\\}\\ \\text{odd}",
+  "payoff": "Turns the campaign's standing READING -- that at the ramified prime a tie can only be broken by a parity -- into a theorem, and computes v outright whenever the minimiser count is odd. It subsumes the unique-minimum case (c = 1) and the sub-octave case, and restates the open corner as exactly one question: can the minimiser count stay EVEN all the way down?",
+  "provenance": [
+   {
+    "anchor": "$$\\boxed{\\;v(e_j(T)) = \\min_i\\bigl(h\\,v_2(N_i)+i\\bigr)\\ \\iff\\ \\text{the number of minimisers is ODD},\\;}$$",
+    "commit": "a1d49811",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_i": {
+    "range": "Z",
+    "role": "integer binomial moment of the signed j-th slice"
+   },
+   "T": "O.wall_pair",
+   "c": {
+    "range": "positive integers",
+    "role": "the number of indices attaining the minimum"
+   },
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "v": {
+    "range": "non-negative integers, v(2) = h",
+    "role": "the p-adic valuation"
+   }
+  },
+  "verified_how": "Proved in the note in two lines from the residue field being F_2; B8 confirms it on 1078 cells -- 1069 odd cells all equal to the minimum, 9 even cells all strictly greater, none the other way. Harness experiments/ns1003dp_binomial.py, banked in the same commit."
+ },
+ "M.suboctave_first_odd_wins": {
+  "area": "padic",
+  "expr": "if some N_i with i &lt; h is ODD then  v(e_j(T)) = i_0 = min{ i : N_i odd };   equivalently the CORNER is exactly \"N_i is even for every i &lt; h\"",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Any class set, any section, every layer -- but only below the octave, i.e. only when some N_i with i &lt; h is odd. The proof is one line in each direction: terms with i &lt; i_0 carry a factor 2 so sit at v &gt;= h + i &gt; i_0, and terms with i &gt; i_0 sit at v &gt;= i &gt; i_0, so the minimum is attained uniquely at i_0. When no N_i with i &lt; h is odd the element is divisible by 2, the carry from digit i to digit i+h arrives, and the sub-octave argument stops -- that boundary IS the corner.",
+  "kind": "IDENTITY",
+  "payoff": "The sub-octave half of (K1) is PROVED rather than measured, for every family at once and with no wall calculus: e_j(T) is nonzero with its valuation known exactly whenever any binomial moment below the octave is odd. It also names the corner in one line -- all N_i even for i &lt; h -- which is the same boundary as the h-bit node state being exhausted.",
+  "provenance": [
+   {
+    "anchor": "- **The corner, in one line.** It is exactly **`N_i` even for every `i<h`** (B6): the `i<h` terms then",
+    "commit": "f3007c7c",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "| **19** | if some `N_i` with `i<h` is **odd** then `v(e_j(T)) = \\min\\{i:N_i\\text{ odd}\\}`, **proved** | terms `i<i_0` have `v\\ge h+i>i_0`; terms `i>i_0` have `v\\ge i>i_0` |",
+    "commit": "f0ee7599",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_i": {
+    "range": "Z",
+    "role": "integer binomial moment of the signed j-th slice"
+   },
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "i_0": {
+    "range": "non-negative integers, finite by M.i0_is_finite_and_section_free",
+    "role": "the index of the first odd binomial moment"
+   },
+   "v": {
+    "range": "non-negative integers, v(2) = h",
+    "role": "the p-adic valuation"
+   }
+  },
+  "verified_how": "Proved in the note; B6 checks the corner characterisation and D4 checks the sub-octave valuation on 268 layers exactly. Harnesses experiments/ns1003dp_binomial.py and ns1003do_digits.py, banked in the same commits."
+ },
  "M.tie_free_coordinates": {
   "area": "padic",
   "expr": "e_j(T) = sum_i r_i (zeta - 1)^i,   v(e_j(T)) = min_i ( i + h . v_2(r_i) )  exactly, with NO ties",
@@ -258,6 +608,7 @@
    "G.smooth"
   ],
   "holds_when": "r_i are the integer Hasse derivatives of the antipodal-difference vector of the subset-sum counts. The minimum is attained ONCE because the quantities i + h v_2(r_i) are pairwise distinct modulo h for i in [0,h), so the valuation formula is exact rather than a bound. Depth is the number of low-order bits on which the antipodal counts agree; the safety condition is Delta not zero, and its strengthening is 8 not dividing Delta.",
+  "killed_by": "32e7c5a7",
   "kind": "IDENTITY",
   "payoff": "The tie-freeness is what makes every later valuation computation exact rather than a lower bound -- it is the reason the ultrametric argument decides at all, and it converts the safety condition into a statement about integer subset-sum counts.",
   "provenance": [
@@ -268,8 +619,9 @@
    }
   ],
   "read_depth": "COMMIT",
-  "standing": "LIVE",
+  "standing": "SUPERSEDED",
   "status": "PROVED",
+  "superseded_by": "M.parity_dichotomy",
   "symbols": {
    "Delta": "O.antipodal_deficiency",
    "T": "O.wall_pair",
@@ -283,6 +635,47 @@
     "role": "p-adic valuation, v(2) = h"
    }
   },
-  "verified_how": "Exact on all 20 496 records of pair-free sets with m at most 6 at n = 16, and on 3 441 records of arbitrary sets at n = 16, 32, 64; harness experiments/ns1003aw_tie_free.py (2 s). The rigid family's 5h/2 - 6 reads as 2h + (h/2 - 6) in these coordinates."
+  "verified_how": "Exact on all 20 496 records of pair-free sets with m at most 6 at n = 16, and on 3 441 records of arbitrary sets at n = 16, 32, 64; harness experiments/ns1003aw_tie_free.py (2 s). The rigid family's 5h/2 - 6 reads as 2h + (h/2 - 6) in these coordinates.",
+  "why_closed": "The coordinates and the min-formula are right; the words \"with NO ties\" overreach and are false. The node's own holds_when gives the argument -- the quantities i + h.v_2(r_i) are pairwise distinct mod h \"for i in [0,h)\" -- so it establishes tie-freeness only WITHIN ONE OCTAVE, and it was then carried as unconditional. The tie sits exactly where the argument does not reach: at h = 32, d = 16, j = 7 a section with |F| = 13 has minimisers at i = 10 and i' = 42 = 10 + h, with v_2 dropping by 1, both giving 32.1+10 = 32.0+42 = 42, while the element's true valuation is 49 -- a Newton-polygon edge of slope -1/h, the ramification slope. The sub-octave half survives as M.suboctave_first_odd_wins; what replaces the unconditional reading is the parity dichotomy, which is PROVED and computes v whenever the minimiser count is odd."
+ },
+ "M.v_le_i0": {
+  "area": "padic",
+  "expr": "v(e_j(T)) &lt;= i_0 = min{ i : N_i odd }     [REFUTED]",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Proposed for any class set, any section, every layer. It would have CLOSED (K1) outright, since i_0 is finite by M.i0_is_finite_and_section_free and a finite upper bound on v means e_j(T) != 0. Recorded as a tombstone so the guess is not made again.",
+  "killed_by": "44446ad9",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "#### `[X]` And it refutes the obvious bound",
+    "commit": "44446ad9",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "N_i": {
+    "range": "Z",
+    "role": "integer binomial moment of the signed j-th slice"
+   },
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "i_0": {
+    "range": "non-negative integers",
+    "role": "the index of the first odd binomial moment"
+   },
+   "v": {
+    "range": "non-negative integers, v(2) = h",
+    "role": "the p-adic valuation"
+   }
+  },
+  "verified_how": "none -- proposed on the strength of i_0 being finite, and refuted in the same commit that proposed it. The minimum can sit at an i &lt; i_0 with N_i EVEN, and a tie there pushes v past i_0.",
+  "why_closed": "FALSE, with 17 explicit counterexamples at h = 32 and h = 64 (NP5) -- e.g. h = 64, d = 16, j = 7 has i_0 = 74 and a section with v = 81. The error: i_0 is the first ODD binomial moment, but the minimum of h.v_2(N_i)+i can sit at an i &lt; i_0 with N_i EVEN, and a tie there pushes v past i_0. The 17 counterexamples are the same phenomenon as the tie that refuted (U): v &gt; i_0 forces v &gt; min, and v &gt; min forces a tie. Recorded in THE_OCTAVE_CHAIN.md so the guess is not made again."
  }
 }

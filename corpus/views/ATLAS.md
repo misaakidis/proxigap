@@ -73,6 +73,7 @@
 | K.lattice.the_named_prime_count_is_an_ideal_lattice | The named-prime count is not a generic covolume-p sublattice but an IDEAL lattice: the determinant forces the coefficients to be a half-system of roots of unity, so the lattice is exactly the prime ideal (p, zeta - g) of Z[zeta_2h]. Since the conductor divides p - 1 -- the deployed prime has 2-adicity 32 -- p splits completely and the Galois group permutes the primes simply transitively. | PROVED | LIVE |
 | K.lattice.the_two_counts_as_conditions_on_the_prime | The answer point needs only the weak statement at the lower rung: the degree-one prime ideal is a density-one-half knapsack lattice with fewer than 2^74.9 short vectors, certifiable by bounded enumeration rather than by generic bounds. The statement at the answer rung is a second generalized Hamming weight condition, in an NP-hard family. | PROVED | LIVE |
 | K.method.the_2_26_5_figure_outlived_its_basis | The note that corrected the dirt demand to N_0 <= 6 records, in the same paragraph, that THREE EARLIER ROUNDS STILL CARRY the superseded 2^26.5. A 24-bit correction was published and three documents resting on the old figure were left standing. | PROVED | LIVE |
+| K.method.three_objects_are_called_N | Three distinct objects are written N here: the dirt count N_0(p) of ternary ideal vectors, the exponent-occupancy counts N_a of the vanishing-sum criterion, and the integer binomial moments N_i of the signed slice. The last two collide at N_0, which is a Krawtchouk value and not a count. Separately Phi_j names both the slice polynomial and the Frobenius identity's correction term. | PROVED | LIVE |
 
 ## `O.Psi` — the operator Psi -- one object, four names
 
@@ -599,7 +600,7 @@
 | M.mass_bound | n <= 2 + 3*sqrt(delta),   equivalently (n-2)^2 <= 9*delta;   and since delta <= n,  n <= 12 | PROVED | LIVE |
 | M.mass_bound_76 | (\\|T\\|-2)^2 <= (9h/4)*delta      [SUPERSEDED: the factor h/4 is spurious] | DERIV | SUPERSEDED |
 | M.parseval_hierarchy | sum_{c odd mod 2h} \\|p_{2^a}(c)\\|^2 = (h/2)*D_a,   D_a = sum_u (m_a(u) - m_a(u + N_a/2))^2,  N_a = 2h/2^a;   D_0 = 2n,  D_1 = 2*delta | PROVED | LIVE |
-| M.tie_free_coordinates | e_j(T) = sum_i r_i (zeta - 1)^i,   v(e_j(T)) = min_i ( i + h . v_2(r_i) )  exactly, with NO ties | PROVED | LIVE |
+| M.tie_free_coordinates | e_j(T) = sum_i r_i (zeta - 1)^i,   v(e_j(T)) = min_i ( i + h . v_2(r_i) )  exactly, with NO ties | PROVED | SUPERSEDED |
 
 ## `O.circle` — the circles -- the <3>-orbits of Z/n
 
@@ -958,6 +959,7 @@
 | M.balance | sum_{a in T} a * e_{j-1}(T \ a) = j * e_j(T) = 0 | PROVED | LIVE |
 | M.base_count_exact | \\|{e_1(B)}\\| = 3^{N/2}  exactly,   hence  c = log2(3)/2   and NOT  H(mu) | PROVED | LIVE |
 | M.batching_is_a_gcd | for a batched curve g_gamma = sum_j gamma^j f_j with P_i(gamma) := lambda_i(g_gamma):   all P_i = 0  <=>  correlated agreement;   gcd(P_0,...,P_{a-1}) of degree d  <=>  exactly d bad challenges, its roots;   gcd = 1  <=>  none | PROVED | LIVE |
+| M.binomial_form | e_j(T) = sum_i (-1)^i N_i p^i,   N_i = sum_{\\|S\\|=j} eps_S C(sigma(S), i)  in Z;   v(e_j(T)) >= min_i ( h . v_2(N_i) + i ) | PROVED | LIVE |
 | M.binomial_ladder | #terms(odd-r equation) = min(ceil(p/2), ceil(j/2)),   #terms(even-r equation) = min(floor(p/2)+1, floor(j/2)+1),   p = \\|A\\| | PROVED | LIVE |
 | M.block2 | e_j(T) = Ebar_j(C) - 2 sum_c delta_c Phi_C(x^c)  mod 4 | PROVED | LIVE |
 | M.boolean_fold_identity | e_3(X) = A(z^2) + (1+z) B(z^2)   with   A = e_3(P) + (1+w) e_2(Q) e_1(P),   B = e_1(Q) e_2(P) + (1+w) e_3(Q) | PROVED | LIVE |
@@ -1018,6 +1020,7 @@
 | M.halves_classification | with even halves, either one half has an odd number of odd elements (min(alpha,beta) = 1, v(e_1) = 2), or one half is: empty, a class mod 2 (forcing beta = 1), a cross pair of classes mod 4, or Z/n (padding) | PROVED | LIVE |
 | M.halves_ge_3 | \\|A\\| >= 3  and  \\|B\\| >= 3,   for an exact zero at rung 3 | PROVED | LIVE |
 | M.harmonic_form | with a = (P,Q), P = a'+a'', N = P^2 + w'Q^2:   gamma(a)_e = N + [P sigma_3'(P) + w' sigma_3'(Q)(P + y'Q)]/N,   gamma(a)_o = [Q sigma_3'(P) + P sigma_3'(Q) + w'(P+Q) sigma_3'(Q)]/N,   e_2(A) = (E_2' + a'a'',  a'a'') | PROVED | LIVE |
+| M.i0_is_finite_and_section_free | i_0 := min{ i : N_i odd }  is FINITE, i_0 &lt;= deg Phi_j;  and i_0 is SECTION-FREE, computed by a superset zeta transform mod 2 of the slice-parity vector | PROVED | LIVE |
 | M.integer_moment_law | escape_k = floor(P_k / 2) + P_{h+k} + L_k,   P_j = sum_{triples} C(t_1 + t_2 + t_3, j) | PROVED | LIVE |
 | M.interpolation_identity | g_k(T) = sum_i k_i u_i prod_{j != i} (T - u_j),   with g_k(u_i) = k_i u_i f'(u_i)   and coefficient ladder  [T^{n-1-j}] g_k = +- sum_i k_i u_i e_j(u minus i) | DERIV | LIVE |
 | M.inverse_set_identity | e_{m-i}(T) = e_m(T) * e_i(T^{-1}) | PROVED | LIVE |
@@ -1026,6 +1029,7 @@
 | M.kill_depth | kd(b) = v(e_3(U_b)) - h = v_z(F(b)),  F(b) = (e_3/2) mod 2;   F(b) = A*b + t,  so  d*(S) = max_b kd(b) = max{d : t in im A + (z^d)} | PROVED | LIVE |
 | M.kill_equation | dark  <=>  Z^h ebar_3(T) = 0  AND  Z^h P(T) = 0  at the doubled conductor, with P = sum_s C(M_s, 2) Y^s | DERIV | LIVE |
 | M.kill_statement | safety(3)  <=>  F not in Psi(V_S)  for every phase member,   F = (e_3)_Z / 2  mod 2 | THM | LIVE |
+| M.krawtchouk_forces_nonvanishing | K_j(\\|F\\|; m) != 0  =&gt;  e_j(T) != 0     [REFUTED -- a Lloyd-style deduction that does not hold] | DERIV | REFUTED |
 | M.ladder_levels | e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t | PROVED | LIVE |
 | M.layer_rule | THE LAYER RULE: ANF degree d lives at 2-adic depth d;  mod 4 sees d <= 1 (affine, for every j);  the ladder resolves at 2^{deg + 1} | DERIV | LIVE |
 | M.leaf_decomposition | e_3(T) = sum_{j < h/4} zeta^j * C_j,    phase  <=>  every C_j is even | PROVED | LIVE |
@@ -1038,6 +1042,7 @@
 | M.lit.grs_dual_multipliers | the GRS dual's multipliers are 1/V_D'(x);   on mu_n this becomes x/n | THM | LIVE |
 | M.lit.ht_stride_dyadic | Hartmann-Tzeng's stride condition gcd(c,n) < delta  reads  2^{v_2(c)} < delta   at n = 2^b | THM | LIVE |
 | M.localization_theorem | digit_i = #{ triples of T : (a+b+c mod 2h) contains i bitwise } mod 2,   and it depends ONLY on the occupancy of the residue classes mod 2^{bitlen(i)} | PROVED | LIVE |
+| M.lucas_digits_of_zeta | digit_i(zeta^e) = C(e,i) mod 2 = [ i subset e ]   for i &lt; h;   and hence  e_j(T) = sum_i n_i p^i  with  n_i = #{ S, \\|S\\| = j : i subset sigma(S) mod h } | PROVED | LIVE |
 | M.mass_quantization | MASS QUANTIZATION: no phase set has mass = 0 mod 4 and none has mass = 1 mod 4, so every phase set has mass = 2 mod 4, with minimal mass 6 | THM | LIVE |
 | M.master_equation | c_m(E_2) = sum_{D < D', D + D' = m} c_D c_{D'}  +  C(c_{m/2}, 2)   mod 2   -- the winding is a QUADRATIC FORM in the support's up-set counts | DERIV | LIVE |
 | M.master_equation_for_every_record | e_j(T) = (-1)^j sum_{F subset F_0} 2^{\\|F\\|} zeta^{sum F} Delta_{W_0 union F}[x^{\\|W_0\\|-2} Lambda_j],   Lambda_j(x) = sum_{t &lt;= j} (-1)^t zeta^{C(t,2)} [h;t]_zeta x^{j+1-t} | PROVED | LIVE |
@@ -1049,6 +1054,7 @@
 | M.movable | a in T movable <=> e_{j-1}(T \ a) = 0 | PROVED | LIVE |
 | M.newton_e3_criterion | e_3(T) = 0  <=>  2*sigma_3(f) = f*(3*p_2 - f^2),   f = e_1(T) | PROVED | LIVE |
 | M.newton_for_the_core | sigma_3(cbar_1)/u = w^v * (cbar_1^2 + e_2(Cbar) + F(pbar)) | PROVED | LIVE |
+| M.newton_polygon_of_the_slice_polynomial | with Phi_j(x) = sum_{\\|S\\|=j} eps_S (1-x)^{sigma(S)} = sum_i (-1)^i N_i x^i  and  e_j(T) = Phi_j(p):  v(e_j(T)) is the support value of the 2-adic Newton polygon of Phi_j in direction (1,h), and a TIE is exactly an edge of slope -1/h | PROVED | LIVE |
 | M.norm_vanishing | e(x) e(-x) = P(x^2) | PROVED | LIVE |
 | M.odd_depth_theorem | v(e_1(S)) = 2k+1 with k >= 1   =>   v(e3bar(S)) <= 2k+2;   so a phase member has v(e_1) even or 1 | PROVED | LIVE |
 | M.odd_odd_mass_law | m >= 2   <=>   \\|A\\| = \\|B\\| = 1 mod 4     (digit 1 of E_2 is C(\\|B\\|,2)) | PROVED | LIVE |
@@ -1058,6 +1064,7 @@
 | M.packet_phase_law | phase  <=>  v(p_3(P)) >= e = 2h/m,   with P the coset representatives | DERIV | LIVE |
 | M.pair_equations | (i) e_3(A) = -y*a*e_2(B);   (ii) e_2(A)*b = -y*e_3(B),   a = e_1(A), b = e_1(B), y = zeta^2 | PROVED | LIVE |
 | M.pair_quarter_affine | e_3(S) = e_3(S_0) + W * z^2 * cbar_1 * F(delta)     -- exactly affine | PROVED | LIVE |
+| M.parity_dichotomy | v(e_j(T)) = min_i ( h . v_2(N_i) + i )   &lt;=&gt;   the number of minimisers is ODD;   and v is STRICTLY GREATER when that number is even | PROVED | LIVE |
 | M.parity_pincer | Z[zeta_{2h}] = Z[zeta_h] + zeta Z[zeta_h] splits darkness into   (D-even) e_3(U_0) + e_1(U_0) e_2(U_1) = 0 mod 4   AND   (D-odd) e_2(U_0) e_1(U_1) + e_3(U_1) = 0 mod 4 | DERIV | LIVE |
 | M.parseval_is_the_ramified_residue | mean_c \\|sigma_c(x)\\|^2 = sum_i x_i^2 = x   (mod (1 - zeta));  so the Galois energy is ODD iff v_p(x) = 0 | PROVED | LIVE |
 | M.peeling | e_j(T) = sum_i (-1)^i e_i(X) e_{j-2i}(F) | PROVED | LIVE |
@@ -1097,6 +1104,7 @@
 | M.split_dark_equation | E_3^K - E_3^{Kc} = E_2^K * H - E_2^{Kc} * G   mod 4 | DERIV | LIVE |
 | M.split_identity | e_3(S) = 0  <=>  c(a) = a*Etilde  AND  y*c(b) = b*Etilde,   A = S_even/2,  B = (S_odd - 1)/2,  a = e_1(A), b = e_1(B), Etilde = e_2(A) + y*e_2(B) | PROVED | LIVE |
 | M.stationary_states_are_kummer | the stationary states are the Kummer kernels:  sigma_3 v = E_2 v  -- the eigenvalue equation, with E_2 the Bloch phase;  T-invariant ones only at the quarter-turn shells | DERIV | LIVE |
+| M.suboctave_first_odd_wins | if some N_i with i &lt; h is ODD then  v(e_j(T)) = i_0 = min{ i : N_i odd };   equivalently the CORNER is exactly "N_i is even for every i &lt; h" | PROVED | LIVE |
 | M.subword_split | 3 E_3^S = 2[ (E_2^K + E_2^{Kc}) G + G G^{(2)} + G^{(3)} ]   mod 4,   splitting E_1 = G + H | DERIV | LIVE |
 | M.symmetric_half_identity | e_2(B)*y^{-m} = rho + sum_{i<j} (y^{+-g_ij} + y^{+-d_ij}),  no exponent 0 or h/2;   so its constant coefficient -- its mean over the embeddings -- is rho = \\|B\\|/2 | PROVED | LIVE |
 | M.the_one_equation_with_three_costs | prod_s (A_s + c B_s) = sum_S c^{\\|S\\|} prod_{s in S} B_s prod_{s not in S} A_s | PROVED | LIVE |
@@ -1106,7 +1114,7 @@
 | M.three_adic_unit_law | every phase word has e_3 not in p_3      [FALSE] | CONJ | REFUTED |
 | M.three_only_law | the residue sheets are CIRCULAR everywhere -- sine-monomials | DERIV | LIVE |
 | M.three_term_law | a_k / 2 = m_k / 2 + wrap_k + L(epsilonhat)_k | PROVED | LIVE |
-| M.tie_free_coordinates | e_j(T) = sum_i r_i (zeta - 1)^i,   v(e_j(T)) = min_i ( i + h . v_2(r_i) )  exactly, with NO ties | PROVED | LIVE |
+| M.tie_free_coordinates | e_j(T) = sum_i r_i (zeta - 1)^i,   v(e_j(T)) = min_i ( i + h . v_2(r_i) )  exactly, with NO ties | PROVED | SUPERSEDED |
 | M.tiv_answer | TIV IS THE GAUGE GROUP OF THE KILL LAYER: the spin word acts on e_3 mod 4 only through the affine term 2L(t), so the complete TIV-invariant is the exit class  [C_0/2]  mod span{N_x} | DERIV | LIVE |
 | M.top_triple_deposit | the cubic's top coordinate is a UNIT at sigma_max = x_1 + x_2 + x_3 (the three largest points, unique by the total order);  reduced, it deposits 2 times an odd number at h + (sigma_max - 2h) | DERIV | LIVE |
 | M.tower_factorisation_of_a_wall_record | P_T(X) = prod_{i=0}^{k-1} G_i(zeta^{2^i} X) | PROVED | LIVE |
@@ -1118,6 +1126,7 @@
 | M.two_digit_reduction | e_3(U) != 0   follows from   e_3(U) != 0 mod 4,   which splits into the PHASE (digit 0: a condition on the support alone, signs invisible) and the KILL (digit 1: no sign word survives). No deeper layer is needed | THM | LIVE |
 | M.ultrametric_dominance | in unions, within-terms lead at h - 2h/m while cross terms sit at 2h - O(e);  so DISTINCT COSET SIZES give a unique leading valuation and the union is never phase | DERIV | LIVE |
 | M.v_e1_spectrum | v(e_1) spectrum on the full h = 32 census:  {2:256, 4:64, 8:96, 16:240} | MEASURED | LIVE |
+| M.v_le_i0 | v(e_j(T)) &lt;= i_0 = min{ i : N_i odd }     [REFUTED] | CONJ | REFUTED |
 | M.valuation_descent_invariant | v(e_3) <= v(e_1) + v(e_2)      [FALSE] | CONJ | REFUTED |
 | M.window_theorem | the Boolean phase is the pair mod 2 -- ONE object | THM | LIVE |
 | M.witt_dictionary | with w(T) = sum_t [zeta^t]:   e_1 = x_0,  e_2 = -x_1,  e_3 = x_3 - x_0 x_1,  e_4 = x_0 x_3 - x_2   in Witt components;   phase <=> x_3 = x_0 x_1 mod 2,   dark <=> mod 4 | PROVED | LIVE |
@@ -1145,6 +1154,7 @@
 | K.cyclotomic.the_galois_energy_and_the_ramified_residue_are_one | For any element of the cyclotomic ring, the mean squared modulus over the Galois orbit equals the element modulo the ramified prime. So the Galois energy is odd exactly when the element is a unit there -- the archimedean energy and the 2-adic residue are one quantity read two ways, and the parity lemma is about elements, not about records. | PROVED | LIVE |
 | K.cyclotomic.the_galois_tree_is_a_merkle_tree | The binary tree of subfields under Q(zeta_{2h}) is a Merkle tree whose hash is the relative norm and whose root is N_Q(e_j(T)) in Z; depth is preserved at every node, so the safety condition is exactly "root hash nonzero" and the rung ladder is its 2-adic expansion. Its odd part is the residue (E4), and (E4) is not empty. | PROVED | LIVE |
 | K.cyclotomic.the_ground_state_law_is_not_a_two_adic_accident | The ground-state law and the Frobenius tower hold at EVERY prime, not just at 2, in two lines from the q-binomial theorem. So the campaign's difficulty is not that these laws are 2-adic accidents; measured, the law also holds for every full section, strengthening an earlier inequality to an equality. | PROVED | LIVE |
+| K.padic.a_tie_at_the_ramified_prime_is_broken_by_parity | Uniqueness of the minimal term was banked twice as settled -- PROVED on 2026-09-08, then restated as (U) and measured on 1146 cells -- and it is false. What is true is proved in two lines: every minimising term is p^min times a unit, every unit is 1 mod p, so v equals the minimum exactly when the minimiser count is ODD. | PROVED | LIVE |
 | K.padic.mod_2_is_the_condition_not_an_approximation | The rung-a condition IS 'e_j = 0 mod 2' in Z[zeta_{2^a}], because v(2) = 2^{a-1} is exactly the demanded valuation. Working mod 2 is not a leading-order approximation — it is the condition, and everything derived at that precision is an identity. | PROVED | LIVE |
 | K.padic.the_newton_polygon_is_the_distance_profile | Expanding the record polynomial at a polygon point gives an exact triangular identity in the displacements, and since v(zeta^s - zeta^t) = 2^{v_2(s-t)}, the p-adic Newton polygon of a record IS the 2-adic distance profile of the set from that point. Because the residue field is F_2, every leading coefficient is a parity count. | PROVED | LIVE |
 | K.padic.the_valuation_is_tie_free_hence_exact | In the Hasse-derivative coordinates the record's valuation is the minimum of i + h v_2(r_i), and that minimum is attained exactly once because the terms are pairwise distinct mod h. So the valuation is an exact formula, not a bound, and the safety condition becomes a statement about integer subset-sum counts: depth is the number of low-order bits on which the antipodal counts agree. | PROVED | LIVE |
@@ -1316,6 +1326,7 @@
 | K.coding.cylinder_gravity_taxonomy_dissolved | The window / cylinder / gravity / sporadic taxonomy built across rounds 390-400, together with the codeword-routing detour and its per-codeword constants, was dissolved rather than completed. | DERIV | REFUTED |
 | K.coding.safety_needs_collision_abundance | R453's correction concluded that safety needs COLLISION ABUNDANCE -- many plans per challenge. That inheritance was killed seventeen rounds later by a stratified measurement: the census is one trade-off along the carry grading, and the abundant strata are the redundant ones, not the dangerous ones. | DERIV | REFUTED |
 | K.coding.the_budget_cannot_close_on_the_kernel_alone | The budget cannot close on the kernel law alone: family excess grows about 3.2 bits per doubling while image excess stays flat, so the per-stratum image bound is a required second half rather than an optimisation. | MEASURED | LIVE |
+| K.combinatorics.a_gap_forces_one_weight_class | A gap at an odd layer other than the middle forces the flip weight to be exactly m/2; a gap at the middle layer forces it odd; every even layer is free. This holds for ANY leaf set, section and conductor -- the first result of the run that never mentions the wall or the exponents -- and reduces (K1) to one weight class, which is still exponentially large. | PROVED | LIVE |
 | K.combinatorics.cell_paired_is_the_kernel | Cell-paired configurations satisfy the entire odd family automatically at every rung, so they are the trivial de-cohering solutions. Pair-free support is exactly the removal of this kernel — the hypothesis is structural, not a convenience. | PROVED | LIVE |
 | K.combinatorics.pinned_converse_falls_in_pieces | The j = 1 mod 4 converse does not fall whole, it falls in pieces: reciprocity pairs the pencils j <-> m-j as sets and halves the open cases, and a = 2 is then impossible at every pinned pencil. | PROVED | LIVE |
 | K.combinatorics.trichotomy | The pencils split three ways: half dead (j even, family empty), a quarter pinned (j = 1 mod 4, family exactly the torsion locus), a quarter free (j = 3 mod 4). The capacity is decided in the free quarter. | MEASURED | LIVE |
@@ -1875,6 +1886,7 @@
 | id | expr | status | standing |
 |---|---|---|---|
 | M.band_law_and_the_two_speeds | band(V_d) = 1 + 2 v_2(d)  for depth &lt;= 4;  band_{2h}(x) = (1/2) band_h(x + sigma x);  [h; h/2]_zeta = i sqrt2 (1 + O(p^{3h/4})),  v([h;h/2] - i sqrt2) = 5h/4 | MEASURED | LIVE |
+| M.binomial_form | e_j(T) = sum_i (-1)^i N_i p^i,   N_i = sum_{\\|S\\|=j} eps_S C(sigma(S), i)  in Z;   v(e_j(T)) >= min_i ( h . v_2(N_i) + i ) | PROVED | LIVE |
 | M.butterfly_split_by_parity | E_T(X) = E_S(X) . E_U(zeta X),   S = T_even/2,  U = (T_odd - 1)/2;   T fold-injective at n  &lt;=&gt;  S AND U fold-injective at n/2 | PROVED | LIVE |
 | M.complement_identity_for_records | e_j(T) = (-1)^j h_j(zeta^{T^c}),  since prod_{s &lt; 2h} (1 + zeta^s X) = 1 - X^{2h} | PROVED | LIVE |
 | M.corner_depth_recursion_refuted | v(e_j(T)) &lt;= V = (v_2(d) + v_2(j+1) - k + 2) . 2^{k-1} - 2^{v_2(d)}   [REFUTED] | CONJ | REFUTED |
@@ -1887,12 +1899,19 @@
 | M.fold_forgets_the_section | E_T(X) E_T(-X) = (1 - X^{2h}) / ((1 - X^2)(1 - zeta^{2d} X^2)),  and  e_j(T)^2 = (-1)^j ([j+1]_{zeta^{2d}} - 2 Q_j(T)) | PROVED | LIVE |
 | M.frobenius_identity_minimal_terms_always_tie | (-1)^j e_j(T)^2 + 2 Phi_j(T) = (-1)^j e_j^{(h)}(V),   and the minimal-valuation terms of Phi_j ALWAYS tie | PROVED | LIVE |
 | M.ground_state_law_at_every_prime | v(e_l([0,q))) = q - p^{v_p(l)},   q = p^{m-1},  v(p) = phi(p^m);   prod_{i&lt;p} E_S(omega^i X) = 1 - (-1)^{p^m} X^{p^m} | PROVED | LIVE |
+| M.i0_is_finite_and_section_free | i_0 := min{ i : N_i odd }  is FINITE, i_0 &lt;= deg Phi_j;  and i_0 is SECTION-FREE, computed by a superset zeta transform mod 2 of the slice-parity vector | PROVED | LIVE |
+| M.krawtchouk_forces_nonvanishing | K_j(\\|F\\|; m) != 0  =&gt;  e_j(T) != 0     [REFUTED -- a Lloyd-style deduction that does not hold] | DERIV | REFUTED |
+| M.lucas_digits_of_zeta | digit_i(zeta^e) = C(e,i) mod 2 = [ i subset e ]   for i &lt; h;   and hence  e_j(T) = sum_i n_i p^i  with  n_i = #{ S, \\|S\\| = j : i subset sigma(S) mod h } | PROVED | LIVE |
 | M.master_equation_for_every_record | e_j(T) = (-1)^j sum_{F subset F_0} 2^{\\|F\\|} zeta^{sum F} Delta_{W_0 union F}[x^{\\|W_0\\|-2} Lambda_j],   Lambda_j(x) = sum_{t &lt;= j} (-1)^t zeta^{C(t,2)} [h;t]_zeta x^{j+1-t} | PROVED | LIVE |
+| M.newton_polygon_of_the_slice_polynomial | with Phi_j(x) = sum_{\\|S\\|=j} eps_S (1-x)^{sigma(S)} = sum_i (-1)^i N_i x^i  and  e_j(T) = Phi_j(p):  v(e_j(T)) is the support value of the 2-adic Newton polygon of Phi_j in direction (1,h), and a TIE is exactly an edge of slope -1/h | PROVED | LIVE |
+| M.parity_dichotomy | v(e_j(T)) = min_i ( h . v_2(N_i) + i )   &lt;=&gt;   the number of minimisers is ODD;   and v is STRICTLY GREATER when that number is even | PROVED | LIVE |
 | M.product_formula_ties_2adic_content_to_archimedean_size | sum_a log_2 \\|sigma_a(x)\\| = v(x) + log_2 m ;  \\|N(e_j(T))\\| &lt;= C(h, h/2)^h | PROVED | LIVE |
 | M.record_is_a_vanishing_sum_of_roots_of_unity | e_j(T_x) = sum_{\\|S\\| = j} zeta^{sigma(S)} prod_{s in S} x_s ;  e_j(T) = 0 &lt;=&gt; N_a = N_{a+h} for all a &lt;=&gt; (1 + q^h) \\| sum_a N_a q^a | PROVED | LIVE |
+| M.suboctave_first_odd_wins | if some N_i with i &lt; h is ODD then  v(e_j(T)) = i_0 = min{ i : N_i odd };   equivalently the CORNER is exactly "N_i is even for every i &lt; h" | PROVED | LIVE |
 | M.the_one_equation_with_three_costs | prod_s (A_s + c B_s) = sum_S c^{\\|S\\|} prod_{s in S} B_s prod_{s not in S} A_s | PROVED | LIVE |
-| M.tie_free_coordinates | e_j(T) = sum_i r_i (zeta - 1)^i,   v(e_j(T)) = min_i ( i + h . v_2(r_i) )  exactly, with NO ties | PROVED | LIVE |
+| M.tie_free_coordinates | e_j(T) = sum_i r_i (zeta - 1)^i,   v(e_j(T)) = min_i ( i + h . v_2(r_i) )  exactly, with NO ties | PROVED | SUPERSEDED |
 | M.tower_factorisation_of_a_wall_record | P_T(X) = prod_{i=0}^{k-1} G_i(zeta^{2^i} X) | PROVED | LIVE |
+| M.v_le_i0 | v(e_j(T)) &lt;= i_0 = min{ i : N_i odd }     [REFUTED] | CONJ | REFUTED |
 
 **Claims**
 
@@ -1906,6 +1925,7 @@
 | K.cyclotomic.the_corner_is_a_containment_and_self_similar | The corner h \\| d(j+1) is not a divisibility hypothesis but a containment: the layer names the subgroup Lambda_{v_2(j+1)} and the corner is the wall pair lying inside it. Inside, the record factors as P_sub times rigid factors with P_sub the SAME wall problem on the subgroup, so the self-dual middle layer is the deepest containment, b = k-1, not a special case. | PROVED | LIVE |
 | K.cyclotomic.the_energy_identity_predates_its_fold_reading | The energy identity E_T(X)E_T(-X) = (1 - X^{2h})/((1-X^2)(1-zeta^{2d}X^2)) for every section is proved here in the wave picture, a day before section 120 re-derives it as the norm of the Kummer step. It carries a middle Pell relation on the whole section cube, and global hyperbolicity holds in the section direction while failing in the conductor direction. | PROVED | LIVE |
 | K.cyclotomic.wall_record_factors_along_the_tower | Sorting the circle by the 2-adic level of each class factors a wall record polynomial into one transversal per level. Exactly one level is deficient, i = v_2(d), and the removed class 0 never appears at any level -- it is the bottom of the tower, which is why the tower has k levels and not k+1. | PROVED | LIVE |
+| K.method.one_cell_carries_two_different_refutations | One cell carries both refutations: h = 32, d = 16, j = 7 has sections at v = 49, which on 2026-09-10 broke the corner-depth recursion (49 exceeds V = 48 and is odd, which the recursion cannot produce) and on 2026-09-11 broke the tie-freeness reading with a Newton edge of slope -1/h. A proposed corner law should be tested there first. | MEASURED | LIVE |
 | K.padic.corner_constants_are_one_universal_profile | Every corner valuation of the ground splits into a comb part (proved from section 113's D0 law at every lower conductor), a step in the wall's own atom 2^{v_2 d}, and one h-independent profile f. The -6 running through section 114's constants is f(2^b - 1) - 2^{b+1}, a value of that profile, and nothing else. | PROVED | LIVE |
 | K.padic.depth_two_walls_are_closed_for_every_section | A wall of depth a folds up to the odd wall d/2^a one level down times spectator half-circles. For v_2(d) = 2 the ground dominates every flip term, so every section has v(e_{h/2-1}(T)) = 3h/2 - 4 exactly; and the first rung at the middle layer is solvable only when 16 divides d, confining the open case there to one sixteenth of the wall pairs. | PROVED | LIVE |
 | K.padic.the_antipodal_coset_is_why_the_rigid_family_is_worst | Depth at least 1 is a property of the fold alone, and for a fold missing two points every term of the complement expansion has known 2-adic order, so a leading-term argument closes with the only ties cancelling by parity. The antipodal coset is the UNIQUE pair whose threshold is v_2(j+1) at least 2 -- which is why the rigid family is the worst case throughout the campaign. | PROVED | LIVE |

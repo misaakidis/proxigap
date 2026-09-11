@@ -495,6 +495,17 @@ building and verifying are VALUE ITERATION FROM THE TWO ENDS OF ONE BELLMAN EQUA
 - verified: [P] R500; uniqueness of the dynamic program's value is what does the work
 - `9642137` notes/PRIZE_PROOF_ROUND500_20260825.md
 
+### `M.binomial_form`
+
+```
+e_j(T) = sum_i (-1)^i N_i p^i,   N_i = sum_{|S|=j} eps_S C(sigma(S), i)  in Z;   v(e_j(T)) >= min_i ( h . v_2(N_i) + i )
+```
+- IDENTITY, PROVED
+- holds when: Any class set V inside [0,h), any section T (one lift eps_c zeta^c per class c), every layer j, no octave restriction and no corner case. p = 1 - zeta is the ramified prime of Z[zeta_{2h}] with v(2) = h; the expansion is exact and finite because zeta^e = sum_i C(e,i)(-p)^i. The valuation line is an INEQUALITY in general -- it is an equality exactly under the parity condition of M.parity_dichotomy.
+- regimes: G.smooth, G.general
+- verified: B1 checks the identity as ring elements; B2 checks the valuation line on 598 cells at h = 8, 16, 32 with corner layers included; B4 checks the Walsh reading; B5 checks the generating product. Harness experiments/ns1003dp_binomial.py (5 s), banked in the same commit.
+- `f3007c7c` THE_OCTAVE_CHAIN.md
+
 ### `M.binomial_ladder`
 
 ```
@@ -3031,6 +3042,17 @@ Ebar_j(C) = 0 <=> N_r is even for every r
 - verified: a cell-set failing this kills all its sign-patterns at once
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.i0_is_finite_and_section_free`
+
+```
+i_0 := min{ i : N_i odd }  is FINITE, i_0 &lt;= deg Phi_j;  and i_0 is SECTION-FREE, computed by a superset zeta transform mod 2 of the slice-parity vector
+```
+- IDENTITY, PROVED
+- holds when: Any class set, any section, every layer. Finiteness holds because the maximum of sigma(S) over j-subsets is attained by the UNIQUE subset of the j largest classes, so the leading coefficient of Phi_j(x) = sum_{|S|=j} eps_S (1-x)^{sigma(S)} is +-1 and the Newton polygon ends at height 0. Section-freeness holds because the signs eps_S vanish mod 2. Computable with no enumeration and no big integers.
+- regimes: G.smooth, G.general
+- verified: NP1 (finiteness, from the unique maximising subset) and NP2 (the superset zeta transform mod 2) are proved in the note and checked in the harness; NP6 compares i_0 against the 11 cells with a known exact maximum and is [T] measured. Harness experiments/ns1003dr_newton.py (54 s), banked in the same commit.
+- `44446ad9` THE_OCTAVE_CHAIN.md
+
 ### `M.ideal_is_free_lattice_field`
 
 ```
@@ -3330,6 +3352,53 @@ the alive lines live on the disjointness graph of the shadow -- an induced KNESE
 - verified: [P] -- a frame, not a proof; the EKR step is named as the next theorem
 - derivations: 0 path(s), **0 independent**
 - `c426586` SAFETY.md
+
+### `M.krawtchouk_first_moment`
+
+```
+N_0 = sum_{|S|=j} eps_S = [z^j] (1-z)^f (1+z)^{m-f} = K_j(f; m),   f = |F|
+```
+- IDENTITY, PROVED
+- holds when: ANY leaf set of size m, any layer j, any section -- the identity never mentions the wall, the conductor, or the exponents, because the binomial form's first coefficient does not see them. K_j is the Krawtchouk polynomial, the object in Lloyd's theorem for perfect codes.
+- regimes: G.general, G.smooth
+- verified: KR1 checks the identity exhaustively to m = 12; KR5 checks the even-layer consequence on 43 428 cells. Harness experiments/ns1003dq_krawtchouk.py (4 s), banked in the same commit.
+- derivations: 1 path(s), **1 independent**
+  - [M.binomial_form] via C.constant_weight_code
+- `8363a696` THE_OCTAVE_CHAIN.md
+
+### `M.krawtchouk_forces_nonvanishing` — **REFUTED**
+
+```
+K_j(|F|; m) != 0  =&gt;  e_j(T) != 0     [REFUTED -- a Lloyd-style deduction that does not hold]
+```
+- IDENTITY, DERIV
+- holds when: Proposed for any leaf set, any layer, any section, on the strength of M.krawtchouk_first_moment. Recorded as a tombstone: the step reads the binomial expansion as if sum_i N_i p^i were a unique representation of the element, which it is not.
+- regimes: G.general, G.smooth
+- verified: none -- asserted in one commit and retracted in the next. The valid fragment that survives is separate and narrower: at an EVEN layer N_0 is odd, every other term of the expansion has v &gt;= 1, so the minimum is uniquely at i = 0 and v(e_j(T)) = 0. That is the Lucas row and it is proved (KR5).
+- derivations: 0 path(s), **0 independent**
+- `8363a696` THE_OCTAVE_CHAIN.md
+
+### `M.krawtchouk_root_families`
+
+```
+j odd  =&gt;  f = m/2 is a root of K_j(.;m);   f odd  =&gt;  j = m/2 is a root.  So a gap at an odd layer j != m/2 forces |F| = m/2 EXACTLY, and a gap at the middle layer j = m/2 forces |F| ODD
+```
+- IDENTITY, PROVED
+- holds when: Any leaf set of size m, any layer. Both families are proved by palindromy of P(z) = (1-z)^f (1+z)^{m-f}, whose reciprocal satisfies z^m P(1/z) = (-1)^f P(z): for j odd, K_j(m-x;m) = (-1)^j K_j(x;m) forces K_j(m/2) = -K_j(m/2); for f odd, P is ANTI-palindromic so P_j = -P_{m-j} and P_{m/2} = 0. The absence of OTHER integer roots is separate and is measured, not proved.
+- regimes: G.general, G.smooth
+- verified: KR2 checks both families; KR3 enumerates every integer root for m = 2^k - 2 with k &lt;= 8 and finds no others -- that last part is [T] measured at eight conductors, not proved. Harness experiments/ns1003dq_krawtchouk.py (4 s), banked in the same commit.
+- `8363a696` THE_OCTAVE_CHAIN.md
+
+### `M.krawtchouk_second_moment`
+
+```
+N_1 = sum_S eps_S sigma(S) = B . K_{j-1}(f; m-1)  -  A . K_{j-1}(f-1; m-1),   A = sum_{c in F} c,  B = sum_{c not in F} c
+```
+- IDENTITY, PROVED
+- holds when: Any leaf set, any layer, any section; obtained by splitting the slice according to which leaf is present. Unlike N_0 this moment DOES see the exponents, through the two partial sums A and B.
+- regimes: G.general, G.smooth
+- verified: KR4 checks the closed form. Harness experiments/ns1003dq_krawtchouk.py (4 s), banked in the same commit. The degrees-of-freedom reading that follows it is explicitly fenced in the note as a heuristic.
+- `8363a696` THE_OCTAVE_CHAIN.md
 
 ### `M.kummer_mask`
 
@@ -3923,6 +3992,17 @@ C(m, j) odd <=> bits(j) subset of bits(m)
 - verified: classical (Lucas / the Sierpinski pattern)
 - `bfc20210` LANDING_DIGITAL.md
 
+### `M.lucas_digits_of_zeta`
+
+```
+digit_i(zeta^e) = C(e,i) mod 2 = [ i subset e ]   for i &lt; h;   and hence  e_j(T) = sum_i n_i p^i  with  n_i = #{ S, |S| = j : i subset sigma(S) mod h }
+```
+- IDENTITY, PROVED
+- holds when: Strictly below the octave, i &lt; h. The reason is a carry statement, not an approximation: the residue field is F_2 so every digit is 0 or 1, and 1+1 = 2 = unit . p^h, so a carry out of digit i lands at digit i+h and NOT at digit i+1 -- within one octave the digit arithmetic is carry-free. Above the octave the carry arrives and the explicit Lucas digits stop.
+- regimes: G.smooth, G.general
+- verified: D2 verifies the digit identity at h = 8, 16, 32 and exhibits the first divergence, which never occurs below i = h; D4 checks the subset-count valuation exactly on 268 layers; D5 checks the T1 evaluation on 252 off-corner layers. Harness experiments/ns1003do_digits.py (0.8 s), banked in the same commit.
+- `161b630b` THE_OCTAVE_CHAIN.md
+
 ### `M.mass_bound`
 
 ```
@@ -4265,6 +4345,17 @@ sigma_3(cbar_1)/u = w^v * (cbar_1^2 + e_2(Cbar) + F(pbar))
 - regimes: G.smooth
 - verified: section 51; harness o026av
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
+
+### `M.newton_polygon_of_the_slice_polynomial`
+
+```
+with Phi_j(x) = sum_{|S|=j} eps_S (1-x)^{sigma(S)} = sum_i (-1)^i N_i x^i  and  e_j(T) = Phi_j(p):  v(e_j(T)) is the support value of the 2-adic Newton polygon of Phi_j in direction (1,h), and a TIE is exactly an edge of slope -1/h
+```
+- IDENTITY, PROVED
+- holds when: Any class set, any section, every layer. 1/h is the ramification slope of p in Z[zeta_{2h}], which is why the one slope that can defeat the bound is exactly the ramification slope and no other.
+- regimes: G.smooth, G.general
+- verified: NP3 checks the polygon reading; NP4 found 0 edges of slope -1/h in 460 polygons at h = 8, 16 -- a fact about those two conductors ONLY, since NP7 exhibits such an edge at h = 32. Harness experiments/ns1003dr_newton.py (54 s), banked in the same commit.
+- `44446ad9` THE_OCTAVE_CHAIN.md
 
 ### `M.newton_signed_halves`
 
@@ -4619,6 +4710,19 @@ G^2 = {a = 1 mod 8}  (above conductor 8, the squares are exactly these),  so  Ho
   - [M.sampler_fixed_field] via C.the_comma → [M.tiv_is_chi_minus2] via C.character_panel
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.the_comma,C.ramification_breaks → [M.tiv_is_chi_minus2] via C.character_panel
 - `c426586` SAFETY.md
+
+### `M.parity_dichotomy`
+
+```
+v(e_j(T)) = min_i ( h . v_2(N_i) + i )   &lt;=&gt;   the number of minimisers is ODD;   and v is STRICTLY GREATER when that number is even
+```
+- IDENTITY, PROVED
+- holds when: Any class set, any section, every layer, every conductor -- the same scope as M.binomial_form, with no octave restriction. The proof is two lines and uses only that the residue field at the ramified prime is F_2: writing N_i = 2^{a_i} u_i with u_i odd and p^h = 2 . pi with pi a unit, every minimising term equals (-1)^i u_i pi^{-a_i} p^M, i.e. p^M times a unit; every unit is 1 mod p, so the minimising terms sum to c mod p where c is the number of them.
+- regimes: G.smooth, G.general
+- verified: Proved in the note in two lines from the residue field being F_2; B8 confirms it on 1078 cells -- 1069 odd cells all equal to the minimum, 9 even cells all strictly greater, none the other way. Harness experiments/ns1003dp_binomial.py, banked in the same commit.
+- derivations: 1 path(s), **1 independent**
+  - [M.binomial_form] via C.total_ramification,C.ultrametric
+- `a1d49811` THE_OCTAVE_CHAIN.md
 
 ### `M.parity_pincer`
 
@@ -5936,6 +6040,20 @@ at the answer point the base domain is mu_256 in a field with log2 p = 256, i.e.
 - verified: [P] against the known ranges for subgroup Gauss-sum bounds; the conclusion is that current technology does not reach, not that a theorem is impossible
 - `b697e03` notes/PRIZE_PROOF_ROUND537_20260825.md
 
+### `M.suboctave_first_odd_wins`
+
+```
+if some N_i with i &lt; h is ODD then  v(e_j(T)) = i_0 = min{ i : N_i odd };   equivalently the CORNER is exactly "N_i is even for every i &lt; h"
+```
+- IDENTITY, PROVED
+- holds when: Any class set, any section, every layer -- but only below the octave, i.e. only when some N_i with i &lt; h is odd. The proof is one line in each direction: terms with i &lt; i_0 carry a factor 2 so sit at v &gt;= h + i &gt; i_0, and terms with i &gt; i_0 sit at v &gt;= i &gt; i_0, so the minimum is attained uniquely at i_0. When no N_i with i &lt; h is odd the element is divisible by 2, the carry from digit i to digit i+h arrives, and the sub-octave argument stops -- that boundary IS the corner.
+- regimes: G.smooth, G.general
+- verified: Proved in the note; B6 checks the corner characterisation and D4 checks the sub-octave valuation on 268 layers exactly. Harnesses experiments/ns1003dp_binomial.py and ns1003do_digits.py, banked in the same commits.
+- derivations: 1 path(s), **1 independent**
+  - [M.lucas_digits_of_zeta+M.binomial_form] via C.lucas,C.carry_law
+- `f3007c7c` THE_OCTAVE_CHAIN.md
+- `f0ee7599` THE_OCTAVE_CHAIN.md
+
 ### `M.subset_sum_law`
 
 ```
@@ -6201,7 +6319,7 @@ a_k / 2 = m_k / 2 + wrap_k + L(epsilonhat)_k
   - [M.elementary_form] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension
 - `c426586` THE_BOOLEAN_CHART.md
 
-### `M.tie_free_coordinates`
+### `M.tie_free_coordinates` — **SUPERSEDED**
 
 ```
 e_j(T) = sum_i r_i (zeta - 1)^i,   v(e_j(T)) = min_i ( i + h . v_2(r_i) )  exactly, with NO ties
@@ -6672,6 +6790,17 @@ v(e_1) spectrum on the full h = 32 census:  {2:256, 4:64, 8:96, 16:240}
 - regimes: G.smooth
 - verified: exhaustive at h = 32; harness o016_census32.py
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.v_le_i0` — **REFUTED**
+
+```
+v(e_j(T)) &lt;= i_0 = min{ i : N_i odd }     [REFUTED]
+```
+- INEQUALITY, CONJ
+- holds when: Proposed for any class set, any section, every layer. It would have CLOSED (K1) outright, since i_0 is finite by M.i0_is_finite_and_section_free and a finite upper bound on v means e_j(T) != 0. Recorded as a tombstone so the guess is not made again.
+- regimes: G.smooth, G.general
+- verified: none -- proposed on the strength of i_0 being finite, and refuted in the same commit that proposed it. The minimum can sit at an i &lt; i_0 with N_i EVEN, and a tie there pushes v past i_0.
+- `44446ad9` THE_OCTAVE_CHAIN.md
 
 ### `M.valuation_descent_invariant` — **REFUTED**
 

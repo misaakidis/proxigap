@@ -36,6 +36,232 @@
   },
   "verified_how": "Exact identity; it turns the campaign's non-lacunarity conjecture into a combinatorial inequality about subset-sum pair counts, and vanishing is stable under every dilation, so any counterexample would be a whole dilation orbit."
  },
+ "M.krawtchouk_first_moment": {
+  "area": "combinatorics",
+  "evidence": [
+   {
+    "commit": "8363a696",
+    "file": "experiments/ns1003dq_krawtchouk.py",
+    "kind": "COMPUTATION",
+    "measures": "the signed slice sum against the Krawtchouk coefficient, and the even-layer freeness that follows",
+    "null": "exhaustive enumeration of every flip set and every layer, not a sample -- there is no model to compare against",
+    "scale": "exhaustive to m = 12 for the identity; 43 428 cells for the even-layer consequence",
+    "verdict": "KR1, KR5 PASS exhaustively"
+   }
+  ],
+  "expr": "N_0 = sum_{|S|=j} eps_S = [z^j] (1-z)^f (1+z)^{m-f} = K_j(f; m),   f = |F|",
+  "holds_in": [
+   "G.general",
+   "G.smooth"
+  ],
+  "holds_when": "ANY leaf set of size m, any layer j, any section -- the identity never mentions the wall, the conductor, or the exponents, because the binomial form's first coefficient does not see them. K_j is the Krawtchouk polynomial, the object in Lloyd's theorem for perfect codes.",
+  "kind": "IDENTITY",
+  "latex": "N_0=\\sum_{|S|=j}\\varepsilon_S=[z^j](1-z)^f(1+z)^{m-f}=K_j(|F|;m)",
+  "payoff": "Reduces (K1) to ONE weight class for every family at once: since K_j(|F|;m) != 0 implies N_0 is nonzero, a gap forces |F| to be an integer root of K_j, and both proved root families are extreme. It also gives an independent second proof of the Lucas row -- every EVEN layer is free, for every leaf set and every section.",
+  "provenance": [
+   {
+    "anchor": "the **Krawtchouk polynomial** (KR1, exhaustive to `m = 12`). So for any leaf set of size `m`, any",
+    "commit": "8363a696",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F": {
+    "range": "subsets of the leaf set",
+    "role": "the flip set of the section"
+   },
+   "K_j": {
+    "range": "Z",
+    "role": "the Krawtchouk polynomial"
+   },
+   "N_0": {
+    "range": "Z",
+    "role": "the constant binomial moment of the signed j-th slice"
+   },
+   "eps_S": {
+    "range": "{+1,-1}",
+    "role": "product of the section's signs over S, = (-1)^{|S cap F|}"
+   },
+   "f": {
+    "range": "0 .. m",
+    "role": "the flip weight |F|"
+   },
+   "j": {
+    "range": "0 .. m",
+    "role": "the layer"
+   },
+   "m": {
+    "range": "positive integers; m = h - 2 for the wall pair",
+    "role": "the number of leaves"
+   }
+  },
+  "verified_how": "KR1 checks the identity exhaustively to m = 12; KR5 checks the even-layer consequence on 43 428 cells. Harness experiments/ns1003dq_krawtchouk.py (4 s), banked in the same commit."
+ },
+ "M.krawtchouk_forces_nonvanishing": {
+  "area": "combinatorics",
+  "expr": "K_j(|F|; m) != 0  =&gt;  e_j(T) != 0     [REFUTED -- a Lloyd-style deduction that does not hold]",
+  "holds_in": [
+   "G.general",
+   "G.smooth"
+  ],
+  "holds_when": "Proposed for any leaf set, any layer, any section, on the strength of M.krawtchouk_first_moment. Recorded as a tombstone: the step reads the binomial expansion as if sum_i N_i p^i were a unique representation of the element, which it is not.",
+  "killed_by": "f65e3125",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "$$\\textbf{(KR)}\\qquad K_j(|F|;m)\\ne 0 \\;\\Longrightarrow\\; e_j(T)\\ne 0 .",
+    "commit": "8363a696",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "DERIV",
+  "symbols": {
+   "F": {
+    "range": "subsets of the leaf set",
+    "role": "the flip set of the section"
+   },
+   "K_j": {
+    "range": "Z",
+    "role": "the Krawtchouk polynomial"
+   },
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 .. m",
+    "role": "the layer"
+   },
+   "m": {
+    "range": "positive integers",
+    "role": "the number of leaves"
+   }
+  },
+  "verified_how": "none -- asserted in one commit and retracted in the next. The valid fragment that survives is separate and narrower: at an EVEN layer N_0 is odd, every other term of the expansion has v &gt;= 1, so the minimum is uniquely at i = 0 and v(e_j(T)) = 0. That is the Lucas row and it is proved (KR5).",
+  "why_closed": "FALSE: the deduction treats sum_i (-1)^i N_i p^i as a unique representation, and it is not -- p^h is an associate of 2, so e_j(T) = 0 does NOT force N_0 = 0. It forces only N_0 EVEN, which is the Lucas row and nothing more. KR6 shows the failure directly at h = 16: 41 of 78 cells have K_j != 0 together with v(e_j) &gt; 0, and in 42 of them the minimum sits away from i = 0, so the premise never controlled the conclusion. Retracted one commit after it was asserted."
+ },
+ "M.krawtchouk_root_families": {
+  "area": "combinatorics",
+  "evidence": [
+   {
+    "commit": "8363a696",
+    "file": "experiments/ns1003dq_krawtchouk.py",
+    "kind": "COMPUTATION",
+    "measures": "the integer roots of K_j(.;m) for the leaf-set sizes the campaign uses",
+    "null": "exhaustive root enumeration over the integer range, so a missed root would be a bug and not a sampling gap",
+    "scale": "m = 2^k - 2 for k &lt;= 8, every layer",
+    "verdict": "KR2 PASS (both families proved and confirmed); KR3 finds NO other integer roots at those eight sizes -- measured, not proved"
+   }
+  ],
+  "expr": "j odd  =&gt;  f = m/2 is a root of K_j(.;m);   f odd  =&gt;  j = m/2 is a root.  So a gap at an odd layer j != m/2 forces |F| = m/2 EXACTLY, and a gap at the middle layer j = m/2 forces |F| ODD",
+  "holds_in": [
+   "G.general",
+   "G.smooth"
+  ],
+  "holds_when": "Any leaf set of size m, any layer. Both families are proved by palindromy of P(z) = (1-z)^f (1+z)^{m-f}, whose reciprocal satisfies z^m P(1/z) = (-1)^f P(z): for j odd, K_j(m-x;m) = (-1)^j K_j(x;m) forces K_j(m/2) = -K_j(m/2); for f odd, P is ANTI-palindromic so P_j = -P_{m-j} and P_{m/2} = 0. The absence of OTHER integer roots is separate and is measured, not proved.",
+  "kind": "IDENTITY",
+  "payoff": "(K1) is reduced to one weight class for every family at once -- but the class |F| = m/2 is still exponentially large, so this narrows the search and does not close it. It is the first result of the run that never mentions the wall, the conductor or the exponents.",
+  "provenance": [
+   {
+    "anchor": "codes. Two root families exist and **both are proved**, by palindromy of `P(z)=(1-z)^f(1+z)^{m-f}`,",
+    "commit": "8363a696",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F": {
+    "range": "subsets of the leaf set",
+    "role": "the flip set of the section"
+   },
+   "K_j": {
+    "range": "Z",
+    "role": "the Krawtchouk polynomial"
+   },
+   "f": {
+    "range": "0 .. m",
+    "role": "the flip weight |F|"
+   },
+   "j": {
+    "range": "0 .. m",
+    "role": "the layer"
+   },
+   "m": {
+    "range": "positive integers; m = h - 2 for the wall pair",
+    "role": "the number of leaves"
+   }
+  },
+  "verified_how": "KR2 checks both families; KR3 enumerates every integer root for m = 2^k - 2 with k &lt;= 8 and finds no others -- that last part is [T] measured at eight conductors, not proved. Harness experiments/ns1003dq_krawtchouk.py (4 s), banked in the same commit."
+ },
+ "M.krawtchouk_second_moment": {
+  "area": "combinatorics",
+  "expr": "N_1 = sum_S eps_S sigma(S) = B . K_{j-1}(f; m-1)  -  A . K_{j-1}(f-1; m-1),   A = sum_{c in F} c,  B = sum_{c not in F} c",
+  "holds_in": [
+   "G.general",
+   "G.smooth"
+  ],
+  "holds_when": "Any leaf set, any layer, any section; obtained by splitting the slice according to which leaf is present. Unlike N_0 this moment DOES see the exponents, through the two partial sums A and B.",
+  "kind": "IDENTITY",
+  "payoff": "A gap pins the flip set's exponent SUM as well as its size, and each further vanishing N_i pins one more moment of F. The note's reading -- that there are far more equations than F has degrees of freedom, which is why gaps are hard to build -- is recorded there as a HEURISTIC and not a proof.",
+  "provenance": [
+   {
+    "anchor": "$$N_1 \\;=\\; B\\,K_{j-1}(f;m-1)\\;-\\;A\\,K_{j-1}(f-1;m-1),\\qquad",
+    "commit": "8363a696",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A": {
+    "range": "non-negative integers",
+    "role": "the exponent sum of the flip set"
+   },
+   "B": {
+    "range": "non-negative integers",
+    "role": "the exponent sum of the complement"
+   },
+   "F": {
+    "range": "subsets of the leaf set",
+    "role": "the flip set of the section"
+   },
+   "K_j": {
+    "range": "Z",
+    "role": "the Krawtchouk polynomial"
+   },
+   "N_1": {
+    "range": "Z",
+    "role": "the first binomial moment of the signed j-th slice"
+   },
+   "f": {
+    "range": "0 .. m",
+    "role": "the flip weight |F|"
+   },
+   "j": {
+    "range": "0 .. m",
+    "role": "the layer"
+   },
+   "m": {
+    "range": "positive integers",
+    "role": "the number of leaves"
+   },
+   "sigma(S)": {
+    "range": "non-negative integers",
+    "role": "sum of the exponents of S"
+   }
+  },
+  "verified_how": "KR4 checks the closed form. Harness experiments/ns1003dq_krawtchouk.py (4 s), banked in the same commit. The degrees-of-freedom reading that follows it is explicitly fenced in the note as a heuristic."
+ },
  "M.record_is_a_vanishing_sum_of_roots_of_unity": {
   "area": "combinatorics",
   "expr": "e_j(T_x) = sum_{|S| = j} zeta^{sigma(S)} prod_{s in S} x_s ;  e_j(T) = 0 &lt;=&gt; N_a = N_{a+h} for all a &lt;=&gt; (1 + q^h) | sum_a N_a q^a",

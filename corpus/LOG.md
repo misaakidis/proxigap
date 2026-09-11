@@ -4235,3 +4235,55 @@ reading (§96 before §100), the diagnosis (§50 before §§97, 125).
 
 `STATE.json` → `mode: incremental`, watermark `6437fbe5`. The commits above that
 watermark are corpus batches 52–69 themselves and carry no mathematics to sweep.
+
+## Batch 70 — GAP BACKFILL 4 opens at HEAD: the binomial form, and a tie three days old
+
+**Span** `161b630b` → `a1d49811` (8 commits, 8 substantive notes — note-bound).
+Cursor `6437fbe5` → `161b630b`; 8/60 processed, 52 remaining.
+
+**Why a backfill and not an increment.** 77 commits sit above the watermark. Seventeen are
+corpus batches 52–69 and carry no mathematics. The other 60 are one continuous prize run,
+all dated 2026-09-11, and 60 > `backfill_threshold_commits` = 50 — so by `STATE.json`'s own
+rule this is walked **backwards**. It paid on the first batch.
+
+**The retraction that lands three days back.** `M.tie_free_coordinates` was banked
+**PROVED, LIVE** on 2026-09-08: *`v(e_j(T)) = min_i(i + h·v_2(r_i))` exactly, with NO ties*.
+Its own `holds_when` gives the argument — the quantities are pairwise distinct mod `h`
+*"for i in [0,h)"* — so it establishes tie-freeness **within one octave** and was then carried
+unconditionally. The tie sits exactly where the argument does not reach: at `h=32, d=16, j=7`
+the minimisers are `i=10` and `i'=42 = 10+h`, `v_2` dropping by one. **Superseded** by
+`M.parity_dichotomy`, `killed_by 32e7c5a7`. Read forwards, the 2026-09-11 run would have
+re-banked the same statement as `(U)` and the 2026-09-08 node would still be live.
+
+**What replaces it is stronger than what it replaced.** `M.parity_dichotomy`:
+`v = min_i(h·v_2(N_i)+i)` **iff the minimiser count is odd**, strictly greater when even —
+proved in two lines from the residue field being `F_2`. Two consequences the graph now records:
+
+- it `generalizes` `K.method.a_unique_minimum_is_the_engine_of_every_proved_case` (2026-09-10,
+  *"a unique minimal term cannot cancel"*) from `c = 1` to every odd `c`;
+- it is `kin` to `K.method.f2_turns_every_tie_into_a_census` (2026-09-10), which stated the same
+  thing as *"a reading, not a theorem"* and is not cited by the proof. **The reading was right
+  and is now a theorem.**
+
+**Two tombstones, both self-inflicted inside the run.** `M.v_le_i0` (a finite upper bound on
+`v` would have closed `(K1)` outright) — 17 counterexamples, `killed_by 44446ad9`. And
+`M.krawtchouk_forces_nonvanishing`, the Lloyd-style deduction `K_j ≠ 0 ⟹ e_j ≠ 0`, refuted
+at `f65e3125` one commit after it was asserted. The second is the `PLAN.md` Part IIIb case
+exactly: **both endpoints are fine and the step is wrong** — `Σ_i N_i𝔭^i` is not a unique
+representation, since `𝔭^h` is an associate of `2`. It is banked as a `REFUTED` step under a
+`PROVED` premise.
+
+**Banked live:** `M.binomial_form` (the census gone as a *computation*: `N_i(F)` is a Walsh
+coefficient), `M.suboctave_first_odd_wins` (the sub-octave half of `(K1)`, **proved**, every
+family at once), `M.lucas_digits_of_zeta` (a carry jumps a full octave, so digits are Lucas),
+`M.i0_is_finite_and_section_free`, `M.newton_polygon_of_the_slice_polynomial`, and the three
+Krawtchouk nodes. `K.combinatorics.a_gap_forces_one_weight_class` — a gap forces `|F| = m/2`
+exactly, for **any** leaf set, section and conductor.
+
+**Two method claims.** `K.method.one_cell_carries_two_different_refutations`: `h=32, d=16, j=7`
+at `v=49` broke the corner-depth recursion on 2026-09-10 and the tie-freeness reading on
+2026-09-11 — the cheapest falsifier the campaign has, and a candidate corner law should meet it
+first. `K.method.three_objects_are_called_N` — the dirt count `N_0(p)`, the occupancy counts
+`N_a`, and now the binomial moments `N_i`, colliding at `N_0`; plus `Φ_j` for two things.
+
+`--lint`: 0 problems. `{claims 355→359, formulas 553→564, steps 318→322, closed 58→61}`.
