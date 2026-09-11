@@ -1295,10 +1295,115 @@ and S1′ certifies exactly when that is below `2h`:
 **Seven of seven.** That is the final form of the user's point: `a ≤ 3` is not a case distinction, it
 is *"the law is under two octaves"*. `(a+1)2^{k-1}-2^a < 2^{k+1} \iff a \le 3`.
 
-**Status of the decisive cell `[M]`.** `h = 64`, `a = b = 5`: ground `154`, law `160`, `(K1^{++})`
-ceiling `5h/2-6 = 154`. Coset search over a `52`-dimensional kernel has reached `146` so far. If the
-law holds here, `(K1^{++})`'s window fails at `k = 6` and §58's `5h/2-6 < 3h` route to `(K1)` falls
-with it; the `O(\log h)` digit budget would be the correct shape. **Not settled.**
+**Status of the decisive cell `[X]` — SETTLED BELOW, and against `(K1^{++})`.** `h = 64`,
+`a = b = 5`: ground `154`, law `160`, `(K1^{++})` ceiling `5h/2-6 = 154`. The coset-search figures
+(`146`, `148`) quoted here are **withdrawn**: they are below the cell's own ground, so the hill climb
+was trapped. The cell is decided by a *single flip* — `F = \{8\}` gives `v(e_{31}) = 160 > 154` —
+see **`(K1^{++})` IS FALSE** below. §58's `5h/2-6 < 3h` route to `(K1)` falls with it, and the
+`O(\log h)` digit budget is the correct shape.
+
+### `(K1^{++})` IS FALSE — and the witness is a single flip `[X]`+`[T]` (new, 2026-09-11)
+
+Harness `experiments/ns1003dh_moments.py` (23 s) and the direct check below. **This is a negative,
+and it retires a route this campaign has been carrying since §58.**
+
+#### The witness
+
+At `h = 64`, wall `d = 32` (`a = 5`), layer `j = 31` (`b = 5`), take the section that flips the
+**single** class `s = 8` and nothing else. Because the flip expansion truncates at one term when
+`|F| = 1`,
+
+$$e_j(T_{\{s\}}) \;=\; e_j(V)\;-\;2\,ζ^{s}\,e_{j-1}(V\setminus s)$$
+
+**exactly** — two closed-form terms, no census, no search. Its valuation is
+
+| | |
+|---|---|
+| ground `e_{31}(V)` | `154` |
+| flip `\{8\}` (also `\{16\},\{24\},\{40\},\{56\}`) | **`160`** |
+| flip `\{4\}` | `152` |
+| flip `\{2\}` | `124` |
+| flip `\{1\}` | `94` |
+
+`(K1^{++})`'s window is `[2h,\;5h/2-6]`, i.e. `[128,\;154]` at `h = 64`. **`160 > 154`.**
+
+$$\boxed{\;(K1^{++})\ \text{fails at } k = 6.\;}$$
+
+`[X]` §58's `5h/2-6 < 3h` route to `(K1)` **falls with it** — it is withdrawn here, in text, not
+deleted. `[X]` the "ceiling `\le 5h/2-6`" row of *The three regimes* above is refuted at `k = 6`.
+
+#### What replaces it
+
+The middle-layer law `(a+1)2^{k-1}-2^a` predicts exactly `160` here, and `160` is attained. So the
+law's value is **reached**, and at `a = k-1` the law is `\sim k\,h/2`: the digit ladder needs
+`\Theta(k) = \Theta(\log h)` levels, **not a bounded number**. That is CRYSTALLINE.md's `3\log_2 h`
+budget, and it is the correct shape. A constant-depth certificate for this family does not exist.
+
+#### How it was found, and the retraction of the search that missed it
+
+Hill climbing over the `52`-dimensional `S1'` kernel returned `148` for this very cell — *below its
+own ground* `154` — because a single-flip hill climb cannot reach an isolated deep point. The cell
+was then decided exactly by the **level-2 solver**: with the product form (P) the level-1 map is
+`\mathbb F_2`-affine and the level-2 map is a ring-valued quadratic form, whose zero locus is
+computed digit by digit from a symplectic basis. Exact at `h = 32` (`d=16, j=15`: max `= 64`,
+confirming the old coset value), and at `h = 64` it produced the branch that the direct check above
+then verified independently. `[X]` the `146`/`148` samples are withdrawn (already noted above).
+
+#### A negative worth recording: low weight does **not** suffice
+
+Exhaustively, at `h = 8` and `h = 16`, over **every** wall and **every** layer, the maximum over all
+`2^{h-2}` sections is attained by the ground or by a single flip. **This breaks at `h = 32`:**
+at `d = 8`, `j = 15` the ground and every single flip give `50`, and the pair `\{1,3\}` gives `56`.
+It breaks harder at `h = 64`: at `d = 16`, `j = 31` the ground, every single flip and **every pair**
+give `106`, while deep sections reach `144`. So `[X]` **"bounded flip weight suffices" is false** —
+the deep sections at large `h` are genuinely high weight, and this is why the census kept reappearing.
+
+**Fence.** The refutation of `(K1^{++})` is a two-term hand check and is certain. The claim that
+`160` is the *maximum* at that cell is **not** proved — the solver's branch list was capped, so
+`\max_F v(e_{31}) \ge 160` is what is established. `(K1)` itself is untouched: this kills a proposed
+route to it, not the statement.
+
+**The prize is not proved.**
+
+### THE PRODUCT FORM AND THE MOMENTS `[P]`+`[T]` (new, 2026-09-11)
+
+Harness `experiments/ns1003dh_moments.py`, M1–M5 PASS.
+
+**(P) The product form.** Flipping class `c` multiplies `P` by `(1-ζ^cX)/(1+ζ^cX) = 1 - 2w_c` with
+`w_c = ζ^cX/(1+ζ^cX)`, so
+
+$$P_T(X)\;=\;P_V(X)\prod_{c∈F}\bigl(1-2w_c\bigr).$$
+
+Every factor is `1` mod `2` — **octave rigidity is now visible on the page** — and expanding the
+product makes level `r` of the digit ladder the `r`-th elementary symmetric function
+`e_r(\{w_c\}_{c∈F})`: the divided-power (Witt) grading. Level `1` is linear, which *is* `S1'`;
+level `2` is `e_2`, whose `\mathbb F_2` form is the Witt carry `(e_1^2-p_2)/2` — a genuine quadratic
+form, and that is the precise reason the census kept coming back.
+
+**(M) The moments.** Summing over all `2^m` sections is free, because
+`(1+ζ^cX)(1+ζ^cY)+(1-ζ^cX)(1-ζ^cY) = 2(1+ζ^{2c}XY)`:
+
+$$\sum_T e_j(T)^2 \;=\; 2^m(-1)^j q_j,\qquad\qquad \sum_T e_j(T)\overline{e_j(T)} \;=\; 2^m\binom{m}{j}.$$
+
+The first vanishes **exactly in the corner** — the same dividing line the fold gives, reached
+independently. The second is a Parseval identity: positive, so *some* section is non-degenerate at
+every layer. It says nothing about the minimum, which is the honest reason `(K1)` is not a soft
+consequence of any averaging argument.
+
+**(B) The full circle.** `\prod_{c<h}(1+ζ^cX) = \sum_j ζ^{j(j-1)/2}\binom{h}{j}_ζ X^j`, and
+
+$$v\Bigl(\tbinom{h}{j}_ζ\Bigr) \;=\; h - 2^{v_2(j)}\qquad (1\le j\le h-1),$$
+
+because in `\prod_{i=1}^{j}(1-q^{h-j+i})/(1-q^i)` the numerator valuations `2^{v_2(i-j)}` cancel the
+denominator valuations `2^{v_2(i)}` termwise except at `i = j`, which contributes `v(2) = h`.
+Dividing by the two wall factors writes the ground as an explicit convolution
+`e_j(V) = \sum_{u+n=j} a_u c_n`, `v(a_u) = h-2^{v_2(u)}`, `v(c_n) = 2^{\min(a+β,k)}-2^a`; off the
+corner the `u = 0` term strictly dominates (`2^a(2^b-1) < 2^{a+b} \le h/2 \le h - 2^{v_2(u)}`),
+giving **T1 for the ground a third independent time**. M5: `1111` cells.
+
+**Fence.** (P), (M), (B) are proved and verified. They do not close the corner.
+
+**The prize is not proved.**
 
 ### THE FOLD — one identity, and the wall calculus is gone `[P]`+`[T]` (new, 2026-09-11)
 
@@ -1979,6 +2084,10 @@ repository's chains evaluate it only on one class. Splitting by line type:
 
 `(E0)` verified at source · **T1** and its corollary C1 · Finding 1 (S2 is a separate, unowned
 obligation and is *not* `(K1)`) · Finding 3 (S1a is tight; T1's off-by-one does not recur) ·
+**Finding 28**: the fold `P_T(X)P_T(-X)=Q(X^2)` derives T1, the ground law, octave rigidity and
+the digit ladder from one identity · **Finding 29**: `(K1^{++})` is **false** at `k=6`, witnessed by a
+single flip, so the digit budget is `\Theta(\log h)` and not constant · **Finding 30**: bounded flip
+weight does **not** suffice for the corner maximum (`h=32` needs a pair, `h=64` needs more) ·
 **Finding 15**: the Merkle/FRI framing is exact — `(TOE)` is an induction on depth through the
 discrete Toda lattice (L10) — the wall is the residue field `𝔽₂` (L11), the step one digit deeper is
 the octave again (L12), the centre is *square versus norm* (L13), and T1's octave gap is the exact

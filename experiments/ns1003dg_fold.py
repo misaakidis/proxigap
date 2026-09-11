@@ -126,6 +126,20 @@ def flip(P, s, h):
         R.append([a - 2 * b for a, b in zip(P[i], t)])
     return R
 
+def unflip(P, s, h):
+    """inverse of flip:  P -> P * (1 + zeta^s X)/(1 - zeta^s X) = P + 2 zeta^s X (P/(1-zeta^s X))."""
+    m = len(P) - 1; Q = []; prev = [0] * h
+    for i in range(m):
+        q = [a + b for a, b in zip(P[i], rotm(prev, s, h))]
+        Q.append(q); prev = q
+    R = [list(P[0])]
+    for i in range(1, m + 1):
+        R.append([a + 2 * b for a, b in zip(P[i], rotm(Q[i - 1], s, h))])
+    return R
+
+def toggle(P, s, on, h):
+    return flip(P, s, h) if on else unflip(P, s, h)
+
 def section(V, F, h):
     P = ground(V, h)
     for s in V:
@@ -273,7 +287,8 @@ for k in (3, 4):
         for g in range(1 << m):
             gc = g ^ (g >> 1)
             if g:
-                ch = gc ^ prev; P = flip(P, V[lowbit(ch)], h); prev = gc
+                bit = lowbit(gc ^ prev)
+                P = toggle(P, V[bit], (gc >> bit) & 1, h); prev = gc
             for j in range(m + 1):
                 x = valof(P[j], h)
                 if x > mx[j]: mx[j] = x
