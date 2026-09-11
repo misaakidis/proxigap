@@ -2107,6 +2107,51 @@ one window per depth.
 
 **The prize is not proved.**
 
+### THE NEWTON POLYGON — and `[X]` the refutation of the obvious bound `[P]`+`[T]`+`[X]` (new, 2026-09-11)
+
+Harness `experiments/ns1003dr_newton.py` (54 s), NP1–NP6 PASS.
+
+Write `\Phi_j(x) = \sum_{|S|=j}\varepsilon_S(1-x)^{\sigma(S)} = \sum_i(-1)^iN_ix^i`, so
+`e_j(T) = \Phi_j(\mathfrak p)`. Read the binomial form geometrically:
+
+> `v(e_j(T))` is the **support value of the 2-adic Newton polygon of `\Phi_j`** in direction `(1,h)`,
+> and a **tie** — the one thing that can push `v` above it — is exactly an **edge of slope `-1/h`**.
+
+`1/h` is the ramification slope, so `(U)` reads: *the Newton polygon of `\Phi_j` has no edge of slope
+`-1/h`*. NP4: **`0` such edges** in `460` polygons; the observed slopes at `h=8,16` are
+`-3, -2, -1, -\tfrac12, -\tfrac13, -\tfrac14, -\tfrac16, -\tfrac18, -\tfrac1{10}, -\tfrac1{12},
+-\tfrac1{14}, 0` — the ramification slope never appears.
+
+#### Two things this proves
+
+- **The leading coefficient of `\Phi_j` is `\pm1`.** The maximum of `\sigma(S)` over `j`-subsets is
+  attained by the **unique** subset of the `j` largest classes. So the polygon ends at height `0`, and
+  $$i_0 := \min\{\,i : N_i \text{ odd}\,\}\quad\text{is FINITE},\qquad i_0 \le \deg\Phi_j.$$
+- **`i_0` is section-free**, because the signs vanish mod `2`, and it is computable by a **superset
+  zeta transform mod 2** of the slice-parity vector — no enumeration, no big integers (NP2).
+
+#### `[X]` And it refutes the obvious bound
+
+`v(e_j(T)) \le i_0` would have **closed `(K1)` outright**: `i_0` is finite by the above, and a finite
+upper bound on `v` means `e_j(T)\ne0`. **It is false.** NP5 exhibits `17` counterexamples at `h=32`
+and `h=64` — e.g. `h=64`, `d=16`, `j=7` has `i_0 = 74` and a section with `v = 81`. The minimum in
+`(V)` can sit at an `i<i_0` with `N_i` **even**, and a tie there pushes `v` past `i_0`. Recorded here
+so the guess is not made again.
+
+#### What `i_0` actually is
+
+On the `11` cells whose exact maximum is known (`ns1003dj_cornerlaw.py`): `i_0` equals the **ground**
+in `10`, equals the **maximum** in `4`, and satisfies `i_0\le\max` in **all `11`** (NP6). The one cell
+where it beats the ground is the decisive one — `h=64`, `d=32`, `j=31`: `i_0 = 160 = \max`, ground
+`154`. So `i_0` is a computable, section-free **lower bound on the corner maximum**, and usually the
+ground — but it is not a closed form and not an upper bound.
+
+**Fence.** NP1 and NP2 are proved; NP3, NP4, NP6 are `[T]`. `[X]` `v\le i_0` is refuted with explicit
+counterexamples. `(U)` — no `-1/h` edge — remains the single open statement, now in Newton-polygon
+form.
+
+**The prize is not proved.**
+
 ### THE KRAWTCHOUK IDENTITY — and `[X]` the retraction of what I deduced from it `[P]`+`[T]`+`[X]` (new, 2026-09-11)
 
 Harness `experiments/ns1003dq_krawtchouk.py` (3 s), KR1–KR7 PASS. **This section contains a
