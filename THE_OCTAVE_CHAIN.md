@@ -2103,3 +2103,57 @@ is implied by `\min(2t_α,t_β,t_γ)` being attained once, which palindromy bloc
 one window per depth.
 
 **The prize is not proved.**
+
+## 5. THE ONE PAGE
+
+*Everything this run proved about the wall-pair family, with no census, no phases, no wall calculus,
+no unexplained constants. Read top to bottom; each line is one or two lines of proof.*
+
+**Objects.** `h = 2^k`, `ζ = ζ_{2h}`, `\mathfrak p = (1-ζ)`, `v(2) = h`, residue field `\mathbb F_2`.
+`V = [0,h)\setminus\{0,d\}`, `m = h-2`. A **section** `T` picks one lift `ε_cζ^c` (`ε_c = ±1`) of each
+class `c∈V`; `F = \{c : ε_c = -1\}`. Put `a = v_2(d)`, `b = v_2(j+1)`, `η = ζ^{2d}`.
+
+| | statement | proof |
+|---|---|---|
+| **1** | `P_T(X)P_T(-X) = Q(X^2)`, **section-free** | `(1+ε ζ^cX)(1-εζ^cX) = 1-ζ^{2c}X^2`; `ε^2=1` |
+| **2** | `\sum_{u+w=2n}(-1)^ue_ue_w = q_n`, `q_n = 1+η+\cdots+η^n` | coefficients of 1 |
+| **3** | `q_j = 0 \iff a+b \ge k`; else `v(q_j)=2^{a+1}(2^b-1) < h` | `v(1-ζ^t)=2^{\min(v_2 t,k)}`, `∞` iff `2h\mid t` |
+| **4** | `(-1)^je_j(T)^2 + 2Σ_j(T) = q_j` | 2 at `n=j`, diagonal split |
+| **5** | **T1.** `a+b<k \Rightarrow v(e_j(T)) = 2^a(2^b-1)` for **every** section | `v(2Σ_j)\ge h > v(q_j)`: no cancellation |
+| **6** | **corner.** `a+b\ge k \Rightarrow 2v(e_j(T)) = h + v(Σ_j(T))` | `q_j=0` in 4; the `h` **is** `v(2)` |
+| **7** | **rigidity.** `v(e_j(V))<h \Rightarrow v(e_j(T))=v(e_j(V))` | `-1\equiv 1 \bmod 2`, so `e_j(T)\equiv e_j(V)` |
+| **8** | **even layers are free.** `v(e_j(T))=0` for every even `j` | `m = 1\cdots10_2`, Lucas: `\binom mj` odd iff `j` even |
+| **9** | so `(K1)` on this family survives only on `4\mid d` **and** `4\mid(j+1)` | 5, 8 and `a,b\le k-1` |
+| **10** | `P_T = P_V\prod_{c∈F}(1-2w_c)`, `w_c = ζ^cX/(1+ζ^cX)` | `(1-z)/(1+z) = 1-2z/(1+z)` |
+| **11** | level `r` of the ladder is `e_r(\{w_c\}_{c∈F})`: level 1 `\mathbb F_2`-affine (`=S1'`), level 2 the Witt carry `(e_1^2-p_2)/2` | expand 10 |
+| **12** | `\sum_T e_j(T)^2 = 2^m(-1)^jq_j` (zero **exactly** in the corner); `\sum_T e_j\overline{e_j} = 2^m\binom mj` | `(1+ζ^cX)(1+ζ^cY)+(1-\cdot)(1-\cdot) = 2(1+ζ^{2c}XY)` |
+| **13** | `v(\binom hj_ζ) = h-2^{v_2(j)}`, so the ground is an explicit convolution | termwise cancellation except `i=j`, which gives `v(2)` |
+
+**What is therefore proved.** Every layer off the corner, for every section, at every conductor:
+`v(e_j(T)) = 2^a(2^b-1)`, hence `e_j(T)\ne 0`. Every even layer, free. Every layer whose **ground**
+sits under one octave, rigid. The corner is exactly `q_j = 0`, and there the depth is `h/2` plus half
+the depth of the neighbouring-layer convolution.
+
+**What is not.** `(CM)`, the corner maximum on `a+b\ge k` with ground `\ge h`. Equivalently
+`e_j(T)\ne 0` there. The obstruction is **named**: level 2 of the ladder is a ring-valued quadratic
+form over `\mathbb F_2` (the Witt carry of the level-1 affine form), and a quadratic form is exactly
+where a census is unavoidable unless a further identity breaks it. `[T]` Exhaustively, at conductors
+`16` and `32`, no layer of any section vanishes — `494\,656` pairs in the harness, `3\,689\,536` in
+the full background scan, zero vanishings.
+
+**Two negatives this run settled, both against previously carried routes.**
+`[X]` `(K1^{++})` is **false** at `k=6`: a single flip gives `160 > 5h/2-6 = 154`. The digit budget
+is `\Theta(\log h)`, not constant — CRYSTALLINE.md's `3\log_2h` is the right shape.
+`[X]` Bounded flip weight does **not** suffice: exhaustive at `h=8,16`, but at `h=32` a pair is
+needed and at `h=64` more than a pair.
+
+**Does this prove Crystalline safety?** **No.** It proves the off-corner and even rows of `S1b`
+unconditionally and parametrically, reduces the rest to one inequality, and fixes the budget at
+`O(\log h)`. Crystalline's rung 3 needs `(CM)` (or `(K1)` directly) on the corner.
+
+**What the prize needs beyond `(K1)`.** Unchanged and honest, from §4.3: `S1c` (the repaired
+`(TOE\le)`), `S1e` (`(O2\mathfrak p)`), **`S2` — general lines, a separate and unowned obligation**,
+`S3` (`(K2)`/`(O3)`, finite and out of reach), and `S4` (propagation, `s'\ne1`, `(O5)`, `(O6)`).
+`(K1)` is one row of one column of the safety half.
+
+**The prize is not proved.**

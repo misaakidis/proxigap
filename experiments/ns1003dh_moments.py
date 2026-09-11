@@ -232,8 +232,27 @@ for k in (3, 4, 5):
 print("M5  off the corner the u = 0 term strictly dominates, and the ground is 2^a(2^b-1) : %d : %s"
       % (n5, "PASS" if not any(f.startswith("M5") for f in fails) else "FAIL"))
 
+# ------------------------------------------------- M6 no layer of any section vanishes
+n6 = 0; van = 0
+for k, walls in ((3, None), (4, (4, 8))):
+    h = 1 << k
+    for d in (range(1, h) if walls is None else walls):
+        V = [c for c in range(h) if c not in (0, d)]; m = len(V)
+        P = ground(V, h); prev = 0
+        for g in range(1 << m):
+            gc = g ^ (g >> 1)
+            if g:
+                bit = lowbit(gc ^ prev)
+                P = toggle(P, V[bit], (gc >> bit) & 1, h); prev = gc
+            for j in range(m + 1):
+                n6 += 1
+                if not any(P[j]): van += 1
+print("M6  e_j(T) != 0 for every section and every layer : %d pairs, %d vanishings : %s"
+      % (n6, van, "PASS" if van == 0 else "FAIL"))
+if van: fails.append("M6")
+
 print()
 if fails:
     print("FAILURES:", fails[:10]); sys.exit(1)
-print("PASS  --  the product form, both moment identities, the q-binomial valuation law, and")
-print("          off-corner domination of the ground convolution")
+print("PASS  --  the product form, both moment identities, the q-binomial valuation law,")
+print("          off-corner domination of the ground convolution, and (K1) on this family")
