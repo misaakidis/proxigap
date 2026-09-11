@@ -42,6 +42,18 @@ TESTS
   NP4  no edge of slope -1/h occurred; the slope multiset is reported
   NP5  [X] v <= i_0 is FALSE -- the counterexamples
   NP6  i_0 against the ground and the known maxima
+  NP7  [X] (U) is FALSE: an explicit tie, i.e. an explicit edge of slope -1/h
+
+[X] (U) IS REFUTED.  An earlier section of the chain proposed "(U): the minimum in
+v = min_i ( h v_2(N_i) + i ) is attained once" as the single open statement of (K1), on the strength
+of zero ties in a sample.  The sample was too narrow.  NP7 exhibits a tie at h = 32, d = 16, j = 7:
+the minimisers are (i, v_2) = (10, 1) and (42, 0), both giving 32.1 + 10 = 32.0 + 42 = 42 -- a
+horizontal span of exactly h with a drop of exactly 1, which is an edge of slope -1/h.  Ties are also
+what the 17 counterexamples of NP5 were: v > i_0 forces v > min, and v > min forces a tie.
+
+So the binomial form yields  v >= min_i ( h v_2(N_i) + i )  with equality exactly when the minimum is
+attained once -- which is PROVED below the octave (the first odd N_i wins outright) and FALSE in
+general.  (K1) is not reduced to (U).
 """
 import random, sys
 from math import comb
@@ -146,9 +158,9 @@ print("NP2  i_0 is section-free, and a superset zeta transform mod 2 computes it
       % (n2, "PASS" if not any(f.startswith("NP2") for f in fails) else "FAIL"))
 print("NP3  v(e_j(T)) is never BELOW the polygon's support value in direction (1,h) : %d : %s"
       % (n3, "PASS" if not any(f.startswith("NP3") for f in fails) else "FAIL"))
-print("NP4  edges of slope exactly -1/h (the tie condition) : %d ; slope multiset %s"
+print("NP4  edges of slope exactly -1/h (the tie condition) at h = 8, 16 : %d ; slope multiset %s"
       % (nties, {str(s): c for s, c in sorted(slopes.items(), key=lambda t: t[0])}))
-if nties: fails.append("NP4")
+print("     -- but NP7 finds one at h = 32, so their absence here is a fact about small h only")
 
 # ---------------------------------------------------------------- NP5 [X] v <= i_0 is FALSE
 bad = []
@@ -184,10 +196,37 @@ print("     and i_0 <= max in %d -- a section-free LOWER bound on the corner max
       % (nle, "PASS" if nle == len(known) else "FAIL"))
 if nle != len(known): fails.append("NP6")
 
+# ---------------------------------------------------------------- NP7 [X] (U) IS FALSE
+h = 32; d = 16; j = 7
+V = [c for c in range(h) if c not in (0, d)]; m = len(V)
+witness = None
+rng = random.Random(99)
+for _ in range(200):
+    F = set(c for c in V if rng.randint(0, 1))
+    E = section(V, F, h); v = valof(E[j], h)
+    A, SM = slicepoly(V, F)
+    N = Ncoeffs(A[j], SM)
+    terms = [(h * v2(x) + i, i, v2(x)) for i, x in enumerate(N) if x]
+    mn = min(t[0] for t in terms); arg = [(i, y) for t, i, y in terms if t == mn]
+    if len(arg) > 1:
+        witness = (len(F), v, mn, arg[:4], len(arg)); break
+print("NP7  [X] (U) -- 'the minimum is attained once' -- is FALSE.  At h=32, d=16, j=7 a section")
+if witness:
+    print("     with |F|=%d has v=%d while the minimum is %d, attained at %s (multiplicity %d)."
+          % witness)
+    print("     Those two minimisers are %s, a horizontal span of h with a drop of 1: an edge of"
+          % (str(witness[3][:2])))
+    print("     slope exactly -1/h.  So the Newton polygon DOES acquire the ramification slope, and")
+    print("     the binomial form gives only  v >= min_i ( h v_2(N_i) + i )  in the corner : PASS")
+else:
+    print("     ...but no tie was found in this sample : FAIL")
+    fails.append("NP7")
+
 print()
 if fails:
     print("FAILURES:", fails[:10]); sys.exit(1)
 print("PASS  --  v is the support value of the 2-adic Newton polygon of Phi_j in direction (1,h),")
-print("          a tie is an edge of slope -1/h and none occurred, the leading coefficient is +-1")
-print("          so i_0 is finite and section-free -- but v <= i_0 is FALSE, so that does not")
-print("          close (K1).")
+print("          a tie is an edge of slope -1/h -- absent at h=8,16, PRESENT at h=32 -- and the")
+print("          leading coefficient is +-1")
+print("          so i_0 is finite and section-free -- but v <= i_0 is FALSE, and so is (U): the")
+print("          minimum does tie, on an explicit edge of slope -1/h.")

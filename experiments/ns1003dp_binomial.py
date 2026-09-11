@@ -13,7 +13,13 @@ and e_j(T) = sum_{|S| = j} eps_S zeta^{sigma(S)} is a sum of binom(m,j) such ter
 
 with N_i an ordinary INTEGER, and therefore
 
-    (V)     v(e_j(T))  =  min_i ( h . v_2(N_i)  +  i ) .
+    (V)     v(e_j(T))  >=  min_i ( h . v_2(N_i)  +  i ) ,   with EQUALITY when the minimum is
+                                                            attained ONCE.
+
+[X] An earlier version of this file asserted equality outright, on the strength of zero ties in its
+sample.  Ties do occur: ns1003dr_newton.py NP7 exhibits one at h = 32, d = 16, j = 7, where the
+minimisers (10,1) and (42,0) both give 42 -- an edge of slope -1/h.  Below the octave equality IS
+proved (B7); above it, (V) is a lower bound.
 
 That is a complete, explicit, elementary formula AT EVERY DEPTH -- there is no octave restriction and
 no corner case.  The whole problem is the 2-adic valuation of explicit signed binomial sums.
@@ -171,8 +177,11 @@ for k, walls, layers in ((3, None, None), (4, None, None), (5, (4, 8, 16), "corn
                     fails.append("B6 %d %d %d" % (k, d, j))
 print("B1  e_j(T) = sum_i (-1)^i N_i p^i exactly, as ring elements : %d cells : %s"
       % (n1, "PASS" if not any(f.startswith("B1") for f in fails) else "FAIL"))
-print("B2  v(e_j(T)) = min_i ( h v_2(N_i) + i ) : %d cells, %d ties : %s"
-      % (n2, ties, "PASS" if not any(f.startswith("B2") for f in fails) else "FAIL"))
+print("B2  v(e_j(T)) = min_i ( h v_2(N_i) + i ) where the minimum is attained ONCE : %d cells,"
+      % n2)
+print("    %d ties in this sample : %s  -- but ties DO occur in general; ns1003dr_newton.py NP7"
+      % (ties, "PASS" if not any(f.startswith("B2") for f in fails) else "FAIL"))
+print("    exhibits one at h = 32, d = 16, j = 7, so what holds in general is only  v >= min.")
 print("B3  N_i mod 2 is section-free -- rigidity, in the integers : %d cells : %s"
       % (n3, "PASS" if not any(f.startswith("B3") for f in fails) else "FAIL"))
 print("B6  the corner is exactly 'N_i even for every i < h' : %d cells : %s"

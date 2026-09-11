@@ -2118,7 +2118,8 @@ Write `\Phi_j(x) = \sum_{|S|=j}\varepsilon_S(1-x)^{\sigma(S)} = \sum_i(-1)^iN_ix
 > and a **tie** — the one thing that can push `v` above it — is exactly an **edge of slope `-1/h`**.
 
 `1/h` is the ramification slope, so `(U)` reads: *the Newton polygon of `\Phi_j` has no edge of slope
-`-1/h`*. NP4: **`0` such edges** in `460` polygons; the observed slopes at `h=8,16` are
+`-1/h`*. NP4: `0` such edges in `460` polygons **at `h=8,16`** — but see the retraction below, which
+finds one at `h=32`. The observed slopes at `h=8,16` are
 `-3, -2, -1, -\tfrac12, -\tfrac13, -\tfrac14, -\tfrac16, -\tfrac18, -\tfrac1{10}, -\tfrac1{12},
 -\tfrac1{14}, 0` — the ramification slope never appears.
 
@@ -2146,9 +2147,28 @@ where it beats the ground is the decisive one — `h=64`, `d=32`, `j=31`: `i_0 =
 `154`. So `i_0` is a computable, section-free **lower bound on the corner maximum**, and usually the
 ground — but it is not a closed form and not an upper bound.
 
-**Fence.** NP1 and NP2 are proved; NP3, NP4, NP6 are `[T]`. `[X]` `v\le i_0` is refuted with explicit
-counterexamples. `(U)` — no `-1/h` edge — remains the single open statement, now in Newton-polygon
-form.
+#### `[X]` And `(U)` itself is false
+
+I proposed `(U)` — "the minimum is attained once" — as *the single open statement of `(K1)`*, on the
+strength of zero ties in a sample. **The sample was too narrow and `(U)` is false.** NP7 exhibits a
+tie at `h=32`, `d=16`, `j=7`: a section with `|F|=13` has `v = 49`, while the minimum is `42`,
+attained at
+
+$$(i,v_2(N_i)) = (10,1)\ \text{ and }\ (42,0),\qquad 32\cdot1+10 \;=\; 32\cdot0+42 \;=\; 42,$$
+
+a horizontal span of exactly `h` with a drop of exactly `1` — **an edge of slope `-1/h`**. The `17`
+counterexamples of NP5 were the same phenomenon: `v>i_0` forces `v>\min`, and `v>\min` forces a tie.
+
+So the binomial form gives
+
+$$v(e_j(T)) \;\ge\; \min_i\bigl(h\,v_2(N_i)+i\bigr),$$
+
+with **equality exactly when the minimum is attained once** — which is *proved* below the octave (the
+first odd `N_i` wins outright) and **false in general**. `(K1)` is **not** reduced to `(U)`.
+
+**Fence.** NP1 and NP2 are proved; NP3, NP6 are `[T]`; NP4's absence of `-1/h` edges is a fact about
+`h=8,16` only. `[X]` both `v\le i_0` and `(U)` are refuted with explicit witnesses. The corner is open
+exactly as before, and the binomial form bounds `v` from below rather than computing it there.
 
 **The prize is not proved.**
 
@@ -2194,17 +2214,21 @@ already gives `v<\infty` on its own, so the Krawtchouk refinement is subsumed. T
 $$\textbf{(U)}\qquad \text{the minimum in } v(e_j(T)) = \min_i\bigl(h\,v_2(N_i)+i\bigr)
  \text{ is attained ONCE.}$$
 
-KR7: `548` cells, `0` ties; `ns1003dp_binomial.py` B2: `598` cells, `0` ties. A unique minimum gives
-`v<\infty`, hence `e_j(T)\ne0`. **That is the whole of `(K1)`, for every family at once, in one
-line** — and it is `[M]` measured, not proved.
+KR7: `548` cells, `0` ties; `ns1003dp_binomial.py` B2: `598` cells, `0` ties.
+
+`[X]` **On that evidence I called `(U)` the whole of `(K1)`. It is false** — the samples were too
+narrow. `ns1003dr_newton.py` NP7 exhibits a tie at `h=32`, `d=16`, `j=7` (minimisers `(10,1)` and
+`(42,0)`, an edge of slope `-1/h`). What survives is the inequality
+`v(e_j(T)) \ge \min_i(h\,v_2(N_i)+i)`, with equality exactly when the minimum is attained once —
+*proved* below the octave, false in general.
 
 And what *is* provable from `N_0` is exactly the Lucas row: at an even layer `N_0` is **odd**, every
 other term of `(V)` has `v\ge1`, so the minimum is uniquely at `i=0` and `v(e_j(T))=0` (KR5). That
 argument is valid; the one I withdrew was not.
 
 **Fence.** KR1, KR2, KR4, KR5, KR6, KR7 verified; KR3 is `[T]`. `[X]` the Lloyd-style deduction is
-retracted in full. `(U)` is measured on `1146` cells across two harnesses with zero ties and is
-**not proved**.
+retracted in full, and `[X]` so is `(U)`, refuted in the Newton-polygon section. Zero ties in `1146`
+cells was a fact about those cells, not a theorem.
 
 **The prize is not proved.**
 
@@ -2854,17 +2878,17 @@ class `c∈V`; `F = \{c : ε_c = -1\}`. Put `a = v_2(d)`, `b = v_2(j+1)`, `η = 
 | **19** | if some `N_i` with `i<h` is **odd** then `v(e_j(T)) = \min\{i:N_i\text{ odd}\}`, **proved** | terms `i<i_0` have `v\ge h+i>i_0`; terms `i>i_0` have `v\ge i>i_0` |
 | **20** | `N_0 = K_j(|F|;m)`, a Krawtchouk polynomial | `\sum_{|S|=j}\varepsilon_S = [z^j](1-z)^f(1+z)^{m-f}` |
 
-**`(K1)`, in one line.** Line 18 makes the valuation an explicit integer question and line 19 settles
-it below the octave *with a proof*: the first odd `N_i` wins outright, because everything before it
-carries a factor `2` and everything after it sits deeper. Above the octave the same expression is
-governed by
+**`(K1)`, and two things it is *not*.** Line 18 makes the valuation an explicit integer question and
+line 19 settles it below the octave *with a proof*: the first odd `N_i` wins outright, because
+everything before it carries a factor `2` and everything after it sits deeper. Above the octave line
+18 gives only `v \ge \min_i(h\,v_2(N_i)+i)`, with equality exactly when the minimum is attained once.
 
-$$\textbf{(U)}\qquad \text{the minimum in }\min_i\bigl(h\,v_2(N_i)+i\bigr)\text{ is attained once,}$$
-
-which gives `v<\infty` and hence `e_j(T)\ne0` **for every family at once**. `[M]` `(U)` is measured on
-`1146` cells with zero ties and is **not proved**; a tie needs two indices exactly `hs` apart whose
-`v_2` differ by exactly `s`, and such a tie can resolve either way. `[X]` A Lloyd-style deduction
-from line 20 was claimed and is **retracted** — see the Krawtchouk section.
+`[X]` I proposed that uniqueness — "`(U)`" — as the single open statement of `(K1)`. **It is false**:
+at `h=32`, `d=16`, `j=7` the minimisers `(10,1)` and `(42,0)` both give `42`, an edge of slope
+`-1/h`. `[X]` I also proposed the finite bound `v \le i_0`, which would have closed `(K1)` outright
+since `i_0` is provably finite; **that is false too**, with `17` explicit counterexamples. `[X]` And a
+Lloyd-style deduction from line 20 was claimed and retracted. All three are recorded in the
+Krawtchouk and Newton-polygon sections. The corner stands open exactly where it did.
 
 **The tower, in one sentence.** Lines 15–17 make the whole thing one recursion: a node is `h` bits,
 the merge is a carry-free convolution, the valuation is the lowest set bit, and build = verify are the
