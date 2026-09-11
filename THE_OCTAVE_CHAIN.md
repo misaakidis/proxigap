@@ -984,6 +984,49 @@ dimension `3`.
 > one `h`-bit test and, on the wall pairs, one rank computation over `𝔽_2` — no hash, no sampling,
 > no challenge.
 
+### THE SKELETON — safety from four one-line identities `[P]`+`[T]` (new, 2026-09-11)
+
+*Asked: drop the baggage, go straight to the most elegant generalized parametric inductive proof.
+Here it is. Harness `experiments/ns1003cz_skeleton.py`, 5 s, PASS. Everything else this run built —
+Hirota, Smith profiles, ball trees, the assignment lemma — is commentary on this.*
+
+**S1 — the lift form.** Flipping the address bits on `d` negates exactly the `j`-subsets with **odd**
+overlap, so `e_j(T) = e_j(V) - 2Φ(d)`. Hence **every section agrees with the ground mod `2`**:
+$$e_j(V)\not\equiv 0 \pmod 2 \;\Longrightarrow\; e_j(T)\ne 0 \ \text{ for every section.}$$
+
+**S2 — the Frobenius tower, and it is the induction.** `(x+y)^2 = x^2+y^2+2xy`, so squaring is
+additive mod `2`, and the signs square away:
+$$e_j(T)^2 \equiv e_j(T^2) \pmod 2,\qquad T^2=\{s_c^2\}=\{ζ^{2c}\}\ \ \textbf{section-free}.$$
+Iterating, `e_j(T)^{2^r} ≡ e_j(ζ^{2^rV}) \pmod 2` for every `r`, **each level one conductor lower**.
+So *any* level being odd certifies safety for every section. At `r = k` the alphabet is `\{(-1)^c\}`
+and the certificate is `\binom{m}{j}` odd — **NS1002 §28's theorem, recovered in one line.**
+
+**S3 — duality.** `e_{m-j}(T) = e_m(T)e_j(T^{-1})` with `e_m(T)` a unit, so `j` and `m-j` are
+equivalent.
+
+**S4 — the proved layers.** ℤ-safety(`1`), (`2`), (`3`) — O026 §79 — and dually `m-1, m-2, m-3`.
+
+> **Measured: at `h = 8` the residue after S1–S4 is EMPTY.** Safety at conductor `16` is proved
+> outright by four one-line identities — no census, no enumeration of the `2^m` sections, no
+> valuation bookkeeping, none of this run's machinery.
+
+**And the residue is the corner `[T]`.** At `h = 16`, over `4000` folds and `36\,016` (fold, layer)
+cells, S1+S2 leave `191`, duality `74`, the proved layers `59` — concentrated at
+$$(m,j)\in\{(8,4),(10,5),(12,5),(12,6),(13,6),(14,7)\},$$
+**every residual layer within `1` of `m/2`** — the self-dual middle, where S3 gives nothing. And the
+`(14,7)` cells are exactly the wall pairs `ℤ/h∖\{c,c+h/4\}`, i.e. `a = k-2`, `b = 3`, `a+b = k+1`:
+**the corner of T1 and L14.**
+
+> **The skeleton and the octave chain leave the same residue by two independent routes: the corner
+> at the middle layer.** That is the whole open problem, stated with none of the machinery.
+
+**Why this is the right shape.** The induction is the only one available: each step **squares and
+halves the conductor**, which is the Frobenius, which is the octave. T1's tree distance, L12's
+"squaring doubles the depth", L16's ramification breaks at `2^j-1` and this tower are four faces of
+one fact. What the skeleton adds is that the first three are *not needed* to state the problem —
+two identities, a duality and a proved base get you to the corner, and the corner is where every
+route stops.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -1360,6 +1403,24 @@ branching" checked rather than asserted. And the `𝔽_2` layer of L19 collapses
 word**: `Ψ(d) = σ_3(d) ⊕ e_1d^2 ⊕ e_2d` is three rotate-and-XOR chains, and the digit-`0` certificate
 is a single comparison `F ≠ 0`. Binding at a node costs a handful of word operations — no hash, no
 sampling, no challenge.
+
+**2026-09-11 · Finding 23 — the skeleton, with the baggage dropped `[P]`+`[T]`.** §1's SKELETON.
+Asked for the most elegant parametric inductive proof; it is four one-line identities. **S1** the
+lift form (`e_j(T) = e_j(V) - 2Φ(d)`, so every section agrees with the ground mod `2`); **S2** the
+Frobenius tower (`e_j(T)^{2^r} ≡ e_j(ζ^{2^rV}) \bmod 2`, section-free, one conductor lower per
+level, bottoming out at `\binom{m}{j}` — §28 in one line); **S3** duality `j ↔ m-j`; **S4**
+ℤ-safety(1,2,3). The induction is the only one the problem admits: each step **squares and halves
+the conductor**.
+
+**At `h = 8` that is a complete proof** — the residue is empty, with no census, no section
+enumeration and none of this run's machinery. At `h = 16` the residue is `0.1\%` of cells, every one
+within `1` of the middle layer `m/2` (where duality gives nothing), and the largest family is
+exactly the wall pairs `ℤ/h∖\{c,c+h/4\}` at `a+b = k+1` — **the corner**.
+
+So two independent routes — the octave chain (T1, T2, L14) and the skeleton — stop at the same
+place. That is the strongest evidence this run produced that the corner at the middle layer *is* the
+problem, not an artefact of one method. Everything else banked today is commentary on these four
+lines.
 
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with
