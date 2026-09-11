@@ -82,3 +82,4 @@
 | STEP | M.leak_ladder+M.twist_is_a_non_residue→M.tiv_freeness_gate |  | C.leak_ladder, C.the_comma |  |  |
 | STEP | M.fibre_collapse→M.K2_family_decay |  | C.two_horn_budget |  |  |
 | STEP | M.krawtchouk_first_moment→M.krawtchouk_forces_nonvanishing |  | C.lucas, C.constant_weight_code |  |  |
+| STEP | M.crystalline_parity_split→M.descent_inequality_D |  | C.ultrametric, C.ultrametric_energy |  |  |

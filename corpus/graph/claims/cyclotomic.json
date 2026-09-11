@@ -1,4 +1,36 @@
 {
+ "K.cyclotomic.T1_was_never_about_wall_pairs": {
+  "concepts": [
+   "C.fold",
+   "C.ultrametric",
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "object": "O.safety",
+  "payoff": "Grades the whole safety problem by the SIZE of the removal set rather than by the wall: one removed class is entirely free and has no corner at all, two gives the rotation condition, three or more a Schur vanishing condition. Coverage is 100 percent at |R| = 1 and 87 to 93 percent at |R| = 2, 3, 4, so most of the layer space of every family is now closed unconditionally.",
+  "provenance": [
+   {
+    "anchor": "theorem) and `87$-$93\\%` at `|R| = 2,3,4`, with zero violations. T1 is not a statement about wall",
+    "commit": "5fd04e37",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Nothing in the fold's no-cancellation argument ever used the wall pair; the hypothesis is only that the ground sits under one octave, and the ground is the complete homogeneous symmetric function of the REMOVED roots for any removal set. This extends the only unconditional row of the safety decomposition's S1b off the wall-pair family for the first time.",
+  "states": "M.general_T1",
+  "status": "PROVED",
+  "verified_how": "The general ground law is proved from the fold; general T1 is the same no-cancellation argument with that ground in place of the wall pair's. P1, P3, P4, P7 verify the law, the one-point case (11 776 cells exhaustive at h = 8) and the coverage, with zero violations. Harness experiments/ns1003dm_onepoint.py (1.1 s)."
+ },
  "K.cyclotomic.a_flip_is_a_blaschke_factor_costing_one_octave": {
   "concepts": [
    "C.lucas",

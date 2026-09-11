@@ -548,6 +548,54 @@
   "status": "MEASURED",
   "verified_how": "Exact measurement along the tower plus the self-similar split; the growth law is what later sections call the Q-law and try to promote to a theorem."
  },
+ "K.padic.the_descent_inequality_has_no_mechanism": {
+  "concepts": [
+   "C.ultrametric",
+   "C.lucas",
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "evidence": [
+   {
+    "commit": "2c54cc73",
+    "file": "experiments/ns1003dk_descent.py",
+    "kind": "COMPUTATION",
+    "measures": "which term of e_j(T) = sum_u a_u b_{j-u} attains the minimal valuation, against the assumption that it is the u = j' term",
+    "null": "the assumption itself -- the check reports the actual minimising indices and the true valuation, so a domination that held would be visible",
+    "scale": "7 cells; at h = 64, a = 3, ground section the minimum is 62 at all sixteen even u, the j' term 120, the truth 98",
+    "verdict": "D6: the j' term is minimal in 0 of 7 cells -- the domination reading is false, while (D) itself survives on 33 868 sections"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Says exactly what is owed and warns off the route that looks like it works. (D) plus attainment would close b = k-1 with a at least 4 -- the only stratum the wall-pair theorem does not reach -- and with it (K1) on the whole wall-pair family; but any proof must explain a cancellation among shallow even-u terms, not a domination.",
+  "provenance": [
+   {
+    "anchor": "**The minimum is not at `u=j'`.** `A`'s *even* layers are units (`v_h(a_u)=0`, Lucas) and they pair",
+    "commit": "2c54cc73",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "term minimal). So (D) has `33\\,668` confirming sections and **no mechanism**.",
+    "commit": "92d1eaa3",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "(D) is the last stratum of (K1) on the wall-pair family and it has 33 868 confirming sections and NO mechanism. Its obvious derivation -- read (D) off the ultrametric minimum, the j' term dominating -- is retracted: the minimum sits at the EVEN layers, where units pair with odd indices, far below the j' term.",
+  "states": "M.descent_inequality_D",
+  "status": "MEASURED",
+  "verified_how": "Measured: 33 668 sections (every section at h = 16, structured samples at h = 32, 64) plus 200 at h = 128 and at conductor 256 across a = 2..6, no violation, equality at a = 2 and a = 6. The retraction has a concrete witness: at h = 64, a = 3, ground section, the minimum is 62 attained at all sixteen even u, the j' term is at 120, and the true value is 98. D6 finds the j' term minimal in 0 of 7 cells. Harness experiments/ns1003dk_descent.py (49 s)."
+ },
  "K.padic.the_domain_is_invisible_for_three_quarters_of_an_octave": {
   "concepts": [
    "C.lucas",
@@ -739,6 +787,50 @@
   "states": "M.tie_free_coordinates",
   "status": "PROVED",
   "verified_how": "Pell gives every 4-set the valuation profile (0,3,2,3,0) and every 3-set unit records, proved; the lowest-weight layer carries the invariant for every section at h = 64, 128, 256; the one-step recursion proved and checked. Harness experiments/ns1003ba_decimation.py. Scope recorded: the component certificate covers three-point and mu_4-coset folds but NOT the rigid or c &lt; h/4 four-point folds."
+ },
+ "K.padic.the_tower_is_one_recursion_of_h_bits": {
+  "concepts": [
+   "C.merkle_readout",
+   "C.ultrametric",
+   "C.carry_law",
+   "C.tensor_network"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic",
+   "D.complexity"
+  ],
+  "evidence": [
+   {
+    "commit": "1e3a8270",
+    "file": "experiments/ns1003dn_node.py",
+    "kind": "COMPUTATION",
+    "measures": "the h-bit node state, the carry-free convolution and the lowest-set-bit valuation on a balanced binary tree, and the leaf count at which a node stops being section-free",
+    "null": "direct computation of the parent from its children in Z[zeta_{2h}]; the section-blindness threshold is found by searching for the SMALLEST splitting subset, not by sampling",
+    "scale": "264 cells on the balanced tree; leaf subsets of the full class set at h = 16 (14 leaves) and h = 32 (30 leaves)",
+    "verdict": "N1-N7 PASS; only the complete leaf set splits at h = 16, and only at 30 of 30 leaves at h = 32"
+   }
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "object": "O.e_j",
+  "payoff": "Localises the difficulty instead of spreading it over the tower: build equals verify exactly, deterministically, everywhere below the last merge, and for every ODD wall d no layer ever reaches the octave so the whole tree is section-free and all 2^{h-2} sections have identical valuations. It also bounds what section 88's negative result costs -- the unbounded fine state only bites past the octave.",
+  "provenance": [
+   {
+    "anchor": "`R/2 = \\mathbb F_2[t]/(t^h)` **as a ring**, so modulo `2` the entire tower is polynomial arithmetic on",
+    "commit": "1e3a8270",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The whole tower is one recursion: a node is exactly h bits, the merge is a carry-free convolution in F_2[t]/(t^h), and the valuation is the lowest set bit. Every node whose depths stay under one octave is section-blind, and measurement puts that threshold at the very top -- so the entire section-dependence sits in the LAST merge.",
+  "states": "M.node_is_h_bits",
+  "status": "PROVED",
+  "verified_how": "N1-N7 proved and verified in experiments/ns1003dn_node.py (1.5 s). The section-blindness threshold is measured: at h = 16 every PROPER subset of the 14 leaves is section-free and only the complete set splits; at h = 32, sign-free through 29 of 30 leaves. Open where it was: when a tie has EVEN multiplicity the profile alone does not determine the parent -- that needs section 88's fine state, measured unbounded (16, 64, at least 172, about 4^level)."
  },
  "K.padic.the_two_adic_place_alone_cannot_finish": {
   "concepts": [

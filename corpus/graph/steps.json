@@ -6178,5 +6178,69 @@
   "via": [
    "C.constant_weight_code"
   ]
+ },
+ {
+  "from": [
+   "M.crystalline_parity_split"
+  ],
+  "introduces_hypothesis": "assumes the u = j' term is the minimal one in e_j(T) = sum_u a_u b_{j-u}, i.e. that (D) can be read off the ultrametric minimum rule",
+  "provenance": [
+   {
+    "anchor": "**The minimum is not at `u=j'`.** `A`'s *even* layers are units (`v_h(a_u)=0`, Lucas) and they pair",
+    "commit": "2c54cc73",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "standing": "REFUTED",
+  "to": "M.descent_inequality_D",
+  "verified_how": "none -- the step is the error and (D) itself still stands on 33 868 sections. The minimum is NOT at u = j': A's even layers are units (v_h(a_u) = 0 by Lucas) and they pair with odd w where v(b_w) = h-2, so those terms sit far BELOW the j' term. At h = 64, a = 3, ground section, the minimum is 62 attained at all sixteen even u, the j' term is at 120, and the true value is 98. The depth comes from cancellation among the shallow even-u terms, not from domination. D6 records the j' term as minimal in 0 of 7 cells.",
+  "via": [
+   "C.ultrametric",
+   "C.ultrametric_energy"
+  ]
+ },
+ {
+  "from": [
+   "M.general_ground_is_h_n_of_removed_roots"
+  ],
+  "introduces_hypothesis": "the ground sits under one octave, v(h_j) &lt; h = v(2) -- and nothing about the size of the removal set",
+  "provenance": [
+   {
+    "anchor": "theorem) and `87$-$93\\%` at `|R| = 2,3,4`, with zero violations. T1 is not a statement about wall",
+    "commit": "5fd04e37",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.general_T1",
+  "verified_how": "The fold's no-cancellation argument, applied with the general ground in place of the wall pair's q_j. P7 measures the coverage at |R| = 1, 2, 3, 4 with zero violations, harness experiments/ns1003dm_onepoint.py.",
+  "via": [
+   "C.fold",
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.two_leaf_node_is_one_distance",
+   "M.merge_rule_min_plus_parity"
+  ],
+  "introduces_hypothesis": "the wall pair specifically -- the orphan sum 2^a exists only because the two removals fall in different antipodal pairs, and vanishes at d = h/2",
+  "provenance": [
+   {
+    "anchor": "one term per level (L7, and the `b=1` and `b=2` rows checked against every sampled section). And",
+    "commit": "00af2620",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.T1_constant_is_a_sum_of_level_payments",
+  "verified_how": "L3-L8 in the note: the antipodal merge gives v = h/2 for all four sign choices, the orphan sum gives 2^a for all signs, and the tower step preserves a while dropping k by one. Checked on random trees and on every sampled section at b = 1 and b = 2. Harness experiments/ns1003dl_merge.py.",
+  "via": [
+   "C.ultrametric",
+   "C.merkle_readout"
+  ]
  }
 ]

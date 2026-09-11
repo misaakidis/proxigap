@@ -229,6 +229,12 @@
     "commit": "e9dc2aa4",
     "date": "2026-09-07",
     "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "anchor": "$$\\max(k,a) \\;=\\; 2\\max(k-1,a-1) + h/2,\\qquad \\max(k,1) = h-2,$$",
+    "commit": "92d1eaa3",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -443,6 +449,59 @@
   },
   "verified_how": "D2 verifies the digit identity at h = 8, 16, 32 and exhibits the first divergence, which never occurs below i = h; D4 checks the subset-count valuation exactly on 268 layers; D5 checks the T1 evaluation on 252 off-corner layers. Harness experiments/ns1003do_digits.py (0.8 s), banked in the same commit."
  },
+ "M.merge_rule_min_plus_parity": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "427e3b52",
+    "file": "experiments/ns1003dn_node.py",
+    "kind": "COMPUTATION",
+    "measures": "the parent profile predicted by minimum-plus-parity against the parent computed by direct convolution, on a balanced binary tree",
+    "null": "the direct convolution -- and the tied cells are reported separately from the unique ones, so the rule is not confirmed only where it is trivial",
+    "scale": "264 cells, of which 174 unique-minimum and 90 tied (3 odd, 87 even)",
+    "verdict": "N4, N6 PASS on every cell; ties are common, not rare"
+   }
+  ],
+  "expr": "parent = ultrametric minimum + parity count of the minimisers:  v_{u union w}(j) = min_i ( v_u(i) + v_w(j-i) )  when attained an ODD number of times, and STRICTLY DEEPER when even",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Every node of every merge tree, from e_j(u union w) = sum_i e_i(u) e_{j-i}(w). The parity half holds because every unit of the ring is 1 mod p (the residue field is F_2), so c terms of equal valuation sum to c mod 2 in the residue field. This is NOT a domination argument: ties are common, not rare -- 90 of 264 cells -- and 87 of the 90 go deeper.",
+  "kind": "RECURRENCE",
+  "payoff": "The whole tower is one recursion with a two-line induction step, and it SUBSUMES what was found piecemeal: Lucas is the parity rule at the bottom (the C(m,j) monomials are all units at valuation 0, so the minimum survives iff C(m,j) is odd), the antipodal b = 1 row is the parity rule with the odd count h/2 - 1, and T1's level payments are the same rule applied once per level of the tower.",
+  "provenance": [
+   {
+    "anchor": "> $$\\textbf{a tied minimum of multiplicity } c \\textbf{ survives at } v \\iff c \\textbf{ is ODD},$$",
+    "commit": "427e3b52",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c": {
+    "range": "positive integers",
+    "role": "the number of minimisers"
+   },
+   "e_j": "O.e_j",
+   "u": {
+    "range": "subsets of the class set",
+    "role": "a subtree's leaf set"
+   },
+   "v_u": {
+    "range": "vectors of non-negative integers",
+    "role": "the coefficient valuation profile of a node"
+   },
+   "w": {
+    "range": "subsets of the class set",
+    "role": "the sibling subtree's leaf set"
+   }
+  },
+  "verified_how": "Proved in the note; N4 checks it on a balanced binary tree -- 174 of 174 unique-minimum cells exact, and all 90 tied cells correct (3 odd surviving, 87 even going deeper); N6 checks the two subsumed instances. Harness experiments/ns1003dn_node.py (1.5 s), banked in the same commit."
+ },
  "M.newton_polygon_of_the_slice_polynomial": {
   "area": "padic",
   "evidence": [
@@ -496,6 +555,44 @@
    }
   },
   "verified_how": "NP3 checks the polygon reading; NP4 found 0 edges of slope -1/h in 460 polygons at h = 8, 16 -- a fact about those two conductors ONLY, since NP7 exhibits such an edge at h = 32. Harness experiments/ns1003dr_newton.py (54 s), banked in the same commit."
+ },
+ "M.node_is_h_bits": {
+  "area": "padic",
+  "expr": "R/2 = F_2[t]/(t^h) as a RING:  a node is h bits per layer, the merge is a carry-free convolution, and the valuation is the LOWEST SET BIT -- exact for exactly one octave",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Modulo 2, at every node of the merge tree, for as long as a layer's h bits have not all cancelled. When they do, the state is exhausted, the integer carry takes over, and the step stops being h bits -- that boundary is the corner, and it is exactly where section 88 measured the fine state growing like 4^level.",
+  "kind": "IDENTITY",
+  "payoff": "A genuine BOUNDED-STATE Merkle step -- h bits in, h bits out, no hash, no carry -- with the parity rule as its lowest bit, and a sharp boundary: h bits per node buys exactly one octave. It also fixes what section 88's negative result does and does not say: the FINE state is unbounded (4^level), but that only bites past the octave, and everything within one octave is a bounded-state automaton.",
+  "provenance": [
+   {
+    "anchor": "`R/2 = \\mathbb F_2[t]/(t^h)` **as a ring**, so modulo `2` the entire tower is polynomial arithmetic on",
+    "commit": "1e3a8270",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "R": {
+    "range": "the cyclotomic integers of the conductor",
+    "role": "the ring Z[zeta_{2h}]"
+   },
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "t": {
+    "range": "nilpotent of order h",
+    "role": "the image of the ramified prime p in R/2"
+   }
+  },
+  "verified_how": "Proved from R/2 = F_2[t]/(t^h) as a ring; N7 verifies all three assertions (h bits, carry-free convolution, lowest set bit) on the balanced tree, 264 cells. Harness experiments/ns1003dn_node.py, banked in the same commit."
  },
  "M.parity_dichotomy": {
   "area": "padic",
@@ -637,6 +734,51 @@
   },
   "verified_how": "Exact on all 20 496 records of pair-free sets with m at most 6 at n = 16, and on 3 441 records of arbitrary sets at n = 16, 32, 64; harness experiments/ns1003aw_tie_free.py (2 s). The rigid family's 5h/2 - 6 reads as 2h + (h/2 - 6) in these coordinates.",
   "why_closed": "The coordinates and the min-formula are right; the words \"with NO ties\" overreach and are false. The node's own holds_when gives the argument -- the quantities i + h.v_2(r_i) are pairwise distinct mod h \"for i in [0,h)\" -- so it establishes tie-freeness only WITHIN ONE OCTAVE, and it was then carried as unconditional. The tie sits exactly where the argument does not reach: at h = 32, d = 16, j = 7 a section with |F| = 13 has minimisers at i = 10 and i' = 42 = 10 + h, with v_2 dropping by 1, both giving 32.1+10 = 32.0+42 = 42, while the element's true valuation is 49 -- a Newton-polygon edge of slope -1/h, the ramification slope. The sub-octave half survives as M.suboctave_first_odd_wins; what replaces the unconditional reading is the parity dichotomy, which is PROVED and computes v whenever the minimiser count is odd."
+ },
+ "M.two_leaf_node_is_one_distance": {
+  "area": "padic",
+  "expr": "merging leaves c_1 != c_2 gives the coefficient valuation profile ( 0, 2^{v_2(c_1 - c_2)}, 0 ) -- the same for all FOUR sign choices",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Any two distinct classes. From s_1 + s_2 = s_1(1 + s_2/s_1) with s_2/s_1 = +- zeta^{c_2 - c_1}, and v(1 +- zeta^t) = 2^{v_2(t)} for 0 &lt; |t| &lt; h -- both signs, since v_2(t) = v_2(t+h) whenever v_2(t) &lt; k.",
+  "kind": "IDENTITY",
+  "payoff": "The atom of the whole tower: one node stores exactly the 2-adic distance of its two leaves and nothing else, and the lifts are already invisible at the very first merge. Everything above is that one number plus the merge rule.",
+  "provenance": [
+   {
+    "anchor": "$$\\bigl(0,\\;2^{\\,v_2(c_1-c_2)},\\;0\\bigr)\\qquad\\text{for \\emph{all four} sign choices.}$$",
+    "commit": "427e3b52",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c_1": {
+    "range": "[0,h)",
+    "role": "a leaf class"
+   },
+   "c_2": {
+    "range": "[0,h)",
+    "role": "the sibling leaf class"
+   },
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "v": {
+    "range": "non-negative integers, v(2) = h",
+    "role": "the p-adic valuation"
+   },
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "primitive 2h-th root of unity"
+   }
+  },
+  "verified_how": "Proved in two lines; N1 checks it on 2576 cells including all four sign choices per pair. Harness experiments/ns1003dn_node.py, banked in the same commit."
  },
  "M.v_le_i0": {
   "area": "padic",

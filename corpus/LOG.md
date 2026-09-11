@@ -4287,3 +4287,53 @@ first. `K.method.three_objects_are_called_N` — the dirt count `N_0(p)`, the oc
 `N_a`, and now the binomial moments `N_i`, colliding at `N_0`; plus `Φ_j` for two things.
 
 `--lint`: 0 problems. `{claims 355→359, formulas 553→564, steps 318→322, closed 58→61}`.
+
+## Batch 71 — the tower as one recursion, and an inequality with no mechanism
+
+**Span** `92d1eaa3` → `0e7c1f2e` (8 commits, 8 substantive notes — note-bound).
+Cursor `161b630b` → `92d1eaa3`; 16/60 processed, 44 remaining.
+
+**The run's own retraction, read before what it retracts.** `2c54cc73` withdraws the
+domination derivation of **(D)** — and `(D)` itself survives. Banked exactly that way: the
+inequality `M.descent_inequality_D` is `MEASURED`/`LIVE` on `33 868` sections, and the step
+`M.crystalline_parity_split → M.descent_inequality_D` is `REFUTED` with its own witness
+(`h=64, a=3`, ground section: the minimum is `62` at all sixteen **even** `u`, the `j'` term
+`120`, the truth `98`). This is `PLAN.md` Part IIIb's case for the second time in two batches —
+a `LIVE` conclusion under a `REFUTED` step — and it is the shape that matters here, because
+`(D)` is the *last* stratum of `(K1)` on the wall-pair family.
+
+**T1 was never about wall pairs.** `M.general_ground_is_h_n_of_removed_roots`:
+`q_n = h_n(ζ_h^w : w ∈ R)` for **any** removal set. It grades the whole problem by `|R|` —
+one removed class gives a unit and hence **no corner at all**, two gives the wall pair's
+rotation condition, three or more a Schur vanishing condition. `M.general_T1` follows and
+covers `100%` of layers at `|R|=1`, `87–93%` at `|R|=2,3,4`, zero violations. That is the
+first time S1b's only unconditional row leaves the wall-pair family.
+
+**Confirmed against a node four days older.** The descent's recursion
+`max(k,a) = 2max(k−1,a−1) + h/2` with base `h−2` is exactly the `h/2 + 2M(h/2)` branch of
+`M.exact_growth_law_depth_saturates` (2026-09-07, `MEASURED`, sequence `2, 8, 24, 64, 154,
+314, 634, 1274`), which the older node banked with **no derivation**. Attested there rather
+than minted again; the new material supplies the mechanism the older node was missing, and
+`(D)` is precisely the gap in it.
+
+**The merge tree, banked as machinery.** `M.two_leaf_node_is_one_distance` (a node stores
+the 2-adic distance of its leaves, identical for all four sign choices),
+`M.merge_rule_min_plus_parity` (ultrametric minimum **plus a parity count** — and ties are
+*common*, `90` of `264`, with `87` going deeper, so this is explicitly **not** a domination
+argument), `M.node_is_h_bits` (`R/2 = F_2[t]/(t^h)` as a ring; carry-free convolution;
+lowest set bit; exact for one octave), `M.T1_constant_is_a_sum_of_level_payments`
+(`2^a(2^b−1)` is one term per level, and the corner is *running out of levels*),
+`M.crystalline_parity_split` (`specializes` `M.butterfly_split_by_parity`),
+`M.brahmagupta_composition`, and the two antipodal nodes.
+
+`M.corner_is_a_subgroup_containment` was **not** re-minted: `00af2620`'s "the walk closes
+into whole rotations" is a second reason for the same criterion, so it is a reason recorded
+in `M.T1_constant_is_a_sum_of_level_payments`, not a new node.
+
+**Three claims.** `K.padic.the_tower_is_one_recursion_of_h_bits` — build = verify is exact
+and deterministic below the last merge, and for every **odd** wall the whole tree is
+section-free. `K.cyclotomic.T1_was_never_about_wall_pairs`.
+`K.padic.the_descent_inequality_has_no_mechanism` — what is owed, and the route that looks
+like it works and does not.
+
+`--lint`: 0 problems. `{claims 359→362, formulas 564→576, steps 322→325}`.

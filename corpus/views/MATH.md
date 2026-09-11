@@ -127,6 +127,20 @@ v(e_2(A)) <= H/2 - 4   for odd pair-free |A| >= 3,   with equality iff A = point
 - verified: section 13, proved; harness experiments/o026g_L2_theorem.py
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.T1_constant_is_a_sum_of_level_payments`
+
+```
+2^a (2^b - 1) = 2^a + 2^{a+1} + ... + 2^{a+b-1},  one term per level of the tower;  and  a + b &lt; k  &lt;=&gt;  b &lt;= k-1-a:  the corner is exactly RUNNING OUT OF LEVELS
+```
+- IDENTITY, PROVED
+- holds when: The wall pair V_d = [0,h) minus {0,d}, a = v_2(d), b = v_2(j+1). Each level of the tower pays its orphan sum 2^a, and valuations double going up one conductor. The tower has height k-1-a: after merging, the quadratic factors are the SAME wall pair one conductor down with d' = d mod h/2 and v_2(d') = a, so a is preserved, k drops by one, and the tower ends at the orphan-free antipodal wall.
+- regimes: G.smooth
+- verified: L1-L8 proved and verified, with the b = 1 and b = 2 rows checked against every sampled section and L5's tower step checked on random trees. Harness experiments/ns1003dl_merge.py (1.4 s), banked in the same commit.
+- derivations: 1 path(s), **1 independent**
+  - [M.two_leaf_node_is_one_distance+M.merge_rule_min_plus_parity] via C.ultrametric,C.merkle_readout
+- `00af2620` THE_OCTAVE_CHAIN.md
+- `00af2620` THE_OCTAVE_CHAIN.md
+
 ### `M.abk_evenness`
 
 ```
@@ -334,6 +348,17 @@ with pbar = w^{n-v} q the carry equation is  sigma_3(q) = q + q^2,   a LINEAR ke
   - [M.antipodal_phase_conditions] via C.coinvariants
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 
+### `M.antipodal_ladder_graded_by_merges`
+
+```
+at d = h/2:  P_T(X) = prod_{c=1}^{h/2-1} (1 + delta_c X + u_c X^2) with v(delta_c) = h/2 exactly, so an odd e_j uses an ODD number r of deltas and its r-merge term sits at v &gt;= r h/2; the r = 1 term determines everything below 3h/2
+```
+- IDENTITY, PROVED
+- holds when: The antipodal wall d = h/2, where both removals fall in the same antipodal pair so there are no orphans. The r = 1 expansion e_j(T) = sum_c delta_c [Y^{(j-1)/2}] E_c mod p^{3h/2} gives v(e_j) exactly whenever that is under 3h/2 -- and the antipodal maxima sit at (k-1)h/2, so the expansion does NOT reach them.
+- regimes: G.smooth
+- verified: M1-M4 proved and verified. M4 records the structural surprise: E's class set is [0,h/2) minus {h/4} -- a SINGLE point removed, not a pair -- so the antipodal wall descends to the one-point family and the induction leaves the wall-pair family at its last step. Harness experiments/ns1003dl_merge.py, banked in the same commit.
+- `e08a12bc` THE_OCTAVE_CHAIN.md
+
 ### `M.antipodal_law`
 
 ```
@@ -346,6 +371,17 @@ v(e_1(S)) is a POWER OF TWO,  and  e_1(S) = y^r w^v  mod w^{2v}  for v < h/2:  o
 - derivations: 1 path(s), **1 independent**
   - [M.odd_depth_theorem] via C.ultrametric
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.antipodal_one_merge_multiset`
+
+```
+v( delta_c . E_{c,(j-1)/2} ) = h/2 + 2^{v_2(c)+1} ( 2^{b-1} - 1 ),   b = v_2(j+1),  with h/2^{r+2} terms at each r = v_2(c)
+```
+- IDENTITY, PROVED
+- holds when: The antipodal wall d = h/2, whenever v_2(c) + b &lt; k -- i.e. off the corner one conductor down. The h/2 is the antipodal merge; everything else is the wall-pair law one level down.
+- regimes: G.smooth
+- verified: P6 checks the multiset and the multiplicities on 552 cells. Harness experiments/ns1003dm_onepoint.py, banked in the same commit. The cancellation among the h/4 equal-valuation terms at b at least 2 is explicitly NOT evaluated.
+- `3939e0ff` THE_OCTAVE_CHAIN.md
 
 ### `M.antipodal_phase_conditions`
 
@@ -655,6 +691,17 @@ the new equations sit at fixed socle offsets {1, 2, 4, 5, 6, 10, 12} with kappa-
 - derivations: 1 path(s), **1 independent**
   - [M.psi_canonical] via C.fold → [M.projection_identity] via C.fold,C.kummer → [M.block_absorption_split] via C.twisted_kummer → [M.certificate_recursion] via C.phantom_pair → [M.joint_certificate_theorem] via C.coinvariants
 - `c426586` SAFETY.md
+
+### `M.brahmagupta_composition`
+
+```
+with A = A_e(Y) + X A_o(Y), B = B_e(Y) + X B_o(Y), Y = X^2:   P_e = A_e B_e + Y A_o B_o,   P_o = A_e B_o + A_o B_e;   and the fold norms multiply, Q_A . (1 + Y^{h/2}) = Q
+```
+- IDENTITY, PROVED
+- holds when: Any factorisation P_T = A.B split into even and odd parts in the quadratic ring R[X]/(X^2 - Y). It is the Brahmagupta composition (A_e + sqrt(Y) A_o)(B_e + sqrt(Y) B_o), so the descent is a GROUP LAW and not a bookkeeping split: the section at conductor 2h is the product of a section one conductor down with a fixed rigid element.
+- regimes: G.smooth, G.general
+- verified: D7 checks the composition and the multiplicativity of the fold norms. Harness experiments/ns1003dk_descent.py, banked in the same commit.
+- `92d1eaa3` THE_OCTAVE_CHAIN.md
 
 ### `M.bridge_census_is_error`
 
@@ -1430,6 +1477,17 @@ one crystal per Mobius involution of mu_n
 - verified: 174
 - `b7dbc603` notes/PRIZE_PROOF_ROUND174_20260817.md
 
+### `M.crystalline_parity_split`
+
+```
+P_T(X) = A(X) . B(X):  the EVEN classes of V_d = [0,h) minus {0,d} are exactly the same wall pair one conductor down with a -&gt; a-1, and the ODD classes are all h/2 of them with no wall
+```
+- IDENTITY, PROVED
+- holds when: Any wall pair. The even classes are c = 2c' with c' in [0,h/2) minus {0, d/2}, and zeta^{2c'} = zeta_h^{c'}. The odd part B is rigid: its interior valuations are all under h, so by octave rigidity they are the same for every odd section; its maximum over interior w is h/2, attained UNIQUELY at w = h/4, which is exactly the index pairing with j'. That single index is the entire source of the +h/2.
+- regimes: G.smooth
+- verified: D1-D3 proved and verified; D3 establishes the odd part's unique interior maximum at w = h/4. Harness experiments/ns1003dk_descent.py (49 s), banked in the same commit.
+- `bab08d86` THE_OCTAVE_CHAIN.md
+
 ### `M.cube_below_smoothing_scale`
 
 ```
@@ -1608,6 +1666,18 @@ Ebar_j = e_j^2 - 2 D_j,   D_j = sum_{i>=1} (-1)^{i+1} e_{j-i} e_{j+i};   so Ebar
 - derivations: 1 path(s), **1 independent**
   - [M.frobenius_phase_descent] via C.frobenius
 - `c426586` SAFETY.md
+
+### `M.descent_inequality_D`
+
+```
+(D)   v( e_j(T) )  &lt;=  2 . v_h( e_{j'}(A) )  +  h/2
+```
+- INEQUALITY, MEASURED
+- holds when: The wall pair at the middle (odd) layer, with A the even-class factor of the crystalline parity split and j' the paired index one conductor down. MEASURED, not proved, and NO MECHANISM IS CLAIMED -- the obvious domination derivation is refuted (see the REFUTED step into this node). With attainment it gives the recursion max(k,a) = 2 max(k-1,a-1) + h/2 with the proved base max(k,1) = h-2, hence the finite middle-layer law (a+1)2^{k-1} - 2^a, which would close the escaping stratum of the wall-pair theorem and with it (K1) on the whole wall-pair family.
+- regimes: G.smooth
+- verified: Measured only. 33 668 sections -- every section at h = 16, heavy structured samples at h = 32 and h = 64 -- with no violation, plus 200 sections at h = 128 and at the keystone conductor 256 across a = 2..6 in a background run, again with no violation and with equality attained at a = 2 and a = 6. D5 checks the resulting recursion's arithmetic to k = 11. NO MECHANISM: D6 records that the j' term is minimal in 0 of 7 cells tested.
+- derivations: 0 path(s), **0 independent**
+- `92d1eaa3` THE_OCTAVE_CHAIN.md
 
 ### `M.descent_is_berlekamp_massey`
 
@@ -2127,6 +2197,7 @@ M(h) = min( h/2 + 2 M(h/2),  5h/2 - 6 ),  M(4) = 2;  so M(h) = 5h/2 - 6 for h &g
 - regimes: G.smooth
 - verified: Measured exactly: the odd half sits at h + 2^{v_2(j+1)+1} - 6 for every odd layer at h = 8 to 64, and the even half at h/2 + 2 M(h/2). The sequence is M = 2, 8, 24, 64, 154, 314, 634, 1274 at h = 4 to 512. Section 57's earlier reading of unbounded depth is refuted by it.
 - `e9dc2aa4` notes/PRIZE_PROOF_NS1003_20260907.md
+- `92d1eaa3` THE_OCTAVE_CHAIN.md
 
 ### `M.exc_bound`
 
@@ -2721,6 +2792,30 @@ B union (B+h) is a phase member at conductor 2h   <=>   sigma_3(f) = f^3  in F_2
   - [M.ruler_identity] via C.frobenius
   - [M.ruler_identity] via C.hilbert_90
 - `c426586` SAFETY.md
+
+### `M.general_T1`
+
+```
+v( h_j(zeta_h^w : w in R) ) &lt; h = v(2)   =&gt;   v(e_j(T)) = (1/2) v(h_j)  for EVERY section, hence e_j(T) != 0
+```
+- IDENTITY, PROVED
+- holds when: Any removal set R, any layer j at most h - |R|, any section -- the hypothesis is only that the GROUND sits under one octave. Nothing in the fold's no-cancellation argument ever used |R| = 2; the wall pair was an accident of how the argument was first written.
+- regimes: G.smooth, G.general
+- verified: Proved: the argument is the fold's no-cancellation step, which never used the size of R. P7 measures the coverage at |R| = 1, 2, 3, 4 with ZERO violations. Harness experiments/ns1003dm_onepoint.py, banked in the same commit.
+- derivations: 1 path(s), **1 independent**
+  - [M.general_ground_is_h_n_of_removed_roots] via C.fold,C.ultrametric
+- `5fd04e37` THE_OCTAVE_CHAIN.md
+
+### `M.general_ground_is_h_n_of_removed_roots`
+
+```
+for any removal set R, V = [0,h) minus R:   q_n = h_n( zeta_h^w : w in R )   -- the complete homogeneous symmetric function of the REMOVED roots
+```
+- IDENTITY, PROVED
+- holds when: Any removal set R and every n at most h - |R|. From the fold: Q_R(Y) = (1 - Y^h)/prod_{w in R}(1 - zeta_h^w Y), and 1/prod(1 - x_i Y) = sum_n h_n(x) Y^n. It grades the whole problem by |R| alone -- |R| = 1 gives a unit, |R| = 2 the wall pair's rotation condition, |R| at least 3 a Schur vanishing condition.
+- regimes: G.smooth, G.general
+- verified: Proved from the fold in the note; P1 checks it at |R| = 1, 2, 3 and P4 recovers the wall pair's rotation condition as the |R| = 2 row. Harness experiments/ns1003dm_onepoint.py (1.1 s), banked in the same commit.
+- `3939e0ff` THE_OCTAVE_CHAIN.md
 
 ### `M.generator_carries`
 
@@ -4177,6 +4272,17 @@ m|Z_a| = P' + (n - m + 1)|Z_{a+1}|
 - verified: 290; rung 0 is exactly solvable four ways and the transfer laws are exact and classical
 - `7530dc52` notes/PRIZE_PROOF_ROUND290_20260818.md
 
+### `M.merge_rule_min_plus_parity`
+
+```
+parent = ultrametric minimum + parity count of the minimisers:  v_{u union w}(j) = min_i ( v_u(i) + v_w(j-i) )  when attained an ODD number of times, and STRICTLY DEEPER when even
+```
+- RECURRENCE, PROVED
+- holds when: Every node of every merge tree, from e_j(u union w) = sum_i e_i(u) e_{j-i}(w). The parity half holds because every unit of the ring is 1 mod p (the residue field is F_2), so c terms of equal valuation sum to c mod 2 in the residue field. This is NOT a domination argument: ties are common, not rare -- 90 of 264 cells -- and 87 of the 90 go deeper.
+- regimes: G.smooth, G.general
+- verified: Proved in the note; N4 checks it on a balanced binary tree -- 174 of 174 unique-minimum cells exact, and all 90 tied cells correct (3 odd surviving, 87 even going deeper); N6 checks the two subsumed instances. Harness experiments/ns1003dn_node.py (1.5 s), banked in the same commit.
+- `427e3b52` THE_OCTAVE_CHAIN.md
+
 ### `M.merkle_depth`
 
 ```
@@ -4393,6 +4499,17 @@ every member's coarser shadow has a DOUBLED CELL -- injective states are sterile
 - verified: exhaustive over all states at both merges
 - `c426586` SAFETY.md
 
+### `M.node_is_h_bits`
+
+```
+R/2 = F_2[t]/(t^h) as a RING:  a node is h bits per layer, the merge is a carry-free convolution, and the valuation is the LOWEST SET BIT -- exact for exactly one octave
+```
+- IDENTITY, PROVED
+- holds when: Modulo 2, at every node of the merge tree, for as long as a layer's h bits have not all cancelled. When they do, the state is exhausted, the integer carry takes over, and the step stops being h bits -- that boundary is the corner, and it is exactly where section 88 measured the fine state growing like 4^level.
+- regimes: G.smooth, G.general
+- verified: Proved from R/2 = F_2[t]/(t^h) as a ring; N7 verifies all three assertions (h bits, carry-free convolution, lowest set bit) on the balanced tree, 264 cells. Harness experiments/ns1003dn_node.py, banked in the same commit.
+- `1e3a8270` THE_OCTAVE_CHAIN.md
+
 ### `M.norm_step_is_fermat`
 
 ```
@@ -4566,6 +4683,17 @@ one free condition = one rung
 - regimes: G.smooth
 - verified: [T]; harnesses experiments/o010-o012
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.one_point_family_is_free`
+
+```
+|R| = 1  =&gt;  q_j = zeta_h^{wj} is a UNIT at every layer  =&gt;  v(e_j(T)) = 0  for every section and every layer
+```
+- IDENTITY, PROVED
+- holds when: A single removed class. The ground is a unit, so v(q_j) = 0 &lt; h = v(2) and the fold's no-cancellation argument applies at EVERY layer -- there is no corner, no ladder and nothing to certify.
+- regimes: G.smooth, G.general
+- verified: Proved in three lines from the ground being a unit; P3 checks it exhaustively at h = 8 on 11 776 cells, P5 and P6 check the alternation and the antipodal application on 552 cells. Harness experiments/ns1003dm_onepoint.py, banked in the same commit. The campaign had the h = 0 shadow of this result already: M.every_transversal_is_rigid's payoff cites section 70's "one-point records are units".
+- `3939e0ff` THE_OCTAVE_CHAIN.md
 
 ### `M.one_rung`
 
@@ -6687,6 +6815,17 @@ the tower carries exactly two functors: radial (the fold) and angular (Galois)
 - derivations: 1 path(s), **1 independent**
   - [M.bond_dimension_is_odd_part] via C.angular_radial
 - `987b8ec1` notes/PRIZE_PROOF_ROUND17_20260815.md
+
+### `M.two_leaf_node_is_one_distance`
+
+```
+merging leaves c_1 != c_2 gives the coefficient valuation profile ( 0, 2^{v_2(c_1 - c_2)}, 0 ) -- the same for all FOUR sign choices
+```
+- IDENTITY, PROVED
+- holds when: Any two distinct classes. From s_1 + s_2 = s_1(1 + s_2/s_1) with s_2/s_1 = +- zeta^{c_2 - c_1}, and v(1 +- zeta^t) = 2^{v_2(t)} for 0 &lt; |t| &lt; h -- both signs, since v_2(t) = v_2(t+h) whenever v_2(t) &lt; k.
+- regimes: G.smooth, G.general
+- verified: Proved in two lines; N1 checks it on 2576 cells including all four sign choices per pair. Harness experiments/ns1003dn_node.py, banked in the same commit.
+- `427e3b52` THE_OCTAVE_CHAIN.md
 
 ### `M.two_orbits`
 
