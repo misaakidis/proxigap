@@ -238,6 +238,38 @@ at `h = 8, 16, 32`, `q ≤ 6`, every wall, sampled sections.
 worth more than it sounds: the campaign's standing description is *"the second digit is hard"*;
 the correct statement is **"the first digit is provably empty, uniformly"**. Everything is the lift.
 
+### L6 — the first non-empty level is section-free at even windows `[T]`
+
+L5 empties level `0`. The next level is the first jump of the complexity profile, `d_3` — and
+since `D_2 = 0` by L5, that is simply
+$$d_3 \;=\; \min_{3×3\ \text{minors}} v(\det).$$
+Measured over every window, every wall, and (at `h = 8`) **every** section:
+
+| window | section-free? | wall-free? |
+|---|---|---|
+| `w` even | **`14/14`, `90/90`** | **`2/2`, `6/6`** |
+| `w` odd | `6/7`, `70/75` | — |
+
+> **At even windows the first jump depends only on `w` and `h` — not on the section, not on the
+> wall.** At odd windows the section can enter.
+
+The even-window values at `h = 16` are `12, 12, 8, 8, 12, 12` for `w = 2,…,12`: `3h/4` near the
+ends, `h/2` in the middle, symmetric about the centre. At odd windows the value depends on `a`
+(`a = 0`: `13, 15, 9, 15, 13`; `a = 1`: `14, 17, 10, 17, 14`; `a = 2`: `18, 16, 12, 16, 18`).
+
+**The ladder so far, and where the sections first bite.**
+
+| level | content | who it depends on |
+|---|---|---|
+| `0` (residue field) | **empty** — rank `2`, always (L5) | nobody |
+| leading digit of the flip expansion | `\binom{|F|}{t}\binom{h−2−t}{j−t}` (L1″) | the flip **count**, never the positions |
+| `1` (first jump `d_3`), `w` even | section-free and wall-free | `w`, `h` |
+| `1`, `w` odd | wall enters; section can enter | `a`, and sometimes the section |
+
+The `2^{h−2}` sections — the whole supposed difficulty — are **invisible until the odd windows of
+the first non-empty level**. That is a much narrower place for a proof to have to work than "the
+section cube".
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -379,6 +411,19 @@ paper is paywalled and the Wikipedia entry is a stub; the directly relevant mode
 Springer's *iterative algorithm for parametrization of shortest length linear shift registers over
 finite chain rings* (Des. Codes Cryptogr., 2016), also paywalled — worth obtaining, since
 `ℤ[ζ]/𝔭^m` is exactly a finite chain ring.
+
+**2026-09-11 · Finding 11 — where the sections first bite `[T]`.** §1's L6, following the
+Kuijper–Pinto reference the user supplied (arXiv:1201.5921, *An iterative algorithm for
+parametrization of shortest length shift registers over finite rings*, Kuijper & Pinto 2012 — the
+open version of the paywalled Springer paper). Its content for us: over `ℤ/p^r` the right object
+is a `p`-basis of `2r` vectors, one pair per level, with a Predictable Leading Monomial property,
+and Lemma 4.9(iii) resets one discrepancy per level each step — the levels are independent
+bookkeeping and complexity is built by **lifting**. Theorem 4.12 parametrizes the whole *set* of
+shortest feedback polynomials. Notably the paper does **not** connect to Smith normal form or
+Hankel ranks, so the elementary-divisor framing of L5 is complementary to it. Acting on that: I
+measured the first jump `d_3` and found it **section-free and wall-free at even windows**
+(exhaustive over all `64` sections at `h = 8`), with the section able to enter only at odd
+windows. So the section cube is invisible until the odd windows of the first non-empty level.
 
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with

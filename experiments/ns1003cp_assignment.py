@@ -1,6 +1,6 @@
 """NS1003 -- (TOE) as a minimum-cost assignment, and the checkerboard no-go.
 
-Runtime approximately 3 s.  Stdlib only.
+Runtime approximately 5 s.  Stdlib only.
 
 A gap is a short LFSR: by section 27's Prony/Hankel forms, T pierces a cyclotomic line iff the
 power-sum window is g-sparse, and (TOE) -- the quantitative base of the (O2Z) descent -- says the
@@ -267,6 +267,53 @@ print("    exact on %d interior windows, h = 8, 16, 32, q <= 5, every wall." % n
 print("    So the shortest LFSR over F_2 has length 2 -- independent of the window size, the")
 print("    wall, the section and the conductor.  Reeds-Sloane's first level is CONSTANT, and")
 print("    all of (TOE) lives strictly above the residue field.")
+
+# ------------------- L6, the first non-empty level is section-free at even w
+print("L6  the first jump d_3 = min v(3x3 minor): section-free and wall-free at EVEN windows")
+
+
+def det3(P, N, w, h):
+    M = [[(P[w + r - l] if 0 <= w + r - l <= N else [0] * h) for l in range(3)]
+         for r in range(3)]
+    acc = [0] * h
+    for perm in itertools.permutations(range(3)):
+        t = [0] * h
+        t[0] = -1 if parity(perm) else 1
+        for r in range(3):
+            t = mul(t, M[r][perm[r]], h)
+        acc = add(acc, t)
+    return val(acc, h) if any(acc) else float("inf")
+
+
+for k in (3, 4):
+    h = 1 << k
+    N = h - 2
+    sf_e = sf_o = te = to = 0
+    bywall = {}
+    for d in range(1, h):
+        V = [c for c in range(h) if c not in (0, d)]
+        nsec = None if k == 3 else 8
+        secs = (list(itertools.product([0, 1], repeat=len(V))) if nsec is None
+                else [tuple(random.randint(0, 1) for _ in V) for _ in range(nsec)])
+        for w in range(2, N - 1):
+            vals = set()
+            for pat in secs:
+                x = dict(zip(V, pat))
+                vals.add(det3(recpoly([c + h * x[c] for c in V], h), N, w, h))
+            if w % 2 == 0:
+                te += 1
+                sf_e += (len(vals) == 1)
+                bywall.setdefault(w, set()).update(vals)
+            else:
+                to += 1
+                sf_o += (len(vals) == 1)
+    assert sf_e == te, ("even windows must be section-free", h, sf_e, te)
+    wf = sum(1 for w in bywall if len(bywall[w]) == 1)
+    assert wf == len(bywall), ("even windows must be wall-free", h, wf, len(bywall))
+    print("    h = %-4d : even w section-free %d/%d and wall-free %d/%d ; odd w %d/%d"
+          % (h, sf_e, te, wf, len(bywall), sf_o, to))
+print("    (h = 8 is exhaustive over all 2^6 sections.)  So the 2^{h-2} sections are INVISIBLE")
+print("    until the odd windows of the first non-empty level.")
 
 print()
 print("PASS  ns1003cp_assignment.py")
