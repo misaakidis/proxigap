@@ -14,6 +14,12 @@
     "commit": "3e349af6",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "`(K1^{++})` — depth `≤ 2`, `v(e_j(T)) ∈ [2h,\\ 5h/2-6]` — which with §58's `5h/2 - 6 < 3h` gives",
+    "commit": "4daa93e7",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
    }
   ],
   "read_depth": "NOTE",
@@ -598,6 +604,44 @@
   "verified_how": "none that survives -- fitted to 23 of 28 classes and refuted at five by direct evaluation. The five: k=5 (4,3) law 48 true 49; k=6 (4,3) law 80 true 81; k=6 (4,4) law 112 true 104; k=6 (5,3) law 96 true 80; k=6 (5,4) law 128 true 104. The true values are not even monotone in a -- at k=6, b=3 they run 56, 81, 80 for a = 3, 4, 5, and two of them are ODD.",
   "why_closed": "FALSE off the middle layer, with five witnesses each verified by direct evaluation of a witness section: k=5 (4,3) law 48 true 49; k=6 (4,3) law 80 true 81; k=6 (4,4) law 112 true 104; k=6 (5,3) law 96 true 80; k=6 (5,4) law 128 true 104. The true values are not monotone in a -- at k=6, b=3 they run 56, 81, 80 for a = 3, 4, 5 -- and two of them are ODD, which no law of this shape can produce. The middle layer has a law; the corner as a whole does not. What survives is an exact O(m^2) algorithm, the level-1 filtration distance. (CM) as the FINITENESS statement is untouched and still open; only (CM) as a formula is refuted."
  },
+ "M.corner_recursion_is_v_of_2": {
+  "area": "cyclotomic",
+  "expr": "in the corner (q_j = 0):   2 v(e_j(T)) = h + v(Sigma_j(T)),   Sigma_j(T) = sum_{u &lt; j} (-1)^u e_u(T) e_{2j-u}(T)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Exactly in the corner, a + b at least k, where q_j vanishes identically and the fold's coefficient identity (-1)^j e_j(T)^2 + 2 Sigma_j(T) = q_j collapses to e_j(T)^2 = -+ 2 Sigma_j(T).",
+  "kind": "RECURRENCE",
+  "payoff": "The octave h in this recursion IS v(2). Every \"h\" the campaign has tracked -- the octave gap, the protected zone, the 2h and 3h thresholds of the digit ladder -- is this one v(2) appearing in this one identity. No constant is left unexplained.",
+  "provenance": [
+   {
+    "anchor": "The octave `h` in (C) **is** `v(2)`. Every \"`h`\" that this campaign has been tracking — the octave",
+    "commit": "7f8c0684",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Sigma_j": {
+    "range": "Z[zeta_{2h}]",
+    "role": "the off-diagonal half of the fold's coefficient identity"
+   },
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor, and here literally v(2)"
+   },
+   "q_j": {
+    "range": "Z[zeta_h]",
+    "role": "the ground coefficient, zero in the corner"
+   }
+  },
+  "verified_how": "Proved from the fold's coefficient identity; F4 checks 728 corner cells. Harness experiments/ns1003dg_fold.py, banked in the same commit."
+ },
  "M.crystalline_parity_split": {
   "area": "cyclotomic",
   "edges": [
@@ -712,6 +756,48 @@
   },
   "verified_how": "Measured only. 33 668 sections -- every section at h = 16, heavy structured samples at h = 32 and h = 64 -- with no violation, plus 200 sections at h = 128 and at the keystone conductor 256 across a = 2..6 in a background run, again with no violation and with equality attained at a = 2 and a = 6. D5 checks the resulting recursion's arithmetic to k = 11. NO MECHANISM: D6 records that the j' term is minimal in 0 of 7 cells tested."
  },
+ "M.digit_r_certifies_iff": {
+  "area": "cyclotomic",
+  "expr": "digit r certifies  &lt;=&gt;  max_F v(e_j(T)) &lt; (r+1) h;   the ladder needs ceil( max_F v / h ) - 1 digits;   so 4, 8 and 16 are not constants -- they are where the maximum crosses h, 2h, 3h",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Any wall pair, any layer. From e_j(T) = e_j(V) - 2 Phi_j(F) and v(2) = h: e_j(T) is 0 mod 2^{r+1} exactly when v(e_j(T)) is at least (r+1)h. a = v_2(d) is the number of folds between the wall and its odd horizon, and the digit index is that number minus two.",
+  "kind": "IDENTITY",
+  "payoff": "Dissolves three constants the campaign had been carrying as special: S1 certifies iff max is under h, S1' iff under 2h, digit 2 iff under 3h -- and \"16 divides d\" is simply the first place S1' fails, since (a+1)h/2 - 2^a &lt; 2h iff a is at most 3. It also fixes the digit budget parametrically: at a = k-1 the ladder needs about k/2 digits, so Theta(log h), matching CRYSTALLINE.md's 3 log_2 h and NOT a constant.",
+  "provenance": [
+   {
+    "anchor": "**`a = v_2(d)` is the number of folds between the wall and its odd horizon, and the digit index is",
+    "commit": "dbd0ba0e",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F": {
+    "range": "subsets of V",
+    "role": "the flip set"
+   },
+   "T": "O.wall_pair",
+   "a": {
+    "range": "0 .. k-1",
+    "role": "v_2(d)"
+   },
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "r": {
+    "range": "non-negative integers",
+    "role": "the digit level of the certificate"
+   }
+  },
+  "verified_how": "Verified cell by cell in experiments/ns1003dc_digitladder.py (50 s), banked in the same commit. Note that the same commit flagged the consequence -- that a logarithmic budget contradicts the (K1++) window once k is at least 7 -- as unresolved, and it was resolved against (K1++) two commits later."
+ },
  "M.every_transversal_is_rigid": {
   "area": "cyclotomic",
   "expr": "v(e_r(U)) = M - 2^{v_2 r} for 0 &lt; r &lt; M, and v(e_0) = v(e_M) = 0, for EVERY lift pattern",
@@ -786,6 +872,48 @@
   },
   "verified_how": "Full Walsh transform at h = 8, eigen-equation at h = 16, 32; harness experiments/ns1003ck_walsh.py. Caveat recorded in the note: level-j functions can vanish, so the eigenfunction reading is not itself the safety condition."
  },
+ "M.flip_ladder_degree": {
+  "area": "cyclotomic",
+  "expr": "e_j(T) mod 2^{r+1} is a polynomial of degree at most r in the flip indicator f in F_2^V:  level 0 CONSTANT (rigidity), level 1 F_2-AFFINE (= S1'), level 2 QUADRATIC (open -- this is where the census came from)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Any section, from the flip expansion e_j(T) = sum_{G subset F} (-2)^{|G|} zeta^{sigma(G)} e_{j-|G|}(V minus G) and v(2) = h: the term of order |G| = t sits at t.h, so modulo 2^{r+1} only the first r+1 orders survive.",
+  "kind": "IDENTITY",
+  "payoff": "DERIVES the campaign's certificates instead of guessing them: level 0 is octave rigidity, level 1 is exactly S1' (and gives max_F v = h + i* with i* a greedy F_2 distance), level 2 is the quadratic form. It names in one table why the ladder stops where it does and why the census reappears at level 2.",
+  "provenance": [
+   {
+    "anchor": "`e_j(T)` mod `2^{r+1}` is a polynomial of **degree `\\le r`** in the flip indicator `f∈\\mathbb F_2^V`:",
+    "commit": "7f8c0684",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.wall_pair",
+   "V": {
+    "range": "[0,h) minus {0,d}",
+    "role": "the class set"
+   },
+   "e_j": "O.e_j",
+   "f": {
+    "range": "F_2^V",
+    "role": "the flip indicator vector of F"
+   },
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "r": {
+    "range": "non-negative integers",
+    "role": "the digit level"
+   }
+  },
+  "verified_how": "F6 verifies level-1 affinity directly and checks h + i* against the exhaustive maxima. At h = 16, wall d = 8, layer j = 7 the exhaustive profile is exactly {22: 8192, 24: 8192} -- a single F_2 condition splitting the 2^14 sections in half, which is what an affine level-1 map predicts. Harness experiments/ns1003dg_fold.py, banked in the same commit."
+ },
  "M.fold_factorisation_of_a_deep_wall": {
   "area": "cyclotomic",
   "expr": "E_{V_d} = E^{(q)}_{V'_{d'}} . prod_{c=1}^{2^a - 1} P^{(q)}_{h/2^a}(zeta^c X),   a = v_2(d), d' = d/2^a",
@@ -837,6 +965,12 @@
     "commit": "1c47d7e1",
     "date": "2026-09-10",
     "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "anchor": "and the right-hand side **does not depend on the section**. Comparing coefficients of `X^{2n}`",
+    "commit": "7f8c0684",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1006,6 +1140,54 @@
    }
   },
   "verified_how": "Proved from the fold in the note; P1 checks it at |R| = 1, 2, 3 and P4 recovers the wall pair's rotation condition as the |R| = 2 row. Harness experiments/ns1003dm_onepoint.py (1.1 s), banked in the same commit."
+ },
+ "M.ground_dichotomy": {
+  "area": "cyclotomic",
+  "expr": "q_n = 1 + eta + ... + eta^n = (1 - eta^{n+1})/(1 - eta),  eta = zeta^{2d}:   a+b &lt; k  =&gt;  q_n != 0 and v(q_n) = 2^{a+1}(2^b - 1);   a+b &gt;= k  =&gt;  q_n = 0 EXACTLY.  NO CAP CASE EVER OCCURS",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "The wall pair, every n at most h-2, from Q(Y) = (1 - Y^h)/((1-Y)(1 - eta Y)) and v(1 - zeta^t) = 2^{min(v_2(t), k)}, infinite iff 2h divides t. a = v_2(d), b = v_2(n+1). The point that removes a case from the campaign's bookkeeping: the CAP (v_2 exceeding k) and the VANISHING are the same condition, so there is no third branch.",
+  "kind": "IDENTITY",
+  "payoff": "This is section 96's wall function DERIVED in two lines instead of measured -- the divided-difference machinery, the band decomposition and the case analysis around the cap are all corollaries. It is what makes T1's three-line proof possible.",
+  "provenance": [
+   {
+    "anchor": "No cap case ever occurs: the cap and the vanishing are the same condition. F2 checks all `1235`",
+    "commit": "7f8c0684",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": {
+    "range": "0 .. k-1",
+    "role": "v_2(d)"
+   },
+   "b": {
+    "range": "0 .. k-1",
+    "role": "v_2(n+1)"
+   },
+   "d": {
+    "range": "[1,h)",
+    "role": "the wall separation"
+   },
+   "eta": {
+    "range": "mu_h",
+    "role": "zeta^{2d}"
+   },
+   "k": {
+    "range": "positive integers",
+    "role": "log_2 h"
+   },
+   "q_n": {
+    "range": "Z[zeta_h]",
+    "role": "the ground coefficient"
+   }
+  },
+  "verified_how": "Proved in two lines in the note; F2 checks all 1235 cells at h = 8, 16, 32. Harness experiments/ns1003dg_fold.py (15 s, stdlib), banked in the same commit."
  },
  "M.ground_state_law_at_every_prime": {
   "area": "cyclotomic",
@@ -1290,6 +1472,131 @@
    }
   },
   "verified_how": "R1-R7 proved and verified, including R7's automatic non-negativity of the partial alternating sum at every archimedean place and R5's strict positivity of the even-index terms. Harness experiments/ns1003di_realform.py (0.3 s), banked in the same commit. A LOWER BOUND on A_{j-1} is not proved and is now the cleanest form of the open statement at the middle layer."
+ },
+ "M.s1_prime_certificate": {
+  "area": "cyclotomic",
+  "evidence": [
+   {
+    "commit": "85931021",
+    "file": "experiments/ns1003cz_skeleton.py",
+    "kind": "COMPUTATION",
+    "measures": "which (fold, layer) cells S1 + S2 + S1' certify, and the single-flip column of Psi_j against the direct sum",
+    "null": "the direct sum for the column check (702 of 702); for the certification scan, the uncertified cells are ENUMERATED rather than the certified ones counted, so a gap is named not hidden",
+    "scale": "h = 8 exhaustive; samples at h = 16, 32, 64",
+    "verdict": "every cell certified except the middle layer with 16 | d -- every uncertified cell has a = v_2(d) at least 4 and every certified one has a at most 3"
+   }
+  ],
+  "expr": "(S1')  C_j not in im Psi_j  =&gt;  e_j(T) != 0 for EVERY section,  where Psi_j = Phi_j mod 2 is F_2-LINEAR and C_j = (e_j(V)/2) mod 2;  Psi_j(e_s) = sum_{l=1}^{j} e_{j-l}(V) y^{ls}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every layer of every wall pair -- the j = 3 case generalises verbatim by the same one-line F_2-linearity. A vanishing record needs BOTH e_j(V) even AND Psi_j(d) = C_j, so failing either certifies. The single-flip column is computable in O(j) word operations.",
+  "kind": "IDENTITY",
+  "payoff": "S1 + S2 + S1' certify EVERY (fold, layer) cell in every scan -- h = 8 exhaustive, samples at 16, 32, 64 -- except the middle layer of the wall pairs with 16 dividing d. That is one family, one layer, per conductor, and it is exactly the locus NS1003 section 114 reached by a completely different route (\"at the middle layer the first rung is solvable if and only if 16 | d\"): two derivations with nothing in common landing on the same set.",
+  "provenance": [
+   {
+    "anchor": "$$\\textbf{S1}'\\qquad C_j ∉ \\operatorname{im}Ψ_j \\;\\Longrightarrow\\; e_j(T) ≠ 0 \\ \\text{ for every section.}$$",
+    "commit": "85931021",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C_j": {
+    "range": "F_2-vectors",
+    "role": "the level-1 target (e_j(V)/2) mod 2"
+   },
+   "Phi_j": {
+    "range": "Z[zeta_{2h}]",
+    "role": "the flip perturbation"
+   },
+   "Psi_j": {
+    "range": "F_2-linear maps",
+    "role": "the flip perturbation reduced mod 2, an F_2-linear map on the flip indicator"
+   },
+   "T": "O.wall_pair",
+   "V": {
+    "range": "[0,h) minus {0,d}",
+    "role": "the class set"
+   },
+   "e_j": "O.e_j"
+  },
+  "verified_how": "The F_2-linearity is one line; the single-flip column formula is checked against the direct sum, 702 of 702. The certification scan is exhaustive at h = 8 and sampled at 16, 32, 64. Harness experiments/ns1003cz_skeleton.py, banked in the same commit."
+ },
+ "M.s2_prime_singles_parity": {
+  "area": "cyclotomic",
+  "edges": [
+   {
+    "kind": "kin",
+    "provenance": [
+     {
+      "anchor": "$$v(L(F)) = w \\iff |F ∩ V_w| \\ \\text{is ODD}.$$",
+      "commit": "a0add29b",
+      "date": "2026-09-11",
+      "file": "THE_OCTAVE_CHAIN.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.merge_rule_min_plus_parity",
+    "verified_how": "Kin, not support, and the third independent sighting of one rule. S2's \"the sum of the minimal singles survives iff an odd number of them is present\" is the merge rule's parity count restricted to the singles level, and both are the parity dichotomy of the binomial form in another coordinate system. None of the three cites another; the common cause is that the residue field at the ramified prime is F_2, so a tie can only be broken by a parity."
+   }
+  ],
+  "expr": "with the singles lambda_s = zeta^s e_{j-1}(V minus s), w = min_s v(lambda_s), V_w = {s : v(lambda_s) = w}:   v(L(F)) = w  &lt;=&gt;  |F cap V_w| is ODD;   and off the tie  v(e_j(T)) = min( v(e_j(V)), h + v(L(F)) )",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Any wall pair and layer; L(F) = sum_{s in F} lambda_s is the level-1 term of the flip expansion. Every lambda_s with s in V_w has leading digit 1 -- one unit in F_2 -- so their sum survives exactly when an odd number of them is present. On the residue family (the middle layer with 16 | d) w = h/2 - 2 and |V_w| = h/2, exactly half the fold.",
+  "kind": "IDENTITY",
+  "payoff": "Certifies HALF the sections at the residue by one parity, with no linear algebra: if |F cap V_w| is odd and h + w is under the ground then v(e_j(T)) = h + w = 3h/2 - 2. And it reduces the rest to ONE valuation coincidence, h + v(L(F)) = v(e_j(V)) -- off that tie the minimum decides. The number of digits that can matter is at most v(e_j(V)) - h - w, finite and explicit (18 at h = 32).",
+  "provenance": [
+   {
+    "anchor": "$$v(L(F)) = w \\iff |F ∩ V_w| \\ \\text{is ODD}.$$",
+    "commit": "a0add29b",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "> **On the residue family, safety is ONE valuation coincidence: `h + v(L(F)) = v(e_j(V))`.**",
+    "commit": "a0add29b",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F": {
+    "range": "subsets of V",
+    "role": "the flip set"
+   },
+   "L(F)": {
+    "range": "Z[zeta_{2h}]",
+    "role": "the level-1 term, sum of the singles over F"
+   },
+   "T": "O.wall_pair",
+   "V_w": {
+    "range": "subsets of V",
+    "role": "the classes attaining it"
+   },
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "lambda_s": {
+    "range": "Z[zeta_{2h}]",
+    "role": "the single at class s"
+   },
+   "w": {
+    "range": "non-negative integers",
+    "role": "the minimum single valuation"
+   }
+  },
+  "verified_how": "The parity law verified 160 of 160; S2' verified 79 of 79 where it fires; the minimum law verified 160 of 160. Harness experiments/ns1003da_singles.py (31 s), banked in the same commit. The measured table: (h,d,j,w,|V_w|,h+w,ground) = (16,8,7,6,8,22,24), (32,16,15,14,16,46,64), (64,32,31,30,32,94,154), (64,16,31,30,32,94,106)."
  },
  "M.section_moments": {
   "area": "cyclotomic",

@@ -118,6 +118,54 @@
   "status": "MEASURED",
   "verified_how": "Recorded, not re-run. M.corner_depth_recursion_refuted's witness is asserted in experiments/ns1003cm_tower.py at that cell with v = 49 against V = 48; NP7 in experiments/ns1003dr_newton.py exhibits a section of the same cell with v = 49 against a minimum of 42, minimisers (10,1) and (42,0). Whether the two witnesses are the SAME section is not established by either source."
  },
+ "K.method.the_search_under_reported_and_delayed_the_refutation": {
+  "concepts": [
+   "C.falsifier_run",
+   "C.retraction_ledger",
+   "C.enumeration_is_forced"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic",
+   "D.complexity"
+  ],
+  "evidence": [
+   {
+    "commit": "3e349af6",
+    "file": "experiments/ns1003dh_moments.py",
+    "kind": "COMPUTATION",
+    "measures": "the maximum over sections at h = 64, d = 32, j = 31, by hill climbing over the 52-dimensional S1' kernel versus by direct evaluation of single flips",
+    "null": "the cell's own GROUND, 154, which any correct maximum must meet or exceed -- the hill climb returned 148, below it, and that is the tell",
+    "scale": "one cell; the single flips {1},{2},{4},{8},{16},{24},{40},{56} evaluated exactly",
+    "verdict": "hill climb 148 (withdrawn); single flip {8} gives 160, confirmed by a two-term closed form"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "A rule for this programme's searches: a search result BELOW the cell's own ground is not a datum, it is a bug, and should stop the conclusion rather than weaken it. Two days of \"not settled either way\" came from treating 148 as evidence. The check costs nothing -- the ground is always known in closed form.",
+  "provenance": [
+   {
+    "anchor": "**`a = v_2(d)` is the number of folds between the wall and its odd horizon, and the digit index is",
+    "commit": "dbd0ba0e",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "$$\\boxed{\\;(K1^{++})\\ \\text{fails at } k = 6.\\;}$$",
+    "commit": "3e349af6",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The digit-ladder commit flagged that a logarithmic digit budget contradicts the (K1++) window once k is at least 7, and could not settle it because coset sampling returned 148 at the decisive cell -- below that cell's own ground of 154. The figure was a trapped hill climb; a single flip gives 160 and settles it. The flag was right and the measurement blocked it.",
+  "states": "M.digit_r_certifies_iff",
+  "status": "MEASURED",
+  "verified_how": "Read at source. The digit-ladder commit records the law value 160, the ceiling 154, and \"coset sampling reaches 148 ... so it is not yet settled either way. Nothing here refutes (K1++)\". Two commits later the 146 and 148 samples are withdrawn in text, and the cell is decided by a two-term hand check: the single flip F = {8} at h = 64, d = 32, j = 31 gives 160. Blind sampling and hill climbing both under-report because the deep sections live inside the S1' coset."
+ },
  "K.method.three_objects_are_called_N": {
   "concepts": [
    "C.naming_guard"

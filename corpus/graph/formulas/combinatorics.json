@@ -262,6 +262,64 @@
   },
   "verified_how": "KR4 checks the closed form. Harness experiments/ns1003dq_krawtchouk.py (4 s), banked in the same commit. The degrees-of-freedom reading that follows it is explicitly fenced in the note as a heuristic."
  },
+ "M.lam_leung_product_invariant": {
+  "area": "combinatorics",
+  "evidence": [
+   {
+    "commit": "a9dd6a32",
+    "file": "experiments/ns1003dd_product.py",
+    "kind": "COMPUTATION",
+    "measures": "the product identity, and whether any record vanishes on a cell the certificate fires on",
+    "null": "exhaustive enumeration over sections on the covered cells, so a false certification would be found rather than missed; coverage is reported as a fraction so the uncovered part is visible",
+    "scale": "104 product checks; 3168 exhaustive section checks at h = 8 and h = 16",
+    "verdict": "identity 104 of 104; coverage 38.5 percent at h = 8 and 29 percent at h = 16; zero vanishing records anywhere it fires"
+   }
+  ],
+  "expr": "e_j(T) = 0  =&gt;  C(m-1, j-1) . sigma(V)  is EVEN.   Certificate: C(m-1,j-1) odd AND sigma(V) odd  =&gt;  e_j(T) != 0 for every section",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Any class set of size m and any layer j. By Lam-Leung a vanishing sum of 2-power roots of unity is an N-combination of antipodal relations, so e_j(T) = 0 iff the multiset of exponents is a union of antipodal pairs. Take the PRODUCT of that multiset: each class lies in C(m-1,j-1) of the j-subsets, giving zeta^{q u} with q = C(m-1,j-1) and u = sigma(V) + h|F|, while pairing antipodally gives zeta^{2 Sigma v + h N}. Comparing mod 2 kills the unknown Sigma v, and h is even so the section's |F| dies too.",
+  "kind": "IDENTITY",
+  "payoff": "A certificate in one product and one parity -- no cases, no constants, no counting -- and it is section-free by construction. Safety is translation invariant (e_j(T+t) = zeta^{jt} e_j(T)) while sigma(V+t) = sigma(V) + mt, so for ODD m the sigma condition can always be arranged by translating and the binomial condition suffices alone.",
+  "provenance": [
+   {
+    "anchor": "$$e_j(T)=0 \\iff \\{\\,τ(A) : |A|=j\\,\\}\\ \\text{is a union of \\textbf{antipodal pairs}}.$$",
+    "commit": "a9dd6a32",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F": {
+    "range": "subsets of V",
+    "role": "the flip set"
+   },
+   "T": "O.wall_pair",
+   "V": {
+    "range": "subsets of [0,h)",
+    "role": "the class set"
+   },
+   "e_j": "O.e_j",
+   "j": {
+    "range": "0 .. m",
+    "role": "the layer"
+   },
+   "m": {
+    "range": "positive integers",
+    "role": "the number of classes"
+   },
+   "sigma(V)": {
+    "range": "non-negative integers",
+    "role": "the exponent sum of the class set"
+   }
+  },
+  "verified_how": "The product identity verified exactly, 104 of 104. Coverage is 38.5 percent of cells at h = 8 and 29 percent at h = 16, with ZERO vanishing records anywhere it fires across 3168 exhaustive checks. Harness experiments/ns1003dd_product.py, banked in the same commit."
+ },
  "M.record_is_a_vanishing_sum_of_roots_of_unity": {
   "area": "combinatorics",
   "expr": "e_j(T_x) = sum_{|S| = j} zeta^{sigma(S)} prod_{s in S} x_s ;  e_j(T) = 0 &lt;=&gt; N_a = N_{a+h} for all a &lt;=&gt; (1 + q^h) | sum_a N_a q^a",

@@ -4376,3 +4376,47 @@ values), `M.product_form_and_the_witt_ladder` (level 2 is a genuine **quadratic*
 moment vanishes **exactly in the corner**, reached independently of the fold.
 
 `--lint`: 0 problems. `{claims 362→365, formulas 576→585, closed 61→64}`.
+
+## Batch 73 — the fold, the constants dissolving, and a flag that was right
+
+**Span** `85931021` → `7f8c0684` (8 commits, 7 substantive notes).
+Cursor `3e349af6` → `85931021`; 32/60 processed, 28 remaining.
+
+**The fold was already banked twice, so it was attested, not minted.**
+`P_T(X)P_T(−X) = Q(X²)` is `M.fold_forgets_the_section` (2026-09-10) and before that the
+energy identity in the wave picture (2026-09-09). `7f8c0684` is the **third** statement and
+is added as a provenance tuple. What *is* new goes in as its own nodes: `M.ground_dichotomy`
+(§96's measured wall function **derived in two lines**, and "no cap case ever occurs — the cap
+and the vanishing are the same condition"), `M.corner_recursion_is_v_of_2` (the octave in the
+corner recursion **is** `v(2)`: every `h` the campaign tracked is this one constant), and
+`M.flip_ladder_degree` (level `r` has degree `≤ r` in the flip indicator — so level 0 is
+rigidity, level 1 **is** S1′ **derived rather than guessed**, level 2 is the quadratic form).
+
+**The backwards order caught a flag being right and a measurement blocking it.**
+`dbd0ba0e` — two commits *below* the refutation already banked in batch 72 — states the max
+law, derives the `Θ(log h)` digit budget, and writes: *"That contradicts `(K1⁺⁺)`'s window
+once `k ≥ 7` … coset sampling reaches `148` against a law value of `160` and a ceiling of
+`154`, so it is not yet settled either way. **Nothing here refutes `(K1⁺⁺)`.**"* The `148` is
+**below that cell's own ground of `154`** — a trapped hill climb, withdrawn two commits later,
+and the cell falls to a *single flip*. Banked as
+`K.method.the_search_under_reported_and_delayed_the_refutation`, with the rule it yields: a
+search result below the cell's own ground is not a datum, it is a bug, and the ground is
+always known in closed form.
+
+**Two routes, one locus.** `M.s1_prime_certificate`: S1 + S2 + S1′ certify every (fold, layer)
+cell in every scan **except the middle layer with `16 ∣ d`**. NS1003 §114 reached exactly that
+set by the fold factorisation and the corner valuation law, and neither cites the other —
+`kin`, banked as `K.cyclotomic.two_routes_land_on_the_same_residue_locus`. `16 = 2^4` is
+`a ≥ 4`, four folds above an odd horizon, which is the prize family's own reading: the residue
+is the instance, not a corner case beside it.
+
+**The parity rule, a third time.** `M.s2_prime_singles_parity` — `v(L(F)) = w ⟺ |F ∩ V_w|`
+odd — is `kin` to the merge rule and to the parity dichotomy. Three sightings, no citations
+between them, one cause: the residue field is `F_2`.
+
+Also `M.digit_r_certifies_iff` (digit `r` certifies ⟺ `max_F v < (r+1)h`, so `4, 8, 16` are
+where the maximum crosses a multiple of `h` and not constants) and
+`M.lam_leung_product_invariant` (one product, one parity, section-free; `38.5%` coverage at
+`h=8`, zero vanishing records anywhere it fires in `3168` exhaustive checks).
+
+`--lint`: 0 problems. `{claims 365→368, formulas 585→592}`.

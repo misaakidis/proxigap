@@ -78,6 +78,7 @@ gamma(a)_e * N = P^2 gamma'(P) + w' N_A + w'^2 Q^2 gamma'(Q) + w'(P+Q) c'(Q);   
 - regimes: G.smooth
 - verified: none that survives -- refuted by a two-term hand check. At h = 64, d = 32, j = 31 the single flip F = {8} gives e_j(T) = e_j(V) - 2 zeta^8 e_{j-1}(V minus 8) exactly, with v = 160, against a window whose top is 5h/2 - 6 = 154.
 - `3e349af6` THE_OCTAVE_CHAIN.md
+- `4daa93e7` THE_OCTAVE_CHAIN.md
 
 ### `M.K2_family_decay` — **REFUTED**
 
@@ -1387,6 +1388,17 @@ max_F v(e_j(T)) = (a + b - k + 2) h/2 - 2^a      [REFUTED off the middle layer]
 - verified: none that survives -- fitted to 23 of 28 classes and refuted at five by direct evaluation. The five: k=5 (4,3) law 48 true 49; k=6 (4,3) law 80 true 81; k=6 (4,4) law 112 true 104; k=6 (5,3) law 96 true 80; k=6 (5,4) law 128 true 104. The true values are not even monotone in a -- at k=6, b=3 they run 56, 81, 80 for a = 3, 4, 5, and two of them are ODD.
 - `6f65b5d5` THE_OCTAVE_CHAIN.md
 
+### `M.corner_recursion_is_v_of_2`
+
+```
+in the corner (q_j = 0):   2 v(e_j(T)) = h + v(Sigma_j(T)),   Sigma_j(T) = sum_{u &lt; j} (-1)^u e_u(T) e_{2j-u}(T)
+```
+- RECURRENCE, PROVED
+- holds when: Exactly in the corner, a + b at least k, where q_j vanishes identically and the fold's coefficient identity (-1)^j e_j(T)^2 + 2 Sigma_j(T) = q_j collapses to e_j(T)^2 = -+ 2 Sigma_j(T).
+- regimes: G.smooth
+- verified: Proved from the fold's coefficient identity; F4 checks 728 corner cells. Harness experiments/ns1003dg_fold.py, banked in the same commit.
+- `7f8c0684` THE_OCTAVE_CHAIN.md
+
 ### `M.corner_valuation_splits_into_three`
 
 ```
@@ -1845,6 +1857,17 @@ A*b^{(d)} = K^{(d)} + s_d * c   for d < kappa   (boundary = class digit times co
 - regimes: G.smooth
 - verified: [T] unconditional, discharged from the backlog with the boundary term found and closed
 - `c426586` SAFETY.md
+
+### `M.digit_r_certifies_iff`
+
+```
+digit r certifies  &lt;=&gt;  max_F v(e_j(T)) &lt; (r+1) h;   the ladder needs ceil( max_F v / h ) - 1 digits;   so 4, 8 and 16 are not constants -- they are where the maximum crosses h, 2h, 3h
+```
+- IDENTITY, PROVED
+- holds when: Any wall pair, any layer. From e_j(T) = e_j(V) - 2 Phi_j(F) and v(2) = h: e_j(T) is 0 mod 2^{r+1} exactly when v(e_j(T)) is at least (r+1)h. a = v_2(d) is the number of folds between the wall and its odd horizon, and the digit index is that number minus two.
+- regimes: G.smooth
+- verified: Verified cell by cell in experiments/ns1003dc_digitladder.py (50 s), banked in the same commit. Note that the same commit flagged the consequence -- that a logarithmic budget contradicts the (K1++) window once k is at least 7 -- as unresolved, and it was resolved against (K1++) two commits later.
+- `dbd0ba0e` THE_OCTAVE_CHAIN.md
 
 ### `M.digital_theorem`
 
@@ -2496,6 +2519,17 @@ the adjoint sends sigma_3 to sigma_{1/3}, Frobenius to Verschiebung, and multipl
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.the_comma,C.ramification_breaks → [M.tiv_is_chi_minus2] via C.character_panel → [M.panel_theorem] via C.character_panel,C.the_comma → [M.coordinate_theorem] via C.the_comma
 - `c426586` SAFETY.md
 
+### `M.flip_ladder_degree`
+
+```
+e_j(T) mod 2^{r+1} is a polynomial of degree at most r in the flip indicator f in F_2^V:  level 0 CONSTANT (rigidity), level 1 F_2-AFFINE (= S1'), level 2 QUADRATIC (open -- this is where the census came from)
+```
+- IDENTITY, PROVED
+- holds when: Any section, from the flip expansion e_j(T) = sum_{G subset F} (-2)^{|G|} zeta^{sigma(G)} e_{j-|G|}(V minus G) and v(2) = h: the term of order |G| = t sits at t.h, so modulo 2^{r+1} only the first r+1 orders survive.
+- regimes: G.smooth
+- verified: F6 verifies level-1 affinity directly and checks h + i* against the exhaustive maxima. At h = 16, wall d = 8, layer j = 7 the exhaustive profile is exactly {22: 8192, 24: 8192} -- a single F_2 condition splitting the 2^14 sections in half, which is what an affine level-1 map predicts. Harness experiments/ns1003dg_fold.py, banked in the same commit.
+- `7f8c0684` THE_OCTAVE_CHAIN.md
+
 ### `M.fold_AIR`
 
 ```
@@ -2528,6 +2562,7 @@ E_T(X) E_T(-X) = (1 - X^{2h}) / ((1 - X^2)(1 - zeta^{2d} X^2)),  and  e_j(T)^2 =
 - regimes: G.smooth
 - verified: Proved in the note; checked exactly at h = 16, 32 for d in {1,2,3,4,h/2,h/2+2} and random sections, harness experiments/ns1003ch_merkle.py.
 - `1c47d7e1` notes/PRIZE_PROOF_NS1003_20260907.md
+- `7f8c0684` THE_OCTAVE_CHAIN.md
 
 ### `M.fold_generating_identity`
 
@@ -2968,6 +3003,17 @@ G(h) = 9h/4   [REFUTED at h = 2048, where G = 2h]
 - regimes: G.smooth
 - verified: Exact ground records computed to h = 1024 with bit-packed subset-sum counts: the component is 9 digits at 128-1024 and 8 at 2048, confirmed directly (tail 10). Section 89's cancellation rule on the drifting feeding slices reproduces 9, 9, 9 and PREDICTS the 8 at 2048, and gives at least 8 at 4096 where the recursion would give 9 -- a second-order cancellation. Harness experiments/ns1003be_ground_tower.py.
 - `fcf2215b` notes/PRIZE_PROOF_NS1003_20260907.md
+
+### `M.ground_dichotomy`
+
+```
+q_n = 1 + eta + ... + eta^n = (1 - eta^{n+1})/(1 - eta),  eta = zeta^{2d}:   a+b &lt; k  =&gt;  q_n != 0 and v(q_n) = 2^{a+1}(2^b - 1);   a+b &gt;= k  =&gt;  q_n = 0 EXACTLY.  NO CAP CASE EVER OCCURS
+```
+- IDENTITY, PROVED
+- holds when: The wall pair, every n at most h-2, from Q(Y) = (1 - Y^h)/((1-Y)(1 - eta Y)) and v(1 - zeta^t) = 2^{min(v_2(t), k)}, infinite iff 2h divides t. a = v_2(d), b = v_2(n+1). The point that removes a case from the campaign's bookkeeping: the CAP (v_2 exceeding k) and the VANISHING are the same condition, so there is no third branch.
+- regimes: G.smooth
+- verified: Proved in two lines in the note; F2 checks all 1235 cells at h = 8, 16, 32. Harness experiments/ns1003dg_fold.py (15 s, stdlib), banked in the same commit.
+- `7f8c0684` THE_OCTAVE_CHAIN.md
 
 ### `M.ground_state_law_at_every_prime`
 
@@ -3603,6 +3649,17 @@ e_j(pi^t T) = 0 mod 2 in Z[zeta_{n/2^t}] for every t
 - derivations: 1 path(s), **1 independent**
   - [M.fold_is_symplectic_reduction] via C.symplectic_reduction → [M.fold_is_quotient_schedule] via C.fold
 - `dc98856e` notes/PRIZE_PROOF_ROUND426_20260820.md
+
+### `M.lam_leung_product_invariant`
+
+```
+e_j(T) = 0  =&gt;  C(m-1, j-1) . sigma(V)  is EVEN.   Certificate: C(m-1,j-1) odd AND sigma(V) odd  =&gt;  e_j(T) != 0 for every section
+```
+- IDENTITY, PROVED
+- holds when: Any class set of size m and any layer j. By Lam-Leung a vanishing sum of 2-power roots of unity is an N-combination of antipodal relations, so e_j(T) = 0 iff the multiset of exponents is a union of antipodal pairs. Take the PRODUCT of that multiset: each class lies in C(m-1,j-1) of the j-subsets, giving zeta^{q u} with q = C(m-1,j-1) and u = sigma(V) + h|F|, while pairing antipodally gives zeta^{2 Sigma v + h N}. Comparing mod 2 kills the unknown Sigma v, and h is even so the section's |F| dies too.
+- regimes: G.smooth, G.general
+- verified: The product identity verified exactly, 104 of 104. Coverage is 38.5 percent of cells at h = 8 and 29 percent at h = 16, with ZERO vanishing records anywhere it fires across 3168 exhaustive checks. Harness experiments/ns1003dd_product.py, banked in the same commit.
+- `a9dd6a32` THE_OCTAVE_CHAIN.md
 
 ### `M.lambda1`
 
@@ -5596,6 +5653,29 @@ X(a) ~ n/2 - a^2/(n ln 2); buying B bits costs a ~ sqrt(4 + B n ln 2)
 - regimes: G.prize
 - verified: 1 bit -> rung 13.5; 16 bits -> rung 53 (= Johnson); 26.5 bits -> rung 69, below Johnson
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
+
+### `M.s1_prime_certificate`
+
+```
+(S1')  C_j not in im Psi_j  =&gt;  e_j(T) != 0 for EVERY section,  where Psi_j = Phi_j mod 2 is F_2-LINEAR and C_j = (e_j(V)/2) mod 2;  Psi_j(e_s) = sum_{l=1}^{j} e_{j-l}(V) y^{ls}
+```
+- IDENTITY, PROVED
+- holds when: Every layer of every wall pair -- the j = 3 case generalises verbatim by the same one-line F_2-linearity. A vanishing record needs BOTH e_j(V) even AND Psi_j(d) = C_j, so failing either certifies. The single-flip column is computable in O(j) word operations.
+- regimes: G.smooth
+- verified: The F_2-linearity is one line; the single-flip column formula is checked against the direct sum, 702 of 702. The certification scan is exhaustive at h = 8 and sampled at 16, 32, 64. Harness experiments/ns1003cz_skeleton.py, banked in the same commit.
+- `85931021` THE_OCTAVE_CHAIN.md
+
+### `M.s2_prime_singles_parity`
+
+```
+with the singles lambda_s = zeta^s e_{j-1}(V minus s), w = min_s v(lambda_s), V_w = {s : v(lambda_s) = w}:   v(L(F)) = w  &lt;=&gt;  |F cap V_w| is ODD;   and off the tie  v(e_j(T)) = min( v(e_j(V)), h + v(L(F)) )
+```
+- IDENTITY, PROVED
+- holds when: Any wall pair and layer; L(F) = sum_{s in F} lambda_s is the level-1 term of the flip expansion. Every lambda_s with s in V_w has leading digit 1 -- one unit in F_2 -- so their sum survives exactly when an odd number of them is present. On the residue family (the middle layer with 16 | d) w = h/2 - 2 and |V_w| = h/2, exactly half the fold.
+- regimes: G.smooth
+- verified: The parity law verified 160 of 160; S2' verified 79 of 79 where it fires; the minimum law verified 160 of 160. Harness experiments/ns1003da_singles.py (31 s), banked in the same commit. The measured table: (h,d,j,w,|V_w|,h+w,ground) = (16,8,7,6,8,22,24), (32,16,15,14,16,46,64), (64,32,31,30,32,94,154), (64,16,31,30,32,94,106).
+- `a0add29b` THE_OCTAVE_CHAIN.md
+- `a0add29b` THE_OCTAVE_CHAIN.md
 
 ### `M.sa_incidence`
 

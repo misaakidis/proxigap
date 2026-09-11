@@ -460,6 +460,38 @@
   "status": "PROVED",
   "verified_how": "R44 (Domain track)"
  },
+ "K.cyclotomic.one_identity_replaces_the_wall_calculus": {
+  "concepts": [
+   "C.fold",
+   "C.frobenius",
+   "C.total_ramification",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Retires four pieces of machinery as DERIVED corollaries rather than deleting them -- the octave gap, T1's hand-built proof with its octave-gap lemma, section 96's measured wall function, and S1' as a guessed certificate -- and removes a case from the bookkeeping, since the cap and the vanishing of the ground turn out to be the same condition. Half of (K1) then falls to Lucas in one line: every EVEN layer is free, for every section.",
+  "provenance": [
+   {
+    "anchor": "The octave `h` in (C) **is** `v(2)`. Every \"`h`\" that this campaign has been tracking — the octave",
+    "commit": "7f8c0684",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The fold is forced by the two lifts of a class being negatives of each other, and everything built by hand above it is a corollary: the wall function is its ground in two lines, T1 is three lines, octave rigidity is minus-one equals one mod two, and every h the campaign tracked is the single v(2) in one identity. The constants were never parameters.",
+  "states": "M.ground_dichotomy",
+  "status": "PROVED",
+  "verified_how": "F1-F7 all PASS in experiments/ns1003dg_fold.py (15 s, stdlib): the ground dichotomy on all 1235 cells at h = 8, 16, 32; T1 on 6192 cells; the corner recursion on 728; rigidity on 8352. The fold identity itself was proved twice before, in the wave picture on 2026-09-09 and as the norm of the Kummer step on 2026-09-10 -- attested there, not re-minted."
+ },
  "K.cyclotomic.one_polynomial_generates_every_record": {
   "concepts": [
    "C.fold",
@@ -961,6 +993,53 @@
   "statement": "2 is totally ramified in Q(zeta_n) iff n is a power of two. Small non-2-power orders are not miniature versions of this problem; they are different problems, and extrapolating through them misleads reliably.",
   "status": "PROVED",
   "verified_how": "at n = 20, 24, 28 the residue fields are F_16, F_4, F_8 and nothing transfers"
+ },
+ "K.cyclotomic.two_routes_land_on_the_same_residue_locus": {
+  "concepts": [
+   "C.adversarial_judging",
+   "C.ultrametric",
+   "C.ramification_breaks"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "kin",
+    "provenance": [
+     {
+      "anchor": "> **Every uncertified cell has `16 \\mid d`, and every certified one does not.** The residue of the",
+      "commit": "85931021",
+      "date": "2026-09-11",
+      "file": "THE_OCTAVE_CHAIN.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.padic.depth_two_walls_are_closed_for_every_section",
+    "verified_how": "Kin, not support. The 2026-09-10 node reaches \"the first rung at the middle layer is solvable only when 16 divides d\" through the fold factorisation of a deep wall and the corner valuation law, checked at h = 32 to 256. The 2026-09-11 node reaches the same locus by scanning which cells S1 + S2 + S1' fail to certify. Neither derivation uses the other and neither cites it; the agreement is a confirmation, not a restatement."
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "Two independent confirmations of where the problem actually lives, so the residue is not an artefact of one certificate's blind spot. And 16 = 2^4 is the wall's depth a at least 4 -- \"four folds above an odd horizon\" -- which is the prize family's own reading, so the residue is the instance and not a corner case beside it.",
+  "provenance": [
+   {
+    "anchor": "$$\\textbf{S1}'\\qquad C_j ∉ \\operatorname{im}Ψ_j \\;\\Longrightarrow\\; e_j(T) ≠ 0 \\ \\text{ for every section.}$$",
+    "commit": "85931021",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "S1 + S2 + S1' certify every (fold, layer) cell in every scan except the middle layer of the wall pairs with 16 dividing d -- one family, one layer, per conductor. NS1003 section 114 reached exactly that locus by a completely different route, as \"the first rung at the middle layer is solvable if and only if 16 divides d\". Neither cites the other.",
+  "states": "M.s1_prime_certificate",
+  "status": "PROVED",
+  "verified_how": "The scan is exhaustive at h = 8 and sampled at 16, 32, 64: every uncertified cell has a = v_2(d) at least 4 and every certified one has a at most 3, with the h = 32 d = 16 and h = 64 d = 32, 16 middle layers uncertified and h = 64 d = 8 certified. The 2026-09-10 statement is banked separately as K.padic.depth_two_walls_are_closed_for_every_section, checked at h = 32 to 256 in experiments/ns1003cb_corner_law.py."
  },
  "K.cyclotomic.wall_record_factors_along_the_tower": {
   "concepts": [
