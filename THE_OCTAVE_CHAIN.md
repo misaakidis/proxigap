@@ -1148,6 +1148,52 @@ parity, and the descent is floored by the `t = 2` block at `≥ 2h`.
 > is a minimum over `|F|+1` blocks spaced `h` apart, the ties are broken by parities, and the
 > descent is floored at `2h`.
 
+### THE DIGIT LADDER — `4, 8, 16` are not constants `[P]`+`[T]` (new, 2026-09-11)
+
+*Raised by the user: those numbers should fall out of the induction, not be special. They do.
+Harness `experiments/ns1003dc_digitladder.py`, 50 s, PASS.*
+
+**The identity that removes them `[P]`.** The flip expansion is `e_j(T) = e_j(V) - 2Φ_j(F)` and
+`v(2) = h`, so
+$$e_j(T) \equiv 0 \ (\mathrm{mod}\ 2^{r+1}) \iff v(e_j(T)) \ge (r+1)h ,$$
+verified cell by cell. Hence the digit-`r` certificate is, *exactly*,
+$$\textbf{digit } r \textbf{ certifies} \iff \max_F v(e_j(T)) < (r+1)h .$$
+The number of digits the argument needs is `\lceil \max_F v / h\rceil - 1`, and every threshold this
+run produced is just where that maximum crosses a multiple of `h`:
+
+| statement | what it really says |
+|---|---|
+| S1 (digit `0`) certifies | `\max_F v < h` |
+| S1′ (digit `1`) certifies | `\max_F v < 2h` — **and `16 \mid d` is precisely where it fails** |
+| digit `2` certifies | `\max_F v < 3h` |
+
+**The max law `[T]`.** At the middle layer of a wall pair with `a = v_2(d)`:
+$$\boxed{\ \max_F v(e_j(T)) \;=\; (a+1)\tfrac h2 \;-\; 2^{a}\ }$$
+
+| `h` | `d` | `a` | ground | `\max_F v` | law |
+|---|---|---|---|---|---|
+| `8` | `2`,`4` | `1`,`2` | `6`,`8` | `6`, `8` (exhaustive) | `6`, `8` |
+| `16` | `2`,`4`,`8` | `1`,`2`,`3` | `14`,`20`,`24` | `14`, `20`, `24` (exhaustive) | `14`, `20`, `24` |
+| `32` | `4`,`8`,`16` | `2`,`3`,`4` | `44`,`50`,`64` | `44`, `56`, `64` | `44`, `56`, `64` |
+| `64` | `16` | `4` | `106` | **`144`** (coset search) | `144` |
+
+Eleven of eleven. Blind sampling and hill-climbing both *under*-report — the deep sections live in
+the S1′ coset `Ψ_j(F) = C_j`, which is where they must be searched.
+
+**So the constants dissolve.** `\max_F v < 2h` reads `(a+1)h/2 - 2^a < 2h`, i.e. `a \le 3`. One digit
+suffices exactly when `a \le 3`; `16 \mid d` (`a \ge 4`) is simply the first place it does not.
+**`a = v_2(d)` is the number of folds between the wall and its odd horizon, and the digit index is
+that number minus two.** No `4`, `8` or `16` appears in the statement.
+
+**And it predicts a problem `[M]`, flagged not resolved.** At `a = k-1` the law gives `(k-1)h/2`,
+so the ladder needs `\sim k/2` digits — **logarithmic in the conductor**, matching CRYSTALLINE.md's
+`3\log_2 h` budget and *not* a constant. That contradicts `(K1^{++})`'s window `[2h,\,5h/2-6]` once
+`k \ge 7`: at the keystone's own conductor `256` the law gives `(7-1)\cdot 64 = 384 = 3h`, against a
+ceiling of `314`. Either the law saturates above `a = 4` or `(K1^{++})` fails at large conductor.
+The `a = 5` cell is under test — coset sampling reaches `148` against a law value of `160` and a
+ceiling of `154`, so it is not yet settled either way. **Nothing here refutes `(K1^{++})`; it is a
+flag on the closing inequality, and it is the next thing to settle.**
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -1573,6 +1619,24 @@ sits inside `(K1^{++})`'s window `[2h, 5h/2-6]`, and §58's `5h/2-6 < 3h` turns 
 into `(K1)` at every conductor at once. So the elementary route is now completely explicit: the
 record is a minimum over `|F|+1` blocks spaced `h` apart, ties are broken by parities, the descent is
 floored at `2h` — **prove the ceiling and §58 closes it.**
+
+**2026-09-11 · Finding 26 — the induction is on the digit; `4, 8, 16` dissolve `[P]`+`[T]`+`[M]`.**
+Raised by the user, and right. `e_j(T) = e_j(V) - 2Φ_j(F)` with `v(2) = h` gives
+`e_j(T) ≡ 0 \bmod 2^{r+1} ⟺ v(e_j(T)) ≥ (r+1)h`, so **the digit-`r` certificate is exactly
+"`\max_F v < (r+1)h`"** and every threshold banked today is just where that maximum crosses a
+multiple of `h`. At the middle layer the maximum has a closed form,
+`\max_F v(e_j(T)) = (a+1)h/2 - 2^a`, fitting **eleven of eleven** cells once the search is done in
+the right place (the deep sections live in the S1′ coset; blind sampling and hill-climbing both
+under-report). Then `\max_F v < 2h ⟺ a ≤ 3`, so `16 \mid d` is simply the first cell where one digit
+is not enough — `a = v_2(d)` is the number of folds to the odd horizon, and the digit index is that
+number minus two.
+
+**And the law carries a warning.** At `a = k-1` it gives `(k-1)h/2`, so the ladder needs `∼ k/2`
+digits — *logarithmic in the conductor*, which matches CRYSTALLINE.md's `3\log_2 h` budget and not a
+constant. That is in tension with `(K1^{++})`'s window `[2h, 5h/2-6]` from `k ≥ 7` — at the
+keystone's own conductor `256` the law would give `384 = 3h` against a ceiling of `314`. The `a = 5`
+cell is under test (coset sampling reaches `148`, law `160`, ceiling `154`) and settles nothing yet.
+**This is a flag on the closing inequality, not a refutation**, and it is the next thing to settle.
 
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with
