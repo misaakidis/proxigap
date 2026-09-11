@@ -1232,6 +1232,41 @@ layer we have one, `(a+1)h/2 - 2^a`, fitting eleven of eleven cells. Two things 
 - the search has to be done inside the S1′ coset, since that is where the deep sections are — blind
   sampling and hill climbing both under-report, which is how the law was missed before.
 
+### THE MAX TABLE — the problem has one subcase, and it is an inequality `[P]`+`[T]` (new, 2026-09-11)
+
+*Harness `experiments/ns1003de_maxtable.py`, 62 s, PASS. Computed exhaustively over every wall,
+every layer and **all `2^{h-2}` sections** at `h = 8` and `16`.*
+
+```
+  h=8                                   h=16
+  d   a | j=1  2  3  4  5  6            d   a | j=1 2  3  4  5  6  7  8  9 10 11 12 13 14
+  1   0 |  1   0  3  0  1  0            1   0 |  1  0  3  0  1  0  7  0  1  0  3  0  1  0
+  2   1 |  2   0  6  0  2  0            2   1 |  2  0  6  0  2  0 14  0  2  0  6  0  2  0
+  4   2 |  4   0  8  0  4  0            4   2 |  4  0 12  0  4  0 20  0  4  0 12  0  4  0
+                                        8   3 |  8  0 16  0  8  0 24  0  8  0 16  0  8  0
+```
+
+**Three facts, and they remove every subcase but one.**
+
+**(1) Even layers are free `[P]`.** For even `j` the column is identically `0` — *every* section has
+`v(e_j(T)) = 0`, a unit. One line: `j` even makes `j+1` odd, so `b = v_2(j+1) = 0` and T1 gives
+`v(e_j(V)) = 2^a(2^0-1) = 0`; being below the octave, L1 makes it section-free. **So the whole
+problem lives on odd `j`.**
+
+**(2) The maximum is a function of `(a,b)` alone `[T]`.** Walls with equal `a = v_2(d)` give
+identical rows and layers with equal `b = v_2(j+1)` give identical columns — exhaustively, over
+every wall, layer and section. So `\max_F v` is as section-free and position-free as the ground.
+
+**(3) Off the corner the maximum *is* the ground `[P]`.** Where `a+b ≤ k` the table is exactly T1's
+`2^a(2^b-1)` (`52/52` at `h = 16`, `17/17` at `h = 8`) — the maximum equals the ground because the
+octave gap pins every section to it. In the corner the entries are L14's corner values, and there
+the maximum can **exceed** the ground: at `h = 32`, `(a,b) = (3,4)`, the ground is `50` while
+sections reach `56`.
+
+> **So after T1 and L1 there is exactly one thing left, and it has no subcases:** a closed form for
+> `\max_F v(e_j(T))` inside the corner `a+b > k`. That formula **is** safety — a finite value says no
+> section vanishes — and at the middle layer it is `(a+1)h/2 - 2^a`, eleven of eleven.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -1675,6 +1710,21 @@ constant. That is in tension with `(K1^{++})`'s window `[2h, 5h/2-6]` from `k �
 keystone's own conductor `256` the law would give `384 = 3h` against a ceiling of `314`. The `a = 5`
 cell is under test (coset sampling reaches `148`, law `160`, ceiling `154`) and settles nothing yet.
 **This is a flag on the closing inequality, not a refutation**, and it is the next thing to settle.
+
+**2026-09-11 · Finding 27 — the max table: one subcase left, and it is an inequality `[P]`+`[T]`.**
+§1's MAX TABLE, computed exhaustively over every wall, every layer and **all `2^{h-2}` sections** at
+`h = 8, 16`. Three facts collapse the problem. **Even layers are free**: for even `j`, `b = 0`, T1
+gives `v = 0`, and being under the octave L1 makes it section-free — every section is a unit, so the
+whole problem is odd `j`. **The maximum over sections depends only on `(a,b)`** — walls with equal
+`v_2(d)` give identical rows, layers with equal `v_2(j+1)` identical columns, exhaustively. **And off
+the corner the maximum is the ground**, exactly T1's `2^a(2^b-1)`, `52/52` and `17/17`, because the
+octave gap pins every section to it.
+
+That leaves one statement with no subcases: a closed form for `\max_F v` inside `a+b > k`. And
+because `\max_F v < ∞` *is* safety, such a formula would be the theorem rather than a step toward it.
+Also banked: the **product invariant**, a one-line case-free certificate — `\binom{m-1}{j-1}σ(V)`
+odd `⟹` safety, from taking the product of the antipodal pairing and reducing mod `2` — covering
+`38.5\%` of cells at `h=8` with zero vanishing where it fires.
 
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with
