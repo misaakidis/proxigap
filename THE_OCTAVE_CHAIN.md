@@ -2107,6 +2107,53 @@ one window per depth.
 
 **The prize is not proved.**
 
+### THE BINOMIAL FORM — one formula, every depth, corner included `[P]`+`[T]` (new, 2026-09-11)
+
+Harness `experiments/ns1003dp_binomial.py` (5 s), B1–B6 PASS. The digit section above works inside
+one octave. Expanding `ζ^e` directly removes the restriction altogether.
+
+Since `ζ = 1-\mathfrak p`, for every integer `e\ge0`
+`ζ^e = \sum_i\binom ei(-\mathfrak p)^i` — exact, finite. And `e_j(T)` is a sum of `\binom mj` such
+terms, so
+
+$$\textbf{(B)}\qquad e_j(T) \;=\; \sum_i (-1)^i N_i\,\mathfrak p^{\,i},
+\qquad N_i \;=\; \sum_{|S|=j}\varepsilon_S\binom{\sigma(S)}{i}\ \in\ \mathbb Z,$$
+
+$$\textbf{(V)}\qquad v\bigl(e_j(T)\bigr) \;=\; \min_i\Bigl(h\,v_2(N_i)\;+\;i\Bigr).$$
+
+**A complete, explicit, elementary formula at every depth — no octave restriction and no corner
+case.** B1 checks the identity as ring elements; B2 checks (V) on `598` cells at `h = 8,16,32`
+(corner layers included) with the minimum attained uniquely every time — `0` ties.
+
+#### What it makes obvious
+
+- **Rigidity is "the signs vanish mod 2".** `\varepsilon_S = \pm1`, so `N_i \bmod 2` is section-free
+  (B3). A section moves `N_i` only by an even amount, hence moves `v_2(N_i)` only where `N_i` is
+  already even. That *is* octave invisibility, now visible in the integers.
+- **The corner, in one line.** It is exactly **`N_i` even for every `i<h`** (B6): the `i<h` terms then
+  contribute at least `h`, the minimum in (V) moves past the octave, and the section starts to matter.
+- **The object is a Walsh coefficient.** `\varepsilon_S = (-1)^{|S\cap F|}`, so
+  $$N_i(F) \;=\; \sum_{|S|=j}(-1)^{|S\cap F|}\binom{\sigma(S)}{i}$$
+  is the Walsh–Fourier coefficient at `F` of `S\mapsto\binom{\sigma(S)}{i}` on the `j`-th slice of the
+  cube (B4). `\max_F v(e_j(T))` is a statement about **2-adic valuations of Walsh coefficients**.
+- **No enumeration.** `\sum_S\varepsilon_S x^{|S|}y^{\sigma(S)} = \prod_c(1+\varepsilon_c x y^c)`, so a
+  single bivariate product yields every `N_i` at every layer (B5) — the census is gone as a
+  *computation*, not just as a framing.
+
+#### Where this leaves the open stratum
+
+`(K1)` on this family is now: **for the wall pair, is `\min_i(h\,v_2(N_i)+i)` finite — i.e. are the
+`N_i` not all zero?** And `N_0 = \sum_{|S|=j}\varepsilon_S`, which for a flip set of size `f` is
+`[x^j](1+x)^{m-f}(1-x)^f` — a single binomial, computable by inspection. The corner is where that and
+its higher-`i` companions all become even.
+
+**Fence.** B1–B6 proved and verified; (V)'s minimum was attained uniquely in every tested cell but
+uniqueness is **measured, not proved** — a tie needs `i' = i+hs` with `v_2(N_i) = v_2(N_{i'})+s`, which
+is possible in principle. The formula does not by itself evaluate the corner; it replaces the census
+with an explicit Walsh/binomial question.
+
+**The prize is not proved.**
+
 ### THE DIGITS — below the octave the whole theory is ONE LUCAS SUBSET COUNT `[P]`+`[T]` (new, 2026-09-11)
 
 Harness `experiments/ns1003do_digits.py` (0.8 s), D1–D6 PASS. This is the simplest form the
