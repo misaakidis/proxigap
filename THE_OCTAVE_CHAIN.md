@@ -2104,6 +2104,47 @@ one window per depth.
 
 **The prize is not proved.**
 
+### THE REAL FORM — the corner middle layer has no 2-adics in it at all `[P]`+`[T]` (new, 2026-09-11)
+
+Harness `experiments/ns1003di_realform.py` (0.3 s), R1–R7 PASS.
+
+`P_T(X) = \prod_c(1+s_cX) = e_m\prod_c(X+\bar s_c)`, so `P_T` is **self-reciprocal up to the unit
+`e_m`** and `e_{m-u}(T) = e_m\overline{e_u(T)}`. Hence `ν_u := |e_u(T)|^2` is a **palindrome of
+totally non-negative reals**.
+
+Now correlate `P_T` against its own reflection. On `|z| = 1`,
+`(1+s_cz)(1-\bar s_c/z) = z^{-1}s_c(z^2-\bar s_c^{\,2})`, and **the signs square away**:
+
+$$P_T(z)\,\overline{P_T(-z)} \;=\; z^{-m}\,e_m\prod_{c∈V}\bigl(z^2-ζ_h^{-c}\bigr).$$
+
+So the whole alternating correlation sequence `\sum_w(-1)^we_{w-t}\overline{e_w}` is `e_m` times a
+**section-free** constant, and vanishes for every odd shift `t`. *This is the commitment that
+survives to the next depth* — the section may move freely, but its correlation with its reflection
+is pinned down up to one global unit. The circle average at `t = 0` is
+
+$$\sum_{u=0}^{m}(-1)^u ν_u \;=\; e_m\,\overline{q_{m/2}} .$$
+
+**The corner middle layer.** There `q_{m/2}=0`, so that alternating sum vanishes; with the palindrome
+`ν_u = ν_{m-u}` and `j = m/2` odd it collapses to
+
+$$\boxed{\;ν_j \;=\; 2\bigl(ν_0-ν_1+ν_2-\cdots+ν_{j-1}\bigr)\;}$$
+
+so the partial alternating sum `A_{j-1}` is **automatically `\ge 0`** at every archimedean place
+(R7), and
+
+$$e_j(T) = 0 \iff A_{j-1} = 0 .$$
+
+The corner middle layer is therefore a cancellation among **squared absolute values** — no `2`-adics,
+no digits, no census. Every even-index term is strictly positive (Lucas, R5), so the even and odd
+halves balance and at least one odd layer is non-zero. **That is all averaging gives**, and it is the
+honest reason `(K1)` is not a soft consequence: `\sum_u(-1)^uν_u = 0` does not forbid one individual
+`ν_j` from vanishing.
+
+**Fence.** R1–R7 proved and verified. The reduction `e_j(T)=0 \iff A_{j-1}=0` is exact; a lower bound
+on `A_{j-1}` is **not** proved and is now the cleanest form of the open statement at the middle layer.
+
+**The prize is not proved.**
+
 ## 5. THE ONE PAGE
 
 *Everything this run proved about the wall-pair family, with no census, no phases, no wall calculus,
