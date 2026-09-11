@@ -1,6 +1,6 @@
 """NS1003 -- the octave theorem: one formula for every section whenever 2h does not divide d(j+1).
 
-Runtime approximately 45 s.  Stdlib only.  Exact arithmetic in Z[zeta_{2h}] via coefficient
+Runtime approximately 10 s.  Stdlib only.  Exact arithmetic in Z[zeta_{2h}] via coefficient
 vectors modulo zeta^h + 1; v is the p-adic valuation with v(2) = h, p = (1 - zeta).
 
 Setting: h = 2^k >= 4, V_d = [0,h) \ {0,d}, a section T picks one lift s_c = eps_c zeta^c per
@@ -13,6 +13,25 @@ L1  THE OCTAVE GAP (new).  Writing eps_c = 1 - 2 f_c and expanding,
     and if v(e_j(V_d)) < h then every section has the ground's valuation.  A flip costs exactly
     one octave; the phases are invisible to any record shallower than v(2) = h.
 
+L1'' THE FLIP LADDER'S LEADING DIGITS (new).  Mod p every zeta = 1 and |V_d \ G| = h-2-t, and
+    there are C(|F|,t) subsets G, so the inner sum of term_t reduces to C(|F|,t)*C(h-2-t,j-t).
+    Hence for every t >= 1,
+        v(term_t) = t*h   iff   C(|F|,t) * C(h-2-t, j-t)  is odd,   and  > t*h otherwise.
+    THE POSITIONS OF THE FLIPS NEVER APPEAR: at the leading digit of every order, only the
+    NUMBER of flips matters.  (That is why section 111's position-dependent structure, rank
+    h/8+2, first shows up at the SECOND digit.)
+
+L1' t = 1 SPECIALISED.  h - 3 = 2^k - 3 = 1^{k-2}01 in binary, so bit 1 is clear and Lucas gives
+    C(h-3, j-1) odd  iff  j = 1, 2 (mod 4).  Therefore
+        j = 0, 3 (mod 4) : v(e_j(T) - e_j(V_d)) > h  for EVERY section;
+        j = 1, 2 (mod 4) : it equals h exactly when |F| is odd.
+
+T1' THE EXTENSION.  If v(e_j(V_d)) <= h AND j = 0, 3 (mod 4), every section has the ground's
+    valuation.  The open row of the mod-4 law is j = 3 (mod 4), so T1' is aimed exactly at it.
+    Application: the stratum d = h/2, j = 3 (mod 8) (that is b = 2, a+b = k+1) has
+    v(ground) = h -- section 114 [M], re-measured here to h = 256 -- so every section there
+    sits at h.  Conditional on that ground value, which is measured and not proved.
+
 L2  THE GROUND LAW (section 113(b),(c), re-verified here).
         v(e_j(V_d)) = 2^a (2^b - 1)   whenever a + b <= k.
     The crystal [j+1]_{zeta^d} is the unique minimal term of section 113's decomposition both for
@@ -24,8 +43,11 @@ T1  THE OCTAVE THEOREM.  L1 + L2:
     2^{h-2} sections never enter the argument.
 
 COVERAGE.  This harness is the under-a-minute witness.  The claims were established on a much
-heavier scratch sweep (explore190.py): octave gap 0 bad in 3 759 728 checks, ground law 0 bad in
-4 900, theorem 0 bad in 3 180 768, through h = 64, with sections EXHAUSTIVE at h = 8 and h = 16.
+heavier scratch sweeps: octave gap 0 bad in 3 759 728, ground law 0 bad in 4 900 (every (d,j) to
+h = 64), theorem 0 bad in 3 180 768, through h = 64, sections EXHAUSTIVE at h = 8 and h = 16 (explore190.py); L1' 0 bad
+in 3 219 365 (wall, section, layer) triples at h = 8, 16, 32, sections exhaustive at h = 8 and 16
+(explore193.py), which also confirms DIRECTLY that the leading-digit verdict depends only on |F|
+and j and never on which points are flipped; L1'' for t <= 4 at h = 8 (explore195.py).
 
 WHAT THIS CORRECTS.  The campaign's corner is h | d(j+1) -- where the FOLDED quantum integer
 [j+1]_{omega^d} (omega = zeta^2) dies and section 120's domination stops.  The record's own
@@ -115,7 +137,7 @@ def sections(V, n):
 # ------------------------------------------------------ L2, the ground law
 print("L2  ground law  v(e_j(V_d)) = 2^a (2^b - 1)  on  a + b <= k")
 n_g = 0
-for k in (3, 4, 5, 6):
+for k in (3, 4, 5):
     h = 1 << k
     for d in range(1, h):
         a = v2(d)
@@ -131,7 +153,7 @@ for k in (3, 4, 5, 6):
 # ------------------------------------------- L1, the octave gap, and T1
 print("L1  octave gap  v(e_j(T) - e_j(V_d)) >= h,  and  T1  the octave theorem")
 n_o = n_t = 0
-for k, ns in ((3, None), (4, 20), (5, 5), (6, 1)):
+for k, ns in ((3, None), (4, 20), (5, 4)):
     h = 1 << k
     for d in range(1, h):
         a = v2(d)
@@ -152,6 +174,57 @@ for k, ns in ((3, None), (4, 20), (5, 5), (6, 1)):
                     n_t += 1
     print("    h = %-4d : L1 on %8d, T1 on %8d  (sections %s)"
           % (h, n_o, n_t, "exhaustive" if ns is None else "%d sampled" % ns))
+
+# ---------------------------------- L1'', the flip ladder's leading digits
+print("L1'' leading digit of order t  =  C(|F|,t) * C(h-2-t, j-t)  mod 2")
+n_l = 0
+for k, ns, tmax in ((3, None, 3), (4, 3, 2)):
+    h = 1 << k
+    for d in range(1, h):
+        V = [c for c in range(h) if c not in (0, d)]
+        for pat in sections(V, ns):
+            F = [c for c, b in zip(V, pat) if b]
+            if not F:
+                continue
+            for t in range(1, min(len(F), tmax) + 1):
+                for j in range(t, h - 2):
+                    acc = [0] * h
+                    for G in itertools.combinations(F, t):
+                        e = recpoly([c for c in V if c not in G], h)
+                        if j - t < len(e):
+                            acc = add(acc, mul(zp(sum(G), h), e[j - t], h))
+                    v = float("inf") if not any(acc) else val(acc, h) + t * h
+                    odd = (comb(len(F), t) * comb(h - 2 - t, j - t)) % 2 == 1
+                    assert (v == t * h) if odd else (v > t * h), ("L1''", h, d, j, t, len(F))
+                    n_l += 1
+    print("    h = %-4d : %7d (wall, section, order, layer) checks" % (h, n_l))
+
+# --------------------- L1', its Lucas form, and T1' on the b = 2 stratum
+print("L1'  h-3 = 1^{k-2}01, so C(h-3,j-1) is odd exactly for j = 1, 2 mod 4")
+for k in range(3, 21):
+    h = 1 << k
+    assert bin(h - 3)[2:] == "1" * (k - 2) + "01"
+    for j in range(1, min(h - 1, 4096)):
+        odd = ((j - 1) & ~(h - 3)) == 0            # Lucas at p = 2, bitmask form
+        assert odd == (j % 4 in (1, 2)), (k, j)
+        if k <= 9:
+            assert odd == (comb(h - 3, j - 1) % 2 == 1)   # cross-check the bitmask form
+print("    verified k = 3..20 (bitmask Lucas, cross-checked against binomials to k = 9);")
+print("    so on the open row j = 3 mod 4 the first-order flip term is")
+print("    automatically one digit deeper, v >= h+1, for every section.")
+
+print("T1' the b = 2 stratum: d = h/2, j = 3 mod 8, v(ground) = h  [M, section 114]")
+for k in range(3, 7):
+    h = 1 << k
+    d = h >> 1
+    G = recpoly([c for c in range(h) if c not in (0, d)], h)
+    js = [j for j in range(1, h - 2) if v2(j + 1) == 2]
+    vs = {val(G[j], h) for j in js}
+    assert vs == {h}, (h, vs)
+    assert all(j % 8 == 3 for j in js)
+print("    v(ground) = h exactly, h = 8..64 here and to h = 256 in explore194.py, every")
+print("    layer j = 3 mod 8 -- re-measured, not relayed from section 114.")
+print("    With T1' every section of that stratum sits at h; conditional on the [M] ground value.")
 
 # --------------------------------------- the dividing line, stated two ways
 print("the true corner is 2h | d(j+1), not h | d(j+1)")

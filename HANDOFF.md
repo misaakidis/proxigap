@@ -1,5 +1,22 @@
 # HANDOFF — 2026-08-13
 
+> ## ⚠ STALE — 2026-08-13. Do not use as the current state.
+>
+> This handoff **predates the (O1)–(O6) scoreboard entirely** and speaks a vocabulary
+> ("the strip `(δ_B, r_E)`", "arithmetic transversality") that no later document uses. It
+> caused a wrong answer in a session on 2026-09-11. Its history is still worth reading; its
+> *status claims* are not.
+>
+> **Current reading order:** `PRIZE_GRAPH.md` (the scoreboard, reading rule "a later statement
+> always wins") → `notes/HANDOFF_NS1003_20260907.md` (the operative lane handoff) → the live
+> ledgers `STATE.md`, `THE_GENERAL_CHAIN.md`, `THE_BOOLEAN_CHART.md` → the round note
+> `notes/PRIZE_PROOF_NS1003_20260907.md`.
+>
+> **Two corrections that post-date everything below**, both in
+> `notes/AUDIT_COMPLETE_CHAIN_SCOPE_20260911.md` and `THE_OCTAVE_CHAIN.md`:
+> `THE_COMPLETE_CHAIN.md`'s "two hypotheses" headline is scoped to cyclotomic lines; and
+> `THE_REDUCTION.md` (2026-08-16) is stale for the same reason this file is.
+
 State of the attack on the Ethereum Foundation **Proximity Prize** (ePrint 2026/680), repo
 `misaakidis/proxigap`, branch `main`. Written for a successor picking this up cold. Supersedes
 the 2026-08-12 handoff in full.

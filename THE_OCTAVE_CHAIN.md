@@ -67,6 +67,45 @@ Verified: octave gap `0` bad in `3\,759\,728` checks, ground law `0` in `4\,900`
 `3\,180\,768`, through `h = 64`, sections **exhaustive at `h = 8` and `h = 16`**
 (`explore190.py`); harness `experiments/ns1003co_octave.py` is the under-a-minute witness.
 
+### L1″ — the flip ladder's leading digits `[P]`+`[T]` (new, 2026-09-11)
+
+L1 is crude: it only says `≥ h`. The expansion's leading digits are exactly computable, at every
+order, and they do not see the flip positions at all.
+
+> **Lemma.** For every `t ≥ 1`, the order-`t` term of the flip expansion satisfies
+> $$v(\text{term}_t) = t\,h \iff \binom{|F|}{t}\binom{h−2−t}{j−t} \text{ is odd},\qquad > t\,h \text{ otherwise.}$$
+
+*Proof.* `v((−2)^t) = th`. Modulo `𝔭` every `ζ^c ≡ 1` and `|V_d∖G| = h−2−t`, so
+`e_{j−t}(V_d∖G) ≡ \binom{h−2−t}{j−t}`, and there are `\binom{|F|}{t}` sets `G ⊆ F` of size `t`.
+The inner sum is therefore `≡ \binom{|F|}{t}\binom{h−2−t}{j−t} \pmod 𝔭`. ∎
+
+> **The positions of the flips never appear.** At the leading digit of every order, only the
+> *number* of flips matters. That is precisely why §110–§111's position-dependent structure (the
+> singles' span, rank `h/8+2`) first shows up at the **second** digit — it is invisible to the first.
+
+**L1′, the case `t = 1`.** `h − 3 = 2^k − 3 = 1^{k−2}01` in binary, so bit `1` is clear and Lucas
+gives `\binom{h−3}{j−1}` odd `⟺ j ≡ 1, 2 \pmod 4`. Hence
+$$j ≡ 0, 3 \!\!\pmod 4: \; v(e_j(T) − e_j(V_d)) > h \text{ for \emph{every} section};\qquad
+j ≡ 1, 2: \; = h \iff |F| \text{ odd}.$$
+
+### T1′ — the extension, aimed at the open row `[P]`
+
+> If `v(e_j(V_d)) ≤ h` **and** `j ≡ 0, 3 \pmod 4`, then `v(e_j(T)) = v(e_j(V_d))` for every section.
+
+*Proof.* By L1′ the `t = 1` term has `v ≥ h+1`; every `t ≥ 2` term has `v ≥ 2h`. So the whole
+perturbation exceeds `h ≥ v(\text{ground})`. Ultrametric. ∎
+
+The open row of the mod-`4` law is `j ≡ 3 \pmod 4`, so **T1′ is aimed exactly at what T1 leaves.**
+Its first application is the stratum `d = h/2`, `j ≡ 3 \pmod 8` (that is `b = 2`, `a+b = k+1`),
+where `v(e_j(V_d)) = h`: re-measured here, not relayed, exactly `h` at `h = 8,…,256` on every such
+layer. With T1′ every section of that stratum sits at `h`, hence is nonzero — **conditional on that
+ground value, which is `[M]` (§114) and not proved.** Its proof is the second digit of an even
+cancellation of `(j+1)/2` terms at `u^{h−1}`, i.e. the campaign's standing wall.
+
+**Where the mechanism stops, honestly.** At `a+b ≥ k+2` the ground exceeds one octave and T1′'s
+hypothesis fails. Beyond that the flips genuinely compete with the ground — §111's kernel is where
+the depth-`1` and depth-`2` sections live — and no refinement of "the ground dominates" can work.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -156,6 +195,23 @@ precedent: §115 already moved the answer point once, from `a^* = 4097` to `8193
 lines were found to pierce. The trajectory `1.00 → 1.25 → 1.35`, with a second family at `0.94`
 whose disjointness is exactly the open "distinctness" question, is the live front. A factor of `6.84`
 kills it.
+
+**2026-09-11 · Finding 5 — the flip perturbation's leading digits are positions-free `[P]`+`[T]`.**
+§1's L1″/L1′/T1′. L1 only said `≥ h`; the leading digit of *every* order is exactly
+`\binom{|F|}{t}\binom{h−2−t}{j−t} \bmod 2` — two Lucas parities, one in the flip count and one in
+the layer, **and the flip positions never appear**. Verified on `3\,219\,365` (wall, section, layer)
+triples at `h = 8, 16, 32` with sections exhaustive at `h = 8, 16` (`t = 1`), and for `t ≤ 4` at
+`h = 8`; the positions-free property checked directly by varying patterns at fixed `|F|`. The
+consequence T1′ is aimed exactly at the open row `j ≡ 3 \pmod 4`, and closes the stratum
+`d = h/2`, `j ≡ 3 \pmod 8` **conditional on** `v(\text{ground}) = h` there, which I re-measured to
+`h = 256` but which remains `[M]` (§114), its proof being the standing second-digit wall.
+
+**2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
+"(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with
+the reason. `HANDOFF.md` (2026-08-13) predates the (O1)–(O6) scoreboard entirely and speaks a
+vocabulary no later document uses; given a staleness banner naming the current reading order rather
+than a rewrite, so its history survives and its status claims do not. Both produced wrong answers in
+the session that started this file.
 
 ---
 
