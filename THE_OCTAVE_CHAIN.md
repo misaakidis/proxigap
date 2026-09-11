@@ -367,6 +367,123 @@ The bialternant is structurally correct and numerically hopeless: it asks for an
 an `O(kh^2)` quantity, with the precision demand *shrinking* as `h` grows. **This route is closed.**
 Recorded so it is not retried.
 
+### L10 — the Merkle step **is** the Hirota equation `[P]`+`[T]` (new, 2026-09-11)
+
+*Following the user's reading of the problem as a Merkle/FRI tree: build and verify at every
+depth, prove the commitments survive to the next depth, induct. That tree exists, it is exact, and
+it has a name.*
+
+Write `P(X) = ∏_{c∈V_d}(1+s_cX) = Σ_m p_mX^m`, so `p_m = e_m(T)` is the record. The **depth-`q`
+commitment at window `w`** is the Toeplitz minor
+$$τ(q,w)\;:=\;\det\big(p_{w+j-i}\big)_{1\le i,j\le q},\qquad τ(0,w)=1,\ \ τ(1,w)=p_w,$$
+which by Jacobi–Trudi is the rectangular Schur function `s_{(q^w)}(T)` of §77. `(TOE)` is exactly
+*no `τ(q,w)` vanishes*.
+
+**L10 `[P]`.** Desnanot–Jacobi applied to that Toeplitz matrix is, identically in `ℤ[ζ]`,
+$$\boxed{\;τ(q,w)\,τ(q-2,w)\;=\;τ(q-1,w)^2\;-\;τ(q-1,w+1)\,τ(q-1,w-1).\;}$$
+*Proof.* Deleting the first row and column, or the last row and column, each leaves a Toeplitz
+matrix with the same symbol and window: `τ(q-1,w)` twice. Deleting the first row and the last
+column shifts the window down by one, `τ(q-1,w-1)`; the last row and the first column shift it up,
+`τ(q-1,w+1)`. The doubly-deleted interior is `τ(q-2,w)`. ∎
+
+This is the discrete Toda lattice in Hirota bilinear form, and it is the user's Merkle tree made
+literal: **the commitment at a node is determined by its two children at depth `q-1` together with
+the sibling check at depth `q-2`.** The Merkle path from a leaf `p_w` to the root is the chain of
+these steps; `(TOE)` is an induction on depth, not a census over sections.
+
+Verified cell-by-cell in `ℤ[ζ_{2h}]` at `h = 8, 16, 32`, every wall in `{h/2, 1, 3}`, ground and
+flipped sections, `q ≤ 5`: **876/876 exact** (`experiments/ns1003cq_hirota.py`).
+
+### L11 — the `𝔽₂` obstruction: the tropical step is **never** faithful at a tie `[P]`+`[T]`
+
+Put `A = τ(q-1,w)`, `B = τ(q-1,w+1)`, `C = τ(q-1,w-1)`. Taking valuations in L10,
+$$v\big(τ(q,w)\big)+v\big(τ(q-2,w)\big)\;\ge\;\min\big(2v(A),\,v(B)+v(C)\big),$$
+with equality when the minimum is **unique** — the ultradiscrete (tropical) Toda recursion. The
+interesting case is the **tie** `2v(A) = v(B)+v(C)`.
+
+**L11 `[P]`.** At a tie the leading digits *always* cancel. *Proof.* The residue field of
+`𝔭 = (1−ζ)` is `𝔽₂`, whose only unit is `1`. Writing `A = 𝔭^{v(A)}α` etc., the leading residues of
+`α²` and of `βγ` are both `1`. ∎
+
+So there is **no genericity to appeal to**: the naive tropicalisation of the Merkle recursion fails
+at every tie, always. Measured: **300/300 ties cancel**, no exceptions, at `h = 8, 16, 32`. This is
+the precise sense in which the problem has walls — the wall is the residue field.
+
+### L12 — the unit-depth law: squaring **doubles**, multiplication takes the **min** `[P]`+`[T]`
+
+For a unit `u ≡ 1 \pmod 𝔭` define the **unit depth** `t(u) = v(u−1) ∈ ℕ ∪ \{∞\}`.
+
+**L12 `[P]`.** At a tie, with `α,β,γ` the unit parts of `A,B,C`,
+$$\boxed{\;v(A^2-BC)-2v(A)\;=\;\min\big(2\,t(α),\;t(β),\;t(γ)\big)\;}$$
+whenever that minimum is attained once. *Proof.* `α²−1 = (α−1)(α+1)` and `α+1 = (α−1)+2` with
+`v(2) = h`, so `v(α²−1) = 2t(α)` for `t(α) < h`; and
+`βγ−1 = (β−1)+(γ−1)+(β−1)(γ−1)`, so `v(βγ−1) = \min(t(β),t(γ))` when those differ. Subtract. ∎
+
+**Squaring doubles the depth; multiplication takes the minimum.** That is the Frobenius — *the
+octave* — reappearing at every node of the Merkle tree, and it is the same doubling that L1 and T1
+found at the leaves. Verified **300/300**.
+
+Two consequences worth stating:
+
+- The node **survives** (`τ(q,w) ≠ 0`, with a computed valuation) whenever the minimum is unique.
+  It can only die if `t(α)=t(β)=t(γ)=∞`, i.e. `A`, `B`, `C` are all exact powers of `𝔭` — or if the
+  minimum ties and the cancellation continues deeper.
+- `2t(α)` is **even**. So an *odd* `\min(t(β),t(γ))` with `t(β) ≠ t(γ)` breaks the tie for free: a
+  one-bit **parity gate** certifying that the commitment survives to the next depth.
+
+### L13 — the symmetric centre: **square versus norm**, and why the parity gate never fires `[P]`+`[T]`
+
+**Palindromy `[P]`.** Reversing `P` replaces the alphabet `\{s_c\}` by `\{s_c^{-1}\}` up to the unit
+`e_n`, i.e. conjugates it; and `𝔭` is the unique prime over `2`, hence Galois-stable. Therefore
+$$v\big(τ(q,N-w)\big)=v\big(τ(q,w)\big),\qquad t\big(τ(q,N-w)\big)=t\big(τ(q,w)\big).$$
+The commitment field is a **palindrome**, and so is the unit-depth field.
+
+**L13 `[T]`→`[P]`.** Hence at the centre `w = N/2` the two Hirota siblings are conjugate,
+`C = \mathrm{unit}·\overline{B}`; at the antipodal wall `d = h/2` they are *exactly* conjugate.
+The Merkle step there degenerates to
+$$\boxed{\;τ(q,w)\,τ(q-2,w)\;=\;α^2-β\overline{β}\;=\;\textbf{square}\;-\;\textbf{norm}.\;}$$
+So **the commitment dies at the centre iff a norm is a square** — iff `β/α` lies in the norm-one
+subgroup of `ℚ(ζ_{2h})/ℚ(ζ_{2h})^+`, i.e. (Hilbert 90) iff `β/α = δ/\overline{δ}` for some `δ`.
+*That is the sibling collision*, and it is the only way the Merkle induction can fail at the centre.
+
+This also explains the parity gate's silence: palindromy forces `t(β) = t(γ)` at every tie, so the
+minimum in L12 is attained twice and the odd-parity escape is structurally unavailable. **Measured:
+the gate fires `0` of `20` ties** — not rarely, *never*. Sibling conjugacy verified **72/72** across
+walls and sections, exactly conjugate **24/24** at the antipodal wall.
+
+### L14 — the corner is a **table**, and T1 is **exactly sharp** `[P]`+`[T]` (new, 2026-09-11)
+
+**T1 re-verified, section-free, at the ground: `5016` cells (`h = 8,16,32,64`, every wall `d`, every
+layer `j`), `0` violations.**
+
+**L14(a) `[T]`.** Inside the corner (`2h \mid d(j+1)`, i.e. `e := a+b-k ≥ 1`) the ground valuation
+still depends **only on `(k,a,b)`** — not on `d` or `j` separately. Single-valued on **every** cell
+tested, `20` cells to `h = 64` in the harness and `35` cells to `h = 128` in scratch. So the corner
+does not destroy the parametric form; it replaces one formula by one table.
+
+| `e` | `(k,a,b)` → `v` |
+|---|---|
+| `1` | `(3,2,2)→8` · `(4,3,2)→16` · `(4,2,3)→20` · `(5,4,2)→32` · `(5,3,3)→40` · `(5,2,4)→44` · `(6,5,2)→64` · `(6,4,3)→74` · `(6,3,4)→82` · `(6,2,5)→92` · `(7,6,2)→128` · `(7,5,3)→138` · `(7,3,5)→162` · `(7,4,4)→168` · `(7,2,6)→188` |
+| `2` | `(4,3,3)→24` · `(5,4,3)→42` · `(5,3,4)→50` · `(6,5,3)→74` · `(6,4,4)→104` · `(6,3,5)→98` · `(7,…)→138,154,170,194` |
+| `≥3` | `(5,4,4)→64` · `(6,5,4)→90` · `(6,4,5)→106` · `(6,5,5)→154` · `(7,6,6)→314` |
+
+`v = 3h/2 − 2^a` fits **every** `e=1` cell at `k ≤ 5` and every `e=1` cell with `\min(a,b) = 2` at
+`k = 6,7`, but fails at `(6,3,4)`, `(6,4,3)`, `(7,3,5)`, `(7,4,4)`, `(7,5,3)`. The closed form is
+**open**; the single-valuedness is not.
+
+**L14(b) — sharpness `[P]`.** Off the corner `a+b ≤ k`, so
+$$v(e_j(V_d))\;=\;2^a(2^b-1)\;=\;2^{a+b}-2^a\;<\;2^{a+b}\;\le\;2^k\;=\;h,$$
+**strictly below one octave** — which is exactly the range in which L1's octave gap forces every
+section to share the ground valuation. And the measured corner **minimum is `v = h` exactly**, at
+every `k` tested (`b = 2`, `a = k−1`). Therefore
+
+> **T1 protects the off-corner region and not one step more.** The residual open set of `(K1)` on
+> the wall-pair family is precisely the corner, and the obstruction there is precisely that the
+> ground and the first flip term collide at depth `h`.
+
+That is the sharp statement of *where* safety can fail, and it agrees to the digit with L1: the
+octave gap is not a convenience of the proof, it is the exact extent of the protected zone.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -557,6 +674,42 @@ it also kills the route: `v(a_δ) ∼ kh^2/4` against a target of `3h/2`, so the
 relative precision `6/(k(h−4))`, which *shrinks* with `h` (`0.059\%` at `h = 1024`). Structurally
 correct, numerically hopeless. `(TOE⁺)` remains `[M]`.
 
+**2026-09-11 · Finding 15 — the Merkle/tiling framing is exact, and it names the wall `[P]`+`[T]`.**
+§1's L10–L14, following the user's reading: *build and verify at every depth, prove the commitments
+survive to the next depth, induct.* That tree is real and it is the **discrete Toda lattice**:
+Desnanot–Jacobi on the Toeplitz minor `τ(q,w) = \det(p_{w+j-i})` is the Hirota bilinear identity
+`τ(q,w)τ(q-2,w) = τ(q-1,w)^2 - τ(q-1,w+1)τ(q-1,w-1)` — a node's commitment from its two children
+plus the sibling check one level down. `(TOE)` is then literally an induction on depth, and the
+whole census over `2^{h-2}` sections is off the table.
+
+What the induction runs into is not a hard case but **a structural wall, and the wall is `𝔽₂`**
+(L11): the residue field has one unit, so at every valuation tie the leading digits of `τ(q-1,w)^2`
+and `τ(q-1,w+1)τ(q-1,w-1)` cancel *identically*. `300/300` ties, no exceptions. The tropicalisation
+of the Merkle recursion is never faithful — there is no genericity anywhere in this problem.
+
+One digit deeper the law is exact and it is the octave again (L12): `v(A^2-BC)-2v(A) =
+\min(2t_α, t_β, t_γ)` on unit depths — **squaring doubles, multiplication takes the min**. That
+gives a free one-bit certificate (an odd `\min(t_β,t_γ)` breaks the tie), and then L13 explains why
+the certificate is useless: the commitment field is a **palindrome**, so at the centre the two
+siblings are *conjugate*, `t_β = t_γ` always, and the gate fires `0` of `20` ties. At the centre the
+Merkle step is `α^2 - β\overline{β}` — **square versus norm** — so the commitment dies exactly when
+a norm is a square, i.e. (Hilbert 90) when `β/α = δ/\overline{δ}`. That is the sibling collision, in
+closed form, and it is the honest statement of what "the commitments survive to the next depth"
+requires.
+
+And L14 closes the loop with the leaves: T1 is **exactly sharp**. Off the corner the ground sits at
+`2^{a+b}-2^a < h`, strictly inside the octave gap, so every section shares it; the corner minimum is
+`v = h` exactly. The protected zone and the octave are the same set, to the digit. Inside the
+corner the ground is still parametric — it depends only on `(k,a,b)`, single-valued on all `35`
+cells to `h = 128` — but its closed form is open: `3h/2-2^a` fits `e = 1` at `k ≤ 5` and dies at
+`(6,3,4)`.
+
+*Negative banked honestly:* the refinement test that motivated this (does a level-1 tile refine with
+bounded certificates at level 2?) returned **`0` varying `4×4` elementary-divisor profiles over
+sections at `h = 16`, at every wall and window**. The Smith profile of a window is section-free; the
+section moves individual minors, not the commitment. So the induction must run on the *minor
+recursion*, not on the tiles — which is what L10 does.
+
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with
 the reason. `HANDOFF.md` (2026-08-13) predates the (O1)–(O6) scoreboard entirely and speaks a
@@ -569,9 +722,13 @@ the session that started this file.
 ## 3. Direction — where this run ended
 
 **Landed, proved:** T1 (the octave theorem), C1, L1″/L1′ (the flip ladder's leading digits,
-positions-free), T1′, L2′ (the half-circle ruler, re-derived).
-**Landed, measured:** L3 (the partial-sum law, conductor-free).
-**Closed negative:** the fold descent concedes nothing (Finding 3).
+positions-free), T1′, L2′ (the half-circle ruler, re-derived), **L10** (the Merkle step is Hirota),
+**L11** (the `𝔽₂` obstruction), **L12** (the unit-depth law), **L13** (square versus norm at the
+centre), **L14(b)** (T1 is exactly sharp).
+**Landed, measured:** L3 (the partial-sum law, conductor-free), **L14(a)** (the corner value
+depends only on `(k,a,b)`).
+**Closed negative:** the fold descent concedes nothing (Finding 3); the `4×4` Smith profile is
+section-free, so the tiling does not refine into a usable induction (Finding 15).
 **Corrected:** `THE_COMPLETE_CHAIN`'s scope (Finding 1); my own extrapolation from it (Finding 4).
 
 **The one live obligation this run created, and it is small.** T1′ closes the stratum `d = h/2`,
@@ -646,6 +803,19 @@ repository's chains evaluate it only on one class. Splitting by line type:
 ### 4.5 What this run added
 
 `(E0)` verified at source · **T1** and its corollary C1 · Finding 1 (S2 is a separate, unowned
-obligation and is *not* `(K1)`) · Finding 3 (S1a is tight; T1's off-by-one does not recur).
+obligation and is *not* `(K1)`) · Finding 3 (S1a is tight; T1's off-by-one does not recur) ·
+**Finding 15**: the Merkle/FRI framing is exact — `(TOE)` is an induction on depth through the
+discrete Toda lattice (L10) — the wall is the residue field `𝔽₂` (L11), the step one digit deeper is
+the octave again (L12), the centre is *square versus norm* (L13), and T1's octave gap is the exact
+extent of the protected zone (L14(b)).
+
+**The next target, stated precisely.** At the antipodal wall and the centre window, prove
+$$α^2 \;
+e\; β\overline{β}\qquad	ext{i.e.}\qquad β/α \;
+otin\; \ker N_{ℚ(ζ_{2h})/ℚ(ζ_{2h})^+},$$
+for the Hirota unit parts at every depth `q`. By Hilbert 90 that is `β/α ≠ δ/\overline{δ}`; by L12 it
+is implied by `\min(2t_α,t_β,t_γ)` being attained once, which palindromy blocks at the centre and
+**only** at the centre. So the whole of `(TOE)` on this family reduces to a norm-form condition at
+one window per depth.
 
 **The prize is not proved.**
