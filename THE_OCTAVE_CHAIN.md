@@ -644,6 +644,65 @@ corner values live.
 table is now a finite computation in T2's style rather than a fitted guess — and the prize names one
 conductor.
 
+### L16 — the ball tree: persistence is the **ramification filtration**, and T1 is a **tree distance** `[P]`+`[T]` (new, 2026-09-11)
+
+*Asked: does the digit machine give a tiling in which earlier commitments persist and later ones
+cannot disturb them, with room growing toward the root, palindromy pushing depth to the centre, and
+a hyperbolic/Poincaré reading over the `2`-adic ultrametric? Yes — and three of those are theorems,
+not pictures. Harness `experiments/ns1003ct_balltree.py`, 10 s, PASS.*
+
+**L16(a) — the tree is literally binary `[P]`.** The residue field of `𝔭 = (1-ζ)` is `𝔽_2`, so every
+ball of radius `𝔭^n` splits into **exactly two** balls of radius `𝔭^{n+1}`. The tree of ultrametric
+balls in `O_K` *is* the infinite binary tree; its boundary is the `2`-adic Cantor set on the circle
+at infinity of the disk. A `𝔭`-adic digit string **is** a Merkle path — the digits are bits because
+the residue field has two elements, not by analogy.
+
+**L16(b) — persistence is the ramification filtration `[P]`.** `G = \mathrm{Gal}(K/ℚ_2) =
+(ℤ/2h)^×` acts on the tree by **isometries** (`𝔭` is the unique prime over `2`, so `v` is
+Galois-stable). `σ_a` fixes the depth-`i` ball pointwise iff `v(σ_a(π)-π) ≥ i+1`, and
+$$σ_a(π)-π \;=\; ζ-ζ^a \;=\; ζ\,(1-ζ^{a-1}),\qquad v \;=\; 2^{v_2(a-1)} ,$$
+so `G_i = \{σ_a : a ≡ 1 \bmod 2^{\lceil\log_2(i+1)\rceil}\}` and **the jumps are exactly at
+`i = 2^j-1`** — `1, 3, 7, 15, 31, \dots`, the octaves. Verified on every automorphism at
+`h = 8,…,128`.
+
+> *"Previous commitments remain while new ones cannot change them"* **is** the statement that the
+> `G_i` are a decreasing chain of normal subgroups: whatever fixes depth `i` fixes every shallower
+> depth, and no later level can undo an earlier one. The chain drops only at the octaves.
+
+Conjugation is `σ_{-1}`, of depth `v(σ_{-1}(π)-π) = 2^{v_2(-2)} = 2`: **it fixes digits `0` and `1`
+and moves everything deeper.** That is exactly why the leading digit is conjugation-blind (L11's
+`𝔽_2` obstruction) and why the information separating `β` from `\overline{β}` starts at digit `2` —
+and it is why every measured Hirota excess was even and `≥ 4`.
+
+**L16(c) — T1 is a tree distance `[P]`.** `v(1-ζ^m) = 2^{v_2(m)}` is the depth of the point `ζ^m`, so
+$$\boxed{\;v(e_j(V_d))\;=\;2^{a+b}-2^a\;=\;v\big(1-ζ^{d(j+1)}\big)-v\big(1-ζ^{d}\big).\;}$$
+The record's depth is the **distance in the ball tree** from the wall `ζ^d` to the point
+`ζ^{d(j+1)}`. Verified on `5016` off-corner cells, `0` violations. And the corner acquires a
+geometric meaning: it is exactly where `ζ^{d(j+1)} = 1` **falls onto the root** — the crystal loses
+its second point, the distance saturates, and the formula stops. T1 and its residue are one picture.
+
+**L16(d) — room grows toward the root `[T]`.** Over the local ring the Smith form of a Toeplitz
+window has `d_1 \mid d_2 \mid \cdots`, i.e. `d_1 ≤ d_2 ≤ \cdots`: each level **refines** the
+previous and never undoes it, and `D_q = Σ_{i≤q}d_i` is convex increasing. Measured
+`D_q = (0,0,0,h/2,h)` on the `4×4` window, so **by depth four the commitment already carries `h`
+bits against the `h-2` bits of a section — the balls fit.**
+
+**L16(e) — but the room is in the wrong coordinate `[T]`.** The Smith profile is **section-free**
+(`1` distinct profile over `12` sections at each wall here; `0` varying `4×4` profiles over every
+wall and window at `h = 16`, Finding 15). The tiling has room for every section and the invariant
+that tiles it cannot see them. What does see them is the **unit depth** `t(U) = v(U/𝔭^{v(U)}-1)` of
+L12: at `h = 8`, `q = 1` the valuation takes **one** value over sections while `t` takes **four**.
+The section lives *below* the valuation, in the digits the profile discards — so the induction must
+be carried on the unit depth, not on the Smith profile. That is the sharp form of Finding 15's
+negative, and it says which coordinate the tiling argument has to use.
+
+**L16(f) — palindromy centres the deep commitments `[T]`.** Conjugation is an isometry, so the
+valuation field is palindromic, `v(τ(q,N-w)) = v(τ(q,w))`, and the deepest value is attained on a
+palindromic set — **at the centre itself for odd `q`** (verified `q = 1, 3` at `h = 8, 16`). The
+reading the picture wants is exact, and it carries its own warning: at the `(TOE)`-failure row of
+L15 the centre is the node of **infinite** depth. The deepest commitment the palindrome can place at
+the centre is the zero, and that is precisely the collision L13 predicted.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -913,6 +972,28 @@ digit, so the corner table is a finite computation rather than a mystery. That i
 L14's table also **confirms §114's off-diagonal corner law on all `21` cells in its regime** and
 **contradicts its diagonal clause on `5` of `8`** — flagged for reconciliation in §1's T2, not
 retracted, since §114 reports testing one conductor further than this scan reaches.
+
+**2026-09-11 · Finding 18 — the tiling picture is literal, and it names the coordinate `[P]`+`[T]`.**
+§1's L16, answering the ball-tiling / Poincaré-disk reading. Three of its parts are theorems. The
+ball tree of `O_K` **is** the infinite binary tree, because the residue field is `𝔽_2` — digits are
+Merkle bits with no analogy in between. "Earlier commitments persist, later ones cannot disturb
+them" **is** the ramification filtration: `G_i = \{σ_a : a ≡ 1 \bmod 2^{\lceil\log_2(i+1)\rceil}\}`
+from the one-line computation `σ_a(π)-π = ζ(1-ζ^{a-1})`, a decreasing chain of normal subgroups
+whose jumps sit exactly at the octaves `1,3,7,15,\dots`. And T1 becomes geometry:
+`v(e_j(V_d)) = v(1-ζ^{d(j+1)}) - v(1-ζ^d)` is a **tree distance**, with the corner exactly the
+locus where the far point falls onto the root.
+
+The stabilizer reading also explains the run's earlier measurements. Conjugation `σ_{-1}` has depth
+`2`: it fixes digits `0` and `1` and moves everything below. So the leading digit is
+conjugation-blind — that *is* L11's `𝔽_2` obstruction — the valuation field is palindromic (L13),
+and every Hirota excess is even and `≥ 4`, as measured.
+
+**And the picture's own answer to "can the root fit all the balls".** Yes: `D_4 = h` against the
+`h-2` bits of a section, and `D_q` is convex increasing, so room grows toward the root. But the
+Smith profile that measures that room is **section-free** — the balls fit and the tiling invariant
+cannot tell them apart. The coordinate that can is the **unit depth** of L12, which at `h = 8`,
+`q = 1` takes four values where the valuation takes one. So the tiling induction is real, and it has
+to be run below the valuation. That is the most useful thing this reading produced.
 
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with
