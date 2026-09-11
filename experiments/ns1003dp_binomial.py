@@ -40,6 +40,13 @@ TESTS
   B4  N_i(F) is the Walsh coefficient of S |-> binom(sigma(S), i)
   B5  the generating function prod_c (1 + eps_c x y^c) reproduces N_i without enumerating subsets
   B6  the corner is exactly "N_i even for every i < h"
+  B7  if some N_i with i < h is odd then v = min { i : N_i odd } -- a PROOF, not a measurement
+
+THE SUB-OCTAVE CASE IS PROVED.  Let i_0 = min { i < h : N_i odd }.  Every term with i < i_0 has N_i
+even, so h v_2(N_i) + i >= h + i > i_0; every term with i > i_0 has h v_2(N_i) + i >= i > i_0.  So the
+minimum is attained UNIQUELY at i_0 and v(e_j(T)) = i_0.  No tie is possible and nothing is measured.
+Above the octave, where every N_i with i < h is even, that argument stops and only (U) -- the minimum
+being attained once -- is left, which is measured and not proved.
 """
 import random, sys
 from math import comb
@@ -198,6 +205,25 @@ for k in (3, 4):
                         w += ((-1) ** len(set(S) & F)) * comb(sum(S), i)
                     n4 += 1
                     if w != NA[i]: fails.append("B4 %d %d %d %d" % (k, d, j, i))
+# ---------------------------------------------------------------- B7 the sub-octave case, PROVED
+n7 = 0
+for k in (3, 4):
+    h = 1 << k
+    for d in range(1, h):
+        V = [c for c in range(h) if c not in (0, d)]; m = len(V)
+        for trial in range(2):
+            F = set(c for c in V if random.randint(0, 1)) if trial else set()
+            E = section(V, F, h); A, SMAX = slicepoly(V, F)
+            for j in range(m + 1):
+                N = Ncoeffs(A[j], SMAX)
+                odd = [i for i in range(min(h, len(N))) if N[i] % 2]
+                if not odd: continue
+                n7 += 1
+                if valof(E[j], h) != min(odd): fails.append("B7 %d %d %d" % (k, d, j))
+print("B7  if some N_i with i < h is ODD then v(e_j(T)) = min { i : N_i odd } -- PROVED, since")
+print("    every earlier term carries a factor 2 (v >= h + i) and every later one sits deeper :")
+print("    %d cells : %s" % (n7, "PASS" if not any(f.startswith("B7") for f in fails) else "FAIL"))
+
 print("B4  N_i(F) is the Walsh coefficient of S -> binom(sigma(S), i) on the j-slice : %d : %s"
       % (n4, "PASS" if not any(f.startswith("B4") for f in fails) else "FAIL"))
 print("B5  prod_c (1 + eps_c x y^c) gives every N_i without enumerating subsets : %d : %s"

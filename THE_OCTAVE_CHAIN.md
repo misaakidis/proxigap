@@ -2805,6 +2805,21 @@ class `c∈V`; `F = \{c : ε_c = -1\}`. Put `a = v_2(d)`, `b = v_2(j+1)`, `η = 
 | **15** | one node = one distance: merging leaves `c_1,c_2` gives `(0,2^{v_2(c_1-c_2)},0)`, sign-free | `v(1\pm ζ^t)=2^{v_2(t)}`, `0<\|t\|<h` |
 | **16** | merge rule = **ultrametric minimum + parity count**: a tied minimum of multiplicity `c` survives iff `c` is odd | every unit is `1` mod `\mathfrak p` |
 | **17** | a node is exactly `h` **bits**; the merge is carry-free convolution in `\mathbb F_2[t]/(t^h)`; valuation = lowest set bit | `R/2 = \mathbb F_2[t]/(t^h)` as a ring |
+| **18** | `e_j(T) = \sum_i(-1)^iN_i\mathfrak p^i` with `N_i = \sum_{|S|=j}\varepsilon_S\binom{\sigma(S)}{i}\in\mathbb Z`, and `v = \min_i(h\,v_2(N_i)+i)` | `ζ = 1-\mathfrak p`, so `ζ^e = \sum_i\binom ei(-\mathfrak p)^i` |
+| **19** | if some `N_i` with `i<h` is **odd** then `v(e_j(T)) = \min\{i:N_i\text{ odd}\}`, **proved** | terms `i<i_0` have `v\ge h+i>i_0`; terms `i>i_0` have `v\ge i>i_0` |
+| **20** | `N_0 = K_j(|F|;m)`, a Krawtchouk polynomial | `\sum_{|S|=j}\varepsilon_S = [z^j](1-z)^f(1+z)^{m-f}` |
+
+**`(K1)`, in one line.** Line 18 makes the valuation an explicit integer question and line 19 settles
+it below the octave *with a proof*: the first odd `N_i` wins outright, because everything before it
+carries a factor `2` and everything after it sits deeper. Above the octave the same expression is
+governed by
+
+$$\textbf{(U)}\qquad \text{the minimum in }\min_i\bigl(h\,v_2(N_i)+i\bigr)\text{ is attained once,}$$
+
+which gives `v<\infty` and hence `e_j(T)\ne0` **for every family at once**. `[M]` `(U)` is measured on
+`1146` cells with zero ties and is **not proved**; a tie needs two indices exactly `hs` apart whose
+`v_2` differ by exactly `s`, and such a tie can resolve either way. `[X]` A Lloyd-style deduction
+from line 20 was claimed and is **retracted** — see the Krawtchouk section.
 
 **The tower, in one sentence.** Lines 15–17 make the whole thing one recursion: a node is `h` bits,
 the merge is a carry-free convolution, the valuation is the lowest set bit, and build = verify are the
