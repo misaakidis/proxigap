@@ -2107,54 +2107,59 @@ one window per depth.
 
 **The prize is not proved.**
 
-### THE KRAWTCHOUK CONSTRAINT — a gap forces the flip weight, for **any** leaf set `[P]`+`[T]` (new, 2026-09-11)
+### THE KRAWTCHOUK IDENTITY — and `[X]` the retraction of what I deduced from it `[P]`+`[T]`+`[X]` (new, 2026-09-11)
 
-Harness `experiments/ns1003dq_krawtchouk.py` (4 s), KR1–KR5 PASS. This is the first result of the run
-that never mentions the wall, the conductor, or the exponents.
+Harness `experiments/ns1003dq_krawtchouk.py` (3 s), KR1–KR7 PASS. **This section contains a
+retraction of a claim made one commit earlier in this same run.**
 
-The binomial form's **first** coefficient does not see the exponents at all:
+#### The identity, which is correct
 
-$$N_0 \;=\; \sum_{|S|=j}\varepsilon_S \;=\; [z^j]\,(1-z)^{f}(1+z)^{m-f} \;=\; K_j(f;m),
-\qquad f = |F|,$$
+The binomial form's first coefficient does not see the exponents at all:
 
-the **Krawtchouk polynomial** (KR1, exhaustive to `m = 12`). So for any leaf set of size `m`, any
-layer and any section,
+$$N_0 \;=\; \sum_{|S|=j}\varepsilon_S \;=\; [z^j]\,(1-z)^{f}(1+z)^{m-f} \;=\; K_j(f;m),\qquad f=|F|,$$
 
-$$\textbf{(KR)}\qquad K_j(|F|;m)\ne 0 \;\Longrightarrow\; e_j(T)\ne 0 .$$
-
-**A gap forces `|F|` to be an integer root of `K_j`** — the object in **Lloyd's theorem** for perfect
-codes. Two root families exist and **both are proved**, by palindromy of `P(z)=(1-z)^f(1+z)^{m-f}`,
-whose reciprocal is `z^mP(1/z) = (-1)^fP(z)`:
+the **Krawtchouk polynomial** (KR1, exhaustive to `m=12`). Two families of its integer roots are
+provable by palindromy of `P(z)=(1-z)^f(1+z)^{m-f}`, whose reciprocal is `z^mP(1/z) = (-1)^fP(z)`:
 
 | | | proof |
 |---|---|---|
 | `j` **odd** | `f = m/2` is a root | `K_j(m-x;m) = (-1)^jK_j(x;m)`, so `K_j(m/2) = -K_j(m/2)` |
 | `f` **odd** | `j = m/2` is a root | `P` is **anti**-palindromic, `P_j = -P_{m-j}`, so `P_{m/2}=0` |
 
-`[T]` **And for `m = 2^k-2` with `k \le 8` there are no other integer roots** (KR3, every root
-enumerated). Hence, for the leaf sets this campaign cares about:
+`[T]` For `m = 2^k-2`, `k\le8`, there are no other integer roots (KR3, every root enumerated).
 
-- **every even layer is free** — `K_j` has no integer root at all — for *every* leaf set and section
-  (KR5, `43\,428` cells; an independent second proof of the Lucas row);
-- a gap at an odd layer `j\ne m/2` forces **`|F| = m/2` exactly**;
-- a gap at the middle layer `j = m/2` forces **`|F|` odd**.
+#### `[X]` The deduction was false, and is withdrawn
 
-**`(K1)` is reduced to one weight class, for every family at once.**
+I concluded from this that `K_j(|F|;m)\ne0 \Rightarrow e_j(T)\ne0`, a Lloyd-style constraint forcing
+any gap to sit at `|F| = m/2`. **That is wrong.** The representation `\sum_i N_i\mathfrak p^i` is
+**not unique** — `\mathfrak p^h` is an associate of `2` — so `e_j = 0` does *not* force `N_0 = 0`. It
+forces only `N_0 \equiv 0 \pmod 2`, and since the signs vanish mod `2`,
+`K_j(f;m)\equiv\binom mj\pmod 2` **independently of `f`** — which is Lucas, and nothing more.
 
-#### The next moment pins more
+KR6 shows the failure directly at `h=16`: **`41` of `78` cells have `K_j\ne0` together with
+`v(e_j)>0`**, and the minimum in `(V)` sits away from `i=0` in `42` of them. So the premise never
+controlled the conclusion.
 
-`N_1 = \sum_S\varepsilon_S\sigma(S)` also has a closed form (KR4): splitting by which leaf is present,
+#### What survives is the better statement
 
-$$N_1 \;=\; B\,K_{j-1}(f;m-1)\;-\;A\,K_{j-1}(f-1;m-1),\qquad
- A=\sum_{c\in F}c,\ \ B=\sum_{c\notin F}c,$$
+The step would have needed the minimum in `(V)` to be attained **uniquely** — and a unique minimum
+already gives `v<\infty` on its own, so the Krawtchouk refinement is subsumed. Therefore `(K1)` on
+**any** family is exactly:
 
-so a gap pins the flip set's **exponent sum** as well as its size. Each further `N_i = 0` pins one
-more moment of `F`, and there are far more equations than `F` has degrees of freedom — which is why
-gaps are hard to build. **That last sentence is a heuristic, not a proof**, and is recorded as such.
+$$\textbf{(U)}\qquad \text{the minimum in } v(e_j(T)) = \min_i\bigl(h\,v_2(N_i)+i\bigr)
+ \text{ is attained ONCE.}$$
 
-**Fence.** KR1, KR2, KR4, KR5 are proved and verified; KR3 (no other integer roots for
-`m = 2^k-2`, `k\le8`) is `[T]` measured. (KR) does not close `(K1)` — it reduces it to the weight
-class `|F| = m/2` (odd `|F|` at the middle layer), which is still exponentially large.
+KR7: `548` cells, `0` ties; `ns1003dp_binomial.py` B2: `598` cells, `0` ties. A unique minimum gives
+`v<\infty`, hence `e_j(T)\ne0`. **That is the whole of `(K1)`, for every family at once, in one
+line** — and it is `[M]` measured, not proved.
+
+And what *is* provable from `N_0` is exactly the Lucas row: at an even layer `N_0` is **odd**, every
+other term of `(V)` has `v\ge1`, so the minimum is uniquely at `i=0` and `v(e_j(T))=0` (KR5). That
+argument is valid; the one I withdrew was not.
+
+**Fence.** KR1, KR2, KR4, KR5, KR6, KR7 verified; KR3 is `[T]`. `[X]` the Lloyd-style deduction is
+retracted in full. `(U)` is measured on `1146` cells across two harnesses with zero ties and is
+**not proved**.
 
 **The prize is not proved.**
 
