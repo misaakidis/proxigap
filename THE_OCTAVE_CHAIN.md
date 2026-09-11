@@ -611,10 +611,38 @@ $$v\big(e_j(V_{h/2})\big)\;=\;v(T_j)\;=\;h .$$
 Verified: C1–C5 at `h = 8,…,128`; C6 on `4424` (section, layer) pairs, sections exhaustive at
 `h = 8` and sampled to `h = 64`.
 
-**What is left of the corner.** T2 closes `b = 2`. Everywhere else in the corner L14's table gives
-`v(\text{ground}) > h`, so the `t = 1` flip term (`v ≥ h+1`) can tie with it and the argument does
-not run. The next stratum is `b = 3` — and the tool now exists: the functional equation gives every
-`φ_t` digit by digit, so the corner table's closed form is a finite computation in the same style.
+**What is left of the corner, and it is small `[T]`+`[D]`.** T2 closes `b = 2`. §114 separately
+closes `a = 2` outright — *"for `v_2(d) = 2` the ground dominates every flip and **every section has
+`v(e_j(T)) = 3h/2 − 4` exactly**"* — and L14's table confirms that value on all five `a = 2` cells
+to `h = 128`. So on the wall-pair family:
+
+> **The residual open corner is exactly `a ≥ 3` **and** `b ≥ 3` (with `a+b > k`).**
+
+At the prize's conductor `256` (`k = 7`) that is **13 cells**, a finite list.
+
+**Cross-check against §114's guessed law `[T]`.** §114 conjectures
+`v(e_j(V_d)) = h + 2^b + 2^{\min(a,b)} − 6` for `a ≠ b`, `\min ≥ 3`, *"with the diagonal `a = b` one
+`2^a − 2` deeper"*. L14's table **agrees with the off-diagonal law on all `21` cells in its regime**
+— an independent confirmation of a banked `[M]` — and **disagrees on `5` of the `8` diagonal cells**:
+
+| `(k,a,b)` | measured | §114 diagonal clause |
+|---|---|---|
+| `(4,3,3)` | `24` | `32` |
+| `(5,3,3)` | `40` | `48` |
+| `(5,4,4)` | `64` | `72` |
+| `(6,5,5)` | `154` | `152` |
+| `(7,6,6)` | `314` | `312` |
+
+Four of the five are `a = b = k−1`, the edge of the family. This is flagged for **reconciliation,
+not retraction**: this scan reaches `h = 128` while §114 reports testing to conductor `512`, and
+*"one `2^a − 2` deeper"* admits more than one reading (relative to the off-diagonal formula at
+`(a,a)`, or to the neighbouring cell `(a+1,a)` — the two readings coincide on exactly the three
+cells that agree). Whoever picks this up should settle it first; the diagonal is where the deepest
+corner values live.
+
+**The tool for the rest.** The functional equation gives every `φ_t` digit by digit, so the corner
+table is now a finite computation in T2's style rather than a fitted guess — and the prize names one
+conductor.
 
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
@@ -874,9 +902,17 @@ With the ground pinned at depth `h`, L1′ pushes the first-order flip term to `
 `(-2)^t` pushes the rest to `2h`, so `v(e_j(T)) = h` for *every* section. That is `(K1)` on the whole
 corner stratum `b = 2`, unconditional, at every conductor — and T1′ becomes unconditional with it.
 
-The residual corner is `b ≥ 3`, where the ground is deeper than `h` and can tie with the flip term.
-But the functional equation computes `φ_t` digit by digit, so L14's corner table is now a finite
-computation rather than a mystery — that is the natural next target.
+The residual corner is `a ≥ 3` **and** `b ≥ 3` — §114 closes `a = 2` (every section at
+`3h/2 − 4`), T2 closes `b = 2`, and at the prize conductor that leaves **13 cells**. Measured there
+(`b = 3`, walls `h/2` and `h/4`, `h = 16…64`): `v(e_j(T))` sits in a narrow band around the ground
+(`[\text{ground}−4, \text{ground}+7]`) and **nothing vanishes** in `32\,988` section-layer samples,
+sections exhaustive at `h = 16`. The ground is deeper than `h+1` there, so T2's argument does not
+run — the flip term and the ground compete — but the functional equation computes `φ_t` digit by
+digit, so the corner table is a finite computation rather than a mystery. That is the next target.
+
+L14's table also **confirms §114's off-diagonal corner law on all `21` cells in its regime** and
+**contradicts its diagonal clause on `5` of `8`** — flagged for reconciliation in §1's T2, not
+retracted, since §114 reports testing one conductor further than this scan reaches.
 
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with

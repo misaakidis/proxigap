@@ -62,6 +62,17 @@ sits at h.  Here it is.
 
             v(e_j(V_{h/2})) = v(T_j) = h        for every j with j+1 = 4 (mod 8).
 
+(C7) CROSS-CHECK AGAINST SECTION 114.  That section carries a GUESSED corner law,
+     v(e_j(V_d)) = h + 2^b + 2^{min(a,b)} - 6 for a != b and min(a,b) >= 3, "with the diagonal
+     a = b one 2^a - 2 deeper".  The measured table of L14 agrees with the OFF-DIAGONAL law on all
+     21 cells in its regime, and disagrees on 5 of the 8 diagonal cells -- that clause needs
+     reconciliation (this scan reaches h = 128; section 114 reports testing to conductor 512, and
+     the phrase "one 2^a - 2 deeper" admits more than one reading).  Section 114 separately closes
+     a = 2 outright (every section has v = 3h/2 - 4), and T2 here closes b = 2.  So on the wall-pair
+     family the residual open corner is exactly
+
+                    a >= 3   AND   b >= 3   (with a + b > k).
+
 (C6) THE THEOREM.  For every h = 2^k >= 8, every j with j+1 = 4 (mod 8), and EVERY section T of
      the wall pair V_{h/2}:      v(e_j(T)) = h,   in particular   e_j(T) != 0.
      This is (K1) on the whole corner stratum b = 2, unconditionally, and it makes T1' -- which was
@@ -192,7 +203,42 @@ for k in (3, 4, 5, 6):
           % (h, len(secs), len(js), bad))
 print("C6  total (section, layer) pairs checked : %d" % tot)
 
+# ---- C7 : cross-check the corner table against NS1003 section 114's guessed law ---------------
+# 114:  v(e_j(V_d)) = h + 2^b + 2^{min(a,b)} - 6   for a != b, min(a,b) >= 3,
+#       with the diagonal a = b one (2^a - 2) deeper.  Measured table from L14 (this run).
+TABLE = {(3,2,2):8, (4,2,3):20, (4,3,2):16, (4,3,3):24,
+         (5,2,4):44, (5,3,3):40, (5,3,4):50, (5,4,2):32, (5,4,3):42, (5,4,4):64,
+         (6,2,5):92, (6,3,4):82, (6,3,5):98, (6,4,3):74, (6,4,4):104, (6,4,5):106,
+         (6,5,2):64, (6,5,3):74, (6,5,4):90, (6,5,5):154,
+         (7,2,6):188, (7,3,5):162, (7,3,6):194, (7,4,4):168, (7,4,5):170, (7,4,6):202,
+         (7,5,3):138, (7,5,4):154, (7,5,5):216, (7,5,6):218,
+         (7,6,2):128, (7,6,3):138, (7,6,4):154, (7,6,5):186, (7,6,6):314}
+agree = []; differ = []; outside = []
+for (k, a, b), v in sorted(TABLE.items()):
+    h = 1 << k
+    if min(a, b) < 3:
+        outside.append((k, a, b, v)); continue
+    law = h + (1 << b) + (1 << min(a, b)) - 6
+    if a == b: law += (1 << a) - 2
+    (agree if law == v else differ).append((k, a, b, v, law))
+print()
+print("C7  section 114's corner law vs the measured table")
+print("      inside its regime (min(a,b) >= 3) : %d agree, %d differ" % (len(agree), len(differ)))
+for (k, a, b, v, law) in differ:
+    print("        k=%d a=%d b=%d : measured %d, law %d   (%s)"
+          % (k, a, b, v, law, "a = b = k-1 edge" if a == b == k - 1 else
+             ("a = b, small k" if a == b else "off-diagonal")))
+print("      outside its regime (min(a,b) = 2) : %d cells -- a = 2 is section 114's OWN closed case"
+      " (3h/2 - 4), b = 2 is T2 above (v = h)" % len(outside))
+for (k, a, b, v) in outside:
+    h = 1 << k
+    tag = "3h/2 - 4 = %d  OK" % (3 * h // 2 - 4) if a == 2 and v == 3 * h // 2 - 4 else (
+          "h = %d  OK (T2)" % h if b == 2 and v == h else "*** unexplained ***")
+    print("        k=%d a=%d b=%d : v = %-4d  %s" % (k, a, b, v, tag))
+    if "unexplained" in tag: fails.append("C7 unexplained corner cell (%d,%d,%d)" % (k, a, b))
+print("      => the residual open corner is a >= 3 AND b >= 3 (with a + b > k)")
+
 print()
 print("FAIL: %s" % fails[:6] if fails else
-      "PASS  (C1 C2 C3 C4 C5 C6)  --  (K1) holds on the corner stratum b = 2, every section")
+      "PASS  (C1 C2 C3 C4 C5 C6 C7)  --  (K1) holds on the corner stratum b = 2, every section")
 print("The prize is not proved.")
