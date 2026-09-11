@@ -793,6 +793,69 @@ Three things about this object are worth stating plainly.
   by L16(h) the combine is **not** a bounded-state automaton, so the missing paths cannot be derived
   uniformly: they have to be built one stratum at a time, at the prize's single conductor.
 
+### L18 — a crystalline tree, and a crystalline path that opens one leaf `[P]`+`[T]` (new, 2026-09-11)
+
+*Asked: build it and open a leaf. Harness `experiments/ns1003cv_crystalline_path.py`, PASS.*
+
+`CRYSTALLINE.md` §1 fixes the four operations: **commit** = the folded record of the word down the
+tower; **open** = the trace = the digits = sibling data along a path, *one digit index = one path*;
+**verify** = unit division per merge, deterministic, no sampling, build and verify being the two
+evaluation orders of one recursion; **bind** = a fake opening forces a silent nontrivial branch.
+So the tree *is* the fold and the hash *is* a unit division. Over `R = ℤ[ζ_{2h}]` with `ζ^h = -1`,
+on the smooth domain `μ_{2h}`, the two siblings of a point are `x` and `-x = ζ^hx`, and
+$$f'(x^2)=\frac{f(x)+f(-x)}{2}\quad(\textbf{the unit division}),\qquad
+  g'(x^2)=\frac{f(x)-f(-x)}{2x}\quad(\text{the witness}),$$
+so `f'` is the even part and `g'` the odd part — the merge is exact for a genuine word. On the
+**coefficient** side this same fold is NS1002 §27's fold lemma `[X^{2j}]F = [X^j](GH_e)`: the
+crystalline tree and the campaign's fold tower are one object seen from the two sides.
+
+```
+CRYSTALLINE TREE      R = Z[zeta_32],  domain mu_32,  word = P(x), deg P < 32
+   level 0 :  32 nodes     <- leaves (the word on the domain)
+   level 1 :  16 nodes     merge = (f(x) + f(-x))/2,  witness = (f(x) - f(-x))/(2x)
+   ...
+   level 5 :   1 node      <- ROOT  = 6 z^0
+
+CRYSTALLINE PATH for the leaf x = zeta^5      (5 siblings, 5 unit divisions)
+   leaf value f(zeta^5) = 13 z^0 + -1 z^1 + -3 z^3 + 2 z^4 + 8 ...
+      level 0  sibling index 21   numerator 26 z^0 + 4 z^4 + 28 z^6 + -10 z...
+               divide by 2 : OK   parent = 13 z^0 + 2 z^4 + 14 z^6 + -5 z^...
+      level 1  sibling index 13   numerator 26 z^0 + 4 z^4 + -10 z^8 + 4 z^12
+               divide by 2 : OK   parent = 13 z^0 + 2 z^4 + -5 z^8 + 2 z^12
+      level 2  sibling index 1    numerator 26 z^0 + -10 z^8
+               divide by 2 : OK   parent = 13 z^0 + -5 z^8
+      level 3  sibling index 3    numerator 26 z^0
+               divide by 2 : OK   parent = 13 z^0
+      level 4  sibling index 0    numerator 12 z^0
+               divide by 2 : OK   parent = 6 z^0
+   ROOT  recomputed == committed : VERIFIED
+```
+
+**Binding is arithmetic `[P]`+`[T]`.** Dividing by `2` is legal only when every coefficient is even
+(`R` is `ℤ`-free on the power basis), i.e. only when `v ≥ h`. Tamper the leaf by `δ`: the level-`1`
+numerator moves by `δ`, the perturbation halves at each merge, and with
+`\mathrm{ht}(δ) = \max\{t : 2^t \mid δ\}` **the division fails at level `\mathrm{ht}(δ)+1`** —
+measured exactly, `0→1, 1→2, 2→3, 3→4, 4→5`. The divisions catch every `\mathrm{ht} ≤ k`, and the
+root equality catches the rest because the fold is an injective `ℤ`-linear map. **Binding at this
+layer is total and information-theoretic**, with no hash assumption — `CRYSTALLINE.md` §2(3) borne
+out. `40/40` honest paths verify, `40/40` tampers rejected.
+
+**Digit accounting.** `v(2) = h`, so each merge consumes exactly `h` digits of `𝔭`-adic precision and
+a path of `k+1` merges consumes `(k+1)h` — `80` digits at `h = 16`. *One digit index = one path* is
+literal: the path is the list of digits the divisions eat.
+
+**Consistency is recomputed, not tested `[T]`.** The fold of a codeword is a codeword of half the
+degree, so the level-`i` word is the evaluation of a polynomial of degree `< \deg P/2^i` — a
+structural invariant the verifier recomputes rather than samples. Corrupting one leaf of a rate-`1/4`
+codeword by `1` makes the level-`1` unit division **refuse**: no sampling, no challenge, no soundness
+error, the merge is simply not legal.
+
+**Where the safety theorem enters, and it is not proved here.** Everything above is the *verify*
+direction, which is pure arithmetic. The *decode* direction on a **corrupted** word has a branch —
+the verifier must decide which sibling is wrong — and a wrong branch is silent exactly when a record
+vanishes. That is `CRYSTALLINE.md`'s "vs-zero branch", and it is what `(K1)` is for. This harness
+demonstrates the branch-free half and nothing more.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -1111,6 +1174,24 @@ This makes "open" concrete. A stratum is closed exactly when its level-`2` line 
 valuation — is pinned; `b = 2` by T2 and `a = 2` by §114. On `a ≥ 3` and `b ≥ 3` there is no path,
 and by L16(h) there is no uniform way to manufacture one, so the remaining `13` cells at conductor
 `256` have to be done one at a time.
+
+**2026-09-11 · Finding 20 — the crystalline tree, built, with one leaf opened `[P]`+`[T]`.** §1's
+L18. The tree is the fold and the hash is a unit division: siblings are `x` and `-x = ζ^hx`, the
+merge is `(f(x)+f(-x))/2`, the witness is the odd part, and on the coefficient side this is exactly
+NS1002 §27's fold lemma — the crystalline tree and the campaign's fold tower are one object from two
+sides. A path for one leaf is five siblings and five unit divisions, and it verifies against the
+root.
+
+Two things it settles concretely. **Binding is arithmetic**, not a hash assumption: a tamper of
+`2`-height `\mathrm{ht}(δ)` makes the division fail at level `\mathrm{ht}(δ)+1` — measured on the
+nose — and the root equality catches whatever the divisions do not, because the fold is injective and
+`ℤ`-linear. **Consistency is recomputed, not tested**: corrupting one leaf of a rate-`1/4` codeword
+by `1` makes the level-`1` division refuse outright, with no sampling and no soundness error.
+
+And it isolates what is *not* proved. All of that is the verify direction, which is arithmetic. The
+decode direction on a corrupted word has a branch, and a wrong branch is silent exactly when a record
+vanishes — `CRYSTALLINE.md`'s "vs-zero branch". That is the only place `(K1)` is needed, and this
+harness does not touch it.
 
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with
