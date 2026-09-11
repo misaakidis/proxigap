@@ -551,6 +551,71 @@ for essentially every parity-unbalanced `U` of size `≥ 65`. So the `S2` row lo
 candidate owners; the survivor is the O026 pencil line (§123 → `(IB′)`), which does not route
 through `(TOE)`.
 
+### T2 — THE CORNER STRATUM `b = 2` CLOSES `[P]`+`[T]` (new, 2026-09-11)
+
+*`(K1)` proved outright on a whole corner stratum, every section, every conductor. This makes T1′,
+which was conditional on exactly this ground law, **unconditional**. Harness
+`experiments/ns1003cs_corner_b2.py`, 15 s, PASS.*
+
+**The shape of the argument.** Where the ground sits at depth exactly `h`, `(K1)` closes for free.
+Expanding `ε_c = 1-2f_c`,
+$$e_j(T)\;=\;\sum_{G\subseteq F}(-2)^{|G|}\,ζ^{σ(G)}\,e_{j-|G|}(V_d\setminus G),$$
+and at a corner point (`4 \mid j+1`, so `j ≡ 3 \bmod 4`):
+- `t = 0` — the ground, `v = h` (proved below);
+- `t = 1` — `v ≥ h+1`, because mod `𝔭` the inner sum is `|F|·\binom{h-3}{j-1}` and `h-3 = 1^{k-2}01`
+  has bit `1` clear, so Lucas makes `\binom{h-3}{j-1}` **even** for `j ≡ 3 \bmod 4` (L1′);
+- `t ≥ 2` — `v ≥ 2h`, since each term carries `(-2)^t` and `v(2) = h`.
+
+So `v(e_j(T)) = h` for **every** section. What was missing was a proof that the ground sits at `h`.
+
+**The half-circle functional equation `[P]`.** Let `Φ(X) = ∏_{c<h}(1+ζ^cX)`. Shifting `c` by one
+permutes the half circle and trades the factor `(1+X)` at `c = 0` for `(1-X)` at `c = h`, because
+`ζ^h = -1`:
+$$\boxed{\;Φ(ζX)\,(1+X)\;=\;Φ(X)\,(1-X).\;}$$
+Coefficientwise `φ_t(ζ^t-1) = -φ_{t-1}(ζ^{t-1}+1)`, hence
+`φ_t = (-1)^t∏_{s≤t}(ζ^{s-1}+1)/(ζ^s-1)` and the two telescoping valuation sums differ only in the
+`s = 1` term, which contributes `v(2) = h`:
+$$v(φ_t)\;=\;h-2^{v_2(t)} .$$
+**That is L2′, proved in three lines** — it had been a measured law.
+
+**The second digit alternates `[P]`.** For odd `t`, `v(φ_t) = h-1`; let `d_t ∈ 𝔽_2` be the second
+digit of the unit `u_t = φ_t/𝔭^{h-1}`. With `π = 1-ζ` and `ζ^m = 1-mπ+\binom{m}{2}π^2-\cdots`, and
+using that every odd integer is `≡ 1 \pmod{𝔭^2}` (because `v(2) = h ≥ 2`),
+$$\frac{ζ^t+1}{π}\equiv 1+\tbinom{t}{2}π,\qquad
+  \frac{π}{ζ^{t+2}-1}\equiv 1+\tbinom{t+2}{2}π,\qquad
+  \frac{ζ^{t+1}+1}{ζ^{t+1}-1}=1+\frac{2}{λ}\equiv 1 \pmod{𝔭^2},$$
+the last because `v(2/λ) = h-2^{e} ≥ 2`. Multiplying, `r_t = φ_{t+2}/φ_t` has second digit
+`\binom{t}{2}+\binom{t+2}{2}`, which for odd `t` is the sum of the parities of `(t-1)/2` and
+`(t+1)/2` — **consecutive integers, so always `1`**. Hence `d_{t+2} = d_t+1`. And `d_1 = 0`, since
+`φ_1 = 2/π` gives `u_1 = ∏_{j\text{ odd},\,3≤j≤2h-1}(1-\binom{j}{2}π)` whose second digit is
+`\#\{\text{odd numbers in }[1,h-1]\} = h/2 ≡ 0`. Therefore
+$$d_t = 1 \iff t ≡ 3 \pmod 4 .$$
+
+**The partial-sum law `[P]`.** `T_j := Σ_{t \text{ odd} ≤ j}φ_t = 𝔭^{h-1}Σu_t` and
+`Σu_t = N + πΣd_t + O(𝔭^2)` with `N = (j+1)/2` the term count, `v(N) ≥ h ≥ 2`. So `v(T_j) = h`
+exactly when `Σ_{t\text{ odd}≤j}d_t` is odd, i.e. when `\#\{t ≡ 3 \bmod 4,\ t ≤ j\} = (j+1)/4` is
+odd — **exactly `j ≡ 3 \pmod 8`.** This is the `[M]` Finding 7 left open, now proved.
+
+**The ground at `b = 2` `[P]`.** `a = k-1` forces `d = h/2`, so `ζ^d = i` is a primitive fourth
+root. Partial fractions on `E_{V_d}(X) = Φ(X)/((1+X)(1+ζ^dX))` give
+$$e_j(V_{h/2})\;=\;i\,S_1+S_3-\frac{2S_2}{1-i},\qquad S_r=\sum_{t≡r\ (4),\ t≤j}φ_t .$$
+For `j ≡ 3 \bmod 8` each of `S_1, S_3` has `(j+1)/4` terms — an **odd** number — of exact valuation
+`h-1`, so `v(S_1) = v(S_3) = h-1`; and `iS_1+S_3 = T_j+(i-1)S_1` with
+`v((i-1)S_1) = 3h/2-1`, while `v(2S_2/(1-i)) ≥ 3h/2-2`. Both corrections are deeper than `h` once
+`h > 4`. Hence
+$$v\big(e_j(V_{h/2})\big)\;=\;v(T_j)\;=\;h .$$
+
+> **T2.** For every `h = 2^k ≥ 8`, every `j` with `j+1 ≡ 4 \pmod 8`, and **every** section `T` of
+> the wall pair `V_{h/2}`: `v(e_j(T)) = h`, so `e_j(T) ≠ 0`.
+
+Verified: C1–C5 at `h = 8,…,128`; C6 on `4424` (section, layer) pairs, sections exhaustive at
+`h = 8` and sampled to `h = 64`.
+
+**What is left of the corner.** T2 closes `b = 2`. Everywhere else in the corner L14's table gives
+`v(\text{ground}) > h`, so the `t = 1` flip term (`v ≥ h+1`) can tie with it and the argument does
+not run. The next stratum is `b = 3` — and the tool now exists: the functional equation gives every
+`φ_t` digit by digit, so the corner table's closed form is a finite computation in the same style.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -797,6 +862,22 @@ Three independent verifications: exact arithmetic in `ℤ[ζ_{2h}]`, reduction m
 provably outside the rectangle, and every family the campaign actually closed is parity-balanced,
 hence outside it too — which explains why the conjecture survived `200\,000`-odd tested minors.
 
+**2026-09-11 · Finding 17 — the corner stratum `b = 2` is closed, and L2′ is now proved `[P]`+`[T]`.**
+§1's T2. The half-circle functional equation `Φ(ζX)(1+X) = Φ(X)(1-X)` — one line, from
+`ζ^h = -1` — turns out to be the missing tool. It proves L2′ (`v(φ_t) = h-2^{v_2 t}`) in three
+lines where that had been measured; it gives the second digit of every odd-index half-circle record
+(`d_t = 1` iff `t ≡ 3 \bmod 4`, by a `\binom{t}{2}+\binom{t+2}{2}` consecutive-parity argument); and
+that in turn proves the partial-sum law `v(T_j) = h` for `j ≡ 3 \bmod 8` — **exactly the `[M]` that
+Finding 7 left as the one live obligation of this run.**
+
+With the ground pinned at depth `h`, L1′ pushes the first-order flip term to `h+1` and the factor
+`(-2)^t` pushes the rest to `2h`, so `v(e_j(T)) = h` for *every* section. That is `(K1)` on the whole
+corner stratum `b = 2`, unconditional, at every conductor — and T1′ becomes unconditional with it.
+
+The residual corner is `b ≥ 3`, where the ground is deeper than `h` and can tie with the flip term.
+But the functional equation computes `φ_t` digit by digit, so L14's corner table is now a finite
+computation rather than a mystery — that is the natural next target.
+
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with
 the reason. `HANDOFF.md` (2026-08-13) predates the (O1)–(O6) scoreboard entirely and speaks a
@@ -814,6 +895,9 @@ positions-free), T1′, L2′ (the half-circle ruler, re-derived), **L10** (the 
 centre), **L14(b)** (T1 is exactly sharp).
 **Landed, measured:** L3 (the partial-sum law, conductor-free), **L14(a)** (the corner value
 depends only on `(k,a,b)`).
+**Landed, proved, and it closes this run's one live obligation:** **T2** — the half-circle
+functional equation proves L2′, the second-digit law and the partial-sum law, and with them `(K1)`
+on the whole corner stratum `b = 2`, every section, every conductor. T1′ is now unconditional.
 **Closed negative:** the fold descent concedes nothing (Finding 3); the `4×4` Smith profile is
 section-free, so the tiling does not refine into a usable induction (Finding 15).
 **Refuted `[X]`:** `(TOE)` (Finding 16, L15) — a proved section-free family of vanishing Toeplitz
