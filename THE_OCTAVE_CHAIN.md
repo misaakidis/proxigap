@@ -856,6 +856,76 @@ the verifier must decide which sibling is wrong — and a wrong branch is silent
 vanishes. That is `CRYSTALLINE.md`'s "vs-zero branch", and it is what `(K1)` is for. This harness
 demonstrates the branch-free half and nothing more.
 
+### L19 — the vs-zero branch, built, and where `(K1)` enters `[P]`+`[T]` (new, 2026-09-11)
+
+*Asked: do the vs-zero branch with `(K1)`. Harness `experiments/ns1003cw_vs_zero.py`, 5 s, PASS.*
+
+L18 left exactly one thing untouched: the branch. `CRYSTALLINE.md` §1 — *"a fake opening forces a
+silent nontrivial branch at some node and Witt digit; binding ⟺ the vs-zero branch is empty"* — and
+`SAFETY.md` §2 gives that branch its equation, the **lift form**, revealing one address bit per point
+with `d` the new-bit vector:
+$$e_3(S)\;=\;w^{g}\big(\,C+Ψ(d)\,\big),\qquad C=\text{the middle-band wrap carry},$$
+so the fine phase is the coarse phase **plus exactly one equation**, and iterating it is the digit
+expansion of `e_3` along the tree. The **vs-zero branch at a node** is
+$$Z \;=\; \{\,d \;:\; C+Ψ(d)=0\,\}\qquad\text{— the lifts whose record vanishes,}$$
+and binding at that node is exactly `Z = ∅`.
+
+**L19(a) — the operator, and the fiber law in one line `[P]`.** Flipping the address bits on a set
+`d` sends every `3`-subset `A` with `|A∩d|` **odd** to minus itself, so exactly
+$$e_3(T_d)\;=\;e_3(T_0)-2\,Φ(d),\qquad Φ(d)=\sum_{|A|=3,\ |A\cap d| \text{ odd}} ζ^{σ(A)} .$$
+Verified exactly in `ℤ[ζ_{2h}]`, `160/160`. Put `Ψ = Φ \bmod 2` in `𝔽_2[y]/(y^h-1)` (mod `2` the
+conductor folds, `ζ^h = -1 = 1`). Then **`Ψ` is `𝔽_2`-linear**, because
+$$|A\cap(d_1\oplus d_2)| \;\equiv\; |A\cap d_1|+|A\cap d_2| \pmod 2 .$$
+That is `SAFETY.md`'s fiber law: the lifts over a coarse state are **∅ or a coset of `\ker Ψ`** —
+*one merge is unique-or-free*, and nothing else can happen at a node. Verified `336/336`.
+
+**L19(b) — the canonical form, re-derived `[P]`+`[T]`.** On a single flip at `s`,
+`Ψ(e_s) = y^s·e_2(V∖s)`: **`Ψ` is the leave-one-out pair map**. Summing gives
+`Ψ(d) = σ_3(d) + e_1d^2 + e_2d` with `σ_l(d) = d(y^l)` — `SAFETY.md` §3's canonical form, checked
+column by column, `336/336`.
+
+**L19(c) — the branch resolves in two digits, and the second digit is the wall pair `[T]`.**
+
+| digit | test | outcome |
+|---|---|---|
+| `0` | `F = e_3 \bmod 2` | `F ≠ 0` ⟹ `e_3(T_d) = e_3(T_0)-2Φ(d)` is `≡ 0 \bmod 2` for **no** `d`, so the branch is **empty with no linear algebra at all** |
+| `1` | `C = (e_3(T_0)/2) \bmod 2`, branch `= \{d : Ψ(d)=C\}` | empty iff `C ∉ \operatorname{im}Ψ`, else a coset of `\ker Ψ` |
+
+Exhaustively over all `2^8` folds at `h = 8`, **`F = 0` holds for exactly four** —
+`[0,1,2,4,5,6]`, `[0,1,3,4,5,7]`, `[0,2,3,4,6,7]`, `[1,2,3,5,6,7]` — **precisely the antipodal wall
+pairs `ℤ/h∖\{c,c+h/2\}`**, the family T1 and T2 are about. (At `h = 16` the smallest are
+`[1,3,5,9,11,13]` and `[0,2,6,8,10,14]`: the same family decimated by `2`.) On those, `\operatorname{rank}Ψ = 3`
+of `m = 6`, `\dim\ker Ψ = 3`, and `C ∉ \operatorname{im}Ψ` — **branch empty at digit 1**, with the
+measured count `|\{T : e_3(T) ≡ 0 \bmod 4\}| = 0` agreeing.
+
+> **So the digit-`0` certificate kills every node except the antipodal wall pairs, and digit `1`
+> kills those.** That is `CRYSTALLINE.md`'s **two-digit protocol**, reproduced from scratch: mod `2`
+> for the generic node, mod `4` for the wall pair.
+
+**L19(d) — the augmentation certificate, all conductors `[P]`+`[T]`.** With `ε` the coefficient sum
+mod `2`, `ε(σ_l(d)) = ε(d)` and `ε(d^2) = ε(d)`, so
+$$ε\big(Ψ(d)\big)\;=\;ε(d)\,\big(1+ε(e_1)+ε(e_2)\big),$$
+and when `ε(e_1)+ε(e_2) = 1` the augmentation **annihilates the whole image** — then `ε(F) = 1`
+proves the branch empty in one line. `SAFETY.md` §5's first certificate, verified `320/320`.
+
+**L19(e) — where `(K1)` enters `[P]`.** The exact branch `\{T : e_3(T) = 0\}` over `ℤ` is empty by
+**ℤ-safety(3)** — O026 §79, *proved*: no pair-free `T ⊂ ℤ/2h` with `|T| ≥ 3` has `e_3(T) = 0`. That
+is `(K1)` at rung `3`, and **it is the entire content of binding at this node**. Verified here on
+every section of every fold in the table.
+
+**L19(f) — the digit budget `[P]`+`[T]`.** A protocol carries finitely many digits, so what it needs
+is the branch empty **mod `2^k`**. The coefficients of `e_3` are bounded by `\binom{m}{3}`, and the
+only multiple of `2^k` in `[-B,B]` is `0` once `2^k > B`, so a mod-`2^k` zero **is** an exact zero for
+$$k \;\ge\; \big\lceil \log_2(\tbinom{m}{3}+1)\big\rceil \;\;(\le 3\log_2 h),$$
+which is O026 §81(c). Measured: `|Z_k|` collapses at `k = 1` on a generic fold and at `k = 2` on a
+wall pair — both far inside the bound `k^* = 5`. **So the proved theorem binds the protocol
+unconditionally once the record is carried that far**, and the mod-`4` statement `CRYSTALLINE.md`
+flags as open above `h = 32` is an *optimisation*, not a dependency.
+
+**What is still open.** All of the above is rung `3`. Binding for the full protocol needs the branch
+empty at every rung the tower touches — `(K1)` at every interior `j`, proved for
+`j ∈ \{1,2,3,m-2,m-1\}` and open in between. This closes rung `3` and nothing more.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -1192,6 +1262,27 @@ And it isolates what is *not* proved. All of that is the verify direction, which
 decode direction on a corrupted word has a branch, and a wrong branch is silent exactly when a record
 vanishes — `CRYSTALLINE.md`'s "vs-zero branch". That is the only place `(K1)` is needed, and this
 harness does not touch it.
+
+**2026-09-11 · Finding 21 — the vs-zero branch, built, and it is empty at rung 3 `[P]`+`[T]`.**
+§1's L19. The branch has an equation — `SAFETY.md` §2's lift form `e_3(S) = w^g(C+Ψ(d))` — and the
+whole of it is reconstructible from one observation: flipping the address bits on `d` negates exactly
+the `3`-subsets with odd overlap, so `e_3(T_d) = e_3(T_0) - 2Φ(d)`. Mod `2` that makes `Ψ` `𝔽_2`-linear
+in one line (`|A∩(d_1⊕d_2)| ≡ |A∩d_1|+|A∩d_2|`), which is the fiber law — *one merge is
+unique-or-free* — and on a single flip `Ψ(e_s) = y^se_2(V∖s)`, the leave-one-out pair map, whose sum
+is `SAFETY.md` §3's `σ_3(d)+e_1d^2+e_2d`.
+
+The best part is measured, not designed: exhaustively over all `2^8` folds at `h = 8`, the digit-`0`
+certificate `F ≠ 0` kills the branch at **every** node except **exactly four** — the antipodal wall
+pairs `ℤ/h∖\{c,c+h/2\}`, which is *precisely the family T1 and T2 are about*. On those,
+`C ∉ \operatorname{im}Ψ` and digit `1` finishes it. That is `CRYSTALLINE.md`'s two-digit protocol
+falling out of the arithmetic: mod `2` for the generic node, mod `4` for the wall pair.
+
+`(K1)` enters at exactly one place — the exact branch `\{T : e_3(T) = 0\}` is empty by ℤ-safety(3)
+(O026 §79, proved) — and that is the entire content of binding at a node. And the digit budget makes
+it unconditional for a finite protocol: coefficients bounded by `\binom{m}{3}` mean a mod-`2^k` zero
+is an exact zero for `k ≥ \lceil\log_2(\binom{m}{3}+1)\rceil ≤ 3\log_2h`, so the mod-`4` statement
+`CRYSTALLINE.md` flags as open above `h = 32` is an optimisation, not a dependency. Rung `3` only;
+the other interior rungs are still open.
 
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with
