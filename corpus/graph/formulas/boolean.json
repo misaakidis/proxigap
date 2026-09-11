@@ -415,6 +415,54 @@
   },
   "verified_how": "verified on 2700 checks at kappa = 3,4,5"
  },
+ "M.locus_L_h": {
+  "area": "boolean",
+  "evidence": [
+   {
+    "commit": "64565d4c",
+    "file": "experiments/ns1003cy_locus.py",
+    "kind": "COMPUTATION",
+    "measures": "the members with e_3(V) = 0 in F_2[y]/(y^h - 1), their sizes, and their decomposition into affine orbits",
+    "null": "exhaustive enumeration of all 2^h members, so the density figures are exact and not sampled",
+    "scale": "h = 8 (2^8 members) and h = 16 (2^16 members)",
+    "verdict": "|L_8| = 4 in one affine orbit; |L_16| = 40 in four orbits, containing the antipodal wall pair and the decimation 2.L_8"
+   }
+  ],
+  "expr": "L_h = { V subset Z/h : e_3(V) = 0 in F_2[y]/(y^h - 1) };   |L_8| = 4 of 2^8 (1.56%), sizes {6};   |L_16| = 40 of 2^16 (0.061%), sizes {6,10,14}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Exhaustive at h = 8 and h = 16. The digit-0 word test -- e_3(V) nonzero mod 2 -- empties the two-digit branch outright in one h-bit comparison, so the two-digit binding statement has content ONLY on L_h. Unknown above h = 16: the orbit count of L_32 is the open number.",
+  "kind": "DEFINITION",
+  "payoff": "Cuts the two-digit binding question from 2^h members to a locus of density 1.56 percent at h = 8 and 0.061 percent at h = 16 -- and the locus is NOT a new object: L_8 is exactly the antipodal wall pair's affine orbit, and L_16 contains that orbit and the decimation 2.L_8. Mod 2 the decimation is forced, since squaring is the Frobenius and e_j(V)^2 = e_j(2V) in F_2[y].",
+  "provenance": [
+   {
+    "anchor": "Exhaustively: **`|L_8| = 4` of `2^8` (1.56 %)**, **`|L_16| = 40` of `2^{16}` (0.061 %)**, sizes",
+    "commit": "64565d4c",
+    "date": "2026-09-11",
+    "file": "notes/CRYSTALLINE_SAFETY_PLAN_20260911.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L_h": {
+    "range": "subsets of the power set of Z/h",
+    "role": "the locus where the digit-0 test is silent"
+   },
+   "V": {
+    "range": "subsets of Z/h",
+    "role": "a member's class set"
+   },
+   "e_3": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   }
+  },
+  "verified_how": "Exhaustive enumeration at h = 8 (256 members) and h = 16 (65 536 members), with the orbit decomposition computed under the affine group; harness experiments/ns1003cy_locus.py, banked in the same commit. The 40 at h = 16 is the same count as the census at conductor 16."
+ },
  "M.one_octave": {
   "area": "boolean",
   "expr": "(ONE OCTAVE)  for every phase member there is a d < h/2 with fold(z^d A) having a ZERO ROW where fold(z^d t) is 1",
@@ -519,6 +567,50 @@
    "e_3": "O.e_j"
   },
   "verified_how": "[T]; harness o001_boolean_chart.py"
+ },
+ "M.psi_affine_equivariance": {
+  "area": "boolean",
+  "expr": "Psi_{V+t}(d+t) = y^{3t} Psi_V(d),   Psi_{aV}(ad) = sigma_a( Psi_V(d) ),   and C transforms identically -- so \"C in im Psi\" is an AFFINE INVARIANT and rank Psi is constant on each orbit",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Any member, from sigma(A) mapping to sigma(A) + 3t under translation and to a.sigma(A) under odd scaling. Two lines. The affine group has order h.phi(h)/2.",
+  "kind": "IDENTITY",
+  "payoff": "Reduces the two-digit binding check to ONE REPRESENTATIVE PER ORBIT: (2D) holds at h = 8 by one check and at h = 16 by four, instead of 256 and 65 536 fold checks. That is what turns an enumeration into a structure question, and the structure question -- how many orbits L_32 has -- is the one open number in the plan.",
+  "provenance": [
+   {
+    "anchor": "and `C` transforms identically. Hence **`C ∈ \\operatorname{im}Ψ` is an affine invariant**, and",
+    "commit": "64565d4c",
+    "date": "2026-09-11",
+    "file": "notes/CRYSTALLINE_SAFETY_PLAN_20260911.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C": {
+    "range": "F_2[y]/(y^h - 1)",
+    "role": "the digit-1 target (e_3(T_0)/2) mod 2"
+   },
+   "Psi": {
+    "range": "F_2-linear maps",
+    "role": "the digit-1 map sigma_3(d) + e_1 d^2 + e_2 d on F_2[y]/(y^h - 1)"
+   },
+   "V": {
+    "range": "subsets of Z/h",
+    "role": "the member's class set"
+   },
+   "a": {
+    "range": "(Z/h)^x",
+    "role": "an odd scaling"
+   },
+   "t": {
+    "range": "Z/h",
+    "role": "a translation"
+   }
+  },
+  "verified_how": "The equivariance and the constancy of rank Psi on orbits are verified in experiments/ns1003cy_locus.py, banked in the same commit; C not in im Psi is then checked on every orbit representative at h = 8 and h = 16."
  },
  "M.record_vector_fold": {
   "area": "boolean",
@@ -709,6 +801,60 @@
    "one_octave": "O.one_octave"
   },
   "verified_how": "[T], with prior art at ROUND664"
+ },
+ "M.two_digit_binding_2D": {
+  "area": "boolean",
+  "evidence": [
+   {
+    "commit": "64565d4c",
+    "file": "experiments/ns1003cy_locus.py",
+    "kind": "COMPUTATION",
+    "measures": "whether C lies in the image of Psi, on every affine-orbit representative of the locus",
+    "null": "the orbit decomposition itself -- since C in im Psi is proved to be an affine invariant, one representative decides the whole orbit, so a per-orbit check is exhaustive rather than a sample",
+    "scale": "h = 8, one orbit; h = 16, four orbits; h = 32 measured",
+    "verdict": "C not in im Psi on every representative, so (2D) holds at h = 8 and h = 16 by one and four checks"
+   }
+  ],
+  "expr": "(2D)  for every pair-free member,  C not in im Psi,  where  Psi(d) = sigma_3(d) + e_1 d^2 + e_2 d  on F_2[y]/(y^h - 1)  and  C = (e_3(T_0)/2) mod 2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "[T-enum] at h at most 16, [M] at h = 32, OPEN above. It is the two-digit form of crystalline binding -- the efficient protocol -- and NOT the binding statement itself, which already holds unconditionally at about 3 log_2 h digits. Three reductions make it finite-shaped: the locus L_h, affine equivariance, and the identification of the orbits with the campaign's own families.",
+  "kind": "IDENTITY",
+  "payoff": "With the three reductions it is one check at h = 8 and four at h = 16, instead of 256 and 65 536 fold checks. A parametric proof needs the orbit count of L_32 first: if it stays small and every orbit is a wall pair or a decimation, the induction is in reach; if it grows with h, (2D) likely has no parametric proof and stays conductor-by-conductor.",
+  "provenance": [
+   {
+    "anchor": "`C ∉ \\operatorname{im}Ψ` on **every** orbit representative, so **(2D) holds at `h = 8` by one check",
+    "commit": "64565d4c",
+    "date": "2026-09-11",
+    "file": "notes/CRYSTALLINE_SAFETY_PLAN_20260911.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "C": {
+    "range": "F_2[y]/(y^h - 1)",
+    "role": "the digit-1 target"
+   },
+   "Psi": {
+    "range": "F_2-linear maps on F_2[y]/(y^h - 1)",
+    "role": "the digit-1 map"
+   },
+   "d": {
+    "range": "F_2[y]/(y^h - 1)",
+    "role": "the address word of the flip"
+   },
+   "e_1": "O.e_j",
+   "e_2": "O.e_j",
+   "e_3": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   }
+  },
+  "verified_how": "C not in im Psi verified on EVERY orbit representative at h = 8 (one orbit) and h = 16 (four orbits); the reductions R1, R2, R3 are each verified in the harness. Harness experiments/ns1003cy_locus.py, banked in the same commit. Measured at h = 32, unverified above."
  },
  "M.ultrametric_energy": {
   "area": "boolean",

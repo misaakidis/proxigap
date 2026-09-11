@@ -1555,6 +1555,38 @@
   "status": "PROVED",
   "verified_how": "281, two lines"
  },
+ "K.coding.crystalline_binding_is_an_efficiency_question": {
+  "concepts": [
+   "C.merkle_readout",
+   "C.exposure_tier",
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.complexity",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.safety",
+  "payoff": "Reprices the whole Crystalline residue. A deployment that carries 3 log_2 h digits -- one machine word per coefficient -- is bound TODAY from a proved theorem, so the two-digit work is an optimisation and a failure to prove it costs performance, not soundness. It also separates cleanly from the named-prime count, which is quantitative and belongs to the prize's S2 row rather than to Crystalline.",
+  "provenance": [
+   {
+    "anchor": "**This is therefore an efficiency question, not a security question.** A deployment that carries",
+    "commit": "64565d4c",
+    "date": "2026-09-11",
+    "file": "notes/CRYSTALLINE_SAFETY_PLAN_20260911.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Binding at the ramified place already holds unconditionally: a record carried to about 3 log_2 h digits has a mod-2^k zero that IS an exact zero, and the exact branch is empty by the proved Z-safety(3) theorem. The two-digit statement buys the efficient protocol and rescues nothing, so what is open here is efficiency, not security.",
+  "states": "M.two_digit_binding_2D",
+  "status": "PROVED",
+  "verified_how": "The digit bound is O026 section 81(c), re-verified in L19(f): the coefficients of e_3 are bounded by C(m,3), so carrying k = ceil(log_2(C(m,3)+1)) digits, at most 3 log_2 h, makes a mod-2^k zero exact. Z-safety(3) is proved (O026 section 79). The two-digit statement is [T-enum] at h at most 16, [M] at h = 32, and open above. Harness experiments/ns1003cy_locus.py."
+ },
  "K.coding.cylinder_gravity_taxonomy_dissolved": {
   "concepts": [],
   "domains": [

@@ -836,6 +836,38 @@
   "status": "PROVED",
   "verified_how": "Pell gives every 4-set the valuation profile (0,3,2,3,0) and every 3-set unit records, proved; the lowest-weight layer carries the invariant for every section at h = 64, 128, 256; the one-step recursion proved and checked. Harness experiments/ns1003ba_decimation.py. Scope recorded: the component certificate covers three-point and mu_4-coset folds but NOT the rigid or c &lt; h/4 four-point folds."
  },
+ "K.padic.the_proof_object_is_a_digit_and_an_authentication_path": {
+  "concepts": [
+   "C.merkle_readout",
+   "C.total_ramification",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.padic",
+   "D.coding",
+   "D.complexity"
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "object": "O.e_j",
+  "payoff": "Gives safety a verifier-shaped certificate rather than a valuation computation: local checks, XOR combines, and a printed transcript. For T2 the claim is D = h and the path is four levels deep, so the object is small enough to read.",
+  "provenance": [
+   {
+    "anchor": "> **A proof that `e_j(T) ≠ 0` is a digit index `D` together with an authentication path showing that",
+    "commit": "f181eb4e",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Because the residue field is F_2, a record IS a binary digit string and the ball tree IS the binary tree, so the proof object is forced: a proof that e_j(T) is nonzero is a digit index D plus an authentication path showing digit D is 1. Every combine on the path is an XOR, and every step is checked locally, a node against its own inputs only.",
+  "states": "M.ramification_filtration_jumps_at_octaves",
+  "status": "PROVED",
+  "verified_how": "The harness prints the transcript and checks every line, including the leaf laws, the even-count cancellation at depth 31 and the surviving digit at depth 32. Worked example: h = 32, wall d = 16, layer j = 11, five flips, claim \"digit 32 is 1\" -- six leaves at depth 31 with leading digits all 1 and an EVEN count, so depth 31 cancels and the surviving digit is the XOR of the leaf bits. Harness experiments/ns1003cu_merkle_proof.py (39 s)."
+ },
  "K.padic.the_saturation_law_is_a_ground_not_a_ceiling": {
   "concepts": [
    "C.retraction_ledger",

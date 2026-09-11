@@ -153,6 +153,17 @@ v(e_2(A)) <= H/2 - 4   for odd pair-free |A| >= 3,   with equality iff A = point
 - `00af2620` THE_OCTAVE_CHAIN.md
 - `00af2620` THE_OCTAVE_CHAIN.md
 
+### `M.T1_is_a_tree_distance`
+
+```
+v(e_j(V_d)) = 2^{a+b} - 2^a = v(1 - zeta^{d(j+1)}) - v(1 - zeta^d)
+```
+- IDENTITY, PROVED
+- holds when: The wall pair off the corner, a = v_2(d), b = v_2(j+1). Since v(1 - zeta^m) = 2^{v_2(m)} is the DEPTH of the point zeta^m in the ball tree, T1's constant is literally a difference of two tree depths -- a distance, not a fitted expression.
+- regimes: G.smooth
+- verified: Proved from v(1 - zeta^m) = 2^{v_2(m)}; checked in experiments/ns1003ct_balltree.py (10 s), banked in the same commit.
+- `1d19eff0` THE_OCTAVE_CHAIN.md
+
 ### `M.abk_evenness`
 
 ```
@@ -4163,6 +4174,17 @@ digit_i = #{ triples of T : (a+b+c mod 2h) contains i bitwise } mod 2,   and it 
   - [M.boolean_fold_identity] via C.fold,C.carry_law → [M.record_vector_fold] via C.lucas
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.locus_L_h`
+
+```
+L_h = { V subset Z/h : e_3(V) = 0 in F_2[y]/(y^h - 1) };   |L_8| = 4 of 2^8 (1.56%), sizes {6};   |L_16| = 40 of 2^16 (0.061%), sizes {6,10,14}
+```
+- DEFINITION, PROVED
+- holds when: Exhaustive at h = 8 and h = 16. The digit-0 word test -- e_3(V) nonzero mod 2 -- empties the two-digit branch outright in one h-bit comparison, so the two-digit binding statement has content ONLY on L_h. Unknown above h = 16: the orbit count of L_32 is the open number.
+- regimes: G.smooth
+- verified: Exhaustive enumeration at h = 8 (256 members) and h = 16 (65 536 members), with the orbit decomposition computed under the affine group; harness experiments/ns1003cy_locus.py, banked in the same commit. The 40 at h = 16 is the same count as the census at conductor 16.
+- `64565d4c` notes/CRYSTALLINE_SAFETY_PLAN_20260911.md
+
 ### `M.log_D`
 
 ```
@@ -5271,6 +5293,17 @@ fold . Psi_Z = Psi_Y . fold      -- the projection identity in ring form
   - [M.psi_canonical] via C.fold
 - `c426586` SAFETY.md
 
+### `M.psi_affine_equivariance`
+
+```
+Psi_{V+t}(d+t) = y^{3t} Psi_V(d),   Psi_{aV}(ad) = sigma_a( Psi_V(d) ),   and C transforms identically -- so "C in im Psi" is an AFFINE INVARIANT and rank Psi is constant on each orbit
+```
+- IDENTITY, PROVED
+- holds when: Any member, from sigma(A) mapping to sigma(A) + 3t under translation and to a.sigma(A) under odd scaling. Two lines. The affine group has order h.phi(h)/2.
+- regimes: G.smooth
+- verified: The equivariance and the constancy of rank Psi on orbits are verified in experiments/ns1003cy_locus.py, banked in the same commit; C not in im Psi is then checked on every orbit representative at h = 8 and h = 16.
+- `64565d4c` notes/CRYSTALLINE_SAFETY_PLAN_20260911.md
+
 ### `M.psi_as_coboundary_plus`
 
 ```
@@ -5413,6 +5446,17 @@ K(mu_n) = K(mu_rad)^{n/rad}
 - regimes: G.general
 - verified: 352-A; enumerator form verified on 13 orders
 - `6e60f7af` INFORMATION_CRYSTALS.md
+
+### `M.ramification_filtration_jumps_at_octaves`
+
+```
+sigma_a(pi) - pi = zeta - zeta^a = zeta(1 - zeta^{a-1}),  v = 2^{v_2(a-1)};   so  G_i = { sigma_a : a = 1 mod 2^{ceil log_2(i+1)} }  and the jumps are EXACTLY at i = 2^j - 1
+```
+- IDENTITY, PROVED
+- holds when: K = Q_2(zeta_{2h}), G = Gal(K/Q_2) = (Z/2h)^x acting on the tree of ultrametric balls by ISOMETRIES -- p is the unique prime over 2, so v is Galois-stable. The residue field is F_2, so every ball of radius p^n splits into exactly TWO balls of radius p^{n+1}: the tree of balls IS the infinite binary tree, and a p-adic digit string IS a Merkle path, because the residue field has two elements and not by analogy.
+- regimes: G.smooth, G.general
+- verified: Proved, and verified on EVERY automorphism at h = 8, 16, 32, 64, 128. Harness experiments/ns1003ct_balltree.py (10 s), banked in the same commit.
+- `1d19eff0` THE_OCTAVE_CHAIN.md
 
 ### `M.rank_one_master`
 
@@ -6041,6 +6085,17 @@ no single functional can certify: the obstruction has codimension >= 2;  and no 
   - [M.sampler_fixed_field] via C.the_comma → [M.tiv_is_chi_minus2] via C.character_panel → [M.panel_theorem] via C.bockstein → [M.bockstein_table] via C.bockstein → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.coinvariants
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.the_comma,C.ramification_breaks → [M.tiv_is_chi_minus2] via C.character_panel → [M.panel_theorem] via C.bockstein → [M.bockstein_table] via C.bockstein → [M.two_digit_reduction] via C.coinvariants → [M.kill_statement] via C.coinvariants
 - `c426586` SAFETY.md
+
+### `M.skeleton_frobenius_tower`
+
+```
+e_j(T)^{2^r} = e_j(zeta^{2^r V})  mod 2,  SECTION-FREE, each level one conductor lower;  at r = k the alphabet is {(-1)^c} and the certificate is C(m,j) odd
+```
+- IDENTITY, PROVED
+- holds when: Any class set, any layer, any section. Because (x+y)^2 = x^2 + y^2 + 2xy, squaring is additive mod 2 and the signs square away, so T^2 = {zeta^{2c}} is section-free. ANY level of the tower being odd certifies safety for every section.
+- regimes: G.smooth, G.general
+- verified: Proved in one line; checked in experiments/ns1003cz_skeleton.py (5 s), banked in the same commit, alongside the residue scan over 4000 folds and 36 016 (fold, layer) cells at h = 16.
+- `1cfc14b9` THE_OCTAVE_CHAIN.md
 
 ### `M.skeleton_identity`
 
@@ -6953,6 +7008,17 @@ kill-failure  <=>  A*b = gamma + Q     (affine in the sign word);   injective ph
 - derivations: 1 path(s), **1 independent**
   - [M.digit_lemma] via C.carry_law
 - `c426586` SAFETY.md
+
+### `M.two_digit_binding_2D`
+
+```
+(2D)  for every pair-free member,  C not in im Psi,  where  Psi(d) = sigma_3(d) + e_1 d^2 + e_2 d  on F_2[y]/(y^h - 1)  and  C = (e_3(T_0)/2) mod 2
+```
+- IDENTITY, MEASURED
+- holds when: [T-enum] at h at most 16, [M] at h = 32, OPEN above. It is the two-digit form of crystalline binding -- the efficient protocol -- and NOT the binding statement itself, which already holds unconditionally at about 3 log_2 h digits. Three reductions make it finite-shaped: the locus L_h, affine equivariance, and the identification of the orbits with the campaign's own families.
+- regimes: G.smooth
+- verified: C not in im Psi verified on EVERY orbit representative at h = 8 (one orbit) and h = 16 (four orbits); the reductions R1, R2, R3 are each verified in the harness. Harness experiments/ns1003cy_locus.py, banked in the same commit. Measured at h = 32, unverified above.
+- `64565d4c` notes/CRYSTALLINE_SAFETY_PLAN_20260911.md
 
 ### `M.two_digit_reduction`
 

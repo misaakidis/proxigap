@@ -877,6 +877,48 @@
   "status": "MEASURED",
   "verified_how": "Retracted in place one section after it was banked, by extending the same computation one conductor further. The replacement invariant carries a proved certificate and the mod-2 half is proved at every conductor, because the linear and quadratic layers are divided differences of x^{h/2} at the removed points with closed forms that never land on 4Z."
  },
+ "K.cyclotomic.the_skeleton_leaves_the_same_residue": {
+  "concepts": [
+   "C.frobenius",
+   "C.lucas",
+   "C.adversarial_judging"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "evidence": [
+   {
+    "commit": "1cfc14b9",
+    "file": "experiments/ns1003cz_skeleton.py",
+    "kind": "COMPUTATION",
+    "measures": "which (fold, layer) cells survive each of S1, S2, S3, S4 in turn",
+    "null": "the cells are enumerated exhaustively at h = 8 and over 4000 folds at h = 16, and the SURVIVORS are listed, so the residue is named rather than a coverage percentage",
+    "scale": "h = 8 exhaustive; h = 16 over 4000 folds and 36 016 (fold, layer) cells",
+    "verdict": "residue EMPTY at h = 8; at h = 16, 191 after S1+S2, 74 after duality, 59 after the proved layers, all within 1 of the middle layer"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.safety",
+  "payoff": "The skeleton and the octave chain reach the same residue by two independent routes -- the corner at the middle layer -- so the open problem can be STATED with none of the machinery: two identities, a duality and a proved base get you there. It also shows the machinery was commentary: the tree distance, the Hirota step and the ramification breaks are not needed to pose the question.",
+  "provenance": [
+   {
+    "anchor": "> **The skeleton and the octave chain leave the same residue by two independent routes: the corner",
+    "commit": "1cfc14b9",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Four one-line identities -- the lift form, the Frobenius tower, duality, and the proved low layers -- leave an EMPTY residue at h = 8, so safety at conductor 16 is proved outright with no census and no section enumeration. At h = 16 the residue is 59 of 36 016 cells, every one within 1 of the middle layer, and the largest family is exactly the corner wall pairs.",
+  "states": "M.skeleton_frobenius_tower",
+  "status": "PROVED",
+  "verified_how": "Exhaustive at h = 8, where the residue is empty. At h = 16, over 4000 folds and 36 016 (fold, layer) cells, S1+S2 leave 191, duality 74, the proved layers 59 -- concentrated at (m,j) in {(8,4),(10,5),(12,5),(12,6),(13,6),(14,7)}, every residual layer within 1 of m/2 where duality gives nothing. The (14,7) cells are exactly the wall pairs Z/h minus {c, c+h/4}, i.e. a = k-2, b = 3, a+b = k+1. Harness experiments/ns1003cz_skeleton.py (5 s)."
+ },
  "K.cyclotomic.the_strengthened_safety_condition_is_false": {
   "concepts": [
    "C.fold",

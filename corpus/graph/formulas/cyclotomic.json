@@ -1636,6 +1636,49 @@
   },
   "verified_how": "M1-M5 in experiments/ns1003dh_moments.py, banked in the same commit; both identities follow in one line from the displayed two-variable identity."
  },
+ "M.skeleton_frobenius_tower": {
+  "area": "cyclotomic",
+  "expr": "e_j(T)^{2^r} = e_j(zeta^{2^r V})  mod 2,  SECTION-FREE, each level one conductor lower;  at r = k the alphabet is {(-1)^c} and the certificate is C(m,j) odd",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Any class set, any layer, any section. Because (x+y)^2 = x^2 + y^2 + 2xy, squaring is additive mod 2 and the signs square away, so T^2 = {zeta^{2c}} is section-free. ANY level of the tower being odd certifies safety for every section.",
+  "kind": "IDENTITY",
+  "payoff": "The induction the problem actually admits -- each step SQUARES and HALVES THE CONDUCTOR, which is the Frobenius, which is the octave -- and it recovers NS1002 section 28's theorem in one line at the bottom of the tower. T1's tree distance, \"squaring doubles the depth\", the ramification breaks at 2^j - 1 and this tower are four faces of one fact.",
+  "provenance": [
+   {
+    "anchor": "Iterating, `e_j(T)^{2^r} ≡ e_j(ζ^{2^rV}) \\pmod 2` for every `r`, **each level one conductor lower**.",
+    "commit": "1cfc14b9",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.wall_pair",
+   "V": {
+    "range": "subsets of [0,h)",
+    "role": "the class set"
+   },
+   "e_j": "O.e_j",
+   "k": {
+    "range": "positive integers",
+    "role": "log_2 h"
+   },
+   "m": {
+    "range": "positive integers",
+    "role": "the number of classes"
+   },
+   "r": {
+    "range": "0 .. k",
+    "role": "the tower level"
+   }
+  },
+  "verified_how": "Proved in one line; checked in experiments/ns1003cz_skeleton.py (5 s), banked in the same commit, alongside the residue scan over 4000 folds and 36 016 (fold, layer) cells at h = 16."
+ },
  "M.spectral_gap_theorem_on_a_cyclic_2group": {
   "area": "cyclotomic",
   "expr": "fhat(i) = 0 =&gt; fhat(b i) = 0 for every odd b;  a gap of a consecutive nonzero frequencies forces period n / 2^{floor(log_2 a)}",

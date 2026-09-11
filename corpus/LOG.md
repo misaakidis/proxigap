@@ -4420,3 +4420,50 @@ where the maximum crosses a multiple of `h` and not constants) and
 `h=8`, zero vanishing records anywhere it fires in `3168` exhaustive checks).
 
 `--lint`: 0 problems. `{claims 365→368, formulas 585→592}`.
+
+## Batch 74 — the skeleton, the ball tree, and a residue that is an efficiency question
+
+**Span** `1d19eff0` → `1cfc14b9` (8 commits, 7 substantive notes).
+Cursor `85931021` → `1d19eff0`; 40/60 processed, 20 remaining.
+
+**The repricing.** `notes/CRYSTALLINE_SAFETY_PLAN_20260911.md` states, at source, that binding
+at the ramified place **already holds unconditionally**: the coefficients of `e_3` are bounded
+by `C(m,3)`, so a record carried to `≈3log₂h` digits — one machine word per coefficient — has a
+mod-`2^k` zero that **is** an exact zero, and the exact branch is empty by proved `ℤ`-safety(3).
+So `(2D)`, the two-digit form, buys the efficient protocol and **rescues nothing**. Banked as
+`K.coding.crystalline_binding_is_an_efficiency_question`. This is the kind of row a corpus
+exists for: it changes what a reader would *do* about the open item.
+
+**Three reductions turn an enumeration into a structure question.** `M.locus_L_h` (`(2D)` has
+content only where the digit-0 word test is silent: `4` of `2^8`, `40` of `2^16` — and the
+`40` is the same count as the census at conductor `16`), `M.psi_affine_equivariance`
+(`C ∈ im Ψ` is an **affine invariant**, so one representative decides an orbit), and the
+identification of the orbits with the campaign's own families — the antipodal wall pairs and
+their decimations, so *the locus is not a new object*. `(2D)` then holds at `h=8` by **one**
+check and at `h=16` by **four**, against `256` and `65 536`.
+
+`Q.orbit_count_of_L_32` is banked as the note's own "single most informative number": it
+decides whether `(2D)` is a theorem or a census.
+
+**The skeleton leaves the same residue as the octave chain.** Four one-line identities — lift
+form, Frobenius tower, duality, proved low layers — leave an **empty** residue at `h=8`, so
+safety at conductor `16` is proved outright with no census and no section enumeration; at
+`h=16` the residue is `59` of `36 016` cells, every one within `1` of the middle layer, and the
+largest family is exactly the corner wall pairs. **Two independent routes, one residue.**
+
+**The ball tree, three theorems.** `M.ramification_filtration_jumps_at_octaves` — the residue
+field is `F_2`, so every ball splits in **two**, the tree of balls *is* the binary tree and a
+`𝔭`-adic digit string *is* a Merkle path, not by analogy; the ramification groups drop exactly
+at `i = 2^j−1`, which is what makes "earlier commitments persist" a theorem; and conjugation
+has depth `2`, which is why the leading digit is conjugation-blind and every Hirota excess was
+even and `≥4`. `M.T1_is_a_tree_distance` reads T1's constant as a difference of two tree
+depths.
+
+**And the negative, from a third direction.**
+`K.complexity.the_merkle_step_has_no_bounded_state_automaton`: the smallest closing state width
+is `3` at `h=8` and `12` at `h=16` — it **grows with the conductor**. Session 394's free branch
+and §88's unbounded fine state say the same thing in two other vocabularies, none citing
+another. The correction it carries: *more room toward the root* is true of the commitment tree
+and **false** of the fold tower, where conditions are conserved and no level can be cheap.
+
+`--lint`: 0 problems. `{claims 368→372, formulas 592→598, questions 20→21}`.

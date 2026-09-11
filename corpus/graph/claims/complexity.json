@@ -92,6 +92,48 @@
   "status": "DERIV",
   "verified_how": "Three separate reasons given, and the complementary point recorded: the campaign does not need a no-collisions statement either. The group structure of the units modulo a 2-power leaves no third mechanism beyond the two the campaign already runs."
  },
+ "K.complexity.the_merkle_step_has_no_bounded_state_automaton": {
+  "concepts": [
+   "C.transfer_channel",
+   "C.merkle_readout",
+   "C.bond_dimension"
+  ],
+  "domains": [
+   "D.complexity",
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "evidence": [
+   {
+    "commit": "39bcadb4",
+    "file": "experiments/ns1003ct_balltree.py",
+    "kind": "COMPUTATION",
+    "measures": "the smallest automaton state width (valuation plus r digits of A, B, C, D) that determines the level-q digits, at two conductors",
+    "null": "a CLASH -- the same state producing different level-q digits -- is the falsifier, so a width is rejected by an explicit collision and not by a statistic",
+    "scale": "h = 8 and h = 16; 107 clashes at h = 8 and 67 at h = 16 for the (v,t) state",
+    "verdict": "smallest closing width r = 3 at h = 8 and r = 12 at h = 16 -- the width grows with the conductor"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Fences the shape of any proof: a parametric bounded-state induction over the tower does not exist, so the remaining work is either a finite computation at conductor 256 -- which the prize names, and where the width is finite and modest -- or an argument that does not go through the state. It also corrects a picture: more room toward the root is true of the commitment tree and FALSE of the fold tower, where conditions are conserved and no level can be cheap.",
+  "provenance": [
+   {
+    "anchor": "**The width grows with the conductor**, so the Merkle step is not a bounded-state automaton. That is",
+    "commit": "39bcadb4",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Three independent measurements say the same thing: the state width of the Merkle step grows with the conductor. Feeding the automaton the valuation plus r digits, r = 1 and r = 2 clash and the smallest width that closes is 3 at h = 8 and 12 at h = 16. The induction must be run as a finite computation at the named conductor, not as a parametric automaton.",
+  "states": "M.node_is_h_bits",
+  "status": "MEASURED",
+  "verified_how": "Measured three ways that do not cite each other: session 394's double induction found linear coupling closing at 2^124.15 while free coupling leaks 8 bits per level; section 88's transducer has a stable coarse state of 10 to 12 and a fine state growing like 4^level; and L16(h) feeds the automaton the state (v, d_1..d_r) of each of A, B, C, D and finds 107 clashes at h = 8 and 67 at h = 16 for the (v,t) state, with the smallest closing width r = 3 at h = 8 and r = 12 at h = 16. Harness experiments/ns1003ct_balltree.py."
+ },
  "K.complexity.the_proof_must_be_an_enumeration": {
   "concepts": [
    "C.enumeration_is_forced",
