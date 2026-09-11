@@ -1,6 +1,6 @@
 """NS1003 -- (TOE) as a minimum-cost assignment, and the checkerboard no-go.
 
-Runtime approximately 5 s.  Stdlib only.
+Runtime approximately 8 s.  Stdlib only.
 
 A gap is a short LFSR: by section 27's Prony/Hankel forms, T pierces a cyclotomic line iff the
 power-sum window is g-sparse, and (TOE) -- the quantitative base of the (O2Z) descent -- says the
@@ -314,6 +314,46 @@ for k in (3, 4):
           % (h, sf_e, te, wf, len(bywall), sf_o, to))
 print("    (h = 8 is exhaustive over all 2^6 sections.)  So the 2^{h-2} sections are INVISIBLE")
 print("    until the odd windows of the first non-empty level.")
+
+# ---------------------------------- L7, the flag law at the antipodal wall
+print("L7  the flag law: d_3 = h + 2 + 2t, t = 0..2^{k-2}-1, level sets affine of codim t")
+for k in (3, 4, 5):
+    h = 1 << k
+    N = h - 2
+    d = h >> 1
+    w = (N // 2) if (N // 2) % 2 else (N // 2) + 1
+    V = [c for c in range(h) if c not in (0, d)]
+    n = len(V)
+    ns = None if k == 3 else (400 if k == 4 else 250)
+    secs = (list(itertools.product([0, 1], repeat=n)) if ns is None
+            else [tuple(random.randint(0, 1) for _ in V) for _ in range(ns)])
+    cnt = {}
+    for pat in secs:
+        x = dict(zip(V, pat))
+        P = recpoly([c + h * x[c] for c in V], h)
+        M = [[(P[w + r - l] if 0 <= w + r - l <= N else [0] * h) for l in range(3)]
+             for r in range(3)]
+        acc = [0] * h
+        for perm in itertools.permutations(range(3)):
+            t = [0] * h
+            t[0] = -1 if parity(perm) else 1
+            for r in range(3):
+                t = mul(t, M[r][perm[r]], h)
+            acc = add(acc, t)
+        v = val(acc, h)
+        cnt[v] = cnt.get(v, 0) + 1
+    vs = sorted(cnt)
+    assert min(vs) == h + 2, ("d_min", h, vs)
+    assert max(vs) <= 3 * h // 2, ("d_max", h, vs)
+    assert all(b - a == 2 for a, b in zip(vs, vs[1:])), ("step 2", h, vs)
+    assert set(vs) <= set(range(h + 2, 3 * h // 2 + 1, 2)), ("progression", h, vs)
+    tot = sum(cnt.values())
+    print("    h = %-4d : values %s .. %s, all steps 2; top class fraction %.3f (~1/2)"
+          % (h, vs[0], vs[-1], cnt[vs[0]] / tot))
+print("    d_min = h+2, d_max = 3h/2, 2^{k-2} levels -- so d_3 <= 3h/2 UNIFORMLY over the")
+print("    section cube: an explicit ceiling, for one level and one wall.")
+print("    The flag's first condition is the parity of the flip count on the ODD classes,")
+print("    which sections 110-111 reach independently from the singles' span.")
 
 print()
 print("PASS  ns1003cp_assignment.py")

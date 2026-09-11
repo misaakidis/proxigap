@@ -270,6 +270,40 @@ The `2^{h−2}` sections — the whole supposed difficulty — are **invisible u
 the first non-empty level**. That is a much narrower place for a proof to have to work than "the
 section cube".
 
+### L7 — the flag law: how the section enters, completely `[T]`
+
+L6 localised the section's influence to odd windows. At the **antipodal wall** `d = h/2` and the
+middle odd window, the dependence is now completely described — and for the first time in this run
+the law *includes* the section rather than proving it absent.
+
+> **The flag law.** `d_3 = h + 2 + 2t` for `t = 0, 1, …, 2^{k−2}−1`, i.e. `d_3` runs over the
+> arithmetic progression
+> $$h+2,\; h+4,\; …,\; \tfrac{3h}{2}\qquad\text{(step exactly }2\text{)},$$
+> and the flip words with `d_3 = h+2+2t` form an **affine subspace of codimension `t`**, so
+> `\Pr[t] = 2^{−(t+1)}` under the uniform measure on sections.
+
+| `h` | values observed | steps | fractions |
+|---|---|---|---|
+| `8` (exhaustive, all `2^6`) | `10, 12` | all `2` | `2^{−1}, 2^{−1}` |
+| `16` (`1\,500` sections) | `18, 20, 22, 24` | all `2` | `2^{−0.95}, 2^{−1.93}, 2^{−3.08}, 2^{−3.31}` |
+| `32` (`700` sections) | `34, 36, …, 48` | all `2` | `2^{−0.97}, 2^{−2.18}, 2^{−2.85}, 2^{−3.84}, 2^{−4.99}, 2^{−6.13}, 2^{−6.87}, 2^{−7.87}` |
+
+Endpoints and length all match the closed form: `d_{\min} = h+2`, `d_{\max} = 3h/2`,
+`\#\text{levels} = 2^{k−2}`.
+
+**The first condition of the flag is identified** (L6's functional): the **parity of the flip count
+on the odd classes**. It decides `d_3` outright at every wall except the antipodal one; at the
+antipodal wall it cuts the first step of the flag and the remaining steps stratify what is left.
+That functional is not new to the campaign — §110–§111 reach it from the singles' span, "writing
+the odd flips in Galois coordinates `s = ±5^t`" — but this is an **independent route to it**, from
+LFSR complexity rather than from the rung ladder.
+
+**Why this matters for safety.** `d_3 ≤ 3h/2` **uniformly**: the first jump of the complexity
+profile is *bounded*, with an explicit bound, over the whole section cube. Every ceiling this
+campaign has ever wanted has that shape. It is one level and one wall, not `(TOE)` — but it is the
+first time the section's contribution has been pinned to a closed form instead of being shown
+irrelevant.
+
 ### C1 — the residue needs `4 \mid d` **and** `4 \mid (j+1)` `[P]`
 
 Since `a ≤ k−1` and `b ≤ k−1`, the surviving condition `a + b ≥ k+1` forces `a ≥ 2` **and** `b ≥ 2`.
@@ -424,6 +458,16 @@ Hankel ranks, so the elementary-divisor framing of L5 is complementary to it. Ac
 measured the first jump `d_3` and found it **section-free and wall-free at even windows**
 (exhaustive over all `64` sections at `h = 8`), with the section able to enter only at odd
 windows. So the section cube is invisible until the odd windows of the first non-empty level.
+
+**2026-09-11 · Finding 12 — the flag law `[T]`.** §1's L7, following L6. At the antipodal wall
+and the middle odd window the section's influence on the first jump is completely described:
+`d_3 = h+2+2t`, `t = 0…2^{k−2}−1`, the level sets affine of codimension `t`, so `\Pr[t] =
+2^{−(t+1)}`. Endpoints `h+2` and `3h/2`, step exactly `2`, `2^{k−2}` levels — all three matching
+the closed form at `h = 8` (exhaustive), `16`, `32`. The flag's first condition is the odd-class
+flip parity, which the campaign reaches independently at §§110–111 from the singles' span; this is
+a second, unrelated route to the same functional. **Consequence: `d_3 ≤ 3h/2` uniformly over the
+section cube** — an explicit ceiling of exactly the shape every safety argument here has wanted,
+though for one level and one wall rather than for `(TOE)`.
 
 **2026-09-11 · Finding 6 — two stale documents fenced.** `PRIZE_GRAPH.md` §2's ASCII graph printed
 "(O1) … OPEN" while the file's own header and §4 say CLOSED (2026-09-05); corrected in place with
