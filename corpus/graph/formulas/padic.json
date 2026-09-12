@@ -356,6 +356,59 @@
   },
   "verified_how": "Exact and proved; the crystal-plus-nilpotent-defect form of every k-flip record checked at h = 32, 64, 128. The singles' rank h/8 + 2 is a THEOREM for all h, from theta = a(psi + b^{h/4-1}) in F_2[G] = F_2[a,b]/(a^2, b^{h/4}) with v_b(psi) = h/8 - 1 because 5^{h/8} = 1 + h/2 mod h."
  },
+ "M.efg_conservation": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "00ab2219",
+    "file": "experiments/ns1003dt_polyfold.py",
+    "kind": "COMPUTATION",
+    "measures": "e, f, g and their product against phi(n), across conductors chosen to span the totally ramified, split and unramified cases",
+    "null": "e f g = phi(n) is checked as an equality, so a mis-stated e, f or g would fail; the table includes unramified rows where g is large precisely to show the trade-off is real",
+    "scale": "twelve conductors including 2^20, 2^10, 2^4, 3.2^18, 5.2^18, 7.2^17, 7, 31, 127, 73, 8191, 1155",
+    "verdict": "e f g = phi(n) on all twelve; totally ramified rows give g = 1 (max register, no sampling), unramified rows give e = 1 (sampling, no register)"
+   }
+  ],
+  "expr": "for n = 2^a m with m odd, in Q(zeta_n):  e = phi(2^a) = v(2) = THE REGISTER,  f = ord_m(2),  g = phi(m)/ord_m(2) = THE NUMBER OF PLACES ABOVE 2,  and  e f g = phi(n) = [Q(zeta_n):Q]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every n. This is the standard efg = degree decomposition of the rational prime 2 in the cyclotomic field Q(zeta_n), with e, f, g read off from the 2-adic and odd parts of n. At n = 2^k the odd part is trivial, so f = g = 1 and e = phi(n): 2 is TOTALLY RAMIFIED and there is exactly ONE place above it.",
+  "kind": "IDENTITY",
+  "latex": "e\\,f\\,g \\;=\\; \\varphi(n) \\;=\\; [\\mathbb{Q}(\\zeta_n):\\mathbb{Q}],\\qquad e=\\varphi(2^a)=v(2),\\quad f=\\operatorname{ord}_m(2),\\quad g=\\varphi(m)/\\operatorname{ord}_m(2)",
+  "payoff": "Explains the trilemma with a mechanism instead of an observation. The degree phi(n) is a fixed budget: spending all of it on ramification is exactly what creates the octave v(2) = h, and it leaves g = 1, so there is one place above 2 and nothing for a random-point argument to sample. The structure that gives crystalline unconditional binding is the structure that denies it randomness -- they are the same index. Randomness must therefore come from outside the 2-adic side: from F_r (that is FRI) or from external coins.",
+  "provenance": [
+   {
+    "anchor": "$$\\boxed{e\\,f\\,g = φ(n) = [ℚ(ζ_n):ℚ].}$$",
+    "commit": "00ab2219",
+    "date": "2026-09-12",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e": {
+    "range": "phi(2^a) where 2^a || n",
+    "role": "the ramification index of 2, equal to v(2) -- the octave, the size of the register"
+   },
+   "f": {
+    "range": "ord_m(2) for m the odd part of n",
+    "role": "the residue degree of 2"
+   },
+   "g": {
+    "range": "phi(m)/ord_m(2)",
+    "role": "the number of places above 2 -- the sampling space available to a Schwartz-Zippel argument"
+   },
+   "n": {
+    "range": "any positive integer; n = 2^k at the prize instance",
+    "role": "the conductor of the cyclotomic field"
+   },
+   "phi": "O.crystal"
+  },
+  "verified_how": "Standard algebraic number theory, and checked numerically on twelve conductors in experiments/ns1003dt_polyfold.py (0.3 s, PASS), where e, f, g are computed independently from the 2-adic valuation of n, the multiplicative order of 2 mod the odd part, and Euler phi."
+ },
  "M.exact_growth_law_depth_saturates": {
   "area": "padic",
   "expr": "M(h) = min( h/2 + 2 M(h/2),  5h/2 - 6 ),  M(4) = 2;  so M(h) = 5h/2 - 6 for h &gt;= 64",
@@ -394,6 +447,59 @@
    }
   },
   "verified_how": "Measured exactly: the odd half sits at h + 2^{v_2(j+1)+1} - 6 for every odd layer at h = 8 to 64, and the even half at h/2 + 2 M(h/2). The sequence is M = 2, 8, 24, 64, 154, 314, 634, 1274 at h = 4 to 512. Section 57's earlier reading of unbounded depth is refuted by it."
+ },
+ "M.fold_is_a_polynomial_identity": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "00ab2219",
+    "file": "experiments/ns1003dt_polyfold.py",
+    "kind": "COMPUTATION",
+    "measures": "the two identities coefficient by coefficient over Z, the honest chained check over F_p, and the detection rate for a tampered parent at one random point",
+    "null": "a tampered parent is injected with a random nonzero offset in a random coefficient, so the miss rate is measured against the deg/|F| bound rather than assumed",
+    "scale": "n = 8, 16, 64, 256, 1024 over Z (25 trials each identity); a 10-level chain and 4000 tamper trials over the Mersenne prime 2^61 - 1",
+    "verdict": "25/25 and 25/25 exact as polynomials; the honest chain is consistent at all 10 levels; 4000/4000 tampers caught, miss rate 0 against the bound 1.39e-17"
+   }
+  ],
+  "expr": "2 f'(X^2) = f(X) + f(-X)   and   2X g'(X^2) = f(X) - f(-X),  as identities of polynomials of degree &lt; n  (f' = f_e, g' = f_o in f(X) = f_e(X^2) + X f_o(X^2))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every f of degree &lt; n over any commutative ring, n even. The crystalline parent and witness are the even and odd parts of f under X -&gt; X^2, so the pointwise merge of ns1003cv_crystalline_path.py lines 15-22 lifts to a polynomial identity: one whole LEVEL of the tree, n/2 nodes, is ONE identity rather than n/2 node checks.",
+  "kind": "IDENTITY",
+  "latex": "2\\,f'(X^2) = f(X)+f(-X),\\qquad 2X\\,g'(X^2) = f(X)-f(-X)",
+  "payoff": "Compresses the FOLD: Schwartz-Zippel certifies a whole level at one random z, and the points chain z, z^2, z^4, ... up the tower, giving 2 field elements per level, about 1.3 KB over 21 levels at error 2^-230.6 for the prize instance. It does NOT compress the BINDING -- the verifier must still obtain f(z) and f(-z) at a point it chose, which needs a Merkle tree, a polynomial commitment, or the counting bound. The route is FRI, as CRYSTALLINE.md itself says.",
+  "provenance": [
+   {
+    "anchor": "    2  f'(X^2)  =  f(X) + f(-X),        2X g'(X^2)  =  f(X) - f(-X).",
+    "commit": "00ab2219",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dt_polyfold.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "X": "O.crystal",
+   "f": {
+    "range": "any commutative ring; F_r at the prize instance",
+    "role": "the level's polynomial, degree &lt; n"
+   },
+   "f'": {
+    "range": "degree &lt; n/2",
+    "role": "the crystalline parent, f'(y) = (f(x)+f(-x))/2"
+   },
+   "g'": {
+    "range": "degree &lt; n/2",
+    "role": "the crystalline witness, g'(y) = (f(x)-f(-x))/(2x)"
+   },
+   "n": {
+    "range": "n = 2^k",
+    "role": "the domain size at this level"
+   }
+  },
+  "verified_how": "Proved by splitting f into even and odd parts; verified coefficientwise over Z at five degrees and over F_p by a chained random-point check plus 4000 tamper trials, in experiments/ns1003dt_polyfold.py (0.3 s, PASS)."
  },
  "M.frobenius_identity_minimal_terms_always_tie": {
   "area": "padic",

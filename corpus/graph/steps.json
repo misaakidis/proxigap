@@ -6242,5 +6242,43 @@
    "C.ultrametric",
    "C.merkle_readout"
   ]
+ },
+ {
+  "from": [
+   "M.efg_conservation"
+  ],
+  "introduces_hypothesis": "That a Schwartz-Zippel style argument needs MORE THAN ONE place to sample from. This is the standard requirement for a random-evaluation soundness argument, but it is an assumption about the shape of the protocol, not a theorem: a coin-free argument that does not sample places is not ruled out by this step.",
+  "provenance": [
+   {
+    "commit": "00ab2219",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dt_polyfold.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "K.crystalline.total_ramification_removes_the_sampling_space",
+  "verified_how": "Substitute m = 1 into e f g = phi(n): f = ord_1(2) = 1 and g = phi(1)/1 = 1, so e = phi(n) and there is a single place above 2. The step is one substitution; the instance-forcing input (n = 2^20, from the smooth domain mu_{2^20}) comes from the prize statement, not from the corpus.",
+  "via": [
+   "C.total_ramification"
+  ]
+ },
+ {
+  "from": [
+   "M.locus_L_h"
+  ],
+  "introduces_hypothesis": "None beyond the completeness of the external Gray-code census. If a member had been missed by the walk, the count 656 and the orbit count 16 could both be wrong; but the eleven NEW orbits exhibited are each verified to lie in L_32 in-harness, so the REFUTATION survives any undercount -- only the census figures would move.",
+  "provenance": [
+   {
+    "commit": "00ab2219",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003ds_locus32.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "K.crystalline.the_locus_generation_conjecture_is_false_at_32",
+  "verified_how": "The step is a classification, not a deduction: each of the 16 orbits of L_32 is tested for membership in the 16 antipodal wall pairs and the 40 decimations 2.L_16, both recomputed inside the harness. 11 orbits match neither. experiments/ns1003ds_locus32.py, 1.3 s, PASS.",
+  "via": [
+   "C.enumeration_is_forced"
+  ]
  }
 ]

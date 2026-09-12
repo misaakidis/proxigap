@@ -2088,6 +2088,17 @@ the EFFECTIVE weight floor is w ~ 29, not the AM-GM floor of 16: at L = 128 and 
 - verified: [M] model checked at rank 8 against measured means for w = 2..8; deployed row model-based
 - `b697e03` notes/PRIZE_PROOF_ROUND537_20260825.md
 
+### `M.efg_conservation`
+
+```
+for n = 2^a m with m odd, in Q(zeta_n):  e = phi(2^a) = v(2) = THE REGISTER,  f = ord_m(2),  g = phi(m)/ord_m(2) = THE NUMBER OF PLACES ABOVE 2,  and  e f g = phi(n) = [Q(zeta_n):Q]
+```
+- IDENTITY, PROVED
+- holds when: Every n. This is the standard efg = degree decomposition of the rational prime 2 in the cyclotomic field Q(zeta_n), with e, f, g read off from the 2-adic and odd parts of n. At n = 2^k the odd part is trivial, so f = g = 1 and e = phi(n): 2 is TOTALLY RAMIFIED and there is exactly ONE place above it.
+- regimes: G.smooth
+- verified: Standard algebraic number theory, and checked numerically on twelve conductors in experiments/ns1003dt_polyfold.py (0.3 s, PASS), where e, f, g are computed independently from the 2-adic valuation of n, the multiplicative order of 2 mod the odd part, and Euler phi.
+- `00ab2219` THE_OCTAVE_CHAIN.md
+
 ### `M.elementary_form`
 
 ```
@@ -2655,6 +2666,17 @@ e_{2J}(T) = e_J(Tbar) with m -> m/2  [for delta = 0]
   - [M.bond_dimension_is_odd_part] via C.angular_radial → [M.two_functors] via C.angular_radial,C.fold → [M.butterfly] via C.butterfly,C.frobenius → [M.half_adder] via C.carry_law,C.pair_free
   - [M.norm_step_is_fermat] via C.graeffe → [M.graeffe] via C.graeffe,C.frobenius → [M.half_adder] via C.carry_law,C.pair_free
 - `769537b0` notes/PRIZE_PROOF_ROUND427_20260820.md
+
+### `M.fold_is_a_polynomial_identity`
+
+```
+2 f'(X^2) = f(X) + f(-X)   and   2X g'(X^2) = f(X) - f(-X),  as identities of polynomials of degree &lt; n  (f' = f_e, g' = f_o in f(X) = f_e(X^2) + X f_o(X^2))
+```
+- IDENTITY, PROVED
+- holds when: Every f of degree &lt; n over any commutative ring, n even. The crystalline parent and witness are the even and odd parts of f under X -&gt; X^2, so the pointwise merge of ns1003cv_crystalline_path.py lines 15-22 lifts to a polynomial identity: one whole LEVEL of the tree, n/2 nodes, is ONE identity rather than n/2 node checks.
+- regimes: G.smooth
+- verified: Proved by splitting f into even and odd parts; verified coefficientwise over Z at five degrees and over F_p by a chained random-point check plus 4000 tamper trials, in experiments/ns1003dt_polyfold.py (0.3 s, PASS).
+- `00ab2219` experiments/ns1003dt_polyfold.py
 
 ### `M.fold_is_quotient_schedule`
 
@@ -4255,10 +4277,10 @@ digit_i = #{ triples of T : (a+b+c mod 2h) contains i bitwise } mod 2,   and it 
 ### `M.locus_L_h`
 
 ```
-L_h = { V subset Z/h : e_3(V) = 0 in F_2[y]/(y^h - 1) };   |L_8| = 4 of 2^8 (1.56%), sizes {6};   |L_16| = 40 of 2^16 (0.061%), sizes {6,10,14}
+L_h = { V subset Z/h : e_3(V) = 0 in F_2[y]/(y^h - 1) };   |L_8| = 4 of 2^8 (1.56%), 1 orbit;   |L_16| = 40 of 2^16 (0.061%), 4 orbits;   |L_32| = 656 of 2^32 (1.53e-5%), 16 orbits, 11 of them NEW
 ```
 - DEFINITION, PROVED
-- holds when: Exhaustive at h = 8 and h = 16. The digit-0 word test -- e_3(V) nonzero mod 2 -- empties the two-digit branch outright in one h-bit comparison, so the two-digit binding statement has content ONLY on L_h. Unknown above h = 16: the orbit count of L_32 is the open number.
+- holds when: Exhaustive at h = 8, 16 and 32. The digit-0 word test -- e_3(V) nonzero mod 2 -- empties the two-digit branch outright in one h-bit comparison, so the two-digit binding statement has content ONLY on L_h. The orbit count is 1, 4, 16 at h = 8, 16, 32, i.e. 4^(k-3) over these three conductors: it GROWS. Unknown above h = 32.
 - regimes: G.smooth
 - verified: Exhaustive enumeration at h = 8 (256 members) and h = 16 (65 536 members), with the orbit decomposition computed under the affine group; harness experiments/ns1003cy_locus.py, banked in the same commit. The 40 at h = 16 is the same count as the census at conductor 16.
 - `64565d4c` notes/CRYSTALLINE_SAFETY_PLAN_20260911.md
@@ -7148,7 +7170,7 @@ kill-failure  <=>  A*b = gamma + Q     (affine in the sign word);   injective ph
 (2D)  for every pair-free member,  C not in im Psi,  where  Psi(d) = sigma_3(d) + e_1 d^2 + e_2 d  on F_2[y]/(y^h - 1)  and  C = (e_3(T_0)/2) mod 2
 ```
 - IDENTITY, MEASURED
-- holds when: [T-enum] at h at most 16, [M] at h = 32, OPEN above. It is the two-digit form of crystalline binding -- the efficient protocol -- and NOT the binding statement itself, which already holds unconditionally at about 3 log_2 h digits. Three reductions make it finite-shaped: the locus L_h, affine equivariance, and the identification of the orbits with the campaign's own families.
+- holds when: VERIFIED at h = 8 (1 orbit check), h = 16 (4) and h = 32 (16); OPEN above. It is a CENSUS, conductor by conductor, not a theorem: the decimation induction that would have made it parametric is dead, because 11 of the 16 orbits of L_32 are neither wall pairs nor decimations (K.crystalline.the_locus_generation_conjecture_is_false_at_32). Content only on the locus L_h, since the digit-0 word test e_3(V) nonzero mod 2 empties the branch in one h-bit comparison.
 - regimes: G.smooth
 - verified: C not in im Psi verified on EVERY orbit representative at h = 8 (one orbit) and h = 16 (four orbits); the reductions R1, R2, R3 are each verified in the harness. Harness experiments/ns1003cy_locus.py, banked in the same commit. Measured at h = 32, unverified above.
 - `64565d4c` notes/CRYSTALLINE_SAFETY_PLAN_20260911.md

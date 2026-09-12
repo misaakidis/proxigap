@@ -390,6 +390,7 @@
   ],
   "asks": "How many affine orbits does the locus L_32 = {V subset Z/32 : e_3(V) = 0 in F_2[y]/(y^32 - 1)} have, and is every orbit an antipodal wall pair or a decimation of a smaller locus? L_8 is exactly one orbit (the wall pair); L_16 is four, containing the wall pair and 2.L_8 plus two orbits not yet identified.",
   "buys": "It decides whether the two-digit binding statement is a theorem or a census. If the orbit count stays small and every orbit is a wall pair or a decimation, the decimation induction closes (2D) parametrically; if it grows with h, (2D) likely has no parametric proof and stays conductor-by-conductor. The note calls it the single most informative number in the plan.",
+  "killed_by": "00ab2219",
   "provenance": [
    {
     "anchor": "this whole plan is the orbit count of `L_{32}`.* If it stays small and every orbit is a wall pair or",
@@ -398,7 +399,10 @@
     "file": "notes/CRYSTALLINE_SAFETY_PLAN_20260911.md"
    }
   ],
-  "settled_by": "Not by enumerating 2^32. Either solve e_3(V) = 0 as an algebraic system over F_2, or search orbit space directly -- the affine group has order h.phi(h)/2 and e_3 evaluates in O(m) word operations."
+  "settled_by": "Not by enumerating 2^32. Either solve e_3(V) = 0 as an algebraic system over F_2, or search orbit space directly -- the affine group has order h.phi(h)/2 and e_3 evaluates in O(m) word operations.",
+  "standing": "SUPERSEDED",
+  "superseded_by": "K.crystalline.the_locus_generation_conjecture_is_false_at_32",
+  "why_closed": "ANSWERED 2026-09-12, commit 00ab2219. |L_32| = 656 in 16 affine orbits, and 11 of the 16 are neither an antipodal wall pair nor a decimation of L_16. The question named its own criterion and both halves fail: the orbit count GREW (1, 4, 16 at h = 8, 16, 32, i.e. 4^(k-3)) and the new orbits are the majority. So the generation conjecture is refuted and (2D) is a CENSUS, conductor by conductor, not a theorem. (2D) itself still holds at h = 32, by sixteen orbit checks. Method used: exhaustive Gray-code walk over all 2^32 subsets with an O(1) update of (e_1,e_2,e_3) in C, then re-verified in stdlib Python by experiments/ns1003ds_locus32.py."
  },
  "Q.phase_word_p2_nonzero": {
   "about": [

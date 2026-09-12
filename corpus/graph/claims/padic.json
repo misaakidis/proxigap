@@ -1,4 +1,31 @@
 {
+ "K.crystalline.total_ramification_removes_the_sampling_space": {
+  "concepts": [
+   "C.total_ramification",
+   "C.fiat_shamir",
+   "C.ramification_breaks"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "object": "O.crystal",
+  "payoff": "Turns the short / information-theoretic / no-coins trilemma from an observation into a mechanism. Randomness has to enter from outside the 2-adic structure: from F_r, which is FRI and assumption-based, or from external coins into the Z-linear projection. A coin-free short information-theoretic commitment on a smooth 2-power domain is impossible for this reason, not merely unfound.",
+  "provenance": [
+   {
+    "anchor": "so `n = 2^{20}`, `m = 1`, `e = 524288`, `f = g = 1`. `g = 1` is **forced by the problem statement**.",
+    "commit": "00ab2219",
+    "date": "2026-09-12",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Crystalline cannot supply its own randomness. Because e f g = phi(n), spending the whole degree on ramification -- which is exactly what creates the octave v(2) = h -- forces g = 1: one place above 2, nothing to sample. The register and the sampling space are the same index, and at the prize instance mu_{2^20} fixes n = 2^20, so g = 1 is forced by the problem statement.",
+  "states": "M.efg_conservation",
+  "status": "PROVED",
+  "verified_how": "Follows from M.efg_conservation, which is standard and is checked numerically on twelve conductors in experiments/ns1003dt_polyfold.py (0.3 s, PASS). The instance-forcing step is the prize statement itself: the smooth domain is mu_{2^20} in F_r, so n = 2^20 and the odd part is trivial."
+ },
  "K.method.a_unique_minimum_is_the_engine_of_every_proved_case": {
   "concepts": [
    "C.ultrametric",

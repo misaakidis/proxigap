@@ -1240,7 +1240,7 @@
 |---|---|---|
 | Q.answer_point_independence | Are the two triples of routes to the answer point the same three routes? The chain's audit says it is forced three independent ways -- geometry, arithmetic, dynamics -- while the digital landing document gives three derivations named linear geometry, tree and spectrum. | the difference between three independent confirmations and six, or between three and fewer than three. This is the exact failure the corpus was rebuilt to prevent: 'eight independent routes' that all stopped at the same bound because they were not eight routes |
 
-**Not read yet** — 3764 mention(s) of 'code C = RS[F, mu_n, kappa]', 'code' across 878 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 3765 mention(s) of 'code C = RS[F, mu_n, kappa]', 'code' across 879 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1347,7 +1347,7 @@
 - **NOT** the ladder — the ladder is the antipodal pencil's exact count and is smaller by D, exponential in n (2^23.7 at n=256)
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
 - kin: O.ladder — separation: D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P, P = n/4
-- **54 live · 6 closed · 21 step(s) · 0 bridge(s) · 3 review(s) · 3 question(s)**
+- **58 live · 7 closed · 23 step(s) · 0 bridge(s) · 3 review(s) · 3 question(s)**
 
 **Live**
 
@@ -1367,6 +1367,8 @@
 | K.coding.the_fibre_is_a_constant_weight_code | The one technique that fires: the fibre IS a constant-weight code, so the packing bound IS its Johnson bound -- and the Delsarte improvement on it is a theorem with exact rational dual witnesses at all 98 cells. | THM | LIVE | NOTE |
 | K.combinatorics.crystal_is_the_littlewood_offord_extremal | Both terminal statements are Littlewood-Offord problems, and the crystal is the Erdos/Sperner extremal: safety IS anticoncentration. The Boolean lattice, the cellular automaton and the Sierpinski curve are one object. | PROVED | LIVE | COMMIT |
 | K.complexity.the_transducers_fine_state_is_not_bounded | On the tower the certificate reads as a transducer with a four-phase output alphabet, and a section's fine part moves the phase and never the valuation. But the fine state quadruples per level -- 16, 64, at least 172 at conductors 64, 128, 256 -- so it is not bounded; only the coarse state is stable, at 10 to 12. | MEASURED | LIVE | COMMIT |
+| K.crystalline.the_identity_compresses_the_fold_not_the_binding | The polynomial identity certifies one whole level of the fold at a single random point, but it says nothing about where the verifier's values f(z) and f(-z) come from. It compresses the fold, not the binding, and obtaining those values still needs a Merkle tree, a polynomial commitment, or the counting bound. That route is FRI, not a new mechanism. | PROVED | LIVE | NOTE |
+| K.crystalline.total_ramification_removes_the_sampling_space | Crystalline cannot supply its own randomness. Because e f g = phi(n), spending the whole degree on ramification -- which is exactly what creates the octave v(2) = h -- forces g = 1: one place above 2, nothing to sample. The register and the sampling space are the same index, and at the prize instance mu_{2^20} fixes n = 2^20, so g = 1 is forced by the problem statement. | PROVED | LIVE | NOTE |
 | K.lattice.poisson_calibration_fences_the_evidence | With 3^L vectors and norms in [1, L^{L/2}], the Poisson estimate for the accident count is asymptotically right and LOCALLY MEANINGLESS. Every toy-scale measurement of the dirty side in this programme sits in the failing regime. | PROVED | LIVE | NOTE |
 | K.lattice.residue_is_blocked_for_stated_reasons | The general theorem for the residue is blocked by TWO INDEPENDENT STRUCTURAL OBSTRUCTIONS, not by unfinished effort: the subgroup is p^{1/32} where nontrivial Gauss-sum bounds need about p^{1/4}, and the ternary cube sits below the lattice's smoothing scale. Both say the same thing -- the count is a discrepancy question in exactly the regime where discrepancy is not controlled. | PROVED | LIVE | NOTE |
 | K.lattice.three_objects_are_called_the_weight_floor | THREE different statements are called the weight floor: the LIVE ideal-lattice minimum w >= p^{2/d} (16 at deployed parameters), the REFUTED odd-tower ambiguity threshold, and the EFFECTIVE floor w ~ 29 where the accident mass actually sits. The first two share only the phrase; the third refines the first by nearly a factor of two. | PROVED | LIVE | NOTE |
@@ -1395,8 +1397,10 @@
 | M.cube_local_max | the cube is a strict local maximum of the dispersion problem, at every temperature | PROVED | LIVE | COMMIT |
 | M.delsarte_dual_witnesses | the Delsarte improvement holds with exact rational dual witnesses at all 98 cells | THM | LIVE | NOTE |
 | M.effective_weight_floor | the EFFECTIVE weight floor is w ~ 29, not the AM-GM floor of 16: at L = 128 and log2 p = 256, log2\\|N(v)\\| has mean (L/2) log2(w/e^gamma) and SD ~ 10.5, so 256 sits at +5.1 SD for w = 16 and -0.2 SD for w = 29 | MEASURED | LIVE | NOTE |
+| M.efg_conservation | for n = 2^a m with m odd, in Q(zeta_n):  e = phi(2^a) = v(2) = THE REGISTER,  f = ord_m(2),  g = phi(m)/ord_m(2) = THE NUMBER OF PLACES ABOVE 2,  and  e f g = phi(n) = [Q(zeta_n):Q] | PROVED | LIVE | NOTE |
 | M.fibre_degeneracy | D: 'both' and 'neither' have the same sum, so the 4 states of an antipodal pair collapse to 3 | PROVED | LIVE | COMMIT |
 | M.fibre_is_constant_weight | the fibre IS a constant-weight code, and the packing bound IS its Johnson bound | PROVED | LIVE | NOTE |
+| M.fold_is_a_polynomial_identity | 2 f'(X^2) = f(X) + f(-X)   and   2X g'(X^2) = f(X) - f(-X),  as identities of polynomials of degree &lt; n  (f' = f_e, g' = f_o in f(X) = f_e(X^2) + X f_o(X^2)) | PROVED | LIVE | NOTE |
 | M.folded_times_squarefree | splitting T into fully-paired cells P and unpaired points U, \\|T\\| = 2\\|P\\| + \\|U\\|:   E_T(z) = prod_{a in P} (1 - zeta^{2a} z^2) * prod_{u in U} (1 + zeta^u z)   -- A FOLDED PART TIMES A SQUARE-FREE PART | PROVED | LIVE | NOTE |
 | M.graham_sloane_window | Graham-Sloane pins the packing problem to a 3-bit window; the combinatorial route is short by 108.6 bits | PROVED | LIVE | COMMIT |
 | M.instance_density | the base-rank instance has density  128 log2(3) / 256 = 0.79 < 0.9408,  so it is LOW-DENSITY SUBSET SUM, decided by lattice reduction in dimension 128 | PROVED | LIVE | NOTE |
@@ -1416,6 +1420,7 @@
 | K.coding.elementary_routes_priced_and_closed | The elementary routes are priced and closed with exact constants: the log-convexity mechanism, the compression lemma, naive symmetrisation, plurality moments at every order, and the naive fibre tower all fail, most by measurement rather than by argument. | PROVED | TERMINAL | COMMIT |
 | K.coding.lossy_keystone_suffices | There are 26.6 bits of slack at the prize instance, so a lossy Keystone suffices. | DERIV | SUPERSEDED | COMMIT |
 | K.coding.margin_17_5_bits | The census margin at the prize instance is 17.5 bits. | DERIV | REFUTED | COMMIT |
+| K.crystalline.the_locus_generation_conjecture_is_false_at_32 | The conjecture that L_h is generated by the antipodal wall pairs under the affine group and decimation is FALSE. At h = 32 the locus has 656 members in 16 affine orbits, eleven of which are neither a wall pair nor a decimation of L_16, and the orbit count grows 1, 4, 16. | MEASURED | REFUTED | NOTE |
 | K.padic.the_ground_component_law_broke_where_its_own_rule_predicted | The ground component's law G = 9h/4 holds as a digit count at conductors 128 to 1024 and fails at 2048, where it is 2h -- so it is retracted as an identity. The cancellation rule banked one section earlier reproduces the run and predicts the break, so the refutation came from the campaign's own mechanism rather than from a surprise. | MEASURED | REFUTED | COMMIT |
 | M.base_constant_bracket | beta_free = c*N  with  c in [0.82, H]   (floor proved-modulo, cap entropy, cap measured) | DERIV | REFUTED | NOTE |
 
@@ -1444,6 +1449,8 @@
 | M.sliver_identity | M.crystal_count | C.sperner | LIVE | the sliver identity relates the central binomial to the crystal's index |
 | M.distinct_value_growth | M.census_exponent | C.entropy_census | LIVE | the growth law prices the suppression the exponent assumes |
 | M.E_C_exact+M.K_growth_logarithmic | M.condensate_is_coset_count | C.condensate | LIVE | the exact fibre polynomial and the growth rate pin the condensate's size |
+| M.efg_conservation | K.crystalline.total_ramification_removes_the_sampling_space | C.total_ramification | LIVE | Substitute m = 1 into e f g = phi(n): f = ord_1(2) = 1 and g = phi(1)/1 = 1, so e = phi(n) and there is a single place above 2. The step is one substitution; the instance-forcing input (n = 2^20, from the smooth domain mu_{2^20}) comes from the prize statement, not from the corpus. |
+| M.locus_L_h | K.crystalline.the_locus_generation_conjecture_is_false_at_32 | C.enumeration_is_forced | LIVE | The step is a classification, not a deduction: each of the 16 orbits of L_32 is tested for membership in the 16 antipodal wall pairs and the 40 decimations 2.L_16, both recomputed inside the harness. 11 orbits match neither. experiments/ns1003ds_locus32.py, 1.3 s, PASS. |
 
 **Literature**
 
@@ -1776,7 +1783,7 @@
 
 - **of** ['T', 'j'] → a ring element of Z[zeta_n]; its vanishing defines the family
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **227 live · 12 closed · 167 step(s) · 0 bridge(s) · 19 review(s) · 3 question(s)**
+- **227 live · 12 closed · 168 step(s) · 0 bridge(s) · 19 review(s) · 3 question(s)**
 
 **Live**
 
@@ -1908,7 +1915,7 @@
 | M.lit.grs_dual_multipliers | the GRS dual's multipliers are 1/V_D'(x);   on mu_n this becomes x/n | THM | LIVE | NOTE |
 | M.lit.ht_stride_dyadic | Hartmann-Tzeng's stride condition gcd(c,n) < delta  reads  2^{v_2(c)} < delta   at n = 2^b | THM | LIVE | NOTE |
 | M.localization_theorem | digit_i = #{ triples of T : (a+b+c mod 2h) contains i bitwise } mod 2,   and it depends ONLY on the occupancy of the residue classes mod 2^{bitlen(i)} | PROVED | LIVE | NOTE |
-| M.locus_L_h | L_h = { V subset Z/h : e_3(V) = 0 in F_2[y]/(y^h - 1) };   \\|L_8\\| = 4 of 2^8 (1.56%), sizes {6};   \\|L_16\\| = 40 of 2^16 (0.061%), sizes {6,10,14} | PROVED | LIVE | NOTE |
+| M.locus_L_h | L_h = { V subset Z/h : e_3(V) = 0 in F_2[y]/(y^h - 1) };   \\|L_8\\| = 4 of 2^8 (1.56%), 1 orbit;   \\|L_16\\| = 40 of 2^16 (0.061%), 4 orbits;   \\|L_32\\| = 656 of 2^32 (1.53e-5%), 16 orbits, 11 of them NEW | PROVED | LIVE | NOTE |
 | M.lucas_digits_of_zeta | digit_i(zeta^e) = C(e,i) mod 2 = [ i subset e ]   for i &lt; h;   and hence  e_j(T) = sum_i n_i p^i  with  n_i = #{ S, \\|S\\| = j : i subset sigma(S) mod h } | PROVED | LIVE | NOTE |
 | M.mass_quantization | MASS QUANTIZATION: no phase set has mass = 0 mod 4 and none has mass = 1 mod 4, so every phase set has mass = 2 mod 4, with minimal mass 6 | THM | LIVE | NOTE |
 | M.master_equation | c_m(E_2) = sum_{D < D', D + D' = m} c_D c_{D'}  +  C(c_{m/2}, 2)   mod 2   -- the winding is a QUADRATIC FORM in the support's up-set counts | DERIV | LIVE | NOTE |
@@ -2198,6 +2205,7 @@
 | M.crystalline_parity_split | M.descent_inequality_D | C.ultrametric, C.ultrametric_energy | REFUTED | none -- the step is the error and (D) itself still stands on 33 868 sections. The minimum is NOT at u = j': A's even layers are units (v_h(a_u) = 0 by Lucas) and they pair with odd w where v(b_w) = h-2, so those terms sit far BELOW the j' term. At h = 64, a = 3, ground section, the minimum is 62 attained at all sixteen even u, the j' term is at 120, and the true value is 98. The depth comes from cancellation among the shallow even-u terms, not from domination. D6 records the j' term as minimal in 0 of 7 cells. |
 | M.general_ground_is_h_n_of_removed_roots | M.general_T1 | C.fold, C.ultrametric | LIVE | The fold's no-cancellation argument, applied with the general ground in place of the wall pair's q_j. P7 measures the coverage at \\|R\\| = 1, 2, 3, 4 with zero violations, harness experiments/ns1003dm_onepoint.py. |
 | M.two_leaf_node_is_one_distance+M.merge_rule_min_plus_parity | M.T1_constant_is_a_sum_of_level_payments | C.ultrametric, C.merkle_readout | LIVE | L3-L8 in the note: the antipodal merge gives v = h/2 for all four sign choices, the orphan sum gives 2^a for all signs, and the tower step preserves a while dropping k by one. Checked on random trees and on every sampled section at b = 1 and b = 2. Harness experiments/ns1003dl_merge.py. |
+| M.locus_L_h | K.crystalline.the_locus_generation_conjecture_is_false_at_32 | C.enumeration_is_forced | LIVE | The step is a classification, not a deduction: each of the 16 orbits of L_32 is tested for membership in the 16 antipodal wall pairs and the 40 decimations 2.L_16, both recomputed inside the harness. 11 orbits match neither. experiments/ns1003ds_locus32.py, 1.3 s, PASS. |
 
 **Literature**
 
@@ -2577,7 +2585,7 @@
 | Q.ladder_rungs | The fold ladder gives e_j(pi^t T) = 0 mod 2 at every level t. Rung 1 is 416-A and rung 2 is 418-E. What do rungs 3..k-1 give? | unknown -- and that is the point: the range was never touched, and the ladder's own round says reciprocity is what makes its range sufficient |
 | Q.pinned_converse | Is the converse true — is every solution at j = 1 mod 4 cell-closed, not merely counted by the same number? | closes a quarter of the pencils outright |
 
-**Not read yet** — 6803 mention(s) of 'family F_j', 'family' across 1467 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 6804 mention(s) of 'family F_j', 'family' across 1467 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -2928,7 +2936,7 @@
 | M.lit.line_ball_cap | [YZ26] Lemma 3.2:  if the affine line l is not contained in B_{E+} then  \\|l ∩ B_E\\| <= (E+ + 1)/(E+ - E + 1);   at E+ = E this reads  <= E + 1 | THM | LIVE | NOTE |
 | M.lit.slack_is_necessary | [YZ26] Thm 3.3:  at ZERO SLACK (E+ = E) one cannot do better than error ~ E/q -- an explicit syndrome line violates the strong (E, E, (K-1)/q) proximity-gap conclusion for every linear code with d(C) >= 2E + 2 | THM | LIVE | NOTE |
 
-**Not read yet** — 5748 mention(s) of 'line {u + gamma v}', 'line' across 1549 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 5749 mention(s) of 'line {u + gamma v}', 'line' across 1549 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -2937,7 +2945,7 @@
 | 89 | Proxigap/Domain/DEEP.md |
 | 68 | CHAIN.md |
 | 63 | THE_BOOLEAN_CHART.md |
-| 58 | THE_OCTAVE_CHAIN.md |
+| 59 | THE_OCTAVE_CHAIN.md |
 | 54 | lines_above_johnson.md |
 | 51 | notes/proximity-visual.html |
 | 48 | bridging_lemma.md |
@@ -3395,7 +3403,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | M.toggle_lemma | M.kneser_ekr | C.join_confinement | UNVERIFIED | column supports in closed form make the span problem a down-set problem |
 | M.descent_is_berlekamp_massey | M.ultrametric_energy | C.ultrametric_energy | LIVE | the resultant of the two halves is the product over pairs -- the same number as the energy |
 
-**Not read yet** — 1001 mention(s) of 'shadow S = T mod h', 'shadow' across 359 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1002 mention(s) of 'shadow S = T mod h', 'shadow' across 359 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -4396,7 +4404,13 @@ the tensor-network width of a state; for RS states it is deg+1, and for the peri
 
 the fold read as one butterfly stage: addresses are the Fourier spectrum of the configuration's indicator, and the tower is the transform
 
-- **0 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **1 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.crystalline.the_identity_compresses_the_fold_not_the_binding | The polynomial identity certifies one whole level of the fold at a single random point, but it says nothing about where the verifier's values f(z) and f(-z) come from. It compresses the fold, not the binding, and obtaining those values still needs a Merkle tree, a polynomial commitment, or the counting bound. That route is FRI, not a new mechanism. | PROVED | LIVE | NOTE |
 
 **Derivation steps**
 
@@ -5154,7 +5168,7 @@ reading the census as (n/2)H(delta) with a Stirling correction, which makes doma
 
 the <3> sampler has zero entropy and batching is provably unavailable, so soundness cannot be amplified: the proof must be an enumeration. That is a theorem about the setting, not an apology for the method
 
-- **6 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **6 live · 1 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5166,6 +5180,18 @@ the <3> sampler has zero entropy and batching is provably unavailable, so soundn
 | K.coding.the_digit_ladder_is_circular | The digit ladder is a decision procedure, not a proof: it is exact but its termination is equivalent to the theorem, so one inequality must be injected from outside. Both executioners do exactly that -- exact LTE at 2, and the orbit-sum obstruction. | THM | LIVE | NOTE |
 | K.complexity.the_proof_must_be_an_enumeration | The proof must be an enumeration: the <3> sampler has zero entropy and batching is provably unavailable, so soundness cannot be amplified. That is a theorem about the setting, not an apology for the method. | THM | LIVE | NOTE |
 | K.method.the_search_under_reported_and_delayed_the_refutation | The digit-ladder commit flagged that a logarithmic digit budget contradicts the (K1++) window once k is at least 7, and could not settle it because coset sampling returned 148 at the decisive cell -- below that cell's own ground of 154. The figure was a trapped hill climb; a single flip gives 160 and settles it. The flag was right and the measurement blocked it. | MEASURED | LIVE | NOTE |
+
+**Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.crystalline.the_locus_generation_conjecture_is_false_at_32 | The conjecture that L_h is generated by the antipodal wall pairs under the affine group and decimation is FALSE. At h = 32 the locus has 656 members in 16 affine orbits, eleven of which are neither a wall pair nor a decimation of L_16, and the orbit count grows 1, 4, 16. | MEASURED | REFUTED | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.locus_L_h | K.crystalline.the_locus_generation_conjecture_is_false_at_32 | C.enumeration_is_forced | LIVE | The step is a classification, not a deduction: each of the 16 orbits of L_32 is tested for membership in the 16 antipodal wall pairs and the 40 decimations 2.L_16, both recomputed inside the harness. 11 orbits match neither. experiments/ns1003ds_locus32.py, 1.3 s, PASS. |
 
 ## `C.equidistribution` — adelic equidistribution
 
@@ -5332,7 +5358,7 @@ the depth ladder is the digit stream of the Fermat quotient at 3, with the sub-c
 
 where an IOP becomes an argument: BCS, state restoration, round-by-round error. Carries its own break ([KRS25], GKR+MLPCS) and its own defences, and is the layer at which every eps_pg / eps_ca / eps_mca is finally cashed into bits
 
-- **4 live · 0 closed · 0 step(s) · 0 bridge(s) · 7 review(s) · 0 question(s)**
+- **6 live · 0 closed · 1 step(s) · 0 bridge(s) · 7 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5341,7 +5367,15 @@ where an IOP becomes an argument: BCS, state restoration, round-by-round error. 
 | K.coding.only_one_fs_defence_is_deployable | Of the three Fiat-Shamir defences in this corpus only one is both uncontested and deployable today: restricting the circuit is rebutted in print as 'highly impractical', XFS covers 3-message protocols only, and the third -- a non-algebraic CHALLENGE hash even when the tree hash is algebraic -- restricts the hash, not the circuit, so the objection does not reach it. | PROVED | LIVE | NOTE |
 | K.coding.the_deployed_hazard_is_not_proximity | An orthogonal, already-demonstrated deployed hazard exists and it is not about proximity gaps: [KRS25] breaks Fiat-Shamir for GKR + MLPCS, and [CGHLL26] s5.4 concedes 'it is hard to reason that certain circuits are not hiding the logic of the Fiat-Shamir round'. Naming it shows where the real deployed risk currently sits. | PROVED | LIVE | NOTE |
 | K.coding.the_prize_is_the_one_unproved_link | The prize is the one unproved link in an otherwise complete chain: [Hab22] s5.4 says the conjectured FRI soundness 'is not good enough to argue the security of DEEP-ALI beyond the Guruswami-Sudan list decoding bound', and the only route offered is now false. Every other link from the code to the deployed number is proved and citable. | PROVED | LIVE | NOTE |
+| K.crystalline.the_identity_compresses_the_fold_not_the_binding | The polynomial identity certifies one whole level of the fold at a single random point, but it says nothing about where the verifier's values f(z) and f(-z) come from. It compresses the fold, not the binding, and obtaining those values still needs a Merkle tree, a polynomial commitment, or the counting bound. That route is FRI, not a new mechanism. | PROVED | LIVE | NOTE |
+| K.crystalline.total_ramification_removes_the_sampling_space | Crystalline cannot supply its own randomness. Because e f g = phi(n), spending the whole degree on ramification -- which is exactly what creates the octave v(2) = h -- forces g = 1: one place above 2, nothing to sample. The register and the sampling space are the same index, and at the prize instance mu_{2^20} fixes n = 2^20, so g = 1 is forced by the problem statement. | PROVED | LIVE | NOTE |
 | K.quantum.grover_is_a_ceiling_not_a_floor | Grover is a ceiling on a structured problem, never a floor: [BBBV97]'s Omega(sqrt N) optimality holds only for UNSTRUCTURED search. So 'both routes halve' should read 'both GENERIC routes halve', which is precisely why the algebraic Fiat-Shamir round matters. | PROVED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.efg_conservation | K.crystalline.total_ramification_removes_the_sampling_space | C.total_ramification | LIVE | Substitute m = 1 into e f g = phi(n): f = ord_1(2) = 1 and g = phi(1)/1 = 1, so e = phi(n) and there is a single place above 2. The step is one substitution; the instance-forcing input (n = 2^20, from the smooth domain mu_{2^20}) comes from the prize statement, not from the corpus. |
 
 **Literature**
 
@@ -5475,7 +5509,7 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 
 in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts on the degree as well as the domain
 
-- **21 live · 1 closed · 21 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
+- **21 live · 2 closed · 22 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5507,6 +5541,7 @@ in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts o
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.crystalline.the_locus_generation_conjecture_is_false_at_32 | The conjecture that L_h is generated by the antipodal wall pairs under the affine group and decimation is FALSE. At h = 32 the locus has 656 members in 16 affine orbits, eleven of which are neither a wall pair nor a decimation of L_16, and the orbit count grows 1, 4, 16. | MEASURED | REFUTED | NOTE |
 | K.padic.the_two_lemma_proof_shape_is_dead | The two-lemma proof shape is dead: in the Frobenius identity the convolution's minimal-valuation terms ALWAYS tie, so the second layer is cancellation and not a leading term that could be read off. Checked on every divisible layer of 260 random fold-injective sets, with no exception. | MEASURED | REFUTED | COMMIT |
 
 **Derivation steps**
@@ -5534,6 +5569,7 @@ in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts o
 | M.address_ultrametric | M.leak_ladder | C.leak_ladder, C.frobenius | LIVE | lifting the exponent on the sampler's powers gives the per-shell antipodal depths |
 | M.mass_quantization | M.minimal_mass_safety | C.frobenius | LIVE | minimal mass 6, and every mass-6 member is a lift tower over the base |
 | M.minimal_mass_safety+M.mass_quantization | M.safety_criterion | C.frobenius, C.pair_free | LIVE | induction on the conductor through the lift equivalence, with the mass-6 stratum closed |
+| M.locus_L_h | K.crystalline.the_locus_generation_conjecture_is_false_at_32 | C.enumeration_is_forced | LIVE | The step is a classification, not a deduction: each of the 16 orbits of L_32 is tested for membership in the 16 antipodal wall pairs and the 40 decimations 2.L_16, both recomputed inside the harness. 11 orbits match neither. experiments/ns1003ds_locus32.py, 1.3 s, PASS. |
 
 **Bridges**
 
@@ -6621,7 +6657,7 @@ a configuration is its Merkle tree of carry words, and the collision law says th
 
 tree depth and q-adic depth are the same coordinate: the q-adic expansion of a certificate is the Merkle path of its configuration, read root-first
 
-- **5 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **6 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -6629,6 +6665,7 @@ tree depth and q-adic depth are the same coordinate: the q-adic expansion of a c
 |---|---|---|---|---|
 | K.coding.crystalline_binding_is_an_efficiency_question | Binding at the ramified place already holds unconditionally: a record carried to about 3 log_2 h digits has a mod-2^k zero that IS an exact zero, and the exact branch is empty by the proved Z-safety(3) theorem. The two-digit statement buys the efficient protocol and rescues nothing, so what is open here is efficiency, not security. | PROVED | LIVE | NOTE |
 | K.complexity.the_merkle_step_has_no_bounded_state_automaton | Three independent measurements say the same thing: the state width of the Merkle step grows with the conductor. Feeding the automaton the valuation plus r digits, r = 1 and r = 2 clash and the smallest width that closes is 3 at h = 8 and 12 at h = 16. The induction must be run as a finite computation at the named conductor, not as a parametric automaton. | MEASURED | LIVE | NOTE |
+| K.crystalline.the_identity_compresses_the_fold_not_the_binding | The polynomial identity certifies one whole level of the fold at a single random point, but it says nothing about where the verifier's values f(z) and f(-z) come from. It compresses the fold, not the binding, and obtaining those values still needs a Merkle tree, a polynomial commitment, or the counting bound. That route is FRI, not a new mechanism. | PROVED | LIVE | NOTE |
 | K.padic.the_proof_object_is_a_digit_and_an_authentication_path | Because the residue field is F_2, a record IS a binary digit string and the ball tree IS the binary tree, so the proof object is forced: a proof that e_j(T) is nonzero is a digit index D plus an authentication path showing digit D is 1. Every combine on the path is an XOR, and every step is checked locally, a node against its own inputs only. | PROVED | LIVE | NOTE |
 | K.padic.the_tower_is_one_recursion_of_h_bits | The whole tower is one recursion: a node is exactly h bits, the merge is a carry-free convolution in F_2[t]/(t^h), and the valuation is the lowest set bit. Every node whose depths stay under one octave is section-blind, and measurement puts that threshold at the very top -- so the entire section-dependence sits in the LAST merge. | PROVED | LIVE | NOTE |
 | M.merkle_depth | v_q(1 - zeta_{2^a}) = n/2^a | PROVED | LIVE | NOTE |
@@ -7310,12 +7347,13 @@ the kernel of vanishing sums at order n reduces to the squarefree radical: K(mu_
 
 the breaks of the local Galois group sit at the ruler values, and the deepest break is the half-turn. Phase is the sub-break Frobenius regime, free; the kill is the last break's arithmetic -- which is the co-ruler's weight-1 window, the mid band, one fact
 
-- **2 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **3 live · 0 closed · 4 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.crystalline.total_ramification_removes_the_sampling_space | Crystalline cannot supply its own randomness. Because e f g = phi(n), spending the whole degree on ramification -- which is exactly what creates the octave v(2) = h -- forces g = 1: one place above 2, nothing to sample. The register and the sampling space are the same index, and at the prize instance mu_{2^20} fixes n = 2^20, so g = 1 is forced by the problem statement. | PROVED | LIVE | NOTE |
 | K.cyclotomic.two_routes_land_on_the_same_residue_locus | S1 + S2 + S1' certify every (fold, layer) cell in every scan except the middle layer of the wall pairs with 16 dividing d -- one family, one layer, per conductor. NS1003 section 114 reached exactly that locus by a completely different route, as "the first rung at the middle layer is solvable if and only if 16 divides d". Neither cites the other. | PROVED | LIVE | NOTE |
 | K.padic.the_saturation_law_is_a_ground_not_a_ceiling | 5h/2 - 6 is the GROUND of one family at the middle layer, measured over conductors, and it was carried since 2026-09-07 as if it bounded the maximum over sections. It does not: at h = 64, a = b = 5 a single flip reaches 160. The depth saturating at 2 is a fact about that family's untwisted section only. | PROVED | LIVE | NOTE |
 
@@ -7326,6 +7364,7 @@ the breaks of the local Galois group sit at the ruler values, and the deepest br
 | M.address_ultrametric | M.tiv_ramification | C.frobenius, C.ramification_breaks | LIVE | the ruler values are the ramification breaks, and lifting the exponent places the involution |
 | M.tiv_ramification | M.two_digit_reduction | C.ramification_breaks | LIVE | phase is the sub-break regime and the kill is the last break's arithmetic |
 | M.tiv_ramification | M.tiv_is_chi_minus2 | C.the_comma, C.ramification_breaks | LIVE | the antipode's class modulo the sampler's group IS the character's value at -1 |
+| M.efg_conservation | K.crystalline.total_ramification_removes_the_sampling_space | C.total_ramification | LIVE | Substitute m = 1 into e f g = phi(n): f = ord_1(2) = 1 and g = phi(1)/1 = 1, so e = phi(n) and there is a single place above 2. The step is one substitution; the instance-forcing input (n = 2^20, from the smooth domain mu_{2^20}) comes from the prize statement, not from the corpus. |
 
 **Not read yet** — 4 mention(s) of 'ramification ladder as the ruler', 'ramification breaks', 'ramification_breaks' across 3 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -8346,13 +8385,14 @@ the attempt to read the domain as a complete physical theory: particles, gravity
 
 for n = 2^k the prime 2 is totally ramified in Z[zeta_n]; the residue field is F_2, so every domain point is 1 mod q
 
-- **10 live · 0 closed · 6 step(s) · 0 bridge(s) · 3 review(s) · 0 question(s)**
+- **11 live · 0 closed · 7 step(s) · 0 bridge(s) · 3 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.coding.bound_is_domain_invariant | The bound is a domain invariant but the safety is not: #bad gamma <= C(n/2, kappa/2+1) contains only (n, kappa) and no field data, yet the comparison against eps*\\|F\\| is archimedean. The object is produced entirely by q; infinity only measures it. | PROVED | LIVE | COMMIT |
+| K.crystalline.total_ramification_removes_the_sampling_space | Crystalline cannot supply its own randomness. Because e f g = phi(n), spending the whole degree on ramification -- which is exactly what creates the octave v(2) = h -- forces g = 1: one place above 2, nothing to sample. The register and the sampling space are the same index, and at the prize instance mu_{2^20} fixes n = 2^20, so g = 1 is forced by the problem statement. | PROVED | LIVE | NOTE |
 | K.cyclotomic.coarse_statistics_blind | Any coarse-resolution statistic is measuring a single point: densities, averages, equidistribution and second moments all return the same answer regardless of input. This is the arithmetic cause of the coding-theoretic vacuity. | DERIV | LIVE | NOTE |
 | K.cyclotomic.domain_is_one_point | Modulo q, every point of the domain equals 1: the domain is one point of multiplicity n. Everything the domain knows lives in the digits above. | PROVED | LIVE | NOTE |
 | K.cyclotomic.one_identity_replaces_the_wall_calculus | The fold is forced by the two lifts of a class being negatives of each other, and everything built by hand above it is a corollary: the wall function is its ground in two lines, T1 is three lines, octave rigidity is minus-one equals one mod two, and every h the campaign tracked is the single v(2) in one identity. The constants were never parameters. | PROVED | LIVE | NOTE |
@@ -8373,6 +8413,7 @@ for n = 2^k the prime 2 is totally ramified in Z[zeta_n]; the residue field is F
 | M.smoothness_is_ramification | M.total_ramification | C.total_ramification | LIVE | smoothness restated as ramification is the same statement |
 | M.prime_norm_mod_256 | M.dirt_observable | C.total_ramification | LIVE | the norm congruence is what makes the per-prime observable exact |
 | M.binomial_form | M.parity_dichotomy | C.total_ramification, C.ultrametric | LIVE | Two lines in the note: write N_i = 2^{a_i} u_i with u_i odd and p^h = 2.pi with pi a unit, so a minimising term is (-1)^i u_i pi^{-a_i} p^M -- p^M times a unit. Every unit is 1 mod p because the residue field is F_2, so the minimising terms sum to c mod p. Confirmed on 1078 cells by B8 in experiments/ns1003dp_binomial.py. |
+| M.efg_conservation | K.crystalline.total_ramification_removes_the_sampling_space | C.total_ramification | LIVE | Substitute m = 1 into e f g = phi(n): f = ord_1(2) = 1 and g = phi(1)/1 = 1, so e = phi(n) and there is a single place above 2. The step is one substitution; the instance-forcing input (n = 2^20, from the smooth domain mu_{2^20}) comes from the prize statement, not from the corpus. |
 
 **Literature**
 

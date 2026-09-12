@@ -4632,3 +4632,54 @@ every wall. That is the first time the systematisation is cited, at source, as t
 mathematical result.
 
 `STATE.json` → `mode: incremental`, watermark `a1d49811`.
+
+---
+
+## Batch 78 — L_32 answers the plan's own question, and the register is why there is nothing to sample
+
+*Incremental, from `00ab2219` on `claude/prize-autonomous-20260911`. Two harnesses, both PASS;
+`lint_ledger --anchors` clean at 0 problems.*
+
+**The question the corpus was holding is answered, and the answer is negative.**
+`Q.orbit_count_of_L_32` asked for the affine orbit count of the locus `L_h = {V ⊆ ℤ/h : e_3(V) = 0}`,
+and quoted the plan calling it *"the single most informative number in this whole plan"*, with its
+own criterion attached: small and wall-pair-or-decimation `⟹` the induction closes `(2D)`; growing
+`⟹` `(2D)` has no parametric proof. Measured: **`|L_32| = 656` in 16 affine orbits, eleven of them
+neither a wall pair nor a decimation of `L_16`**, and the orbit count **grows** — `1, 4, 16` at
+`h = 8, 16, 32`. Both halves fail. `K.crystalline.the_locus_generation_conjecture_is_false_at_32`
+is filed REFUTED with `killed_by 00ab2219`; the question is closed against it; `M.locus_L_h` now
+carries the `h = 32` row and `M.two_digit_binding_2D` now says **census, not theorem**.
+
+**What the negative does not cost.** `(2D)` itself passes all sixteen orbit checks, so it is *true*
+at `h = 32` — by sixteen checks instead of `2^{32}` folds. And it was only ever the **efficient**
+form: `K.coding.crystalline_binding_is_an_efficiency_question`, banked in batch 74, already priced
+this residue at efficiency rather than security, because the `3log₂h`-digit binding is proved and
+`ℤ`-safety(3) is proved. Batch 74's repricing is what makes this refutation cheap, and it was banked
+four commits before the refutation landed. That is the second time the corpus's own earlier row
+determined how to read a later result.
+
+**Two new nodes on the other lane, and the second is the one with reach.**
+`M.fold_is_a_polynomial_identity` — `2f'(X²) = f(X)+f(−X)` and `2Xg'(X²) = f(X)−f(−X)` hold as
+identities of polynomials of degree `< n`, so one whole *level* of the crystalline tree is **one**
+identity. It compresses the fold to `2` field elements per level (`≈1.3` KB over 21 levels at
+`2^{-230.6}`) and **does not compress the binding**
+(`K.crystalline.the_identity_compresses_the_fold_not_the_binding`): that route is FRI, which
+`CRYSTALLINE.md` already names as *"a randomized shadow of Crystalline's canonical fold"*.
+
+`M.efg_conservation` — `e f g = φ(n)` in `ℚ(ζ_n)`, with `e = v(2)` the register (**the octave**) and
+`g` the number of places above `2` (**the sampling space**). Verified on twelve conductors spanning
+totally-ramified, split and unramified. The consequence,
+`K.crystalline.total_ramification_removes_the_sampling_space`: spending the whole degree on
+ramification — which is exactly what creates the octave — forces `g = 1`, one place, nothing to
+sample. **The register and the sampling space are the same index.** At the prize instance the smooth
+domain `μ_{2^{20}}` fixes `n = 2^{20}`, so `g = 1` is forced by the problem statement, not chosen.
+This is the first mechanism the corpus holds for *why* crystalline needs outside randomness, as
+opposed to the observation that it does. The step records its own hypothesis honestly: it assumes a
+Schwartz–Zippel-shaped argument, and a coin-free argument that does not sample places is not ruled
+out by it.
+
+**Two links `C.total_ramification` had been waiting for.** The concept was registered and used, but
+until now nothing in the ledger connected it to the protocol question. `M.efg_conservation` is that
+connection, and it makes `O.one_octave` and `O.crystal` one statement rather than two.
+
+`STATE.json` → `mode: incremental`, watermark `00ab2219`.

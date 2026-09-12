@@ -67,7 +67,7 @@
   },
   {
    "action": "upgrade read_depth to NOTE if anything resting on them becomes load-bearing",
-   "what": "R405, R408, R410, R411, R413 have empty commit bodies \u2014 mined from subjects only"
+   "what": "R405, R408, R410, R411, R413 have empty commit bodies — mined from subjects only"
   },
   {
    "action": "R400 (2^109.47) and R412 (2^111.1) still to close against M.crystal_count when reached",
@@ -94,6 +94,7 @@
   "new_claims_last_batch": 2,
   "note": "gap backfill 4, batches 70-77: 24 claims, 58 formulas, 4 steps, 11 edges, 2 questions, 7 closures over 60 commits; no dry batch has ever occurred across 77 batches"
  },
+ "watermark": "00ab2219",
  "workflow": {
   "before_writing_about_a_subject": "dossier(<id>)  /  python3 corpus/build.py --dossier <id>",
   "pin_the_anchor": "python3 corpus/batch.py anchor <sha> <file> <text>",

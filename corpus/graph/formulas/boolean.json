@@ -426,15 +426,24 @@
     "null": "exhaustive enumeration of all 2^h members, so the density figures are exact and not sampled",
     "scale": "h = 8 (2^8 members) and h = 16 (2^16 members)",
     "verdict": "|L_8| = 4 in one affine orbit; |L_16| = 40 in four orbits, containing the antipodal wall pair and the decimation 2.L_8"
+   },
+   {
+    "commit": "PENDING",
+    "file": "experiments/ns1003ds_locus32.py",
+    "kind": "COMPUTATION",
+    "measures": "|L_32|, its affine orbit decomposition, and the classification of each orbit as antipodal wall pair / decimation of L_16 / new",
+    "null": "exhaustive Gray-code walk over all 2^32 subsets with an O(1) update of (e_1,e_2,e_3); the walk is complete, so 656 is exact and not sampled. The harness independently recomputes e_3 = 0 for all 656 members and verifies the 16 orbits are disjoint and sum to 656; only completeness of the census rests on the external walk.",
+    "scale": "h = 32, all 2^32 = 4294967296 subsets walked",
+    "verdict": "|L_32| = 656 in 16 affine orbits, of which 11 are neither a wall pair nor a decimation of L_16; member counts by |V| are {6:16, 10:80, 14:304, 18:144, 22:48, 26:48, 30:16}"
    }
   ],
-  "expr": "L_h = { V subset Z/h : e_3(V) = 0 in F_2[y]/(y^h - 1) };   |L_8| = 4 of 2^8 (1.56%), sizes {6};   |L_16| = 40 of 2^16 (0.061%), sizes {6,10,14}",
+  "expr": "L_h = { V subset Z/h : e_3(V) = 0 in F_2[y]/(y^h - 1) };   |L_8| = 4 of 2^8 (1.56%), 1 orbit;   |L_16| = 40 of 2^16 (0.061%), 4 orbits;   |L_32| = 656 of 2^32 (1.53e-5%), 16 orbits, 11 of them NEW",
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "Exhaustive at h = 8 and h = 16. The digit-0 word test -- e_3(V) nonzero mod 2 -- empties the two-digit branch outright in one h-bit comparison, so the two-digit binding statement has content ONLY on L_h. Unknown above h = 16: the orbit count of L_32 is the open number.",
+  "holds_when": "Exhaustive at h = 8, 16 and 32. The digit-0 word test -- e_3(V) nonzero mod 2 -- empties the two-digit branch outright in one h-bit comparison, so the two-digit binding statement has content ONLY on L_h. The orbit count is 1, 4, 16 at h = 8, 16, 32, i.e. 4^(k-3) over these three conductors: it GROWS. Unknown above h = 32.",
   "kind": "DEFINITION",
-  "payoff": "Cuts the two-digit binding question from 2^h members to a locus of density 1.56 percent at h = 8 and 0.061 percent at h = 16 -- and the locus is NOT a new object: L_8 is exactly the antipodal wall pair's affine orbit, and L_16 contains that orbit and the decimation 2.L_8. Mod 2 the decimation is forced, since squaring is the Frobenius and e_j(V)^2 = e_j(2V) in F_2[y].",
+  "payoff": "Cuts the two-digit binding question from 2^h members to a locus of density 1.56 percent at h = 8, 0.061 percent at h = 16 and 1.53e-5 percent at h = 32. But the locus IS a new object after all: at h = 32 eleven of the sixteen orbits are neither an antipodal wall pair nor a decimation of L_16, which refutes the generation conjecture and kills the decimation induction as a route to a parametric (2D). Sizes: {6} at h=8, {6,10,14} at h=16, {6,10,14,18,22,26,30} at h=32.",
   "provenance": [
    {
     "anchor": "Exhaustively: **`|L_8| = 4` of `2^8` (1.56 %)**, **`|L_16| = 40` of `2^{16}` (0.061 %)**, sizes",
@@ -819,9 +828,9 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "[T-enum] at h at most 16, [M] at h = 32, OPEN above. It is the two-digit form of crystalline binding -- the efficient protocol -- and NOT the binding statement itself, which already holds unconditionally at about 3 log_2 h digits. Three reductions make it finite-shaped: the locus L_h, affine equivariance, and the identification of the orbits with the campaign's own families.",
+  "holds_when": "VERIFIED at h = 8 (1 orbit check), h = 16 (4) and h = 32 (16); OPEN above. It is a CENSUS, conductor by conductor, not a theorem: the decimation induction that would have made it parametric is dead, because 11 of the 16 orbits of L_32 are neither wall pairs nor decimations (K.crystalline.the_locus_generation_conjecture_is_false_at_32). Content only on the locus L_h, since the digit-0 word test e_3(V) nonzero mod 2 empties the branch in one h-bit comparison.",
   "kind": "IDENTITY",
-  "payoff": "With the three reductions it is one check at h = 8 and four at h = 16, instead of 256 and 65 536 fold checks. A parametric proof needs the orbit count of L_32 first: if it stays small and every orbit is a wall pair or a decimation, the induction is in reach; if it grows with h, (2D) likely has no parametric proof and stays conductor-by-conductor.",
+  "payoff": "Buys the EFFICIENT protocol -- binding in two digits instead of 3 log_2 h -- and rescues nothing about safety, which is already proved: the 3 log_2 h-digit binding is a theorem (O026 section 81(c)) and the exact branch is empty by Z-safety(3) (O026 section 79). A deployment at h <= 32 may use two digits on the census; above that it carries 3 log_2 h. Measured ranks of Psi at h = 32 run from 3 at m = 6 to 23 at m = 30.",
   "provenance": [
    {
     "anchor": "`C ∉ \\operatorname{im}Ψ` on **every** orbit representative, so **(2D) holds at `h = 8` by one check",

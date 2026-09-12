@@ -8581,6 +8581,33 @@
   "status": "PROVED",
   "verified_how": "[L] the correspondence built line by line against [YZ26] ss1.2, 3, 4 and 6"
  },
+ "K.crystalline.the_identity_compresses_the_fold_not_the_binding": {
+  "concepts": [
+   "C.butterfly",
+   "C.merkle_readout",
+   "C.fiat_shamir"
+  ],
+  "domains": [
+   "D.coding",
+   "D.complexity"
+  ],
+  "object": "O.crystal",
+  "payoff": "Stops the 1.3 KB figure from being read as a short unconditional commitment. It is the cost of fold-consistency only. CRYSTALLINE.md already says the FRI commit phase is a randomized shadow of the canonical fold -- the same butterflies, with challenges where crystalline has digits -- so the polynomial route re-derives FRI rather than beating it.",
+  "provenance": [
+   {
+    "anchor": "counting bound.  The identity compresses the FOLD; it does not compress the BINDING.  The tamper",
+    "commit": "00ab2219",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dt_polyfold.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The polynomial identity certifies one whole level of the fold at a single random point, but it says nothing about where the verifier's values f(z) and f(-z) come from. It compresses the fold, not the binding, and obtaining those values still needs a Merkle tree, a polynomial commitment, or the counting bound. That route is FRI, not a new mechanism.",
+  "states": "M.fold_is_a_polynomial_identity",
+  "status": "PROVED",
+  "verified_how": "The tamper test in experiments/ns1003dt_polyfold.py is deliberately run in the honest form -- the values are handed to the checker and only consistency is tested -- which is exactly the scope of what the identity proves. 4000/4000 tampers caught; the claim is about what the check does not cover, and is argued, not measured."
+ },
  "K.method.a_commit_said_retracted_while_it_banked": {
   "concepts": [
    "C.naming_guard",
