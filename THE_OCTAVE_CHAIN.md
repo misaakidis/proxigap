@@ -2114,6 +2114,53 @@ not a way out. And the node's dimension is `\dim R = φ(2h) = h = v_𝔭(2)` —
 `h = 8, 16, 32, 64` — so `φ(n) = efg` is the path's cost constant, the register size, **and** the
 reason `g = 1`. One index, three appearances. Harness `experiments/ns1003du_digitpath.py` (0.05 s).
 
+
+**2026-09-12 · Finding 31 — the object exists, and it is one line; the short proof does not, and it
+is a pigeonhole `[P]`+`[T]`.** Asked for *"a vector, a polynomial that accounts for all antipodes
+till the root, a Pedersen commitment"*. The first of those exists; the third exists and is standard;
+the thing they were hoped to combine into does not, by a counting argument.
+
+*(a) All antipodes to the root, in one formula.* Iterating the merge `k` times collapses the whole
+tower into a single **orbit sum** over the `2^k`-th roots of unity:
+$$f_k\big(X^{2^k}\big) \;=\; 2^{-k}\sum_{j=0}^{2^k-1} f_0\big(\omega^j X\big),\qquad \omega = \zeta_{2^k}.$$
+Every antipodal pair at every depth is in there at once — level `1` is `\{\pm1\}`, level `2` adds
+`\{\pm i\}`, level `\ell` adds the `2^\ell`-th roots. On coefficients it is the **`2^k`-decimation**
+(keep every `2^k`-th coefficient); in Galois terms the **trace** to the fixed field of `μ_{2^k}`,
+over the degree. Verified exactly in `ℤ[ζ_{2^k}]` at `k = 2,3,4,5` — the orbit sum is computed with
+honest root-of-unity arithmetic, not asserted, and agrees with `\mathrm{fold}^k` and with the
+decimation. **The tree is not a different object from this sum; it is this sum computed in `k`
+rounds instead of one.**
+
+*(b) And that is precisely why it is not a short proof.* Evaluating the identity at **one** point
+needs all `2^k` values `f_0(ω^j z)` — the entire orbit. The tree trades those `2^k` evaluations for
+`k` siblings, which are `2^\ell`-fold **aggregates** of the leaf level. The work is conserved: *one
+identity and `2^k` queries*, or *a tree and `k` siblings but `k` levels of aggregates*. Only the
+question changes, and it changes into the one the identity cannot answer — **did the prover compute
+the aggregates honestly?**
+
+*(c) What the fold actually pins, counted.* The level-`0`-to-root fold is `ℤ`-linear of **rank 1**,
+so its kernel has dimension `n−1`: *every* word with the right root passes. Measured at
+`n = 8, 16, 32`, with the per-level ranks `n/2^\ell` as a control. And a path check is **one
+equation** in the `k+1` node slots it touches, so it pins a hyperplane and leaves `k` slots free —
+Finding 30's compensating tamper, now counted:
+`fold check pins 1 of k+1` against `Merkle pins k+1 of k+1`. **The hash is not decoration: it buys
+exactly the `k` dimensions the linear map cannot see, and it must be non-linear, because what has to
+be pinned IS the kernel of a linear map.**
+
+*(d) `[P]` The pigeonhole, and there is no fourth door.* A commitment of `c` bits binding a message
+space of `m > c` bits has two messages sharing a commitment, so **succinct + statistically binding
+is impossible** — for every scheme, forever. It is the `33.4` MB counting bound again, stated in one
+line. Every short scheme is therefore computationally binding and they differ only in the
+assumption: KZG `48` B (pairing + trusted setup), IPA/Bulletproofs and Pedersen+IPA `≈1.9` KB
+(discrete log, no setup), lattice/SIS tens of KB, Merkle+FRI `40`–`200` KB (hash). The first three
+are **not post-quantum**, and the prize setting is a STARK setting. The crystalline digit path is
+the one row that assumes **nothing** — and it is `14.4` MB *and* it does not pin its own sibling.
+Pedersen and KZG are the right engineering answers if discrete log is acceptable; they are not a way
+around the counting bound, they are a way of paying it in assumption instead of bytes. And `g = 1`
+(Finding 29) is why crystalline cannot even manufacture the randomness to look for a fourth door
+inside the 2-adic structure. Harness `experiments/ns1003dv_orbit.py` (0.04 s); (d) is an argument,
+labelled as such, not a measurement.
+
 ---
 
 ## 3. Direction — where this run ended
