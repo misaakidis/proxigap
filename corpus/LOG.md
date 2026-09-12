@@ -4824,3 +4824,49 @@ binding on short inputs with a random matrix. The claim about *this* fold stands
 is withdrawn.
 
 `STATE.json` → `mode: incremental`, watermark `7714732b`.
+
+---
+
+## Batch 82 — digital decoding: the fold is its own syndrome, and its blind spot is the kernel
+
+*Incremental, from `dafe5d9d`. One harness, PASS; `lint_ledger --anchors` clean. Two formulas, one
+claim, one step — the lean bar from batch 81 held.*
+
+**`M.decode_ambiguity_floor`.** The decode branch distinguishes the two children iff the **witness**
+is nonzero, and `f_ℓ` is `P`'s `2^ℓ`-decimation, so once `2^ℓ ≥ \deg P` the level is constant and its
+whole witness row vanishes. The first all-zero witness level is `⌈\log_2 \deg P⌉` **exactly** — at
+`h = 16, 32` over seven degrees including non-powers of two — and the ambiguous merges number
+`2^{k-ℓ^*}-1`. Both the floor and the count are checked, so a lucky floor would not pass. Since
+`\deg P = ρn`, **the rate sets the decode depth**: `\log_2(ρn)` levels clean, `\log_2(1/ρ)` lost at
+the top. At `ρ = 1/2` that is one ambiguous merge of `2^{20}-1` — so the branch is a non-issue at
+the prize instance and the difficulty is entirely elsewhere.
+
+**`M.fold_syndrome`.** An honest word folds with every unit division legal, so a failure *is* an
+error report, and it names the error twice over: **level `= \mathrm{ht}(δ)`** and **index
+`= c \bmod n/2^{\mathrm{ht}+1}`**, both exact at `50/50` in every cell of heights `0`–`4` against
+one, two and three simultaneous errors. A level-`ℓ` merge pools `2^{ℓ+1}` leaves, so precision
+trades against depth by exactly a factor two per height, and the level-`0` pair resolves by the
+**sign** of the witness deviation, `300/300`. No Berlekamp, no syndrome polynomial, no key
+equation — the parity tests the verifier already runs are the syndrome.
+
+*(The first pass tested the index against `c \bmod n/2` at every height, which is right only at
+`t = 0`. The corrected predicate is the capped coset and it is exact; the naive one is kept in the
+harness's null so the test discriminates rather than merely agreeing.)*
+
+**`K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel`, and this is the row that matters.** A
+merge fails iff the **sum** of its children is odd, so any pattern with even sum on every coset is
+invisible at every level. Cancelling errors in one pair: `0/300`. Equal: `300/300`. Independent:
+`300/300`. Random patterns at `t = 2,3,4,6`: `300/300` each. So the syndrome handles the generic
+case **completely** and is blind **exactly** on the fold's kernel.
+
+**Third independent sighting of one object.** The compensating tamper reached it from *commitment*
+(Finding 30), `M.anf_is_the_transform`'s rank-1 Hadamard butterfly reached it from *linear algebra*
+and has it `[PROVED]`, and the even-sum error pattern now reaches it from *decoding*. Three lanes,
+one kernel. And it states the division of labour cleanly: **the syndrome is the generic case, and
+`(K1)` is the statement about the kernel** — which is why digital decoding needs the theorem and
+not the parity test.
+
+**Fence.** Error localisation under sparsity, in the lift, at `h = 16, 32`. Not decoding to a
+radius; `δ^*` is untouched and nothing here bears on `(D)`.
+
+`STATE.json` → `mode: incremental`, watermark `dafe5d9d`.

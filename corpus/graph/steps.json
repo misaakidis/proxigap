@@ -6341,5 +6341,25 @@
   "via": [
    "C.total_ramification"
   ]
+ },
+ {
+  "from": [
+   "M.fold_syndrome",
+   "M.decode_ambiguity_floor"
+  ],
+  "introduces_hypothesis": "That the error model is sparse and in the lift. Against dense errors, or against errors in the deployed F_r picture where 2 is a unit and no parity test exists, neither the syndrome nor its blind set is defined as stated. This is a statement about digital decoding in the 2-adic lift, not about Reed-Solomon decoding to a radius.",
+  "provenance": [
+   {
+    "commit": "dafe5d9d",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dx_syndrome.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel",
+  "verified_how": "The syndrome fires on the parity of a coset sum, so its blind set is the even-sum patterns by definition; the step is the observation that this set is the fold's kernel, and it is measured against two positive controls that a dead detector would fail.",
+  "via": [
+   "C.carry_law"
+  ]
  }
 ]

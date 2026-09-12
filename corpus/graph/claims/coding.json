@@ -8684,6 +8684,44 @@
   "status": "PROVED",
   "verified_how": "The tamper test in experiments/ns1003dt_polyfold.py is deliberately run in the honest form -- the values are handed to the checker and only consistency is tested -- which is exactly the scope of what the identity proves. 4000/4000 tampers caught; the claim is about what the check does not cover, and is argued, not measured."
  },
+ "K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel": {
+  "concepts": [
+   "C.ultrametric",
+   "C.carry_law",
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "evidence": [
+   {
+    "commit": "dafe5d9d",
+    "file": "experiments/ns1003dx_syndrome.py",
+    "kind": "COMPUTATION",
+    "measures": "detection of two errors placed in the SAME antipodal pair under three relations -- independent, cancelling and equal -- and of random error patterns at several weights",
+    "null": "equal and independent pairs are the positive controls and are detected 300/300, so a detector that simply never fired would fail them; the cancelling case is the only one that escapes",
+    "scale": "h = 32, n = 64; 300 trials per relation; random patterns at t = 2, 3, 4, 6 with 300 trials each",
+    "verdict": "cancelling 0/300 detected; equal 300/300; independent 300/300; random patterns 300/300 at every weight"
+   }
+  ],
+  "object": "O.crystal",
+  "payoff": "Says why digital decoding needs (K1) and not the syndrome: the syndrome IS the generic case, and (K1) is the statement about the kernel. It is the third independent sighting of one object -- the compensating tamper of the opening path, the rank-1 Hadamard butterfly of M.anf_is_the_transform, and now the even-sum error pattern -- reached from commitment, from linear algebra and from decoding respectively.",
+  "provenance": [
+   {
+    "anchor": "   level.  Cancelling errors (delta, -delta) in one pair: 0 of 300 detected.  Equal errors",
+    "commit": "dafe5d9d",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dx_syndrome.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A merge fails iff the SUM of its children is odd, so an error pattern with even sum on every coset is invisible at every level. Cancelling errors in one pair are detected 0 of 300 times while equal, independent and random patterns are detected every time. The syndrome handles the generic case completely and is blind exactly on the fold's kernel.",
+  "states": "M.fold_syndrome",
+  "status": "MEASURED",
+  "verified_how": "Measured against two positive controls that a null detector would fail. The blindness is also an identity rather than a statistic -- a cancelling pair leaves every numerator untouched -- so the 0/300 is confirmation of a fact, not an estimate of a rate."
+ },
  "K.method.a_commit_said_retracted_while_it_banked": {
   "concepts": [
    "C.naming_guard",

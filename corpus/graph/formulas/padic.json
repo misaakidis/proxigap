@@ -283,6 +283,59 @@
   },
   "verified_how": "Comb part proved from section 113 and checked on all 195 and 899 pairs (d,j) at h = 16, 32; the reassembly checked on every off-diagonal corner class at h = 32, 64, 128, harness experiments/ns1003ci_constants.py; the profile f derived in section 122, harness experiments/ns1003cj_profile.py."
  },
+ "M.decode_ambiguity_floor": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "dafe5d9d",
+    "file": "experiments/ns1003dx_syndrome.py",
+    "kind": "COMPUTATION",
+    "measures": "the first level whose entire witness row is zero, and the total count of vanishing witnesses, against ceil(log2 deg P) and 2^(k-l*)-1",
+    "null": "both the floor AND the count are checked, so a floor that happened to match while the count did not would fail; degrees are swept including non-powers of two (3, 5, 13) where the ceiling is not the obvious guess",
+    "scale": "h = 16 and 32; deg P = 1, 2, 3, 5, 8, 13, h",
+    "verdict": "the floor equals ceil(log2 deg P) at every degree tested and the ambiguous count equals 2^(k-l*)-1 at every one"
+   }
+  ],
+  "expr": "the crystalline decode branch is unambiguous exactly below level l* = ceil(log2 deg P); at and above it every witness vanishes identically and the ambiguous merges number 2^(k - l*) - 1.  Since deg P = rho.n, the unambiguous decode depth is log2(rho.n): the rate costs log2(1/rho) levels at the top.",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every P and every conductor. The decode step f(x) = f'(x^2) + x g'(x^2), f(-x) = f'(x^2) - x g'(x^2) distinguishes the two children iff the witness g' is nonzero, and x is a unit so it never helps. f_l is P's 2^l-decimation, so once 2^l >= deg P the level is a constant function and its whole witness row is identically zero.",
+  "kind": "IDENTITY",
+  "latex": "\\ell^{*}=\\lceil\\log_2 \\deg P\\rceil,\\qquad \\#\\{\\text{ambiguous merges}\\}=2^{\\,k-\\ell^{*}}-1,\\qquad \\text{depth}=\\log_2(\\rho n)",
+  "payoff": "Ties the decode branch's silence to the RATE rather than to any accident of the word: digital decoding is unambiguous for log2(rho.n) levels and totally ambiguous above, and lowering the rate buys nothing at the bottom while costing log2(1/rho) levels at the top. At rho = 1/2 exactly one merge of 2^20 - 1 is ambiguous at the prize instance, so the branch is a non-issue there and the difficulty sits entirely in the kernel instead.",
+  "provenance": [
+   {
+    "anchor": "   vanishes identically.  Measured: the first all-zero witness level is ceil(log2 deg P)",
+    "commit": "dafe5d9d",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dx_syndrome.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P": {
+    "range": "degree < rho.n",
+    "role": "the message polynomial"
+   },
+   "g": "O.witness",
+   "k": {
+    "range": "log_2 n",
+    "role": "the tower depth"
+   },
+   "l*": {
+    "range": "0 to k",
+    "role": "the first level whose witness row vanishes identically -- the ambiguity floor"
+   },
+   "rho": {
+    "range": "1/2 at the prize instance",
+    "role": "the code rate"
+   }
+  },
+  "verified_how": "The mechanism is one line -- the 2^l-decimation of a degree-D polynomial is constant once 2^l >= D, and a constant level has zero odd part -- and the floor and the count are measured together at h = 16, 32 over seven degrees including non-powers of two. Harness experiments/ns1003dx_syndrome.py part A, PASS."
+ },
  "M.depth_theorem_term_valuations": {
   "area": "padic",
   "expr": "e_j(V_d) = sum_{r &lt;= j} 1_{&lt;r&gt;} [j+1-r]_{zeta^d} mod 2,   val(r) = [r&gt;0](h - 2^{v_2 r}) + 2^{v_2 d}(2^{v_2(j+1-r)} - 1)",
@@ -552,6 +605,56 @@
    }
   },
   "verified_how": "Proved by splitting f into even and odd parts; verified coefficientwise over Z at five degrees and over F_p by a chained random-point check plus 4000 tamper trials, in experiments/ns1003dt_polyfold.py (0.3 s, PASS)."
+ },
+ "M.fold_syndrome": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "dafe5d9d",
+    "file": "experiments/ns1003dx_syndrome.py",
+    "kind": "COMPUTATION",
+    "measures": "for injected errors of known height and position, the level of the first failed division and the set of failing indices at that level, against ht and c mod n/2^(ht+1)",
+    "null": "the index predicate is the CAPPED coset; the naive c mod n/2 was tried first and fails for every height above 0, so the test discriminates. Multiple simultaneous errors are included to check the report does not smear.",
+    "scale": "h = 32, n = 64; heights 0 to 4; 1, 2 and 3 simultaneous errors; 50 trials per cell",
+    "verdict": "level equals ht and index lies in the predicted coset in 50/50 of every cell; the level-0 pair resolves by witness sign 300/300"
+   }
+  ],
+  "expr": "a failed unit division names the error: LEVEL = ht(delta) exactly, INDEX = c mod n/2^(ht+1) exactly.  A level-l merge pools 2^(l+1) leaves, so an error of height t is located to a coset of 2^(t+1) positions, and the sign of the witness deviation resolves the level-0 pair.",
+  "holds_when": "Sparse errors on an honest codeword, in the lift. An honest word folds with every unit division legal, so any failure is caused by an error; the perturbation halves once per level, so it first makes a numerator odd at level ht(delta) exactly. Precision trades against depth because a level-l merge pools 2^(l+1) leaves. Blind exactly where the coset sum is even -- see K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel.",
+  "kind": "IDENTITY",
+  "latex": "\\text{fail at }(\\ell,i)\\iff \\ell=\\mathrm{ht}(\\delta),\\quad i\\equiv c \\bmod n/2^{\\,\\mathrm{ht}+1}",
+  "payoff": "Gives error localisation for free: no Berlekamp, no syndrome polynomial, no key equation -- the parity tests the verifier already performs ARE the syndrome, and they report the error's 2-adic height in the level and its position in the index. The precision-versus-depth trade is exact, so the decoder knows in advance how coarsely a height-t error can be pinned.",
+  "provenance": [
+   {
+    "anchor": "   error:  LEVEL = ht(delta) exactly, and INDEX = the error position mod n/2^(ht+1).  A",
+    "commit": "dafe5d9d",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dx_syndrome.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "c": {
+    "range": "0 to n-1",
+    "role": "the corrupted leaf index"
+   },
+   "delta": {
+    "range": "any ring element",
+    "role": "the error added to a leaf"
+   },
+   "ht": {
+    "range": "0 upward",
+    "role": "the 2-adic height of the error"
+   },
+   "l": {
+    "range": "0 to k-1",
+    "role": "the level at which the division fails"
+   },
+   "n": "O.domain"
+  },
+  "verified_how": "Measured at h = 32 over heights 0-4 with one, two and three simultaneous errors, 50 trials per cell, all exact; and the witness-sign resolution of the level-0 pair measured separately at 300/300. Only sparse errors in the lift at one conductor; not a claim about decoding to a radius."
  },
  "M.frobenius_identity_minimal_terms_always_tie": {
   "area": "padic",

@@ -1351,7 +1351,7 @@
 - **NOT** the ladder — the ladder is the antipodal pencil's exact count and is smaller by D, exponential in n (2^23.7 at n=256)
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
 - kin: O.ladder — separation: D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P, P = n/4
-- **65 live · 7 closed · 26 step(s) · 0 bridge(s) · 3 review(s) · 3 question(s)**
+- **66 live · 7 closed · 27 step(s) · 0 bridge(s) · 3 review(s) · 3 question(s)**
 
 **Live**
 
@@ -1376,6 +1376,7 @@
 | K.crystalline.the_hash_buys_the_kernel_of_a_linear_map | The level-0-to-root fold is Z-linear of rank 1, so its kernel has dimension n-1 and every word with the right root passes. A path check is one equation in the k+1 node slots it touches, pinning 1 of k+1 where a Merkle path pins all k+1. The hash buys exactly the k dimensions the linear map cannot see, and it must be non-linear because what has to be pinned is the kernel of a linear map. | MEASURED | LIVE | NOTE |
 | K.crystalline.the_identity_compresses_the_fold_not_the_binding | The polynomial identity certifies one whole level of the fold at a single random point, but it says nothing about where the verifier's values f(z) and f(-z) come from. It compresses the fold, not the binding, and obtaining those values still needs a Merkle tree, a polynomial commitment, or the counting bound. That route is FRI, not a new mechanism. | PROVED | LIVE | NOTE |
 | K.crystalline.the_lift_is_forced | The only subring of Z[zeta_2h] containing zeta_2h is the whole ring, so Z_2[mu_2h] has degree phi(2h) = h over Z_2 and is totally ramified. The factor h in every crystalline cost is e, the ramification index: it is not an encoding choice and cannot be reduced while keeping both the smooth domain and the non-invertibility of 2. | PROVED | LIVE | NOTE |
+| K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel | A merge fails iff the SUM of its children is odd, so an error pattern with even sum on every coset is invisible at every level. Cancelling errors in one pair are detected 0 of 300 times while equal, independent and random patterns are detected every time. The syndrome handles the generic case completely and is blind exactly on the fold's kernel. | MEASURED | LIVE | NOTE |
 | K.crystalline.the_two_primes_are_opposite | At 2 the decomposition is (e,f,g) = (h,1,1) -- all register, no sampling. At the BLS12-381 scalar prime r, 2^20 divides r-1 so r splits completely and it is (1,1,h) -- no register, all sampling. The same index phi(n) is spent entirely on e at 2 and entirely on g at r, so every random-point argument lives at r and none can live at 2. | PROVED | LIVE | NOTE |
 | K.crystalline.total_ramification_removes_the_sampling_space | Crystalline cannot supply its own randomness. Because e f g = phi(n), spending the whole degree on ramification -- which is exactly what creates the octave v(2) = h -- forces g = 1: one place above 2, nothing to sample. The register and the sampling space are the same index, and at the prize instance mu_{2^20} fixes n = 2^20, so g = 1 is forced by the problem statement. | PROVED | LIVE | NOTE |
 | K.lattice.poisson_calibration_fences_the_evidence | With 3^L vectors and norms in [1, L^{L/2}], the Poisson estimate for the accident count is asymptotically right and LOCALLY MEANINGLESS. Every toy-scale measurement of the dirty side in this programme sits in the failing regime. | PROVED | LIVE | NOTE |
@@ -1465,6 +1466,7 @@
 | M.efg_conservation+M.digit_path_staircase | K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling | C.butterfly, C.merkle_readout | LIVE | The obstruction is one line of linearity -- (a + delta) + (b - delta) = a + b -- and is measured directly: 0/20 compensating tampers caught at every 2-adic height, against a leaf-only positive control caught 20/20 at level ht(delta) and an honest-path control that verifies. experiments/ns1003du_digitpath.py M5, PASS. |
 | M.orbit_sum_to_the_root+M.digit_path_staircase | K.complexity.succinct_and_statistically_binding_is_a_pigeonhole | C.certify_absence | LIVE | The orbit sum shows the tower is one object with a fixed information content, and the staircase prices what it costs to transmit that content without an assumption. The pigeonhole then says no encoding can be shorter and still bind statistically. The step is an argument from two measured endpoints, not itself a measurement. |
 | M.subring_confinement+M.leaf_is_a_quotient | K.crystalline.the_lift_is_forced | C.total_ramification | LIVE | The subring ladder is exhibited by M.subring_confinement and each rung tested for containing zeta_2h; only the top rung does, so the lift cannot be shrunk. The two endpoints are measured and the step is one containment check, run at h = 8, 16, 32. |
+| M.fold_syndrome+M.decode_ambiguity_floor | K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel | C.carry_law | LIVE | The syndrome fires on the parity of a coset sum, so its blind set is the even-sum patterns by definition; the step is the observation that this set is the fold's kernel, and it is measured against two positive controls that a dead detector would fail. |
 
 **Literature**
 
@@ -1717,7 +1719,7 @@
 
 - **of** ['n', 'F'] → the n-th roots of unity in F^x
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **29 live · 1 closed · 1 step(s) · 0 bridge(s) · 6 review(s) · 0 question(s)**
+- **30 live · 1 closed · 2 step(s) · 0 bridge(s) · 6 review(s) · 0 question(s)**
 
 **Live**
 
@@ -1743,6 +1745,7 @@
 | K.physics.tower_is_a_ttn_not_a_mera | The tower is a tree tensor network, not a MERA, and the missing disentanglers explain the banked flatness. The de Sitter triple identity keeps only its rate, with the rest demoted to a fenced rhyme. | PROVED | LIVE | COMMIT |
 | M.accident_count_orthogonality | #{v : v(omega) = 0} = (1/p) sum_{lambda in F_p} prod_{i<L} (1 + 2 cos(2 pi lambda omega^i / p)) | PROVED | LIVE | NOTE |
 | M.depth_weight_law | depth(S) <= h - h/2^{v_2(\\|S\\|)},   and the +1 lemma:   d(S) <= 2 min(d_e, d_o) + 1  --  CANCELLATION BUYS EXACTLY ONE DIGIT, NEVER MORE | PROVED | LIVE | NOTE |
+| M.fold_syndrome | a failed unit division names the error: LEVEL = ht(delta) exactly, INDEX = c mod n/2^(ht+1) exactly.  A level-l merge pools 2^(l+1) leaves, so an error of height t is located to a coset of 2^(t+1) positions, and the sign of the witness deviation resolves the level-0 pair. | MEASURED | LIVE | NOTE |
 | M.lit.aggz25_linear_alphabet | q >= n + k * 2^{10 L / eps}      ([AGGZ25]) | THM | LIVE | NOTE |
 | M.lit.grs_dual_multipliers | the GRS dual's multipliers are 1/V_D'(x);   on mu_n this becomes x/n | THM | LIVE | NOTE |
 | M.lit.gyxk26_perturbation | [GYXK26] Thm 2: the constructed code has the SAME BLOCK LENGTH and differs from the original in AT MOST ONE evaluation point -- \\|{omega_i} ∩ {omega'_i}\\| >= n - 1 | THM | LIVE | NOTE |
@@ -1764,6 +1767,7 @@
 | from | to | via | standing | verified |
 |---|---|---|---|---|
 | M.smoothness_is_ramification | M.total_ramification | C.total_ramification | LIVE | smoothness restated as ramification is the same statement |
+| M.fold_syndrome+M.decode_ambiguity_floor | K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel | C.carry_law | LIVE | The syndrome fires on the parity of a coset sum, so its blind set is the even-sum patterns by definition; the step is the observation that this set is the fold's kernel, and it is measured against two positive controls that a dead detector would fail. |
 
 **Literature**
 
@@ -3814,7 +3818,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 
 - **of** ['word', 'codeword'] → the set of positions where a word agrees exactly with a codeword
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **24 live · 2 closed · 3 step(s) · 0 bridge(s) · 2 review(s) · 0 question(s)**
+- **25 live · 2 closed · 4 step(s) · 0 bridge(s) · 2 review(s) · 0 question(s)**
 
 **Live**
 
@@ -3830,6 +3834,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | M.bridge_census_is_error | for any line:  rank M(S) = 0  <=>  correlated agreement;  rank M(S) = 1  <=>  exactly one bad challenge, the ratio.   Hence  Bad(L) = image(S -> gamma_S)  -- an EQUALITY | PROVED | LIVE | NOTE |
 | M.butterfly | the fold is the radix-2 NTT butterfly;  p_r(S) = indicator-hat(r) | PROVED | LIVE | COMMIT |
 | M.certificate_is_a_unit | cert = +-e_{j+1}(T) = C(m, j+1) mod q,   so   v_q(cert) = 0 whenever C(m, j+1) is ODD -- and at rate 1/2, rung 2, that is ALWAYS the case on the alive pencils | PROVED | LIVE | NOTE |
+| M.decode_ambiguity_floor | the crystalline decode branch is unambiguous exactly below level l* = ceil(log2 deg P); at and above it every witness vanishes identically and the ambiguous merges number 2^(k - l*) - 1.  Since deg P = rho.n, the unambiguous decode depth is log2(rho.n): the rate costs log2(1/rho) levels at the top. | PROVED | LIVE | NOTE |
 | M.difference_sum_form | with d_c := w_c - w_{c+h} and s_c := w_c + w_{c+h}  (w_c = e_{j-1}(T \ c)):   CONDITION:  sum_{c<h} x^c d_c = 0.   CERTIFICATE:  cert = - sum_{c<h} x^{2c} s_c | PROVED | LIVE | NOTE |
 | M.dual_is_the_locator | h_j(S) = (-1)^j e_j(T),  so every dual functional is a linear form in the locator coefficients, and EVERY LINE IS A CODIMENSION-(a-1) LINEAR SECTION OF ONE VARIETY | PROVED | LIVE | NOTE |
 | M.galois_energy_is_a_pair_count | sum_{u in (Z/n)^*} \\|sigma_u(e_j(T))\\|^2 = (n/4) sum_v (N_j(v) - N_j(v+n/2))^2 = (n/2) (R_j - R'_j) | PROVED | LIVE | COMMIT |
@@ -3859,6 +3864,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | M.norm_vanishing | M.keystone_spectral_gap | C.spectral_gap, C.pair_free | LIVE | R402 halves the Keystone |
 | M.butterfly | M.half_adder | C.butterfly, C.frobenius | LIVE | the butterfly stage is the fold |
 | M.two_functors | M.butterfly | C.angular_radial, C.fold | LIVE | the two functors are the angular and radial axes of the butterfly |
+| M.fold_syndrome+M.decode_ambiguity_floor | K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel | C.carry_law | LIVE | The syndrome fires on the parity of a coset sum, so its blind set is the even-sum patterns by definition; the step is the observation that this set is the fold's kernel, and it is measured against two positive controls that a dead detector would fail. |
 
 **Literature**
 
@@ -3867,7 +3873,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | L.bad_words_structured_rs | FOUND | 2026-08-26 | The pre-2026 negative results with a MISS-TABLE showing exactly which gap [KKH26] closed -- so the novelty of the 2026 refutation is bounded and documented rather than assumed. |
 | L.green_tao | NOT-FOUND | 2026-07-20 | They FAIL over F_q, and the framing that had rested on them was downgraded in the same commit. |
 
-**Not read yet** — 1640 mention(s) of 'witness set S', 'witness' across 430 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1646 mention(s) of 'witness set S', 'witness' across 430 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -3881,8 +3887,8 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | 21 | experiments/witness_search_32_4_q4_out.txt |
 | 17 | notes/PAPER_SKELETON_20260820.md |
 | 17 | experiments/cliff_gap_atlas_out.txt |
+| 17 | THE_OCTAVE_CHAIN.md |
 | 14 | Proxigap/Domain/DEEP.md |
-| 13 | notes/OP911_WITNESS_CONSTRUCTION_ATTEMPT_20260814.md |
 
 ---
 
@@ -4437,7 +4443,7 @@ the fold read as one butterfly stage: addresses are the Fourier spectrum of the 
 | M.gauss_periods_are_eigenvalues | M.window_moments | C.butterfly | LIVE | the periods are the spectrum the window moments read |
 | M.efg_conservation+M.digit_path_staircase | K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling | C.butterfly, C.merkle_readout | LIVE | The obstruction is one line of linearity -- (a + delta) + (b - delta) = a + b -- and is measured directly: 0/20 compensating tampers caught at every 2-adic height, against a leaf-only positive control caught 20/20 at level ht(delta) and an honest-path control that verifies. experiments/ns1003du_digitpath.py M5, PASS. |
 
-**Not read yet** — 230 mention(s) of 'radix-2 NTT butterfly', 'butterfly' across 71 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 231 mention(s) of 'radix-2 NTT butterfly', 'butterfly' across 72 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -4533,7 +4539,7 @@ states {0,1,2} with explicit transition conditions -- a rise needs two points sh
 
 splitting multiplicities m_r = 2m'_r + delta_r makes the fold a half-adder: the odd multiplicities ARE the carry bits and the level vector transforms by upsample-then-filter
 
-- **9 live · 0 closed · 15 step(s) · 0 bridge(s) · 1 review(s) · 0 question(s)**
+- **10 live · 0 closed · 16 step(s) · 0 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
@@ -4541,6 +4547,7 @@ splitting multiplicities m_r = 2m'_r + delta_r makes the fold a half-adder: the 
 |---|---|---|---|---|
 | K.coding.no_single_reflection_is_bounded_alone | No single reflection equation bounds the odd-odd depth: each of the three reaches past its own phase level on 90k deep pairs per conductor, while the JOINT matching depth peaks at 13 of 16 and 10 of 32. The even-split law is a statement about the conjunction. | MEASURED | LIVE | NOTE |
 | K.coding.the_row_rung_closes_the_interval_profile_families | A set with the 2-adic difference profile of an interval is full-spark, with exact valuations. Every full section and every odd-step arithmetic-progression fold has that profile, so the safety condition and the minor condition close at mass 128 and on the AP-fold family at every 2-power conductor. Interval profile, 2-adically balanced fold and complement-balanced are the same condition. | PROVED | LIVE | COMMIT |
+| K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel | A merge fails iff the SUM of its children is odd, so an error pattern with even sum on every coset is invisible at every level. Cancelling errors in one pair are detected 0 of 300 times while equal, independent and random patterns are detected every time. The syndrome handles the generic case completely and is blind exactly on the fold's kernel. | MEASURED | LIVE | NOTE |
 | K.cyclotomic.middle_layer_is_safe_whenever_four_does_not_divide_d | At the middle layer the ground is [h/2]_{zeta^d} plus a defect that is present exactly when d is odd, so its valuation is h/2 - 1, h - 2 or infinite as d is odd, 2 mod 4 or 0 mod 4. Hence every section of every wall pair with 4 not dividing d has a nonvanishing middle-layer record, for all h, parametrically. | PROVED | LIVE | COMMIT |
 | K.padic.cancellation_is_generic_not_exceptional | On the crystalline tower the ultrametric minimum is attained in only 3.7 percent of merges: v(a+b) equals min(v(a),v(b)) in 32 of 872 cases, and cancels in the other 96.3 percent. Cancellation is the rule, so a min-plus predictor is the wrong default and any argument assuming the minimum is attained is assuming the rare case. | MEASURED | LIVE | NOTE |
 | K.padic.corner_constants_are_one_universal_profile | Every corner valuation of the ground splits into a comb part (proved from section 113's D0 law at every lower conductor), a step in the wall's own atom 2^{v_2 d}, and one h-independent profile f. The -6 running through section 114's constants is f(2^b - 1) - 2^{b+1}, a value of that profile, and nothing else. | PROVED | LIVE | NOTE |
@@ -4568,6 +4575,7 @@ splitting multiplicities m_r = 2m'_r + delta_r makes the fold a half-adder: the 
 | M.even_branch_mass | M.mass_quantization | C.pair_free, C.carry_law | LIVE | the cluster descent closes the odd branch, which with the even branch leaves one residue |
 | M.digit_lemma | M.kill_equation | C.carry_law | LIVE | the second digit of a count is the parity of its pairs |
 | M.lucas_digits_of_zeta+M.binomial_form | M.suboctave_first_odd_wins | C.lucas, C.carry_law | LIVE | One line each way in the note: terms with i &lt; i_0 carry a factor 2 so sit at v &gt;= h + i &gt; i_0, terms with i &gt; i_0 sit at v &gt;= i &gt; i_0. Checked at D4 on 268 layers exactly and at B6 for the corner characterisation. |
+| M.fold_syndrome+M.decode_ambiguity_floor | K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel | C.carry_law | LIVE | The syndrome fires on the parity of a coset sum, so its blind set is the even-sum patterns by definition; the step is the observation that this set is the fold's kernel, and it is measured against two positive controls that a dead detector would fail. |
 
 **Literature**
 
@@ -4634,7 +4642,7 @@ an exhaustive census is evidence for a conjecture only up to the mass it can hol
 
 the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box
 
-- **26 live · 1 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **27 live · 1 closed · 4 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -4661,6 +4669,7 @@ the shape every register of the field question shares: not proving hardness, but
 | K.coding.yz26_is_a_precedent_not_a_theorem | Nothing in [YZ26] applies to a smooth domain, which has neither a random parity-check matrix nor a random evaluation set. It is a METHODOLOGICAL precedent, not a transferable theorem, and its own constant-alphabet result respects rather than beats the entropy ceiling H_q(rho) < 1 - R. | PROVED | LIVE | NOTE |
 | K.complexity.succinct_and_statistically_binding_is_a_pigeonhole | A commitment of c bits binding a message space of m > c bits has two messages sharing a commitment, so binding must be computational. Succinct plus statistically binding is impossible for every scheme. Every short commitment -- KZG, Pedersen with IPA, lattice, Merkle, FRI -- differs only in which assumption buys the succinctness. | PROVED | LIVE | NOTE |
 | K.complexity.the_proof_must_be_an_enumeration | The proof must be an enumeration: the <3> sampler has zero entropy and batching is provably unavailable, so soundness cannot be amplified. That is a theorem about the setting, not an apology for the method. | THM | LIVE | NOTE |
+| K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel | A merge fails iff the SUM of its children is odd, so an error pattern with even sum on every coset is invisible at every level. Cancelling errors in one pair are detected 0 of 300 times while equal, independent and random patterns are detected every time. The syndrome handles the generic case completely and is blind exactly on the fold's kernel. | MEASURED | LIVE | NOTE |
 | K.lattice.poisson_calibration_fences_the_evidence | With 3^L vectors and norms in [1, L^{L/2}], the Poisson estimate for the accident count is asymptotically right and LOCALLY MEANINGLESS. Every toy-scale measurement of the dirty side in this programme sits in the failing regime. | PROVED | LIVE | NOTE |
 | K.lattice.prize_is_certified_absence | The prize's field question is one shape in four registers -- l-infinity SVP, cube emptiness, ternary Ring-SIS, density-0.502 knapsack -- and in every register the task is to CERTIFY ABSENCE, never to prove hardness. | PROVED | LIVE | COMMIT |
 | K.lattice.residue_is_blocked_for_stated_reasons | The general theorem for the residue is blocked by TWO INDEPENDENT STRUCTURAL OBSTRUCTIONS, not by unfinished effort: the subgroup is p^{1/32} where nontrivial Gauss-sum bounds need about p^{1/4}, and the ternary cube sits below the lattice's smoothing scale. Both say the same thing -- the count is a discrepancy question in exactly the regime where discrepancy is not controlled. | PROVED | LIVE | NOTE |
@@ -4680,6 +4689,7 @@ the shape every register of the field question shares: not proving hardness, but
 | M.zero_quantum_discount | M.forgery_compiler | C.certify_absence | LIVE | with no extractor and no rewinding, equivocation compiles directly into a counterexample |
 | M.good_reduction_away_from_2 | M.moore_tiv_min_weight | C.certify_absence | LIVE | with the prime-dependence isolated, the remaining condition is a minimum-weight question |
 | M.orbit_sum_to_the_root+M.digit_path_staircase | K.complexity.succinct_and_statistically_binding_is_a_pigeonhole | C.certify_absence | LIVE | The orbit sum shows the tower is one object with a fixed information content, and the staircase prices what it costs to transmit that content without an assumption. The pigeonhole then says no encoding can be shorter and still bind statistically. The step is an argument from two measured endpoints, not itself a measurement. |
+| M.fold_syndrome+M.decode_ambiguity_floor | K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel | C.carry_law | LIVE | The syndrome fires on the parity of a coset sum, so its blind set is the even-sum patterns by definition; the step is the observation that this set is the fold's kernel, and it is measured against two positive controls that a dead detector would fail. |
 
 **Not read yet** — 9 mention(s) of 'certifying absence', 'certify absence', 'certify_absence' across 7 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -8620,7 +8630,7 @@ the field's shared counterexample template: two monomials whose exponent gap is 
 
 |x+y| = max(|x|,|y|) unless the minimum is attained twice, so only differences inform and the only conclusion available is a tie
 
-- **47 live · 3 closed · 22 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
+- **48 live · 3 closed · 23 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
@@ -8639,6 +8649,7 @@ the field's shared counterexample template: two monomials whose exponent gap is 
 | K.combinatorics.safety_is_chebotarev_at_prime_power_order | The safety condition IS Chebotarev at prime-power order. Chebotarev is Tao's additive uncertainty principle, false for combs at 2-power order and restored on the fold-injective locus; and Frenkel's p-adic proof is this campaign's own ladder verbatim, failing at 2-power order precisely because the residue field is F_2. | PROVED | LIVE | COMMIT |
 | K.combinatorics.the_tie_wall_recurs_in_every_coordinate_system | The decimation merge with the row rung one level down is exact wherever it decides -- 1358 windows, no mismatch -- but it decides only 62.5 percent of windows at h = 8 falling to 33.6 percent at h = 128. The undecided cases are structural ties, and this is the THIRD independent instance of the same wall in a third coordinate system. | MEASURED | LIVE | COMMIT |
 | K.complexity.the_first_order_ultrametric_method_cannot_see_toe | Two proved no-gos on the campaign's own tools. The assignment bound on the Toeplitz determinant is tight only for q at most 1, since the optimum's multiplicity is a product of two factorials, even beyond that -- and the wall does not appear, so no choice of wall escapes it. And the mod-2 shadow of any interior window has rank exactly 2. | PROVED | LIVE | NOTE |
+| K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel | A merge fails iff the SUM of its children is odd, so an error pattern with even sum on every coset is invisible at every level. Cancelling errors in one pair are detected 0 of 300 times while equal, independent and random patterns are detected every time. The syndrome handles the generic case completely and is blind exactly on the fold's kernel. | MEASURED | LIVE | NOTE |
 | K.cyclotomic.T1_was_never_about_wall_pairs | Nothing in the fold's no-cancellation argument ever used the wall pair; the hypothesis is only that the ground sits under one octave, and the ground is the complete homogeneous symmetric function of the REMOVED roots for any removal set. This extends the only unconditional row of the safety decomposition's S1b off the wall-pair family for the first time. | PROVED | LIVE | NOTE |
 | K.cyclotomic.a_flip_is_a_blaschke_factor_costing_one_octave | Changing one lift multiplies the record polynomial by a unimodular Blaschke factor, so a flip costs exactly one octave; Euler's identity closes the ladder with a binomial and Lucas decides the silent rungs. Hence the record is a Walsh eigenfunction of level exactly j and the sections are one homogeneous function, not a census. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.a_record_is_its_complements_homogeneous_polynomial | Because the full circle multiplies out to 1 - X^{2h}, the record of any set is the complete homogeneous polynomial of its COMPLEMENT. For a section the complement splits as defect (walls and flipped points) plus crystal (the antipodal half minus the flips' antipodes), which is the split every later rung argument uses. | PROVED | LIVE | COMMIT |
@@ -8708,6 +8719,7 @@ the field's shared counterexample template: two monomials whose exponent gap is 
 | M.crystalline_parity_split | M.descent_inequality_D | C.ultrametric, C.ultrametric_energy | REFUTED | none -- the step is the error and (D) itself still stands on 33 868 sections. The minimum is NOT at u = j': A's even layers are units (v_h(a_u) = 0 by Lucas) and they pair with odd w where v(b_w) = h-2, so those terms sit far BELOW the j' term. At h = 64, a = 3, ground section, the minimum is 62 attained at all sixteen even u, the j' term is at 120, and the true value is 98. The depth comes from cancellation among the shallow even-u terms, not from domination. D6 records the j' term as minimal in 0 of 7 cells. |
 | M.general_ground_is_h_n_of_removed_roots | M.general_T1 | C.fold, C.ultrametric | LIVE | The fold's no-cancellation argument, applied with the general ground in place of the wall pair's q_j. P7 measures the coverage at \\|R\\| = 1, 2, 3, 4 with zero violations, harness experiments/ns1003dm_onepoint.py. |
 | M.two_leaf_node_is_one_distance+M.merge_rule_min_plus_parity | M.T1_constant_is_a_sum_of_level_payments | C.ultrametric, C.merkle_readout | LIVE | L3-L8 in the note: the antipodal merge gives v = h/2 for all four sign choices, the orphan sum gives 2^a for all signs, and the tower step preserves a while dropping k by one. Checked on random trees and on every sampled section at b = 1 and b = 2. Harness experiments/ns1003dl_merge.py. |
+| M.fold_syndrome+M.decode_ambiguity_floor | K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel | C.carry_law | LIVE | The syndrome fires on the parity of a coset sum, so its blind set is the even-sum patterns by definition; the step is the observation that this set is the fold's kernel, and it is measured against two positive controls that a dead detector would fail. |
 
 **Bridges**
 

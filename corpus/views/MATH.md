@@ -1659,6 +1659,17 @@ Psibar = sigma_3 + Ebar_1 * Frob + Ebar_2 = (sigma_3 - 1) + [(Ebar_2 + 1) + Ebar
   - [M.half_turn_unique] via C.anf_transform → [M.anf_ladder+M.E3_mod4] via C.no_self_halving → [M.dark_equation] via C.no_self_halving
 - `c426586` SAFETY.md
 
+### `M.decode_ambiguity_floor`
+
+```
+the crystalline decode branch is unambiguous exactly below level l* = ceil(log2 deg P); at and above it every witness vanishes identically and the ambiguous merges number 2^(k - l*) - 1.  Since deg P = rho.n, the unambiguous decode depth is log2(rho.n): the rate costs log2(1/rho) levels at the top.
+```
+- IDENTITY, PROVED
+- holds when: Every P and every conductor. The decode step f(x) = f'(x^2) + x g'(x^2), f(-x) = f'(x^2) - x g'(x^2) distinguishes the two children iff the witness g' is nonzero, and x is a unit so it never helps. f_l is P's 2^l-decimation, so once 2^l >= deg P the level is a constant function and its whole witness row is identically zero.
+- regimes: G.smooth
+- verified: The mechanism is one line -- the 2^l-decimation of a degree-D polynomial is constant once 2^l >= D, and a constant level has zero odd part -- and the floor and the count are measured together at h = 16, 32 over seven degrees including non-powers of two. Harness experiments/ns1003dx_syndrome.py part A, PASS.
+- `dafe5d9d` experiments/ns1003dx_syndrome.py
+
 ### `M.deep_branch_criterion`
 
 ```
@@ -2758,6 +2769,16 @@ R_{2n} = R_n[W]/(W^2),  W = 1 + x^n = w^n;   c(s(g) + W*eps) = W*(gamma(g) + g^2
 - regimes: G.smooth
 - verified: section 46; harness experiments/o026aq_structure_proof.py
 - `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
+
+### `M.fold_syndrome`
+
+```
+a failed unit division names the error: LEVEL = ht(delta) exactly, INDEX = c mod n/2^(ht+1) exactly.  A level-l merge pools 2^(l+1) leaves, so an error of height t is located to a coset of 2^(t+1) positions, and the sign of the witness deviation resolves the level-0 pair.
+```
+- IDENTITY, MEASURED
+- holds when: Sparse errors on an honest codeword, in the lift. An honest word folds with every unit division legal, so any failure is caused by an error; the perturbation halves once per level, so it first makes a numerator odd at level ht(delta) exactly. Precision trades against depth because a level-l merge pools 2^(l+1) leaves. Blind exactly where the coset sum is even -- see K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel.
+- verified: Measured at h = 32 over heights 0-4 with one, two and three simultaneous errors, 50 trials per cell, all exact; and the witness-sign resolution of the level-0 pair measured separately at 300/300. Only sparse errors in the lift at one conductor; not a claim about decoding to a radius.
+- `dafe5d9d` experiments/ns1003dx_syndrome.py
 
 ### `M.folded_carry_law`
 
