@@ -83,6 +83,74 @@ Four sightings now, one kernel.
   statement than BLAKE3's — measured injectivity modulo symmetry, against an unproven hardness
   assumption — while being *cheaper to have*, because the map it concerns does not compress.
 
+## 2026-09-12, later the same day — I tried to verify (ii) and could not
+
+The note above leaned on `M.collision_law` as *"measured injectivity modulo symmetry, stronger than
+BLAKE3"*, flagged `[cited, not reproduced]`. I went to reproduce it. **The substrate checks out
+exactly; the claim itself is out of reach, and its stratification is not recoverable from the
+documents in this repo.** That changes how much weight the lean can carry.
+
+### The object, pinned from `experiments/n32_odd_j_20260820.c`'s header
+
+`T ⊆ μ_32`, `|T| = 14`, ring `ℤ[ζ_32] = ℤ[x]/(x^{16}+1)`; `F_j = \{T : e_j(T) = 0\}`;
+`Φ(T) = \pm e_{j+1}(T)`; image `= ` the number of distinct values.
+
+### What I confirmed, by a reduction I derived rather than by rerunning their code
+
+On the antipodal-pair family a pair `\{c, c+16\}` contributes
+`(1+z\zeta^c)(1+z\zeta^{c+16}) = 1 - z^2\zeta^{2c}` since `\zeta^{16} = -1`. So for `T` a union of
+seven pairs with representatives `S`, `E_T(z) = \prod_{c\in S}(1 - z^2\zeta_{16}^{c})` — every odd
+`e_j` vanishes, and `e_{2i}(T) = (-1)^i e_i(W)` with `W \subset \mu_{16}`. That makes the whole row
+computable in Python.
+
+| | mine | banked |
+|---|---|---|
+| `\|F_j\|`, `j` odd | `\binom{16}{7} = 11440` | `11440` |
+| `\|Φ(F_1)\|` | **`3280`** | `3280` |
+| `\|Φ(F_5)\|` | **`8016`** | `8016` |
+| `\|Φ(F_9)\|` | **`8496`** | `8496` |
+| `\|Φ(F_{13})\|` | **`16`** | `16` |
+
+Four for four, exact, from an independent derivation. **The numbers the fibre law sits on are
+real.**
+
+### What I could not confirm
+
+**The fibre histogram on the family I can reach shows no `8`.**
+
+| `j` | fibre sizes (count) |
+|---|---|
+| `1` | `1(1024), 3(1792), 10(448), 35(16)` |
+| `5` | `1(6848), 2(832), 3(64), 4(128), 6(32), 10(64), 16(32), 55(16)` |
+| `9` | `1(7232), 2(544), 3(448), 5(192), 7(64), 23(16)` |
+| `13` | `715(16)` — perfectly uniform |
+
+And the fibres are **not** rotation-invariant: `0/29` at every `j`, as they must be, since
+`Φ(\zeta T) = \zeta^{j+1}Φ(T)` moves the value by a unit rather than fixing it.
+
+**But this does not refute the claim**, because the claim is stated *"at the deepest strata … from
+`t ≥ 5`"*, and the stratum profile `11440, 70560, 299648, 280960, 41728, 11776, 7168` sums to
+`723280 = \|F_7\|`. Its **first entry is `11440`** — so the pair family is stratum `t = 0`, and
+everything I measured is `t = 0`. Strata `t = 5, 6` have `11776` and `7168` members inside a family
+of `723280`, which needs `\binom{32}{14} = 4.7\times10^8` subsets to reach: out of range here, and
+the existing C program computes `\|F_j\|` and `\|Φ(F_j)\|` only — not the stratification, not the
+per-stratum fibres.
+
+**And I could not reconstruct `t`.** `CHAIN_PAPER.md` item 54 says only *"the strata are the carry
+profiles"*, with `T \leftrightarrow (U^0, U^1, \dots)` and `m = \sum_b 2^b\|U^b\|`; that is
+qualitative, and the seven profile counts do not pin the indexing. Guessing it would make any
+"verification" worthless.
+
+### Status, revised
+
+`M.collision_law` is **not reproducible from the ledger as it stands**: it is `MEASURED`, its
+provenance is a prose line in `CHAIN.md` at `c426586`, and there is no harness for the
+stratification or the fibres. Its substrate is independently confirmed. The claim itself I can
+neither confirm nor refute, so **the note's use of it above should be read as a citation with an
+open reproduction, not as established support.** The comparison with BLAKE3 in this note does not
+depend on it — the compression argument stands on its own — but the sentence calling it *"stronger
+than anything BLAKE3 has"* is only as good as a measurement nobody can currently re-run.
+
 ## Fence
 
 Items (i) and (iii) are definitional and I am certain of them. The compression counts and the
