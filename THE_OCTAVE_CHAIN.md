@@ -2983,6 +2983,22 @@ of room, and (D) asserts that after that cancellation the result never beats the
 the reason is the open problem; the honest status is `33\,668` sections with no counterexample, and
 every conductor from `16` to `128` consistent.
 
+`[P]` **AMENDMENT (2026-09-12): "no mechanism" is no longer accurate, and one of the two failure
+modes is closed.** At the middle layer `|V| = h-2 = 2j`, so complementation `S \mapsto V\setminus S`
+permutes the `j`-subsets and gives the exact identity `\overline{e_j(T)} = E\,\zeta^{-\Sigma}e_j(T)`,
+`\Sigma = \sum V`. With the conjugation-parity rule — if `\bar x = \zeta^{-m}x` then
+`v(x) \equiv m \pmod 2`, because `K/K^+` is ramified of degree `2` at the prime over `2` — this
+forces `v(e_j(T))` to be **even** for every section, and, split as `e_j = \beta + \zeta\alpha` over
+`\mathbb Z[\zeta_h]`, forces `v_h(\alpha)` and `v_h(\beta)` to have **opposite parities**. So the tie
+in the ramification split `v = 2\min + [\text{equal}]` can never fire, and the ties among the terms
+`\tau_u = a_ub_{j-u}` are exactly the orbits of the involution `u \mapsto h/2-2-u`, whose **unique
+fixed point is `u = j'`** — which is why D6's minimum is never unique, a theorem now rather than an
+observation. When `\tau_{j'}` attains the minimum, (D) follows with equality; `[M]` it never does in
+`676` cells tested, so the open branch still carries all of (D), which is now exactly the two-sided
+alternative `v_h(\alpha) < v_h(T')` **or** `v_h(\beta) \le v_h(T')` — and each branch fails on its
+own. See `notes/DESCENT_INEQUALITY_CONJUGATION_20260912.md` and
+`experiments/ns1003dz_conjugation.py` (`PASS Z1–Z8`, `59` s). **(D) is still not proved.**
+
 **Fence.** D1, D2, D3, D5, D6 are proved and verified; the split, the rigidity of the odd part, the
 `b`-valuation law and the uniqueness of the index `w = h/4` are theorems. **(D) is measured, not
 proved**, and `[X]` its domination derivation is withdrawn. The chain from (D) to `(K1)` on this
