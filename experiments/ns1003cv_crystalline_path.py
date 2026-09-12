@@ -53,6 +53,18 @@ witness requires choosing between x and -x -- and a wrong branch is silent exact
 vanishes.  That is the "vs-zero branch" of CRYSTALLINE.md, and it is what (K1) is for.  Nothing
 below proves it.
 
+[FENCE] 2026-09-12, from experiments/ns1003du_digitpath.py M5.  The BINDING paragraph above is
+stated for ONE LEAF AGAINST A FIXED TREE -- "Tamper one leaf by delta" -- and in that model it is
+exactly right, re-measured: a leaf-only delta is caught at level ht(delta), 20/20 at every height.
+It does NOT extend to an adversary who also supplies the path.  The unit divisions see only
+(a + delta) + (b - delta) = a + b, so a COMPENSATING tamper -- leaf + delta, level-0 sibling
+- delta -- passes every division and matches the root, at every height, delta odd included
+(0/20 caught).  So this path is NOT a drop-in Merkle path: a Merkle path authenticates its sibling
+through the hash, and this one authenticates only the arithmetic.  The cause is that the fold is
+Z-LINEAR, which is the same property that makes it exact and section-free; a linear map cannot
+authenticate its own inputs.  The sibling must be pinned from outside the arithmetic -- a hash,
+the codeword structure of the whole level, or a random projection of the level.
+
 The prize is not proved.
 """
 import random

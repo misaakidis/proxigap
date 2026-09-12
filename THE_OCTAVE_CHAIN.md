@@ -2063,6 +2063,57 @@ coins `⟹` the counting bound, `33.4` MB at the prize instance. Pick two; `g = 
 three. Harness `experiments/ns1003dt_polyfold.py` (0.3 s). `[FENCE]` (b) is arithmetic and holds at
 every `n`; (a) is proved; (c)'s `6.7`–`10.8` KB and `33.4` MB are **estimates** from the size
 analysis, not measured protocol transcripts, and none of this touches `(K1)` or the prize.
+
+**2026-09-12 · Finding 30 — the digit path is Merkle-shaped and not Merkle-strong `[T]`+`[X]`.**
+The crystalline opening already *is* a Merkle path in shape: `ns1003cv_crystalline_path.py`'s
+`crystalline_path` walks the **antipodal** index `c + m/2` at every level, one sibling per depth,
+fold up, compare at the root. What it costs, and what it buys, are now measured.
+
+*(a) The staircase, and it is tight.* A sibling at level `ℓ` is only ever used to `D − ℓ` digits:
+every unit division consumes exactly **one binary digit** — `h` digits of `𝔭`-adic precision, which
+is `v(2) = h` in the other unit — so `D = k+1` is exactly enough to reach the root, and `D = k`
+fails. Measured at `h = 8, 16`. The cost is therefore **triangular**:
+`h·[D + (D−1) + … + (D−k+1)] = h·k(2D−k+1)/2`, against Merkle's **linear** `256k`. At the prize
+instance, `14.4` MB against `640` B — a factor `2.4×10^4`. The staircase saves about `2×` over
+handing every sibling at full precision and does not touch the shape. This is the counting bound
+wearing the octave as its constant.
+
+*(b) Truncation is a tunable, unconditional soundness.* With `D` digits the path catches a tamper
+`δ` **iff** `ht(δ) < D` — exhaustive over heights, with an honest-path control fixing `D ≥ k+1` as
+the only regime that is a protocol at all (below it the verifier rejects everything, openings
+included; that is a broken parameter, not soundness). Two regimes, one rule: `ht ≤ k` fails a unit
+division at level `ht`; `ht > k` is caught by the truncated root until `ht` reaches `D`. This is a
+**different shape** of guarantee from a hash — Merkle is *all tampers, except with probability
+`2^{-128}`, under an assumption*; the digit path is *every tamper below height `D`, with probability
+`1`, under none*.
+
+*(c) `[X]` And the analogy breaks, exactly where it matters.* A Merkle path **authenticates** its
+sibling; a digit path authenticates only the **arithmetic**, and the arithmetic cannot see a
+**compensating** tamper. Perturb the leaf by `δ` and the level-`0` sibling by `−δ`: every numerator
+is unchanged, every unit division succeeds, the root matches. Measured `0/20` caught at every height,
+`δ` odd included — while the same `δ` on the leaf **alone** is caught `20/20` at level `ht(δ)`
+exactly. So `ns1003cv`'s binding statement is right exactly as written — *one leaf against a fixed
+tree* — and does **not** bind against an adversary who also supplies the path. Fenced in place in
+both `CRYSTALLINE.md` §2(3) and `ns1003cv_crystalline_path.py`; neither claim is deleted and neither
+is overstated any more.
+
+*(d) The mechanism, and it is the one from Finding 29.* The fold is **`ℤ`-linear**, and a linear map
+cannot authenticate its own inputs: linearity is exactly what makes `(a+δ) + (b−δ) = a+b` invisible,
+and it is exactly what makes the fold exact and section-free. The sibling must be pinned from
+outside the arithmetic — a hash (Merkle), the codeword structure of the whole level (the counting
+bound), or a random projection (coins). That is the trilemma a **third** time, now at the path:
+`g = 1` says there is no randomness inside the 2-adic structure; the counting bound says there is no
+short information-theoretic coin-free commitment; the compensating pair says the digit path cannot
+authenticate its own sibling. Three sightings, one fact.
+
+*(e) Two numbers worth keeping.* The **lift**-antipodal pair `(x, −x)`, which is what the tree
+merges, costs the full octave `v_𝔭 = h`; the **class**-antipodal pair `(c, c+h/2)` — the spin
+`ζ^{h/2}`, whose square is the sibling sign `−1` — costs `h/2`. Exact at `h = 8, 16, 32`. A tower on
+the cheaper pair halves the staircase **constant** and leaves its quadratic **shape**: worth having,
+not a way out. And the node's dimension is `\dim R = φ(2h) = h = v_𝔭(2)` — measured equal at
+`h = 8, 16, 32, 64` — so `φ(n) = efg` is the path's cost constant, the register size, **and** the
+reason `g = 1`. One index, three appearances. Harness `experiments/ns1003du_digitpath.py` (0.05 s).
+
 ---
 
 ## 3. Direction — where this run ended
