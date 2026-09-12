@@ -3829,6 +3829,17 @@ e_3(T) = sum_{j < h/4} zeta^j * C_j,    phase  <=>  every C_j is even
 - verified: section 66; harness o026bd_leaf_coordinates.py
 - `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
 
+### `M.leaf_is_a_quotient`
+
+```
+the leaf at v_2(c) = a reveals exactly P mod Phi_{2h/2^a}(X), i.e. h/2^a integers; at a = 0 the map i -> ci mod 2h is a SIGNED PERMUTATION of [0,h), so one ODD leaf is the whole message P
+```
+- IDENTITY, PROVED
+- holds when: Every leaf index c and every P of degree < h. The signed-permutation step needs c odd: a collision in i -> ci mod 2h would force i - j = h, impossible for i, j in [0,h). The components at different a are DISTINCT irreducible cyclotomics, hence pairwise coprime -- they are CRT components, not a nested chain, so a coarse leaf is not derivable from a finer one. Only a = 0 implies the rest, because P has degree < h and X^h + 1 = Phi_2h.
+- regimes: G.smooth
+- verified: The signed-permutation claim is a one-line argument on i - j = h and is verified by exact reconstruction; the quotient claim is checked coefficientwise against the explicit fold of P modulo X^d + 1. Harness experiments/ns1003dw_subring.py part B, PASS at h = 8, 16, 32.
+- `7714732b` experiments/ns1003dw_subring.py
+
 ### `M.leaf_theorems`
 
 ```
@@ -6561,6 +6572,17 @@ if some N_i with i &lt; h is ODD then  v(e_j(T)) = i_0 = min{ i : N_i odd };   e
 - `f3007c7c` THE_OCTAVE_CHAIN.md
 - `f0ee7599` THE_OCTAVE_CHAIN.md
 
+### `M.subring_confinement`
+
+```
+the level-l node of the crystalline tower lies in Z[zeta_{2h/2^l}], dimension h/2^l, spanned by every 2^l-th power basis vector; so a path's witnesses have dimensions h/2, h/4, ..., 1, 1 and sum to exactly h
+```
+- IDENTITY, PROVED
+- holds when: Every level of the crystalline tower of ns1003cv_crystalline_path.py, for values and for witnesses alike. f_l is evaluated at x in mu_{2h/2^l}, so its value is a Z-combination of powers of a 2h/2^l-th root of unity. Verified exhaustively over every node at h = 8, 16, 32; packing to the subring coordinates is lossless and every leaf still reconstructs.
+- regimes: G.smooth
+- verified: Proved by the evaluation point's order; verified exhaustively over all nodes and witnesses at h = 8, 16, 32, with lossless packing and full leaf reconstruction as the two independent checks. Harness experiments/ns1003dw_subring.py part A, 0.8 s, PASS.
+- `7714732b` experiments/ns1003dw_subring.py
+
 ### `M.subset_sum_law`
 
 ```
@@ -7399,6 +7421,16 @@ v(zeta^a - zeta^b) = 2^{v_2(a-b)}
   - [M.radial_filtration_is_v2] via C.fold,C.ultrametric
   - [M.honest_completion_is_Z2] via C.ultrametric
 - `372e934b` notes/PRIZE_PROOF_ROUND208_20260817.md
+
+### `M.valuation_quantization`
+
+```
+v_p(level-l node) is a multiple of min(2^l, h);  the cap is real -- a rational integer m has v_p(m) = h v_2(m), and at the root 2^l = 2h exceeds h
+```
+- IDENTITY, MEASURED
+- holds when: Every node at every level of the crystalline tower. The level-l node lies in a subring whose uniformiser has ramification index 2^l in the big ring, so its valuations land in 2^l.Z -- but the index caps at h, because once the node is a rational integer m one has v_p(m) = h v_2(m), a multiple of h and not of 2^l > h. The uncapped form is FALSE at the root and was corrected before banking.
+- verified: Exact repeated division by p = (1 - X) in Z[X]/(X^h + 1) using the closed-form quotient; no floating point. 5525 nodes across h = 8, 16, 32, zero violations. Harness experiments/ns1003dw_subring.py part C, PASS.
+- `7714732b` experiments/ns1003dw_subring.py
 
 ### `M.visibility_filtration`
 

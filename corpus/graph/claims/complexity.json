@@ -331,5 +331,31 @@
   "statement": "TIV is in NP — the witness is the ternary vector, checked by one evaluation — and cleanness is its negation.",
   "status": "PROVED",
   "verified_how": "immediate from the witness"
+ },
+ "K.method.a_proved_node_was_rederived_three_times": {
+  "concepts": [
+   "C.naming_guard",
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.complexity",
+   "D.coding"
+  ],
+  "object": "O.crystal",
+  "payoff": "The corpus exists to stop exactly this, and here it failed in the only way it can: the node was correct, PROVED and indexed, and simply was not read. The cost was three re-derivations of a known obstruction plus one overreaching generalisation from it. The operational lesson is the one PLAN.md already states -- call dossier or search BEFORE deriving, not after the third measurement -- and this is the first recorded instance of ignoring it at length.",
+  "provenance": [
+   {
+    "anchor": "ingredients are randomness and a norm bound, not non-linearity. The claim as it applies to **this**",
+    "commit": "7714732b",
+    "date": "2026-09-12",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "M.anf_is_the_transform is filed PROVED and says the Hadamard butterfly is rank 1 and singular mod 2, naming the Mobius butterfly as its replacement. That is exactly the rank-1 obstruction a later design session re-derived three separate times from measurement, each time treating it as new. The node was found only when the ledger was finally queried.",
+  "states": "M.subring_confinement",
+  "status": "PROVED",
+  "verified_how": "M.anf_is_the_transform is in the ledger with status PROVED and payoff 'says why every Fourier-shaped attempt in this programme was going to fail, and what replaces it'; the re-derivations are in the same session's chain findings, each reached by measurement rather than by citation. The overreach it produced is retracted in place in Finding 30(d) and in K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling."
  }
 }

@@ -674,6 +674,55 @@
   },
   "verified_how": "NP1 (finiteness, from the unique maximising subset) and NP2 (the superset zeta transform mod 2) are proved in the note and checked in the harness; NP6 compares i_0 against the 11 cells with a known exact maximum and is [T] measured. Harness experiments/ns1003dr_newton.py (54 s), banked in the same commit."
  },
+ "M.leaf_is_a_quotient": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "7714732b",
+    "file": "experiments/ns1003dw_subring.py",
+    "kind": "COMPUTATION",
+    "measures": "for each leaf index, whether its subring coordinates match P folded modulo X^{h/2^a} + 1; and for odd indices, whether rebuilding the tower from the recovered P reproduces every node and every witness",
+    "null": "the whole-tree check compares against the independently built tower level by level and witness by witness, so a wrong inversion would fail on the first interior node",
+    "scale": "h = 8, 16, 32; leaf indices c = 1, 3, 2, 4, 8 spanning a = 0..3",
+    "verdict": "the quotient identification holds at every index tested; at every odd index the full tree and full witness tower are reproduced exactly"
+   }
+  ],
+  "expr": "the leaf at v_2(c) = a reveals exactly P mod Phi_{2h/2^a}(X), i.e. h/2^a integers; at a = 0 the map i -> ci mod 2h is a SIGNED PERMUTATION of [0,h), so one ODD leaf is the whole message P",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every leaf index c and every P of degree < h. The signed-permutation step needs c odd: a collision in i -> ci mod 2h would force i - j = h, impossible for i, j in [0,h). The components at different a are DISTINCT irreducible cyclotomics, hence pairwise coprime -- they are CRT components, not a nested chain, so a coarse leaf is not derivable from a finer one. Only a = 0 implies the rest, because P has degree < h and X^h + 1 = Phi_2h.",
+  "kind": "IDENTITY",
+  "latex": "f_0(\\zeta^c) \\;\\leftrightarrow\\; P \\bmod \\Phi_{2h/2^{a}}(X),\\qquad a=v_2(c);\\qquad a=0 \\Rightarrow \\text{signed permutation of } P",
+  "payoff": "A leaf is a QUOTIENT of the message, not a sample of it -- so there is no such thing as opening one leaf cheaply in this lift, and the rate-1 optimality of an h-integer opening is hollow rather than impressive. The load-bearing consequence is the other way round: from one odd leaf the ENTIRE tree, every node and every witness, is recomputed exactly, so a prover sends no path and there is no sibling to tamper with.",
+  "provenance": [
+   {
+    "anchor": "   i -> ci mod 2h is a SIGNED PERMUTATION of [0,h), since a collision would need i-j = h.",
+    "commit": "7714732b",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dw_subring.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P": {
+    "range": "degree < h",
+    "role": "the message polynomial"
+   },
+   "Phi": "O.circle",
+   "a": {
+    "range": "0 to k",
+    "role": "the 2-adic valuation of the leaf index"
+   },
+   "c": {
+    "range": "0 to 2h-1",
+    "role": "the leaf index on the smooth domain"
+   }
+  },
+  "verified_how": "The signed-permutation claim is a one-line argument on i - j = h and is verified by exact reconstruction; the quotient claim is checked coefficientwise against the explicit fold of P modulo X^d + 1. Harness experiments/ns1003dw_subring.py part B, PASS at h = 8, 16, 32."
+ },
  "M.lucas_digits_of_zeta": {
   "area": "padic",
   "edges": [
@@ -1152,6 +1201,55 @@
   },
   "verified_how": "Proved in the note; B6 checks the corner characterisation and D4 checks the sub-octave valuation on 268 layers exactly. Harnesses experiments/ns1003dp_binomial.py and ns1003do_digits.py, banked in the same commits."
  },
+ "M.subring_confinement": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "7714732b",
+    "file": "experiments/ns1003dw_subring.py",
+    "kind": "COMPUTATION",
+    "measures": "for every node and every witness at every level, whether all nonzero coefficients sit at indices divisible by 2^l; and whether packing to those coordinates is lossless with every leaf reconstructing",
+    "null": "packing is checked for losslessness against the unpacked witness AND by full reconstruction of all 2h leaves, so a wrong subring would fail both",
+    "scale": "h = 8, 16, 32; every node at every level; all 2h leaves reconstructed at each h",
+    "verdict": "confinement holds at every node and witness; packing lossless; all leaves reconstruct; integers per opening 8, 16, 32 against naive 32, 80, 192"
+   }
+  ],
+  "expr": "the level-l node of the crystalline tower lies in Z[zeta_{2h/2^l}], dimension h/2^l, spanned by every 2^l-th power basis vector; so a path's witnesses have dimensions h/2, h/4, ..., 1, 1 and sum to exactly h",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every level of the crystalline tower of ns1003cv_crystalline_path.py, for values and for witnesses alike. f_l is evaluated at x in mu_{2h/2^l}, so its value is a Z-combination of powers of a 2h/2^l-th root of unity. Verified exhaustively over every node at h = 8, 16, 32; packing to the subring coordinates is lossless and every leaf still reconstructs.",
+  "kind": "IDENTITY",
+  "latex": "f_\\ell(x)\\in\\mathbb{Z}[\\zeta_{2h/2^\\ell}],\\quad \\dim = h/2^\\ell,\\qquad \\sum_{\\ell=1}^{k} \\tfrac{h}{2^\\ell} = h",
+  "payoff": "Makes an opening ONE NODE'S WORTH of integers, independent of depth: the witness dimensions are geometric and sum to h, a factor k below the naive k.h (measured 4x, 5x, 6x at k = 4, 5, 6). It also explains why the naive representation was padded -- the h-coefficient form carries structural zeros at every level above the leaves.",
+  "provenance": [
+   {
+    "anchor": "   Z[zeta_{2h/2^l}] -- a subring of dimension h/2^l, spanned by every 2^l-th power basis",
+    "commit": "7714732b",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dw_subring.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "f_l": {
+    "range": "l = 0..k",
+    "role": "the level-l node of the tower"
+   },
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor; also the octave and the lift degree"
+   },
+   "l": {
+    "range": "0 to k",
+    "role": "the level index"
+   },
+   "zeta": "O.circle"
+  },
+  "verified_how": "Proved by the evaluation point's order; verified exhaustively over all nodes and witnesses at h = 8, 16, 32, with lossless packing and full leaf reconstruction as the two independent checks. Harness experiments/ns1003dw_subring.py part A, 0.8 s, PASS."
+ },
  "M.tie_free_coordinates": {
   "area": "padic",
   "expr": "e_j(T) = sum_i r_i (zeta - 1)^i,   v(e_j(T)) = min_i ( i + h . v_2(r_i) )  exactly, with NO ties",
@@ -1318,5 +1416,50 @@
   },
   "verified_how": "none -- proposed on the strength of i_0 being finite, and refuted in the same commit that proposed it. The minimum can sit at an i &lt; i_0 with N_i EVEN, and a tie there pushes v past i_0.",
   "why_closed": "FALSE, with 17 explicit counterexamples at h = 32 and h = 64 (NP5) -- e.g. h = 64, d = 16, j = 7 has i_0 = 74 and a section with v = 81. The error: i_0 is the first ODD binomial moment, but the minimum of h.v_2(N_i)+i can sit at an i &lt; i_0 with N_i EVEN, and a tie there pushes v past i_0. The 17 counterexamples are the same phenomenon as the tie that refuted (U): v &gt; i_0 forces v &gt; min, and v &gt; min forces a tie. Recorded in THE_OCTAVE_CHAIN.md so the guess is not made again."
+ },
+ "M.valuation_quantization": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "7714732b",
+    "file": "experiments/ns1003dw_subring.py",
+    "kind": "COMPUTATION",
+    "measures": "the exact p-adic valuation of every node at every level, by repeated exact division by (1 - X), tested against divisibility by min(2^l, h)",
+    "null": "the divisor is the CAPPED quantity; the uncapped 2^l form was tried first and fails at the root, so the test discriminates between the two",
+    "scale": "h = 8, 16, 32, twenty-five random codewords each, 5525 nodes in total",
+    "verdict": "zero violations in 5525 nodes"
+   }
+  ],
+  "expr": "v_p(level-l node) is a multiple of min(2^l, h);  the cap is real -- a rational integer m has v_p(m) = h v_2(m), and at the root 2^l = 2h exceeds h",
+  "holds_when": "Every node at every level of the crystalline tower. The level-l node lies in a subring whose uniformiser has ramification index 2^l in the big ring, so its valuations land in 2^l.Z -- but the index caps at h, because once the node is a rational integer m one has v_p(m) = h v_2(m), a multiple of h and not of 2^l > h. The uncapped form is FALSE at the root and was corrected before banking.",
+  "kind": "IDENTITY",
+  "latex": "v_{\\mathfrak p}\\big(f_\\ell\\big)\\in \\min(2^{\\ell},h)\\cdot\\mathbb{Z}",
+  "payoff": "Compresses any valuation-carrying certificate: the low log_2 min(2^l,h) bits of a level-l valuation are structurally zero and need not be transmitted. It also records the cap as a fact about the tower rather than an implementation detail -- the subring ladder stops mattering exactly when the node becomes a rational integer.",
+  "provenance": [
+   {
+    "anchor": "C  VALUATION QUANTIZATION.  v_p of a level-l node is a multiple of min(2^l, h): the",
+    "commit": "7714732b",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dw_subring.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor; the cap and the octave"
+   },
+   "l": {
+    "range": "0 to k",
+    "role": "the level index"
+   },
+   "v_p": {
+    "range": "non-negative integers, or infinity on zero",
+    "role": "the valuation at p = (1 - zeta)"
+   }
+  },
+  "verified_how": "Exact repeated division by p = (1 - X) in Z[X]/(X^h + 1) using the closed-form quotient; no floating point. 5525 nodes across h = 8, 16, 32, zero violations. Harness experiments/ns1003dw_subring.py part C, PASS."
  }
 }

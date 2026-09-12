@@ -6321,5 +6321,25 @@
   "via": [
    "C.certify_absence"
   ]
+ },
+ {
+  "from": [
+   "M.subring_confinement",
+   "M.leaf_is_a_quotient"
+  ],
+  "introduces_hypothesis": "That the representation must keep BOTH the smooth domain mu_2h and 2 non-invertible. Dropping either escapes the conclusion -- a smaller domain shrinks h proportionally, and working over F_r makes 2 a unit -- so this is a statement about the crystalline setting, not about commitments in general.",
+  "provenance": [
+   {
+    "commit": "7714732b",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dw_subring.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "K.crystalline.the_lift_is_forced",
+  "verified_how": "The subring ladder is exhibited by M.subring_confinement and each rung tested for containing zeta_2h; only the top rung does, so the lift cannot be shrunk. The two endpoints are measured and the step is one containment check, run at h = 8, 16, 32.",
+  "via": [
+   "C.total_ramification"
+  ]
  }
 ]

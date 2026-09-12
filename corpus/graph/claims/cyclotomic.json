@@ -37,6 +37,44 @@
   "status": "MEASURED",
   "verified_how": "Exhaustive Gray-code walk over 2^32 subsets in C with an O(1) update of (e_1,e_2,e_3) (experiments/ns1003ds_locus32_walk.c); the 16 orbit representatives are then re-verified in stdlib Python -- e_3 = 0 recomputed for all 656 members, orbits pairwise disjoint, union exactly 656, locus affine-stable. Harness experiments/ns1003ds_locus32.py, 1.3 s, PASS."
  },
+ "K.crystalline.the_two_primes_are_opposite": {
+  "concepts": [
+   "C.total_ramification",
+   "C.frobenius",
+   "C.fiat_shamir"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "evidence": [
+   {
+    "commit": "7714732b",
+    "file": "experiments/ns1003dw_subring.py",
+    "kind": "COMPUTATION",
+    "measures": "the 2-adicity of r-1 for the actual BLS12-381 scalar prime, hence whether 2^20 divides r-1 and r splits completely; and the digit-0 residue of every leaf of a random codeword",
+    "null": "the digit-0 residues are collected into a SET over all 2h leaves, so any leaf-dependence would show as a set of size > 1",
+    "scale": "the real BLS12-381 scalar prime; and h = 8, 16, 32 with all 2h leaves at each",
+    "verdict": "2-adicity of r-1 is 32 so 2^20 | r-1 and r splits completely; digit 0 is a singleton set at every h, equal to sum(p_i) mod 2"
+   }
+  ],
+  "object": "O.crystal",
+  "payoff": "Places the crystalline side and every random-point technique -- FRI, Schwartz-Zippel, algebraic hashing -- as the two ends of ONE decomposition rather than as competitors. It also gives f = 1 at 2 a meaning: the residue field is F_2, so every leaf reduces to exactly one bit, and at digit 0 that bit is GLOBAL, equal to sum(p_i) mod 2 for the whole domain at once, with the leaves separating only from digit 1.",
+  "provenance": [
+   {
+    "anchor": "   scalar prime, 2^20 divides r-1, so r SPLITS COMPLETELY and it is (1,1,h): no register,",
+    "commit": "7714732b",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dw_subring.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "At 2 the decomposition is (e,f,g) = (h,1,1) -- all register, no sampling. At the BLS12-381 scalar prime r, 2^20 divides r-1 so r splits completely and it is (1,1,h) -- no register, all sampling. The same index phi(n) is spent entirely on e at 2 and entirely on g at r, so every random-point argument lives at r and none can live at 2.",
+  "states": "M.efg_conservation",
+  "status": "PROVED",
+  "verified_how": "efg = phi(n) is standard; the split at r follows from 2h | r-1, computed from the actual prime rather than assumed. The one-bit-per-leaf consequence of f = 1 is measured directly. Harness experiments/ns1003dw_subring.py part E, PASS."
+ },
  "K.cyclotomic.T1_was_never_about_wall_pairs": {
   "concepts": [
    "C.fold",

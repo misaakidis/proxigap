@@ -1,4 +1,30 @@
 {
+ "K.crystalline.the_lift_is_forced": {
+  "concepts": [
+   "C.total_ramification",
+   "C.ramification_breaks"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "object": "O.crystal",
+  "payoff": "Terminates the search for a cheaper crystalline representation. Every cost in the tower carries a factor h -- the node dimension, the digit path's constant, the opening size -- and this says that factor is phi(n) and is forced by the instance. It is phi(n)'s fourth appearance, after the register v(2) = h, the sampling space g = 1, and the node dimension.",
+  "provenance": [
+   {
+    "anchor": "   ring, so Z_2[mu_2h] has degree phi(2h) = h over Z_2 -- totally ramified.  The factor h",
+    "commit": "7714732b",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dw_subring.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The only subring of Z[zeta_2h] containing zeta_2h is the whole ring, so Z_2[mu_2h] has degree phi(2h) = h over Z_2 and is totally ramified. The factor h in every crystalline cost is e, the ramification index: it is not an encoding choice and cannot be reduced while keeping both the smooth domain and the non-invertibility of 2.",
+  "states": "M.efg_conservation",
+  "status": "PROVED",
+  "verified_how": "The subring ladder Z[zeta_{2h/2^a}] is spanned by indices divisible by 2^a, and zeta_2h has support {1}, so only a = 0 contains it -- checked at h = 8, 16, 32 for a = 0..3 in the harness, and the conclusion is standard algebraic number theory. Harness experiments/ns1003dw_subring.py part D, PASS."
+ },
  "K.crystalline.total_ramification_removes_the_sampling_space": {
   "concepts": [
    "C.total_ramification",
@@ -324,6 +350,43 @@
   "states": "M.tie_free_coordinates",
   "status": "PROVED",
   "verified_how": "Derived by taking valuations at the ramified prime of the collinearity relation, using the distance law for differences of roots of unity. Selectivity measured: it admits 12 216 of 120 120 disjoint triples and keeps all 1 328 collinear ones at the tested parameters."
+ },
+ "K.padic.cancellation_is_generic_not_exceptional": {
+  "concepts": [
+   "C.ultrametric",
+   "C.carry_law"
+  ],
+  "domains": [
+   "D.padic",
+   "D.combinatorics"
+  ],
+  "evidence": [
+   {
+    "commit": "7714732b",
+    "file": "experiments/ns1003dw_subring.py",
+    "kind": "COMPUTATION",
+    "measures": "at every merge of the tower, the exact p-adic valuations of both children and of their sum, compared against the minimum",
+    "null": "valuations are computed by exact division, and merges where any valuation is infinite (a zero node) are excluded rather than counted as agreement",
+    "scale": "h = 8, 16, 32, eight random codewords each, 872 merges in total",
+    "verdict": "minimum attained 32/872 = 3.7 percent; cancellation 840/872 = 96.3 percent"
+   }
+  ],
+  "object": "O.ladder",
+  "payoff": "Attaches a RATE to the chain's already-retracted domination reading of the descent inequality, which failed because the minimum sat at the even layers and cancelled. The retraction said that it happens; this says how often, and 96.3 percent makes it a structural fact rather than an awkward case. It also kills the predicted-min-plus-exceptions encoding of any valuation certificate: you would flag almost every level and still have to send the value.",
+  "provenance": [
+   {
+    "anchor": "F  CANCELLATION IS GENERIC, AND HERE IS THE RATE.  v(a+b) = min(v(a),v(b)) in only 3.7",
+    "commit": "7714732b",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dw_subring.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "On the crystalline tower the ultrametric minimum is attained in only 3.7 percent of merges: v(a+b) equals min(v(a),v(b)) in 32 of 872 cases, and cancels in the other 96.3 percent. Cancellation is the rule, so a min-plus predictor is the wrong default and any argument assuming the minimum is attained is assuming the rare case.",
+  "states": "M.valuation_quantization",
+  "status": "MEASURED",
+  "verified_how": "Exact valuations via repeated division by (1 - X); 872 merges across three conductors and eight random codewords each, with zero nodes excluded rather than silently counted. The rate is measured at small conductors only and is not claimed to be the asymptotic value. Harness experiments/ns1003dw_subring.py part F, PASS."
  },
  "K.padic.corner_constants_are_one_universal_profile": {
   "concepts": [

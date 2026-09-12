@@ -4779,3 +4779,48 @@ pigeonhole and the scheme table are an argument and literature respectively, and
 them under a heading that says so rather than under a PASS line.
 
 `STATE.json` → `mode: incremental`, watermark `7abdeed2`.
+
+---
+
+## Batch 81 — the tower's subrings, and the ledger failing in the only way it can
+
+*Incremental, from `7714732b`. One harness, PASS; `lint_ledger --anchors` clean. **Deliberately
+lean**: a long design session produced sixteen candidate findings and only the verified core is
+banked here. The hypotheses that died on the way — a dead prefix of one octave, nested leaf
+quotients, an uncapped `2^ℓ` valuation rule, a witness chain that would rescue a coarse certificate
+— are not recorded, because each was refuted by its own test within the same session and none was
+ever load-bearing. The protocol engineering (lattice commitments, Solidity, gas) is also left out:
+it is not this campaign's object.*
+
+**Three formulas.** `M.subring_confinement` — the level-`ℓ` node lies in `ℤ[ζ_{2h/2^ℓ}]`, dimension
+`h/2^ℓ`, values and witnesses alike; packing to those coordinates is lossless, so a path's witnesses
+are geometric and sum to exactly `h`, making an opening **one node's worth of integers independent
+of depth**. `M.leaf_is_a_quotient` — the leaf at `v₂(c)=a` reveals exactly `P mod Φ_{2h/2^a}`, and at
+`a=0` the index map is a **signed permutation**, so one odd leaf is the whole message and the entire
+tree, every node and every witness, is recomputed from it. `M.valuation_quantization` —
+`v_𝔭(\text{level }ℓ) ∈ \min(2^ℓ,h)ℤ`, zero violations in `5\,525` nodes; the uncapped form is false
+at the root and was corrected before banking.
+
+**Three claims.** `K.crystalline.the_lift_is_forced` — the only subring containing `ζ_{2h}` is the
+whole ring, so the factor `h` is `e` and is not an encoding choice; `φ(n)`'s fourth appearance.
+`K.crystalline.the_two_primes_are_opposite` — `(e,f,g) = (h,1,1)` at `2` and `(1,1,h)` at the
+BLS12-381 scalar prime, computed from the actual prime; every random-point argument lives at `r` and
+none can live at `2`, and `f = 1` is why every leaf is one bit whose digit `0` is *global*.
+`K.padic.cancellation_is_generic_not_exceptional` — the ultrametric minimum is attained in **`3.7\%`**
+of merges and cancels in `96.3\%`, which puts a rate on the chain's already-`[X]` domination reading
+and says a min-plus predictor is the wrong default for this tower.
+
+**And one method row, which is the uncomfortable one.**
+`K.method.a_proved_node_was_rederived_three_times`. `M.anf_is_the_transform` is filed **PROVED** and
+says the Hadamard butterfly is rank `1` and singular mod `2`, naming the Möbius butterfly as its
+replacement — which is exactly the rank-1 obstruction the design session re-derived three separate
+times from measurement, each time as if new, and found only when the ledger was finally queried. The
+corpus exists to stop this and here it failed in the only way it can: the node was correct, indexed
+and simply unread. The cost was three re-derivations plus one overreaching generalisation from
+them — *"a linear map cannot authenticate its own inputs"* — now retracted in place both in
+`THE_OCTAVE_CHAIN.md` Finding 30(d) and in
+`K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling`, since Ajtai's hash is linear and
+binding on short inputs with a random matrix. The claim about *this* fold stands; the general clause
+is withdrawn.
+
+`STATE.json` → `mode: incremental`, watermark `7714732b`.
