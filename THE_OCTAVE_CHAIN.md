@@ -2097,7 +2097,16 @@ tree* — and does **not** bind against an adversary who also supplies the path.
 both `CRYSTALLINE.md` §2(3) and `ns1003cv_crystalline_path.py`; neither claim is deleted and neither
 is overstated any more.
 
-*(d) The mechanism, and it is the one from Finding 29.* The fold is **`ℤ`-linear**, and a linear map
+*(d) The mechanism, and it is the one from Finding 29.* `[X]` **2026-09-12, corrected in place:**
+the sentence below reads "a linear map cannot authenticate its own inputs" and that is **too
+strong**. It is true of a *fixed, unbounded* linear map, which is what the fold is. It is false in
+general: Ajtai's hash `x ↦ Ax \bmod q` is linear and collision-resistant on *short* `x` with
+*random* `A`, and measured here — the bare fold's kernel is a line (`14\,966/20\,000` constructible
+collisions) while adding carries and a rotation destroys it (`0/20\,000`). The two missing
+ingredients are randomness and a norm bound, not non-linearity. The claim as it applies to **this**
+fold stands unchanged; the general clause does not. The original text:
+
+*(d, original)* The fold is **`ℤ`-linear**, and a linear map
 cannot authenticate its own inputs: linearity is exactly what makes `(a+δ) + (b−δ) = a+b` invisible,
 and it is exactly what makes the fold exact and section-free. The sibling must be pinned from
 outside the arithmetic — a hash (Merkle), the codeword structure of the whole level (the counting
@@ -2160,6 +2169,51 @@ around the counting bound, they are a way of paying it in assumption instead of 
 (Finding 29) is why crystalline cannot even manufacture the randomness to look for a fourth door
 inside the 2-adic structure. Harness `experiments/ns1003dv_orbit.py` (0.04 s); (d) is an argument,
 labelled as such, not a measurement.
+
+
+**2026-09-12 · Finding 32 — the tower's subrings, the leaf as a quotient, and the lift that is
+forced `[P]`+`[T]`.** Six facts about the crystalline tower, all measured in
+`experiments/ns1003dw_subring.py` (0.8 s, PASS). The hypotheses that died on the way are not
+reproduced; only what survived.
+
+**(a) Subring confinement, and the opening is one node.** `f_ℓ` is evaluated at `x ∈ μ_{2h/2^ℓ}`, so
+`f_ℓ(x) ∈ ℤ[ζ_{2h/2^ℓ}]` — dimension `h/2^ℓ`, spanned by every `2^ℓ`-th power-basis vector. Values
+and witnesses alike, every node, at `h = 8, 16, 32`. Packing to those coordinates is **lossless** and
+every leaf still reconstructs, so a path's witnesses have dimensions `h/2, h/4, …, 1, 1` — a
+**geometric** sum equal to `h`. The whole opening is **one node's worth of integers, independent of
+depth**, a factor `k` below the naive `k·h` (measured `4×, 5×, 6×` at `k = 4, 5, 6`).
+
+**(b) The leaf is a quotient, not a sample.** The leaf at `v₂(c) = a` reveals exactly
+`P \bmod Φ_{2h/2^a}(X)` — `h/2^a` integers. At `a = 0` that is `P` itself: for odd `c` the map
+`i ↦ ci \bmod 2h` is a **signed permutation** of `[0,h)`, since a collision would need `i−j ≡ h`,
+impossible in range. So **one odd leaf is the whole message**, and from it the *entire tree* —
+every node and every witness — is recomputed exactly, verified at `h = 8, 16, 32`. There is no path
+to send and therefore none to tamper with.
+
+**(c) Valuation quantization.** `v_𝔭` of a level-`ℓ` node is a multiple of `\min(2^ℓ, h)`: the
+subring's ramification index is `2^ℓ`, capped at `h` because a rational integer `m` has
+`v_𝔭(m) = h\,v_2(m)`. **Zero violations in `5\,525` nodes.** (The uncapped form `2^ℓ` is false at the
+root and was corrected before banking.)
+
+**(d) The lift is forced.** The only subring of `ℤ[ζ_{2h}]` containing `ζ_{2h}` is the whole ring, so
+`ℤ_2[μ_{2h}]` has degree `φ(2h) = h` over `ℤ_2` — totally ramified. **The factor `h` is `e`**: not an
+encoding choice, and not reducible while keeping both the smooth domain and the non-invertibility of
+`2`. This is `φ(n)`'s fourth appearance, after the register, the sampling space and the node
+dimension.
+
+**(e) The two primes are opposite, on one budget.** `efg = φ(n)` at every prime. At `2`:
+`(e,f,g) = (h,1,1)` — all register, no sampling. At `r`, the BLS12-381 scalar prime,
+`2^{32} ∥ r−1` so `2^{20} \mid r−1` and **`r` splits completely**: `(1,1,h)` — no register, all
+sampling. The same index is spent entirely on `e` at `2` and entirely on `g` at `r`, which is why
+every random-point argument (FRI, Poseidon, Schwartz–Zippel) lives at `r` and none can live at `2`.
+And `f = 1` at `2` means `ℤ[ζ]/𝔭 = 𝔽_2`, so **every leaf is one bit** — a bit which at digit `0` is
+*global*, equal to `Σp_i \bmod 2` for every leaf at once; the leaves separate from digit `1`.
+
+**(f) Cancellation is generic, with a rate.** `v(a+b) = \min(v(a),v(b))` in only **`3.7\%`** of
+merges (`32/872` at `h = 8,16,32`); the ultrametric minimum **cancels in `96.3\%`**. This is the
+measured rate behind the chain's already-`[X]` domination reading of the descent inequality, and it
+is a standing warning: a min-plus predictor is the *wrong default* for this tower, and any argument
+that assumes the minimum is attained is assuming the `3.7\%` case.
 
 ---
 
