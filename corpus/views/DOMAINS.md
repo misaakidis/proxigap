@@ -7,7 +7,7 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 310 claim(s)
+- 312 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
@@ -19,7 +19,7 @@ binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of
 
 NP membership, decidability, genericity-vs-hardness.
 
-- 32 claim(s)
+- 33 claim(s)
 
 ## `D.cyclotomic` — cyclotomic arithmetic
 
@@ -43,7 +43,7 @@ Sperner layers, antichains, orbit structure on the cell lattice.
 
 ideal lattices, Ring-SIS, SWIFFT, short-vector questions.
 
-- 45 claim(s)
+- 46 claim(s)
 
 ## `D.padic` — p-adic / ultrametric analysis
 

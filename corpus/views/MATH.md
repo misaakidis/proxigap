@@ -4992,6 +4992,17 @@ one ternary vector serves at most one prime (density 2^-113)
 - verified: Theorem 288-A, correcting and repairing 278-A
 - `6d88bb7f` notes/PRIZE_PROOF_ROUND288_20260818.md
 
+### `M.orbit_sum_to_the_root`
+
+```
+f_k(X^(2^k)) = 2^(-k) * SUM_{j=0}^{2^k - 1} f_0(omega^j X),  omega = zeta_{2^k}  --  equivalently the 2^k-DECIMATION of the leaf coefficients, equivalently the trace to the fixed field of mu_{2^k} over the degree
+```
+- IDENTITY, PROVED
+- holds when: Every f_0 of finite degree over any commutative ring where 2 is invertible or where the divisions are exact, and every k. It is the k-fold iterate of the crystalline merge f_(l+1)(X^2) = (f_l(X) + f_l(-X))/2, so it holds wherever that merge does. Every antipodal pair at every depth appears at once: level 1 is the pair {+1,-1}, level 2 adds {+i,-i}, level l adds the 2^l-th roots of unity.
+- regimes: G.smooth
+- verified: Proved by iterating the even-part extraction; verified exactly in Z[x]/(x^d + 1) at k = 2..5 with honest root-of-unity arithmetic rather than by asserting the character-sum collapse. Harness experiments/ns1003dv_orbit.py P1, 0.04 s, PASS.
+- `7abdeed2` experiments/ns1003dv_orbit.py
+
 ### `M.ord_u`
 
 ```

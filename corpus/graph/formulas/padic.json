@@ -893,6 +893,59 @@
   },
   "verified_how": "Proved from R/2 = F_2[t]/(t^h) as a ring; N7 verifies all three assertions (h bits, carry-free convolution, lowest set bit) on the balanced tree, 264 cells. Harness experiments/ns1003dn_node.py, banked in the same commit."
  },
+ "M.orbit_sum_to_the_root": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "7abdeed2",
+    "file": "experiments/ns1003dv_orbit.py",
+    "kind": "COMPUTATION",
+    "measures": "the orbit sum computed with exact root-of-unity arithmetic in Z[zeta_{2^k}], against the k-fold iterate of the merge and against the 2^k-decimation of the coefficients",
+    "null": "the orbit sum is built term by term in the ring and is required to come out a RATIONAL integer divisible by 2^k -- a wrong identity would leave a nonzero non-constant component, which is checked and would fail",
+    "scale": "k = 2, 3, 4, 5 with deg f_0 < 4*2^k, random integer coefficients",
+    "verdict": "fold^k equals the orbit sum equals the 2^k-decimation, at every k tested"
+   }
+  ],
+  "expr": "f_k(X^(2^k)) = 2^(-k) * SUM_{j=0}^{2^k - 1} f_0(omega^j X),  omega = zeta_{2^k}  --  equivalently the 2^k-DECIMATION of the leaf coefficients, equivalently the trace to the fixed field of mu_{2^k} over the degree",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every f_0 of finite degree over any commutative ring where 2 is invertible or where the divisions are exact, and every k. It is the k-fold iterate of the crystalline merge f_(l+1)(X^2) = (f_l(X) + f_l(-X))/2, so it holds wherever that merge does. Every antipodal pair at every depth appears at once: level 1 is the pair {+1,-1}, level 2 adds {+i,-i}, level l adds the 2^l-th roots of unity.",
+  "kind": "IDENTITY",
+  "latex": "f_k\\left(X^{2^k}\\right)=2^{-k}\\sum_{j=0}^{2^k-1}f_0\\left(\\omega^j X\\right),\\qquad \\omega=\\zeta_{2^k}",
+  "payoff": "This is the single object that accounts for ALL the antipodes up to the root, and it shows the tree is not a separate construction: the tree is this sum computed in k rounds instead of one. It also shows why it is not a short proof -- evaluating it at one point costs the whole 2^k-element orbit, and the tree trades those 2^k evaluations for k siblings that are 2^l-fold aggregates. The work is conserved; what changes is that the question becomes whether the prover computed the aggregates honestly, which the identity cannot answer.",
+  "provenance": [
+   {
+    "anchor": "        f_k(X^{2^k})  =  2^{-k} * SUM_{j=0}^{2^k - 1}  f_0(omega^j X),      omega = zeta_{2^k}.",
+    "commit": "7abdeed2",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dv_orbit.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "X": "O.crystal",
+   "f_0": {
+    "range": "degree < n",
+    "role": "the leaf-level polynomial"
+   },
+   "f_k": {
+    "range": "degree < n/2^k",
+    "role": "the root after k merges"
+   },
+   "k": {
+    "range": "any k with 2^k <= n",
+    "role": "the tower depth"
+   },
+   "omega": {
+    "range": "zeta_{2^k}",
+    "role": "a primitive 2^k-th root of unity -- the full orbit the tree folds over"
+   }
+  },
+  "verified_how": "Proved by iterating the even-part extraction; verified exactly in Z[x]/(x^d + 1) at k = 2..5 with honest root-of-unity arithmetic rather than by asserting the character-sum collapse. Harness experiments/ns1003dv_orbit.py P1, 0.04 s, PASS."
+ },
  "M.parity_dichotomy": {
   "area": "padic",
   "edges": [

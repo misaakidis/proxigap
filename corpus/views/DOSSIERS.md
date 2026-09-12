@@ -1348,7 +1348,7 @@
 - **NOT** the ladder — the ladder is the antipodal pencil's exact count and is smaller by D, exponential in n (2^23.7 at n=256)
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
 - kin: O.ladder — separation: D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P, P = n/4
-- **59 live · 7 closed · 24 step(s) · 0 bridge(s) · 3 review(s) · 3 question(s)**
+- **62 live · 7 closed · 25 step(s) · 0 bridge(s) · 3 review(s) · 3 question(s)**
 
 **Live**
 
@@ -1367,8 +1367,10 @@
 | K.coding.the_census_is_tight_not_a_bound | The crystal is not a bound to be improved: it is an EXACTLY REALISED count, because that many configurations genuinely de-cohere. So no argument can reduce the census, and the entire remaining question is the multiplicative excess over stratum zero. | PROVED | LIVE | NOTE |
 | K.coding.the_fibre_is_a_constant_weight_code | The one technique that fires: the fibre IS a constant-weight code, so the packing bound IS its Johnson bound -- and the Delsarte improvement on it is a theorem with exact rational dual witnesses at all 98 cells. | THM | LIVE | NOTE |
 | K.combinatorics.crystal_is_the_littlewood_offord_extremal | Both terminal statements are Littlewood-Offord problems, and the crystal is the Erdos/Sperner extremal: safety IS anticoncentration. The Boolean lattice, the cellular automaton and the Sierpinski curve are one object. | PROVED | LIVE | COMMIT |
+| K.complexity.succinct_and_statistically_binding_is_a_pigeonhole | A commitment of c bits binding a message space of m > c bits has two messages sharing a commitment, so binding must be computational. Succinct plus statistically binding is impossible for every scheme. Every short commitment -- KZG, Pedersen with IPA, lattice, Merkle, FRI -- differs only in which assumption buys the succinctness. | PROVED | LIVE | NOTE |
 | K.complexity.the_transducers_fine_state_is_not_bounded | On the tower the certificate reads as a transducer with a four-phase output alphabet, and a section's fine part moves the phase and never the valuation. But the fine state quadruples per level -- 16, 64, at least 172 at conductors 64, 128, 256 -- so it is not bounded; only the coarse state is stable, at 10 to 12. | MEASURED | LIVE | COMMIT |
 | K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling | The crystalline opening path is Merkle-shaped but not Merkle-strong. Because the fold is Z-linear, a compensating tamper -- leaf plus delta with the level-0 sibling minus delta -- leaves every numerator unchanged, so every unit division succeeds and the root matches, at every 2-adic height. A linear map cannot authenticate its own inputs. | MEASURED | LIVE | NOTE |
+| K.crystalline.the_hash_buys_the_kernel_of_a_linear_map | The level-0-to-root fold is Z-linear of rank 1, so its kernel has dimension n-1 and every word with the right root passes. A path check is one equation in the k+1 node slots it touches, pinning 1 of k+1 where a Merkle path pins all k+1. The hash buys exactly the k dimensions the linear map cannot see, and it must be non-linear because what has to be pinned is the kernel of a linear map. | MEASURED | LIVE | NOTE |
 | K.crystalline.the_identity_compresses_the_fold_not_the_binding | The polynomial identity certifies one whole level of the fold at a single random point, but it says nothing about where the verifier's values f(z) and f(-z) come from. It compresses the fold, not the binding, and obtaining those values still needs a Merkle tree, a polynomial commitment, or the counting bound. That route is FRI, not a new mechanism. | PROVED | LIVE | NOTE |
 | K.crystalline.total_ramification_removes_the_sampling_space | Crystalline cannot supply its own randomness. Because e f g = phi(n), spending the whole degree on ramification -- which is exactly what creates the octave v(2) = h -- forces g = 1: one place above 2, nothing to sample. The register and the sampling space are the same index, and at the prize instance mu_{2^20} fixes n = 2^20, so g = 1 is forced by the problem statement. | PROVED | LIVE | NOTE |
 | K.lattice.poisson_calibration_fences_the_evidence | With 3^L vectors and norms in [1, L^{L/2}], the Poisson estimate for the accident count is asymptotically right and LOCALLY MEANINGLESS. Every toy-scale measurement of the dirty side in this programme sits in the failing regime. | PROVED | LIVE | NOTE |
@@ -1408,6 +1410,7 @@
 | M.instance_density | the base-rank instance has density  128 log2(3) / 256 = 0.79 < 0.9408,  so it is LOW-DENSITY SUBSET SUM, decided by lattice reduction in dimension 128 | PROVED | LIVE | NOTE |
 | M.log_D | log2 D = n(1/2 - (1/4)log2 3) - (1/2)log2(pi n/4) + 1 ~ 0.1038 n | PROVED | LIVE | NOTE |
 | M.melting_curve | the melting curve = worst-case ground-state degeneracy of a circulant Dirichlet problem | DERIV | LIVE | COMMIT |
+| M.orbit_sum_to_the_root | f_k(X^(2^k)) = 2^(-k) * SUM_{j=0}^{2^k - 1} f_0(omega^j X),  omega = zeta_{2^k}  --  equivalently the 2^k-DECIMATION of the leaf coefficients, equivalently the trace to the fixed field of mu_{2^k} over the degree | PROVED | LIVE | NOTE |
 | M.rule_60 | Rule 60: a_i' = a_i XOR a_{i-1}  =  multiplication by (1+x), NILPOTENT of index exactly n;  the crystal is 1_{mu_d} = (1+x)^{n - n/d} | PROVED | LIVE | NOTE |
 | M.sliver_identity | C(128,64) = 2 * C(127,63) | THM | LIVE | COMMIT |
 | M.ternary_is_binary_through_the_involution | 4^{n/2} = 2^n configurations map to 3^{n/2} values: reducing mod X^{n/2}+1 sends the antipodal pair (i, i+n/2) to c_i = [i in T] - [i+n/2 in T] in {-1,0,+1}, and the four states per class read as three because empty and pair both read 0 | PROVED | LIVE | NOTE |
@@ -1454,6 +1457,7 @@
 | M.efg_conservation | K.crystalline.total_ramification_removes_the_sampling_space | C.total_ramification | LIVE | Substitute m = 1 into e f g = phi(n): f = ord_1(2) = 1 and g = phi(1)/1 = 1, so e = phi(n) and there is a single place above 2. The step is one substitution; the instance-forcing input (n = 2^20, from the smooth domain mu_{2^20}) comes from the prize statement, not from the corpus. |
 | M.locus_L_h | K.crystalline.the_locus_generation_conjecture_is_false_at_32 | C.enumeration_is_forced | LIVE | The step is a classification, not a deduction: each of the 16 orbits of L_32 is tested for membership in the 16 antipodal wall pairs and the 40 decimations 2.L_16, both recomputed inside the harness. 11 orbits match neither. experiments/ns1003ds_locus32.py, 1.3 s, PASS. |
 | M.efg_conservation+M.digit_path_staircase | K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling | C.butterfly, C.merkle_readout | LIVE | The obstruction is one line of linearity -- (a + delta) + (b - delta) = a + b -- and is measured directly: 0/20 compensating tampers caught at every 2-adic height, against a leaf-only positive control caught 20/20 at level ht(delta) and an honest-path control that verifies. experiments/ns1003du_digitpath.py M5, PASS. |
+| M.orbit_sum_to_the_root+M.digit_path_staircase | K.complexity.succinct_and_statistically_binding_is_a_pigeonhole | C.certify_absence | LIVE | The orbit sum shows the tower is one object with a fixed information content, and the staircase prices what it costs to transmit that content without an assumption. The pigeonhole then says no encoding can be shorter and still bind statistically. The step is an argument from two measured endpoints, not itself a measurement. |
 
 **Literature**
 
@@ -2939,7 +2943,7 @@
 | M.lit.line_ball_cap | [YZ26] Lemma 3.2:  if the affine line l is not contained in B_{E+} then  \\|l ∩ B_E\\| <= (E+ + 1)/(E+ - E + 1);   at E+ = E this reads  <= E + 1 | THM | LIVE | NOTE |
 | M.lit.slack_is_necessary | [YZ26] Thm 3.3:  at ZERO SLACK (E+ = E) one cannot do better than error ~ E/q -- an explicit syndrome line violates the strong (E, E, (K-1)/q) proximity-gap conclusion for every linear code with d(C) >= 2E + 2 | THM | LIVE | NOTE |
 
-**Not read yet** — 5749 mention(s) of 'line {u + gamma v}', 'line' across 1549 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 5751 mention(s) of 'line {u + gamma v}', 'line' across 1549 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -2948,7 +2952,7 @@
 | 89 | Proxigap/Domain/DEEP.md |
 | 68 | CHAIN.md |
 | 63 | THE_BOOLEAN_CHART.md |
-| 59 | THE_OCTAVE_CHAIN.md |
+| 61 | THE_OCTAVE_CHAIN.md |
 | 54 | lines_above_johnson.md |
 | 51 | notes/proximity-visual.html |
 | 48 | bridging_lemma.md |
@@ -4407,13 +4411,14 @@ the tensor-network width of a state; for RS states it is deg+1, and for the peri
 
 the fold read as one butterfly stage: addresses are the Fourier spectrum of the configuration's indicator, and the tower is the transform
 
-- **2 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **3 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
 | K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling | The crystalline opening path is Merkle-shaped but not Merkle-strong. Because the fold is Z-linear, a compensating tamper -- leaf plus delta with the level-0 sibling minus delta -- leaves every numerator unchanged, so every unit division succeeds and the root matches, at every 2-adic height. A linear map cannot authenticate its own inputs. | MEASURED | LIVE | NOTE |
+| K.crystalline.the_hash_buys_the_kernel_of_a_linear_map | The level-0-to-root fold is Z-linear of rank 1, so its kernel has dimension n-1 and every word with the right root passes. A path check is one equation in the k+1 node slots it touches, pinning 1 of k+1 where a Merkle path pins all k+1. The hash buys exactly the k dimensions the linear map cannot see, and it must be non-linear because what has to be pinned is the kernel of a linear map. | MEASURED | LIVE | NOTE |
 | K.crystalline.the_identity_compresses_the_fold_not_the_binding | The polynomial identity certifies one whole level of the fold at a single random point, but it says nothing about where the verifier's values f(z) and f(-z) come from. It compresses the fold, not the binding, and obtaining those values still needs a Merkle tree, a polynomial commitment, or the counting bound. That route is FRI, not a new mechanism. | PROVED | LIVE | NOTE |
 
 **Derivation steps**
@@ -4620,7 +4625,7 @@ an exhaustive census is evidence for a conjecture only up to the mass it can hol
 
 the shape every register of the field question shares: not proving hardness, but certifying that a small object is absent from a lattice or a box
 
-- **25 live · 1 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **26 live · 1 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -4645,6 +4650,7 @@ the shape every register of the field question shares: not proving hardness, but
 | K.coding.twelve_mechanisms_and_one_gate | The safety chain reduces to twelve mechanisms and one gate, stated with no sums, no Newton, no residuals and no combinatorics -- and the one gate is TIV-freeness, with its conditions named honestly. | DERIV | LIVE | NOTE |
 | K.coding.unique_decodability_is_three_classical_facts | Unique decodability here is three nested classical facts and no cryptographic assumption: unique factorization (a monic polynomial IS its multiset of roots), separation (two different root sets cannot agree too deep), and partial reading (the certificate keeps one coefficient). The trie is the ramification tree of the factorization. | PROVED | LIVE | NOTE |
 | K.coding.yz26_is_a_precedent_not_a_theorem | Nothing in [YZ26] applies to a smooth domain, which has neither a random parity-check matrix nor a random evaluation set. It is a METHODOLOGICAL precedent, not a transferable theorem, and its own constant-alphabet result respects rather than beats the entropy ceiling H_q(rho) < 1 - R. | PROVED | LIVE | NOTE |
+| K.complexity.succinct_and_statistically_binding_is_a_pigeonhole | A commitment of c bits binding a message space of m > c bits has two messages sharing a commitment, so binding must be computational. Succinct plus statistically binding is impossible for every scheme. Every short commitment -- KZG, Pedersen with IPA, lattice, Merkle, FRI -- differs only in which assumption buys the succinctness. | PROVED | LIVE | NOTE |
 | K.complexity.the_proof_must_be_an_enumeration | The proof must be an enumeration: the <3> sampler has zero entropy and batching is provably unavailable, so soundness cannot be amplified. That is a theorem about the setting, not an apology for the method. | THM | LIVE | NOTE |
 | K.lattice.poisson_calibration_fences_the_evidence | With 3^L vectors and norms in [1, L^{L/2}], the Poisson estimate for the accident count is asymptotically right and LOCALLY MEANINGLESS. Every toy-scale measurement of the dirty side in this programme sits in the failing regime. | PROVED | LIVE | NOTE |
 | K.lattice.prize_is_certified_absence | The prize's field question is one shape in four registers -- l-infinity SVP, cube emptiness, ternary Ring-SIS, density-0.502 knapsack -- and in every register the task is to CERTIFY ABSENCE, never to prove hardness. | PROVED | LIVE | COMMIT |
@@ -4664,6 +4670,7 @@ the shape every register of the field question shares: not proving hardness, but
 |---|---|---|---|---|
 | M.zero_quantum_discount | M.forgery_compiler | C.certify_absence | LIVE | with no extractor and no rewinding, equivocation compiles directly into a counterexample |
 | M.good_reduction_away_from_2 | M.moore_tiv_min_weight | C.certify_absence | LIVE | with the prime-dependence isolated, the remaining condition is a minimum-weight question |
+| M.orbit_sum_to_the_root+M.digit_path_staircase | K.complexity.succinct_and_statistically_binding_is_a_pigeonhole | C.certify_absence | LIVE | The orbit sum shows the tower is one object with a fixed information content, and the staircase prices what it costs to transmit that content without an assumption. The pigeonhole then says no encoding can be shorter and still bind statistically. The step is an argument from two measured endpoints, not itself a measurement. |
 
 **Not read yet** — 9 mention(s) of 'certifying absence', 'certify absence', 'certify_absence' across 7 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -5363,7 +5370,7 @@ the depth ladder is the digit stream of the Fermat quotient at 3, with the sub-c
 
 where an IOP becomes an argument: BCS, state restoration, round-by-round error. Carries its own break ([KRS25], GKR+MLPCS) and its own defences, and is the layer at which every eps_pg / eps_ca / eps_mca is finally cashed into bits
 
-- **6 live · 0 closed · 1 step(s) · 0 bridge(s) · 7 review(s) · 0 question(s)**
+- **7 live · 0 closed · 2 step(s) · 0 bridge(s) · 7 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5372,6 +5379,7 @@ where an IOP becomes an argument: BCS, state restoration, round-by-round error. 
 | K.coding.only_one_fs_defence_is_deployable | Of the three Fiat-Shamir defences in this corpus only one is both uncontested and deployable today: restricting the circuit is rebutted in print as 'highly impractical', XFS covers 3-message protocols only, and the third -- a non-algebraic CHALLENGE hash even when the tree hash is algebraic -- restricts the hash, not the circuit, so the objection does not reach it. | PROVED | LIVE | NOTE |
 | K.coding.the_deployed_hazard_is_not_proximity | An orthogonal, already-demonstrated deployed hazard exists and it is not about proximity gaps: [KRS25] breaks Fiat-Shamir for GKR + MLPCS, and [CGHLL26] s5.4 concedes 'it is hard to reason that certain circuits are not hiding the logic of the Fiat-Shamir round'. Naming it shows where the real deployed risk currently sits. | PROVED | LIVE | NOTE |
 | K.coding.the_prize_is_the_one_unproved_link | The prize is the one unproved link in an otherwise complete chain: [Hab22] s5.4 says the conjectured FRI soundness 'is not good enough to argue the security of DEEP-ALI beyond the Guruswami-Sudan list decoding bound', and the only route offered is now false. Every other link from the code to the deployed number is proved and citable. | PROVED | LIVE | NOTE |
+| K.complexity.succinct_and_statistically_binding_is_a_pigeonhole | A commitment of c bits binding a message space of m > c bits has two messages sharing a commitment, so binding must be computational. Succinct plus statistically binding is impossible for every scheme. Every short commitment -- KZG, Pedersen with IPA, lattice, Merkle, FRI -- differs only in which assumption buys the succinctness. | PROVED | LIVE | NOTE |
 | K.crystalline.the_identity_compresses_the_fold_not_the_binding | The polynomial identity certifies one whole level of the fold at a single random point, but it says nothing about where the verifier's values f(z) and f(-z) come from. It compresses the fold, not the binding, and obtaining those values still needs a Merkle tree, a polynomial commitment, or the counting bound. That route is FRI, not a new mechanism. | PROVED | LIVE | NOTE |
 | K.crystalline.total_ramification_removes_the_sampling_space | Crystalline cannot supply its own randomness. Because e f g = phi(n), spending the whole degree on ramification -- which is exactly what creates the octave v(2) = h -- forces g = 1: one place above 2, nothing to sample. The register and the sampling space are the same index, and at the prize instance mu_{2^20} fixes n = 2^20, so g = 1 is forced by the problem statement. | PROVED | LIVE | NOTE |
 | K.quantum.grover_is_a_ceiling_not_a_floor | Grover is a ceiling on a structured problem, never a floor: [BBBV97]'s Omega(sqrt N) optimality holds only for UNSTRUCTURED search. So 'both routes halve' should read 'both GENERIC routes halve', which is precisely why the algebraic Fiat-Shamir round matters. | PROVED | LIVE | NOTE |
@@ -5381,6 +5389,7 @@ where an IOP becomes an argument: BCS, state restoration, round-by-round error. 
 | from | to | via | standing | verified |
 |---|---|---|---|---|
 | M.efg_conservation | K.crystalline.total_ramification_removes_the_sampling_space | C.total_ramification | LIVE | Substitute m = 1 into e f g = phi(n): f = ord_1(2) = 1 and g = phi(1)/1 = 1, so e = phi(n) and there is a single place above 2. The step is one substitution; the instance-forcing input (n = 2^20, from the smooth domain mu_{2^20}) comes from the prize statement, not from the corpus. |
+| M.orbit_sum_to_the_root+M.digit_path_staircase | K.complexity.succinct_and_statistically_binding_is_a_pigeonhole | C.certify_absence | LIVE | The orbit sum shows the tower is one object with a fixed information content, and the staircase prices what it costs to transmit that content without an assumption. The pigeonhole then says no encoding can be shorter and still bind statistically. The step is an argument from two measured endpoints, not itself a measurement. |
 
 **Literature**
 
@@ -6635,7 +6644,7 @@ split the object into two halves whose data determine the whole, so an exhaustiv
 
 a configuration is its Merkle tree of carry words, and the collision law says the fold-hash is collision-resistant MODULO ITS OWN SYMMETRIES -- which unifies the kernel law and the fibre law into one statement about a hash
 
-- **4 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **6 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -6644,7 +6653,9 @@ a configuration is its Merkle tree of carry words, and the collision law says th
 | K.coding.the_budget_cannot_close_on_the_kernel_alone | The budget cannot close on the kernel law alone: family excess grows about 3.2 bits per doubling while image excess stays flat, so the per-stratum image bound is a required second half rather than an optimisation. | MEASURED | LIVE | NOTE |
 | K.coding.the_certificate_map_expands | The certificate map sends about 2^124 configurations into a field of 2^255 elements, so NOTHING FORCES A SINGLE COLLISION -- where collisions exist they are structural, and where the structure runs out there are none. A hash compresses and its collisions are forced; this map expands. | PROVED | LIVE | NOTE |
 | K.coding.the_merkle_intuition_inverts | The cryptographic reflex misfires here and the reason is the QUANTIFIER, not the tree: a Merkle adversary wants one root with two openings, a proximity adversary must COVER a random gamma chosen after they commit. So their resource is image size, and every collision is wasted adversarial work. | PROVED | LIVE | NOTE |
+| K.complexity.succinct_and_statistically_binding_is_a_pigeonhole | A commitment of c bits binding a message space of m > c bits has two messages sharing a commitment, so binding must be computational. Succinct plus statistically binding is impossible for every scheme. Every short commitment -- KZG, Pedersen with IPA, lattice, Merkle, FRI -- differs only in which assumption buys the succinctness. | PROVED | LIVE | NOTE |
 | K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling | The crystalline opening path is Merkle-shaped but not Merkle-strong. Because the fold is Z-linear, a compensating tamper -- leaf plus delta with the level-0 sibling minus delta -- leaves every numerator unchanged, so every unit division succeeds and the root matches, at every 2-adic height. A linear map cannot authenticate its own inputs. | MEASURED | LIVE | NOTE |
+| K.crystalline.the_hash_buys_the_kernel_of_a_linear_map | The level-0-to-root fold is Z-linear of rank 1, so its kernel has dimension n-1 and every word with the right root passes. A path check is one equation in the k+1 node slots it touches, pinning 1 of k+1 where a Merkle path pins all k+1. The hash buys exactly the k dimensions the linear map cannot see, and it must be non-linear because what has to be pinned is the kernel of a linear map. | MEASURED | LIVE | NOTE |
 
 **Derivation steps**
 
@@ -6652,6 +6663,7 @@ a configuration is its Merkle tree of carry words, and the collision law says th
 |---|---|---|---|---|
 | M.kernel_functional_law | M.collision_law | C.merkle_collision | LIVE | the kernel law and the fibre law are two readings of one collision statement |
 | M.efg_conservation+M.digit_path_staircase | K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling | C.butterfly, C.merkle_readout | LIVE | The obstruction is one line of linearity -- (a + delta) + (b - delta) = a + b -- and is measured directly: 0/20 compensating tampers caught at every 2-adic height, against a leaf-only positive control caught 20/20 at level ht(delta) and an honest-path control that verifies. experiments/ns1003du_digitpath.py M5, PASS. |
+| M.orbit_sum_to_the_root+M.digit_path_staircase | K.complexity.succinct_and_statistically_binding_is_a_pigeonhole | C.certify_absence | LIVE | The orbit sum shows the tower is one object with a fixed information content, and the staircase prices what it costs to transmit that content without an assumption. The pigeonhole then says no encoding can be shorter and still bind statistically. The step is an argument from two measured endpoints, not itself a measurement. |
 
 **Not read yet** — 2 mention(s) of 'fold-hash and its collisions', 'merkle collision', 'merkle_collision' across 2 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -6664,7 +6676,7 @@ a configuration is its Merkle tree of carry words, and the collision law says th
 
 tree depth and q-adic depth are the same coordinate: the q-adic expansion of a certificate is the Merkle path of its configuration, read root-first
 
-- **7 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **8 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -6673,6 +6685,7 @@ tree depth and q-adic depth are the same coordinate: the q-adic expansion of a c
 | K.coding.crystalline_binding_is_an_efficiency_question | Binding at the ramified place already holds unconditionally: a record carried to about 3 log_2 h digits has a mod-2^k zero that IS an exact zero, and the exact branch is empty by the proved Z-safety(3) theorem. The two-digit statement buys the efficient protocol and rescues nothing, so what is open here is efficiency, not security. | PROVED | LIVE | NOTE |
 | K.complexity.the_merkle_step_has_no_bounded_state_automaton | Three independent measurements say the same thing: the state width of the Merkle step grows with the conductor. Feeding the automaton the valuation plus r digits, r = 1 and r = 2 clash and the smallest width that closes is 3 at h = 8 and 12 at h = 16. The induction must be run as a finite computation at the named conductor, not as a parametric automaton. | MEASURED | LIVE | NOTE |
 | K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling | The crystalline opening path is Merkle-shaped but not Merkle-strong. Because the fold is Z-linear, a compensating tamper -- leaf plus delta with the level-0 sibling minus delta -- leaves every numerator unchanged, so every unit division succeeds and the root matches, at every 2-adic height. A linear map cannot authenticate its own inputs. | MEASURED | LIVE | NOTE |
+| K.crystalline.the_hash_buys_the_kernel_of_a_linear_map | The level-0-to-root fold is Z-linear of rank 1, so its kernel has dimension n-1 and every word with the right root passes. A path check is one equation in the k+1 node slots it touches, pinning 1 of k+1 where a Merkle path pins all k+1. The hash buys exactly the k dimensions the linear map cannot see, and it must be non-linear because what has to be pinned is the kernel of a linear map. | MEASURED | LIVE | NOTE |
 | K.crystalline.the_identity_compresses_the_fold_not_the_binding | The polynomial identity certifies one whole level of the fold at a single random point, but it says nothing about where the verifier's values f(z) and f(-z) come from. It compresses the fold, not the binding, and obtaining those values still needs a Merkle tree, a polynomial commitment, or the counting bound. That route is FRI, not a new mechanism. | PROVED | LIVE | NOTE |
 | K.padic.the_proof_object_is_a_digit_and_an_authentication_path | Because the residue field is F_2, a record IS a binary digit string and the ball tree IS the binary tree, so the proof object is forced: a proof that e_j(T) is nonzero is a digit index D plus an authentication path showing digit D is 1. Every combine on the path is an XOR, and every step is checked locally, a node against its own inputs only. | PROVED | LIVE | NOTE |
 | K.padic.the_tower_is_one_recursion_of_h_bits | The whole tower is one recursion: a node is exactly h bits, the merge is a carry-free convolution in F_2[t]/(t^h), and the valuation is the lowest set bit. Every node whose depths stay under one octave is section-blind, and measurement puts that threshold at the very top -- so the entire section-dependence sits in the LAST merge. | PROVED | LIVE | NOTE |

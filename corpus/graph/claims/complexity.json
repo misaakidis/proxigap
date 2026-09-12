@@ -64,6 +64,33 @@
   "status": "PROVED",
   "verified_how": "99, cited from the literature as a fourth barrier class"
  },
+ "K.complexity.succinct_and_statistically_binding_is_a_pigeonhole": {
+  "concepts": [
+   "C.certify_absence",
+   "C.fiat_shamir",
+   "C.merkle_collision"
+  ],
+  "domains": [
+   "D.complexity",
+   "D.coding"
+  ],
+  "object": "O.crystal",
+  "payoff": "Closes the search for a fourth door. It is the 33.4 MB counting bound in one line, and it says the crystalline digit path's 14.4 MB is not a failure of ingenuity but the price of assuming nothing. Pedersen and KZG are the right engineering answers where discrete log is acceptable -- 48 B to 1.9 KB -- but they are not post-quantum, and the prize setting is a STARK setting whose post-quantum short answer is Merkle plus FRI, under a hash assumption.",
+  "provenance": [
+   {
+    "anchor": "   A commitment of c bits binding a message space of m > c bits has two messages sharing a",
+    "commit": "7abdeed2",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dv_orbit.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A commitment of c bits binding a message space of m > c bits has two messages sharing a commitment, so binding must be computational. Succinct plus statistically binding is impossible for every scheme. Every short commitment -- KZG, Pedersen with IPA, lattice, Merkle, FRI -- differs only in which assumption buys the succinctness.",
+  "states": "M.orbit_sum_to_the_root",
+  "status": "PROVED",
+  "verified_how": "Pigeonhole, stated and not measured, and labelled as an argument in the harness rather than as a PASS line. The accompanying scheme table (proof size, assumption, post-quantum status) is literature, not a measurement from this campaign, and is recorded as such."
+ },
  "K.complexity.the_currency_is_a_count_with_a_threshold": {
   "concepts": [
    "C.large_values"

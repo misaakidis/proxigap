@@ -6301,5 +6301,25 @@
    "C.butterfly",
    "C.merkle_readout"
   ]
+ },
+ {
+  "from": [
+   "M.orbit_sum_to_the_root",
+   "M.digit_path_staircase"
+  ],
+  "introduces_hypothesis": "That binding is required against an unbounded adversary. Against a bounded adversary the conclusion inverts entirely -- every scheme in the table is short -- so this step is about the information-theoretic regime only, and says nothing against computationally binding designs.",
+  "provenance": [
+   {
+    "commit": "7abdeed2",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dv_orbit.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "K.complexity.succinct_and_statistically_binding_is_a_pigeonhole",
+  "verified_how": "The orbit sum shows the tower is one object with a fixed information content, and the staircase prices what it costs to transmit that content without an assumption. The pigeonhole then says no encoding can be shorter and still bind statistically. The step is an argument from two measured endpoints, not itself a measurement.",
+  "via": [
+   "C.certify_absence"
+  ]
  }
 ]

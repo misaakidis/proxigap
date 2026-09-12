@@ -4734,3 +4734,48 @@ halves the staircase **constant** and leaves its quadratic **shape**. The corpus
 "antipodals" as two priced objects rather than two readings of one word.
 
 `STATE.json` → `mode: incremental`, watermark `92e1911c`.
+
+---
+
+## Batch 80 — the object exists and is one line; the short proof does not, and it is a pigeonhole
+
+*Incremental, from `7abdeed2`. One harness, PASS (P1, P2); `lint_ledger --anchors` clean.*
+
+**`M.orbit_sum_to_the_root` — the thing the question was reaching for.** Iterating the merge `k`
+times collapses the whole tower into a single orbit sum over the `2^k`-th roots of unity,
+`f_k(X^{2^k}) = 2^{-k}Σ_{j<2^k} f_0(ω^j X)`. Every antipodal pair at every depth is in it at once —
+level `1` is `\{±1\}`, level `2` adds `\{±i\}`, level `ℓ` adds the `2^ℓ`-th roots. On coefficients
+it is the `2^k`-decimation; in Galois terms the trace to the fixed field of `μ_{2^k}` over the
+degree. Verified exactly in `ℤ[ζ_{2^k}]` at `k = 2…5`, with the orbit sum built term by term in the
+ring rather than asserted by the character-sum collapse. **The tree is not a second construction:
+it is this sum computed in `k` rounds instead of one.**
+
+**And the same identity says why it is not a short proof.** Evaluating it at one point needs all
+`2^k` orbit values. The tree trades those for `k` siblings that are `2^ℓ`-fold aggregates — the work
+is conserved, and the question turns into the one the identity cannot answer: *did the prover
+compute the aggregates honestly?* That is the same sentence batch 79 arrived at from the
+compensating tamper, reached here from the opposite side.
+
+**`K.crystalline.the_hash_buys_the_kernel_of_a_linear_map` — batch 79's tamper, counted.** The
+level-`0`-to-root fold is `ℤ`-linear of **rank 1**, so its kernel has dimension `n−1` and every word
+with the right root passes; measured at `n = 8, 16, 32` with the per-level ranks `n/2^ℓ` as a
+control. A path check is one equation in `k+1` node slots, so it pins `1` of `k+1` where Merkle pins
+`k+1` of `k+1`. **The hash buys exactly the `k` dimensions the linear map cannot see, and it has to
+be non-linear, because what must be pinned IS the kernel of a linear map.** That is the third
+independent statement of the same obstruction, and the first one that gives it a dimension count.
+
+**`K.complexity.succinct_and_statistically_binding_is_a_pigeonhole` — the search is closed.** A
+commitment of `c` bits binding `m > c` bits has a collision, so binding must be computational. Every
+short scheme differs only in the assumption: KZG `48` B (pairing + setup), Pedersen/IPA `≈1.9` KB
+(discrete log), lattice/SIS tens of KB, Merkle+FRI `40`–`200` KB (hash). The first three are not
+post-quantum; the prize setting is a STARK setting. The digit path is the one row that assumes
+nothing, and it is `14.4` MB **and** cannot pin its own sibling. Pedersen and KZG are not a way
+around the counting bound — they pay it in assumption instead of bytes. The step records its own
+hypothesis: this is the information-theoretic regime only, and against a bounded adversary the
+conclusion inverts entirely.
+
+**Filed honestly.** P1 and P2 are measurements and carry evidence records with nulls and scales; the
+pigeonhole and the scheme table are an argument and literature respectively, and the harness prints
+them under a heading that says so rather than under a PASS line.
+
+`STATE.json` → `mode: incremental`, watermark `7abdeed2`.

@@ -8619,6 +8619,44 @@
   "status": "MEASURED",
   "verified_how": "Exhaustive over 2-adic heights 0-5 with 20 random ring-element perturbations each, against two controls: the honest path verifies, and the same delta on the leaf alone is caught at level ht(delta). Harness experiments/ns1003du_digitpath.py M5, 0.05 s, PASS. Fenced in place in CRYSTALLINE.md section 2(3) and in ns1003cv_crystalline_path.py's docstring in the same commit."
  },
+ "K.crystalline.the_hash_buys_the_kernel_of_a_linear_map": {
+  "concepts": [
+   "C.merkle_readout",
+   "C.merkle_collision",
+   "C.butterfly"
+  ],
+  "domains": [
+   "D.coding",
+   "D.lattice"
+  ],
+  "evidence": [
+   {
+    "commit": "7abdeed2",
+    "file": "experiments/ns1003dv_orbit.py",
+    "kind": "COMPUTATION",
+    "measures": "the rank and kernel dimension over Q of the level-0-to-level-l fold matrix, by fraction-free elimination",
+    "null": "the per-level ranks are checked against n/2^l as a control, so a mis-built matrix would fail before the rank-1 root result is read",
+    "scale": "n = 8, 16, 32, at one level and at the full depth",
+    "verdict": "rank n/2^l at every level; rank 1 and kernel n-1 at the root, at every n tested"
+   }
+  ],
+  "object": "O.crystal",
+  "payoff": "Counts the compensating tamper instead of merely exhibiting it, and explains why hashing is structural rather than conventional in a fold-based commitment. It also prices the two designs against each other in the only unit that matters: dimensions pinned per node slot. Any proposal to replace the hash with more arithmetic has to pin a kernel with a map that is blind to it, which is the obstruction in one sentence.",
+  "provenance": [
+   {
+    "anchor": "   the level-0 -> root fold is Z-linear of RANK 1, so its kernel has dimension n-1.",
+    "commit": "7abdeed2",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dv_orbit.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The level-0-to-root fold is Z-linear of rank 1, so its kernel has dimension n-1 and every word with the right root passes. A path check is one equation in the k+1 node slots it touches, pinning 1 of k+1 where a Merkle path pins all k+1. The hash buys exactly the k dimensions the linear map cannot see, and it must be non-linear because what has to be pinned is the kernel of a linear map.",
+  "states": "M.orbit_sum_to_the_root",
+  "status": "MEASURED",
+  "verified_how": "Exact rational rank computation by fraction-free elimination on the explicitly built fold matrix, with the per-level ranks n/2^l as a positive control. Harness experiments/ns1003dv_orbit.py P2, PASS. The 1-of-(k+1) count for the path check is the same statement read on the single equation the verifier checks, and matches the measured compensating tamper of ns1003du M5."
+ },
  "K.crystalline.the_identity_compresses_the_fold_not_the_binding": {
   "concepts": [
    "C.butterfly",
