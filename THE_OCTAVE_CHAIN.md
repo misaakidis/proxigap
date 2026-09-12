@@ -2215,6 +2215,47 @@ measured rate behind the chain's already-`[X]` domination reading of the descent
 is a standing warning: a min-plus predictor is the *wrong default* for this tower, and any argument
 that assumes the minimum is attained is assuming the `3.7\%` case.
 
+
+**2026-09-12 · Finding 33 — digital decoding on the smooth domain: the fold is its own
+syndrome `[P]`+`[T]`.** `ns1003cv_crystalline_path.py` proves the **verify** direction is pure
+arithmetic and says the **decode** direction has a branch — recovering the two children from a
+parent and its witness needs a choice between `x` and `−x`, silent exactly when a record vanishes.
+Four laws make that quantitative; all measured in `experiments/ns1003dx_syndrome.py` (1.2 s, PASS).
+
+**(a) The ambiguity floor is the rate.** `f(x) = f'(x^2) + xg'(x^2)` and `f(−x) = f'(x^2) −
+xg'(x^2)`, so the children are distinguishable **iff the witness is nonzero**. `f_ℓ` is `P`'s
+`2^ℓ`-decimation, so once `2^ℓ ≥ \deg P` the level is *constant* and every witness on it vanishes
+identically. Measured: the first all-zero witness level is `\lceil\log_2 \deg P\rceil` **exactly**,
+at every degree tested at `h = 16, 32`, and the ambiguous merges number `2^{k-ℓ^*}-1` — every merge
+at or above the floor. Since `\deg P = ρn`, the unambiguous decode depth is `\log_2(ρn)`: **the rate
+costs `\log_2(1/ρ)` levels at the top.** At `ρ = 1/2` that is one level — one ambiguous merge out of
+`2^{20}-1` at the prize instance.
+
+**(b) The fold is its own syndrome.** An honest codeword folds with every unit division legal.
+Corrupt a leaf by `δ` and a division **fails**, at a level and index that name the error:
+**level `= \mathrm{ht}(δ)` exactly, index `= c \bmod n/2^{\mathrm{ht}+1}` exactly** —
+`50/50` at heights `0`–`4` and `1`–`3` simultaneous errors, every cell. A merge at level `ℓ` pools
+`2^{ℓ+1}` leaves, so **precision trades against depth**: an error of height `t` is located to a
+coset of `2^{t+1}` positions. No Berlekamp, no syndrome polynomial, no key equation — parity tests
+on the numerators. *(My first pass compared the index against `c \bmod n/2` for every height, which
+is right only at `t = 0`; the corrected predicate is above and it is exact.)*
+
+**(c) The pair resolves by witness sign.** At level `0` the failing index leaves the error at `c` or
+`c + n/2`. The odd part `f(x) − f(−x)` moves by `+δ` or `−δ` according to which side carries it, so
+the **sign** of the witness deviation resolves the pair: `300/300`.
+
+**(d) `[X]`-shaped: the blind spot is the same kernel, a third time.** A merge fails iff the *sum*
+of its children is odd, so any error pattern with **even sum on every coset** is invisible at every
+level. Cancelling errors `(δ, −δ)` in one pair: **`0/300` detected**. Equal errors `(δ, δ)`:
+`300/300`. Independent: `300/300`. Random patterns at `t = 2,3,4,6`: `300/300` each. So the syndrome
+handles the generic case completely and is blind **exactly on the fold's kernel** — the same object
+as the compensating tamper (Finding 30) and the rank-1 Hadamard butterfly of
+`M.anf_is_the_transform`. **That is why digital decoding needs `(K1)` and not the syndrome: the
+syndrome is the generic case, and `(K1)` is the statement about the kernel.**
+
+**Fence.** This is error *localisation under sparsity*, in the lift, at `h = 16, 32` — not decoding
+to a radius. `δ^*` is untouched, and nothing here bears on `(D)`.
+
 ---
 
 ## 3. Direction — where this run ended
