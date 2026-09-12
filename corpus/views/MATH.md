@@ -1914,6 +1914,17 @@ A*b^{(d)} = K^{(d)} + s_d * c   for d < kappa   (boundary = class digit times co
 - verified: [T] unconditional, discharged from the backlog with the boundary term found and closed
 - `c426586` SAFETY.md
 
+### `M.digit_path_staircase`
+
+```
+digit path (bits) = h * [ D + (D-1) + ... + (D-k+1) ] = h * k * (2D-k+1)/2,  with D_min = k+1 the least precision that reaches the root;  Merkle path (bits) = 256 * k
+```
+- EQUATION, MEASURED
+- holds when: A crystalline opening path of k merge levels over R = Z[zeta_2h], each node a ring element of dim R = phi(2h) = h coefficients. Each unit division consumes exactly one binary digit per coefficient -- h digits of p-adic precision, since v_p(2) = h -- so a sibling handed over at level l is only used to D - l digits, and D = k+1 is exactly enough. Measured tight at h = 8 and h = 16: the path verifies at D = k+1 and fails at D = k.
+- regimes: G.smooth
+- verified: The minimum precision and the per-level staircase are measured exactly at h = 8 and h = 16, tight in both directions. The prize-instance figures are the closed form evaluated, not measured, and are labelled as such in the harness.
+- `92e1911c` experiments/ns1003du_digitpath.py
+
 ### `M.digit_r_certifies_iff`
 
 ```
@@ -7128,6 +7139,17 @@ safety(3)  <=  G1 + G2;   a counterexample must have v(e_1(S)) in {1, 2}:   v(e_
   - [M.sign_word_operator] via C.coinvariants → [M.kill_depth] via C.coinvariants → [M.even_branch_mass] via C.pair_free,C.carry_law → [M.born_bound_measured+M.mass_quantization] via C.pair_free,C.coinvariants
   - [M.lift_doubling] via C.frobenius → [M.even_branch_mass] via C.pair_free,C.carry_law → [M.born_bound_measured+M.mass_quantization] via C.pair_free,C.coinvariants
 - `c426586` SAFETY.md
+
+### `M.two_antipodal_merge_costs`
+
+```
+v_p( zeta^c - zeta^(c+h) ) = v_p(2 zeta^c) = h   (LIFT-antipodal, what the tree merges);   v_p( zeta^c - zeta^(c+h/2) ) = h/2   (CLASS-antipodal, the spin zeta^(h/2))
+```
+- IDENTITY, MEASURED
+- holds when: Every class c, in R = Z[zeta_2h] at p = (1 - zeta). Exact and c-independent: the lift pair differs by the factor 2, whose valuation is the full octave h; the class pair differs by 1 - zeta^(h/2), whose valuation is 2^(v_2(h/2)) = h/2. Measured at h = 8, 16, 32 -- a single value at each conductor, over all c.
+- regimes: G.smooth
+- verified: Exact repeated division by p = (1 - X) in Z[X]/(X^h + 1), using the closed-form quotient q_i = q_{i-1} + a_i with q_0 = (a_0 - sum_{i>=1} a_i)/2; no floating point. Harness experiments/ns1003du_digitpath.py M4, PASS. Consistent with the independently banked law v(1 - zeta^t) = 2^(v_2(t)).
+- `92e1911c` experiments/ns1003du_digitpath.py
 
 ### `M.two_challenges_one_rung`
 

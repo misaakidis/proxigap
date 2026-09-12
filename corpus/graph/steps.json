@@ -6280,5 +6280,26 @@
   "via": [
    "C.enumeration_is_forced"
   ]
+ },
+ {
+  "from": [
+   "M.efg_conservation",
+   "M.digit_path_staircase"
+  ],
+  "introduces_hypothesis": "That the adversary supplies the path as well as the leaf. Under the weaker model ns1003cv states -- one leaf tampered against a FIXED tree -- binding is total and this step says nothing against it. The step is a sharpening of the threat model, not a refutation of the earlier result.",
+  "provenance": [
+   {
+    "commit": "92e1911c",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003du_digitpath.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling",
+  "verified_how": "The obstruction is one line of linearity -- (a + delta) + (b - delta) = a + b -- and is measured directly: 0/20 compensating tampers caught at every 2-adic height, against a leaf-only positive control caught 20/20 at level ht(delta) and an honest-path control that verifies. experiments/ns1003du_digitpath.py M5, PASS.",
+  "via": [
+   "C.butterfly",
+   "C.merkle_readout"
+  ]
  }
 ]

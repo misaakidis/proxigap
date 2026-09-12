@@ -94,7 +94,7 @@
   "new_claims_last_batch": 2,
   "note": "gap backfill 4, batches 70-77: 24 claims, 58 formulas, 4 steps, 11 edges, 2 questions, 7 closures over 60 commits; no dry batch has ever occurred across 77 batches"
  },
- "watermark": "00ab2219",
+ "watermark": "92e1911c",
  "workflow": {
   "before_writing_about_a_subject": "dossier(<id>)  /  python3 corpus/build.py --dossier <id>",
   "pin_the_anchor": "python3 corpus/batch.py anchor <sha> <file> <text>",

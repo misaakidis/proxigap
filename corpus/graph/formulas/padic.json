@@ -320,6 +320,58 @@
   },
   "verified_how": "Proved; checked for every (d,j) at h = 32, 64, 128 and sampled walls at 256; harness experiments/ns1003ca_depth_theorem.py (20 s)."
  },
+ "M.digit_path_staircase": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "92e1911c",
+    "file": "experiments/ns1003du_digitpath.py",
+    "kind": "COMPUTATION",
+    "measures": "the minimum leaf precision D at which a crystalline path verifies, the precision actually consumed at each level, and the resulting bit counts against a Keccak-256 Merkle path",
+    "null": "tightness is checked both ways -- the path must verify at D and FAIL at D-1 -- so a merely sufficient D would not pass",
+    "scale": "h = 8 (k = 4) and h = 16 (k = 5) measured exactly; h = 512 and h = 2^19 evaluated from the closed form",
+    "verdict": "D_min = k+1 at both conductors and fails at D_min - 1; staircase [5,4,3,2] and [6,5,4,3,2]; 14.4 MB against 640 B at h = 2^19, k = 20"
+   }
+  ],
+  "expr": "digit path (bits) = h * [ D + (D-1) + ... + (D-k+1) ] = h * k * (2D-k+1)/2,  with D_min = k+1 the least precision that reaches the root;  Merkle path (bits) = 256 * k",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "A crystalline opening path of k merge levels over R = Z[zeta_2h], each node a ring element of dim R = phi(2h) = h coefficients. Each unit division consumes exactly one binary digit per coefficient -- h digits of p-adic precision, since v_p(2) = h -- so a sibling handed over at level l is only used to D - l digits, and D = k+1 is exactly enough. Measured tight at h = 8 and h = 16: the path verifies at D = k+1 and fails at D = k.",
+  "kind": "EQUATION",
+  "latex": "\\text{digit path} \\;=\\; h\\sum_{\\ell=0}^{k-1}(D-\\ell) \\;=\\; \\frac{h\\,k\\,(2D-k+1)}{2},\\qquad D_{\\min}=k+1,\\qquad \\text{Merkle} \\;=\\; 256k",
+  "payoff": "Prices the digit path against a hash path and names the reason for the gap. The digit cost is QUADRATIC in the depth and the Merkle cost is LINEAR, because precision is a shared budget that every level draws down while a hash is minted fresh at each level. At the prize instance 14.4 MB against 640 bytes. The staircase -- giving each sibling only the precision that survives to the root -- saves about 2x over full precision and does not change the shape. The h out front is phi(n), the same index as the register and as g = 1.",
+  "provenance": [
+   {
+    "anchor": "print(\"       digit path  =  h * [ D + (D-1) + ... + (D-k+1) ]   =  h * k * (2D-k+1)/2   quadratic\")",
+    "commit": "92e1911c",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003du_digitpath.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "D": {
+    "range": "D >= k+1; below that the verifier rejects honest openings too",
+    "role": "the digits of precision supplied at the leaf"
+   },
+   "h": {
+    "range": "h = 2^(k-1) at the prize instance",
+    "role": "half the conductor; also dim R and the octave v_p(2)"
+   },
+   "k": {
+    "range": "k = log_2(n) for a domain of n = 2h points",
+    "role": "the number of merge levels"
+   },
+   "l": {
+    "range": "0 to k-1",
+    "role": "the level index"
+   }
+  },
+  "verified_how": "The minimum precision and the per-level staircase are measured exactly at h = 8 and h = 16, tight in both directions. The prize-instance figures are the closed form evaluated, not measured, and are labelled as such in the harness."
+ },
  "M.displacement_calculus": {
   "area": "padic",
   "expr": "h_m(zeta^S) = sum_l C(m+n-1, l+n-1) h_l(w_S),  w_s = zeta^s - 1;  a flip is the substitution w_v -&gt; w_v - 2 zeta^v;  v_2 C(3h/2, b) = log_2(h/2) - v_2(b)",
@@ -1083,6 +1135,51 @@
   },
   "verified_how": "Exact on all 20 496 records of pair-free sets with m at most 6 at n = 16, and on 3 441 records of arbitrary sets at n = 16, 32, 64; harness experiments/ns1003aw_tie_free.py (2 s). The rigid family's 5h/2 - 6 reads as 2h + (h/2 - 6) in these coordinates.",
   "why_closed": "The coordinates and the min-formula are right; the words \"with NO ties\" overreach and are false. The node's own holds_when gives the argument -- the quantities i + h.v_2(r_i) are pairwise distinct mod h \"for i in [0,h)\" -- so it establishes tie-freeness only WITHIN ONE OCTAVE, and it was then carried as unconditional. The tie sits exactly where the argument does not reach: at h = 32, d = 16, j = 7 a section with |F| = 13 has minimisers at i = 10 and i' = 42 = 10 + h, with v_2 dropping by 1, both giving 32.1+10 = 32.0+42 = 42, while the element's true valuation is 49 -- a Newton-polygon edge of slope -1/h, the ramification slope. The sub-octave half survives as M.suboctave_first_odd_wins; what replaces the unconditional reading is the parity dichotomy, which is PROVED and computes v whenever the minimiser count is odd."
+ },
+ "M.two_antipodal_merge_costs": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "92e1911c",
+    "file": "experiments/ns1003du_digitpath.py",
+    "kind": "COMPUTATION",
+    "measures": "the p-adic valuation of the difference of each antipodal pair, over every class c, via exact repeated division by (1 - zeta)",
+    "null": "the valuation is collected into a SET over all c, so any c-dependence would show as a set of size > 1; both sets are singletons at every conductor",
+    "scale": "h = 8, 16, 32, all h classes at each",
+    "verdict": "lift pair v = h exactly; class pair v = h/2 exactly; both independent of c"
+   }
+  ],
+  "expr": "v_p( zeta^c - zeta^(c+h) ) = v_p(2 zeta^c) = h   (LIFT-antipodal, what the tree merges);   v_p( zeta^c - zeta^(c+h/2) ) = h/2   (CLASS-antipodal, the spin zeta^(h/2))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every class c, in R = Z[zeta_2h] at p = (1 - zeta). Exact and c-independent: the lift pair differs by the factor 2, whose valuation is the full octave h; the class pair differs by 1 - zeta^(h/2), whose valuation is 2^(v_2(h/2)) = h/2. Measured at h = 8, 16, 32 -- a single value at each conductor, over all c.",
+  "kind": "IDENTITY",
+  "latex": "v_{\\mathfrak p}\\!\\left(\\zeta^c-\\zeta^{c+h}\\right)=h,\\qquad v_{\\mathfrak p}\\!\\left(\\zeta^c-\\zeta^{c+h/2}\\right)=h/2",
+  "payoff": "Separates the two objects the campaign calls antipodal and prices them. The crystalline tree merges the LIFT pair (x, -x) and therefore pays the full octave per level; the CLASS pair (c, c+h/2) -- the spin, whose square is the sibling sign -1 -- costs half as much. A tower built on the cheaper pair would HALVE THE CONSTANT of the digit-path staircase and leave its quadratic SHAPE untouched: worth having, not a way out. It also guards the naming: these are two different pairs, not two readings of one.",
+  "provenance": [
+   {
+    "anchor": "    which is what the tree merges, pays the full octave h per merge.  The CLASS-antipodal pair",
+    "commit": "92e1911c",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003du_digitpath.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "c": {
+    "range": "0 to h-1, and the values do not depend on it",
+    "role": "a class on the circle"
+   },
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor; also the octave v_p(2)"
+   },
+   "zeta": "O.circle"
+  },
+  "verified_how": "Exact repeated division by p = (1 - X) in Z[X]/(X^h + 1), using the closed-form quotient q_i = q_{i-1} + a_i with q_0 = (a_0 - sum_{i>=1} a_i)/2; no floating point. Harness experiments/ns1003du_digitpath.py M4, PASS. Consistent with the independently banked law v(1 - zeta^t) = 2^(v_2(t))."
  },
  "M.two_leaf_node_is_one_distance": {
   "area": "padic",

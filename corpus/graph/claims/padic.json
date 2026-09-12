@@ -17,6 +17,12 @@
     "commit": "00ab2219",
     "date": "2026-09-12",
     "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "        g = 1                  -- no randomness inside the 2-adic structure   (ns1003dt)",
+    "commit": "92e1911c",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003du_digitpath.py"
    }
   ],
   "read_depth": "NOTE",

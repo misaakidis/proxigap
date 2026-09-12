@@ -8581,6 +8581,44 @@
   "status": "PROVED",
   "verified_how": "[L] the correspondence built line by line against [YZ26] ss1.2, 3, 4 and 6"
  },
+ "K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling": {
+  "concepts": [
+   "C.merkle_readout",
+   "C.merkle_collision",
+   "C.butterfly"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "evidence": [
+   {
+    "commit": "92e1911c",
+    "file": "experiments/ns1003du_digitpath.py",
+    "kind": "COMPUTATION",
+    "measures": "detection of a compensating tamper (leaf + delta, sibling - delta) against detection of the same delta applied to the leaf alone, at each 2-adic height",
+    "null": "the leaf-only tamper is the positive control and is caught 20/20 at level ht(delta) exactly, so a null detector would fail the control; an honest-path control also verifies",
+    "scale": "h = 8, n = 16, k = 4; heights 0 through 5, 20 random deltas each, delta odd included",
+    "verdict": "compensating tamper caught 0/20 at every height; leaf-only tamper caught 20/20 at every height"
+   }
+  ],
+  "object": "O.crystal",
+  "payoff": "Fences the binding claim to exactly what it proves. ns1003cv_crystalline_path.py states binding for ONE LEAF AGAINST A FIXED TREE and in that model is exactly right; it does not extend to an adversary who also supplies the path, so the digit path is not a drop-in Merkle replacement. The sibling must be pinned from outside the arithmetic -- a hash (Merkle), the codeword structure of the whole level (the counting bound), or a random projection (coins). That is the same trilemma as g = 1, seen a third time at the path.",
+  "provenance": [
+   {
+    "anchor": "    arithmetic cannot see a COMPENSATING tamper: (leaf + delta, sibling - delta) leaves every",
+    "commit": "92e1911c",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003du_digitpath.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The crystalline opening path is Merkle-shaped but not Merkle-strong. Because the fold is Z-linear, a compensating tamper -- leaf plus delta with the level-0 sibling minus delta -- leaves every numerator unchanged, so every unit division succeeds and the root matches, at every 2-adic height. A linear map cannot authenticate its own inputs.",
+  "states": "M.fold_is_a_polynomial_identity",
+  "status": "MEASURED",
+  "verified_how": "Exhaustive over 2-adic heights 0-5 with 20 random ring-element perturbations each, against two controls: the honest path verifies, and the same delta on the leaf alone is caught at level ht(delta). Harness experiments/ns1003du_digitpath.py M5, 0.05 s, PASS. Fenced in place in CRYSTALLINE.md section 2(3) and in ns1003cv_crystalline_path.py's docstring in the same commit."
+ },
  "K.crystalline.the_identity_compresses_the_fold_not_the_binding": {
   "concepts": [
    "C.butterfly",

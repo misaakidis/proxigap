@@ -4683,3 +4683,54 @@ until now nothing in the ledger connected it to the protocol question. `M.efg_co
 connection, and it makes `O.one_octave` and `O.crystal` one statement rather than two.
 
 `STATE.json` → `mode: incremental`, watermark `00ab2219`.
+
+---
+
+## Batch 79 — the digit path is Merkle-shaped and not Merkle-strong
+
+*Incremental, from `92e1911c`. One harness, PASS (M1–M5); `lint_ledger --anchors` clean.*
+
+**The question was whether the opening path could be paid in digits instead of hashes.** The shape
+already matched — `ns1003cv_crystalline_path.py` walks the **antipodal** index `c + m/2` at every
+level, one sibling per depth, fold up, compare at the root — so what was missing was the price and
+the guarantee. Both are now measured, and the second one is the finding.
+
+**`M.digit_path_staircase`.** Each unit division consumes exactly **one binary digit** per
+coefficient — `h` digits of `𝔭`-adic precision, which is `v(2) = h` in the other unit — so a sibling
+at level `ℓ` is only used to `D − ℓ` digits, and `D = k+1` is exactly enough. Tight in both
+directions at `h = 8, 16`: verifies at `k+1`, fails at `k`. The cost is therefore **triangular**,
+`h·k(2D−k+1)/2`, against Merkle's **linear** `256k` — `14.4` MB against `640` B at the prize
+instance. Precision is a shared budget every level draws down; a hash is minted fresh. That is the
+whole gap, and the `h` out front is `φ(n)`.
+
+**`K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling`.** A Merkle path
+*authenticates* its sibling; a digit path authenticates only the *arithmetic*, and the arithmetic is
+blind to a **compensating** tamper: `(a+δ) + (b−δ) = a+b`, so perturbing the leaf by `δ` and the
+level-`0` sibling by `−δ` passes every unit division and matches the root. Measured `0/20` at every
+2-adic height, `δ` odd included, against two controls — the honest path verifies, and the same `δ`
+on the leaf **alone** is caught `20/20` at level `ht(δ)` exactly. So `ns1003cv`'s binding is right
+**exactly as written** — *one leaf against a fixed tree* — and does not survive an adversary who
+also supplies the path. The step records that sharpening as its own hypothesis rather than
+presenting it as a refutation.
+
+**Fenced in place, nothing deleted.** `CRYSTALLINE.md` §2(3) — *"Binding without a hash
+assumption"* — now carries a dated `[FENCE]` saying what it covers (the record, where it holds) and
+what it does not (the opening path as a drop-in Merkle replacement). `ns1003cv`'s own docstring
+carries the same fence. Neither claim is removed and neither is overstated any more.
+
+**The mechanism, and it is the third sighting.** The fold is **`ℤ`-linear**, and a linear map cannot
+authenticate its own inputs — linearity is exactly what makes the compensating pair invisible and
+exactly what makes the fold exact and section-free. So the trilemma appears a third time, now at the
+path: `g = 1` (batch 78) says there is no randomness inside the 2-adic structure; the counting bound
+says there is no short information-theoretic coin-free commitment; the compensating pair says the
+path cannot pin its own sibling. `K.crystalline.total_ramification_removes_the_sampling_space` now
+carries **two attestations**, the second from this harness, and they are genuinely independent —
+one is a place count, the other a linear-algebra blindness.
+
+**`M.two_antipodal_merge_costs`, and it is also a naming guard.** The **lift** pair `(x, −x)`, what
+the tree merges, costs the full octave `v_𝔭 = h`; the **class** pair `(c, c+h/2)` — the spin
+`ζ^{h/2}` — costs `h/2`. Exact and `c`-independent at `h = 8, 16, 32`. A tower on the cheaper pair
+halves the staircase **constant** and leaves its quadratic **shape**. The corpus now holds the two
+"antipodals" as two priced objects rather than two readings of one word.
+
+`STATE.json` → `mode: incremental`, watermark `92e1911c`.

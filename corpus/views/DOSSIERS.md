@@ -1133,7 +1133,7 @@
 - **NOT** NOT the cells (antipodal pairs) and NOT the leaves -- a circle is a Galois orbit under multiplication by 3, the ANGULAR direction, where a cell is radial
 - definition: `FORMAL` at `1495f5f` SYNTHESIS_SESSION_O026_46_53_20260904.md
 - kin: O.T, O.stratum — separation: circles partition Z/n by the angular (Galois) action; cells pair x with -x, which is radial
-- **10 live · 0 closed · 14 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **11 live · 0 closed · 14 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -1149,6 +1149,7 @@
 | M.lift_plane_V6 | the lift freedom mod w^6 is the fixed plane V_6 = <w^2 + w^3, w^4>;   digits 1 and 5 read the two odd circles:  (gamma_1, gamma_5) = (a_+ + a_-, a_-) | PROVED | LIVE | NOTE |
 | M.multiplicative_coordinates | t = 2^l * eps * 3^i puts Z/2^k on levels of two circles;   Frobenius = level shift,  sigma_3 = unit rotation,  antipode = the half-turn 3^{2^{k-3}} = 1 + 2^{k-1} | PROVED | LIVE | NOTE |
 | M.rung_law_linear | at the first odd rung the odd classes are fibres over a unit set R; the next rung sees a section of them as core, and its rung law is (fold) plus a carry equation LINEAR in the new representatives | PROVED | LIVE | NOTE |
+| M.two_antipodal_merge_costs | v_p( zeta^c - zeta^(c+h) ) = v_p(2 zeta^c) = h   (LIFT-antipodal, what the tree merges);   v_p( zeta^c - zeta^(c+h/2) ) = h/2   (CLASS-antipodal, the spin zeta^(h/2)) | MEASURED | LIVE | NOTE |
 
 **Derivation steps**
 
@@ -1347,7 +1348,7 @@
 - **NOT** the ladder — the ladder is the antipodal pencil's exact count and is smaller by D, exponential in n (2^23.7 at n=256)
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
 - kin: O.ladder — separation: D = crystal/ladder ~ (2/sqrt(pi P))(4/3)^P, P = n/4
-- **58 live · 7 closed · 23 step(s) · 0 bridge(s) · 3 review(s) · 3 question(s)**
+- **59 live · 7 closed · 24 step(s) · 0 bridge(s) · 3 review(s) · 3 question(s)**
 
 **Live**
 
@@ -1367,6 +1368,7 @@
 | K.coding.the_fibre_is_a_constant_weight_code | The one technique that fires: the fibre IS a constant-weight code, so the packing bound IS its Johnson bound -- and the Delsarte improvement on it is a theorem with exact rational dual witnesses at all 98 cells. | THM | LIVE | NOTE |
 | K.combinatorics.crystal_is_the_littlewood_offord_extremal | Both terminal statements are Littlewood-Offord problems, and the crystal is the Erdos/Sperner extremal: safety IS anticoncentration. The Boolean lattice, the cellular automaton and the Sierpinski curve are one object. | PROVED | LIVE | COMMIT |
 | K.complexity.the_transducers_fine_state_is_not_bounded | On the tower the certificate reads as a transducer with a four-phase output alphabet, and a section's fine part moves the phase and never the valuation. But the fine state quadruples per level -- 16, 64, at least 172 at conductors 64, 128, 256 -- so it is not bounded; only the coarse state is stable, at 10 to 12. | MEASURED | LIVE | COMMIT |
+| K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling | The crystalline opening path is Merkle-shaped but not Merkle-strong. Because the fold is Z-linear, a compensating tamper -- leaf plus delta with the level-0 sibling minus delta -- leaves every numerator unchanged, so every unit division succeeds and the root matches, at every 2-adic height. A linear map cannot authenticate its own inputs. | MEASURED | LIVE | NOTE |
 | K.crystalline.the_identity_compresses_the_fold_not_the_binding | The polynomial identity certifies one whole level of the fold at a single random point, but it says nothing about where the verifier's values f(z) and f(-z) come from. It compresses the fold, not the binding, and obtaining those values still needs a Merkle tree, a polynomial commitment, or the counting bound. That route is FRI, not a new mechanism. | PROVED | LIVE | NOTE |
 | K.crystalline.total_ramification_removes_the_sampling_space | Crystalline cannot supply its own randomness. Because e f g = phi(n), spending the whole degree on ramification -- which is exactly what creates the octave v(2) = h -- forces g = 1: one place above 2, nothing to sample. The register and the sampling space are the same index, and at the prize instance mu_{2^20} fixes n = 2^20, so g = 1 is forced by the problem statement. | PROVED | LIVE | NOTE |
 | K.lattice.poisson_calibration_fences_the_evidence | With 3^L vectors and norms in [1, L^{L/2}], the Poisson estimate for the accident count is asymptotically right and LOCALLY MEANINGLESS. Every toy-scale measurement of the dirty side in this programme sits in the failing regime. | PROVED | LIVE | NOTE |
@@ -1451,6 +1453,7 @@
 | M.E_C_exact+M.K_growth_logarithmic | M.condensate_is_coset_count | C.condensate | LIVE | the exact fibre polynomial and the growth rate pin the condensate's size |
 | M.efg_conservation | K.crystalline.total_ramification_removes_the_sampling_space | C.total_ramification | LIVE | Substitute m = 1 into e f g = phi(n): f = ord_1(2) = 1 and g = phi(1)/1 = 1, so e = phi(n) and there is a single place above 2. The step is one substitution; the instance-forcing input (n = 2^20, from the smooth domain mu_{2^20}) comes from the prize statement, not from the corpus. |
 | M.locus_L_h | K.crystalline.the_locus_generation_conjecture_is_false_at_32 | C.enumeration_is_forced | LIVE | The step is a classification, not a deduction: each of the 16 orbits of L_32 is tested for membership in the 16 antipodal wall pairs and the 40 decimations 2.L_16, both recomputed inside the harness. 11 orbits match neither. experiments/ns1003ds_locus32.py, 1.3 s, PASS. |
+| M.efg_conservation+M.digit_path_staircase | K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling | C.butterfly, C.merkle_readout | LIVE | The obstruction is one line of linearity -- (a + delta) + (b - delta) = a + b -- and is measured directly: 0/20 compensating tampers caught at every 2-adic height, against a leaf-only positive control caught 20/20 at level ht(delta) and an honest-path control that verifies. experiments/ns1003du_digitpath.py M5, PASS. |
 
 **Literature**
 
@@ -3342,7 +3345,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | Q.safety_j | Is safety(j) true for j >= 4 -- does every pair-free T with \\|T\\| >= j have e_j(T) != 0? | the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j |
 | Q.which_margin_holds_at_the_answer_point | Is the margin at the answer point a* = 8193 equal to 3.8 bits or to 2.78 bits before the later families, and what accounts for the difference? The banked claim gives 3.8 bits from the counts 2^254, 2^195 and 2^124.2 at the menu rungs; the 2026-09-11 reproduction gives 1.00 x C(128,62) = 2^124.08 against 2^126.857, i.e. 2.78 bits, at section 123 and says it matches the scoreboard to rounding. | The margin is the number that decides whether the answer point survives. A bit and a half of discrepancy is a third of the remaining slack, and the trajectory 2.78 to 2.34 means the difference between the two figures is larger than everything the last three rounds of family-finding consumed. |
 
-**Not read yet** — 1944 mention(s) of 'safety(j) — the safety half of the prize', 'safety' across 573 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1945 mention(s) of 'safety(j) — the safety half of the prize', 'safety' across 573 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -4404,12 +4407,13 @@ the tensor-network width of a state; for RS states it is deg+1, and for the peri
 
 the fold read as one butterfly stage: addresses are the Fourier spectrum of the configuration's indicator, and the tower is the transform
 
-- **1 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **2 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling | The crystalline opening path is Merkle-shaped but not Merkle-strong. Because the fold is Z-linear, a compensating tamper -- leaf plus delta with the level-0 sibling minus delta -- leaves every numerator unchanged, so every unit division succeeds and the root matches, at every 2-adic height. A linear map cannot authenticate its own inputs. | MEASURED | LIVE | NOTE |
 | K.crystalline.the_identity_compresses_the_fold_not_the_binding | The polynomial identity certifies one whole level of the fold at a single random point, but it says nothing about where the verifier's values f(z) and f(-z) come from. It compresses the fold, not the binding, and obtaining those values still needs a Merkle tree, a polynomial commitment, or the counting bound. That route is FRI, not a new mechanism. | PROVED | LIVE | NOTE |
 
 **Derivation steps**
@@ -4418,6 +4422,7 @@ the fold read as one butterfly stage: addresses are the Fourier spectrum of the 
 |---|---|---|---|---|
 | M.butterfly | M.half_adder | C.butterfly, C.frobenius | LIVE | the butterfly stage is the fold |
 | M.gauss_periods_are_eigenvalues | M.window_moments | C.butterfly | LIVE | the periods are the spectrum the window moments read |
+| M.efg_conservation+M.digit_path_staircase | K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling | C.butterfly, C.merkle_readout | LIVE | The obstruction is one line of linearity -- (a + delta) + (b - delta) = a + b -- and is measured directly: 0/20 compensating tampers caught at every 2-adic height, against a leaf-only positive control caught 20/20 at level ht(delta) and an honest-path control that verifies. experiments/ns1003du_digitpath.py M5, PASS. |
 
 **Not read yet** — 230 mention(s) of 'radix-2 NTT butterfly', 'butterfly' across 71 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -5488,7 +5493,7 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 | L.hash_safety_smooth_domain | MIXED | 2026-09-07 | A hash on literally our ring exists -- SWIFFT [LMPR08], the radix-2 FFT over Z_p[x]/(x^n+1) with q = 1 mod 2n, the SAME smooth-domain condition FRI needs -- but its safety theorem is a worst-case-to-average-case HARDNESS reduction and the map compresses, so collisions exist by counting: direction wrong, confirming K.lattice.the_sis_regime_is_inverted against the primary abstracts (same verdict for VSH [CLS06], also a reduction, whose 'smooth' means smooth integers). The one crypto line whose theorems are unconditional non-vanishing is the short-invertible-element line, [LS18] Lyubashevsky-Seiler EUROCRYPT 2018 and [ACX21] Attema-Cramer-Xing: every nonzero small-coefficient polynomial in Z_p[x]/(Phi_m) is invertible. Two things transfer -- its PART CRITERION ('if any part is invertible in the smaller fully-splitting ring then the element is invertible in the larger') is verbatim NS1003 s42(b)'s 'e_j(T) = 0 iff every C_i = 0', derived independently here; and its METHOD is a lambda_1 lower bound on an explicit lattice, the register (C_p) and K.lattice.prize_is_certified_absence already sit in. What does NOT transfer is the size hypothesis: e_j is a signed subset-sum count, short in no sense, and the characteristic-zero statement has no modulus. The literature that proves our CONCLUSION is not cryptography but the difference-set / field-descent school (Turyn 1965; Schmidt JAMS 1999 and LNM 1797; Leung-Schmidt 2012), already stubbed, whose named gap was 'field descent needs a norm hypothesis A Abar = n; we have a support hypothesis (pair-freeness)'. NS1003 s43 manufactures it: a fibre of size two gives A = -xi^delta B, hence A Abar = B Bbar at every embedding. That also explains the stopping point -- when B is a unit (a p-point half has e_p = prod zeta^t, a root of unity) Kronecker plus the mean identity close it, which is exactly O026 s79 (j = 3) and NS1003 s41(c) (the split (3,6)); when min(p,q) >= 4 no factor is a unit, and that is precisely field descent's own regime. Measured reach of the bridge (s43(e)): 100% / 96.8% / 54.8% of (T,j) pairs at n = 16 / 32 / 64 -- the right tool where it fires, not a route to the general theorem. DIGEST ONLY: primaries not read locally, and [LS18]'s coefficient inequality is deliberately not transcribed. |
 | L.tao_uncertainty_chebotarev | FOUND | 2026-09-07 | Tao (Math. Res. Lett. 12 (2005), arXiv math/0308286) proves the sharp additive uncertainty principle \\|supp f\\| + \\|supp fhat\\| >= p+1 on Z/p, equivalent to Chebotarev's theorem that every minor of the DFT matrix of Z/p is invertible. So (K1) -- Chebotarev at prime-power order -- IS the additive uncertainty principle at 2-power order, where it is FALSE in general (a comb C_d has d + n/d < n+1; only Donoho-Stark's multiplicative form survives, with combs as equality cases) but holds on the fold-injective locus for every set at n = 8, 16 (exhaustive, NS1003 §50): fold-injectivity is the hypothesis that replaces primality. The proof does NOT transfer, and the reason is now precise: Frenkel's p-adic proof of Chebotarev (expand at (1 - zeta_p), read the minor's leading coefficient as a binomial product in the residue field) is NS1003 §29's ramified ladder verbatim; at prime order the residue field F_p is large enough that the product never vanishes, at 2-power order it is F_2 and the product is a parity, which §29(e) proved strictly weaker than the truth. Obstruction: the residue field, not the group. [S]: cited from the abstract; primary not read locally. |
 
-**Not read yet** — 8464 mention(s) of 'fold' across 1490 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 8465 mention(s) of 'fold' across 1490 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -6630,7 +6635,7 @@ split the object into two halves whose data determine the whole, so an exhaustiv
 
 a configuration is its Merkle tree of carry words, and the collision law says the fold-hash is collision-resistant MODULO ITS OWN SYMMETRIES -- which unifies the kernel law and the fibre law into one statement about a hash
 
-- **3 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **4 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -6639,12 +6644,14 @@ a configuration is its Merkle tree of carry words, and the collision law says th
 | K.coding.the_budget_cannot_close_on_the_kernel_alone | The budget cannot close on the kernel law alone: family excess grows about 3.2 bits per doubling while image excess stays flat, so the per-stratum image bound is a required second half rather than an optimisation. | MEASURED | LIVE | NOTE |
 | K.coding.the_certificate_map_expands | The certificate map sends about 2^124 configurations into a field of 2^255 elements, so NOTHING FORCES A SINGLE COLLISION -- where collisions exist they are structural, and where the structure runs out there are none. A hash compresses and its collisions are forced; this map expands. | PROVED | LIVE | NOTE |
 | K.coding.the_merkle_intuition_inverts | The cryptographic reflex misfires here and the reason is the QUANTIFIER, not the tree: a Merkle adversary wants one root with two openings, a proximity adversary must COVER a random gamma chosen after they commit. So their resource is image size, and every collision is wasted adversarial work. | PROVED | LIVE | NOTE |
+| K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling | The crystalline opening path is Merkle-shaped but not Merkle-strong. Because the fold is Z-linear, a compensating tamper -- leaf plus delta with the level-0 sibling minus delta -- leaves every numerator unchanged, so every unit division succeeds and the root matches, at every 2-adic height. A linear map cannot authenticate its own inputs. | MEASURED | LIVE | NOTE |
 
 **Derivation steps**
 
 | from | to | via | standing | verified |
 |---|---|---|---|---|
 | M.kernel_functional_law | M.collision_law | C.merkle_collision | LIVE | the kernel law and the fibre law are two readings of one collision statement |
+| M.efg_conservation+M.digit_path_staircase | K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling | C.butterfly, C.merkle_readout | LIVE | The obstruction is one line of linearity -- (a + delta) + (b - delta) = a + b -- and is measured directly: 0/20 compensating tampers caught at every 2-adic height, against a leaf-only positive control caught 20/20 at level ht(delta) and an honest-path control that verifies. experiments/ns1003du_digitpath.py M5, PASS. |
 
 **Not read yet** — 2 mention(s) of 'fold-hash and its collisions', 'merkle collision', 'merkle_collision' across 2 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -6657,7 +6664,7 @@ a configuration is its Merkle tree of carry words, and the collision law says th
 
 tree depth and q-adic depth are the same coordinate: the q-adic expansion of a certificate is the Merkle path of its configuration, read root-first
 
-- **6 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **7 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -6665,6 +6672,7 @@ tree depth and q-adic depth are the same coordinate: the q-adic expansion of a c
 |---|---|---|---|---|
 | K.coding.crystalline_binding_is_an_efficiency_question | Binding at the ramified place already holds unconditionally: a record carried to about 3 log_2 h digits has a mod-2^k zero that IS an exact zero, and the exact branch is empty by the proved Z-safety(3) theorem. The two-digit statement buys the efficient protocol and rescues nothing, so what is open here is efficiency, not security. | PROVED | LIVE | NOTE |
 | K.complexity.the_merkle_step_has_no_bounded_state_automaton | Three independent measurements say the same thing: the state width of the Merkle step grows with the conductor. Feeding the automaton the valuation plus r digits, r = 1 and r = 2 clash and the smallest width that closes is 3 at h = 8 and 12 at h = 16. The induction must be run as a finite computation at the named conductor, not as a parametric automaton. | MEASURED | LIVE | NOTE |
+| K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling | The crystalline opening path is Merkle-shaped but not Merkle-strong. Because the fold is Z-linear, a compensating tamper -- leaf plus delta with the level-0 sibling minus delta -- leaves every numerator unchanged, so every unit division succeeds and the root matches, at every 2-adic height. A linear map cannot authenticate its own inputs. | MEASURED | LIVE | NOTE |
 | K.crystalline.the_identity_compresses_the_fold_not_the_binding | The polynomial identity certifies one whole level of the fold at a single random point, but it says nothing about where the verifier's values f(z) and f(-z) come from. It compresses the fold, not the binding, and obtaining those values still needs a Merkle tree, a polynomial commitment, or the counting bound. That route is FRI, not a new mechanism. | PROVED | LIVE | NOTE |
 | K.padic.the_proof_object_is_a_digit_and_an_authentication_path | Because the residue field is F_2, a record IS a binary digit string and the ball tree IS the binary tree, so the proof object is forced: a proof that e_j(T) is nonzero is a digit index D plus an authentication path showing digit D is 1. Every combine on the path is an XOR, and every step is checked locally, a node against its own inputs only. | PROVED | LIVE | NOTE |
 | K.padic.the_tower_is_one_recursion_of_h_bits | The whole tower is one recursion: a node is exactly h bits, the merge is a carry-free convolution in F_2[t]/(t^h), and the valuation is the lowest set bit. Every node whose depths stay under one octave is section-blind, and measurement puts that threshold at the very top -- so the entire section-dependence sits in the LAST merge. | PROVED | LIVE | NOTE |
@@ -6676,6 +6684,7 @@ tree depth and q-adic depth are the same coordinate: the q-adic expansion of a c
 |---|---|---|---|---|
 | M.valuation_is_tree_metric | M.merkle_depth | C.ultrametric, C.fold | LIVE | the entry valuation and the tree depth are the same distance |
 | M.two_leaf_node_is_one_distance+M.merge_rule_min_plus_parity | M.T1_constant_is_a_sum_of_level_payments | C.ultrametric, C.merkle_readout | LIVE | L3-L8 in the note: the antipodal merge gives v = h/2 for all four sign choices, the orphan sum gives 2^a for all signs, and the tower step preserves a while dropping k by one. Checked on random trees and on every sampled section at b = 1 and b = 2. Harness experiments/ns1003dl_merge.py. |
+| M.efg_conservation+M.digit_path_staircase | K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling | C.butterfly, C.merkle_readout | LIVE | The obstruction is one line of linearity -- (a + delta) + (b - delta) = a + b -- and is measured directly: 0/20 compensating tampers caught at every 2-adic height, against a leaf-only positive control caught 20/20 at level ht(delta) and an honest-path control that verifies. experiments/ns1003du_digitpath.py M5, PASS. |
 
 **Not read yet** — 5 mention(s) of 'Merkle readout', 'merkle_readout' across 4 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
