@@ -64,6 +64,33 @@
   "status": "PROVED",
   "verified_how": "99, cited from the literature as a fourth barrier class"
  },
+ "K.complexity.succinct_and_statistically_binding_is_a_pigeonhole": {
+  "concepts": [
+   "C.certify_absence",
+   "C.fiat_shamir",
+   "C.merkle_collision"
+  ],
+  "domains": [
+   "D.complexity",
+   "D.coding"
+  ],
+  "object": "O.crystal",
+  "payoff": "Closes the search for a fourth door. It is the 33.4 MB counting bound in one line, and it says the crystalline digit path's 14.4 MB is not a failure of ingenuity but the price of assuming nothing. Pedersen and KZG are the right engineering answers where discrete log is acceptable -- 48 B to 1.9 KB -- but they are not post-quantum, and the prize setting is a STARK setting whose post-quantum short answer is Merkle plus FRI, under a hash assumption.",
+  "provenance": [
+   {
+    "anchor": "   A commitment of c bits binding a message space of m > c bits has two messages sharing a",
+    "commit": "7abdeed2",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dv_orbit.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A commitment of c bits binding a message space of m > c bits has two messages sharing a commitment, so binding must be computational. Succinct plus statistically binding is impossible for every scheme. Every short commitment -- KZG, Pedersen with IPA, lattice, Merkle, FRI -- differs only in which assumption buys the succinctness.",
+  "states": "M.orbit_sum_to_the_root",
+  "status": "PROVED",
+  "verified_how": "Pigeonhole, stated and not measured, and labelled as an argument in the harness rather than as a PASS line. The accompanying scheme table (proof size, assumption, post-quantum status) is literature, not a measurement from this campaign, and is recorded as such."
+ },
  "K.complexity.the_currency_is_a_count_with_a_threshold": {
   "concepts": [
    "C.large_values"
@@ -91,6 +118,86 @@
   "states": "M.parseval_is_the_ramified_residue",
   "status": "DERIV",
   "verified_how": "Three separate reasons given, and the complementary point recorded: the campaign does not need a no-collisions statement either. The group structure of the units modulo a 2-power leaves no third mechanism beyond the two the campaign already runs."
+ },
+ "K.complexity.the_first_order_ultrametric_method_cannot_see_toe": {
+  "concepts": [
+   "C.absence_taxonomy",
+   "C.ultrametric",
+   "C.lucas",
+   "C.proof_complexity"
+  ],
+  "domains": [
+   "D.complexity",
+   "D.padic",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Closes two search directions with reasons rather than exhaustion. The first-order ultrametric method -- the only mechanism that has ever closed a case here -- provably cannot reach (TOE) beyond q = 1, so any proof must live strictly above the residue field; and Reeds-Sloane's first level is not merely weak but CONSTANT, so feeding it more data buys nothing. Both explain the same fact from two sides: the mod-p matrix is the checkerboard.",
+  "provenance": [
+   {
+    "anchor": "> **which is odd iff `n ≤ 2`.** Hence the assignment bound is tight **iff `q ≤ 1`**.",
+    "commit": "90935ebd",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "Feeding it more data buys nothing.",
+    "commit": "b3855b8a",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Two proved no-gos on the campaign's own tools. The assignment bound on the Toeplitz determinant is tight only for q at most 1, since the optimum's multiplicity is a product of two factorials, even beyond that -- and the wall does not appear, so no choice of wall escapes it. And the mod-2 shadow of any interior window has rank exactly 2.",
+  "states": "M.checkerboard_multiplicity",
+  "status": "PROVED",
+  "verified_how": "The assignment lemma is verified 1116 of 1116; the multiplicity formula has 0 mismatches in 280 (q,w) pairs with q at most 7, and the even-multiplicity fallback is checked where no zero-cost assignment exists; the rank-2 theorem is verified on 9900 interior windows at h = 8, 16, 32, q at most 6, every wall and sampled sections. The wall-independence is a two-line scale-invariance argument. Harness experiments/ns1003cp_assignment.py."
+ },
+ "K.complexity.the_merkle_step_has_no_bounded_state_automaton": {
+  "concepts": [
+   "C.transfer_channel",
+   "C.merkle_readout",
+   "C.bond_dimension"
+  ],
+  "domains": [
+   "D.complexity",
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "evidence": [
+   {
+    "commit": "39bcadb4",
+    "file": "experiments/ns1003ct_balltree.py",
+    "kind": "COMPUTATION",
+    "measures": "the smallest automaton state width (valuation plus r digits of A, B, C, D) that determines the level-q digits, at two conductors",
+    "null": "a CLASH -- the same state producing different level-q digits -- is the falsifier, so a width is rejected by an explicit collision and not by a statistic",
+    "scale": "h = 8 and h = 16; 107 clashes at h = 8 and 67 at h = 16 for the (v,t) state",
+    "verdict": "smallest closing width r = 3 at h = 8 and r = 12 at h = 16 -- the width grows with the conductor"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Fences the shape of any proof: a parametric bounded-state induction over the tower does not exist, so the remaining work is either a finite computation at conductor 256 -- which the prize names, and where the width is finite and modest -- or an argument that does not go through the state. It also corrects a picture: more room toward the root is true of the commitment tree and FALSE of the fold tower, where conditions are conserved and no level can be cheap.",
+  "provenance": [
+   {
+    "anchor": "**The width grows with the conductor**, so the Merkle step is not a bounded-state automaton. That is",
+    "commit": "39bcadb4",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Three independent measurements say the same thing: the state width of the Merkle step grows with the conductor. Feeding the automaton the valuation plus r digits, r = 1 and r = 2 clash and the smallest width that closes is 3 at h = 8 and 12 at h = 16. The induction must be run as a finite computation at the named conductor, not as a parametric automaton.",
+  "states": "M.node_is_h_bits",
+  "status": "MEASURED",
+  "verified_how": "Measured three ways that do not cite each other: session 394's double induction found linear coupling closing at 2^124.15 while free coupling leaks 8 bits per level; section 88's transducer has a stable coarse state of 10 to 12 and a fine state growing like 4^level; and L16(h) feeds the automaton the state (v, d_1..d_r) of each of A, B, C, D and finds 107 clashes at h = 8 and 67 at h = 16 for the (v,t) state, with the smallest closing width r = 3 at h = 8 and r = 12 at h = 16. Harness experiments/ns1003ct_balltree.py."
  },
  "K.complexity.the_proof_must_be_an_enumeration": {
   "concepts": [
@@ -224,5 +331,31 @@
   "statement": "TIV is in NP — the witness is the ternary vector, checked by one evaluation — and cleanness is its negation.",
   "status": "PROVED",
   "verified_how": "immediate from the witness"
+ },
+ "K.method.a_proved_node_was_rederived_three_times": {
+  "concepts": [
+   "C.naming_guard",
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.complexity",
+   "D.coding"
+  ],
+  "object": "O.crystal",
+  "payoff": "The corpus exists to stop exactly this, and here it failed in the only way it can: the node was correct, PROVED and indexed, and simply was not read. The cost was three re-derivations of a known obstruction plus one overreaching generalisation from it. The operational lesson is the one PLAN.md already states -- call dossier or search BEFORE deriving, not after the third measurement -- and this is the first recorded instance of ignoring it at length.",
+  "provenance": [
+   {
+    "anchor": "ingredients are randomness and a norm bound, not non-linearity. The claim as it applies to **this**",
+    "commit": "7714732b",
+    "date": "2026-09-12",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "M.anf_is_the_transform is filed PROVED and says the Hadamard butterfly is rank 1 and singular mod 2, naming the Mobius butterfly as its replacement. That is exactly the rank-1 obstruction a later design session re-derived three separate times from measurement, each time treating it as new. The node was found only when the ledger was finally queried.",
+  "states": "M.subring_confinement",
+  "status": "PROVED",
+  "verified_how": "M.anf_is_the_transform is in the ledger with status PROVED and payoff 'says why every Fourier-shaped attempt in this programme was going to fail, and what replaces it'; the re-derivations are in the same session's chain findings, each reached by measurement rather than by citation. The overreach it produced is retracted in place in Finding 30(d) and in K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling."
  }
 }

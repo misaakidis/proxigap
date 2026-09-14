@@ -4235,3 +4235,638 @@ reading (§96 before §100), the diagnosis (§50 before §§97, 125).
 
 `STATE.json` → `mode: incremental`, watermark `6437fbe5`. The commits above that
 watermark are corpus batches 52–69 themselves and carry no mathematics to sweep.
+
+## Batch 70 — GAP BACKFILL 4 opens at HEAD: the binomial form, and a tie three days old
+
+**Span** `161b630b` → `a1d49811` (8 commits, 8 substantive notes — note-bound).
+Cursor `6437fbe5` → `161b630b`; 8/60 processed, 52 remaining.
+
+**Why a backfill and not an increment.** 77 commits sit above the watermark. Seventeen are
+corpus batches 52–69 and carry no mathematics. The other 60 are one continuous prize run,
+all dated 2026-09-11, and 60 > `backfill_threshold_commits` = 50 — so by `STATE.json`'s own
+rule this is walked **backwards**. It paid on the first batch.
+
+**The retraction that lands three days back.** `M.tie_free_coordinates` was banked
+**PROVED, LIVE** on 2026-09-08: *`v(e_j(T)) = min_i(i + h·v_2(r_i))` exactly, with NO ties*.
+Its own `holds_when` gives the argument — the quantities are pairwise distinct mod `h`
+*"for i in [0,h)"* — so it establishes tie-freeness **within one octave** and was then carried
+unconditionally. The tie sits exactly where the argument does not reach: at `h=32, d=16, j=7`
+the minimisers are `i=10` and `i'=42 = 10+h`, `v_2` dropping by one. **Superseded** by
+`M.parity_dichotomy`, `killed_by 32e7c5a7`. Read forwards, the 2026-09-11 run would have
+re-banked the same statement as `(U)` and the 2026-09-08 node would still be live.
+
+**What replaces it is stronger than what it replaced.** `M.parity_dichotomy`:
+`v = min_i(h·v_2(N_i)+i)` **iff the minimiser count is odd**, strictly greater when even —
+proved in two lines from the residue field being `F_2`. Two consequences the graph now records:
+
+- it `generalizes` `K.method.a_unique_minimum_is_the_engine_of_every_proved_case` (2026-09-10,
+  *"a unique minimal term cannot cancel"*) from `c = 1` to every odd `c`;
+- it is `kin` to `K.method.f2_turns_every_tie_into_a_census` (2026-09-10), which stated the same
+  thing as *"a reading, not a theorem"* and is not cited by the proof. **The reading was right
+  and is now a theorem.**
+
+**Two tombstones, both self-inflicted inside the run.** `M.v_le_i0` (a finite upper bound on
+`v` would have closed `(K1)` outright) — 17 counterexamples, `killed_by 44446ad9`. And
+`M.krawtchouk_forces_nonvanishing`, the Lloyd-style deduction `K_j ≠ 0 ⟹ e_j ≠ 0`, refuted
+at `f65e3125` one commit after it was asserted. The second is the `PLAN.md` Part IIIb case
+exactly: **both endpoints are fine and the step is wrong** — `Σ_i N_i𝔭^i` is not a unique
+representation, since `𝔭^h` is an associate of `2`. It is banked as a `REFUTED` step under a
+`PROVED` premise.
+
+**Banked live:** `M.binomial_form` (the census gone as a *computation*: `N_i(F)` is a Walsh
+coefficient), `M.suboctave_first_odd_wins` (the sub-octave half of `(K1)`, **proved**, every
+family at once), `M.lucas_digits_of_zeta` (a carry jumps a full octave, so digits are Lucas),
+`M.i0_is_finite_and_section_free`, `M.newton_polygon_of_the_slice_polynomial`, and the three
+Krawtchouk nodes. `K.combinatorics.a_gap_forces_one_weight_class` — a gap forces `|F| = m/2`
+exactly, for **any** leaf set, section and conductor.
+
+**Two method claims.** `K.method.one_cell_carries_two_different_refutations`: `h=32, d=16, j=7`
+at `v=49` broke the corner-depth recursion on 2026-09-10 and the tie-freeness reading on
+2026-09-11 — the cheapest falsifier the campaign has, and a candidate corner law should meet it
+first. `K.method.three_objects_are_called_N` — the dirt count `N_0(p)`, the occupancy counts
+`N_a`, and now the binomial moments `N_i`, colliding at `N_0`; plus `Φ_j` for two things.
+
+`--lint`: 0 problems. `{claims 355→359, formulas 553→564, steps 318→322, closed 58→61}`.
+
+## Batch 71 — the tower as one recursion, and an inequality with no mechanism
+
+**Span** `92d1eaa3` → `0e7c1f2e` (8 commits, 8 substantive notes — note-bound).
+Cursor `161b630b` → `92d1eaa3`; 16/60 processed, 44 remaining.
+
+**The run's own retraction, read before what it retracts.** `2c54cc73` withdraws the
+domination derivation of **(D)** — and `(D)` itself survives. Banked exactly that way: the
+inequality `M.descent_inequality_D` is `MEASURED`/`LIVE` on `33 868` sections, and the step
+`M.crystalline_parity_split → M.descent_inequality_D` is `REFUTED` with its own witness
+(`h=64, a=3`, ground section: the minimum is `62` at all sixteen **even** `u`, the `j'` term
+`120`, the truth `98`). This is `PLAN.md` Part IIIb's case for the second time in two batches —
+a `LIVE` conclusion under a `REFUTED` step — and it is the shape that matters here, because
+`(D)` is the *last* stratum of `(K1)` on the wall-pair family.
+
+**T1 was never about wall pairs.** `M.general_ground_is_h_n_of_removed_roots`:
+`q_n = h_n(ζ_h^w : w ∈ R)` for **any** removal set. It grades the whole problem by `|R|` —
+one removed class gives a unit and hence **no corner at all**, two gives the wall pair's
+rotation condition, three or more a Schur vanishing condition. `M.general_T1` follows and
+covers `100%` of layers at `|R|=1`, `87–93%` at `|R|=2,3,4`, zero violations. That is the
+first time S1b's only unconditional row leaves the wall-pair family.
+
+**Confirmed against a node four days older.** The descent's recursion
+`max(k,a) = 2max(k−1,a−1) + h/2` with base `h−2` is exactly the `h/2 + 2M(h/2)` branch of
+`M.exact_growth_law_depth_saturates` (2026-09-07, `MEASURED`, sequence `2, 8, 24, 64, 154,
+314, 634, 1274`), which the older node banked with **no derivation**. Attested there rather
+than minted again; the new material supplies the mechanism the older node was missing, and
+`(D)` is precisely the gap in it.
+
+**The merge tree, banked as machinery.** `M.two_leaf_node_is_one_distance` (a node stores
+the 2-adic distance of its leaves, identical for all four sign choices),
+`M.merge_rule_min_plus_parity` (ultrametric minimum **plus a parity count** — and ties are
+*common*, `90` of `264`, with `87` going deeper, so this is explicitly **not** a domination
+argument), `M.node_is_h_bits` (`R/2 = F_2[t]/(t^h)` as a ring; carry-free convolution;
+lowest set bit; exact for one octave), `M.T1_constant_is_a_sum_of_level_payments`
+(`2^a(2^b−1)` is one term per level, and the corner is *running out of levels*),
+`M.crystalline_parity_split` (`specializes` `M.butterfly_split_by_parity`),
+`M.brahmagupta_composition`, and the two antipodal nodes.
+
+`M.corner_is_a_subgroup_containment` was **not** re-minted: `00af2620`'s "the walk closes
+into whole rotations" is a second reason for the same criterion, so it is a reason recorded
+in `M.T1_constant_is_a_sum_of_level_payments`, not a new node.
+
+**Three claims.** `K.padic.the_tower_is_one_recursion_of_h_bits` — build = verify is exact
+and deterministic below the last merge, and for every **odd** wall the whole tree is
+section-free. `K.cyclotomic.T1_was_never_about_wall_pairs`.
+`K.padic.the_descent_inequality_has_no_mechanism` — what is owed, and the route that looks
+like it works and does not.
+
+`--lint`: 0 problems. `{claims 359→362, formulas 564→576, steps 322→325}`.
+
+## Batch 72 — the wall-pair theorem, and a four-day-old ceiling that was a ground
+
+**Span** `3e349af6` → `618aff92` (8 commits, 6 substantive notes — commit-bound; `2c54cc73`
+and `bab08d86` were read in batch 71's diff context and are anchored there).
+Cursor `92d1eaa3` → `3e349af6`; 24/60 processed, 36 remaining.
+
+**The scope finding, and it is the batch's most valuable row.** `(K1⁺⁺)` — *the maximum lies
+in `[2h, 5h/2−6]`* — is refuted at `k=6` by a **two-line hand check**: at `h=64, d=32, j=31`
+the section flipping the **single** class `8` has `e_j(T) = e_j(V) − 2ζ^8e_{j−1}(V∖8)` exactly,
+with `v = 160` against a ceiling of `154`. Read at source, `M.exact_growth_law_depth_saturates`
+(2026-09-07) defines `M(h)` as `v(e_j(T_h))` for **one family at one layer** — `T_h = [0,h)∖
+{0,h/2}`, `j = h/2−1` — so `5h/2−6` is a **ground**, and it had been carried as a **ceiling over
+sections**. The older node is therefore **not** refuted: it is `refines`d, its scope written
+down, and `K.padic.the_saturation_law_is_a_ground_not_a_ceiling` records the distinction.
+§58's `5h/2−6 < 3h` route to `(K1)` falls, and with it any constant-depth certificate for this
+family — the ladder needs `Θ(log h)` levels.
+
+Three tombstones this batch, each with a witness: `M.K1pp_ceiling`,
+`M.corner_max_two_parameter_law` (`(a+b−k+2)h/2−2^a`; agrees at 23 of 28 classes, fails at 5,
+and the true values are **non-monotone in `a`** and sometimes **odd**), and
+`M.bounded_flip_weight_suffices` — exhaustively **true** at `h=8,16` and false from `h=32`,
+which is the small-conductor accident that kept the census coming back.
+
+**What it bought.** `K.cyclotomic.the_wall_pair_theorem`: four proved mechanisms give
+`e_j(T) ≠ 0` with the valuation **exactly**, for every section, on all but one stratum. The
+old residue was a quadrant (`4∣d` and `4∣j+1`); the new one is codimension one inside it —
+`b = k−1` with `a ≥ 4`, three escaping classes out of `120` corner cells at conductor `256`.
+`(K1)` is closed on this family at conductors `16, 32, 64`, the last by the theorem plus one
+exact level-2 solve rather than by enumerating `2^30` sections.
+
+Also banked: `M.corner_max_is_level1_filtration_distance` (the right object — exact, `O(m²)`,
+no search), `M.real_form_middle_layer` (the corner middle layer has **no 2-adics in it at
+all**: `ν_j = 2A_{j−1}` and `e_j(T)=0 ⟺ A_{j−1}=0`, a cancellation among squared absolute
+values), `M.product_form_and_the_witt_ladder` (level 2 is a genuine **quadratic** form over
+`F_2` — the precise reason the census kept returning), and `M.section_moments`, whose first
+moment vanishes **exactly in the corner**, reached independently of the fold.
+
+`--lint`: 0 problems. `{claims 362→365, formulas 576→585, closed 61→64}`.
+
+## Batch 73 — the fold, the constants dissolving, and a flag that was right
+
+**Span** `85931021` → `7f8c0684` (8 commits, 7 substantive notes).
+Cursor `3e349af6` → `85931021`; 32/60 processed, 28 remaining.
+
+**The fold was already banked twice, so it was attested, not minted.**
+`P_T(X)P_T(−X) = Q(X²)` is `M.fold_forgets_the_section` (2026-09-10) and before that the
+energy identity in the wave picture (2026-09-09). `7f8c0684` is the **third** statement and
+is added as a provenance tuple. What *is* new goes in as its own nodes: `M.ground_dichotomy`
+(§96's measured wall function **derived in two lines**, and "no cap case ever occurs — the cap
+and the vanishing are the same condition"), `M.corner_recursion_is_v_of_2` (the octave in the
+corner recursion **is** `v(2)`: every `h` the campaign tracked is this one constant), and
+`M.flip_ladder_degree` (level `r` has degree `≤ r` in the flip indicator — so level 0 is
+rigidity, level 1 **is** S1′ **derived rather than guessed**, level 2 is the quadratic form).
+
+**The backwards order caught a flag being right and a measurement blocking it.**
+`dbd0ba0e` — two commits *below* the refutation already banked in batch 72 — states the max
+law, derives the `Θ(log h)` digit budget, and writes: *"That contradicts `(K1⁺⁺)`'s window
+once `k ≥ 7` … coset sampling reaches `148` against a law value of `160` and a ceiling of
+`154`, so it is not yet settled either way. **Nothing here refutes `(K1⁺⁺)`.**"* The `148` is
+**below that cell's own ground of `154`** — a trapped hill climb, withdrawn two commits later,
+and the cell falls to a *single flip*. Banked as
+`K.method.the_search_under_reported_and_delayed_the_refutation`, with the rule it yields: a
+search result below the cell's own ground is not a datum, it is a bug, and the ground is
+always known in closed form.
+
+**Two routes, one locus.** `M.s1_prime_certificate`: S1 + S2 + S1′ certify every (fold, layer)
+cell in every scan **except the middle layer with `16 ∣ d`**. NS1003 §114 reached exactly that
+set by the fold factorisation and the corner valuation law, and neither cites the other —
+`kin`, banked as `K.cyclotomic.two_routes_land_on_the_same_residue_locus`. `16 = 2^4` is
+`a ≥ 4`, four folds above an odd horizon, which is the prize family's own reading: the residue
+is the instance, not a corner case beside it.
+
+**The parity rule, a third time.** `M.s2_prime_singles_parity` — `v(L(F)) = w ⟺ |F ∩ V_w|`
+odd — is `kin` to the merge rule and to the parity dichotomy. Three sightings, no citations
+between them, one cause: the residue field is `F_2`.
+
+Also `M.digit_r_certifies_iff` (digit `r` certifies ⟺ `max_F v < (r+1)h`, so `4, 8, 16` are
+where the maximum crosses a multiple of `h` and not constants) and
+`M.lam_leung_product_invariant` (one product, one parity, section-free; `38.5%` coverage at
+`h=8`, zero vanishing records anywhere it fires in `3168` exhaustive checks).
+
+`--lint`: 0 problems. `{claims 365→368, formulas 585→592}`.
+
+## Batch 74 — the skeleton, the ball tree, and a residue that is an efficiency question
+
+**Span** `1d19eff0` → `1cfc14b9` (8 commits, 7 substantive notes).
+Cursor `85931021` → `1d19eff0`; 40/60 processed, 20 remaining.
+
+**The repricing.** `notes/CRYSTALLINE_SAFETY_PLAN_20260911.md` states, at source, that binding
+at the ramified place **already holds unconditionally**: the coefficients of `e_3` are bounded
+by `C(m,3)`, so a record carried to `≈3log₂h` digits — one machine word per coefficient — has a
+mod-`2^k` zero that **is** an exact zero, and the exact branch is empty by proved `ℤ`-safety(3).
+So `(2D)`, the two-digit form, buys the efficient protocol and **rescues nothing**. Banked as
+`K.coding.crystalline_binding_is_an_efficiency_question`. This is the kind of row a corpus
+exists for: it changes what a reader would *do* about the open item.
+
+**Three reductions turn an enumeration into a structure question.** `M.locus_L_h` (`(2D)` has
+content only where the digit-0 word test is silent: `4` of `2^8`, `40` of `2^16` — and the
+`40` is the same count as the census at conductor `16`), `M.psi_affine_equivariance`
+(`C ∈ im Ψ` is an **affine invariant**, so one representative decides an orbit), and the
+identification of the orbits with the campaign's own families — the antipodal wall pairs and
+their decimations, so *the locus is not a new object*. `(2D)` then holds at `h=8` by **one**
+check and at `h=16` by **four**, against `256` and `65 536`.
+
+`Q.orbit_count_of_L_32` is banked as the note's own "single most informative number": it
+decides whether `(2D)` is a theorem or a census.
+
+**The skeleton leaves the same residue as the octave chain.** Four one-line identities — lift
+form, Frobenius tower, duality, proved low layers — leave an **empty** residue at `h=8`, so
+safety at conductor `16` is proved outright with no census and no section enumeration; at
+`h=16` the residue is `59` of `36 016` cells, every one within `1` of the middle layer, and the
+largest family is exactly the corner wall pairs. **Two independent routes, one residue.**
+
+**The ball tree, three theorems.** `M.ramification_filtration_jumps_at_octaves` — the residue
+field is `F_2`, so every ball splits in **two**, the tree of balls *is* the binary tree and a
+`𝔭`-adic digit string *is* a Merkle path, not by analogy; the ramification groups drop exactly
+at `i = 2^j−1`, which is what makes "earlier commitments persist" a theorem; and conjugation
+has depth `2`, which is why the leading digit is conjugation-blind and every Hirota excess was
+even and `≥4`. `M.T1_is_a_tree_distance` reads T1's constant as a difference of two tree
+depths.
+
+**And the negative, from a third direction.**
+`K.complexity.the_merkle_step_has_no_bounded_state_automaton`: the smallest closing state width
+is `3` at `h=8` and `12` at `h=16` — it **grows with the conductor**. Session 394's free branch
+and §88's unbounded fine state say the same thing in two other vocabularies, none citing
+another. The correction it carries: *more room toward the root* is true of the commitment tree
+and **false** of the fold tower, where conditions are conserved and no level can be cheap.
+
+`--lint`: 0 problems. `{claims 368→372, formulas 592→598, questions 20→21}`.
+
+## Batch 75 — (TOE) is false, and the wall is a threshold
+
+**Span** `08ca7623` → `99035831` (8 commits, 6 substantive notes).
+Cursor `1d19eff0` → `08ca7623`; 48/60 processed, 12 remaining.
+
+**A named campaign hypothesis is refuted, by a proof.** `(TOE)` — §77's "every Toeplitz minor
+of size `Q ≤ m` is nonzero", the **general-line coverage of the safety half** — is FALSE.
+`M.parity_imbalance_rectangle`: with `μ` the smaller parity class of the fold,
+`τ(Q,w) = 0` whenever `μ < w ≤ m/2` and `h−m+w ≤ Q ≤ h−w`, for **every** pair-free lift. The
+phases never enter, since `ε_c^h = 1` for even `h` — *the one place in the campaign where the
+`2^m` sections are provably irrelevant.* `13/13` cells at `h = 16, 32, 64` exhibit the lacunary
+product directly, so the **conclusion** falls, not just the criterion. `(TOE)` was never banked;
+it goes in now as a tombstone with its refutation attached.
+
+**Why it looked true, checked rather than asserted.** Every family the campaign ever closed is
+parity-*balanced* — `|U| = 128` at conductor `256` is `V = ℤ/128`, split `64:64`; odd-step AP
+folds alternate parity — and the `n = 16` scans (`62 704` and `138 128` minors) stop below the
+size where the rectangle opens. **No banked closed case is contradicted**, and `(K1)` is
+untouched (`Q = 1` inside the rectangle forces `m = h`, whose split is `h/2 : h/2`).
+
+**The repair is a threshold, and it answers the standing "walls" question.**
+`M.toe_aliasing_threshold`: `Q + m ≤ h ⟹ τ(Q,w) ≠ 0` — `6620` cells below, **zero** vanishing;
+`44/19 360` above. `ζ^h = −1` **is** the wall of the box, and the two eigenspaces of the
+aliasing are the even and odd classes of the fold. The prize's own rung (`a* = 8193` against
+`h = 2^19`) sits six orders of magnitude below the threshold; **the exposure is in the
+descent's base**, at conductor `256`, where `Q+m > 128` is reachable.
+
+**And the corner shrinks to a list.** `M.half_circle_functional_equation`
+(`Φ(ζX)(1+X) = Φ(X)(1−X)`, so `v(φ_t) = h − 2^{v₂(t)}` — **a measured law, now three lines**)
+supplies the ground that `T2` needed, `M.T2_corner_b2` closes the whole `b = 2` stratum for
+every section and every conductor, and with §114's `a = 2` the residual open corner is exactly
+`a ≥ 3` **and** `b ≥ 3` — **thirteen cells at conductor `256`**.
+
+**One contradiction recorded, not resolved.** L14's table agrees with §114's *off-diagonal* law
+on all `21` cells in its regime — an independent confirmation — and **disagrees with its
+diagonal clause on `5` of `8`**. The clause's wording admits two readings that coincide on
+exactly the three agreeing cells, and the two scans reach different conductors. Filed as
+`Q.the_corner_diagonal_clause` and added to `open_contradictions`: **reconciliation, not
+retraction**, and it matters because the diagonal is where the deepest corner values live.
+
+`--lint`: 0 problems. `{claims 372→375, formulas 598→603, questions 21→22, closed 64→65}`.
+
+## Batch 76 — the parity rule dated to its earliest form, and the margin is the front
+
+**Span** `7bb63e0d` → `e9285202` (8 commits, 7 substantive notes).
+Cursor `08ca7623` → `7bb63e0d`; 56/60 processed, 4 remaining.
+
+**The dating, which is what the backwards walk exists for.** `M.assignment_lemma` (`90935ebd`):
+*`v(det M) = m` if the minimum-cost multiplicity `μ` is **odd**, and `> m` if **even**.* The note
+calls it *"the campaign's entire mechanism restated with no ring in it: every case ever proved is
+`μ = 1`; every open case is `μ` even."* That is the **earliest in-run statement of the parity
+rule** — and the singles parity (batch 73), the merge rule (batch 71) and the **proved** parity
+dichotomy (batch 70) are the same fact in three later coordinate systems, **none citing another**.
+Read backwards, the proof arrived first and its earliest form last, which is how the four sightings
+were seen to be one. Linked `kin`, with the date recorded.
+
+**Two no-gos on the campaign's own tools, both proved.** `M.checkerboard_multiplicity`: the
+optimum's multiplicity is `⌈n/2⌉!⌊n/2⌋!`, **odd iff `n ≤ 2`**, so the assignment bound is tight
+**iff `q ≤ 1`** — and *the wall does not appear*, since for general `a` the cost matrix is `2^a`
+times the same ruler matrix and assignment is scale-invariant. `M.rank2_theorem`: the mod-`𝔭`
+shadow of any interior window is the checkerboard, of rank **exactly `min(2,n)`** — so the shortest
+LFSR over `F_2` has length `2` *always*, Reeds–Sloane's first level is not weak but **constant**,
+and all of `(TOE)`'s content lives strictly above the residue field.
+
+**The correction that reprices the programme.** `7bb63e0d` corrects the run's own Finding 1: the
+2026-09-08 audit was right that `THE_PROOF` and `THE_COMPLETE_CHAIN` are scoped to cyclotomic
+lines, but **the O026 lane had already moved to general pencils at §123** and carries the
+census-bearing free-row pencils to one field statement at conductor `256`. So the general line
+**is** owned. What is exposed instead is quantitative and worse:
+
+| round | extremal census | margin |
+|---|---|---|
+| §123 | `1.00·C(128,62) = 2^{124.08}` | `+2.78` bits |
+| §146 | `1.25·C` | `+2.45` |
+| §§162–164 | `1.35·C` | `+2.34` |
+| *conditional* | `2.29·C` | `+1.58` |
+| **false at** | `6.84·C = 2^{126.857}` | `0` |
+
+**The binding risk is not that safety at `8193` is unprovable — it is that it may be FALSE**, and
+§115 already moved the answer point once, from `4097` to `8193`. Banked with its trajectory.
+
+**A second contradiction, recorded not resolved.** The corpus holds
+`K.coding.the_answer_point_has_3_8_bits_of_margin_not_33`; this reproduction gives **2.78** at the
+same §123 and says it matches the scoreboard to rounding. They may be measuring different menu
+rungs. `Q.which_margin_holds_at_the_answer_point`, and into `open_contradictions` — the gap
+between the two figures is **larger than everything three rounds of family-finding consumed**.
+
+Also `M.half_circle_partial_sum_law`: `D = 0, 1, 2^{e+2}−5` by `e = v₂((j+1)/2)` alone, exact at
+`h = 8…128` and **independent of `h`** — the `b = 2` ground law is its `e = 1` line, and the
+statement mentions neither wall, section, corner nor conductor.
+
+`--lint`: 0 problems. `{claims 375→377, formulas 603→608, questions 22→23}`.
+
+## Batch 77 — the mod-4 law, and the corpus surfacing its own engine
+
+**Span** `88a3b01d` → `db706085` (4 commits, 4 substantive notes).
+Cursor `7bb63e0d` → `88a3b01d`; **60/60 processed, 0 remaining. The gap is closed.**
+
+**The run's foundation, met last.** `M.mod4_law` (§126): for every `h`, every wall, every section
+and every layer, `v(e_j(T)) = 0` for `j` even, `= 2^a` for `j ≡ 1 (mod 4)`, `> 2^a` for
+`j ≡ 3 (mod 4)`. One formula, three residues — **no corner branch, no `d`-cases, no census over
+the `2^{h−2}` sections**. Three quarters of every wall's layers get an explicit finite valuation
+with the uniform ceiling `2^a ≤ h/2`.
+
+**And the corpus is cited as its cause.** The engine is ORCH's **Theorem 41**, banked
+2026-08-30 and *"cited by no NS or O026 section until now; the corpus sweep that closed gap
+backfill 3 is what surfaced it."* Its three hypotheses are the wall-pair shape **verbatim**. The
+content is *the parity of a count of Galois conjugates*: odd power sums are one Galois orbit at
+`v(e_1)`, even ones sit in the index-2 subring and are deeper, so Newton's `(j+1)/2` surviving
+terms decide — and `(j+1)/2` is odd exactly when `j ≡ 1 (mod 4)`. Banked as
+`K.method.the_corpus_sweep_surfaced_the_engine`: the systematisation produced a **result**, not
+just a retrieval.
+
+`M.v_e1_is_two_to_the_a` closes the corner column `d = h/2`, `j ≡ 1 (mod 4)` — **the first corner
+closure in the campaign from a parametric statement rather than a scan** — precisely because both
+existing routes are silent there: §120(c)(ii) excludes it by hypothesis and §125(d)'s isosceles
+law has an empty exterior at `b = 1, d = h/2`. And `safety(3)` is **not** an instance: `3 ≡ 3
+(mod 4)` puts it in the open row.
+
+`M.fold_descent_is_tight` closes a probe **negative**: NS1002 §27(b)'s certified period is
+attained at every gap length over all `2^n` subsets at `n = 8, 16`, so the descent concedes
+nothing and T1's off-by-one is specific to §120's energy identity, not a habit.
+
+---
+
+### Gap backfill 4, closed — batches 70–77, 60 commits
+
+`{claims 355, formulas 553, objects 44, closed 58, questions 20}` → `{claims 379, formulas 611,
+objects 44, closed 65, questions 23}`. **0 problems at every one of the 8 batch bounds.**
+
+**What the backwards order bought**, with the node that records each:
+
+1. `M.tie_free_coordinates` — banked **PROVED, LIVE** on 2026-09-08 as *"with NO ties"*. Its own
+   `holds_when` confines the argument to `i ∈ [0,h)`; the tie sits at `i = 10`, `i' = 42 = 10+h`.
+   **Superseded** by `M.parity_dichotomy`. Forwards, the run would have re-banked it as `(U)` and
+   the three-day-old node would still be live.
+2. `M.assignment_lemma` — the parity rule's earliest in-run form, *"every case ever proved is
+   `μ = 1`; every open case is `μ` even"*. With the singles parity, the merge rule and the proved
+   dichotomy: **one fact in four coordinate systems, none citing another.** Read backwards, the
+   proof came first and its origin last, which is how they were seen to be one.
+3. `K.method.the_search_under_reported_and_delayed_the_refutation` — the `(K1⁺⁺)` flag was raised
+   two commits *before* the refutation and could not conclude, because a hill climb returned `148`
+   **below that cell's own ground of `154`**.
+4. `K.coding.the_live_risk_is_that_safety_at_8193_may_be_false` — the correction that the general
+   line **is** owned, read before the audit it corrects; what is exposed is the margin, running
+   `2.78 → 2.45 → 2.34` bits.
+5. `K.coding.crystalline_binding_is_an_efficiency_question` — binding at the ramified place
+   already holds unconditionally at `≈3log₂h` digits, so the two-digit residue is efficiency, not
+   security.
+
+**Seven closures**, each with a witness or a proof: `(U)`/tie-freeness, `v ≤ i_0`, the Lloyd-style
+deduction, the `(K1⁺⁺)` ceiling, the two-parameter corner-max law, bounded flip weight, and
+**`(TOE)` itself** — a named campaign hypothesis, refuted by proof with `13/13` exhibited
+counterexamples.
+
+**Two contradictions recorded, not resolved** — the corner diagonal clause and the answer-point
+margin — both with the question that would settle them and both in `open_contradictions`.
+
+**And one row the other way.** `K.method.the_corpus_sweep_surfaced_the_engine`: gap backfill 3
+put a two-week-old theorem in front of the lane that needed it, and it closed three quarters of
+every wall. That is the first time the systematisation is cited, at source, as the cause of a
+mathematical result.
+
+`STATE.json` → `mode: incremental`, watermark `a1d49811`.
+
+---
+
+## Batch 78 — L_32 answers the plan's own question, and the register is why there is nothing to sample
+
+*Incremental, from `00ab2219` on `claude/prize-autonomous-20260911`. Two harnesses, both PASS;
+`lint_ledger --anchors` clean at 0 problems.*
+
+**The question the corpus was holding is answered, and the answer is negative.**
+`Q.orbit_count_of_L_32` asked for the affine orbit count of the locus `L_h = {V ⊆ ℤ/h : e_3(V) = 0}`,
+and quoted the plan calling it *"the single most informative number in this whole plan"*, with its
+own criterion attached: small and wall-pair-or-decimation `⟹` the induction closes `(2D)`; growing
+`⟹` `(2D)` has no parametric proof. Measured: **`|L_32| = 656` in 16 affine orbits, eleven of them
+neither a wall pair nor a decimation of `L_16`**, and the orbit count **grows** — `1, 4, 16` at
+`h = 8, 16, 32`. Both halves fail. `K.crystalline.the_locus_generation_conjecture_is_false_at_32`
+is filed REFUTED with `killed_by 00ab2219`; the question is closed against it; `M.locus_L_h` now
+carries the `h = 32` row and `M.two_digit_binding_2D` now says **census, not theorem**.
+
+**What the negative does not cost.** `(2D)` itself passes all sixteen orbit checks, so it is *true*
+at `h = 32` — by sixteen checks instead of `2^{32}` folds. And it was only ever the **efficient**
+form: `K.coding.crystalline_binding_is_an_efficiency_question`, banked in batch 74, already priced
+this residue at efficiency rather than security, because the `3log₂h`-digit binding is proved and
+`ℤ`-safety(3) is proved. Batch 74's repricing is what makes this refutation cheap, and it was banked
+four commits before the refutation landed. That is the second time the corpus's own earlier row
+determined how to read a later result.
+
+**Two new nodes on the other lane, and the second is the one with reach.**
+`M.fold_is_a_polynomial_identity` — `2f'(X²) = f(X)+f(−X)` and `2Xg'(X²) = f(X)−f(−X)` hold as
+identities of polynomials of degree `< n`, so one whole *level* of the crystalline tree is **one**
+identity. It compresses the fold to `2` field elements per level (`≈1.3` KB over 21 levels at
+`2^{-230.6}`) and **does not compress the binding**
+(`K.crystalline.the_identity_compresses_the_fold_not_the_binding`): that route is FRI, which
+`CRYSTALLINE.md` already names as *"a randomized shadow of Crystalline's canonical fold"*.
+
+`M.efg_conservation` — `e f g = φ(n)` in `ℚ(ζ_n)`, with `e = v(2)` the register (**the octave**) and
+`g` the number of places above `2` (**the sampling space**). Verified on twelve conductors spanning
+totally-ramified, split and unramified. The consequence,
+`K.crystalline.total_ramification_removes_the_sampling_space`: spending the whole degree on
+ramification — which is exactly what creates the octave — forces `g = 1`, one place, nothing to
+sample. **The register and the sampling space are the same index.** At the prize instance the smooth
+domain `μ_{2^{20}}` fixes `n = 2^{20}`, so `g = 1` is forced by the problem statement, not chosen.
+This is the first mechanism the corpus holds for *why* crystalline needs outside randomness, as
+opposed to the observation that it does. The step records its own hypothesis honestly: it assumes a
+Schwartz–Zippel-shaped argument, and a coin-free argument that does not sample places is not ruled
+out by it.
+
+**Two links `C.total_ramification` had been waiting for.** The concept was registered and used, but
+until now nothing in the ledger connected it to the protocol question. `M.efg_conservation` is that
+connection, and it makes `O.one_octave` and `O.crystal` one statement rather than two.
+
+`STATE.json` → `mode: incremental`, watermark `00ab2219`.
+
+---
+
+## Batch 79 — the digit path is Merkle-shaped and not Merkle-strong
+
+*Incremental, from `92e1911c`. One harness, PASS (M1–M5); `lint_ledger --anchors` clean.*
+
+**The question was whether the opening path could be paid in digits instead of hashes.** The shape
+already matched — `ns1003cv_crystalline_path.py` walks the **antipodal** index `c + m/2` at every
+level, one sibling per depth, fold up, compare at the root — so what was missing was the price and
+the guarantee. Both are now measured, and the second one is the finding.
+
+**`M.digit_path_staircase`.** Each unit division consumes exactly **one binary digit** per
+coefficient — `h` digits of `𝔭`-adic precision, which is `v(2) = h` in the other unit — so a sibling
+at level `ℓ` is only used to `D − ℓ` digits, and `D = k+1` is exactly enough. Tight in both
+directions at `h = 8, 16`: verifies at `k+1`, fails at `k`. The cost is therefore **triangular**,
+`h·k(2D−k+1)/2`, against Merkle's **linear** `256k` — `14.4` MB against `640` B at the prize
+instance. Precision is a shared budget every level draws down; a hash is minted fresh. That is the
+whole gap, and the `h` out front is `φ(n)`.
+
+**`K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling`.** A Merkle path
+*authenticates* its sibling; a digit path authenticates only the *arithmetic*, and the arithmetic is
+blind to a **compensating** tamper: `(a+δ) + (b−δ) = a+b`, so perturbing the leaf by `δ` and the
+level-`0` sibling by `−δ` passes every unit division and matches the root. Measured `0/20` at every
+2-adic height, `δ` odd included, against two controls — the honest path verifies, and the same `δ`
+on the leaf **alone** is caught `20/20` at level `ht(δ)` exactly. So `ns1003cv`'s binding is right
+**exactly as written** — *one leaf against a fixed tree* — and does not survive an adversary who
+also supplies the path. The step records that sharpening as its own hypothesis rather than
+presenting it as a refutation.
+
+**Fenced in place, nothing deleted.** `CRYSTALLINE.md` §2(3) — *"Binding without a hash
+assumption"* — now carries a dated `[FENCE]` saying what it covers (the record, where it holds) and
+what it does not (the opening path as a drop-in Merkle replacement). `ns1003cv`'s own docstring
+carries the same fence. Neither claim is removed and neither is overstated any more.
+
+**The mechanism, and it is the third sighting.** The fold is **`ℤ`-linear**, and a linear map cannot
+authenticate its own inputs — linearity is exactly what makes the compensating pair invisible and
+exactly what makes the fold exact and section-free. So the trilemma appears a third time, now at the
+path: `g = 1` (batch 78) says there is no randomness inside the 2-adic structure; the counting bound
+says there is no short information-theoretic coin-free commitment; the compensating pair says the
+path cannot pin its own sibling. `K.crystalline.total_ramification_removes_the_sampling_space` now
+carries **two attestations**, the second from this harness, and they are genuinely independent —
+one is a place count, the other a linear-algebra blindness.
+
+**`M.two_antipodal_merge_costs`, and it is also a naming guard.** The **lift** pair `(x, −x)`, what
+the tree merges, costs the full octave `v_𝔭 = h`; the **class** pair `(c, c+h/2)` — the spin
+`ζ^{h/2}` — costs `h/2`. Exact and `c`-independent at `h = 8, 16, 32`. A tower on the cheaper pair
+halves the staircase **constant** and leaves its quadratic **shape**. The corpus now holds the two
+"antipodals" as two priced objects rather than two readings of one word.
+
+`STATE.json` → `mode: incremental`, watermark `92e1911c`.
+
+---
+
+## Batch 80 — the object exists and is one line; the short proof does not, and it is a pigeonhole
+
+*Incremental, from `7abdeed2`. One harness, PASS (P1, P2); `lint_ledger --anchors` clean.*
+
+**`M.orbit_sum_to_the_root` — the thing the question was reaching for.** Iterating the merge `k`
+times collapses the whole tower into a single orbit sum over the `2^k`-th roots of unity,
+`f_k(X^{2^k}) = 2^{-k}Σ_{j<2^k} f_0(ω^j X)`. Every antipodal pair at every depth is in it at once —
+level `1` is `\{±1\}`, level `2` adds `\{±i\}`, level `ℓ` adds the `2^ℓ`-th roots. On coefficients
+it is the `2^k`-decimation; in Galois terms the trace to the fixed field of `μ_{2^k}` over the
+degree. Verified exactly in `ℤ[ζ_{2^k}]` at `k = 2…5`, with the orbit sum built term by term in the
+ring rather than asserted by the character-sum collapse. **The tree is not a second construction:
+it is this sum computed in `k` rounds instead of one.**
+
+**And the same identity says why it is not a short proof.** Evaluating it at one point needs all
+`2^k` orbit values. The tree trades those for `k` siblings that are `2^ℓ`-fold aggregates — the work
+is conserved, and the question turns into the one the identity cannot answer: *did the prover
+compute the aggregates honestly?* That is the same sentence batch 79 arrived at from the
+compensating tamper, reached here from the opposite side.
+
+**`K.crystalline.the_hash_buys_the_kernel_of_a_linear_map` — batch 79's tamper, counted.** The
+level-`0`-to-root fold is `ℤ`-linear of **rank 1**, so its kernel has dimension `n−1` and every word
+with the right root passes; measured at `n = 8, 16, 32` with the per-level ranks `n/2^ℓ` as a
+control. A path check is one equation in `k+1` node slots, so it pins `1` of `k+1` where Merkle pins
+`k+1` of `k+1`. **The hash buys exactly the `k` dimensions the linear map cannot see, and it has to
+be non-linear, because what must be pinned IS the kernel of a linear map.** That is the third
+independent statement of the same obstruction, and the first one that gives it a dimension count.
+
+**`K.complexity.succinct_and_statistically_binding_is_a_pigeonhole` — the search is closed.** A
+commitment of `c` bits binding `m > c` bits has a collision, so binding must be computational. Every
+short scheme differs only in the assumption: KZG `48` B (pairing + setup), Pedersen/IPA `≈1.9` KB
+(discrete log), lattice/SIS tens of KB, Merkle+FRI `40`–`200` KB (hash). The first three are not
+post-quantum; the prize setting is a STARK setting. The digit path is the one row that assumes
+nothing, and it is `14.4` MB **and** cannot pin its own sibling. Pedersen and KZG are not a way
+around the counting bound — they pay it in assumption instead of bytes. The step records its own
+hypothesis: this is the information-theoretic regime only, and against a bounded adversary the
+conclusion inverts entirely.
+
+**Filed honestly.** P1 and P2 are measurements and carry evidence records with nulls and scales; the
+pigeonhole and the scheme table are an argument and literature respectively, and the harness prints
+them under a heading that says so rather than under a PASS line.
+
+`STATE.json` → `mode: incremental`, watermark `7abdeed2`.
+
+---
+
+## Batch 81 — the tower's subrings, and the ledger failing in the only way it can
+
+*Incremental, from `7714732b`. One harness, PASS; `lint_ledger --anchors` clean. **Deliberately
+lean**: a long design session produced sixteen candidate findings and only the verified core is
+banked here. The hypotheses that died on the way — a dead prefix of one octave, nested leaf
+quotients, an uncapped `2^ℓ` valuation rule, a witness chain that would rescue a coarse certificate
+— are not recorded, because each was refuted by its own test within the same session and none was
+ever load-bearing. The protocol engineering (lattice commitments, Solidity, gas) is also left out:
+it is not this campaign's object.*
+
+**Three formulas.** `M.subring_confinement` — the level-`ℓ` node lies in `ℤ[ζ_{2h/2^ℓ}]`, dimension
+`h/2^ℓ`, values and witnesses alike; packing to those coordinates is lossless, so a path's witnesses
+are geometric and sum to exactly `h`, making an opening **one node's worth of integers independent
+of depth**. `M.leaf_is_a_quotient` — the leaf at `v₂(c)=a` reveals exactly `P mod Φ_{2h/2^a}`, and at
+`a=0` the index map is a **signed permutation**, so one odd leaf is the whole message and the entire
+tree, every node and every witness, is recomputed from it. `M.valuation_quantization` —
+`v_𝔭(\text{level }ℓ) ∈ \min(2^ℓ,h)ℤ`, zero violations in `5\,525` nodes; the uncapped form is false
+at the root and was corrected before banking.
+
+**Three claims.** `K.crystalline.the_lift_is_forced` — the only subring containing `ζ_{2h}` is the
+whole ring, so the factor `h` is `e` and is not an encoding choice; `φ(n)`'s fourth appearance.
+`K.crystalline.the_two_primes_are_opposite` — `(e,f,g) = (h,1,1)` at `2` and `(1,1,h)` at the
+BLS12-381 scalar prime, computed from the actual prime; every random-point argument lives at `r` and
+none can live at `2`, and `f = 1` is why every leaf is one bit whose digit `0` is *global*.
+`K.padic.cancellation_is_generic_not_exceptional` — the ultrametric minimum is attained in **`3.7\%`**
+of merges and cancels in `96.3\%`, which puts a rate on the chain's already-`[X]` domination reading
+and says a min-plus predictor is the wrong default for this tower.
+
+**And one method row, which is the uncomfortable one.**
+`K.method.a_proved_node_was_rederived_three_times`. `M.anf_is_the_transform` is filed **PROVED** and
+says the Hadamard butterfly is rank `1` and singular mod `2`, naming the Möbius butterfly as its
+replacement — which is exactly the rank-1 obstruction the design session re-derived three separate
+times from measurement, each time as if new, and found only when the ledger was finally queried. The
+corpus exists to stop this and here it failed in the only way it can: the node was correct, indexed
+and simply unread. The cost was three re-derivations plus one overreaching generalisation from
+them — *"a linear map cannot authenticate its own inputs"* — now retracted in place both in
+`THE_OCTAVE_CHAIN.md` Finding 30(d) and in
+`K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling`, since Ajtai's hash is linear and
+binding on short inputs with a random matrix. The claim about *this* fold stands; the general clause
+is withdrawn.
+
+`STATE.json` → `mode: incremental`, watermark `7714732b`.
+
+---
+
+## Batch 82 — digital decoding: the fold is its own syndrome, and its blind spot is the kernel
+
+*Incremental, from `dafe5d9d`. One harness, PASS; `lint_ledger --anchors` clean. Two formulas, one
+claim, one step — the lean bar from batch 81 held.*
+
+**`M.decode_ambiguity_floor`.** The decode branch distinguishes the two children iff the **witness**
+is nonzero, and `f_ℓ` is `P`'s `2^ℓ`-decimation, so once `2^ℓ ≥ \deg P` the level is constant and its
+whole witness row vanishes. The first all-zero witness level is `⌈\log_2 \deg P⌉` **exactly** — at
+`h = 16, 32` over seven degrees including non-powers of two — and the ambiguous merges number
+`2^{k-ℓ^*}-1`. Both the floor and the count are checked, so a lucky floor would not pass. Since
+`\deg P = ρn`, **the rate sets the decode depth**: `\log_2(ρn)` levels clean, `\log_2(1/ρ)` lost at
+the top. At `ρ = 1/2` that is one ambiguous merge of `2^{20}-1` — so the branch is a non-issue at
+the prize instance and the difficulty is entirely elsewhere.
+
+**`M.fold_syndrome`.** An honest word folds with every unit division legal, so a failure *is* an
+error report, and it names the error twice over: **level `= \mathrm{ht}(δ)`** and **index
+`= c \bmod n/2^{\mathrm{ht}+1}`**, both exact at `50/50` in every cell of heights `0`–`4` against
+one, two and three simultaneous errors. A level-`ℓ` merge pools `2^{ℓ+1}` leaves, so precision
+trades against depth by exactly a factor two per height, and the level-`0` pair resolves by the
+**sign** of the witness deviation, `300/300`. No Berlekamp, no syndrome polynomial, no key
+equation — the parity tests the verifier already runs are the syndrome.
+
+*(The first pass tested the index against `c \bmod n/2` at every height, which is right only at
+`t = 0`. The corrected predicate is the capped coset and it is exact; the naive one is kept in the
+harness's null so the test discriminates rather than merely agreeing.)*
+
+**`K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel`, and this is the row that matters.** A
+merge fails iff the **sum** of its children is odd, so any pattern with even sum on every coset is
+invisible at every level. Cancelling errors in one pair: `0/300`. Equal: `300/300`. Independent:
+`300/300`. Random patterns at `t = 2,3,4,6`: `300/300` each. So the syndrome handles the generic
+case **completely** and is blind **exactly** on the fold's kernel.
+
+**Third independent sighting of one object.** The compensating tamper reached it from *commitment*
+(Finding 30), `M.anf_is_the_transform`'s rank-1 Hadamard butterfly reached it from *linear algebra*
+and has it `[PROVED]`, and the even-sum error pattern now reaches it from *decoding*. Three lanes,
+one kernel. And it states the division of labour cleanly: **the syndrome is the generic case, and
+`(K1)` is the statement about the kernel** — which is why digital decoding needs the theorem and
+not the parity test.
+
+**Fence.** Error localisation under sparsity, in the lift, at `h = 16, 32`. Not decoding to a
+radius; `δ^*` is untouched and nothing here bears on `(D)`.
+
+`STATE.json` → `mode: incremental`, watermark `dafe5d9d`.

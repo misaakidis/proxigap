@@ -1555,6 +1555,38 @@
   "status": "PROVED",
   "verified_how": "281, two lines"
  },
+ "K.coding.crystalline_binding_is_an_efficiency_question": {
+  "concepts": [
+   "C.merkle_readout",
+   "C.exposure_tier",
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.complexity",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.safety",
+  "payoff": "Reprices the whole Crystalline residue. A deployment that carries 3 log_2 h digits -- one machine word per coefficient -- is bound TODAY from a proved theorem, so the two-digit work is an optimisation and a failure to prove it costs performance, not soundness. It also separates cleanly from the named-prime count, which is quantitative and belongs to the prize's S2 row rather than to Crystalline.",
+  "provenance": [
+   {
+    "anchor": "**This is therefore an efficiency question, not a security question.** A deployment that carries",
+    "commit": "64565d4c",
+    "date": "2026-09-11",
+    "file": "notes/CRYSTALLINE_SAFETY_PLAN_20260911.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Binding at the ramified place already holds unconditionally: a record carried to about 3 log_2 h digits has a mod-2^k zero that IS an exact zero, and the exact branch is empty by the proved Z-safety(3) theorem. The two-digit statement buys the efficient protocol and rescues nothing, so what is open here is efficiency, not security.",
+  "states": "M.two_digit_binding_2D",
+  "status": "PROVED",
+  "verified_how": "The digit bound is O026 section 81(c), re-verified in L19(f): the coefficients of e_3 are bounded by C(m,3), so carrying k = ceil(log_2(C(m,3)+1)) digits, at most 3 log_2 h, makes a mod-2^k zero exact. Z-safety(3) is proved (O026 section 79). The two-digit statement is [T-enum] at h at most 16, [M] at h = 32, and open above. Harness experiments/ns1003cy_locus.py."
+ },
  "K.coding.cylinder_gravity_taxonomy_dissolved": {
   "concepts": [],
   "domains": [
@@ -6306,6 +6338,48 @@
   "status": "PROVED",
   "verified_how": "[P] R536, both bounds verified"
  },
+ "K.coding.the_live_risk_is_that_safety_at_8193_may_be_false": {
+  "concepts": [
+   "C.census_mass_horizon",
+   "C.entropy_census",
+   "C.invisibility_budget"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics",
+   "D.complexity"
+  ],
+  "evidence": [
+   {
+    "commit": "7bb63e0d",
+    "file": "THE_OCTAVE_CHAIN.md",
+    "kind": "COMPUTATION",
+    "measures": "the extremal census at a* = 8193 after each round of family-finding, as a multiple of C(128,62), against the budget",
+    "null": "the budget eps*|F| = 2^126.857; the census figure is a LOWER bound, so every revision can only shrink the margin and never widen it",
+    "scale": "the prize instance; four rounds (sections 123, 146, 162-164, and the conditional pi-pencil)",
+    "verdict": "margin 2.78, 2.45, 2.34 bits, and 1.58 conditionally; safety at 8193 is false at 6.84 x C(128,62)"
+   }
+  ],
+  "holds_in": [
+   "G.prize"
+  ],
+  "object": "O.safety",
+  "payoff": "Redirects effort. Two days of work went into whether the general line is covered; it is, and the real front is the census count at the answer point, where the margin has run 2.78, 2.45, 2.34 bits as families were found and would go to 1.58 if one more is disjoint. A factor of 6.84 makes safety at 8193 false outright, and section 115 already moved the answer point once, from 4097 to 8193, when the two-term lines were found to pierce.",
+  "provenance": [
+   {
+    "anchor": "not that safety at `8193` is unprovable — it is that safety at `8193` may be false.** There is",
+    "commit": "7bb63e0d",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The general line IS owned -- the O026 lane moved to pencils at section 123 and carries the census-bearing free-row pencils to one field statement at conductor 256 -- so the earlier reading that it was unscoped is corrected. What is exposed instead is quantitative and worse: every round of analysis finds more families, and the binding risk is that safety at 8193 may be FALSE.",
+  "states": "M.answer_point_margin_trajectory",
+  "status": "MEASURED",
+  "verified_how": "Read at source and reproduced independently, matching the scoreboard's arithmetic to rounding. The ownership correction is sourced to O026 section 123 (2026-09-06), which retracts the coordinate-line margin in text and carries free-row pencils through sections 124-125, 136-146 to (IB-prime) at section 145. The margin rows are sourced to sections 123, 146 and 162-164 separately. The conditional row depends on the pi-pencil's disjointness, which is OPEN."
+ },
  "K.coding.the_load_path_shrank": {
   "concepts": [
    "C.absence_taxonomy",
@@ -7950,6 +8024,38 @@
   "status": "DERIV",
   "verified_how": "[P]; and the same Fermat-quotient layer is shown to carry the characteristic-zero rigidity as well"
  },
+ "K.coding.toe_is_false_and_the_s2_row_loses_an_owner": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.sign_coherence",
+   "C.absence_taxonomy"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic",
+   "D.combinatorics"
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.safety",
+  "payoff": "Closes a route the campaign had been carrying since section 77 and says exactly what it cost: NS1002 section 27's quantitative base is false as stated, so the descent's base is unowned by this argument. It also fences the damage -- (K1) is untouched, no banked closed case is contradicted, and the repaired hypothesis is a window condition rather than a parity one. What remains genuinely open is narrower: a failing minor yields a pair (S,H) with a gap, but for a real safety violation H would have to be an actual line's polynomial, and nothing shows that.",
+  "provenance": [
+   {
+    "anchor": "for essentially every parity-unbalanced `U` of size `≥ 65`. So the `S2` row loses one of its two",
+    "commit": "37d9826b",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "(TOE), the general-line coverage of the safety half, is FALSE -- proved, not sampled -- and at the prize's own range the counterexample rectangle is non-empty for essentially every parity-unbalanced pair-free set of size at least 65. The S2 row therefore loses one of its two candidate owners; the survivor is the O026 pencil line, which does not route through (TOE).",
+  "states": "M.parity_imbalance_rectangle",
+  "status": "PROVED",
+  "verified_how": "Proved by the parity-imbalance rectangle, with 13 of 13 exhibited counterexamples at h = 16, 32, 64 producing the lacunary product directly. The fencing is checked: Q = 1 inside the rectangle forces m = h, whose parity split is h/2 : h/2, a contradiction, so (K1) cannot be reached; and every family the campaign closed is parity-balanced, so the 62 704 and 138 128 minor scans at n = 16 are not contradicted. Harness experiments/ns1003cr_toe_refuted.py (3 s), write-up notes/TOE_REFUTED_20260911.md."
+ },
  "K.coding.twelve_mechanisms_and_one_gate": {
   "concepts": [
    "C.the_comma",
@@ -8474,6 +8580,147 @@
   "statement": "[YZ26]'s machinery and the safety half are the same shape and the correspondence tabulates: syndromes to the GRS dual, a bad line's low-weight witness matrix to a gapped locator, rank-reduction to the full-row-rank resultant, and a union bound to an exact census. The 2 x a incidence matrix IS a witness matrix in [YZ26]'s sense.",
   "status": "PROVED",
   "verified_how": "[L] the correspondence built line by line against [YZ26] ss1.2, 3, 4 and 6"
+ },
+ "K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling": {
+  "concepts": [
+   "C.merkle_readout",
+   "C.merkle_collision",
+   "C.butterfly"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "evidence": [
+   {
+    "commit": "92e1911c",
+    "file": "experiments/ns1003du_digitpath.py",
+    "kind": "COMPUTATION",
+    "measures": "detection of a compensating tamper (leaf + delta, sibling - delta) against detection of the same delta applied to the leaf alone, at each 2-adic height",
+    "null": "the leaf-only tamper is the positive control and is caught 20/20 at level ht(delta) exactly, so a null detector would fail the control; an honest-path control also verifies",
+    "scale": "h = 8, n = 16, k = 4; heights 0 through 5, 20 random deltas each, delta odd included",
+    "verdict": "compensating tamper caught 0/20 at every height; leaf-only tamper caught 20/20 at every height"
+   }
+  ],
+  "object": "O.crystal",
+  "payoff": "Fences the binding claim to exactly what it proves. ns1003cv_crystalline_path.py states binding for ONE LEAF AGAINST A FIXED TREE and in that model is exactly right; it does not extend to an adversary who also supplies the path. [X] 2026-09-12: the original wording generalised this to 'a linear map cannot authenticate its own inputs', which is TOO STRONG and is retracted. Ajtai's x -> Ax mod q is linear and collision-resistant on SHORT x with RANDOM A; the two missing ingredients here are randomness and a norm bound, not non-linearity. Measured: the bare fold's kernel is a line (14966/20000 constructible collisions) and adding carries with a rotation gives 0/20000. The claim about THIS fold is unchanged; the general clause is withdrawn.",
+  "provenance": [
+   {
+    "anchor": "    arithmetic cannot see a COMPENSATING tamper: (leaf + delta, sibling - delta) leaves every",
+    "commit": "92e1911c",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003du_digitpath.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The crystalline opening path is Merkle-shaped but not Merkle-strong. Because the fold is a FIXED UNBOUNDED Z-linear map, a compensating tamper -- leaf plus delta with the level-0 sibling minus delta -- leaves every numerator unchanged, so every unit division succeeds and the root matches, at every 2-adic height.",
+  "states": "M.fold_is_a_polynomial_identity",
+  "status": "MEASURED",
+  "verified_how": "Exhaustive over 2-adic heights 0-5 with 20 random ring-element perturbations each, against two controls: the honest path verifies, and the same delta on the leaf alone is caught at level ht(delta). Harness experiments/ns1003du_digitpath.py M5, 0.05 s, PASS. Fenced in place in CRYSTALLINE.md section 2(3) and in ns1003cv_crystalline_path.py's docstring in the same commit."
+ },
+ "K.crystalline.the_hash_buys_the_kernel_of_a_linear_map": {
+  "concepts": [
+   "C.merkle_readout",
+   "C.merkle_collision",
+   "C.butterfly"
+  ],
+  "domains": [
+   "D.coding",
+   "D.lattice"
+  ],
+  "evidence": [
+   {
+    "commit": "7abdeed2",
+    "file": "experiments/ns1003dv_orbit.py",
+    "kind": "COMPUTATION",
+    "measures": "the rank and kernel dimension over Q of the level-0-to-level-l fold matrix, by fraction-free elimination",
+    "null": "the per-level ranks are checked against n/2^l as a control, so a mis-built matrix would fail before the rank-1 root result is read",
+    "scale": "n = 8, 16, 32, at one level and at the full depth",
+    "verdict": "rank n/2^l at every level; rank 1 and kernel n-1 at the root, at every n tested"
+   }
+  ],
+  "object": "O.crystal",
+  "payoff": "Counts the compensating tamper instead of merely exhibiting it, and explains why hashing is structural rather than conventional in a fold-based commitment. It also prices the two designs against each other in the only unit that matters: dimensions pinned per node slot. Any proposal to replace the hash with more arithmetic has to pin a kernel with a map that is blind to it, which is the obstruction in one sentence.",
+  "provenance": [
+   {
+    "anchor": "   the level-0 -> root fold is Z-linear of RANK 1, so its kernel has dimension n-1.",
+    "commit": "7abdeed2",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dv_orbit.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The level-0-to-root fold is Z-linear of rank 1, so its kernel has dimension n-1 and every word with the right root passes. A path check is one equation in the k+1 node slots it touches, pinning 1 of k+1 where a Merkle path pins all k+1. The hash buys exactly the k dimensions the linear map cannot see, and it must be non-linear because what has to be pinned is the kernel of a linear map.",
+  "states": "M.orbit_sum_to_the_root",
+  "status": "MEASURED",
+  "verified_how": "Exact rational rank computation by fraction-free elimination on the explicitly built fold matrix, with the per-level ranks n/2^l as a positive control. Harness experiments/ns1003dv_orbit.py P2, PASS. The 1-of-(k+1) count for the path check is the same statement read on the single equation the verifier checks, and matches the measured compensating tamper of ns1003du M5."
+ },
+ "K.crystalline.the_identity_compresses_the_fold_not_the_binding": {
+  "concepts": [
+   "C.butterfly",
+   "C.merkle_readout",
+   "C.fiat_shamir"
+  ],
+  "domains": [
+   "D.coding",
+   "D.complexity"
+  ],
+  "object": "O.crystal",
+  "payoff": "Stops the 1.3 KB figure from being read as a short unconditional commitment. It is the cost of fold-consistency only. CRYSTALLINE.md already says the FRI commit phase is a randomized shadow of the canonical fold -- the same butterflies, with challenges where crystalline has digits -- so the polynomial route re-derives FRI rather than beating it.",
+  "provenance": [
+   {
+    "anchor": "counting bound.  The identity compresses the FOLD; it does not compress the BINDING.  The tamper",
+    "commit": "00ab2219",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dt_polyfold.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The polynomial identity certifies one whole level of the fold at a single random point, but it says nothing about where the verifier's values f(z) and f(-z) come from. It compresses the fold, not the binding, and obtaining those values still needs a Merkle tree, a polynomial commitment, or the counting bound. That route is FRI, not a new mechanism.",
+  "states": "M.fold_is_a_polynomial_identity",
+  "status": "PROVED",
+  "verified_how": "The tamper test in experiments/ns1003dt_polyfold.py is deliberately run in the honest form -- the values are handed to the checker and only consistency is tested -- which is exactly the scope of what the identity proves. 4000/4000 tampers caught; the claim is about what the check does not cover, and is argued, not measured."
+ },
+ "K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel": {
+  "concepts": [
+   "C.ultrametric",
+   "C.carry_law",
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.padic"
+  ],
+  "evidence": [
+   {
+    "commit": "dafe5d9d",
+    "file": "experiments/ns1003dx_syndrome.py",
+    "kind": "COMPUTATION",
+    "measures": "detection of two errors placed in the SAME antipodal pair under three relations -- independent, cancelling and equal -- and of random error patterns at several weights",
+    "null": "equal and independent pairs are the positive controls and are detected 300/300, so a detector that simply never fired would fail them; the cancelling case is the only one that escapes",
+    "scale": "h = 32, n = 64; 300 trials per relation; random patterns at t = 2, 3, 4, 6 with 300 trials each",
+    "verdict": "cancelling 0/300 detected; equal 300/300; independent 300/300; random patterns 300/300 at every weight"
+   }
+  ],
+  "object": "O.crystal",
+  "payoff": "Says why digital decoding needs (K1) and not the syndrome: the syndrome IS the generic case, and (K1) is the statement about the kernel. It is the third independent sighting of one object -- the compensating tamper of the opening path, the rank-1 Hadamard butterfly of M.anf_is_the_transform, and now the even-sum error pattern -- reached from commitment, from linear algebra and from decoding respectively.",
+  "provenance": [
+   {
+    "anchor": "   level.  Cancelling errors (delta, -delta) in one pair: 0 of 300 detected.  Equal errors",
+    "commit": "dafe5d9d",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dx_syndrome.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A merge fails iff the SUM of its children is odd, so an error pattern with even sum on every coset is invisible at every level. Cancelling errors in one pair are detected 0 of 300 times while equal, independent and random patterns are detected every time. The syndrome handles the generic case completely and is blind exactly on the fold's kernel.",
+  "states": "M.fold_syndrome",
+  "status": "MEASURED",
+  "verified_how": "Measured against two positive controls that a null detector would fail. The blindness is also an identity rather than a statistic -- a cancelling pair leaves every numerator untouched -- so the 0/300 is confirmation of a fact, not an estimate of a rate."
  },
  "K.method.a_commit_said_retracted_while_it_banked": {
   "concepts": [

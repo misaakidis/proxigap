@@ -88,6 +88,49 @@
   },
   "verified_how": "Lean, unconditional (Lean source read: Proxigap/D3Assembly.lean)"
  },
+ "M.answer_point_margin_trajectory": {
+  "area": "census",
+  "evidence": [
+   {
+    "commit": "7bb63e0d",
+    "file": "THE_OCTAVE_CHAIN.md",
+    "kind": "COMPUTATION",
+    "measures": "the extremal census at the answer point, as a multiple of C(128,62), after each round of family-finding",
+    "null": "the budget eps*|F| = 2^126.857 -- the margin is the gap to it, and the measurement is a LOWER bound on the census, so every revision can only shrink the margin",
+    "scale": "the prize instance, conductor 256 in the descent's base; four rounds of analysis",
+    "verdict": "margin 2.78, then 2.45, then 2.34 bits, and 1.58 if the second family is disjoint; safety is false at 6.84.C"
+   }
+  ],
+  "expr": "at a* = 8193, extremal census against the budget eps*|F| = 2^126.857:  section 123  1.00.C(128,62) = 2^124.08  (+2.78 bits);  section 146 quadratic pencils  1.25.C = 2^124.40  (+2.45);  sections 162-164 five-set identity  1.35.C = 2^124.52  (+2.34);  if the pi-pencil's 0.94.C is disjoint  2.29.C = 2^125.28  (+1.58);  SAFETY IS FALSE at 6.84.C",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "The prize instance at the answer point a* = 8193. Each row is a count of census-bearing families found by one round of analysis, so the trajectory is a lower bound that has only moved UP. Reproduced independently against the scoreboard, matching to rounding. The last row is conditional: the disjointness of the pi-pencil's 0.94.C is exactly the open distinctness question.",
+  "kind": "ASYMPTOTIC",
+  "payoff": "Reprices the whole open problem. The binding risk is NOT that safety at 8193 is unprovable -- it is that safety at 8193 may be FALSE, and a factor of 6.84 kills it. There is precedent: section 115 already moved the answer point once, from a* = 4097 to 8193, when the two-term lines were found to pierce. The trajectory 1.00, 1.25, 1.35 with a second family at 0.94 is the live front.",
+  "provenance": [
+   {
+    "anchor": "not that safety at `8193` is unprovable — it is that safety at `8193` may be false.** There is",
+    "commit": "7bb63e0d",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "C(128,62)": {
+    "range": "2^124.082",
+    "role": "the free-row pencil census"
+   },
+   "a*": "O.rung",
+   "crystal": "O.crystal",
+   "eps*": "O.eps_star",
+   "safety": "O.safety"
+  },
+  "verified_how": "Reproduced independently in the note, matching the scoreboard's arithmetic to rounding. Each row is sourced to its own section: 123 for the free-row pencil census, 146 for the quadratic pencils, 162-164 for the five-set identity. Note the earlier banked figure of 3.8 bits at the menu rungs: this trajectory gives 2.78 at section 123, so the two disagree and the discrepancy is filed as a question rather than resolved here."
+ },
  "M.budget": {
   "area": "census",
   "edges": [

@@ -6094,5 +6094,272 @@
   "via": [
    "C.ultrametric_energy"
   ]
+ },
+ {
+  "from": [
+   "M.binomial_form"
+  ],
+  "introduces_hypothesis": "none -- the step uses only that the residue field at the ramified prime is F_2, which holds at every conductor of the family",
+  "provenance": [
+   {
+    "anchor": "**every minimising term is `\\mathfrak p^M` times a unit.** The residue field is `\\mathbb F_2`, so each",
+    "commit": "a1d49811",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.parity_dichotomy",
+  "verified_how": "Two lines in the note: write N_i = 2^{a_i} u_i with u_i odd and p^h = 2.pi with pi a unit, so a minimising term is (-1)^i u_i pi^{-a_i} p^M -- p^M times a unit. Every unit is 1 mod p because the residue field is F_2, so the minimising terms sum to c mod p. Confirmed on 1078 cells by B8 in experiments/ns1003dp_binomial.py.",
+  "via": [
+   "C.total_ramification",
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.krawtchouk_first_moment"
+  ],
+  "introduces_hypothesis": "silently assumes sum_i (-1)^i N_i p^i is a UNIQUE representation of the element -- which is false, since p^h is an associate of 2",
+  "provenance": [
+   {
+    "anchor": "$$\\textbf{(KR)}\\qquad K_j(|F|;m)\\ne 0 \\;\\Longrightarrow\\; e_j(T)\\ne 0 .",
+    "commit": "8363a696",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "standing": "REFUTED",
+  "to": "M.krawtchouk_forces_nonvanishing",
+  "verified_how": "none -- the step is the error, and both endpoints are fine. M.krawtchouk_first_moment is proved exhaustively; the conclusion is a tombstone. Retracted at f65e3125 with KR6 as the witness: 41 of 78 cells at h = 16 have K_j != 0 together with v(e_j) &gt; 0.",
+  "via": [
+   "C.lucas",
+   "C.constant_weight_code"
+  ]
+ },
+ {
+  "from": [
+   "M.lucas_digits_of_zeta",
+   "M.binomial_form"
+  ],
+  "introduces_hypothesis": "some N_i with i &lt; h is odd -- i.e. the cell is BELOW the octave; the step says nothing in the corner",
+  "provenance": [
+   {
+    "anchor": "| **19** | if some `N_i` with `i<h` is **odd** then `v(e_j(T)) = \\min\\{i:N_i\\text{ odd}\\}`, **proved** | terms `i<i_0` have `v\\ge h+i>i_0`; terms `i>i_0` have `v\\ge i>i_0` |",
+    "commit": "f0ee7599",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.suboctave_first_odd_wins",
+  "verified_how": "One line each way in the note: terms with i &lt; i_0 carry a factor 2 so sit at v &gt;= h + i &gt; i_0, terms with i &gt; i_0 sit at v &gt;= i &gt; i_0. Checked at D4 on 268 layers exactly and at B6 for the corner characterisation.",
+  "via": [
+   "C.lucas",
+   "C.carry_law"
+  ]
+ },
+ {
+  "from": [
+   "M.binomial_form"
+  ],
+  "introduces_hypothesis": "none -- specialising the binomial moment to i = 0, where C(sigma(S), 0) = 1 and the exponents drop out entirely",
+  "provenance": [
+   {
+    "anchor": "the **Krawtchouk polynomial** (KR1, exhaustive to `m = 12`). So for any leaf set of size `m`, any",
+    "commit": "8363a696",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.krawtchouk_first_moment",
+  "verified_how": "KR1 checks the resulting identity exhaustively to m = 12 in experiments/ns1003dq_krawtchouk.py.",
+  "via": [
+   "C.constant_weight_code"
+  ]
+ },
+ {
+  "from": [
+   "M.crystalline_parity_split"
+  ],
+  "introduces_hypothesis": "assumes the u = j' term is the minimal one in e_j(T) = sum_u a_u b_{j-u}, i.e. that (D) can be read off the ultrametric minimum rule",
+  "provenance": [
+   {
+    "anchor": "**The minimum is not at `u=j'`.** `A`'s *even* layers are units (`v_h(a_u)=0`, Lucas) and they pair",
+    "commit": "2c54cc73",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "standing": "REFUTED",
+  "to": "M.descent_inequality_D",
+  "verified_how": "none -- the step is the error and (D) itself still stands on 33 868 sections. The minimum is NOT at u = j': A's even layers are units (v_h(a_u) = 0 by Lucas) and they pair with odd w where v(b_w) = h-2, so those terms sit far BELOW the j' term. At h = 64, a = 3, ground section, the minimum is 62 attained at all sixteen even u, the j' term is at 120, and the true value is 98. The depth comes from cancellation among the shallow even-u terms, not from domination. D6 records the j' term as minimal in 0 of 7 cells.",
+  "via": [
+   "C.ultrametric",
+   "C.ultrametric_energy"
+  ]
+ },
+ {
+  "from": [
+   "M.general_ground_is_h_n_of_removed_roots"
+  ],
+  "introduces_hypothesis": "the ground sits under one octave, v(h_j) &lt; h = v(2) -- and nothing about the size of the removal set",
+  "provenance": [
+   {
+    "anchor": "theorem) and `87$-$93\\%` at `|R| = 2,3,4`, with zero violations. T1 is not a statement about wall",
+    "commit": "5fd04e37",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.general_T1",
+  "verified_how": "The fold's no-cancellation argument, applied with the general ground in place of the wall pair's q_j. P7 measures the coverage at |R| = 1, 2, 3, 4 with zero violations, harness experiments/ns1003dm_onepoint.py.",
+  "via": [
+   "C.fold",
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.two_leaf_node_is_one_distance",
+   "M.merge_rule_min_plus_parity"
+  ],
+  "introduces_hypothesis": "the wall pair specifically -- the orphan sum 2^a exists only because the two removals fall in different antipodal pairs, and vanishes at d = h/2",
+  "provenance": [
+   {
+    "anchor": "one term per level (L7, and the `b=1` and `b=2` rows checked against every sampled section). And",
+    "commit": "00af2620",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.T1_constant_is_a_sum_of_level_payments",
+  "verified_how": "L3-L8 in the note: the antipodal merge gives v = h/2 for all four sign choices, the orphan sum gives 2^a for all signs, and the tower step preserves a while dropping k by one. Checked on random trees and on every sampled section at b = 1 and b = 2. Harness experiments/ns1003dl_merge.py.",
+  "via": [
+   "C.ultrametric",
+   "C.merkle_readout"
+  ]
+ },
+ {
+  "from": [
+   "M.efg_conservation"
+  ],
+  "introduces_hypothesis": "That a Schwartz-Zippel style argument needs MORE THAN ONE place to sample from. This is the standard requirement for a random-evaluation soundness argument, but it is an assumption about the shape of the protocol, not a theorem: a coin-free argument that does not sample places is not ruled out by this step.",
+  "provenance": [
+   {
+    "commit": "00ab2219",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dt_polyfold.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "K.crystalline.total_ramification_removes_the_sampling_space",
+  "verified_how": "Substitute m = 1 into e f g = phi(n): f = ord_1(2) = 1 and g = phi(1)/1 = 1, so e = phi(n) and there is a single place above 2. The step is one substitution; the instance-forcing input (n = 2^20, from the smooth domain mu_{2^20}) comes from the prize statement, not from the corpus.",
+  "via": [
+   "C.total_ramification"
+  ]
+ },
+ {
+  "from": [
+   "M.locus_L_h"
+  ],
+  "introduces_hypothesis": "None beyond the completeness of the external Gray-code census. If a member had been missed by the walk, the count 656 and the orbit count 16 could both be wrong; but the eleven NEW orbits exhibited are each verified to lie in L_32 in-harness, so the REFUTATION survives any undercount -- only the census figures would move.",
+  "provenance": [
+   {
+    "commit": "00ab2219",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003ds_locus32.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "K.crystalline.the_locus_generation_conjecture_is_false_at_32",
+  "verified_how": "The step is a classification, not a deduction: each of the 16 orbits of L_32 is tested for membership in the 16 antipodal wall pairs and the 40 decimations 2.L_16, both recomputed inside the harness. 11 orbits match neither. experiments/ns1003ds_locus32.py, 1.3 s, PASS.",
+  "via": [
+   "C.enumeration_is_forced"
+  ]
+ },
+ {
+  "from": [
+   "M.efg_conservation",
+   "M.digit_path_staircase"
+  ],
+  "introduces_hypothesis": "That the adversary supplies the path as well as the leaf. Under the weaker model ns1003cv states -- one leaf tampered against a FIXED tree -- binding is total and this step says nothing against it. The step is a sharpening of the threat model, not a refutation of the earlier result.",
+  "provenance": [
+   {
+    "commit": "92e1911c",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003du_digitpath.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling",
+  "verified_how": "The obstruction is one line of linearity -- (a + delta) + (b - delta) = a + b -- and is measured directly: 0/20 compensating tampers caught at every 2-adic height, against a leaf-only positive control caught 20/20 at level ht(delta) and an honest-path control that verifies. experiments/ns1003du_digitpath.py M5, PASS.",
+  "via": [
+   "C.butterfly",
+   "C.merkle_readout"
+  ]
+ },
+ {
+  "from": [
+   "M.orbit_sum_to_the_root",
+   "M.digit_path_staircase"
+  ],
+  "introduces_hypothesis": "That binding is required against an unbounded adversary. Against a bounded adversary the conclusion inverts entirely -- every scheme in the table is short -- so this step is about the information-theoretic regime only, and says nothing against computationally binding designs.",
+  "provenance": [
+   {
+    "commit": "7abdeed2",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dv_orbit.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "K.complexity.succinct_and_statistically_binding_is_a_pigeonhole",
+  "verified_how": "The orbit sum shows the tower is one object with a fixed information content, and the staircase prices what it costs to transmit that content without an assumption. The pigeonhole then says no encoding can be shorter and still bind statistically. The step is an argument from two measured endpoints, not itself a measurement.",
+  "via": [
+   "C.certify_absence"
+  ]
+ },
+ {
+  "from": [
+   "M.subring_confinement",
+   "M.leaf_is_a_quotient"
+  ],
+  "introduces_hypothesis": "That the representation must keep BOTH the smooth domain mu_2h and 2 non-invertible. Dropping either escapes the conclusion -- a smaller domain shrinks h proportionally, and working over F_r makes 2 a unit -- so this is a statement about the crystalline setting, not about commitments in general.",
+  "provenance": [
+   {
+    "commit": "7714732b",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dw_subring.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "K.crystalline.the_lift_is_forced",
+  "verified_how": "The subring ladder is exhibited by M.subring_confinement and each rung tested for containing zeta_2h; only the top rung does, so the lift cannot be shrunk. The two endpoints are measured and the step is one containment check, run at h = 8, 16, 32.",
+  "via": [
+   "C.total_ramification"
+  ]
+ },
+ {
+  "from": [
+   "M.fold_syndrome",
+   "M.decode_ambiguity_floor"
+  ],
+  "introduces_hypothesis": "That the error model is sparse and in the lift. Against dense errors, or against errors in the deployed F_r picture where 2 is a unit and no parity test exists, neither the syndrome nor its blind set is defined as stated. This is a statement about digital decoding in the 2-adic lift, not about Reed-Solomon decoding to a radius.",
+  "provenance": [
+   {
+    "commit": "dafe5d9d",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dx_syndrome.py"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel",
+  "verified_how": "The syndrome fires on the parity of a coset sum, so its blind set is the even-sum patterns by definition; the step is the observation that this set is the fold's kernel, and it is measured against two positive controls that a dead detector would fail.",
+  "via": [
+   "C.carry_law"
+  ]
  }
 ]

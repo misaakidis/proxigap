@@ -46,6 +46,21 @@ exit theorem exactly where marked.
    binding under ROM assumptions; Crystalline's tree *is* the fold, and binding is the safety
    theorem — information-theoretic at the ramified place once the exit is proved. For
    post-quantum accounting this removes a whole assumption class from the structural layer.
+
+   > **`[FENCE]` 2026-09-12 — what this claim covers, measured.** It is about *the record*, and it
+   > holds there. It does **not** transfer to the *opening path* as a drop-in Merkle replacement.
+   > A Merkle path authenticates its sibling through the hash; the crystalline path authenticates
+   > only the arithmetic, and the arithmetic is blind to a **compensating** tamper — perturbing the
+   > leaf by `δ` and the level-0 sibling by `−δ` leaves every numerator unchanged, so every unit
+   > division succeeds and the root matches. Measured in `experiments/ns1003du_digitpath.py`: it
+   > passes at every 2-adic height, `δ` odd included, while the same `δ` on the leaf **alone** is
+   > caught at level `ht(δ)` exactly. `ns1003cv_crystalline_path.py`'s binding statement is
+   > therefore exactly as it is written — *one leaf against a fixed tree* — and is not binding
+   > against an adversary who also supplies the path. The mechanism is that the fold is `ℤ`-linear,
+   > and a linear map cannot authenticate its own inputs. The sibling has to be pinned from outside
+   > the arithmetic: by a hash (that is Merkle), by the codeword structure of the whole level (that
+   > is the counting bound), or by a random projection of the level (that needs coins). Nothing
+   > here touches the record-level claim above, `ℤ`-safety(3), or the `3log₂h`-digit theorem.
 4. **Canonical transcripts.** The trace is gauge-fixed and unique: proofs are *canonical
    objects* — reproducible bit-for-bit, deduplicatable, cacheable, content-addressable.
    Prover nondeterminism (a practical nuisance in FRI transcripts) disappears at this layer.

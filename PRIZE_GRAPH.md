@@ -109,7 +109,10 @@ PRIZE  (both challenges, two-sided, ε* = 2^{−128})
 │   │   │    gapped locator (§4); fold transfer (§5); pin-or-pay (§6, derived R533);
 │   │   │    slack law/corner/overshoot (§7); gate laws (§8); census base c = log₂3/2 (R532);
 │   │   │    list-follows-MCA (R536: "MCA pays a−1, the list pays a"; DEEP free)
-│   │   ├─ SAFETY(3) over ℤ: e₃(U) ≠ 0 for pair-free U .......... OPEN (O1) — the gate
+│   │   ├─ SAFETY(3) over ℤ: e₃(U) ≠ 0 for pair-free U ........ **CLOSED** (O1) 2026-09-05
+│   │   │    (O026 §79 at 2-powers, §86 at every pᵃ; see the header update and §4. The word
+│   │   │     "OPEN" stood here until 2026-09-11 and misled a reader; the mod-4 form is
+│   │   │     Crystalline's, not the prize's — O026 §81.)
 │   │   │    ├─ two-digit reduction, elementary form, induction/transport ... [T]
 │   │   │    ├─ protocol: completeness/rigidity [T]; binding ⟸ exit
 │   │   │    ├─ the chain: SAFETY_2ADIC.md — twelve mechanisms + ONE GATE

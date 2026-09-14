@@ -381,6 +381,29 @@
   ],
   "settled_by": "the conjunction of Q.keystone and Q.tiv at that one instance. The octave theorem says eps* = 2^-128 over a sub-2^256 field is exactly the ratio making the undecided band ONE OCTAVE wide, so there is exactly one power of two inside it."
  },
+ "Q.orbit_count_of_L_32": {
+  "about": [
+   "M.locus_L_h",
+   "M.two_digit_binding_2D",
+   "O.wall_pair",
+   "O.crystal"
+  ],
+  "asks": "How many affine orbits does the locus L_32 = {V subset Z/32 : e_3(V) = 0 in F_2[y]/(y^32 - 1)} have, and is every orbit an antipodal wall pair or a decimation of a smaller locus? L_8 is exactly one orbit (the wall pair); L_16 is four, containing the wall pair and 2.L_8 plus two orbits not yet identified.",
+  "buys": "It decides whether the two-digit binding statement is a theorem or a census. If the orbit count stays small and every orbit is a wall pair or a decimation, the decimation induction closes (2D) parametrically; if it grows with h, (2D) likely has no parametric proof and stays conductor-by-conductor. The note calls it the single most informative number in the plan.",
+  "killed_by": "00ab2219",
+  "provenance": [
+   {
+    "anchor": "this whole plan is the orbit count of `L_{32}`.* If it stays small and every orbit is a wall pair or",
+    "commit": "64565d4c",
+    "date": "2026-09-11",
+    "file": "notes/CRYSTALLINE_SAFETY_PLAN_20260911.md"
+   }
+  ],
+  "settled_by": "Not by enumerating 2^32. Either solve e_3(V) = 0 as an algebraic system over F_2, or search orbit space directly -- the affine group has order h.phi(h)/2 and e_3 evaluates in O(m) word operations.",
+  "standing": "SUPERSEDED",
+  "superseded_by": "K.crystalline.the_locus_generation_conjecture_is_false_at_32",
+  "why_closed": "ANSWERED 2026-09-12, commit 00ab2219. |L_32| = 656 in 16 affine orbits, and 11 of the 16 are neither an antipodal wall pair nor a decimation of L_16. The question named its own criterion and both halves fail: the orbit count GREW (1, 4, 16 at h = 8, 16, 32, i.e. 4^(k-3)) and the new orbits are the majority. So the generation conjecture is refuted and (2D) is a CENSUS, conductor by conductor, not a theorem. (2D) itself still holds at h = 32, by sixteen orbit checks. Method used: exhaustive Gray-code walk over all 2^32 subsets with an O(1) update of (e_1,e_2,e_3) in C, then re-verified in stdlib Python by experiments/ns1003ds_locus32.py."
+ },
  "Q.phase_word_p2_nonzero": {
   "about": [
    "O.safety",
@@ -484,6 +507,25 @@
   ],
   "what_would_settle_it": "an endgame at |A| >= 5, where both equations of the split are trinomials. The mass bound generalises (|T| <= C(j) with C(j) independent of h, empirically about 8, 24, 45, 80 at j = 3,4,5,6); for j = 4 the ground left is (4,4) at mass 8 -- nothing at h = 16 by exhaustive search -- and masses 10, 11, 16 up to C(4)"
  },
+ "Q.the_corner_diagonal_clause": {
+  "about": [
+   "M.corner_valuation_splits_into_three",
+   "K.padic.corner_constants_are_one_universal_profile",
+   "O.wall_pair",
+   "M.corner_max_middle_layer_law"
+  ],
+  "asks": "Which reading of section 114's diagonal clause is right, and does the diagonal law survive? L14's table agrees with the off-diagonal law h + 2^b + 2^min(a,b) - 6 on all 21 cells in its regime but disagrees with the diagonal clause \"one 2^a - 2 deeper\" on 5 of 8 cells: (k,a,b) = (4,3,3) measured 24 vs 32, (5,3,3) 40 vs 48, (5,4,4) 64 vs 72, (6,5,5) 154 vs 152, (7,6,6) 314 vs 312. Four of the five are a = b = k-1, the edge of the family.",
+  "buys": "The diagonal is where the deepest corner values live, so it is where any bound on the corner maximum is decided. Until it is settled, the diagonal cells of the residual corner rest on two incompatible numbers.",
+  "provenance": [
+   {
+    "anchor": "Four of the five are `a = b = k−1`, the edge of the family. This is flagged for **reconciliation,",
+    "commit": "99035831",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "settled_by": "Fix the reading first -- \"one 2^a - 2 deeper\" is ambiguous between relative to the off-diagonal formula at (a,a) and relative to the neighbouring cell (a+1,a), and the two readings coincide on exactly the three cells that AGREE. Then re-run the diagonal at h = 256 and 512: the L14 scan reaches h = 128 while section 114 reports testing to conductor 512, so the disagreement may be a range effect."
+ },
  "Q.tiv": {
   "about": [
    "O.TIV"
@@ -581,5 +623,24 @@
   ],
   "what_would_settle_it": "read the round that stated the bracket and identify what the 'modulo' was; then grep the chain for other nodes carrying it",
   "why_it_matters": "a floor that the exact answer violates is either a wrong proof or an undischarged hypothesis, and the corpus cannot tell which from the documents it has. Anything else resting on the same hypothesis is currently unaudited"
+ },
+ "Q.which_margin_holds_at_the_answer_point": {
+  "about": [
+   "M.answer_point_margin_trajectory",
+   "K.coding.the_answer_point_has_3_8_bits_of_margin_not_33",
+   "O.safety",
+   "O.rung"
+  ],
+  "asks": "Is the margin at the answer point a* = 8193 equal to 3.8 bits or to 2.78 bits before the later families, and what accounts for the difference? The banked claim gives 3.8 bits from the counts 2^254, 2^195 and 2^124.2 at the menu rungs; the 2026-09-11 reproduction gives 1.00 x C(128,62) = 2^124.08 against 2^126.857, i.e. 2.78 bits, at section 123 and says it matches the scoreboard to rounding.",
+  "buys": "The margin is the number that decides whether the answer point survives. A bit and a half of discrepancy is a third of the remaining slack, and the trajectory 2.78 to 2.34 means the difference between the two figures is larger than everything the last three rounds of family-finding consumed.",
+  "provenance": [
+   {
+    "anchor": "Reproduced independently; my arithmetic matches the scoreboard's to rounding. **The binding risk is",
+    "commit": "7bb63e0d",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "settled_by": "Recompute the extremal census and the budget at a* = 8193 from the scoreboard's own figures, stating which rung each count belongs to. The two statements may be measuring different rungs of the menu rather than disagreeing; if so, say which rung binds. If they disagree at the same rung, the later reproduction wins and the 3.8 figure is superseded."
  }
 }

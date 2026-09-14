@@ -1,4 +1,63 @@
 {
+ "K.crystalline.the_lift_is_forced": {
+  "concepts": [
+   "C.total_ramification",
+   "C.ramification_breaks"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "object": "O.crystal",
+  "payoff": "Terminates the search for a cheaper crystalline representation. Every cost in the tower carries a factor h -- the node dimension, the digit path's constant, the opening size -- and this says that factor is phi(n) and is forced by the instance. It is phi(n)'s fourth appearance, after the register v(2) = h, the sampling space g = 1, and the node dimension.",
+  "provenance": [
+   {
+    "anchor": "   ring, so Z_2[mu_2h] has degree phi(2h) = h over Z_2 -- totally ramified.  The factor h",
+    "commit": "7714732b",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dw_subring.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The only subring of Z[zeta_2h] containing zeta_2h is the whole ring, so Z_2[mu_2h] has degree phi(2h) = h over Z_2 and is totally ramified. The factor h in every crystalline cost is e, the ramification index: it is not an encoding choice and cannot be reduced while keeping both the smooth domain and the non-invertibility of 2.",
+  "states": "M.efg_conservation",
+  "status": "PROVED",
+  "verified_how": "The subring ladder Z[zeta_{2h/2^a}] is spanned by indices divisible by 2^a, and zeta_2h has support {1}, so only a = 0 contains it -- checked at h = 8, 16, 32 for a = 0..3 in the harness, and the conclusion is standard algebraic number theory. Harness experiments/ns1003dw_subring.py part D, PASS."
+ },
+ "K.crystalline.total_ramification_removes_the_sampling_space": {
+  "concepts": [
+   "C.total_ramification",
+   "C.fiat_shamir",
+   "C.ramification_breaks"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "object": "O.crystal",
+  "payoff": "Turns the short / information-theoretic / no-coins trilemma from an observation into a mechanism. Randomness has to enter from outside the 2-adic structure: from F_r, which is FRI and assumption-based, or from external coins into the Z-linear projection. A coin-free short information-theoretic commitment on a smooth 2-power domain is impossible for this reason, not merely unfound.",
+  "provenance": [
+   {
+    "anchor": "so `n = 2^{20}`, `m = 1`, `e = 524288`, `f = g = 1`. `g = 1` is **forced by the problem statement**.",
+    "commit": "00ab2219",
+    "date": "2026-09-12",
+    "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "        g = 1                  -- no randomness inside the 2-adic structure   (ns1003dt)",
+    "commit": "92e1911c",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003du_digitpath.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Crystalline cannot supply its own randomness. Because e f g = phi(n), spending the whole degree on ramification -- which is exactly what creates the octave v(2) = h -- forces g = 1: one place above 2, nothing to sample. The register and the sampling space are the same index, and at the prize instance mu_{2^20} fixes n = 2^20, so g = 1 is forced by the problem statement.",
+  "states": "M.efg_conservation",
+  "status": "PROVED",
+  "verified_how": "Follows from M.efg_conservation, which is standard and is checked numerically on twelve conductors in experiments/ns1003dt_polyfold.py (0.3 s, PASS). The instance-forcing step is the prize statement itself: the smooth domain is mu_{2^20} in F_r, so n = 2^20 and the odd part is trivial."
+ },
  "K.method.a_unique_minimum_is_the_engine_of_every_proved_case": {
   "concepts": [
    "C.ultrametric",
@@ -76,6 +135,193 @@
   "status": "DERIV",
   "verified_how": "A reading, not a theorem. Supported by the four refuted corner models of the same section, whose common feature is that each tries to compute the corner depth from a metric or parity statistic; and by section 120(e)'s F_257 counterexample, which shows the unramified face where 2 is invertible is one-directional."
  },
+ "K.method.one_cell_carries_two_different_refutations": {
+  "concepts": [
+   "C.falsifier_run",
+   "C.ultrametric",
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "evidence": [
+   {
+    "commit": "32e7c5a7",
+    "file": "experiments/ns1003dr_newton.py",
+    "kind": "COMPUTATION",
+    "measures": "ties in the minimum of h.v_2(N_i)+i, searched for as Newton-polygon edges of slope -1/h",
+    "null": "the earlier sample -- 460 polygons at h = 8, 16 and 1146 cells overall -- which found zero ties; the retraction is the first search that went to h = 32",
+    "scale": "h = 32, d = 16, j = 7, a section with |F| = 13",
+    "verdict": "NP7 exhibits the tie: minimisers (10,1) and (42,0) both give 42 while the true valuation is 49"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Names the cheapest falsifier the campaign has. Two proposed corner laws, a day apart and in different coordinate systems, died at the same (h,d,j) -- so a candidate law can be killed in seconds rather than by a scan, and a law that survives there has cleared the only cell known to have broken anything.",
+  "provenance": [
+   {
+    "anchor": "strength of zero ties in a sample. **The sample was too narrow and `(U)` is false.** NP7 exhibits a",
+    "commit": "32e7c5a7",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "One cell carries both refutations: h = 32, d = 16, j = 7 has sections at v = 49, which on 2026-09-10 broke the corner-depth recursion (49 exceeds V = 48 and is odd, which the recursion cannot produce) and on 2026-09-11 broke the tie-freeness reading with a Newton edge of slope -1/h. A proposed corner law should be tested there first.",
+  "states": "M.newton_polygon_of_the_slice_polynomial",
+  "status": "MEASURED",
+  "verified_how": "Recorded, not re-run. M.corner_depth_recursion_refuted's witness is asserted in experiments/ns1003cm_tower.py at that cell with v = 49 against V = 48; NP7 in experiments/ns1003dr_newton.py exhibits a section of the same cell with v = 49 against a minimum of 42, minimisers (10,1) and (42,0). Whether the two witnesses are the SAME section is not established by either source."
+ },
+ "K.method.the_search_under_reported_and_delayed_the_refutation": {
+  "concepts": [
+   "C.falsifier_run",
+   "C.retraction_ledger",
+   "C.enumeration_is_forced"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic",
+   "D.complexity"
+  ],
+  "evidence": [
+   {
+    "commit": "3e349af6",
+    "file": "experiments/ns1003dh_moments.py",
+    "kind": "COMPUTATION",
+    "measures": "the maximum over sections at h = 64, d = 32, j = 31, by hill climbing over the 52-dimensional S1' kernel versus by direct evaluation of single flips",
+    "null": "the cell's own GROUND, 154, which any correct maximum must meet or exceed -- the hill climb returned 148, below it, and that is the tell",
+    "scale": "one cell; the single flips {1},{2},{4},{8},{16},{24},{40},{56} evaluated exactly",
+    "verdict": "hill climb 148 (withdrawn); single flip {8} gives 160, confirmed by a two-term closed form"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "A rule for this programme's searches: a search result BELOW the cell's own ground is not a datum, it is a bug, and should stop the conclusion rather than weaken it. Two days of \"not settled either way\" came from treating 148 as evidence. The check costs nothing -- the ground is always known in closed form.",
+  "provenance": [
+   {
+    "anchor": "**`a = v_2(d)` is the number of folds between the wall and its odd horizon, and the digit index is",
+    "commit": "dbd0ba0e",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "$$\\boxed{\\;(K1^{++})\\ \\text{fails at } k = 6.\\;}$$",
+    "commit": "3e349af6",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The digit-ladder commit flagged that a logarithmic digit budget contradicts the (K1++) window once k is at least 7, and could not settle it because coset sampling returned 148 at the decisive cell -- below that cell's own ground of 154. The figure was a trapped hill climb; a single flip gives 160 and settles it. The flag was right and the measurement blocked it.",
+  "states": "M.digit_r_certifies_iff",
+  "status": "MEASURED",
+  "verified_how": "Read at source. The digit-ladder commit records the law value 160, the ceiling 154, and \"coset sampling reaches 148 ... so it is not yet settled either way. Nothing here refutes (K1++)\". Two commits later the 146 and 148 samples are withdrawn in text, and the cell is decided by a two-term hand check: the single flip F = {8} at h = 64, d = 32, j = 31 gives 160. Blind sampling and hill climbing both under-report because the deep sections live inside the S1' coset."
+ },
+ "K.method.three_objects_are_called_N": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.padic",
+   "D.coding",
+   "D.lattice"
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.N_0",
+  "payoff": "Stops the campaign's signature error at the point where it would bite: a reader who meets N_0 in the binomial form and reaches for the dirt count, or for the occupancy criterion's balance condition, gets a wrong object. The newcomer is banked under its own name (M.binomial_form's N_i) rather than sharing an id.",
+  "provenance": [
+   {
+    "anchor": "- **Rigidity is \"the signs vanish mod 2\".** `\\varepsilon_S = \\pm1`, so `N_i \\bmod 2` is section-free",
+    "commit": "f3007c7c",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Three distinct objects are written N here: the dirt count N_0(p) of ternary ideal vectors, the exponent-occupancy counts N_a of the vanishing-sum criterion, and the integer binomial moments N_i of the signed slice. The last two collide at N_0, which is a Krawtchouk value and not a count. Separately Phi_j names both the slice polynomial and the Frobenius identity's correction term.",
+  "states": "M.binomial_form",
+  "status": "PROVED",
+  "verified_how": "Read off the three nodes directly: O.N_0's registry signature (a count of nonzero ternary ideal vectors for a NAMED prime), M.record_is_a_vanishing_sum_of_roots_of_unity's N_a = N_{a+h} criterion, and M.binomial_form's N_i. The Phi_j collision is between M.newton_polygon_of_the_slice_polynomial and M.frobenius_identity_minimal_terms_always_tie."
+ },
+ "K.padic.a_tie_at_the_ramified_prime_is_broken_by_parity": {
+  "concepts": [
+   "C.ultrametric",
+   "C.total_ramification",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.padic",
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "kin",
+    "provenance": [
+     {
+      "anchor": "**every minimising term is `\\mathfrak p^M` times a unit.** The residue field is `\\mathbb F_2`, so each",
+      "commit": "a1d49811",
+      "date": "2026-09-11",
+      "file": "THE_OCTAVE_CHAIN.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.method.f2_turns_every_tie_into_a_census",
+    "verified_how": "Kin, not support. The 2026-09-10 claim is a READING, explicitly fenced there as \"a reading, not a theorem\": because the residue field at the ramified prime is F_2, a tie can only be broken by a parity. The 2026-09-11 proof is exactly that statement made exact -- minimising terms are p^min times units, units are 1 mod p, so the sum is the minimiser count mod p -- and it does not cite the reading. Neither is derived from the other; the second dates the first."
+   },
+   {
+    "kind": "generalizes",
+    "provenance": [
+     {
+      "anchor": "$$\\boxed{\\;v(e_j(T)) = \\min_i\\bigl(h\\,v_2(N_i)+i\\bigr)\\ \\iff\\ \\text{the number of minimisers is ODD},\\;}$$",
+      "commit": "a1d49811",
+      "date": "2026-09-11",
+      "file": "THE_OCTAVE_CHAIN.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.method.a_unique_minimum_is_the_engine_of_every_proved_case",
+    "verified_how": "The earlier claim names the only mechanism that had ever closed a case: a UNIQUE minimal term cannot cancel. The dichotomy widens it from one minimiser to any ODD number of them, with the same two-line reason, and shows the unique case is the c = 1 instance. Verified by reading both statements against each other; the widening is what B8's 1069 odd cells measure."
+   }
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "object": "O.e_j",
+  "payoff": "Promotes the campaign's standing READING -- that at F_2 a tie can only be broken by a parity, which is why every corner attack turns into a count -- to a theorem, and restates the open corner as exactly one question: can the minimiser count stay EVEN all the way down. It also widens the mechanism that closed every previous case (a unique minimal term cannot cancel) from c = 1 to every odd c.",
+  "provenance": [
+   {
+    "anchor": "exactly as before, and is now precisely *\"can the minimiser count stay even all the way down\"*.",
+    "commit": "a1d49811",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "a horizontal span of exactly `h` with a drop of exactly `1` — **an edge of slope `-1/h`**. The `17`",
+    "commit": "32e7c5a7",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Uniqueness of the minimal term was banked twice as settled -- PROVED on 2026-09-08, then restated as (U) and measured on 1146 cells -- and it is false. What is true is proved in two lines: every minimising term is p^min times a unit, every unit is 1 mod p, so v equals the minimum exactly when the minimiser count is ODD.",
+  "states": "M.parity_dichotomy",
+  "status": "PROVED",
+  "verified_how": "Proved in the note in two lines from the residue field being F_2; B8 confirms on 1078 cells (1069 odd all equal, 9 even all strictly greater, none the other way), harness experiments/ns1003dp_binomial.py. The refutation of the earlier reading is an explicit witness, not a sampling gap: h = 32, d = 16, j = 7 has minimisers at i = 10 and i = 42 = 10 + h."
+ },
  "K.padic.blocks_are_equipotential_sets": {
   "concepts": [
    "C.ultrametric",
@@ -104,6 +350,43 @@
   "states": "M.tie_free_coordinates",
   "status": "PROVED",
   "verified_how": "Derived by taking valuations at the ramified prime of the collinearity relation, using the distance law for differences of roots of unity. Selectivity measured: it admits 12 216 of 120 120 disjoint triples and keeps all 1 328 collinear ones at the tested parameters."
+ },
+ "K.padic.cancellation_is_generic_not_exceptional": {
+  "concepts": [
+   "C.ultrametric",
+   "C.carry_law"
+  ],
+  "domains": [
+   "D.padic",
+   "D.combinatorics"
+  ],
+  "evidence": [
+   {
+    "commit": "7714732b",
+    "file": "experiments/ns1003dw_subring.py",
+    "kind": "COMPUTATION",
+    "measures": "at every merge of the tower, the exact p-adic valuations of both children and of their sum, compared against the minimum",
+    "null": "valuations are computed by exact division, and merges where any valuation is infinite (a zero node) are excluded rather than counted as agreement",
+    "scale": "h = 8, 16, 32, eight random codewords each, 872 merges in total",
+    "verdict": "minimum attained 32/872 = 3.7 percent; cancellation 840/872 = 96.3 percent"
+   }
+  ],
+  "object": "O.ladder",
+  "payoff": "Attaches a RATE to the chain's already-retracted domination reading of the descent inequality, which failed because the minimum sat at the even layers and cancelled. The retraction said that it happens; this says how often, and 96.3 percent makes it a structural fact rather than an awkward case. It also kills the predicted-min-plus-exceptions encoding of any valuation certificate: you would flag almost every level and still have to send the value.",
+  "provenance": [
+   {
+    "anchor": "F  CANCELLATION IS GENERIC, AND HERE IS THE RATE.  v(a+b) = min(v(a),v(b)) in only 3.7",
+    "commit": "7714732b",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dw_subring.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "On the crystalline tower the ultrametric minimum is attained in only 3.7 percent of merges: v(a+b) equals min(v(a),v(b)) in 32 of 872 cases, and cancels in the other 96.3 percent. Cancellation is the rule, so a min-plus predictor is the wrong default and any argument assuming the minimum is attained is assuming the rare case.",
+  "states": "M.valuation_quantization",
+  "status": "MEASURED",
+  "verified_how": "Exact valuations via repeated division by (1 - X); 872 merges across three conductors and eight random codewords each, with zero nodes excluded rather than silently counted. The rate is measured at small conductors only and is not claimed to be the asymptotic value. Harness experiments/ns1003dw_subring.py part F, PASS."
  },
  "K.padic.corner_constants_are_one_universal_profile": {
   "concepts": [
@@ -344,6 +627,49 @@
   "status": "PROVED",
   "verified_how": "426-J's valuation count"
  },
+ "K.padic.safety_is_the_window_never_reaching_the_wall": {
+  "concepts": [
+   "C.aliasing",
+   "C.spectral_gap",
+   "C.angular_radial"
+  ],
+  "domains": [
+   "D.padic",
+   "D.signal",
+   "D.coding"
+  ],
+  "evidence": [
+   {
+    "commit": "9e5778c7",
+    "file": "experiments/ns1003cr_toe_refuted.py",
+    "kind": "COMPUTATION",
+    "measures": "minor vanishing on either side of Q + m = h",
+    "null": "the threshold -- the two sides are counted separately, so any vanishing below it falsifies the reading outright",
+    "scale": "6620 cells below, 19 360 above",
+    "verdict": "0 below, 44 above (0.23 percent)"
+   }
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "object": "O.domain",
+  "payoff": "Settles the campaign's standing \"walls\" question with a threshold rather than a picture, and locates the exposure precisely: the prize's own rung a* = 8193 against h = 2^19 is six orders of magnitude below the threshold, so the instance itself is safe on this count -- the exposure is in the DESCENT's base, at conductor 256, where Q + m greater than 128 is reachable.",
+  "provenance": [
+   {
+    "anchor": "**This closes the \"walls\" question.** `ζ^h = -1` *is* the wall of the box. An exponent window of",
+    "commit": "9e5778c7",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "zeta^h = -1 IS the wall of the box: an exponent window of width h is exactly where the frequency support reaches the wall and aliases onto itself, and the two eigenspaces of that aliasing are the even and odd classes of the fold -- the two parities of the standing wave. Safety is the statement that the window never reaches the wall.",
+  "states": "M.toe_aliasing_threshold",
+  "status": "MEASURED",
+  "verified_how": "Measured: 6620 cells with Q + m at most h, zero vanishing; 44 of 19 360 vanish above the threshold. The mechanism is proved -- s_c^{e+h} = (-1)^c s_c^e for even h, so below the threshold the involution has nothing to act on. Harness experiments/ns1003cr_toe_refuted.py (3 s); write-up notes/TOE_REFUTED_20260911.md."
+ },
  "K.padic.the_antipodal_coset_is_why_the_rigid_family_is_worst": {
   "concepts": [
    "C.ultrametric",
@@ -408,6 +734,54 @@
   "states": "M.exact_growth_law_depth_saturates",
   "status": "MEASURED",
   "verified_how": "Exact measurement along the tower plus the self-similar split; the growth law is what later sections call the Q-law and try to promote to a theorem."
+ },
+ "K.padic.the_descent_inequality_has_no_mechanism": {
+  "concepts": [
+   "C.ultrametric",
+   "C.lucas",
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "evidence": [
+   {
+    "commit": "2c54cc73",
+    "file": "experiments/ns1003dk_descent.py",
+    "kind": "COMPUTATION",
+    "measures": "which term of e_j(T) = sum_u a_u b_{j-u} attains the minimal valuation, against the assumption that it is the u = j' term",
+    "null": "the assumption itself -- the check reports the actual minimising indices and the true valuation, so a domination that held would be visible",
+    "scale": "7 cells; at h = 64, a = 3, ground section the minimum is 62 at all sixteen even u, the j' term 120, the truth 98",
+    "verdict": "D6: the j' term is minimal in 0 of 7 cells -- the domination reading is false, while (D) itself survives on 33 868 sections"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Says exactly what is owed and warns off the route that looks like it works. (D) plus attainment would close b = k-1 with a at least 4 -- the only stratum the wall-pair theorem does not reach -- and with it (K1) on the whole wall-pair family; but any proof must explain a cancellation among shallow even-u terms, not a domination.",
+  "provenance": [
+   {
+    "anchor": "**The minimum is not at `u=j'`.** `A`'s *even* layers are units (`v_h(a_u)=0`, Lucas) and they pair",
+    "commit": "2c54cc73",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "term minimal). So (D) has `33\\,668` confirming sections and **no mechanism**.",
+    "commit": "92d1eaa3",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "(D) is the last stratum of (K1) on the wall-pair family and it has 33 868 confirming sections and NO mechanism. Its obvious derivation -- read (D) off the ultrametric minimum, the j' term dominating -- is retracted: the minimum sits at the EVEN layers, where units pair with odd indices, far below the j' term.",
+  "states": "M.descent_inequality_D",
+  "status": "MEASURED",
+  "verified_how": "Measured: 33 668 sections (every section at h = 16, structured samples at h = 32, 64) plus 200 at h = 128 and at conductor 256 across a = 2..6, no violation, equality at a = 2 and a = 6. The retraction has a concrete witness: at h = 64, a = 3, ground section, the minimum is 62 attained at all sixteen even u, the j' term is at 120, and the true value is 98. D6 finds the j' term minimal in 0 of 7 cells. Harness experiments/ns1003dk_descent.py (49 s)."
  },
  "K.padic.the_domain_is_invisible_for_three_quarters_of_an_octave": {
   "concepts": [
@@ -600,6 +974,129 @@
   "states": "M.tie_free_coordinates",
   "status": "PROVED",
   "verified_how": "Pell gives every 4-set the valuation profile (0,3,2,3,0) and every 3-set unit records, proved; the lowest-weight layer carries the invariant for every section at h = 64, 128, 256; the one-step recursion proved and checked. Harness experiments/ns1003ba_decimation.py. Scope recorded: the component certificate covers three-point and mu_4-coset folds but NOT the rigid or c &lt; h/4 four-point folds."
+ },
+ "K.padic.the_proof_object_is_a_digit_and_an_authentication_path": {
+  "concepts": [
+   "C.merkle_readout",
+   "C.total_ramification",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.padic",
+   "D.coding",
+   "D.complexity"
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "object": "O.e_j",
+  "payoff": "Gives safety a verifier-shaped certificate rather than a valuation computation: local checks, XOR combines, and a printed transcript. For T2 the claim is D = h and the path is four levels deep, so the object is small enough to read.",
+  "provenance": [
+   {
+    "anchor": "> **A proof that `e_j(T) ≠ 0` is a digit index `D` together with an authentication path showing that",
+    "commit": "f181eb4e",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Because the residue field is F_2, a record IS a binary digit string and the ball tree IS the binary tree, so the proof object is forced: a proof that e_j(T) is nonzero is a digit index D plus an authentication path showing digit D is 1. Every combine on the path is an XOR, and every step is checked locally, a node against its own inputs only.",
+  "states": "M.ramification_filtration_jumps_at_octaves",
+  "status": "PROVED",
+  "verified_how": "The harness prints the transcript and checks every line, including the leaf laws, the even-count cancellation at depth 31 and the surviving digit at depth 32. Worked example: h = 32, wall d = 16, layer j = 11, five flips, claim \"digit 32 is 1\" -- six leaves at depth 31 with leading digits all 1 and an EVEN count, so depth 31 cancels and the surviving digit is the XOR of the leaf bits. Harness experiments/ns1003cu_merkle_proof.py (39 s)."
+ },
+ "K.padic.the_saturation_law_is_a_ground_not_a_ceiling": {
+  "concepts": [
+   "C.retraction_ledger",
+   "C.naming_guard",
+   "C.ramification_breaks"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "$$\\boxed{\\;(K1^{++})\\ \\text{fails at } k = 6.\\;}$$",
+      "commit": "3e349af6",
+      "date": "2026-09-11",
+      "file": "THE_OCTAVE_CHAIN.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.exact_growth_law_depth_saturates",
+    "verified_how": "Narrows the older node's scope without killing it. Section 58 at commit e9dc2aa4 defines M(h) as v(e_j(T_h)) for the single family T_h = [0,h) minus {0,h/2} at the middle layer -- one section, not a maximum over sections -- so M(h) = 5h/2 - 6 for h at least 64 stands exactly as measured. The 160 at h = 64, a = b = 5 is a maximum over sections and does not contradict it; what it contradicts is the ceiling reading, which lived in the prose and not in the node."
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Repairs the scope of a live node rather than killing it: M.exact_growth_law_depth_saturates stands as a statement about the family [0,h) minus {0,h/2} at the middle layer, and its own note says so (\"the worst family known has v(e_j) = 5h/2 - 6\"). What falls is the reading of it as a ceiling, and with it section 58's 5h/2-6 &lt; 3h route to (K1) and any constant-depth certificate for this family -- the ladder needs Theta(log h) levels.",
+  "provenance": [
+   {
+    "anchor": "$$\\boxed{\\;(K1^{++})\\ \\text{fails at } k = 6.\\;}$$",
+    "commit": "3e349af6",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "5h/2 - 6 is the GROUND of one family at the middle layer, measured over conductors, and it was carried since 2026-09-07 as if it bounded the maximum over sections. It does not: at h = 64, a = b = 5 a single flip reaches 160. The depth saturating at 2 is a fact about that family's untwisted section only.",
+  "states": "M.corner_max_middle_layer_law",
+  "status": "PROVED",
+  "verified_how": "Read at source. Section 58 (commit e9dc2aa4, 2026-09-07) defines M(h) as v(e_j(T_h)) for T_h = [0,h) minus {0,h/2} at the middle layer j = h/2 - 1 -- one section, not a maximum -- and gives M = 2, 8, 24, 64, 154, 314, 634, 1274 at h = 4..512. The 160 is a two-term hand check: the single flip F = {8} at h = 64, d = 32, j = 31, where e_j(T) = e_j(V) - 2 zeta^8 e_{j-1}(V minus 8) exactly. Both figures agree with the antipodal ground table (24, 64, 154, 314, 634 at h = 16..256) banked from P8."
+ },
+ "K.padic.the_tower_is_one_recursion_of_h_bits": {
+  "concepts": [
+   "C.merkle_readout",
+   "C.ultrametric",
+   "C.carry_law",
+   "C.tensor_network"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic",
+   "D.complexity"
+  ],
+  "evidence": [
+   {
+    "commit": "1e3a8270",
+    "file": "experiments/ns1003dn_node.py",
+    "kind": "COMPUTATION",
+    "measures": "the h-bit node state, the carry-free convolution and the lowest-set-bit valuation on a balanced binary tree, and the leaf count at which a node stops being section-free",
+    "null": "direct computation of the parent from its children in Z[zeta_{2h}]; the section-blindness threshold is found by searching for the SMALLEST splitting subset, not by sampling",
+    "scale": "264 cells on the balanced tree; leaf subsets of the full class set at h = 16 (14 leaves) and h = 32 (30 leaves)",
+    "verdict": "N1-N7 PASS; only the complete leaf set splits at h = 16, and only at 30 of 30 leaves at h = 32"
+   }
+  ],
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "object": "O.e_j",
+  "payoff": "Localises the difficulty instead of spreading it over the tower: build equals verify exactly, deterministically, everywhere below the last merge, and for every ODD wall d no layer ever reaches the octave so the whole tree is section-free and all 2^{h-2} sections have identical valuations. It also bounds what section 88's negative result costs -- the unbounded fine state only bites past the octave.",
+  "provenance": [
+   {
+    "anchor": "`R/2 = \\mathbb F_2[t]/(t^h)` **as a ring**, so modulo `2` the entire tower is polynomial arithmetic on",
+    "commit": "1e3a8270",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The whole tower is one recursion: a node is exactly h bits, the merge is a carry-free convolution in F_2[t]/(t^h), and the valuation is the lowest set bit. Every node whose depths stay under one octave is section-blind, and measurement puts that threshold at the very top -- so the entire section-dependence sits in the LAST merge.",
+  "states": "M.node_is_h_bits",
+  "status": "PROVED",
+  "verified_how": "N1-N7 proved and verified in experiments/ns1003dn_node.py (1.5 s). The section-blindness threshold is measured: at h = 16 every PROPER subset of the 14 leaves is section-free and only the complete set splits; at h = 32, sign-free through 29 of 30 leaves. Open where it was: when a tie has EVEN multiplicity the profile alone does not determine the parent -- that needs section 88's fine state, measured unbounded (16, 64, at least 172, about 4^level)."
  },
  "K.padic.the_two_adic_place_alone_cannot_finish": {
   "concepts": [

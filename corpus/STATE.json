@@ -1,35 +1,46 @@
 {
  "_comment": "The cursor. A resuming session reads corpus/PLAN.md IN FULL, then corpus/APPROACH.md (what the first build measured, and the four changes that follow), then this file, then the tail of LOG.md, then the four registries. Before writing about any subject, call `dossier` on it.",
  "backfill": {
-  "_comment": "GAP BACKFILL 3, COMPLETE. The 258 commits from 6437fbe5 (2026-09-10, HEAD) down to c426586 (2026-09-05) were walked BACKWARDS, newest first, in batches 52-69 -- so every correction was read before the thing it corrects. That ordering paid repeatedly: it dated the campaign's central diagnosis (the residue field is F_2) to section 50 on 2026-09-07 rather than to its fourth restatement three days later; it found the tower factorisation of section 125 to be section 37's butterfly iterated, eighteen sections earlier; it caught two scope corrections landing one and two days AFTER the sections they correct; and it read four independent sightings of one tie as one obstruction rather than four. See LOG.md batches 52-69.",
-  "batches": 0,
-  "commits_processed": 258,
+  "_comment": "GAP BACKFILL 4, COMPLETE. The 60 prize commits from a1d49811 (HEAD) down to 88a3b01d, all dated 2026-09-11, were walked BACKWARDS in batches 70-77 -- so every correction was read before the thing it corrects. The other 17 commits above the watermark 6437fbe5 are corpus batches 52-69 themselves and carry no mathematics. The backwards order paid five times: it superseded M.tie_free_coordinates, banked PROVED three days earlier, whose own holds_when confines its tie-freeness argument to i in [0,h) while the tie sits at i = 10 and i' = 42 = 10 + h; it dated the parity rule to M.assignment_lemma and found the merge rule, the singles parity and the proved parity dichotomy to be one fact in four coordinate systems, none citing another; it read the (K1++) refutation before the commit that flagged the contradiction and could not settle it because a hill climb returned 148, below that cell's own ground of 154; it read the correction that the general line IS owned before the audit it corrects; and it repriced the residue, since binding at the ramified place already holds unconditionally at 3 log_2 h digits, so what is open there is efficiency and not security. Two contradictions were recorded rather than resolved: the corner diagonal clause and the answer-point margin. See LOG.md batches 70-77.",
+  "batches": 8,
+  "commits_processed": 60,
   "commits_remaining": 0,
-  "commits_total": 258,
+  "commits_total": 60,
   "completed": true,
-  "cursor": "6d7e4ae",
+  "cursor": "88a3b01d",
   "prior_backfill": {
-   "_comment": "GAP BACKFILL, COMPLETE. The 714 commits from bdd0790 (2026-08-20) to c426586 (2026-09-05) were walked BACKWARDS, newest first, in batches 20-51 -- so every correction was read before the thing it corrects. That ordering paid: it caught the answer point's general law generalising rather than colliding with the banked instance, a third object called the weight floor dated two days BEFORE the note that established the first two, a base-constant floor the exact value violates, and [GG25]'s own section 6 retracting the local-property obstruction its section 5 raised. See LOG.md batches 20-51.",
-   "batches": 32,
-   "commits_processed": 714,
+   "_comment": "GAP BACKFILL 3, COMPLETE. The 258 commits from 6437fbe5 (2026-09-10, HEAD) down to c426586 (2026-09-05) were walked BACKWARDS, newest first, in batches 52-69 -- so every correction was read before the thing it corrects. That ordering paid repeatedly: it dated the campaign's central diagnosis (the residue field is F_2) to section 50 on 2026-09-07 rather than to its fourth restatement three days later; it found the tower factorisation of section 125 to be section 37's butterfly iterated, eighteen sections earlier; it caught two scope corrections landing one and two days AFTER the sections they correct; and it read four independent sightings of one tie as one obstruction rather than four. See LOG.md batches 52-69.",
+   "batches": 0,
+   "commits_processed": 258,
    "commits_remaining": 0,
-   "commits_total": 714,
+   "commits_total": 258,
    "completed": true,
-   "cursor": "bdd0790",
+   "cursor": "6d7e4ae",
    "prior_backfill": {
-    "batches": 19,
-    "commits_total": 3669,
+    "_comment": "GAP BACKFILL, COMPLETE. The 714 commits from bdd0790 (2026-08-20) to c426586 (2026-09-05) were walked BACKWARDS, newest first, in batches 20-51 -- so every correction was read before the thing it corrects. That ordering paid: it caught the answer point's general law generalising rather than colliding with the banked instance, a third object called the weight floor dated two days BEFORE the note that established the first two, a base-constant floor the exact value violates, and [GG25]'s own section 6 retracting the local-property obstruction its section 5 raised. See LOG.md batches 20-51.",
+    "batches": 32,
+    "commits_processed": 714,
+    "commits_remaining": 0,
+    "commits_total": 714,
     "completed": true,
-    "started_from_head": "bdd0790",
-    "target": "d083cd1"
+    "cursor": "bdd0790",
+    "prior_backfill": {
+     "batches": 19,
+     "commits_total": 3669,
+     "completed": true,
+     "started_from_head": "bdd0790",
+     "target": "d083cd1"
+    },
+    "started_from_head": "c426586",
+    "target": "bdd0790"
    },
-   "started_from_head": "c426586",
-   "target": "bdd0790"
+   "started_from_head": "6437fbe5",
+   "target": "c426586"
   },
-  "started_from_head": "6437fbe5",
-  "target": "c426586"
+  "started_from_head": "a1d49811",
+  "target": "6437fbe5"
  },
- "batch": 69,
+ "batch": 77,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
@@ -37,17 +48,17 @@
  "checkpoint_after_batch": "PASSED at batch 10 of the first backfill. NEXT: after 5 gap batches, on PLAN Part VI's questions plus one -- what fraction of new nodes are at read_depth NOTE with a pinned anchor? If not near 1, the tools were not the cause.",
  "counts": {
   "bridges": 36,
-  "claims": 355,
-  "closed": 58,
+  "claims": 379,
+  "closed": 65,
   "concepts": 145,
   "domains": 11,
-  "formulas": 553,
+  "formulas": 611,
   "literature": 81,
   "objects": 44,
   "quarantined": 3,
-  "questions": 20,
+  "questions": 23,
   "regimes": 4,
-  "steps": 318
+  "steps": 325
  },
  "deferred": [
   {
@@ -64,23 +75,26 @@
   }
  ],
  "incremental": {
-  "_comment": "ACTIVE. Gap backfill 3 reached c426586, so the watermark moves to 6437fbe5 -- the head that backfill started from. The commits ABOVE that watermark in this session are corpus batches 52-69 themselves, which carry no new mathematics and need no sweep. From 6437fbe5 forward is an increment: under ~50 commits may be walked forward, because the history beneath is banked and a retraction lands on a node that already exists. Over that, it is a backfill and is walked backwards.",
+  "_comment": "ACTIVE. Gap backfill 4 reached 88a3b01d, so the watermark moves to a1d49811 -- the head that backfill started from. The commits ABOVE that watermark are corpus batches 70-77 themselves, which carry no new mathematics and need no sweep. From a1d49811 forward is an increment: under ~50 commits may be walked forward, because the history beneath is banked and a retraction lands on a node that already exists. Over that, it is a backfill and is walked backwards.",
   "backfill_threshold_commits": 50,
-  "watermark": "6437fbe5",
-  "watermark_date": "2026-09-10"
+  "watermark": "a1d49811",
+  "watermark_date": "2026-09-11"
  },
  "mode": "incremental",
  "next_coherence_sweep_after_batch": 10,
  "open_contradictions": [
-  "fold entropy: nilpotent (R62) vs full shift (R348) — quarantined, batch 11",
-  "round-number collision: prize track and harith track both number R254-289 — reading warning, batch 14"
+  "fold entropy: nilpotent (R62) vs full shift (R348) - quarantined, batch 11",
+  "round-number collision: prize track and harith track both number R254-289 - reading warning, batch 14",
+  "the corner DIAGONAL: L14's table (to h=128) disagrees with section 114's diagonal clause on 5 of 8 cells while agreeing with its off-diagonal law on all 21 - Q.the_corner_diagonal_clause, batch 75; the clause's wording admits two readings that coincide on exactly the three agreeing cells, so this is a reconciliation and not a retraction",
+  "the answer-point MARGIN: the banked claim gives 3.8 bits at the menu rungs while the 2026-09-11 reproduction gives 2.78 at section 123 and says it matches the scoreboard to rounding - Q.which_margin_holds_at_the_answer_point, batch 76; they may be measuring different rungs, and the difference is larger than everything three rounds of family-finding consumed"
  ],
  "phase": "3-gate-0-repair",
  "saturation": {
   "consecutive_dry_batches": 0,
-  "new_claims_last_batch": 4,
-  "note": "gap backfill 3, batches 52-69: 95 claims, 22 formulas, 1 object, 4 edges, 10 closures over 258 commits; no dry batch has ever occurred across 69 batches"
+  "new_claims_last_batch": 2,
+  "note": "gap backfill 4, batches 70-77: 24 claims, 58 formulas, 4 steps, 11 edges, 2 questions, 7 closures over 60 commits; no dry batch has ever occurred across 77 batches"
  },
+ "watermark": "dafe5d9d",
  "workflow": {
   "before_writing_about_a_subject": "dossier(<id>)  /  python3 corpus/build.py --dossier <id>",
   "pin_the_anchor": "python3 corpus/batch.py anchor <sha> <file> <text>",

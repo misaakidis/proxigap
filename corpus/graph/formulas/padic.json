@@ -1,4 +1,91 @@
 {
+ "M.T1_is_a_tree_distance": {
+  "area": "padic",
+  "expr": "v(e_j(V_d)) = 2^{a+b} - 2^a = v(1 - zeta^{d(j+1)}) - v(1 - zeta^d)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "The wall pair off the corner, a = v_2(d), b = v_2(j+1). Since v(1 - zeta^m) = 2^{v_2(m)} is the DEPTH of the point zeta^m in the ball tree, T1's constant is literally a difference of two tree depths -- a distance, not a fitted expression.",
+  "kind": "IDENTITY",
+  "payoff": "Reads T1 as geometry rather than arithmetic: the valuation is the tree distance between zeta^{d(j+1)} and zeta^d, which is why it is a difference of two powers of two and why the corner is where the further point falls off the tree.",
+  "provenance": [
+   {
+    "anchor": "$$\\boxed{\\;v(e_j(V_d))\\;=\\;2^{a+b}-2^a\\;=\\;v\\big(1-ζ^{d(j+1)}\\big)-v\\big(1-ζ^{d}\\big).\\;}$$",
+    "commit": "1d19eff0",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "V_d": "O.wall_pair",
+   "a": {
+    "range": "0 .. k-1",
+    "role": "v_2(d)"
+   },
+   "b": {
+    "range": "0 .. k-1",
+    "role": "v_2(j+1)"
+   },
+   "d": {
+    "range": "[1,h)",
+    "role": "the wall separation"
+   },
+   "e_j": "O.e_j",
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "primitive 2h-th root of unity"
+   }
+  },
+  "verified_how": "Proved from v(1 - zeta^m) = 2^{v_2(m)}; checked in experiments/ns1003ct_balltree.py (10 s), banked in the same commit."
+ },
+ "M.assignment_lemma": {
+  "area": "padic",
+  "expr": "for M square over Z[zeta] with v(M_{r,l}) = C_{r,l}, m = min_sigma sum_r C_{r,sigma(r)} and mu = #{sigma : cost(sigma) = m}:   v(det M) = m if mu is ODD, and &gt; m if mu is EVEN",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Any square matrix over the ramified cyclotomic ring. det M = sum_sigma sgn(sigma) prod_r M_{r,sigma(r)}, each term of valuation cost(sigma); the terms at the minimum are pi^m times units with sgn(sigma) = 1 and units = 1 mod p, so they sum to pi^m (mu + O(p)), and everything else is deeper.",
+  "kind": "IDENTITY",
+  "payoff": "The campaign's entire mechanism restated with NO RING IN IT: every case ever proved is mu = 1, and every open case is mu even. That is the earliest statement of the parity rule inside this run -- the merge rule, the singles parity and the proved parity dichotomy are the same fact in three later coordinate systems, and none of them cites this one.",
+  "provenance": [
+   {
+    "anchor": "> `v(\\det M) = m` if `μ` is **odd**, and `> m` if `μ` is **even**.",
+    "commit": "90935ebd",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C": {
+    "range": "non-negative integers",
+    "role": "the valuation cost matrix"
+   },
+   "M": {
+    "range": "matrices over Z[zeta_{2h}]",
+    "role": "a square matrix of records"
+   },
+   "m": {
+    "range": "non-negative integers",
+    "role": "the assignment optimum"
+   },
+   "mu": {
+    "range": "positive integers",
+    "role": "the number of minimum-cost assignments"
+   },
+   "v": {
+    "range": "non-negative integers",
+    "role": "the p-adic valuation"
+   }
+  },
+  "verified_how": "Proved in three lines; verified 1116 of 1116 in experiments/ns1003cp_assignment.py, banked in the same commit."
+ },
  "M.band_law_and_the_two_speeds": {
   "area": "padic",
   "expr": "band(V_d) = 1 + 2 v_2(d)  for depth &lt;= 4;  band_{2h}(x) = (1/2) band_h(x + sigma x);  [h; h/2]_zeta = i sqrt2 (1 + O(p^{3h/4})),  v([h;h/2] - i sqrt2) = 5h/4",
@@ -41,6 +128,123 @@
   },
   "verified_how": "Bands v = 7, 30, 92, 194, 394 on the chains (odd 2^k, 16 2^k); the chain of bands (1,16),(2,32),(4,64),(8,128),(16,256) is 1,3,5,7,9; the residual floor 4, 6, 9, 10, 11, 12 at depths 1..6; v([h;h/2] - i sqrt2) = 5h/4 exact at h = 16..128. Harnesses experiments/ns1003br_depth.py and ns1003bp_horizon.py."
  },
+ "M.binomial_form": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "f3007c7c",
+    "file": "experiments/ns1003dp_binomial.py",
+    "kind": "COMPUTATION",
+    "measures": "the binomial expansion (B), the valuation line (V), section-freeness of N_i mod 2, the Walsh reading, and the generating product",
+    "null": "direct ring arithmetic in Z[zeta_{2h}] -- each identity is checked against the element computed from its definition, not against a model",
+    "scale": "598 (h,d,j,section) cells at h = 8, 16, 32, corner layers included",
+    "verdict": "B1-B6 PASS; the minimum was attained uniquely in every cell tested, which was later shown NOT to hold in general"
+   }
+  ],
+  "expr": "e_j(T) = sum_i (-1)^i N_i p^i,   N_i = sum_{|S|=j} eps_S C(sigma(S), i)  in Z;   v(e_j(T)) >= min_i ( h . v_2(N_i) + i )",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Any class set V inside [0,h), any section T (one lift eps_c zeta^c per class c), every layer j, no octave restriction and no corner case. p = 1 - zeta is the ramified prime of Z[zeta_{2h}] with v(2) = h; the expansion is exact and finite because zeta^e = sum_i C(e,i)(-p)^i. The valuation line is an INEQUALITY in general -- it is an equality exactly under the parity condition of M.parity_dichotomy.",
+  "kind": "IDENTITY",
+  "latex": "e_j(T)=\\sum_i(-1)^iN_i\\mathfrak p^{\\,i},\\qquad N_i=\\sum_{|S|=j}\\varepsilon_S\\binom{\\sigma(S)}{i}\\in\\mathbb Z",
+  "payoff": "Replaces the census as a COMPUTATION and not merely as a framing: eps_S = (-1)^{|S cap F|}, so N_i(F) is the Walsh-Fourier coefficient at the flip set F of S -> C(sigma(S), i) on the j-th slice of the cube, and max_F v(e_j(T)) becomes a statement about 2-adic valuations of Walsh coefficients. A single bivariate product prod_c (1 + eps_c x y^c) yields every N_i at every layer with no enumeration.",
+  "provenance": [
+   {
+    "anchor": "$$\\textbf{(B)}\\qquad e_j(T) \\;=\\; \\sum_i (-1)^i N_i\\,\\mathfrak p^{\\,i},",
+    "commit": "f3007c7c",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_i": {
+    "range": "Z",
+    "role": "integer binomial moment of the signed j-th slice"
+   },
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "eps_S": {
+    "range": "{+1,-1}",
+    "role": "product of the section's signs over S"
+   },
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "p": {
+    "range": "v(p) = 1, v(2) = h",
+    "role": "the ramified prime 1 - zeta of Z[zeta_{2h}]"
+   },
+   "sigma(S)": {
+    "range": "non-negative integers",
+    "role": "sum of the exponents of S"
+   },
+   "v": {
+    "range": "non-negative integers, v(2) = h",
+    "role": "the p-adic valuation"
+   }
+  },
+  "verified_how": "B1 checks the identity as ring elements; B2 checks the valuation line on 598 cells at h = 8, 16, 32 with corner layers included; B4 checks the Walsh reading; B5 checks the generating product. Harness experiments/ns1003dp_binomial.py (5 s), banked in the same commit."
+ },
+ "M.checkerboard_multiplicity": {
+  "area": "padic",
+  "expr": "on the ruler-Toeplitz cost matrix C_{r,l} = 2^{v_2(w+r-l+1)} - 1:  the zero entries are ONE DIAGONAL PARITY CLASS, a zero-cost assignment exists iff nw is even, and then  mu = ceil(n/2)! floor(n/2)!  -- which is ODD iff n &lt;= 2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every wall pair whose window T1 covers, not just odd walls: for general a the entries are 2^a times the same ruler matrix, and minimum-cost assignment is SCALE-INVARIANT -- identical zero set, identical optima, identical mu. When no zero assignment exists (w odd, n odd) the multiplicity is still even throughout.",
+  "kind": "IDENTITY",
+  "payoff": "A NO-GO for the campaign's own tool: the assignment bound is tight iff q at most 1, so (TOE) is invisible to the first-order ultrametric method for every q at least 2 -- and the wall does not appear, so the no-go is not escaped by choosing a different wall. It also explains the rank-2 theorem from the other side: the optimum has that multiplicity BECAUSE the mod-p matrix is the checkerboard.",
+  "provenance": [
+   {
+    "anchor": "> **which is odd iff `n ≤ 2`.** Hence the assignment bound is tight **iff `q ≤ 1`**.",
+    "commit": "90935ebd",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "**The wall does not appear.** For a general `a` the entries are `2^a` times the same ruler matrix,",
+    "commit": "e373fcfc",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C": {
+    "range": "non-negative integers",
+    "role": "the ruler-Toeplitz cost matrix"
+   },
+   "a": {
+    "range": "0 .. k-1",
+    "role": "v_2(d)"
+   },
+   "mu": {
+    "range": "positive integers",
+    "role": "the number of minimum-cost assignments"
+   },
+   "n": {
+    "range": "positive integers",
+    "role": "the matrix size, q+1"
+   },
+   "q": {
+    "range": "non-negative integers",
+    "role": "the degree of H"
+   },
+   "w": {
+    "range": "non-negative integers",
+    "role": "the window offset"
+   }
+  },
+  "verified_how": "Proved; 0 mismatches in 280 (q,w) pairs with q at most 7, and the even-multiplicity fallback checked where no zero assignment exists. Harness experiments/ns1003cp_assignment.py, banked in the same commit; the wall-independence is a separate two-line scale-invariance argument banked one commit later."
+ },
  "M.corner_valuation_splits_into_three": {
   "area": "padic",
   "expr": "v(e_j(V_d)) = (2^{min(k, a+b)} - 2^a) + 2^a + min_{0 &lt;= n &lt; 2^b} ( n . 2^a + f(2^b - 1 - n) ),  a = v_2 d, b = v_2(j+1)",
@@ -79,6 +283,59 @@
   },
   "verified_how": "Comb part proved from section 113 and checked on all 195 and 899 pairs (d,j) at h = 16, 32; the reassembly checked on every off-diagonal corner class at h = 32, 64, 128, harness experiments/ns1003ci_constants.py; the profile f derived in section 122, harness experiments/ns1003cj_profile.py."
  },
+ "M.decode_ambiguity_floor": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "dafe5d9d",
+    "file": "experiments/ns1003dx_syndrome.py",
+    "kind": "COMPUTATION",
+    "measures": "the first level whose entire witness row is zero, and the total count of vanishing witnesses, against ceil(log2 deg P) and 2^(k-l*)-1",
+    "null": "both the floor AND the count are checked, so a floor that happened to match while the count did not would fail; degrees are swept including non-powers of two (3, 5, 13) where the ceiling is not the obvious guess",
+    "scale": "h = 16 and 32; deg P = 1, 2, 3, 5, 8, 13, h",
+    "verdict": "the floor equals ceil(log2 deg P) at every degree tested and the ambiguous count equals 2^(k-l*)-1 at every one"
+   }
+  ],
+  "expr": "the crystalline decode branch is unambiguous exactly below level l* = ceil(log2 deg P); at and above it every witness vanishes identically and the ambiguous merges number 2^(k - l*) - 1.  Since deg P = rho.n, the unambiguous decode depth is log2(rho.n): the rate costs log2(1/rho) levels at the top.",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every P and every conductor. The decode step f(x) = f'(x^2) + x g'(x^2), f(-x) = f'(x^2) - x g'(x^2) distinguishes the two children iff the witness g' is nonzero, and x is a unit so it never helps. f_l is P's 2^l-decimation, so once 2^l >= deg P the level is a constant function and its whole witness row is identically zero.",
+  "kind": "IDENTITY",
+  "latex": "\\ell^{*}=\\lceil\\log_2 \\deg P\\rceil,\\qquad \\#\\{\\text{ambiguous merges}\\}=2^{\\,k-\\ell^{*}}-1,\\qquad \\text{depth}=\\log_2(\\rho n)",
+  "payoff": "Ties the decode branch's silence to the RATE rather than to any accident of the word: digital decoding is unambiguous for log2(rho.n) levels and totally ambiguous above, and lowering the rate buys nothing at the bottom while costing log2(1/rho) levels at the top. At rho = 1/2 exactly one merge of 2^20 - 1 is ambiguous at the prize instance, so the branch is a non-issue there and the difficulty sits entirely in the kernel instead.",
+  "provenance": [
+   {
+    "anchor": "   vanishes identically.  Measured: the first all-zero witness level is ceil(log2 deg P)",
+    "commit": "dafe5d9d",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dx_syndrome.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P": {
+    "range": "degree < rho.n",
+    "role": "the message polynomial"
+   },
+   "g": "O.witness",
+   "k": {
+    "range": "log_2 n",
+    "role": "the tower depth"
+   },
+   "l*": {
+    "range": "0 to k",
+    "role": "the first level whose witness row vanishes identically -- the ambiguity floor"
+   },
+   "rho": {
+    "range": "1/2 at the prize instance",
+    "role": "the code rate"
+   }
+  },
+  "verified_how": "The mechanism is one line -- the 2^l-decimation of a degree-D polynomial is constant once 2^l >= D, and a constant level has zero odd part -- and the floor and the count are measured together at h = 16, 32 over seven degrees including non-powers of two. Harness experiments/ns1003dx_syndrome.py part A, PASS."
+ },
  "M.depth_theorem_term_valuations": {
   "area": "padic",
   "expr": "e_j(V_d) = sum_{r &lt;= j} 1_{&lt;r&gt;} [j+1-r]_{zeta^d} mod 2,   val(r) = [r&gt;0](h - 2^{v_2 r}) + 2^{v_2 d}(2^{v_2(j+1-r)} - 1)",
@@ -116,6 +373,58 @@
   },
   "verified_how": "Proved; checked for every (d,j) at h = 32, 64, 128 and sampled walls at 256; harness experiments/ns1003ca_depth_theorem.py (20 s)."
  },
+ "M.digit_path_staircase": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "92e1911c",
+    "file": "experiments/ns1003du_digitpath.py",
+    "kind": "COMPUTATION",
+    "measures": "the minimum leaf precision D at which a crystalline path verifies, the precision actually consumed at each level, and the resulting bit counts against a Keccak-256 Merkle path",
+    "null": "tightness is checked both ways -- the path must verify at D and FAIL at D-1 -- so a merely sufficient D would not pass",
+    "scale": "h = 8 (k = 4) and h = 16 (k = 5) measured exactly; h = 512 and h = 2^19 evaluated from the closed form",
+    "verdict": "D_min = k+1 at both conductors and fails at D_min - 1; staircase [5,4,3,2] and [6,5,4,3,2]; 14.4 MB against 640 B at h = 2^19, k = 20"
+   }
+  ],
+  "expr": "digit path (bits) = h * [ D + (D-1) + ... + (D-k+1) ] = h * k * (2D-k+1)/2,  with D_min = k+1 the least precision that reaches the root;  Merkle path (bits) = 256 * k",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "A crystalline opening path of k merge levels over R = Z[zeta_2h], each node a ring element of dim R = phi(2h) = h coefficients. Each unit division consumes exactly one binary digit per coefficient -- h digits of p-adic precision, since v_p(2) = h -- so a sibling handed over at level l is only used to D - l digits, and D = k+1 is exactly enough. Measured tight at h = 8 and h = 16: the path verifies at D = k+1 and fails at D = k.",
+  "kind": "EQUATION",
+  "latex": "\\text{digit path} \\;=\\; h\\sum_{\\ell=0}^{k-1}(D-\\ell) \\;=\\; \\frac{h\\,k\\,(2D-k+1)}{2},\\qquad D_{\\min}=k+1,\\qquad \\text{Merkle} \\;=\\; 256k",
+  "payoff": "Prices the digit path against a hash path and names the reason for the gap. The digit cost is QUADRATIC in the depth and the Merkle cost is LINEAR, because precision is a shared budget that every level draws down while a hash is minted fresh at each level. At the prize instance 14.4 MB against 640 bytes. The staircase -- giving each sibling only the precision that survives to the root -- saves about 2x over full precision and does not change the shape. The h out front is phi(n), the same index as the register and as g = 1.",
+  "provenance": [
+   {
+    "anchor": "print(\"       digit path  =  h * [ D + (D-1) + ... + (D-k+1) ]   =  h * k * (2D-k+1)/2   quadratic\")",
+    "commit": "92e1911c",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003du_digitpath.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "D": {
+    "range": "D >= k+1; below that the verifier rejects honest openings too",
+    "role": "the digits of precision supplied at the leaf"
+   },
+   "h": {
+    "range": "h = 2^(k-1) at the prize instance",
+    "role": "half the conductor; also dim R and the octave v_p(2)"
+   },
+   "k": {
+    "range": "k = log_2(n) for a domain of n = 2h points",
+    "role": "the number of merge levels"
+   },
+   "l": {
+    "range": "0 to k-1",
+    "role": "the level index"
+   }
+  },
+  "verified_how": "The minimum precision and the per-level staircase are measured exactly at h = 8 and h = 16, tight in both directions. The prize-instance figures are the closed form evaluated, not measured, and are labelled as such in the harness."
+ },
  "M.displacement_calculus": {
   "area": "padic",
   "expr": "h_m(zeta^S) = sum_l C(m+n-1, l+n-1) h_l(w_S),  w_s = zeta^s - 1;  a flip is the substitution w_v -&gt; w_v - 2 zeta^v;  v_2 C(3h/2, b) = log_2(h/2) - v_2(b)",
@@ -152,6 +461,59 @@
   },
   "verified_how": "Exact and proved; the crystal-plus-nilpotent-defect form of every k-flip record checked at h = 32, 64, 128. The singles' rank h/8 + 2 is a THEOREM for all h, from theta = a(psi + b^{h/4-1}) in F_2[G] = F_2[a,b]/(a^2, b^{h/4}) with v_b(psi) = h/8 - 1 because 5^{h/8} = 1 + h/2 mod h."
  },
+ "M.efg_conservation": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "00ab2219",
+    "file": "experiments/ns1003dt_polyfold.py",
+    "kind": "COMPUTATION",
+    "measures": "e, f, g and their product against phi(n), across conductors chosen to span the totally ramified, split and unramified cases",
+    "null": "e f g = phi(n) is checked as an equality, so a mis-stated e, f or g would fail; the table includes unramified rows where g is large precisely to show the trade-off is real",
+    "scale": "twelve conductors including 2^20, 2^10, 2^4, 3.2^18, 5.2^18, 7.2^17, 7, 31, 127, 73, 8191, 1155",
+    "verdict": "e f g = phi(n) on all twelve; totally ramified rows give g = 1 (max register, no sampling), unramified rows give e = 1 (sampling, no register)"
+   }
+  ],
+  "expr": "for n = 2^a m with m odd, in Q(zeta_n):  e = phi(2^a) = v(2) = THE REGISTER,  f = ord_m(2),  g = phi(m)/ord_m(2) = THE NUMBER OF PLACES ABOVE 2,  and  e f g = phi(n) = [Q(zeta_n):Q]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every n. This is the standard efg = degree decomposition of the rational prime 2 in the cyclotomic field Q(zeta_n), with e, f, g read off from the 2-adic and odd parts of n. At n = 2^k the odd part is trivial, so f = g = 1 and e = phi(n): 2 is TOTALLY RAMIFIED and there is exactly ONE place above it.",
+  "kind": "IDENTITY",
+  "latex": "e\\,f\\,g \\;=\\; \\varphi(n) \\;=\\; [\\mathbb{Q}(\\zeta_n):\\mathbb{Q}],\\qquad e=\\varphi(2^a)=v(2),\\quad f=\\operatorname{ord}_m(2),\\quad g=\\varphi(m)/\\operatorname{ord}_m(2)",
+  "payoff": "Explains the trilemma with a mechanism instead of an observation. The degree phi(n) is a fixed budget: spending all of it on ramification is exactly what creates the octave v(2) = h, and it leaves g = 1, so there is one place above 2 and nothing for a random-point argument to sample. The structure that gives crystalline unconditional binding is the structure that denies it randomness -- they are the same index. Randomness must therefore come from outside the 2-adic side: from F_r (that is FRI) or from external coins.",
+  "provenance": [
+   {
+    "anchor": "$$\\boxed{e\\,f\\,g = φ(n) = [ℚ(ζ_n):ℚ].}$$",
+    "commit": "00ab2219",
+    "date": "2026-09-12",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e": {
+    "range": "phi(2^a) where 2^a || n",
+    "role": "the ramification index of 2, equal to v(2) -- the octave, the size of the register"
+   },
+   "f": {
+    "range": "ord_m(2) for m the odd part of n",
+    "role": "the residue degree of 2"
+   },
+   "g": {
+    "range": "phi(m)/ord_m(2)",
+    "role": "the number of places above 2 -- the sampling space available to a Schwartz-Zippel argument"
+   },
+   "n": {
+    "range": "any positive integer; n = 2^k at the prize instance",
+    "role": "the conductor of the cyclotomic field"
+   },
+   "phi": "O.crystal"
+  },
+  "verified_how": "Standard algebraic number theory, and checked numerically on twelve conductors in experiments/ns1003dt_polyfold.py (0.3 s, PASS), where e, f, g are computed independently from the 2-adic valuation of n, the multiplicative order of 2 mod the odd part, and Euler phi."
+ },
  "M.exact_growth_law_depth_saturates": {
   "area": "padic",
   "expr": "M(h) = min( h/2 + 2 M(h/2),  5h/2 - 6 ),  M(4) = 2;  so M(h) = 5h/2 - 6 for h &gt;= 64",
@@ -166,6 +528,12 @@
     "commit": "e9dc2aa4",
     "date": "2026-09-07",
     "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "anchor": "$$\\max(k,a) \\;=\\; 2\\max(k-1,a-1) + h/2,\\qquad \\max(k,1) = h-2,$$",
+    "commit": "92d1eaa3",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -184,6 +552,109 @@
    }
   },
   "verified_how": "Measured exactly: the odd half sits at h + 2^{v_2(j+1)+1} - 6 for every odd layer at h = 8 to 64, and the even half at h/2 + 2 M(h/2). The sequence is M = 2, 8, 24, 64, 154, 314, 634, 1274 at h = 4 to 512. Section 57's earlier reading of unbounded depth is refuted by it."
+ },
+ "M.fold_is_a_polynomial_identity": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "00ab2219",
+    "file": "experiments/ns1003dt_polyfold.py",
+    "kind": "COMPUTATION",
+    "measures": "the two identities coefficient by coefficient over Z, the honest chained check over F_p, and the detection rate for a tampered parent at one random point",
+    "null": "a tampered parent is injected with a random nonzero offset in a random coefficient, so the miss rate is measured against the deg/|F| bound rather than assumed",
+    "scale": "n = 8, 16, 64, 256, 1024 over Z (25 trials each identity); a 10-level chain and 4000 tamper trials over the Mersenne prime 2^61 - 1",
+    "verdict": "25/25 and 25/25 exact as polynomials; the honest chain is consistent at all 10 levels; 4000/4000 tampers caught, miss rate 0 against the bound 1.39e-17"
+   }
+  ],
+  "expr": "2 f'(X^2) = f(X) + f(-X)   and   2X g'(X^2) = f(X) - f(-X),  as identities of polynomials of degree &lt; n  (f' = f_e, g' = f_o in f(X) = f_e(X^2) + X f_o(X^2))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every f of degree &lt; n over any commutative ring, n even. The crystalline parent and witness are the even and odd parts of f under X -&gt; X^2, so the pointwise merge of ns1003cv_crystalline_path.py lines 15-22 lifts to a polynomial identity: one whole LEVEL of the tree, n/2 nodes, is ONE identity rather than n/2 node checks.",
+  "kind": "IDENTITY",
+  "latex": "2\\,f'(X^2) = f(X)+f(-X),\\qquad 2X\\,g'(X^2) = f(X)-f(-X)",
+  "payoff": "Compresses the FOLD: Schwartz-Zippel certifies a whole level at one random z, and the points chain z, z^2, z^4, ... up the tower, giving 2 field elements per level, about 1.3 KB over 21 levels at error 2^-230.6 for the prize instance. It does NOT compress the BINDING -- the verifier must still obtain f(z) and f(-z) at a point it chose, which needs a Merkle tree, a polynomial commitment, or the counting bound. The route is FRI, as CRYSTALLINE.md itself says.",
+  "provenance": [
+   {
+    "anchor": "    2  f'(X^2)  =  f(X) + f(-X),        2X g'(X^2)  =  f(X) - f(-X).",
+    "commit": "00ab2219",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dt_polyfold.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "X": "O.crystal",
+   "f": {
+    "range": "any commutative ring; F_r at the prize instance",
+    "role": "the level's polynomial, degree &lt; n"
+   },
+   "f'": {
+    "range": "degree &lt; n/2",
+    "role": "the crystalline parent, f'(y) = (f(x)+f(-x))/2"
+   },
+   "g'": {
+    "range": "degree &lt; n/2",
+    "role": "the crystalline witness, g'(y) = (f(x)-f(-x))/(2x)"
+   },
+   "n": {
+    "range": "n = 2^k",
+    "role": "the domain size at this level"
+   }
+  },
+  "verified_how": "Proved by splitting f into even and odd parts; verified coefficientwise over Z at five degrees and over F_p by a chained random-point check plus 4000 tamper trials, in experiments/ns1003dt_polyfold.py (0.3 s, PASS)."
+ },
+ "M.fold_syndrome": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "dafe5d9d",
+    "file": "experiments/ns1003dx_syndrome.py",
+    "kind": "COMPUTATION",
+    "measures": "for injected errors of known height and position, the level of the first failed division and the set of failing indices at that level, against ht and c mod n/2^(ht+1)",
+    "null": "the index predicate is the CAPPED coset; the naive c mod n/2 was tried first and fails for every height above 0, so the test discriminates. Multiple simultaneous errors are included to check the report does not smear.",
+    "scale": "h = 32, n = 64; heights 0 to 4; 1, 2 and 3 simultaneous errors; 50 trials per cell",
+    "verdict": "level equals ht and index lies in the predicted coset in 50/50 of every cell; the level-0 pair resolves by witness sign 300/300"
+   }
+  ],
+  "expr": "a failed unit division names the error: LEVEL = ht(delta) exactly, INDEX = c mod n/2^(ht+1) exactly.  A level-l merge pools 2^(l+1) leaves, so an error of height t is located to a coset of 2^(t+1) positions, and the sign of the witness deviation resolves the level-0 pair.",
+  "holds_when": "Sparse errors on an honest codeword, in the lift. An honest word folds with every unit division legal, so any failure is caused by an error; the perturbation halves once per level, so it first makes a numerator odd at level ht(delta) exactly. Precision trades against depth because a level-l merge pools 2^(l+1) leaves. Blind exactly where the coset sum is even -- see K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel.",
+  "kind": "IDENTITY",
+  "latex": "\\text{fail at }(\\ell,i)\\iff \\ell=\\mathrm{ht}(\\delta),\\quad i\\equiv c \\bmod n/2^{\\,\\mathrm{ht}+1}",
+  "payoff": "Gives error localisation for free: no Berlekamp, no syndrome polynomial, no key equation -- the parity tests the verifier already performs ARE the syndrome, and they report the error's 2-adic height in the level and its position in the index. The precision-versus-depth trade is exact, so the decoder knows in advance how coarsely a height-t error can be pinned.",
+  "provenance": [
+   {
+    "anchor": "   error:  LEVEL = ht(delta) exactly, and INDEX = the error position mod n/2^(ht+1).  A",
+    "commit": "dafe5d9d",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dx_syndrome.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "c": {
+    "range": "0 to n-1",
+    "role": "the corrupted leaf index"
+   },
+   "delta": {
+    "range": "any ring element",
+    "role": "the error added to a leaf"
+   },
+   "ht": {
+    "range": "0 upward",
+    "role": "the 2-adic height of the error"
+   },
+   "l": {
+    "range": "0 to k-1",
+    "role": "the level at which the division fails"
+   },
+   "n": "O.domain"
+  },
+  "verified_how": "Measured at h = 32 over heights 0-4 with one, two and three simultaneous errors, 50 trials per cell, all exact; and the witness-sign resolution of the level-0 pair measured separately at 300/300. Only sparse errors in the lift at one conductor; not a claim about decoding to a radius."
  },
  "M.frobenius_identity_minimal_terms_always_tie": {
   "area": "padic",
@@ -251,6 +722,637 @@
   },
   "verified_how": "Exact ground records computed to h = 1024 with bit-packed subset-sum counts: the component is 9 digits at 128-1024 and 8 at 2048, confirmed directly (tail 10). Section 89's cancellation rule on the drifting feeding slices reproduces 9, 9, 9 and PREDICTS the 8 at 2048, and gives at least 8 at 4096 where the recursion would give 9 -- a second-order cancellation. Harness experiments/ns1003be_ground_tower.py."
  },
+ "M.i0_is_finite_and_section_free": {
+  "area": "padic",
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "$$i_0 := \\min\\{\\,i : N_i \\text{ odd}\\,\\}\\quad\\text{is FINITE},\\qquad i_0 \\le \\deg\\Phi_j.$$",
+      "commit": "44446ad9",
+      "date": "2026-09-11",
+      "file": "THE_OCTAVE_CHAIN.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.binomial_form",
+    "verified_how": "Finiteness is the statement that the slice polynomial's leading coefficient is +-1, which holds because the maximum of sigma(S) over j-subsets is attained by the UNIQUE subset of the j largest classes; section-freeness is the binomial form's own observation that the signs vanish mod 2. NP1 and NP2 check both in experiments/ns1003dr_newton.py."
+   }
+  ],
+  "expr": "i_0 := min{ i : N_i odd }  is FINITE, i_0 &lt;= deg Phi_j;  and i_0 is SECTION-FREE, computed by a superset zeta transform mod 2 of the slice-parity vector",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Any class set, any section, every layer. Finiteness holds because the maximum of sigma(S) over j-subsets is attained by the UNIQUE subset of the j largest classes, so the leading coefficient of Phi_j(x) = sum_{|S|=j} eps_S (1-x)^{sigma(S)} is +-1 and the Newton polygon ends at height 0. Section-freeness holds because the signs eps_S vanish mod 2. Computable with no enumeration and no big integers.",
+  "kind": "IDENTITY",
+  "payoff": "A computable, section-free LOWER bound on the corner maximum: on the 11 cells whose exact maximum is known, i_0 equals the ground in 10, equals the maximum in 4, and satisfies i_0 &lt;= max in all 11 -- including the decisive cell h = 64, d = 32, j = 31 where i_0 = 160 = max while the ground is only 154. It is NOT a closed form and NOT an upper bound (see M.v_le_i0, refuted).",
+  "provenance": [
+   {
+    "anchor": "$$i_0 := \\min\\{\\,i : N_i \\text{ odd}\\,\\}\\quad\\text{is FINITE},\\qquad i_0 \\le \\deg\\Phi_j.$$",
+    "commit": "44446ad9",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_i": {
+    "range": "Z",
+    "role": "integer binomial moment of the signed j-th slice"
+   },
+   "Phi_j": {
+    "range": "Z[x]",
+    "role": "the slice polynomial sum_{|S|=j} eps_S (1-x)^{sigma(S)}, NOT the Phi_j of M.frobenius_identity_minimal_terms_always_tie"
+   },
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "i_0": {
+    "range": "non-negative integers",
+    "role": "the index of the first odd binomial moment"
+   }
+  },
+  "verified_how": "NP1 (finiteness, from the unique maximising subset) and NP2 (the superset zeta transform mod 2) are proved in the note and checked in the harness; NP6 compares i_0 against the 11 cells with a known exact maximum and is [T] measured. Harness experiments/ns1003dr_newton.py (54 s), banked in the same commit."
+ },
+ "M.leaf_is_a_quotient": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "7714732b",
+    "file": "experiments/ns1003dw_subring.py",
+    "kind": "COMPUTATION",
+    "measures": "for each leaf index, whether its subring coordinates match P folded modulo X^{h/2^a} + 1; and for odd indices, whether rebuilding the tower from the recovered P reproduces every node and every witness",
+    "null": "the whole-tree check compares against the independently built tower level by level and witness by witness, so a wrong inversion would fail on the first interior node",
+    "scale": "h = 8, 16, 32; leaf indices c = 1, 3, 2, 4, 8 spanning a = 0..3",
+    "verdict": "the quotient identification holds at every index tested; at every odd index the full tree and full witness tower are reproduced exactly"
+   }
+  ],
+  "expr": "the leaf at v_2(c) = a reveals exactly P mod Phi_{2h/2^a}(X), i.e. h/2^a integers; at a = 0 the map i -> ci mod 2h is a SIGNED PERMUTATION of [0,h), so one ODD leaf is the whole message P",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every leaf index c and every P of degree < h. The signed-permutation step needs c odd: a collision in i -> ci mod 2h would force i - j = h, impossible for i, j in [0,h). The components at different a are DISTINCT irreducible cyclotomics, hence pairwise coprime -- they are CRT components, not a nested chain, so a coarse leaf is not derivable from a finer one. Only a = 0 implies the rest, because P has degree < h and X^h + 1 = Phi_2h.",
+  "kind": "IDENTITY",
+  "latex": "f_0(\\zeta^c) \\;\\leftrightarrow\\; P \\bmod \\Phi_{2h/2^{a}}(X),\\qquad a=v_2(c);\\qquad a=0 \\Rightarrow \\text{signed permutation of } P",
+  "payoff": "A leaf is a QUOTIENT of the message, not a sample of it -- so there is no such thing as opening one leaf cheaply in this lift, and the rate-1 optimality of an h-integer opening is hollow rather than impressive. The load-bearing consequence is the other way round: from one odd leaf the ENTIRE tree, every node and every witness, is recomputed exactly, so a prover sends no path and there is no sibling to tamper with.",
+  "provenance": [
+   {
+    "anchor": "   i -> ci mod 2h is a SIGNED PERMUTATION of [0,h), since a collision would need i-j = h.",
+    "commit": "7714732b",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dw_subring.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P": {
+    "range": "degree < h",
+    "role": "the message polynomial"
+   },
+   "Phi": "O.circle",
+   "a": {
+    "range": "0 to k",
+    "role": "the 2-adic valuation of the leaf index"
+   },
+   "c": {
+    "range": "0 to 2h-1",
+    "role": "the leaf index on the smooth domain"
+   }
+  },
+  "verified_how": "The signed-permutation claim is a one-line argument on i - j = h and is verified by exact reconstruction; the quotient claim is checked coefficientwise against the explicit fold of P modulo X^d + 1. Harness experiments/ns1003dw_subring.py part B, PASS at h = 8, 16, 32."
+ },
+ "M.lucas_digits_of_zeta": {
+  "area": "padic",
+  "edges": [
+   {
+    "kind": "kin",
+    "provenance": [
+     {
+      "anchor": "(the residue field is `\\mathbb F_2`). And `1+1 = 2 = \\text{unit}\\cdot\\mathfrak p^h`, so **a carry out of",
+      "commit": "161b630b",
+      "date": "2026-09-11",
+      "file": "THE_OCTAVE_CHAIN.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.depth_theorem",
+    "verified_how": "Kin, not equivalence: both say a valuation is the first index whose up-set parity is odd, and both get there by Lucas -- but M.depth_theorem lives in the Boolean ring F_2[Z]/(Z^N) and this one in Z[zeta_{2h}] below the octave, where the reason is a CARRY statement (1+1 = unit . p^h) rather than characteristic two. The second is not derived from the first and does not cite it; it is the same transform met in a ramified ring."
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "161b630b",
+    "file": "experiments/ns1003do_digits.py",
+    "kind": "COMPUTATION",
+    "measures": "the p-adic digits of zeta^e against C(e,i) mod 2, and the resulting subset-count valuation against the element's true valuation",
+    "null": "the digit expansion computed directly in Z[zeta_{2h}] -- the check locates the FIRST divergence rather than testing agreement on a sample",
+    "scale": "h = 8, 16, 32; 268 layers for the valuation, 252 off-corner layers for T1",
+    "verdict": "D1-D6 PASS; the first divergence never occurs below i = h"
+   }
+  ],
+  "expr": "digit_i(zeta^e) = C(e,i) mod 2 = [ i subset e ]   for i &lt; h;   and hence  e_j(T) = sum_i n_i p^i  with  n_i = #{ S, |S| = j : i subset sigma(S) mod h }",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Strictly below the octave, i &lt; h. The reason is a carry statement, not an approximation: the residue field is F_2 so every digit is 0 or 1, and 1+1 = 2 = unit . p^h, so a carry out of digit i lands at digit i+h and NOT at digit i+1 -- within one octave the digit arithmetic is carry-free. Above the octave the carry arrives and the explicit Lucas digits stop.",
+  "kind": "IDENTITY",
+  "payoff": "Below the octave the entire theory collapses to ONE binomial parity: no fold, no wall function, no sections. It re-proves rigidity in one line (i &lt; h uses only bits below k, so the +h a flip adds to an exponent is invisible and n_i does not depend on the section at all) and re-proves T1 as the evaluation 2^a(2^b - 1) of that count.",
+  "provenance": [
+   {
+    "anchor": "(the residue field is `\\mathbb F_2`). And `1+1 = 2 = \\text{unit}\\cdot\\mathfrak p^h`, so **a carry out of",
+    "commit": "161b630b",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.wall_pair",
+   "e": {
+    "range": "non-negative integers",
+    "role": "an exponent"
+   },
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "n_i": {
+    "range": "non-negative integers",
+    "role": "the number of j-subsets whose exponent sum has bit i set"
+   },
+   "p": {
+    "range": "v(p) = 1, v(2) = h",
+    "role": "the ramified prime 1 - zeta"
+   },
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "primitive 2h-th root of unity"
+   }
+  },
+  "verified_how": "D2 verifies the digit identity at h = 8, 16, 32 and exhibits the first divergence, which never occurs below i = h; D4 checks the subset-count valuation exactly on 268 layers; D5 checks the T1 evaluation on 252 off-corner layers. Harness experiments/ns1003do_digits.py (0.8 s), banked in the same commit."
+ },
+ "M.merge_rule_min_plus_parity": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "427e3b52",
+    "file": "experiments/ns1003dn_node.py",
+    "kind": "COMPUTATION",
+    "measures": "the parent profile predicted by minimum-plus-parity against the parent computed by direct convolution, on a balanced binary tree",
+    "null": "the direct convolution -- and the tied cells are reported separately from the unique ones, so the rule is not confirmed only where it is trivial",
+    "scale": "264 cells, of which 174 unique-minimum and 90 tied (3 odd, 87 even)",
+    "verdict": "N4, N6 PASS on every cell; ties are common, not rare"
+   }
+  ],
+  "expr": "parent = ultrametric minimum + parity count of the minimisers:  v_{u union w}(j) = min_i ( v_u(i) + v_w(j-i) )  when attained an ODD number of times, and STRICTLY DEEPER when even",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Every node of every merge tree, from e_j(u union w) = sum_i e_i(u) e_{j-i}(w). The parity half holds because every unit of the ring is 1 mod p (the residue field is F_2), so c terms of equal valuation sum to c mod 2 in the residue field. This is NOT a domination argument: ties are common, not rare -- 90 of 264 cells -- and 87 of the 90 go deeper.",
+  "kind": "RECURRENCE",
+  "payoff": "The whole tower is one recursion with a two-line induction step, and it SUBSUMES what was found piecemeal: Lucas is the parity rule at the bottom (the C(m,j) monomials are all units at valuation 0, so the minimum survives iff C(m,j) is odd), the antipodal b = 1 row is the parity rule with the odd count h/2 - 1, and T1's level payments are the same rule applied once per level of the tower.",
+  "provenance": [
+   {
+    "anchor": "> $$\\textbf{a tied minimum of multiplicity } c \\textbf{ survives at } v \\iff c \\textbf{ is ODD},$$",
+    "commit": "427e3b52",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c": {
+    "range": "positive integers",
+    "role": "the number of minimisers"
+   },
+   "e_j": "O.e_j",
+   "u": {
+    "range": "subsets of the class set",
+    "role": "a subtree's leaf set"
+   },
+   "v_u": {
+    "range": "vectors of non-negative integers",
+    "role": "the coefficient valuation profile of a node"
+   },
+   "w": {
+    "range": "subsets of the class set",
+    "role": "the sibling subtree's leaf set"
+   }
+  },
+  "verified_how": "Proved in the note; N4 checks it on a balanced binary tree -- 174 of 174 unique-minimum cells exact, and all 90 tied cells correct (3 odd surviving, 87 even going deeper); N6 checks the two subsumed instances. Harness experiments/ns1003dn_node.py (1.5 s), banked in the same commit."
+ },
+ "M.newton_polygon_of_the_slice_polynomial": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "44446ad9",
+    "file": "experiments/ns1003dr_newton.py",
+    "kind": "COMPUTATION",
+    "measures": "the lower convex hull of {(i, v_2(N_i))} and its edge slopes against the element's true valuation",
+    "null": "the true valuation computed directly in Z[zeta_{2h}]; the slope census is exhaustive over the sampled cells rather than a spot check",
+    "scale": "460 polygons at h = 8 and h = 16; the retraction adds h = 32 and h = 64",
+    "verdict": "NP3, NP4 PASS at h = 8, 16 with zero -1/h edges -- and NP7 later exhibits one at h = 32, so the absence is a fact about small conductors and not a theorem"
+   }
+  ],
+  "expr": "with Phi_j(x) = sum_{|S|=j} eps_S (1-x)^{sigma(S)} = sum_i (-1)^i N_i x^i  and  e_j(T) = Phi_j(p):  v(e_j(T)) is the support value of the 2-adic Newton polygon of Phi_j in direction (1,h), and a TIE is exactly an edge of slope -1/h",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Any class set, any section, every layer. 1/h is the ramification slope of p in Z[zeta_{2h}], which is why the one slope that can defeat the bound is exactly the ramification slope and no other.",
+  "kind": "IDENTITY",
+  "payoff": "Makes the obstruction geometric and therefore falsifiable: an edge of slope -1/h is a horizontal span of exactly h with a drop of exactly 1, and looking for one is what found the counterexample that refuted (U). The observed slopes at h = 8, 16 are -3, -2, -1, -1/2, -1/3, -1/4, -1/6, -1/8, -1/10, -1/12, -1/14, 0 -- the ramification slope appears at h = 32 and not below.",
+  "provenance": [
+   {
+    "anchor": "### THE NEWTON POLYGON — and `[X]` the refutation of the obvious bound `[P]`+`[T]`+`[X]` (new, 2026-09-11)",
+    "commit": "44446ad9",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_i": {
+    "range": "Z",
+    "role": "integer binomial moment of the signed j-th slice"
+   },
+   "Phi_j": {
+    "range": "Z[x]",
+    "role": "the slice polynomial, NOT the Phi_j of M.frobenius_identity_minimal_terms_always_tie"
+   },
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "p": {
+    "range": "v(p) = 1, v(2) = h",
+    "role": "the ramified prime 1 - zeta"
+   }
+  },
+  "verified_how": "NP3 checks the polygon reading; NP4 found 0 edges of slope -1/h in 460 polygons at h = 8, 16 -- a fact about those two conductors ONLY, since NP7 exhibits such an edge at h = 32. Harness experiments/ns1003dr_newton.py (54 s), banked in the same commit."
+ },
+ "M.node_is_h_bits": {
+  "area": "padic",
+  "expr": "R/2 = F_2[t]/(t^h) as a RING:  a node is h bits per layer, the merge is a carry-free convolution, and the valuation is the LOWEST SET BIT -- exact for exactly one octave",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Modulo 2, at every node of the merge tree, for as long as a layer's h bits have not all cancelled. When they do, the state is exhausted, the integer carry takes over, and the step stops being h bits -- that boundary is the corner, and it is exactly where section 88 measured the fine state growing like 4^level.",
+  "kind": "IDENTITY",
+  "payoff": "A genuine BOUNDED-STATE Merkle step -- h bits in, h bits out, no hash, no carry -- with the parity rule as its lowest bit, and a sharp boundary: h bits per node buys exactly one octave. It also fixes what section 88's negative result does and does not say: the FINE state is unbounded (4^level), but that only bites past the octave, and everything within one octave is a bounded-state automaton.",
+  "provenance": [
+   {
+    "anchor": "`R/2 = \\mathbb F_2[t]/(t^h)` **as a ring**, so modulo `2` the entire tower is polynomial arithmetic on",
+    "commit": "1e3a8270",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "R": {
+    "range": "the cyclotomic integers of the conductor",
+    "role": "the ring Z[zeta_{2h}]"
+   },
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "t": {
+    "range": "nilpotent of order h",
+    "role": "the image of the ramified prime p in R/2"
+   }
+  },
+  "verified_how": "Proved from R/2 = F_2[t]/(t^h) as a ring; N7 verifies all three assertions (h bits, carry-free convolution, lowest set bit) on the balanced tree, 264 cells. Harness experiments/ns1003dn_node.py, banked in the same commit."
+ },
+ "M.orbit_sum_to_the_root": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "7abdeed2",
+    "file": "experiments/ns1003dv_orbit.py",
+    "kind": "COMPUTATION",
+    "measures": "the orbit sum computed with exact root-of-unity arithmetic in Z[zeta_{2^k}], against the k-fold iterate of the merge and against the 2^k-decimation of the coefficients",
+    "null": "the orbit sum is built term by term in the ring and is required to come out a RATIONAL integer divisible by 2^k -- a wrong identity would leave a nonzero non-constant component, which is checked and would fail",
+    "scale": "k = 2, 3, 4, 5 with deg f_0 < 4*2^k, random integer coefficients",
+    "verdict": "fold^k equals the orbit sum equals the 2^k-decimation, at every k tested"
+   }
+  ],
+  "expr": "f_k(X^(2^k)) = 2^(-k) * SUM_{j=0}^{2^k - 1} f_0(omega^j X),  omega = zeta_{2^k}  --  equivalently the 2^k-DECIMATION of the leaf coefficients, equivalently the trace to the fixed field of mu_{2^k} over the degree",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every f_0 of finite degree over any commutative ring where 2 is invertible or where the divisions are exact, and every k. It is the k-fold iterate of the crystalline merge f_(l+1)(X^2) = (f_l(X) + f_l(-X))/2, so it holds wherever that merge does. Every antipodal pair at every depth appears at once: level 1 is the pair {+1,-1}, level 2 adds {+i,-i}, level l adds the 2^l-th roots of unity.",
+  "kind": "IDENTITY",
+  "latex": "f_k\\left(X^{2^k}\\right)=2^{-k}\\sum_{j=0}^{2^k-1}f_0\\left(\\omega^j X\\right),\\qquad \\omega=\\zeta_{2^k}",
+  "payoff": "This is the single object that accounts for ALL the antipodes up to the root, and it shows the tree is not a separate construction: the tree is this sum computed in k rounds instead of one. It also shows why it is not a short proof -- evaluating it at one point costs the whole 2^k-element orbit, and the tree trades those 2^k evaluations for k siblings that are 2^l-fold aggregates. The work is conserved; what changes is that the question becomes whether the prover computed the aggregates honestly, which the identity cannot answer.",
+  "provenance": [
+   {
+    "anchor": "        f_k(X^{2^k})  =  2^{-k} * SUM_{j=0}^{2^k - 1}  f_0(omega^j X),      omega = zeta_{2^k}.",
+    "commit": "7abdeed2",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dv_orbit.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "X": "O.crystal",
+   "f_0": {
+    "range": "degree < n",
+    "role": "the leaf-level polynomial"
+   },
+   "f_k": {
+    "range": "degree < n/2^k",
+    "role": "the root after k merges"
+   },
+   "k": {
+    "range": "any k with 2^k <= n",
+    "role": "the tower depth"
+   },
+   "omega": {
+    "range": "zeta_{2^k}",
+    "role": "a primitive 2^k-th root of unity -- the full orbit the tree folds over"
+   }
+  },
+  "verified_how": "Proved by iterating the even-part extraction; verified exactly in Z[x]/(x^d + 1) at k = 2..5 with honest root-of-unity arithmetic rather than by asserting the character-sum collapse. Harness experiments/ns1003dv_orbit.py P1, 0.04 s, PASS."
+ },
+ "M.parity_dichotomy": {
+  "area": "padic",
+  "edges": [
+   {
+    "kind": "kin",
+    "provenance": [
+     {
+      "anchor": "This is the campaign's entire mechanism restated with no ring in it: **every case ever proved is",
+      "commit": "90935ebd",
+      "date": "2026-09-11",
+      "file": "THE_OCTAVE_CHAIN.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.assignment_lemma",
+    "verified_how": "Kin, not support, and it DATES the mechanism. The assignment lemma is the earliest statement inside this run -- \"every case ever proved is mu = 1; every open case is mu even\" -- and the singles parity, the merge rule and the proved parity dichotomy are the same fact in three later coordinate systems, none citing another. Read backwards, the dichotomy arrives first and the lemma last, which is how the duplication was seen at all. The common cause is that the residue field at the ramified prime is F_2."
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "a1d49811",
+    "file": "experiments/ns1003dp_binomial.py",
+    "kind": "COMPUTATION",
+    "measures": "for each cell, the minimiser count c of h.v_2(N_i)+i against whether v equals the minimum",
+    "null": "the two-sided alternative -- the check would fail if any odd-c cell exceeded the minimum or any even-c cell attained it",
+    "scale": "1078 cells at h = 8, 16, 32; 1069 odd, 9 even",
+    "verdict": "B8 PASS -- all 1069 odd cells equal, all 9 even cells strictly greater, no cell the other way"
+   }
+  ],
+  "expr": "v(e_j(T)) = min_i ( h . v_2(N_i) + i )   &lt;=&gt;   the number of minimisers is ODD;   and v is STRICTLY GREATER when that number is even",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Any class set, any section, every layer, every conductor -- the same scope as M.binomial_form, with no octave restriction. The proof is two lines and uses only that the residue field at the ramified prime is F_2: writing N_i = 2^{a_i} u_i with u_i odd and p^h = 2 . pi with pi a unit, every minimising term equals (-1)^i u_i pi^{-a_i} p^M, i.e. p^M times a unit; every unit is 1 mod p, so the minimising terms sum to c mod p where c is the number of them.",
+  "kind": "IDENTITY",
+  "latex": "v(e_j(T))=\\min_i\\bigl(h\\,v_2(N_i)+i\\bigr)\\iff\\#\\{\\text{minimisers}\\}\\ \\text{odd}",
+  "payoff": "Turns the campaign's standing READING -- that at the ramified prime a tie can only be broken by a parity -- into a theorem, and computes v outright whenever the minimiser count is odd. It subsumes the unique-minimum case (c = 1) and the sub-octave case, and restates the open corner as exactly one question: can the minimiser count stay EVEN all the way down?",
+  "provenance": [
+   {
+    "anchor": "$$\\boxed{\\;v(e_j(T)) = \\min_i\\bigl(h\\,v_2(N_i)+i\\bigr)\\ \\iff\\ \\text{the number of minimisers is ODD},\\;}$$",
+    "commit": "a1d49811",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_i": {
+    "range": "Z",
+    "role": "integer binomial moment of the signed j-th slice"
+   },
+   "T": "O.wall_pair",
+   "c": {
+    "range": "positive integers",
+    "role": "the number of indices attaining the minimum"
+   },
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "v": {
+    "range": "non-negative integers, v(2) = h",
+    "role": "the p-adic valuation"
+   }
+  },
+  "verified_how": "Proved in the note in two lines from the residue field being F_2; B8 confirms it on 1078 cells -- 1069 odd cells all equal to the minimum, 9 even cells all strictly greater, none the other way. Harness experiments/ns1003dp_binomial.py, banked in the same commit."
+ },
+ "M.ramification_filtration_jumps_at_octaves": {
+  "area": "padic",
+  "expr": "sigma_a(pi) - pi = zeta - zeta^a = zeta(1 - zeta^{a-1}),  v = 2^{v_2(a-1)};   so  G_i = { sigma_a : a = 1 mod 2^{ceil log_2(i+1)} }  and the jumps are EXACTLY at i = 2^j - 1",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "K = Q_2(zeta_{2h}), G = Gal(K/Q_2) = (Z/2h)^x acting on the tree of ultrametric balls by ISOMETRIES -- p is the unique prime over 2, so v is Galois-stable. The residue field is F_2, so every ball of radius p^n splits into exactly TWO balls of radius p^{n+1}: the tree of balls IS the infinite binary tree, and a p-adic digit string IS a Merkle path, because the residue field has two elements and not by analogy.",
+  "kind": "IDENTITY",
+  "payoff": "Makes \"previous commitments remain while new ones cannot change them\" a THEOREM: the G_i are a decreasing chain of normal subgroups, so whatever fixes depth i fixes every shallower depth and no later level can undo an earlier one -- and the chain drops only at the octaves. It also explains the leading digit's conjugation-blindness: conjugation is sigma_{-1}, of depth 2, so it fixes digits 0 and 1 and moves everything deeper, which is why the information separating beta from its conjugate starts at digit 2 and why every measured Hirota excess was even and at least 4.",
+  "provenance": [
+   {
+    "anchor": "so `G_i = \\{σ_a : a ≡ 1 \\bmod 2^{\\lceil\\log_2(i+1)\\rceil}\\}` and **the jumps are exactly at",
+    "commit": "1d19eff0",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G_i": {
+    "range": "subgroups of (Z/2h)^x",
+    "role": "the i-th ramification group in lower numbering"
+   },
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "i": {
+    "range": "non-negative integers",
+    "role": "the ball depth"
+   },
+   "pi": {
+    "range": "v(pi) = 1",
+    "role": "the uniformiser"
+   },
+   "sigma_a": {
+    "range": "a odd mod 2h",
+    "role": "the Galois automorphism zeta -> zeta^a"
+   }
+  },
+  "verified_how": "Proved, and verified on EVERY automorphism at h = 8, 16, 32, 64, 128. Harness experiments/ns1003ct_balltree.py (10 s), banked in the same commit."
+ },
+ "M.rank2_theorem": {
+  "area": "padic",
+  "expr": "for every wall pair, every section, every conductor and every INTERIOR Toeplitz window of any size n:  M mod p is the checkerboard M_{r,l} = [w+r-l even],  and  rank_{F_2}(M mod p) = min(2, n)  EXACTLY",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Interior windows at any conductor. Since p divides 2, every lift is 1 mod p and e_j(T) = C(h-2, j) mod p; with h-2 = 1^{k-1}0, Lucas makes that odd exactly for j EVEN, so the reduced matrix is the checkerboard, which is a sum of two rank-one matrices, independent for n at least 2.",
+  "kind": "IDENTITY",
+  "payoff": "Settles the Reeds-Sloane question at the first level and closes it: over a DVR the rank mod p^m is #{i : d_i &lt; m}, so the elementary-divisor profile IS the linear-complexity profile for every modulus at once -- and here exactly TWO divisors vanish while n-2 are positive. The shortest LFSR over F_2 has length 2 ALWAYS, independent of window size, wall, section and conductor, so feeding it more data buys nothing. All of (TOE)'s content lives strictly above the residue field.",
+  "provenance": [
+   {
+    "anchor": "> $$\\mathrm{rank}_{𝔽_2}(M \\bmod 𝔭) \\;=\\; \\min(2,n)\\qquad\\textbf{exactly.}$$",
+    "commit": "b3855b8a",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M": {
+    "range": "matrices over Z[zeta_{2h}]",
+    "role": "the interior Toeplitz window of records"
+   },
+   "e_j": "O.e_j",
+   "n": {
+    "range": "positive integers",
+    "role": "the window size"
+   },
+   "p": {
+    "range": "v(p) = 1",
+    "role": "the ramified prime"
+   },
+   "w": {
+    "range": "non-negative integers",
+    "role": "the window offset"
+   }
+  },
+  "verified_how": "Proved by Lucas in three lines; verified on 9900 interior windows at h = 8, 16, 32 with q at most 6, every wall, sampled sections. Harness experiments/ns1003cp_assignment.py, banked in the same commit. This makes section 29(e)'s \"the mod-2 shadow is strictly weaker than the truth\" exact and quantitative: the shadow carries two bits and no more."
+ },
+ "M.suboctave_first_odd_wins": {
+  "area": "padic",
+  "expr": "if some N_i with i &lt; h is ODD then  v(e_j(T)) = i_0 = min{ i : N_i odd };   equivalently the CORNER is exactly \"N_i is even for every i &lt; h\"",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Any class set, any section, every layer -- but only below the octave, i.e. only when some N_i with i &lt; h is odd. The proof is one line in each direction: terms with i &lt; i_0 carry a factor 2 so sit at v &gt;= h + i &gt; i_0, and terms with i &gt; i_0 sit at v &gt;= i &gt; i_0, so the minimum is attained uniquely at i_0. When no N_i with i &lt; h is odd the element is divisible by 2, the carry from digit i to digit i+h arrives, and the sub-octave argument stops -- that boundary IS the corner.",
+  "kind": "IDENTITY",
+  "payoff": "The sub-octave half of (K1) is PROVED rather than measured, for every family at once and with no wall calculus: e_j(T) is nonzero with its valuation known exactly whenever any binomial moment below the octave is odd. It also names the corner in one line -- all N_i even for i &lt; h -- which is the same boundary as the h-bit node state being exhausted.",
+  "provenance": [
+   {
+    "anchor": "- **The corner, in one line.** It is exactly **`N_i` even for every `i<h`** (B6): the `i<h` terms then",
+    "commit": "f3007c7c",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "| **19** | if some `N_i` with `i<h` is **odd** then `v(e_j(T)) = \\min\\{i:N_i\\text{ odd}\\}`, **proved** | terms `i<i_0` have `v\\ge h+i>i_0`; terms `i>i_0` have `v\\ge i>i_0` |",
+    "commit": "f0ee7599",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_i": {
+    "range": "Z",
+    "role": "integer binomial moment of the signed j-th slice"
+   },
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "i_0": {
+    "range": "non-negative integers, finite by M.i0_is_finite_and_section_free",
+    "role": "the index of the first odd binomial moment"
+   },
+   "v": {
+    "range": "non-negative integers, v(2) = h",
+    "role": "the p-adic valuation"
+   }
+  },
+  "verified_how": "Proved in the note; B6 checks the corner characterisation and D4 checks the sub-octave valuation on 268 layers exactly. Harnesses experiments/ns1003dp_binomial.py and ns1003do_digits.py, banked in the same commits."
+ },
+ "M.subring_confinement": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "7714732b",
+    "file": "experiments/ns1003dw_subring.py",
+    "kind": "COMPUTATION",
+    "measures": "for every node and every witness at every level, whether all nonzero coefficients sit at indices divisible by 2^l; and whether packing to those coordinates is lossless with every leaf reconstructing",
+    "null": "packing is checked for losslessness against the unpacked witness AND by full reconstruction of all 2h leaves, so a wrong subring would fail both",
+    "scale": "h = 8, 16, 32; every node at every level; all 2h leaves reconstructed at each h",
+    "verdict": "confinement holds at every node and witness; packing lossless; all leaves reconstruct; integers per opening 8, 16, 32 against naive 32, 80, 192"
+   }
+  ],
+  "expr": "the level-l node of the crystalline tower lies in Z[zeta_{2h/2^l}], dimension h/2^l, spanned by every 2^l-th power basis vector; so a path's witnesses have dimensions h/2, h/4, ..., 1, 1 and sum to exactly h",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every level of the crystalline tower of ns1003cv_crystalline_path.py, for values and for witnesses alike. f_l is evaluated at x in mu_{2h/2^l}, so its value is a Z-combination of powers of a 2h/2^l-th root of unity. Verified exhaustively over every node at h = 8, 16, 32; packing to the subring coordinates is lossless and every leaf still reconstructs.",
+  "kind": "IDENTITY",
+  "latex": "f_\\ell(x)\\in\\mathbb{Z}[\\zeta_{2h/2^\\ell}],\\quad \\dim = h/2^\\ell,\\qquad \\sum_{\\ell=1}^{k} \\tfrac{h}{2^\\ell} = h",
+  "payoff": "Makes an opening ONE NODE'S WORTH of integers, independent of depth: the witness dimensions are geometric and sum to h, a factor k below the naive k.h (measured 4x, 5x, 6x at k = 4, 5, 6). It also explains why the naive representation was padded -- the h-coefficient form carries structural zeros at every level above the leaves.",
+  "provenance": [
+   {
+    "anchor": "   Z[zeta_{2h/2^l}] -- a subring of dimension h/2^l, spanned by every 2^l-th power basis",
+    "commit": "7714732b",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dw_subring.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "f_l": {
+    "range": "l = 0..k",
+    "role": "the level-l node of the tower"
+   },
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor; also the octave and the lift degree"
+   },
+   "l": {
+    "range": "0 to k",
+    "role": "the level index"
+   },
+   "zeta": "O.circle"
+  },
+  "verified_how": "Proved by the evaluation point's order; verified exhaustively over all nodes and witnesses at h = 8, 16, 32, with lossless packing and full leaf reconstruction as the two independent checks. Harness experiments/ns1003dw_subring.py part A, 0.8 s, PASS."
+ },
  "M.tie_free_coordinates": {
   "area": "padic",
   "expr": "e_j(T) = sum_i r_i (zeta - 1)^i,   v(e_j(T)) = min_i ( i + h . v_2(r_i) )  exactly, with NO ties",
@@ -258,6 +1360,7 @@
    "G.smooth"
   ],
   "holds_when": "r_i are the integer Hasse derivatives of the antipodal-difference vector of the subset-sum counts. The minimum is attained ONCE because the quantities i + h v_2(r_i) are pairwise distinct modulo h for i in [0,h), so the valuation formula is exact rather than a bound. Depth is the number of low-order bits on which the antipodal counts agree; the safety condition is Delta not zero, and its strengthening is 8 not dividing Delta.",
+  "killed_by": "32e7c5a7",
   "kind": "IDENTITY",
   "payoff": "The tie-freeness is what makes every later valuation computation exact rather than a lower bound -- it is the reason the ultrametric argument decides at all, and it converts the safety condition into a statement about integer subset-sum counts.",
   "provenance": [
@@ -268,8 +1371,9 @@
    }
   ],
   "read_depth": "COMMIT",
-  "standing": "LIVE",
+  "standing": "SUPERSEDED",
   "status": "PROVED",
+  "superseded_by": "M.parity_dichotomy",
   "symbols": {
    "Delta": "O.antipodal_deficiency",
    "T": "O.wall_pair",
@@ -283,6 +1387,182 @@
     "role": "p-adic valuation, v(2) = h"
    }
   },
-  "verified_how": "Exact on all 20 496 records of pair-free sets with m at most 6 at n = 16, and on 3 441 records of arbitrary sets at n = 16, 32, 64; harness experiments/ns1003aw_tie_free.py (2 s). The rigid family's 5h/2 - 6 reads as 2h + (h/2 - 6) in these coordinates."
+  "verified_how": "Exact on all 20 496 records of pair-free sets with m at most 6 at n = 16, and on 3 441 records of arbitrary sets at n = 16, 32, 64; harness experiments/ns1003aw_tie_free.py (2 s). The rigid family's 5h/2 - 6 reads as 2h + (h/2 - 6) in these coordinates.",
+  "why_closed": "The coordinates and the min-formula are right; the words \"with NO ties\" overreach and are false. The node's own holds_when gives the argument -- the quantities i + h.v_2(r_i) are pairwise distinct mod h \"for i in [0,h)\" -- so it establishes tie-freeness only WITHIN ONE OCTAVE, and it was then carried as unconditional. The tie sits exactly where the argument does not reach: at h = 32, d = 16, j = 7 a section with |F| = 13 has minimisers at i = 10 and i' = 42 = 10 + h, with v_2 dropping by 1, both giving 32.1+10 = 32.0+42 = 42, while the element's true valuation is 49 -- a Newton-polygon edge of slope -1/h, the ramification slope. The sub-octave half survives as M.suboctave_first_odd_wins; what replaces the unconditional reading is the parity dichotomy, which is PROVED and computes v whenever the minimiser count is odd."
+ },
+ "M.two_antipodal_merge_costs": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "92e1911c",
+    "file": "experiments/ns1003du_digitpath.py",
+    "kind": "COMPUTATION",
+    "measures": "the p-adic valuation of the difference of each antipodal pair, over every class c, via exact repeated division by (1 - zeta)",
+    "null": "the valuation is collected into a SET over all c, so any c-dependence would show as a set of size > 1; both sets are singletons at every conductor",
+    "scale": "h = 8, 16, 32, all h classes at each",
+    "verdict": "lift pair v = h exactly; class pair v = h/2 exactly; both independent of c"
+   }
+  ],
+  "expr": "v_p( zeta^c - zeta^(c+h) ) = v_p(2 zeta^c) = h   (LIFT-antipodal, what the tree merges);   v_p( zeta^c - zeta^(c+h/2) ) = h/2   (CLASS-antipodal, the spin zeta^(h/2))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Every class c, in R = Z[zeta_2h] at p = (1 - zeta). Exact and c-independent: the lift pair differs by the factor 2, whose valuation is the full octave h; the class pair differs by 1 - zeta^(h/2), whose valuation is 2^(v_2(h/2)) = h/2. Measured at h = 8, 16, 32 -- a single value at each conductor, over all c.",
+  "kind": "IDENTITY",
+  "latex": "v_{\\mathfrak p}\\!\\left(\\zeta^c-\\zeta^{c+h}\\right)=h,\\qquad v_{\\mathfrak p}\\!\\left(\\zeta^c-\\zeta^{c+h/2}\\right)=h/2",
+  "payoff": "Separates the two objects the campaign calls antipodal and prices them. The crystalline tree merges the LIFT pair (x, -x) and therefore pays the full octave per level; the CLASS pair (c, c+h/2) -- the spin, whose square is the sibling sign -1 -- costs half as much. A tower built on the cheaper pair would HALVE THE CONSTANT of the digit-path staircase and leave its quadratic SHAPE untouched: worth having, not a way out. It also guards the naming: these are two different pairs, not two readings of one.",
+  "provenance": [
+   {
+    "anchor": "    which is what the tree merges, pays the full octave h per merge.  The CLASS-antipodal pair",
+    "commit": "92e1911c",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003du_digitpath.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "c": {
+    "range": "0 to h-1, and the values do not depend on it",
+    "role": "a class on the circle"
+   },
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor; also the octave v_p(2)"
+   },
+   "zeta": "O.circle"
+  },
+  "verified_how": "Exact repeated division by p = (1 - X) in Z[X]/(X^h + 1), using the closed-form quotient q_i = q_{i-1} + a_i with q_0 = (a_0 - sum_{i>=1} a_i)/2; no floating point. Harness experiments/ns1003du_digitpath.py M4, PASS. Consistent with the independently banked law v(1 - zeta^t) = 2^(v_2(t))."
+ },
+ "M.two_leaf_node_is_one_distance": {
+  "area": "padic",
+  "expr": "merging leaves c_1 != c_2 gives the coefficient valuation profile ( 0, 2^{v_2(c_1 - c_2)}, 0 ) -- the same for all FOUR sign choices",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Any two distinct classes. From s_1 + s_2 = s_1(1 + s_2/s_1) with s_2/s_1 = +- zeta^{c_2 - c_1}, and v(1 +- zeta^t) = 2^{v_2(t)} for 0 &lt; |t| &lt; h -- both signs, since v_2(t) = v_2(t+h) whenever v_2(t) &lt; k.",
+  "kind": "IDENTITY",
+  "payoff": "The atom of the whole tower: one node stores exactly the 2-adic distance of its two leaves and nothing else, and the lifts are already invisible at the very first merge. Everything above is that one number plus the merge rule.",
+  "provenance": [
+   {
+    "anchor": "$$\\bigl(0,\\;2^{\\,v_2(c_1-c_2)},\\;0\\bigr)\\qquad\\text{for \\emph{all four} sign choices.}$$",
+    "commit": "427e3b52",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c_1": {
+    "range": "[0,h)",
+    "role": "a leaf class"
+   },
+   "c_2": {
+    "range": "[0,h)",
+    "role": "the sibling leaf class"
+   },
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor"
+   },
+   "v": {
+    "range": "non-negative integers, v(2) = h",
+    "role": "the p-adic valuation"
+   },
+   "zeta": {
+    "range": "mu_{2h}",
+    "role": "primitive 2h-th root of unity"
+   }
+  },
+  "verified_how": "Proved in two lines; N1 checks it on 2576 cells including all four sign choices per pair. Harness experiments/ns1003dn_node.py, banked in the same commit."
+ },
+ "M.v_le_i0": {
+  "area": "padic",
+  "expr": "v(e_j(T)) &lt;= i_0 = min{ i : N_i odd }     [REFUTED]",
+  "holds_in": [
+   "G.smooth",
+   "G.general"
+  ],
+  "holds_when": "Proposed for any class set, any section, every layer. It would have CLOSED (K1) outright, since i_0 is finite by M.i0_is_finite_and_section_free and a finite upper bound on v means e_j(T) != 0. Recorded as a tombstone so the guess is not made again.",
+  "killed_by": "44446ad9",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "#### `[X]` And it refutes the obvious bound",
+    "commit": "44446ad9",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "N_i": {
+    "range": "Z",
+    "role": "integer binomial moment of the signed j-th slice"
+   },
+   "T": "O.wall_pair",
+   "e_j": "O.e_j",
+   "i_0": {
+    "range": "non-negative integers",
+    "role": "the index of the first odd binomial moment"
+   },
+   "v": {
+    "range": "non-negative integers, v(2) = h",
+    "role": "the p-adic valuation"
+   }
+  },
+  "verified_how": "none -- proposed on the strength of i_0 being finite, and refuted in the same commit that proposed it. The minimum can sit at an i &lt; i_0 with N_i EVEN, and a tie there pushes v past i_0.",
+  "why_closed": "FALSE, with 17 explicit counterexamples at h = 32 and h = 64 (NP5) -- e.g. h = 64, d = 16, j = 7 has i_0 = 74 and a section with v = 81. The error: i_0 is the first ODD binomial moment, but the minimum of h.v_2(N_i)+i can sit at an i &lt; i_0 with N_i EVEN, and a tie there pushes v past i_0. The 17 counterexamples are the same phenomenon as the tie that refuted (U): v &gt; i_0 forces v &gt; min, and v &gt; min forces a tie. Recorded in THE_OCTAVE_CHAIN.md so the guess is not made again."
+ },
+ "M.valuation_quantization": {
+  "area": "padic",
+  "evidence": [
+   {
+    "commit": "7714732b",
+    "file": "experiments/ns1003dw_subring.py",
+    "kind": "COMPUTATION",
+    "measures": "the exact p-adic valuation of every node at every level, by repeated exact division by (1 - X), tested against divisibility by min(2^l, h)",
+    "null": "the divisor is the CAPPED quantity; the uncapped 2^l form was tried first and fails at the root, so the test discriminates between the two",
+    "scale": "h = 8, 16, 32, twenty-five random codewords each, 5525 nodes in total",
+    "verdict": "zero violations in 5525 nodes"
+   }
+  ],
+  "expr": "v_p(level-l node) is a multiple of min(2^l, h);  the cap is real -- a rational integer m has v_p(m) = h v_2(m), and at the root 2^l = 2h exceeds h",
+  "holds_when": "Every node at every level of the crystalline tower. The level-l node lies in a subring whose uniformiser has ramification index 2^l in the big ring, so its valuations land in 2^l.Z -- but the index caps at h, because once the node is a rational integer m one has v_p(m) = h v_2(m), a multiple of h and not of 2^l > h. The uncapped form is FALSE at the root and was corrected before banking.",
+  "kind": "IDENTITY",
+  "latex": "v_{\\mathfrak p}\\big(f_\\ell\\big)\\in \\min(2^{\\ell},h)\\cdot\\mathbb{Z}",
+  "payoff": "Compresses any valuation-carrying certificate: the low log_2 min(2^l,h) bits of a level-l valuation are structurally zero and need not be transmitted. It also records the cap as a fact about the tower rather than an implementation detail -- the subring ladder stops mattering exactly when the node becomes a rational integer.",
+  "provenance": [
+   {
+    "anchor": "C  VALUATION QUANTIZATION.  v_p of a level-l node is a multiple of min(2^l, h): the",
+    "commit": "7714732b",
+    "date": "2026-09-12",
+    "file": "experiments/ns1003dw_subring.py"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "h": {
+    "range": "h = 2^k",
+    "role": "half the conductor; the cap and the octave"
+   },
+   "l": {
+    "range": "0 to k",
+    "role": "the level index"
+   },
+   "v_p": {
+    "range": "non-negative integers, or infinity on zero",
+    "role": "the valuation at p = (1 - zeta)"
+   }
+  },
+  "verified_how": "Exact repeated division by p = (1 - X) in Z[X]/(X^h + 1) using the closed-form quotient; no floating point. 5525 nodes across h = 8, 16, 32, zero violations. Harness experiments/ns1003dw_subring.py part C, PASS."
  }
 }
