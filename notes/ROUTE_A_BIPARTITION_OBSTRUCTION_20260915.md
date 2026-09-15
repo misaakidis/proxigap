@@ -93,6 +93,38 @@ It removes a whole class of attempts, which is worth more than the class was.
   smarter split. That is a narrower target than route A had this morning, and it is the one route A
   should now take.
 
+## 7. Amendment (same day): the degeneracy is not about bipartitions
+
+Asked whether the problem could be posed as continuity plus a unique preimage-to-image map, the one
+precise version worth testing was the **derivative**: decompose by one-point deletions rather than
+by a bipartition. That is `M.balance`, the Euler identity
+
+> **(EU)** `j·e_j(T) = Σ_{s∈T} s·e_{j−1}(T∖s)`, `s = ε_sζ^s` a unit.
+
+Its terms are not a bipartition at all. The deleted sets have **odd** size `2j−1`, so they have no
+self-dual layer of their own, and conjugation sends layer `j−1` of `T∖s` to layer `j` of the *same*
+deleted set — not to another term. **§1's involution does not act on these terms.** I expected that
+to break the even count.
+
+`[X]` **It does not.** Measured in `ns1003ee_derivative.py` (`PASS E1–E4`, 6 s), 14 cells: the count
+is even in every one, and for an **independent** reason —
+
+> the minimum is attained at **exactly the odd classes** `s`, all `h/2` of them, at the common
+> valuation `h/2 − 2`, while every even class sits strictly deeper. That is the octave rigidity of
+> the odd part (`ns1003dk` D2/D3: the odd classes' valuations are section-free and equal), and
+> `h/2` is even.
+
+So two structurally different decompositions — one with a forced involution, one with none — give an
+even minimiser count by two different mechanisms. That is evidence the degeneracy belongs to **the
+self-dual layer itself**, not to any particular way of cutting it up, and it widens §6's "closed"
+row from bipartitions to the derivative decomposition as well.
+
+**What it does not damage.** `ns1003ed`'s digit law is decomposition-agnostic: an even count at the
+first digit only means *go to the next digit*, and `c_k` is defined for any family of terms. E4 runs
+the digit law on the Euler terms and recovers `v(e_j)` exactly, unique minimiser, in all 14 cells —
+exactly as it did on the bipartition terms. **No re-decomposition removes the need for the digit
+calculus; it is the engine, whichever decomposition is chosen.**
+
 ## Fence
 
 §1 and §2 are proofs, given above and verified (O1: 1 800+ term pairs; O2: 190 cases). §3 is a proof
@@ -101,5 +133,8 @@ and is checked on `899` bipartitions. §4 is **measured, not proved**: `0` of `1
 claimed. §5 refutes (MAX) on `8` cells. The engine cited, `M.parity_dichotomy`, is taken from the
 ledger at `PROVED` and used, not re-derived. Nothing here proves or disproves `(K1)`, `(K2)`, `(D)`
 or `(2D)`; nothing touches `δ*`; nothing is banked in `corpus/`.
+
+§7 is measured in `ns1003ee_derivative.py` on 14 cells: the Euler identity and the argmin-is-the-odd-classes
+fact are checked, not proved for all `h`.
 
 **The prize is not proved.**
