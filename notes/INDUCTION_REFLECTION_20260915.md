@@ -73,6 +73,13 @@ So: **odd `|T|` closes entirely at `n ≤ 16` and 94.1 % at `n = 32`; even `|T|`
 > measured at n ≤ 32"*. The `n = 32, |T| = 5` row refutes it — 32 768 of 559 104 layers survive.
 > The assert in G2 caught it. Retracted; the table above is the corrected statement.
 
+> **Superseded (later and stronger).** `notes/GALERKIN_ENERGY_GATE_20260915.md` §4 adds a second,
+> archimedean gate — `N_J(T∖s) ≠ N_{J−1}(T∖s)` where `N_i = ‖e_i‖²/h`, proved by Cauchy–Schwarz on
+> the same peel identity — which closes **all** of those 32 768 layers and, together with the
+> `C(t,J)`-odd gate, every layer at `n ≤ 32` except `|T|` even, `J = |T|/2`. The table above stands
+> as the record of what the *valuation* gate alone does; the reduction to the central layer that §1
+> predicts structurally is achieved there in full.
+
 ---
 
 ## 3. At the central pair the two records are conjugate up to a unit `[P]`
