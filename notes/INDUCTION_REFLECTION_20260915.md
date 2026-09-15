@@ -214,6 +214,71 @@ Measured firing rate: **57.1 %** of fold‑injective 6‑sets at `n = 16`; **0 %
 
 ---
 
+## 7a. The equivalence at `h = 32`, and why fold-injectivity is the whole content `[T]`
+
+The §5.2 equivalence could easily have been a small-conductor artifact. It is not.
+
+**(a) `n = 64`, exhaustive.** Scratch run `stress64.py` → `s64.log`. Both sides are
+translation-equivariant, so `0 ∈ T'` is WLOG.
+
+| `|T'|` | fold-injective sets with `0` | root-of-unity | reflective | (RSC) | (SCC) |
+|---|---|---|---|---|---|
+| 3 | 1 860 (exhaustive) | 90 | 90 | holds | holds |
+| 5 | 503 440 (exhaustive) | 2 100 | 2 100 | holds | holds |
+| 7 | 400 000 (random) | 225 | 225 | holds | holds |
+
+The reflective counts also match the §5.2 closed form again: `2h·C((h−2)/2,j)·2^j` times the
+fraction `|T'|/2h` of translates containing 0 gives `1920·3/64 = 90` and `26880·5/64 = 2100`.
+
+> `[X]` The first run of this test reported "reflective but NOT self-conjugate" for `(0,1,2)` —
+> which §5.1 *proves* impossible. The cause was a sign error in a bitmask rotation prefilter
+> (`supp(x)+e` tested against `supp(conj x)` where `supp(x)−e` was meant). The proof caught the
+> bug, not the other way round. Fixed; the table above is the corrected run.
+
+**(b) Fold-injectivity is exactly what makes the equivalence true.** Harness G9(b) scans **all**
+odd-size subsets of `ℤ/n`, fold-injective or not:
+
+| `n` | `|T'|` | subsets | self-conjugate | reflective | self-conj. not reflective |
+|---|---|---|---|---|---|
+| 8 | 3 | 56 | 40 | 24 | 16, **all non-fold-injective** |
+| 8 | 5 | 56 | 48 | 16 | 32, all non-fold-injective |
+| 16 | 3 | 560 | 208 | 112 | 96, all non-fold-injective |
+| 16 | 5 | 4 368 | 1 824 | 320 | 1 504, all non-fold-injective |
+| 16 | 7 | 11 440 | 2 448 | 560 | 1 888, all non-fold-injective |
+
+Without fold-injectivity the implication fails massively — 1 824 self-conjugate against 320
+reflective at `n = 16, |T'| = 5`. The converse never fails, as §5.1 (which uses no
+fold-injectivity) requires. **So (RSC) is a statement in which fold-injectivity does all the
+work** — which is exactly the shape (K1) has to have.
+
+---
+
+## 7b. A failed reduction, recorded `[X]`
+
+I attempted to reduce (SCC) to a valuation-free counting statement on `ℤ/h` by applying Lam–Leung
+to `conj(e_j) − ζ^{−m}e_j = 0`. **The derivation was wrong and is retracted.**
+
+The relation module of the `2h`-th roots of unity over `ℤ` is spanned by `ζ^c + ζ^{c+h}`, so a
+vanishing integer combination `Σ a_c ζ^c = 0` obeys **`a_c = a_{c+h}`**, not `a_c + a_{c+h} = 0`.
+With the correct form, the "shadow" is the **signed** difference `D_y = N_y − N_{y+h}` — which is
+just the coefficient vector of `e_j` in the ℤ-basis `1, ζ, …, ζ^{h−1}`. That is the hypothesis
+restated, not a weakening; there is no free descent here.
+
+The version I derived from the wrong form — that the *sum* `M_y = N_y + N_{y+h}` is symmetric about
+`m/2`, hence `σ(B) − m ∈ B` for `B = T' mod h` — is **false as a combinatorial statement**:
+`B = {0,1,2,4,6} ⊂ ℤ/8` has pair-sum multiset symmetric under `y ↦ −y` yet `σ(B) − 0 = 13 ≡ 5 ∉ B`
+(scratch run `shadow2.py`; the same counterexample dilates to `{0,2,4,8,12}` at `h=16`,
+`{0,4,8,16,24}` at `h=32`, `{0,8,16,32,48}` at `h=64`).
+
+What Lam–Leung **does** give, correctly and usefully:
+
+> **(EQD)** `[P]` `e_J(T) = 0` ⟺ the `J`-subset sums of `T` are **equidistributed between every
+> antipodal pair** of residues mod `2h`: `#{S : σ(S) ≡ y} = #{S : σ(S) ≡ y+h}` for all `y`.
+
+(In particular `C(t,J)` must be even — that is the free gate of §1, recovered.)
+
+---
+
 ## 8. What this changes about where to look
 
 1. **The 2‑adic dead end is now explained, not just observed.** §3 proves the two central records
@@ -231,13 +296,20 @@ Measured firing rate: **57.1 %** of fold‑injective 6‑sets at `n = 16`; **0 %
 3. **The odd sizes are nearly free.** 100 % at `n ≤ 16`, 94.1 % at `n = 32`. If the residual 5.9 %
    at `n = 32, |T| = 5` has a pattern, the odd half may close outright.
 
+5. **(RSC) is a rigidity statement, and it is the right kind.** Reflectivity of `T'` is equivalent
+   to `conj(e_i(T')) = ζ^{−2μi}e_i(T')` for **every** `i` (§5.1); the hypothesis gives it for the
+   single central `i = j`. So (RSC) says a one-layer arithmetic symmetry propagates to all layers —
+   **and §7a(b) shows it is fold-injectivity that makes it propagate.** Any proof must therefore
+   use fold-injectivity somewhere other than through a valuation, since §3 has shown valuations
+   cannot see the difference at all.
+
 4. **The Tao route stays closed.** `notes/UP_LOCUS_REFUTED_20260915.md` — the additive uncertainty
    principle is *not* restored on the fold‑injective locus; the half‑combs violate it. Nothing here
    reopens it.
 
 ### What is owed and is not claimed
 
-- (RSC) and (SCC) are `[C]`, verified exhaustively at `n ≤ 32` only.
+- (RSC) and (SCC) are `[C]`, verified exhaustively at `n ≤ 64` for `|T'| ≤ 5` and sampled at `|T'| = 7`.
 - §2's census is `[M]` and has already been wrong once (see the `[X]` in §2).
 - **(K1) alone does not prove prize safety.** `THE_OCTAVE_CHAIN.md` Finding 1 (`:1566`) records that
   the safety half additionally needs S1c, S1e, **S2 (general lines — unowned)**, S3, S4. The

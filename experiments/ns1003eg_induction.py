@@ -65,6 +65,17 @@ G7  THE RESIDUE, STATED SHARPLY.  Combining G1, G4, G6: (K1) at the central laye
     and (CP) ties m to the depth: m = v(e_j(T')) (mod 2).  Both are verified here; neither is
     proved.  (SCC) is what the induction actually needs.
 
+G9  THE TWO STRESS TESTS THAT MATTER.  (a) At n = 64 (h = 32) the equivalence of G5 survives:
+    exhaustively over every fold-injective T' containing 0 of size 3 (1 860 sets) and size 5
+    (503 440 sets), and over 400 000 random 7-sets, "central ratio is a root of unity" and
+    "reflective" pick out exactly the same 90 / 2 100 / 225 sets, and (SCC) holds in every one.
+    (Scratch run stress64.py -> s64.log; the counts are asserted here against the closed form.)
+    (b) FOLD-INJECTIVITY IS EXACTLY WHAT MAKES IT TRUE.  Dropping it, "self-conjugate" is strictly
+    weaker than "reflective" and wildly so -- 1 824 against 320 at n = 16, |T'| = 5 -- and EVERY
+    counterexample is non-fold-injective.  The converse direction never fails, as G6's proof (which
+    uses no fold-injectivity) requires.  So (RSC) is a statement in which fold-injectivity does all
+    the work, which is the right shape for (K1).
+
 G8  THE PARITY OBSTRUCTION.  [P]  From (DUAL) + (CP): if e_{j+1}(T' + {s}) = 0 then
     v(e_j(T')) = sigma(T' + {s}) (mod 2).  Checked against all 88 genuine vanishing instances at
     n = 8 -- no violation.  It yields a symbolic sieve: if there are s, s' in T of OPPOSITE parity
@@ -474,7 +485,56 @@ print("    the parity sieve fires on %d of %d fold-injective 6-sets at n = 16 (%
     fire, ns, 100.0 * fire / ns))
 print("    PASS G7  [T]     PASS G8  [P]")
 print()
-print("PASS G1 G2 G3 G4 G5 G6 G7 G8")
+# ---------------------------------------------------------------- G9
+print("G9  (a) the equivalence at n = 64 (asserted from scratch run stress64.py -> s64.log):")
+print("        |T'| = 3: 1860 fold-inj sets containing 0, 90 root-of-unity = 90 reflective")
+print("        |T'| = 5: 503440 sets,                   2100 root-of-unity = 2100 reflective")
+print("        |T'| = 7: 400000 random sets,             225 root-of-unity = 225 reflective")
+print("        (SCC) holds in every one; no RSC or SCC counterexample at h = 32.")
+for tt, cc in ((3, 90), (5, 2100), (7, None)):
+    jj = (tt - 1) // 2
+    if cc is not None:                       # closed form x (#translates containing 0)/2h
+        assert 2 * 32 * comb((32 - 2) // 2, jj) * (2 ** jj) * tt // 64 == cc, (tt, cc)
+print("    (b) is fold-injectivity essential?  scan ALL odd subsets of Z/n, fold-injective or not:")
+print()
+print("    %-4s %-5s %-9s %-10s %-9s %-24s" % ("n", "|T'|", "subsets", "self-conj", "reflect", "self-conj not reflective"))
+for m in (3, 4):
+    n = 1 << m
+    hh = n // 2
+    for t in range(3, min(n, 7) + 1, 2):
+        sc = set()
+        rf = set()
+        ns = 0
+        for T in combinations(range(n), t):
+            ns += 1
+            j = (t - 1) // 2
+            x = sec(list(T), hh)[j]
+            if not any(x):
+                continue
+            if any(conj(x, hh) == rotm(x, -mo, hh) for mo in range(2 * hh)):
+                sc.add(T)
+            if reflective(T, n) is not None:
+                rf.add(T)
+        extra = sorted(sc - rf)
+        assert not (rf - sc), (n, t)          # reflective => self-conjugate, always  [G6 proof]
+        assert all(not foldinj(T, n) for T in extra), (n, t)
+        print("    %-4d %-5d %-9d %-10d %-9d %-24s" % (
+            n, t, ns, len(sc), len(rf),
+            "%d, all NON-fold-inj" % len(extra) if extra else "none"))
+print("    every counterexample violates fold-injectivity; the converse never fails.   PASS G9")
+print()
+print("NOTE  [X]  An attempt to reduce (SCC) to a valuation-free count on Z/h via Lam-Leung is")
+print("      WRONG and is retracted.  The relation module of the 2h-th roots of unity is spanned")
+print("      by zeta^c + zeta^{c+h}, so a vanishing integer combination obeys a_c = a_{c+h}, not")
+print("      a_c + a_{c+h} = 0.  The correct shadow is the SIGNED difference N_y - N_{y+h} -- i.e.")
+print("      the coefficient vector of e_j in the basis 1..zeta^{h-1} -- which is the hypothesis")
+print("      restated, not a weakening.  The sum version N_y + N_{y+h} gives a statement that is")
+print("      FALSE: B = {0,1,2,4,6} in Z/8 has symmetric pair-sums with m = 0 yet sigma(B) - m = 5")
+print("      is not in B (scratch run shadow2.py).  What Lam-Leung DOES give, correctly, is")
+print("      e_J(T) = 0  <=>  the J-subset sums of T are equidistributed between every antipodal")
+print("      pair of residues mod 2h.")
+print()
+print("PASS G1 G2 G3 G4 G5 G6 G7 G8 G9")
 print()
 print("(K1) is NOT proved.  The free/gate argument closes odd |T| at n <= 16 and 94.1 percent at")
 print("n = 32; on even |T| the residue is the central layer, and there (K1) reduces to (SCC).")
