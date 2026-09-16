@@ -134,11 +134,42 @@ reaching it. (At `h = 32` the formula does not yet apply: 64 against 74.)
 `k = 6` and `k = 7` reproduce the earlier exact-arithmetic values 160 and 324 exactly — an
 independent check on the packed ring.
 
+`k = 10` completes the row: ground `2554 = 5h/2 − 6`, best `2564 = 2.5039h`, excess `+4`,
+`3h − v_max = 508`. The excess over `5h/2` across `k = 6…10` is `0, +4, +4, +4, +4` — constant.
+
 **What this does and does not settle.** It removes the one concrete alternative that would have
 killed the conjecture, and it is the strongest evidence for (DEPTH2) there is. It does **not** make
-it a theorem: every `v_max` here is a greedy lower bound on **one** family, the global argmax over
-all fold-injective sets is known exhaustively only at `h = 8` (where it is a two-point wall set,
-`T = \{0,1,2,4,5,6\}`), and `h = 2^19` remains extrapolation.
+it a theorem, and one of the caveats has since bitten — see §3b.
+
+### 3b `[X]` The wall family is *not* the global argmax, and that weakens §3a
+
+§3a's numbers are all climbs on the **wall** family `V = ℤ/h ∖ \{0, h/2\}`, justified by `h = 8`,
+where the exhaustive argmax is a wall set. An exhaustive scan at `h = 16` — **all 14 348 906**
+fold-injective `T` containing 0 (translation is WLOG), every layer, 2 673 s, scratch
+`a2.py → a2.log` — says that justification does not survive:
+
+| `h` | global max `v` | `v/h` | the **wall** family reaches | argmax |
+|---|---|---|---|---|
+| 8 | 8 | 1.000 | 8 | a wall set, `\|T\| = 6` |
+| **16** | **30** | **1.875** | **24** (`= 1.500h`) | **not a wall**: `\|T\| = 10`, fold `= ℤ/16 ∖ \{4,9,11,12,13,15\}` |
+
+So at `h = 16` the wall family sits **25 % below** the true maximum. Every `v_max` in §3a is
+therefore a lower bound for a family that is **provably not optimal**, and §3a's slack column
+(32, 60, 124, 252, 508) is **optimistic**. The honest reading of §3a is weaker than it was written,
+and that is this note's correction to itself.
+
+Two things soften it, and neither rescues the framing:
+
+1. **(DEPTH2) is now verified exhaustively at `h = 16`** — `30 < 48 = 3h`, over 14.3 million sets
+   and every layer. That is far stronger evidence than any climb, and it is new.
+2. The `h = 16` argmax has visible structure — an **antipodal pair at distance `h/2`** plus an
+   **arithmetic progression of odd terms, step 2**. Scanning that generalised family at `h = 32`
+   reaches 64, **exactly the wall value**, not above it (scratch `fam.py → fam.log`). So the `h = 16`
+   excess does not obviously persist.
+
+A joint greedy climb over fold, section and layer does *worse* than the wall climbs (24, 50, 63 at
+`h = 16, 32, 64` against 24, 64, 160) — greedy gets stuck, so it is not a substitute. **The true
+global maximum at `h ≥ 32` is unknown.**
 
 ---
 

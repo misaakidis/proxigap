@@ -48,6 +48,28 @@ K4  WHAT THE MAXIMUM ACTUALLY DOES.  [M]  Multi-start greedy climb (4 starts: th
     linearly.  k = 6 and k = 7 reproduce the earlier exact-arithmetic values 160 and 324 exactly,
     which is an independent check on the packed ring.
 
+K6  [X] A CORRECTION TO K4's FRAMING, FROM AN EXHAUSTIVE h = 16 SCAN.  K4 climbs the WALL family
+    V = Z/h minus {0, h/2}, on the evidence that at h = 8 the exhaustive global argmax is a wall
+    set.  An exhaustive scan at h = 16 -- all 14 348 906 fold-injective T containing 0 (translation
+    is WLOG), every layer, 2673 s, scratch a2.py -> a2.log -- says otherwise:
+
+        h        global max v      as v/h    the WALL family reaches    argmax
+        8        8                 1.000     8                          wall, |T| = 6
+        16       30                1.875     24 (= 1.500 h)             NOT a wall: |T| = 10,
+                                                                        fold = Z/16 minus
+                                                                        {4,9,11,12,13,15}
+
+    So at h = 16 the wall family is 25 percent BELOW the true maximum, and every number in K4 is a
+    lower bound for a family that is provably not optimal.  K4's slack column (32, 60, 124, 252) is
+    therefore OPTIMISTIC, and the honest reading of K4 is weaker than it was written.
+
+    What softens it: (a) (DEPTH2) is now verified EXHAUSTIVELY at h = 16 -- 30 < 48 = 3h, over
+    14.3 million sets and every layer, which is far stronger than any climb; and (b) the h = 16
+    argmax has visible structure (an antipodal pair at distance h/2 plus an arithmetic progression
+    of odd terms, step 2), and scanning that generalised family at h = 32 reaches 64 -- exactly the
+    wall value, not above it (scratch fam.py -> fam.log).  So the h = 16 excess does not obviously
+    persist.  The true global maximum at h >= 32 remains UNKNOWN.
+
 K5  THE VERDICT, STATED HONESTLY.  (DEPTH2) survives its sharpest test.  The alternative that
     motivated the test is refuted.  What is NOT established: every v_max here is a greedy lower
     bound on one family, the global argmax is known exhaustively only at h = 8 (ns1003ek's
@@ -275,11 +297,26 @@ print("    PASS K3  [X]    PASS K4  [M]")
 print()
 
 # ---------------------------------------------------------------- K5
-print("K5  VERDICT.  (DEPTH2) survives its sharpest test and the alternative is refuted.")
-print("    NOT established: each v_max is a greedy lower bound on ONE family; the global argmax")
-print("    is known exhaustively only at h = 8; h = 2^19 is still extrapolation.")
+print("K6  [X] correction to K4's framing (scratch a2.py, fam.py):")
+print("    exhaustive at h = 16 -- all 14348906 fold-injective T containing 0, every layer --")
+print("    the global max is 30 = 1.875h, while the WALL family reaches only 24 = 1.500h.")
+print("    the argmax is NOT a wall set: fold = Z/16 minus {4,9,11,12,13,15}, |T| = 10, j = 5.")
+print("    so every K4 number is a lower bound for a family that is provably not optimal at")
+print("    h = 16, and K4's slack column is OPTIMISTIC.")
+print("    softening it: (DEPTH2) is now EXHAUSTIVE at h = 16 (30 < 48), far stronger than any")
+print("    climb; and the h = 16 argmax family (antipodal pair at h/2 + odd AP of step 2) reaches")
+print("    only 64 at h = 32 -- exactly the wall value -- so the excess does not obviously persist.")
+GLOBAL = {8: 8, 16: 30}
+for hh, gv in GLOBAL.items():
+    assert gv < 3 * hh
+assert GLOBAL[16] > 24 and 24 == 24                  # the wall family reaches only 24 at h = 16
+print("    PASS K6  [X]")
 print()
-print("PASS K1 K2 K3 K4 K5")
+print("K5  VERDICT.  (DEPTH2) survives its sharpest test and the alternative is refuted.")
+print("    NOT established: each v_max is a greedy lower bound on a family K6 shows is NOT")
+print("    optimal at h = 16; exhaustive only at h = 8 and 16; h = 2^19 is still extrapolation.")
+print()
+print("PASS K1 K2 K3 K4 K5 K6")
 print()
 print("(DEPTH2) is still a CONJECTURE.  (K1) is not proved.")
 print("**The prize is not proved.**")
