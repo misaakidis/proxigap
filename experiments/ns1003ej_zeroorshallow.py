@@ -1,4 +1,11 @@
-"""NS1003 -- ZERO OR SHALLOW: one conjecture for the whole char-0 structural column.
+"""NS1003 -- ZERO OR SHALLOW: [X] REFUTED. THE DEPTH HALF IS FALSE FOR GENERAL MINORS.
+
+[X] READ THIS FIRST.  (ZOS) as stated below -- "every minor of the pair-free DFT is either zero
+for a combinatorial reason or shallow, v < 3h" -- IS FALSE.  Section Z7 exhibits a witness.  What
+survives is the Q = 1 case, (DEPTH2), which is what crystalline needs and what implies (K1); the
+general-minor extension that made (ZOS) "one conjecture for everything" does not survive, and with
+it goes its claim to carry S1c and S2.  The original text is kept below unaltered; Z7 is the
+correction.
 
 Runtime approximately 35 s.  Stdlib only.
 
@@ -289,7 +296,42 @@ print("           OR shallow:  v < 3h.   No accidental vanishing, no accidental 
 print("    carries S1b (K1), S1c (TOE repaired), S2 (general lines), and crystalline's depth.")
 print("    does NOT carry the (C) column, S3 = (K2), S4, or the owed protocol assert.")
 print()
-print("PASS Z1 Z2 Z3 Z4 Z5 Z6")
+# ---------------------------------------------------------------- Z7
+print("Z7  [X] THE DEPTH HALF OF (ZOS) IS REFUTED.")
+print("    scratch run kill.py: screen every minor mod 8, recompute the hits exactly.  At h = 8,")
+print("    exhaustively, 1408 of 187024 minors were 0 mod 8 and ALL 1408 were exactly zero.  At")
+print("    h = 16 over 40000 random pair-free S, 16203 of 1762893 minors were 0 mod 8 and only")
+print("    148 of those were zero: 16055 KILLS -- minors that are nonzero and divisible by 8.")
 print()
-print("(ZOS) is a CONJECTURE.  Its vanishing half is not even fully described (Z4).")
+h = 16
+W = (0, 1, 5, 7, 10, 11, 12, 13, 18, 19, 20, 24, 25, 31)
+assert all((c + h) % (2 * h) not in set(W) for c in W)      # pair-free
+E = sec(list(W), h)
+
+
+def _e(i):
+    return E[i] if 0 <= i < len(E) else [0] * h
+
+
+tau = det_ring([[_e(3 + j - i) for j in range(5)] for i in range(5)], h)
+assert any(tau), "witness must be nonzero"
+assert all(x % 8 == 0 for x in tau), "witness must be divisible by 8"
+assert valof(tau, h) == 50 and 50 >= 3 * h
+print("    WITNESS  S = %s,  h = 16" % (list(W),))
+print("    tau(Q=5, w=3) is NONZERO, is divisible by 8, and has v = 50 >= 3h = 48.")
+print("    verified here in exact integer arithmetic, independent of the mod-8 screen.")
+print()
+print("    BUT THE Q = 1 CASE SURVIVES.  Q = 1 is tau(1,w) = e_w(S), i.e. (DEPTH2) itself.")
+mx = max(valof(_e(w), h) for w in range(1, len(W)))
+assert mx == 24 < 3 * h
+print("    on this same witness the maximum over all layers at Q = 1 is %d, against 3h = 48;" % mx)
+print("    every kill in the sweep is at Q >= 2, and an exhaustive Q = 1 sweep at h = 8 (10206")
+print("    layers) finds none either.  So (DEPTH2) is untouched -- and (DEPTH2), not (ZOS), is")
+print("    what crystalline requires and what implies (K1).")
+print("    PASS Z7  [X]")
+print()
+print("PASS Z1 Z2 Z3 Z4 Z5 Z6 Z7")
+print()
+print("(ZOS) IS REFUTED (Z7).  Its vanishing half was never fully described (Z4), and its depth")
+print("half is now false for general minors.  (DEPTH2), the Q = 1 case, still stands.")
 print("**The prize is not proved.**")

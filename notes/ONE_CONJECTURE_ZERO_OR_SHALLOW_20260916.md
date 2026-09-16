@@ -1,4 +1,35 @@
-# One conjecture: **zero or shallow**
+# One conjecture: **zero or shallow** — `[X]` REFUTED
+
+> ## `[X]` 2026-09-16, same day: the depth half of (ZOS) is FALSE.
+>
+> The falsification search this note itself specified ("What would falsify it: one pair-free `S` and
+> one `λ` with `8 \mid s_λ(ζ^S)` and `s_λ ≠ 0`") found 16 055 of them. **Witness**, verified in exact
+> integer arithmetic:
+>
+> `S = \{0,1,5,7,10,11,12,13,18,19,20,24,25,31\} ⊂ ℤ/32` (pair-free), `h = 16`, `Q = 5`, `w = 3`:
+> `τ` is **nonzero**, is **divisible by 8**, and has `v = 50 ≥ 3h = 48`.
+>
+> Sweep: at `h = 8`, exhaustively, 1 408 of 187 024 minors were `≡ 0 \bmod 8` and **all 1 408 were
+> exactly zero** — clean. At `h = 16`, over 40 000 random pair-free `S`, 16 203 of 1 762 893 minors
+> were `≡ 0 \bmod 8` and **only 148** of those were zero: **16 055 kills**, about 0.9 % of minors.
+> Not a rare accident.
+>
+> **What survives: the `Q = 1` case, (DEPTH2).** Every kill is at `Q ≥ 2`. On the witness itself the
+> maximum over all layers at `Q = 1` is 24 against `3h = 48`, and an exhaustive `Q = 1` sweep at
+> `h = 8` (10 206 layers) finds none. `Q = 1` is exactly `e_j(T)` — which is what crystalline
+> requires and what implies (K1).
+>
+> **What is lost.** (ZOS)'s whole selling point was that one statement carried S1b + S1c + S2 +
+> crystalline. The extension from `Q = 1` to general minors is what carried **S1c** and **S2**, and
+> that extension is false. So **there is no longer one conjecture for the char-0 structural
+> column** — §4 below overstates, and this is the correction. (DEPTH2) carries S1b and crystalline
+> and nothing more.
+>
+> Harness `experiments/ns1003ej_zeroorshallow.py` §Z7; scratch `kill.py → kill.log`,
+> `verify_kill.py`. Everything below is kept unaltered as the record of what was claimed.
+
+---
+
 
 *2026-09-16. Harness `experiments/ns1003ej_zeroorshallow.py` (0.3 s, `PASS Z1 … Z6`). Scratch runs
 `llschur.py`, `rect.py`, `cell.py`. Supersedes nothing; it generalises

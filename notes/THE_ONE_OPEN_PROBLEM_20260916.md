@@ -189,6 +189,10 @@ fixed fold*. What is missing is the ground term `c_∅`.
   refutes the one alternative that would have killed it, but changes nothing about that status.
 - §3's table would be strengthened most cheaply by an exhaustive scan at `h = 16` over all sizes,
   and by climbs from several starts at `h = 256, 512`.
+- **`[X]` The generalisation of (DEPTH2) to all DFT minors, banked later the same day as (ZOS)
+  (`notes/ONE_CONJECTURE_ZERO_OR_SHALLOW_20260916.md`), is REFUTED** — a pair-free `S` at `h = 16`
+  has a nonzero `5 × 5` minor divisible by 8. **(DEPTH2) itself, the `Q = 1` case stated here, is
+  untouched**: every kill is at `Q ≥ 2`.
 - **(DEPTH2) would not by itself prove prize safety.** `THE_OCTAVE_CHAIN.md` Finding 1 (`:1566`):
   the safety half also needs S1c, S1e, **S2 (general lines — unowned)**, S3, S4. It would prove
   (K1) and crystalline's depth statement, which is two of the inputs, not the theorem.
