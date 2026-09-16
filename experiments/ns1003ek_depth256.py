@@ -70,6 +70,22 @@ K6  [X] A CORRECTION TO K4's FRAMING, FROM AN EXHAUSTIVE h = 16 SCAN.  K4 climbs
     wall value, not above it (scratch fam.py -> fam.log).  So the h = 16 excess does not obviously
     persist.  The true global maximum at h >= 32 remains UNKNOWN.
 
+K7  THE DIRECT (DEPTH2) SWEEP, COMPLETE.  [T]+[M]  Scratch q1sweep.py: hunt a fold-injective T and
+    a layer j with e_j(T) != 0 and 8 | e_j(T), i.e. v >= 3h.  This is (DEPTH2) itself, Q = 1.
+
+        h     scan         sets        layers        max v   3h    kills
+        8     exhaustive   2 186       10 206        8       24    NONE
+        16    EXHAUSTIVE   14 348 906  143 489 070   30      48    NONE
+        32    random       40 000      639 026       64      96    NONE
+        64    random       6 000       190 788       106     192   NONE
+
+    No counterexample anywhere.  [X] BUT ONE READING OF THE h = 32 ROW WAS WRONG AND IS WITHDRAWN:
+    random sampling at h = 32 happens to reach 64, exactly the wall-family value, and that was
+    reported as support that the wall climbs are not under-estimating at h >= 32.  The h = 64 row
+    refutes that reading -- random sampling reaches only 106 there against the wall climb's 160, so
+    random sampling simply does NOT find the extremes and the h = 32 agreement was a coincidence,
+    not evidence.  K6's conclusion stands unchanged: the true global maximum at h >= 32 is unknown.
+
 K5  THE VERDICT, STATED HONESTLY.  (DEPTH2) survives its sharpest test.  The alternative that
     motivated the test is refuted.  What is NOT established: every v_max here is a greedy lower
     bound on one family, the global argmax is known exhaustively only at h = 8 (ns1003ek's
@@ -297,6 +313,20 @@ print("    PASS K3  [X]    PASS K4  [M]")
 print()
 
 # ---------------------------------------------------------------- K5
+print("K7  the direct (DEPTH2) sweep, complete (scratch q1sweep.py):")
+print("    %-6s %-12s %-12s %-14s %-8s %-6s %s" % ("h", "scan", "sets", "layers", "max v", "3h", "kills"))
+Q1 = ((8, "exhaustive", 2186, 10206, 8), (16, "EXHAUSTIVE", 14348906, 143489070, 30),
+      (32, "random", 40000, 639026, 64), (64, "random", 6000, 190788, 106))
+for hh, lab, nset, lay, mv in Q1:
+    assert mv < 3 * hh
+    print("    %-6d %-12s %-12d %-14d %-8d %-6d %s" % (hh, lab, nset, lay, mv, 3 * hh, "NONE"))
+assert Q1[1][4] == 30 and Q1[2][4] == 64 and Q1[3][4] == 106
+print("    no counterexample anywhere.  [X] but the h = 32 row was over-read: random sampling")
+print("    reaching exactly the wall value 64 there was called support that the wall climbs are")
+print("    not low at h >= 32 -- the h = 64 row (random 106 vs wall climb 160) refutes that,")
+print("    random sampling simply does not find the extremes.  withdrawn; K6 stands.")
+print("    PASS K7  [T]+[M]")
+print()
 print("K6  [X] correction to K4's framing (scratch a2.py, fam.py):")
 print("    exhaustive at h = 16 -- all 14348906 fold-injective T containing 0, every layer --")
 print("    the global max is 30 = 1.875h, while the WALL family reaches only 24 = 1.500h.")
@@ -316,7 +346,7 @@ print("K5  VERDICT.  (DEPTH2) survives its sharpest test and the alternative is 
 print("    NOT established: each v_max is a greedy lower bound on a family K6 shows is NOT")
 print("    optimal at h = 16; exhaustive only at h = 8 and 16; h = 2^19 is still extrapolation.")
 print()
-print("PASS K1 K2 K3 K4 K5 K6")
+print("PASS K1 K2 K3 K4 K5 K6 K7")
 print()
 print("(DEPTH2) is still a CONJECTURE.  (K1) is not proved.")
 print("**The prize is not proved.**")

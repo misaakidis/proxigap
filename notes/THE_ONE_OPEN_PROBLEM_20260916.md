@@ -171,6 +171,27 @@ A joint greedy climb over fold, section and layer does *worse* than the wall cli
 `h = 16, 32, 64` against 24, 64, 160) — greedy gets stuck, so it is not a substitute. **The true
 global maximum at `h ≥ 32` is unknown.**
 
+### 3c The direct (DEPTH2) sweep, complete `[T]` + `[M]`
+
+Scratch `q1sweep.py` hunts the statement itself: a fold-injective `T` and a layer `j` with
+`e_j(T) ≠ 0` and `8 \mid e_j(T)`.
+
+| `h` | scan | sets | layers | max `v` | `3h` | kills |
+|---|---|---|---|---|---|---|
+| 8 | exhaustive | 2 186 | 10 206 | 8 | 24 | **none** |
+| 16 | **exhaustive** | 14 348 906 | 143 489 070 | 30 | 48 | **none** |
+| 32 | random | 40 000 | 639 026 | 64 | 96 | **none** |
+| 64 | random | 6 000 | 190 788 | 106 | 192 | **none** |
+
+No counterexample anywhere — 143 million layers exhaustively at `h = 16`.
+
+> `[X]` **One reading of the `h = 32` row was wrong and is withdrawn.** Random sampling at `h = 32`
+> happens to reach 64, exactly the wall-family value, and I reported that as support that the wall
+> climbs are not under-estimating at `h ≥ 32`. The `h = 64` row refutes it: random sampling reaches
+> only 106 there against the wall climb's 160. Random sampling simply does not find the extremes,
+> so the `h = 32` agreement was a coincidence, not evidence. §3b's conclusion is unchanged — the
+> true global maximum at `h ≥ 32` is unknown.
+
 ---
 
 ## 4. The conjecture
