@@ -129,6 +129,48 @@ Two further limits, unchanged: the chain is characteristic-zero and says nothing
 valuation questions ((K1)'s upper bound, (DEPTH2)); and the prize's own δ* also needs S1e, S3 (`≈2^84`
 nodes) and S4, none of which is touched here.
 
+## 4b. The middle window, classified — and it is (RSC)
+
+The residue of §4 is not formless. Take the one window the descent cannot reach: the **self-reciprocal
+middle** `j = t/2`. Every solution of `e_{t/2}(T) = 0` that I can find falls into one of three families,
+and each is *proved* sufficient:
+
+- **(a) `T` is a union of antipodal pairs.** Then `e_1(T) = 0` and E4 already covers it.
+- **(b) `T` contains a `μ_d`-coset `C`, `d ≥ 4`.** Then `P_T = P_C·P_D` with `P_C = 1 − y^d ζ^{dr}`, so
+  `e_j(T) = e_j(D)` with `|D| = t − d < j`, which vanishes for free. Pure (E1).
+- **(c) `T = {r, r + n/2} ⊔ B` with `B` REFLECTIVE about `r`** (`B = 2r − B`).
+
+**Proof of (c), for every `n` and every even `t`.** `P_A = 1 − y²ζ^{2r}`, so
+`e_j(T) = e_j(B) − ζ^{2r}e_{j−2}(B)` with `j = t/2`, `|B| = t−2`. Reflectivity gives
+`conj(e_i(B)) = ζ^{−2ri}e_i(B)` and `e_{t−2}(B) = ζ^{r(t−2)}`. E4b applied to `B` turns `e_j(B)` into
+`e_{t−2}(B)·conj(e_{t/2−2}(B)) = ζ^{r(t−2)}·ζ^{−2r(t/2−2)}·e_{t/2−2}(B) = ζ^{2r}e_{t/2−2}(B)`. Hence
+`e_j(T) = 0` identically. `[P]`
+
+Equivalently, the condition on `B` is
+
+```
+    conj(e_1(B)) = zeta^{-2r} · e_1(B),
+```
+
+i.e. **the ideal `(e_1(B))` is stable under complex conjugation** — which is exactly the self-conjugacy
+hypothesis of **(RSC)**, an open item of this campaign (ledger task #35: *"self-conjugacy of the central
+record forces reflectivity of `T'`"*). Here self-conjugacy and reflectivity appear as two readings of the
+same equation, on the one window the descent misses.
+
+| `(n, t)` | `e_{t/2}(T) = 0` | (a) antipodal | (b) has a coset | (c) reflective | unexplained |
+|---|---|---|---|---|---|
+| (16, 4) | 52 | 4 | 0 | 48 | **0** |
+| (16, 6) | 392 | 56 | 240 | 96 | **0** |
+| (32, 4) | 232 | 8 | 0 | 224 | **0** |
+| (32, 6) | 4 816 | 560 | 2 912 | 1 344 | **0** |
+
+The three families are each `[P]`. Their **exhaustiveness** is `[T]` — four instances, not a proof — and
+that is the honest status: I have not shown there is no fifth family at a larger conductor.
+
+So the chain's state is: prefix and suffix windows closed in closed form; the middle window reduced to a
+trichotomy whose only non-trivial member is reflectivity. **Closing the exterior chain means closing
+(RSC).** That is a much smaller target than "general lines", but it is not closed here.
+
 ## 5. Corrections
 
 - `[X]` In §35 I wrote that the census invariance under the octave map was *measured, not derived*, and

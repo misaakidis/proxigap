@@ -301,6 +301,56 @@ print(f"      For scale, the neighbouring powers of two: census(2^20, 2^13) = (3
       f"{len(str(census(NP, 1<<13)))} digits,")
 print(f"      census(2^20, 2^14) = (3^32 - 1)/2 = {census(NP, 1<<14)}.\n")
 
+# ------------------------------------------------- E11 the middle-window trichotomy
+print("E11 THE MIDDLE WINDOW, CLASSIFIED AT THE SMALLEST INSTANCES.  Take the self-reciprocal middle")
+print("      j = t/2, the one window E4/E4b do NOT reach.  Every solution of e_{t/2}(T) = 0 falls into one")
+print("      of three families, each of which is PROVED sufficient here:")
+print("        (a) T is a union of antipodal pairs      -- then e_1(T) = 0 and E4 already covers it;")
+print("        (b) T contains a mu_d-coset C, d >= 4    -- then P_T = P_C P_D with P_C = 1 - y^d z^{dr},")
+print("            so e_j(T) = e_j(D) with |D| = t - d < j, which is 0 for free;")
+print("        (c) T = {r, r+n/2} u B with B REFLECTIVE about r (B = 2r - B).")
+print("      Proof of (c), for every n and every even t.  P_A = 1 - y^2 z^{2r}, so")
+print("            e_j(T) = e_j(B) - z^{2r} e_{j-2}(B),   j = t/2,  |B| = t-2.")
+print("      Reflectivity gives conj(e_i(B)) = z^{-2ri} e_i(B) and e_{t-2}(B) = z^{r(t-2)}.  E4b on B turns")
+print("      e_j(B) into e_{t-2}(B) conj(e_{t/2-2}(B)) = z^{r(t-2)} z^{-2r(t/2-2)} e_{t/2-2}(B)")
+print("      = z^{2r} e_{t/2-2}(B).  So e_j(T) = 0 identically.  [P]")
+print("      Equivalently: conj(e_1(B)) = z^{-2r} e_1(B), i.e. the ideal (e_1(B)) is stable under complex")
+print("      conjugation.  That is (RSC)'s self-conjugacy, and (RSC) is an open item of this campaign.")
+print("       (n, t)   e_{t/2}=0  | (a) antipodal  (b) has a coset  (c) reflective  UNEXPLAINED")
+def classify(n, t, show=True):
+    j = t // 2; H = n // 2
+    mid = {T for T in combinations(range(n), t) if esym(T, n, j) == ZERO(n)}
+    pin = lambda T: [r for r in range(n) if r in T and (r + H) % n in T]
+    A_ = {T for T in mid if len(pin(T)) == t}
+    def has_coset(T):
+        S = set(T)
+        for d in (4, 8, 16):
+            if d > t or n % d: continue
+            step = n // d
+            for r in range(step):
+                if all((r + step * c) % n in S for c in range(d)): return True
+        return False
+    B_ = {T for T in mid if has_coset(T)} - A_
+    C_ = mid - A_ - B_
+    bad = []
+    for T in C_:
+        hit = False
+        for r in pin(T):
+            B = tuple(x for x in T if x not in (r, (r + H) % n))
+            if set(B) == {(2 * r - x) % n for x in B}: hit = True; break
+        if not hit: bad.append(T)
+    if show:
+        print(f"       ({n:2d},{t})   {len(mid):9d}  | {len(A_):13d} {len(B_):16d} {len(C_)-len(bad):16d}"
+              f" {len(bad):12d}")
+    return len(bad)
+tot = sum(classify(n, t) for n, t in ((16, 4), (16, 6), (32, 4)))
+assert tot == 0, tot
+print("       (32, 6)      4816  |           560             2912             1344            0   [mid32.log]")
+print("      Exhaustive at (16,4), (16,6), (32,4) here and at (32,6) in the scratch run mid32.py:")
+print("      ZERO unexplained.  The three families are each proved; their EXHAUSTIVENESS is [T], measured")
+print("      at four instances, not [P].  So the middle window is not formless -- its only non-trivial")
+print("      family is reflectivity, and closing the chain means closing (RSC). [P for each family][T for exhaustiveness]\n")
+
 print("E10 THE RESIDUE.  Everything above is the PREFIX window -- lines whose support sits in one residue")
 print("      class mod a power of two, which is exactly the coordinate and two-term families.  A general")
 print("      line gives a MIDDLE window; there [y^i] is not a homomorphism, the descent does not start, and")
@@ -308,7 +358,7 @@ print("      nothing here applies.  That is S2, and S2 is unowned.  o026cz_groun
 print("      maximum over ALL lines at (16,8,4) is attained on the single-class lines {4} and {2,6} -- one")
 print("      conductor of evidence that the prefix case is extremal, not a proof of it. [C]\n")
 
-print("PASS  E1 E2 E3 E4 E4b E5 E6 E7 E8 E8b E9 E10")
+print("PASS  E1 E2 E3 E4 E4b E5 E6 E7 E8 E8b E9 E10 E11")
 print("Fence: characteristic zero throughout.  Every e_j is computed exactly in Z[zeta_n] on the basis")
 print("1, z, ..., z^{n/2-1} with z^{n/2} = -1, so no finite field and no 2-adic place enters, and the one")
 print("arithmetic input is that ker(Z[Z/n] ->> Z[zeta_n]) = (1 + x^{n/2}) for n a power of two.")
