@@ -1,9 +1,10 @@
 # Route A: §89's cancellation rule, generalised, computes the middle layer exactly
 
 *2026-09-15, on `main`. Harness `experiments/ns1003ed_digitlaw.py` (`PASS C1–C6`, 0.6 s). This is
-the move `ROUTE_A_BIPARTITION_OBSTRUCTION_20260915.md` §6 said was the only one left, and it works.*
+the move that the bipartition obstruction left as the only one (`NEGATIVE_LEDGER_20260916.md` N5),
+and it works.*
 
-`ns1003ec` closed a class of attempts: at the self-dual layer **every** bipartition of the class set
+The bipartition obstruction (`NEGATIVE_LEDGER_20260916.md` N5) closed a class of attempts: at the self-dual layer **every** bipartition of the class set
 carries the same complementation involution, so the minimiser count among the *terms* `τ_u` is always
 even and `M.parity_dichotomy` returns only `v > min`. The remaining move was §89's cancellation rule
 — go to the **next digit**. Taken here, it gives the middle layer exactly.
