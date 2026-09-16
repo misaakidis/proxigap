@@ -64,13 +64,55 @@ is exponential in the ambient dimension is *not* — it budgets the family and s
 member. So the revival is worth it in the explicit-list form and worthless otherwise, and the
 explicit-list form is exactly what R278 §3 claims to be one step from.
 
-## 5. Fence
+## 5. Fence — SUPERSEDED by §6, which verifies it
 
-The status of effective Manin–Mumford in the literature (Laurent's theorem; quantitative forms via
-Schmidt, Evertse, Rémond, Aliev–Smyth; Beukers–Smyth for curves) is **recollection, not verified in
-this session**, and the dimension dependence is believed exponential or worse — at the prize `t`
-runs to `2^19`, so an off-the-shelf bound would be effective-but-vacuous. Verifying that status is
-the first task, before any mathematics.
+§5 originally fenced the literature status of effective Manin–Mumford as recollection. That fence
+is now discharged: see §6. The rest stands — nothing here is a new theorem.
 
-Nothing here is a new theorem. It is an identification, an audit of three inputs (two proved, one
-asserted), and a criterion for when the revival would pay. **The prize is not proved.**
+## 6. The literature check, done (2026-09-16, same day)
+
+**The bound is explicit, and it is doubly exponential in the ambient dimension.**
+
+> **Martínez, *The number of maximal torsion cosets in subvarieties of tori*, arXiv:1509.05898,
+> Theorem 1.3.** Let `V ⊂ 𝔾_m^n` have dimension `d` and be defined by polynomials of degree at most
+> `δ`. Then `deg(V^j_tors) ≤ c_n δ^{n−j}` for `j = 0,…,d`, where
+> **`c_n = ((2n − 1)(n − 1)(2^{2n} + 2^{n+1} − 2))^{nd}`.**
+
+(The same paper proves the Ruppert and Aliev–Smyth conjectures on isolated torsion points of a
+hypersurface, via Amoroso–Viada and an extension of Beukers–Smyth. **Martínez: 0 prior hits in this
+corpus.**)
+
+Reading the constant: `log₂` of the base is `≈ 2n`, so `log₂ c_n ≈ 2n²d`, and for a hypersurface
+(`d = n−1`) that is `≈ 2n³`. At the prize the ambient dimension is `n = t`, running to `h = 2^19`:
+
+| quantity | value |
+|---|---|
+| `log₂ c_n` at `n = 2^19` | `≈ 2·(2^19)³ = 2^58` |
+| so the bound is | `≈ 2^(2^58)` |
+| the **entire** pair-free configuration space is | `3^{2^19} ≈ 2^(2^19.66)` |
+
+**The bound exceeds the total number of objects it counts by a tower.** So the option "cite
+effective Manin–Mumford and be done" is closed, definitively and by a verified margin rather than
+a guess. §4's criterion is what survives: the revival pays **only** in the explicit-list form,
+because an effective bound of this shape budgets the family and says nothing whatever about the
+designated member — which is precisely R300's selection problem.
+
+**Two cross-checks, both negative for novelty.**
+
+- The Fourier-minor line was already swept: `notes/PRIZE_PROOF_NS1004_20260908.md` §(b) —
+  *"the principal-minor conjecture for Fourier matrices is proved for square-free order
+  (arXiv:2505.24326); prime powers, and 2-powers in particular, remain open… **(K1) is not a
+  theorem waiting to be cited; it is a new conjecture at the frontier.**"* This review confirms it
+  from the torsion-coset side as well, and adds nothing to it. A `notes/litreview_20260908/`
+  directory already covers the adjacent items.
+- One small sharpening worth keeping. In that literature the known vanishing minors at
+  non-square-free order `N = p²m` are explicit: a singular `2×2` **principal** minor at indices
+  `(0, pm)`. At `N = 2h` that is `(0, h)` — **the antipodal pair, exactly.** So the only obstruction
+  the general Fourier-matrix literature exhibits at our order is the one pair-freeness bans; the
+  `3×3` construction at `(0, pm, 2pm)` degenerates at `N = 2^k` (since `2pm ≡ 0`). Independent
+  external support for the corpus's central structural claim, from a line that reached it
+  separately.
+
+**Verdict: nothing borrowable closes anything.** What the review buys is a verified obituary for
+the generic route, which is worth having because it stops the next session from re-opening it.
+**The prize is not proved.**
