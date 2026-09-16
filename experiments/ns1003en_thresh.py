@@ -10,7 +10,7 @@ GAP OF LENGTH a-1 (THE_OCTAVE_CHAIN.md:2327, O026 sections 116(e), 117(d)), i.e.
 of a Toeplitz minor of size Q = a-1 (NS1003 section 77).  And at the prize the parameters put that
 size in a very particular place:
 
-    n = 2^20,  h = k = 524288,  a = 8193,  t = n - k - a = 516095   (NS1003 section 163(e))
+    n = 2^20,  h = k = 524288,  a = 8193,  t = n - k - a = 516095   (NS1003 section 34)
     =>  h - t = a   exactly -- structural, since t = n-k-a and h = k -- so with m = t,
 
         Q = a - 1 = (h - m) - 1,     at EVERY rate in the menu, by construction.

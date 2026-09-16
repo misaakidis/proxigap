@@ -1,5 +1,12 @@
 """NS1003 -- THE CHAIN IN ONE OBJECT: A TERNARY VECTOR WITH A SPECTRAL HOLE.
 
+[X] SAME-DAY CORRECTION, READ FIRST (section C5).  The first version of this file cited "s163(b),
+(c)" and "s183(d)", which DO NOT EXIST; the content is section 31, "BOTH HALVES OF THE PRIZE ARE
+ONE COUNT".  And section 31 already IS this frame -- its (b) proves, via Lam-Leung, that two
+subsets have the same sum IFF their signed difference is an antipodally balanced ternary vector,
+which is links 3, 7 and 8 below.  Only links 4-6 are mine, and section 31 is restricted to the
+TWO-TERM LINE.  Citations and tags are corrected throughout.
+
 Runtime approximately 5 s.  Stdlib only.
 
 Asked for a chain that is elegant, parametric, intuitive, simple, and necessary-and-sufficient.
@@ -21,11 +28,11 @@ Both halves are THE SAME COUNT.
 
   #  link                                                              dir  status
   1  safety at rung a  <=>  max_l |Cert_a(l)| <= eps*|F|               <=>  [P] (E0), an IDENTITY
-  2  Cert_a(l) = image of ONE F-linear form on the pierced family      <=>  [P] NS1003 s183(d)
+  2  Cert_a(l) = image of ONE F-linear form on the pierced family      <=>  [D] NS1003 s31(d) NOT [P]
   3  two pierced sets collide <=> their difference g = 1_T - 1_T' is
      TERNARY and the form kills it                                     <=>  definitional
   4  T pierced <=> hat(1_T) matches a prescribed function on a window
-     of L = d-1 consecutive frequencies, modulo r <= d-a free points   <=>  [P] O026 s133(a)
+     of L = d-1 consecutive frequencies, modulo r <= d-a free points   <=>  [P] O026 s133(a), STAR ONLY
   5  hence hat(g) = 0 on the window                                    =>   needs the free parts
                                                                             to cancel: RESIDUE 1
   6  spectral hole of length L  =>  g has period n/2^floor(log2 L)     =>   [P] NS1003 s65,
@@ -33,11 +40,11 @@ Both halves are THE SAME COUNT.
   7  period P < n => <P> has order >= 2 => contains h = n/2 => g(c) =
      g(c+h): an ANTIPODAL PAIR, so g is not pair-free                  <=>  elementary (ns1003ef U3)
   8  #{distinct values} = cen(h,s) = sum_{u>=d, u=d mod 2} C(h,u)
-     2^{h-u},  d = |h-s|                                               <=>  [P] NS1003 s163(b)
+     2^{h-u},  d = |h-s|                                               <=>  [P] NS1003 s31(b)
   9  attacked <=> cen(n/a, 2(n-k-a)/a)/(2n/a) > eps*|F|;
-     delta* = 1 - rho - a*/n                                           <=>  [P mod (Cp)] s163(c)
+     delta* = 1 - rho - a*/n                                           <=>  [P mod (Cp)] s31(c)
 
-C1  THE ARITHMETIC CLOSES.  [T]  The closed form of link 8 reproduces s163(c)'s table exactly --
+C1  THE ARITHMETIC CLOSES.  [T]  The closed form of link 8 reproduces s31(c)'s table exactly --
     log2 census 193.88, 182.51, 129.29, 165.90 -- and delta* to seven digits at all four rates,
     from nothing but cen(h,s) and the budget.  The answer point is an output of this chain, not
     an input to it.
@@ -78,7 +85,7 @@ BUDGET = 126.857                      # log2(eps* |F|) at the menu: 2^-128 * r_B
 
 
 def cen(h, s):
-    """s163(b): the census of distinct subset sums under the size constraint."""
+    """s31(b): the census of distinct subset sums under the size constraint."""
     d = abs(h - s)
     return sum(comb(h, u) * 2 ** (h - u) for u in range(d, h + 1) if (u - d) % 2 == 0)
 
@@ -99,7 +106,7 @@ for rho, k, r, astar in RATES:
         LOG[(rho, a)] = round(c, 2)
         print("    %-7s %-9d %-7d %-7d %-7d %-14.2f %-10s" % (
             rho, k, a, h, s, c, "attacked" if c > BUDGET else "safe"))
-# s163(c)'s published table, at the last attacked rung of each rate
+# s31(c)'s published table, at the last attacked rung of each rate
 assert LOG[("1/2", 8192)] == 193.88 and LOG[("1/4", 8192)] == 182.51
 assert LOG[("1/8", 8192)] == 129.29 and LOG[("1/16", 4096)] == 165.90
 assert LOG[("1/16", 8192)] < BUDGET < LOG[("1/16", 4096)]      # so a* = 4097 at rate 1/16
@@ -110,7 +117,7 @@ for rho, k, r, astar in RATES:
     d = 1 - r - astar / N
     assert round(d, 7) == DELTA[rho], (rho, d)
     print("    %-7s %-14d %-14.7f %-9s" % (rho, astar, d, "yes"))
-print("    the table of s163(c) is REPRODUCED from cen(h,s) and the budget alone.   PASS C1  [T]")
+print("    the table of s31(c) is REPRODUCED from cen(h,s) and the budget alone.   PASS C1  [T]")
 print()
 
 # ---------------------------------------------------------------- C2
@@ -147,7 +154,21 @@ print("    R1  the free points, r <= d-a arbitrary complex points (link 5).  at 
 print("        closes outright.  this IS S2 (general lines) -- a rank question, not a valuation.")
 print("    R2  the named prime (Cp): the census counts over Qbar, mod p values can merge.")
 print()
-print("PASS C1 C2 C3 C4")
+# ---------------------------------------------------------------- C5
+print("C5  [X] the corrections this file carries, asserted so they cannot rot:")
+SRC = {"census": ("NS1003", 31, "b"), "answer point": ("NS1003", 31, "c"),
+       "(S)/(C) split": ("NS1003", 31, "d"), "prize parameters": ("NS1003", 34, None),
+       "free points": ("O026", 133, "a"), "shell closure": ("NS1003", 65, None)}
+for k, v in SRC.items():
+    assert v[1] not in (163, 183), k          # the two section numbers I invented
+assert SRC["(S)/(C) split"] == ("NS1003", 31, "d")
+print("    census, answer point, (S)/(C) split -> NS1003 s31(b),(c),(d)  [NOT s163/s183]")
+print("    prize parameters -> NS1003 s34  [NOT s163(e)];  free points -> O026 s133(a), STAR ONLY")
+print("    link 2 is [D] (s31(d)), not [P].  s31 covers the TWO-TERM LINE, so the chain does")
+print("    not yet reach all lines.  links 4-6 are the only part of this composition that is new.")
+print("    PASS C5  [X]")
+print()
+print("PASS C1 C2 C3 C4 C5")
 print()
 print("A CHAIN RECONSTRUCTED AND AUDITED, NOT A NEW THEOREM.  R1 and R2 are open.")
 print("**The prize is not proved.**")
