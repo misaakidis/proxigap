@@ -88,17 +88,23 @@ so **(RSTAR) contains the `C(t,j)`-odd free gate** as a special case, and the fr
 
 ### 3.1 Coverage, and its decay `[T]`
 
-| `h` | 4 | 8 | 16 | 32 | 64 |
-|---|---|---|---|---|---|
-| scan | exhaustive | exhaustive | sampled | sampled | sampled |
-| **fires** | 58.8 % | 77.2 % | 66.0 % | 61.2 % | 49.1 % |
-| **wrong** | 0 | 0 | 0 | 0 | 0 |
-| max `v` where it fires | 1 | 3 | 7 | 15 | 29 |
-| max `v` where it does not | 3 | 8 | 26 | 54 | 102 |
+The strongest run is scratch `rstar2.py`, **exhaustive at `h = 8` and `h = 16`**:
 
-Never wrong. But **the coverage decays with the conductor** — about half at `h = 64`. So this is a
-stratum theorem, not a route to the conjecture by itself. And the deepest record at every conductor
-is *necessarily* in the complement, because where (RSTAR) fires the depth is 0.
+| `h` | 8 | **16** | 32 | 64 |
+|---|---|---|---|---|
+| scan | exhaustive | **EXHAUSTIVE** | sampled | sampled |
+| layers | 10 206 | **143 489 070** | 63 795 | 25 932 |
+| **fires** | 76.7 % | **70.4 %** | 61.9 % | 57.3 % |
+| **wrong** | 0 | **0** | 0 | 0 |
+| max `v` where it fires | 3 | 7 | 15 | 31 | `= h/2 − 1` exactly |
+| max `v` where it does not | 8 | 30 | 50 | 106 |
+
+**Zero violations in 143 million layers at `h = 16`.** And the maximum valuation the theorem ever
+returns is exactly `h/2 − 1` at every conductor tested — always far below `h`, hence always depth 0.
+
+But **the coverage decays with the conductor**, 77 → 70 → 62 → 57 %. So this is a stratum theorem,
+not a route to the conjecture by itself. And the deepest record at every conductor is *necessarily*
+in the complement, because where (RSTAR) fires the depth is 0.
 
 The complement is exactly **`C(o, r^*)` even**: the minimal terms of `e_{r^*}(g)` cancel in `𝔽_2`
 and the valuation moves up. That is the same 2-adic degeneracy as everywhere else in this problem —
@@ -200,7 +206,11 @@ so the criterion is vacuous there at every conductor tested. §93's route as sta
 `v(e_j(T)) = r^*`, hence (K1), (DEPTH2) and depth 0, on a stratum covering roughly half to three
 quarters of all layers at the conductors measured.
 
-**Not proved:** (DEPTH2) and (ZOS) remain conjectures. (RSTAR)'s coverage decays with `h`, its
+**Not proved:** (DEPTH2) remains a conjecture. **`[X]` (ZOS) — its generalisation from `Q = 1` to
+all DFT minors, which is what would have carried S1c and S2 — was REFUTED later the same day**
+(`notes/ONE_CONJECTURE_ZERO_OR_SHALLOW_20260916.md`, harness `ns1003ej` Z7): a pair-free `S` at
+`h = 16` has a **nonzero** `5 × 5` minor divisible by 8. Everything proved in this note is at
+`Q = 1` and is unaffected. (RSTAR)'s coverage decays with `h`, its
 complement contains every deep record by construction, and §4(a) closes the one route the repo had
 toward the deepest family. **(K1) alone would still not prove prize safety** —
 `THE_OCTAVE_CHAIN.md` Finding 1 (`:1566`): the safety half also needs S1c, S1e, **S2 (general

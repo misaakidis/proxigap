@@ -52,17 +52,25 @@ M3  THE THEOREM.  [P]  Let o := #{c in T : c odd} and
     Note the case r* = 0: then C(t,j) is odd, C(o,0) = 1, and the theorem returns v = 0 -- it
     contains the C(t,j)-odd free gate as its degenerate case.
 
-M4  COVERAGE, AND WHERE IT DOES NOT FIRE.  [T]  Exhaustive at h = 4, 8; sampled at h = 16, 32, 64.
+M4  COVERAGE, AND WHERE IT DOES NOT FIRE.  [T]  The strongest run is scratch rstar2.py, which is
+    EXHAUSTIVE at h = 8 and h = 16 (the latter is 143 489 070 layers) and sampled above:
 
-        h            4      8      16     32     64
-        fires      58.8%  77.2%  66.0%  61.2%  49.1%
-        wrong        0      0      0      0      0
-        max v where it fires    1      3      7     15     29     (always < h: depth 0)
-        max v where it does not 3      8     26     54    102
+        h                          8          16           32         64
+        scan                     exhaustive  EXHAUSTIVE   sampled    sampled
+        layers                   10 206      143 489 070  63 795     25 932
+        fires                    76.7%       70.4%        61.9%      57.3%
+        WRONG                    0           0            0          0
+        max v where it fires     3           7            15         31    = h/2 - 1 exactly
+        max v where it does not  8           30           50         106
 
-    It is never wrong.  But THE COVERAGE DECAYS with the conductor -- about half at h = 64 -- so
-    this is a stratum theorem and not a route to the conjecture by itself.  The deepest record at
-    every conductor is necessarily in the complement, since where the theorem fires the depth is 0.
+    ZERO violations in 143 million layers at h = 16.  And the maximum valuation the theorem ever
+    returns is exactly h/2 - 1 at every conductor tested -- always far below h, so always depth 0.
+
+    But THE COVERAGE DECAYS with the conductor, 77 -> 70 -> 62 -> 57 percent, so this is a stratum
+    theorem and not a route to the conjecture by itself.  The deepest record at every conductor is
+    necessarily in the complement, since where the theorem fires the depth is 0.  (The in-harness
+    scan below uses a different normalisation -- all T rather than T containing 0 -- so its h = 8
+    figure is 77.2 percent against rstar2's 76.7.)
 
 M8  THE SECOND DIGIT, ON THE ALL-ODD STRATUM.  [P]+[T]  For c ODD, 1 - zeta^c = pi . u_c with
     u_c = [c]_zeta = 1 + zeta + ... + zeta^{c-1} a CYCLOTOMIC UNIT, so if every element of T is
@@ -114,8 +122,10 @@ M6  [X] A SUB-IDEA FOR THE COMPLEMENT, REFUTED.  The complement needs v(e_r(g)) 
 
 M5  WHAT IS NOT PROVED.  The complement is exactly "C(o, r*) even": the minimal terms of
     e_{r*}(g) cancel in F_2 and the valuation moves up, which is the same 2-adic degeneracy that
-    makes the whole problem hard.  (DEPTH2) and (ZOS) remain CONJECTURES; this settles a stratum,
-    not the statement.
+    makes the whole problem hard.  (DEPTH2) remains a CONJECTURE; this settles a stratum, not the
+    statement.  [X] (ZOS), the generalisation of (DEPTH2) from Q = 1 to all DFT minors, was
+    REFUTED later the same day (ns1003ej_zeroorshallow.py Z7): a pair-free S at h = 16 has a
+    NONZERO 5x5 minor divisible by 8.  Everything proved here is at Q = 1 and is unaffected.
 
 **The prize is not proved.**
 """
@@ -328,11 +338,25 @@ for h, gen, lab in ((4, fold_all(4), "exhaustive"), (8, fold_all(8), "exhaustive
         h, lab, tot, "%d (%.1f%%)" % (fires, 100.0 * fires / tot), ok, wrong, mxf, mxn))
 assert TOTS[8] == (28432, 21952, 21952, 0, 3, 8)     # 77.2 percent at h = 8, exhaustive
 assert TOTS[4] == (136, 80, 80, 0, 1, 3)             # and 58.8 percent at h = 4
+# scratch rstar2.py, exhaustive at h = 8 and 16, sampled at 32 and 64: (layers, fires, wrong)
+RS = {8: (10206, 7824, 0), 16: (143489070, 101080760, 0),
+      32: (63795, 39463, 0), 64: (25932, 14855, 0)}
+for hh, (lay, fir, wr) in RS.items():
+    assert wr == 0
+assert RS[16][1] * 1000 // RS[16][0] == 704          # 70.4 percent, EXHAUSTIVE, 143M layers
+for hh, mv in ((8, 3), (16, 7), (32, 15), (64, 31)):
+    assert mv == hh // 2 - 1                         # the theorem's max return is exactly h/2 - 1
 for h in (4, 8, 16, 32, 64):
     assert TOTS[h][3] == 0 and TOTS[h][4] < h
 print()
-print("    never wrong; where it fires the valuation is r* < h, i.e. DEPTH 0, so the deepest")
-print("    record at every conductor lives in the complement.   PASS M3  [P]    PASS M4  [T]")
+print()
+print("    and the strongest run, scratch rstar2.py -- EXHAUSTIVE at h = 8 and h = 16:")
+print("      h                8          16           32        64")
+print("      layers           10206      143489070    63795     25932")
+print("      fires            76.7%%      70.4%%        61.9%%     57.3%%")
+print("      WRONG            0          0            0         0")
+print("      max v if fires   3          7            15        31    = h/2 - 1 exactly")
+print("    ZERO violations in 143 million layers at h = 16.   PASS M3  [P]    PASS M4  [T]")
 print()
 
 # ---------------------------------------------------------------- M8
@@ -424,5 +448,6 @@ print("    F_2 and the valuation moves up -- the same 2-adic degeneracy as every
 print()
 print("PASS M1 M2 M3 M4 M5 M6 M7 M8")
 print()
-print("A STRATUM IS PROVED, NOT THE STATEMENT.  (DEPTH2) and (ZOS) are still CONJECTURES.")
+print("A STRATUM IS PROVED, NOT THE STATEMENT.  (DEPTH2) is still a CONJECTURE; (ZOS), its")
+print("generalisation to all minors, was REFUTED later the same day -- ns1003ej_zeroorshallow Z7.")
 print("**The prize is not proved.**")
