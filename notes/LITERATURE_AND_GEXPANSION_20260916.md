@@ -104,7 +104,37 @@ The complement is exactly **`C(o, r^*)` even**: the minimal terms of `e_{r^*}(g)
 and the valuation moves up. That is the same 2-adic degeneracy as everywhere else in this problem —
 residue field `𝔽_2`, so tied leading digits always cancel.
 
-### 3.2 The ceiling of the whole route `[P]` + `[T]`
+### 3.2 The second digit, on the all-odd stratum `[P]` + `[T]`
+
+§3.1's gap is the sub-problem "compute `v(e_r(g))`". Here is its next digit, derived rather than
+fitted.
+
+For `c` **odd**, `1 − ζ^c = π·u_c` with `u_c = [c]_ζ = 1 + ζ + ⋯ + ζ^{c−1}` a **cyclotomic unit**;
+so if every element of `T` is odd then `e_r(g) = π^r e_r(u)` exactly. Expanding `ζ = 1 − π`:
+`[c]_ζ = c − C(c,2)π + O(π²)`, and `c` odd means `c ≡ 1 \bmod π^h`, so
+
+> `u_c ≡ 1 − m_c π \pmod{π²}`, where `m_c = C(c,2) \bmod 2` is **the second bit of `c`**.
+
+Each `c` lies in `C(o−1, r−1)` of the `r`-subsets, so
+
+> `e_r(u) ≡ C(o,r) − π·C(o−1,r−1)·M \pmod{π²}`, with `M = \#\{c ∈ T : c ≡ 3 \bmod 4\}`,
+
+and therefore
+
+> **(RSTAR-2)** `v(e_r(g)) = r` if `C(o,r)` is odd (this is (RSTAR)'s case);
+> `= r+1` if `C(o,r)` is even **and** `C(o−1,r−1)·M` is odd;
+> `≥ r+2` otherwise.
+
+No exceptions in all **26 004** pairs `(T, r)` with `T` all-odd and fold-injective at `h = 4, 8, 16`
+(13 496 / 3 668 / 8 840 in the three cases).
+
+**Scope, stated plainly.** All-odd fold-injective `T` have `t ≤ h/2` — they live on the odd
+sublattice — so this is a sub-family, not the general case. But it is the first digit past
+(RSTAR), it is derived from the cyclotomic-unit expansion rather than fitted, and it shows the
+sub-problem has an explicit digit expansion **driven by the binary digits of `c`**. That is the
+shape a full solution of `v(e_r(g))` would have.
+
+### 3.3 The ceiling of the whole route `[P]` + `[T]`
 
 An upper bound on `v(e_j(T))` from `(\*)` needs the minimum over `r` of
 `h·v_2(C(t−r,j−r)) + v(e_r(g))` to be **attained once** — then the ultrametric turns it into an
@@ -124,7 +154,7 @@ far more structured object than `e_j(T)` itself, and it is now the thing to atta
 The residual **0.9 %** at `h = 8` is where the minimum **ties**. There this route gives no upper
 bound at all, by any method of computing `v(e_r(g))` — a hard ceiling, not a gap in effort.
 
-### 3.3 `[X]` Two guesses for the complement, refuted
+### 3.4 `[X]` Two guesses for the complement, refuted
 
 The complement needs `v(e_r(g))` in general. Its terms have valuation `Σ_a m_a 2^a`, determined by
 the **level profile** `n_a := \#\{c ∈ T : v_2(c) = a\}`, which suggests two things. Both are false

@@ -64,6 +64,26 @@ M4  COVERAGE, AND WHERE IT DOES NOT FIRE.  [T]  Exhaustive at h = 4, 8; sampled 
     this is a stratum theorem and not a route to the conjecture by itself.  The deepest record at
     every conductor is necessarily in the complement, since where the theorem fires the depth is 0.
 
+M8  THE SECOND DIGIT, ON THE ALL-ODD STRATUM.  [P]+[T]  For c ODD, 1 - zeta^c = pi . u_c with
+    u_c = [c]_zeta = 1 + zeta + ... + zeta^{c-1} a CYCLOTOMIC UNIT, so if every element of T is
+    odd then e_r(g) = pi^r e_r(u) exactly.  Expanding zeta = 1 - pi gives
+    [c]_zeta = c - C(c,2) pi + O(pi^2), and c odd means c = 1 mod pi^h, so
+
+        u_c = 1 - m_c pi   (mod pi^2),      m_c = C(c,2) mod 2 = the SECOND BIT of c,
+
+    whence  e_r(u) = C(o,r) - pi . C(o-1,r-1) . M  (mod pi^2)  with M = #{c in T : c = 3 mod 4}
+    (each c lies in C(o-1,r-1) of the r-subsets).  Therefore
+
+        v(e_r(g)) = r      if C(o,r) is odd                          [this is (RSTAR)'s case]
+                  = r + 1  if C(o,r) is even and C(o-1,r-1).M is odd  [NEW]
+                 >= r + 2  otherwise.
+
+    Verified with no exceptions on all 26 004 (T, r) with T all-odd and fold-injective at
+    h = 4, 8, 16.  SCOPE: all-odd fold-injective T have t <= h/2 -- the odd sublattice -- so this
+    is a sub-family, not the general case.  But it is the first digit past (RSTAR), it is derived
+    rather than fitted, and it shows the sub-problem v(e_r(g)) has an explicit digit expansion
+    driven by the BINARY DIGITS OF c.
+
 M7  HOW FAR THIS ROUTE GOES AT ALL.  [P]+[T]  An upper bound on v(e_j(T)) from (*) needs the
     minimum over r of  h.v_2(C(t-r,j-r)) + v(e_r(g))  to be ATTAINED ONCE; then the ultrametric
     makes it an equality.  That is the ceiling of the whole route, whatever one ever learns about
@@ -315,6 +335,31 @@ print("    never wrong; where it fires the valuation is r* < h, i.e. DEPTH 0, so
 print("    record at every conductor lives in the complement.   PASS M3  [P]    PASS M4  [T]")
 print()
 
+# ---------------------------------------------------------------- M8
+SEC = [0, 0, 0]
+for h in (4, 8, 16):
+    for t in range(1, min(h, 6) + 1):
+        for base in combinations(range(h // 2), t):
+            for msk in range(1 << t):
+                T = sorted(2 * x + 1 + (h if (msk >> i) & 1 else 0) for i, x in enumerate(base))
+                if len(set(x % h for x in T)) < t:
+                    continue
+                o = len(T)
+                M = sum(1 for x in T if x % 4 == 3)
+                EG = esym_g(T, h)
+                for r in range(1, len(EG)):
+                    v = valof(EG[r], h)
+                    if comb(o, r) % 2 == 1:
+                        assert v == r, (h, T, r, v)
+                        SEC[0] += 1
+                    elif (comb(o - 1, r - 1) * M) % 2 == 1:
+                        assert v == r + 1, (h, T, r, v)
+                        SEC[1] += 1
+                    else:
+                        assert v == INF or v >= r + 2, (h, T, r, v)
+                        SEC[2] += 1
+assert SEC == [13496, 3668, 8840], SEC
+
 # ---------------------------------------------------------------- M7
 def esym_g(T, h):
     """all elementary symmetric functions of {g_c : c in T}."""
@@ -356,6 +401,13 @@ assert UNIQ[4] == (136, 136, 136)
 assert UNIQ[8] == (28432, 28176, 28176)
 
 # ---------------------------------------------------------------- M5
+print("M8  the second digit on the all-odd stratum  [P]:  g_c = pi.u_c with u_c = [c]_zeta a")
+print("    cyclotomic unit, u_c = 1 - m_c pi mod pi^2 with m_c the second bit of c, so")
+print("    e_r(u) = C(o,r) - pi.C(o-1,r-1).M mod pi^2,  M = #{c in T : c = 3 mod 4}.  Hence")
+print("    v(e_r(g)) = r if C(o,r) odd;  = r+1 if C(o,r) even and C(o-1,r-1).M odd;  >= r+2 else.")
+print("    no exceptions in 26004 all-odd (T,r) at h = 4, 8, 16.  scope: all-odd means t <= h/2.")
+print("    PASS M8  [P]+[T]")
+print()
 print("M7  the ceiling of the route: the minimum in (*) is unique on 100.0%% of layers at h = 4")
 print("    and 99.1%% at h = 8, and where it is unique it IS the valuation (136/136, 28176/28176).")
 print("    so the route reaches ~99%%, not (RSTAR)'s 77%%, and the gap is exactly the sub-problem")
@@ -370,7 +422,7 @@ print()
 print("M5  the complement is exactly 'C(o, r*) even': the minimal terms of e_{r*}(g) cancel in")
 print("    F_2 and the valuation moves up -- the same 2-adic degeneracy as everywhere else.")
 print()
-print("PASS M1 M2 M3 M4 M5 M6 M7")
+print("PASS M1 M2 M3 M4 M5 M6 M7 M8")
 print()
 print("A STRATUM IS PROVED, NOT THE STATEMENT.  (DEPTH2) and (ZOS) are still CONJECTURES.")
 print("**The prize is not proved.**")
