@@ -346,10 +346,31 @@ def classify(n, t, show=True):
 tot = sum(classify(n, t) for n, t in ((16, 4), (16, 6), (32, 4)))
 assert tot == 0, tot
 print("       (32, 6)      4816  |           560             2912             1344            0   [mid32.log]")
-print("      Exhaustive at (16,4), (16,6), (32,4) here and at (32,6) in the scratch run mid32.py:")
-print("      ZERO unexplained.  The three families are each proved; their EXHAUSTIVENESS is [T], measured")
-print("      at four instances, not [P].  So the middle window is not formless -- its only non-trivial")
-print("      family is reflectivity, and closing the chain means closing (RSC). [P for each family][T for exhaustiveness]\n")
+print("       (32, 8)     11188  |            52             5120             5632          384   [mid32.log]")
+print()
+print("      [X] EXHAUSTIVENESS IS REFUTED.  It holds at (16,4), (16,6), (32,4), (32,6) -- zero")
+print("      unexplained across 5492 solutions -- and FAILS at (32,8), where 384 of 11188 solutions are in")
+print("      none of the three families.  Witnesses below: each has e_4 = 0 with e_1, e_2, e_3 all nonzero,")
+print("      contains two antipodal pairs but no mu_d-coset, and is reflective about neither partner.")
+print("      The three families remain PROVED SUFFICIENT; the claim that they EXHAUST is false, and was")
+print("      measured at four instances that were all one step too small.  This is the campaign's")
+print("      documented failure mode (corpus: M.bounded_flip_weight_suffices, \"exhaustively TRUE at h = 8")
+print("      and h = 16 -- a small-conductor accident\"; M.dichotomy_conjecture, \"one octave short\";")
+print("      K.crystalline.the_locus_generation_conjecture_is_false_at_32, orbit count 1, 4, 16).")
+WITNESS = [(0, 1, 2, 3, 9, 16, 18, 23), (0, 1, 2, 3, 12, 17, 19, 26), (0, 1, 2, 4, 8, 17, 18, 22)]
+for T in WITNESS:
+    assert esym(T, 32, 4) == ZERO(32), T
+    assert all(esym(T, 32, i) != ZERO(32) for i in (1, 2, 3)), T
+    assert not any(all((r + 8 * c) % 32 in set(T) for c in range(4)) for r in range(8)), T
+    pin = [r for r in range(32) if r in T and (r + 16) % 32 in T]
+    assert pin, T
+    for r in pin:
+        B = tuple(y for y in T if y not in (r, (r + 16) % 32))
+        assert set(B) != {(2 * r - x) % 32 for x in B}, (T, r)
+    print(f"        {T}   e_4 = 0,  e_1 e_2 e_3 all nonzero,  no mu_4-coset,  not reflective")
+print("      So the middle window is NOT reduced to (RSC).  What survives is: three sufficient families")
+print("      [P], a fourth unidentified stratum [C], and the standing corpus verdict that this locus is a")
+print("      census conductor by conductor, not a theorem. [P for each family][X for exhaustiveness]\n")
 
 print("E10 THE RESIDUE.  Everything above is the PREFIX window -- lines whose support sits in one residue")
 print("      class mod a power of two, which is exactly the coordinate and two-term families.  A general")
