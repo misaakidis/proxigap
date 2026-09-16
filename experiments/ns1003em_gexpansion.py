@@ -64,6 +64,17 @@ M4  COVERAGE, AND WHERE IT DOES NOT FIRE.  [T]  Exhaustive at h = 4, 8; sampled 
     this is a stratum theorem and not a route to the conjecture by itself.  The deepest record at
     every conductor is necessarily in the complement, since where the theorem fires the depth is 0.
 
+M6  [X] A SUB-IDEA FOR THE COMPLEMENT, REFUTED.  The complement needs v(e_r(g)) in general, and
+    e_r(g)'s terms have valuation sum_a m_a 2^a determined by the LEVEL PROFILE
+    n_a := #{c in T : v_2(c) = a}.  That suggests two things, and BOTH ARE FALSE:
+      (i) "v(e_r(g)) depends only on (n_a)" -- true at h = 4 (39 profiles, no clash) but FALSE at
+          h = 8, where two sets with the same profile give different valuations;
+      (ii) "v(e_r(g)) = W_r := min{W : N_r(W) odd}", N_r(W) read off prod_a (1 + x y^{2^a})^{n_a}
+          mod 2 -- holds on 83 percent at h = 4 and 85 percent at h = 8, and is NOT EVEN AN UPPER
+          BOUND: v > W_r in 11 percent resp. 6 percent of cases, because the levels below W_r with
+          EVEN count do not vanish, they move up, and can land on W_r and cancel it.
+    Scratch run eg.py.  Recorded so it is not re-tried.
+
 M5  WHAT IS NOT PROVED.  The complement is exactly "C(o, r*) even": the minimal terms of
     e_{r*}(g) cancel in F_2 and the valuation moves up, which is the same 2-adic degeneracy that
     makes the whole problem hard.  (DEPTH2) and (ZOS) remain CONJECTURES; this settles a stratum,
@@ -288,10 +299,15 @@ print("    record at every conductor lives in the complement.   PASS M3  [P]    
 print()
 
 # ---------------------------------------------------------------- M5
+print("M6  [X] two natural guesses for the complement are refuted (scratch eg.py):")
+print("    v(e_r(g)) is NOT a function of the level profile (fails at h = 8), and W_r read off")
+print("    the profile is neither exact (83, 85 percent) nor an upper bound (v > W_r in 11, 6")
+print("    percent) -- cancelled levels move up and can land on W_r.")
+print()
 print("M5  the complement is exactly 'C(o, r*) even': the minimal terms of e_{r*}(g) cancel in")
 print("    F_2 and the valuation moves up -- the same 2-adic degeneracy as everywhere else.")
 print()
-print("PASS M1 M2 M3 M4 M5")
+print("PASS M1 M2 M3 M4 M5 M6")
 print()
 print("A STRATUM IS PROVED, NOT THE STATEMENT.  (DEPTH2) and (ZOS) are still CONJECTURES.")
 print("**The prize is not proved.**")

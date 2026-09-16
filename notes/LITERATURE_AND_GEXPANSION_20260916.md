@@ -104,6 +104,22 @@ The complement is exactly **`C(o, r^*)` even**: the minimal terms of `e_{r^*}(g)
 and the valuation moves up. That is the same 2-adic degeneracy as everywhere else in this problem —
 residue field `𝔽_2`, so tied leading digits always cancel.
 
+### 3.2 `[X]` Two guesses for the complement, refuted
+
+The complement needs `v(e_r(g))` in general. Its terms have valuation `Σ_a m_a 2^a`, determined by
+the **level profile** `n_a := \#\{c ∈ T : v_2(c) = a\}`, which suggests two things. Both are false
+(scratch `eg.py`):
+
+1. **"`v(e_r(g))` depends only on `(n_a)`"** — true at `h = 4` (39 profiles, no clash), **false at
+   `h = 8`**: two sets with the same profile give different valuations.
+2. **"`v(e_r(g)) = W_r := \min\{W : N_r(W) \text{ odd}\}`"**, with `N_r(W)` read off
+   `∏_a (1 + x y^{2^a})^{n_a} \bmod 2` — holds on 83 % at `h = 4` and 85 % at `h = 8`, and **is not
+   even an upper bound**: `v > W_r` in 11 % resp. 6 % of cases. The reason is exactly the failure
+   mode of this whole problem: a level below `W_r` with an **even** count does not vanish, it moves
+   up — and it can land on `W_r` and cancel it.
+
+Recorded so it is not re-tried.
+
 ---
 
 ## 4. Two negative findings
