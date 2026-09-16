@@ -104,7 +104,27 @@ The complement is exactly **`C(o, r^*)` even**: the minimal terms of `e_{r^*}(g)
 and the valuation moves up. That is the same 2-adic degeneracy as everywhere else in this problem —
 residue field `𝔽_2`, so tied leading digits always cancel.
 
-### 3.2 `[X]` Two guesses for the complement, refuted
+### 3.2 The ceiling of the whole route `[P]` + `[T]`
+
+An upper bound on `v(e_j(T))` from `(\*)` needs the minimum over `r` of
+`h·v_2(C(t−r,j−r)) + v(e_r(g))` to be **attained once** — then the ultrametric turns it into an
+equality. That is the ceiling of the route, whatever anyone ever learns about `v(e_r(g))`:
+
+| `h` | 4 | 8 |
+|---|---|---|
+| minimum **unique** | 136 (**100 %**) | 28 176 (**99.1 %**) |
+| (RSTAR) fires | 80 (58.8 %) | 21 952 (77.2 %) |
+| `v = min` when unique | 136/136 | 28 176/28 176 |
+
+So the route reaches **about 99 %**, not (RSTAR)'s 77 %, and **the entire gap between them is the
+single sub-problem "compute `v(e_r(g))`"** — the valuation of an elementary symmetric function of
+`\{1 − ζ^c : c ∈ T\}`, whose factors have **explicitly graded** valuations `2^{v_2(c)}`. That is a
+far more structured object than `e_j(T)` itself, and it is now the thing to attack.
+
+The residual **0.9 %** at `h = 8` is where the minimum **ties**. There this route gives no upper
+bound at all, by any method of computing `v(e_r(g))` — a hard ceiling, not a gap in effort.
+
+### 3.3 `[X]` Two guesses for the complement, refuted
 
 The complement needs `v(e_r(g))` in general. Its terms have valuation `Σ_a m_a 2^a`, determined by
 the **level profile** `n_a := \#\{c ∈ T : v_2(c) = a\}`, which suggests two things. Both are false

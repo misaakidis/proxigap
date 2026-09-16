@@ -64,6 +64,23 @@ M4  COVERAGE, AND WHERE IT DOES NOT FIRE.  [T]  Exhaustive at h = 4, 8; sampled 
     this is a stratum theorem and not a route to the conjecture by itself.  The deepest record at
     every conductor is necessarily in the complement, since where the theorem fires the depth is 0.
 
+M7  HOW FAR THIS ROUTE GOES AT ALL.  [P]+[T]  An upper bound on v(e_j(T)) from (*) needs the
+    minimum over r of  h.v_2(C(t-r,j-r)) + v(e_r(g))  to be ATTAINED ONCE; then the ultrametric
+    makes it an equality.  That is the ceiling of the whole route, whatever one ever learns about
+    v(e_r(g)).  Measured exhaustively:
+
+        h                   4            8
+        minimum unique      136 (100%)   28176 (99.1%)
+        (RSTAR) fires       80 (58.8%)   21952 (77.2%)
+        v = min when unique 136/136      28176/28176
+
+    So the route's ceiling is about 99 percent, not (RSTAR)'s 77 -- and the gap between them is
+    ENTIRELY the sub-problem "compute v(e_r(g))", the valuation of an elementary symmetric function
+    of {1 - zeta^c : c in T}, whose factors have EXPLICITLY GRADED valuations 2^{v_2(c)}.  That is
+    a much more structured object than e_j(T) itself, and it is now the thing to attack.
+    The residual 0.9 percent at h = 8 is where the minimum TIES: there this route gives no upper
+    bound at all, for any method of computing v(e_r(g)).
+
 M6  [X] A SUB-IDEA FOR THE COMPLEMENT, REFUTED.  The complement needs v(e_r(g)) in general, and
     e_r(g)'s terms have valuation sum_a m_a 2^a determined by the LEVEL PROFILE
     n_a := #{c in T : v_2(c) = a}.  That suggests two things, and BOTH ARE FALSE:
@@ -298,7 +315,53 @@ print("    never wrong; where it fires the valuation is r* < h, i.e. DEPTH 0, so
 print("    record at every conductor lives in the complement.   PASS M3  [P]    PASS M4  [T]")
 print()
 
+# ---------------------------------------------------------------- M7
+def esym_g(T, h):
+    """all elementary symmetric functions of {g_c : c in T}."""
+    P = [[0] * h]
+    P[0][0] = 1
+    for c in T:
+        g = gvec(c, h)
+        Q = [[0] * h for _ in range(len(P) + 1)]
+        for i in range(len(P)):
+            Q[i] = [x + y for x, y in zip(Q[i], P[i])]
+            Q[i + 1] = [x + y for x, y in zip(Q[i + 1], mulr(P[i], g, h))]
+        P = Q
+    return P
+
+
+UNIQ = {}
+for h in (4, 8):
+    tot = uniq = ok = 0
+    for T in fold_all(h):
+        t = len(T)
+        P = sec(list(T), h)
+        EG = esym_g(list(T), h)
+        for j in range(1, t):
+            tot += 1
+            vals = []
+            for r in range(min(j, len(EG) - 1) + 1):
+                Cb = comb(t - r, j - r)
+                if Cb == 0:
+                    continue
+                vg = valof(EG[r], h)
+                vals.append(INF if vg == INF else h * v2(Cb) + vg)
+            mn = min(vals)
+            if sum(1 for x in vals if x == mn) == 1:
+                uniq += 1
+                assert valof(P[j], h) == mn, (h, T, j)   # ultrametric: unique min IS the value
+                ok += 1
+    UNIQ[h] = (tot, uniq, ok)
+assert UNIQ[4] == (136, 136, 136)
+assert UNIQ[8] == (28432, 28176, 28176)
+
 # ---------------------------------------------------------------- M5
+print("M7  the ceiling of the route: the minimum in (*) is unique on 100.0%% of layers at h = 4")
+print("    and 99.1%% at h = 8, and where it is unique it IS the valuation (136/136, 28176/28176).")
+print("    so the route reaches ~99%%, not (RSTAR)'s 77%%, and the gap is exactly the sub-problem")
+print("    'compute v(e_r(g))'.  The residual 0.9%% is where the minimum TIES -- no upper bound")
+print("    there by this route at all.   PASS M7  [P]+[T]")
+print()
 print("M6  [X] two natural guesses for the complement are refuted (scratch eg.py):")
 print("    v(e_r(g)) is NOT a function of the level profile (fails at h = 8), and W_r read off")
 print("    the profile is neither exact (83, 85 percent) nor an upper bound (v > W_r in 11, 6")
@@ -307,7 +370,7 @@ print()
 print("M5  the complement is exactly 'C(o, r*) even': the minimal terms of e_{r*}(g) cancel in")
 print("    F_2 and the valuation moves up -- the same 2-adic degeneracy as everywhere else.")
 print()
-print("PASS M1 M2 M3 M4 M5 M6")
+print("PASS M1 M2 M3 M4 M5 M6 M7")
 print()
 print("A STRATUM IS PROVED, NOT THE STATEMENT.  (DEPTH2) and (ZOS) are still CONJECTURES.")
 print("**The prize is not proved.**")
