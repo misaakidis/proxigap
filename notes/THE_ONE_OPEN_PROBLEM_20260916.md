@@ -87,6 +87,61 @@ maximum found so far lives — at `h = 8` the exhaustive argmax **is** a wall se
 
 ---
 
+## 3a. Settled the next day: the `log h` law does not resume `[T]`
+
+*Harness `experiments/ns1003ek_depth256.py` (7 s, `PASS K1 … K5`); scratch `big.py → big.log`,
+`ground.py → ground.log`.*
+
+§3's `[X]` left one thing genuinely open: four of five points lay on `h(k−1)/2`, and the single
+`k = 7` point that broke it was a one-start greedy lower bound. If the law resumed at `k = 8` it
+would give `896 = 3.5h` and **kill (DEPTH2) and (ZOS) outright**. That was the real risk, and it is
+now tested.
+
+**The tool that made it possible.** Exact arithmetic put `k ≥ 8` out of reach — one evaluation of
+the middle record on 254 points cost minutes. Packing `ℤ[ζ_{2h}]/2^5` into a single Python integer,
+**one 8-bit lane per coefficient**, makes multiplication by `ζ^e` a shift, a mask and a lane-wise
+negation: `O(1)` big-integer operations instead of `O(h)`. A lane holds a value `< 32`, so a
+lane-wise add (`≤ 62`) never carries into the next lane once masked, and the valuation is exact
+whenever `v < 5h` — which covers both `3h` and the `3.5h` alternative. Verified coefficient-wise and
+valuation-wise against the reference implementation at `h = 4, 8, 16, 32` before use (K1). The
+speed-up is about `300×`: the `h = 256` ground state went from minutes to `0.1 s`.
+
+**The ground state is `5h/2 − 6`, three conductors further than it was known.**
+
+| `h` | 64 | 128 | 256 | 512 | 1024 |
+|---|---|---|---|---|---|
+| `v` | 154 | 314 | **634** | **1274** | **2554** |
+| `v/h` | 2.40625 | 2.45312 | 2.47656 | 2.48828 | 2.49414 |
+
+Exactly `5h/2 − 6` in every row — so `v/h = 5/2 − 6/h`, rising monotonically toward `5/2` and never
+reaching it. (At `h = 32` the formula does not yet apply: 64 against 74.)
+
+**And the maximum over sections does not grow.** Multi-start climb, 4 starts (ground + 3 random),
+2 full flip rounds:
+
+| `k` | 6 | 7 | **8** |
+|---|---|---|---|
+| `v_max` | 160 | 324 | **644** |
+| `v_max/h` | 2.5000 | 2.5312 | **2.5156** |
+| `v_max − 5h/2` | 0 | +4 | **+4** |
+| **`3h − v_max`** | 32 | 60 | **124** |
+| the `log h` law predicted | 160 | 384 | **896** |
+
+> `[X]` **`v_max = h(k−1)/2` is dead.** 644 against 896 is not a near miss. With it dies the reading
+> that record depth grows like `log h`. The excess over `5h/2` is a **constant** (0, +4, +4) and the
+> slack to `3h` grows linearly.
+
+`k = 6` and `k = 7` reproduce the earlier exact-arithmetic values 160 and 324 exactly — an
+independent check on the packed ring.
+
+**What this does and does not settle.** It removes the one concrete alternative that would have
+killed the conjecture, and it is the strongest evidence for (DEPTH2) there is. It does **not** make
+it a theorem: every `v_max` here is a greedy lower bound on **one** family, the global argmax over
+all fold-injective sets is known exhaustively only at `h = 8` (where it is a two-point wall set,
+`T = \{0,1,2,4,5,6\}`), and `h = 2^19` remains extrapolation.
+
+---
+
 ## 4. The conjecture
 
 > ### (DEPTH2)
@@ -129,8 +184,9 @@ fixed fold*. What is missing is the ground term `c_∅`.
 
 ## 5. Honest bounds on all of this
 
-- (DEPTH2) is `[C]`. It is exhaustive only at `h = 4, 8`; `h = 16 … 128` are greedy climbs on one
-  family, i.e. **lower bounds on the maximum**, not maxima.
+- (DEPTH2) is `[C]`. It is exhaustive only at `h = 4, 8`; `h = 16 … 1024` are greedy climbs on one
+  family, i.e. **lower bounds on the maximum**, not maxima. §3a extends the table to `k = 10` and
+  refutes the one alternative that would have killed it, but changes nothing about that status.
 - §3's table would be strengthened most cheaply by an exhaustive scan at `h = 16` over all sizes,
   and by climbs from several starts at `h = 256, 512`.
 - **(DEPTH2) would not by itself prove prize safety.** `THE_OCTAVE_CHAIN.md` Finding 1 (`:1566`):
