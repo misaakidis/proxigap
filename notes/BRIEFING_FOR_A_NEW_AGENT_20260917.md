@@ -262,6 +262,16 @@ which is the sighted face. Unconditional only up to conductor 256; parametricall
 `|T'| ≤ 5`. Found by **adversarial search**; a 150 000-set random sample at that size found 15
 self-conjugate sets, all reflective. **`(DAP)` survives on both, and `(K1)` holds on both.**
 
+**(E¼) THE KLEIN GATE — the one unconditional link** (`THE_KLEIN_GATE_20260917.md`). With
+`U = T' ∪ {s}`, `|U| = 2J`: Lam–Leung gives `M_c = M_{c+h}` and complementation `S ↦ U∖S` gives
+`M_c = M_{σ(U)−c}`, so `M` is invariant under a **Klein four-group**. If `σ(U)` is odd neither
+reflection has a fixed point, so every orbit has size 4 and `4 ∣ C(2J,J)`; Kummer gives
+`v₂C(2J,J) = s₂(J)`. Hence **`s₂(J) = 1` ⇒ `σ(U)` even**, i.e. `m` even — half the configurations
+excluded **at every conductor**, with no Weber and no CM. Plus the identity `σ(U) = m − h`. It also
+**predicts where `(RSC)` broke**: `W1` has `m = 9` odd with `s₂(5) = 2`, the stratum the gate permits,
+and reflective sets always have `m = aJ` even — so the odd-`m` stratum is disjoint from the
+reflective locus.
+
 **(E⅓) `(DAP)` — the surviving target; the quantifier collapses**
 (`THE_UNIQUE_DANGEROUS_POINT_20260917.md`). At the one surviving layer, duality gives
 `y = ζ^σ x̄` (147 520/147 520), so `e_J(T) = 0 ⟺ x = ζ^m x̄` with `m = s + σ + h`. That is **linear
