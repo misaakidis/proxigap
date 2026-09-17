@@ -377,6 +377,17 @@ count is even. Nobody has a construction. This is the thing that would prove `(K
 
 ---
 
+## 8½. What is actually missing
+
+`notes/WHAT_MATH_IS_MISSING_20260917.md` ranks the genuinely absent mathematics after a session that
+tried a dozen imports: **(i)** a cyclotomic-divisibility theory for subset-sum polynomials — the
+interval case falls to the `q`-binomial carry criterion and nothing else is known; **(ii)** a
+tie-breaker that survives an `𝔽_2` residue field, which is the single shared failure mode; **(iii)**
+an upper bound on `v` for an object given by a *set* rather than a word in generators, i.e.
+`(DEPTH2)`. It also records the negative finding: **do not import — apply the acceptance test first.**
+
+---
+
 ## 9. How to work here
 
 **Reading order.** `LANDING.md` → `PRIZE_GRAPH.md` → `THE_COMPLETE_CHAIN.md` →
