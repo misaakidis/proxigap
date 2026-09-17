@@ -248,7 +248,15 @@ list *is* a selection input; an effective bound is not. Two of its three inputs 
 load-bearing gap: that character fibres ∪ isogeny pullbacks *exhaust* the torsion cosets is asserted,
 not proved — and is itself a qualitative Manin–Mumford statement.**
 
-**(E½) `(RSC)` — the ideal-theoretic target the blindness argument selects.** `GALERKIN_ENERGY_GATE`
+**(E½) `(RSC)` — the target the blindness argument selects, now in palindrome form.**
+`SELFCONJUGATE_IS_REAL_20260917.md`: three domain facts — 2 totally ramified, **Weber
+`h⁺(256) = 1` (a theorem at the prize's conductor)**, and unit index `Q = 1` — collapse the ideal
+condition to **`x = ζ^b · π^e · β` with `β` real**, i.e. the coefficient vector is (anti-)palindromic
+after a rotation (3552/3552 on the full self-conjugate locus). So `(RSC)` restates as **(RSC-pal)**:
+*palindromic record ⇒ reflective set* — `h` linear equations against a set symmetry, prime-free,
+which is the sighted face. Unconditional only up to conductor 256; parametrically it carries Weber.
+
+**(E½′) `(RSC)` — the ideal-theoretic target the blindness argument selects.** `GALERKIN_ENERGY_GATE`
 §6 reduces `(K1)` to: *self-conjugacy of the central record forces `T'` reflective.* `ns1003es` finds
 it is an exact **biconditional** (unit ratio ⟺ reflective, zero in both off-diagonal cells) over the
 full census at `(h,t) = (8;3,5,7)` and `(16;3,5)`, plus 4 000-sample sweeps at `(16,7)` and `(32,5)`.
