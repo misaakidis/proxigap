@@ -260,6 +260,15 @@ so there is one prime above it), making the depth landscape a function on **affi
 at `h = 8`). `n = 64, |T'| = 7` is `≈4.3×10^8` sets but `≈2×10^5` affine orbits. *Unchecked whether
 the banked scans already quotient by dilation — "dilation" appears 167 times in the corpus.*
 
+**(E¾) `[X]` The fold ladder — CLOSED NEGATIVELY (`LADDER_RUNGS_ANSWERED_20260917.md`).** The
+frontier's `Q.ladder_rungs` ("rungs 3..k−1 — the range was never touched", downstream 0) is
+**stale and answerable**: `426-O` already did rung 3, and rungs 1, 2, 3 and all higher ones are a
+single law — `v(h_ν)` is a greedy knapsack on the **lowbit census** `N_i = #{c : v₂(c) = i}`, exact
+iff one binomial `C(N_i, r)` is odd (Lucas). Rung ν reads `N_{i}`; there is no new phenomenon at or
+after rung 3. **And the whole ladder is a depth-0 instrument**: `426-P`'s deletion of even
+`C(t−ν, j−ν)` requires `v < v(2) = h`, and on sets that actually carry depth the criterion fails
+54%. One positive residue: **fold-injectivity in ladder coordinates is exactly `N_{≥k} ≤ 1`.**
+
 **(F) The second-order Frenkel — the sharpest unclaimed target.** §4's diagnosis names it exactly:
 the layer-2 leading coefficient of a Kummer-carry-corrected Vandermonde, for use when the parity
 count is even. Nobody has a construction. This is the thing that would prove `(K1)` outright.
