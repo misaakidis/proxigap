@@ -256,6 +256,17 @@ after a rotation (3552/3552 on the full self-conjugate locus). So `(RSC)` restat
 *palindromic record ⇒ reflective set* — `h` linear equations against a set symmetry, prime-free,
 which is the sighted face. Unconditional only up to conductor 256; parametrically it carries Weber.
 
+**(E⅓) `(DAP)` — the new, weaker target; the quantifier collapses**
+(`THE_UNIQUE_DANGEROUS_POINT_20260917.md`). At the one surviving layer, duality gives
+`y = ζ^σ x̄` (147 520/147 520), so `e_J(T) = 0 ⟺ x = ζ^m x̄` with `m = s + σ + h`. That is **linear
+in `s`**, so for each self-conjugate `T'` there is **exactly one dangerous extension point**
+`s* = m − σ − h` (3552/3552). **On the reflective locus it is provably inadmissible**: the axis `a`
+is even, `m = aJ`, the reflection has exactly two fixed points `a/2`, `a/2+h` which are
+**antipodal**, `T'` (odd size) contains exactly one, and `s*` is the other — so `T' ∪ {s*}` carries
+an antipodal pair. Fold-injectivity is used **once, exactly where the danger is**. What remains is
+**(DAP)**: `s*` is inadmissible for every self-conjugate `T'` — weaker than `(RSC)`, since it asks
+about one point rather than classifying a locus. Measured 0 admissible in 3552.
+
 **(E½′) `(RSC)` — the ideal-theoretic target the blindness argument selects.** `GALERKIN_ENERGY_GATE`
 §6 reduces `(K1)` to: *self-conjugacy of the central record forces `T'` reflective.* `ns1003es` finds
 it is an exact **biconditional** (unit ratio ⟺ reflective, zero in both off-diagonal cells) over the
