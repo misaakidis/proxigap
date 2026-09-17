@@ -137,6 +137,8 @@ fixed point, so the minimiser count is **even** — and `ROUTE_A_BIPARTITION_OBS
 proves this holds for **every** bipartition, not just the natural one. That is the honest reason
 `(K1)` is hard, and it should be stated that way rather than as "no mechanism".
 
+> ### The structural condition, in one mechanism (`notes/CM_BLINDNESS_20260917.md`, harness `ns1003es`). Obstructions (a) and (b) are not two facts — they are one. **Two involutions act on the object: `σ: ζ ↦ −ζ` (antipodal) and `κ: ζ ↦ ζ^{−1}` (complex conjugation). Lam–Leung says the fixed locus of `σ` is exactly the zero set, and fold-injectivity bans it. But the obstruction lives on the fixed locus of `κ`, which the hypothesis does not touch.** And because `K = ℚ(ζ_{2h})` is a **CM field**, `κ` lies in the decomposition group of *every* place — at archimedean places it *is* the local conjugation, and at the ramified prime `\overline{π} = −ζ^{−1}π` is an associate of `π`. So **every instrument factoring through `|·|_w` is constant on conjugation-symmetric data**: blind before it is tried. Measured over the full census at `(h,t) = (8;3,5,7)` and `(16;3,5)`, 147 520 central pairs: `v(e_J) = v(e_{J−1})` in **147 520/147 520**, and `|N(e_J)| = |N(e_{J−1})|` in **147 520/147 520**. This retro-predicts most of §6's graveyard — Stickelberger and descendants, Lee–Yang, Mahler–Lehmer, Cassels/CMS, the Galerkin energy gate, the norm/Liouville argument, and Coleman–Iwasawa (which returned as *"the parity dichotomy in Iwasawa coordinates"*). **Only two faces are sighted: odd split primes (`𝔮 ≠ \overline{𝔮}` when `p ≡ 1 mod 2h` — field-dependent, hence O3/TIV and "the arithmetic of the given instance"), and the combinatorial/ideal face (`N_0` vs `N_h`, `(x)` vs `(x̄)`) which is prime-free.** Consequence: a domain-only proof of `(K1)` **cannot be place-based**, which is why `(RSC)` — an *ideal* condition — is the correct target rather than a convenient one.
+
 **The sharpest diagnosis in the repo** (`THE_COMPLETE_CHAIN.md` §5): the elementary rigidity is
 saturated by the subgroups *by exactly one* — Prony needs `L ≥ k−2g`, mirror symmetry forces
 `L ≤ k−2g−1`, and **the equality case is precisely the coset**. Frenkel's short proof of Chebotarev
@@ -245,6 +247,18 @@ list *is* a selection input; an effective bound is not. Two of its three inputs 
 (Lemma 278-C; R177-B's `1+n`, re-derived at R279 and proved in six lines at R280 §2). **The
 load-bearing gap: that character fibres ∪ isogeny pullbacks *exhaust* the torsion cosets is asserted,
 not proved — and is itself a qualitative Manin–Mumford statement.**
+
+**(E½) `(RSC)` — the ideal-theoretic target the blindness argument selects.** `GALERKIN_ENERGY_GATE`
+§6 reduces `(K1)` to: *self-conjugacy of the central record forces `T'` reflective.* `ns1003es` finds
+it is an exact **biconditional** (unit ratio ⟺ reflective, zero in both off-diagonal cells) over the
+full census at `(h,t) = (8;3,5,7)` and `(16;3,5)`, plus 4 000-sample sweeps at `(16,7)` and `(32,5)`.
+**But that is `h ≤ 16`, and §6's graveyard holds three laws exhaustively true at `h ≤ 16` and false
+later.** So the next move is to *break* it at `|T'| = 7, 9`, `n = 64` — not to prove it. That is
+cheap because `v(e_j(mT)) = v(e_j(T))` for odd `m` (`τ_m` is an automorphism; 2 is totally ramified
+so there is one prime above it), making the depth landscape a function on **affine** orbits
+`c ↦ mc+s`, not just translations: a further factor of up to `h` on every census (measured 4.7–6.6×
+at `h = 8`). `n = 64, |T'| = 7` is `≈4.3×10^8` sets but `≈2×10^5` affine orbits. *Unchecked whether
+the banked scans already quotient by dilation — "dilation" appears 167 times in the corpus.*
 
 **(F) The second-order Frenkel — the sharpest unclaimed target.** §4's diagnosis names it exactly:
 the layer-2 leading coefficient of a Kummer-carry-corrected Vandermonde, for use when the parity
