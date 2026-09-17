@@ -214,6 +214,14 @@ when `d` is a power of 2, `c_a` satisfies an explicit iterated-double-angle moni
 polynomial `f(x)=(((x^2-2)^2-2)^2\cdots)^2-2` (`j-1` iterations) whose norm computation shows
 `N(c_a\mathcal O_K)=1`.
 
+**`[X]` Correction to this row's paraphrase (2026-09-17, `ns1003fo_fgkm.py`).** Above, `c_a` and
+`s_a` are glossed as *"`=2\cos(aπ/n)\cdotα^{q_a}` type quantities"*. The paper's definition is
+`\cos(aπ/n) = c_aα^{-q_a}` and `\sin(aπ/n) = s_aα^{-q_a}` — **`\cos`, not `2\cos`**, and the
+power is `α^{+q_a}` applied to the cosine. The distinction is not cosmetic: with `2\cos` the unit
+claim of Lemma 6.1 does not balance in our valuation, with `\cos` it balances exactly
+(`v(\cos(aπ/h)) = 2\gcd(a,h) − h = −2q_a`). Conversion to our units and the full reading:
+`notes/FGKM_IN_OUR_UNITS_20260917.md`.
+
 ### Row 23 — FGKM15 Theorem 5.1 / Corollary 5.5 (density-zero of the "nice" case)
 > **Theorem 5.1.** For `n=2,4,6,8,12` we have `\mathcal G_n = U_2(R_n)`.
 > **Theorem 5.3** (criterion, via a technique of Shastri): factor `n=2^k s`, `s` odd; the set of
