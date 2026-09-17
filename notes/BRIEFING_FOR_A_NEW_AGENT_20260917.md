@@ -272,6 +272,16 @@ corner is the single extreme value of ONE integer, not a subvariety. Measured de
 (`h=8`) and **0.064 %** (`h=16`, `|V| ≤ 9`), confined to `j ∈ {3,4}` and `|V|` even. Everything else
 in this chain acts *inside* the corner.
 
+**(E₀⁺) THE PERIODIC CORNER, PROVED** (`THE_PERIODIC_CORNER_PROVED_20260917.md`). On
+`V = W ⊕ {0,h/2}` the lifts pair: `E_T(Y) = ∏_w [1 + c_w ζ^w Y + u_w ζ^{2w} Y²]` with
+`c_w = (1−𝔦)ρ_w`, `v(1±𝔦) = h/2` exactly, and `ρ_w, u_w` **roots of unity**. Since every root of unity
+is `≡ 1 mod π`, **the section moves only units and the leading term is a section-free binomial**.
+Hence for every section: `j` even ⇒ `v = 0` when `C(m,j/2)` odd; `j` odd ⇒ `v = h/2` when
+`m·C(m−1,(j−1)/2)` odd — so `e_j ≠ 0`. **16 layers proved, 4 residual** (exactly where the binomial
+is even, which is the corner layer). Measured bonus: the valuation spectrum over all `2^{|V|}`
+sections is a **singleton** at every layer. Scope: the corner is *not* all periodic (8 of 200 at
+`h=16`), so this is a sub-family.
+
 **(E¼) THE KLEIN GATE — the one unconditional link** (`THE_KLEIN_GATE_20260917.md`). With
 `U = T' ∪ {s}`, `|U| = 2J`: Lam–Leung gives `M_c = M_{c+h}` and complementation `S ↦ U∖S` gives
 `M_c = M_{σ(U)−c}`, so `M` is invariant under a **Klein four-group**. If `σ(U)` is odd neither
