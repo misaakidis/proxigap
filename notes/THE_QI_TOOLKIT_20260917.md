@@ -22,7 +22,7 @@ prove it.
 | entanglement measures | **no** | there is no entanglement — `U` is a tensor product (`ns1003fm` Q3) |
 | matchgate / free-fermion simulation | **no** | says the quantity is computable, not that it is nonzero |
 | Lee–Yang / zero location | **no** | the zeros fill the circle, and `CM_BLINDNESS` already kills the class (W3) |
-| **uncertainty principles** | **YES** | `(K1)` *is* the additive UP at prime-power order off the combs |
+| **uncertainty principles** | `[X]` **NO** | *corrected 2026-09-17.* This row asserted the **refuted** restoration clause. `UP_LOCUS_REFUTED_20260915:56`: the fold-injective locus does **not** exclude the combs — half-combs (`\{0,2,4,6\} ⊂ ℤ/16`) are fold-injective and violate the bound by `3`, exhaustive at `n = 8, 16`. What stands is *"the obstruction is the residue field, not the group"*. See `THE_PARAMETRIC_CONDITION_20260917` §5(a). |
 | **Clifford-cyclotomic exact synthesis** | **YES** | its denominator exponent *is* our `𝔭`-adic ladder (W4) |
 | **CRT register factorisation** | **YES** | 2-power `=` one tensor factor `=` Lam–Leung (W1) |
 

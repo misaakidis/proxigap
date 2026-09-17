@@ -7,7 +7,7 @@ retracted. **The prize is not proved.***
 
 ---
 
-## 0. Read this first: five things that will otherwise cost you a round
+## 0. Read this first: seven things that will otherwise cost you a round
 
 1. **`notes/HOW_TO_PROVE_SAFETY_20260914.md` §3.6 ranks three routes. Its ranking is superseded.**
    It calls Route C (Coleman norm-coherence) *"the only route that would prove `(K1)` outright"* and
@@ -36,6 +36,19 @@ retracted. **The prize is not proved.***
    `H = 8`. Seven imports have now been tried (slopes, consimilarity, spinors, real structures,
    Jordan type, antilinear maps, `SU(n)`/spin/representation theory) and all seven failed this test.
    See `notes/THE_REPRESENTATION_DICTIONARY_20260917.md` §3 and `notes/WHY_IMPORTS_FAIL_20260917.md`.
+6. **`(K1)` + `(K2)` do NOT by themselves prove prize safety — state this wherever `(K1)` is
+   discussed.** `notes/UP_LOCUS_REFUTED_20260915.md` §3(c), quoting `THE_OCTAVE_CHAIN` Finding 1 and
+   the scope audit: the gap form is derived only for **cyclotomic** lines, and the safety half
+   additionally needs S1c, S1e, **S2 (general lines — unowned)**, S3, S4. *"So proving `(K1)` and
+   `(K2)` would not, by itself, prove prize safety. That bounds what any success on `(K1)` could
+   mean."* The widely repeated "exactly two open inputs" headline overstates the reduction.
+7. **The parametric form of `(K1)` is already banked, and it is not cyclotomic.**
+   `notes/PRIZE_PROOF_O026_20260902.md:3916-3921` §83(a): *`G` a finite abelian `p`-group, `T ⊆ G`
+   with `x ↦ px` injective, `|T| ≥ 3` ⟹ the level-`j` subset-sum count `M_j` has no nontrivial
+   period.* `(K1)` is `G = ℤ/2^m`. It is **false** off `p`-groups — `T = \{2,5,7,8,9,16\} ⊂ ℤ/20` is
+   pair-free with `e_3 = 0` and contains no coset at all (§83(b)). Do not re-invent this statement;
+   `notes/THE_PARAMETRIC_CONDITION_20260917.md` is the writeup, including a guess of mine it refutes.
+
 
 ---
 

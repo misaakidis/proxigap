@@ -92,13 +92,29 @@ not a phenomenon: prove the ceiling is `3` octaves rather than `\log_2\binom nJ`
 
 ### (iv) Chebotarev at prime-power order `[D]` — and why naming it is not progress
 
-`THE_BOOLEAN_CHART` §1410 already identifies `(K1)` as *the additive uncertainty principle at
-prime-power order on the locus that excludes the combs*, with **fold-injectivity replacing
-primality**. That is the cleanest statement of the theorem we want.
+`[X]` *corrected 2026-09-17.* This paragraph read: *"`THE_BOOLEAN_CHART` §1410 already identifies
+`(K1)` as the additive uncertainty principle at prime-power order on the locus that excludes the
+combs, with fold-injectivity replacing primality. That is the cleanest statement of the theorem we
+want."* **That identification is refuted** — `UP_LOCUS_REFUTED_20260915:56`: the fold-injective locus
+does **not** exclude the combs; half-combs (`\{0,2,4,6\} ⊂ ℤ/16`) are fold-injective and violate the
+bound by `3`, exhaustive at `n = 8, 16`, with no threshold in `k`.
 
-But it **is** `(K1)` restated. What is missing is not the statement, it is the technique — and the
-technique is (ii): Frenkel's proof fails at `p = 2` *because the residue field is `𝔽_2`*, which the
-corpus states as *"the obstruction is the residue field, not the group."*
+The cleanest statement of the theorem we want is instead `PRIZE_PROOF_O026_20260902:3916-3921` §83(a),
+stated without cyclotomy: *`G` a finite abelian `p`-group, `T ⊆ G` with `x ↦ px` injective,
+`|T| ≥ 3` ⟹ `M_j` has no nontrivial period, for every `1 ≤ j < |T|`.* See
+`THE_PARAMETRIC_CONDITION_20260917` §2.
+
+At `G = ℤ/2^m` that **is** `(K1)`, so naming it is still not progress. What is missing is not the
+statement, it is the technique — and the technique is (ii): Frenkel's proof fails at `p = 2`
+*because the residue field is `𝔽_2`*, which the corpus states as *"the obstruction is the residue
+field, not the group."*
+
+`[+]` *2026-09-17, sharper.* NS1003 §51(f) `:1354` locates the seed more precisely than "the residue
+field": it is the **nilpotency of the full group's shadow** — `e_j(ℤ/M) ≡ c_j·N`, `N = Σ_g g`,
+`N² = 0` — and *"not a property of `𝔽_2` as such; `𝔽_2` only makes it appear at the smallest possible
+`M`."* §51(g) then names the missing object outright: **a second-order term beyond the shadow**, for
+a one-per-coset `T` whose fold is near-complete. That is the brief, and it is narrower than "find an
+invariant".
 
 ---
 

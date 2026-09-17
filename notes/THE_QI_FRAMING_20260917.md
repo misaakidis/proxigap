@@ -24,10 +24,14 @@ It is **false** for qutrit-flavoured phases and open for the qubit ladder.
   no-dark-state theorem — a maximally polarized chord cannot stay dark at the first quantum
   correction; the unpaired spin must shine."*
 - **The comb and the uncertainty principle.** `THE_BOOLEAN_CHART` §1410: `e_j = 0` says the spectrum
-  is a **comb-filter output** (`1+z^h`, stopband the odd frequencies); `(K1)` is the **additive
+  is a **comb-filter output** (`1+z^h`, stopband the odd frequencies); ~~`(K1)` is the **additive
   uncertainty principle at prime-power order on the locus that excludes the combs**, with
-  fold-injectivity replacing primality; and *"the obstruction is the residue field `𝔽_2`, not the
+  fold-injectivity replacing primality;~~ and *"the obstruction is the residue field `𝔽_2`, not the
   group."*
+  `[X]` *corrected 2026-09-17:* the struck clause is **refuted** — `UP_LOCUS_REFUTED_20260915:56`,
+  the fold-injective locus does not exclude the combs (half-combs `\{0,2,4,6\} ⊂ ℤ/16` are
+  fold-injective and violate the bound by `3`; exhaustive at `n = 8, 16`; no threshold in `k`). The
+  residue-field half, quoted above, **stands**. See `THE_PARAMETRIC_CONDITION_20260917` §5(a).
 - **The generalized-Pauli dictionary** (`ns1003fd`, `ns1003fe`): `g` is a principal submatrix of the
   clock matrix `Σ_3`, the fold is `Σ_1^{d/2}`, and every Weyl–Heisenberg relation is
   conductor-agnostic.
