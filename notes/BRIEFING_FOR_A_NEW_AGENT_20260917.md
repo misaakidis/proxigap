@@ -272,6 +272,13 @@ corner is the single extreme value of ONE integer, not a subvariety. Measured de
 (`h=8`) and **0.064 %** (`h=16`, `|V| ≤ 9`), confined to `j ∈ {3,4}` and `|V|` even. Everything else
 in this chain acts *inside* the corner.
 
+`[X]` **SCOPE (`BOUNDARY_IS_2D_SCOPE_20260917.md`): the two results below are BELOW THE FRONTIER.**
+`(K1)` at `j = 3` is **already a theorem** (Safety(3), O026 §§77–79); the open layers are `j ≥ 4`
+(`Q.safety_j`). Their boundary is the corpus's **`(2D)`**, whose parametric route is refuted by the
+corpus's own criterion (the orbit count of `L_h` grows `1, 4, 16`), and the `e₃ = w^g(C + Ψ(d))`
+collapse is a **seventh** re-derivation of a canonical identity (`SAFETY.md:564`, six prior).
+**`THE_CORNER` itself is unaffected — it is proved for every `j` — and points at `j = 4`.**
+
 **(E₀⁺) THE PERIODIC CORNER, PROVED** (`THE_PERIODIC_CORNER_PROVED_20260917.md`). On
 `V = W ⊕ {0,h/2}` the lifts pair: `E_T(Y) = ∏_w [1 + c_w ζ^w Y + u_w ζ^{2w} Y²]` with
 `c_w = (1−𝔦)ρ_w`, `v(1±𝔦) = h/2` exactly, and `ρ_w, u_w` **roots of unity**. Since every root of unity
