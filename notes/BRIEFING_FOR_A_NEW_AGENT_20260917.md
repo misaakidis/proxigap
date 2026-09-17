@@ -282,6 +282,14 @@ is even, which is the corner layer). Measured bonus: the valuation spectrum over
 sections is a **singleton** at every layer. Scope: the corner is *not* all periodic (8 of 200 at
 `h=16`), so this is a sub-family.
 
+**(E₀⁺⁺) THE CORNER LAYER `j=3`** (`THE_CORNER_LAYER_20260917.md`). The residual of `(E₀⁺)` had to
+be `j=3`, since its leading binomial `m(m−1)` is always even. One order deeper: with `λ = 1−𝔦`,
+`λ² = −2𝔦`, **`e_3 = λ[UR − Q − 2𝔦E_3]`** exactly; `v(2𝔦E_3) ≥ h` so mod 2 the bracket is
+`S_1 = UR − Q`. Then `ρ_w ∈ μ_4` and `u_w = ±𝔦` make **every shift `0` or `h/2`**, so the section is
+just `m` bits and `S_1 = C + w^{h/2}D` with **`C = Σ_{w≠w'} x^{w+2w'}` section-free**. Hence
+**`ord_w(C) < h/2` ⇒ `e_3 ≠ 0` for every section** — 7 of 10 families closed outright, the rest at
+the single boundary order `ord_w(C) = h/2` (measured: `S_1` never vanishes, 0/2176).
+
 **(E¼) THE KLEIN GATE — the one unconditional link** (`THE_KLEIN_GATE_20260917.md`). With
 `U = T' ∪ {s}`, `|U| = 2J`: Lam–Leung gives `M_c = M_{c+h}` and complementation `S ↦ U∖S` gives
 `M_c = M_{σ(U)−c}`, so `M` is invariant under a **Klein four-group**. If `σ(U)` is odd neither
