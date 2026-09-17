@@ -75,10 +75,31 @@ Measured over the **full census** at `(h,t) = (8; 3,5,7)` and `(16; 3,5)` — 14
   The odd split face genuinely separates. It is **field-dependent**, which is precisely why the
   campaign's field content concentrates in O3/TIV — "the arithmetic of the given instance" (267-A).
 
+## 4½. `[X]` Scope correction, same day — what the blindness does NOT say
+
+As first written, §5 said *"a domain-only proof of `(K1)` cannot be place-based"*. **That is an
+overstatement and is corrected here in place.** What B1–B2 establish is that **`x` and `y` cannot be
+separated by comparing their own valuations, absolute values, or norms.** Two sharpenings, one
+strengthening the result and one weakening its consequence:
+
+- **Stronger than stated.** The blindness is not confined to the leading order. The π-adic digits
+  live in `ℤ[ζ]/π = 𝔽_2`, the *prime* field, on which Galois acts trivially — so the **entire digit
+  expansion** of `x` and `x̄` agrees, not merely `v`. Measured: 0/6002 records differ in any digit
+  in positions 1–4. Conjugation multiplies `π` by the unit `−ζ^{−1} ≡ 1 (mod π)`, and the residue
+  field cannot see that at any order. **This also closes the obvious repair** — "go to the second
+  digit" — since there is nothing there.
+- **Weaker consequence than claimed.** The real question is not `v(x)` versus `v(y)`; it is whether
+  `x − ζ^a y = 0` for one of the `2h` values of `a`. **Nothing forces `v(x − ζ^a y)` to be
+  symmetric** — that difference is an ordinary ring element with no involution acting on it. So the
+  blind faces are blind **to the naive comparison, not to the problem.**
+
+§5 stands with "cannot be place-based" replaced by **"cannot be proved by comparing the two
+records' own place data"**, which is what the measurements support.
+
 ## 5. Why this makes `(RSC)` the correct target, not a convenient one
 
-A domain-only proof of `(K1)` cannot be place-based: every place the prime-free statement has
-access to is blind, and the one sighted place is field-dependent. **So the only prime-free sighted
+A proof of `(K1)` cannot come from comparing the two central records' own place data: every such
+comparison is blind, and the one sighted place is field-dependent. **So the only prime-free sighted
 instrument is ideal-theoretic or combinatorial.** `(x) = (x̄)` is exactly an ideal condition —
 invisible to every blind face, with the same norm on both sides — and it resolves into a finite
 combinatorial classification. `(RSC)` is not a convenient choice of target; it is what is left
