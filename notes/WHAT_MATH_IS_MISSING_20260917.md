@@ -84,6 +84,9 @@ Lemmas 2 and 5, all converted to our units in `ns1003fo` — and the trivial hei
 `v < h(\lfloor\log_2\binom nJ\rfloor+1)` (`ns1003fh`), which is **20–60× above** what is observed.
 
 **Missing.** Anything that bounds `v` from above for an object given by a **set** rather than a word.
+`[X]` *(DEPTH2) was REFUTED 2026-09-17 — see `notes/DEPTH2_IS_FALSE_20260917.md`. The
+implication below is sound; its premise is false, so this route is closed.*
+
 `(DEPTH2)` — `v(e_J(T)) < 3h` — is exactly this, and the corpus records that **it implies `(K1)`
 outright**.
 

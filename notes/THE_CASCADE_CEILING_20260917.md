@@ -5,6 +5,13 @@
 is not a third possibility. What is not proved is that it stops early enough — and that is
 `(DEPTH2)`, which the corpus already records as implying `(K1)` outright.** The prize is not proved.*
 
+> `[X]` **(DEPTH2) was REFUTED on 2026-09-17**, after this note was written. A pair-free `T` at
+> `h = 128` — the antipodal wall fold's section named at `PRIZE_PROOF_NS1003_20260907.md:2576`
+> §106(d) — has `e_63(T) ≠ 0` and `v = 3h` **exactly**. See `notes/DEPTH2_IS_FALSE_20260917.md`.
+> The *implication* "(DEPTH2) ⟹ (K1)" stands; its premise does not. Everywhere below that treats
+> `(DEPTH2)` as the live target should be read as the record of what was believed. §1's cascade
+> ceiling is **unaffected** — it is proved, and it holds on the witness (`384 < 15\,744 = 123h`).
+
 ---
 
 ## 1. The answer
@@ -58,6 +65,8 @@ Two things to read off:
 
 - **At `h = 4` the bound is attained.** Proved ceiling 2 octaves, observed maximum 2 octaves. So the
   argument is **not improvable in general** without extra input; the gap opens only as `h` grows.
+- `[X]` **REFUTED 2026-09-17** — `(DEPTH2)` is false (`notes/DEPTH2_IS_FALSE_20260917.md`).
+  The bullet below is kept as written; only its premise is dead.
 - **The gap is the keystone.** `(DEPTH2)` conjectures the true answer is `3` octaves at every
   conductor, and the corpus records that **`(DEPTH2)` implies `(K1)` outright** (finite depth ⟹
   nonzero; `THE_ONE_OPEN_PROBLEM §4`, point 2). Closing `\log_2\binom nj` octaves down to `3` *is*
@@ -105,12 +114,19 @@ It converts the question from a qualitative worry into a quantitative one:
 - **Before:** "could the even ties cascade forever?" — an open-ended fear.
 - **After:** no. The cascade has a hard, elementary, unconditional cap. The open problem is a
   **factor**, not a phenomenon: prove the cap is `3` rather than `\log_2\binom nj`.
+  `[X]` *2026-09-17: the cap is **not** `3` — the refutation exhibits `v = 3h`. What survives is the
+  shape of this sentence, not the constant: the open problem is still a factor, with the true one
+  unknown and `> 3`.*
 
 And it says where the remaining work is. `THE_ONE_OPEN_PROBLEM §4` already reduces `(DEPTH2)` to two
-bits of `𝔽_2` linear algebra per stratum (`γ ∉ W`), and names what is missing: *"the quantitative
+bits of `𝔽_2` linear algebra per stratum (`γ ∉ W`) — `[X]` *and note that criterion is **vacuous** on
+the family the refutation lives in:* `LITERATURE_AND_GEXPANSION_20260916:184-193` measures `γ = (0,0)`
+on the antipodal fold `d = h/2` at `h = 64, 128, 256, 512`, and `(0,0)` lies in every `W` — and names
+what is missing: *"the quantitative
 Lam–Leung at threshold `3h`"* and *"the ground term `c_∅`"*. The ceiling proved here does not supply
 either. What it does supply is the guarantee that such a threshold **exists** — the cascade is a
 finite process with a known finite length, so a quantitative Lam–Leung at *some* threshold is not
 chasing an infinite regress.
 
-**Fence.** §5 is orientation. **`(K1)`, `(DEPTH2)` and the prize are not proved.**
+**Fence.** §5 is orientation. **`(K1)` and the prize are not proved; `(DEPTH2)` is not merely unproved but `[X]` REFUTED
+(2026-09-17).**

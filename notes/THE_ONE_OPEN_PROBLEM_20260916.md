@@ -194,7 +194,17 @@ No counterexample anywhere — 143 million layers exhaustively at `h = 16`.
 
 ---
 
-## 4. The conjecture
+## 4. The conjecture — `[X]` REFUTED
+
+> `[X]` **REFUTED 2026-09-17.** (DEPTH2) is FALSE: at `h = 128`, the antipodal wall fold
+> `V = [0,128) ∖ \{0,64\}` and the section flipping `\{16,48\}` and every odd point of
+> `[64,128)` — the witness named at `PRIZE_PROOF_NS1003_20260907.md:2576` §106(d) — is
+> pair-free with `e_63(T) ≠ 0` and `v(e_63(T)) = 384 = 3h` **exactly**, so `8 \mid e_63(T)`.
+> Verified two independent ways in `notes/DEPTH2_IS_FALSE_20260917.md` (harness
+> `experiments/ns1003ft_depth2.py`). `(K1)` is untouched — the record is nonzero.
+
+*The section is kept verbatim below, as the record of what was believed and why.*
+
 
 > ### (DEPTH2)
 > For every `k ≥ 3`, every fold-injective `T ⊂ ℤ/2^{k+1}` and every `0 < j < |T|`,
@@ -236,6 +246,9 @@ fixed fold*. What is missing is the ground term `c_∅`.
 
 ## 5. Honest bounds on all of this
 
+- `[X]` **(DEPTH2) is REFUTED** (2026-09-17), see the banner at §4. The line below stated its
+  status before that, and reads correctly as the reason the refutation was missed: the sweep
+  never went past `h = 64`, and the witness lives at `h = 128`.
 - (DEPTH2) is `[C]`. It is exhaustive only at `h = 4, 8`; `h = 16 … 1024` are greedy climbs on one
   family, i.e. **lower bounds on the maximum**, not maxima. §3a extends the table to `k = 10` and
   refutes the one alternative that would have killed it, but changes nothing about that status.

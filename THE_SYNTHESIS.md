@@ -615,6 +615,14 @@ with max `v = 0.56 d`. **`(K1)` at odd prime powers is not the hard case.**
 > exact finite test per conductor (§69), with §70's divided-difference calculus for the records entering
 > it; the `j = 3` instance (the born bound) has three of four edges proved. **Open.**
 
+> `[X]` **REFUTED 2026-09-17.** `8 ∤ e_j(T)` is **false** for fold-injective `T`: at `h = 128` the
+> antipodal wall fold's section named at `PRIZE_PROOF_NS1003_20260907.md:2576` §106(d) has
+> `e_{63}(T) ≠ 0` and `v = 3h` **exactly**, so `8 \mid e_{63}(T)`. Verified two independent ways in
+> `notes/DEPTH2_IS_FALSE_20260917.md` (harness `experiments/ns1003ft_depth2.py`). `(K1)` itself is
+> **untouched** — the record is nonzero. The `5h/2 − 6` ceiling form was already refuted (ledger #10);
+> the divisibility form dies now.
+
+
 > **`(KS)` the keystone monovariant.** §42 proves the depth-`d` system invertible, so safety needs a
 > descent with a monovariant, and mass is the only quantity the butterfly conserves exactly. **Open.**
 > Nearest existing objects: ORCH Thm 41 (a `j`-indexed separation, one shape); the `j = 3` cocycle ratio

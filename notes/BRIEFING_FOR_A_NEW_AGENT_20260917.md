@@ -7,7 +7,7 @@ retracted. **The prize is not proved.***
 
 ---
 
-## 0. Read this first: seven things that will otherwise cost you a round
+## 0. Read this first: eight things that will otherwise cost you a round
 
 1. **`notes/HOW_TO_PROVE_SAFETY_20260914.md` §3.6 ranks three routes. Its ranking is superseded.**
    It calls Route C (Coleman norm-coherence) *"the only route that would prove `(K1)` outright"* and
@@ -48,6 +48,14 @@ retracted. **The prize is not proved.***
    period.* `(K1)` is `G = ℤ/2^m`. It is **false** off `p`-groups — `T = \{2,5,7,8,9,16\} ⊂ ℤ/20` is
    pair-free with `e_3 = 0` and contains no coset at all (§83(b)). Do not re-invent this statement;
    `notes/THE_PARAMETRIC_CONDITION_20260917.md` is the writeup, including a guess of mine it refutes.
+8. **`(DEPTH2)` is REFUTED — and so is `(K1++)`/`(Θ1)` in its `8 ∤ e_j(T)` form.** The witness is at
+   `h = 128` on the antipodal wall fold (`notes/DEPTH2_IS_FALSE_20260917.md`). Several documents still
+   present `(DEPTH2)` as the live keystone; they carry `[X]` banners now, but **do not take a
+   depth-`3h` bound from any document without checking that banner**. `(K1)` is untouched. The
+   replacement brief is **ladder termination** — §106's three-rung ladder closes every case at
+   conductors `64` and `128`, and §103(b)'s rung-exhaustion is the shape; the missing input is **rank
+   accumulation across rungs**, not a depth constant.
+
 
 
 ---
@@ -217,7 +225,7 @@ leads nowhere, cite freely, never build on). The ones most likely to be re-inven
 | **`(TOE)`** (all Toeplitz minors nonzero) | **REFUTED** — the parity-imbalance rectangle, 13 explicit witnesses. `(K1)` is untouched (`Q=1` forces a contradiction) |
 | **`(K1++)`** ceiling `[2h, 5h/2−6]` | **REFUTED at `k=6`**, twice. `5h/2−6` is the *ground* of a family, misread as a ceiling over sections |
 | **`v_max = h(k−1)/2`** (the `log h` law) | **REFUTED**: 644 vs predicted 896 at `k=8`. Depth does **not** grow like `log h` |
-| **`(ZOS)` / zero-or-shallow** | **REFUTED** — a pair-free `S` at `h=16` has a nonzero `5×5` minor divisible by 8. *(DEPTH2)'s `Q=1` case survives; every kill is at `Q ≥ 2`* |
+| **`(ZOS)` / zero-or-shallow** | **REFUTED** — a pair-free `S` at `h=16` has a nonzero `5×5` minor divisible by 8. ~~*(DEPTH2)'s `Q=1` case survives; every kill is at `Q ≥ 2`*~~ `[X]` *2026-09-17: the `Q=1` case — (DEPTH2) itself — is now refuted too, at `h=128`* |
 | **`M.krawtchouk_forces_nonvanishing`** | **REFUTED** — `p^h` is an associate of 2, so the representation is not unique. Retracted one commit after assertion |
 | **`M.v_le_i0`** (`v ≤` first odd moment) | **REFUTED**, 17 counterexamples |
 | **`M.tie_free_coordinates`** | the min-formula is right; *"with no ties"* is false — the tie sits exactly where the argument does not reach |
@@ -248,7 +256,17 @@ self-dual layer. **Knowing this is worth more than trying it again.**
 `M.parity_dichotomy` in Iwasawa coordinates, and the family is not norm-coherent. One theorem
 survives (its §4).
 
-**(D) `(DEPTH2)` — the conjecture the campaign currently bets on** (`THE_ONE_OPEN_PROBLEM` §4):
+**(D) `[X]` `(DEPTH2)` — REFUTED 2026-09-17. Do not bet on it.**
+The whole entry below is kept as the record of what was believed until `notes/DEPTH2_IS_FALSE_20260917.md`.
+**The counterexample:** `h = 128`, the antipodal wall fold `V = [0,128) ∖ \{0,64\}`, the section
+flipping `\{16,48\}` and every odd point of `[64,128)` — the witness named at
+`PRIZE_PROOF_NS1003_20260907.md:2576` §106(d), **nine days before the conjecture was stated**. It is
+pair-free, `j = 63` is interior, `e_63(T) ≠ 0`, and `v = 3h = 384` **exactly**. Two independent
+verifications agree. **`(K1)` is untouched** — the record is nonzero. Note the claims struck through
+below: *"depth 3 has never been seen at any conductor"* was false when written, and the exhaustive
+range (`h ≤ 16`, random to `64`) simply stopped one conductor short of the witness.
+
+*As written, superseded:* (`THE_ONE_OPEN_PROBLEM` §4):
 for every `k ≥ 3`, every fold-injective `T`, every `0 < j < |T|`, **`v(e_j(T)) < 3h`** (i.e.
 `8 ∤ e_j(T)`). It **implies `(K1)` outright** (finite depth ⟹ nonzero) and is *exactly* Crystalline's
 requirement with no slack. It is the weakest rung nothing has knocked over — `mod 2` false at `h=8`,
@@ -435,4 +453,5 @@ Every statement above is transcribed from a banked section and carries its citat
 is superseded, §0 says so and names the superseding note. The literature status in §8 was verified
 2026-09-16 for Martínez and the Fourier-minor line; the rest is cited from the 2026-09-08 reviews.
 §4's "sharpest diagnosis" and §7's ranking are judgements, not results. **Nothing here proves
-`(K1)`, `(K2)`, `(D)`, `(RSC)` or `(DEPTH2)`. The prize is not proved.**
+`(K1)`, `(K2)`, `(D)` or `(RSC)`; `(DEPTH2)` is `[X]` **refuted** (2026-09-17), not merely
+unproved. The prize is not proved.**
