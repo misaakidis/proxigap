@@ -262,6 +262,16 @@ which is the sighted face. Unconditional only up to conductor 256; parametricall
 `|T'| ≤ 5`. Found by **adversarial search**; a 150 000-set random sample at that size found 15
 self-conjugate sets, all reflective. **`(DAP)` survives on both, and `(K1)` holds on both.**
 
+**(E₀) THE CORNER — the general elementary form, covering every layer** (`THE_CORNER_20260917.md`).
+Fold-injectivity makes `U → V` a bijection, so `M_c + M_{c+h} = P_c`, the `j`-subset-sum count of the
+**fold**. Lam–Leung then forces **`A_j^V ≡ 0` in `𝔽_2[x]/(x^h−1)`** as a *necessary* condition for
+`e_j(U) = 0`. Off that "corner" the problem is **free** — 28 176 cases verified, 0 vanishing — for
+every layer, every `U`, every section, with no cyclotomic field and no valuation, at conductor `h`.
+**The domain property:** `h` a 2-power makes `𝔽_2[x]/(x^h−1) = 𝔽_2[w]/(w^h)` a **chain ring**, so the
+corner is the single extreme value of ONE integer, not a subvariety. Measured density **0.52 %**
+(`h=8`) and **0.064 %** (`h=16`, `|V| ≤ 9`), confined to `j ∈ {3,4}` and `|V|` even. Everything else
+in this chain acts *inside* the corner.
+
 **(E¼) THE KLEIN GATE — the one unconditional link** (`THE_KLEIN_GATE_20260917.md`). With
 `U = T' ∪ {s}`, `|U| = 2J`: Lam–Leung gives `M_c = M_{c+h}` and complementation `S ↦ U∖S` gives
 `M_c = M_{σ(U)−c}`, so `M` is invariant under a **Klein four-group**. If `σ(U)` is odd neither
