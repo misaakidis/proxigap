@@ -256,7 +256,13 @@ after a rotation (3552/3552 on the full self-conjugate locus). So `(RSC)` restat
 *palindromic record ⇒ reflective set* — `h` linear equations against a set symmetry, prime-free,
 which is the sighted face. Unconditional only up to conductor 256; parametrically it carries Weber.
 
-**(E⅓) `(DAP)` — the new, weaker target; the quantifier collapses**
+**`[X]` `(RSC)` IS REFUTED** (`RSC_REFUTED_20260917.md`): two fold-injective witnesses at
+`|T'| = 9`, `n = 64` are self-conjugate with **no reflection axis** — `(1,9,18,24,29,34,36,48,57)`
+(`m = 9`, odd) and `(2,12,14,18,40,48,58,60,62)`. GALERKIN §6 step 4 had been measured only to
+`|T'| ≤ 5`. Found by **adversarial search**; a 150 000-set random sample at that size found 15
+self-conjugate sets, all reflective. **`(DAP)` survives on both, and `(K1)` holds on both.**
+
+**(E⅓) `(DAP)` — the surviving target; the quantifier collapses**
 (`THE_UNIQUE_DANGEROUS_POINT_20260917.md`). At the one surviving layer, duality gives
 `y = ζ^σ x̄` (147 520/147 520), so `e_J(T) = 0 ⟺ x = ζ^m x̄` with `m = s + σ + h`. That is **linear
 in `s`**, so for each self-conjugate `T'` there is **exactly one dangerous extension point**
