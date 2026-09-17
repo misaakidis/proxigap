@@ -20,6 +20,13 @@ and zero-location, positive kernels, Clifford-cyclotomic exact synthesis. **Ever
 the test or turned out to be banked already** (`ns1003fd`, `ns1003fe`, `ns1003fj`, `ns1003fm`,
 `ns1003fn`, `ns1003fo`). `CM_BLINDNESS_20260917` proves a whole class blind *in advance*.
 
+**`[X]` Refinement of the test (2026-09-17, `ns1003fr_backtrack.py` B5).** As stated the test judges
+a tool used **alone**, as *the* engine. In a **chain** one link may supply the conductor-sensitivity
+and leave the others free to be conductor-agnostic — `ns1003fr`'s guessed proof does exactly that:
+Lam–Leung supplies it at link 1, and links 2 and 3 hold verbatim at `H = 6`. The verdicts above are
+unaffected, because each of the twelve was proposed as the engine; but the test must be applied to
+the **chain**, not to every link of it.
+
 **So the first answer is negative and should be said plainly: we do not need another import.** The
 test is cheap and belongs *before* the work, not after.
 
