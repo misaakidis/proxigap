@@ -7,7 +7,7 @@ retracted. **The prize is not proved.***
 
 ---
 
-## 0. Read this first: three things that will otherwise cost you a round
+## 0. Read this first: five things that will otherwise cost you a round
 
 1. **`notes/HOW_TO_PROVE_SAFETY_20260914.md` §3.6 ranks three routes. Its ranking is superseded.**
    It calls Route C (Coleman norm-coherence) *"the only route that would prove `(K1)` outright"* and
@@ -23,6 +23,19 @@ retracted. **The prize is not proved.***
 3. **Nine of one recent session's "findings" were rediscoveries.** Before naming anything new,
    grep for it, and read `THE_BOOLEAN_CHART.md` §16 and `corpus/views/ATLAS.md`. `STATE.md`'s
    do-not-repeat list says this explicitly and names three separate re-derivations.
+4. **`t ↦ t+h` is the CENTRAL TWIST `g ↦ −g`, not the Galois involution of `K/ℚ(ζ_h)`.** The Galois
+   involution is `ζ ↦ ζ^{h+1}`, which shifts only the **odd** elements of `T` by `h`. So
+   `e_j(T+h) = (−1)^je_j(T)` is true, but `e_j(T)^2` does **not** descend to `ℤ[ζ_h]` — the relative
+   norm `e_j(T)·τ(e_j(T))` does. `corpus/graph/formulas/safety_chain.json:823` already flags this
+   misreading; `notes/THE_REPRESENTATION_DICTIONARY_20260917.md` §1 has `412` witnesses.
+5. **Before importing any structure theory, apply the acceptance test.** `(K1)` is **FALSE** at
+   every conductor with an odd prime factor — for odd `p ∣ H`, `T = \{i·H/p\}` is fold-injective with
+   `e_1(T) = 0` — and **TRUE** on the full pair-free census at `H = 8, 16`. So the two-power
+   hypothesis is the entire content of `(K1)`. **Ask of any proposed tool: does it know the
+   conductor is a power of two?** If not it cannot close `(K1)`, because it cannot tell `H = 6` from
+   `H = 8`. Seven imports have now been tried (slopes, consimilarity, spinors, real structures,
+   Jordan type, antilinear maps, `SU(n)`/spin/representation theory) and all seven failed this test.
+   See `notes/THE_REPRESENTATION_DICTIONARY_20260917.md` §3 and `notes/WHY_IMPORTS_FAIL_20260917.md`.
 
 ---
 
