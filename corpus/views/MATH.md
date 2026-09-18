@@ -439,6 +439,18 @@ phase  <=>  (fold) F(pbar)*cbar_1 = cbar_3   AND   (carry) c(pbar) + pbar*cbar_2
 - verified: section 42, proved; the decomposition into pair and pair+quarter is [M]. Harness o026al_antipodal_kernel.py
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.antipodal_tower_depth_law`
+
+```
+v(e_{h/2-1}(T_h)) = min( h(k-1)/2 , 13h/4 - 12 ),  h = 2^k;  the residual branch equals 2 M(h/2) + 3h/4
+```
+- EQUATION, MEASURED
+- holds when: T_h is the section of the antipodal wall fold V_h = [0,h) minus {0, h/2} whose flip set is F_h = {h/8, 3h/8} union {v odd : h/2 <= v < h}, taken at the middle layer j = h/2 - 1. Exact at all nine conductors h = 8, 16, ..., 2048; the h = 2048 value 6644 was predicted from the residual branch and then computed. The trunk branch decides for h <= 128, the residual branch for h >= 256.
+- regimes: G.smooth
+- verified: experiments/ns1003fu_tower.py (PASS U1-U8, 45 s, stdlib, exact integer arithmetic); h = 256 cross-checked by two independent methods, the pi-adic prefix-sum routine and coefficient divisibility via the proved equivalence v >= hm iff 2^m divides every coefficient; h = 2048 re-derivable with --long. The residual decomposition into 2 M(h/2) + 3h/4 is checked separately in experiments/ns1003fv_derivation.py (V6).
+- `3ea32635` notes/THE_TOWER_AND_THE_SATURATING_DESCENT_20260918.md
+- `78860eca` notes/DERIVING_THE_TOWER_LAW_20260918.md
+
 ### `M.arc_gap`
 
 ```
@@ -1801,7 +1813,7 @@ Ebar_j = e_j^2 - 2 D_j,   D_j = sum_{i>=1} (-1)^{i+1} e_{j-i} e_{j+i};   so Ebar
   - [M.frobenius_phase_descent] via C.frobenius
 - `c426586` SAFETY.md
 
-### `M.descent_inequality_D`
+### `M.descent_inequality_D` — **REFUTED**
 
 ```
 (D)   v( e_j(T) )  &lt;=  2 . v_h( e_{j'}(A) )  +  h/2
@@ -5692,6 +5704,17 @@ e_j(T_x) = sum_{|S| = j} zeta^{sigma(S)} prod_{s in S} x_s ;  e_j(T) = 0 &lt;=&g
 - verified: Exhaustive at h = 8 over all 2 240 (wall, section, layer) triples and sampled at h = 16; the base case extended to 984 832 transversal-layer pairs and 3 194 880 wall-pair triples at h = 16, 32 in the amendment. Harness experiments/ns1003cl_rootsum.py.
 - `068e4e22` notes/PRIZE_PROOF_NS1003_20260907.md
 
+### `M.record_is_carried_by_one_ramification_half`
+
+```
+e_j(T) = beta + zeta.alpha,  v(e_j(T)) = 2 v_h(beta);  on the tower v_h(beta) = 13h/8 - 6 and v_h(alpha) = 15h/8 - 5
+```
+- IDENTITY, MEASURED
+- holds when: Z[zeta_{2h}] = Z[zeta_h] + zeta Z[zeta_h]; v(e_j) = 2 min(v_h alpha, v_h beta) is the banked (RS) split with its tie excluded by the proved opposite-parity lemma. Under the crystalline parity split e_j(T) = sum_u a_u b_{j-u}, the EVEN-u terms build alpha and the ODD-u terms build beta, because b_r lies in zeta^r Z[zeta_h]. The two closed forms are measured on the tower family T_h: v_h(alpha) at h = 64..1024 (five conductors), v_h(beta) at h = 256..1024. beta is the binding half at every conductor, and 13h/8 - 6 < 15h/8 - 5 for every h, so alpha never decides.
+- regimes: G.smooth
+- verified: experiments/ns1003fv_derivation.py (PASS V9, part of V1-V10, 150 s, stdlib, exact integer arithmetic): v(T) = 2 min(v_h alpha, v_h beta) at every conductor tested; v_h(alpha) = 15h/8 - 5 exact at h = 64, 128, 256, 512, 1024; v_h(beta) = 13h/8 - 6 exact at h = 256, 512, 1024; beta binding at all five.
+- `f7308741` notes/DERIVING_THE_TOWER_LAW_20260918.md
+
 ### `M.record_vector_fold`
 
 ```
@@ -5884,6 +5907,17 @@ X(a) ~ n/2 - a^2/(n ln 2); buying B bits costs a ~ sqrt(4 + B n ln 2)
 - regimes: G.prize
 - verified: 1 bit -> rung 13.5; 16 bits -> rung 53 (= Johnson); 26.5 bits -> rung 69, below Johnson
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
+
+### `M.runner_up_descent_inequality`
+
+```
+(D')   v( e_j(T) )  &lt;=  2 . v_h( e_{j'}(A) )  +  3h/4
+```
+- INEQUALITY, CONJ
+- holds when: Same setting as the descent inequality it replaces: the middle layer j = h/2 - 1 of a wall pair, A the even-class factor of the crystalline parity split, j' = h/4 - 1. The constant 3h/4 is the SECOND smallest value of the odd factor's proved profile v(b_w) = h - 2^{v_2(w)+1}, attained at w = h/8, where the descent inequality used the smallest, h/2 at w = h/4. NOTE the constant is not explained by a single term: the runner-up term itself cancels, and the mechanism is the cascade of K.padic.the_record_is_set_by_cancellation_not_domination.
+- regimes: G.smooth
+- verified: experiments/ns1003fv_derivation.py (V8): holds at h = 32 to 2048 on the tower and is an equality at h = 256, 512, 1024, 2048; no violation in 120 random sections of the antipodal wall fold at h = 32, 64, 128, the conductors where the original inequality was itself verified. Evidence only -- it is a conjecture, not proved, and 120 sections is a sample.
+- `78860eca` notes/DERIVING_THE_TOWER_LAW_20260918.md
 
 ### `M.s1_prime_certificate`
 

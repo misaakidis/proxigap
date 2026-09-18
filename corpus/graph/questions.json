@@ -163,6 +163,23 @@
   ],
   "what_would_settle_it": "run the independence query over the derivation steps once both triples are entered as steps: two paths are independent iff they share no intermediate formula and no concept. The corpus has the machinery and not yet the steps -- the three derivations of the answer point were deferred in the original backfill and are still deferred"
  },
+ "Q.cascade_residue_lands_one_eighth_above": {
+  "about": [
+   "M.runner_up_descent_inequality",
+   "K.padic.the_record_is_set_by_cancellation_not_domination",
+   "M.antipodal_tower_depth_law"
+  ],
+  "asks": "Why does the cancellation cascade in beta land exactly h/8 above its unique top term? Equivalently: prove the runner-up descent inequality (D') and its equality on the residual branch. Every ingredient is now a closed form -- the odd factor's valuation profile, the dyadic multiplicities of the term levels, and the ground-state law -- so what is owed is the residue of one cancelling ladder, not a statement about the safety condition in general.",
+  "buys": "Closes the one measured input in the antipodal tower's closed-form depth law, turning it from a nine-conductor measurement into a theorem, and supplies a descent with a proved constant to replace the one that failed.",
+  "provenance": [
+   {
+    "commit": "f7308741",
+    "date": "2026-09-18",
+    "file": "notes/DERIVING_THE_TOWER_LAW_20260918.md"
+   }
+  ],
+  "settled_by": "A proof that the sum of beta's even-multiplicity levels has valuation exactly h/8 above the unique top term, or a counterexample section on which the residue lands elsewhere. A proof would give the tower law 13h/4 - 12 outright, since its other two inputs are already proved."
+ },
  "Q.dust_list": {
   "about": [
    "O.dichotomy",

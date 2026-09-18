@@ -40,7 +40,7 @@
   "started_from_head": "a1d49811",
   "target": "6437fbe5"
  },
- "batch": 77,
+ "batch": 78,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
@@ -67,7 +67,7 @@
   },
   {
    "action": "upgrade read_depth to NOTE if anything resting on them becomes load-bearing",
-   "what": "R405, R408, R410, R411, R413 have empty commit bodies — mined from subjects only"
+   "what": "R405, R408, R410, R411, R413 have empty commit bodies \u2014 mined from subjects only"
   },
   {
    "action": "R400 (2^109.47) and R412 (2^111.1) still to close against M.crystal_count when reached",
@@ -75,7 +75,7 @@
   }
  ],
  "incremental": {
-  "_comment": "ACTIVE. Gap backfill 4 reached 88a3b01d, so the watermark moves to a1d49811 -- the head that backfill started from. The commits ABOVE that watermark are corpus batches 70-77 themselves, which carry no new mathematics and need no sweep. From a1d49811 forward is an increment: under ~50 commits may be walked forward, because the history beneath is banked and a retraction lands on a node that already exists. Over that, it is a backfill and is walked backwards.",
+  "_comment": "ACTIVE.  Batch 78 was a TARGETED INCREMENT, not a walk of the gap: dafe5d9d..HEAD is 97 commits, past the ~50 the forward rule allows, so the watermark did NOT move.  Batch 78 banked six nodes and two closures from the TOP SIX commits only (f7308741, 78860eca, 3ea32635, ad2bbb1c, 6e94f354, d2cd5b09), read newest first.  The 91 commits from d2cd5b09 down to dafe5d9d are UNWALKED -- batch 79 starts at d2cd5b09 and goes BACKWARDS.  The instruction for 78 was to skip refutations and keep the corpus lean, so the three refutations in those commits got no nodes of their own; two existing nodes were closed anyway because leaving them LIVE would contradict what was banked.  See LOG.md batch 78.",
   "backfill_threshold_commits": 50,
   "watermark": "a1d49811",
   "watermark_date": "2026-09-11"
@@ -92,7 +92,7 @@
  "saturation": {
   "consecutive_dry_batches": 0,
   "new_claims_last_batch": 2,
-  "note": "gap backfill 4, batches 70-77: 24 claims, 58 formulas, 4 steps, 11 edges, 2 questions, 7 closures over 60 commits; no dry batch has ever occurred across 77 batches"
+  "note": "batch 78, targeted increment over 6 commits: 2 claims, 3 formulas, 1 question, 1 edge, 2 closures.  Not a backfill batch; see incremental._comment."
  },
  "watermark": "dafe5d9d",
  "workflow": {

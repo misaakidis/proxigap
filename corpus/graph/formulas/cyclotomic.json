@@ -221,6 +221,55 @@
   },
   "verified_how": "P6 checks the multiset and the multiplicities on 552 cells. Harness experiments/ns1003dm_onepoint.py, banked in the same commit. The cancellation among the h/4 equal-valuation terms at b at least 2 is explicitly NOT evaluated."
  },
+ "M.antipodal_tower_depth_law": {
+  "area": "cyclotomic",
+  "expr": "v(e_{h/2-1}(T_h)) = min( h(k-1)/2 , 13h/4 - 12 ),  h = 2^k;  the residual branch equals 2 M(h/2) + 3h/4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "T_h is the section of the antipodal wall fold V_h = [0,h) minus {0, h/2} whose flip set is F_h = {h/8, 3h/8} union {v odd : h/2 <= v < h}, taken at the middle layer j = h/2 - 1. Exact at all nine conductors h = 8, 16, ..., 2048; the h = 2048 value 6644 was predicted from the residual branch and then computed. The trunk branch decides for h <= 128, the residual branch for h >= 256.",
+  "kind": "EQUATION",
+  "latex": "v\\bigl(e_{h/2-1}(T_h)\\bigr)=\\min\\Bigl(\\tfrac{h(k-1)}{2},\\ \\tfrac{13h}{4}-12\\Bigr),\\qquad \\tfrac{13h}{4}-12=2M(h/2)+\\tfrac{3h}{4}",
+  "payoff": "The deepest known record family. It beats every banked greedy climb by about 29 per cent at h = 128..1024 and supplies the only v >= 3h values known outside section 106(d)'s h = 128 enumeration, so it replaces the climbs as the working lower bound on maximal depth. In the residual branch the tower sits exactly 3h/4 - 6 above the ground state.",
+  "provenance": [
+   {
+    "commit": "3ea32635",
+    "date": "2026-09-18",
+    "file": "notes/THE_TOWER_AND_THE_SATURATING_DESCENT_20260918.md"
+   },
+   {
+    "commit": "78860eca",
+    "date": "2026-09-18",
+    "file": "notes/DERIVING_THE_TOWER_LAW_20260918.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "M": {
+    "range": "h >= 64",
+    "role": "the banked ground-state growth law M(h) = 5h/2 - 6 of M.exact_growth_law_depth_saturates"
+   },
+   "T_h": {
+    "range": "one section per conductor, h = 2^k",
+    "role": "the tower section of the antipodal wall fold: t = v for v not in F_h, t = v + h for v in F_h"
+   },
+   "h": {
+    "range": "h = 2^k, k = 3..11",
+    "role": "half-conductor"
+   },
+   "k": {
+    "range": "3..11",
+    "role": "log2 of the half-conductor"
+   },
+   "v": {
+    "range": "non-negative integers",
+    "role": "the pi-adic valuation on Z[zeta_{2h}], pi = 1 - zeta, normalised v(2) = h"
+   }
+  },
+  "verified_how": "experiments/ns1003fu_tower.py (PASS U1-U8, 45 s, stdlib, exact integer arithmetic); h = 256 cross-checked by two independent methods, the pi-adic prefix-sum routine and coefficient divisibility via the proved equivalence v >= hm iff 2^m divides every coefficient; h = 2048 re-derivable with --long. The residual decomposition into 2 M(h/2) + 3h/4 is checked separately in experiments/ns1003fv_derivation.py (V6)."
+ },
  "M.atom_and_its_ruler": {
   "area": "cyclotomic",
   "expr": "q_m = 2/(1 - zeta^m) = prod_{a &lt; k - v_2 m} (1 + zeta^{2^a m}) = 1 + i cot(pi m / 2h);  v(q_m) = h - 2^{v_2 m};  q_m + q_{-m} = 2;  q_m + q_{m+h} = q_m q_{m+h} = 2 q_{2m}",
@@ -759,6 +808,7 @@
    "G.smooth"
   ],
   "holds_when": "The wall pair at the middle (odd) layer, with A the even-class factor of the crystalline parity split and j' the paired index one conductor down. MEASURED, not proved, and NO MECHANISM IS CLAIMED -- the obvious domination derivation is refuted (see the REFUTED step into this node). With attainment it gives the recursion max(k,a) = 2 max(k-1,a-1) + h/2 with the proved base max(k,1) = h-2, hence the finite middle-layer law (a+1)2^{k-1} - 2^a, which would close the escaping stratum of the wall-pair theorem and with it (K1) on the whole wall-pair family.",
+  "killed_by": "78860eca",
   "kind": "INEQUALITY",
   "payoff": "It is the LAST stratum of (K1) on the wall-pair family: (D) plus attainment closes b = k-1 with a at least 4, the only case the wall-pair theorem does not reach. It also supplies the missing mechanism for M.exact_growth_law_depth_saturates, whose h/2 + 2M(h/2) branch was measured in 2026-09-07 with no derivation.",
   "provenance": [
@@ -770,7 +820,7 @@
    }
   ],
   "read_depth": "NOTE",
-  "standing": "LIVE",
+  "standing": "REFUTED",
   "status": "MEASURED",
   "symbols": {
    "A": {
@@ -792,7 +842,8 @@
     "role": "the valuation at conductor h"
    }
   },
-  "verified_how": "Measured only. 33 668 sections -- every section at h = 16, heavy structured samples at h = 32 and h = 64 -- with no violation, plus 200 sections at h = 128 and at the keystone conductor 256 across a = 2..6 in a background run, again with no violation and with equality attained at a = 2 and a = 6. D5 checks the resulting recursion's arithmetic to k = 11. NO MECHANISM: D6 records that the j' term is minimal in 0 of 7 cells tested."
+  "verified_how": "Measured only. 33 668 sections -- every section at h = 16, heavy structured samples at h = 32 and h = 64 -- with no violation, plus 200 sections at h = 128 and at the keystone conductor 256 across a = 2..6 in a background run, again with no violation and with equality attained at a = 2 and a = 6. D5 checks the resulting recursion's arithmetic to k = 11. NO MECHANISM: D6 records that the j' term is minimal in 0 of 7 cells tested.",
+  "why_closed": "False on the antipodal wall tower at the middle layer: it holds with equality at h = 32 and 64 and is violated at every larger conductor tested -- by 12 at h = 128 and by exactly h/4 at h = 256, 512 and 1024 (384 &gt; 372, 820 &gt; 756, 1652 &gt; 1524, 3316 &gt; 3060). The reason is structural: its single named term, the unique one at the index r = h/4, does not survive. Beta's term levels are dyadic with every level below the top of even multiplicity, so they cancel, and the residue then cancels the top term as well -- see K.padic.the_record_is_set_by_cancellation_not_domination. D4's verification covered this case, 200 sections at h = 128 across a = 2..6, and 200 out of 2^126 missed it. Exact integer arithmetic, experiments/ns1003fv_derivation.py V4; the same code independently reproduces the odd factor's profile, the ground-state law and this inequality's own term-valuation step before being used against it. Candidate repair: M.runner_up_descent_inequality."
  },
  "M.digit_r_certifies_iff": {
   "area": "cyclotomic",
@@ -1665,6 +1716,123 @@
    }
   },
   "verified_how": "R1-R7 proved and verified, including R7's automatic non-negativity of the partial alternating sum at every archimedean place and R5's strict positivity of the even-index terms. Harness experiments/ns1003di_realform.py (0.3 s), banked in the same commit. A LOWER BOUND on A_{j-1} is not proved and is now the cleanest form of the open statement at the middle layer."
+ },
+ "M.record_is_carried_by_one_ramification_half": {
+  "area": "cyclotomic",
+  "expr": "e_j(T) = beta + zeta.alpha,  v(e_j(T)) = 2 v_h(beta);  on the tower v_h(beta) = 13h/8 - 6 and v_h(alpha) = 15h/8 - 5",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Z[zeta_{2h}] = Z[zeta_h] + zeta Z[zeta_h]; v(e_j) = 2 min(v_h alpha, v_h beta) is the banked (RS) split with its tie excluded by the proved opposite-parity lemma. Under the crystalline parity split e_j(T) = sum_u a_u b_{j-u}, the EVEN-u terms build alpha and the ODD-u terms build beta, because b_r lies in zeta^r Z[zeta_h]. The two closed forms are measured on the tower family T_h: v_h(alpha) at h = 64..1024 (five conductors), v_h(beta) at h = 256..1024. beta is the binding half at every conductor, and 13h/8 - 6 < 15h/8 - 5 for every h, so alpha never decides.",
+  "kind": "IDENTITY",
+  "latex": "e_j(T)=\\beta+\\zeta\\alpha,\\qquad v(e_j(T))=2\\,v_h(\\beta),\\qquad v_h(\\beta)=\\tfrac{13h}{8}-6<\\tfrac{15h}{8}-5=v_h(\\alpha)",
+  "payoff": "Reduces the record to a single object one conductor down: the whole depth question on this family is the one closed form v_h(beta) = 13h/8 - 6, and alpha can be ignored. It also localises the excess over the descent bound, h/8 downstairs being h/4 upstairs.",
+  "provenance": [
+   {
+    "commit": "f7308741",
+    "date": "2026-09-18",
+    "file": "notes/DERIVING_THE_TOWER_LAW_20260918.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "T": {
+    "range": "one per conductor",
+    "role": "the tower section of M.antipodal_tower_depth_law at the middle layer"
+   },
+   "alpha": {
+    "range": "one per (family, conductor, layer)",
+    "role": "the odd-zeta half of the record, an element of Z[zeta_h]"
+   },
+   "beta": {
+    "range": "one per (family, conductor, layer)",
+    "role": "the even-zeta half of the record, an element of Z[zeta_h]"
+   },
+   "h": {
+    "range": "h = 2^k, k = 6..10",
+    "role": "half-conductor"
+   },
+   "v": {
+    "range": "non-negative integers",
+    "role": "the pi-adic valuation upstairs, v(2) = h"
+   },
+   "v_h": {
+    "range": "non-negative integers",
+    "role": "the valuation one conductor down, v_h(2) = h/2"
+   }
+  },
+  "verified_how": "experiments/ns1003fv_derivation.py (PASS V9, part of V1-V10, 150 s, stdlib, exact integer arithmetic): v(T) = 2 min(v_h alpha, v_h beta) at every conductor tested; v_h(alpha) = 15h/8 - 5 exact at h = 64, 128, 256, 512, 1024; v_h(beta) = 13h/8 - 6 exact at h = 256, 512, 1024; beta binding at all five."
+ },
+ "M.runner_up_descent_inequality": {
+  "area": "cyclotomic",
+  "edges": [
+   {
+    "fence": "The replacement is a CONJECTURE, evidenced on one family plus a 120-section sample; it is not proved, and equality is observed only on the residual branch h &gt;= 256.",
+    "kind": "supersedes",
+    "provenance": [
+     {
+      "commit": "78860eca",
+      "date": "2026-09-18",
+      "file": "notes/DERIVING_THE_TOWER_LAW_20260918.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.descent_inequality_D",
+    "under": "G.smooth",
+    "verified_how": "experiments/ns1003fv_derivation.py V4 and V8: the superseded inequality is violated at h = 128..1024 on the antipodal tower, and the replacement holds there and at h = 2048, with equality on the residual branch and no violation in 120 random sections at h = 32, 64, 128."
+   }
+  ],
+  "expr": "(D')   v( e_j(T) )  &lt;=  2 . v_h( e_{j'}(A) )  +  3h/4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Same setting as the descent inequality it replaces: the middle layer j = h/2 - 1 of a wall pair, A the even-class factor of the crystalline parity split, j' = h/4 - 1. The constant 3h/4 is the SECOND smallest value of the odd factor's proved profile v(b_w) = h - 2^{v_2(w)+1}, attained at w = h/8, where the descent inequality used the smallest, h/2 at w = h/4. NOTE the constant is not explained by a single term: the runner-up term itself cancels, and the mechanism is the cascade of K.padic.the_record_is_set_by_cancellation_not_domination.",
+  "kind": "INEQUALITY",
+  "latex": "(D')\\qquad v\\bigl(e_j(T)\\bigr)\\;\\le\\;2\\,v_h\\bigl(e_{j'}(A)\\bigr)\\;+\\;\\tfrac{3h}{4}",
+  "payoff": "A candidate repair of the descent inequality, tight where the original is not: it holds at every conductor of the antipodal tower and is attained with equality exactly on the branch where the original fails. If it holds in general it restores a one-conductor-per-step descent with a proved constant.",
+  "provenance": [
+   {
+    "commit": "78860eca",
+    "date": "2026-09-18",
+    "file": "notes/DERIVING_THE_TOWER_LAW_20260918.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "CONJ",
+  "symbols": {
+   "A": {
+    "range": "one per section",
+    "role": "the even-class factor of the crystalline parity split of T, a set one conductor down"
+   },
+   "T": {
+    "range": "any section; equality observed on the antipodal tower",
+    "role": "a section of the wall fold at the middle layer"
+   },
+   "h": {
+    "range": "h = 2^k",
+    "role": "half-conductor"
+   },
+   "j": {
+    "range": "one per conductor",
+    "role": "the middle layer h/2 - 1"
+   },
+   "j'": {
+    "range": "one per conductor",
+    "role": "the middle layer h/4 - 1 one conductor down"
+   },
+   "v": {
+    "range": "non-negative integers",
+    "role": "the pi-adic valuation upstairs, v(2) = h"
+   },
+   "v_h": {
+    "range": "non-negative integers",
+    "role": "the valuation one conductor down, v_h(2) = h/2"
+   }
+  },
+  "verified_how": "experiments/ns1003fv_derivation.py (V8): holds at h = 32 to 2048 on the tower and is an equality at h = 256, 512, 1024, 2048; no violation in 120 random sections of the antipodal wall fold at h = 32, 64, 128, the conductors where the original inequality was itself verified. Evidence only -- it is a conjecture, not proved, and 120 sections is a sample."
  },
  "M.s1_prime_certificate": {
   "area": "cyclotomic",

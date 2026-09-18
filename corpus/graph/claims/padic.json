@@ -698,6 +698,40 @@
   "status": "PROVED",
   "verified_how": "Exhaustive to h = 64, sampled at 128; harness experiments/ns1003al_two_point_law.py. Section 67 supplies the complement expansion and the fold-only criterion it rests on."
  },
+ "K.padic.the_antipodal_tower_is_the_deepest_known_family": {
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "evidence": [
+   {
+    "harness": "experiments/ns1003fu_tower.py (PASS U1-U8, 45 s, stdlib, exact integer arithmetic)",
+    "null": "the banked greedy climbs, which top out near 2.53h and were the standing lower bounds on maximal depth",
+    "scale": "nine conductors h = 8 to 2048; h = 256 cross-checked by two independent valuation methods; h = 2048 predicted from the closed form before being computed",
+    "verdict": "tower 384, 820, 1652, 3316 against the climbs 324, 644, 1284, 2564 at h = 128, 256, 512, 1024 -- deeper by 18.5, 27.3, 28.7 and 29.3 per cent. The climbs were lower bounds and are superseded as estimates of the maximum, though the tower is itself not proved maximal.",
+    "what": "the maximal record valuation reachable on the antipodal wall fold at the middle layer, against the banked lower bounds"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.wall_pair",
+  "payoff": "Replaces the greedy climbs as the working lower bound on maximal depth, and gives a single explicit family, closed-form in the conductor, on which every depth question can be posed and computed rather than searched. Any conjectured uniform depth bound must clear this family first.",
+  "precise": "The family is V_h = [0,h) minus {0, h/2} with flip set F_h = {h/8, 3h/8} union {v odd : h/2 <= v < h}, at the middle layer j = h/2 - 1. Its records are 8, 24, 64, 384, 820, 1652, 3316, 6644 at h = 8 to 2048. It is NOT the global maximum: the exhaustive global maximum at h = 16 is 30 on a non-wall set against the tower's 24, and section 106(d)'s own sample reaches 406 against the tower's 384 at h = 128.",
+  "provenance": [
+   {
+    "commit": "3ea32635",
+    "date": "2026-09-18",
+    "file": "notes/THE_TOWER_AND_THE_SATURATING_DESCENT_20260918.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The antipodal wall tower is the deepest known record family: it exceeds every banked greedy climb by about 29 per cent at h = 128 to 1024, and supplies the only valuations at or above 3h known outside the h = 128 enumeration of section 106(d). In its residual branch it sits exactly 3h/4 minus 6 above the ground state.",
+  "states": "M.antipodal_tower_depth_law",
+  "status": "MEASURED",
+  "verified_how": "experiments/ns1003fu_tower.py: U5 tabulates the tower against the four banked climbs and asserts it exceeds each; U6 asserts, against the claim, that the tower is NOT the maximum, citing the exhaustive h = 16 global maximum of 30 and section 106(d)'s 406 at h = 128."
+ },
  "K.padic.the_depth_saturates_at_two": {
   "concepts": [
    "C.fold",
@@ -760,6 +794,7 @@
   "holds_in": [
    "G.smooth"
   ],
+  "killed_by": "78860eca",
   "object": "O.wall_pair",
   "payoff": "Says exactly what is owed and warns off the route that looks like it works. (D) plus attainment would close b = k-1 with a at least 4 -- the only stratum the wall-pair theorem does not reach -- and with it (K1) on the whole wall-pair family; but any proof must explain a cancellation among shallow even-u terms, not a domination.",
   "provenance": [
@@ -777,11 +812,12 @@
    }
   ],
   "read_depth": "NOTE",
-  "standing": "LIVE",
+  "standing": "REFUTED",
   "statement": "(D) is the last stratum of (K1) on the wall-pair family and it has 33 868 confirming sections and NO mechanism. Its obvious derivation -- read (D) off the ultrametric minimum, the j' term dominating -- is retracted: the minimum sits at the EVEN layers, where units pair with odd indices, far below the j' term.",
   "states": "M.descent_inequality_D",
   "status": "MEASURED",
-  "verified_how": "Measured: 33 668 sections (every section at h = 16, structured samples at h = 32, 64) plus 200 at h = 128 and at conductor 256 across a = 2..6, no violation, equality at a = 2 and a = 6. The retraction has a concrete witness: at h = 64, a = 3, ground section, the minimum is 62 attained at all sixteen even u, the j' term is at 120, and the true value is 98. D6 finds the j' term minimal in 0 of 7 cells. Harness experiments/ns1003dk_descent.py (49 s)."
+  "verified_how": "Measured: 33 668 sections (every section at h = 16, structured samples at h = 32, 64) plus 200 at h = 128 and at conductor 256 across a = 2..6, no violation, equality at a = 2 and a = 6. The retraction has a concrete witness: at h = 64, a = 3, ground section, the minimum is 62 attained at all sixteen even u, the j' term is at 120, and the true value is 98. D6 finds the j' term minimal in 0 of 7 cells. Harness experiments/ns1003dk_descent.py (49 s).",
+  "why_closed": "Superseded by the refutation of the inequality itself (M.descent_inequality_D, killed by the same commit): the reason it had no mechanism is that it is false. The search for a mechanism was well founded but could not succeed, and the 33 668 confirming sections were all at conductors where it happens to hold or were too sparse a sample at h = 128 to reach the counterexample. What replaces it is K.padic.the_record_is_set_by_cancellation_not_domination: the record is produced by a cascade of cancellations reaching up past the inequality's named term, so no domination argument existed to be found."
  },
  "K.padic.the_domain_is_invisible_for_three_quarters_of_an_octave": {
   "concepts": [
@@ -1006,6 +1042,40 @@
   "states": "M.ramification_filtration_jumps_at_octaves",
   "status": "PROVED",
   "verified_how": "The harness prints the transcript and checks every line, including the leaf laws, the even-count cancellation at depth 31 and the surviving digit at depth 32. Worked example: h = 32, wall d = 16, layer j = 11, five flips, claim \"digit 32 is 1\" -- six leaves at depth 31 with leading digits all 1 and an EVEN count, so depth 31 cancels and the surviving digit is the XOR of the leaf bits. Harness experiments/ns1003cu_merkle_proof.py (39 s)."
+ },
+ "K.padic.the_record_is_set_by_cancellation_not_domination": {
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "evidence": [
+   {
+    "harness": "experiments/ns1003fv_derivation.py, V10 (part of PASS V1-V10, 150 s, stdlib, exact integer arithmetic)",
+    "null": "the descent inequality's own reading, that the unique term at the index r = h/4 dominates and bounds the record",
+    "scale": "exhaustive over every term of beta at h = 256 and h = 512; the code independently reproduces three banked quantities (the odd factor's valuation profile, the ground-state law, and the descent inequality's term-valuation step) before being used here",
+    "verdict": "levels 190x32, 252x16, 258x8, 266x4, 282x2, 378x1 at h = 256 and 382x64 ... 570x2, 762x1 at h = 512 -- dyadic, halving to a unique top which is the descent index; every lower level has EVEN multiplicity; and v_h(beta) is 410 and 826, neither of them a term level, each exactly h/8 above the top. The dominating-term null is FALSE.",
+    "what": "the term-level ladder of beta, the binding half of the record, on the antipodal wall tower at the middle layer"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Says what shape a proof must have on this stratum: the valuation is produced by a cascade of cancellations, not by a dominating term, so every domination or leading-term argument is excluded before it is tried. It explains the long-standing no-mechanism status of the descent inequality and isolates the one quantity still owed.",
+  "precise": "Under the crystalline parity split e_j(T) = sum_u a_u b_{j-u} the odd-u terms build beta. Grouping by v_2(r), r = j-u, and using the proved profile v(b_w) = h - 2^{v_2(w)+1}, the unique top level is 3h/2 - 6 in the lower field, exactly the descent bound. The measured v_h(beta) is not among the levels: it sits exactly h/8 above the top, which is h/4 upstairs.",
+  "provenance": [
+   {
+    "commit": "f7308741",
+    "date": "2026-09-18",
+    "file": "notes/DERIVING_THE_TOWER_LAW_20260918.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "On the antipodal wall tower the binding half beta has term levels of dyadic multiplicity halving to a unique top, which is the descent inequality's own index r = h/4. Every level below has even multiplicity and cancels, and the residue then cancels the top term too. The record is therefore not a term level at all, so no domination argument can control it.",
+  "states": "M.record_is_carried_by_one_ramification_half",
+  "status": "MEASURED",
+  "verified_how": "experiments/ns1003fv_derivation.py (PASS V10): the dyadic multiplicities, the even multiplicity of every level below the top, the identification of the top with the descent index, and the fact that v_h(beta) is not a term level are each asserted separately at h = 256, with the ladder printed at h = 512 as well."
  },
  "K.padic.the_saturation_law_is_a_ground_not_a_ceiling": {
   "concepts": [

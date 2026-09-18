@@ -5,7 +5,7 @@
   ],
   "provenance": [
    {
-    "anchor": "Since every point is `1` mod `𝔮`, every monomial is `1`",
+    "anchor": "Since every point is `1` mod `\ud835\udd2e`, every monomial is `1`",
     "commit": "bfc20210",
     "date": "2026-08-20",
     "file": "LANDING_DIGITAL.md"
@@ -65,7 +65,7 @@
   ],
   "provenance": [
    {
-    "anchor": "Orthogonality of the canonical embedding plus AM–GM",
+    "anchor": "Orthogonality of the canonical embedding plus AM\u2013GM",
     "commit": "bfc20210",
     "date": "2026-08-20",
     "file": "LANDING_DIGITAL.md"
@@ -104,7 +104,7 @@
   ],
   "provenance": [
    {
-    "anchor": "So surviving sign-patterns form an **affine `𝔽_2`",
+    "anchor": "So surviving sign-patterns form an **affine `\ud835\udd3d_2`",
     "commit": "bfc20210",
     "date": "2026-08-20",
     "file": "LANDING_DIGITAL.md"
@@ -123,7 +123,7 @@
   ],
   "provenance": [
    {
-    "anchor": "i.e. `s = κ + 2`, i.e. **rung `a = 2`**",
+    "anchor": "i.e. `s = \u03ba + 2`, i.e. **rung `a = 2`**",
     "commit": "bfc20210",
     "date": "2026-08-20",
     "file": "LANDING_DIGITAL.md"
@@ -131,7 +131,7 @@
   ],
   "standing": "LIVE",
   "to": "M.answer_point_rung",
-  "verified_how": "algebraic restatement — NOT an independent derivation",
+  "verified_how": "algebraic restatement \u2014 NOT an independent derivation",
   "via": [
    "C.correlated_agreement"
   ]
@@ -140,7 +140,7 @@
   "from": [
    "M.census_exponent"
   ],
-  "introduces_hypothesis": "rung 2 only — at rung a there are a-1 conditions (K.coding.rung2_census_only)",
+  "introduces_hypothesis": "rung 2 only \u2014 at rung a there are a-1 conditions (K.coding.rung2_census_only)",
   "provenance": [
    {
     "commit": "36d27bc7",
@@ -1690,7 +1690,7 @@
   "introduces_hypothesis": "c odd; the <3>-orbit of odd residues closes",
   "provenance": [
    {
-    "anchor": "F(c)³ ≤ 3F(c)|P(c)| + 2F(3c)",
+    "anchor": "F(c)\u00b3 \u2264 3F(c)|P(c)| + 2F(3c)",
     "commit": "034a8e6",
     "date": "2026-09-05",
     "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
@@ -1711,7 +1711,7 @@
   "introduces_hypothesis": "e_3(T) = 0; T pair-free",
   "provenance": [
    {
-    "anchor": "n ≤ 2 + 3\\sqrt δ",
+    "anchor": "n \u2264 2 + 3\\sqrt \u03b4",
     "commit": "034a8e6",
     "date": "2026-09-05",
     "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
@@ -1732,7 +1732,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**`n ∈ \\{6, 10\\}`.**",
+    "anchor": "**`n \u2208 \\{6, 10\\}`.**",
     "commit": "034a8e6",
     "date": "2026-09-05",
     "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
@@ -1773,7 +1773,7 @@
   "introduces_hypothesis": "the split is (4,6) or (6,4)",
   "provenance": [
    {
-    "anchor": "e₂(B)` is a root of unity",
+    "anchor": "e\u2082(B)` is a root of unity",
     "commit": "500003c",
     "date": "2026-09-05",
     "file": "notes/PRIZE_PROOF_O026_20260902.md"
@@ -1815,7 +1815,7 @@
   ],
   "provenance": [
    {
-    "anchor": "hence  **`|a_c|·|a_{3c}| = 1` at every embedding.**",
+    "anchor": "hence  **`|a_c|\u00b7|a_{3c}| = 1` at every embedding.**",
     "commit": "034a8e6",
     "date": "2026-09-05",
     "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
@@ -1834,7 +1834,7 @@
   ],
   "provenance": [
    {
-    "anchor": "the group `⟨9,−1⟩` has **index 2**",
+    "anchor": "the group `\u27e89,\u22121\u27e9` has **index 2**",
     "commit": "034a8e6",
     "date": "2026-09-05",
     "file": "SYNTHESIS_SESSION_O026_77_79_20260905.md"
@@ -1877,7 +1877,7 @@
   "introduces_hypothesis": "safety(j-1) -- the theorem is an induction on the rung",
   "provenance": [
    {
-    "anchor": "safety(`j−1`) holds, then `|A|, |B| ≥ 3`",
+    "anchor": "safety(`j\u22121`) holds, then `|A|, |B| \u2265 3`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "notes/PRIZE_PROOF_O026_20260902.md"
@@ -1898,7 +1898,7 @@
   "introduces_hypothesis": "safety(j-2)",
   "provenance": [
    {
-    "anchor": "with `|A| = 3`, then `|B| ∉ \\{2j−2,\\ 2j−4\\}`",
+    "anchor": "with `|A| = 3`, then `|B| \u2209 \\{2j\u22122,\\ 2j\u22124\\}`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "notes/PRIZE_PROOF_O026_20260902.md"
@@ -1918,7 +1918,7 @@
   ],
   "provenance": [
    {
-    "anchor": "the odd-`r` equation is a binomial for `p ≤ 4`",
+    "anchor": "the odd-`r` equation is a binomial for `p \u2264 4`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "notes/PRIZE_PROOF_O026_20260902.md"
@@ -1937,7 +1937,7 @@
   ],
   "provenance": [
    {
-    "anchor": "hence `e₂(T) ≠ 0` for `|T| ≥ 2`",
+    "anchor": "hence `e\u2082(T) \u2260 0` for `|T| \u2265 2`",
     "commit": "5f9e9d6",
     "date": "2026-09-05",
     "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
@@ -1957,7 +1957,7 @@
   "introduces_hypothesis": "e_3(T) = 0",
   "provenance": [
    {
-    "anchor": "‖e₁‖_∞² ≤ 3|T| + 2",
+    "anchor": "\u2016e\u2081\u2016_\u221e\u00b2 \u2264 3|T| + 2",
     "commit": "5f9e9d6",
     "date": "2026-09-05",
     "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
@@ -1997,7 +1997,7 @@
   "introduces_hypothesis": "p_2(U) = 0 -- the full-like stratum",
   "provenance": [
    {
-    "anchor": "e₃(U) = 0 ⟺ σ₃(G) = G³ ⟺ w(G) = 0",
+    "anchor": "e\u2083(U) = 0 \u27fa \u03c3\u2083(G) = G\u00b3 \u27fa w(G) = 0",
     "commit": "5f9e9d6",
     "date": "2026-09-05",
     "file": "SYNTHESIS_SESSION_O026_71_75_20260905.md"
@@ -2019,7 +2019,7 @@
   "introduces_hypothesis": "e_3(T) = 0; T pair-free",
   "provenance": [
    {
-    "anchor": "`(n − 2)² ≤ \\tfrac{9h}{4}\\,δ`",
+    "anchor": "`(n \u2212 2)\u00b2 \u2264 \\tfrac{9h}{4}\\,\u03b4`",
     "commit": "44d971d",
     "date": "2026-09-05",
     "file": "notes/PRIZE_PROOF_O026_20260902.md"
@@ -2038,7 +2038,7 @@
   ],
   "provenance": [
    {
-    "anchor": "then **`n ≤ 2 + 3\\sqrt δ`**",
+    "anchor": "then **`n \u2264 2 + 3\\sqrt \u03b4`**",
     "commit": "500003c",
     "date": "2026-09-05",
     "file": "notes/PRIZE_PROOF_O026_20260902.md"
@@ -2076,7 +2076,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**`e₃(S) = 0 ⟺ c(a) = aẼ",
+    "anchor": "**`e\u2083(S) = 0 \u27fa c(a) = a\u1ebc",
     "commit": "cab6052",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
@@ -2095,7 +2095,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`σ₃(a) = a(a² − 3Ẽ)`, `σ₃(b) = b(b² − 3y⁻¹Ẽ)` (§60)",
+    "anchor": "`\u03c3\u2083(a) = a(a\u00b2 \u2212 3\u1ebc)`, `\u03c3\u2083(b) = b(b\u00b2 \u2212 3y\u207b\u00b9\u1ebc)` (\u00a760)",
     "commit": "cab6052",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
@@ -2114,7 +2114,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`σ₃(a) = a(a² − 3Ẽ)`, `σ₃(b) = b(b² − 3y⁻¹Ẽ)` (§60)",
+    "anchor": "`\u03c3\u2083(a) = a(a\u00b2 \u2212 3\u1ebc)`, `\u03c3\u2083(b) = b(b\u00b2 \u2212 3y\u207b\u00b9\u1ebc)` (\u00a760)",
     "commit": "cab6052",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
@@ -2133,7 +2133,7 @@
   ],
   "provenance": [
    {
-    "anchor": "mass `≡ 2 (mod 4)`; halves of equal parity",
+    "anchor": "mass `\u2261 2 (mod 4)`; halves of equal parity",
     "commit": "cab6052",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
@@ -2172,7 +2172,7 @@
   ],
   "provenance": [
    {
-    "anchor": "w(G) = w(G_e) + ζ³w(G_o)",
+    "anchor": "w(G) = w(G_e) + \u03b6\u00b3w(G_o)",
     "commit": "cab6052",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
@@ -2192,7 +2192,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**`e₃(S) ∈ 𝔭₃ ⟺ G^q ≡ G (mod 𝔭₃²) ⟺ e₃(G) ≡ e₁(G)e₂(G)`**",
+    "anchor": "**`e\u2083(S) \u2208 \ud835\udd2d\u2083 \u27fa G^q \u2261 G (mod \ud835\udd2d\u2083\u00b2) \u27fa e\u2083(G) \u2261 e\u2081(G)e\u2082(G)`**",
     "commit": "cab6052",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
@@ -2212,7 +2212,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**prime-choice principle**: safety(3) ⟸ no phase word vanishes at one fixed prime ideal",
+    "anchor": "**prime-choice principle**: safety(3) \u27f8 no phase word vanishes at one fixed prime ideal",
     "commit": "cab6052",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
@@ -2231,7 +2231,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`x^h + 1 = (x^{h/2} + x^{h/4} − 1)(x^{h/2} − x^{h/4} − 1)`",
+    "anchor": "`x^h + 1 = (x^{h/2} + x^{h/4} \u2212 1)(x^{h/2} \u2212 x^{h/4} \u2212 1)`",
     "commit": "cab6052",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
@@ -2250,7 +2250,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`γ(1+W'δ) = β₁ + W'β₂ + δ² + σ₃δ + W'(δ³ + σ₃δ)`",
+    "anchor": "`\u03b3(1+W'\u03b4) = \u03b2\u2081 + W'\u03b2\u2082 + \u03b4\u00b2 + \u03c3\u2083\u03b4 + W'(\u03b4\u00b3 + \u03c3\u2083\u03b4)`",
     "commit": "1495f5f",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
@@ -2271,7 +2271,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`K_N = \\ker(σ₃−3) = \\{x^t(1 + Wδ) : δ ∈ R_n^{σ₃}\\}`",
+    "anchor": "`K_N = \\ker(\u03c3\u2083\u22123) = \\{x^t(1 + W\u03b4) : \u03b4 \u2208 R_n^{\u03c3\u2083}\\}`",
     "commit": "1495f5f",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
@@ -2292,7 +2292,7 @@
   ],
   "provenance": [
    {
-    "anchor": "Hence every mixed deep member has `d^* ≤ 5`",
+    "anchor": "Hence every mixed deep member has `d^* \u2264 5`",
     "commit": "1495f5f",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
@@ -2312,7 +2312,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`e₃(S) = e₃(S₀) + W·z²\\bar c₁F(δ)`",
+    "anchor": "`e\u2083(S) = e\u2083(S\u2080) + W\u00b7z\u00b2\\bar c\u2081F(\u03b4)`",
     "commit": "1495f5f",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
@@ -2331,7 +2331,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`σ₃(\\bar c₁)/u = w^v(\\bar c₁² + e₂(\\bar C) + F(p̄))`",
+    "anchor": "`\u03c3\u2083(\\bar c\u2081)/u = w^v(\\bar c\u2081\u00b2 + e\u2082(\\bar C) + F(p\u0304))`",
     "commit": "1495f5f",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
@@ -2350,7 +2350,7 @@
   ],
   "provenance": [
    {
-    "anchor": "the triple-angle identity `e₃ = (1−i)(σ₃μ − μ³)/3`",
+    "anchor": "the triple-angle identity `e\u2083 = (1\u2212i)(\u03c3\u2083\u03bc \u2212 \u03bc\u00b3)/3`",
     "commit": "1495f5f",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
@@ -2369,7 +2369,7 @@
   ],
   "provenance": [
    {
-    "anchor": "every **mixed-parity** (non-lift) member has **`d* ≤ 5`**",
+    "anchor": "every **mixed-parity** (non-lift) member has **`d* \u2264 5`**",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2427,7 +2427,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`v(e₁(S)) = h/2` ⟺ `S` is a pure fibre set",
+    "anchor": "`v(e\u2081(S)) = h/2` \u27fa `S` is a pure fibre set",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2447,7 +2447,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`γ(g_i) = F^i(x/(1+w+w²))`, `γ(c_n) = 1 + w² + w⁴ \\pmod{w⁶}`",
+    "anchor": "`\u03b3(g_i) = F^i(x/(1+w+w\u00b2))`, `\u03b3(c_n) = 1 + w\u00b2 + w\u2074 \\pmod{w\u2076}`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2525,7 +2525,7 @@
   ],
   "provenance": [
    {
-    "anchor": "safety(3) ⟺ `x₃ ≢ x₀x₁ (mod 4)` for the Witt components of the Teichmüller sum",
+    "anchor": "safety(3) \u27fa `x\u2083 \u2262 x\u2080x\u2081 (mod 4)` for the Witt components of the Teichm\u00fcller sum",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2544,7 +2544,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`e₃ = x₃ − x₀x₁`",
+    "anchor": "`e\u2083 = x\u2083 \u2212 x\u2080x\u2081`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2564,7 +2564,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`a_k/2 = m_k/2 + \\mathrm{wrap}_k + L(ε̂)_k`",
+    "anchor": "`a_k/2 = m_k/2 + \\mathrm{wrap}_k + L(\u03b5\u0302)_k`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2583,7 +2583,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`P_T − N = ((1+w)^h − 1)Q`",
+    "anchor": "`P_T \u2212 N = ((1+w)^h \u2212 1)Q`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2602,7 +2602,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`\\text{escape}_k = ⌊P_k/2⌋ + P_{h+k} + L_k`",
+    "anchor": "`\\text{escape}_k = \u230aP_k/2\u230b + P_{h+k} + L_k`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2621,7 +2621,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`\\text{escape}_k = ⌊P_k/2⌋ + P_{h+k} + L_k`",
+    "anchor": "`\\text{escape}_k = \u230aP_k/2\u230b + P_{h+k} + L_k`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2641,7 +2641,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`e₃(G) = e₁(G) = Σ x^{r}w^{h−6}`",
+    "anchor": "`e\u2083(G) = e\u2081(G) = \u03a3 x^{r}w^{h\u22126}`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2661,7 +2661,7 @@
   "introduces_hypothesis": "measured to h = 64; uniform boundedness in the conductor is open",
   "provenance": [
    {
-    "anchor": "leaves a **core of ≤ 4 points**",
+    "anchor": "leaves a **core of \u2264 4 points**",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2680,7 +2680,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`e₃(C̄) = F(p̄)e₁(C̄)` at",
+    "anchor": "`e\u2083(C\u0304) = F(p\u0304)e\u2081(C\u0304)` at",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2699,7 +2699,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`e₃(ℤ/h ∖ M) = e₃(M) + m³ + m₀w^{h−2}",
+    "anchor": "`e\u2083(\u2124/h \u2216 M) = e\u2083(M) + m\u00b3 + m\u2080w^{h\u22122}",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2718,7 +2718,7 @@
   ],
   "provenance": [
    {
-    "anchor": "an odd set with `e₂ ≡ 0` is a point",
+    "anchor": "an odd set with `e\u2082 \u2261 0` is a point",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2737,7 +2737,7 @@
   ],
   "provenance": [
    {
-    "anchor": "then `v(ē₃(T)) ≤ h+5`",
+    "anchor": "then `v(\u0113\u2083(T)) \u2264 h+5`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2756,7 +2756,7 @@
   ],
   "provenance": [
    {
-    "anchor": "hence `d* = 0/5/4` for `g = 2/4/≥8`",
+    "anchor": "hence `d* = 0/5/4` for `g = 2/4/\u22658`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2775,7 +2775,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**`v'(γ(a)_o) ≥ v'(a'a'') + 1`** (proved)",
+    "anchor": "**`v'(\u03b3(a)_o) \u2265 v'(a'a'') + 1`** (proved)",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2794,7 +2794,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`γ(a)_o ≡ [ν \\text{ even}] w'^{ν+1} \\bmod w'^{ν+2}`",
+    "anchor": "`\u03b3(a)_o \u2261 [\u03bd \\text{ even}] w'^{\u03bd+1} \\bmod w'^{\u03bd+2}`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2814,7 +2814,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`E₂'_A ≡ y'(N_B + γ(b)_o)`",
+    "anchor": "`E\u2082'_A \u2261 y'(N_B + \u03b3(b)_o)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2834,7 +2834,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`m ≤ \\min(v(e₂A), v(e₂B)) + 2`",
+    "anchor": "`m \u2264 \\min(v(e\u2082A), v(e\u2082B)) + 2`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2854,7 +2854,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**L1 is a theorem for `t ≤ 3`**",
+    "anchor": "**L1 is a theorem for `t \u2264 3`**",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2873,7 +2873,7 @@
   ],
   "provenance": [
    {
-    "anchor": "on the full census `h ≤ 32` and the families at 64",
+    "anchor": "on the full census `h \u2264 32` and the families at 64",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2892,7 +2892,7 @@
   ],
   "provenance": [
    {
-    "anchor": "So `d^* ≤ 5` on every padding",
+    "anchor": "So `d^* \u2264 5` on every padding",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2911,7 +2911,7 @@
   ],
   "provenance": [
    {
-    "anchor": "Hence `d^* = [e_0 = o_0] ≤ 1` on every cross-pair member",
+    "anchor": "Hence `d^* = [e_0 = o_0] \u2264 1` on every cross-pair member",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2930,7 +2930,7 @@
   ],
   "provenance": [
    {
-    "anchor": "the born bound ⟺ the three carry digits avoid an explicit rank-≤3",
+    "anchor": "the born bound \u27fa the three carry digits avoid an explicit rank-\u22643",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2949,7 +2949,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`m ≥ 2 ⟺ |A| ≡ |B| ≡ 1 \\pmod 4`",
+    "anchor": "`m \u2265 2 \u27fa |A| \u2261 |B| \u2261 1 \\pmod 4`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -2968,7 +2968,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`β(x, f) = b₀(f) + b₀(1)`",
+    "anchor": "`\u03b2(x, f) = b\u2080(f) + b\u2080(1)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -3007,7 +3007,7 @@
   "introduces_hypothesis": "(ONE OCTAVE) itself is a conjecture; this step establishes only its range",
   "provenance": [
    {
-    "anchor": "`(1 + x^{h/4})² = 1 + x^{h/2} = ker(fold)`",
+    "anchor": "`(1 + x^{h/4})\u00b2 = 1 + x^{h/2} = ker(fold)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -3026,7 +3026,7 @@
   ],
   "provenance": [
    {
-    "anchor": "the untwisted probe fires ⟺ `v(e₁(S)) = h/2`",
+    "anchor": "the untwisted probe fires \u27fa `v(e\u2081(S)) = h/2`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -3045,7 +3045,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`(E) e₃(A) + y·m_A·e₂(B) = 0` · `(O) e₂(A)·m_B + y·e₃(B) = 0`",
+    "anchor": "`(E) e\u2083(A) + y\u00b7m_A\u00b7e\u2082(B) = 0` \u00b7 `(O) e\u2082(A)\u00b7m_B + y\u00b7e\u2083(B) = 0`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -3064,7 +3064,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`S + h/2 = S` ⟺ `v(e₁(S)) = h/2` ⟺ the colliding pair sits at `h/2`",
+    "anchor": "`S + h/2 = S` \u27fa `v(e\u2081(S)) = h/2` \u27fa the colliding pair sits at `h/2`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -3083,7 +3083,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`T ⟷ (S, σ)`, `S ⊆ 𝔽₂^κ` the **shadow**",
+    "anchor": "`T \u27f7 (S, \u03c3)`, `S \u2286 \ud835\udd3d\u2082^\u03ba` the **shadow**",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -3102,7 +3102,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`[Z^j]\\,f = Σ_i f_i\\binom{i}{j} = \\bigoplus_{i ⊇ j} f_i` (Lucas)",
+    "anchor": "`[Z^j]\\,f = \u03a3_i f_i\\binom{i}{j} = \\bigoplus_{i \u2287 j} f_i` (Lucas)",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -3122,7 +3122,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**`v(1+y^d) = 2^{v₂(d)}`**",
+    "anchor": "**`v(1+y^d) = 2^{v\u2082(d)}`**",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -3161,7 +3161,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**THE LEVEL-BELOW CRITERION.** `phase` at conductor `2h` ⟺ `A ≡ B ≡ 0 \\bmod w^{h/2}`",
+    "anchor": "**THE LEVEL-BELOW CRITERION.** `phase` at conductor `2h` \u27fa `A \u2261 B \u2261 0 \\bmod w^{h/2}`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -3200,7 +3200,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`\\mathrm{digit}_i = \\#\\{\\text{triples of }T : (a{+}b{+}c \\bmod 2h) ⊇ i\\} \\bmod 2`",
+    "anchor": "`\\mathrm{digit}_i = \\#\\{\\text{triples of }T : (a{+}b{+}c \\bmod 2h) \u2287 i\\} \\bmod 2`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -3219,7 +3219,7 @@
   ],
   "provenance": [
    {
-    "anchor": "Every phase member has `p_b = 0` for all `b ≤ κ−3`",
+    "anchor": "Every phase member has `p_b = 0` for all `b \u2264 \u03ba\u22123`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -3278,7 +3278,7 @@
   ],
   "provenance": [
    {
-    "anchor": "pair-freeness caps **every depth-`t` class count at `2^{κ−t}`**",
+    "anchor": "pair-freeness caps **every depth-`t` class count at `2^{\u03ba\u2212t}`**",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -3298,7 +3298,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`S = P ⊔ C`, fibres over `P̄` plus a core that is the law pair",
+    "anchor": "`S = P \u2294 C`, fibres over `P\u0304` plus a core that is the law pair",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "THE_BOOLEAN_CHART.md"
@@ -3317,7 +3317,7 @@
   ],
   "provenance": [
    {
-    "anchor": "the fold AIR `e_k(U²) = e_k² + 2(−1)^k Σ_{i<k}(−1)^i e_i e_{2k−i}`",
+    "anchor": "the fold AIR `e_k(U\u00b2) = e_k\u00b2 + 2(\u22121)^k \u03a3_{i<k}(\u22121)^i e_i e_{2k\u2212i}`",
     "commit": "cab6052",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
@@ -3336,7 +3336,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**The lift operator.** `L = (1+e₂)·( ) + (1+σ₃) + e₁F`",
+    "anchor": "**The lift operator.** `L = (1+e\u2082)\u00b7( ) + (1+\u03c3\u2083) + e\u2081F`",
     "commit": "cab6052",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
@@ -3355,7 +3355,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`e₃(S₀) = z²yV³(1+z²)` makes the base member phase at every conductor",
+    "anchor": "`e\u2083(S\u2080) = z\u00b2yV\u00b3(1+z\u00b2)` makes the base member phase at every conductor",
     "commit": "1495f5f",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_46_53_20260904.md"
@@ -3374,7 +3374,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`e₃(U) ≠ 0` follows from `e₃(U) ≢ 0 (mod 4)`",
+    "anchor": "`e\u2083(U) \u2260 0` follows from `e\u2083(U) \u2262 0 (mod 4)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3393,7 +3393,7 @@
   ],
   "provenance": [
    {
-    "anchor": "safety(3) ⟺ `F ∉ Ψ(V_S)` for every phase member",
+    "anchor": "safety(3) \u27fa `F \u2209 \u03a8(V_S)` for every phase member",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3412,7 +3412,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`Ψ(e₁(T)) = e₃(T) + e₁(T)e₂(S∖T)`",
+    "anchor": "`\u03a8(e\u2081(T)) = e\u2083(T) + e\u2081(T)e\u2082(S\u2216T)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3432,7 +3432,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`v(Ψ(d)) ≥ v(d) + 1` — **Ψ strictly deepens**",
+    "anchor": "`v(\u03a8(d)) \u2265 v(d) + 1` \u2014 **\u03a8 strictly deepens**",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3451,7 +3451,7 @@
   ],
   "provenance": [
    {
-    "anchor": "Count `10·4^{κ−4} − 4` = 36/156/636/2556",
+    "anchor": "Count `10\u00b74^{\u03ba\u22124} \u2212 4` = 36/156/636/2556",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3471,7 +3471,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`u(1+u²+e₂U+e₂C) + γ·e₂U + e₃(C) = 0`",
+    "anchor": "`u(1+u\u00b2+e\u2082U+e\u2082C) + \u03b3\u00b7e\u2082U + e\u2083(C) = 0`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3491,7 +3491,7 @@
   ],
   "provenance": [
    {
-    "anchor": "invariant(336) ∪ branchA(112) ∪ branchC(256) = the h=32 census",
+    "anchor": "invariant(336) \u222a branchA(112) \u222a branchC(256) = the h=32 census",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3510,7 +3510,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`B ∪ (B+h)` is a phase member at conductor",
+    "anchor": "`B \u222a (B+h)` is a phase member at conductor",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3529,7 +3529,7 @@
   ],
   "provenance": [
    {
-    "anchor": "the phase forces `ε(e₁)+ε(e₂) = 1`",
+    "anchor": "the phase forces `\u03b5(e\u2081)+\u03b5(e\u2082) = 1`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3548,7 +3548,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`ε = w^{h/2}` makes the Boolean ring an",
+    "anchor": "`\u03b5 = w^{h/2}` makes the Boolean ring an",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3567,7 +3567,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`R_g/im(σ₃+1) ≅ 𝔽₂^{#orbits}`",
+    "anchor": "`R_g/im(\u03c3\u2083+1) \u2245 \ud835\udd3d\u2082^{#orbits}`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3587,7 +3587,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**the folded carry law**: for every phase member, `fold(Q) ∉ im(fold(A))`",
+    "anchor": "**the folded carry law**: for every phase member, `fold(Q) \u2209 im(fold(A))`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3606,7 +3606,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`e₃(S) = w^{g}·( C + Ψ(d) )`",
+    "anchor": "`e\u2083(S) = w^{g}\u00b7( C + \u03a8(d) )`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3663,7 +3663,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**Safety(3) ⟺ for every pair-free `T`, the triple-sum count `M` is not `h`-periodic.**",
+    "anchor": "**Safety(3) \u27fa for every pair-free `T`, the triple-sum count `M` is not `h`-periodic.**",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3682,7 +3682,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`A·b^{(d)} = K^{(d)} + s_d·c`",
+    "anchor": "`A\u00b7b^{(d)} = K^{(d)} + s_d\u00b7c`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3701,7 +3701,7 @@
   ],
   "provenance": [
    {
-    "anchor": "kernel classes = exactly `ρ ≡ 3β (mod 2^a)`",
+    "anchor": "kernel classes = exactly `\u03c1 \u2261 3\u03b2 (mod 2^a)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3740,7 +3740,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`e₃(M) = e₁(M)³ + π·Z`",
+    "anchor": "`e\u2083(M) = e\u2081(M)\u00b3 + \u03c0\u00b7Z`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3759,7 +3759,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**One-bit ascension law** `e_k(2X+δ) = z^{kδ}·ι(e_k(X))`, exact over ℤ",
+    "anchor": "**One-bit ascension law** `e_k(2X+\u03b4) = z^{k\u03b4}\u00b7\u03b9(e_k(X))`, exact over \u2124",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3778,7 +3778,7 @@
   ],
   "provenance": [
    {
-    "anchor": "any single functional (codim ≥ 2)",
+    "anchor": "any single functional (codim \u2265 2)",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3797,7 +3797,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`ε(c·g)` certificates (vacuous — `ε` is a ring hom)",
+    "anchor": "`\u03b5(c\u00b7g)` certificates (vacuous \u2014 `\u03b5` is a ring hom)",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3816,7 +3816,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`b·c(a) + x·a·c(b) = ab(w + a² + xb²)`",
+    "anchor": "`b\u00b7c(a) + x\u00b7a\u00b7c(b) = ab(w + a\u00b2 + xb\u00b2)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3835,7 +3835,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**The γ-discharge (S044) `[T]`: `fold(γ) = γ'(πS)`**",
+    "anchor": "**The \u03b3-discharge (S044) `[T]`: `fold(\u03b3) = \u03b3'(\u03c0S)`**",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3854,7 +3854,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`Ψ̂(k̂) = ε·Rk`",
+    "anchor": "`\u03a8\u0302(k\u0302) = \u03b5\u00b7Rk`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3873,7 +3873,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`v(Rk) ∈ G(Z)` ⟹ `[Rk] ≠ 0`",
+    "anchor": "`v(Rk) \u2208 G(Z)` \u27f9 `[Rk] \u2260 0`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3892,7 +3892,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`digit₀(Rk) = ⟨ρ,k⟩`",
+    "anchor": "`digit\u2080(Rk) = \u27e8\u03c1,k\u27e9`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3911,7 +3911,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`R^Tμ* ≡ 1⃗ mod rowspace(Ψ)`",
+    "anchor": "`R^T\u03bc* \u2261 1\u20d7 mod rowspace(\u03a8)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3930,7 +3930,7 @@
   ],
   "provenance": [
    {
-    "anchor": "absorbability at octave ≥ 2 forces kernel descent",
+    "anchor": "absorbability at octave \u2265 2 forces kernel descent",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -3969,7 +3969,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`Ψ° = e₂ + F°(e₁·) + y^{−2/3}σ₃^{−1}`",
+    "anchor": "`\u03a8\u00b0 = e\u2082 + F\u00b0(e\u2081\u00b7) + y^{\u22122/3}\u03c3\u2083^{\u22121}`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4046,7 +4046,7 @@
   ],
   "provenance": [
    {
-    "anchor": "for every odd `ρ`-orthogonal move, either `[Rk] ≠ 0` in `coker Ψ_{ring}`",
+    "anchor": "for every odd `\u03c1`-orthogonal move, either `[Rk] \u2260 0` in `coker \u03a8_{ring}`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4123,7 +4123,7 @@
   ],
   "provenance": [
    {
-    "anchor": "lift-detection ⟺ `fold(Rk) ∉ im A′(Y)`",
+    "anchor": "lift-detection \u27fa `fold(Rk) \u2209 im A\u2032(Y)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4142,7 +4142,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`fold∘Ψ_Z = Ψ_Y∘fold`",
+    "anchor": "`fold\u2218\u03a8_Z = \u03a8_Y\u2218fold`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4161,7 +4161,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`Ψ(ε_Yx) = ε_Y·Θ(x)`",
+    "anchor": "`\u03a8(\u03b5_Yx) = \u03b5_Y\u00b7\u0398(x)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4181,7 +4181,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**`R_Zk = 𝒞^{2H→H}(k)`**",
+    "anchor": "**`R_Zk = \ud835\udc9e^{2H\u2192H}(k)`**",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4200,7 +4200,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`ker(Ψ_Z^{ring})^T = {(μ,ν): ν ∈ ker Θ_Y^T, Ψ_Y^Tμ = 𝒞^Tν}`",
+    "anchor": "`ker(\u03a8_Z^{ring})^T = {(\u03bc,\u03bd): \u03bd \u2208 ker \u0398_Y^T, \u03a8_Y^T\u03bc = \ud835\udc9e^T\u03bd}`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4219,7 +4219,7 @@
   ],
   "provenance": [
    {
-    "anchor": "{(μ,ν): ν ∈ ker Θ_Y^T, (Ψ_Y^Tμ + 𝒞^Tν)|_{occ(Y)} = 0}",
+    "anchor": "{(\u03bc,\u03bd): \u03bd \u2208 ker \u0398_Y^T, (\u03a8_Y^T\u03bc + \ud835\udc9e^T\u03bd)|_{occ(Y)} = 0}",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4238,7 +4238,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`⟨λ_H, R_Zk⟩ = ⟨δ, p|_{unocc}⟩`",
+    "anchor": "`\u27e8\u03bb_H, R_Zk\u27e9 = \u27e8\u03b4, p|_{unocc}\u27e9`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4257,7 +4257,7 @@
   ],
   "provenance": [
    {
-    "anchor": "defects of joint certificates = `((π ker Ψ_Z)|_{unocc})^⊥`",
+    "anchor": "defects of joint certificates = `((\u03c0 ker \u03a8_Z)|_{unocc})^\u22a5`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4276,7 +4276,7 @@
   ],
   "provenance": [
    {
-    "anchor": "(L-row) ⟺ **the bound-state law**",
+    "anchor": "(L-row) \u27fa **the bound-state law**",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4393,7 +4393,7 @@
   ],
   "provenance": [
    {
-    "anchor": "generators `i^{−q(a)−2⟨ρ,a⟩}X(a)Z(ρ∧a)`",
+    "anchor": "generators `i^{\u2212q(a)\u22122\u27e8\u03c1,a\u27e9}X(a)Z(\u03c1\u2227a)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4413,7 +4413,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`v(Rk) mod 8 ∉ {6,7}` for odd kernel moves",
+    "anchor": "`v(Rk) mod 8 \u2209 {6,7}` for odd kernel moves",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4489,7 +4489,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`c_m(E₂) ≡ Σ_{D<D', D+D'=m} c_Dc_{D'} + C(c_{m/2},2) (mod 2)`",
+    "anchor": "`c_m(E\u2082) \u2261 \u03a3_{D<D', D+D'=m} c_Dc_{D'} + C(c_{m/2},2) (mod 2)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4509,7 +4509,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`c_m(E₂) ≡ Σ_{D<D', D+D'=m} c_Dc_{D'} + C(c_{m/2},2) (mod 2)`",
+    "anchor": "`c_m(E\u2082) \u2261 \u03a3_{D<D', D+D'=m} c_Dc_{D'} + C(c_{m/2},2) (mod 2)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4529,7 +4529,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`c_m = Σ_{σ⊇m}coeff_σ`",
+    "anchor": "`c_m = \u03a3_{\u03c3\u2287m}coeff_\u03c3`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4567,7 +4567,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`v(Δ) = Σ_{i<j}2^{v₂(a_i−a_j)}` = the total ruler mass",
+    "anchor": "`v(\u0394) = \u03a3_{i<j}2^{v\u2082(a_i\u2212a_j)}` = the total ruler mass",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4586,7 +4586,7 @@
   ],
   "provenance": [
    {
-    "anchor": "a nonzero move hides only up to `v(Δ)`",
+    "anchor": "a nonzero move hides only up to `v(\u0394)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4606,7 +4606,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**`e₃(U) ≡ 0 (mod 4)` ⟹ `e₃(U²) ≡ 0 (mod 2)`**",
+    "anchor": "**`e\u2083(U) \u2261 0 (mod 4)` \u27f9 `e\u2083(U\u00b2) \u2261 0 (mod 2)`**",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4626,7 +4626,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`v(e₃(U)) < 2h` for every pair-free `U`",
+    "anchor": "`v(e\u2083(U)) < 2h` for every pair-free `U`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4645,7 +4645,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`[C₀/2]` avoids the mod-2 column span",
+    "anchor": "`[C\u2080/2]` avoids the mod-2 column span",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4703,7 +4703,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**THE STATE–DEGREE CORRESPONDENCE**",
+    "anchor": "**THE STATE\u2013DEGREE CORRESPONDENCE**",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4879,7 +4879,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**`Ē_j = e_j² − 2D_j`, `D_j = Σ_{i≥1}(−1)^{i+1}",
+    "anchor": "**`\u0112_j = e_j\u00b2 \u2212 2D_j`, `D_j = \u03a3_{i\u22651}(\u22121)^{i+1}",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4917,7 +4917,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`coord_{m*}(E₂) ≡ 1 + [2|m*]·C(c_{m*/2},2) (mod 2)`",
+    "anchor": "`coord_{m*}(E\u2082) \u2261 1 + [2|m*]\u00b7C(c_{m*/2},2) (mod 2)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4936,7 +4936,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**the binomial/Mahler moments `b_j = Σ_x C(x,j)`**",
+    "anchor": "**the binomial/Mahler moments `b_j = \u03a3_x C(x,j)`**",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4956,7 +4956,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**THE DIGIT IDENTITY**: `C(c,2) ≡ bit₁(c) (mod 2)`",
+    "anchor": "**THE DIGIT IDENTITY**: `C(c,2) \u2261 bit\u2081(c) (mod 2)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4976,7 +4976,7 @@
   ],
   "provenance": [
    {
-    "anchor": "ONE OPERATOR CONGRUENCE: `Ψ(E₁) ≡ 2Ψ(G) (mod 4)`",
+    "anchor": "ONE OPERATOR CONGRUENCE: `\u03a8(E\u2081) \u2261 2\u03a8(G) (mod 4)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -4995,7 +4995,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`3E₃^S ≡ 2[(E₂^K + E₂^{K^c})G +",
+    "anchor": "`3E\u2083^S \u2261 2[(E\u2082^K + E\u2082^{K^c})G +",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5033,7 +5033,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`v₂C(2h,j) = (κ+1) − v₂(j)`",
+    "anchor": "`v\u2082C(2h,j) = (\u03ba+1) \u2212 v\u2082(j)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5052,7 +5052,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`Ŝ(S∖x) = Ŝ Δ ↓x`",
+    "anchor": "`\u015c(S\u2216x) = \u015c \u0394 \u2193x`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5071,7 +5071,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`E₃^K − E₃^{K^c} ≡ E₂^K·H − E₂^{K^c}·G (mod 4)`",
+    "anchor": "`E\u2083^K \u2212 E\u2083^{K^c} \u2261 E\u2082^K\u00b7H \u2212 E\u2082^{K^c}\u00b7G (mod 4)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5090,7 +5090,7 @@
   ],
   "provenance": [
    {
-    "anchor": "the consecutive-gap inequality `3g₀ + 2g₁ + g₂ ≤ h` at every point",
+    "anchor": "the consecutive-gap inequality `3g\u2080 + 2g\u2081 + g\u2082 \u2264 h` at every point",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5130,7 +5130,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`v(e₃) = h − 2h/m < h = v(2)`",
+    "anchor": "`v(e\u2083) = h \u2212 2h/m < h = v(2)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5149,7 +5149,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`e_j = q^{C(j,2)}·[m/2 choose j]_q`",
+    "anchor": "`e_j = q^{C(j,2)}\u00b7[m/2 choose j]_q`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5168,7 +5168,7 @@
   ],
   "provenance": [
    {
-    "anchor": "distinct coset sizes ⟹ unique leading valuation ⟹ never phase",
+    "anchor": "distinct coset sizes \u27f9 unique leading valuation \u27f9 never phase",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5188,7 +5188,7 @@
   ],
   "provenance": [
    {
-    "anchor": "phase ⟺ `v(p₃(P)) ≥ e = 2h/m`",
+    "anchor": "phase \u27fa `v(p\u2083(P)) \u2265 e = 2h/m`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5207,7 +5207,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`e₃(packet) ≡ A·p₃(P) + B·p₂p₁(P) + C·p₁³(P) + spin`",
+    "anchor": "`e\u2083(packet) \u2261 A\u00b7p\u2083(P) + B\u00b7p\u2082p\u2081(P) + C\u00b7p\u2081\u00b3(P) + spin`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5227,7 +5227,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**THE DEGREE COLLAPSE `[P]`**: `p₃(P) = p₁(P³)`",
+    "anchor": "**THE DEGREE COLLAPSE `[P]`**: `p\u2083(P) = p\u2081(P\u00b3)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5246,7 +5246,7 @@
   ],
   "provenance": [
    {
-    "anchor": "shells mismatch ⟹ ultrametric non-cancellation",
+    "anchor": "shells mismatch \u27f9 ultrametric non-cancellation",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5286,7 +5286,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`U_i/U_{i+1} ≅ 𝔽₂`",
+    "anchor": "`U_i/U_{i+1} \u2245 \ud835\udd3d\u2082`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5305,7 +5305,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**TIV = the quadratic character of −2**",
+    "anchor": "**TIV = the quadratic character of \u22122**",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5324,7 +5324,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**TIV = the quadratic character of −2**",
+    "anchor": "**TIV = the quadratic character of \u22122**",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5344,7 +5344,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`χ_{−2}(−2/3) = −1`",
+    "anchor": "`\u03c7_{\u22122}(\u22122/3) = \u22121`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5402,7 +5402,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`σ_{3^k}(ζ^s) = −ζ^s ⟺ s(3^k−1) ≡ h (mod 2h)`",
+    "anchor": "`\u03c3_{3^k}(\u03b6^s) = \u2212\u03b6^s \u27fa s(3^k\u22121) \u2261 h (mod 2h)`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5463,7 +5463,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**`−1 = 1` in `𝔽₂`**",
+    "anchor": "**`\u22121 = 1` in `\ud835\udd3d\u2082`**",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5501,7 +5501,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**THE PANEL THEOREM**: `G² = {a ≡ 1 mod 8}`",
+    "anchor": "**THE PANEL THEOREM**: `G\u00b2 = {a \u2261 1 mod 8}`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5520,7 +5520,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**`χ_{−2} = t`, the antipode coordinate**",
+    "anchor": "**`\u03c7_{\u22122} = t`, the antipode coordinate**",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5540,7 +5540,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**THE PANEL THEOREM**: `G² = {a ≡ 1 mod 8}`",
+    "anchor": "**THE PANEL THEOREM**: `G\u00b2 = {a \u2261 1 mod 8}`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5559,7 +5559,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`class(F^i/F^{i+2}) = i·χ_{−1}`",
+    "anchor": "`class(F^i/F^{i+2}) = i\u00b7\u03c7_{\u22121}`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5579,7 +5579,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`β(χ₂) = 0`",
+    "anchor": "`\u03b2(\u03c7\u2082) = 0`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5598,7 +5598,7 @@
   ],
   "provenance": [
    {
-    "anchor": "the kill charges only TIV²",
+    "anchor": "the kill charges only TIV\u00b2",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5617,7 +5617,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`Ψ̄ = σ₃ + Ē₁·Frob + Ē₂ = (σ₃ − 1) + [(Ē₂+1) + Ē₁·Frob]`",
+    "anchor": "`\u03a8\u0304 = \u03c3\u2083 + \u0112\u2081\u00b7Frob + \u0112\u2082 = (\u03c3\u2083 \u2212 1) + [(\u0112\u2082+1) + \u0112\u2081\u00b7Frob]`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5636,7 +5636,7 @@
   ],
   "provenance": [
    {
-    "anchor": "coker(σ₃−1) ≅ 𝔽₂[C₂]",
+    "anchor": "coker(\u03c3\u2083\u22121) \u2245 \ud835\udd3d\u2082[C\u2082]",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5713,7 +5713,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`v(m_A) ≤ h − h/|A|`",
+    "anchor": "`v(m_A) \u2264 h \u2212 h/|A|`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5830,7 +5830,7 @@
   ],
   "provenance": [
    {
-    "anchor": "= §2's NODE SYSTEM READ AT THE KILL DIGIT",
+    "anchor": "= \u00a72's NODE SYSTEM READ AT THE KILL DIGIT",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5850,7 +5850,7 @@
   ],
   "provenance": [
    {
-    "anchor": "`n₁ = 1` dead `[P]`",
+    "anchor": "`n\u2081 = 1` dead `[P]`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5869,7 +5869,7 @@
   ],
   "provenance": [
    {
-    "anchor": "phase member has `v(m_S) ≤ h/2`",
+    "anchor": "phase member has `v(m_S) \u2264 h/2`",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5889,7 +5889,7 @@
   ],
   "provenance": [
    {
-    "anchor": "**safety(3) ⟸ G1 + G2**",
+    "anchor": "**safety(3) \u27f8 G1 + G2**",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
@@ -5909,7 +5909,7 @@
   ],
   "provenance": [
    {
-    "anchor": "DEGENERACY — the law is renormalization-closed",
+    "anchor": "DEGENERACY \u2014 the law is renormalization-closed",
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "CHAIN.md"
@@ -6004,7 +6004,7 @@
   ],
   "provenance": [
    {
-    "anchor": "Arcsine identity `Λ(s(c)) = −ζ^c` exact",
+    "anchor": "Arcsine identity `\u039b(s(c)) = \u2212\u03b6^c` exact",
     "commit": "b116b21",
     "date": "2026-08-27",
     "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
@@ -6024,7 +6024,7 @@
   ],
   "provenance": [
    {
-    "anchor": "e_3(A) ≡ −ζe_1(A)e_2(B)",
+    "anchor": "e_3(A) \u2261 \u2212\u03b6e_1(A)e_2(B)",
     "commit": "b116b21",
     "date": "2026-08-27",
     "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
@@ -6082,7 +6082,7 @@
   ],
   "provenance": [
    {
-    "anchor": "Descent = Berlekamp–Massey (carry = connection polynomial)",
+    "anchor": "Descent = Berlekamp\u2013Massey (carry = connection polynomial)",
     "commit": "b116b21",
     "date": "2026-08-27",
     "file": "notes/SYNTHESIS_THE_ODD_TOWER_20260827.md"
@@ -6194,7 +6194,7 @@
   ],
   "standing": "REFUTED",
   "to": "M.descent_inequality_D",
-  "verified_how": "none -- the step is the error and (D) itself still stands on 33 868 sections. The minimum is NOT at u = j': A's even layers are units (v_h(a_u) = 0 by Lucas) and they pair with odd w where v(b_w) = h-2, so those terms sit far BELOW the j' term. At h = 64, a = 3, ground section, the minimum is 62 attained at all sixteen even u, the j' term is at 120, and the true value is 98. The depth comes from cancellation among the shallow even-u terms, not from domination. D6 records the j' term as minimal in 0 of 7 cells.",
+  "verified_how": "none -- the step is the error and (D) itself still stands on 33 868 sections. The minimum is NOT at u = j': A's even layers are units (v_h(a_u) = 0 by Lucas) and they pair with odd w where v(b_w) = h-2, so those terms sit far BELOW the j' term. At h = 64, a = 3, ground section, the minimum is 62 attained at all sixteen even u, the j' term is at 120, and the true value is 98. The depth comes from cancellation among the shallow even-u terms, not from domination. D6 records the j' term as minimal in 0 of 7 cells.  [AMENDED 2026-09-18, commit f7308741] The clause \"(D) itself still stands\" is now FALSE: (D) is REFUTED (M.descent_inequality_D, killed by 78860eca) -- violated by 12 at h = 128 and by exactly h/4 at h = 256, 512, 1024 on the antipodal wall tower. This step's own evidence contained the seed of that refutation: it had already established that the j' term is not the minimum and that the depth comes from cancellation among the shallow even-u terms. Pushed one step further -- the cancelling levels have EVEN multiplicity and their residue cancels the unique j' term as well -- that same observation kills the inequality, not just the derivation. See K.padic.the_record_is_set_by_cancellation_not_domination. Note also that this field says 33 868 while THE_OCTAVE_CHAIN.md:2329 and :2938 say 33 668; the discrepancy is flagged, not resolved.",
   "via": [
    "C.ultrametric",
    "C.ultrametric_energy"

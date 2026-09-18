@@ -4870,3 +4870,72 @@ not the parity test.
 radius; `δ^*` is untouched and nothing here bears on `(D)`.
 
 `STATE.json` → `mode: incremental`, watermark `dafe5d9d`.
+
+---
+
+## Batch 78 — targeted increment, 2026-09-18: the antipodal tower
+
+**Not a backfill.** `dafe5d9d..HEAD` is **97 commits**, well past the ~50 the rule allows forward,
+so this is *not* a walk of the gap and **the watermark does not move**. What was banked is a
+targeted increment over the **top six commits only** — `f7308741`, `78860eca`, `3ea32635`,
+`ad2bbb1c`, `6e94f354`, `d2cd5b09` — read **newest first**, in the session that produced them. The
+91 commits from `d2cd5b09` down to `dafe5d9d` remain **unwalked**; batch 79 should start there and
+go backwards.
+
+The instruction was *"skip refutations, keep the corpus helpful and lean"*, so the three refutations
+in those commits were **not** given nodes of their own. Two existing nodes had to change standing
+anyway, because leaving them LIVE would have contradicted what was banked — that is maintenance, not
+new refutation content, and the schema makes it structural: nothing REFUTED may be cited as support.
+
+**Six nodes, two closures.**
+
+`M.antipodal_tower_depth_law` — `v(e_{h/2−1}(T_h)) = min(h(k−1)/2, 13h/4 − 12)` on the explicit
+family `V_h = [0,h)∖\{0,h/2\}`, `F_h = \{h/8, 3h/8\} ∪ \{v` odd `: h/2 ≤ v < h\}`, middle layer.
+Exact at **nine** conductors `h = 8 … 2048`; `h = 2048` was predicted from the residual branch and
+then computed. The residual branch is `2M(h/2) + 3h/4`, so it sits exactly `3h/4 − 6` above
+`M.exact_growth_law_depth_saturates`'s ground — the new node attaches to the banked one rather than
+restating it.
+
+`K.padic.the_antipodal_tower_is_the_deepest_known_family` — deeper than every banked greedy climb by
+`18.5–29.3 %` at `h = 128 … 1024`, and the only `v ≥ 3h` values known outside §106(d). Its `precise`
+field carries the limitation **against** the claim: the exhaustive global maximum at `h = 16` is `30`
+on a non-wall set against the tower's `24`, and §106(d)'s own sample reaches `406` against `384`. So
+it replaces the climbs as a *lower bound*, not as a maximum.
+
+`M.record_is_carried_by_one_ramification_half` — `v(e_j(T)) = 2v_h(β)` with `v_h(β) = 13h/8 − 6` and
+`v_h(α) = 15h/8 − 5`; `β` binds at every conductor and `α` never decides. This is the useful half of
+the round: the whole depth question on this family collapses to **one closed form one conductor
+down**.
+
+`K.padic.the_record_is_set_by_cancellation_not_domination` — **the row that matters.** `β`'s term
+levels are dyadic (`190^{32}, 252^{16}, 258^{8}, 266^{4}, 282^{2}, 378^{1}` at `h = 256`), halving to
+a unique top which is exactly the descent inequality's own index `r = h/4`. Every level below has
+even multiplicity and cancels; the residue then cancels the top term as well, and `v_h(β)` is **not a
+term level at all** — it sits exactly `h/8` above the top. So the valuation is produced by a cascade,
+and **every domination or leading-term argument is excluded before it is tried**. That is a
+constraint on the shape of any future proof, which is why it is banked as a claim and not as a note.
+
+`M.runner_up_descent_inequality` `(D′)` — `v ≤ 2v_h(e_{j'}(A)) + 3h/4`, CONJ. The constant is the
+*second* smallest value of the odd factor's proved profile, where the old inequality used the
+smallest. Holds on the whole tower, equality on the residual branch, no violation in 120 random
+sections at the conductors where the old one was verified. Its `holds_when` states plainly that the
+constant is **not** explained by a single term — the runner-up term itself cancels — so the node
+cannot be misread as a mechanism.
+
+`Q.cascade_residue_lands_one_eighth_above` — the one thing owed. Every other ingredient is a closed
+form, so the open obligation is the residue of one cancelling ladder, not a statement about safety in
+general.
+
+**Two closures, both forced by the above.** `M.descent_inequality_D` → REFUTED (`78860eca`):
+violated by `12` at `h = 128` and by exactly `h/4` at `h = 256, 512, 1024`. `D4` verified it on
+`33 668` sections *including* "200 sections at `h = 128` … across `a = 2,…,6`" — this witness is
+`h = 128, a = 6`, and 200 out of `2^{126}` missed it. `K.padic.the_descent_inequality_has_no_mechanism`
+→ REFUTED as superseded: **the reason it had no mechanism is that it is false.** Neither had anything
+resting on it.
+
+*Method note.* The harness behind all six reproduces three banked quantities — the odd factor's
+valuation profile, the ground-state law, and the refuted inequality's own term-valuation step —
+**before** being used for anything new. That is why a refutation of a node with `33 668` confirming
+sections was allowed to stand on one family.
+
+`STATE.json` → `mode: incremental`, watermark **unchanged** at `dafe5d9d`; `batch: 78`.
