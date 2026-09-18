@@ -705,6 +705,21 @@ of a line are a *bounded number* of coset families plus bounded clusters — on 
 `6.84` in units of the top class: **the number of top-dimensional classes through one line is what the margin prices**, and the mirror enters as a class of its own (the "reflection family at layer 2"), with its discount exactly `2` (§14, second isomorphism theorem). (iii) The charged law (§23) is sharp here in the wrong direction by `0.04` bits,
 so no soft bound will do: the proof at the rung has to *count classes on a line*, i.e. bound how many maximal torsion cosets of top dimension a single `X_ℓ` can contain. That is a finite, structural question — of the kind §13 answers at `(3,2)` — and not an asymptotic one.
 
+## 26. The pencil statement for petals of size `3` and `4`, measured `[T]`
+
+`experiments/ns1006ab_pencils.py` and `ns1006ae_pencils_corefree.py` (31-bit split prime; pencils `⟨L_{R_0}, L_{R_1}⟩` of monic degree-`r` locators, all bases containing the vertex `0`). Without a filter the large pencils are the trivial ones: a common core of `r−1` points (`n−r+1` members), a common core of `r−2` points times the
+pencil of diameters or a parallel class (`n/2−1`, `n/2−2`). **After removing pencils whose members share a point:**
+
+| `n, r` | core-free pencils with `≥ 3` members | sizes |
+|---|---|---|
+| `16, 3` | `36` | all of size **`3`** |
+| `32, 3` | `540` | all of size **`3`** |
+| `16, 4` | `24` unsymmetric, `20` made of antipodal pairs | **`3`**; the pair-type ones `3` or `4` (`= n/4`: the pencil of diameters of the folded polygon, i.e. the period) |
+
+So the pencil statement holds in these ranges with the same constant as for chords: **a core-free pencil of cubics or quartics has at most three members that split over the polygon, unless it is a pencil in `X^2`** (every member a union of antipodal pairs), whose size is the period's. No mirror pencil exists for odd `r` without a fixed
+point on the axis (that is a core). The number of three-member pencils grows fast (`36 → 540`, roughly `n^4`), exactly as the orthocentres do: many rigid configurations, none of which is a family. Example: `\{0,1,8\}, \{2,9,10\}, \{3,5,7\}` at `n = 16`. `[D]` With §19 this is the measured form of the missing step — along a
+syzygy direction of two basis sets the splitting members are `≤ 3` — for petals up to size `4`.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
