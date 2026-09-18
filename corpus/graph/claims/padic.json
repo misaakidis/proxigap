@@ -1065,6 +1065,45 @@
   "status": "PROVED",
   "verified_how": "Pell gives every 4-set the valuation profile (0,3,2,3,0) and every 3-set unit records, proved; the lowest-weight layer carries the invariant for every section at h = 64, 128, 256; the one-step recursion proved and checked. Harness experiments/ns1003ba_decimation.py. Scope recorded: the component certificate covers three-point and mu_4-coset folds but NOT the rigid or c &lt; h/4 four-point folds."
  },
+ "K.padic.the_parity_engine_cannot_fire_at_the_self_dual_layer": {
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "evidence": [
+   {
+    "harness": "experiments/ns1003ec_bipartition.py (PASS O1-O6, 14 s) and experiments/ns1003ee_derivative.py (PASS E1-E4, 6 s)",
+    "null": "that the even-odd split is merely an unlucky choice and some other split among the 2^|V| makes the minimiser count odd",
+    "scale": "a scan of the bipartition design space at the self-dual layer, plus an independent decomposition (one-point deletions) used as a control",
+    "verdict": "the null is FALSE and the failure is structural: complementation permutes the terms under EVERY split, its unique fixed index is never minimal, so the count is always even. The derivative decomposition, which is not a bipartition at all, reproduces the same even count -- so the obstruction is not an artefact of splitting.",
+    "what": "whether any bipartition of the index set makes the parity engine fire at the self-dual layer"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Closes a design space rather than an instance: no choice of bipartition rescues the parity engine at the layer where the problem actually lives, so the next digit is the only move, and that is what the generalised cancellation rule then supplies. It is the same phenomenon that later appears one level up, where the dyadic term levels of the binding half all cancel.",
+  "precise": "The obvious repair is to change the split: the even-odd bipartition is one of 2^|V|, the complementation fixed point moves with it, so one might hope to find a split whose fixed term IS minimal and make the engine fire. That design space was scanned and it fails STRUCTURALLY, not by exhaustion of luck. The independent check is the Euler or derivative decomposition, j e_j(T) = sum_s s e_{j-1}(T minus s) with each s a unit: a different decomposition entirely, and it carries the same even minimiser count.",
+  "provenance": [
+   {
+    "commit": "38fa6bde",
+    "date": "2026-09-15",
+    "file": "notes/ROUTE_A_BIPARTITION_OBSTRUCTION_20260915.md"
+   },
+   {
+    "commit": "bea42615",
+    "date": "2026-09-15",
+    "file": "notes/ROUTE_A_BIPARTITION_OBSTRUCTION_20260915.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "At the self-dual layer the minimiser count among the terms is even for EVERY bipartition, not just the even-odd one, because complementation permutes the terms whatever the split and its unique fixed index is never minimal. The parity dichotomy therefore returns only \"deeper than the minimum\", and the one-point-deletion decomposition has the same even count.",
+  "states": "M.cascade_ceiling",
+  "status": "PROVED",
+  "verified_how": "The bipartition scan and the derivative control are separate harnesses, both passing, and the second is an independent decomposition rather than a re-run of the first. The structural reason -- complementation acts for every split, with a unique never-minimal fixed index -- is argued, not merely observed."
+ },
  "K.padic.the_proof_object_is_a_digit_and_an_authentication_path": {
   "concepts": [
    "C.merkle_readout",

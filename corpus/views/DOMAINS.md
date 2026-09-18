@@ -25,7 +25,7 @@ NP membership, decidability, genericity-vs-hardness.
 
 Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric the program actually lives in.
 
-- 109 claim(s)
+- 112 claim(s)
 
 ## `D.dynamics` — dynamical systems / arithmetic chaos
 
@@ -43,13 +43,13 @@ Sperner layers, antichains, orbit structure on the cell lattice.
 
 ideal lattices, Ring-SIS, SWIFFT, short-vector questions.
 
-- 46 claim(s)
+- 47 claim(s)
 
 ## `D.padic` — p-adic / ultrametric analysis
 
 q-adic valuation, the ultrametric, digit expansions, the tree.
 
-- 99 claim(s)
+- 101 claim(s)
 
 ## `D.physics` — statistical physics
 

@@ -514,7 +514,8 @@
    "G.smooth"
   ],
   "object": "O.safety",
-  "payoff": "The EARLIEST statement of the campaign's central diagnosis, on 2026-09-07: the obstruction is that the residue field is F_2, and it is stated here as the precise reason a classical theorem does not transfer. Sections 97, 125 and the newcomer document reach it again over the following three days.",
+  "payoff": "Names what the open condition IS, in two independent classical vocabularies, and says exactly why the classical proof does not transfer: the obstruction is the residue field, not the group. That diagnosis is the durable part and is cited across the campaign. What it does NOT supply is a route -- the clause that would have given one is refuted, see precise.",
+  "precise": "[X] CORRECTED 2026-09-18 (batch 86), on commit 5541434e / notes/UP_LOCUS_REFUTED_20260915.md. As first written this row carried a THIRD clause -- that the uncertainty principle, false for combs at 2-power order, is RESTORED ON THE FOLD-INJECTIVE LOCUS, with 'fold-injectivity exactly the hypothesis that replaces primality'. THAT CLAUSE IS REFUTED and is removed from the statement. Fold-injectivity excludes full combs, since every subgroup of order at least 2 contains the antipodal element, but it does NOT exclude HALF-COMBS: {0,2,4,6} in Z/16 is the half-comb of 2Z/16, is fold-injective, and violates the bound by 3. Exhaustive over every fold-injective subset at n = 8 (80 sets, minimum 8 against n+1 = 9) and n = 16 (6560 sets, minimum 14 against 17), in exact integer arithmetic. There is no threshold in the size either: at n = 16 the bound fails at k = 2 and k = 4 while holding at k = 1,3,5,6,7,8. What IS true and sharper: restricted to fold-injective HALF-SYSTEMS the additive form holds with EQUALITY, minimum exactly n+1, so the principle is saturated there rather than merely satisfied. The row's status is downgraded from PROVED to DERIV accordingly: the two surviving clauses are identifications, argued and valuable, not theorems. The practical consequence is that the route this row would have opened -- Tao's argument closing the safety condition in three lines -- is CLOSED.",
   "provenance": [
    {
     "commit": "4259fa62",
@@ -524,9 +525,9 @@
   ],
   "read_depth": "COMMIT",
   "standing": "LIVE",
-  "statement": "The safety condition IS Chebotarev at prime-power order. Chebotarev is Tao's additive uncertainty principle, false for combs at 2-power order and restored on the fold-injective locus; and Frenkel's p-adic proof is this campaign's own ladder verbatim, failing at 2-power order precisely because the residue field is F_2.",
+  "statement": "The safety condition IS Chebotarev at prime-power order, and Chebotarev's minor theorem IS Tao's additive uncertainty principle. Frenkel's p-adic proof is this campaign's own ladder verbatim, failing at 2-power order precisely because the residue field is F_2. The identification is the content; it supplies no proof.",
   "states": "M.parseval_is_the_ramified_residue",
-  "status": "PROVED",
+  "status": "DERIV",
   "verified_how": "Exhaustive at n = 8 and 16 for the failure on combs and the restoration on the fold-injective locus. The identification of Frenkel's p-adic argument with the campaign's ladder is line by line."
  },
  "K.combinatorics.safety_is_equal_sums_outnumbering_antipodal_sums": {

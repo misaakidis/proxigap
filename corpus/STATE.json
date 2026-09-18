@@ -40,7 +40,7 @@
   "started_from_head": "a1d49811",
   "target": "6437fbe5"
  },
- "batch": 80,
+ "batch": 86,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
@@ -75,9 +75,9 @@
   }
  ],
  "incremental": {
-  "_comment": "ACTIVE.  Batches 78-80 walked the top of the gap BACKWARDS from HEAD.  80 took 97997c0e down to bb55aafa, ending on the COMMIT CEILING with no notes opened, so every new node is read_depth COMMIT.  The backwards order paid twice, both times against batch 78: 97a1a507 and bb55aafa were ATTESTED onto the tower claim rather than minted, and bb55aafa 644 at k = 8 is superseded as an estimate by 820 while its CONCLUSION stands.  THE WATERMARK HAS NOT MOVED: 41 commits remain between dafe5d9d and bb55aafa~1.  Batch 81 starts at bb55aafa~1 and goes backwards.  Deferred candidates and one standing warning about (DEPTH2) are at the end of LOG.md batch 80.",
+  "_comment": "ACTIVE.  GAP CLOSED by batches 83-86 (2026-09-18), walked BACKWARDS from HEAD.  The watermark moves from dafe5d9d to 7f575a03, the head batch 86 started from; commits above it are corpus batches 83-86 themselves.  TWO CORRECTIONS ARE RECORDED IN LOG.md.  (1) My batches were first numbered 78-80, colliding with the real 78-82 of 2026-09-12, because this batch field read 77 and was STALE.  Take the next batch number from the LAST '## Batch' heading in corpus/LOG.md, NOT from this field.  (2) Counting the gap as git log watermark..HEAD OVERCOUNTS badly on this branchy history: the watermark does not dominate older commits that arrived through merges and were already covered by gap backfill 3, whose head 6437fbe5 sits inside that range.  The true unprocessed set was 17 commits, not 41.",
   "backfill_threshold_commits": 50,
-  "cursor": "bb55aafa",
+  "cursor": "5a7e3374",
   "watermark": "a1d49811",
   "watermark_date": "2026-09-11"
  },
@@ -92,10 +92,10 @@
  "phase": "3-gate-0-repair",
  "saturation": {
   "consecutive_dry_batches": 0,
-  "new_claims_last_batch": 2,
-  "note": "batch 80: 2 claims, 1 question, 1 literature, 1 question closed, 2 attestations over 25 commits; commit ceiling, 0 notes opened.  Two of the 25 confronted directly against batch 78 and were attested rather than minted -- the backwards order working as designed."
+  "new_claims_last_batch": 3,
+  "note": "batch 86: 3 claims and one PROVED->DERIV correction over 17 commits; ended on the work, not the ceiling.  The correction is the batch: a LIVE PROVED row carrying a refuted clause, found by reading the refutation before the row it corrects."
  },
- "watermark": "dafe5d9d",
+ "watermark": "7f575a03",
  "workflow": {
   "before_writing_about_a_subject": "dossier(<id>)  /  python3 corpus/build.py --dossier <id>",
   "pin_the_anchor": "python3 corpus/batch.py anchor <sha> <file> <text>",

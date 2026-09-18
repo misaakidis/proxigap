@@ -839,6 +839,40 @@
   "status": "PROVED",
   "verified_how": "Equivalence on all (d,j) at h = 8, 16, 32; factorisation exact on 71 corner triples, in experiments/ns1003cm_tower.py. Reading: deg P_sub = 2^b - 2 while the rigid grid has spacing 2^b, so the layer j+1 = 2^b m falls in the gap, which is why the corner is deep."
  },
+ "K.cyclotomic.the_energy_gate_closes_every_layer_but_one": {
+  "domains": [
+   "D.cyclotomic",
+   "D.lattice"
+  ],
+  "evidence": [
+   {
+    "harness": "the harness of commit eab86a07",
+    "null": "that the archimedean trace form adds nothing the valuation gate does not already give",
+    "scale": "exhaustive at n = 8, 16 and 32 over every fold-injective set and every layer",
+    "verdict": "the null is FALSE and decisively so: the energy gate fires on 58240 layers at n = 32, |T| = 4 where the valuation gate fires on NONE, and it closes all 32768 layers at n = 32, |T| = 5 that the valuation gate left open. Combined with the binomial-parity gate, the only residue at n = 8, 16, 32 is |T| even at J = |T|/2.",
+    "what": "which layers of which fold-injective sets are closed by the energy gate, the binomial-parity gate, or the valuation gate"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Reduces the open condition from all layers to ONE layer, by an argument that is archimedean rather than 2-adic and therefore independent of everything the valuation route does. The residue it leaves is precisely the self-dual layer where complementation is available, which is why every later reduction starts there.",
+  "precise": "The trace form is symmetric positive definite, so nonvanishing is a coercivity statement; the form ALONE is empty, since Parseval makes the energy the sum of squared coefficients and the constant is just the lattice minimum. What is not empty is the form applied to the peel identity e_J(T) = e_J(T') + zeta^s e_{J-1}(T'): Cauchy-Schwarz gives the norm of e_J(T) at least the absolute difference of the two norms, so vanishing forces equality of two integers. The residue is exactly |T| even at J = |T|/2, the self-dual layer; |T| = 2 is the base case and is fold-injectivity itself.",
+  "provenance": [
+   {
+    "commit": "eab86a07",
+    "date": "2026-09-15",
+    "file": "notes/GALERKIN_ENERGY_GATE_20260915.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Cauchy-Schwarz on the peel identity forces the two adjacent records of the peeled set to have EQUAL integer energies whenever the record vanishes. That archimedean gate is independent of the valuation gate and strictly stronger wherever they differ, and together with the binomial-parity gate it closes every layer of every fold-injective set except the central layer of an even-sized one.",
+  "states": "M.vanishing_equivalence_chain",
+  "status": "PROVED",
+  "verified_how": "Exhaustive at n = 8, 16 and 32 over every fold-injective set and every layer; the earlier census it supersedes was amended in place rather than rewritten, so both readings remain visible in the note."
+ },
  "K.cyclotomic.the_energy_identity_predates_its_fold_reading": {
   "concepts": [
    "C.fold"
@@ -984,6 +1018,45 @@
   "states": "M.spectral_gap_theorem_on_a_cyclic_2group",
   "status": "PROVED",
   "verified_how": "Proved and sharp; exhaustive at n = 16 over five fields and sampled at n = 32; harness experiments/ns1003aj_frobenius_shells.py. The finite field loses exactly e(p) - 1 levels of the fold tower."
+ },
+ "K.cyclotomic.the_peel_moves_the_problem_onto_reflection_symmetry": {
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "evidence": [
+   {
+    "harness": "the harnesses of commits 1b0a09e9 and d0343ccc",
+    "null": "that self-conjugacy and reflectivity are unrelated, or that fold-injectivity is incidental to the equivalence",
+    "scale": "exhaustive at n = 8, 16 and at n = 32 for small sets; at n = 64 over every fold-injective T' containing 0 of size 3 (1860 sets) and size 5 (503440 sets), plus 400000 random 7-sets",
+    "verdict": "the two loci coincide exactly -- 90 / 2100 / 225 sets at n = 64 -- matching the closed count in all rows. Dropping fold-injectivity the implication fails hugely (1824 against 320 at n = 16) and every counterexample is non-fold-injective, so the hypothesis is exactly what forces it. Both nulls FALSE.",
+    "what": "whether the conjugation-stable locus coincides with the reflective sets, and whether fold-injectivity is what forces it"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Explains a whole class of failures rather than reporting them: it proves that the 2-adic and archimedean invariants are BLIND at the surviving layer, so the stalling of those attacks was structural rather than a lack of ingenuity. And it moves the question onto reflection symmetry, a finite checkable condition, which is where the later reductions live.",
+  "precise": "The peel is e_J(T) = e_J(T') + zeta^s e_{J-1}(T'). The ultrametric closes any layer where the two valuations differ, and the palindrome forces equality at exactly ONE adjacent pair, the central pair of an odd-sized T'. There duality makes the two records conjugate up to a unit. Kronecker then gives a dichotomy: the ratio is integral iff it is a root of unity iff the ideal is stable under complex conjugation, and that locus is set-wise exactly the REFLECTIVE sets, with count 2h C((h-2)/2, j) 2^j matching in all nine rows. FOLD-INJECTIVITY IS WHAT MAKES THIS WORK: drop it and the implication fails hugely, 1824 self-conjugate against 320 reflective at n = 16, with every counterexample non-fold-injective, while the converse never fails. NOTE the target of this reduction later moved: the strong form (RSC) is REFUTED at size 9 (commit 5130410d), and the weaker statement the chain actually carries survives.",
+  "provenance": [
+   {
+    "commit": "1b0a09e9",
+    "date": "2026-09-15",
+    "file": "notes/INDUCTION_REFLECTION_20260915.md"
+   },
+   {
+    "commit": "d0343ccc",
+    "date": "2026-09-15",
+    "file": "notes/INDUCTION_REFLECTION_20260915.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Peeling a point makes vanishing mean the two adjacent records of the peeled set are associates, and the palindrome forces equal valuation and equal absolute value at every place. So the ratio is a unit at 2 and at infinity, which is why every 2-adic attack stalls: the invariants those tools compute cannot separate the two records at all.",
+  "states": "M.vanishing_equivalence_chain",
+  "status": "PROVED",
+  "verified_how": "Exhaustive at the stated sizes with the closed count asserted row by row. Recorded on the commit itself: the first run reported a reflective set that was not self-conjugate, which the section 5.1 proof forbids; the cause was a sign error in a bitmask prefilter, and THE PROOF CAUGHT THE BUG. Kept as a retraction with the corrected table rather than rewritten."
  },
  "K.cyclotomic.the_qi_trace_form_of_the_dropout_is_dead": {
   "concepts": [

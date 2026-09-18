@@ -4721,7 +4721,7 @@ carries the same fence. Neither claim is removed and neither is overstated any m
 **The mechanism, and it is the third sighting.** The fold is **`ℤ`-linear**, and a linear map cannot
 authenticate its own inputs — linearity is exactly what makes the compensating pair invisible and
 exactly what makes the fold exact and section-free. So the trilemma appears a third time, now at the
-path: `g = 1` (batch 78) says there is no randomness inside the 2-adic structure; the counting bound
+path: `g = 1` (batch 83) says there is no randomness inside the 2-adic structure; the counting bound
 says there is no short information-theoretic coin-free commitment; the compensating pair says the
 path cannot pin its own sibling. `K.crystalline.total_ramification_removes_the_sampling_space` now
 carries **two attestations**, the second from this harness, and they are genuinely independent —
@@ -4873,13 +4873,13 @@ radius; `δ^*` is untouched and nothing here bears on `(D)`.
 
 ---
 
-## Batch 78 — targeted increment, 2026-09-18: the antipodal tower
+## Batch 83 — targeted increment, 2026-09-18: the antipodal tower
 
 **Not a backfill.** `dafe5d9d..HEAD` is **97 commits**, well past the ~50 the rule allows forward,
 so this is *not* a walk of the gap and **the watermark does not move**. What was banked is a
 targeted increment over the **top six commits only** — `f7308741`, `78860eca`, `3ea32635`,
 `ad2bbb1c`, `6e94f354`, `d2cd5b09` — read **newest first**, in the session that produced them. The
-91 commits from `d2cd5b09` down to `dafe5d9d` remain **unwalked**; batch 79 should start there and
+91 commits from `d2cd5b09` down to `dafe5d9d` remain **unwalked**; batch 84 should start there and
 go backwards.
 
 The instruction was *"skip refutations, keep the corpus helpful and lean"*, so the three refutations
@@ -4938,11 +4938,11 @@ valuation profile, the ground-state law, and the refuted inequality's own term-v
 **before** being used for anything new. That is why a refutation of a node with `33 668` confirming
 sections was allowed to stand on one family.
 
-`STATE.json` → `mode: incremental`, watermark **unchanged** at `dafe5d9d`; `batch: 78`.
+`STATE.json` → `mode: incremental`, watermark **unchanged** at `dafe5d9d`; `batch: 83`.
 
 ---
 
-## Batch 79 — 2026-09-18: the 25 commits below `d2cd5b09`, walked backwards
+## Batch 84 — 2026-09-18: the 25 commits below `d2cd5b09`, walked backwards
 
 **Bound that ended the batch: the 25-commit ceiling.** `8e7277f4` down to `2ab8996a`, all dated
 2026-09-17, all substantive (each adds a note plus a harness) — 24 substantive notes in the window
@@ -5004,11 +5004,11 @@ FGKM `v_K = 2v_{K+}` conversion, the periodic-corner proof and the Jordan-type c
 and all still unbanked.
 
 `STATE.json` → `mode: incremental`, watermark **unchanged** at `dafe5d9d`; cursor `2ab8996a`;
-**66 commits remain** in the gap. Batch 80 starts at `2ab8996a~1` and goes backwards.
+**66 commits remain** in the gap. Batch 85 starts at `2ab8996a~1` and goes backwards.
 
 ---
 
-## Batch 80 — 2026-09-18: the 25 commits below `2ab8996a`, walked backwards
+## Batch 85 — 2026-09-18: the 25 commits below `2ab8996a`, walked backwards
 
 **Bound: the 25-commit ceiling**, `97997c0e` down to `bb55aafa`. Notes opened: none — the commit
 messages carried it, so every new node is `read_depth: COMMIT`. The backwards order paid twice, and
@@ -5017,7 +5017,7 @@ both times against material *this corpus banked two batches ago*.
 **The two confrontations, which are the batch's real content.**
 
 `97a1a507` and `bb55aafa` both bear directly on `K.padic.the_antipodal_tower_is_the_deepest_known_family`
-(batch 78). Gate 4's verdict was **attest, do not mint** — both are implied by the existing claim, so
+(batch 83). Gate 4's verdict was **attest, do not mint** — both are implied by the existing claim, so
 they became provenance tuples on it and their numbers went into its `precise` field:
 
 - `97a1a507` is the *source* of the `h = 16` global maximum `30` that the tower claim already cites
@@ -5069,4 +5069,88 @@ neither side keeps the graph consistent — but a later batch that banks the swe
 closure with it, and this line is the warning.
 
 `STATE.json` → `mode: incremental`, watermark **unchanged** at `dafe5d9d`; cursor `bb55aafa`;
-**41 commits remain**. Batch 81 starts at `bb55aafa~1` and goes backwards.
+**41 commits remain**. Batch 86 starts at `bb55aafa~1` and goes backwards.
+
+---
+
+## `[X]` Batch-numbering correction, 2026-09-18
+
+The three batches I wrote today were first numbered **78, 79, 80**. Those numbers were **already
+taken** — LOG.md has batches 78–82 from 2026-09-12 (`7d1f1459`, `7e32b0ac`, `a23a498f`, `62e8fa53`
+and their merges). I trusted `STATE.json`'s `batch` field, which read **77** and was **stale**: it
+was never advanced when batches 78–82 were written. The headings above are renumbered to **83, 84,
+85**, and `STATE.json` now reads 85.
+
+Recorded rather than silently fixed, because the cause is reusable: **`STATE.json`'s `batch` counter
+and the LOG headings can drift, and the LOG is the authority.** A resuming context should take the
+next batch number from `grep "^## Batch" corpus/LOG.md | tail -1`, not from `STATE.json`.
+
+A second measurement error goes with it. I reported "97 commits in the gap", then 66, then 41, from
+`git log <watermark>..HEAD`. That range is **not** the unprocessed set: this history is branchy, and
+`dafe5d9d` does not dominate the older commits, which arrived through merges and were already
+covered by gap backfill 3 (whose head `6437fbe5` sits inside the range). The genuinely unprocessed
+mathematics above the watermark is **17 commits**, `7dce5385` down to `5a7e3374`, plus merge and
+corpus-batch commits carrying no mathematics. Batch 86 takes exactly those and closes the gap.
+
+---
+
+## Batch 86 — 2026-09-18: the gap closes
+
+**Bound: the work, not the ceiling.** 17 commits, `7dce5385` down to `5a7e3374` — the genuinely
+unprocessed mathematics above the watermark, once the merge commits, the corpus-batch commits and
+the range already covered by gap backfill 3 are excluded (see the numbering correction above). Notes
+opened: none; every new node is `read_depth: COMMIT`.
+
+**The row that mattered.** `5541434e` refutes a clause of
+`K.combinatorics.safety_is_chebotarev_at_prime_power_order`, which was sitting **LIVE at status
+PROVED** — the corpus's worst failure mode, a confident wrong row. Corrected rather than closed,
+because two of its three clauses are the valuable part:
+
+- the identification of the safety condition with Chebotarev at prime-power order, and of
+  Chebotarev with Tao's additive uncertainty principle — **stands**;
+- Frenkel's `p`-adic proof being this campaign's ladder, failing because the residue field is `𝔽_2`
+  — **stands**, and is the diagnosis cited across the campaign;
+- *"restored on the fold-injective locus, fold-injectivity exactly the hypothesis that replaces
+  primality"* — **refuted**. Fold-injectivity excludes full combs but **not half-combs**:
+  `{0,2,4,6} ⊂ ℤ/16` is the half-comb of `2ℤ/16`, is fold-injective, and violates the bound by 3.
+  Exhaustive at `n = 8` and `n = 16`, and there is no threshold in the size.
+
+The clause is removed from the statement, the refutation and its exhaustive scope go into `precise`,
+and **status drops `PROVED → DERIV`**: the survivors are identifications, argued and valuable, not
+theorems. What that costs is real — the route this row would have opened, Tao's argument closing the
+condition in three lines, is closed. What is gained is that the row no longer claims a proof it does
+not have. Also recorded there: restricted to fold-injective **half-systems** the additive form holds
+with **equality**, so the principle is saturated rather than merely satisfied.
+
+**Three nodes.**
+
+`K.cyclotomic.the_energy_gate_closes_every_layer_but_one` `[PROVED]` — Cauchy–Schwarz on the peel
+identity forces two integer energies to be equal. Archimedean, independent of the valuation gate,
+and strictly stronger where they differ: 58 240 layers at `n = 32, |T| = 4` where the valuation gate
+fires on none, and all 32 768 open layers at `|T| = 5`. With the binomial-parity gate it leaves
+exactly one residue, `|T|` even at `J = |T|/2`. That is why every later reduction starts there.
+
+`K.cyclotomic.the_peel_moves_the_problem_onto_reflection_symmetry` `[PROVED]` — at the surviving
+layer the two records are conjugate up to a unit, so the ratio is a unit at 2 *and* at infinity.
+**It proves that the 2-adic and archimedean invariants are blind there**, which is why that week's
+attacks stalled — structurally, not for want of ingenuity. Its `verified_how` keeps the episode where
+a bitmask sign error produced an impossible witness and **the proof caught the bug**. Its `precise`
+carries forward that the strong target `(RSC)` was later refuted at size 9, since I read that
+refutation two batches ago and would otherwise be banking a dead target.
+
+`K.padic.the_parity_engine_cannot_fire_at_the_self_dual_layer` `[PROVED]` — closes a design space:
+complementation acts under **every** bipartition, its unique fixed index is never minimal, so the
+minimiser count is always even. The control is a different decomposition entirely — one-point
+deletions — and it shows the same count, so the obstruction is not an artefact of splitting. This is
+the same phenomenon batch 83 found one level up, where the dyadic term levels of the binding half all
+cancel.
+
+**Deferred.** `(ZOS)` (`7dce5385`, `90fb5cd9`) — its depth half is refuted by `a150d92b`, which I
+read in batch 85; banking the conjecture without the closure would repeat exactly the `(DEPTH2)`
+hazard flagged there, and banking both is more than this stretch's instruction allows. The Coleman
+route, the generalised cancellation rule, and the three-statements correction on collision resistance
+are real and unbanked.
+
+**GAP CLOSED.** Everything above `dafe5d9d` is now processed: batches 83–86 covered the mathematics,
+and the remainder are merge commits and corpus batches carrying none. `STATE.json` → watermark
+**`7f575a03`**, the head this batch started from; `batch: 86`.
