@@ -357,6 +357,34 @@ weighted by level, never outnumber the pairs that meet at that level.** It would
 explicit bound `v(e_j) ≤ Ω(T)`, hence binding of a Crystalline record in `⌈Ω/h⌉ + 1` digits, and nothing
 about general lines or the named prime.
 
+## 3²⁰⁴⁷⁄₂₀₄₈. Limits, potentials and an integral: the law holds on average over the added point `[P]`
+
+**The slack is a stored energy `[P]`.** With `σ(T) := Ω(T) − D(T)` and the dangerous points `x^*_j = −e_j(T')/e_{j−1}(T')`,
+§3⁵¹¹⁄₅₁₂ reads `σ(T'∪x) = σ(T') + U^-(x) − U^*(x)`, where `U^*(x) = Σ_jv(x − x^*_j)` and `U^-(x) = Σ_tv(x + x_t)` are the potentials of
+the `n−1` dangerous points and of the `n−1` antipodes. `v\big(∏_j(x−x^*_j)/∏_t(x+x_t)\big)` is a harmonic function on the `2`-adic tree with
+sources at the dangerous points and sinks at the antipodes, and (TD) is `σ ≥ 0`: *the budget never goes
+negative.* Pointwise `U^* ≤ U^-` is false (L3: at `T' = \{0,1,2\}`, `x = ζ^3`, `U^* − U^- = 4 = σ(T')`, the whole budget spent at once).
+
+**Theorem 7 (the averaged increment).** *For every `T'` with nonzero records and every truncation `s ≥ 1`,*
+> `Σ_{x∈μ_{2h}}Σ_j\min\big(v(x − x^*_j), s\big) ≤ Σ_{x∈μ_{2h}}Σ_t\min\big(v(x + x_t), s\big)`.
+
+*Proof.* For any `y` and `r ≥ 1` let `N_r(y) = \#\{x ∈ μ_{2h} : v(x−y) ≥ r\}`. If the ball is non-empty pick `x_0` in it; by the
+ultrametric inequality `v(x−y) ≥ r ⟺ v(x−x_0) ≥ r`, so `N_r(y) = N_r(x_0) = N_r(1)`; otherwise `N_r(y) = 0`. Hence
+`Σ_x\min(v(x−y),s) ≤ Σ_{r≤s}N_r(1)`, with equality iff `y` is `s`-close to a root of unity — and every antipode **is** one.
+There are `n−1` points on each side. ∎  `0` violations in `2 100` cases at `h = 8, 16` (scratch `avg7.py`), equality in `319`.
+
+*A root of unity is the point of the `2`-adic disc that is closest, on average, to the circle.* So the
+antipodes maximise the averaged potential among all configurations of `n−1` points, and the dangerous
+points can match them only by lying on the grid at every scale. This is the "integral over the window"
+form of the law: on average over where the new point lands, depth grows no faster than energy; the
+content of (TD) is that the fluctuation around that average never exceeds the stored slack.
+
+**The two ends of every window, for reference.** Window `=` whole circle: recovery is unique, the problem
+is trivial, all difficulty is truncation. Resolution `s ≤ n/3`: (TD_s) is pigeonhole (Theorem 4). `s ≤ h`:
+characteristic 2, sign-free, digits local to class sizes. `s ≤ 2h`: closed under all subsets, mod 4.
+`s → ∞`: pair-freeness is needed and the statement is `(K1)`. Exponents `→ ℤ_2`: `Ω = Σ1/|v_a−v_b|_2`, the Riesz energy of a
+configuration on the boundary of the tree, and (TD₂) extends by continuity.
+
 ## 4. What is and is not known
 
 - `[X]` **No induction on `|T|`.** The one-point form `D(T ∪ s) − D(T) ≤ Φ_T(s) = Ω(T∪s) − Ω(T)` is
