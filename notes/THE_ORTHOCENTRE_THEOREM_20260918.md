@@ -607,6 +607,17 @@ the top `a−1` coefficients vanish, and the numerator splits over `μ_n`.
 come from shared cores — *blocks*, to which the cell lemma of §16 applies — and the partial-fraction formula, which says that a family of rank `r` is a subset of an explicit `(r − aβ + \dim\mathrm{Syz})`-parameter family of rational functions whose members must split over the polygon — to which the slice bound of §18 applies two
 roots at a time. The missing step is to run the slice bound along a whole syzygy direction instead of one chord: *a one-parameter family `Σd_jL_{B_j}/(γ_j−γ)` splits over `μ_{2^m}` for `O(1)` values of the parameter unless it is a coset family*. For `β = 2`, petals of size `2`, that is Theorem O.
 
+## 20. Discs do kiss: the node of the tree, `ℙ^1(𝔽_2)`, and the constant `3` `[P]` / `[D]` / `[X]`
+
+`[X]` Earlier sections say that `2`-adic discs "never kiss". That is true of the naive metric (two discs are nested or disjoint) and misleading: a closed disc of radius `r` is the disjoint union of the open discs of radius `r` inside it, one per residue class, and those siblings are at mutual distance **exactly `r`** — their distance equals
+their radius. In the Berkovich picture they meet at the type-II point of the closed disc, whose tangent directions are `ℙ^1` of the residue field. Here the residue field is `𝔽_2` at every level (total ramification), so **every node of the tree has `|ℙ^1(𝔽_2)| = 1 + 2 = 3` directions: up, and two children that kiss at it.**
+Antipodal vertices are the basic kissing pair: `v(x − (−x)) = v(2)` is the radius of the smallest disc containing both, and their node is `x^2`. The tree is `3`-regular — it is the Bruhat–Tits tree of `\mathrm{PGL}_2(ℚ_2)`, which is also the dual tree of the Farey tessellation (three mutually tangent Ford circles at every Farey triangle):
+the Farey technique and the `2`-adic tree are the same combinatorial object.
+
+`[P]` **The `3` of Theorem O is this `3`.** In §18 a torsion point of high order lies on `f ∩ f(ε·)` for a sign twist `ε ∈ (ℤ/2)^2 ∖ 0`: three twists, the three points of `ℙ^1(𝔽_2)`, giving `3·2·\mathrm{Area}` ordered points — for the chord pencil, three chords. With `k` free roots the twists are `(ℤ/2)^k ∖ 0`, i.e. `|ℙ^{k−1}(𝔽_2)| = 2^k − 1 = 1+2+⋯+2^{k−1}`:
+the finite geometric sums of §15 are the numbers of half-turn twists available to `k` roots. `[T]` `experiments/ns1006ac_ultrametric_trig.py`: the disc trees of vertices, midpoints `x+y` (the Farey mediant), orthocentres and `4`-sums at `n = 32`; occupancy at octave `2^ℓ` is decided by the residues of the points mod `2^ℓ` (digit locality), e.g. the
+`4 032` scalene pair-free triangles occupy `560 = \binom{16}3` discs at level `16`, in clusters of `4` or `8`.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
