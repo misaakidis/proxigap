@@ -785,6 +785,26 @@ Since `v(x − (−x)) = v(2)`, **no phantom can tell `x` from `−x` below dept
 **`ΔD = −16 = −v(2)` for every `x`** — a flat landscape: passing from the Pascal row `1,4,6,4,1` to the row `1,5,10,10,5,1` releases one full unit of `v(2)` whatever the new point is — while `ΔΩ ∈ \{4,8,12\}`, so the slack jumps from `0` to `20`–`28`. `[D]` Depth is stored in the Pascal row of the dimension and released when the dimension
 changes; equality in (TD) is possible only on the rows `1,0,…,0,1` (§6⅞), and the next dimension always re-creates slack. The tiling picture: each dimension's circle is glued into the previous dimension's disc picture along the fold, and the certificate (the phantom) is the centre of the disc it must fall into.
 
+## 31. One point after the fold: its fibre, norm, characteristic polynomial, determinant, and what each becomes at each place `[P]`
+
+A point `x` over its site `y = x^2`. Everything the fold does is the arithmetic of the quadratic algebra `𝔽[x]/(x^2 − y)` at that site.
+
+| notion | for the point `x` over `y = x^2` | what it is in the problem |
+|---|---|---|
+| fibre | `\{x, −x\}` — two sibling leaves | an antipodal pair; the deck transformation `x ↦ −x` is the twist `g = 1 + n/2` on odd vertices (§29) |
+| characteristic polynomial of `x` on the site | `λ^2 − y`; trace `0`, determinant `−y` | the fibre's centre of gravity is the centre (`e_1 = 0`, `e_2 = −y`): a pair is invisible to odd records |
+| norm of the locator | `N(X − x) = (X−x)(X+x) = X^2 − y` | the locator of the site, one level down |
+| moment vector | `ε_x = ε'_y ⊗ (1, x)` | the site vector `(1,x)` lies on the cone `e_1^2 − y\,e_0^2 = 0`, whose two lines are the two lifts: one bit of chirality per singly occupied site |
+| multiplication by `X − x` on `𝔽[Y] ⊕ X𝔽[Y]` | the matrix `\begin{pmatrix}−x & Y\\ 1 & −x\end{pmatrix}`, determinant `−(Y − y)` | its adjugate is multiplication by `−(X + x)`: **"multiply by the adjugate" is "multiply by the locator of the antipode"** |
+| for a pair-free set `A` | `\det\begin{pmatrix}E_e & YE_o\\ E_o & E_e\end{pmatrix} = E_e^2 − YE_o^2 = (−1)^{|A|}F_{A^2}(Y)`; `\mathrm{Res}(E_e, E_o) = ±∏_{a<a'}(x_a + x_{a'}) ≠ 0` | Theorem 6's step; the Pell form `A^2 − yB^2`; coprimality of the even and odd parts is pair-freeness; its valuation is `Ω(A)` |
+| discriminant of the fibre | `4y`; `v(x − (−x)) = v(2)` | the only ramified prime; depth cannot tell `x` from `−x` below `v(2)` (§30) |
+| cost in the window | an unpaired point costs half a rung; a pair costs nothing and halves with the window | the charge `a = M\hat a + Σ2^iα_i` (§23) |
+| horizon | the point contributes `a + n/2` to `H(T)`; a pair contributes `2a + n/2 ↦` the site's `y` with a half-turn | the horizon folds with the domain |
+
+**At each place.** *At infinity:* the site algebra is `ℂ × ℂ`, the two lifts are antipodal on the circle, and the (Π) relations of §2 are relations between lifts of different sites. *At a split `p`:* `𝔽_p[x]/(x^2−y) ≅ 𝔽_p × 𝔽_p` — two sheets; a record `α = A + xB` vanishes on the sheet where `x ≡ −A/B` (Lemma F): **the point is predicted by
+its site**, and an accident is a prediction that lands on the grid. *At `2`:* `𝔽_2[x]/(x^2 − y)` has the nilpotent `x − \sqrt y`; the fibre is a double point, `X − x ≡ X + x`, every element is `U^2 + xV^2` (§9), and what is a choice of sheet elsewhere is here a carry. *Over `ℚ(ζ_{n/2})`:* the form `A^2 − yB^2` is anisotropic — a site has
+no isotropic vector until a split prime is chosen (frame §5). `[T]` The determinant identity and `∏(x_a+x_{a'}) ≠ 0` checked on `50` random pair-free sets mod `p` (inline check, this session).
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
