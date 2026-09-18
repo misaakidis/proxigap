@@ -545,6 +545,20 @@ that is all the decomposition shows: it separates symmetric from unsymmetric, an
 `3 = |ℙ^1(𝔽_2)|`, `7 = |ℙ^2(𝔽_2)|`, and the longest Barker length `13 = 1+3+9 = |ℙ^2(𝔽_3)|`: the sizes `(q^k−1)/(q−1)` of Singer difference sets, where flat autocorrelation is available. So the match is real and has a reason (finite projective geometry), but it concerns flat/unit behaviour, not the isolated
 torsion points of §12, whose counts `2, 4, 8` are orbit sizes of a `2`-group and not geometric sums. `[X]`-caution: §97/§114 of the round note were not re-read for this remark.
 
+## 16. Bounding with `2WT`: the window as a sampling band, the cell lemma, and the exact gap `[P]` / `[D]`
+
+**Dictionary.** A syndrome is the DFT of the error at a contiguous band of `N` frequencies; `a = N − t` is the oversampling; the BCH bound is the uncertainty principle for a contiguous band; the period attack is the Dirac comb (teeth every `M` frequencies, a window shorter than `M` sees nothing); accidents are aliasing;
+and (BITS × WINDOW), `\log_2|\mathrm{Cert}|·(a−1) ≤ n`, is the time–bandwidth count: **one bit per cell of `a−1` samples.** The `L^2` form of `2WT` (prolate functions, energy concentration) is a positivity statement and stops at Johnson (`K` is totally imaginary: positivity sees `|e_j|^2`, the prize is a phase condition, §14).
+What can be made exact is the *rank* form: the line has `2N−2` degrees of freedom, a certificate spends some of them, and one must show that **a family of `m` certificates spends at least `(a−1)\log_2m`**.
+
+**Cell lemma `[P]`** (`experiments/ns1006z_cell_lemma.py`, `200` random instances). *If every `T ∈ F_0` contains a block `A` and `T'` is disjoint from `A`, then `\mathrm{rank}(F_0 ∪ \{T'\}) ≥ \mathrm{rank}(F_0) + \min(a, |A|)`.* Proof: `ΣV_{T}`, `T ∈ F_0`, vanishes on `A`; on `V_{T'} = L_{T'}(1+γ'Z)𝔽[X]_{<a}`
+evaluation at `A` is `c ↦ (c(x)L_{T'}(x))_{x∈A}` with `L_{T'}(x) ≠ 0`, of rank `\min(a,|A|)`. ∎ **Corollary.** Define the *score* `s(F) = \max[\min(a,|A|) + s(F_0)]` over subfamilies `F_0 ⊂ F` and blocks `A ⊂ \bigcap F_0` avoided by some member of `F`. Then `\mathrm{rank}(F) ≥ s(F)`, hence **a family
+pierces a common line only if `s(F) ≤ 2N−2`**. On a cube of cosets with `b` coordinates each half contains a petal the other half avoids, so `s ≥ (a−1)b = (a−1)\log_2m`: the time–bandwidth law, with equality — Theorem 14 and the census are the case where every cell is a block.
+
+**The gap, exactly `[D]`.** `2WT` bounds `m` whenever `s(F) ≥ (a−1)\log_2m`, i.e. whenever the family's bits are carried by blocks (a set of `≥ a−1` points on which membership is constant across a half of the family). Two regimes are then covered: block-structured families (score) and *uncorrelated* far families
+(Lemma 2 of the frame note and its extensions: far conditions are independent, rank `≈ am`, so `m ≤ 2N/a`). What is not covered is the middle: families whose points are uncorrelated — conditioning on `a−1` points costs `a−1` bits, so the greedy score is only `\log_2m` — but whose *conditions* are nevertheless dependent. Such a
+family is precisely a large set of isolated torsion points on one `X_ℓ`: statement (I). At `(3,2)` that set has `≤ 8` elements on every line tested (§12). So: **`2WT` + the cell lemma proves the law on everything that has cells; (I) is the statement that there is nothing else.**
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
