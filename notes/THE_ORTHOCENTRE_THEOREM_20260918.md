@@ -731,6 +731,27 @@ foldable stratum. At `a = 3` the discounts (mirror: `3 → 2` conditions; norm) 
 **exactly `28` certificates `= 1.00 ×` the number of classes**, carried by `36`–`60` sets in `9`–`15` of the classes (several free-point choices per class, distinct certificates). Monomial pairs carry `4`, one-slot lines `6`, random sparse lines `≤ 1`. So at the first size where the bracket-edge structure exists the coefficient found is
 `K = 1.00`, on the line family `PRIZE_GRAPH` identifies (two-term / pencil lines); the families worth `1.35` and `0.94` at the prize were not reproduced by this search (only the top stratum was enumerated, and only these line families). Nothing here approaches a coefficient of `6`; nothing here is a bound.
 
+## 28. Phase space: every structure map is symplectic, the census is the stabiliser states `[P]` / `[D]`
+
+**The phase space.** Positions `x ∈ ℤ/n` (the exponent of a vertex) and frequencies `i ∈ ℤ/n` (the syndrome index): `ℤ/n × ℤ/n`, with the form `ω((x,i),(x',i')) = xi' − x'i`; one state occupies area `n`. An error vector is a function `f` on positions, the syndrome is `\hat f` on the band `[0, N)`. `[P]`, each by one line of algebra:
+
+| map | on `f` | on phase space | |
+|---|---|---|---|
+| rotation `x ↦ x + c` | translation | `(x,i) ↦ (x+c, i)` | symplectic |
+| window shift / multiplication by `X` | modulation | `(x,i) ↦ (x, i+1)` | symplectic; = product of two consecutive palindromic mirrors (§6¾) |
+| mirror | `f(−x)` | `(x,i) ↦ (−x,−i)` | symplectic |
+| twist `x ↦ gx`, `g` odd | dilation, `\widehat{D_gf}(i) = \hat f(gi)` | `(x,i) ↦ (gx, g^{−1}i)` | symplectic — but it scatters a contiguous window, which is why it is a symmetry of the exact structure and not of a line |
+| fold `x ↦ 2x` | push-forward, `\widehat{Pf}(i) = \hat f(2i)` | `(x,i) ↦ (2x, i/2)` | symplectic on the even frequencies: **"cubes keep their digit" is conservation of phase-space area (étendue)** |
+| Fourier | | `(x,i) ↦ (i,−x)` | symplectic |
+
+These generate the Clifford group of `ℤ/n`. **A union of cosets of `μ_M` with one slot is a stabiliser state**: it lives on the Lagrangian lattice `⟨(n/M, 0), (0, M)⟩` (teeth every `n/M` positions, every `M` frequencies), of area exactly `n`. The window is a strip of `a` frequencies; it misses the state iff it fits between the teeth,
+`a ≤ M`, and the state has `n/M ≤ n/a` independent position-translates: **the census is the count of stabiliser states invisible to the strip, and (BITS × WINDOW) is the statement that nothing else is invisible.** Even `t + a = N` is area bookkeeping: the band of `N` frequencies is spent on `t` units of localisation and `a` of window.
+
+`[D]` **The right analogue is not the uncertainty principle but Hudson's theorem.** The `L^2` statement "a state concentrated away from a strip is approximately a comb" is positivity, and gives Johnson. The discrete Hudson theorem (Gross, 2006; odd dimension; quoted from memory) is of the other kind: *a pure state whose Wigner function is
+non-negative is exactly a stabiliser state* — an exact hypothesis forcing exact Lagrangian structure. (R) and (I) have that shape: *exact invisibility to a window forces a stabiliser (periodic) structure, up to mirrors, poles and bounded clusters.* For `n = 2^m` the discrete Wigner function is not available in Gross's form (the dimension is
+even), which is the phase-space face of the fact that all the difficulty here sits at the prime `2`. Optical dictionary, for orientation: Laue/Ewald (line = white beam, `γ` = wavelength, `T` = reciprocal-lattice point, symmetric line = zone axis), corner reflector (`M_cM_{−c} = −1`), Fabry–Pérot (certificates as poles, §19), Talbot
+(self-imaging = the census; fractional distances `1/2^k` = the fold tower), caustics (tangent cases, discriminant zero).
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
