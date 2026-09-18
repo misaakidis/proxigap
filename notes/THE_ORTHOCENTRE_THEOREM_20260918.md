@@ -367,6 +367,24 @@ The bulk is uniform (`χ^2/\text{dof} ≈ 1`; sets with pairs `0.6–3.2`): **Hi
 (`P ≈ 0.1` each), jointly suggestive: if there is a deviation from uniformity it is an **excess** at zero, not a deficit. `[C]` The statement to prove is therefore not "aliases are suppressed" (§6⁶³⁄₆₄: they are not) but **"off the explicit Sierpiński set the window map
 is equidistributed, with an origin excess bounded by a constant factor"**; a constant factor costs `O(1)` bits against a margin of `2`–`4`, so the constant matters and should be measured at larger `p` and `a = 3`.
 
+## 6²⁵⁵⁄₂₅₆. Who sits in the origin cell: the mirror pays half, exactly as predicted `[P]` / `[T]`
+
+`[P]` For a **mirror window** `(j, t−j)` the two records are reflections, `e_{t−j} = e_t\bar e_j`: equal norms, conjugate sheets. For a **mirror-symmetric set** (`T = c − T`) each record is real up to a root of unity, so vanishing at the sheet `g` forces vanishing at `−g`.
+Hence on a mirror window a mirror-symmetric set pays **one** condition, not two: rate `1/p`, not `1/p^2` — "a reflection halves the conditions" (handoff §1), now as a count. `[T]` `n = 32`, exhaustive (`experiments/ns1006o_origin_sets.py` and a scratch census):
+
+| `p, t`, window | mirror-symmetric sets: in origin / `1/p` guess / `1/p^2` guess | other sets: in origin / `1/p^2` guess |
+|---|---|---|
+| `97, 7, (3,4)` mirror window | `96 / 92.4 / 0.95` | `192 / 154.7` |
+| `193, 7, (3,4)` | `32 / 46.4 / 0.24` | `64 / 39.1` |
+| `257, 7, (3,4)` | `64 / 34.9 / 0.14` | `0 / 22.0` |
+| `97, 5, (2,3)` mirror window | `32 / 27.7 / 0.29` | `0 / 14.6` |
+| `97, 6, (1,2)` **not** a mirror window | `0 / 120.1 / 1.24` | `128 / 53.2` |
+
+On mirror windows the mirror-symmetric sets arrive at rate `1/p` (a hundredfold their `1/p^2` share) and account for the origin excess; on a non-mirror window they get no discount (`0` of `11 648`). The unsymmetric sets follow `1/p^2` up to orbit-count fluctuation
+(`6, 2, 0, 0, 4` orbits of `32` against `4.8, 1.2, 0.7, 0.5, 1.7`). No `7`-set or `6`-set has an exact window over `\barℚ` at these positions, so "distance to an exact window" is empty here; two of the four `t = 6` origin orbits are minimal aliases
+(`N(e_1) = 2^8·97`, `N(e_2) = 2^{14}·97^2`), nearly balanced sets, deep at `2`. **Reading:** the deviation of the window map from uniformity found in §6¹²⁷⁄₁₂₈ is the reflection discount — an exact, countable, Sierpiński-side term (it halves, and no
+more) — and the remainder is Hilbert.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
