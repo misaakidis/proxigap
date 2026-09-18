@@ -520,6 +520,17 @@ The five laws decompose as: `n/2−2 =` A; `n−4 =` A + A (`η = ±1`); `n−2 
 families), and a **bounded isolated part (`≤ 8`) supported on `8`-th roots of unity** in the cases inspected. No coset of any other direction — no `(1,1,−2)`, no `(1,2,…)` — appears: nothing like a one-parameter family of orthocentres pierces a common line. In the lattice-and-curve picture: the curves on `X_ℓ`
 that carry infinitely many lattice points are straight lines of the chart in the two "horizon" directions (a mirror, a fixed pole) and nothing else.
 
+## 14. The totally real reading: symmetry = a subfield, and what real-field tools can and cannot do `[P]` / `[D]`
+
+**Semi-invariance `[P]`.** For `g` odd, `σ_g(e_j(T)) = e_j(T^g)`. If `T^g = cT` (the set is invariant under the affine map `x ↦ c\,x^g` of §3) then `σ_g(e_j(T)) = c^je_j(T)`: the record is an eigenvector of `σ_g`, so it vanishes at a sheet `𝔭` iff it vanishes at `σ_g𝔭`, and up to a root of unity it lies in the
+fixed field of `g`. The subfields of `ℚ(ζ_{2^m})` come in three families — `ℚ(ζ_{2^k})` (**period**), `ℚ(ζ_{2^k})^+` (**mirror**, totally real), `ℚ(ζ_{2^k}−ζ_{2^k}^{−1})` (the **perpendicular mirror**) — the four-group of a cross of axes, once per level. So *a symmetry of `T` is a subfield for its records.*
+**Why only the mirror gives a discount.** A discount needs two *different* records of one window to be conjugate. `g = −1` sends record `j` to `t−j` (`\bar e_j = e_{t−j}/e_t`), so on a mirror window a mirror-symmetric set has half as many independent conditions — `[K:K^+] = 2`, measured in §6²⁵⁵⁄₂₅₆ — and
+on any other window none. Every other `g` fixes the index `j`: invariance under `x ↦ x^3`, say, puts `e_j(T)` in `ℚ(\sqrt{−2})` (a Gaussian period) but identifies no two conditions. Periods act differently: they make records vanish *exactly* (lacunary series, §11), not conjugate to one another.
+
+**What the real field gives `[D]`.** Theorem O is already a totally real proof (the six sines span the real subfield of `ℚ(ξ)`). Trace positivity on `K^+` (`|e_j|^2` totally positive) is the AM–GM budget of §6³¹⁄₃₂ and, as the handoff records, positivity arguments stop at Johnson. The `2`-adic `L`-functions of `K^+`
+(Kubota–Leopoldt, Deligne–Ribet; Leopoldt's formula `L_2(1,χ) ∼ Σχ(a)\log_2(1−ζ^a)`) are statements about the `2`-adic logarithms of **chord lengths** — the multiplicative independence of sines, which has an archimedean and a `2`-adic form (Brumer) — i.e. about units and class groups. The prize is an **additive**
+statement about non-units `e_j(T)`, `s_λ(T)`; no implication from the multiplicative theory to it is known to me, and none is claimed.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
