@@ -457,6 +457,24 @@ has `h_2 = 0`** (smallest `‖h_2‖_1 = 22`). Hence **`h_2(T) ≠ 0` for every 
 the chords and tangents of `T` cannot be matched in perpendicular pairs.* The recursion gives the induction its shape: a counterexample at level `h` is a pair `(B_0, B_1)` at level `h/2` with `G_{B_0} = qG_{B_1}`, `F_{B_0}F_{B_1} = 0` **and** balanced signs; the four shadow classes at `h = 32` are the first
 objects on which the sign condition has to do the work, and are the place to look for the mechanism.
 
+## 10. Two countings: the geometric series of the accidents, and the figurate numbers of the tableaux `[P]` / `[T]`
+
+**The geometric series, from the horizon `[P]`.** At rung `a` a set `T` pierces `ℓ` iff the two vectors `(r_k·u)_{k<a}` and `(r_k·w)_{k<a}` of `𝔽_p^a` are proportional, i.e. iff two points of `ℙ^{a−1}(𝔽_p)` coincide. Projective space is an affine space plus its horizon, and the horizon is the projective
+space one dimension down: `|ℙ^{a−1}| = p^{a−1} + |ℙ^{a−2}| = 1 + p + ⋯ + p^{a−1} = (p^a−1)/(p−1)`. So the exact random rate of a certificate is
+> **`1/(1 + p + ⋯ + p^{a−1}) = (p−1)/(p^a−1)`**, and the alias term of (B⁺) is `\binom nt(p−1)/(p^a−1)`, i.e. `\binom nt/p^{a−1}` corrected by the factor `1 − 1/p + O(p^{−2})`: each rung's horizon contributes the next term of the series.
+Summed over all rungs, `Σ_{a≥1}1/|ℙ^{a−1}| < p/(p−1)`. (For a *list* — a point of `𝔽_p^a` equal to zero — the rate is `p^{−a}` and the series over rungs is `1/(p−1)`.) Measured rates (§6⁶³⁄₆₄, §7) cannot distinguish `1/p` from `1/(p+1)` at these sizes.
+
+**Figurate numbers `[P]`.** The number of monomials of a Schur coordinate is its value at `(1,…,1)`, and these are the classical sums:
+| coordinate | tableaux | as a sum | even iff (necessary for vanishing, §8) |
+|---|---|---|---|
+| `h_2` — chords and tangents | `t(t+1)/2 = Σ_{k≤t}k` | triangular | `t ≡ 0, 3 \pmod 4` |
+| `h_3` | `\binom{t+2}3`; `Σ_{k≤t}k^2 = h_3(1^t) + h_3(1^{t−1})` | tetrahedral / pyramidal | |
+| `h_2^2` — pairs of chords-and-tangents | `(Σk)^2 = Σ_{k≤t}k^3` | Nicomachus | |
+| `s_{21}` | `t(t^2−1)/3` | twice tetrahedral | always |
+| `s_{22} = h_2^2 − h_1h_3` | `t^2(t^2−1)/12` | `Σk^3 − t\binom{t+2}3` | `t ≢ 2 \pmod 4` |
+`[T]` These parities match the exact zero sets of §8: `h_2` vanishes somewhere for `t = 3, 4` and nowhere for `t = 5, 6`; `s_{22}` for `t = 3, 4, 5` and not `t = 6`; `s_{21}` for every `t` (an antipodal pair with the other points free). The identity `Σk^3 = (Σk)^2` is Jacobi–Trudi at `(1,…,1)`: the pairs of
+chords-and-tangents split into the tableaux of `s_{22}` and of `h_1h_3`.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
