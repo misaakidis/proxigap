@@ -337,6 +337,56 @@ decoding, reconstruction, audit, and the query complexity of the proximity test 
 an assumption.** Not quantified here, and needed before "optimal" is said of a whole system: the `ε_{mca}` and list terms of the master
 formula at `δ^*` (the prize's own subject), and prover time.
 
+## 18. One application, and its optimal protocol: data availability — `experiments/ns1007i_da_protocol.py` (`PASS D1–D4`, < 1 s)
+
+**Why this one.** It is where every zero-gap line of §17 is used at once: RS on a smooth domain, a light role that samples, a full-data
+role that reconstructs deterministically, and a sample count that is *exactly* the prize's radius. No trusted setup; no fraud proofs,
+hence no honest-full-node-within-a-timeout assumption.
+
+**The protocol — "every sample is a fold path".**
+- **Commit**: the word and its FRI layers `f_0 … f_k` (challenges public, derived from the commitment), one authenticated tree per layer
+  (Merkle or the Haar–SIS node — §8 F2: one tree per layer either way).
+- **Sample** (light): `s` uniform positions; each is answered with the symbol **and its whole fold path** down to the last layer, which is read
+  in full. Accept iff every path verifies.
+- **Rebuild** (full): any `κ` symbols *whose paths verify*, interpolated. **Erasure mode, `m^* = κ`**, deterministic, no coins, no error decoding —
+  `reconstruct` of §10 as it stands.
+- **Accuse** (full, optional): `audit` names the producer's deviation exactly. Nobody's safety depends on it.
+
+Let `G` be the set of positions whose paths verify. Clients accept with probability `(|G|/n)^s`, so an accepted block has `|G|/n ≥ 2^{−λ/s}`.
+Consistency needs **`G` on one codeword** — correlated agreement at agreement `|G|`. *So the sample count is set by how far down agreement
+is proved*, and this is the whole dependence on the program:
+
+| rate | unique `(1+ρ)/2` | Johnson `\sqrtρ` | **the rung `ρ + a^*/n`** | floor |
+|---|---|---|---|---|
+| `1/2` | 309 | 256 | **131** | 128 |
+| `1/4` | 189 | 128 | **66** | 64 |
+| `1/8` | 155 | 86 | **44** | 43 |
+| `1/16` | 141 | 64 | **34** | 32 |
+
+- **Floor `[P]`.** A producer serving a `(ρ − 1/n)` fraction makes the data unrecoverable and is accepted with probability `(ρ−1/n)^s`: so
+  `s ≥ λ/\log_2(1/ρ)` for **any** sampling scheme over **any** commitment. At the rung the protocol is within 3 samples of it at every rate;
+  with agreement proved only to Johnson it pays `2×`. **This is the prize's content read as a data-availability parameter.**
+- **`[X]` the obvious design is `18–66×` the floor.** "Prove the word `δ`-close, sample bare openings, let the reconstructor decode errors":
+  corrupted symbols reach the reconstructor, the threshold becomes `m^* = κ + 2δn`, and per-sample soundness `\log_2(n/m^*)` collapses.
+  Optimised over `δ`: `34× / 43× / 53× / 66×` at rates `1/2 … 1/16` (`18–31×` even with unbounded decoding). I expected the optimum to be a
+  better radius; it is not a radius at all — it is **to keep errors away from the reconstructor**, so that the full-data role stays in the
+  zero-gap column of §17. (And in that design the optimal `δ` sits *below Johnson*: the prize would not have mattered.)
+- **Cost per sample `[T]`.** Fold path at `n = 2^{20}`, 256-bit hash: `51 200 / 25 600 / 15 360` bits at folding arity `2, 4, 16`, against `5 184` for a bare
+  opening. Rate `1/4`, arity 16: **127 kB per client at the rung, 246 kB at Johnson.** No lower bound is claimed for the per-sample cost of a
+  transparent scheme — that is a compressing object (§17).
+- **Toy end-to-end `[T]`**, `n = 64`, rate `1/4`. *Corrupter* (`w = c + e` on `E`, deeper layers from `c`): `G = \{x : x, −x ∉ E\}` exactly; every
+  verified symbol is a symbol of `c`; two full nodes with **disjoint** verified sets rebuild the same data; clients accept at rate `(|G|/n)^s`.
+  *Split-brain* (`c_1` on a union of `μ_{16}`-cosets, `c_2` elsewhere, every layer stitched lineage by lineage): the last layer is read in full and
+  has to choose; `G` is the `c_1` region exactly and no verified symbol lies on `c_2`. A region not closed under the path's sibling relations
+  verifies **nowhere** (found by accident) — `G` is built from blocks, the handoff's word for the same cosets.
+
+**Fences.** That `G` lies on one codeword for *every* producer down to `|G| = κ + a^*` is the standing assumption; the toy shows the
+mechanism. `a^* = 8193` is the handoff's figure. Deriving `β` from the commitment is Fiat–Shamir (ROM) unless a beacon supplies it. The
+usual network-level hypothesis of sampling schemes — enough clients, collectively covering `κ` verified positions — is unchanged. The
+protocol's shape is FRI-based data availability sampling as in the literature (FRIDA, quoted from memory); what the program
+contributes is the **sample count at the exact rung**, the certificate that it is within 3 of optimal, and a full-data role with no
+coins and no error decoding.
+
 ## 12. The lane after four items
 
 | piece | what it is | status |
