@@ -152,7 +152,49 @@ Item 3, in the reference crate, over `diamantane`'s Goldilocks and NTT order (po
 
 Unbenchmarked; no security level claimed.
 
-## 6. Next, in order (items 1–3 done: §7, §8, §10)
+## 11. ARX is linear on digit polynomials `[T]` — `experiments/ns1007d_arx_is_linear.py` (`PASS A1–A5`, ~2 s)
+
+Item 4. With `b_v(X)` the digit polynomial of a machine word (`v = b_v(2)`), `w = 32`:
+
+> **XOR** `b_u + b_v = b_{u⊕v} + 2b_{u∧v}` · **ADD** `X(b_u + b_v − b_s) = (2−X)c(X) + 2X^wc_o` · **ROT** `b_{\mathrm{rotl}(v,r)} = X^rb_v − (X^w−1)b_{hi}`
+
+XOR is addition with the meet left where it falls (digit 0 the value, digit 1 the meet — `THE_PROTOCOL.md` §3, on one word);
+ADD re-injects the meet one digit up, and that re-injection is the factor `(2−X)` of §7 (B1); rotation is multiplication by
+`X^r`, exact in the cyclic ring, with a wrap word of `r` bits otherwise. **Every row is `ℤ[X]`-linear.**
+
+- **(A2) Sound on binary witnesses**, exhaustive at `w = 4`: each row holds **iff** the result and the carry / meet / wrap word are the
+  true ones (`65 536 + 65 536 + 3 584` tuples). A binary witness satisfying the rows *is* the computation; no multiplication gate appears.
+- **(A3) One equation for a ChaCha20 block** (RFC 7539 vectors asserted): `336` additions, `320` xors, `320` rotations `= 976` rows `D_tz = 0`;
+  with one public key per row, `Mz := Σ_tA_t·(D_tz) = 0` in `R_q` — **one ring element, 576 bits**, `M` public, fixed by the wiring and the
+  keys. Honest witness: `Mz = 0`. Single flipped witness bits: `0/400` accepted.
+- **(A4) A false accept is a short kernel vector of the row keys**: row defects of binary words have coefficients in `[−3, 3]`, so
+  `Mz = 0` with a failing row is a Ring-SIS solution of `∞`-norm `≤ 3`; at a toy modulus every false accept found compiles so (`235/235`).
+- **(A5)** `56 512` witness bits, `976` rows, `0` multiplication gates; the only non-linear obligation is booleanity, uniform over the witness.
+
+> **ARX correctness = (`z` binary) ∧ (one linear equation), under Ring-SIS on the row keys.**
+
+**Fence.** The verifier here holds `z`. A succinct verifier needs a commitment to `z` and a proof of "binary and `Mz = 0`" — the native
+statement of lattice proof systems; not constructed here, and it is where coins re-enter. That addition is linear given its carries is
+classical; what is recorded is the **form** — carry as `(2−X)`-quotient, meet as digit 1, rotation as `X^r` — because in that form the
+ARX trace, the path hash of §3 and the split-prime butterfly of §7 are statements about the same objects: binary polynomials, a key
+ring, and one defect word.
+
+## 12. The lane after four items
+
+| piece | what it is | status |
+|---|---|---|
+| butterfly–hash identity, `ℤ[ζ]` and `𝔽_p` | children-hash = butterfly-hash + carry/borrow (+ trit) | `[T]` §1, §7 |
+| Haar–SIS tree | vector commitment; verifier = rotations, additions, range checks | `[T]` complete · `[M]` binding · `[D]` reduction; Rust §10 |
+| FRI on the tree | serves the first fold only | `[T]`, `[X]` of the hope, §8 |
+| two verifiers | light: openings; full-data: reconstruct and recommit | Rust §10 |
+| ARX | one linear equation on a binary witness | `[T]` §11 |
+
+**Open, in order.** (1) A Ring-SIS parameter assessment — `(q, N)` for the path, the `q = p` variant, and the `∞`-norm-3 row-key instance —
+before any claim leaves this note. (2) The proof of "binary and `Mz = 0`" against a Haar–SIS-style commitment to `z`: the one
+non-linear obligation of the whole lane, shared by §10's labels, §4's carry words and §11's witness. (3) Error-mode (not only
+erasure-mode) reconstruction in the full-data role, at the unique-decoding radius.
+
+## 6. The original list (all four items done: §7, §8, §10, §11)
 
 1. **(C1) at the split prime**: planes of `𝔽_p` residues, the `mod p` reduction as a third defect word beside carry and
    borrow; the cost of an opening with one-word leaves (Goldilocks, as in `rust/diamantane`).
