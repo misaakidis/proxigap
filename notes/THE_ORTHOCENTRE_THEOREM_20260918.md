@@ -389,6 +389,16 @@ more) — and the remainder is Hilbert.
 (`128+32, 32, 64, 32, 32` at `p = 97, 193, 257, 353, 449`) and at none of the `12` primes `577 ≤ p ≤ 1889`. In rotation orbits: `10` observed against `5.6` expected over all primes (`P ≈ 0.06`) — **not a significant excess**; and because origin sets come in orbits of `32`,
 the expected number of orbits beyond `p ≈ 500` is `< 0.3`, so this size cannot test large primes at all. Verdict: the non-mirror "excess" of §6¹²⁷⁄₁₂₈ is not established; it is compatible with a small-prime fluctuation. What *is* established is the mirror discount above.
 
+## 6⁵¹¹⁄₅₁₂. The octaves of the accidents `[T]` / `[D]`
+
+`experiments/ns1006q_accident_octaves.py`: `n = 32`, `t = 6`, all `512 512` pair-free sets, the ten split primes `p < 1000`, one sheet; `76 000` accidental records.
+- **Index octave: flat.** Accident rate `0.95, 0.96, 0.83, 0.96, 0.95` (in units of `1/p`) at `j = 1…5`; the unit positions `j = 2, 4` (`\binom 6j` odd) alias exactly like the others. No dependence on `v_2(j)`.
+- **Prime octave: flat.** No trend in `s = v_2(p−1)` (`5…8`): ratios `0.74–1.06`.
+- **Depth octave: one bit per unit of depth, and one visible trade-off.** Over `\barℚ` the depth of `e_1` is geometric — `P(v = d) ≈ 2^{−d}` (`0.51, 0.25, 0.125, 0.06, …`): a unit of depth at `2` costs one bit, as a sheet at `p` costs `\log_2p` bits — each place is
+  priced by its norm. For `j = 1, 5` accidental records have the **same** depth law as all records (mean `1.99` vs `1.95`): no correlation. For the middle, deepest record `j = 3` they are **shallower** (mean `4.18` vs `4.88`; depth `≥ 10`: `1.9\%` of accidents vs `7.1\%` of
+  records) and rarer (`0.83/p`): the budget of §6³¹⁄₃₂ is visible only where the depth is a sizeable fraction of it.
+`[D]` So accidents have no octave structure of their own: they are flat in `j`, flat in `v_2(p−1)`, and independent of depth until the depth starts to exhaust the norm. All octave structure is on the exact side.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
