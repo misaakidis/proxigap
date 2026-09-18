@@ -1,6 +1,6 @@
 # The section-free frame — the general-line problem (B), stated for every line at once
 
-*2026-09-18. Harness `experiments/ns1006a_section_free_frame.py` (`PASS A1–A5`, a few s, numpy, exact in
+*2026-09-18. Harness `experiments/ns1006a_section_free_frame.py` (`PASS A1–A6`, ~1 min, numpy, exact in
 `𝔽_{12289}`, `n = 16`). Status tags as in `AGENTS.md`. This note works on the input that
 `notes/THE_STATEMENT_20260918.md` §0 and `THE_PROOF.md` open item 3 call **(B)**: a bound on
 `|Cert_a(ℓ)|` that holds for **every** line, not only the cyclotomic ones. It proves two small lemmas,
@@ -767,6 +767,50 @@ of rank. Off the periodic class a syzygy beyond the filters occurs in `0.03–0.
 caution: those are **not** accidents (far too frequent for `1/p`) and they are **not explained** here; one
 inspected example consists of sets reflective about different axes. Whatever (BITS × WINDOW) rests on must
 account for them; at this size they are rare, and that is all that is measured.
+
+## 5⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀. The "unexplained" syzygies explained: concurrent chords, and why period and reflection are the two currencies `[P]` / `[T]`
+
+`[X]` first: in the previous section's table the "fully paired" row at `(12,3,9)` used sets of `8` points (`t` odd), so its `29 892/29 892` is
+forced by dimension and proves nothing; the `a = 3` versus `a = 4` contrast is withdrawn.
+
+**Reduction `[P]`.** For a far triple with core `K` and forced factors `L_{D_k} \mid c_k` (`D_k = (T_i∩T_j)∖T_k`), the syzygy becomes `Σ_kc'_kL_{R_k} = 0` with petals
+`R_k = T_k ∖ ⋃(\text{pairwise intersections})` and `\deg c'_k < a − |D_k|`. With petals of size `2` and constant `c'_k` this is: *three monic quadratics
+`(x − x_a)(x − x_b)` are linearly dependent*, i.e. (Desargues) the three pairs are pairs of one projective involution, i.e.
+**the three chords are concurrent** (at a point of the plane, or at infinity).
+
+**Classification of what was found `[T]`** (scratch `syz_explain.py`, `125` syzygies at `n = 16`): **`87` are three concurrent chords**; the other `38`
+all have petals `(3,3,2)` with one free degree on the 2-petal — a degree-3 rational function `ψ = L_{R_1}/L_{R_2}` taking equal
+values at the two points of `R_3` — the cubic analogue. Nothing else occurred. They are torsion points on the
+pair curve `ψ(x) = ψ(y)` of §5⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀ in degree `2` and `3`: finite-size coincidences of six to eight points, not a new mechanism.
+
+**The geometric theorem behind the two currencies `[T]`, `n = 8 … 64`.** Through the **centre** pass `n/2` chords (the diameters — antipodal
+pairs — the period); in each **direction** there are `n/2` or `n/2 − 1` parallel chords (a reflection); and
+> **through every other point of the plane, inside or outside the circle, pass at most `3` chords of the regular `2^m`-gon.**
+(`16, 544, 6 720, 64 640` triple points at `n = 8, 16, 32, 64`, none of higher order; harness A6 proves the pencil form exactly mod `p`
+at `n = 8, 16`.) So a family of sets that differ from one another by one chord, all of whose triples are dependent,
+has at most `3` members unless its chords are diameters or parallel — **at the level of pairs, period and
+reflection are the only pencils that carry bulk, and this is a statement of plane geometry about the
+`2^m`-gon.** By Lam–Leung the concurrency equation is a `12`-term signed vanishing sum of roots of unity, so its
+solutions are the "Ceva-trivial" arc permutations; a proof of the bound `3` for every `m` should be a finite case
+analysis of the antipodal matchings of those `12` terms (not done here).
+
+`[D]` For petals of size `r` the same statement reads: *a pencil `⟨L_{R_1}, L_{R_2}⟩` of degree-`r` polynomials has `O(1)` members that split over
+`μ_{2^m}` unless `ψ = L_{R_1}/L_{R_2}` factors through `x^d` or a Dickson map* — the `m = 4` rigidity of §5⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀, now with its base case measured.
+
+## 5⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀. (BITS × WINDOW) where it can be proved today `[P]`
+
+**Theorem 14 (cubes).** *Let a non-sparse line be pierced, with pairwise distinct certificates, by a combinatorial cube of sets
+`T_ε = \text{base} ⊔ ⨆_{j≤d}R_j^{ε_j}`, `ε ∈ \{0,1\}^d` (two alternative petals per coordinate). Then every petal has at least `a` points, so `2ad ≤ n − |\text{base}|`: the
+cube carries at most `n/2a` bits.* *Proof.* Two vertices differing in one coordinate differ by one petal; if it had fewer than `a`
+points the separation lemma (§2) would put the line inside `W_{T∪T'}`. ∎ *A certificate bit stored as a choice between two
+alternatives costs `2a` points of the domain* — and the coset families attain it (swap one `μ_M`-coset for another, `M ≥ a`).
+
+**What is proved of the law, altogether.** (i) the fully periodic class (Theorem 9: `≤ 2^{n/M}`, `M ≈ a`); (ii) cube-structured families
+(Theorem 14); (iii) families whose members differ by single chords: at most `3` unless diameters or parallels (previous
+section, measured to `n = 64`). **What is not:** a family of far sets with no product structure. Pairwise farness alone
+allows `2^{Θ(n)}` sets (a constant-weight code of distance `2a`), so the law is not a packing statement; the algebra
+has to enter through dependencies among three or more sets, and the only general facts about those are
+Lemma 2, the sunflower lemma and the pencil structure for four. **The prize is not proved.**
 
 ## 5¾. What the quadric does, and what it cannot do `[P]` throughout, `[C]` where marked
 

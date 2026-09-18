@@ -6,6 +6,8 @@ Harness for notes/THE_SECTION_FREE_FRAME_20260918.md.  Stdlib + numpy, exact ari
   A3  designed lines through pairwise-FAR sets carry exactly the free budget (2N-2)//a, no bonus (a >= 3)
   A5  Theorem 8 (twist pencil): on the horizon line all 23 piercing sets have unpaired points and survive only the twists c = +-1;
       on a line designed through fully paired sets every piercing set survives every twist
+  A6  chord pencils, exact mod p: three monic quadratics (x-x_a)(x-x_b) are dependent iff the chords are concurrent; at n = 8, 16 a pencil
+      spanned by two disjoint chords contains at most 3 pairwise disjoint chords unless it is the pencil of diameters or a parallel class
   A4  designed lines through CLOSE sets carry bonus certificates, every one a level set of the R-sparse line (u+gw in W_{T n R})
 """
 import itertools, numpy as np, sys, random
@@ -138,3 +140,22 @@ if __name__ == "__main__":
         g, idx, _ = D.cert(twist(u, c), twist(w, c), detail=True); cur = sorted((D.Ts[i], int(x)) for i, x in zip(idx, g))
         assert all(unpaired(T) == 0 for T, _ in cur); ref = ref or cur; assert cur == ref
     print("PASS A5 twist pencil: unpaired piercings survive only c = +-1; fully paired piercings (", len(ref), ") survive every twist")
+    # A6
+    p2 = 1179649
+    for nn in (8, 16):
+        D = Dom(nn, p2, nn // 2, 2); P = D.pts
+        chords = list(itertools.combinations(range(nn), 2)); quad = {c: (1, (-(P[c[0]] + P[c[1]])) % p2, P[c[0]] * P[c[1]] % p2) for c in chords}
+        def det3(a, b, c):
+            return (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) % p2
+        worst = 0
+        for c1, c2 in itertools.combinations(chords, 2):
+            if set(c1) & set(c2): continue
+            diam = all((c[1] - c[0]) % nn == nn // 2 for c in (c1, c2)); par = (c1[0] + c1[1]) % nn == (c2[0] + c2[1]) % nn
+            if diam or par: continue
+            fam = [c for c in chords if det3(quad[c1], quad[c2], quad[c]) == 0]
+            # largest pairwise-disjoint subfamily containing c1, c2 (greedy is exact here because the family is tiny)
+            sub = [c1, c2]
+            for c in fam:
+                if all(not (set(c) & set(d)) for d in sub): sub.append(c)
+            worst = max(worst, len(sub))
+        assert worst == 3, (nn, worst); print(f"PASS A6 n={nn}: a non-central, non-parallel chord pencil carries at most {worst} disjoint chords")
