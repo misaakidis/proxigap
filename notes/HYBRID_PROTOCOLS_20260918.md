@@ -267,9 +267,39 @@ nowhere else. The fold, the record, unique decoding and the full-data verifier c
 succinct test compresses after, and needs coins. A hybrid is the assignment of each role to its column; this note is that assignment.
 
 **Left for whoever continues.** The FRI/IOP run over the Haar–SIS node in `rust/crystalline` (replace `merkle` behind a trait; nothing to
-prove, something to benchmark); a constant-time, vectorised `add_rotations`; and — the one mathematical item — whether the **structured**
+prove, something to benchmark); a constant-time, vectorised `add_rotations`; and — the one mathematical item, **done: §16** — whether the **structured**
 keys `A_t = G^tA` (row shift = one ring multiplication) are a sound assumption, since that alone would let an AIR's row-shift act on
 commitments.
+
+## 16. Power keys `A_t = G^tA` `[T breaks · C assumption]` — `experiments/ns1007g_power_keys.py` (`PASS S1–S6`, < 1 s)
+
+§15's one mathematical item. Commit a column as `C(z) = Σ_tG^tA·z_t`; then the AIR's row shift acts on the commitment by one ring
+multiplication, `C(\text{shift } z) = G^{-1}(C(z) − Az_0) + G^{T−1}Az_{\text{new}}` (S1). A collision is a nonzero short `Z(Y) = Σ_tz_tY^t ∈ R[Y]` with `Z(G) = 0` in `R_q` —
+**a short polynomial vanishing at a public point**; the collision lattice is the ideal `(q, Y − G)` of `R[Y]` cut to degree `< T`.
+
+- **Break 1 — periodicity `[T]`.** If `q ≡ 1 \bmod 2N` the ring splits, `R_q ≅ ℤ_q^N`, and **`G^q = G` for every `G`**: the keys repeat with period
+  `\mathrm{ord}(G) \mid q−1`, `Y^{t+\mathrm{ord}} − Y^t` is a weight-2 ternary kernel vector, and two distinct binary columns collide (exhibited at `(257, 64)`,
+  rows `2` and `258`). So `T ≤ \mathrm{ord}(G) ≤ q − 1`: at the crate's `(1153, 64)` at most `1152` rows — one ChaCha20 block (`976`) and no more. At
+  `q = p` (Goldilocks) the bound is `2^{64} − 2^{32}` and is no constraint. **The NTT-friendliness the lane wanted (`2N \mid q−1`, FRI's own condition) is
+  exactly what makes the period short.**
+- **Break 2 — a point in a subring decomposes the instance `[T]`.** For scalar `G ∈ ℤ_q` the equation splits into `N` independent one-row
+  instances, one per coefficient; broken by exhaustive search at `T = 12`, and the break lifts to a collision of binary columns in the full
+  ring — `n = 64` bought nothing. The same argument applies to `G` in any proper subring `R'` (`n` drops to the rank of `R'`). `G` must generate.
+- **Not a break, a change of assumption — `G` a `T`-th root of `X` `[T]`.** If `2NT \mid q−1` such `G` exists, `Y ↦ G` is a ring homomorphism
+  `ℤ[Y]/(Y^{NT}+1) → R_q`, and the collision lattice is an **ideal of the `2NT`-th cyclotomic ring, of norm `q^N`**: a short vector in an ideal lattice.
+  That is **TIV's shape** (`LANDING_DIGITAL.md` §10.2 — "one short element of a rank-1 ideal") with `N` primes above `q` in place of one, i.e.
+  Ideal-SVP at a constant factor rather than Ring/Module-SIS: strictly more structure, quantum algorithms known at sub-exponential
+  factors (CDPR, CDW — quoted from memory), none at constant factors. **The program's own lattice question reappears as the soundness
+  of the most natural structured key.**
+- **A non-split modulus has no short period `[T]`.** `q ≡ 3 \bmod 8`: two irreducible factors, exponent `q^{N/2} − 1` (`14 640` at `(11, 8)`, `214 358 880` at
+  `(11, 16)`; random units have order `> 1000` in `199/200` draws), and `G^q = G` fails. The price is the NTT.
+- **Verdict `[C]`.** Beyond the two breaks the structure gives an attacker nothing §13 does not already count: integer `z_t` is the sub-instance
+  `SIS(n = N, m = T)` on the columns `\mathrm{vec}(G^t)`, a column choice the generic attacker already has; short binomials `cY^k − c'` need
+  `7^{2N} ≥ q^N`, false at `(1153, 64)` and `(p, 16)` by hundreds of bits. **But there is no reduction from SIS.** This is the "vanishing SIS" family
+  (Cini–Lai–Malavolta 2023, quoted from memory), whose own degree restriction is Break 1. *Power keys are sound* stands `[C]`, with two
+  necessary conditions proved — `\mathrm{ord}(G) > T`, and `G` in no proper subring — and **the `q = p` variant of §7 (B4) is the only lane shape
+  that meets the first for a long trace.** So the two properties that variant has — `𝔽_p`-linear in-circuit, and row shift acting on
+  commitments — come together, at a `1024`-bit label (§13).
 
 ## 12. The lane after four items
 
