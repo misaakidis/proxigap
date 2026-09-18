@@ -26,5 +26,35 @@
   "states": "M.galois_dilation_intertwines_with_the_power_map",
   "status": "DERIV",
   "verified_how": "Stated with the shortfall quantified: the torsion-point bounds for general M are short by a factor of roughly 1.4, so the classification route is close but not closing. The fold is the degree-M map in the intended case."
+ },
+ "K.graph.the_matching_graph_carries_no_clique_or_colouring_invariant": {
+  "domains": [
+   "D.graph",
+   "D.combinatorics"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Closes a class of attack rather than an instance. Anyone reaching for spectral or LP graph bounds on this object should stop: the invariants they would compute are constant by construction. It also says where the content actually is -- the existence of a perfect matching, which is the two-power hypothesis in disguise.",
+  "precise": "The content is entirely in the MATCHING, not in any clique or colouring number. Restricted to a block the graph is complete bipartite, so once the two sides balance the block matches whatever the distances are -- no purely metric statement can obstruct it. The one colouring criterion that does survive is not new: a colouring every matching must respect is constant on each block, forcing all colour classes even, which is the banked corner lemma reached by parity alone instead of through the Frobenius identity.",
+  "provenance": [
+   {
+    "commit": "e8a96cc3",
+    "date": "2026-09-17",
+    "file": "notes/COLOURING_AND_CLIQUES_20260917.md"
+   },
+   {
+    "commit": "8e7277f4",
+    "date": "2026-09-17",
+    "file": "notes/JMF_POSED_20260917.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The matching graph on J-subsets, edges joining sums that differ by h, is a disjoint union of complete bipartite graphs, because c to c+h is an involution. It is therefore bipartite and triangle-free with maximum clique 2 and chromatic number 2, so every clique and colouring invariant of it is constant. The Delsarte, Lovasz and Schrijver apparatus built for the conflict graph has no analogue here.",
+  "states": "M.vanishing_equivalence_chain",
+  "status": "PROVED",
+  "verified_how": "experiments/ns1003fp_coloring.py (PASS G1-G6, 30 s, stdlib): the bipartite decomposition is structural, from the involution, and the derived invariants are checked; the complete-bipartite block structure is verified, and the distance-2 perfect matching on J(4,2) is exhibited to show no metric statement suffices. Follow-up ns1003fq_jmf.py (PASS H1-H6) upgrades the distance floor to an iff on 9926 sets."
  }
 }

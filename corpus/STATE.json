@@ -40,7 +40,7 @@
   "started_from_head": "a1d49811",
   "target": "6437fbe5"
  },
- "batch": 78,
+ "batch": 79,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
@@ -75,8 +75,9 @@
   }
  ],
  "incremental": {
-  "_comment": "ACTIVE.  Batch 78 was a TARGETED INCREMENT, not a walk of the gap: dafe5d9d..HEAD is 97 commits, past the ~50 the forward rule allows, so the watermark did NOT move.  Batch 78 banked six nodes and two closures from the TOP SIX commits only (f7308741, 78860eca, 3ea32635, ad2bbb1c, 6e94f354, d2cd5b09), read newest first.  The 91 commits from d2cd5b09 down to dafe5d9d are UNWALKED -- batch 79 starts at d2cd5b09 and goes BACKWARDS.  The instruction for 78 was to skip refutations and keep the corpus lean, so the three refutations in those commits got no nodes of their own; two existing nodes were closed anyway because leaving them LIVE would contradict what was banked.  See LOG.md batch 78.",
+  "_comment": "ACTIVE.  Batches 78-79 walked the top of the gap BACKWARDS from HEAD.  78 was a targeted increment over the top six commits; 79 took the next 25 (8e7277f4 down to 2ab8996a), ending on the COMMIT CEILING with Gate 0 applied strictly -- 24 substantive notes in the window against a ceiling of 8, so commit messages were the content source and six of seven nodes are read_depth COMMIT.  THE WATERMARK HAS NOT MOVED: 66 commits remain between dafe5d9d and 2ab8996a~1.  Batch 80 starts at 2ab8996a~1 and goes backwards.  Deferred candidates with reasons are listed at the end of LOG.md batch 79.",
   "backfill_threshold_commits": 50,
+  "cursor": "2ab8996a",
   "watermark": "a1d49811",
   "watermark_date": "2026-09-11"
  },
@@ -91,8 +92,8 @@
  "phase": "3-gate-0-repair",
  "saturation": {
   "consecutive_dry_batches": 0,
-  "new_claims_last_batch": 2,
-  "note": "batch 78, targeted increment over 6 commits: 2 claims, 3 formulas, 1 question, 1 edge, 2 closures.  Not a backfill batch; see incremental._comment."
+  "new_claims_last_batch": 3,
+  "note": "batch 79: 3 claims, 4 formulas over 25 commits; ended on the commit ceiling, 1 note opened.  Four candidates came back with ZERO graph hits, so the stretch is still rich."
  },
  "watermark": "dafe5d9d",
  "workflow": {

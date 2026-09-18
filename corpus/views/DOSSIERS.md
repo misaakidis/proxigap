@@ -1801,7 +1801,7 @@
 
 - **of** ['T', 'j'] → a ring element of Z[zeta_n]; its vanishing defines the family
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **227 live · 13 closed · 168 step(s) · 0 bridge(s) · 19 review(s) · 3 question(s)**
+- **230 live · 13 closed · 168 step(s) · 0 bridge(s) · 19 review(s) · 3 question(s)**
 
 **Live**
 
@@ -1821,11 +1821,14 @@
 | K.complexity.the_merkle_step_has_no_bounded_state_automaton | Three independent measurements say the same thing: the state width of the Merkle step grows with the conductor. Feeding the automaton the valuation plus r digits, r = 1 and r = 2 clash and the smallest width that closes is 3 at h = 8 and 12 at h = 16. The induction must be run as a finite computation at the named conductor, not as a parametric automaton. | MEASURED | LIVE | NOTE |
 | K.cyclotomic.a_flip_is_a_blaschke_factor_costing_one_octave | Changing one lift multiplies the record polynomial by a unimodular Blaschke factor, so a flip costs exactly one octave; Euler's identity closes the ladder with a binomial and Lucas decides the silent rungs. Hence the record is a Walsh eigenfunction of level exactly j and the sections are one homogeneous function, not a census. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.a_record_is_its_complements_homogeneous_polynomial | Because the full circle multiplies out to 1 - X^{2h}, the record of any set is the complete homogeneous polynomial of its COMPLEMENT. For a section the complement splits as defect (walls and flipped points) plus crystal (the antipodal half minus the flips' antipodes), which is the split every later rung argument uses. | PROVED | LIVE | COMMIT |
+| K.cyclotomic.no_positive_kernel_can_certify_the_middle_record | A positive kernel cannot certify the middle record nonzero, for two independent reasons either of which suffices. Any isolating kernel returns exactly the flat-measure value, so positivity is free and empty -- it recomputes the object rather than certifying it. And pointwise positivity is unavailable: the zero count per period is the same with and without the hypothesis. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.one_polynomial_generates_every_record | Every record of every section at every layer is a weighted sum of Newton divided differences of ONE polynomial at the wall nodes, with the flipped points entering as further nodes at successive octaves. Modulo 8 the Newton series stops at third order, so the safety condition for a family is that the relative trace to Q(zeta_8) of a three-term series is nonzero for every flip set. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.rigidity_is_flip_independent | Every full transversal of mu_{2M} has the same valuation profile v(e_r) = M - 2^{v_2 r}, independently of which of the 2^M lift patterns is chosen. Section 115's half-circle law is only the ground case; the flips cost an octave each and the ultrametric pins the profile. | PROVED | LIVE | NOTE |
+| K.cyclotomic.the_conductor_acceptance_test_screens_every_import | The safety condition is FALSE at every conductor with an odd prime factor and TRUE on the full pair-free census at H = 8 and 16, so the two-power hypothesis is its entire content. Any imported tool that cannot distinguish H = 6 from H = 8 therefore cannot close it. Twelve imports were screened this way and every one either failed the test or was already banked. | MEASURED | LIVE | COMMIT |
 | K.cyclotomic.the_galois_energy_and_the_ramified_residue_are_one | For any element of the cyclotomic ring, the mean squared modulus over the Galois orbit equals the element modulo the ramified prime. So the Galois energy is odd exactly when the element is a unit there -- the archimedean energy and the 2-adic residue are one quantity read two ways, and the parity lemma is about elements, not about records. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.the_galois_tree_is_a_merkle_tree | The binary tree of subfields under Q(zeta_{2h}) is a Merkle tree whose hash is the relative norm and whose root is N_Q(e_j(T)) in Z; depth is preserved at every node, so the safety condition is exactly "root hash nonzero" and the rung ladder is its 2-adic expansion. Its odd part is the residue (E4), and (E4) is not empty. | PROVED | LIVE | NOTE |
 | K.cyclotomic.the_ground_state_law_is_not_a_two_adic_accident | The ground-state law and the Frobenius tower hold at EVERY prime, not just at 2, in two lines from the q-binomial theorem. So the campaign's difficulty is not that these laws are 2-adic accidents; measured, the law also holds for every full section, strengthening an earlier inequality to an equality. | PROVED | LIVE | COMMIT |
+| K.graph.the_matching_graph_carries_no_clique_or_colouring_invariant | The matching graph on J-subsets, edges joining sums that differ by h, is a disjoint union of complete bipartite graphs, because c to c+h is an involution. It is therefore bipartite and triangle-free with maximum clique 2 and chromatic number 2, so every clique and colouring invariant of it is constant. The Delsarte, Lovasz and Schrijver apparatus built for the conflict graph has no analogue here. | PROVED | LIVE | COMMIT |
 | K.padic.a_tie_at_the_ramified_prime_is_broken_by_parity | Uniqueness of the minimal term was banked twice as settled -- PROVED on 2026-09-08, then restated as (U) and measured on 1146 cells -- and it is false. What is true is proved in two lines: every minimising term is p^min times a unit, every unit is 1 mod p, so v equals the minimum exactly when the minimiser count is ODD. | PROVED | LIVE | NOTE |
 | K.padic.mod_2_is_the_condition_not_an_approximation | The rung-a condition IS 'e_j = 0 mod 2' in Z[zeta_{2^a}], because v(2) = 2^{a-1} is exactly the demanded valuation. Working mod 2 is not a leading-order approximation — it is the condition, and everything derived at that precision is an identity. | PROVED | LIVE | COMMIT |
 | K.padic.the_newton_polygon_is_the_distance_profile | Expanding the record polynomial at a polygon point gives an exact triangular identity in the displacements, and since v(zeta^s - zeta^t) = 2^{v_2(s-t)}, the p-adic Newton polygon of a record IS the 2-adic distance profile of the set from that point. Because the residue field is F_2, every leading coefficient is a parity count. | PROVED | LIVE | COMMIT |
@@ -2258,7 +2261,7 @@
 | Q.phase_word_p2_nonzero | Does every phase word with p_2 != 0 have e_3 outside p_3? With the full-like theorem this would give safety(3) with no strata. | historically: safety(3) with no stratification. Superseded as a route by the section-79 proof, but it remains the only surviving 3-adic statement and would give a second, independent proof |
 | Q.safety_j | Is safety(j) true for j >= 4 -- does every pair-free T with \\|T\\| >= j have e_j(T) != 0? | the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j |
 
-**Not read yet** — 1167 mention(s) of 'elementary symmetric function e_j(T)', 'e j', 'e_j' across 282 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1131 mention(s) of 'elementary symmetric function e_j(T)', 'e j', 'e_j' across 277 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -2270,10 +2273,10 @@
 | 27 | notes/PRIZE_PROOF_NS1005_20260908.md |
 | 26 | notes/LIT_RESEARCH_PROMPT_SMOOTH_DOMAIN_20260908.md |
 | 26 | CHAIN_PAPER.md |
-| 19 | notes/BRIEFING_FOR_A_NEW_AGENT_20260917.md |
 | 16 | notes/PRIZE_PROOF_ROUND585_20260827.md |
 | 16 | notes/GALERKIN_ENERGY_GATE_20260915.md |
 | 15 | Proxigap/Domain/ROUTES.md |
+| 13 | notes/THE_SYMBOLIC_CHAIN_20260917.md |
 
 ## `O.eps_ca` — the correlated-agreement error eps_ca
 

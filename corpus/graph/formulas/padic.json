@@ -191,6 +191,54 @@
   },
   "verified_how": "B1 checks the identity as ring elements; B2 checks the valuation line on 598 cells at h = 8, 16, 32 with corner layers included; B4 checks the Walsh reading; B5 checks the generating product. Harness experiments/ns1003dp_binomial.py (5 s), banked in the same commit."
  },
+ "M.cascade_ceiling": {
+  "area": "padic",
+  "expr": "e_j(T) != 0  =&gt;  v(e_j(T)) &lt; h ( floor(log2 C(n,j)) + 1 )   -- the even-tie cancellation survives at most floor(log2 C(n,j)) whole octaves",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "Any T contained in Z/H and any j, H = 2h. Two steps, both elementary. (C1) {zeta^c}_{c&lt;h} is a Z-basis of the ring of integers and 2 = pi^h times a unit, so v(e_j) &gt;= hm iff 2^m divides every coefficient in that basis. (C2) the coefficient of zeta^c is D_c = N_c - N_{c+h} and sum_c |D_c| &lt;= C(n,j), since sum_c (N_c + N_{c+h}) = C(n,j). Combining: if e_j is nonzero some D_c is nonzero, and 2^m dividing it forces 2^m &lt;= C(n,j). No hypothesis on T -- fold-injectivity is not used.",
+  "kind": "INEQUALITY",
+  "latex": "e_j(T)\\neq 0\\ \\Longrightarrow\\ v\\bigl(e_j(T)\\bigr)\\;&lt;\\;h\\Bigl(\\bigl\\lfloor\\log_2\\tbinom{n}{j}\\bigr\\rfloor+1\\Bigr)",
+  "payoff": "Converts an open-ended worry into a bounded one: the even-tie cancellation cannot run forever, so there are exactly two outcomes and never a third -- either it dies within the ceiling and the record is nonzero with a computed valuation, or the record is exactly zero. It guarantees that a quantitative threshold exists to be proved, rather than an infinite regress to be feared. The ceiling is far above where cancellation actually stops, so it does not by itself decide the safety condition.",
+  "provenance": [
+   {
+    "commit": "5ca15739",
+    "date": "2026-09-17",
+    "file": "notes/THE_CASCADE_CEILING_20260917.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D_c": {
+    "range": "c &lt; h",
+    "role": "the coefficient of zeta^c in the Z-basis, equal to N_c - N_{c+h}"
+   },
+   "N_c": {
+    "range": "c in Z/H",
+    "role": "the number of j-subsets of T whose sum is c mod H"
+   },
+   "T": {
+    "range": "n = |T|, no hypothesis",
+    "role": "any subset of Z/H"
+   },
+   "h": {
+    "range": "h = 2^k",
+    "role": "half-conductor"
+   },
+   "j": {
+    "range": "0 &lt; j &lt; n",
+    "role": "the layer"
+   },
+   "v": {
+    "range": "non-negative integers or infinity",
+    "role": "the pi-adic valuation, v(2) = h"
+   }
+  },
+  "verified_how": "experiments/ns1003fh_cascade.py (PASS C1-C6, about 2 min, stdlib): C1 verified for m = 0..5 on 5748 cells, C2 verified on 446 cells together with the identity that the zeta^c coefficient is D_c, and the combined bound verified on 1461 cells at h = 4..32 with no violation. The bound sum_c |D_c| &lt;= C(n,j) is attained, ratio 1.0000, whenever no two j-subsets have antipodal sums."
+ },
  "M.checkerboard_multiplicity": {
   "area": "padic",
   "expr": "on the ruler-Toeplitz cost matrix C_{r,l} = 2^{v_2(w+r-l+1)} - 1:  the zero entries are ONE DIAGONAL PARITY CLASS, a zero-cost assignment exists iff nw is even, and then  mu = ceil(n/2)! floor(n/2)!  -- which is ODD iff n &lt;= 2",

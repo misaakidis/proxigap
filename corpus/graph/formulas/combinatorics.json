@@ -285,7 +285,7 @@
   "payoff": "A certificate in one product and one parity -- no cases, no constants, no counting -- and it is section-free by construction. Safety is translation invariant (e_j(T+t) = zeta^{jt} e_j(T)) while sigma(V+t) = sigma(V) + mt, so for ODD m the sigma condition can always be arranged by translating and the binomial condition suffices alone.",
   "provenance": [
    {
-    "anchor": "$$e_j(T)=0 \\iff \\{\\,τ(A) : |A|=j\\,\\}\\ \\text{is a union of \\textbf{antipodal pairs}}.$$",
+    "anchor": "$$e_j(T)=0 \\iff \\{\\,\u03c4(A) : |A|=j\\,\\}\\ \\text{is a union of \\textbf{antipodal pairs}}.$$",
     "commit": "a9dd6a32",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -354,5 +354,58 @@
    }
   },
   "verified_how": "Exhaustive at h = 8 over all 2 240 (wall, section, layer) triples and sampled at h = 16; the base case extended to 984 832 transversal-layer pairs and 3 194 880 wall-pair triples at h = 16, 32 in the amendment. Harness experiments/ns1003cl_rootsum.py."
+ },
+ "M.vanishing_equivalence_chain": {
+  "area": "combinatorics",
+  "expr": "M(T) = 0  &lt;=&gt;  e_J(T) = 0  &lt;=&gt;  (y^h + 1) | A_J^T in Z[y]  &lt;=&gt;  N_c = N_{c+h} for all c  &lt;=&gt;  the J-subsets admit a perfect matching S &lt;-&gt; S' with sigma(S') = sigma(S) + h",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "H = 2^{k+1}, h = H/2, T a subset of Z/H with n = |T| = 2J at the middle layer for the M(T) clause; the remaining four are equivalent at every layer. A_J^T(y) = sum over J-subsets of y^{sigma(S)} in N[y], with INTEGER exponents, not exponents mod H. Gamma(T,J) has the J-subsets as vertices and joins S to S' when sigma(S') = sigma(S) + h. The fourth clause is Lam-Leung at p = 2. IMPORTANT: the equivalence with the matching clause is not a translation but the hypothesis -- it fails at H = 6, where T = {0,2,4}, J = 1 has e_1 = 0 while Gamma has no edges at all.",
+  "kind": "IDENTITY",
+  "latex": "M(T)=0\\iff e_J(T)=0\\iff (y^h+1)\\mid A_J^T\\iff N_c=N_{c+h}\\ \\forall c\\iff \\Gamma(T,J)\\ \\text{has a perfect matching}",
+  "payoff": "The dictionary that lets the open problem be handed to a combinatorialist with none of the campaign's apparatus: no cyclotomic field, no valuation, no representation theory. It is what makes the polynomial form (not divisible by y^h+1) and the graph form (no perfect matching) usable as statements of the same question, and it names which clause carries the two-power hypothesis.",
+  "provenance": [
+   {
+    "commit": "46fe20db",
+    "date": "2026-09-17",
+    "file": "notes/ROUTE_2_SPLIT_20260917.md"
+   },
+   {
+    "commit": "e8a96cc3",
+    "date": "2026-09-17",
+    "file": "notes/COLOURING_AND_CLIQUES_20260917.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A_J^T": {
+    "range": "degree sigma of the top J elements",
+    "role": "the subset-sum polynomial sum_{|S|=J} y^{sigma(S)} in N[y]"
+   },
+   "Gamma": {
+    "range": "one graph per (T,J)",
+    "role": "the matching graph on J-subsets, edges when the sums differ by h"
+   },
+   "J": {
+    "range": "0 &lt; J &lt; n",
+    "role": "the layer"
+   },
+   "M(T)": {
+    "range": "defined at the middle layer n = 2J",
+    "role": "the mean over psi of the product of cos(psi + pi t/H) over t in T, a REAL number"
+   },
+   "N_c": {
+    "range": "c in Z/H",
+    "role": "the number of J-subsets with sum c mod H"
+   },
+   "T": {
+    "range": "n = |T|",
+    "role": "the index set, a subset of Z/H"
+   }
+  },
+  "verified_how": "experiments/ns1003fk_route2.py (PASS R1-R5, 15 s, stdlib): verified by exact polynomial division on 25 witnesses and by agreement on 200 pair-free sets. experiments/ns1003fp_coloring.py (PASS G1-G6, 30 s) verifies the matching clause on all 9926 cases at H = 8 and 16, and exhibits the H = 6 failure of that clause."
  }
 }

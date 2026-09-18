@@ -345,7 +345,7 @@
     "kind": "implies",
     "provenance": [
      {
-      "anchor": "§3 is the\n   coding-theoretic symptom; this is the arithmetic cause.",
+      "anchor": "\u00a73 is the\n   coding-theoretic symptom; this is the arithmetic cause.",
       "commit": "bfc20210",
       "date": "2026-08-20",
       "file": "LANDING_DIGITAL.md"
@@ -536,6 +536,31 @@
   "status": "PROVED",
   "verified_how": "R44 (Domain track)"
  },
+ "K.cyclotomic.no_positive_kernel_can_certify_the_middle_record": {
+  "domains": [
+   "D.cyclotomic",
+   "D.signal"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Closes the positive-kernel route for this object, with the second obstruction stated in a hypothesis-blind form that also rules out repairs. It is a concrete instance of the general pattern that instruments insensitive to the conductor cannot decide the condition.",
+  "precise": "Half-angle factoring puts the Fourier support of the cosine product on EVEN frequencies only, so an integral against a density sees the kernel only through its even Fourier coefficients, and isolating the record means those coefficients are a delta. Such kernels can be non-negative, but every isolating kernel, positive or not, returns the flat-measure value to 1e-9; a control kernel that is positive but NOT isolating differs by about 0.1, that is, it stops computing the object. The second obstruction is sharper: the cosine product has exactly 2n simple zeros per period, and that count is blind to the hypothesis.",
+  "provenance": [
+   {
+    "commit": "43e4f2c0",
+    "date": "2026-09-17",
+    "file": "notes/ROUTE_1_CLOSED_20260917.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "A positive kernel cannot certify the middle record nonzero, for two independent reasons either of which suffices. Any isolating kernel returns exactly the flat-measure value, so positivity is free and empty -- it recomputes the object rather than certifying it. And pointwise positivity is unavailable: the zero count per period is the same with and without the hypothesis.",
+  "states": "M.middle_record_is_one_real_cosine_mean",
+  "status": "PROVED",
+  "verified_how": "experiments/ns1003fj_kernel.py (PASS P1-P6, 20 s, stdlib): three explicit non-negative isolating kernels are exhibited and all return the flat-measure value to 1e-9, against a positive non-isolating control that differs by about 0.1; the zero count is verified equal for fold-injective and non-fold-injective sets at three parameter pairs, 8/8 at (h,n) = (4,4), 12/12 at (8,6) and 8/8 at (8,4)."
+ },
  "K.cyclotomic.one_identity_replaces_the_wall_calculus": {
   "concepts": [
    "C.fold",
@@ -555,7 +580,7 @@
   "payoff": "Retires four pieces of machinery as DERIVED corollaries rather than deleting them -- the octave gap, T1's hand-built proof with its octave-gap lemma, section 96's measured wall function, and S1' as a guessed certificate -- and removes a case from the bookkeeping, since the cap and the vanishing of the ground turn out to be the same condition. Half of (K1) then falls to Lucas in one line: every EVEN layer is free, for every section.",
   "provenance": [
    {
-    "anchor": "The octave `h` in (C) **is** `v(2)`. Every \"`h`\" that this campaign has been tracking — the octave",
+    "anchor": "The octave `h` in (C) **is** `v(2)`. Every \"`h`\" that this campaign has been tracking \u2014 the octave",
     "commit": "7f8c0684",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -739,6 +764,50 @@
   "states": "M.butterfly_split_by_parity",
   "status": "PROVED",
   "verified_how": "Both the identity and the fold-injectivity equivalence are proved; the parity argument is three lines. Diagnosis of the failed earlier induction recorded in the same section."
+ },
+ "K.cyclotomic.the_conductor_acceptance_test_screens_every_import": {
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "evidence": [
+   {
+    "harness": "experiments/ns1003fd_repdict.py (PASS D1-D8), ns1003fe_channels.py (PASS C1-C9), ns1003fn_qi_tools.py (PASS W1-W5), ns1003fb_noimports.py -- all stdlib, all re-run green",
+    "null": "that a structural import can close the condition without knowing the conductor is a power of two",
+    "scale": "the falsifier verified at 36 conductors; the positive side exhaustive over the full pair-free census at H = 8 (72 sets) and H = 16 (6544 sets); twelve tools screened -- slopes, consimilarity, spinors, real structures, Jordan type, antilinear maps, SU(n)/representation theory, generalized Pauli, quantum information, Lee-Yang, positive kernels, Clifford-cyclotomic synthesis",
+    "verdict": "every one failed the test or was already banked. Generalized Pauli is the sharpest case: Sylvester's clock and shift satisfy every Weyl-Heisenberg relation IDENTICALLY at d = 6 and d = 8, so no consequence of those relations can decide between them. The null is FALSE.",
+    "what": "whether a candidate imported tool can separate the conductors where the safety condition holds from those where it fails"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Cheap, decisive triage that belongs before the effort rather than after it. It closes a whole class of prospecting rather than an instance, and it explains the common failure mode of the imports tried: they are conductor-agnostic, so no consequence of them can separate the true case from the false one.",
+  "precise": "The falsifier is explicit and costs nothing: at any conductor with an odd prime factor p, T = {i.H/p} is pair-free with e_1(T) = 0, smallest instance H = 6, T = {0,2,4}. The test is a SCREEN applied before the work, not a theorem: a tool that passes it is not thereby useful, but a tool that fails it is provably unable to close the condition alone. A later refinement records that the test judges a tool used ALONE -- inside a chain another link may supply the conductor-sensitivity.",
+  "provenance": [
+   {
+    "commit": "2a9dbb5b",
+    "date": "2026-09-17",
+    "file": "notes/BRIEFING_FOR_A_NEW_AGENT_20260917.md"
+   },
+   {
+    "commit": "70e6ddd5",
+    "date": "2026-09-17",
+    "file": "notes/WHAT_MATH_IS_MISSING_20260917.md"
+   },
+   {
+    "commit": "fb4e57dc",
+    "date": "2026-09-17",
+    "file": "notes/THE_REPRESENTATION_IS_A_CHOICE_20260917.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The safety condition is FALSE at every conductor with an odd prime factor and TRUE on the full pair-free census at H = 8 and 16, so the two-power hypothesis is its entire content. Any imported tool that cannot distinguish H = 6 from H = 8 therefore cannot close it. Twelve imports were screened this way and every one either failed the test or was already banked.",
+  "states": "M.vanishing_equivalence_chain",
+  "status": "MEASURED",
+  "verified_how": "The falsifier construction is exact and verified at 36 conductors (ns1003fg_adversary.py, PASS A1-A5); the positive side is an exhaustive census, not a sample; the Weyl-Heisenberg identity at d = 6 and d = 8 is checked relation by relation in ns1003fe_channels.py C1."
  },
  "K.cyclotomic.the_corner_is_a_containment_and_self_similar": {
   "concepts": [
@@ -972,7 +1041,7 @@
   "payoff": "Converts the residue from a parametric obligation into an enumerable one at the conductor the prize names, and makes T1-prime unconditional by supplying the ground law it assumed. The half-circle functional equation that closes b = 2 also gives every coefficient digit by digit, so the remaining thirteen cells are open to a digit-level attack rather than a search.",
   "provenance": [
    {
-    "anchor": "> **The residual open corner is exactly `a ≥ 3` **and** `b ≥ 3` (with `a+b > k`).**",
+    "anchor": "> **The residual open corner is exactly `a \u2265 3` **and** `b \u2265 3` (with `a+b > k`).**",
     "commit": "99035831",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -1090,7 +1159,7 @@
     "file": "THE_OCTAVE_CHAIN.md"
    },
    {
-    "anchor": "**What is therefore proved — the wall-pair theorem.** `e_j(T)\\ne 0` with `v(e_j(T))` known exactly,",
+    "anchor": "**What is therefore proved \u2014 the wall-pair theorem.** `e_j(T)\\ne 0` with `v(e_j(T))` known exactly,",
     "commit": "618aff92",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -1123,7 +1192,7 @@
   "payoff": "Reduces the wall-pair problem to an accounting with one open cell type, and closes the first corner column ever closed from a parametric statement rather than a scan. It also corrects an expectation: safety(3) sits in the OPEN row, since 3 is 3 mod 4, so it is not a consequence of anything proved here and was closed separately by the endgame kill. And the open row has no ceiling -- Theorem 41 gives only a strict lower bound there, which is the same second-digit wall as sections 74, 77(g) and 80.",
   "provenance": [
    {
-    "anchor": "**What is open.** `(K1)` at corner triples with `j ≡ 3 \\pmod 4` and `j ≥ 7`",
+    "anchor": "**What is open.** `(K1)` at corner triples with `j \u2261 3 \\pmod 4` and `j \u2265 7`",
     "commit": "88a3b01d",
     "date": "2026-09-11",
     "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
@@ -1211,7 +1280,7 @@
   "payoff": "Two independent confirmations of where the problem actually lives, so the residue is not an artefact of one certificate's blind spot. And 16 = 2^4 is the wall's depth a at least 4 -- \"four folds above an odd horizon\" -- which is the prize family's own reading, so the residue is the instance and not a corner case beside it.",
   "provenance": [
    {
-    "anchor": "$$\\textbf{S1}'\\qquad C_j ∉ \\operatorname{im}Ψ_j \\;\\Longrightarrow\\; e_j(T) ≠ 0 \\ \\text{ for every section.}$$",
+    "anchor": "$$\\textbf{S1}'\\qquad C_j \u2209 \\operatorname{im}\u03a8_j \\;\\Longrightarrow\\; e_j(T) \u2260 0 \\ \\text{ for every section.}$$",
     "commit": "85931021",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -1336,7 +1405,7 @@
     "file": "THE_OCTAVE_CHAIN.md"
    },
    {
-    "anchor": "give `106`, while deep sections reach `144`. So `[X]` **\"bounded flip weight suffices\" is false** —",
+    "anchor": "give `106`, while deep sections reach `144`. So `[X]` **\"bounded flip weight suffices\" is false** \u2014",
     "commit": "3e349af6",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -1367,7 +1436,7 @@
   "payoff": "The concrete answer to whether indexing what is already known pays: it produced a result, not just a retrieval. Theorem 41's three hypotheses are the wall-pair shape VERBATIM -- size u/2 - 2 = h - 2 = |T|, h - 2 even, non-lift -- so the match was exact and had simply never been seen, which is the duplication failure running the other way round.",
   "provenance": [
    {
-    "anchor": "2026-08-30) — surfaced by the corpus sweep, cited by no lane before. Its content is the parity",
+    "anchor": "2026-08-30) \u2014 surfaced by the corpus sweep, cited by no lane before. Its content is the parity",
     "commit": "88a3b01d",
     "date": "2026-09-11",
     "file": "notes/HANDOFF_NS1003_20260907.md"

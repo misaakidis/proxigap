@@ -4939,3 +4939,69 @@ valuation profile, the ground-state law, and the refuted inequality's own term-v
 sections was allowed to stand on one family.
 
 `STATE.json` → `mode: incremental`, watermark **unchanged** at `dafe5d9d`; `batch: 78`.
+
+---
+
+## Batch 79 — 2026-09-18: the 25 commits below `d2cd5b09`, walked backwards
+
+**Bound that ended the batch: the 25-commit ceiling.** `8e7277f4` down to `2ab8996a`, all dated
+2026-09-17, all substantive (each adds a note plus a harness) — 24 substantive notes in the window
+against a ceiling of 8, so **Gate 0 was applied strictly**: the commit messages were the content
+source and only one note was opened. Six of the seven nodes are therefore `read_depth: COMMIT`; they
+were written at NOTE and **downgraded before the commit**, which is the honest reading and is
+recorded here rather than quietly fixed. The exception is `M.cascade_ceiling`, whose note was read
+and edited substantively earlier the same session.
+
+**Gate 4 first.** The candidates were confronted against the graph before anything was written. Four
+came back with **zero hits** — the equivalence chain, the cosine mean, the Klein gate, and the
+Jordan-type closure. `M.cascade_collapse` and `M.gap_level_theorem` are *different* objects and do
+not cover the cascade ceiling. `K.coding.safety_off_the_corner_by_domination` is the fold/Frobenius
+domination for `h ∤ d(j+1)`, **not** the mod-2 corner form of `d4b3151c` — so that candidate is
+adjacent to a 64-hit neighbourhood and was **deferred, not banked**: it needs a proper corner
+confrontation, and minting into that area on a commit-message read is how a second name for one
+object gets created.
+
+**Seven nodes.**
+
+`M.cascade_ceiling` `[PROVED]` — `e_j(T) ≠ 0 ⟹ v < h(⌊log₂C(n,j)⌋+1)`. Two elementary steps, no
+hypothesis on `T`. Its value is structural: there are exactly two outcomes and never a third, so a
+quantitative threshold *exists* to be proved rather than an infinite regress to be feared. Batch 78
+already leans on it.
+
+`M.vanishing_equivalence_chain` — five equivalent forms of the vanishing condition, ending in a
+perfect-matching statement. This is the node that lets the problem be handed to a combinatorialist
+with none of the campaign's apparatus. Its `holds_when` records which clause carries the hypothesis:
+the matching equivalence **fails at `H = 6`**, so it is not a translation.
+
+`K.cyclotomic.the_conductor_acceptance_test_screens_every_import` — the highest-leverage row in the
+batch, and six commits converge on it. The condition is false at every conductor with an odd prime
+factor and true on the full pair-free census at `H = 8, 16`, so a tool that cannot separate `H = 6`
+from `H = 8` cannot close it. Twelve imports screened, all failed or already banked. The sharpest
+case is in the evidence: Sylvester's clock and shift satisfy every Weyl–Heisenberg relation
+*identically* at `d = 6` and `d = 8`.
+
+`M.middle_record_is_one_real_cosine_mean` `[PROVED]` — at the middle layer the record is an explicit
+unit times **one real number**. `K.cyclotomic.no_positive_kernel_can_certify_the_middle_record`
+`[PROVED]` then closes the route that reformulation opens, with two independent obstructions, the
+second stated in a hypothesis-blind form so repairs are ruled out too.
+
+`K.graph.the_matching_graph_carries_no_clique_or_colouring_invariant` `[PROVED]` — the matching graph
+is a disjoint union of complete bipartite graphs, so every clique and colouring invariant is
+constant and the Delsarte/Lovász/Schrijver apparatus has no analogue. A closure that saves effort
+rather than an instance.
+
+`M.klein_parity_gate` `[PROVED]` — Lam–Leung plus complementation give a Klein four-group action;
+odd `σ(U)` makes every orbit size 4, so `4 | C(2J,J)`, and Kummer turns that into `s_2(J) = 1 ⟹
+σ(U)` even. Half the configurations excluded at every conductor, elementary throughout. It also
+**locates** where a neighbouring conjecture broke: reflective sets have even rotation, so the
+odd-rotation stratum the gate permits is disjoint from the reflective locus.
+
+**Deferred, with reasons.** The mod-2 corner form (`d4b3151c`) — adjacent to a heavily populated
+neighbourhood, needs a note-depth confrontation. The `(RSC)` refutation (`5130410d`) — zero hits in
+the corpus, so it is genuinely unbanked and should be a closure in a later batch; not taken here
+because the standing instruction for this stretch is to keep the corpus lean. The QI dictionary, the
+FGKM `v_K = 2v_{K+}` conversion, the periodic-corner proof and the Jordan-type closure are all real
+and all still unbanked.
+
+`STATE.json` → `mode: incremental`, watermark **unchanged** at `dafe5d9d`; cursor `2ab8996a`;
+**66 commits remain** in the gap. Batch 80 starts at `2ab8996a~1` and goes backwards.
