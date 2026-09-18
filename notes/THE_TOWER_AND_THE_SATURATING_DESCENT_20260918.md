@@ -81,7 +81,20 @@ Climbs cited from `THE_ONE_OPEN_PROBLEM_20260916.md:122-124, :137-138` and
 `LITERATURE_AND_GEXPANSION_20260916.md:197-198`, not re-derived. Outside §106(d)'s `h = 128`
 enumeration these are **the only `v ≥ 3h` values known in the repository**.
 
-## 2. `(D)` is attained — and that reframes a search the campaign has been running blind
+## 2. `[X]` `(D)` — this section is WRONG, and corrected in `DERIVING_THE_TOWER_LAW_20260918.md`
+
+> **`[X]` Withdrawn the same day.** This section claimed *"`(D)` is attained with equality at four
+> consecutive conductors"* and concluded `(D)` **cannot be improved**. Both halves are wrong. The
+> table below tests the recursion `v_h = 2v_{h/2} + h/2` between consecutive **tower members**;
+> `(D)`'s right-hand side uses the **even-class factor `A`**, a different set (the tower member at
+> `h/2` carries the odd flips, `A` does not). They agree at `h = 32, 64` and diverge at `h = 128`
+> (`A` gives `154`, the tower member `160`). And **`(D)` is not tight — it is FALSE**: violated by
+> `12` at `h = 128` and by exactly `h/4` at `h = 256, 512, 1024`
+> (`experiments/ns1003fv_derivation.py`, V4). Ledger #33 is now a refutation, not an open problem.
+> The recursion below stands as measured; only its identification with `(D)`, and the "tight"
+> conclusion, are withdrawn.
+
+## 2. The tower-to-tower recursion ~~— `(D)` is attained~~
 
 > **`(D)`** `v_h ≤ 2·v_{h/2} + h/2` — `DESCENT_INEQUALITY_CONJUGATION_20260912.md:16`
 
@@ -98,12 +111,13 @@ obvious dominance derivation `[X]` retracted at `:2913`. On the tower:
 | 512 | `1652` | `1896` | 244 |
 | 1024 | `3316` | `3816` | 500 |
 
-> **`(D)` is attained with equality at four consecutive conductors** (`k = 4,5,6,7`).
+> The tower's own step is exactly `+h/2` at four consecutive conductors (`k = 4,5,6,7`).
+> `[X]` This is **not** a statement about `(D)`; see the banner above.
 
-So `(D)` **cannot be improved**, and the campaign has been hunting a mechanism for an inequality that
-is *tight*. No slack-based or dominance argument can produce it — which is exactly consistent with
-`:2913`'s retraction of precisely such an argument. That retraction was not a failure of ingenuity;
-the object it was trying to dominate has no room in it.
+`[X]` *The paragraph that stood here concluded that `(D)` cannot be improved. Withdrawn — see the
+banner. What `:2913`'s retraction of the "obvious derivation" was really pointing at is now clear:
+the record is set by **cancellation among the deepest terms**, not by domination, and that is also
+why `(D)` itself fails.*
 
 ## 3. The loss saturates — this is the guessed mechanism
 
@@ -128,8 +142,8 @@ always.
 ## 4. The guess, and the backtrack
 
 > ### The prize proof is a conductor descent whose loss saturates.
-> **(G1)** `(D)`: `v_h ≤ 2v_{h/2} + h/2` — one conductor per step.
-> **(G2)** `(D)` is attained with equality at `k = 5,6,7`, and then the loss **saturates**.
+> **(G1)** the tower-to-tower recursion `v_h ≤ 2v_{h/2} + h/2` — `[X]` **not** `(D)`, which is false.
+> **(G2)** it is an equality at `k = 4,5,6,7`, and then the loss **saturates**.
 > **(G3)** A constant loss makes the increments summable, so `v/h → 13/4` and `v < 4h`.
 > **(G4)** `v < ∞ ⟹ e_j(T) ≠ 0`, which is `(K1)`.
 
@@ -139,9 +153,9 @@ measurement in the repository.
 
 | link | status |
 |---|---|
-| **(L1)** `(D)` itself | **OPEN.** Six sub-lemmas proved in `DESCENT_INEQUALITY_CONJUGATION_20260912` — (CP), (SD), evenness, (RS), the opposite-parity no-tie, the complementation orbits — reducing `(D)` to the alternative `(Dα)/(Dβ)`; that note's own table says **"(D) in general — still open"** |
+| **(L1)** `(D)` itself | **`[X]` REFUTED** the same day — violated by `12` at `h = 128` and by `h/4` at `h = 256, 512, 1024` (`ns1003fv`, V4). Its six sub-lemmas in `DESCENT_INEQUALITY_CONJUGATION_20260912` are untouched; the inequality they were reducing is false |
 | **(L2)** the closed-form law | trunk **banked and wrongly `[X]`-ed**, un-retracted here; residual **new**; the pair exact at nine conductors |
-| **(L3)** `(D)` is **tight** | **NEW** — reframes (L1); no slack or dominance argument can work |
+| **(L3)** ~~`(D)` is tight~~ | **`[X]` WITHDRAWN** — the test was of the tower-to-tower recursion, not of `(D)` |
 | **(L4)** the loss saturates | **THE GAP** — three data points (`c = 12` at `h = 512, 1024, 2048`), one of them a prediction made in advance and then confirmed |
 | **(L5)** the tower is **not** the maximum | **Established against the guess** — see §5 |
 | **(L6)** `(T)` transversality | §106(c) `:2598`'s named gap, unchanged: *"a system of forms of full rank can still have a common zero … a proof of (T) in general is the missing structural piece"* |
@@ -210,3 +224,12 @@ standing caveat (`UP_LOCUS_REFUTED_20260915` §3(c)), even `(K1)` would not by i
 safety.
 
 **The prize is not proved.**
+
+---
+
+## Addendum, same day
+
+`notes/DERIVING_THE_TOWER_LAW_20260918.md` **derives** the residual branch of §1's law:
+`v = 2(5h/4 − 6) + h/2 + h/4 = 13h/4 − 12` — twice §84's ground state one conductor down, plus
+`D3`'s unique shallow index of the rigid odd factor, plus an excess of `h/4` which is the one term
+still only measured. It also refutes `(D)` and withdraws §2 above.

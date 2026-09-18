@@ -7,7 +7,7 @@ retracted. **The prize is not proved.***
 
 ---
 
-## 0. Read this first: nine things that will otherwise cost you a round
+## 0. Read this first: ten things that will otherwise cost you a round
 
 1. **`notes/HOW_TO_PROVE_SAFETY_20260914.md` §3.6 ranks three routes. Its ranking is superseded.**
    It calls Route C (Coleman norm-coherence) *"the only route that would prove `(K1)` outright"* and
@@ -61,9 +61,18 @@ retracted. **The prize is not proved.***
    **`v = min(h(k−1)/2,\ 13h/4 − 12)`** — exact at `h = 8 … 2048`. The trunk half was already in
    `THE_ONE_OPEN_PROBLEM:78-81` and marked `[X]` refuted on a **greedy lower bound**; that
    retraction is now withdrawn. Consequences: the tower beats every banked climb by `≈ 29 %`, `(D)`
-   is **attained with equality** four times running (so no slack or dominance argument can prove
-   it), and the descent loss saturates at `12`. **But the tower is not the global maximum** — `30`
+   and the descent loss saturates at `12`. **But the tower is not the global maximum** — `30`
    at `h = 16` (exhaustive) and §106(d)'s `406` at `h = 128` both exceed it.
+10. **`[X]` `(D)`, the descent inequality (ledger #33), is REFUTED** —
+   `notes/DERIVING_THE_TOWER_LAW_20260918.md`. On the tower above it holds with equality at
+   `h = 32, 64` and is violated by `12` at `h = 128` and by exactly `h/4` at `h = 256, 512, 1024`.
+   `D4` verified it on `33 668` sections including *"200 sections at `h = 128` … across
+   `a = 2,…,6`"* — our witness is `h = 128, a = 6`, and `200` out of `2^{126}` missed it. The
+   record is set by **cancellation among the deepest terms** (the ultrametric minimum has even
+   multiplicity and cancels), not by domination of any single term, which is why `(D)`'s named
+   term does not bound it. The same note **derives** the tower's residual law:
+   `v = 2(5h/4 − 6) + h/2 + h/4 = 13h/4 − 12` — twice §84's ground state one conductor down, plus
+   `D3`'s unique shallow index, plus an excess of `h/4` that is the one remaining measured input.
 
 
 

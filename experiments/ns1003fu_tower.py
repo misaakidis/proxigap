@@ -27,8 +27,8 @@ unique conductor at which the trunk law touches 3.  It did not fail by accident 
 
 THE GUESS, AND THE BACKTRACK.
 
-    (G1)  (D):  v_h <= 2 v_{h/2} + h/2      -- the crystalline descent, one conductor per step
-    (G2)  on this tower (D) is attained with EQUALITY at k = 4,5,6,7, and then the loss
+    (G1)  the tower-to-tower recursion  v_h <= 2 v_{h/2} + h/2   [X] NOT (D): (D) is FALSE
+    (G2)  it is an EQUALITY at k = 4,5,6,7, and then the loss
           c(h) = v_h - 2 v_{h/2}  collapses:  8, 16, 32, 64, 52, 12, 12  -- SATURATING
     (G3)  a constant loss makes the increments summable, so v/h -> 13/4 and v < 4h
     (G4)  v < infinity  =>  e_j(T) != 0, which is (K1).
@@ -42,7 +42,7 @@ WHAT EACH CHECK DOES:
       WAS WRONGLY RETRACTED -- THE_ONE_OPEN_PROBLEM:78-81 marks h(k-1)/2 [X] REFUTED because a
       greedy climb reached only 324 at h = 128 where the law predicts 384.  The tower gives 384.
       The retraction was a lower bound mistaken for a maximum, and must be withdrawn
-  U3  (D)'s loss table: EQUALITY at k = 4,5,6,7, strict slack after -- so (D) is TIGHT
+  U3  the TOWER-TO-TOWER recursion (NOT (D); see the [X] in that block and ns1003fv)
   U4  saturation of the loss, honestly reported as two data points
   U5  new deepest-known records at h = 256, 512, 1024, against the banked greedy maxima
   U6  SCOPE: the tower is NOT the maximum, and this is stated, not blurred
@@ -248,13 +248,19 @@ print()
 
 # ---------------------------------------------------------------------------
 print("=" * 78)
-print("U3  (D) IS ATTAINED -- EQUALITY AT THREE CONSECUTIVE CONDUCTORS")
+print("U3  THE TOWER-TO-TOWER RECURSION   [X] THIS IS *NOT* A TEST OF (D) -- SEE ns1003fv")
 print("=" * 78)
-print("  (D)  v_h <= 2 v_{h/2} + h/2        DESCENT_INEQUALITY_CONJUGATION_20260912.md:16")
-print("  THE_OCTAVE_CHAIN:2920 records it as \"33 668 confirming sections and NO MECHANISM\",")
-print("  with the obvious dominance derivation [X] retracted at :2913.")
+print("  [X] CORRECTED 2026-09-18.  This block originally read \"(D) IS ATTAINED -- EQUALITY AT")
+print("  THREE CONSECUTIVE CONDUCTORS\" and concluded that (D) is tight.  BOTH CLAIMS ARE WRONG.")
+print("  What is tested below is the recursion  v_h = 2 v_{h/2} + h/2  between consecutive TOWER")
+print("  MEMBERS.  (D)'s right-hand side uses the EVEN-CLASS FACTOR A of T, which is a DIFFERENT")
+print("  set: the tower member at h/2 carries the odd flips too, A does not.  They agree")
+print("  numerically at h = 32, 64 and diverge at h = 128 (A gives 154, the tower member 160).")
+print("  And (D) itself is FALSE on this tower -- violated by 12 at h = 128 and by h/4 above.")
+print("  See experiments/ns1003fv_derivation.py (V4) and notes/DERIVING_THE_TOWER_LAW_20260918.md.")
+print("  The recursion below stands as measured; only its identification with (D) is withdrawn.")
 print()
-print("     h       v_h    2 v_{h/2} + h/2      slack        (D)?")
+print("     h       v_h    2 v_{h/2} + h/2      slack     recursion?")
 print("   " + "-" * 60)
 eq, strict = [], []
 for h in CONDUCTORS[1:]:
@@ -264,14 +270,13 @@ for h in CONDUCTORS[1:]:
     print("  %6d %9d %16d %10d     %s"
           % (h, V_OF[h], rhs, sl, "EQUALITY" if sl == 0 else "strict, holds"))
 check("U3a", all(V_OF[h] <= 2 * V_OF[h // 2] + h // 2 for h in CONDUCTORS[1:]),
-      "(D) HOLDS at every step of the tower")
+      "the TOWER-TO-TOWER recursion v_h <= 2 v_{h/2} + h/2 holds at every step (NOT (D))")
 check("U3b", eq == [16, 32, 64, 128],
-      "(D) is ATTAINED WITH EQUALITY at k = 4, 5, 6, 7 -- four consecutive conductors")
-print("                                       => (D) CANNOT BE IMPROVED, and the campaign has been")
-print("                                       hunting a mechanism for an inequality that is TIGHT.")
-print("                                       No slack-based or dominance argument can work; that is")
-print("                                       consistent with :2913's retraction of exactly such an")
-print("                                       argument.")
+      "it is an EQUALITY at k = 4, 5, 6, 7 -- four consecutive conductors.  [X] This says")
+print("                                       nothing about (D), which is separately REFUTED")
+print("                                       (ns1003fv, V4).  What it does say is that the tower's")
+print("                                       own step is exactly +h/2 while the trunk branch runs,")
+print("                                       which is what solves to h(k-1)/2.")
 print()
 
 # ---------------------------------------------------------------------------
@@ -359,8 +364,8 @@ print("U7  THE GUESS, THE BACKTRACK, AND A FALSIFIABLE PREDICTION")
 print("=" * 78)
 print()
 print("  THE GUESS.  The prize proof is a CONDUCTOR DESCENT WHOSE LOSS SATURATES.")
-print("     (G1)  (D):  v_h <= 2 v_{h/2} + h/2")
-print("     (G2)  (D) attained with equality at k = 4,5,6,7, then the loss saturates")
+print("     (G1)  the tower-to-tower recursion v_h <= 2 v_{h/2} + h/2  [X] NOT (D); (D) is FALSE")
+print("     (G2)  equality at k = 4,5,6,7, then the loss saturates")
 print("     (G3)  constant loss => increments summable => v/h -> 13/4, so v < 4h")
 print("     (G4)  v < infinity  =>  e_j(T) != 0, which is (K1)")
 print("  The corrected keystone replacing (DEPTH2) is  v < 4h.")
@@ -368,11 +373,11 @@ print()
 print("   link                                                       status")
 print("   " + "-" * 70)
 LINKS = [
-    ("(L1) (D) itself", "OPEN -- \"no mechanism\" (OCTAVE_CHAIN:2920); six"),
-    ("", "     sub-lemmas proved, reduced to (Da)/(Db), still open"),
+    ("(L1) (D) itself", "[X] REFUTED (ns1003fv V4) -- violated by 12 at"),
+    ("", "     h = 128 and by h/4 from 256 up"),
     ("(L2) the closed-form law", "trunk BANKED and wrongly [X]-ed (U2d); residual NEW;"),
     ("", "     the pair exact at 8 conductors (U2)"),
-    ("(L3) (D) is TIGHT (equality x4)", "NEW (U3) -- reframes (L1): no slack argument"),
+    ("(L3) the recursion is exact x4", "NEW (U3) -- the tower's own step, not (D)"),
     ("(L4) the loss saturates", "THE GAP -- two data points (U4)"),
     ("(L5) the tower is not the max", "ESTABLISHED AGAINST the guess (U6)"),
     ("(L6) (T) transversality", "section 106(c):2598's named gap, unchanged"),
@@ -432,7 +437,7 @@ else:
     print("h = 2048.  The trunk branch is the law THE_ONE_OPEN_PROBLEM:78-81 already found and")
     print("WRONGLY RETRACTED -- its 384 at k = 7 is right and the greedy climb's 324 was a lower")
     print("bound (U2d).  The trunk touches 3h exactly at k = 7, which is why (DEPTH2) failed there")
-    print("and nowhere smaller (U2c).  (D) is ATTAINED four times running (U3), its loss then")
+    print("and nowhere smaller (U2c).  the tower's own step is exactly +h/2 four times (U3), its loss then")
     print("saturates at 12 for three consecutive octaves (U4, U8), and that saturation is the")
     print("guessed mechanism for (K1).")
     print()
