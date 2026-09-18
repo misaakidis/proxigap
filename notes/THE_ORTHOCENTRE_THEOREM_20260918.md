@@ -385,6 +385,10 @@ On mirror windows the mirror-symmetric sets arrive at rate `1/p` (a hundredfold 
 (`N(e_1) = 2^8·97`, `N(e_2) = 2^{14}·97^2`), nearly balanced sets, deep at `2`. **Reading:** the deviation of the window map from uniformity found in §6¹²⁷⁄₁₂₈ is the reflection discount — an exact, countable, Sierpiński-side term (it halves, and no
 more) — and the remainder is Hilbert.
 
+**Later (non-mirror windows against the prime) `[T]`.** `experiments/ns1006p_origin_vs_prime.py`: `n = 32`, `t = 6`, all `512 512` pair-free sets, all `17` split primes `97 ≤ p < 2000`, windows `(1,2)` and `(2,3)`. Origin sets occur only at `p ≤ 449`
+(`128+32, 32, 64, 32, 32` at `p = 97, 193, 257, 353, 449`) and at none of the `12` primes `577 ≤ p ≤ 1889`. In rotation orbits: `10` observed against `5.6` expected over all primes (`P ≈ 0.06`) — **not a significant excess**; and because origin sets come in orbits of `32`,
+the expected number of orbits beyond `p ≈ 500` is `< 0.3`, so this size cannot test large primes at all. Verdict: the non-mirror "excess" of §6¹²⁷⁄₁₂₈ is not established; it is compatible with a small-prime fluctuation. What *is* established is the mirror discount above.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
