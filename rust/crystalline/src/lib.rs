@@ -40,6 +40,7 @@
 pub mod air;
 pub mod fri;
 pub mod haar;
+pub mod haar_sis;
 pub mod merkle;
 pub mod sha256;
 pub mod spectrum;

@@ -136,7 +136,23 @@ full-data role** (DA reconstruction, unique decoding along paths) consumes, and 
 both roles check. Next: §6 items 3 and 4, in that order; and a Ring-SIS parameter assessment for `q = p` before any
 claim leaves this note.
 
-## 6. Next, in order (items 1–2 done: §7, §8)
+## 10. One root, two verifiers — `rust/crystalline/src/haar_sis.rs` (5 tests)
+
+Item 3, in the reference crate, over `diamantane`'s Goldilocks and NTT order (positions `c`, `c + m/2` antipodal at every level),
+`(q, N) = (257, 64)`, public keys derived from a fixed string (the publicness fence of `CRYSTALLINE.md` §4).
+
+- `HaarSisTree::commit` → `Commitment { tau_root, pe_root }`; `open(index)` → the odd parts and sibling digests.
+- **Light role** — `verify_opening`: which child the path takes is fixed by the index, never by the prover; returns the leaf
+  **and the authenticated antipodal pair of the deterministic tower at every level**.
+- **Full-data role** — `reconstruct`: any `κ` authenticated leaves → the unique polynomial → re-encode → **recommit and compare**.
+  Deterministic, exact, erasure mode; acceptance means the committed word *is* that codeword.
+- The test that states the split: a committed **non-codeword** passes the light verifier at every position, the corrupted one
+  included, and is refused by the full-data role (`NotTheCommittedWord`). The tree authenticates; only a full read, or
+  coins, tests (§8 F4).
+
+Unbenchmarked; no security level claimed.
+
+## 6. Next, in order (items 1–3 done: §7, §8, §10)
 
 1. **(C1) at the split prime**: planes of `𝔽_p` residues, the `mod p` reduction as a third defect word beside carry and
    borrow; the cost of an opening with one-word leaves (Goldilocks, as in `rust/diamantane`).
