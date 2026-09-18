@@ -133,6 +133,17 @@ exact and fibre-free.* See `K.coding.keystone_must_be_exact`.
 
 ## 3. The one open problem, stated elementarily
 
+> **Start at `notes/THE_STATEMENT_20260918.md`** — one page: the statement in its most fundamental
+> form (a `p`-group statement, no cyclotomy), why it is publishable on its own, what it does and does
+> not buy for the prize, and the eight shapes a proof **cannot** have. This section remains the
+> longer elementary account.
+>
+> `[X]` One line below is now false. It reads *"Crystalline's `8 ∤ e_j(T)` is the `r = 3` rung"* —
+> that rung is **refuted** (`notes/DEPTH2_IS_FALSE_20260917.md`): a pair-free `T` at `h = 128` has
+> `e_{63}(T) ≠ 0` and `v = 3h` exactly. The ladder framing `v < r·h ⟺ D ≢ 0 (mod 2^r)` survives; the
+> constant `3` does not.
+
+
 `notes/THE_ONE_OPEN_PROBLEM_20260916.md` is the crispest statement and should be read in full.
 Let `h = 2^k`, `ζ = ζ_{2h}`, `π = 1−ζ`, `v(2) = h`. The object is a sum of `2h`-th roots of unity
 with multiplicities, `x = Σ_c N_c ζ^c ∈ ℤ[ζ_{2h}]`.
