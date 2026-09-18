@@ -531,6 +531,43 @@ Haar–SIS node earns its place only where the path is verified *inside a circui
 **The lane's finding, turned into a design rule.** Wherever some party re-commits, consistency is free and deterministic; a proximity proof
 is what you pay for the parties who cannot. So: *first ask who needs the block to be a polynomial.*
 
+## 23. Toward the information-theoretic optimum — `experiments/ns1007n_toward_the_optimum.py` (`PASS T1–T2`, ~20 s)
+
+Where v2 stood against §20's fixed-oracle optimum: light client `41 472` bytes against `512` — **all of it authentication paths**; reconciliation
+`d` symbols at known positions (zero gap) and `2d` at unknown ones (`1.74×`).
+
+**The light client: one product, two factors set too high `[T + M]`.** `\text{bytes} ≈ \text{samples} × \text{hash bits} × \text{path length}`.
+- **The sample count is statistical.** Sample positions are the client's *private, online* coins; the producer cannot grind against them. So the
+  sample count takes a statistical parameter (40 is conventional), not the 128 binding needs; the hash stays at 256 bits. `64 → 20` samples.
+  *In v1 this split is not free:* its challenges are derived from the commitment, which **is** grindable, so they keep 128 — another cost of
+  wanting the block to be a polynomial. (Fence: a producer facing `N` clients gets `N` tries at fooling *someone*; size `λ_s` for that.)
+- **One multiproof, not `s` paths.** Measured over 2000 draws at depth 20: `297` sibling hashes for 20 leaves against `400` (`−26%`); `839` against `1280` for 64.
+- **Rate** is the remaining dial: samples fall as `1/\log_2(1/ρ)`, storage grows as `1/ρ`.
+
+> rate `1/4`: `41 472 → 12 960 → ≈ 9 650` bytes · rate `1/16`: `≈ 5 150` bytes.
+
+*Not claimed:* a lower bound for authenticating `s` symbols under a hash assumption. An algebraic commitment with one constant-size aggregated
+opening would put the client at `≈ s` symbols + one group element — the fixed-oracle optimum — for a trusted setup and a non-post-quantum
+assumption. The linear (Ajtai) commitment does **not** aggregate for free: the remainder `C − Σ_{i∈S}A_i\,\mathrm{bits}(w_i)` is an unproved short preimage — (F1) again.
+
+**Reconciliation at unknown positions: the shadow code `[T]`.** Commit, in the same header, a second systematic RS word over a **small** field whose
+data symbols are `b`-bit **tags** of the block's symbols. A reconciling node (i) corrects its own tag word with `2d` tag-parity symbols — `2db` bits,
+unique decoding; (ii) reads off *where* its guess is wrong; (iii) is now in the known-positions case — `d` data-parity symbols, erasure mode;
+(iv) re-commits and compares. Toy (`κ = 64`, `q = 12 289`, `d ≤ 8`): `300/300`, no wrong block accepted. A tag collision (probability `≈ d/q`) can only *hide*
+a difference, which the header check catches — fall back to `2d`.
+
+| symbol size `L` | unique decoding (§21) | **shadow code** `d(L + 2b)` | bound `d(L + \log_2\binom κd/d)` |
+|---|---|---|---|
+| 64 bits | `1.74×` | **`1.50×`** | `73.4 d` |
+| 512 bytes | `2.00×` | **`1.009×`** | `4105 d` |
+
+With chunk-sized symbols — the realistic case — reconciliation is **within 1% of the information-theoretic bound, by unique decoding only**, and
+every symbol used is still one the network stores anyway.
+
+**What remains `[D]`.** Light client: the authentication of `s` symbols — a compressing object, so §17's rule applies and no certificate is
+available. Reconciliation: `2b − \log_2\binom κd/d ≈ 37` bits per difference, the price of finding positions by *unique* decoding of the tag word; list
+decoding of the tag word with the header as tie-break would halve it. Both residues are lower-order in `L`.
+
 ## 12. The lane after four items
 
 | piece | what it is | status |
