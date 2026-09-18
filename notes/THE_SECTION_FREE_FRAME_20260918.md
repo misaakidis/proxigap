@@ -427,6 +427,347 @@ close to the circle at every scale. It does **not** bound the worst line — the
 of the pencil, and an average over the pencil says nothing about a maximum. (LIFT)'s counting form is
 the statement that no single twist is much better than the average.
 
+## 5⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀. Theorem 9 — an unconditional safety statement for every line, and the exact residue `[P]` / `[C]`
+
+Work on the prize directly, for an arbitrary line, with no `(K1)`.
+
+**Tower masses.** For `T ⊂ μ_n` let `α_0` be its number of unpaired points, `α_1` that of `T^2 ⊂ μ_{n/2}`, and so on; the **low mass
+below level `μ`** is `f_μ(T) := α_0 + 2α_1 + ⋯ + 2^{μ−1}α_{μ−1}` (`f_μ = 0` iff `T` is `μ_{2^μ}`-periodic). Write `M = 2^μ`, `\hat n = n/M`, `\hat N = N/M`, and
+`s = Σ_{r<M}X^rs_r(X^M)` for the `M` **slot lines** of a line `s = u + γw`.
+
+**Theorem 9.** *If `T` pierces `s` at `(γ, a)` and `a − f_μ(T) ≥ M`, then `\hat T := T^M ⊂ μ_{\hat n}` pierces **every** slot line `s_r` at the same `γ`, at rung
+`\hat a = (a − f_μ)/M ≥ 1` in `RS[μ_{\hat n}, k/M]`.* *Proof.* Theorem 6, `μ` times: each fold sends rung `a_i` to `(a_i − α_i)/2` and doubles the number
+of lines. ∎ (`8 420/8 420` slot windows at `M = 4`, `n = 16`; scratch `fold9.py`.)
+
+**Corollary (the foldable part is bounded by counting sets on a small circle).** *For every line, the distinct
+certificates at rung `a` carried by sets with `f_μ(T) ≤ a − M` number at most `Σ_{\hat a ≥ 1}\binom{\hat n}{\hat N − \hat a} < 2^{\hat n}`* — each folded set has at
+most one certificate on a nonzero slot line. **At the prize (`n = 2^{20}`) with `M = 2^{14}`: at most `2^{64}`, at every rate,
+against a budget of `2^{126.857}` — unconditionally, for every line.** With `M = 2^{13}` the same count is `≈ 2^{126.9}`: exactly
+marginal, which is why the answer point needs the *exact* census (distinct centres of gravity, Lam–Leung)
+and why the margin at `a^*` is a few bits. The bound also shows what a dangerous line must look like: every
+nonzero slot line must agree on `γ` for the same `\hat T`, so the slot lines are proportional to one folded line,
+`s = C(X)·\hat s(X^M)` — the orbit of a slot-`0` line under the twist torus of Theorem 8.
+
+**The residue, exactly.** What Theorem 9 does not reach is the class
+> `\mathcal N_{a,μ} := \{T : f_μ(T) > a − M\}` — sets carrying more unpaired mass below level `μ` than the rung can pay for,
+for which some fold has rung `≤ 0` and the relaxation says nothing. **The safety half of the prize, for every
+line, is now one statement about `\mathcal N`:**
+> ### (RESIDUE) for every line, the certificates carried by `\mathcal N_{a,μ}` number at most `\mathrm{poly}(n) + n^{O(1)}\binom nt/|𝔽|^{a−O(1)}`.
+`[M]` At `n = 32`, `N = 8`: for `a = 3` the best line found carries `24` non-foldable certificates (all with `α_0 = 3`: reflection and
+norm, two discounted conditions) against `16` foldable on the best foldable line; for `a = 4` every one of the
+three best lines found carries `8` certificates, **all foldable** (`25 532` lines; scratch `foldable.py`). So the
+discounts available to `\mathcal N` are exhausted by `a = 4` at this size, which is what (RESIDUE) predicts.
+
+`[D]` (RESIDUE) is the precise form of "generic error patterns obey the random-code bound": a set in `\mathcal N` has
+many singly occupied sites, each imposing a nondegenerate condition (the twist is invertible because
+the unpaired part is pair-free), and the claim is that on no line do more than `O(1)` of them come for free.
+It replaces (PERIOD) and the counting form of (LIFT) as the one open statement on the safety side.
+
+## 5⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀. The inverse direction: which symmetries make window conditions free, and how many `[P]` / `[D]`
+
+Turn the question round: not "which sets pierce this line" but **"which identities among `e_0,…,e_t` hold on a whole
+family of sets, and how many window conditions can they pay for?"** Argued on the circle.
+
+**One mirror pairs the window; two mirrors are impossible `[P]`.** A set reflective about an axis `ρ` has a twisted-palindromic
+locator, `e_{t−j} = κρ^{−j}e_j`. Substituting `j ↦ t−j` in the window condition `C_r = Σ_je_js_{t+r−j}` turns it into `κ'Σ_jρ^je_js_{r+j}`, so `C_r` and
+`C_{r'}` coincide on every such set iff the line's sequence is itself `ρ`-twisted mirror-symmetric about the centre `(t+r+r')/2`.
+A sequence symmetric about **two** centres is invariant under their composite, a twisted translation, hence
+geometric — a pure tone — and a pure tone pierces nothing (off the grid) or is a sparse line (on it). *Two
+mirrors make a rotation.* So a line has at most one mirror centre, and the best it can do is pair the window:
+`r ↔ a−1−r`. **A reflection halves the number of conditions and never does better.** (The horizon line of §5⅞ is
+exactly this: `u, w` symmetric about index `3½`; condition `r = 1` is self-mirrored and splits into the norm and the
+reflection relation; `r = 2` is the mirror image of `r = 0`, which defines `γ`.) `[X]` This corrects (PERIOD)'s clause "reflection
+discounts `O(1)` conditions": it discounts half of them.
+
+**The symmetry-root law `[D]`.** A subgroup `G` of the dihedral group of the circle acting on line and set divides
+both the entropy and the cost by `|G|`: such families carry about `\binom nt^{1/|G|}\big/|𝔽|^{⌈a/|G|⌉−1}` certificates. The ceiling is the whole
+mechanism: the cost vanishes exactly when `|G| ≥ a`. Rotations `μ_M` give the census; a reflection alone gives
+`\binom{n/2}{t/2}/|𝔽|^{⌈a/2⌉−1}`, the square root of the generic count, which at the prize is `2^{524288}/2^{255·4096} ≪ 1`; and a dihedral group of order
+`2M` reaches one octave further than `μ_M` with the same entropy as `μ_{2M}` — but those sets are `μ_M`-periodic, hence
+**inside Theorem 9's foldable class and already counted by its bound.** *(To check against the repo's census at the
+answer point: whether a line can be both slot-`0` for `μ_{2M}` and mirror-symmetric, in which case the two
+families add — at most one bit, against a margin of two to four.)*
+
+**The inverse formulation of a piercing family `[P]`.** `m` sets pierce one line at distinct `γ_i` iff there are weights `λ_{i,τ}`
+(`τ ∈ T_i`) with `Σ_{i,τ}λ_{i,τ}τ^xγ_i^z = 0` for all `x < N`, `z ≤ m−3`: a measure on `m` rings of the cylinder `μ_n × 𝔽` that annihilates every
+monomial of bidegree `(<N, ≤ m−3)`. Read as an array `ν_z(τ) = Σ_iγ_i^zλ_{i,τ}`: **every row is a codeword of a Reed–Solomon
+code of dimension `k` on the circle; every column is an exponential sum in `z` with as many terms as rings
+through that point.** Horizontal sparsity of spectrum against vertical sparsity of frequencies — a
+two-dimensional Prony problem. (RESIDUE) says: if the rings carry more unpaired mass than the rung pays
+for, such an array exists only for `m ≲ 2N/a`, up to the symmetric families above.
+
+## 5⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀. The exact-structure route: dependencies are algebraic functions with fibres on the circle `[P]` / `[D]`
+
+The open statement need not be "generic-like". Read exactly, it is a **rank** statement, and a failure of
+rank is an algebraic object with rigid structure.
+
+**Dependencies, exactly `[P]`.** By §5⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀ (and Lemma 2's computation) the window conditions of `(T_i,γ_i)_{i≤m}` are linearly dependent iff
+there is `Φ(X,Z) ≠ 0`, `\deg_X < N`, `\deg_Z ≤ m−3`, with `Φ(τ,γ_i) = 0` for every `τ ∈ T_i`; then `Φ(X,γ_i) = c_i(X)L_{T_i}(X)`, `\deg c_i < a`. So:
+- `m = 3`: `Φ = Φ(X)` vanishes on `T_1∪T_2∪T_3`, i.e. `|⋃T_i| ≤ N−1` — the triple lemma.
+- **`m = 4`: `Φ = Φ_0 + ZΦ_1`, and the dependency is a rational function `ψ = −Φ_0/Φ_1` of degree `< N` that is constant, `= γ_i`, on
+  each `T_i`.** Four far sets are dependent iff they sit in four fibres of one low-degree rational function, each
+  fibre lying on the dyadic circle up to `< a` points.
+- general `m`: an algebraic function of degree `m−3` over the circle, one of whose branches equals `γ_i` on `T_i`.
+
+**Why the currencies are rotation and reflection `[P]` + `[D]`.** For `m = 4` the *pair curve* `\{ψ(x) = ψ(y)\} ⊂ 𝔾_m^2` contains every pair `(τ,τ')`
+from a common `T_i` — `4t^2` torsion points. Its torsion-coset components are the diagonal, `y = ωx` (when `ψ(ωx) = ψ(x)`: **`ψ` is a
+function of `X^d`, a period**) and `y = ρ/x` (when `ψ(ρ/x) = ψ(x)`: **a reflection**); nothing else is a torsion coset in `𝔾_m^2`. By
+the Ihara–Serre–Tate theorem a curve with infinitely many torsion points contains one, and Beukers–Smyth
+make it effective (*from memory, not checked at source:* at most `22·\mathrm{Area}(\text{Newton polygon})` torsion points off the
+torsion cosets). So for curves the structure theory is exact, effective and polynomial — this is the
+dimension-one case of §5⁹⁄₁₀'s Manin–Mumford, where the bounds are good. `[D]` It explains §5⅞'s classification
+as a theorem-shaped statement: periods are `ψ = \tilde ψ(X^d)`, reflections are Dickson/Chebyshev-type `ψ(X) = \tilde ψ(X^d + (ρ/X)^d)`.
+
+**What it does not yet give.** With `4t^2 ≤ 4N^2` points against `22·\mathrm{Area} ≈ 44N^2`, the count alone contradicts nothing, and for
+general `m` the pair curve has degree `≈ 2(m−3)N`, so the bound grows like `m^2N^2` against `mt^2` points: no bound on `m`.
+The route to try is therefore not counting on the pair curve but **classifying `ψ` (and its degree-`(m−3)` analogues)
+by their monodromy** — Ritt-type decomposition: a function almost all of whose fibres over many points lie in
+one cyclic group should factor through `X^d` or a Dickson map. That would be the structural proof of the
+rank statement, with the free budget as the dimension of the space of `Φ` and nothing probabilistic in it.
+
+## 5⁹⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀₀. Structure of a dependent quadruple: a sunflower whose petals are balanced on the tree `[P]`
+
+No counting. Let four pairwise-far sets `T_1,…,T_4` with distinct `γ_i` be dependent, so (previous section)
+`Φ_0 + γ_iΦ_1 = c_iL_{T_i}`, `\deg c_i < a`, and `ψ = −Φ_0/Φ_1 ≡ γ_i` on `T_i`.
+
+**(i) Sunflower.** If `τ ∈ T_i ∩ T_j` then the linear polynomial `Φ(τ, Z)` has two roots, so `Φ_0(τ) = Φ_1(τ) = 0` and every `c_lL_{T_l}` vanishes at
+`τ`: `τ` lies in `T_l` or is one of the `< a` roots of `c_l`, for each `l`. Hence **any point in two of the sets is in all four, up
+to fewer than `a` exceptions per set**: `T_i = K ⊔ P_i` with a common core `K` and pairwise disjoint petals `P_i`, up to `O(a)` points.
+Dividing `Φ` by `L_K` reduces to disjoint petals with `N ↦ N − |K|`.
+
+**(ii) The cross-ratio.** `c_3L_{T_3}` and `c_4L_{T_4}` lie in the pencil `⟨c_1L_{T_1}, c_2L_{T_2}⟩`, at parameters whose cross-ratio with `0, ∞` is that
+of `(γ_1,γ_2;γ_3,γ_4)`: a two-dimensional space of polynomials of degree `< N` with **four** members that split over the
+dyadic circle up to a cofactor of degree `< a`.
+
+**(iii) Balance on the tree (over `\barℚ`, line defined over `ℚ(ζ_n)`).** `R := c_1L_{T_1}/(c_2L_{T_2})` is constant on `T_3` and on `T_4`. Since
+`v\big(L_T(τ)\big) = Σ_{σ∈T}2^{v_2(τ−σ)} =: U_T(τ)` is the `2`-adic potential of `T` at `τ`, and `v(c(τ))` is the potential of the `< a` roots of `c`
+(anywhere in the `2`-adic disc),
+> **`U_{T_1} − U_{T_2} + U_{\mathrm{roots}(c_1)} − U_{\mathrm{roots}(c_2)}` is constant on `T_3`, and on `T_4`.**
+For `τ, τ' ∈ T_3` first separating at level `ℓ`, charges outside their common ball cancel, and the condition reads: *the
+charge-weighted excess depth seen from `τ` inside its half of the ball equals that seen from `τ'` inside the other
+half.* One linear balance condition at every internal node of the tree of `T_3` (and of `T_4`) — `2(t−1)` conditions —
+on a charge distribution made of `T_1` (`+1`), `T_2` (`−1`) and fewer than `2a` free charges. A translation by a period, or
+a reflection, maps one half-ball to the other carrying charges to charges, so periodic and reflective
+families balance **identically**; an unsymmetric family has to balance `2(t−1)` nodes with `< 2a` free charges.
+
+`[D]` This is the exact-structure form of the residue: not "generic sets behave randomly" but *a signed
+configuration on the boundary of the tree cannot be balanced at every node of a third set unless a symmetry
+of the tree does it for free.* It is a necessary condition only, it is stated for `m = 4`, and it lives over `\barℚ`
+— at the split prime there is no `2`-adic potential and the transfer is the accident count. Proving that
+node-by-node balance forces a symmetry is the structural theorem to aim at; it is a statement about finite
+subsets of `ℤ/2^m` and the ultrametric, with no field in it.
+
+**Theorem 8′ (twist, no hypothesis on `α`) `[P]`.** For fixed `T` and `γ` the window vectors `p = (E_Ts_e)|_W`, `q = (XE_Ts_o)|_W ∈ 𝔽^a` satisfy
+`p + cq = 0` for at most one `c`, unless `p = q = 0`, i.e. unless `T` pierces **both parity lines separately**. So the
+twist-invariant piercings are exactly the sets that pierce each parity line on its own.
+
+## 5⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀₀₀. Necessary and sufficient, by induction: the exact lift, and the exact balance `[P]`
+
+**Theorem 10 (exact lift — necessary and sufficient).** *Let `T = A ⊔ ±P` with `α = |A| ≤ a`, `V = T^2`, and let `s ∈ 𝔽^N`. Then `s ∈ W_T` iff*
+1. *both parity rows lie in the span of the sites: `s_{2i} = Σ_{y∈V}e_{y,0}y^i`, `s_{2i+1} = Σ_{y∈V}e_{y,1}y^i` — i.e. `V` pierces both parity lines at rung
+   `(a−α)/2`, and the decomposition is **unique** because `|V| = (t+α)/2 ≤ N/2`; and*
+2. *at every singly occupied site the **ratio** `r_y := e_{y,1}/e_{y,0}` is the chosen lift (with the sign convention of the
+   locator, `r_y = −x_τ`), in particular `r_y^2 = y`.*
+
+*Conversely the minimal support of `s` is read off from `(V, r)`: a site is singly occupied, at the point `−r_y`, exactly when
+`r_y^2 = y`, and doubly occupied otherwise; so the point weight of `s` is `2|V| − \#\{y : r_y^2 = y\}`.* (`400/400` random instances, both
+directions; scratch `lift10.py`.) *Proof.* `ε_τ = ε'_{τ^2} ⊗ (1, τ)` and uniqueness of the site decomposition. ∎
+
+**Induction.** Applying Theorem 10 at each level: for a set whose tower masses satisfy `α_i ≤ a_i` at every level
+(`a_{i+1} = (a_i − α_i)/2`), *`T` pierces `s` iff `T^M` pierces all `M` slot lines at rung `a_μ` **and** at every level every singly occupied site has
+its ratio equal to its lift.* That is a complete inductive description of the foldable class: a piercing on the
+small circle, plus `f_μ(T)` explicit equations "ratio `=` a prescribed root of unity". Under the twist `c` the ratios scale,
+`r_y ↦ c\,r_y`, so the singly occupiable sites at twist `c` are the level set `\{y : y/r_y^2 = c^2\}` — Theorem 8 in one line.
+
+**The exact balance (necessary and sufficient for constancy of a tree potential).** For a charge distribution `q` on
+`ℤ/2^m` write `Q(B)` for the charge of a residue class `B`. Since `2^v = 1 + Σ_{j=1}^{v}2^{j−1}`,
+> **`U(τ) = Σ_zq_z2^{v_2(τ−z)} = Q(\text{all}) + Σ_{j≥1}2^{j−1}\,Q\big(B_j(τ)\big)`,** `B_j(τ)` the class of `τ` mod `2^j`:
+the potential is a weighted sum of the charges of the balls along the path to `τ`. Hence, by induction down the
+tree, **`U` is constant on a set `S` iff at every node where `S` branches the two children carry equal values of
+`2^{ℓ}Q(\text{child}) + (\text{the constant below it})`.** For the dependent quadruple of the previous section `Q(B) = |T_1∩B| − |T_2∩B|` plus the
+free charges: the balance condition is a statement about **class sizes** of `T_1` and `T_2` along the paths of `T_3`
+and `T_4` — the same size-tree data that governs the depth of records (`THE_TOTAL_DEPTH_LAW` §3¹⁰²³⁄₁₀₂₄).
+
+`[D]` Both halves of the campaign now rest on one combinatorial object, the integer-labelled binary tree of
+class sizes: depth of records is a carry count on it, and dependency of piercing conditions is a balance
+condition on it. A structural proof should be an induction on that tree in which the symmetric cases
+(period: the two children are translates; reflection: mirror images) are exactly the ones where the
+inductive inequality is an equality.
+
+## 5⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀₀₀₀. Aiming at the prize directly: the residue is pair-free, and the slack is enormous `[P]` / `[D]` / `[C]`
+
+**(a) The residue reduces to pair-free sets `[P]`.** `E_T·s = E_A·(F_P(X^2)s)`: a set `T = A ⊔ ±P` pierces `s` iff its unpaired part `A` pierces the line
+`\tilde s_P := F_P(X^2)·s`, with effective window `|A| + a`. So the class Theorem 9 cannot reach is, after absorbing the paired part
+into the line, **pair-free sets `A` with `|A| > a`** — sections of the antipodal double cover over their sites, beyond
+"unique decoding" in their own window. `(K1)` is the statement that on a *monomial* line no such set pierces at all;
+for a general line the adversary can always design `≈ 2N/a` of them.
+
+**(b) How much has to be proved `[D]`.** At the prize (`n = 2^{20}`, `ρ = ½`, `N = 2^{19}`, `a ≈ 2^{13}`, `|𝔽| ≈ 2^{255}`) there are at most `2^n` sets and
+each generic condition costs `2^{255}`, so the generic count is `≈ 2^{n − 255a} = 2^{−n}`. **The slack is about a million bits.**
+A proof does not need "every condition is paid"; it needs "**at least half** of the `a` conditions are paid"
+(`κ > 0.502` at `a = 8193`, `κ > 0.251` at `a = 16385`), for sets outside the foldable class. In rank language: a family
+of `m` far sets with distinct certificates on one line has rank `≤ 2N − 1`, so the prize needs only
+> **(LOG-RANK)** *the window conditions of `m` far sets with distinct certificates have rank at least `≈ (a−1)\log_2m`*,
+which is tight on the periodic families (a Boolean cube of `\hat n` cosets has `m ≈ 2^{\hat n}` and rank `≈ a\hat n ≈ n`) and is
+vastly weaker than independence for small `m` (where rank `= am`, Lemma 2). It is a Sauer–Shelah-shaped
+statement — *a family whose conditions fit in `d` blocks of size `a−1` has at most `2^d` members* — and it would give
+`|\mathrm{Cert}_a| ≲ 2^{n/(a−1)}`, i.e. safety for `a > n/126.857 ≈ 8266` against the claimed `a^* = 8193`: **the answer point to within 1%,
+with no `(K1)`.** (The form with `2N` in place of `n` is false at high rate: there the census `\binom{\hat n}{\hat N}` exceeds `2^{2\hat N}`.)
+
+`[M]` A first test of the `2N` form, `|\mathrm{Cert}_a| ≤ 2^{(2N−1)/(a−1)}`, against the best line found by a sparse + designed search at
+fourteen parameter points (`n = 16, 32`; scratch `logrank.py`): **no violation, and no stress either** — best counts
+`449, 18, 5, 4, 3` against `32768, 181, 32, 13.5, 8` at `(16,8,a)`, `a = 2…6`; `16, 16, 8` against `2896, 203, 24` at `(16,4,a)`, `a = 3,4,6`;
+`8, 2` against `128, 11.3` at `(16,12,a)`; `8, 8, 4` against `181, 32, 13.5` at `(32,24,a)`, `a = 3,4,5`. The closest approach is
+the earlier `26 245` against `32 768` at `(32,24,2)` (§5⅝), a case where `a − 1 = 1`. At these sizes the bound is loose by a
+factor `≥ 3` wherever `a ≥ 3`, so this is a consistency check, not evidence.
+
+**(c) What is rigorous about the torus average `[P]`.** For the `M`-slot torus `s ↦ Σc_rX^rs_r(X^M)` and a fixed `(T,γ)`, the window
+vectors `p_r = (E_T·X^rs_r)|_W ∈ 𝔽^a` satisfy `Σ_rc_rp_r = 0` on an affine subspace of the torus of dimension `M−1−\mathrm{rank}\{p_r\}`. Sets
+with all `p_r = 0` (each slot pierced separately — the periodic ones) occupy the whole torus; a set with
+independent `p_r` and `M − 1 ≤ a` occupies at most one point. So **averaged over the torus orbit of any line,
+the sets that see the slots independently obey the generic (Elias) count.** As with Theorems 7 and 8 this is
+an average, not a maximum; (LOG-RANK) is the statement that the maximum is no worse than the cube.
+
+## 5⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀₀₀₀₀. Induction from both ends of the binary expansion `[P]` / `[D]`
+
+A point of the domain is an exponent `t ∈ ℤ/2^m`, i.e. `m` bits. The two self-similarities of a smooth domain peel
+the expansion from **opposite ends**, and each is exact at every level.
+
+| | **top bit** (root → leaves) | **low bit** (leaves → root) |
+|---|---|---|
+| map on the domain | the fold `x ↦ x^2` (quotient by `±1`) | restriction to the subgroup `μ_{n/2}` and its coset `ζμ_{n/2}` |
+| map on syndromes | split frequencies by parity: slot lines `s_e, s_o` | fold frequencies by `n/2`: `(D_±s)_i = s_i ± s_{i+n/2}`, length `N' = N − n/2` |
+| exact statement | **Theorem 6/10**: `T` pierces `s` at `(γ,a)` ⇒ `T^2` pierces `s_e, s_o` at `(γ, (a−α)/2)`; iff, with the ratio conditions | **Theorem 12**: `s ∈ W_T`, `T = S ⊔ U` ⇒ `D_+s` is a syndrome of `S` alone and `D_−s` of `U` alone, in `RS[μ_{n/2}, k]` |
+| what it sees for free | **periodic** sets (full branching at the top bits): the rung halves with the domain | **localised** sets (no branching at the low bits): the window is kept while the domain halves |
+| where it is lossy | unpaired points: each costs half a rung | spread sets: `a_S + a_U = a − k`, the rate doubles |
+| the structured extreme | unions of `μ_M`-cosets — **the attack** | a set inside one coset of `μ_{n/M}` — a sparse line, **harmless** (full window, unique recovery) |
+
+*Proof of Theorem 12.* For `τ ∈ μ_{n/2}`, `τ^{i+n/2} = τ^i`; for `τ ∈ ζμ_{n/2}`, `τ^{i+n/2} = −τ^i`. So `D_−` kills `W_S` and doubles `W_U` on `[0,N')`, and `D_+` the reverse. ∎
+(`538/538` cases with positive rung; scratch `lowbit.py`. It needs `N ≥ n/2`, i.e. rate `≤ ½` — every prize rate.)
+
+The two inductions are Fourier-dual: decimation in frequency is periodisation in position and conversely.
+Each is *necessary and sufficient on its own structured class and lossy off it by the same mechanism* — a doubling
+of the relative error against a doubling of the rate. A coset of `μ_M` is exactly the object that is simple for
+both: its top `\log_2M` bits branch fully and its low bits not at all. More generally the sets that can be peeled
+completely, from either end, are those whose tree branches **always or never at each bit position** — the *tiles* of
+`ℤ/2^m` (Coven–Meyerowitz) — and the general-line problem is trivial or a pure count on them.
+
+`[D]` **So the residue is now located on the tree, not described as "generic":** it is the class of sets that at
+some bit position branch at *some* nodes and not at others — neither periodic nor localised at that scale — in
+more places than the rung can pay for (top-bit cost `α_i/2` per level, low-bit cost `\min(a_S,a_U) ≤ 0`). Every
+structural property of the domain used so far is a statement that a *uniformly* branching level can be peeled
+exactly. What is missing is one lemma for a **non-uniformly branching level**: *at such a level the two children
+are not images of each other under a symmetry of the tree, and then the conditions they carry are
+independent.* That is (LIFT), (LOG-RANK) and the balance condition of §5⁹⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀₀ in one sentence, and it is the
+statement to prove by induction on the level.
+
+## 5⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀₀₀₀₀₀. The mechanism, geometrically: a small circle of blocks, and an uncertainty principle inside each block `[P]` / `[D]`
+
+**The picture.** Fix `M = 2^μ`, `\hat n = n/M`, `\hat N = N/M`. Then `𝔽^N = 𝔽^{\hat N} ⊗ 𝔽^M` and `ε_τ = \hat ε_{z} ⊗ e_τ` with `z = τ^M` and `e_τ = (1, τ, …, τ^{M−1})`. Over each site `z` of
+the small circle sits a **block** `\hat ε_z ⊗ 𝔽^M` with two bases: the **slot basis** `δ_0,…,δ_{M−1}` (which frequency class mod `M`) and the
+**point basis** `\{e_τ : τ^M = z\}` (which point of the fibre) — a `z`-twisted discrete Fourier pair on `ℤ/M`. The blocks are in MDS
+position: any `\hat N` of the `\hat ε_z` are independent. A syndrome is an array `s = Σ_z\hat ε_z ⊗ b_z`, and
+> **`s ∈ W_T` `⟺` every `b_z` is supported, in the point basis, on the fibre `T_z` of `T` over `z`.**
+The point weight is the total point-support of the `b_z`; the site weight is the number of nonzero blocks.
+
+**Two independent mechanisms, one global and one local.**
+- *Global (the small circle).* Which sites are occupied is a piercing of the `M` slot lines on a circle of `\hat n`
+  points (Theorem 9) — at the prize `\hat n ≈ \log_2|𝔽|`, and everything about it is a count of subsets of that circle.
+- *Local (inside a block).* Given the block vector `b_z`, how few points of the fibre can carry it is an
+  **uncertainty principle on `ℤ/M`** between its slot support and its point support.
+
+**Theorem 13 (slot band ⇒ nearly full fibres).** *Let the line live in the slots `[0,d]` (i.e. `s_i = 0` unless `i \bmod M ≤ d`). If `T` pierces
+it and the essential support occupies at most `\hat N` sites, then every occupied fibre contains at least `M − d` points.*
+*Proof.* With at most `\hat N` sites the block decomposition is unique, so each `b_z` inherits the slot support `[0,d]`; its
+point-basis coefficients are the values at the `M` roots of `X^M = z` of a polynomial of degree `≤ d`, which has at most `d`
+zeros. ∎ (`0` exceptions in `11 200` fibres over `4 856` piercings, six parameter sets; scratch `slotband.py`.) At `d = 0` this
+is the attack: a slot-`0` line is pierced only by full fibres, i.e. by `μ_M`-periodic sets.
+
+**Where every earlier statement sits in this picture `[D]`.** The interval case of the local uncertainty principle is
+Vandermonde and holds at every order (Theorem 13). For a general slot pattern `R` the local statement is the
+non-vanishing of the minors of the `M`-point DFT with columns `R` and rows `T_z` — **`(K1)` and the Toeplitz
+statements are the local uncertainty principle of one block**, true for intervals, false in general at
+`2`-power order, conjectured on pair-free rows. The norm and reflection discounts are the two symmetries of
+a single block (its determinant and its inversion). The residue is the *global* failure of uniqueness:
+more occupied sites than `\hat N`, so the `b_z` are determined only up to a codeword of dimension `|\hat V| − \hat N` in each
+slot. **The prize is the product of a counting problem on a circle of `\log_2|𝔽|` points and an uncertainty
+principle on `ℤ/2^μ`, glued by that ambiguity.**
+
+## 5⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀₀₀₀₀₀₀. The quantum-mechanical formulation: what it gives, and the wall it hits `[P]` / `[D]`
+
+**Operators.** On `ℂ^n` (or `𝔽^n`) with position basis `|τ⟩` and momentum basis `|i⟩`: the **position operator** `Z|τ⟩ = τ|τ⟩`, which acts on momenta
+as the shift `Z|i⟩ = |i+1⟩`; the **parity** `P = (−1)^{\text{momentum}}`, which acts on positions as the antipode `P|τ⟩ = |−τ⟩`. Then
+> `PZP = −Z`, `P^2 = 1`, `Z^2 = Y` (the position operator of the folded circle), and so on down the tower: `Z_j^2 = Z_{j−1}`, `\{Z_j, P_j\} = 0`.
+`Z` is an odd square root of `Y` — a Dirac-type operator for the grading `P`; the tower is an iterated Clifford
+structure. A word is a codeword plus an error: `f = c + e`, `c` band-limited to the hidden momenta `[0,k)`, `L_T(Z)e = 0`; the key
+equation is `L_T(Z)f ∈ \text{band}[0,k+t)`.
+
+**Chirality.** Over a site `y` the operator `Y` has the doublet `|τ⟩, |−τ⟩`; `P` exchanges them and `Z` maps its even combination to its
+odd one. **A site error is a `Y`-eigenstate (a doublet, two parameters); a point error is a `Z`-eigenstate (chiral, one
+parameter)**, and the ratio condition of Theorem 10 — odd component `= τ ×` even component — *is* the eigenvalue equation
+`Ze = τe` at that site. The quadric of §5 is `\det(Z − τ)` on the doublet. Doubly occupied sites are non-chiral.
+
+**A conservation law `[P]`.** Theorems 6, 9, 10 read: **`a = M·a_μ + Σ_i2^iα_i`.** The window excess is a charge; going down one level it
+halves, and each chiral site at level `i` carries charge `2^i`. When the low-level chirality exceeds the rung, `a_μ ≤ 0` and
+`−a_μ` is the dimension (per slot) of the ambiguity of the decomposition at the bottom: the residue class is exactly
+*negative excess at the bottom, compensated by chirality conditions above* — `f = a + M|a_μ|` equations `Ze = τe` against
+`M|a_μ|` free parameters.
+
+**Coherent states `[P]`.** For `M \mid N` the moment vectors of a `μ_M`-coset are **orthogonal** in the window
+(`Σ_{i<N}(τ/τ')^i = 0` for `τ/τ' ∈ μ_M ∖ 1`). Periodic sets are the perfectly conditioned, minimum-uncertainty configurations; clustered sets
+are the ill-conditioned ones (Slepian). The Euclidean geometry therefore cannot single out the attack: to
+a positive-definite inner product the dangerous sets look like the best-behaved ones.
+
+**The wall `[D]`.** Every argument that uses the Hilbert-space structure only through positivity — Gram matrices
+with small off-diagonal entries, linear programming, sphere packing — *is* the Johnson bound and its
+relatives, and the repository already records that these terminate at Johnson (`negative_ledger`: Delsarte/SDP
+`108.6` bits short; the crystallographic transfer "exact, and terminates at Johnson"). So the quantum
+formulation contributes **algebra, not inequalities**: the Clifford tower, chirality as the point/site
+distinction, and the charge `a = Ma_μ + Σ2^iα_i`. The inequalities of this date come from elsewhere (no-tie splitting,
+Bezout resultants, Vandermonde in a block), and the open lemma — chirality conditions are independent of
+the conditions one level down — has no positive-definite proof to borrow.
+
+## 5⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀. Is there a conservation law that proves the prize? `[P]` for the laws, `[C]` for the one that would
+
+**Exact conservation laws on record `[P]`.** (i) *Charge:* `a = M·a_μ + Σ_i2^iα_i` — the window excess halves per level and each chiral site at
+level `i` carries `2^i`. (ii) *Kummer mass:* the zeros of a record in the `2`-adic disc have total valuation `v_2\binom nj`
+(`THE_TOTAL_DEPTH_LAW`). (iii) *Stored slack:* `σ(T'∪x) = σ(T') + U^-(x) − U^*(x)`. (iv) *Parameters:* a line has `2N − 2` of them and a
+certificate's conditions have rank `a`. Law (i) **proves** the foldable half (Theorem 9); none of them bounds the residue.
+
+**The law that would prove it `[C]`.** In the periodic families each coset of `≈ a` points stores exactly one bit of
+the certificate (in or out). The conjecture is that nothing stores information more densely:
+> ### (BITS × WINDOW) `\log_2|\mathrm{Cert}_a(ℓ)|·(a − 1) ≤ n + o(n)`, up to an additive `O(n)` certificates (sparse lines carry `t+1` of them for free).
+*A certificate bit costs `a − 1` points of the domain.* It is tight on the Boolean cubes of cosets, it is implied by law (i)
+on the fully periodic class (`|\mathrm{Cert}| ≤ 2^{n/M}`, `M ≈ a`), it is consistent with every count of this date (`14.7·1 ≤ 32`, `4.3·2 ≤ 16`,
+`4·3 ≤ 16`, `3·5 ≤ 16`), and it is the prize to within `1\%`: safety for `a − 1 > n/126.857`. It is the rank statement (LOG-RANK) read as
+an exchange rate between information and window.
+
+`[D]` By law (i) a set fails to be covered by Theorem 9 only if, at some level `μ`, its chirality exceeds the rung there
+(`α_μ > a_μ − 2`). So (BITS × WINDOW) reduces, level by level, to a single base statement: **sets whose chirality is at
+least the rung store `O(\log n)` bits, not `n/a`.** A conservation law in the strict sense — an invariant of the line that
+every certificate spends — is not known for that base case; the additive parameter count (iv) is the only one, and
+it is exactly what the periodic families evade by sharing conditions.
+
+## 5⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀. A first look at the base statement: syzygies among far triples `[M]`
+
+A single syzygy `c_1L_{T_1} + c_2L_{T_2} + c_3L_{T_3} = 0`, `\deg c_i < a`, with `3a ≤ N − |T_1∩T_2∩T_3|` (so that none is forced by dimension). Two trivial
+filters first `[P]`: a common core `K` divides everything (work in `N − |K|`), and `L_{(T_i∩T_j)∖T_k} \mid c_k`, so a syzygy needs
+`|(T_i∩T_j)∖T_k| < a` for all three choices — the sunflower condition of §5⁹⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀₀. Among random far triples at `n = 16` that pass
+both filters (scratch `syz3c.py`, `p = 1179649`, so accidents are `≈ 10^{−6}` per triple):
+
+| `(N, a, t)` | pair-free | generic | fully paired (`μ_2`-periodic) |
+|---|---|---|---|
+| `(8, 2, 6)` | `7 / 6 419` | `26 / 8 507` | `190 / 3 095` |
+| `(12, 3, 9)` | — | `31 / 14 714` | **`29 892 / 29 892`** |
+| `(12, 4, 8)` | `25 / 47 181` | `14 / 52 641` | `0 / 30 136` |
+
+Read: with period `2` the conditions collapse when the window is `a ≤ 3` (shifts of even polynomials split by parity
+and overfill one parity class) and do not when `a = 4` — *the period must exceed the window*, here seen at the level
+of rank. Off the periodic class a syzygy beyond the filters occurs in `0.03–0.3\%` of triples. `[X]`-style
+caution: those are **not** accidents (far too frequent for `1/p`) and they are **not explained** here; one
+inspected example consists of sets reflective about different axes. Whatever (BITS × WINDOW) rests on must
+account for them; at this size they are rare, and that is all that is measured.
+
 ## 5¾. What the quadric does, and what it cannot do `[P]` throughout, `[C]` where marked
 
 Work in `𝒜 = 𝔽[Y][X]/(X^2 − Y)`, free of rank 2 over `𝔽[Y]`, with conjugation `X ↦ −X` and norm
