@@ -568,6 +568,46 @@ every symbol used is still one the network stores anyway.
 available. Reconciliation: `2b − \log_2\binom κd/d ≈ 37` bits per difference, the price of finding positions by *unique* decoding of the tag word; list
 decoding of the tag word with the header as tie-break would halve it. Both residues are lower-order in `L`.
 
+## 24. Against Ethereum's data availability sampling — `experiments/ns1007o_vs_ethereum_das.py` (`PASS E1–E3`, ~10 s)
+
+**Ethereum (PeerDAS, EIP-7594).** Read 2026-09-19 from `ethereum/consensus-specs` `specs/fulu/das-core.md`: 64 field elements per cell, blobs extended
+`2×` (rate `1/2`), **128 columns**, `SAMPLES_PER_SLOT = 8`, `CUSTODY_REQUIREMENT = 4`, reconstruction from 50% of the columns. From memory: a blob is 4096
+32-byte field elements; commitments and cell proofs are 48-byte KZG elements; **a sample is a column** — one cell of every blob.
+**Comparison block:** 16 blobs `=` 2 MiB; ours at rate `1/2`, `n = 2^{19}`, 64-bit symbols, 256-bit Merkle.
+
+| | bytes per node per block | per-node soundness |
+|---|---|---|
+| PeerDAS, 8 columns | `268 288` | `2^{-8.5}` |
+| PeerDAS, 32 columns | `1 073 152` | `2^{-40}` |
+| ours v2, 9 samples | `≈ 4 400` | `2^{-9}` — blocks that are bytes |
+| ours v2, 40 samples | `≈ 16 700` | `2^{-40}` |
+| ours v1, 41 fold paths (**the rung**) | `55 264` | `2^{-40}` — the block is a polynomial |
+| ours v1, 80 fold paths (Johnson) | `103 936` | `2^{-40}` |
+
+- **The granularity is Ethereum's limit, not KZG.** `\binom{63}{8}/\binom{128}{8} = 2^{-8.5}` per node — by design: PeerDAS's security is *collective* (many nodes, validator
+  custody). Per-node `2^{-40}` would take 32 columns, a quarter of the extended data: with 128 units a sample costs `1/128` of the block whatever
+  the proof system. At equal per-node soundness fine-grained sampling is `≈ 60×` (v2), `19×` (v1, rung), `10×` (v1, Johnson) fewer bytes.
+- **What KZG buys, priced.** Authentication per sample that *also pins the block to one polynomial*: KZG cell proof **384 bits** (2.3% of a cell, and
+  no invalid encoding can exist); Merkle path `4 864` bits (authenticates, pins nothing — v2); fold path **`9 984` bits** (authenticates and pins — v1),
+  `26×` the KZG proof. Ethereum **needs** the polynomial — rollups open blobs at a point through the point-evaluation precompile — so by §22's
+  rule its transparent, post-quantum counterpart is **v1, not v2**; and there the prize *is* the sample count: **41 paths against 80, 55 kB against
+  104 kB per node per block.** That is the one place in this lane where the program changes a deployed system's number.
+
+**What the numbers do not say.**
+1. **Networking — the real obstacle.** PeerDAS samples by gossip *subnets*: a column is a topic, sampling is a subscription, nothing is requested
+   from anyone and nothing reveals what a node samples. Point samples need request/response to peers holding those symbols — the
+   peer-sampling design Ethereum deliberately deferred. The byte counts ignore this. A fair reading: **the table prices the
+   cryptography, and the cryptography is not what Ethereum is short of.** A middle design — subnets of *cosets* of `μ_n` (blocks of the fold:
+   each a smooth subdomain, contiguous in the fold-ordered tree, one multiproof) — keeps the subscription model at finer granularity; not
+   built or priced here.
+2. **Trust and lifetime.** KZG: one-of-`N` trusted setup and a pairing assumption, not post-quantum. Ours: a collision-resistant hash (v2), plus
+   the program (v1).
+3. **Producer cost** is not measured. Cell proofs are heavy enough that EIP-7594 moved them to the transaction sender; a Merkle tree over an
+   NTT is not.
+4. **Reconciliation.** Ethereum is already near-optimal at *its* granularity: a blob arrives whole in a transaction, so fetching the blobs one
+   already has from the mempool is §21's known-positions case. Symbol-level reconciliation (§21, §23) matters for block data that is not
+   atomic blobs.
+
 ## 12. The lane after four items
 
 | piece | what it is | status |
