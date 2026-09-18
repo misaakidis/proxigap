@@ -416,6 +416,26 @@ there is no excess (`256` vs `312`). At `a = 3`, `t = 5` no certificate exists a
 `[D]` So the three statements of this note sit on one ladder: what is exact (period, mirror, right angle) is exact at every rung and moves by adding or deleting a point with the rung `a` shifting by one; what is random is random at every rung; and the open statement (I) has the same form at each rung — it cannot
 be escaped by changing rung, only by proving it at one.
 
+## 8. The case `(t, a) = (3, 2)` set up: Plücker coordinates are Schur polynomials `[P]` / `[T]` / `[C]`
+
+**The equation `[P]`.** `W_T^⊥ = L_T·𝔽[X]_{<a}` has the rows `r_k = X^kL_T`, so its Plücker coordinates are the `a×a` minors of the shifted locator coefficients — by the dual Jacobi–Trudi formula, **the Schur polynomials `s_λ(T)`, `λ` in the `a × t` box** (up to sign). For `a = 2`,
+`N = t+2`: a line `ℓ` meets `W_T` iff **`Σ_{i<j}P_{ij}(ℓ)\,m_{ij}(T) = 0`**, `m = r_0∧r_1`: one *linear* equation in the Plücker coordinates of `ℓ`, whose coefficients are Schur polynomials in the points. A monomial-pair line `(δ_i, δ_j)` is pierced by `T` iff the single coordinate
+`m_{ij}(T)` vanishes. For `t = 3`: `m = (1,\ e_1,\ e_2,\ e_3,\ h_2,\ s_{21},\ e_1e_3,\ s_{22},\ e_2e_3,\ e_3^2)` with `h_2 = e_1^2 − e_2`, `s_{21} = e_1e_2 − e_3 = (x+y)(y+z)(z+x)`, `s_{22} = e_2^2 − e_1e_3 = e_3^2\,\bar h_2`. `(K1)` is the case `λ =` one column.
+
+**Two tools `[P]`.** A Schur polynomial has non-negative coefficients (one monomial per semistandard tableau), so at `2`-power roots of unity (i) `s_λ(T) ≡ \#\mathrm{SSYT}(λ, t) \pmod{1−ζ}`: **it can vanish only if the number of tableaux is even** (the general form of "`\binom tj` even"); and
+(ii) it vanishes iff **its tableaux cancel in antipodal pairs** — a perfect matching on tableaux, each matched pair being a half-turn.
+
+**The monomial lines at `(3,2)`, solved `[P]`, `[T]` `experiments/ns1006s_schur_32.py` (`n = 16, 32, 64`, exact).** `h_2 = x^2+y^2+z^2+xy+yz+zx`: of the `15` matchings of its six tableaux only `x^2 = −y^2,\ z = −y` (and its images) is consistent: **`T = \{x, −x, ±ix\}`, a coset of `μ_4` minus a point**
+(`n` sets), and the certificate — the phantom `−e_1` — *is the missing point*: the exact certificates at `t = 3` are the deletions of the period at `t+1 = 4` (the ladder of §7). `s_{21} = 0` iff `T` contains an antipodal pair (`\tfrac n2(n−2)` sets, but only `n/2` certificates `γ = −x^2`: the third
+point is free). `s_{22}` is the mirror of `h_2`. The other seven coordinates never vanish (three tableaux, or a product of such). **No coordinate vanishes on a pair-free set.**
+
+**Schur-(K1) `[C]`, `[T]` `experiments/ns1006t_schur_k1.py`.** *For pair-free `T`, no Schur polynomial `s_λ(T)`, `λ` in the `a × t` box, vanishes* — i.e. no monomial-pair line is pierced exactly by a pair-free set. `0` exceptions for `a = 2`: `t = 4, 5, 6` at `n = 16` and `t = 4` at `n = 32`
+(every vanishing coordinate, `11`–`12` of them per `t`, lives on sets with antipodal pairs). It contains `(K1)` and has the same shape: an all-positive sum of roots of unity over tableaux, to be shown unmatched when `T` has no antipodal pair.
+
+**The general line — what remains to set up.** `\mathrm{Gr}(2,5)` has dimension `6` and each piercing costs one linear condition, so six sets are free and **ten sets pierce a common line only if `\det\big(m_{ij}(T_r)\big)_{10×10} = 0`** (nine, using the Plücker quadrics): an integer polynomial in
+thirty roots of unity whose monomials are products of tableaux — the "line eliminated" form of the handoff, now with explicit entries. The analogue of Theorem O is the classification of its antipodal matchings; by §2's dictionary each matched pair is an incidence between
+two of the sets or a half-turn, and the expected outcome `[C]` is: period (`s_{21}`-type), `μ_4`-deletion (`h_2`-type), mirror, norm (`e_3 = ω`), and finitely many rigid configurations full at a bounded size.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
