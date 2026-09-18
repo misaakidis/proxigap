@@ -490,6 +490,20 @@ the *maximum* over lines is not (pairwise/three-wise independence of far conditi
 the sum of all octaves is the half-turn. (v) **The period attack is a lacunary series**: for a coset, `1/L_T = 1/(1−cY^t) = Σc^kY^{tk}`, and a window of length `a < t` between two terms sees nothing — "the period must exceed the window"; the census counts superpositions of lacunary series.
 Dictionary: ratio `τ` = error position = pole = (mod `p`) the sheet `𝔭_g`; term `τ^i` = character `i`; `1−τ` = the prime above `2` (tree distance); `L_T` = finite product, records `e_j`; `1/L_T = Σh_kY^k`; truncation at `N` = the window.
 
+## 12. Lattice and curve at `(3, 2)`: the same line through `n = 16, 32, 64` `[T]` / `[D]`
+
+`N = t + a = 5` does not depend on `n`, so one line can be followed up the tower. `experiments/ns1006w_integer_lines.py`: all `4 580` lines `\mathrm{span}(u,w)`, `u, w ∈ \{−1,0,1\}^5`; then `F_ℓ(T) = ΣP_{ij}m_{ij}(T) ∈ ℤ[ζ]` and vanishing is exact (no prime, no accident). Counted: piercing `3`-sets that are
+**scalene and pair-free** (no antipodal pair, not isosceles), at `n = 16, 32, 64`. `4 142` lines have none. The other `438` fall into exactly three growth laws:
+
+| scalene pair-free piercing sets at `n = 16, 32, 64` | law | lines | reading |
+|---|---|---|---|
+| `2,2,2` · `4,4,4` · `8,8,8` | **constant** | `120` · `6` · `14` | isolated torsion points of the surface `X_ℓ`: already complete at `n = 16` |
+| `6,14,30` · `12,28,60` · `14,30,62` · `20,52,116` · `24,64,144` | **linear**: `\tfrac n2−2`, `n−4`, `n−2`, `2n−12`, `\tfrac52n−16` | `20` · `10` · `2` · `40` · `4` | one-dimensional torsion cosets on `X_ℓ` |
+| `22,126,590` … `132,756,3540` | **quadratic** | `222` | a binomial factor: a fixed point (sparse line: `u` or `w` a moment vector `ε_{±1}`, all sets through that point) or the norm |
+
+`[D]` This is Laurent's theorem seen in the data, and it is statement (I) at `(3,2)` for these lines with the constant **`8`**: the torsion points of `X_ℓ` on no torsion coset number `2`, `4` or `8`, independently of `n`. Nothing grows except cosets, and the cosets that occur have dimension `1` (linear) or `2`
+(a factor). The lattice-and-curve statement to prove is the uniform version: *for every line, the isolated part is `O(1)` and the one-dimensional cosets are `O(1)` in number* — for chords the constants were `0` and `5` (§3).
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
