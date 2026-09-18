@@ -26,11 +26,14 @@
 //! * the **light** role checks single openings ([`verify_opening`]) at positions chosen by
 //!   whatever sampler the surrounding protocol uses;
 //! * the **full-data** role holds any `kappa` authenticated leaves, reconstructs the unique
-//!   codeword deterministically, recommits and compares ([`reconstruct`]) — no sampling.
+//!   codeword deterministically, recommits and compares ([`reconstruct`]) — no sampling; and,
+//!   holding the whole word, decodes it at the unique-decoding radius and names the
+//!   committer's deviation ([`audit`]).
 //!
 //! **No security level is claimed.** `(q, N) = (257, 64)` is a shape, not a parameter choice.
 //! The keys are public and derived from a fixed string; nothing here is hidden.
 
+use diamantane::compress::berlekamp_massey;
 use diamantane::field::Field;
 use diamantane::ntt;
 
@@ -258,6 +261,100 @@ pub fn verify_opening<F: Field>(
     Some(Opened { leaf: v, pairs })
 }
 
+/// Lagrange interpolation, `O(k^2)`: the coefficients (low degree first, length `k`) of the
+/// unique polynomial of degree `< k` through `k` points with distinct abscissae.
+fn interpolate<F: Field>(pts: &[(F, F)]) -> Vec<F> {
+    let k = pts.len();
+    let mut master = vec![F::zero(); k + 1];
+    master[0] = F::one();
+    for (m, &(x, _)) in pts.iter().enumerate() {
+        for i in (0..=m).rev() {
+            let t = master[i];
+            master[i + 1] = master[i + 1].add(t);
+            master[i] = t.mul(x).neg();
+        }
+    }
+    let mut coeffs = vec![F::zero(); k];
+    for &(x, y) in pts {
+        // synthetic division of the master polynomial by (X - x), then scale
+        let mut quo = vec![F::zero(); k];
+        let mut carry = F::zero();
+        for i in (0..k).rev() {
+            carry = master[i + 1].add(carry.mul(x));
+            quo[i] = carry;
+        }
+        let s = y.mul(ntt::horner(&quo, x).inv());
+        for i in 0..k {
+            coeffs[i] = coeffs[i].add(quo[i].mul(s));
+        }
+    }
+    coeffs
+}
+
+/// Unique decoding on the smooth domain. The coefficients of `word` at degrees
+/// `kappa..n` are the syndrome of the error alone — power sums of the error locators
+/// `omega^{-i}` — so Berlekamp–Massey yields the locator, its roots on `mu_n` the error
+/// support, and the remaining positions the codeword. Succeeds exactly when `word` is
+/// within `floor((n - kappa)/2)` of a codeword; returns that codeword and the support.
+pub fn decode_unique<F: Field>(word: &[F], kappa: usize) -> Option<(Vec<F>, Vec<usize>)> {
+    let n = word.len();
+    if !n.is_power_of_two() || kappa == 0 || kappa > n {
+        return None;
+    }
+    let mut spec = word.to_vec();
+    ntt::intt(&mut spec);
+    let locator = berlekamp_massey(&spec[kappa..]);
+    let e = locator.len() - 1;
+    if 2 * e > n - kappa {
+        return None;
+    }
+    let w = F::two_adic_root(n.trailing_zeros());
+    let mut x = F::one();
+    let mut errors = Vec::new();
+    let mut clean = Vec::with_capacity(kappa);
+    for (i, &y) in word.iter().enumerate() {
+        if ntt::horner(&locator, x).is_zero() {
+            errors.push(i);
+        } else if clean.len() < kappa {
+            clean.push((x, y));
+        }
+        x = x.mul(w);
+    }
+    if errors.len() != e || clean.len() < kappa {
+        return None;
+    }
+    let mut code = interpolate(&clean);
+    code.resize(n, F::zero());
+    ntt::ntt(&mut code);
+    let differ: Vec<usize> = (0..n).filter(|&i| code[i] != word[i]).collect();
+    (differ == errors).then_some((code, errors))
+}
+
+/// What the full-data role learns about a committed word.
+#[derive(Debug, PartialEq, Eq)]
+pub enum Audit<F: Field> {
+    /// The committed word is this codeword.
+    Codeword,
+    /// The committed word is not a codeword; it decodes uniquely to `codeword`, and the
+    /// committer's deviation is exactly `support` — a canonical, checkable accusation.
+    Corrected { codeword: Vec<F>, support: Vec<usize> },
+    /// The committed word is beyond the unique-decoding radius of every codeword.
+    BeyondUniqueRadius,
+}
+
+/// The full-data verifier, in error mode: `word` must BE the committed word (recommit and
+/// compare), and is then decoded deterministically at the unique-decoding radius.
+pub fn audit<F: Field>(keys: &Keys, com: &Commitment<F>, word: &[F], kappa: usize) -> Option<Audit<F>> {
+    if HaarSisTree::commit(keys, word).commitment() != *com {
+        return None;
+    }
+    Some(match decode_unique(word, kappa) {
+        Some((_, support)) if support.is_empty() => Audit::Codeword,
+        Some((codeword, support)) => Audit::Corrected { codeword, support },
+        None => Audit::BeyondUniqueRadius,
+    })
+}
+
 /// Why a reconstruction was refused.
 #[derive(Debug, PartialEq, Eq)]
 pub enum ReconstructError {
@@ -293,31 +390,8 @@ pub fn reconstruct<F: Field>(
     if pts.len() < kappa {
         return Err(ReconstructError::TooFew);
     }
-    // Lagrange, O(kappa^2): coefficients of sum_i y_i * prod_{j != i} (X - x_j)/(x_i - x_j)
-    let mut master = vec![F::zero(); kappa + 1];
-    master[0] = F::one();
-    for (k, &(x, _)) in pts.iter().enumerate() {
-        for i in (0..=k).rev() {
-            let t = master[i];
-            master[i + 1] = master[i + 1].add(t);
-            master[i] = t.mul(x).neg();
-        }
-    }
-    let mut coeffs = vec![F::zero(); n];
-    for &(x, y) in &pts {
-        // synthetic division of master by (X - x), then scale
-        let mut quo = vec![F::zero(); kappa];
-        let mut carry = F::zero();
-        for i in (0..kappa).rev() {
-            carry = master[i + 1].add(carry.mul(x));
-            quo[i] = carry;
-        }
-        let denom = ntt::horner(&quo, x);
-        let s = y.mul(denom.inv());
-        for i in 0..kappa {
-            coeffs[i] = coeffs[i].add(quo[i].mul(s));
-        }
-    }
+    let mut coeffs = interpolate(&pts);
+    coeffs.resize(n, F::zero());
     ntt::ntt(&mut coeffs);
     if HaarSisTree::commit(keys, &coeffs).commitment() == *com {
         Ok(coeffs)
@@ -430,5 +504,38 @@ mod tests {
         );
         // while every single opening, position 5 included, passes the light verifier
         assert!(verify_opening(&keys, &com, n, 5, &tree.open(5)).is_some());
+    }
+
+    #[test]
+    fn audit_corrects_up_to_the_unique_radius_and_names_the_support() {
+        let keys = Keys::public();
+        let (n, kappa) = (64, 32);
+        let clean = codeword(n, kappa);
+        assert_eq!(audit(&keys, &HaarSisTree::commit(&keys, &clean).commitment(), &clean, kappa), Some(Audit::Codeword));
+        let radius = (n - kappa) / 2;
+        for e in [1, 2, 7, radius] {
+            let support: Vec<usize> = (0..e).map(|j| (5 + 11 * j) % n).collect();
+            let mut word = clean.clone();
+            for (j, &i) in support.iter().enumerate() {
+                word[i] = word[i].add(G::from_u64(1 + 977 * j as u64));
+            }
+            let com = HaarSisTree::commit(&keys, &word).commitment();
+            let mut sorted = support.clone();
+            sorted.sort_unstable();
+            assert_eq!(
+                audit(&keys, &com, &word, kappa),
+                Some(Audit::Corrected { codeword: clean.clone(), support: sorted })
+            );
+            // a word that is not the committed one is not audited at all
+            assert_eq!(audit(&keys, &com, &clean, kappa), None);
+        }
+        // one past the radius: refused, never mis-corrected
+        let mut word = clean.clone();
+        for j in 0..radius + 1 {
+            let i = (3 + 5 * j) % n;
+            word[i] = word[i].add(G::from_u64(2 + j as u64));
+        }
+        let com = HaarSisTree::commit(&keys, &word).commitment();
+        assert_eq!(audit(&keys, &com, &word, kappa), Some(Audit::BeyondUniqueRadius));
     }
 }

@@ -136,7 +136,7 @@ full-data role** (DA reconstruction, unique decoding along paths) consumes, and 
 both roles check. Next: §6 items 3 and 4, in that order; and a Ring-SIS parameter assessment for `q = p` before any
 claim leaves this note.
 
-## 10. One root, two verifiers — `rust/crystalline/src/haar_sis.rs` (5 tests)
+## 10. One root, two verifiers — `rust/crystalline/src/haar_sis.rs` (6 tests)
 
 Item 3, in the reference crate, over `diamantane`'s Goldilocks and NTT order (positions `c`, `c + m/2` antipodal at every level),
 `(q, N) = (257, 64)`, public keys derived from a fixed string (the publicness fence of `CRYSTALLINE.md` §4).
@@ -149,6 +149,13 @@ Item 3, in the reference crate, over `diamantane`'s Goldilocks and NTT order (po
 - The test that states the split: a committed **non-codeword** passes the light verifier at every position, the corrupted one
   included, and is refused by the full-data role (`NotTheCommittedWord`). The tree authenticates; only a full read, or
   coins, tests (§8 F4).
+
+- **Full-data role, error mode** — `decode_unique` + `audit` (open item 3, done). On the smooth domain the coefficients of the
+  word at degrees `κ..n` are the syndrome of the error alone, so `diamantane`'s Berlekamp–Massey gives the locator, its roots on
+  `μ_n` the support, the rest the codeword. `audit` first requires that the word **is** the committed one (recommit and compare),
+  then returns `Codeword`, or `Corrected { codeword, support }` — **the committer's deviation, named exactly: a canonical, checkable
+  accusation** — or `BeyondUniqueRadius`. Tested at `e = 1, 2, 7, 16 = ⌊(n−κ)/2⌋` on `μ_{64}`, and refused (never mis-corrected) at `17`.
+  The support it returns is the campaign's own object: the error set `T` whose locator the record `e_j(T)` is about.
 
 Unbenchmarked; no security level claimed.
 
@@ -191,8 +198,8 @@ ring, and one defect word.
 
 **Open, in order.** (1) A Ring-SIS parameter assessment — `(q, N)` for the path, the `q = p` variant, and the `∞`-norm-3 row-key instance —
 before any claim leaves this note. (2) The proof of "binary and `Mz = 0`" against a Haar–SIS-style commitment to `z`: the one
-non-linear obligation of the whole lane, shared by §10's labels, §4's carry words and §11's witness. (3) Error-mode (not only
-erasure-mode) reconstruction in the full-data role, at the unique-decoding radius.
+non-linear obligation of the whole lane, shared by §10's labels, §4's carry words and §11's witness. (3) ~~Error-mode reconstruction in the
+full-data role~~ — done, §10.
 
 ## 6. The original list (all four items done: §7, §8, §10, §11)
 
