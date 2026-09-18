@@ -481,7 +481,7 @@ chords-and-tangents split into the tableaux of `s_{22}` and of `h_1h_3`.
 rung, `≈ −1\,048\,771` at `a = 8193`. So **`ε_{mca} > ε^*` for `a ≤ 4096` with no structure** (`δ^* ≤ δ_{IT} = \tfrac12 − 4097/2^{20}`), and from `a = 4097` on aliases are irrelevant on average.
 
 **Three phases `[D]`.** `a ≤ 4096`: aliases (gas). `4097 ≤ a ≤ 8192`: **a band one octave wide with no aliases and no dependence on `p`**, in which the structured census `2^{n/M}`, `M = 2^{13}` (`≈ 2^{126.9}`–`2^{128}`) alone exceeds the budget. `a ≥ 8193`: the period must double, census `2^{64}`, plus `≈ 19` bits
-of free budget and sparse component: safe by `≈ 63` bits. The band is one octave because `\log_2p ≈ 2 ×` the budget's bits (in general `\log_2(\log_2p/\text{budget})` octaves); `δ^*` is **quantised** at the step `a^* = 2^{13}+1` of the staircase `2^{n/M(a)}`. The average is controlled by the geometric series;
+of free budget and sparse component: safe by `≈ 63` bits. **`[X]` (corrected in §25): the `2^{64}` is Theorem 9's bound for `M = 2^{14}`, which does not apply at `a = 8193` (it needs `a − f ≥ 2^{14}`); the census at `8193` is `≈ 2^{124.5}` and the margin is `≈ 2.3` bits, not `63`.** The band is one octave because `\log_2p ≈ 2 ×` the budget's bits (in general `\log_2(\log_2p/\text{budget})` octaves); `δ^*` is **quantised** at the step `a^* = 2^{13}+1` of the staircase `2^{n/M(a)}`. The average is controlled by the geometric series;
 the *maximum* over lines is not (pairwise/three-wise independence of far conditions bounds the variance, but there are `p^{2N}` lines), and needs the rank statement (BITS × WINDOW). What must be bounded at `a^*` is exact structure — (R), (I) — and worst-line aliases (`(K2)`), not average accidents.
 
 **The geometric series `[P]`.** (i) A point of the moment curve *is* a geometric series: `ε_τ ↔ 1/(1−τY)`; a syndrome is `Σc_τ/(1−τY)`, a rational function with a simple pole at each error position, and piercing at rung `a` is rational approximation of `u(Y)+γw(Y)` to order `N` with `t` poles on the polygon
@@ -682,6 +682,28 @@ relation seen at two consecutive levels of the tower, and the chart folds as `(S
 Hence every slope of the polygon other than `0, ∞` is a `2`-adic unit, `\tan^2θ ≡ −1`, and **all the slopes lie in a small `2`-adic disc around `−i`** (and their conjugates around `+i`): the *circular points* `(1 : ±i : 0)`, where the circle itself meets the line at infinity. They are fixed by the double-angle map and
 super-attracting for it (`\frac{d}{dτ}\frac{2τ}{1−τ^2} = \frac{2(1+τ^2)}{(1−τ^2)^2}` vanishes at `τ = ±i`). A slope is far from the circular point exactly when `y` is `2`-adically near `−1`, i.e. when the direction is near the perpendicular of the axis. So at infinity the archimedean picture is a full circle of directions, and the
 `2`-adic picture is two tight clusters at the isotropic directions, contracted further by every fold: the horizon's version of "all vertices are `≡ 1`".
+
+## 25. The `δ^*` rung itself: the numbers, and what safety there asks of a line `[T]` / `[X]` / `[D]`
+
+`[X]` §11 and two replies of this session said that at `a^* = 8193` the census drops to `2^{64}` with `≈ 63` bits to spare. That is wrong: `2^{64}` is the foldable bound of Theorem 9 with `M = 2^{14}`, which needs `a − f ≥ 2^{14}`. At `a = 8193` only `M ≤ 2^{13}` is available. The correct accounting, from `PRIZE_GRAPH.md` (O026 §§115–164) and
+recomputed here (`n̂ = 128`, `\log_2r = 254.857`, budget `ε^*r = 2^{126.857}`):
+
+| quantity | bits |
+|---|---|
+| `\binom{128}{61}, \binom{128}{62}, \binom{128}{63}, \binom{128}{64}` | `123.970, 124.082, 124.149, 124.171` |
+| Theorem 9's foldable bound at `M = 2^{13}`: `Σ_{\hat a≥1}\binom{128}{64−\hat a}` | `126.895` — **`0.04` bits above the budget**: the generic bound does not decide the rung |
+| attack at `8192` (two-term / ternary lines): `3^{82}` | `129.967` — unsafe, given distinctness (the SVP statement (★′)) |
+| extremal census known at `8193`: `1.35\binom{128}{62}` (five-set identity) | `124.515` — margin `2.34` bits |
+| if the `π`-pencil family (`0.94\binom{128}{62}`) could share a line with it | `125.277` — margin `1.58` bits |
+| what the budget allows | **`6.84 × \binom{128}{62}`** |
+
+So the three phases are: aliases for `a ≤ 4096`; an exact, `p`-independent census above the budget for `4097 ≤ a ≤ 8192`; and at `a^* = 8193` an exact census **within `2.3` bits of the budget**. The threshold is still quantised at the bracket edge `2^{13}+1` (the attack at `8192` is "necessarily ternary", one bracket down it is binomial),
+but safety at the rung is a statement with almost no slack: *the pierced family of any line is a union of periodic-plus-defect classes, each of size `≲ \binom{128}{62}`, and at most `6.84` of them (weighted) fit.* `PRIZE_GRAPH` records this as (S1), "every pencil's pierced family lies in `≤ 14` classes", with classes of unequal size.
+
+`[D]` **What this session's results say at the rung.** (i) Aliases are irrelevant there (`≈ 2^{−10^6}` per line on average) and measured to be thermal, so the rung is decided over `\barℚ` — but `(K2)`/(★′) at `8192` is a worst-case lattice statement and is untouched. (ii) The exact side has the shape found at `(3,2)`: the certificates
+of a line are a *bounded number* of coset families plus bounded clusters — on all `4 580` integer lines no line carries more than **three** one-parameter families (`\tfrac52n−16 =` pole + pole + mirror, §13), and every cluster has `2`-group holonomy of order `≤ 8` (§22). The rung needs the same statement with the constant
+`6.84` in units of the top class: **the number of top-dimensional classes through one line is what the margin prices**, and the mirror enters as a class of its own (the "reflection family at layer 2"), with its discount exactly `2` (§14, second isomorphism theorem). (iii) The charged law (§23) is sharp here in the wrong direction by `0.04` bits,
+so no soft bound will do: the proof at the rung has to *count classes on a line*, i.e. bound how many maximal torsion cosets of top dimension a single `X_ℓ` can contain. That is a finite, structural question — of the kind §13 answers at `(3,2)` — and not an asymptotic one.
 
 ## Fence
 
