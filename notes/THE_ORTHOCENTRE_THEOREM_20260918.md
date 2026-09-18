@@ -475,6 +475,21 @@ Summed over all rungs, `Σ_{a≥1}1/|ℙ^{a−1}| < p/(p−1)`. (For a *list* �
 `[T]` These parities match the exact zero sets of §8: `h_2` vanishes somewhere for `t = 3, 4` and nowhere for `t = 5, 6`; `s_{22}` for `t = 3, 4, 5` and not `t = 6`; `s_{21}` for every `t` (an antipodal pair with the other points free). The identity `Σk^3 = (Σk)^2` is Jacobi–Trudi at `(1,…,1)`: the pairs of
 chords-and-tangents split into the tableaux of `s_{22}` and of `h_1h_3`.
 
+## 11. The thresholds in bits, and the geometric series as the language of the problem `[P]` / `[T]` / `[D]`
+
+**The alias threshold `[T]`** (`n = 2^{20}`, rate `1/2`, `\log_2p = 256`, budget `2^{126.857}`; `lgamma`). The average number of certificates of a line is `\binom nt(p−1)/(p^a−1)` (§10), and the maximum is at least the average: `\log_2` of it is `+199.5` at `a = 4096` and `−56.5` at `a = 4097`, then `−256` per
+rung, `≈ −1\,048\,771` at `a = 8193`. So **`ε_{mca} > ε^*` for `a ≤ 4096` with no structure** (`δ^* ≤ δ_{IT} = \tfrac12 − 4097/2^{20}`), and from `a = 4097` on aliases are irrelevant on average.
+
+**Three phases `[D]`.** `a ≤ 4096`: aliases (gas). `4097 ≤ a ≤ 8192`: **a band one octave wide with no aliases and no dependence on `p`**, in which the structured census `2^{n/M}`, `M = 2^{13}` (`≈ 2^{126.9}`–`2^{128}`) alone exceeds the budget. `a ≥ 8193`: the period must double, census `2^{64}`, plus `≈ 19` bits
+of free budget and sparse component: safe by `≈ 63` bits. The band is one octave because `\log_2p ≈ 2 ×` the budget's bits (in general `\log_2(\log_2p/\text{budget})` octaves); `δ^*` is **quantised** at the step `a^* = 2^{13}+1` of the staircase `2^{n/M(a)}`. The average is controlled by the geometric series;
+the *maximum* over lines is not (pairwise/three-wise independence of far conditions bounds the variance, but there are `p^{2N}` lines), and needs the rank statement (BITS × WINDOW). What must be bounded at `a^*` is exact structure — (R), (I) — and worst-line aliases (`(K2)`), not average accidents.
+
+**The geometric series `[P]`.** (i) A point of the moment curve *is* a geometric series: `ε_τ ↔ 1/(1−τY)`; a syndrome is `Σc_τ/(1−τY)`, a rational function with a simple pole at each error position, and piercing at rung `a` is rational approximation of `u(Y)+γw(Y)` to order `N` with `t` poles on the polygon
+(the key equation), `a = N − t` being the overdetermination. (ii) The syndrome vector is the **first `N` terms**, `(1−(τY)^N)/(1−τY)`; the tail is the same set of poles twisted by `τ^N`, which at `N = n/2` is the parity `±1` of the vertex — Theorem 12; `Σ_{i<n/2}τ^i = n/2,\ 0,\ 2/(1−τ)` for
+`τ = 1`, even, odd: the half-sum detects parity and its size is the inverse uniformiser. (iii) **The fold factors the series by octaves**: `1/(1−x) = ∏_k(1+x^{2^k})`, `(1−x^n)/(1−x) = ∏_{k<m}Φ_{2^{k+1}}(x)`; likewise `|ℙ^{a−1}| = ∏(1+p^{2^k})` for `a = 2^j`. (iv) At the prime `2`, `1+2+4+⋯ = −1`:
+the sum of all octaves is the half-turn. (v) **The period attack is a lacunary series**: for a coset, `1/L_T = 1/(1−cY^t) = Σc^kY^{tk}`, and a window of length `a < t` between two terms sees nothing — "the period must exceed the window"; the census counts superpositions of lacunary series.
+Dictionary: ratio `τ` = error position = pole = (mod `p`) the sheet `𝔭_g`; term `τ^i` = character `i`; `1−τ` = the prime above `2` (tree distance); `L_T` = finite product, records `e_j`; `1/L_T = Σh_kY^k`; truncation at `N` = the window.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
