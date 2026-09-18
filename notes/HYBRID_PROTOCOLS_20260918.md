@@ -301,6 +301,42 @@ multiplication, `C(\text{shift } z) = G^{-1}(C(z) − Az_0) + G^{T−1}Az_{\text
   that meets the first for a long trace.** So the two properties that variant has — `𝔽_p`-linear in-circuit, and row shift acting on
   commitments — come together, at a `1024`-bit label (§13).
 
+## 17. Can the program design *optimal* protocols? `[D]` — `experiments/ns1007h_optimality_ledger.py` (`PASS O1–O2`)
+
+"Optimal" means: meets a **proved lower bound**. The program is unusual in having both halves — exact counts from above (the ladder, the
+censuses, the rung `a^*`) and impossibility results from below (the vacuity theorems, the zero-entropy sampler, (F1)–(F3)). So it can do
+more than design: it can **certify**, per role and per resource, that nothing better exists. Where, exactly:
+
+| resource | lower bound | protocol meeting it | gap |
+|---|---|---|---|
+| full-data role: bits read | `P + C ≥ H` `[P]` | crystalline opening at an odd leaf | **0**, bit for bit |
+| full-data role: coins, error | `≥ 0` | `reconstruct` / `audit` (§10) | **0** |
+| unique-decoding radius | `(n−κ)/2` `[P]` MDS | `audit` | **0** |
+| light role: queries for 128 bits | `128/\log_2(1/ρ)` `[P]` | FRI at `δ^*` (given the program) | `a^*/n`: **≤ 3 queries** |
+| light role: coins | `> 0` for any succinct test `[P]` (F3, §8 F4) | FRI challenges | not quantified |
+| batching | coin-free needs `L ≥ 4096` bits (§13) | random batch, 128 bits (§14) | coins dominate |
+| commitment path | `2λ = 256` bits/level (birthday, generic) | Haar–SIS `768`; Merkle `256` | `2.84×`; Merkle `0` *against an unproved hash* |
+
+**The number.** Queries for 128 bits from the query term alone, `n = 2^{20}`, `a^* = 8193` (the handoff's figure, an input here):
+
+| rate | unique `(1−ρ)/2` | Johnson `1−\sqrtρ` | **`δ^*`** | floor `128/\log_2(1/ρ)` |
+|---|---|---|---|---|
+| `1/2` | 309 | 256 | **131** | 128 |
+| `1/4` | 189 | 128 | **66** | 64 |
+| `1/8` | 155 | 86 | **44** | 43 |
+| `1/16` | 141 | 64 | **34** | 32 |
+
+The Johnson radius pays `2×` at every rate; `δ^*` is within three queries of a floor no RS proximity test can beat. Deployed systems already
+*conjecture* capacity; what the program adds is that **`a^*` is exact** — the slack is a known number, not a proof artefact, so parameters
+can sit at the true edge. (`LANDING_DIGITAL.md` §11 is the same fact read as a warning: the margin is a distance to a cliff.)
+
+**The fence, which is the lane's finding again.** Every zero-gap line is a non-compressing object; every compressing one is a comparison
+with the best known attack, and no program about proximity can change that. *Optimality is a theorem where nothing compresses.* The
+honest form of the belief is therefore: **the program can design and certify optimal protocols for the information-theoretic roles —
+decoding, reconstruction, audit, and the query complexity of the proximity test — and for the computational roles it can only choose
+an assumption.** Not quantified here, and needed before "optimal" is said of a whole system: the `ε_{mca}` and list terms of the master
+formula at `δ^*` (the prize's own subject), and prover time.
+
 ## 12. The lane after four items
 
 | piece | what it is | status |
