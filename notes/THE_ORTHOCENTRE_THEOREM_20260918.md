@@ -399,6 +399,23 @@ the expected number of orbits beyond `p ≈ 500` is `< 0.3`, so this size cannot
   records) and rarer (`0.83/p`): the budget of §6³¹⁄₃₂ is visible only where the depth is a sizeable fraction of it.
 `[D]` So accidents have no octave structure of their own: they are flat in `j`, flat in `v_2(p−1)`, and independent of depth until the depth starts to exhaust the norm. All octave structure is on the exact side.
 
+## 7. The ladder list ↔ mca, followed in both directions `[P]` / `[T]`
+
+**Rungs.** List decoding: a point `s ∈ W_T` (codimension `a`). pg: the same along a line. ca: `ℓ ⊂ W_T` (codimension `2a` in `\mathrm{Gr}(2,N)`). mca: `ℓ` meets `W_T` in one point (Schubert, codimension `a−1`), a fibration over `γ ∈ ℙ^1` whose point `γ = ∞` is the word `w` — an object of the rung below.
+
+**Up — add a point `[P]`.** For a *spike line* `w = ε_{x_0}`: `u + γε_{x_0} ∈ W_T`, `x_0 ∉ T`, iff `φ_{x_0}u ∈ W'_T` on `D∖x_0` with `N−1` checks, and `γ` is determined by `T`; `x_0 ∈ T` would give `ℓ ⊂ W_T`. So **`\mathrm{Cert}_a(ℓ_{u,ε_{x_0}}; D, N) ≅ \mathrm{List}_{a−1}(φ_{x_0}u; D∖x_0, N−1)`**, the certificate
+being the list element's value at the new point (this is `Proxigap/ListToMCA.lean`, `gyxk_*`; it is the contraction of §5 read upwards).
+
+**Down — the certificate is a phantom point `[P]`.** On the adjacent-monomial line, `(T, γ)` pierces at rung `a` iff `L_T(X)(X − x)` has a window of `a` zero coefficients with `x = −e_k/e_{k−1}`: **the `a` dangerous points `x^*_k(T)` coincide, and the certificate is that common phantom point.**
+When the phantom lands on `μ_n∖T`, `T ∪ \{x\}` is a `(t+1)`-set with a window of `a` vanishing records — a list-level event one dimension up; conversely each such `(t+1)`-set gives a certificate for every deleted point.
+
+`[T]` `experiments/ns1006r_ladder.py` (`n = 32`, `p = 97, 193`, exhaustive): **UP `=` DOWN as sets of pairs** in every case (`256` and `2 272` pairs). Certificates at `a = 2`: `1 120` and `5 408` against `N/p = 1 441` and `5 284`. **The reflection discount travels along the ladder:** at `t = 6`, centred
+window, phantoms land on the polygon `2 272` times against `1 450` for a uniform phantom — and the excess is the mirror discount of §6²⁵⁵⁄₂₅₆ one dimension up (the `96` mirror-symmetric `7`-sets on their mirror window, `7` deletions each `= 672`); at `t = 5`, window `2..3`, whose lift is not a mirror window,
+there is no excess (`256` vs `312`). At `a = 3`, `t = 5` no certificate exists at `p = 97, 193` (guess `14.9`, `3.8` sets, i.e. `< 1` orbit): too small to test the discount at the mca rung itself.
+
+`[D]` So the three statements of this note sit on one ladder: what is exact (period, mirror, right angle) is exact at every rung and moves by adding or deleting a point with the rung `a` shifting by one; what is random is random at every rung; and the open statement (I) has the same form at each rung — it cannot
+be escaped by changing rung, only by proving it at one.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
