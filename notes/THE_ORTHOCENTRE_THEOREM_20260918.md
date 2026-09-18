@@ -531,6 +531,20 @@ on any other window none. Every other `g` fixes the index `j`: invariance under 
 (Kubota–Leopoldt, Deligne–Ribet; Leopoldt's formula `L_2(1,χ) ∼ Σχ(a)\log_2(1−ζ^a)`) are statements about the `2`-adic logarithms of **chord lengths** — the multiplicative independence of sines, which has an archimedean and a `2`-adic form (Brumer) — i.e. about units and class groups. The prize is an **additive**
 statement about non-units `e_j(T)`, `s_λ(T)`; no implication from the multiplicative theory to it is known to me, and none is claimed.
 
+## 15. The cylinder of twists: character decomposition; and the sizes `1+q+⋯+q^{k−1}` `[T]` / `[D]`
+
+**The chart.** Every odd `g` is `±3^j` mod `2^k`: the twists form a cylinder `\{±1\} × ℤ/2^{k−2}` on which `x ↦ x^g` is a translation, the mirror swaps the two rows, subfields are subgroups, and the primes above a split `p` sit one per point. `Σ_{j<n/4}3^j = (3^{n/4}−1)/2 ≡ n/2 \pmod n`: the product of `ζ^{3^j}` over the
+orbit of the generator is `−1` (at `n = 32`: `1+3+9+27+17+19+25+11 = 112 ≡ 16`). Every non-trivial subgroup of `⟨3⟩` contains `1 + n/2`, which sends an odd vertex to its antipode, so **a pair-free set with an odd vertex has trivial stabiliser in `⟨3⟩`**: its orbit on the cylinder is full.
+
+**Decomposition `[T]`** (`experiments/ns1006y_cylinder.py`, `n = 64`). The `2`-adic depth is *constant* on the cylinder (one prime above `2`), so only `F(j) = \log_2|e_k(T^{3^j})|` varies; its Fourier coefficients on `ℤ/16` are its components along the even Dirichlet characters of `2`-power conductor, the mean
+being `\log_2|N e_k|` per twist. Measured `ℓ^2` mass by character order `2, 4, 8, 16`: a chord (a unit times `1−ζ^d`) `0.08, 0.21, 0.48, 1.04`; `1+i`: all `0`; the orthocentre `e_1` of `(1,4,11)`: `0.14, 0.26, 0.46, 0.73` (identical for `e_2`, its mirror); the progression `\{0,4,8,12\} ⊂ μ_{16}`, `e_2`: `1.27, 1.20, 0, 0`;
+generic `6`- and `7`-sets: full spectrum, most mass at the top order, total fluctuation `≈ 1` bit. `[D]` **The conductor of the spectrum is the level of the subfield the record lives in** — structured records are band-limited on the cylinder, unsymmetric ones are full-band, like a cyclotomic unit — and
+that is all the decomposition shows: it separates symmetric from unsymmetric, and carries no information about depth (constant) or about which sheets alias (too sparse to decompose). No route from the `L`-function side to the additive problem appears here.
+
+**Sizes that are finite geometric sums `[D]`.** `1+2+⋯+2^{k−1} = 2^k−1` are the rows of Pascal's triangle with *every* entry odd: at `t = 3, 7, 15, …` every record of every `t`-set is a `2`-adic unit (depth `0`, nothing can vanish, §6¾). `STATE.md` records the campaign's sporadic flat sets at `n = 2, 3, 7` (Barker);
+`3 = |ℙ^1(𝔽_2)|`, `7 = |ℙ^2(𝔽_2)|`, and the longest Barker length `13 = 1+3+9 = |ℙ^2(𝔽_3)|`: the sizes `(q^k−1)/(q−1)` of Singer difference sets, where flat autocorrelation is available. So the match is real and has a reason (finite projective geometry), but it concerns flat/unit behaviour, not the isolated
+torsion points of §12, whose counts `2, 4, 8` are orbit sizes of a `2`-group and not geometric sums. `[X]`-caution: §97/§114 of the round note were not re-read for this remark.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
