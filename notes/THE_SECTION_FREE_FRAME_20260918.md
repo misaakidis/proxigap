@@ -367,6 +367,35 @@ Heuristically a half-rung gains `|𝔽|^{1/2}` candidates and the cone condition
 unpaired point outside the slack is penalised by `|𝔽|^{−1/2}`; **what is missing is the independence of
 the cone conditions from the folded window conditions** — one transversality statement, per fold.
 
+## 5⁹⁹⁹⁹⁄₁₀₀₀₀. One statement for both routes: (LIFT) `[C]`, with its exact bookkeeping `[P]`
+
+The two open lemmas of this date are the same lemma. In both, a solution is known one conductor down
+(sign-free, at the level of *sites*), and the question is what it costs to lift it through one fold, where
+each site is either doubly occupied (`±τ` both present) or singly occupied (one lift chosen).
+
+**Bookkeeping `[P]`.** Let `V = V_A ⊔ P` pierce both parity lines at rung `a'` (Theorem 6's conclusion), and let
+`T = A ⊔ ±P` be a lift, `α = |A|`. Put `X := F_P·\mathbf E_A(s_e,s_o)^{\!\top}`, so that `T` pierces `s` iff `X` vanishes on the window. Then
+`\mathrm{adj}\,\mathbf E_A·X = F_V·(s_e,s_o)^{\!\top}` and `F_{V_A}·X = \mathbf E_A·F_V(s_e,s_o)^{\!\top}`: on the window, the coefficients of `X` satisfy the linear
+recurrence with characteristic polynomial `F_{V_A}`, of order `α`. So the obstruction to lifting lives in a space
+of dimension `≤ 2α`, and passing from the `2a'` folded conditions to the `a = 2a' + α` conditions of `T` adds
+**exactly `α`** — one per singly occupied site. Doubly occupied sites add none. The twist is invertible
+modulo the folded locator **because `A` is pair-free**: `\mathrm{Res}(A_e, A_o) = ±∏_{a<a'}(x_a + x_{a'}) ≠ 0`.
+
+> ### (LIFT) At every fold, the `α` conditions carried by the singly occupied sites are independent of the conditions already imposed one conductor down.
+
+- **Valuation form** (fixed fold, varying section; the monomial route): (LIFT) is the butterfly inequality
+  `D(S⊔U) ≤ D(S)+D(U)+|S||U|` of `THE_TOTAL_DEPTH_LAW` — each cross pair can deepen the total by at most its own
+  valuation — and it gives `(K1)`.
+- **Counting form** (fixed line, varying set; the general route): a folded piercing family of size `K` at rung
+  `a'` has at most `≈ K·|𝔽|^{−α}·\#\{\text{lifts}\}` lifts that pierce at rung `2a'+α`, up to the additive terms of §2–§4 — and it
+  gives (PERIOD), because only `α ≤ M − a` survives `μ` folds.
+- **Base** of both inductions: rung `1` on a folded circle of `≈ \log_2|𝔽|` points, where there is no condition
+  and the count is Lam–Leung's over `\barℚ` and `(K2)` at the named prime.
+
+So what has to be closed is: **(LIFT)** once, in each of its two forms, and **`(K2)`** once. Everything else in
+the chain — the identity `(E0)`, the fold (Theorems 5, 6), the window-against-period collapse, the separation
+lemmas, the census over `\barℚ` — is proved.
+
 ## 5¾. What the quadric does, and what it cannot do `[P]` throughout, `[C]` where marked
 
 Work in `𝒜 = 𝔽[Y][X]/(X^2 − Y)`, free of rank 2 over `𝔽[Y]`, with conjugation `X ↦ −X` and norm

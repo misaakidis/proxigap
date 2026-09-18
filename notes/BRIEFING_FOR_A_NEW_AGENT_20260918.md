@@ -52,6 +52,12 @@ the folded window conditions* — one transversality statement per fold. No fram
 Manin–Mumford sees the structure but has no Galois leverage (the line's field contains the torsion) and
 no bound at dimension `≍` order; higher-order MDS needs generic points; Littlewood–Offord is `(K2)`.
 
+**Unified form (FRAME §5⁹⁹⁹⁹⁄₁₀₀₀₀).** Both open lemmas are one statement, **(LIFT)**: *at every fold, the `α` conditions carried
+by the singly occupied sites are independent of the conditions already imposed one conductor down.* Its
+valuation form is (BF) below and gives `(K1)`; its counting form gives (PERIOD); the base of both inductions is
+rung `1`, i.e. Lam–Leung over `\barℚ` and `(K2)` at the named prime. Lifting adds exactly `α = |A|` conditions `[P]`, and the
+twist is invertible because `A` is pair-free. **To close: (LIFT) in two forms, and `(K2)`.**
+
 ## 2. The keystone, as an upper bound `[C]` with proved cases
 
 > **(TD)** pair-free `T`: `Σ_{0<j<n}v(e_j(T)) ≤ Ω(T) = Σ_{a<b}2^{v_2(t_a−t_b)} = v\big(∏(x_a+x_b)\big)`  — implies `(K1)`.
