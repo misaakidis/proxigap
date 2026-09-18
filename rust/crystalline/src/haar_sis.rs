@@ -14,7 +14,7 @@
 //!   commitment = (tau_root, pe_root)
 //! ```
 //!
-//! over `R_q = Z_q[X]/(X^N + 1)`, `q = 257`, `N = 64`, where `key * plane` is a sum of
+//! over `R_q = Z_q[X]/(X^N + 1)`, `q = 1153`, `N = 64`, where `key * plane` is a sum of
 //! negacyclic **rotations** of the key. An opening is the odd parts along a path plus the
 //! sibling digests; the verifier recomputes `tau` upward and the leaf **downward, by
 //! additions only**. Derivation and measurements: `notes/HYBRID_PROTOCOLS_20260918.md`,
@@ -30,7 +30,9 @@
 //!   holding the whole word, decodes it at the unique-decoding radius and names the
 //!   committer's deviation ([`audit`]).
 //!
-//! **No security level is claimed.** `(q, N) = (257, 64)` is a shape, not a parameter choice.
+//! **Parameters.** `(q, N) = (1153, 64)`: estimated `2^134` against generalized birthday and
+//! `2^169` quantum core-SVP (`experiments/ns1007e_sis_parameters.py`; ring structure ignored, as
+//! is standard). An estimate, not a proof; a label is 704 bits.
 //! The keys are public and derived from a fixed string; nothing here is hidden.
 
 use diamantane::compress::berlekamp_massey;
@@ -41,10 +43,12 @@ use crate::sha256::sha256;
 
 /// Hash ring degree: one 64-bit word is one ring element.
 pub const N: usize = 64;
-/// Hash modulus (the SWIFFT prime; `2N | q - 1`).
-pub const Q: u32 = 257;
+/// Hash modulus: the smallest prime with `2N | q - 1` at which the generalized-birthday and
+/// lattice estimates of `experiments/ns1007e_sis_parameters.py` both clear 128 bits
+/// (`q = 257`, SWIFFT's prime, stops at about `2^106`).
+pub const Q: u32 = 1153;
 /// Bit planes of a digest coefficient, `ceil(log2 q)`.
-pub const LABEL_PLANES: usize = 9;
+pub const LABEL_PLANES: usize = 11;
 
 /// A node digest: an element of `Z_q[X]/(X^N + 1)`, coefficients in `[0, q)`.
 pub type Tau = [u16; N];
@@ -64,11 +68,11 @@ impl Keys {
             let mut out = [0u16; N];
             let mut i = 0;
             while i < N {
-                let mut seed = b"crystalline/haar-sis/v0/".to_vec();
+                let mut seed = b"crystalline/haar-sis/v1/".to_vec();
                 seed.extend_from_slice(&ctr.to_le_bytes());
                 ctr += 1;
                 for pair in sha256(&seed).chunks_exact(2) {
-                    let v = u16::from_le_bytes([pair[0], pair[1]]) & 0x1ff;
+                    let v = u16::from_le_bytes([pair[0], pair[1]]) & 0x7ff;
                     if (v as u32) < Q && i < N {
                         out[i] = v;
                         i += 1;

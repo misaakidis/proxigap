@@ -42,6 +42,11 @@ A4  WHAT A FALSE ACCEPT IS [T at a toy modulus + D].  If M z = 0 but some row fa
 
 A5  COUNTS [T, arithmetic].  Witness bits, rows, and the size of the one equation.
 
+PARAMETERS, ADDED AFTER ns1007e.  [X] "576 bits": at (q, N) = (257, 64) the row-key instance of ONE block is
+broken at about 2^51 by generalized birthday, because its column count grows with the trace.  The identities
+and the reduction below are unaffected; the one equation needs N = 256 (2304 bits) for up to ~130 blocks, or
+N = 512 (4608 bits) for any trace, or re-keying per segment.  See experiments/ns1007e_sis_parameters.py.
+
 WHAT THIS DOES NOT SAY.  The verifier here holds z.  A succinct verifier needs a commitment to z and a
 proof of "binary and M z = 0" -- the native statement of lattice proof systems, not constructed here;
 that proof is where coins re-enter.  No security level is claimed for (q, N) = (257, 64).  That binary

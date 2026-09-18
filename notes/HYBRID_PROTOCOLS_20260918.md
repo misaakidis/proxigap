@@ -186,6 +186,38 @@ classical; what is recorded is the **form** — carry as `(2−X)`-quotient, mee
 ARX trace, the path hash of §3 and the split-prime butterfly of §7 are statements about the same objects: binary polynomials, a key
 ring, and one defect word.
 
+## 13. Parameters `[T arithmetic · recorded estimator runs]` — `experiments/ns1007e_sis_parameters.py` (`PASS P1–P4`, < 1 s)
+
+Open item (1). Two attack families: **(L)** lattice reduction — numbers *recorded* from the lattice estimator (commit `53da5982`,
+Sage 10.9, `∞`-norm SIS, MATZOV and core-SVP classical/quantum; calibrated in-session on its shipped Dilithium3 set) — and **(W)**
+generalized birthday (Wagner's `k`-tree), computed in the harness. Ring structure ignored on both sides, as is standard.
+
+- **`[X]` (P1) `(q, N) = (257, 64)` is not a 128-bit instance.** (W) `2^{106.4}` < (L) `2^{114.5}` (quantum core-SVP). It is SWIFFT's level for
+  SWIFFT's reason. §3–§4, §7, §10 used it as a shape and said so; the numbers `576`, `640`, `12 288`, `2.37×` are that shape's.
+- **(P2) The path is priced by `L = N\log_2q`, and (W) binds before (L)** at every shape with `L ≤ 1100`. 128 bits needs `L ≥ 620`.
+
+  | `(q, N)` | `L` | label bits | (W) | (L) MATZOV / core-SVP-c / core-SVP-q |
+  |---|---|---|---|---|
+  | `(257, 64)` | 512 | 576 | `2^{106.5}` | `2^{154.6} / 2^{126.1} / 2^{114.5}` |
+  | `(769, 64)` | 614 | 640 | `2^{126.7}` | `2^{183.5} / 2^{171.7} / 2^{155.8}` |
+  | **`(1153, 64)`** | 651 | **704** | `2^{134.2}` | `2^{189.0} / 2^{186.6} / 2^{169.3}` |
+  | `(12289, 64)` | 869 | 896 | `2^{177.9}` | `2^{247.9} / 2^{205.7} / 2^{187.0}` |
+  | `(257, 128)` | 1025 | 1152 | `2^{208.9}` | `2^{285.3} / 2^{303.1} / 2^{275.1}` |
+  | `(p, 8)` | 512 | 512 | `2^{106.4}` | `2^{151.6} / 2^{139.6} / 2^{126.7}` |
+  | `(p, 16)` | 1024 | 1024 | `2^{208.8}` | `2^{288.3} / 2^{279.2} / 2^{253.3}` |
+
+  **The crate now uses `(1153, 64)`** (`rust/crystalline/src/haar_sis.rs`, 6 tests pass): `768` bits per level, `14 720` at `n = 2^{20}`, **`2.84×`** a
+  Merkle path. The `𝔽_p`-linear variant (§7 B4) needs `N = 16`: a `1024`-bit label is the price of having no reductions in-circuit.
+- **`[X]` (P3) "one ring element, 576 bits" for a ChaCha20 block (§11).** The row-key instance has `B = 3` and a column count that **grows
+  with the trace**, and (W) grows with it: at `N = 64` one block is broken at `2^{51.4}`. `N = 256` (2304 bits) holds `2^{213.9}` at one block and
+  falls below `2^{128}` past `2^{23}` columns — about 130 blocks; `N = 512` (4608 bits) holds for every `m ≤ 2^{59}`. The floor as `m → ∞` is
+  `≈ 2\sqrt L` bits. So **one equation for a whole trace costs `L ≥ 4096` output bits, or the trace is re-keyed in segments.** §11's identities,
+  soundness and reduction are untouched; only its size claim is withdrawn.
+- **Estimator caveats, kept visible.** It was not stable for `m ≫ n` (infinite or non-monotone values at `m = 8192, 16384`); since extra
+  columns never hurt an attacker, the figure taken is the minimum over the `m` scanned. The (W) model is about 4 bits kind to the
+  defender exactly at SWIFFT's boundary (`2^{110.6}` against the published `2^{106}`) and is the plain `k`-tree figure elsewhere. Structured
+  row keys (`A_t = G^tA`) are a different assumption and are not assessed. None of this is a proof.
+
 ## 12. The lane after four items
 
 | piece | what it is | status |
@@ -196,7 +228,7 @@ ring, and one defect word.
 | two verifiers | light: openings; full-data: reconstruct and recommit | Rust §10 |
 | ARX | one linear equation on a binary witness | `[T]` §11 |
 
-**Open, in order.** (1) A Ring-SIS parameter assessment — `(q, N)` for the path, the `q = p` variant, and the `∞`-norm-3 row-key instance —
+**Open, in order.** (1) ~~A Ring-SIS parameter assessment~~ — done, §13 (placed above; later statement wins). Was: a parameter assessment — `(q, N)` for the path, the `q = p` variant, and the `∞`-norm-3 row-key instance —
 before any claim leaves this note. (2) The proof of "binary and `Mz = 0`" against a Haar–SIS-style commitment to `z`: the one
 non-linear obligation of the whole lane, shared by §10's labels, §4's carry words and §11's witness. (3) ~~Error-mode reconstruction in the
 full-data role~~ — done, §10.
