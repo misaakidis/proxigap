@@ -752,6 +752,27 @@ non-negative is exactly a stabiliser state* — an exact hypothesis forcing exac
 even), which is the phase-space face of the fact that all the difficulty here sits at the prime `2`. Optical dictionary, for orientation: Laue/Ewald (line = white beam, `γ` = wavelength, `T` = reciprocal-lattice point, symmetric line = zone axis), corner reflector (`M_cM_{−c} = −1`), Fabry–Pérot (certificates as poles, §19), Talbot
 (self-imaging = the census; fractional distances `1/2^k` = the fold tower), caustics (tangent cases, discriminant zero).
 
+## 29. Where cubing leaves the mirror: the `16`-gon, and the tree dictionary `[P]` / `[D]`
+
+**Cubing, level by level `[P]`.** `i^3 = −i`: on `μ_4` the twist `g = 3 ≡ −1` *is* the mirror. On `μ_8` it is a different involution (`3 ≠ 7`, `3^2 = 9 ≡ 1`): the twist group `\{1,3,5,7\}` is the four-group of the cross, every subfield is a composite of `ℚ(i), ℚ(\sqrt2), ℚ(\sqrt{−2})`. On `μ_{16}` cubing has **order `4`**:
+`⟨3⟩ = \{1,3,9,11\}`, the twist group is `ℤ/2 × ℤ/4`, the real subfield is cyclic of degree `4`, `2\cos(2π/16) = \sqrt{2+\sqrt2}` — the first nested radical — and cubing twice is `g = 9 = 1 + n/2`: **the identity on even vertices, the half-turn on odd ones** (`x^9 = x·x^8`). For odd `a`, `a^3 ≡ a \pmod{24}`.
+**This is where the unsymmetric rigid configurations begin:** the orthocentre census `n(n−4)(n−8)/6` is `0` at the octagon (all `16` triple points are mirror points) and `256` at the `16`-gon; the finite-holonomy clusters of §22 live on `μ_8`, the last level on which every twist is an involution.
+
+**The tree.** Node of `a ∈ ℤ/2^m` at depth `k`: `a \bmod 2^k` (low digits first); a node at depth `k` is a coset of `μ_{2^{m−k}}`, so subtrees are periods and blocks.
+
+| on the polygon | on the tree |
+|---|---|
+| antipodes `x, −x` | the two sibling leaves under a bottom node (last digit `n/2`) |
+| fold `x ↦ x^2` | erase the bottom layer |
+| pair-free set | at most one leaf under each bottom node: a set of bottom nodes and one bit per node — the frame note's qubit per site |
+| rotation | the adding machine (carries run down the tree) |
+| twist `a ↦ ga` | a depth-preserving automorphism, trivial to depth `k` iff `g ≡ 1 \pmod{2^k}`: **the Galois filtration is the depth filtration** |
+| `×3 = a + 2a` | depth `2`: the mirror; depth `3`: an involution (`1↔3`, `5↔7`, `2↔6`); **depth `4`: the first carry** (`3·3 = 0011_2 + 0110_2 = 1001_2`), order `4`, cycles `1→3→9→11`, `5→15→13→7` |
+| `g = 1 + n/2` | fixes everything above the bottom layer and swaps the two children of every **odd** bottom node |
+
+`[D]` From depth `4` on the twists and the fold are no longer independent — a twist applied twice is the fold's deck transformation on the odd half of the tree — which is the tree form of the second-digit problem (the carries of (TD), the sign condition of §9). And since every non-trivial subgroup of `⟨3⟩` contains `1 + n/2`, **a pair-free set
+with an odd vertex is moved by every non-trivial twist in `⟨3⟩`**: the residue class has no symmetry in `⟨3⟩` to exploit, its orbit on the cylinder of §15 is full, and its records lie in no proper subfield fixed by a power of `3` (§14).
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
