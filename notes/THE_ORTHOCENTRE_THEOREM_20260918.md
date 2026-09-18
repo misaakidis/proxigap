@@ -504,6 +504,22 @@ Dictionary: ratio `τ` = error position = pole = (mod `p`) the sheet `𝔭_g`; t
 `[D]` This is Laurent's theorem seen in the data, and it is statement (I) at `(3,2)` for these lines with the constant **`8`**: the torsion points of `X_ℓ` on no torsion coset number `2`, `4` or `8`, independently of `n`. Nothing grows except cosets, and the cosets that occur have dimension `1` (linear) or `2`
 (a factor). The lattice-and-curve statement to prove is the uniform version: *for every line, the isolated part is `O(1)` and the one-dimensional cosets are `O(1)` in number* — for chords the constants were `0` and `5` (§3).
 
+## 13. The cosets in the linear families, identified `[T]` / `[D]`
+
+`experiments/ns1006x_cosets.py` (`n = 32, 64`; one representative line per linear law of §12; ordered piercing triples grouped by the invariants of every primitive direction `m ∈ \{−2..2\}^3`). **Only two kinds of one-dimensional coset occur, and together they cover every scalene
+pair-free piercing set** (except the constant `2` of the law `n−2`):
+
+| kind | coset | geometry | sets | certificates |
+|---|---|---|---|---|
+| **A** direction `(0,1,−1)` | `x = η ∈ μ_4` fixed, `yz = −η^2` | the chord `yz` is **parallel to the diameter through `η`** — equivalently the tangent at `η` is perpendicular to it (the tangent–chord pair of §9): a parallel class with one fixed point, i.e. the **mirror** | `n/2 − 2` each | up to one per set |
+| **B** direction `(0,0,1)` | `x, y` fixed primitive `8`-th roots (`\{ζ_8^{±1}\}`, `\{ζ_8^{±3}\}`, `\{ζ_8, ζ_8^3\}`, `\{ζ_8^5, ζ_8^7\}`), `z` free | the line `ℓ` meets the secant `W_{\{x,y\}}`: a **`2`-sparse point** of `ℓ`; every `T ⊃ \{x,y\}` pierces at the same `γ` | `n − 6` each | **one** |
+
+The five laws decompose as: `n/2−2 =` A; `n−4 =` A + A (`η = ±1`); `n−2 =` A + A (`η = ±i`) `+ 2` isolated; `2n−12 =` B + B; `\tfrac52n−16 =` B + B + A. The two isolated sets of the law `n−2` are `\{1, ζ_8, ζ_8^3\}` and its half-turn, the same at every `n`.
+
+`[D]` So on these lines the census over `\barℚ` is complete and has the predicted shape: **period** (antipodal pair, `s_{21}`), **`μ_4`-deletion** (`h_2`), **mirror** (kind A — the parallel class, now with its fixed point on the axis), **sparse points** (kind B — many sets, one certificate), **fixed point / norm** (quadratic
+families), and a **bounded isolated part (`≤ 8`) supported on `8`-th roots of unity** in the cases inspected. No coset of any other direction — no `(1,1,−2)`, no `(1,2,…)` — appears: nothing like a one-parameter family of orthocentres pierces a common line. In the lattice-and-curve picture: the curves on `X_ℓ`
+that carry infinitely many lattice points are straight lines of the chart in the two "horizon" directions (a mirror, a fixed pole) and nothing else.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
