@@ -773,6 +773,18 @@ even), which is the phase-space face of the fact that all the difficulty here si
 `[D]` From depth `4` on the twists and the fold are no longer independent — a twist applied twice is the fold's deck transformation on the odd half of the tree — which is the tree form of the second-digit problem (the carries of (TD), the sign condition of §9). And since every non-trivial subgroup of `⟨3⟩` contains `1 + n/2`, **a pair-free set
 with an odd vertex is moved by every non-trivial twist in `⟨3⟩`**: the residue class has no symmetry in `⟨3⟩` to exploit, its orbit on the cylinder of §15 is full, and its records lie in no proper subfield fixed by a power of `3` (§14).
 
+## 30. How the circle of the next dimension sits in the `2`-adic picture of the current one `[P]` / `[T]`
+
+**The horizon.** The constant term of `L_T` is `(−1)^te_t = ζ^{H(T)}`, `H(T) = Σa_i + t\,n/2`. Adding a point `x = ζ^a` gives `H ↦ H + a + n/2`: **the new horizon, as a function of the new point, is a copy of the base circle rotated by `−e_t`** — an isometry for the arc metric *and* for the tree metric. The fibres of the horizon map are the
+norm families (`≈ \binom nt/n` sets each), and the fibration of dimension `t+1` is the convolution of that of dimension `t` with the circle. Under the fold the horizon folds with the domain: `e_t(T^2) = e_t(T)^2`.
+
+**The landscape `[P]`** (total-depth note §3⁵¹¹⁄₅₁₂). `D(T∪x) − D(T) = Σ_jv(x − x^*_j(T))`: the new circle sits in the `2`-adic plane of the `t−1` phantom points of `T`, and the depth gained is the total proximity of `x` to them; the energy gained, `Ω(T∪x) − Ω(T) = Σ_{y∈T}v(x+y)`, is the proximity to the antipodes of `T`.
+Since `v(x − (−x)) = v(2)`, **no phantom can tell `x` from `−x` below depth `v(2)`: the landscape is a function on the folded circle `μ_{n/2}`.** That is how the next circle folds into the ultrametric of the current dimension — the new point is seen through one fold, and its last bit (the chirality of §29) is invisible to depth until `v(2)`.
+
+**`[T]`** `experiments/ns1006ah_next_circle.py`, `n = 32`. `T = \{0,1,5,11\}` (`D = 3`, `Ω = 11`): over the `24` admissible `x`, `ΔD ∈ \{1,3,5\}` and `ΔΩ ∈ \{5,…,15\}`, both exactly `16`-periodic in `x`, `ΣΔD = 56 ≤ ΣΔΩ = 212`. The two equality sets `\{0,4,8,12\}` and `\{1,3,9,27\}` (the orbit of `1` under `⟨3⟩`), both with `D = Ω`:
+**`ΔD = −16 = −v(2)` for every `x`** — a flat landscape: passing from the Pascal row `1,4,6,4,1` to the row `1,5,10,10,5,1` releases one full unit of `v(2)` whatever the new point is — while `ΔΩ ∈ \{4,8,12\}`, so the slack jumps from `0` to `20`–`28`. `[D]` Depth is stored in the Pascal row of the dimension and released when the dimension
+changes; equality in (TD) is possible only on the rows `1,0,…,0,1` (§6⅞), and the next dimension always re-creates slack. The tiling picture: each dimension's circle is glued into the previous dimension's disc picture along the fold, and the certificate (the phantom) is the centre of the disc it must fall into.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
