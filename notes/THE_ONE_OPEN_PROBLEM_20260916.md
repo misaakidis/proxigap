@@ -75,10 +75,23 @@ maximum found so far lives — at `h = 8` the exhaustive argmax **is** a wall se
 - depth **3 has never been seen**, at any conductor, on any family;
 - the slack to `3h` **grows**.
 
-> `[X]` The first four points fit `v_max = h(k−1)/2 = (h/2)(log₂h − 1)` **exactly** — 8, 24, 64,
+> ~~`[X]` The first four points fit `v_max = h(k−1)/2 = (h/2)(log₂h − 1)` **exactly** — 8, 24, 64,
 > 160. That law predicts `384` at `h = 128`, i.e. depth 3, and would have made the depth grow like
 > `log h`. The measured value is `324`. **Refuted**, and recorded rather than deleted. Four points
-> and a perfect fit are not evidence.
+> and a perfect fit are not evidence.~~
+>
+> **`[X]` THE RETRACTION ABOVE IS ITSELF WRONG — withdrawn 2026-09-18.** The law's prediction of
+> `384` at `h = 128` is **correct**: `notes/THE_TOWER_AND_THE_SATURATING_DESCENT_20260918.md`
+> exhibits a pair-free `T` on this very family with `v(e_{63}(T)) = 384` exactly (it is §106(d)'s
+> witness, `PRIZE_PROOF_NS1003_20260907.md:2576`, which also refuted `(DEPTH2)`). The `324` that
+> "refuted" the law was a **one-start greedy climb**, i.e. a lower bound — as §3a concedes at `:93`
+> — and it missed the maximum by `60`. **The trunk law `h(k−1)/2` stands for `k = 3 … 7`.**
+>
+> What §3a got right is untouched: the law does **not** resume at `k = 8`. There it would give
+> `896`, and the measured value on the family is `820`. What takes over is a second, **residual**
+> branch `13h/4 − 12`, exact at `h = 256, 512, 1024` and predicted-then-confirmed at `h = 2048`
+> (`6644`). So the family's law is `v = min(h(k−1)/2,\ 13h/4 − 12)`, and §3's worry that the depth
+> would *"grow like `log h`"* is answered: the trunk would, the residual caps it at `13/4`.
 >
 > The same run also shows §84's `5h/2 − 6` is the **ground state** for `h ≥ 64` (154 at `h = 64`,
 > 314 at `h = 128`, both exactly `5h/2 − 6`), while the maximum over sections reaches `5h/2` at

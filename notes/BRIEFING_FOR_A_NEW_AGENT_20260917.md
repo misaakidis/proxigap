@@ -7,7 +7,7 @@ retracted. **The prize is not proved.***
 
 ---
 
-## 0. Read this first: eight things that will otherwise cost you a round
+## 0. Read this first: nine things that will otherwise cost you a round
 
 1. **`notes/HOW_TO_PROVE_SAFETY_20260914.md` §3.6 ranks three routes. Its ranking is superseded.**
    It calls Route C (Coleman norm-coherence) *"the only route that would prove `(K1)` outright"* and
@@ -53,8 +53,17 @@ retracted. **The prize is not proved.***
    present `(DEPTH2)` as the live keystone; they carry `[X]` banners now, but **do not take a
    depth-`3h` bound from any document without checking that banner**. `(K1)` is untouched. The
    replacement brief is **ladder termination** — §106's three-rung ladder closes every case at
-   conductors `64` and `128`, and §103(b)'s rung-exhaustion is the shape; the missing input is **rank
-   accumulation across rungs**, not a depth constant.
+   conductors `64` and `128`, and **§106(b)**'s rung-exhaustion is the shape; the missing input is
+   **`(T)` transversality** (§106(c) `:2598`), not rank, and not a depth constant.
+9. **The wall family's depth is known in closed form, and the trunk law's `[X]` was withdrawn.**
+   `notes/THE_TOWER_AND_THE_SATURATING_DESCENT_20260918.md`: on `V_h = [0,h) ∖ \{0,h/2\}` with
+   `F_h = \{h/8, 3h/8\} ∪ \{v` odd `: h/2 ≤ v < h\}` and `j = h/2 − 1`,
+   **`v = min(h(k−1)/2,\ 13h/4 − 12)`** — exact at `h = 8 … 2048`. The trunk half was already in
+   `THE_ONE_OPEN_PROBLEM:78-81` and marked `[X]` refuted on a **greedy lower bound**; that
+   retraction is now withdrawn. Consequences: the tower beats every banked climb by `≈ 29 %`, `(D)`
+   is **attained with equality** four times running (so no slack or dominance argument can prove
+   it), and the descent loss saturates at `12`. **But the tower is not the global maximum** — `30`
+   at `h = 16` (exhaustive) and §106(d)'s `406` at `h = 128` both exceed it.
 
 
 

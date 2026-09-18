@@ -50,13 +50,25 @@ Verified on `1\,461` cells at `h = 4 … 32`, no violation.
 
 Because the ceiling is far above where the cancellation actually stops. Octave counts:
 
-| `h` | proved ceiling | `(DEPTH2)` says | observed max `v` (cited) | observed octaves |
+`[X]` **Corrected 2026-09-18 — the table below had three wrong entries, mine.** I read across two
+rows of `THE_ONE_OPEN_PROBLEM §3`'s table: its `9, 16, …` row is the **slack `3h − max v`**, not the
+maxima. Its maxima are `3, 8, 24, 64, 160`; `72` at `h = 32` appears nowhere. Corrected here, with
+the `h = 16` row now carrying the **global** exhaustive maximum `30` (a non-wall set) alongside the
+wall family's `24`:
+
+| `h` | proved ceiling | ~~`(DEPTH2)` says~~ | observed max `v` (cited) | observed octaves |
 |---|---|---|---|---|
-| 4 | **2** | 3 | 9 | **2** |
-| 8 | 6 | 3 | 16 | 2 |
-| 16 | 13 | 3 | 30 | 1.88 |
-| 32 | 29 | 3 | 72 | 2.25 |
-| 64 | 60 | 3 | 160 | 2.50 |
+| 4 | **2** | ~~3~~ | 3 | 0.75 |
+| 8 | 6 | ~~3~~ | 8 | 1.00 |
+| 16 | 13 | ~~3~~ | 24 wall / **30 global** | 1.50 / 1.88 |
+| 32 | 29 | ~~3~~ | 64 | 2.00 |
+| 64 | 60 | ~~3~~ | 160 | 2.50 |
+| 128 | — | ~~3~~ | **384** | **3.00** |
+
+The `(DEPTH2)` column is struck through because `(DEPTH2)` is refuted
+(`notes/DEPTH2_IS_FALSE_20260917.md`); the `h = 128` row is the witness that refutes it, and the
+whole wall-family column is now known in closed form —
+`v = min(h(k−1)/2, 13h/4 − 12)`, `notes/THE_TOWER_AND_THE_SATURATING_DESCENT_20260918.md`.
 
 Observed maxima are **cited** from `THE_ONE_OPEN_PROBLEM §3` — exhaustive at `h = 4, 8, 16`, greedy
 wall climbs (lower bounds) at `h ≥ 32`.

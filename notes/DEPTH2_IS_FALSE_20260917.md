@@ -122,15 +122,33 @@ The target was never a depth **constant**. `(K1)` needs only `v < ∞`.
 §106 already supplies the machine: a three-rung ladder — **D0** the ground's parity, **D1** one
 `𝔽_2`-membership test settling all `2^{h−2}` sections at once, **D2** an explicit quadratic map whose
 quadratic parts span only `h/4` dimensions — which **closes every wall pair, every three-wall set,
-every layer and every section at conductors `64` and `128`**. And §103(b) states the shape of the
+every layer and every section at conductors `64` and `128`**. And §106(b) states the shape of the
 theorem:
 
 > *"each rung adds a fixed fraction of `h` in independent conditions to the `h − 2` section bits, so
 > after a bounded number of rungs the conditions exhaust the bits and no section can survive."*
 
-So the missing input is **rank accumulation across rungs** — do the later rungs' conditions stay
-independent of the earlier ones, or saturate? That is a measurable, well-posed question, and it is a
-better brief than the depth constant this note kills.
+`[X]` *Corrected 2026-09-18 — two errors in this section, both mine.*
+
+*(a) The citation above read **§103(b)**. It is **§106(b)**, `PRIZE_PROOF_NS1003_20260907.md:2596`.
+§103 is a different section (residual cancellation and the prime).*
+
+*(b) This section originally concluded: "So the missing input is **rank accumulation across rungs**
+— do the later rungs' conditions stay independent of the earlier ones, or saturate?" **That names
+the wrong half.** §106(c) `:2598` splits it explicitly: the rank law is "**the provable half**"; the
+gap is `(T)` **transversality** — "at the exhausting rung the accumulated conditions have no common
+zero … Rank exhaustion makes this generic (more independent conditions than unknowns) **but not a
+theorem**: a system of forms of full rank can still have a common zero … a proof of `(T)` in general
+is the missing structural piece, and nothing in the data suggests a shortcut past it — **the
+antipodal pair shows that rungs 1–2 alone do not exhaust**." So §106(c) had already flagged the very
+family that went on to refute `(DEPTH2)` here.*
+
+So the missing input is `(T)` **transversality** — the *emptiness* of the accumulated conditions'
+common zero set on the section cube, which rank alone does not give. That is the well-posed brief,
+and it is a better one than the depth constant this note kills. `notes/THE_TOWER_AND_THE_SATURATING_DESCENT_20260918.md`
+carries the follow-up: the witness above is rung `k = 7` of a self-similar tower obeying
+`v = min(h(k−1)/2, 13h/4 − 12)` exactly at seven conductors, which is why `(DEPTH2)` failed at
+`h = 128` and at no smaller conductor.
 
 ## Fence
 
