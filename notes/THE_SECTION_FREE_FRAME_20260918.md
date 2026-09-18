@@ -1,6 +1,6 @@
 # The section-free frame — the general-line problem (B), stated for every line at once
 
-*2026-09-18. Harness `experiments/ns1006a_section_free_frame.py` (`PASS A1–A4`, < 1 s, numpy, exact in
+*2026-09-18. Harness `experiments/ns1006a_section_free_frame.py` (`PASS A1–A5`, a few s, numpy, exact in
 `𝔽_{12289}`, `n = 16`). Status tags as in `AGENTS.md`. This note works on the input that
 `notes/THE_STATEMENT_20260918.md` §0 and `THE_PROOF.md` open item 3 call **(B)**: a bound on
 `|Cert_a(ℓ)|` that holds for **every** line, not only the cyclotomic ones. It proves two small lemmas,
@@ -395,6 +395,37 @@ modulo the folded locator **because `A` is pair-free**: `\mathrm{Res}(A_e, A_o) 
 So what has to be closed is: **(LIFT)** once, in each of its two forms, and **`(K2)`** once. Everything else in
 the chain — the identity `(E0)`, the fold (Theorems 5, 6), the window-against-period collapse, the separation
 lemmas, the census over `\barℚ` — is proved.
+
+## 5⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀. Theorem 8 — periods are the twist-invariant piercings `[P]`
+
+In the style of `THE_TOTAL_DEPTH_LAW` Theorem 7 (compare any configuration with the structured one by an
+average over a family in which the structured one is the unique maximiser).
+
+**The twist pencil.** For a line `s = s_e(Z) + Xs_o(Z)` and `c ∈ 𝔽^×` put `s^{(c)} := s_e + cXs_o` (scale the odd tensor slot).
+
+**Theorem 8.** *Let `T = A ⊔ ±P`, `α = |A|`. (i) If `α = 0`, `T` pierces `s^{(c)}` at `γ` for one `c` iff it does so for every `c`.
+(ii) If `1 ≤ α ≤ a` and `T` is essential (every point carries a nonzero error), `T` pierces `s^{(c)}` for **at most one** `c`;
+the mirror set `−T` for at most one other.* *Proof.* (i) `E_T = F_P(Z)` is even, so `E_T·s^{(c)} = F_Ps_e + cX·F_Ps_o` and the window
+condition splits into the two parities, neither of which sees `c`. (ii) `α ≤ a` is `|V| ≤ N/2`, so the site decomposition
+`(s_e, s_o)_γ = Σ_{y∈V}ε'_y ⊗ e_y` is unique; under the twist `e_y ↦ (e_{y,0}, c\,e_{y,1})`, and a singly occupied site with lift `τ_y` needs
+`c\,e_{y,1} = τ_ye_{y,0}`; essentiality makes `e_{y,1} ≠ 0`, which fixes `c`. ∎
+
+Measured (A5): the horizon line of §5⅞ — `23` piercing sets, all with unpaired points — keeps all `23` at
+`c = ±1` and **none** at `20` other twists; a line designed through fully paired sets keeps the same `56`
+incidences at every twist.
+
+**Corollary (averaged (PERIOD), one fold).** For every folded joint piercing `(V,γ)` and every `c` the minimal
+lift is forced — a site is singly occupied exactly where its error is isotropic for the twisted quadric —
+and it has an unpaired point for at most `2|V|` values of `c`. So over a twist pencil the fully paired
+incidences are constant and the others occupy at most a fraction `2N'/(|𝔽|−1)` of the pencil each.
+With the `M`-slot torus `s = Σ_{r<M}X^rs_r(X^M) ↦ Σc_rX^rs_r(X^M)` in place of one twist, `μ_M`-periodic sets pierce at
+every point of the torus: **the census is the torus-invariant part of `\mathrm{Cert}`.**
+
+`[D]` What this does and does not give. It is the structural reason behind (PERIOD): a period is the only
+thing that survives rescaling the tensor slots, exactly as a root of unity is the only point that is
+close to the circle at every scale. It does **not** bound the worst line — the adversary picks one point
+of the pencil, and an average over the pencil says nothing about a maximum. (LIFT)'s counting form is
+the statement that no single twist is much better than the average.
 
 ## 5¾. What the quadric does, and what it cannot do `[P]` throughout, `[C]` where marked
 

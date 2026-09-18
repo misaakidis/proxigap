@@ -4,6 +4,8 @@ Harness for notes/THE_SECTION_FREE_FRAME_20260918.md.  Stdlib + numpy, exact ari
   A1  monomial-pair maxima at n=16 (the coordinate sections)
   A2  separation lemma: two piercing sets with distinct certificates and |T u T'| <= N-1 force u,w into W_{T u T'}
   A3  designed lines through pairwise-FAR sets carry exactly the free budget (2N-2)//a, no bonus (a >= 3)
+  A5  Theorem 8 (twist pencil): on the horizon line all 23 piercing sets have unpaired points and survive only the twists c = +-1;
+      on a line designed through fully paired sets every piercing set survives every twist
   A4  designed lines through CLOSE sets carry bonus certificates, every one a level set of the R-sparse line (u+gw in W_{T n R})
 """
 import itertools, numpy as np, sys, random
@@ -118,3 +120,21 @@ if __name__ == "__main__":
         bonus = max(bonus, len(set(g.tolist())) - m)
     assert bonus > 0
     print("PASS A2 separation lemma; PASS A4 every bonus point is sparse on T n R; max bonus =", bonus)
+    # A5
+    p2 = 1179649; D = Dom(16, p2, 8, 3); N = D.N; hh = 8; rng = random.Random(1)
+    def twist(v, c): return [(x * c) % p2 if i % 2 else x for i, x in enumerate(v)]
+    def unpaired(T):
+        S = set(T); return sum(1 for x in T if (x + hh) % 16 not in S)
+    u = [0] * N; w = [0] * N; u[1] = D.pts[5]; u[6] = 1; w[3] = D.pts[15]; w[4] = D.pts[14]
+    for c in [1, p2 - 1] + [rng.randrange(2, p2 - 1) for _ in range(8)]:
+        g, idx, _ = D.cert(twist(u, c), twist(w, c), detail=True)
+        if c in (1, p2 - 1): assert len(idx) == 23 and all(unpaired(D.Ts[i]) >= 1 for i in idx)
+        else: assert len(idx) == 0
+    D = Dom(16, p2, 8, 2); N = D.N; t = D.t; ch = []
+    for _ in range((2 * N - 2) // 2):
+        sites = rng.sample(range(hh), t // 2); ch.append((set(sites) | {x + hh for x in sites}, rng.randrange(1, p2)))
+    u, w = design(D, ch, rng); ref = None
+    for c in [1] + [rng.randrange(2, p2 - 1) for _ in range(6)]:
+        g, idx, _ = D.cert(twist(u, c), twist(w, c), detail=True); cur = sorted((D.Ts[i], int(x)) for i, x in zip(idx, g))
+        assert all(unpaired(T) == 0 for T, _ in cur); ref = ref or cur; assert cur == ref
+    print("PASS A5 twist pencil: unpaired piercings survive only c = +-1; fully paired piercings (", len(ref), ") survive every twist")
