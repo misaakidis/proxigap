@@ -720,6 +720,17 @@ So the pencil statement holds in these ranges with the same constant as for chor
 point on the axis (that is a core). The number of three-member pencils grows fast (`36 → 540`, roughly `n^4`), exactly as the orthocentres do: many rigid configurations, none of which is a family. Example: `\{0,1,8\}, \{2,9,10\}, \{3,5,7\}` at `n = 16`. `[D]` With §19 this is the measured form of the missing step — along a
 syzygy direction of two basis sets the splitting members are `≤ 3` — for petals up to size `4`.
 
+## 27. Step B at toy scale: classes on one line near a bracket edge `[M]`
+
+The direction (reply of 2026-09-19): the certificate count is the leading term of a super-geometric series over the fold levels (`\binom{n/2^μ}{·}`, `μ = 13, 14, …`), so the rung is decided by the **coefficient** `K` of `\binom{128}{62}` — how many top classes one line can carry — and `K` must be `< 6.84`.
+
+**`(16, 8, 3)`, `M = 2`** (`experiments/ns1006af_classes_on_a_line.py`; all `4 368` sets, `3 805` lines: monomial pairs, two-term, palindromic, sparse; `p = 1179649`): the best line carries `20` certificates `= 0.36` of the unit `\binom 83 = 56`, of which **`12` come from pair-free sets** (`α = 5 > a`) and only `2`–`4` from the
+foldable stratum. At `a = 3` the discounts (mirror: `3 → 2` conditions; norm) dominate — the same finding as the frame note's `n = 32`, `a = 3` — so this size says nothing about the rung.
+
+**`(32, 16, 5)`, `M = 4`, the bracket edge `a = M+1`** (`experiments/ns1006ag_top_stratum.py`; top stratum only: two cosets of `μ_4` plus three free points, `56 672` sets in `28` classes; `1 413` lines). The extremal lines found are two-term lines with offset `M` and a sign, `(δ_i − δ_{i+4},\ δ_j − δ_{j+4})` and twists of them:
+**exactly `28` certificates `= 1.00 ×` the number of classes**, carried by `36`–`60` sets in `9`–`15` of the classes (several free-point choices per class, distinct certificates). Monomial pairs carry `4`, one-slot lines `6`, random sparse lines `≤ 1`. So at the first size where the bracket-edge structure exists the coefficient found is
+`K = 1.00`, on the line family `PRIZE_GRAPH` identifies (two-term / pencil lines); the families worth `1.35` and `0.94` at the prize were not reproduced by this search (only the top stratum was enumerated, and only these line families). Nothing here approaches a coefficient of `6`; nothing here is a bound.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
