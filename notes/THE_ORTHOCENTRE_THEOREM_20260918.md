@@ -589,6 +589,24 @@ For the bilinear chord pencil step (1) alone gives `6·1 = 6` ordered points `= 
 `[D]` **What this is.** Rigidity of piercing families *in every two-dimensional direction*, with an absolute constant: Theorem O for an arbitrary core. With `k` free roots the same method (Aliev–Smyth) gives a constant depending on `k` only. **What it is not.** A bound on the number of piercing sets: the family can still be large
 by moving many roots at once, and a bound uniform in the number of free roots is the open statement. It does say that any large family on one line is *locally sparse* — every set has `O(t^2)` neighbours at chord-distance one outside the cosets — which is the hypothesis a Sauer–Shelah/score argument (§5, §16) would need to start from.
 
+## 19. Towards the dichotomy "a block, or independence": circuits of conditions `[P]` / `[D]`
+
+Conditions of a certificate: the block `V_i = L_{T_i}(1+γ_iZ)𝔽[X]_{<a} ⊂ 𝔽[X]_{<N} ⊗ 𝔽^2`, of dimension `a`; a family pierces a common line iff the blocks span at most `2N−2` dimensions. Call a sub-collection a **circuit** if its blocks are dependent and any proper sub-collection is independent; a dependency is a pair of
+syzygies `Σc_iL_{T_i} = 0 = Σγ_ic_iL_{T_i}`, `\deg c_i < a`, all `c_i ≠ 0`, the `γ_i` distinct.
+
+**Circuit lemma `[P]`.** *Let `T_1,…,T_m` be a circuit. (i) `m ≤ 2N/a + 1`. (ii) For all `i ≠ k`: `\big|\big(\bigcap_{j ≠ i,k}T_j\big) ∖ T_i\big| < a`.* Proof. (i) Any `m−1` blocks are independent, so `a(m−1) ≤ 2N`. (ii) Eliminate `k`: `Σ_{i≠k}(γ_i−γ_k)c_iL_{T_i} = 0`; at a point of `\bigcap_{j≠i,k}T_j` outside `T_i` every term
+but the `i`-th vanishes, so `c_i` vanishes there; `c_i ≠ 0` has degree `< a`. ∎ For `m = 3` this is Lemma 2 of the frame note (no far circuit of three), for `m = 4` its sunflower remark. In words: **every minimal dependency is a sunflower at scale `a`** — the common core of any `m−2` members lies, up to `a−1` points, inside each
+of the other two — and **is small**: at most `≈ 129` sets at the prize, the free budget plus one. After contracting the common core (§5; the rung is unchanged) a circuit is a family in which any `m−2` members share fewer than `2a` points.
+
+**Partial fractions in the certificate `[P]`.** If `c·L_T(1+γZ)` lies in the span of the blocks of `B_1,…,B_β`, then `c\,L_T = Σ_jc_jL_{B_j}` and `Σ_j(γ_j−γ)c_jL_{B_j} = 0`, i.e.
+> **`c(X)\,L_T(X) = Σ_j \dfrac{d_j(X)\,L_{B_j}(X)}{γ_j − γ}`, `(d_j) ∈ \mathrm{Syz}_a(B) = \{Σd_jL_{B_j} = 0,\ \deg d_j < a\}`,**
+a space of dimension `aβ − \dim ΣL_{B_j}𝔽[X]_{<a} ≥ aβ − N`. So relative to a spanning sub-family of at most `2N/a` certificates, every further certificate is a **rational function of `γ` with simple poles at the certificates already present** — the geometric-series form of §11, now in the certificate variable — cut out by:
+the top `a−1` coefficients vanish, and the numerator splits over `μ_n`.
+
+`[D]` **Where this leaves the dichotomy.** Matroid structure alone cannot give `m ≤ 2^{r/(a−1)}` (over a large field a rank-`r` configuration with no dependent triple can be arbitrarily large), so the polynomial structure must be used, and it enters in exactly two places: the sunflower property (ii), which says dependencies
+come from shared cores — *blocks*, to which the cell lemma of §16 applies — and the partial-fraction formula, which says that a family of rank `r` is a subset of an explicit `(r − aβ + \dim\mathrm{Syz})`-parameter family of rational functions whose members must split over the polygon — to which the slice bound of §18 applies two
+roots at a time. The missing step is to run the slice bound along a whole syzygy direction instead of one chord: *a one-parameter family `Σd_jL_{B_j}/(γ_j−γ)` splits over `μ_{2^m}` for `O(1)` values of the parameter unless it is a coset family*. For `β = 2`, petals of size `2`, that is Theorem O.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
