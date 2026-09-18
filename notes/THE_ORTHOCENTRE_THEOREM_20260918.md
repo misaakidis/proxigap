@@ -618,6 +618,19 @@ the Farey technique and the `2`-adic tree are the same combinatorial object.
 the finite geometric sums of §15 are the numbers of half-turn twists available to `k` roots. `[T]` `experiments/ns1006ac_ultrametric_trig.py`: the disc trees of vertices, midpoints `x+y` (the Farey mediant), orthocentres and `4`-sums at `n = 32`; occupancy at octave `2^ℓ` is decided by the residues of the points mod `2^ℓ` (digit locality), e.g. the
 `4 032` scalene pair-free triangles occupy `560 = \binom{16}3` discs at level `16`, in clusters of `4` or `8`.
 
+## 21. `k` free roots and the `2^k−1` twists; and which radius is the Hamming distance `[P]`-sketch / `[D]`
+
+**`k` free roots.** With a core of `t−k` points the locator coefficients are of degree `1` in each free root, so every `2×2` minor of the piercing condition is a form `f(y_1,…,y_k)` of multidegree `(2,…,2)`, for all `t, a, n`. As in §18 (coefficients over `ℚ(ζ_{2^r})`, `r` minimal): a torsion point whose order exceeds `2^r` is sent by
+`ζ ↦ −ζ` to `ε·y` for one `ε ∈ (ℤ/2)^k∖0`, hence lies on `f ∩ f(ε·)`; a point of order `≤ 2^r` lies on `f ∩ f^τ(ε·)` for one of `2^k` twists. **So the `2`-power torsion of the hypersurface lies on at most `2^k − 1 + 2^k` subvarieties of codimension `2`** (when `f(ε·) ∝ f`, fold and induct): *one dimension is gained for free, and the number of pieces
+is `|ℙ^{k−1}(𝔽_2)| + 2^k`.* For `k = 2` the pieces are finite (§18: `14·\mathrm{Area}`). For `k = 3` each piece is a curve; projecting out one root (a resultant of two quadratics: bidegree `≤ (8,8)`, normalised area `128`, at most `2`-to-`1`) and applying §18 gives **at most `≈ 15·2·14·128 ≈ 5·10^4` isolated `2`-power torsion points on any `X_ℓ`
+at `(3,2)`** — against `10^{458}` from the general theorem (§17) and `8` measured (§12). `[D]` For general `k` the recursion `N_k(d) ≲ 2^{k+1}·N_{k−1}(O(d^2))` squares the degree at every step, so the bound is doubly exponential in `k`: the twists buy one dimension per step, not a bound uniform in `k`. A uniform bound would need to
+use all `2^k−1` twists *simultaneously* — that a torsion point and its `2^k − 1` sign-twists cannot all stay near `X_ℓ` — which is a statement about the whole orbit under `(ℤ/2)^k`, i.e. about the fold of all free roots at once (Thm 6/10 of the handoff), not one root at a time. (Sketch; constants to be audited.)
+
+**The Hamming distance is the rung.** Three metrics live on the same set `ℤ/2^m`: the arc (Lee) distance — the circle, the archimedean place; `2^{−v_2(i−j)}` — the tree, the place `2` (the *lowest* differing bit); and the Hamming distance on binary digits — the Boolean cube (*all* differing bits), which is the geometry of the **census**
+(a certificate of a cube of cosets is a vertex of `\{0,1\}^{n/M}`). For words and sets the Hamming distance is not a radius inside one dimension but the **dimension itself**: a Hamming ball of radius `t` around a word is the `t`-th secant variety `\bigcup_{|T|=t}W_T` of the moment curve, unique decoding is identifiability of that secant
+variety (`2t ≤ N`), and `δ^*` is the secant order at which a line can meet it too often. Between certificates the separation lemma gives `|T ∖ T'| ≥ a`, i.e. **Hamming distance `≥ 2a`: the certificates of a non-sparse line form a constant-weight code of packing radius `a`.** The window is the Hamming radius: in the cube one flipped
+coordinate is one coset, `2M ≥ 2a` points, and `a/n = (1−ρ) − δ` is the gap to capacity.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
