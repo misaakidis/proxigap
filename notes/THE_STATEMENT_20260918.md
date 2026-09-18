@@ -8,6 +8,67 @@ this page is the statement, not the landscape.*
 
 ---
 
+## 0. What is necessary and sufficient
+
+**There is an exact answer, and it is not `(K1)`.**
+
+`(E0)` (NS1001 §6, **proved**) is an **equality**, not a bound:
+
+> `ε_mca(𝒞,\ 1−ρ−a/n) \;=\; \max_ℓ |Cert_a(ℓ)| / |𝔽|`
+
+No `√` loss as in [GCXK25], no union bound, nothing lossy anywhere. So the prize **is** the census of
+one linear form on the pierced family, **two-sided by construction**. Hence, necessary and sufficient
+— as a *restatement*, not a route:
+
+> ### `(S)` which `T` pierce the line · `(C)` how many distinct certificates
+> Determine both and `δ*` is where the census crosses the field budget, with both inequalities
+> falling out of the same equality.
+
+**Where those two stand:**
+
+| column | status |
+|---|---|
+| `(C)` over `ℚ̄`, closed form | **PROVED** (NS1003 §31, Lam–Leung) |
+| the **attack half**, all four rates | **PROVED** over `ℚ̄`; closed at the named prime too (§71) |
+| `(S)` — which configurations pierce | **OPEN. This is the whole remaining content.** |
+
+### The sufficient half is four or five inputs, not two
+
+`THE_COMPLETE_CHAIN.md`'s headline says "exactly two open inputs". Its own successor audit
+(`notes/AUDIT_COMPLETE_CHAIN_SCOPE_20260911.md`, §(f)) corrects that: the document derives the gap
+normal form **only for a cyclotomic line** `X^mE_D`, so the route needs
+
+> `(K1)` · `(K2)` · propagation · `s' ≠ 1` · **the general-line bridge**
+
+and the last of those is a separate obligation that is *not* `(K1)`. It has two possible forms, and
+neither is proved:
+
+- **(A)** extremality — *no codim-`(a−1)` linear section of the locator variety carries more
+  admissible configurations than the coordinate one* — **retracted on measurement**: explicit
+  counterexamples at `(16,4,4)` and `(32,25,3)`. Both are far from the deployed regime, so the
+  deployed claim is **unsupported, not falsified**; it could be rescued with `a/n → 0` and Lucas
+  alignment as an **explicit hypothesis**.
+- **(B)** a **section-free uniform bound** — *how many configurations can satisfy `a−1` independent
+  conditions at all, regardless of which coordinates express them.* `THE_PROOF.md:405-417` calls
+  **(B) "the right target"**.
+
+### The consequence a new agent should not miss
+
+> **`(K1)` is necessary for the cyclotomic-line route. It is NOT necessary for the prize.**
+> A section-free bound in the sense of **(B)** would not need it at all — audit §(f), verbatim:
+> *"For the prize, no: a section-free bound in the sense of (B) would not need it."*
+
+So there are two honest ways to spend a new agent's effort, and they are not the same bet:
+
+1. **Prove the statement of §1.** It is a publishable theorem in its own right (§2), it closes the
+   keystone of the cyclotomic-line route, and it still leaves `(K2)`, propagation, `s' ≠ 1` and the
+   general-line bridge.
+2. **Prove (B), the section-free bound.** It is the one input that could make the general-line
+   obligation and `(K1)` *both* unnecessary, and the campaign's own proof document names it as the
+   right target. It is far less developed — which is an argument for looking at it, not against.
+
+---
+
 ## 1. The statement
 
 > ### (K1) — the parametric form
@@ -117,6 +178,10 @@ proved, and the `ℤ/20` row is one exact witness. §2's literature verdict is a
 of 2026-09-16 and is perishable. §3's scope is quoted from `UP_LOCUS_REFUTED` §3(c). §4's exclusions
 are each proved or exhaustively measured in the stated range and no further — they are obstructions
 to the *named* method, not impossibility theorems. §5 is ranked by my judgement, not by measurement.
+§0's equality, `(C)`'s proof and the attack half's status are quoted from the cited sections; its
+five-input list and the (A)/(B) split are quoted from the 2026-09-11 audit, which verified each at
+source, and (A)'s counterexamples are that audit's, not re-run here. `(S)` being the whole remaining
+content is a statement about the two columns of an equality, not a claim that the route is short.
 Nothing here proves `(K1)`; nothing here touches `δ*`.
 
 **The prize is not proved.**
