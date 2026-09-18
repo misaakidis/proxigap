@@ -89,7 +89,54 @@ deployed prime a leaf is one `𝔽_p` element, not an element of `R`; the digit 
 and the butterfly is the NTT butterfly mod `p` — **(C1) mod `p` is not checked here** (the halving is a unit
 multiplication there, not a shift, so the staircase changes form).
 
-## 6. Next, in order
+## 7. The split prime: one-word leaves `[T]` — `experiments/ns1007b_split_prime_path.py` (`PASS B1–B5`, ~12 s)
+
+Goldilocks, a leaf is one machine word, the key is **rotational** (one ring element `A`, digit-`d` column `X^dA`, the SWIFFT
+shape), `b_v(X) = Σ_d \mathrm{bit}_d(v)X^d` so that `v = b_v(2)`.
+
+- **(B1) The carry is the quotient by `(X−2)`.** In `ℤ[X]`: `b_u + b_v − b_{u+v} = (2−X)X^{-1}·c(X)`, `c` the maj-carry word (`2000/2000`). The
+  **value** map is reduction mod `(X−2)`; the **hash** is reduction mod `(X^N+1, q)`; the carry word is exactly what
+  separates the two ideals. The defect key of §1 is the single element `(2−X)X^{-1}A`, and §2's gadget degeneration reads `X = 2`.
+- **(B2) The reduction trit.** `a + b = 2p_e + kp`, `k ∈ \{−1,0,1\}`, `k = 0 ⟺ a_0 = b_0`; `a − b = 2d + k'p`, `k' ∈ \{−2,−1,0\}`; both decided by the parity
+  bit and one comparison (`2063/2063`; the four cases occur equally often). In `ℤ[ζ]` the unit division is legal *because*
+  `a ≡ b \bmod 2`, so the trits vanish; mod `p` the parity is a coin and the trits are the price — **at most two bits per node.**
+- **(B3) The identity mod `p`.** `L·b_a + R·b_b = A^+(Xb_{p_e} + k·b_p) + A^-(Xb_d + k'·b_p) + (2−X)X^{-1}(A^+w + A^-w')`, `w, w'` the exact quotients, coefficients in
+  `[−1, 2]`. The third defect is the public constant `b_p` times a trit and one more unit of range in the carry digits
+  (`2063/2063`: 63 honest nodes on `μ_{64}`, 100 edge pairs, 1900 random).
+- **(B4) The tree with one-word payload**, at `(q, N) = (257, 64)` and at `q = p`, `N = 16`: every leaf opens, `0/210` tampers accepted,
+  non-canonical `d + p` refused. **With `q = p` the hash is `𝔽_p`-linear**: inside an `𝔽_p` arithmetization it costs only the bit
+  decompositions of its inputs — `64 + 128N` bit constraints per level and no modular reductions, against
+  `1216` bit constraints and `64` reductions mod `257` at `(257, 64)`. `[D]` comparison, not measured: a bit-mixing hash costs
+  tens of thousands of constraints per level, an arithmetization-native sponge a few hundred; the SIS node sits between
+  and carries a different assumption. Whether `(p, N)` with small `N` is an adequate Ring-SIS instance is **not assessed here.**
+- **(B5) Cost, shapes only.** `640` bits per level against `256`; `12 288` against `5 184` at `n = 2^{20}` — `2.37×` the bits, for `40`
+  authenticated values (both children at every level) against one.
+
+## 8. FRI on the tree `[T]` — `experiments/ns1007c_fri_on_the_tree.py` (`PASS F1–F4`, < 1 s)
+
+- **(F1)** `f_ℓ = Σ_{s∈\{0,1\}^ℓ} β^s·\mathrm{packet}_s`: a FRI layer is a tensor-weighted sum of all `2^ℓ` even/odd packets.
+- **(F2) `[X]` of §6 item 2 as first written.** A Haar path holds two packets per depth (`e^ℓ` and `e^{ℓ−1}o`); the query needs `2^ℓ`.
+  The tree serves round `0 → 1` (`f_1 = p_e + β_0d/x`, both on the path) and nothing after it; a change confined to packet
+  `(o,e)` leaves the Haar data unchanged and moves `f_2`. **Each FRI layer needs its own tree, as with Merkle: the
+  hybrid changes the hash of a FRI transcript, not its shape.**
+- **(F3)** The depth-`k` packets are the coefficients, unscaled; the last FRI value is the multilinear extension of the
+  coefficient table at `β`, and `f(x)` is the same extension at `(x, x^2, x^4, …)`. Known; restated in the lane's butterfly
+  because the table is the object whose binding costs `H` bits in (F3 of §0).
+- **(F4)** The deterministic fold (`β = 0`) reads only `e^ℓ` — coefficients at indices divisible by `2^ℓ`. The tree
+  **authenticates** the odd parts and **tests** nothing about them (`16/16` odd-coefficient changes invisible). A low-degree
+  test on this commitment needs coins, or `q = n` reads. The role split of §6 item 3 is forced twice over.
+
+## 9. Where the lane stands
+
+The lattice-pinned path is a vector commitment whose verifier is rotations, additions and range checks, exact over
+`ℤ[ζ]` and over `𝔽_p`, with the carry word (and mod `p` a trit) as the only non-linearity — and that non-linearity is the
+repo's meet. It does not shorten FRI and does not test proximity. What it offers a hybrid is (i) an algebraic hash in
+the recursion circuit, (ii) full-path authenticated butterfly data per opening, which is what a **deterministic
+full-data role** (DA reconstruction, unique decoding along paths) consumes, and (iii) one commitment `(τ_{\text{root}}, p_{\text{root}})` that
+both roles check. Next: §6 items 3 and 4, in that order; and a Ring-SIS parameter assessment for `q = p` before any
+claim leaves this note.
+
+## 6. Next, in order (items 1–2 done: §7, §8)
 
 1. **(C1) at the split prime**: planes of `𝔽_p` residues, the `mod p` reduction as a third defect word beside carry and
    borrow; the cost of an opening with one-word leaves (Goldilocks, as in `rust/diamantane`).
