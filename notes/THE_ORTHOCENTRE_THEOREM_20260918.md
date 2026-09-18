@@ -559,6 +559,19 @@ pierces a common line only if `s(F) ≤ 2N−2`**. On a cube of cosets with `b` 
 (Lemma 2 of the frame note and its extensions: far conditions are independent, rank `≈ am`, so `m ≤ 2N/a`). What is not covered is the middle: families whose points are uncorrelated — conditioning on `a−1` points costs `a−1` bits, so the greedy score is only `\log_2m` — but whose *conditions* are nevertheless dependent. Such a
 family is precisely a large set of isolated torsion points on one `X_ℓ`: statement (I). At `(3,2)` that set has `≤ 8` elements on every line tested (§12). So: **`2WT` + the cell lemma proves the law on everything that has cells; (I) is the statement that there is nothing else.**
 
+## 17. (I) at `(3,2)` for every line, over `ℂ` — by a theorem in the literature `[P]` (citation verified) / `[D]`
+
+**Theorem (Aliev–Smyth, *Solving algebraic equations in roots of unity*, Forum Math. 24 (2012), Thm 1.1; arXiv:0704.1747, statement read from the paper on 2026-09-19).** *For `f ∈ ℂ[X_1,…,X_n]`, `n ≥ 2`, of total degree `d`, the number of maximal torsion cosets on the hypersurface `\mathcal H(f) ⊂ 𝔾_m^n` is at most
+`c_1(n)\,d^{c_2(n)}`, `c_1(n) = n^{\frac32(2+n)5^n}`, `c_2(n) = \tfrac1{16}(49·5^{n−2} − 4n − 9)`.* (A maximal `0`-dimensional torsion coset is an isolated torsion point. The same paper records the conjecture that the isolated points number `≤ c(n)\,\mathrm{vol}_n(\text{Newton polytope})`, after Ruppert and Beukers–Smyth's `22·\mathrm{Area}` for `n = 2`.)
+
+**Corollary `[P]`.** For `(t,a) = (3,2)` and **every** line `ℓ ⊂ ℂ^5`: `F_ℓ = Σ_{i<j}P_{ij}(ℓ)m_{ij}` is a non-zero polynomial (the ten `m_{ij}` are, up to sign, distinct Schur polynomials, hence linearly independent) of total degree `≤ 6` in three variables, so the piercing `3`-sets of `ℓ` — for **all `n` at once**, and
+for torsion of every order, not only `2`-power — lie on at most `c_1(3)·6^{14} = 3^{937.5}·6^{14} ≈ 10^{458}` maximal torsion cosets. In particular **the isolated piercing sets of any line number at most an absolute constant, and so do its one-dimensional cosets**: statement (I) at `(3,2)`, uniformly in `ℓ` and `n`, over `ℂ`.
+With the classification of the two-dimensional cosets (binomial factors: norm, antipodal pair, fixed point — frame note) this gives `|\mathrm{Cert}_2(ℓ)| ≤ C(1+n) +` (the contribution of a binomial factor) for every complex line.
+
+**What this does and does not settle `[D]`.** (i) The constant is astronomically far from the measured `8` (§12); the conjectured `c(3)·\mathrm{vol}_3` would be of the right order. (ii) It is a statement in characteristic `0`. The prize is over `𝔽_p`, where every point is torsion: a line over `𝔽_p` need not lift, and its
+extra certificates are the aliases of `(K2)`; nothing here bounds them. (iii) **It does not scale**: at `(t,a)` the variety lives in `𝔾_m^t` with degree `≈ at`, and `c_1(t)d^{c_2(t)}` is doubly exponential in `t`; even the conjectural volume bound is `≈ (a)^{t}`-sized. At the prize `t ≈ 2^{19}`. So (I) is *known* at each fixed
+`(t,a)` and *open* in the only sense the prize needs: a bound on the isolated part that is polynomial in `n` **uniformly in `t`**. What the 2-power setting adds to the general theorems — antipodal-only vanishing sums, no odd torsion (`ρ^3 = 1 ⇒ ρ = 1`), the fold — is exactly what such a uniform bound would have to use, as Theorem O did for chords (constant `0`).
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
