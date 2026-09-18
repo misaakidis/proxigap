@@ -572,6 +572,23 @@ With the classification of the two-dimensional cosets (binomial factors: norm, a
 extra certificates are the aliases of `(K2)`; nothing here bounds them. (iii) **It does not scale**: at `(t,a)` the variety lives in `𝔾_m^t` with degree `≈ at`, and `c_1(t)d^{c_2(t)}` is doubly exponential in `t`; even the conjectural volume bound is `≈ (a)^{t}`-sized. At the prize `t ≈ 2^{19}`. So (I) is *known* at each fixed
 `(t,a)` and *open* in the only sense the prize needs: a bound on the isolated part that is polynomial in `n` **uniformly in `t`**. What the 2-power setting adds to the general theorems — antipodal-only vanishing sums, no odd torsion (`ρ^3 = 1 ⇒ ρ = 1`), the fold — is exactly what such a uniform bound would have to use, as Theorem O did for chords (constant `0`).
 
+## 18. A bound uniform in `t`: two free roots at a time `[P]` (re-derivation, to be audited) / `[T]`
+
+**The slice.** Fix a line `ℓ`, a rung `a`, and a core `S` of `t−2` points; let `y, z` be free. `c_k(S ∪ \{y,z\}) = c_k(S) − (y+z)c_{k−1}(S) + yz\,c_{k−2}(S)` is of bidegree `(1,1)`, so every `2×2` minor of the piercing condition `\mathrm{rank}[r_k·u,\ r_k·w]_{k<a} ≤ 1` is a symmetric form `f(y,z)` of **bidegree `(2,2)`,
+whatever `t`, `a`, `n`**: Newton polygon inside a square of normalised area `4`.
+
+**Proposition (`2`-power Beukers–Smyth).** *Let `f ∈ ℂ[y^{±1},z^{±1}]` be irreducible and not a binomial. Then `f = 0` has at most `14·\mathrm{Area}(N(f))` points in `μ_{2^∞}^2`.* Proof sketch. (0) Writing the coefficients in a basis over `ℚ(μ_{2^∞})`, either `f` is proportional to a form over `ℚ(μ_{2^∞})` or the torsion points lie on two
+coprime forms with polygons in `N(f)` (`≤ 2·\mathrm{Area}`, Bernstein). Rescale `y, z` by `2`-power roots of unity so that `f ∈ ℚ(ζ_{2^r})[y,z]` with `r` **minimal**. (1) A torsion point of order `2^k`, `k > r`: the automorphism `ζ_{2^k} ↦ −ζ_{2^k}` fixes `f` and sends the point to `(ε_1y, ε_2z)`, `ε ≠ (1,1)`; so it lies on
+`f ∩ f(ε·)`: three curves, `≤ 2·\mathrm{Area}` each — **unless** `f(ε·) ∝ f`, in which case `f` is a function on an index-`2` sublattice: apply the fold (`\mathrm{Area}` halves, the map on torsion is `2`-to-`1`) and induct. (2) Order `≤ 2^r`: with `τ : ζ_{2^r} ↦ −ζ_{2^r}`, the point lies on `f ∩ f^τ(ε·)` for one of four
+`ε`; if `f^τ(ε·) ∝ f` then rescaling by `ζ_{2^r}` on the coordinates with `ε_i = −1` and Hilbert 90 put `f` over `ℚ(ζ_{2^{r−1}})`, contradicting minimality; so `≤ 4·2·\mathrm{Area}`. Total `(6+8)\mathrm{Area}`. ∎ The only arithmetic used is that **every available Galois map is a half-turn**; for all torsion the constant is `22`.
+For the bilinear chord pencil step (1) alone gives `6·1 = 6` ordered points `= 3` chords: Theorem O's bound.
+
+**Corollary (uniform in `t`, `a`, `n`, `ℓ`).** For every core `S`, the chords `\{y,z\}` with `S ∪ \{y,z\}` piercing `ℓ` number **at most `28`**, apart from those on a binomial component of the slice (`yz = ρ` mirror, `y/z = ρ` rotation class, `y = η` fixed point, and their `(2,1)`-type variants) or a degenerate slice (`f ≡ 0`).
+`[T]` `experiments/ns1006aa_slice_bound.py` (`t = 3`, core one point, all `4 580` integer lines, exact): slice counts are `0,1,2,3,4,5,6,8` — the same at `n = 32` and `64` — or grow with `n` (`n/2−2`, `n/2−1`, `n−2`, …, `\binom{n−1}2`): **the largest non-coset slice has `8` chords.**
+
+`[D]` **What this is.** Rigidity of piercing families *in every two-dimensional direction*, with an absolute constant: Theorem O for an arbitrary core. With `k` free roots the same method (Aliev–Smyth) gives a constant depending on `k` only. **What it is not.** A bound on the number of piercing sets: the family can still be large
+by moving many roots at once, and a bound uniform in the number of free roots is the open statement. It does say that any large family on one line is *locally sparse* — every set has `O(t^2)` neighbours at chord-distance one outside the cosets — which is the hypothesis a Sauer–Shelah/score argument (§5, §16) would need to start from.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
