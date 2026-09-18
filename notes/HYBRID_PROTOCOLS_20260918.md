@@ -450,6 +450,41 @@ Against an unbounded producer the answer depends on one modelling question: **is
 - **World 3** is what §18–§19 built. Reading the three lines together: sampling buys a factor `99` over reading the data; realising the oracle
   costs `6` of it back; non-interaction costs an assumption (ROM, or the `[C]` of §19), never bits.
 
+## 21. Set reconciliation inside the code — `experiments/ns1007l_reconcile_by_decoding.py` (`PASS R1–R4`, ~55 s)
+
+**Setting.** §18's block, encoded **systematically**: the data are the codeword's values on the subgroup `μ_κ` — a block of the fold — and the
+other `n/κ − 1` cosets are parity. A node usually knows most of a block already (its mempool, the previous state): a guess `\hat D` differing
+from `D` in `d` of `κ` symbols. Reconciliation wants `≈ d` symbols of communication, not `κ`.
+
+**The observation.** *Reconciliation is error correction, and the code is already there.* The node forms (`\hat D` on `μ_κ`) + (`m` parity symbols
+fetched from anyone): a word of the punctured code of length `κ + m` with at most `d` errors, all in its own guess. It decodes, **re-commits,
+and compares with the header.**
+- The parity symbols of the availability code are a **rateless sketch** — any `m`, from any peers, in any order. Nobody computes or sends a
+  sketch; it is what the network stores anyway.
+- The header makes decoding **self-verifying** — deterministic, zero error: a wrong or malicious symbol can only cause a retry, never a
+  wrong block. So reconciliation needs **no fold paths and no authentication paths at all**, unlike sampling. It is a full-data role and sits
+  in §17's zero-gap column.
+
+| case | symbols | against the bound | status |
+|---|---|---|---|
+| differences at **known** positions | `d` | `d` — **zero gap** | `[T]` `200/200`, erasure mode, no coins |
+| differences at **unknown** positions | `2d` | `1.74×` (`d + \log_p\binom κd`) | `[T]` `200/200`; `2d−1` exhibits two blocks within `d` of one word |
+| `d` unknown, **rateless** | stops at `2d` exactly | — | `[T]` `60/60`, never a wrong block |
+| `b` bad symbols served first | stops at `2(d+b)` | — | `[T]` `30/30`, still the right block |
+
+At `n = 2^{20}`, `κ = 2^{18}`, `d = 2^{10}`: **`8 192` or `16 384` bytes against `2 097 152`** — `128×` less than the block, with no new object in the protocol. A generic
+difference sketch over a 64-bit universe costs the same `2d` words but has to be computed and sent by one peer that holds the whole block.
+
+**The gap that is left is the prize's other half.** With the header as tie-break the information-theoretic requirement is `m ≥ d + \log_p\binom κd`
+— about `1.15d` here — and reaching it means decoding **beyond the unique radius** on a smooth domain: list decoding toward capacity, with the
+commitment selecting from the list. Unique decoding pays `2d`. So the two halves of the program price the two roles of one network:
+**correlated agreement at the rung sets the light client's sample count (§18), and list decoding toward capacity would set the
+reconciling node's download.** The second is not used here; `2d` is what is built.
+
+**Fences.** The node must know the *alignment* of what it has (which entry of the block each known item occupies) — reconciling unordered
+sets needs a canonical order first, as in every compact-block scheme. Decoding here is Berlekamp–Welch at toy size; at scale it is
+`diamantane`'s syndrome decoder restricted to the fetched positions, not built. The header check costs one re-commit.
+
 ## 12. The lane after four items
 
 | piece | what it is | status |
