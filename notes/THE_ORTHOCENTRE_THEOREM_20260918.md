@@ -319,6 +319,54 @@ No proof of (TD) came out of this; the usable outputs are the equality pattern a
 `≈ 512/\log_2K`, which is why `(K2)` is a lattice computation *at the folded conductor* (handoff §1½). It does not bound the number of type-(ii) accidents: each is a single congruence `A^2 ≡ yB^2`, as cheap as before. So the fold gives
 the **shape** of accidents at split primes (single-sheet, predicted, never fibre-symmetric) — not yet their count.
 
+## 6³¹⁄₃₂. One integer at the bottom of the tower: depth and accidents share a budget `[P]` / `[T]`
+
+The tree on `μ_n` is the order filtration of the group — `d_{\text{tree}}(x,y) = n/\mathrm{ord}(x/y)` — so every embedding `μ_n ⊂ 𝔽_p^× ⊂ ℤ_p^×` carries it intact (the tiling of `𝔽_p^×` by cosets of `μ_{2^k}`); what `p` does not see is the depth of *sums*.
+Fold `α ↦ A^2 − yB^2` all the way down to `ℤ`: the accident at `𝔭` descends to `𝔓`, …, to `p \mid N(α)`, the depth descends to `v_2(N(α))`, and one integer holds both:
+
+> **`|N(e_j(T))| = 2^{\,v(e_j(T))}·∏_{p}p^{\,\#\{\text{sheets of } p \text{ at which } e_j(T) \text{ vanishes}\}} ≤ ‖e_j(T)‖_2^{\,n/2}`**, i.e. `v(e_j) + Σ_p a_p\log_2p ≤ \tfrac n4\log_2‖e_j(T)‖_2^2`.
+
+`[T]` `experiments/ns1006k_budget.py` (`n = 32`, `7 600` records of pair-free sets, exact norms by folding): depth `=` the `2`-part of the norm in every case; mean split (bits to `2` / to odd primes / budget): `2.2 / 7.3 / 17.5` at `t = 4`,
+`1.8 / 14.6 / 27.5` at `t = 6`, `2.0 / 20.5 / 37.4` at `t = 8`. **The two compete**: mean odd mass falls with depth (`t = 6`: `18.6` bits at depth `0`, `8.5` at `6`, `2.1` at `12`, `0` at `14`), and the deepest records at `t = 4` (depth `≥ 8`) have
+norm **exactly** `2^{d}` — a unit times a power of `1−ζ` — so they vanish at **no** split prime whatever. `[D]` A record deep at `2` is rigid at every `p`; a record that aliases at `p` is shallow at `2`. (K1)/(TD) and `(K2)` are the two halves of one
+budget inequality, and the archimedean side fixes the total.
+
+## 6⁶³⁄₆₄. The joint budget test: accidental windows are **not** suppressed `[T]` / `[X]`
+
+Question: do consecutive records `e_j(T), e_{j+1}(T)` of one set vanish at a common sheet less often than independent records would (a "joint observer budget")? `experiments/ns1006m_window_census.py`, exhaustive, one sheet (the others are twists).
+
+| `n = 32` | pair-free sets | accidental windows | independent guess | sets with pairs: windows |
+|---|---|---|---|---|
+| `p = 97`, `t = 5 / 6` | `139 776 / 512 512` | `32 / 320` | `41.6 / 213.4` | `224 / 128` |
+| `p = 193` | | `0 / 64` | `7.5 / 53.7` | `224 / 64` |
+| `p = 257` | | `0 / 128` | `7.1 / 24.7` | `288 / 0` |
+| `p = 353` | | `0 / 64` | `2.9 / 13.6` | `224 / 0` |
+| `p = 449` | | `0 / 64` | `1.6 / 8.8` | `224 / 0` |
+
+Single records vanish at rate `0.8–1.06/p`. Windows come in whole orbits (multiples of `32`), and their number is what a Poisson count of orbits at the independent rate gives (`t = 6`: `5, 1, 2, 1, 1` orbits of `64` against `3.3, 0.8, 0.4, 0.2, 0.14` expected —
+if anything an excess; `t = 5`: a mild deficit). At `n = 16` (`p = 97…401`, `t = 5…8`) there are `0` accidental windows against `≈ 6` expected — too few to decide. Windows of sets containing antipodal pairs are **independent of `p`** (`224`, `44`, `48` …): those are
+the exact, structural ones. An earlier sampled version (`ns1006l_joint_budget.py`) agrees once the mirror window `(j, t−j)` — equal norms, conjugate sheets — and the degenerate prime `p = n+1` are set aside.
+
+`[X]` **There is no joint budget at the level of consecutive records of one set**: accidents in a window are as frequent as independence predicts. This supports the additive form (B⁺) of the frame note — *census (exact, `p`-independent) + Elias term (random rate)* —
+and says that the safety half cannot come from a suppression of aliases; it has to come from the Elias term being `< 1` at `a^*` together with the exact census. `[D]` *Landauer reading:* each fold `α ↦ A^2 − yB^2` erases one bit — which of the two antipodal
+sheets carried the zero — so an accident's address is `m − 1` bits, erased one per fold, and what survives at the bottom is the integer `N(α)`; at the prime `2` there is one sheet and nothing to erase, and the fold doubles the depth instead.
+
+## 6¹²⁷⁄₁₂₈. Hilbert or Sierpiński: the window map fills the plane `[T]` / `[D]`
+
+Two tilings are present. **Sierpiński** is the exact side: units of the records follow Lucas (`\binom tj` odd), exact windows live on carry-free structures (unions of cosets, cubes — where `2^{\hat n}` sets have rank only `a\hat n`), a set of dimension `< 2`. **Hilbert** is what
+the prize needs of everything else: the window map `T ↦ (e_j(T), …, e_{j+a−1}(T)) ∈ 𝔽_p^a` should be measure-preserving — every condition costs a full `\log p`. `[T]` `experiments/ns1006n_hilbert_or_sierpinski.py`, `n = 32`, exhaustive, `a = 2`:
+
+| `p, t`, window | pair-free sets | `χ^2/\text{dof}` vs uniform on `𝔽_p^2` | cell `(0,0)` / mean cell |
+|---|---|---|---|
+| `97, 6, (1,2)` | `512 512` | `1.48` | `128 / 54.5` |
+| `97, 6, (2,3)` | | `0.93` | `32 / 54.5` |
+| `97, 7, (3,4)` | `1 464 320` | `1.04` | `288 / 155.6` |
+| `193, 7, (2,3)` | | `0.98` | `96 / 39.3` |
+
+The bulk is uniform (`χ^2/\text{dof} ≈ 1`; sets with pairs `0.6–3.2`): **Hilbert**. The one cell that matters, the origin, is the *fullest* cell in three of four cases, by a factor `≈ 2` (`4, 9, 3` rotation orbits against `1.7, 4.9, 1.2` expected) — individually weak
+(`P ≈ 0.1` each), jointly suggestive: if there is a deviation from uniformity it is an **excess** at zero, not a deficit. `[C]` The statement to prove is therefore not "aliases are suppressed" (§6⁶³⁄₆₄: they are not) but **"off the explicit Sierpiński set the window map
+is equidistributed, with an origin excess bounded by a constant factor"**; a constant factor costs `O(1)` bits against a margin of `2`–`4`, so the constant matters and should be measured at larger `p` and `a = 3`.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
