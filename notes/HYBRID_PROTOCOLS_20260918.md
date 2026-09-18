@@ -218,6 +218,59 @@ generalized birthday (Wagner's `k`-tree), computed in the harness. Ring structur
   defender exactly at SWIFFT's boundary (`2^{110.6}` against the published `2^{106}`) and is the plain `k`-tree figure elsewhere. Structured
   row keys (`A_t = G^tA`) are a different assumption and are not assessed. None of this is a proof.
 
+## 14. Where the coins belong `[T · M · D]` — `experiments/ns1007f_where_coins_belong.py` (`PASS G1–G3`, < 1 s)
+
+Open item (2) was "a proof of *binary and `Mz = 0`* against a commitment to `z`". Before building it, what is each half worth?
+
+- **(G1) The linear rows alone accept a wrong computation.** Set every meet, carry and carry-out to **zero** and let digits grow
+  (`x := b_u + b_v` digitwise for XOR and ADD alike; rotation coefficientwise). All `976` rows of the ChaCha20 block hold over `ℤ[X]`;
+  `1296/2304` words are non-binary; the output is a **`ℤ`-linear function of the input** (`f(a) + f(b) = f(a+b)`, digit by digit) and is not
+  ChaCha20. So the rows carry no non-linearity whatever: **booleanity of the witness is the entire non-linear content of the cipher.**
+  The dictionary once more — digit 0 is linear and the meet is the one non-linearity — with the addendum that the meet is only
+  *forced* to be the meet by the digits being bits.
+- **(G2) With coins, one field element replaces the row keys.** On a binary witness every row is a family of per-digit integer equations
+  with values in `[−3, 3]`, so `ℤ` and `𝔽_p` agree; a random batch is `0` on the honest witness and `0` with probability exactly `1/p` on a violating
+  one (`164/40 000` at `p' = 251`, expected `159 ± 13`; `0/2000` at Goldilocks).
+- **(G3) The rule `[D]`.**
+
+  | | size | trace length | assumption |
+  |---|---|---|---|
+  | coin-free row batch (§11, priced in §13) | `2304–4608` bits, security `≈ 2\sqrt L` | limited | Ring-SIS on the row keys |
+  | batch with coins | `128` bits of challenge | any | none |
+  | verifier without coins | holds `z` (F3) — recomputing the cipher is cheaper than either | | |
+
+  **`[X]` the role of §11's one equation:** it fills no role a random batch does not fill better. **SIS belongs in the commitment** — the
+  object must be fixed before any challenge exists, which is why the path (§3, §7, §13) needs find-hardness and why that is the
+  place to spend it. **Coins belong in the batching.** Open item (2) is therefore not a new construction: it is an ordinary
+  interactive-oracle proof of `{`booleanity, one batched linear row`}` whose hash is the Haar–SIS node (§8 F2: the hybrid changes the
+  hash of a transcript, not its shape).
+
+**What survives of §11.** The three identities and (A2): rows + booleanity *is* the computation. That is a **uniform arithmetization of
+any ARX program** — two constraint types, `b^2 = b` and one running inner product, the program living only in public coefficients.
+No cost claim is made against lookup-based arithmetizations.
+
+## 15. The lane, closed out
+
+**What holds.** (i) The butterfly–hash identity over `ℤ[ζ]` and `𝔽_p`: carry `=` `(X−2)`-quotient, first digit the meet, one trit at the split
+prime. (ii) The Haar–SIS tree: a vector commitment at `(1153, 64)` whose verifier is rotations, additions and range checks, `2.84×` a
+Merkle path, returning the whole authenticated fold path; in the reference crate with a light verifier and a deterministic full-data
+verifier (erasure mode, and error mode to the unique-decoding radius, naming the committer's deviation exactly). (iii) ARX as linear
+rows plus booleanity.
+
+**What was tried and withdrawn, with the reason kept.** Hashing the fold values (§2 — linearity survives hashing); one tree serving a FRI
+query (§8 — a layer needs `2^ℓ` packets, a path holds two); `(257, 64)` as parameters (§13 — generalized birthday, `2^{106}`); one 576-bit
+equation for an ARX trace (§13 — priced by trace length; §14 — dominated by a random batch).
+
+**The shape of every retraction is the same, and it is the lane's one finding:** determinism is free where nothing is compressed and
+nowhere else. The fold, the record, unique decoding and the full-data verifier compress nothing and need no assumption and no coins
+(given the program). A commitment compresses before any challenge exists and needs find-hardness — ROM or Ring-SIS, a choice. A
+succinct test compresses after, and needs coins. A hybrid is the assignment of each role to its column; this note is that assignment.
+
+**Left for whoever continues.** The FRI/IOP run over the Haar–SIS node in `rust/crystalline` (replace `merkle` behind a trait; nothing to
+prove, something to benchmark); a constant-time, vectorised `add_rotations`; and — the one mathematical item — whether the **structured**
+keys `A_t = G^tA` (row shift = one ring multiplication) are a sound assumption, since that alone would let an AIR's row-shift act on
+commitments.
+
 ## 12. The lane after four items
 
 | piece | what it is | status |
