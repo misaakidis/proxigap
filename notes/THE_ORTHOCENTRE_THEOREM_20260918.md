@@ -653,6 +653,23 @@ argument — (I) at fixed `(t,a)` without the general theorems — but with a co
 family become rigid at special parameter values where further monomials coincide. `[D]` This is the holonomy statement of the intuition in concrete form: *non-trivial continuous holonomy = a mirror or a pole (census); finite holonomy = a bounded cluster on a small sub-polygon*. What a proof uniform in `t` must show is that the clusters
 cannot be numerous: that full-rank patterns with pairwise different sub-polygons cannot coexist on one line beyond `O(1)` — the cell lemma applies to them as soon as two clusters share a core.
 
+## 23. The fold invariance as an induction invariant: the charged law, and exactly where the induction stops `[P]` / `[D]`
+
+**Invariance `[P]`.** Under the fold `(n, N, a, M) ↦ (n/2, N/2, a/2, M/2)` a cube of cosets keeps its `n/M` bits, so `β := \log_2|\mathrm{Cert}|·a/n` is fold-invariant on periodic families: (BITS × WINDOW) is a scale-invariant law and the right invariant for an induction along the tower. Twists preserve the valuation of every exponent
+(`3a = a + 2a` keeps the lowest non-zero digit), and mod `8` the twist group is the four-group (`g^3 = g`): the invariance is compatible with the whole symmetry group.
+
+**The induction step `[P]` (Theorem 6 of the frame note, read as a recursion).** Split the certificates of a line by the number `α` of unpaired points of the carrying set. The fold sends the class `α` injectively (on `γ`) into the certificates of a line on `μ_{n/2}` at rung `(a−α)/2`. Hence, with `B(n,a)` the maximal number of bits,
+> `B_α(n, a) ≤ B\big(n/2,\ (a−α)/2\big)`, and the invariant transforms as **`β ↦ β·(1 − α/a)`**: a paired set folds for free, **an unpaired point inflates the invariant by the factor `1/(1−α/a)`**.
+Iterating `μ` times with total charge `f_μ = Σ2^iα_i` (Theorem 9): the rung after `μ` folds is `(a − f_μ)/M`, and as long as it is `≥ 1` the certificates inject into subsets of `μ_{n/M}`. Therefore:
+
+> **Charged law `[P]`.** *For every line, the certificates carried by sets of low mass `≤ f` number at most `2^{n/M}`, `M` the largest power of two `≤ a − f`. In particular `\log_2|\mathrm{Cert}_{≤f}|·(a − f) ≤ 2n`:* **bits × (window − charge) `≤ 2n`.**
+(The factor `2` is the rounding of `a − f` to a power of two; at `a = 2^{13}+1`, `f = 0` it is absent and the bound is the census `2^{n/2^{13}}`.) This is Theorem 9 in the form of the conservation law: the window is a budget, unpaired points spend it at the rate `2^{level}` each, and what is left buys a period.
+
+**Where the induction stops `[D]`.** The recursion closes on every class with `f < a − 1` and says nothing when the charge exhausts the window (`(a−α)/2 < 1` at some fold): the residue `\mathcal N`. There the fold still maps certificates downstairs, but to rung `≤ 0`, where *every* set pierces, and the information is carried entirely by the cone
+conditions (each unpaired site's error must be isotropic) that Theorem 6 drops. So an induction with invariant `β` needs one additional inequality, and only there: **an overcharged family pays for its excess charge with cone conditions, one independent condition per unpaired point beyond the window** — (LIFT). Today's results are
+statements about exactly this class after the pairs are absorbed: it is pair-free (frame §5⁹⁹…), its two-root slices carry at most `28` chords (§18), its exact members on a line are one-parameter mirror/pole families or clusters with finite `2`-group holonomy on a small sub-polygon (§22), and its aliases are thermal (§6⁶³⁄₆₄). None of these
+is yet the inequality; together they say what it must look like: *the cone conditions of an overcharged set are dependent only through a mirror, a pole, or a finite holonomy.*
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
