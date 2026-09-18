@@ -387,6 +387,42 @@ protocol's shape is FRI-based data availability sampling as in the literature (F
 contributes is the **sample count at the exact rung**, the certificate that it is within 3 of optimal, and a full-data role with no
 coins and no error decoding.
 
+## 19. Making it non-interactive with the fold — `experiments/ns1007j_noninteractive_da.py` (`PASS N1–N4`, ~55 s)
+
+§18's protocol has one interactive ingredient besides the sampling itself: the fold challenges `β_ℓ`, which the producer must not know
+before layer `ℓ` is fixed. (A fixed public `β` is dead on arrival: `u = c − βv`.) Four ways to get them from the fold, in order of how much
+of the fold they use:
+
+- **`[X]` No challenge — the deterministic fold, one lineage per sample `[T]`.** Follow a client-chosen even/odd lineage through the packet
+  tree and check the last packet constant. For the split-brain word with `c_1 − c_2 = X^{s_0}`, every butterfly relation holds and the last
+  packet is constant on `15/16` lineages: detection probability `1/κ`, and verified symbols lie on two codewords. §8 (F1) from the other
+  side — `β` is what batches the `2^ℓ` lineages, and §14 says batching needs coins.
+- **`[X]` A challenge that is a linear function of the word — broken with probability 1 `[T]`.** Every value the fold itself produces (`p_{\text{root}}`,
+  any fold value, any syndrome) is `𝔽_p`-linear in the word. With `β_0 = L(w)`, `g = v` far, `p_e = c_e − βv`, the folded word is the codeword `c_e` and
+  `β = L(w)` is **one linear equation in `β`**: `β = \mathrm{mean}(c_e)/(1 + \mathrm{mean}(v))`. Exhibited: all 64 paths verify, the last layer is constant, two disjoint
+  sets of verified symbols rebuild **different** data, and `w` agrees with either in only `16/64` places. **(F1) — a linear map cannot
+  authenticate its own inputs — at the level of the challenge.**
+- **The digest of the fold `[M]`.** Derive `β` from the lattice hash of the layer (§3, §7: keys × **bit planes** — the bit decomposition is its
+  only non-linearity; the carry, once more). The same attack family now needs a fixed point of `β ↦ h(τ(w_β))`. Over a toy challenge
+  space of 256 and 400 random instances the number of fixed points has mean `1.11` and is zero in a fraction `0.34` (`1/e = 0.37`): **the statistics
+  of a random function.** The family succeeds at the grinding rate and no better; 128 bits needs a challenge space `≥ 2^{128}` (an extension of
+  the 64-bit field), exactly as under a random oracle.
+- **The protocol `[T]`.** Header `=` (layer commitments, last layer); `β_ℓ = h(τ(\text{layer } ℓ), β_{ℓ−1})`, chained. Header and paths are **deterministic
+  functions of the data**: two nodes that never talked derive identical headers and serve interchangeable paths (`CRYSTALLINE.md` §2.4,
+  canonical transcripts, now doing work); the producer can go offline after posting the header. Against the corrupter and the
+  split-brain producer the verified set `G` is as in §18 — on one codeword.
+
+**What it rests on.** Binding: Ring-SIS (§13). Soundness of the derived challenges: that the digest is **correlation-intractable for FRI's
+bad-challenge relation — `[C]`, a new assumption, not implied by Ring-SIS.** One attack family was tested. The random-oracle heuristic is
+**replaced, not removed**; what is gained is a single assumption family for the whole stack and a verifier with no bit-mixing hash in it.
+The known route to *proving* such a statement (correlation-intractable hashes from lattice assumptions) needs the bad challenges
+to be efficiently enumerable from the committed word; the program describes them explicitly (`THE_DIGITAL_PROOF.md` §4–§5: a bad challenge is
+a scalar times a resultant twist), which is the right kind of description, but the census of them is exponential — so that route is
+open, not closed.
+
+**The lane's finding, a fourth time.** No coins: unsound (`1/κ`). Coins that are linear in the word: no coins. The only thing in the fold
+that is not linear is the digit decomposition — the carry, the meet — and it is exactly what the non-interactive protocol has to lean on.
+
 ## 12. The lane after four items
 
 | piece | what it is | status |
