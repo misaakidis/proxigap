@@ -670,6 +670,19 @@ conditions (each unpaired site's error must be isotropic) that Theorem 6 drops. 
 statements about exactly this class after the pairs are absorbed: it is pair-free (frame §5⁹⁹…), its two-root slices carry at most `28` chords (§18), its exact members on a line are one-parameter mirror/pole families or clusters with finite `2`-group holonomy on a small sub-polygon (§22), and its aliases are thermal (§6⁶³⁄₆₄). None of these
 is yet the inequality; together they say what it must look like: *the cone conditions of an overcharged set are dependent only through a mirror, a pole, or a finite holonomy.*
 
+## 24. How the cross of axes folds at the horizon; the trigonometry there `[P]`
+
+**The sketch under the fold `x ↦ x^2`.** The rectangle `\{±x, ±\bar x\}` folds to the pair `\{x^2, \bar x^2\}`: the two vertical chords (at `±\cos θ`) fall onto one vertical chord at `\cos 2θ = 2\cos^2θ − 1` (on the axis the fold is the Chebyshev/Dickson map `u ↦ u^2 − 2`, `u = 2\cos D`), and each diagonal diameter `\{x,−x\}` collapses to the
+point `x^2` — a tangent. On the horizon the fold is `c ↦ c^2`: the vertical class `c = 1` stays, the horizontal class `c = −1` becomes vertical. **The two perpendicular axes of the cross fold onto one axis; a right angle upstairs is a parallelism downstairs — a (Π) at level `n` is an (N) at level `n/2`.** The dichotomy of §2 is one
+relation seen at two consecutive levels of the tower, and the chart folds as `(S, D) ↦ (2S, 2D)`.
+
+**Trigonometry at the horizon.** A point at infinity is a slope, and the natural functions are the tangent and the secant (the mirror points are `ρ = \cos D/\cos(S−S_0)`, with poles where the chord is parallel to the axis). With `y = x^2 = e^{2iθ} ∈ μ_n`: `\tan θ = −i\,(y−1)/(y+1)`, the fold is the double-angle map
+`τ ↦ 2τ/(1−τ^2)`, and
+> **`\tan θ + i = \dfrac{2i}{1+y}`**, so `v(\tan θ + i) = v(2) − v(1+y)`.
+Hence every slope of the polygon other than `0, ∞` is a `2`-adic unit, `\tan^2θ ≡ −1`, and **all the slopes lie in a small `2`-adic disc around `−i`** (and their conjugates around `+i`): the *circular points* `(1 : ±i : 0)`, where the circle itself meets the line at infinity. They are fixed by the double-angle map and
+super-attracting for it (`\frac{d}{dτ}\frac{2τ}{1−τ^2} = \frac{2(1+τ^2)}{(1−τ^2)^2}` vanishes at `τ = ±i`). A slope is far from the circular point exactly when `y` is `2`-adically near `−1`, i.e. when the direction is near the perpendicular of the axis. So at infinity the archimedean picture is a full circle of directions, and the
+`2`-adic picture is two tight clusters at the isotropic directions, contracted further by every fold: the horizon's version of "all vertices are `≡ 1`".
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
