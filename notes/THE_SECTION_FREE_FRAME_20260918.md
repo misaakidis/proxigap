@@ -793,6 +793,8 @@ reflection are the only pencils that carry bulk, and this is a statement of plan
 `2^m`-gon.** By Lam–Leung the concurrency equation is a `12`-term signed vanishing sum of roots of unity, so its
 solutions are the "Ceva-trivial" arc permutations; a proof of the bound `3` for every `m` should be a finite case
 analysis of the antipodal matchings of those `12` terms (not done here).
+**Later (same date): proved for every `m` `[P]`** in `notes/THE_ORTHOCENTRE_THEOREM_20260918.md` — six sines instead of twelve roots of unity; the
+triple points are orthocentres of inscribed triangles or mirror points on a diameter; exact census `n(n−4)(n−8)/6 + n(n−4)^2/8`.
 
 `[D]` For petals of size `r` the same statement reads: *a pencil `⟨L_{R_1}, L_{R_2}⟩` of degree-`r` polynomials has `O(1)` members that split over
 `μ_{2^m}` unless `ψ = L_{R_1}/L_{R_2}` factors through `x^d` or a Dickson map* — the `m = 4` rigidity of §5⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀, now with its base case measured.
@@ -811,6 +813,193 @@ section, measured to `n = 64`). **What is not:** a family of far sets with no pr
 allows `2^{Θ(n)}` sets (a constant-weight code of distance `2a`), so the law is not a packing statement; the algebra
 has to enter through dependencies among three or more sets, and the only general facts about those are
 Lemma 2, the sunflower lemma and the pencil structure for four. **The prize is not proved.**
+
+## 5⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀. The information accounting: a pencil of linear systems, predicted roots, and the price of a condition `[P]` / `[D]`
+
+**The object, once more, as information `[P]`.** For each `γ` the key-equation solutions `K_γ = \ker\big(\mathrm{Hankel}(u) + γ\,\mathrm{Hankel}(w)\big)` form a **linear system** of
+polynomials of degree `t`, of projective dimension `e = t − a` when the Hankel pencil has full rank. `T` pierces at `γ` iff `L_T ∈ K_γ`. So
+> `\mathrm{Cert}_a(ℓ) = \{γ : \text{the linear system } K_γ \text{ contains a polynomial that splits completely over } μ_n\}`.
+A member of `K_γ` is determined by `e = t − a` of its roots; **the other `a` roots are predicted** — algebraic functions of the chosen
+ones and of `γ` — and a certificate is a choice of `t − a` roots of unity whose `a` predicted roots are roots of unity
+too. One of the `a` predictions is absorbed by the freedom of `γ`; `a − 1` remain. This is (BITS × WINDOW)'s
+accounting: `a − 1` predictions per certificate.
+
+**The price of a prediction `[D]`.** *Generic:* a predicted root is an unstructured element of `𝔽_p` and lands in `μ_n` with
+probability `n/p` — price `\log_2(p/n)` bits; this is the Elias count and it is where the prime enters, and the only
+place. *Floor (from memory, not checked at source: the Schwartz–Zippel bound for varieties, `|X ∩ S^t| ≤ \deg X·|S|^{\dim X}`):*
+pulling the scroll `⋃_γK_γ` back to root space gives a variety of dimension `t − a + 1`, so a condition can never cost less
+than about `\log_2(n/2t)` bits on the grid `μ_n^t` — useless at the prize, and sharp in spirit: the norm condition costs
+`\log_2n`. *Free:* a prediction forced by a symmetry of the domain costs nothing — `x` predicts `ωx` for `ω ∈ μ_M` (period), and
+`x` predicts `ρ/x` (reflection, half of them); Theorem 14 and the chord theorem say that *stored choices* and
+*single chords* admit no other free predictions.
+
+**What the budget requires.** With at most `2^n` sets and a budget of `2^{127}`, the `a − 1 ≈ 8192` predictions must together cost
+`≈ n − 127 ≈ 10^6` bits: **an average of `≈ 128` bits — half of `\log_2p` — per prediction**, for every family not covered by
+Theorem 9. The floor supplies `20`. The whole safety half of the prize is the statement that, off the
+symmetric families, *a root predicted by a linear system from roots of unity is a root of unity no more
+often than chance, for at least half of the predictions.* The domain contributes the list of free
+predictions (its symmetries); the prime contributes the price of the others and the accidents. Nothing
+proved on this date prices a single non-symmetric prediction above the floor.
+
+## 5⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀. The smallest case with one free root, and the induction it suggests `[P]` / `[T]` / `[D]`
+
+**The case `(t, a) = (3, 2)`, `N = 5`.** One equation: `F_ℓ(x,y,z) := \det\begin{pmatrix}U_0e & W_0e\\ U_1e & W_1e\end{pmatrix} = 0`, `e = e(x,y,z)` — a **symmetric surface of multidegree `(2,2,2)` in `𝔾_m^3`**, and
+the piercing sets are its points in `μ_n^3`. Fix one root `x = ξ`: the other two lie on a curve of bidegree `(2,2)` in `(y,z)`, generically of
+genus one. Over `\barℚ`, by the torsion theorem for curves (Beukers–Smyth, *quoted from memory*: at most `22·\mathrm{Area}` torsion
+points unless the curve has a binomial factor; here `\mathrm{Area} = 4`), each such curve carries `≤ 88` pairs of roots of unity
+unless it contains a torsion coset. The binomial factors a symmetric `(2,2,2)` form can have are few and each is a
+known mechanism `[P]`: `xyz − ω` (**norm**), `(x+y)(x+z)(y+z)` (**an antipodal pair — the period**), `(x−ω)(y−ω)(z−ω)` (**a fixed point —
+a sparse line**); one-dimensional cosets (`yz = ρ` with `x = ±\sqrtρ`: a **reflection**) carry `O(n)` points. So over `\barℚ`:
+> *for `(t,a) = (3,2)`, either `F_ℓ` has one of these factors, or `|\mathrm{Cert}_2(ℓ)| = O(n)`.*
+
+**Measured `[T]`** (`163 773` lines at `n = 16`, `24 054` at `n = 32`, `p = 1179649`; scratch `smallest.py`): the top lines are **exactly** the norm
+family, `35 = \binom{16}3/16` and `155 = \binom{32}3/32` certificates; the best line that is not norm-type carries `21`, resp. `43`
+certificates (`≈ 1.3n`), of which at most `12`, resp. `26` come from sets with neither an antipodal pair nor a reflection.
+The dichotomy is visible at the first size where it can be.
+
+**The induction this suggests `[D]`.** For general `(t,a)` the piercing tuples are the `n`-torsion points of a variety `X_ℓ ⊂ 𝔾_m^t` of
+dimension `t − a + 1`; by Laurent's theorem they lie on finitely many torsion cosets contained in `X_ℓ`, and the count is
+governed by the **largest dimension of a torsion coset inside `X_ℓ`**. Slicing by the free roots does *not* give a global
+bound (there are `\binom n{t−a}` slices), and peeling one known root is exact only in the windowed class and only
+reproduces the trivial `n^t`. What can be inducted on is the **coset**: a torsion coset is a monomial parametrisation
+`x_i = η_iu^{m_i}`, `u ∈ 𝔾_m^d`, and "`E_T·s_{γ(u)}` vanishes on the window identically in `u`" can be read off **leading terms in `u`** —
+a purely combinatorial condition on the exponents `m_i` and the roots of unity `η_i`, *valid over any field, with no
+accidents*. The classification to prove, by induction on `d`:
+> *a torsion coset of dimension `d` lies in some `X_ℓ` (non-sparse `ℓ`, rung `a`) only if its exponent vectors come in blocks — each
+> free parameter carries a full `μ_M`-orbit with `M ≥ a` (period), or a mirror pair (reflection, half the window), and at
+> most one further relation is a norm.*
+That is (BITS × WINDOW) with the counting removed: it bounds `d` by `≈ t/a`, hence the information by `≈ n/a` bits, and it
+reduces the isolated points to the curve theorem above. It is the structural form of the residue statement
+and the first version of it with a concrete inductive handle (leading terms, one parameter at a time).
+
+## 5⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀. One-parameter cosets by leading terms: the structure sits in rigid blocks `[P]`
+
+A one-parameter torsion coset of sets: `x_i = η_iu^{m_i}`, `m_i ∈ ℤ`, `η_i` roots of unity; `e_j(u) = Σ_{|S|=j}η_Su^{m(S)} ∈ 𝔽[u^{±1}]`. A **block** is a maximal set of coordinates
+with the same exponent — a rigid configuration `G` rotating as a whole, `e_r(u^mG) = u^{mr}e_r(G)`. Sort the exponents decreasingly;
+`μ^+(j) = m_{(1)} + ⋯ + m_{(j)}` is concave, and `\deg_ue_j ≤ μ^+(j)` with equality iff the top coefficient does not vanish. Everything below
+is an identity of Laurent polynomials, so it holds **over every field — no accidents**.
+
+**Lemma A (gap lines).** *If `e_j(u) ≡ 0` then `j` is not a block boundary in the decreasing order, nor in the increasing one; so a gap
+`[g+1, g+L]` lies strictly inside one block `G` in each order, and the fixed set satisfies `e_r(G) = 0` for the corresponding `L`
+consecutive `r`.* *Proof.* At a block boundary the maximal-degree subset is unique, so the top coefficient is a single
+root of unity `η_S ≠ 0`; inside a block it is `η_{\text{(earlier blocks)}}·e_r(G)`. Same for the lowest degree. ∎
+
+**Lemma B (tropical rank one).** *For any line, piercing identically along the coset means `A_iB_{i'} = A_{i'}B_i` for all `i, i'` in the window
+(`A_i = Σ_je_j(u)U_{i−j}`, `B_i` likewise); since `𝔽[u^{±1}]` is a domain, **`\deg A_i − \deg B_i` is constant on the window**, and so is the lowest
+degree.* For a monomial pair `(δ_P, δ_Q)`, `q = Q − P`, without top cancellation this reads `m_{(j)} = m_{(j+q)}` for `a − 1` consecutive `j`;
+the exponents being sorted, **one block covers `q + a − 1` consecutive positions**, and inside it the fixed set `G` satisfies the
+proportional-window condition `e_r(G) ∝ e_{r+q}(G)` by itself.
+
+**Consequences.** (i) *Moving parts never create window structure:* along a one-parameter coset the conditions are
+carried by a single rigid block, and the parameter only rotates it, so the certificate is `γ(u) = c·u^{−mq}` and **a
+one-parameter coset carries `O(n)` certificates.** (ii) Bulk therefore needs `d ≫ 1` independent parameters, each rotating
+its own block, and each block must carry the window on its own; for gap lines a block is a fixed set of roots
+of unity with `L` consecutive vanishing records, which over `\barℚ` is `(K1)` + Theorem 5, i.e. a `μ_M`-periodic set with at most
+`M − 1 − L` free points. (iii) So the coset classification of the previous section **reduces, for monomial-type lines and
+over any field, to the rigid (`d = 0`) problem** — the same keystone as before, reached without cyclotomy — and the
+bound on `d` is then `t/M`: the number of blocks. For general lines Lemma B is the available constraint; what remains
+is the case in which top coefficients cancel (the norm family is of this kind: three distinct exponent vectors
+`(1,0), (0,1), (−1,−1)` and no block at all), where the tropical condition must be applied to the true degrees.
+
+## 5⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀. The conjectured proof of the safety half, written forwards and read backwards `[C]` with statuses
+
+**Forwards.** Fix a line `ℓ` and a rung `a`; work over `\barℚ` first.
+1. `[P]` Certificates are the `γ`-values of the `n`-torsion points of the pencil variety `X_ℓ ⊂ 𝔾_m^t`, `\dim X_ℓ = t − a + 1` (§1, §5¹⁹…: linear systems `K_γ`).
+2. `[theorem, Laurent]` Those torsion points lie on finitely many maximal torsion cosets `C ⊂ X_ℓ`: positive-dimensional ones and isolated points.
+3. `[P]` for monomial-type lines, `[C]` in general — **block structure.** Along a positive-dimensional coset the window is carried by rigid
+   blocks, each rotating with its own parameter (Lemmas A, B); the only non-block relations are the norm (the unique
+   `S_t`-invariant character, R278-C) and one reflection (one mirror pairs the window; two are impossible).
+4. `[C]` — **the rigid statement (R).** *A fixed set `G` of `2`-power roots of unity that carries a window of length `L` by itself is
+   `μ_M`-periodic, `M > L`, up to `M − 1 − L` free points* (for gap windows this is `(K1)` + Theorem 5; for two proportional windows it is
+   the same statement for `e_r(G) ∝ e_{r+q}(G)`).
+5. `[P]` given 3–4: a coset in `X_ℓ` has dimension `≤ t/M` with `M ≥ a`, its sets are the unions of `μ_M`-cosets over subsets of the small circle,
+   and the fold (Theorem 9) counts their certificates: `< 2^{n/M}`, exactly the Lam–Leung census on the extremal lines.
+6. `[C]` — **the isolated statement (I).** *The torsion points of `X_ℓ` not on a block coset number `\mathrm{poly}(n)`, uniformly in `ℓ`.* (They contain
+   the free budget `≈ 2N/a`, the sparse-line certificates `≤ t+1`, the concurrent-chord coincidences, and nothing else observed.)
+7. `[C]`, a lattice computation — **transfer to the split prime**: the mod-`p` piercings that do not lift number at most
+   `\#\text{family}/|𝔽|^{a−1}` per family (`(K2)`/TIV at the folded conductor; none below the norm threshold).
+8. Then `|\mathrm{Cert}_a(ℓ)| ≤ \text{census}(a) + \mathrm{poly}(n) + \text{accidents}`, and `δ^*` is where the census crosses the budget.
+
+**Backwards.** Step 8 needs 5, 6, 7. Step 5 needs 3 and 4. So the safety half rests on exactly **three atomic statements**:
+- **(R)** rigid blocks — a statement about one finite set of roots of unity; for gap windows it *is* `(K1)` with Theorem 5; the
+  total-depth law is the candidate route; proved for `|G| ≤ 4` and caterpillars.
+- **(I)** isolated points — uniform in the line. For `(t,a) = (3,2)` it follows from the torsion theorem for curves (`≤ 88` per fixed root,
+  hence `O(n)`), and the measured non-norm maximum is `≈ 1.3n`. In general it is Manin–Mumford with a polynomial bound in the
+  regime dimension `≍` order — **the statement for which no technique is known.** The only structural handle found: an isolated
+  point is one at which *no* symmetry of the domain acts, and every proved lemma (separation, three-set independence,
+  the chord bound `3`, Theorem 14) says that such points do not come in families.
+- **(K2)** — arithmetic of the named prime at the folded conductor.
+
+**Where a proof would most plausibly break.** Not at (R) (tested to conductor `128`, several independent forms) and not at (K2)
+(a computation). At **(I)**: it is the only link that must hold for an adversarial line with no structure to exploit, and
+it is equivalent to beyond-Johnson list decoding for the non-symmetric error patterns. If the claimed `δ^*` is wrong, it
+is wrong here — a line with a large family that is neither periodic, reflective nor norm-like.
+
+## 5⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀. (I) at the next size, an induction on the rung, and the lattice / post-quantum angle `[P]` / `[M]` / `[D]`
+
+**Induction on the rung `[P]`.** Let `ℓ^-` drop the last syndrome coordinate and `ℓ_+` the first. For `a ≥ 2`,
+> `(T,γ)` pierces `ℓ` at rung `a` `⟺` `(T,γ)` pierces both `ℓ^-` and `ℓ_+` at rung `a − 1`,
+so by induction **`T` pierces `ℓ` iff the `a` certificate functions `γ_r(T) := −(E_T·u)_{t+r}/(E_T·w)_{t+r}`, `r < a`, take one common value.** Rung `1` is a function on
+sets; rung `a` is the locus where `a` shifted copies of it agree. (I) says: *on sets with no symmetry, `a` shifted copies of
+one ratio of linear forms in `e(T)` agree only `\mathrm{poly}(n)` times.* The tree gives no induction here — an unsymmetric
+pair-free set is invisible to both the fold and the restriction, which is what "residue" means — so the rung is the
+only inductive variable available for (I).
+
+**Measured `[M]`** (unsymmetric `=` no antipodal pair, no reflection axis; `p = 1179649`; scratch `isolated.py`; the `n = 32` rows searched few lines — `614` at `(5,3)`):
+
+| `n` | `(t,a)` | free budget | norm-type lines (one product) | **other lines (isolated)** | lines |
+|---|---|---|---|---|---|
+| 16 | (3,2) | 4 | 22 | **11** | 100 275 |
+| 32 | (3,2) | 4 | 126 | **26** | 16 750 |
+| 16 | (4,2) | 5 | 64 | **32** | 35 680 |
+| 32 | (4,2) | 5 | 896 | **40** | 2 647 |
+| 16 | (4,3) | 4 | 2 | **5** | 30 834 |
+| 32 | (4,3) | 4 | 0 | **4** | 2 652 |
+| 16 | (5,3) | 4 | 1 | **5** | 24 602 |
+| 32 | (5,3) | 4 | 1 | **5** | 614 |
+
+The norm column grows like `\binom nt/n`; the isolated column stays `O(n)` and collapses when a second condition is added
+(`32 → 5` at `n = 16`). Small sizes, short searches at `n = 32`: a consistency check on (I), nothing more.
+
+**The lattice / post-quantum angle `[D]`.** *Where a lattice really is:* `(K2)` — relations `Σv_ig^i ≡ 0 \pmod p` among the folded points form the
+ideal lattice `𝔭 ⊂ ℤ[ζ_{2h}]`, covolume `p`, and the count needed is `\#(𝔭 ∩ [−2,2]^h)`: a Ring-SIS instance with the maximally
+structured key `a_i = g^i`. *Unconditional tools:* the norm gives `λ_1(𝔭) ≥ p^{1/h}` and, for the dual, `λ_1(𝔭^*) ≥ p^{−1/h}`; feeding the latter into
+Banaszczyk's bound (smoothing parameter `≲ \sqrt{\ln 4h/π}·p^{1/h} ≈ 5.6` at `h = 128`) bounds the points of `𝔭` in the ball of radius `2\sqrt h` by
+`≈ e^{πr^2/s^2}·2s^h/p ≈ 2^{138}` against a budget of `2^{68}` — *short by about seventy bits*, the same order of deficit the repository
+already records for packing and for absolute values (NS1003 §59). Geometry of numbers cannot certify `(K2)` at this
+size; exact enumeration can (and did, for the attack half). *What a hardness assumption cannot do:* the prize is an
+existence statement about one explicit finite object, maximised over an unbounded adversary; "finding a bad line
+is hard" never implies "no bad line exists", and worst-case-to-average-case reductions (SWIFFT-style) concern a
+random key, whereas here the key is the fixed domain and the input is adversarial. *The main problem is code-shaped,
+not lattice-shaped:* piercing is syndrome decoding, `H e = u + γw` with `e` of Hamming weight `≤ t`; the Euclidean geometry of the
+Construction-A lattice does not see Hamming weight. So the lattice / PQ route is the right language for `(K2)` and
+offers nothing for (R) or (I).
+
+## 5⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁹⁄₁₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀₀. The coding-theoretic form: Schubert conditions on a Grassmannian, and the line eliminated `[P]` / `[D]`
+
+**The line is a point of `\mathrm{Gr}(2,N)` `[P]`.** A set pierces `ℓ` iff the 2-plane `⟨u,w⟩ ⊂ 𝔽^N` meets the codimension-`a` subspace `W_T` nontrivially (and is not
+contained in it). That is the **Schubert condition** `Σ(W_T) = \{Π ∈ \mathrm{Gr}(2,N) : Π ∩ W_T ≠ 0\}`, of codimension `a − 1` in a Grassmannian of dimension `2(N−2)`. So
+> **the number of piercing sets of a line is the number of Schubert varieties `Σ(W_T)`, `T ⊂ μ_n`, through one point of `\mathrm{Gr}(2,N)`.**
+For `a = 2` it is a hyperplane condition in the Plücker embedding: `⟨L_T ∧ XL_T,\ u ∧ w⟩ = 0`, with `L_T ∧ XL_T ∈ Λ^2𝔽^N` having coordinates
+`l_il_{j−1} − l_{i−1}l_j` — integer quadratic forms in the records `e(T)`.
+
+**Consequences.** (i) *The free budget is an intersection number:* generic Schubert conditions of codimension `a − 1` meet iff
+`m(a−1) ≤ 2N − 4`, so a line designed with free certificates carries `⌊(2N−4)/(a−1)⌋` of them — `5, 5, 6` at `N = 7, 7, 8`, `a = 3`, against the measured
+isolated maxima `5, 4, 5` of the previous section. *(This corrects §4's `(2N−2)/a`, which fixed the `γ_i` in advance.)* At the prize it is `≈ 128`.
+(ii) *This is higher-order MDS in its native form:* Brakensiek–Gopi–Makam's theorem is that for generic evaluation points such
+Schubert conditions meet as generically as dimension allows; (I) is the same statement for the points `μ_{2^m}`, **modulo the
+symmetric families**. (iii) **The line can be eliminated.** "Some 2-plane meets all of `W_{T_1},…,W_{T_m}`" is a closed condition on the
+points alone, cut out by polynomials with **integer** coefficients in the `τ`'s (minors of matrices of shifted locators; resultants
+in the `γ_i`). Evaluated at roots of unity each is a signed sum of unit monomials, so over `\barℚ` it vanishes iff its monomials
+are antipodally balanced (Lam–Leung). *The adversary disappears:* (I) becomes a statement about which patterns of subsets
+make explicit integer determinants vanish on the `2^m`-th roots of unity — the same kind of statement as `(K1)` (the
+`1×1` case) and the Toeplitz statements, some of which are true and some false. It is not easier than `(K1)`; it is the
+same arithmetic, applied to the configuration of Schubert conditions instead of to one record.
+
+`[D]` So information and coding theory give the accounting (predictions, prices, the intersection number) and the right
+ambient geometry (a Grassmannian with `\binom nt` Schubert conditions on it), and they remove the quantifier over lines. What
+they do not give is the arithmetic: that these particular integer determinants are non-zero at `2`-power roots of unity
+for all but the symmetric patterns.
 
 ## 5¾. What the quadric does, and what it cannot do `[P]` throughout, `[C]` where marked
 

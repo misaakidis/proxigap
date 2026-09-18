@@ -1,0 +1,301 @@
+# The orthocentre theorem — the triple points of the `2^m`-gon, for every `m`
+
+*2026-09-18. Closes item 1 of `notes/HANDOFF_20260918.md` §4 (the chord bound `3`) for every `m`, with a classification and an exact
+census. Harness `experiments/ns1006c_orthocentre.py` (`PASS O1–O7`, ~10 s). Status tags as in `AGENTS.md`. `corpus/` not touched.
+**The prize is not proved; this is the base case (petals of size 2) of the pencil statement, and a tool.***
+
+---
+
+## 0. The statement `[P]`
+
+`n = 2^m`, vertices `μ_n` on the unit circle. A *chord* is a pair of distinct vertices; chords through a point off the circle are
+pairwise disjoint.
+
+> **Theorem O.** Let `P` be a point of the plane that is not the centre and not a vertex, and let three chords of the `2^m`-gon pass
+> through `P`. Then exactly one of the following holds.
+> - **(altitudes)** there is a unique inscribed triangle `x_1x_2x_3` whose three altitudes are the three chords; `P = x_1 + x_2 + x_3` is its
+>   orthocentre, and the chord from `x_i` ends at `x_i' = −x_jx_l/x_i`;
+> - **(mirror)** one chord is a diameter and the other two are mirror images of each other across it.
+>
+> **No fourth chord passes through `P`.** The number of triple points is exactly **`n(n−4)(n−8)/6 + n(n−4)^2/8`** (`16, 544, 6 720, 64 640`).
+
+So the "unexplained syzygies" of FRAME §5⁹⁹…(concurrent chords) are **orthocentres**: every inscribed triangle that is not right, not
+isosceles and has no tangent altitude contributes one — `Θ(n^3)` of them, none symmetric, each a pencil with exactly three members.
+
+## 1. The chart: chords are lattice points, points of the plane are waves `[P]`
+
+Write a chord by its **midpoint direction** and its **half-width**: endpoints at angles `S ± D`, i.e. `x = ξ^{s+d}`, `x' = ξ^{s−d}`, `ξ = e^{iπ/n}`,
+`S = πs/n`, `D = πd/n`, `s ≡ d (2)`. The chord is the line `\{z : \mathrm{Re}(z\,e^{−iS}) = \cos D\}`, so it passes through `P = (X, Y)` iff
+
+> **`\cos D = X\cos S + Y\sin S`.**
+
+In the `(S, D)` chart the chords of the polygon are the points of a lattice, and **the chords through `P` are the lattice points on one
+sinusoid** — amplitude `|P|`, phase `\arg P`. The two degenerate waves are straight lines: `D = π/2` (the centre: all diameters — the
+*period*) and `S = \text{const}` (a point at infinity: a parallel class — the *reflection*). Theorem O says: **a wave that is not a straight line
+meets the lattice in at most three points.**
+
+Three chords are concurrent iff the rows `(\cos D_i, \cos S_i, \sin S_i)` are dependent:
+
+> `\cos D_1\sin(S_2−S_3) + \cos D_2\sin(S_3−S_1) + \cos D_3\sin(S_1−S_2) = 0`,
+
+and product-to-sum turns this into **six sines**, `Σ_i [\sin(t_i + D_i) + \sin(t_i − D_i)] = 0`, `t_i = S_j − S_l` (cyclic), all at multiples of `π/n`.
+
+## 2. The six-sine lemma: a cancellation is a coincidence or a right angle `[P]`
+
+**Lemma (real Lam–Leung at `2^m`).** `\sin(πk/n)`, `1 ≤ k ≤ n/2`, are linearly independent over `ℚ` (they are `ξ^k + ξ^{n−k}` up to the factor `2i`, and `1, ξ, …, ξ^{n−1}`
+is a basis of `ℚ(ξ)`). Hence a signed sum of sines at multiples of `π/n` vanishes iff its terms **cancel in pairs**, and two terms cancel
+iff
+
+> **(N)** `β ≡ −α`  or  **(Π)** `β ≡ α + π`  `(\mathrm{mod}\ 2π)`.
+
+For the six sines of §1 the dictionary is:
+
+| pair | (N) means | (Π) means |
+|---|---|---|
+| `(i+, i−)` | `2t_i ≡ 0`: chords `j, l` are **parallel** | `2D_i ≡ π`: chord `i` is a **diameter** |
+| `(i+, j−)` | `S_i − D_i ≡ S_j − D_j`: chords `i, j` **share an endpoint** | `x_ix_j = −x_lx_l'`: side `x_ix_j` is **perpendicular** to chord `l` |
+
+Every (N) is an *incidence* — something coincides — and every (Π) is a *half-turn* — something is perpendicular, because `−1` is the only
+non-trivial thing a vanishing sum of `2`-power roots of unity knows about. At a point `P` off the centre, the circle and infinity all
+incidences are excluded, so **only right angles are left.**
+
+**Proof of the classification.** *No diameter.* No pair `(i+, i−)` can occur, so the matching is a hexagon `1±–2∓, 2±–3∓, 3±–1∓`; renaming
+the endpoints of each chord (`d_i → −d_i`) brings all eight hexagons to `1+–2−, 2+–3−, 3+–1−`. Each pair is (N) or (Π); (N) is a shared endpoint;
+so all three are (Π): `x_jx_l = −x_ix_i'` for `i = 1, 2, 3` — the chord from `x_i` is perpendicular to the side `x_jx_l`. These are the altitudes. *One
+diameter,* say chord 3: `\cos D_3 = 0` and four sines remain; `(1+,1−)` would make chords `2, 3` parallel or chord 1 a diameter, so the matching
+is `1+–2−, 1−–2+` (after renaming), both (Π): `D_1 + D_2 ≡ 0`, `S_1 + S_2 ≡ 2S_3 + π` (or the equivalent pair), which says the endpoints `S_2 ± D_2` are the
+reflections `2S_3 + π − (S_1 ± D_1)` of those of chord 1 across the diameter. Two diameters meet at the centre. ∎
+
+**Proof that there is no fourth chord.** A point other than the centre lies on at most one diameter. If chords `0, 1, 2, 3` pass through `P`
+and chord `0` is a diameter, chords `2` and `3` are both the mirror image of chord `1`. If none is a diameter, triples `(1,2,3)` and `(1,2,4)` are both
+altitude triples, with labellings `x` and `y`. Dividing two of the three relations,
+
+> `x_2/x_1 = x_1x_1'/(x_2x_2') = y_2/y_1`,  `y_i ∈ \{x_i, x_i'\}`.
+
+`(y_1,y_2) = (x_1,x_2)` gives `x_3x_3' = −x_1x_2 = x_4x_4'`: chords `3, 4` parallel. `(y_1,y_2) = (x_1,x_2')` gives `x_2' = x_2`. `(y_1,y_2) = (x_1',x_2')` gives `ρ := x_2/x_1 = x_2'/x_1'`, and then
+`ρ = x_1x_1'/(x_2x_2') = ρ^{−2}`, so **`ρ^3 = 1`, hence `ρ = 1` — because a `2`-group has no element of order `3`.** ∎ The same argument gives uniqueness of the triangle.
+At `n = 12` there are `24` points with four chords (O7); this is the only place the proof uses `2^m` beyond the lemma, and it is Poonen–
+Rubinstein's phenomenon (multiplicity `> 3` needs `6 \mid n`; quoted from memory) seen from the inside, and extended to the exterior of the circle.
+
+**The census `[P]`, `[T]` O5.** Altitude type: triangles `\binom n3`, minus right `n(n−2)/2` (orthocentre is a vertex), minus isosceles `n(n−2)/2` (an altitude is a
+diameter; `+n` for right isosceles counted twice), minus those with an altitude *tangent* at `x_i`, `x_i^2 = −x_jx_l`: `n(n−4)/2`. Total `n(n−4)(n−8)/6`. Mirror type:
+per vertex-axis, the chords that are not through a fixed vertex, not perpendicular or parallel to the axis and not diameters number
+`(n−4)^2/2`, in mirror pairs; `n/2` axes; no two pairs meet the axis at the same point (that would be five chords). Total `n(n−4)^2/8`.
+
+## 3. What is going on, geometrically
+
+- **Three pencils, three pictures.** Through the centre: the diameters (`x' = −x`, the period). Through a point at infinity: a parallel class
+  (`x' = c/x`, a mirror). Through any other point: the involution `x ↦ x'` has at most three polygon pairs, and when it has three that are not
+  mirror-forced it is **`x_i ↦ −e_3/x_i^2`** on a triangle, `e_3 = x_1x_2x_3` — *square, invert, half-turn*: the fold `x ↦ x^2` composed with a
+  reflection and the antipode. The point is `P = e_1`.
+- **The orthocentre family is a torsion coset, not an accident.** `x_i' = −x_jx_l/x_i` is a monomial map `𝔾_m^3 → 𝔾_m^6`: altitude triples are *one
+  three-dimensional torsion coset* of the concurrency hypersurface `\det(1,\ x_i+x_i',\ x_ix_i') = 0 ⊂ 𝔾_m^6`. With the lemma's dictionary, the
+  `2`-power torsion of that hypersurface is **exactly** the union of five families of torsion cosets — *vertex* (shared endpoint), *direction* (three
+  parallels), *centre* (three diameters), *mirror*, *altitude* — and **it has no isolated torsion point at all**. For this variety statement **(I)** of
+  the handoff holds with the constant `0` (triples with two equal chords aside), and statement **(R)** reads: the only cosets that carry more than three members are the
+  centre and the directions.
+- **A third currency that buys nothing.** Period and reflection are the two currencies that carry bulk; the right angle is a third
+  exact, non-symmetric mechanism — present in `Θ(n^3)` configurations — but each of its pencils is full at three. It is what a *bounded*
+  (RESIDUE) term looks like: many configurations, none of which is a family.
+- **A hidden symmetry.** Concurrency is algebraic, so `x ↦ x^g`, `g` odd, permutes the concurrent triples (O6) although it is not an isometry
+  and does not preserve inside/outside (it maps altitude triples to altitude triples and mirror triples to mirror triples, the
+  relations being monomial). The symmetry group of the configuration of triple points is the affine group `\{x ↦ c\,x^g\} = ℤ/n ⋊ (ℤ/n)^×`, of order
+  `n^2/2`; the dihedral group is its subgroup `g = ±1`, of order `2n`.
+- **Valuations see it too.** `|x − y| = 2\sin`, and `|1 − ζ^j|` for `v_2(j) = e` is the product of the `2^e` chords to the points of the fibre of `j` under
+  `e` folds (`1 − x^{2^e} = ∏(1 − ωx)`), while the odd-level chords are multiplicatively independent (cyclotomic units at prime-power
+  conductor). Ceva's form `∏\sin = ∏\sin` of concurrency therefore says: *the two triples of chords have the same leaves on the tree* — either
+  the same nodes or one node split and one pair merged, `\sin 2x\,\sin y\,\cos y = \sin x\,\cos x\,\sin 2y`. (`[T]`: holds at all `7 280` triple points, `n ≤ 32`;
+  scratch.) This is the multiplicative shadow of the lemma; the additive form above is the one that proves things.
+
+## 3½. Mirrors, rotations and the half-turn: the same dictionary in the dihedral group `[P]`
+
+On the circle a mirror is `M_c : z ↦ c/z` (axis through `±\sqrt c`) and a rotation is `R_ω : z ↦ ωz`. **Two mirrors make a rotation by twice the angle
+between them:** `M_c∘M_{c'} = R_{c/c'}`. So two **perpendicular** mirrors (`c' = −c`; the `x`- and `y`-axes are `M_1`, `M_{−1}`) make the **half-turn** `R_{−1} : z ↦ −z`, the
+antipodal map; with the identity they form the four-group `\{1, M_c, M_{−c}, R_{−1}\}` of a cross of perpendicular axes, and a generic orbit is a
+rectangle `\{z, c/z, −z, −c/z\}`: two antipodal pairs, i.e. two diameters that are mirror images of each other in both axes. The line through an
+antipodal pair `±x` is itself a mirror axis (`M_{x^2}`), and its image under `M_c` is the diameter through `±c/x`.
+
+**A chord is a mirror.** The chord `\{x, x'\}` is swapped by exactly one mirror, `M_{xx'}`, whose axis is its perpendicular bisector. The product `xx'`
+is the chord's *direction* (the coordinate `S` of §1, `xx' = ξ^{2s}`), and
+
+| chords | mirrors | in the lemma |
+|---|---|---|
+| parallel, `xx' = yy'` | the same mirror | (N) on `(i+,i−)` |
+| perpendicular, `xx' = −yy'` | perpendicular mirrors: their product is the half-turn | (Π) |
+| diameter, `x' = −x` | the chord *lies on* an axis (`M_{x^2}`), and is swapped by the perpendicular one (`M_{−x^2}`) | (Π) on `(i+,i−)` |
+
+So the two bulk pencils are the two ways a chord can be tied to the four-group of a cross: **all chords swapped by one mirror** (a parallel
+class — point at infinity) and **all chords swapped by the half-turn** (the diameters — the centre). Theorem O says that a pencil through any
+other point is held together only by right angles — by pairs (side, altitude) whose mirrors multiply to the half-turn — and such a
+pencil closes up after three chords. This is the geometric content of the handoff's "*one mirror pairs the window, two mirrors make a
+rotation*": the period `μ_2` is the product of two perpendicular mirrors, the period `μ_M` of two mirrors at angle `π/M`.
+
+## 3¾. The horizon: lines extended to infinity, and the dual theorem `[P]`
+
+Extend a chord `\{x, x'\}` to a full line: it meets the line at infinity in one point, its **direction `c = xx' ∈ μ_n`** — so the horizon carries a second
+copy of the polygon (as mirrors `M_c`; as angles `S = \tfrac12\arg c` mod `π`, the double cover again). In the chart, `P → ∞` in direction `ψ` makes the wave
+`\cos(S − ψ) = \cos D/|P|` steepen into the vertical lines `S = ψ ± π/2`; `P → 0` flattens it to `D = π/2`. At the horizon the concurrency relation loses its
+additions: it becomes the monomial relation `x_1x_1' = x_2x_2' = x_3x_3'`, the same kind of relation the tree reads. Both axes of the chart carry the tree:
+`v(2\sin(S_i − S_j)) = 2^{v_2(s_i−s_j)}` (how nearly parallel) and `v(2\cos D) = 2^{v_2(d − n/2)}` (how nearly a diameter).
+
+**Pole and polar exchange the two bulk pencils.** The pole of the chord `(S, D)` is the meeting point of the tangents at its ends, `e^{iS}/\cos D`; chords through `P`
+↔ poles on the polar line of `P`; centre ↔ line at infinity; a point at infinity ↔ the perpendicular axis; a vertex ↔ its tangent. Theorem O dualises to:
+> *a line of the plane contains at most three of the `\binom n2` tangent-intersection points of the `2^m`-gon, unless it is the line at infinity (`n/2` poles, of
+> the diameters), one of the `n` mirror axes (the poles of a parallel class), or one of the `n` tangents.*
+
+## 3⅞. The radial coordinate: from the singularity to the horizon, and the shell where they meet `[P]` / `[T]` / `[C]`
+
+Give a point `P` its **`2`-adic radius `v(P)`** (`v(1−ζ) = 1`). The singularity (the centre, where all vertices coincide mod `1−ζ`) is `v = +∞`; the horizon is `v = −∞`.
+
+- `[P]` **Orthocentres lie on the unit shell `v(P) = 0`**: `P = x_1 + x_2 + x_3 ≡ 3 ≡ 1 \pmod{1−ζ}`.
+- `[P]` A mirror point on the axis through `u = e^{iS_0}` is `P = ρu`, `ρ = \cos D/\cos(S − S_0)`, so **`v(P) = v(2\cos D) − v(2\cos(S−S_0))`**: (nearness of the chord to a diameter) minus
+  (nearness of the chord to the perpendicular parallel class). It takes every sign.
+- `[P]` **Axis duality.** `J_u : \{x, x'\} ↦ \{x, u^2/x'\}` (flip one endpoint across the axis; well defined on mirror pairs) exchanges `D` and `S − S_0` — the two coordinates of
+  the chart, *sum and difference* — hence `ρ ↦ 1/ρ`, `v ↦ −v`: it is the inversion `P ↦ 1/\bar P`, it maps mirror points to mirror points, and it exchanges the pencil of
+  diameters with the parallel class perpendicular to the axis. **Singularity and horizon are exchanged by an exact symmetry.** `[T]` (`experiments/ns1006f_radius.py`):
+  mirror points by radius at `n = 32`: `128, 64, 256, 2240, 256, 64, 128` at `v = −6, −4, −2, 0, 2, 4, 6` — symmetric, likewise `n = 16, 64`.
+- `[P]` Corollary of Theorem O: **off the unit shell every triple point is forced by a mirror.** The non-symmetric coincidences exist only at `v = 0`, where neither end is near.
+
+`[C]`/plan — *induction from both ends.* The two exact inductions of the handoff are the two radial directions: the top-bit fold `x ↦ x^2` (Thm 6/10) walks from the
+singularity outwards (it is exact on periodic sets, the `v = +∞` end), the low-bit restriction (Thm 12) walks from the horizon inwards (exact on localised /
+mirror-type sets). Each is lossy exactly where the other is exact, and J exchanges them. The chord case says what the meeting point looks like: a shell on which
+the only surviving mechanism is the right angle, full at three. The general statement to aim at is **(SHELL)**: *for a non-sparse line, certificates not carried
+by a period or a mirror have unit radius (their defining ratios are `2`-adic units), and on the unit shell the number of members of a pencil is `O_r(1)`.* The first half
+is a valuation statement of the type (TD)/(K1); the second is where smoothness of the domain (no odd torsion: `ρ^3 = 1 ⇒ ρ = 1`) and the split prime (`(K2)`) enter.
+Next test: the `2`-adic radius of the isolated certificates measured in the handoff (`11, 26` at `(3,2)`; `32, 40` at `(4,2)`).
+
+## 3¹⁵⁄₁₆. One theorem, two metrics: the ultrametric localises, the archimedean metric rigidifies `[P]` / `[T]`
+
+Write a chord by its doubled midpoint `σ = x + x'` and its direction `c = xx'`. It passes through `P` iff **`σ = P + \bar P\,c`** — one linear equation, read twice.
+
+**Ultrametric reading (the cross of axes; radius).** Complex conjugation fixes the one prime above `2`, so `v(\bar P) = v(P)`. Subtracting the equations of two chords through `P`,
+
+> **(U1) `v(P) = v(σ_1 − σ_2) − v(c_1 − c_2)`** — the radius is (how far apart the midpoints are) minus (how far from parallel the directions are), both in the tree;
+> **(U2)** `v(x + x') ≥ v(P)`: *through a point near the singularity every chord is nearly a diameter* (`x' ≡ −x \bmod π^{v(P)}`);
+> **(U3)** `v(c_1 − c_2) ≥ 1 − v(P)`: *through a point near the horizon all chords are nearly parallel* (`c_1 ≡ c_2 \bmod π^{1−v(P)}`).
+
+Proofs: (U1) is the subtraction; (U2) is the ultrametric inequality in `σ = P + \bar Pc` with `c` a unit; (U3) is (U1) with `v(σ_1−σ_2) ≥ 1`. `[T]` `experiments/ns1006g_two_metrics.py`, exact in `ℤ[ζ]`,
+every pair of chords at `n = 8, 16, 32` (`104 160` points at `n = 32`, radii from `−14` to `7`). So the two bulk pencils are not isolated objects: they are the two ends of a
+**filtration by radius** — depth `r` towards the singularity means "period to precision `π^r`", depth `r` towards the horizon means "mirror to precision `π^r`" — and the axis
+duality `J` of §3⅞ exchanges the two filtrations. This is the geometry of the sketch with a cross of axes: the vertical chords (one mirror), the two diameters
+(the half-turn), and a radius that says how far a point is from either.
+
+**Archimedean reading (the polygon and its diagonals; angle).** The same equation with `P = (X, Y)` real is `\cos D = X\cos S + Y\sin S`; three chords give six sines at multiples
+of `π/n`; independence of the sines forces pairwise cancellation; incidences are excluded; the right angles that remain are the altitudes of a triangle or a mirror
+pair, and a fourth chord dies on `ρ^3 = 1` (§2).
+
+**Division of labour.** The ultrametric cannot count: (U1)–(U3) hold for *every* pair of chords and put no bound on a pencil. The archimedean metric cannot
+localise: the six-sine argument does not know where `P` is. Together: `[P]` the non-symmetric triple points sit exactly on the shell `v(P) = 0` (orthocentres are `≡ 1`),
+and off the shell every triple point contains a diameter (`[T]` U4; a corollary of Theorem O — no purely ultrametric proof of it is known to me). This is the
+shape the general proof should have: **valuations say where a certificate can live (K1/TD), sizes at infinity say how many can live there, and the split prime
+prices the exceptions (K2).**
+
+## 3³¹⁄₃₂. Each dimension folds the one below and opens a new circle on its horizon `[P]` / `[D]`
+
+A `t`-set on the circle is its locator `L_T = Σ(−1)^je_jX^{t−j}`. Because every root has `\bar x = 1/x`, the coefficients satisfy the **mirror law `e_{t−j} = e_t\,\bar e_j`**: the list `(e_1, …, e_t)` is folded in
+half about its middle, and the only free top coefficient is **`e_t = ∏x`, a point of a new circle** — the *horizon* of dimension `t`. So `\mathrm{Sym}^t(S^1)` fibres over the horizon circle `e_t`
+with fibre the folded (palindromic, after the twist by `\sqrt{e_t}`) coefficients — a disc bundle, twisted for even `t` (Morton 1967, quoted from memory). `t = 1`: the circle. `t = 2`: `(σ, c)` with
+`σ = c\barσ` — the chords form a **Möbius band**; its core circle `D = π/2` is the pencil of diameters (the singularity), its boundary `D = 0` is the circle itself (tangents, `x = x'`),
+its base is the circle of directions `c` (the horizon), and the identification `(S, D) ∼ (S+π, π−D)` of §1 is the twist. `t = 3`: `e_1 = P` is the orthocentre, `e_2 = e_3\bar e_1`, and the horizon `e_3` is what the
+altitude involution `x ↦ −e_3/x^2` is made of. Going up one dimension is `L ↦ (X − y)L`: `e_j ↦ e_j − y\,e_{j−1}`, new horizon `−y\,e_t`, every mirror pair `j ↔ t−j` re-paired as `j ↔ t+1−j` — the contraction `φ_y` of §5
+read backwards. `[D]` For a monomial line the gap sits in `E_T` itself, so the mirror law sends a window `[j_0, j_0+a)` to `[t−j_0−a+1, t−j_0]`: *one mirror pairs the window* (handoff §1) is the fold of
+dimension `t`, and the certificate is a ratio across the fold, measured against the horizon `e_t`.
+
+## 4. What this gives the chain, and what it does not
+
+1. **Item 1 of the handoff is done for every `m`**: a family of piercing sets that differ from one another by one chord, all of whose triples
+   are dependent, has at most three members unless its chords are diameters or parallels. FRAME "(BITS × WINDOW) where it can be
+   proved today", case (iii), is now `[P]` for all `m` rather than `[T]` for `n ≤ 64`.
+2. **The method is the reusable part.** *Write the dependency in the `(S, D)` chart, go from products to sums, and read each cancelling pair
+   as an incidence (N) or a half-turn (Π).* Incidences are excluded by far-ness (they are exactly the "close sets" of the separation
+   lemma); what survives is a system of **monomial** equations `∏x^{±1} = −1` — a torsion coset — and the size of a family on it is decided
+   by whether the coset's equations admit a one-parameter solution. For petals of size `r` the dependency `Σc_kL_{R_k} = 0` expands into
+   `O(4^r)` sines, so the case analysis is finite for each `r`; the conjecture `[C]` is that the only cosets with unbounded families are
+   again `x' = −x`-type (period `μ_M`, `M > r`) and `x' = c/x`-type (mirror), every other matching being full at `O_r(1)` members as `ρ^3 = 1` was here.
+3. **What it does not give.** Nothing here bounds the number of *configurations*; `Θ(n^3)` altitude triples exist. The prize needs the
+   number of certificates on one line, i.e. how many such bounded pencils one 2-plane of `\mathrm{Gr}(2,N)` can meet at once, and that is still (I).
+
+## 5. On the Sauer–Shelah induction (deletion and contraction) `[P]` for the identity, `[D]` for the reading
+
+Sauer–Shelah splits a family at an element `x` into the sets without `x` and the sets with it. For piercing sets both halves are again
+piercing problems, for *any* domain `D` (no cyclotomy): with `φ_x : 𝔽^N → 𝔽^{N−1}`, `(φ_xs)_i = s_{i+1} − x\,s_i` (kernel `𝔽ε_x`, `φ_xε_τ = (τ−x)ε'_τ`),
+
+> `\mathrm{Cert}_a(ℓ; D, N) = \mathrm{Cert}_a(ℓ; D∖x, N) ⊔ \mathrm{Cert}_a(φ_xℓ; D∖x, N−1)` on pairs `(T, γ)`  — *deletion* (puncture) and *contraction* (divide the locator by `X − x`);
+
+the rung `a` is the same on both sides, `ℓ ⊄ W_T` transfers, and iterating over a coset `A = xμ_M` gives `φ_A s = (s_{i+M} − x^Ms_i)_i`, which is Theorem 12 at `M = n/2`.
+Inclusion–exclusion over `A` expresses the census through the contraction counts `C ↦ |\mathrm{Cert}(φ_Cℓ)|`, `C ⊂ A`. With `Φ(k,t)` the maximum over lines and
+domains (`n = k + t + a`), `Φ(k,t) ≤ Φ(k−1,t) + Φ(k,t−1)`, with `Φ(0,t) ≤ n/a` and `Φ(k,t) ≤ t+1` for `2t ≤ a` (separation lemma): a Pascal triangle cut at `t = a/2`,
+i.e. `Φ ≲ n\binom{n − 3a/2}{k}` — true for every line and every domain, and far from the budget.
+
+`[D]` Why it stalls, and what would un-stall it. In Sauer–Shelah the second family loses one unit of VC dimension; here both halves keep the
+same rung `a`, because by far-ness no two piercing sets differ in fewer than `a` points, so the "both" family of a *single* point is empty and
+the split is a disjoint union with nothing saved. The saving appears only when the split is made on a **block**: if `A` (`|A| ≥ a−1`) is
+either contained in or disjoint from every member, the family halves and `n` drops by `a − 1` — that is (BITS × WINDOW), and cubes of cosets
+are its equality case. So the Sauer–Shelah form of the open problem is: *every large piercing family on a non-sparse line has a block* —
+a set of `≥ a − 1` points on which the traces of the family take two values — and Theorem O is its first instance: among chords, the only
+blocks are the antipodal pair and the mirror pair, and everything else is full at three.
+
+## 6. Two places of one field: the circle and the tree `[P]` / `[T]` / `[X]`
+
+The circle is the place at infinity of `ℚ(ζ_n)` and the tree is its place at `2`; the hidden symmetry `x ↦ x^g` of §3 is the Galois group, and the
+product formula ties the two metrics together exactly. `1 − ζ^j` is a unit at every odd prime and `N(1 − ζ^j) = 2^{2^{v_2(j)}}`, so
+
+> **`d_{\text{tree}}(x, y) = 2^{v_2(i−j)} = Σ_{g\ \text{odd}} \log_2|x^g − y^g|`** — the tree distance is the chord length, in bits, summed over the Galois orbit,
+
+and `Ω(T) = Σ_g\log_2|V(T^g)|` is the log-norm of the Vandermonde (`[T]` `experiments/ns1006d_two_places.py`, every set tested). For a *difference of two vertices* the two
+places are all there is: the state is pure, and the tree is the circle averaged over the symmetry that the circle cannot see. For a *symmetric
+function* a third party enters:
+
+> `Σ_g\log_2|e_j(T^g)| = v_π(e_j(T)) + Σ_{p\ \text{odd}} v_p(N e_j(T))\log_2p`  — **size on the circle = depth in the tree + accidents at the split primes.**
+
+This is the campaign in one line: `(K1)`/(TD) bounds the first term, `(K2)` is the second, and the left side is what an observer at infinity
+can measure. `[X]` The tempting shortcut "(TD) holds already at infinity", `Σ_jΣ_g\log_2|e_j(T^g)| ≤ Ω(T)`, is **false** — `5 664` of `6 544` pair-free sets in `ℤ/16`,
+excess up to `41.9` bits; `1 472/1 500` sampled in `ℤ/32`, up to `253` bits — while (TD) itself has `0` violations on the same sets. The excess is exactly the
+odd part of the norms: (TD) is a statement about how the archimedean mass *splits* between the prime `2` and the odd primes, not about its size.
+
+## 6½. A prime smaller than infinity: rigidity carried, accidents as aliases `[P]` / `[T]` / `[D]`
+
+Over `𝔽_p`, `p ≡ 1 (n)`, a chord is the line `σ = w + w'c` in the plane `𝔽_p^2` (no conjugation: `w, w'` independent). `[T]` `experiments/ns1006h_finite_prime.py`: the largest pencil through a point
+other than the centre, and the census of triple points.
+
+| `n` | small `p` | large `p` |
+|---|---|---|
+| `16` | `7` chords at `p = 17`, `4` at `p = 97` | **exactly `3` chords and `544` triple points** at every prime tried, `337 ≤ p ≤ 10^6` |
+| `32` | `9` at `p = 97`, `7` at `193` | all `1 339` split primes in `[3 000, 250 000)`: accidents at only **`44`** of them, in whole rotation orbits (`64`–`1 024` extra triples); a fourth chord once (`p = 32 257`); the last at `p = 156 353`; at the remaining `1 295` primes, and at `p ≈ 10^6`, exactly `3` and `6 720` |
+
+`[P]` An accident is a nonzero `α = Σ_{k ≤ 12}±ζ^{a_k}` with `𝔭 \mid α`, hence `p ≤ |N(α)| ≤ ‖a‖_2^{\,n/2}` (AM–GM over the embeddings, Parseval): **no accident at all for `p > 12^{n/2}`**, and none from twelve distinct terms for
+`p > 12^{n/4}` (`20 736` at `n = 16`). `[T]` They are far rarer than the random guess `\binom{\#\text{chords}}3/p` (which predicts `≥ 80` accidental triples at every `p < 250 000`): the twelve-term sums are small at
+infinity, so their norms have few split prime factors.
+
+`[D]` **Waves.** Over `\barℚ` a sum of `2^m`-th-root waves vanishes only by pairwise antiphase (N / Π). Over `𝔽_p` each wave is a position on the large circle `ℤ/p`, and an accident is an **alias**: the integer lifts
+sum to a nonzero multiple of `p` (or to zero without pairing) — a short vector of the ideal lattice `𝔭 ⊂ ℤ[ζ]`, which is `(K2)`. The Nyquist condition is `|N(α)| < p`. A split prime has trivial
+decomposition group, so reduction adds **no new symmetry, only aliases**; at a non-split prime Frobenius `x ↦ x^p` is one of the hidden twists `x ↦ x^g` made visible; at `2` all vertices collapse
+and the centre of gravity of `t` points is `t \bmod 2`. The threshold picture of the prize is the same balance at scale: structured certificates (period, mirror, shell) are the same at every
+large `p`; the aliases are the Elias term `\binom nt/p^{a−1}` of (B⁺), and `δ^*` is where the archimedean mass of `a` window conditions first pays `\log p` each.
+
+## 6¾. Parity, and the dictionary of `e`, log, sqrt, determinants, integrals, volumes `[P]` / `[T]` / `[D]`
+
+**Parity `[P]`.** With `a_j = e_j/\sqrt{e_t}` the mirror law is `a_{t−j} = \bar a_j`; for even `t` the middle coefficient `a_{t/2}` is real (the *diagonal*; `2\cos D` for chords). Once around the horizon circle `\sqrt{e_t} ↦ −\sqrt{e_t}`, so
+`a ↦ −a` on a fibre of real dimension `t−1`: orientation-reversing iff `t` is even — the twist of §3³¹⁄₃₂. At the prime `2`: `e_j(T) ≡ \binom tj \pmod{1−ζ}`, so `e_1` (centre of gravity) is a unit iff `t` is odd; going up a dimension,
+`e_j ↦ e_j − y\,e_{j−1}`, is Pascal's rule mod `2`: the unit pattern across dimensions is the Sierpiński triangle, symmetric under `j ↔ t−j`; row `2^k` is `1,0,…,0,1` (where the cosets `X^t − c` live), row `2^k−1` is all units. **A gap window
+must fit inside a run of even `\binom tj`** (a unit is not zero) — presumably the "first digit" of the total-depth note.
+
+**Dictionary `[D]`.** *`e`:* `x = e^{iθ}` turns addition of angles into multiplication; the horizon `e_t = e^{iΣθ}`. The `2`-adic logarithm kills roots of unity, so the tree is read by valuations, not logs. *log:* `\log_2|x−y|` is the chord in
+bits; the product formula sums logs over places to zero. *sqrt:* the inverse fold — the half-angle `ξ`, the twist `\sqrt{e_t}`, the uniformiser `(1−ζ_{2n})^2 ∼ 1−ζ_n`, the Vandermonde as `\sqrt{\mathrm{disc}}`. *Integrals:* `\frac1nΣ_{x∈μ_n}x^k = [n\mid k]`; a syndrome is a
+moment of the measure `Σc_τδ_τ`, piercing is a `t`-atom quadrature agreeing with the line on a window (Prony / Gauss–Szegő; unique decoding = uniqueness of Gauss quadrature); `∫\log|L_T| = 0` (Jensen), so the information is at the finite places.
+
+**Volumes `[P]`, `[T]` brute force at `n = 16`.** `V(T) = ∏_{a<b}(x_a−x_b)` is one determinant read at two places: size `|V|` at infinity, depth `Ω(T) = \log_2N(V(T))` at `2`. Hadamard, `|V(T^g)| ≤ t^{t/2}`, summed over the twists:
+
+> **`Ω(T) ≤ \tfrac n4\,t\log_2t`, with equality iff every twist is a Hadamard matrix, i.e. iff `T` is a coset of `μ_t`** — the period is the unique maximiser of volume at every place at once.
+> (`n = 16`: max `Ω = 8, 16, 32, 40, 96` at `t = 2, 3, 4, 5, 8` against `8, 19.0, 32, 46.4, 96`; equality exactly at the cosets.)
+
+> **Conservation: `Σ_{x∈T,\,y∉T}2^{v_2(x−y)} + 2Ω(T) = t\,m\,n/2`** (from `∏_{y≠x}(x−y) = n\,x^{n−1}`; checked on three sets) — a set deep inside is shallow towards its complement.
+
+Other volumes: the concurrency determinant (`≤ 12` terms: small norm, few aliases, §6½); the Hurwitz determinant `∏(x_a+x_b)` (the Vandermonde of `T` against `−T`); `p^{a−1}` at the split prime (the Elias term); covolume `p` of the ideal lattice.
+`[C]` (TD) read this way is a **stability** statement for the Hadamard extremum: large `Σ_jv(e_j(T))` should force `T` close to a coset.
+
+## Fence
+
+`[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
+the deletion–contraction identity and the Pascal bound. `[T]`: O1–O7 in the stated ranges. `[C]`: the degree-`r` statement of §4.2 and the
+"block" form of §5. Poonen–Rubinstein is quoted from memory and not used. **The prize is not proved.**
