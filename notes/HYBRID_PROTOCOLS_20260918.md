@@ -423,6 +423,33 @@ open, not closed.
 **The lane's finding, a fourth time.** No coins: unsound (`1/κ`). Coins that are linear in the word: no coins. The only thing in the fold
 that is not linear is the digit decomposition — the carry, the meet — and it is exactly what the non-interactive protocol has to lean on.
 
+## 20. The information-theoretic optimum `[T arithmetic · D]` — `experiments/ns1007k_it_optimum.py` (`PASS`)
+
+Against an unbounded producer the answer depends on one modelling question: **is the word fixed before the client's coins exist?**
+(`n = 2^{20}`, rate `1/4`, 64-bit symbols, `λ = 128`.)
+
+| world | client reads | coins | assumption | status |
+|---|---|---|---|---|
+| **1** nothing assumed | `2 097 152` bytes `= H` | none | none | **optimal, zero gap** |
+| **2** the word is a fixed oracle | `21 120` bytes | `k/τ` rounds, public | non-equivocation | samples within 3 of the floor; bits per sample **open** |
+| **3** the oracle realised computationally (§18–19) | `126 720` bytes | derived | hash or Ring-SIS | `6.0×` world 2 |
+
+- **World 1.** A header shorter than the data binds nothing against an unbounded producer (pigeonhole, (F3)), so sampling is meaningless and
+  the optimum is to read the data: `P + C = H`, attained bit for bit by the crystalline opening, zero coins, zero error. **The only
+  information-theoretically optimal protocol that needs no model is the full-data role.**
+- **World 2.** Every hash is replaced by "the network cannot equivocate". Then §18 is information-theoretic throughout: samples `≥ λ/\log_2(1/ρ) = 64`
+  for any scheme, 66 at the rung. **Only symbols are read**, `(k/τ)·2^τ·64` bits per sample — and the best arity *changes*: `τ = 1` or `2` (`2 560` bits), not
+  the `τ = 4` that wins once hashes are paid for. What remains open is the log factor: 40 symbols per sample against a trivial bound of one;
+  constant-query proximity proofs exist asymptotically, so this gap belongs to the proximity test, not to this program.
+- **World 2′ — non-interactive *and* information-theoretic `[D]`.** Possible only if the producer writes down the answer to every challenge and
+  the client picks `β` privately (§19's first bullet is the degenerate `|B| = 2`). Error per round `|\mathrm{Bad}|/|B|`. **But `δ^*` is *defined* by
+  `|\mathrm{Bad}| ≤ 2^{−128}|𝔽|` — up to `2^{128}` bad challenges in a 256-bit field — and no enumerable `B` dominates that.** So the rung and
+  information-theoretic non-interaction are incompatible: capacity needs a challenge space too large to write down, and writing the
+  challenges down forces a retreat to a radius where `|\mathrm{Bad}| = \mathrm{poly}(n)`, toward Johnson and its `2×`. (One enumerated round at `|B| = 2^{10}n` is already `2^{28}`
+  words.) The margin-is-a-cliff of `LANDING_DIGITAL.md` §11, seen from the protocol side.
+- **World 3** is what §18–§19 built. Reading the three lines together: sampling buys a factor `99` over reading the data; realising the oracle
+  costs `6` of it back; non-interaction costs an assumption (ROM, or the `[C]` of §19), never bits.
+
 ## 12. The lane after four items
 
 | piece | what it is | status |
