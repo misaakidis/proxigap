@@ -1,6 +1,6 @@
 # The total-depth law — an upper bound on valuations, attached to an exact identity
 
-*2026-09-18. Harness `experiments/ns1006b_total_depth_law.py` (`PASS L0–L9`, ~45 s, stdlib, exact).
+*2026-09-18. Harness `experiments/ns1006b_total_depth_law.py` (`PASS L0–L10`, ~50 s, stdlib, exact).
 Status tags as in `AGENTS.md`. **This note states a conjecture that implies `(K1)`; it does not prove
 it. The prize is not proved.***
 
@@ -384,6 +384,37 @@ is trivial, all difficulty is truncation. Resolution `s ≤ n/3`: (TD_s) is pige
 characteristic 2, sign-free, digits local to class sizes. `s ≤ 2h`: closed under all subsets, mod 4.
 `s → ∞`: pair-freeness is needed and the statement is `(K1)`. Exponents `→ ℤ_2`: `Ω = Σ1/|v_a−v_b|_2`, the Riesz energy of a
 configuration on the boundary of the tree, and (TD₂) extends by continuity.
+
+## 3⁴⁰⁹⁵⁄₄₀₉₆. The Iwasawa–Weierstrass form: count zeros in the `2`-adic disc `[P]` / `[C]`
+
+Technique: Weierstrass preparation and Jensen's formula in the open unit disc of `ℂ_2` — the method of
+Iwasawa's `λ`-invariant. For integers `V` put `f_j(w) := e_j\big((1+w)^V\big) = Σ_{|S|=j}(1+w)^{σ(S)} ∈ ℤ[w]`: monic, constant term `\binom nj`, and
+`f_j(ω − 1) = e_j(ω^V)`. Its `μ`-invariant is `0` and its **`λ`-invariant — the number of zeros in the open unit disc — is the
+characteristic-2 depth `\mathrm{ord}_{q=1}e_j(q^V)`.** The Vandermonde `\mathcal V(w) = ∏_{a<b}\big((1+w)^{v_b} − (1+w)^{v_a}\big)` has `λ = Ω(V)`, and **all** its disc zeros are
+torsion: `w = ω − 1`, `ω ∈ μ_{2^∞}`, `ω^{v_b−v_a} = 1`. So (TD₂) reads: *`∏_jf_j` has no more zeros in the open unit disc than `\mathcal V`.*
+
+**Kummer mass `[P]`.** Since `f_j` is monic integral with `f_j(0) = \binom nj`: **`Σ_{α:\ f_j(α)=0} v_2(α) = v_2\binom nj`** — the number of carries in
+`j + (n−j)`. For an interval the mass sits as `2^{s−1}` zeros on the sphere of `μ_{2^s}` for each carry at bit `s−1` (the
+`q`-binomial); for a general set the same mass is redistributed, and a **deep record is mass spread thin
+near the boundary**: a zero of valuation `ν` costs `ν`, so at most `v_2\binom nj/ν` zeros have valuation `≥ ν`.
+
+**The law by radius `[C]`.** For every `s ≥ 1`,
+> **(DISC_s)** `\#\{`zeros of `∏_jf_j` with `v_2(w) ≥ 2^{−(s−1)}\} ≤ \#\{`zeros of `\mathcal V` there`\} = Σ_{a<b}2^{\min(s,\,v_2(v_a−v_b))}`,
+the closed disc whose boundary sphere carries the primitive `2^s`-th roots of unity; `s → ∞` is (TD₂). `0`
+violations on `9 114` cases (all subsets of `[0,10)` of size `≤ 8`, `300` random sets below `40`), equality in `731`
+(scratch `disc.py`; L10). It is a characteristic-**zero** statement (it sees `v_2\binom nj`), not a restatement of
+(TD_s). `[X]` With the antichain product `∏\big((1+w)^{v_a}+(1+w)^{v_b}\big)` in place of `\mathcal V` it is false (`V = \{0,1,3,8\}`, `s = 3`: `8 > 6`):
+the comparison object is *collisions* mod `2^s`, cumulatively, not antipodes.
+
+**Proved cases `[P]`.** By Kummer mass the left side is at most `2^{s−1}Σ_jv_2\binom nj ≤ 2^{s−1}(n−1)\log_2n`, while the right side is
+at least `\binom n2 + (2^s−1)·\#\{`pairs congruent mod `2^s\}`. Hence **(DISC_1) holds for every set** (`n ≥ 2\log_2n` from `n = 4`,
+and `n = 2, 3` by hand), and (DISC_s) holds whenever `n ≳ 2^s\log_2n`.
+
+`[D]` So the finished technique is a **divisor-valued Kummer theorem**: each record has a zero divisor in the
+disc of total mass `\#\text{carries}(j, n−j)`; the interval puts it on torsion spheres; a general set moves it
+outward; and the law says that, disc by disc, it never overtakes the torsion divisor of the Vandermonde.
+`(K1)` is the statement that on the pair-free locus none of that mass lands exactly on the primitive
+`2h`-th roots of unity.
 
 ## 4. What is and is not known
 

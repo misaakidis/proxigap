@@ -11,6 +11,8 @@ v(x) = min_i (h*v2(a_i) + i) over the coordinates a_i of x in the basis pi^i, pi
   L7  quantitative K1: over ALL subsets X of Z/2h (2h = 8, 16): #vanishing records <= max(0, 2*#antipodal pairs - 1)
   L8  the law mod 4: for ALL subsets X of Z/2h (pairs allowed, v(0) = infinity) and every s <= 2h the truncated law holds; it first fails at s = 2h+1
   L9  Theorem 3 (windowed bound): every |B| consecutive records of A u zeta*B contain one of depth <= 1 + v(a_j) + Omega(B)
+  L10 disc form: zeros of f_j(w) = e_j((1+w)^V) in each closed 2-adic disc v(w) >= 2^-(s-1) (Newton polygons over Z) are at most the
+      Vandermonde's, sum_{a<b} 2^min(s, v2(d)); Kummer mass: sum over roots of v2(root) = v2(C(n,j)); the antichain version is false
   L3  the one-point incremental form D(T+s) - D(T) <= Phi_T(s) is FALSE (witness asserted)
 """
 import itertools, sys, random
@@ -164,3 +166,37 @@ if __name__ == "__main__":
             W = [m for m in range(j - q_ + 1, j + 1) if 0 <= m <= p_ + q_]
             assert min(ve[m] for m in W) <= 1 + va[j] + OmB; cnt += 1; tight += min(ve[m] for m in W) == 1 + va[j] + OmB
     print(f"PASS L9 windowed bound on {cnt} windows at h=16, tight on {tight}")
+    from fractions import Fraction
+    from math import comb as _c
+    def fpolys(V):
+        n = len(V); E = [[1]] + [[0] for _ in range(n)]
+        for v in V:
+            q = [_c(v, i) for i in range(v + 1)]
+            for j in range(n, 0, -1):
+                a = E[j - 1]; pr = [0] * (len(a) + v)
+                for x, ax in enumerate(a):
+                    if ax:
+                        for y, qy in enumerate(q): pr[x + y] += ax * qy
+                b = E[j]; L = max(len(b), len(pr)); E[j] = [(b[i] if i < len(b) else 0) + (pr[i] if i < len(pr) else 0) for i in range(L)]
+        return E
+    def hull(c):
+        pts = [(i, v2(x)) for i, x in enumerate(c) if x]; H = []
+        for pt in pts:
+            while len(H) >= 2 and (H[-1][1] - H[-2][1]) * (pt[0] - H[-2][0]) >= (pt[1] - H[-2][1]) * (H[-1][0] - H[-2][0]): H.pop()
+            H.append(pt)
+        return H
+    cnt = eqs = plusbad = 0
+    for n in range(2, 8):
+        for V in itertools.combinations(range(10), n):
+            E = fpolys(list(V)); pairs = [v2(b - a) for a, b in itertools.combinations(V, 2)]
+            for j in range(1, n):
+                H = hull(E[j]); assert E[j][0] == _c(n, j) and E[j][-1] == 1
+                assert sum(Fraction(y0 - y1, x1 - x0) * (x1 - x0) for (x0, y0), (x1, y1) in zip(H, H[1:])) == v2(_c(n, j))    # Kummer mass
+            for sc in range(1, 7):
+                thr = Fraction(1, 2 ** (sc - 1)); Lz = 0
+                for j in range(1, n):
+                    H = hull(E[j]); Lz += sum(x1 - x0 for (x0, y0), (x1, y1) in zip(H, H[1:]) if Fraction(y0 - y1, x1 - x0) >= thr)
+                R = sum(2 ** min(sc, d) for d in pairs); assert Lz <= R, (V, sc); cnt += 1; eqs += Lz == R
+                plusbad += Lz > sum(2 ** d for d in pairs if d < sc)
+    assert plusbad > 0
+    print(f"PASS L10 disc law on {cnt} (V,s) cases, equalities {eqs}; Kummer mass exact; antichain version fails {plusbad} times")
