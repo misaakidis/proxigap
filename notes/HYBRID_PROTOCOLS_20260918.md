@@ -485,6 +485,52 @@ reconciling node's download.** The second is not used here; `2d` is what is buil
 sets needs a canonical order first, as in every compact-block scheme. Decoding here is Berlekamp–Welch at toy size; at scale it is
 `diamantane`'s syndrome decoder restricted to the fetched positions, not built. The header check costs one re-commit.
 
+## 22. Improve and simplify — `experiments/ns1007m_simplify.py` (`PASS M1–M5`, < 1 s)
+
+**`[X]` The tempting simplification breaks it `[T]`.** "Derive all the challenges from the first commitment" (one hash, one tree with the layer
+values as node payloads). If the producer knows `β_1` before it fixes layer 1 it **sacrifices a sibling**: for one `y` of each pair `±y` it sets `f_1(y)`
+honestly and *solves the single linear check* for `f_1(−y)` so that the fold lands on a codeword's layer. On a **garbage** word: `|G| = n/2`, last layer
+constant, disjoint verified sets rebuild different data. With chained challenges the same producer must fix `f_1(−y)` before `β_1` exists:
+`|G| = 0`. The round structure is not an artefact — it is what the check *is*.
+
+**The simplification that works: let the header define validity `[T]`.** §21 found that a full node's decode is self-verifying (re-encode,
+re-commit, compare). Apply that to consistency itself:
+
+> **The block is `D` if the committed word is the codeword of `D`, and *void* otherwise.**
+
+From **any** `κ` authenticated symbols a full node interpolates, re-commits and compares: equal → `D`; different → **void, with certainty**, because
+the symbols were authenticated against the same header. Measured: for a corrupted word and a garbage word, 200 random `κ`-subsets give
+`185` and `200` *different* interpolants and **one verdict**; for a codeword, the data every time. Every full node agrees, with no proximity proof.
+The light client then needs **availability only**: `⌈λ/\log_2(1/ρ)⌉` bare openings.
+
+| | v1 — fold paths (§18–19) | **v2 — header-defined validity** |
+|---|---|---|
+| committed | word + `k/τ` layers, a tree each | the word; **one tree** |
+| challenges | chained; Fiat–Shamir or the `[C]` of §19 | **none** — non-interactive with nothing to derive |
+| samples | 66 (the rung) | **64 = the floor, exactly** |
+| bits per sample | `15 360` | `5 184` |
+| light client | `126 720` bytes | **`41 472` bytes** (`3.06×` less) |
+| fixed-oracle world (§20) | `21 120` bytes | **`512` bytes = 64 symbols: zero gap on both axes** |
+| assumptions | binding + the program + FS / correlation-intractability | **binding** |
+
+Rebuild, reconcile (§21) and accuse (§10 `audit`) are unchanged — they never used fold paths.
+
+**What v2 gives up, which is exactly when v1 is needed `[D]`.** A v2 light client cannot tell `D` from *void*. Harmless when the block is **bytes**
+(void = empty, and everyone agrees which). Not harmless when something else speaks about the block **as a polynomial** — a validity proof
+whose public input is the blob, an evaluation claim, a state root derived from `D`: then the header must pin *one polynomial* for parties
+who never reconstruct, and that is a proximity statement. There v1 is the answer and the rung is its sample count. **The prize prices
+exactly the blocks that are inputs to proofs.**
+
+**If v1 is needed, two safe improvements `[T]`.** Stop folding early and read the small last layer once per client, not once per sample, and
+pick the arity for that: arity 32, two rounds, last layer `2^{10}` symbols — `10 496` bits per sample, **`94 784` bytes (25% less)**. And v1's rebuilders
+and reconcilers use the re-commit check, not fold paths; fold paths are for light clients only.
+
+**On the hash.** For v2 the default is a plain 256-bit Merkle tree: smallest, simplest, and §13 priced the Haar–SIS node at `2.84×`. The
+Haar–SIS node earns its place only where the path is verified *inside a circuit* (§7 B4).
+
+**The lane's finding, turned into a design rule.** Wherever some party re-commits, consistency is free and deterministic; a proximity proof
+is what you pay for the parties who cannot. So: *first ask who needs the block to be a polynomial.*
+
 ## 12. The lane after four items
 
 | piece | what it is | status |
