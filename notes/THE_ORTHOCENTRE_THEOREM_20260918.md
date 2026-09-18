@@ -436,6 +436,27 @@ point is free). `s_{22}` is the mirror of `h_2`. The other seven coordinates nev
 thirty roots of unity whose monomials are products of tableaux — the "line eliminated" form of the handoff, now with explicit entries. The analogue of Theorem O is the classification of its antipodal matchings; by §2's dictionary each matched pair is an incidence between
 two of the sets or a half-turn, and the expected outcome `[C]` is: period (`s_{21}`-type), `μ_4`-deletion (`h_2`-type), mirror, norm (`e_3 = ω`), and finitely many rigid configurations full at a bounded size.
 
+## 9. `h_2` on pair-free sets, symbolically `[P]` / `[T]` / `[C]`
+
+**Geometric criterion `[P]`.** `h_2(T) = Σ_{i≤j}x_ix_j` is the sum of the **directions** of the `t(t+1)/2` chords *and tangents* of `T` (`x_ix_j` is the direction of the chord `ij`, `x_i^2` of the tangent at `x_i`; §3½). All coefficients are `+1`, so at `2`-power roots of unity
+> **`h_2(T) = 0` iff the chords and tangents of `T` can be matched in perpendicular pairs**, i.e. iff the representation function of `A + A` (unordered, with repetition; `x = ζ^a`) is `n/2`-periodic.
+(Likewise `e_2(T) = 0` iff the chords alone pair perpendicularly.) For `t = 3` this gave `\{x, −x, ±ix\}` (§8): the tangent at `x` against the diameter, twice, and the two remaining chords against each other.
+
+**Characteristic-2 shadow `[P]`.** If `T` is pair-free, `A ↦ \bar A ⊂ ℤ/h` (`h = n/2`) is injective, and `h_2(T) = 0` forces every residue of `ℤ/h` to have an **even** number of representations `\bar a_i + \bar a_j` (`i ≤ j`): `G_{\bar A} := Σ_{i≤j}q^{\bar a_i+\bar a_j} = 0` in `𝔽_2[q]/(q^h−1)`.
+With `F_B = Σq^b` one has `G_B = F_B^2 + e_2(q^B) = F_B^2 + δ(F_B)` (the `δ`-structure of the Frobenius lift `q ↦ q^2`), and for `B = 2B_0 ∪ (2B_1+1)`:
+
+> **`G_B = (G_{B_0} + q\,G_{B_1})^2 + q\,(F_{B_0}F_{B_1})^2`**, and since every element is uniquely `U^2 + qV^2`: **`G_B = 0 ⟺ G_{B_0} = q\,G_{B_1}` and `F_{B_0}F_{B_1} = 0`** in `𝔽_2[q]/(q^{h/2}−1)`.
+
+(The first is `h_2(X ⊔ X') = h_2(X) + h_2(X') + h_1(X)h_1(X')` and Frobenius.) So vanishing at level `h` is a pair of conditions one level down: the two parity classes have *equal `G` up to one rotation* and *annihilating `F`* (`\mathrm{ord}_wF_{B_0} + \mathrm{ord}_wF_{B_1} ≥ h/2`, `w = q−1`).
+
+**`[T]` `experiments/ns1006u_h2_char2.py`, `ns1006v_h2_recursion.py`.** The identity on all subsets of `ℤ/8`, `ℤ/16`. For `h = 4, 8, 16`: **no** nonempty `B ⊂ ℤ/h` has `G_B = 0` — so for `n ≤ 32` and every pair-free `T` of any size, `h_2(T) ≢ 0 \pmod 2`, i.e. `v(h_2(T)) < v(2)`: a (K1)-type
+depth bound, not only non-vanishing. For `h = 32`, through the recursion (all `2^{32}` subsets as pairs of subsets of `ℤ/16`): exactly `128` sets have `G_B = 0`, all of size `12`, four translation classes (e.g. `\{0,1,2,4,6,8,9,10,17,20,22,25\}`); **none of their `2^{11}` lifts to `ℤ/64`
+has `h_2 = 0`** (smallest `‖h_2‖_1 = 22`). Hence **`h_2(T) ≠ 0` for every pair-free `T ⊂ μ_{64}`, all sizes** — Schur-(K1) for `λ = (2)` through `n = 64`, exhaustively.
+
+**What is and is not proved.** The first digit alone does not suffice from `n = 64` on (the shadow can vanish); the second digit (the signs `σ_{ij} = (−1)^{\text{carry}+ε_i+ε_j}`, which must balance on every residue) is needed, exactly as for (TD) ("carries ≤ pairs"). `[C]` *For every `m` and every pair-free `T ⊂ μ_{2^m}`,
+the chords and tangents of `T` cannot be matched in perpendicular pairs.* The recursion gives the induction its shape: a counterexample at level `h` is a pair `(B_0, B_1)` at level `h/2` with `G_{B_0} = qG_{B_1}`, `F_{B_0}F_{B_1} = 0` **and** balanced signs; the four shadow classes at `h = 32` are the first
+objects on which the sign condition has to do the work, and are the place to look for the mechanism.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
