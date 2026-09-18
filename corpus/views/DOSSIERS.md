@@ -1507,7 +1507,7 @@
 - **NOT** a list-decoding radius, and not the Johnson radius: it is the radius at which many bad challenges FORCE correlated agreement
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
 - kin: O.delta_star.LD — separation: the two Grand Challenges have DIFFERENT answers, exactly one rung apart (R142). delta_star here is the MCA/capacity sense; the list-decoding sense is a different, larger radius.
-- **57 live · 2 closed · 15 step(s) · 0 bridge(s) · 7 review(s) · 3 question(s)**
+- **57 live · 2 closed · 15 step(s) · 0 bridge(s) · 8 review(s) · 3 question(s)**
 
 **Live**
 
@@ -1606,6 +1606,7 @@
 | L.cghll26_stwo | FOUND | 2026-08-26 | The deployed system (p = 2^31 - 1, QM31 so log2\\|F\\| = 124, circle domain). Appendix A.5 conjectures in print that prime fields may be different, naming the ABSENCE OF NON-TRIVIAL ADDITIVE SUBSPACES as the mechanism; and p.46 prices the [CS25]+[KKH26] damage at 0.83beta-0.91beta bits per query. |
 | L.cs25_crites_stewart | FOUND | 2026-08-26 | The refutations and the entropy-form conjectures. 'Our Conjecture 3' is the conjecture the prize lives under, and Cor 1's n - f - k <= n/log2 q is a published ceiling stated in THE_PROOF's own coordinate a*. |
 | L.dg25_random_words | FOUND | 2026-08-26 | Thm 2.5's characteristic-independent error lower bound, eq. (3)'s competing closed form for the deficit, Thm 3.10's four controllers (the fourth needs n - z = o(sqrt n), so it is a NEAR-COVERING-RADIUS result), Lemma 4.3's Ingham prime-gap argument, and Conjecture 5.1 with its authors' own disclaimer. |
+| L.effective_manin_mumford_for_the_prize | NOT-FOUND | 2026-09-16 | Verified, and the generic route is dead by a very large margin. Martinez, The number of maximal torsion cosets in subvarieties of tori, arXiv:1509.05898, Theorem 1.3: for V in G_m^n of dimension d cut by polynomials of degree at most delta, deg(V^j_tors) is at most c_n delta^{n-j} with c_n = ((2n-1)(n-1)(2^{2n} + 2^{n+1} - 2))^{nd}. Log2 of the base is about 2n, so log2 c_n is about 2 n^2 d, and about 2 n^3 for a hypersurface. At the prize the ambient dimension is n = t running to h = 2^19, giving log2 c_n about 2^58, i.e. a bound near 2^(2^58) -- against a total pair-free configuration space of 3^(2^19), about 2^(2^19.66). THE BOUND EXCEEDS THE NUMBER OF CONFIGURATIONS IT WOULD BE COUNTING, by a doubly exponential margin, so it cannot constrain anything at these parameters. The negative is about the GENERIC effective bound, not about the geometry: a route that exploited the specific structure of the subvariety rather than invoking the general theorem is untouched by this. |
 | L.gg25_optimal_gaps | PARTIAL | 2026-08-26 | Line- and curve-decodability; capacity for folded RS, multiplicity, random-domain RS, random linear/LDPC/AEL -- so it defines the shape of the HOLE the prize's code sits in. Carries a correction: its s5 local-property obstruction is technical and its own s6 retracts it. |
 | L.kam26_constants | PARTIAL | 2026-08-26 | Explicit constants for the KKH route. Its rho < 1/2 restriction is ITS OWN, not KKH's -- a scope trap worth recording once. |
 | L.kkh26_failure | FOUND | 2026-08-26 | The nearest neighbour of the attack half: full construction, Lemma 1, the TZ24 input, Remark 5, Appendix A, and the s = 256 instantiation landing on n = 2^20, k = 2^19, delta* = 1/2 at gap 8192. |
@@ -1801,7 +1802,7 @@
 
 - **of** ['T', 'j'] → a ring element of Z[zeta_n]; its vanishing defines the family
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **230 live · 13 closed · 168 step(s) · 0 bridge(s) · 19 review(s) · 3 question(s)**
+- **232 live · 13 closed · 168 step(s) · 0 bridge(s) · 19 review(s) · 3 question(s)**
 
 **Live**
 
@@ -1831,8 +1832,10 @@
 | K.graph.the_matching_graph_carries_no_clique_or_colouring_invariant | The matching graph on J-subsets, edges joining sums that differ by h, is a disjoint union of complete bipartite graphs, because c to c+h is an involution. It is therefore bipartite and triangle-free with maximum clique 2 and chromatic number 2, so every clique and colouring invariant of it is constant. The Delsarte, Lovasz and Schrijver apparatus built for the conflict graph has no analogue here. | PROVED | LIVE | COMMIT |
 | K.padic.a_tie_at_the_ramified_prime_is_broken_by_parity | Uniqueness of the minimal term was banked twice as settled -- PROVED on 2026-09-08, then restated as (U) and measured on 1146 cells -- and it is false. What is true is proved in two lines: every minimising term is p^min times a unit, every unit is 1 mod p, so v equals the minimum exactly when the minimiser count is ODD. | PROVED | LIVE | NOTE |
 | K.padic.mod_2_is_the_condition_not_an_approximation | The rung-a condition IS 'e_j = 0 mod 2' in Z[zeta_{2^a}], because v(2) = 2^{a-1} is exactly the demanded valuation. Working mod 2 is not a leading-order approximation — it is the condition, and everything derived at that precision is an identity. | PROVED | LIVE | COMMIT |
+| K.padic.the_g_expansion_ceiling_is_one_sub_problem | Expanding the record over g = {1 - zeta^c} bounds its valuation exactly whenever the minimum over r is attained ONCE, and that uniqueness is the ceiling of the whole route. The minimum is unique on 100 per cent of layers at h = 4 and 99.1 per cent at h = 8, and wherever unique it IS the valuation. The entire remaining gap is one sub-problem: compute v(e_r(g)). | MEASURED | LIVE | COMMIT |
 | K.padic.the_newton_polygon_is_the_distance_profile | Expanding the record polynomial at a polygon point gives an exact triangular identity in the displacements, and since v(zeta^s - zeta^t) = 2^{v_2(s-t)}, the p-adic Newton polygon of a record IS the 2-adic distance profile of the set from that point. Because the residue field is F_2, every leading coefficient is a parity count. | PROVED | LIVE | COMMIT |
 | K.padic.the_proof_object_is_a_digit_and_an_authentication_path | Because the residue field is F_2, a record IS a binary digit string and the ball tree IS the binary tree, so the proof object is forced: a proof that e_j(T) is nonzero is a digit index D plus an authentication path showing digit D is 1. Every combine on the path is an XOR, and every step is checked locally, a node against its own inputs only. | PROVED | LIVE | NOTE |
+| K.padic.the_r_star_theorem_is_exhaustive_at_h16 | The r-star theorem returns an EXACT valuation wherever it fires, with zero violations in 143 million layers exhaustively at h = 16. It fires on 70.4 per cent of layers there, declining slowly with the conductor, and the maximum valuation it ever returns is exactly h/2 - 1. | MEASURED | LIVE | COMMIT |
 | K.padic.the_record_is_set_by_cancellation_not_domination | On the antipodal wall tower the binding half beta has term levels of dyadic multiplicity halving to a unique top, which is the descent inequality's own index r = h/4. Every level below has even multiplicity and cancels, and the residue then cancels the top term too. The record is therefore not a term level at all, so no domination argument can control it. | MEASURED | LIVE | NOTE |
 | K.padic.the_tower_is_one_recursion_of_h_bits | The whole tower is one recursion: a node is exactly h bits, the merge is a carry-free convolution in F_2[t]/(t^h), and the valuation is the lowest set bit. Every node whose depths stay under one octave is section-blind, and measurement puts that threshold at the very top -- so the entire section-dependence sits in the LAST merge. | PROVED | LIVE | NOTE |
 | K.padic.the_valuation_is_tie_free_hence_exact | In the Hasse-derivative coordinates the record's valuation is the minimum of i + h v_2(r_i), and that minimum is attained exactly once because the terms are pairwise distinct mod h. So the valuation is an exact formula, not a bound, and the safety condition becomes a statement about integer subset-sum counts: depth is the number of low-order bits on which the antipodal counts agree. | PROVED | LIVE | COMMIT |
@@ -2261,7 +2264,7 @@
 | Q.phase_word_p2_nonzero | Does every phase word with p_2 != 0 have e_3 outside p_3? With the full-like theorem this would give safety(3) with no strata. | historically: safety(3) with no stratification. Superseded as a route by the section-79 proof, but it remains the only surviving 3-adic statement and would give a second, independent proof |
 | Q.safety_j | Is safety(j) true for j >= 4 -- does every pair-free T with \\|T\\| >= j have e_j(T) != 0? | the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j |
 
-**Not read yet** — 1131 mention(s) of 'elementary symmetric function e_j(T)', 'e j', 'e_j' across 277 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1122 mention(s) of 'elementary symmetric function e_j(T)', 'e j', 'e_j' across 276 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -2531,7 +2534,7 @@
 
 - **of** ['n', 'm', 'j'] → the set of error supports on which e_j vanishes
 - definition: `FORMAL` at `bfc20210` LANDING_DIGITAL.md
-- **20 live · 4 closed · 16 step(s) · 0 bridge(s) · 1 review(s) · 8 question(s)**
+- **20 live · 4 closed · 16 step(s) · 0 bridge(s) · 2 review(s) · 8 question(s)**
 
 **Live**
 
@@ -2592,6 +2595,7 @@
 
 | id | verdict | as of | summary |
 |---|---|---|---|
+| L.effective_manin_mumford_for_the_prize | NOT-FOUND | 2026-09-16 | Verified, and the generic route is dead by a very large margin. Martinez, The number of maximal torsion cosets in subvarieties of tori, arXiv:1509.05898, Theorem 1.3: for V in G_m^n of dimension d cut by polynomials of degree at most delta, deg(V^j_tors) is at most c_n delta^{n-j} with c_n = ((2n-1)(n-1)(2^{2n} + 2^{n+1} - 2))^{nd}. Log2 of the base is about 2n, so log2 c_n is about 2 n^2 d, and about 2 n^3 for a hypersurface. At the prize the ambient dimension is n = t running to h = 2^19, giving log2 c_n about 2^58, i.e. a bound near 2^(2^58) -- against a total pair-free configuration space of 3^(2^19), about 2^(2^19.66). THE BOUND EXCEEDS THE NUMBER OF CONFIGURATIONS IT WOULD BE COUNTING, by a doubly exponential margin, so it cannot constrain anything at these parameters. The negative is about the GENERIC effective bound, not about the geometry: a route that exploited the specific structure of the subvariety rather than invoking the general theorem is untouched by this. |
 | L.li_wan_sieve | FOUND | 2026-08-17 | Its key quantity IS the campaign's Theorem A, so the sieve reproduces what is already in hand rather than extending it. |
 
 **Open questions**
@@ -2604,7 +2608,7 @@
 | Q.keystone | Bound \\|F_j\\| for ODD j -- the combinatorial residue of the safety half. Splits into exactly two missing inequalities, K1 and K2. | the safety half, domain-only and prime-free |
 | Q.keystone.K1 | How many cell-sets pass the horizon condition -- i.e. how many satisfy Ebar_j(C) = 0, equivalently N_r even for every r? | half of the Keystone |
 | Q.keystone.K2 | A lower bound on rho(C) = rank_F2 {Phi_C(x^c)} -- the rank that controls how many sign-patterns survive Block 2. | the other half of the Keystone |
-| Q.ladder_rungs | The fold ladder gives e_j(pi^t T) = 0 mod 2 at every level t. Rung 1 is 416-A and rung 2 is 418-E. What do rungs 3..k-1 give? | unknown -- and that is the point: the range was never touched, and the ladder's own round says reciprocity is what makes its range sufficient |
+| Q.ladder_rungs | The fold ladder gives e_j(pi^t T) = 0 mod 2 at every level t. Rung 1 is 416-A and rung 2 is 418-E. What do rungs 3..k-1 give? | Answered: nothing, and that is the finding. The range was already covered by one law rather than by k-3 separate ones, so the zero downstream count was correct rather than a gap. Its value now is the terminology warning it carries. |
 | Q.pinned_converse | Is the converse true — is every solution at j = 1 mod 4 cell-closed, not merely counted by the same number? | closes a quarter of the pencils outright |
 
 **Not read yet** — 6928 mention(s) of 'family F_j', 'family' across 1501 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*

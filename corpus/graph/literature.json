@@ -488,6 +488,33 @@
   "summary": "It IS the classical problem of sums of roots of unity vanishing modulo a prime (Dvornicich-Zannier). R96 reads them and finds the gap STRUCTURAL and doubly forced by the prize's own hypotheses -- so the literature names the object but does not close it.",
   "verdict": "FOUND"
  },
+ "L.effective_manin_mumford_for_the_prize": {
+  "about": [
+   "O.delta_star",
+   "O.family"
+  ],
+  "as_of": "2026-09-16",
+  "provenance": [
+   {
+    "commit": "dfcb8ec7",
+    "date": "2026-09-16",
+    "file": "notes/MANIN_MUMFORD_STEP7_REVIVAL_20260916.md"
+   },
+   {
+    "commit": "5e6d541c",
+    "date": "2026-09-16",
+    "file": "notes/MANIN_MUMFORD_STEP7_REVIVAL_20260916.md"
+   }
+  ],
+  "queries": [
+   "effective Manin-Mumford torsion cosets explicit constant",
+   "number of maximal torsion cosets subvarieties of tori",
+   "Sym^m(G_m) torsion points effective bound"
+  ],
+  "scope": "Is effective Manin-Mumford on Sym^m(G_m) strong enough to bound the certificate count at the prize's parameters? Asked because a revival of that route turned on the literature status of the effective bound, which had been recollection rather than verified.",
+  "summary": "Verified, and the generic route is dead by a very large margin. Martinez, The number of maximal torsion cosets in subvarieties of tori, arXiv:1509.05898, Theorem 1.3: for V in G_m^n of dimension d cut by polynomials of degree at most delta, deg(V^j_tors) is at most c_n delta^{n-j} with c_n = ((2n-1)(n-1)(2^{2n} + 2^{n+1} - 2))^{nd}. Log2 of the base is about 2n, so log2 c_n is about 2 n^2 d, and about 2 n^3 for a hypersurface. At the prize the ambient dimension is n = t running to h = 2^19, giving log2 c_n about 2^58, i.e. a bound near 2^(2^58) -- against a total pair-free configuration space of 3^(2^19), about 2^(2^19.66). THE BOUND EXCEEDS THE NUMBER OF CONFIGURATIONS IT WOULD BE COUNTING, by a doubly exponential margin, so it cannot constrain anything at these parameters. The negative is about the GENERIC effective bound, not about the geometry: a route that exploited the specific structure of the subvariety rather than invoking the general theorem is untouched by this.",
+  "verdict": "NOT-FOUND"
+ },
  "L.extreme_values_resonance": {
   "about": [
    "O.harith",

@@ -5005,3 +5005,68 @@ and all still unbanked.
 
 `STATE.json` → `mode: incremental`, watermark **unchanged** at `dafe5d9d`; cursor `2ab8996a`;
 **66 commits remain** in the gap. Batch 80 starts at `2ab8996a~1` and goes backwards.
+
+---
+
+## Batch 80 — 2026-09-18: the 25 commits below `2ab8996a`, walked backwards
+
+**Bound: the 25-commit ceiling**, `97997c0e` down to `bb55aafa`. Notes opened: none — the commit
+messages carried it, so every new node is `read_depth: COMMIT`. The backwards order paid twice, and
+both times against material *this corpus banked two batches ago*.
+
+**The two confrontations, which are the batch's real content.**
+
+`97a1a507` and `bb55aafa` both bear directly on `K.padic.the_antipodal_tower_is_the_deepest_known_family`
+(batch 78). Gate 4's verdict was **attest, do not mint** — both are implied by the existing claim, so
+they became provenance tuples on it and their numbers went into its `precise` field:
+
+- `97a1a507` is the *source* of the `h = 16` global maximum `30` that the tower claim already cites
+  against itself, and it independently flags that every depth number for `k ≥ 5` is a climb on a
+  family now known not to be optimal. Its conclusion **stands**.
+- `bb55aafa` measured `644` at `k = 8` and concluded the `h(k−1)/2` law does not resume there. The
+  tower gives `820` at that conductor, so **`644` is superseded as an estimate** — but the
+  *conclusion* is right, since `820 ≠ 896` either. Recorded exactly that way: superseded number,
+  surviving conclusion. That distinction is the whole reason for walking backwards.
+
+**Four nodes.**
+
+`K.padic.the_g_expansion_ceiling_is_one_sub_problem` + `Q.valuation_of_e_r_of_g` — the highest-value
+pair in the batch, and four commits compose into it. The route's ceiling is not how well `v(e_r(g))`
+can be computed but whether the minimum over `r` is attained **once**; uniqueness holds on 100 % of
+layers at `h = 4` and 99.1 % at `h = 8`, and wherever unique it *is* the valuation. So the whole gap
+is one sub-problem on an object whose factors have explicitly graded valuations. The question node
+carries **two refuted guesses** so they are not retried, with the recorded reason they fail — a level
+below `W_r` with an EVEN count does not vanish, it moves up and can land on `W_r` and cancel it —
+and the literature verdict from `40be5304`.
+
+`K.padic.the_r_star_theorem_is_exhaustive_at_h16` — zero violations in **143 489 070 layers**
+exhaustively, the strongest verification in this stretch. Its evidence field records the
+delimitation as sharply as the result: max `v` when it fires is exactly `h/2 − 1`, against `8, 30,
+50, 106` when it does not. Exact and blind to the deep stratum at once, which is why the complement
+is the place to attack.
+
+`L.effective_manin_mumford_for_the_prize` `[NOT-FOUND]` — Martinez arXiv:1509.05898 Thm 1.3 verified,
+and the generic route dies by a doubly exponential margin: `log₂ c_n ≈ 2^58` gives a bound near
+`2^(2^58)` against a configuration space of `2^(2^19.66)`. **The bound exceeds the number of things
+it would be counting.** Banked as literature because the negative is perishable and the `as_of`
+matters; the summary records that this kills the *generic* bound, not a structure-exploiting route.
+
+`Q.ladder_rungs` **closed, negatively.** Two corrections went into it: the entry was stale (rung 3
+was already proved, and 426-P/Q subsume the whole ladder), and there is no rung-by-rung structure to
+find — every rung is ONE law, which is why the question had zero downstream. It also now carries the
+**terminology collision** that cost the first pass: "rung" there is the `u`-adic digit, not
+`safety(a)`, and most of the corpus's "rung 3" hits are the other sense.
+
+**Deferred, with reasons.** CM blindness (`2f1acb69` + its same-day scope correction `5052a36a`) —
+71 hits in the neighbourhood, `C.blindness` already registered; needs a note-depth confrontation, not
+a commit-message mint. The coset descent theorem (`c5fe874a`) — adjacent to
+`K.coding.both_halves_of_the_prize_are_one_count`. The octave-map census isomorphism (`1e9fad13`, 0
+hits) and the self-conjugate palindrome form (`97997c0e`) are real and still unbanked.
+
+**`(DEPTH2)` deliberately left absent.** `35ad6d59` and `97a1a507` would have banked its sweep as a
+positive; it is refuted as of `ad2bbb1c`. Since `(DEPTH2)` is not in the corpus at all, banking
+neither side keeps the graph consistent — but a later batch that banks the sweep **must** bank the
+closure with it, and this line is the warning.
+
+`STATE.json` → `mode: incremental`, watermark **unchanged** at `dafe5d9d`; cursor `bb55aafa`;
+**41 commits remain**. Batch 81 starts at `bb55aafa~1` and goes backwards.

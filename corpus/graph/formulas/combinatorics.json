@@ -285,7 +285,7 @@
   "payoff": "A certificate in one product and one parity -- no cases, no constants, no counting -- and it is section-free by construction. Safety is translation invariant (e_j(T+t) = zeta^{jt} e_j(T)) while sigma(V+t) = sigma(V) + mt, so for ODD m the sigma condition can always be arranged by translating and the binomial condition suffices alone.",
   "provenance": [
    {
-    "anchor": "$$e_j(T)=0 \\iff \\{\\,\u03c4(A) : |A|=j\\,\\}\\ \\text{is a union of \\textbf{antipodal pairs}}.$$",
+    "anchor": "$$e_j(T)=0 \\iff \\{\\,τ(A) : |A|=j\\,\\}\\ \\text{is a union of \\textbf{antipodal pairs}}.$$",
     "commit": "a9dd6a32",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"

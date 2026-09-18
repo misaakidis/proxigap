@@ -717,12 +717,22 @@
   ],
   "object": "O.wall_pair",
   "payoff": "Replaces the greedy climbs as the working lower bound on maximal depth, and gives a single explicit family, closed-form in the conductor, on which every depth question can be posed and computed rather than searched. Any conjectured uniform depth bound must clear this family first.",
-  "precise": "The family is V_h = [0,h) minus {0, h/2} with flip set F_h = {h/8, 3h/8} union {v odd : h/2 <= v < h}, at the middle layer j = h/2 - 1. Its records are 8, 24, 64, 384, 820, 1652, 3316, 6644 at h = 8 to 2048. It is NOT the global maximum: the exhaustive global maximum at h = 16 is 30 on a non-wall set against the tower's 24, and section 106(d)'s own sample reaches 406 against the tower's 384 at h = 128.",
+  "precise": "The family is V_h = [0,h) minus {0, h/2} with flip set F_h = {h/8, 3h/8} union {v odd : h/2 <= v < h}, at the middle layer j = h/2 - 1. Its records are 8, 24, 64, 384, 820, 1652, 3316, 6644 at h = 8 to 2048. It is NOT the global maximum: commit 97a1a507's exhaustive scan at h = 16, all 14348906 fold-injective T containing 0 and every layer, gives a global maximum of 30 = 1.875h on the NON-wall fold Z/16 minus {4,9,11,12,13,15}, against the tower's 24; and section 106(d)'s own sample reaches 406 against the tower's 384 at h = 128. Attested against two earlier commits whose numbers this supersedes as ESTIMATES: 97a1a507 already flagged that every depth number reported for k >= 5 is a climb on a family now known not to be optimal, and bb55aafa measured 644 at k = 8 where this family gives 820. Both of their CONCLUSIONS stand -- the wall climbs are lower bounds, and the h(k-1)/2 law does not resume at k = 8, since 820 is not 896.",
   "provenance": [
    {
     "commit": "3ea32635",
     "date": "2026-09-18",
     "file": "notes/THE_TOWER_AND_THE_SATURATING_DESCENT_20260918.md"
+   },
+   {
+    "commit": "97a1a507",
+    "date": "2026-09-16",
+    "file": "notes/THE_ONE_OPEN_PROBLEM_20260916.md"
+   },
+   {
+    "commit": "bb55aafa",
+    "date": "2026-09-16",
+    "file": "notes/THE_ONE_OPEN_PROBLEM_20260916.md"
    }
   ],
   "read_depth": "NOTE",
@@ -916,6 +926,50 @@
   "status": "PROVED",
   "verified_how": "The identity is exact; the shallow valuation law is proved with 0 failures on 40 000 pairs, and the deep-regime law holds unless there is a tie. The mod-4 criterion is stated with no cyclotomic arithmetic at all, purely in the group algebra over F_2."
  },
+ "K.padic.the_g_expansion_ceiling_is_one_sub_problem": {
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "evidence": [
+   {
+    "harness": "the harness of commit 3cd10577, with the second-digit law in fe0ad787 and the two refuted guesses in be5a308d",
+    "null": "that the route's reach is limited by how well v(e_r(g)) can be computed, rather than by the uniqueness of the minimum",
+    "scale": "exhaustive at h = 4 and h = 8; the equality claim asserted on 136 of 136 and 28176 of 28176 layers; the second-digit law has no exceptions in all 26004 pairs (T,r) with T all-odd and fold-injective at h = 4, 8, 16",
+    "verdict": "uniqueness holds on 100.0 per cent of layers at h = 4 and 99.1 per cent at h = 8, and wherever unique it IS the valuation. The null is FALSE: the ceiling is the uniqueness, not the computation, and it sits at about 99 per cent against the r-star theorem's 77 per cent.",
+    "what": "whether the minimum over r in the g-expansion is attained once, and whether uniqueness implies equality"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Names the single remaining sub-problem of a route that otherwise reaches 99 per cent, and says why it is the right object to attack: g's factors carry explicitly graded valuations where the record's do not. It also prices the route against its rival, since the r-star theorem captures only about 77 per cent of layers.",
+  "precise": "The expansion is e_j(T) = sum_r (-1)^r C(t-r, j-r) e_r(g). An upper bound needs min over r of h.v_2(C(t-r,j-r)) + v(e_r(g)) to be attained once; the ultrametric then makes it an equality. The sub-problem is far more structured than the record itself: g's factors have explicitly graded valuations v(1 - zeta^c) = 2^{v_2(c)}. Its second digit is already derived rather than fitted: for c odd, 1 - zeta^c = pi.u_c with u_c a CYCLOTOMIC UNIT, so on the all-odd stratum e_r(g) = pi^r e_r(u) exactly, and v(e_r(g)) = r when C(o,r) is odd, r+1 when C(o,r) is even and C(o-1,r-1).M is odd with M the count congruent to 3 mod 4, and at least r+2 otherwise.",
+  "provenance": [
+   {
+    "commit": "3cd10577",
+    "date": "2026-09-16",
+    "file": "notes/LITERATURE_AND_GEXPANSION_20260916.md"
+   },
+   {
+    "commit": "fe0ad787",
+    "date": "2026-09-16",
+    "file": "notes/LITERATURE_AND_GEXPANSION_20260916.md"
+   },
+   {
+    "commit": "be5a308d",
+    "date": "2026-09-16",
+    "file": "notes/LITERATURE_AND_GEXPANSION_20260916.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "Expanding the record over g = {1 - zeta^c} bounds its valuation exactly whenever the minimum over r is attained ONCE, and that uniqueness is the ceiling of the whole route. The minimum is unique on 100 per cent of layers at h = 4 and 99.1 per cent at h = 8, and wherever unique it IS the valuation. The entire remaining gap is one sub-problem: compute v(e_r(g)).",
+  "states": "M.cascade_ceiling",
+  "status": "MEASURED",
+  "verified_how": "Exhaustive measurement at h = 4 and h = 8 with the uniqueness-implies-equality claim asserted in the harness on every layer; the second-digit law derived from the cyclotomic units and checked without exception on 26004 pairs. Two natural guesses for the general case are recorded REFUTED in the same note, so they are not retried: that v(e_r(g)) depends only on the level profile is false at h = 8, and the greedy-knapsack formula W_r is not even an upper bound, exceeded in 11 and 6 per cent of cases."
+ },
  "K.padic.the_ground_component_law_broke_where_its_own_rule_predicted": {
   "concepts": [
    "C.carry_automaton",
@@ -1042,6 +1096,40 @@
   "states": "M.ramification_filtration_jumps_at_octaves",
   "status": "PROVED",
   "verified_how": "The harness prints the transcript and checks every line, including the leaf laws, the even-count cancellation at depth 31 and the surviving digit at depth 32. Worked example: h = 32, wall d = 16, layer j = 11, five flips, claim \"digit 32 is 1\" -- six leaves at depth 31 with leading digits all 1 and an EVEN count, so depth 31 cancels and the surviving digit is the XOR of the leaf bits. Harness experiments/ns1003cu_merkle_proof.py (39 s)."
+ },
+ "K.padic.the_r_star_theorem_is_exhaustive_at_h16": {
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "evidence": [
+   {
+    "harness": "the harness of commit 21f5184e",
+    "null": "that the theorem has exceptions, or that its reach extends into the deep stratum where the open problem lives",
+    "scale": "exhaustive at h = 8 and h = 16, the latter 143489070 layers; sampled at h = 32 and 64",
+    "verdict": "0 violations everywhere. Fires 76.7, 70.4, 61.9, 57.3 per cent. Max v when firing is exactly h/2 - 1 at every conductor, against max v when not firing of 8, 30, 50, 106 -- so the exceptions null is FALSE and the reach null is also FALSE, but in the unhelpful direction: the theorem is exact and blind to the deep stratum at once.",
+    "what": "whether the r-star theorem ever returns a wrong valuation, how often it fires, and how deep it reaches"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "The strongest exhaustive verification in this part of the campaign, and it delimits its own reach sharply: an exact valuation on about three quarters of layers, capped at h/2 - 1, with every deep record outside it. That cap is what makes the complement, not the theorem, the place to attack, and it is why the g-expansion route's higher ceiling matters.",
+  "precise": "Scan: exhaustive at h = 8 (10206 layers) and h = 16 (143489070 layers), sampled at h = 32 (63795) and h = 64 (25932). Fire rates 76.7, 70.4, 61.9, 57.3 per cent; violations 0 at every conductor. The maximum valuation returned when it fires is 3, 7, 15, 31 -- exactly h/2 - 1 -- while the maximum when it does NOT fire is 8, 30, 50, 106. So the theorem is confined to the shallow half by construction, and everything deep sits in its complement.",
+  "provenance": [
+   {
+    "commit": "21f5184e",
+    "date": "2026-09-16",
+    "file": "notes/LITERATURE_AND_GEXPANSION_20260916.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "statement": "The r-star theorem returns an EXACT valuation wherever it fires, with zero violations in 143 million layers exhaustively at h = 16. It fires on 70.4 per cent of layers there, declining slowly with the conductor, and the maximum valuation it ever returns is exactly h/2 - 1.",
+  "states": "M.cascade_ceiling",
+  "status": "MEASURED",
+  "verified_how": "Exhaustive at h = 8 and h = 16 with zero violations in 143489070 layers; sampled above. The fire rate and the exact cap h/2 - 1 are read off the same run, and the complement's maxima are reported alongside so the delimitation is visible rather than inferred."
  },
  "K.padic.the_record_is_set_by_cancellation_not_domination": {
   "domains": [

@@ -16,7 +16,7 @@
     "file": "THE_OCTAVE_CHAIN.md"
    },
    {
-    "anchor": "`(K1^{++})` \u2014 depth `\u2264 2`, `v(e_j(T)) \u2208 [2h,\\ 5h/2-6]` \u2014 which with \u00a758's `5h/2 - 6 < 3h` gives",
+    "anchor": "`(K1^{++})` — depth `≤ 2`, `v(e_j(T)) ∈ [2h,\\ 5h/2-6]` — which with §58's `5h/2 - 6 < 3h` gives",
     "commit": "4daa93e7",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -103,7 +103,7 @@
   "payoff": "(K1) proved outright on a whole corner stratum, every section, every conductor -- and it makes T1-prime, which was conditional on exactly this ground law, UNCONDITIONAL. With section 114's separate closure of a = 2, the residual open corner becomes a at least 3 AND b at least 3, which at the prize's conductor 256 is thirteen cells: a finite list.",
   "provenance": [
    {
-    "anchor": "### T2 \u2014 THE CORNER STRATUM `b = 2` CLOSES `[P]`+`[T]` (new, 2026-09-11)",
+    "anchor": "### T2 — THE CORNER STRATUM `b = 2` CLOSES `[P]`+`[T]` (new, 2026-09-11)",
     "commit": "40040b02",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -320,7 +320,7 @@
   "kind": "INEQUALITY",
   "provenance": [
    {
-    "anchor": "give `106`, while deep sections reach `144`. So `[X]` **\"bounded flip weight suffices\" is false** \u2014",
+    "anchor": "give `106`, while deep sections reach `144`. So `[X]` **\"bounded flip weight suffices\" is false** —",
     "commit": "3e349af6",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -702,7 +702,7 @@
   "payoff": "The octave h in this recursion IS v(2). Every \"h\" the campaign has tracked -- the octave gap, the protected zone, the 2h and 3h thresholds of the digit ladder -- is this one v(2) appearing in this one identity. No constant is left unexplained.",
   "provenance": [
    {
-    "anchor": "The octave `h` in (C) **is** `v(2)`. Every \"`h`\" that this campaign has been tracking \u2014 the octave",
+    "anchor": "The octave `h` in (C) **is** `v(2)`. Every \"`h`\" that this campaign has been tracking — the octave",
     "commit": "7f8c0684",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -736,7 +736,7 @@
     "kind": "specializes",
     "provenance": [
      {
-      "anchor": "`c'\u2208[0,h/2)\\setminus\\{0,d/2\\}`, and `\u03b6^{2c'} = \u03b6_h^{c'}`: that is **exactly the same wall pair one",
+      "anchor": "`c'∈[0,h/2)\\setminus\\{0,d/2\\}`, and `ζ^{2c'} = ζ_h^{c'}`: that is **exactly the same wall pair one",
       "commit": "bab08d86",
       "date": "2026-09-11",
       "file": "THE_OCTAVE_CHAIN.md"
@@ -756,7 +756,7 @@
   "payoff": "The wall pair CONTAINS ITSELF one conductor down -- the inductive mechanism the run was looking for -- and it is the butterfly split specialised to this family, so it costs nothing new.",
   "provenance": [
    {
-    "anchor": "`c'\u2208[0,h/2)\\setminus\\{0,d/2\\}`, and `\u03b6^{2c'} = \u03b6_h^{c'}`: that is **exactly the same wall pair one",
+    "anchor": "`c'∈[0,h/2)\\setminus\\{0,d/2\\}`, and `ζ^{2c'} = ζ_h^{c'}`: that is **exactly the same wall pair one",
     "commit": "bab08d86",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -972,7 +972,7 @@
   "payoff": "DERIVES the campaign's certificates instead of guessing them: level 0 is octave rigidity, level 1 is exactly S1' (and gives max_F v = h + i* with i* a greedy F_2 distance), level 2 is the quadratic form. It names in one table why the ladder stops where it does and why the census reappears at level 2.",
   "provenance": [
    {
-    "anchor": "`e_j(T)` mod `2^{r+1}` is a polynomial of **degree `\\le r`** in the flip indicator `f\u2208\\mathbb F_2^V`:",
+    "anchor": "`e_j(T)` mod `2^{r+1}` is a polynomial of **degree `\\le r`** in the flip indicator `f∈\\mathbb F_2^V`:",
     "commit": "7f8c0684",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -1328,7 +1328,7 @@
   "payoff": "Turns a MEASURED law into a three-line proof: v(phi_t) = h - 2^{v_2(t)} was the half-circle ruler and is now derived from one functional equation, which also gives every phi_t digit by digit and so opens the corner to a digit-level attack. It is the ground law that T2 needed.",
   "provenance": [
    {
-    "anchor": "**That is L2\u2032, proved in three lines** \u2014 it had been a measured law.",
+    "anchor": "**That is L2′, proved in three lines** — it had been a measured law.",
     "commit": "40040b02",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -1566,7 +1566,7 @@
   "payoff": "Three quarters of every wall's layers carry an explicit finite valuation with the uniform ceiling 2^a at most h/2, hence are nonzero -- one formula, three residues mod 4, no subcases. It leaves exactly one open row: corner triples with j = 3 mod 4 and j at least 7, which is 9 175 038 of 1 099 507 433 475 interior pairs at h = 2^20 (0.000834 percent) and is EMPTY at h = 8, where the wall-pair problem is closed outright. safety(3) is NOT an instance of anything proved here -- 3 = 3 mod 4 puts it in the open row, and it was closed separately by the endgame kill.",
   "provenance": [
    {
-    "anchor": "| **the `mod 4` law** (NS1003 \u00a7126): for every `h = 2^k \u2265 4`, every wall `V_d`, every section `T` and every layer `j`, with `a = v_2d` \u2014 `v(e_j(T)) = 0` (`j` even, Lucas), `= 2^a` (`j \u2261 1 \\bmod 4`), `> 2^a` (`j \u2261 3 \\bmod 4`).",
+    "anchor": "| **the `mod 4` law** (NS1003 §126): for every `h = 2^k ≥ 4`, every wall `V_d`, every section `T` and every layer `j`, with `a = v_2d` — `v(e_j(T)) = 0` (`j` even, Lucas), `= 2^a` (`j ≡ 1 \\bmod 4`), `> 2^a` (`j ≡ 3 \\bmod 4`).",
     "commit": "88a3b01d",
     "date": "2026-09-11",
     "file": "THE_GENERAL_CHAIN.md"
@@ -1609,7 +1609,7 @@
   "payoff": "Explains where the antipodal wall's difficulty is NOT. The antipodal wall's merged even part is exactly a one-point object (class set [0,h/2) minus {h/4}), so all of its coefficients are units and carry no depth at all -- the depth sits entirely in the leave-one-out factors, and removing one more class from a one-point object gives a wall pair again with separation exactly c. The tower alternates wall pair, one-point, wall pair.",
   "provenance": [
    {
-    "anchor": "**The one-point family is completely free** \u2014 every coefficient is a unit, so it can never vanish,",
+    "anchor": "**The one-point family is completely free** — every coefficient is a unit, so it can never vanish,",
     "commit": "3939e0ff",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -1684,7 +1684,7 @@
   "payoff": "Names the precise reason the census kept coming back: level 2 of the ladder is a genuine quadratic form over F_2, not an affine condition, so the level-1 certificate cannot be iterated. It also makes the ladder's grading the divided-power one, which is why the Witt carry appears.",
   "provenance": [
    {
-    "anchor": "**(P) The product form.** Flipping class `c` multiplies `P` by `(1-\u03b6^cX)/(1+\u03b6^cX) = 1 - 2w_c` with",
+    "anchor": "**(P) The product form.** Flipping class `c` multiplies `P` by `(1-ζ^cX)/(1+ζ^cX) = 1 - 2w_c` with",
     "commit": "1c65ca31",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -1768,7 +1768,7 @@
   "payoff": "The corner middle layer has NO 2-adics in it at all -- it is a cancellation among squared absolute values, no digits and no census -- and the reduction e_j(T) = 0 iff A_{j-1} = 0 is exact. It also gives the honest reason (K1) is not a soft consequence of averaging: every even-index term is strictly positive by Lucas so the halves balance and some odd layer is non-zero, but the alternating sum vanishing does not forbid ONE individual nu_j from vanishing.",
   "provenance": [
    {
-    "anchor": "$$\\boxed{\\;\u03bd_j \\;=\\; 2\\bigl(\u03bd_0-\u03bd_1+\u03bd_2-\\cdots+\u03bd_{j-1}\\bigr)\\;}$$",
+    "anchor": "$$\\boxed{\\;ν_j \\;=\\; 2\\bigl(ν_0-ν_1+ν_2-\\cdots+ν_{j-1}\\bigr)\\;}$$",
     "commit": "f9ae5d64",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -1948,7 +1948,7 @@
   "payoff": "S1 + S2 + S1' certify EVERY (fold, layer) cell in every scan -- h = 8 exhaustive, samples at 16, 32, 64 -- except the middle layer of the wall pairs with 16 dividing d. That is one family, one layer, per conductor, and it is exactly the locus NS1003 section 114 reached by a completely different route (\"at the middle layer the first rung is solvable if and only if 16 | d\"): two derivations with nothing in common landing on the same set.",
   "provenance": [
    {
-    "anchor": "$$\\textbf{S1}'\\qquad C_j \u2209 \\operatorname{im}\u03a8_j \\;\\Longrightarrow\\; e_j(T) \u2260 0 \\ \\text{ for every section.}$$",
+    "anchor": "$$\\textbf{S1}'\\qquad C_j ∉ \\operatorname{im}Ψ_j \\;\\Longrightarrow\\; e_j(T) ≠ 0 \\ \\text{ for every section.}$$",
     "commit": "85931021",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -1986,7 +1986,7 @@
     "kind": "kin",
     "provenance": [
      {
-      "anchor": "$$v(L(F)) = w \\iff |F \u2229 V_w| \\ \\text{is ODD}.$$",
+      "anchor": "$$v(L(F)) = w \\iff |F ∩ V_w| \\ \\text{is ODD}.$$",
       "commit": "a0add29b",
       "date": "2026-09-11",
       "file": "THE_OCTAVE_CHAIN.md"
@@ -2006,7 +2006,7 @@
   "payoff": "Certifies HALF the sections at the residue by one parity, with no linear algebra: if |F cap V_w| is odd and h + w is under the ground then v(e_j(T)) = h + w = 3h/2 - 2. And it reduces the rest to ONE valuation coincidence, h + v(L(F)) = v(e_j(V)) -- off that tie the minimum decides. The number of digits that can matter is at most v(e_j(V)) - h - w, finite and explicit (18 at h = 32).",
   "provenance": [
    {
-    "anchor": "$$v(L(F)) = w \\iff |F \u2229 V_w| \\ \\text{is ODD}.$$",
+    "anchor": "$$v(L(F)) = w \\iff |F ∩ V_w| \\ \\text{is ODD}.$$",
     "commit": "a0add29b",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -2101,7 +2101,7 @@
   "payoff": "The induction the problem actually admits -- each step SQUARES and HALVES THE CONDUCTOR, which is the Frobenius, which is the octave -- and it recovers NS1002 section 28's theorem in one line at the bottom of the tower. T1's tree distance, \"squaring doubles the depth\", the ramification breaks at 2^j - 1 and this tower are four faces of one fact.",
   "provenance": [
    {
-    "anchor": "Iterating, `e_j(T)^{2^r} \u2261 e_j(\u03b6^{2^rV}) \\pmod 2` for every `r`, **each level one conductor lower**.",
+    "anchor": "Iterating, `e_j(T)^{2^r} ≡ e_j(ζ^{2^rV}) \\pmod 2` for every `r`, **each level one conductor lower**.",
     "commit": "1cfc14b9",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -2257,7 +2257,7 @@
   "payoff": "Closes the whole corner column d = h/2 with j = 1 mod 4 -- THE FIRST CORNER CLOSURE IN THE CAMPAIGN FROM A PARAMETRIC STATEMENT RATHER THAN A SCAN. It matters because both existing routes stop short of exactly that column: section 120(c)(ii) assumes h does not divide d(j+1) by hypothesis, and section 125(d)'s isosceles law needs a point of Lambda_b minus {0} outside the wall, which at b = 1, d = h/2 is empty.",
   "provenance": [
    {
-    "anchor": "**(e) The `b = 1` corner column, closed `[P]`+`[T]` \u2014 new.**",
+    "anchor": "**(e) The `b = 1` corner column, closed `[P]`+`[T]` — new.**",
     "commit": "88a3b01d",
     "date": "2026-09-11",
     "file": "notes/PRIZE_PROOF_NS1003_20260907.md"

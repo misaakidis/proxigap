@@ -345,7 +345,7 @@
     "kind": "implies",
     "provenance": [
      {
-      "anchor": "\u00a73 is the\n   coding-theoretic symptom; this is the arithmetic cause.",
+      "anchor": "§3 is the\n   coding-theoretic symptom; this is the arithmetic cause.",
       "commit": "bfc20210",
       "date": "2026-08-20",
       "file": "LANDING_DIGITAL.md"
@@ -580,7 +580,7 @@
   "payoff": "Retires four pieces of machinery as DERIVED corollaries rather than deleting them -- the octave gap, T1's hand-built proof with its octave-gap lemma, section 96's measured wall function, and S1' as a guessed certificate -- and removes a case from the bookkeeping, since the cap and the vanishing of the ground turn out to be the same condition. Half of (K1) then falls to Lucas in one line: every EVEN layer is free, for every section.",
   "provenance": [
    {
-    "anchor": "The octave `h` in (C) **is** `v(2)`. Every \"`h`\" that this campaign has been tracking \u2014 the octave",
+    "anchor": "The octave `h` in (C) **is** `v(2)`. Every \"`h`\" that this campaign has been tracking — the octave",
     "commit": "7f8c0684",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -1041,7 +1041,7 @@
   "payoff": "Converts the residue from a parametric obligation into an enumerable one at the conductor the prize names, and makes T1-prime unconditional by supplying the ground law it assumed. The half-circle functional equation that closes b = 2 also gives every coefficient digit by digit, so the remaining thirteen cells are open to a digit-level attack rather than a search.",
   "provenance": [
    {
-    "anchor": "> **The residual open corner is exactly `a \u2265 3` **and** `b \u2265 3` (with `a+b > k`).**",
+    "anchor": "> **The residual open corner is exactly `a ≥ 3` **and** `b ≥ 3` (with `a+b > k`).**",
     "commit": "99035831",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -1159,7 +1159,7 @@
     "file": "THE_OCTAVE_CHAIN.md"
    },
    {
-    "anchor": "**What is therefore proved \u2014 the wall-pair theorem.** `e_j(T)\\ne 0` with `v(e_j(T))` known exactly,",
+    "anchor": "**What is therefore proved — the wall-pair theorem.** `e_j(T)\\ne 0` with `v(e_j(T))` known exactly,",
     "commit": "618aff92",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -1192,7 +1192,7 @@
   "payoff": "Reduces the wall-pair problem to an accounting with one open cell type, and closes the first corner column ever closed from a parametric statement rather than a scan. It also corrects an expectation: safety(3) sits in the OPEN row, since 3 is 3 mod 4, so it is not a consequence of anything proved here and was closed separately by the endgame kill. And the open row has no ceiling -- Theorem 41 gives only a strict lower bound there, which is the same second-digit wall as sections 74, 77(g) and 80.",
   "provenance": [
    {
-    "anchor": "**What is open.** `(K1)` at corner triples with `j \u2261 3 \\pmod 4` and `j \u2265 7`",
+    "anchor": "**What is open.** `(K1)` at corner triples with `j ≡ 3 \\pmod 4` and `j ≥ 7`",
     "commit": "88a3b01d",
     "date": "2026-09-11",
     "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
@@ -1280,7 +1280,7 @@
   "payoff": "Two independent confirmations of where the problem actually lives, so the residue is not an artefact of one certificate's blind spot. And 16 = 2^4 is the wall's depth a at least 4 -- \"four folds above an odd horizon\" -- which is the prize family's own reading, so the residue is the instance and not a corner case beside it.",
   "provenance": [
    {
-    "anchor": "$$\\textbf{S1}'\\qquad C_j \u2209 \\operatorname{im}\u03a8_j \\;\\Longrightarrow\\; e_j(T) \u2260 0 \\ \\text{ for every section.}$$",
+    "anchor": "$$\\textbf{S1}'\\qquad C_j ∉ \\operatorname{im}Ψ_j \\;\\Longrightarrow\\; e_j(T) ≠ 0 \\ \\text{ for every section.}$$",
     "commit": "85931021",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -1405,7 +1405,7 @@
     "file": "THE_OCTAVE_CHAIN.md"
    },
    {
-    "anchor": "give `106`, while deep sections reach `144`. So `[X]` **\"bounded flip weight suffices\" is false** \u2014",
+    "anchor": "give `106`, while deep sections reach `144`. So `[X]` **\"bounded flip weight suffices\" is false** —",
     "commit": "3e349af6",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
@@ -1436,7 +1436,7 @@
   "payoff": "The concrete answer to whether indexing what is already known pays: it produced a result, not just a retrieval. Theorem 41's three hypotheses are the wall-pair shape VERBATIM -- size u/2 - 2 = h - 2 = |T|, h - 2 even, non-lift -- so the match was exact and had simply never been seen, which is the duplication failure running the other way round.",
   "provenance": [
    {
-    "anchor": "2026-08-30) \u2014 surfaced by the corpus sweep, cited by no lane before. Its content is the parity",
+    "anchor": "2026-08-30) — surfaced by the corpus sweep, cited by no lane before. Its content is the parity",
     "commit": "88a3b01d",
     "date": "2026-09-11",
     "file": "notes/HANDOFF_NS1003_20260907.md"

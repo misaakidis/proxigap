@@ -31,6 +31,7 @@
 | L.dg25_random_words | O.delta_star, C.prime_selection, M.lit.dg25_deficit | What is the second refutation of the capacity conjecture, and how far does its mechanism reach? | FOUND | 2026-08-26 |
 | L.dougherty_bliss_elizalde_necklaces | O.e_j, C.vanishing_sums, C.lucas | Is there a closed form or a 2-adically graded recursion for the subset-sum counts N_j(u)? | FOUND | 2026-09-08 |
 | L.dvornicich_zannier | C.vanishing_sums, O.TIV, O.K_kernel | Is the ternary criterion a known problem? | FOUND | 2026-08-16 |
+| L.effective_manin_mumford_for_the_prize | O.delta_star, O.family | Is effective Manin-Mumford on Sym^m(G_m) strong enough to bound the certificate count at the prize's parameters? Asked because a revival of that route turned on the literature status of the effective bound, which had been recollection rather than verified. | NOT-FOUND | 2026-09-16 |
 | L.extreme_values_resonance | O.harith, C.almost_periodic | Do extreme-value / resonance methods reach the wall? | NOT-FOUND | 2026-08-03 |
 | L.fast_decoding_smooth | O.domain, M.lit.smooth_is_fft_friendly | What does 'smooth' mean in the decoding literature, and what does char 2 buy? | FOUND | 2026-08-26 |
 | L.folded_rs_ring | C.fold, C.list_decoding | Do folded RS codes already solve the two Grand Challenges? | FOUND | 2026-08-26 |
