@@ -1,7 +1,7 @@
 # Briefing for a new agent — 2026-09-18 (supersedes nothing; read after `BRIEFING_FOR_A_NEW_AGENT_20260917.md`)
 
 *An orientation document for one session's work (2026-09-18). Status tags as in `AGENTS.md`. Everything
-is in two notes and two harnesses; nothing was committed by this session and `corpus/` was not touched.
+is in two notes and two harnesses (commits `bb96b091`, `dc630559`, `fe154db6`, `05b2aaee`); `corpus/` was not touched.
 **The prize is not proved. `(K1)` is not proved.***
 
 - `notes/THE_SECTION_FREE_FRAME_20260918.md` + `experiments/ns1006a_section_free_frame.py` (`PASS A1–A4`) — the general-line problem.
