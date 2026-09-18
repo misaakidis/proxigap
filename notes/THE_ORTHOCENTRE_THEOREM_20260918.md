@@ -294,6 +294,31 @@ moment of the measure `Σc_τδ_τ`, piercing is a `t`-atom quadrature agreeing 
 Other volumes: the concurrency determinant (`≤ 12` terms: small norm, few aliases, §6½); the Hurwitz determinant `∏(x_a+x_b)` (the Vandermonde of `T` against `−T`); `p^{a−1}` at the split prime (the Elias term); covolume `p` of the ideal lattice.
 `[C]` (TD) read this way is a **stability** statement for the Hadamard extremum: large `Σ_jv(e_j(T))` should force `T` close to a coset.
 
+## 6⅞. The stability attempt on (TD): what it gave `[T]` / `[X]` / `[D]`
+
+All pair-free `T ∋ 0` in `ℤ/32`, `t = 3…6` (`122 000` sets; ring arithmetic `experiments/ns1006i_td_lib.py`, scratch drivers). `0` violations of (TD).
+- `[T]` **Equality `D = Ω` occurs only at `t = 4`** (`1 112` of `3 640`; and always at `t = 2`): min slack `Ω` at `t = 3` (all records units), `12` at `t = 5`, `8` at `t = 6`. Equality lives on the rows `1,0,…,0,1` of the Sierpiński
+  triangle, where every interior record is a non-unit — the pair-free relatives of the Hadamard extremum (e.g. the progression `\{0,4,8,12\}`: `D = Ω = 32`, records `12, 8, 12`).
+- `[D]` Since `∏(x_a+x_b) = \det H` (Hurwitz) with diagonal `e_1…e_{t−1}`, **(TD) is the Hadamard–Fischer inequality `|\det H|_2 ≤ ∏|H_{jj}|_2` at the place `2`**; by the product formula it is equivalent to
+  "the odd norm mass of `∏e_j` is at least the archimedean excess `Σ_g\log_2(∏|H^g_{jj}|/|\det H^g|)`" — the inequality that holds for positive-definite matrices holds here at the prime `2`, and mostly (not always, §6) at infinity.
+- `[X]` **Ultrametric Hadamard on the Gram matrix fails.** `|V|^2 = \det(p_{k−i})` (Toeplitz in the power sums; `p_k = 0` for a coset — Hadamard's equality case), so `2Ω ≥ \mathrm{tropdet}(v(p_{k−i}))`; but `\mathrm{tropdet} < 2D` for **every** set
+  with `t ≥ 4` (e.g. `\{0,1,2,3\}`: `12 < 16`). Power sums lose the depth through Newton's denominators; this joins the refuted "tropical dominance of the Hurwitz diagonal".
+No proof of (TD) came out of this; the usable outputs are the equality pattern and the Hadamard–Fischer reading.
+
+## 6¹⁵⁄₁₆. The fold on the primes above `p`: accidents are never fibre-symmetric `[P]` / `[T]`
+
+`𝔭_g` and `𝔭_{g+n/2}` (`ω` and `−ω`) are the two sheets over one prime `𝔓` of `ℚ(ζ_{n/2})`; they are the farthest pair on the circle, the nearest in the tree, and the first to collide under the fold. Split `α = A(y) + xB(y)`, `y = x^2`.
+
+> **Lemma F.** (i) `α` vanishes at both antipodal primes iff `𝔓 \mid A` and `𝔓 \mid B` — two accidents one level down, with the terms of `α` shared between them. (ii) `α` vanishes at `𝔭_g` alone iff `𝔓 \mid A^2 − yB^2` with `B ≢ 0`, and then
+> `ω^g ≡ −A/B`: **the root is predicted from the level below** (the "dangerous point" of the total-depth note, now at the split prime). Iterating, vanishing on the whole fibre of `2^k` primes over a prime of `ℚ(ζ_{n/2^k})` splits `α` into `2^k`
+> components that all vanish there; so for `p > K^{\,n/2^{k+1}}` (`K = ‖α‖_1`) **no accident is symmetric under the `k`-fold deck group**.
+
+`[T]` `experiments/ns1006j_fold_accidents.py`, `n = 32`, `p = 3041, 17729, 30113, 32257, 156353`: all `2 240` accidental triples occur at **one** sheet, none at both; every one has both even and odd terms (`4`, `6` or `8` of `12`), i.e. is of type (ii).
+
+`[D]` What this is and is not. It is the norm taken one fold at a time, and it turns "accident" into "a point predicted by the level below lands on the grid" at every level. At the prize (`p ≈ 2^{256}`) the bound bites only below conductor
+`≈ 512/\log_2K`, which is why `(K2)` is a lattice computation *at the folded conductor* (handoff §1½). It does not bound the number of type-(ii) accidents: each is a single congruence `A^2 ≡ yB^2`, as cheap as before. So the fold gives
+the **shape** of accidents at split primes (single-sheet, predicted, never fibre-symmetric) — not yet their count.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,

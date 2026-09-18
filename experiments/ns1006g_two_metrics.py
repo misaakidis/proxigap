@@ -51,4 +51,5 @@ def run(n):
         vP = val(n, el(n, [(1, a), (1, b), (-1, c), (-1, d)])) - val(n, el(n, [(1, a + b), (-1, c + d)]))
         if vP != 0: assert any((q[1] - q[0]) % n == h for q in (ch[i] for i in s)), "U4"
     print(f"PASS U4     n={n}: every triple point off the unit shell contains a diameter")
-for n in (8, 16, 32): run(n)
+if __name__ == "__main__":
+    for n in (8, 16, 32): run(n)
