@@ -1,6 +1,6 @@
 """NS1003 -- DERIVING THE TOWER LAW -- AND (D) IS FALSE.
 
-Runtime approximately 110 s.  Stdlib only.  Exact integer arithmetic, no floats.
+Runtime approximately 150 s.  Stdlib only.  Exact integer arithmetic, no floats.
 
 Asked: can the law v = min(h(k-1)/2, 13h/4 - 12) be derived?  Yes, for the residual branch, and
 every term in it has a name.  The derivation goes through the crystalline parity split, and on the
@@ -464,6 +464,109 @@ for hh in (32, 64, 128):
 check("V8e", all(b == 0 for b in gen),
       "no violation of (D') in 120 random sections -- it is a plausible REPLACEMENT for (D),")
 print("                                       offered as a conjecture, not proved")
+print()
+print("  [X] BUT THE READING OF 3h/4 ABOVE IS OVER-CLAIMED, AND V10 CORRECTS IT.  The sentence")
+print("  \"the record uses the runner-up\" suggests the runner-up TERM carries the record.  It does")
+print("  not: at h = 256 that term sits at level 282 in the lower field with multiplicity 2, and it")
+print("  CANCELS (V10).  The identity v = 2 v_low(a_{j'}) + 3h/4 is exact at four conductors, but it")
+print("  pairs a_{j'} (the r = h/4 index) with b's runner-up VALUE -- which is not a term of the sum")
+print("  at all.  (D') stands as a measured inequality; its mechanism is V10's cascade, not a term.")
+print()
+
+
+# ---------------------------------------------------------------------------
+print("=" * 78)
+print("V9  THE RAMIFICATION SPLIT -- ONE HALF CARRIES EVERYTHING, AND BOTH HAVE CLOSED FORMS")
+print("=" * 78)
+print("  (RS), proved in DESCENT_INEQUALITY_CONJUGATION_20260912 section 3(ii): write")
+print("  Z[z_2h] = Z[z_h] + z.Z[z_h] and e_j = beta + z.alpha.  Because v_h(alpha) and v_h(beta)")
+print("  have OPPOSITE parities the tie in (RS) never fires, so")
+print()
+print("        v(e_j(T))  =  2 min( v_h(alpha), v_h(beta) )   EXACTLY.")
+print()
+print("  Since b_r lies in z^r Z[z_h], the EVEN-u terms of sum_u a_u b_{j-u} build alpha and the")
+print("  ODD-u terms build beta.  Measured:")
+print()
+print("     h    v(T)    v_h(alpha)   15h/8-5    v_h(beta)   13h/8-6    2 min = v(T)?   binding")
+print("   " + "-" * 76)
+AB = {}
+for hh in (64, 128, 256, 512, 1024):
+    Vh = [v for v in range(hh) if v not in (0, hh // 2)]
+    Fh = set([hh // 8, 3 * hh // 8]) | set(v for v in range(hh // 2, hh) if v % 2 == 1)
+    c = ej([(v, -1 if v in Fh else 1) for v in Vh], hh // 2 - 1, hh)
+    hpp = hh // 2
+    va = val([c[2 * m + 1] for m in range(hpp)], hpp)
+    vb = val([c[2 * m] for m in range(hpp)], hpp)
+    AB[hh] = (va, vb)
+    print("  %5d %7d %12d %9d %12d %10d %14s   %s"
+          % (hh, VT[hh], va, 15 * hh // 8 - 5, vb, 13 * hh // 8 - 6,
+             "yes" if 2 * min(va, vb) == VT[hh] else "NO", "beta" if vb < va else "alpha"))
+check("V9a", all(2 * min(AB[hh]) == VT[hh] for hh in AB),
+      "v(T) = 2 min(v_h(alpha), v_h(beta)) at every conductor -- (RS) with no tie, as proved")
+check("V9b", all(AB[hh][0] == 15 * hh // 8 - 5 for hh in AB),
+      "v_h(alpha) = 15h/8 - 5 EXACTLY at all five conductors h = 64 ... 1024")
+check("V9c", all(AB[hh][1] == 13 * hh // 8 - 6 for hh in (256, 512, 1024)),
+      "v_h(beta)  = 13h/8 - 6 EXACTLY at h = 256, 512, 1024")
+check("V9d", all(AB[hh][1] < AB[hh][0] for hh in AB),
+      "beta is the binding half at every conductor -- alpha NEVER decides")
+print("                                       (13h/8 - 6 < 15h/8 - 5 for every h, so this is not a")
+print("                                       coincidence of the range)")
+print()
+print("  So the record reduces to ONE object one conductor down:  v(T) = 2 v_h(beta), and the")
+print("  residual law is exactly  v_h(beta) = 13h/8 - 6.")
+print()
+
+# ---------------------------------------------------------------------------
+print("=" * 78)
+print("V10  WHY (D) FAILS: ITS TERM IS CANCELLED FROM BELOW")
+print("=" * 78)
+print("  beta = sum over ODD u of a_u b_{j-u}.  Grouping by v_2(r), r = j-u, and using D3:")
+print()
+for hh in (256, 512):
+    hpp = hh // 2
+    Vh = [v for v in range(hh) if v not in (0, hh // 2)]
+    Fh = set([hh // 8, 3 * hh // 8]) | set(v for v in range(hh // 2, hh) if v % 2 == 1)
+    sgh = (lambda F: (lambda v: -1 if v in F else 1))(Fh)
+    jj = hh // 2 - 1
+    PAh = poly([(v // 2, sgh(v)) for v in Vh if v % 2 == 0], hpp)
+    lv = {}
+    for u in range(1, len(PAh), 2):
+        r = jj - u
+        if r <= 0:
+            continue
+        va = val(PAh[u], hpp)
+        if va == math.inf:
+            continue
+        lv[u] = va + (hh - 2 ** (((r & -r).bit_length() - 1) + 1)) // 2
+    levels = {}
+    for u, L in lv.items():
+        levels[L] = levels.get(L, 0) + 1
+    ks = sorted(levels)
+    print("     h = %4d :  term levels (level x multiplicity)" % hh)
+    print("        " + "   ".join("%dx%d" % (L, levels[L]) for L in ks))
+    top = ks[-1]
+    print("        the UNIQUE top term is (D)'s index r = h/4, at %d = 3h/2 - 6" % top)
+    print("        v_h(beta) measured = %d ; is that a term level? %s ; top + h/8 = %d"
+          % (AB[hh][1], AB[hh][1] in levels, top + hh // 8))
+    if hh == 256:
+        dyadic = [levels[L] for L in ks]
+        check("V10a", dyadic == [32, 16, 8, 4, 2, 1],
+              "the multiplicities are DYADIC, halving to a unique top: %s" % dyadic)
+        check("V10b", all(levels[L] % 2 == 0 for L in ks[:-1]),
+              "every level below the top has EVEN multiplicity, so every one of them CANCELS")
+        check("V10c", top == 3 * hh // 2 - 6 and levels[top] == 1,
+              "the unique top term is exactly (D)'s bound, 3h/2 - 6 in the lower field")
+        check("V10d", AB[hh][1] not in levels and AB[hh][1] == top + hh // 8,
+              "and v_h(beta) is NOT a term level: it sits exactly h/8 ABOVE the top term")
+print()
+print("  THE MECHANISM.  Every level below the top has even multiplicity and cancels.  Their")
+print("  residue rises, and it cancels the UNIQUE TOP TERM as well -- which is why v_h(beta) is")
+print("  not a term level at all, and why it lands h/8 (lower) = h/4 (upper) above (D)'s bound.")
+print()
+print("  THAT IS WHY (D) IS FALSE, AND WHY NO SINGLE-TERM ARGUMENT CAN REPAIR IT.  (D) assumed the")
+print("  unique term at 3h/2 - 6 survives.  It does not: the cascade from below reaches up and")
+print("  cancels it.  THE_OCTAVE_CHAIN:2941 retracted the dominance derivation for a weaker reason")
+print("  (the minimum is not at j'); the real obstruction is that the j' term is itself cancelled.")
 print()
 
 print("=" * 78)
