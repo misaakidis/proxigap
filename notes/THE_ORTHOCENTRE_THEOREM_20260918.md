@@ -819,6 +819,23 @@ they span — the opposite end from the exact triples, which have three. The abs
 **In the sketch.** A chord misses a point `P` of the drawing by `δ = σ − w − \bar wc ≠ 0`; it passes through `P` mod `𝔭` iff `𝔭 \mid δ`. One drawing cannot show this: there are `n/2` Galois-twisted drawings, the product of the misses over all of them is a multiple of `p`, so in at least one twist the miss is large; and the tree sees only
 the power of `2` in `δ`. Accidents live at a third place — a residue class on one of the `n/2` sheets above `p`, each carrying its own copy of the cross of axes in the plane over `𝔽_p`.
 
+## 33. Accidents on the tree `[P]` / `[T]`
+
+**Two trees.** (i) *The tree of primes.* The sheets above a split `p` are indexed by the odd `g`, i.e. by the **odd leaves** of the same binary tree (`ω^g` is a primitive root — an odd vertex of the polygon drawn in `𝔽_p`); the prime of `ℚ(ζ_{2^k})` below `𝔭_g` is the node `g \bmod 2^k`. By Lemma F an accident occupies **one root-to-leaf path**:
+at every node exactly one of the two children carries it, and the branch taken is predicted by the level below (`ω ≡ −A/B`). Its address is `m−1` bits, one erased per fold. (ii) *The tree of the configuration.* An accident of `T` at the sheet `g` is an accident of the twisted set `T^{1/g}` at the base sheet, and a twist is a depth-preserving
+automorphism of the vertex tree (§29): so an accident is a pair (configuration of leaves, tree automorphism from `\{±1\}×⟨3⟩`), and the accidents of one configuration are a subset of its twist orbit of size at most `\log_pN`.
+
+**Where they sit `[T]`** (`n = 32`; the `2 304` accidental concurrencies at `p = 3041, 3137, 17729, 30113, 156353` against `20 000` random triples of disjoint non-parallel chords):
+
+| | depth `v(\det)` of the concurrency determinant | odd endpoints among the six |
+|---|---|---|
+| accidents | **`3` (`1 920`) or `4` (`384`) — the two smallest values that occur** | `3` (`1 920`), `2` or `4` (`192` each) |
+| all triples | `3, 4, 5, …, 32` (`22\%, 26\%, 13\%, 13\%, 8\%, …`) | `0`–`6`, binomially spread |
+
+**Accidents sit at the top of the tree**: their determinant is as shallow as the tree allows, and their endpoints are split evenly between the even and the odd half. This is the budget `|N| = 2^{depth}·∏p^{sheets}` in its sharpest form — at these primes only the configurations that spend nothing at `2` have enough norm left for `p` — and it is the tree
+counterpart of §32: no exact relation, full residual, minimal depth. `[D]` So the three places sort the configurations of the polygon cleanly: **deep in the tree ⇒ structured and alias-free; shallow and relation-free ⇒ the only place aliases can occur; exact ⇒ three right angles.** At the prize the same sorting says that the aliases of
+the worst line, if any, are carried by configurations of minimal `2`-adic depth — the pair-free, parity-balanced, "generic" ones — which is the class (RESIDUE) is about.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
