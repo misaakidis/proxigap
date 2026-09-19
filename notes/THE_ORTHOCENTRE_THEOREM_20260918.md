@@ -890,6 +890,20 @@ So **the same tree is seen three times**: spread evenly around a circle (expandi
 on the `2`-adic plane it pushes everything toward the root, and the product formula is the statement that these two behaviours are the same height function seen at two places (the canonical height of `z^2` is the Weil height; its zeros are the preperiodic points, i.e. the roots of unity). `[D]` In this language the exact side of the prize
 is a uniform *dynamical Manin–Mumford* statement for the squaring map on the backward orbit of `1` (equidistribution of small points — Bilu at infinity, its non-archimedean form at `2` — is the standard tool, and gives finiteness, not uniformity in `t`), and the alias side is a question about the functional graph of squaring at one prime.
 
+## 38. Equidistribution of small points, made exact for `2`-power torsion `[P]` / `[T]`
+
+**The orbit measure `[P]`.** The Galois orbit of `T = (ζ^{a_1},…,ζ^{a_t})` is `\{T^g : g` odd`\}`, and its Fourier coefficients on the torus are Ramanujan sums of `2`-power modulus, which take only three values:
+> `\hat μ_T(c) = \frac2n Σ_{g\ \text{odd}} ζ^{g\,(c·a)} = +1` if `c·a ≡ 0`, `−1` if `c·a ≡ n/2`, `0` otherwise `(\mathrm{mod}\ n)`.
+So the orbit measure is *exactly* Haar measure plus a signed sum over the lattice `Λ_T = \{c : c·a ≡ 0 \bmod n/2\}` — Bilu's equidistribution with the error term written out: the orbit is equidistributed to the scale of the shortest non-zero vector of `Λ_T`, and not at all beyond it.
+
+**Small-relation lemma `[P]`.** *Let `ℓ` be defined over `ℚ`, `F_ℓ = Σq_μz^μ`. If `T` pierces `ℓ` then the whole orbit does, so `0 = ∫|F_ℓ|^2dμ_T = Σ_{(μ−ν)·a ≡ 0\,(n/2)} ± q_μq_ν`, whose `c = 0` part is `Σq_μ^2 > 0`. Hence `Λ_T` contains a non-zero vector of the difference set `N(F) − N(F)`* — for `a = 2`, a vector `c ∈ \{−2,…,2\}^t`,
+`c ≠ 0`, with `c·a ≡ 0 \pmod{n/2}`. So **the piercing sets of a rational line lie on at most `5^t` explicit torsion cosets of codimension one, uniformly in `n`**; iterating on each coset produces the relation lattice of §22, and an isolated set is one whose `Λ_T` has `t` independent vectors in the box, which pins it to a sub-polygon of order
+`≤ 2|\det| ≤ 2(2\sqrt t)^t`. For a line over `ℚ(ζ_{2^r})` the orbit is that of the twists `g ≡ 1 \bmod 2^r` and the modulus `n/2` becomes `n/2^{r+1}`. `[T]` `experiments/ns1006aj_equidistribution.py`: the orbit-average identity and the lemma hold on all `43 470` piercing sets sampled from the integer lines at `n = 64` (`0` without a small relation).
+
+`[D]` **What the attempt gives.** The equidistribution method, run exactly, *is* the relation-lattice method: the "small points are equidistributed unless they lie on a coset" dichotomy becomes "`Λ_T` has a short vector", with the box given by the Newton polytope and no dependence on `n`. It reproduces finiteness at each `(t,a)` with the constant
+`\exp(O(t^2))` of §22 and does not give uniformity in `t`: the box `\{−2..2\}^t` has `5^t` vectors, and nothing here prevents a different short vector for each of exponentially many sets. What it adds is an exact, checkable necessary condition for piercing a rational line — a short vector in one explicit lattice — which turns the search for
+unknown families at the rung (§25) into a lattice enumeration rather than a search over sets.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
