@@ -876,6 +876,20 @@ chords joining the even half to the odd half** — no rigidity at all: in an ult
 disc at infinity and of the tree), the orthocentre involutions are those with `2`-adic radius `0` (§3⅞), and the product formula is what reconciles the two counts. `[D]` In this language the open problem is not about parallels: it is the higher-rank version of the same rigidity — *how many ideal configurations a non-symmetric
 isometry-like correspondence (a pencil of degree `r`, a line in `\mathrm{Gr}(2,N)`) can preserve* — and the two hyperbolic planes pull in opposite directions: rigid at infinity, floppy at `2`.
 
+## 37. How the two hyperbolic planes fold together: one map `z ↦ z^2`, read at every place `[P]` (standard facts) / `[D]`
+
+The fold is a single rational map of `ℙ^1`, and the polygon is its **backward orbit of the fixed point `1`**: `μ_{2^m} = \{z : z^{2^m} = 1\}` is the `m`-th preimage level, and *the binary tree of §29 is literally the tree of iterated preimages* (siblings = the two square roots; the fold = one step forward).
+
+| place | the map `z ↦ z^2` there | what the preimage tree looks like |
+|---|---|---|
+| infinity (the disc) | a `2`-to-`1` branched cover of the disc, a hyperbolic **contraction** inside (Schwarz–Pick) and the angle-doubling, **expanding** map on the boundary; Julia set `=` the circle | the levels equidistribute to Haar measure on the circle: the polygon fills the boundary |
+| `2` (the tree) | inseparable mod `2` (it *is* Frobenius); on the disc around `1`, `v(z^2−1) = \min(2v(z−1),\ v(2)+v(z−1))`: **depth doubles** until it reaches `v(2)`, then grows linearly; Julia set `=` the Gauss point | every level collapses to the single residue class of `1`; the levels converge to the root |
+| a split `p` | separable, a `2`-to-`1` map of `𝔽_p^×`: the classical functional graph of squaring — cycles on the odd part of `𝔽_p^×`, with a complete binary tree of height `v_2(p−1)` hanging on every cyclic point | the polygon is the tree hanging on the fixed point `1`, truncated at depth `m`; for a Proth prime there are few cycles and tall trees (`p = 97 = 3·2^5+1`: cyclic points `\{1, 35, 61\}`, depths `0..5` with `3,3,6,12,24,48` points) |
+
+So **the same tree is seen three times**: spread evenly around a circle (expanding side), crushed onto a point (the contracting, inseparable side), and hanging in the functional graph of squaring mod `p`. The two hyperbolic planes fold together because it is one map: on the archimedean plane it contracts the interior and expands the boundary,
+on the `2`-adic plane it pushes everything toward the root, and the product formula is the statement that these two behaviours are the same height function seen at two places (the canonical height of `z^2` is the Weil height; its zeros are the preperiodic points, i.e. the roots of unity). `[D]` In this language the exact side of the prize
+is a uniform *dynamical Manin–Mumford* statement for the squaring map on the backward orbit of `1` (equidistribution of small points — Bilu at infinity, its non-archimedean form at `2` — is the standard tool, and gives finiteness, not uniformity in `t`), and the alias side is a question about the functional graph of squaring at one prime.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
