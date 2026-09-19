@@ -1567,6 +1567,17 @@ The margin is the statement that a line carries `1.35` surface layers while the 
 the octave rounding puts `a^*−1` in `[c\,n/A, 2c\,n/A)`. More pressure (a larger field) shrinks the bubble towards capacity like `1/A` (§65); the knife-edge of the prize is a bubble whose Laplace radius (`6550`) sits just under the next octave.
 `[D]` Both readings are formal but carry exact constants; neither is a proof of anything. They say the same as §86: `δ^*` is decided on a surface, at the scale of the Gaussian correction.
 
+## 91. The butterfly inequality is false `[X]` / `[P]` / `[T]`
+
+Asked to prove (BF) at a node with two odd points. **It cannot be proved: it is false.**
+**Counterexample `[T]`.** `T = \{4,7,8,12,18,26,28,34,47,54\} ⊂ ℤ/64`, `S =` its even part (`8` points), `U = \{7, 47\}`: `v(e_j(T)) = (6,0,10,14,14,14,10,0,6)`, so **`D(T) = 74 > D(S) + D(U) + |S||U| = 48 + 8 + 16 = 72`.** The valuations were computed twice, by division by `1−ζ` and as `v_2` of the norm (fold ladder), with the same result. (TD) itself holds there with room: `D(T) = 74 ≤ Ω(T) = 144`; the children have slack (`D(S) = 48`, `Ω(S) = 120`) and (BF) wrongly charges the parent against their `D` instead of their `Ω`.
+Extent (`experiments/ns1006bp_bf_refuted.py`, `25` s): at `n = 32`, `|U| = 2`, **all `91 840` nodes up to rotation satisfy (BF)** — conductor `64` is the first failure; at `n = 64`: `2` violations (excess `4`) in `2 500` random nodes with `|U| = 2`, none found with `|U| = 3, 4`; **(TD): `0` violations throughout.** The earlier checks (`THE_TOTAL_DEPTH_LAW` §3½; §80 here) sampled too thinly at conductor `64` to meet them.
+**The exact structure at `|U| = 2` `[P]`.** With `U = \{x_1, x_2\}`, `α_i = v(e_i(S))`, `β = v(x_1+x_2)`, and `ρ^2 = ω = −x_1x_2` (`±ρ` is the antipodal pair on the diameter parallel to the chord `x_1x_2`):
+> **`v(e_j(T)) = \min(δ_j,\ β + α_{j−1}) + [δ_j = β + α_{j−1}]`, `δ_j = v\big(e_j(S) − ω\,e_{j−2}(S)\big) = v\big(e_j(S ∪ \{±ρ\})\big)`.**
+(From (NT): `e_j(T) = c_j − πb_1a_{j−1}` with `c_j = d_j + b_1a_{j−1}`, all of `c_j, d_j, b_1a_{j−1}` of even valuation, leading coefficients in `𝔽_2` cancelling at a tie.) In the counterexample `α = (0,6,8,6,8,6,8,6,0)`, `β = 8`, `δ = (6,0,10,\mathbf{20},14,\mathbf{20},10,0,6)`: the records of `S` with the pair `±ρ` attached are much deeper (`20`) than those of `S` (`8`), and `D(S)` does not see it.
+**Consequence for the `∈`-induction (§80).** (TD) survives every test, but **its node step is not (BF)**, and no inequality in `D` of the children alone can be: the parent's depth is governed by the depths of `S ∪ \{±ρ\}` — a set *with* an antipodal pair, whose records may even vanish (`δ = ∞` occurs) — capped by `β + α_{j−1}`. An inductive invariant has to control `v(e_j(S) − ωe_{j−2}(S))` for all roots of unity `ω`, i.e. the distance from the record sequence of `S` to a two-step geometric recursion — more than (TD), less than the full valuation data.
+This retracts the programme "(TD) ⇐ (BF) at every node" of `THE_TOTAL_DEPTH_LAW` §3½; Theorems 1 and 2 there (`|U| = 1`, `2+2`) remain true as stated.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,

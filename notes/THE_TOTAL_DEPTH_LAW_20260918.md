@@ -65,6 +65,7 @@ One-point induction fails (§4), but the radix-2 split `T = S ⊔ U` (even / odd
 Cooley–Tukey butterfly `E_T = E_S·E_U`, which preserves pair-freeness, `THE_COMPLETE_CHAIN` §5½) does not:
 
 > ### (BF) `D(S ⊔ U) ≤ D(S) + D(U) + |S|·|U|`.
+> **`[X]` 2026-09-19: (BF) is FALSE.** `T = \{4,7,8,12,18,26,28,34,47,54\} ⊂ ℤ/64`: `D(T) = 74 > 48 + 8 + 16`; first failure at conductor `64` (`n = 32`, `|U| = 2` exhaustively clean); (TD) itself is not violated. See `notes/THE_ORTHOCENTRE_THEOREM_20260918.md` §91 and `experiments/ns1006bp_bf_refuted.py`. Theorems 1 and 2 below remain true.
 
 `|S||U| = v\big(∏_{s,u}(x_s+x_u)\big) = v(\mathrm{Res}(E_S(Y), E_U(−Y)))`, every cross pair being at `2`-adic
 distance `1`. Since `Ω(S⊔U) = Ω(S) + Ω(U) + |S||U|` and everything rescales by `2^ℓ` when the first

@@ -45,7 +45,7 @@ non-trivial pair-free part. **As a parity/sign dichotomy (§79):** sign `ι` act
 | fibres of two points: at most `3` chords through a point | `[P]` Theorem O (§1–3) |
 | one record, degree `2`: `e_2, h_2 ≢ 0 \bmod 4` on pair-free sets | `[P]` §51 |
 | one record, degree `3`: `e_3 ≠ 0` on pair-free sets | `[P]` O026 §79 |
-| all records of one set (non-lacunarity, `(K1)`) | `[C]`; `|T| ≤ 7` by the three rows above and the mirror law |
+| all records of one set (non-lacunarity, `(K1)`) | `[C]`; `|T| ≤ 7` by the three rows above and the mirror law. `[X]` the node inequality (BF) proposed as its inductive step is **false** at conductor `64` (§91); (TD) is not violated |
 | `t = 3`: a line is three chords; certificates = collinear polygon triples on a `3`-nodal quartic; concurrent case `≤ 3` bad `γ` | `[P]` normal form, `[P]` concurrent case, `[C]` general (non-effective: Aliev–Smyth) | 
 | the prize rung: layer-2 residue, (IB′), (β″) | `[C]` O026 §§145–170 |
 
