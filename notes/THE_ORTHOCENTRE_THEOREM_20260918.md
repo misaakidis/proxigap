@@ -1037,6 +1037,20 @@ so the height cannot separate anything here; what connects the places is this **
 `[D]` **What it explains.** Periodic structure survives the fold at both places (a coset is a fixed fibre of Graeffe and a Frobenius-fixed residue). Depth is a quantity that the fold can only double, never create below `v(2)`: a record deep after `k` folds was already non-unit before — which is the mechanism behind the total-depth law's
 "depth is stored in the Pascal row" (§30). And the horizon maps onto the circle: the core of dimension two becomes the boundary, the tangents, which are the lower dimension — the precise sense in which each dimension folds into the horizon of the one below.
 
+## 48. The fold at `v(2)`: the Graeffe carry term, and the carry chain as the binary digits of the sums `[P]` / `[T]`
+
+**Exactly `[P]`.** From `E_{T^2}(X^2) = ±E_T(X)E_T(−X)`:
+> **`e_j(T^2) = e_j(T)^2 + 2\,C_j(T)`, `C_j = Σ_{i<j}(−1)^{i+j}e_i(T)\,e_{2j−i}(T)`** (for `j = 1`: `p_2 = e_1^2 − 2e_2`).
+So `v(e_j(T^2)) = \min\big(2v(e_j),\ v(2) + v(C_j)\big)` when the two differ, and **at a tie a further cancellation is possible — that is the carry**: the square of the record meets twice a cross-term of its neighbours `e_{j∓1}, e_{j∓2}, …`. Below `v(2)` the fold is Frobenius (§47); at `v(2)` it is Frobenius plus this one explicit bilinear term.
+`[T]` `experiments/ns1006aq_fold_carries.py` (`ℤ[ζ_{64}]`, `1 648` records of random pair-free sets): the identity always; the square wins in `1 647` cases, and the single tie produced extra depth. Generic records never reach the carry; the structured ones (deep records, §6⅞) live at it.
+
+**On the chirality side `[P]`.** Write the full exponent of a point as `A_i = a_i + ε_ih` (its binary digits are its path in the tree). The sign of the chord `(i,j)` relative to its unoriented direction is the **top binary digit of the integer sum `A_i + A_j`** — chirality bits plus the carry into that position (§41). The fold deletes the top digit of
+every `A_i`: the old chirality is erased, the old top position-digit becomes the new chirality, and the carry cocycle moves down one bit. So the tower of second-digit conditions, one per fold, reads **the binary digits of the pairwise sums from the top down**, and the carries that link consecutive levels are the ripple carries of ordinary
+addition — the frame note's remark that the shift operator is the ripple-carry adder, now at the level of signs.
+
+`[D]` The two descriptions are the same carry. In `e_j(T^2) = e_j^2 + 2C_j` the factor `2` is `(1−ζ)^{h}` up to a unit, i.e. one full turn of the carry chain; `C_j` collects the pairs of records that the squaring map mixes, as `\mathrm{carry}(a,b)` collects the pairs of points whose sum overflows. What the fold does at `v(2)` is therefore:
+*square, and add one overflow.* The open second-digit statements — "carries `≤` pairs" in (TD), the odd term of `K` below `\mathrm{ord}\,F_A` in §45 — are statements that this overflow cannot cancel the square except on periodic sets.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
