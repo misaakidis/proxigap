@@ -992,6 +992,22 @@ a quarter of the direction circle (`3, 19` and `1, 49`); `9` carries: `8 + 9` od
 reply of 2026-09-19: going around a closed chain of chords of `T`, the orientations (chiralities) cancel identically and what is left is the winding of the directions, which the carry cocycle counts mod `2`; `h_2(T) = 0` needs that winding to have a prescribed parity on *every* closed chain, and on every first-digit survivor at
 `h = 32, 64` some chain violates it. `[C]` A uniform proof would show: *a set whose direction classes all have even size contains a quarter-turn-invariant closed chain with `\tfrac12\#\text{edges} + W` odd.*
 
+## 45. The second digit as an Artin–Schreier equation; a proof of the obstruction where an odd term sits below `\mathrm{ord}\,F_A` `[P]` / `[T]` / `[C]`
+
+**Reformulation `[P]`.** Write `x_i = s_iy_i`, `y_i = ζ^{a_i}` (`0 ≤ a_i < h`), `s_i = ±1`, `P_0 = Σy_i`, `N = Σ_{s_i=−1}y_i`. Since `Σx_i^2 = Σy_i^2` does not see the signs, `2h_2(T) = (P_0−2N)^2 + Σy_i^2` gives
+> **`h_2(T) = h_2(T_0) − 2N(P_0 − N)`**, `T_0` the lift with all chiralities `0`.
+Reducing mod `2` (`ℤ[ζ]/2 = 𝔽_2[q]/(q^h−1) = 𝔽_2[w]/w^h`, `N ↦ F_I` with `I ⊂ A` the set of negative chiralities): **`h_2(T) ≡ 0 \pmod 4` iff**
+> **`F_I^2 + F_A\,F_I = K`, `K := \tfrac12h_2(T_0) \bmod 2`.**
+The left side is `F_I(q^2) + F_A(q)F_I(q)` — Frobenius plus multiplication by `F_A`: an Artin–Schreier-type, `𝔽_2`-linear map. This is the system of §41 in closed form (its right-hand side `R(c)/2 + \mathrm{carry}(c)` is the coefficient of `K`), and the closed chains of §44 are the linear functionals vanishing on its image.
+
+**Lemma `[P]`.** *In `𝔽_2[w]/w^h`, `F^2` has only even powers of `w` and `\mathrm{ord}(F_AF) ≥ f := \mathrm{ord}\,F_A`. Hence if `K` has a non-zero coefficient at an **odd** power `w^o` with `o < f`, the equation `F^2 + F_AF = K` has no solution `F` in the whole ring* — a fortiori none supported on `A`.
+
+**`[T]`** (`experiments/ns1006ap_artin_schreier.py` and a scratch solver). For every first-digit survivor the equation is **unsolvable even in the full ring** (`4/4` at `h = 32`, `52/52` at `h = 64`), and the Lemma explains all the classes that are not doubled: `(f, o) = (10, 3)` for the four classes at `h = 32`; `(22, 11)` for the `32` classes of size
+`24` and `(16, 3)` for the `16` of size `28` at `h = 64`. The remaining `4` classes at `h = 64` are `A = 2A'` with `A'` a survivor at `h = 32`; then `T ⊂ μ_{n/2}` is a pair-free lift of `A'` and the statement is the previous level's: induction on `m`.
+
+`[C]` **What remains for every `m`:** *a set `A ⊂ ℤ/2^k` that passes the first digit and is not contained in a coset of `2ℤ/2^k` has an odd power of `w` in `\tfrac12h_2(T_0) \bmod 2` below `\mathrm{ord}_wF_A`.* Given this, `h_2(T) ≢ 0 \pmod 4` for every pair-free `T ⊂ μ_{2^m}`, by the Lemma and induction — Schur-(K1) for `λ = (2)`, with a depth
+bound. The closed-chain statement of §44 is a consequence (an unsolvable linear system has a functional witnessing it), so it is not the statement to prove; this one is, and it is about two explicit invariants of `A`: the order of `F_A` and the odd part of one second-digit polynomial.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
