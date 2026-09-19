@@ -977,6 +977,21 @@ built on the same four points, which can never both cancel. `[C]` (second-digit 
 `±2` cannot be absorbed by the other two pairs either); **three equations** with occupancies `4, 8, 4` (`16` classes of size `24`), and **four equations** with occupancies `4,4,4,4` (`16` classes), neither closed under `c ↦ c + h/2`. `[C]` The statement that survives: *for every `m`, every set passing the first digit has an inconsistent
 second-digit system* (`4/4` at `h = 32`, `52/52` at `h = 64`). The obstructions are cycles of directions on which the chirality bits cancel and the carry cocycle sums to `1`; the rectangle is the shortest such cycle, and the longer ones (`3` and `4` directions) are what a uniform proof has to describe.
 
+## 44. The longer obstructions: closed chains of chords with the wrong winding parity `[P]` / `[T]`
+
+**What a dependency is `[P]`.** In the second-digit system a chirality bit `ε_i` appears in the equation of a direction `c` once for every chord of `T` in that direction ending at `i` (tangents do not appear). A set `C` of directions is a dependency iff every point is the endpoint of an **even** number of the chords with direction in `C`:
+the chords of `T` in those directions — *all* of them — form an **Eulerian graph, i.e. a union of closed chains of chords**. Summing the right-hand sides and using `Σ_{\text{edges}}(a+b) = Σ_{c∈C}R(c)\,\tilde c + h·\#\text{carries}` (`\tilde c ∈ [0,h)`):
+> **the chain is an obstruction iff `\tfrac12\#\{\text{edges}\} + W` is odd, `W = \big(Σ_{\text{edges}}(a+b) − Σ_cR(c)\,\tilde c\big)/h`** — the number of times the running sum of the chords' midpoint directions wraps around the direction circle: a **winding number**.
+So the second digit of `h_2` says: *every closed chain of chords of `T` that uses complete direction classes must have winding number of the parity of half its length.* (Compare the frame note's "winding, centre of mass".)
+
+**The cycles found `[T]`** (§43; scratch print-out). *Two directions, `R = 2`:* the quarter-turn rectangle `x → y → x' → y' → x`, `4` edges, `W = 1`: `2 + 1` odd. *Two directions, `R = 6`:* three rectangles in the same two directions. *Three directions `(1, 20, 23)`, `R = 4, 8, 4`, `h = 64`:* the `16` chords form **one closed `16`-gon path**
+`0–1–19–4–16–7–13–52–32–33–51–36–48–39–45–20–0`, every second side in the direction `20`, the others alternating between `1` and `23`; each of its `16` vertices is used twice; `9` sides carry: `8 + 9` odd. *Four directions `(1,3,19,49)`, `R = 4` each:* an Eulerian graph on `15` points (one of degree `4`), directions in two pairs differing by
+a quarter of the direction circle (`3, 19` and `1, 49`); `9` carries: `8 + 9` odd. In every case the vertex set is a union of quarter-turn pairs `\{a, a+h/2\}` — the chains are invariant under the quarter-turn, which is why they close.
+
+`[D]` **Meaning.** The rectangle is the shortest closed chain of chords invariant under the quarter-turn; the `16`-gon path is the same phenomenon with the chain closing only after going once around the quarter-turn orbit. The geometric content of the second digit is thus a **holonomy** statement of exactly the kind conjectured in the
+reply of 2026-09-19: going around a closed chain of chords of `T`, the orientations (chiralities) cancel identically and what is left is the winding of the directions, which the carry cocycle counts mod `2`; `h_2(T) = 0` needs that winding to have a prescribed parity on *every* closed chain, and on every first-digit survivor at
+`h = 32, 64` some chain violates it. `[C]` A uniform proof would show: *a set whose direction classes all have even size contains a quarter-turn-invariant closed chain with `\tfrac12\#\text{edges} + W` odd.*
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
