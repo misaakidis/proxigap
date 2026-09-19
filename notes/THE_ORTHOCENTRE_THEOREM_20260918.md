@@ -919,6 +919,23 @@ mirror pair: between the horizon and the singularity the `(n−4)^2/4` mirror pa
 A point that is `2`-adically near the singularity (`v(ρ) > 0`) is, on average over the twisted drawings, archimedeanly **far** from the centre, and a point `2`-adically near the horizon is on average near the centre: going from the horizon to the singularity in the tree is going from the singularity to the horizon on the (averaged) circle. The
 unit shell `v = 0`, where the orthocentres live, is where the two directions balance: `∏_g|ρ^g| = 1`.
 
+## 40. Off the axis, by the same trigonometry `[P]` / `[T]`
+
+**A line through the centre that is not an axis carries no coincidence at all `[P]`.** Let the line have direction `ψ`, a multiple of `π/n'` for some `2`-power `n' ≥ n`. Two chords cross it at the same point iff `\cos D_1\cos(S_2−ψ) = \cos D_2\cos(S_1−ψ)`; the four-cosine argument of §39, run in the `n'`-gon, gives: the same chord, or
+`S_2 − ψ = −(S_1 − ψ)`, `D_2 = ±D_1` — the mirror image in the line, which is a chord of the `n`-gon only if `2ψ` is a multiple of `π/n`, i.e. only if the line **is** a mirror axis — or `D_1 = ±(S_1−ψ)`, a chord through the point `e^{iψ}`, which is not a vertex. So *on a line through the centre at a `2`-power-rational angle that is not
+an axis, no two chords meet.* The mirror points of Theorem O exist because, and only where, the reflection in the line preserves the polygon.
+
+**A general point: the third chord `[P]`** (§1–2, restated radially). `P = ρe^{iψ}` with `ψ` unknown: `\cos D_i = ρ\cos(S_i − ψ)`. Two chords determine `(ρ, ψ)`; eliminating both from three chords is the six-sine identity, whose only pairings off the axes are the three right angles: the altitudes. So off the axes every triple point is an
+orthocentre `P = x_1+x_2+x_3`, and its position is again pure trigonometry:
+
+> **`|P|^2 − 1 = −(2\cos A)(2\cos B)(2\cos C)`** (Euler's `OH^2 = R^2(1 − 8\cos A\cos B\cos C)`), `A, B, C` the angles of the triangle, multiples of `π/n`.
+
+Hence **`P` is inside the circle iff the triangle is acute, on it iff right, outside iff obtuse**; going from the horizon toward the circle is letting one angle tend to `π/2`, and the centre is never reached (`8\cos A\cos B\cos C = 1` forces the equilateral triangle, which a `2^m`-gon does not contain). The power of the point is a *product* of
+cosines: its norm is a power of `2`, so no odd prime ever moves an orthocentre onto the circle, and its `2`-adic depth is `Σ_iv(2\cos A_i) = Σ_i2^{v_2(k_i+n/2)}`, `k_i` the opposite arcs — deep exactly when the triangle is `2`-adically nearly right-angled. `[T]` `experiments/ns1006al_off_axis.py`: the identity on every triangle of the
+`16`- and `32`-gon (error `< 10^{−14}`); the orthocentre triple points split as **`64` inside (acute) `+ 192` outside (obtuse) `= 256`** at `n = 16` and `896 + 2 688 = 3 584` at `n = 32`, exactly one to three.
+
+`[D]` So the whole of the sketch is now trigonometric: on an axis, four cosines and the mirror; off the axes, six sines and the altitudes; the radial position is `\cos D/\cos S` on an axis and `1 − 8\cos A\cos B\cos C` off it, both monomials in cosines and therefore read identically by the circle and, through the product formula, by the tree.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
