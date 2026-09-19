@@ -953,6 +953,19 @@ a **linear system over `𝔽_2` in the chirality bits**, with the carry cocycle 
 `[C]`/`[D]` *For every `m` and every `A ⊂ ℤ/2^{m−1}` passing the first digit, the second-digit system is inconsistent* — i.e. the carry cocycle, restricted to the directions of `A`, is never a coboundary of a chirality cochain compatible with the counts `R(c)/2`. This is the sign-level form of Schur-(K1) for `h_2`, and the same
 structure (orientation = coboundary + carry; digit `k` = a system of degree `k−1` in the bits) holds for every record: the second digit of (TD) is linear in the chiralities, which is the precise sense of "carries ≤ pairs".
 
+## 42. The obstruction found: the quarter-turn rectangle `[P]` / `[T]`
+
+`[T]` `experiments/ns1006an_obstruction.py`: in all four shadow classes the smallest inconsistent sub-system of §41 has **two equations**, for the directions `c` and `c + h/2`, with the *same* left-hand side and different right-hand sides:
+`c = a+b`: pairs `(a,b)`, `(a+\tfrac h2, b+\tfrac h2)`, one carry, rhs `0`; `c+\tfrac h2`: pairs `(a, b+\tfrac h2)`, `(b, a+\tfrac h2)`, no carry (mod `2`), rhs `1` — e.g. `\{1,4,17,20\}` with directions `5, 21`; `\{0,1,16,17\}` with `1, 17` (twice); `\{0,3,16,19\}` with `3, 19`.
+
+**Quarter-turn lemma `[P]`.** Let `T` contain `x, y` and quarter-turn partners `x' = s\,i\,x`, `y' = s'\,i\,y` (`s, s' = ±1`; positions `a, b, a+h/2, b+h/2` — a rectangle of the folded polygon). The four chords they span have directions
+> `xy + x'y' = xy\,(1 − ss')`, `xy' + x'y = i\,xy\,(s + s')`,
+so their total is **`±2\,xy` or `±2i\,xy`, never `0`**: the chords `xy, x'y'` are perpendicular images of each other under the quarter-turn and cancel iff `ss' = 1`, the chords `xy', x'y` are parallel and cancel iff `ss' = −1`. The carry count is the same statement in exponents (`a+b` and `a+b+h` differ by one carry; `a + b + h/2`
+occurs twice with equal carries). Hence **`h_2(T) = 0` requires, for every quarter-turn rectangle in `T`, further chords or tangents of `T` in the direction `±xy` or `±i\,xy` contributing `∓2`**; in the four shadow classes those directions have no other representative (`R = 2`), which is the inconsistency.
+
+`[D]` The cohomological obstruction is therefore concrete: the carry cocycle evaluated on a rectangle `\{a, b, a+\tfrac h2, b+\tfrac h2\}` is the class of the quarter-turn `i` — the extension `ℤ/4 → ℤ/2` does not split — and the four chiralities cannot trivialise it. In the language of §2 it is a *mixed* configuration: one (Π) pair and one (N) pair
+built on the same four points, which can never both cancel. `[C]` (second-digit lemma, to be tested at `h = 64`): every set passing the first digit contains a quarter-turn rectangle whose two directions are otherwise unoccupied, or an obstruction of the same type at a deeper quarter (`i` replaced by `ζ_8`, …).
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
