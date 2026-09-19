@@ -856,6 +856,26 @@ norm, to a statement about an orbit of configurations one level down, and finall
 fold by `H ↦ 2H`, raising the horizon depth by one; the product of the horizons over the orbit is `1` (the norm of a root of unity), as the product of the records is the integer `N(α)`. So an accident, which folds to its twist orbit and the integer `N(α)` (§34), projects onto the horizon as a single level of the tree, covered `2^{v}` times; the
 horizon keeps the orbit's depth and forgets which member aliased. (Checked on random sets at `n = 32`.)
 
+## 36. With and without the parallel postulate: the Klein model, and the tree as the other hyperbolic plane `[P]` / `[D]`
+
+**The disc is a hyperbolic plane.** In the Beltrami–Klein model the chords of the circle are the geodesics, the vertices of the polygon are ideal points, and projective maps preserving the circle are the isometries. The three kinds of pencil of Theorem O are the three kinds of hyperbolic pencil:
+
+| Euclidean / projective (parallel postulate: parallels meet on the horizon) | hyperbolic (no postulate) |
+|---|---|
+| chords through an interior point `P` | an *elliptic* pencil; the involution `x ↦ x'` is the **half-turn about `P`** |
+| chords through an exterior point `P` | an *ultraparallel* pencil: all perpendicular to one geodesic, the polar of `P`; the involution is the **reflection in that geodesic** |
+| a parallel class (a point of the horizon) | the ultraparallel pencil whose common perpendicular is a **diameter** — a mirror axis |
+| chords through a vertex | a *parabolic* (asymptotic) pencil |
+| the centre | the half-turn about the centre — the period |
+
+So **Theorem O is a rigidity statement about the regular ideal `2^m`-gon:** *a hyperbolic half-turn or reflection maps at most six of its ideal vertices to ideal vertices, unless it is one of the polygon's own symmetries (the central half-turn, or the reflection in an axis).* The Euclidean and the hyperbolic readings have the same exceptional
+cases, because the symmetry group of the ideal polygon is the same dihedral group; "beyond the circle" is the space of lines (pole ↔ polar, §3¾), and an exterior triple point is three geodesics with a common perpendicular. The parallel postulate only decides what one *calls* the exterior point; it does not change the problem.
+
+**The tree is the hyperbolic plane at `2`, and there the statement is false.** The Bruhat–Tits tree is the `2`-adic analogue of the disc, with the same boundary. A "chord" `\{x,x'\}` is the tree geodesic between two leaves, through their meet; two such geodesics always share a node or a segment, and **through the root alone pass all `n^2/4`
+chords joining the even half to the odd half** — no rigidity at all: in an ultrametric space every triangle is isosceles and concurrency is generic. The archimedean plane allows three chords through a point and the tree allows a quarter of all chords; an involution `σ ∈ \mathrm{PGL}_2(ℚ(ζ_n))` acts on both (an isometry of each
+disc at infinity and of the tree), the orthocentre involutions are those with `2`-adic radius `0` (§3⅞), and the product formula is what reconciles the two counts. `[D]` In this language the open problem is not about parallels: it is the higher-rank version of the same rigidity — *how many ideal configurations a non-symmetric
+isometry-like correspondence (a pencil of degree `r`, a line in `\mathrm{Gr}(2,N)`) can preserve* — and the two hyperbolic planes pull in opposite directions: rigid at infinity, floppy at `2`.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
