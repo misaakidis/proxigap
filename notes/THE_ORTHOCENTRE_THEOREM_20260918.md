@@ -936,6 +936,23 @@ cosines: its norm is a power of `2`, so no odd prime ever moves an orthocentre o
 
 `[D]` So the whole of the sketch is now trigonometric: on an axis, four cosines and the mirror; off the axes, six sines and the altitudes; the radial position is `\cos D/\cos S` on an axis and `1 − 8\cos A\cos B\cos C` off it, both monomials in cosines and therefore read identically by the circle and, through the product formula, by the tree.
 
+## 41. The trigonometry of the signs: orientation = chirality + carry, and the second digit is linear `[P]` / `[T]`
+
+**Orientation `[P]`.** Write a pair-free set as `T = \{a_i + ε_ih\}`, `h = n/2`, `a_i ∈ ℤ/h` distinct, `ε_i ∈ \{0,1\}` the chirality bit of §29. The chord or tangent `(i,j)` has the *unoriented* direction `c = a_i + a_j \bmod h` and the orientation
+> **`σ_{ij} = (−1)^{\mathrm{carry}(a_i,a_j) + ε_i + ε_j}`**, `\mathrm{carry}(a,b) = [a+b ≥ h]`.
+The carry is the `2`-cocycle of the non-split extension `0 → ℤ/2 → ℤ/n → ℤ/h → 0`; so **the sign pattern of a set is (the coboundary of its chirality cochain) + (the carry cocycle)**. A half-turn (Π) is a disagreement of orientations, an incidence (N) an agreement. `h_2(T) = 0` iff in every unoriented direction `c` the two orientations
+occur equally often: `R_+(c) = R_−(c) = R(c)/2`.
+
+**The digits.** *First digit:* `R(c)` even for all `c` — the characteristic-`2` shadow of §9, a condition on the `a_i` only. *Second digit:* `R_−(c) ≡ R(c)/2 \pmod 2`, i.e.
+> **`Σ_{i\,:\,c−a_i∈A,\ c≠2a_i} ε_i ≡ R(c)/2 + \#\{\text{carrying pairs in class } c\} \pmod 2`, one equation per direction `c`:**
+a **linear system over `𝔽_2` in the chirality bits**, with the carry cocycle as its right-hand side. Tangents drop out of the left side (`ε_i + ε_i = 0`): a tangent's orientation is decided by its carry alone.
+
+**`[T]`** `experiments/ns1006am_signs.py`: for the four shadow classes of §9 (the only subsets of `ℤ/32` that pass the first digit) the system has rank `10` in `12` unknowns and is **inconsistent in all four cases** — no choice of chiralities balances the orientations even mod `4` (the best lift leaves `9` directions unbalanced, `‖h_2‖_1 = 22`). So
+`h_2(T) ≠ 0` for every pair-free `T ⊂ μ_{64}` is now proved by **two digits of linear algebra**, without enumerating lifts: the first digit leaves four classes, the second kills them.
+
+`[C]`/`[D]` *For every `m` and every `A ⊂ ℤ/2^{m−1}` passing the first digit, the second-digit system is inconsistent* — i.e. the carry cocycle, restricted to the directions of `A`, is never a coboundary of a chirality cochain compatible with the counts `R(c)/2`. This is the sign-level form of Schur-(K1) for `h_2`, and the same
+structure (orientation = coboundary + carry; digit `k` = a system of degree `k−1` in the bits) holds for every record: the second digit of (TD) is linear in the chiralities, which is the precise sense of "carries ≤ pairs".
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
