@@ -1461,6 +1461,26 @@ the induction "from the horizon to the singularity" ends in the dimension-`∞` 
 **Transfinite induction along the tower `[P]`/`[X]`.** Levels `k < ω`; the limit stage `ω` is `μ_{2^∞}` (characteristic `0`, the perfectoid limit of §55). Finitary statements pass to `ω` trivially (a finite set lives at a finite level), and "for every `m`" theorems (Theorem O, §51, O026 §79) are theorems at `ω` read downwards — the induction from the other end. **The induction does not continue past `ω`**: adjoining roots of a second prime (stage `ω+1`) breaks the hypothesis —
 at conductor `20` the fold-injective set `\{2,5,7,8,9,16\}` has `e_3 = 0` (O026 §83). So the well-founded induction lives inside one prime's tower, and the coprime part (§76) enters only through the base field, not through the induction.
 
+## 81. The pole lemma: a family on a line needs a window of the line to contain polygon tones `[P]` / `[T]`
+
+Setting `(t, a) = (3, 2)` (the argument is the same for any `t` at `a = 2`). `F_ℓ(T) = \det\begin{pmatrix}u·r_0 & u·r_1\\ w·r_0 & w·r_1\end{pmatrix}` is symmetric of degree `2` in each `t_i`: `F = Σφ_{ijk}t_1^it_2^jt_3^k` over the cube `\{0,1,2\}^3`.
+**Lemma (levels) `[P]`.** If `F_ℓ` vanishes on a torsion coset `(ξ_1s^{α_1}, ξ_2s^{α_2}, ξ_3s^{α_3})` then for every integer `λ` the sum of `φ_{ijk}ξ^{(i,j,k)}` over the lattice points of the cube on the plane `iα_1+jα_2+kα_3 = λ` is zero. The two extreme planes meet the cube in a vertex, an edge or a face, according to how many `α_i` vanish. Computing those faces (`sympy`), with `p_{ab} = u_aw_b − u_bw_a`:
+
+| family | necessary condition |
+|---|---|
+| all three points move, same direction | `p_{01} = p_{34} = 0` |
+| all three move, mixed directions | `p_{12} = p_{23} = 0` |
+| one fixed point `η`, the other two opposite (kind A of §13) | `P_1(η) = 0` |
+| one fixed point `η`, the other two alike | `P_0(η) = P_2(η) = 0` |
+| two fixed points (kind B) | `F(ξ_1, ξ_2, ·) ≡ 0`: a node of `𝒟_ℓ`, a `2`-sparse point of the line (§70) |
+
+where **`P_r(Y) = p_{r,r+1} − p_{r,r+2}Y + p_{r+1,r+2}Y^2 = \det\begin{pmatrix}u_r&u_{r+1}&u_{r+2}\\w_r&w_{r+1}&w_{r+2}\\Y^2&Y&1\end{pmatrix}`.**
+**Reading.** Every condition says the same thing at a different scale: *a window of consecutive syndromes of the line contains a sparse combination of polygon tones.* Window of length `2`: the two words are proportional there (`p_{r,r+1} = 0` — what a two-term line does everywhere). Window of length `3`: the line contains a pure tone; it always contains two (the roots of `P_r`), the condition is that one of them is **a root of unity** — the fixed point of the mirror family.
+Window of length `5`: the line contains a two-tone point; it always contains three (the three chords), the condition is that a chord has **both ends on the polygon**. The vertices of the cube are the two poles `0, ∞` of the rotation axis (`t_i → 0` or `∞`): a family exists only if the line is special as seen from the poles.
+**Corollary `[P]`.** A `(3,2)` line with `p_{01}p_{34} ≠ 0`, `p_{12}p_{23} ≠ 0`, no root of unity among the roots of `P_0, P_1, P_2`, and no chord on the polygon carries **no positive-dimensional family at all**: all its certificates are isolated torsion points of `X_ℓ` (finitely many, independently of `n`, by Laurent; with an effective constant only through Aliev–Smyth).
+**`[T]`** `experiments/ns1006bm_pole_lemma.py` (`14` s): the identities symbolically; on all `4 580` integer lines, **every one of the `298` lines whose scalene pair-free count grows from `n = 16` to `32` satisfies at least one condition with roots of unity — `0` exceptions**; `1 056` lines satisfy none (and do not grow). The conditions are necessary, not sufficient (`3 226` non-growing lines satisfy one): the inner levels impose more.
+`[D]` For (R) this separates the two halves cleanly at this size: *families* are governed by windows of the line containing polygon tones (explicit, checkable from the Plücker coordinates), and what is left is the isolated part — statement (I).
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
