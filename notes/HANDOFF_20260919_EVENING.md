@@ -1,4 +1,4 @@
-# HANDOFF — second and third sessions of 2026-09-19 (orthocentre note §51–§115)
+# HANDOFF — second and third sessions of 2026-09-19 (orthocentre note §51–§116)
 
 *Supersedes the addenda §6–§7 of `notes/HANDOFF_20260919.md` (that file still indexes §0–§50). Everything below is in the repository, committed (last commit
 `e85a88e4` + this file), nothing pushed. Status tags as in `AGENTS.md`.*
@@ -45,6 +45,9 @@ Dictionary: `(K1)` = Stodola, (TD) = Hadamard at `2`, (R) = Kharitonov/edge, (K)
 `[T]` Exhaustive toy game `(8,4)`, `a = 2`: `V = 7, 6, 6` at `p = 17, 41, 73`; the `280` maximisers are exactly the double triangles `W_S ∩ W_{S'}` (the sparse component of `THE_SECTION_FREE_FRAME` §2, twice); two-term lines give `4`.
 `[C]` up to `⌊(N−2)/(a−1)⌋` simplices per line, `≈ N^2/a ≈ 2^{25}` at the prize (negligible, but `64×` the single-component figure).
 
+§116: the horizon ring is ANF with a carry (`w_i^2 = w_{i+1}`; Boolean `w_i^2 = w_i`, Reed–Muller `w_i^2 = 0`); without the carry records vanish (every affine subspace), with it never: the first-digit law is a statement about the carry.
+NAND-universality cannot prove anything here (complete clones have no invariants; the full adder with constants is complete; without constants its only invariant is the mirror law).
+
 ## 3. Refuted or retracted this day `[X]` — do not retry
 
 - **(BF), the butterfly inequality, is FALSE** (§91): `T = \{4,7,8,12,18,26,28,34,47,54\} ⊂ ℤ/64`, `D(T) = 74 > 48 + 8 + 16`; first failure at conductor `64`; (TD) itself unviolated.
@@ -73,9 +76,9 @@ Dictionary: `(K1)` = Stodola, (TD) = Hadamard at `2`, (R) = Kharitonov/edge, (K)
 §51–52 degree-`2` theorem, graded products · §53, 57 figures · §54–55, 58 spins, the two ends of the tower · §56, 59 sweep to capacity, octave types · §60–63, 65, 71–77 places, Proth form,
 Goldbach/Helfgott, prime/coprime · §64, 66–70 Hankel pencil, Proth-shape lines, residues, duality, `(3,2)` · §78 audit · §79–81 Klein group, inductions, pole lemma · §82–90 cube, packings,
 tiling, spheres, surface tension · §91 (BF) false · §92–93 short vectors, energy ledger · §94–96 folded conic, poles, which axis is folded · §97–104 waves, Haar, baseband, carrier, frequency
-domain, residual frequencies · §105 the fundamental question · §106–107 the invariant · §108–110 lacunary series, the horizon, centres of gravity · §111–113 orthoplex, prime orbits, squeezing · §114 Routh's algorithm · §115 stability theory, root locus, Wald's maximin.
+domain, residual frequencies · §105 the fundamental question · §106–107 the invariant · §108–110 lacunary series, the horizon, centres of gravity · §111–113 orthoplex, prime orbits, squeezing · §114 Routh's algorithm · §115 stability theory, root locus, Wald's maximin · §116 Boolean ring / ANF / NAND.
 
-Scripts `experiments/ns1006ar … ns1006cd` (one per section with a `[T]`; each file's docstring states what it checks). Figures: `notes/fig_rung_curves.svg`, `fig_root_tiling.svg`,
+Scripts `experiments/ns1006ar … ns1006ce` (one per section with a `[T]`; each file's docstring states what it checks). Figures: `notes/fig_rung_curves.svg`, `fig_root_tiling.svg`,
 `fig_fold_zoom.svg` (animated), `fig_prime_orbits.svg`.
 
 ## Fence
