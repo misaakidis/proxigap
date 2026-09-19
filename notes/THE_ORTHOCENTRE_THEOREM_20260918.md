@@ -1022,6 +1022,21 @@ chord passes through the horizon point*, and a pencil through `P` is the pencil 
 `[D]` In this picture Theorem O says: the meridians (diameters) and the circles tangent to one another at the south pole (a parallel class) are the only pencils of circles through the south pole that meet the equatorial polygon in more than three vertex pairs; orthocentre pencils pass through a point of `2`-adic latitude `0`, mirror pencils through any
 latitude on a meridian of symmetry.
 
+## 47. The fold on the two spheres together: Graeffe at infinity, Frobenius at `2` `[P]` / `[T]`
+
+**One map on every dimension `[P]`.** `\mathrm{Sym}^t(ℙ^1) = ℙ^t` (a `t`-set is its locator), the circle sits in `ℙ^2` as the conic of double points (`σ^2 = 4c`: the tangents), and the fold acts on all of them compatibly as `\mathrm{Sym}^t(z ↦ z^2)`. On locators this is the classical **Graeffe root-squaring step**:
+> `E_{T^2}(X^2) = ±E_T(X)\,E_T(−X)` — *multiply by the locator of the antipodes* (§31).
+On the Riemann sphere (`t = 1`) it fixes the two poles, its critical points. On the projective sphere (`t = 2`) it is `(σ, c) ↦ (σ^2 − 2c,\ c^2)`, i.e. `(S, D) ↦ (2S, 2D)` on the Möbius band of chords: `4`-to-`1`, **sending the core (the diameters, the horizon) onto the boundary (the tangents, the circle)** and the boundary to itself. It acts on
+*lines* (the belt), not on *points* (the caps): the image of a pencil is not a pencil, which is why incidences do not fold (§34) while periods do.
+
+**The same integer map at the two places `[P]`, `[T]`.** *At infinity* it doubles every angle: expanding on `\mathrm{Sym}^t(S^1)`, the torus where all the torsion lives. *At `2`* it is **Frobenius**: `E_T(X)E_T(−X) ≡ E_T(X)^2 \pmod 2`, so
+> **`e_j(T^2) ≡ e_j(T)^2 \pmod 2`, and the depth of every record doubles under the fold as long as it stays below `v(2)`** (`1 814/1 814` records of random pair-free sets at `n = 32`; the other `29` reach `v(2)`).
+So the fold is one map that *spreads* at the archimedean place and *squares* at the `2`-adic place, and the product formula ties the two rates: for a record with no odd primes, `Σ_g\log_2|e_j| = v(e_j)`, and both sides double. Roots of unity are exactly the points where both local heights vanish (on the unit torus at infinity, integral at `2`),
+so the height cannot separate anything here; what connects the places is this **equality of doubling rates**, and what breaks it is (i) reaching `v(2)` — the carries, the second digit, §41–45 — and (ii) the odd primes — the aliases, which the fold carries only through the norm (§34).
+
+`[D]` **What it explains.** Periodic structure survives the fold at both places (a coset is a fixed fibre of Graeffe and a Frobenius-fixed residue). Depth is a quantity that the fold can only double, never create below `v(2)`: a record deep after `k` folds was already non-unit before — which is the mechanism behind the total-depth law's
+"depth is stored in the Pascal row" (§30). And the horizon maps onto the circle: the core of dimension two becomes the boundary, the tangents, which are the lower dimension — the precise sense in which each dimension folds into the horizon of the one below.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
