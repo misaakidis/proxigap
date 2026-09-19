@@ -849,6 +849,13 @@ points degenerate under the fold (the diameter becomes a point), and the `3 584`
 `[D]` **So the fold treats the three kinds of vanishing differently.** Periodic structure folds as a configuration (a coset folds to a coset, the window halves: Theorem 6/9). Right-angle structure folds relation by relation, (Π) ↦ (N), and the incidence it produced is lost. An accident does not fold as a configuration at all: it folds only through the
 norm, to a statement about an orbit of configurations one level down, and finally to `p \mid N(α) ∈ ℤ`. This is why the fold induction closes on the census, says nothing about aliases, and why `(K2)` is a statement at the *bottom* of the tower (a lattice at the folded conductor) and not along it.
 
+## 35. The twist orbit on the horizon `[P]`
+
+`H(T^g) = g·H(T)` (the correction `(1−g)\,t\,n/2` vanishes mod `n` because `1−g` is even): **the horizons of the twist orbit of `T` are the twist orbit of the single horizon point `ζ^{H(T)}`**, i.e. all roots of unity of the same order `n/2^{v}`, `v = v_2(H(T))` — one whole level of the horizon's tree. The map `g ↦ gH` has fibre
+`\{g ≡ 1 \bmod n/2^v\} = \mathrm{Gal}(ℚ(ζ_n)/ℚ(ζ_{n/2^v}))`, so the orbit of `n/2` configurations covers its `n/2^{v+1}` horizon points `2^v`-to-one: **the orbit is wrapped `2^v` times around its horizon level — folded `v` times — and `v_2(H)`, the horizon depth, is an invariant of the orbit.** The mirror acts by `H ↦ −H`; the
+fold by `H ↦ 2H`, raising the horizon depth by one; the product of the horizons over the orbit is `1` (the norm of a root of unity), as the product of the records is the integer `N(α)`. So an accident, which folds to its twist orbit and the integer `N(α)` (§34), projects onto the horizon as a single level of the tree, covered `2^{v}` times; the
+horizon keeps the orbit's depth and forgets which member aliased. (Checked on random sets at `n = 32`.)
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
