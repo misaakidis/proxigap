@@ -1536,6 +1536,17 @@ If `i ∉ 𝔽_p` the same map identifies `ℙ^1(𝔽_p)` with the true circle `
 (iii) Over `ℂ` the compactified `γ`-line is the same Riemann sphere on which the polygon is the equator: the window-sliding path of §68 runs from inside the equator to outside through a point on it, and `J` is the reflection in the equator.
 `[D]` So "lines folding into circles toward infinity" is exact: at infinity the additive and the multiplicative pictures are one sphere with one marked point (line) or two (circle); separating the double point at `∞` into `0` and `∞` is the passage from `𝔾_a` to `𝔾_m`, and the tree appears on whichever circle has the `2`-power order.
 
+## 88. Sphere packing on the Riemann sphere: one sphere per place, and where the packing actually lives `[P]` / `[T]` (scratch) / `[X]`
+
+The bad `γ`'s of a line are points of `ℙ^1(K)`, `K = ℚ(ζ_{\hat n})`; every place `v` of `K` gives a Riemann sphere `ℙ^1(K_v)` with its chordal metric `δ_v`, and for `γ ≠ γ'` the product formula reads **`Σ_vd_v\log δ_v(γ,γ') = −d\,(h(γ)+h(γ'))`**: the total repulsion between two points, summed over all the spheres, is fixed by their heights.
+**At a split prime `𝔭`: a tiling into `p+1` discs `[P]`.** `ℙ^1(K_𝔭)` is the disjoint union of `p+1` residue discs (the branches at the Gauss point), and two bad `γ` collide in `𝔽_p` iff they lie in one disc (`δ_𝔭 < 1`). So `(★′)` is a **packing: at most one bad `γ` per disc**, and the budget says the occupied discs are a fraction `≤ 2^{−128}` of the sphere.
+`[X]` The product formula does not enforce it: a collision at `𝔭` costs `\log p` of repulsion, affordable as soon as `h(γ)+h(γ') ≥ \log p/d` (`≈ 2` bits per point at the prize, against heights of tens of bits) — the quantum of §54 once more.
+**At the prime `2`:** three discs at the first level (`ℙ^1(𝔽_2)`), then the tree; a centre of gravity `e_1(S)` lies in the disc of `1` or of `0` according to the parity of `|S|`.
+**At an archimedean place the points are *not* packed `[T]`.** For the folded circle `μ_{16}`: the `3^8 = 6561` centres of gravity of the ternary cube, seen at one embedding, fill a **regular `16`-gon** — the zonogon `Σ_a[−ζ^a, ζ^a]`, circumradius `1/\sin(π/16) = 5.126`, apothem `5.027`, both attained — with minimum distance `0.019` between distinct points: the cube projects onto the polygon, and crowds it (`2^{100}` points in a `128`-gon of radius `41` at the prize).
+**The packing lives in the product of all the spheres `[P]`/`[T]`.** Under the Minkowski embedding `1, ζ, …, ζ^{d−1}` are orthogonal of length `\sqrt d` (Gram matrix `d·I`, checked): `ℤ[ζ] = \sqrt d\,ℤ^{d}`, a *cubic* lattice, the ternary cube is an honest cube in it, and distinct centres of gravity are at distance `≥ \sqrt d` (`2.828` for `d = 8`, attained).
+So no single Riemann sphere sees the packing: at `∞` each sphere sees the shadow of a cube (a polygon), at `𝔭` each sphere sees occupied discs, and the statement that the two pictures are compatible — a cube point of `\sqrt dℤ^d` landing in a prescribed disc — is `(K)`.
+`[D]` Majorana's picture (§64) is the same sphere used the other way: there the stars of a locator sit on the equator; here the values `γ` of a pencil sit on the sphere, and `J` reflects them in the equator (§68).
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
