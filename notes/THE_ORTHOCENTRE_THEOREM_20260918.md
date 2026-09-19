@@ -2250,6 +2250,25 @@ At the rate `≈ (h/f)q^{−f}` per record (§58) a prime above `3` in the prize
 All the structure is at `2`; all the accidents are at the split primes; and the only odd prime the prize needs is its own.
 **`[T]`** `experiments/ns1006dg_odd_primes.py` (`1` s): OP1 residue degrees and the first split primes; OP2 the odd primes of three-point centres of gravity at `n = 16`, with the bound; OP3 coset invariance at `p = 97`; OP4 the prize figures.
 
+## 145. The general parametric equation of the octaves: `e·f·g = 2^{m−1}`, and at each octave exactly one of the three doubles `[P]` (classical) / `[T]` / `[D]`
+
+**The equation.** For every prime `p` and every level `m` (the `2^m`-gon, `h = 2^{m−1}`) the prime decomposes in `ℚ(ζ_{2^m})` with ramification `e`, residue degree `f` and `g` primes above it, and
+> **`e_m(p)·f_m(p)·g_m(p) = 2^{m−1}`, with `f_m(p) = \mathrm{ord}(p \bmod 2^m)` for odd `p`:**
+> | | `(e, f, g)` | what one more octave doubles |
+> |---|---|---|
+> | `p = 2` | `(2^{m−1},\ 1,\ 1)` | **the depth `e`**: one sheet, no phase; the new octave is a copy of everything below plus one new deepest division |
+> | `p` odd, `m ≤ u(p)` | `(1,\ 1,\ 2^{m−1})` | **the sheets `g`**: every accident is inherited, on twice as many sheets and in every copy of the smaller polygon |
+> | `p` odd, `m > u(p)` | `(1,\ 2^{m−u},\ 2^{u−1})` | **the field `f`**: the sheets are frozen, the residue field is squared, an accident now costs `p^{f}` and dies out |
+with `u(p) = v_2(p−1)` for `p ≡ 1 \pmod 4` (for `p ≡ 3 \pmod 4` the third row applies from `m = 2` on, `f_m = 2^{m−1−v_2(p+1)}` for `m ≥ 3`). **At each octave exactly one of depth, sheets, field doubles**, and which one is decided by `p` and by whether `p` can still draw the polygon. (`[T]` `145` (prime, level) pairs, `p < 120`, `m ≤ 6`, by factoring `x^h+1` over `𝔽_p`.)
+**Its three consequences, in parametric form `[P]`/`[T]`.**
+1. *Depth, level-free.* For every `2`-power root of unity `x ≠ 1`: **`w(1−x) = v(1−x)/v(2) = 2/\mathrm{ord}(x)`** — `1` for `−1`, `½` for `i`, `¼` for `ζ_8`, … at every level (`m ≤ 7`); and at every other prime a chord is a unit (§138). The ruler of §143 is this formula read in `v`-units.
+2. *The ledger.* For `α ≠ 0` at level `m`: **`\log_2|N(α)| = v(α) + Σ_{p\ \mathrm{odd}}f_m(p)\,n_p(α)\log_2p`**, `n_p` the number of sheets of `p` through `α` — *archimedean size `=` depth at `2` `+` accidents at the odd primes, each weighted by its field degree* (`120` random `α` at `n = 16, 32`: the `2`-part of the norm is the depth, every odd exponent is a multiple of `f_m(p)`). This is the one budget that everything is paid from (§139, §142).
+3. *The accident rate of one obstruction at `p`.* **`ρ_m(p) = g_m\,p^{−f_m} = 2^{m−1}/p`** for `m ≤ u(p)`, **`= 2^{u−1}p^{−2^{m−u}}`** beyond: it rises by exactly one bit per octave while the prime can draw the polygon and then collapses doubly exponentially — `p = 97` (`u = 5`): `−5.6, −4.6, −3.6, −2.6` bits at `m = 2,…,5`, then `−9.2, −22.4, −48.8`.
+**The prize in these coordinates.** `(p, m) = (r, 20)` with `u(r) = 32`: the second row, `(e,f,g) = (1, 1, 2^{19})` — all sheets, twelve octaves to spare — and `ρ = 2^{19}/r = 2^{−235.9}` per obstruction over all sheets, `2^{−254.9}` on the sheet of the domain; at `p = 2`, the first row, where all the structure is.
+(R) is a statement about the first row (what depth allows over `\barℚ`), (K) about one sheet of the second row, and the third row is why small primes never matter.
+`[D]` This is the decomposition law of `2`-power cyclotomic fields and nothing more — but it is the parametric form of the sentence it was asked for: *at `2` an octave adds depth; at an odd prime it adds sheets until the prime runs out of `2`-power roots of unity, and field degree afterwards.* It organises the problem; it does not bound the number of coincidences on a line.
+**`[T]`** `experiments/ns1006dh_parametric_equation.py` (`1` s): E1 the splitting law; E2 `w(1−x) = 2/\mathrm{ord}(x)`; E3 the ledger; E4 the accident rates by level.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
