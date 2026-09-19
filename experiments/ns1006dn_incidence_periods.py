@@ -8,6 +8,8 @@ and the agreement lives exactly M rungs below (|R| = t + M).  So  period = multi
        also at the odd rungs where no rotation period exists
   PR3  the prize: a* = 8193 is odd, so t* is odd and NO rotation period survives -- only plain simplices and the mirror; one rung below, a = 8192 = 2^13, all the
        periods 1, 2, 4, ..., 4096 occur
+  [CORRECTED in section 155 / ns1006dr]  PR1 and PR3 are about where a period is BORN (pullback certificates, |R| = t + M).  A bad point of a deeper rung is bad at every
+       shallower rung, so at the rung a EVERY period M < a is present, with 1 + floor(t/M) incidences (the pullback plus t mod M free points) -- also at the odd prize rung
 """
 import sys, random, math
 sys.path.insert(0, 'experiments')
