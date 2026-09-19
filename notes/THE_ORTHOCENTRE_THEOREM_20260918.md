@@ -1008,6 +1008,20 @@ The left side is `F_I(q^2) + F_A(q)F_I(q)` — Frobenius plus multiplication by 
 `[C]` **What remains for every `m`:** *a set `A ⊂ ℤ/2^k` that passes the first digit and is not contained in a coset of `2ℤ/2^k` has an odd power of `w` in `\tfrac12h_2(T_0) \bmod 2` below `\mathrm{ord}_wF_A`.* Given this, `h_2(T) ≢ 0 \pmod 4` for every pair-free `T ⊂ μ_{2^m}`, by the Lemma and induction — Schur-(K1) for `λ = (2)`, with a depth
 bound. The closed-chain statement of §44 is a consequence (an unsolvable linear system has a functional witnessing it), so it is not the statement to prove; this one is, and it is about two explicit invariants of `A`: the order of `F_A` and the odd part of one second-digit polynomial.
 
+## 46. Two spheres: the circle as an equator `[P]` (standard) / `[D]`
+
+**The projective sphere (the horizon is the equator).** The plane with its line at infinity is `ℝℙ^2`, and the circle is a conic in it: inside is the disc (the hyperbolic plane of §36), and **outside is a Möbius band — which *is* the Möbius band of chords of §3³¹⁄₃₂**, a chord corresponding to its pole. The core of the band is the set of diameters, whose
+poles are the points at infinity: *the horizon is the core circle of the second dimension.* On the double cover `S^2` the circle becomes two latitudes, the disc two polar caps, the chords the equatorial belt (de Sitter space: the space of lines of the hyperbolic plane), and the horizon the equator; the antipodal map of this sphere is the
+twist of the Möbius band.
+
+**The Riemann sphere (singularity and horizon are the poles).** On `ℙ^1(ℂ)` the circle is the equator, the centre `0` the north pole and `∞` the south pole. The fold `z ↦ z^2` has exactly two critical points, **the singularity and the horizon**; it doubles the equator and fixes both poles. The inversion `P ↦ 1/\bar P` (the axis duality `J` of §3⅞)
+is the reflection in the equator and exchanges the hemispheres. **Latitude is the radius**: `\log|P|` at infinity, `v(P)` at `2` (north pole `+∞`, south pole `−∞`, the equator the unit shell) — and by §39 the two latitudes run in opposite directions on average over the twists. Blowing up the poles gives two more circles: the tangent directions at
+`0` are the directions of the **diameters**, the tangent directions at `∞` are the **parallel classes**; the polygon marks `n` points on each, the fold doubles all three circles, and `J` exchanges the two polar ones — the pencil of diameters with the perpendicular parallel class, as found. A chord is a circle through the south pole, so *every
+chord passes through the horizon point*, and a pencil through `P` is the pencil of circles through `P` and `∞`: the centre (`P = 0`, the two poles: the meridians) and the horizon (`P → ∞`, a double point: circles tangent there) are its two degenerations.
+
+`[D]` In this picture Theorem O says: the meridians (diameters) and the circles tangent to one another at the south pole (a parallel class) are the only pencils of circles through the south pole that meet the equatorial polygon in more than three vertex pairs; orthocentre pencils pass through a point of `2`-adic latitude `0`, mirror pencils through any
+latitude on a meridian of symmetry.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
