@@ -7,7 +7,7 @@ classified as ALTITUDE (x_i' = -x_j x_l / x_i for some labelling: the three alti
       (for odd n, and for n = 4, 6, there is no triple point at all outside the centre and the vertices)
 """
 import cmath, math, itertools, collections
-def census(n):
+def census(n, triples=None):
     z = [cmath.exp(2j * math.pi * k / n) for k in range(n)]
     chords = list(itertools.combinations(range(n), 2)); pts = collections.defaultdict(set)
     for (i, (a, b)), (j, (c, d)) in itertools.combinations(enumerate(chords), 2):
@@ -35,7 +35,9 @@ def census(n):
     for key, S in pts.items():
         if len(S) < 3: continue
         npts += 1; mmax = max(mmax, len(S))
-        for tr in itertools.combinations(sorted(S), 3): res[kind(tr)] += 1
+        for tr in itertools.combinations(sorted(S), 3):
+            kd = kind(tr); res[kd] += 1
+            if triples is not None: triples.append((kd, [chords[i] for i in tr]))
     return npts, mmax, dict(res)
 if __name__ == "__main__":
     holds, fails, empty = [], [], []
