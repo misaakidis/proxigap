@@ -2314,6 +2314,22 @@ Both are instances of one principle, *coincidence `⟹` symmetry or incidence*: 
 `[D]` What this adds to the programme is a test and a bookkeeping device: the orbit of a coincidence under `⟨3⟩` separates the exact from the accidental, and an alias pays for each pair of sheets it occupies out of the archimedean budget. What it does not add is the bound — how many winding-breaking coincidences one line can carry at `r` is still (K).
 **`[T]`** `experiments/ns1006dk_prime_symmetries.py` (`8` s): S1 sheets per coincidence and the equivalence with exactness; S2 closure of the alias sets under the twists at split primes and over `𝔽_{49}`, and of the true triples under all twists; S3 the prize prime.
 
+## 149. The incidences come from the rungs below, and symmetry decides from how far below `[P]` / `[T]` / `[D]`
+
+**The statement `[P]`.** A line `ℓ ⊂ W_R` with `|R| = t + j` is a *correlated agreement at the rung `a − j`* — both words agree with the code off the same `t+j` points. Write its points as `Σ_{x∈R}(a_x + γb_x)\,\mathrm{tone}(x)` and let **`ρ(x) = −a_x/b_x`**, the *ratio map* `R → ℙ^1`. Seen from the rung `a`:
+> **the bad points of `ℓ` with certificates inside `R` are exactly the values of `ρ` taken at least `j` times** — the level sets of size `≥ j` — so there are at most `(t+j)/j` of them. In word form: for representatives `(U', W')` of the line with `k+a−j` common zeros, the bad `γ` of this kind are the `γ` at which `U' + γW'` has `j` further zeros, the correction by a code word being *linear in `γ`*.
+So an **incidence** (§148) is not a new object: it is a correlated agreement of a lower rung seen from above. `j = 1`, the rung immediately below, gives the `t+1` facets of the simplex of §132; the several simplices through one line are several pairs of representatives of the same two syndromes; and the `≈ N^2/a` of §115 counts the correlated agreements of the rung `a−1` that one line can carry at once.
+`[T]` `(16,8)`, `a = 4`, large prime: `j = 1` gives exactly `t+1 = 5` bad points, the values of `ρ`; `j = 2` gives **none** for a generic line and `(t+2)/2 = 3` when the ratios are paired by design (`20` lines each).
+**Symmetry decides from how far below `[P]`/`[T]`.** If `R` and the coefficients are invariant under a group `H` of symmetries of the drawing, `ρ` is constant on the `H`-orbits, so its level sets have the size of an orbit *for free*: a correlated agreement `|H|` rungs below shows up as incidences at the rung `a` without any design. With the mirror `x ↦ 1/x` — the one twist that survives at every prime (§148) — `30` symmetric lines inside `W_R`, `|R| = t+2` (three mirror pairs, equal coefficients on each pair), carry exactly `(t+2)/2 = 3` incidences at the rung `a`, each certificate being `R` minus one mirror pair.
+At a non-split prime Frobenius does the same for lines defined over the prime field (`ρ(x^p) = ρ(x)^p`). So the symmetries of the prime are exactly what lets incidences climb more than one rung: at the prize prime that group is `\{±1\}`, and incidences can come from at most two rungs below without being designed coincidence by coincidence.
+**The two ladders `[D]`.** This is the same inheritance as along the octaves (§143, §145), on the other axis:
+| | what is inherited | from where | multiplied by |
+|---|---|---|---|
+| octaves (`m`) | an accident of the `2^{m−1}`-gon | the polygon below | the sheets, while `p` can draw the polygon |
+| rungs (`a`) | a correlated agreement at the rung `a−j` | the rungs below | the orbits of the symmetries of the drawing (`j = |\text{orbit}|`) |
+What is *not* inherited on either ladder is the periodic family: there the correcting code word is not linear in `γ`, the certificates are unions of cosets and not complements of level sets, and the count is exponential in `n/M` instead of polynomial. That is the part of the inverse theorem which is about symmetry proper (§148); the incidences are its bookkeeping part — every one of them is accounted for by a correlated agreement below, and their number on a line is bounded by how many such agreements it can hold, `⌊(N−2)/(a−1)⌋` for `j = 1`.
+**`[T]`** `experiments/ns1006dl_rung_below.py` (`5` s): I1 level sets for `j = 1, 2`; I2 the mirror-symmetric lines.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
