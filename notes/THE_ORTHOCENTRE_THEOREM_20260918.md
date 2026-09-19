@@ -904,6 +904,21 @@ So the orbit measure is *exactly* Haar measure plus a signed sum over the lattic
 `\exp(O(t^2))` of §22 and does not give uniformity in `t`: the box `\{−2..2\}^t` has `5^t` vectors, and nothing here prevents a different short vector for each of exponentially many sets. What it adds is an exact, checkable necessary condition for piercing a rational line — a short vector in one explicit lattice — which turns the search for
 unknown families at the rung (§25) into a lattice enumeration rather than a search over sets.
 
+## 39. Rigidity on the axis of the sketch, by trigonometry — from the horizon to the singularity `[P]` / `[T]`
+
+Take the mirror axis of the sketch as the `x`-axis. A chord with midpoint direction `S` and half-width `D` meets it at **`ρ = \cos D/\cos S`**: `ρ = ∞` is the horizon (the chords parallel to the axis, `\cos S = 0`), `ρ = 0` the singularity (the diameters, `\cos D = 0`), `ρ = ±1` the two vertices on the axis (`D = ±S`).
+
+**Proposition (axis rigidity).** *For chords that are not diameters, not parallel to the axis and not through its vertices: `\cos D_1\cos S_2 = \cos D_2\cos S_1` iff `(S_2, D_2) = (±S_1, ±D_1)` — the same chord or its mirror image. Hence every point of the axis other than the centre, the two vertices and infinity lies on the diameter and on **at most one**
+mirror pair: between the horizon and the singularity the `(n−4)^2/4` mirror pairs cross the axis at pairwise distinct points.* Proof. Product-to-sum: `\cos(D_1+S_2) + \cos(D_1−S_2) − \cos(D_2+S_1) − \cos(D_2−S_1) = 0`, four cosines at multiples of `π/n`. `1, \cos(πk/n)`, `1 ≤ k < n/2`, are `ℚ`-independent, so the terms cancel in pairs.
+*Left with left:* `2\cos D_1\cos S_2 = 0` — a diameter or a chord parallel to the axis. *Left with right:* either `D_1+S_2 ≡ ±(D_2+S_1)` and `D_1−S_2 ≡ ±(D_2−S_1)`, or `D_1+S_2 ≡ ±(D_2−S_1)` and `D_1−S_2 ≡ ±(D_2+S_1)`; adding and subtracting, the eight sign choices give exactly: `(S_2,D_2) = (S_1, ±D_1)` (the same chord), `(−S_1, ±D_1)`
+(the mirror image), or `D_1 ≡ ±S_1` (the chord passes through a vertex of the axis). ∎ This proves directly the step of the census (§2) that used Theorem O ("no two pairs meet the axis at the same point"), and with the diameter it is the mirror case of Theorem O by pure trigonometry. `[T]` `experiments/ns1006ak_axis_rigidity.py`:
+`36, 196, 900` distinct axis points `= (n−4)^2/4` at `n = 16, 32, 64`, one mirror pair each.
+
+**The two places read the axis in opposite directions `[P]`, `[T]`.** `ρ` is a ratio of cyclotomic units times powers of `1−ζ`, so only the prime `2` divides it and the product formula reads
+> **`Σ_g\log_2|ρ^g| = v(ρ) = v(2\cos D) − v(2\cos S)`** (checked for all `72, 392, 1 800` chords).
+A point that is `2`-adically near the singularity (`v(ρ) > 0`) is, on average over the twisted drawings, archimedeanly **far** from the centre, and a point `2`-adically near the horizon is on average near the centre: going from the horizon to the singularity in the tree is going from the singularity to the horizon on the (averaged) circle. The
+unit shell `v = 0`, where the orthocentres live, is where the two directions balance: `∏_g|ρ^g| = 1`.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
