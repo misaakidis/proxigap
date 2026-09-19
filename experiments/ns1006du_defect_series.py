@@ -1,4 +1,5 @@
 r"""The geometric series of the defect, from the infinity horizon, by cliques.   Harness for notes/THE_ORTHOCENTRE_THEOREM_20260918.md section 158.
+[CORRECTED in section 159 / ns1006dv]  the root of the clique tree is the SINGULARITY (all points = 1 at the place 2), not infinity; infinity is at the leaves.
 A rotation clique is a coset of mu_(2^i) (positions: a + (n/2^i) Z/n).  Every T in Z/n is uniquely the disjoint union of its MAXIMAL cliques; type w = (w_0..w_m), w_i = number of size 2^i.
   DS1  t = sum w_i 2^i (the density t/n = sum_j w_(m-j) 2^-j is a series over the balls of Z_2, read from the root = the infinity horizon), and the census by type is the product
        #T(w) = prod_i binom(U_(i+1), w_i) 2^(w_i),  U_(i+1) = (n - sum_{l>i} w_l 2^l) / 2^(i+1)  the open cosets one level up        (all 65 536 subsets of Z/16)
