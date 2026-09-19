@@ -1,4 +1,4 @@
-# HANDOFF — second and third sessions of 2026-09-19 (orthocentre note §51–§113)
+# HANDOFF — second and third sessions of 2026-09-19 (orthocentre note §51–§114)
 
 *Supersedes the addenda §6–§7 of `notes/HANDOFF_20260919.md` (that file still indexes §0–§50). Everything below is in the repository, committed (last commit
 `e85a88e4` + this file), nothing pushed. Status tags as in `AGENTS.md`.*
@@ -48,6 +48,9 @@ classes on one line against `6.84` (the generic bound misses by `0.04` bits; the
 - Termwise half-octave law false (§106) — the campaign's refuted per-octave law again. Section-maximised depth is not an invariant either.
 - "No record `≡ 0 \bmod 4`" holds through `h = 16` (358 cases, linear algebra) and **fails at `h = 32`** (wall family, `j = 15`, §107): the second-digit statement must be a bound.
 - "Troubling line ⟺ degenerate folded conic" is exact on the `364` sparse lines at `(16,8)` and **false at `(3,2)`** (`593` exceptions, §94); "troubling ⟺ meets the poles" does not discriminate (§95).
+- **Routh's algorithm as an induction on degree for (TD₂)** (§114, added after this handoff was first written): termwise Fischer false (4-arc); the law along the Routh orbit false
+  (`516/6435` at `n = 8`); the tail law `Σ_{j≥k}v(e_j) ≤ v(Δ_{n−1}/Δ_{k−1})` holds for `n ≤ 7` and fails exactly twice at `n = 8` (`\{0,1,4,6,9,10,11,15\}` and its mirror: `D = Ω = 52`, `v(e_4) = 28`).
+  Kept from it `[P]`/`[T]`: (TD) is Hadamard's inequality for the Hurwitz matrix read at the place `2`; `Δ_k = Σ_{|S|=k}e(S)\mathrm{Vand}(S)`; Routh `=` `c^2`-weighted deletion, pivot ratio `=` mean centre of gravity of the complements; `n` even: every second pivot a unit.
 - RH / Bost–Connes / circle method / "cosmological prime" readings give totals, averages and laws, never the accidents of one prime (§60, §61, §63, §75). Refined symmetric-record prediction of §58 overshoots (twist unresolved).
 - Single graded products do not reach `(K1)` beyond degree `2` (§52).
 
@@ -64,9 +67,9 @@ classes on one line against `6.84` (the generic bound misses by `0.04` bits; the
 §51–52 degree-`2` theorem, graded products · §53, 57 figures · §54–55, 58 spins, the two ends of the tower · §56, 59 sweep to capacity, octave types · §60–63, 65, 71–77 places, Proth form,
 Goldbach/Helfgott, prime/coprime · §64, 66–70 Hankel pencil, Proth-shape lines, residues, duality, `(3,2)` · §78 audit · §79–81 Klein group, inductions, pole lemma · §82–90 cube, packings,
 tiling, spheres, surface tension · §91 (BF) false · §92–93 short vectors, energy ledger · §94–96 folded conic, poles, which axis is folded · §97–104 waves, Haar, baseband, carrier, frequency
-domain, residual frequencies · §105 the fundamental question · §106–107 the invariant · §108–110 lacunary series, the horizon, centres of gravity · §111–113 orthoplex, prime orbits, squeezing.
+domain, residual frequencies · §105 the fundamental question · §106–107 the invariant · §108–110 lacunary series, the horizon, centres of gravity · §111–113 orthoplex, prime orbits, squeezing · §114 Routh's algorithm.
 
-Scripts `experiments/ns1006ar … ns1006cb` (one per section with a `[T]`; each file's docstring states what it checks). Figures: `notes/fig_rung_curves.svg`, `fig_root_tiling.svg`,
+Scripts `experiments/ns1006ar … ns1006cc` (one per section with a `[T]`; each file's docstring states what it checks). Figures: `notes/fig_rung_curves.svg`, `fig_root_tiling.svg`,
 `fig_fold_zoom.svg` (animated), `fig_prime_orbits.svg`.
 
 ## Fence
