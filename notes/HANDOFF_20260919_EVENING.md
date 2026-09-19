@@ -1,0 +1,76 @@
+# HANDOFF — second and third sessions of 2026-09-19 (orthocentre note §51–§113)
+
+*Supersedes the addenda §6–§7 of `notes/HANDOFF_20260919.md` (that file still indexes §0–§50). Everything below is in the repository, committed (last commit
+`e85a88e4` + this file), nothing pushed. Status tags as in `AGENTS.md`.*
+
+**The prize is not proved. `(K1)` is not proved. (R), (K), Step B, `(★′)`, (O3)–(O6) are open.**
+
+## 0. Read first
+
+1. `notes/THE_PARAMETRIC_FRAME_20260919.md` — one page: the parametric statement, nine mechanisms M1–M9 as lemmas, the two missing theorems **(R)** rigidity over
+   `\barℚ` and **(K)** independence at the prime, how the answer falls out, and the fundamental question.
+2. `notes/THE_ORTHOCENTRE_THEOREM_20260918.md` §78 (audit against O026), §91 (**(BF) is false**), §105 (what has to be pinned down), §106–§107 (the fold-closed
+   invariant: found below `w = 1`, not above).
+3. `PRIZE_GRAPH.md` and `notes/HANDOFF_O026_20260906.md` for the campaign's scoreboard (the authoritative list of open items).
+
+## 1. The fundamental question (§105)
+
+*When roots of unity of `2`-power order cancel additively, is the fold the only reason — and does reduction modulo the prime add nothing in the worst case?*
+To pin down, in order: **(R)** an inductive invariant closed under the fold *and* the colour split (see §3 below for what is known); **Step B**, the exact count of top
+classes on one line against `6.84` (the generic bound misses by `0.04` bits; the budget is a Hamming ball of radius `≈ 62.8` in `\{0,1\}^{128}`, §86);
+**(K)** the worst-case lattice statement at the specific prime (not uniform in the prime: Goldilocks `p = N(1 − 4ζ^{10} + 2ζ^{21})`, §72) and the one enumeration for `(★′)`.
+
+## 2. Proved this day `[P]` (believed new unless marked; none of it proves the prize)
+
+| § | statement |
+|---|---|
+| 51 | `e_2(T), h_2(T) ≢ 0 \pmod 4` for every pair-free `T`, every `m`: the cross chords between the two colour classes sum to the product of their centres of gravity. With O026 §79 (`e_3 ≠ 0`) and the mirror law: no record vanishes for `|T| ≤ 7`. |
+| 54, 58 | spin ladder: an accident is a path of forced spins from `p \mid N(α)`; free node costs `p^2`; accident primes per record `≈ (h/f)p^{−f}`, the split prime is the worst case. |
+| 59, 85, 104 | normal forms: `L_T = ∏_B(Y^{|B|} − c_B)` over maximal `2`-adic balls; `p_j(T) = Σ_{|B| \mid j}|B|c_B^{j/|B|}`; Lucas = the fold. |
+| 62, 89 | exact alias law: `P(T\text{ pierces}) = (1+p)/(1+p^a)` projectively (`= [a]_p[2]_p/[2a]_p`, points of the Segre surface), `(p^a−1)/p^{2a−1}` for finite `γ` (`[X]` corrects §10 by `1−1/p`); compound Poisson. |
+| 64, 103 | certificates are eigenvectors of the Hankel pencil `H_u + γH_w`; three spectral regimes (the prize rung is in the continuous one); for `t ≤ N/2` a fold carries at most two bad `γ`. |
+| 67–68 | on two-term / mirror lines the bad `γ` are ratios of consecutive records of the folded set `=` ratios of residues; `B(\hat n, s)`; the window path `γ_{s+1−l} = J(γ_l)`, `∏γ_l = e_s`. **Special cases of O026 §§115–116, 136, 169–170 (§78).** |
+| 69 | duality `\dim\mathrm{Lines}(F) = h^1(Z_F)` (special point sets on (γ-line) × (polygon)); fold doubling `\mathrm{Lines}(F) ≅ \mathrm{Lines}(F')^2`, `(n,N,a) ↦ (n/2,N/2,a/2)`. |
+| 70, 81 | a `(3,2)` line **is** three chords; certificates = members of the net `⟨Q_2Q_3,Q_3Q_1,Q_1Q_2⟩` with three polygon roots = collinear triples on a `3`-nodal quartic; concurrent case `≤ 3` bad `γ` by Theorem O. Pole lemma: a positive-dimensional family forces `p_{r,r+1} = 0` or `P_r(η) = 0` at a root of unity or a chord on the polygon (`0` exceptions on `4 580` integer lines). |
+| 75 | large-field theorem: every rung `a ≥ 2` is safe once `\log_2p ≥ 128 + \log_2\binom n{N−a}` (`≈ 10^6` bits at the prize); why the circle method cannot close the gap. |
+| 79, 100, 107 | parity/sign: `ι` (sign) acts on the index parity of records, `τ` (Galois half-turn) on their value parity, both through the fold character `χ`; four pure Klein components; residues free on full fibres, locked on half fibres (`Λ^- = xΛ^+`); all sign dependence is the multiplicative character `B_N = ∏(1−yz)/(1+yz)`; mod `4` it is additive, and "some section has `e_j ≡ 0 \bmod 4`" `⟺ κ_j(A) ∈ V_j(A)` (`𝔽_2`-linear). |
+| 99 | Ramanujan sums `c_{2^k}` are the Haar wavelets of the tree (ternary word = top-octave details); explicit formula `\frac1nΣ_{d\mid\gcd(n,t)}(−1)^{t+t/d}c_d(s)\binom{n/d}{t/d}` for a root-of-unity row. |
+| 106 | **saturation identity** `\min(w(e_j(T^2)),1) = 2\min(w(e_j(T)),½)`; `(TD_{2^{−K}})(T) ⟺ (TD_1)(T^{(K)})`: the fold-closed invariant for all depth below `w = 1` is the first-digit law on multisets. |
+| 109 | arcs in closed form (Gaussian binomials): exact depths, (TD) for arcs `= (n−1)G(n) ≤ 3Σ_{m<n}G(m)` (checked to `2^{16}`). |
+| 111–113 | the polygon is the orthoplex in `ℤ^h`, pair-free sets its faces, chords the root system `C_h`, `ζ` the Coxeter element of `B_h` (exponents = sheets); orbits of a prime (rotate, reflect, conjugate, squeeze); both "squeeze to a line" limits. |
+
+## 3. Refuted or retracted this day `[X]` — do not retry
+
+- **(BF), the butterfly inequality, is FALSE** (§91): `T = \{4,7,8,12,18,26,28,34,47,54\} ⊂ ℤ/64`, `D(T) = 74 > 48 + 8 + 16`; first failure at conductor `64`; (TD) itself unviolated.
+  Exact structure at two odd points: `v(e_j) = \min(δ_j, β+α_{j−1}) + [\text{tie}]`, `δ_j = v(e_j(S ∪ \{±ρ\}))`. Violations occur only when a child has `≥ 2` quarter-turn pairs (§96): the fold *creates* antipodal pairs.
+  Recorded also in `THE_TOTAL_DEPTH_LAW` §3½ and the parametric frame.
+- Generalised non-lacunarity ("support of `L_T` = subset sums of ball sizes") false: `612/32767` at `n = 16` (§85). Balls of different sizes interfere.
+- Termwise half-octave law false (§106) — the campaign's refuted per-octave law again. Section-maximised depth is not an invariant either.
+- "No record `≡ 0 \bmod 4`" holds through `h = 16` (358 cases, linear algebra) and **fails at `h = 32`** (wall family, `j = 15`, §107): the second-digit statement must be a bound.
+- "Troubling line ⟺ degenerate folded conic" is exact on the `364` sparse lines at `(16,8)` and **false at `(3,2)`** (`593` exceptions, §94); "troubling ⟺ meets the poles" does not discriminate (§95).
+- RH / Bost–Connes / circle method / "cosmological prime" readings give totals, averages and laws, never the accidents of one prime (§60, §61, §63, §75). Refined symmetric-record prediction of §58 overshoots (twist unresolved).
+- Single graded products do not reach `(K1)` beyond degree `2` (§52).
+
+## 4. Next actions
+
+1. **The invariant above `w = 1`** (§107): run the `κ_j ∈ V_j` criterion at `h = 32` over structured folds to map which `(A, j)` admit a mod-`4` zero; look for the bound (not non-vanishing) that is inherited through `E_{T_0} = E_{S_0}E_{ζU_0}` and carries `q` (quarter-turn pairs) alongside `D` (§96).
+2. **`(TD_1)`/(TD₂)** in the horizon (§106, §109): the first-digit law on multisets — elementary, unproved, and by the saturation identity it carries every truncated law.
+3. **Step B** in the language of §70 and O026 §169: three chords / nodal quartic at `t = 3`; then the quadratic-per-`59`-set at the rung.
+4. `(3,2)` non-concurrent chords: `O(1)` collinear polygon triples on a `3`-nodal quartic outside diameter pencils, parallel classes, mirrors — (I) with a usable constant.
+5. Carry-overs from `HANDOFF_20260919.md` §5 (audit of the `14·\mathrm{Area}` bound; pencil statement for all petal sizes).
+
+## 5. Index of the day's sections (orthocentre note)
+
+§51–52 degree-`2` theorem, graded products · §53, 57 figures · §54–55, 58 spins, the two ends of the tower · §56, 59 sweep to capacity, octave types · §60–63, 65, 71–77 places, Proth form,
+Goldbach/Helfgott, prime/coprime · §64, 66–70 Hankel pencil, Proth-shape lines, residues, duality, `(3,2)` · §78 audit · §79–81 Klein group, inductions, pole lemma · §82–90 cube, packings,
+tiling, spheres, surface tension · §91 (BF) false · §92–93 short vectors, energy ledger · §94–96 folded conic, poles, which axis is folded · §97–104 waves, Haar, baseband, carrier, frequency
+domain, residual frequencies · §105 the fundamental question · §106–107 the invariant · §108–110 lacunary series, the horizon, centres of gravity · §111–113 orthoplex, prime orbits, squeezing.
+
+Scripts `experiments/ns1006ar … ns1006cb` (one per section with a `[T]`; each file's docstring states what it checks). Figures: `notes/fig_rung_curves.svg`, `fig_root_tiling.svg`,
+`fig_fold_zoom.svg` (animated), `fig_prime_orbits.svg`.
+
+## Fence
+
+Every `[P]` has its proof or derivation in the note; every count is exact in its stated range and no further; papers (Helfgott ×2, Aliev–Smyth) were read through machine summaries
+or from memory where marked. The day's main negative result is that the node step of the total-depth induction is false; its main positive ones are the degree-`2` theorem, the
+fold-closed first-digit invariant, and the normal forms (three chords, Klein components, the character `B_N`). **The prize is not proved.**
