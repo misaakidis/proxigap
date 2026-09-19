@@ -1066,6 +1066,25 @@ two such vectors gives digits in `\{−2,…,2\}` — the box of short vectors o
 `(\mathrm{occ}(y), \mathrm{occ}(−y))` become a new digit `\mathrm{occ}(y) − \mathrm{occ}(−y) ∈ \{0,±1\}`, with the state "both" again invisible: ternary once more, the old top position-bit now playing the chirality (§48). So the tower is an alternation *ternary (a set at level `k`) → binary (its support) → ternary (a set at level `k+1`)*, the binary
 tree carrying the positions and the carry cocycle converting position-bits into signs at each step.
 
+## 50. What the carries are, and how they fold into the horizon `[P]` / `[D]`
+
+**One carry, three appearances.** (i) *Positions:* `\mathrm{carry}(a,b) = [a+b ≥ h]`, the overflow of adding two exponents — the `2`-cocycle of `ℤ/2 → ℤ/n → ℤ/h`, the sign in `ζ^aζ^b` (§49). (ii) *Digits:* a coefficient `2` is `h` units of depth, `2 = \text{unit}·(1−ζ)^h`; by Kummer–Legendre the number of carries in adding integers is a
+`2`-adic valuation, `\#\text{carries}(A_1+⋯+A_t) = Σs_2(A_i) − s_2(ΣA_i) = v_2\big((ΣA_i)!/∏A_i!\big)`. (iii) *Records under the fold:* `e_j(T^2) = e_j^2 + 2C_j` (§48). They are the same thing: an overflow in the exponents is a sign, a sign turns a `1+1` that would cancel into a `2`, and a `2` is a full turn of depth.
+
+**Every record is a cloud of horizons `[P]`.** The horizon of a set `S` is the point `∏_{x∈S}x = ζ^{Σ_{i∈S}A_i}` of the horizon circle (§30, up to the half-turn `(−1)^{|S|}`). Hence
+> **`e_k(T) = Σ_{S⊂T,\ |S|=k}\ \mathrm{horizon}(S)`, `h_k(T) = Σ_{\text{multisets}}\mathrm{horizon}(S)`:** *the `k`-th record is the centre of gravity of the horizons of the `k`-subsets.*
+A record vanishes iff that cloud balances on the horizon circle; its depth is how nearly it balances `2`-adically. For `k = 2` the horizon of a pair is its **oriented direction** `A_i + A_j \bmod n`: the chords and tangents of §9 *are* the `2`-horizons.
+
+**How the carries fold into the horizon.** The horizon of `S` is computed by adding the exponents with all their carries; the fold acts on the horizon circle by `H ↦ 2H`, deleting the top binary digit. So:
+- the cloud **after one fold** — the unoriented directions, the counts `R(c)` — is the *first digit*: it depends only on the positions mod `h`, no carry and no chirality enters (the characteristic-`2` shadow, digit locality);
+- the **top digit of each cloud point** — its sheet over the folded horizon — is `Σ_{i∈S}ε_i + \text{(carry into the top position)}`: the *second digit*, chiralities plus carries (§41);
+- each further fold peels the next digit, whose carry is the ripple from the digits below (§48).
+**The carries are the fibre coordinates of the fold on the horizon circle**: what the fold forgets about each sub-horizon is exactly one carry-plus-chirality bit, and the tower of digits of a record is the tower of sheets of its horizon cloud.
+
+`[D]` **Relation to the problem.** (K1)/(TD): a record of a pair-free set cannot vanish — the cloud of `k`-horizons cannot balance — and its depth is bounded by the energy; digit by digit this says the sheets of the cloud cannot be arranged to cancel, the arrangement being constrained because all `\binom tk` sheets are determined by only `t`
+chirality bits and one fixed cocycle (§41, §45). The census: on a periodic set the cloud is a union of full fibres of the fold and balances identically at every level — the only way, conjecturally, to balance it (and the mirror pairs the cloud with its conjugate). Aliases: the cloud balances modulo one prime of one sheet of the *other*
+tree (§33), with no relation to these carries. So the carries are the entire content of the `2`-adic side of the prize: **the prize's exact statements say that the horizon clouds of an unsymmetric set never balance, and the carries are the digits in which that failure has to be read.**
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
