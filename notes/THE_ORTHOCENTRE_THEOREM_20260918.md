@@ -2342,6 +2342,21 @@ Brute force over all `89 030` lines of `ℙ^3(𝔽_{17})`, `(n,N) = (8,4)`: `4 9
 `[D]` **So there are two geometric series, one for each kind of coincidence.** *Accidental* incidences: ratio `1/p` per rung, from the cell structure of the Grassmannian — exact, and negligible at the prize (`p^{1−a}` with `a = 8193`). *Structural* incidences: ratio `½` per octave, from the fold — exact for `M < a`, polynomial in size (`≈ 2t` in total, times the `≈ N/a` agreements a line can hold). Neither series contains the exponential census of the periodic family at `M ≥ a`; they give all the incidences, and the incidences are the part of the problem that is already under control.
 **`[T]`** `experiments/ns1006dm_incidence_series.py` (`11` s): GS1 the exact incidence counts over all lines of `ℙ^3(𝔽_{17})`; GS2 the symmetric incidences `1 + t/M` and the transition at `M = a`.
 
+## 151. The periods of the incidences: period `=` multiplicity `=` number of rungs below, and the ruler decides which occur `[P]` / `[T]` / `[D]`
+
+**What a period is here `[P]`.** A rotation-symmetric incidence family (§150) has a period `M = 2^i`: the agreement set `R` is a union of cosets of `μ_M`, the ratio map is constant on cosets, its level sets *are* the cosets, and the agreement lives exactly `M` rungs below (`|R| = t + M`). So for these families **period `=` multiplicity of the level sets `=` number of rungs below.** (Designed incidences need no period at all: any partition of `R` into blocks of size `j` will do, §149; the periodic ones are those a symmetry of the line supplies for free.)
+**Which periods occur at a rung `[P]`/`[T]`.** Two conditions: **`M < a`**, so that `|R| = t + M < N` is a genuine constraint (at `M = a` the periodic line takes over, §150), and **`M \mid t`**, so that `R` minus a coset has exactly `t` points. With `N` a power of two `v_2(t) = v_2(a)`, hence
+> **the periods at the rung `a` are the powers of two dividing `a` and smaller than `a`; the largest is the ruler `2^{v_2(a)}`, capped below `a`** — and each carries exactly `1 + t/M` incidences.
+Checked at every rung of `(16,8)` and `(16,4)` (whenever `M \mid t`, `M < a`: the count is exact on `6` random lines; otherwise no such agreement exists):
+| `(16,4)`, `a =` | `2` | `3` | `4` | `5` | `6` | `7` | `8` | `9` | `10` | `11` |
+|---|---|---|---|---|---|---|---|---|---|---|
+| periods | `1` | `1` | `1, 2` | `1` | `1, 2` | `1` | `1, 2, 4` | `1` | `1, 2` | `1` |
+| incidences `1 + t/M` | `11` | `10` | `9, 5` | `8` | `7, 4` | `6` | `5, 3, 2` | `4` | `3, 2` | `2` |
+**The mirror has no such restriction `[T]`.** Mirror agreements — `R` made of mirror pairs, plus a fixed point when `t` is odd, `|R| = t+2` — carry `(t + 2 − f)/2` incidences (`f` fixed points) at `a = 3, 4, 5` alike: the one symmetry that survives at every prime (§148) also survives at every rung.
+**The prize `[P]`.** `a^* = 8193` is odd, so `t^* = 516\,095` is odd and **no rotation period survives at the answer rung**: its incidences are plain simplices and mirror agreements, nothing else. One rung below, `a = 8192 = 2^{13}`, `v_2(t) = 13` and every period `1, 2, 4, …, 4096` occurs. The `+1` in `a^* = 2^s + 1` is, for the incidences, exactly the step off the ruler's highest tooth onto an odd rung.
+`[D]` This is a statement about the symmetric *incidences* only. It is consistent with, but not the same as, the campaign's reason for the step (M5: a period-`M` family reaches the rung `2M` with a sign row and not `2M+1`, by window rows); there the certificates may carry defect points, which the incidence construction does not allow. What the two have in common is the ruler: on the ladder of rungs, as on the ladder of octaves (§143), what can be periodic at a given place is decided by the power of two dividing its index.
+**`[T]`** `experiments/ns1006dn_incidence_periods.py` (`55` s): PR1 the table above at every rung of `(16,8)` and `(16,4)`; PR2 the mirror agreements at odd and even rungs; PR3 the prize arithmetic.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
