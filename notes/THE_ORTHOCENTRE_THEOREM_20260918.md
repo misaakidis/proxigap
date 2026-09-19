@@ -2793,6 +2793,30 @@ Consequences, branch by branch: a branch with `T_o` alone, or with one of `T_a, 
 
 **6. What is left `[D]`.** Theorem O₃ is now equivalent to two symbolic statements: **(i) Cases B and C do not occur** for three disjoint polygon fibres — both foci cannot fall into the singularity; **(ii) in Case A the unit `σ` is a vertex of the fibre through it.** For (ii) the natural tool is Kronecker's theorem: `σ = H_i − λ_i\barπ` is an algebraic integer, integral at every odd prime because `λ_i − λ_j` is a unit there, and every Galois conjugate of a rich pencil is a rich pencil; so it would suffice to show `|σ| ≤ 1` for every rich pencil — *the centre of the tangent conic is at distance at most `½` from `O`* — which is a statement at infinity about a Poncelet family with three members on a regular polygon. For (i) the parity law and the two relations of §2 are the available constraints; neither (i) nor (ii) is proved here. The lemmas of 1–5 hold for all `m`; 2 and 5 for all `d`. **(R) is not proved; the prize is not proved.**
 
+## 175. The polynomial and the series that identify exactly what the prize needs `[P]` / `[C]` / `[D]`
+
+*Symbolic; the only numbers are evaluations of binomial coefficients.* Inputs from the campaign are marked `[C]`: (R), (K), and the layer frame of §25–§27/§86 (O026 Theorem 9, M5–M6).
+
+**1. The census polynomial of the tree `[P]`.** Mark a maximal clique of size `2^i` by `x_i` (§158). Reading the tree from the root: a node is either one clique, or the product of its two children — except that two full children merge:
+> **`Φ_m = Φ_{m−1}^2 + (x_m − x_{m−1}^2)`, `Φ_0 = 1 + x_0`** — the generating polynomial of all subsets of the `2^m`-gon by clique type; the iteration `z ↦ z^2 + c_m` with `c_m = x_m − x_{m−1}^2` the *fold defect*. Specialisations: `x_i = x^{2^i}` kills every `c_m` and gives `(1+x)^n`; marking cosets of `μ_M` by `y` and all other points by `z`,
+> **`Ψ_M(y, z) = \big(y + (1+z)^M − z^M\big)^{n/M}`**, in which the term `Mz^{M−1}` of the bracket is *the hole* (§158). At the prize (`M = 2^{13}`, `t^* = 63M − 1`) the certificates of the top class are `[y^{62}z^{M−1}]Ψ_M = \binom{128}{62}\binom{66M}{M−1}`, of which `\binom{128}{62}·66·M` are hole-type; by §167–§168 none of the `z`-part moves `γ`: **only the `y`-part counts.**
+
+**2. The series of the rung `[P]`.** Folding `s` times sends `(n, N, a)` to `(n/2^s, N/2^s, a_s)` with **`a_s = ⌊(a−1)/2^s⌋ + 1`**: the rung is read off the binary digits of `a − 1` (§155). `a^* − 1 = 2^{13}` is a single digit, so `a_s = 2^{13−s} + 1` for `s ≤ 13` and `1` afterwards: *"one above a power of two" is the shape that ceiling-halving preserves*, and it reaches the folded rung `2` exactly at `s = 13`. For `a = 2^{13}`: `a_s = 2^{13−s}`, reaching `1` at `s = 13`. **The two rungs differ by one unit at every level, and the prize is decided where that unit is the difference between the folded rungs `3` and `2` on the `256`-gon (attack) and `2` and `1` on the `128`-gon (defence).**
+
+**3. The tower, and why `2^{13}` `[P]`/`[C]`.** The census polynomial of level `s` is `P_s(y) = (1+y)^{n/2^s} = P_{s+1}(y)^2` — super-geometric; its exponents `n/2^s` are the geometric series. Central coefficients: `\log_2\binom{n_s}{n_s/2} = n_s − ½\log_2(πn_s/2) = 507.2,\ 251.7,\ 124.2,\ 60.7` for `s = 11,…,14`; the budget `A = \log_2(ε^*p) = 126.857` falls between `s = 12` and `s = 13`: `s^* = 13`, `\hat n = 128`.
+
+**4. The ball and the budget `[P]`.** A line of period `2^{s^*}` can only thread the layers `\binom{128}{64−\hat a}`, `\hat a ≥ 1`, of `P_{13}` `[C]`. Their sum is
+> **`Σ_{\hat a=1}^{64}\binom{128}{64−\hat a} = ½\big(2^{128} − \binom{128}{64}\big) = 2^{126.895}`.**
+
+In units of the central coefficient `\binom{128}{64} = 2^{124.171}`: layers `\binom{128}{64−\hat a}/\binom{128}{64} = ∏_{j≤\hat a}\frac{65−j}{64+j} = 0.985, 0.940, 0.870, 0.780, … ≈ e^{−\hat a^2/64}`, a **theta series**, `Σ_{\hat a≥1}e^{−\hat a^2/64} ≈ ½(\sqrt{64π} − 1)`; exactly, **ball `= 6.604`, budget `= ε^*p/\binom{128}{64} = 6.433`.** The generic bound misses by `0.038` bits: *the prize prime is `0.038` bits too small for the ball to fit* (`\log_2p ≥ 254.895` would make Step B unnecessary).
+
+**5. Exactly what is needed `[C]`.** Let `κ_{\hat a}(ℓ) ∈ [0,1]` be the fraction of the layer `\hat a` whose sets give *new* bad `γ` on the line `ℓ`. Given (R) (nothing but these layers, plus `≤ 2^{44}` incidences and door cosets, §157, §172) and (K) (no accidents at `r`):
+> **upper side:** for every line, `Σ_{\hat a≥1}κ_{\hat a}(ℓ)\binom{128}{64−\hat a} ≤ ε^*p`, i.e. the **deficiency polynomial** satisfies
+> **`Δ(ℓ) := Σ_{\hat a ≥ 1}\big(1 − κ_{\hat a}(ℓ)\big)\,\frac{\binom{128}{64−\hat a}}{\binom{128}{64}} ≥ 0.170`** — *every line must miss at least `2.6\%` of the ball, the equivalent of `17.3\%` of one top layer.* The extremal lines known (`1.35\binom{128}{62}`, O026 §162) thread `1.27` units, `19\%` of the ball: they miss `81\%`.
+> **lower side:** at `a = 2^{13}` the level `s = 12` sits at the folded rung `2`, where the census is ternary, `3^{82} = 2^{129.97} > ε^*p`, given distinctness (★′).
+
+So the prize is: **(R) `+` (K) `+` "`Δ(ℓ) ≥ 0.170` for every line" `+` (★′)`.** The first is the inverse theorem (pencils: §169–§174), the second and fourth are statements about one ideal lattice (§165), and the third — Step B — is a statement about how much of a Hamming ball of radius `63` in `\{0,1\}^{128}` one line's ratio map can cover injectively; it has a factor `≈ 5` to spare against everything known. **The prize is not proved.**
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
