@@ -1,4 +1,4 @@
-# HANDOFF — second and third sessions of 2026-09-19 (orthocentre note §51–§114)
+# HANDOFF — second and third sessions of 2026-09-19 (orthocentre note §51–§115)
 
 *Supersedes the addenda §6–§7 of `notes/HANDOFF_20260919.md` (that file still indexes §0–§50). Everything below is in the repository, committed (last commit
 `e85a88e4` + this file), nothing pushed. Status tags as in `AGENTS.md`.*
@@ -39,6 +39,12 @@ classes on one line against `6.84` (the generic bound misses by `0.04` bits; the
 | 109 | arcs in closed form (Gaussian binomials): exact depths, (TD) for arcs `= (n−1)G(n) ≤ 3Σ_{m<n}G(m)` (checked to `2^{16}`). |
 | 111–113 | the polygon is the orthoplex in `ℤ^h`, pair-free sets its faces, chords the root system `C_h`, `ζ` the Coxeter element of `B_h` (exponents = sheets); orbits of a prime (rotate, reflect, conjugate, squeeze); both "squeeze to a line" limits. |
 
+**Added after the first version of this handoff (§114–§115).** `[C]`, measured: **(RH), the Routh–Hurwitz criterion of the polygon** — for pair-free `T` every Hurwitz minor `Δ_k(T) = s_{δ_k}(T)`, `k ≤ |T|`, is non-zero
+(exhaustive at `μ_{16}`, `|T| ≤ 5` at `μ_{32}`, random to `μ_{128}`); given (RH), Routh's array of any `T` has `|T^{pf}|` regular rows, then a zero row whose auxiliary polynomial is `L_{sat}(Y^2)` (the fold `=` Routh's second singular case).
+Dictionary: `(K1)` = Stodola, (TD) = Hadamard at `2`, (R) = Kharitonov/edge, (K) = robustness of the vertex result, `δ^*` = a Wald maximin value; a line is a root locus with gain `γ`, structure = synchronised branches.
+`[T]` Exhaustive toy game `(8,4)`, `a = 2`: `V = 7, 6, 6` at `p = 17, 41, 73`; the `280` maximisers are exactly the double triangles `W_S ∩ W_{S'}` (the sparse component of `THE_SECTION_FREE_FRAME` §2, twice); two-term lines give `4`.
+`[C]` up to `⌊(N−2)/(a−1)⌋` simplices per line, `≈ N^2/a ≈ 2^{25}` at the prize (negligible, but `64×` the single-component figure).
+
 ## 3. Refuted or retracted this day `[X]` — do not retry
 
 - **(BF), the butterfly inequality, is FALSE** (§91): `T = \{4,7,8,12,18,26,28,34,47,54\} ⊂ ℤ/64`, `D(T) = 74 > 48 + 8 + 16`; first failure at conductor `64`; (TD) itself unviolated.
@@ -67,9 +73,9 @@ classes on one line against `6.84` (the generic bound misses by `0.04` bits; the
 §51–52 degree-`2` theorem, graded products · §53, 57 figures · §54–55, 58 spins, the two ends of the tower · §56, 59 sweep to capacity, octave types · §60–63, 65, 71–77 places, Proth form,
 Goldbach/Helfgott, prime/coprime · §64, 66–70 Hankel pencil, Proth-shape lines, residues, duality, `(3,2)` · §78 audit · §79–81 Klein group, inductions, pole lemma · §82–90 cube, packings,
 tiling, spheres, surface tension · §91 (BF) false · §92–93 short vectors, energy ledger · §94–96 folded conic, poles, which axis is folded · §97–104 waves, Haar, baseband, carrier, frequency
-domain, residual frequencies · §105 the fundamental question · §106–107 the invariant · §108–110 lacunary series, the horizon, centres of gravity · §111–113 orthoplex, prime orbits, squeezing · §114 Routh's algorithm.
+domain, residual frequencies · §105 the fundamental question · §106–107 the invariant · §108–110 lacunary series, the horizon, centres of gravity · §111–113 orthoplex, prime orbits, squeezing · §114 Routh's algorithm · §115 stability theory, root locus, Wald's maximin.
 
-Scripts `experiments/ns1006ar … ns1006cc` (one per section with a `[T]`; each file's docstring states what it checks). Figures: `notes/fig_rung_curves.svg`, `fig_root_tiling.svg`,
+Scripts `experiments/ns1006ar … ns1006cd` (one per section with a `[T]`; each file's docstring states what it checks). Figures: `notes/fig_rung_curves.svg`, `fig_root_tiling.svg`,
 `fig_fold_zoom.svg` (animated), `fig_prime_orbits.svg`.
 
 ## Fence
