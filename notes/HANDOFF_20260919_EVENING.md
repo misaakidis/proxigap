@@ -1,4 +1,4 @@
-# HANDOFF — second and third sessions of 2026-09-19 (orthocentre note §51–§120)
+# HANDOFF — second and third sessions of 2026-09-19 (orthocentre note §51–§121)
 
 *Supersedes the addenda §6–§7 of `notes/HANDOFF_20260919.md` (that file still indexes §0–§50). Everything below is in the repository, committed (last commit
 `e85a88e4` + this file), nothing pushed. Status tags as in `AGENTS.md`.*
@@ -76,9 +76,9 @@ NAND-universality cannot prove anything here (complete clones have no invariants
 §51–52 degree-`2` theorem, graded products · §53, 57 figures · §54–55, 58 spins, the two ends of the tower · §56, 59 sweep to capacity, octave types · §60–63, 65, 71–77 places, Proth form,
 Goldbach/Helfgott, prime/coprime · §64, 66–70 Hankel pencil, Proth-shape lines, residues, duality, `(3,2)` · §78 audit · §79–81 Klein group, inductions, pole lemma · §82–90 cube, packings,
 tiling, spheres, surface tension · §91 (BF) false · §92–93 short vectors, energy ledger · §94–96 folded conic, poles, which axis is folded · §97–104 waves, Haar, baseband, carrier, frequency
-domain, residual frequencies · §105 the fundamental question · §106–107 the invariant · §108–110 lacunary series, the horizon, centres of gravity · §111–113 orthoplex, prime orbits, squeezing · §114 Routh's algorithm · §115 stability theory, root locus, Wald's maximin · §116 Boolean ring / ANF / NAND · §117 carry = generate/propagate/kill · §118 chirality, positivity = resonance · §119 bits, mod 8, fold paths · §120 phases at infinity and at the singularity.
+domain, residual frequencies · §105 the fundamental question · §106–107 the invariant · §108–110 lacunary series, the horizon, centres of gravity · §111–113 orthoplex, prime orbits, squeezing · §114 Routh's algorithm · §115 stability theory, root locus, Wald's maximin · §116 Boolean ring / ANF / NAND · §117 carry = generate/propagate/kill · §118 chirality, positivity = resonance · §119 bits, mod 8, fold paths · §120 phases at infinity and at the singularity · §121 Theorem O as an iff (true for every even `n` with `3 ∤ n`, `n ≤ 36`; fails at every multiple of `6`).
 
-Scripts `experiments/ns1006ar … ns1006ci` (one per section with a `[T]`; each file's docstring states what it checks). Figures: `notes/fig_rung_curves.svg`, `fig_root_tiling.svg`,
+Scripts `experiments/ns1006ar … ns1006cj` (one per section with a `[T]`; each file's docstring states what it checks). Figures: `notes/fig_rung_curves.svg`, `fig_root_tiling.svg`,
 `fig_fold_zoom.svg` (animated), `fig_prime_orbits.svg`.
 
 ## Fence
