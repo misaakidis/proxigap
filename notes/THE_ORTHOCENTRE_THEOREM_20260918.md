@@ -2638,6 +2638,26 @@ So the two kinds of box of §153 are told apart by the singularity: **fold-type 
 `[D]` **The shape of an induction proof of (R).** (a) *Visible part:* for a line whose frontier at level `j` exceeds the incidence scale, show that the lifting test forces even splitting at level `j+1` — by §158 that is the statement "periodic plus a bounded number of holes and islands", and the census is then the frontier at level `\log_2(n/M)`: a count on the folded polygon, which is Step B. (b) *Invisible part:* box lines, bounded by the conservation law of §155 (`≤ 2^{44}` at the prize, §157). What is **not** done is the inductive step of (a): that a large frontier cannot lift unevenly. It is a statement about the carry (the minors mod `π^{2^{j+1}}` given that they vanish mod `π^{2^j}`), it is the line-level analogue of (TD), and the failure of (BF) (§91) is the warning that the naive node-by-node inequality is false; the right invariant must be a statement about the *frontier*, not about one node. `[T]` only at `(16,8)`; nothing is claimed beyond. **The prize is not proved.**
 **`[T]`** `experiments/ns1006ec_carry_from_horizon.py` (`11` s): the descent with exact lifting tests; completeness against the exhaustive certificate list; the profiles above; even splitting below the period level.
 
+## 167. No stray points: every certificate of a line is identified — by the window or by the prime `[P]` / `[T]` / `[M]` / `[D]`
+
+The user's correction to §166's "bounded number of stray points": *there are none; they are all explained by the prime and by bits `×` window.* Tested exhaustively at `(16,8)`, `p = 97` (split: eight primes `𝔓` above it), it is right. **How to identify them:**
+1. **Exact minors.** For a set `T` compute the `2×2` minors `m_{ij}(T)` of the Hankel matrix `[Φ_Tu \mid Φ_Tw]` *in `ℤ[ζ]`* (§166). If they all vanish, `T` is **structural** — a certificate over `\barℚ`, at every prime. If not, but they vanish mod `𝔓`, `T` is an **alias**, and it is *explained by the prime*: `p \mid N(m_{ij})` for every non-zero minor (asserted on every alias found).
+2. **Structural certificates are typed by the window.** Decompose `T` into maximal cliques (§158). On a periodic line `(e_0, e_M)` every structural certificate is **`⌊t/M⌋` full cosets of `μ_M` plus exactly `t \bmod M` free points** — no other point occurs, the free points do not move `γ`, and their number is the residue of the window: the complemented low bits of `a − 1` (§155). On a line in a box the structural certificates are the facets of the box (§149), nothing more.
+3. **Aliases are counted by bits `×` window.** Their number follows the alias law `E = \binom nt(p^a−1)/p^{2a−1}` per prime (§62): it is the comparison of `(a−1)\log_2p` with `\log_2\binom nt`.
+
+`[T]`/`[M]` (all `\binom{16}{t}` sets, all eight `𝔓`; structural `+` aliases checked against plain linear algebra over `𝔽_{97}`, equal as sets):
+| line, rung | structural (clique type) | aliases over the `8` primes | alias law |
+|---|---|---|---|
+| `(e_0,e_2)`, `a = 2` | `56`: three cosets of `μ_2`, `0` free | `640` | `660` |
+| `(e_0,e_2)`, `a = 3` | `0` | `0` | `3.7` |
+| `(e_0,e_4)`, `a = 3` | `48`: one coset of `μ_4` `+` exactly `1` free point (`4 × 12`), `4` bad `γ` | `0` | `3.7` |
+| `(e_0,e_4)`, `a = 4` | `4`: one coset, `0` free | `0` | `0.0` |
+| sparse box, `a = 3` | `6`: the facets | `2` | `3.7` |
+| generic, `a = 2` | `0` | `725` | `660` |
+Total `1367` aliases against `1332` expected. **Nothing is left over**: every certificate is a union of cliques with the free points the window demands, or a facet of a box, or an alias whose prime divides a norm.
+**At the prize `[P]`/`[D]`.** Aliases: `≈ 2^{−10^6}`, none (§157). Window: `t^* \bmod M = M − 1` for every `M ≤ 2^{13}` — one hole (§158). So *if (R) holds*, every certificate of a rich line at the answer rung is sixty-two or sixty-three cliques with one hole, and there is nothing else to identify. What this section adds is the *procedure* and the evidence that at toy scale it is complete; that the three kinds exhaust the certificates of every line at scale is (R) (no fourth structural kind) and (K) (the alias law also in the worst case). **The prize is not proved.**
+**`[T]`** `experiments/ns1006ed_identify.py` (`9` s): ID1 structural types forced by the window; ID2 aliases, `p \mid N`, the alias law; ID3 completeness against linear algebra over `𝔽_{97}`.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
