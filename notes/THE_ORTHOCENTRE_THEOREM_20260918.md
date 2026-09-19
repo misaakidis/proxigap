@@ -1705,6 +1705,17 @@ Generating function: `Σ_jp_jY^j = Σ_B|B|/(1 − c_BY^{|B|})`, the logarithmic 
 **`[T]`** `experiments/ns1006bx_residual_frequencies.py`: the formula on `400` random sets with planted balls in `μ_{64}` (sizes `1, 2, 4, 8, 16`), all `64` frequencies: `25 600` pairs, `0` mismatches.
 `[D]` This is the frequency-domain form of the octave normal form, and it says where each part of a set can be heard: periodic parts only deep (near the singularity), pair-free parts everywhere and first at the horizon. With weights (an error measure rather than an indicator) a full ball rings at every frequency with `|B|` free amplitudes (§100), which is why the formula governs *indicators* — records and their power sums — and not syndromes.
 
+## 105. What has to be pinned down, and the fundamental question `[D]`
+
+**The question, in one sentence.** *When roots of unity of `2`-power order cancel additively, is the fold the only reason?* — i.e. is every exact additive coincidence among points of the `2^m`-gon explained by pullbacks (`z ↦ z^2`), mirrors and root-of-unity rows, and does reduction modulo the prime add nothing in the worst case?
+The same question in the other languages of this note: *can a section of the spin double cover be band-limited?* (a pair-free set silent on a window); *can the top Haar octave conspire with itself?* (§100); *is the polygon's additive structure independent of its multiplicative structure except through `z^2`?* (sum–product for `μ_{2^m}`, §84).
+**What must be pinned down, in order.**
+1. **(R), rigidity over `\barℚ`** — the fundamental one. Its core is non-lacunarity `(K1)`. What is missing is not evidence but an **inductive invariant closed under the fold**: (TD) `D ≤ Ω` survives every test, but its proposed node step (BF) is false (§91), because the fold *creates* antipodal pairs out of quarter-turn partners (§96) and the depth of records of sets with one created pair, `v(e_j(S) − ωe_{j−2}(S))`, is not controlled by `D(S)`. Pin down the quantity that is.
+2. **The exact count at the rung** (Step B): how many top classes one line can carry, against `6.84`. Finite, structural, and unavoidable because the generic bound misses by `0.04` bits (§86).
+3. **(K), independence at the prime**: no accidental family in the worst case; a short-vector statement in ideal lattices, not uniform in the prime (§72), plus on the attack side the one enumeration certifying `(★′)`.
+(The campaign's scoreboard lists further items, (O3)–(O6), not examined in this note.)
+**Why it is hard, in one line each.** There is no slack (the budget is a Hamming ball of radius `62.8` against a census bound of radius `63`). The truth is delicate: balls of different sizes *do* interfere (§85), (BF) fails, and the natural criteria fail at small `N` (§94–95). Every available tool bounds `2`-adic valuations from below; the problem needs bounds from above.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,

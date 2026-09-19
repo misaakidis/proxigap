@@ -68,6 +68,10 @@ disappears as `κ → ∞` (M8).
 The geometry behind each step: the fold halves the circle and doubles the window (1–3); pair-free sets are sections of the spin double cover and
 cannot be lacunary (R); the prime sees the tree only through its frozen spins, and its accidents are overflows of the archimedean energy (K).
 
+## 4. The fundamental question
+
+*When roots of unity of `2`-power order cancel additively, is the fold the only reason — and does reduction modulo the prime add nothing in the worst case?* What has to be pinned down first is an inductive invariant for (R) that is closed under the fold: (TD) is unviolated but its node step (BF) is false, because the fold creates antipodal pairs out of quarter-turn partners (orthocentre note §91, §96, §105).
+
 ## Fence
 
 Nothing here is a proof of the prize. (R) is proved in the instances listed and open in general; (K) is open. M5–M6 in their general form are the
