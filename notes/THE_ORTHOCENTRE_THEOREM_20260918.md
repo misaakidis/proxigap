@@ -2269,6 +2269,19 @@ with `u(p) = v_2(p−1)` for `p ≡ 1 \pmod 4` (for `p ≡ 3 \pmod 4` the third 
 `[D]` This is the decomposition law of `2`-power cyclotomic fields and nothing more — but it is the parametric form of the sentence it was asked for: *at `2` an octave adds depth; at an odd prime it adds sheets until the prime runs out of `2`-power roots of unity, and field degree afterwards.* It organises the problem; it does not bound the number of coincidences on a line.
 **`[T]`** `experiments/ns1006dh_parametric_equation.py` (`1` s): E1 the splitting law; E2 `w(1−x) = 2/\mathrm{ord}(x)`; E3 the ledger; E4 the accident rates by level.
 
+## 146. A parametric bound from prime number theory: the accident budget `[P]` / `[T]` / `[D]`
+
+**Theorem (accident budget) `[P]`.** Let `α ≠ 0` in `ℤ[ζ_n]`, `n = 2^m`, `h = n/2`, with collision count `s = Σ(\text{coordinates})^2`. By the ledger (§145) and Pythagoras (§124),
+> **`v(α) + Σ_{𝔮\ \mathrm{odd}}\mathrm{ord}_𝔮(α)\log_2N𝔮 = \log_2|N(α)| ≤ \tfrac h2\log_2s`,** and every odd prime ideal has `N𝔮 = p^f ≡ 1 \pmod n`, hence **`N𝔮 ≥ n+1`**. Therefore
+> 1. **`\#\{\text{accidents of } α\} ≤ \dfrac{\tfrac h2\log_2s − v(α)}{\log_2(n+1)}`** (odd prime ideals through `α`, with multiplicity, *over all primes at once*): depth at `2` and accidents at the odd primes are paid from one archimedean budget, each accident costing at least `\log_2(n+1)` bits;
+> 2. the rational primes `p ≥ P` with a sheet through `α` number at most `\tfrac h2\log_2s/\log_2P`.
+`[T]` On all `6 644` distinct non-zero concurrency determinants of the `16`-gon (exact `D`, `s`, `v`, factored norms) and on random `α` at `n = 32`: the bound holds and is nearly attained — the most accidents on one determinant is `4`, against a bound of `4.2`.
+**With the prime number theorem in progressions `[P]`/`[T]`.** The primes `≡ 1 \pmod{2^k}` up to `X` number `≈ X/(2^{k−1}\ln X)` (checked at `X = 10^6`, `k = 4, 8`), so the admissible prize primes `\{2^{254} < p < 2^{256},\ 2^{32} \mid p−1\}` number `≈ 2^{217.1}`. A record of the prize domain has `\tfrac h2\log_2s ≤ 2^{18}·2^{20} = 2^{38}` bits, so by 2 at most `2^{38}/254 ≈ 2^{30}` admissible primes can see it:
+> **a fixed integral configuration is an accident at a proportion `≤ 2^{−187}` of the admissible primes** — a rigorous, parametric form of the alias law, with the average taken over *primes* and not over lines; in general `≤ \dfrac{h\log_2s}{2\log_2P}·\dfrac{2^{v−1}\ln P}{P}` for primes of size `P` with `2^v \mid p−1`.
+**What it does and does not give `[D]`.** It proves that accidents are rare *in the prime*: for any fixed finite list of integral configurations, all but a vanishing proportion of admissible primes see none of them. It does not give (K) at `r`: the adversary chooses the line *after* the prime, and every line over `𝔽_r` has many integral lifts (there are `3^h ≫ r` ternary vectors, §92), so "fixed configuration" is exactly what he is not bound by. Nor does a union bound help — `\binom nt ≈ 2^{10^6}` sets against `2^{−187}`.
+So the bound is of the Bayes kind again (§115), with the uniform prior now on the primes. What it adds is quantitative and unconditional: *one obstruction, all primes, one budget* — `\tfrac h2\log_2s` bits, of which the depth takes `v(α)` and each accident at least `\log_2(n+1)`.
+**`[T]`** `experiments/ns1006di_prime_budget.py` (`4` s): P1/P2 on the chords of the `16`-gon and on random `α` at `n = 32`; P3 the prime counts and the prize figures.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
