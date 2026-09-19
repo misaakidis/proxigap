@@ -2126,6 +2126,28 @@ No record is balanced (this is `(K1)` at the `16`-gon), but the signs come close
 `[D]` So "unbalanced signs" is the positive form of the whole problem: a vanishing record is a perfectly balanced election in every direction at once, the letters of the ternary word are the only votes that can be changed, the carry fixes the rest, and the conjecture is that a perfect balance is never reached — with (TD) bounding how nearly, in the `2`-adic sense, it can be.
 **`[T]`** `experiments/ns1006cx_unbalanced_signs.py` (`< 1` s): B1–B3 the census at `n = 16` (no balanced record; no frustration `⟹` `Σ|M_r| = \binom tj`; the table; Parseval and the palindrome on an example); B4 the least number of unbalanced directions of `e_2` by `t`.
 
+## 136. A `2WT` bound that can be proved, and how it sits next to bits × window `[P]` / `[T]` / `[D]`
+
+**Three statements of time–bandwidth type.** (§16 has the dictionary: positions are time, the `a` rows of the window are the band, and (BITS × WINDOW), `(a−1)\log_2\#\mathrm{Cert} ≤ n + o(n)`, is "one bit per cell of `a−1` samples".)
+1. *Exact, classical:* a `t`-sparse error has at most `t−1` consecutive vanishing syndromes (BCH `=` Fabry–Pólya, §108). This is the `2WT` theorem with no approximation in it, and every window argument rests on it.
+2. *Proved here — an incidence bound.* **Projection lemma `[P]`/`[T]`:** `φ_x(v)_j = v_j − x\,v_{j−1}` kills `\mathrm{tone}(x)` and sends `\mathrm{tone}(y)` to `(y−x)\,\mathrm{tone}'(y)`: seen from a vertex `x`, the game `(n, N, t)` is the game `(n−1, N−1, t−1)` **at the same rung** on the remaining points (a rational normal curve projected from one of its points is a rational normal curve). The bad `γ` of `ℓ` having a certificate through `x` are exactly the bad `γ` of `φ_x(ℓ)` with a certificate avoiding `x` (`64` line–vertex pairs at `(16,8)`, `a = 3`; a bad `γ` cannot become a correlated agreement, since `φ_x(ℓ) ⊂ W'_{T∖x}` would mean `ℓ ⊂ W_T`).
+   Counting incidences, `t·\#\text{bad}(ℓ) ≤ Σ_x\#\text{bad}_x(ℓ) ≤ n·V(n−1, N−1, t−1)`, and descending to the point-spectrum regime (`t+1 ≤ a`: at most `t+1`, §64):
+   > **`\#\text{bad} ≤ a\,\binom ns\Big/\binom ts = a\binom nt\Big/\binom{n−s}{a−1}`, `s = t+1−a = N+1−2a`,** for every line and **every evaluation set** (nothing about roots of unity is used).
+   `s = 1` is the spectral-curve bound `an/t = n` of §64; in general it improves the large-field theorem M8 (`\#\text{bad} ≤ \binom nt`) by the factor `\binom{n−s}{a−1}/a`.
+3. *Conjectured, sharp:* (BITS × WINDOW). It predicts the prize rung to `1\%`: `(a^*−1)·A/n = 0.991`.
+**The three side by side `[T]`.**
+| game `(n, N, a)` | best line found (§115, §132) | proved bound 2 | `(a−1)\log_2\#\text{bad}` against `n` |
+|---|---|---|---|
+| `(8,4,2)` | `6` (the exact maximum) | `8` | `2.6 ≤ 8` |
+| `(16,8,5)`, `(16,8,6)`, `(16,8,7)` | `4, 3, 2` (exact) | `4, 3, 2` | `8.0, 7.9, 6.0 ≤ 16` |
+| `(16,8,4)` | `10` | `16` | `10.0 ≤ 16` |
+| `(16,8,3)` | `24` | `168` | `9.2 ≤ 16` |
+| `(16,8,2)` | `206` | `1456` | `7.7 ≤ 16` |
+| the prize | — | `2^{987\,158}` (M8: `2^{1\,048\,381}`) | `128` bits allowed by the law, `126.857` available |
+**How they are related `[D]`.** Bound 2 *is* a `2WT` bound — it counts how often the locus of the line can visit the polygon, (number of bad gains) × (time width `t`) `≤` (window) × (circle), iterated `s` times — but each projection step pays a factor `n/t ≈ 2`, so it grows like `2^s` with the distance `s = N+1−2a` from the unique-decoding regime: it is exact at `s ≤ 1` and hopeless at the prize, where `s ≈ 2^{19}`. (BITS × WINDOW) is the same area count done *once*, globally: `n` points, cells of `a−1`, one bit per cell.
+The whole difficulty is the difference between the two: the projection argument treats the `s` vertices it removes as independent choices, and the conjecture says they are not — a certificate bit needs a whole cell. §16's cell lemma proves this for families that have cells; statement (I)/(R) is that there are no others; and the four-simplex line of §132 is a reminder that "no others" is false in the small and has to be meant as a count.
+**`[T]`** `experiments/ns1006cy_2wt_bound.py` (`6` s): L1 the projection lemma; L2/L3 the table above and the prize figures.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
