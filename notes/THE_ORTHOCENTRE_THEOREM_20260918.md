@@ -1051,6 +1051,21 @@ addition — the frame note's remark that the shift operator is the ripple-carry
 `[D]` The two descriptions are the same carry. In `e_j(T^2) = e_j^2 + 2C_j` the factor `2` is `(1−ζ)^{h}` up to a unit, i.e. one full turn of the carry chain; `C_j` collects the pairs of records that the squaring map mixes, as `\mathrm{carry}(a,b)` collects the pairs of points whose sum overflows. What the fold does at `v(2)` is therefore:
 *square, and add one overflow.* The open second-digit statements — "carries `≤` pairs" in (TD), the odd term of `K` below `\mathrm{ord}\,F_A` in §45 — are statements that this overflow cannot cancel the square except on periodic sets.
 
+## 49. Binary and ternary: positions and chiralities, the twisted group ring, and what the fold does to each `[P]` / `[D]`
+
+**Binary = positions.** A point is its exponent `A_i`, a binary string: a path in the rooted binary tree (§29). Multiplying points adds exponents, and the carries of that addition are the carry cocycle. Precisely, `ℤ[ζ_{2h}]` is the **group ring of `ℤ/h` twisted by the carry**: in the power basis `ζ^a·ζ^b = (−1)^{\mathrm{carry}(a,b)}ζ^{(a+b) \bmod h}`.
+Every sign in this note — the orientation of a chord (§41), the `−1` of a half-turn (Π), the carrying pairs of §44 — is a value of this one cocycle.
+
+**Ternary = sets.** A pair-free set assigns to each of the `h` sites (antipodal pairs) one of three states: empty, the lift `+`, the lift `−`. Equivalently **`T ↔ P_T = Σ_{x∈T}x = e_1(T)`, an element of `ℤ[ζ]` with balanced-ternary coefficients `s ∈ \{0,±1\}^h`** in the power basis; with pairs allowed there is a fourth state, invisible to `e_1`. Adding
+two such vectors gives digits in `\{−2,…,2\}` — the box of short vectors of §38 — and a digit `±2` is not reduced by a ternary carry but by the `2`-adic one (`2 = \text{unit}·(1−ζ)^h`): this is the decomposition `P = P_0 − 2N` of §45. The `3` is everywhere the same `3`: three states of a site, three directions at a node of the tree
+(`ℙ^1(𝔽_2)`; the rooted binary tree *is* the unrooted `3`-regular tree), three non-trivial sign twists of two roots (§20), and the census `3^{n/2M}` of the ternary lines of `PRIZE_GRAPH` — one free ternary digit per coset-site.
+
+**Records in this language.** `e_1 = P_T` is the ternary vector itself; `p_2 = Σx_i^2` forgets the signs; `h_2 = (P_T^2 + p_2)/2` is computed in the twisted group ring, so the coefficient of a direction `c` in `P_T^2` is `Σ s_is_j(−1)^{\mathrm{carry}}` — *chiralities times carry*, §41's `σ_{ij}`.
+
+**The fold: ternary → binary → ternary.** Squaring sends `P_T = Σs_iζ^{a_i}` to `p_2 = Σζ^{2a_i}`: **the signs are squared away — a ternary vector becomes the binary vector of its support** (one bit of chirality erased per point: the Landauer bit of §6⁶³⁄₆₄). Regrouping the sites of the folded polygon (`y` and `−y = ζ^{h}y`) the occupancies
+`(\mathrm{occ}(y), \mathrm{occ}(−y))` become a new digit `\mathrm{occ}(y) − \mathrm{occ}(−y) ∈ \{0,±1\}`, with the state "both" again invisible: ternary once more, the old top position-bit now playing the chirality (§48). So the tower is an alternation *ternary (a set at level `k`) → binary (its support) → ternary (a set at level `k+1`)*, the binary
+tree carrying the positions and the carry cocycle converting position-bits into signs at each step.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
