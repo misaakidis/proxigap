@@ -2447,6 +2447,30 @@ One rung deeper, `S` drops by `1 + \min(v_2(t), L−1)` — the ruler (§143, §
 **`[D]` What this is and is not.** It is the complete book-keeping of the incidences of one box: conserved (`Σλ'_j = r`), redistributed by collisions, redistributed *in steps of `M`* by symmetry, inherited downwards. A single box never beats its own plain simplex (`λ'_j ≤ r/j`). What is not here is the number of boxes one line can lie in (the multi-simplex lines of §132 — `≈ N^2/a` by dimension count, the four-simplex line unexplained) and the periodic family at `M ≥ a`, where the correcting code word is not linear in `γ`. **The prize is not proved.**
 **`[T]`** `experiments/ns1006dr_incidence_series_all.py` (`56` s): IS1 the conjugate partition law; IS2 every period present at every rung, with the certificate counts; IS3 the Legendre closed form, the ruler, the complemented bits, the prize numbers; IS4 the cyclotomic factorisation of the alias law.
 
+## 156. Depth is folds and cliques — and dimensions, orbits, octaves, and a rung: one dictionary `[P]` / `[T]` / `[D]`
+
+Both halves of the sentence are right, and they are the same statement. By §154 the depths of a simplex are the cubes it contains; everything below is that theorem read in the user's words (horizon, positions in `ℤ/h`, `S = \mathrm{supp}(k)` the binary digits of `k`).
+
+| word | what it is, exactly `[P]` | checked |
+|---|---|---|
+| **fold / octave** | a cube's vertex sum is `\text{unit}·∏_{i∈S}(1 + q^{2^i})`, one chord per fold, so **its depth is the sum of the octaves of its folds, `k = Σ_{i∈S}2^i`**: depth is a number *written in octaves*; a fold of the polygon shifts it one digit (`J(2A) = 2J(A)`) | `779` cubes |
+| **clique** | **`B` is a `k`-cube iff it is a clique of the maximum size `2^{|S|}` in the graph `a ∼ b ⟺ v_2(a−b) ∈ S`**; `Ω(A)` is the sum of the depths of the `2`-cliques (edges) of `A` | all `62\,881` subsets of `ℤ/16` of the right sizes |
+| **sum of cliques** | one cube `B_k ⊂ A` for each `k ∈ J(A)` is a basis of the face lattice: **every face is a symmetric difference of cubes, and its depth is the smallest cube used** (a Haar-type expansion, §99) | `5\,724` faces |
+| **orbit** | a `k`-cube is a simply transitive orbit of `(ℤ/2)^{|S|}` acting by isometries of the `2`-adic tree, one flip per fold; the orbits of the *rotations* are the cubes on the top octaves, `k = h − h/2^j` — the regular polygons of §137 | `938` flips; cosets exactly |
+| **dimension** | `|S|` is the dimension of the cube; and `\{\text{depth} ≥ k\}` has **codimension exactly `k`** in `𝔽_2^h` (Pascal's matrix has full rank mod `2`): depth `=` number of independent linear conditions satisfied | every `k ≤ 16` |
+| **rung** | see below: depth `k` is the rung `k` read at the place `2` | `480` identities |
+
+**Depth is a rung `[P]`.** For an integer vector `c` on the positions put `σ_i(c) = Σ_bc_b\binom bi_ζ ∈ ℤ[ζ]`, the *`q`-binomial syndromes*. Gauss's form of Newton interpolation at the nodes `1, ζ, ζ^2, …` gives, for the power-sum syndromes of the window,
+> `S_s = Σ_bc_bζ^{sb} = Σ_{i≤s}\binom si_ζ\,ζ^{\binom i2}\,∏_{l=1}^{i}(ζ^l − 1)\;σ_i` — triangular, with the `q`-factorials on the diagonal, which are pure powers of `π`.
+
+Away from `2` the change of basis is invertible, so **`c` lies at the rung `k` at a prime `𝔭 \mid p` (`S_0 = ⋯ = S_{k−1} = 0`) iff `σ_0 ≡ ⋯ ≡ σ_{k−1} ≡ 0 \pmod 𝔭`**. At `2` it is as singular as it can be, but `\binom bi_ζ ≡ \binom bi \pmod π`, and `v_π(Σc_bζ^b) ≥ k` iff `Σ_bc_b\binom bi` is even for `i < k` (the Hasse-derivative description of the order, already in `CLASSIFICATION_and_geometry_20260813`): **depth `≥ k` iff `σ_0 ≡ ⋯ ≡ σ_{k−1} ≡ 0 \pmod π`.**
+> **The rung at `p` and the depth at `2` are the same `k` linear forms `σ_0, …, σ_{k−1} ∈ ℤ[ζ]`, read at two different places.** The horizon is where the Vandermonde of the window degenerates into Pascal's triangle.
+
+And the determinant of the change of basis is the Vandermonde of the window's nodes, of valuation `Σ_{l<k}(k−l)2^{v_2(l)} = Ω(\text{arc of length }k)`: **the energy of the window, as an arc, is exactly how much the power-sum syndromes lose at the place `2`** (the index of the lattice of power-sum forms in the lattice of `q`-binomial forms is `2^{Ω(\mathrm{arc}_k)}`).
+
+**`[D]` Reading.** "Folds/cliques" is the *combinatorial* side of depth (which sets are deep: those made of large cliques on high octaves), "dimensions, rungs" the *linear* side (how many conditions a deep vector satisfies), and "orbits, octaves" the *symmetric* side (a clique is an orbit of flips; a fold multiplies depth by two). They coincide because the horizon ring is `𝔽_2[w]/w^h` with `w` the difference operator along the Petrie polygon (§137): a condition (`σ_i`), a fold (`1 + q^{2^i} = w^{2^i}`) and a flip orbit are three descriptions of one factor `w`. This also says why the two ladders of §149 look alike: the ladder of rungs *is* the ladder of depth, climbed at `p` instead of at `2`. It does **not** give an implication between them — a word at the rung `k` at `p` need not have depth `k`; relating the two places for one `c` is the product formula (§146), i.e. (K). **The prize is not proved.**
+**`[T]`** `experiments/ns1006ds_depth_dictionary.py` (`2` s): DD1 cliques; DD2 folds/octaves and `Ω` as the sum over edges; DD3 the cube expansion of a face; DD4 orbits of flips, rotations `=` regular polygons; DD5 codimension; DD6 the Gauss identity in `𝔽_p` (`n = 32`), rung `⟺ σ_i ≡ 0`, depth `=` first odd binomial syndrome, `v_π(\det) = Ω(\mathrm{arc}_k)`.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
