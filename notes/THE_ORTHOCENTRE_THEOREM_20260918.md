@@ -836,6 +836,19 @@ automorphism of the vertex tree (§29): so an accident is a pair (configuration 
 counterpart of §32: no exact relation, full residual, minimal depth. `[D]` So the three places sort the configurations of the polygon cleanly: **deep in the tree ⇒ structured and alias-free; shallow and relation-free ⇒ the only place aliases can occur; exact ⇒ three right angles.** At the prize the same sorting says that the aliases of
 the worst line, if any, are carried by configurations of minimal `2`-adic depth — the pair-free, parity-balanced, "generic" ones — which is the class (RESIDUE) is about.
 
+## 34. How accidents fold: as numbers, not as configurations `[P]` / `[T]`
+
+**`[P]`** Let `σ : ζ_n ↦ −ζ_n` generate `\mathrm{Gal}(ℚ(ζ_n)/ℚ(ζ_{n/2}))`. On a configuration it fixes the even vertices and sends each odd vertex to its antipode (`T ↦ T^σ`, the twist `g = 1+n/2`); on the primes it swaps the two sheets `𝔭, 𝔭'` over `𝔓`. For any record `α(T)`: `α(T)^σ = α(T^σ)`, so
+> **`N_{rel}\,α(T) = α(T)·α(T^σ) = A^2 − yB^2`**, and `𝔭 \mid α(T) ⟺ 𝔭' \mid α(T^σ)`.
+The fold of an accident is therefore the **pair `\{T, T^σ\}`** — the configuration and its odd-antipodal partner, carrying the accident on opposite sheets — with the product of the two records as the folded number; iterating, the bottom of the tower holds the whole twist orbit `\{T^g\}` and the integer `∏_gα(T^g)`, which `p` divides.
+The folded *configuration* `T^2` plays no role: its record is a different element of the lower ring.
+
+**`[T]`** (`n = 32`, the `1 472` accidental concurrencies at `p = 3041, 17729, 156353`): the squared configuration is concurrent mod `p` in **`0`** cases; `T` is accidental at the other sheet in `0` cases (Lemma F); `T^σ` is accidental at the other sheet in all cases and at the same sheet in none. On the exact side: the `3 136` mirror triple
+points degenerate under the fold (the diameter becomes a point), and the `3 584` orthocentre triples fold to triples that are **not** concurrent — what folds is each relation (a right angle becomes a parallelism, §24), not the incidence.
+
+`[D]` **So the fold treats the three kinds of vanishing differently.** Periodic structure folds as a configuration (a coset folds to a coset, the window halves: Theorem 6/9). Right-angle structure folds relation by relation, (Π) ↦ (N), and the incidence it produced is lost. An accident does not fold as a configuration at all: it folds only through the
+norm, to a statement about an orbit of configurations one level down, and finally to `p \mid N(α) ∈ ℤ`. This is why the fold induction closes on the census, says nothing about aliases, and why `(K2)` is a statement at the *bottom* of the tower (a lattice at the folded conductor) and not along it.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
