@@ -9,7 +9,7 @@ r"""Steiner / Poncelet / tangent circles, PG(3,2), incidence and inversive geome
   IG3  INVERSIVE GEOMETRY.  A cross-ratio of four vertices is a ratio of products of chords, |1 - zeta^d| = product of its 2^(v_2 d) odd LEAVES (fold), and the odd chords are
        multiplicatively independent (Bass / Ennola; section 3): two 4-tuples have the same |cross-ratio| iff the same leaf vector (n = 16, 32).
        [measured] MOEBIUS RIGIDITY: a Moebius map that is not a symmetry of the polygon sends at most 6 vertices to vertices (n = 8, 16, 32); involutions (Theorem O) are a small part
-  IG4  [measured] TANGENT LINES TO A CIRCLE: a non-concentric circle (radius > 0) is tangent to at most 5 (n = 8), 6 (n = 16) chord lines of the polygon; radius 0 is Theorem O,
+  IG4  [measured] TANGENT LINES TO A CIRCLE: a non-concentric circle (radius > 0) is tangent to at most 5 (n = 8), 6 (n = 16; also 6 at n = 32 in a 9-minute scratch run) chord lines of the polygon; radius 0 is Theorem O,
        concentric circles are the rotation family (n chords)
 """
 import sys, os, itertools, random, collections, math
