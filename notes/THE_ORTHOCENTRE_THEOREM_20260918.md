@@ -805,6 +805,20 @@ A point `x` over its site `y = x^2`. Everything the fold does is the arithmetic 
 its site**, and an accident is a prediction that lands on the grid. *At `2`:* `𝔽_2[x]/(x^2 − y)` has the nilpotent `x − \sqrt y`; the fibre is a double point, `X − x ≡ X + x`, every element is `U^2 + xV^2` (§9), and what is a choice of sheet elsewhere is here a carry. *Over `ℚ(ζ_{n/2})`:* the form `A^2 − yB^2` is anisotropic — a site has
 no isotropic vector until a split prime is chosen (frame §5). `[T]` The determinant identity and `∏(x_a+x_{a'}) ≠ 0` checked on `50` random pair-free sets mod `p` (inline check, this session).
 
+## 32. Accidents, classified trigonometrically as far as it goes `[P]` / `[T]` / `[D]`
+
+**No full classification exists** (listing the aliases of one prime is the lattice problem `(K2)`). What can be classified is the *type* of an accident, by what is left of the six-sine sum `D = Σ_i[\sin(t_i+d_i) + \sin(t_i−d_i)]` after its exact cancellations — the **residual**, a signed sum of `r` independent sines.
+
+**`[P]` Exclusions.** A single sine `2\sin(πk/n) = |1−ζ^k|` has `2`-power norm, and so does any **product** of sines. Hence an accident (`𝔭 \mid D`, `D ≠ 0`, `p` odd) has a residual that is **not a product of sines**; in particular `r ≥ 3`, because `\sin A ± \sin B = 2\sin\frac{A±B}2\cos\frac{A∓B}2`. The same holds for any
+trigonometric identity of the polygon: *what aliases is never a monomial in chord lengths* — chord lengths, their products and ratios (Ceva's form, the radius `ρ = \cos D/\cos(S−S_0)`, the Vandermonde) are blind to every odd prime. Aliasing needs a genuine **sum**.
+
+**`[T]` What occurs** (`experiments/ns1006ai_accident_types.py`, `n = 32`, all `2 688` accidental concurrencies at `p = 3041, 3137, 17729, 30113, 32257, 156353`): **every one has the full residual `r = 6` — no pair of the six sines cancels exactly** — except `64` at `p = 32257` with `r = 5` (one sine vanishes identically; this is the prime with a
+fourth chord). None has a surviving exact relation, although among all triples of disjoint non-parallel chords about `27\%` have exactly one (`r = 4`, not factorable) and `12\%` have `r = 5`. `[D]` Geometrically: an accidental concurrency is a triple of chords with **no right angle and no incidence at all** among its chords and the sides
+they span — the opposite end from the exact triples, which have three. The absence of the intermediate types at these primes is the budget of §6³¹⁄₃₂: a shorter residual has a smaller norm (mean square `r/2` per twist), so it needs a smaller prime to alias; one expects `r = 4` accidents at `p ≲ 10^3` and none at the prize.
+
+**In the sketch.** A chord misses a point `P` of the drawing by `δ = σ − w − \bar wc ≠ 0`; it passes through `P` mod `𝔭` iff `𝔭 \mid δ`. One drawing cannot show this: there are `n/2` Galois-twisted drawings, the product of the misses over all of them is a multiple of `p`, so in at least one twist the miss is large; and the tree sees only
+the power of `2` in `δ`. Accidents live at a third place — a residue class on one of the `n/2` sheets above `p`, each carrying its own copy of the cross of axes in the plane over `𝔽_p`.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
