@@ -966,6 +966,17 @@ occurs twice with equal carries). Hence **`h_2(T) = 0` requires, for every quart
 `[D]` The cohomological obstruction is therefore concrete: the carry cocycle evaluated on a rectangle `\{a, b, a+\tfrac h2, b+\tfrac h2\}` is the class of the quarter-turn `i` — the extension `ℤ/4 → ℤ/2` does not split — and the four chiralities cannot trivialise it. In the language of §2 it is a *mixed* configuration: one (Π) pair and one (N) pair
 built on the same four points, which can never both cancel. `[C]` (second-digit lemma, to be tested at `h = 64`): every set passing the first digit contains a quarter-turn rectangle whose two directions are otherwise unoccupied, or an obstruction of the same type at a deeper quarter (`i` replaced by `ζ_8`, …).
 
+## 43. The second digit at `h = 64`: every shadow is killed; the rectangle is only one of the obstructions `[T]` / `[X]` / `[C]`
+
+`experiments/ns1006ao_second_digit_64.py` (`1.6` s). **Step 1.** The recursion applied twice lists all subsets of `ℤ/64` passing the first digit: since `F_{B_0}F_{B_1} = 0` forces one half to be `16`-periodic, `B_0 = P ∪ (P+16)`, one gets `G_{B_0} = q^{16}F_P(q^2)` and the other half `B_1 = 2C_0 ∪ (2C_1+1)` must satisfy `G_{C_0} = rG_{C_1}`,
+`F_{C_0}F_{C_1} = r^7F_P` in `𝔽_2[ℤ/16]` — so `P` is determined by `(C_0, C_1)` and the search is over the `66 849` pairs of §9. Result: **`3 328` shadows in `52` translation classes**, of sizes `12` (`4` classes: the `h = 32` shadows doubled), `24` (`32`) and `28` (`16`); each re-verified (`G_B = 0`).
+
+**Step 2.** The `𝔽_2`-linear second-digit system of §41 is **inconsistent for all `52` classes**. Hence, by two digits of linear algebra and no enumeration of lifts: **`h_2(T) ≠ 0` for every pair-free `T ⊂ μ_{128}`, of every size** — indeed `h_2(T) ≢ 0 \pmod 4`. (Completeness of Step 1 rests on the derivation above; the listed sets are verified.)
+
+`[X]` **The conjectured form of the obstruction (§42) is too narrow.** A quarter-turn rectangle with both directions otherwise unoccupied occurs in only `4` of the `52` classes (the size-`12` ones). Smallest inconsistent sub-systems: two equations `c, c+h/2` with occupancy `R = 2` (size `12`) or **`R = 6`** (size `28`: the rectangle's
+`±2` cannot be absorbed by the other two pairs either); **three equations** with occupancies `4, 8, 4` (`16` classes of size `24`), and **four equations** with occupancies `4,4,4,4` (`16` classes), neither closed under `c ↦ c + h/2`. `[C]` The statement that survives: *for every `m`, every set passing the first digit has an inconsistent
+second-digit system* (`4/4` at `h = 32`, `52/52` at `h = 64`). The obstructions are cycles of directions on which the chirality bits cancel and the carry cocycle sums to `1`; the rectangle is the shortest such cycle, and the longer ones (`3` and `4` directions) are what a uniform proof has to describe.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
