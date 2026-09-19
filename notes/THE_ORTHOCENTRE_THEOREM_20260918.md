@@ -2282,6 +2282,24 @@ with `u(p) = v_2(p−1)` for `p ≡ 1 \pmod 4` (for `p ≡ 3 \pmod 4` the third 
 So the bound is of the Bayes kind again (§115), with the uniform prior now on the primes. What it adds is quantitative and unconditional: *one obstruction, all primes, one budget* — `\tfrac h2\log_2s` bits, of which the depth takes `v(α)` and each accident at least `\log_2(n+1)`.
 **`[T]`** `experiments/ns1006di_prime_budget.py` (`4` s): P1/P2 on the chords of the `16`-gon and on random `α` at `n = 32`; P3 the prime counts and the prize figures.
 
+## 147. The accidents of the prize prime, studied directly in the orthocentric picture `[P]` / `[T]` / `[D]`
+
+**The drawing over the prize field has no false orthocentre, as far as one can compute `[T]`.** Over `𝔽_r` (the BLS12-381 scalar field) draw the `2^m`-gon on `XY = 1` (§133). Every concurrent triple can be rotated so that one chord passes through the vertex `1`; for each of the `n−1` chords `(1, b)` all its intersections with the other chords are computed in `𝔽_r` and hashed — an **exhaustive** search. Result for `n = 64, 128, 256`, and `512` (scratch, `3` min; `67` million intersections): every point where three chords meet is an altitude point or a mirror point of the complex drawing; their number through the vertex `1` is exactly **`(n−4)(n−8) + \tfrac34(n−4)^2`** (`6 060`, `26 412`, `110 124`, `449 580`), the rotation count of Theorem O's census; and **no fourth chord passes anywhere.** So Theorem O holds verbatim over the prize field at these levels.
+For `n ≤ 128` this is the norm bound of §142; from `n = 256` on it is a computation and not a consequence of size: the collision count of a concurrency determinant reaches `s = 46` when its monomials coincide (`[T]` all triples at `n = 16`, samples at `32, 64`), and `46^{64} > r`.
+**When an accident becomes possible at all `[P]`.** A prime of the sheet of `r` divides `α ≠ 0` only if `r ≤ |N(α)| ≤ s^{h/2}` (§146), i.e. only for **`h ≥ 2\log_2r/\log_2s`**:
+| object | collision count `s` | first level where `r` could divide it |
+|---|---|---|
+| a chord `x + y` | `2` | never (a unit times a power of `π`) |
+| centre of gravity of three points | `3` | `h ≥ 322`: `n ≥ 1024` |
+| concurrency determinant, generic | `12` | `h ≥ 143`: `n ≥ 512` |
+| a record with `s = 100` | `100` | `h ≥ 77`: `n ≥ 256` |
+| anything in the prize domain | — | `r^{2/h} = 1.0007`: no constraint left |
+**The nearest accidents `[T]`.** The sheet of the domain is the lattice `\{α ∈ ℤ[ζ_n] : α(ω) ≡ 0 \bmod r\}`, of determinant `r`. Exact LLL gives its short vectors: **`\log_2s = 64.1` at `n = 16` (floor `r^{2/h} = 2^{63.7}`) and `32.5` at `n = 32` (floor `2^{31.9}`)** — within half a bit of the floor. The prize prime behaves like a generic lattice at these levels: it has no unusually short relation among small roots of unity (the campaign's O4 says the same for order `256`), unlike the Goldilocks prime of §72.
+Counting instead of reducing: the ternary vectors number `3^h`, so pair-free sets whose centre of gravity vanishes in `𝔽_r` are expected in number `3^h/r = 2^{−204}, 2^{−153}, 2^{−52}, 2^{+151}, 2^{+557}` at `n = 64, …, 1024`: **the first accidents of the prize prime appear at the `512`-gon, and they are large sets (about two thirds of the antipodal classes occupied), never small ones.**
+`[D]` **What the direct study shows.** At every level where the drawing over `𝔽_r` can be examined completely it *is* the complex drawing — no false orthocentre, no fourth chord, and the sheet as short-vector-free as a random lattice. Accidents at `r` are not rare events one might stumble on: below `n ≈ 512` they are impossible or astronomically improbable for every object of bounded size, and above it they exist in enormous numbers but only among large, unstructured sets.
+That is the shape (K) has to have: not "no accidents" — at `n = 2^{20}` the sheet contains `≈ 3^{2^{19}}/r` ternary vectors — but *no line gathers more than its share of them*. The orthocentric picture makes the first half visible and leaves the second exactly where §140 and §146 left it.
+**`[T]`** `experiments/ns1006dj_prize_prime_orthocentres.py` (`3.5` min, of which `3` for the exact LLL at `n = 32`): J1 the exhaustive searches over `𝔽_r` with the census asserted; J2 the thresholds; J3 the short vectors of the sheet, checked to lie in it and above the floor.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
