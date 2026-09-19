@@ -1,5 +1,7 @@
 # HANDOFF — second and third sessions of 2026-09-19 (orthocentre note §51–§159)
 
+> **Continued by `notes/HANDOFF_20260920.md` (§154–§182): start there.**
+
 *Supersedes the addenda §6–§7 of `notes/HANDOFF_20260919.md` (that file still indexes §0–§50). Everything below is in the repository, committed (last commit
 `e85a88e4` + this file), nothing pushed. Status tags as in `AGENTS.md`.*
 
