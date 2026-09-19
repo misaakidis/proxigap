@@ -2109,6 +2109,23 @@ For the prize prime the punctures are rational: the directions `c = 0, ∞` are 
 `[D]` So the intuition is right for the *structured* half of the problem and says exactly why the other half is hard. Pullback structure obeys a least-action principle with a distributive lattice behind it: causality is the tree order, the carry is the elementary move, the normal form is the unique minimum, and nothing depends on the order of moves. The pair-free half has no such lattice: all actions are tied, there is no minimiser to fall towards, and the only "gravity" available is the energy bound `D ≤ Ω` — which is the conjecture.
 **`[T]`** `experiments/ns1006cw_least_action.py` (`3` s): A1 ideals and the lowest differing bit; A2 the two adjunctions; A3 the firing game against the down-sets of `P_T`, confluence, lattice closure and the factorisations.
 
+## 135. Unbalanced signs `[P]` / `[T]` / `[D]`
+
+**Definition `[P]`.** Write a record of a pair-free set `T = (A, ε)` as `e_j(T) = Σ_{r \bmod h}M_rζ^r`, `M_r = N_r^+ − N_r^-`: in the direction `r` there are `N_r` subset products, `N_r^+` with sign `+` and `N_r^-` with sign `−`, the sign of a product being *(product of its letters) × `(−1)^{\mathrm{wrap}}`* (§117). Because `1, ζ, …, ζ^{h−1}` is a basis (Lam–Leung at `2^m`),
+> **`e_j(T) = 0` iff the signs are *balanced* in every direction, `N_r^+ = N_r^-` for all `r`.** "Unbalanced signs" is the vector `M = (M_r)` itself: the record, read as a point of the cube `ℤ^h` (§88); `Σ|M_r|` is how much survives the cancellation, `ΣM_r^2` its mean square over the windings (§124), and the depth of the record is the depth of `M` in the `π`-adic filtration. `(K1)` says: *the signs of a pair-free set are never balanced.*
+**Nothing cancels without frustration `[P]`/`[T]`.** If in every direction all products have the same sign, then `|M_r| = N_r` and `Σ|M_r| = \binom tj`: the record is as large as it can be. Cancellation needs *both* signs inside one direction, and then a whole direction must split exactly in half. For `j = 1` there is one product per direction, so `e_1` is never balanced — this is the trivial case of `(K1)`. At `n = 16`, of the `28 432` records (all pair-free sets, all sign choices) exactly half, `14 192`, have no frustrated direction at all.
+**For `e_2` this is a statement about a coloured graph `[P]`.** The products are the edges of the complete graph on `A`; the directions `a + b \bmod h` colour the edges so that every colour class is a **matching** (the classical sum-colouring of `K_h`; tangents `2a ≡ r` are not edges); the sign of an edge is `ε_aε_b(−1)^{[a+b ≥ h]}`, i.e. *the carry signing plus a cut* — the letters act exactly by the cut space of the graph (§41). Hence:
+> **`e_2(T) = 0` iff some cut, added to the carry signing, makes every colour class exactly half negative.** §51 is the theorem that no cut does, not even modulo `4`.
+**How close the signs come to balancing `[T]`** (`n = 16`, all `6 560` pair-free sets and all letters; least number of unbalanced directions / least `Σ|M_r|`):
+| `t` | `j = 1` | `2` | `3` | `4` | `5` | `6` | `7` |
+|---|---|---|---|---|---|---|---|
+| `4` | `4/4` | `3/4` | `4/4` | | | | |
+| `6` | `6/6` | `3/5` | `3/4` | `3/5` | `6/6` | | |
+| `8` | `8/8` | `6/10` | `8/12` | `7/12` | `8/12` | `6/10` | `8/8` |
+No record is balanced (this is `(K1)` at the `16`-gon), but the signs come close: at `t = 6`, `j = 3`, sixteen of the twenty products cancel and the record survives in three directions with `Σ|M_r| = 4`; at `t = 8`, `j = 4`, fifty-eight of seventy cancel. The imbalance is palindromic in `j` (the mirror law).
+`[D]` So "unbalanced signs" is the positive form of the whole problem: a vanishing record is a perfectly balanced election in every direction at once, the letters of the ternary word are the only votes that can be changed, the carry fixes the rest, and the conjecture is that a perfect balance is never reached — with (TD) bounding how nearly, in the `2`-adic sense, it can be.
+**`[T]`** `experiments/ns1006cx_unbalanced_signs.py` (`< 1` s): B1–B3 the census at `n = 16` (no balanced record; no frustration `⟹` `Σ|M_r| = \binom tj`; the table; Parseval and the palindrome on an example); B4 the least number of unbalanced directions of `e_2` by `t`.
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
