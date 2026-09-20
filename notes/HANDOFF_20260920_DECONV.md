@@ -34,13 +34,21 @@ All committed locally; **nothing pushed**. Tags as in `AGENTS.md`; field tags `�
 > **Line-dependent coefficients have no height, so the gate cannot weigh them; and no energy bound, so Halász cannot average
 > them.** (§246.5 arithmetically, §248.6 in Fourier — one obstruction, two vocabularies.)
 
-What is missing is therefore neither a better gate nor a higher moment, but **one named input at two levels**: *diagonal-exactness
-of a multiplicative energy*. At the **plain** step it is **false** — the multiplicative energy of `T ⊂ μ_ν` is maximal on
-subgroups, exactly the coset-like sets (Loc) must exempt — so it can only be stated with that exemption; at the **Möbius** step
-`λ(y) = (u_1−y)/(u_2−y)` it is O026 §171's signed relation counts `R_k^±`, `[M]` measured and heavy precisely at the antipodal
-and polygon–label points. **That input *is* "an energy bound for atoms `v_x = u_x + γw_x` chosen by the line" in the other
-vocabulary.** *(NS1003 §40(a) supplies the moment`↔`energy **dictionary** multiplicatively and a Cauchy–Schwarz lower bound — not
-the exactness step 3 consumes; R11 corrected an earlier draft that claimed otherwise.)*
+`[X]` **Superseded within the same day, by §250–§251 — read those, not this paragraph's first form.** The sentence above was
+written when the single open input looked like *an energy bound for line-chosen atoms*. Both halves of that have since resolved,
+and neither resolved into an energy:
+
+- **The general-line half (§251).** Diagonal-exactness of the **Möbius** energy is not a new statement: `R_2 = 2ν²−ν ⟺ N(A) ≤ 2`
+  for all `A` `⟺` no Möbius involution has three incidences in `Ω` `⟺` **(Inv)** — closed over `𝔽_r` (§241), *reduced* over `ℚ`
+  to the twelve-term matching whose residue is §232's 165 pairings. Its exemption set is exactly three cases, which predict two
+  rows of O026 §171's measured table and account for the third. Given it, **(Loc-1 sharp) `=` G10.3 closes at `d = 2` over `𝔽_r`.**
+- **The arithmetic half (§250).** At rung `a` the atoms are `c_x·v(x)` on the moment curve — structure in the nodes, freedom in
+  the weights — and the weights **absorb for free on `k ≤ w` distinct nodes** and **manufacture a relation at `k = w+1`**. So the
+  missing input is **(WE), a node count**, not an energy or a height. C12's audit reached the same place from the other side:
+  *the wall is degree, not size.*
+
+> **Both halves now ask how many nodes carry a relation.** That is the first time the two sides of the programme have produced
+> the same *shape* of question.
 
 ## 3. Verified families for (Loc), and why they matter
 
@@ -62,13 +70,18 @@ as an obstruction.
 
 ## 5. Next moves
 
-1. **Diagonal-exactness of a multiplicative energy, stated with the subgroup exemption** — the single most valuable open input on
-   the safety side, and the same question in both vocabularies: §171's `R_k^±` for the Möbius step (Lane G; this alone closes
-   (Loc) at `c = 1` with a group-size gap, hence G10.3) and an energy bound for line-chosen atoms (Lane C).
-3. **(Comb-q)** — without it the excess law says nothing about certificates.
-4. **Strengthen NS1002 §28(a)** from a parity consequence into a structure theorem — that is the inverse theorem for *symmetry*
-   that (Deconv″) actually needs, and its base case is already proved.
-5. Standing: the Fitting-gap upper bound (G21.3); the `e^* = 2` half through the window (G17.4); NS1001 §15(b)'s tag, now
+1. **(Inv) over `ℚ`** — the twelve-term conductor-free matching of G18.5, residue §232's 165 pairings. By §251 it now carries the
+   general-line half in characteristic `0`, so it is the single highest-value open item on the safety side.
+2. **(WE)** — *no non-trivial weighted relation on more than `w` distinct nodes* (§250 item 6). The arithmetic half, and a
+   node-count hypothesis of the same shape as three the programme already owns (§205.3, §212.4, `E_k`).
+3. **The shifted window** (§249 item 7) — Newton with remainder, plus the loss of §65(ii)'s exact-valuation clause off the anchor.
+4. **`k ≥ 3` and `d ≥ 3`** (§251 item 8) — where `σ_A` stops being an involution and the exemption is expected to become
+   "some subproduct of the nodes lies on `Ω`".
+5. **Cheap checks owed:** (E3)'s constant `7.875` computed from the sign in `λ(−y) = −1/λ(y)`; ORTH §168's ruler corollary —
+   name its input and window, or drop the "second route" claim at §249 item 6.
+6. **(Comb-q)** — without it the excess law says nothing about certificates. *(§249 answered the other half of (Deconv″): the
+   anchored case is proved, so "strengthen §28(a) into a structure theorem" is now done at the anchor and open only off it.)*
+7. Standing: the Fitting-gap upper bound (G21.3); the `e^* = 2` half through the window (G17.4); NS1001 §15(b)'s tag, now
    load-bearing on the fibre route; the (Inv) residue; the (★′) cross-check when the run completes.
 
 ## 6. Agents and machinery

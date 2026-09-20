@@ -118,7 +118,26 @@ A21–A23, C18–C20, G23–G25, I14–I16, S12–S15, R8–R9.
   §171's `R_k^±` for a **Möbius** step. **Zero prior citations** of the July cluster — a retrieval failure now
   fixed in the scout's index (S14).
 - **The obstruction, one sentence, two vocabularies:** *line-dependent coefficients have no height, so the
-  gate cannot weigh them, and no energy bound, so Halász cannot average them.*
+  gate cannot weigh them, and no energy bound, so Halász cannot average them.* `[X]` **Superseded the same day
+  by rounds 12–13** — neither half was an energy question.
+
+**Rounds 12–13 (2026-09-20, the node-count turn).** Note §249–§251; lane entries A24, C21, G26, I17, S16, R12.
+- **§249 `[P]`:** half-turn symmetry of the subset-sum distribution on a window anchored at `j = 1` forces
+  **exact `μ_M`-periodicity with `M ≥ e+1`, defect `0`** (NS1002 §28(a) → field-free Newton transport →
+  NS1003 §65(ii)'s sharp clause). **The anchor is needed twice** — by transport, and again by §65(ii). The
+  shift is the whole remaining difficulty, and the shift is what a filter buys.
+- **§250 `[X]`/`[P]`:** the record **is** the Fourier coefficient, so at exact vanishing the inverse theorem is
+  trivial; the shell grading supplies the missing mechanism behind "MacWilliams-blindness"; (E-inv) is false;
+  and **the weights absorb for free on `k ≤ w` nodes and manufacture a relation at `w+1`, so the missing input
+  is a node count** — retracting §248 item 7 the same day it was committed.
+- **§251 `[P]`:** `R_2 = 2ν²−ν ⟺` no Möbius involution has three incidences `⟺` **(Inv)**. The exemption is
+  three cases, which predict two rows of O026 §171 and account for the third. **Over `𝔽_r`, given (Inv),
+  (Loc-1 sharp) `=` G10.3 closes at `d = 2`.**
+- **Both halves now ask a node-count question** — the first time the two sides produced the same shape.
+- **Retracted before banking:** "this programme advances on exact identities, not on bounds". R12 showed it is
+  survivorship — G2.1/G2.2 are inequalities and carry §226, §246, §251 — and that acting on it would steer the
+  next round away from the programme's most productive tool. *The narrow claim survives: the **gate and Halász**
+  have never closed anything by themselves, twice diagnosed as degree rather than size.*
 
 ## Taking over (for the next orchestrating agent)
 
