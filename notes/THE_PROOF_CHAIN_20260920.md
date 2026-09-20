@@ -224,7 +224,10 @@ with one of the two terms already zero.
 
 1. **(★)/(F)** `⟨0⟩` — §3, with the constants `K_L·C_1 + E_F ≤ B = 13.28\,C_1`. Proved for: two-term lines at
    `2M_i/3 < a ≤ M_i` (T1); contracted two-term lines at `M < a ≤ 2M − 1` (Theorem A); pencils, rational families,
-   coverings and small-span flats (T3(e)); full classes (T3(d)). Missing: a mechanism for lines whose certificate
+   coverings and small-span flats (T3(e)); full classes (T3(d)). On comb lines with monomial carrier at full window (note §204):
+   **Theorem C** `⟨any⟩` — a certificate with at most one missing clique carries no new parameter (valid over `𝔽_r`);
+   **Theorem D** `⟨0⟩` — with two missing cliques it is periodic unless `|μ_0| = |μ_1|` (mirror law), and on that
+   circle it is a clique-by-clique fibre of one polynomial, first instance the twisted set. Missing: a mechanism for lines whose certificate
    conditions are not termwise — equivalently, O026's (S1-rec) for a non-empty pair-free twist (§126), whose last
    residue over `𝔽_p` is (IB) of O026 §145.
 2. **Step B** `⟨0⟩` — T3(c) with holes, layers 1 and 2, `K_L ≤ 13.28 − E_F/C_1`; known `2.62`.
