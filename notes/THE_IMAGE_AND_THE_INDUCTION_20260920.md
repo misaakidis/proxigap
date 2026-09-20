@@ -1337,3 +1337,50 @@ certificate system vanishes only on the symmetry locus"* claim, the Jacobian cri
 `(D′₂-dom′)`. **It is not proved.** The Jacobian names the difficulty exactly — *the excess census is the critical locus of
 the parameter map, and its vanishing is a symmetry* — and, as everywhere in this document, "and nothing else is critical"
 is the step that is open. **The prize is not proved.**
+
+---
+
+## 32. (Inc′) by dimension count: the transverse bound is `≈ n'`, and (Inc) reduces to "non-transverse `⟹` symmetric" — the Jacobian-drop criterion, still the wall (2026-09-21; ungated; `[P]`/`[T]`/`[C]`)
+
+*Asked to prove (Inc′) by induction across octaves. The induction across octaves is a reformulation (§30); a **dimension
+count** does better and gives the sharpest form — a bound of size `n'`, not `C_1` — but bottoms out at the same wall from
+the geometric side.*
+
+**32.1 The transverse bound** `[P]` `⟨any⟩`. Each distinct bad parameter `γ_i`, with a certificate `T_i`, imposes the linear
+condition `(A_u + γ_iA_w)V_{T_i} = 0` — `a` scalar equations — on the line `ℓ`, a point of the `2(n−N)`-dimensional syndrome
+space. If the conditions of `m` distinct bad parameters are **independent**, then `m·a ≤ 2(n−N)`, so
+> **`\#\mathrm{Bad}(ℓ) ≤ 2(n−N)/a ≈ n'`** — at the corrected octave, `2·2^{19}/16385 = 64 = n'`.
+
+**`n'`, not `C_1`.** For a line whose certificate conditions are transverse, the census is `O(n') = O(64)` — smaller than
+`C_1 = 2^{123}` by `117` orders of magnitude, trivially under budget. *The whole budget `B = 13.28\,C_1` is spent only by
+lines that are massively **non-transverse**.*
+
+**32.2 The first moment, and why the toy is empty** `[T]`/`[D]`. The bad lines of one certificate `T` form a locus of
+codimension `a−1` in line space; the union over all `\binom{n}{t}` certificates has relative measure
+`≤ \binom{n}{t}/q^{a−1}`. At the prize this is `2^{1047827}/2^{4175577} = 2^{-3{,}127{,}750}` — the bad lines are an
+exponentially thin (but non-empty) subset. *That is why `40` random lines gave `\#\mathrm{Bad} = 0` (§31): a generic line
+misses every certificate locus.* `ε_{\rm mca}` being a max, the adversary lands **on** the loci; the question is how many at
+once.
+
+**32.3 The reduction, and the toy separation** `[T]`. `\#\mathrm{Bad}(ℓ) > n'` forces the `m > n'` certificate conditions to
+be **linearly dependent** — the loci meet non-transversally — and §28/§31 say non-transversality is a **symmetry**
+(the loci are tangent iff a `g ∈ \mathrm{Stab}_{\rm pt}` forces them so). The bound separates the strata exactly:
+> `[T]` at `(16,8,3)`, transverse bound `n' = 8`: **random lines `0 ≤ 8`** (transverse); **carrier `21 > 8`, twist
+> `26 > 8`** (non-transverse — the comb and the mirror symmetries). At `(32,16,5)`, bound `8`: carriers `20, 36, 44`, all `> 8`.
+
+So (Inc)/(Inc′) is now, exactly:
+> **(Trans) `[C]`.** *A line with trivial pointwise stabiliser has transverse certificate conditions — hence
+> `\#\mathrm{Bad} ≤ n'`.* Equivalently: **the certificate loci meet in dimension `> \dim − m·a` only along the symmetric
+> strata** — the combined Jacobian (§31) drops rank only where a symmetry forces it.
+
+**32.4 Verdict — the same wall, from the dimension side.** (Trans) is a **generic-transversality / Bertini** statement, and
+the hard half is the one Bertini never gives: transversality for **every** non-symmetric line, not merely the generic one
+(the bad lines are measure `2^{-3M}`, and the adversary picks from them). It is `(Inc)`, `(★)/(F)`, `(Loc)`,
+`(D′₂-dom′)` and §31's Jacobian criterion, now in the words "non-transverse `⟹` symmetric". *The dimension count sharpened
+the bound from `C_1` to `n'` and pinned the mechanism to a rank drop; it did not remove the wall.* Every route across the
+octaves — records, momenta, the scroll, the Jacobian, the dimension count — arrives at the one statement **that the only
+lines whose certificate loci are tangent are the symmetric ones**, and that statement is **not proved**.
+
+**The safety side is reduced to (Trans); with G28/G29/keys `≈` values it is the last open link; and the prize is not
+proved.** *(HT), (Inc), (Inc′), (Trans) are one statement in five vocabularies; further "prove it by induction across
+octaves" returns here.*
