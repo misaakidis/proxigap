@@ -203,6 +203,17 @@ everything claimed here, and nothing in G13–G14 is claimed as new.*
   (`2^{142.91}`); `1/4, 1/8, 1/16` already fit at `n' = 128`. `[P]` Mechanism: both gfs are palindromic, so at `α = 1` both
   saddles sit at `t = 1` and `5/4` is the **rate-`½` value** of a rate-dependent ratio (`1.177, 1.096, 1.050`). Residue: regime
   (a) by classification — `ε_{\rm mca}` is a `\max` over lines, so codimension bounds nothing.
+- **Round 18 (G30): the non-clique directrix lines, counted across octaves — §25.3's reduction cannot save the mirror pencil.**
+  `[P]` **Non-clique is an OCTAVE condition**: with `T_{s+1} = \{x^2 : x,−x ∈ T_s\}`, `T` holds a full `μ_{2^s}`-coset iff
+  `T_s ≠ ∅`, so non-clique at `M = 2^m` `⟺ T_m = ∅` (`[T]` exhaustive `n ≤ 16`) — that is what makes the induction possible.
+  `[P]` Free recursion `F_m(x;n) = (1+2x)^{n/2}F_{m−1}(x^2/(1+2x); n/2)`, closed form `∏_{s<m}(1+2x_s)^{n/2^{s+1}}` under
+  `x_{s+1} = x_s^2/(1+2x_s)` (`[T]` vs brute force, `n ≤ 16`). `[P]` On a certificate this reads **`T_2` pair-free**, so
+  **layer one is the maximally *clique* stratum** and only the *unused* and *transversal* roles of G28's `1+3t+t^2` survive:
+  `𝒩(n') = [t^{m'}](1+2t)^h = n'2^{n'/2−2}`, with **`𝒩(n') = 16𝒩(n'/2)^2/n'`** — the census squares each octave from a base
+  `2^{−h}` lower. `[D]` **Verdict**: every certificate on a clique pencil is clique, so the side T3(e) bounds carries
+  `𝒩/𝒦 = 2^{−73.9}` of the mass; `14𝒩 = 2^{72.81} ≪ B` at `n' = 128` while the clique term alone is `2^{142.91}`. The live
+  quantity is the number of split members on **clique** pencils. `[T]` Corroboration: at `n' = 256` the non-clique side alone
+  breaks rung `4096`, already banked false by the two-term lines — a different family, the same verdict.
 
 ---
 
@@ -2064,5 +2075,75 @@ keys-vs-values is exact only at `n' ≤ 16`, sampled at `n' = 32`. That fence ju
 entry: `(8,3)/𝔽_{17}` and `(16,7)/𝔽_{97}` exact, closed forms symbolic, **nothing at `64` or `128`**. Owed: regime (a) by
 classification (item 3(ii)); the rotation role generating function for regime (c), which needs the rank-drop calculation
 for `r_a` that this entry does not do.
+
+**The prize is not proved.**
+
+## G30. The non-clique directrix lines, counted by induction across octaves: **non-clique is an octave condition** (`T_m = ∅`, i.e. `T_2` pair-free), the census is `𝒩(n') = [t^{m'}](1+2t)^h = n'2^{n'/2−2}` obeying `𝒩(n') = 16𝒩(n'/2)^2/n'`, and it carries `2^{−73.9}` of the mass — **§25.3's reduction cannot save the mirror pencil** `[P]` / `[T]` / `[D]`
+
+*Round 18. Parametric as in G28–G29; `M = 2^m`, rung `a = M+1`. Harness: `experiments/o026df_nonclique_octaves.py`
+(~5 s, stdlib only). Sources opened by me: image doc §23, §24, **§25** (opened for the first time — G29 carried its
+readings unverified and no longer needs to). **The prize is not proved.***
+
+**1. `[P]` `⟨any⟩` Non-clique is an octave condition — which is what makes the induction possible.** — *fold: → §23.1
+(symmetries descend); place: → none.* With the octave fold `T_{s+1} := \{x^2 : x, −x ∈ T_s\}`:
+> **`T` contains a full `μ_{2^s}`-coset `⟺ T_s ≠ ∅`**, hence at rung `a = M+1`, `M = 2^m`,
+> **`T` is non-clique `⟺ T_m = ∅` `⟺` the octave profile `(q_0,q_1,…)` vanishes from level `m` on.**
+
+`[T]` exhaustive at `n = 4, 8, 16` for every `s`, zero mismatches. *§25.3's open quantity is an **octave** object, not
+a set-theoretic one* — that is the whole content of this entry's first line.
+
+**2. `[P]` `⟨any⟩` The free recursion.** The locator factors octave-wise, `V_T(X) = V_{Q_0}(X)·V_{T_1}(X^2)`; per antipodal
+pair the roles are *neither* (`1`), *one of the two* (`2x`), *both* (`x^2`, and the label descends to `T_1`). So with
+`F_m(x;n) := Σ_{T_m = ∅}x^{\lvert T\rvert}`,
+> **`F_m(x;n) = (1+2x)^{n/2}\,F_{m−1}\big(x^2/(1+2x);\,n/2\big)`, `F_0 = 1`;**
+> **`F_m(x;n) = ∏_{s<m}(1+2x_s)^{n/2^{s+1}}`, `x_0 = x`, `x_{s+1} = x_s^2/(1+2x_s)`.**
+
+`[T]` checked coefficientwise against brute force at `n = 4, 8, 16` for every `m`; `F_2(x;4) = 1+4x+6x^2+4x^3`, total
+`15 = 2^4−1`, the one excluded set being the full coset. *The substitution `x ↦ x^2/(1+2x)` is the octave map on the
+describing variable: it is what "induction across octaves" means for a census of sets.*
+
+**3. `[P]` `⟨any⟩` What it becomes on a certificate: `T_2` pair-free — and the relabelling of G28's ledger.** G28's
+certificates are `T = π_μ^{-1}(T_2)∖\{x_0\}`, a union of `μ`-fibres; the `M`-coset over `y` is the union of the two
+`μ`-fibres over `z` and `−z`, `z^2 = y`. So `T_m` **is** the antipodally closed part of `T_2`:
+> **`T` is non-clique `⟺ T_2` is pair-free.**
+
+Hence **layer one — `T_2` antipodally closed — is precisely the maximally *clique* stratum**, and the twists are *mixed*:
+a clique core plus mirror pairs. Reading G28's role gf `1+3t+t^2` per mirror class: *whole* (`t^2`) and *half, antipodal*
+(`t`) each put an antipodal pair into `T_2`; only *unused* (`1`) and *half, transversal* (`2t`) do not — a mirror pair
+`\{z,−η/z\}` is never antipodal, since `−η/z = −z` would need `η = z^2 ∈ μ_{n'}` while `η` is primitive of order `2n'`.
+
+**4. `[P]` / `[T]` The census and its octave recursion.**
+> **`𝒩(n') = [t^{m'}](1+2t)^h = 2^{m'}\binom{h}{m'}`**, at rate `½` (`m' = h−1`) **`= n'·2^{n'/2−2}`**,
+> **`𝒩(n') = 16·𝒩(n'/2)^2/n'` — the non-clique census *squares* each octave, as `C_1` does, from a base `2^{−h}` lower.**
+
+ | `n'` | rung `a` | `𝒩` | `14𝒩` | `C_1` | `𝒦` (G28) | `𝒩/C_1` | `14𝒩` vs `B = 2^{126.86}` |
+ |---|---|---|---|---|---|---|---|
+ | `256` | `4096` | `2^{134.00}` | `2^{137.81}` | `2^{250.65}` | `2^{291.03}` | `2^{−116.7}` | **OVER** |
+ | **`128`** | **`8193`** | `2^{69.00}` | `2^{72.81}` | `2^{123.13}` | `2^{142.91}` | `2^{−54.1}` | under |
+ | `64` | `16384` | `2^{36.00}` | `2^{39.81}` | `2^{59.58}` | `2^{69.08}` | `2^{−23.6}` | under |
+ | `32` | `32768` | `2^{19.00}` | `2^{22.81}` | `2^{27.98}` | `2^{32.36}` | `2^{−9.0}` | under |
+
+**5. `[D]` The verdict: §25.3's reduction does not help.** Every certificate on a clique pencil `B_0(X)(X^M−cλ)` contains
+a full coset, hence **is** clique; so `\#\mathrm{Bad}(ℓ) ≤ 14E_F + \#\{`clique certificates`\}`, and G28's count splits as
+`𝒩 = 2^{69}` against `𝒦 − 𝒩 ≈ 2^{142.91}`.
+> **The side T3(e) *does* bound carries `2^{−73.9}` of the mass. The entire 16-bit excess sits in the clique term, which
+> §25.3 exempts by construction.**
+
+Counting non-clique directrix lines was never going to reach G28's twists — at the answer point or at any octave above it
+— because `𝒩/C_1 ≍ 2^{−h}` drives the fraction to zero doubly fast. **What needs bounding is the number of split members
+on *clique* pencils**, i.e. `n'` per pencil times the pencil count. *This closes §25.3's open quantity for the mirror
+family, in the unhelpful direction.*
+
+**6. `[T]` A corroboration by a different family.** At `n' = 256` (rung `4096`) the non-clique side **alone** gives
+`14𝒩 = 2^{137.81} > B`. Rung `4097` is already banked false (`PRIZE_GRAPH.md` §1, O026 §115, via the two-term lines):
+this route reaches the same verdict through an entirely different family — an independent check on a banked result.
+
+**7. Ledger and fence `[D]`.** Items 1–4 count **sets**, not `γ`, and are independent of G28's distinctness conjecture.
+`𝒩` is an **upper** bound on the non-clique twist certificates (G28's genericity `Σ_jw_j ≠ 0` can only remove members).
+Conversely `E_F ≥ 𝒩'/14` is the **only** direction available on `E_F` itself: an upper bound on `E_F` would need every
+certificate on a non-clique line, including *clique* ones sitting there, which is circular with `\#\mathrm{Bad}` — item 5
+does not depend on that, since it argues from the clique term. Conductor of verification: exhaustive at `n ≤ 16`, closed
+forms symbolic, **nothing at `64` or `128`**. Owed, still: the rotation/comb role generating function (G29), and now the
+count of split members per clique pencil, which item 5 identifies as the live quantity.
 
 **The prize is not proved.**
