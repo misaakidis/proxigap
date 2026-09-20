@@ -912,3 +912,89 @@ supply the general-`w` source; add the `m ≈ ν/2` hypothesis and the factor `2
 reading `[D]`. `w = c` and `d ≠ c` are both sound.
 
 **The prize is not proved.**
+
+---
+
+## R11. §248 re-submitted — the four fixes, and the scout's three additions checked
+
+*Deltas 1–4 are R10's own fixes and are correctly applied: the free theorem is now `c = w = 2` with its
+provenance spelled out and an `[X]` forbidding `c ≥ 3`; the ratio is `ν/m^c = (ν/2)^{c−1}/2` at
+`m ≈ ν/2` with the rate hypothesis stated; "homogeneous relative to the leading coefficient" carries the
+identity; the rectangle reading is `[D]`. The blocking sentence is gone.*
+
+**1. `BLOCKING` — addition 5 (NS1003 §40(a)) is correctly quoted but the narrowing it licenses is not
+the one claimed.** The identity is there verbatim and is `[P]`, harness-checked
+(`ns1003j_j4_mass_bound.py`): *"**(a) The fourth moment is the additive energy `[P]`.**
+`Σ_{c\ odd}F(c)^4 = H(E − E')`, `E = \#\{t_1+t_2 = t_3+t_4\}`, `E' = \#\{t_1+t_2−t_3−t_4 = n/2\}`"*, and
+it is indeed one section from §32(a) — §40(a) even says so ("the exact `j = 2` analogue of §32(a)").
+**But look at what §40(a) supplies and what Halász's step 3 consumes.** §40(a) gives (i) the
+moment `↔` energy **dictionary** and (ii) the *lower* bound `E − E' ≥ k^2` by Cauchy–Schwarz — and §40(a)
+says explicitly that the lower bound "is all the argument needs" **there**. Halász's step 3 needs the
+opposite: **diagonal-exactness**, an exact or *upper* evaluation of the top energy matching the diagonal,
+which is what `R_2 = 2s^2 − s` is and what "`w` power sums determine `w` points" delivers. §40(a) does
+not supply that, and for the **plain** multiplicative step it is **false**: the multiplicative energy of
+`T ⊂ μ_ν` is diagonal-exact only for generic `T` and is maximal on subgroups — i.e. it fails on exactly
+the coset-like sets (Loc) has to exempt. So the sentence
+> *"For the **plain** multiplicative step the identity exists — NS1003 §40(a), item 3 — so the break is
+> not 'no multiplicative step 3' but specifically the **Möbius** one."*
+
+must be replaced by something like: *"NS1003 §40(a) supplies the multiplicative moment `↔` energy
+identity; what step 3 consumes is diagonal-exactness of that energy, which §40(a) does not give and which
+fails at the plain step on subgroup-like `T`. The Möbius step (§171's `R_k^±`, `[M]`) is the harder
+instance of the same missing input, not a different one."* As written the item narrows the bottleneck on
+the strength of a dictionary, and the narrowing is the materially different claim.
+
+**2. `FIX` — addition 6 (NS1002 §28(a)): `[P]` and unconditional in one sense, but "no conductor" is
+wrong.** The statement is there and is `[P]`: *"`e_j(T) = 0 ⟺ N_j(v) = N_j(v + n/2)` for every `v`"*,
+with `e_j ≠ 0` whenever `\binom{\lvert T\rvert}{j}` is odd (§28(b), `d = 1`) ✓, for a **multiset**, with
+**no fold-injectivity hypothesis** ✓ — which is what §28's headline actually claims, and it is genuinely
+stronger than O026 §99 (`[C]`) on `2^{s(k)}` values of `j` ✓. **But its hypothesis is `n = 2^m ≥ 4`**:
+the proof is *"since `\{ζ^v\}_{v<n/2}` is a `ℤ`-basis of `ℤ[ζ_n]` with `ζ^{n/2} = −1`"*, which holds only
+at a `2`-power conductor. So "**unconditionally and with no conductor**" is wrong; write "at every
+`2`-power conductor, with no fold-injectivity hypothesis". *Standing note: this is the third time the
+`n = 2^m` hypothesis has been dropped in transit (R1 finding 5 on §224.2, R8 finding 7, here). It should
+go on the R0 checklist as a named recurring slip.*
+`FIX` (wording) — **"fifth verified family for (Loc)" overstates the connection.** §28 gives, for those
+`j`, codimension-`1` flats `\{Λ : [Y^{m−j}]Λ = 0\}` containing **no split locator at all**. That is
+consistent with (Loc) at the *far* end; the half-cosets (§246 item 4) and the moment flat (§248 item 2)
+are families tested *against the threshold*. Calling all three "verified families" implies a common role
+they do not have. Say instead: *"a family of codimension-`1` flats on which the (Loc) count is zero —
+the far end of the same statement"*, and keep the `[C]` target ("strengthen §28(a) from a parity
+consequence into a structure theorem"), which is well posed and is the right target.
+
+**3. `NOTE` — addition 7 (O026 §165) is a fair reading, not an under-credit; but §163 is now
+under-credited.** §165 does name it, in those words: *"…which the polynomial method cannot give
+(§161(f)) and which is **the inverse-Littlewood–Offord statement in this setting**"* — a statement
+identified as needed, not supplied ✓. Its `±\sqrt{τ}` is there too (*"the fixed points `±\sqrt{τ}` are
+excluded and the antipodal couples are again 64"*) ✓, and it is a conductor-`256` computation ✓. So the
+draft's crediting is accurate. **What is missing is the forward framing:** O026 **§163** is titled
+*"THE LAYER-1 CENSUS IS THE CRUX AT LAYER 2, AND IT IS A LITTLEWOOD–OFFORD PROBLEM"* and speaks of
+*"Littlewood–Offord concentration in the cyclic group `𝔽_r^× ≅ ℤ/(r−1)`"*, and **§162(d)** already calls
+it *"the Littlewood–Offord regime"*. Crediting only §165 reads as though Littlewood–Offord entered the
+corpus with the inverse statement. Credit §162(d)/§163 for the forward problem and §165 for the inverse
+one; that is also the cleaner story, since §248's own thesis is that the two directions are different
+statements (item 5's `[X]`).
+
+**4. `NOTE` — item 5's two mismatches are sound and are the best thing in the section.** The GAP
+observation checks: a proper symmetric GAP has `\lvert P\rvert = ∏(2N_i+1)`, **odd**, while every
+subgroup of a `2`-group has `2`-power order, so no proper symmetric GAP in `ℤ/2^m` is a subgroup ✓; and
+the repair ("`⟨\mathrm{GAP}⟩` is a subgroup and the GAP determines it") is the right one. The
+Fourier-duality mismatch — inverse Littlewood–Offord concludes *the coordinates lie in a structured set*,
+(Deconv″) concludes *the set has a translation symmetry* — is correctly flagged as needing a
+dualisation, and "we need vanishing, not concentration" (`e_j = 0` is `\hat N_j`, not `\max_vN_j`) is
+exactly right and is why §28(a) is the right base case. No finding.
+
+### Verdict
+
+`VERDICT (§248): commit with the fixes.` The sentence that must change is
+
+> *"For the **plain** multiplicative step the identity exists — NS1003 §40(a), item 3 — so the break is
+> not 'no multiplicative step 3' but specifically the **Möbius** one."*
+
+(finding 1: §40(a) is the dictionary plus a *lower* bound; step 3 consumes *diagonal-exactness*, which
+§40(a) does not give and which fails at the plain step on subgroup-like `T`). Then: replace "with no
+conductor" by "at every `2`-power conductor" in item 5 (finding 2), soften "fifth verified family",
+and add the §162(d)/§163 forward-framing credit (finding 3). R10's four deltas are correctly applied and
+item 5's two mismatches are sound.
+
+**The prize is not proved.**
