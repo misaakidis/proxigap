@@ -183,6 +183,14 @@ everything claimed here, and nothing in G13–G14 is claimed as new.*
   (open, not this lane's to adjudicate). `[T]` `𝔇 = B_3 × ⟨c⟩` (order `96`), `14` orbits on the `165`, six with
   non-degenerate solutions, all of Theorem-O type. `[P]` §171's (E3) constant is **`8 − 16/ν`** (`= 63/8` at the measured
   size): the point `(g,−g)` is (E2)∧(E3), Klein-four symmetry, `N_{22} = 6ν^2−12ν`, times `16/6` for the signed count.
+- **Round 16 (G28): the twists counted — a candidate refutation of `a^* = M_h+1`, UNGATED.** `[P]` `⟨any⟩` On a pencil fixed by
+  a reflection (C23's `π`-shaped lines) a **mirror pair `\{z,−η/z\}` of the `2n'`-gon is as good as an antipodal pair**: an
+  explicit field-free twist family, `γ = −η^{(k−1)/2}∏_Y(η−y)∏w_j/(η^{m'−1}Σw_j)`. `[T]` It reproduces Lane C's exact counts to the
+  unit (`26 = 16+10`, `6271 = 2030+4241`), and explains the layer-one collapse (the same mirror glues label sets). `[P]` key
+  count **`¼[t^{m'}](1+3t+t^2)^h`** vs `C_1 ≈ [t^{m'}](1+2t+t^2)^h`: growth `(5/4)^{n'/2}`; `[X]` "twists `≈ 0.25\,C_1`, stable" was
+  the net excess at two sizes. `[C]` Instantiation: `10^3`–`10^6\,C_1` at `n' = 128`, over budget, *given distinctness of the
+  values* (sampled at `n' = 32`, not proved). The hole costs a constant; the induction must carry the **stabiliser of the
+  line**, not the hole. Decisive check owed: distinct-`γ` count of the family at `(64,32,3)`.
 
 ---
 
@@ -1807,5 +1815,155 @@ and not a point at infinity with `c ∈ Ω`, the number of chords **and tangents
 `ℚ` and over `𝔽_r`.* `⟨0⟩` it is Theorem O plus the tangent case (the six-sine lemma with `D_i = 0` admitted); `⟨r⟩` it is the
 gate's transfer plus a field-free no-fourth-line argument. It gives `R_2 ≤ 3\,D_2(1+o(1))` for **every** node pair off (E1),
 which is everything Halász needs at `k = 2`, and it is the statement Lanes A and C's accidents are the boundary case of.
+
+**The prize is not proved.**
+
+## G28. The twists, counted: on a mirror-invariant pencil a mirror pair of the `2n'`-gon is as good as an antipodal pair, the twist family is explicit and **field-free**, its size is `¼[t^{m'}](1+3t+t^2)^{n'/2}` against `C_1 ≈ [t^{m'}](1+2t+t^2)^{n'/2}` — so it is **not** `O(C_1)`: it grows like `(5/4)^{n'/2}`, and at the prize instantiation it exceeds the budget `[P]` / `[T]` / `[C]` / `[X]` / `[D]`
+
+*Round 16. Parametric: `M = M_h`, `μ := M/2`, `n' = n/M`, `k' = N/M`, `h := n'/2`, **`m' := n'−k'−1`** (odd; at rate `½`,
+`m' = h−1`), `C_1 = \binom{n'−1}{m'−1}`; labels `y ∈ μ_{n'}` (`Y = X^M`), half-labels `z ∈ μ_{2n'}` (`Z = X^μ`, `Z^2 = Y`);
+`η` a primitive `2n'`-th root of unity (`η^{n'} = −1`), `ξ^2 = η`. Sources opened by me: image doc §8, §17–§19, §21; chain
+note §0, §2 T3, §3; `experiments/ns1011_squeezed_window.py`; Lane C's C23. **Not opened: O026 §157/§162–§164 (the `π`-pencil
+figures `1.82`, `3.97\,C_1`), `pipencil.py` — everything I say about them is unverified.** Toy computations are private,
+exact or double-precision as stated, `n ≤ 64`, and are not proof steps; the prize numbers appear only in item 8.
+**The prize is not proved — and item 8 is a candidate *refutation* of the conjectured value `a^* = M_h+1`, which must go
+through the gate before anyone believes it, me included.***
+
+**0. Errors in the sections I was asked to check (reported first).**
+ (i) `[X]` Image doc §19.4 and §21.5 ("twists measured at `0.24–0.25\,C_1`", "Measured: twists `≈ 0.25\,C_1`") and C23.0 item 2
+ ("the twist part is `+5/21`, `+1266/5005`: stable in `n'`"): **those numbers are the *net excess* `(\#\mathrm{Bad} − C_1)/C_1`,
+ not the twist term.** By the same tables the twist term is `X = 10/21 = 0.476\,C_1` at `n' = 8` and `4241/5005 = 0.847\,C_1`
+ at `n' = 16` — it nearly doubles — while layer one falls `0.762 → 0.406`. The "stability" is the accident that the two
+ movements cancel at two sizes; items 5–6 show neither is stable.
+ (ii) `[X]` Image doc §21.3, "the entire saving must come from the one extra point (the hole)": on the lines of this entry the
+ hole saves a **constant factor** (item 4), not an exponential one. What survives the hole is a sub-family of the rung-`2M`
+ family — and it is still exponentially larger than `C_1`.
+ (iii) Theorem L (§19.2) and Theorem U (§18.1): I checked the proofs; both are correct as stated. §21.3's appeal to T3(e)
+ ("at most `14` classes") does not bound the family below: it **is** a dihedral family, which T3(e) exempts.
+
+**1. `[P]` `⟨any⟩` The certificate equations of a rank-one line, by rows.** — *fold: → chain note T3(b) (bridge lemma: the
+row-space direction is the reversed carrier); place: → none.* For `u = c(X)U(X^M)`, `\deg c ≤ M−1`, the syndrome functional is
+`φ_u(f) = λ_U\big(Σ_jc_{M−1−j}\hat f_j\big)`, and since multiplication by `X` shifts rows cyclically,
+> **`T` is a certificate for `γ` at rung `M+1` `⟺` `λ_γ := λ_U + γλ_W` kills all `M` rows of `c·V_T` and `Y·(cV_T)_{M−1}`.**
+
+If `T = π_μ^{-1}(T_2)∖\{x_0\}` with `T_2 ⊂ μ_{2n'}`, `\lvert T_2\rvert = 2m'`, `c(x_0) = 0`, then `cV_T = c_1(X)\,G_2(X^μ)`,
+`c_1 = c/(X−x_0)`, `G_2 = ∏_{z∈T_2}(Z−z) = A(Z^2) + ZB(Z^2)`, the rows are `c^{lo}_rA + c^{hi}_rYB` and `c^{lo}_rB + c^{hi}_rA`, and
+`c^{hi}_{μ−1} = 0`. Hence
+> **`λ_γ(A) = λ_γ(B) = λ_γ(YB) = 0` suffices, for every carrier and every `M`** — which is C23's "the fold transports the
+> count", proved. Layer one is `B = 0`. *(With `s ≤ μ` carrier roots in one half-clique the same three conditions serve every
+> rung `M+s`: `\deg c_1 ≤ M−1−s` makes `Y·(\text{rows } M−s..M−1)` multiples of `YB`.)*
+`[T]` Checked from the definition at `(32,16,5)` and at **`(32,16,6)`** (`M = 4`, two carrier roots `±1` in one half-clique, a random
+third carrier factor): every member of item 2's family tested is a non-correlated certificate at rung `M+2` as well.
+
+**2. `[P]` `⟨any⟩` The twist family of a mirror-invariant pencil — field-free.** — *fold: → G27 (the mirror family; (E2));
+place: → none. Not found in the corpus as a family of certificates: swept lane files and the image doc for "mirror pair" /
+"transversal"; O026 not opened.* Take the pencil of C23's `π`-shaped lines, `λ_U = \mathrm{ev}_η`, `λ_W = e_0 + η^{m'}e_{m'}` on
+`F[Y]_{≤m'}`. Both functionals are eigenvectors, with the **same** eigenvalue `η^{m'}`, of the mirror
+`G ↦ Y^{m'}G(η^2/Y)` — *the whole pencil is fixed by a reflection of the `n'`-gon whose axis passes through no label.* Its two
+lifts to the `2n'`-gon are `z ↦ ±η/z`; call `\{z, −η/z\}` a **mirror pair** and put `w := z − η/z`.
+> **Theorem.** *Let `Y ⊂ μ_{n'}` have even size `p` with `∏_{y∈Y}y = η^p`, and let `z_1..z_k` give `k = m'−p` (odd) mirror pairs,
+> such that `T_2 := \{±\sqrt y\}_{y∈Y} ⊔ \{z_j, −η/z_j\}_j` is a set containing the hole's half-label (which alone may be doubled)
+> and `Σ_jw_j ≠ 0`. Then `T_2` is a non-correlated certificate, for*
+> **`γ = −\,η^{(k−1)/2}\,∏_{y∈Y}(η−y)\,∏_jw_j\ \big/\ \big(η^{m'−1}Σ_jw_j\big)`.**
+
+*Proof.* `G_2 = ∏_Y(Z^2−y)∏_j(Z^2−w_jZ−η)`. At `Z = ±ξ` each mirror factor is `∓ξw_j`, so `G_2(−ξ) = −G_2(ξ)` (`k` odd):
+`A(η) = 0` and `B(η) = −ξ^{k−1}∏(η−y)∏w_j`. `a_0 = −η^k∏y = −η^{m'}`, so `λ_γ(A) = A(η) + γ(a_0+η^{m'}) = 0` for all `γ`.
+`b_0 = −η^{m'−1}Σw_j` and `b_{m'−1} = −Σw_j`, so `λ_γ(B) = B(η)+γb_0` and `λ_γ(YB) = ηB(η) + γη^{m'}b_{m'−1}` vanish for the
+**same** `γ`. `b_0 ≠ 0` is non-correlation. ∎ **A mirror pair evaluates to a scalar at `±ξ` exactly as an antipodal pair does;
+the pencil cannot tell them apart** — that is the whole mechanism, and it is G27's mirror family acting on certificates.
+`[T]` The theorem was checked from Def. 4.3 directly (interpolation on `S`, no row algebra) on random members at
+`(n,N,a) = (32,16,3)` and `(64,32,3)`, pair-free parts up to `22` points, `q ≈ 2^{61}`: all are certificates, all `γ` distinct.
+
+**3. `[T]` The family is the *whole* twist term on the measured lines.** Layer one plus this family gives exactly
+**`26 = 16+10`** at `n' = 8` and exactly **`6271 = 2030+4241`** at `n' = 16` — Lane C's exhaustive counts, to the unit.
+*(At `n' = 8` the ten twists are `\{1,−η\}` plus two more mirror pairs: five pair-free points once the hole is removed —
+the profile `(5,0,…)` of image doc §8.5.)* So on these lines there is nothing else: no sporadic twists, no interference.
+
+**4. `[P]` `⟨0⟩` / `[T]` Why layer one collapses — "twists are paid for by merges", explained.** With `a_y := \tfrac12\arg(η/y)`
+(an odd multiple of `π/2n'`), `s_y := \sin a_y`, a label set `J ∋ y_0` has
+> **`γ_1(J) = ±2^{m'−1}∏_{J}s_y\big/\sin\big(Σ_Ja_y\big)`, and a twist has `γ_2(Y,K) = ±2^{m'−1}∏_Ys_y∏_Kx_j\big/Σ_Kx_j`, `x_j = ±s`,**
+
+*the same formula with "sine of the sum" replaced by "sum of the sines".* All bad `γ` of the line are **real** up to one phase:
+the pencil is defined over the real form of the mirror — **G27's (E4), now on the certificate side.** The labels fall into `h`
+mirror classes `\{y, η^2/y\}` with one `\lvert s\rvert` each, and the `\lvert s_c\rvert` are multiplicatively independent (they
+are products of disjoint pairs of the basic real cyclotomic units at `2`-power conductor `[S]`). Since `\lvert\sin Σ_Ja\rvert`
+is itself some `\lvert s_{c'}\rvert`,
+> **`\lvertγ_1(J)\rvert` is the monomial `∏_Ps_c^2∏_U\lvert s_c\rvert/\lvert s_{c'}\rvert`** (`P` the classes `J` contains whole, `U`
+> the half-used ones): it forgets the signs on `U` except through `c'`. `[T]` The number of distinct layer-one `γ` equals the
+> number of distinct (exponent vector, sign) exactly, at every size tried (`16, 92, 804, 2030, 2080, 436, 23556`).
+
+Two readings. (a) *In G27's plane* (`m' = 3`, where `λ_γ∘(Y−y_0)` is a record point): the pencil is a **chord of the `2n'`-gon
+through a label**, `\{η, η^2\}`, so the six chords at the vertex `η^2` are one parameter: `21 − 5 = 16`. (b) *In general*: every
+zero-sum even `Y ⊂ J` (`Σ_Ya ≡ 0`) can be reflected without changing `γ`; mirror pairs of labels are the trivial case. The
+mirror that manufactures twists is the same mirror that glues layer one. **Layer one of such a line is at most
+`n'·[t^{m'}](1+t+t^2)^h` — exponentially *below* `C_1`.**
+
+**5. `[P]` (the count of keys) / `[T]`,`[C]` (keys `≈` values) The closed form.** By item 4 a twist value is a monomial over a
+linear form, `∏_Ps^2∏_W\lvert s\rvert\big/\lvertΣ_K±s\rvert`, `K ⊂ W`. Its **key** is `(P, W, K` signed up to a global sign`)`,
+`2\lvert P\rvert + \lvert W\rvert = m'`, `k = \lvert K\rvert ≥ 3` odd (`k = 1` gives layer-one values: those are the merges).
+Per mirror class the roles are *unused* (`1`), *whole* (`t^2`), *half, antipodal* (`t`), *half, transversal* (`2t`), so
+> **`𝒦(n',m') = [t^{m'}]\Big\{\tfrac14(1+3t+t^2)^h − \tfrac14(1−t+t^2)^h − h\,t\,(1+t+t^2)^{h−1}\Big\}`,**
+> **to be compared with `C_1 = \tfrac{m'}{n'}[t^{m'}](1+2t+t^2)^h`.**
+
+*A transversal is a third way to half-use a class, and it comes with a sign: weight `3` where layer one has `2`.* Corrections,
+all of lower order at large `n'`: **(hole, `ρ`)** a key counts only if one of the `ρ` classes holding a carrier root is used —
+a factor `1 − \binom{h−ρ}{h_0−ρ}/\binom{h}{h_0}` per term (`h_0` the number of unused classes), `→ 1 − 5^{−ρ}`: **the hole
+costs a constant**; **(existence)** `W∖K` must admit a signing with zero sum mod `2n'`, automatic once `2^{\lvert W∖K\rvert} ≫ n'`
+and a real restriction at toy size; **(coincidences)** distinct keys with equal `γ`. `[T]` exact keys `12, 84, 420` `=` formula
+when `p = 0`; with existence, exact keys `5815` at `(16,7)`, of which `4660` distinct values and `4241` not layer-one (`73\%`);
+at `(32,5)` `30485 → 29052 → 28465` (`93\%`); by sampling at `n' = 32`, rate `½`: `1.5·10^6` random keys, `776` repeated keys,
+`498` further value coincidences — **keys are values to within `0.03\%`, and the twist term there is `≈ 2.6\,C_1`** `[M]`.
+Asymptotically `𝒦/C_1 ≍ (5/4)^h` at rate `½`.
+
+**6. `[T]` The table the closed form predicts** (rate `½`; `𝒦_ρ` with the hole factor, without the existence factor; "LB" a
+rigorous lower bound on the number of keys with the hole's class whole, by a residue DP):
+ | `n'` | `𝒦_1/C_1` | `𝒦_3/C_1` | LB`/C_1` | measured twist`/C_1` | layer-one ceiling`/C_1` |
+ |---|---|---|---|---|---|
+ | `8` | `0.57` | `0.76` | — | `0.476` (exact) | `6.1` |
+ | `16` | `2.4` | `3.2` | `0.18` | `0.847` (exact) | `3.2` |
+ | `32` | `16` | `21` | `0.28` | `≈ 2.6` (sampled) | `0.6` |
+ | `64` | `5.7·10^2` | `7.2·10^2` | `2.2` | — | `1.2·10^{-2}` |
+So: **the total `\#\mathrm{Bad}/C_1` of this line is `1.24, 1.25`, then `≈ 2.6`, then `≳ 10^2`: the plateau at two sizes was the
+crossing of a falling curve and a rising one.**
+
+**7. `[D]` Carrying the hole across the induction (the question the truncated task ended on, per the user).** The hole is a
+root `x_0` of the carrier; folding keeps it as "the half-label `z_0 = x_0^μ` must belong to `T_2`", then "its label must be used",
+and so on up the tower: **at every octave the hole is one membership condition, never a vanishing condition**, because a
+rank-one line's certificate equations (item 1) see `T` only through `cV_T = c_1·G_2(X^μ)`, from which `x_0` has already
+cancelled. So an induction that carries the hole carries a *pointed* set, and a pointed family is a constant fraction of the
+unpointed one. **What the induction must carry instead is the symmetry of the pencil**: the twist family exists because
+`λ_γ` is fixed by a reflection, and its size is the number of reflection-symmetric half-label sets. The inductive object I
+would now propose is *(line, stabiliser in the dihedral group of the `n'`-gon)*: for trivial stabiliser a twist needs two
+genuine coincidences per certificate and the first moment is `O(\binom{2n'}{2m'}/q^2)`; for a reflection it is this entry; for
+a rotation it is the comb lines. That is G27's exemption list (E2)–(E4), reappearing as the list of lines Step B cannot treat
+as generic — and Theorem A's two-term line is the case where the hole *does* act by vanishing (`L_{j−M} = 0`), which is why
+its `X = 0`.
+
+**8. `[C]`/`[T]` Instantiation at `n' = 128`, `k' = 64` (`m' = 63`, `h = 64`) — and what it means.** `C_1 = 2^{123.13}`,
+`B = 13.28\,C_1`, room `11.24\,C_1`.
+> **`𝒦_1 = 2^{142.6} ≈ 7·10^5\,C_1`; rigorous lower bound on keys `2^{133.5} ≈ 1.3·10^3\,C_1`; layer one of the same line
+> `≤ 2·10^{-6}\,C_1`.** *The twist term of the `π`-shaped line is between `10^3` and `10^6` times `C_1`, i.e. `10^2` to `10^5`
+> times the whole budget — given that keys are distinct values.*
+
+What is proved: the family (item 2, any field) and the key count. What is not: that `≳ B` of the `γ` are **distinct** at this
+size — supported by multiplicative independence for the monomial part, by the exact toys, and by sampling at `n' = 32`; not
+proved for the linear-form denominators, and not modulo `r` (though for a lower bound one needs only that *most* survive, and
+`2^{133}` values cannot hide in a budget of `2^{127}` unless the collisions are overwhelmingly systematic). **If it stands:**
+(i) rung `M_h+1` is unsafe at the prize, `a^* ≠ 8193`; (ii) by item 1's parenthesis the same family serves every rung
+`M_h+s`, `s ≤ M_h/2`, so the staircase's level `L1(M_h)` is over budget on a whole half-octave and `[C]` on all of it (two
+half-labels fixed costs a constant); then `a^* ≥ 2M_h`, and the next candidate is the octave `n' = 64`, where
+`𝒦 ≈ 6·10^2\,C_1(64) = 2^{69}` is far *under* `B` — i.e. **`δ^* ≤ ½ − 1/64` rather than `½ − 1/128 − 2^{-20}`**; (iii) Step B is
+false as a statement about `O(1)·C_1`, (★)/(F)'s "pair-free twist of bounded size" is false (the pair-free part has `2k`
+points, `k ≈ 2w/3`, about `50` at the prize), and the chain note's "`π`-pencil `3.97\,C_1`, the known extremal line" undercounts
+its own line by five orders of magnitude *(unverified: I have not opened O026's computation; if it counted twists of size `4`
+only, that is the discrepancy)*. **I may be wrong, and the cheapest decisive checks are:** (a) Lane C: count distinct `γ` of the
+explicit family at `(64,32,3)` by hashing (`≈ 10^9` keys) — prediction `≈ 2.6\,C_1 ≈ 7·10^8`; (b) R: item 2's proof is eight
+lines, read it; (c) the distinctness statement `M/L = M'/L' ⟹` equal keys, as a lemma about real cyclotomic units.
+
+**9. Ledger and fold test `[D]`.** Constants: `(5/4)^h` growth, `¼` prefactor, hole factor `1−5^{−ρ}`; conductor of verification:
+exact at `n' ≤ 16`, sampled at `32`, direct-definition spot checks at `32`, **none at `64` or `128`**. Through the fold: item 1
+is T3(b)–(c) with the half-period rows written out; item 2 is G27's mirror family and the chain note's "dihedral quotient"
+certificates, which (★)/(F) already lists as structured — *so the family is not outside the programme's vocabulary; what is
+new is its size.* At the place: item 4's reality is NS1003 §32/§47's real form; the unit independence is classical `[S]`.
 
 **The prize is not proved.**
