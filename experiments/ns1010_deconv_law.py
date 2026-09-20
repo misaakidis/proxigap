@@ -174,7 +174,13 @@ if __name__ == "__main__":
                       f"defects {[ (M, defect(idx,n,M)) for M in [2,4,8,16,32] if M<=n ]}")
             if not viol:
                 tight = [x for x in wit if (x[2] - x[1]) + x[4] == x[3] - 1 and x[2] - x[1] > 0]
-                print(f"   no violation; {len(tight)} equality cases, e.g.:")
+                # a set that is mu_{M'}-periodic for some M' >= 2 is an equality case by
+                # construction (see the quantifier catch); report the split
+                aper = [x for x in tight
+                        if all(defect(x[0], n, M) > 0 for M in [2**j for j in range(1, 1 + n.bit_length())]
+                               if M <= n and M >= 2)]
+                print(f"   no violation; {len(tight)} equality cases, of which "
+                      f"{len(aper)} have an APERIODIC T (periodic ones are equality by construction), e.g.:")
                 seen = set()
                 for idx, q, L, M, d in tight:
                     key = (len(idx), q, L, M, d)

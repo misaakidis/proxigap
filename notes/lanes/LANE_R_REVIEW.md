@@ -816,3 +816,99 @@ rest on the minimal-filter lemma alone (which is enough: it says the pointwise q
 5. Scope (B) as finding 6, with **(Comb-q)** named `[C]`.
 
 **The prize is not proved.**
+
+---
+
+## R10. §247 and §248, and the re-audit of `ns1010`
+
+**1. `[T]` is now earned for the harness — the fix is correct.** `max_gap` runs `s` from `1` and
+`while s + L <= deg` with `deg = t+q`, so both the constant term (`A_0λ_0 = 1`) and the top
+(`A_qλ_t ≠ 0`) are outside every window: **genuinely interior**. The `\deg A = q` test is right: with
+columns `i = 1..q` the coefficient `A_q` is index `q−1`, and `part[q−1] != 0 or any(b[q−1] …)` asks
+exactly whether the linear functional `A ↦ A_q` is not identically zero on the affine solution space —
+which is the correct condition for *some* solution to have `A_q ≠ 0`. `solve_affine` is a sound RREF
+null-space computation (the early `break` at `r == len(m)` is safe: every row then has a pivot, the
+reduction is complete on the pivot columns, and the free-column formula uses only those rows). The
+growth loop starting at `L = best+1` is valid because solvability is downward-closed in `L`.
+The headline instance verifies by hand: `Λ = 1−z`, `A = 1+z+z²+z³+z⁴`, `AΛ = 1−z^5`, window `[1,5)` with
+`s+L = 5 = t+q` ✓, `L = 4`, `\mathrm{def}_8(\{1\}) = \min(1,7) = 1`, `4+1+4 = 9 > 7`, and `M = 16 > n`
+ends the loop ✓ — a real violation of (Deconv′), not an artefact.
+`FIX` — **state the asymmetry of the two results.** The `315`/`6302` figures are a **falsification** and
+need only one clean instance, which they have; the excess form's `0` violations are a
+**non-falsification** at `n ≤ 16`, `t ≤ 8`, `q ≤ 4`, under the rotation gauge — much weaker evidence, and
+weaker still because (see 3 below) the equality cases are dominated by periodic sets, where the law holds
+by construction. Tag the first `[T]` and the second `[T]`-as-negative-search, not as support.
+
+**2. `NOTE` — §247 item 4's `H²` claim is correct on all three counts.** `H^2(ℤ/2^{m−1}; ℤ/2)` with
+trivial action is `A/kA = ℤ/2` ✓; the class is non-zero exactly because `μ_n` is cyclic rather than
+`μ_2 × μ_{n/2}` ✓; and the cocycle is right — with the section `s(b) = b` on `\{0,…,2^{m−1}−1\}`,
+`c(b,b') = s(b)+s(b')−s(b+b')` is `0` or `2^{m−1}`, and `2^{m−1}` is the generator of `μ_2 ⊂ μ_n`, so
+`c(b,b') = 2^{m−1}[b+b' ≥ 2^{m−1}]` ✓. The degree/group correction is right too: `κ_g` is a `1`-cocycle
+of `(ℤ/n)^×` valued in `\mathrm{Maps}(ℤ/n',ℤ/M)`, a different degree **and** a different group, so the
+three carries are genuinely distinct.
+`FIX` — **"coherent" is a definition and must be flagged as one.** *"A coherent global sheet is a
+splitting of `1 → μ_2 → μ_n → μ_{n/2} → 1`"* makes coherence **multiplicative**. The descent needs square
+roots only for the `\lvert T²\rvert` elements of a *set*, and a set-level section always exists — the
+`H²` class obstructs nothing there. So the class explains why there is **no canonical or multiplicative**
+choice, not why the descent costs anything. Say "coherent `:=` multiplicative", or the reader will take
+an unobstructed choice for an obstruction.
+
+**3. `NOTE` — §247 item 6″'s quantifier catch is correct, and I verified both halves.** A `μ_{2M}`-
+periodic `T` has `Λ_T ∈ F[z^{2M}]`, so `q = 0`, the interior gap is `L = 2M−1`, `e = 2M−1`, and
+`\mathrm{def}_M(T) = 0` (it is `μ_M`-periodic a fortiori): `e + \mathrm{def}_M = 2M−1 > M−1` ✓ **false at
+that `M`**. And `law_holds` does test the existential form — `while M < e+1: M *= 2` then
+`while M <= n:` returning on the first success — so it starts at `M' = 2M` and finds
+`2M−1 + 0 = 2M−1 = M'−1` ✓ **equality**. The section states this. *But that is also a caveat on the
+equality counts:* every `μ_{2M}`-periodic set is an equality case by construction, so the `175`/`8832`
+"equality cases" are evidence of the law's *shape* only to the extent that non-periodic ones occur —
+report the split.
+`NOTE` — item 6″'s two worked cases check exactly: full coset `Λ = 1−x^Mz^M`, `q=0`, `L = M−1`,
+`\mathrm{def} = 0`; coset-minus-a-hole `Λ_j = x_0^j`, `A = 1−x_0z`, `AΛ = 1−x_0^Mz^M`, `q=1`, `L = M−1`,
+`e = M−2`, `\mathrm{def} = \min(M−1,1) = 1` — both at equality ✓.
+
+**4. `FIX` — §247 item 5's conserved quantity needs naming.** *"the same `t+1` coefficients repackaged"*
+is true for the pair `(Λ_0, Λ_1)`, but `\lvert T²\rvert < t` whenever `T` has antipodal pairs, so the
+conserved object is the **McMillan degree of the pair**, not `\lvert T²\rvert`. The title already says
+"the conserved McMillan degree"; item 5 must say which quantity `t` denotes downstairs, or the invariance
+claim `t/(n−N)` reads as false on any set with a pair.
+
+**5. `BLOCKING` — §248 item 2's "free theorem" is proved at `c = 2` only, and is claimed for all
+`c ≥ 2`.** The cited in-house result is `halasz_w2_proof.md`: its object is the moment curve
+`v_a = (a, a²)` in `𝔽_p^2`, its bound is `ρ_± ≤ S/p^2 ≤ 32/s^2 + e^{−s/8}`, and its stated arithmetic
+input is the **fourth-order** energy `R_2 = 2s^2 − s`. Every one of those is `w = 2`. The draft then
+concludes *"the moment flat lies a factor `(ν/2)^{c−1}` below, **for every `c ≥ 2`, unconditionally**"* —
+which the cited proof does not give for `c ≥ 3`. Either restrict the free theorem to `c = 2`, or cite the
+general-`w` statement and its proof. As it stands the section takes an unconditional theorem out of a
+`w = 2` file, which is precisely the failure mode the orchestrator asked me to test for.
+`FIX` (arithmetic, same item): the ratio is `\big[\binom νm ν^{-(c−1)}\big]/\big[(m/ν)^c\binom νm\big] =
+ν/m^c`, which is `(ν/2)^{c−1}/2` at `m = ν/2` — so *"a factor `(ν/2)^{c−1}` below"* holds **at rate `½`
+and up to a factor `2`**. State the hypothesis `m ≈ ν/2`, as G24's ratio bound now does.
+`FIX`: *"`w` homogeneous linear conditions on the locator's coefficient vector"* is homogeneous only
+**relative to the leading coefficient** (`[Y^{m−j}]Λ = (−1)^jc_j[Y^m]Λ`); say so, since G2.2 is a
+statement about linear subspaces.
+
+**6. `NOTE` — §248 item 2's `d ≠ c` adjudication is right.** `c` is the number of conditions cutting the
+flat; `d` is the apolar/Prony rank of **one** functional. They are independent: a codimension-`c` flat is
+cut by `c` functionals with ranks `d_1,…,d_c`, and the earlier `w = c = d−1` reading collapsed a
+rectangle to a line. The `[X]` on S14 is correctly placed, and flagging the `w`-name collision with
+`halasz_w2_proof.md` §6.3 is right. *`FIX`:* "(Loc) needs the rectangle, not a line" is a structural
+reading — mark it `[D]`, not `[P]`.
+
+### Verdicts
+
+`VERDICT (§247): commit with the fixes` — (i) mark "coherent `:=` multiplicative" in item 4 and say the
+`H²` class obstructs a *homomorphic* section, not the set-level choice the descent makes; (ii) name the
+conserved quantity in item 5 (McMillan degree, not `\lvert T²\rvert`); (iii) in item 6, distinguish the
+falsification (`[T]`, strong, one hand-checkable instance) from the non-falsification (weak, bounded
+search), and report how many equality cases are non-periodic. The `H²` computation, the quantifier catch,
+both worked equality cases and the harness itself are correct.
+
+`VERDICT (§248): block` — the sentence that must change is
+
+> *"the moment flat lies a factor `(ν/2)^{c−1}` below, for every `c ≥ 2`, unconditionally"*
+
+which is drawn from a `w = 2` proof (`v_a = (a,a²)`, `𝔽_p^2`, `R_2 = 2s^2−s`). Restrict it to `c = 2` or
+supply the general-`w` source; add the `m ≈ ν/2` hypothesis and the factor `2`; and retag the rectangle
+reading `[D]`. `w = c` and `d ≠ c` are both sound.
+
+**The prize is not proved.**

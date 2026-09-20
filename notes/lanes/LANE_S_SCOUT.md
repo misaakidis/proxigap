@@ -901,6 +901,102 @@ All files in S14 I read directly. The cluster is in the thinnest stretch of the 
 
 ---
 
+## S15. Fold test (twice) on §247 (the fold descent as a machine) and §248 (the central-limit reading)
+
+### S15.1 Q1 — minimal indices under the fold. **PARTIALLY BANKED, AND ITEM 4's HEADLINE IS BANKED OUTRIGHT.**
+Not in O026/NS1001/NS1002/NS1003/ORTH. **It is in the 2026-08 round notes**, which no lane has indexed:
+- **`notes/PRIZE_PROOF_ROUND21_20260815.md`** — *"total degree `≤ σ` (**U2, Kronecker minimal indices**)"* and :62
+  *"**minimal indices sum to `≤ σ`**; with `t+1−σ ≈ 10^6` kernel directions and `Σε_j ≤ σ`"*. So **`Σε` as the
+  governing bounded quantity is banked**, as an inequality rather than a conservation law.
+- **`notes/SESSION_SYNTHESIS_20260815.md`** :44 — *"**U1–U3** (R21) | **the fold descent is a norm** and is vacuous
+  off the aligned sector; Kronecker minimal indices `⟹` 4098 dimensions and one rational curve"*.
+  **`[X]` §247 item 4's headline — *"Splitness descends as a **norm**"* — is R21's U1–U3, 2026-08-15.** Credit it.
+- **`notes/SYSTEMATIZATION_410_430.md`** :76 (`LAY.FOLD`, R429-B) and `notes/CHAIN_PARAMETRIC.md` :98 —
+  *"layer `r`'s minimal index `= 2^{ℓ−r} − 1`; **the layer stack is the fold tower**"*: a per-level formula for the
+  minimal index under the fold, for one family.
+- **NS1001 §8** :210 — the scroll *"of dimension `a`, degree `a`, in `ℙ^{2a−1}` when the pencil is generic: **all
+  Kronecker minimal indices equal**"*.
+> **Verdict: the *objects* (Kronecker minimal indices, their sum, their behaviour under the fold) are banked in four
+> places; the *conservation law* — `Σε_i = n−N` exactly, at every level, with the rank doubling — is not found.**
+> Claim the conservation, not the framework, and cite R21 for the norm.
+*(Coverage: R21 is 2026-08-15, `SYSTEMATIZATION` 2026-08-24 — the `2.4–9.9%` buckets. The 2026-08 **round notes**
+are a systematic blind spot of this lane's concordance; see S15.7.)*
+
+### S15.2 Q2 — how many carries? **THREE OBJECTS, SEVEN NAMES. The typology is right; the novelty is not.**
+The draft's three are genuinely distinct cohomological types. But each already has older aliases:
+| type | draft's name | older aliases in the corpus |
+|---|---|---|
+| **`H^2`, extension** | the sheet carry `c(b,b') = 2^{m−1}[b+b' ≥ 2^{m−1}]` | **O026 §38(W)** — the **wrap**, *"`Q \bmod (2, x^h+1)` is the crossing number"*, `[⌊σ/h⌋ \text{ odd}]`; **NS1003 §51(e)** — the carry **`q(S̄) = ⌊ΣS̄/h⌋`**; **NS1003 §53** — the *"**carry dichotomy** (THE_PROOF §6)"* row |
+| **`H^1`, Galois** | `κ_g(s) = ⌊gs/n'⌋` (§221.2 / G8) | **O026 §39** — *"**THE COCYCLE RATIO**"*; **O026 §56** — the lift operator as *"the sampler **coboundary** `1 + σ_3` twisted by `(e_2+1) + e_1F`"* |
+| **split-pair** | NS1003 §54–§55 (Lucas) | — (distinct; S10.1 already checked this) |
+> **Blocking finding, stated plainly: the `H^2` carry is not new — it is O026 §38's *wrap*, which the corpus has used
+> since 2026-09-02, and NS1003 §51(e)'s `q(S̄)`.** The two are the same cocycle, §38's being the multi-term
+> evaluation (`⌊Σ/h⌋` is the accumulated 2-cocycle along a sum). **What *is* new is the identification with the
+> extension class of `1 → μ_2 → μ_n → μ_{n/2} → 1` and the observation that it is non-zero because `μ_n` is cyclic.**
+> I find **no** earlier computation of that class and no earlier identification of the sheet group with an extension
+> class. So: keep item 4's cohomological reading, drop any implication that the carry itself was unnamed, and say
+> "three types, seven names, one of them newly identified as an extension class".
+
+### S15.3 Q3 — O026 §165. **THE NAMING IS BANKED; THE TOOL IS NOT; THE VARIABLE IS NEW.**
+§165 says, of its layer-2 residue, that it is what *"the polynomial method cannot give (§161(f)) and **which is the
+inverse-Littlewood–Offord statement in this setting**."* So §165 **identifies the residue as an inverse-LO
+statement** — it does not supply an inverse-LO theorem. Credit it as a *naming*, not as a tool, or the section
+over-claims prior art in its own favour.
+**Does §165 already use the sheet variables?** Close but no: it works with `±\sqrt{τ}` (*"the fixed points `±\sqrt τ`
+are excluded and the antipodal couples are again 64"*) — square roots of the **twist invariant**, not the per-point
+sign torsor on `T^2`. **`e_1(T) = Σ_{y∈T^2}ε_y\sqrt y` is not there.** §248 item 1's credit line is therefore
+**correct as written**, with two refinements: say "named at §165" rather than "banked", and note §165 is a
+**conductor-256** statement (per **S9.1**, record the conductor).
+
+### S15.4 Q4 — §248 item 6's `δ_N` reading. **CONFIRMED, from the sweep's own text.**
+`lit_sweep10` :42: *"**Subgroup coeffs — help or hurt?** Multiplicative structure of `\{r_j\} ⊂ μ_s` tends to
+**help** anticoncentration: `R_k` is controlled by **additive energies of subsets of `μ_s`**, and at `s ∼ \sqrt p`
+one has near-annealed `E^+(μ_s)`"*. That is exactly the draft's claim — `δ_N`'s atoms were subgroup elements with
+published energy bounds, ours are chosen by the line. **The closing sentence rests on solid ground.** (And
+`delta_N_vs_sweeps_10_11.md`'s own method — "which walls are for harder problems" — is the one S14.3 reused, so the
+two readings are consistent.)
+
+### S15.5 Q5 — NS1002 §21 and §28. **§28 IS BOTH: a second technique *and* a fifth verified family.**
+**§28 `[P]`+`[T]`, unconditional.** *"`e_j(T) = 0 ⟺ N_j(v) = N_j(v + n/2)` for every `v`"*, hence *"for every divisor
+`d` of `n/2` and every `v`, `\#\{A : \lvert A\rvert = j, ΣA ≡ v \pmod d\}` is **even**"*, hence **`e_j(T) ≠ 0`
+whenever `\binom{\lvert T\rvert}{j}` is odd** — *"an unconditional theorem covering `2^{s(k)}` values of `j`"*, at
+every prime-power conductor, where O026 §99 is only `[C]` (*"proved only for `j ≤ 3` and enumerated to `N = 32`"*).
+> **Two consequences the drafts should take.**
+> **(i) A fifth verified family for the `G = 1` boundary**, after the half-cosets and the moment flat — and it is
+> *proved*, not measured, and carries **no conductor**.
+> **(ii) §248 item 5's `[C]` target is already half-built.** The draft asks for *"an inverse theorem **for
+> symmetry** of the subset-sum distribution"* and says *"`e_j = 0` is the **balance** `N_j(v) = N_j(v+n/2)`"*.
+> **NS1002 §28(a) proves exactly that equivalence and extracts the first unconditional consequence from it.** The
+> target should be stated as "strengthen §28(a) from a parity consequence to a structure theorem", which is a much
+> better-posed problem than a fresh conjecture.
+
+**§21** (*"reducing `X^n − 1` modulo the pencil's own numerator"*) **is a division technique but scoped to tiling
+pencils** — it supports §27 rather than standing beside it. **So: §27 and §28 are the two independent techniques;
+§21 is auxiliary.**
+
+### S15.6 Second pass — the archimedean place. **ITEM 3 IS RIGHT AT `w = 1` AND MISSES ITS OWN `w = 2` CASE.**
+The draft's own bookkeeping is correct (gate `=` second moment; Halász `=` `2w`-th), so *"NS1003 §32(a) **is** the
+multiplicative-side Halász input"* is exact **at `w = 1`**: §32(a) is `Σ_u\lvertσ_ue_j(T)\rvert^2 = (n/2)(R_j − R'_j)`,
+a second moment.
+> **The `w = 2` analogue is banked and uncited: NS1003 §40(a)** — *"**The fourth moment is the additive energy**.
+> Expanding `\lvert p_1(ζ^c)\rvert^4` and summing over the odd `c` ... `Σ_cF^4 = H(E−E')`"*, with *"its trivial lower
+> bound `k^2` is all the argument needs"*. **That is Halász's Step 3 on the multiplicative side**, including the
+> diagonal-exactness question the draft says breaks. §248 item 4 should be re-aimed: the multiplicative fourth
+> moment exists (§40(a)); what is missing is its **diagonal-exactness for a Möbius step** (§171), which is exactly
+> what item 4 already names. **So item 4's bottleneck is right and its supporting identity is one section away.**
+Through-the-fold pass: §247 *is* the fold, so the pass is internal and vacuous by construction; §248 item 1's sheet
+variable folds to §202's sheet group as claimed. Nothing further found.
+
+### S15.7 A systematic gap in this lane's concordance, now recorded
+S15.1's four hits are all in **2026-08 round notes** (`PRIZE_PROOF_ROUND*`, `SESSION_SYNTHESIS_*`,
+`SYSTEMATIZATION_*`, `CHAIN_PARAMETRIC.md`) — a class of file this lane has never indexed, in buckets at
+`2.4–9.9%`. Combined with S14.4's July cluster, the pattern is clear: **the concordance covers the five main notes
+and the lane files, and misses the round-note and lit-sweep layers entirely.** **S9.3 rule 1 extended again:**
+lane files → main notes (O026, NS1001, NS1002, NS1003, ORTH) → `lit_sweep*` / `*_proof` → **`PRIZE_PROOF_ROUND*`,
+`SESSION_SYNTHESIS_*`, `SYSTEMATIZATION_*`**. Roughly 2 000 round-note commits remain unswept.
+
+---
+
 ## S3. Standing notes
 
 - **Do not cite** `K.coding.margin_17_5_bits` (REFUTED) or `K.lattice.tiv_is_an_ntru_object` (SUPERSEDED →
