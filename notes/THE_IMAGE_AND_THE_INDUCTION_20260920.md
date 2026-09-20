@@ -1945,3 +1945,59 @@ leading-exponent crossing (45.1); `[P]` and **unconditional at every rate with m
 hypotheses; `[C]` at `ρ = ½`, conditional on the single bounded-factor bound (INT).* At the prize: `a^* = 8193`,
 `t^* = 516095`, `δ^* = 0.4921865`. **The induction is the octave fold; the leading term is the comb; the correction is
 interference; and the whole difficulty is one bounded-factor bound at the self-dual rate.** **The prize is not proved.**
+
+---
+
+## 46. The whole chain as one object: TWO open nodes, and (INT) as a product of two unequal lemmas (2026-09-21; reviewed by the parallel session, verdict commit-with-fixes; ungated)
+
+*Assembly of §8–§45 into one dependency graph, in the horizon + interference frame. No family is identified. The review
+corrected a real error — the leading-term input is attack-only — so this section supersedes §45.1–§45.2's "[P] given a cited
+leading term" and §45.6's "one open node": **there are two**.*
+
+**46.0 Convention, fixed** `[T]`. `C_1 = \binom{n'−1}{k'−2}`. At the prize `C_1 = \binom{127}{62} = 2^{123.126}`, budget
+`A = 126.857`, **margin `3.73` bits `= 13.28\,C_1`**. *(The figure `\binom{128}{62} = 2^{124.08}`, margin `2.78`, that
+`PRIZE_GRAPH` quotes in the same breath is a **different convention**, off by one bit `= 26\%` of the margin; use `C_1`
+above throughout.)*
+
+**46.1 The chain, top to bottom, with statuses.**
+> **(target)** `δ^* = 1 − ρ − a^*/n`.
+> **(L1) Answer point `=` leading-exponent crossing** `[P]` given (L2b-lo) **and** (L2b-hi): census exponent doubles per
+> octave, budget constant, unique crossing (§45.1).
+> **(L2) Robustness** `[P]` under *(H-unif)*, *(H-few)* (§45.2): no bounded-factor correction moves `a^*`.
+> **(L2b-lo) Some family attains `∼C_1`, fibre one** `[P as cited]` O026 §123 — the **attack** direction, and all §123
+> gives. Robustly pins `a^* ≥ 8193`.
+> **(L2b-hi) No line exceeds `∼C_1` times a bounded factor** `[C]` — the **safety** direction `=` (S1) of O026 §124 `=` the
+> safety half of the prize. **OPEN.** Needed for `a^* ≤ 8193`.
+> **(H) Horizon reduction** `[P]` (§8, §19, §24). **(S) Structure `≤ 2.03\,C_1`, every line** `[P]` Theorem L (§19; own
+> anchor, not reviewed by the parallel session). **(I) Interference `= h^1 =` symmetric strata** `[P]` (§33, §37).
+> **(INT) Interference subleading at `ρ = ½`** `[C]` (§45.5): interference `γ ≤ 11.24\,C_1` at `n'^{*} = 128` — the
+> **`ρ = ½` hard core of (L2b-hi)**.
+> **(junction)** `[P]` given **both** open nodes (§45.4).
+
+Acyclic. **Two open nodes: (L2b-hi) and (INT)**, with (INT) the tight-rate hard core of (L2b-hi). *This corrects §45/§46's
+earlier "one open node": the leading-exponent argument robustly pins the **attack** side of `a^*` (from L2b-lo), but the
+**safety** side rests on (L2b-hi), which is open and is the safety half of the prize.* At the prize the arithmetic gives
+`a^* = 8193`, `δ^* = 0.4921865` **as an attack-side upper bound on `δ^*`, robust; the matching lower bound is (L2b-hi).**
+
+**46.2 (INT) factors exactly — but the two factors are unequal** `[D]`. As an identity (collapse `=` mean fibre size),
+> **interference `γ` `=` (realizing-certificate count) `/` (sheet collapse multiplicity).**
+
+The factorization is exact and it is fair to the parallel session's item 3 — "certificate count" means certificates that
+**realize** the window (algebraic), not overfull profiles (a profile DP over-counts by `\binom{n}{t}/C_1`). *But the two
+directions are not peers:*
+ – **(INT-count)** needs an **upper** bound on realizing certificates. Standard shape. *Route (the parallel session's, in
+ progress, unbanked, reconstructible only from that session):* `Z ≲ 2^s q_s` (§11.1b, `[P]`) `→` the profile mass DP
+ (`[T]` exact) `→` the **converse** on the thin boundary stratum `q_s + d_s = D_s` (§11.1c). `[C]`, **no owner banked.**
+ – **(INT-collapse)** needs a **lower** bound on the mean multiplicity — one must prove certificates **do** coincide, which
+ is strictly harder. Evidence: two points (`1.000`, `1.335`) and one named mechanism, the sheet `ℤ/2` (§43–§44, `[P]`
+ structural), which **caps at `2` on its own**; the rest is unnamed. `[C]`.
+> **Quantitatively the collapse cannot carry the proof:** extrapolated to `≈ 3.2` at `n' = 128`, it absorbs at most
+> `\log_2 3.2 = 1.68` of the `3.73` bits, so **(INT-count) must carry `≥ 2.05` bits no matter how the collapse turns out.**
+
+**46.3 The honest headline** `[D]`. §8–§45 assemble into a chain with **two open nodes** — (L2b-hi), the safety half, and
+(INT), its `ρ = ½` hard core — and everything else proved or leading-exponent robust. (INT) factors exactly into a count
+(upper bound, the parallel session's route, in progress) and a collapse (lower bound, strictly harder, sheet `ℤ/2` caps at
+`2`), whose difficulties are unequal and whose sum the collapse alone cannot close. *Everything is horizon and interference:
+the leading term is the comb at the horizon, the correction is cross-octave interference, and the two gaps are whether that
+interference is subleading (INT) and, generally, whether any line exceeds the comb by more than a bounded factor (L2b-hi).*
+**The gap is larger than §45 stated. The prize is not proved.**
