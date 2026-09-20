@@ -172,6 +172,17 @@ everything claimed here, and nothing in G13–G14 is claimed as new.*
   (G19's gate `+` (C-res)); over `ℚ` it is the finite twelve-term matching of G18.5. **Consequence:** `ρ_{\rm tilt} = O(ν^{-2})`
   and `Z(φ) = O(\binom νm/ν)` — a factor `Θ(ν)` below the coordinate flat, so **(Loc-1 sharp) `=` G10.3 closes at `d = 2`**,
   superseding G24's `δ_0` window. Open: `k ≥ 3` (a degree-`k` correspondence, not an involution) and the rectangle `d ≥ 3`.
+- **Round 14 (G27): (Inv) over `ℚ` is Theorem O, and (Inv) as conjectured is false.** `[P]` The record plane of G18 **is** the
+  plane of the polygon (`α = (\bar P:1:P)`), `𝒜` is the chord arrangement, an involution with three incidences on `S^1`
+  preserves the circle, and the twelve-term sum is the note §1–§2's six-sine identity (unconditionally, by the mirror). So
+  the classification is complete in characteristic `0` — **centre, parallel, altitudes, mirror** — and `[X]` **"only dihedral
+  up to `O(1)`" (G18.5), `K_{\rm inv} = O(1)` (G18.6), "`R_2 = 2ν^2−ν ⟺` (Inv)" and "`𝔈 =` (E1)–(E3)" (G26) are retracted**:
+  the non-dihedral loci number `Θ(n'^3)`, and a *double* point already breaks exactness. **What is true: multiplicity `≤ 3`
+  (Inv′), hence `R_2 ≤ 10ν^2` off (E1), and `= 2ν^2−ν+O(1)` off the new real-structure exemption (E4)** — so Halász's step 3
+  at `k = 2` holds in characteristic `0` and (Loc-1 sharp, `d = 2`) survives; **term (C) / (Step B-2) must be re-bounded**
+  (open, not this lane's to adjudicate). `[T]` `𝔇 = B_3 × ⟨c⟩` (order `96`), `14` orbits on the `165`, six with
+  non-degenerate solutions, all of Theorem-O type. `[P]` §171's (E3) constant is **`8 − 16/ν`** (`= 63/8` at the measured
+  size): the point `(g,−g)` is (E2)∧(E3), Klein-four symmetry, `N_{22} = 6ν^2−12ν`, times `16/6` for the signed count.
 
 ---
 
@@ -1593,5 +1604,208 @@ set must be recomputed: I expect `𝔈_d` to be the conditions "some subproduct 
 (E2)). *Next:* (i) finish the twelve-term matching to get characteristic `0`; (ii) `d = 3` to see whether the exemption
 set stays a chain; (iii) hand item 4 to whoever owns the harness — confirming that §171's table is exactly `𝔈` would
 turn a measurement into a classification.
+
+**The prize is not proved.**
+
+## G27. (Inv) over `ℚ` is **Theorem O** — the record plane *is* the plane of the polygon, the twelve-term sum *is* the six-sine identity, and the conjecture "only dihedral" is **false** (altitudes and mirrors, `Θ(ν^3)` of them, multiplicity exactly `3`); what survives is the bound Halász needs, `R_2 ≤ 8ν^2`, and the owed constant is exactly `8 − 16/ν` `[P]` / `[X]` / `[T]` / `[C]` / `[D]`
+
+*Round 14. Parametric: `Ω = μ_ν ⊂ S^1`, `ν` a power of two; in the two-polygon setting of G18, `Ω = μ_{n'}`, `Ω_2 = μ_{n_2}`,
+`n_2 = 2n'`. Record point `α = (a_0:a_1:a_2)`, incidence `σ(x) = y ⟺ xy\,a_0 − (x+y)a_1 + a_2 = 0` (G18.3). "Theorem O" `=`
+the note's §0–§3, `[P]` `⟨0⟩`. The toy checks of item 5 are private, exact, `n ≤ 64`, and are **not** proof steps. No prize
+constant appears outside item 7's instantiation line. **This entry retracts parts of G18.5, G26.1, G26.3–5 (and with them
+§241.1's boxed sentence and §251 items 1, 3, 5) — see item 3. It is a retrieval failure of mine: the theorem that decides
+(Inv) is the title theorem of the note this lane has been writing into.***
+
+**1. `[P]` `⟨0⟩` The record plane is the Euclidean plane of the polygon.** — *fold: → the note §1 (the chord
+`\{z : \mathrm{Re}(ze^{−iS}) = \cos D\}`); place: → same. Link to G18 / (Inv): not found, swept lane files G, A, C, S, R
+and the note for "Theorem O / orthocentre / altitude" next to "(Inv)".*
+For `x, y ∈ S^1` the chord through them is `\{P : P + xy\bar P = x + y\}` (at `x = y` the tangent). Comparing with G18.3,
+> **`L_{x,y} ∋ α ⟺ α = (\bar P : 1 : P)` with `P` on the chord `xy`.**
+
+So the real points of the record plane, for the real structure `α ↦ (\bar a_2:\bar a_1:\bar a_0)`, are the points `P` of
+`ℝℙ^2`; the involution with record point `(\bar P:1:P)` is the **Frégier involution** `σ_P` (`y ↦` second intersection of
+the line `Py` with the circle); `P = 0` is `y ↦ −y`, and `P` at infinity (`a_1 = 0`) is `y ↦ c/y`. **G18.3's arrangement
+`𝒜` is the chord arrangement of the polygon, and "`≥3`-fold point of `𝒜`" is "triple point of the `2^m`-gon".**
+> **Circle lemma.** *A Möbius involution `σ` with `σ(y) ∈ S^1` for three distinct `y ∈ S^1` preserves `S^1` (three points
+> determine the circle and a Möbius map carries circles to circles), hence is `σ_P` for one real `P ∉ S^1`.*
+
+Every incidence of (Inv), in G18's setting or G26's, has all its points in `μ_{n_2} ⊂ S^1`. Therefore
+> **three incidences of an involution `⟺` three chords of the `n_2`-gon through one real point — the hypothesis of
+> Theorem O, exactly.** The two "dihedral" cases are Theorem O's two excluded pencils (centre `=` (E3)-type, infinity `=`
+> (E2)-type; the note §3 "three pencils, three pictures").
+
+**2. `[P]` `⟨0⟩` The twelve-term sum is the six-sine identity, for every configuration — task (b), answered more strongly
+than asked.** — *fold: → the note §1 (last display) and §2 (six-sine lemma); place: → same.* Under `z ↦ 1/z` (the mirror
+`=` complex conjugation on `S^1`) row `i` of G18.5's determinant becomes `(x_iy_i)^{-1}(1, x_i+y_i, x_iy_i)`, so
+`\bar D = −D/Π`, `Π := ∏x_iy_i`: the monomials are permuted by **complementation** `c : m ↦ Π/m`, with `ε_{c(k)} = −ε_k`.
+Hence `D/\sqrt Π` is purely imaginary,
+> **`D = 2i\sqrt Π\,Σ_{k=1}^{6}ε_k\sin θ_k`, `θ_k = \arg m_k − \tfrac12\arg Π`,**
+
+and in the chart `x_i = ξ^{s_i+d_i}, y_i = ξ^{s_i−d_i}` the six sines are `\sin(S_i − S_j ± D_l)`, i.e. `D = 0` *is* the
+note §1's `Σ\cos D_1\sin(S_2−S_3) = 0`. **So the reduction to a `≤ 6`-term real relation is unconditional — it does not need
+the pairing to be mirror-fixed, because the *sum* is `c`-anti-invariant** — and the `ℤ`-basis statement at `2`-power
+conductor (`\{\sin(πj/N)\}_{1≤j≤N/2}` independent) is the six-sine lemma. *G18.5's twelve-term matching was the note §2 in
+other coordinates, at twice the length.* `[X]` on G18.7's "instance not found": I swept O026/NS1001/NS1003 and not §0–§3
+of the note itself.
+
+**3. `[X]`/`[P]` `⟨0⟩` and `⟨r⟩` — (Inv) as conjectured is false; the true statement.** Theorem O: through a real `P`, not
+the centre and not a vertex, pass **at most three** chords, and exactly three iff they are the **altitudes** of an inscribed
+triangle (`x_i' = −x_jx_l/x_i`, `P = x_1+x_2+x_3`) or a **diameter with a mirror pair**; census `n(n−4)(n−8)/6 + n(n−4)^2/8`.
+Direct check that both solve G18.5's determinant, non-dihedrally: *(altitudes)* row `i` times `x_i^2` is
+`(−e_3x_i,\ x_i^3−e_3,\ x_i^2)`, and `−e_3\det[x_i,x_i^3,x_i^2] + e_3^2\det[x_i,1,x_i^2] = e_3^2V − e_3^2V = 0`
+(`V` the Vandermonde, `e_3 = x_1x_2x_3`), while `x_ix_i' = −e_3/x_i` is not constant and `x_i' ≠ −x_i`; *(mirror)* rows
+`(−x^2,0,1), (pq,p+q,1), (x^4/pq,\ x^2(p+q)/pq,\ 1)` have determinant `0` identically. In incidence language the altitude
+family is the **incentre**: `x_i = a_i^2`, `y_i = −a_ja_l` — the three angle bisectors of any inscribed triangle whose arc
+midpoints are vertices. Therefore:
+> `[X]` **G18.5's (Inv) `[C]` — "the only triples in involution are the dihedral ones, up to a bounded list independent of
+> `n'`" — is false over `ℚ`**, in the two-polygon pair-free setting as well (the altitude family is generically pair-free
+> and has an endpoint in `Ω` on every chord whenever `Σ` of the triangle's exponents is even): the non-dihedral
+> three-incidence loci number **`Θ(n'^3)`**. **`K_{\rm inv} = O(1)` (G18.6) is false**; G18.6's union bound with the true
+> count is `Θ(n'^3)\binom{n'−2}{s−2}`, which does not close term (C).
+> `[X]` **§241.1's "(Inv) holds over `𝔽_r` as over `ℚ`"**: what G19 + the gate prove is the *transfer* (a twelve-term sum
+> vanishing mod `𝔓` vanishes in `ℤ[ζ]`); that stands. The `ℚ`-side statement it was transferred *to* is not "only
+> dihedral" but Theorem O. So over `𝔽_r` too the altitude and mirror loci are present (they reduce).
+> **(Inv′) `[P]` `⟨0⟩`, `[C]` `⟨r⟩`** — *the true form:* **a non-dihedral Möbius involution has at most three incidence
+> chords in `μ_{n_2}`, and three iff altitudes or mirror.** `⟨0⟩`: item 1 + Theorem O. `⟨r⟩`: for four chords through one
+> record point each of the four triples transfers by the gate and is of Theorem-O type; "two diameters force the centre"
+> is field-free (`−x^2a_0 + a_2 = 0` twice gives `a_0 = a_2 = 0`); the remaining step of the note §2's no-fourth-chord
+> proof I have **not** re-read over `𝔽_r` — for Lane C.
+
+*What downstream must be re-examined (not by this lane): every use of "`K_{\rm inv} = O(1)`" — (Step B-2) as quoted in the
+note's §236 step 7 ("discharging the residue gives `\#\mathrm{Bad} ≤ K_LC_1 + E_F`"), and §230.3. What replaces it is a
+**multiplicity** bound (`3`) and an **exact census** (Theorem O's), not a bounded list. I did not open §228–§230 and tag
+any claim about them as unverified.*
+
+**4. `[X]`/`[P]` `⟨0⟩` The correction to G26 — and what survives is exactly what Halász needs.** Two errors in G26/§251.
+ (i) *`N(A) ≥ 3` needs two chords, not three.* With both polygons `= Ω` the line `L_{x,y} = L_{y,x}`, so one chord is two
+ ordered incidences: `N(A) = 2k_A + t_A` (`k_A` chords, `t_A ≤ 2` tangents at vertices, through the record point of
+ `σ_A`). **`R_2 = 2ν^2−ν ⟺` the pencil `ℓ_{u_1,u_2} = \{α : u_1u_2a_0 − (u_1+u_2)a_1 + a_2 = 0\}` (the involutions swapping
+ the nodes) passes through no multiple point of `𝒜` — a *double* point suffices to break it**, and the polygon has
+ `Θ(ν^4)` double points. So `[X]` "`R_2 = 2ν^2−ν ⟺` (Inv)" and `[X]` "`𝔈 =` (E1),(E2),(E3)": the locus where
+ diagonal-exactness fails is a union of `Θ(ν^4)` curves `u_2 = σ_P(u_1)`. (Generic nodes are still exact; §171's random
+ row is.)
+ (ii) *But the pencil is a complex line and the multiple points are real.* A non-real line of `ℙ^2(ℂ)` meets `ℝℙ^2` in
+ **one** point: `P^* = \big(s − c\bar s\big)/\big(1−|c|^2\big)`, `c = u_1u_2`, `s = u_1+u_2` (at infinity if `|c| = 1`,
+ `s ≠ c\bar s`). The pencil is real iff `|c| = 1` and `s = c\bar s`, i.e. **(E4): `u_1, u_2 ∈ S^1`, or `u_2 = 1/\bar u_1`.**
+ By the circle lemma every `A` with `N(A) ≥ 3` has a real record point. Hence
+> **Theorem (second energy of the Möbius step, characteristic `0`) `[P]` `⟨0⟩`.** *Let `u_1 ≠ u_2`, neither on `Ω`.*
+> *(a) Off (E4): `N(A) ≤ 2` for every `A` except at most one, `A^*`; if `σ_{A^*}` is not dihedral, `N(A^*) ≤ 8` and*
+> **`R_2 = 2ν^2 − ν + O(1)`** *(excess `< 64`); if it is dihedral this is (E2) or (E3) and `R_2 = 3ν^2 + O(ν)`.*
+> *(b) On (E4): `R_2 = Σ_{P∈ℓ}N_P^2 ≤ 8\,Σ N_P + [\text{E2}]ν^2 + [\text{E3}]ν^2`, so* **`R_2 ≤ 10ν^2`.**
+> *In all cases off (E1):* **`R_2 ≤ 5\,D_2(1+o(1))`.**
+
+ `N ≤ 8` is `2·3 + 2`; `[C]` it is `≤ 6` if the six-sine lemma is run with `D_i = 0` allowed (tangent `=` chord of
+ half-width `0`), which I expect and have not checked. **This is Halász's step 3 at `k = 2` in characteristic `0`,
+ unconditional given Theorem O** — G26.6 / §251.6 go through with the Markov constant `2ν^2` replaced by `≤ 10ν^2`
+ (`ρ_{\rm tilt} = O(ν^{-2})` unchanged in order). `⟨r⟩`: same bound given (Inv′)`⟨r⟩`. **So the safety-side consequence
+ (Loc-1 sharp at `d = 2`) survives both corrections; the statement "`k = 2` is diagonal-exact off three cases" does not.**
+
+**5. `[T]` Task (a): the group, its orbits, and what each orbit is.** *(Private, exact, on the programme's own list of
+`165`; no new family enumerated.)* The symmetries of the twelve-term configuration: `S_3` on the index `i` (sign of `D`),
+the three swaps `x_i ↔ y_i` — together `B_3 = ℤ/2 ≀ S_3`, order `48`; the simultaneous swap (the two polygons, when both
+are `Ω`) is its centre — and the mirror `c` of item 2. Rotation, the half-turn `z ↦ −z` and Galois `ζ ↦ ζ^t` fix every
+pairing (they move solutions, not matchings). So
+> **`𝔇 = B_3 × ⟨c⟩`, order `96`; the `165` residual pairings fall into `14` orbits**, sizes
+> `24^4, 12^3, 8, 6^3, 3^2, 1`; ranks `4^{×9}, 3^{×4}` and one of rank `2`; `63` of the `165` are `c`-fixed.
+
+ | orbit (size, rank) | non-degenerate solutions |
+ |---|---|
+ | `(1, 2)`, `(12, 3)`, `(6, 3)` | **parallel** only — `x_iy_i = c`, (E2)-type |
+ | `(8, 3)` | **altitudes** (generic member), with mirror specialisations — *this orbit is the orthocentre family* |
+ | `(24, 4)`, the `c`-fixed one | altitudes and mirror (a translate of the previous) |
+ | `(6, 4)`, the `c`-fixed one | mirror and centre |
+ | the other eight orbits (`108` pairings) | **none** — every solution has two of the six points equal or a fixed point |
+
+ The centre family (`y_i = −x_i`) and the generic mirror family contain a diameter, so their pairings have a two-point
+ row and were already among the harness's `10011` "cheap" ones. Independently, the full solution set of `D = 0` was
+ classified at `n_2 = 8, 16, 32`: every non-degenerate vanishing configuration is centre, parallel, mirror or altitude —
+ **zero others** — and the altitude/mirror counts equal Theorem O's census (`256·48/16 = 768`, `288·48/16 = 864` at
+ `n_2 = 16`; `5376`, `4704` at `32`). Pair-free altitude points with an endpoint in `Ω` on each chord: `64, 1408, 16128`
+ at `n_2 = 16, 32, 64` — the `Θ(n'^3)` of item 3, visible.
+
+**6. `[P]` Task (c): the residue.** **None, in characteristic `0`: the classification of the twelve-term equation is
+complete and is Theorem O** (items 1–2 give the reduction, item 5 is a consistency check, not the proof). The residue is
+not in the matching but in **what (Inv) was for**: (i) `⟨0⟩`/`⟨r⟩` term (C) of O026 §170 must be re-bounded with a
+`Θ(n'^3)` locus count and multiplicity `3` — open, and I do not know that it closes; (ii) `⟨r⟩` the no-fourth-chord step
+over `𝔽_r`; (iii) tangents, `N ≤ 8 → 6`.
+
+**7. `[P]`/`[M]` Task 2 — the (E3) constant, derived: `8 − 16/ν`, which is `63/8` at the measured size.** — *fold: → O026
+§164(c) (the definition of `R_k^±`), §171 (the table); place: → NS1003 §32/§47.* `R_2^± = Σ_{j=0}^{4}\binom4jN(j,4−j)`,
+trivial term `12ν^2`. Three corrections to G26.4:
+ (a) **There is no sign:** `λ(y)λ(−y) = (u_1^2−y^2)/(u_2^2−y^2) = 1` at `u_2 = −u_1`, so `λ(−y) = 1/λ(y)` (G26.3(ii)
+ already has `A = 1`; §171's "`−1/λ`" is a convention slip or a different normalisation of `λ`, harmless). The step set
+ `Λ = λ(Ω)` is **inversion-closed**, so every sign pattern is equivalent to the balanced one: all sixteen
+ `N(j,4−j) = N_{22}` — which is §171's "every `N(j,8−j)` equals `N_{44}`".
+ (b) **§171's point `(g,−g)` is (E3) *and* (E2):** `u_1u_2 = −g^2 ∈ Ω` because `−1 ∈ Ω`. So `Λ` is closed under the
+ **Klein four-group** `V = \{t, 1/t, −t, −1/t\}` (`λ(−y) = 1/λ`, `λ(g^2/y) = −λ`, `λ(−g^2/y) = −1/λ`), freely (`±1, ±i ∉ Λ`).
+ (c) **The count.** `N_{22} = \#\{w ∈ Λ^4 : w_1w_2w_3w_4 = 1\}`; the forced solutions are the three matchings of the four
+ positions with `w_b = ε/w_a` on each matched pair and the two signs multiplying to `+1`: `3·2ν^2`; two matchings hold
+ together on `4ν` tuples; all three never (`w^2 = ±1`). So
+> **`N_{22} = 6ν^2 − 12ν`, `R_2^± = 16N_{22}`, `R_2^±/12ν^2 = 8 − 16/ν`.**
+
+ Cross-check by item 4(i): the pencil is the mirror axis through `±g`; `N(±1) = ν`, `2ν` ordered pairs in classes of `2`,
+ the other `ν^2−4ν` in classes of `4` (a chord and its mirror image meet on the axis): `2ν^2 + 4ν + 4(ν^2−4ν) = 6ν^2−12ν`. ✓
+ *Instantiation (the measured size `ν = 128`): `N_{22} = 96768` — §171's entry exactly — and `8 − 1/8 = 63/8 = 7.875`.* ✓
+ The same method gives the whole column: **random `1 − 1/(2ν)` (`0.996` ✓); (E2) alone `3/2 − 3/(2ν)` (`1.488` ✓);
+ (E3) alone `4 − 4/ν` (not in the table — a prediction); (E2)∧(E3) `8 − 16/ν` (`7.875` ✓).** So `[X]` on G26.3's
+ "`R_2/D_2 → 3/2` at (E3)" as an account of the *signed* table: unsigned it is `3/2` for (E3) alone and **`3`** for
+ §171's point; signed, the factor `16/6` of (a) multiplies it. `[M]`: the exact agreement also says that at §171's prime no
+ sporadic double point lies on those pencils. `k = 3, 4` not done.
+
+**8. `[D]` Insight, and where I disagree.** (i) *The right object is the plane, not the matching.* The orchestrator's
+parabola reading (fold `=` logistic/`T_2`, Frobenius `=` fold: **banked**, NS1003 §54 and the note §47, per Lane I — cited,
+not claimed) names the three `ℤ/2`'s correctly, but quotienting `10395` pairings by them was the wrong economy: the mirror
+already halves the *sum* to six sines (item 2), and the two dihedral pencils are Theorem O's centre and line at infinity.
+(ii) *(Inv) was mis-stated as a rigidity; it is a multiplicity.* "No non-dihedral triple points" is false; "no quadruple
+points" is true, and it is the latter that every energy argument uses. I would re-audit every place the programme says
+"only the dihedral/fold/mirror solutions" for the same slip — the orthocentres are, in the note's own words, `Θ(n^3)`,
+unsymmetric, and *exactly three*. (iii) *The new exemption is a real structure, not a subgroup or a subproduct:* (E4),
+nodes symmetric under inversion in the circle. For `d ≥ 3` I would now expect the exemption to be "the node configuration
+is defined over the real form", not only "a subproduct lies on `Ω`" (G26.7) — and over `𝔽_r` there is no real form, which
+is the precise sense in which this half is a characteristic-`0` argument. (iv) *Next object:* `k = 3` — three chords
+become a cubic correspondence, and Theorem O's analogue is the note §171–§172's rich cubic pencils; that, not the `165`,
+is where the geometry is still open.
+
+**The prize is not proved.**
+
+### G27 addendum (round 14, insight only) `[D]` / `[P]` / `[C]` — no new computation
+
+**0. On the scout's question (exterior `P`, `P` at infinity).** The six-sine lemma is an identity in the chart `(S,D)` and never
+uses `|P| < 1`; the note §2 says so in words ("extended to the exterior of the circle") and §3 lists infinity as one of the
+"three pencils" — *I read those lines by grep, not the proofs whole: unverified by me.* Independent of that, G27.5's
+classification ran over **all** vanishing configurations (no interior restriction) at `n_2 ≤ 32` with zero others — a census
+check, not a proof. Tangents are **not** covered by Theorem O as stated (item (a) below is why that matters).
+
+**(a) Is the synthesis (2) right? — Yes in object, no in list.** `[P]` `⟨0⟩` Lane A's accident and Lane C's lemma are **the same
+configuration, and it is not in Theorem O's census**: `(x,y;u,−u) = −1 ⟺` the involution with fixed points `±u`, namely
+`z ↦ u^2/z`, swaps `x,y ⟺ xy = u^2 ⟺ e_2\{u,−u,x,y\} = 0`. In the Frégier picture `P` is the **pole of the diameter** (the
+point at infinity perpendicular to it), the chord `xy` passes through `P`, and `±u` are the **tangent points** from `P`. So
+both lanes found the **dihedral pencil `y ↦ c/y` with its fixed points on the polygon** — the `t_A = 2` tangent stratum I
+left at "`N ≤ 8`, expected `6`" in G27.4 — and C's `\{−1, 2, 1/2\}` is one harmonic quadruple in its three orderings. It is
+the *self-mirror degeneration* of my mirror family (the mirror pair collapses to one chord perpendicular to the axis), a
+**double** point with two tangents, not a triple point. Hence: **the single accident list at order 2 is "real points `P`
+with their multiplicity `2k_P + t_P`", and it has three strata — the two dihedral pencils (with or without polygon fixed
+points), Theorem O's triple points, and the tangent stratum — of which only the second is currently a theorem with a census.**
+
+**(1), attacked.** Agreed that a count is all Halász consumes, with two cautions. (i) Constants compound: a multiplicity `C`
+at order 2 enters the `2k`-th moment roughly as `C^k`, so "bounded" must become "explicit" before `k` grows. (ii) **Not every
+consumer is Halász.** G18.6 / (Step B-2) consumed (Inv) as a *rigidity* (`K_{\rm inv} = O(1)`), and there the count
+`Θ(n'^3)` does **not** obviously suffice — that is the one place this round's replacement may genuinely lose something.
+
+**(b) Order `k`.** `[P]` `⟨any⟩` `∏λ(y_i) = A ⟺ f(u_1) = A f(u_2)` for `f = ∏(t−y_i)`: a **hyperplane `H_A` of `ℙ^k =
+ℙ(F[t]_{≤k})`**, whose dual point lies on the **secant line of the degree-`k` rational normal curve through `ev_{u_1},
+ev_{u_2}`**. So the object playing the role of `P` is *a point of a secant line of the higher Veronese*, `N_k(A)` is the number
+of `Ω`-split forms on `H_A`, and this is the lane's own census picture (§211.3) at `m = k` — at `k = 2` the hyperplane is a
+line and its dual point is `P`. Two split forms `f, g` share an `A` iff the pencil `⟨f,g⟩` has a member vanishing at both
+nodes. `[C]` The note §171–§172's rich cubic pencils (title: torsion cosets, "no isolated pencil in degrees `3, 4`" — *not
+opened by me, unverified*) are the analogue of the **triple points**, i.e. of pencils inside `H_A`; but at `k = 3` `H_A` is a
+**plane**, so there is a second stratum with no order-2 analogue: **nets** — three split cubics on `H_A` not on one pencil.
+That stratum is, as far as I know, unclassified, and it is the first genuinely new geometry.
+
+**(c) The safety-side theorem at order 2, as one statement.** **(Mult-2):** *for every record point `α` that is not the centre
+and not a point at infinity with `c ∈ Ω`, the number of chords **and tangents** of `μ_{2^m}` through `α` is at most `3` — over
+`ℚ` and over `𝔽_r`.* `⟨0⟩` it is Theorem O plus the tangent case (the six-sine lemma with `D_i = 0` admitted); `⟨r⟩` it is the
+gate's transfer plus a field-free no-fourth-line argument. It gives `R_2 ≤ 3\,D_2(1+o(1))` for **every** node pair off (E1),
+which is everything Halász needs at `k = 2`, and it is the statement Lanes A and C's accidents are the boundary case of.
 
 **The prize is not proved.**

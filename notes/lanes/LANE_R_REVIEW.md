@@ -1181,3 +1181,321 @@ recorded as unfound is **the consistency check**, not the notion. Do not cite `:
 MacWilliams-blindness itself was undocumented.
 
 **All three R12 verdicts stand**, with §249's now carrying finding B as well. **The prize is not proved.**
+
+---
+
+## R13. Lane A's A25 — the shifted window (chart lemma, `T = U ⊎ D`, the gap law with a filter, (SST), (PA1))
+
+*Round 14. **Opened myself:** `HANDOFF_20260920_DECONV.md`; `lanes/README.md` (roster, gate, round log); A25 whole; the note
+§247 items 1–13, §249 whole; NS1002 §27–§28; NS1003 §29, §65, §54's header paragraph only; `experiments/ns1010_deconv_law.py`
+whole. **Not opened (unverified):** NS1003 §120, note §47, §240 beyond item 2's first paragraph, A14, A22–A24, A25's own
+private toy (not in the repo). **Private exact toys of mine** (scratchpad `r13/`: `pa1.c`, `exact.py`, `law.py`, `vac.py`; not
+banked, no proof step): an exhaustive `q = 0` gap search over **every** subset of `μ_n` containing `1`, `n = 8, 16, 32`, at two
+primes, with one instance per `(k,e)` class re-verified in exact arithmetic in `ℤ[ζ_{32}] = ℤ[x]/(x^{16}+1)`; and A25.3's
+formula run against the banked harness at `n = 8`. **The prize is not proved.***
+
+### The three findings that matter
+
+**1. `BLOCKING` `[T]`-exact `⟨0⟩` — (PA1) and (SST) are refuted at `n = 32`, the size A25 itself named.** Operational reading,
+generous to A25: a `q = 0` set with maximal interior gap `e` (`1 ≤ j ≤ k−1`) is *structured* iff for some `M = 2^s ≥ 2` it has
+`c_M ≥ 1` full `μ_M`-cosets and `k − Mc_M < M` — this is simultaneously (N) (when `M ≥ e+1`) and "lift `⊎` fewer than `M`
+points" (any `M`); (A) at `M = 1` additionally demands a *single* vanishing record. Result at `n = 32`, all `2^{31}` sets:
+> **`34\,042` unstructured sets with `e ≥ 2`** — `24\,898` with `e = 2`, **`9\,144` with `e = 3`**; none with `e ≥ 4`. By size:
+> `k = 21` (`21\,336`), `20` (`8\,960`), `19` (`2\,280`), `11` (`968`), `13` (`208`), `18` (`180`), `10` (`40`), `9` (`36`), `17` (`34`).
+Smallest witnesses, exact in `ℤ[ζ_{32}]` (exponents mod `32`): **`T = \{0,5,7,8,14,20,21,23,28\}`, `k = 9`, `e_4 = e_5 = 0`**;
+**`T = \{0,6,7,8,14,20,22,23,24,26\}`, `k = 10`, `e_4 = e_5 = e_6 = 0`** (excess `3`); `T = \{0,2,4,5,6,7,8,10,16,21,26\}`, `k = 11`,
+`e_5 = e_6 = 0`, **no mirror symmetry** and only three antipodal pairs. So "primitive accidents have excess exactly `1`" fails
+with excess `2` *and* `3`, and (SST)'s dichotomy fails. *Mechanism, partly:* the `k = 9, 10, 17, 18` classes are mirror-symmetric
+(`T = cT^{-1}`), and the mirror law `e_{k−j} = e_k\bar e_j` doubles a middle zero — a symmetry of the points that is **not** a
+rotation, which A25.3's definition of "accident" ("not induced by a symmetry of the points") did not anticipate. **But `33\,272`
+of the `34\,042` (all of `k = 11, 13, 19, 21` and `8\,480` of the `8\,960` at `k = 20`; only `770` sets have a mirror) have no
+mirror at all** — mechanism unknown to me; I did
+not look for it. *Calibration, so this is not over-read:* **none of the `34\,042` violates the banked (Deconv″)** — `692` satisfy
+it only with `U = ∅`, the rest only at `M ∈ \{16, 32\}` where the slack `M−1−e` is `13`–`29` points. The refutation hits A25's
+*strengthening*, not §247's law; it also shows how little §247's law says at small `e` (finding 9).
+*Validation of my harness:* at `n = 16` it returns exactly A25.4's `40` deletion-form exceptions with `e ≥ 2` (`36` at `e = 2`,
+`k = 9`; `4` at `e = 3`, `k = 8`), **all** structured at `M = 2`, none unstructured — so A25.4's "all `40` are lifts or lifts
+plus one point" is **confirmed exhaustively**, whatever fraction A traced by hand.
+
+**2. `BLOCKING` (small) — (A)'s bound `e ≤ M−1` contradicts A25.4's own data.** A lift `T = π_M^{-1}(T_0) ⊎ D`, `d = \lvert D\rvert < M`,
+has `E_T = G(z^M)E_D` with `G = E_{T_0}`; one vanishing `g_{c}` kills block `c` entirely **and** joins the tails of the blocks on
+either side: the gap is `(cM − M + d,\ cM + M)`, length **`2M − 1 − d`**, not `≤ M−1`. A25.4 reports exactly that: lifts of
+`\{u,−u,x,y\}` at `n = 16` are `M = 2` lifts with `e = 3 = 2M−1`, and "plus one point" gives `e = 2 = 2M−1−1`; my `n = 32` run has
+the `M = 4` lifts at `e = 7, 6, 5, 4` (`4, 68, 540, 2660` sets). *Fix:* for a run of `e_0` vanishing `g`'s the lifted gap is
+**`(e_0+1)M − 1 − d`**; (A) should read `e ≤ 2M−1−d` under `e_0 = 1`. (The `M` of (A) is the lift scale, the `M` of (N) is
+`≥ e+1`; the draft uses one letter for both and the bound was written for the wrong one.)
+
+**3. `BLOCKING` — the law that was tested is not the law that is printed, and the printed one disagrees with §247 item 6′, not
+only with 6″.** (a) Against the banked harness at `n = 8` (`635` pairs): the printed `\max_{M,C}[M−1−d−(q−h)]` equals `L(T,q)`
+on **`420/635`**. A25.4's **`600/635` is reproduced exactly** only by `L = \max\big(q,\ \max_{M,C}[\cdots]\big)` — the free gap of
+the minimal-filter lemma (§246.2a) is a branch of the law and is missing from the display (the printed right side *decreases*
+in `q` while `L(T,q) ≥ q` for every set; e.g. `T = \{1\}`, `q = 4`: `L = 4`, printed value `≤ 0`). With the `z^M`-level filter
+added as a third branch: `601/635`. **The `[P]` lower bound has `0` violations in `635`** ✓. (b) A25's `e = M−1−d+h−2q` is
+`e + (d+h) + 2(q−h) = M−1`. §247 item 6′ asserts *"§27(c) holds verbatim under `L ↦ e`: `e + \mathrm{def}_M + q_{\rm int} = M−1`"*
+with `q_{\rm int} = \deg H`. In A25's construction §27(c)'s `H` **is** `A'`, `\deg H = q−h`, and §27(c) verbatim is
+`L + d + \deg H = M−1` ✓ (A25 at `h = 0`). Under `L ↦ e = L − q_{\rm ext}` that becomes `e + d + \deg H = M−1−q_{\rm ext}`. **So
+"verbatim under `L ↦ e`" is false whenever `\deg H > 0`; the true identity on stratum (N) is `e + \mathrm{def}_M + 2(q_{\rm ext}−h) = M−1`,
+i.e. `q_{\rm int} = 2\deg H`.** A25's "every unit of filter beyond the holes costs two" is this correction, and it is a
+correction to **committed §247 item 6′**, not merely to 6″'s *suggested* split. Say so, and mark 6′.
+
+### The five attacks, item by item
+
+**4. Attack (1), the exact lift — `stands-with-fix`.** `E_T = G(z^M)E_D`, `e_{cM+j'}(T) = g_ce_{j'}(D)` for `0 ≤ j' < M` is
+**`⟨any⟩` and trivial** (`E_U = ∏_c(1−x_c^Mz^M) ∈ F[z^M]`, `\deg E_D < M`, blocks do not overlap). A25.2 presents it as the
+limit of the chart lemma ("the borrow terms are `≡ 0`, and the lift is in fact exact") — a non sequitur: a congruence mod
+`π^M` does not yield an identity, and none is needed. **A25.6's fence tags all of A25.2 `⟨0⟩`, which under-tags the one statement
+the `⟨any⟩` lower bound of A25.3 rests on.** *Fix:* split A25.2 into (α) the chart lemma and invisibility lemma, `⟨0⟩`; (β) the
+factorisation, `⟨any⟩`, one line. Endpoints: the window `(d, M) + cM = \{cM+d+1, …, cM+M−1\}` ✓, length `M−1−d` ✓; **the zeros
+hold for every `c` whatever `g_c` is**; what `g_c ≠ 0` buys is that the left neighbour `g_ce_d(D)` is non-zero, and
+**maximality needs `g_{c+1} ≠ 0` as well** (right neighbour `g_{c+1}e_0(D)`), which A25.2/(E1) omit — inside (SST)(N) it is
+implied by `M ≥ e+1`, elsewhere it is not. **And `c ≤ c_U − 1`:** at `c = c_U` the window lies past `\deg E_T` — the "polynomial
+ended" artefact of R9. "The generic kind" is unquantified: at `n = 32`, `q = 0`, stratum (N) is `77\%` of the `e ∈ \{2,3\}`
+sets and `100\%` from `e = 8` up — `[T]`, not a theorem. *Smaller, same item:* the Lucas step re-derives ✓ (the terms
+`j' < i ≤ k'` vanish mod `2` on both sides ✓); `β_s = k_s` needs `j < 2^{s+1}`, which A25's own `j = 2^s + j'` already forces —
+write `j = c2^s + j'`; the precision is `π^{\min(n/2,\,W_{k'+1})}`, not `π^{W_{k'+1}}` (the binomial congruence is mod `2`);
+"the bracket is the record of a `k'`-point configuration" is an analogy — no such configuration exists unless `T = U ⊎ D`;
+`g_c ≡ \binom{c_U}{c}` is mod `π`, write the modulus. The invisibility lemma is correct ✓ (needs `M ≤ n/2`).
+
+**5. Attack (2), the gap law — `stands-with-fix` for the `≥`; the equality is `[C]` and as printed false.** `A = Λ_HA'`,
+`AΛ_T = G(z^M)(A'Λ_D)`, `\deg(A'Λ_D) = d+q−h`, block gap `(d+q−h, M)` ✓ — hypotheses to state: `C ≠ ∅`; `d+q−h ≤ M−2`;
+`A'(0) = 1`, `\deg A' = q−h` exactly; `c < \lvert C\rvert`. `⟨any⟩` ✓. **On "corrects 6″":** it is a genuine correction, of a
+*suggestion* — `T = μ_M ⊎ \{y\}`, `q = 0`, has gap `M−2` with `\mathrm{def}_M = 1 > q`, so "`q ≥ \mathrm{def}_M`" is false; but
+see finding 3(b) for the committed sentence it should be aimed at. **Two conventions are being equated silently:** the
+harness's `\mathrm{def}_M = Σ\min(s, M−s)` (symmetric difference, `U = ∅` allowed) and §27(c)'s `\lvert S\rvert − Mc_M(S)`
+(deletions only). `h + d = \mathrm{def}_M` **only** when `C` is the majority family; so A25.4's *"equality iff `q = h`"* needs
+"and `C` is the majority family" (for other `C`, `q = h` gives strict inequality) — and its `⟹` half is arithmetic inside the
+`[C]` formula, not a fact about `L(T,q)`. The two `q`'s: A25 is `q_{\rm ext}` throughout ✓ consistently.
+
+**6. Attack (3) — `fails`.** Finding 1. Well-posedness, separately: "primitive accident" is not circular but is **degenerate**:
+every `T` is a lift of itself at `M = 1`, so (A) says only "not-(N) sets are lifts of not-(N) sets", and the entire content
+of (SST) is (PA1) plus closure of the class under lifting — state it that way. The class is not closed: `T = π_M^{-1}(T_0) ⊎ D`
+with `\lvert D\rvert ≥ M` and gapped `E_D`, and the `34\,042`, are outside it.
+
+**7. Attack (4), evidence hygiene — `stands-with-fix`.** **None of the caveats the lane gave verbally is in the file**
+(`grep`: "read off", "not traced", "looked at", `8632` — zero hits in `LANE_A_ALGEBRA.md`). A25.4 reads as a complete `[T]`.
+*What I can certify:* the `40` at `n = 16` ✓ exhaustive (finding 1); `600/635` ✓ but for a different formula (finding 3a).
+*Unverified by me:* `124 + 30` at `n = 8`; `24353/24720`. *Required in the file:* which of the `154` were traced; that the
+`8632` aperiodic equality cases at `n = 16` are unclassified; "every excess is exactly `1`" holds at `n = 8` in my run ✓ but
+is `[T]` at `n ≤ 16`, and (PA1)'s fate says what that is worth. **No `[P]` rests on the untraced part** — the `[P]` content
+is the `≥` (re-derived ✓) and the `4`-set lemma (re-derived ✓: six `2`-power roots summing to zero cancel in antipodal pairs;
+`ab = −cd ⟹ (a+b)(c+d) = 0`; `ab = −ac ⟹ b = −c`; then `e_2 = xy − u^2`; `⟨0⟩`, Lam–Leung, `n = 2^m` rides with it).
+
+**8. Attack (5), the disagreement with §249 item 7 — `stands-with-fix`, as a `[D]`.** No `⟨any⟩` reach is lost **relative to
+§249.7**, because that route was never `⟨any⟩`: it feeds §65, which is Galois and `⟨0⟩` (§249.8 says so). Both routes die at
+a split prime; the `⟨any⟩` assets (the factorisation, the `≥`, A25.1's identity) survive either way, and A25.6 fences them
+correctly apart from finding 4. **But the sentence carrying the disagreement is false:** *"the shifted information is not in
+the power sums at all"*. For `T = U ⊎ D`, `p_j(T) = p_j(U) + p_j(D)` and `p_j(U) = 0` unless `M ∣ j`, so **`p_j(T) = p_j(D)`
+off the multiples of `M`** — the factorisation is *additive* in the power sums, `⟨any⟩`, and is the cleanest statement of
+"periodic up to `d` points" there is. What fails off the anchor is the transport of a *window*, which §249.5 already says.
+And the route's target is refuted (finding 1): (SST) must be restated before "§29(c) `+` induction on `s`" has an endpoint.
+A25.1 itself: the identity ✓ `⟨any⟩` (re-derived with signs); (i) ✓, with "transports no exact zero at all" to be read as
+"this identity forces none"; (ii) ✓, and the iterate is just Frobenius `e_j(T^2) ≡ e_j(T)^2 \pmod 2`.
+
+**9. `NOTE`, for the orchestrator, not for Lane A — the banked (Deconv″) record is thinner than §247 item 6 says.** The
+harness takes `M` up to `n` and `\mathrm{def}_M` with `U = ∅` allowed, so the law holds **vacuously whenever `e + \min(k, n−k) ≤ n−1`**
+(witness `M = n`) or `e + k ≤ M−1`. At `n = 16` that is every case with `e ≤ 7`. "Zero violations" is therefore a test of
+`e ≥ n/2` only. Requiring `U ≠ ∅` and `M < n` is the honest form, and it is that form which (SST)(N) states and which the
+`n = 32` sets now probe.
+
+`VERDICT (A25): do not commit as is.` Bank: A25.1; A25.2 split per finding 4; the `≥` of A25.3 with its hypotheses and the
+`\max(q,\cdot)` branch; the `4`-set lemma; the correction to §247 6′/6″ (finding 3b). Mark `[X]`: (PA1), (SST), (A)'s bound,
+"not in the power sums at all". Record the `n = 32` census as the new datum. **(Loc), (Deconv″), (Comb-q), the shifted window,
+(Rank-core), (K), (★′) are open; the prize is not proved.**
+
+---
+
+## R14. Lane G's G27 — (Inv) is Theorem O; the retraction of §241.1, §251 items 1/3/5, G18.5–7, G26
+
+*Round 14, reviewed **before** R13 was finished, on the coordinator's priority change. **Opened myself:** G27 whole; the note
+§0–§3 (Theorem O, the six-sine lemma, both proofs, the census), §241 whole, §251 whole, §236 steps 4–7; G18 whole; G26 by
+its item headers and boxed claims; O026 §170 (header, (b), (c)) and §171 whole. **Not opened (unverified):** G19, G22.4
+(the sheet-parity descent and (C-res)), §232 and its harness, G27 item 5's orbit table, Lane C's verification.
+**§228–§230 cannot be opened: they do not exist** (finding 3). **Private exact toys** (scratchpad `r14/`: `g27.py`, `e3.py`;
+not banked): the determinant in exact `ℤ[ζ_{16}]`; the full chord-and-tangent arrangement of `μ_N` in **all of `ℙ^2(𝔽_p)`**,
+`N = 8, 16, 32`, `p = 65537` and `1179649`; the signed relation counts at `ν = 32, 128`. **The prize is not proved.***
+
+### The three findings that matter
+
+**1. G27's central retraction `stands`, and it is worse for §241 than G27 says: "(Inv) holds over `𝔽_r`" is false as stated,
+not in need of restating.** `[T]`-exact: altitude `(0,12),(1,10),(3,6)` and mirror `(0,8),(1,4),(15,12)` in `μ_{16}` (exponents)
+both give `\det = 0` **exactly** in `ℤ[ζ_{16}]`; products `x_iy_i` are `(12,11,9)` and `(8,5,11)` — not constant, so not
+(E2)-type; not all diameters, so not (E3)-type; the altitude one is **pair-free** with an **`Ω`-endpoint on every chord**.
+The relations are monomial (`x_i' = −x_jx_l/x_i`), `−1 ∈ μ_{n_2}`, and reduction is injective on `μ_{n_2}`, so **the same
+configurations are non-dihedral three-incidence involutions over `𝔽_r`**: in `ℙ^2(𝔽_p)` at both toy primes the non-centre,
+non-vertex, finite points with `≥ 3` chords number **`16, 544, 6720`** at `N = 8, 16, 32` — Theorem O's census exactly
+(`288 + 256`, `3136 + 3584`), and the pair-free two-polygon altitude points number **`64` and `1408`** ✓ G27's figures
+(`16128` at `N = 64` not run by me). G18.5's (Inv) is false in `⟨0⟩` and in `⟨r⟩`; `K_{\rm inv} = Θ(n'^3)`.
+
+**2. (Inv′) over `𝔽_r` is not "for Lane C" — it follows in three lines from the transfer, so G27.3's `[C]` `⟨r⟩` can be
+`[P]` *given the gate*.** Let four **chords** of `𝒜` pass through one point of `ℙ^2(𝔽_r)` that is not a vertex point
+`(1:x:x^2)` (there the involution is degenerate — the shared-endpoint case, excluded throughout). *(Tangents are not covered:
+with them the bound is `2·3+2`, and `≤ 6` stays G27's `[C]`.)* Each triple's
+determinant vanishes mod `𝔓`, hence in `ℤ[ζ]` (the transfer). Take lines `1, 2`, distinct. In characteristic `0` either
+(a) they meet at one finite point `P` — then lines `3` and `4`, each concurrent with `1, 2`, pass through `P`: four chords
+through `P`, so `P` is the centre by Theorem O and all four are diameters; or (b) they are parallel, `x_1y_1 = x_2y_2 = c` —
+then the determinant of `(1,2,i)` is `±(s_1−s_2)(c − x_iy_i)`, so lines `3, 4` are parallel too: (E2)-type. Either way
+dihedral. ∎ *No re-reading of §2's `ρ^3 = 1` step over `𝔽_r` is needed.* **Conditional on exactly one thing I did not
+verify:** that the gate covers every twelve-term determinant at the conductor where it is applied — §241.1 needs G19's
+sheet-parity descent for that (at the upper conductor the floor is `15.80` against a possible mass `144`), and **this lane
+never gated §230–§245** (my entries jump from §229 to §246). Toy support: max chord multiplicity `3` and
+`2·\text{chords} + \text{tangents} ≤ 6` at every non-dihedral point of `ℙ^2(𝔽_p)`, `N ≤ 32`, both primes — including
+exterior and "non-real" points, which is what (Inv′) needs and what Poonen–Rubinstein `[S]` (interior points only, quoted
+from memory by the note itself) does not give.
+
+**3. §251 item 1's equivalence is wrong twice, I passed it in R12, and the safety-side consequence needs *less* than G27.4
+uses.** `[X]` **on R12 finding 7**: I checked `Σ_AN(A) = ν^2`, `R_2 = Σ N^2`, the involution, and wrote "the load-bearing
+step holds". It does not. *(i) G27.4(i) is right:* `N(A)` counts **ordered** incidences, `L_{x,y} = L_{y,x}`, so
+`N(A) = 2k_A + t_A` and `N(A) ≥ 3` needs **two** chords — a double point of `𝒜`, `Θ(ν^4)` of them — whereas G18's (Inv)
+counts chords. *(ii) a second hole, not in G27's list:* even "`R_2 = 2ν^2−ν ⟺ N(A) ≤ 2` for all `A`" is false. Exactly,
+`R_2 = 2ν^2 − a_1 + Σ_{m≥3}m(m−2)a_m` with `a_m = \#\{A : N(A) = m\}`, and an `A` with **two fixed points** (`λ(y) = −λ(y')`)
+has `N = 2`, lowers `a_1` by `2` and contributes the off-diagonal solution `(y,y;y',y')`. G26.1's gloss *"an `A` with `N(A) = 2`
+is an unordered pair"* is the slip. Such pairs are the incidences of **one further involution `τ`, the one *fixing* `u_1, u_2`**,
+record point `(2 : s : 2c)`, which is **not on the pencil**; `τ` is real iff (E4), so off (E4) it costs `≤ 2`. **Correct
+statement:** `R_2 = D_2 ⟺ k_A + t_A ≤ 1` for every `A` — G27.4(i)'s "no multiple point of `𝒜`, tangents counted as lines".
+*(iii) what Halász needs:* `R_2 = Σ N^2 ≤ (\max N)·ΣN`, the non-dihedral `A` have `N ≤ 8` by multiplicity `≤ 3`, and the
+pencil meets the line at infinity once and the centre at most once, so **`R_2 ≤ 8ν^2 + 2ν^2` off (E1), in `⟨0⟩` by Theorem O
+and in `⟨r⟩` by finding 2 — with no real structure at all.** G27.4(a)'s sharper `2ν^2−ν+O(1)` off (E4) is correct
+(re-derived: `P + c\bar P = s` and its conjugate give `P^* = (s−c\bar s)/(1−\lvert c\rvert^2)`; the pencil is real iff
+`\{u_1,u_2\}` is stable under `u ↦ 1/\bar u`, i.e. both on `S^1` or mutually inverse ✓) but is `⟨0⟩`-only and is not what
+§251.6 uses. So §251.6 survives, in both fields, with Markov constant `10ν^2`.
+
+### Item by item
+
+**(1) `stands`.** Chord `\{P : P + xy\bar P = x+y\}` ✓ (both endpoints satisfy it, it is a real line); `α = (\bar P:1:P)` ✓;
+circle lemma ✓ — three distinct `y ∈ S^1` with `σ(y) ∈ S^1` force `σ(S^1) = S^1`, a Möbius map agreeing with its conjugate
+on three points is real, and a real involution of a conic is Frégier at a real `P ∉ S^1`; `P = 0 ↔ y ↦ −y`, `a_1 = 0 ↔ y ↦ c/y` ✓.
+*"Never linked":* confirmed by `grep` — past §4 of the note, "Theorem O / orthocentre / altitude" never occurs near "(Inv)";
+§236, §241, §251, G18, G26 do not cite §0–§3. **Worse than a missed link:** the note's own hyperbolic paragraph (`:872`) already
+states *"a hyperbolic half-turn or reflection maps at most six of its ideal vertices to ideal vertices, unless it is one of the
+polygon's own symmetries"* — that **is** (Inv′), in the committed text, under the same title. G27.2 ✓ (`\bar D = −D/Π`: the
+mirror swaps columns `1, 3` and scales row `i` by `(x_iy_i)^{-1}`; `D/\sqrtΠ` imaginary ✓).
+**(2) `stands`.** Finding 1. *Precision for the coordinator's summary:* "generically pair-free" is true of the **altitude**
+family only (`128` of `256` at `N = 16`, `2816` of `3584` at `N = 32`); the **mirror** family contains a diameter by definition
+and is never pair-free — G27.5 says this, G27.3's boxed `[X]` should. The incentre form `x_i = a_i^2`, `y_i = −a_ja_l` ✓
+(re-derived: `−e_3^2V + e_3^2V = 0`) — and it lands in the two-polygon setting *automatically*, `x_i` a square.
+**(3) `stands-with-fix`.** Finding 2. *Survives in §241.1:* the floor chain to `μ(α) ≥ q^{2\lvert J\rvert/φ(N)}`; "one conductor
+down the floor is squared"; the transfer itself (masses against the floor). *Dies:* every sentence saying (Inv) **holds** or
+**closes**. *"First proved instance of (K)"* survives **only** restated as "the three-incidence locus set over `𝔽_r` is the
+reduction of the characteristic-`0` one — reduction adds no loci"; that is a good-reduction statement and is what the gate proves.
+**(4) `stands-with-fix`.** Finding 3. Add `τ` to the theorem's excess (`< 64` still ✓: `8·6 + 4`). `N ≤ 6` `[C]`: supported,
+`2k+t ≤ 6` at every point in my runs; `(2,1)` points exist (`16, 96, 448`), `(3,1)` none.
+**(5) `stands-with-fix`.** `λ(−y) = 1/λ(y)` at `u_2 = −u_1` ✓ by direct computation — **O026 §171's "`−1/λ`" is a slip**, in
+its header and its closing paragraph. `N_{22} = 6ν^2 − 12ν` ✓ exact at `ν = 32` (`5760`, both primes) and at `ν = 128`,
+`p = 1179649` (**`96768`, §171's entry**); `8 − 16/ν = 7.875` ✓. (E3) alone `4 − 4/ν` ✓ exact at `ν = 32`. **Fix:** "(E2) alone
+`3/2 − 3/(2ν)`" is **not** exact — at `(g, g^3)`, `ν = 32`, `N_{22} = 2978 = 3ν^2−3ν+2` at both primes, a characteristic-`0`
+double point on a real pencil (this point is (E4)); invisible at three decimals. Tag the column "up to `O(ν^{-2})`". *(At
+`ν = 128`, `p = 65537` every row is inflated — `ν^4/p ≈ 4·10^3` birthday collisions — a reminder that the `⟨r⟩` statement
+is about one large prime.)*
+**(6) `stands`, and the damage is differently shaped from G's guess.** **§228, §229, §230 are not in the committed note** — no
+such headings in `notes/`, none in `git log -S`; this lane's verdicts on the §228/§229 drafts were "do not commit" (R6, R7).
+Yet §227 cites §229.4, §236 cites §228.5, §229.1–3, §230.1, §230.3, and §241.1 cites "the sheet-parity split of §230".
+**Dangling references in committed text, one of them carrying §241.1's conductor descent.** What breaks, read from what does
+exist: §236 step 7's *"Discharging it gives `\#\mathrm{Bad} ≤ K_LC_1 + E_F ≤ B`"* — the residue **is** discharged, by Theorem O,
+and the answer is a `Θ(n'^3)` locus set, so the inference fails as written. G18.6's union bound becomes
+`Θ(n'^3)\binom{n'−2}{s−2} ≈ Θ(n's^2)\binom{n'}{s}`, **above the trivial count `\binom{n'}{s}`** — vacuous, not merely too weak.
+*But O026 §170(c)'s own accounting gives a rich non-dihedral `S''` the same coefficient `2/69` as a non-rich one* (the cap is
+`Q_{S''}`'s two polygon roots, not the incidence count), so **multiplicity `3` does not enter term (C) at all; the open
+quantity is purely `\#\{S'' : α(S'') ∈ 𝓜_3\}` with `\lvert𝓜_3\rvert = Θ(n'^3)`** instead of `2^{45}` candidates — a large
+improvement on §170's own count, and still unbounded. G27.6(i) is right that it is open.
+
+### The `[X]` markers the committed text needs, sentence by sentence
+
+- **§241** title *"(Inv) closes over `𝔽_r` — the first proved instance of (K)"*; item 1 heading *"and (Inv) closes"*; the boxed
+  *"(Inv) … holds over `𝔽_r` as over `ℚ`: the first proved instance of (K)"*; *"what closes is (Inv), **not (K)**"*; net
+  movement *"gained its first closed instance"*. → *(Transfer)* as in (3) above; (Inv′) `[P]` `⟨0⟩`, `[P]`-given-the-gate `⟨r⟩`.
+- **§251** title (*"**is (Inv)**"*, *"already closed at one prime"*, *"exemption set is computed exactly"*); item 1 **both** `⟺`
+  (→ `k_A + t_A ≤ 1`; → "double point of `𝒜` on the pencil"); item 3 *"leaves exactly three cases"* (they are the cases with
+  `N(A) = ν`, not the failure locus of exactness); item 4 *"the sign in `λ(−y) = −1/λ(y)`"* and *"an account, not a
+  prediction"* (→ derived, `8 − 16/ν`); item 5 *"**Over `𝔽_r` this is settled**"* and *"Over `ℚ` it is reduced"* (→ decided:
+  Theorem O); item 6 *"`2ν^2`"* (→ `10ν^2`) and *"given item 5"* (→ "given (Inv′)", which in `⟨0⟩` is unconditional); item 7
+  *"closed over `𝔽_r`, and reduced over `ℚ` to a twelve-term matching whose residue is the 165 pairings"*; item 8 *"Proved:
+  the identification (item 1) … the exemption computation"* and *"(Inv) over `ℚ`"* in the open list.
+- **§236 step 7**: *"which is (Inv) (§230.3, Lane A)"* (it is G18, Lane G, and false); *"Discharging it gives …"*; *"one is a
+  finite computation with `165` cases left"*. **§227, §236, §241**: every citation of §228–§230.
+- **`HANDOFF_20260920_DECONV.md`**: §2's first bullet (*"closed over `𝔽_r` (§241) … closes at `d = 2` over `𝔽_r`"*), §5 item 1
+  (*"(Inv) over `ℚ` … single highest-value open item"*), §5 item 5 (*"(E3)'s constant computed from the sign"* — done; no sign).
+- **O026 §171**: *"`λ(−s) = −1/λ(s)`"*, twice. **G18.5** (Inv); **G18.6** `K_{\rm inv} = O(1)`; **G18.7** *"instance not found"*;
+  **G26.1** the `⟺` and the `N = 2` gloss, **G26.3–5**. **This file, R12 finding 7** — marked above.
+
+`VERDICT (G27): commit with the fixes` — add `τ` and the exact `R_2 = 2ν^2 − a_1 + Σm(m−2)a_m` (finding 3); replace "for
+Lane C" by the three-line argument, conditional on the gate's coverage (finding 2); say "altitude family" where "generically
+pair-free" is claimed; tag the (E2) column approximate; cite the note's `:872`. **Then the `[X]` list above, in the same
+commit** — a retraction that lands in the lane file and not in §241/§251 leaves the handoff asserting a false theorem.
+**Open after this round: term (C) with a `Θ(n'^3)` locus set; G19's descent, ungated; (Loc), (Deconv″), (Comb-q), the shifted
+window, (Rank-core), (D′₂-dom′), (K), (★′). The prize is not proved.**
+
+---
+
+## R15. Gate on the §252 draft (from G27 + addendum, R14, I19, C22 addendum)
+
+*Round 14b. **Opened myself:** the draft whole (`scratchpad/sec252_draft.md`); the G27 addendum items 0, (a), (1), (b); the
+C22 addendum's two transfer lines; the note's lines 1934 and 2577; `grep` counts for §228/§229/§230/§232. **Not opened
+(unverified):** I19 (so Poonen–Rubinstein's `a_3(n)` formula and the "maximum `3` for `6 ∤ n`" are `[S]` on Lane I's word;
+I checked only the algebra), NS1001 §20(e), the rest of the two addenda, G19–G22. **The prize is not proved.***
+
+**1. `BLOCKING` (small) — (Inv′) and (Mult-2) omit the vertex exclusion.** As printed, *"through a point of the plane that
+is neither the centre nor a dihedral point at infinity pass at most three chords"* is false at a vertex point `(1:x:x^2)`,
+through which `ν−1` chords pass. Theorem O excludes vertices; R14 finding 2's `⟨r⟩` argument is for a **non-vertex** point
+(the draft's proof says so; its statement does not). Add *"nor a vertex"* to both displays. Item 5 is unaffected: off (E1)
+every `σ_A` is a genuine involution and its record point is never a vertex point. *Also in item 3:* `⟨0⟩` is "Theorem O, §0,
+proof §2", not "§3"; and Theorem O is about **real** `P` — add the one line that a non-real point of `ℙ^2(ℂ)` lies on at most
+one real line, hence on at most one chord, so (Inv′) `⟨0⟩` holds at every point of the record plane.
+
+**2. `BLOCKING` (small) — item 4 is tagged `[P]` `⟨r⟩` with no conditional, and it is the source of item 3's.** *"One
+conductor down"* **is** the ungated sheet-parity descent. Item 3 carries the condition; item 4, which item 3 cites for the
+transfer, does not; nor does the boxed (Transfer). Tag item 4 `[P]`-given-the-descent, and say in the box *"given G19's
+descent (ungated)"*. With that, check (5) passes everywhere else: item 3 ✓, item 5 ✓ (*"conditional in `⟨r⟩` on the ungated
+descent"*), item 9 ✓, closing line ✓. *`FIX`, parametric discipline:* `72`, `15.80`, `144`, `2^{45}` are instantiation
+numbers inside statements — mark them *(instantiation)* as §241.1 does.
+
+**3. `FIX` — item 9's constant is wrong.** (Mult-2) gives `N(A) ≤ 6`, so `R_2 ≤ 6ν^2 + 2ν^2 = 8ν^2 = 4D_2(1+o(1))` off (E1);
+`3D_2` holds only off (E1), (E2) **and** (E3). (G27's own title says `8ν^2`.)
+
+**4. `FIX` — item 1's box contradicts item 5(i).** *"three incidences `=` three chords concurrent at `P`"* is exactly the
+identification item 5(i) retracts: incidences are ordered, and whenever `x, y` both lie in `Ω` the pairs `(x,y)`, `(y,x)` are
+two incidences on one line — in G18's two-polygon setting too. Write *"three incidences **on three distinct lines**"*. The
+circle lemma's hypothesis (check 3): **sufficient, and redundant** — `σ` is a function, so three incidences always have
+three distinct sources; "three incidences" alone gives three points of `S^1` mapped into `S^1`. Keep it or drop it.
+
+**5. Check (1) — yes, that is my argument, and "two dihedral values" is right.** `N(A) = 2k_A + t_A`, `t_A ≤ 2` because an
+involution has two fixed points, `k_A ≤ 3` by (Inv′): `[P]`, no tangent bound used ✓. A non-real `σ_A` has `N ≤ 2` by the
+circle lemma in `⟨0⟩`; in `⟨r⟩` finding 2 covers every non-vertex point. The pencil is the line `(c, −s, 1)`; it is never
+the line at infinity `(0,1,0)`, so it meets it once, at `(1:0:−c)`, which is `y ↦ c/y`, dihedral iff `c ∈ Ω` (E2); and it
+contains the centre `(0:1:0)` iff `s = 0` (E3). **At most two dihedral `A`, exactly as written** ✓.
+
+**6. Check (2) — not strengthened** ✓, given finding 1's vertex clause. The tangent sentence and the parenthesis on `N ≤ 8`
+are accurate. *One addition the G27 addendum supplies and the draft should carry:* the **tangent stratum is non-empty** —
+the dihedral pencil `y ↦ c/y` with fixed points `±u` on the polygon (`xy = u^2`, which is Lane A's `4`-set `\{u,−u,x,y\}`) —
+so "tangents" in (Mult-2) is not a formality.
+
+**7. Check (4) — §232 is absent too** (`grep '^## 232'`: `0`; the note runs §231, §233), and its citations are equally
+dangling. Token counts: §228 `3`, §229 `9`, §230 `10`, §232 `9` — `31`, "some thirty" ✓. **Two fixes.** (a) The citing
+sections are **not only** §227, §236, §241, §251: the `20` citing lines also fall in §225, §231, §233, §234, §238, §242, §246
+and §250 (line-to-section map checked) — write "a dozen sections from §225 to §251". (b) *"Their drafts received 'do not commit' (R6, R7)"* is true of
+**§228 and §229 only**; this lane never saw a draft of §230 or §232. Say so — it is attribution to me that I did not make.
+*"Their content lives only in lane entries (G19–G22) and scratch drafts"*: unverified by me; tag it.
+
+**8. Check (6), attribution — three points.** (i) the `14` orbits / order `96` is G27.5's, correctly marked unreviewed ✓;
+(ii) *"(C-res) is a merge-count condition … nothing more"* is the C22 addendum's sentence ✓, and *"the cap `3` is not needed
+by the transfer"* is R14's observation, not Lane C's — attribute or leave unattributed; (iii) line 2577 is tagged **`[M]`**
+in the note (measured, `n ≤ 32`) — the draft quotes it next to `[P]` text without the tag; add it. *"Frégier had zero
+occurrences"*: true of the note; write "before this round". Item 2's conventions are mixed: the census `16, 544, 6720` and
+"`128` of `256`" are for chords of **one** polygon `μ_N`, while "pair-free with an `Ω`-endpoint on every chord" is the
+two-polygon reading with `n_2 = 16`, `Ω = μ_8`; the draft labels all of it `n'`. One clause fixes it.
+
+**9. `NOTE` — verified as transcribed:** item 2's witnesses, determinants, products and counts ✓ (mine); the identity
+`a_3 = \tfrac14\mathrm{Alt} + \tfrac12\mathrm{Mir}` ✓ algebraically (`n(n−4)[(n−8)/24 + (n−4)/16] = n(n−4)(5n−28)/48`;
+`8, 208, 2464` ✓); item 5(ii)–(iii) and `τ` ✓; item 6 ✓ including the `+2`; item 7 ✓. Item 9's rigidity/multiplicity
+paragraph overstates nothing.
+
+**10. The pointer question.** *G18 / G26:* **not required** — they are lane-owned files, G27 in the same file already carries
+the `[X]`, and the orchestrator does not write there; ask Lane G to add one line under each heading next round. *O026 §171:*
+**not required for this commit**, since the slip changes no number and the section is `[D]` data; **recommended**, because
+O026 is a separate committed note with no path to §252 — one line under the heading, same form as (a). (a), (b), (c) as
+proposed are right and sufficient.
+
+`VERDICT (§252): commit with the fixes` — the vertex clause in (Inv′) and (Mult-2) (finding 1); the conditional on item 4
+and its box (finding 2); `4D_2` (finding 3); "three distinct lines" (finding 4); the two corrections to item 8 (finding 7);
+the `[M]` tag, the convention clause and the tangent stratum (findings 6, 8). None needs a second pass. **Open: (Mult-2)'s
+tangent case, G19's descent (ungated), term (C) with a `Θ(n'^3)` locus set, the re-gating of §228–§230 and §232, (Loc) at
+`d ≥ 3`, (Deconv″), (Comb-q), the shifted window, (Rank-core), (D′₂-dom′), (K), (★′). The prize is not proved.**

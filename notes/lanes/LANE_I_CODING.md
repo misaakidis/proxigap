@@ -114,6 +114,12 @@ any file, the taking-over agent writes only to this file and never commits. **Th
   condition); localisation belongs only to the counting branch — *redirect A and G*. **(c)** The gate/Halász partition
   holds (minimum-distance certificate vs weight-distribution bound) and the **third object is the exact-identity layer**,
   here the shell-graded inversion — the only one of the three in which the tower is visible.
+- **Round 14 — fold = logistic/Chebyshev, circle codes, tilings, twindragon, Games–Chan (I18).** All five readings are
+  already banked or are banked negatives; **no tool transfers**. Circle-code proximity results are the domain-agnostic RS
+  results up to Johnson (circle codes are a customer of a `μ_{2^m}` theorem, not a supplier). Citation fixes:
+  Coven–Meyerowitz **Lemma 1.3** (not T1/T2); **Fan–Fan–Shi 2016** for tile `⟺` spectral in `ℤ/p^n` (not Łaba);
+  Krasner–Ranulac is digit factorisations, not the Hajós property; twindragon base is `−1+i`. Open: de Bruijn 1953 vs 1955;
+  `lit_sweep20` :331 is stale against `L.hlp24_circle_starks`.
 - **Nothing in this lane proves (Q).** Its value is language, tools and referees.
 - **Every attribution to the literature is from memory and unverified** (list in I6). A literature pass needs network access
   and the user's go-ahead; until then cite nothing as fact.
@@ -1086,3 +1092,183 @@ questions stay `⟨0⟩`, short by their measured margins, and no bounded-length
 thing available.
 
 **The prize is not proved.**
+
+## I18. The fold as logistic/Chebyshev map, circle codes, tilings, twindragon, Games–Chan: attribution, and what transfers (round 14)
+
+*Literature and corpus check of the orchestrator's readings (a)–(e). **The prize is not proved**, and nothing here moves an
+open statement. Literature tags: `[S]` = source opened this round (URL in the round report) or as marked; "memory" = not
+opened. Nothing literature-tagged is load-bearing. Header contract per item.*
+
+**I18.0 The seven grep hits are false positives `[S]` (corpus).** In `targetE_stepanov_average_orbit.md`,
+`anchored_ladder_field_design.md`, `spectral_lemma_two_constraint.md`, `variance_of_excess.md`, `uline_energy_attempt.md`,
+`smooth_prize_composition.md` every "Chebyshev" is the **inequality** (moment `→` tail), used to show that moment
+interpolation is too weak (`variance_of_excess.md:250`, `smooth_prize_composition.md:103` are the negative verdicts);
+"Ulam" in `descent_certificate_roadmap.md:116` is a Lean tool name. **None bears on (a)–(e).**
+
+**I18.1 (a) The conjugacy — correct, classical, and already banked except for one join `[S]` `⟨0⟩`/`⟨any⟩` for the algebra.**
+*fold: → `PRIZE_PROOF_ROUND170` :12,:46–50 (`T_2` on the involution quotient, `μ_{2n} →` Chebyshev–Lobatto nodes, domain
+`= f^{-k}(1)`); `PRIZE_PROOF_ROUND348` :17,:20 (Lyapunov `\log 2`, Brolin–Lyubich); orthocentre note :676 (`u ↦ u^2−2`), :882
+(§29's tree `=` preimage tree); arcsine: `ORCH_the_equilibrium_alphabet.md` :37–52, `CHAIN.md` B173. place: none.*
+The statement is right: `x = \sin^2(θ/2)`, `c = 1−2x = \cos θ`, `z ↦ z^2` becomes `x ↦ 4x(1−x)` and `c ↦ T_2(c)`; `z ↦ −z` is
+`x ↦ 1−x`; invariant law arcsine, exponent `\ln 2` (standard; from memory). Attribution Ulam–von Neumann, *Bull. AMS* 53 (1947)
+1120 (abstract) — confirmed **only through secondary citations**, original not opened. Two remarks the reading omits:
+ *(i)* the corpus filed the *logistic* form as **spent and negative** (`PRIZE_PROOF_ROUND82` :18, `BRAINSTORM_THE_BAND…` :134):
+ the conjugacy carries ergodic (almost-every-orbit) information, and `μ_{2^m}` is a **measure-zero, postcritically finite**
+ backward orbit — arcsine/Lyapunov describe where the tree equidistributes, not relations inside it.
+ *(ii)* `[P]` `⟨any⟩` on the quotient the tree is **not regular**: `z = ±1` are the ramification points of `z ↦ (z+1/z)/2`,
+ so `μ_{2^m}` maps to `2^{m−1}+1` nodes, the two ends having one sheet. *This is exactly why Circle STARKs work on
+ twin-cosets that avoid the fixed points of the mirror.* The only unbanked item is the **join** of B173/ORCH (arcsine) to
+ R170/R348 — bookkeeping, not mathematics.
+
+**I18.2 (b) Circle codes: the claim is verified, and everything there is inherited from RS `[S]` `⟨r⟩`.**
+*fold: → corpus `L.hlp24_circle_starks` (2026-08-26), `lit_sweep20` :264–285; also `circle_domain_frobenius.md`,
+`judge_twin_coset_rigidity.md`, `circle_covered_strip_transfer.md` (not re-read). place: none.*
+Haböck–Levit–Papini, ePrint 2024/278 (PDF opened): eq. (1) `π(x,y) = (2x^2−1, 2xy)`, eq. (2) `J(x,y) = (x,−y)`; §4 "the
+squaring endomorphism … is the 2-to-1 map `x ↦ 2x^2−1`". So **after the first `J`-projection the circle-FFT fold *is* `T_2`**;
+the paper never says "Chebyshev". **It proves no proximity gap of its own**: Remark 7 (circle code `=` AG code of genus `0`
+`=` GRS), Theorem 1 (distance-preserving isomorphism to `RS_{N+1}[F,S]`, `S ⊂ 𝔽_p` the stereographic image), Corollary 1
+(Guruswami–Sudan carried over), §6 ("soundness analysis … in large parts verbatim" from BCIKS20, `θ < 1−\sqrtρ`), Appendix A/B.
+> **Plainly: there is no proximity-gap, correlated-agreement or list-decoding result for circle or Chebyshev-folded
+> domains that is not the domain-agnostic RS result up to Johnson.** None found in BCHKS 2025/2055, Crites–Stewart
+> 2025/2046, Gao et al. 2025/870, ECFFT II (memory); no "Chebyshev/Dickson FRI" gap paper found (search-level negative, perishable).
+**Nothing pulls back to `μ_{2^m}`**, for a structural reason `[D]`: a domain-agnostic theorem cannot see smoothness, and the
+prize lives exactly where the domain matters. The arrow points the other way: via `z = x+iy` (Haböck–Lubarov–Nabaglo 2023/824,
+`p ≡ 3 \bmod 4`) the circle domain **is** `μ_{2^m} ⊂ 𝔽_{p^2}` (norm-one torus) and the Chebyshev-domain code is the
+mirror-invariant part of the Laurent-window RS code — so a theorem on `μ_{2^m}` over `𝔽_{r^2}` would *export* to circle
+codes; they are a customer, not a supplier. (The Laurent-window form is our derivation; neither paper states it.)
+**Corpus discrepancy to fix:** `lit_sweep20` :331 says CA reaches circle codes "via the BCIKS transfer"; the later corpus
+entry corrects this — *no transfer is performed; the theorems assume nothing on the domain*. This round's reading of App. A/B
+agrees with the correction. `lit_sweep20` should carry an `[X]` pointer.
+
+**I18.3 (c) Tilings: exact statement and citations `[P as cited]` `⟨0⟩`.**
+*fold: → `L.coven_meyerowitz_tiling` (2026-09-08, primary read); NS1003 :2068 (d) — the standing verdict; NS1002 (TIL);
+`PRIZE_PROOF_ROUND426` :95. place: none.*
+ *(1)* The divisibility criterion is **Coven–Meyerowitz, J. Algebra 212 (1999), Lemma 1.3** (not their T1/T2 theorems):
+ `A ⊕ B = ℤ/n ⟺ A(1)B(1) = n` and `Φ_t ∣ A(x)` or `Φ_t ∣ B(x)` for every `t > 1`, `t ∣ n`. At `n = 2^m`: Theorem B1 (tiles `⟹`
+ T1) gives `|A| = \prod_{s∈S_A}Φ_s(1) = 2^{\#S_A}`, and `|A||B| = 2^m` forces **exactly one** — the orchestrator's statement is
+ Lemma 1.3 + B1 + their Lemma 1.1(4). Prime-power case earlier: **Newman, J. Number Theory 9 (1977) 107–111**.
+ *(2)* "Every factorisation of a cyclic `p`-group has a periodic factor" (hence, recursively, digit tilings with shear) is the
+ **Hajós property** of `ℤ/p^n`: Hajós 1950 (Časopis 74, 157–162), de Bruijn "On the factorization of cyclic groups", Sands
+ 1957 (Acta Math. Hung. 8, 65–86); good cyclic orders listed in Lagarias–Szabó (math/0008132) and Szabó's 2004 book.
+ **Unresolved:** who proved `p^n` first (Rédei 1950 / de Bruijn — memory only), and de Bruijn's year — 1953 (Indag. 15) from
+ memory vs 1955 (Indag. 17, 370–377) as printed in both Coven–Meyerowitz and Lagarias–Szabó. **Cite as the sources print it
+ until MathSciNet is checked.** **Krasner–Ranulac, C. R. 204 (1937) 397–399** is the citation for *digit (mixed-radix)
+ factorisations of `\{0..n−1\}`*, **not** for the Hajós property ("240" in one secondary source is a typo).
+ *(3)* Tile `⟺` spectral in `ℤ/p^n`: **Fan–Fan–Shi, "Compact open spectral sets in `ℚ_p`", JFA 2016, Thm 1.3**:
+ spectral `⟺` tile `⟺` **`p`-homogeneous**. Łaba (J. LMS 2002, Thm 1.5 / Cor 1.6) gives tile `⟹` spectral and only a
+ *conditional* converse — do not cite Łaba for the equivalence.
+ **Transfer:** `[D]` "`p`-homogeneous tree" is the clean published name for "each rung is claimed wholly or not at all", and is
+ worth adopting as vocabulary. It does **not** lift NS1003 (d)'s verdict: that theory is about `0/1` masks that tile; ours are
+ `j`-subset-sum masks of pair-free sections, which do not. Still unstudied in the literature as far as swept.
+
+**I18.4 (d) Twindragon `[S]`, low value.** *fold: → `PRIZE_PROOF_ROUND586` :122 (negative: CNS at `n = 4` only; above `ℤ[i]`
+digit *trees*, not strings). place: none.* Number verified: Gilbert, Canad. Math. Bull. 29 (1986) 495–500, base `−n+i`,
+`\dim = 2\logλ_n/\log(n^2+1)`; `n = 1`: `λ^3 = λ^2+2`, `λ = 1.69562…`, **`\dim = 1.52363`**. Correction: the number system is
+base **`−1+i`** (Khmelnik 1964, Penney 1965; Kátai–Szabó 1975 from memory), **not `1+i`**, which is not canonical (`−1` has
+no expansion). No bearing on any open statement; R586 already closed the door.
+
+**I18.5 (e) Frobenius `=` fold: banked here, and not in the vanishing-sum literature as a tool `[S]`.**
+*fold: → NS1003 §54 `[P]+[T]` (exact squaring identity, Lucas digit count, `p_{2l} = p_l^2`); orthocentre §47 (Frobenius),
+:1072 (Kummer–Legendre); corpus `K.coding.the_descent_lemma_was_trivial`; Games–Chan: `INSPIRE_five_fields_20260813.md` :28–37
+(**Lemma GC**), with `CENSUS_lc_residual`, `PROOFCHAIN_elementary`; plateau: I16.1. place: none.*
+Lam–Leung (J. Algebra 224, 2000; arXiv opened) is multi-prime content — lengths of vanishing sums are `ℕ`-combinations of the
+primes dividing `m`; at prime-power order the structure is the trivial `Φ_{p^m}(x) = Φ_p(x^{p^{m−1}})` (I8's
+Rédei–de Bruijn–Schoenberg), and **no use of the mod-`p` Frobenius as a tool was found there** (not an exhaustive negative).
+The congruence lives in a different literature: **repeated-root cyclic codes** (Castagnoli–Massey–Schoeller–von Seemann, IEEE
+IT 37 (1991) 337–342) and the **Günther–Blahut theorem** (linear complexity `=` weight of the Hasse-derivative GDFT;
+Massey–Serconek, CRYPTO '96) — that is the correct name for `x^{2^n}−1 = (x−1)^{2^n}`. Games–Chan (IEEE IT 29 (1983)
+144–146; pages from memory) is exactly the halving `L=R ? L : (+2^{n−1}, L⊕R)`. Its structure theory — Stamp–Martin 1993,
+Kurosawa et al. 2000 (`k_{\min} = 2^{W_H(2^n−L)}`), Lauder–Paterson 2003 (critical points) — is about **Hamming perturbations
+in `k`**, *not* shifted windows or gaps of vanishing coefficients. **So it says nothing about I16's plateau off the anchor**
+(§249 item 7), and it is `𝔽_2`-only: it sees the mod-`2` shadow of `Λ_T`, which §54 already owns exactly. k-error linear
+complexity is absent from the corpus and, on this reading, rightly so.
+
+**I18.6 Verdict `[D]`.** Of (a)–(e): (a), (c), (e) are banked, (b) is banked with one stale sentence, (d) is a banked negative.
+New this round: three citation corrections (Lemma 1.3 not T1/T2; Fan–Fan–Shi not Łaba; Krasner–Ranulac is digits not Hajós),
+one base correction (`−1+i`), one open bibliographic doubt (de Bruijn 1953/1955), one stale corpus line, and one piece of
+vocabulary (`p`-homogeneous). **No tool transfers.** The common reason: each of these literatures is either domain-agnostic
+(BCIKS on circle codes), ergodic (logistic), about `0/1` tiles (tiling/Fuglede), or `𝔽_2`-only (Games–Chan) — and the open
+inputs ((Inv) over `ℚ`, (WE), the shifted window) are none of those.
+
+## I19. Scout duty on G27 (Theorem O `↔` (Inv)), and Poonen–Rubinstein read at source (round 14b)
+
+*Own reading, no sub-agents. Opened: G27 whole; the note :70–90, :866–867, :1930–1936, :2577, :4108, :4534–4535; NS1001
+§20(e); O026 §170–§171 headers; Poonen–Rubinstein arXiv math/9508209 (PDF, text-extracted: introduction, §2, §4 opening,
+Theorem 4, Lemma 6, §6, the `a_k` formulas). **Not opened (unverified):** the note §2's no-fourth-chord proof beyond :70–77,
+§228–§232, §241, NS1003 §32/§47/§48/§49 beyond their headers, O026 §170's body, the 675 files of the
+`PRIZE_PROOF_ROUND*`/`SESSION_SYNTHESIS_*`/`SYSTEMATIZATION_*` class beyond grep hits. **The prize is not proved.***
+
+**I19.0 Insight `[D]`.**
+ (i) G27's link is **new as a statement and old as ingredients**: the note already says Theorem O *is* an involution
+ statement, in three places, and nobody carried it across to (Inv). The miss was one of vocabulary ("record ratio" vs "chord").
+ (ii) **Poonen–Rubinstein does not prove (Inv′).** Their classification is of *interior* points only, by construction. The
+ exterior half rests on Theorem O alone — so the note's §2 is load-bearing there with no literature behind it.
+ (iii) But their interior count **checks Theorem O's census exactly**: `a_3(n) = ¼·(\text{altitude}) + ½·(\text{mirror})` as
+ polynomials in `n`. That is the best available external audit of the census, and it passes.
+ (iv) The corpus had already used the *same fact* once: NS1001 §20(e) is "chords through `r`", closed by multiplicity `≤ 3`.
+ G27 is the second time the programme needs it; the first time it cited the literature and the second time it forgot.
+
+**I19.1 Novelty inside the corpus — fold test twice `[S]` (corpus).**
+*Through the fold:* → the note §3 :86–89, banked `[P]`: "Through any other point: **the involution `x ↦ x'` has at most three
+polygon pairs**, and when it has three that are not mirror-forced it is `x_i ↦ −e_3/x_i^2` — *square, invert, half-turn*:
+the fold composed with a reflection and the antipode." That **is** (Inv′) over `ℚ`, in the note's own words, with its fold
+form. Also :2577 (§162, `[M]`): "**Theorem O (three chords through a point, the involution with centre `P`) is the involutive
+slice**" of Möbius rigidity (a non-symmetry Möbius map sends `≤ 6` vertices to vertices) — the same name, "Möbius rigidity",
+that O026 §170 carries, with **no cross-reference** either way (grep: no "§170"/"record ratio"/"(Inv)" in §162).
+*At the archimedean place:* → the note :866–867 (chords through interior `P` `=` elliptic pencil, involution `=` half-turn
+about `P`; exterior `P` `=` ultraparallel pencil, reflection in the polar) — the Frégier involution in hyperbolic dress.
+NS1003 §32/§47/§48/§49 (headers only): energies and sine products, nothing on concurrency. "Frégier": zero hits repo-wide
+before G27.
+*The link itself:* lines joining "involution" to "chord/concur/altitude/orthocentre/Theorem O": `0` in lanes A, C, I, R, S,
+NS1001–1005, O026, PRIZE_GRAPH; never-indexed class: 96 of 675 files mention involutions, none joins them to chord
+concurrency (ROUND292/296 have `σ_B`, incidences and a "conic-chord", a different object — headers only, unverified).
+**The note §236 step 7 (:4108) and §251 (:4534–4535) state (Inv) without reference to §0–§3.**
+> **Verdict: G27's claim "nobody had linked Theorem O to (Inv)" stands. The record-plane `=` Euclidean-plane identification
+> is not banked. But attribute the *content* of (Inv′)`⟨0⟩` to the note §3 :88, not to G27** — G27's contribution is the
+> identification (item 1, circle lemma) and the consequence (the `[X]` on "`K_{\rm inv} = O(1)`"), which I did not audit.
+One caution for R `[D]`: O026 §170's record point `(a_0:a_1:a_2)` lives over `𝔽_r`, where there is no real structure; G27's
+circle lemma is `⟨0⟩` only, and `⟨r⟩` needs the transfer, as G27 says. I did not check the transfer.
+
+**I19.2 Poonen–Rubinstein at source `[S]`.** SIAM J. Discrete Math. 11 (1998) 135–156, arXiv math/9508209.
+ (a) *Cited in the corpus?* Yes, often, and correctly since `LITREVIEW_20260908` fixed the attribution. In Theorem O's own
+ sections: :77 ("multiplicity `> 3` needs `6 ∣ n`; **quoted from memory**"), :1934, :4568 ("quoted from memory and not
+ used"). NS1001 §20(e) :657–660 quotes the multiplicity statement `[P as cited]`; NS1002 §21/§24 then removed the dependence.
+ **Not cited in G18, G26, §241, §251 — where it was needed.**
+ (b) *Exact statement* (introduction, verbatim in substance): for `n > 4` the maximum number of diagonals meeting at a point
+ other than the centre is `2` (`n` odd), **`3` (`n` even, `6 ∤ n`)**, `5` (`6 ∣ n`, `30 ∤ n`), `7` (`30 ∣ n`); exceptions
+ `n = 6` (`2`), `n = 12` (`4`). Proved as `a_k(n) ≡ 0` for `k ≥ 8` and the `δ_m` structure of `a_4 … a_7`, each of which
+ carries a factor `δ_6` or `δ_{30}`. The corpus's memory quotations are **correct**. So at `n = 2^m`: multiplicity `≤ 3`.
+ (c) **Interior only — confirmed, and it is structural.** Their criterion is `\sin(u/2)\sin(v/2)\sin(w/2) =
+ \sin(x/2)\sin(y/2)\sin(z/2)` for six points **in cyclic order** with chords `AD, BE, CF` (interleaved endpoints `=`
+ interior crossing), reduced to eq. (2) with `U+…+Z = 1`, and Theorem 4 classifies the **positive** rational solutions —
+ "throw away solutions in which some of these are nonpositive". Lemma 6 and every `a_k` say "interior point". The
+ *underlying* tool — Theorem 3, minimal vanishing sums of weight `≤ 12` — is sign-free and would serve the exterior case,
+ but they do not run it. **So PR covers neither exterior points nor points at infinity; (Inv′) off the disc rests on the
+ note's §2 alone.** At `n = 2^m` this costs nothing in principle: only relations of type `6R_2` (antipodal pairs) exist,
+ which is the note's ingredient (i), and the exterior case is the same matching with other signs — but it is *our* proof,
+ not a citation. Unopened lead: arXiv 2509.25234 ("clique-arrangements", lines through all vertex pairs) may count exterior
+ points — **unverified**.
+ (d) **The count, and the check `[P]` (arithmetic).** At `4 ∣ n`, `6 ∤ n` only `δ_2, δ_4` survive:
+ `a_3(n) = n\big[(5n^2−48n+76)/48 + 3/4\big] = n(5n^2−48n+112)/48 = n(n−4)(5n−28)/48`. Values: **`8, 208, 2464`** at
+ `n = 8, 16, 32`. Theorem O's whole-plane census `n(n−4)(n−8)/6 + n(n−4)^2/8`: **`0+16`, `256+288`, `3584+3136`**.
+ G27's numbers are the census in another normalisation: **`× 48/n`** (labelled solutions of `D = 0` under `B_3`, order `48`,
+ modulo rotation): `256·3 = 768`, `288·3 = 864`; `3584·\tfrac32 = 5376`, `3136·\tfrac32 = 4704`. ✓ all four.
+ Interior vs whole plane: the orthocentre is interior iff the triangle is acute. Acute triangles in the `n`-gon:
+ `n(n−2)(n−4)/24`; acute isosceles: `n(n/4−1)`; so acute scalene `= n(n−4)(n−8)/24` — **exactly a quarter** of the
+ altitude census. Then
+ > **`a_3(n) − n(n−4)(n−8)/24 = n(n−4)^2/16` — exactly half the mirror census; i.e. `a_3 = ¼\,\mathrm{Alt} + ½\,\mathrm{Mir}`
+ > identically in `n`.**
+ `[D]` The half is what one expects (of the two ways to pair `\{p,q,\bar p,\bar q\}` across an axis, one crosses inside and
+ one outside); I have not proved it and offer the identity as a **consistency check, not a derivation**. It is nonetheless
+ an audit of Theorem O's census against an independent, published, computer-verified count, at every `n = 2^m` at once.
+
+**I19.3 Finite-field analogue `[S]`.** Search-level negative: nothing found on three "chords" of `μ_n ⊂ 𝔽_q` being
+concurrent, nor on a Poonen–Rubinstein-type count in positive characteristic. Perishable. The nearest corpus object is the
+transfer itself (G19 + the gate), and I12/I13's Dvornicich–Zannier discussion of vanishing sums mod `𝔭`.
+
+**I19.4 Recommendations `[D]`.** (1) Replace the three "quoted from memory" tags on Poonen–Rubinstein in the note (:77,
+:1934, :4568) by `[S]`, source opened, with the scope caveat **"interior points only"** — :1934's phrase "here including the
+exterior" is accurate and should stay. (2) (Inv′)`⟨0⟩` should cite the note §3 :88 for the statement and G27 item 1 for the
+identification. (3) Whoever re-reads the note §2 for Lane C's `⟨r⟩` question should also confirm that it handles exterior
+`P` and tangents explicitly, since no literature backs that half. (4) Cross-reference §162 :2577 `↔` O026 §170 — the two
+"Möbius rigidity" items are one object at two generalities.

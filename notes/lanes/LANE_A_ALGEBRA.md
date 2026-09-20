@@ -1641,4 +1641,157 @@ cited as one here. Also carried forward: A24.1's equivalence is `q_{\rm ext} = 0
 
 **The prize is not proved.**
 
+---
+
+## A25. The shifted window: the shift **is** a change of chart, the chart is NS1003 §29's displacement calculus, and the aperiodic equality cases are one family — *holes paid by the filter, added points paid by the gap*
+
+*Round 14. Header contract per item. Corpus check first, and it changed the entry: the two objects I was about to derive
+are **banked** — the expansion of `E_T` around a point of the polygon with the Kummer term is **NS1003 §29(a)–(c)** (the
+record calculus), and "fold `=` norm of `X ↦ −X`, the record's square `=` folded record `−2·`quadratic form" is **NS1003
+§120**. and the exact squaring identity with its `2`-adic layers is **NS1003 §54** (the Frobenius tower; pointed out by Lane I).
+None of the three is cited anywhere in §247–§249 or in A22–A24. Hypothesis `n = 2^m ≥ 4` on every `⟨0⟩` item; `π := 1−ζ`,
+`v = v_π`, `v(2) = n/2`. `q = q_{\rm ext}` throughout. A private exact toy (`n ≤ 16`, scratchpad, not banked, no proof
+step) was used to look; every statement below that is `[P]` has its argument written out.*
+
+**A25.1 `[P]` `⟨any⟩`/`⟨0⟩` What a gap on a shifted window forces through the fold. fold: → **NS1003 §54(a)** (the exact squaring identity, banked `[P]`+`[T]`; its bilinear remainder is §54(c)'s `R`), §120, NS1002 §28(a), orthocentre §47;
+place: not found, swept §32/§47.** *Only the window bookkeeping (i) and the two-transports reading are this entry's; the
+identity, the mod-`2`/mod-`4` layers and the Lucas digit count are §54's and are cited, not re-derived. Opened myself:
+§54, §29, §65, NS1002 §27–§28; **not opened (unverified, cited on the coordinator's word):** orthocentre §47, note `:1072`,
+corpus claim `K.coding.the_descent_lemma_was_trivial`, NS1003 §120 beyond its heading.* From `E_T(z)E_T(−z) = E_{T^2}(z^2)`:
+> `e_j(T^2) = e_j(T)^2 + 2Σ_{i<j}(−1)^{i+j}e_i(T)e_{2j−i}(T)` `⟨any⟩`.
+Let `e_j(T) = 0` on `W = [j_0, j_0+e)`. A term survives only if `i < j_0` **and** `2j−i ≥ j_0+e`. Hence
+ (i) **`e_j(T^2) = 0` exactly for `j_0 ≤ j < (j_0+e)/2`** — non-empty **iff `j_0 < e`**. At the anchor this is the descent's
+ `L ↦ ⌊L/2⌋`; **for a genuinely shifted window (`j_0 > e`) the fold transports no exact zero at all.**
+ (ii) `⟨0⟩` *(§54(a)(c) specialised to a window)* For every `j ∈ W`: `e_j(T^2) = 2·R_j`, `R_j = Σ_{i<j_0,\,2j−i≥j_0+e}±e_ie_{2j−i}` — **a congruence gap mod `2` of
+ the same length at the same position**, with an explicit bilinear remainder *(low records)×(records above the window)*.
+ Iterating, `e_j(T^{2^r}) ∈ 2ℤ[ζ]` on `W` for all `r ≥ 1`; at `r = m` this is `\binom kj` even. **This is NS1002 §28(a)'s
+ "every class mod `d ∣ n/2` is hit evenly", read through the fold — not new.** What is worth keeping is the dichotomy:
+> **two transports, not one.** The *descent* (§27) halves position and length, keeps exactness, and needs pairs. The
+> *Frobenius/norm* (§120) keeps position and length, is always available, and loses precision to `mod 2`. **The anchor is
+> exactly the regime `j_0 < e` where the two agree.** Off the anchor only Frobenius is left — so the shifted window is a
+> *precision* problem, not a *degree* problem.
+
+**A25.2 `[P]` `⟨0⟩` The chart lemma — (iii) lifts, to a stated precision, and the failure is a borrow. fold: → NS1003
+§29(a)(c) + Lucas; place: not found.** §29(a) at base point `t` (any rotation gauge): `e_j(T) = Σ_{i≤j}\binom{k−i}{j−i}ζ^{t(j−i)}\tilde e_i`,
+`v(\tilde e_i) ≥ W_i ≥ i`. Write `j = 2^s+j'`, `0 ≤ j' < 2^s`, `k' = k \bmod 2^s`, `k_s =` bit `s` of `k`. For
+**`i ≤ \min(k', j')`** the subtractions `k−i`, `j−i` do not borrow out of the low `s` digits, so by Lucas
+> `\binom{k−i}{j−i} ≡ β_s·\binom{k'−i}{j'−i} \pmod 2`, `β_s := \binom{⌊k/2^s⌋}{⌊j/2^s⌋} \bmod 2` (`= k_s` when `j < 2^{s+1}`).
+Therefore, modulo `2` (all that survives since `2\tilde e_i ≡ 0`):
+> **`e_j(T) ≡ β_s·\big[Σ_{i≤\min(k',j')}\binom{k'−i}{j'−i}ζ^{t(j'−i)}\tilde e_i\big] + Σ_{i>k'}\binom{k−i}{j−i}ζ^{t(j−i)}\tilde e_i \pmod 2`.**
+The bracket is §29(a)'s formula for **the record `e_{j'}` of a `k'`-point configuration in the same chart** — the anchored
+object. The second sum is the **borrow**: for `i > k'` the low digits of `k−i` wrap and bit `s` of `k−i` flips. It has
+valuation `≥ W_{k'+1}`. So:
+> **Answer to the coordinator's QUESTION.** (iii) lifts from parities to records **modulo `π^{W_{k'+1}}`** (at least
+> `π^{k'+1}`), in every gauge `t`, and **not further in general**; the obstruction is a borrow in `k−i`, the same carry
+> out of the top digit that §249 item 7 found killing §65(ii)'s exact-valuation clause. One carry, seen from `e` and from `p`.
+ **When the borrow vanishes `[P]` `⟨0⟩`.** *Invisibility lemma:* for `M ≥ 2` a power of two and any `x`,
+ `(1−xz)^M ≡ 1−x^Mz^M \pmod 2` (the middle binomials are even and `1+x^Mz^M ≡ 1−x^Mz^M`); so for `U = ⊔_cx_cμ_M`,
+ `E_U = ∏_c(1−x_c^Mz^M) ≡ ∏_c(1−x_cz)^M \pmod 2` — **modulo `2` a `μ_M`-periodic set is its coset representatives with
+ multiplicity `M`** (this is the coordinator's (ii), Frobenius, at depth `\log_2M`). In any gauge `t` the displaced
+ generating function is then `≡ ∏_c(1+c_{x_c}^MY^M)`, so the displaced records of `U` of order `a` vanish mod `2` unless
+ `M ∣ a`, and have `v ≥ M` for `a = M`. Thus `\tilde e_i(T) ≡ \tilde e_i(D) \pmod{π^M}`, which is `0` for `i > \lvert D\rvert`.
+ Hence for `T = U ⊎ D`, `\lvert D\rvert = d < M = 2^s`: `k' = d`, the borrow terms are `≡ 0 \pmod{π^M}`, and the
+ lift is in fact **exact**:
+> `E_T = G(z^M)E_D`, **`e_{cM+j'}(T) = g_c·e_{j'}(D)`** (`0 ≤ j' < M`) — *gate × anchored record*. Lucas is its residue:
+> `g_c ≡ \binom{c_U}{c}`, `e_{j'}(D) ≡ \binom d{j'}`. **The record-level gate is `g_c ≠ 0`, of which "bit `s` of `k`" is only
+> the parity shadow** (for `c_U` even the parity condition is vacuous and the structure is still there).
+ So on this stratum the shifted window of `T` **is** an anchored-chart window of the remainder `D`, of one of two kinds:
+ a genuine gap of `E_D` (recurse at a smaller scale — a digit-by-digit recursion on `j_0`), or the **trivial window past
+ `\deg E_D`**, `j' ∈ (d, M)`, whose parity shadow is `\binom d{j'} = 0`. *The second kind is the generic one.*
+
+**A25.3 `[C]` `⟨0⟩` The shifted structure theorem, most plausible exact form.**
+> **(SST).** *Let `E_T` (`q = 0`) have a maximal interior gap `W = [j_0, j_0+e)`. Then either*
+> **(N)** *there is `M = 2^s ≥ e+1` and `T = U ⊎ D` with `U ≠ ∅` `μ_M`-periodic, **`\lvert D\rvert = k \bmod M`**, and `W − cM`
+> (`c = ⌊j_0/M⌋`, `g_c ≠ 0`) is a window of `E_D` in the extended sense of A25.2 — so `e ≤ M−1−\lvert D\rvert` with equality
+> in the generic kind; or*
+> **(A)** *`T` is a **lift of a primitive accident**: `T = π_{M}^{-1}(T_0) ⊎ D`, `\lvert D\rvert < M`, where `T_0` has a single
+> vanishing record not explained by (N); then `e ≤ M−1`.*
+ **(PA1) `[C]`** *primitive accidents have excess exactly `1`.* Smallest instance, `[P]` by (Match)/Lam–Leung on the six
+ pair-products: **a `4`-set with `e_2 = 0` is `\{u,−u,x,y\}` with `xy = u^2`** (if `ab = −cd` then `(a+b)(c+d) = 0`; if
+ `ab = −ac` then `b = −c`; either way a pair, then `e_2 = xy−u^2`). An accident is a (Match) involution on `j`-subsets
+ **not induced by a symmetry of the points** — this lane's A14 object. NS1002 §27(c)'s "exceptions are the sets whose fold
+ has a gap of its own" is stratum (A).
+ *With a filter — the exact gap law `[P]` as a lower bound, `[C]` as an equality off stratum (A):*
+> **`L(T,q) ≥ \max_{M}\max_{C}\,\big[M − 1 − d − (q − h)\big]`**, over scales `M` and non-empty families `C` of `μ_M`-cosets
+> declared "full with holes", `h = Σ_{c∈C}(M−s_c) ≤ q`, `d = k − Σ_{c∈C}s_c`.
+ *Proof of `≥`.* `A = Λ_H·A'`, `\deg A' = q−h` generic: `AΛ_T = G(z^M)·(A'Λ_D)` with `\deg(A'Λ_D) = d+q−h`, so each block
+ has the interior gap `(d+q−h, M)`. ∎ Hence **`e = M−1−d+h−2q`**: *holes are paid by the filter, one for one; added points are
+ paid by the gap; every unit of filter beyond the holes costs **two**.* This **corrects §247 item 6″'s suggested split**
+ (`q ≥ \mathrm{def}_M`, `L ≤ M−1`): the right split is **`q ≥ h` and `L ≤ M−1−d`**; `\mathrm{def}_M = h+d` mixes two
+ currencies. (A `z^M`-level filter `B(z^M)` adds `bM` to both `L` and `q` and leaves `e` alone.)
+ **What would refute (SST):** a `q = 0` gapped set with `e ≥ 2` that is neither (N) nor a lift; or a primitive accident of
+ excess `≥ 2` (refutes (PA1) and with it the bound in (A)). `n = 32` is the first size where either could appear.
+
+**A25.4 `[P]`/`[T]` The aperiodic equality cases of ns1010, classified.** Equality `e + \mathrm{def}_M = M−1` in the law of
+A25.3 holds **iff `q = h`** at the maximising `(M, C)` — *the filter pays exactly for the holes and for nothing else* — and
+`T` is then aperiodic as soon as `h+d > 0`. Symbolically the aperiodic equality locus is
+> **(E1)** `T = (U∖H) ⊎ D`, `U ≠ ∅` `μ_M`-periodic, `q = \lvert H\rvert`, window `= (d, M) + cM`: *the chart prediction of (iii)
+> verbatim* — `k \bmod M` is `d` (or `M−h`), the window is the trivial anchored window of the remainder, gated by `g_c ≠ 0`;
+> **(E2)** *quantifier shadows*: `q > h` at the true scale `M` (so `e = M−1−\mathrm{def}_M−2(q−h)`, strict there), reported
+> as equality at a **smaller** `M'` only because `e + \mathrm{def}_{M'}(T) = M'−1` happens to hold. Not structure; an
+> artefact of the existential quantifier that §247 item 6″'s `[X]` already warned about.
+ `[T]` private, `n = 8`: the `154` are `124` of type (E1) and `30` of type (E2) (all `μ_8∖H` with `q−h ∈ \{1,2\}`). The law
+ of A25.3 reproduces the harness's `L(T,q)` on `600/635` pairs at `n = 8` and `24353/24720` at `n = 16`, `t ≤ 6`; **every**
+ excess over the formula is exactly `1` and sits on stratum (A) or on a `z^M`-level filter; the deficits are the
+ `\deg A = q` *exactly* convention (a periodic `Λ` is spoiled by a forced top coefficient). At `q = 0`, `n = 16`, all `40`
+ exceptions with `e ≥ 2` to §27(c)'s deletion form are lifts of `\{u,−u,x,y\}` (`e = 3`) or lifts plus one point (`e = 2`).
+ *Non-falsification at toy size; weak evidence; the `[P]` content is the `≥` and the 4-set lemma.*
+
+**A25.5 `[D]` Task 3: organise by `π`-adic valuation, not by degree — and the machine is NS1003 §29, not a new Newton.**
+(a) Ordinary Newton is triangular *from the bottom in degree*, and off the anchor its remainder is the low records
+`e_i`, `i < j_0`, which are algebraic integers with **no smallness**. In the displacement chart the same low terms are
+`\binom{k−i}{j−i}\tilde e_i` with `v ≥ \tfrac n2v_2\binom{k−i}{j−i} + W_i` — §29(c)'s `μ_i` — **small twice over: by the
+carry count (Kummer) and by the `2`-adic distance profile.** A gap on `W` says `\min_iμ_i` is attained an even number of
+times for each `j ∈ W` (residue field `𝔽_2`), in all `n` gauges: a finite parity calculus, of which §28(b) is rung `0`
+and A25.2 is "rung `≤ k'`". (b) The law's variables are precision data: `W_i` is computed from the coset counts of `T` at
+every scale, which is exactly what `\mathrm{def}_M`, `h`, `d` are computed from; degree sees none of it. (c) A25.1: off the
+anchor the fold keeps position and loses *precision* — the natural induction variable is the precision. **Disagreement
+with §249 item 7's route:** "how much of `p_{j_0}, …` survives" feeds §65, which is Galois on **power sums**; the shifted
+information is not in the power sums at all (A25.2: it is in `g_c` and `E_D`, a *factorisation*). I would drop the `e → p`
+transport off the anchor and prove (SST) by §29(c) + induction on `s`, with (PA1) as the named residue.
+
+**A25.6 Fence.** A25.1(ii), A25.2 are `⟨0⟩` (ramified prime; gone at a split prime, §240.2); the identity in A25.1 and the
+`≥` of A25.3 are `⟨any⟩`. (SST), (PA1) and the equality in A25.3 are `[C]`. The toy is `n ≤ 16` and proves nothing.
+Nothing here touches (Comb-q), so the law still says nothing about certificates. **(Loc), (Deconv″), (Comb-q), (SST), (Rank-core), (K), (★′) are open. The prize is not proved.**
+
+### A25 addendum (insight round) — the accidents are the **reflections**: (N) is the cyclic half of the dihedral group, (A) the other half
+
+*Opened myself: nothing new; Lane G's G27, Lane C's C22 and Theorem O are taken from the coordinator's summary —
+**unverified**. One two-minute private check (`n = 16`, exact), marked `[T]`.*
+
+**1. `[P]` `⟨any⟩` The reflection lemma. fold: not found, swept A14/A20, NS1002 §27–28, NS1003 §29/§54; place: → G27 (Fregier, `P` at
+infinity) on the coordinator's word.** Let `σ_c : x ↦ c/x`, `c = u^2`, fixed points `±u`. If `σ_c(T) = T` and `±u ∈ T`
+(`k = 2r+2`) then `E_T = (1−cz^2)·Q`, `Q = ∏_{\rm pairs}(1 − s_iz + cz^2)` is `c`-palindromic, so `E_T` is
+**`c`-anti-palindromic: `e_{k−j} = −c^{k/2−j}e_j`, hence `e_{k/2}(T) = 0`.** The (Match) involution on `k/2`-subsets is
+**`S ↦ σ_c(T∖S)`** (`\prod σ_c(T∖S) = c^{k/2}\prod S/e_k = −\prod S`). With only one or no fixed point in `T` the sign is `+`
+and nothing vanishes. *A25.3's 4-set `\{u,−u,x,y\}`, `xy = u^2`, is `r = 1`; it is G's mirror family, and the family is
+`r`-parametric: a diameter plus **any number** of chords perpendicular to it.*
+ `[X]` **A25.3's sentence "an accident is a (Match) involution not induced by a symmetry of the points" is wrong.** It *is*
+ induced by a point symmetry — a **reflection** composed with complementation. Corrected reading: **stratum (N) is the
+ rotations (`μ_M ⊂` dihedral group), stratum (A) is the reflections; rotations kill whole residue classes of `j`, a reflection
+ kills exactly the middle record.** That is a symbolic reason for (PA1) on this family (anti-palindromy constrains only
+ `j = k/2`), not a proof that no other accident exists.
+ `[T]` private: at `n = 16`, `q = 0`, every excess-1 exception with `j_0 = k/2` at `k = 4, 6, 8, 12` (`12, 36, 128, 72`
+ sets) is of this form; at `k = 10` `140` are and **`80` are not — unresolved**; the exceptions at `j_0 ≠ k/2`
+ (`k = 8, 9, 10`) I take to be lifts plus points (A25.3(A)), **not checked individually**.
+
+**2. Answers.** **(a)** `[P]` at `k = 4`: yes, every `e_2`-accident is the mirror family and nothing else (A25.3's proof).
+**Altitude configurations do not appear as such**: `[T]` of the `352` altitude `6`-sets at `n = 16`, `256` have **no**
+vanishing record and `96` have `e_3 = 0` — `[C]` those `96` being the ones that are also reflection-symmetric. A
+non-dihedral Fregier involution `σ_P` does not act on the coefficients of `E_T` (it is not `z ↦ c/z`), so stability under it
+forces no record to vanish. **(b)** `[D]` **No — the two conjectures are not one.** In the accident family the chord
+multiplicity through `P = ∞` is `r`, **unbounded, and the excess stays `1`**; (Inv′) bounds multiplicity at *non-dihedral*
+`P`, which by (a) produce no accident at all. So a fourth concurrent chord is not an excess-2 accident, and
+Poonen–Rubinstein-type bounds would not prove (PA1). What (PA1) needs instead: *a set cannot be anti-palindromic for two
+different `c`* without being rotation-periodic — two reflections compose to a rotation `x ↦ (c'/c)x`, which lands in
+stratum (N). `[C]` **(PA1′): excess `≥ 2` forces a rotation.** That is the dihedral form of (SST) and is where R should
+aim at `n = 32`. **(c)** For `e_j = 0`, `j ≥ 3`, the involution is the same one, `S ↦ σ_c(T∖S)`, and it exists **only at
+`j = k/2`**; nothing replaces it off the middle, where I know no primitive accident (the `k = 10` residue is the test).
+
+**3. `[D]` On the synthesis.** (1) agreed for this lane: (SST) is a census of *which symmetries*, a count. (2) half agreed:
+the common object is the **dihedral group of the conic**, but the lanes sit on different halves — A's residues are the
+*dihedral* points (`P = ` centre: rotations; `P = ∞`: reflections), G's (Inv′) is the *non-dihedral* points. Theorem O's
+list is then the accident list for **incidence**, not for **records**; records only see the dihedral part. `⟨0⟩` for the
+census, `⟨any⟩` for the lemma. **(SST), (PA1), (PA1′) are `[C]`; the prize is not proved.**
+
 <!-- END -->

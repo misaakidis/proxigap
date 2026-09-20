@@ -118,6 +118,18 @@ below are hand evaluations of closed forms and are shown. Tags `[P] [T] [M] [C] 
   never beyond**: at `k = w+1` a line with `c = \ker(\text{Vandermonde})` manufactures the relation. **So the missing
   input is a node-count (degree) hypothesis, not a weight or height one — and the lane already owns three (spread,
   `μ+k ≤ p`, E_k).**
+- **(WE) made precise and tested (C22, round 14)** `[P]`/`[X]`/`[C]`: literal (WE) is **false** for a hostile line at one
+  `γ` (a word is free on all `n` nodes; `⌊n/(w+1)⌋` disjoint manufactured relations) **and that is harmless** — what
+  Halász consumes is a **count**, (WE-count): non-diagonal relation tuples `≤ C_w n^w`. Proved `⟨any⟩`: a relation on `Y`
+  is membership of the twisted pencil `D_η(u+γd)\rvert_Y` in the short code `RS_{k−w}(Y)`, so it holds at `0`, `1` or all
+  `γ` (**all** `⟺` carrier`×`envelope on `Y`); by Prony the last `⌊w/2⌋` nodes are determined whatever the weights, so
+  relations on `k ≤ ⌊3w/2⌋` nodes never hurt and `R^{(c)}_w ≤ \text{diag} + C_wn^{⌈3w/2⌉}`; the dangerous range is
+  `3w/2 < k ≤ 2w`. Proved `⟨0⟩`: weights in a field linearly disjoint from `ℚ(ζ_n)` (incl. monomial carriers, any
+  window shift) carry only coset pairs of `μ_{2^{⌊\log_2w⌋}}`; **overlapping relations eliminate the line weights** and
+  leave cross-ratios of nodes, which *do* have a `(1−ζ)`-adic valuation — rational `⟹ ∈ \{−1,2,½\}`, so for `w ≥ 3` no
+  two threshold relations share `w` nodes. **None of §205.3, §212.4, E_k implies (WE): all three are the absorption
+  side (lower bounds on node count); E_k is the overlap-rigidity template in block form.** The 'two places' reading is
+  banked (NS1003 §99(c),(e), §47; O026 §100(b); ROUND348/170) and needs the **third** place — the odd part `m` is (E4)/(K).
 
 ---
 
@@ -1678,3 +1690,227 @@ at all; it is a node-count bound, and the lane already owns three of them.**
 > relation may use.** That is the single missing input, stated correctly at last.
 
 **The prize is not proved.**
+
+---
+
+## C22. (WE) made precise: literal (WE) is **false and harmless**; the needed input is a **count**; the pencil gives `0 / 1 / all γ`, Prony makes every relation on `≤ 3w/2` nodes free, overlaps **eliminate the line weights** — and none of §205.3, §212.4, `E_k` implies it (all three are the absorption side). The 'two places of `1−ζ`' reading is **banked, and needs the third place** `[P]` / `[X]` / `[C]` / `[S]` / `[D]`
+
+*Round 14. Symbolic; nothing computed or enumerated. Parametric in `(n = 2^m, w, k, \lvert F\rvert, B)`; no prize
+constants. Sources opened by me: `HANDOFF_20260920_DECONV.md`; note §205 (head, item 3), §206.3 (`E_k`), §212, §240.2,
+§246.0/.5, §248.3/.4/.6, §250 (all), §162 (one bullet, `:2576`); NS1003 §32(a), §47(a,b), §48(a–c), §99(c–e); O026 §100(b)
+and the 'two completions' passage (`:4615–4621`); `PRIZE_PROOF_ROUND348 :17,:20`, `ROUND170 :12,:46–50`, `ROUND82 :18`;
+my C12.3, C21. **Anything else cited below is cited from those sources' own attributions and is unverified by me**
+(marked `[S]`). **The prize is not proved.***
+
+### C22.0 Insight, first `[D]`
+1. **(WE) as written asks for too much and the wrong thing.** At one `γ` the word `c(γ) = u + γd` is an *arbitrary* word
+   (every word lies on a line): free on all `n` nodes, not on `w+1`. So literal (WE) is false for a hostile line —
+   and it does not matter, because Halász consumes `R^{(c)}_w ≤ C·\text{diag}`, a **count**, not exactness.
+2. **The count is already free far past the threshold.** Prony/Sylvester: the last `⌊w/2⌋` nodes of any relation are
+   determined by the others *whatever the weights*. So relations on `k ≤ ⌊3w/2⌋` distinct nodes never hurt; the manufactured
+   relation at `k = w+1` is the *least* dangerous one. **The open range is `3w/2 < k ≤ 2w`.**
+3. **The line's rigidity is real but lives across `γ` and across overlaps, not at one `γ`.** Same `Y`, two `γ`'s `⟹` the
+   pencil is rank one on `Y` (carrier`×`envelope). Two relations sharing nodes `⟹` **the line weights cancel** and a pure
+   node invariant (a cross-ratio, in general a low-degree rational function with small rational values) is left — and
+   *that* has a height and a `(1−ζ)`-adic valuation. **The right next object is the *relation complex* of a word: which
+   families of node sets can carry relations simultaneously.** `E_k` is exactly this, in block form.
+4. **Disagreement with §250.6's last sentence.** §205.3, §212.4 and `E_k` have the right *shape* and the opposite
+   *direction*: they are lower bounds on the node count of a relation (Singleton / dual-MDS distance) and their equality
+   case. (WE) is an upper-side statement. They are the absorption half, already used.
+5. **A flag for O/R on the model itself.** The census is linear in the **records** (`V_T ∈ H_γ`), and linear in the
+   **point multiset** only in its `e_1`-direction; atoms indexed by nodes with `T`-independent weights are exact only
+   there (C22.1(iii)). By C12.3 that is once more *the wall is degree*. (WE)/(WE-count) addresses the part linear in
+   the points; the rest is (Loc).
+
+### C22.1 (a) The statement, with the weights sorted into line-chosen and forced
+**(i) `[P]` `⟨any⟩` The three forms of the certificate condition.** *fold: → §246.0 (primal convention), §205 (`Π_T ⊂ H_γ`);
+place: → none (field-free).* Line `f_γ = u + γd` on `μ_n`, agreement set `J`, `\lvert J\rvert = N + a`, `T = μ_n∖J`,
+`t = n−N−a`. With `V_TV_J = X^n−1`, `1/V_J'(x) = xV_T(x)/n` on `J`, and `φ_γ(x) := x f_γ(x)`:
+> **node form:** `Σ_{x∈μ_n}φ_γ(x)\,V_T(x)\,x^{j} = 0`, `0 ≤ j < a` — **weight `= φ_γ(x)` (line-chosen, affine in `γ`,
+> `n` free values at each `γ`) `×` `V_T(x)` (set-forced)**;
+> **coefficient form:** `Σ_jS_{i−j}(γ)Λ_j = 0`, `t ≤ i < n−N` — the `a` gap conditions of the key equation
+> `S_γΛ_T ≡ Ω \bmod z^{n−N}`; `S_γ = S_u + γS_d` is line-chosen (`2(n−N)` parameters), `Λ_T` set-only, `Ω` and the
+> error values `E_x` **forced** (Forney) by `(γ, T)`;
+> **flat form:** `V_T ∈ H_γ := \ker(L_u + γL_d)`, `L : F[X]_{≤t} → F^a`; `T` is a certificate for *some* `γ` iff
+> `L_uV_T ∥ L_dV_T`, and then `γ_T = −L_uV_T/L_dV_T` (M5's `−u[T]/w[T]` at `a = 1`).
+**(ii) `[P]` `⟨any⟩` The relation, exactly.** *fold: → C21.3 / §250.6 absorption; place: → none.* For a nowhere-zero
+word `c` and `η = m^+ − m^- ∈ ℤ^{μ_n}` (`\lvert m^±\rvert = w`, `Y := \mathrm{supp}\,η`, `k := \lvert Y\rvert ≤ 2w`), the
+relation `Σ_yη_yc_y\,y^i = 0` (`0 ≤ i < w`) says `(η_yc_y)_Y ∈ RS_w(Y)^⊥`, i.e.
+> **`c_y = \dfrac{g(y)}{η_y\,V_Y'(y)}` on `Y`, for some `g` with `\deg g < k−w` and no root on `Y`.**
+So on `Y` the admissible weights form a `(k−w)`-dimensional family (times finitely many `η`): **codimension `w`
+whatever `k` is.** `k ≤ w ⟹ g = 0`: absorption. `k = w+1`: `g` constant, the manufactured relation.
+**(iii) `[D]` The model caveat.** §248.6/§250.6's atoms `V_x = c_xv(x)` with `T`-independent `c_x` are the **fixed-atom
+model (Model A)**. In the node form of (i) the weight carries `V_T(x)`, which depends on `T`; Model A is exact where the
+condition is a subset sum (`e_1`-direction, M5 at rung one; coordinate lines by O026 §109(c) `[S]` as quoted in §246.5).
+Everything below is about Model A unless marked.
+**(iv) `[X]` Literal (WE) is false in Model A, for a degree-of-freedom reason.** At a fixed `γ_0`, `c(γ_0)` is any word;
+choose disjoint `Y_1,…,Y_s`, `\lvert Y_i\rvert = w+1`, `s = ⌊n/(w+1)⌋`, and set `c\rvert_{Y_i} := λ_{Y_i}/ε` (§250.6).
+That is `s·w ≤ n` linear conditions on `n` free values. *The line is free on `n` nodes, not `w+1`.*
+**(v) `[C]` `⟨any⟩` The statement actually needed.**
+> **(WE-count).** *For the words `c(γ)` the census ranges over, the number of non-diagonal relation tuples is
+> `≤ C_w\,n^w` (the order of the diagonal `≈ w!\,n^w`), outside an exempt family of coset type.*
+`[S]` Halász's bound is linear in `R_w`, so a constant factor there is a constant factor in the concentration bound
+(standard; I did not re-open `halasz_w2_proof.md`).
+
+### C22.2 What the pencil and the moment curve give for free
+**(i) `[P]` `⟨any⟩` Pencil trichotomy.** *fold: → §190.2 carrier`×`envelope (`[S]`, as quoted in §206.4); place: → none.*
+Fix `(Y, η)` and `D_η := \mathrm{diag}(η_yV_Y'(y))`. By C22.1(ii) the relation holds at `γ` iff
+`D_η(u + γd)\rvert_Y ∈ RS_{k−w}(Y)` — **membership of a twisted pencil in a short Reed–Solomon code of length `k ≤ 2w`,
+with zero errors.** A line meets a linear subspace in `∅`, one point, or entirely. Hence `Γ(Y,η) ∈ \{∅, \{γ_0\}, F\}`, and
+> **`Γ = F ⟺ u\rvert_Y = κ g_u,\ d\rvert_Y = κ g_d` with `κ = 1/(ηV_Y')`, `\deg g_u, g_d < k−w`: the line is carrier `×`
+> envelope on `Y`** (at `k = w+1`: rank one on `Y`). *A relation owned by the pencil is a local structured line.*
+Cost ledger: a relation at one unspecified `γ` costs the line `w−1` of its parameters; owned, `2w`. So a hostile line
+affords `≈ 2n/(w−1)` of the first kind, at **different** `γ`'s.
+**(ii) `[P]` `⟨any⟩` Average over `γ`.** Each non-owned tuple is a relation at `≤ 1` value of `γ`, so
+`Σ_γ\mathrm{ND}(γ) ≤ n^{2w}` and **`\#\{γ : \mathrm{ND}(γ) > C\,w!\,n^w\} ≤ n^w/(C\,w!)`.** *First non-trivial regime:*
+**(WE-count) holds for every line at every `γ` outside a set that fits in the budget as soon as `n^w ≤ C\,w!\,B`,
+up to owned relations.** Owned relations reduce to a single word: if `u = κg_u`, `d = κg_d` globally, they are the
+relations of `κ` at order `w + \max\deg g`.
+**(iii) `[P]` `⟨any⟩` Prony: the last `⌊w/2⌋` nodes are determined, whatever the weights.** *fold: → not found in the
+lane file or the sections opened (`Prony` occurs in ORTH ×5, Scout ×8, G ×4 — not opened, unverified); place: → none.*
+Let `q ≤ ⌊w/2⌋`. If `Y_1 ∪ Y_2` and `Y_1 ∪ Y_2'` (`\lvert Y_2\rvert, \lvert Y_2'\rvert ≤ q`) both carry relations for the
+same `c`, agreeing on `Y_1`, subtracting leaves a relation on `≤ 2q ≤ w` nodes, so by absorption `Y_2 = Y_2'`. Hence
+> **`\#\{(Y,η) : \lvert Y\rvert = k\} ≤ P_k\,n^{\,k−⌊w/2⌋}`** (`P_k ≤ k^{2w}` patterns), and with `k_0` diagonal nodes
+> (`2k_0 + k_1 ≤ 2w`) **`R^{(c)}_w ≤ \text{diag} + C_w\,n^{⌈3w/2⌉}` for every nowhere-zero `c`**; tuples on
+> `k ≤ w + ⌊w/2⌋` distinct nodes contribute `O_w(n^w)`.
+`[X]` on my C21.4 and on §250.6's "one node past it": the threshold for *existence* is `w+1`, the threshold for *harm*
+is `⌊3w/2⌋+1`. Combinatorial twin: the sets in one fibre of `A ↦ Σ_Ac_yv(y)` pairwise satisfy `\lvert A△B\rvert ≥ w+1`
+— a constant-weight code, Johnson-bounded by `\binom{n}{t+1}/\binom{w}{t+1}`, `t = ⌊(w−1)/2⌋`.
+**(iv) `[P]` `⟨any⟩` Disjoint fibres obey the parameter count exactly.** If `A_1,…,A_L` are pairwise disjoint `w`-sets
+in one fibre, the `(L−1)w` linear conditions on `c` are independent (a dependency `Σ_ig_i(1_{A_i} − 1_{A_1}) = 0`,
+`\deg g_i < w`, gives each `g_i` `w` roots), so `L ≤ n/w`. For `c ≡ 1` fibres are always disjoint (`V_A − V_B` is a
+non-zero constant), which recovers the max-fibre loss `n/w = [μ_n:μ_w]` of C21.1(iii).
+
+### C22.3 (c) The first regime where it is a theorem, and the obstruction exactly
+**(i) `[P]` `⟨0⟩` Weights in a field linearly disjoint from `ℚ(ζ_n)`.** *fold: → C12.3 (a linear condition descends the
+tower), Lam–Leung / O026 §139 (C4.2), C19.2 (`R^{rel}` iterated); place: → NS1003 §65 shell closure `[S]`.* Let
+`K ⊂ F`, `[K(ζ_n):K] = n/2`, `c ∈ (K^×)^{μ_n}`, window `[s_0, s_0+w)` (carrier `x^{s_0}`), and cancel the common part of
+`m^±` (mass `w' ≤ w` a side). Each odd exponent forces `λ_x = λ_{−x}` (`λ = ηc`; `\{ζ^v\}_{v<n/2}` is a `K`-basis); each
+even one folds, `Σλ_xx^{2j} = 2Σλ'_yy^j`, halving support and mass. A window of length `w` contains every `2`-adic
+valuation `s < L := ⌊\log_2w⌋`, so the descent runs at least `L` steps. Therefore
+> **a non-diagonal relation exists only if its reduced mass is `w' = 2^L`, the window holds exactly one multiple
+> `j_02^L` of `2^L` with `j_0` even (or `0`), and then `η = 1_{aμ_{2^L}} − 1_{bμ_{2^L}}` with `(a/b)^{2^Lj_0} = 1`,
+> `c` constant up to sign on the two cosets. Node count `2^{L+1} > w`; number of such tuples `≤ (w!)^2(n/2^L)^2`.**
+So **for rational weights and for monomial carriers at *every* window shift, (WE-count) holds with the coset exemption,
+and nothing lives at `w < k < 2^{L+1}`.** (The shift costs nothing here because the condition is linear in the points;
+§249's shifted-window difficulty is about records, which are not.) Hostile weights must be **`ζ`-entangled**.
+`⟨r⟩`: `[K(ζ_n):K] = 1` for `K = 𝔽_r`, so this proof has nothing to act on — §240.2 verbatim.
+**(ii) `[P]` `⟨any⟩` Overlap eliminates the line.** *fold: → `E_k`'s proof (§206.3: "all the `V_{D_y}` lie in one
+pencil") — the same elimination in block form; place: → none.* If `(Y,η,g)` and `(Y',η',g')` are relations of one word
+and `Z = Y∩Y'`, dividing C22.1(ii) for the two gives, on `Z`,
+> **`\dfrac{η_z}{η'_z} = \dfrac{g(z)\,V_{Y'∖Z}(z)}{g'(z)\,V_{Y∖Z}(z)}` — `c` has cancelled**: a rational function of degree
+> `≤ 2k−w−\lvert Z\rvert−1` takes rational values of height `≤ w` at `\lvert Z\rvert` points of `μ_n`.
+**(iii) `[P]` `⟨0⟩` Threshold overlap rigidity.** *fold: → note §162 (`:2576`: leaf criterion, `\lvert`cross-ratio`\rvert`
+determined by the leaf vector; Bass/Ennola `[S]`) — the lemma below is its rational case; place: → NS1003 §99(c)
+(`𝔭` the only prime over `2`, `N𝔭 = 2`).* Take `k = w+1`, `Y = Z∪\{a\}`, `Y' = Z∪\{b\}`, `a ≠ b`. Then
+`(z−b)/(z−a) = ρ\,η_z/η'_z` on `Z`, so for `z ≠ z'` in `Z` the cross-ratio
+`x = \frac{(1−b/z)(1−a/z')}{(1−a/z)(1−b/z')}` is **rational**. Each `1−ζ^u` is a unit outside `𝔭 = (1−ζ)` with
+`v_𝔭 = 2^{v_2(u)} ≤ n/2`, so `x = ±2^j` with `j·n/2 = v_𝔭(x)` and `\lvert v_𝔭(x)\rvert ≤ n−2`: `j ∈ \{0,±1\}`; the
+permuted cross-ratios are rational too, which leaves
+> **`x ∈ \{−1, 2, ½\}`: a rational cross-ratio of four points of `μ_{2^m}` is harmonic.**
+Three points of `Z` would need three pairwise ratios in `\{−1,2,½\}` multiplying consistently, which is impossible. So
+> **for `w ≥ 3`, over any field of characteristic `0` and for *any* weights, no two distinct threshold relations share
+> `w` nodes.** *This is the first place the `(1−ζ)`-adic valuation weighs something the gate cannot — and it can only
+> because the line weights were eliminated first.*
+`⟨r⟩` `[D]`: the statement becomes "`x ≡ q \bmod 𝔓`, `q` of height `≤ w^2`" — an `8`-term sum of mass `≤ 8w^4` at
+conductor `n`, inside the gate iff `(n/2)\log_2(8w^4) < 2\log_2r` (C12.1 with `\lvert J\rvert = 1`). Beyond that it is an
+instance of (K).
+**(iv) `[C]` The obstruction, exactly.** What is **not** proved: for `ζ`-entangled weights,
+> **(WE-count)** *`\#\{(Y,η) : 3w/2 < \lvert Y\rvert ≤ 2w\} ≤ C_wn^w`* — equivalently (`k = 2w`, `η = ±1`) a collision bound
+> for the weighted subset-moment map `Φ_c : A ↦ Σ_Ac_yv(y)` on `w`-sets. Proved: `n^{⌈3w/2⌉}` (C22.2(iii)). Parameter
+> heuristic: `(n/w)^2` (C22.2(iv), a theorem for disjoint fibres). **The gap is the rank of the linear system
+> `\{(1_{A_i} − 1_{A_1})x^j\}` when the sets overlap in `≤ (w−1)/2` points — a partial-design question on `μ_n`.**
+In that range `g` has `k−w > w/2` free coefficients, the elimination of (ii) has degree `≥ w/2`, and neither Prony nor
+the valuation argument closes. `[D]` The mechanism to try is (ii)+(iii) at higher degree: *many* overlapping relations
+force the eliminated rational functions into one pencil — the inequality version of `E_k`.
+
+### C22.4 (b) The three owned node counts against (WE)
+| statement | what it is, in C22.1(ii)'s terms | implies (WE)? | regime / loss |
+|---|---|---|---|
+| **§205.3** spread `[P]` `⟨any⟩` | a word with `M−1` vanishing moments has `≥ M` points: **absorption with `w = M−1`**, block form. Its weights are `g(x) = b_{π(x)}a_x`: `b_y` chosen (`\lvert S\rvert ≤ k` parameters), `a_x` set-forced | **the free half only** (`k ≤ w ⟹` diagonal), lossless | says nothing for `k > w`. *Useful by-product:* in the comb model the chosen weights are `\lvert S\rvert`, not the node count `≥ M` — so manufacturing costs conditions on `T`, not on the line |
+| **§212.4** `μ + k ≤ p` `[P]` `⟨any⟩` | two root counts (fast columns vanish on full-error labels; error rows on fully agreeing ones): a relation with rank data `(μ,k)` occupies `≥ μ+k` partial cliques | **no** — again a lower bound on node count | gives the parameter ledger (`k ≤ e`, `μ ≤ p−e`) for the comb model and nothing on the upper side |
+| **Theorem `E_k`** `[P]` `⟨any⟩` | equality in §205.3: **every** `k`-set of partial labels carries a threshold relation with no zero coordinate — the manufactured relation, saturated; proof `=` overlap elimination (C22.3(ii)) `⟹` one pencil `⟹` cosets of `μ_{M/k}` | **(WE-count)-with-exemption, in the saturated regime only** | needs exact equality and `p ≥ 2k`; total loss off it. The stability version is what §206.4(ii) already asks for |
+`[D]` **Verdict.** None implies (WE). All three are Singleton-type lower bounds or their equality case. What they do
+supply is the *template*: in the comb model the weights are forced up to `\lvert S\rvert` parameters, so a threshold
+relation is a constraint on `T`, and saturation of such constraints is rigid. (WE-count) for hostile weights is the
+same statement with the forcing removed — which is why it needs C22.3(ii) in place of `E_k`'s pencil step.
+
+### C22.5 Task 2 — the 'two places of `1−ζ`' reading
+**(a) `[S]` Already banked — credit.** *Opened by me:* **NS1003 §99(c)** states it exactly — `𝔭` the only prime over `2`,
+`N𝔭 = 2`, `N(x) = ±2^{v(x)}m`, `Σ_a\log_2\lvertσ_a(x)\rvert = v(x) + \log_2m` — and **§99(e)** draws the orchestrator's
+conclusion and its limit: *"the `2`-adic content of a record is its total archimedean size over the Galois orbit minus
+its odd part"*; **NS1003 §47** ("Parseval **is** the ramified residue": `\mathrm{mean}\lvertσx\rvert^2 ≡ x \bmod 𝔭`, the
+two faces meet exactly in the mod-`2` shadow, and that is a *warning*); **O026 §100(b)** (the product formula as a
+counting principle) and O026 `:4615–4621` (*"the same polynomial, two completions, one product formula"*;
+`THE_BAND_THEOREM.md` named there, not opened). Archimedean side, from Lane I's pointer, opened: **ROUND348 `:17,:20`**
+(uniform expansion, Lyapunov exponent `\log2`; the domain as backward orbit, Brolin–Lyubich equidistribution, Fekete
+points, `\mathrm{disc}(x^n−1) = ±n^n`), **ROUND170 `:12,:46–50`** (`T_2` on the involution quotient, Chebyshev–Lobatto
+nodes), and **ROUND82 `:18`** — the logistic/Lorenz form filed *spent and negative* ("no strange attractor").
+**Nothing in the reading is new; NS1003 §99(c),(e) is the owner.**
+**`[X]`/`[P]` One correction to it.** *fold: → NS1003 §99(c); place: → all three.* There are **three** kinds of place,
+and the two machines do not sit at "the two places of `1−ζ`". The depth law is `𝔭`. The mass gate is archimedean
+**against an odd split prime**: `\lvert N\rvert < r ⟹ r ∤ N`. The product formula ties them as
+`Σ_{arch} = v_𝔭\log2 + \log m`, and the programme's target — (E4), (K), (GR_r) — is `m`, the **third** place. Gate and
+depth law balance one another only on `S`-units (`m = 1`: NS1003 §99(c)'s small walls `[M]` there). Consistent with
+C20 (gate vs Halász: one method at two dual groups, *not* two factors of one formula): gate vs depth law **is** one
+formula, with the odd part as its defect.
+**(b) `[P]`/`[D]` Do line-dependent coefficients have a `(1−ζ)`-adic profile a carry count could weigh? No — a clean
+negative, with one exception.** *fold: → §246.5, C18.3; place: → `𝔭`.* §246.5's "no height" means *no a-priori bound*:
+the adversary chooses the coefficient. The same adversary chooses its `𝔭`-adic valuation — §250.6's construction
+`c_{y_j} := λ_j/ε_j` sets any profile at will, and over a transcendental extension of `ℚ(ζ_n)` there is no canonical
+valuation at all. The depth law weighs `e_j(T)` because its coordinates `N_j(v)` are **counts** (Kummer's carries are
+about binomials); a line coefficient is not a count. **So carries cannot weigh what the gate cannot.**
+**The exception is C22.3(ii)–(iii):** quantities from which the line has been *eliminated* are set-only, have both a
+height and a valuation, and there the valuation is strictly the better instrument — no conductor restriction, no norm
+bound, only `\lvert v_𝔭\rvert < n`.
+**What survives to `⟨r⟩` `[P]`/`[D]`.** Of the valuation: **nothing** — `2`, `1−ζ` and `1+ζ` are units in `𝔽_r`; the fold
+`(1−ζ)(1+ζ) = 1−ζ^2` survives as an identity and as a symmetry, with no size attached (§240.2). What survives is
+(1) every `⟨any⟩` item above — the pencil trichotomy, Prony's `n^{⌈3w/2⌉}`, disjoint-fibre independence, the overlap
+elimination; (2) the chain `v_2(u)` of the *exponent*, i.e. the subgroup lattice, which is group structure and not
+arithmetic of the field; (3) each `⟨0⟩` rigidity statement, as an instance of (K) with an explicit short sum — inside
+the gate only under C22.3(iii)'s inequality.
+
+### C22.6 Status
+Proved here: C22.1(i),(ii),(iv); C22.2(i)–(iv); C22.3(i)–(iii); the verdict table. Conjectural: (WE-count) for
+`ζ`-entangled weights in `3w/2 < k ≤ 2w`. Retracted: literal (WE) as the needed input (C21.4), "the weights hurt one
+node past the moment order" (harm starts at `⌊3w/2⌋+1`). Not checked against the corpus beyond the sources listed in the
+header: the Prony count and the rational-cross-ratio lemma — **for the scout before anything here is integrated.**
+**(WE-count), (Loc), (Inv) over `ℚ`, (K), (★′) are open; the prize is not proved.**
+
+### C22 addendum (insight round; no new computation — the counts below are C22's own toy numbers re-read) `[P]` / `[X]` / `[D]`
+*Inputs not opened by me, hence unverified: G27 (Frégier / Theorem O reading, `R_2 ≤ 5D_2`), A25 (normal form, primitive
+accidents), Theorem O itself (note §0–§3). Opened: my C13.4, note §241.1.* **The prize is not proved.**
+**(a) `[P]` `⟨0⟩` Yes — and the harmonic lemma is the mirror family at its smallest instance.** In C22.3(iii),
+`φ(z) = (z−b)/(z−a)` and `x = −1` means `φ(z') = −φ(z)`: `z, z'` are a pair of the involution **whose fixed points
+`a, b` are polygon points**, i.e. the chord `zz'` passes through the pole `P` of the chord `ab` (Frégier with `P` on
+two tangents; `x = 2, ½` are the same quadruple re-ordered). If `b = −a` then `z' = a^2/z`, the mirror of `z` in the
+diameter. Count check against C22's private numbers: (diameter, mirror pair) in either role gives
+`2·(n/2)·2·(n−2) − 4(n/2) = 80, 416, 1856` ordered quadruples at `n = 8, 16, 32` — **exactly** the measured totals. So
+`[T]` (n ≤ 32) / `[C]` (all `m`): **the harmonic quadruples of the `2^m`-gon are precisely "a diameter plus a chord
+perpendicular to it"** — A25's smallest accident and G's mirror family. `[X]` But Theorem O's census does **not** bound
+overlapping threshold relations, and is not needed: a relation requires *all* of `Z` to have pairwise-rational `φ`-values,
+which already forces `\lvert Z\rvert ≤ 2`; concurrency at `P` allows many chords whose `φ`-ratios are irrational. Mine is
+the sub-case "`P` a pole of a polygon chord, and rational"; it is stronger than, not a corollary of, the census.
+**(b) `[D]` `⟨any⟩` The geometric reading exists and is a correspondence, not an involution.** For the eliminated `ψ` of
+degree `D` (C22.3(ii)), `ψ(z) = qψ(z')` is a `(D,D)` correspondence `C_q` on the conic. `q = 1`: the fibres of `ψ`, a
+`g^1_D` — `E_k`'s pencil. `q = −1`: symmetric, so the chords `zz'` **envelope a curve of class `D`**; at `D = 1` that
+curve is a point and this is concurrency. Other rational `q`: non-symmetric, no envelope. Bézout on `ℙ^1×ℙ^1` bounds
+two such correspondences by `2DD'` common pairs — a bound in `w` alone — but it does not bite: *every* pair lies on
+some `C_q`, and the hypothesis is only "`q` in a set of size `P_w`", which gives the trivial `\lvert Z\rvert ≤ D·P_w`.
+**The arithmetic step (valuation of a cross-ratio) extends to degree `D` iff the roots of `g, g'` are polygon points
+or `g` is constant**; for `ζ`-entangled weights they are not, and `ψ(z)/ψ(z')` is then no product of cyclotomic units.
+That is the obstruction of C22.3(iv) in this vocabulary — a clean negative for the open range.
+**(c) `[P]`/`[X]` `⟨r⟩` What I verified was a TRANSFER, never non-existence.** C13.4 + the floor of §241.1 prove:
+*the twelve-term `D` of a concurrence, one conductor down, has mass `≤ 72 < q^{2/h}`-floor, so `D ≡ 0 \bmod 𝔓 ⟹ D = 0` in
+`ℤ[ζ]`.* (C-res) is a merge-count condition (linear algebra mod `2n'`) that keeps the mass under the floor; it says
+nothing about whether `D = 0` has solutions. So the correct reading of §241.1's "holds over `𝔽_r` **as over `ℚ`**" is
+> **`\{`concurrences over `𝔽_r\} = ` reduction of `\{`concurrences over `ℚ\}`** — *if (Inv) is false over `ℚ` on Theorem
+> O's families, it is false over `𝔽_r` on exactly their reductions and nowhere else; (Inv′) transfers verbatim.*
+`[X]` §241's headline "(Inv) closes over `𝔽_r`" and the handoff's "closed over `𝔽_r`" are therefore wrong **as
+non-existence** and right as **"no new concurrence mod `r`"**, which is what (K) asks. Two dependencies to re-audit:
+the conductor descent is G's sheet-parity split (never verified by me — §241.1 says so); and the "multiplicity cap `3`"
+quoted there is now (Inv′)'s own conclusion — the transfer does **not** need it (`72` clears the floor uncapped).
+**On the synthesis `[D]`.** (1) Agreed, and it is the same lesson as C22.0.1: Halász eats counts. (2) **Half agreed:**
+"involutions of the conic" is the common object **at order two only** (threshold, `D = 1`), where nothing is open on my
+side. My open range has `D > w/2`, where the object is a `(D,D)` correspondence and the involution picture gives no
+leverage. The unification is real at the bottom and should not be advertised above it.

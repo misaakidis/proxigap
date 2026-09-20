@@ -38,6 +38,7 @@ All committed locally; **nothing pushed**. Tags as in `AGENTS.md`; field tags `�
 written when the single open input looked like *an energy bound for line-chosen atoms*. Both halves of that have since resolved,
 and neither resolved into an energy:
 
+- `[X]` **Retracted the same day — read §252.** *(Inv) is false in both characteristics: three incidences are three concurrent chords, which Theorem O (§0–§3) had classified all along — altitude and mirror families, `Θ(n'^3)` loci, reducing mod every prime. What is true is the multiplicity bound (Inv′) and a **transfer** ("reduction adds no loci"), the latter conditional on G19's sheet-parity descent, which was never gated. The Halász consequence below survives in both fields with constant `10ν²` for `2ν²`. §228–§230 and §232 do not exist in the note; every citation of them, including "§232's 165 pairings", dangles.*
 - **The general-line half (§251).** Diagonal-exactness of the **Möbius** energy is not a new statement: `R_2 = 2ν²−ν ⟺ N(A) ≤ 2`
   for all `A` `⟺` no Möbius involution has three incidences in `Ω` `⟺` **(Inv)** — closed over `𝔽_r` (§241), *reduced* over `ℚ`
   to the twelve-term matching whose residue is §232's 165 pairings. Its exemption set is exactly three cases, which predict two
@@ -70,14 +71,14 @@ as an obstruction.
 
 ## 5. Next moves
 
-1. **(Inv) over `ℚ`** — the twelve-term conductor-free matching of G18.5, residue §232's 165 pairings. By §251 it now carries the
+1. `[X]` *Retired by §252: in characteristic `0` the classification is complete and equals Theorem O; the open items it leaves are* **(Mult-2)'s tangent case**, **the gating of G19's descent**, *and* **term (C) with a `Θ(n'^3)` locus set** *(§252 items 3, 7, 9).* — *original text:* **(Inv) over `ℚ`** — the twelve-term conductor-free matching of G18.5, residue §232's 165 pairings. By §251 it now carries the
    general-line half in characteristic `0`, so it is the single highest-value open item on the safety side.
 2. **(WE)** — *no non-trivial weighted relation on more than `w` distinct nodes* (§250 item 6). The arithmetic half, and a
    node-count hypothesis of the same shape as three the programme already owns (§205.3, §212.4, `E_k`).
 3. **The shifted window** (§249 item 7) — Newton with remainder, plus the loss of §65(ii)'s exact-valuation clause off the anchor.
 4. **`k ≥ 3` and `d ≥ 3`** (§251 item 8) — where `σ_A` stops being an involution and the exemption is expected to become
    "some subproduct of the nodes lies on `Ω`".
-5. **Cheap checks owed:** (E3)'s constant `7.875` computed from the sign in `λ(−y) = −1/λ(y)`; ORTH §168's ruler corollary —
+5. `[X]` *(E3)'s constant is done: `8 − 16/ν`, and there is no sign — `λ(−y) = 1/λ(y)` (§252 item 6).* **Cheap checks owed:** (E3)'s constant `7.875` computed from the sign in `λ(−y) = −1/λ(y)`; ORTH §168's ruler corollary —
    name its input and window, or drop the "second route" claim at §249 item 6.
 6. **(Comb-q)** — without it the excess law says nothing about certificates. *(§249 answered the other half of (Deconv″): the
    anchored case is proved, so "strengthen §28(a) into a structure theorem" is now done at the anchor and open only off it.)*
@@ -88,7 +89,7 @@ as an obstruction.
 
 Six standing agents, reused via `SendMessage`, never respawned; each writes only to its lane file and never commits. The **gate**
 (scout's fold test twice → reviewer → commit) is in `notes/lanes/README.md`; it blocked three of this round's four drafts and was
-right each time. Harnesses: `experiments/ns1007_match_inv.py`, `ns1008_relation_count.py`, `ns1009_pairfree_branch.py`,
+right each time. `[X 2026-09-20, later]` *Round 14 (fresh first-family lanes): the gate retracted parts of §241/§251 (→ §252), refused A25 — its conjectures (PA1)/(SST) are refuted by 34,042 exact sets at `n = 32`, 33,272 of them with no known mechanism — and left C22 ((WE) → (WE-count), Prony count) unreviewed. A second family of five standby lanes (S, R2, G2, A2, C2) exists for when a first-family lane runs out of context.* Harnesses: `experiments/ns1007_match_inv.py`, `ns1008_relation_count.py`, `ns1009_pairfree_branch.py`,
 **`ns1010_deconv_law.py`** (new). The **(★′) enumeration** runs in `notes/o026_scripts/star/` (resume with `star_run.sh`).
 
 `[S]` **A retrieval failure worth recording.** *"Halász"* occurred **zero** times in the orthocentre note and in every lane file,
