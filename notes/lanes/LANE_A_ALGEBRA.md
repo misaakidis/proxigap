@@ -7,7 +7,7 @@ nothing was computed or enumerated; toy hand checks are written out in the text.
 
 **The prize is not proved.** Open: (★)/(F), Step B, (K), (★′).
 
-## State of the lane (kept current; last update: round 1)
+## State of the lane (kept current; last update: round 2 — §224 verification, `π`-pencil audit)
 
 | item | status |
 |---|---|
@@ -17,10 +17,10 @@ nothing was computed or enumerated; toy hand checks are written out in the text.
 | spread inequality with roots | verbatim for `c = V_Z` on the support `T ∪ Z` `⟨any⟩`; for `c_1 = X^{e_0}` it needs the **punctured-window lemma**, `[P]` `⟨0⟩` only (A4.2–3); general `c_1`: only `≥ M − \deg C_e` — open |
 | Theorem E_k, pull-back with roots | survive in support / multiset form `[P]` `⟨any⟩`; **depth filter**: `(II)` is vacuous iff `s <` depth (A4.4–5) |
 | Theorem D / rank two with roots | `[P]` `⟨0⟩`: a rank-two base at rung `M+s` is a full-window rank-two base of depth `M' > s`, or is doubly annihilated (`e ≥ 3`) (A4.6) |
-| census per base at `a = M+1` in units of `C_1` | **done** (A5); **correction**: five-set pencil is `1.35\,C_1` (one root), `1.64\,C_1` (root on the lift of `F`), **`2.74\,C_1`** (carrier rooted in every clique) — the chain's `2.62\,C_1` is a unit conversion of a count that never placed the hole's clique |
-| (Rank₂) | **open**; new `[P]` `⟨0⟩` **anti-periodicity theorem** (A7.2): a rank-two base of depth `M'` has at most `M − M''` points in full cosets of `μ_{M''}` for every `M'' > M'` (for `M_1 = 2`: "the twist is pair-free"); reformulated as the boundary case `d = a' = M` of the window theorem, repeated in every block (A7.3); Lucas, mirror, Kronecker, Lam–Leung each stated with what it gives — none decides it |
+| census per base at `a = M+1` in units of `C_1` | **done** (A5); **correction**: five-set pencil is `1.35\,C_1` (one root), `1.64\,C_1` (root on the lift of `F`), **`2.74\,C_1`** (carrier rooted in every clique) — the chain's `2.62\,C_1` is a unit conversion of a count that never placed the hole's clique. **A9.3(b) settled (A11): the `π`-pencil, not the five-set pencil, is the known extremal line** — `≈ 1.95\,C_0 ≈ 3.97\,C_1 = 2^{125.09}`; margin to the budget `≈ 3.35×` (`1.74` bits) |
+| (Rank₂) | **open**; new `[P]` `⟨0⟩` **anti-periodicity theorem** (A7.2): a rank-two base of depth `M'` has at most `M − M''` points in full cosets of `μ_{M''}` for every `M'' > M'` (for `M_1 = 2`: "the twist is pair-free"); reformulated as the boundary case `d = a' = M` of the window theorem, repeated in every block (A7.3); Lucas, mirror, Kronecker, Lam–Leung each stated with what it gives — none decides it. **A7.2 is now load-bearing at `M = 4`**: it is what gives `p_a ≤ 1` in note §224.4 (verified, A10.3, *primitive* bases only); sharpest form **(Rank₂-flat)**, A11.5 |
 | core criterion | `[P]` trivial form: `T` is a core iff every point of `T` is a genuine error (`f_γ(x) ≠ P(x)`), A8.4; matrix form missing |
-| insight / directions (opinion only) | A9 `[D]`/`[C]`: (Rank₂) `⟺` one scalar `e_1(T) = 0`, expected `2`-adic; **core `= \mathrm{supp}` of the error, which padding does not touch** — make `μ` primary; unit `C_0 = \binom{n'}{r}`; **flag: does the `π`-pencil's `0.94` sit on top of its rank-one family? (then `≈ 4\,C_1`)** — unverified |
+| insight / directions (opinion only) | A9 `[D]`/`[C]`: (Rank₂) `⟺` one scalar `e_1(T) = 0`, expected `2`-adic; **core `= \mathrm{supp}` of the error, which padding does not touch** — make `μ` primary; unit `C_0 = \binom{n'}{r}`; **flag resolved in A11: yes — O026 §162(e) charges the base layer one unit to *every* pencil, so the `π`-pencil is `≈ 1.95\,C_0 ≈ 3.97\,C_1`** |
 | open sub-cases created this round | hole-blind certificates (`z_0 ∈ T`); general reduced carrier `c_1`; kind (B) bases (A4.6) |
 
 ---
@@ -427,6 +427,153 @@ error array of a core have exactly the rank of the locator array of its support 
 move the whole lane to the error side (where cores are intrinsic, the carrier is explicit, and (Rank-core) becomes "the
 codeword array on the bad cliques has rank `k−1` and lies in a fold algebra"); if **no**, the pair `(μ,k)` carries two
 independent gradings and Step B must be organised as a double sum, which changes the census bookkeeping of A5.
+
+**The prize is not proved.**
+
+---
+
+## A10. Verification of note §224 (the `L^2` toolkit on flatness) — three items correct, one count wrong, one hypothesis missing
+
+*Round 2, at the coordinator's request: check §224 line by line. No new derivation is claimed beyond the re-derivations
+needed to check. Conventions of note §219 (`f` the monic locator, flat value `c` on the virtual clique `vμ_M`,
+`ε = f(0) = ∏_{x∈T}x`) and of A7 (`E_T(z) = ∏_{x∈T}(1+xz)`, records `e_j`). Throughout `e = 2`, `t = |T| = 2M`.*
+
+**A10.1 Items 1–3: correct `[P]` `⟨0⟩`, with a shorter route to the identity.** Re-derived independently.
+ (a) *The input.* In polyphase form `f(w) = Σ_{ρ<M}w^ρF_ρ(w^M)` one has `F_{M−j}(Y) = (−1)^j(e_jY + e_{M+j})` for
+ `0 < j < M` (using `M` even). Rank two with `e = 2` means all `F_ρ` (`ρ ≠ 0`) share the root `V`, so
+ **`e_{M+j}/e_j = −V` for every `j`**: §224.1's `κ` is `−V`, and A7.1's `C_1` is `−V`. §219.2's `|V| = 1` is thus
+ `κ\barκ = 1` **as an exact identity of algebraic numbers**, and `σ(κ)\overline{σ(κ)} = σ(κ\barκ) = 1` for every `σ`
+ because complex conjugation is central in `\mathrm{Gal}(ℚ(ζ_n)/ℚ)` (CM). ✓ So §224.1's deduction
+ `\lvertσ(e_j)\rvert = \lvertσ(e_{M−j})\rvert` for every `σ` and every `j` is correct.
+ (b) *The exact identity.* Shorter than the note's "equal absolute value at every place ⟹ equal `x\bar x`": the mirror
+ law for a set of unimodular points, `e_{t−j}(T) = (∏_{x∈T}x)\,\overline{e_j(T)}`, i.e. `e_{2M−j} = ε\bar e_j`, composed
+ with `e_{2M−j} = κ\,e_{M−j}` gives **`e_{M−j} = (ε/κ)\,\bar e_j` exactly**; since `ε\barε = κ\barκ = 1` exactly,
+ **`e_{M−j}\overline{e_{M−j}} = e_j\bar e_j`** follows in one line, with no appeal to all the places (the identity at
+ `σ = \mathrm{id}` already suffices). The note's route is also valid.
+ (c) *The energy formula.* `e_j\bar e_j = Σ_aA_j(a)ζ^a` and `\mathrm{mean}_σσ(ζ^a) = [a≡0] − [a≡n/2]` give
+ `‖e_j‖^2 = A_j(0) − A_j(n/2)`. ✓ Cross-check in coordinates: with `n_a = \#\{S ∈ \binom Tj : ΣS ≡ a\}` and
+ `w_a = n_a − n_{a+n/2}` (the coordinates of `e_j` in the `ℤ`-basis `\{ζ^a\}_{a<n/2}`, as `ζ^{n/2} = −1`),
+ `Σ_{a<n/2}w_a^2 = Σ_{a∈ℤ/n}n_a^2 − 2Σ_{a<n/2}n_an_{a+n/2} = A_j(0) − A_j(n/2)`. ✓ The passage from the ring identity
+ to `A_j(a) − A_j(a+n/2) = A_{M−j}(a) − A_{M−j}(a+n/2)` is correct for the same reason (`X^{n/2}+1` is the minimal
+ polynomial of `ζ_n`, so the classes `a` and `a+n/2` are the only collisions). ✓
+ (d) *Item 3 (far from Sidon)* is correct: `A_j(0) = \binom tj + D_j` with `D_j` the ordered pairs of **distinct**
+ equal-sum `j`-subsets, `A_{M−j}(0) ≥ \binom t{M−j}`, `A_j(n/2) ≥ 0`, hence `D_j + A_{M−j}(n/2) ≥ \binom t{M−j} − \binom tj`. ✓
+ (The display should say "ordered pairs of distinct `j`-subsets", to match the definition of `E_k`.)
+
+**A10.2 Item 4: the identity is right, the conclusion drawn from it is not `[P]`.** At `(M,e) = (4,2)`, `t = 8`:
+ - `‖e_1‖^2 = A_1(0) − A_1(n/2) = 8 − 2p_a` ✓ (`A_1(n/2) = 2p_a`, ordered antipodal pairs);
+ - `A_3(0) = 56 + 4E_2 + E_3` ✓ — split by `\lvert S∩S'\rvert`: `3 ↦ \binom83 = 56`; `2 ↦ 0` (two distinct points cannot
+   have equal sums); `1 ↦ 4E_2` (`4 = 8−4` choices of the common point); `0 ↦ E_3`;
+ - `A_3(n/2) = 30p_a + 4R_2 + R_3` ✓ — `3 ↦ 0`; `2 ↦ 2p_a·\binom62 = 30p_a`; `1 ↦ 4R_2`; `0 ↦ R_3`;
+ - hence `4R_2 + R_3 = (56−8) + 4E_2 + E_3 − (30−2)p_a = 48 + 4E_2 + E_3 − 28p_a` ✓, `≥ 20` for `p_a ≤ 1`, `≥ 48` for
+   `p_a = 0` ✓.
+
+ **`[X]` on "at least five unordered relations".** `E_k, R_k` are defined in §224.4 as counts of *ordered* pairs, so with
+ `u_2, u_3` the numbers of **unordered** relations, `R_2 = 2u_2`, `R_3 = 2u_3`, and `4R_2 + R_3 ≥ 20` reads
+ `8u_2 + 2u_3 ≥ 20`, i.e. **`4u_2 + u_3 ≥ 10`**, whose minimum of `u_2 + u_3` is **`3`** (three length-4 relations), not
+ five — and **`6`** in the pair-free case (`4u_2 + u_3 ≥ 24`). The figure `5` is what one gets by reading the `R`'s in
+ the display as unordered while deriving them as ordered. (The same slip would read the headline "twenty subset-sum
+ coincidences" as a relation count: `20` is the weighted quantity `4R_2+R_3`. Correct headline: *weight twenty, i.e. at
+ least three relations of length `≤ 6`*.) Nothing else in §224 is affected: the route — bounded-length vanishing sums
+ among `2`-power roots of unity — survives with a weaker but still non-trivial input.
+
+**A10.3 The missing hypothesis: `p_a ≤ 1` needs the base to be *primitive* `[P]` `⟨0⟩`.** A7.2 bounds the points lying in
+full cosets of `μ_{M''}` only for `M'' > M'`, where `M' = \mathrm{depth}(T) = \min\{j : e_j(T) ≠ 0\}`. At `M = 4`, `e = 2`
+the value `p_a ≤ 1` comes from `M'' = 2`, which requires `M' = 1`, i.e. **`e_1(T) ≠ 0`** — exactly primitivity (A7.1).
+The hypothesis is load-bearing, not cosmetic: a depth-`2` rank-two base at `M = 4` is `μ_2`-periodic, has `p_a = 4`, and
+the identity then reads `4R_2 + R_3 = 4E_2 + E_3 − 64`, which is consistent (`E_2 ≥ 24`, since `\{x,y\}` and `\{−x,−y\}`
+always have equal sums) but yields **no lower bound on `R_2, R_3` at all** — "`≥ 20`" is false for such a base. Since
+(Rank₂) at `M = 4` is by definition about primitive bases (note §218.1, §219.4(iv)), §224.4 is correct in context; the
+word "primitive" should be inserted, and the citation should read *A7.2 with `M'' = 2`, `M' = 1`*. *A7.2's proof
+re-verified at this instance:* `u ≥ (e−1)M + M'' = 4 + 2 = 6`, so `\lvert P_H\rvert ≤ 8 − 6 = 2`, i.e. `p_a ≤ 1`. ✓
+
+**A10.4 Reading, and the target it produces `[D]`.** §224 is sound; its two defects are a bookkeeping slip (ordered vs
+unordered) and an implicit hypothesis. Its real content, which I endorse, is that flatness at `M = 4` forces `T` into the
+**vanishing-sums regime** with relations of length `4` or `6` — the regime where O026 §139/§149, Conway–Jones and
+Lam–Leung do apply. This answers A7.6's objection for the first time: there the separability identities had *unbounded*
+length for a primitive base, and here a **bounded** identity is *forced*, not assumed. Target for the next round:
+> *no `8`-subset `T ⊂ μ_{2^m}` with at most one antipodal pair carries three disjoint relations
+> `b_i + b_j − b_k − b_l ≡ n/2` or `b_i+b_j+b_k − b_l−b_m−b_p ≡ n/2`, with all four arc counts even (note §219.3) and
+> `\lvert e_1\rvert = \lvert e_3\rvert ≠ 0` (§218.1).*
+Finite, bounded-length, and with a field-free hypothesis — the first form of (Rank₂) at `M = 4` that a classical theorem
+could close.
+
+**The prize is not proved.**
+
+## A11. The `π`-pencil audit (A9.3(b), flagged in round 1b) — settled: the `π`-pencil **is** the known extremal line
+
+*Read for this: O026 §162(b), (d), (e), §163, §164(a), (b), §165, §167. The question put to the lane: is "`0.94`" the
+`π`-pencil's layer-2 census alone, and does it sit on top of that line's own base (rank-one) family?*
+
+**A11.1 What O026 actually charges to each pencil `[D]` (quotations located).**
+ (a) **§162(b):** "the extremal census at 8193 is at least **`C(128,62)(1 + 5·0.0634 + 0.03) ≈ 1.35·C(128,62)`**" — the
+ five-set pencil's `1.35` is explicitly `1` (**base layer**) `+ 0.317` (layer 2, five classes per pair part) `+ 0.031`
+ (layer 3).
+ (b) **§162(e):** "crude bounds spend `1 + 0.925 + 4.15 = 6.08` of the `6.84` units of the allowance at layers `0, 1, 2`
+ (**base**, one certificate per layer-1 set, five per set at layer 2)" — **the base layer is charged one unit to *every*
+ pencil**, not to the five-set pencil alone. *(Unit check: the chain's budget `13.28\,C_1 = 6.85\,\binom{128}{62}` —
+ O026's "`6.84` units" and the chain's budget are the same number.)*
+ (c) **§164(a):** the `π`-pencil's "census at layer 2: `≈ 307.8·2^{115.72} = 2^{124.0} = 0.94·C(128,62)`, **layers 0, 1, 3
+ negligible** (base needs `e_1(S) ∈ μ_{256}`, impossible by the parity principle; layer 1 needs `e_1(S)` a prescribed
+ value; at `\lvert S\rvert = 59` the top-coefficient trick fails)".
+ (d) **§165:** "the conjectured sharp form of (β″) is `2^{115.7}·308` with the **`π`-pencil extremal**" — O026 itself
+ calls the `π`-pencil extremal *at layer 2*.
+
+**A11.2 The verdict `[P]` (bookkeeping) / `[C]` (distinctness, as everywhere in A5).** §164(a)'s "layer 0 negligible" is a
+statement about the `π`-pencil's **own capture mechanism** at the base layer: a pure pair part `S` (`\lvert S\rvert = 62`)
+is captured by that mechanism only if `φ_1(\tilde W_S) = 0`, i.e. `e_1(S) = ±π_S/α ∈ μ_{256}`, killed by the parity
+principle. It is **not** the statement that the line carries no base-layer certificates. The base family is the rank-one
+family of A3 / note §217: for every `63`-set of labels `Y_1`, `π^{-1}(Y_1)` minus the hole is a certificate at the single
+parameter `γ_{Y_1}` solving `λ_γ(V_{Y_1}) = 0` — **one** linear condition on `γ`, always solvable, on every line
+(note §217: "the main term is free for every line"; O026 §162(e): the base unit is charged to every pencil). Hence:
+> **`0.94` is the `π`-pencil's layer-2 census alone, and it does sit on top of that line's own base family. The
+> comparison "five-set `1.35`, `π`-pencil second at `0.94`" of §164(a)/(b) is apples to oranges: `1.35` includes the base
+> unit and `0.94` does not.** Corrected: five-set `1.35`, **`π`-pencil `≈ 1.95`** — the `π`-pencil is the known extremal
+> line. `[X]` on O026 §164(a)'s "the `π`-pencil second at `0.94`" and §164(b)'s "the extremal census … remains the
+> five-set pencil's `1.35·C(128,62)`"; `[X]` on the chain's `2.74\,C_1` **as the known lower bound for Step B** (the
+> five-set number itself, A5.2–A5.3, stands — it is simply no longer the maximum).
+
+**A11.3 The corrected figures `[P]` (counts) / `[C]` (distinctness).** Recomputed in the lane's corrected bookkeeping
+(A5.1–A5.3: the hole's clique must be placed), carrier rooted in every clique, unit `C_0 := \binom{128}{63} = 2.032\,C_1`:
+ - base (rank one): `\binom{128}{63} = 1.000\,C_0`;
+ - layer 2: the pair parts are the `61`-sets `S ∋ y_3` with `π_S = π_0`, `≈ \binom{127}{60}/128` of them; the multiplier
+   is `E[m_S(m_S−1)] = 64·63·\frac{67·66·65·64}{128·127·126·125} = 289.7` (O026's `307.8` is the value at
+   `\lvert S\rvert = 60`); with `\binom{127}{60}/\binom{128}{63} = \frac{63·62·61}{128·67·66} = 0.4210`, layer 2 is
+   `0.4210·289.7/128 = 0.953\,C_0` (O026's own bookkeeping gives `0.936`, so the layer ratio is stable to `2\%` — as
+   A5.3 predicted; what moved is the *base unit*, which O026 omitted for this one pencil);
+ - layers 1, 3: negligible (§164(a)).
+
+| line | base | layer 2 | layer 3 | total | in `C_1` | `\log_2` |
+|---|---|---|---|---|---|---|
+| five-set pencil (A5.2, row 3) | `1` | `0.317` | `0.031` | `1.348\,C_0` | `2.74\,C_1` | `2^{124.58}` |
+| **`π`-pencil** | `1` | `0.953` | — | **`1.953\,C_0`** | **`3.97\,C_1`** | **`2^{125.09}`** |
+| budget | | | | `6.54\,C_0` | `13.28\,C_1` | `2^{126.83}` |
+
+> **Known lower bound for Step B: `≈ 3.97\,C_1 = 2^{125.1}` (the `π`-pencil), not `2.74\,C_1`.** Margin to the budget
+> **`3.35×` `=` `1.74` bits** (O026 §162(b)'s "`2.35` bits" was measured against the five-set line). Room above the known
+> extremal line: `9.31\,C_1`, not `10.54\,C_1`.
+
+**A11.4 Consequences `[D]`.** (i) The chain note (§0, §3), the chain handoff, note §207/§217 and
+`notes/fig_proof_chain.svg` should quote `≈ 3.97\,C_1` (conservatively `≈ 3.9\,C_1`) wherever `2.74\,C_1` now stands,
+with the margin `≈ 3.4×`. (ii) A9.3(c)'s expectation ("the true maximum is `(1+x)C_0` with `x ≤ 1.5`, i.e. between `4`
+and `5\,C_1`") is now met from below by an *explicit* line at `x = 0.95`: the gap between the known and the believed
+maximum is a factor `≤ 1.3`, not `≈ 1.5`. (iii) A9.3(c)'s structural claim survives and sharpens: the two known rich
+mechanisms — ideal (five-set, `x = 0.35`) and constant-term (`π`-pencil, `x = 0.95`) — are structurally exclusive, and
+the *second* is the richer. Step B's constant is therefore the question **"can one pencil carry two constant-term-type
+captures, or one with a multiplier larger than `m_S(m_S−1)`?"** — note §208.5's symmetric superposition, now with a
+named mechanism to superpose. (iv) Confidence that `a^* = 8193` is safe in characteristic `0`: unchanged at `≈ 75\%` —
+this is a better lower bound, not a new mechanism, and it is still `3.4×` inside the budget.
+
+**A11.5 Sharpest open statement of the lane, re-stated `[C]` `⟨0⟩` — (Rank₂-flat).**
+> *Let `T ⊂ μ_{2^m}`, `\lvert T\rvert = 2M`, `M ≥ 4`, containing no coset of `μ_M`, and let `f = ∏_{x∈T}(w − x)`. If `f`
+> is constant on some coset `vμ_M`, then `e_1(T) = 0`* — equivalently (note §221.1) every clique profile of `T` has
+> `u`-adic depth `≥ M−2`; equivalently `T` is a union of cosets of `μ_{M/2}`, contradicting primitivity.
+Known towards it: Theorem E / E_k and `R^{rel}` (the equality case, every field); A7.2 (a primitive rank-two base is
+nearly coset-free at every scale); note §206.4 (`e ≤ 8`); the even-arc lemma and the arc law (§219.3, §220); the depth
+law and the Smith/Fitting minor reduction (§221); and now the additive-energy identity
+`e_j\bar e_j = e_{M−j}\bar e_{M−j}` (§224, verified in A10), which at `M = 4` forces **three** bounded-length vanishing
+sums. Missing: the (E)-step — an inequality forcing one `p×p` minor of the carry-twisted system to have valuation
+`≤ 2` (§221.3) — or a classical closure of the `M = 4` vanishing-sums statement of A10.4.
 
 **The prize is not proved.**
 

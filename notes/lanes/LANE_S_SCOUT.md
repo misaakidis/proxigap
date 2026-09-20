@@ -1,0 +1,272 @@
+# LANE S — SCOUT. "Is this already in the corpus?"
+
+*Memory file of the scout lane. Read-and-search only; no experiments, no enumeration, no commits.
+Writes only here. Opened 2026-09-20.* **The prize is not proved.**
+
+## S0. The method: the fold test, run twice
+
+From `notes/THE_ORTHOCENTRE_THEOREM_20260918.md` §222 and §223, the two audits that caught
+re-derivations. §222: *"before proving, ask which object of NS1001/NS1003/O026 the statement becomes
+after the fold."* §223 refines it: *"The fold test should therefore be run twice — once through the
+fold (row space, blocks, conductor `h`) and once through the place (archimedean face: sine products,
+hump areas, `L^2`/Euclidean geometry, Galois averages)."*
+
+Pass 1 — **through the fold**: position space → row space; holes → blocks; period `M` → conductor `h`;
+profiles → records; locator → indicator in `𝔽_2[ℤ/h]`; clique → coset of `μ_{M/2^t}`.
+Pass 2 — **at the archimedean place**: → sine product `Φ`, hump areas, `‖·‖^2 = \mathrm{mean}_σ|σ(x)|^2`
+(Galois average = Euclidean norm of the coefficient vector), energies, constant-modulus data, field descent.
+
+**Coverage warning, standing.** `proxigap-corpus` `coverage`: 2026-09-14 **12.2%** of 222 commits cited;
+2026-09-07 45.3%; 2026-08-31 7.7%; 2026-08-24 **2.4%**; 2026-08-17 21.7%; 2026-08-10 9.9%;
+2026-08-03 **2.0%**; 2026-07-27 **2.0%**; 2026-07-20 **1.3%**; 2026-07-13 **1.5%**. The MCP marks
+2026-08-24, 2026-08-03, 2026-07-27, 2026-07-20, 2026-07-13 `sampled_not_swept`: *"In a sampled stretch,
+absence of a result means UNSEARCHED, not absent."* Domains: `D.coding` 314 claims, `D.cyclotomic` 112,
+`D.padic` 101, `D.combinatorics` 79, `D.lattice` 47 — the satellite domains are lightly covered.
+**§205–§224 sit in the thinnest recent bucket.** A "not found" from me on an August-or-earlier
+statement is *unsearched*, not *absent*, and I say which it is.
+
+---
+
+## S1. Concordance
+
+Columns: **object** | **where** | **one-line statement (corpus wording where quoted)** | **coordinate system**.
+Abbreviations: O = `notes/PRIZE_PROOF_O026_20260902.md`; N1 = `notes/PRIZE_PROOF_NS1001_20260906.md`;
+N3 = `notes/PRIZE_PROOF_NS1003_20260907.md`; ORTH = `notes/THE_ORTHOCENTRE_THEOREM_20260918.md`;
+LG/LA/LC/LI = `notes/lanes/LANE_*.md`.
+
+### S1.1 The fold, the ruler, the spectral gap
+
+| object | where | statement | coordinates |
+|---|---|---|---|
+| **shell closure / spectral-gap theorem** — *the strongest banked form* | **N3 §65** | *"`\hat f(i) = 0 ⟹ \hat f(bi) = 0` for every odd `b`; the zero set of `\hat f` is a union of `2`-adic shells `\{i : v_2(i) = s\}`"*; `a` consecutive vanishing frequencies force period `n/2^{⌊\log_2a⌋}`. Five lines, every `ℚ`-valued `f`, every window | Fourier on `ℤ/2^m`, characteristic 0 |
+| same, over `𝔽_{p^f}` | N3 §66 | Frobenius closure: the exact number of levels the field loses, three residue classes | finite field |
+| §65(c): why (K) is different | N3 §65(c) | mod `𝔭` the propagation lands on `σ_b^{-1}𝔭` | ramified prime |
+| **the ruler** `g(d) = 2^{v_2(d)}` | ORTH §143, §151; O :465, :872 | depth of a chord `1−ζ^d`; archimedean partner `\|1−ζ^d\| = 2\sin(πd/h)` | position space |
+| ruler identity in the chain ring | ORTH §221.1 | `1 + z^d = u^{2^{v_2(d)}}(\text{unit})` | `𝔽_2[ℤ/h]` |
+| **power-sum ruler** | ORTH §168 Cor | `T` is a union of cosets of `μ_{2^s}` `⟺ p_{2^i}(T)=0`, `i = 0..s−1` — one power sum per fold | position space |
+| window theorem | ORTH §192 | a run of vanishing records longer than twice its head forces "islands plus cliques"; (R) at every rung `2M/3 < a ≤ M`, no hypothesis on `T` | position space |
+| **depth `=` fold** | ORTH §221.1 | `v_u(1_A) ≥ M − 2^t ⟺ A` is `μ_{M/2^t}`-invariant | `𝔽_2[ℤ/h]`, clique profiles |
+| two-point depth law (the *record* analogue) | **N3 §68** | `2 \mid e_j(T) ⟺ v_2(j+1) + v_2(a−b) ≥ \log_2h + 1` | records |
+| fold = second moment; moment tower = fold tower | N3 §49(c) | `p_2 = e_1(2T)`; `‖p_r‖^2 = ½Σ_v(m_v−m_{v+h})^2` | archimedean |
+| fold is the norm of the Kummer step | N3 §120 | `E_T(X)E_T(−X)`; forgets the section in one step | tower |
+| depth-`d` butterfly | N3 §42 | `E_T(X) = ∏_{c<2^d}E_{V_c}(ζ^cX)`, mass conserved, every part fold-injective | tower |
+
+### S1.2 Vanishing sums of roots of unity (Mann, Conway–Jones, Lam–Leung)
+
+| object | where | statement | coordinates |
+|---|---|---|---|
+| **citation audit — read this first** | `notes/audit_refs_listdecoding.md` §2 | *"for `n = 2^v`, what Lam–Leung give is: every vanishing sum has EVEN WEIGHT. That is a weight statement, not a structure statement."* The *structural* claim ("an ℕ-combination of antipodal pairs") is **stronger than Lam–Leung** and the corpus has its own four-line proof (§2.3). `Proxigap/CharZeroGeneral.lean` does **not** depend on Lam–Leung `[VERIFIED by grep]` | citation hygiene |
+| Lam–Leung at `p = 2`, the complete answer at `v = ∞` | `notes/BRIEFING_FOR_A_NEW_AGENT_20260917.md` :155, :340 | `Σ N_cζ^c = 0` **iff** `N_c = N_{c+h}`; forces `A_j^V ≡ 0` in `𝔽_2[x]/(x^h−1)` as a *necessary* condition | group algebra |
+| the open form | same, :160, :426 | *"a quantitative Lam–Leung"* — Lam–Leung is complete **only at `v = ∞`** | valuation |
+| safety(1) / the point cloud is never balanced | N3 §38(c), §49(a) | fold-injective `T` never has `e_1 = 0` (Lam–Leung) | archimedean + algebraic |
+| `\|c\| ≤ 4` for the finer layer | **O §139** | the finer layer closes over the ring: Lam–Leung forces the pair-free part of `T''` to have **at most two points** | ring / descent |
+| the valuation method, `(0,2)` minor | O §149 | the `(0,2)` minor identity on the augmented twist with vanishing first power sum | Plücker / records |
+| **(K1) *is* a vanishing sum of roots of unity** | **N3 §124** | the Walsh coefficients of §123 are the roots `ζ^{σ(S)}` themselves, so every record is a subset sum | flip cube / Walsh |
+| census of a two-term line `= 3^{N/2}` (distinct subset sums) | N3 §31, :150, :512 | *"`\#\{\text{distinct subset sums of }μ_N\} = 3^{N/2}`"* — both halves of the prize are one count | subset sums |
+| Conway–Jones: where it is and is **not** used | `notes/alon_bourgain_read_in_full.md` :33 | `[CORRECTION TO THE SWEEP]` *"Mann is never cited, and Conway–Jones is **not** used for Theorem 3.1"* | literature audit |
+| Conway–Jones count `= 0` at 2-power `n` | `notes/archimedean_smart_sharpening.md` :189; `notes/baker_fixed_embedding.md` :93 | the subspace/S-unit count is the Conway–Jones vanishing-sum count, zero for 2-power `n` | char 0 |
+| the Mann count (degenerate/non-degenerate dichotomy) | `notes/BC_GEOMETRY_20260814.md` :70 | stated there; **2026-08-10 bucket, 9.9% cited — treat as lightly swept** | geometry |
+
+### S1.3 The group algebra `𝔽_2[ℤ/h]` (chain ring, radical filtration, uniserial, rank)
+
+| object | where | statement | coordinates |
+|---|---|---|---|
+| **radical filtration `=` the digits** | **N3 §116(a)** | the Hopf reading; `Λ`'s antipode `=` complement identity | `𝔽_2[ℤ/h]` |
+| uniserial cyclic modules, Loewy layers | **N3 §110(g)** | first rung `=` uniserial cyclic `𝔽_2[G]`-module of length `h/8+1` (proved at `d = h/2`, measured at `d = h/4`) | displacement calculus |
+| chain ring, normal form `u^j·(\text{unit})` | N3 §64, §122 | Dirichlet sums in `𝔽_2[ℤ/h]`; exact value `z^{h−4}(1+z^2)`; `Ψ(a,B) = u^{M−2}[M+2a]·(\text{unit})` | `R = 𝔽_2[u]/(u^h)` |
+| the two remaining kernel laws; **rank `≤ h/8 + 2`** | **N3 §67** | reflection is `R_H = 0`, pairing is translation by `h/2` | chain ring |
+| depth-2 sections are a subspace of codim `h/8+2` | N3 §63 | | chain ring |
+| chain ring stated as such | `notes/JORDAN_AND_PENCIL_20260917.md` :18; `notes/MASS_LAW_FROM_THE_UNIT_20260916.md` :15 | `𝔽_2[x]/(x^h−1) = 𝔽_2[w]/(w^h)`, `w = 1+x` | group ring |
+| **literature verdict** | `notes/LITREVIEW_physics_20260831.md` :80–:83, :160, :532 | depth `=` **Jennings/Loewy radical filtration** (Jennings 1941); chain ideal `(z^D)` `=` repeated-root cyclic code (CMSvS 1991, van Lint 1991); subgroup-norm ideal `z^{h−2^t}` `=` relative norm/trace element. Coset classification marked **🔴 "Known in substance"** | modular rep theory |
+| the carry law, half-arc form | **N3 §55** | `4 \mid e_j(T) ⟺ Σ_{S:ΣS \bmod n ∈ [0,h)}u^{ΣS} ≡ u^{h/2}Σ_{(S_1,S_2)}u^{(ΣS_1+ΣS_2)/2}` in `𝔽_2[ℤ/h]` | half-arc shadows |
+| the escape-digit law; the fold is a ring homomorphism; **three-term carry** | **O §38** | (F) fold stability; (R) dual numbers `R_{2h} = R_h[W]/(W^2)`; `a_k/2 ≡ m_k/2 + \mathrm{wrap}_k + L(ε̂)_k \bmod 2`; the wrap is `Q \bmod (2, x^h+1) = [⌊σ/h⌋ \text{ odd}]` | `(ℤ/4)[x]/(x^{2h}−1)` |
+| **the cocycle ratio** | **O §39** | the first two digits of the antipodal law, up to exceptional depths | parity halves |
+| twisted sampler coboundary | **O §56** | the lift operator `L` is the sampler coboundary `1 + σ_3` twisted by `(e_2+1) + e_1F`; **no universal orbit certificate** `[P+M]` | group ring |
+| kernel in closed form; twisted cocycle | O §41, §42 | generators, carries, product carry; fibres, a core, and the twisted cocycle | kernel |
+
+### S1.4 Polyphase / block rank and self-piercing
+
+| object | where | statement | coordinates |
+|---|---|---|---|
+| **self-pierced `⟺` dependence** | **O §137(a)** | coset-free set is self-pierced iff a lacunary polynomial vanishes on the points it lacks; any `q+1` coset interpolants are dependent | row space |
+| `[X]` on §137(c) | **O §138** | coset-free self-pierced sets **do** exist (unions of half-cosets); the block matrix factors through **two MDS codes**; the two-code criterion §138(b): `Σ_{ψ≠0}\|S_i\| ≥ M+1` | row space |
+| **polyphase rank `≤ q`** | **O §144(b)** | level-`k` unions; the full-block record gap; §144(c) (A1′) as a rank statement | polyphase |
+| level-`k` twist forced only under rank one | **N1 §5** | *"a quadratic pencil forces a level-`k` twist only if its `2^k` polyphase residues mod `q` have rank one"*; at level 2 no 4-point twist is forced | polyphase mod `q` |
+| the block theorem | **O §136** | for a word on one residue class mod `M` at rung `M+1`, the certificate is a function of the periodic part unless the twist's record blocks are linearly dependent — **field-independent** | blocks |
+| the block theorem for every census-bearing word | O §150 | rank-one pattern word with arbitrary row direction | blocks |
+| Plücker coordinates of the descended set | O §141, §142 | pierced by a half-coset twist iff one `2×2` minor of the even/odd record matrix of `T'' ⊆ μ_{2N}` vanishes | Plücker |
+| full spark at prime-power order | O §105 | the joint-depth law `[P]+[finite]` | spark |
+| the row rung | N3 §78, §79 | a set with the `2`-adic difference profile of an interval is full-spark; a fold is interval-like iff `2`-adically balanced at every level, complement-dual | row side |
+| DFT minors are rectangular Schur functions | **N3 §77** | `(TOE)`'s minors are `s_{((q+1)^j)}(ζ^S)` | Schur / DFT |
+| flatness (position-space form of §137(a)) | ORTH §219.1 | the locator constant on a virtual clique | position space |
+
+### S1.5 Pencils of block locators, (SPLIT), the fold theorems
+
+| object | where | statement | coordinates |
+|---|---|---|---|
+| **(SPLIT), original** | **O §121(c)** | *"For a two-generated module `\{Au_1 + Bu_2\}` of degree-`t` polynomials with `\gcd(u_1,u_2)=1`, bound the number of monic members that split completely over `μ_n`"* | module |
+| targeting (SPLIT): apolarity | O §122 | apolarity names the pair; the code's distance is the bracket; the energy-defect theorem | binary forms |
+| **block-locator pencil ⟹ full fibres of one rational function** | **N1 §15(b)** | if the block locators of a family lie in one pencil, the blocks are the full fibres of **one rational function of degree `M`**; names `(SPLIT)`: *"how many members of a pencil of degree-`M` polynomials split completely over `μ_n`?"* — degree count leaves room for `n/M = 128` | blocks |
+| `M = 2` settled | N1 §15(c) | Lang / Ihara–Serre–Tate with Beukers–Smyth (`126 > 88`) | torsion points |
+| general `M` short by `≈ 1.4` | N1 §15(d) | closed for full fibres only later, by Theorem R | degree count |
+| **the two-place coupling** | **N1 §16** | for blocks in one pencil the `2`-adic distance profiles satisfy `P_{B_j}(x) − P_{B_j}(x')` independent of `j`; archimedean shadow = equality of chord-product ratios across blocks; *"both places are available here, unlike at the finite place of the prize field"* | both places |
+| block rigidity symbolically | N1 §19 | blocks are fibres of one degree-`M` rational function; the half-polygon locator | symbolic |
+| the affine branch is the self-reciprocal pencil | N1 §20 | when block products are distinct | reciprocity |
+| **Theorem R (the fold is the only rich pencil)** | **ORTH §183** | block rigidity by the half-turn descent; the correspondence curve of a rich pencil *is* the geometric series; needs **14 fibres**, Newton polygon + a torsion-point theorem | position space |
+| four fibres + `ψ_3`-equivariance | ORTH §193 | a transverse pencil with four polygon fibres is the fold | equivariance |
+| **Theorem `R^{rel}`** | ORTH §222.1, §206.3 | `ψ` of degree `m = M/k` with `p` full polygon fibres each inside a fibre of `X^M`; `p ≥ 2k ⟹ ψ(ωx) = ψ(x)`. **§223: classical as a statement (Lüroth, §208.1); new as an *effective* form** | relative, `⟨any⟩` |
+| the Galois correspondence behind all of them | ORTH §208.1, §223.2(ii) | *"every proved fold statement in the chain is an effective form of it, and the thresholds (`14` fibres, four fibres, `2k` relative fibres) are three prices for the same conclusion"* | `ℂ(x)/ℂ(x^n+x^{-n})` |
+| pencil descent | O §126 | a rung-`a` pencil is two rung-`a/2` pencils on its pair-base sharing the certificate, twisted by the pair-free part | descent |
+| null sets, cliques, quotient criterion | N1 §11–§14 | divided differences and monochromatic cliques; relative to a null `(k+1)`-set the colouring is a pencil of degree `≤ t+a−2` | colouring |
+
+### S1.6 The archimedean face
+
+| object | where | statement | coordinates |
+|---|---|---|---|
+| **the archimedean face of a record** | **N3 §32** | the Galois average of `\|e_j\|^2` is an exact combinatorial energy, `\log`-free and enumeration-free | Galois average |
+| **`L^2` = Euclidean** | **N3 §47** | *"Parseval **is** the ramified residue"*; `‖x‖^2 := \mathrm{mean}_c\|σ_c(x)\|^2 = Σ_ix_i^2` — the Galois average is the Euclidean norm of the coefficient vector | `ℤ[ζ_n] = ℤ^h` |
+| **the extremal sine product** | **N3 §48(a)** | `Φ(φ) = ∏_t\sin\frac{φ−θ_t}2`, real, *"extremal for the zero count — the maximum a degree-`d` real trigonometric polynomial can have"*, with `e_{k−j}(T) = ±c\,\widehatΦ(j−k/2)`. **Core problem, geometric form:** *"An extremal sine product whose zeros are `2`-power roots of unity, no two antipodal, has full Fourier support"* | circle |
+| **hump areas** | **N3 §48(b)** | the middle coefficient is an alternating sum of hump areas; *"the coset is the unique configuration making the hump areas equal"* — the enemy is equal humps | circle |
+| the third value identity | N3 §48(d) | `[P]+[T]`; **untried on flatness** (ORTH §224 says so) | `L^2` |
+| three centres of gravity; the bell; **energies** | **N3 §49** | log-landscape balanced exactly always (Jensen, Mahler measure 1) — the wrong quantity; point cloud never balanced; signed wave balanced iff `e_{k/2} = 0`. §49(d): **`‖e_j‖^2 = R_j − R'_j = ½Σ_v(N_j(v)−N_j(v+h))^2`**, the antipodal imbalance of the `j`-th mass distribution; total wave energy `W(T) = Σ_j‖e_j‖^2 = 2^k + Σ_{l≥2}2^{k−2l}(D_l − D'_l)` with `D_l, D'_l` the numbers of **disjoint** equal-sum / antipodal-sum pairs of `l`-subsets; coset has `W = 2`; `[M]` `W(T) ≥ 2^{k−1}`. §49(f): **`ℤ[ζ_{2^m}]` is cubic — there is no hidden geometry over `\barℚ`** | archimedean / lattice |
+| additive energy = fourth moment | N3 §40 | `Σ_c\|σ_c(p_1)\|^4 = H·E(T)`; safety(4): mass of an exact zero of `e_4` is at most 57 | moments |
+| **field descent** | **N3 §45** | Schmidt's theorem (JAMS 1999; LNM 1797); *"field descent consumes exactly the constant-modulus datum"*. `[X]` **§44(c)(ii)'s "precisely the regime field descent was built for" is retracted**; it does **not** apply to the `\min(p,q) ≥ 4` two-term cases | constant modulus |
+| constant-modulus form marked `[X]` | N3 §42(g) (at :805–:808) | *"It is `N_V` itself that must be pinned, not merely its modulus profile."* `[X]` for the constant-modulus form | modulus profile |
+| the constant-modulus obstruction is a **finite difference-set list** | N3 §50(e) | `⟨3⟩`-invariance of the modulus profile; relative difference sets of the Turyn–Schmidt school; up to affine equivalence `[0], [0,2], [0,1,3]` at `N = 8` | difference sets |
+| half-arc functional / half-plane functional | N3 §51(a), §55(b) | the idiom "an arc indicator weighting a group-algebra element of `𝔽_2[ℤ/h]`"; equality case is the coset | `𝔽_2[ℤ/h]` |
+| the uncertainty principle | N3 §50 | (K1) is "Chebotarev at prime-power order"; Chebotarev's minor theorem **is** Tao's `\|\mathrm{supp}f\| + \|\mathrm{supp}\hat f\| ≥ p+1`; **false** at 2-power order (the combs violate it), **restored on the fold-injective locus** | uncertainty |
+| the archimedean constraints; flatness | O §75 | a mean identity, safety at rung 2, a second proof of §73, and flatness | archimedean |
+| arc lemma | O §88 | local safety at every conductor; *why compression is not a proof route* | arcs |
+| the trigonometric picture | O §91 | inscribed triangles with reciprocal resultants, silver and golden; elementary parity proof of the digit-1 kills | trigonometry |
+| the even-arc lemma / arc law | ORTH §219.3, §220 | parity at the archimedean place; `Σ_sz^{δ(s)}Ψ_s = 0` in `𝔽_2[ℤ/M]`. §223: **real form is N3 §48(a), credit it**; the *idiom* is N3 §51(a)/§55(b); the **parity** is what is new | both |
+
+### S1.7 Censuses
+
+| object | where | statement | coordinates |
+|---|---|---|---|
+| **five-set identity / five-set pencil** | **O §162(b)** | for any five points (any field, no polygon needed), `C_F = A_F(X^2) + XB_F(X^2)`; the best quadratic design at layer 2. **Extremal census at 8193** | layer 2 |
+| the known census figure | ORTH §208.5 `[X]`, LA A5.3 | `[X]` on `2.62 C_1`: **the known census is `2.74 C_1`**, margin factor `4.85` (chain note §3). ORTH :697 records `1.35\binom{128}{62}` = `124.515` bits, margin `2.34` bits | census |
+| **`π`-pencil** | **O §164** | `[X]` on §163(b)'s Cauchy–Schwarz reduction; corrected layer-2 residue; explicit moment inequality. **Open audit flag (lanes README, A9.3):** §164(a)'s "`π`-pencil second at `0.94`" may be its layer 2 alone; if it sits on its own main family the `π`-pencil is the known extremal line (`≈ 4 C_1`) | layer 2 |
+| **ideal pencils, the `μ`-curve, hubs** | **O §167** | pencil with kernel `q·𝔽[Y]_{≤60}`; forced twists at all layers are the pair-free subsets of the 256 curve points whose product returns to the hub; the certificate is a class modulo the kernel | `μ`-curve |
+| ideal pencil census as subset-product ratios | ORTH §213 | `γ ↔ ∏_{y∈J'}\frac{z−y}{z'−y}` — the census of an ideal pencil is the number of distinct subset-product ratios (O §167's product) | coding frame |
+| non-ideal pencils; degenerate loci | O §168 | every pair part `S` induces a small pencil on the twist space; self-similar census | pencils |
+| the shift recursion | O §169, §170 | exact anti-concentration for linear captures; layer-1 census as polygon roots of a quadratic; Möbius rigidity of the record ratio; **where the recursion stops** | recursion |
+| layer-1 census is a Littlewood–Offord problem | O §163 | `[X]` on §146(a)'s "harmless" | LO |
+| (L2) for the second record | O §153, §154 | quadratic Littlewood–Offord; the energy bound closes it (fourth moment of the embeddings) | LO / energy |
+| the layer theorem, effectivity form | O §161 | census at 8193 `≤ Σ_j(\text{pair parts of size }6…)` | layers |
+| signed relation counts at `n = 128` | O §171 | `[D]`, `λ(s) = (y_1−s)/(y_2−s)` modulo a 61-bit prime | counting |
+| the periodic side of O2, closed | O §116 | the lines every periodic set pierces, the Galois shells, ground truth at conductor 16 | periodic |
+| the constant of Step B | ORTH §210(iv), §217(c) | how many moving bases one ideal line can carry (**hubs, O §167**) — *"the one place where the conjectured answer can fail"* | Step B |
+
+### S1.8 (★′) and the TIV lattice statements
+
+| object | where | statement | coordinates |
+|---|---|---|---|
+| **(★′)** | **O §157** | the attack at 8192 on a generic-absence lattice statement: no box vector in an explicit **84-dimensional** lattice; generic with 61 bits of margin; box `2^{193.6}` | ideal lattice |
+| (★′) as a cube packing | ORTH §140(iii) | two centres of gravity give the same `γ` iff a box vector lies in `Λ_g` | lattice packing |
+| the cost | ORTH §197, §214 | a computation `≈ 2^{55}` nodes (`[X]` on `2^{54}`→`2^{39}` by a Hölder cut in §214), **to be run only on request** | enumeration |
+| **TIV at rung 3 is a theorem** | **O §101** | three power sums of a pair-free set equidistribute over the subgroup, by Bourgain–Glibichuk–Konyagin and Bourgain's Mordell estimate | exponential sums |
+| TIV improved by the geometry | O §102 | two error sources (shadow, signs); explicit constants for `h > \sqrt p` | geometry |
+| **the audit: where TIV does *not* reach** | **O §103** | the prize's residue is the rung-1 class product, and it lives in the sparse regime where §§101–102 do not reach | sparse regime |
+| TIV-freeness structurally | O §104 | the residue at the arena is a short-vector statement in one prime ideal lattice; **the only certificate is Minkowski's** | Minkowski |
+| the modular residue identified | O §113 | `1 + \#\mathrm{TIV} = (3^L + 2L\mathrm{Tr}_{K/ℚ}(u_0))/p`, `u_0` a unit of the Gauss-period field | Gauss periods |
+| per-prime decision | O §107 | BabyBear, KoalaBear, Goldilocks are TIV-free at their arena rank; **the 256-bit prize fields stay open at rank 128** | deployed fields |
+| the prize is (R)+(K)+`Δ`+(★′) | ORTH §187(?)/:2819 | *"So the prize is: **(R) `+` (K) `+` "`Δ(ℓ) ≥ 0.170` for every line" `+` (★′)**"* | chain |
+| O1/O2/O3 | `PRIZE_GRAPH.md` :190–:192 | O1 safety(3) **closed** in the ℤ-form (O §79 at 2-powers, §86 at every `p^a`); O2 closed form at O §109; **O3 cleanness/TIV at the named prime identified but OPEN** | graph |
+| `K.lattice.tiv_is_an_ntru_object` | MCP `negative_ledger` / `ask` | **SUPERSEDED** by `K.lattice.ring_sis_not_ntru` — never cite the NTRU framing | ledger |
+| `K.coding.margin_17_5_bits` | MCP `ask` | **REFUTED** — "the census margin at the prize instance is 17.5 bits" may **not** be used as support | ledger |
+
+---
+
+## S2. The five statements of §205–§224 I would most expect to be banked somewhere not yet checked
+
+§222 searched: N1 §15–§16; N3 §64–§68, §110, §116, §122; O §137–§138, §144; the MCP.
+§223 searched: N3 §48, §51(a), §55(b), §54–§55, §67, §110(g); O §137(d), §138(b)(c), §144(b).
+**Never searched by either audit:** O §38–§39, §41–§42, §56, §75, §88, §91, §105, §127, §147, §149, §153–§154,
+§158–§171; N3 §32, §34, §40, §47, §49, §77–§82, §91, §123–§126; N1 §5, §11–§14; the lane files; and the whole
+2026-07/2026-08 `sampled_not_swept` stretch.
+
+### 1. §221.2 — the carry as a `1`-cocycle, and the conjugation formula. **Expect: already banked, twice.**
+§223's table says *"the Galois-position carry `⌊gs/n'⌋` was not found | **stands** (name collision to note)"* —
+but it only compared against N3 §54–§55.
+- **`notes/lanes/LANE_G_GEOMETRY.md` G8** (2026-09-20, same lane system): *"`κ(k,l) = ⌊(k+l)/M⌋` — **the monodromy
+  of the fold is the carry cocycle** of `0 → ℤ → ℤ → ℤ/M → 0`"*, with the holonomy `D(ω)`, `ω = ζ_n^{n'}`, and the
+  residual gauge group `μ_M`. The lanes README already logs it as a round-1 result: *"holonomy `=` carry cocycle (G8)"*.
+  Same cocycle, position space instead of Galois-orbit space.
+- **O §38** carries the same floor: the wrap is proved to be `Q \bmod (2, x^h+1) = [⌊σ/h⌋ \text{ odd}]`, i.e. the
+  crossing number; **O §39 is literally "THE COCYCLE RATIO"**; **O §56** identifies the lift operator as *"the sampler
+  coboundary `1 + σ_3` twisted by `(e_2+1) + e_1F`"* and closes with *"**no universal orbit certificate**"* `[P+M]` —
+  a fence §221.3's minor reduction should be read against. **Where to look: LANE_G G8; O §38(W), §39, §41–§42, §56.**
+
+### 2. §224.2–§224.4 — the energy identity and the `E_k`/`R_k` counts. **Expect: banked in N3 §49(d).**
+§224 cites N3 §32, §47, §48(c) and stops. But §49(d) states *"`‖e_j‖^2 = R_j − R'_j = ½Σ_v(N_j(v)−N_j(v+h))^2` is the
+**antipodal imbalance of the `j`-th mass distribution** `N_j`"* — which is §224.2's `‖e_j‖^2 = A_j(0) − A_j(n/2)` in
+the corpus's own notation — and defines *"`D_l`, `D'_l` the numbers of **disjoint** equal-sum / antipodal-sum pairs of
+`l`-subsets"*, which is §224.4's `E_k` / `R_k` verbatim, inside the closed form `W(T) = 2^k + Σ_{l≥2}2^{k−2l}(D_l−D'_l)`.
+§49(d) even records *"the `l = 1` term is **exactly zero by fold-injectivity**"*. The "far from Sidon" corollary is the
+same shape as **O §127(c)**'s range *"from `u^r` (Sidon-like sets) to `u^{2r−1}` (progressions)"*, where the corpus
+already says *"the middle records are governed by the additive energy of the pair-free part"*.
+**What may genuinely survive:** the *modulus symmetry* `e_j\bar e_j = e_{M−j}\bar e_{M−j}` itself, which is a flatness
+consequence, not a general identity. **Where to look: N3 §49(d), §34(f), §40; O §127(c).**
+
+### 3. §211 — "the census is a line cut by the secant hyperplanes of `128` points on a rational normal curve."
+**Expect: banked, in a poorly-swept stretch.** The whole frame exists in the 2026-08-13/16 geometry cluster:
+`notes/GEOMETRY_BRAINSTORM_DECISIVE_20260814.md` :16 (*"members are the **t-secant flats of `n` marked points on the
+rational normal curve**"*, with a dictionary row *"`δ`, `t = ⌊δn⌋` | secant order | which secant variety `σ_t` of the
+packet we test membership of"*); `notes/FROM_SCRATCH_GEOMETRY_20260813.md` :49–:62 (*"quantify the secant
+non-genericity of 2-power torsion packets on the rational normal curve"*); `notes/BC_GEOMETRY_20260814.md` :6, :18, :29;
+`notes/FLAT_LATTICE_20260814.md` :31, :107 (osculating flats); `notes/ORCH_the_square_root_point.md` §2;
+`notes/BRAINSTORM_five_lenses_20260813.md` §5 (Cayley–Bacharach rigidity); and
+`notes/CHECK_MMP_SINGULARITIES_20260816.md` :18 records *"**R95 identified `Syn_t` as secants of the rational normal
+curve**"*. Coverage for those buckets is 9.9% (2026-08-10) and 21.7% (2026-08-17), with 2026-08-03 at 2.0% and
+`sampled_not_swept` — so the MCP will *not* find this for you; grep will.
+**Where to look: the six notes above, plus `notes/LITREVIEW_PROMPT_20260814.md` :56–:57 and
+`notes/LITREVIEW_20260814_claims_CA_to_CF.md` :251, :265 for what the literature sweep already concluded.**
+
+### 4. §211/§213 — interleaved decoding and the "product code with a Fourier-twisted metric" frame.
+**Expect: partly banked in the descent/rs-mca material.** `notes/descent_certificate_roadmap.md` :126–:150 already
+derives *"the descent target for general words is the **2-interleaved RS code at level `n/2`** — exactly the
+interleaved-list objects of the rs-mca [harness]"*, with an interleaved-agreement indicator
+`2·\mathbf1\{A(y)=B(y)=0\}` and the observation that *"the condensate lives in the interleaved sector, as the structure
+predicts"*. `notes/deployment_reachability_amortization.md` :62, :122 and
+`notes/cluster_count_covered_cells_degree_stratified.md` :243–:274 price interleaved MCA (680 Thm 4.7 makes it free)
+and record the `r`-fold Lemma-2.10 cost. **Not found** anywhere: the words "Metzner" or "Kapturowski" — that specific
+radius `d'−2` appears only in ORTH §211 and `notes/HANDOFF_20260920_LANES.md`, so the *identification with
+Metzner–Kapturowski* looks genuinely new; the *interleaved frame* does not.
+**Where to look: `notes/descent_certificate_roadmap.md`, `notes/coding_reframe.md`, `notes/rs-mca/`,
+`notes/deployment_reachability_amortization.md`; and LANE_I for what the coding lane has already re-derived.**
+
+### 5. §224.1 / §219.2 — the constant-modulus datum (`\|σ(κ)\| = 1` for every `σ`) as the input field descent wants.
+**Expect: the corpus has already fenced this, with an `[X]`.** §224 ends *"§45's field descent, whose hypothesis is
+precisely a **constant modulus datum** — which item 1 now supplies"*, as an untried next step. But **N3 §42(g)** (at
+:805–:808) marks exactly this `[X]`: *"It is `N_V` itself that must be pinned, not merely its modulus profile"* —
+*"`[X]` for the constant-modulus form"*; **N3 §45(b)** retracts §44(c)(ii)'s *"precisely the regime field descent was
+built for"* and concludes *"Therefore Schmidt's field descent does not apply to the `\min(p,q) ≥ 4` two-term cases"*;
+and **N3 §50(e)** reduces the obstruction to *a finite difference-set list* (`⟨3⟩`-invariance of the modulus profile;
+`[0], [0,2], [0,1,3]` at `N = 8`). §224's datum is a *different* constant-modulus statement (about `κ`, not `N_V`), so
+this may not be a duplicate — but it must be stated against those three fences, not as a fresh opening.
+**Where to look: N3 §42(g), §44(c)(ii), §45, §46, §50(e).**
+
+### Also worth a check before anyone claims them
+- §216's `δ^* = (1−ρ) − 1/[G:H^*] − 1/n = ½ − 1/128 − 1/2^{20}`: check `notes/degree_capacity_dichotomy.md` and the
+  2026-08 "answer point" rounds; **not yet searched by me**.
+- §215's *"the program is about a pair (code, symmetry group)"* and the secant-variety census for any linear code:
+  same 2026-08 geometry cluster as item 3.
+- §206's *"what the rank cannot see: padding"*: compare **N1 §5** (level-`k` polyphase rank one) and **O §143** (unaligned
+  sets, pierced iff the completion by the defect is pierced at rung `M+1−m`) before calling padding/core new.
+
+---
+
+## S3. Standing notes
+
+- **Do not cite** `K.coding.margin_17_5_bits` (REFUTED) or `K.lattice.tiv_is_an_ntru_object` (SUPERSEDED →
+  `K.lattice.ring_sis_not_ntru`). `M.dirt_demand_26_4` is SUPERSEDED → `M.dirt_bound`.
+- **Open quarantine item** (MCP): the size of the kernel `K` — `n^3/16` (O §40) against `n^3/2` (O §45–§46), *"a factor
+  of 8 apart, in the same arc, both stated without noting the discrepancy"*. Unresolved; flag it if a lane leans on `|K|`.
+- **Citation hygiene, load-bearing:** `notes/audit_refs_listdecoding.md` — Lam–Leung gives the *weight* statement
+  (`W(2^v) = 2ℕ`, Cor 5.6), not the *structure*; Remark 5.3 says the structural representation **fails for `r ≥ 3`**.
+  Cite the corpus's own four-line proof for the structure.
+- The MCP `negative_ledger` returned **empty** for the technique string "archimedean / L2 / energy / sine product" —
+  that is an *unindexed* technique name, not a clean bill; re-query with a narrower technique before relying on it.
+
+**The prize is not proved.**

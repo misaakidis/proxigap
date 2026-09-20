@@ -56,6 +56,44 @@ after a round of tasks, **ask the lanes for insight and directions before assign
 Lane A was sent and then stopped by the user before any work; nothing was sent to G or C. **Do not restart the lane agents
 without the user's say-so.**
 
+## The gate (standing, from the approved plan of 2026-09-20)
+
+Draft → **S** (fold test twice: through the fold — row space, blocks, conductor `h`; and at the archimedean
+place — NS1003 §32/§47/§48/§49) → **R** (proofs, tags, attribution, consistency) → commit only on a `commit`
+verdict. Bookkeeping commits do not need the gate. Two cheapenings R proposed and the orchestrator adopted:
+- **Header contract.** Every item of a draft opens with its tags `[·] ⟨·⟩` and, for anything `[P]`, one line
+  `fold: → X; place: → Y` naming the corpus object it becomes, or `not found, swept N`.
+- **The scout's verdict travels with the draft**, so R verifies the attribution instead of reconstructing it.
+- **Send a draft whole**, never in pieces: the cross-section consistency checks are where three of R's twelve
+  findings came from.
+- R2 (in `LANE_R_REVIEW.md`) holds the standing gaps for the scout; the concordance must index **the lane
+  files** too — three of the four re-derivations caught so far were banked one lane over, not one note over.
+
+**Parametric discipline (user, 2026-09-20).** Every statement in `(n, N, a, M, e, k, p, B)`; the prize
+constants appear only in a final instantiation section. R flags any prize number inside a statement.
+
+## Round 2 results (2026-09-20) — the gate paid for itself
+
+Of the statements checked: **three corrections, two attributions, one wrong constant**, and one doubted step
+confirmed. All are carried by orthocentre note §225.
+- **A — the census moves the critical path.** O026 §164(a)'s "`0.94`" is the `π`-pencil's *layer 2 alone*, on
+  top of its own free base layer, so the known lower bound for Step B is **`≈ 3.97 C_1`**, not `2.74 C_1`;
+  margin `3.35×` (**1.74 bits**), room `9.31 C_1`. **Step B, not (Rank-core), is now the critical path.**
+  Also: §224.4's "five unordered relations" is **three**, and `p_a ≤ 1` needs **primitive**.
+- **G — R^rel verified with one error**: the numerator has degree `≤ 2m−1`; the right object is `x·Δ` with
+  `\deg_xΔ ≤ 2m−2` (as §206.3 writes). Threshold `p ≥ 2k` stands; add `char F ∤ M`, name Artin (not Lüroth),
+  and note that R^rel never uses the polygon — it applies to virtual cliques.
+- **R — twelve findings on §221/§224**, three blocking; the Smith/Fitting step is valid over a chain ring.
+- **S — concordance opened**; §224.2's energy is NS1003 §49(d) verbatim, §221.2's carry cocycle is in G8.
+- **C — field-tag audit**; `⟨2⟩` is not a tag, §224.1 is `⟨any⟩` and formal, hence vacuous over `𝔽_r`.
+- **I — new names**: Wei's generalized-Hamming-weight hierarchy for `μ ≤ p−e`, `k ≤ e`; codes over finite chain
+  rings for §221; folding `=` effective Lüroth for R^rel. And a negative: Step B on short codes is a
+  **constant-weight count, not a decoding radius**, so no classical list-size bound binds.
+
+Round 3 tasks issued: A → Step B mechanisms and their superposition (the exclusivity theorem); G → the
+domination lemma (D′₂-dom); C → the `V = ∞` stratum of (GR_r); I → the partial-burst metric, with a literature
+pass now authorised; S and R on demand.
+
 ## Taking over (for the next orchestrating agent)
 
 - Read in this order: **`notes/HANDOFF_20260920_LANES.md`** (the current handoff); `notes/HANDOFF_20260920_CHAIN.md`; `notes/THE_PROOF_CHAIN_20260920.md`; orthocentre note §205–§213

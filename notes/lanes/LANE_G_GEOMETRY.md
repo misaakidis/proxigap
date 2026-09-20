@@ -22,9 +22,37 @@ field tags `⟨any⟩ ⟨0⟩ ⟨r⟩`. Sources: "the note" `=` `notes/THE_ORTHO
 - **Formulated**: (D′) as a statement about the bundle (G8.4): *constant image line on a coordinate flat*, carry-free gauge.
 - **G12** `[D]`/`[C]`: insight and directions (opinion): the danger is the twisted layer (superposition of forced twists), not the clique
   layer; promising route `=` link dichotomy `+` propagation of the direction `+` flat census; three ranks `(ρ_L; μ, k)`, `μ = k` on cores expected.
-- **Open, sharpest form**: (D-fold) of G6.5 / G10 — concentration of directions for the `M × e` carrier pencil; equivalently the census
+  `[X]` *on "`μ = k` on cores": **false**, note §212 — counterexamples `(μ,k) = (63,1)` (general line, full-rank burst with periodic locator)
+  and `(2,4)` (comb line at depth two). What survives: same depth, `μ ≤ p−e`, `k ≤ e`, `μ+k ≤ p`, `μ = k = 2` exactly at depth one.*
+- **Open, sharpest form (round 1)**: (D-fold) of G6.5 / G10 — concentration of directions for the `M × e` carrier pencil; equivalently the census
   of split points on a cone over a scroll with `Σε_i ≥ 2` (first case: rank-4 Segre quadric `=` O026's (IB′)-type incidence; conic `=` rung two
-  on the quotient).
+  on the quotient). *(Still open; superseded as the lane's头line target by (D′₂-dom), below.)*
+
+*Round 2 (2026-09-20) — verification only, after note §211–§224. No new derivations; the fold test of §222–§223 was run twice on
+everything claimed here, and nothing in G13–G14 is claimed as new.*
+- **What §211–§224 change for this lane `[D]`.** (i) **Three ranks** `ρ_L, μ, k` are now the official grading (§211.1) and **(D′) is
+  `ρ_L ≡ 1` on a coordinate flat**, not "`μ = 1`" — G12.3(b) integrated, `[X]` on §210.1. (ii) `[X]` *`μ = k` on cores is false* (above):
+  (Rank-core) and the twist half of (D′) are **two** theorems, so this lane's route to (D′₂) can no longer borrow the error side.
+  (iii) **G2.2 is the list-size theorem of interleaved decoding** (§211.2: `≤ \binom{n'−ρ_L}{m−ρ_L}`, sharp; `C_1` `=` the list size of a
+  rank-one burst), and G1.2's `2.03\,C_1` is **step III of the whole proof** (§217.1: the main term is free for every line, no inverse
+  theorem needed; what is missing is only an upper bound `≤ 11.2\,C_1` on non-periodic cores). (iv) The lane's census is finite geometry:
+  *the points of a line of `ℙ^{63}` on the secant hyperplanes of `128` points of a rational normal curve* (§211.3, §215.1); deep holes are
+  the points on **no** secant hyperplane (§213.3), and Segre-type arc rigidity is the finite-geometry cousin of "a rich line is a fold".
+  (v) The symmetry is the critical subgroup `H^* = μ_{8192}`, `δ^* = \tfrac12 − \tfrac1{128} − 2^{-20}` (§216): the clique layer is the
+  *free, symmetric* term; the **broken** part (twists, hubs, superpositions) is exactly what this lane must bound.
+  (vi) New machinery this lane should now use, all `⟨0⟩` and all on the archimedean face: flatness `=` rank two at a virtual clique
+  (§219.1), the even-arc lemma (§219.3), the arc law `Σ_sz^{δ(s)}Ψ_s = 0` (§220), the depth law `v_u(1_A) ≥ M−2^t ⟺ μ_{M/2^t}`-invariance
+  and the carry cocycle (§221), the `L^2`/Sidon identities (§224). *Discipline (§223): run the fold test twice — through the fold (row
+  space, blocks, conductor `h`) and through the place (NS1003 §32/§47/§48).*
+- **Verified this round (G13) `[P]`:** **Theorem R^{rel}** (§222.1, proof at §206.3) — statement true; the degree count is correct **only
+  with the trivial factor divided out** (`x·(\text{degree} ≤ 2m−2)`, as §206.3 writes it; **§222.1's restatement drops the `x·` and is off
+  by one**, and with `2m−1` the threshold `p ≥ 2k` fails for every `k ≥ 2`); the descent is complete but rests on three unnamed steps;
+  "any field" is safe exactly under **`\mathrm{char}\,F ∤ M`** (characteristic `2` with `M` a `2`-power is *vacuous*, not false), and
+  separability is automatic from the existence of one full fibre.
+- **Pending integration, still not marked (G7 → G14.1):** the index-`0` block is **not** discardable at rung `M+1`; the exact sentence for
+  chain note T3(c) is in **G14.1**.
+- **Open, sharpest form (round 2)**: **(D′₂-dom)** — the domination lemma of **G14.2**: the number of *forced twists* of a line does not
+  grow with its envelope rank `e`, so the twisted layer of every line is dominated by a comb line's and Step B stays a comb-line quantity.
 
 ---
 
