@@ -21,7 +21,7 @@
 | step | status |
 |---|---|
 | 1–4: one certificate per parameter; the periodic layer is `≤ \binom{n'}{k'+1}` **for every line**; contraction and padding are lossless; what a core must satisfy | **`[P]`**, no hypothesis on the line |
-| 5: **(Rank-core)** | **`[C]`** — deficiency *measured*: at the first period the family has **4** free dimensions modulo the global rotation, **4** relations kill it, §224.4 guarantees **3** in general and **6** when pair-free. **Pair-free branch closes iff no six relations share a hyperplane** (computation running, `experiments/ns1009_pairfree_branch.py`); the `p_a = 1` branch is **short by exactly one relation** |
+| 5: **(Rank-core)** | **`[C]`** — deficiency *measured*: at the first period the family has **4** free dimensions modulo the global rotation, **4** relations kill it, §224.4 guarantees **3** in general and **6** when pair-free. `[T]` **the pair-free branch does NOT close by counting** (`experiments/ns1009_pairfree_branch.py`, exact): the `490` relation vectors fall into `200` projective classes in the `4`-dimensional quotient, and **one hyperplane — normal `(1,−3,1,−3)` — carries `55` of them**, so six relations need not span. *Independence, not counting, is the obstruction — as Lane I warned.* The `p_a = 1` branch is short by exactly one relation |
 | 6: (D′₂-dom′) | `e^* ≥ 4` closes with the direction lemma; `e^* = 2` is the hub count, **now a theorem**; the bridge is `[C]` |
 | 7: Step B → (Step B-2) → **(Inv)** | (Inv) is a finite conductor-free matching; `[T]`: of `10395` pairings, `10011` cheap and `6690` of maximal rank, **residue 165** |
 
@@ -88,7 +88,7 @@ flatness relations); gluing is dead (twist flats are pairwise transverse); the c
 
 ## 5. Next moves
 
-1. **Finish the pair-free branch** (`ns1009`); then the `p_a = 1` branch — one relation, sought in Lane A's two untapped
+1. **The degenerate hyperplane.** `ns1009` has answered the counting question negatively, so the pair-free branch now needs one of: *(a)* a proof that no configuration can have **all** its guaranteed relations inside the `(1,−3,1,−3)` hyperplane (the relations that hold are determined by the configuration, so this is a real further constraint and is **not** settled by the computation); or *(b)* an extra mechanism excluding exactly those `55` classes. Then the `p_a = 1` branch — one relation, sought in Lane A's two untapped
    full-strength sources (the remaining flatness identities; §224.2 at non-zero lag).
 2. **The Fitting gap**: an upper bound on `v_u(D_p)`.
 3. **The (Inv) residue**: classify the 165 pairings by hand.
