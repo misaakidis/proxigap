@@ -1293,3 +1293,47 @@ this same bound in the earlier vocabularies).
 symmetric and arithmetic stratum discharged — to the **single incidence bound (Inc)** on trivial-stabiliser lines. That is
 the most the induction across octaves can do: it isolates the core, it does not crack it. *I will not present (Inc) as
 "one clean statement away"; it is the hard theorem, and it is unproved.* **The prize is not proved.**
+
+---
+
+## 31. The Jacobian determinant: one bit per octave, the discriminant, and (Inc) as a critical-locus statement (2026-09-21; ungated; `[P]`/`[T]`/`[D]` as marked)
+
+There are three Jacobians in the image, and they are the same object read in the three coordinate systems of §1.
+
+**31.1 Dynamics — the Jacobian is `2`, its log is the entropy** `[T]`. The fold `z ↦ w = z²` has `dw/dz = 2z`, so `\lvert
+dw/dz\rvert = 2` on the circle — *constant*. Its logarithm is the **Lyapunov exponent `\ln 2`** (verified: `E[\log\lvert f'\rvert]`
+under the arcsine law `= 0.6949 ≈ \ln 2`), which is **one bit destroyed per octave** — the McMillan/rank doubling (§8.4,
+§24) is this Jacobian. The logistic form `x ↦ 4x(1−x)` has `f'(x) = 4(1−2x)`, zero at the **critical point** `x = ½`
+(`z = ±i`, the `√2`-at-`45°` point), where the two sheets branch: *the Jacobian vanishes exactly at the fixed point of the
+mirror.*
+
+**31.2 Algebra — the Jacobian is the Vandermonde, its square the discriminant** `[T]`. The change of variables
+roots `↦` records, `(x_1,…,x_k) ↦ (e_1,…,e_k)`, has Jacobian `∂(e)/∂(x) = ±∏_{i<j}(x_i − x_j)` — the **Vandermonde**, whose
+square is the **discriminant** `∏_{i<j}(x_i−x_j)²`. For the polygon itself,
+> **`\mathrm{disc}(x^n − 1) = ±\,n^n`** (verified `n = 4, 8, 16`), and it factors into **chords** `x_i − x_j = x_j(x_i/x_j − 1)`.
+
+*This is the diameter lemma M1 as a Jacobian:* the discriminant is a product of chords, it vanishes iff two roots
+collide, and its only prime is `\{2\}` together with `n` — so over `𝔽_r` (`n` a unit) `x^n − 1` is **separable**, the
+polygon is étale, no two vertices ever collide, and *that is exactly why the `𝔽_r` fingerprint of §1.6 is faithful*: the
+Jacobian is a unit at `r`. The `n^n` is the same `n` whose bits set the horizon (§17).
+
+**31.3 The proof — the census lives on the critical locus of the parameter map** `[D]`, the reframing. The safety side
+counts, for a line `ℓ`, the map
+> **`γ : \{`certificates `T\} → ℙ¹`, `T ↦ −A_uV_T/A_wV_T`**, and `\#\mathrm{Bad}(ℓ) = \lvert\mathrm{image}\,γ\rvert`.
+
+`(Inc)` (§30.4) is the statement that this map is `O(1)`-to-one — i.e. that its **Jacobian is generically non-zero**. Its
+**critical locus** — where the Jacobian drops rank and many `T` pile onto one `γ` — is exactly the scroll's `W(T) = W(T')`
+locus (§25), and *that locus is forced only by a shared symmetry* (§28): **the symmetric strata (regimes b, c) are the
+critical points of the parameter map, and the generic stratum is its regular part.** Hence:
+> **(Inc) `⟺` the critical locus of `γ` is contained in the symmetric strata** — everything already counted (§27).
+
+`[T]` The toy confirms the regular part is *empty of certificates*, not merely `O(C_1)`: **40 random (horizon-trivial)
+lines at `(16,8,2)` and `(16,8,3)` gave `\#\mathrm{Bad} = 0`** — a generic line has no bad parameter at all; the entire
+census is carried by the critical locus. So the honest form of the open core is:
+> **(Inc′) `[C]`.** *Off the symmetric strata the certificate variety is empty (`γ` has no critical values there).*
+
+This is the cleanest statement the whole induction reaches, and it is still the hard theorem — a *"the discriminant of the
+certificate system vanishes only on the symmetry locus"* claim, the Jacobian criterion behind `(★)/(F)`, `(Loc)`,
+`(D′₂-dom′)`. **It is not proved.** The Jacobian names the difficulty exactly — *the excess census is the critical locus of
+the parameter map, and its vanishing is a symmetry* — and, as everywhere in this document, "and nothing else is critical"
+is the step that is open. **The prize is not proved.**
