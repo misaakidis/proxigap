@@ -124,6 +124,42 @@ everything claimed here, and nothing in G13–G14 is claimed as new.*
   alias-blind part**. `[P]` **(C-res) answered negatively**: same-sign multiplicity is capped at `3` (a `4`-fold merge forces
   `x_3 = y_3`), so mass `≤ 20`; and the parity split puts each part at conductor `n'` after one unit factor, where the floor is
   **squared** — every merge pattern clears it. **(Inv) holds over `𝔽_r`.**
+- **Round 9 (G23): §244 (deconvolution) in this lane's coordinates.** `[P]` **The Berlekamp–Massey solution module *is* the kernel
+  scroll** (Lane I's question): syndromes are linear in the word, so `𝒦_γ = \ker(M_u + γM_w)` is a pencil of Hankel kernels and
+  `⋃_γℙ(𝒦_γ)` is T3(c)'s scroll — G3's Kronecker reading and G6's transversal flats apply verbatim. `[X]` *on angle 1 as stated:*
+  G2.2 already gives `\#\{\text{certificates of one }γ\} ≤ \binom{n−a'}{t−a'}` over every field, **but that is not (Q)**, which
+  counts parameters; and its equality case is `𝒦_γ = H_{X_0}` `⟺` the Hankel matrix has a Vandermonde factorisation `⟺` **`f_γ`
+  is within distance `a'` of the code**, a `γ` the staircase counts at a far higher rung. *Per-parameter and census extremality
+  are different phenomena.* `[C]` **The gap alone forces nothing on `Λ`; gap `+` splitness does.** So §244's localisation is
+  **(Loc)**: *a codimension-`c` flat with more than `(1−δ)\binom{ν−c}{m−c}` split locators is `H_{Y_0}` up to a bounded
+  correction* — the **inverse theorem for G2.2**, identical to (MC-sharp) (G16.5) and G10.3's stability. **One open problem under
+  three names**, now the lane's headline target; two-term lines are its equality case, not a counterexample. In Schubert terms
+  (angle 2): *a flat meets the split locus in coordinate-flat numbers only if it is a Schubert flat of the osculating flag.*
+- **Round 10 (G24): (Loc) at its first cases.** `[P]` **The half-coset family is not an exception.** A union of `2j ≥ 4`
+  half-cosets in distinct cliques is a pair-free twist; its flat has codimension `m+j` and carries `\binom{n'−2j}{m−j}` split
+  locators against a coordinate flat's `\binom{2n'−m−j}{m−j}` — a ratio `≤ (2/3)^{m−j}`, **exponentially below the threshold**.
+  Structurally: it is extremal for *rank*, never for *incidence count*, so it tests (Rank-core), not (Loc). `[P]` **(Loc) holds
+  at `c = 1`**: by the star recursion, a non-evaluation `φ` has `Z(φ) ≤ (1−δ_0)\binom{ν−1}{m−1}`, `δ_0 = \frac{ν−m}{m(ν−1)}`,
+  and iterating, `Z > (1−δ)\binom{ν−1}{m−1}` forces `Ω`-apolar (Prony/Hankel) rank `r ≲ δm(ν−1)/(ν−m)`. **Honest limit:**
+  `δ_0 → 0`, and the true gap is a *constant* `≈ (ν−m)/ν`, realised by two-point functionals — i.e. **(Loc-1 sharp) = G10.3**,
+  whose missing input is the `d`-point Littlewood–Offord bound of O026 §169. **Mechanism** (and it survives raising `c`): the
+  star recursion on derived functionals, exceptional labels `=` apolar nodes; general invariant
+  `ε(Σ) = \#\{y : \mathrm{ev}_y ∈ Σ^⊥\} ≤ c`, with **`ε(Σ) = c ⟺ Σ = H_{Y_0}`**, so (Loc) reads "`Z` near-maximal
+  `⟹ ε ≥ c − O(1)`". **The `d`-point LO lemma is now the single bottleneck of (Loc), (MC-sharp) and (Deconv′) together.**
+- **Round 11 (G25): the CLT route.** `[P]` **`w = c`** — Halász's moment dimension is my codimension, since prescribing `w`
+  power sums `=` prescribing `e_1..e_w` (Newton) `=` `w` linear conditions on the locator coefficients; but his flat is the
+  *specific* **moment flat**, not an arbitrary one. `[X]` **`d ≠ c`** — O026 §169's `d` is the apolar rank of a *single*
+  functional (`c = 1`), with a `(d−1)`-dimensional **ratio** space; `c` and `d` are the two axes of one rectangle and (Loc)
+  needs both. `[P]` **The corpus's Halász theorem applies verbatim** (`μ_s ⊂ 𝔽_p^×` is our setting; §6's tilted decoupling to
+  constant weight is Lean-checked), giving `Z(\text{moment flat}) = O(\binom νm/ν^{c−1})` — **a factor `(ν/2)^{c−1}` below the
+  coordinate flat for every `c ≥ 2`**: a *second* verified family after the half-cosets. `[D]` **(Loc) is a dichotomy, not a
+  stability statement**: every condition is linear in the subset-products `∏_{y∈I}(u−y)`, so the problem is anticoncentration
+  of a **multiplicative walk**, whose only degeneracy is a node *on the polygon* — which is the coordinate flat. So the gap is
+  a factor of the **group size**, not a constant, and "bounded correction" `=` `ε(Σ)` exactly. `[X]`/`[C]` **The break is
+  Step 3**: the multiplicative analogue of "`w` power sums determine `w` points" is the energy of a **Möbius** step, i.e.
+  **O026 §171's `R_k^±`, measured not proved**, and heavy exactly at the antipodal and polygon–label points — precisely the
+  flats (Loc) must except. `[D]` **Nguyen–Vu closes the loop**: its GAP conclusion is "`λ` dihedral" by O026 §170, which is
+  G18's closed form, and it delivers (Loc) with correction `εν`; the last mile is `εν → O(1)`.
 
 ---
 
@@ -1217,5 +1253,237 @@ was large enough.*
 **5. Next `[D]`.** (i) Ask Lane I for the literature pass of item 2 — specifically whether any **effective** Tate–Voloch
 is known for tori, since that and only that would convert (K) from a hypothesis into a theorem. (ii) Give Lane C item 4
 for the normalisation check. (iii) The Fitting-gap upper bound of G21.3 remains the open object on the (Rank-core) side.
+
+**The prize is not proved.**
+
+## G23. §244 (deconvolution) in this lane's coordinates: the key-equation solution module **is** the kernel scroll; G2.2 is the per-parameter extremal comparison and is already proved; the localisation statement is the *inverse* theorem for G2.2, which is this lane's standing open problem under three names `[P]` / `[X]` / `[C]`
+
+*Round 9. Parametric: domain `μ_n`, dimension `N`, rung `a`, error weight `t = n−N−a`; key equation
+`S_γΛ_T ≡ Ω \bmod z^N`, `\deg Λ_T = t`, `\deg Ω < t`, so the conditions are the coefficients in degrees `[t, N)` —
+**`a' := N−t` of them, `= a` at rate `½`.* **fold: → chain note T3(c) / §199.4 (kernel scroll), G3's Kronecker reading,
+G2.2; place: → NS1003 §65 (a spectral gap forces periodicity) — the theorem §244 wants to deconvolve.**
+
+**1. The solution module of the key equation *is* the kernel scroll `[P]` `⟨any⟩` — Lane I's question, answered in one
+line.** Syndromes are **linear in the word**, so `S_γ = S_u + γS_w` and the gap conditions are a pencil of Hankel
+matrices: with `M_•` the `a'×(t+1)` Hankel matrix of `S_•` (`(j,i) \mapsto S_{j−i}`),
+> **`𝒦_γ := \{Λ : [z^j](S_γΛ) = 0,\ t ≤ j < N\} = \ker(M_u + γM_w)`, and `⋃_γ\,ℙ(𝒦_γ)` is the kernel scroll.**
+
+So the Berlekamp–Massey solution module is the scroll of T3(c) verbatim, **G3's Kronecker reading applies to it** (column
+indices `ε_i`; `\mathrm{codim}(S ⊂ ℙK_{\rm gen}) = Σε_i − 1`; the scroll is linear iff the pencil is rank one), and
+**G6's transversal flats `Σ_c` are its rulings**. *Certificates of `γ` = the split points of `𝒦_γ`;* the fold is the
+same construction for the quotient code, which is why T3(c) and the unfolded key equation are one object at two scales.
+
+**2. `[X]` on angle 1 as stated: G2.2 is the per-parameter comparison, and it is already a theorem — but it is not (Q).**
+`𝒦_γ` has codimension `≤ a'` in `F[z]_{≤t}`, so **G2.2 gives, over every field and with no hypothesis,**
+> **`\#\{\text{certificates of one }γ\} ≤ \binom{n−a'}{t−a'}`, with equality for a coordinate flat `H_{X_0}`, `|X_0| = a'`.**
+
+*But (Q) counts parameters, not certificates per parameter*, so this bound — though sharp — is not (Q), and the extremal
+case is not even a threat. **Identification of the extremal case `[P]`:** `𝒦_γ = H_{X_0}` iff the row space of the Hankel
+matrix is `\mathrm{span}\{\mathrm{ev}_x\}_{x∈X_0}`, iff `S_{γ,m} = Σ_{x∈X_0}c_xx^{−m}` — i.e. iff the syndrome is a sum
+of `a'` geometric sequences (the Kronecker/Vandermonde factorisation of a Hankel matrix of rank `a'`), iff
+> **`f_γ` lies within distance `a'` of the code.**
+
+Such a `γ` is bad at the far higher rung `t`, where the staircase already counts it, and below half the minimum distance
+there is one certificate per parameter (§209's end **S**). **So per-parameter extremality and census extremality are
+different phenomena, living at different rungs** — a distinction the framing should keep.
+
+**3. What deconvolution really needs `[C]` `⟨any⟩` — and it is this lane's standing open problem.** *The gap alone forces
+nothing on `Λ`:* `𝒦_γ` is a flat of codimension `a'`, full stop — no periodicity, over any field, for any filter. What
+forces structure is **gap `+` splitness**, and splitness is exactly what the G2 lemmas measure. So §244's "the condition
+localises on one factor" is, literally, "the flat is a **coordinate** flat", i.e. the conditions are evaluations — the
+filter's nulls. Hence
+> **(Loc)** — *a flat of codimension `c` in `F[Y]_{≤m}` holding more than `(1−δ)\binom{ν−c}{m−c}` split locators is
+> `H_{Y_0}` up to a bounded correction* — **the inverse theorem for G2.2.**
+
+This is the same statement as **(MC-sharp)** (G16.5) and as **G10.3's stability for G2.1**: *one open problem under three
+names*, and §244 now supplies the fourth and the best motivation. **Two-term lines escape precisely because their flat
+*is* a coordinate flat** (their conditions are termwise) — so they are the equality case of G2.2, not a counterexample to
+(Loc), and (Loc) predicts they are the *only* escape.
+
+**4. Angle 2, briefly `[D]`.** The osculating flag of the rational normal curve filters by "vanishes to order `≥ j` at a
+point"; a coordinate flat `H_{Y_0}` is the Schubert condition of that flag at `|Y_0|` **distinct** points, and the
+Wronskian degree condition of NS1003 §35 / §242 is the Schubert condition for the *pair*. So (Loc) is a **Schubert-position
+statement**: *a flat meets the split locus in coordinate-flat numbers only if it is itself a Schubert flat of the
+osculating flag.* If a theorem of this shape exists it will be in osculating-flag Schubert calculus (Eremenko–Gabrielov;
+Mukhin–Tarasov–Varchenko — **from memory, unverified**), and that is the literature request I would make.
+
+**5. Next `[D]`.** (Loc)/(MC-sharp) is now the lane's single headline target, with §244 as its motivation and item 1 as
+its setting; the `e^* = 2` half through the window (G17.4) and the Fitting-gap upper bound (G21.3) stay live.
+
+**The prize is not proved.**
+
+## G24. (Loc) at its first cases: the half-coset family is **not** an exception — it sits an exponential factor below the coordinate-flat threshold — and (Loc) at `c = 1` is true, proved exactly, with the honest stability window `[P]` / `[C]` / `[D]`
+
+*Round 10. Parametric: label set `Ω`, `|Ω| = ν`; `K = F[Y]_{≤m}`; `Z(Σ) :=` the number of `m`-subsets `I ⊂ Ω` with
+`V_I ∈ Σ`; `H_{Y_0} := V_{Y_0}F[Y]_{≤m−c}` for `|Y_0| = c`. No prize constant. **fold: → G2.1/G2.2 (O026 §147(a)) and
+G23.2's Hankel/Vandermonde rank — the apolar rank below is the same invariant; place: → NS1003 §48(a) (the extremal
+zero count) and O026 §169(a) (the subset-ratio Littlewood–Offord bound), both banked.***
+
+**0. Taking Lane I's vacuity result on board `[D]`.** `S := ΩΛ^{-1} \bmod z^N` exists for every `Λ` with `Λ(0) ≠ 0`, so
+the gap hypothesis is *empty* and the whole content is **pencil restriction `+` splitness**. That is G23.3 in the
+strongest form and it makes (Loc) the only surviving question, as the coordinator says.
+
+**1. (b) first, as instructed — the half-coset test, and the outcome is the clean one `[P]` `⟨any⟩`.** A union of
+`k = 2j ≥ 4` half-cosets of `μ_M` in **distinct** `μ_M`-cosets is, at the fine level, exactly a **pair-free `2j`-subset
+`c` of the fine polygon** (fine labels `=` half-cliques), and the family completing it is the twist flat of G15.0. Put
+the count in G2.2 normalisation at the fine level: labels `\tildeν = n_2 = 2n'`, subset size `\tilde m = 2m` (each
+completed coarse label contributes its two fine labels), ambient `F[Z]_{≤2m}`. Then
+> `Λ_c = W_c·F[Z^2]_{≤2(m−j)}` has `\dim = m−j+1`, hence **codimension `\tilde c = m + j`**, and carries exactly
+> **`\binom{n'−2j}{m−j}`** split locators (choose the completing coarse set `S`), while a *coordinate* flat of the same
+> codimension carries **`\binom{\tildeν−\tilde c}{\tilde m−\tilde c} = \binom{2n'−m−j}{m−j}`**.
+
+Their ratio is `∏_{i=0}^{m−j−1}\dfrac{n'−2j−i}{2n'−m−j−i}`, every factor lying in `\big[\tfrac{n'−m−j+1}{2n'−2m+1},
+\tfrac{n'−2j}{2n'−m−j}\big]`, i.e. **strictly below `1` and bounded away from it** (at rate `½` and bounded `j`, between
+`\tfrac12` and `\tfrac23`). Hence
+> **the half-coset family carries a factor `≤ (2/3)^{m−j}` *fewer* split locators than a coordinate flat of its own
+> codimension — exponentially below the threshold.** **(Loc) is untouched; at this threshold the exception is not an
+> exception.**
+
+*Why, structurally `[D]`.* A coset-free self-pierced union is a counterexample to the **coset** conclusion of
+(Rank-core)/Theorem E, not to the **coordinate-flat** conclusion of (Loc). The two statements have different
+conclusions and different extremal configurations, and this computation separates them: `O026 §138(c)`'s family is
+extremal for *rank*, never for *incidence count*. **"Bounded correction" in (Loc) does not have to absorb it.**
+
+**2. (a) `c = 1`: (Loc) is true, and the exact form is easy `[P]` `⟨any⟩`.** Write a functional as
+`φ(V_I) = Σ_{j≤m}a_je_j(I)`. For `y ∈ Ω` define the **derived functional** `φ^{(y)}(G) := φ((Y−y)G)` on
+`F[Y]_{≤m−1}` (labels `Ω∖y`). Two facts: `φ^{(y)} ≡ 0 ⟺ φ ∝ \mathrm{ev}_y`; and `m\,Z(φ) = Σ_{y∈Ω}Z_{Ω∖y}(φ^{(y)})`
+(each `I` counted through its `m` elements). If `φ` is proportional to **no** evaluation, every `φ^{(y)} ≠ 0` and G2.1
+(`D = 1`) gives `Z_{Ω∖y}(φ^{(y)}) ≤ \binom{ν−2}{m−2}`, so
+> **`Z(φ) ≤ \dfracνm\binom{ν−2}{m−2} = \Big(1 − \dfrac{ν−m}{m(ν−1)}\Big)\binom{ν−1}{m−1}`:**
+> **a hyperplane with more than `(1−δ)\binom{ν−1}{m−1}` split locators, `δ < δ_0 := \tfrac{ν−m}{m(ν−1)}`, *is*
+> `H_y` — exactly, with no correction at all.**
+
+**Iterated form `[P]`.** Call `φ` *`Ω`-apolar of rank `≤ r`* if it kills `W·F[Y]_{≤m−r}` for some monic `W` of degree
+`r` split over `Ω` (equivalently `φ ∈ \mathrm{span}` of `r` osculating evaluations at points of `Ω` — the **same
+Hankel/Prony rank** as the Vandermonde factorisation of G23.2). If `φ^{(y)}` has rank `≤ r−1` then `φ` has rank `≤ r`
+(multiply `W` by `(Y−y)`), so by induction on `r`:
+> **rank `> r` `⟹` `Z(φ) ≤ ∏_{i<r}(1−δ_i)\binom{ν−1}{m−1}`, `δ_i := \dfrac{ν−m}{(m−i)(ν−1−i)}`**, whence
+> **`Z(φ) > (1−δ)\binom{ν−1}{m−1}` forces `φ` to be `Ω`-apolar of rank `r ≲ δ·\dfrac{m(ν−1)}{ν−m}`** — *the flat is
+> `H_{Y_0}` for a set `Y_0` of that size.* This is the explicit "bounded correction" asked for.
+
+**3. The honest limit of item 2, and what the sharp statement is `[C]`/`[D]`.** `δ_0 = \tfrac{ν−m}{m(ν−1)}` tends to `0`
+(`≈ 2/ν` at rate `½`, `≈ 1/m` for small `m`), so **the proved stability window is narrow** and the correction degree
+`≈ δν` is a bounded *fraction*, not a bounded *number*. The truth is much stronger, and I can locate it exactly: the
+runner-up to an evaluation is the **two-point functional** `φ = c_1\mathrm{ev}_{y_1} + c_2\mathrm{ev}_{y_2}`, for which
+`I ⊇ \{y_1,y_2\}` always works and `I` meeting exactly one never does, so
+> `Z(φ) = \binom{ν−2}{m−2} + \#\{I ∌ y_1,y_2 : V_I(y_1)/V_I(y_2) = −c_2/c_1\} ≤ \binom{ν−2}{m−2} + \dfrac{\binom{ν−2}m}{ν−m−1}`
+(O026 §169(a)), i.e. `≈ \tfrac{m−1}{ν−1}\binom{ν−1}{m−1}` — **a factor `≈ m/ν` below the maximum, a *constant* gap.**
+So the sharp form of (Loc) at `c = 1` is
+> **(Loc-1 sharp) `[C]` `⟨any⟩` — `φ` not an evaluation `⟹ Z(φ) ≤ \binom{ν−2}{m−2} + E`**, i.e. **G10.3**, restated:
+> the true `δ` is `≈ (ν−m)/ν`, a constant, and the missing input is the Littlewood–Offord bound for functionals of
+> more than two points (O026 §169 supplies exactly the two-point case; `d`-point is its open "conic" problem).
+
+*So (Loc) does not fail at `c = 1` — it is true, and the programme's real deficit is quantitative, in one named lemma.*
+
+**4. (c) The mechanism, in one sentence, and it survives raising `c` `[P]`/`[D]`.**
+> **The mechanism is the star recursion on derived functionals — `φ ↦ φ^{(y)}`, `Σ ↦ Σ_y := \{G : (Y−y)G ∈ Σ\}` — with
+> the exceptional labels being exactly the apolar (Prony/Hankel) nodes**; it is a rank argument on the evaluation
+> matrix, and the osculating flag enters by itself, since `φ^{(y)} ∝ \mathrm{ev}_{y'} ⟺ φ ∈ \mathrm{span}\{\mathrm{ev}_y,
+> \mathrm{ev}_{y'}\}` (with `y' = y` giving `\mathrm{ev}_y` and its derivative).
+
+It survives raising `c` because **G2.2's own proof is this recursion with the codimension carried**: `Σ_y` has
+codimension `c−1` if `\mathrm{ev}_y ∈ Σ^⊥` and `c` otherwise, and at most `c` labels are of the first kind. That gives
+the right general invariant:
+> **`ε(Σ) := \#\{y ∈ Ω : \mathrm{ev}_y ∈ Σ^⊥\} ≤ c`, and `ε(Σ) = c ⟺ Σ = H_{Y_0}` exactly** (the `c` evaluations then
+> span `Σ^⊥`). **So (Loc) at general `c` is: `Z(Σ)` near-maximal `⟹ ε(Σ) ≥ c − O(1)`,** and "up to a bounded
+> correction" means precisely "all but boundedly many of the `c` conditions are evaluations". That is the statement to
+> prove, and item 2's induction is its `c = 1` instance.
+
+**5. Next `[D]`.** (i) Run the `ε`-bookkeeping through G2.2's induction to get the general-`c` analogue of item 2 —
+mechanical, and it will carry the same narrow window. (ii) The window widens to a constant only through
+(Loc-1 sharp) `=` G10.3 `=` the `d`-point Littlewood–Offord problem of O026 §169; **that single lemma is now the
+bottleneck of (Loc), (MC-sharp) and (Deconv′) at once.** (iii) Schubert (G23.4) stays parked as instructed.
+
+**The prize is not proved.**
+
+## G25. The CLT route: `w = c` confirmed by Newton, `d ≠ c` (they are the two axes of one two-parameter family), the corpus's Halász theorem verifies (Loc) on the moment flats at every codimension, and the break is Step 3 for the *multiplicative* walk — O026 §171's relation counts `[P]` / `[X]` / `[C]` / `[D]`
+
+*Round 11. Parametric: `Ω = μ_ν ⊂ F^×` the labels, `K = F[Y]_{≤m}`, flats `Σ` of codimension `c`, `Z(Σ)` the split-locator
+count; `q := |F|`. Sources: `notes/halasz_w2_proof.md` (moment curve, tilted decoupling, Lean-checked inputs),
+O026 §169 (`d`-point functionals), §170 (Möbius rigidity), §171 (the signed relation counts `[M]`).
+**fold: → G2.2 and G24's `ε(Σ)` bookkeeping; place: → NS1003 §32/§47 (`L^2 =` Euclidean geometry) — the characteristic
+function is the same object one place further out.***
+
+**1. (a) The dictionary, settled `[P]` `⟨any⟩` (`\mathrm{char}\,F ∤ w!`).** Halász's condition is
+`Σ_{a∈M}v_a = z` with `v_a = (a,…,a^w)`: the first `w` **power sums** of `M` are prescribed. By Newton's identities that
+is equivalent to prescribing `e_1,…,e_w`, i.e. to the first `w` coefficients of the locator `V_M`. Those are `w`
+**homogeneous linear** conditions on the coefficient vector `(a_0,…,a_m)` of `K` (`a_j = ±c_ja_0`). Hence
+> **`w = c`: the moment dimension *is* the codimension.** *But the converse fails:* Halász's flat is the **specific**
+> codimension-`c` flat "the first `c` coefficients are prescribed" — the **moment flat** — not an arbitrary one. So the
+> corpus proves the (Loc) *upper bound* on one family of flats, not (Loc).
+
+`[X]` **`d ≠ c`.** O026 §169's `d` is the number of points of a **single** functional (`c = 1`) — its apolar/Prony rank
+in the sense of G24.2 — and the associated Littlewood–Offord problem lives in the `(d−1)`-dimensional **ratio** space.
+So `c` and `d` are **two different axes** of one two-parameter family: *`c` conditions, each of complexity `d_i`.*
+Halász's theorem runs along the `c`-axis at `d = 1`; O026 §169 runs along the `d`-axis at `c = 1`; **(Loc) needs the
+rectangle.**
+
+**2. What the corpus's theorem already gives us `[P]` `⟨r⟩` — a second family far below the threshold.** The Halász
+setting *is* ours (`μ_s ⊂ 𝔽_p^×` with `s = ν`, `p = q`, `w = c`), and §6's tilted decoupling passes from signs to
+**constant weight `m`** (Lean-checked: `TiltedDecoupling.lean`), giving `Λ_{\max} ≤ ρ_{\rm tilt}\binom νm(ν+1)` with
+`ρ_{\rm tilt} = O(ν^{−c})`. Hence for the moment flat of codimension `c`
+> **`Z(\text{moment flat}) = O\big(\binom νm/ν^{\,c−1}\big)`, against a coordinate flat's `≈ (m/ν)^c\binom νm`:**
+> **the moment flat sits below by a factor `≈ (ν/2)^{\,c−1}` at rate `½`, for every `c ≥ 2` — unconditionally.**
+
+*So (Loc) now has two verified families:* the half-coset/twist flats (G24.1, factor `(2/3)^{m−j}` below) and the moment
+flats (factor `(ν/2)^{c−1}` below). Both are *far* below, which is the shape (Loc) predicts.
+
+**3. (b) The right form of (Loc) is a dichotomy, not a stability statement `[D]`/`[C]`.** Write a general flat by its
+annihilator: `Σ^⊥ = ⟨φ_1,…,φ_c⟩`, `φ_i = Σ_jc_{ij}\mathrm{ev}_{u_{ij}}`. Then `φ_i(V_I) = Σ_jc_{ij}\prod_{y∈I}(u_{ij}−y)`,
+so **every condition is linear in the subset-products `P_u(I) = ∏_{y∈I}(u−y)`**, and taking discrete logarithms the
+problem becomes anticoncentration of the **multiplicative walk**
+> `I \mapsto Σ_{y∈I}\,\ell(y)`, `\ell(y) := \big(\log(u−y)\big)_{u∈\text{nodes}} ∈ (ℤ/(q−1))^{\#\text{nodes}}`.
+
+**The degeneracy is exactly the coordinate flat:** if a node `u` lies in `Ω`, then `P_u(I) = 0` for every `I ∋ u` — the
+step is undefined, the walk collapses, and the fibre is the containment condition `I ⊇ \{u\}`. Therefore
+> **(Loc), correctly posed:** *either some node lies on the polygon — peel it off and recurse, which is the `ε(Σ)`
+> bookkeeping of G24.4 — or the walk is non-degenerate and Littlewood–Offord gives `Z(Σ) ≤ \mathrm{poly}·\binom νm/ν^{\,c}`,
+> **a factor of the group size below the threshold, not a constant.***
+
+*This answers the coordinator's item (b) better than asked:* the CLT route does not "widen the window to a constant" —
+it **removes the window**, because anticoncentration is an overwhelming bound wherever it applies. The constant-gap
+stability picture was an artefact of the star recursion. **"Bounded correction" in (Loc) `=` the set of nodes that lie
+on the polygon**, which is `ε(Σ)` exactly.
+
+*The fixed-size obstruction is not fatal `[P]`:* `halasz_w2_proof.md` §6 carries out precisely the decoupling the
+coordinator names — exponential tilting at `q = m/ν` plus the tautological inequality
+`X_z·q^m(1−q)^{ν−m} ≤ ρ_{\rm tilt}` — at a cost of one factor `(ν+1)`, and it is machine-checked. **Constant weight is
+solved; do not spend a round on it.**
+
+**4. (d) Which step of Halász breaks, and it is one named object `[X]`/`[C]`.** Step 1 (characteristic function) and
+Step 2 (level set `⟹` resonance) are group-theoretic and transfer to multiplicative characters verbatim; Step 4 (layer
+cake) is formal; §6 (decoupling) is done. **Step 3 is the break.** There the load-bearing input is the diagonal-exactness
+of the top energy: additively, "`w` power sums determine `w` points" (proved, Lean-checked). Multiplicatively the
+analogue is the energy of the subset-product map — for `d = 2`, the number of solutions of
+`λ(y_1)λ(y_2) = λ(y_3)λ(y_4)` for the **Möbius** step `λ(y) = (u_1−y)/(u_2−y)` — and that is **exactly O026 §171's signed
+relation counts `R_2^±, R_3^±, R_4^±`, which are `[M]` measured, not proved**, and which §171 reports as *trivial at a
+random point, mild at an odd polygon point, and heavy at the antipodal point* (`7.9×, 30.5×, 116×`).
+> **The bottleneck, sharply: a *proof* of diagonal-exactness for the multiplicative energy of a Möbius image of the
+> polygon — O026 §171 as a theorem rather than a measurement — away from the dihedral points.** That supersedes
+> "the `d`-point bound is missing" (G24.5) as the statement of the obstruction.
+
+*And the break is at the right place:* §171's heavy points are the antipodal and polygon–label points, i.e. **exactly the
+degenerate flats (Loc) has to exclude anyway.** The method fails precisely where the statement must have an exception.
+
+**5. (c) The inverse direction, and it closes a loop this lane already walked `[D]`.** Nguyen–Vu: concentration
+`ρ ≥ ν^{−C}` forces all but `εν` of the steps into a proper symmetric **GAP of bounded rank**. In the multiplicative
+model a bounded-rank GAP of `F^×` is a bounded-rank progression in the exponent; "all but `εν` of the values of a Möbius
+map on the subgroup `μ_ν` lie in one" is a rigidity hypothesis, and **O026 §170 is its classification: three incidences
+determine the map, and the maps with all incidences are the dihedral ones `y ↦ ωy`, `y ↦ ω/y`** — whose image is the
+polygon itself, a rank-one GAP (a subgroup). So
+> **inverse-LO conclusion `=` "`λ` is dihedral" `=` "the node is a polygon point or its antipode" `=` (Loc)'s exceptional
+> flat**, and the transfer runs through **Möbius rigidity, which this lane already put in closed form in G18** (the
+> record-plane line arrangement, the twelve-term vanishing sum, (Inv)).
+
+*What "all but `εν` coordinates in a GAP" becomes for a flat:* **`Σ^⊥` is spanned by evaluations at labels up to `εν`
+exceptional labels** — i.e. `ε(Σ) ≥ c − O(εν)`. So the inverse theorem delivers (Loc) **with correction `εν`**, and the
+last mile is sharpening `εν` to `O(1)`. *That is a much better starting point than the star recursion's `δν`, and it is
+the same invariant.*
+
+**6. Next `[D]`.** (i) Prove §171's `R_k^±` for the Möbius step — the `d = 2` multiplicative diagonal-exactness — which
+by items 3–4 closes (Loc) at `c = 1` with a group-size gap, hence (Loc-1 sharp)/G10.3 outright. (ii) Then the rectangle:
+`c` conditions of complexity `d_i`, where the walk lives on `Σd_i` nodes and Halász is `w`-uniform. (iii) Ask Lane A for
+the GAP-to-coset half; give Lane I the Nguyen–Vu transfer. (iv) `ε(Σ)` stays the bookkeeping in both routes, so nothing
+is lost if (i) fails.
 
 **The prize is not proved.**

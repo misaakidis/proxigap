@@ -88,6 +88,25 @@ below are hand evaluations of closed forms and are shown. Tags `[P] [T] [M] [C] 
   no mass at all**, so the gate has nothing to weigh; their differences are short only in the termwise case that
   already escapes. And **(GR_r) `⟹` the deconvolution bound** (finite flatness absorbs pointwise failures by Bézout),
   so the two do not collapse — **the weaker one drops**. One obligation, not two.
+- **(Fib) proved, and NS1002 §27 field-tested (C19, round 3)** `[P]`/`[X]`: **(Fib) is `⟨any⟩`** — the last step closes
+  by iterating `R^{rel}` on the quotient (`d ∣ m`; `ψ = χ(x^d)` by the Lüroth degree count; `k` is preserved so
+  `p ≥ 2k` survives; induct on `m`). **But the gap is inert in it** `[X]` — `R^{rel}` needs only the fibres, so the
+  content is deriving the fibre hypothesis from the gap: *gap `→` Padé `→` rank `k` `→` pencil `→` NS1001 §15(b)
+  `→ R^{rel}`*, all `⟨any⟩` **except NS1001 §15(b), whose tag is now load-bearing and unverified**. O026 §138(c) is
+  the **equality case**, not a counterexample: the conclusion is **`μ_{M/k}`-periodic**, and at `k = 2` that is a
+  half-coset union exactly. **NS1002 §27:** the split, the conductor halving and the accumulation are all `⟨any⟩` —
+  **the machine transfers, the base does not** (O026 §99 `=` NS1003 §32's Galois energy, `⟨0⟩`). And the base is
+  where my gate lives: the descent halves the mass while squaring the floor, so **the mass gate replaces §99 as the
+  base over `𝔽_r`** once `\frac{n}{2^{j+1}}\log_2\frac{\lvert S\rvert}{2^j} < 2\log_2q`.
+- **Gate vs Halász (C20, round 3)** `[P]`/`[D]`: **not two factors of one product formula — two instances of one
+  method** (a `2k`-th moment over a dual group `=` an additive-energy count) at two different dual groups. The shared
+  object is the **energy identity**, and **NS1003 §32(a) is the multiplicative-side Halász input** — the corpus has
+  held both halves since July. Gate `=` **pointwise, consumes integrality**; Halász `=` **aggregate, consumes none**.
+  (a) Halász is **already an `𝔽_p` theorem**, its only input `⟨any⟩` (char `> w`) and Lean-checked — but it cannot
+  replace §99 (pointwise); it replaces those *uses* of §99 that are censuses. (b) The decoupling is already done
+  (tilting, Lean-checked): cost `(s+1)`, needs `m ≳ 4\ln s`. (c) **Inside sweep #10's wall**, because our atoms
+  `u_x + γw_x` are **line-dependent** — the same wall as C18.3 in Fourier language: *no energy bound, just as no
+  height*.
 
 ---
 
@@ -1370,5 +1389,187 @@ free in every characteristic — but it gives minimality, not periodicity; the m
 `⟨any⟩` substitute is a fibre count (C18.2). (2) No short sub-collection exists; the conditions are line-dependent and
 weightless. (3) Not the same statement, but (GR_r) implies the one we need. **Net: deconvolution adds nothing new to
 this lane's ledger, and removes one entry from it.**
+
+**The prize is not proved.**
+
+---
+
+## C19. (Fib) proved `⟨any⟩` — and it is `R^{rel}` iterated, with the gap **inert**; O026 §138(c) is its **equality case**, not a counterexample; and NS1002 §27's fold descent is a **field-free machine with a `⟨0⟩` base** that my gate can replace `[P]` / `[D]` / `[X]`
+
+*Symbolic; nothing computed. `F ⊇ μ_n`, `n = Mn'`, `\lvert F\rvert = q`; `S ∈ F[[z]]`, `Λ` of degree `t`, gap length
+`a = N − t`. Parametric; no prize constants.*
+
+### C19.1 (a) The statement, with the quantifier order fixed `[P]`
+Lane I's lemma (`Λ(0) ≠ 0 ⟹ ∃S: SΛ ≡ Ω`) forces the order: **`S` is given first** — it is the line — and `Λ = Λ_T` is
+the unknown certificate. With `S` fixed the gap is *not* vacuous: by C18.1 (Padé) the solutions are the multiples of
+one minimal `Λ_{\min}`, which is the core.
+> **(Fib) `[P]` `⟨any⟩`.** *Fix `S`. Let `T ⊂ μ_n` satisfy `S\,Λ_T ≡ Ω \pmod{z^N}`, `\deg Ω < t`, and suppose the parts
+> `T ∩ C_y` are `p` **full polygon fibres of one rational function `ψ` of degree `m = M/k`**, each contained in a fibre
+> of `X^M`. If `p ≥ 2k` then every such fibre is a coset of `μ_m`, so **`T` is a union of `p` cosets of `μ_{M/k}`.**
+
+**Why it is immune to the vacuity lemma, in one sentence:** the fibre hypothesis is a condition on the *set* `T` alone,
+and Lane I's lemma moves only `S` — it can make any `Λ` admissible but cannot make `T`'s parts fibres of a
+degree-`M/k` map.
+
+### C19.2 (b) The last step closes — by iterating `R^{rel}` on the quotient `[P]` `⟨any⟩`
+`R^{rel}` gives `ψ(ωx) = ψ(x)` for some `ω ∈ μ_M∖1`, of order `d > 1`. Three steps, each field-free:
+1. **`d ∣ m`.** `⟨ω⟩` permutes each polygon fibre and acts freely on it (`ωx = x` only at `0, ∞`), so `d` divides `m`.
+2. **`ψ = χ(x^d)`,** `\deg χ = m/d`: the fixed field of `x ↦ ωx` is `F(x^d)` by the degree count
+   `[F(x):F(x^d)] = d` — valid over any field containing `μ_d`. *(This is §223's "`R^{rel} =` Lüroth", made effective.)*
+3. **Descend and repeat.** A `ψ`-fibre is the `x^d`-preimage of a `χ`-fibre, hence a union of `m/d` cosets of `μ_d`;
+   its image is a full polygon fibre of `χ` inside a fibre of `X^{M/d}`, and the `p` images stay distinct (distinct
+   values). The ratio `k' = (M/d)/(m/d) = k` is **unchanged**, so `p ≥ 2k` still holds and `R^{rel}` applies again.
+Induction on `m` terminates at `\deg χ = 1`, where the fibre *is* a single coset of `μ_m`. ∎
+> **Nothing blocks it.** The step "periodicity of `ψ` `⟹` periodicity of `T`" is not an extra hypothesis; it is the
+> induction, and every link is a degree count over a field containing `μ_n`.
+
+### C19.3 (c) O026 §138(c) is the **equality case** `[P]` — and the conclusion must be `μ_{M/k}`, not `μ_M`
+§138(c): a union of `k ≥ 4` half-cosets in distinct `μ_M`-cosets is coset-free and self-pierced. A half-coset is a
+coset of `μ_{M/2}`, i.e. a full fibre of `x ↦ x^{M/2}`, so `m = M/2` and `k = M/m = 2`; `p ≥ 4 = 2k` ✓.
+- **If (Fib)'s conclusion read "`μ_M`-periodic", §138(c) would refute it** — those sets are coset-free by construction.
+- **(Fib)'s conclusion reads "`μ_{M/k}`-periodic", and at `k = 2` that is "`μ_{M/2}`-periodic" — which is exactly what
+  a union of half-cosets is.** So §138(c) satisfies the conclusion; it is the equality case, not a counterexample.
+> **`[P]` The fibre hypothesis does *not* exclude half-coset unions — it produces them, and it is sharp: §138(c)
+> realises the bound for every `p ≥ 2k` at `k = 2`.** (Consistently, Theorem E already says a rank-two base on `2e`
+> cliques *is* a half-coset union, §205.5.) **Verdict on the currency: fibres buy `μ_{M/k}`-periodicity, the ruler
+> bought `μ_{M/2^{⌊\log_2a⌋}}`-periodicity. They are different goods, and the fibre currency is the weaker one
+> whenever `k > 2^{⌊\log_2a⌋}`.**
+
+### C19.4 The honest demotion: in (Fib) the gap does **nothing** `[X]`
+`R^{rel}` needs only the `p` fibres and `p ≥ 2k`; **the gap hypothesis is never used.** So C18.2 as I proposed it is
+true but is not a deconvolution theorem — it is `R^{rel}` with decoration. `[X]` on the framing (not on the statement).
+The content is therefore entirely in **deriving** the fibre hypothesis from the gap, and that chain already exists:
+> **gap (`S` fixed) `\xrightarrow{\text{Padé, }⟨any⟩}` `Λ` a multiple of the core
+> `\xrightarrow{\text{rank }k,\ ⟨any⟩}` the `V_{D_y}` lie in a pencil
+> `\xrightarrow{\text{NS1001 §15(b)},\ ⟨any⟩?}` the parts are full fibres of one degree-`M` map
+> `\xrightarrow{R^{rel},\ ⟨any⟩}` `μ_{M/k}`-periodic.**
+Every link is field-free *except* that NS1001 §15(b)'s tag I have not verified line by line — **that is the one tag to
+check, and it is now the load-bearing one.** If it is `⟨any⟩`, the ruler has a complete field-free substitute for the
+rank-`k` case.
+
+### C19.5 Task 2 — NS1002 §27's fold descent: the machine is `⟨any⟩`, the **base** is `⟨0⟩` `[P]`/`[D]`
+
+| step | statement | tag | what forces it |
+|---|---|---|---|
+| **(a) the split** | `F = G(X^2)H`, `H = H_e(X^2)+XH_o(X^2)` `⟹` `[X^{2j}]F = [X^j](GH_e)`, `[X^{2j+1}]F = [X^j](GH_o)` | **`⟨any⟩`, any commutative ring** | pure index bookkeeping; no roots of unity, no Galois |
+| **(b) the conductor halving** | `E_S = \tildeE_P(X^2)E_Q(X)`, `P` the antipodal pairs | **`⟨any⟩`** | `(1+ζ^sX)(1+ζ^{s+n/2}X) = 1−(ζ^2)^sX^2`, i.e. only `ζ^{n/2} = −1`; and `ζ^2` generates `μ_{n/2}` |
+| **(c) accumulation over `⌈\log_2a⌉` levels** | `2^jq_j ≤ q + (\lvert S\rvert − 2^j\lvert S_j\rvert)`; depth `= ⌈\log_2a⌉` | **`⟨any⟩`** | integer bookkeeping on degrees and sizes |
+| **(d) the base** | termination needs non-lacunarity: O026 §99 `=` NS1003 §32's `R_j > R'_j` ("equal-sum pairs beat antipodal-sum pairs") | **`⟨0⟩`** | a **Galois-energy** inequality at the archimedean place — `\mathrm{mean}_σ\lvertσe_j\rvert^2` |
+
+> **`[P]` Verdict: the descent is a field-free machine with a characteristic-zero base.** This is *better* news than
+> the ruler: §27(b)(i) already observes that it re-derives THE_PROOF's staircase "from the product structure rather
+> than from the Galois action on power sums". **So the staircase has two proofs, and the second one transfers** —
+> contra the natural reading of C16.2, the fold being a symmetry at `r` is enough to run the descent. What does *not*
+> transfer is the bottom.
+
+**`[D]` And the bottom is exactly where my gate lives — the two fit.** The descent is C12.4's shape **(F_a)** run
+`u = ⌈\log_2a⌉` times: at level `j` the conductor is `n/2^j`, the degree `h_j = n/2^{j+1}`, so the floor
+`q^{2\lvert J\rvert/h_j} = q^{2^{j+2}\lvert J\rvert/n}` **squares at every level** (C17.1), while `\lvert S_j\rvert ≤
+\lvert S\rvert/2^j` **halves**. Hence the reach condition
+> **`\dfrac{n}{2^{j+1}}\,\log_2\dfrac{\lvert S\rvert}{2^j} < 2\log_2q`**
+is satisfied for all `j` beyond a threshold that grows only logarithmically in `\lvert S\rvert`. **So over `𝔽_r` the
+`⟨0⟩` base (d) can be replaced by the mass gate, provided the descent is run far enough** — the descent drives mass
+down and floor up simultaneously, which is the one situation in which C12.3's "the wall is degree, not size" is not
+the binding constraint, because the fold descent *is* the degree move.
+> **`[C]` `⟨r⟩` (for Lanes A and I, who are building on §27):** *the fold descent plus the mass gate is a field-free
+> substitute for O026 §99 as the base of the descent, at every conductor where `\frac{n}{2^{j+1}}\log_2\frac{\lvert
+> S\rvert}{2^j} < 2\log_2q`.* **Build on §27 — its machine is `⟨any⟩` — but do not build on its base; replace it.**
+
+**The prize is not proved.**
+
+---
+
+## C20. Gate vs Halász: **not two factors of one product formula — two instances of one method at two dual groups**; the shared object is the energy identity, and NS1003 §32(a) is the multiplicative-side Halász input. Our census is **inside** sweep #10's wall, for the same reason C18.3 gave: the line's atoms have no height and no energy bound `[P]` / `[D]`
+
+*Symbolic; nothing computed. Sources: `notes/halasz_w2_proof.md` (`[P]`, parts Lean-checked),
+`notes/delta_N_vs_sweeps_10_11.md`, sweeps #10/#11/#18. Parametric; `q = \lvert F\rvert`, polygon size `s`, subset size
+`m`, moment order `w`, conductor `N`, degree `h = φ(N)`. No prize constants except the line marked **⟦prize⟧**.*
+
+### C20.1 The verdict: one method, two dual groups `[P]`/`[D]`
+Both machineries are the **same three-step move** — *(i) a `2k`-th moment over the dual of a group is exactly an
+additive-energy count; (ii) Markov/AM–GM on that moment; (iii) sum up* — run at two different dual groups:
+
+| | gate (C17.1) | Halász (`halasz_w2_proof.md`) |
+|---|---|---|
+| dual group | `\mathrm{Gal}(ℚ(ζ_N)/ℚ) ≅ (ℤ/N)^×` — **multiplicative** characters of the polygon | `\widehat{𝔽_p^w} ≅ 𝔽_p^w` — **additive** characters |
+| moment | `2`nd: `Σ_σ\lvertσα\rvert^2 = h\,μ(α)` | `2w`-th: `Σ_η\lvert P(η)\rvert^{2w} = p^wR_w` |
+| the energy | **NS1003 §32(a): `Σ_u\lvertσ_ue_j(T)\rvert^2 = \tfrac n2(R_j − R'_j)`** | `R_w = \#\{2w`-tuples matching in the first `w` power sums`\}` |
+| assembler | AM–GM `⟹ \lvert N(α)\rvert ≤ μ^{h/2}` | Markov `+` layer cake `⟹ S = O(p^w/s^w)` |
+| conclusion | **pointwise**: *this* `α ∉ 𝔓` unless `μ ≥ q^{2\lvert J\rvert/h}` | **aggregate**: `\max_z\Pr[·] = O(1/s^w)` |
+| what it consumes | **integrality** (a norm, a product formula) and a conductor | **nothing arithmetic** — arbitrary `v_a ∈ 𝔽_p^w` |
+
+> **`[P]` The shared object is the energy identity, and the corpus has held both halves since July without joining
+> them: NS1003 §32(a) *is* the multiplicative-side Halász input.** Its `R_j − R'_j` ("equal-sum pairs beat
+> antipodal-sum pairs") is literally an additive energy of `j`-subset sums, computed as a Galois average — the exact
+> analogue of `Σ_η\lvert P\rvert^{2w} = p^wR_w`.
+
+**Are they two factors of one product formula? No `[D]`.** The gate *is* a product formula — `∏_v\lvertα\rvert_v = 1`,
+split into an archimedean factor bounded by `μ^{h/2}` and a finite factor `≥ q^{\lvert J\rvert}`; Halász is a Fourier
+inversion whose `ξ = 0` term is the annealed `p^{-w}`. The analogy *(archimedean factor ↔ `ξ=0` term; finite factor ↔
+the `ξ ≠ 0` resonance)* is structurally right, but **the gate's finite factor is the very event Halász assigns a
+probability to, not a factor of Halász's product.** They are not halves of one inequality.
+> **What each sees that the other cannot — the orchestrator's suspicion, confirmed and sharpened.** The gate certifies
+> **one** relation exactly, and pays for it with integrality: it cannot say how many relations there are. Halász
+> bounds the **whole family's** largest fibre, and pays nothing arithmetic: it cannot certify any single sum non-zero.
+> **This is the aggregate/pointwise wall again** (`delta_N_vs_sweeps_10_11.md` §3's standing lesson, "aggregate
+> survives where pointwise fails, three for three"; §246 item 6; my C19.5(d)).
+> **`[D]` The useful corollary: the two partition this lane's obligations.** After C17.2, **(GR_r) is a counting
+> statement, so Halász is the right shape for it**; (Inv), (NA₂) and the window stratum are pointwise, so the gate is
+> the right shape for those. Neither tool is missing — they were aimed at the wrong halves.
+
+### C20.2 (a) Does the Halász route survive at `r`? **Yes — it never left** `[P]` `⟨any⟩`
+There is no transfer question: the theorem is **already a statement over `𝔽_p` for arbitrary `p`**. The `\cos` are
+values of additive characters of `𝔽_p`; the analysis lives on the character group, not on the base field.
+Its **only** arithmetic input is `R_w` diagonal-exact — *`w` power sums determine `w` points* — valid over any field in
+which `1,…,w` are invertible, and **machine-checked in Lean** (`PowerSumRigidity.lean`, `DiagonalEnergy.lean`, 0 sorry).
+So the input is `⟨any⟩` for `\mathrm{char} > w`, hence `⟨r⟩` at any large prime.
+> **`[P]` Halász is the first aggregate machine in this lane that needs no gate, no conductor and no lift.**
+
+**But it does not replace NS1002 §27's base as I hoped in C19.5, and the reason is C20.1's wall.** O026 §99 is
+*pointwise* (`e_j(T) ≠ 0` for this `T`); Halász is aggregate (few `T` are lacunary). **Corrected guidance for Lanes A
+and I:** *where the descent uses §99 to certify one record non-zero, only the gate or §99 will do; where it uses §99
+to bound a count, Halász supplies it `⟨any⟩` and unconditionally.* Split §27's uses of its base before replacing it.
+
+### C20.3 (b) Fixed-size subsets: already done, cost `(s+1)`, with one hypothesis we fail `[P]`
+`halasz_w2_proof.md` §6 carries out the decoupling by **exponential tilting** (Bernoulli `q = m/s`), and the passage is
+a tautology, Lean-checked (`TiltedDecoupling.lean`):
+> `X_z\,q^m(1−q)^{s−m} ≤ ρ_{\rm tilt}`, so **`Λ_{\max} ≤ ρ_{\rm tilt}\binom sm/\Pr[\mathrm{Bin}(s,q)=m] ≤
+> ρ_{\rm tilt}\binom sm(s+1)`.**
+**Cost: a factor `(s+1)`** — polynomial, against the `2^{s(1−H(m/s))}` that the naive route through the unrestricted
+`±1` sum loses. **The hypothesis is the absorption of `e^{−q(1−q)s/2} ≈ e^{−m/2}` into `O(1/s^2)`**, i.e.
+> **`m ≳ 4\ln s`.**
+> **⟦prize⟧** at a core, `m = eM = 8` against `s = n' = 128`: `4\ln 128 = 19.4 > 8`. **We fail it by a factor `≈ 2.4`.**
+So for small cores on a large quotient polygon the tilted bound degrades to `O(1)`. *(The file's own hypothesis, "rate
+bounded away from `0`", is stronger than needed; `m ≳ 4\ln s` is the honest form, and we still miss it.)*
+
+### C20.4 (c) The comparison, run for this programme's object: **inside sweep #10's wall** `[D]`
+Our object is the census `Λ_{\max} = \max_γ\#\{T : γ_T = γ\}`, and by M5 `γ_T = −u[T]/w[T]`, so the fibre is
+> `\#\{T : \lvert T\rvert = m,\ Σ_{x∈T}(u_x + γ\,w_x) = 0\}` — **exactly sweep #10's `N(T,z)` at `z = 0`, with `w = 1`
+> and atoms `v_x := u_x + γ\,w_x ∈ F`.**
+
+| | sweep #10 | `δ_N` (the note that escaped) | **ours** |
+|---|---|---|---|
+| atoms | arbitrary `r_j` | **subgroup elements** `μ_h`, structured | **`u_x + γw_x` — chosen by the line** |
+| energy input | needs `R_k` near-random | published: MRSS, Heath-Brown–Konyagin `[FACT-L]` | **none available** |
+| verdict | *partial* | **outside the wall** (easier) | **inside the wall** |
+
+> **`[D]` So our object is *not* outside sweeps #10/#11's `[NOT FOUND]`s the way `δ_N` was.** `δ_N` escaped because its
+> atoms were subgroup elements with a published additive-energy bound. **Ours are arbitrary elements of `F`: the line
+> chooses them.** At `w = 1` there is no diagonal-exactness to appeal to — `R_1` is the ordinary additive energy of the
+> atom set, and it is exactly what a hostile line may inflate.
+> **This is C18.3 in Fourier language, and it is the same wall:** *line-dependent coefficients have no height, so the
+> gate cannot weigh them; and no energy bound, so Halász cannot average them.* **One obstruction, two vocabularies.**
+
+**Where it *is* outside `[D]`.** For a **comb or monomial line** the atoms are roots of unity — structured — and the
+subgroup-energy literature (MRSS; Heath-Brown–Konyagin) applies, exactly as for `δ_N`. That is the termwise case §244
+already says escapes. And in the file's own regime the wall is the other one: its theorem needs **`w` fixed** while our
+`w` (the codimension, i.e. the rung) is comparable to or larger than `s`, where the file states its own bound is
+vacuous — "the higher energies `R_k`, `k > w`, no longer diagonal-exact — the genuine residual".
+
+`[D]` **Net for the lane.** The central limit / Halász direction is real and free (`⟨any⟩`, Lean-checked), and it is
+the right instrument for the *aggregate* half of (GR_r) that C17.2 isolated. It does **not** reach the census of a
+general line, for the identical reason the mass gate does not. **The instrument to build is the one that gives
+line-dependent atoms an energy bound — that, and not a better gate or a better moment, is the single missing input on
+this side.**
 
 **The prize is not proved.**

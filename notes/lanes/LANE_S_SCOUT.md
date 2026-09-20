@@ -713,6 +713,194 @@ now** — a gap in this lane's own concordance, now recorded.
 
 ---
 
+## S13. Fold test (twice) on §246, and NS1002 indexed
+
+### S13.1 Item 2(a), the vacuity lemma. **CONTENT BANKED AS A RECORDED NEGATIVE; THE ONE-LINE PROOF IS NOT.**
+The unit argument (`Λ(0) ≠ 0 ⟹ Λ ∈ F[[z]]^×`) is **not found** in O026/NS1001/NS1002/NS1003/ORTH or the lane files.
+But the *observation* is banked twice, in Hankel/Prony vocabulary, and as a **negative**:
+- `notes/C1_convergence_and_bounds_map.md` :203 — *"RS-locator/resultant (Prony-Hankel): **VACUOUS past UD** (Hankel
+  minor fits window **IFF `a ≥ UD radius`**); works only where `‖Γ‖ ≤ 1` already covers"*, tagged
+  **`[THM negative — stronger ingredient, vacuous]`**, sourced to `STATUS_high_degree §T2`;
+- `notes/BRAIN_poly_tensor_platonic_20260813.md` :71, :182 — *"The obstruction is **truncation**: Prony uniqueness
+  wants a full [window]"*, *"**Prony cannot unique-continue through a short window**."*
+**So the priority marker does belong in §246** — but as *"the corpus recorded this as a vacuity in 2026-08 and
+expelled the route"*, not as a fresh remark. Both notes are in the `sampled_not_swept` stretch, which is why they
+never surfaced.
+
+### S13.2 Item 1 — the key-equation identification. **NEW AS A NAMING; THE SUBSTANCE OF 1′ IS A BANKED EXPULSION.**
+*"key equation"*, *"Berlekamp–Massey"*, *"Fitzpatrick"*, *"solution module"*: **not found** in the five main notes.
+Only the scroll geometry was there (§199.4, §211.3), so **item 1 is correctly credited as a reading** — with one
+correction: §211.3's `ε_i` are indeed the Kronecker minimal indices, so *that* identification is a reading of the
+corpus's own letter, fair to claim.
+**But item 1′ is not new.** *"The census lives precisely where the key equation stops determining its own solution"*
+is `C1_convergence`'s *"VACUOUS past UD"* exactly, and there is a **recorded expulsion of the route**:
+> `notes/BRIEF_R304_what_route_D_needs.md` :39–40 — *"Check whether the corpus already expelled this (**R65's Prony
+> scan, R185's "Prony boundary"**) before spending anything on it. **This is the import lane and it is expelled.**"*
+§246 should cite this so nobody re-imports Prony/BM expecting a theorem. The draft's valence is the opposite of the
+corpus's (it reads the boundary as "where the difficulty is visible"; the corpus read it as "why the tool is
+vacuous") — both are right, and saying so is the useful move.
+
+### S13.3 Item 4 — Padé and §206.5. **§206.5 SAYS IT; THE IDENTIFICATION IS LANE C's C18.1; ONE CAUSAL CLAIM IS BACKWARDS.**
+§206.5 is *"What the rank cannot see: padding"*: `T_0` a union of `k' = 2q−1 ≥ 5` **half-cliques** in distinct
+cliques, `P` any `M/2` points completing no clique — *"the half-coset union `T_0` is a certificate one half-octave
+higher, at the rung `M + M/2`, and by monotonicity every `T_0 ⊔ P` is then a certificate at the rung `M` **with the
+same `γ`**"*. The draft's reading is right, and the Padé identification is **C18.1 verbatim** (*"§206.5's
+cores-and-padding dichotomy **is** Padé uniqueness"*) — credited in the header, but it should be cited at the point
+of use.
+**`[X]` The causal claim is backwards.** C2's table tags padding `⟨any⟩` with the reason *"`⟨any⟩` `[P]` (a
+**construction**)"* — because the padding is *exhibited*, not because of Padé. "Which is why padding was `⟨any⟩` from
+the start (C2)" is a post-hoc rationalisation; C18.1 makes the same slip. Say instead: *Padé explains what C2
+recorded.*
+> **The observation §246 misses, and it unifies three of its items.** §206.5's padding-invisible object and
+> §138(c)'s self-pierced object are **the same configuration** — a union of half-cosets in distinct `μ_M`-cosets.
+> Padé uniqueness says why: *the core is the reduced denominator and padding is the filter's nulls*, so the
+> half-coset union **is** the core and padding cannot change it. **Items 2(b), 4 and 6's "bounded correction"
+> obligation are one phenomenon, not three.** That is the strongest line available to the section.
+
+### S13.4 Item 6 — a **fourth** name, and a recorded failure of exactly this shape
+**ORTH §132(ii)** states (Loc) in the dual and names it:
+> *"Every line found is an intersection of spaces `W_S`, and its bad points are facets: in the dual, **a space
+> spanned by a few locators that contains many more**. **That is the (R)-question in its barest form**, and the
+> four-simplex line says its answer is **not "symmetry only"**, even at toy size."*
+
+So the count is **five** names, not four: (Loc) = (MC-sharp) (G16.5) = G10.3's stability = (Deconv′) = §132(ii).
+**And the recorded failure is there too:** §132's four-simplex line — `\{0,1,8,10,12,15\}, \{0,3,6,10,11,13\},
+\{1,4,6,9,13,14\}, \{2,6,7,8,13,15\}`, 24 bad points, *"identical at `p = 12289, 65537, 1179649`, every certificate
+a facet, **and the configuration has no affine symmetry `k ↦ gk + c` at all**"*. **This is a second family of
+exceptions (Loc) must absorb, and unlike §138(c)'s half-cosets it is asymmetric** — so "bounded correction" cannot
+be read as "symmetric configurations only". §246 should carry both obligations, not one. *(Per **S9.1**: §132 is at
+`(16,8)` and §132(i) itself warns no game there sees the prize regime — so it constrains the shape of (Loc), not its
+constant.)*
+
+### S13.5 Second pass (a): through the fold. **SURVIVES, AND THE COORDINATOR'S GUESS IS EXACTLY RIGHT.**
+The vacuity lemma is degree- and field-free, so it descends unchanged. And the half-coset exception **is** the
+obstruction one level down, for a stated reason: a half-coset of `μ_M` is a **coset of `μ_{M/2}`**, so after the
+quotient by `μ_2` §138(c)'s counterexample becomes an ordinary coset union — the expected answer at the next level.
+§206.5 already states the mechanism (*"a certificate one half-octave higher, at the rung `M + M/2`"*), and §206.1's
+pull-back lemma is the transport. **Confirmed; cite §206.1 and §206.5 for it.**
+
+### S13.6 Second pass (b): the archimedean place. **NOT APPLICABLE, FOR THE DRAFT'S OWN REASON — WITH ONE EXCEPTION.**
+NS1003 §32/§47/§48 weigh **sets** (`\mathrm{mean}_σ\lvertσ(e_j(T))\rvert^2`, hump areas, the sine product). Item 2(c)
+is precisely the statement that the syndrome coefficients are *"arbitrary field elements, line-dependent, not
+set-only"* — so there is no Galois average to take and the second pass returns empty **for a recorded reason**, which
+is the right way to report it.
+**The exception is item 8(ii)**, and it has corpus neighbours the draft does not cite: **NS1002 §22** (*"THE FIRST
+BRANCH IS THE SELF-INVERSIVE PENCIL"*) and **NS1002 §23** (*"THE BLASCHKE RADIUS IS PINNED FROM BOTH SIDES"*). The
+"classical ambiguity is for us a symmetry" remark is the archimedean content of this section, and NS1002 §22–§23 is
+where the corpus already works with self-inversive pencils and Blaschke factors.
+
+### S13.7 Archival: NS1002 indexed, and §27 is **not** alone
+`notes/PRIZE_PROOF_NS1002_20260906.md`, §21–§28 (the whole note). Techniques bearing on a gap in a **product**:
+| § | title | bearing |
+|---|---|---|
+| **§27** | *"THE GAP THEOREM (O2ℤ) IN EXACT FORM, AND **THE FOLD DESCENT FOR GAPS** — the even/odd split of a product turns one gap at conductor `n` [into gaps one level down]"* | the method the coordinator wants |
+| **§28** | *"**THE PARITY CRITERION FOR NON-LACUNARITY** — a vanishing record forces its own binomial coefficient to be even"* | **§27's immediate neighbour and the `G = 1` case**: a *criterion*, not a statement. §27's companion, and it gives *"(i) Every multiset of size `k = 2^a − 1` is non-lacunary — all `\binom kj` are odd — for every `n`"* |
+| **§21** | *"THE MASTER CONGRUENCE OF A TILING PENCIL — reducing `X^n − 1` modulo the pencil's own numerator"* | a third product technique (division by the unknown factor), untried here |
+| §22, §23 | self-inversive pencil; **Blaschke radius pinned from both sides** | the archimedean neighbours of item 8(ii) |
+| §26 | block family `=` pairwise-disjoint-support minimum-weight codewords | the coding idiom |
+**Answer: §27 is the sharpest, but §28 is its companion (the `G = 1` boundary case, with a proved family) and §21 is
+a second, independent product technique.** All three should go into the task. §27 also ties itself to §99's
+non-lacunarity conjecture, *"proved for `j ≤ 3` and enumerated to `N = 32`"* — **record the conductor, per S9.1.**
+NS1002 is now in this lane's indexed corpus (main notes: O026, NS1001, **NS1002**, NS1003, ORTH, five lane files).
+
+### S13.8 Coverage
+§206, §132, §138, NS1002 §21–§28 and the lane files I read directly. S13.1/S13.2's sources are in the
+`sampled_not_swept` stretch (2026-08-13, 2026-08-17; `1.3–9.9%` cited) — they are **positives**, found by grep, and
+their neighbourhood is otherwise unsearched, so more of the Prony/BM history may exist.
+
+---
+
+## S14. The July Littlewood–Offord / Halász machinery against (Loc)
+
+### S14.1 Q1 — the dictionary. **THE IDENTIFICATION HOLDS, WITH ONE SHIFT AND ONE HARD CAVEAT.**
+Three parameters, carefully:
+- **Halász `w`** (`halasz_w2_proof.md`) — the number of moment-curve coordinates, `v_a = (a,a^2) ∈ 𝔽_p^2`: the
+  **dimension of the target**, i.e. the number of *simultaneous* linear conditions on the sign vector.
+  **`[X]` Name collision inside that file:** §6.3 also uses `w` as the **rung** (*"the arity is `m = k + w`"*,
+  `w = ηs`). Two different `w`s in one note — fix before quoting it.
+- **G2.2's `c`** — the codimension of the flat `Σ ⊂ F[Y]_{≤m}`: the number of conditions. **Same role as Halász's
+  first `w`.**
+- **O026 §169's `d`** — the number of *evaluation points in one functional*, `φ = Σ_{j≤d}c_j\,\mathrm{ev}_{u_j}`. A
+  different axis: `d` is the support of one condition, `c` the number of conditions. But §169 cuts its flat by
+  `φ, φ∘Y, φ∘Y^2, …`, and there the two are tied, with the LO residue living in dimension **`d−1`**:
+  §169's `d ≥ 3` residue is *"`v_1^2 − v_0v_2 = −Σ_{j<k}a_ja_k(u_j−u_k)^2` ... **a conic** in the ratio space
+  `(a_1 : … : a_d)`: the residue is a **Littlewood–Offord problem for `d−1` subset-product ratios on a conic**."*
+
+> **So `w = c = d − 1`.** §169's solved case `d = 2` (*"`P_n ≤ 1/(N+1−n)`"*) is `w = 1`; and **§169's open `d = 3`
+> conic is exactly the `w = 2` Halász problem that `halasz_w2_proof.md` proved on 2026-07-19.** The coordinator's
+> hypothesis is right, off by the one index shift.
+
+**`[X]` But the transfer does not give (Loc), and this is the decisive point.** Halász is a **direct** (upper) bound
+on a max fibre; **(Loc) is an *inverse* theorem** — that only *coordinate* flats attain the coordinate-flat count.
+The direct half of (Loc) is already proved unconditionally by **G2.2**, so Halász adds nothing there.
+**Where it does import: §169's `d ≥ 3` residue, which is a direct bound.** That is a real, previously unnoticed
+supply line — G24 names §169(a) but never reaches for the July proof of its `d = 3` case.
+Two further mismatches to carry: (i) Halász is the **±1-cube** model, (Loc)/§169 is **fixed-size subsets** —
+`halasz_w2_proof.md` **§6** is in-house the bridge (*"Signed → constant weight: closing fixed `w`"*); (ii) the bound
+carries a **`p^w` prefactor** and needs `p = \mathrm{poly}(s)`.
+
+### S14.2 Q2 — standing of `halasz_w2_proof.md`. **LIVE, `[P]`, WITH ITS OWN STATED CEILING. NO `[X]` FOUND.**
+Proved 2026-07-19; two harnesses (`verify_halasz_w2_bound.py`, `verify_decoupling_w2.py`). Its §6.3 *"honest scope"*
+limits it, and nothing later supersedes it:
+- *"**Does NOT close the prize.** The prefactor is `p^w` ... For a **constant gap** `η = Θ(1)` ... `p^w` is
+  super-polynomial and **the bound is vacuous**."* — it *"resolves list-decoding within `O(1/s)` of capacity, not to
+  within a constant of it."*
+- *"`\mathrm{poly}(s)` requires `p = \mathrm{poly}(s)` (true for deployed fields ... **false for adversarially huge
+  `p`**)"*; constants loose (*"overshoots the true `≈ 1/p^2` by `~s^2`"*); *"the **rate**, not the degree, is the
+  content."*
+**For (Loc) at small codimension we are in the fixed-`w` regime, which is the regime it closes** — so the ceiling
+that killed it for the prize's list problem does **not** obviously bite here. That is the lead worth pursuing.
+
+### S14.3 Q3 — which July walls are in our way (the `delta_N` comparison, redone for (Loc))
+| sweep #10/#11 `[NOT FOUND]` | blocks (Loc) / the `d`-point bound? |
+|---|---|
+| **#10(4) poly-count of sign condensates** — *"number of `T ⊆ μ_s` for which `\{r_j\}` lie in a small GAP/Bohr set"* | **YES — this is (Loc)'s inverse half almost verbatim**, and it is recorded as genuinely absent. §10's own verdict: inverse LO *"classifies **coefficient vectors**, not the number of subgroup-supported exceptions."* **The one real wall.** |
+| #10 dedicated max-fibre theorem for all `T` at `\lvert T\rvert = Θ(s)` | **NO — closed in-house at fixed `w`**: §6.3 says it closes *"the `w≥2, k=Θ(s)` max-fiber that lit sweeps #8–#11 recorded as `[NOT FOUND]`"* |
+| #10 uniform **annealed** bound | **NO — we need far less.** (Loc) needs a factor `≈ (m/ν)^c` (a *constant* per codimension at rate `½`); Halász already gives `O(1/s^2)` |
+| **#11 B** joint fibre of two *signed* forms, *"genuine absence"* | **NO — strictly harder**, exactly as `delta_N_vs_sweeps_10_11.md` concluded for `δ_N`: §169 has **one** functional and its shifts on subsets, not two independent signed forms |
+| #10 Vinh, *LO in finite fields* | **`[NOT FOUND]` because the paper does not exist** (*"no matching title ... under that name"*) — never cite it |
+**Net: one of four walls applies, and it is the inverse half.** The direct half is either proved in-house or
+over-supplied.
+
+### S14.4 Q4 — has §205–§246 ever cited this machinery? **NO. Zero citations.**
+*"Halász"* / *"halasz"*: **zero** occurrences in `THE_ORTHOCENTRE_THEOREM_20260918.md` and **zero** in every lane
+file. *"Littlewood–Offord"* appears in the lane files only through **O026 §153/§163/§169** — never through
+`lit_sweep10`, `lit_sweep11`, `halasz_w2_proof.md`, `lit_sweep18` or `fold_moment_recursion.md`.
+> **Finding for the round's record: the orthocentre programme (§205–§246, ten lane rounds) has not once cited the
+> July anti-concentration machinery, including a `[P]` theorem of its own that proves the `w = 2` case of the very
+> bound G24 now names as its single bottleneck.** Cause is legible: all six files sit in the
+> `sampled_not_swept` stretch (2026-07-13/07-20, **1.3–1.5%** cited), so the MCP never surfaced them and the
+> concordance had no entry. **S9.3 rule 1 should be extended: lane files first, then the main notes, then the
+> `lit_sweep*` / `*_proof` files of the sampled stretch.**
+
+### S14.5 Q5 — inverse LO and GAPs in `ℤ/2^m`. **NO, NOT EXACTLY — AND THE GAP HAS AN IN-HOUSE BRIDGE.**
+Nguyen–Vu (`lit_sweep10` :67): *"if `ρ(\boldsymbol a) ≥ n^{-C}` over `ℤ`, then all but `εn` coordinates lie in a
+proper symmetric GAP of bounded rank."*
+In exponent coordinates `μ_n ↔ ℤ/2^m`: a **coset of `μ_M` is an arithmetic progression with power-of-two common
+difference — a rank-1 GAP.** But the converse fails: a bounded-rank symmetric GAP in `ℤ/2^m` is a sum of boundedly
+many progressions with **arbitrary** steps, and an ordinary **interval** is a rank-1 GAP that is *not* a coset of any
+`μ_M`. **So the inverse-LO conclusion is strictly weaker than (Loc)'s: "GAP of bounded rank" ⊉ "coordinate flat".**
+> **The bridge exists in-house and is the thing to check: ORTH §194** — *"the window and the exponent set must pack,
+> **an interval tiles only with a sublattice (the fold)**"*. That is precisely "GAP `⟹` coset, under a packing
+> hypothesis". Two caveats: Nguyen–Vu is over `ℤ` (Nguyen–Wood Thm 7.3 is the `ℤ/pℤ` form, and needs `p ≫ n^C`),
+> and §194's packing hypothesis must be supplied by the problem, not assumed.
+**So Q5's answer is "no, but the missing implication is banked".** That is the shape of the remaining work: not a
+new theorem, a transfer with one in-house lemma.
+
+### S14.6 Index additions
+Now in this lane's indexed corpus: **NS1002 §21** (the master congruence), **§27** (the fold descent for gaps),
+**§28** (the parity criterion for non-lacunarity) — see S13.7 — plus, new this round, the July anti-concentration
+cluster: `halasz_w2_proof.md` `[P]`, `lit_sweep10_Littlewood_Offord_signlayer.md`,
+`lit_sweep11_condensate_joint_LO.md`, `lit_sweep18_conditioned_R_k.md`, `delta_N_vs_sweeps_10_11.md`,
+`fold_moment_recursion.md`, `lens_ag_combinatorial.md` §5.
+
+### S14.7 Coverage
+All files in S14 I read directly. The cluster is in the thinnest stretch of the whole corpus (2026-07-13/07-20,
+`1.3–1.5%` cited), so **more July machinery of this kind is likely and unsearched** — in particular
+`fold_moment_recursion.md` and `lit_sweep18_conditioned_R_k.md`, which I indexed but did not read.
+
+---
+
 ## S3. Standing notes
 
 - **Do not cite** `K.coding.margin_17_5_bits` (REFUTED) or `K.lattice.tiv_is_an_ntru_object` (SUPERSEDED →

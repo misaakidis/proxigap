@@ -1425,4 +1425,153 @@ average of §137(c) is the many-point version of exactly that move.
 
 **The prize is not proved.**
 
+## A22. The fold descent for gaps (NS1002 §27) applied to deconvolution — the half-coset union is the descent's *self-similar orbit*, and (Deconv) repairs to a trade-off inequality
+
+*Round 12. `[X]` on A21.3's (Deconv) accepted (both refutations). Parametric only. Header contract: `[P as cited]` for
+§27, `[P]` for the derivations, `[C]` for item (d) — **fold test:** → NS1002 §27(a)(b) *is* the fold of this question
+(the descent's level `j` is the conductor `n/2^j`), and O026 §138(c)(f), §137(c), §109(b) are its boundary data;
+**place:** the descent is a coefficient identity with no archimedean face — swept NS1003 §32/§47/§48, not found.*
+
+**A22.0 Why (Deconv) had to fail, in one line `[P]`.** Lane I's refutation is *already encoded* in §27(c)'s shape: with
+`A := ΩΛ^{-1} \bmod z^N` the filter has `\deg A ≈ N`, so any correct statement must carry `q = \deg A` as a cost. A
+conclusion of the form "`T` is periodic" cannot; a **trade-off inequality** can. That is the repair.
+
+**A22.1 (a) The descent step for a product `[P]` `⟨any⟩`.** Split `T = P ⊎ Q`, `P` the union of the antipodal pairs of
+`T`, `Q` the pair-free rest. Then (§27(b)) `Λ_T(z) = \tildeΛ_{\mathrm{fold}P}(z^2)\,Λ_Q(z)`, so with the filter `A`:
+> `A·Λ_T = \tildeΛ_{\mathrm{fold}P}(z^2)\,·\,(AΛ_Q)(z)`, which is §27(a)'s shape `G(z^2)H(z)` with
+> **`G = \tildeΛ_{\mathrm{fold}P}` (the unknown, folded) and `H = AΛ_Q` (the filter, *enlarged by the pair-free part*).**
+By §27(a), `[z^{2j}](AΛ_T) = [z^j](G H_e)` and `[z^{2j+1}](AΛ_T) = [z^j](GH_o)`, so a gap of length `a` on `[t, t+a)`
+gives **two** gap problems at conductor `n/2`:
+> **`\big(n/2,\ \mathrm{fold}(P),\ (AΛ_Q)_e,\ ⌊a/2⌋\big)` and `\big(n/2,\ \mathrm{fold}(P),\ (AΛ_Q)_o,\ ⌊a/2⌋\big)`**,
+> with filter degree `q ↦ ⌊(q+\lvert Q\rvert)/2⌋`; the even branch preserves `H(0) ≠ 0`.
+**Length halves, count doubles, and `2^jL_j ≈ L` is conserved** (§27(b)(ii)). *The structural content: the descent
+separates the part of `T` that is periodic — which folds and stays the unknown — from the part that is not, which is
+absorbed into the filter.* That is deconvolution with the unknown shrinking by a factor `2` per level.
+
+**A22.2 (b) The half-coset exception: the descent's self-similar orbit `[P]` `⟨any⟩` — the test passes.** Let
+`U = ⊔_{i≤k}x_iμ_{M'}` be `k` half-cosets in distinct `μ_M`-cosets (`M' = M/2`, §138(c)). Since `M'` is even,
+`−1 ∈ μ_{M'}`, so **every half-coset is a union of antipodal pairs: `Q = ∅`**. Hence the descent step is free
+(`q ↦ ⌊q/2⌋`, no inflation) and
+> `\mathrm{fold}(U) = ⊔_i x_i^2μ_{M'/2}` — **again `k` half-cosets, in distinct `μ_{M/2}`-cosets, at conductor `n/2`.**
+**So the half-coset union neither stalls the descent nor is excluded by it: it is the descent's exact self-similar
+orbit, and the unique configuration on which the descent costs nothing** (`\lvert Q_j\rvert = 0` at every level, so the
+telescoped defect `Σ_i2^i\lvert Q_i\rvert = 0`). It terminates: after `\log_2M'` levels the half-cosets are single
+points, i.e. **`k` distinct points at conductor `2n/M` — a pair-free set — where §27(d)'s base applies** (§99: a
+pair-free set has no vanishing record at all; (TOE) quantitatively, for `q < \lvert S\rvert`), with residual gap
+`⌊a/M'⌋`. **The descent produces the exception as its boundary case, exactly as the sharpest test asked. I take this as
+decisive evidence that the descent is the right machine**, and it explains §138(c) structurally: the counterexample is
+not an accident but the fixed point of the only available transport.
+
+**A22.3 (c) The accumulated hypothesis, and the currency `[P]`.** Telescoping §27(b):
+> **`2^jq_j ≤ q + \mathrm{def}_{2^j}(T)`**, where `\mathrm{def}_{2^j}(T) = Σ_{i<j}2^i\lvert Q_i\rvert = \lvert T\rvert − 2^j\lvert T_j\rvert`
+> is *the minimum number of points to delete from `T` to make it `μ_{2^j}`-periodic*, and `L_j = ⌊L/2^j⌋`.
+The descent says something at level `j` iff `L_j > q_j`, i.e.
+> **`L ≳ q + \mathrm{def}_{2^j}(T) + 2^j`** — the accumulated hypothesis; at the terminal level `M = 2^{⌈\log_2a⌉}` this
+> is §27(c)'s exact form **`L + \mathrm{def}_M(T) + q = M − 1`**: *gap `+` defect `+` augmentation `=` period `−1`*.
+
+ **Currency, against C15 `[D]`.** §27(b)(ii) is explicit that **`2^jL_j ≈ L` is invariant — conditions are conserved**.
+ So the descent is **information-conserving**: it is a *re-coordinatisation*, not a source of bits, and its only loss is
+ the floor, `≤ 1` unit of `L` per level, hence **`≤ \log_2(n/M)` units in total — additive in levels**. C15's carry
+ accumulates at `\log_2n/\log_2M` *per full-strength relation* — a rate, multiplicative in relations. **Different
+ currency, and the descent is the cheaper one**: it costs additively what the carry costs multiplicatively. The
+ corollary matters more than the comparison: **the descent supplies no information of its own — all the content sits in
+ its base** (§99 non-lacunarity; (TOE) as the quantitative base, open, and refuted in its unrestricted form at
+ `q ≥ \lvert S\rvert`). In A16's bit accounting the descent is worth `0` bits and is a transport of the bits one has.
+
+**A22.4 (d) The replacement `[C]` `⟨0⟩`, half-coset-admitting and consistent with (A1′).**
+> **(Deconv′).** *Let `A` be a filter with `A(0) ≠ 0`, `\deg A = q`, and `B = Λ_T` split over `μ_n`. If `AB` has a gap of
+> length `L`, then there is a power of two `M ≥ L+1` with*
+> > **`L + \mathrm{def}_M(T) + q ≤ M − 1`,**
+> *`\mathrm{def}_M(T)` the `μ_M`-defect. Equivalently: `T` contains a full `μ_M`-coset and is `μ_M`-periodic up to
+> `M − 1 − L − q` points.*
+ **Three checks.** (i) *Half-cosets admitted.* For `U = ⊔x_iμ_{M'}` the set **is** `μ_{M'}`-periodic, so
+ `\mathrm{def}_{M'}(U) = 0`, and `E_U = ∏(1−c_iz^{M'})` has gaps of length `M'−1`: the inequality holds with equality at
+ `M = M'`, `q = 0`. **The conclusion is periodicity at the *half* period `M/2`, which is exactly why Claim A (period
+ `M`) was false** — the shape the coordinator asked for. (ii) *Consistent with (A1′)* (§138(f): a coset-free
+ self-pierced `U` contains a full `μ_{M/2}`-coset up to `f(q)` points): (Deconv′) at `M/2` **is** (A1′), with
+ `f(q) = M/2 − 1 − L − q` made explicit. (iii) *Survives Lane I's refutation.* With `A = ΩΛ^{-1}\bmod z^N` we have
+ `q ≈ N`, so the inequality forces `M ≳ N` and says nothing — **correctly**. The inequality *is* the statement that a
+ long gap is free unless the filter degree is bounded, so **all the content is the pencil restriction on `q`**, as Lane I
+ said. `[D]` Status: (Deconv′) is §27(c)'s exact form promoted from a set to a product; §27(c) verified it exhaustively
+ at `n = 8, 16` for the one-factor case; the product case needs the descent (A22.1, proved) plus the base
+ (§99 `[C]` + (TOE) `[C]`), so **(Deconv′) is conditional on the base, not on the transport.**
+
+**The prize is not proved.**
+
+## A23. `[X]` The sign of `q`; the excess is §27(c)'s `L`; and what a proper symmetric GAP is in `ℤ/2^m`
+
+*Round 13. A22.4's (Deconv′) retracted `[X]` — accepted, with the reason located below. Parametric. Header contract:
+`[P]` `⟨any⟩` for A23.1–2 — fold: → NS1002 §27(c) (the law), O026 §109(a) (the Toeplitz window); place: → the GAP
+question is additive and `2`-adic, no archimedean face; `[S]` for the literature, not load-bearing.*
+
+**A23.1 `[X]` Why the sign was wrong, and the exact correspondence `[P]` `⟨any⟩`.** The error is a conflation of two
+different `q`'s, and §27(c) already distinguishes them:
+ - **`q_{\rm int}`, the *augmentation*** — §27(c)'s `q`, internal to the set: `E_S = (\text{poly in }X^M)·E_D·H`,
+   `\deg H = q_{\rm int}`. It is part of the set's own structure and **it is a cost**.
+ - **`q_{\rm ext} = \deg A`, the *filter*** — external. By the reviewer's triangularity argument a filter of degree
+   exactly `a` exists for **every** split `Λ`, so **`q_{\rm ext}` is a subsidy, not a cost**: every `T` buys a gap of
+   length `q_{\rm ext}` for free. A22.4 put it on the wrong side.
+ The correct bookkeeping subtracts the subsidy and adds the cost:
+> **`\mathbf{e} := L − q_{\rm ext}`** (the **excess** `=` the rank deficiency of the `L×(q_{\rm ext}+1)` Toeplitz window
+> of `Λ_T`, since a degree-`q` filter with an `L`-gap exists iff that window has rank `≤ q_{\rm ext}`; `e ≤ 0` is free),
+> and then **§27(c) holds verbatim with `L ↦ e`:**
+> > **`e + \mathrm{def}_M(T) + q_{\rm int} = M − 1`** — *excess `+` defect `+` augmentation `=` period `−1`.*
+ **So the coordinator's (Deconv″) `e + \mathrm{def}_M(T) ≤ M−1` is exactly §27(c) under `L ↦ e`, with the inequality
+ obtained by dropping `q_{\rm int} ≥ 0`.** The correspondence is confirmed, and the two equality cases check:
+ a full `μ_M`-coset (`q_{\rm ext} = 0`, `L = e = M−1`, `\mathrm{def} = 0`) and **a coset minus one hole**
+ (`q_{\rm ext} = 1`, `L = M−1`, `e = M−2`, `\mathrm{def}_M = 1`: `(M−2)+1 = M−1`) — the second is `a^* = \lvert H^*\rvert+1`
+ appearing by itself, as observed.
+
+**A23.2 What a proper symmetric GAP is in `ℤ/2^m` `[P]` `⟨any⟩` — the conjecture is half right, and the half that fails
+matters.** Let `P = \{x_1a_1 + ⋯ + x_ra_r : \lvert x_i\rvert ≤ N_i\} ⊂ ℤ/2^m` be **proper** (all `∏(2N_i+1)`
+representations distinct) and symmetric. Write `a_i = 2^{v_i}u_i` with `u_i` odd and `v := \min_iv_i`.
+> **(i)** *Every subgroup of `ℤ/2^m` is cyclic and is `2^wℤ/2^m`; the `a_i` generate `H := ⟨P⟩ = 2^vℤ/2^m`, of order
+> `2^{m−v}`. So `P ⊆ H`, and `H` is **canonically attached to `P`**.*
+> **(ii)** `\lvert P\rvert = ∏_i(2N_i+1)` is **odd**, while `\lvert H\rvert` is a power of two. **Hence a proper
+> symmetric GAP in `ℤ/2^m` is never a subgroup** (beyond `\{0\}`); it is a symmetric box filling the fraction
+> `\lvert P\rvert/2^{m−v}` of a canonical cyclic subgroup, and it can fill it only up to one element.
+> **(iii)** *The rigidity, in its correct form:* **the approximate-subgroup rigidity of a `2`-group is not "GAP `=`
+> subgroup" but "`⟨\text{GAP}⟩` is a subgroup and is determined by the GAP"** — the rank `r` and the side lengths `N_i`
+> are free, only the *ambient* is rigid. This **is** the additive form of "the whole is divided only by `2`", but it
+> bites on the span, not on the box.
+ `[D]` So the conjecture "a GAP is a coset of `μ_M` up to bounded index and bounded exceptions" holds **only for GAPs
+ that fill their span**, which is an extra hypothesis (`ρ` exactly at the threshold `≈ 1/\lvert H\rvert`); a proper GAP
+ of size `≪ \lvert H\rvert` is a genuine box and is *not* coset-like.
+
+**A23.3 The dictionary, with its failures marked `[D]`/`[C]`.** Coordinates `a_i ↔ b_x` (`x ∈ T`), `n_{\rm LO} ↔ t = \lvert T\rvert`.
+
+| inverse LO (Nguyen–Vu) `[S]` | our object | verdict |
+|---|---|---|
+| rank `r = O(1)` | number of `2`-adic digit blocks the exponents straddle | **matches**: by A23.2 a GAP in `ℤ/2^m` is a mixed-radix box, and `r` counts its blocks — "bounded rank" `=` "bounded number of levels of the tower" |
+| GAP size `O(1/(ρ\,t^{r/2}))` | `M` (the period) | **matches only if the GAP fills its span** (A23.2(ii)); otherwise size `↔ \lvert P\rvert < \lvert H\rvert` and the conclusion is weaker than periodicity |
+| `εn` exceptional coordinates | `\mathrm{def}_M(T)` | **matches, and is the best-fitting entry** |
+| concentration `ρ` | `e` or `2^{−e}` | **weakest link.** `M ↔ 1/(ρt^{r/2})` and `e ≤ M−1−\mathrm{def}`, so `e` is the *quality of the conclusion*, not the hypothesis; the hypothesis-side match is `ρ ≈ 1/M`. `2^{−e}` is a plausible reading of "each unit of excess is one binary condition" but I cannot derive it |
+| conclusion "`a_i ∈ P`" | `T` **localised** in a subgroup (`b_x ≡ 0 \bmod 2^v`) | **DOES NOT MATCH.** Our target is `T` **invariant** under `+n/M` (a union of cosets). Localisation and invariance are **Fourier-dual**, not the same statement |
+
+**Four honest failures, in order of seriousness.**
+ 1. **Localisation vs periodicity (new, and the most serious).** Inverse LO concludes *the coordinates lie in a
+ structured set*; (Deconv″) concludes *the set is invariant under a translation*. These are exchanged by the fold, so
+ the transfer needs a **dualisation step**, not a translation. Any claim that "the inverse theorem's conclusion *is*
+ (Deconv″)'s conclusion" must supply it.
+ 2. **Slice, not cube** (the coordinator's own flag): our sums are over **fixed-size** subsets. But this one has a
+ repair, and it is instructive: `Λ_T(z) = ∏_x(1+ζ^{b_x}z)` encodes every slice at once and `z` separates them, so
+ **the filter `A(z)` is precisely the device that converts a slice statement into a cube statement** — `A·Λ_T` is a
+ weighted sum over slices. *The filter is not an obstruction to Littlewood–Offord; it is the interpolation weight.*
+ 3. **Vanishing, not concentration.** `e_j(T) = 0` is the *balance* `N_j(v) = N_j(v+n/2)` — a statement about the
+ **Fourier coefficient** `\hat N_j`, not about `\max_vN_j(v)`. So the right entry point is **Halász's Fourier route, and
+ the corpus has it in house (`notes/halasz_w2_proof.md`)**, not Nguyen–Vu's inverse theorem. `[D]` I would put the
+ effort there: the in-house proof already works in the model where our hypothesis lives.
+ 4. **Signs `\{0,1\}` not `\{±1\}`** — repairable: `Σ_{x∈A}b_x = \tfrac12\big(Σ_Tb_x + Σ_xε_xb_x\big)`, a shift and a
+ factor `2`. Not a real obstruction at a `2`-power modulus beyond one bit of precision.
+
+**A23.4 What I would state `[C]` `⟨0⟩`.** Given A23.2 and failure 1, the honest target is not "inverse LO gives
+(Deconv″)" but:
+> *if the level-`j` subset-sum counting function `N_j` of `T` has a non-trivial translation symmetry for `e` consecutive
+> `j`, then `T` is `μ_M`-periodic up to `M−1−e` points for some `M ≥ e+1`* — **an inverse theorem for *symmetry* of the
+> subset-sum distribution, which is the dual of an inverse theorem for its *concentration*.**
+The dual pair is the same archimedean/`2`-adic pairing the programme keeps meeting (§27(b)(i)); Halász (item 3) is the
+tool on the symmetry side. **Not proved here.**
+
+**The prize is not proved.**
+
 <!-- END -->

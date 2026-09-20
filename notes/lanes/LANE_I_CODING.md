@@ -80,6 +80,29 @@ any file, the taking-over agent writes only to this file and never commits. **Th
   hypothesis on `Λ`; the blind-deconvolution literature agrees (unidentifiable without side information). One remark
   transfers: spectral factorisation's all-pass ambiguity `z_0 ↦ 1/\bar z_0` is, for self-inversive locators (§219.2), a
   **symmetry rather than an ambiguity** — which is why the mirror yields a second equation, not a second solution.
+- **Round 1, tenth task — the scroll under the fold (I15).** The even/odd split is **restriction of scalars along
+  `F[w] ⊂ F[z]`, `w = z^2`**, and that one mechanism answers all four parts. (a) The `2×2` system is multiplication by
+  `S` in the regular representation — a **matrix key equation / vector Hermite–Padé** problem of order `N/2`, solved by
+  an **order basis** (`σ`-basis, Beckermann–Labahn 1994); it had to be the multisequence equation, because folding *is*
+  interleaving. Rank `2 → 4`. (b) **Descent law: the rank doubles and `Σε` is conserved (`= N`, the McMillan/Forney
+  degree)** — after `k` levels, `2^{k+1}` indices summing to `N`, in the shifted grading `s ∈ \{0,1\}^{2^k}`; the
+  invariant is the Hilbert function, not a bijection of indices. (c) **Splitness becomes a norm**:
+  `Λ_0^2 − wΛ_1^2 = Λ_{T^2}`, split over `μ_{n/2}` with multiplicities, and the fibre of the descent is exactly §202's
+  **sheet group**. It survives but stops being linear. (d) **The uniqueness boundary is exactly conserved** — the excess
+  `2t − N` is unchanged, so the descent moves neither towards nor away from unique decoding.
+- **Round 1, eleventh task — the excess, and the three `ℤ/2`s (I16).** (a) `e = L − q` is a **plateau in the linear
+  complexity profile of `Λ_T`**, i.e. a **non-normal Padé block**; the law becomes *(Padé block size) `+ \mathrm{def}_M(T)
+  ≤ M−1`* — **a split locator cannot be both far from periodic and low in linear complexity** — and both equality cases
+  check (full coset: complexity `0`; coset minus a hole: geometric, complexity `1`). Route offered: `q ≥ \mathrm{def}`
+  and `L ≤ M−1` separately. **Scope catch:** as stated the law needs `M` primitive (a `μ_{2M}`-periodic `T` gives
+  `e = 2M−1`, `\mathrm{def}_M = 0`). (b) The three roles are confirmed and separated by *type*: an **element** of `μ_n`
+  (parity), an element of `\mathrm{Aut}(μ_n)` (mirror), a **torsor** of sections of the squaring cover (sign/spin). The
+  sheet obstruction is the **extension class** of `1 → μ_2 → μ_n → μ_{n/2} → 1` in `H^2(μ_{n/2};μ_2) ≅ ℤ/2`, non-zero,
+  and its cocycle is the **binary carry** `c(b,b') = 2^{m−1}[b+b' ≥ 2^{m−1}]` — *a third carry*, distinct from §221.2's
+  `H^1` Galois carry and from NS1003 §54–§55's. "Spin" is the right picture (the two sections are the circle's two spin
+  structures) and the wrong attribution. And the two steers are **one steer**: `e_1(T) = Σ_yε_y\sqrt y` makes LO's signs
+  literally the sheet variables, so "use the CLT" is "average over the sheet torsor" — inverse-LO-for-locators is banked
+  at O026 §165, so the contribution is the *variable*, not the tool.
 - **Nothing in this lane proves (Q).** Its value is language, tools and referees.
 - **Every attribution to the literature is from memory and unverified** (list in I6). A literature pass needs network access
   and the user's go-ahead; until then cite nothing as fact.
@@ -741,6 +764,154 @@ answers a different question from (K) (I12.4). **Consequence for the write-up: t
 conditionally on a good-reduction hypothesis, exactly as §217.2(d) has it, and the conditionality is structural rather
 than provisional.** The one thing that *would* change this is a decision procedure for the fibre dimension at `r` —
 a computation, not a theorem (I11.3).
+
+## I16. The excess is a Padé block; and the three roles of `ℤ/2`, with the sheet obstruction identified
+
+*Round 1, eleventh task. Parametric: fold `M = 2^κ`, conductor `n = 2^m`, filter degree `q`, gap length `L`,
+excess `e := L − q`, periodicity defect `\mathrm{def}_M(T)`. Header contract per item.*
+
+**I16.1 (a) `e` is a jump in the linear complexity profile — i.e. a Padé block `[P]` `⟨any⟩`.**
+*fold: → I14.3's Padé block structure and the linear-complexity/Berlekamp–Massey profile; O026's filter windows; place:
+none, swept NS1003 §32/§47/§48/§49.*
+"A filter `A` of degree `q` annihilates `L` consecutive coefficients of `Λ_T`" is precisely "the coefficient sequence
+`(Λ_j)` obeys a linear recurrence of order `q` on a window of length `L`". The classical dictionary is exact:
+> **a recurrence of order `q` valid on `L > q` consecutive terms `⟺` the `L×(q+1)` Toeplitz window drops rank `⟺` the
+> linear complexity profile of `(Λ_j)` has a **plateau** of length `e = L − q` `⟺` the Padé table of `Λ_T` has a
+> **non-normal block** of size `≥ e`.** (Massey's profile; the block theorem of I14.3.)
+**So the corrected law reads, with the filter eliminated:**
+> **`(\text{Padé block size of }Λ_T) + \mathrm{def}_M(T) ≤ M − 1`** — *a split locator cannot be simultaneously far from
+> periodic and low in linear complexity.*
+*Both equality cases check `[P]`.* A full coset `T = xμ_M` has `Λ_T = 1 − x^Mz^M`: complexity `0`, `q = 0`, `L = M−1`,
+so `e = M−1`, `\mathrm{def} = 0`. A coset minus one hole, `T = xμ_M∖\{x_0\}`, has `Λ_T = (1−x^Mz^M)/(1−x_0z)`, whose
+coefficients `Λ_j = x_0^{\,j}` (`j ≤ M−1`) are **geometric**: complexity `1`, `q = 1`, `L = M−1`, `e = M−2`,
+`\mathrm{def} = 1`. In both, `e = M−1−(\text{linear complexity})` and `\mathrm{def} = (\text{linear complexity})`.
+`[C]` **A decomposition worth trying, since it splits the law into two easier halves:** `q ≥ \mathrm{def}_M(T)` (*the
+filter must pay for every hole*) and `L ≤ M−1` (*no gap longer than one coset's worth*); together they give the law, and
+both hold with equality on the two extremal cases.
+`[D]` **One scope question for Lane A, in the spirit of I8.4.** As literally stated the law needs `M` to be the
+**primitive** period: a `μ_{2M}`-periodic `T` has `Λ_T ∈ F[z^{2M}]`, hence `q = 0`, `L = 2M−1`, `e = 2M−1`, while
+`\mathrm{def}_M(T) = 0` (a union of `μ_{2M}`-cosets *is* a union of `μ_M`-cosets) — so `e + \mathrm{def} = 2M−1 > M−1`.
+Either `\mathrm{def}_M` is defined to exclude this, or the law should read with `M` the largest period. One line to check;
+an enumeration at a single `M` would not see it.
+
+**I16.2 (b) The three roles of `ℤ/2` — the reading is correct, and here are their exact homes `[P]` `⟨any⟩`.**
+*fold: → §216.1's list of the programme's symmetries, now separated by *type*; place: none, swept.*
+| role | what the `ℤ/2` is | where it lives | fixed/associated object |
+|---|---|---|---|
+| **parity** | an **element**: the half-turn `x ↦ −x = ζ^{n/2}x` | `μ_2 ⊆ μ_n` | quotient `=` the fold; isotypic split `=` even/odd, i.e. I15's `Λ_0, Λ_1` |
+| **mirror** | an **automorphism**: `x ↦ x^{-1}` | `⟨−1⟩ ⊆ \mathrm{Aut}(μ_n) = (ℤ/n)^×` | fixed points `=` self-inversive locators (§219.2); with the rotations, the dihedral group |
+| **sign / spin** | a **torsor**: the deck group of `x ↦ x^2` | sections of `μ_n \to μ_{n/2}` over a set | the sheet group `(ℤ/2)^{\lvert T^2\rvert}` (§202), a torsor, not a group |
+**These are three genuinely different `ℤ/2`s** — an element of the group, an element of the automorphism group, and the
+fibre of a covering — and §132's "no period, no mirror and no sign row" is literally "none of the three roles". §133's
+"at the singularity `−1 = 1`" is exact: at depth `0` the mirror acts trivially (every `x ∈ μ_2` is its own inverse), the
+half-turn is the only nontrivial element and the cover degenerates — **the three coincide at the bottom and separate one
+digit per level of depth.** The reading is confirmed.
+
+**I16.3 The sheet obstruction, named — and it is a *third* carry `[P]` `⟨any⟩`.**
+*fold: → §202's sheet group and §221.2's carry cocycle (a **different** cocycle — see below); §223 already flagged a
+carry name-collision, this makes three; place: none, swept.*
+The sheet group is the torsor of **set-theoretic** sections of `1 \to μ_2 \to μ_n \xrightarrow{\;x^2\;} μ_{n/2} \to 1`.
+Ask for a **coherent** (multiplicative) global section and the obstruction is the **extension class**; writing additively
+`0 \to ℤ/2 \to ℤ/2^m \to ℤ/2^{m−1} \to 0` and taking the section `s(b) = b` on representatives,
+> **`c(b,b') = s(b)+s(b')−s(b+b') = 2^{m−1}·[\,b+b' ≥ 2^{m−1}\,]` — the binary carry out of the top bit — a `2`-cocycle
+> whose class in `H^2(μ_{n/2};\,μ_2) ≅ ℤ/2` is *non-zero*, because `μ_n` is cyclic and not `μ_2 × μ_{n/2}`.**
+So: **yes, the obstruction to a coherent global sheet is a cohomology class, and the carry is its cocycle** — but in
+degree `2` and for the *quotient group*, whereas **§221.2's `κ_g` is a `1`-cocycle of the Galois group `(ℤ/n)^×`**.
+> **Three carries, to be kept apart from now on:** (1) the **extension carry** `c(b,b')` — `H^2`, the sheet obstruction
+> (here); (2) the **Galois-position carry** `κ_g(s) = ⌊gs/n'⌋` — `H^1` (§221.2, G8's holonomy); (3) NS1003 §54–§55's
+> **split-pair carry law**. They are the same arithmetic operation in three different cohomological roles.
+`[D]` *Is it "spin"?* The **shape** is exactly a spin structure — lifts along a double cover, an `H^2` obstruction, an
+`H^1` ambiguity when lifts exist — and the analogy is tighter than usual: `μ_n ⊂ S^1`, the squaring map is the circle's
+double cover, and its **two** sections are the periodic and antiperiodic lifts, i.e. the two spin structures on `S^1`
+(a torsor under `H^1(S^1;ℤ/2) = ℤ/2`). So "spin" is a **correct picture and an incorrect attribution**: the mathematics
+is the group cohomology of a cyclic `2`-group, and the honest name is *the extension class of the fold*. With that,
+§217's "broken symmetry is bounded" does become **"a cohomology class is bounded"**, and the descent's per-level choice
+of sheet is literally a cochain — one bit per level, which is I15.3's `(ℤ/2)^{\lvert T^2\rvert}` accumulated down the tower.
+
+**I16.4 The two steers are one steer, and the identification is exact rather than analogical `[P]` `⟨0⟩`.**
+*fold: → **O026 §165's "inverse Littlewood–Offord for locators"** is banked — credit it; what is new here is only the
+identification of LO's sign variable with the sheet torsor; place: → the archimedean face, NS1003 §32/§47.*
+Let `T ⊂ μ_n` lift `T^2 ⊂ μ_{n/2}`. Choosing a sheet means choosing `\sqrt y` for each `y ∈ T^2`, so **every symmetric
+function of `T` is literally a signed sum over the sheet torsor**:
+> **`e_1(T) = Σ_{y ∈ T^2} ε_y\sqrt y`, `ε ∈ \{±1\}^{T^2}`** — a Littlewood–Offord sum whose coefficients are roots of
+> unity and whose signs **are** the spin variables.
+So *"use the central limit theorem" is exactly "average over the sheet torsor"*, and **structure is exactly the failure
+of that average to be Gaussian** — which is the inverse Littlewood–Offord phenomenon, with the arithmetic of `μ_n` as
+the structure it detects. **The two steers are one steer.** `[D]` This also says which inverse theorem (Q) wants: not an
+inverse theorem for sets, but an **inverse Littlewood–Offord theorem in the sheet variable**, whose structured cases
+should be exactly the periodic lifts — and the corpus already has that thread (O026 §165), so the contribution here is
+the *variable*, not the tool.
+
+## I15. The scroll under the fold: the descent is restriction of scalars, and one mechanism answers all four questions
+
+*Round 1, tenth task (NS1002 §27's fold descent for gaps, module-theoretic half). Parametric: conductor `n`, modulus
+exponent `N`, locator degree `≤ t`, residual degree `< t`; `w = z^2`, `N' = N/2`. Header contract per item.*
+
+**I15.0 The one mechanism `[P]` `⟨any⟩`.**
+*fold: → §202's sheet group (the descent's fibre, item 3) and §215.2's "folding `=` interleaving" (item 1); place: none,
+swept NS1003 §32/§47/§48/§49.*
+> **The even/odd split of the key equation is *restriction of scalars* along the quadratic extension `F[w] ⊂ F[z]`,
+> `w = z^2`.** Everything below is a consequence: the rank doubles because restriction of scalars doubles rank; `Σε` is
+> conserved because it is a determinant; and splitness becomes a **norm** because the norm is the determinant of the
+> regular representation.
+
+**I15.1 (a) The object, and its name `[P]` `⟨any⟩` / `[S]`.** With `S = S_0(w) + zS_1(w)`, `Λ = Λ_0(w) + zΛ_1(w)`,
+`Ω = Ω_0(w) + zΩ_1(w)`, the single congruence `SΛ ≡ Ω \pmod{z^N}` splits into
+> `S_0Λ_0 + w\,S_1Λ_1 ≡ Ω_0`, `S_1Λ_0 + S_0Λ_1 ≡ Ω_1` `\pmod{w^{N'}}`, i.e.
+> **`\begin{pmatrix}S_0 & wS_1\\ S_1 & S_0\end{pmatrix}\begin{pmatrix}Λ_0\\ Λ_1\end{pmatrix} ≡ \begin{pmatrix}Ω_0\\ Ω_1\end{pmatrix}`** — *the matrix of multiplication by `S` in the regular representation of `F[z]` over `F[w]`.*
+So it is a **`2×2` matrix key equation**, equivalently a **vector Hermite–Padé / simultaneous Padé** problem of order
+`N'`. `[S]` The standard vocabulary: its solution set is computed by an **order basis** (also *`σ`-basis*, *minimal
+approximant basis*) — Beckermann–Labahn, *A uniform approach for the fast computation of matrix-type Padé approximants*
+(1994); in coding it is **matrix / multisequence Berlekamp–Massey**. *Check, not coincidence:* multisequence key
+equations are exactly **interleaved** decoding, and folding **is** interleaving (§215.2, I1) — the descent had to land
+here.
+**Rank and indices `[P]`.** `M' = \{(Λ_0,Λ_1,Ω_0,Ω_1) ∈ F[w]^4\}` subject to the two congruences is **free of rank `4`**,
+generated by `(1,0,S_0,S_1)`, `(0,1,wS_1,S_0)`, `(0,0,w^{N'},0)`, `(0,0,0,w^{N'})`. Upstairs the module was free of
+rank `2` (`(1,S)`, `(0,z^N)`).
+
+**I15.2 (b) The transformation law, and the conserved quantity `[P]` `⟨any⟩`.** The basis matrix above is triangular with
+determinant `(w^{N'})^2 = w^{N}`, so its **Forney degree** (`= Σ` of the minimal indices `=` McMillan degree) is `N` —
+the same as upstairs, where `\deg Λ_1 + \deg Λ_2 = N` is the classical Euclidean relation. Since the descent is a change
+of basis it preserves the solution set, and degrees correspond by `\deg_z = 2\deg_w + s`, `s = (0,1,0,1)`:
+> **Hilbert-function law.** `Σ_{i≤2}\max(0, D−ε_i+1) = Σ_{j≤4}\max\big(0, ⌊(D−s_j)/2⌋ − ε'_j + 1\big)` for all `D`; both
+> sides have leading term `2D − N`.
+> **Descent law.** *The rank doubles and `Σε` is conserved.* After `k` levels: **`2^{k+1}` minimal indices summing to
+> `N`**, in the shifted grading `s ∈ \{0,1\}^{2^k}` — hence `\min_iε_i^{(k)} ≤ N/2^{k+1}`.
+**So the conserved quantity exists and is the McMillan degree of the syndrome pencil** — the natural bookkeeping for an
+induction on the tower, exactly as hoped. *(There is no bijection of indices: the ranks differ. The invariant is the
+Hilbert function, and its two coefficients are the rank growth and `Σε = N`.)* *(Consistency with Lane G: `\mathrm{codim}\,𝒦_γ ≤ a`
+is the same Hilbert function read at one degree; per-parameter extremality is a statement about one `D`, census
+extremality about the split points — I14.2's boundary and G2.2's equality case are that one function seen twice.)*
+
+**I15.3 (c) Splitness becomes a norm — it survives, but it stops being linear `[P]` `⟨0⟩`/`⟨any⟩`.** `Λ(−z) = Λ_{−T}(z)`,
+so the polyphase components are the `±` eigenparts of the locator under the antipodal involution:
+`Λ_0(z^2) = \tfrac12(Λ_T + Λ_{−T})`, `zΛ_1(z^2) = \tfrac12(Λ_T − Λ_{−T})`. **Neither is a locator of anything.** What
+descends is their determinant — the norm of the regular representation:
+> **`Λ_0(w)^2 − w\,Λ_1(w)^2 = Λ_T(z)Λ_{−T}(z) = Λ_{T^2}(w)`, split over `μ_{n/2}` with multiplicities `m_y = \lvert T ∩ \{±\sqrt y\}\rvert`.**
+So the split hypothesis becomes **a norm/Pell condition, quadratic in the module's coordinates**, while the key equation
+stays linear. And the information lost is exactly the choice of square roots:
+> **the fibre of the descent is the sheet group `(ℤ/2)^{\lvert T^2\rvert}` of §202** — the broken part of the symmetry,
+> where the twisted sets live.
+`[D]` *Verdict, stated as plainly as I14.4:* **the descent does carry the only hypothesis with content, but not inside
+the linear theory.** An induction down the tower cannot stay among modules and minimal indices; at every level it must
+solve a norm equation and choose a sheet. That is not a blocking negative — it is a precise statement of where the work
+is, and it is the same sentence as §217's "broken symmetry is bounded", reached from the module side.
+
+**I15.4 (d) The uniqueness boundary is exactly conserved — so the descent is not, by itself, an induction `[P]` `⟨any⟩`.**
+Upstairs the solution space has dimension `≥ (t+1) − (N−t) = 2t − N + 1`; uniqueness up to a scalar is `2t < N`.
+Downstairs the unknowns are the *same* `t+1` coefficients (repackaged as `Λ_0, Λ_1`) and the conditions are the *same*
+`N−t` coefficients (repackaged by parity), so
+> **the excess `2t − N` is unchanged, and the boundary `2t < N` maps to `2\cdot\tfrac t2 < \tfrac N2`, i.e. to itself.**
+**Neither towards nor away.** The descent is a relabelling, so it cannot move the problem towards unique decoding; the
+rate-like ratio `t/N` is a descent invariant. *Therefore the good news of the round is (b) and (c), not (d):* the tower
+gives a conserved quantity (`Σε = N`, rank `2^{k+1}`) and a precise location for the difficulty (the norm form and the
+sheet group), but **no linear gain in the direction of uniqueness** — consistent with I14.4, where the linear data was
+already shown to be vacuous on the unknown factor.
+
+`[D]` **Admissibility check (scout, O026 §138(c)).** A union of `k ≥ 4` half-cosets in distinct `μ_M`-cosets is
+coset-free and self-pierced. Nothing in I15 asserts rigidity or periodicity, so the example is admitted: I15.2 is a
+Hilbert-function identity, I15.3 an algebraic identity, I15.4 a dimension count — all true for that configuration, which
+lands in the norm form with its own sheet data and is exactly the kind of object the descent must be able to see.
 
 ## I14. §244's product gap is the key equation: the scroll has three standard names, and the gap alone is vacuous
 

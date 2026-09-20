@@ -595,3 +595,224 @@ completeness claim re-sourced to the criterion (finding 5 above); §229.3 must c
 (finding 6). Item 1 with those repairs, and item 5, are sound.
 
 **The prize is not proved.**
+
+---
+
+## R8. Review of the §246 draft (deconvolution adjudicated; retracts §245.4, committed `5375f68a`)
+
+*Checked against §245.4 as committed, O026 §137(c)/§138(c), Lemma G2.2 (`LANE_G_GEOMETRY.md` line 194)
+and §241. The retraction's **conclusion** is right; one of its two legs is not, and the headline is.*
+
+**1. `NOTE` — 2(a) is a legitimate refutation of the quantifier as written, and the "strawman" worry is
+unfounded.** §245.4 reads *"Let `A` be fixed with `A(0) ≠ 0` and let `B = Λ_T` be split …"* — both are
+universally quantified, so a single pair `(A,Λ_T)` refutes it and the order is immaterial. "Fixed" does
+no logical work; it would only matter if `A` had to be uniform in `B`.
+
+**2. `BLOCKING` (strengthen) — but 2(a)'s *argument* is the weak one and is answerable; the sharp one is
+available and closes the escape the orchestrator asked about.** As written, 2(a) says the clause is
+vacuous because `A = ΩΛ^{-1} \bmod z^N` has degree `< N` and up to `N−1` nulls. That only kills *that*
+`A`; a referee replies "then bound `\deg A`". The sharp version, which I verified:
+ *(i)* **`\deg A ≥ a` is forced.** `\deg(AΛ) = t + \deg A` with leading coefficient `A_{\deg A}·1 ≠ 0`
+ (`Λ` monic), and that degree lies inside the gap `[t, N) = [t, t+a)` whenever `\deg A < a`. So for
+ `\deg A < a` the hypothesis is **unsatisfiable** and §245.4 is vacuously true — the only reading under
+ which it survives, and it survives empty.
+ *(ii)* **`\deg A = a` is achievable for every split `Λ`.** The gap conditions are `a` equations
+ `Σ_iA_iΛ_{j−i} = 0`, `t ≤ j < t+a`, in the `a+1` coefficients of `A`; the `a×(a+1)` matrix has
+ `Λ_{j−i} = 0` for `i < j−t` and `Λ_t = 1` on `i = j−t`, so it is triangular of full rank `a` and the
+ solution space is a line. *(Solve downward from `j = t+a−1`; `A(0) ≠ 0` generically.)*
+ *(iii)* Hence **every** `T`, periodic or not, admits a filter of the **minimum possible** degree `a`,
+ and the clause then removes only `a` points from a set of size `t`. A generic non-periodic `T` with
+ `t ≫ a` is not within `a + O(1)` of any `μ_M`-coset union. ∎
+**The retraction is therefore total, not scoped — but for this reason, not the one given.** Print (i)–(iii)
+in place of the "up to `N−1` nulls" sentence; it is the difference between a refutation and an assertion.
+
+**3. `BLOCKING` — 2(b) does not refute §245.4's conclusion; it refutes Claim A, which is a different
+statement, and the level is off by exactly one.** The sentence
+> *"So even with the filter restricted — there, to the cofactor of degree `< qM` — the conclusion "`T` is
+> a union of `μ_M`-cosets" is **false**"*
+
+quotes §245.4's conclusion **with the exponent dropped**. §245.4 concludes *"a union of cosets of `μ_M`
+… **with `M = 2^{⌈\log_2a⌉−1}`**"* — the `−1` is one half-coset level of slack, the same loss NS1003
+§65's gap theorem carries. §138(c)'s counterexamples are `U = ⊔_{i≤k}x_iμ_{M'}`, `M' = M/2`: **unions of
+half-cosets, i.e. sets that are periodic exactly one level down** — which is what §245.4's conclusion
+already permits. Unless the draft computes the `a` belonging to §138(c)'s construction and shows
+`2^{⌈\log_2a⌉−1} > M'`, item 2(b) establishes nothing about §245.4. What §138(c) *does* refute is
+O026 §137(c)'s **Claim A** — *"for every coset-free `U` … **no** nonzero polynomial of the shape …"* — a
+roles-reversed non-existence statement, not a periodicity conclusion. So the orchestrator's "both ends"
+framing is wrong, and with it the **title**: "refuted at both ends" must go.
+
+**4. `BLOCKING` — item 3's codimension inequality runs the wrong way.** *"`𝒦_γ` has codimension `≤ a` in
+`F[z]_{≤t}`, so G2.2 gives … `≤ \binom{n−a}{t−a}`."* G2.2's bound **decreases** in the codimension
+(`\binom{n−c−1}{t−c−1}/\binom{n−c}{t−c} = (t−c)/(n−c) < 1`), so codimension `≤ a` yields only
+`\binom{n−c}{t−c}` at the *true* `c`, which is **larger**. The display needs codimension **exactly** `a`,
+i.e. the `a` gap conditions independent — a rank condition on `M_u + γM_w`, and rank drops are precisely
+the locus item 1 is about ("the scroll is linear iff the pencil has rank one"). At `S_γ ≡ 0` the bound
+fails outright (`𝒦_γ` is everything, `\binom nt` certificates). Restate as: *`≤ \binom{n−c}{t−c}` with
+`c = \mathrm{rank}(M_u+γM_w) ≤ a`, hence `≤ \binom{n−a}{t−a}` when the pencil has full rank `a`.*
+
+**5. `NOTE` — the conventions in item 3 are right.** G2.2 is *"a subspace `Σ ⊂ K = F[Y]_{≤m}` of
+codimension `c` contains at most `\binom{n'−c}{m−c}` split locators; equality for `Σ = H_{Y_0}`,
+`\lvert Y_0\rvert = c`"*. Here `m = t`, `n' = n` (labels `μ_n`), `c = a`: **`\binom{n−a}{t−a}`** ✓ — the
+draft's parametric form is the correct one in this note's conventions. Lane G's `a' := N−t` equals this
+note's `a` because `t = N−a`, so the two reports agree and no translation is needed. The equality case
+(`𝒦_γ = H_{X_0}` ⟺ Hankel rank `a` with Vandermonde factorisation ⟺ `f_γ` within distance `a` of the
+code) is Kronecker's theorem and is correctly attributed.
+
+**6. `BLOCKING` — item 4's Padé uniqueness is stated with a hypothesis that does not support its proof.**
+*"If `SΛ_i ≡ Ω_i \pmod{z^N}` for `i = 1,2` with `\deg Λ_i + \deg Ω_i < N`, then `Λ_1Ω_2 = Λ_2Ω_1`."*
+The proof needs `\deg(Λ_1Ω_2 − Λ_2Ω_1) < N`, i.e. the **cross** bounds `\deg Λ_1 + \deg Ω_2 < N` **and**
+`\deg Λ_2 + \deg Ω_1 < N`, which the stated hypothesis does not give (`\deg Λ_1 = N−1, \deg Ω_1 = 0`
+against `\deg Λ_2 = 0, \deg Ω_2 = N−1` satisfies it and breaks the conclusion). State the cross bounds.
+**And then item 4 collides with item 1′:** in this note's budget (`\deg Λ ≤ t`, `\deg Ω < t`) the cross
+bounds require `2t ≤ N = t+a`, i.e. `t ≤ a` — the unique-decoding regime, which item 1′ says is
+*precisely not* where the census lives ("past it the module has genuine rank `2` and the ambiguity **is**
+the scroll"). So "**§206.5's cores-and-padding dichotomy *is* Padé uniqueness**" cannot be asserted in
+the regime the programme cares about without a separate argument. Either narrow item 4 to the
+unique-decoding regime, or supply the extension.
+
+**7. `BLOCKING` — item 7 is inconsistent with itself, in both directions.** *"Positive dimension `⟹`
+deconvolution fails, but not conversely"* contraposes to **deconvolution `⟹` (GR_r)**, i.e. deconvolution
+is the *stronger* statement. The next paragraph concludes **"(GR_r) implies the deconvolution bound over
+`𝔽_r`"** — the opposite direction — and its own reasoning concedes the first: *"a pointwise extra
+certificate must be paid for by a collision elsewhere"* says finite flatness permits pointwise
+deconvolution failures and controls only the **aggregate**. Distinguish the two objects: *pointwise
+deconvolution* (one `(line, Λ)`) and the *aggregate census bound*. (GR_r) gives the aggregate bound;
+it does **not** give the pointwise one. Then "**Deconvolution … removes one obligation**" holds only for
+the aggregate reading and must say so.
+
+**8. `FIX` — field tags.** Items **1′, 2(b), 2(c), 7, 8** carry `[D]`/`[X]`/`[P]`/`[S]` with **no field
+tag**. 2(a) is correctly `⟨any⟩` (a unit of `F[[z]]`, any field); 2(b) inherits §138(c)'s tag; item 4 is
+`⟨any⟩` ✓ and says so; item 7 is `⟨r⟩`.
+
+**9. `NOTE` — attribution.** Fitzpatrick 1995 and the blind-deconvolution citations are `[S]`
+(memory-quoted) and **are not load-bearing**: item 1's three-names claim and item 8(ii)'s remark are
+commentary; nothing downstream rests on them. Item 8(ii)'s observation that self-inversiveness (§219.2)
+makes the classical spectral-factorisation ambiguity a **symmetry** is the one substantive remark there,
+and it is the programme's own. Item 8(i)'s NS1002 §27 lead is new to the scout's index — flag it to S.
+
+### Verdict
+
+`VERDICT: block.` The single sentence that must change is 2(b)'s
+
+> *"So even with the filter restricted — there, to the cofactor of degree `< qM` — the conclusion "`T` is
+> a union of `μ_M`-cosets" is **false**"*
+
+— it drops `M = 2^{⌈\log_2a⌉−1}`, and that dropped exponent is exactly the half-coset level §138(c)
+inhabits. With it the "both ends" framing and the title fail. **The retraction of §245.4 itself is
+correct and total**, on the strength of 2(a) alone once findings 2(i)–(iii) are printed. **The prize is
+not proved.**
+
+**Addendum to R8 (draft revised on disk: new item 0, `N → n−N` in items 1, 1′, 2(a)).**
+*Item 0 verified and it is right.* `t = N−a` and `t = n−N−a` agree iff `n = 2N` ✓, and the instantiation
+checks exactly: `n = 2^{20}`, `N = 2^{19} = 524288`, `a = 8193` give `N−a = n−N−a = 516095` ✓ both ways.
+Item 0 also makes finding 4/5 of R8 convention-robust: in G2.2 the reading is `m = t` (locator degree),
+`n' = n` (labels `μ_n`), `c = a` (gap conditions), so **`\binom{n−a}{t−a}` is correct under *either*
+convention** — only the numerical value of `t` moves. The orchestrator's point 3 is answered: the
+parametric statement is right, and Lane G's `a' := N−t` is this note's `a`. *Two malformed
+cross-references in item 0 — "§1337's quadrature reading, §2335" — must be repaired.*
+Findings 2, 3, 4, 6, 7 of R8 are unaffected by the revision and stand. Finding 6 sharpens: with
+`\deg Λ_i ≤ t`, `\deg Ω_i < t` the cross-degree bounds need `2t ≤ n−N`, i.e. `1032190 ≤ 524288` at the
+prize — **false**, and false precisely in the regime item 1′ identifies as where the census lives.
+
+---
+
+## R9. §246 revised — the (Minimal filter) completion, item 4's three lanes, the ns1010 harness, and the scoping question
+
+**1. `BLOCKING` (small fix, supplied) — (iii) is not proved: the descent moves the window.** *"if the
+kernel vector has `A_0 = 0` then `A/z` is a filter of degree `a−1` for the window one step lower, and the
+descent ends either at a filter with non-zero constant term or at a constant."* The descent is internally
+correct — `A = zA'` gives `[z^j](AΛ) = [z^{j−1}](A'Λ)`, so `A'` kills `[t−1, t+a−1)` — and it does
+terminate (a non-zero constant would need `Λ_j = 0` on a length-`a` window of `Λ` itself, and `Λ_t ≠ 0`
+keeps that from happening until `k = a`). **But the output is a filter for the window `[t−k, t−k+a)`, not
+for `[t, t+a)`**, and §245.4 pins the window ("`a` consecutive zero coefficients **above degree `t`**").
+So (iii) does not deliver an admissible filter for the stated hypothesis.
+*Repair, and it is cleaner — replace (iii) by:* **take `\deg A ≤ a+1`.** The solution space
+`V_{a+1} = \{A : \deg A ≤ a+1,\ [z^j](AΛ) = 0 \text{ on } [t,t+a)\}` has dimension `(a+2) − a = 2` (the
+staircase gives rank `a` exactly). Its subspace with `A_0 = 0` is `z·W`, where
+`W = \{A' : \deg A' ≤ a,\ [z^j](A'Λ) = 0 \text{ on } [t−1,t+a−1)\}` has dimension `(a+1) − a = 1`.
+Since `2 > 1`, **some `A ∈ V_{a+1}` has `A(0) ≠ 0`, for the *same* window**. ∎ The cost is one degree, and
+(iii)'s use is unaffected: the escape clause then removes `a+1` points from a set of size `t ≫ a`.
+
+**2. `FIX` — item 4's headline overclaims, and contradicts its own first bullet.** "The half-coset family
+is the *equality case* of **every** correct form" is not what the three lanes show:
+ - **G24** shows the twist flat is a factor `≤ (2/3)^{m−j}` **below** a coordinate flat — *exponentially
+   sub-extremal for incidence count*, which the bullet itself says ("extremal for **rank**, never for
+   **incidence count**"). That is the opposite of an equality case.
+ - **C19** shows it is the **sharp** case of Theorem `E_k` at `k = 2` — a genuine equality case.
+ - **A22** shows it is a **fixed point** of the descent — neither extremal nor sharp, but self-similar.
+What the three do agree on is the weaker, correct statement: **the half-coset family is not a
+counterexample to any of the three — sub-extremal for (Loc), sharp for Theorem `E`, fixed by the
+descent.** Retitle item 4 accordingly; the present headline is the kind of claim the fold test exists to
+catch.
+
+**3. `FIX` — the two bullets are about the same configuration but share no notation.** *(The
+orchestrator's direct question.)* Yes, both are `⊔_{i≤p}x_iμ_{M/2}` with `p ≥ 4`. But: §138(c)'s `k ≥ 4`
+is the **number** of half-cosets, while C19's `k = 2` is Theorem `E_k`'s **rank** — the same letter, two
+meanings, three lines apart; and **G24's `m` (pair-part size) and C19's `m = M/2` (fibre size) are
+unrelated**. As printed a reader cannot see that the three bullets describe one object. Fix the letters
+(`p` for the count, `k` for the rank) before this is committed. Also state G24's standing hypothesis:
+`\binom{n'−2j}{m−j}/\binom{2n'−m−j}{m−j} ≤ (2/3)^{m−j}` needs `(n'−2j)/(2n'−m−j) ≤ 2/3`, i.e.
+**`n' ≥ 2m − 4j`** — true at rate `½` (`m ≈ n'/2`) with room, but it is a hypothesis.
+
+**4. `BLOCKING` on the harness as `[T]` evidence — `max_gap` counts *trailing* zeros as a gap, and that
+is what produces the A22 violations.** The window loop is
+`for s in range(0, deg+1)` with `while s + L <= deg + 1`, `deg = t + q`, so windows are allowed to run
+**past the actual degree of `A·Λ`**. Take `A = 1` (admissible: `A(0) = 1`, `\deg A ≤ q`): `A·Λ = Λ` has
+degree `t`, so degrees `t+1,…,t+q` vanish and `max_gap` reports `L = q` at `s = t+1` — for **every** `T`,
+with no filtering happening at all. Worked through the A22 branch at `n = 16`, `t = 8`, `q = 4`: `e = L =
+4`, `add = 4`, the loop starts at `M = 8` (`4+\mathrm{def}_8+4 ≤ 7` is impossible), then `M = 16` needs
+`\mathrm{def}_{16}(T) ≤ 7` while `\mathrm{def}_{16}(T) = \min(8, 8) = 8`, and `M = 32 > n` ends the loop
+— **violation, for all `\binom{15}{7} = 6435` such `T`**, from nothing but "the polynomial ended".
+That is a large share of the reported `9580/81920`. **The harness therefore does not refute A22(d).**
+And it explains the asymmetry the orchestrator read as a discovery: the excess form sets `e = L − q = 0`
+on exactly this artifact, so it is *insensitive to the bug that drives the other form's failures*. The
+two forms are not being compared on the same data.
+*Fix:* require the gap to be genuinely interior — `s ≥ 1`, `s + L ≤ \deg(A·Λ)` computed from the
+**actual** solution (equivalently, impose `A_q ≠ 0` and `s+L−1 < t+q`), so that the window is flanked by
+non-zero coefficients. Then re-run both forms. *Only then* is the excess form's zero-violation record
+meaningful — and it would be, because with `A_0 = 1` fixed there are `q` free coefficients against `L`
+interior conditions, so `e = L − q > 0` is exactly the non-generic excess.
+
+**5. `NOTE` — the rest of the harness audits clean.** `a_0 = 1` is imposed correctly (columns
+`i = 1..q`, rhs `−λ_j`) ✓. The two-prime control is present and both primes are run to completion ✓, so a
+rank drop peculiar to one prime cannot masquerade as a gap — that check is sound. The rotation gauge
+(`0 ∈ idx`) is legitimate: `T ↦ wT` sends `λ_i ↦ w^iλ_i` and `A(z) ↦ A(wz)`, preserving `L`, `q`,
+`A(0) ≠ 0` and `\mathrm{def}_M` ✓. `defect` is right (cosets of `μ_M` ↔ `k \bmod n/M`; `\min(s, M−s)` per
+coset) ✓. `law_holds`'s `M`-loops match the two stated forms ✓. Counts reconcile exactly:
+`Σ_{j≤6}\binom7j × 5 = 127 × 5 = 635` at `n = 8` ✓. Coverage is partial (`t ≤ 8` at `n = 16`) and should
+be stated. Tag it `[T]` only after the interior fix, and name the harness and both primes in the section.
+
+**6. The scoping question (B) — the division of labour is *not* sound as stated.** The hypothesis being
+smuggled is "comb lines have small `q`". The only handle on `q` is the **linear complexity** of `S_γ`,
+and item 3 of this very section pins what that means: `c(γ) = \mathrm{rank}(M_u+γM_w)`, and `c(γ) < a`
+**iff `f_γ` lies within distance `c(γ)` of the code** — the near-codeword regime item 3 explicitly puts
+at a different rung from (Q). So a *genuinely* small `q` would place the parameter outside the census
+altogether. And the natural estimate does not help: a period-`P` series has complexity `≤ P`, so on a
+comb line `q ≲ P = M`; at the prize `M = 8192` against `a = 8193`, giving **excess `e = L − q ≤ 1`** —
+the law says nothing there either. **Verdict: the bounded-`q` law is near-vacuous on comb lines too, for
+a reason item 3 already supplies**, and the division of labour cannot be asserted. If it is to be
+rescued, the obligation is explicit and should be named:
+> **(Comb-q) `[C]`.** *For a comb line of period `P`, the certificate-window conditions factor through
+> `F[z]/(1−z^P)` with only `O(1)` residual degrees of freedom — so the effective filter degree is
+> `≪ a` — and this does not force `c(γ) ≪ a` in the sense of item 3.*
+
+Until (Comb-q) is proved, §247 must present the excess law as a **toy-size observation about
+bounded-degree filters**, with no claimed bearing on certificates, and the pointwise/counting split must
+rest on the minimal-filter lemma alone (which is enough: it says the pointwise question is dead for
+*every* line, structured or not).
+
+### Verdict
+
+`VERDICT: commit with the fixes` — verbatim:
+1. Replace (Minimal filter)(iii) with the `\deg A ≤ a+1` dimension count (finding 1); the descent as
+   written proves a statement about a different window.
+2. Retitle item 4: *"the half-coset family is not a counterexample to any correct form — sub-extremal
+   for incidence, sharp for the fibre theorem, fixed by the descent"*, and drop "equality case of every
+   correct form".
+3. Repair the letters in item 4 (`p` for the number of half-cosets, `k` for the rank; G24's `m` and
+   C19's `m` distinguished), and state G24's hypothesis `n' ≥ 2m − 4j`.
+4. Do **not** cite `ns1010` in §246 or §247 as `[T]` until the interior-window fix is made and both forms
+   re-run; the present A22 violations are trailing-zero artifacts.
+5. Scope (B) as finding 6, with **(Comb-q)** named `[C]`.
+
+**The prize is not proved.**
