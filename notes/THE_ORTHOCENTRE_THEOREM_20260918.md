@@ -4234,6 +4234,28 @@ So six relations need **not** span the quotient, and `[X]` **§238.4's "the pair
 
 `[D]` **In one line.** *Frenet torsion and arithmetic torsion are unrelated; but the Frenet **frame** of the rational normal curve is the osculating flag, which is the Wronskian filtration this programme already uses, and it supplies the right classical language — Schubert position relative to the osculating flag — for exactly the two census questions that are open. And the two halves of the problem sit at opposite extremes of curvature: the circle, whose torsion vanishes, carries the arithmetic torsion; the strictly convex normal curve carries the incidences that count it.* **The prize is not proved.**
 
+## 243. The blind spot of the pair-free branch, invariantly: it is a **pair rotation**, the counted relations are exactly those it fixes, and the identities that break it are the ones responding at second order `[P]` / `[T]` / `[C]`
+
+*From the algebra lane (A20) after the computation of §241.3 refuted its first guess. Parametric; `(M,e) = (4,2)`, eight exponents.*
+
+**1. `[T]`/`[D]` The hyperplane is an artefact of the chosen triple, so the question must be asked invariantly.** Pulling the normal back gives `φ = 𝟙 − 4(e_5+e_7)`, and in the lane's representative the indices `\{5,7\}` are exactly the two free columns meeting **one flatness row, with opposite signs**. They are **not** a `μ_2`-orbit, not a clique pair, not the ends of the hole: `H` is one member of a family, **one hyperplane per admissible triple**.
+
+**2. `[P]` `⟨0⟩` The invariant form.** Every relation has coefficient sum zero, so `φ(v) = −4(v_5+v_7)`. Dualise: for a pair `\{i,j\}` define the **pair rotation** `R^{ij}_t : b_i ↦ b_i+t,\ b_j ↦ b_j+t`, fixing the other six. Then `⟨v, R^{ij}_tb⟩ − ⟨v,b⟩ = t(v_i+v_j)`, so
+> **a relation survives every pair rotation of `\{i,j\}` `⟺ v_i+v_j = 0 ⟺ v ∈ H_{ij}`**, and
+> **a configuration's guaranteed relations fail to span `⟺` the whole relation set is invariant under a one-parameter pair rotation.**
+Geometrically `R^{ij}_t` rotates two points together and fixes the other six, preserving the ratio `x_i/x_j`. **The blind spot is that the counted relations cannot distinguish a configuration from its "rotate one chord" family** — far more specific than a `μ_2` class, and testable. It also explains the measurement of §241.3 exactly: `H_{ij}` consists of the relations avoiding both indices *together with* those using them on **opposite sides**, which is why two indices came out over-represented.
+
+**3. `[P]` Two first-order facts that settle which identities can help.** Under `R^{ij}_t`: `e_1 ↦ e_1 + (ζ^t−1)(x_i+x_j)`, while `e_2` acquires a `(ζ^{2t}−1)x_ix_j` term.
+ (a) **In the pair-free branch `x_i+x_j ≠ 0` for every pair** — antipodal is exactly `x_i+x_j = 0` — so **the pair rotation always moves `e_1`**: it is a symmetry of the relations we counted, *not* of the conclusion. That is the precise sense in which §224.4's relations are insufficient.
+ (b) **`e_2` and `e_3` respond at *second* order.** So **any identity involving `e_2` or `e_3` is transverse to every pair rotation**, whereas the §224.4 relations — all derived from `‖e_1‖^2 = ‖e_3‖^2` through sums of exponents — are not.
+*This is a reason rather than a coincidence for the candidate list of §238/§240: the remaining flatness identities `e_5e_2 = e_6e_1`, `e_6e_3 = e_7e_2` and §224.2 at non-zero lag are **precisely** the identities with quadratic pair-rotation response, hence exactly the ones that break `H_{ij}` for every pair.*
+
+**4. `[C]` What is left, in final form.**
+> *No pair-free flat `8`-set at `M = 4` has a pair `\{i,j\}` with all of its §224.4 relations in `H_{ij}`* — equivalently, **no such `T` has its relation set invariant under a pair rotation.**
+Closing it needs **one identity with quadratic pair-rotation response**, and item 3(b) names the two candidates. With Galois stability (`Λ(gb) = Λ(b)`, so the configuration normalises first) the search is `28` pairs against one orbit representative.
+
+`[D]` **Status of step 5 of §236**, after four rounds of narrowing: *five relations missing and no mechanism* → *two missing* → **one missing, in one branch** → **one missing, with the obstruction identified as a one-parameter pair rotation and the two identities that break it named.** The remaining work is to derive either identity in (Match) form and check its response — a bounded symbolic computation, not a search. **(Rank-core), (D′₂-dom′), (K), (★′) are open; the prize is not proved.**
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,

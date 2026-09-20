@@ -1302,4 +1302,59 @@ that misses the gate by `21.7` bits — **is never used**. So:
 
 **The prize is not proved.**
 
+## A20. `[X]` The blind spot is not the `μ_2`-defect — it is a *pair rotation*, and that is an invariant statement
+
+*Round 10. A19.3(b)'s prediction is refuted by the coordinator's test (`φ = 𝟙 − 4(e_5+e_7)`, membership `⟺ v_5+v_7 = 0`);
+accepted. Header contract: `[P]` `⟨0⟩` for items 2–3 — fold: → O026 §138(e), §145 (pair-freeness of twists); place:
+→ §224 is the same object at the archimedean place. Item 1 is `[D]`.*
+
+**A20.1 `[X]` on A19.3(b), and what indices `5, 7` are `[D]`.** In my representative
+`L = [(1,1,−1,−1,0,0,0,0);(0,0,0,0,1,1,−1,−1);(1,0,1,0,−1,0,−1,0)]` (`0`-based) the supports are
+`\{0,1,2,3\}`, `\{4,5,6,7\}`, `\{0,2,4,6\}`, so `\{5,7\}` are **the two indices meeting row 2 only, and there with
+opposite signs**; they are free columns. **So `5` and `7` are not a distinguished pair of the flatness structure —
+they are an artefact of the representative `L`**, and the hyperplane `H` is attached to the chosen relation triple, not
+to the problem. *(This matters: a different admissible triple gives a different pair, so "the `(1,−3,1,−3)` hyperplane"
+is one member of a family, and the right question must be asked invariantly.)*
+
+**A20.2 The invariant form of the blind spot `[P]` `⟨0⟩` — this is the content.** Every relation vector has coefficient
+sum `0`, so `φ(v) = −4(v_5+v_7)` and membership is `v_5 + v_7 = 0`. Generalise and dualise: for a pair of indices
+`\{i,j\}` let `π_{ij} := e_i + e_j ∈ ℤ^8` and consider the **pair rotation**
+> `R^{ij}_t : b_i ↦ b_i + t,\quad b_j ↦ b_j + t,\quad b_l ↦ b_l\ (l ≠ i,j)`.
+Then `⟨v, R^{ij}_tb⟩ − ⟨v,b⟩ = t(v_i+v_j)`, so:
+> **A relation `v` survives every pair rotation of `\{i,j\}` `⟺` `v_i + v_j = 0` `⟺` `v ∈ H_{ij}`. Hence: *a
+> configuration's guaranteed relations fail to span iff there is a pair `\{i,j\}` such that the whole relation set is
+> invariant under the one-parameter pair rotation `R^{ij}`.*** The blind direction is `π_{ij} = e_i + e_j`, and it is
+> the single uncut direction of A16's `4`-dimensional quotient. *(Compatible with the measurement: `H_{ij}` consists of
+> the relations avoiding both indices together with those using them **on opposite sides** — which is exactly why `5`
+> and `7` came out over-represented.)*
+
+ **Geometric reading `[D]`.** `R^{ij}_t` rotates the two points `x_i, x_j` together and fixes the other six: it
+ preserves `x_i/x_j` and everything else. So the blind spot is: *the guaranteed relations cannot distinguish a
+ configuration from its one-parameter family of "rotate one chord".* That is a far more specific object than a `μ_2`
+ class, and it is falsifiable.
+
+**A20.3 Why the pair rotation is the right thing to attack, and the first-order computation `[P]`.** Under `R^{ij}_t`:
+> `e_1 ↦ e_1 + (ζ^t−1)(x_i+x_j)`, and `e_2 ↦ e_2 + (ζ^t−1)\big[(x_i+x_j)(e_1 − x_i − x_j)\big] + (ζ^{2t}−1)x_ix_j`.
+Two consequences.
+ (a) **`e_1` responds linearly with coefficient `x_i + x_j`.** In the **pair-free branch** `x_i + x_j ≠ 0` for every
+ pair (an antipodal pair is exactly `x_i + x_j = 0`), so **the pair rotation always moves `e_1`** — it cannot be a
+ symmetry of the conclusion. It is a symmetry only of the *relations we have counted*, which is the precise sense in
+ which they are insufficient.
+ (b) **`e_2` and `e_3` respond at second order** (`ζ^{2t}` from the term `x_ix_j`). **So any identity involving `e_2`
+ or `e_3` is transverse to every pair rotation**, whereas the §224.4 relations — all derived from `‖e_1‖^2 = ‖e_3‖^2`
+ through *sums of exponents* — are not. This is a *reason*, not a coincidence, for A16.4's list:
+> **the two untapped full-strength sources — the remaining flatness identities `e_5e_2 = e_6e_1`, `e_6e_3 = e_7e_2`, and
+> §224.2 at non-zero lag — are exactly the identities whose leading pair-rotation response is quadratic, hence exactly
+> the ones that break `H_{ij}` for every `\{i,j\}`.**
+
+**A20.4 The statement to prove, in final form `[C]` `⟨0⟩`.**
+> *No pair-free flat `8`-set `T ⊂ μ_n` at `M = 4` admits a pair `\{i,j\}` with all of its §224.4 relations in `H_{ij}`.*
+Equivalently, by A20.2: *no such `T` has its guaranteed relation set invariant under a pair rotation.* By A20.3(a) the
+obstruction is not that the rotation preserves flatness — it does not, since it moves `e_1` — but that the relations we
+have derived are blind to it. **Closing it needs one identity with a quadratic pair-rotation response**, and A20.3(b)
+names the two candidates. With A19.3(a) (Galois stability, `Λ(gb) = Λ(b)`) the configuration may first be normalised by
+a Galois twist, so the search is over `\binom82 = 28` pairs and one normalised orbit representative.
+
+**The prize is not proved.**
+
 <!-- END -->
