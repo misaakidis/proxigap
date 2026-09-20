@@ -1,0 +1,179 @@
+# THE IMAGE AND THE INDUCTION — one identity in six coordinates, the fold as an induction on rungs, and exactly what must be assumed
+
+*Companion to `notes/THE_PROOF_CHAIN_20260920.md` ("the chain note"), which fixes notation and carries the proved links;
+section numbers `§N` refer to `notes/THE_ORTHOCENTRE_THEOREM_20260918.md`. Tags `[P] [T] [M] [C] [D] [X] [S]`, field tags
+`⟨any⟩ ⟨0⟩ ⟨r⟩` as there. Symbolic throughout; the prize numbers appear only in §6.*
+
+> **Status. The prize is not proved.** This document is a **synthesis, not yet gated**: every `[P]` names its source;
+> items marked **†** were derived in the session of 2026-09-20, checked numerically at `n ≤ 32` only (`[T]`), and have
+> **not** passed the reviewer. §4 states a **conditional** theorem; its hypotheses (H1)–(H4) are *hypotheses*, and §5
+> records that (H1) in its strong form is **false** and what weaker statement is actually needed.
+
+---
+
+## 1. The image
+
+Everything below is one identity, **`(1 − z)(1 + z) = 1 − z²`**, read in six coordinates.
+
+| coordinate | the fold `z ↦ z²` becomes | tag, source |
+|---|---|---|
+| angle `θ` | the doubling map; the Bernoulli shift on binary digits | `[P]`, banked (`PRIZE_PROOF_ROUND170`, `ROUND348`) |
+| probability `x = \lvert1−z\rvert²/4 = \sin²(θ/2)` | the logistic map `x ↦ 4x(1−x)`; `x + (1−x) = 1` is Thales, `\lvert1−z\rvert² + \lvert1+z\rvert² = 4` | `[P]`, banked (ibid.; filed "spent and negative" at `ROUND82`) |
+| the Thales triangle `(−1, 1, z)`, legs `a, b` | `\lvert1 − z²\rvert = ab = 2h`: **the triangle is replaced by twice its altitude** † | `[P]` elementary |
+| chords | `P_T(φ)·P_T(φ+π) = P_{T²}(2φ)`, `P_T(φ) := ∏_{x∈T}2\sin\frac{φ−θ_x}{2}` — the double-angle formula, chord by chord † | `[T]` |
+| the uniformiser `π = 1 − ζ` | Frobenius: `E_T(z)² ≡ E_{T²}(z²) \pmod 2`; Lucas and Kummer's carry count | `[P]` `⟨0⟩`, banked (NS1003 §54, note §47) |
+| a function `f` on `μ_n` | the butterfly: even frequencies `=` transform of `f(x)+f(−x)`, odd `=` twisted transform of `f(x)−f(−x)` † | `[P]` `⟨any⟩` standard (radix-2 FFT; FRI's fold) |
+
+**1.1 The tree.** `μ_{2^m}` is the depth-`m` backward tree of the fixed point `z = 1`; siblings are antipodes; a coset of
+`μ_M` is a ball; *every ball sums to zero* (§237). Over `𝔽_r` the squaring graph is cycles (the odd part of `r−1`, where
+squaring is a permutation) carrying complete binary trees of depth `v_2(r−1)`. `[P]` standard.
+
+**1.2 Holes and islands.** The *defect* of `T` at scale `M` is the shortest representative of `1_T` modulo functions
+constant on cosets of `μ_M` — islands `+1`, holes `−1` (chain note, M2). In the butterfly these are the non-zero
+**differences** at the corresponding level: a defect has a *level*, and each fold moves it up one level. †`[D]`
+
+**1.3 The locator is the common parent.** † `[P]` `⟨any⟩` For a `k`-multiset `T` and nodes `u_1 ≠ u_2`,
+`∏_{y∈T}λ(y) = Λ_T(u_1)/Λ_T(u_2)`, `λ(y) = (u_1−y)/(u_2−y)`. **Records are the locator's coefficients; incidences are
+its values at the nodes.** On the unit circle `\lvert E_T(e^{−iφ})\rvert = \lvert P_T(φ)\rvert`, so the records are the
+Fourier coefficients of the real chord-product function `P_T` (`e_j` at frequency `k/2 − j`): the mirror law
+`e_{k−j} = e_k\overline{e_j}` says `P_T` is real; a gap is a missing band; the reflection lemma (lane entry A25
+addendum) says `P_T` is odd about a mirror through two of its own points, so its mean — the middle record — vanishes.
+
+**1.4 Folds carry orders.** † `[P]` `⟨any⟩` **`λ_u(y)·λ_u(−y) = λ_{u²}(y²)`.** Hence an order-`2k` product on
+antipodally paired tuples *is* an order-`k` product on the folded polygon with squared nodes; a general product is a
+multi-scale product `∏_s Λ_{Q_s}(u_1^{2^s})/Λ_{Q_s}(u_2^{2^s})`, `Q_s` pair-free at level `s` — the same normal form
+as `E_T = ∏_sE_{Q_s}(z^{2^s})` (NS1002 §27(b), telescoped). For the unpaired part,
+`λ(y)² = λ_{u²}(y²)·\mathrm{CR}(u_1,u_2;y,−y)`, and on the circle the cross-ratio is
+`\tan\frac{α_1−θ}{2}\big/\tan\frac{α_2−θ}{2}`: choosing a sheet inverts it, so one fold down a relation among unpaired
+points is a **signed sum** — a Littlewood–Offord problem whose signs are the sheet variables (§248). Viète's formula
+seen from `y`, `u^ν − 1 = (u−y)∏_{s<m}(u^{2^s} + y^{2^s})`, has one factor per ultrametric sphere around `y`.
+
+**1.5 The checkerboard.** † `[P]` `⟨any⟩`, odd characteristic. Ordering even indices first, the syndrome matrix
+`H[i,j] = Σ_{x∈T}c_xx^{i+j}` becomes `[[A_0, B],[B^{\!⊤}, A_1]]`, all three blocks syndrome matrices on the folded nodes
+with weights `c_x + c_{−x}` (even cells) and `(c_x − c_{−x})x` (odd cells). With `u` unpaired points and `p` antipodal
+pairs in `T`: `\mathrm{rank}\,B = u + \#\{`pairs with `c_x ≠ c_{−x}\}`, `\mathrm{rank}\,A_0 = u + \#\{`pairs with
+`c_x ≠ −c_{−x}\}`; so `u ≤ \mathrm{rank}\,B ≤ u+p` and `\lvert\mathrm{rank}B − \mathrm{rank}A_0\rvert ≤ p`. **For
+unweighted `T` the odd checkerboard has rank exactly the pair-free part.** On a line `c(γ) = a + γb` the four special
+parameters of a pair (kill `x`; kill `−x`; hide from `B`; hide from `A_0`) form a harmonic quadruple.
+*(Corpus not yet checked for this lemma; NS1002 §27 is adjacent.)*
+
+**1.6 The places.** `2` is totally ramified, `(2) = (1−ζ)^{n/2}` — the prime of the domain. `r` is completely split,
+`(r) = ∏_a𝔓_a` over the `n/2` odd residues `a` — the prime of the field; the same residues index the star-polygon
+redrawings `x ↦ x^a`, i.e. the complex places. `α ∈ ℤ[ζ]` is the integer matrix `α(C)` (`C =` "multiply by `ζ`");
+its eigenvalues over `ℂ` are the conjugates, over `𝔽_r` the residues `α(g^a)`; `N(α) = \det α(C)`. **The value in
+`𝔽_r` is one eigenvalue of an integer matrix** — a *fingerprint*: identities survive; size, the `2`-adic valuation,
+Galois symmetry and positivity do not. `[P]` standard; the dictionary is `[D]`.
+
+**1.7 The one metric remnant.** `[P]` `⟨r⟩` (§253 item 1) `α ≠ 0`, `α ∈ 𝔓` `⟹` `μ(α) ≥ r^{2/φ(N)}`, where `μ` is the
+mass and `N` the conductor: reduction is injective on differences of mass below `r^{4/h}` at conductor `h`.
+
+---
+
+## 2. Setting (chain note §0, verbatim in symbols)
+
+`n = 2^m`, `N = 2^L`, rung `a`, `t = N − a`; hole period `M_h = 2^{⌈\log_2a⌉−1}`, folded polygon `n' = n/M_h`, folded
+dimension `k' = N/M_h`; census unit `C_1 = \binom{n'−1}{k'−2}`; budget `B = ε\lvert F\rvert`. `γ` is bad at rung `a`
+iff some `t`-set `T` has `(φ_u + γφ_w)(X^jV_T) = 0` for `j < a`, non-correlated. Bad at `a` implies bad at `a−1`, so
+`a^*` is well defined (chain note §0, `[P]` `⟨any⟩`).
+
+---
+
+## 3. The induction: each rung is the horizon after a fold
+
+**(I0) Scale-freeness** `[P]` `⟨any⟩` (§204 item 1). *Full cliques contract*: if `T ⊇ π^{-1}(Y_f)` the locator factors
+and `(T, λ)` is the same problem with the full cliques removed; **only the number `e` of missing (partial) cliques
+matters.** In the image this is §1.4's multi-scale product with the periodic factor divided out.
+
+**(I1) The inductive step** `[P]` `⟨any⟩`. Going from the polygon `μ_{n_j}` to `μ_{n_j/2}`: the periodic part of a
+certificate descends exactly (the descent halves position and length and needs pairs — lane entry A25.1); the record
+gap law's lower bound `L ≥ M − 1 − d − (q − h)` (holes `h`, islands `d`, filter `q`; lane entry A26.6, `[P]` with zero
+violations against the exact harness) is stable under the step. **What does not descend exactly is a shifted window:
+off the anchor the fold keeps position and loses precision** (§249 item 7; A25.1).
+
+**(I2) The base: the folded polygon.** `[P]`/`[T]` On `μ_{n'}` the layer-one count of a carrier line with `ρ` roots in
+distinct cliques is `\binom{n'}{k'−1} − \binom{n'−ρ}{k'−1}`, reproduced exactly by `experiments/ns1011_squeezed_window.py`
+at `ρ = 1, 2, 3`; hence
+> **`K_1(ρ) ≤ \binom{n'}{k'−1}\big/\binom{n'−1}{k'−2} = n'/(k'−1)`, for every `ρ`.**
+
+**(I3) One partial clique creates no new parameter** `[P]` `⟨any⟩` (Theorem C, §204 item 2): *on comb lines with a
+monomial carrier at full window*, a non-periodic certificate with `e ≤ 1` shares its parameter with a periodic one.
+Two partial cliques: periodic unless `\lvertμ_0\rvert = \lvertμ_1\rvert` (Theorem D, `⟨0⟩`).
+
+**(I4) The prime certificate** `[P]` `⟨r⟩` (§253 item 3). For every vanishing condition of mass `μ` stated at
+conductor `h`: `μ < r^{4/h}` makes reduction faithful. At order two on a single polygon, `μ ≤ 144`, so the certificate
+is the **single inequality `r^{4/ν} > 144`**, and then `R_2 ≤ 10ν²` off (E1) in both characteristics (§252 item 5,
+§253 item 3).
+
+---
+
+## 4. The conditional theorem
+
+> **Theorem (conditional) `[D]`.** Assume
+> **(H1)** every *core* certificate at the critical rung has at most one partial clique (`e ≤ 1`);
+> **(H2)** comb lines with monomial carrier dominate: no line has more bad parameters than the worst such line
+> ((D′₂-dom′), open);
+> **(H3)** every arithmetic condition used is stated on the folded polygon `μ_{n'}` with mass below `r^{4/n'}`
+> (so that (I4) is the whole prime certificate; otherwise (K));
+> **(H4)** (★′): the ternary family of the attack branch has no box vector (finite; running).
+> Then `\#\mathrm{Bad}(a) ≤ \frac{n'}{k'−1}·C_1` at the first rung `a` where `\frac{n'}{k'−1}C_1 ≤ B`, the attack
+> branch gives the matching lower bound one rung below, and
+> **`δ^* = 1 − ρ − a^*/n` with `a^* − 1 = 2\lvert H^*\rvert`** as in the staircase (§216).
+
+*Proof sketch.* (H2) reduces to comb lines; (I0) removes full cliques; (H1) with (I3) leaves no parameter beyond the
+periodic certificates, which (I2) counts; (H3) with (I4) transfers every step to `𝔽_r`; the attack branch is the chain
+note's T2–T2b with (H4). ∎ *(This is the chain note's Y with its four open statements replaced by four named
+hypotheses; nothing is proved here that is not proved there.)*
+
+---
+
+## 5. What (H1) is, and what it is not `[X]`/`[D]`
+
+**(H1) is not an axiom and does not follow from any continuity.** Cyclotomic integers are discrete — `ℤ[ζ]` is a
+lattice, §1.6 — and the statement is about finite sets of polygon points; nothing varies continuously. It is a
+hypothesis about certificates, and **in its strong form it is false**:
+
+- Theorem D's twisted sets have `e = 2` and are not periodic on a real circle of parameters (§204 item 3).
+- The exact toy (`ns1011`, lane entry C23, unreviewed): at `(n,N,a) = (16,8,3)` a structured line has
+  `26 = 1.238·C_1` bad parameters against `21` periodic ones; at `(32,16,3)`, `6271 = 1.253·C_1`. **The twist part is
+  `+0.238` and `+0.253` of `C_1` — non-zero, and stable in `n'`.**
+- At `n = 32` there are `34{,}042` filter-free gapped sets outside the periodic class; they reduce to ten primitive
+  affine orbits, all of tower-filter type `E_T = A_B(z)E_{T'}(z)` — *a filter-free gap at conductor `2N` is a filtered
+  gap at conductor `N`* (lane entry A26, unreviewed). **"`q = 0`" is not closed under the tower**, so the induction of
+  §3 cannot be run on filter-free statements alone.
+
+**What the theorem actually needs is weaker and is a count:**
+> **(H1′) `[C]`.** *Certificates with `e ≥ 2` contribute at most `κ·C_1` bad parameters, with
+> `\frac{n'}{k'−1} + κ ≤ B/C_1`.*
+
+The toy measures `κ ≈ 0.25` on the families covered and finds a **trade-off** — every twist-rich line found has a
+collapsed layer one (`26 = 16+10`, `6271 = 2030+4241`), and none has a full layer one with many twists. *That
+trade-off is the object Step B must bound.* Not covered by the toy: `n = 64`, hub lines, Theorem-O/altitude lines,
+tower-filter lines as such, `ρ > 3`, and any serious adversarial search. (H1′) is the chain note's **(★)/(F)** and
+**Step B** together, restated; this document does not close them.
+
+**On "smooth and stable".** `[D]` The three window numbers say where stability is available. *Combinatorial:* `B/C_1`
+against `n'/(k'−1) + κ`. *Statistical:* `B/\sqrt{\lvert F\rvert}` — if below `1`, no square-root-cancellation argument
+resolves the budget, and counting must be exact. *Arithmetic:* `r^{4/n'}` against the masses used. Rigidity "toward
+infinity" is real — the staircase is a step function of `B` with plateaux of width `\log_2\frac{C(n'/2\text{-level})}{C(n'\text{-level})}`
+bits — but the prize sits near an edge of its plateau, which is why the constant matters.
+
+---
+
+## 6. Instantiation (the only place the prize numbers appear)
+
+`n = 2^{20}`, `N = 2^{19}`, `\log_2r = 254.857`, `ε = 2^{-128}`: `B = 2^{126.857}`; `a^* = 8193`, `M_h = 8192`,
+`n' = 128`, `k' = 64`, `C_1 = \binom{127}{62} = 2^{123.126}`; `δ^* = 1/2 − 1/128 − 2^{-20}`.
+*Combinatorial window:* `B/C_1 = 13.275`; `n'/(k'−1) = 128/63 = 2.03`; so (H1′) needs `κ ≤ 11.2`. One level up the
+census is `≈ 2^{250.65}` (extrapolated), over budget by `2^{123.8}`.
+*Statistical window:* `B/\sqrt r = 2^{-0.57}`.
+*Arithmetic window:* `r^{4/128} = 249.74 > 144`; at conductor `256` the floor is `15.80`; at the full conductor it is
+`≈ 1.0007`, vacuous.
+
+---
+
+## 7. Open
+
+(H1′) `=` (★)/(F) with Step B — including a count of tower-filter interference gaps, orders `k ≥ 3` (nets;
+`(D,D)` correspondences), term (C) with a `Θ(n'^3)` locus set, (WE-count) for `3w/2 < k ≤ 2w`; (H2) `=` (D′₂-dom′);
+(H3) `=` (K) beyond the injectivity radius, and (C-res′); (H4) `=` (★′); (Mult-2)'s tangent case; (Rank-core); the
+re-gating queue of §253 item 7. **The prize is not proved.**
