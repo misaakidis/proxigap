@@ -1158,3 +1158,46 @@ census exceeds `B`, `⟨any⟩`); Theorem L (layer one `≤ 2.03\,C_1`, every li
 (§21.2, a horizon list size, `10.3` bits from the trivial bound); and **(K)** — every `⟨0⟩` input transferred to `𝔽_r`
 (§14, §24.4). *The induction closes iff these three do.* **The prize is not proved; the working target is now
 `δ^* = ½ − 1/64 − 2^{-20}`.**
+
+---
+
+## 28. (Gen) advanced: classify by the *terminal* stabiliser — reflections descend cleanly, so a horizon-trivial line has no acquired symmetry, and (Gen) reduces to the horizon-trivial census (2026-09-21; ungated; `[P]`/`[T]` as marked)
+
+*Continuing §27.4. The obstruction was: a line generic where it is counted may acquire a reflection lower down, and
+`ε_{\rm mca}` is a max, so measure cannot dismiss it. The fix is a framing plus one clean descent fact.*
+
+**28.1 Reflections descend cleanly; rotations do not fold as elements** `[T]` (exhaustive, `n = 16`, `65535` sets, set-level
+proxy for the pencil stabiliser). Under `p : D_{n'} → D_{n'/2}` with `S ↦ S_1` (pairs, halved):
+> `p(\mathrm{Stab}_{\rm refl}(S)) ⊆ \mathrm{Stab}_{\rm refl}(S_1)` with **`0` failures**; the naive image of the *rotation*
+> part fails `254` times — because an odd rotation has no coherent fold (only the antipodal `r_{n/2}`, the fold's kernel,
+> and the even rotations descend). *Reflection type is preserved (§23); rotation-symmetry is the comb and is carried
+> instead by the transparent-filter descent (§22.2). The `254` are not counterexamples to anything used below.*
+
+**28.2 The terminal stabiliser is well-defined and maximal for reflections** `[P]`. Fold to the horizon,
+`ℓ → ℓ_1 → ⋯ → ℓ_σ` (`σ = \log_2M_h`). By 28.1, if `ℓ` has a reflection `g` then `p^σ(g)` is a reflection of `ℓ_σ` (the
+clean map iterates), so
+> **`ℓ_σ` reflection-free `⟹` `ℓ_s` reflection-free for every `s ≤ σ`** — a horizon-trivial line carries *no* reflection at
+> any octave. **The acquired-symmetry problem of §27.4 does not arise when lines are classified by their `ℓ_σ` stabiliser**,
+> because the horizon is the terminal (most-folded, largest-stabiliser) level and there is nothing below it to acquire.
+
+*This is the right partition of all lines:* regime (b) `=` `ℓ_σ` has a reflection (the mirror stratum, counted by G28,
+`2^{69} < B` at `n' = 64`); regime (c) `=` `ℓ_σ` is a comb (Theorem L, `≤ 2.03\,C_1`); regime (a) `=` `ℓ_σ` trivial. The
+partition is by a property of the *horizon* line, so it is stable under the whole tower — the census of `ℓ` at rung `M_h+1`
+is the census of `ℓ_σ` at the horizon rung (§19.1), and `ℓ_σ`'s type is the classifying datum.
+
+**28.3 What (Gen) has become** `[C]`, the honest core. For a line with **trivial horizon stabiliser**, bound the census of
+`ℓ_σ` at the horizon rung `a_σ ∈ \{2,3\}` (the fold of `M_h+1`). By §19.1 its certificates are the non-near-periodic ones,
+i.e. **the overfull horizon configurations of §13** — and (GDL) in finiteness form (§13.3) says an overfull window with
+`a'_σ ≥ d_σ+2` has `≤ C_{d_σ}²` unpaired points, `⟨0⟩`. So:
+> **(Gen) reduces to: a horizon-trivial line has `O(1)` overfull certificates per label set, i.e. `\#\mathrm{Bad} = O(1)·C_1`.**
+
+*The first moment supports it* (`\binom{2n'}{2m'}/q² = 2^{124.3}/2^{509.7} ≈ 0` at `n' = 64`, `[D]` heuristic), and *there is
+now no hidden symmetry to spoil it* (28.2). What is not proved is the second-moment control — that overfull certificates on
+a trivial-stabiliser line do not conspire at one `γ` without a symmetry forcing them to — which is the scroll's
+"`W(T) = W(T')` only by coincidence" for a generic line (§25). *This is the genuine residue of the safety side, and it is
+smaller than "(Gen)" was: no measure-zero adversarial stratum survives 28.2.*
+
+**28.4 Ledger.** *New `[P]`:* reflections descend cleanly (28.1, `[T]` at `n=16`); horizon-trivial `⟹` reflection-free
+throughout (28.2). *Reduced:* (Gen) to the horizon-trivial second-moment count (28.3), no longer threatened by acquired
+symmetry. *Still open:* that count; the correlated block `D` (§21.2); (K) (§14, §24.4). **The induction now closes iff the
+horizon-trivial census, `D`, and (K) do.** The working target is `δ^* = ½ − 1/64 − 2^{-20}`; **the prize is not proved.**
