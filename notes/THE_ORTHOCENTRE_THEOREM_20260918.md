@@ -4058,6 +4058,32 @@ Over `ℚ` the decomposition is unconditional — that is §233.1 — and over `
 
 `[D]` **The three together.** *The diameter is the floor of what a smooth domain gives up (`δ^* ≤ 1−ρ−3/n`); the critical orbit — the diameter folded `v` times — is what it actually gives up at a given budget; and the diameter theorem itself holds over `ℚ` always and over `𝔽_q` only below the gate, which is the whole of (K).* **The staircase, (Q_M), Step B, (K), (★′) are open; the prize is not proved.**
 
+## 235. How the points fold to the cliques, elementarily: the exponent in binary, the fold as "peel the top bit", the clique as a tower of diameters — and why agreement can only come in orbit-sized quanta plus holes `[P]`
+
+*Symbolic; nothing computed. The user: "the diameter fold mechanism should be clear once we understand how the points fold to the symmetries/cliques." It is, and it is elementary — this section writes the whole mechanism in one picture, in binary, with no machinery. Everything is proved and mostly restates §158, §198.1 and §221.1 in the most elementary coordinates; what is new is only the assembly and the last step, which explains the shape of `a^*`.*
+
+**1. The exponent, in binary `[P]`.** Write `n = 2^m` and `x = ζ^b`, `b ∈ ℤ/n`, and read `b` as `m` bits. Then:
+ - **the diameter is the top bit.** `−1 = ζ^{n/2}` and `n/2 = 100…0`, so `\{x, −x\} = \{ζ^b, ζ^{b+n/2}\}` is a pair of exponents **differing exactly in the top bit**.
+ - **`μ_{2^v}` frees the top `v` bits.** `μ_{2^v} = \{ζ^{j\,n/2^v}\}` is the multiples of `n/2^v`, so a coset `xμ_{2^v}` is *"the bottom `m−v` bits fixed, the top `v` free"*.
+ - **the clique of `x` (the fibre of `x ↦ x^M`, `M = 2^k`) is the coset `xμ_M`**: the **label** is the bottom `m−k` bits (`b \bmod n'`, `n' = n/M`) and the **position inside the clique** is the top `k` bits.
+ - **the fold `x ↦ x^2` is `b ↦ 2b`: shift the bits up and let the top one fall off.** Its kernel is `\{0, n/2\}` — the diameter. *So the fold is exactly the quotient by the diameter, and the tower `μ_2 ⊂ μ_4 ⊂ ⋯ ⊂ μ_M` is the diameter iterated: each step frees one more bit from the top.*
+
+**2. The clique is a tower of diameters `[P]`.** A clique of size `M` splits into two half-cliques (cosets of `μ_{M/2}`, differing in the top bit), each of those into two, and so on: **a binary tree of depth `k = \log_2M` whose leaves are the `M` points and whose bottom-level nodes are diameters.** Consequently
+> **`Σ_{x∈C}x = ζ^{b_0}Σ_{j<M}ζ^{jn'} = 0`, and the cancellation decomposes into `M/2` diameters** — *every cancellation inside a clique is a sum of diameters*, which is §233.1's rigidity read on one orbit. **Nothing else cancels**, because a vanishing sum of `2`-power roots of unity is a sum of antipodal pairs.
+
+**3. Why agreement comes in orbit-sized quanta `[P]`.** A word induced from the quotient is `u = c(X)\,U(X^M)` (§198.2): `U∘π` is **constant on cliques**, so `u − P` for a pulled-back codeword `P = c(X)A(X^M)` is `c(X)·(U+γW−A)(X^M)` — a function of the label **times the carrier**. Two consequences, and they are the whole shape of the answer:
+ - on a clique where the label agrees, the error vanishes at **all `M` points at once**;
+ - on a clique where it does not, the error vanishes **only at the polygon roots of the carrier `c`** — the holes.
+> **So a transported word cannot buy agreement in any amount other than *whole orbits, plus the roots of its carrier*.** That is the quantisation: agreement is measured in cliques, and the only sub-clique currency is the hole, one point at a time, with `\deg c < M` bounding how many (§190.4).
+
+**4. Why `a^* = \lvert H^*\rvert + 1` has exactly that shape `[P]`/`[C]`.** The rung is the agreement beyond the dimension. By item 3 a family built on the subgroup `H` pays in units of `\lvert H\rvert` and can add holes one at a time, so its rungs are `\lvert H\rvert, \lvert H\rvert+1, …, 2\lvert H\rvert−1`, and then the next orbit takes over. The critical subgroup `H^*` is the last one whose quotient still hides the budget (§216), and the first rung it cannot reach is
+> **`a^* = \lvert H^*\rvert + 1` — one orbit, plus one hole** — *the smallest amount of agreement that no transported family can supply*, whence `δ^* = (1−ρ) − \lvert H^*\rvert/n − 1/n` (§234.1).
+*The `+1` is not a fudge: it is the single hole, the only sub-orbit quantum there is.*
+
+**5. What the picture explains, and what it does not `[D]`.** It explains: the tower; why the census is a choice of *which cliques agree* (`\binom{n'}{k'+1}`, the free main term of §217.III); why holes are the only sub-orbit currency; why the staircase has its steps; why depth `=` fold level (§221.1 — the bits are the filtration); and why rigidity is "the diameter and nothing else" (item 2). It does **not** explain — and this is exactly the open problem — **why no line outside this construction can do better**: a competing mechanism would have to produce agreement *not* quantised by an orbit, and "there is no third arrow" is (Q_M) (§209.4). The picture makes the target sharp: *show that any word with more agreement than its dimension allows is, up to bounded corrections, a function of the label times a carrier.*
+
+`[D]` **In one line.** *Read the exponent in binary: the fold peels the top bit, the diameter is that bit, a clique is the tower of diameters over a label, every cancellation inside it is a sum of diameters, and a transported word can therefore only buy agreement one whole clique at a time plus one point per carrier root — so the threshold is one orbit and one hole.* **(Q_M), Step B, (K), (★′) are open; the prize is not proved.**
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
