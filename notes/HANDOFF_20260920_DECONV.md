@@ -34,10 +34,13 @@ All committed locally; **nothing pushed**. Tags as in `AGENTS.md`; field tags `�
 > **Line-dependent coefficients have no height, so the gate cannot weigh them; and no energy bound, so Halász cannot average
 > them.** (§246.5 arithmetically, §248.6 in Fourier — one obstruction, two vocabularies.)
 
-What is missing is therefore neither a better gate nor a higher moment. The two named, checkable replacements are
-**(i)** O026 §171's signed relation counts `R_k^±` for a **Möbius** step `λ(y) = (u_1−y)/(u_2−y)`, currently `[M]` measured and
-heavy exactly at the antipodal and polygon–label points; and **(ii)** an energy bound for atoms `v_x = u_x + γw_x` chosen by the
-line. *(For the **plain** multiplicative step the identity already exists: NS1003 §40(a).)*
+What is missing is therefore neither a better gate nor a higher moment, but **one named input at two levels**: *diagonal-exactness
+of a multiplicative energy*. At the **plain** step it is **false** — the multiplicative energy of `T ⊂ μ_ν` is maximal on
+subgroups, exactly the coset-like sets (Loc) must exempt — so it can only be stated with that exemption; at the **Möbius** step
+`λ(y) = (u_1−y)/(u_2−y)` it is O026 §171's signed relation counts `R_k^±`, `[M]` measured and heavy precisely at the antipodal
+and polygon–label points. **That input *is* "an energy bound for atoms `v_x = u_x + γw_x` chosen by the line" in the other
+vocabulary.** *(NS1003 §40(a) supplies the moment`↔`energy **dictionary** multiplicatively and a Cauchy–Schwarz lower bound — not
+the exactness step 3 consumes; R11 corrected an earlier draft that claimed otherwise.)*
 
 ## 3. Verified families for (Loc), and why they matter
 
@@ -59,8 +62,9 @@ as an obstruction.
 
 ## 5. Next moves
 
-1. **§171's `R_k^±` for the Möbius step** — Lane G. This alone closes (Loc) at `c = 1` with a group-size gap, hence G10.3.
-2. **An energy bound for line-chosen atoms** — Lane C. The single most valuable open input on the safety side.
+1. **Diagonal-exactness of a multiplicative energy, stated with the subgroup exemption** — the single most valuable open input on
+   the safety side, and the same question in both vocabularies: §171's `R_k^±` for the Möbius step (Lane G; this alone closes
+   (Loc) at `c = 1` with a group-size gap, hence G10.3) and an energy bound for line-chosen atoms (Lane C).
 3. **(Comb-q)** — without it the excess law says nothing about certificates.
 4. **Strengthen NS1002 §28(a)** from a parity consequence into a structure theorem — that is the inverse theorem for *symmetry*
    that (Deconv″) actually needs, and its base case is already proved.
