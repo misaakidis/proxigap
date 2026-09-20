@@ -1239,4 +1239,67 @@ rigidity, only the group law, degree counts and a constant threshold) is the sam
 
 **The prize is not proved.**
 
+## A19. The two-hub question, closed by `e_4` alone — hub multiplicity is `1`, and it transfers to `𝔽_r`; plus what the `(1,−3,1,−3)` hyperplane is
+
+*Round 9. Header contract: `[P]` `⟨0⟩` then `⟨r⟩` for A19.1–2 — fold: → O026 §162(b) (the five-set identity), §167
+(hubs); place: → the mass identity NS1003 §47 supplies the gate, A18.1. A19.3 is `[D]` with one `[P]`.*
+
+**A19.1 Theorem (hub rigidity from `e_4`) `[P]` `⟨0⟩` — new.**
+> *Let `F, F' ⊂ μ_{2n'}` be **pair-free** `5`-subsets with `e_4(F) = e_4(F')`. Then `F = ωF'` for the root of unity
+> `ω = e_5(F)/e_5(F')`. Consequently, if also `e_2(F) = e_2(F')` (i.e. `B_F = B_{F'}`, the two-hub hypothesis) and
+> `e_2 ≠ 0`, then `ω^2 = 1`: **`F' = F` or `F' = −F`**, which are the same certificate classes (O026 §162(a)).*
+> **Hub multiplicity is `1`.**
+
+*Proof.* For a set of `t` unimodular points `e_{t−j} = e_t\,\overline{e_j}`; at `t = 5`, `j = 1`: `e_4 = e_5\overline{e_1}`. So
+with `ε := e_5(F)`, `ε' := e_5(F')` (roots of unity), `e_4(F) = e_4(F')` reads `ε\overline{e_1(F)} = ε'\overline{e_1(F')}`,
+i.e. `e_1(F) = ω\,e_1(F')` with `ω = ε/ε' ∈ μ_{2n'}`. Hence
+> `Σ_{x∈F}x + Σ_{y∈F'}(−ωy) = 0` — **a vanishing sum of `10` roots of unity of `2`-power order.**
+By Lam–Leung at `p = 2` (A14.2) it decomposes into **five antipodal pairs**. A pair inside `F` is an antipodal pair of
+`F`, excluded by pair-freeness; a pair inside `−ωF'` is an antipodal pair of `F'`, likewise excluded. So all five pairs
+are **cross** pairs `x = ωy`, i.e. `y ↦ ωy` is a bijection `F' → F`: `F = ωF'`. Then `e_2(F) = ω^2e_2(F')` and
+`e_4(F) = ω^4e_4(F')`, so `B_F = B_{F'}` with `e_2 ≠ 0` forces `ω^2 = 1`. ∎
+
+*Pair-freeness is not a restriction on the extremal case `[P]`:* a hub `F` with one antipodal pair has only `2`
+pair-free sub-twists (only `x ∈ \{u,−u\}` kills the pair), and with two pairs, none. **So a hub that forces the full
+`2h+1 = 5` twists is pair-free**, and the non-extremal hubs have a strictly smaller census (`2w_2` instead of `5w_2`).
+
+**A19.2 It transfers `[P]` `⟨r⟩` — the second closed instance of (K).** The quantity `β := e_4(F) − e_4(F')` is *directly*
+a `±1`-combination of `\binom54 + \binom54 = 10` roots of unity of conductor `2n' = 256` (each term is a product of four
+elements of `μ_{256}`), so `μ(β) = 10` and by the mass gate (A18.1)
+> `\lvert N(β)\rvert ≤ 10^{φ(256)/2} = 10^{64} = 2^{212.6} < 2^{254.86} = r`,
+so `β ∈ 𝔓` forces `β = 0` and A19.1 applies verbatim over `𝔽_r`: **`42.2` bits to spare.** The `e_2` relation — the one
+that misses the gate by `21.7` bits — **is never used**. So:
+> **Two-hub question: closed, `⟨0⟩` and `⟨r⟩`. Hub multiplicity `= 1`.** This closes A12.4(ii)/A13.4; sets A12's
+> `×\#\text{hubs}` column to **`1`**; upgrades A13.5's "`≤ 5` points on a genuinely quadratic line" from conductor data
+> to a **theorem** (`5` sub-twists of one hub, and there is only one hub); and makes A13.1(c)'s `Θ(1)` for the ideal
+> mechanism **unconditional over both fields**. With (Inv) (A18.2) this is the second bounded-length instance of (K)
+> closed by the mass gate.
+
+**A19.3 The `(1,−3,1,−3)` hyperplane `[D]`, with one proved tool.**
+ **(a) A proved constraint on the relation set `[P]` `⟨0⟩` — new.** For **odd** `g`, `T^g` is again flat (§219.4(iii)),
+ and a relation `⟨v,b⟩ ≡ n/2` transforms as `⟨v, gb⟩ = g⟨v,b⟩ ≡ g·\tfrac n2 ≡ \tfrac n2 \pmod n`. **So the relation set is
+ Galois-stable: `Λ(gb) = Λ(b)` for every odd `g`.** Hence "all relations lie in `H`" is a **Galois-invariant attribute**
+ of the configuration, and one may normalise `b` by any Galois twist without changing the question — a free reduction of
+ the search space by a factor `φ(n)/2`.
+ **(b) What the normal should be.** `(1,−3,1,−3)` has three tells, all pointing the same way: it is invariant under the
+ swap `1↔3, 2↔4` (a **period-`2` pattern** in the quotient — the signature of the `μ_2`-structure the conjecture is
+ about); modulo the already-quotiented rotation `𝟙`, `(1,−3,1,−3) = 𝟙 − 4(0,1,0,1) ≡ −4(0,1,0,1)`, i.e. up to the
+ factor `4 = M` it is the **indicator of one alternating half**; and the index asymmetry falls on `5` and `7` — **two
+ indices of the same parity**, i.e. one `μ_2`-class. My prediction:
+ > **the hyperplane is the `μ_2`-defect functional** — "the alternating sum of the exponents over the two `μ_2`-classes"
+ > — i.e. exactly the quantity whose vanishing *is* the conclusion `e_1(T) = 0`.
+ **The one-line test:** pull the normal back to `ℤ^8` and check whether it is congruent, modulo the flatness row space
+ and `𝟙`, to `(1,1,1,1,−1,−1,−1,−1)` or to a multiple of `(0,1,0,1,0,1,0,1)`. I cannot do it without the quotient basis;
+ **please send the basis and I will settle it.**
+ **(c) If the prediction holds, the consequence is structural, not computational `[D]`.** A configuration all of whose
+ guaranteed relations lie in the `μ_2`-defect hyperplane is precisely one whose relations **cannot see the quantity to
+ be killed** — the conjecture's blind spot. Then no amount of §224.4 relation-counting can close the pair-free branch,
+ because every §224.4 relation is a statement about *sums of exponents* and the blind ones are exactly those orthogonal
+ to the defect. **What is needed is a relation transverse to the defect, and A16.4 names the two candidates**: the
+ remaining flatness identities `e_5e_2 = e_6e_1`, `e_6e_3 = e_7e_2` — which involve `e_2, e_3` and are therefore *not*
+ `μ_2`-blind — and §224.2 at non-zero lag. That is where I would now spend the effort, and it is the same list as
+ before, arrived at from the opposite direction.
+
+**The prize is not proved.**
+
 <!-- END -->

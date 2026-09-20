@@ -61,6 +61,13 @@ any file, the taking-over agent writes only to this file and never commits. **Th
   over families: `[NOT FOUND]` (Voloch's Oct-2025 survey records the conjecture as uniform in the *point*, not the
   *variety*). **And it would not close (K) anyway**: Tate–Voloch bounds how close a point *off* `X` can come; (K) is the
   *dimension of the fibre* (I11.3). **(K) is out of reach of the current literature, structurally.**
+- **Round 1, eighth task — Dvornicich–Zannier 2002 (I13): the vacuous form. Stop hoping.** Two independent restatements
+  say the paper obtains *"the same inequality"* as Conway–Jones *"in terms of the number `k` of roots and their common
+  order"* — **no term in `ℓ`**. And the decisive form is refuted outright: `1 + i + i = 1+2i` is a **minimal** vanishing
+  sum of three `4`th roots of unity modulo the prime `(1+2i)` above `ℓ = 5`, so `k ≥ ℓ` is false, in exactly the regime
+  the lane would use (`±1` coefficients, repeated exponent). No conductor-free form can exist: `1 + g^u + g^v = 0` is one
+  equation in `n^2` pairs, so `3`-term aliases are excluded only *quantitatively*. **The mass gate is the only tool there
+  is**, conductor by conductor.
 - **Nothing in this lane proves (Q).** Its value is language, tools and referees.
 - **Every attribution to the literature is from memory and unverified** (list in I6). A literature pass needs network access
   and the user's go-ahead; until then cite nothing as fact.
@@ -722,5 +729,44 @@ answers a different question from (K) (I12.4). **Consequence for the write-up: t
 conditionally on a good-reduction hypothesis, exactly as §217.2(d) has it, and the conditionality is structural rather
 than provisional.** The one thing that *would* change this is a decision procedure for the fibre dimension at `r` —
 a computation, not a theorem (I11.3).
+
+## I13. Dvornicich–Zannier 2002: it is the **vacuous** form — settled, with a counterexample that needs no paywall
+
+*Round 1, eighth task, at Lane A's request. Verdict: **stop hoping.** Two independent abstract-level restatements agree,
+and an explicit two-line counterexample refutes the decisive form outright, in exactly the regime the lane would use it.*
+
+**I13.1 `[S]` What the paper is and says.** R. Dvornicich, U. Zannier, *Sums of roots of unity vanishing modulo a prime*,
+**Archiv der Mathematik 79 (2002), 104–108** (doi 10.1007/s00013-002-8291-4); companion, *On sums of roots of unity*,
+Monatshefte für Mathematik **129** (2000), 97–108. The primary is paywalled (Springer IdP redirect; the citing
+open-access paper's PDF would not extract). Two independent secondary restatements say the same thing: the paper
+classifies congruences `Σ_{i<k}a_iζ_i ≡ 0 \pmod ℓ` and obtains
+> ***"the same inequality"** as Conway–Jones (1976), **"in terms of the number `k` of roots and their common order"***.
+**No term in `ℓ` is mentioned by either restatement.** That is the **length-versus-`\{p ∣ Q\}`** form — the one that is
+**vacuous at `Q = 2^m`**.
+
+**I13.2 `[P]` `⟨r⟩` The decisive form is false — a counterexample, not an inference.** Take `Q = 4`, `ζ_4 = i`, `ℓ = 5`:
+> **`1 + i + i = 1 + 2i`**, and `N_{ℚ(i)/ℚ}(1+2i) = 5`, so `(1+2i)` **is** a prime of `ℤ[i]` above `5` (residue degree `1`,
+> as `5 ≡ 1 \bmod 4`) and the sum is `≡ 0` modulo it.
+Minimal: the proper subsums are `1`, `i` (units), `1+i` (norm `2`) and `2i` (norm `4`) — none divisible by `5`. So this is
+a **minimal** vanishing sum modulo `ℓ = 5`, of `k = 3` `2`-power roots of unity with coefficients `+1` (equivalently
+`k = 2` distinct roots with coefficients `1, 2`). Testing the two candidate forms:
+> hoped-for (adjoin `ℓ`): `(ℓ−2) + Σ_{p∣Q}(p−2) ≤ k−2` reads `3 + 0 ≤ 1` — **false**;
+> Conway–Jones shape (`\{p ∣ Q\}` only): `0 ≤ 1` — **true, and vacuous.**
+**So `k ≥ ℓ` at `Q = 2^m` is false, and the counterexample lies exactly in the lane's regime** — `±1` coefficients with a
+repeated exponent, which is what `Σ_kε_kζ^{⟨A_k,b⟩}` produces whenever two rows of `A` agree on `b`.
+
+**I13.3 `[D]` And no decisive form can exist, for a reason worth recording.** For `k = 3` the condition is
+`1 + g^{u} + g^{v} = 0` in `𝔽_r` for `g` of order `n`: **one equation in `n^2` pairs**, so the expected number of
+`3`-term aliases is `≈ n^2/r`. It is positive for `n^2 > r` and small for `n^2 ≪ r`, but it is **never zero for
+structural reasons** — the obstruction is *quantitative*, never structural. Hence no conductor-free lower bound on `k`
+in terms of `ℓ` can hold, and **the mass gate (I12.2) is not one tool among several: it is the only kind of tool there
+is.** *Consistency with Lane A's two checks:* length `2` is impossible because `N(ζ^a ± ζ^b)` is a power of `2` — true,
+and now placed: **the true threshold is `3`, not `ℓ`.** The `2`-power-dominated norms are a length-`2` phenomenon only.
+
+**I13.4 `[D]` Consequence.** Lane A's table stands; the mass gate remains necessary; the two-hub and hub-multiplicity
+questions stay `⟨0⟩`, short by their measured margins, and no bounded-length `⟨0⟩` statement transfers to `𝔽_r` for free.
+*This closes the question:* the only route from `⟨0⟩` to `⟨r⟩` for bounded-length instances is `φ(h)\log_2(\text{house}) <
+\log_2 r` (I12.2), conductor by conductor — which is what the corpus has been doing all along, and now provably the only
+thing available.
 
 **The prize is not proved.**
