@@ -1464,3 +1464,50 @@ and (K) §29; the `n'`-size transverse bound §32; the RR identification excess 
 and what no induction across octaves in this document can reach, is the non-speciality of the anti-invariant eigenspace off
 the mirror stratum.* It is a Brill–Noether–Prym statement — general-position for **every** non-symmetric line, not the
 generic one — and I have no proof of it. **This is the honest end of the induction; the prize is not proved.**
+
+---
+
+## 35. The Brill–Noether attack on the Prym: what it proves (the hyperelliptic classification, for *all* divisors), and the exact point where it stops (2026-09-21; ungated; `[P as cited]`/`[D]`/`[C]`)
+
+*§34 said the fold induction cannot reach `h¹ = 0` off symmetry, but that a direct Brill–Noether argument is not ruled out.
+Here it is. It converts the wall into a **named, structural** statement — "the certificate curve's special divisors are all
+composed with a fold" — which is a **theorem for hyperelliptic curves (every divisor, not the generic one)** and a specific
+Prym–Brill–Noether question for the tower. That is real: the obstruction is no longer "an incidence bound" but "a
+Brill–Noether-generality of cyclotomic Pryms". It is still not proved, and the reason is sharp.*
+
+**35.1 The one theorem Brill–Noether gives for *all* divisors** `[P as cited]` (ACGH; Hartshorne IV.5). On a **hyperelliptic**
+curve with hyperelliptic pencil `g¹₂`, **every** special complete linear system is `r·g¹₂ + (\text{base points})` — its moving
+part is composed with the involution. Equivalently: `h¹(D) > 0` (`D` effective, special) **forces `D`'s moving part to be a
+multiple of the fold pencil.** This is not a general-position statement; it holds for every divisor on the curve. And
+Clifford equality (`\dim\lvert D\rvert = \tfrac12\deg D`, §33) is attained **exactly** on the multiples of `g¹₂` — the fold
+fibres. So *on a hyperelliptic curve, special `⟺` composed with the fold `⟺` mirror-symmetric*: **(Trans) is a theorem there.**
+
+**35.2 Why this is the right shape** `[D]`. The census confirms the count. A hyperelliptic curve of genus `≈ n'` has
+`≈ 2^{n'}` special divisors — the multiples of `g¹₂` — which is the exponential order of the **mirror census `C_1 ≈ 2^{n'}`**
+(§27). *The excess census of a symmetric line is exactly the special divisors of a hyperelliptic curve, and both are the
+fold fibres.* So the excess `= h¹` (§33) is not merely bounded by symmetry; on the hyperelliptic locus it **equals** the
+fold-composed divisors, term for term. This is the strongest identification in the document, and it is a theorem.
+
+**35.3 The tower, and the exact stopping point** `[C]`. The certificate incidence curve is not one hyperelliptic curve but a
+**tower of double covers** (the octaves). A special divisor is either composed with one of the tower's fold involutions
+(**symmetric** — counted) or is **new at some Prym**. The latter is governed by **Prym–Brill–Noether theory**
+(Welters, Bertram): the locus `V^r` of special divisors on a Prym of dimension `p` has expected dimension
+`ρ_P = p − \binom{r+1}{2}`, and for a **general** Prym it is empty when `ρ_P < 0`. So:
+> **(Trans) `⟸` the cyclotomic Pryms of the fold tower are Brill–Noether–general (`ρ_P < 0` bites).**
+
+*And this is exactly where it stops, sharply:* the cyclotomic `2`-power covers carry **extra automorphisms** (the full
+dihedral group, the Galois group `(ℤ/2^m)^×`), so they are **as far from Brill–Noether-general as a curve can be** — they
+are the special curves BN-genericity excludes. The same symmetry that *creates* the mirror stratum (regime b) is what
+*voids* the BN-genericity that would rule out a new special divisor. **BN gives the generic case (already known: random lines
+have `h¹ = 0`, §31) and cannot, by its nature, give the adversarial special curve** — the adversary lives precisely on the
+BN-special locus.
+
+**35.4 Verdict, and what it would take** `[C]`. Brill–Noether **proves (Trans) on the hyperelliptic locus** (all divisors,
+via 35.1) and **reduces the general case to Prym–Brill–Noether-generality of the cyclotomic covers** — a named, studied,
+computable question, better than "an unproven incidence bound". But that generality is **false in the naive sense** (the
+covers are maximally symmetric), so closing (Trans) needs the *refined* Prym–Brill–Noether theory of curves **with
+automorphisms** — a determination of the special divisors of these specific cyclotomic Pryms, showing the *only* ones are the
+fold-composed (symmetric) ones despite the extra automorphisms. That is a concrete program in Prym–Brill–Noether theory; it
+is **not** an application of the general theorems, and I do not have it. *The attack sharpened the wall from an incidence
+bound to a Prym–Brill–Noether classification with prescribed automorphisms — the honest current form of the core.*
+**The prize is not proved.**
