@@ -3805,6 +3805,39 @@ So the conjugate law `Σ_s z^{δ_g(gs)}Ψ^{(g)}_s = 0` couples the algebraic coo
 
 This is (Rank₂)/(Rank-core) in the form the route produces: **one equation per conjugate, each of the shape "the mod-`2` clique profiles admit a `\{1,z\}`-relation", and the conclusion is a valuation.** The mechanism to supply is the one §218.3 named: the carry of item 4 raises the depth by one bit per conjugate, so that surviving all of them forces the profiles to the top of the filtration. `[D]` What would make it a proof: an inequality `v_u(C^{(3)}) ≥ v_u(C) + 1` (or its failure only for `μ_{M/2}`-invariant profiles) — the carry term `⌊3s/n'⌋` is what must be shown to raise or to fix the valuation. That is the next piece, and it is not proved here. **(Rank₂), (Rank-core) are open; the prize is not proved.**
 
+## 221. The depth law: depth *is* the fold — `v_u(1_A) ≥ M − 2^t ⟺ A` is `μ_{M/2^t}`-invariant; the carry is the cocycle of the Galois action, and (Rank₂) becomes one minor `[P]` / `[C]` / `[D]`
+
+*Symbolic; nothing computed. The user: "derive the depth law, it should have an analogous fundamental general mechanism". It does, and it is exact where §193's is asymptotic: the ring `𝔽_2[ℤ/M]` is a chain ring, its filtration **is** the subgroup tower, and the Galois action on profiles is a valuation-preserving automorphism twisted by a `1`-cocycle — the carry. Notation of §220 (`Ψ_s = 1_{A_s}`, `A_s ⊂ ℤ/M` the positions of `T ∩ C_s`; `u = 1+z`).*
+
+**1. The chain ring, and the dictionary depth `=` fold `[P]` `⟨2⟩`.** `R := 𝔽_2[ℤ/M] = 𝔽_2[u]/(u^M)` (`M = 2^k`) is local and uniserial: **every element is `u^j·(\text{unit})`**, `\mathrm{ann}(u^j) = (u^{M−j})`, and by Frobenius `u^{2^t} = 1 + z^{2^t}`, so `(1+z^d) = u^{2^{v_2(d)}}·(\text{unit})` — *the ruler function is the valuation.* Hence, for a subset `A ⊂ ℤ/M`,
+> **`v_u(1_A) ≥ M − 2^t ⟺ u^{2^t}1_A = 0 ⟺ 1_A = z^{2^t}1_A ⟺ A` is a union of cosets of `⟨2^t⟩ ⟺ T ∩ C_s` is a union of cosets of `μ_{M/2^t}`.**
+
+*The `u`-adic depth of a clique profile is exactly the level of the fold tower it is invariant under.* Depth `0` is any set; depth `M−2` is a half-coset (`A ∈ \{∅, E, O, ℤ/M\}`, and `ℤ/M` is a full clique); depth `M−1` is `∅` or the full clique. **So (Rank₂) is precisely: every clique profile of a base has depth `≥ M−2`**, and the Lucas reading of §220.3 (`[u^i] = ` mask counts) is the same statement as the cube/depth calculus of §154–§156. This is the (Rig)+(Fold) half of the mechanism, and it is an equivalence, not a bound.
+
+**2. The Galois action: an automorphism twisted by the carry `[P]`.** For odd `g`, `ψ_g : z ↦ z^g` is a ring automorphism of `R` with `ψ_g(u) = (1+u)^g + 1 = u·(g + \tbinom g2u + ⋯)`, a unit multiple of `u`: **`ψ_g` preserves the valuation exactly**, and it depends only on `g \bmod M`. Positions are *not* equivariant: with `b = qn' + s`,
+> **`q(gb) = g\,q(b) + κ_g(s)`, `κ_g(s) = ⌊gs/n'⌋ \bmod M`, and `κ_{gh}(s) = g\,κ_h(s) + κ_g(hs)`** — *the carry is a `1`-cocycle of `(ℤ/n)^×` with values in the functions `ℤ/n' → ℤ/M`*, and it is exactly the part of the Galois action that the ring automorphism cannot see (`ψ_g` sees `g \bmod M`, the carry sees all of `g`). Consequently **`Ψ^{(g)}_{gs} = z^{κ_g(s)}\,ψ_g(Ψ_s)`**: conjugation moves a clique to another clique, rotates its profile by the carry, and applies a valuation-preserving substitution. *(Dictionary: this is §166's "the lifting test is the carry" and §191's defect, as a cocycle; in the language of §201 it is the transfer factor.)*
+
+**3. The system, and (Rank₂) as one minor `[P]`.** Applying the arc law (§220) to `T^g` and pulling back by `ψ_g^{-1}` (`z^a ↦ z^{g'a}`, `gg' ≡ 1 \bmod M`):
+> **`Σ_s z^{c_g(s)}Ψ_s = 0` in `R`, for every odd `g`, with `c_g(s) = g'\big(κ_g(s) + δ_g(gs)\big)`** — an explicit carry plus one unknown bit per clique (which side of the conjugate flat point its label falls on).
+
+All coefficients are units. Over a chain ring every matrix has a Smith form `\mathrm{diag}(u^{d_1},…,u^{d_p})`, `d_1 ≤ ⋯ ≤ d_p`, the solution module is `⊕_i(u^{M−d_i})`, and base changes are integral, so
+> **if every elementary divisor of `[z^{c_g(s)}]_{g,s}` is `≤ 2^t`, then every clique of `T` is a union of cosets of `μ_{M/2^t}`.** In particular **(Rank₂) `⟸` some `p×p` minor has `v_u ≤ 2`** (then `Σd_i ≤ 2`). By Fitting, `d_1+⋯+d_j` is the least valuation of a `j×j` minor, and in characteristic `2` a minor is a permanent: `\det = Σ_{σ∈S_p}z^{w(σ)}`, `w(σ) = Σ_sc_{g_{σ(s)}}(s)`, whose valuation is read by mask counts: `[u^i]\det = \#\{σ : i ⊆ w(σ)\} \bmod 2`. *`v_u ≥ 1` always (`p! ` even for `p ≥ 2`): the content begins at `i = 1, 2` — an odd number of permutations of odd weight, or of weight containing the bit `2`.*
+
+**4. Why one relation can never suffice, and the Fourier subfamily `[P]`.** The unknown bits enter as a single factor: `Σ_sz^{c_g(s)}Ψ_s = 0` reads `X_g = u\,Y_g` with `X_g := Σ_sz^{g'κ_g(s)}Ψ_s` (known) and `Y_g` the partial sum over the unknown arc, because `1 + z^{g'} = u·\text{unit}` (`g'` odd). So each relation says only `v_u(X_g) ≥ 1 + v_u(Y_g)`, and `v_u(X_g) ≥ 1` alone is `\lvert T\rvert` even: **every single conjugate is vacuous; only a `p`-fold combination (the minor) has content.** The cleanest subfamily: for `g ≡ 1 \bmod M` (there are `n'` of them, `g = 1 + Mt`, and `n' ∣ M` at the prize) the labels are fixed, `ψ_g = \mathrm{id}`, and `κ_g(s) = m_0ts` with `m_0 = M/n'`:
+> **`\widehatΨ(t) := Σ_s z^{m_0ts}Ψ_s = u·(\text{partial sum over the arc } I_t)` for every `t ∈ ℤ/n'`** — *every Fourier coefficient of the profile function, with values in the cyclic group `⟨z^{m_0}⟩ ≅ μ_{n'} ⊂ R^×`, is `u` times an arc sum.* Were the arcs independent of `t`, all `\widehatΨ(t)` would be `u` times one function's transform and inversion would force `Ψ ≡ 0`; the whole difficulty is that the arc moves with the conjugate of the flat point.
+
+**5. The mechanism, beside §193's `[D]`.**
+
+| general mechanism at `∞` (§193) | depth law at `2` (here) |
+|---|---|
+| (E) more polygon members than `g×\deg` force `ψ_g`-equivariance | (E) a `p×p` minor of the carry-twisted relation matrix of small valuation |
+| (Rig) equivariance ⟹ monomial branches, torsion coefficients (Kronecker) | (Rig) `R` is a chain ring: every element is `u^j·`unit, `\mathrm{ann}(u^j) = (u^{M−j})` |
+| (Fold) linearity groups the branches into cosets of `μ_M` | (Fold) `v_u(1_A) ≥ M−2^t ⟺ A` is `μ_{M/2^t}`-invariant; the ruler `1+z^d = u^{2^{v_2(d)}}`unit |
+| the twist `ς_g` acts on power sums | `ψ_g` acts on profiles, **twisted by the carry cocycle** `κ_g` |
+| threshold: four fibres | threshold: one minor of valuation `≤ 2` |
+
+`[D]` **Status.** Items 1–4 are proved; the depth law is a dictionary (depth `=` fold level) and a reduction ((Rank₂) to one minor). What is *not* supplied is (E): a proof that the carry cocycle makes some `p×p` minor shallow. The next concrete piece is the second difference `(c_g(s)−c_g(s')) − (c_{g'}(s)−c_{g'}(s'))`: it is odd for many quadruples (the carries `⌊gs/n'⌋` are coprime-equidistributed), and each odd second difference is an entry of valuation `1` after one elimination — but the unknown bits `δ_g` can absorb `2^t`-worth of it, and controlling them is the open step. **(Rank₂), (Rank-core) are open; the prize is not proved.**
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
