@@ -613,3 +613,34 @@ antipodes of the two holes; `E_{Q_0} ∣ P(z)Q(−z)` with even quotient; folded
 hypothesis `u + d_+ + d_− < D` eventually fails at the octave where the halved window meets the hole count; the overfull
 alternative is again `u ≥ D − d_+ − d_−`. **Open as before:** the overfull case, its count, and filtered windows of a
 general line. **The prize is not proved.**
+
+---
+
+## 17. The diagonal, `δ`, and the window: one right triangle (ungated; `[P]` elementary **given** the conjectured `a^*`)
+
+`δ` is the fraction of the polygon occupied by the error set, `δ = t/n`, and the certificate window is the rung,
+`a/n`; by definition **`δ + a/n = 1 − ρ`**. As arcs of the circle these two are complementary inside the arc `1−ρ`, and
+their chords — the *diagonals* `c_δ = 2\sin πδ`, `c_w = 2\sin\frac{πa}{n}` — obey the addition formula
+`\sin π(1−ρ) = \sin πδ\cos\frac{πa}{n} + \cos πδ\sin\frac{πa}{n}`. **At rate `½` the capacity arc is the half-circle, its
+chord is the diameter, and the triangle is Thales':**
+> **`c_δ² + c_w² = 4`** — *the diagonal of the error arc and the diagonal of the window arc are the two legs on the
+> diameter*; in the probability coordinate of §1, `x = \sin²\frac{πa}{n}` and `1 − x = \sin²πδ`.
+
+So `δ` is the diameter `1−ρ = ½` **shortened by the window** (§234 already calls the diameter the irreducible cost). With
+the staircase's value `a^* = M_h + 1` (conjectural: it is what the chain would prove),
+> **`a^*/n = 1/n' + 1/n`, `δ^* = (1−ρ) − 1/n' − 1/n`:** the shortfall is **one step of the horizon polygon plus one step of
+> the fine polygon** — the hole period plus the hole.
+
+The window arc is one side of the `n'`-gon (plus one fine step), so folding it `\log_2n'` times wraps it once round the
+circle: `2^sa^*/n = 2^s/n' + 2^s/n`, reaching the half-circle — *the diameter* — at `s = \log_2n' − 1` and the full
+circle at `s = \log_2n'`, with remainder `1/M_h`. And the horizon itself is set by the budget: at rate `ρ` the census is
+`≈ 2^{n'H(ρ)}`, so **`n'` is the largest power of two with `\log_2\binom{n'−1}{k'−2} ≤ \log_2B`** — the horizon polygon
+has about as many sides as the budget has bits (divided by `H(ρ)`), and the diagonal deficit from the diameter is
+`2 − c_δ ≈ (π/n')²`.
+ *The matrix diagonal says the same thing one octave up.* The diagonal of the syndrome window is the fold (§11.2):
+`\mathrm{tr}\,H = Σc_xe^{i(L−1)θ}\sin Lθ/\sin θ`, a Dirichlet kernel in the **doubled** angle, which at `L = M_h` vanishes
+on `μ_{2M_h}∖\{±1\}` — the island period `M_i = 2M_h` of the chain note's "two periods".
+
+**Instantiation.** `δ^* = 0.4921865…`, `a^*/n = 1/128 + 2^{-20}`; `c_δ = 1.9993976`, `c_w = 0.0490883` (the side of the
+`128`-gon is `0.0490825`), `c_δ² + c_w² = 4`; `x = 6.02·10^{-4}`; the window arc reaches the half-circle after `6` folds
+and closes after `7`. **The prize is not proved** — in particular `a^* = 8193` is the conjectured value.
