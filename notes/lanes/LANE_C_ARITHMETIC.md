@@ -73,6 +73,14 @@ below are hand evaluations of closed forms and are shown. Tags `[P] [T] [M] [C] 
   twist does not** — no residual rigidity, only the group law, degree, and a constant threshold. Literature `[S]`:
   **(K) is a uniform effective Tate–Voloch statement for `𝔾_m^N`** (Tate–Voloch for tori; Scanlon for semi-abelian
   over `\barℚ_p`); qualitative version a theorem, uniform effective version at a named prime open.
+- **Floor normalisation adjudicated; (GR_r) reformulated (C17, round 3)** `[P]`/`[D]`: **`h` always means the DEGREE
+  `φ(N) = N/2`, never the conductor `N`** — so `q^{2\lvert J\rvert/h} = q^{4\lvert J\rvert/N}`, and C13.2 stands as
+  written. One conductor down the floor is **squared** (`\lvert J\rvert = 1` fixed while `h` halves — C12's (F_a)
+  shape, which Lane G found independently); ⟦prize⟧ `15.80 → 249.74`, and G's masses clear by `12.5×`, `13.9×`,
+  `3.5×` (`≥ 6.9×` with the tightened cap `μ ≤ 3·12 = 36`). **So (Inv) closes — the first closed instance of (K)**,
+  though not (K). **(GR_r) reformulated** after Lane I: *the Bad scheme is finite **and flat** over the line space at
+  `𝔓`* — flatness is the real content (C3.0 says reduction only adds certificates), and the budget is then **derived**
+  as the characteristic-`0` census, merging (GR_r)'s threshold with Step B's constant and retiring the `2^{100}`.
 
 ---
 

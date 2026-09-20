@@ -53,6 +53,14 @@ any file, the taking-over agent writes only to this file and never commits. **Th
   with nothing in between — so it adds `0` bits or `≥ \log_2\lvert F\rvert` bits and **no counting argument can decide
   it**. Standard name for the structural half: **`ℤ_4`-linearity** / Hensel lifting; list sizes under reduction are
   `[NOT FOUND]` as a coding topic.
+- **Round 1, seventh task — effective Tate–Voloch for tori (I12): both answers are no.** Effectivity: the only effective
+  bound is the conductor-dependent **Liouville gate** `v_𝔭(x) ≤ φ(h)\log B/\log r` (no alias iff `B^{φ(h)} < r`) — which
+  is the corpus's own mass-against-floor gate, re-derived; conductor-*independence* is exactly Tate–Voloch's content and
+  exactly the ineffective part. Worse, `r ≡ 1 \bmod n` makes every `ζ ∈ μ_n` Teichmüller, so the Frobenius mechanism
+  powering Tate–Voloch's effective step yields **no equations** — the protocol's own FFT condition disarms it. Uniformity
+  over families: `[NOT FOUND]` (Voloch's Oct-2025 survey records the conjecture as uniform in the *point*, not the
+  *variety*). **And it would not close (K) anyway**: Tate–Voloch bounds how close a point *off* `X` can come; (K) is the
+  *dimension of the fibre* (I11.3). **(K) is out of reach of the current literature, structurally.**
 - **Nothing in this lane proves (Q).** Its value is language, tools and referees.
 - **Every attribution to the literature is from memory and unverified** (list in I6). A literature pass needs network access
   and the user's go-ahead; until then cite nothing as fact.
@@ -653,5 +661,66 @@ reduction at all — the tower is the Frobenius/subspace filtration, in the same
 carry **no (K)-type hypothesis and admit no lift**, and its rigidity must be proved in characteristic `p` directly.
 Conversely **every `μ_n`-domain protocol over `𝔽_p` with `p ≡ 1 \bmod n` must carry a (K)-type hypothesis**: it follows
 from the splitting type, not from these parameters.
+
+## I12. Effective Tate–Voloch for tori: what exists, what does not, and why it would not close (K) anyway
+
+*Round 1, seventh task, asked by Lane G. Bounded literature pass (authorised); everything from outside is `[S]`. Parametric:
+`n = 2^m`, conductor `h ∣ n`, prime `r ≡ 1 \bmod n`. Header contract per item.*
+
+**I12.0 `[S]` What the theorem is.** Tate–Voloch, *Linear forms in `p`-adic roots of unity*, IMRN **1996**(12), 589–601:
+*for fixed `a_1,…,a_K ∈ ℂ_p` there is `c > 0` such that for all roots of unity `ζ_i`, either `Σa_iζ_i = 0` or
+`\lvertΣa_iζ_i\rvert ≥ c`.* **That is exactly our shape** — our quantity is `Σ_kε_kζ^{⟨A_k,b⟩}` with the `a_i = ε_k = ±1`
+**fixed** and the roots of unity varying. Their proof has two steps: *(1)* roots of unity of order **prime to `p`** with
+the `a_i` **unramified**; *(2)* a reduction of the general case to (1). Conjecture for semiabelian varieties; proved by
+Scanlon (and Corpet) over `\bar ℚ_p` by model theory; **ineffective**. Explicit constants are recorded only in a special
+case (a curve embedded in its Jacobian, with a model over a number field) — **not the torus**.
+
+**I12.1 `[D]` We sit in the *easy* step, and the mechanism that powers it is dead at our prime.** Our roots of unity have
+order `n = 2^m` and `r` is odd, so the order is **prime to `r`**; the coefficients `±1` lie in `ℚ_r`, unramified. So we are
+squarely in step (1). But `r ≡ 1 \bmod n` makes every `ζ ∈ μ_n` a **Teichmüller** element (`ζ^r = ζ`), so
+`φ(x) = x`: the quantity is Frobenius-fixed and lands in `ℤ_r` itself. **The Frobenius/Teichmüller mechanism that makes
+step (1) work yields no equations here** — it is §216's "Frobenius is the identity on the polygon" and I11.1's "the
+uniformiser is a unit", seen a third time. *The protocol's own design condition `r ≡ 1 \bmod n`, chosen for the FFT, is
+exactly the condition that disarms the effective half of Tate–Voloch.*
+
+**I12.2 `[P]` `⟨r⟩` The effective Tate–Voloch that does exist, with its exact range — and it is the corpus's own gate.**
+*fold: → O026's "mass against floor" gate and its conductor-by-conductor discharge (`\lvert c\rvert ≤ 4`, §139), and
+NS1003 §60(i)'s norm/`λ_1` certificate; place: → the house is the archimedean factor of the same product formula,
+NS1003 §32/§47.*
+> **Lemma (Liouville gate).** *Let `h ∣ n`, let `0 ≠ x ∈ ℤ[ζ_h]` have house `B := \max_σ\lvertσ(x)\rvert`, and let
+> `𝔭 ∣ r` with `r ≡ 1 \bmod h` (residue degree `1`). Then* `1 ≤ \lvert N_{ℚ(ζ_h)/ℚ}(x)\rvert = ∏_𝔮 \mathrm{Nm}(𝔮)^{v_𝔮(x)} ≥ r^{v_𝔭(x)}`
+> *and* `\lvert N(x)\rvert = ∏_σ\lvertσ(x)\rvert ≤ B^{φ(h)}`, *so*
+> **`v_𝔭(x) ≤ φ(h)·\dfrac{\log B}{\log r}`, and `x \not≡ 0 \pmod 𝔭` whenever `B^{φ(h)} < r`.** ∎
+For a `±1` sum of `K` terms, `B ≤ K`, so the gate is **`φ(h)\log_2K < \log_2 r`: no alias, unconditionally, effectively.**
+> **This *is* an effective Tate–Voloch, and the trade-off is exact: each doubling of the conductor halves the admissible
+> `\log_2` house.** It is conductor-*dependent*, and conductor-independence is precisely the content of the Tate–Voloch
+> theorem — which is the part that is ineffective. So: **effective where we already had it (small `h`, low mass, the
+> corpus's gate), ineffective exactly where the prize needs it (the top of the tower).**
+
+**I12.3 `[S]` Uniformity over families: `[NOT FOUND]`.** No version was found whose constant depends only on the degree
+and dimension rather than on the individual subvariety. Voloch's own survey of October 2025 (*The `p`-adic distance of
+special points to subvarieties*, arXiv:2510.08786) reviews the progress and records the conjecture as *"a uniform bound
+for the `p`-adic distance of torsion points … to that subvariety"* — uniform in the **point**, not in the **variety**.
+Nothing in the Amoroso–David / Amoroso–Viada line (archimedean height lower bounds, effective Bogomolov on tori, torsion
+cosets polynomial in the degree; I8.2) transfers to a `𝔭`-adic proximity statement. **Verdict: no.**
+
+**I12.4 `[D]` And it would not close (K) even if both existed — the decisive point.** Tate–Voloch bounds how **close** a
+torsion point *not on* `X` can come to `X`. (K) asks how **many** torsion points **lie on** `X_r`, which by I11.3 is the
+**dimension of the fibre**. An effective, uniform Tate–Voloch would say *no alias is shallow* — it would not say *there
+are few aliases*, and it says nothing at all about a vertical component, whose points sit **on** `X` at distance `0`.
+> **Tate–Voloch is a statement about points; (K) is a statement about a fibre's dimension. They are not the same kind of
+> object, and no strengthening of the first is a proof of the second.**
+*What an effective uniform Tate–Voloch would buy:* it would rule out *near*-aliases, hence make the finite-fibre branch
+of I11.3's dichotomy **checkable** (a bound on `v_𝔭` turns "finite" into "computably finite"). That is worth having, and
+it is not what (K) is.
+
+**I12.5 `[D]` The record, plainly, as asked.** *Both answers are no.* **(K) at these parameters is out of reach of the
+current literature** — not because the search was short, but for three independent reasons, each recorded above: the
+effective half of Tate–Voloch is disarmed by `r ≡ 1 \bmod n` (I12.1); the only effective bound available is the
+conductor-dependent Liouville gate, which the prize's conductor exhausts (I12.2); and the theorem, effective or not,
+answers a different question from (K) (I12.4). **Consequence for the write-up: the final theorem must be stated
+conditionally on a good-reduction hypothesis, exactly as §217.2(d) has it, and the conditionality is structural rather
+than provisional.** The one thing that *would* change this is a decision procedure for the fibre dimension at `r` —
+a computation, not a theorem (I11.3).
 
 **The prize is not proved.**
