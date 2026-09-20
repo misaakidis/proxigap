@@ -1426,3 +1426,41 @@ i.e. how large is `h¹`".* But **it does not prove `h¹ = 0` off the symmetric s
 non-speciality statement, the same wall as §32, `(Inc)`, `(★)/(F)`, `(Loc)`. What RR *adds* is the exact identification —
 **excess census `=` speciality `h¹`, and its extremal locus `=` hyperelliptic `=` the fold** — which is the strongest form
 of "the symmetric strata are the whole story", and it is still a conjecture. **The prize is not proved.**
+
+---
+
+## 34. Why induction across octaves cannot prove `h¹ = 0` off symmetry: the fold splits `h¹` into base `⊕` Prym, and the Prym part *is* the mirror eigenspace (2026-09-21; ungated; the terminal wall, stated exactly)
+
+*Asked to prove `h¹ = 0` off symmetry (§33) by induction across octaves. The RR inductive step is real and I write it out;
+it reproduces the statement one octave down instead of reducing it, and the reason is structural, so the method **cannot**
+close it. This is the same verdict as §30, now from the Riemann–Roch side, and it is exact.*
+
+**34.1 The inductive step** `[P]` (standard double-cover homology). The fold `π : C_s → C_{s−1}` of certificate incidence
+curves is a degree-`2` cover with deck involution `σ` (the half-turn `z ↦ −z`). Its homology splits into `σ`-eigenspaces:
+> `H¹(C_s) = π^*H¹(C_{s−1}) \;⊕\; \mathrm{Prym}(C_s/C_{s−1})`, `\dim\mathrm{Prym} = g(C_s) − g(C_{s−1}) = g_{s−1} − 1 + b/2`
+
+(Riemann–Hurwitz `2g_s − 2 = 2(2g_{s−1} − 2) + b`, `b` the branch points; verified). Correspondingly the speciality of the
+certificate divisor splits, `h¹(D_s) = h¹_{\rm inv}(D_s) + h¹_{\rm anti}(D_s)`, the invariant part being `h¹(π_*D_s)` on
+`C_{s−1}`.
+
+**34.2 Why it does not reduce** `[X]` (of the hope that 34.1 closes it). The invariant part descends: `h¹_{\rm inv}(D_s) =
+h¹(D_{s−1})`, which the induction hypothesis kills. **The anti-invariant part lives in the Prym, the `σ`-anti-invariant
+eigenspace — and `σ` is the mirror.** So `h¹_{\rm anti}(D_s) > 0` is an **anti-invariant special divisor**, a mirror
+eigenstate — and its vanishing *off the mirror stratum* is the statement `h¹ = 0`-off-symmetry itself, one octave down and
+restricted to the Prym. Hence
+> **the fold reproduces `h¹ = 0`-off-symmetry as a statement about the Prym, of the same shape** — Brill–Noether /
+> non-speciality for the anti-invariant (mirror) eigenspace. *The induction across octaves is self-referential: it does not
+> lower the difficulty, it relabels the divisor.*
+
+**34.3 The terminal wall, stated once** `[C]`. Every route in this document reaches one statement:
+> **`h¹ = 0` off the symmetric strata** — equivalently, the certificate divisor of a trivial-stabiliser line is non-special;
+> equivalently (Trans), its certificate loci are transverse (`\#\mathrm{Bad} ≤ n'`, §32); equivalently (Inc), the parameter
+> map is `O(1)`-to-one (§30); equivalently `(★)/(F)`, `(Loc)`, `(D′₂-dom′)` (the chain note). Records, momenta, the scroll,
+> the Jacobian, the dimension count, and now Riemann–Roch with the fold-Prym are **six vocabularies for it, and each
+> induction across octaves reproduces it rather than proving it.**
+
+*What is genuinely proved around it stands* (Theorems U, L; the reflection descent §28; the coarser-horizon closure of `D`
+and (K) §29; the `n'`-size transverse bound §32; the RR identification excess `= h¹`, extremal `=` fold §33). *What is not,
+and what no induction across octaves in this document can reach, is the non-speciality of the anti-invariant eigenspace off
+the mirror stratum.* It is a Brill–Noether–Prym statement — general-position for **every** non-symmetric line, not the
+generic one — and I have no proof of it. **This is the honest end of the induction; the prize is not proved.**
