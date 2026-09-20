@@ -1,0 +1,321 @@
+# LANE A — abelian / algebraic / roots-of-unity census (comb lines)
+
+*Lane file of the comb-line half: lines `u = c(X)U(X^M)`, `w = c(X)W(X^M)` and the exact census on them. Symbolic only;
+nothing was computed or enumerated; toy hand checks are written out in the text. Tags `[P] [T] [M] [C] [D] [X]`, field tags
+`⟨any⟩ ⟨0⟩ ⟨r⟩`. Sources: "the note" `=` `notes/THE_ORTHOCENTRE_THEOREM_20260918.md`, "chain" `=`
+`notes/THE_PROOF_CHAIN_20260920.md`, "O026" `=` `notes/PRIZE_PROOF_O026_20260902.md`.*
+
+**The prize is not proved.** Open: (★)/(F), Step B, (K), (★′).
+
+## State of the lane (kept current; last update: round 1)
+
+| item | status |
+|---|---|
+| carriers with roots, certificate criterion | **done** `[P]` `⟨any⟩`: hole lemma (A1), window lemma (A2) — unifies O026 §143 (unaligned) and §150 (aligned) in position space |
+| rank one `⟺` periodic with holes (+ slack islands) | **done** `[P]` `⟨any⟩` (A3) |
+| Theorem C with roots | **survives verbatim, sharpened** `[P]` `⟨any⟩`, every carrier, every `s` (A4.1) |
+| spread inequality with roots | verbatim for `c = V_Z` on the support `T ∪ Z` `⟨any⟩`; for `c_1 = X^{e_0}` it needs the **punctured-window lemma**, `[P]` `⟨0⟩` only (A4.2–3); general `c_1`: only `≥ M − \deg C_e` — open |
+| Theorem E_k, pull-back with roots | survive in support / multiset form `[P]` `⟨any⟩`; **depth filter**: `(II)` is vacuous iff `s <` depth (A4.4–5) |
+| Theorem D / rank two with roots | `[P]` `⟨0⟩`: a rank-two base at rung `M+s` is a full-window rank-two base of depth `M' > s`, or is doubly annihilated (`e ≥ 3`) (A4.6) |
+| census per base at `a = M+1` in units of `C_1` | **done** (A5); **correction**: five-set pencil is `1.35\,C_1` (one root), `1.64\,C_1` (root on the lift of `F`), **`2.74\,C_1`** (carrier rooted in every clique) — the chain's `2.62\,C_1` is a unit conversion of a count that never placed the hole's clique |
+| (Rank₂) | **open**; new `[P]` `⟨0⟩` **anti-periodicity theorem** (A7.2): a rank-two base of depth `M'` has at most `M − M''` points in full cosets of `μ_{M''}` for every `M'' > M'` (for `M_1 = 2`: "the twist is pair-free"); reformulated as the boundary case `d = a' = M` of the window theorem, repeated in every block (A7.3); Lucas, mirror, Kronecker, Lam–Leung each stated with what it gives — none decides it |
+| core criterion | `[P]` trivial form: `T` is a core iff every point of `T` is a genuine error (`f_γ(x) ≠ P(x)`), A8.4; matrix form missing |
+| open sub-cases created this round | hole-blind certificates (`z_0 ∈ T`); general reduced carrier `c_1`; kind (B) bases (A4.6) |
+
+---
+
+## A0. Conventions (fixed for the lane)
+
+`n = 2^m`, `M = 2^j ∣ N ∣ n`, `n' = n/M`, `k' = N/M`, **`r := (n − N)/M − 1`** (at rate `1/2`: `r = k' − 1`; prize `r = 63`),
+`π : x ↦ x^M`, `C_y = π^{-1}(y)`. Word side, **literal locator** `V_T = ∏_{x∈T}(X − x)`. For a function `F` on the labels,
+**`λ_F(H) := Σ_{y∈μ_{n'}} y\,F(y)\,H(y)`** on `F[Y]_{≤r}`; `λ_γ := λ_U + γλ_W`, `H_γ = \ker λ_γ`. (`λ_F(Y^i)`, `0 ≤ i ≤ r`, are
+the `r+1 = n'−k'` syndromes of `F` for the folded code; `λ_F = 0` iff `F` is a folded codeword.) For a polynomial `G`,
+`G = Σ_{ρ<M}X^ρG^{(ρ)}(X^M)` (polyphase components), `Π(G) = \mathrm{span}_ρG^{(ρ)}`, `R^G_y = G \bmod (X^M − y)` (rows),
+`G = Σ_iX^{Mi}C^G_i` (blocks, `\deg C_i < M`). The certificate conditions in this convention: `T` (`|T| = n − N − a`) is a
+certificate of `(u,w)` at `γ` at rung `a` iff `Σ_{x∈μ_n}(u+γw)(x)\,x^{j+1}V_T(x) = 0` for `0 ≤ j < a` (divided differences
+on `J = T^c`, `1/V_J'(x) = xV_T(x)/n`), not both words satisfying them (C0 of the chain).
+A carrier is `c ∈ F[X]`, `c ≠ 0`, `\deg c ≤ M−1`; `Z ⊂ μ_n` a set of polygon roots of `c` with `|Z| = s`,
+`c = V_Z·c_1`, `\deg c_1 ≤ M−1−s` (`c_1` may have further polygon roots: then the line is also bad higher up). Rung
+`a = M+s`, `t = rM − s`. The setting of the note §204–§206 is `c = 1`, `s = 0` (see A6.2 for the other monomials).
+
+## A1. The hole lemma — any line `[P]` `⟨any⟩`
+
+**Lemma A1.** *Let `ℓ^0 = (u^0, w^0)` be any line, `Z ⊂ μ_n`, `|Z| = s`, `ℓ = V_Z·ℓ^0`, and `T ∩ Z = ∅`. Then*
+> `T ∈ \mathrm{Cert}_γ(ℓ;\ RS_N,\ \text{rung } a+s)` `⟺` `T ⊔ Z ∈ \mathrm{Cert}_γ(ℓ^0;\ RS_{N−s},\ \text{rung } a+s)` `⟺`
+> `T ⊔ Z ∈ \mathrm{Cert}_γ(ℓ^0;\ RS_N,\ \text{rung } a)` *with an agreeing codeword of degree `< N − s`.*
+
+*Proof.* `V_Zf^0_γ = P` on `T^c ⊇ Z` with `\deg P < N` forces `P(z) = 0` on `Z`, so `P = V_ZP^0`, `\deg P^0 < N−s`, and
+`f^0_γ = P^0` on `T^c∖Z = (T⊔Z)^c`, a set of `(N−s) + (a+s) = N + a` points. Conversely multiply by `V_Z`. The same
+computation with `u^0, w^0` separately shows that non-correlation transfers. ∎
+
+So the two contractions that the chain note keeps apart (`[X]` §200.4: "`N ↦ N−1` at fixed `a`" of note §5 and
+"multiplication of the syndrome series by `(1 − x_0z)` at fixed `N`" of note §198.2) are the two sides of one identity.
+*If `T ∩ Z = Z'' ≠ ∅`* (`Z' = Z∖T`): the same proof gives `T ⊔ Z' ∈ \mathrm{Cert}_γ(V_{Z''}ℓ^0; RS_{N−|Z'|})` with `Z''` inside the
+error set — the roots `Z''` are not used as holes (**hole-blind** certificates). They do not occur in rank one (A3) nor when
+`G ∈ F[X^2]` and `s = 1` (A4.5); in general they are an open sub-case.
+
+## A2. The window lemma — comb lines with any carrier `[P]` `⟨any⟩`  *(answer to target (a))*
+
+**Lemma A2.** *Let `u = cU(X^M)`, `w = cW(X^M)`, `\deg c ≤ M−1`, rung `a = M+s`, `0 ≤ s ≤ M−1`, `|T| = rM − s`, and put*
+**`G := c·V_T`** (`= c_1·V_{T+Z}`, the locator of the multiset `T+Z` times the reduced carrier; `\deg G ≤ rM + M−1−s`). *Then
+`T` is a certificate at `γ` iff*
+> **(I)** `λ_γ(G^{(ρ)}) = 0` for `0 ≤ ρ ≤ M−1`, and **(II)** `λ_γ(Y·G^{(ρ)}) = 0` for `M−s ≤ ρ ≤ M−1`
+*(and `λ_U, λ_W` do not both satisfy them). Equivalently: every polyphase component of `G` and of `X^sG` lies in `H_γ`;
+equivalently, with `λ_γ = Σ_yβ_y\,\mathrm{ev}_y` on any `r+1` nodes (or all `n'` labels, `β_y = yF_γ(y)`):*
+> **`Σ_yβ_yR^G_y = 0` and `\deg Σ_yyβ_yR^G_y < M − s`.**
+
+*Proof.* `Σ_xf_γ(x)x^{j+1}V_T(x) = Σ_xF_γ(x^M)x^{j+1}G(x) = M·Σ_yF_γ(y)\,y^{q}G^{(ρ)}(y)` with `ρ ≡ −(j+1) \bmod M`,
+`q = (j+1+ρ)/M`, because `Σ_{x∈C_y}x^e = My^{e/M}` or `0`. For `0 ≤ j ≤ M−1`: `ρ = M−1−j`, `q = 1`; for
+`M ≤ j ≤ M+s−1`: `ρ = 2M−1−j ∈ [M−s, M−1]`, `q = 2`. Degrees: `\deg G^{(ρ)} ≤ r` for `ρ ≤ M−1−s` and `≤ r−1` for
+`ρ ≥ M−s`, so both conditions live in `F[Y]_{≤r}`. The components of `X^sG` are `G^{(ρ−s)}` (`ρ ≥ s`) and `YG^{(ρ−s+M)}`
+(`ρ < s`). ∎
+
+Remarks. (i) In the quotient algebras `A_y = F[X]/(X^M − y)`: `R^G_y = c_1·R^{T+Z}_y`, and `c_1` is a unit of `A_y` iff it has
+no root on `C_y`. `R^G_y = 0` iff `C_y ⊂ T ∪ Z(c)` — a **clique full up to holes**. (ii) For
+`T = π^{-1}(Y_1)∖Z`: `G = c_1·V_{Y_1}(X^M)`, `G^{(ρ)} = (c_1)_ρV_{Y_1}`, zero for `ρ ≥ M−s`: (II) is empty, (I) is
+`λ_γ(V_{Y_1}) = 0`. This is the bridge lemma (chain T3(b)) in position space: the direction is `c_1`, supported in
+`[0, M−1−s]`, i.e. (reversed) in the window `[a−M, M−1]`. (iii) **Corpus.** O026 §150(b)–(c) is this statement in row space
+for *aligned* sets (`T ⊇ D`, `D =` clique minus hole; "`Δ`-polyphase rank", `Δ ↔ c_1`, "the polyphase matrix of `V_UΔ` plus
+the shifted row `i = M`" `=` (I)+(II) at `s = 1`), and O026 §143 treats the *unaligned* sets by completion and evaluation rows.
+New here: one criterion with no alignment hypothesis (`G = cV_T`), every `s`, and the identification of (II) with
+"the agreeing codeword has degree `< N−s`" (A1). (iv) *Hand check* `(n,N,M,s) = (8,4,2,1)`: `r = 1`, `t = 1`, `T = \{x_1\}`,
+`G = X^2 − (z_0+x_1)X + z_0x_1`: `G^{(0)} = Y + z_0x_1`, `G^{(1)} = −(z_0+x_1)`. (I)+(II): `λ(Y + z_0x_1) = 0` and
+`(z_0+x_1)λ(1) = (z_0+x_1)λ(Y) = 0`. Either `x_1 = −z_0` and `λ_γ(Y − y_0) = 0` (`y_0 = z_0^2`: the clique of the hole, one
+`γ`, `C_1 = \binom30 = 1`), or `λ_γ = 0` (`f_γ` a codeword). ✓
+
+## A3. Rank one, contraction, bases `[P]` `⟨any⟩`
+
+**Contraction.** If `C_y ⊂ T ∪ Z(c)` then `G = (X^M−y)\tilde G`, `\tilde G = (c/V_{Z_y})·V_{T∖C_y}` (`Z_y = C_y∖T ⊂ Z(c)`), and
+`(G, λ) ↦ (\tilde G, λ((Y−y)·))` is the same problem with `r−1`, **the same `s`** and a carrier that has lost the roots `Z_y`.
+So the natural objects are pairs `(G, s)`: *a **base at window `s`** is `G = \tilde c\,V_{\tilde T}` with no clique full up to holes,
+`\deg G ≤ eM + M−1−s`, with (I)+(II) for a functional `λ' ≠ 0` on `F[Y]_{≤e}`*; `e` = number of missing cliques,
+`k = \mathrm{rank}\,𝐑_G = \dim Π(G)`. **Aligned** base: all of `Z` was contracted away (`\tilde c = c_1`; O026's `T ⊇ D`);
+for `c_1 = 1` an aligned base is *exactly a full-window base of the note §204–§206 that satisfies (II) in addition*.
+**Unaligned** base: some hole sits in the base (`\tilde T + \tilde Z` is a multiset of `eM` points for `c_1 = 1`).
+
+**Proposition A3 (rank one).** *`\mathrm{rank}\,𝐑_G = 1` iff `T = (π^{-1}(Y_1)∖Z_1) ⊔ I` with `|Y_1| = r`, `Z_1 ⊂ Z(c)`,
+`|I| = |Z_1| − s` islands outside `π^{-1}(Y_1)`; then the conditions reduce to `λ_γ(V_{Y_1}) = 0`.* *Proof.* Rank one means
+`G = g(X)V(X^M)`, `\deg g < M`. A root `η` of `V` puts the `M` points of `π^{-1}(η)` among the roots of `cV_T`; `\deg c < M`
+puts one of them in `T`, so `η` is a label and all of them are in `T ∪ Z(c)`; a double root of `V` would put `M` roots in `c`.
+So `V = V_{Y_1}`, `g = (c/V_{Z_1})V_I`. `|Y_1| = r−1` would need `\deg g = \deg c + M − s ≥ M`. With `|Y_1| = r`,
+`\deg g = \deg c − s`, so (II) is empty. Here `Z_1 := π^{-1}(Y_1)∖T` and `I := T∖π^{-1}(Y_1)`, and the count of points gives
+`|I| = |Z_1| − s`. If `c` has exactly `s` polygon roots then `Z_1 = Z(c)`, `I = ∅`, `T ∩ Z = ∅`: no hole-blind certificate of
+rank one. ∎
+Islands are slack (same `γ`); the parameters of rank one are the `Y_1` with `|Y_1 ∩ π(Z(c))|`-many available holes `≥ s`:
+T2's count. At `s = 1`, one root: `\binom{n'−1}{r−1} = C_1`; roots in `≥ n'−r+1` cliques: `\binom{n'}{r} = \frac{n'}{r}C_1` (`2.03\,C_1`).
+
+## A4. What survives of note §204–§206 at a carrier with roots  *(answer to target (b))*
+
+Notation of A3: a base `(G, s)`, `G = Σ_{i≤e}X^{Mi}C_i`, `\deg C_e ≤ M−1−s`, `μ_i = λ'(Y^i)`. (I) reads `Σ_{i≤e}μ_iC_i = 0`;
+(II) reads `Σ_{i<e}μ_{i+1}[C_i]_{≥M−s} = 0` (`[\,·\,]_{≥M−s}` = the top `s` coefficients).
+
+**A4.1 Theorem C⁺ — verbatim, every carrier, every `s`, and sharper `[P]` `⟨any⟩`.** *There is no base with `e = 1`. If a
+certificate `T` at `γ` has `r−1` cliques `Y_f` full up to holes and is not of rank one, then `λ_γ ⟂ V_{Y_f}·F[Y]_{≤1}`: `F_γ`
+agrees with a folded codeword on the `k'+2` labels `Y_f^c`, i.e. **`γ ∈ \mathrm{Bad}(2M)` with the periodic certificate
+`π^{-1}(Y_f)`, and `T` is a padding of it** (so `T` is not a core, note §206.5).* *Proof.* `\tilde G = X^MC_1 + C_0`, `C_1 ≠ 0`,
+`\deg C_1 ≤ M−1−s`, rows `yC_1 + C_0`. (I): `μ_0C_0 + μ_1C_1 = 0`. If `μ_0 ≠ 0` then `\tilde G = C_1·(X^M + κ)`; some root of
+`X^M + κ` lies in `\tilde T` (as `\deg \tilde c < M`), so `−κ` is a label `y_0` and `C_{y_0} ⊂ \tilde T ∪ Z(\tilde c)`: not a base. So
+`μ_0 = 0`, then `μ_1 = 0`; (II) is `μ_1[C_0]_{≥M−s} = 0`, automatic. Non-correlation of `T` is non-correlation of
+`π^{-1}(Y_f)` at rung `2M`. ∎ Note §204.2 is the case `c = 1`, `s = 0`, with the weaker conclusion "`π^{-1}(Y_f ∪ \{y\})` is a
+certificate" (true for every `y`). Degrees only: **valid over `𝔽_r`.**
+
+**A4.2 Spread inequality — verbatim on the support, for `c = V_Z` `[P]` `⟨any⟩`.** Lagrange on `C_y`:
+`R^G_y = (X^M−y)Σ_{x∈C_y∖(T∪Z(c))}a_x/(X−x)`, `a_x = xG(x)/(My) ≠ 0`: row `y` has `d^*_y := |C_y∖(T∪Z(c))|` poles (agreement
+points that are *not* roots of the carrier); `m^*_y := M − d^*_y`. `\dim𝒲_G = k ∋ C_e`. For `c_1 = 1`: `C_e = 1`, and the proof
+of note §205.3 applies word for word: *any `k` cliques carry at most `(k−1)M` points of `T ∪ Z`*;
+`p ≥ \frac{k}{k−1}\big(e − \frac{|T∩Z|}{M}\big)`. `⟨any⟩`, valid over `𝔽_r`. It uses (I) only.
+
+**A4.3 The punctured window `[P]` `⟨0⟩`; spread for a monomial reduced carrier.** For `c_1 = X^{e_0}` (`e_0 ≤ M−1−s`):
+`C_e = X^{e_0}`, and a dependency `Σ_{y∈S}b_yR^G_y = b_∞X^{e_0}` gives, for the word `g(x) = b_{π(x)}a_x`, the moments
+`Σ_xg(x)x^i = 0` for `i ∈ [0,M−1]∖\{i_0\}`, `i_0 = M−1−e_0` — a window with one puncture.
+> **Lemma (punctured window).** *`⟨0⟩` Let `x_1,…,x_w` be distinct points of `μ_{2^∞}`, `w < M = 2^j`, `0 ≤ i_0 ≤ M−1`. If
+> `Σ_lg_lx_l^i = 0` for all `i ∈ [0,M−1]∖\{i_0\}` then `g = 0`.* `⟨any⟩` *only `w ≥ \max(M−i_0,\ i_0+1)` follows (two BCH runs).*
+
+*Proof.* `g ≠ 0` iff evaluation at the `x_l` is not onto from `𝓗 = \{q ∈ F[X]_{<M} : q_{i_0} = 0\}`, iff
+`V_wX^j ∈ 𝓗` for all `j < δ := M − w`, iff the coefficients `v_p` of `V_w = ∏(X−x_l)` vanish for the `δ` consecutive indices
+`p ∈ [i_0−δ+1, i_0]` (with `v_p := 0` outside `[0,w]`). As `v_0, v_w ≠ 0` and `0 ≤ i_0 ≤ M−1`, the run lies strictly inside
+`(0,w)`: `δ` consecutive vanishing records `e_q(W)`, `|W| = w = M − δ`. By Lucas `e_q(W) ≡ \binom{M−δ}{q} \pmod π`, odd iff
+`\mathrm{bits}(q) ∩ \mathrm{bits}(δ−1) = ∅`. With `2^β ≥ δ > 2^{β−1}`: the residues mod `2^β` disjoint from `δ−1` are the
+submasks of `2^β − δ`; consecutive submasks differ by `≤ 2^{β−1} < δ`, and from the largest one, `2^β − δ`, to `2^β` there
+are `δ − 1` integers. So every `δ` consecutive integers contain a `q` with `e_q(W)` a `π`-adic unit. ∎ (This is M4 of the
+chain at the scale `M`: a run of vanishing records of an `(M−δ)`-set has length `≤ δ − 1`.)
+Consequence: **for `c = V_Z·X^{e_0}` the spread inequality holds on `T ∪ Z` in characteristic `0`; over an arbitrary field
+the proof gives only `Σ_{S'}d^*_y ≥ \max(M−i_0, i_0+1) ≥ M/2 + 1`**, hence `Σ_{y∈S}m^*_y ≤ (k − \tfrac12)M − 1`. For a general `c_1`
+the right side of the dependency is the top block `C_e` (`= c_1` corrected by the first `\deg c_1` records of `T+Z`), and the
+method gives `Σ_{S'}d^*_y ≥ M − \deg C_e ≥ s+1` `⟨any⟩` — and `≥ M` iff no `w`-subset `W` of the agreement points with `w < M` has
+`[X^p](C_eV_W) = 0` on `w ≤ p ≤ M−1`. **Open:** this for non-monomial `c_1` in characteristic `0`.
+
+**A4.4 Theorem E_k — verbatim on the support `[P]` `⟨any⟩`.** For `c = V_Z`, a base with `T ∩ Z = ∅` of rank `k` meeting exactly
+`p = ke/(k−1)` cliques has every part `(T∪Z) ∩ C_y = C_y∖(\text{a coset of } μ_{M/k})`, `T ∪ Z` is `μ_{M/k}`-periodic and
+`𝒲_G = F[X^{M/k}]_{<M}` (the proof of note §206.3 uses only the rows, their poles and the constant row `C_e = 1`). So the
+extremal bases at rung `M+s` are **level unions minus the holes**: `T = ψ^{-1}(T_1)∖Z` — at `k = 2`, `s = 1` the sets
+`\mathrm{lift}(T'')∖\{x\}` of O026 §139. By A4.5 they satisfy (II) iff `s < M/k` (for `s ≥ M/k`, (II) adds
+`λ'(Y·G^{(ρ)}) = 0` for the multiples `ρ` of `M/k` in `[M−s, M−1]`: `⌊sk/M⌋` more conditions — for `k = 2` this is the
+`Δ`-rank `3` of O026 §150(c), `\mathrm{span}\{H_e, H_o, YH_o\}`).
+
+**A4.5 Pull-back, and the depth filter `[P]` `⟨any⟩`.**
+> **Depth filter.** *If `𝒲_G ⊂ F[X^{M'}]` (`M' ∣ M`) and `s < M'`, then (II) is empty.* (`G^{(ρ)} = 0` unless `M' ∣ ρ`, and
+> `[M−s, M−1]` contains no multiple of `M'`.) *In general the pulled-back problem at the period `M_1 = M/M'` has window
+> `s_1 = ⌊s/M'⌋`.*
+> **Pull-back with holes** (`c = V_Z`). *If `𝒲_G ⊂ F[X^{M'}]` with `M' > s`, then `T ∩ Z = ∅`, `T ∪ Z = ψ_{M'}^{-1}(T_1)` and
+> `T_1` is a **full-window** certificate (`s_1 = 0`) at the period `M_1` on the `(n/M')`-gon for the same `λ_γ`. Conversely
+> for every such `T_1` and every `s`-subset `Z ⊂ ψ^{-1}(T_1)`, `T = ψ^{-1}(T_1)∖Z` is a certificate of `V_Z·ℓ^0` at rung `M+s`.*
+
+*Proof.* `V_TV_Z = G_1(X^{M'})`: the multiset `T+Z` is `μ_{M'}`-invariant; a point of multiplicity `2` would put a whole coset
+of `μ_{M'}` (`M' > s` points) inside `Z`. The components of `G_1` w.r.t. `M_1` are the `G^{(M'σ)}`. ∎
+So **holes are free below the depth of the base**: a hole costs nothing to a certificate that is `μ_{M'}`-periodic with
+`M' > s` — it only has to sit in it. At the prize (`s = 1`) this covers every non-primitive base, in particular all level-`k`
+unions, `k ≤ 12`. Primitive bases (`M' = 1`) are the ones that (II) actually constrains.
+
+**A4.6 Rank two with holes; Theorem D `[P]`.** Aligned base, `c_1 = 1`, rank two: `V_{\tilde T} = G(X^M) + F(X)c(X^M)` (note
+§204.4). (I): `λ'(G) = λ'(c) = 0`. (II): `f_ρ·λ'(Yc) = 0` for `ρ ≥ M−s`. Hence `⟨any⟩` **either (A) `f_ρ = 0` for
+`ρ ≥ M−s`, or (B) `λ' ⟂ ⟨G, c, Yc⟩`.** (B) is impossible for `e = 2`: `λ' ≠ 0` on `F[Y]_{≤2}` forces `G = (αY+β)c`, so
+`X^M − κ` divides `V_{\tilde T}` (`κ` the root of `c`): a full clique, or a non-polygon root. `⟨0⟩`: in case (A) the mirror
+(`F^* = αF`) gives `f_ρ = 0` for `ρ ≤ s` too, and by note §205.6 `M' = M − \deg F = \mathrm{ord}_0F` is a power of two `≥ s+1`
+and `\tilde T` is `μ_{M'}`-periodic:
+> **a rank-two base at rung `M+s` is a full-window rank-two base of depth `M' > s` (the converse of the depth filter), or is of
+> kind (B), which needs `e ≥ 3` and costs the line `3` conditions instead of `2`.** At the prize rung (`s = 1`): kind (A) `=`
+> non-primitive. *A primitive rank-two base — the object (Rank₂) denies — could enter the census of rung `M_h+1` only through
+> kind (B) or pulled back from a smaller period.*
+Theorem D (`e = 2`) holds verbatim for the multiset `T+Z` when `c_1 = 1` (the mirror law holds for multisets on the circle),
+with (II) and its mirror `Σ_j\bar μ_{e−j}[C_j]_{[1,s]} = 0` as two further relations. For unaligned bases at `s = 1` with
+`z_0 ∉ T`: `\tilde T ⊔ z_0` is a genuine full-window base through `z_0`, and the same dichotomy applies.
+
+## A5. The census per base at `a = M+1`, in units of `C_1`; reconciliation with O026 §167  *(answer to target (c))*
+
+**A5.1 Completions of a base `[P]` `⟨any⟩`.** Let a base (window `s = 1`) have `e` missing cliques and meet `p` labels. A
+certificate is the base plus `r − e` cliques full up to holes on the other `n' − p` labels, and **the hole must be somewhere**:
+ - carrier with one root `z_0`, *aligned* base (`y_0 = π(z_0)` not among the `p` labels): the clique of `y_0` is one of the
+   completing cliques — **`\binom{n'−p−1}{r−e−1}`** completions;
+ - one root, *unaligned* base (`z_0` in the pulled-back support of the base, A4.5): **`\binom{n'−p}{r−e}`**;
+ - carrier with a root in every clique (`c = ∏_{y}(X − z_y)`, degree `n' < M/2`; chain T2): every base and every completion has
+   a hole available — **`\binom{n'−p}{r−e}`**, and rank one gives `\binom{n'}{r} = \frac{n'}{r}C_1`.
+Each completion of a given base has its own `λ' = λ_γ(V_{Y_f}·)`; whether the parameters are distinct is the usual
+distinctness question (★-type; `[C]` wherever a census below is called "given distinctness", exactly as in O026 §162, §167).
+At the prize (`n' = 128`, `r = 63`, `C_1 = \binom{127}{62}`): `\binom{124}{61}/C_1 = \frac{62·65·64}{127·126·125} = 0.1289`,
+`\binom{123}{60}/C_1 = \frac{62·61·65·64}{127·126·125·124} = 0.0634`, `\binom{122}{59}/C_1 = 0.0309`; each further missing
+clique at `p = 2e` costs a factor `\frac{(63−e)(65−e)}{(128−2e)(127−2e)} ≈ \frac14`.
+
+**A5.2 The five-set pencil with the hole placed `[P]` (counts) / `[C]` (distinctness).** The five-set pencil is the ideal
+pencil `\ker = B_F·F[Y]_{≤r−2}` on `F[Y]_{≤r}` (`λ_γ` a combination of the two evaluations at the roots of `B_F`; O026 §162(b),
+§167); it is a statement about the *envelope* only, so it can be combined with any carrier. Its bases: layer 2 — the five
+twists `F∖x` (`e = 2`, `p = 4`, five parameters per completion); layer 3 — the supersets `F ∪ x'` (`e = 3`, one parameter per
+pair part, O026 §167(c)). For a reduced carrier with `\deg c_1 < M/2 − 1` nothing wraps: the components of
+`c_1·(A + X^{M/2}B)(X^M)` are `(c_1)_ρA` and `(c_1)_{ρ−M/2}B`, (II) is empty, and the conditions are `λ_γ(A) = λ_γ(B) = 0` as at
+the full window (for `c_1 = 1` this is the depth filter A4.5).
+
+| carrier | rank one | layer 2 | layer 3 | total |
+|---|---|---|---|---|
+| one root, `y_0 ∉ F^2` | `\binom{127}{62} = 1` | `5\binom{123}{60} = 0.317` | `\binom{122}{59} = 0.031` | **`1.348\,C_1`** |
+| one root with `z_0^{M/2} ∈ F` | `1` | `\binom{123}{60} + 4\binom{124}{61} = 0.579` | `\binom{123}{60} = 0.063` | **`1.643\,C_1`** |
+| a root in every clique | `\binom{128}{63} = 2.032` | `5\binom{124}{61} = 0.645` | `\binom{123}{60} = 0.063` | **`2.740\,C_1`** |
+
+(Second row: the twist `F∖z_0^{M/2}` is aligned, the four twists through `z_0^{M/2}` are unaligned with the hole in a half-clique.)
+
+**A5.3 Where the hole's clique sits in O026's count `[X]`/`[D]`.** O026 works with `T = T_0 ⊔ D`, `D` = the clique of the hole
+minus the hole, and counts `T_0 = \mathrm{lift}(T'')`, `T'' ⊂ μ_{2n'}`, `|T''| = 2(r−1)`: main family "`\binom{128}{62}`"
+(§123(c)), layer 2 "`5\binom{124}{60}`", layer 3 "`\binom{123}{59}`" (§167(b)), sizes `\binom{128}{62−j}\binom{66+j}{2j}4^j`
+(§145(b)). **In all of these the label of `D`'s clique is nowhere: `T''` is allowed to use all `128` labels, although `D`
+occupies one of them** (`T_0 ∩ C_{y_0} = ∅` is forced by `T ⊇ D`, `|T| = t`). With the label reserved the three numbers are
+`\binom{127}{62}`, `5\binom{123}{60}`, `\binom{122}{59}` (row 1); with a carrier rooted everywhere the hole's clique is *one of
+the full cliques of the certificate* and they are `\binom{128}{63}`, `5\binom{124}{61}`, `\binom{123}{60}` (row 3). The
+*ratio* to the main family is `1.348` in both readings and in O026's — that is why `1.35` was stable — but
+**`1.35·\binom{128}{62} = 2.62\,C_1` (chain §0, §3; handoff §2) is not the census of any line: `\binom{128}{62}` is neither main
+family.** The known lower bound for Step B should read **`2.74\,C_1 = 1.348·\binom{128}{63} = 2^{124.58}`** (given
+distinctness; budget `13.28\,C_1`, so the room above the known extremal line is `10.54\,C_1`, not `10.66`). Likewise note
+§202.4's "`0.6\,C_1` at `j = 2`" is `0.645\,C_1`. *Toy check* `(n,N,M) = (32,16,4)`: `n' = 8`, `r = 3`, `C_1 = \binom72 = 21`,
+rooted everywhere `\binom83 = 56 = \frac83C_1`; a twist (`e=2`, `p=4`) has `\binom41 = 4` completions, or `\binom30 = 1` aligned
+with a reserved label. ✓ (consistent with `\binom{n'−p}{r−e}`, `\binom{n'−p−1}{r−e−1}`.)
+
+## A6. Precisions and errors found in the notes
+
+1. **`[X]` census unit conversion** — chain §0 ("five-set pencil `2.62\,C_1`"), §3 Step B ("Known: … `2.62\,C_1 =
+   1.35\binom{128}{62}`"), handoff `HANDOFF_20260920_CHAIN.md` §2; source O026 §123(c) table, §145(a)–(b), §162(b), §167(b):
+   see A5.3. Correct: `1.348\,C_1` / `1.643\,C_1` / `2.740\,C_1` according to the carrier.
+2. **Precision, note §204 preamble and §205 convention.** "Monomial carrier" there is the *single* residue for which
+   `S_γ = E_γ(z^M)` (word side: `c = 1`, or its mirror `X^{M−1}`). For `c = X^{e_0}`, `0 < e_0 < M−1`, A2 gives: columns
+   `σ < M−e_0` of `V_T` in `\ker λ_γ`, columns `σ ≥ M−e_0` in `\ker(λ_γ∘Y)` — two hyperplanes, not one — and the spread
+   inequality's moment window is punctured (A4.3): **§205.3's "it holds over `𝔽_r`" is proved only for `e_0 ∈ \{0, M−1\}`;
+   for the other residues it is `⟨0⟩`** (any field: `(k−\frac12)M − 1` instead of `(k−1)M`). Theorem C is not affected (A4.1).
+3. **Sharpening, note §204.2.** The conclusion of Theorem C can be read one rung-octave higher: `γ ∈ \mathrm{Bad}(2M)`, `T` is a
+   padding — so `e = 1` never contributes a *core* (consistent with §206.5).
+4. `[D]` Chain §2 T3 corollary flags O026 l. 5808 (`2M+1−a` directions) against the window `[a−M, M−1]` (`2M − a`): by A2(ii) the
+   direction is `c_1` with `\deg c_1 ≤ M−1−s`, i.e. **`M − s = 2M − a` coefficients**; O026's extra one is the row `i = M`
+   (`δ_0 = δ_M` coincidence of O026 §150(a)), which carries no free coefficient for a non-geometric functional.
+
+## A7. (Rank₂): what each algebraic tool gives — one new theorem, no decision
+
+Setting: a rank-two base at full window (`c = 1`, `s = 0`; by A4.6 this is also what rung `M+s` sees), characteristic `0`:
+`V_T = G(X^M) + F(X)c(X^M)`, `F = Σ_{0<ρ<M}f_ρX^ρ`, `|T| = eM`, no full clique. (Rank₂) `[C]`: `F ∈ ℂ[X^{M/2}]`.
+
+**A7.1 Normal form `[P]` `⟨0⟩`.** `\deg c = e−1` exactly (otherwise `e_j(T) = 0` for `0<j<M`, so `p_j = 0` there, and by M3+M2
+`T` is `μ_M`-periodic); normalise `c` monic; by the mirror `c` is self-inversive, so `c(0) ≠ 0`. With
+`E_T(z) = ∏_{x∈T}(1+xz) = z^{eM}V_T(−1/z)`:
+> **`E_T(z) = A(z^M) + Φ(z)\,C(z^M)`**, `Φ = Σ_{0<j<M}e_j(T)z^j`, `C = c^{\rm rev}` (`C(0) = 1`, `\deg C = e−1`), i.e.
+> **`e_{iM+j}(T) = C_i·e_j(T)` for `0<j<M`, `0 ≤ i < e`** — the record blocks are proportional (the "separable records").
+`f_ρ = (−1)^ρe_{M−ρ}(T)`; the base is primitive iff `e_1(T) = p_1(T) ≠ 0` (iff `T` is not antipodally balanced, M1), and its
+depth is `M' = \min\{j : e_j(T) ≠ 0\}` (note §205.6). At a label `y` with `c(y) = 0` the row is the constant `G(y) ≠ 0`:
+**`T` does not meet the cliques over the roots of `c`.**
+
+**A7.2 Theorem (anti-periodicity) `[P]` `⟨0⟩` — new.** *Let `T` be a rank-two base of depth `M'`. For every `M''` with
+`M' < M'' ≤ M` (powers of two), `T` contains at most `M − M''` points in full cosets of `μ_{M''}`. In particular a primitive
+rank-two base has at most `M−2` points in antipodal pairs, fewer than `M/4` full cosets of `μ_4`, and so on.*
+*Proof.* Let `P_H ⊂ T` be the union of the full cosets of `H = μ_{M''}` in `T`, `U_H = T∖P_H`, `u = |U_H|` (a multiple of `M''`).
+`E_T = \tilde W(z^{M''})·E_{U_H}(z)`. Take residue classes of exponents mod `M''`: `A(z^M)` and `C(z^M)` sit in class `0`, so
+for `j ≢ 0`: `\tilde W(z^{M''})·E_{U_H}^{[j]}(z) = Φ^{[j]}(z)·C(z^M)`. A common root of `\tilde W(z^{M''})` and `C(z^M)` is
+`z = −1/x'` with `x' ∈ P_H ⊂ T` and `c(π(x')) = 0`, excluded by A7.1. So `C(z^M) ∣ E_{U_H}^{[j]}`. For `j = M'`:
+`Φ^{[M']} ∋ e_{M'}z^{M'} ≠ 0`, so `E_{U_H}^{[M']} ≠ 0` and `(e−1)M ≤ \deg E_{U_H}^{[M']} ≤ u − M'' + M'`; as `M'' ∣ u`,
+`u ≥ (e−1)M + M''`. ∎
+*Reading.* For the primitive period `M_1 = 2` this is exactly "the twist of a twisted set is **pair-free**" (O026 §138(e), §145);
+the theorem is its extension to every `M_1`: **the primitive form of a rank-two base is nearly coset-free at every scale** —
+the opposite of the periodic certificates, with nothing in between. It does not contradict the counting candidate of note
+§206.4 (`p = 5`, parts `(M/2, M/2, M/2, M/4, M/4)`: parts of size `≤ M/2` can be pair-free), so it does not prove (Rank₂). It
+is a rank-two statement (for rank `k ≥ 3` the odd part is `Σ_lΦ_lC_l(z^M)`, no common factor).
+
+**A7.3 The window form `[P]`/`[D]`.** Let `Ξ` be the `e−1` virtual cliques over the roots of `c` (the roots of `C(z^M)`), and `W`
+the `M`-point multiset with `E_W = 1 + Φ(z) + b_1z^M`, `b_1 = [Y](A/C)`. Then `E_{T−Ξ} = E_T/C(z^M) = Φ(z) + (A/C)(z^M)`: **the
+signed multiset `T − Ξ` has `e_j = 0` for every `j > M`, `M ∤ j`**, and `p_k(T) = p_k(W)` for `k < 2M`, `M ∤ k`. The window
+theorem (T1) would now run: `3`-twist `⟹ p_{3k}(W) = ς_3p_k(W)` — available for `k < 2M/3`, needed for `k ≤ M` to pin the
+`M`-point head `W`. **(Rank₂) is the window theorem at the boundary `d = a' = M` (T1 needs `a' > 2d`), with the same vanishing
+repeated in every later block** — O026 §144(b)'s "full-block record gap", here in all blocks at once. This is the sharpest
+form found. `[D]` It is the same barrier as chain §4 ("no twist fits inside the window").
+
+**A7.4 The curve form `[P]` `⟨any⟩`.** With `N_F(v, Y) := ∏_{ω∈μ_M}(F(ωX) − v)\big|_{X^M = Y}` (the norm; the equation of the
+rational curve `𝒞_F = \{(F(x), x^M)\}`): **`∏_y(Y − y)^{m_y} = c(Y)^M·N_F(−G/c,\ Y)`**. The graph of the degree-`e` function
+`v = −G/c` meets `𝒞_F` in `eM` points, *all* over labels, each the image of a polygon point on time. This is Theorem R⁺ "for
+partial fibres" (note §205.6); the obstruction recorded there stands: `v_y` is not a torsion parameter.
+
+**A7.5 Lucas mod `π` `[P]`/`[D]`.** `e_j(T) ≡ \binom{eM}{j}`: every fast record lies in `π`. Finer: over `ℤ[ζ]/2 = 𝔽_2[w]/w^{n/2}`
+(`w = ζ − 1`) put `X = 1+u`; since `(1+u)^M = 1 + u^M`, **rank two persists in the variable `u`**:
+`∏_{b}(u + w_b) = \tilde G(u^M) + \tilde F(u)\tilde c(u^M)`, `w_b = (1+w)^b − 1`, `v(w_b) = 2^{v_2(b)}`, `\tilde F_σ = Σ_ρf_ρ\binom ρσ`,
+and `E_j(w_A) ≡ \binom{a_0}{j}w^j \pmod{w^{j+1}}` with `a_0` the number of odd positions of `T`. Separability then reads
+`v(\tilde F_{M−j}) = j` for `j ⊂ a_0` (bitwise), and `v(\tilde c_{e−2}) ≥ M` with equality iff bit `\log_2M` of `a_0` is set: all
+consistent. `[D]` At first order parity does not see (Rank₂); a second-order computation in the style of O026 §149 is the next
+thing to try, on the smallest case `M_1 = 4`, `e = 2`.
+
+**A7.6 Mirror, Kronecker, Lam–Leung `[P]`/`[D]`.** *Mirror:* `c` self-inversive — its roots are unimodular or in pairs
+`η, 1/\bar η`; `e = 2`: `|κ| = 1` (Theorem D). *Kronecker:* `F·c` and `F` have integral coefficients and `c` is monic, so by
+Gauss's lemma for content ideals `c` is `𝔭`-integral at every `𝔭 ∤ \mathrm{cont}(F)`; but `\mathrm{cont}(F) ⊂ (π)` (A7.5), so
+integrality at `π` is not available — and cannot be in general: for a twisted set `κ = −e_3/e_1` of the four half-labels is a
+root of unity only on the reflection families (O026 §165). So Kronecker has nothing to bite on in rank two; it would on `W`
+(A7.3) if `W` were pinned. *Lam–Leung:* needs an identity of bounded length among roots of unity; the separability relations
+`e_{M+j}e_{j'} = e_{M+j'}e_j` have unbounded length for a primitive base. After pull-back to `M_1 = 2` they become O026
+§139 (A′),(B) and §141 `ω_{01}`, where Lam–Leung closes them. No bounded identity was found for `M_1 ≥ 4`.
+
+## A8. Open statements of the lane (sharpest forms), and what is needed
+
+1. **(Rank₂-W)** `⟨0⟩` `[C]`: *if `T ⊂ μ_n` (`eM` points, no full clique) and `e−1` virtual cliques `Ξ` satisfy `e_j(T − Ξ) = 0` for
+   all `j > M`, `M ∤ j`, then `e_j(T) = 0` for `0 < j < M/2`.* Known: A7.2 (nearly coset-free at every scale), note §206.4
+   (`e ≤ 8`), Theorem E. From lane **G**: a partial-fibre form of R⁺ for the curve `𝒞_F` (A7.4).
+2. **Reduced carriers `c_1` that are not monomials** `⟨0⟩`: does `Σ_{S'}d^*_y ≥ M` hold (A4.3)? Equivalent: no `w`-set `W` of
+   polygon points, `w < M`, with `[X^p](C_eV_W) = 0` for `w ≤ p ≤ M−1`. From lane **C**: the `𝔽_r` substitute for the
+   punctured-window lemma (it is an accident count: runs of vanishing records of an `(M−δ)`-set).
+3. **Hole-blind certificates** (`z_0 ∈ T`, A1) and **kind (B)** bases (A4.6): show they are padded or absent.
+4. **Step B on comb lines**: with A5 the known extremal line is `2.74\,C_1`; the count of *bases per line* is (Rank-core) — a
+   matrix criterion for cores is still missing (lane **O**). The hole lemma suggests the form: `T` is a core at rung `a` iff
+   no point `x ∈ T` has an agreeing codeword through the word at `x` — for a comb line, iff `E^γ_{π(x)}(x) ≠ 0` for every
+   `x ∈ T` (chain T3(c)); in matrix terms this is a condition on the *residues* `a_x` of the rows of `T^c`, not on `𝐑_T`.
+
+**The prize is not proved.**
+
+<!-- END -->
