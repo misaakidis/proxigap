@@ -438,3 +438,57 @@ algebraic integer `p_1(Q)` (chain note M3), the residue is a statement about one
 For `d = 0` it is the diameter lemma M1; for `a' > 2d` it follows from T1; the tower-filter orbits and the perpendicular-chord
 family are on the list. **What this still does not touch:** a count of the list, and the filtered windows of a general
 line (§8.6). **The prize is not proved.**
+
+---
+
+## 13. The generalised diameter lemma: proved in a finiteness form, octave by octave (ungated; † as in the header)
+
+**13.1 What (GDL) really is** † `[P]`. At one octave write `T = Q ⊎ π^{-1}(T_1)`, `u = \lvert Q\rvert`, window `(d, D)`,
+`a' = D − d`, `h = ⌊D/2⌋`. The window is equivalent to `A(z)/A(−z) ≡ Ξ(z)/Ξ(−z) \pmod{z^D}` — *the odd part of the
+logarithm* — i.e. the odd power sums agree:
+> `s_j := p_{2j+1}(Q) = Σ_{i≤d}ξ_i^{2j+1}` for `0 ≤ j < h`, the `ξ_i` being the `d` head roots,
+
+and **every `s_j` is a Galois conjugate of the single algebraic integer `α := p_1(Q)`**, `s_j = σ_{2j+1}(α)`. `[X]` *As
+first stated (§12.4) the lemma was too strong:* with `h ≤ d` there are at least as many unknowns `ξ_i` as equations and
+nothing is forced — and that is exactly where the accidents are: `[T]` at `n = 16` **every** overfull window has
+`a'_s ≤ d_s + 1` at its first overfull octave. The content is the over-determined range **`a' ≥ d + 2`** (`h ≥ d+1`).
+
+**13.2 The odd Newton relation** † `[P]`. The odd power sums `p_1, p_3, …, p_{2d−1}` of `d` numbers determine them up to
+finitely many choices, so `p_{2d+1}` satisfies one weighted-homogeneous relation `R_d(p_1, p_3, …, p_{2d+1}) = 0`, of
+weight `(d+1)(d+2)/2`:
+> `R_1 = p_1³ − p_3`, `R_2 = p_1⁶ − 5p_1³p_3 + 9p_1p_5 − 5p_3²`,
+> `R_3 = p_1^{10} − 15p_1⁷p_3 + 63p_1⁵p_5 − 225p_1³p_7 + 315p_1²p_3p_5 − 175p_1p_3³ + 225p_3p_7 − 189p_5²`
+
+(computed by elimination; `R_2` checked by hand). *Lemma:* **the pure power `p_1^{(d+1)(d+2)/2}` occurs with non-zero
+coefficient** — otherwise `d` numbers could have `p_3 = … = p_{2d+1} = 0 ≠ p_1`; but those `d` equations are a
+Vandermonde system in the nodes `ξ_i²` with weights `ξ_i³`, which forces the multiset to be symmetric under `ξ ↦ −ξ`,
+hence `p_1 = 0`.
+
+**13.3 The theorem** † `[P]` `⟨0⟩`.
+> **(GDL, finiteness form).** *For every `d` there is a constant `C_d`, independent of `n`, such that an overfull window
+> with `a' ≥ d + 2` has `u ≤ C_d²`. `C_0 = 0`, `C_1 = 1`, `C_2² = 7`, `C_3² < 20`.* **Since overfull means `u ≥ a'`,
+> there is no overfull window with `a' > \max(d+1, C_d²)`, and there the descent of §10.3 is exact.**
+
+*Proof.* Apply to `R_d(s_0, …, s_d) = 0` the automorphism at which `\lvertα\rvert` is largest, `= m`. Every `s_j` is a
+conjugate of `α`, so every `\lvert s_j\rvert ≤ m`; the pure power has `(d+1)(d+2)/2` factors and every other monomial has
+at least two fewer (the relation is weighted-homogeneous and the other variables have weight `≥ 3`), so
+`m^W ≤ Σ\lvert c_μ\rvert m^{\mathrm{len}(μ)}` bounds `m` by the largest positive root `C_d` of that polynomial. And the
+**mass identity** `Σ_σ\lvertσα\rvert² = \tfrac n2·μ(α)` with `μ(α) = u` for a pair-free `Q` (its points are `±` distinct
+basis elements) gives `u ≤ \max_σ\lvertσα\rvert² = m² ≤ C_d²`. ∎
+ *The cases.* `d = 0`: `R_0` is `p_1 = 0`, so `m = 0` and `u = 0` — **the diameter lemma M1 is the case `d = 0` of this
+argument.** `d = 1`: `σ_3(α) = α³` gives `m³ ≤ m`, `u ≤ 1`, while overfull needs `u ≥ a' ≥ 3`: **(GDL) holds outright
+for heads of degree one.** `d = 2`: `m⁶ ≤ 5m⁴ + 14m²`, i.e. `m² ≤ 7`: an exception would need `4 ≤ a' ≤ u ≤ 7`.
+`d = 3`: `5 ≤ a' ≤ u ≤ 19`. *For each `d` what is left is a bounded, conductor-free problem — a vanishing sum of
+`2`-power roots of unity of bounded length — of the same kind as the `165` pairings were.* `[T]` None occurs at `n = 16`.
+
+**13.4 The induction across octaves** † `[P]` `⟨0⟩`. Combine 13.3 with §10.3 and §12.3, octave by octave:
+> *If along the descent `a'_s > \max(d_s + 1, C_{d_s}²)` until the head is exhausted (or until `a'_s > 2d_s`, where the
+> chain note's T1 takes over), then `T = Δ ⊔ P`.* **No hypothesis on the set remains** — (U) of §10.4 has been replaced
+> by a condition on the window alone.
+
+The argument is Kronecker's in quantitative form: Galois conjugation plus a size bound, with the mass identity doing
+what "all conjugates of absolute value `≤ 1`" does in Kronecker's theorem. It therefore does **not** transfer to
+`𝔽_r` (no size, no conjugates — §1.6), and for large `d` its threshold `C_d²` is worse than T1's `2d`; what it adds is
+the octave-local form, the unconditional cases `d ≤ 1`, and the reduction of each fixed `d` to a bounded problem.
+**Open:** the bounded cases `d ≥ 2`; the free zone `a' ≤ d + 1`, where the accidents live and must be *counted*;
+filtered windows (§8.6). **The prize is not proved.**
