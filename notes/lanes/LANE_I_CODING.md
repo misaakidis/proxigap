@@ -27,6 +27,22 @@ any file, the taking-over agent writes only to this file and never commits. **Th
   **(Step B-2)'s right-hand side is exact and its equality case is settled**; what stays open is only the upper bound for the
   other non-collapsing functionals. **I7.3** — the frame **cannot** reach (Step B-2) (transversality; GHW is its input, and
   on MDS codes that input is information-free). **I7.4** — what it does bound: radius invariance, per-parameter multiplicity.
+- **Round 1, fourth task — (Match) checked (I8).** The `p = 2` structure statement is **true**, but it is
+  **Rédei–de Bruijn–Schoenberg**, not Lam–Leung (whose Main Theorem is about the *weight set*, and whose Remark 5.3
+  declines the structural form); `notes/audit_refs_listdecoding.md` §2.2–§2.3 banked this correction in July with a
+  four-line proof. (Match) is a **special case of Laurent**, effective because at `p = 2` there are no non-degenerate
+  subsums of length `> 2` — *known, with a citation*. `ρ_π = K/2 − \dim(W_π ∩ \ker A^⊤) ≤ \min(K/2, N)`, so `K ≥ 2N` is
+  a free necessary condition that reproves §232 item 4 in one line; and §232's table row 3 has `ρ = 15 > N = 10`, which
+  is impossible (`[X]`, I8.4). Amoroso–Viada now give torus bounds polynomial in the degree — §193's "Laurent has no
+  usable constants" is out of date in dimension `> 1`.
+- **Round 1, fifth task — the abstract question behind (Rank-core) step 5 (I10).** The currency is the **invariance
+  group**, not the modulus: conditions factoring through `b \bmod 2^t` cut `(ℤ/2^m)^d` by at most `2^{td}`, **however many
+  there are** — so bounded-modulus conditions can never close a family of positive `2`-adic dimension. Two caps,
+  `\min(Σ j_i,\, d·j_{\max})`; the exact count is the **Smith profile / chain-ring type**, not `Σ j` and not a rank.
+  **But the arc and depth laws are not congruence-type** (their "mod `2`" is in the coefficient ring; the exponents carry
+  `b` in full), so they are uncapped and their obstruction is transversality, not budget — the framing needs that
+  correction, and no budget argument closes *or* kills step 5. Standard names: the **type** of a code over a chain ring
+  (not a generalized Hamming weight — same ring as §221, different invariant), and **Construction D′** for mixed moduli.
 - **Nothing in this lane proves (Q).** Its value is language, tools and referees.
 - **Every attribution to the literature is from memory and unverified** (list in I6). A literature pass needs network access
   and the user's go-ahead; until then cite nothing as fact.
@@ -416,6 +432,66 @@ designated-label count is the full fibre times `≈ ρ`; the two forms of the `�
  and (F2) flagged, it stays; (Step B-2) needs the `\mathrm{PGL}_2` incidence statement of O026 §169–§170 (Lane A's A12.6.1),
  and this lane's contribution to it is I7.2 — the equality case, made exact.
 
+## I8. (Match) checked against the literature — one citation fix the corpus had already made, one "known", one rank identity, one arithmetic slip
+
+*Round 1, fourth task, on Lane A's draft §232 / A14. Everything from outside is `[S]`; nothing here is load-bearing for
+(Match), whose mathematics I find correct. Header contract per item.*
+
+**I8.1 The `p = 2` structure statement is true, and the attribution is wrong — and the corpus had already said so `[P]` `⟨0⟩`.**
+*fold: → `notes/audit_refs_listdecoding.md` §2.2–§2.3 — **the same correction, banked 2026-07-21**, with a four-line proof;
+place: none, swept NS1003 §32/§47/§48/§49.*
+The statement (Match) uses — *every vanishing `±1` sum of `2`-power roots of unity matches into antipodal pairs* — **is
+correct**, and its proof is the banked one: `Φ_n(X) = X^{n/2}+1` for `n = 2^v`, so `Φ_n ∣ f` in `ℤ[X]` by Gauss, whence
+`c_j = c_{j+n/2}`; the `±1` case reduces to the `ℕ` case because `−1 = ζ^{n/2} ∈ μ_n`. But it is **not Lam–Leung**:
+> `[S]` **Lam–Leung's Main Theorem is about the *weight set*** `W(m) = ℕp_1 + ⋯ + ℕp_r`; at `m = 2^v` it gives only
+> **"`K` is even"**. Their Remark 5.3 *raises* the structural `ℕ`-combination statement, notes it would imply their
+> theorem, and **declines it** — "not possible in general, if `r ≥ 3`", with a counterexample at `\lvert G\rvert = 30`.
+> They never state the `r = 1` case. The corpus's audit reached exactly this verdict ("the conclusion is true; the
+> attribution is wrong") and supplied the elementary proof.
+> `[S]` **The correct classical name is Rédei–de Bruijn–Schoenberg**: every vanishing sum of roots of unity is a
+> `ℤ`-combination of *rotated regular `p`-gons*, `p ∣ n`. At `n = 2^v` the only regular polygon is the `2`-gon — the
+> antipodal pair. That is (Match)'s involution, exactly.
+**Recommendation: replace "Lam–Leung at `p = 2`" by "Rédei–de Bruijn–Schoenberg at `p = 2`, or the four-line proof of
+`audit_refs_listdecoding.md` §2.3".** **The correction does not bite the mathematics** — but the draft reproduces the
+precise error the audit was written to stop, which is a finding about the concordance, not about (Match).
+
+**I8.2 Is (Match) an effective Laurent? — `[D]` / `[S]`: known, and plainly so.**
+A hypersurface `\{x ∈ 𝔾_m^N : Σ_kε_kx^{A_k} = 0\}` meets the torsion points in a finite union of torsion cosets — that is
+**Laurent's theorem**, and (Match) is its explicit description for this class. What makes (Match) effective is **not** new
+machinery and **not** an import: at `p = 2` there are **no non-degenerate vanishing subsums of length `> 2`**
+(I8.1), so the partition-into-subsums combinatorics — the hard part of the general theory — collapses to a matching, and
+the cosets are the `\ker L_π` by inspection. **Verdict: a special case, elementary, correctly effective; neither a
+sharpening of the quantitative literature nor orthogonal to it.** Say it plainly in §232: *known, with a citation.*
+*What is worth carrying beyond this lemma `[S]`:* the corpus's standing complaint that Laurent gives no usable constants
+(§193) is **out of date for the general torus**. Evertse–Schlickewei–Schmidt bound the non-degenerate solutions of a unit
+equation uniformly by `\exp((6n)^{3n}(nr+1))` — doubly exponential but uniform — and **Amoroso–Viada give bounds
+polynomial in the degree** for subvarieties of a torus (effective Bogomolov; no equidistribution, no subspace theorem),
+improving the Evertse–Schlickewei doubly exponential bounds. Beukers–Smyth (curves, explicit) is already used at
+NS1001 §15(c). **If a future link needs Laurent quantitatively in dimension `> 1`, Amoroso–Viada is the entry point.**
+
+**I8.3 The missing verification, reformulated — and a free necessary condition `[P]` `⟨any⟩`.**
+*fold: → A14/§232 item (c) and the `(K−1)!!` enumeration it names; place: none, swept.*
+Let `W_π ⊂ ℤ^K` be the span of `\{e_k − e_{π(k)}\}`. A perfect matching is a forest, so `\dim W_π = K/2` exactly, and
+`L_π = A^⊤\big|_{W_π}` up to the identification. Hence
+> **`ρ_π = K/2 − \dim\big(W_π ∩ \ker A^⊤\big)`, and therefore `ρ_π ≤ \min(K/2, N)`.**
+Three consequences. *(i)* "`ρ_π ≥ N`" means "`L_π` has **full column rank**", so **`K ≥ 2N` is necessary** — a free test
+that needs no computation. *(ii)* It reproves §232 item 4 in one line: for (Rank₂-flat), `K/2 = 3 < 8 = N`, so no matching
+can reach rank `N` — **"not an instance" without computing a single rank**, and the deficiency `N − K/2 = 5` is the same
+five the draft measures. *(iii)* For *generic* `A`, `\dim(W_π ∩ \ker A^⊤) = \max(0, K/2 − N)`, so `ρ_π = \min(K/2, N)`
+and the verification is automatic. **`[D]` Is there a general theorem for structured `A`? I found none, and I do not
+expect one**: genericity is exactly what these `A` (monomial exponents of one fixed identity) fail, and a Sidon-type
+statement is the wrong shape — the object is a **matroid** question (how much of the fixed subspace `\ker A^⊤` a matching
+can capture), not an additive one. But the work is smaller than the draft says: **not `(K−1)!!` independent rank
+computations, but one fixed subspace `\ker A^⊤` of dimension `K − \mathrm{rank}A`, and the matchings that meet it in more
+than `K/2 − N` dimensions.**
+
+**I8.4 `[X]` An arithmetic slip in §232's table, row 3.** `L_π` has `K/2` rows and `N` columns, so `ρ_π ≤ \min(K/2, N)`
+(I8.3). Row 3 has `N = 10`, `K = 30`, and lists `ρ = 15`, `ρ−N = +5`: **impossible** — `ρ ≤ 10`. The entry `15` is the
+**row count `K/2`**, and `+5` is `K/2 − N`, the over-determination, not a rank excess. The column's **verdict is
+unaffected** ("over-determined, sporadic" is right, with `ρ = N = 10` and five redundant rows); only the two numbers and
+the column heading need correcting — and rows 1, 2, 4 are consistent as printed (`6 = \min(6,6)`, `10 = \min(10,10)`,
+`3 = \min(3,8)`). *Offered to A and to the gate, not edited by this lane.*
+
 ## I9. Instantiation at the prize parameters (the only place numbers appear)
 
 `ν = 20`, `ρ = ½`; `n = 2^{20}`, `N = 2^{19}`; `M = M_h = 2^{13} = 8192`, `n' = 128`, `k' = 64`, `d' = 65`, `m = 63`;
@@ -425,5 +501,74 @@ subject to the `π`-pencil audit); `[G:H^*] = 128`, `δ^* = \tfrac12 − \tfrac1
 `p = e+2`, `μ = 2`, a coset of dimension `8192` over `F` — and, by I7.1, A's layer `2`, where both of Step B's mechanisms
 live. `r = 63`, `s = r−2 = 61`, `\gcd(61, 128) = 1`, so by I7.2 the constant-term fibre is **exactly** `\binom{128}{61}/128`.
 **Everything above this section is parametric; only here is anything substituted.**
+
+## I10. Cutting a family over `ℤ/2^m`: the currency is the invariance group, not the modulus
+
+*Round 1, fifth task — the abstract question behind step 5 of §236, for (Rank-core). **Parametric** (this section adds no
+numbers; I9 above remains the only instantiation). Header contract per item.*
+
+**I10.1 The invariance bound `[P]` `⟨any⟩` — the general statement, and it needs no linearity.**
+*fold: → the index/volume currency of O026 §157's box count and §232(a)'s Hadamard–Smith step; the chain ring here is
+`ℤ/2^m` on **exponents**, where §221's `𝔽_2[u]/(u^M)` was the chain ring on **coefficients** — two different chain rings,
+one lane; place: none, swept NS1003 §32/§47/§48/§49.*
+> **Lemma.** *Let `M` be a finite abelian group, `𝒞` any family of conditions on `M`, and `H ≤ M` the largest subgroup
+> under which every condition is invariant (`c(x+h) = c(x)` for all `h ∈ H`). Then the survivor set is a union of
+> `H`-cosets; if it is non-empty it has `≥ \lvert H\rvert` elements, and the cut factor is `≤ [M : H]`.* ∎ *(One line; no
+> linearity, no structure on `𝒞`.)*
+**Corollary (the currency).** *Classify a condition by its invariance group, not by its modulus.* For `M ≅ (ℤ/2^m)^d`:
+a condition that factors through `b \bmod 2^t` has `H ⊇ 2^tM`, so it cuts by at most `2^{td}` — **however many such
+conditions are imposed, and however cleverly.**
+
+**I10.2 The answer to the question step 5 turns on `[P]` `⟨any⟩`.** For linear congruences `⟨v_i, b⟩ ≡ c_i \pmod{2^{j_i}}`
+on `M ≅ (ℤ/2^m)^d`, two independent caps hold:
+> **cut factor `≤ 2^{\min\big(Σ_i j_i,\; d·j_{\max}\big)}`**, `j_{\max} = \max_i j_i`.
+So cutting `M` to a bounded set needs **both** *(i)* the **budget** `Σ_i j_i ≥ dm`, and *(ii)* the **ceiling**
+`j_{\max} ≥ m − O(1)` — at least one condition at essentially full modulus. **(ii) is the decisive one**, and it answers
+the framing put to me:
+> **No number of bounded-modulus conditions can close a family of positive `2`-adic dimension.** Not `d` of them, not
+> `dm`, not infinitely many: all conditions at modulus `≤ 2^t` are invariant under `2^tM`, so the survivors, if any,
+> contain a coset of size `2^{(m−t)d}`. *The framing is right, and stronger than stated: the failure is not that five
+> parity conditions are too few, it is that parity conditions of any number are the wrong kind.*
+
+*Does the answer depend only on `Σ j`?* **No — on the multiset, and in fact on more than the multiset.** `d = 1`,
+`m = 3`, `M = ℤ/8`: two congruences mod `4` have `Σ j = 4 > 3 = dm` and leave `2` survivors; one congruence mod `8` has
+`Σ j = 3 = dm` and leaves `1`. The exact answer is neither a rank nor a sum:
+> **stack the conditions as one system over `ℤ/2^m` by scaling row `i` by `2^{m−j_i}`; then the survivor count is
+> `2^{Σ_i\min(a_i, m)}`, where `(a_i)` are the elementary divisors of the scaled matrix** — the Smith profile. `Σ j` is a
+> budget, `j_{\max}` a ceiling, and the Smith profile the truth. *(Mixed moduli are exactly rows of prescribed `2`-adic
+> content; this is the lattice-index computation of §232(a) read the other way round.)*
+
+**I10.3 `[D]` The correction that matters for step 5: two of the mechanisms are *not* congruence-type.**
+The lemma classifies by invariance group, and the listed mechanisms fall on both sides:
+| mechanism | as a condition on `b` | invariance group | capped by I10.2? |
+|---|---|---|---|
+| the **mirror**, and (Match)'s own relations | identities in `ℤ[ζ_n]` ⟹ congruences at modulus `n` | `\ker` of a full-modulus form | **no cap** — `j = m`: exactly the kind that *can* close |
+| the **arc law** (§220) | parities of **counts over fibres** (`Ψ_s ∈ 𝔽_2[ℤ/M]`: the coefficients are mod `2`, the **exponents carry `b` in full**) | generically trivial | **not capped** — the "mod `2`" is in the coefficient ring, not in `b` |
+| the **depth law** (§221) | a `μ_{M/2^t}`-**invariance of the set**, not a congruence on `b` | trivial | not capped |
+| **anti-periodicity**, the **spread inequality** | inequalities / counting conditions | — | outside this currency entirely |
+So the framing's premise — "the arc law is a congruence mod `2`, hence cuts a factor `2`" — **is not right as stated**, and
+this is the useful correction: the arc law supplies `M` parity conditions on counts, a budget of `2^M`, which against
+`2^{dm}` is ample. **For the non-congruence mechanisms the obstruction is not the budget but transversality**, and the
+corpus already has the first evidence there: §220.3 shows the arc law alone is satisfied by profiles that Theorem E must
+kill. **Triage for step 5:** the closing power must come from full-modulus mechanisms (mirror, (Match)); the arc and depth
+laws can only contribute if their conditions are *independent of those and of each other*, which is a transversality
+statement, not a counting one. **A budget argument alone will not close step 5, and a budget argument alone will not kill
+it either** — the negative result the question hoped for is not available at this level of generality.
+
+**I10.4 `[S]` / `[D]` Is the invariant standard? Yes — and it is *not* Wei again.** A linear code over a finite chain ring
+has a standard **type** `(k_0, …, k_{s−1})` (rows of a systematic generator matrix divisible by `γ^i` but not `γ^{i+1}`),
+with rank `K = Σk_i`, free rank `k_0`, and `\lvert C\rvert = ∏\lvert R/γ\rvert^{(s−i)k_i}` — **exactly the Smith profile of
+I10.2**. Generalized Hamming weights over chain rings do exist (GHW "with respect to rank", GHWR, for Galois rings and
+chain rings), but they measure **supports of subcodes**, whereas step 5 needs the **cardinality of a solution module**.
+> **So: same ring as §221, different invariant.** The right measure is the **type**, not a weight hierarchy — Wei's
+> hierarchy is not sighted a second time here, and I would not report it as one. The Lee metric is irrelevant: there is
+> no metric in this count at all.
+
+**I10.5 `[S]` Literature (cheap pass): yes, mixed moduli are a standard coding object.** **Construction D′** is precisely
+"a set of parity checks defining nested binary codes, converted into congruences `h_i·x ≡ 0 \pmod{2^{i+1}}`" — a lattice
+defined by congruences at **mixed powers of two**, one per level of a nested (multilevel) code chain, with an effective
+volume formula. That is step 5's object, named: **the survivors of a mixed-moduli system are the quotient by a
+Construction D′ lattice, and the count is its volume = the code's type.** Multilevel coding (Imai–Hirakawa; Forney) is
+the surrounding frame. *Nothing here is load-bearing: I10.1–I10.2 are proved above in two lines each.*
 
 **The prize is not proved.**

@@ -88,6 +88,30 @@ everything claimed here, and nothing in G13–G14 is claimed as new.*
   unity**, which over `ℚ` must pair antipodally: a finite, conductor-free matching problem.
   **Open: (Inv)** — the only triples of pairs in involution are the dihedral ones up to an `n'`-free bounded list; then
   term (C) `≤ K_{\rm inv}\binom{n'−2}{s−2}` by G2.2. *Over `𝔽_r` (Inv) fails structurally and term (C) is (K) at layer 2.*
+- **Round 5 (G19), answering Lane C.** (i) **Conductor `= 2n'`, never `n`**: the records are functionals of
+  `\tilde W_{S''} ∈ F[Y]`, so `M_{S''}` is defined over the *quotient* and sees no position inside a clique; `x` is a label, `y` a
+  twist point (a square root of a label — the sheet group). The gate applies with floor `q^{2/n'}`. (ii) **Twelve terms are never
+  more than eight**: `ℤ[ζ_{2n'}] = ℤ[ζ_{n'}] ⊕ ζℤ[ζ_{n'}]` splits the sum by sheet parity into `6+6`, `8+4`, or `12+0` — and the
+  `12+0` case sits one level down, where the floor is *squared*. Margin `12/8 = 1.5` better than C's figure. (iii) **(C-res)
+  reduced**: all cheap merges are cancelling or degenerate, so the gate fails only at `≥ 4` disjoint pairs / a triple-plus-pair /
+  a quadruple, i.e. `≥ 4` independent linear relations on `5` effective exponents; the explicit `4×5` system over `ℤ/2n'` is
+  written out in G19.3 and is the next step.
+- **Round 6 (G20), (Rank-core) step 5 — a clean negative and a constructive redirect.** `[P]` **The arc law has no lift.**
+  "Equal values at the `M` samples" is, by aliasing (DFT in the sample index), *exactly* `e_{M+j} = κe_j` — the flatness
+  relations (Match) already counts, with no residue; the even-arc lemma is the Fourier-**dual** (root-side) shadow of the same
+  identity and its only extra content is `𝔽_2`-valued. Parities cut cardinality by `2`, never `2`-adic dimension, so **no number
+  of arc laws can close a positive-dimensional family**. A single conjugate law is vacuous (§221.4); content needs the `p×p`
+  minor, i.e. §221.5's open (E) — the same problem, not a cheaper route. `[X]` §219.4(ii)'s non-fold configuration satisfies the
+  arc law and is killed only by Theorem E. **Constructive:** the five relations (Match) needs are already banked at **§224.4** —
+  the `L^2` identity `e_j\bar e_j = e_{M−j}\bar e_{M−j}` is *exact in `ℤ[ζ_n]`* and yields `≥ 5` unordered subset-sum relations
+  mod `n` among the eight exponents. Open: their **independence on the family** (a rank computation over `ℤ/n` on an explicit
+  `0,±1` matrix) — that is the round to spend.
+- **Round 7 (G21): the minor route of §221.3 is structurally closed `[P]` `[X]`.** *Every `j×j` minor of the carry-twisted
+  relation matrix has `v_u ≥ j−1`*, because all entries are units (`≡ 1 \bmod u`): add row `1` to the other `j−1` rows in
+  characteristic `2` and every entry there becomes divisible by `u`. Since §221.3 asks for `v_u ≤ 2` and a non-periodic core has
+  `p ≥ μ+k ≥ 4` (§212.3(ii)), **the criterion is unsatisfiable — for every choice of rows and every assignment of the unknown
+  bits `δ_g`**. What survives: `Σ_ip d_i = v_u(D_p) ≥ p−1` is *free* depth, but distributed; the right invariant is the
+  **consecutive Fitting gap** `d_p = v_u(D_p) − v_u(D_{p−1}) ≤ 2`, which needs an **upper** bound on `v_u(D_p)` and is still open.
 
 ---
 
@@ -923,5 +947,187 @@ O026 §139, §149 (Lam–Leung, `\lvert c\rvert ≤ 4`), NS1003 §55, and §224.
 **8. Next `[D]`.** (i) Carry out the twelve-term matching classification of (Inv) — finite, parametric, conductor-free,
 and it decides §170(C) in characteristic `0`. (ii) If it leaves a family, count it with G2.2 as in item 6. (iii) Then the
 `⟨r⟩` transfer of (Inv) is (K) at layer 2 and belongs to Lane C. (MC-sharp) and the `e_2 = 2`/window case stay open.
+
+**The prize is not proved.**
+
+## G19. The conductor of the twelve-term sum, its split by sheet parity (twelve terms are never more than eight), and (C-res) reduced to a four-relation system over `ℤ/2n'` `[P]` / `[C]`
+
+*Round 5, answering Lane C's two asks and its "fewer terms" question. Parametric: `Ω = μ_{n'}` labels, `Ω_2 = μ_{n_2}`,
+`n_2 = 2n'`; `q` the gate parameter, floor `q^{2/n'}` at conductor `n_2`, squared at each level below; mass `μ(D)` the
+folded `ℓ^2` count. Additive notation: `x_i = ζ^{u_i}`, `y_i = ζ^{v_i}`, `ζ` primitive of order `n_2`.*
+
+**1. Ask 1 — the conductor is `n_2 = 2n'`, never `n` `[P]` `⟨any⟩`** — *fold: → §216.1's sheet group `(ℤ/2)^Q`; place: →
+not found, swept.* The records are `a_i = φ(Y^i\tilde W_{S''})` with `\tilde W_{S''} ∈ F[Y]` a polynomial in the
+**quotient** variable: `M_{S''}` is defined over the quotient, and nothing in it sees the position inside a clique —
+which is precisely what conductor `n` would encode. Hence `x ∈ Ω` (an added *label*, `u_i` even) and `y = M_{S''}(x) ∈ Ω_2`
+(a *twist point*, i.e. a square root of a label — the sheet group). Every monomial is a product of three such, so
+> **all twelve `m_k` lie in `μ_{n_2}`: the gate applies at the quotient conductor, with the margin `q^{2/n'}` versus
+> `μ(D)`, and the parametric frontier `n' < 2\log_2q/\log_2μ(D)`.**
+
+**2. The bonus ask — the sum always splits, and the effective count is `≤ 8`, not `12` `[P]` `⟨0⟩`.** `[ℚ(ζ_{n_2}):ℚ(ζ_{n'})] = 2`
+with `ℤ[ζ_{n_2}] = ℤ[ζ_{n'}] ⊕ ζℤ[ζ_{n'}]`, so **a vanishing sum whose terms lie in the two cosets of `μ_{n'}` splits into
+two independent vanishing sums.** Writing the twelve terms as `A(i,j) = u_i+v_i+u_j` and `B(i,j) = u_i+v_i+v_j` (`i ≠ j`),
+their parities are `p_i` and `p_i+p_j` with `p_i := v_i \bmod 2` (the `u` are even). So with `p = (p_1,p_2,p_3)`:
+ | `p` | split | worst part |
+ |---|---|---|
+ | `(1,1,1)`, `(1,0,0)` and permutations | `6 + 6` | **6** |
+ | `(1,1,0)` and permutations | `8 + 4` | **8** |
+ | `(0,0,0)` | `12 + 0` | 12, but **at conductor `n'`, where the floor is squared** |
+> **So the mass to gate is at most `8` (and often `6`); the all-even case is free because dropping one level squares the
+> floor.** Against the floor `q^{2/n'}` this replaces C's `μ = 12` by `μ ≤ 8`: the frontier relaxes from
+> `n' < 2\log_2q/\log_212` to `n' < 2\log_2q/\log_28`, a gain of `\log_212/\log_28 = 1.19` in the admissible `n'` and of
+> `12/8 = 1.5` in the margin at fixed `n'`. *Every term is margin, as asked.*
+
+**3. Ask 2 — (C-res), reduced `[P]`/`[C]` `⟨any⟩`.** Signs: `s(i,j) = +1` for `j ≡ i+1`, `−1` for `j ≡ i−1 \pmod 3`, the
+same for `A(i,j)` and `B(i,j)`. **All "cheap" merges are cancelling or degenerate:**
+ | merge | condition | sign | verdict |
+ |---|---|---|---|
+ | `A(i,j) ↔ A(j,i)` | `y_i = y_j` | opposite | cancelling **and** degenerate (two pairs coincide) |
+ | `B(i,j) ↔ B(j,i)` | `x_i = x_j` | opposite | cancelling and degenerate |
+ | `A(i,j) ↔ B(i,k)`, `j ≠ k` | `x_j = y_k` | opposite | cancelling; and `σ(x_j) = y_j`, `σ(y_k) = x_k` force pair `k =` pair `j` |
+ | `A(i,j) ↔ B(i,j)` | `x_j = y_j` | **same** | a fixed point of the involution — degenerate |
+So every same-sign merge that survives has **distinct index pairs** and reads "a product of two of the six points equals a
+product of two others", i.e. one linear relation on `(u,v) ∈ (ℤ/n_2)^6`. Mass with `t` disjoint same-sign pair-merges in a
+part of size `P` is `P + 2t`; a triple costs `+6`, a quadruple `+12`. Hence
+> **the gate survives every merge pattern except `t ≥ 4` disjoint pairs, a triple with a pair, or a quadruple** — each of
+> which needs **`≥ 4` independent linear relations** on the `5` effective exponents (`D = 0` and the whole merge pattern
+> are invariant under `x_i, y_i ↦ λx_i, λy_i`, which scales every monomial by `λ^3`).
+
+**The explicit system.** In the worst part (`p = (1,1,0)`, `8` terms) the positive terms are `A(1,2), A(2,3), B(2,3), B(3,1)`
+and the negative ones `A(1,3), A(2,1), B(1,3), B(3,2)`; four disjoint same-sign pairs means two pairings inside each group,
+and the only non-degenerate pairings of the positive group are
+> `\{A(1,2){=}A(2,3),\ B(2,3){=}B(3,1)\}`: `u_1+v_1 = v_2+u_3` and `u_2+v_2 = u_3+v_1`; or
+> `\{A(1,2){=}B(2,3),\ A(2,3){=}B(3,1)\}`: `u_1+v_1 = v_2+v_3` and `u_2+v_2 = v_3+v_1`,
+with the mirror system in the negative group. **(C-res) is exactly: does this `4×5` system over `ℤ/n_2` have a solution
+with the six points distinct, pair-free and non-dihedral?** Finite, linear, conductor-free, no cyclotomic content — as
+Lane C said. *I have reduced it to this system and not solved it; that is the next step and it is one sitting's work.*
+
+**4. Ledger `[D]`.** Items 1–3 are `[P]` symbolic, **conductor of verification: none**. Powers of `n'`: none — the split
+of item 2 and the merge table of item 3 are statements about six exponents, independent of `n'`; only the *floor*
+`q^{2/n'}` carries `n'`. Crossover: the gate closes iff `μ(D) < q^{2/n'}`, i.e. `n' < 2\log_2q/\log_2μ(D)` with
+`μ(D) ≤ 8 + 2t`. **Fold test:** (a) the parity split *is* the sheet group of §216.1 and the half-arc idiom of NS1003
+§51(a)/§55(b); (b) at the place, the `ℓ^2` mass is NS1003 §32/§47's record energy, so the gate is an `L^2` statement and
+item 2 is the observation that the energy lives in two orthogonal isotypic parts.
+
+**The prize is not proved.**
+
+## G20. The arc law has no lift: "equal values" is *exactly* the flatness relations by aliasing, and the sign-change count is its Fourier-dual shadow — so the two are not independent, and the five relations (Match) needs are already banked at §224.4 `[P]` / `[X]` / `[D]`
+
+*Round 6, (Rank-core) step 5. Parametric: base `T ⊂ μ_n`, `t := |T| = eM`, locator `f`, flat point `V`, `|V| = 1`;
+(Match)'s family has `2`-adic dimension `d` (`d = 5` in the first case `(M,e) = (4,2)`, `t = 8`, three flatness relations
+among eight exponents). Header: `[P] ⟨0⟩` for items 1–2, `[X]` for item 3, `[D]` for item 5.
+**fold: → NS1001 §15(b)/§16(a) (the pencil and its chord shadow); place: → NS1003 §48(a)–(b) (extremal sine product,
+equal humps) and §32/§47 (`L^2 =` Euclidean geometry) — both banked; nothing new is claimed as an object.***
+
+**1. The answer to (1), plainly: the arc law is genuinely only mod `2`, and there is no lift `[P]` `⟨0⟩`.** The hypothesis
+behind both lemmas is one sentence: *the real trigonometric polynomial `R(θ) = e^{−iDθ}f(e^{iθ})/\sqrtε` of degree
+`D = t/2` takes one and the same non-zero real value `ρ` at the `M` equally spaced sample points
+`θ_j = τ + 2πj/M`.* Take its discrete Fourier transform in `j`:
+> `Σ_{j∈ℤ/M}R(θ_j)e^{−2πijl/M} = M\,Σ_{k ≡ l\,(M)}\hat R(k)e^{ikτ}`, and the left side is `0` for `l ≢ 0`.
+
+So **equal values `⟺` the aliased Fourier coefficients cancel in every non-zero residue class mod `M`.** With
+`\hat R(k) = ±e_{D−k}(T)` (NS1003 §48(a)) and `e = 2` (`D = M`, so each class `l ≠ 0` contains exactly `k = l` and
+`k = l−M`), this reads `\hat R(l−M) = −e^{iMτ}\hat R(l)`, i.e.
+> **`e_{M+j} = κ\,e_j` for `1 ≤ j ≤ M−1` — the flatness relations of §224.1, with no residue.**
+
+*So the whole coefficient-side content of "equal values" is precisely the relations (Match) already counts.* What the
+even-arc lemma adds is the **root-side** shadow of the same identity: `R` is real with all `t` zeros on the circle, and
+equal non-zero values at the ends of an arc force an even number of sign changes — a **parity of a zero count**. Nothing
+between the two shadows is lost, and nothing beyond them is available:
+> **the two lemmas are Fourier-dual shadows of one identity; the arc law is therefore not independent of the flatness
+> relations, and its only extra content is `𝔽_2`-valued.**
+
+**Currency `[P]`.** A condition on parities cuts the *cardinality* of a family by a factor `≤ 2` but never its `2`-adic
+dimension: the solution set of any system of conditions on `b \bmod 2` is a union of cosets of `(2ℤ/n)^t`, still of
+dimension `d`. **Five relations mod `n` cannot be assembled from parities.** The coordinator's framing point is correct.
+
+**2. The answer to (2): at `(M,e) = (4,2)` a single arc law gives *zero* independent conditions `[P]`.** This is §221.4,
+restated for the count: `Σ_sz^{c_g(s)}Ψ_s = 0` reads `X_g = u\,Y_g` with `1+z^{g'} = u·(\text{unit})`, so each conjugate
+says only `v_u(X_g) ≥ 1 + v_u(Y_g)`, and `v_u ≥ 1` alone is "`t` is even". **Every single conjugate is vacuous**; content
+begins at a `p×p` minor (§221.3), `p ≤ 2e = 4` here. And each conjugate, when it does speak, emits **one bit**: to cut a
+factor `n` needs `\log_2n` independent conjugates and to cut `d` dimensions needs `d\log_2n` of them — available in
+principle (there are `n/2` conjugates) but *only through the minor*, i.e. **through §221.5's open step (E), which is the
+same open problem as (Rank₂) itself, not a cheaper route to it.** *So the arc-law family is not a source of (Match)'s
+five relations.*
+
+**3. The answer to (3), and it is `[X]` for anyone about to build on the count.** A configuration satisfying the arc law
+and not a fold **already exists in the corpus**: §219.4(ii)'s `A_{y_1} = A_{y_2} = \{0,1\}`, `A_{y_3} = A_{y_4} = \{2,3\}`
+at `M = 4` cancels mod `2`, and is killed by **Theorem E**, not by any arc law. By item 1 the conjugate family cannot
+repair this in the mod-`n` currency. *The third displacement axis bites again: the arc law constrains the image of `T`
+in a finite quotient, and a family of positive `2`-adic dimension sits inside one fibre of that image.*
+
+**4. Where the five relations actually are — `[D]`, and this is the constructive half.** The `L^2` identity of §224.1,
+> **`e_j\bar e_j = e_{M−j}\bar e_{M−j}`, `1 ≤ j ≤ M−1`, an exact identity in `ℤ[ζ_n]`, not a congruence**,
+
+is in the right currency. §224.2–4 convert it into **subset-sum coincidences**: with
+`A_j(a) = \#\{(S,S') ∈ \binom Tj^2 : ΣS − ΣS' ≡ a\}`, the identity gives `A_j(a) − A_j(a+n/2) = A_{M−j}(a) − A_{M−j}(a+n/2)`,
+and at `(M,e) = (4,2)` this forces `4R_2 + R_3 ≥ 20`, i.e. **at least five unordered relations**
+> `b_i + b_j − b_k − b_l ≡ n/2` (disjoint) or `b_i+b_j+b_k − b_l−b_m−b_p ≡ n/2`
+
+among the `t = 8` exponents — **five linear relations mod `n`, exactly the number (Match) is short.** *That is where step
+5 should look.* Two things are open and neither is mine alone: **(i) independence** — are five of the `≥ 20` coincidences
+independent *on* the five-parameter family, or are some of them automatically satisfied by the three flatness relations?
+**(ii) genericity** — the count `4R_2+R_3 ≥ 48` if `T` is pair-free, versus `≥ 20` with one antipodal pair (A7.2), so the
+pair-free branch is far richer and should be done first.
+
+**5. Recommendation `[D]`.** Do not spend a round looking for a lift of the arc law; item 1 says the lift is the flatness
+relation and it is already in hand. Spend it instead on the independence question of item 4(i), which is a rank
+computation over `ℤ/n` on an explicit `≥5 × 8` matrix of `0, ±1` rows, parametric and conductor-free. If the rank is `5`
+on the family, step 5 closes in characteristic `0`; if it is `< 5`, the deficiency is itself the invariant that the
+remaining exceptional configurations must satisfy, and it will be a short list. *Potential theory (§219.4(b)) is an
+analytic exclusion, not a relation: it could rule the family out wholesale but it cannot contribute to a relation count —
+worth keeping for the endgame, not for (Match).*
+
+**The prize is not proved.**
+
+## G21. The minor route is structurally closed: every `p×p` minor of the carry-twisted relation matrix has `v_u ≥ p−1`, because all its entries are units — so §221.3's criterion is unsatisfiable on any non-periodic core, choice-freely in the `δ_g` `[P]` / `[X]` / `[D]`
+
+*Round 7. Parametric: `R = 𝔽_2[ℤ/M] = 𝔽_2[u]/(u^M)`, `z = 1+u`, `M = 2^k`; `p` occupied labels; relation matrix
+`𝐌 = [z^{c_g(s)}]_{g,s}` of §221.3 with `c_g(s) = g'(κ_g(s) + δ_g(gs))`, the `δ_g ∈ \{0,1\}` unknown. Header:
+**`[P] ⟨0⟩`; fold: → §221.3 (the Smith/Fitting reduction) and G8.1 (the carry cocycle is this lane's own object);
+place: → not found, swept NS1003 §64–§68, §110, §116, §122 — the chain-ring normal form is theirs, the unit-entry
+valuation bound below was not found.***
+
+**1. The theorem `[P]` `⟨0⟩` — two lines, and it needs no hypothesis on the carry.**
+> *Let `A` be a `j×j` matrix over a local ring of characteristic `2` whose entries are all `≡ 1` modulo the maximal ideal
+> `𝔪 = (u)` — in particular `A` any `j×j` submatrix of `𝐌`, whose entries are the units `z^{c}`, `z ≡ 1 \bmod u`. Then*
+> **`v_u(\det A) ≥ j − 1`.**
+
+*Proof.* Determinants are unchanged by adding one row to another. In characteristic `2` add row `1` to each of the other
+`j−1` rows: the entry `(i,s)` becomes `z^{c_i(s)} + z^{c_1(s)} = z^{c_1(s)}\big(1 + z^{c_i(s)−c_1(s)}\big)`, which is `0` if
+the exponents agree and otherwise `u^{2^{v_2(c_i(s)−c_1(s))}}·(\text{unit})` by the ruler identity (§221.1) — **divisible by
+`u` either way**. Every term of the Leibniz expansion now takes `j−1` of its factors from those rows. ∎
+
+**2. `[X]` §221.3's criterion is unsatisfiable on a core.** §221.3 reduces (Rank₂) to "*some `p×p` minor has `v_u ≤ 2`*".
+By item 1 every `p×p` minor has `v_u ≥ p−1`, so the criterion requires `p ≤ 3`; but a **non-periodic core has
+`p ≥ μ + k ≥ 4`** (§212.3(ii), with equality exactly at the twisted sets). Hence
+> **the minor route can never prove (Rank₂), for any choice of rows, any conductor, and — since item 1 uses only that the
+> entries are units — for *every* assignment of the unknown bits `δ_g`.** The answer to ask 2 is therefore: *no
+> quantification over assignments is needed; the obstruction is prior to them.*
+
+*Why the `δ_g` cannot be gauged away either:* they enter as the unit factor `z^{g'δ_g(gs)}`, whose exponent depends on
+`g` **and** `s`, so it is neither a row nor a column scaling — but item 1 is insensitive to that, which is exactly what
+makes the negative clean.
+
+**3. What the Galois family does supply, and why it is the wrong shape `[P]`/`[D]`.** By Fitting,
+`Σ_{i≤p}d_i = v_u(D_p)` with `D_j :=` the least valuation of a `j×j` minor, so item 1 says
+> **`Σ_{i≤p}d_i ≥ p−1` automatically: the family always carries at least `p−1` bits of depth.**
+
+That is Lane A's "total independent bit weight", and it is free — but it is **distributed over all `p` elementary
+divisors**, whereas (Rank₂) needs it concentrated in the largest. The correct invariant is
+> **`d_p = v_u(D_p) − v_u(D_{p−1})`, and (Rank₂) `⟸ d_p ≤ 2`, i.e. the *consecutive Fitting gap* is at most `2`.**
+
+Since `v_u(D_j) ≥ j−1` for every `j`, the lower bounds alone give nothing (`d_p ≥ (p−1) − v_u(D_{p−1})`, and the right
+side is `≤ 0` as soon as `v_u(D_{p−1}) ≥ p−1`): **what is missing is an *upper* bound on `v_u(D_p)`, or equivalently a
+lower bound on `v_u(D_{p−1})` that tracks it to within `2`.** That is the repaired question, and unlike the old one it is
+not structurally closed.
+
+**4. Verdict on the assignment `[D]`.** (i) `v_u ≤ 2` is achievable only at `p ≤ 3`, i.e. never on a non-periodic core.
+(ii) The bound is choice-free in the `δ_g`. (iii) **The minor route as stated is hopeless, and the reason is that all
+coefficients are units** — the very feature §221.3 records as convenient. So *through §221.3's criterion* the arc law
+contributes nothing to (Rank-core); it is not, however, "nothing at all": the Fitting-gap form of item 3 remains open, and
+item 3's `Σd_i ≥ p−1` is a free depth statement that should be recorded in its own right. *Second thread:* G20.1 stands —
+the equality of values lifts to nothing new, because it **is** the flatness relations; the two full-strength relations A
+needs should be sought at §224.4, not here.
 
 **The prize is not proved.**

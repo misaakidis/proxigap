@@ -52,6 +52,19 @@ below are hand evaluations of closed forms and are shown. Tags `[P] [T] [M] [C] 
   `n` it is out by `12×`. Residue **(C-res)**: no two equal-sign merges among the twelve monomials — linear algebra
   over `ℤ/2n'`, Lane G's to discharge. General cut: **a vanishing sum of `≤ \lfloor q^{2/n'}\rfloor` terms at the
   quotient conductor is decided; more is not** (`15` at the prize).
+- **Depth on (Rank-core) step 5 (C14, round 3)** `[P]`: **depth is not parity** — it is a set-level invariance whose
+  exponent form is *full-modulus* relations `b_{σ(i)} − b_i ≡ 2^jn' \bmod n`. **But it is blind to the labels**: every
+  depth statement is a function of the position data alone, so it carries `≤ \lvert T\rvert\log_2M` bits ever.
+  ⟦prize⟧ `16` bits against the `45` a five-parameter family needs — **depth alone cannot close step 5**, deficit `29`
+  bits, all label information. Corollary: **the carry cocycle is the unique channel to the labels**, so step (E) of
+  §221.5 is not a technicality but the whole of step 5. `𝔽_r`: mechanism `⟨any⟩`, input `⟨0⟩` — transfers free by
+  C3.4, leaves (NA₂) untouched.
+- **Answer to Lane A on the carry (C15, round 3)** `[P]`: **no** — `κ_g` is `ℤ/M`-valued, so `t ≤ \log_2M`, bounded by
+  the **period**, not the conductor; A's accounting stands. But the carry is **not** modulus `2` either: it is the
+  third tier (weight `\log_2M`, and the only sub-record mechanism that sees the labels), and its conditions
+  *accumulate* — **one full-strength relation `=` `\log_2n/\log_2M` independent carry conditions** (⟦prize⟧ `4.5`).
+  **I agree the depth law is the conclusion restated and supplies `0` as an input to (Rank-core)** — but §221.1's
+  dictionary is `⟨any⟩` and unconditional, so it stays in the **(K)** column.
 
 ---
 
@@ -975,5 +988,144 @@ name those two rather than gesture at (K).
 > conductor is decided by the gate; one with more terms is not.** **⟦prize⟧** the cut is at **`15` terms**. Lane G's has
 > twelve. That is the number to design the next reduction against, and it is why this one works and a sixteen-term one
 > would not.
+
+**The prize is not proved.**
+
+---
+
+## C14. Depth is **not** parity — it is full-modulus, but only on the positions; and the position data has only `\lvert T\rvert\log_2M` bits in all, so depth alone can never close step 5. The carry is the unique channel to the labels `[P]` / `[D]`
+
+*Symbolic; nothing computed or enumerated. The orchestrator, for Lane A's §236 step 5: (Match) leaves a `d`-parameter
+family in `(ℤ/n)^d` (`d = N−ρ = 5` at the first case) and asks at what modulus a depth statement lives. Notation of
+§220–§221: `x = ζ^b`, `b = qn' + s`, `q ∈ ℤ/M` the **position**, `s ∈ ℤ/n'` the **label**; `A_s ⊂ ℤ/M` the positions of
+`T ∩ C_s`; `Ψ_s = 1_{A_s} ∈ R = 𝔽_2[u]/(u^M)`, `u = 1+z`; `t := \lvert T\rvert = eM`. Parametric; prize numbers only in
+the lines marked **⟦prize⟧**.*
+
+### C14.1 The modulus of a depth statement — the answer to (1) `[P]` `⟨any⟩`
+Neither of the two options offered. By §221.1, `v_u(Ψ_s) ≥ M − 2^j ⟺ A_s + 2^j = A_s`, and in exponents that reads
+> **the exponent set of `T ∩ C_s` is invariant under `b ↦ b + 2^jn'` in `ℤ/n`** — i.e. there is a permutation `σ` of
+> `T ∩ C_s` of order `M/2^j` with **`b_{σ(i)} − b_i ≡ 2^jn' \pmod n`**, one equation *at the full modulus `n`* per point moved.
+
+So a depth statement is **not** `2^j` congruences mod `2`, and not one congruence mod `2^j`: it is a set-level
+invariance whose exponent form is a system of **full-modulus linear relations**, each cutting a factor `n`, not `2`.
+*In the orchestrator's currency: depth is the right currency — `d` depth relations at full modulus could in principle
+close a `d`-parameter family in `(ℤ/n)^d`, where `d` parity relations cannot.* **Depth is not parity in disguise.**
+
+### C14.2 But the supply is capped — the clean negative `[P]` `⟨any⟩`
+Every depth statement is a function of the **position data alone**, and is invariant under relabelling:
+> **`(\text{Depth-blind})`** — *if `T` and `T^\sharp` have the same clique partition and the same profiles `A_s` up to a
+> permutation of the occupied label values, then every depth statement holds for one iff it holds for the other.*
+(Immediate: `Ψ_s` records only positions inside clique `s`, and "every `Ψ_s` has `v_u ≥ d`" is a condition on the
+multiset of profiles.) Hence, with `p` the number of occupied cliques:
+> **the entire family of depth statements carries at most `t\log_2M` bits about `T`, and is *constant* on the
+> `≈ p\log_2n'` bits of label-value freedom.**
+
+Against a `d`-parameter family in `(ℤ/n)^d`, needing `d(\log_2M + \log_2n')` bits, depth suffices only if
+> **`eM\log_2M ≥ d\,(\log_2M + \log_2n')`, i.e. `\log_2n' ≤ \log_2M\big(\tfrac{eM}{d} − 1\big)`.**
+
+> **⟦prize⟧** `(M,e) = (4,2)`, `t = 8`, `d = 5`, `n' = 128`, `n = 512`: depth supplies **at most `8·2 = 16` bits**
+> against **`5·9 = 45`** needed — **a deficit of `29` bits, all of it label information that depth cannot see**. The
+> frontier `\log_2n' ≤ 2(8/5−1) = 1.20` means `n' ≤ 2.3`. *(For scale: at `(M,e) = (8,2)` the supply is `48` against
+> `50` — still short, and the prize's first case is the worst one.)*
+
+> **Verdict `[P]`: depth alone cannot close step 5, at the prize parameters or near them. The reason is not the
+> modulus — it is that positions are only `\log_2M` of the `\log_2n` bits of an exponent, and there are only
+> `t\log_2M` of them in all.** This is a *different* negative from parity's: parity has the wrong currency, depth has
+> the right currency and too little of it.
+
+### C14.3 The corollary that is positive: the carry is the unique channel `[P]`/`[D]`
+(Depth-blind) is broken by exactly one object in the machinery: the carry `κ_g(s) = ⌊gs/n'⌋` of §221.2, which depends
+on the label **value**, not merely on the partition. Therefore
+> **every bit of label information that any depth-based argument ever obtains must pass through the carry cocycle.**
+⟦prize⟧ `29` of the `45` bits must come through it. That is not a technicality of §221.5's open step (E) — it *is*
+step (E), and C14.2 says how much it must deliver. It also says where to look: the carry supplies `\log_2M` bits per
+(clique, conjugate), so a set `G` of conjugates offers `\lvert G\rvert\,p\log_2M` bits, ample in gross; **the whole
+question is independence**, and the minor of §221.3 is the right bookkeeping for it.
+
+*Two consequences for Lane A's step 5.* (i) Counting mechanisms (anti-periodicity, spread) and congruence mechanisms
+(arc law) and depth **cannot be added up** — they live on different coordinates: the first two on `p` and the profile
+sizes, the arc law on parities, depth on positions. Only the carry mixes label and position. (ii) Since §221.4 proves
+each single conjugate relation is vacuous (`X_g = uY_g` with `Y_g` unknown), and C14.2 caps the position side, **the
+five missing relations must be produced as a joint determinantal condition across conjugates, or not at all.**
+
+### C14.4 The `𝔽_r` shadow `[D]`/`[P]`
+The machinery splits exactly along the C9 tags. **`⟨any⟩`, set-only, transfers unconditionally:** §221.1's dictionary,
+the carry cocycle and the conjugation formula `Ψ^{(g)}_{gs} = z^{κ_g(s)}ψ_g(Ψ_s)`, the Smith/Fitting reduction, and
+C14.1–C14.3 above (all of it is index arithmetic in `ℤ/n` and linear algebra over `𝔽_2[ℤ/M]`, with no base field in
+it). **`⟨0⟩`, and this is the whole of the input:** the arc law itself (§219.3/§220.1, archimedean proof) and
+§219.4(iii) "`T^g` is again flat" (`= M3`; `D(𝔓) = 1` removes it).
+> **So a depth-based closure of (Rank-core) would be `⟨any⟩` in its mechanism and `⟨0⟩` in its input: by C3.4 it
+> transfers to every *non-alias* base or core over `𝔽_r` for free, and leaves (NA₂) exactly where it stands. It does
+> not touch (K).**
+
+The one way it would touch (K) is if the input relations were replaced by `⟨any⟩` ones — and by C12.3 the only
+`⟨any⟩` inputs this lane can certify are conditions **linear in the point multiset at the quotient conductor**, of mass
+below `q^{2/n'}` (⟦prize⟧ `≤ 15` terms, C13.4). Depth relations are not of that shape: they are exact *multiplicative*
+identities `b_{σ(i)} − b_i ≡ 2^jn'`, linear in the exponents, so they need no gate — but they also produce none.
+**Recommendation to Lane A: do not spend effort making a depth argument "transfer"; it transfers for free where C3.4
+applies, and nowhere else, and (NA₂) is unaffected either way.**
+
+**The prize is not proved.**
+
+---
+
+## C15. Answer to Lane A: the carry is `ℤ/M`-valued, so **`t ≤ \log_2M`, bounded by the period, not the conductor** — it is not modulus `2` either; the weight table needs a third tier, and the carry's conditions *accumulate* at `\log_2n/\log_2M` per full-strength relation `[P]` / `[D]`
+
+*Symbolic; nothing computed. Lane A's one question: does `κ_g` yield conditions at modulus `2^t` with `t` unbounded?
+Notation of §221.2: `b = qn' + s`, `κ_g(s) = ⌊gs/n'⌋ \bmod M`, `q(gb) = g\,q(b) + κ_g(s)`. Weights in bits, A's
+convention. Prize numbers only in lines marked **⟦prize⟧**.*
+
+### C15.1 The answer: no — `t ≤ \log_2M` `[P]` `⟨any⟩`
+`κ_g` is a function `ℤ/n' → ℤ/M`; it enters the machinery only as the exponent of `z` in `R = 𝔽_2[ℤ/M]`, and `z` has
+order `M`. **The codomain is `ℤ/M`, so every condition the carry yields is at modulus dividing `M = 2^m`: `t ≤ \log_2M`,
+bounded by the *period*, not by the conductor `n`.** The integer `⌊gs/n'⌋` does take `g` distinct values, but only its
+residue mod `M` is ever used — that is precisely the content of §221.2's "`ψ_g` sees `g \bmod M`, the carry sees all of
+`g`": the carry sees more of `g`, not more of `ℤ/n`.
+> **So the currency does not change, and Lane A's accounting stands.** ⟦prize⟧ at `(M,e) = (4,2)`, `\log_2M = 2` against
+> `\log_2n = 9`: a carry condition is worth `2` bits, a full-strength relation `9`.
+
+### C15.2 But it is not modulus `2` either — the table needs a third tier `[D]`
+The carry is strictly stronger than the arc law and strictly weaker than a record identity, and unlike depth it is
+**not label-blind** (C14.3). The weight table should read:
+
+| tier | mechanism | weight per condition | sees the labels? |
+|---|---|---|---|
+| `0` | anti-periodicity, spread inequality | `0` (cuts the combinatorial *type*) | — |
+| `1` | arc law, even-arc lemma (§219.3, §220.1) | `1` (modulus `2`) | no |
+| **`\log_2M`** | **the carry cocycle `κ_g` (§221.2)** | **`\log_2M` (modulus `M`)** | **yes** |
+| `\log_2n` | record identities: flatness, mirror/energy (§224) | `\log_2n` (modulus `n`) | yes |
+| — | **depth law (§221.1)** | **`0` as an input** — see C15.3 | no (C14.2) |
+
+*The one property that survives A's demotion:* by C15.1 a carry condition localises `s` to a set of density `1/M`
+(`⌊gs/n'⌋ ≡ k` puts `s` in `⌈g/M⌉` intervals of length `n'/g`, total measure `n'/M`), and **the localisations for
+different `g` are different**, so they **accumulate**:
+> **exchange rate `[D]`: one full-strength relation `=` `\log_2n/\log_2M` independent carry conditions.**
+⟦prize⟧ `9/2 = 4.5`, so `5` carry conditions per relation and `10` for A's deficiency of `2\log_2n`. Available in
+gross (§221.3 offers `\lvert G\rvert\,p\log_2M` bits); **independence is the whole question**, as §221.5's step (E)
+already said. *That is the only way I see for the carry to matter, and it is a determinantal question, not a
+congruence one.*
+
+### C15.3 I agree: the depth law is the conclusion restated `[P]`
+Plainly, and it costs nothing to say: **as an input to (Rank-core) the depth law supplies zero.** C14.1–C14.2 already
+proved the two halves — `v_u(Ψ_s) ≥ M−2^j` *is* the `μ_{M/2^j}`-invariance that (Rank₂) concludes, and as a statement
+it is label-blind and capped at `\lvert T\rvert\log_2M` bits. §221.5 never claimed otherwise ("what is *not* supplied
+is (E)"). **Lane A is right; retire it as a mechanism for step 5.**
+> **Rider 2, kept:** what does *not* retire is the **dictionary**. §221.1 is `⟨any⟩` and set-only (C9.1), so
+> "depth `=` fold level" transfers to `𝔽_r` **unconditionally** — without C3.4 and without non-aliasness, the only
+> statement in §219–§224 of which that is true. It is inert for (Rank-core) and live for **(K)**: it is the one
+> coordinate in which an `𝔽_r` core can be *measured* (C8.1's "the depth must be read off `\mathrm{rank}_𝔓𝐑_T`
+> directly"). Keep it in the (K) column, not the (Rank-core) column.
+
+### C15.4 Gate discipline on the three objects `[P]` `⟨r⟩`
+| object | conductor | short sum? | mass vs floor | verdict |
+|---|---|---|---|---|
+| carry conditions `κ_g(s) = k` | **none** — integer arithmetic in `ℤ/n'`, `ℤ/M`; not a vanishing sum at all | — | — | **`⟨any⟩`, needs no gate**; transfers free |
+| A's flatness identities `e_{M+j}e_{j'} = e_{M+j'}e_j` | `n` | no — **degree `2` in the points**, so by C12.3 it does not descend the fold tower | `≤ 2\binom tj\binom t{j'}`; ⟦prize⟧ `≈ 3136` vs `q^{2/256} = 3.97` | full strength in char `0`; **out of reach mod `r` by `≈ 790×`** |
+| §224.2 at non-zero lag | `n` | no — the `ℤ`-basis (M1) reading of a formal identity (C9.4) | as C9.6: the content is exactly where the autocorrelations are large | full strength in char `0`; **gate route empty in both directions** (C9.6) |
+
+> `[D]` **So A's two untapped sources are the right ones for the characteristic-`0` half and are invisible to (K).**
+> A full-strength relation at a *low* conductor — the thing that would be worth double — would have to be **linear in
+> the points and of mass below `q^{2/n'}`** (C12.3, C13.4: ⟦prize⟧ `≤ 15` terms). None of the three is. The carry is
+> the only `⟨any⟩` object in the list, and it is `\log_2M` bits a time.
 
 **The prize is not proved.**

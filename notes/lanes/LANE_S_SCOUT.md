@@ -512,6 +512,73 @@ Tier 2 (archimedean) and Tier 3 (precedents) are in **S7.2** and **S7.3**. The s
 
 ---
 
+## S10. Fold test on §232 (Match) and §230 (the §170(C) reduction)
+
+### S10.1 §232 — is the involution stated as a general lemma anywhere? **THE MECHANISM IS BANKED TWICE; THE MATRIX FORM IS NOT.**
+The draft's fold line — *"O026 §139, §149 and NS1003 §54–§55 use the same involution **ad hoc, instance by
+instance**"* — is **too generous to itself**. Two places state it for a whole family:
+- **O026 §94 (the parity sieve) `[P]`**: *"**every** pair equation `(E_j)`, `(O_j)` of §80(a) ... is a vanishing sum
+  of `K = Σ_rC(p_1,r)C(p_2,j−r)` roots of unity of 2-power order with coefficients `+1`. **So its exponents pair
+  antipodally**"*, yielding *"(a) `K` is even; (b) the exponent total `T` ... is even"* — *"pure counting, **uniform
+  in the rung and the conductor**."* A sieve over a family, with conductor-free invariants extracted from the
+  involution. That is the same move at the level of *parities*.
+- **NS1001 §17(b)/§18**: the mechanism is named — *"a vanishing `ℤ`-sum of roots of unity, hence by the strong
+  antichain a **perfect antipodal matching** of monomials; on the level-`j` quotient ... this matching must again be
+  antipodal"* — and listed as one of *"four places"* the smooth domain enters the block frame, with its solutions
+  classified: *"the only known ones are the **cosets** (every level) and the **dihedral pairs** (`M = 2`)"*.
+
+**What survives as new, and it is the substance:** (i) the **matrix form** `L_π` with rows `A_k − A_{π(k)}`, making
+the solution set a union of cosets of kernels of *fixed, `m`-free* matrices; (ii) the **Smith + Hadamard** bound on
+elementary divisors and the threshold `m_0`; (iii) the **rank dichotomy** and the invariant `ρ − N`. None found.
+- (a) the `m`-free threshold: **not found**. *Name collision to note:* ORTH's fence has *"the Hadamard bound on `Ω`"*
+  (§6¾) — a determinant bound on a different object; do not let the two share a name.
+- (b) the dichotomy: **not found**.
+- (c) "degenerate iff the kernel contains the symmetry vector": **not found as stated**, but it is NS1001 §17(b)'s
+  content at one instance (*"cosets ... and the dihedral pairs"* are precisely the symmetric solutions). **Idiom
+  banked at one instance; the uniform statement stands.**
+**Item 4's use of `ρ − N` as a *measurement*** (`−5` for (Rank₂-flat), so no matching argument can ever close it) is
+new and, in this lane's view, the most valuable line in the draft.
+
+### S10.2 §232 — the Lam–Leung form. **THE MATHEMATICS IS RIGHT; THE CITATION IS WRONG, AND THE CORRECTION BITES.**
+`notes/audit_refs_listdecoding.md` §2.2, verbatim: Lam–Leung's Cor 5.6 gives only *"every vanishing sum has EVEN
+WEIGHT ... a statement about the weight set, and nothing more"*; the structural form is *"a **strengthening** of the
+Main Theorem"*, which **Remark 5.3 explicitly raises and declines** (*"such a representation is not possible in
+general, if `r ≥ 3`"*). **Verdict quoted:** *"the corpus is citing a strengthening of the Main Theorem, not the Main
+Theorem. **The conclusion is true; the attribution is wrong.**"* It is saved only because `m = 2^v` has `r = 1` — and
+*"they never state the `r = 1` case as a theorem."*
+**So:** the draft's claim is true, and its own proof line (*"`ζ^{n/2} = −1` and the `ℤ`-basis `\{ζ^a\}_{a<n/2}`"*) **is
+already the correct four-line proof** of §2.3 — it should cite that, not Lam–Leung. One technical note: §2.3 is stated
+for coefficients `c_i ≥ 0`, so the `ε ∈ \{±1\}^K` form needs the rewriting `−ζ^a = ζ^{a+n/2}` first; the draft does
+this implicitly and should say so. **Fix the citation, keep the proof.**
+
+### S10.3 §230 item 2(c) — the four-way identification. **RIGHT, AND IT IS FIVE DIRECTIONS, NOT FOUR.**
+The identification is sound: the incidence line `xy\,a_0 − (x+y)a_1 + a_2 = 0` is the secant of the degree-2 Veronese
+through the marked points, and a rational normal curve at `d = 2` is a conic whose secant hyperplanes are secant
+lines — so §170(C) is §211.3/§215.1 at `m = 2`. **But two corpus entries must join the same concordance slot:**
+- **NS1001 §8 (:194) already has both 2(a) and 2(b)**: *"`ℓ(V_{\{a,b\}}) = ℓ_2 − (a+b)ℓ_1 + ab\,ℓ_0 = 0` is, for
+  `ℓ_0 ≠ 0`, the **Möbius involution** `b = (ℓ_1a − ℓ_2)/(ℓ_0a − ℓ_1)` on `Ω` (**at most `⌊N'/2⌋` pairs**)"* — the same
+  quadratic form, already recognised as an involution, already counted. The draft presents (a) and (b) as new.
+- **NS1001 §16(c)** supplies the missing link *and* a result: *"`M = 2`: Lang's conjecture for curves decides
+  `[P as marked]`. A degree-2 rational function is the quotient by a **Möbius involution** `σ`"* — with §15(c)
+  settling `M = 2` by Lang / Ihara–Serre–Tate with Beukers–Smyth (`126 > 88`). **So the degree-2 case of (SPLIT) is
+  already decided in the corpus**, subject to §16(c)'s own caveat: *"the `22d^2` bound is stated for curves over `ℚ`;
+  for a pencil over `ℚ(ζ_n)` the involution has cyclotomic coefficients."*
+
+> **Concordance action taken:** one slot, five entries — O026 §170(C); ORTH §211.3/§215.1 (secant census);
+> NS1001 §15(b)/§15(c) `(SPLIT)` and §16(c) (`M = 2` decided); ORTH §222.1 `R^{rel}` at degree 2; NS1001 §8 (the
+> involution and its pair count). **Before anyone runs the twelve-term matching by hand, check whether §15(c)/§16(c)
+> already decides (Inv)** — that is the cheapest open move in either draft.
+
+### S10.4 Conductors that crept in
+- §232 item 5 is the draft's own conductor audit and is **consistent with S7/S9.2**: `m_0 = 17` and `30` against
+  measurements at `16, 32, 64` — a second, independent route to the Tier 1 verdict. Good.
+- §230 is conductor-free as claimed; `n_2 = 2n'` and `≤ 2n'^2` lines are parametric.
+- **One to watch:** §232's table gives `ρ` for four instances as computed numbers. Under **S9.1** each needs its
+  scaling recorded — they are `m`-free by construction, so the entry is "`m`-free, `D = 1`", but it should be
+  *written*, not left implicit.
+
+---
+
 ## S3. Standing notes
 
 - **Do not cite** `K.coding.margin_17_5_bits` (REFUTED) or `K.lattice.tiv_is_an_ntru_object` (SUPERSEDED →

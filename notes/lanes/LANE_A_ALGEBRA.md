@@ -734,7 +734,8 @@ make precise.
 **A13.2 (Step B-2), corrected and quantified `[P]` (the arithmetic) / `[C]` (the statement).**
 *fold: → O026 §169 (shift recursion) and §170 (Möbius rigidity); place: not found, swept NS1003 §32/§47/§48.*
  **`[X]` on A12.5's constant.** The `π`-pencil's captured fraction is not `1/n'`: the mechanism needs `y_3 ∈ S` *and*
- `π_S = π_0`, two conditions, so with `m := r−2` the layer-2 pair-part size,
+ `π_S = π_0`, two conditions, so (writing the layer-2 pair-part size as **`r−2`** throughout — `m` is reserved for
+ `n = 2^m` and `ρ` for `r/n'`; A15.6)
  > **`f_π = \dfrac{m}{n'^2} = \dfrac{r−2}{n'^2} ≈ \dfrac{ρ}{n'}`** (`= 61/16384 = 2^{−8.07}` at the prize; and
  > `f_π·\tfrac{(r)_2}{(n'−r+1)(n'−r+2)}·\bar m = 0.9527` ✓ reproduces A11.3 exactly).
 
@@ -807,9 +808,9 @@ cannot replace it". §165 is the corrective precedent: it went to conductor 256 
 
 | constant | where used at `n' = 128` | verified at | power of `n'` | verdict |
 |---|---|---|---|---|
-| **non-polygon `τ`-fibre `≤ 40` (`≤ 20` classes)** | §164(b), §165 multiplier; A12.2 | `n' = 16, 32` | **assumed `n'^0`** | **top flag.** The *polygon* fibre is `Θ(n'^2)` and exact; a constant non-polygon fibre is the same kind of claim that failed for the census. *Mechanism argument in its favour:* for `κ ∉ μ_{2n'}` the reflection `x ↦ κ/x` does not preserve `μ_{2n'}`, so there is no structured family and the fibre is an accident — plausibly `n'^0`, **but this is an argument, not the data** |
+| **non-polygon `τ`-fibre `≤ 40` (`≤ 20` classes)** | §164(b), §165 multiplier; A12.2 | **`[X]` on "`n' = 16, 32`": §165 measures it exhaustively at conductor 256 `= 2n'` at the prize** (all `170\,688\,000` pair-free `4`-twists) | `n'^0` at the prize conductor | **flag withdrawn** (A15.5). §162(a)'s `n' ≤ 64` data was superseded by §165 at the prize conductor; and by (Match) the polygon case has `ρ−N = 0`, `m_0 = 8 = \log_2 256`, so the measurement sits **exactly at the certified threshold** |
 | **"`≤ 5` points on a genuinely quadratic line"** | §164(b), §165; A12.2(b) | `n' = 16, 32` | `n'^0` **iff one hub** | = A13.4; the `5` per hub is now `[P]` (A13.1(a)), the *multiplicity* is the open part |
-| **`I`-fibre "exactly `4`"** | §165's class bookkeeping; A13.3's direction count | `n' ≤ 32` | assumed `n'^0` | flag; it is a factor `2` in every class count |
+| **`I`-fibre "exactly `4`"** | §165's class bookkeeping; A13.3's direction count | **`[X]`: §165 measures it at conductor 256**, every fibre exactly `4` | `n'^0` at the prize conductor | **flag withdrawn** (A15.5) |
 | **hub list at layer 3–4 ("`10` and `44`, no others")** | §167, §169(d) | `n' = 16` | `n'^0` | criterion `[P]` (A13.1(b)); the *count* is conductor data |
 | **`π`-pencil census** | §164(a) | `n' = 16` | **`n'^{+1}`** | the formula is symbolic, the check is a check — **but the check is below `n'_× = 44.6`, which is why it was filed second** |
 | structure theorem `[M, N ≤ 64]` (§40) | — | `n' ≤ 64` | — | **no flag**: proved for all `N` in §46 |
@@ -897,6 +898,179 @@ finite but not done here (the lane runs no enumeration). What is proved without 
 `m`-freeness, the size bounds, and the conductor thresholds. **The keystone is the reduction, not the verification.**
 Over `𝔽_r` the antipodal decomposition fails (Lam–Leung needs characteristic `0`), so every instance above is `⟨0⟩` and
 the `𝔽_r` forms belong to (K) — Lane C's, per the coordinator.
+
+**The prize is not proved.**
+
+## A15. Corrections to A13 called by the §228/§229 review: the conditional, the two gaps, the quantifier, completeness, provenance, notation
+
+*Round 5. Six items, in the coordinator's order of seriousness. Every correction is marked `[X]` against the text it
+replaces; nothing is deleted. Header contract: `[P]`/`[C]` as marked — fold: → O026 §169, §170 (shift recursion,
+Möbius rigidity), §165 (the exhaustive fibres); place: none, swept NS1003 §32/§47/§48.*
+
+**A15.1 `[X]` The headline is conditional — restated `[C]`.** O026 §170 marks its rigidity step *"stated, not proved
+here"* and its Fence reads *"(a),(b) proved **except the `ℂ`-rigidity of four polygon incidences**"*, and it records
+`𝔽_r` maps with `≥ 4` incidences outside the dihedral group as accidents. So A13.2's numbers are **not**
+unconditional. Correct statement:
+> **(Step B-2) gap, restated.** *Conditional on (i) §170's `ℂ`-rigidity lemma — a Möbius map with four polygon
+> incidences is dihedral — and (ii) modulo the `≥ 4`-incidence accidents over `𝔽_r`, the shift recursion is `2.32` bits
+> short of an unconditional sufficient condition for layer-2 safety and `2.98` bits short of proving the `π`-pencil
+> extremal.* Both (i) and (ii) sit **inside** term (A) of A13.2's split; term (C) is separate.
+
+ **Does (Inv)+(Match) supply the missing rigidity? Yes in species, not yet in fact — and that is the simplification.**
+ Lane G's observation that `M_{S''}` is always an **involution** (trace zero) means §170 never needs the four-incidence
+ case: for an involution two incidences determine the map and the third is one condition, so **the rigidity §170 wants
+ is exactly (Inv)**. By A14, (Inv) has `N = 6`, `K = 12`, `ρ − N = 0`, hence *sporadic, `m`-free, bounded list*, with
+ stabilisation threshold `m_0 = 8 = \log_2 2n'` — **at the prize conductor**. So:
+ > **the `[C]` changes species: from an unproved `ℂ`-rigidity lemma (an infinite statement about `\mathrm{PGL}_2`) to a
+ > finite, conductor-certified rank computation — "every non-degenerate matching of the twelve monomials has
+ > `ρ_π ≥ 6`".** (Match) gives *bounded*; rigidity asserts *empty*. The residue is exactly A14.5's fence. The `𝔽_r`
+ > accident term (ii) is (K) at layer 2 — Lane C's, not this lane's.
+
+**A15.2 `[X]`/`[P]` `2.98` versus `3` bits — both are right, they were conflated.** The sharpness gap is
+> **exact: `\dfrac{2/(n'−r+3)}{(r−2)/n'^2} = \dfrac{2n'^2}{(n'−r+3)(r−2)} = \dfrac{2·16384}{68·61} = 7.900 = 2.982` bits;
+> asymptotic: `→ 2/(ρσ) = 8 = 3` bits at rate `½`.**
+A13.2's "`2.98` bits `= 2/(ρσ)`" wrote the exact value and the limit as one quantity. **The sharpness gap is `2.98`
+bits; `3` bits is its `n' → ∞` form.** (Same for safety: exact `1.366`, asymptotic `ρ^2σn'/(2β) = 1.444`.)
+
+**A15.3 `[P]` The two thresholds derived, with the quantifier fixed.** Layer-2 census in `C_0` units is a **weighted
+sum**, not a count:
+> `\mathrm{census}_2/C_0 = \dfrac{1}{C_0}Σ_{S}m_S(m_S−1) = f·\dfrac{(r)_2}{(n'−r+1)(n'−r+2)}·\bar m`,
+with `f := F_{\rm poly}/\binom{n'}{r−2}`, `\bar m` the **mean** of `m_S(m_S−1)` over the captured `S`, and
+`\bar m = \tfrac{n'}2\big(\tfrac{n'}2−1\big)\dfrac{(n'−r+2)_4}{(n')_4}`. Writing `β := B/C_0 − 1 − (\text{layers} ≥ 3) = 5.509`
+and `Q := (r)_2/[(n'−r+1)(n'−r+2)] = 0.883311`:
+> **mean benchmark** `f_{\rm mean} = β/(Q\bar m) = 5.509/255.89 = 0.02153 = 2^{−5.538}` (`\bar m = 289.693`);
+> **sufficient condition** `f_{\max} = β/(Q\,m_{\max}) = 5.509/932.78 = 0.005906 = 2^{−7.404}`, with
+> `m_{\max} = μ(μ−1)`, `μ = ⌊(n'−r+2)/2⌋ = 33`, so `m_{\max} = 1056`.
+
+ **The quantifier, made explicit (the reviewer's point, conceded).** `2^{−5.538}` is **not** a sufficient condition: a
+ bound on `f` alone closes safety only against the **maximum** multiplier, i.e. at `2^{−7.404}`. `2^{−5.538}` is the
+ value `f` may take *if* one argues on the weighted sum `Σ_Sm_S(m_S−1) ≤ βC_0` directly. Hence:
+ > **`[X]` on A13.2's headline "the gap is `0.45` bits".** Correct: **`0.45` bits against the mean benchmark (i.e. if the
+ > statement is made on the weighted sum), `2.32` bits for an unconditional sufficient condition on `f`.**
+
+ **The closing conditional is genuinely an average, and that is the good news.** §169's bound is itself an average —
+ the layer-1 census *equals* `\tfrac1{r−2}Σ_{\lvert S''\rvert = r−3}\#\{x ∈ μ_{n'}∖S'' : Q_{S''}(x) = 0\}` — and the factor
+ `2` is "a quadratic has `≤ 2` roots" applied *inside* that average. So the statement that halves it is
+ **"`Q_{S''}` has on average at most one polygon root"**, not "always at most one". A13.2 said "averages"; the stronger
+ reading is not needed and is not claimed.
+
+**A15.4 `[X]`/`[P]` Hub completeness comes from the criterion, not from closure.** A13.1(b) conflated two statements.
+Narrowed:
+ - **(b′) Closure is an identity `[P]`:** `B_{F⊔F'} = A_FB_{F'} + B_FA_{F'}`, so `q \mid B_F` and `q \mid B_{F'}` give
+   `q \mid B_{F⊔F'}`. *This is not completeness*, and O026 §167's Fence leaves completeness open.
+ - **(b″) Completeness `[P]` `⟨any⟩`, from the criterion of A13.1(0) plus (a):** every forced twist `c` satisfies
+   `∃x ∈ ℙ^1(\bar F) : q \mid (A_c − xB_c) = B_{c⊔\{x\}}`, i.e. **every forced twist extends to an odd hub `F = c ⊔ \{x\}`
+   with `q \mid B_F`.** The `x = ∞` branch is `q \mid B_c` itself (a "hub at infinity", no extension point); it needs
+   `\deg B_c ≥ 2`, i.e. `j ≥ 3`, so **at layer 2 it is empty** (`\deg B_c ≤ 1`, and `B_c = 0` means `c` is antipodally
+   closed, excluded by pair-freeness). **Hence at layer 2 every forced twist has a genuine hub, and the hub list is
+   complete by proof.**
+
+**A15.5 `[X]` Provenance: the two flagged fibres are measured at the prize conductor.** O026 **§165** gives *exact fibres
+at conductor 256* — all `170\,688\,000` pair-free `4`-twists — with `τ = e_3/e_1` having fibre `8064` at the `256`
+polygon points and `≤ 40` sets (`20` classes) elsewhere, and `I` having **every** fibre of size `4`. Conductor
+`256 = 2n'` **is** the prize conductor. So A13.5's flag on those two rows is withdrawn (table corrected); §162(a)'s
+`n' ≤ 64` data was superseded by §165. **And (Match) is the better test, as suspected:** for a polygon `τ`, the fibre
+condition `e_3(c) = τe_1(c)` is a vanishing sum of `K = 8` monomials in `N = 4` points, so `ρ − N = 0` — sporadic,
+`m`-free — with threshold `m_0 = 4\log_2(2\sqrt4) = 8 = \log_2 256`. **§165's measurement sits exactly at (Match)'s
+certified threshold, so it is conclusive.** Two constants of A13.5 are thereby resolved; the remaining conductor-bound
+items are the *hub enumerations* (`m_0 = 17`, `30`), which no campaign conductor reaches.
+
+**A15.6 `[P]` Notation and two smaller items.**
+ (a) **`m` is reserved for `n = 2^m`** (and is (Match)'s parameter); `ρ = r/n'`. The layer-2 pair-part size is written
+ **`r−2`** throughout — A13.2 corrected in place.
+ (b) **The `f_π` correction and the equality clause.** With the corrected constant, (Step B-2) reads
+ **`F_{\rm poly}(P) ≤ \tfrac{r−2}{n'^2}\binom{n'}{r−2}`**, and *then* the `π`-pencil is an equality case by construction.
+ With the old `1/n'` it was not — `[X]` on any statement pairing "`≤ 1/n'`" with "equality for the `π`-pencil".
+ (c) **`w_j` provenance:** `w_j` is A5.1's completion count `\binom{n'−p}{r−e}` at `p = 2e = 2j`, divided by `C_0`;
+ Lane I's I7.1 is a restatement of it, not its source.
+
+**The prize is not proved.**
+
+## A16. (Rank-core), step 5: the first case as a (Match) instance, the currency of the count, and where the missing relations actually are
+
+*Round 6, lead task. Header contract: `[P]` `⟨0⟩` for items 1 and 2 — fold: → O026 §139/§149 and NS1003 §54–§55 (the
+matching idiom); place: → §224's energy identity is the archimedean face of the same object, already swept. Item 3 is
+`[D]`/`[C]`.*
+
+**A16.1 The instance, written out `[P]`.** `(M, e) = (4, 2)`: `T ⊂ μ_n` (`n = 2^m`), `\lvert T\rvert = 8`, exponents
+`b = (b_1,…,b_8) ∈ (ℤ/n)^8` distinct, no full coset of `μ_4`, **primitive** (`e_1(T) ≠ 0`, A10.3). By A10.4 the
+modulus-`2M` energy identity forces at least **three** relations of the shape
+> `b_i + b_j − b_k − b_l ≡ n/2` (disjoint quadruple) or `b_i+b_j+b_k − b_l−b_m−b_p ≡ n/2` (disjoint sextuple).
+
+So `N = 8`, `ρ = 3`, `c = (n/2, n/2, n/2)`, and every row of `L` has **zero coefficient sum** (`2−2` or `3−3`). Take the
+generic representative
+> `L = \begin{pmatrix}1&1&−1&−1&0&0&0&0\\0&0&0&0&1&1&−1&−1\\1&0&1&0&−1&0&−1&0\end{pmatrix}`.
+
+Its `2×2` and `3×3` minors have gcd `1` (minors `±1` occur), so **`d_1 = d_2 = d_3 = 1`: `L` is unimodular on a
+`3`-subset of columns, `\ker_{ℤ/n}L` is a *free* `ℤ/n`-module of rank `5`, and `\lvert\ker\rvert = n^5` exactly.**
+(Stabilisation threshold `m_0 = 0` — (Match) item 1 is vacuous here, which is why the instance is `m`-free but
+*undetermined*.) **Kernel in coordinates** (free parameters `b_2, b_4, b_5, b_6, b_8`):
+> `b_3 = b_1 + b_2 − b_4`, `b_7 = b_5 + b_6 − b_8`, `2b_1 = 2b_5 + b_6 − b_8 − b_2 + b_4`
+— i.e. a basis is `\{𝟙, u_2, u_4, u_6, u_8\}` with `𝟙 = (1,…,1)` and `u_j` the lift of the `j`-th free coordinate.
+**`𝟙 ∈ \ker` for every admissible `L`**, because every row has zero coefficient sum; it is the global rotation
+`T ↦ ωT`, which preserves flatness *and* the excluded conclusion — so in (Match)'s sense **it is a degenerate
+direction**, and the effective deficiency is `4`, not `5`.
+
+**A16.2 The currency — I agree, and here is the exact accounting `[P]`.** *The coordinator's point is correct, and by a
+larger factor than stated.* Define the **bit weight** of a family and of a condition:
+> `\mathrm{bits}(b_0 + Λ) := \log_2\lvert Λ\rvert`; a condition `⟨u,b⟩ ≡ c \pmod{2^t}` has weight `≤ t`, because inside any
+> coset it is satisfied by all of `Λ`, none of `Λ`, or a subgroup of index `≤ 2^t`.
+Here `\mathrm{bits} = 5m` (`= 100` at the prize, `m = 20`), `4m` after quotienting the rotation. Hence:
+> **Five parity conditions supply `5` bits against a budget of `80`–`100`. A mod-`2` condition cuts a factor `2`, never
+> a factor `n`. Confirmed: the even-arc lemma and the arc law cannot, by weight, close a `5`-parameter family.**
+The accounting must be in **bits**, `Σ_it_i`, not in "number of relations": a relation at modulus `n` is worth `m` bits,
+one at modulus `2` is worth `1`.
+
+ **One precision, which changes the verdict's form.** The arc law is not *one* parity condition: it comes in a
+ **Galois family**, one law per odd `g` (§220.4), each an identity in `𝔽_2[ℤ/M]` worth `≤ M` bits, and there are
+ `2^{m−1}` conjugates. The raw supply is `≈ M2^{m−1} ≫ 5m`. **So the obstruction is not the currency but the
+ independence** — and §221.4 already proves the sharp negative: *`X_g = uY_g` says only `v_u(X_g) ≥ 1 + v_u(Y_g)`, so
+ **every single conjugate is vacuous**; content appears only in a `p`-fold minor.* Therefore:
+> **`[P]` The correct statement is not "parity is too weak" but "the Galois family of arc laws supplies `0` independent
+> bits per conjugate, and its total independent weight is exactly the `u`-valuation of the `p×p` minor of §221.3."**
+Both readings forbid closing the instance with the arc law as presently used; the second says precisely what would have
+to be proved instead (a minor of valuation `≤ 2`), and that is a *statement*, not a hope.
+
+**A16.3 Classification of the mechanisms by modulus `[P]`/`[D]`.**
+
+| mechanism | what it yields | modulus | weight (bits) |
+|---|---|---|---|
+| flatness `e_{M+j} = κe_j` via the energy identity (§224, A10.4) | linear relations among exponents | `n` | `m` each — **3 counted** |
+| **remaining flatness identities** `e_5e_2 = e_6e_1`, `e_6e_3 = e_7e_2` (`κ` eliminated) | vanishing sums ⟹ (Match) matchings ⟹ linear relations | `n` | **`m` each, UNCONVERTED** |
+| **§224.2 at `a ≠ 0`**: `A_j(a) − A_j(a+n/2) = A_{M−j}(a) − A_{M−j}(a+n/2)` | `n/2` counting identities, of which the energy (`a = 0`) is *one* | `n` | **full strength, UNEXPLOITED** |
+| even-arc lemma (§219.3) | parity of arc counts | `2` | `≤ M−1 = 3` total |
+| arc law (§220) + conjugates | `𝔽_2[ℤ/M]` identity per odd `g` | `2` | `0` per conjugate `[P]` (§221.4); total `= v_u` of one minor |
+| depth law (§221.1) | `v_u(1_A) ≥ M−2^t ⟺ μ_{M/2^t}`-invariance | — | **`0` — it *is* the conclusion, restated**, not an input |
+| anti-periodicity (A7.2), spread (§205.3) | cardinality bounds | — | **`0` bits**: they cut the combinatorial *type* (which profiles `(m_y)` occur), not the parameter space |
+| Theorem E / E_k, `R^{rel}` | kills the stratum `p = 2e` outright | — | removes a component, not a dimension |
+
+> **The structural finding: the *only* mechanisms that produce modulus-`n` conditions are the record identities —
+> flatness and the mirror/energy identity — and both feed (Match). Everything else is parity (`1` bit), counting
+> (`0` bits), or the conclusion restated.**
+
+**A16.4 The honest count, and the shape of what would close it `[D]`/`[C]`.** Budget `5m` bits (`4m` modulo rotation);
+supplied `3m`; **deficiency `≈ 2m` bits, i.e. two more full-strength relations** — *not* five, because the rotation is
+degenerate and because `ρ = 3` already counts three. Two untapped full-strength sources, both inside the corpus and
+neither yet converted:
+ 1. the **two remaining flatness identities** `e_5e_2 = e_6e_1`, `e_6e_3 = e_7e_2` — each a vanishing sum of `2`-power
+    roots of unity (lengths `56·28` and `56·56`), hence by (Match) a matching, hence a set of linear relations mod `n`;
+ 2. **§224.2 at `a ≠ 0`** — the energy is the case `a = 0` of `n/2` identities; each further `a` with `A_j(a) ≠ 0`
+    contributes coincidences of the same full-strength type.
+ **If either yields two independent rows, the deficiency closes and the instance becomes a finite `m`-free rank check
+ of exactly (Match)'s kind.** That is the next concrete step, and it is a conversion, not a new mechanism.
+
+**A16.5 What I need from the other lanes `[D]`.**
+ - **Lane G (arc law, even-arc):** *not* more parity conditions. The one question: **the independent bit weight of the
+   Galois family on a fixed `5`-dimensional coset** — equivalently §221.3's `p×p` minor: is its `u`-valuation `≤ 2`, and
+   for which `p`? §221.4 shows every single conjugate contributes `0`; G should say whether a `p`-fold combination
+   contributes `≥ 1` bit and at what `p`.
+ - **Lane C (depth law):** the depth law is the conclusion restated, so the useful question is different — **does the
+   carry cocycle `κ_g` yield conditions at modulus `2^t` with `t` unbounded?** If it does, the currency changes and
+   parity-type mechanisms re-enter the count; if it does not, C should say so, and the classification above is final.
+ - **Lane I:** yes, the invariant is standard: it is the **`ℤ_2`-module length (co-volume) of the solution module**, and
+   "how many relations kill a mixed-modulus family" is exactly the elementary-divisor count of (Match) item 1. I would
+   like confirmation of the standard name and of any lower-bound technique for *independent* weight of a large family
+   of low-modulus congruences — that is precisely G's question in coding language.
 
 **The prize is not proved.**
 
