@@ -177,3 +177,71 @@ census is `≈ 2^{250.65}` (extrapolated), over budget by `2^{123.8}`.
 `(D,D)` correspondences), term (C) with a `Θ(n'^3)` locus set, (WE-count) for `3w/2 < k ≤ 2w`; (H2) `=` (D′₂-dom′);
 (H3) `=` (K) beyond the injectivity radius, and (C-res′); (H4) `=` (★′); (Mult-2)'s tangent case; (Rank-core); the
 re-gating queue of §253 item 7. **The prize is not proved.**
+
+---
+
+## 8. The octave induction (added later the same day; ungated, † as in the header)
+
+**8.1 The octave decomposition** `[P]` `⟨any⟩`, odd characteristic (NS1002 §27(b), telescoped; lane entry A26.1(b)).
+Split a (multi)set `T ⊂ μ_n` into its antipodal pairs and its unpaired part `Q_0`; the pairs fold to a (multi)set one
+octave down; repeat. Then
+> `E_T(z) = ∏_sE_{Q_s}(z^{2^s})`, each `Q_s` **pair-free** on `μ_{n/2^s}`, and **`\lvert T\rvert = Σ_s2^s\lvert Q_s\rvert`**
+
+— a binary expansion of the set; `(\lvert Q_s\rvert)_s` is its **octave profile**. *Link to the cliques:* a point of
+`Q_s` is a full clique of `μ_{2^s}` that did not complete to one of `μ_{2^{s+1}}`, because two full cliques merge
+exactly when their labels are antipodal, `(1−Yw)(1+Yw) = 1−Y²w²`. **The clique structure at the next octave is the
+pairing structure of this octave's labels.** A full clique is a scalar of `F[w]` (which is why full cliques contract,
+§3 (I0)); a partial clique is a non-scalar factor.
+
+**8.2 The three defects are three profiles** † `[P]` identity, `[D]` reading. Viète seen from a point,
+> `E_{μ_M∖\{x\}}(z) = ∏_{s<\log_2M}\big(1 + (xz)^{2^s}\big)` — **a hole is one unpaired point at every octave below the horizon**, profile `(1,1,…,1)`;
+
+an **island** is one unpaired point at octave `0`, profile `(1,0,…,0)`, and is slack (chain note T2); a **twist** is a
+pair-free part one octave below the horizon. So the chain note's (F) reads, in the image:
+> **(F-oct) `[C]`.** *Every certificate has the profile: islands at octave `0`, one tail `(1,…,1)` per hole, a
+> pair-free part of bounded size at octave `\log_2M_h − 1`, full cliques at the horizon — and nothing at the
+> intermediate octaves.*
+
+**8.3 The anchored ruler, by octaves — one input only** † `[P]` `⟨0⟩`. *If `p_{2^s}(T) = 0` for every `2^s < M`
+(`T` a multiset), then `T` is `μ_M`-periodic.* Proof: `p_1(T) = p_1(Q_0)`, and a pair-free multiset with zero sum is
+empty (M1, the diameter); so `T` is a pull-back, `p_2(T) = 2p_1(Q_1)`, and so on up the octaves. ∎ Only the **dyadic**
+power sums are used, and the only `⟨0⟩` input is M1, once per octave. *This is the ruler of the chain note's M2 by a
+shorter route (`[S]`: §168's own statement not re-read); in particular the periodicity step of Theorem A's proof
+(Newton `→` M3 `→` M2) can be replaced by it, which removes the `3`-twist and Kronecker from that proof.* Over `𝔽_r`
+each step is one instance of "a pair-free multiset on `μ_{n/2^s}` of the relevant size has non-zero sum mod `𝔓`": true
+inside the injectivity radius (top octaves, small conductor), open below it — **(K), located octave by octave.**
+
+**8.4 Degree and excess are sum and difference** † `[P]` given the order-basis theorem (shifted row degrees of a
+reduced order basis sum to the order plus the shifts). A gap of length `L` with a filter of degree `q`, ending at
+position `D`, is a Padé statement for `1/E_T`; its rank-two solution module has shifted minimal indices with
+`δ_1 + δ_2 = D + \text{shift}` — **the McMillan degree, conserved** — and the gap exists only if
+**`δ_2 − δ_1 ≥ e + 1`**, `e = L − q`. A balanced pair has `e ≤ 0`: the free zone of §246. *So filter-freeness is not
+inherited under a fold (the rank doubles and the imbalance can move between and within the quadratures), while the sum
+cannot move; the inductive object should be the vector of minimal indices.* `[C]`, not built.
+
+**8.5 The horizon carries its defects with it** † `[T]` (exact; `experiments/ns1011_squeezed_window.py`, the
+structured line of its self-test T2 and its lift; `q = 1179649`). At `(n,N,a) = (16,8,3)`, `M_h = 2`: `26` bad
+parameters `= 16 + 10`; the `10` twist parameters have **only** certificates of profile `(5,0,0,0,0)` — pair-free
+five-sets — and the rest have one of profile `(1,2,0,…)` or `(1,0,1,…)` (hole tail plus full cliques). At the lift
+`(32,16,5)`, `M_h = 4`: again `26 = 16 + 10`; the `10` twist parameters have only certificates of profile
+`(1,5,0,…)` — **hole tail `(1,1)` plus a pair-free part of size `4` at octave `1 = \log_2M_h − 1`** — and the hole
+family has `(1,1,2,…)`. Every profile that occurs (`18746` certificates) is of the (F-oct) form, the larger `\lvert Q_0\rvert`
+being islands. *So at toy size the lift shifts the profile by one octave and lengthens each hole tail by one: the
+twist rides one octave below the horizon.* That is the inductive form of (F-oct); it is evidence at two sizes, not a
+proof.
+
+**8.6 Where the induction stops** `[D]` (chain note §4, restated in the image). For carrier `×` envelope,
+`Λ_T = G(w)·K(z)` with `G` the full cliques and `K = ∏_{s<\log_2M}E_{Q_s}(z^{2^s})` the defect polynomial; the
+certificate conditions say that the envelope `E_γ(w)` is a **common filter** for the `M` interleaved rows of `K`. If
+`\deg K < M` the rows are constants, the conditions decouple, and one recovers "islands are slack" and the packing
+`\mathrm{supp}\,c ⊂ [a−M, M−1]` (T2, T3(e)). A twist has `\deg K ≥ M`: the rows are genuine polynomials in `w`, the
+conditions are three-term recurrences mixing them, and nothing vanishes termwise. *The missing statement is a count of
+the `K` of degree `≥ M` admitting a common filter — (H1′) again.*
+
+**8.7 Rich `⟹` symmetric** `[C]`. The prime's own symmetry is Frobenius acting on `μ_n`: non-trivial at a non-split
+prime (cyclotomic cosets, subfield subcodes; the mirror when `p ≡ −1`, the Lucas-sequence case), **trivial at a split
+prime** `[P]`. Non-comb lines are nevertheless available to the adversary over every field, so (H2) is the inverse
+statement: *a line with far more bad parameters than the first moment is structured by a subgroup of the domain's
+symmetries — rotations (comb lines), reflections, dilations, Frobenius.* It is (Loc) in another language.
+
+**The prize is not proved.**
