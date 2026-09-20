@@ -741,3 +741,35 @@ applies. *This is the inductive step that is missing: a descent theorem for filt
 beyond the number of label sets.
  *And over `𝔽_r`* every characteristic-`0` input of §10–§13 must be replaced through (K).
 **The prize is not proved.**
+
+---
+
+## 20. The FRI and AIR polynomials in the image, and what `δ^*` means for them (ungated; standard facts `[S]`, readings `[D]`)
+
+**AIR.** A computation trace of length `N` is interpolated on the trace domain `μ_N` by polynomials of degree `< N`; a
+transition constraint `C(f(x), f(gx)) = 0` on `μ_N` holds iff the **quotient** `C(f(x), f(gx))/(x^N − 1)` is a polynomial.
+In the image the vanishing polynomial is Viète's product of all the rungs, `x^N − 1 = (x−1)∏_{s<\log_2N}(1 + x^{2^s})`
+(§8.2), and `μ_N ⊂ μ_n` is the polygon of squares — at rate `½`, one fold down. The DEEP quotient `(f(x) − f(z))/(x − z)`
+weights the word by `1/(x − z)`, a Möbius/Cauchy weight with an off-polygon node — the "line-chosen weights" of §250.
+Everything is evaluated on the larger domain `μ_n`, `n = N/ρ`, and FRI proves those words `δ`-close to `RS[μ_n, N]`.
+
+**FRI.** One round writes `f(x) = f_0(x²) + xf_1(x²)`, `f_0 = \frac{f(x)+f(−x)}2`, `f_1 = \frac{f(x)−f(−x)}{2x}` — the
+butterfly of §1, the two quadratures — and sends the verifier's random `α` to the **fold** `f_0 + αf_1` on `μ_{n/2}`.
+*That is a line `u + γw` in the folded code with `γ = α`*; batching many columns by a random combination is a line (or a
+curve) too. A cheating prover succeeds in a round exactly when `α` is a **bad parameter** of the line `(f_0, f_1)`: the
+fold is `δ`-close although `f` is not. So the per-round soundness error is `ε_{\rm mca}(δ) = \max_ℓ\#\mathrm{Bad}_δ(ℓ)/\lvert F\rvert`,
+and **`δ^*` is the largest `δ` at which one round has error `≤ 2^{-128}`** — the quantity of §17–§19. *The induction
+across octaves is FRI's own recursion.*
+
+**What `δ^*` buys.** Each query catches a `δ`-far word with probability about `δ`, i.e. `−\log_2(1−δ)` bits:
+
+| `δ` | bits per query | queries for `128` bits |
+|---|---|---|
+| unique decoding, `(1−ρ)/2 = 0.25` | `0.415` | `309` |
+| Johnson, `1−\sqrt ρ = 0.293` (proved regime, BCIKS) | `0.500` | `256` |
+| **`δ^* = ½ − 1/128 − 2^{-20}` (conjectured)** | `0.978` | **`131`** |
+| capacity, `1−ρ = ½` | `1` | `128` |
+
+*Parametrically* (§17): `δ^* = (1−ρ) − 1/n' − 1/n` with `n'` the largest power of two whose census fits the budget,
+`n' ≈ \log_2(ε\lvert F\rvert)/H(ρ)`: **capacity minus about (entropy `÷` budget bits)**. Along the rounds `n_j = n/2^j` the
+horizon `n'` does not move (same field, same `ε`), so `δ^*_j = (1−ρ) − 1/n' − 1/n_j` decreases only through the fine step —
