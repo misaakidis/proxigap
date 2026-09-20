@@ -1790,3 +1790,40 @@ measure do not support the refutation and are consistent with the conjecture, bu
 is now a closed form validated against both ground-truth points (`10` at `n'=8` and `4241` at `n'=16`)** — a family that
 reproduces both is worth extrapolating; nothing else is. **The prize is not proved; `a^* = 8193` is the un-refuted working
 target.**
+
+---
+
+## 43. The certificate→γ collapse is the sheet (spin) ℤ/2 — and that is what keeps `a^*` safe (2026-09-21; `[T]`/`[D]`, from ns1011)
+
+*proxigap-24's multiplicity data (twist certs `→` γ: `1.000` at `n'=8`, `1.335` at `n'=16`) makes the whole `a^*` question
+turn on the certificate-to-γ collapse. The mechanism is nameable: it is the **sheet/spin ℤ/2** — the third role of the
+`ℤ/2` this document has carried from the start.*
+
+**43.1 The data** `[T]` (`ns1011`, both conductors). Twist certs `→` γ: `10 → 10` (mult `1.000`, `n'=8`); `5662 → 4241`
+(mult `1.335`, `n'=16`, histogram `{1:2971, 2:1175, 3:61, 4:21, 5:8, 6:2, 7:2, 8:1}`). So **certs grow `×2.376`/octave, γ
+grow `×1.779`/octave, multiplicity `×1.335`/octave** (`= 2.376/1.779`). The prize counts **γ**, so the entire margin between
+"`a^*=8193` safe" (γ `→ 4.8\,C_1 <` budget) and "broken" (certs `→ 15.2\,C_1 >` budget) is this collapse — which G28 item 8
+assumed `≈ 1`.
+
+**43.2 The mechanism, symbolic** `[D]` `⟨any⟩`. In G28's own γ formula
+`γ = −η^{(k−1)/2}∏_Y(η−y)∏_jw_j / (η^{m'−1}Σ_jw_j)`, flip every mirror pair to its antipode, `z_j ↦ −z_j`. Then
+`w_j = z_j − η/z_j ↦ −w_j`, so `∏w_j ↦ (−1)^k∏w_j = −∏w_j` and `Σw_j ↦ −Σw_j` (**`k` odd**), the ratio is fixed, and
+`Y = \{z_j²\}` is fixed — so **`γ` is invariant**. This is a `ℤ/2` acting on the pair-free part by a global sign, and it is
+exactly the **sheet/spin torsor** (the third role of `ℤ/2`: parity `=` half-turn, mirror `=` the twist stratum itself, spin
+`=` this sheet — §248, §9.1). *The mirror makes the stratum; the sheet collapses its certificates to γ.*
+
+**43.3 The mechanism, empirical** `[T]`. At `n'=16`, **1119 of 1175 mult-2 pairs** have symmetric difference a union of
+antipodal `\{t, t+16\}` — the signature of `z_j ↦ −z_j`. *(My explicit reconstruction of the map mis-coded and fixed none,
+so the exact bijection is not yet pinned — `[C]`; but the symbolic invariance and the 95% antipodal-union signature are
+solid. The 56 exceptions and the odd multiplicities `3,5,6,7` are secondary collapses, unexplained.)*
+
+**43.4 Why this is the safety mechanism** `[D]`/`[C]`. The sheet group acts freely except on configs symmetric under the
+flip; a pair-free part of size `2k` gives up to `2^{?}` orbit structure, so **the collapse grows with the pair-free size,
+hence with `n'`** — which is precisely why γ grow slower than certs (`×1.779` vs `×2.376`) and stay under budget while certs
+cross it. *G28 item 8's error was assuming the collapse `≈ 1`; the sheet ℤ/2 makes it grow, and that growth is the whole
+safety margin.* The sharp open question (proxigap-24) is now: **the twist certificate-to-γ multiplicity at `n'=128`** — if it
+follows the sheet-group growth (`≈ 3.2`, trend) `a^*=8193` stands; if `≈ 1` (item 8) the rung breaks by `1.14×`. A closed
+form must match four numbers — certs `10, 5662`, γ `10, 4241` — and the sheet ℤ/2 is the term G28's `K` omitted.
+
+**Two-point extrapolations throughout; not evidence. The prize is not proved; `a^*=8193` is the un-refuted target, and its
+safety is now pinned to one measurable quantity: the growth of the sheet-collapse.**
