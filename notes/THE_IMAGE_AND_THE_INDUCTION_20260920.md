@@ -810,3 +810,61 @@ security bits run out**: `n' ≈ \log_2(ε\lvert F\rvert)/H(ρ)` — the late ro
 `2^{123}` choices of whole cosets meet a budget of `2^{126.9}`. The proved half (§18) is the *attack*: at any `δ` above
 `(1−ρ) − 1/n'` a word of the form `c(X)U(X^{4096})` has more than `ε\lvert F\rvert` bad challenges. The unproved half is
 the soundness claim itself. **The prize is not proved.**
+
+---
+
+## 21. The three error terms: measured exactly at toy size, reduced octave by octave, and **not counted** (ungated)
+
+**The terms `D`, `X_{σ−1}` (twists) and `X_s` (interference) of Theorem L are not bounded here.** This section records
+what an induction across octaves does to each, the exact toy values, and why a naive octave-by-octave count *cannot*
+close.
+
+**21.1 Exact toy decomposition** `[T]` (`ns1011` engine; every bad parameter classified by its certificates; the
+correlated block tested exactly in `ℤ[ζ]`).
+
+| `(n,N,a)`, `\binom{n'}{k'+1} = 56` | line | bad | layer 1 | `D` | twists | interference |
+|---|---|---|---|---|---|---|
+| `(16,8,3)` | carrier, `ρ=1` | 21 | 21 | 0 | 0 | 0 |
+| | twist-rich | 26 | 16 | 0 | **10** | 0 |
+| `(32,16,5)` | carrier, `ρ = 1, 2, 3` (random envelopes) | 20, 36, 44 | 20, 36, 44 | 0 | 0 | 0 |
+| | twist-rich (lift) | 26 | 16 | 0 | **10** | 0 |
+| both | two-term `(e_0, e_j)` | 0 | 0 | 0 | 0 | 0 |
+
+On every line tested **`D = 0` and the interference term is `0`; only the twist term is ever non-zero**, and it is
+unchanged by the lift (§8.5). Few lines, two sizes: evidence about which term matters, nothing more.
+
+**21.2 `D`, reduced to a list size at the horizon** `[P]`. A codeword pair `(P_u, P_w)` agreeing jointly with `(u, w)` on
+`k'+1` whole cliques contributes exactly the parameters `−e_u(x)/e_w(x)`, `x` outside its agreement set, so
+> **`D ≤ (N − M)·L`**, `L` the number of such pairs — a list size of the `2M`-interleaved `RS[μ_{n'}, k']` at agreement `k'+1`.
+
+Two list members share at most `k'−1` labels, so their label sets form a packing: **`L ≤ \binom{n'}{k'}/(k'+1)`**.
+*Instantiation:* that is `2^{118.2}`, while the budget needs `L ≤ B/(N−M) = 2^{107.9}` — **the packing bound misses by
+`10.3` bits.** Words with `L ≈ \binom{63}{32} ≈ 2^{60}` exist (`U = Y^{k'+1} + cY^{k'}`, the label sets `\{y_0\} ⊎` `32`
+antipodal pairs, by the diameter lemma); nothing between `2^{60}` and `2^{118}` is proved. *`D` is a list-decoding
+statement about the `128`-gon, one octave-tower further down.*
+
+**21.3 The twists are the same problem one octave down — at an unsafe rung** `[P]` reduction, `[D]` conclusion. Fold
+`σ − 1` times instead of `σ`: a certificate becomes `2(k'+1)` whole labels of the `2n'`-gon plus the extra point; layer
+one is the case where those labels are `k'+1` antipodal pairs, a **twist** is any other case. So `X_{σ−1}` is a
+*rung-two* problem on the `2n'`-gon with the hole attached. The union bound over label sets is `\binom{2n'}{2k'+2}`
+(`2^{250.6}` at the prize) — useless — and, more to the point, **rung two on the `2n'`-gon is legitimately unsafe**: by
+monotonicity `X_{σ−1}(ℓ) ≤ \#\mathrm{Bad}_{2M}(ℓ)` for `M = M_h/2`, and the chain note's ternary family has
+`≈ 3^{n'}/2n' = 2^{194.9}` bad parameters there.
+> **Consequence.** *No argument that counts octave by octave can prove the lower bound: the level below the horizon
+> exceeds the budget by itself. The entire saving — some `68` bits at the prize — must come from the **one extra point**
+> (the hole) that a rung-`(2M+1)` certificate carries beyond a rung-`2M` one.* The induction has to carry the hole.
+
+For the contracted two-term line this is exactly what Theorem A of the chain note does (`⟨0⟩`): the hole forces
+`L_{j−M} = 0`, the window becomes anchored, and no twist survives — `X = 0`, matching the table. For a line with a genuine
+envelope the hole gives one linear relation per residue class and nothing vanishes termwise (chain note §4); the
+structure theory that would bound the twists is its T3(e) (rich pencils: at most `14` classes), which is `⟨0⟩` and whose
+constant is Step B.
+
+**21.4 Interference.** Each further octave down doubles the polygon and worsens every union bound; the only proved
+control is for filter-free windows (§10–§16). `[T]` It is `0` on every line of 21.1 and absent from all of lane entry
+C23's families; it may well be negligible, but that is an observation.
+
+**21.5 Where this leaves the lower bound.** Proved: layer one, for every line (`2.03\,C_1`). Reduced: `D` to a horizon
+list size within `10.3` bits of the trivial packing bound; twists to a rung-two problem with a hole. Measured: twists
+`≈ 0.25\,C_1`, the other two `0`. **Not proved: any bound on `D`, on the twists, or on interference for a general line.
+The prize is not proved.**
