@@ -245,3 +245,35 @@ statement: *a line with far more bad parameters than the first moment is structu
 symmetries — rotations (comb lines), reflections, dilations, Frobenius.* It is (Loc) in another language.
 
 **The prize is not proved.**
+
+---
+
+## 9. The pairing as a supersymmetry, and the dark spots (ungated dictionary; every formula `[P]` elementary, the physics words `[D]`)
+
+**9.1 The supercharge.** `F[z] = F[w] ⊕ zF[w]` is a `ℤ/2`-graded module (even and odd parts, the two quadratures), and
+multiplication by `z` is an **odd operator whose square is the even central one**: `Q = \begin{pmatrix}0&w\\1&0\end{pmatrix}`,
+**`Q² = w`**. The grading operator is the half-turn `z ↦ −z`. Over a folded point `y` the two eigenstates of `Q` are
+`±\sqrt y` — **superpartners are antipodes**, of equal "energy" `y` and opposite charge. `Q` preserves `w` (the folded
+polygon), the pairing, and the conserved degree of §8.4. A *supertrace* sees only unpaired states: **the odd power sums
+of `T` are those of its pair-free part `Q_0`** — the diameter lemma M1 is the statement that this index vanishes only
+when there is nothing unpaired (`⟨0⟩`). The tower `z = \sqrt w = \sqrt{\sqrt{w_2}} = …` is a tower of supercharges,
+one per octave.
+*Inverses.* `Q` itself is invertible on the circle and `Q^{-1} = z^{-1} = \bar z` is the **mirror**. `Q² = w`, the fold,
+is not invertible: undoing it is a choice of sheet `±\sqrt y`, a `ℤ/2`-torsor at each point. Grading, inverse and
+unfolding are the three roles of one `ℤ/2` (half-turn, mirror, sheet).
+
+**9.2 Pairs and the circle are the two places.** At the prime `2` every mechanism comes in pairs — the tree of
+siblings; `2`-adically the polygon is not a circle but a nest of spheres about `1`, `\lvert1−ζ_{2^k}\rvert_2 = 2^{-1/2^{k−1}}`,
+and the fold maps sphere `k` to sphere `k−1`. At the archimedean place everything lives on the circle, and the fold is
+its double cover: it splits the circle into two sheets, each mapped onto the whole.
+
+**9.3 Dark spots.** The chord product `P_T(φ) = ∏_{x∈T}2\sin\frac{φ−θ_x}{2}` is a wave on the circle whose **nodes are
+the points of `T`**; its **dark harmonics are the vanishing records**. A clique is a standing wave `2\sin\frac{Mψ}{2}`,
+two spectral lines and everything else dark. **A clique with one hole is the Dirichlet kernel**,
+`\sin\frac{Mψ}{2}\big/\sin\frac{ψ}{2} = ∏_{s<\log_2M}2\cos(2^{s−1}ψ)` — a finite Riesz product over the octaves, which
+is `∏_s(1+z^{2^s}) = Σ_{k<M}z^k`, the uniqueness of binary expansion — every harmonic equally lit (§8.2's hole tail).
+The **superpotential** `−P_T'/P_T = −\tfrac12Σ_x\cot\frac{φ−θ_x}{2}` is the logarithmic derivative of the locator,
+i.e. the generating function of the power sums (Newton); its poles are the dark spots. Dark harmonics arise in two
+ways: by a **selection rule** — rotation (`M ∤ f`), reflection through two nodes (`f = 0`), full pairing (odd `f`) —
+or **accidentally**, by interference between octaves. "Rich `⟹` symmetric" (§8.7) says: *many dark harmonics need a
+selection rule.* **The prize is not proved.**
