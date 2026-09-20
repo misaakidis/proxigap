@@ -107,12 +107,18 @@ static void leaf(Ctx *c) {
 }
 
 static double now(void);
+static void stamp(FILE *f);
+static FILE *g_prog = NULL;
 static void write_ck(Ctx *c) {
     char p[600], q[600]; snprintf(p, sizeof p, "%s/inflight_%d.ck", c->outdir, c->jobid); snprintf(q, sizeof q, "%s.tmp", p);
     FILE *f = fopen(q, "w"); if (!f) return;
     fprintf(f, "%d %llu %llu %d %d %d", c->jobid, (unsigned long long)c->ck_tot, (unsigned long long)c->ck_leaves, c->ck_min, c->ck_level, c->fl);
     for (int i = c->fl - 1; i >= c->ck_level; i--) fprintf(f, " %d", c->ck_x[i]);
     fprintf(f, "\n"); fclose(f); rename(q, p);
+    if (g_prog && !stop_flag) {
+        #pragma omp critical(prog)
+        { stamp(g_prog); fprintf(g_prog, "in flight: job %d at 2^%.2f nodes (checkpoint written)\n", c->jobid, log2((double)c->ck_tot + 1)); fflush(g_prog); }
+    }
 }
 static void rec(Ctx *c, int k) {
     double sigma = c->S[k + 1][k];
@@ -252,7 +258,7 @@ int main(int argc, char **argv) {
     double lvl[N], est_total, est_leaves; estimate(100000, lvl, &est_total, &est_leaves);
     stamp(prog); fprintf(prog, "START basis %016llx |b1| %.2f GSmin %.2f ; split level %d, %llu jobs (%llu already done, %llu nodes) ; top nodes %llu ; threads %d ; Knuth estimate 2^%.2f nodes, %.3g leaves expected\n",
         (unsigned long long)bh, sqrt(rr[0]), gmin, fl, (unsigned long long)cnt, (unsigned long long)ndone, (unsigned long long)nodes_done, (unsigned long long)topnodes, threads, log2(est_total), est_leaves);
-    fflush(prog);
+    fflush(prog); g_prog = prog;
     double t0 = now(), tlast = t0; uint64_t nodes_run = 0; int gmin_level = N;
     omp_set_num_threads(threads);
     #pragma omp parallel
@@ -284,6 +290,8 @@ int main(int argc, char **argv) {
                     { stamp(findings); fprintf(findings, "slow job %ld: %.0f s, %llu nodes, deepest level %d\n", j, sec, (unsigned long long)nd, c->minlevel); fflush(findings); } }
                 double t = now();
                 if (t - tlast > 60) {
+                    #pragma omp critical(prog)
+                    {
                     double rate = nodes_run / (t - t0), remain = est_total - nodes_done; if (remain < 0) remain = 0;
                     stamp(prog); fprintf(prog, "jobs %llu/%llu (%.3f%%)  nodes 2^%.2f of ~2^%.2f  rate %.2e/s  leaves %llu  deepest level %d  ETA(by nodes) %.1f h\n",
                         (unsigned long long)ndone, (unsigned long long)cnt, 100.0 * ndone / cnt, log2((double)nodes_done + 1), log2(est_total), rate, (unsigned long long)leaves_done, gmin_level, rate > 0 ? remain / rate / 3600 : -1.0);
@@ -291,6 +299,7 @@ int main(int argc, char **argv) {
                     char sp[512]; snprintf(sp, sizeof sp, "%s/status.json", out); FILE *s = fopen(sp, "w");
                     if (s) { fprintf(s, "{\"jobs_done\": %llu, \"jobs_total\": %llu, \"nodes_done\": %llu, \"est_total_nodes_log2\": %.2f, \"leaves\": %llu, \"deepest_level\": %d, \"rate_nodes_per_s\": %.3e, \"threads\": %d, \"split_level\": %d, \"basis_hash\": \"%016llx\"}\n",
                         (unsigned long long)ndone, (unsigned long long)cnt, (unsigned long long)nodes_done, log2(est_total), (unsigned long long)leaves_done, gmin_level, rate, threads, fl, (unsigned long long)bh); fclose(s); }
+                    }
                 }
             }
         }
