@@ -1559,3 +1559,46 @@ symmetry-based method** (§36.2), because it is the symmetry-free stratum. The o
 `𝔽_r`** — the decisive `(64,32,3)` distinct-`γ` computation (§26.5, still unrun) is a direct instance of it, and the general
 form is Stepanov-with-the-RR-genus. *That is where the proof now lives, and it is arithmetic; I do not have it, and no
 further geometric induction across octaves will.* **The prize is not proved.**
+
+---
+
+## 37. `√2`, `√π`, `log₂`, and the uncertainty principle: `|1−ζ^u| = 2\sin(πu/n)` is the *position* observable, and the census is the uncertainty tradeoff (2026-09-21; ungated; `[P]`/`[T]`/`[D]`)
+
+**37.1 Reading the diagonal in reverse (`log₂`) — yes** `[D]`. §37's link (chord `=` archimedean size, multiplicative)
+run backwards through `log₂` is the **additive** side: bits, entropy, valuation, the budget. It is the **product formula**
+`Σ_v \log\lvertα\rvert_v = 0` — small at the archimedean places (short chords) `⟺` large `2`-adically (many carries) — and
+the census `C_1 = 2^{\rm bits}`, the window diagonal (§17) read as `\log₂` setting the horizon `n'`. Entropy is one bit per
+octave (Lyapunov `\ln 2`, §31). *Multiplicatively it is a length; take `\log₂` and it is a count.*
+
+**37.2 `√2` — the discrete self-dual constant** `[T]`. `√2 = \lvert 1 ± i\rvert` is the **ramified uniformiser's size**
+(`N(1−i) = 2`), the **self-dual chord** at `z = ±i` (`x = ½`, `45°`, the fold's critical point where both Thales legs are
+equal), and the factor in the quadratic **Gauss sum** `Σ_a e^{2πia²/n} = (1+i)√n` (`\lvert 1+i\rvert = √2`; verified). It is
+`2^{1/2}` — the amplitude per octave, `√n = (√2)^m`.
+
+**37.3 `√π` — the continuous self-dual constant** `[T]`. `√π = ∫e^{-x²}dx` is the **Gaussian / CLT** normalization: the
+subset-sum records tend to a normal law (§248), the fold's invariant arcsine density carries `1/π`, and it is the
+**continuous analogue of the discrete Gauss sum**. `√2` and `√π` are the same self-duality — the Gaussian is the Fourier
+fixed point (`F⁴ = 1`, eigenvalues `\{1, i, −1, −i\}`, verified) — at two scales: `√2` its discrete width, `√π` its continuous
+width. Poisson summation / the CLT is the bridge, and rate `½` (§26.3) is where the self-duality sits.
+
+**37.4 The uncertainty principle** `[P]`/`[D]`. `\lvert 1−ζ^u\rvert = 2\sin(πu/n)` is **not** the uncertainty principle — it
+is the **position** observable, the archimedean distance between two vertices (the diagonal). The uncertainty principle is
+the **tradeoff between position (the polygon points / chords) and frequency (the records `e_j`, the Fourier coefficients of
+the chord product `P_T`, §9)** — you cannot concentrate both. It appears three ways, all already load-bearing here:
+ (i) `[T]` **Donoho–Stark**, `\lvert\mathrm{supp}\,f\rvert·\lvert\mathrm{supp}\,\hat f\rvert ≥ n`, with **equality exactly on
+ cosets = tilings = cliques** (the inscribed square `μ_4` gives `4·4 = 16 = n`; verified). *Minimum uncertainty is a clique.*
+ (ii) `[P]` **the diameter lemma M1**: a non-zero record needs an unbalanced support — you cannot have small support and a
+ vanishing spectrum.
+ (iii) `[P]` **the mass gate `=` the product formula** (§253, (K)): archimedean size against `2`-adic valuation — the
+ position–momentum tradeoff, in arithmetic.
+
+**37.5 Why this is the safety side** `[D]`. Concentrating certificates at one `γ` — the census excess (§32, §33) — is
+**low uncertainty**, and by (i) low uncertainty is a **coset/clique/coset-union**, i.e. a **symmetry** (regimes b, c). A
+trivial line's certificates are **spread** (high uncertainty, transverse, `\#\mathrm{Bad} ≤ n'`, §32); only symmetric lines
+drive them to minimum uncertainty. So **(Trans)/(Inc) is an uncertainty principle**: *bad parameters concentrate only at
+minimum-uncertainty (symmetric) configurations.* And `√2` (the discrete minimum-uncertainty, the clique/Gauss-sum scale) and
+`√π` (the continuous minimum-uncertainty, the Gaussian/CLT) are the two extremal markers — the clique and the Gaussian are
+the position-space and limit-space minimizers of the same principle. *This is the cleanest statement of why the whole
+programme is about symmetry: the excess census is a failure of the uncertainty principle to be strict, and it fails exactly
+on the tilings.* It is a reading, not a new theorem — (Trans) restated once more, now as "uncertainty is strict off the
+symmetric strata". **The prize is not proved.**
