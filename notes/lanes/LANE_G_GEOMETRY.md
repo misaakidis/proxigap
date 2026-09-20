@@ -191,6 +191,18 @@ everything claimed here, and nothing in G13–G14 is claimed as new.*
   the net excess at two sizes. `[C]` Instantiation: `10^3`–`10^6\,C_1` at `n' = 128`, over budget, *given distinctness of the
   values* (sampled at `n' = 32`, not proved). The hole costs a constant; the induction must carry the **stabiliser of the
   line**, not the hole. Decisive check owed: distinct-`γ` count of the family at `(64,32,3)`.
+- **Round 17 (G29): the induction carries the *pointwise* stabiliser; the trichotomy is forced; the stratum is rate-`½`-only.**
+  `[X]` G28 item 7's object is one refinement short: split `Stab_set` from **`Stab_pt`** (acting by a *scalar* on the pencil).
+  Opposite eigenspaces give `γ ↦ −γ`, a free involution that **divides** the census — `Stab_set/Stab_pt` is safety, only
+  `Stab_pt` is danger. `[P]` **Theorem S**: the certificate system has rank `3`; every family is a rank drop to `1` — layer one
+  from the antipodal `ζ`, twists from an extra `g ∈ H_pt`. `[P]`/`[T]` **The trichotomy is forced** by an eigenspace count
+  (`\dim E_χ ≥ 2`): reflections always qualify (`σ^2` scalar, dims `(m'+1)/2`), a rotation qualifies **iff `ord(a) ≤ (m'+1)/2`**
+  — *that is the comb* — so there is no fourth regime. `[P]` **Lemma D**: `p: D_{n'} ↠ D_{n'/2}`, **kernel the antipodal
+  rotation**, reflection type preserved; `η^2` and `−η` are non-squares, so the `π`-pencil is edge-type at every octave and no
+  mirror pair degenerates. `[T]`/`[C]` **Rate theorem**: against `B = 2^{126.86}` the stratum is over budget **only at `ρ = 1/2`**
+  (`2^{142.91}`); `1/4, 1/8, 1/16` already fit at `n' = 128`. `[P]` Mechanism: both gfs are palindromic, so at `α = 1` both
+  saddles sit at `t = 1` and `5/4` is the **rate-`½` value** of a rate-dependent ratio (`1.177, 1.096, 1.050`). Residue: regime
+  (a) by classification — `ε_{\rm mca}` is a `\max` over lines, so codimension bounds nothing.
 
 ---
 
@@ -1965,5 +1977,92 @@ exact at `n' ≤ 16`, sampled at `32`, direct-definition spot checks at `32`, **
 is T3(b)–(c) with the half-period rows written out; item 2 is G27's mirror family and the chain note's "dihedral quotient"
 certificates, which (★)/(F) already lists as structured — *so the family is not outside the programme's vocabulary; what is
 new is its size.* At the place: item 4's reality is NS1003 §32/§47's real form; the unit independence is classical `[S]`.
+
+**The prize is not proved.**
+
+## G29. The induction carries the **pointwise** stabiliser: `Stab_pt` is the danger and `Stab_set/Stab_pt` is safety; the trichotomy of G28 item 7 is **forced** by an eigenspace count; the fold is `p: D_{n'} ↠ D_{n'/2}` with kernel the antipodal rotation and reflection type preserved; and the reflection stratum is over budget **at rate `½` only** `[P]` / `[T]` / `[C]`
+
+*Round 17. Parametric as in G28: `M = M_h`, `n' = n/M`, `k' = N/M`, `h = n'/2`, `m' = n'−k'−1` (odd), `d := m'+1`,
+`C_1 = \binom{n'−1}{m'−1}`; `η` primitive `2n'`-th, `η^{n'} = −1`. Harness: `experiments/o026de_symmetry_induction.py`
+(~2 s, stdlib only). Sources opened by me: G28 (this file), `PRIZE_GRAPH.md` §1, `LECTURES_ON_THE_PROXIMITY_PRIZE.md`
+§3.2–§3.3. **Not opened: O026 §157/§162–§164, `THE_IMAGE_AND_THE_INDUCTION_20260920.md`, lane entry A27** — G28's
+readings of them are carried unverified. **The prize is not proved, and items 4–5 inherit G28 item 8's `[C]`.***
+
+**0. `[X]` The correction to G28 item 7 (reported first).** Item 7 proposes the inductive object *(line, stabiliser in
+the dihedral group)*. That is one refinement short and, as stated, wrong: the stabiliser must be split.
+> **`Stab_set(Λ)`** = `\{g : g·Λ = Λ\}` (permuting the points `γ`) **vs `Stab_pt(Λ) =: H_pt`** = `\{g` acting by a
+> **scalar** on the pencil `⟨λ_U, λ_W⟩\}` (fixing every point).
+
+If `λ_U` and `λ_W` lie in **opposite** `σ`-eigenspaces then `σ^*(λ_U + γλ_W) = η^{m'}(λ_U − γλ_W)`: the line is stable but
+the symmetry acts by `γ ↦ −γ`, a free involution on the bad set, which **divides** the census. `[T]` asserted in the
+harness from the two eigenbases at `(8,3)/𝔽_{17}` and `(16,7)/𝔽_{97}`. **`Stab_set/Stab_pt` is safety; only `H_pt` is
+danger.** G28's pencil has both generators in the *same* eigenvalue `η^{m'}` — that is the load-bearing coincidence, and
+item 7 does not say so.
+
+**1. `[P]` `⟨any⟩` Theorem S: symmetry is rank drop.** — *fold: → G28 item 1 (the three row conditions); place: → none.*
+The system `λ_γ(A) = λ_γ(B) = λ_γ(YB) = 0` has rank `3` generically — three conditions on the one unknown `γ` — so a line
+with `H_pt = 1` has no bad `γ` at all, first moment `\binom{2n'}{2m'}/q^2` (`[T]` `2^{−258.17}` at `n' = 128`, rate `½`).
+Every family in the ledger is the **same phenomenon, a rank drop to `1`**:
+> **layer one** is the drop from the *antipodal* symmetry `ζ: z ↦ −z`, which **every** pencil has (it is defined on
+> `𝔽[Y]`, the fold-invariants): antipodal closure forces `B ≡ 0`, leaving one condition, hence a `γ` for every label set —
+> that is why `C_1` is the baseline. **Twists** are the drop from an *extra* `g ∈ H_pt`, which makes `A(η) = 0` free and
+> fuses `λ_γ(B), λ_γ(YB)` into one condition (G28 item 2).
+
+Hence the statement the induction carries:
+> **the census of a line is a sum over `H_pt` of the certificate sets respecting each symmetry** — not the hole, and not
+> the set-stabiliser.
+
+**2. `[P]` `⟨any⟩` / `[T]` The trichotomy is forced.** `H_pt` acts by a character `χ`, so `Λ ⊆ E_χ` and `H_pt` is exactly a
+subgroup of `D_{n'}` with an eigenspace of **dimension `≥ 2`** on `𝔽[Y]_{≤m'}`. That classifies it:
+ (b) *reflection* `σ : G ↦ Y^{m'}G(η^2/Y)`. `[T]` `σ^2 = η^{2m'}·\mathrm{id}` — projectively an involution — and for `m'`
+ odd **both** eigenspaces have dimension exactly `(m'+1)/2 ≥ 2`. **Reflections are always admissible**: regime (b) is the
+ generic exception, not an accident of the `π`-pencil.
+ (c) *rotation* `r_a` is diagonal with eigenvalues `a^j`, so an eigenvector is supported on one residue class mod `ord(a)`,
+ of size `≈ (m'+1)/ord(a)`: **`\dim ≥ 2 ⟺ ord(a) ≤ (m'+1)/2`**, i.e. the pencil is supported on a residue class — *that is
+ a comb*. **Regime (c) is the comb lines by classification**, not by observation, and G22's transparent filter is the same
+ statement. Dihedral `⟨r_a, s_c⟩` needs `ord(a) ≤ (m'+1)/4`.
+ (a) everything else: `H_pt = 1`.
+`[T]` the equivalence in (c) checked for every `a ∈ μ_{n'}` at `(8,3)/𝔽_{17}` and `(16,7)/𝔽_{97}`. **So item 7's list
+(a)/(b)/(c) is complete — there is no fourth regime.** What item 7 offered as a proposal is a theorem.
+
+**3. `[P]` `⟨any⟩` / `[T]` Lemma D: the descent, and why the `π`-pencil never degenerates.** Squaring is compatible with the
+dihedral action — `(az)^2 = a^2z^2`, `(c/z)^2 = c^2/z^2` — so `r_a ↦ r_{a^2}`, `s_c ↦ s_{c^2}` and
+> **`p : D_{n'} ↠ D_{n'/2}`, kernel `\{1, ζ\}`, `ζ : z ↦ −z`** — *the antipodal rotation is exactly what the fold kills*,
+
+whence `p(H_pt(Λ)) ≤ H_pt(\barΛ)`: **stability descends** (G23's statement, now with its mechanism). Two riders:
+ (i) `[P]` **reflection type is preserved**: `s_c` is vertex-type (axis through a label) `⟺ c ∈ μ_{n'}^2 ⟺ c^2 ∈ μ_{n'/2}^2`.
+ Since `η^2` generates `μ_{n'}` it is a **non-square**, so the `π`-pencil's reflection is **edge-type at every octave** —
+ `h` free mirror classes all the way down. And `−η = η^{n'+1}` is a generator, so `z = −η/z` has no solution: **no mirror
+ pair ever degenerates.** That is the fold test G28 owed, and it passes.
+ (ii) `[C]` **the danger is that `H_pt(\barΛ)` can strictly exceed `p(H_pt(Λ))`** — each `\bar g` has two lifts `g, ζg` and
+ `Λ` may be symmetric for neither. `[T]` the strata are codimension `d = m'+1` in `\mathrm{Gr}(2,d)` (`64` at `n' = 128`),
+ so no *random* line is ever symmetric — **but `ε_{\rm mca}` is a `\max` over lines, so that bounds nothing an adversary
+ does.** Regime (a) must be carried by classification, not by measure. **Open, and it is the residue of this entry.**
+
+**4. `[T]` / `[C]` The rate theorem: the reflection stratum costs an octave at rate `½` and nothing elsewhere.** `[T]` The
+harness reproduces G28 item 8 to the digit (`C_1 = 2^{123.13}`, `𝒦_1 = 0.8𝒦 = 2^{142.59}` against item 8's `2^{142.6}`).
+Run against the budget `B = ε^*\lvert𝔽\rvert = 2^{126.86}` (`n = 2^{20}`, `\lvert𝔽\rvert = 2^{254.9}`, `ε^* = 2^{−128}`):
+ | `ρ` | `n' = 128` (`a = 8193`) | `n' = 64` | per-class ratio | first fits `B` at |
+ |---|---|---|---|---|
+ | **`1/2`** | `2^{142.91}` — **OVER by 16 bits** | `2^{69.08}` under | `1.2500` | `n' = 64`, `a ≈ 16384` |
+ | `1/4` | `2^{115.23}` under | `2^{56.24}` under | `1.1767` | `n' = 128` |
+ | `1/8` | `2^{76.08}` under | `2^{37.45}` under | `1.0964` | `n' = 128` |
+ | `1/16` | `2^{47.14}` under | `2^{23.50}` under | `1.0496` | `n' = 128` |
+`[P]` **The mechanism is a saddle identity.** Both generating functions are **palindromic**, so at rate `½` (`α := m'/h = 1`)
+*both* saddles sit at `t = 1` and the per-class ratio is exactly **`F_{\rm refl}(1)/F_{\rm base}(1) = 5/4`, the maximum**;
+off rate `½` the saddle moves and the ratio decays as tabulated. So `(5/4)^h` is not a generic constant — **it is the rate-`½`
+value of a rate-dependent one**, and G28's `(5/4)^{n'/2}` should be read with that fence.
+> **If G28 item 8 stands, the prize answer changes on one menu row, not four:** `a^* ≥ 2M_h` and `δ^* ≤ ½ − 1/64` at
+> `ρ = 1/2`, while `ρ ∈ \{1/4, 1/8, 1/16\}` keep `a^* = M_h+1` as far as *this* family is concerned.
+
+**5. Ledger and fence `[D]`.** **Items 0–3 count no `γ` and are independent of the distinctness conjecture** — they are
+statements about rank drops, eigenspaces and a group surjection. **Items 4 counts KEYS** and inherits G28 item 8's `[C]`:
+keys-vs-values is exact only at `n' ≤ 16`, sampled at `n' = 32`. That fence just tightened — Lane C's exact `ns1011` runs at
+`(32,16,5)` put `18{,}746` certificates on `15{,}599` distinct directrix lines carrying only `16` parameters, so **at
+`n' = 8` keys exceed values heavily**. The decisive check of G28 item 8 — distinct-`γ` count of the explicit family at
+`(64,32,3)`, prediction `≈ 2.6\,C_1 ≈ 7·10^8` — **has still not been run anywhere.** Conductor of verification for this
+entry: `(8,3)/𝔽_{17}` and `(16,7)/𝔽_{97}` exact, closed forms symbolic, **nothing at `64` or `128`**. Owed: regime (a) by
+classification (item 3(ii)); the rotation role generating function for regime (c), which needs the rank-drop calculation
+for `r_a` that this entry does not do.
 
 **The prize is not proved.**
