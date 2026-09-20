@@ -2001,3 +2001,57 @@ directions are not peers:*
 the leading term is the comb at the horizon, the correction is cross-octave interference, and the two gaps are whether that
 interference is subleading (INT) and, generally, whether any line exceeds the comb by more than a bounded factor (L2b-hi).*
 **The gap is larger than §45 stated. The prize is not proved.**
+
+---
+
+## 47. The two open nodes collapse to one: (O2Z), the structure theorem — the route is mechanism, not census, and it has two gaps (2026-09-21; reviewed by the parallel session, verdict commit-with-fixes; ungated)
+
+*The parallel session's collapse, accepted, with its two corrections applied. §46's two open nodes ((L2b-hi), (INT)) are
+both consequences of a single statement, so this supersedes §46.1's "two open nodes" and retires §46.2's census
+factorization as load-bearing. The (a)/(b) fixes correct a false independent-support and a false single-gap.*
+
+**47.1 One node, not two** `[D]`. (L2b-hi) ("no line's pierced family exceeds `∼C_1` times a bounded factor") and (INT)
+("interference is subleading") are one sentence — **a long gap forces periodicity up to few defects** — which is **(O2Z)**,
+O026 §117 verbatim: *an `(a−1)`-gap in `E_TE_D` forces `T ⊔ D` periodic of order `≥ 2^{⌈\log_2a⌉−1}` up to a **census-free**
+defect — proved for `D = ∅` (§99), `D` a coset (§115–116), `D = \{n/2\}` (§117), all `≤ 3`-term ternary lines at `n = 32`,
+and all lines at `(16,8,4)/𝔽_{17}`.* Given (O2Z):
+> a `μ_M`-periodic `P` corresponds to a subset of `μ_{n'}`, `\binom{n'}{t'}` — the `C_1`-shaped census — and **the defect adds
+> no leading term because (O2Z)'s own conclusion says the defect is census-free.** Hence every pierced set lies in the
+> periodic-plus-defect class `⟹` **(L2b-hi)**; and the census-free defect `⟹` **(INT)**.
+
+`[X]` *Correction (applies to §46 too): the `C_1` census is **inside (O2Z)'s census-free clause**, not an independent input.
+§116 closes a **different** statement — which *lines* are pierced by every `μ_M`-periodic set (a `(2M+1−a)`-dimensional space,
+empty past rung `2M`, two-term line the only census-bearing direction) — and must not be cited as closing the
+periodic-plus-defect census, on pain of the G28 failure mode (a support that is not there.)* So **§46.1 has one open node,
+(O2Z)**, and (INT), (L2b-hi), (INT-count), (INT-collapse) are consequences; both sessions' counting routes retire as
+load-bearing. (The sheet `ℤ/2` and the ground-truth multiplicities stay banked `[T]`, off the critical path.)
+
+**47.2 The route is the uncertainty principle at the horizon** `[C]`/`[D]`, mechanism not census, half in this note already.
+§11.3 gives both halves:
+> a clique is an **orthogonal basis** of the `M`-window, so `t'` cliques give Gram `= M t'·I`, a **flat spectrum** (plateau);
+> and **defects are the eigenvalues off the plateau**, at most `\lvertΔ\rvert` of them, each `O(M)` (§11.3, verified).
+
+To drive a vanishing `a`-window's form to `0` the plateau `M t'` must be cancelled by off-plateau eigenvalues, each `O(M)`,
+so `\lvertΔ\rvert ≳ t'`: **one cannot make a flat spectrum singular with few defects.** Donoho–Stark/Tao shaped (§37), **one**
+field-free statement — the same over `ℚ` and `𝔽_r`, unlike every census argument.
+
+**47.3 (O2Z) has TWO gaps, not one** `[C]` (parallel-session correction (b)). §10.3/§10.4 give (O2Z) only at **`D = ∅`** and
+only **under (U)**. Two extensions remain:
+> **(i) the overfull case** (drop (U)): needs a count of overfull configurations that §10.4 disclaims in its own words, and
+> that the profile DP cannot supply (necessary-not-sufficient, order `\binom{n}{t} ≫ C_1`; §46, parallel session's G33b).
+> **(ii) `E_T ⟶ E_TE_D` for a general line** (drop `D = ∅`): §10.4 is a statement about `E_T`; (O2Z) is about `E_TE_D`, and
+> the line's factor `D` is genuinely extra — §117 lists `D = ∅` as a *separate* proved case from `D` a coset and `D = \{n/2\}`.
+> This is §10.4's second disclaimer — "anything for a general line, whose windows are **filtered** (§8.6)" — named. **Gap (ii)
+> is uncosted.**
+
+`[D]` **And this is where the spectral route earns its keep:** §11.3's plateau argument is about the Gram form of a *window*,
+and a **filtered window is still a window** — the uncertainty statement of 47.2 never used the octave bookkeeping that (U)
+controls. So the spectral route may pass to `E_TE_D` where the combinatorial descent cannot, **crossing gap (ii)** rather than
+merely replacing the census. *That is the next thing to test, and it is this session's* (§11.3, §37 are here); the parallel
+session holds gap (i) (the overfull count) if it stays relevant.
+
+**47.4 Status.** One open node: **(O2Z)** `[C]`, the structure theorem `=` the safety half of the prize, field-free, with a
+mechanism route (47.2) through §11.3 + §37 and no census — but with **two gaps**, (i) overfull and (ii) the filtered passage
+to `E_TE_D`, the latter uncosted and the target of the spectral route. Everything above (O2Z) is proved or leading-exponent
+robust; the attack side (`a^* ≥ 8193`) is robustly pinned (O026 §123); `δ^* = 0.4921865` is the attack value awaiting the
+(O2Z) safety match. **The prize is not proved.**
