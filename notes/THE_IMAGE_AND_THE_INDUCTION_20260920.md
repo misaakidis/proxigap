@@ -996,3 +996,40 @@ empty; the meaningful statement is about points of a curve in the **small** subg
 Stepanov-type bounds give `O(g·n^{2/3})` (`[S]`: Garcia–Voloch, Heath-Brown–Konyagin, Corvaja–Zannier; the corpus has
 Stepanov material in `notes/targetE_stepanov_average_orbit.md`, not re-read). At `n = 2^{20}`, `g = M_h`: about `2^{26}`
 — again negligible, *if* the same reduction to curves were available. **The prize is not proved.**
+
+---
+
+## 25. "Boundedly many rational curves": **false as posed** — the curves are lines, every certificate has its own, and what is bounded is the number of certificates *per* line (ungated; † as in the header)
+
+**25.1 The certificate scroll** † `[P]` `⟨any⟩`. For a line `ℓ = (u, w)` put `A_uV := (φ_u(X^jV))_{j<a}`, `A_wV` likewise, linear
+in the locator `V`. `T` is a certificate for `γ` iff `(A_u + γA_w)V_T = 0`; the union of the kernels `L_γ` is a cone, with
+vertex `K_0 = \ker A_u ∩ \ker A_w` (the jointly consistent, i.e. correlated, part), over the Segre scroll
+`ℙ¹_γ × ℙ^{a−1}` (chain note T3, picture).
+> **Lemma.** *Let `V_i ∈ L_{γ_i}`, `γ_1 ≠ γ_2`, and `V(γ) = V_1 + (γ−γ_1)Δ`, `Δ = (V_2−V_1)/(γ_2−γ_1)`. Then
+> `(A_u + γA_w)V(γ) = (γ−γ_1)(γ−γ_2)\,A_wΔ`. So the line through two certificates lies in the scroll iff
+> **`A_wV_1 = A_wV_2`**.*
+
+*Proof.* `(A_u+γ_2A_w)Δ = −A_wV_1` from the two kernel conditions; substitute. ∎ Hence **every certificate lies on exactly
+one directrix line of the scroll (modulo the vertex), a rational curve of degree one, labelled by its `w`-record vector
+`W(T) := A_wV_T ∈ F^a`; two certificates share a line iff `W(T) = W(T')`.**
+
+**25.2 The statement asked for is false** `[T]` (exact, `ns1011` engine, `(n,N,a) = (16,8,3)`).
+
+| line | bad | certificates | directrix lines carrying one | parameters per line |
+|---|---|---|---|---|
+| generic carrier | 21 | 21 | **21** | one each |
+| twist-rich | 26 | 138 | **95** | `72` lines with one, `3` with two, `20` with three |
+
+Already the **clique** certificates of a generic carrier line sit on as many lines as there are certificates; and each of
+the ten twist certificates is alone on its line. *There is no bounded family of curves containing the certificates — not
+for the non-clique ones and not for the clique ones either.*
+
+**25.3 What is bounded, and by what** `[P]` as a reduction, input banked `⟨0⟩`. A directrix line is a pencil of locators
+`P + γQ`; `k` certificates on it are `k` split members, i.e. the rational function `−P/Q` has `k` fibres lying wholly in
+the polygon. The chain note's T3(e) bounds that: **`k ≤ 14` unless the pencil is a clique pencil `B_0(X)(X^M − cλ)`.** So
+> `\#\mathrm{Bad}(ℓ) ≤ 14·\#\{`non-clique directrix lines carrying a certificate`\} + \#\{`parameters on clique pencils`\}`,
+
+the second term being layer one and its reflections (§19, §23). **The open quantity is therefore a count of *lines*, i.e.
+of distinct `w`-record vectors `W(T)` realised by non-clique certificates** — the same `E_F` as before, in the scroll's
+coordinates. Nothing here bounds it; the torsion-points bound of §24.3 applies *within* one curve and says nothing about
+how many curves there are. **The prize is not proved.**
