@@ -566,3 +566,50 @@ them multiplicatively** — which is why the comb is exact Fourier inversion whi
 §10–§13. In momentum space a window `(d, D)` is `p_j(T) = p_j(Ξ)` for `j < D` (Newton), and the formula splits it by
 `v_2(j)`: the odd `j` give (GDL)'s system for `Q_0` alone (§13.1), the `j ≡ 2 \pmod 4` bring in `Q_1`, and so on up the
 octaves. **The prize is not proved.**
+
+---
+
+## 16. The `±` principle, and what it buys: the mixed descent for islands **and** holes (ungated; † as in the header)
+
+**16.1 The principle** `[D]`. *Every mechanism of the image is one half of a pair, and the pair multiplies or adds to
+something one octave away:*
+
+| `+` | `−` | together |
+|---|---|---|
+| chord `1−z` | antipodal chord `1+z` | the fold `1−z²` |
+| point `z` | antipode `−z` | a folded point; **unpaired `=` defect** |
+| `\cos` (even part `A_0`) | `\sin` (odd part `A_1`) | coprime; ratio `=` tangent of a sum (§12.1) |
+| square | root | fold `\mid` sheet |
+| sum `c_x + c_{−x}` | difference `c_x − c_{−x}` | even `\mid` odd checkerboard (§1.5); degree `\mid` excess (§8.4) |
+| island `(+1)` | hole `(−1)` | levels `+M \mid −M` off the plateau (§11.3) |
+| records `e_j` (multiplicative) | momenta `p_j` (additive) | Newton: `\exp \mid \log` |
+| `e_j` | `e_{k−j}` | the mirror law |
+| `T` | complement `T^c` | `P_TP_{T^c} =` a pure tone; `e_j(T^c) = ±h_j(T)`; rate `½` is the self-dual point |
+| periodic `x^{n/2}−1` | antiperiodic `x^{n/2}+1 = Φ_n` | the polygon `x^n − 1` |
+| archimedean size | `2`-adic valuation | the product formula — *balanced exactly on `\{2\}`-units* |
+
+Read as a diagnostic: **structure is pairing within an octave; an accident is a `+` that finds its `−` one octave away**
+(`xy − u² = 0`: a product at octave `0` against a point at octave `1`); the diameter lemma says a `+` with no `−` cannot
+vanish; and **over `𝔽_r` a record is safe at every odd prime exactly when it factors into chords**, each chord being a
+`\{2\}`-unit — §14.2(iii)'s `3(x+y)(y+z)(z+x)` is the model case, and the accidents of §14.2(iv) are the `ρ_Q` that do not
+factor.
+
+**16.2 The mixed sharp descent** † `[P]` `⟨any⟩`, odd characteristic — *the chain note's Theorem B ("attempted, not
+proved": islands in the numerator, holes in the denominator), one octave of it.* Let `T = Q_0 ⊎ π^{-1}(T_1)`, `u = \lvert Q_0\rvert`,
+`A = E_{Q_0}`, `F = E_{T_1}`.
+> **Theorem.** *Suppose `E_T ≡ P/Q \pmod{z^D}` with `\deg P = d_+`, `\deg Q = d_−`, `Q(0) = 1`, and
+> **`u + d_+ + d_− < D`**. Then **`P(z)·Q(−z) = E_{Q_0}(z)·C'(z²)`** exactly: the unpaired points are islands or
+> **antipodes of holes**. And the folded set has the window `N_Q(w)·E_{T_1}(w) ≡ C'(w) \pmod{w^{⌈D/2⌉}}`, with
+> `N_Q(w) = Q(z)Q(−z)`: `(d_+, d_−, D) ↦ \big((d_+ + d_− − u)/2,\; d_−,\; ⌈D/2⌉\big)` — **islands halve, holes persist.***
+
+*Proof.* `A(z)Q(z)F(z²) ≡ P(z)`; the same with `z ↦ −z`; cross-multiplying and cancelling the unit `F`,
+`A(z)Q(z)P(−z) ≡ A(−z)Q(−z)P(z) \pmod{z^D}`, and both sides have degree `< D`, so they are equal. `A(z)` and `A(−z)` are
+coprime **because `Q_0` is pair-free**, hence `A(z) ∣ P(z)Q(−z)`; the quotient `C''` satisfies `C''(z) = C''(−z)` by the
+symmetry of the identity. Multiplying the window by `Q(−z)` and cancelling `A` gives the folded window. ∎ With `Q = 1`
+this is §10.3, by a shorter proof (coprimality of `A(z)`, `A(−z)` instead of `A_0`, `A_1`). `[T]` Checked at `n = 64`,
+`M = 16`: three cliques, two holes, four islands (one antipodal pair): unpaired part `=` the two single islands `+` the
+antipodes of the two holes; `E_{Q_0} ∣ P(z)Q(−z)` with even quotient; folded window with `\deg C' = 1`, `\deg N_Q = 2`.
+ *Why holes persist:* a clique with a hole folds to a clique with a hole — the tail `(1,1,…,1)` of §8.2 — so the
+hypothesis `u + d_+ + d_− < D` eventually fails at the octave where the halved window meets the hole count; the overfull
+alternative is again `u ≥ D − d_+ − d_−`. **Open as before:** the overfull case, its count, and filtered windows of a
+general line. **The prize is not proved.**
