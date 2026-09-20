@@ -391,3 +391,50 @@ So the splitting of two defect levels is the Dirichlet kernel of their separatio
 in cosets of the same clique class. The number of eigenvalues off the plateau is at most the number of defects — the
 spectral form of "periodic up to `d` points". `[T]` all displayed values checked at `n = 32`, `M = 8`.
 **The prize is not proved.**
+
+---
+
+## 12. The descent as a Padé statement, the tangent of a sum, and the window theorem extended past `a' > 2d` (ungated; † as in the header)
+
+**12.1 The two quadratures are the tangent of a sum** † `[P]` elementary. For `A = E_{Q_0} = A_0(w) + zA_1(w)`,
+> `zA_1/A_0 = −\tanh\Big(Σ_{x∈Q_0}\operatorname{artanh}(xz)\Big)`, and on the circle **`A(z)/A(−z) = (−i)^u∏_{x}\tan\frac{θ_x−φ}{2}`** (`z = e^{−iφ}`):
+
+the ratio of a locator at a point and at its antipode is the product of the half-angle tangents, and the ratio of its odd
+to its even part is the Cayley transform of that product — the tangent addition theorem, `\tan(Σφ_x) = (e_1 − e_3 + …)/(1 − e_2 + …)`.
+
+**12.2 A window is a Padé pair** † `[P]` `⟨any⟩`, odd characteristic. With `τ_{Q_0} := A_1/A_0` (in lowest terms by §10.3's
+lemma, of type `(⌊(u−1)/2⌋, ⌊u/2⌋)`), `F = E_{T_1}` and `h = ⌊D/2⌋`, a window `(d, D)` of `T` says exactly
+> `Ξ_0 ≡ A_0F`, `Ξ_1 ≡ A_1F \pmod{w^h}` — so **`Ξ_1/Ξ_0` is a Padé approximant of `τ_{Q_0}` to order `h`**, of type `(⌊(d−1)/2⌋, ⌊d/2⌋)`.
+
+`N := A_0Ξ_1 − A_1Ξ_0` has degree `≤ (u+d−1)/2` and is divisible by `w^h`. Hence the **dichotomy**, with no hypothesis:
+> either `N = 0`, and then `Ξ = E_{Q_0}(z)·C(z²)`, `u ≤ d`, and the window descends exactly (§10.3);
+> or `N ≠ 0`, and then **`u ≥ D − d`**: the unpaired part is at least as large as the window is long.
+
+In the second case `N = w^hN'` with `\deg N' ≤` the overfull margin; on the boundary (margin `0`, where most interference
+sits, §11.1(c)) `N` is a **monomial** — `Ξ_1/Ξ_0` and `τ_{Q_0}` are neighbouring convergents. And at the folded level the
+window has not disappeared: `A_0F` and `A_1F` both have heads of degree `≤ d/2` followed by zeros up to `h` — **the folded
+locator carries a window filtered by `A_0` and by `A_1` at once.** That is the tower-filter statement of lane entry A26
+reached from the other side: *filter-free upstairs is filtered downstairs, the filters being the two quadratures of the
+unpaired part*, and the accidental zeros are paid for by the filter's degree, `Z ≲ u` (§11.1(b); §246's minimal-filter
+count).
+
+**12.3 The window theorem, extended** † `[P]` `⟨0⟩` (inputs: §10.3, and the chain note's T1 as the terminal step).
+Under an exact descent the window improves: `d_1 = (d−u)/2`, `a'_1 ≈ (a'+u)/2`, so
+> **`a'_1/d_1 = (a'+u)/(d−u) ≥ a'/d`, strictly when `u > 0`** — *unpaired islands help*; if every island is unpaired the
+> next octave is anchored.
+
+*Theorem.* If (U) `q_s + d_s < D_s` holds at the octaves `s < σ` and at octave `σ` either `d_σ = 0` or `a'_σ > 2d_σ`,
+then `T = Δ ⊔ P`, `P` `μ_M`-periodic, `\lvertΔ\rvert = d`. *(T1 or the ruler applies to `T_σ`, and §10.3 lifts the
+decomposition back octave by octave.)* `[T]` Exhaustive at `n = 16` (sets containing the point `1`): **`218` windows are in
+T1's regime at octave `0`; `149` more are reached only through the descent; all `367` are structured, no exception.** Of
+the `1609` windows where the hypothesis fails, `363` are nevertheless structured (overfull by sheer number of islands).
+
+**12.4 The residue, as one statement** `[C]` `⟨0⟩`. By 12.2 every exception to the structure theorem has, at some octave,
+a pair-free part with `q_s ≥ D_s − d_s`. Since the odd power sums of a pair-free `Q` are the Galois conjugates of the one
+algebraic integer `p_1(Q)` (chain note M3), the residue is a statement about one number:
+> **(GDL) — generalised diameter lemma.** *For a pair-free `Q ⊂ μ_{2^m}` with `\lvert Q\rvert ≥ a'`, the conjugates
+> `σ_j(p_1(Q))`, `j` odd `< d + a'`, are not the odd power sums of `d` numbers — outside an explicit list.*
+
+For `d = 0` it is the diameter lemma M1; for `a' > 2d` it follows from T1; the tower-filter orbits and the perpendicular-chord
+family are on the list. **What this still does not touch:** a count of the list, and the filtered windows of a general
+line (§8.6). **The prize is not proved.**
