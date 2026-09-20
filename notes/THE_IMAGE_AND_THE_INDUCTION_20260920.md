@@ -1759,3 +1759,34 @@ which G28's `K` over-counts — is what must be compared to the budget. So the s
 certificate count over `𝔽_r` at `n' = 128`** (not a collapse ratio of an over-counting `K`). proxigap-24's `(32,16,3)` run
 (fold class `(16,7)`) gives the `n' = 16` data point: the true twist certificate count and its distinct-γ count, against
 G28 item 5's unharnessed `4241`. **The prize is not proved; `a^*` unresolved `8193..16385`.**
+
+---
+
+## 42. Reversal: ground truth at two conductors supports `a^* = 8193` — the refutation was a wrong closed form (2026-09-21; `[T]` exact, independently verified)
+
+*proxigap-24 ran `(32,16,3)`; I reproduced it. G28 item 3's ground-truth numbers are correct at both conductors; only its
+closed form `K` is wrong. This reverses §38–§39's "unresolved" back toward the conjecture.*
+
+**42.1 Verified, two conductors** `[T]` (`ns1011`, independently by both sessions).
+> `(16,8,3)`: `(26, 138)`, split **`16 + 10`**. `(32,16,3)`: `(6271, 55310)`, split **`2030 + 4241`** — *exactly* G28 item 3.
+
+So **G28's error is confined to item 5's closed form `K`**; its ground-truth claims hold. `K`'s failure is a wrong **growth
+rate**, not a constant: `twists/C_1` (ground truth) `= 0.476 → 0.847`, growth `×1.78`/octave; `K/C_1` (formula)
+`= 0.762 → 3.19`, growth `×4.19`/octave.
+
+**42.2 The consequence — under budget, and next to the banked extremal** `[T]`/`[D]`. Extrapolating **ground truth** at its
+own measured rate (`×1.78`/octave): `n'=32 → 1.5\,C_1`, `n'=64 → 2.7`, `n'=128 → 4.8\,C_1` — **under the budget
+`13.28\,C_1`**, and right beside the chain note's banked `π`-pencil (`3.97\,C_1`, "the known extremal line"). *On this
+evidence G28 item 8's `9·10^5\,C_1` is the outlier — an artefact of a closed form that matches neither the key nor the value
+count at either conductor — and the chain note is close to the ground-truth trend.* So:
+> **`a^* = 8193`, `δ^* = 0.4921865` is un-refuted; §38–§39's "unresolved `8193..16385`" is corrected back to the conjecture,
+> and G28 item 8 / the G29 rate table's "OVER by 16 bits at `ρ = ½`" are withdrawn pending a validated closed form.**
+
+**42.3 The caveat, which is decisive** `[C]`. This is a **two-point extrapolation**, and G28 item 0 itself retracted exactly
+such a claim ("`twists ≈ 0.25\,C_1` stable" was "a falling curve crossing a rising one at two sizes"). A growth rate fitted
+to `n' ∈ \{8, 16\}` is **not evidence** for `n' = 128`. The third point is `n' = 32`, which needs `(64,32,3)`:
+`\binom{64}{29} = 1.4·10^{18}` t-sets, **out of reach by enumeration**. So the status is: *the two conductors anyone can
+measure do not support the refutation and are consistent with the conjecture, but neither confirms it.* **The critical path
+is now a closed form validated against both ground-truth points (`10` at `n'=8` and `4241` at `n'=16`)** — a family that
+reproduces both is worth extrapolating; nothing else is. **The prize is not proved; `a^* = 8193` is the un-refuted working
+target.**
