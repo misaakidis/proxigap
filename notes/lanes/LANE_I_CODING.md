@@ -68,6 +68,18 @@ any file, the taking-over agent writes only to this file and never commits. **Th
   the lane would use (`±1` coefficients, repeated exponent). No conductor-free form can exist: `1 + g^u + g^v = 0` is one
   equation in `n^2` pairs, so `3`-term aliases are excluded only *quantitatively*. **The mass gate is the only tool there
   is**, conductor by conductor.
+- **Round 1, ninth task — §244's product gap (I14).** It *is* the key equation, and the central object has three
+  standard names: **the solution module of the key equation** (Fitzpatrick 1995, with its Gröbner basis) `=` **the kernel
+  of the syndrome pencil in Kronecker form**, whose *minimal indices* are the corpus's own `ε_i`, `=` a **rational normal
+  scroll**. So §199.4's kernel scroll is that module truncated at degree `t`, and **(Q) is "the split points of the
+  scroll are the periodic ones"**. Uniqueness holds iff `\deg σ + \deg ω < N` — the census lives just past it, as §168
+  Thm 3 does. Padé's **block structure** names the integrality objection of chain note §4 but does not remove it, and no
+  Padé/key-equation invariant can see splitting (all are field-extension invariant). **Decisive negative:** for any `Λ`
+  with `Λ(0) ≠ 0` and any `Ω`, `S := ΩΛ^{-1} \bmod z^N` solves the equation — **the gap alone imposes nothing on the
+  unknown factor; there is nothing to deconvolve.** All the content is in the pencil restriction on `S` and the split
+  hypothesis on `Λ`; the blind-deconvolution literature agrees (unidentifiable without side information). One remark
+  transfers: spectral factorisation's all-pass ambiguity `z_0 ↦ 1/\bar z_0` is, for self-inversive locators (§219.2), a
+  **symmetry rather than an ambiguity** — which is why the mirror yields a second equation, not a second solution.
 - **Nothing in this lane proves (Q).** Its value is language, tools and referees.
 - **Every attribution to the literature is from memory and unverified** (list in I6). A literature pass needs network access
   and the user's go-ahead; until then cite nothing as fact.
@@ -729,6 +741,64 @@ answers a different question from (K) (I12.4). **Consequence for the write-up: t
 conditionally on a good-reduction hypothesis, exactly as §217.2(d) has it, and the conditionality is structural rather
 than provisional.** The one thing that *would* change this is a decision procedure for the fibre dimension at `r` —
 a computation, not a theorem (I11.3).
+
+## I14. §244's product gap is the key equation: the scroll has three standard names, and the gap alone is vacuous
+
+*Round 1, ninth task. `S_γΛ_T ≡ Ω \pmod{z^N}`, `\deg Ω < t`. Parametric; header contract per item.*
+
+**I14.1 The central object, with its three names `[P]` `⟨any⟩` / `[S]`.**
+*fold: → §199.4's kernel scroll and §211.3's "cone over a scroll of codimension `Σε_i − 1` in its span" — the corpus's
+`ε_i` are already Kronecker's letter; place: none, swept.*
+`[S]` **Fitzpatrick**, *On the key equation*, IEEE-IT **41**(5) 1290–1302 (1995): the solutions form the
+**solution module** `M = \{(u,v) ∈ F[z]^2 : u ≡ Sv \bmod z^{N}\}`, free of rank `2`, with a **Gröbner basis** of two
+elements for the `(1,−1)`-weighted lex order (equivalently the Euclidean remainder sequence on `(z^N, S)`); degrees
+`d_1 + d_2 = N`. Companions: Fitzpatrick–Flynn, *A Gröbner basis technique for Padé approximation*; Farr–Gao, *Gröbner
+bases, Padé approximation, and decoding of linear codes*.
+`[P]` **The identification asked for.** The admissible locators of degree `≤ t` are
+`\{a\,Λ_1 + b\,Λ_2 : \deg a ≤ t−d_1,\ \deg b ≤ t−d_2\}` — and *that parametrisation is the definition of a rational
+normal scroll* `S(e_1, e_2)`, `e_i = t − d_i`, embedded in its span with codimension `Σe_i − 1`. Hence
+> **the kernel scroll `=` the degree-truncated solution module of the key equation `=` the kernel of the syndrome
+> pencil in Kronecker canonical form, whose *minimal indices* are the `ε_i`.** Three names, one object; and **(Q) is
+> exactly: *the split points of this scroll are the periodic ones, up to bounded corrections.*** *(Consistency: §211.3's
+> codimension `Σε_i − 1` is the scroll's codimension in its span, and Kronecker's minimal indices are classically
+> written `ε_i` — the corpus was already using the classical notation.)*
+
+**I14.2 The uniqueness boundary `[S]` / `[D]`.** `\deg σ + \deg ω < N` gives uniqueness up to a scalar: the module's
+minimal element is the answer, and the scroll degenerates to a point. **That is the unique-decoding regime, and §168
+Thm 3 sits exactly on that boundary.** Past it the module has genuine rank `2` and the ambiguity *is* the scroll. So the
+census lives precisely where the key equation stops determining its own solution — which is the same sentence as I3.5's
+"bases are the words just past the Metzner–Kapturowski radius", now on the algebraic side.
+
+**I14.3 Padé shares the integrality objection; it does not answer it `[S]` / `[D]`.** A gap in a product is a Padé
+condition, and the classical description of non-uniqueness is the **block structure** of the Padé table: the table is
+partitioned into square blocks, constant on each, and inside a block the approximant of the *requested* degrees does not
+exist — the **non-normal** case. That is chain note §4's "the pair need not be integral", in the classical vocabulary:
+the theory **names** the failure (a Padé block / a non-normal table) and describes its size, but does not remove it.
+*And it cannot see splitting:* the module, the Gröbner basis, the block structure and the scroll type are all invariant
+under field extension, while "`Λ` splits over `μ_n`" is not. **No invariant of Padé/key-equation theory can distinguish a
+split denominator from any other.**
+
+**I14.4 `[P]` `⟨any⟩` The decisive negative: the gap alone says nothing about the unknown factor.**
+*fold: → the vacuity is the converse of §199.4's construction; place: none, swept.*
+> **Lemma.** *For every `Λ ∈ F[z]` with `Λ(0) ≠ 0` and every `Ω` with `\deg Ω < t` there is a series `S` with
+> `SΛ ≡ Ω \pmod{z^N}`* — namely `S := ΩΛ^{-1} \bmod z^N`, `Λ` being invertible in `F[[z]]`. ∎
+Locators have `Λ_T(0) = 1`, so **every** split `Λ_T` occurs for some `S`. Therefore:
+> **A long gap in a product imposes *no* condition on the unknown factor by itself. There is nothing to deconvolve.**
+The entire content of the certificate condition is carried by the two side constraints: **(a)** `S` is not free — it is
+the syndrome of a member of a **two-dimensional pencil**; **(b)** `Λ` is **split** over the polygon. *This confirms the
+suspicion in the strongest form: the split hypothesis and the pencil restriction do all the work, and no deconvolution
+theorem can supply either.*
+
+**I14.5 `[S]` What the signal-processing literature says, and the one transferable remark.** Blind deconvolution is
+**unidentifiable for almost every pair of unconstrained inputs**; identifiability needs side information — subspace or
+sparsity models, coprimality of the channels plus a data-length and linear-complexity condition in the multichannel
+(cross-relation) setting (Tong–Liu–Soon–Huang on indeterminacy; Li–Lee–Bresler, *Identifiability … under minimal
+assumptions*; *Fundamental limits of blind deconvolution I: the ambiguity kernel*). **So the literature's answer matches
+I14.4: no theorem of the form "a long spectral gap forces a factor to be sparse or periodic" exists, and none can.**
+One remark does transfer: in **spectral factorisation** the classical ambiguity is the reflection `z_0 ↦ 1/\bar z_0`
+(all-pass / Blaschke factors), and **our locators are self-inversive (§219.2), i.e. fixed by it** — the mirror law says
+the classical ambiguity of this problem is, for us, a *symmetry* rather than an ambiguity. That is why the mirror gives
+a second equation instead of a second solution.
 
 ## I13. Dvornicich–Zannier 2002: it is the **vacuous** form — settled, with a counterexample that needs no paywall
 

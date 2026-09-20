@@ -1357,4 +1357,72 @@ a Galois twist, so the search is over `\binom82 = 28` pairs and one normalised o
 
 **The prize is not proved.**
 
+## A21. Deconvolution: the corpus asked it twice, and the lacunary literature does not reach it — its conclusion is our hypothesis
+
+*Round 11, §244's framing. Rider (a) first. Header contract: `[D]` with `[P as cited]` corpus locations and `[S]`
+literature — fold: → O026 §109(b), §137(a)(c); place: → NS1003 §65 is the one-factor case at the same place.*
+
+**A21.1 Rider (a): yes, twice, and one of them states §244 verbatim `[P as cited]`.**
+ - **O026 §109(b)** already has the framing, in these words: *"`γ ∈ Bad(ℓ)` iff some `V_T·(F_1+γF_2)` has a gap of length
+   `a` at degrees `[t, t+a−1]` — **a lacunary product of the line's polynomial with a cyclotomic locator**."* That is
+   §244's sentence, written at §109.
+ - **O026 §137(a), "Lacunary form"** is its dual: `U` is self-pierced iff *"a polynomial with coefficient support in
+   `[0,|S|−M−1] ∪ \{|S|−1+jM : j ≤ q\}` has `S` among its roots"* — a coefficient **gap of length `M−1`** followed by
+   `q+1` monomials spaced by `M`.
+ - **O026 §137(c)** names it: *"a **gapped multiple of the locator** of `S`, §109(e)'s object with the roles reversed"*,
+   and supplies two things the new framing should inherit: the **expected codimension `M − q − 1`** (at the prize
+   `M = 8192`, `q ≤ 63`), and the identified missing input — *"a proof must use that the `S_i` lie on **distinct cosets
+   of the same subgroup** … e.g. by averaging the vanishing conditions over the rotations `U ↦ ωU`, `ω ∈ μ_M`, which
+   preserve self-piercedness and the labels."* **That rotation-averaging is the concrete unexploited move**, and it is
+   the same `μ_M`-averaging that A20's pair rotation is a two-point special case of.
+ So §244 is a *reframing* of a question the corpus posed at §109/§137 and left open with an expected codimension and a
+ named tactic. Novel is the word "deconvolution" and the explanation it gives of the stopping points (two-term and
+ contracted lines escape because their conditions are termwise — the filter is a comb, and deconvolution by a comb is
+ trivial). That explanation is worth keeping; the object is banked.
+
+**A21.2 Rider: the literature, and its shape `[S]` — the answer to the coordinator's three-way question.** Searched:
+Schinzel (*Polynomials with special regard to reducibility*, ch. on lacunary polynomials), Zannier (*Composite lacunary
+polynomials and the proof of a conjecture of Schinzel*, Invent. Math. 2008 / arXiv:0705.0911), Bombieri–Zannier,
+Fuchs–Mantova–Zannier (JAMS 2018), Filaseta et al., and the sparse-quotient line (*New bounds on quotient polynomials …
+divisibility testing of sparse polynomials*).
+> **The shape is: bounded in terms of the NUMBER OF TERMS, with the conclusion "cyclotomic part × bounded-degree
+> remainder".** Schinzel's conjecture/Zannier's theorem: *if `g∘h` has boundedly many terms then `h` has boundedly many
+> terms*; Bombieri–Zannier and Schinzel: *a lacunary `f` with `k` terms, stripped of its cyclotomic factors and powers
+> of `x`, has factors of degree bounded in `k` (and the height)*, over arbitrary number fields.
+**Two independent reasons it does not reach us, and the second is the important one.**
+ 1. *Wrong parameter.* Our filter `S_γ` has up to `n−N = 2^{19}` terms and `\deg Λ_T = t = 516\,095`. Any bound `B(k)`
+    with `k ≈ 2^{19}` is vacuous. Only the **periodicity** alternative is affordable, exactly as the coordinator says.
+ 2. **Wrong hypothesis, and the conclusion is our hypothesis.** The literature assumes *few terms in the product* and
+    concludes *the factor is cyclotomic up to bounded degree*. We assume a **long gap** (`a` consecutive zero
+    coefficients — a polynomial may have a long gap and still have very many terms; the two hypotheses are
+    incomparable), and our factor `Λ_T` is **split over `μ_n` by hypothesis — every root is a `2`-power root of unity,
+    so it *is* entirely "the cyclotomic part" and the bounded-degree remainder is trivial.** **The literature's
+    dichotomy terminates exactly where our problem begins:** it tells us the factor is a product of roots of unity, and
+    we are asking *which subset of `μ_n`*.
+ `[D]` **Verdict.** The lacunary theory is not the prior art for this question; it answers a different question whose
+ answer we already assume. **Our version is a genuinely new special case, with the strong hypothesis (split over `μ_n`)
+ and the wrong-way parameter (gap length, not term count).** The nearest true prior art is the corpus's own
+ **NS1003 §65** (the one-factor case: a gap in a *set's* spectrum forces period — the ruler) and its sharpening; §244 is
+ the two-factor (deconvolution) extension of §65, and there is no published two-factor version that I can find.
+ *What would have changed the verdict:* a bound parameterised by **gap length** rather than term count. I did not find
+ one; if a lane finds a "long gap in a product" theorem, it supersedes this section.
+
+**A21.3 The shape our statement must have `[C]` `⟨0⟩`.** Given A21.2, the target cannot be borrowed and must be stated
+natively:
+> **(Deconv).** *Let `A ∈ F[z]` be fixed with `A(0) ≠ 0`, and `B = Λ_T` split over `μ_n` with `\deg B = t`. If `AB` has
+> `a` consecutive zero coefficients in a window of degree `≥ t`, then `T` is a union of cosets of `μ_{M}` up to the
+> nulls of `A` and a bounded remainder, `M = 2^{⌈\log_2a⌉−1}`.*
+The `μ_M`-rotation averaging of §137(c) is the move; the expected codimension `M − q − 1` is the budget; and the
+**comb degeneration** (`A` supported on a coset progression ⟹ the conditions become termwise and (Deconv) is false as
+stated) is the boundary case that fixes "up to the nulls of `A`". **That boundary is the same phenomenon as A20's blind
+pair rotation: a filter that cannot separate two positions.** `[D]` I take that as evidence the two open threads —
+(Deconv) and the `(4,2)` pair rotation — are one obstruction at two scales.
+
+**A21.4 Rider (b), the `(4,2)` thread `[D]`.** Kept alive and unchanged: the shortest path to the pair-free branch is
+one identity with **quadratic pair-rotation response**, candidates `e_5e_2 = e_6e_1`, `e_6e_3 = e_7e_2` and §224.2 at
+non-zero lag (A20.3(b)). Nothing in this round displaces it; A21.3's last remark *supports* it, since the `μ_M`-rotation
+average of §137(c) is the many-point version of exactly that move.
+
+**The prize is not proved.**
+
 <!-- END -->

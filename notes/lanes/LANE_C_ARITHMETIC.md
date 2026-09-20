@@ -81,6 +81,13 @@ below are hand evaluations of closed forms and are shown. Tags `[P] [T] [M] [C] 
   though not (K). **(GR_r) reformulated** after Lane I: *the Bad scheme is finite **and flat** over the line space at
   `𝔓`* — flatness is the real content (C3.0 says reduction only adds certificates), and the budget is then **derived**
   as the characteristic-`0` census, merging (GR_r)'s threshold with Step B's constant and retiring the `2^{100}`.
+- **Deconvolution mod `r` (C18, round 3)** `[P]`/`[D]`: the degree-only half is classical and free — **Padé
+  uniqueness** `Λ_1Ω_2 = Λ_2Ω_1`, `⟨any⟩`, and it **is** §206.5's core/padding dichotomy. It gives minimality, not
+  periodicity; the missing step is the ruler, and the `⟨any⟩` substitute is a **fibre count** (Thm E_k, `R^{rel}`):
+  aim at *"gap `+` `p ≥ 2k` full fibres `⟹` periodic"*. The gap conditions themselves are **line-dependent — they have
+  no mass at all**, so the gate has nothing to weigh; their differences are short only in the termwise case that
+  already escapes. And **(GR_r) `⟹` the deconvolution bound** (finite flatness absorbs pointwise failures by Bézout),
+  so the two do not collapse — **the weaker one drops**. One obligation, not two.
 
 ---
 
@@ -1298,5 +1305,70 @@ between that matters*" rather than as a theorem about dimension.
 inherited from Step B, and with C16.3's name attached: *a uniform effective Tate–Voloch bound for `𝔾_m^N`, in the form
 "the Bad scheme is finite flat at `𝔓`"*. That is one statement with a literature name and a derived constant, in place
 of a stratified hypothesis with an invented one.
+
+**The prize is not proved.**
+
+---
+
+## C18. Deconvolution mod `r`: the degree-only half is **free and classical** (Padé uniqueness `=` the core/padding dichotomy), the arithmetic half has **no mass at all** — and (GR_r) already implies the deconvolution bound, so it is one obligation, not two `[P]` / `[D]`
+
+*Symbolic; nothing computed. §244's framing: `S_γ·Λ_T ≡ Ω \pmod{z^N}`, `\deg Ω < t`, i.e. the product has a gap of
+length `a = N − t`. Parametric throughout.*
+
+### C18.1 The degree-only statement exists, is classical, and is `⟨any⟩` `[P]`
+It is the **key equation** of BCH/RS decoding, and its rigidity is a two-line degree count:
+> **(Padé uniqueness) `[P]` `⟨any⟩`** — *if `S Λ_i ≡ Ω_i \pmod{z^N}` for `i = 1,2` with
+> `\deg Λ_i + \deg Ω_i < N`, then `Λ_1Ω_2 = Λ_2Ω_1`.* *Proof:* `Λ_1Ω_2 − Λ_2Ω_1 ≡ Λ_1SΛ_2 − Λ_2SΛ_1 = 0 \pmod{z^N}`
+> and has degree `< N`, hence is `0`. ∎ **No field enters.**
+
+So the unknown factor *is* pinned by the gap — **up to the common factor, which is exactly §244's "up to the filter's
+nulls"**. Two consequences worth banking:
+- **Identification `[P]`:** two certificates of one line have `Λ_1/Ω_1 = Λ_2/Ω_2`, so after cancelling gcd's their
+  locators agree. **§206.5's cores-and-padding dichotomy *is* Padé uniqueness** — which is why C2 already tags padding
+  `⟨any⟩`. The core is the reduced denominator; padding is the filter's nulls. Nothing arithmetic is involved.
+- **What it does *not* give `[D]`:** minimality, not **periodicity**. Over `ℚ` the step from "minimal denominator" to
+  "coset union" is the **ruler** (NS1003 §65), and by §240.2 / §65(c) the ruler is gone at a completely split prime.
+  **That gap — minimal `⟹` periodic — is the whole of deconvolution mod `r`.**
+
+### C18.2 The field-free replacement for the ruler is a *fibre count*, not a gap `[D]`
+The corpus already has two `⟨any⟩` routes from degree data to periodicity, and neither uses a gap: **Theorem E_k**
+(§206.3) and **Theorem `R^{rel}`** (§222.1) — *`p ≥ 2k` full polygon fibres, each inside a fibre of `X^M`, force
+`ψ(ωx) = ψ(x)`, over every field*. So the shape to aim at is not "gap `⟹` periodic" (arithmetic, `⟨0⟩`) but
+> **`[C]` `⟨any⟩` — *a gap of length `a` in the product, **together with `p ≥ 2k` full polygon fibres**, forces the
+> unknown factor periodic.*** Both hypotheses are `⟨any⟩`; the conclusion would then transfer with no prime in it.
+This is the one form of deconvolution my side can use, and it is the same trade the programme has already made twice:
+**buy periodicity with fibres, not with the ruler.**
+
+### C18.3 The mass of the gap conditions: worse than long — **they have no mass** `[P]`/`[D]`
+Each gap condition is `Σ_jS_{i−j}Λ_j = 0`, a convolution whose coefficients `S_{i−j}` are **arbitrary elements of
+`𝔽_r`**. By C2's Reading these are *line-dependent*, not set-only: an arbitrary field element has no height, no
+conductor and no folded mass. **So the gate does not merely fail to reach them — there is nothing to weigh.** That is
+a sharper negative than "long", and it is the same wall as (Step B-2) reading 3 (C12.5).
+- **Differences of consecutive conditions:** `Σ_j(S_{i−j} − S_{i+1−j})Λ_j = 0` — still line-dependent. They become
+  short **exactly** when `S` is a monomial or two-term series, i.e. exactly the termwise case §244 says already
+  escapes. **No sub-collection of the gap conditions is a short sum at any conductor.**
+- **The one elimination that removes the line is Padé** (C18.1), and what it yields is the core/padding dichotomy —
+  already `⟨any⟩`, already free, needing no gate. *So there is no gate-priceable residue in deconvolution at all.*
+> **`[P]`/`[D]` Verdict on (2): none. The gap conditions carry no mass, their differences carry no mass, and the only
+> line-free consequence is degree-only and already banked.**
+
+### C18.4 (GR_r) and deconvolution do **not** collapse — and that is the good news `[D]`
+They differ by a quantifier, and the reformulation of C17.2 makes the difference decisive.
+- A failure of deconvolution mod `r` at one `(line, Λ)` is **one extra certificate — a point**, not a family.
+- A positive-dimensional vertical component of the Bad scheme is a **family** of such failures.
+- So *positive-dimensional component `⟹` deconvolution fails*, but **not conversely**.
+
+Under C17.2, however, only the family statement is a hypothesis: for a **finite flat** Bad scheme the degree is
+constant along `\mathrm{Spec}\,ℤ_r`, so `\#\mathrm{Bad}(𝔽_r) ≤ \deg = \#\mathrm{Bad}(ℂ)` and any pointwise extra
+certificate must be paid for by a collision elsewhere. Hence
+> **`[D]` (GR_r) `⟹` the deconvolution bound over `𝔽_r`. Pointwise failures of deconvolution are absorbed by Bézout
+> and are *not* a separate obligation on this lane.** They do not collapse into one statement; rather **the weaker of
+> the two can be dropped.** One obligation, not two — the same simplification C17.2 made for the budget.
+
+`[D]` **Summary of the three answers.** (1) Yes, there is a degree-only deconvolution statement — Padé uniqueness,
+free in every characteristic — but it gives minimality, not periodicity; the missing step is the ruler, and the
+`⟨any⟩` substitute is a fibre count (C18.2). (2) No short sub-collection exists; the conditions are line-dependent and
+weightless. (3) Not the same statement, but (GR_r) implies the one we need. **Net: deconvolution adds nothing new to
+this lane's ledger, and removes one entry from it.**
 
 **The prize is not proved.**

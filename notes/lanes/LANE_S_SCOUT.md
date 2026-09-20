@@ -641,6 +641,78 @@ Hrushovski is a grep over `notes/` and the root, which is reliable for a *name*;
 
 ---
 
+## S12. Deconvolution / the gapped multiple (§244). **THE FRAMING IS BANKED IN THREE PLACES; ONE INSTANCE WAS REFUTED.**
+
+### S12.1 O026 §109(e) — asked, named, declared decisive, never proved
+§109(b) already states §244's reframing verbatim:
+> *"In gap language: **`γ ∈ \mathrm{Bad}(ℓ)` iff some `V_T·(F_1 + γF_2)` has a gap of length `a` at degrees
+> `[t, t+a−1]`** — **a lacunary product of the line's polynomial with a cyclotomic locator**."*
+
+§109(e) then asks the deconvolution question outright and prices it:
+> *"A proof of (S₂) must be an inequality of the form: for every `G` on the line,
+> `\#\{T ⊆ μ_n, \lvert T\rvert = t : V_T·G` has an `a`-gap at `[t, t+a−1]\}` divided by the fibre is `≤ 2^A` — **a bound
+> on gapped multiples of a fixed polynomial by cyclotomic locators**, which is §99's non-lacunarity question **with a
+> multiplier**: `G = 1` is non-lacunarity itself. **That is the one theorem the prize still needs on the safety
+> side**, and it is the same object as the Chebotarev-type conjecture, one level up."*
+
+**What was proved: nothing.** §109's fence: *"(d) as a statement; **O2 `[C]`**"*, and *"(S₂) is open"*. The question
+was asked on 2026-09-02 and named as the whole residue.
+
+### S12.2 O026 §137(c) — the roles-reversed instance, and it was **refuted**
+§137(c) states Claim A and identifies it: *"a **gapped multiple of the locator of `S`**, **§109(e)'s object with the
+roles reversed** (the set is `S`, the 'word' is the cofactor of degree `< qM`)"*, with expected codimension `M−q−1`.
+> **`[X]` Claim A is false** — §138(c): *"a union of `k ≥ 4` half-cosets in distinct `μ_M`-cosets is coset-free and
+> self-pierced"*. It survives only as (A1′), §138(e).
+
+**This is the most useful thing in the sweep after §109(e).** The corpus holds a **counterexample to the naive
+gapped-multiple theorem**, and its shape is *half-cosets* — the same enemy as (Rank₂-flat) and §138's finer layer.
+Any general deconvolution theorem must admit half-coset unions as genuine exceptions; a proof attempt that does not
+is already refuted. **Lane A should be given §138(c) before it proves anything.**
+
+### S12.3 Where it was dropped
+§109(e) (2026-09-02) named it → §137(c) restated it as Claim A → §138(c) **refuted** Claim A → the line then became
+the *finer layer* (§138(e) (A1′), §139–§150: half-coset twists, Plücker minors, the valuation method). **The general
+question was replaced by one instance's repair and never resumed.** Nothing has cited §109(e) since.
+
+### S12.4 Two further banked statements of the same question — one with a method
+- **NS1003 §65(b)** states §244's distinction verbatim: *"For a general line the piercing condition is **not a
+  spectral gap of an indicator** but **the non-lacunarity of `E_S(X)H(X)`** for a pair-free `S` and a polynomial `H`
+  of degree `< \lvert S\rvert` — (TOE), §99 — because the error **values** enter."* This is the sentence §244 is built
+  on, banked 2026-09-07.
+- **NS1002 §27** — *"THE GAP THEOREM (O2ℤ) IN EXACT FORM, AND **THE FOLD DESCENT FOR GAPS** — the even/odd split of a
+  **product** turns one gap at conductor `n` [into gaps one level down]"*. **This is a method for the product
+  question, not merely a statement of it**, and §27 ties it to §99's non-lacunarity conjecture (*"proved for `j ≤ 3`
+  and enumerated to `N = 32`"* — note the conductor, per **S9.1**). NS1002 is **not** in this lane's indexed corpus
+  and should be added; it is the only place a *technique* is applied to a gap in a product.
+
+### S12.5 The termwise escape — banked, and creditable
+**O026 §109(c)**: for the coordinate line `c_2 = e_k` the syndrome is the unit vector `s(c_2) = (0,…,0,1)`, *"so `T`
+is pierced iff `e_{m−a+1}(T) = ⋯ = e_{m−1}(T) = 0`"* — the conditions become **termwise conditions on the records**,
+i.e. a gap of the *set*. And §109(e) names the degeneration exactly: *"**`G = 1` is non-lacunarity itself**."*
+So the corpus does note the escape, in the right mechanism (unit syndrome vector ⟹ no deconvolution to do). **§244
+should credit §109(c)/(e) for it.** What §244 adds is the *name* (deconvolution) and the observation that this is
+**why** the solved cases were solvable — a reading, not a new fact.
+
+### S12.6 The lacunary-polynomial literature: **NOT CITED, AND NOT REJECTED**
+Swept `notes/` and root. **Filaseta: not found. Schinzel's lacunary chapter: not found** (the single "Schinzel" hit,
+`notes/c1_pi_newton_identity.md` :249, is BHV/Carmichael/Ward/Schinzel/Stewart on **primitive divisors of Lucas
+sequences** — a different theorem). **Zannier on lacunary factors / composite polynomials: not found.** Every
+"Zannier" hit is **Corvaja–Zannier** (unit equations, subgroup–curve intersections) or **Dvornicich–Zannier**, and the
+latter is recorded as *disabled* here: `notes/CHECK_MMP_SINGULARITIES_20260816.md` — *"`n ∣ p−1` forces `p` to split
+completely; **Dvornicich–Zannier's engine dies**"*. That is a rejection of a *different* Zannier result and **must
+not be read as a rejection of the lacunary literature**.
+> **Verdict for Lane A: there is no banked rejection to save it a round — the field is untouched.** The absence is
+> itself the finding, and it is consistent with S12.3: the general question was never pursued, so its literature was
+> never searched.
+
+### S12.7 Coverage
+§109, §137, §138, NS1003 §65, NS1002 §27 I read directly — positives. The literature negative is a name-grep over
+`notes/` and the root, reliable for names; the `sampled_not_swept` stretch (2026-07/08, `1.3–2.4%`) could hold the
+*idea* under another vocabulary, and I did not search it for the idea. **NS1002 was outside my indexed corpus until
+now** — a gap in this lane's own concordance, now recorded.
+
+---
+
 ## S3. Standing notes
 
 - **Do not cite** `K.coding.margin_17_5_bits` (REFUTED) or `K.lattice.tiv_is_an_ntru_object` (SUPERSEDED →
