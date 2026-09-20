@@ -1201,3 +1201,45 @@ smaller than "(Gen)" was: no measure-zero adversarial stratum survives 28.2.*
 throughout (28.2). *Reduced:* (Gen) to the horizon-trivial second-moment count (28.3), no longer threatened by acquired
 symmetry. *Still open:* that count; the correlated block `D` (§21.2); (K) (§14, §24.4). **The induction now closes iff the
 horizon-trivial census, `D`, and (K) do.** The working target is `δ^* = ½ − 1/64 − 2^{-20}`; **the prize is not proved.**
+
+---
+
+## 29. The coarser horizon closes `D` and (K): accepting G28 makes the safety side *easier*, and only one residue remains (2026-09-21; ungated; `[C]` on G28, `[T]`/`[P]` as marked)
+
+*The candidate refutation moved the horizon from `n' = 128` to `n' = 64` (§27.1). Everything the safety side must count now
+lives on the `64`-gon. Two of the three residues of §28.4 were `10.3` bits short / conditional at `n' = 128`; at `n' = 64`
+they fit with `> 50` bits to spare. This is the payoff of the move, and it is counter-intuitive: **a bigger `δ^*`-deficit
+buys a coarser census.***
+
+**29.1 The correlated block `D` closes** `[T]`/`[P]`. By §21.2, `D ≤ (N−M)·L` with `L ≤ \binom{n'}{k'}/(k'+1)` the horizon
+list size (packing: two list members share `≤ k'−1` labels).
+> `n' = 128`: `L ≤ 2^{118.1}`, needed `≤ 2^{107.9}` — **short by `10.3` bits**. `n' = 64`: `L ≤ 2^{55.6}`, needed `≤ 2^{107.9}` —
+> **`52.3` bits to spare**; `D ≤ 2^{74.6} ≪ B = 2^{126.857}`.
+
+The crude packing bound, which failed at the conjectured horizon, is comfortable at the true one: **`D` is a main-term-free
+error term once the reflection stratum has forced the octave down.** `⟨0⟩` for the list size; the `𝔽_r` version is 29.2.
+
+**29.2 (K) covers the conditions the safety side uses** `[T]`. The gate floor is `r^{4/n'}`:
+> `n' = 128`: `r^{4/128} = 2^{7.96}` (mass `< 256` transfers). `n' = 64`: `r^{4/64} = 2^{15.93}` (**mass `< 62{,}370` transfers**).
+
+Every vanishing condition the corrected safety side needs has mass far below `62{,}370`: the mirror-family concurrences are
+twelve-term, mass `≤ 144` (§253 item 3); the horizon-trivial obstructions are (GDL) at head degree `d ≤ 3` (the horizon rung
+is `a_σ ∈ \{2,3\}`), mass `≤ C_d² ≤ 20` (§13.3); the correlated block's members are codewords, mass `O(k')`. **All clear the
+`n' = 64` gate by more than `8` bits.** So (K) — "reduction adds no locus" — holds for the conditions in play, unconditionally
+at the coarser conductor, where at `n' = 128` it was conditional on the ungated descent (§253). *The switch-off threshold of
+§14/§253 works in our favour: coarser horizon, higher floor, everything transfers.*
+
+**29.3 The single residue** `[C]`. With `D` and (K) closed at `n' = 64`, and regimes (b), (c) counted (§27, given G28), the
+induction reduces to **one** statement, from §28.3:
+> **(HT).** *A line with trivial horizon stabiliser has `\#\mathrm{Bad} = O(1)·C_1`* — equivalently, its overfull horizon
+> certificates (head `d ≤ 3`, `≤ C_d²` unpaired points each) do not collide at a common `γ` beyond `O(1)` per label set.
+
+The first moment is `≈ 0` (§28.3) and §28.2 removed the adversarial symmetry, so (HT) is a plain second-moment /
+coincidence bound on the scroll (`W(T) = W(T')` forces a shared symmetry, which a trivial line lacks — §25, §28). *It is the
+honest last mile, and it carries no hidden max-over-lines danger.*
+
+**29.4 Ledger, current.** *Unconditional `[P]`:* Theorems U, L; the reflection descent (§28.1); horizon-trivial `⟹`
+reflection-free (§28.2); `D`'s horizon list bound (`⟨0⟩`). *Established given G28+G29 and keys `≈` values:* the target
+`a^* = 16385`; regimes (b), (c); (K) for the conditions in play; `D` over `𝔽_r`. *Open — exactly one item:* **(HT)**, the
+horizon-trivial second-moment count. **The induction closes iff (HT) does.** Working target `δ^* = ½ − 1/64 − 2^{-20}`;
+**the prize is not proved.**
