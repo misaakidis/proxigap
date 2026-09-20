@@ -773,3 +773,40 @@ across octaves is FRI's own recursion.*
 *Parametrically* (§17): `δ^* = (1−ρ) − 1/n' − 1/n` with `n'` the largest power of two whose census fits the budget,
 `n' ≈ \log_2(ε\lvert F\rvert)/H(ρ)`: **capacity minus about (entropy `÷` budget bits)**. Along the rounds `n_j = n/2^j` the
 horizon `n'` does not move (same field, same `ε`), so `δ^*_j = (1−ρ) − 1/n' − 1/n_j` decreases only through the fine step —
+
+---
+
+## 20. The FRI/AIR dictionary: a fold round *is* a line, and what `δ^*` buys (ungated; `[P]` elementary, protocol reading `[D]`)
+
+**20.1 The FRI polynomial.** FRI tests that `f : μ_n → F` has degree `< N`. One round writes `f(x) = f_e(x²) + x\,f_o(x²)` —
+the two quadratures of §9.1 — and the verifier's challenge `α` forms
+> **`f'(y) = f_e(y) + α\,f_o(y)` on `μ_{n/2}`: one line `u + γw` with `(u, w, γ) = (f_e, f_o, α)`** in the `2`-interleaved
+> code of §19.1.
+
+*So a fold round is the butterfly with a random mixing angle in place of `±1`, and its bad challenges are the bad
+parameters of a line.* For an error `e = f − P`: at a label `y = x²` the folded error vanishes iff
+`α = −x\,\frac{e(x)+e(−x)}{e(x)−e(−x)}`; **an unpaired error (`e(−x) = 0`) is cancelled exactly by `α = −x`**, a paired one
+by a value the adversary chooses. Batching several functions is the same statement for the line through them; mutual
+correlated agreement is precisely the soundness of these two steps, which is why `δ^*` is the protocol's parameter.
+
+**20.2 The AIR polynomial.** The trace columns are interpolated on a subgroup `H = μ_T` and extended to `μ_n`
+(`ρ = T/n`); the constraints become one quotient `q = ΣβjC_j(t(x), t(gx), …)/Z_H(x)` with **`Z_H = x^T − 1` — the locator of
+a clique** (§8.2: all rungs at once); DEEP divides by `x − z` and `x − gz` at an out-of-domain point: **two nodes whose
+ratio `g` is a root of unity** — in the language of §14/§16, a multiplicatively dependent node pair. `[D]` The words
+that are worst for `δ^*` (§18: `c(X)U(X^M)`, agreeing with codewords on whole cosets) are exactly what a cheating trace
+that fails a *periodic* constraint produces.
+
+**20.3 What `δ^*` buys.** With `ℓ` queries FRI's query error is `(1−δ)^ℓ`, so for `2^{-128}` at `ρ = ½`:
+
+| proximity parameter | `δ` | queries |
+|---|---|---|
+| unique decoding `(1−ρ)/2` | `0.2500` | `309` |
+| Johnson `1−\sqrtρ` | `0.2929` | `256` |
+| **conjectured `δ^*`** | **`0.4922`** | **`131`** |
+| capacity `1−ρ` | `0.5000` | `128` |
+
+`δ^* = (1−ρ) − 1/n' − 1/n` (§17) says **FRI is sound almost up to capacity, short by one step of the polygon on which the
+security bits run out**: `n' ≈ \log_2(ε\lvert F\rvert)/H(ρ)` — the late rounds, on a domain of about `128` points, where the
+`2^{123}` choices of whole cosets meet a budget of `2^{126.9}`. The proved half (§18) is the *attack*: at any `δ` above
+`(1−ρ) − 1/n'` a word of the form `c(X)U(X^{4096})` has more than `ε\lvert F\rvert` bad challenges. The unproved half is
+the soundness claim itself. **The prize is not proved.**
