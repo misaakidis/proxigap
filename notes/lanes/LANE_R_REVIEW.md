@@ -384,3 +384,214 @@ lines; §227's is item 3, which is where findings 1, 2 and 5 sit. No escaped con
 
 `VERDICT: do not commit` — findings 1–4 are all inside the two `[P]` items. Item 1 (`[X]`, the two
 demotions) is sound and could be committed on its own today. **The prize is not proved.**
+
+---
+
+## R6. Review of the §228 and §229 drafts (Lane A: Step B parametrically; hubs, direction, layer-2 safety)
+
+*2026-09-20. Read together, as asked, because §229.3 retracts a figure §228 carries in two places.
+Verified against O026 §162(b)(d), §164, §165, §167, §169–§170 and Lane A's A11/A13 rows.*
+
+### §229
+
+**1. `NOTE` — item 1(a) is a proof, with three wording repairs.** `B_{c⊔\{x\}} = A_c − xB_c` is O026
+§162(b) verbatim ("any field, no polygon needed") ✓. Degrees: for `\lvert F\rvert = 2j+1` the deleted set
+`c` has `2j` points, `C_c` is monic of degree `2j`, so `A_c` is **monic of degree `j`** and
+`\deg B_c ≤ j−1`; hence `B_F = A_c − xB_c` is monic of degree `j` ✓ and `q \mid B_F` forces
+`j ≥ \deg q` ✓, i.e. `\lvert F\rvert ≥ 2\,\mathrm{codim}K + 1` ✓. *(i)* The draft never says
+`\lvert F\rvert = 2j+1`, so "monic of degree `j`" arrives unexplained. *(ii)* `j` collides with §228's
+layer index — they do coincide for a hub, but say so. *(iii)* The count needs `B_F ≢ 0`; `B_F ≡ 0` iff
+`C_F` is even, i.e. `F = −F`, in which case `q \mid B_F` holds vacuously. Exclude it (O026 §162(b)'s
+closing clause is the same phenomenon).
+
+**2. `FIX` — item 1(b)'s identity is right; the parity is not addressed.** From
+`C_{F⊔F'} = C_FC_{F'}` and `C = A(X^2) + XB(X^2)`: even part `A_{F⊔F'} = A_FA_{F'} + YB_FB_{F'}`, odd
+part **`B_{F⊔F'} = A_FB_{F'} + B_FA_{F'}`** ✓ — exactly as claimed, and the divisibility closure
+follows ✓. But two *odd* hubs union to an **even** set, where `B` is no longer monic (`\deg ≤ h−1` for
+`\lvert F\rvert = 2h`) and can vanish. So (b) is closure of the *condition* `q \mid B_\bullet`, not
+closure of the class of odd hubs that (a) measures. One sentence fixes it; as it stands (a) and (b) are
+about different parities and the reader will not notice. *(For even `\lvert F\rvert`, the same count
+gives `\lvert F\rvert ≥ 2\deg q + 2`, so minimality is still attained at odd — worth stating.)*
+
+**3. `FIX` — item 1(c) is a proof, with an instantiation inside it.** `q \mid (Y+τ)\tilde W_S` and
+`Y+τ` has one root, so at least `\deg q − 1 ≥ 1` roots of `q` are roots of `\tilde W_S`, i.e. labels of
+`S` ✓ (true for repeated roots too). The collapse "a root of `q` in `S` ⟹ rank one, one certificate" is
+**banked — O026 §162(d)**, "`\mathrm{ev}_{y'}` with `y' ∈ S` makes the rows proportional; §146(a)'s
+mechanism, one certificate" — cite it. But "**since `\deg q = 2 > 1`**" is the instantiation
+(`\mathrm{codim}K = 2`) written inside a statement the header calls parametric: write `\deg q ≥ 2`.
+With these three repairs (a)(b)(c) do carry the `Θ(1)` classification and the Tier 1 flag is answered.
+
+**4. `BLOCKING` — item 4's provenance claim is false.** *"the non-polygon `τ`-fibre ('`≤40/≤20`') and
+the `I`-fibre ('exactly `4`'), both measured at `n' ≤ 32`."* **O026 §165 computes both exhaustively at
+conductor `256`** — "exact fibres at conductor 256 (all `170{,}688{,}000` pair-free `4`-twists): the
+record-ratio invariant `τ = e_3/e_1` has fibres `8064` exactly at the `256` polygon points and at most
+`40` sets (`20` classes) elsewhere, and the `β = 0` invariant `I` has every fibre of size `4`". That is
+the prize conductor, not `n' ≤ 32`. The item's point (they are `n'^0` *by assumption*, i.e. not
+re-derived parametrically) survives and is worth making — but not with a false measurement record, and
+especially not in the same draft as §228.3's lecture about constants measured at small conductors.
+
+**5. `BLOCKING` — "`2.98 = 2/(ρσ)`" does not compute.** At the prize, `ρσ = (65·63)/128^2 =
+4095/16384 = 0.249939`, so `2/(ρσ) = 8.0020` and `\log_2\!\big(2/(ρσ)\big) = 3.0004`. Neither is `2.98`.
+The nearest candidate I can construct is the distance from the proved multiplier to the true fibre,
+`\log_2(f_π^{-1}) − \log_2\big((2/(n'−m+1))^{-1}\big) = 8.023 − 5.087 = 2.94`. Say which quantity `2.98`
+is and recompute it.
+
+**6. `BLOCKING` — two of the four figures are undischarged.** `2/(n'−m+1) = 2/68 = 2^{-5.0875}` ✓
+verified exactly (`m = 61`). `0.45 = 5.54 − 5.09` ✓ and `7.40 − 5.087 = 2.313` (the draft prints
+`2.32`). **But `2^{-5.54}` (mean) and `2^{-7.40}` (maximum) are nowhere derived** — not in the draft, not
+by a citation. They are the load-bearing inputs: "`0.45` bits to closing layer-2 safety", the headline of
+the section, is *entirely* a statement about `2^{-5.54}`. Show the derivation or the anchor.
+
+**7. `BLOCKING` — the conditional's quantifier.** The arithmetic is right: one root instead of two gives
+`1/(n'−m+1) = 2^{-6.087}`, and `6.087 − 5.54 = 0.547 ≈ 0.55` bits of slack ✓. "Average" is the correct
+quantifier **if and only if** the safety requirement is the one on the *mean* multiplier, because only a
+sum over `S''` tolerates an average hypothesis. As written — *"needs `2^{-5.54}` on the mean multiplier
+(`2^{-7.40}` at the maximum)"* — the parenthetical reads as a **second necessary condition**, and against
+that an average hypothesis closes nothing (the maximum gap stays `2.31 − 1 = 1.31` bits). Say explicitly
+whether `2^{-7.40}` is an alternative *sufficient* route or a second requirement. Until then "layer-2
+safety closes" is an overclaim.
+
+**8. `NOTE` — item 5 is confirmed, and its better half is exact.** The captured-fraction factor is
+exactly `\frac{68}{60}·\frac{63}{66} = 1.081818` — `\binom{127}{60}/\binom{127}{59} = 68/60` for
+`\lvert S\rvert = 61` against `60`, and `\binom{128}{62}/\binom{128}{63} = 63/66` for the unit change —
+i.e. **`+8.18\%`** ✓, and `1.081818 × 0.94120 = 1.01820 = 0.9527/0.93571` ✓. The `−5.88\%` half is a
+*measured* ratio (`289.7/307.8`), not derived, though it is consistent with one more label to avoid
+(`18·17 = 306` against `17.5·16.5 = 289`). **Print `(68/60)(63/66)`** rather than the two percentages;
+that half can then be `[P]`, and §225.10's caveat gets an in-place marker rather than a standing doubt.
+
+**9. `FIX` — item 3's instantiation is asserted, not shown.** *"(instantiation: reproduces the layer
+ratio `0.9527` exactly)"* is the **only** evidence that `f_π = (r−2)/n'^2` is right rather than §228's
+`1/n'`, and it retracts a number that is already committed. Show the arithmetic.
+
+### §228
+
+**10. `NOTE` — item 1 verified exactly.** `w_j = \binom{n'−2j}{r−j}/\binom{n'}{r} =
+(r)_j(n'−r)_j/(n')_{2j}` ✓ (falling factorials, one line). At the prize (`n' = 128`, `k' = 62`,
+`r = 65`, `C_0 = \binom{128}{65} = \binom{128}{63}` ✓): `w_2 = (65·64·63·62)/(128·127·126·125) =
+0.063465`, which **reproduces O026 §162(b)'s `0.0634`** and Lane A's `5w_2 = 0.3173`, `w_3 = 0.0310` ✓.
+`ρσ = 0.24994 ≈ ¼` ✓. *Query:* why is item 1 tagged `⟨0⟩`? The identity is a binomial count and
+Theorem E's equality case is `⟨any⟩` (§206.3). Justify or re-tag.
+
+**11. `BLOCKING` — item 6's `m` is undefined and collides.** `w(p,e) = \binom{n'−p}{m−e}/\binom{n'}{m}
+≈ ρ^eσ^{p−e}` requires `ρ = m/n'`; §228.1 sets `ρ = r/n'`; and §229 uses `m` for the **pair-part size**
+(`m = 61`, against `r = 65`). `m` is never defined in §228. Either `m = r` — in which case say so, and
+§229's `m` needs a different letter — or item 6 is not "the case `p = 2e`" of item 1 and the claim "the
+two gradings are one" does not follow. *(The grading itself is fine: `j_I = p−e−1 = 2j−j−1 = j_A − 1` ✓,
+and `j_A = 0 ↦ j_I = −1` ✓.)*
+
+**12. `BLOCKING` — item 5's equality clause is killed by §229.3, and the drafts contradict.**
+§229's correction is arithmetically right: the mechanism needs the product condition **and** `y_3 ∈ S`,
+so `f_π = \frac1{n'}·\frac{r−2}{n'} = \frac{r−2}{n'^2}` ✓ (`\Pr[y_3 ∈ S] = (r−2)/n'` for a random
+`(r−2)`-subset). Consequences for §228: item 2's fibre `1/n'` is wrong, and item 5's *"with equality for
+the `π`-pencil" is **false*** — the `π`-pencil sits a factor `(r−2)/n'` below the bound. **I7.2 itself
+survives and is correct**: with `\gcd(s,N) = 1` the translation `S ↦ S+t` shifts `ΣS` by `st`, every
+orbit is free (`st = 0 ⟹ t = 0`), so the fibres are exactly `\binom Ns/N` ✓; and at rate `½` on a
+`2`-power polygon `r` is odd, so `\gcd(r−2,n') = 1` ✓ (`63` against `128`).
+
+**13. `NOTE` — items 3 and 5's other figures verified.** Crossover: hub `≈ (2h+\tfrac32)4^{-h}` peaks at
+`h = 2` with `0.34375`, `π ≈ n'/128` at rate `½`, so `n'_× ≈ 44` ✓. Catastrophe: `w_2·n'(n'−2)/2 =
+0.063465 × 8064 = 511.8 ≈ 512\,C_0` ✓ and `512/6.54 = 78.3 ≈ 78×` ✓. *Caveat on item 3's lecture:* O026
+§165's fibres are at conductor `256`, so "verifications were run at `n' = 16, 32, 64`" is too broad —
+it is the **extremality** claim that was checked at `32`. Narrow it (and see finding 4).
+
+### Ordering, and verdicts
+
+**Ordering.** Neither draft is committed, so there is no reason to commit a number the next section
+retracts. **Fold §229.3's `f_π = (r−2)/n'^2` into §228.2 and §228.5 now**, drop item 5's equality clause
+(keeping I7.2, which is untouched), and let §229.3 record the correction as history rather than as a live
+`[X]` against a section committed minutes earlier. If the orchestrator prefers the chronological record,
+the alternative is an inline forward `[X]` in §228.2 *and* §228.5 — but not the current state, where
+§228.5 asserts a proved equality that §229 disproves.
+
+`VERDICT (§228): do not commit` as is — finding 12 (the equality clause) and finding 11 (`m`) are both
+inside `[P]` items. With §229.3 folded in and `m` fixed, items 1, 3, 4, 6 are sound and well checked.
+
+`VERDICT (§229): do not commit` — findings 4, 5, 6, 7 are inside `[P]`/`[D]` items, and 6 is the
+section's headline. Item 1 (the hub classification) is a genuine theorem and, with the three wording
+repairs of findings 1–3, could be committed on its own today; item 5 is confirmed.
+
+**The prize is not proved.**
+
+---
+
+## R7. §227 second pass, the scout's corrections adjudicated, and a reviewer error conceded
+
+**0. `[X]` My own B1 was wrong — conceded, with the cause.** The prize field is **`r ≈ 2^{255}`**
+(O026's own text; and `ε^*\lvert𝔽\rvert = 2^{126.857}` with `ε^* = 2^{-128}` gives `\log_2 r = 254.86`).
+So `\log_2 r/64 = 3.982` and `r^{1/64} = 15.80` ✓, while `r^{1/32} = 249.7` — the next gate up, as the
+lane says. **My error:** I back-solved `r` from the claim under review (assuming `15.80 = r^{1/32}`)
+instead of anchoring it in the corpus, and I took `n' = 64` from the first draft's own prose. That is
+exactly the failure mode this lane exists to catch. *Rule added to R0: anchor every constant in the
+corpus before using it to check a draft; never infer it from the draft.* **A contributing cause worth
+fixing in the note:** `r` is the *field size* in §227 and `n'−k'−1 = 65` in §228/§229; `q` is the field
+size in §227 and the *ideal generator* in §229.1. Two collisions in three consecutive sections.
+
+**1. `NOTE` — B2 verified, with one elided step.** `t = 8` and `p_a = 4` force `T = −T` ✓; `S^2` is
+`4` distinct points (`S` pair-free) ✓; `α_1 = 2e_1(S^2)`. **The elided step:** `2` is a **unit at `𝔓`**
+(`r` odd), so it divides out and `μ ≤ 4`. Without it `‖c‖_2^2 = 4·2^2 = 16 > 15.80` and the case fails.
+Add the clause.
+
+**2. `FIX` — item 3 does not use item 2's bound.** At `a = 1` it uses the **exact** `‖c‖_2^2 =
+p_a·4 + (t−2p_a) = t + 2p_a` (`14` at `p_a = 3`, `16` at `4`), not `w_at = 2t = 16`, which would fail at
+`p_a = 3` too. State the gate as `μ(α_a) < q^{2/n'}` with `μ ≤ w_at` as a corollary; otherwise item 3
+does not follow from item 2 as written.
+
+**3. `BLOCKING` — the `⟨0⟩` tag contradicts item 3.** Item 2 is tagged `⟨0⟩`; item 3 says `(4,2)` closes
+"**with no `⟨0⟩` input at all**" while resting entirely on item 2. One must give. My reading: a field tag
+records *where the statement holds*, not which tools the proof uses. The conclusion is about a base over
+`𝔽_q` (the lift being licensed by `D(𝔓) = 1`), so item 2 is **`⟨r⟩`, proved by an archimedean estimate
+on the lift** — otherwise every lift-and-estimate theorem in the programme becomes `⟨0⟩` and the tag
+stops meaning anything. Revert to `⟨r⟩` with the proof route named.
+
+**4. `FIX` — the `63×` is not checkable.** Name the two quantities compared. It decides where the `⟨r⟩`
+side can help, so it cannot be a bare figure.
+
+**5. Tension 1, adjudicated — (b) must be narrowed, *and* Lane A does have completeness, from
+elsewhere.** O026 §167's Fence is explicit: "the completeness of hubs as the structural solutions is the
+(α)/`ℂ`-classification". **Closure under `⊔` is not exhaustion**, so item 1(b)'s "Completeness is
+proved" is not supported by the identity it cites. **But the draft proves completeness in its own
+preamble:** the criterion `∃x ∈ ℙ^1 : q \mid (A_c − xB_c)` together with (a)'s identity says every forced
+twist `c` extends to `F = c ⊔ \{x\}` with `q \mid B_F` — an odd hub. So: narrow (b) to *"closure under
+disjoint union is the identity `B_{F⊔F'} = A_FB_{F'} + B_FA_{F'}`"*, and move the completeness claim up
+to the criterion, where it *is* proved, noting the one exception `x = ∞` (`q \mid B_c` itself, `F = c`
+even). Then item 1's headline survives, sourced correctly.
+
+**6. Tension 2, confirmed — the caveat must be attached.** O026 §170's own text: "over `ℂ` this forces
+the dihedral form by the parity principle on the cross-ratio identity — **stated, not proved here**; over
+`𝔽_r` maps with `≥ 4` incidences outside the dihedral group are the accidents", and its Fence: "(a), (b)
+proved **except the `ℂ`-rigidity of four polygon incidences, which is stated as a lemma to prove**". So
+(Step B-2) inherits a `[C]` step **and** an accident term, and §229.3's "`0.45` bits to closing layer-2
+safety" must read *conditional on §170's `ℂ`-rigidity lemma and modulo the `≥ 4`-incidence accidents*.
+§229.4 already carries the accident term — and its `8n'^6 = 2^{45}` matches §170's `2^{45}` exactly ✓ —
+but not the `ℂ` gap.
+
+**7. Scout's three corrections to §228: accept all.** (i) demotes item 1's headline — it is A5.1 divided
+by `C_0`, with `5\binom{124}{60}` and `7\binom{122}{59}+\binom{121}{58}` as the `h = 2,3` instances of
+the draft's own formula; new is only the grading by `j` and the `(ρσ)^j` asymptotic. Say that, and keep
+the §145(b) warning. (ii) "A5.1, restated in I7.1" ✓; `j_I = j_A − 1` stands (I verified it). (iii) I7.2
+is banked at prime modulus (NS1003 §51(f)); the `\gcd(s,N) = 1` composite form is new — and my check of
+its proof stands (all translation orbits are free because `s` is invertible).
+
+**8. §225.10, proposed in-place marker.** The scope error is **§164's**, not §167's:
+> *"Marker (from §229/§230): O026 §167(b) is scoped — 'So **among ideal pencils** the five-set pencil is
+> extremal' — and is correct as written. The unscoped comparison is O026 §164's summary line, which sets
+> the five-set pencil's **full census** against the `π`-pencil's **layer-2 alone**. The correction above
+> stands; the corpus statement it appears to contradict does not. The `2\%` gap recorded here is
+> reconciled in §229.5: `(68/60)(63/66) = 1.0818` (bookkeeping `\lvert S\rvert = 61` against `60`, unit
+> `\binom{n'}{k'+1}` against `\binom{n'}{k'}`) against the multiplier ratio `289.7/307.8 = 0.9412`.
+> Quote `0.953`."*
+
+### Verdicts
+
+`VERDICT (§227 v2): commit with the FIXes` — findings 1–4 (the unit-at-`𝔓` clause, the `μ` vs `w_at`
+statement, the `⟨r⟩` tag, the `63×`). Finding 3 is the one that must change: as it stands items 2 and 3
+contradict each other on the tag.
+
+`VERDICT (§228): do not commit` — R6 findings 11 and 12 stand, plus the scout's A5.1 attribution, which
+demotes item 1's novelty claim.
+
+`VERDICT (§229): do not commit` — R6 findings 4, 5, 6, 7 stand; item 1(b) must be narrowed and the
+completeness claim re-sourced to the criterion (finding 5 above); §229.3 must carry §170's `ℂ` caveat
+(finding 6). Item 1 with those repairs, and item 5, are sound.
+
+**The prize is not proved.**

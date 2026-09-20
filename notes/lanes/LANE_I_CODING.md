@@ -300,8 +300,13 @@ column weight, ours is the twisted point weight, and by I3.6(b) the passage betw
 4. **The information-theoretic law** (§213.5): make the constants explicit for general rate `ρ` and general `(n, ε|F|)`;
    say for which parameter ranges the staircase puts `a^*` at `M+1` and for which at `2M`.
 5. Keep I1 current as the other lanes report; every new theorem of the programme should get its row.
-6. **Carry the GGR09 frame** (I3.7(e)): radius free, size residual, residual `=` a low-rank count — with the column-weight /
-   point-weight difference flagged at every use (I3.6(b)).
+6. **Carry the GGR09 frame** (I3.7(e); **adopted, I7**): radius free, size residual, residual `=` a low-rank count — with
+   flags **(F1)** column vs twisted weight and **(F2)** binary linear vs RS written out at every use. **It does not reach
+   (Step B-2)** (I7.3); do not spend rounds trying to make it.
+6b. **(Step B-2), this lane's share.** I7.2 settles the equality case exactly. What is left is the `\mathrm{PGL}_2`
+   incidence statement (O026 §169–§170; Lane A's A12.6.1). The coding-side reading to try next: *the zero-fibre density of a
+   non-collapsing linear functional on the locators of the `s`-subsets of `μ_{n'}`* — a **second generalized Hamming weight
+   of the locator code** (O026 §151(c)), which is where the frame deposits it and where it stops.
 7. Keep every statement **parametric** (I0′); numbers only in **I9**.
 
 ## I6. Literature quoted from memory — to be verified before any citation
@@ -346,7 +351,7 @@ statement this lane uses is re-derived symbolically above. Primaries were not ob
 codes**, ours is RS over a large field. Everything taken from them is `[S]` / `[P as cited]` and never load-bearing.
 Input from Lane A: A12 (layer weights `w_j`, the two mechanisms, (Step B-2)). Header contract applies to each item.*
 
-**I7.1 The two gradings are one grading `[P]` `⟨any⟩.**
+**I7.1 The two gradings are one grading `[P]` `⟨any⟩`.**
 *fold: → A12.1's layer weights `w_j` and §217.IV's completion count `\binom{n'−p}{m−e}` — the same object, A's being the
 diagonal `p = 2e`; place: not found, swept NS1003 §32/§47/§48/§49.*
 A's layer `j` at rung `M_h+1` is a pair part of `r−j` antipodal pairs plus a pair-free twist of `2j` points on `2j` labels:

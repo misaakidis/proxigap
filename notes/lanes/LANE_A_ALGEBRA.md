@@ -22,6 +22,8 @@ nothing was computed or enumerated; toy hand checks are written out in the text.
 | core criterion | `[P]` trivial form: `T` is a core iff every point of `T` is a genuine error (`f_γ(x) ≠ P(x)`), A8.4; matrix form missing |
 | insight / directions (opinion only) | A9 `[D]`/`[C]`: (Rank₂) `⟺` one scalar `e_1(T) = 0`, expected `2`-adic; **core `= \mathrm{supp}` of the error, which padding does not touch** — make `μ` primary; unit `C_0 = \binom{n'}{r}`; **flag resolved in A11: yes — O026 §162(e) charges the base layer one unit to *every* pencil, so the `π`-pencil is `≈ 1.95\,C_0 ≈ 3.97\,C_1`** |
 | open sub-cases created this round | hole-blind certificates (`z_0 ∈ T`); general reduced carrier `c_1`; kind (B) bases (A4.6) |
+| **the one lemma (round 4)** | **A14 — (Match)** `[P]` `⟨0⟩`: a vanishing sum `Σ_kε_kζ^{⟨A_k,b⟩} = 0` of `2`-power roots of unity is a fixed-point-free involution `π` of the `K` monomials with `⟨A_k−A_{π(k)},b⟩ ≡ \tfrac n2[ε_k=ε_{π(k)}]`; solutions `= ⋃_π` cosets of `\ker L_π`; **dichotomy `ρ_π ≥ N` ⟹ sporadic, `≤ (2D\sqrt N)^N`, `m`-free**; stabilisation above `m_0 = ρ\log_2(2D\sqrt ρ)`. **Closes (Inv), two hubs and hub multiplicity in bounded-list form; (Rank₂-flat) is *not* an instance — `ρ−N = −5`** |
+| **Step B, round 3** | **A13**: hub classification **re-derived conductor-free** — the criterion `∃x: q \mid (A_c − xB_c)` is `[P]`, `\lvert F\rvert ≥ 2\,\mathrm{codim}K+1` is a degree count, and an ideal pencil **cannot** reach the `Θ(n'^2)` fibre (its linear-type pair parts all collapse): the hub mechanism is `Θ(1)` by proof, so **Lane G's `e^* = 2` count is safe**. (Step B-2) corrected to `f_π = (r−2)/n'^2 ≈ ρ/n'`; gap to §169 `0.45` bits (safety, mean), `2.98` bits (sharpness) `= 2/(ρσ)`; obstruction = §170's **(C)**, `8n'^6` points of `ℙ^2(F_r)` — an accident count. **Direction lemma** for Lane G. **Pairing lemma** (Lam–Leung at `2`) unifies (Rank₂-flat), two hubs and hub multiplicity |
 | **Step B, parametric (round 2)** | **A12**: layer weights `w_j = (r)_j(n'−r)_j/(n')_{2j} ≈ (ρσ)^j`; hub mechanism `≈ (2h+\tfrac32)4^{−h} = Θ(1)`; constant-term mechanism `≈ n'ρ^3σ^2/4 = Θ(n')`; crossover `n'_\times = 44.6` (O026's checks at `n' ≤ 64` are below it); **exclusivity theorem** `[P]` `⟨any⟩` (an ideal pencil carries no coefficient-support-`≤2` functional); Step B reduced to **(Step B-2)**, the maximal zero-fibre `1/n'` of a non-collapsing functional |
 
 ---
@@ -604,10 +606,16 @@ one free linear condition on `γ`, on every line, every field, every carrier), s
 independently of `\lvert F\rvert` (as against accidents, of density `\lvert F\rvert^{-1}`). By O026 §162(c)/§166 the
 multiplier at layer `2` is the fibre of the annihilator `q_S ∈ ℙ^2`, of which there are two types:
 
-| type | when | fibre (multiplier) | mechanism that forces it | census `/C_0` |
-|---|---|---|---|---|
-| **linear** `e_3 = τe_1` | `S` pierced at layer 1, rank 2 | `\binom{n'}{2} − \tfrac{n'}2 = \tfrac{n'(n'−2)}2` for `τ` a polygon point; `O(1)` otherwise | **constant-term (`π`-)pencil**: `φ_1 = [Y^0] + α[Y^{D}]`, `φ_2` two-point | **`≈ \tfrac{n'ρ^3σ^2}{4}`** |
-| **quadratic** | `K = q·F[Y]_{≤r−2}` an ideal | `≤ 2h+1` (the sub-twists of a hub `F`, `\lvert F\rvert = 2h+1`) | **ideal / hub pencil**, `q = B_F` | **`(2h+1)w_h + v_{h+1} ≈ \tfrac{2h + 3/2}{4^h}`** |
+*(Retrofitted per the programme rule: every census constant carries its **power of `n'`**, its **conductor of verification**, and a crossover estimate.)*
+
+| type | when | fibre (multiplier) | mechanism | census `/C_0` | power of `n'` | conductor verified | crossover |
+|---|---|---|---|---|---|---|---|
+| **base** | always | `1` | free (one condition on `γ`) | `1` | `n'^0` | none needed, `[P]` | — |
+| **linear** `e_3 = τe_1` | `S` pierced at layer 1, rank 2 | `\tfrac{n'(n'−2)}2` for `τ` polygon; `O(1)` else | **constant-term (`π`-)pencil** | **`≈ \tfrac{n'ρ^3σ^2}{4}`** | **`n'^{+1}`** | `[T]` at `n' = 16` only (O026 §164(a)) | — |
+| **quadratic** | `K = qF[Y]_{≤r−2}` ideal | `2h+1` per hub | **hub pencil**, `q = B_F` | **`(2h+1)w_h + v_{h+1} ≈ \tfrac{2h+3/2}{4^h}`** | **`n'^0`** — `[P]` in A13.1(c), *not* from conductor data | criterion `[P]`; the *enumeration* `[T]` at `n' ≤ 32` | vs `π`: `n'_× = 44.6` |
+| non-polygon `τ`-fibre "`≤ 40`/`≤ 20`" | quadratic-type `S` | `≤ 20` classes | accident | `≤ 20\,w_2·f` | **assumed `n'^0`** | `[T]` at `n' = 16, 32` only | **unresolved — A13.5(1)** |
+| `I`-fibre "exactly `4`" | bookkeeping of classes | — | — | factor `2` in the multiplier | **assumed `n'^0`** | `[T]` at `n' ≤ 32` | flag, A13.5(3) |
+| hub multiplicity "`≤ 5` on a quadratic line" | — | `5·\#\{\text{hubs sharing }q\}` | — | `×\#\text{hubs}` | `n'^0` iff one hub | `[T]` at `n' ≤ 16` | **= the two-hub question, A13.4** |
 
  *(a) The constant-term census, derived.* `φ_1 = [Y^0] + α[Y^{D}]` with `D = \deg(W̃_S·A_c)` at layer `1`: since `W̃_S` is
  monic, `φ_1((Y+κ)W̃_S) = κπ_S + α` — **the top-coefficient trick turns the capture into a *product* condition
@@ -679,6 +687,216 @@ explicit quadratic `Q_{S''}` rarely has two polygon roots — a `μ_{2n'}`-incid
 `≥ 3`: `w_3 ≈ 4^{−3}`, so a layer-3 mechanism needs multiplier `≳ 60` to matter; by O026 §168 a degenerate small pencil
 at layer `j` costs `j−1` conditions, which a `2`-dimensional pencil can pay only once — a third exclusivity statement to
 make precise.
+
+**The prize is not proved.**
+
+## A13. The hub classification re-derived parametrically; (Step B-2) quantified; the direction lemma for Lane G; the crossover sweep
+
+*Round 3. Header contract on each new result: tags, then `fold: → X; place: → Y` or `not found, swept …`.
+`[C]`-corrections to A12 are marked. Notation of A12.*
+
+**A13.1 The hub classification, from scratch and conductor-free `[P]` `⟨any⟩`.**
+*fold: → O026 §167 (the `μ`-curve criterion `Π_{x∈c}μ(x) ∈ Γ`) and §162(b) (the five-set identity); place: not found, swept NS1003 §32/§47/§48 — this is a degree count, it has no archimedean face.*
+
+ **(0) The exact criterion, re-derived.** `K = qF[Y]_{≤r−2}` with `q` monic of degree `2 = \mathrm{codim}\,K`, separable, roots
+ `z ≠ z'` (neither a label). Then `P = ⟨\mathrm{ev}_z, \mathrm{ev}_{z'}⟩`, and a twist `c` at layer `j` is pierced for a pair part `S` iff
+ `\det\begin{pmatrix}W̃_S(z)A_c(z) & W̃_S(z')A_c(z')\\ W̃_S(z)B_c(z) & W̃_S(z')B_c(z')\end{pmatrix} = W̃_S(z)W̃_S(z')\big[A_c(z)B_c(z') − A_c(z')B_c(z)\big] = 0.`
+ For `S` coprime to `q` the prefactor is non-zero, so the condition **does not depend on `S`**:
+ > **`c` is forced `⟺` `A_c(z)B_c(z') = A_c(z')B_c(z)` `⟺` `∃x ∈ ℙ^1(\bar F) : q \mid (A_c − xB_c)`.**
+ This is a *proof of the criterion*, field-free and conductor-free (it is O026 §167's `μ`-curve statement in linear algebra).
+
+ **(a) "The minimal hub has `2\,\mathrm{codim}K + 1` points" is a PROOF, not an observation `[P]`.** With `C_{c⊔\{x\}} = (X−x)C_c`
+ one gets `A_{c⊔\{x\}} = YB_c − xA_c` and **`B_{c⊔\{x\}} = A_c − xB_c`** (O026 §162(b), checked symbolically over `ℚ(x_1..x_5)`).
+ `A_c` is monic of degree `j` and `\deg B_c ≤ j−1`, so `B_{c⊔\{x\}}` is monic of degree `j`. The criterion is
+ `q \mid B_{c⊔\{x\}}`, so **`j ≥ \deg q = \mathrm{codim}\,K`, i.e. `\lvert F\rvert = 2j+1 ≥ 2\,\mathrm{codim}K + 1`.** One degree count;
+ no polygon, no field, no conductor. *(The `x` need not be a polygon point: then `F` is a hub only formally, and the
+ twist is forced all the same.)*
+
+ **(b) Completeness: the criterion is proved; only the ENUMERATION is conductor-bound `[P]`/`[T]`.** By (0) the forced
+ twists are *exactly* the solutions of one equation, so the classification is complete by proof. Closure under disjoint
+ union is also a proof: `B_{F⊔F'} = A_FB_{F'} + B_FA_{F'}`, so `q \mid B_F` and `q \mid B_{F'}` give `q \mid B_{F⊔F'}`.
+ **What is `[T]` at `n' ≤ 32` is only the *count of polygon solutions*** ("five and no more", "`10` forced `4`-twists and
+ `44` forced `6`-twists at conductor 32"). So the classification is safe; the *multiplicity* is not (A13.4).
+
+ **(c) No hidden power of `n'` in the ideal mechanism — and a conductor-free proof that it is `Θ(1)` `[P]`.** Two parts.
+ - *The catastrophic linear type cannot occur on an ideal pencil.* Linear type at `S` means `(Y+τ)W̃_S ∈ K`, i.e.
+ `q \mid (Y+τ)W̃_S`. As `\deg q = 2 > 1`, this forces a root of `q` to be a root of `W̃_S`, i.e. **a root of `q` is a label
+ of `S`** — and then `\mathrm{ev}` at it collapses (`W̃_S = 0` there), the rows are proportional, rank `1`, **one**
+ certificate, not the fibre `n'(n'−2)/2`. So *every rank-`2` pair part of an ideal pencil is of genuinely quadratic
+ type*: **the `Θ(n'^2)` fibre is structurally unavailable to an ideal pencil.** `[P]` `⟨any⟩`, no conductor.
+ - *The remaining count.* `N_j(\text{ideal}) = (2j+1)·\#\{\text{hubs sharing } q\} + \#\{\text{accidental solutions of (0)}\}`; the
+ accidents are one field condition on a pair-free `2j`-subset of `μ_{2n'}`, so `≈ (2n')^{2j}/((2j)!\,\lvert F\rvert)`
+ — `2^{32−256}` at the prize (O026 §162(d)(α)'s `2^{−104}` by another route). **The only structural unknown is the hub
+ multiplicity**, and that is the two-hub question (A13.4), a torsion count with no `n'`-power heuristic.
+ So `(2h+3/2)4^{−h}` stands, independently of the source it was first read from: `w_h` is a binomial identity (A12.1) and
+ `2h+1` is `\lvert F\rvert`. **Verdict for Lane G: the `e^* = 2` hub count is safe.**
+
+**A13.2 (Step B-2), corrected and quantified `[P]` (the arithmetic) / `[C]` (the statement).**
+*fold: → O026 §169 (shift recursion) and §170 (Möbius rigidity); place: not found, swept NS1003 §32/§47/§48.*
+ **`[X]` on A12.5's constant.** The `π`-pencil's captured fraction is not `1/n'`: the mechanism needs `y_3 ∈ S` *and*
+ `π_S = π_0`, two conditions, so with `m := r−2` the layer-2 pair-part size,
+ > **`f_π = \dfrac{m}{n'^2} = \dfrac{r−2}{n'^2} ≈ \dfrac{ρ}{n'}`** (`= 61/16384 = 2^{−8.07}` at the prize; and
+ > `f_π·\tfrac{(r)_2}{(n'−r+1)(n'−r+2)}·\bar m = 0.9527` ✓ reproduces A11.3 exactly).
+
+ With `β := B/C_0 − 1 − (\text{layer} ≥ 3) = 5.51` and `\bar m = 289.7`, `m_{\max} = 1056`:
+
+ | quantity | value | parametric form |
+ |---|---|---|
+ | needed for safety (mean multiplier) | `f ≤ 2^{−5.54}` | `f ≤ 4β/(ρ^2σ^2n'^2)` |
+ | needed for safety (max multiplier) | `f ≤ 2^{−7.40}` | — |
+ | **achieved by the `π`-pencil** | `f_π = 2^{−8.07}` | `ρ/n'` |
+ | **given by O026 §169 unconditionally** | `f ≤ 2/(n'−m+1) = 2/68 = 2^{−5.09}` | `≈ 2/(σn')` |
+
+ > **The gap is `0.45` bits for safety at the mean multiplier, `2.32` bits at the maximum, and `2.98` bits to prove the
+ > `π`-pencil extremal.** Parametrically: safety needs a factor **`ρ^2σn'/(2β)`** (`= 1.44`, and it *grows like `n'`*);
+ > sharpness needs exactly **`2/(ρσ) = 8`, i.e. `3` bits at rate `½`** — the factor `2/(ρσ)` is the whole distance
+ > between the shift recursion and the truth.
+ **What closes safety:** the `2` in `2/(n'−m+1)` is "a quadratic has `≤ 2` roots" (`Q_{S''}` of §169). *If `Q_{S''}` has on
+ average at most one polygon root*, the bound halves to `1/(σn') = 2^{−6.09}` and safety at layer 2 closes with `0.55`
+ bits to spare. **That single statement is the whole of Step B at layer 2.**
+
+ **The obstruction, named.** §170 splits the polygon-ratio count into three: (A) non-dihedral `M_{S''}` with `≤ 2`
+ polygon incidences — the `2/(n'−m+1)` term; (B) dihedral `M_{S''}` — `a_1 = 0`, `a_2 = −ωa_0` or `a_0 = a_2 = 0`, i.e.
+ *exactly the constant-term functionals*, closed structurally by §170(b) and bounded to **one per pencil** by A12.4(i);
+ (C) **`M_{S''}` with `≥ 3` polygon incidences but not dihedral** — the record point `(a_0 : a_1 : a_2) ∈ ℙ^2(F_r)` lying on
+ one of **`n'^3(2n')^3 = 8n'^6`** (`= 2^{45}`) explicit loci. **(C) is the obstruction.** Its nature: three incidences
+ *determine* a Möbius map, so each locus is a **single point of `ℙ^2`** — two conditions — and the heuristic count is
+ `8n'^6·\binom{n'}{m}/\lvert F\rvert^2`, i.e. `2^{−470}`. **So the obstruction is an *accident* count (two conditions,
+ `8n'^6` loci), not a structural one** — the same species as `(★′)`, and the right object to hand to Lane G:
+ *an incidence bound for `8n'^6` points of `ℙ^2(F_r)` against the record map `S'' ↦ (a_0:a_1:a_2)`.*
+
+**A13.3 Lane G's question: the direction lemma `[P]` `⟨any⟩` — the forced directions share one vector.**
+*fold: → O026 §162(b)(c) (the two identities) and §166 (the `(τ,I)`-chart); place: not found, swept NS1003 §32/§47/§48.*
+ At layer `j` the **direction** of a twist is the `2`-plane `ℓ_c = ⟨A_c, B_c⟩ ⊂ F[Y]_{≤j}`; at `j = 2` it is dual to O026's
+ twist point `J(c) = [e_1 : −e_3 : e_2e_3 − e_1e_4]` (solve `ψ(A_c) = ψ(B_c) = 0`: `ψ = J(c)`), so **directions and twist
+ points are the same object** and "collinear twist points" means "directions through a common vector":
+ > **Direction lemma.** *Every forced direction of a mechanism contains one common vector `g ∈ F[Y]_{≤j}`:*
+ > - *hub mechanism:* `g = B_F` (degree `h`), because `B_F = A_c − xB_c ∈ ℓ_c` for `c = F∖\{x\}` — **the five-set identity
+ >   read as an incidence**; the `2h+1` sub-twists give `2h+1` **distinct** directions, all in the pencil through `⟨B_F⟩`;
+ > - *constant-term mechanism:* `g = Y + τ_S`, because `J(c) = e_1(1, −κ, κ(e_2−κ))` satisfies `τJ_0 + J_1 = 0`, i.e.
+ >   `ψ(Y+τ) = 0`, i.e. `Y + τ ∈ ℓ_c` for every twist of the reflection family of `τ`.
+ > *At layer `h+1` the supersets `F ∪ \{x'\}` share **one** certificate `ψ` (it kills `W̃_SA_F`, independent of `x'`), so all
+ > their directions lie in the single hyperplane `\ker(ψ∘W̃_S)`.*
+
+ **Answer to G, in numbers.** The directions are *many but confined to a pencil* — the `ℙ^{j−1}` of planes through
+ `⟨g⟩`, never the full Grassmannian. Counts: **hub mechanism `2h+1 = 5` directions** (`n'^0`, conductor-free by A13.1);
+ **constant-term mechanism `Θ(n'^2)` directions** at layer 2 (within the `τ`-family the direction is fixed by the second
+ invariant `I(c)`, whose fibres have size `4`, so `≈ n'(n'−2)/4` of them — *fibre size `4` is `[T]` at `n' ≤ 32`, flagged*).
+ **So the answer to "one or many" is: one *pencil* of directions per mechanism, `O(1)` of them for a hub pencil and
+ `Θ(n'^2)` for a constant-term pencil — and which case a line is in is decided by exactly (Step B-2).** One statement
+ serves both lanes: *G's direction count is bounded by `2h+1` unless the pencil has the constant-term mechanism, and
+ (Step B-2) is the assertion that this happens for at most `ρ/n'` of the pair parts.*
+
+**A13.4 The two-hub question, folded into the tool `[C]` `⟨0⟩`.**
+*fold: → O026 §139, §149 (bounded vanishing sums); place: → NS1003 §55 (split pairs) — the pairing lemma is the same object.*
+ `q = B_F` is monic quadratic, so `q` *determines* `(e_2(F), e_4(F))`; a second minimal hub needs
+ `e_2(F') = e_2(F)`, `e_4(F') = e_4(F)` with `F, F' ⊂ μ_{2n'}`, `\lvert F\rvert = \lvert F'\rvert = 5`.
+ > **The pairing lemma (the lane's tool) `[P]` `⟨0⟩`** *(Lam–Leung at `p = 2`, banked)*: *every vanishing sum of `2`-power
+ > roots of unity is a sum of antipodal pairs.* Hence `e_2(F) − e_2(F') = 0` — a signed sum of `10 + 10` elements of
+ > `μ_{2n'}` — forces **the multiset of pairwise products of `F` to equal that of `F'` after removing antipodal pairs**,
+ > and likewise for the `5+5` four-fold products of `e_4`. Both are *bounded-length matching statements in `ℤ/n`*.
+ **This is the same tool A10.4 needs** (three relations `b_i+b_j ≡ b_k+b_l + n/2` among eight residues are exactly
+ antipodal pairings of products). So the lane now has **one lemma serving (Rank₂-flat) at `M = 4`, the two-hub
+ multiplicity, and the hub-multiplicity column of the A12 table** — a matching problem in `ℤ/n`, not a transcendence one.
+
+**A13.5 The crossover sweep: census constants fixed at `n' ≤ 64` and quoted at `n' = 128` `[D]`.**
+*Prompted by A12.3. Swept: O026 §116–§118, §146, §161–§171; NS1001 §15–§16. The diagnostic is banked and was not applied:
+**ORTH §132(i)** already computed a crossover (`n/M ≈ 12` at `n = 32`, `≈ 36` at the prize, with "no game at `(16,8)` can
+see the regime the prize lives in"), and **O026 §118(c)** says the exhaustive method "stops at conductor 16 … the data
+cannot replace it". §165 is the corrective precedent: it went to conductor 256 and §162(b) had to be corrected.*
+
+| constant | where used at `n' = 128` | verified at | power of `n'` | verdict |
+|---|---|---|---|---|
+| **non-polygon `τ`-fibre `≤ 40` (`≤ 20` classes)** | §164(b), §165 multiplier; A12.2 | `n' = 16, 32` | **assumed `n'^0`** | **top flag.** The *polygon* fibre is `Θ(n'^2)` and exact; a constant non-polygon fibre is the same kind of claim that failed for the census. *Mechanism argument in its favour:* for `κ ∉ μ_{2n'}` the reflection `x ↦ κ/x` does not preserve `μ_{2n'}`, so there is no structured family and the fibre is an accident — plausibly `n'^0`, **but this is an argument, not the data** |
+| **"`≤ 5` points on a genuinely quadratic line"** | §164(b), §165; A12.2(b) | `n' = 16, 32` | `n'^0` **iff one hub** | = A13.4; the `5` per hub is now `[P]` (A13.1(a)), the *multiplicity* is the open part |
+| **`I`-fibre "exactly `4`"** | §165's class bookkeeping; A13.3's direction count | `n' ≤ 32` | assumed `n'^0` | flag; it is a factor `2` in every class count |
+| **hub list at layer 3–4 ("`10` and `44`, no others")** | §167, §169(d) | `n' = 16` | `n'^0` | criterion `[P]` (A13.1(b)); the *count* is conductor data |
+| **`π`-pencil census** | §164(a) | `n' = 16` | **`n'^{+1}`** | the formula is symbolic, the check is a check — **but the check is below `n'_× = 44.6`, which is why it was filed second** |
+| structure theorem `[M, N ≤ 64]` (§40) | — | `n' ≤ 64` | — | **no flag**: proved for all `N` in §46 |
+| ground truth §116–§118 | — | `n' ≤ 32` | — | **no flag**: explicitly marked as data that "cannot replace" the theorem |
+
+ `[D]` **The rule this yields.** A census constant measured at `n'_0` and quoted at `n'` is safe only if its `n'`-power is
+ *derived*; the crossover `n'_×` between two mechanisms is the scale at which a measurement can be qualitatively
+ misleading, and `n'_× = 44.6` sits between the campaign's conductors (`16, 32, 64`) and the prize (`128`).
+ **Two of the six constants above are still `n'^0` by assumption.**
+
+**The prize is not proved.**
+
+## A14. The matching lemma — the one statement behind the four, and the invariant `ρ − N` that separates them
+
+*Round 4, the keystone task: "find the common lemma and state it once, parametrically." **Verdict up front: three of the
+four are instances of one lemma and are settled by it in their bounded-list form; (Rank₂-flat) is NOT — it is the
+under-determined case, and the invariant that separates them is `ρ − N`, relations minus points.** Header contract:
+`[P]` `⟨0⟩` — fold: → O026 §139, §149 (bounded vanishing sums), NS1003 §54–§55 (split pairs / carry law); place: →
+Lam–Leung at `p = 2` is a `2`-adic statement, no archimedean face — swept NS1003 §32/§47/§48, not found there.*
+
+**A14.0 The common form.** Every one of the four is: *finitely many points `x_1,…,x_N ∈ μ_n` (`n = 2^m`), exponents
+`b ∈ (ℤ/n)^N`, a **fixed** integer matrix `A ∈ ℤ^{K×N}` of monomial exponents and signs `ε ∈ \{±1\}^K`, and the hypothesis*
+> **`Σ_{k=1}^{K} ε_k\,ζ^{⟨A_k,\,b⟩} = 0`.**
+`A`, `ε`, `K`, `N` are **`m`-free**: they come from the algebraic identity (a determinant, a record, a product), not from
+the polygon. The four differ only in `(K, N)` and in what "degenerate" means. Write `D := \max_k\lVert A_k\rVert_∞`.
+
+**A14.1 The lemma `[P]` `⟨0⟩`.**
+> **(Match).** *With the data above, `Σ_kε_kζ^{⟨A_k,b⟩} = 0` holds **iff** there is a fixed-point-free involution `π` of
+> `[K]` such that for every `k`*
+> > **`⟨A_k − A_{π(k)},\,b⟩ ≡ \tfrac n2\,[\,ε_k = ε_{π(k)}\,] \pmod n`.**
+> *Consequently the solution set is `⋃_π\{b : L_πb ≡ c_π\}`, a union of at most `(K−1)!!` cosets of `\ker_{ℤ/n}L_π`, where
+> `L_π` is the fixed integer matrix with rows `A_k − A_{π(k)}` (`\lVert L_π\rVert_∞ ≤ 2D`) and `c_π ∈ \{0, n/2\}^{K/2}`. Put
+> `ρ_π := \mathrm{rank}_ℚ L_π` and let `d_1 \mid ⋯ \mid d_{ρ_π}` be its elementary divisors. Then*
+> 1. **(`m`-free stabilisation)** *`\lvert\ker_{ℤ/n}L_π\rvert = n^{N−ρ_π}∏_{i}\gcd(n, d_i)`, and by Hadamard
+>    `Σ_i\log_2 d_i ≤ ρ_π\log_2(2D\sqrt{ρ_π})`, so **for `m > ρ_π\log_2(2D\sqrt{ρ_π})` the whole solution structure —
+>    number of cosets, their dimensions, the congruences they impose — is independent of `m`.***
+> 2. **(the dichotomy)** *If `ρ_π ≥ N` (full column rank) the coset is **finite**, of size `≤ ∏_id_i ≤ (2D\sqrt N)^N`,
+>    **independent of `m`** — the solutions are *sporadic*. If `ρ_π < N` they form a family of `2`-adic dimension
+>    `N − ρ_π`.*
+> 3. **(degeneracy, uniformly)** *Call `π` **degenerate** iff `\ker_ℚ L_π` contains the instance's symmetry vector `σ`
+>    (the generator of the allowed coset structure: `σ = (1,…,1)` for a global rotation, the antipodal vector for a pair,
+>    the diagonal `F = F'` for a hub). Degenerate matchings carry exactly the allowed solutions; **the content of every
+>    instance is that the non-degenerate matchings have `ρ_π ≥ N`**, whence a bounded `m`-free list.*
+
+**A14.2 Proof `[P]`.** `ζ = ζ_{2^m}` has minimal polynomial `X^{n/2}+1`, so `\{ζ^a\}_{0≤a<n/2}` is a `ℤ`-basis of `ℤ[ζ]` and
+`ζ^{a+n/2} = −ζ^a`. A vanishing integer combination of the `K` terms therefore means: for every residue `a < n/2`, the
+terms with exponent `≡ a` and sign `+` together with those with exponent `≡ a+n/2` and sign `−` are equinumerous with
+their opposites. Choosing any bijection realising that equality gives `π`; conversely each matched pair contributes
+`ε_k(ζ^{⟨A_k,b⟩} + ζ^{⟨A_{π(k)},b⟩}·(ε_{π(k)}/ε_k)) = 0`. *(This is Lam–Leung at `p = 2` — every vanishing sum of
+`2`-power roots of unity is a sum of antipodal pairs — in the only form the lane needs.)* Items 1–2 are the Smith normal
+form of `L_π` over `ℤ_2` together with Hadamard's bound `\lvert\det_{i×i}\rvert ≤ (2D\sqrt i)^i` on the minors whose gcd is
+`d_1⋯d_i`. Item 3 is a definition plus the observation that `σ ∈ \ker` iff the solution coset is invariant under the
+symmetry. ∎
+
+**A14.3 The four instantiations.** (`D = 1` throughout: all four matrices are `0/1` monomial exponent vectors.)
+
+| instance | points `N` | monomials `K` | relations `ρ` | **`ρ − N`** | `m`-free size bound | stabilisation `m ≥` | verdict |
+|---|---|---|---|---|---|---|---|
+| **(Inv)** (Lane G): `\det[x_iy_i,\ x_i+y_i,\ 1] = 0` | `6` | `12` | `6` | **`0`** | `≤ (√6)^6 = 216` per matching, `≤ 11!! = 10395` matchings ⟹ **`≤ 2.2·10^6`**, `n'`-free | **`8`** (`= \log_2 2n'` at the prize) | **settled in the bounded-list form**: non-dihedral triples in involution form a bounded `n'`-free list |
+| **two hubs**: `e_2(F) = e_2(F')` | `10` | `20` | `10` | **`0`** | `≤ (√10)^{10} = 10^5` per matching | `17` | **sporadic, bounded, `m`-free** |
+| **hub multiplicity** (`+\,e_4`) | `10` | `30` | `15` | **`+5`** | over-determined; the same bound applies | `30` | **sporadic** ⟹ **the `×\#\text{hubs}` column of A12 is an `m`-free constant** |
+| **(Rank₂-flat) at `M = 4`** (A10.4) | `8` | `2` per relation, `3` relations | `3` | **`−5`** | — | `3` | **NOT an instance-with-answer**: a `5`-parameter family is allowed by the relations alone |
+
+**A14.4 What the lemma buys `[P]`/`[D]`.**
+ (a) **Three of the four are closed in the form their consumers need.** (Inv) becomes "a bounded `n'`-free list", which is
+ exactly Lane G's statement; hub multiplicity becomes an `m`-free constant, which is exactly the open column of A12's
+ retrofitted table; the two-hub question becomes "sporadic, not a family", which is what A13.1(c) needed to make the
+ ideal mechanism `Θ(1)` unconditionally. **None of these needed a conductor.**
+ (b) **It certifies conductors — the answer to A13.5.** Item 1 says *when a finite check is conclusive*: above
+ `m_0(π) = ρ\log_2(2D\sqrt ρ)` nothing new can appear. For (Inv) `m_0 = 8`, and the prize sits at `2n' = 2^8` — **at the
+ threshold, so a check at the prize conductor is conclusive for (Inv)**; for the hub questions `m_0 = 17` and `30`,
+ **far above every conductor the campaign has used (`16, 32, 64`)** — so those measurements were *never* conclusive,
+ independently of the `n'`-power argument of A12.3. Two different reasons, same conclusion.
+ (c) **The distinguishing invariant is `ρ − N`.** `ρ ≥ N` ⟹ sporadic and `m`-free; `ρ < N` ⟹ a family is permitted and
+ *no* matching argument can close the instance. **(Rank₂-flat) has `ρ − N = −5`: this is the precise reason it is the
+ hard one**, and it says what is missing — five more independent bounded relations, which is exactly what the even-arc
+ lemma (§219.3), the arc law (§220) and the depth law (§221) are supposed to supply. **The right next step for
+ (Rank₂-flat) is therefore to count how many independent relations those three contribute, not to look for a new
+ mechanism.**
+
+**A14.5 The obstruction, stated honestly `[D]`.** (Match) reduces (Inv), two hubs and hub multiplicity to *finite,
+`m`-free* checks and bounds their answers; it does **not** by itself prove the lists are the degenerate ones — that is
+the assertion "every non-degenerate `π` has `ρ_π ≥ N`", which is a rank computation on `(K−1)!!` fixed integer matrices,
+finite but not done here (the lane runs no enumeration). What is proved without any enumeration: the *dichotomy*, the
+`m`-freeness, the size bounds, and the conductor thresholds. **The keystone is the reduction, not the verification.**
+Over `𝔽_r` the antipodal decomposition fails (Lam–Leung needs characteristic `0`), so every instance above is `⟨0⟩` and
+the `𝔽_r` forms belong to (K) — Lane C's, per the coordinator.
 
 **The prize is not proved.**
 

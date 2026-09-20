@@ -430,6 +430,88 @@ Every extremality or census constant should carry, beside its conductor of verif
 
 ---
 
+## S8. Fold test on the §228 draft (Lane A's Step B reduction)
+
+### Item 1 — the census `C_0Σ_jw_jN_j`, `w_j = (r)_j(n'−r)_j/(n')_{2j}`. **HALF BANKED — and in this lane's own file.**
+The weight is **`LANE_A_ALGEBRA.md` A5.1 divided by `C_0`**. A5.1 (round 1) already gives the completion counts
+*"aligned base ... `\binom{n'−p−1}{r−e−1}` completions; one root, unaligned base: `\binom{n'−p}{r−e}`; a root in
+every clique: `\binom{n'−p}{r−e}`"* — which is exactly item 6's `w(p,e) = \binom{n'−p}{m−e}/\binom{n'}{m}`, hence
+`w_j` at `p = 2e`. Per-family instances are in **O026 §167(b)**: `5·C(124,60) = 0.317·C(128,62)` (`j = 2`) and
+`7·C(122,59) + C(121,58) ≈ 0.12·C(128,62)` (`j = 3`) — the draft's `(2h+1)w_h + v_{h+1}` at `h = 2, 3`.
+**Do not conflate with O026 §145(b)**, *"Number of twisted sets, by `\|c\| = 2j`: `C(128, 62−j)·C(66+j, 2j)·4^j`"* —
+that is a closed `j`-indexed formula too, but it counts **twisted sets**, not completions per pair part.
+**New: the grading by `j` and the `≈(ρσ)^j` asymptotic**, not the binomial ratio.
+
+### Item 2 — "the minimal hub has `2\,\mathrm{codim}K + 1` points, so five is parametric". **BANKED, AS A PROOF, AND CONDUCTOR-FREE.**
+**O026 §167(b)** `[P]`: *"a hub of size `2j+1` needs `q ∣ B_F` with `\deg B_F = j`: **two conditions**, so for `j = 2`
+the unique hub of `q = B_F` is `F` itself (plus accidents), for `j = 3` a hub is a 7-set whose cubic `B_F` has a
+rational root `ρ` with `q = B_F/(Y−ρ)`, and larger hubs are accidents."*
+**This is a degree count, so the Tier 1 conductor-32 flag on §167 does *not* bite it** — the `Θ(1)` minimality half
+survives, and with it Lane G's `e^* = 2` half. Two precisions the draft must carry:
+- §167's own fence leaves the other half open: *"the completeness of hubs as the structural solutions is the
+  `(α)`/`ℂ`-classification"* — so "hubs are all of it" is **not** proved;
+- §167(b)'s extremality is **scoped**: *"So **among ideal pencils** the five-set pencil is extremal"*. The corpus
+  error was dropping "among ideal pencils" when quoting it. §167(b) itself was correct.
+
+### Item 5 — (Step B-2) as "the residue of O026 §169–§170". **CORRECT, with one gap to carry.**
+§170(b) `[P]` proves the equality clause's characterisation: *"the constant-term mechanism is characterized: it is
+the unique way for the record-ratio map to be dihedral on a positive fraction of pair parts without collapse"*, via
+*"`φ∘Y\|_{𝔽[Y]_{≤59}} = 0 ⟺ φ ∈ \mathrm{span}([Y^0],[Y^{61}],[Y^{62}])` — the constant-term functionals, exactly"*;
+§169(a) bounds a linear capture of the shift by `1/(N+1−n)` otherwise. So the open residue **is** the polygon
+incidence in `\mathrm{PGL}_2`, as the draft says.
+**Gap to carry:** §170(b) marks its own `ℂ` step unproved — *"over `ℂ` this forces the dihedral form by the parity
+principle on the cross-ratio identity — **stated, not proved here**"*, and *"over `𝔽_r` maps with `≥ 4` incidences
+outside the dihedral group are the accidents"*. (Step B-2) therefore inherits a `[C]` step and an `𝔽_r` accident
+term; it is not purely a counting statement over `ℂ`.
+
+### Item 6 — `j_I = j_A − 1` and `w(p,e) ≈ ρ^eσ^{p−e}`. **`w(p,e)` is A5.1 (see item 1); `j_I = j_A − 1` NOT FOUND.**
+The index shift is not in O026, N1, N3, ORTH or any lane file but I7.1 itself. It stands. The attribution of
+`w(p,e)` to "coding lane, I7.1" should read "A5.1, restated in I7.1".
+
+### I7.2 — exact equidistribution of subset sums, `\gcd(s,N) = 1`. **IDIOM BANKED AT PRIME MODULUS; FOUND IN ONE PLACE, NOT THREE.**
+I swept N3, O026, N1, ORTH, the lane files and `notes/subset-sum-law.md`. The **only** corpus instance of the
+translation argument is **NS1003 §51(f)**: *"`Σ(p,p)` is a theorem for every `p`: `Σ_uN_j(u) = \binom kj` with
+`p ∤ \binom kj` for `k < p`, and **for `V = ℤ/p` translation makes `N_j ≡ \binom pj/p**`"* — the same proof
+(translation acts freely on the fibres) at **`N = p` prime**. The draft's generalisation to composite `N` under
+`\gcd(s,N) = 1`, and its multiplicative form on `μ_N`, are **new**. I expected three places and found one; that is a
+real gap in the concordance, not a thorough negative — the `sampled_not_swept` stretch was not searched for it.
+
+### Consistency
+Item 3's crossover narrative matches S7 exactly. Item 4's exclusivity is `⟨any⟩` and needs only `r ≥ 4` — not checked
+against a corpus source; flagged, not swept.
+
+---
+
+## S9. STANDING ENTRIES (inherit these)
+
+### S9.1 Programme policy, adopted after S7
+> **Every census constant carries (i) its conductor of verification, (ii) the power of `n'` (or `h`, `M`) it scales
+> with, and (iii) a one-line crossover estimate against the competing mechanism.** Absent (ii) and (iii) it is `[M]`
+> at its conductor and nothing more. The diagnostic is ORTH §132(i) and O026 §118(c); the corrective model is
+> O026 §165 (go to the prize conductor and re-check).
+
+### S9.2 The Tier 1 suspect list (re-derive parametrically before any use)
+| # | section | checked at | used at | scaling |
+|---|---|---|---|---|
+| 1 | O026 §162(a) five-set extremal | `N = 16, 32, 64` | `n' = 128` | hub `Θ(1)` vs constant-term `Θ(n')`; crossover `44.6`. **Caught** |
+| 2 | O026 §164 `π`-pencil | conductor 32 | `n' = 128` | same; Lane A **A11** settled it is the extremal line |
+| 3 | O026 §167/§168 hubs | conductor 32 (41-bit prime); §168 *"16, 32, running at 64"* | all layers | **minimality is a degree count and survives (S8 item 2); completeness does not** |
+| 4 | O026 §169(d) layer-3 hubs | *"complete at conductor 32 through layer 4"* | general layers | as #3 |
+| 5 | O026 §163 layer-1 census | fibres exhaustive at 16, 24 | `n' = 128` | `R_2` went to 128; the fibre statement did not |
+
+Tier 2 (archimedean) and Tier 3 (precedents) are in **S7.2** and **S7.3**. The single most useful precedent is
+**O026 §120(b) `[X]`** — `3^{N/4} = 2^{0.396N}` against the true `2^{0.52N}`, two exponents that cross, caught only at
+`N = 64`.
+
+### S9.3 Rules of this lane
+1. Run the **lane files first**, then O026/N1/N3 (four of five re-derivations so far were banked one lane over —
+   and S8 items 1/6 were banked in the drafting lane's *own* file).
+2. Quote scope, not just the claim: §167(b)'s *"among ideal pencils"* is the whole difference between right and wrong.
+3. A `[P]` that cites a conductor is an `[M]`. A `[P]` that cites a degree count is conductor-free.
+4. "Not found" in the `sampled_not_swept` stretch (2026-07/08, `1.3–2.4%`) means **unsearched**.
+
+---
+
 ## S3. Standing notes
 
 - **Do not cite** `K.coding.margin_17_5_bits` (REFUTED) or `K.lattice.tiv_is_an_ntru_object` (SUPERSEDED →

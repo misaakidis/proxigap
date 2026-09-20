@@ -75,6 +75,19 @@ everything claimed here, and nothing in G13–G14 is claimed as new.*
   directions, not twists**.
 - **Open, well-posed (G16.5)**: **(MC-sharp)** — item 1 without `E(m,ν)`; proved at `c = 1` (G2.1) and `D = 1` (G2.2). *This* is what
   would sharpen G3 and G4. **Request to Lane A (G16.6):** how many distinct *directions* do the forced twists of a comb line occupy?
+  — **answered** (A's direction lemma: one pencil of directions per mechanism, conductor-free), so **the `e^* ≥ 4` half of
+  (D′₂-dom′) closes** with the entropy-free constant, `𝔉_j ≤ K_{\rm dir}\binom{n_2−1}{2j−1}` (G18.1).
+- **`[X]` Retracted (G17.2):** the **G5-gluing route for step (b) is dead** — distinct pair-free twist flats meet only in `0` (G17.1,
+  now proved), so no two forced twists share a certificate. Also `[P]`: at `e_2 = 2` there is exactly one direction and it exists only
+  if the line is globally rank one, so **the direction count cannot do the `e^* = 2` half** (G17.3); a coarse comb line has `e_2 ≤ 4`,
+  with `e_2 = 2` iff its carrier sits in one half-window (G17.4).
+- **Round 4 (G18): O026 §170(C) put in closed form.** `M_{S''}` is always a Möbius **involution** (trace zero); each incidence
+  `M(x) = y` is the **line** `xy\,a_0 − (x+y)a_1 + a_2 = 0` of the record plane `ℙ^2`; so the three-incidence loci are the `≥3`-fold
+  points of an arrangement of `≤ 2n'^2` lines — **`O(n'^4)`, not `8n'^6`** — dual to the secant lines of the Veronese conic through the
+  marked points, i.e. **§211.3/§215.1's census at `m = 2`**. Concurrency `⟺` a **twelve-term vanishing sum of `2`-power roots of
+  unity**, which over `ℚ` must pair antipodally: a finite, conductor-free matching problem.
+  **Open: (Inv)** — the only triples of pairs in involution are the dihedral ones up to an `n'`-free bounded list; then
+  term (C) `≤ K_{\rm inv}\binom{n'−2}{s−2}` by G2.2. *Over `𝔽_r` (Inv) fails structurally and term (C) is (K) at layer 2.*
 
 ---
 
@@ -741,5 +754,174 @@ count counts twists, not directions. If one line carries a bounded number of dir
 half of (D′₂-dom′) outright with the entropy-free constant `\binom{n_2−1}{2j−1}`. This is the same question as A's
 superposition question ("can a codimension-`2` kernel carry two independent forced mechanisms?") read on the twist
 flats, so the two lanes should answer it once.
+
+**The prize is not proved.**
+
+## G17. Step (b): twist flats are pairwise transverse, so the G5-gluing route is dead — what the direction count can and cannot do, why the `e^* = 2` half is irreducibly the window/hub count, and the constants ledger `[P]` / `[X]` / `[C]`
+
+*Round 3, piece (b). Parametric throughout. New standing rule applied in item 6: **every constant carries its conductor of
+verification, its power of `n'`, and a one-line crossover estimate.** Notation of G15–G16.*
+
+**1. Transversality of twist flats `[P]` `⟨any⟩`** — *fold: → G12.2's asserted remark (`W_c(Z)/W_c(−Z)` determines `c`),
+here proved; place: → not found, swept NS1003 §47–§48, §51, §55.*
+> *Let `c ≠ c'` be pair-free twists of the same size `2j`. Then* **`Λ_c ∩ Λ_{c'} = 0`.**
+
+*Proof.* `W_cA = W_{c'}B` with `A, B ∈ F[Z^2]`. Put `d = c∩c'`, `a = c∖c'`, `b = c'∖c`; cancelling `W_d` gives
+`W_aA = W_bB`, and `\gcd(W_a,W_b) = 1`, so `W_b ∣ A`; `A` even forces `W_{−b} ∣ A` as well, and `b` pair-free gives
+`\gcd(W_b, W_{−b}) = 1`, so `A = W_bW_{−b}C` with `C` even and `B = W_aW_{−b}C`. If `C ≠ 0`, `B` even forces the root
+multiset `a ∪ (−b)` to be antipodally symmetric, i.e. `a ∪ (−b) = (−a) ∪ b`; a root `z ∈ a` then lies in `(−a) ∪ b`,
+impossible (`−z ∈ a` contradicts pair-freeness, `z ∈ b` contradicts `a ∩ b = ∅`). So `a = ∅`, hence `c = c'`. ∎
+*The same computation with `c' = ∅` shows a twist flat meets the pure-clique flat `F[Z^2] ∩ K_2` only in `0`.*
+
+**2. `[X]` The gluing route for step (b) cannot work.** G5's mechanism is "two rich flats meeting in a hyperplane share
+their direction". By item 1 twist flats meet in `0`, so **no two forced twists share a non-null certificate**, and there
+is nothing to glue. This retracts the route proposed in **G12.2(b)**, **G14.3(2)**, **G15.7(ii)** and **G16** ("step (b):
+propagation across twist flats by G5's gluing"). *Said early, as instructed: the proposed mechanism for the load-bearing
+half is dead; item 5 names what replaces it.*
+
+**3. What the direction count can do — and where it stops `[P]` `⟨any⟩`.** Let `κ_1 := \#\{i : ε_i = 1\}` be the number of
+degree-one Kronecker column indices of `P_2` (G6.1 at the fine level); `Σ(ε_i+1) ≤ e_2`, so **`κ_1 ≤ ⌊e_2/2⌋`**, and the
+directions with `γ` varying form a `ℙ^{κ_1−1}`.
+> **At `e_2 = 2` there is exactly one direction, and it exists only if the line is globally rank one at the period
+> `M/2`.** *Proof.* `μ_2 : K_2 ↠ F^2`; let `U = μ_2(Λ_c)`. If `\dim U = 1`, `U = ⟨ν⟩`, then `Aν = αc_1`, `Bν = βc_1`, so
+> every `V ∈ Λ_c` has `P_2(γ)V = t(α+γβ)c_1`: a certificate needs `α+γβ = 0`, one `γ` only — **the twist carries no
+> varying parameter.** If `\dim U = 2` then `AF^2, BF^2 ⊆ ⟨c_1⟩`, i.e. the pencil `A+γB` is rank one with constant
+> image: carrier `×` envelope at the fine period, one direction for the whole line. ∎
+
+**Consequence, and it is negative.** "One direction" and "carrier `×` envelope" are the *same* statement at `e_2 = 2`, and
+there `c_Π = 0`, so G16.4 gives only the trivial `\binom{n_2}{2j}`. **The direction count therefore cannot close the
+`e^* = 2` half of (D′₂-dom′)**; what limits a fine-rank-one line is the *window* (`\mathrm{supp}\,c ⊆ [a−M, M−1]`, chain
+note T3(e)) and the hub count, not the rank. *This answers the coordinator's hope in the negative: Lane A's parametric
+hub re-derivation is on the critical path and cannot be bypassed by my machinery.*
+
+**4. A gain that does not need hubs: comb lines whose carrier wraps `[P]` `⟨any⟩`.** For a coarse comb line
+`u = c(X)U(X^M)`, `w = c(X)W(X^M)`, `\deg c < M`, write `c(X) = Σ_{ρ<M_2}X^ρ(c_ρ + c_{ρ+M_2}Z)`; then the fine rows are
+`(c_ρ + c_{ρ+M_2}Z)U(Z^2)`, so the fine envelope span is `⟨U(Z^2), ZU(Z^2), W(Z^2), ZW(Z^2)⟩`:
+> **a coarse comb line has `e_2 ≤ 4`, with `e_2 = 2` exactly when the carrier is supported in one half-window
+> (`\mathrm{supp}\,c ⊆ [0, M_2)` or `⊆ [M_2, M)`) — otherwise the carrier *wraps* (G6.4's carry) and `e_2 ∈ \{3,4\}`.**
+
+By **G16.4(iii)** every direction of a line with `e_2 ≥ 4` has `c_Π ≥ 1`, hence carries at most
+`\binom{n_2−1}{2j−1} = \tfrac{2j}{n_2}\binom{n_2}{2j}` forced twists, and by item 3 such a line has `κ_1 ≤ 2`, i.e. at
+most a `ℙ^1` of available directions. **So comb lines with a wrapping carrier already lose a factor `2j/n_2` per
+direction with no hub input at all**, and the irreducible case narrows to the *half-window carrier*, `e_2 = 2` — which is
+also where the rung condition `\mathrm{supp}\,c ⊆ [a−M, M−1]` bites hardest. *The two halves meet on the window; that is
+where I would now look for the mechanism that replaces hubs.*
+
+**5. `[C]` `⟨any⟩` The replacement for step (b) — (Dir), a fibre count, not a gluing.** The direction of a forced twist is
+the value of a **quadratic Plücker map**: with `ψ_i(W) := μ_2(WZ^{2i})`, `Π(W) = ψ_0(W) ∧ ψ_1(W)`, whose coordinates are
+quadratic forms in `W`. Two forced twists share a direction iff their Plücker images agree, and for `Π ≠ Π'` any
+`W ∈ 𝒦_Π ∩ 𝒦_{Π'}` has `\dim\mathrm{span}_i ψ_i(W) ≤ 1`, hence by item 3's first case carries **no varying parameter**.
+> **(Dir)** — *for a line with `e_2 ≥ 3`, the forced twists of size `2j` with varying `γ` occupy at most `K_{\rm dir}(e_2, j)`
+> directions, `K_{\rm dir}` independent of `n'`* — equivalently, the quadratic Plücker map takes boundedly many values on
+> the split locators of the determinantal locus `𝒟` of G15.3. With G16.4 this gives
+> `𝔉_j ≤ K_{\rm dir}\binom{n_2−1}{2j−1}` and closes the `e^* ≥ 4` half of (D′₂-dom′) outright.
+
+**6. Constants ledger (new standing rule) `[D]`.** Every constant in G15–G17 is `[P]` **symbolic**: *conductor of
+verification — none; nothing in this lane has been computed at any conductor, so no small-conductor extrapolation is
+involved.* Powers of `n'` and crossovers:
+ | constant | statement | power of `n'` | crossover |
+ |---|---|---|---|
+ | `\binom{n_2}{2j} − \binom{n_2−3}{2j}` | G15.3 cubic census | `Θ(j/n_2)·\binom{n_2}{2j}` | non-trivial for all `n_2 > 2j+3` |
+ | `(Dm/ν)^cE(m,ν)` | G16.1 multi-form census | `(Dm/ν)^c` | beats `\binom νm` iff `c\log\frac{ν}{Dm} > \frac{m^2}{2(ν−m)}` |
+ | `(6j)^{2j}/(2j)!` | G16.3 at full codimension | `n'^0` — **polygon-independent** | valid once `(e_2−2)(m−j−1) ≥ 2j`; below that the exponent `c` is only the *proved* codimension, not `2j` |
+ | `\binom{n_2−c_Π}{2j−c_Π}` | G16.4 per direction | `(2j/n_2)^{c_Π}\binom{n_2}{2j}` | `c_Π ≥ 1` guaranteed only for `e_2 ≥ 4` |
+ | `e_2 ≤ 4j+3` | G15.3 dichotomy | `n'^0` | exact, all `n'` |
+ The one claim the rule is there to protect — `(6j)^{2j}/(2j)!`, polygon-independent — is **conditional on the expected
+ codimension being attained**; what is unconditional is `c = 1`, i.e. `Θ(j/n_2)\binom{n_2}{2j}`.
+> **`[C]`-status marker, per the scout's Tier-1 flag:** the `e^* = 2` half of (D′₂-dom′) is stated in G15.5 as "the
+> comb-line count (hubs, O026 §167)". **O026 §167–§168's hub checks are at conductors `16, 32` (a `41`-bit prime), so the
+> *completeness* of the hub classification is exactly what those conductors cannot see.** Until Lane A re-derives it
+> parametrically, the `e^* = 2` half of (D′₂-dom′) is **conditional**, and by item 3 this lane cannot discharge it.
+> `[X]` *on the conditional, same day: **lifted.** Lane A re-derived the hub classification from scratch — minimal hub
+> size is a degree count (`B_{c⊔\{x\}} = A_c − xB_c` monic of degree `j`, so `q ∣ B_F` forces `j ≥ \deg q`), completeness
+> follows from closure under disjoint union (`B_{F⊔F'} = A_FB_{F'} + B_FA_{F'}`), only the enumeration was
+> conductor-bound; no polygon, no field, no conductor. See G18.1.*
+
+**7. Next `[D]`.** (i) (Dir) for `e_2 ≥ 3` — the fibre count of the Plücker map, which is now the whole of step (b).
+(ii) The `e_2 = 2` / half-window case through the **window** rather than through hubs (item 4's convergence). (iii)
+(MC-sharp) of G16.5, still open and still the only thing that would sharpen G3/G4.
+
+**The prize is not proved.**
+
+## G18. (D′₂-dom′) closed on the `e^* ≥ 4` side, and O026 §170(C) in closed form: the three-incidence loci are the triple points of a line arrangement dual to a conic, and concurrency is a twelve-term vanishing sum of `2`-power roots of unity `[P]` / `[C]`
+
+*Round 4. Parametric: coarse polygon `Ω = μ_{n'}`, fine polygon `Ω_2 = μ_{n_2}`, `n_2 = 2n'`; `S''` an `s`-subset of `Ω`;
+`φ` a functional; **record point** `α(S'') := (a_0 : a_1 : a_2) ∈ ℙ^2`, `a_i := φ(Y^i\tilde W_{S''})`. Constants ledger and
+fold test in item 7. No prize constant appears.*
+
+**1. The `e^* ≥ 4` half of (D′₂-dom′) closes `[P]`/`[D]`.** Lane A's direction lemma answers G16.6: every forced direction
+contains one common vector `g` (`g = B_F` for a hub, `g = Y + τ_S` for a reflection family), so the directions form **one
+pencil per mechanism** — a conductor-free bounded count (`2h+1` for a hub). With G16.4's entropy-free per-direction census
+`\binom{n_2−c_Π}{2j−c_Π}` and `c_Π ≥ 1` for `e_2 ≥ 4` (G16.4(iii)), this gives
+> **`𝔉_j(L) ≤ K_{\rm dir}·\binom{n_2−1}{2j−1} = K_{\rm dir}\,\tfrac{2j}{n_2}\binom{n_2}{2j}` for every line with `e_2 ≥ 4`,**
+`K_{\rm dir}` the number of mechanisms the line carries — i.e. (Step B-2). **(Dir) of G17.5 is answered on the hub side**,
+and the conditional I placed on the `e^* = 2` half in G17.6 is lifted (A's parametric re-derivation).
+
+**2. `M_{S''}` is an involution `[P]` `⟨any⟩`.** `M_{S''}(x) = (a_2 − xa_1)/(a_1 − xa_0)` has matrix
+`\begin{pmatrix}−a_1 & a_2\\ −a_0 & a_1\end{pmatrix}`, of **trace zero**: the record ratio is always a *Möbius
+involution*, and the space of involutions is exactly the `ℙ^2` of record points. An involution is determined by **two**
+incidences, so "three or more incidences" is **one** condition, not a determination — §170's phrase "a Möbius map with
+three polygon incidences is determined by them" is true for general Möbius maps but coarse here.
+
+**3. Each incidence is a line of `ℙ^2` `[P]` `⟨any⟩`.** `M_{S''}(x) = y` `⟺`
+> **`x y\,a_0 − (x+y)\,a_1 + a_2 = 0`**, i.e. `⟨α, p_{x,y}⟩ = 0` with `p_{x,y}(t) := (t−x)(t−y)` and the pairing
+> `⟨a, p⟩ := a_0p_0 + a_1p_1 + a_2p_2` on `ℙ^2 × ℙ(F[t]_{≤2})`.
+
+So the incidence data is the **line arrangement** `𝒜 := \{L_{x,y}\}_{x∈Ω,\ y∈Ω_2}`, `L := \#𝒜 ≤ n'n_2 = 2n'^2` lines, and
+> **the three-incidence loci are the `≥3`-fold points of `𝒜`, hence at most `\binom L2 = O(n'^4)`, not `n'^3n_2^3 = 8n'^6`**
+— a purely geometric saving of `Θ(n'^2)` on §170's count, because a point of `ℙ^2` is cut by **two** lines and the third
+incidence is a consistency condition, not a new degree of freedom.
+
+**4. The dual picture is this lane's own census, at `m = 2` `[P]` `⟨any⟩`.** Dually, `α` has `≥3` incidences iff the line
+`α^⊥ ⊂ ℙ(F[t]_{≤2})` contains `≥3` of the points `𝒫 = \{p_{x,y}\}`, i.e. iff a **pencil of binary quadratics** has three
+members that split with one root in `Ω` and one in `Ω_2`. The `p_{x,y}` lie on the secant lines of the **Veronese conic**
+`𝒞 = \{(t−u)^2\}` through the marked points of `Ω` and `Ω_2`: this is **§211.3 / §215.1's census picture
+("a line cut by the secant hyperplanes of marked points of a rational normal curve") at `m = 2`** — the smallest instance
+of the lane's own frame. Equivalently, the degree-`2` map `t ↦ −p(t)/p'(t)` of the pencil has `≥3` fibres inside `Ω_2`:
+**NS1001 §15(b)'s `(SPLIT)` at degree two, i.e. `R^{\rm rel}` (§222.1) with `m = 2`** — whose threshold there is `p ≥ 2k`
+fibres, and here `3` fibres are in play.
+
+**5. Concurrency is a twelve-term vanishing sum of `2`-power roots of unity `[P]` `⟨0⟩`.** Three incidences
+`(x_i, y_i)`, `i = 1,2,3`, are simultaneous iff the three lines are concurrent iff
+> **`\det\begin{pmatrix}x_1y_1 & x_1+y_1 & 1\\ x_2y_2 & x_2+y_2 & 1\\ x_3y_3 & x_3+y_3 & 1\end{pmatrix} = 0`**, i.e.
+> `x_1y_1x_2 + x_1y_1y_2 − x_1y_1x_3 − x_1y_1y_3 − x_2y_2x_1 − x_2y_2y_1 + x_2y_2x_3 + x_2y_2y_3 + x_3y_3x_1 + x_3y_3y_1 − x_3y_3x_2 − x_3y_3y_2 = 0`:
+
+**twelve signed monomials, each a product of three elements of `Ω_2`, hence twelve roots of unity of `2`-power order.**
+Over `ℚ` the vanishing sums of `2^k`-th roots of unity are exactly the antipodal pairings (the `ζ^j`, `0 ≤ j < n_2/2`, are
+a `ℚ`-basis and `ζ^{n_2/2} = −1`), so
+> **the twelve terms must cancel in six antipodal pairs** — a *finite matching problem on the twelve monomials*,
+> independent of `n'` and of any conductor.
+
+The dihedral solutions are exactly the degenerate matchings: for `y_i = c/x_i` the first column is constant and columns
+`1, 3` are proportional; for `y_i = −x_i` the second column vanishes. (Checked also: `x_2y_2 = x_1y_1` with
+`(x_3,y_3) = (−x_1,−y_1)` solves the determinant — and the involution it defines is `x ↦ x_1y_1/x`, dihedral again.)
+> **(Inv) `[C]` `⟨0⟩`** — *the only triples of pairs of `Ω_2` in involution, with `x_i ∈ Ω`, are the dihedral ones,
+> possibly up to a bounded list independent of `n'`.* Equivalently: **§170(C) is empty (or `O(1)`) in characteristic `0`
+> — an arithmetic classification, not an accident count.** Over `𝔽_r` the antipodal-pairing theorem fails and the term
+> *is* an accident count: this is precisely (K) at layer 2.
+
+**6. What (Inv) buys, and what it does not `[P]`/`[D]`.** The record point is `2` linear conditions on `\tilde W_{S''}`
+(`a_0p_1 − a_1p_0 = a_1p_2 − a_2p_1 = 0`), so by **G2.2** the `s`-subsets with a prescribed record point number at most
+`\binom{n'−2}{s−2}`. Hence
+> **term (C) `≤ K_{\rm inv}·\binom{n'−2}{s−2}`, and the layer-2 target needs `K_{\rm inv} = O(1)` — exactly (Inv).**
+
+*Honest limit:* a union bound over the full `O(n'^4)` candidate loci does **not** close it
+(`O(n'^4)\binom{n'−2}{s−2} ≈ O(n'^2s^2)\binom{n'}{s}`), so item 3's geometric saving is necessary but far from
+sufficient. **(Inv) is what closes it**, and (Inv) is arithmetic, not incidence-geometric — the twelve-term matching.
+
+**7. Ledger and fold test `[D]`.** *Constants:* item 3's `\binom L2 = O(n'^4)` and item 6's `\binom{n'−2}{s−2}` are `[P]`
+symbolic, **conductor of verification: none**; powers of `n'`: `n'^4` and `(s/n')^2\binom{n'}{s}`; crossover: the union
+bound of item 6 never beats `\binom{n'}{s}`, which is why (Inv) is required. `K_{\rm inv}` is `n'`-free **if** (Inv) holds,
+since the matching problem has no `n'` in it. *Fold test, twice.* (a) *Through the fold:* item 4 **is** §211.3/§215.1 at
+`m = 2`, and the pencil reading is NS1001 §15(b)'s `(SPLIT)` at degree two / `R^{\rm rel}` — so §170(C) and the octave
+census are the same question at two values of `m`; the involution of item 2 is the dihedral symmetry of §216.1 seen on the
+record plane. (b) *At the place:* item 5's tool is banked — bounded-length vanishing sums of `2`-power roots of unity,
+O026 §139, §149 (Lam–Leung, `\lvert c\rvert ≤ 4`), NS1003 §55, and §224.4's "relations of length `≤ 6`"; the *instance*
+(the Desargues-involution determinant as such a sum) was **not found, swept** O026 §167–§171, NS1001 §15–§17, NS1003
+§47–§55.
+
+**8. Next `[D]`.** (i) Carry out the twelve-term matching classification of (Inv) — finite, parametric, conductor-free,
+and it decides §170(C) in characteristic `0`. (ii) If it leaves a family, count it with G2.2 as in item 6. (iii) Then the
+`⟨r⟩` transfer of (Inv) is (K) at layer 2 and belongs to Lane C. (MC-sharp) and the `e_2 = 2`/window case stay open.
 
 **The prize is not proved.**

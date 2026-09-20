@@ -9,7 +9,7 @@ below are hand evaluations of closed forms and are shown. Tags `[P] [T] [M] [C] 
 
 ---
 
-## State of the lane (kept current; last update: round 3 — C9, C10, C11 added: the field-tag audit of §219–§224 and the window stratum)
+## State of the lane (kept current; last update: round 3 — C9–C13: the field-tag audit of §219–§224, the window stratum, the floor audit, and Lane G's layer-2 residue priced)
 
 - **Proved this lane** (`[P]`): the multi-prime and Hadamard gates (C1.3, C3.1); *transverse / proper
   configurations lift* (C3.2, Hensel and Serre's dimension inequality); *constructions lift*, *a non-alias base
@@ -38,7 +38,20 @@ below are hand evaluations of closed forms and are shown. Tags `[P] [T] [M] [C] 
   with NS1003 §65(c)'s failures of shell closure mod one prime, the family `𝓛(n,a)` of NS1003 §§59–62 whose member at
   the prize conductor is `(C𝔭)`; at the archimedean face it is NS1003 §48/§49's lacuna. It sits **inside** (NA), one
   codimension deeper. New and positive: it is the one part of (NA) that the banked energy floor reaches, because the
-  sum is *short* — **the window gate `w\,t < q^{2/n'}`**, which closes `(M,e) = (4,2)` and `(4,3)` outright.
+  sum is *short* — **the window gate `w\,t < q^{2/n'}`**, `w_a` the coset concentration over `μ_{2^a}` (`w_0 = 1`,
+  `w ≤ M/2`), which closes `(M,e) = (4,2)` outright. *`(4,3)` was claimed and is `[X]` retracted — see C11.9.*
+- **The floor audit (C12, round 3)** `[P]`/`[D]`: one criterion, `h\log_2μ < 2\lvert J\rvert\log_2q`; three free moves
+  (Newton, the fold `p_{2^a}(T) = e_1(2^aT)` = NS1003 §32(c), Galois = §65(i)); eight instances priced. **The wall is
+  degree, not size**: the floor reaches exactly the conditions linear in the point multiset, because only those descend
+  the fold tower. Mass wall `= q^{2/n'}`, and since `n' ≈ \log_2B` it is a **constant in the field** — no prime and no
+  field size moves the `r`-side gate. Second shape named: **(F_a)**, one condition at `2^a`-fold depth. (Step B-2) is
+  out of reach in its incidence readings and free in its layer-1 reading (C12.5).
+- **Lane G's layer-2 residue O026 §170(C) priced (C13, round 3)** `[P]`: the twelve-term determinant is a *linear*
+  functional on twelve polygon points, so it is of the one shape the floor decides. **At conductor `2n'` it is in reach
+  by `15.80/12 = 1.32×`** (parametric frontier `n' < 2\log_2q/\log_212 = 142.2`; the prize sits at `128`); at conductor
+  `n` it is out by `12×`. Residue **(C-res)**: no two equal-sign merges among the twelve monomials — linear algebra
+  over `ℤ/2n'`, Lane G's to discharge. General cut: **a vanishing sum of `≤ \lfloor q^{2/n'}\rfloor` terms at the
+  quotient conductor is decided; more is not** (`15` at the prize).
 
 ---
 
@@ -637,7 +650,7 @@ horizon conductor — with the same energy floor `q^{2a/n}` at every level and n
 > visible, under another name; C6.3 of this file already discussed `(C𝔭)`.)* What C9.2 adds is only the dictionary line
 > `V = ∞ ⟺` shell-closure failure `⟺` fast-block degree drop.
 
-### C11.3 Fold test, second pass (the archimedean face) `[P]`/`[D]`
+### C11.3 Fold test, second pass (the archimedean face) `[P]`/`[D]` `⟨0⟩`
 At infinity, by NS1003 §48(a) the locator of a fold-injective `T` is `c\,e^{ikφ/2}Φ(φ)`, `Φ = ∏_t\sin\frac{φ−θ_t}2` real,
 with **`e_{k−j}(T) = ±c\,\widehatΦ(j − k/2)`**. A window of vanishing records is therefore a **lacuna in the spectrum of
 `Φ`** — and NS1003 §48 states the core problem as *"an extremal sine product with dyadic, antipodal-free zeros has full
@@ -646,29 +659,46 @@ a hole in its middle"*. So the window stratum is the `𝔓`-shadow of NS1003's o
 passes hit: **nothing in C11 is new as an object**; what is new is C11.4.
 
 ### C11.4 The window gate `[P]` `⟨r⟩` (parametric)
-> **Theorem.** Let `T ⊂ μ_n` be window-degenerate at period `M = 2^m`, `n = Mn'`, `\lvert T\rvert = t`. Put
-> `w := \max_{0≤a<m}\max_{C}\lvert T ∩ C\rvert`, the maximum over cosets `C` of `μ_{2^{a+1}}` (so `w = 1` iff `T` is
-> pair-free, `w ≤ M/2` for a base). If
+
+**Mass, defined (C1.2, repeated because C11 leans on it).** For `α ∈ ℤ[ζ_{2^v}] = ℤ^{h_v}`, `h_v = 2^{v−1}`, written in
+the power basis `α = Σ_{i<h_v}c_iζ^i`, put **`μ(α) := ‖c‖_2^2 = Σ_ic_i^2`**. Since `\mathrm{Tr}(ζ^d) = 0` for
+`0 < \lvert d\rvert < h_v`, `Σ_σ\lvertσα\rvert^2 = h_v\,μ(α)` **exactly**; AM–GM on the `h_v` terms gives
+`\lvert N(α)\rvert^{2/h_v} ≤ μ(α)`. If `0 ≠ α ∈ ⋂_{j∈J}𝔓_j` with the `𝔓_j` distinct primes of norm `q`, then
+`\lvert N(α)\rvert ≥ q^{\lvert J\rvert}`, so **`μ(α) ≥ q^{2\lvert J\rvert/h_v}`** (C1.3). *That is the only arithmetic
+input of this section; "short sum" means nothing more than a small `μ`.*
+
+> **Theorem.** Let `T ⊂ μ_n` be window-degenerate at period `M = 2^m`, `n = Mn'`, `\lvert T\rvert = t`. For
+> `0 ≤ a < m` put **`w_a := \max_C\lvert T ∩ C\rvert`, the maximum over cosets `C` of `μ_{2^a}`** (so `w_0 = 1` always,
+> `T` being a set; `w_1 ≤ 2`; `w_a ≤ \min(2^a, t)`), and `w := \max_{0≤a<m}w_a ≤ M/2`. If
 > > **`w\,t < q^{2/n'}`** — equivalently **`n'\big(\log_2w + \log_2t\big) < 2\log_2q`** —
 > then `T` is a union of cosets of `μ_M`. Hence **no window-degenerate base exists over `F` below that threshold.**
+> *(Level-wise form, which is what the instantiations use: it is enough that `μ(α_a) < q^{2/n'}` for each `a < m`
+> separately, and `μ(α_a) ≤ w_a t` with `w_0 = 1`.)*
 
-*Proof.* Let `\tilde T` be the Teichmüller lift and `α_a := p_{2^a}(\tilde T) = Σ_{x∈\tilde T}x^{2^a} ∈ ℤ[ζ_{n/2^a}]`,
-`0 ≤ a < m`. For odd `b` with `2^ab < M`, `ς_b(α_a) = p_{2^ab}(\tilde T) ∈ 𝔓`, so `α_a` lies in the intersection of the
-`\lvert J_a\rvert = M/2^{a+1}` distinct primes `ς_b^{-1}𝔓` (distinct because `D(𝔓)=1`). The ring `ℤ[ζ_{n/2^a}]` has
-degree `h_a = n/2^{a+1}`, so by the multi-prime gate C1.3 either `α_a = 0` or
-> `μ(α_a) ≥ q^{2\lvert J_a\rvert/h_a} = q^{2M/n} = q^{2/n'}` — **the same floor at every level `a`**
-(this is §65(c)'s "`q^{2a/n}` at every level", with the exact count `\lvert J_a\rvert = M/2^{a+1}` in place of the
-continuous `a/2`). For the mass: the multiplicity of a value in the multiset `\{x^{2^a}\}` is `\lvert T ∩ C\rvert` for a
-coset `C` of `μ_{2^a}`, and folding `ζ^b ↦ ±ζ^{b \bmod h_a}` pairs a value with its antipode, so every coefficient
-satisfies `\lvert c_i\rvert ≤ w` while `Σ_i\lvert c_i\rvert ≤ t`; hence `μ(α_a) = Σ_ic_i^2 ≤ w\,t`. Under the hypothesis
-`α_a = 0` for every `a`, so by Galois `p_j(\tilde T) = 0` for every `j` with `M ∤ j`, and M2 (Fourier inversion) makes
+*Proof.* Let `\tilde T` be the Teichmüller lift and `α_a := p_{2^a}(\tilde T) = Σ_{x∈\tilde T}x^{2^a}`. **Where it
+lives:** `x ↦ x^{2^a}` maps `μ_n` into `μ_{n/2^a}`, so `α_a ∈ ℤ[ζ_{n/2^a}]`, a ring of degree
+> **`h_a = n/2^{a+1} = Mn'/2^{a+1}`**,
+and `𝔓 ∩ ℤ[ζ_{n/2^a}]` is a prime of norm `q` (`D(𝔓) = 1`, so every prime in the tower has residue degree `1`) — that
+is what licenses the descent. **How many conjugates:** for odd `b` with `2^ab < M`, `ς_b(α_a) = p_{2^ab}(\tilde T) ∈ 𝔓`,
+so `α_a` lies in the intersection of
+> **`\lvert J_a\rvert = \#\{b \text{ odd} : 2^ab < M\} = M/2^{a+1}`**
+distinct primes `ς_b^{-1}𝔓` (distinct because `D(𝔓) = 1`). **The exponent, written out:**
+> `\dfrac{2\lvert J_a\rvert}{h_a} = \dfrac{2\,(M/2^{a+1})}{Mn'/2^{a+1}} = \dfrac{2}{n'}` — **independent of `a`**,
+so by the gate above either `α_a = 0` or `μ(α_a) ≥ q^{2/n'}`. (This is NS1003 §65(c)'s "the same energy floor at every
+level", with the exact count `M/2^{a+1}` in place of the continuous `a/2`.) **The mass:** the multiplicity of a value in
+the multiset `\{x^{2^a} : x ∈ T\}` is `\lvert T ∩ C\rvert ≤ w_a` for the coset `C` of `μ_{2^a}` above it; folding
+`ζ^b ↦ −ζ^{b−h_a}` for `b ≥ h_a` pairs a value with its antipode, so each power-basis coefficient is a **difference of
+two such multiplicities**, `\lvert c_i\rvert ≤ w_a`, while `Σ_i\lvert c_i\rvert ≤ Σ_C\lvert T∩C\rvert = t`. Hence
+> `μ(α_a) = Σ_ic_i^2 ≤ (\max_i\lvert c_i\rvert)·Σ_i\lvert c_i\rvert ≤ w_a\,t`.
+Under the hypothesis `α_a = 0` for every `a < m`, so by Galois `p_j(\tilde T) = 0` for every `j` with `M ∤ j`
+(`v_2(j) = a < m` and `j = 2^ab` gives `p_j = ς_b(α_a) = 0`), and M2 (Fourier inversion, `n` invertible) makes
 `\tilde T` — hence `T` — a union of cosets of `μ_M`. ∎
 
 *Two remarks.* (i) The gate is governed by `n'` alone, not by `M`: **the quotient polygon is what prices this stratum**,
-in agreement with §216's reading that `n'` carries the information. (ii) `w > 1` is not an obstruction when `T = −T`:
-then `T = S ⊔ (−S)` with `S` pair-free, `p_j(T) = 0` for odd `j` identically and `p_{2i}(T) = 2p_i(S^2)`, so the instance
-descends to `(n, M, t) ↦ (n/2, M/2, t/2)` **with `n'` and therefore the floor unchanged** and the mass halved. The
-descent terminates at a pair-free instance, where `w = 1` and the condition is `t < q^{2/n'}`.
+in agreement with §216's reading that `n'` carries the information. (ii) `w_a > 1` is not an obstruction when `T = −T`:
+then `T = S ⊔ (−S)` with `S` pair-free, `p_j(T) = 0` for odd `j` identically and `p_{2i}(T) = 2\,p_i(S^2)` with `2 ∉ 𝔓`,
+so the instance descends to `(n, M, t) ↦ (n/2, M/2, t/2)` **with `n'` and therefore the floor unchanged** and the mass
+halved. The descent terminates at a pair-free instance, where every `w_a = 1` and the condition is `t < q^{2/n'}`.
 
 ### C11.5 Expected size `[D]` (first moment, not a bound)
 Candidates: `\binom{n}{t}` sets, `M−1` conditions each of probability `q^{-1}`, so
@@ -688,19 +718,54 @@ dictionary must close separately* (C9.3), since rank two does not imply a finite
 leave the hypothesis and become theorems.
 
 ### C11.7 Instantiation at the prize parameters `[P]` (the only section with numbers)
-`q = r`, `\log_2q = 254.857` (C1.1); horizon polygon `n' = 128`; the first (Rank₂) instance `(M,e) = (4,2)`, so `n = 512`,
-`t = 8`. Floor `q^{2/n'} = r^{1/64} = 2^{3.982} = 15.80` — *the same constant as C1.2's `256`-gon gate `G_8`, because
-`n' = h_8`.* Levels: `a = 0` has `\lvert J_0\rvert = 2` (`j = 1, 3`) and mass `≤ t = 8 < 15.80`; `a = 1` has
-`\lvert J_1\rvert = 1` (`j = 2`) and mass `≤ t + 2p_a` (`p_a` antipodal pairs), which is `≤ 14 < 15.80` for `p_a ≤ 3`,
-while `p_a = 4` means `T = −T` and the descent of C11.4(ii) applies. So:
-> **`[P]` `⟨r⟩`: the window stratum is empty at `(M,e) = (4,2)` on the prize's horizon polygon** — the `V = ∞` branch
-> of (NA₂) is closed, unconditionally and symbolically.
+`q = r`, `\log_2q = 254.857` (C1.1); horizon polygon **`n' = 128`**; the first (Rank₂) instance `(M,e) = (4,2)`, so the
+gate is applied **at conductor `n = Mn' = 512` (level `a = 0`) and at `n/2 = 256` (level `a = 1`)**, with `t = 8`,
+`m = 2`. Exponent chain, written out: `2/n' = 2/128 = 1/64`, so
+> `q^{2/n'} = r^{1/64} = 2^{254.857/64} = 2^{3.9821} = \mathbf{15.80}`
+— the same constant as C1.2's `256`-gon gate `G_8 = r^{2/h_8} = r^{2/128}`, because `n' = h_8 = 128`. *(The two nearby
+values, for checking: `r^{1/32} = 2^{7.964} = 249.74 = G_7` and `r^{1/128} = 2^{1.991} = 3.975`.)* Level by level:
 
-Reach, parametrically: pair-free instances close whenever `t < 15.80`, i.e. `t ≤ 15` — that is `(M,e) = (4,2)` and
-`(4,3)` and nothing beyond; `(8,2)` has `t = 16` and sits exactly at the wall. (For comparison, the first moment at
-`(4,2)` is `2^{56.7 − 3·254.857} = 2^{−708}`, against `2^{−453}` for the alias locus containing it — the ratio `q`
-of C11.5.) The remaining window instances, `t ≥ 16`, are `𝓛(n,a)` above dimension `h` — where NS1003 §65(c) records
-"no known route" and `(C𝔭)` is infeasible (C6.3). **This is the whole symbolic yield of the stratum, and it is small.**
+| `a` | `h_a = Mn'/2^{a+1}` | `\lvert J_a\rvert = M/2^{a+1}` | `2\lvert J_a\rvert/h_a` | floor | mass bound | verdict |
+|---|---|---|---|---|---|---|
+| `0` | `512/2 = 256` | `2` (`j = 1, 3`) | `4/256 = 1/64` | `15.80` | `w_0t = 1·8 = 8` | `α_0 = 0` |
+| `1` | `512/4 = 128` | `1` (`j = 2`) | `2/128 = 1/64` | `15.80` | `≤ t + 2p_a` (`p_a` `=` antipodal pairs); `≤ 14` for `p_a ≤ 3`; `p_a = 4` `⟹ T = −T` `⟹` descent C11.4(ii) `⟹ α_1 = 2e_1(S^2)`, mass `≤ 4` | `α_1 = 0` |
+
+Both levels vanish exactly, so `p_j(\tilde T) = 0` for every `j` with `4 ∤ j` and `T` is a union of `μ_4`-cosets — not a
+base. So:
+> **`[P]` `⟨r⟩`: the window stratum is empty at `(M,e) = (4,2)` on the prize's horizon polygon** — the `V = ∞` branch
+> of (NA₂) is closed, unconditionally and symbolically. *(The argument uses `w_0 = 1` at level `0`, which is free — `T`
+> is a set — and at level `1` the sharper count `t + 2p_a` together with the `T = −T` descent, not the crude `w_1t = 16`,
+> which sits above the floor. No input from A7.2, the spread inequality or `(Rank₂)⟨0⟩` is used.)*
+
+Reach, parametrically. Pair-free instances (`w = 1`) close whenever `t < 15.80`, i.e. `t ≤ 15`. **With `w` carried as a
+parameter the reach is `wt ≤ 15`, and this is the honest frontier:**
+
+| instance | `t` | `w ≤ M/2` | `wt` vs `15.80` | verdict |
+|---|---|---|---|---|
+| `(4,2)` | `8` | `≤ 2` | `16` — above | **closed anyway** by the level-wise argument above `[P]` |
+| `(4,3)` | `12` | `≤ 2` | `24` — above | **`[X]` retracted** (the draft claimed it outright). Level `0` closes (`12 < 15.80`); level `1` needs `t + 2p_a < 15.80`, i.e. `p_a ≤ 1`. Closed **only for `p_a ≤ 1`**; that is A7.2's conclusion, but A7.2 is `⟨0⟩` and by C3.4 applies to non-alias bases only, which is exactly the case already closed by transfer. **So `(4,3)` is open on the alias side.** |
+| `(8,2)` | `16` | `≤ 4` | `≥ 16` | open; at or above the wall even pair-free |
+
+(For comparison, the first moment at `(4,2)` is `2^{56.7 − 3·254.857} = 2^{−708}`, against `2^{−453}` for the alias
+locus containing it — the ratio `q` of C11.5.) The remaining window instances are `𝓛(n,a)` above dimension `h`, where
+NS1003 §65(c) records "no known route" and `(C𝔭)` is infeasible (C6.3). **The symbolic yield of the stratum is one
+closed case.**
+
+### C11.9 Errata to C11 (round 3, after review) `[P]`/`[X]`
+1. **`w` was indexed one step too high.** C11.4 first defined `w` over cosets of `μ_{2^{a+1}}` for `a < m`, whose top
+   member is `μ_M` itself — giving `w ≤ M−1` and, at `(4,2)`, `w = 3` on the surviving profile `(3,1,1,1,1,1)` of
+   §219.4(iv). The multiplicity that actually occurs in `\{x^{2^a}\}` is over cosets of **`μ_{2^a}`**, so `w_a ≤ 2^a`,
+   `w = \max_{a<m}w_a ≤ M/2`, and `w_0 = 1` always. Corrected in place; the *proof* was already written with `μ_{2^a}`,
+   so only the definition was wrong.
+2. **`(4,3)` "closed outright" is `[X]` retracted** — see the table above. `(4,2)` stands, and its argument is now
+   given level by level rather than through `wt`.
+3. **`h_a` and `\lvert J_a\rvert` are now written explicitly**, with the exponent chain `2\lvert J_a\rvert/h_a = 2/n'`
+   and the numeric chain `2/128 = 1/64`, `r^{1/64} = 2^{3.982} = 15.80`. *For the record, against the review: `h_a` is
+   `Mn'/2^{a+1}`, not `Mn'/2^a`; and `r^{1/64} = 15.80` while `r^{1/32} = 249.74` — the printed exponent was right
+   (`\log_2 r/64 = 3.982`), only unexplained. C1.2's table is the cross-check: `G_8 = r^{2/h_8} = r^{2/128}= 15.80`.*
+4. **Mass is now defined** (`μ(α) = ‖c‖_2^2` in the power basis) with the two-line derivation of the floor from
+   `Σ_σ\lvertσα\rvert^2 = h\,μ(α)` and AM–GM, and the term count `μ(α_a) ≤ w_at` is derived rather than asserted.
+5. **C11.3 carries `⟨0⟩`** (the archimedean face); marked at the header.
 
 ### C11.8 Proposed change of direction `[D]`
 The fold test demoted my own proposal, and the one new thing it left — C11.4 — is a function of `(w, t, n', q)` only.
@@ -710,5 +775,205 @@ from). C4.1's short/long classification is that audit's first column; C11.4 is i
 inequality, `\text{mass} < q^{2\lvert J\rvert/h}`, and everything on the wrong side of it is hypothesis, not theorem.
 That tells the other lanes exactly what to aim for — *conditions on the first record block, at the lowest conductor* —
 and it tells the chain note exactly which (GR_r) strata can ever be discharged.
+
+**The prize is not proved.**
+
+---
+
+## C12. The floor audit: the wall is **degree, not size** — the floor reaches exactly the conditions that are linear in the point multiset, because only those descend the fold tower; the reach index is `ϱ = h\log_2μ/(2\lvert J\rvert\log_2q)`, the mass wall is `q^{2/n'}` and is a **constant** in the field `[P]` / `[D]`
+
+*Symbolic; nothing computed or enumerated; everything parametric. `F` a field with `μ_n ⊂ F`, `\lvert F\rvert = q` prime,
+`q ≡ 1 \pmod n`, `𝔓` the prime of `ℤ[ζ_n]` with `ζ ↦ g`, `D(𝔓) = 1`; `n = Mn'` (period `×` labels), `t = \lvert T\rvert`,
+`h_v = 2^{v−1}` the degree of `ℤ[ζ_{2^v}]`, `B` the soundness budget, `ρ` the rate. Every prize number is confined to the
+two lines marked **⟦prize⟧**. This section answers the orchestrator's audit question; C11.8 proposed it.*
+
+### C12.1 The master criterion, and the three free moves `[P]`
+Everything the `r`-side can prove is one inequality. For a non-zero `α` in the intersection of `\lvert J\rvert` distinct
+conjugate primes above `q`, inside a ring of degree `h`, C1.3 gives `μ(α) ≥ Φ := q^{2\lvert J\rvert/h}`. So
+> **the floor bites `⟺ h·\log_2μ < 2\lvert J\rvert·\log_2q`**, i.e. `ϱ := \dfrac{h\log_2μ}{2\lvert J\rvert\log_2q} < 1`.
+
+Three moves change `(h, \lvert J\rvert, μ)` for free, and there are no others in this lane:
+| move | source | effect |
+|---|---|---|
+| **Newton** — a *full initial window* `e_1 = ⋯ = e_L = 0` is equivalent to `p_1 = ⋯ = p_L = 0` (`\mathrm{char}\,F > L`) | classical | mass `\binom tj ↦ t`: the only move that changes the *order of magnitude* of `μ` |
+| **Fold** — `p_{2^a}(T) = e_1(2^aT)`, the `a`-fold being a multiset of `t` points of `μ_{n/2^a}` | **NS1003 §32(c)** (the quadratic fold identity) | `h ↦ h/2^a` at mass `≤ w_at`, `w_a := \max_C\lvert T∩C\rvert` over cosets `C` of `μ_{2^a}`, `w_a ≤ \min(2^a,t)` |
+| **Galois** — `ς_b(p_j) = p_{bj}` for odd `b` | **NS1003 §65(i)** | one window of length `L` gives `\lvert J\rvert = ` its odd frequencies `= ⌈L/2⌉` on a single element |
+
+*Two consequences, both structural.* **(i)** For a *window*, folding does **not** improve `ϱ`: `h` and `\lvert J\rvert`
+halve together, so `ϱ` is the same at every level — this is C11.4's "the same floor at every level", and NS1003 §65(c)'s
+"`q^{2a/n}` at every level". **(ii)** For a *single* condition (`\lvert J\rvert = 1`), folding halves `ϱ` at every step.
+
+### C12.2 The audit table `[P]` (parametric; verdict `= ϱ`, "reached" iff `ϱ < 1`)
+
+| # | instance (shape of the condition) | element after the free moves | `h` | `\lvert J\rvert` | mass `μ` | reached iff |
+|---|---|---|---|---|---|---|
+| 1 | **(W)** initial window `e_1..e_L = 0` on `T ⊂ μ_n` — the window stratum, C11 | `e_1(2^aT)` at any level `a < \log_2L` | `n/2^{a+1}` | `L/2^{a+1}` | `≤ w_at` | **`n\log_2(w t) < 2L\log_2q`** |
+| 2 | **(F_a)** *one* condition that descends `a` folds: `p_{2^a}(T) = 0` | `e_1(2^aT)` | `n/2^{a+1}` | `1` | `≤ w_at` | **`n\log_2(2^at) < 2^{a+2}\log_2q`** |
+| 3 | **(R_j)** one record `e_j = 0`, `j ≥ 2`, **no** window (Newton unavailable) | `e_j` itself — does not descend | `n/2` | `1` | `≤ \binom tj` | `n\log_2\binom tj < 4\log_2q` |
+| 4 | **(NA_k)** a `k×k` minor of the record matrix — the alias condition proper | a product of `k` records — does not descend | `n/2` | `1` | `≤ k!\prod_i\binom t{j_i}` | `nk\log_2\binom tj ≲ 4\log_2q` |
+| 5 | **(E₂)** `e_2 = 0` via §32(c): `e_1(T)^2 = e_1(2T)` — *quadratic*, so it descends only as a relation at the **full** conductor | `e_1(T)^2 − e_1(2T)` | `n/2` | `1` | `≤ t^2+t` | `n\log_2(t^2+t) < 4\log_2q` |
+| 6 | **(IB″)** an incidence determinant, `ρ×ρ`, row masses `μ_i` (C3.1(ii)) | a minor — does not descend | `n/2` | `1` | `≤ \prod_iμ_i` | `\prod_iμ_i < q^{4/n}` |
+| 7 | **(★′)** a defect in the window ideal: **linear**, but with coefficient box `β` on `\lvert A\rvert` coordinates | the defect vector itself | `n/2` | `L/2` | `≤ β^2\lvert A\rvert` | `β^2\lvert A\rvert < q^{2L/n}` |
+| 8 | **(Step B-2)** a collision of two subset-product ratios with `\lvert J_i\rvert = c` (see C12.5) | `N_1D_2 − N_2D_1` — does not descend | `n/2` | `1` | `≤ 2·4^{c}` | `n(2c+1) < 4\log_2q` |
+
+> **⟦prize⟧** `q = r`, `\log_2q = 254.857` (C1.1); horizon polygon `n' = 128`; first (Rank₂) instance `(M,e) = (4,2)`, so
+> `n = 512`, `t = 8`, `L = 3`. Floors: `q^{2/256} = 3.97`, `q^{2/128} = 15.80` (`= G_8`), `q^{2/64} = 249.7` (`= G_7`).
+> **1 (W):** level-wise, `μ(α_0) = w_0t = 8` and `μ(α_1) ≤ 14` vs `15.80` — **reached** (C11.7; the crude `wt = 16` is
+> *not*, which is why the reach column must carry `w`). **2 (F_a):** `a = 0` out by `2.0×`; `a = 1` `μ ≤ w_1t = 16` vs `15.80`
+> — **at the wall**; `a = 2` `μ ≤ 32` vs `249.7` — **reached, with a factor `7.8` of room.** **3 (R_2):** `\binom82 = 28`
+> vs `3.97` — out by `7×`. **4 (NA_2):** `μ ≲ 1568` vs `3.97` — out by `395×`. **5 (E₂):** `μ ≤ 72` vs `3.97` — out by
+> `18×`. **6 (IB″):** `≥ 36^3` vs `3.97` — out by `≥ 10^4×`. **7 (★′):** `330` vs `15.80` — out by `20.9×` (C5.1, known).
+> **8 (Step B-2):** `c ≈ 62`, `h\log_2μ ≈ 256·125 = 32\,000` against `2\log_2q = 510` — **out by `≈ 63×` in the exponent**,
+> i.e. by more than `2^{31\,000}` in mass.
+
+### C12.3 Where the wall is, in closed form `[P]`/`[D]`
+Rows 3–6 and 8 fail for one reason and rows 1–2 succeed for one reason, and it is **not** size:
+> **A condition is within the floor's reach iff (i) it is *linear in the point multiset* — equivalently, some fold of it
+> is `e_1(2^aT) = 0` — and (ii) its coefficient vector has `ℓ^2`-mass below `q^{2\lvert J\rvert/h}` at the lowest
+> conductor it descends to. (i) is the **shape**; (ii) is the **size**; and (i) is the wall.**
+
+Because folding drives both `h` and the conductor down for free, *size is never the binding constraint for a linear
+condition* — at the bottom of the tower `e_1` of the full fold is a rational integer of absolute value `≤ t < q`, so it
+vanishes identically, and the whole tower of gates is that triviality propagated upward (C5.4, restated with a reason).
+What is binding is whether the condition **survives the descent**. A power sum does; a full initial window does, by
+Newton; a product of records, a minor, an incidence determinant and a single record `e_j` (`j ≥ 2`) do not, because they
+are not values of a linear functional on the points. **Degree in the points, not mass, is the wall.** This gives C4.1's
+short/long table a mechanism instead of a measurement, and it explains C8.3's "norms are saturated" without reference
+to any prime.
+
+For the size half, the wall has a closed form. With the maximal Galois yield of a window (`\lvert J\rvert = L/2`,
+`h = n/2`, `L ≈ M`, `n = Mn'`) the floor is
+> **`\text{wall} = q^{2/n'}` — it depends on the number of labels of the quotient polygon and on nothing else** (not on
+> the period, not on the conductor, not on `t`).
+
+And `n'` is pinned by information, not by choice: §213.5/§216 give `n' ≈ \log_2B`, `B = ε\lvert F\rvert`. Hence
+> **`\text{wall} ≈ q^{2/\log_2B} = 2^{\,2\log_2q/\log_2(ε\lvert F\rvert)}` — a *constant*, independent of the size of the
+> field.** At a self-dual parameter point (`\log_2B ≈ \tfrac12\log_2q`) the wall is `≈ 2^4`, whatever `q` is.
+
+`[D]` **Consequence for the programme.** No choice of prime, and no growth of the field, moves the `r`-side gate: making
+`q` larger raises the floor and raises `n'` in the same proportion. The only lever is a *coarser* fold (smaller `n'`),
+and `n'` is fixed by the budget. So the `⟨r⟩` residue of (GR_r) cannot be shrunk by parameters — only by choosing
+conditions of the right **shape**. This is the exact, parametric form of C8's "(K) is a hypothesis on the prime".
+
+### C12.4 The second shape, named early (rider 1) `[P]`
+Row 2 is the second shape and it is not "two record blocks at half the conductor" — it is **one** condition at
+`2^a`-fold depth:
+> **(F_a) `[P]` `⟨r⟩` — *a single vanishing condition that can be written as `p_{2^a}(T) = 0`, i.e. "the first record of
+> the `a`-fold of `T` vanishes", is decided by the floor as soon as `n\log_2(2^at) < 2^{a+2}\log_2q`; each further fold
+> halves the left-hand side's effective weight.*** **⟦prize⟧** at `n = 512`, `t = 8` this holds from `a = 2` on, with a
+> factor `7.8` of room at `a = 2` — i.e. **any single condition expressible as a vanishing first record of a twice-folded
+> `8`-point set is a theorem over `𝔽_r`, not a hypothesis.**
+
+*Guidance to the lanes, sharpened from C11.8.* Not "the first record block at the lowest conductor" but: **write the
+condition as a linear functional on the point multiset, then fold it as far as it will go.** If it cannot be written
+linearly, no conductor and no prime will help it; if it can, it is already within reach two folds down. Lane A's
+`⟨0⟩` steps should be reported in that coordinate: *for each step, the degree of the condition in the points, and the
+number of folds it survives.*
+
+### C12.5 (Step B-2): out of reach, and of the worse kind — with one escape `[D]`
+(Step B-2) — *for every non-collapsing pencil, the pair parts pierced at layer 1 have polygon record ratio number at
+most `(1/n')\binom{n', r−2}`* — is a `\mathrm{PGL}_2` incidence statement. Its `𝔽_r` status splits by C2's Reading:
+1. **If it is a count of layer-1 certificates of a comb line** (label sets, transported), then **no gate is needed**:
+   C3.3 proves layer 1 lifts along *every* lift of the line, and layer 1 of an `𝔽_r` line is never larger than layer 1
+   of a characteristic-`0` line, both being counts of label sets. It transfers for free.
+2. **If it is an incidence count among ratios of records of polygon sets** (the "record ratio number" — §213.3's
+   subset-product ratios `∏_{y∈J}(z−y)/(z'−y)`, O026 §167's product set), then a failure is a collision
+   `γ_{J_1} ≡ γ_{J_2} \bmod 𝔓`, i.e. `N_1D_2 − N_2D_1 ∈ 𝔓`. That is *set-only*, hence an **alias** in the C3.4 sense and
+   in principle priceable — but row 8 prices it: mass `≤ 2·4^{c}` with `c = r−2`, degree `2c` in the points, and it
+   **does not descend a single fold**. **⟦prize⟧** out by `≈ 63×` in the exponent. **Out of reach like the long sums,
+   and by the shape test of C12.3 permanently so.**
+3. **If the pencil's base points `z, z'` are arbitrary elements of `𝔽_r`**, it is *line-dependent*: not an alias at all,
+   no gate applies even in principle, and the only bridge is lifting (C3.2) or O026 §161(b)'s attacker-free
+   reformulation. It then belongs to **(IB″)**, not to (NA).
+
+> **Verdict `[D]`.** *Out of reach of the floor in readings 2 and 3; free in reading 1.* The deciding question, and the
+> one I need answered by Lane A or O: **is the quantity counted a function of the point set alone, or does it involve
+> the pencil's base points as arbitrary field elements?** If the former, (Step B-2) over `𝔽_r` is an (NA)-clause that
+> will never be discharged symbolically and must be carried in (GR_r) with its first moment. If the latter, it is
+> (IB″) and needs the attacker-free reformulation, not a gate. **In neither case should Lane A spend effort making its
+> characteristic-`0` proof "transferable": the shape is wrong, and no rewriting of a degree-`2c` incidence condition
+> makes it linear in the points.** The one thing that *would* change the answer is a reformulation of (Step B-2) as a
+> statement about **power sums of the pair parts** — degree one — which is what C12.4 says to look for.
+
+**The prize is not proved.**
+
+---
+
+## C13. Lane G's layer-2 residue (O026 §170(C)) priced: a twelve-term sum sits **just under** the wall — `(K)` at layer 2 term (C) is **in reach at the quotient conductor**, by `15.80/12 = 1.32×`, on the locus where at most one pair of the twelve monomials merges `[P]` / `[D]` / `[C]`
+
+*Symbolic; nothing computed or enumerated. Handed over by Lane G: three incidences are concurrent iff
+`D := \det[\,x_iy_i,\ x_i+y_i,\ 1\,]_{i=1,2,3} = 0`, and over `ℚ` Lam–Leung at `2` forces the twelve terms to cancel in
+six antipodal pairs. Over `𝔽_r` the antipodal theorem fails, so term (C) is `(K)` at layer 2. Parametric throughout;
+prize numbers only in the line marked **⟦prize⟧**. This is the first concrete, bounded instance of `(K)` the programme
+has produced, and by C12.3's criterion it is of the one shape that can become a theorem.*
+
+### C13.1 The object, and why it is the right shape `[P]`
+Expanding by the last column, `D = Σ_{i<j}\big(P_iS_j − P_jS_i\big)` with `P_i := x_iy_i`, `S_i := x_i+y_i`, i.e.
+> **`D = Σ_{k=1}^{12}ε_k\,m_k`, `ε_k ∈ \{±1\}`, each `m_k` a monomial of degree `3` in `x_1,y_1,x_2,y_2,x_3,y_3`**
+(`x_1y_1x_2, x_1y_1y_2, −x_1y_1x_3, −x_1y_1y_3, −x_1x_2y_2, −y_1x_2y_2, +x_1x_3y_3, +y_1x_3y_3, +x_2y_2x_3, +x_2y_2y_3,
+−x_2x_3y_3, −y_2x_3y_3`). If the `x_i, y_i` are `2`-power roots of unity, every `m_k` is one too, so `D` is a **signed
+sum of twelve roots of unity** — a *linear* functional on a multiset of twelve points. By C12.3 that is exactly the
+shape the floor can decide: degree one in the points, and it descends the fold tower. It is the shortest such object in
+the programme.
+
+### C13.2 The price `[P]` `⟨r⟩` (parametric)
+Let the `m_k` lie in `μ_N`, `N = 2^v`, `h = N/2`; `\lvert J\rvert = 1` (the Galois conjugates `ς_b(D)` are the
+determinants of the *dilated* configurations, so they give no second prime on the same element). By C11.4's gate,
+either `D = 0` in `ℤ[ζ_N]` or `μ(D) ≥ q^{2/h} = q^{4/N}`. Folding `ζ^b ↦ −ζ^{b−h}`, the coefficient vector `c` of `D`
+satisfies `Σ_i\lvert c_i\rvert ≤ 12`, so with `c_i` the signed multiplicity of the `k`'s landing at position `i`:
+
+| shape of the folded multiset | `μ(D) = Σ_ic_i^2` |
+|---|---|
+| the twelve `m_k` folded-distinct | `12` |
+| one same-sign merge (`\lvert c\rvert = 2`) | `14` |
+| one cancelling pair (opposite signs) | `10` |
+| **two** same-sign merges | `16` |
+| one same-sign triple | `18` |
+
+> **Theorem.** If `μ(D) < q^{4/N}` then `D = 0` in `ℤ[ζ_N]`, and the characteristic-`0` analysis applies verbatim:
+> Lam–Leung at `2` makes it the six-antipodal-pair matching, a finite problem with no conductor. Parametrically, with
+> the twelve monomials folded-distinct (`μ = 12`) and `N = 2n'` (so `h = n'`, floor `q^{2/n'}` — *the same constant as
+> the window gate of C11.4*), the condition is
+> > **`2n'\log_212 < 4\log_2q`, i.e. `n' < \dfrac{2\log_2q}{\log_212} = \dfrac{2\log_2q}{3.585}`.**
+
+### C13.3 Which conductor — the whole question `[P]`/`[C]`
+The floor is `q^{4/N}`, so the answer is decided by `N` and by nothing else:
+- **`N = 2n'`** (the `x_i,y_i` are square roots of quotient-polygon labels — the sheet group of §216.1, the torsor on
+  which the twisted sets live): `h = n'`, floor `q^{2/n'}`. **⟦prize⟧** `n' = 128`: floor `= r^{2/128} = r^{1/64} =
+  2^{3.9821} = 15.80` against `μ = 12` — **in reach, by `15.80/12 = 1.32×`**, i.e. `0.40` bits. The parametric frontier
+  is `n' < 142.2`; the prize sits at `128`, with `11\%` of room. **This is the thinnest live margin in the programme.**
+- **`N = n`** (the full polygon): floor `q^{4/n}`. **⟦prize⟧** `= 2^{0.00097} = 1.00067` against `μ ≥ 12` — the gate is
+  vacuous; **out of reach by `12×`**, and no argument of this kind can ever work there.
+- **Below `2n'`:** if the configuration lies in `μ_{2n'/2^a}`, `h` halves and the floor is **squared** at every step
+  (C12.1(ii), `\lvert J\rvert = 1`): at `a = 1` it is `249.74` — reached with a factor `20.8` of room.
+> **So the one thing I need from Lane G is the conductor of the `x_i,y_i`.** At `2n'` or below it is a theorem; at `n`
+> it is a hypothesis. C1.2's table is the whole answer sheet, and C4.1 already lists "on the `256`-gon any sum of `≤ 15`
+> polygon points counted with multiplicity" in its **short** column — Lane G's object is the twelve-term member of a
+> list this lane banked in round 1.
+
+### C13.4 The residue, and why it is a different and easier object `[D]`/`[C]`
+The gate fails only when `μ(D) ≥ 16`, i.e. when **two or more pairs of the twelve monomials merge with equal sign**
+after folding. A merge `m_k = ±m_l` is, after cancelling common factors, a **multiplicative** relation among the six
+roots of unity — e.g. `x_1y_1x_2 = ±x_1y_1y_2 ⟺ x_2 = ±y_2` (a degenerate incidence), or
+`x_1y_1x_2 = ±x_2y_2x_3 ⟺ x_1y_1 = ±y_2x_3`. In exponents this is a **linear condition mod `2n'`**, not a vanishing
+sum. Hence:
+> **(C-res) `[C]` `⟨r⟩`** — *no concurrence of three layer-2 incidences has two independent equal-sign merges among the
+> twelve monomials of `D`.* Each merge is codimension one, so (C-res) is a statement about a codimension-`≥2` sub-locus,
+> and it is a question of **linear algebra over `ℤ/2n'`** — enumerable or excludable by Lane G directly, with no
+> cyclotomic content and no prime in it.
+
+`[D]` **Verdict, for the chain note.** *Term (C) of O026 §170 is within the floor's reach at the quotient conductor,
+with a margin of `1.32×`; it is out of reach at the full polygon conductor by `12×`.* If Lane G confirms `N ≤ 2n'` and
+discharges (C-res), **`(K)` at layer 2 term (C) is closed symbolically** — the first stratum of (GR_r) to be discharged
+by anything other than transfer, and by §229.3 it is where the constant of the safety half sits. If `N = n`, the honest
+final theorem is conditional **exactly here**, on (C-res) plus the twelve-term sum itself, and the chain note should
+name those two rather than gesture at (K).
+
+`[D]` **The general instruction this yields.** By C12.3 the mass wall is `q^{2/n'} ≈ 2^{2\log_2q/\log_2B}`, a constant
+(`≈ 16` at the prize). A vanishing sum of `T` terms at the quotient conductor has `μ ≈ T`. Therefore:
+> **any layer-2 residue that reduces to a vanishing sum of at most `\lfloor q^{2/n'}\rfloor` terms at the quotient
+> conductor is decided by the gate; one with more terms is not.** **⟦prize⟧** the cut is at **`15` terms**. Lane G's has
+> twelve. That is the number to design the next reduction against, and it is why this one works and a sixteen-term one
+> would not.
 
 **The prize is not proved.**
