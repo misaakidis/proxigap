@@ -52,7 +52,7 @@ correlated. Hence `a^* = \min\{a : \text{every line is safe at } a\}` is well de
 A polynomial vanishes at a polygon point iff its support has a signed perfect matching by diameters (§186.3).
 *Picture: an antipodal pair; it is the only additive cancellation there is.*
 
-**M2 — the comb** `⟨0⟩` `[P]` (§168 ruler; §195.3; §191). For a (signed) multiset `f` on `μ_n` and `M = 2^j`:
+**M2 — the comb** `⟨any⟩` (characteristic `∤ n`, `f` read in the field; exact for sets) `[P]` *(tag corrected from `⟨0⟩` — Lane C, C2: it is Fourier inversion on `ℤ/n`; the `⟨0⟩` inputs of T1 and Theorem A are M3 and M4 only)* (§168 ruler; §195.3; §191). For a (signed) multiset `f` on `μ_n` and `M = 2^j`:
 `p_k(f) = 0` for all `M ∤ k` `⟺ f` is constant on the cosets of `μ_M` `⟺ f ∈ (ν_M)`,
 `ν_M = ∏_{i<j}(1 + R^{n/2^{i+1}})` — Poisson summation on `ℤ/n`; the geometric series is the sampling comb. The
 *defect* of a set is the shortest representative of `1_T` mod `(ν_M)` (islands `+1`, holes `−1`); its charge is
