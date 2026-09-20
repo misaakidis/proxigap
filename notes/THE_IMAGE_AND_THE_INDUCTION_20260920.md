@@ -1827,3 +1827,40 @@ form must match four numbers — certs `10, 5662`, γ `10, 4241` — and the she
 
 **Two-point extrapolations throughout; not evidence. The prize is not proved; `a^*=8193` is the un-refuted target, and its
 safety is now pinned to one measurable quantity: the growth of the sheet-collapse.**
+
+---
+
+## 44. The cert→γ collapse is STRUCTURAL (identical across two primes), the sheet ℤ/2 is the primary term, and a second unnamed structural collapse gives the odd multiplicities (2026-09-21; `[T]` exact)
+
+*The decisive test the peer's framing pointed at: is the certificate-to-γ collapse structural (a real char-0 symmetry) or
+accidental (mod-`q` coincidence)? Answer: **structural**, and this settles two things at once.*
+
+**44.1 Structural, not accidental** `[T]`. Ran `(32,16,3)` at **two primes**, `q_1 = 1179649` and `q_2 = 2013265921`. The twist
+γ-partition of the 5662 certificates is **identical**: `4241` classes both times, `0` classes differ, same multiplicity
+histogram `{1:2971, 2:1175, 3:61, 4:21, 5:8, 6:2, 7:2, 8:1}`. So the collapse is a **char-`0` phenomenon**, and — crucially —
+> **the `𝔽_r` γ-count equals the char-`0` γ-count** (no further mod-`r` merge over these primes): item 8's feared
+> "systematic mod-`r` collapse hiding values" is **not** happening, but it is **not needed**, because the char-`0` collapse
+> already puts γ under budget (`4.8\,C_1 < 13.28`). The specialization ordering (§38) is here an **equality**.
+
+**44.2 The primary term is the sheet ℤ/2, exactly** `[T]`/`[P]` (proxigap-24's map, verified). On `T_2 = T ∪ \{hole\}` the sheet
+flip is the **shift by `n/2`**: `T_2 ↦ T_2 + 16`. Verified γ-preserving **2098/2098** where defined. *(My earlier iota
+mis-coded by acting on `T` not `T_2`; the hole is what breaks the symmetry on `T` — restoring it makes the map the exact
+rotation-by-16 of the `2n'`-gon, which is why it read as "not dihedral".)* It is a **partial** map (defined on `37\%`, needs
+`16 ∈ T_2`) with **no fixed points**, pairing `2098` certs `→ 1049` γ, i.e. `1049` of the `1421` excess. *This is the factor
+`2` in item 5's "half-transversal (`2t`)" role — a place `K` double-counts values.*
+
+**44.3 A second, structural collapse — the odd multiplicities** `[T]`/`[C]`. A single ℤ/2 caps multiplicity at `2`; the
+observed histogram runs to `8` with **odd** entries (`3, 5, 7`), so **there is a further collapse, and it is not a `2`-group**
+(a `2`-group gives only powers of `2`). It is structural (44.1) but unnamed. In the `71` odd (`≥3`) classes, a mult-`3`
+class is typically **one sheet-pair (shift-16) plus a third certificate related by a non-sheet relation** (`0` or `1`
+shift-16 pairs among the three). So `γ`-class `=` sheet-ℤ/2 orbit `×` (a second structural relation), the second accounting
+for the residual `372` excess and every mult `≥ 3`.
+
+**44.4 What this settles and what it leaves** `[D]`/`[C]`. *Settled:* the collapse is real (char-`0`, prime-independent), so
+the observed growth of the multiplicity (`1.00 → 1.34`) is a genuine phenomenon, **supporting the peer's growing-collapse
+reading over item 8's `≈1`** — item 8's `≈1` would need the sheet ℤ/2 and the second collapse both to vanish, contradicting
+44.2–44.3. *Left open:* the **name and growth law** of the second collapse decide the value at `n'=128` — a single further
+commuting involution caps multiplicity at `4` (then `a^*=8193` might fail), a tower lets it grow (then it holds); odd
+multiplicities already show it is **neither a pure `2`-group nor an accident**, so it is a genuine non-group algebraic
+non-injectivity of the γ-map. **Two-point in `n'`; not evidence. The prize is not proved; `a^*=8193` un-refuted, its safety
+pinned to the growth of a second, structural, non-group collapse that is now isolated but unnamed.**
