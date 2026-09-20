@@ -1243,3 +1243,53 @@ reflection-free (§28.2); `D`'s horizon list bound (`⟨0⟩`). *Established giv
 `a^* = 16385`; regimes (b), (c); (K) for the conditions in play; `D` over `𝔽_r`. *Open — exactly one item:* **(HT)**, the
 horizon-trivial second-moment count. **The induction closes iff (HT) does.** Working target `δ^* = ½ − 1/64 − 2^{-20}`;
 **the prize is not proved.**
+
+---
+
+## 30. (HT) by induction across octaves: the descent is real, the base is the irreducible core — and it is not proved (2026-09-21; ungated; honest assessment)
+
+*The user asked for (HT) by induction across octaves. The induction sets up cleanly and its descent step is provable; it
+bottoms out at one per-octave statement that is **the original open core of the whole programme**, renamed. I record the
+setup, the descent, and the exact irreducible input, and I do not claim (HT).*
+
+**30.1 (HT) is `(★)/(F)` restricted to trivial lines — not a new, easier statement** `[D]`. A horizon-trivial line has no
+comb certificate (regime c) and no mirror certificate (regime b), so its bad `γ` are exactly the ones **with no symmetric
+certificate** — the `E_F` of the chain note's `(★)/(F)`, open since it was written. §26–§29 stripped away everything that
+*could* be counted (layer one, the reflection stratum, `D`, the `𝔽_r` transfer); what is left is the residue that was
+always the point. *Calling it "a second-moment count" (§28.3) named the difficulty; it did not lower it.*
+
+**30.2 The descent step, which is real** `[P]` `⟨any⟩`. Fold `ℓ → ℓ_1` (same horizon, so `ℓ_1` is horizon-trivial too). A
+certificate `T = Q_0 ⊎ π^{-1}(T_1)` has, by §13.3 (this is where (GDL) earns its place), **`\lvert Q_0\rvert ≤ C_{d}²` unpaired
+points** at an overfull octave with head `d` — a *bounded* number, `≤ 20` for `d ≤ 3`. So `T_1` is a certificate of `ℓ_1`
+and `T` is `T_1` **dressed by a bounded unpaired set**. Hence
+> **`\#\{`certificates of `ℓ\} ≤ \big(\max_{T_1}\#\{`dressings of `T_1\}\big)·\#\{`certificates of `ℓ_1\}`,**
+
+and the dressing factor is at most `Σ_{u≤C_d²}\binom{n}{u} = n^{O(1)}` — polynomial in `n` of *bounded* degree, because the
+unpaired count is bounded independently of `n` (this is the whole force of §13). *The count descends with a polynomial
+factor per octave.*
+
+**30.3 Why the descent does not close it** `[X]` (of any hope that 30.2 suffices). A polynomial factor per octave compounds
+over `σ = \log_2 n` octaves to `n^{O(\log n)}` — **quasi-polynomial, and `C_1` is exponential**, so this is only useful if the
+factor is `≈ 1`, i.e. if **almost every dressing gives a `γ` already counted, or no `γ` at all**. That is exactly (HT) again,
+one octave down. The induction is therefore not a reduction in difficulty; it is a *reformulation*: (HT) holds iff, at each
+octave, a bounded unpaired dressing of a lower certificate almost never manufactures a **new** bad parameter for a
+trivial-stabiliser line.
+
+**30.4 The irreducible input, stated exactly** `[C]`. In the scroll (§25) a dressing manufactures a new `γ` iff it moves the
+`w`-record vector `W(T)` to a value not already realised, and two certificates coincide iff `W(T) = W(T')`. For a
+**symmetric** line those coincidences are forced in bulk (that is regimes b, c); for a **trivial** line the claim is that
+they occur only `O(1)` times:
+> **(Inc).** *For a line with trivial horizon stabiliser, the map `T ↦ W(T)` on overfull certificates is `O(1)`-to-one, and
+> its image has size `O(C_1)`.*
+
+This is an **incidence bound** — the number of bounded-weight dressings landing on a common scroll fibre — of the same
+species as list-decoding a Reed–Solomon code on the horizon polygon at its own capacity. The first moment is `≈ 0`
+(§28.3, §29.3) and §28.2 guarantees no symmetry hides in a trivial line, so there is *nothing structural forcing
+coincidences*; but "nothing forces them" is not "they do not happen", and I have **no elementary proof, and no proof, that
+(Inc) holds.** It is the genuine wall, and it is where the programme has always been (`(★)/(F)`, `(Loc)`, `(D′₂-dom′)` are
+this same bound in the earlier vocabularies).
+
+**30.5 Verdict.** The safety side of the corrected chain (`δ^* = ½ − 1/64 − 2^{-20}`) is reduced — cleanly, and with every
+symmetric and arithmetic stratum discharged — to the **single incidence bound (Inc)** on trivial-stabiliser lines. That is
+the most the induction across octaves can do: it isolates the core, it does not crack it. *I will not present (Inc) as
+"one clean statement away"; it is the hard theorem, and it is unproved.* **The prize is not proved.**
