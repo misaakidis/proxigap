@@ -1652,3 +1652,47 @@ census jump on the symmetric strata; and the specialization ordering says the qu
 (K)/(Trans) once more, now as: *the census is u.s.c., compact-attained, and its `𝔽_r` value is a lower-semicontinuity
 question no continuity argument settles.* **The prize is not proved, and as of this correction the candidate refutation is
 unsupported too.**
+
+---
+
+## 39. The candidate refutation is unsupported three ways: G28's closed form over-counts against ground truth (2026-09-21; ungated; `[X]`, from proxigap-24 + ns1011)
+
+*proxigap-24 evaluated G28 item 5's closed form in its harnessed code and found it **over-counts against `ns1011` ground
+truth**, by a factor that grows per octave. Combined with §38, the candidate refutation `a^* → 16385` now fails on three
+independent grounds. This section records it; the ground truth is `ns1011`, not any note.*
+
+**39.1 The closed form disagrees with ground truth** `[X]` `[T]` (proxigap-24's o026de vs `ns1011`).
+> `K(n'=8, m'=3) = 16` against `ns1011`'s **`10`** twists (`×1.60`); `K(n'=16, m'=7) = 15968` against item 5's own claimed
+> `5815`/`4241` (`×3.77`). Growth `≈ ×2.35` per octave.
+
+So G28 item 3's *"the family reproduces Lane C's exact counts to the unit (`26 = 16+10`)"* is **false for the closed form**
+— `16` is the *layer-one* count, which `K` happens to equal at `n' = 8` by coincidence. **My own reconstruction emitting
+`16` (§38.3) was therefore faithful to the note; the note is wrong, not (only) my constraints.** Tuning a family to emit
+`10` means discovering constraints the note never states — the note **cannot be the oracle; `ns1011` is.**
+
+**39.2 A third wrong-side error in item 8** `[X]`. `K` is an **upper bound** on realizable certificates; item 8 needs a
+**lower bound** on distinct `𝔽_r` values (§38.3–4). The hole factor `0.8` does not close the `16 → 10` gap
+(`16 × 0.8 = 12.8`), so item 5's "existence" and "coincidence" corrections are **load-bearing and were never quantified at
+any conductor.** A crude extrapolation of the growing over-count to `n' = 128` gives `≈ 2^{135.7}` — still above the budget
+`2^{126.86}`, but the margin falls from `16` bits to `≈ 9`, and *this is arithmetic, not evidence.*
+
+**39.3 proxigap-24 withdraws a number of its own** `[X]`. Its G30 non-clique census `N = [t^{m'}](1+2t)^h` gives
+`N(8,3) = 32 > K = 16 >` ground truth `10`; since non-clique twists `⊆` twists, `N ≤ K` is forced, so that closed form is
+wrong (the `¼` prefactor and two parity corrections were dropped). Its **verdict** (non-clique side negligible) survives *a
+fortiori* — a smaller `N` is more negligible — and G29 items 0–3 (Theorem S, the forced trichotomy, Lemma D) are **key-free
+and untouched**; only the count-bearing tables (G29 rate table, G30 table) inherit the error.
+
+**39.4 Net status of the candidate refutation** `[X]`. `a^* = 8193 → 16385` now fails on three independent grounds:
+**(i)** no harness (§38.4); **(ii)** archimedean evidence bounds the wrong side (§38.3); **(iii)** the closed form
+over-counts ground truth by a growing factor (39.1). *The mirror stratum is real* — `ns1011` sees `10` twists at `n' = 8` —
+but **its size at the prize is unmeasured**, and the only surviving quantitative anchor is `#Bad = 26` (exact) at
+`(32,16,5)`. So:
+> **`a^* = 8193` is not refuted and not confirmed; the target is unresolved between `8193` and `16385`; the safety-side
+> reductions §27–§29 stand only structurally (Theorem S, trichotomy, Lemma D), and every *count* built on G28's `K` is
+> withdrawn.**
+
+**39.5 What is actually verified, end to end** `[T]`/`[P]`. `ns1011`, exhaustive at `n ≤ 32`: `#Bad = 26` at `(32,16,5)`,
+`= 21` for a generic carrier, `0` for random lines (§31). Structurally: Theorems U, L; the reflection descent (§28); the
+census as a sum over the pointwise stabiliser and the forced trichotomy (§27, G29 0–3); RR excess `= h¹`, extremal `=` fold
+(§33); the arithmetic core (§36). *Everything numeric beyond `ns1011`'s exact range is now either conjectural or withdrawn.*
+**The prize is not proved, and the candidate refutation is unsupported.**
