@@ -11,6 +11,8 @@ The orchestrating session integrates results into `notes/THE_ORTHOCENTRE_THEOREM
 | C — lattice / curve arithmetic over `𝔽_r` | `LANE_C_ARITHMETIC.md` | (K), (K-a), (★′), transfer of the `⟨any⟩` theorems |
 | I — information / coding theory | `LANE_I_CODING.md` | the coding-theory frame (§211–§213): dictionary, literature, Step B on short interleaved codes, the twisted metric |
 | O — orchestration; frequency / matrix / polar route | orthocentre note §205– | the certificate matrix, spread / real form / equality, integration |
+| S — scout | `LANE_S_SCOUT.md` | "is this already banked?" — the **fold test, twice** (through the fold; at the archimedean place), on demand |
+| R — reviewer | `LANE_R_REVIEW.md` | adversarial review of every draft **before** it is committed: proofs, tags, attribution, consistency |
 
 Common rules: symbolic only; no enumeration of families; corpus first (`PRIZE_GRAPH.md`, `notes/PRIZE_PROOF_O026_20260902.md`,
 `notes/PRIZE_PROOF_NS1001_20260906.md`, the orthocentre note, the `proxigap-corpus` MCP); tags `[P] [T] [M] [C] [D] [X]` and field tags
@@ -48,7 +50,9 @@ after a round of tasks, **ask the lanes for insight and directions before assign
 - Settled since by O: "`μ = k` on cores" (G's expectation, A's question) is **false** — note §212: counterexamples `(63,1)`, `(2,4)`;
   true: same depth, `μ ≤ p−e`, `k ≤ e`, `μ + k ≤ p`, `μ = k = 2` exactly at depth one.
 
-**Round 2 (questions from the coding-theory frame) — prepared, NOT dispatched.** Questions in `LANE_I_CODING.md` I4. The message to
+**Round 2 (2026-09-20): six standing agents** — one per lane plus the scout and the reviewer, spawned on the user's instruction and **to be reused via SendMessage, never respawned** (ids in the session scratchpad `lane_agents.txt`). Each lane file is that agent's memory; the first round of the new agents is verification and bookkeeping, not new derivations. The round-1 agents (G, A, C) are superseded.
+
+**Round 1b addendum (questions from the coding-theory frame) — prepared, NOT dispatched.** Questions in `LANE_I_CODING.md` I4. The message to
 Lane A was sent and then stopped by the user before any work; nothing was sent to G or C. **Do not restart the lane agents
 without the user's say-so.**
 
