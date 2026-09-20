@@ -1696,3 +1696,39 @@ but **its size at the prize is unmeasured**, and the only surviving quantitative
 census as a sum over the pointwise stabiliser and the forced trichotomy (§27, G29 0–3); RR excess `= h¹`, extremal `=` fold
 (§33); the arithmetic core (§36). *Everything numeric beyond `ns1011`'s exact range is now either conjectural or withdrawn.*
 **The prize is not proved, and the candidate refutation is unsupported.**
+
+---
+
+## 40. Ground truth pinned: the ten twist γ at (16,8,3), verified two ways (2026-09-21; `[T]` exact)
+
+*proxigap-24 supplied the ten twist γ from `ns1011`; I reproduced them independently. This is the validation gate for any
+future family, and it corrects a conflation in §38–§39.*
+
+**40.1 The anchor is (16,8,3), and the split is real** `[T]`. Reproduced `ns1011`'s structured line
+(`φ_1 = \mathrm{ev}` at an odd point of the `2n'`-gon, `φ_2 = e_0 + ζ^3e_3`, carrier `x−1`): **`(26, 138)`** — 26 bad γ on 138
+certificates. Grouping by γ and classifying by the criterion **layer one `⟺` `T ∪ \{hole\}` antipodally closed** (G30 item 3,
+independent of the lost family code):
+> **16 layer-one + 10 twists**, and the ten twist γ (mod `q = 1179649`) are exactly
+> **`178651, 228143, 525090, 559945, 654559, 800419, 848099, 887138, 1050771, 1091420`.**
+
+My extraction and proxigap-24's agree to the value. *So the `26 = 16+10` split is ground truth, and G30 item 3's
+characterisation (layer one = the antipodally-closed/maximally-clique stratum) is **validated at (16,8,3)** even though
+G30 item 4's closed form is withdrawn (§39.3).*
+
+**40.2 Correction to §38–§39** `[X]`. The `26 = 16+10` anchor is **(16,8,3)** (`138` certificates), **not** `(32,16,5)`.
+`(32,16,5)` is a *different* line that also gives `#Bad = 26` but on `18{,}746` certificates / `15{,}599` directrix lines;
+both fold to `(n',m') = (8,3)`, so the comparison `K(8,3) = 16` vs ground truth `10` stands, but the two lines' certificate
+counts must not be quoted as one. Where §38.4/§39.5 wrote "`#Bad = 26` at `(32,16,5)`" the canonical anchor is
+"`(26,138)` at `(16,8,3)`".
+
+**40.3 The validation gate, and the clean open question** `[T]`/`[C]`. Any candidate twist family must emit **exactly these
+ten γ** at (16,8,3) — not ten values, these ten; the difference from an over-generating family (my §38.3 reconstruction
+emitted 16) identifies the missing constraint. The true family at `n' = 8` is already known from ground truth (§22): the
+`\binom72 = 21` mirror-symmetric sets (`T ∪ \{0\}` stable under `t ↦ 9−t`), giving `21` keys `→` `10` distinct γ. **G28's
+error is the closed form `K`, not the existence of the mirror family.** So the prize's open question is now clean and
+`ns1011`-anchored:
+> **count the distinct `𝔽_r` values of γ over the mirror-symmetric certificate family at `n' = 128`** — the true `keys → 𝔽_r`
+> collapse, which G28's `K` over-counts and item 8's archimedean evidence bounds on the wrong side (§38–§39).
+
+`(64,32,3)` folds to `(32,15)`, a genuinely different conductor; nothing there is recorded, and the family must reproduce
+these ten first (agreed with proxigap-24). **The prize is not proved; `a^*` is unresolved between `8193` and `16385`.**
