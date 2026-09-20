@@ -1602,3 +1602,53 @@ the position-space and limit-space minimizers of the same principle. *This is th
 programme is about symmetry: the excess census is a failure of the uncertainty principle to be strict, and it fails exactly
 on the tilings.* It is a reading, not a new theorem — (Trans) restated once more, now as "uncertainty is strict off the
 symmetric strata". **The prize is not proved.**
+
+---
+
+## 38. Compactness and uniform continuity — why the core is hard, and a correction to §37 and to the G28 target (2026-09-21; ungated; `[P]`/`[D]`/`[X]`)
+
+*Compactness is the analytic name for why the safety side is hard; the failure of uniform continuity is the census excess.
+A message from the parallel session (proxigap-24) also corrects §37's "archimedean" diagnosis and undercuts the G28 target
+accepted in §26–§29; both are semicontinuity facts, so they belong here.*
+
+**38.1 Compactness is the source of the difficulty** `[D]`. Line-space `ℙ^{2(n−N)−1}(𝔽_r)` is finite, hence compact, so
+`ε_{\rm mca} = \sup_ℓ \#\mathrm{Bad}(ℓ)` is a **maximum, attained** — the adversary's worst line *exists*. That is exactly why
+"generic lines are safe" does not finish: the bad lines are a set of relative measure `2^{-3{,}127{,}750}` (§32), but on a compact
+space a sup over a measure-zero set is still attained. **Compactness is the reason the measure bound of §31–§32 is not a
+proof.** The profinite limit makes it geometric: `μ_{2^∞} = \varprojlim` (fold tower) `= ℤ_2`, the Cantor set — *the smooth
+domain "toward infinity" is Fourier analysis on this compact group*, and the compact ultrametric **balls are the cliques**,
+which are the tiles, the minimum-uncertainty states (§37), the symmetric strata. Compactness `↔` balls `↔` symmetry.
+
+**38.2 Uniform continuity fails, and its failure is the excess** `[P]`/`[D]`. `\#\mathrm{Bad}(ℓ)` is **upper-semicontinuous**:
+`\{ℓ : \#\mathrm{Bad} ≥ k\}` is closed (a determinantal / symmetric subvariety), the generic value is the **minimum**
+(transverse, `≤ n'`, §32; toy `0`), and it **jumps up** on the closed symmetric strata (toy: `21` comb, `26` mirror). This is
+`h¹`-semicontinuity (§33) in another word. So the census is **not uniformly continuous** — the jumps are the whole
+phenomenon, and (Trans) is exactly "the u.s.c. jump is confined to, and bounded on, the symmetric strata." Where the census
+*is* continuous (the generic stratum) it is small; the failure of continuity *is* the excess.
+
+**38.3 The specialization ordering — a correction to §37, from proxigap-24** `[X]`/`[P]`. Reduction `ℤ[ζ] ↠ 𝔽_r` is a ring
+homomorphism: it **merges values, never splits them**. Hence, for the *same* family,
+> **`\#\text{keys} ≥ \#\{γ \text{ distinct over } ℂ\} ≥ \#\{γ \text{ distinct over } 𝔽_r\}`.**
+
+`[X]` **§37's "distinct-γ is archimedean, and mod-`q` over-counts" is wrong as stated.** My `16 > 10` at `n' = 8` cannot be a
+reduction of a char-`0` count of `10` (a homomorphism cannot split), so it is **over-generation** — my reconstructed family
+emits `γ` that are not bad (ground truth: `ns1011` gives `26 = 16 + 10` at `(32,16,5)`, so at most `10` twists exist over
+`𝔽_r`). The failure is the family's validity constraints (disjointness, hole-doubling), not a characteristic phenomenon.
+
+**38.4 The correction cuts against the G28 target of §26–§29** `[X]`. The ordering in 38.3 is a semicontinuity that **targets
+G28 item 8's evidence at the wrong end**: item 8's injectivity is archimedean (`|γ|` a monomial in real cyclotomic units,
+"keys `≈` values" sampled at `n' = 32`), which upper-bounds the char-`0` count — but the prize needs a **lower** bound on the
+**`𝔽_r`** count, the *smallest* of the three, and a mod-`r` collapse is exactly the systematic collision the archimedean
+measurement cannot see. And proxigap-24 reports that **G28 (commit `8b748c88`) shipped no harness** — one `.md` file — so its
+`[T]` claims (the `n' = 32` sampling, the `5815/4660/4241`, "reproduces Lane C to the unit") have no surviving evidence.
+> **Therefore the "corrected target" `δ^* = ½ − 1/64 − 2^{-20}` of §26–§29 is *not* established, and `a^* = 8193` is *not*
+> refuted — it is in doubt, pending a family validated against `ns1011`'s `26 = 16 + 10` and an actual `𝔽_r` count.** §26–§29
+> stand only as *"if G28 item 8 holds"*; that hypothesis is now itself unsupported. The working target reverts to unresolved
+> between `8193` and `16385`.
+
+**38.5 Verdict** `[D]`. Compactness says the sup is attained (the adversary exists); the failure of uniform continuity is the
+census jump on the symmetric strata; and the specialization ordering says the quantity the prize needs — distinct `γ` over
+`𝔽_r` — is the *smallest and hardest to bound below*, exactly the side no archimedean or char-`0` argument reaches. This is
+(K)/(Trans) once more, now as: *the census is u.s.c., compact-attained, and its `𝔽_r` value is a lower-semicontinuity
+question no continuity argument settles.* **The prize is not proved, and as of this correction the candidate refutation is
+unsupported too.**
