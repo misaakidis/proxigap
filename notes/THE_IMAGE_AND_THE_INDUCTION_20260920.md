@@ -953,3 +953,46 @@ line with a primitive envelope*
 attained, which is some evidence that rotations plus reflections are the whole story for comb lines. **What this does not
 cover:** hypotheses (i)–(iii) themselves; non-comb lines; hub lines with several functionals; `D` (§21.2); and (K).
 **The prize is not proved.**
+
+---
+
+## 24. The fold as an isogeny with torsion: two functors, and the sense in which lines become curves (ungated; † as in the header)
+
+**24.1 Two ways to fold** † `[P]`. The fold is the isogeny `[2] : 𝔾_m → 𝔾_m`, `z ↦ z² = w`, with kernel the torsion `μ_2`;
+on exponents it is the index-two sublattice `2ℤ ⊂ ℤ`, whose two cosets are the quadratures. A polynomial in `z` can be
+pushed down in two ways:
+
+| | restriction of scalars `\mathrm{Res}` | norm `\mathrm{Nm}` |
+|---|---|---|
+| formula | `Λ ↦ (Λ_0, Λ_1)`, `Λ = Λ_0(w) + zΛ_1(w)` | `Λ ↦ Λ(z)Λ(−z)` |
+| linear? | yes — **a line stays a line** | quadratic — **a line becomes a conic**, degree `2^s` after `s` folds |
+| rank | doubles (`2^s`-interleaved code) | stays `1` |
+| conserved | the McMillan degree (§8.4) | the point set: `\mathrm{Nm}\,Λ_T = Λ_{T²}` |
+| fibre | none (it is an isomorphism) | the sheet group `(ℤ/2)^{\lvert T²\rvert}` — *the torsion* |
+| used in | §3, §10–§19, FRI (§20) | §1 (the chord identity), §247's norm equation |
+
+`[T]` `\mathrm{Nm}(Λ_0 + γΛ_1) = \mathrm{Nm}Λ_0 + γB + γ²\mathrm{Nm}Λ_1`, and degree `8` in `γ` after three folds.
+
+**24.2 The norm cannot carry the certificate conditions** † `[P]`. Multiplying `S_γΛ_T ≡ Ω \pmod{z^D}` by its image under
+`z ↦ −z` gives `\mathrm{Nm}(S_γ)·Λ_{T²} ≡ \mathrm{Nm}(Ω) \pmod{w^{D/2}}` — a key equation on a **conic** of syndromes — but
+`\deg_wΛ_{T²} = t` while the modulus has halved, so its window `[t, D/2)` is **empty whenever `a ≤ N/2`** (at the prize
+`t = 516095 ≥ 262144`). *The norm keeps the points and loses the equations* — the "keeps position, loses precision" of lane
+entry A25.1, as a degree count. So the induction on **conditions** must run through `\mathrm{Res}`, where lines stay
+lines; the curve picture is about **locators**, not syndromes.
+
+**24.3 Where curves do the work: torsion points on a curve** `[D]`, inputs banked `⟨0⟩`. Under `\mathrm{Nm}` a pencil of
+locators becomes a rational curve of degree `2^s`, and a certificate is a **split member** of it: a point of the curve
+all of whose roots are torsion of order `n`. That is Manin–Mumford for a curve in a torus: *finitely many torsion points
+unless the curve is a torsion coset* — and **a torsion coset of locators is a family of cliques.** The chain note's T3(e)
+is this dichotomy with constants: *a rational family of degree `g` has fewer than `14g²` split members or is a family of
+cliques*; all but `13·P(Σ)` split members of a flat carry a movable clique. **At `g = M_h` that is `14M_h² = 2^{29.8}`,
+negligible against a budget of `2^{126.9}`** — which is why, in characteristic `0`, everything outside the clique families
+(and their reflections, §22–§23) is expected to be an error term `E_F`, not a main term.
+ What is missing is the reduction, not the bound: that the non-clique certificates of a **general** line lie on boundedly
+many rational curves of bounded degree (the chain note's "(S1): every pencil's pierced family lies in `≤ 14` classes").
+
+**24.4 Over `𝔽_r` "torsion" means "small order"** `[D]`. Every point of `𝔽_r^×` is torsion (§1.6), so Manin–Mumford is
+empty; the meaningful statement is about points of a curve in the **small** subgroup `μ_n²`, `n ≪ r^{3/4}`, where
+Stepanov-type bounds give `O(g·n^{2/3})` (`[S]`: Garcia–Voloch, Heath-Brown–Konyagin, Corvaja–Zannier; the corpus has
+Stepanov material in `notes/targetE_stepanov_average_orbit.md`, not re-read). At `n = 2^{20}`, `g = M_h`: about `2^{26}`
+— again negligible, *if* the same reduction to curves were available. **The prize is not proved.**
