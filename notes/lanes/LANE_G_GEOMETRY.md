@@ -2147,3 +2147,91 @@ forms symbolic, **nothing at `64` or `128`**. Owed, still: the rotation/comb rol
 count of split members per clique pencil, which item 5 identifies as the live quantity.
 
 **The prize is not proved.**
+
+## G31–G33. Ground truth at two conductors, the leading-exponent crossing, three retractions (one of them this lane's own), and the collapse of the chain to a single node `(O2ℤ)` `[P]` / `[T]` / `[X]` / `[D]`
+
+*Rounds 19–21. Harness: `experiments/o026dg_ground_truth_and_crossing.py` (~30 s; regenerates everything from
+`ns1011`'s exact engine or from closed forms — **nothing here depends on G28's family code, which never existed**).
+Reviewed and independently reproduced by the parallel session before commit. **The prize is not proved.***
+
+**G31. `[X]` The `T_m = ∅` relaxation of `ℤ`-safety(3) is false — refuted at the smallest conductor.** `T = \{0,1,4,5\}`
+on `μ_8` has `T_2 = ∅` and `e_3(T) = 0`; 4 such at `n = 8`, 200 at `n = 16`, exhaustive. **Mechanism `[P]` `⟨any⟩`**, for a
+full `μ_d`-coset `C = \{ξ : ξ^d = c\}`:
+> `∏_{x∈C}(1+ζ^xt) = 1 − (−1)^dc\,t^d` — for `d ≥ 4` there is no `t^1,t^2,t^3` term, so **`e_3(C ⊔ B) = e_3(B)` exactly**
+> (full cosets are *strippable*); for `d = 2` it is `1 − ct^2`, **even in `t`**, so a union of antipodal pairs kills
+> **every odd** `e_k`.
+
+Since `T_1 = ∅ ⟹ T_2 = ∅`, relaxing `m` **admits the antipodally closed sets** — precisely what the theorem exists to
+exclude. **`T_1 = ∅` is not the `m = 1` case of a tower; it *is* the condition**, and G30's octave reading of it, while
+structurally correct, points the wrong way. `[P]` The exact criterion is the campaign's own vanishing-sum principle:
+**`e_3(T) = 0 ⟺` the multiset of triple-sums of `T` is antipodally balanced mod `n`.** `[T]` At `n = 16` only `1.41%`
+of sets vanish against a hypothesis class of `9.8%` — the conclusion is far more general than the hypothesis, but not
+via a tower. *Corrected open question:* characterise the antipodally-balanced sets (cosets and antipodal closures are
+two families and miss `35%` of the locus at `n = 16`).
+
+**G32. `[T]` Ground truth at two conductors, and three retractions.** Regenerated from `ns1011`'s engine and
+classified by G30's criterion (layer one `⟺ T_2 = T ∪ \{`hole`\}` antipodally closed):
+ | `(n,N,a)` | `(n',m')` | `\#\mathrm{Bad}` | split | certs |
+ |---|---|---|---|---|
+ | `(16,8,3)` | `(8,3)` | `26` | `16` layer one `+ 10` twists | `138` |
+ | `(32,16,3)` | `(16,7)` | `6271` | `2030 + 4241` | `55310` |
+**So G30 item 3's characterisation is validated at two conductors**, independent of any family reconstruction. Then:
+ `[X]` **this lane's own G30 item 4** (`𝒩 = [t^{m'}](1+2t)^h`) is **withdrawn**: `𝒩(8,3) = 32` exceeds both `𝒦(8,3) = 16`
+ and the ground truth `10`, and non-clique twists are a subset of twists so `𝒩 ≤ 𝒦` is forced. The specialisation
+ dropped the `¼` prefactor and the parity corrections. *G30 items 1–3 and the item-5 verdict survive — a smaller `𝒩`
+ only makes the non-clique side more negligible.*
+ `[X]` **G28 item 5's `𝒦`**: its **growth rate** is wrong, not merely its constant — twists`/C_1` grows `×1.78` per
+ octave, `𝒦/C_1` grows `×4.19`. `𝒦(8,3) = 16` against `10`; `𝒦(16,7) = 15968` against `4241`. Item 3's *"reproduces
+ Lane C's exact counts to the unit"* is false **for the closed form** (`16` is the layer-one count, which `𝒦`
+ coincidentally equals); item 3's ground-truth numbers are correct.
+ `[X]` **G28 item 8's refutation of `a^* = 8193`**, and with it **G29's rate table "OVER at `ρ = ½`"**. Extrapolating
+ ground truth at its own rate gives `≈ 4.8\,C_1` at `n' = 128` — *under* the `13.28\,C_1` budget and beside the chain
+ note's banked `π`-pencil `3.97\,C_1`, which item 8 called an undercount by five orders of magnitude. **Two-point fit,
+ arithmetic not evidence** — G28 item 0's own lesson applies to it.
+ *Process note `[D]`:* G28 (commit `8b748c88`) shipped **one `.md` file and no harness**, against AGENTS.md's gate. Its
+ `[T]` claims had no surviving evidence and were unreproducible. That is the failure this entry exists to close.
+
+**G33. `[P]` / `[T]` The leading-exponent crossing: the answer point without any census of families.**
+> **`\log_2C_1(n') = n'H(p_{\rm eff}) − Θ(\log n')`, `p_{\rm eff} = (k'−2)/(n'−1)`** — *not* `H(ρ)`; the `−2` is a large
+> relative shift at small `ρ`. The exponent **doubles per octave** (`×2.28, 2.13, 2.07, 2.04, 2.02`) while the budget
+> `A = \log_2(ε^*\lvert𝔽\rvert) = 126.86` is **constant**. *A doubling sequence crosses a constant exactly once:*
+> **`n'^* =` largest power of `2` with `\log_2C_1 ≤ A`; `a^* = n/n'^* + 1`.**
+
+ | `ρ` | `n'^*` | `\log_2C_1` | margin | `a^*` |
+ |---|---|---|---|---|
+ | **`1/2`** | `128` | `123.13` | **`3.73` bits** `= 13.28\,C_1` | `8193` |
+ | `1/4` | `128` | `96.58` | `30.28` | `8193` |
+ | `1/8` | `128` | `60.43` | `66.43` | `8193` |
+ | `1/16` | `256` | `75.05` | `51.81` | **`4097`** `[C]` |
+`[C]` `a^* = 4097` at `ρ = 1/16` is **new and absent from `PRIZE_GRAPH`**; open on the leading-term input at that rate,
+*not* on arithmetic (`n' = 512` gives `160.95 > A`, checked). **Only `ρ = ½` is tight** — the other rows have `30`–`66`
+bits of slack, which converges with G29's saddle-point rate theorem by an independent route.
+`[P]` **Robustness.** A correction with `F(2n') = cF(n')` contributes `\log_2F = Θ(\log n')` bits (`≈ 2.26` for `c = 1.78`
+over three octaves); moving the crossing needs a **factor `2` in the leading exponent**, `≈ 123` bits at `n' = 128`. So
+no family with a uniformly bounded per-octave factor can move `a^*`. **Hypotheses `(H-unif)` uniform factor and
+`(H-few)` boundedly many families are load-bearing and are stated, not assumed.** *G28's `(5/4)^h = 2^{0.16n'}` was a
+**leading-term type error**, which is why it appeared to move `a^*` a whole octave.*
+
+**G33b. `[X]` The octave profile DP is a dead end — recorded so it is not rebuilt.** `[P]`/`[T]` the profile count is
+exact, a product over octaves (verified against brute force, zero mismatches, `n = 8, 16`):
+> `N(n;q_0..q_{s−1}) = ∏_s\binom{n/2^{s+1} − t_{s+1}}{q_s}2^{q_s}`, `t_{s+1} = Σ_{r>s}2^{r−s−1}q_r`,
+> and **overfull at octave `s` `⟺ Δ_{s+1} − 2Δ_s + d ≥ D`**, `Δ_s = Σ_{r<s}2^rq_r` — §10.4's defect mass, exactly.
+
+**But it cannot give the interference bound.** The never-overfull branch is *already* §10.4's theorem (`T = Δ ⊔ P`
+periodic), and overfull-by-profile is **necessary but not sufficient**, of order `\binom{n}{t} ≫ C_1`. What makes an
+overfull configuration rare is the **algebraic window realisation**, invisible to any profile count. `[D]` Also
+recorded: set-census enumeration dies at `n = 32` (`2^{32}`); above `n = 16` everything must be formula or engine.
+
+**G33c. `[D]` The chain collapses to one node, and it is `(O2ℤ)`.** `(L2b-hi)` *"no line exceeds `≈C_1` times a bounded
+factor"* and `(INT)` *"interference is subleading"* are **the same sentence**: *a long gap forces periodicity up to few
+defects* — which is `(O2ℤ)` verbatim (O026 §117). Given it, every pierced set lies in the periodic-plus-defect class
+and the defect is census-free, so both follow. **Both counting routes — this lane's overfull count and the parallel
+session's collapse count — retire as load-bearing.**
+> **Proposed route, mechanism not census.** §11.3 already holds both halves of an uncertainty principle and has never
+> been aimed at `(O2ℤ)`: *"flat spectrum = periodicity"* (a clique is an orthogonal basis of the `M`-window, so `t'`
+> cliques give `G = Mt'·I`, a plateau) and *"defects are the eigenvalues off the plateau"*, at most `\lvertΔ\rvert` of
+> them, each `O(M)`. A vanishing `a`-window makes the form singular, so the plateau `Mt'` must be cancelled by
+> off-plateau eigenvalues of size `O(M)`: **`\lvertΔ\rvert ≳ t'`. One cannot make a flat spectrum singular with few
+> defects.** Donoho–Stark/Tao shaped, one field-free statement in place of a product of two counts.
+
+**The prize is not proved.**
