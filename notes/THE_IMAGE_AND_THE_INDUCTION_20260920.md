@@ -340,3 +340,54 @@ price of (U), which is a condition on the set and not on the window. Its contrap
 The `n = 8` accident is the boundary case (`u = 2`, `d = 1`, `D = 3`); the tower-filter orbits of lane entry A26 are
 overfull at octave `0`. **What this does not give:** a *count* of overfull configurations, and anything for a general
 line, whose windows are filtered (§8.6). **The prize is not proved.**
+
+---
+
+## 11. Overfull windows counted, and the trigonometry of the diagonal and the eigenvalues (ungated; † as in the header)
+
+**11.1 The overfull census** `[T]` (exact; `experiments/ns1013_overfull_census.c`; sets containing the point `1`). Every
+window (head `d`, then `Z = D−d−1 ≥ 1` vanishing records) is walked down the sharp descent of §10.3 until the head is
+exhausted ("never overfull": §10.4 applies) or an octave `s` has `q_s + d_s ≥ D_s`.
+
+| `n` | never overfull: structural / with interference | overfull first at octave `0`, `1`, `2`: structural / with interference |
+|---|---|---|
+| `8` | `13 / 0` | `6/4`, `8/0` |
+| `16` | `367 / 0` | `356/748`, `413/40`, `52/0` |
+
+ *(a)* **No never-overfull window contains an interference zero, and the theorem's conclusions (`u ≤ d`, parity) have `0`
+violations** — the exhaustive form of §10.4. *(b)* **Every window with `Z ≥ 4` zeros at `n = 16` is never-overfull**; the
+overfull ones have `Z ≤ 3` (`Z ≤ 1` at `n = 8`). That is forced, not observed: overfull at octave `s` means
+`D_s − d_s ≤ q_s`, so **`Z ≲ 2^sq_s`** — *an accidental window of `Z` zeros needs an octave whose unpaired points have mass
+about `Z`.* *(c)* Most interference sits exactly on the boundary `q_s + d_s = D_s` (margin `+0`: `728` of `1104` at
+octave `0`). *(d)* Overfull is wider than interference: `821` overfull windows at `n = 16` are purely structural
+(islands so numerous that `q_0 + d ≥ D`, e.g. `d ≥ M/2`); for those the chain note's T1 (`a' > 2d`) or a sharper
+descent is still needed. `n = 32` is running.
+
+**11.2 The diagonal** † `[P]` elementary. *Transform matrix:* `V[a,a] = ζ^{a²}`, a chirp, and for `4 \mid n`
+> `Σ_a\cos\frac{2πa²}{n} = Σ_a\sin\frac{2πa²}{n} = \sqrt n` — the trace is `(1+i)\sqrt n` (unitary: `1+i`).
+
+*Syndrome (Hankel) matrix* `H[i,j] = Σ_xc_xx^{i+j}`, window `L`: the diagonal is the fold, `H[i,i] = Σ_xc_xe^{2iiθ_x}`, and
+> `\mathrm{tr}\,H = Σ_xc_x\,e^{i(L−1)θ_x}\,\frac{\sin Lθ_x}{\sin θ_x}` — **the Dirichlet kernel in the doubled angle**:
+
+the diagonal sees the *folded* set through the kernel of the window.
+
+**11.3 The eigenvalues** † `[P]` elementary. The Hermitian form of the syndrome matrix is the Toeplitz window
+`G[i,j] = Σ_xc_xx^{i−j} = V^*DV`. Its non-zero eigenvalues are those of the `\lvert T\rvert×\lvert T\rvert` **Dirichlet-kernel
+matrix**
+> `K[x,y] = \sqrt{c_xc_y}\;e^{i(L−1)ψ/2}\,\frac{\sin(Lψ/2)}{\sin(ψ/2)}`, `ψ = θ_y − θ_x`,
+
+with `\mathrm{tr}K = LΣc_x` and **`\mathrm{tr}K² = Σ_{x,y}c_xc_y\frac{\sin²(Lψ_{xy}/2)}{\sin²(ψ_{xy}/2)} = Σ_{\lvert m\rvert<L}(L−\lvert m\rvert)\lvert p_m\rvert²`**
+— the Fejér kernel summed over pairs equals the windowed energy of the power sums (Parseval). The Hankel window's
+singular values squared are the eigenvalues of `K\bar K`. `[X]` *(not, as first guessed, those of a sum-angle kernel).*
+ **Flat spectrum `=` periodicity.** The kernel vanishes exactly when `ψ ∈ \frac{2π}{L}ℤ∖2πℤ`, so the `M` points of a
+clique are an *orthogonal basis* of the window `L = M`: one clique gives `K = M·I`, and a union of `t'` cliques gives
+`G = Mt'·I` — a single eigenvalue, a **plateau**.
+> **Defects are the eigenvalues off the plateau.** *For `T =` (`t'` cliques) `+` islands `−` holes, the `M`-window has
+> spectrum `Mt' +` (the eigenvalues of the **signed Dirichlet matrix of the defect**).* One island: one level at `+M`;
+> one hole: one at `−M`; two islands at separation `ψ`: **`M ± \big\lvert\frac{\sin(Mψ/2)}{\sin(ψ/2)}\big\rvert`**;
+> an island and a hole: `±\sqrt{M² − \lvert\sin(Mψ/2)/\sin(ψ/2)\rvert²}`.
+
+So the splitting of two defect levels is the Dirichlet kernel of their separation, and it closes exactly when they lie
+in cosets of the same clique class. The number of eigenvalues off the plateau is at most the number of defects — the
+spectral form of "periodic up to `d` points". `[T]` all displayed values checked at `n = 32`, `M = 8`.
+**The prize is not proved.**
