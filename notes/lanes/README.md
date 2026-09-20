@@ -54,7 +54,7 @@ without the user's say-so.**
 
 ## Taking over (for the next orchestrating agent)
 
-- Read in this order: `notes/HANDOFF_20260920_CHAIN.md`; `notes/THE_PROOF_CHAIN_20260920.md`; orthocentre note §205–§213
+- Read in this order: **`notes/HANDOFF_20260920_LANES.md`** (the current handoff); `notes/HANDOFF_20260920_CHAIN.md`; `notes/THE_PROOF_CHAIN_20260920.md`; orthocentre note §205–§213
   (the certificate matrix, rank `k`, padding/cores, (Q), the two-ended induction, the zero product, interleaved decoding,
   `μ ≠ k`, the coding frame); then the four lane files (state blocks first).
 - Lane agents are processes of the session that spawned them and do not survive it. To resume a lane in a new session, start

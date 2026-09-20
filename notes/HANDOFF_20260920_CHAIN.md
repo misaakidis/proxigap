@@ -1,5 +1,7 @@
 # HANDOFF — 2026-09-20, second half (orthocentre note §183–§204 and the proof chain)
 
+**→ Superseded for everything after §204 by `notes/HANDOFF_20260920_LANES.md` (start there): §205–§215, the lanes, the running (★′) count.**
+
 *Supersedes §9 of `notes/HANDOFF_20260920.md` (whose §0–§8 still index §154–§182). Everything is committed locally
 (last commit `f557d06f` + this file); **nothing is pushed**. Tags as in `AGENTS.md`: `[P]` proved, `[T]` computed exactly
 (harness named), `[M]` measured, `[C]` conjecture, `[D]` derived reading, `[X]` retracted — nothing is deleted, a later
