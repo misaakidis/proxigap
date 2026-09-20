@@ -644,3 +644,51 @@ on `μ_{2M_h}∖\{±1\}` — the island period `M_i = 2M_h` of the chain note's 
 **Instantiation.** `δ^* = 0.4921865…`, `a^*/n = 1/128 + 2^{-20}`; `c_δ = 1.9993976`, `c_w = 0.0490883` (the side of the
 `128`-gon is `0.0490825`), `c_δ² + c_w² = 4`; `x = 6.02·10^{-4}`; the window arc reaches the half-circle after `6` folds
 and closes after `7`. **The prize is not proved** — in particular `a^* = 8193` is the conjectured value.
+
+---
+
+## 18. The geometric `δ^*`: the half that can be proved, proved — and exactly what the other half is (ungated)
+
+`δ^* = (1−ρ) − a^*/n`, `a^* = \min\{a :` every line has at most `B` bad parameters at rung `a\}`. The geometric value of
+§17, `δ^* = (1−ρ) − 1/n' − 1/n`, is **two inequalities**. One of them, up to the last `1/n`, has a complete proof in the
+image; it is given here self-contained. *(It re-derives the chain note's M5 and T2; the counting step for distinctness is
+elementary and may be banked — not checked.)*
+
+**18.1 Theorem U (the upper bound)** `[P]` `⟨any⟩`. *Let `M` be a power of two, `m = n/M`, `κ = N/M`, `q = \lvert F\rvert`,
+and `C := \binom{m−1}{κ+1}`. Then some line has at least `\tfrac12\min(C, q/4)` bad parameters at **every** rung
+`a ≤ 2M − 1`. Hence if `\tfrac12\min(C, q/4) > B` then `a^* ≥ 2M`, i.e.* **`δ^* ≤ (1−ρ) − 2M/n`.**
+
+*Proof.* **Pull back along the fold `w = z^M`.** Fix a clique `π^{-1}(y_0)`, a set `Z` of `s ≤ M−1` of its points, and the
+carrier `c = ∏_{x∈Z}(X−x)`. For functions `U, W` on the folded polygon `μ_m` put `u = c(X)U(X^M)`, `w = c(X)W(X^M)`. For a
+set `J'` of `κ+1` labels, `y_0 ∉ J'`, let `γ_{J'} := −U[J']/W[J']`, the ratio of `κ`-th divided differences. Then
+`(U + γ_{J'}W)[J'] = 0`, so some `A` of degree `< κ` interpolates `U + γ_{J'}W` on `J'`; `P := c(X)A(X^M)` has degree
+`≤ (M−1) + M(κ−1) < N`, a codeword; and `u + γ_{J'}w − P = c(X)·(U + γ_{J'}W − A)(X^M)` vanishes on the `κ+1` **whole
+cliques** over `J'` and on the **holes** `Z`: agreement `M(κ+1) + s = N + (M+s)`. The pair is not jointly close on that
+set unless `U[J'] = W[J'] = 0`. So `γ_{J'}` is bad at the rung `a = M + s`, for every `s ≤ M−1`.
+ **Distinctness, by counting.** For `J ≠ J'` the divided-difference functionals are linearly independent (each has full
+support on its own set), so `U[J]W[J'] − U[J']W[J]` is a non-zero quadratic form in `(U, W)` and vanishes for at most a
+fraction `2/q` of the pairs (Schwartz–Zippel). Restrict to any `C_0 := \min(C, q/4)` of the sets `J'`: the expected number
+of colliding pairs is `≤ C_0²/q ≤ C_0/4`, and of vanishing `W[J']` at most `C_0/q`; so for some `(U, W)` at least
+`C_0/2` of the `γ_{J'}` are defined and distinct. ∎
+
+**18.2 What it gives** `[P]`. The census `\binom{m−1}{κ+1}` is the number of ways of choosing the whole cliques; the
+theorem says: **fold until the quotient polygon is so small that its clique choices no longer exceed the budget — every
+rung below twice that clique size is unsafe.** In the image: *the error diagonal cannot exceed the diameter shortened by
+one side of the horizon polygon,*
+> **`δ^* ≤ (1−ρ) − 1/n'`, `c_{δ^*} ≤ 2\cos(π/n')`** at rate `½`, `n' = n/2M` for the largest `M` with `\tfrac12\min(C,q/4) > B`.
+
+*Instantiation:* `M = 4096` has `\log_2C = 250.65 > \log_2(2B) = 127.86`, `M = 8192` has `123.13`: so `a^* ≥ 8192` and
+**`δ^* ≤ ½ − 1/128 = 0.4921875`.** `[T]` Toy consistency: at `(16, 8)`, `M = 2`, the theorem's census is `\binom75 = 21`
+at the rung with one hole — the exact harness's generic line (`ns1011`, T1).
+
+**18.3 What is *not* proved — the rest of `δ^*`.**
+ *(a) The hole, `−1/n`.* Whether `a^* = 2M` or `2M + 1`: at the rung `a = 2M` no carrier exists (`\deg c < M`), and the
+attack is the ternary family of diameters of the `(n/M)`-gon, `≈ 3^{n/2M}/(n/M)` values, more than `B`; they are distinct
+in characteristic `0` (the diameter lemma) and **distinct modulo `r` iff (★′)** — a finite lattice computation, not
+finished.
+ *(b) The lower bound, `δ^* ≥ (1−ρ) − 1/n' − 1/n`* — **this is the prize.** It says that at the rung `2M+1` **no line
+whatever** has more than `B` bad parameters. Theorem U's construction gives `≤ \frac{n'}{k'−1}C_1` there, under budget
+(§3 (I2)); what is missing is that nothing else does better: domination by comb lines (H2), the count of twists and
+interference (H1′ — §10–§16 prove structure only for filter-free windows and leave the free zone uncounted), and (K).
+**So the geometric `δ^*` is proved as an upper bound with an error of one fine step, and open as a lower bound. The prize
+is not proved.**
