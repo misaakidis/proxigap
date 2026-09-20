@@ -543,3 +543,26 @@ the wall — the gap law is a filling. The descent `(d, D) ↦ ((d−u)/2, ⌈D/
 it at each step; and halving a box multiplies its levels by `4` — the `4` of `x ↦ 4x(1−x)`. In this language §13 says:
 *a box holding `d` particles cannot imitate more than `C_d²` unpaired ones across a window wider than `d + 1`*, and 14.1
 says *which momenta of the antiperiodic ring see an imitation modulo `r`.* **The prize is not proved.**
+
+---
+
+## 15. The momenta: one inductive trigonometric formula (ungated; `[P]` `⟨any⟩` elementary, verified at `n = 64`)
+
+The momenta of `T` are its power sums `p_j(T) = Σ_xe^{ijθ_x}`, the Fourier amplitudes of the point measure. A full fibre
+of `z ↦ z^{2^s}` has `Σx^j = 2^sy^{j/2^s}` if `2^s ∣ j` and `0` otherwise, so with the octave decomposition of §8.1:
+> **`p_j(T) = p_j(Q_0) + 2·[2 ∣ j]·p_{j/2}(T_1)`**, and unfolded, **`p_j(T) = Σ_{s ≤ v_2(j)}2^s\,p_{j/2^s}(Q_s)`**.
+
+*The momentum `j` sees exactly the octaves `s ≤ v_2(j)`*: odd momenta see only the unpaired part; `j ≡ 2 \pmod 4` sees
+octaves `0, 1`; a multiple of `M` sees everything up to the horizon. The generating function is the superpotential of
+§9.3, `W_S(φ) := \tfrac12Σ_{x∈S}\cot\frac{φ−θ_x}{2}`, and the same statement reads
+> **`W_T(φ) = W_{Q_0}(φ) + 2W_{T_1}(2φ) = Σ_s2^sW_{Q_s}(2^sφ)`**,
+
+which rests on a single identity — the logarithmic derivative of the double-angle formula,
+> **`2\cot2θ = \cot θ − \tan θ = \cot θ + \cot(θ + \tfrac π2)`**, iterated: `M\cot Mθ = Σ_{k<M}\cot(θ + \tfrac{kπ}{M})`.
+
+So a clique has `p_j = M·[M ∣ j]` (the comb, chain note M2), and a structured set has
+`p_j(T) = M[M ∣ j]\,p_{j/M}(Y) + p_j(\text{islands}) − p_j(\text{holes})`: **momenta see defects additively, records see
+them multiplicatively** — which is why the comb is exact Fourier inversion while the records needed the descent of
+§10–§13. In momentum space a window `(d, D)` is `p_j(T) = p_j(Ξ)` for `j < D` (Newton), and the formula splits it by
+`v_2(j)`: the odd `j` give (GDL)'s system for `Q_0` alone (§13.1), the `j ≡ 2 \pmod 4` bring in `Q_1`, and so on up the
+octaves. **The prize is not proved.**
