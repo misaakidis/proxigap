@@ -20,6 +20,8 @@ field tags `⟨any⟩ ⟨0⟩ ⟨r⟩`. Sources: "the note" `=` `notes/THE_ORTHO
 - **Precision on the chain note** T3(c): the index-`0` block is *not* discardable at rung `M+1` (null clique unions with a non-null
   hole are certificates; G7). Formula `C_1 = \binom{n'−1}{k'−2}` is the rate-½ form of `\binom{n'−1}{k'+1}` (G1).
 - **Formulated**: (D′) as a statement about the bundle (G8.4): *constant image line on a coordinate flat*, carry-free gauge.
+- **G12** `[D]`/`[C]`: insight and directions (opinion): the danger is the twisted layer (superposition of forced twists), not the clique
+  layer; promising route `=` link dichotomy `+` propagation of the direction `+` flat census; three ranks `(ρ_L; μ, k)`, `μ = k` on cores expected.
 - **Open, sharpest form**: (D-fold) of G6.5 / G10 — concentration of directions for the `M × e` carrier pencil; equivalently the census
   of split points on a cone over a scroll with `Σε_i ≥ 2` (first case: rank-4 Segre quadric `=` O026's (IB′)-type incidence; conic `=` rung two
   on the quotient).
@@ -303,5 +305,89 @@ parameters at one hole force this shape off `\{−x_0\}`. *G8:* `D(ω) = \mathrm
 `⟨\text{even}, \text{odd}⟩` is setwise `μ_2`-invariant with two modes, and on a union of antipodal pairs `u+γw ≡ p` splits into
 `u ≡ p_{\rm even}`, `γw ≡ p_{\rm odd}`: null clique layer. *G9:* `M = 2 < n' = 8`, so the orbit statement reads: a hole of odd position
 brings its antipode (the clique is full); holes lie in `μ_8`.
+
+**The prize is not proved.**
+
+---
+
+## G12. Insight and directions `[D]` / `[C]` — opinion, not proved material
+
+*Written at the orchestrator's request after round 1, having read note §207–§210. Nothing in this section is a theorem; every
+sentence is `[D]` unless marked `[C]`. No new derivation was carried out; where an expectation rests on a two-line argument that I
+have not audited, it is marked "expected".* **The prize is not proved.**
+
+**1. Where the proof comes from, and where the danger is.** The geometric fact behind G2–G5 is that the split locators of the
+`n'`-gon are *in general position to every degree*: no hypersurface holds more of them than a product of evaluation hyperplanes, no
+flat more than a coordinate flat `H_{Y_0}`. So at the horizon of the octave (`ℙ^{63}`) a line is rich only if its kernel scroll is
+*linear*, and the scroll is linear only in rank one (G3). That is the whole reason a rich line is carrier `×` envelope — but it is a
+*density* reason, and it bites only where the structured family is a constant fraction of everything. At the level `M` it is: the
+clique layer of **every** line is `≤ 2.03\,C_1` by the trivial count (G1.2), over every field, with no (D′), no (F), no (K).
+*So the danger is not at the horizon polygon of the octave at all.* It is one level below, on the `2n'`-gon (`ℙ^{126}`), where the
+trivial count is `≈ 2^{251}`, the rung `M+1 = 2(M/2)+1` lies above that level's own octave (so its pure families are dead, §190.4),
+and what survives are mixed objects: a pair part on the `n'`-gon plus a bounded pair-free twist. There the structured families
+(one forced twist `≈ 0.12\,C_1`) are a fraction `≈ 2^{-130}` of the ambient count, density arguments are vacuous except twist by
+twist (G6.6), and the budget is a question of **how many forced twists one line can superpose** (§208.5: about ninety would break
+`8193`). For a carrier `×` envelope line that number is controlled by a kernel of codimension `2` (hubs, O026 §167). For a general
+line nothing controls it yet. *That is the one place where "rich but not carrier `×` envelope" could hurt: a line with several
+carriers `Σ_ic_i(X)U_i(X^M)`, each carrying its own forced twists.* My expectation `[C]` is that it cannot: more envelopes mean a
+*smaller* common kernel `K_0` (codimension `e`), and every forced twist flat must sit in `K_0` up to codimension `2` (G6.1 applied on
+the flat) — general lines should have less room than comb lines, not more.
+
+**2. Most promising direction; the one to abandon.** *Promising:* **link dichotomy `+` propagation of the direction `+` flat census**,
+all field-free. (a) For a core `I_0` of `m−1` labels the star `\{V_{I_0}(Y−y)\}` is a projective line, and the scroll is cut out by
+quadrics: the star has `≤ 2` certificates, or the pencil is proportional or rank one on `⟨V_{I_0}, YV_{I_0}⟩` (O026 §148 proved this
+for a fixed twist of a rank-one line; *expected* verbatim for any line and any linear family). The stars of degree `≤ 2` contribute
+`≤ 2\binom{n'}{m−1}/m = \frac{2}{k'+2}\binom{n'}{m}` (`≈ 0.06\,C_1`) — this is the "`2/66` per unit" of §210.2(5), and it replaces
+the `0.744` of G3. (b) Two full stars whose cores share `m−2` labels meet in a certificate; if it is not null they have the same
+direction (the two-line argument of G5). So full stars propagate along the Johnson graph into components with **one carrier each**,
+each inside one transversal flat `K_0 ⊕ 2` (G6.1), counted by G2.2. (c) What remains is the number of components — a design-type
+statement (O026 §148(c)) for which I would use G2.1 with `D = 2` inside coordinate sub-flats, not globally. The same three steps run
+on a twist flat `Φ_c`; distinct twist flats meet only in `0` (the ratio `W_c(Z)/W_c(−Z)` determines a pair-free `c`), so gluing
+*across* twists must go through the direction, i.e. through G6.1: all forced twists of one carrier lie in one `Σ_c`. That is the
+outline of (D′₂). *Abandon:* (i) pushing the hypersurface thresholds of G2.1 (stability toward `0.5`): constant fractions can never
+reach the twisted layer; (ii) the holonomy/gauge picture *as a mechanism* — it is the right language (residual gauge group `= μ_M`,
+carry `⟹ \deg c < M`), but it yields no inequality; (iii) compression by projecting the rows (`ξ^TP(γ)`): it maps certificates of a
+general line to certificates of a rank-one line but loses the hole, hence the rung, and lands at `a = 2(M/2)` where the census is
+ternary-huge — *the hole is what makes `2^j+1` safe, and it is exactly what a projection cannot carry.*
+
+**3. What I think the frame is missing.** (a) **Chain note Step B**: "layer 1 `≤ 2.03\,C_1` for one carrier" should read *for every
+line, over every field*; then `K_L = 2.03 + (\text{twisted layers})`, and (K) is needed only for certificates that are not of clique form.
+(b) **Three ranks, not two.** `μ` (error array) depends on the certificate through its codeword; a carrier `×` envelope line has
+certificates with `μ = 2` (twisted sets, §210.3(ii)), so "(D′) `⟺ μ = 1`" (§210.1) is not right as stated. (D′) is about the *line*:
+the carrier rank `ρ_L` of the pencil on a flat equals one. For clique-form certificates G1.3 gives `μ = \mathrm{rank}\,P(γ)|_{K^{(1)}} ≤ ρ_L`.
+(c) **My question to O** (is that rank the co-rank of `𝐑_T`?): I now expect *no* — not a complementary-dimension identity — but
+`μ = k` **on cores** `[C]`, by particle–hole symmetry of `E_yR_y = 0`: both factors are determined by their values on complementary
+supports, and the spread inequality of §205.3 is *expected* to hold with the roles exchanged (a dependency among error rows over `S`
+forces `Σ_Sm_y ≥ M+1`). If `μ = k` on cores, (Rank-core) transfers to the error side: the error rows of a core span
+`c·F[X^{M/k}]_{<M}` — carrier `×` a `k`-mode envelope — and (D′₂) and (Rank-core) are one theorem seen from the two factors.
+(d) **A third axis of displacement.** §208.3: exceptions are symmetric one level down or one rung up. The junk example (G4) is a
+third, trivial but unavoidable: *symmetric away from a few cliques* (`H_{Y_0}`). (Q_M) must be stated "off `π^{-1}(Y_0)`", and a line
+carries a third coordinate besides (depth, rung): its envelope rank `e ≤ 2(n'−k')` (every line is a sum of `≤ 128` carrier `×`
+envelope terms at the prize). Otherwise (depth, rung, core) is the right frame from where I stand. (e) The interleaved-decoding
+remark of §210.1 can be made a grading: full-rank certificates (`μ = m`) lie on a rational curve (`κ = 1`), `< 14·63^2` parameters by
+R′ (§199.4); `μ = 1` is `2.03\,C_1`; G2.2 gives `≤ \binom{n'−μ}{m−μ}` per parameter. (L-scroll) is the interpolation in `μ`.
+
+**4. Opinions asked by the other lanes.** *Lane C — a field-free threshold `K_0 ≤ 2^{100}`?* **No, not by G2–G5.** Those thresholds
+are sharp for forms (products of evaluation hyperplanes attain them), so they are constant fractions, `≈ 2^{122.7}`; the link lemma
+would lower the unstructured part to `\frac{2}{k'+2}·2.03\,C_1 ≈ 2^{118.5}`, and O026 §148(c) records that the local method saturates
+at one label. Reaching `2^{100}` field-free needs a combinatorial inverse theorem I do not see. I would take the conditional final
+theorem — but note what is *not* conditional: the clique layer of every line over `𝔽_r` (trivial cap), so (K) for general lines
+concerns the twisted and unstructured layers only. *Lane A — R⁺ for partial fibres of `\{(F(x), x^M)\}`?* I expect (Rank₂) **true in
+characteristic `0`, but not by R⁺** (no torsion parameter to twist). In the bundle the statement is: the functions `x ↦ F(ζx)` on the
+fixed clique `μ_M`, `ζ` running over the monodromy torus, have large level sets for many `ζ` only if `F` lies in a fold algebra.
+§206.4's pair count is exactly the *second moment* of that torus orbit (`Σ_ω\#\{G_ω = 0\}`, `G_ω = F(ωX) − F(X)`); "counting cannot
+decide" is a statement about the second moment. The mechanism I would try is the **third moment**: triples in a part are common
+polygon roots of `G_ω, G_{ω'}`, so `Σ_ym_y^3 ≲ Σ_{ω,ω'}\deg\gcd(G_ω, G_{ω'})`, with a `2`-adic descent on the order of `ω`
+(`ω = −1` already gives: a primitive base contains at most `M/2 − 1` antipodal pairs inside its parts, hence
+`Σ_y\max(0, m_y − M/2) ≤ M/2 − 1` — *expected*, one line). The count is field-free; large gcd's are exactly large level sets, so the
+argument is a bootstrap.
+
+**5. The question whose answer would change what I do** — to Lane A: *on a line `Σ_{i≤e}c_i(X)U_i(X^M)` at the rung `M_h+1`, is the
+maximal number of simultaneously forced twists (twists `c` with `P_c` of rank one on its whole flat `Φ_c`) non-increasing in the
+envelope rank `e` — is the comb line (`e = 2`, kernel of codimension `2`, hubs of O026 §167) extremal?* If yes, general lines are
+dominated by comb lines in the only layer that threatens the budget, (D′₂) becomes a domination lemma, and I would prove that
+instead of a structure theorem. If no — if a second carrier can add forced twists without destroying the first carrier's — then
+general lines are genuinely more dangerous than comb lines, the constant of Step B is not a comb-line quantity, and (D′₂) with
+explicit constants becomes the main open theorem of the safety branch.
 
 **The prize is not proved.**

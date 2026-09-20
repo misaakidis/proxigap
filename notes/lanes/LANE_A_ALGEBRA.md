@@ -20,6 +20,7 @@ nothing was computed or enumerated; toy hand checks are written out in the text.
 | census per base at `a = M+1` in units of `C_1` | **done** (A5); **correction**: five-set pencil is `1.35\,C_1` (one root), `1.64\,C_1` (root on the lift of `F`), **`2.74\,C_1`** (carrier rooted in every clique) — the chain's `2.62\,C_1` is a unit conversion of a count that never placed the hole's clique |
 | (Rank₂) | **open**; new `[P]` `⟨0⟩` **anti-periodicity theorem** (A7.2): a rank-two base of depth `M'` has at most `M − M''` points in full cosets of `μ_{M''}` for every `M'' > M'` (for `M_1 = 2`: "the twist is pair-free"); reformulated as the boundary case `d = a' = M` of the window theorem, repeated in every block (A7.3); Lucas, mirror, Kronecker, Lam–Leung each stated with what it gives — none decides it |
 | core criterion | `[P]` trivial form: `T` is a core iff every point of `T` is a genuine error (`f_γ(x) ≠ P(x)`), A8.4; matrix form missing |
+| insight / directions (opinion only) | A9 `[D]`/`[C]`: (Rank₂) `⟺` one scalar `e_1(T) = 0`, expected `2`-adic; **core `= \mathrm{supp}` of the error, which padding does not touch** — make `μ` primary; unit `C_0 = \binom{n'}{r}`; **flag: does the `π`-pencil's `0.94` sit on top of its rank-one family? (then `≈ 4\,C_1`)** — unverified |
 | open sub-cases created this round | hole-blind certificates (`z_0 ∈ T`); general reduced carrier `c_1`; kind (B) bases (A4.6) |
 
 ---
@@ -315,6 +316,117 @@ root of unity only on the reflection families (O026 §165). So Kronecker has not
    matrix criterion for cores is still missing (lane **O**). The hole lemma suggests the form: `T` is a core at rung `a` iff
    no point `x ∈ T` has an agreeing codeword through the word at `x` — for a comb line, iff `E^γ_{π(x)}(x) ≠ 0` for every
    `x ∈ T` (chain T3(c)); in matrix terms this is a condition on the *residues* `a_x` of the rows of `T^c`, not on `𝐑_T`.
+
+**The prize is not proved.**
+
+---
+
+## A9. Insight and directions  `[D]` / `[C]` — opinion, **not proved material**
+
+*Written at the coordinator's request after round 1 and after reading note §207–§210. No new derivation; every statement
+below is `[D]` (a reading) or `[C]` (an expectation) unless it cites a proved item. Nothing here may be quoted as `[P]`.*
+
+**A9.1 Where the proof comes from; which place decides (Rank₂) `[D]`.**
+ (a) *The object is torsion already.* In T1 and Theorem A the archimedean place (twist `+` Kronecker) is needed because an
+ unknown non-torsion head `Ξ` appears and must be *made* torsion. In (Rank₂) the set `T` is a subset of `ℤ/2^m` from the
+ start; the non-torsion quantities (`c_i`, `κ`, the levels `v_y`, the head `W` of A7.3) are *auxiliary*, and A7.6 shows they
+ are genuinely non-integral in true examples (`κ = −e_3/e_1` for a twisted set). So Kronecker is the wrong tool not by
+ accident: **(Rank₂) is intrinsically a statement about the `ℤ`-module `ℤ[ζ] = ℤ^{n/2}` — "the only cancellation is the
+ diameter" (M1) with coefficients that are themselves records — i.e. a statement on the `2`-adic tree of positions.** I
+ expect its proof to be an induction on `2`-adic precision (note §209.2(c): at `π` every matrix has rank one; rank appears
+ bit by bit; A7.5 shows rank two *persists* in the variable `u = X−1` modulo `2`), not an archimedean argument.
+ (b) *Why first-order Lucas is blind:* modulo `π` every locator is `(X^M−1)^e`, rank one. Parity can only see (Rank₂) at the
+ precision where rank two first differs from rank one, which is the precision of the first fast record — depth-dependent.
+ (c) *One scalar.* By M3 (`p_{gk} = ς_gp_k`) and note §205.6, (Rank₂) is equivalent to: **in a rank-two base with `M ≥ 4`,
+ `e_1(T) = Σ_{x∈T}x = 0`** (then `T` is `μ_2`-periodic, pull back, repeat). So the whole conjecture is the vanishing of one
+ algebraic integer of `ℓ^2`-mass `eM` that Lucas already puts in `π`, given that all the numbers `e_{iM+1}(T) = C_ie_1(T)`
+ are its multiples by one self-inversive polynomial. If an archimedean input enters at all, it is here and in the form of
+ the *product formula*: "a short vector satisfying many congruences is zero" (the norm bound on accidents of the note's
+ Fence). So my honest answer: **`2`-adic in mechanism, with the archimedean place at most as the final cap; "both at once"
+ only in the sense that Kronecker's theorem itself is.** Over `𝔽_r` neither place exists, which is why only the degree
+ counts transfer.
+
+**A9.2 Most promising direction; the one to abandon; outline for (Rank₂-W) `[D]`/`[C]`.**
+ *Promising:* move the rank calculus from the locator to the **error** (A9.4) and prove the orchestrator's move (i) —
+ stability of Theorem E_k by the rotation count with slack — using A7.2 as the second input: the rotation count bounds
+ coincidences of parts under `μ_M`-rotations from above, anti-periodicity bounds full cosets from above, the spread
+ inequality bounds part sizes from above, while `Σm_y = eM` and `e ≤ 8` (note §206.4) bound everything from below. Four
+ field-free-or-nearly inequalities in two unknowns `(p − 2e, M_1)`; I expect them to close rank two for `p ≤ 2e + O(1)`
+ and leave a finite window of `(e, p)` for a direct argument at `M_1 = 4`.
+ *Abandon:* (i) Kronecker on `c`, `κ` or `W` (non-integral in true examples); (ii) Lam–Leung on the separability identities
+ (unbounded length); (iii) second-order valuation computations in the style of O026 §149 *as a general route* — keep one
+ test case (`M_1 = 4`, `e = 2`) as a refutation check only.
+ *Outline of a proof of (Rank₂-W), as I would attempt it `[C]`:* 1. reduce to "`e_1(T) = 0`" (A9.1(c)). 2. Work modulo `2`
+ in `u = X−1`, where rank two persists and the roots `w_b` have valuations `2^{v_2(b)}`: the Newton polygon of
+ `∏(u + w_b)` has a vertex at every change of octave of the positions, and a vertex at a *fast* degree is a unit multiple of
+ `\tilde c_i\tilde F_σ`; separability makes the vertex pattern of block `i` a translate of that of block `e−1`. 3. Conclude
+ that the position tree of `T` is block-self-similar — the numbers `a_v = \#\{b : v_2(b) = v\}` repeat with period `M` in
+ the record index — and that this forces `a_0` even with the odd points antipodally paired (the tree form of `e_1 = 0`);
+ A7.2 says the opposite (few pairs) for a primitive base: contradiction. Step 3 is the gap; I believe it, I cannot do it.
+
+**A9.3 The constant of Step B `[C]`.**
+ (a) *The unit is wrong by design.* With a carrier rooted in every clique the hole is free: the rank-one family is
+ `\binom{n'}{r} = 2.03\,C_1` on **every** comb line and at every rung of the octave up to T2's bound. "One carrier, one
+ hole, `C_1`" is a sub-case; the honest unit is `C_0 := \binom{n'}{r}`, budget `B = 6.54\,C_0`, five-set line `1.348\,C_0`.
+ (b) *A flag for the orchestrator (to verify at O026 §164(a), not claimed):* O026 ranks the `π`-pencil "second at `0.94`"
+ against the five-set "`1.35`". The `1.35` includes the rank-one family (`1`); the `0.94` is described as *layer 2 alone*
+ ("layers `0,1,3` negligible"). But by M5/T2 the rank-one family exists on every line with its own parameters
+ `γ_{Y_1} = −λ_U(V_{Y_1})/λ_W(V_{Y_1})`. **If the `π`-pencil's `0.94` sits on top of its rank-one family, that line is
+ `≈ 1.94\,C_0 ≈ 3.9–4.1\,C_1` (rooted carrier) and is the known extremal line, not the five-set.** I could not settle this
+ without a derivation; it should be settled before the chain note quotes a lower bound.
+ (c) *Expectation:* the true maximum is `(1 + x)\,C_0` with `x ≤ 1.5`, i.e. **between `4` and `5\,C_1`**, attained by a
+ rooted-everywhere carrier times an envelope whose 2-dimensional functional pencil has *one* rich layer-2 mechanism.
+ *Why only one:* the pencil `P = ⟨φ_1, φ_2⟩` has codimension-2 kernel `K`; the two known mechanisms are structurally
+ exclusive — ideal (`K = q·F[Y]`, both `φ_i` two-point at the roots of `q`; one minimal hub per `q`, O026 §167(b)) versus
+ constant-term (`φ_1 ∈ \mathrm{span}([Y^0],[Y^{\rm top}])`, the *unique* non-collapsing few-valued functional, O026 §170(b)).
+ *What bounds the number of moving bases:* (1) dimension — the line has `≈ 2(r−1)` free parameters and each S-independent
+ forced family costs `≥ 2`; (2) Möbius rigidity — three polygon incidences determine the record-ratio map (O026 §170);
+ (3) on an ideal pencil, forced twists are returns of a subset-product to the rational curve `Γ` (O026 §167(a)):
+ Laurent/Mordell–Lang in characteristic `0`, hubs the only structural returns. None is a theorem with a constant.
+ (d) *Is `a^* = 8193` safe?* In characteristic `0`, conditional on (Q): I put **`≈ 75\%`** on Step B `≤ 13.28\,C_1`. The
+ margin is a factor `≈ 3` over what I believe is the true maximum, not `5`; the risk is exactly note §208.5's — a symmetric
+ superposition (a third mechanism, or two that coexist on a non-ideal pencil), not an asymmetric line. Over `𝔽_r`
+ (adding (K)): lower, `≈ 60\%`, because every `⟨0⟩` exclusion of a twist layer becomes a count.
+
+**A9.4 What I think the frame is missing `[D]`.**
+ (a) **The core is the support of the error, and the error does not see padding.** For a certificate `(T, γ, P)` put
+ `E = f_γ − P`. Padding changes `T` and leaves `P`, hence `E`, untouched; A8.4's criterion says `T` is a core iff `E ≠ 0`
+ on all of `T`. So `\mathrm{core}(T,γ) = \mathrm{supp}\,E`, *one object per (parameter, close codeword)* — the classical
+ definition of a bad parameter. The "set of size exactly `t`" formalism created padding as an artefact, and `𝐑_T` inherits
+ it; `E` does not. **The right primary object is the error array (rank `μ`), at its own rung `a' = N − |\mathrm{supp}E|`;
+ the locator array (rank `k`) should be taken of `\mathrm{supp}E` only.** (Rank-core) then needs no separate core criterion.
+ (b) So the `(μ, k)` grading is the right frame, with `μ` primary and a third index, the window `s` within the octave
+ (A4.5: `s` filters by depth). For a comb line `E_y = F_γ(y)c(X) − P_y(X)`: `μ − 1 ≤` the rank of the codeword array on the
+ bad cliques — the interleaved-decoding picture of §210.1 is literally the right one.
+ (c) **Field-free discipline needs the carrier residue as a hypothesis** (A6.2): the spread inequality is `⟨any⟩` only for
+ `e_0 ∈ \{0, M−1\}`, and for a non-monomial `c_1` it is open even in characteristic `0`. Lane C's transfer list should
+ carry this; by first moments the punctured-window lemma is *false* over `𝔽_r` for small `δ` at the scale `M` (there are
+ far more `(M−1)`-sets than `r`), so it cannot be rescued by a gate.
+ (d) The staircase is **flat** on most of each octave for rooted carriers (T2): the rung inside the octave is bookkeeping,
+ the octave is the variable. §209's "octave = level = bit" already says this; the census should be stated per octave in
+ units of `C_0(M) = \binom{n/M}{r(M)}`.
+
+**A9.5 Opinions asked by the other lanes `[C]`.**
+ *Lane G — carrier `×` envelope only on a coordinate flat `H_{Y_0}`.* The certificate conditions read `f_γ` only on `T^c`.
+ For certificates that **contain the unseen cliques**, those cliques are full, contract (A3), and A1–A4 (in particular
+ Theorem C⁺, the spread inequality for `c = V_Z`, Theorem E_k, the depth filter) hold **verbatim** with
+ `λ' = λ_γ(V_{Y_0^c}·)` — I expect no loss at all, over every field. For certificates that leave part of an unseen clique in
+ the agreement set the junk is visible and nothing survives; those must be bounded by Lane G's own means (they are a
+ different line as far as my calculus is concerned).
+ *Lane C — level and mass of my `⟨0⟩` steps.* (i) Lucas/M4 in the punctured-window lemma: records `e_q(W)` of a `w`-set,
+ `w < M`, on the **full `n`-gon**, mass up to `\binom{M}{M/2}`: no gate helps; does not transfer (and is false by first
+ moments for small `δ`). (ii) The mirror (Theorem D, A4.6, self-inversive `c`): not an integrality statement — it conjugates
+ the *line's* coefficients; `𝔽_r` has no automorphism inducing `x ↦ 1/x`, so it does not transfer at any mass. (iii)
+ Kronecker/M3 (through note §205.6, T1): power sums of `eM` points at level `n`, mass `≥ M`: no transfer. **Nothing `⟨0⟩` in
+ this lane transfers at the scale where it is used.** What can transfer below the gates lives at the last two levels
+ only: first-record identities of twists with `≤ 15` points at conductor `256` (mass `< 15.8`) and `≤ 249` points at
+ conductor `128`; products of records (e.g. `e_3 − e_1e_2` of a `4`-twist) already exceed `15.8`.
+
+**A9.6 The one question (to Lane G, who owns `μ`).** *For a comb line and a core `(E, \mathrm{supp}E)`: is `μ = k` — does the
+error array of a core have exactly the rank of the locator array of its support (twisted sets: `(2,2)`)?* If **yes**, I
+move the whole lane to the error side (where cores are intrinsic, the carrier is explicit, and (Rank-core) becomes "the
+codeword array on the bad cliques has rank `k−1` and lies in a fold algebra"); if **no**, the pair `(μ,k)` carries two
+independent gradings and Step B must be organised as a double sum, which changes the census bookkeeping of A5.
 
 **The prize is not proved.**
 
