@@ -3882,6 +3882,31 @@ What is not there, and is the finding:
 
 `[D]` **The test, refined.** Both audits found the same thing: my new objects live on the **archimedean face**, which NS1003 §32, §47, §48 already map. *The fold test should therefore be run twice — once through the fold (row space, blocks, conductor `h`) and once through the place (archimedean face: sine products, hump areas, `L^2`/Euclidean geometry, Galois averages).* **The prize is not proved.**
 
+## 224. The `L^2` toolkit on flatness: the record block is modulus-symmetric, `e_j\bar e_j = e_{M−j}\bar e_{M−j}` exactly — a flat set is far from Sidon, and at `(M,e) = (4,2)` it needs twenty subset-sum coincidences `[P]` / `[D]`
+
+*The user: "try the `L^2` toolkit on flatness." The toolkit is NS1003 §32, §47, §48(c): for `x ∈ ℤ[ζ_n]`, `‖x‖^2 := \mathrm{mean}_σ\lvertσ(x)\rvert^2` is the Euclidean norm of the coefficient vector, and since `\mathrm{mean}_σσ(ζ^a) = [a ≡ 0] − [a ≡ n/2]`, record energies are exact subset-sum counts. Applied to flatness (§219); `e = 2` throughout, `t = \lvert T\rvert = 2M`.*
+
+**1. The input `[P]` `⟨0⟩`.** Flatness gives `e_{M+j} = κ\,e_j` (`1 ≤ j ≤ M−1`) with `\lvertσ(κ)\rvert = 1` for **every** `σ` (§219.2: `κ ∈ ℚ(ζ_n)`, `\lvertκ\rvert = 1`, and a CM field's conjugation is central). The mirror gives `e_{2M−j} = ε\bar e_j` with `\lvertεσ\rvert = 1`. Composing (`2M−j = M + (M−j)`):
+> **`\lvertσ(e_j)\rvert = \lvertσ(e_{M−j})\rvert` for every `σ` and every `j = 1,…,M−1`** — *the modulus profile of the first record block is symmetric about `M/2`.* Two algebraic numbers with equal absolute value at every place have equal `x\bar x`, so this is an **exact identity in `ℤ[ζ_n]`**:
+> **`e_j\,\overline{e_j} = e_{M−j}\,\overline{e_{M−j}}`, `j = 1,…,M−1`.**
+
+At `M = 2` it is vacuous (every `4`-set is flat at period `2`); at `M = 4` it is `\lvert e_1\rvert = \lvert e_3\rvert`, which §218.1 found by hand — this is its general form and its reason. For a union of `μ_{M/2}`-cosets both sides vanish except at `j = M/2`, the fixed point of the symmetry. *(For `e ≥ 3` the ratios `C_i` need not be unimodular and the identity is replaced by `\lvert C_i\rvert`-weighted ones.)*
+
+**2. The combinatorial form `[P]`.** With `A_j(a) := \#\{(S,S') ∈ \binom Tj^2 : ΣS − ΣS' ≡ a \pmod n\}` (subset-sum autocorrelation), `e_j\bar e_j = Σ_aA_j(a)ζ^a`, so item 1 reads
+> **`A_j(a) − A_j(a + n/2) = A_{M−j}(a) − A_{M−j}(a + n/2)` for every `a`**, and in particular (`a = 0`, the energy) **`‖e_j‖^2 = ‖e_{M−j}‖^2`**, where `‖e_j‖^2 = A_j(0) − A_j(n/2)`.
+
+**3. Corollary: a flat set is far from Sidon `[P]`.** `A_j(0) ≥ \binom tj` with equality iff the `j`-subset sums are distinct, and `A_j(n/2) ≥ 0`; feeding this into `‖e_j‖^2 = ‖e_{M−j}‖^2` for `j < M/2`:
+> **`\underbrace{\#\{\text{distinct }j\text{-subsets with equal sums}\}}_{\text{in }A_j(0)} + \underbrace{\#\{(M−j)\text{-subsets with antipodal sums}\}}_{A_{M−j}(n/2)} ≥ \binom{t}{M−j} − \binom tj`.**
+*A flat set must have at least that many additive coincidences* — for `j = 1` it is `\binom{2M}{M−1} − 2M`, astronomically many, so the `(M−1)`-subset sums must be balanced between "equal" and "antipodal" to within `2M`: an extremely delicate cancellation. The identity is vacuous only at `j = M/2`.
+
+**4. The first case, in full `[P]`.** `(M, e) = (4, 2)`, `t = 8`, `j = 1`: `‖e_1‖^2 = 8 − 2p_a` with `p_a` the number of antipodal pairs in `T`, and by the anti-periodicity theorem (Lane A, A7.2) `p_a ≤ 1`. Splitting `A_3` by `\lvert S ∩ S'\rvert ∈ \{2,1,0\}`:
+> `A_3(0) = 56 + 4E_2 + E_3`, `A_3(n/2) = 30p_a + 4R_2 + R_3`, hence **`4R_2 + R_3 = 48 + 4E_2 + E_3 − 28p_a ≥ 20`** (`≥ 48` if `T` is pair-free),
+where `E_k` (resp. `R_k`) counts ordered pairs of **disjoint** `k`-subsets with equal (resp. antipodal) sums. In exponents `b_x ∈ ℤ/n`: at least five unordered relations
+> **`b_i + b_j − b_k − b_l ≡ n/2` (disjoint), or `b_i+b_j+b_k − b_l−b_m−b_p ≡ n/2`.**
+A set in general position has **none** of these; so flatness at the first non-trivial period forces `T` into the vanishing-sums regime — relations of length `≤ 6` among `2`-power roots of unity, where Mann / Conway–Jones / Lam–Leung and the corpus's own machinery (O026 §139, §149; NS1003 §55) apply, and where the only solutions are built from antipodal pairs and `μ_4`-structure.
+
+`[D]` **What this buys, and the next step.** It is the first *quantitative* handle on (Rank₂): flatness is no longer only a rank or a parity condition but an **additive-energy identity**, and the target "`T` is a union of `μ_{M/2}`-cosets" is exactly the extreme of that identity (both sides zero off `j = M/2`). The next piece is to close `(M,e) = (4,2)`: show that twenty relations of length `≤ 6` among eight `2`-power roots of unity, with at most one antipodal pair, is impossible — a finite, bounded-length vanishing-sums question of the kind the corpus has closed before (`\lvert c\rvert ≤ 4` in O026 §139 via Lam–Leung). Also available and untried: §48(d)'s third value identity, and §45's field descent, whose hypothesis is precisely a **constant modulus datum** — which item 1 now supplies. **(Rank₂), (Rank-core) are open; the prize is not proved.**
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
