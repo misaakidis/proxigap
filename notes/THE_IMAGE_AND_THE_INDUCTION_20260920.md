@@ -911,3 +911,45 @@ envelope would refute it (the random-envelope rows of §21.1 show none).
 **22.4 What is still missing for comb lines** is now two counts: overfull certificates at window length `a+1`
 (§10–§13's residue), and a census of the dihedral symmetries a line can share with its certificates. Non-comb lines,
 `D` (§21.2) and (K) are untouched. **The prize is not proved.**
+
+---
+
+## 23. The dihedral symmetries, counted by induction across octaves — and the conditional bound they give (ungated; † as in the header)
+
+**23.1 Symmetries descend** † `[P]` `⟨any⟩`, verified exhaustively at `n = 16`. The dihedral group of `μ_n` is the rotations
+`x ↦ ζ^tx` and the reflections `s_c : x ↦ c/x`, `c = ζ^j`. `s_c` has two fixed points (`±\sqrt c`) if `j` is even and none if
+`j` is odd. Both commute with the antipode, so they act on the octave decomposition:
+> **`T` is `s_c`-stable `⟺` its unpaired part `Q_0` is `s_c`-stable and its folded part `T_1` is `s_{c²}`-stable**, and
+> `s_{c²}` on `μ_{n/2}` has the same index `j`, hence **the same type**. A rotation `ζ^t` folds to `ζ^{2t}`; `T` is stable
+> under a rotation of order `M` iff its profile vanishes below octave `\log_2M`.
+
+**23.2 The counts** † `[P]`. Stable `t`-sets: for a rotation of order `M`, `\binom{n/M}{t/M}`; for a fixed-point-free
+reflection, **`\binom{n/2}{t/2}`**, generating function `(1+x²)^{n/2}`; for a reflection with fixed points,
+**`(1+x)²(1+x²)^{n/2−1}`** — the two fixed points are free, and the label `−c` admits only "absent" or "full". *Octave by
+octave* (fixed-point-free type): the labels of `μ_{n/2}` fall into `n/4` orbits, each **absent**, **both half** (two lifts),
+or **in `T_1`**, so the number of stable sets with profile `(q_0, q_1, …)` is
+> `R_m(q_0, q_1, …) = \binom{n/4 − \lvert T_1\rvert/2}{q_0/2}\,2^{q_0/2}\;R_{m−1}(q_1, q_2, …)`, `\lvert T_1\rvert = Σ_{s≥1}2^{s−1}q_s`
+
+(`[T]`: summed over profiles of weight `6` at `n = 16` it returns `\binom83 = 56`). *The sheet choice appears as the factor
+`2^{q_0/2}`: a mirror pair of unpaired points can be lifted in two ways.*
+
+**23.3 The mirror twists of a line** † `[P]` union bound. Fold to the `2n'`-gon (§21.3). A certificate stable under a
+reflection shared with the envelope is `2(k'+1)` whole labels forming `k'+1` mirror pairs, plus the hole, whose mirror
+image is an error point (§22.3); so the label set avoids the hole's orbit, and
+> **mirror certificates per (reflection, hole) `≤ \binom{n'−1}{k'+1} = \binom{n'−1}{k'−2} = C_1`** at rate `½`
+
+(toy: `\binom75 = 21`, exactly lane entry A27's mirror family). Each gives at most one parameter, by the linear argument
+of Theorem L. A `κ`-self-reciprocal envelope shares at most two reflections of the `2n'`-gon (`c^{M/2} = ±\sqrtκ`; in the
+toy only the sign `ε = −1` occurs), and an envelope self-reciprocal for two values of `κ` is invariant under a rotation,
+i.e. is a comb line one level up.
+
+**23.4 The conditional bound** `[D]`. *If* (i) every twist certificate of a comb line is stable under a reflection it
+shares with its envelope (lane entry A27.4, `[C]`), (ii) mirror certificates are lifts from the `2n'`-gon (`[P]` one way,
+`[T]` the other), and (iii) interference and the correlated block are negligible (measured `0`, §21.1) — *then for a comb
+line with a primitive envelope*
+> `\#\mathrm{Bad} ≤ \binom{n'}{k'+1} + 2C_1 = 4.03\,C_1`, against a budget of `13.28\,C_1`.
+
+`[D]` The chain note's known extremal line, the `π`-pencil, has `3.97\,C_1`: the conditional bound is essentially
+attained, which is some evidence that rotations plus reflections are the whole story for comb lines. **What this does not
+cover:** hypotheses (i)–(iii) themselves; non-comb lines; hub lines with several functionals; `D` (§21.2); and (K).
+**The prize is not proved.**
