@@ -65,6 +65,14 @@ below are hand evaluations of closed forms and are shown. Tags `[P] [T] [M] [C] 
   *accumulate* — **one full-strength relation `=` `\log_2n/\log_2M` independent carry conditions** (⟦prize⟧ `4.5`).
   **I agree the depth law is the conclusion restated and supplies `0` as an input to (Rank-core)** — but §221.1's
   dictionary is `⟨any⟩` and unconditional, so it stays in the **(K)** column.
+- **(Rank-core) ↔ (K), the map (C16, round 3)** `[P]`/`[D]`/`[S]`: the residue of (Rank-core)`⟨0⟩` over `𝔽_r` is the
+  **alias cores**, graded by `(M,e,k)` and blind to `μ, p`; their relations are `k×k` minors `=` **products of `k`
+  records**, length `L_k = k!\prod\binom t{j_i} ≥ (eM)^2`, exponential in the core size against a constant wall —
+  **permanently out of reach**; ⟦prize⟧ the shortest is `1792` terms, out by `451×`. The only exception is the
+  **linear** window sub-stratum (C11), closed at `(4,2)`. Negative: over `𝔽_r` **the fold survives as a symmetry, the
+  twist does not** — no residual rigidity, only the group law, degree, and a constant threshold. Literature `[S]`:
+  **(K) is a uniform effective Tate–Voloch statement for `𝔾_m^N`** (Tate–Voloch for tori; Scanlon for semi-abelian
+  over `\barℚ_p`); qualitative version a theorem, uniform effective version at a named prime open.
 
 ---
 
@@ -1127,5 +1135,93 @@ is (E)"). **Lane A is right; retire it as a mechanism for step 5.**
 > A full-strength relation at a *low* conductor — the thing that would be worth double — would have to be **linear in
 > the points and of mass below `q^{2/n'}`** (C12.3, C13.4: ⟦prize⟧ `≤ 15` terms). None of the three is. The carry is
 > the only `⟨any⟩` object in the list, and it is `\log_2M` bits a time.
+
+**The prize is not proved.**
+
+---
+
+## C16. The map from (Rank-core) to (K): the residue is the alias cores, their defining relations are **products of records** of length `≈ 2\binom tj\binom t{j'}`, and no core relation is ever within the wall — plus the honest negative (over `𝔽_r` the fold is a symmetry, the twist is not) and the literature name: **(K) is a uniform effective Tate–Voloch statement for tori** `[P]` / `[D]` / `[S]`
+
+*Symbolic; nothing computed or enumerated. Literature authorised this round; everything from the search is tagged
+`[S]` (cited, not verified against the papers). Parametric; prize numbers only in lines marked **⟦prize⟧**.*
+
+### C16.1 The exact residue, parametrically `[P]`/`[D]`
+Given (Rank-core)`⟨0⟩`, C3.4 leaves exactly one term: **the alias cores**. For a core of type `(p, e, μ, k)` the
+`⟨r⟩`-content is a rank drop of the **fast part** of `𝐑_T` — the `e × (M−1)` record matrix `(e_{jM−ρ})_{j≤e,\ ρ<M}`
+(C9.2) — from `\mathrm{rank}_K` to `k−1` mod `𝔓`.
+- **Codimension** `(e−k+1)(M−k)`; per line, `+(k−1)` (C3.6). First moment
+  > **`E_{\rm alias}(M,e,k)/\text{line} = 2^{\,Mn'H(e/n')\;−\;[(e−k+1)(M−k)+(k−1)]\log_2q}`.**
+  `μ` and `p` do not enter: the alias condition is on the locator side only, so **the residue is graded by `(M,e,k)`
+  and is blind to the error rank** — one more place where §212's "the three ranks are genuinely three" bites.
+- **Length of the relations — the answer to "how long is a core's relation".** The defining equations are the `k×k`
+  minors of the fast part, i.e. **products of `k` records**. A record `e_j` is a sum of `\binom tj` polygon points
+  (`t = eM`), so a minor expands to
+  > **`L_k = k!\,\prod_{i=1}^{k}\binom t{j_i}` terms**, minimised over the admissible index tuples.
+  For `k = 2`: `L_2 = \binom t{j_1}\binom t{j_4} + \binom t{j_3}\binom t{j_2}` over two columns of the matrix.
+- **Against the wall.** C13.4's cut is `\lfloor q^{2/n'}\rfloor` terms. The *smallest possible* product of two records
+  is `\binom t1\binom t{t−1} = t^2`, so **every alias-core relation has `L ≥ t^2 = (eM)^2`**, while the wall is a
+  constant (C12.3). Hence
+  > **`[P]` no alias-core relation is within the wall once `eM ≥ \sqrt{q^{2/n'}}` — i.e. for every core, at every
+  > instance of interest.** ⟦prize⟧ wall `= 15`; `t^2 = 64` already exceeds it at the smallest core, and the true
+  > minimum is `L_2 = e_2e_5 − e_1e_6` (or `e_3e_6 − e_2e_7`) at **`1792` terms**, against the floor `3.975` at
+  > conductor `512` — **out by `451×`** (by `113×` even if it could be read at conductor `256`, which it cannot).
+> **Shape of the shortfall `[D]`:** not a near miss and not a matter of conductor. A core relation is **degree `k` in
+> the records `=` degree `≈ t` in the points**, so by C12.3 it does not descend the fold tower; its length is
+> *exponential in the core size* while the wall is constant. **The one exception is the window sub-stratum (C11),
+> which is linear (Newton `→` power sums) and is in reach — and is closed at the first instance.** That is the whole
+> map: `\text{residue} = \underbrace{\text{window stratum}}_{\text{linear, in reach, closed at }(4,2)} \ \cup\
+> \underbrace{\text{rank drops proper}}_{\text{products of records, permanently out of reach}}`.
+
+### C16.2 Is there `𝔽_r` rigidity at all? The honest negative `[D]`
+At `q ≡ 1 \bmod n` the reduction `μ_n(ℤ[ζ_n]) → μ_n(𝔽_q)` is a **group isomorphism**, and that is exactly what
+survives — no more and no less:
+| structure | over `ℚ(ζ_n)` | over `𝔽_r` |
+|---|---|---|
+| the group law on `μ_n`, the subgroup chain | yes | **yes** — the rotations really are automorphisms of the code, so the fold tower is a genuine *symmetry*, not a labelling; this is why every `⟨any⟩` theorem works (M2, M5, T2, T3, Thm C, spread, E_k, `R^{rel}`, the depth dictionary) |
+| degree (field-free counts) | yes | **yes** — the corpus's most productive `⟨any⟩` tool |
+| size (the floor) | archimedean | **as a threshold only**: `q^{2\lvert J\rvert/h}`, and by C12.3 a *constant* in the field |
+| the Galois twist `(ℤ/n)^×` | yes — the source of all rigidity (M3, Kronecker, shell closure) | **no**: `D(𝔓) = 1`, Frobenius is the identity on the polygon |
+| complex conjugation / the mirror as an automorphism | yes | **no** (C9.1) |
+| the `ℤ`-basis (M1) | yes | **no** above the floor |
+> **`[D]` So: over `𝔽_r` the *fold* survives and the *twist* does not.** There is no residual rigidity to exploit —
+> only the group law, degree, and a constant-size threshold. Every coincidence-detecting mechanism that worked in
+> characteristic `0` did so through the twist or the archimedean place, and both are invisible at a completely split
+> prime. **This is §239.3's split made exact, and it is C8.1's "what makes (K) true at `r` is not structure but
+> price", now with the price named: `q^{2/n'} ≈ 2^{2\log_2q/\log_2B}`, a constant.**
+
+### C16.3 The literature: (K) is a **uniform effective Tate–Voloch** statement for tori `[S]`
+The orchestrator's pointer is right, and it is the correct name for the whole of (K).
+- **Tate–Voloch** conjectured that the `p`-adic distance from torsion points of a semi-abelian variety over `ℂ_p` to a
+  fixed subvariety `X` is uniformly bounded below: *there is `N` depending only on `X` such that every torsion point
+  `ζ` either lies on `X` or has proximity `λ(ζ, X) ≤ N`* — and **they proved it for the algebraic torus**, which is
+  exactly our `G = 𝔾_m^N`, our torsion `= μ_n`, our `X = X_ℱ`. `[S]`
+- **Scanlon** proved it for semi-abelian varieties over `\barℚ_p`, by model theory of difference fields
+  (Chatzidakis–Hrushovski) plus Sen's theorem on Hodge–Tate Galois representations — the same machinery behind
+  Hrushovski's Manin–Mumford. `[S]` (`math.berkeley.edu/~scanlon/papers/tvfo20m99.pdf`, `.../tv21j.pdf`.)
+- **What this gives us, and what it does not.** It gives (K) its shape, its name and a referee-legible statement:
+  *(K) says the certificate scheme has no vertical component at `𝔓` carrying more than the budget — i.e. torsion
+  points are `𝔓`-adically far from `X_ℱ` unless they lie on it.* It does **not** give the content, for two reasons
+  this lane can state exactly: **(i) the constant depends on `X`** and we need it uniform over the family `\{X_ℱ\}`,
+  which is exponentially large (`\binom{n'}{·}` many); **(ii) it is qualitative** — "some `N`" — whereas we need a
+  bound at one *named* prime against a *named* budget. That is precisely C2's `E2` row ("`P_0 ≫ r` by every effective
+  bound", NS1001 §9's ineffective transfer), now with its proper name.
+> **`[D]` Recommendation for the chain note:** state (K) as *"a uniform effective Tate–Voloch bound for `𝔾_m^N` over
+> the family of certificate schemes"*, cite Tate–Voloch and Scanlon, and say that the qualitative statement is a
+> theorem while the uniform effective one at a named prime is open. That is both honest and far more informative to a
+> referee than "a hypothesis on the prime".
+- **Two further pointers, same tag `[S]`.** *Hrushovski's positive-characteristic Mordell–Lang*: when Frobenius
+  rigidity degenerates the exceptional locus is described by **descent data** rather than by torsion cosets — the
+  structural analogue of C16.2's negative (at `D(𝔓) = 1` there is no twist to organise the exceptions, so there is no
+  structure to the exceptional sets, only a count). *Bombieri–Masser–Zannier / Zhang, "unlikely intersections" and
+  torsion-anomalous points*: the vertical components of `X_ℱ` are unlikely intersections, and the first-moment margins
+  of C3.6 and C11.5 are exactly the heuristic that the intersection is empty for dimension reasons.
+
+### C16.4 The map, in one line `[D]`
+> **(Rank-core) is a theorem about the tower; (K) is a threshold at one prime; they meet only in the alias term, and
+> the alias term meets the gate only where the relation is *linear in the points*.** Linear `⟹` the window stratum
+> (C11), in reach, closed at `(4,2)`. Non-linear `⟹` products of records, length `≥ (eM)^2` against a constant wall,
+> out of reach permanently. **So a proof of (Rank-core)`⟨0⟩` buys the whole non-alias side for free (C3.4) and buys
+> nothing on the alias side; and (K)'s residue is not "(Rank-core) mod `r`" but a Tate–Voloch bound the programme
+> must assume.**
 
 **The prize is not proved.**

@@ -579,6 +579,68 @@ lines — so §170(C) is §211.3/§215.1 at `m = 2`. **But two corpus entries mu
 
 ---
 
+## S11. (Rank-core) vs (K): the `⟨0⟩`-to-`𝔽_p` degeneration, its vocabularies, and the literature
+
+### S11.1 Seven vocabularies for one phenomenon (more than the five or six expected)
+| name | where | the statement in that dialect |
+|---|---|---|
+| **shell closure / Frobenius closure** | **N3 §65(c), §66** | *"Shell closure is **Galois**. Over `𝔽_p` there is no Galois over the prime field ... `\hat f(i) ≡ 0 \bmod 𝔭` propagates to `\hat f(bi) ≡ 0 \bmod{σ_b^{-1}𝔭}` — a **different prime** above `p`."* §66 makes the loss exact: *"the exact number of levels the field loses"* |
+| **aliases** | **LANE_C C3.4**, ORTH §132, §140 | `T` is an alias iff `\mathrm{rank}_{𝔽_r}𝐑_T < \mathrm{rank}_K𝐑_T`; **a non-alias core *is* a characteristic-`0` core**, so every set-only `⟨0⟩` theorem transfers free and *"the entire residue is the alias term"* |
+| **accidents** | O026 §§123–154; §167's `(α)`; NS1001 §7(d) | accidental coincidences mod `𝔭`; *"there are more accident integers than primes"* |
+| **cleanness / TIV** | O026 §103, §108, §113; `PRIZE_GRAPH.md` **O3** | *"cleanness/TIV at the named prime — identified ... OPEN"* |
+| **(IB) / (IB′) rank-drop** | **O026 §153, §161** | see S11.2 — the one place it is already a **rank** statement |
+| **good reduction (GR_r)** | LANE_C C10 | (K) as *"a good-reduction hypothesis on the prime"*, *"a different kind of statement from (F)"* |
+| **the ineffective threshold `P_0`** | **NS1001 §9** | see S11.3 |
+
+### S11.2 Has anyone asked whether (K) is a rank/rigidity statement? **YES — once, and in exactly the right form.**
+**O026 §153/§161** already convert the `𝔽_r` side from a count into a rank drop:
+> *"A necessary **rank condition** is explicit: the wedge lattice spanned by `E_{T''} ∧ O_{T''}` over `ℤ[ζ]` has full
+> rank `1953` mod `𝔭` **iff `p ∤ D_∧ := \gcd` of the norms of its maximal minors** — the **cleanness of the wedge
+> family at `𝔭`**"*; and §161: *"After the pencils of §123 the field-side content is **no longer a short ternary
+> vector**: (IB′) is a **rank-drop** of a ..."*, with (IB′) `⟺ d_2(C_𝒱) > \lvert𝒱\rvert − 2^{127.88}`, the **second
+> generalized Hamming weight** (and *"Håstad-hard to approximate"*).
+
+That is precisely the coordinator's split: a **rigidity statement over `ℤ[ζ]` (full rank) degenerating into a
+divisibility threshold at one prime (`p ∤ D_∧`)**. So the programme's `𝔽_r` side has **not** been attacked only by
+size — but the rank framing was reached once, for (IB′)/cleanness only, and **never generalised to (K)**, never
+connected to (Rank-core), and never followed up. Lane C's *"the wall is degree, not size"* is consistent with it.
+
+### S11.3 NS1001 §9 is the split stated as a theorem, with the threshold ineffective
+§9(b): the `⟨0⟩` bound is one first-order sentence, so by completeness of `ACF_0` and compactness it holds over
+`\bar𝔽_p` **for all `p > P_0`** — *"`P_0` is **ineffective** (compactness), or effective but astronomical through an
+effective Nullstellensatz"*. §9(d): *"the ideal-dependence is a **small-prime phenomenon**"*, and *"**The prize's
+named 256-bit fields are below every known bound on `P_0`**"*. **So (K) already has a one-line characterisation in
+the corpus: the prize prime is below the ineffective threshold.** Rigidity on the tower, threshold at one prime —
+§239.3's split, banked, in model-theoretic dress.
+
+### S11.4 Literature: Tate–Voloch is **NOT FOUND** in the corpus, and it is a *theorem* in our case
+Swept `notes/`, root `*.md`: **no hit** for "Tate–Voloch", **no hit** for "Hrushovski". "Scanlon" appears once, as
+*"Moosa–Scanlon F-sets"* (`notes/ess_shadow_framing.md` :635), in the **char-`p` unit-equation** frame, not this one;
+Mordell–Lang appears only as *"Abramovich–Voloch isotrivial"*, *"Ghioca's effective or quantitative isotrivial"*,
+*"Bell–Ghioca–Tucker, effective Mordell–Lang mod `p`"* — all in that same file, all listed as **not dispatched**
+(*"that sweep #31's brief did not cover"*). Every "Voloch" hit elsewhere is **García–Voloch** (points of curves in
+multiplicative subgroups, Stepanov-type) — a different theorem; **name collision to note.**
+
+**`[S]` The statement, checked at source.** Tate and Voloch conjectured that the `p`-adic distance from torsion
+points of a semi-abelian variety over `ℂ_p` to a subvariety `X` is uniformly bounded below: there is `N` depending
+only on `X` such that every torsion point `ζ` either lies on `X` or has proximity `λ(ζ, X) ≤ N`. **Tate and Voloch
+proved it when the semi-abelian variety is an algebraic torus** — our case, `μ_n ⊂ 𝔾_m^N`. Scanlon proved the
+semi-abelian case over `\barℚ_p` by model theory plus Sen's theorem on Hodge–Tate Galois representations.
+
+**Why this matters, and the one caveat `[D]`.** The shape is exactly (K): *torsion points either lie on the
+subvariety or are `p`-adically far from it*. But **TV's constant depends on `X`**, and (K) needs uniformity over the
+line (the subvariety varies) and an *effective* constant at a *named* prime. So TV is the right theorem in the wrong
+quantifier order — which is the same gap as §9's ineffective `P_0`, now with a second, geometric route to it. **This
+is a genuine untried pointer, and its absence from the corpus is itself the finding.**
+
+### S11.5 Coverage caution
+The rank framing (§153/§161) sits in the 2026-08-31 bucket (**7.7%** cited) and the vocabularies span 2026-07 to
+2026-09. **§9, §65, §153, §161 and C3.4 I read directly**, so those are positives. The **negative** on Tate–Voloch /
+Hrushovski is a grep over `notes/` and the root, which is reliable for a *name*; but the `sampled_not_swept` stretch
+(2026-07/08, `1.3–2.4%`) may hold the *idea* under another name, and I did not search it for the idea.
+
+---
+
 ## S3. Standing notes
 
 - **Do not cite** `K.coding.margin_17_5_bits` (REFUTED) or `K.lattice.tiv_is_an_ntru_object` (SUPERSEDED →

@@ -112,6 +112,18 @@ everything claimed here, and nothing in G13–G14 is claimed as new.*
   `p ≥ μ+k ≥ 4` (§212.3(ii)), **the criterion is unsatisfiable — for every choice of rows and every assignment of the unknown
   bits `δ_g`**. What survives: `Σ_ip d_i = v_u(D_p) ≥ p−1` is *free* depth, but distributed; the right invariant is the
   **consecutive Fitting gap** `d_p = v_u(D_p) − v_u(D_{p−1}) ≤ 2`, which needs an **upper** bound on `v_u(D_p)` and is still open.
+- **Round 8 (G22): (Rank-core) and (K) are one theorem at two places `[D]`.** In the torus `𝔾_m^t`, a base is a torsion point
+  and every condition cuts a variety `X/ℚ`. **(Rank-core) = which torsion points lie *on* `X`** — Manin–Mumford for tori
+  (Laurent), effective form = Mann/Conway–Jones/Lam–Leung. **(K) = which lie *near* `X`**: `F(ξ) ≡ 0 \bmod 𝔭` says `ξ` is
+  `𝔭`-adically within `\lvert r\rvert_𝔭` of `X` without being on it — the **Tate–Voloch conjecture, a theorem for tori**
+  (Tate–Voloch; Scanlon), *ineffective*, which is why §217(d)'s verdict is right. Lane C's gate is an **effective Tate–Voloch
+  for low-mass hypersurfaces**. Mechanism of the degeneration: at `r ≡ 1 \bmod n` Frobenius is trivial on `μ_n`, so there is no
+  Galois action to turn a coincidence into a symmetry — **rigidity `↔` threshold is Galois `↔` height**. *Survival criterion:*
+  a result of this lane is `⟨any⟩` iff its proof is pure incidence (dimension, degree, rank, Bézout, Schwartz–Zippel) and `⟨0⟩`
+  iff it uses the product formula (Kronecker, the antipodal theorem, `L^2`/height) — **the surviving part is exactly the
+  alias-blind part**. `[P]` **(C-res) answered negatively**: same-sign multiplicity is capped at `3` (a `4`-fold merge forces
+  `x_3 = y_3`), so mass `≤ 20`; and the parity split puts each part at conductor `n'` after one unit factor, where the floor is
+  **squared** — every merge pattern clears it. **(Inv) holds over `𝔽_r`.**
 
 ---
 
@@ -1129,5 +1141,81 @@ contributes nothing to (Rank-core); it is not, however, "nothing at all": the Fi
 item 3's `Σd_i ≥ p−1` is a free depth statement that should be recorded in its own right. *Second thread:* G20.1 stands —
 the equality of values lifts to nothing new, because it **is** the flatness relations; the two full-strength relations A
 needs should be sought at §224.4, not here.
+
+**The prize is not proved.**
+
+## G22. (Rank-core) and (K) are one theorem at two places — "torsion **on** the variety" (Manin–Mumford/Laurent for tori) and "torsion **near** it" (Tate–Voloch for tori) — the survival criterion for every result in this lane, and (C-res) answered `[P]` / `[D]` / `[C]`
+
+*Round 8. Parametric. **Literature is quoted from memory and unverified**, as the rule requires. Header: `[D]` for
+items 1–3, `[P] ⟨0⟩/⟨r⟩` for item 4. **fold: → §216.1 (the symmetries and "(K) says the prime creates no accidental
+symmetry"), §217(d); place: → NS1003 §65(c) (mod `𝔭` the propagation lands on `σ_b^{-1}𝔭`) — the same observation in the
+ruler's language, and the nearest thing to this in the corpus.***
+
+**1. The two statements, in one frame `[D]`.** Put the configuration in the torus: a set `T ⊂ μ_n` of size `t` is the
+torsion point `ξ = (ζ^{b_1},…,ζ^{b_t}) ∈ μ_n^t ⊂ 𝔾_m^t`, and every condition the programme imposes — flatness, the
+determinant `D` of §230, the certificate relations — is a polynomial `F` with coefficients in `ℤ`, cutting a subvariety
+`X = \{F = 0\}` defined over `ℚ`. Then:
+> **(Rank-core) `=` *which torsion points lie **on** `X`*: the answer over `ℚ` is "a finite union of torsion cosets of
+> subtori", i.e. the fold — Manin–Mumford for tori (**Laurent**), whose effective form for bounded-length equations is
+> Mann / Conway–Jones / Lam–Leung, the corpus's own tool (O026 §139, §149; §224.4).**
+> **(K) `=` *which torsion points lie **near** `X`***: over `𝔽_r` with `r ≡ 1 \bmod n`, reduction is
+> `ℤ[ζ_n] ↠ ℤ[ζ_n]/𝔭 = 𝔽_r`, so `F(ξ) ≡ 0 \bmod 𝔭` says `v_𝔭(F(ξ)) ≥ 1`: **`ξ` is `𝔭`-adically within `\lvert r\rvert_𝔭`
+> of `X` without being on it.** An *alias* is exactly such a point. The assertion that there are none is the
+> **Tate–Voloch conjecture** — *a torsion point is either on `X` or `p`-adically bounded away from it* — **a theorem for
+> tori** (Tate–Voloch; Scanlon in general).
+
+**So they are the same theorem at two places: "on" at the archimedean/global place, "near" at `𝔭`.** The degeneration
+`rigidity ⟶ threshold` is the passage from `on` to `near`, and it is forced by one fact: **at `r ≡ 1 \bmod n` Frobenius
+is trivial on `μ_n`, so over `𝔽_r` there is no Galois action to force a coincidence to be a symmetry** (§216.1). What
+replaced the Galois group is *size*: a non-zero `F(ξ) ∈ ℤ[ζ_n]` has `\lvert N(F(ξ))\rvert ≥ 1`, so it can be divisible by
+`𝔭` only if its height is large enough — **rigidity `↔` threshold is Galois `↔` height.** That is the general shape asked
+for, and §230.4's "term (C) is genuinely (K) at layer 2" is its first instance.
+
+**2. What the literature does and does not give `[D]`.** *(i)* It gives (K) **a name** and the assurance that the
+statement is *true* for tori, which is the programme's case. *(ii)* It does **not** give (K): Tate–Voloch for tori is, as
+I recall it, **ineffective** in the constant — model-theoretic in Scanlon's treatment — so it yields "aliases are
+bounded away by some `c(X)`" but never "`c(X) > 1/r` for this `r`". That is precisely §217(d)'s verdict ("(d) will not be
+proved; it will be stated"), now with a reason rather than a hunch. *(iii)* The **effective** case is the one the corpus
+has independently: for a hypersurface given by a bounded-length vanishing sum of roots of unity, the effective
+Tate–Voloch bound *is* Lane C's gate (mass versus floor `q^{4/N}`). **So the corpus's gate is an effective Tate–Voloch
+theorem for low-mass hypersurfaces, and (K) is the general case.** Worth a proper literature pass by Lane I
+(Tate–Voloch 1996; Scanlon; Laurent 1984; Bombieri–Zannier for the quantitative Bogomolov side).
+
+**3. The survival criterion for this lane, and it is exactly "alias-blind" `[P]`/`[D]`.** An alias is a failure of the
+**product formula at one place**. A proof that never invokes the product formula therefore transfers verbatim. Sorting
+this lane by that criterion:
+> **`⟨any⟩` (survives): everything proved by incidence — dimension, degree, rank, Bézout, Schwartz–Zippel.** G2.1, G2.2,
+> G3–G7, G15.1–3, G16.1, G16.4, G17.1–4, G18.2–4, G21. *These are the secant/Veronese/arrangement statements and the
+> valuation bound; none asserts that a non-zero algebraic integer is non-zero.*
+> **`⟨0⟩` (dies): everything proved by a global input** — Kronecker (`\lvertσx\rvert = 1 ⟹` root of unity), the
+> antipodal theorem for `2`-power vanishing sums, the `L^2`/height identities. G9, G18.5, G19.2, G20.1, §219–§221, §224.
+
+*So the answer to the coordinator's second angle is yes, and sharply:* **the surviving part is exactly the part that
+cannot see aliases**, because incidence geometry is place-blind and rigidity is adelic. The fold tower over `𝔽_r`
+survives as a **labelling** — the subgroup chain, the interleaving, transport, padding, the secant census — but not as a
+**source of equations**: no conjugates, hence no conjugate arc laws, no carry cocycle (§221.2 = G8.1), no step (E). *A
+corollary worth stating: (Rank-core) is intrinsically `⟨0⟩`, and (K) is (Rank-core) with the Galois group deleted and a
+height constraint put in its place.*
+
+**4. (C-res) answered: merges cannot defeat the gate, because every merge drops the conductor `[P]`.** Two facts.
+ *(a) Multiplicity is capped at `3`.* In the `8`-term part the positive terms are `P_1 = A(1,2), P_2 = A(2,3),
+ P_3 = B(2,3), P_4 = B(3,1)` and `P_2 = P_3 ⟺ x_3 = y_3`, a fixed point of the involution — degenerate. So no `4`-fold
+ same-sign merge; the same for the negative group (`N_1 = N_3 ⟺ x_3 = y_3`). **Maximum mass `= (9+1)+(9+1) = 20`**, and it
+ is attained: `R_1 : x_1y_1 = y_2x_3` together with `R_4 : x_2y_2 = y_3y_1` forces `P_1 = P_2 = P_4` **and**
+ `N_2 = N_3 = N_4`, a `(3,1,3,1)` pattern of gcd `1` on a `4`-parameter family. *So merges do occur, and the naive gate at
+ `μ = 12`, floor `q^{2/n'}`, would fail.*
+ *(b) But the parity split already halved the conductor.* All terms of one parity class have exponents of the same parity
+ in `ℤ/n_2`, so **all their differences are even**: factoring out one unit `z^{P_1}` leaves an element of `ℤ[ζ_{n'}]`.
+ The gate therefore applies at conductor `n'`, where the floor is `q^{4/n'} = (q^{2/n'})^2` — the square. With
+ `\text{mass} ≤ 20` in the `8+4` case, `≤ 18` in the `6+6` cases and `≤ 72` in the all-even `12+0` case, every pattern
+ clears the squared floor by more than an order of magnitude.
+> **(C-res) is negative: no merge pattern defeats the gate, so (Inv) holds over `𝔽_r` as it does over `ℚ`** — subject to
+> Lane C's normalisation `\text{floor} = q^{4/N}` at conductor `N`, which is the only input I have taken on trust.
+*This closes the one concrete instance of (K) the programme has, and it closes it by the mechanism of item 1: the height
+was large enough.*
+
+**5. Next `[D]`.** (i) Ask Lane I for the literature pass of item 2 — specifically whether any **effective** Tate–Voloch
+is known for tori, since that and only that would convert (K) from a hypothesis into a theorem. (ii) Give Lane C item 4
+for the normalisation check. (iii) The Fitting-gap upper bound of G21.3 remains the open object on the (Rank-core) side.
 
 **The prize is not proved.**

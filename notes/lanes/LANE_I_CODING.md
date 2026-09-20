@@ -43,6 +43,16 @@ any file, the taking-over agent writes only to this file and never commits. **Th
   `b` in full), so they are uncapped and their obstruction is transversality, not budget — the framing needs that
   correction, and no budget argument closes *or* kills step 5. Standard names: the **type** of a code over a chain ring
   (not a generalized Hamming weight — same ring as §221, different invariant), and **Construction D′** for mixed moduli.
+- **Round 1, sixth task — (Rank-core) vs (K) (I11).** They are one characteristic-zero object reduced at two primes of
+  **opposite splitting type**: `2` is totally ramified (`ℤ[ζ_n]/(2) ≅ 𝔽_2[π]/(π^{n/2})`, a chain ring of depth `n/2`,
+  whose ramification filtration **is** the fold tower — §221's depth `=` fold), while `r ≡ 1 \bmod n` splits completely
+  (`ℤ[ζ_n]/𝔭_r ≅ 𝔽_r`, depth `1`, the uniformiser `ζ−1` becomes a **unit**). So (Rank-core) is a filtration statement with
+  an invariant to induct on, and (K) is a finiteness statement with none — *not two instances of one problem, but the two
+  extremes of the splitting type of one scheme*. **(K) is a dimension statement, not a counting statement**: the census
+  over `𝔽_r` is either `≤` the characteristic-zero degree (Bézout) or `≥ r(1−o(1))` (Lang–Weil, uniform in the degree),
+  with nothing in between — so it adds `0` bits or `≥ \log_2\lvert F\rvert` bits and **no counting argument can decide
+  it**. Standard name for the structural half: **`ℤ_4`-linearity** / Hensel lifting; list sizes under reduction are
+  `[NOT FOUND]` as a coding topic.
 - **Nothing in this lane proves (Q).** Its value is language, tools and referees.
 - **Every attribution to the literature is from memory and unverified** (list in I6). A literature pass needs network access
   and the user's go-ahead; until then cite nothing as fact.
@@ -570,5 +580,78 @@ defined by congruences at **mixed powers of two**, one per level of a nested (mu
 volume formula. That is step 5's object, named: **the survivors of a mixed-moduli system are the quotient by a
 Construction D′ lattice, and the count is its volume = the code's type.** Multilevel coding (Imai–Hirakawa; Forney) is
 the surrounding frame. *Nothing here is load-bearing: I10.1–I10.2 are proved above in two lines each.*
+
+## I11. (Rank-core) and (K): two reductions of one object, at primes of opposite splitting type
+
+*Round 1, sixth task — open question, taken structurally. Parametric: `n = 2^m`, the prime `r ≡ 1 \bmod n`, budget
+`ε\lvert F\rvert`. Header contract per item.*
+
+**I11.0 The answer in one sentence `[D]`.** *(Rank-core) and (K) are the same characteristic-zero object reduced at two
+primes of **opposite splitting type**: at `2`, totally ramified in `ℚ(ζ_n)`, the reduction is a **chain ring of depth
+`n/2`** and there is a filtration to induct on; at `r ≡ 1 \bmod n`, totally split, the reduction is a **field**, depth
+`1`, and there is no filtration at all.* Everything else follows.
+
+**I11.1 The dictionary `[P]` `⟨any⟩`.**
+*fold: → §221's chain ring `𝔽_2[u]/(u^M)` — the same ring seen on exponents, `ℤ[ζ_n]/(2) ≅ 𝔽_2[π]/(π^{n/2})`, `π = ζ−1` —
+and Lane C's C8 / (GR_r); place: none, swept NS1003 §32/§47/§48/§49.*
+`2` is totally ramified in `ℚ(ζ_n)`: `2 = (\text{unit})·π^{n/2}`, so `ℤ[ζ_n]/(2) ≅ 𝔽_2[π]/(π^{n/2})`, a chain ring of
+depth `n/2`, and **the subgroup tower `μ_2 ⊂ μ_4 ⊂ ⋯` is its ramification filtration** — exactly §221's *depth `=` fold*,
+two filtrations that coincide. By contrast `r ≡ 1 \bmod n` means `r` **splits completely**, `ℤ[ζ_n]/𝔭_r ≅ 𝔽_r`, and
+`π = ζ−1 ↦ g−1`, a **unit**.
+> **At `2` the fold and the depth are one filtration. At `r` the fold survives — it is a group — and the depth does not
+> exist, because the uniformiser has become a unit. (K) is precisely the statement that the fold still controls what the
+> depth controlled.** "Frobenius is trivial on the polygon" and "there is no valuation to induct on" are the same fact.
+
+**I11.2 `[S]` Angle 1: coding theory knows this, and it is one of its famous facts.** **`ℤ_4`-linearity**
+(Hammons–Kumar–Calderbank–Sloane–Solé, IEEE-IT 1994): Kerdock and Preparata are *nonlinear* binary codes that are
+**linear over `ℤ_4`**; their duality exists only upstairs and explains the binary weight distributions — structure
+visible over the chain ring, invisible below. **Hensel lifting** is the same phenomenon in reverse: a cyclic code over
+`𝔽_p` lifts uniquely to a Galois ring, and the lift carries strictly more data. **The standard measure of the loss is the
+type** `(k_0,…,k_{s−1})` of I10.4 collapsing to a single dimension. *Caveat that must travel with the name:* there the
+passage downstairs is the Gray map, here it is reduction at a split prime — the **shape** is the same, the map is not.
+A name and a referee's handle, never a theorem.
+
+**I11.3 Angle 2, and the one result worth having: (K) is a dimension statement, not a counting statement `[D]` / `[S]`.**
+Model the certificates at a parameter as the points of a scheme `X` over `ℤ[ζ_n]` (Lane C's certificate scheme).
+ *(i)* If the fibre `X_r` is **finite** of degree `D` then `\#X(𝔽_r) ≤ D`: a zero-dimensional scheme has at most `\deg`
+ points over any field. **Reduction cannot enlarge the list beyond the characteristic-zero degree, uniformly in `r`** —
+ Bézout, with no arithmetic input whatever.
+ *(ii)* If `X_r` has **dimension `d ≥ 1`**, Lang–Weil gives `\lvert N − r^d\rvert ≤ (D−1)(D−2)r^{d−1/2} + A(·)\,r^{d−1}`
+ with the constant depending only on `(n, D, d)` `[S]` (explicit forms: Cafure–Matera). So `N ≈ r^d`.
+> **Dichotomy.** *The census over `𝔽_r` is either `≤` the characteristic-zero degree, or `≥ r(1−o(1))`.* **There is no
+> intermediate regime**, because Lang–Weil's error is uniform in the degree. Hence **(K) is not a bound to be proved by
+> counting; it is the finiteness — flatness — of one scheme at one prime.**
+*What this does to (GR_r) `[D]`:* Lane C's threshold form ("no vertical component carries more than a fixed number of
+parameters") is not the natural statement — the natural one is **"no vertical component of positive dimension"**; the
+threshold is unreachable from above and unnecessary from below.
+
+**I11.4 Angle 3: (K) as an information bound — and why that shape forbids a counting proof `[D]`.**
+> **At a prime of good (étale) reduction, reduction adds exactly `0` bits of census; at a prime of bad reduction it adds
+> `d\log_2 r` bits, `d ≥ 1`. The quantity is binary.**
+Against §213.5's law `a^*/n ≈ H(ρ)/\log_2(ε\lvert F\rvert)`: one bad prime with `d = 1` contributes `\log_2 r`, of the
+order of the **entire** soundness budget. **(K) is not a correction to the capacity law; it is a switch.** That is the
+information statement asked for, and its content is negative and useful: *a quantity whose only values are `0` and
+`≥ \log_2\lvert F\rvert` cannot be bounded by counting — it must be decided.* The bad primes are those dividing the
+**discriminant of the specialisation**, at most `\log_2(\mathrm{disc})` of them: Lane C's "every `⟨0⟩` link transfers iff
+`r` does not divide an integer produced by its proof", now with a name, and with the reason it is not checkable — the
+integer's bit length, not its definition.
+
+**I11.5 `[S]` Literature verdict on "list size under reduction mod `p`": `[NOT FOUND]`** as a coding-theory topic —
+nothing on Reed–Solomon list sizes growing under reduction, nor on decoding radii of lifted codes in that sense. The
+subject exists as **uniform point counting** (Lang–Weil; Cafure–Matera's explicit estimates), which is what I11.3 uses.
+Recorded as a documented absence: *the question is arithmetic-geometric, not coding-theoretic, and the literature is
+organised accordingly.*
+
+**I11.6 The relationship, for the chain `[D]`.** *(Rank-core)* is a **filtration** statement, provable by induction
+because its ring has depth `n/2`; its natural invariant is the chain-ring **type** (I10.4), and the `2`-adic induction of
+§218.3/§221 is an induction on that filtration. *(K)* is a **finiteness** statement at a split prime, where the ring has
+depth `1`: no invariant, hence no induction. **They are not two instances of one problem — they are the two extremes of
+the splitting type of one scheme.** A proof of (Rank-core) cannot transfer to (K), not for a technical reason but because
+*its inductive invariant is identically trivial at `r`*; and (K) can never be an input to (Rank-core).
+**`[C]` A falsifiable prediction, in §215.3's style.** For an **additive** domain in characteristic `2` there is no
+reduction at all — the tower is the Frobenius/subspace filtration, in the same characteristic — so such a protocol should
+carry **no (K)-type hypothesis and admit no lift**, and its rigidity must be proved in characteristic `p` directly.
+Conversely **every `μ_n`-domain protocol over `𝔽_p` with `p ≡ 1 \bmod n` must carry a (K)-type hypothesis**: it follows
+from the splitting type, not from these parameters.
 
 **The prize is not proved.**
