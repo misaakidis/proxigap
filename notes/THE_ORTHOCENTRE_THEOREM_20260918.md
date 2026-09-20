@@ -4039,6 +4039,25 @@ And the self-duality of the prize's parameter point is exactly the exchange of t
 
 `[D]` **In one line.** *The rigidity is the diameter — the single primitive relation at `2` — read on records, fibres, fields, matrices and profiles; the duality is shortening against puncturing on the two factors of one zero product, self-dual at rate `½`; and the deficiency `ρ − N` is the index that says which of the two is currently winning.* **(Inv)'s residue, (Rank₂-flat), (D′₂-dom′), (K), (★′) are open; the prize is not proved.**
 
+## 234. The diameter as the irreducible cost: `δ^* ≤ (1−ρ) − 3/n` for every budget, the critical orbit is the diameter iterated, and the "longer than" that is really true is the gate, not `δ^*` `[P]` (arithmetic) / `[C]` (via the staircase) / `[D]`
+
+*Symbolic; nothing computed. The user, after §233: "so the diameter vector needs to be longer than `δ^*`?" The instinct is right and it sharpens into three statements, of which the first is a clean bound nobody in the chain had written down. Conditional on the staircase (`(Q_M)` and Step B) wherever `δ^*` appears; the arithmetic is unconditional.*
+
+**1. `[P]` (given the staircase) The diameter is the floor of the symmetry cost.** §216 gives `δ^* = (1−ρ) − a^*/n` with `a^* = \lvert H^*\rvert + 1`, `H^*` the **critical subgroup** — the largest whose quotient still hides more than the budget `B`. Now: the subgroups of `μ_n` form a chain, and **every non-trivial one contains the diameter `μ_2`**, so `\lvert H^*\rvert ≥ 2` as soon as the `n/2`-gon's quotient hides more than `B` (true for every budget short of the astronomical). Hence
+> **`δ^* ≤ (1−ρ) − \dfrac{3}{n} = \text{capacity} − \dfrac{\text{one diameter} + \text{one point}}{n}`, for every rate and every budget**, with equality exactly when the budget is small enough that `H^* = μ_2`.
+
+*So the diameter is not in competition with `δ^*`; it is the irreducible part of what `δ^*` gives up.* A smooth domain can never reach capacity, and the deficit can never be smaller than one antipodal pair plus one point — the pair because `2` is the only primitive relation (§233.1), the point because the rung exceeds the period by the hole (§198.2). *(Instantiation, prize parameters: `H^* = μ_{8192}`, far above the diameter, because the budget pushes it up the chain; the bound `1/2 − 3/2^{20}` is the best any budget could buy at that rate.)*
+
+**2. `[P]` The critical orbit is the diameter iterated.** `H^*` is `μ_{2^v}` for some `v`, i.e. **the diameter folded `v−1` times** (`μ_{2^v} = ` the orbit of the half-turn under `v−1` applications of `x ↦ x^{1/2}`, §198.1's "fold" generator). So the quantity that competes with `δ^*` is not the diameter but **the orbit of the critical subgroup**, and the chain from one to the other is exactly the fold tower:
+> `δ^*(B) = (1−ρ) − 2^{v(B)}/n − 1/n`, where `v(B)` is the number of times the diameter must be folded before the quotient stops hiding `B`.
+The staircase (§216.2) is the function `B ↦ v(B)`, and §213.5's information law is its continuous shadow: `v ≈ \log_2 n − \log_2\!\big(\log_2B/H(ρ)\big)`.
+
+**3. `[D]` Where a genuine "longer/shorter than" does live — and it is the gate, not `δ^*`.** The comparison the instinct is reaching for exists, but it is between a *sum* and a *floor*, not between the diameter and `δ^*`. Rigidity at `2` is available only while the object is small enough for the norm floor to bite:
+> **a vanishing sum at the quotient conductor decomposes into diameters (over `𝔽_q`) only if its mass is below `q^{2/n'}`** (§227.2; the cut is `⌊q^{2/n'}⌋` terms, §227.4).
+Over `ℚ` the decomposition is unconditional — that is §233.1 — and over `𝔽_q` it is exactly this inequality, which is why **(K) is "the diameter theorem fails when the sum is too long"**. That is the true "longer than": *the sum must be shorter than the gate*, not the diameter longer than `δ^*`. And it is why the twelve-term object of §230–§232 mattered so much — twelve is under the cut, and Lane G's splitting brought it to eight.
+
+`[D]` **The three together.** *The diameter is the floor of what a smooth domain gives up (`δ^* ≤ 1−ρ−3/n`); the critical orbit — the diameter folded `v` times — is what it actually gives up at a given budget; and the diameter theorem itself holds over `ℚ` always and over `𝔽_q` only below the gate, which is the whole of (K).* **The staircase, (Q_M), Step B, (K), (★′) are open; the prize is not proved.**
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
