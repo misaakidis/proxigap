@@ -3350,6 +3350,50 @@ At the prize, `a − 1 = 2^{13}`, `t^* = ` all bits but the thirteenth (§194.3)
  6. **The staircase has three levels per octave** (`L1` on `[M+1, 2M−1]`, `L2` at `2M`): §65(iii) and §197 give only `a^* = M+1` and drop the case `a^* = 2M`; and the threshold `258.0` at `a = 4097` (§75) is superseded by O026 §123(c) (period-`4096` pencils with holes, census `\binom{256}{126} = 2^{251.6}`). The figures `3^{82}` and `3^{128}/256` at `8192` are consistent (certified sub-family vs whole ternary family).
 `[D]` Also recorded there: why a Padé window theorem (islands and holes together) does not yet go through (integrality of the Padé pair; cross-cancellation `ξ_+ = ωξ_-` under the `3`-twist), and why the general moment-window fails (the conditions are not termwise), so that neither is retried blindly. **The prize is not proved.**
 
+## 201. Is this a duality problem? The dualities actually used, the prize as "no duality gap at the self-dual point", and the parallel with the Fundamental Lemma `[P]` / `[D]`
+
+*Symbolic; nothing computed. The user: "are we working on a duality problem, and if so how does it fit the Fundamental Lemma (Langlands program) and duality in science in general?" Corpus scan: no note mentions the Fundamental Lemma, endoscopy or base change. Statements about the Langlands program (Langlands–Shelstad; Ngô; Waldspurger; Cluckers–Hales–Loeser; Arthur–Clozel) are **quoted from memory** and used only as a dictionary; item 3 is an exact identity of this problem that has the *shape* of a fundamental lemma. Answer: **yes — every mechanism of the chain is a duality, and the prize itself is the statement that a primal and a dual bound meet; the Fundamental Lemma is a genuine structural parallel (transfer, transfer factor, stable/unstable, support, change of characteristic), not a tool that proves anything here.***
+
+**1. The dualities the chain uses `[P]`.** (Links refer to `notes/THE_PROOF_CHAIN_20260920.md`.)
+
+| duality | exact form here | where |
+|---|---|---|
+| Fourier / Pontryagin on `ℤ/n` | `μ_M ↔ Mℤ`: periodise `↔` sample; position tree `↔` frequency tree (bit reversal) | M2, §159, §195.3 |
+| code `↔` checks | `RS[n,N]^⊥ = x·RS[n,n−N]`; at `N = n/2` the code is its own dual up to the twist: syndromes are evaluations | C0, T3(b) (bridge lemma) |
+| particle `↔` hole (Koszul: `e ↔ h`) | `Λ_TΛ_{T^c} = 1 − z^n`; error set `↔` agreement set; islands `↔` holes | T1 and its dual, §158, §196.3 |
+| projective | a line meeting secant flats `↔` a pencil of hyperplanes containing windows; the two rulings of the scroll | §190, T3 |
+| additive `↔` multiplicative | one lattice `ℤ[E]`; Cayley `(−1,0,1) ↔ (0,1,∞)`; the inversion `J` and `s ↔ 1−s` | §186, §188, §60 |
+| places (local `↔` global) | product formula; the archimedean energy summed over windings `=` the `2`-adic energy `Ω` | §195.7, §187 |
+| linear programming | Johnson `=` LP bound of the constant-weight code, Delsarte witnesses | corpus (`K.coding…constant_weight_code`) |
+
+**2. The prize is a no-gap statement at a self-dual point `[P]`/`[D]`.** The **Y** of the chain is weak duality: the attack branch is a *primal feasible point* (a line with `L2(M_h/2)` bad `γ`: `a^* > 2M_h^- `), the safety branch a *dual certificate* (every line has `≤ K_LC_1 + E_F`: `a^* ≤ M_h + 1`), and
+> **the prize `⟺` no gap: `L1(M_h) ≤ B < L2(M_h/2)`** — the two bounds land on adjacent rungs. (δ* as a minimax: §115's "Wald maximin".)
+
+It sits at the self-dual point of three of the dualities above at once: **rate `½`** (code `=` dual code), **half filling** (`63` or `64` of `128`: particle–hole symmetric, maximal entropy — the reason the margin is a Gaussian constant, §196.3), and **`t + (a−1) = N − 1`** (`t` is the bitwise complement of `a − 1`, M4). In the language of physics it is a Kramers–Wannier situation: a threshold located by a symmetry, with the difficulty concentrated at the symmetric point.
+
+**3. A fundamental lemma for the polygon `[P]`.** Let `κ` be a character of `μ_{N'}` of exact order `o`. Since `κ` takes every value of `μ_o` exactly `N'/o` times,
+> **`Σ_{|S| = k}κ\big(∏S\big) = [z^k]\big(1 − (−z)^o\big)^{N'/o} = (−1)^{(o+1)k/o}\binom{N'/o}{k/o}`** if `o ∣ k`, and `0` otherwise:
+> ***the `κ`-weighted count of `k`-subsets of the `N'`-gon equals, up to an explicit sign, the plain count of `(k/o)`-subsets of the folded `(N'/o)`-gon.***
+
+This is §189.4 read as a statement of transfer: the count of sets with a given horizon `ω` is the "orbital integral" at `ω`; its Fourier transform over the horizon is the family of `κ`-sums; each `κ`-sum is a *stable* count on a smaller group — the quotient polygon `μ_{N'}/\ker κ` — with a **transfer factor** (the sign) and a **matching of parameters** (`k ↦ k/o`). For `k` odd only `κ = 1` survives: the census is exactly equidistributed over the horizon; for `k = 62` the sign character contributes `−\binom{64}{31}`. It is the abelian shadow of the real thing, and it is exact.
+
+**4. The dictionary with the Fundamental Lemma `[D]`.** The Fundamental Lemma (Langlands–Shelstad, proved by Ngô) equates a `κ`-orbital integral on a group `G` with a stable orbital integral on an *endoscopic* group `H`, through a matching of characteristic polynomials and a transfer factor; orbital integrals count lattices stable under an element (points of affine Springer fibres); Ngô's proof is global, on the Hitchin fibration over the space of characteristic polynomials, and its engine is a **support theorem**.
+
+| Fundamental Lemma | here |
+|---|---|
+| space of characteristic polynomials (Hitchin base) | the space of locators `ℙ^t`; the spectral curve of a line (§161, §164) |
+| lattices stable under `γ` (orbital integral) | rotation-invariant sublattices of `ℤ[ℤ/n]`, i.e. ideals (§186.5); certificates as split points |
+| endoscopic group `H`, where the characteristic polynomial factors | the folded polygon `μ_{n/M}`; locators `V_D·G(X^M)`, words `c(X)·U(X^M)` |
+| transfer `H → G` | **T2, transport**: a rung-one line on the quotient pulled back to `μ_n` |
+| transfer factor | the **carrier** `c(X)`; it vanishes at the holes |
+| stable vs `κ`-unstable | invariant under the half-turn (descends through the fold) vs the *twist*: **layer 1 vs layer 2** of Step B (pure clique unions `2.03\,C_1` vs twisted sets, the extra `≈ 0.6\,C_1` of the five-set pencil) |
+| support theorem: the `κ`-part lives on the endoscopic stratum | **(★)/(F): the excess of a rich line lives on the folded stratum** |
+| cyclic base change: a representation is a lift iff it is invariant under the Galois twist (Langlands; Arthur–Clozel), climbed up solvable towers | M3 and §183: *equivariant under the twist `⟹` descends*; the `2`-tower `ℚ(ζ_{2^{k+1}})/ℚ(ζ_{2^k})`, one half-turn per step — "induction over the fold" |
+| change of characteristic: proved over function fields, transferred to `p`-adic fields **for large residue characteristic** by model theory (Waldspurger; Cluckers–Hales–Loeser) | **E2** (NS1001 §9(b)): safety over `\barℚ` `⟹` over `𝔽_p` for `p > P_0`, by a first-order sentence and compactness — *the same logic and the same limitation*; (K) is the missing small-`p` case, where `p = r` is "small" against `P_0 ≈ 2^{2^{36}}` |
+| most singular point of the base: the nilpotent cone | the place `2`: `X^n − 1 ≡ (X−1)^n`, one nilpotent block (§186.5); the place `r` is the regular split locus |
+
+**5. What the parallel does and does not give `[D]`.** It names the architecture correctly: the chain is *transfer* (T2) `+` *a support statement* ((★)/(F)) `+` *a change of characteristic* ((K)), and the quantity that has to be computed exactly (Step B) is a stable count plus its first unstable correction. It suggests one concrete thing to try: **organise Step B by characters** — decompose the census of a line by the characters of the sheet group (the `μ_2`-torsors of square roots at each fold, §54), so that layer `j` is the contribution of characters of order `2^j`, each a plain count on a smaller polygon as in item 3 — instead of by families of lines. It gives no proof: the group here is a torus, where the true Fundamental Lemma is trivial; what is hard in the prize — a *worst-case* line at *one* prime — has no counterpart in it; and the Langlands-side theorems are about identities, while (★) is an inverse theorem. **The prize is not proved.**
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
