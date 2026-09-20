@@ -1904,4 +1904,103 @@ O026 §99 `[C]`; A26.2 and the table in A26.3 are `[T]` at **one** conductor fro
 (TF) is `[C]`; "why one coset" is `[D]`. Nothing here bounds the *number* of interference gaps, which is what a census
 needs. **(Loc), (Deconv″), (Comb-q), the shifted window, (TF), (Rank-core), (K), (★′) are open; the prize is not proved.**
 
+---
+
+## A27. Carry the hole: a filter in `z^M` is **transparent** to every fold below the horizon, so the descent is restored — and what it shows is that the hole does *not* anchor the window; on a mirror line its conditions are redundant, and the ten twists of `ns1011` are exactly that
+
+*Round 16. **Opened myself:** the image note `THE_IMAGE_AND_THE_INDUCTION_20260920.md` §2, §8, §10, §12, §13.1–13.3 (top), §16, §19,
+§21; the chain note §0, §2 (T1–T3), §4; `experiments/ns1011_squeezed_window.py` (header, `run`, `exact_line`, `T2`). **Not
+opened (unverified):** image note §11, §14, §15, §17, §18; the chain note's §1 M-steps (M1–M4 used as cited); O026 §99;
+Lane G's geometric count. Private exact-enough toys (scratchpad `a27_t2.py`, `a27_mirror.py`: the T2 line at `(16,8,3)` over
+`ℂ` to `10^{-9}`, all `\binom{16}{5}` sets; not banked, no proof step). Conventions: chain note §0; `Λ_T = ∏_{x∈T}(1−xz)`;
+`Λ^*` its reversal `= E_{T^{-1}}`; odd characteristic wherever a fold is used. **The prize is not proved.***
+
+**A27.0 What I checked in the image note, and one inaccuracy. `[P]` re-derived:** §10.3 (the degree bound
+`(u+d−1)/2 < ⌊D/2⌋` in both parities of `D`; the coprimality lemma), §16.2 (cross-multiplication, evenness of the quotient, the
+folded window), Theorem A of the chain note, Theorem L's proof. **All correct.** *One sentence is inaccurate:* §21.3 says of
+Theorem A *"the hole forces `L_{j−M} = 0`, the window becomes anchored"*. In Theorem A's proof the anchoring comes from the
+block `t < j < N` alone (it gives `e_k(T^{-1}) = 0`, `0 < k < M`, whence periodicity); the `s` hole conditions
+`L_{j−M} = 0`, `t−s ≤ j < t`, are then **implied** ("the remaining conditions hold automatically" — the proof's own words).
+**In Theorem A the hole does no work; what anchors is "two terms and no monomial shift".** This matters for everything below.
+
+**A27.1 `[P]` `⟨any⟩`, odd characteristic — the transparent-filter descent (Task 2). fold: → image §10.3 / §16.2 (same proof, one
+hypothesis removed); place: none.**
+> **Theorem.** *Let `T = Q_0 ⊎ π^{-1}(T_1)`, `u = \lvert Q_0\rvert`, and let `B(z) = B_1(z^2)` be **any** power series in `z^2`. If
+> `E_T(z)B(z) ≡ Ξ(z) \pmod{z^D}` with `\deg Ξ = d` and **`u + d < D`**, then `Ξ = E_{Q_0}(z)\,C(z^2)` exactly and
+> `E_{T_1}(w)B_1(w) ≡ C(w) \pmod{w^{⌈D/2⌉}}`, `\deg C = (d−u)/2`.*
+*Proof.* §10.3's proof uses of `F = E_{T_1}` only that the even and odd parts of the product are `A_0F` and `A_1F`. Put
+`F := E_{T_1}B_1`. ∎ *Compare §16.2:* a denominator `Q` costs `\deg Q` in the hypothesis (`u + d_+ + d_− < D`) **unless it is even**, in
+which case it costs nothing. Iterating `σ = \log_2M` times for `B = A(z^M)/A'(z^M)`:
+> **Corollary (descent to the horizon).** *If (U) `q_j + d_j < D_j` holds at the octaves `j < σ`
+> (`d_{j+1} = (d_j−q_j)/2`, `D_{j+1} = ⌈D_j/2⌉`), then `Ξ = K(z)\,C_σ(z^M)`, `K = ∏_{j<σ}E_{Q_j}(z^{2^j})` the defect polynomial,
+> and at the horizon `E_{T_σ}(w)\,A(w)/A'(w) ≡ C_σ(w) \pmod{w^{⌈D/M⌉}}`.*
+**So periodicity of the filter restores the descent completely below the horizon — the filter is a scalar there, exactly as the
+coordinator guessed — and the filter lands with its full degree only on the `n'`-gon**, where the minimal-filter lemma applies
+and the problem is the horizon's own census. The overfull alternative is unchanged: `q_j ≥ D_j − d_j` at some `j < σ`.
+
+**A27.2 `[P]` `⟨any⟩` Task 1 — monomial-times-hole carrier, envelope of any length `δ+1` (three-term is `δ = 2`).** Line
+`S_γ = z^{e_0}Λ_D(z)E_γ(z^M)`, `\lvert D\rvert = s ≥ 1`, `e_0 + s ≤ M−1`, `E_γ = U + γW`, `\deg_wE_γ = δ ≤ k'−1`; rung `a = M+s`;
+`T := T' + D`, `\lvert T\rvert = τ = N−M`. Reversing (`k = τ + δM − j`), the certificate conditions are
+> **`Λ^*_T(z)\,E^*_γ(z^M) ≡ Ξ(z) \pmod{z^D}`, `D = δM + s + e_0 + 1`, `\deg Ξ ≤ (δ−1)M + e_0`** — a window of length `a`, filtered by a
+> filter **in `z^M`**. Row form (`δ = 2`, `e_0 = 0`, `E^* ∝ \bar A = 1+αw+βw^2`): `R_r ≡ ℓ_r/\bar A \pmod{w^3}` for `1 ≤ r ≤ s`,
+> `\pmod{w^2}` for `s < r < M`, `R_0 ≡ (1+ξw)/\bar A \pmod{w^3}`: **every row is a scalar multiple of `1/\bar A` to the order the
+> window sees; the `s` hole conditions extend `s` rows by one order.** Nothing is anchored: the first `(δ−1)M + e_0` reversed
+> records are free.
+ By A27.1:
+> **Theorem A″.** *Either (i) (U) holds below the horizon, and then `T = (κM \text{ arbitrary points}) ⊎ π^{-1}(Y)` with
+> `G_Y^*(w)E^*_γ(w) ≡ C_σ(w) \pmod{w^{δ+1}}`, `\deg C_σ ≤ δ−1−κ` — **a horizon certificate of layer `1+κ` (`≥ 1+κ` vanishing
+> coefficients) with `κM` slack points**, `κ = 0` being layer one; or (ii) some octave `j < σ` is overfull, and then*
+> **`2^jq_j ≥ a + 1 + m_j`, `m_j = Σ_{i<j}2^iq_i`, hence `\deg K ≥ a + 1 + 2m_j`.**
+ *Proof of the threshold:* `D − d ≥ δM+s+e_0+1 − (δ−1)M − e_0 = M+s+1`, and `2^j(D_j − d_j) ≥ D − d + m_j`. ∎
+ **What the hole does, exactly.** (α) It raises the overfull threshold from `M+1` to `M+s+1` — by `s`, no more. (β) In layer one
+ it pins `Y ∋ π(D)` (Theorem A, T2): a factor `≈ k'/n'` in the count. (γ) It does **not** anchor any row: for `δ ≥ 2` (or
+ `e_0 > 0`) no condition touches `ℓ_1, …, ℓ_{(δ−1)M+e_0}`. **The obstruction, exactly:** A27.3 — a line on which the hole
+ conditions are *implied by a symmetry* and a family of `C_1` overfull certificates exists.
+ *Consistency with 8.6:* "a twist has `\deg K ≥ M`" sharpens to: `\deg K ∈ M\{0,1,…\}` with `K` **unconstrained slack** under (U),
+ and `\deg K ≥ a+1` with all the content otherwise.
+
+**A27.3 `[P]` `⟨any⟩` The mirror theorem — the obstruction, and Task 3. fold: → chain note T2 "mirror lines (§66)" (not opened),
+A25 addendum's reflection lemma (same sign mechanism, now for a product); place: Lane G (not opened).**
+> **Lemma.** *Let `E` be `κ`-self-reciprocal of degree `δ` (`w^δκ^{δ/2}E(1/κw) = ηE`), `c^M = κ`, and `T` stable under `x ↦ c/x`
+> with no fixed point. Then `Φ := Λ_T(z)E(z^M)` satisfies `Φ_{\deg Φ − j} = ε\,c^{(\deg Φ)/2 − j}Φ_j`, `ε = η·(c^{M/2}/κ^{1/2})^δ`.
+> If the window is centred on `\deg Φ/2` — i.e. **`s = M−1` and `δ = k'−1`** — its `2M−1` conditions are `M−1` mirror pairs and a
+> middle one, and **the middle one is free iff `ε = −1`.*** For general `s` the mirror images of the `s` hole conditions are
+> conditions already imposed: **a mirror-symmetric `T` on a mirror line pays `M−1` (or `M`) conditions instead of `M+s`. The saving
+> is exactly the hole.**
+ **Task 3, identified `[P]` `+` `[T]`.** `ns1011`'s T2 line is `S_γ = (1−z)E_γ(z^2)`, `E_γ = (1+γ) + ζw + ζ^2w^2 + (1+γ)ζ^3w^3` —
+ **`ζ^2`-self-reciprocal for every `γ`**, `η = +1`, `δ = 3 = k'−1`, `s = 1 = M−1`. With `c = −ζ = ζ^9` (the hole `0 ↔ 9`): `ε = −1`, the
+ middle condition `Φ_6` is free, `Φ_5 = 0 ⟺ Φ_7 = 0`, and **one linear equation fixes `γ`** (real, since everything is
+ reciprocal). With `c = +ζ`: `ε = +1`, two conditions, no solution — *which is why the mirror of the hole is `9` and not `1`.*
+ `[T]` **all ten twist certificates contain the exponent `9` and are `T' = \{9\} ⊎` two mirror pairs `\{t, 9−t\}`**; conversely all
+ `\binom{7}{2} = 21` mirror-symmetric `T ∋ \{0,9\}` are certificates, and they split
+> **`21 = 6 + 3 + 2 + 10`**: `6 = \binom{n'−2}{k'−3}` contain the pair `\{1,8\}` (antipodes of `\{0,9\}`) — one `γ`, the layer-two
+> family `π^{-1}\{1,ζ^2\}` `+` two slack points (`78` certificates); `3 = \binom{n'/2−1}{k'/2−1}` are `\{0,9\} ⊎` two whole cliques —
+> layer two with a mirror-symmetric label pair (`12` certificates each); `2` coincide in `γ` with another certificate
+> (`γ = −2\cos\frac{3π}{8}`, `2\cos\frac{π}{8}`); **`10` are the twists.**
+> **Closed form:** `\#\text{twists} = \binom{n'−2}{k'−2} − \binom{n'/2−1}{k'/2−1} − κ(n',k')`, `κ` the number of `γ`-coincidences
+> (`κ(8,4) = 2`, `[T]`, not explained). The mirror family as a whole has **exactly `C_1 = \binom{n'−1}{k'−2}` members.**
+ *Why `K` and why the envelope:* `K = Λ_T` itself (`M = 2`, `σ = 1`, `q_0 = 6 ≥ D−d = 4`: overfull at octave `0`, Theorem A″(ii)); its
+ relation to the envelope is **a shared reflection**, `c^M = κ`. *Why unchanged by the lift* `[P]` for `⊇`, `[T]` for `=`: the lifted
+ line is `z^{M−2}(1−z)E_γ(z^M)` and `Φ_{\rm lift}(z) = Φ(z^{M/2})`, so lifts of certificates are certificates (profile `(1,5,0,…)` `=`
+ hole tail `+` the pair-free six-set one octave below the horizon); a non-lifted mirror `T` at `M ≥ 4` would need `M−1 ≥ 3`
+ conditions on one `γ`.
+ *Prize-size reading `[D]`:* for a mirror line lifted to the horizon the twist term is `≈ \binom{n'−2}{k'−2} ≈ \tfrac12C_1` — inside
+ Theorem L's room of `11.24\,C_1`. It is one family on one kind of line; **it is not a bound on `X_{σ−1}`.**
+
+**A27.4 `[D]` Can the hole carry the induction? My answer: not as an anchor.** (1) Where the programme has a proof (Theorem A)
+the hole is idle. (2) For a genuine envelope the window is *never* anchored (A27.2(γ)); the hole buys `+s` on a threshold and
+a pinned label, a polynomial factor, not the `68` bits of §21.3. (3) On mirror lines the hole conditions are symmetric images
+of others. **What does carry across octaves is A27.1:** the envelope is invisible below the horizon, so the *entire* sub-horizon
+problem of a comb line is the filter-free one (§10–§13, (GDL)), with `D − d ≥ a+1`; and the horizon problem is a Padé census on
+the `n'`-gon with layers `1+κ`. **So for comb lines the missing count is the overfull count of §11/§13 at window length `a+1`,
+plus a symmetry census (rotations `=` layer one, reflections `=` A27.3) — the same two halves of the dihedral group as A25's
+addendum.** Where I would look next: is every overfull certificate of a comb line stable under a reflection shared with its
+envelope? `[C]`; refuted by one twist on a non-reciprocal envelope (the random-envelope rows of §21.1 show none, `[T]`, few lines).
+
+**A27.5 Fence.** A27.1–A27.3's lemma are `[P]` `⟨any⟩` in odd characteristic; nothing here uses M1–M4, so nothing is `⟨0⟩` except
+"`γ` real". The `21 = 6+3+2+10` split, "all ten contain `9`", and `κ(8,4) = 2` are `[T]` at **one** line and one size, over `ℂ` in
+floating point (`10^{-9}`), not over the harness's prime; the count `26` and the ten twist sets agree with the harness. (U) is a
+hypothesis on the set; **no count of overfull certificates is proved**, and A27.4's question is `[C]`. **(Loc), (Deconv″),
+(Comb-q), (TF), (GDL)'s count, the twist term, (Rank-core), (K), (★′) are open; the prize is not proved.**
+
 <!-- END -->

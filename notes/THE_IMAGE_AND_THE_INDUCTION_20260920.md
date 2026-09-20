@@ -868,3 +868,46 @@ C23's families; it may well be negligible, but that is an observation.
 list size within `10.3` bits of the trivial packing bound; twists to a rung-two problem with a hole. Measured: twists
 `≈ 0.25\,C_1`, the other two `0`. **Not proved: any bound on `D`, on the twists, or on interference for a general line.
 The prize is not proved.**
+
+---
+
+## 22. Corrections and additions from the algebra lane (entry A27): the envelope is transparent to the folds, and the twists are a **mirror** family (ungated; checked against the exact harness)
+
+**22.1 `[X]` A sentence of §21.3 is wrong.** *"The hole forces `L_{j−M} = 0`, the window becomes anchored"* misreads
+Theorem A: there the anchoring comes from the block `t < j < N` alone and the hole conditions then hold automatically —
+**the hole is idle in the one case the programme has proved.** What anchors is "two terms and no monomial shift". §21.3's
+*Consequence* (no octave-by-octave count can close, because rung `2M` is unsafe) stands; "the induction has to carry
+the hole" does not follow from it and is withdrawn as stated.
+
+**22.2 The transparent-filter descent** `[P]` `⟨any⟩`, odd characteristic (A27.1; the proof is §10.3's with
+`F := E_{T_1}·B_1`, which only ever needed `F` to be a unit series in `w`).
+> *Let `B = B_1(z²)` be any series in `z²`. If `E_T·B ≡ Ξ \pmod{z^D}`, `\deg Ξ = d`, `u + d < D`, then `Ξ = E_{Q_0}·C(z²)`
+> exactly and `E_{T_1}·B_1 ≡ C \pmod{w^{⌈D/2⌉}}`.* **A filter in `z^M` is transparent to every fold below the horizon.**
+
+`[X]` *This corrects a caveat repeated in §10–§21 — "a general line's windows are filtered, so the descent does not
+apply".* For a **comb line** the envelope `E_γ(z^M)` is even at every octave below the horizon, so the whole sub-horizon
+problem is the filter-free one (§10–§13, §16) at window length `a+1`; the filter arrives, with its full degree, only on
+the `n'`-gon. The caveat is true of non-comb lines and of the horizon, not of the octaves below it. `[T]` checked on an
+example with an even filter of degree `2`.
+ *(A27.2)* For carrier `z^{e_0}Λ_D`, `\lvert D\rvert = s`, envelope of degree `δ` in `w`, rung `a = M+s`: either (U) holds and
+`T = (κM` slack points`) ⊎ π^{-1}(Y)` with `Y` a horizon certificate of layer `1+κ`; or some octave is overfull with
+`2^jq_j ≥ a+1`. *The hole raises the overfull threshold by `s`, pins `Y ∋ π(D)` in layer one (a factor `≈ k'/n'`), and
+anchors nothing.*
+
+**22.3 The twists are reflections** `[P]` lemma, `[T]` census (A27.3; verified here against `ns1011`). If the envelope is
+`κ`-self-reciprocal and `T` is stable under a reflection `x ↦ c/x`, `c^M = κ`, without fixed points, then
+`Λ_T·E(z^M)` is (anti)palindromic; when the sign is `−1` the centred window loses its middle condition and the remaining
+ones are mirror images in pairs. For the twist-rich toy line (`S_γ = (1−z)E_γ(z²)`, `E_γ` `ζ²`-self-reciprocal for every
+`γ`): **every one of the ten twist certificates contains the mirror image `9` of the hole `0`, and `T ⊎ \{0\}` is stable
+under `t ↦ 9 − t`; conversely all `\binom72 = 21` mirror-symmetric sets are certificates** — three conditions become one.
+They split `21 = 6 + 3 + 2 + 10` (layer two with slack; layer two with a mirror label pair; two coincidences in `γ`; the
+twists), i.e. `\#\text{twists} = \binom{n'−2}{k'−2} − \binom{n'/2−1}{k'/2−1} − κ(n',k')`, `κ(8,4) = 2` `[T]`, unexplained.
+ So the dihedral dichotomy of lane entry A25 governs the certificates too: **rotations give layer one, reflections give
+the twists.** `[D]` At the prize a lifted mirror line would contribute `≈ \binom{126}{62} = 0.51\,C_1` twists — inside
+Theorem L's room of `11.24\,C_1` — *one family on one kind of line, not a bound on the twist term.* `[C]` (A27.4): every
+overfull certificate of a comb line is stable under a reflection shared with its envelope; one twist on a non-reciprocal
+envelope would refute it (the random-envelope rows of §21.1 show none).
+
+**22.4 What is still missing for comb lines** is now two counts: overfull certificates at window length `a+1`
+(§10–§13's residue), and a census of the dihedral symmetries a line can share with its certificates. Non-comb lines,
+`D` (§21.2) and (K) are untouched. **The prize is not proved.**
