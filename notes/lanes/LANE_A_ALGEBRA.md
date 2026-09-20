@@ -1165,4 +1165,78 @@ full-strength sources of A16.4 are where it must come from.
 
 **The prize is not proved.**
 
+## A18. `[X]` The norm gate was a square too weak — the mass gate, the redone table, and the one literature item that would supersede it
+
+*Round 8. Adjudication accepted in full. Header contract: `[P]` `⟨any⟩` — fold: → NS1003 §47 (the mass identity
+`Σ_σ\lvertσα\rvert^2 = φ(h)μ(α)`), O026 §160; place: → this **is** the archimedean face, correctly used at last.
+Literature `[S]`, not load-bearing.*
+
+**A18.1 `[X]` on A17.3; the correct gate `[P]`.** A17.3 used `\lvertσα\rvert ≤ K` at every embedding, giving
+`\lvert N(α)\rvert ≤ K^{φ(h)}`. That is the triangle inequality where AM–GM is available. Correctly: with
+`μ(α) := \mathrm{mean}_σ\lvertσα\rvert^2` (`= K` when the `K` exponents are distinct, NS1003 §47),
+> `\lvert N(α)\rvert^2 = ∏_σ\lvertσα\rvert^2 ≤ \Big(\mathrm{mean}_σ\lvertσα\rvert^2\Big)^{φ(h)} = μ^{φ(h)}`, hence
+> **`\lvert N(α)\rvert ≤ μ^{φ(h)/2}`** — the *square root* of A17.3's bound. An alias needs `α ≠ 0`, `α ∈ 𝔓`, so
+> `r \mid N(α)` and therefore:
+> **no aliases `⟸` `\tfrac{φ(h)}{2}\log_2μ < \log_2 r`, i.e. `μ < μ^*(h) := r^{2/φ(h)}`.**
+
+**This lane already had the correct gate and regressed.** A9.5 states the transfer window as *"`≤ 15` points at
+conductor `256` (mass `< 15.8`) and `≤ 249` points at conductor `128`"* — and
+`μ^*(256) = 2^{2·254.86/128} = 2^{3.982} = 15.80`, `μ^*(128) = 2^{254.86/16} = 2^{7.964} = 249.3`. **Exactly A9.5's two
+numbers.** A17.3 is `[X]`; A9.5 stands and is hereby promoted to the lane's statement of the gate.
+
+**A18.2 The table, redone `[P]`.** `\log_2r = 254.86`; `μ^*(h) = r^{2/φ(h)}`; margin `= \log_2r − \tfrac{φ(h)}2\log_2μ`.
+
+| conductor `h` | `φ(h)` | critical mass `μ^*(h)` |
+|---|---|---|
+| `4` | `2` | `2^{254.86}` |
+| `64` | `32` | `2^{31.9}` |
+| `128` | `64` | `249.3` |
+| **`256`** (`= 2n'`) | `128` | **`15.80`** |
+| `n = 2^{20}` | `2^{19}` | `1.0007` — **nothing transfers at the bottom of the tower** |
+
+| instance | `h` | mass `μ` | `\tfrac{φ}2\log_2μ` | verdict |
+|---|---|---|---|---|
+| **(Inv)** (12 monomials) | `256` | `12` | `229.4` | **transfers, `25.4` bits to spare** — `[X]` on A17.3's "does not transfer" |
+| **two hubs, `e_4` half** (10 terms) | `256` | `10` | `212.6` | **transfers, `42.2` bits to spare** |
+| **two hubs, `e_2` half** (20 terms) | `256` | `20` | `276.6` | **fails, short by `21.7` bits** — near the wall |
+| hub multiplicity (`e_2+e_4`, 30) | `256` | `30` | `313.9` | fails by `59` bits |
+| **(Rank₂-flat)** | `n = 2^{20}` | `≥ 2` | `≥ 2^{18}` | fails by orders of magnitude |
+
+ `[D]` **Three readings.** (i) **(Inv) transfers**, so Lane G's layer-2 residue is a characteristic-zero statement after
+ all — the `≥4`-incidence accident term of A15.1(ii) is *not* automatically (K). (ii) **The two-hub question splits**:
+ its `e_4` half transfers with room, its `e_2` half misses by `21.7` bits. So the right move is to **run the hub
+ argument on `e_4` alone** — `q = B_F` determines `(e_2, e_4)`, and if `e_4(F') = e_4(F)` alone already forces
+ degeneracy, the whole question transfers. That is a new and concrete target. (iii) The gate is *not* tight: at
+ conductor `n` it permits `μ ≥ 2`, yet length-`2` aliases are impossible because
+ `N(ζ^a − ζ^b) = ±N(ζ^c−1)` is a **power of `2`**, never divisible by the odd `r`. **The true obstruction is that norms
+ of short `±1`-cyclotomic integers at `2`-power conductor are `2`-power-dominated, which the mass gate cannot see.**
+
+**A18.3 The literature item, chased `[S]`/`[C]` — and it would supersede the table.** The paper is
+**R. Dvornicich & U. Zannier, "Sums of roots of unity vanishing modulo a prime", Archiv der Mathematik 79 (2002),
+104–108** (paywalled; statement not obtained — what follows is `[S]` from secondary summaries plus `[D]` reconstruction,
+**not usable until re-derived**). Reported content: *the same Conway–Jones inequality, for congruences modulo a prime
+`ℓ` in place of equations over `ℚ`, with a classification of such congruences.*
+ **Reconstruction of the shape `[D]`.** Conway–Jones (Acta Arith. 30 (1976)): a *minimal* vanishing sum of `k` roots of
+ unity of squarefree order `N = p_1⋯p_s` satisfies **`Σ_i(p_i − 2) ≤ k − 2`**. At `N = 2^m` this is vacuous and gives
+ Lam–Leung at `2` (every minimal sum is an antipodal pair). Modulo `ℓ` the new minimal relation is `ℓ·ζ ≡ 0`, of length
+ `ℓ`, so the natural modular form is *the same inequality with `ℓ` adjoined to the prime divisors of `N`*:
+ > **`(ℓ − 2) + Σ_{p \mid N}(p−2) ≤ k − 2`, i.e. at `N = 2^m`: `k ≥ ℓ = r`.**
+ **If that is the statement, then no vanishing sum of fewer than `r` roots of unity of `2`-power order is `≡ 0 \bmod 𝔓`
+ — every bounded-length (Match) instance transfers, the mass gate is unnecessary, and A18.2's table is superseded a
+ second time.** Consistency checks it passes: it is compatible with A17.4 (the alias space has `𝔽_r`-dimension
+ `n/2 − 1`, but its elements need `≥ r` terms when written with `±1` coefficients); and it explains A18.2(iii) (the
+ norms are `2`-powers). **This is the single most valuable thing to verify in the whole safety half**, because it would
+ convert *every* `⟨0⟩` statement of bounded length in this lane into an `⟨r⟩` one. It must be obtained and re-derived
+ here before any use; what is needed is whether the inequality is length-versus-`\{p \mid N\} ∪ \{ℓ\}` (decisive) or
+ length-versus-`\{p \mid N\}` only (vacuous at `N = 2^m`, hence useless).
+
+**A18.4 What stands from A17 `[P]`.** Untouched by this correction: the **factorisation**
+(Rank-core)`_r ⟺` (Rank-core)`_0`|stratum **and** no alias cores; the identification of the alias term as the **second
+summand of (Match)_r**, so each instance carries its own miniature (K); and A17.4 — at `r ≡ 1 \bmod n` the
+`r`-cyclotomic cosets are trivial, `X^n−1` splits completely, the corank falls from `n/2` to `1`, and **(Match) has no
+content over `𝔽_r`**. Lane C's independent route (rotations survive as automorphisms, the twist does not; no residual
+rigidity, only the group law, degree counts and a constant threshold) is the same statement from the other side.
+
+**The prize is not proved.**
+
 <!-- END -->

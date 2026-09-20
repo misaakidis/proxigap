@@ -1225,3 +1225,70 @@ The orchestrator's pointer is right, and it is the correct name for the whole of
 > must assume.**
 
 **The prize is not proved.**
+
+---
+
+## C17. Adjudication of the floor normalisation for (Inv), and a verdict on Lane I's reformulation of (GR_r) `[P]` / `[D]`
+
+### C17.1 The normalisation **stands**, with `h` named `[P]` `⟨r⟩`
+The chain, in full, with every symbol named. Let `N = 2^v` be the **conductor**, `ℤ[ζ_N] = ℤ^{h}` with
+> **`h := φ(N) = N/2` the DEGREE** — *in C1.2, C11.4, C12 and C13 the letter `h` always denotes the degree `φ(N)`,
+> never the conductor. That is the only place the two forms could be confused, and it is why C13 printed `q^{4/N}`.*
+
+For `α = Σ_{i<h}c_iζ^i`, `μ(α) := Σ_ic_i^2`. Since `\mathrm{Tr}(ζ^d) = 0` for `0 < \lvert d\rvert < h`,
+`Σ_σ\lvertσα\rvert^2 = h\,μ(α)` **exactly**, over the `h` embeddings; AM–GM gives
+`\lvert N(α)\rvert^2 = ∏_σ\lvertσα\rvert^2 ≤ μ^h`, so `\lvert N(α)\rvert ≤ μ^{h/2}`. A non-zero
+`α ∈ ⋂_{j∈J}𝔓_j`, each prime of norm `q` (residue degree `1`, `q ≡ 1 \bmod N`), has
+`\lvert N(α)\rvert ≥ q^{\lvert J\rvert}`. Hence
+> **`μ(α) ≥ q^{2\lvert J\rvert/h} = q^{2\lvert J\rvert/φ(N)} = q^{4\lvert J\rvert/N}`** — the adjudicated form and C13's
+> form are the same statement. **Confirmed; C13.2 stands as written.**
+
+**One conductor down, the floor is squared `[P]`.** Passing to `ℤ[ζ_{N/2}]` halves the degree (`φ(N/2) = N/4`) while
+`\lvert J\rvert = 1` is unchanged, so the exponent doubles: `q^{4/(N/2)} = (q^{4/N})^2`. Lane G's claim is correct, and
+it is exactly C12.1's **fold** move and C12.4's shape **(F_a)** — G found it independently from the sheet-parity side.
+*Note the contrast with C11.4, where the floor was constant across levels: there `\lvert J\rvert` halved with `h`
+because the Galois yield of a window shrinks; here `\lvert J\rvert = 1` throughout, so the descent is pure gain.*
+
+> **⟦prize⟧** `n' = 128`. Conductor `2n' = 256`: `h = 128`, floor `q^{2/128} = r^{1/64} = 15.80`. One down,
+> conductor `128`: `h = 64`, floor `q^{2/64} = r^{1/32} = **249.74** = 15.80^2` ✓. Lane G's masses clear it:
+> `20 → 12.5×`, `18 → 13.9×`, `72 → 3.5×`. **All clear.** *Tightening offered: with G's multiplicity cap `3` and
+> twelve terms, `μ = Σc_i^2 ≤ (\max\lvert c_i\rvert)(Σ\lvert c_i\rvert) ≤ 3·12 = 36` in every case, so `72` is
+> conservative and the true margin is `≥ 6.9×`.*
+
+> **Verdict `[P]`: the normalisation G took on trust is correct, and with it (Inv) closes.** Two scope precisions, as
+> the owner of (GR_r): (i) what closes is **(Inv) — term (C) of O026 §170 — the first closed instance of (K)**, not
+> (K), which remains the stratified hypothesis of C10.1; (ii) the conductor descent is **Lane G's to own** — I have
+> verified the floor at each conductor and the arithmetic of the descent, not the claim that the sheet-parity split
+> puts the terms there.
+
+### C17.2 Lane I's reformulation of (GR_r): **endorsed, with two amendments** `[D]`
+Lane I is right, and the convergence is real: "`2` is totally ramified and its ramification filtration is the fold
+tower, while at `r` the uniformiser is a unit" is the same fact as C16.2's "the fold survives, the twist does not" and
+C8.1's "there is no `r`-adic clock". I accept the dimension framing. Two amendments:
+
+**(a) Finite is not enough — it must be finite *and flat*.** Bézout bounds the fibre by the degree *counted with
+multiplicity*, so the correct hypothesis is that the Bad scheme is **finite and flat** over the line space at `𝔓`.
+Flatness is what forbids multiplicity concentrating at `𝔓` — and by C3.0 (semicontinuity: reduction can only *add*
+certificates) that is precisely the failure mode. So:
+> **(GR_r), reformulated `[C]` `⟨r⟩`** — *the Bad scheme is finite and flat over the space of lines at every `𝔓 ∣ r`;
+> equivalently, no vertical component of positive dimension, and no multiplicity absorbed at `𝔓`.*
+
+**(b) The threshold is not deleted — it is *derived*, and this is the gain.** For a finite flat Bad scheme the degree
+is constant along `\mathrm{Spec}\,ℤ_r`, so `\#\mathrm{Bad}(𝔽_r\text{-line}) ≤ \deg = \#\mathrm{Bad}(ℂ\text{-line})`
+with multiplicity — **the characteristic-`0` census**. The budget `B` therefore stops being an independent hypothesis
+of (GR_r) and becomes the *same number* Step B bounds:
+> **the reformulation merges (GR_r)'s threshold with Step B's constant.** One number for the programme, not two — and
+> it removes the `2^{100}`, which was always an arbitrary stand-in.
+
+**(c) One honest caveat on "no intermediate regime".** Lang–Weil gives `≈ r^d` only for a *geometrically irreducible*
+component; a positive-dimensional vertical component that is not geometrically irreducible over `𝔽_r` can carry `O(1)`
+points. So the dichotomy is not exact as geometry. It is exact **for the conclusion**, which is all we need: such a
+component is harmless precisely when it carries few points. I would state it as "*few points, or `≳ r`; nothing in
+between that matters*" rather than as a theorem about dimension.
+
+`[D]` **Consequence for the chain note.** (GR_r) should now read as C17.2's finite-flat statement, with the budget
+inherited from Step B, and with C16.3's name attached: *a uniform effective Tate–Voloch bound for `𝔾_m^N`, in the form
+"the Bad scheme is finite flat at `𝔓`"*. That is one statement with a literature name and a derived constant, in place
+of a stratified hypothesis with an invented one.
+
+**The prize is not proved.**

@@ -1,3 +1,5 @@
+**→ Superseded for everything after §224 by `notes/HANDOFF_20260920_RANKCORE.md` (start there).**
+
 # HANDOFF — 2026-09-20, third part (orthocentre note §205–§215, the lanes, and the counting run)
 
 *Supersedes `notes/HANDOFF_20260920_CHAIN.md` for everything after §204 (that file still indexes §183–§204 and the working
