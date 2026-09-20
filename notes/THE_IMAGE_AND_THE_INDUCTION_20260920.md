@@ -492,3 +492,54 @@ what "all conjugates of absolute value `≤ 1`" does in Kronecker's theorem. It 
 the octave-local form, the unconditional cases `d ≤ 1`, and the reduction of each fixed `d` to a bounded problem.
 **Open:** the bounded cases `d ≥ 2`; the free zone `a' ≤ d + 1`, where the accidents live and must be *counted*;
 filtered windows (§8.6). **The prize is not proved.**
+
+---
+
+## 14. (GDL) as a gcd with the prime, and the window as the walls of a box (ungated; † as in the header)
+
+**14.1 The gcd** † `[P]`. Put `α_Q(x) := Σ_{t∈Q}x^t`. Galois conjugation is substitution, `σ_g(α) = α_Q(x^g)`, so the
+obstruction of §13 is one polynomial,
+> **`ρ_Q(x) := R_d\big(α_Q(x), α_Q(x³), …, α_Q(x^{2d+1})\big) \bmod Φ_n(x)`, `Φ_n = x^{n/2}+1`.**
+
+*Characteristic `0`:* `Φ_n` is irreducible, so `\gcd(ρ_Q, Φ_n)` is `1` or `Φ_n` — all or nothing — and (GDL) for `Q` is
+**`\gcd(ρ_Q, Φ_n) = 1`**. *Over `𝔽_r`:* `Φ_n` splits into the `n/2` factors `x − g^a`, and
+> **`\gcd(\barρ_Q, \barΦ_n) = ∏_{a\,:\,𝔓_a ∣ ρ_Q}(x − g^a)`** — the accident set of `Q` is a set of *momenta*.
+
+Over `𝔽_r` the odd power sums `s_j` are the residues of the **one** number `α` at the **different** primes
+`𝔓_a, 𝔓_{3a}, …, 𝔓_{(2d+1)a}`: all conjugates are visible in one field, which is where accidents come from (§1.6).
+
+**14.2 What is proved about it** † `[P]` `⟨r⟩`. *(i) Density.* If `ρ_Q ≠ 0` then `r^{\deg\gcd} ∣ N(ρ_Q)` and
+`\lvert N(ρ_Q)\rvert ≤ B^{n/2}`, `B = B_d(u) := Σ_μ\lvert c_μ\rvert u^{\mathrm{len}(μ)}` (e.g. `B_1 = u³+u`), so
+**`\deg\gcd ≤ \tfrac n2·\log B/\log r`.** *(ii) Equidistribution.* `σ_a` permutes the pair-free `u`-sets and carries
+`𝔓_a` to `𝔓_1`, so the number of `Q` accidental at the embedding `a` does not depend on `a`; hence **the fraction of
+pair-free `u`-sets that are accidental at the prize's own embedding is at most `\log B_d(u)/\log r`.** (A density, far
+from a census bound.) *(iii) An exact case.* For `d = 1`, `u = 3`: `α³ − σ_3α = 3(x+y)(y+z)(z+x)`, and `x+y` is a unit
+times a power of `1−ζ` for non-antipodal polygon points; so `ρ_Q` is a unit outside `\{2, 3\}` and **there is no
+accident at any prime `p ∤ 6`, the prize prime included.** *(iv)* `[T]` `d = 1`, `n = 16`, accidents summed over the
+eight primes above `p`:
+
+| `p` | `17` | `97` | `113` | `193` | `241` | `257` | `337` | `353` | `577` | `1153` | `65537` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `u=3` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `u=4` | 256 | 128 | 0 | 128 | 128 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `u=5` | 1024 | 256 | 128 | 0 | 128 | 0 | 0 | 0 | 128 | 0 | 0 |
+| `u=6` | 768 | 0 | 128 | 0 | 0 | 128 | 0 | 0 | 0 | 0 | 0 |
+
+— multiples of `128 = 16` rotations `× 8` primes, a finite set of primes, none from `1153` on: the switch-off of §253
+item 4 once more, now for (GDL).
+
+**14.3 The box** † `[P]` elementary, `[D]` reading. Three boundary conditions, three polynomials: **periodic**,
+`x^n − 1`, the polygon; **antiperiodic**, `x^{n/2}+1 = Φ_n`, the field — the gcd of 14.1 is taken with this one;
+**Dirichlet**, the box. A particle hopping between walls `M` apart has levels `2\cos(kπ/M)`, `0 < k < M`: **the mirror
+quotient of the `2M`-gon with its two real points `±1` removed — the walls are the two ramification points of the
+mirror.** Its characteristic polynomial is `U_{M−1}(λ/2) = \sin Mθ/\sin θ`: the Dirichlet kernel, the clique with one
+hole (§9.3). And
+> **`U_{M−1}(c) = 2c·U_{M/2−1}(T_2(c))`** — *halving the box is the Chebyshev fold*; the factor `2c = (1+z²)/z` is the
+> zero mode, the rung `Φ_4`; iterating gives the Riesz product `∏_s2\cos2^sθ`, the hole's tail (§8.2).
+
+*The window as walls.* `E_T(z) = \det(1 − zX_T)` and `e_j = \mathrm{tr}\,Λ^jX_T` are `j`-fermion amplitudes. A structured
+`T` is a box of `M − 1` levels with **`d` occupied** (the islands, the head `Ξ = E_Δ`) and **`M − 1 − d` empty** up to
+the wall — the gap law is a filling. The descent `(d, D) ↦ ((d−u)/2, ⌈D/2⌉)` halves the box, unpaired islands leaving
+it at each step; and halving a box multiplies its levels by `4` — the `4` of `x ↦ 4x(1−x)`. In this language §13 says:
+*a box holding `d` particles cannot imitate more than `C_d²` unpaired ones across a window wider than `d + 1`*, and 14.1
+says *which momenta of the antiperiodic ring see an imitation modulo `r`.* **The prize is not proved.**
