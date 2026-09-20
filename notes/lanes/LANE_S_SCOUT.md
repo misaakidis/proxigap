@@ -361,6 +361,75 @@ caught so far were banked one **lane** over, not one **note** over.
 
 ---
 
+## S7. Small-conductor extremality: the scaling audit
+
+*Prompted by Lane A's A12: the hub mechanism is `Θ(1)`, the constant-term mechanism `Θ(n')`, crossover
+`n'_\times = 44.6`; O026's verifications were at `n' = 16, 32, 64`, all below it. The question for every claim
+below is not its value but **what it scales with**.*
+
+### S7.0 The corpus already owns the diagnostic — it was simply not applied to the censuses
+- **ORTH §132(i)** does the crossover computation explicitly: *"The sparse count is polynomial (`≈ N^2/a`), the
+  periodic one exponential (`3^{n/2M}/(n/M)`, M6); they cross near `n/M ≈ 12` at `n = 32` and `n/M ≈ 36` at the
+  prize — **no game at `(16, 8)` can see the regime the prize lives in**."* Same shape as A12, one year of
+  sections earlier.
+- **O026 §118(c)**: *"The exhaustive method scales as `C(n,t)^2` and stops at conductor 16. The theorem this data
+  supports is §117(d)'s gap theorem; **the data cannot replace it**."*
+- **O026 §165** is the corrective model: it went to **conductor 256** (all `170,688,000` pair-free 4-twists) and
+  §162(b)'s count *needed correcting* — *"§162(b)'s correction is now exact."*
+
+**So the rule is already in the corpus.** The defect is that §162–§169 quote §132's own warning's opposite.
+
+### S7.1 Tier 1 — load-bearing now, same crossover class. Treat every one as suspect.
+
+| # | section | checked at | quoted at | scales with `n'`? |
+|---|---|---|---|---|
+| 1 | **O026 §162(a)** five-set extremal | *"conductors `N = 16, 32, 64`"* (61-bit primes) | `n' = 128` | **yes** — hub `Θ(1)` vs constant-term `Θ(n')`, crossover `44.6` (A12). **Already caught.** |
+| 2 | **O026 §164** the `π`-pencil | *"verified exhaustively at conductor 32 (16 labels, pair parts of size 6, all `29 120` pair-free 4-twists)"* | `n' = 128` | **yes**, same mechanism. Lane A **A11** settled it: the `π`-pencil **is** the known extremal line |
+| 3 | **O026 §167 / §168** hubs | §167: *"identity checks over a 41-bit prime at conductor 32 ... `5000/5000` twists, five-hub sub-twists `5/5`"*; §168 fence: *"five points per genuine quadratic line at conductors 16, 32, running at 64"* | all layers, `n' = 128` | **yes** — the hub count is the `Θ(1)` mechanism, so a *completeness* claim for hubs is exactly what a small conductor cannot see. **§226 item 5's `e^* = 2` half rests on this** |
+| 4 | **O026 §169(d)** layer-3 hubs | *"conductor 32 ... the description is complete at conductor 32 through layer 4"* | general layers | **yes**, same as #3 |
+| 5 | **O026 §163** layer-1 census | *"subset-product fibres at conductors 16 and 24 (exhaustive), relation counts `R_2` at conductors 32 and 128"* | `n' = 128` | partly — `R_2` was taken to 128; the fibre statement was not |
+
+### S7.2 Tier 2 — the archimedean / (Rank₂) side, moderately load-bearing
+
+| # | section | checked at | quoted at | scales? |
+|---|---|---|---|---|
+| 6 | **N3 §49(d)** total wave energy | `W_{\min}(k)` table *"identical at `n = 16` and `n = 32`"*, `k ≤ 8`; `[M]` `W(T) ≥ 2^{k−1}` *"tight at `k = 6,7,8`"* | every `k` | **yes, doubly** — `2^{k−1}` is exponential in `k = \|T\|`, and `\|T\|` grows with the conductor; measured only to `k = 8`. §224's energy route leans here |
+| 7 | **N3 §48(b)** equal humps | *"Verified to `4` digits at `n = 16, 32`"*; the coset example is `V = \{0,4,8,12\} ⊂ ℤ/16` | the extremality claim §223 used | the *identity* is proved; the **uniqueness** ("the coset is the unique configuration") is the measured part |
+| 8 | **N3 §49(g)** ground state | *"verified `n = 16`, `k = 2,4,6,8`"* | general | self-caught: at `n = 32, k = 8` *"the correlation runs the wrong way"* — §49(g) already says distance from the ground state is **not** the monovariant |
+| 9 | **N3 §50(e)** constant modulus | *"`0` disagreements at `N = 8, 16, 32`"*; difference-set list `[0],[0,2],[0,1,3]` at `N = 8`, four classes at `N = 16` | §224's next step | **yes** — the list is indexed by `N` and grows; "tiny" is an `N ≤ 16` observation |
+| 10 | **N3 §51(c)** integer weights | *"all `84 128` products at `n = 8`"* | the parametric family | yes |
+
+### S7.3 Tier 3 — precedents already self-caught (evidence the class is real, not hypothetical)
+- **O026 §120(b) `[X]`**: *"the terminal family is binomial, `≥ 2^{27.6}` at `N = 64` against `3^{N/4} = 2^{25.4}`;
+  **the correct exponent is `0.52N`**"* — `3^{N/4} = 2^{0.396N}` against `2^{0.52N}`: two exponents that cross, caught
+  only by going to `N = 64`. The purest instance of the class.
+- **N3 §50(b) `[X]` (2026-09-15)**: *"the restoration clause is FALSE, **and false at both conductors cited**"* —
+  exhaustive over `ℤ/8` (80 sets) and `ℤ/16` (6560 sets).
+- **O026 §12(c)**: *"`m ≤ 5` holds exhaustively at `h = 16` but is **not** universal: `m = 8` occurs at `h = 32, 64`"*;
+  **§18** retracts L1 (*"Exhaustive at `h = 16`"*) for `t ≥ 4`.
+- **ORTH §66**: *"only `2`- and `3`-term lines were searched ... the monomial-pair maximum is far below the census at
+  another toy (`520` vs `26 245`)"* — "Proth shape `=` extremal" carries its own caveat.
+
+### S7.4 What I recommend as a standing rule
+Every extremality or census constant should carry, beside its conductor of verification, **the exponent or power of
+`n'` it scales with**, and a one-line crossover estimate against the competing mechanism — the calculation ORTH
+§132(i) and Lane A A12 both already do. Where that is absent, the constant is `[M]` at its conductor and nothing more.
+
+### S7.5 The two thin spots, first pass
+- **§216 (`δ^* =` capacity `−` symmetry): partly banked.** The decomposition `δ^* = 1 − ρ − a^*/n` is in
+  `notes/BRIEFING_FOR_A_NEW_AGENT_20260917.md` :104, `notes/CHAIN_PARAMETRIC.md` :23 and :132 (*"`δ^* = 1 − ρ − 2/n`
+  is the radius at which the problem is SELF-SIMILAR"*), `notes/DELTA_SANDWICH_20260813.md` :38 (*"`δ_N = 1 − ρ − 1/N`"*)
+  and `notes/BRAINSTORM_PACKING_SPHERES_HOLES_20260816.md` :63 (*"`δ^* ≤ 1 − ρ − 2/256 = 0.4921875` is pinned from
+  *both* sides against coset-structured attacks"*). **New in §216:** reading `a^*/n` as `1/[G:H^*] + 1/n` — index of
+  the critical subgroup plus one point. The *formula* is not new; the *symmetry reading* may be.
+- **§215 ((code, symmetry group)):** thin. Hits only in `notes/ORCH_the_exponentiated_list.md` and
+  `notes/targetE_resultant_and_fold.md`; **not yet read**. Flagged, not swept.
+- **The `sampled_not_swept` stretch** (2026-07/08, `1.3–2.4%`): two of the five §216 hits above are in it
+  (`DELTA_SANDWICH_20260813`, `BRAINSTORM_PACKING_SPHERES_HOLES_20260816`), which is the point — grep found them, the
+  MCP would not have. **Absence of an MCP hit in that stretch remains worth nothing.**
+
+---
+
 ## S3. Standing notes
 
 - **Do not cite** `K.coding.margin_17_5_bits` (REFUTED) or `K.lattice.tiv_is_an_ntru_object` (SUPERSEDED →

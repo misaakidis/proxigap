@@ -271,3 +271,116 @@ R_j − R'_j`, with `D_l, D'_l` the disjoint equal-sum and antipodal-sum pairs)"
 `VERDICT: commit with the FIXes` — after finding 2 (the "applies to the virtual cliques of §219.1"
 clause) is deleted or restated; that one is `BLOCKING`. Item 10's structural reading is **confirmed
 independently** and its four derived figures all follow. **The prize is not proved.**
+
+---
+
+## R4. Review of the §226 draft (geometry lane: envelope criterion, twist dichotomy)
+
+*2026-09-20. Draft at `scratchpad/sec226.md`, scout verdict already folded in. Checked against
+`LANE_G_GEOMETRY.md` G2.1 (line 124), G15 (line 576) and the round-3 state block.*
+
+**1. `NOTE` — item 1 verified.** Forcing gives `AU, BU ⊆ ⟨c_1⟩`, so `ν ↦ (α,β) ∈ F^2` is injective on
+`U = μ_2(Λ_c)` and `\dim U ≤ 2`. This is G6.1's "`Σ_c/K_0 → F^2` is injective" transplanted; the
+`⟨any⟩` tag and both fold/place lines are right. Nothing new, as the item says.
+
+**2. `FIX` — item 2 is two statements of different status under one `[P]`, with no field tag.**
+*"At `e_2 = 2` the criterion is vacuous for every subspace"* is `[P]` `⟨any⟩` and trivial. *"a Schubert
+condition of expected codimension `(e_2−2)(m−j−1)`* is `[D]`. **The number is right**: for linear maps
+`F^{\dimΛ_c} → F^{e_2}` the rank-`≤2` determinantal locus has codimension
+`(e_2−2)(\dimΛ_c − 2) = (e_2−2)(m−j+1−2) = (e_2−2)(m−j−1)` ✓. **But "expected" is load-bearing**: the
+twists are a *finite* set of `\binom{n_2}{2j}` split locators, not a generic family in the matrix space,
+so no codimension statement transfers to them. Item 3's census is precisely the rigorous substitute —
+say that in item 2, so the reader does not read the codimension as a count.
+
+**3. `FIX` — item 2 needs `j ≤ m−1`.** At `j = m` the formula is negative and `\dimΛ_c = 1` makes the
+criterion vacuous again. Write `(e_2−2)\max(m−j−1,\,0)` or restrict the range.
+
+**4. `FIX` — item 3's threshold `e_2 ≤ 4j+3` is correct but unmotivated; supply the line.** If every
+`3×3` minor vanishes *identically* as a form, then `\dimμ_2(W·F[Z^2]_{≤2(m−j)}) ≤ 2` for **every** `W`,
+not only the split ones. Summing over a basis of `F[Z]_{≤2j}` (dimension `2j+1`): the subspaces span
+`μ_2\big(F[Z]_{≤2j}·F[Z^2]_{≤2(m−j)}\big) = μ_2(F[Z]_{≤2m})`, which is the image of a hyperplane of
+`K_2 = F[Z]_{≤2m+1}` and so has dimension `≥ e_2 − 1`. Hence `e_2 − 1 ≤ 2(2j+1) = 4j+2`, i.e.
+**`e_2 ≤ 4j+3`** ∎. Otherwise some minor is a non-zero cubic and G2.1 applies. Two lines; without them
+the threshold looks pulled from nowhere.
+
+**5. `NOTE` — the census count verified.** G2.1 (`Q ≠ 0` of degree `D` on `F[Y]_{≤m}` contains at most
+`\binom{n'}{m} − \binom{n'−D}{m}` split locators) at `D = 3`, `m → 2j`, `n' → n_2` gives exactly
+`\binom{n_2}{2j} − \binom{n_2−3}{2j}` ✓. And `1 − \binom{n_2−3}{2j}/\binom{n_2}{2j} =
+1 − ∏_{i<3}(1 − 2j/(n_2−i)) ≤ 6j/(n_2−2)`, so `O(j/n_2)` is a valid bound (not only an asymptotic).
+G2.1's proof is characteristic-free — its own consequence note says so — so `⟨any⟩` holds for item 3.
+"Forced `⟹` every `3×3` minor vanishes", so forced twists lie in the zero set of *any* one non-zero
+minor: the direction of the inclusion is right.
+
+**6. `BLOCKING` — item 3's conclusion, read against item 4.** *"So: the first global bound at cubic
+order, and it reduces **(D′₂)** to the case of bounded envelope rank."* Items 1–3 bound `𝔉_j`, the
+**forced-twist count**. Item 4 then states that Step B does not consume `𝔉_j` but the twisted census
+`Θ_j`, and calls `𝔉_j` "simply the wrong bookkeeping". So item 3, as worded, advertises a reduction of
+a quantity the same section declares not to be the one needed. **Restate:** *"reduces the forced-twist
+count `𝔉_j` to the case of bounded envelope rank; the bridge from `𝔉_j` to the census `Θ_j` that Step B
+consumes is (D′₂-dom′), which is `[C]`."* Without that, §226 reads as a reduction of Step B's input.
+
+**7. `FIX` — item 4's retraction is honest but buried.** The reason items 1–3 survive ("`𝔉_j` is small
+there") sits in a parenthesis after the retraction. Put it first and in its own sentence: *items 1–3 are
+statements about `𝔉_j` and are unaffected, because the counterexample has `𝔉_j` small and `Θ_j` flat;
+what fails is the identification of the two.* That is what the reader needs to see.
+
+**8. `NOTE` — parametric rule respected.** No prize constant appears in a statement or proof of §226;
+the header's claim holds. `n_2 = 2n'`, `M_2 = M/2` are declared in the setting line.
+
+### Verdict
+
+`VERDICT: commit with the FIXes` — finding 6 is the one that must change before commit; 2, 3, 4, 7 are
+wording and a missing derivation. **The prize is not proved.**
+
+---
+
+## R5. Review of the §227 draft (arithmetic lane: the window gate over `𝔽_q`)
+
+*2026-09-20. Draft at `scratchpad/sec227.md`. The lane's two self-demotions in item 1 are the right
+instinct and are well sourced; the surviving items 2–3 do not yet stand up.*
+
+**1. `BLOCKING` — item 3's instantiation contradicts item 2's statement.** Item 2's floor is
+`q^{2/n'}`; at `n' = 64` that is `r^{2/64} = r^{1/32}`. The draft writes **`r^{1/64} = 15.80`**.
+`\log_2 15.80 = 3.982`, so `15.80 = r^{1/32}` for `r ≈ 2^{127.4}` — the *value* is right for `2/n'` and
+the *exponent as printed* is wrong (`r^{1/64} ≈ 3.97`). It is the only number a reader can check, and it
+is the one carrying "the first case is closed".
+
+**2. `BLOCKING` — "at `(M,e) = (4,2)` the mass is `wt ≤ 8`" is unjustified.** `t = \lvert T\rvert = eM
+= 8`, so the claim asserts `w ≤ 1` — that `T` meets every coset at most once. §219.4(iv) lists the
+surviving `(4,2)` profiles as `(3,1,1,1,1,1)`, `(2,2,2,1,1)`, `(2,2,1^4)`, `(2,1^6)`, `(1^8)`: `w = 3`
+and `w = 2` occur. The arithmetic across the reach confirms the silent assumption — `(4,2) → 8`,
+`(4,3) → 12`, `(8,2) → 16` are all exactly `eM`, i.e. `w = 1` throughout. Either `w` is not clique
+concentration (then define it at first use), or the `(4,2)` closure needs a separate input (A7.2, the
+spread inequality) to force `w = 1`, and that input must be stated. As written, **the first case is not
+closed**.
+
+**3. `BLOCKING` — the floor identity "at every level" rests on an unstated `h_a`.**
+`2\lvert J_a\rvert/h_a = 2/n'` with `\lvert J_a\rvert = M/2^{a+1}` forces `h_a = n'M/2^{a+1} =
+n'\lvert J_a\rvert`. If the tower's conductor halves with the period, `h_a = n'M/2^a`, the exponent is
+`1/n'`, not `2/n'`, and every figure moves by a square. Write `h_a` explicitly in item 2; the whole
+"governed by `n'` alone" reading depends on it.
+
+**4. `BLOCKING` — "the mass is at most `wt` because the condition lives on the first record block — a
+short sum" is a slogan, not a proof.** "Mass" is never defined, what it bounds is never said, and no
+derivation is given, yet item 2 carries `[P]`. Supply the argument (what the short sum is, why its
+number of terms is `≤ wt`, and how that yields the `𝔓`-adic norm bound against `q^{2\lvert
+J\rvert/h}`), or downgrade item 2 to `[C]`. The orchestrator asked this question directly; the answer as
+the draft stands is: slogan.
+
+**5. `FIX` — item 3 carries no field tag, and "`n' = 64` at that level" is unreconciled.** With
+`n = Mn'` and `M = 4`, `n' = 64` gives `n = 256`, not the prize conductor. Say at which conductor the
+gate is being applied, and what licenses the descent to it — especially since the `[D]` paragraph's own
+lesson is "aim at the lowest conductor", which makes the choice of conductor the load-bearing move.
+
+**6. `NOTE` — item 1 checks.** `e(p) = \min\{e : 1 + 2^eℤ/n ⊆ ⟨p⟩\}`: at a completely split prime
+`p ≡ 1 \bmod n`, `⟨p⟩ = \{1\}`, so `2^eℤ/n = 0` and `e(q) = m` ✓ — "no shell closes at all" is right.
+The two demotions (NS1003 §65(c) through the fold, §48–§49 at the place) are the best-sourced part of
+the draft, and the `[X]` is correctly placed on the lane's own proposal.
+
+**7. `NOTE` — parametric discipline.** Both drafts keep the prize constants to marked instantiation
+lines; §227's is item 3, which is where findings 1, 2 and 5 sit. No escaped constant found elsewhere.
+
+### Verdict
+
+`VERDICT: do not commit` — findings 1–4 are all inside the two `[P]` items. Item 1 (`[X]`, the two
+demotions) is sound and could be committed on its own today. **The prize is not proved.**

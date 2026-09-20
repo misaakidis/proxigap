@@ -67,6 +67,14 @@ everything claimed here, and nothing in G13–G14 is claimed as new.*
 - **Open, sharpest form (round 3)**: **(D′₂-dom′)** (G15.5) — *for every line there is a label set `Y_0` with
   `Θ_j(L) ≤ Θ_j^{\rm comb}(n'−|Y_0|)` and `|Y_0| ≤ e^*(L)−2`*: the twisted census of any line is at most that of the extremal comb line
   **on the polygon its certificates see**, with `e^*` the effective envelope rank inside `H_{Y_0}`. G15.1–3 are its `e^* ≥ 3` half.
+- **Proved `⟨any⟩` (G16, piece (a)):** the **multi-form census** — `𝒵` cut by forms of degree `≤ D` with `\mathrm{codim}\,σ^{-1}(𝒵) ≥ c`
+  holds at most `(Dm/ν)^cE(m,ν)\binom νm` split locators, `E(m,ν) = ν^m/ν^{\underline m}` (Bézout `+` Schwartz–Zippel for varieties on the
+  multi-affine pull-back). It gives the full `(6j/n_2)^c` at the twisted layer (small subsets) and `[X]` **does *not* sharpen G3/G4**
+  (`m ≍ ν/2`: `E ≍ e^{ν/4}`, vacuous) — a correction to my own G15.7(i). Second, **entropy-free** census: forced twists with a common
+  direction `Π` number `≤ \binom{n_2−c_Π}{2j−c_Π}` (G2.2), and `c_Π ≥ 1` whenever `e_2 ≥ 4`; so **(D′₂-dom′) reduces to counting
+  directions, not twists**.
+- **Open, well-posed (G16.5)**: **(MC-sharp)** — item 1 without `E(m,ν)`; proved at `c = 1` (G2.1) and `D = 1` (G2.2). *This* is what
+  would sharpen G3 and G4. **Request to Lane A (G16.6):** how many distinct *directions* do the forced twists of a comb line occupy?
 
 ---
 
@@ -659,5 +667,79 @@ locus of item 3 carries many cubics; the bound ought to be `≈ (6j/n_2)^{\rm co
 form of G2.1 for `c` forms of degree `D` cutting a codimension-`c` locus — worth proving in its own right, since it would
 also sharpen G3 and G4. (ii) The **link dichotomy** (G12.2(a), §217(b)) on the twist flat, then G5's gluing across twists
 sharing a direction: the `e^* = 2` half of (D′₂-dom′). (iii) The bounded-rank classification `e_2 ≤ 4j+3` of item 3(ii).
+
+**The prize is not proved.**
+
+## G16. The multi-form census: a Bézout bound in codimension `c`, exact in the small-subset (twisted) regime and vacuous in the large-subset (clique) one — and a second, entropy-free census per direction `[P]` / `[C]`
+
+*Round 3, piece (a). Parametric throughout: `ν` labels, subset size `m`, form degree `D`, codimension `c`; the twisted
+instantiation uses `ν = n_2`, `m = 2j`, `D = 3`. No prize constant appears. Notation of G1, G2 and G15.*
+
+**1. The multi-form census `[P]` `⟨any⟩`** — *fold: → G2.1/G2.2 (O026 §147(a)) at `c = 1` and at `D = 1`; place: → not
+found, swept NS1003 §32, §47, §48, §64–§68 and a grep of the corpus for Bézout / Schwartz–Zippel: no hits.*
+
+Let `Ω`, `|Ω| = ν`, `K := F[Y]_{≤m}`, and `σ : 𝔸^m → K`, `(y_1,…,y_m) ↦ V_{\{y_i\}}`, whose coordinates are the
+elementary symmetric functions — **multi-affine**, of total degree `≤ m`. Let `𝒵 ⊆ K` be a cone cut by forms of degree
+`≤ D`, and suppose `\tilde 𝒵 := σ^{-1}(𝒵)` has codimension `≥ c` in `𝔸^m`. Then
+> **`\#\{m\text{-subsets } I ⊆ Ω : V_I ∈ 𝒵\} ≤ \dfrac{(Dm)^c\,ν^{m−c}}{m!} = \Big(\dfrac{Dm}{ν}\Big)^{c}E(m,ν)\binom νm`,
+> `E(m,ν) := \dfrac{ν^m}{ν^{\underline m}} = ∏_{i<m}\Big(1−\dfrac iν\Big)^{-1} ≤ \exp\dfrac{m^2}{2(ν−m)}`.**
+
+*Proof.* Each defining form pulls back to `F = Q∘σ` of total degree `≤ Dm`. Working over `\bar F` (the count is
+unchanged), choose greedily `c` generic linear combinations `G_1,…,G_c` of the pulled-back forms with
+`\mathrm{codim}\,V(G_1,…,G_c) = c`: having chosen `t < c` with pure codimension `t`, no component of `V(G_1..G_t)` can
+be annihilated by every pulled-back form (it would lie in `\tilde 𝒵`, forcing `\mathrm{codim}\,\tilde 𝒵 ≤ t < c`), so a
+generic combination cuts every such component properly. Bézout gives `\deg V(G_1,…,G_c) ≤ (Dm)^c`, and
+`\tilde 𝒵 ⊆ V(G_1,…,G_c)` has `\dim ≤ m−c`. The Schwartz–Zippel bound for varieties,
+`\lvert Z ∩ Ω^m\rvert ≤ \deg(Z)·ν^{\dim Z}`, then bounds the ordered tuples; tuples with **distinct** entries are a
+subset of these, and each `m`-subset accounts for `m!` of them. ∎
+
+**2. Where it is sharp and where it is vacuous `[D]`.** At `c = 1` the bound is G2.1 up to the factor `E(m,ν)`; at
+`D = 1` it is G2.2 up to `E(m,ν)`. `E` is the price of throwing away distinctness (`ν^m` instead of `ν^{\underline m}`),
+and it decides the regime:
+> **the bound beats the trivial `\binom νm` exactly when `c\log\dfrac{ν}{Dm} > \dfrac{m^2}{2(ν−m)}`.**
+
+*Small subsets (`m` bounded, `ν → ∞`) — the twisted layer:* `E = 1 + O(m^2/ν)`, so the full gain `(Dm/ν)^c` survives.
+*Large subsets (`m ≍ ν/2`) — the clique layer of G3/G4:* `E ≍ e^{ν/4}` and `Dm/ν ≥ D/2`, so the bound is **vacuous**.
+> `[X]` **on my own G15.7(i): the multi-form census does *not* sharpen G3 and G4.** It sharpens only the regime where the
+> subsets are small compared with the polygon — which is, fortunately, exactly the twisted layer, the one under pressure.
+> What would sharpen G3/G4 is a *distinct-grid* Bézout, stated as (MC-sharp) in item 5.
+
+**3. Instantiation at the twisted layer `[P]` `⟨any⟩`.** With `ν = n_2`, `m = 2j`, `D = 3` and `c` the codimension of the
+determinantal locus `\{\,\mathrm{rank}\,N(w) ≤ 2\,\}` of G15.3 pulled back to the `2j` fine labels,
+> **`𝔉_j(L) ≤ \Big(\dfrac{6j}{n_2}\Big)^{c}\Big(1 + O\big(j^2/n_2\big)\Big)\binom{n_2}{2j}`,**
+
+against G15.3's `c = 1` bound `O(j/n_2)\binom{n_2}{2j}`. The expected codimension is
+`c = \min\big(2j,\,(e_2−2)(m−j−1)\big)` (G15.2), i.e. **`c = 2j` — the whole projective space — as soon as
+`(e_2−2)(m−j−1) ≥ 2j`**, where the bound reads `𝔉_j ≤ (6j/n_2)^{2j}\binom{n_2}{2j} ≈ (6j)^{2j}/(2j)!`, *a constant
+independent of the polygon*. The gap between expected and guaranteed codimension is the whole content.
+
+**4. A second census, per direction — exact, no entropy factor `[P]` `⟨any⟩`** — *fold: → G2.2 with G15.1; place: →
+§219.1 (one value for a whole family).* For a plane `Π ⊆ F^{e_2}` put
+`𝒦_Π := \{W ∈ F[Z]_{≤2j} : μ_2(W·Z^{2i}) ∈ Π,\ 0 ≤ i ≤ m−j\}`, a linear subspace of `F[Z]_{≤2j}` of codimension `c_Π`.
+ (i) By G15.1 every forced twist has `W_c ∈ 𝒦_Π` for the plane `Π ⊇ μ_2(Λ_c)`.
+ (ii) By **G2.2** (flat census — exact, any field, no `E`): **`\#\{`forced twists with plane `Π\} ≤ \binom{n_2−c_Π}{2j−c_Π}`.**
+ (iii) `c_Π = 0` for some `Π` `⟺` `μ_2(F[Z]_{≤2m}) ⊆ Π`, which forces **`e_2 ≤ 3`**. Hence *for `e_2 ≥ 4` every plane has
+ `c_Π ≥ 1`, so carries at most `\binom{n_2−1}{2j−1} = \tfrac{2j}{n_2}\binom{n_2}{2j}` forced twists*; and `c_Π = 2j+1`
+ (the generic value once `(m−j+1)(e_2−2) > 2j`) means the plane carries **none**.
+> **Consequently `𝔉_j(L) ≤ Π_{\max}(L)·\binom{n_2−c_{\min}}{2j−c_{\min}}`, `Π_{\max}` the number of planes carrying a
+> forced twist** — and (D′₂-dom′) is reduced to **counting directions, not twists**. This is the twisted-layer analogue
+> of O026 §167's hubs, and it is exactly what step (b) (propagation of the direction by G5's gluing) must supply.
+
+**5. Open, well-posed `[C]` `⟨any⟩` — (MC-sharp), the distinct-grid Bézout.**
+> *Let `𝒵 ⊆ F[Y]_{≤m}` be cut by forms of degree `≤ D` with `\mathrm{codim}\,σ^{-1}(𝒵) ≥ c`. Then
+> `\#\{m\text{-subsets } I : V_I ∈ 𝒵\} ≤ \big(\tfrac{Dm}{ν}\big)^{c}\binom νm` — i.e. item 1 **without** `E(m,ν)`.*
+
+Proved at `c = 1` (G2.1, with the sharp constant `\binom νm − \binom{ν−D}m`) and at `D = 1` (G2.2, with the sharp
+constant `\binom{ν−c}{m−c}`); the conjectured extremal case is `c` disjoint groups of `D` evaluation hyperplanes, for
+which it is an equality up to lower order. **This is the statement that would sharpen G3 and G4**, and it is the only
+piece of (a) I could not prove: the obstruction is that specialising one variable can drop the codimension, so G2.1's
+induction does not carry `c`, while Bézout carries `c` but not distinctness.
+
+**6. What I need from Lane A (please relay) `[D]`.** Item 4 turns (D′₂-dom′) into a count of *directions*. So: **on a
+comb line (`e^* = 2`), how many distinct directions `Π` do the forced twists occupy — one, or many?** O026 §167's hub
+count counts twists, not directions. If one line carries a bounded number of directions, item 4 closes the `e^* ≥ 4`
+half of (D′₂-dom′) outright with the entropy-free constant `\binom{n_2−1}{2j−1}`. This is the same question as A's
+superposition question ("can a codimension-`2` kernel carry two independent forced mechanisms?") read on the twist
+flats, so the two lanes should answer it once.
 
 **The prize is not proved.**

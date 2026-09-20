@@ -20,6 +20,13 @@ any file, the taking-over agent writes only to this file and never commits. **Th
   and the point metric is not — and replaces the missing theorem by the **coset lemma**, an exact layering of Step B;
   **I3.7** (target I5.2) gives the first unconditional per-pencil inequality on bases (the direction count). **I6′** logs the
   first literature pass (authorised 2026-09-20). **I0′**: everything parametric from here on; the prize numbers live only in **I9**.
+- **Round 1, third task (Step B-2).** **I7**: the GGR frame adopted as the standing frame for Step B under two flags
+  (column vs twisted weight; binary linear vs RS). **I7.1** — A's layer grading and the coset grading are **one grading**
+  (`j_I = j_A − 1`); A's free base unit is the coset lemma at `j_I = −1`; A's `w_j ≈ (ρσ)^j` is the diagonal `p = 2e` of
+  `w(p,e) ≈ ρ^eσ^{p−e}`. **I7.2** — new lemma: the subset-product map is *exactly* equidistributed when `\gcd(s,n') = 1`, so
+  **(Step B-2)'s right-hand side is exact and its equality case is settled**; what stays open is only the upper bound for the
+  other non-collapsing functionals. **I7.3** — the frame **cannot** reach (Step B-2) (transversality; GHW is its input, and
+  on MDS codes that input is information-free). **I7.4** — what it does bound: radius invariance, per-parameter multiplicity.
 - **Nothing in this lane proves (Q).** Its value is language, tools and referees.
 - **Every attribution to the literature is from memory and unverified** (list in I6). A literature pass needs network access
   and the user's go-ahead; until then cite nothing as fact.
@@ -331,13 +338,87 @@ statement this lane uses is re-derived symbolically above. Primaries were not ob
 | **(v) the partial-burst ("burst with holes") metric** | **`[NOT FOUND]`.** Nothing bounds a list by the *profile* `(m_y)`. **I3.6(b) proves that nothing `GL_M`-equivariant can** — record this as a documented absence *with a reason*, not an unfinished search. |
 | Pless power moments / Delsarte inner distribution for §224 | not re-searched: the corpus already records the route as exponentially lossy (`coding_reframe.md`, `notes/lens_ag_combinatorial.md`), and I3.4(b) excludes them structurally. |
 
+## I7. The GGR frame put to work on (Step B-2) — one agreement, one exact lemma, one early "no"
+
+*Round 1, third task. **The Gopalan–Guruswami–Raghavendra frame is adopted as this lane's standing frame for Step B**
+(I3.7(e)), under two standing flags, written out at every use: **(F1)** their weight is the **column** weight, ours the
+**twisted point** weight, and by I3.6(b) the passage between them is not free; **(F2)** their scope is **binary linear
+codes**, ours is RS over a large field. Everything taken from them is `[S]` / `[P as cited]` and never load-bearing.
+Input from Lane A: A12 (layer weights `w_j`, the two mechanisms, (Step B-2)). Header contract applies to each item.*
+
+**I7.1 The two gradings are one grading `[P]` `⟨any⟩.**
+*fold: → A12.1's layer weights `w_j` and §217.IV's completion count `\binom{n'−p}{m−e}` — the same object, A's being the
+diagonal `p = 2e`; place: not found, swept NS1003 §32/§47/§48/§49.*
+A's layer `j` at rung `M_h+1` is a pair part of `r−j` antipodal pairs plus a pair-free twist of `2j` points on `2j` labels:
+in the `M = 2` fold that is a core with **`e = j`, `p = 2j`** (Theorem E's equality case) and `\lvert Y_f\rvert = r−j`. My
+coset index is `j_I = p−e−1`, so
+> **`j_I = j_A − 1`**, and: `j_A = 0` (A's free base unit, `N_0 = 1`, `\mathrm{census} ≥ C_0` on every line) **is** the coset
+> lemma at `j_I = −1` (coset of dimension `0` ⟹ at most one certificate per support; the supports number
+> `\binom{n'}{r} = C_0`) — **one statement, two proofs**, one by Möbius/linear-condition counting, one by shortening;
+> `j_A = 1` is `j_I = 0`, still a single-point coset and `μ ≤ 1`, i.e. periodic — consistent with `p = e+1 < e+2` (§212);
+> `j_A = 2`, where both of A's mechanisms live, **is my first non-trivial layer `j_I = 1`**, a coset of dimension `M`.
+
+The weights agree too, and generalise: the completion factor of a core with parameters `(p, e)` is
+> **`w(p,e) = \binom{n'−p}{m−e}\big/\binom{n'}{m} ≈ ρ^{e}σ^{\,p−e}`**, `ρ = m/n'`, `σ = 1−ρ`,
+which is A's `w_j ≈ (ρσ)^j` exactly on the diagonal `p = 2e`. **A's formula is the diagonal of a two-parameter weight.**
+Since `p ≥ e+2` for every non-periodic core (§212(i)), **every non-periodic layer carries at least a factor `σ^2`** — a
+suppression invisible in the one-parameter form, and the parametric reason the free base unit `N_0 = 1` dominates.
+
+**I7.2 The right-hand side of (Step B-2) is exact, not asymptotic `[P]` `⟨any⟩` — new.**
+*fold: → O026 §167's subset-product set and this lane's I3.3 character formula; the mod-`n` shadow
+`T(n,k) ≡ \binom nk \pmod n` is banked in `notes/SCAN_palindromic_and_coxeter.md` §3(b) (OEIS A103306, T. D. Noe); the exact
+fibre statement was **not found**, swept that scan, O026 §165, §167, §170; place: the character form is I3.3 / NS1003 §64,
+and the proof below needs no place.*
+> **Lemma.** *Let `s, N ≥ 1` with `\gcd(s, N) = 1`. Then the subset-sum map `\{s`-subsets of `ℤ/N\} → ℤ/N` is **exactly
+> equidistributed**: every fibre has `\binom Ns/N` elements. Multiplicatively, on `μ_N`: every fibre of
+> `S ↦ ∏_{y∈S}y` has exactly `\binom Ns/N` members.*
+> *Proof.* Translation by `t` sends an `s`-subset to an `s`-subset and its sum to `Σ + st`; `\gcd(s,N) = 1` makes
+> `t ↦ st` a bijection of `ℤ/N`, so `ℤ/N` permutes the fibres transitively. ∎ *(Field-free, characteristic-free: it is a
+> count of subsets of a cyclic group. The `[S]` character proof via I3.3 gives the same answer and the error terms when
+> `\gcd(s,N) > 1`: `e_s(y^t) = [X^s](1−(−X)^{N/d})^d`, `d = \gcd(t,N)`, which vanishes unless `(N/d) ∣ s`.)*
+
+**Consequence for (Step B-2).** Its right-hand side `\tfrac1{n'}\binom{n'}{r−2}` is exactly the fibre of the subset-product
+map on pair parts of size `r−2`, **whenever `\gcd(r−2, n') = 1`** — which holds at rate `½` on a `2`-power polygon, where
+`r = n'/2 − 1` is odd and `n'` is a power of two. So
+> **A12.2(a)'s "the fibre is `1/n'` of all pair parts" and A12.5's "with equality for the `π`-pencil" are *exact*, with no
+> error term and no asymptotics**; the open content of (Step B-2) is entirely the **upper bound for every other
+> non-collapsing functional** (O026 §170's Möbius rigidity), not the equality case.
+*Cross-check offered to A and R, not claimed here:* `\binom{n'−1}{r−3} = \tfrac{r−2}{n'}\binom{n'}{r−2}`, so A12.2(a)'s
+designated-label count is the full fibre times `≈ ρ`; the two forms of the `π`-pencil count differ by exactly that factor.
+
+**I7.3 The frame does *not* reach (Step B-2) `[D]` — said early, as asked.** Three reasons, in increasing strength.
+ *(i) Transversality.* GGR bound the list at **one** received word, and their low-rank codewords are **differences of two
+ list elements at that word**. (Step B-2) counts pair parts **across** the pencil, each serving one `γ` (§211.3). The two
+ counts are transverse: theirs is the multiplicity of one parameter, ours is the number of parameters. This is §211.4(iii)
+ in its sharpest form — *nothing in the decoding literature counts along a pencil*, and GGR is no exception.
+ *(ii) GHW is their input, not their output.* Their reduction *consumes* a weight hierarchy to *produce* a list bound. We
+ would need the converse.
+ *(iii) And on our codes the input is information-free.* For MDS codes Wei's hierarchy is tight, `d_r = n−k+r` (R145 §2:
+ "MDS `=` the flattest slope profile"), so it says exactly Singleton and nothing more. **No GHW bound can produce a factor
+ `1/n'` where Singleton is tight.** Moreover (Step B-2) is not a support-size statement at all: it bounds the **number of
+ structured vectors in a hyperplane** — the zero-fibre density of a linear functional on the locators of pair parts, i.e.
+ the **second generalized Hamming weight of the locator code** `C_𝒱` (O026 §151(c)), which the corpus has already filed as
+ NP-hard in general (Max-2-Lin, Vardy). The frame therefore maps (Step B-2) onto a known-hard invariant **and stops there**.
+
+**I7.4 What the frame *does* bound `[D]`.** Two things, both real and both already in the chain:
+ *(a) Radius invariance.* "For *every* code the list-decoding radius is unchanged under `m`-wise interleaving" is, in our
+ language, **the staircase is a property of the quotient code, not of the fold** — the rung at which lists blow up is set
+ downstairs. That is §213.5/§216's premise, published for every code, and it is the external analogue of §217.III's "the
+ main term needs no inverse theorem": it covers the layer `j_I = −1` (`j_A = 0`), where I7.1 shows both lanes already agree.
+ *(b) Per-parameter multiplicity.* Their list-size bound limits how many certificates **one** `γ` can carry, which is the
+ collision side (I3.2), not the census side. Useful for the distinctness statements, useless for Step B's constant.
+ **Net: the frame is language, an external confirmation of the chain's shape, and a bound on the wrong axis.** With (F1)
+ and (F2) flagged, it stays; (Step B-2) needs the `\mathrm{PGL}_2` incidence statement of O026 §169–§170 (Lane A's A12.6.1),
+ and this lane's contribution to it is I7.2 — the equality case, made exact.
+
 ## I9. Instantiation at the prize parameters (the only place numbers appear)
 
 `ν = 20`, `ρ = ½`; `n = 2^{20}`, `N = 2^{19}`; `M = M_h = 2^{13} = 8192`, `n' = 128`, `k' = 64`, `d' = 65`, `m = 63`;
 `C_1 = \binom{127}{62}`; `B = ε\lvert F\rvert = 2^{126.857} = 13.28\,C_1`; known lower bound `2.74\,C_1` (Lane A, A5.3 —
 subject to the `π`-pencil audit); `[G:H^*] = 128`, `δ^* = \tfrac12 − \tfrac1{128} − 2^{-20}`. Layer-one census: a line of
 `ℙ^{63}` cut by the secant hyperplanes of `128` points of `𝒩`. The first non-trivial Step-B layer (I3.6(c), `j = 1`) is
-`p = e+2`, `μ = 2`, a coset of dimension `8192` over `F`. **Everything above this section is parametric; only here is anything
-substituted.**
+`p = e+2`, `μ = 2`, a coset of dimension `8192` over `F` — and, by I7.1, A's layer `2`, where both of Step B's mechanisms
+live. `r = 63`, `s = r−2 = 61`, `\gcd(61, 128) = 1`, so by I7.2 the constant-term fibre is **exactly** `\binom{128}{61}/128`.
+**Everything above this section is parametric; only here is anything substituted.**
 
 **The prize is not proved.**
