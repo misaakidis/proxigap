@@ -1511,3 +1511,51 @@ fold-composed (symmetric) ones despite the extra automorphisms. That is a concre
 is **not** an application of the general theorems, and I do not have it. *The attack sharpened the wall from an incidence
 bound to a Prym–Brill–Noether classification with prescribed automorphisms — the honest current form of the core.*
 **The prize is not proved.**
+
+---
+
+## 36. Refined Prym–Brill–Noether with the cyclotomic automorphisms: the refinement is exactly the trichotomy, and is provably vacuous on the open stratum — so the core is arithmetic, not geometric (2026-09-21; ungated; `[D]`/`[C]`)
+
+*§35 reduced (Trans) to Prym–Brill–Noether-generality of curves with the cyclotomic automorphisms. Refining BN by those
+automorphisms — equivariant Brill–Noether — is the natural next step. It reproduces the `(a)/(b)/(c)` trichotomy exactly,
+and then it stops for a **structural** reason: the open stratum is the one with no automorphisms, so an automorphism
+refinement has nothing to act with there. That is a clean end to the geometric line of attack, and it says the remaining
+core is arithmetic.*
+
+**36.1 Equivariant BN is indexed by the line's stabiliser** `[D]`. The ambient dihedral group `D_{n'}` acts on **line-space**;
+it fixes the certificate incidence curve of a line `ℓ` only through `\mathrm{Stab}_{\rm pt}(ℓ)`. So the special locus
+decomposes over the irreps of `\mathrm{Stab}_{\rm pt}(ℓ)`,
+> `V^r = \bigoplus_χ V^r_χ`, and the **census excess sits in the non-trivial isotypic pieces**, which exist only when
+> `\mathrm{Stab}_{\rm pt}(ℓ) ≠ 1`.
+
+This *is* the trichotomy of §27, now as representation theory:
+ – **regime (b)**, `\mathrm{Stab} = ⟨σ⟩` (mirror): the `σ`-invariant special divisors are the fold fibres — the mirror
+ census `≈ C_1` (§35.2, Clifford-extremal);
+ – **regime (c)**, `\mathrm{Stab} = ⟨` rotation `⟩`: the invariant special divisors are the comb — layer one `≈ 2.03\,C_1`;
+ – **regime (a)**, `\mathrm{Stab} = 1`: the only irrep is trivial, so **the equivariant refinement collapses to ordinary,
+ non-equivariant Prym–Brill–Noether.**
+
+**36.2 Why the refinement cannot reach regime (a)** `[D]`, and it is by definition. Regime (a) **is** the automorphism-free
+stratum — that is what "trivial stabiliser" means. An equivariant / automorphism-refined argument has, tautologically,
+nothing to act with there; every isotypic tool is trivial. The ambient `D_{n'}` still acts on line-space and gives the orbit
+symmetry `\#\mathrm{Bad}(ℓ) = \#\mathrm{Bad}(g·ℓ)`, but it fixes no trivial line, so it yields **no per-line bound** on
+regime (a). *The cyclotomic automorphisms explain, exactly and completely, the census we can already count (b, c); they are
+structurally blind to the census we cannot (a).* This is the sharpest statement of why every geometric route in this
+document — records, momenta, scroll, Jacobian, dimension count, RR/Prym, equivariant BN — reaches the same wall: **they all
+run on the symmetry, and the open stratum is defined by its absence.**
+
+**36.3 The core is arithmetic, not geometric** `[C]`. What is left for regime (a) uses the incidence curve's **genus**
+(from Riemann–Hurwitz up the fold tower, §33–§34) and **not** its automorphisms: the **Stepanov point-count** of the curve
+inside `μ_n` over `𝔽_r`, `O(g·n^{2/3})` (§24.4). Over `ℂ` regime (a) is empty (measure `2^{-3{,}127{,}750}`, §32; toy `#Bad = 0`,
+§31); the only question is over the **split prime**, where the fingerprint (§1.6) can collapse distinct certificates —
+exactly (K). So:
+> **(Trans) on regime (a) `=` a Stepanov / point-counting bound on the certificate curve in the small subgroup over `𝔽_r`**,
+> with the genus supplied by RR — an **arithmetic** statement, the same species as (K), *not* a Brill–Noether one.
+
+**36.4 Verdict — the geometric attack is complete, and it is not enough** `[C]`. The geometry is now, I believe, fully
+mapped: regimes (b), (c) are proved/counted (hyperelliptic classification, §35; equivariant BN, §36.1); the correlated block
+and the arithmetic transfer close at the coarser horizon (§29); and regime (a) is **provably beyond the reach of any
+symmetry-based method** (§36.2), because it is the symmetry-free stratum. The one remaining statement is a **point count over
+`𝔽_r`** — the decisive `(64,32,3)` distinct-`γ` computation (§26.5, still unrun) is a direct instance of it, and the general
+form is Stepanov-with-the-RR-genus. *That is where the proof now lives, and it is arithmetic; I do not have it, and no
+further geometric induction across octaves will.* **The prize is not proved.**
