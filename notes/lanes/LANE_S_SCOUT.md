@@ -257,6 +257,110 @@ this may not be a duplicate — but it must be stated against those three fences
 
 ---
 
+## S4. Fold test on the §226 draft (geometry lane G15; envelope criterion and twist dichotomy)
+
+Swept for this: O026 §123–§124, §137–§138, §143–§150, §161–§171; N1 §5, §11–§16; N3 §31–§35, §47–§50, §53;
+ORTH §190, §199, §206, §212, §217; **all five lane files**. `[P]` items checked against both passes.
+
+### Item 1 — the envelope criterion (`c` forced `⟹ \dim μ_2(Λ_c) ≤ 2`). **BANKED.**
+It is **`LANE_G_GEOMETRY.md` G6.1 one level down, with the same proof.** G6.1 already states
+> *"The map `Σ_c/K_0 → F^2`, `V ↦ (\hat UV/c, \hat WV/c)`, is injective:* **`\dim Σ_c/K_0 ≤ 2`**"
+
+against the draft's *"`ν ↦ (α, β)` is injective on `U = μ_2(Λ_c)`, which bounds its dimension by `2`"*. Same
+injectivity-into-`F^2` argument, `μ_2(Λ_c)` in place of `Σ_c/K_0`. The draft's own header names G6.1 as the fold
+image and then claims *"New: the criterion itself"* — **those two contradict each other**; the criterion is not new.
+The ambient object (`Σ_c`, the transversal flats of the scroll) is **ORTH §190.1**.
+
+**Mis-attribution to correct.** *"`=` O026 §124(a) in row space"* is **wrong**. §124(a) is the **rank-one lemma** —
+*"`u(W)` and `v(W)` are linearly dependent for every `W ∈ 𝒲`. Then either `v = λu` ... or `u = ℓ_1·δ` and `v = ℓ_2·δ`"* —
+a pointwise-dependence **dichotomy** yielding a common direction, not a dimension bound on a flat's image. §124(a)
+is what **G6.6** invokes (with G2.1), not what item 1 uses. ORTH §190.2 carries the standing attribution note:
+*"(Attribution, added in §192: O026 §124 already has the rank-one lemma for classes; what follows is its form for
+arbitrary quadric-dense flats.)"*
+
+**Place pass — overstated.** *"rank `≤ 2` is §48(b)'s equal humps"* is **not verified**. N3 §48(b) says *"the coset is
+the unique configuration making the hump areas equal"* — an extremal **equality case**, not a rank condition. The
+analogy may be worth making; as written it reads as an identification and should not.
+
+### Item 3 — the dichotomy (`e_2 ≤ 4j+3` or `O(j/n_2)` of the size-`2j` twists forced). **IDIOM BANKED, INSTANCE NEW.**
+*"This is the first **global** bound on the twisted layer"* **overstates.** Two things precede it:
+- **O026 §147(b)** is already global in complete-system form: *"A twist forced on the pair parts of any `(m+2)`-label
+  sub-polygon is forced everywhere, by a quadratic-pencil kernel (or, for `\|c\| ≥ 6`, ...)"*;
+- **G6.6** is already its counting form — the lane's own text says so: *"the general-line form of O026 §147(b)
+  ('forced on a full sub-polygon `⟹` forced everywhere'), **with a count instead of a complete system**"*, at `D = 2`.
+
+New: the **`D = 3`** instance (cubic `3×3` minors of `[μ_2(WZ^{2i})]`) and the **`e_2 ≤ 4j+3`** threshold; `O(j/n_2)`
+follows from G2.1, which G2 itself records as *"not found"* in the corpus. Fair claim: *the first global bound at
+cubic order, and the first that is a bound on the envelope rank.* Not *the first global bound*.
+
+### Item 5 — `(D′₂-dom′)`, domination by a comb line on a sub-polygon. **NOT FOUND (swept 5 notes + 5 lane files).**
+No domination statement for a twisted census exists in O026, N1, N3 or ORTH in any coordinates. It is the geometry
+lane's own line — **G14.2 `(D′₂-dom)` → G15.5 `(D′₂-dom′)`** — and is correctly carried as `[C]`, with G12.5's
+"non-increasing in `e`" correctly retracted `[X]`.
+**The `e^* = 2` half is banked and better-sourced than the draft says:** O026 §167 (hubs, the `μ`-curve) *and*
+**`LANE_A_ALGEBRA.md` A5.2**, which already identifies the five-set pencil as the ideal pencil
+`\ker = B_F·F[Y]_{≤r−2}` and reconciles its layer-2/layer-3 counts with O026 §167(b)/(c). Cite A5.2 alongside §167.
+**Unverified by me:** the claim that *"the proof outline of §217.IV already assumes"* the domination — I did not
+confirm that §217.IV assumes it in this form; the lane should quote the sentence or drop the appeal.
+
+### Consistency
+§225.10's census correction is consistent with **A5.3** (`2.74 C_1 = 1.348·\binom{128}{63}`, not `2.62 C_1`).
+Item 4's `[X]` is sound: it retracts the lane's own G12.5, and the `Θ_j`-vs-`𝔉_j` distinction is real.
+
+---
+
+## S5. Standing sweep A — the `j ↔ M−j` reflection of record energies (R2.1). **HALF BANKED.**
+
+R searched N3 §31/§32/§47/§48/§49 and O026 §137/§138/§144 and found nothing. It is in **three places R did not
+check**, as the *self-inversive / reversal / duality* symmetry:
+- **N3 §30(d)** (:244): *"by the reversal symmetry `e_{k−j} = e_k\overline{e_j}` one may always take the gap with
+  `g ≤ (k−L)/2`"*; and (:250) *"the reversal symmetry maps `j ↦ k−j`"*.
+- **N3 §35(c)**, the two-block squeeze: *"`E_T` is self-inversive, `e_{k−j} = e_k\overline{e_j}`, so the gap
+  `[g+1,g+L]` drags its mirror `[k−g−L, k−g−1]` along"*.
+- **N3 §53**, the duality row of the table: *"**duality** `e_{k−j} = e_k\bar e_j` | complementation `S ↦ V∖S` on the
+  cube: `ΣS ↦ ΣV − ΣS` | layer `j ⟺` layer `k−j`; the mirror bound `L ≤ k−2g−1` of §35 | yes"*.
+
+`e_k(T)` is a root of unity up to sign, so `\|σ(e_k)\| = 1` at every `σ` and the banked identity gives
+**`\|σ(e_{k−j})\| = \|σ(e_j)\|`, i.e. `e_j\bar e_j = e_{k−j}\bar e_{k−j}`, for every set** — reflection of the energy
+profile about `k/2`, with **no flatness hypothesis**. So:
+- §224.1's second input, *"the mirror gives `e_{2M−j} = ε\bar e_j`"*, **is** this banked identity at `k = \|T\| = 2M`
+  and must cite N3 §30(d)/§35(c)/§53, not appear as an unattributed "mirror";
+- the **energy reflection about `k/2` is not new** — it is a one-line corollary of a banked identity;
+- what **survives as new** is the *halving*: composing the banked mirror with flatness (`e_{M+j} = κe_j`,
+  `\|σ(κ)\| = 1`) moves the axis from `M` to **`M/2`**, giving `e_j\bar e_j = e_{M−j}\bar e_{M−j}` on `j = 1..M−1`.
+  That axis-halving is the flatness content; state §224.1 as *"flatness halves the banked reflection axis"*.
+
+**Verdict for R2.1: half banked.** The identity is banked (three places); the halved axis stands.
+
+## S6. Standing sweep B — the lane files are now indexed
+
+Sizes: G 663 lines, C 714, A 685, R 273, I 165. Section maps held by this lane; the entries that have already
+caught or nearly caught a re-derivation:
+
+| lane section | what it holds | already used against |
+|---|---|---|
+| **G6.1** | `\dim Σ_c/K_0 ≤ 2`, transversal flats | **§226 item 1** (above) |
+| **G6.6** | twist form of G2.1 + O026 §124(a) = counting form of §147(b) | **§226 item 3** (above) |
+| **G8** | *"the monodromy of the fold is the carry cocycle"*, `κ(k,l) = ⌊(k+l)/M⌋` | **§221.2** (S2 item 1) |
+| G2.1/G2.2 | hypersurface and flat censuses; *"not found"* in the corpus | §226 item 3 |
+| G3, G4, G5 | global rank-one; rank-one at a hole; two rich holes ⟹ global carrier | (D′), junk lines |
+| G13 | verification of Theorem `R^{rel}` | ORTH §222.1 |
+| G14.2, G15 | `(D′₂-dom)`, `(D′₂-dom′)` | **§226 item 5** |
+| **A5.2/A5.3** | five-set pencil `=` ideal pencil; census correction to `2.74 C_1` | §226 item 5; §225.10 |
+| **A10** | verification of §224 — *"three items correct, one count wrong, one hypothesis missing"* | §224 |
+| A11 | the `π`-pencil audit, **settled: it is the known extremal line** | closes lanes README A9.3 |
+| A7 | (Rank₂): what each algebraic tool gives | (Rank₂) |
+| **C9.4** | *"§224.1 is formal `[P]` `⟨any⟩`"* — field tag of the very identity in S5 | §224.1 |
+| C9, C11 | field-tag audit of §219–§224; the window stratum as failure of shell closure at `𝔓` | field tags, (GR_r) |
+| C5 | (★′) as an ideal-lattice statement | (★′) |
+| I1 | the coding dictionary | §211–§213 |
+| R1, R3 | reviews of §221/§224 and of §225 | the gate |
+
+**Rule adopted:** every fold test now runs the lane files *before* O026/N1/N3. Three of the four re-derivations
+caught so far were banked one **lane** over, not one **note** over.
+
+---
+
 ## S3. Standing notes
 
 - **Do not cite** `K.coding.margin_17_5_bits` (REFUTED) or `K.lattice.tiv_is_an_ntru_object` (SUPERSEDED →

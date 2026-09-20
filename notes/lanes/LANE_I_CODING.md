@@ -4,7 +4,7 @@
 first, tags `[P] [T] [M] [C] [D] [X]` and field tags `⟨any⟩ ⟨0⟩ ⟨r⟩` on every statement, nothing deleted, no model identifier in
 any file, the taking-over agent writes only to this file and never commits. **The prize is not proved.***
 
-## State of the lane (keep current; last update: start of the lane)
+## State of the lane (keep current; last update: round 1 of the taking-over agent, 2026-09-20)
 
 - **Purpose.** Re-state the whole problem in the language of classical coding theory, so that (a) every proved link gets a
   standard name, a standard proof and a literature; (b) the open links become questions that coding theorists recognise;
@@ -14,6 +14,12 @@ any file, the taking-over agent writes only to this file and never commits. **Th
   lines `=` twisted RS codes, ideal pencils `=` pencils of deep holes, product code with Fourier-twisted metric (§213);
   new here: I3.1 (bases live on a punctured-and-shortened code), I3.2 (collisions `=` a line meeting codimension-2 secant flats),
   I3.3 (exact character formula for the census of an ideal pencil).
+- **Round 1 of the taking-over agent (2026-09-20).** I1 brought up to date through §224 (with "**no standard name**" written
+  where there is none); **I3.4** names §224's `L^2` identity; **I3.5** puts I3.1 in the point metric and shows every classical
+  list-size theorem is vacuous on bases; **I3.6** (target I5.1(v)) proves *why* — the classical theory is `GL_M`-equivariant
+  and the point metric is not — and replaces the missing theorem by the **coset lemma**, an exact layering of Step B;
+  **I3.7** (target I5.2) gives the first unconditional per-pencil inequality on bases (the direction count). **I6′** logs the
+  first literature pass (authorised 2026-09-20). **I0′**: everything parametric from here on; the prize numbers live only in **I9**.
 - **Nothing in this lane proves (Q).** Its value is language, tools and referees.
 - **Every attribution to the literature is from memory and unverified** (list in I6). A literature pass needs network access
   and the user's go-ahead; until then cite nothing as fact.
@@ -28,6 +34,19 @@ budget `B = ε|F| = 2^{126.857} = 13.28\,C_1`, known lower bound `2.74\,C_1` (La
 the `π`-pencil may be the known extremal line**). Three ranks: `ρ_L(γ)` (syndrome pencil of the line), `μ` (error array of one
 certificate), `k` (locator array). A *core* has `\mathrm{supp}\,E = T`. `Y_f` full error cliques, `J'_f` fully agreeing cliques,
 `p` partial cliques, `e = m − |Y_f|`.
+
+## I0′. Parametric conventions (standing constraint: no prize constant inside any statement)
+
+*From here on every statement of this lane is written in these symbols; the prize numbers are substituted once, in **I9**.
+`I0` above is that instantiation and is kept for reference — nothing is deleted.*
+
+`n = 2^ν` the domain order, `N = ρn` the dimension (`ρ` the rate), `C = RS[μ_n, N]`. Fold by `M = 2^κ ∣ n`: `n' = n/M`,
+`k' = N/M`, `𝒞 = RS[n', k']`, `d' = n'−k'+1`, `m := n'−k'−1 = d'−2`. Parity-check columns `h_y = (1, y, …, y^m)`,
+`y ∈ μ_{n'}`: `n'` points of the rational normal curve `𝒩 ⊂ ℙ^m`. Rung `a`: agreement `N+a`; **full window** `a = M`.
+Census unit `C_1 = \binom{n'−1}{m−1}`; budget `B = ε\lvert F\rvert`. Three ranks `ρ_L, μ, k`; a **core** has `\mathrm{supp}E = T`;
+`Y_f` full error cliques, `J'_f` fully agreeing cliques, `p` partial cliques, `e = m − \lvert Y_f\rvert`; `M_1` the primitive
+period (depth) of a core. A **base** `T` has `\lvert T\rvert = eM`, no full clique, and profile `m_y = \lvert T ∩ C_y\rvert`,
+`1 ≤ m_y ≤ M−1`, on its `p` partial labels.
 
 ## I1. The dictionary `[P]` `⟨any⟩` (proofs: orthocentre note, sections cited)
 
@@ -50,6 +69,26 @@ certificate), `k` (locator array). A *core* has `\mathrm{supp}\,E = T`. `Y_f` fu
 | padding / monotonicity | defect `≥ a ⟹ ≥ a−1`; `\mathrm{Bad}(a) = ⋃_{a'≥a}\mathrm{Bad}^{\rm core}(a')` | §206.5 |
 | safety count | second generalized Hamming weight of a locator code | O026 §151(c) |
 | the answer | gap to capacity `a^*/n ∈ [H(ρ), 2H(ρ)]/\log_2(ε|F|)` given (Q_M) + Step B | §213.5 |
+| **the three ranks `ρ_L, μ, k`** | `ρ_L` = burst rank of the syndrome pencil; `μ` and `k` are **dimensions of two subcodes** (the evaluator subcode, the locator subcode), so every bound on them is a generalized-Hamming-weight statement | §211.1, §212 |
+| **`μ ≤ p − e`** | **Wei's generalized Hamming weights**: `d_r(C) = ` least support of an `r`-dimensional subcode, generalized Singleton bound `d_r ≤ n−k+r` with equality for MDS. Here the shortened evaluator code `RS[p, p−e−1]` (`d = e+2`): a rank-`μ` subcode has support `≥ e+μ ≤ p` | §212.4; GHW banked at O026 §151(c), R145 §2; Wei confirmed I6′ |
+| **`k ≤ e`** | the same for the punctured locator code `RS[p, e]` (`d = p−e+1`): support `≥ p−e+k ≤ p` | §212.4 |
+| **`μ + k ≤ p`** | the two generalized-Singleton bounds added at rate `½` (`2m = n'−2`). The two codes are a GRS dual pair up to one dimension, so this *looks like* Wei's duality theorem — **left unnamed until the literature pass confirms it** (I6′) | §212.4(iv) |
+| a core's two arrays have the same depth `M_1` | both subcodes are words of one `M_1`-fold interleaving — **no standard name** | §212.3 |
+| `μ = k = 2` at depth one (the twisted sets) | the corner `p = e+2 = 4` of the `(μ,k)` triangle — **no standard name** | §212.3, §219.4 |
+| **flatness** (rank two `⟺` the locator is constant on a virtual clique) | one linear relation across all cliques (a rank-two burst); in the deep-hole picture `f − c` has a full fibre over a point **off** the polygon — a deep-hole / MDS-extension incidence at a *virtual* column. **No standard coding name**; the row-space form is banked (O026 §137(a), §144(b)) | §219.1 |
+| `\lvert V\rvert = 1`, `c = \lvert c\rvert V\sqrtε` | the locator is **self-reciprocal** (the *reversible-code* condition); the two consequences are ours | §219.2 |
+| **the even-arc lemma** | a parity condition on arc-position profiles, extracted from a *sign-change count* at the archimedean place. **No coding name** — it is not an invariant of any code; the object it is extracted from is NS1003 §48(a) | §219.3, §223 |
+| **the arc law** `Σ_sz^{δ(s)}Ψ_s = 0` | one parity check over the finite **chain ring** `𝔽_2[ℤ/M] = 𝔽_2[u]/(u^M)`: symbols are clique profiles, coefficients restricted to `\{1, z\}`. Classical frame: *codes over finite chain rings* — the frame is standard, the equation is ours | §220 |
+| **depth law** `v_u(1_A) ≥ M−2^t ⟺ μ_{M/2^t}`-invariance | the ideals `(u^j) = ⟨(1+x)^j⟩` are exactly the **binary cyclic codes of length `2^κ`** (all repeated-root); by Lucas `\mathrm{wt}(u^j) = 2^{s(j)}`, so `d((u^j)) = 2^{\min_{i≥j}s(i)}`; depth `≥ M−2^t` `⟺` the profile lies in the **inflation (repetition) subcode** of the index-`2^t` subgroup, of minimum weight `M/2^t`. Classical frame: *repeated-root cyclic codes* (family confirmed, attribution not — I6′) | §221.1 |
+| **(Rank₂)** | "every clique profile lies in the cyclic code `⟨(1+x)^{M−2}⟩`", whose minimum weight is `M/2` — one half-coset | §221.1 |
+| **the carry cocycle `κ_g`** | the Galois action on profiles is a **monomial automorphism** of the chain-ring code: a valuation-preserving substitution `ψ_g` times a cyclic shift `z^{κ_g(s)}`. The automorphism group is classical; the shift being a `1`-cocycle is ours | §221.2 |
+| (Rank₂) `⟸` one `p×p` minor of valuation `≤ 2` | **Smith normal form over a chain ring** (elementary divisors, Fitting ideals) — classical machinery; the relation system across conjugates is ours | §221.3 |
+| **Theorem `R^{rel}`** (`2k` full fibres force `ω`-invariance) | the code-side name is **folding**: an `M`-folded RS code is the `M`-interleaved RS code on the quotient. `R^{rel}` says a degree-`m` map whose full fibres sit inside fibres of `X^M` *is* a fold — **Lüroth with cyclic monodromy** (§223); classical as a statement, effective (`2k` fibres, any field) as ours | §222.1, §223 |
+| **the critical subgroup `H^*` and `δ^*`** | the largest subgroup of the code's cyclic **automorphism group** whose folded code still hides the budget — the folding parameter at which folding stops paying: `δ^* = (1−ρ) − 1/[G:H^*] − 1/n`, *each bit of soundness buys one label of horizon*. Closest classical shape: the folded-RS gap/folding-parameter tradeoff — **an analogy, not an attribution** | §216, §213.5 |
+| **§224's `L^2` identity `‖e_j‖^2 = ‖e_{M−j}‖^2`** | `‖e_j‖^2 = A_j(0) − A_j(n/2)`, the *zero-lag minus half-period-lag periodic autocorrelation* of the `j`-subset-sum mask. **Not a Pless power moment, not a Delsarte dual-distance statement**; an autocorrelation of a *binary* sequence only at `j = 1`. See **I3.4** | §224 |
+| "a flat set is far from Sidon" | the exponents fail the **`B_j` (Sidon of order `j`) condition**: `A_j(0) = \binom tj ⟺ B_j`; via the `B_h`-set ↔ code correspondence, the `ℤ/n`-code with the single parity-check row `(b_x)_{x∈T}` has many low-weight **balanced ternary** codewords | §224.3 |
+| **the point (Fourier-twisted) metric** | the clique Fourier transform multiplies the product code's minimum distance from `d' = n'−k'+1` to `M(n'−k')+1`: **the twist is the whole gain of the fold**, not a nuisance. See **I3.6(a)** | §213.4; I3.6 |
+| **the partial-burst metric** (the profile `(m_y)`) | between the column metric (bursts) and the point metric. **No classical theorem bounds a list by the profile, and none can be `GL_M`-equivariant** — I3.6(b); literature verdict `[NOT FOUND]`, I6′(v) | I3.6 |
 
 ## I2. The open statements in coding language `[C]`
 
@@ -85,6 +124,141 @@ the census is `\binom{n'}{k}` iff the `λ(y)` satisfy no relation `∏λ(y)^{m_y
 equation on the rank-`≤ n'` group they generate; the structured relations are O026 §167's hubs. *The Li–Wan sieve proper is
 needed only for additive conditions on distinct coordinates (subset sums: the ternary family, (★′)).*
 
+**I3.4 §224's `L^2` identity, named `[P]` `⟨0⟩`** *(corpus first: the object and the expansion are **banked**; only the
+symmetry is not).* Write `b_x ∈ ℤ/n` for the exponents of `T`, `t = \lvert T\rvert`, and
+`A_j(X) := Σ_{\lvert S\rvert = j}X^{Σ_{x∈S}b_x} ∈ ℤ[X]/(X^n−1)` — the **`j`-subset-sum mask**, so `e_j(T) = A_j(ζ)`. Then
+§224.2's `A_j(a)` is the **periodic autocorrelation** `A_j ⋆ \tilde A_j`, and, since the Ramanujan sum at `n = 2^ν` is
+`c_n(a) = φ(n)([a≡0] − [a≡n/2])`,
+> **`‖e_j‖^2 = A_j(0) − A_j(n/2) = Σ_{a<n/2}\big(N_j(a) − N_j(a+n/2)\big)^2`**, `N_j(a) = \#\{S ∈ \binom Tj : ΣS ≡ a\}`,
+the squared `ℓ^2` norm of the **signed** subset-sum counting function — equivalently the trace form `\mathrm{Tr}(x\bar x)/φ(n)`
+on `ℤ[ζ_n]`, equivalently the additive energy of the `j`-subsets signed by `ζ^{n/2} = −1`.
+
+*(a) The correct classical names* (all `[S]`, from memory or the pass of I6′). **`A_j(0) = \binom tj ⟺ T`'s exponents form a
+`B_j` set (a Sidon set of order `j`)** — that is the name behind §224.3, and under the standard `B_h`-set ↔ code
+correspondence it says the `ℤ/n`-code with parity-check row `(b_x)` has no balanced ternary codeword of weight `≤ 2j`;
+§224.3 is the *quantitative failure* of that condition. **`‖e_j‖^2` itself** is the *zero-lag minus half-period-lag periodic
+autocorrelation* of `A_j`; at `j = 1` it is literally the periodic autocorrelation of the binary indicator sequence of `T`
+at lag `n/2` (`‖e_1‖^2 = t − 2p_a`, §224.4) — the **banked idiom** of `notes/signed_rung_lag_correlation.md` §1. The
+expansion `A_j(a) = Σ_p\binom{t−2p}{j−p}P_p(a)`, with `P_p(a) = \#\{` balanced ternary `v`, `p` pluses and `p` minuses,
+`⟨v,b⟩ ≡ a\}`, is the corpus's **dual-cube second-moment identity** (`dual_cube.md`, `coding_reframe.md`:
+`Σ_zX_z^2 = \binom sm + Σ_d\binom{s−2d}{m−d}P_d`) with `(s,m,d) ↔ (t,j,p)` — **credit it**.
+
+*(b) What it is not.* **Not a Pless power moment**: those are identities `Σ_i i^νA_i` tying a *linear code's* weight
+distribution to its dual's by Krawtchouk/Stirling, and there is no linear code here whose weight distribution is `A_j(·)`;
+moreover the corpus has recorded that MacWilliams/Pless computes the wrong object on exactly this restriction (it counts all
+`F`-valued codewords, not the `±1` ones — `coding_reframe.md`, `notes/lens_ag_combinatorial.md`): a **documented dead end**.
+**Not a Delsarte dual-distance statement**: the *ingredient* `A_j(0) = \binom tj ⟺` dual distance `> 2j` is Delsarte-shaped,
+but §224 is about the **excess** over `\binom tj` and its `j ↔ M−j` symmetry, which is not an inner-distribution statement.
+**The `j ↔ M−j` symmetry has no classical name I can recall**: its two factors do — the mirror is the *self-reciprocal /
+reversible* condition and gives `j ↔ t−j`, flatness gives the half-shift `j ↔ j+M` and is **not classical** — and their
+composite is a symmetry of the *modulus profile of the record block*. The only classical shape of that kind I can name is a
+**complementary-pair** identity (Golay / Rudin–Shapiro): an analogy, not an attribution.
+
+*(c) What the naming buys `[D]`.* `B_h` language makes §224.3 quotable — *a flat set is `\binom{t}{M−j} − \binom tj`
+coincidences away from `B_{M−1}`* — and points the finish at bounded-length vanishing sums (the corpus's own machinery)
+rather than at weight enumerators, which the corpus has already shown cannot bite.
+
+**I3.5 I3.1 in the point metric, and the vacuity of the classical list-size theorems `[P]` `⟨any⟩`** (comb line, monomial
+carrier, full window). A base with `(p, e, μ, k)` is a pair of `M × p` arrays over the partial labels:
+`E` (evaluator side) with rows in `V_{J'_f}·RS[p, p−e−1]`, MDS, `d = e+2`, row rank `μ`; and `R` (locator side) with rows in
+`V_{Y_f}·RS[p, e]`, MDS, `d = p−e+1`, row rank `k`; coupled by the clique key equation `E_yR_y = (X^M−y)S_y`. The ranks obey
+`2 ≤ μ ≤ p−e`, `2 ≤ k ≤ e`, `μ+k ≤ p`, `μ, k ≤ M_1` — the two upper bounds being the generalized-Singleton/GHW bounds of the
+two MDS codes (I1). With `‖·‖_{\rm pt}` the Fourier-twisted weight of §213.4:
+> **every column is partial (`1 ≤ m_y ≤ M−1`), `Σ_y(M−m_y) = (p−e)M`, hence `‖E‖_{\rm pt} = eM`, `‖R‖_{\rm pt} = (p−e)M`, and
+> `‖E‖_{\rm pt} + ‖R‖_{\rm pt} = pM`** — particle–hole duality as a metric identity, and **the twisted weight of a base is
+> determined by `(p,e)`: Step B on short codes is a *constant-weight count*, not a decoding radius.**
+
+That is why every radius-based theorem is vacuous on bases:
+
+| classical result | on a base | verdict |
+|---|---|---|
+| Metzner–Kapturowski, unique to `d−2 = e` columns | a base has `p ≥ e+2` error columns (§212(i)) | **vacuous by exactly two columns** |
+| Roth–Vontobel, unique when `2t − μ ≤ d−2` | needs `2p − μ ≤ e`, but `μ ≤ p−e ⟹ 2p−μ ≥ p+e > e` | **always vacuous** |
+| product-code minimum distance (`F^M ⊗ RS[p,p−e−1]`, `d = e+2` points) | a base has `eM` points | **vacuous** |
+| Johnson / below-`d/2` list bounds | relative point error `e/p`, up to `≈ 1` | **vacuous** — bases live in the deep list-decoding regime |
+| the flat/support count `\binom{n'−ρ}{m−ρ}` (G2.2) | counts *periodic* certificates (supports, column metric) | blind to holes; it counts **completions** `\binom{n'−p}{m−e}` (§217.IV), not bases |
+| collaborative decoding of interleaved RS, and the beyond-`d/2` line | failure *probabilities* for random error arrays | **irrelevant** against an adversary choosing the rank (§211.4(iii)) |
+
+> **Answer to I3.1's question: no classical list-size theorem bounds the number of bases per pencil, and the classical
+> theorems are vacuous on bases by construction — the metric is wrong, not the parameters.** I3.6 proves that this is
+> structural, not an accident of the search.
+
+**I3.6 The partial-burst metric: a no-go, and the coset lemma that replaces it `[P]` `⟨any⟩`** *(target I5.1(v)).*
+For an `M × n'` array `E` in polyphase coordinates: `\mathrm{supp}_{\rm col}(E) = \{y : E_y ≠ 0\}` of size `t` (the **column /
+burst metric**); `w_{\rm pt}(E) = Σ_y\lvert\mathrm{supp}\,\mathrm{DFT}_y(E_y)\rvert`, the Hamming weight of the unfolded word on
+`μ_n` (the **point / twisted metric**); and the **profile** `(m_y)`, of which the two metrics are the two extremes.
+
+*(a) The twist is the whole gain.* In polyphase coordinates `C = F^M ⊗ 𝒞` is a product code of *untwisted* minimum distance
+`1·d' = n'−k'+1`; its twisted distance is `d(RS[μ_n, N]) = M(n'−k')+1`. **The clique Fourier transform multiplies the product
+code's minimum distance by `≈ M`.** Hence the point-metric unique-decoding radius is `M(n'−k')/2`, while a certificate at the
+full window carries `mM ≈ M(n'−k')` error points: **every certificate of the prize sits at twice the point-metric
+unique-decoding radius of its own interleaved code** — the list-decoding regime, at exactly the factor two that rate `½` makes.
+
+*(b) The no-go.* (MK), (RV) and the collaborative-decoding theorems are statements about `(\mathrm{supp}_{\rm col},
+\mathrm{rank})` and the syndrome; all three are invariant under the **global** group `GL_M(F)` acting on rows, `E ↦ AE`
+(the syndrome transforms covariantly, `Σ ↦ AΣ`). The twisted weight `w_{\rm pt}` is invariant instead under the **local**
+group `∏_y\mathrm{Mon}(C_y)`, one monomial map per clique in point coordinates. The two groups meet in the scalars together
+with the globally constant clique maps — essentially the rotation group `μ_M` itself. Therefore
+> **no `GL_M`-equivariant theorem can bound a list defined by the profile.** The classical interleaved-decoding literature is
+> `GL_M`-equivariant by construction, so it cannot contain the bound Step B needs: **the metric and the rank live in different
+> symmetry groups, and their intersection is precisely the symmetry the prize is about** (§216).
+
+This explains I3.5's table line by line, and it predicts the literature verdict `[NOT FOUND]` of I6′(v) — a documented
+absence *with a reason*, not an unfinished search.
+
+*(c) The coset lemma — what replaces it.* Fix `γ` and a column support `S ⊆ μ_{n'}`. The words with column support `⊆ S` and
+congruent to `f_γ` modulo `C` form, if non-empty, a coset of `C` shortened at `π^{-1}(S)`: an **MDS code of length
+`M\lvert S\rvert`, dimension `M(\lvert S\rvert − n' + k')`, minimum distance `M(n'−k')+1`**. Writing `\lvert S\rvert = m+1+j`,
+the dimension is exactly `Mj`. Hence
+> **`j = −1` (`\lvert S\rvert ≤ m`): at most one certificate per support — (MK) in metric-free form**, and this *is* the
+> layer-one census (each support serves one `γ`, §211.3);
+> **`j = 0`: the coset is a single point** — at most one certificate, and `μ ≤ j+1 = 1`, so this layer is periodic only;
+> **`j ≥ 1`: the certificates on `S` are the words of prescribed twisted weight in an affine space of dimension `Mj`.**
+
+For a base, `\lvert S\rvert = \lvert Y_f\rvert + p = m + (p−e)`, so **`j = p−e−1` and §212's `μ ≤ p−e` reads `μ ≤ j+1`: the
+error rank is bounded by the shortened dimension.** The `(μ,k)` grading of Step B is therefore a grading by *how far the
+burst exceeds the Metzner–Kapturowski radius*, `\lvert S\rvert = (d'−2) + 1 + j`; the first non-trivial layer is `j = 1`
+(`p = e+2`, `μ = 2`) — Theorem E's twisted sets — with a coset of dimension `M`.
+
+**I3.7 Bases per pencil: the pair is one object, and the first unconditional inequality `[P]` `⟨any⟩`** *(target I5.2).*
+
+*(a) The key-equation pair is an idempotent.* In the clique algebra `F[X]/(X^M−y) ≅ F^{C_y}` (split étale) the key equation
+says only that `\mathrm{supp}E_y` and `\mathrm{supp}R_y` are complementary: **the pair at a partial clique is the splitting
+`C_y = T_y ⊎ D_y`.** So "pairs of prescribed twisted weight `(eM, (p−e)M)`" is one point set `T`, with
+`‖E‖_{\rm pt} + ‖R‖_{\rm pt} = pM` identically (I3.5); nothing is gained by counting pairs, and everything is in the *joint*
+membership — `E`'s rows in the shortened evaluator code **and** `R`'s rows in the punctured locator code.
+
+*(b) The locator columns are one projective family.* `R_y ∈ 𝒲_R` for a single `k`-dimensional `𝒲_R ⊆ F[X]_{<M}` (§212.2), and
+`T_y = Z(R_y) ∩ C_y`. Since evaluation `F[X]_{<M} → F^{C_y}` is a bijection, `𝒲_R` read on a clique is an `[M, k]` code and
+`m_y = M − \mathrm{wt}`. So **a base is: a `k`-plane `𝒲_R`, one point `[R_y] ∈ ℙ(𝒲_R) ≅ ℙ^{k−1}` per partial label, and the
+incidence `Σ_y\lvert Z(R_y) ∩ C_y\rvert = eM`** — the `p` labels reading one `k`-plane through `p` different twists — plus the
+condition that `y ↦ R_y` is itself a word of the punctured locator code.
+
+*(c) The direction count — unconditional, field-free, parametric.* Group the partial labels by their projective point
+`[R_y]`. A class with labels `y_1,…,y_g` has `⋃_iT_{y_i} ⊆ Z(R)` for one `R` of degree `≤ M−1`, and the cliques are disjoint,
+so the class carries at most `M−1` points. With `r` classes, `eM = Σ_ym_y ≤ r(M−1)`:
+> **a base with parameters `(p,e)` uses at least `r ≥ ⌈eM/(M−1)⌉ = e+1` distinct locator directions in `ℙ^{k−1}`** (hence
+> `p ≥ e+1`), **and no direction may be shared by more than `(M−1)/\min_ym_y` partial cliques.**
+
+As a bound on `p` this is weaker than §212's `p ≥ e+2`; the content is the statement about **directions** — for `k = 2` it
+says `e+1` distinct points of a line `ℙ(𝒲_R) ≅ ℙ^1`, which is a constraint Theorem E's extremal configurations meet with
+nothing to spare.
+
+*(d) Where lanes A and G meet `[D]`.* Combining (c) with the coset lemma, the census contributed at layer `j = p−e−1` is
+> `Σ_S \#\{`bases on `S\} × \binom{n'−p}{m−e}` (the completions, §217.IV),
+whose first factor is the number of points of prescribed twisted weight in an affine space of dimension `Mj` carrying at
+least `e+1` distinct locator directions. **The two factors are exactly the two lanes:** the completion factor is Lane A's
+census bookkeeping; the point-count factor is Lane G's incidence geometry (`p` points of `ℙ^{k−1}`, `p` twisted copies of one
+`[M,k]` code). The missing input is *not* a decoding theorem (by (b) above it cannot be) but **a bound on how many
+configurations `(𝒲_R, ([R_y])_y)` one pencil can carry** — the moving-base question of §217.IV, now stated with no constant in it.
+
+*(e) A proposed change of direction `[D]`.* Gopalan–Guruswami–Raghavendra (I6′) prove, for *every* code, that the
+list-decoding **radius** is unchanged by `m`-wise interleaving, and bound the list **size** by generalized Hamming weights
+after reducing to *counting close-by low-rank codewords*. That is this programme's chain verbatim: the radius (the
+staircase) is free, the size (Step B) is the residual, and the residual is a low-rank count. I propose Lane I adopt that
+reduction as the standing frame for Step B — with the one difference flagged every time it is used: **their weight is the
+column weight, ours is the twisted point weight, and by I3.6(b) the passage between them is not free.**
+
 ## I4. Questions for the other lanes (prepared 2026-09-20, not dispatched)
 
 - **To A (census):** (1) audit of the `π`-pencil — is O026 §164(a)'s `0.94·\binom{128}{62}` its layer 2 alone, on top of a main
@@ -105,16 +279,23 @@ needed only for additive conditions on distinct coordinates (subset sums: the te
 
 ## I5. Open targets for the agent taking over (ranked)
 
-1. **A literature pass** (needs the user's go-ahead for network access): verify I6; extract exact statements on (i) list sizes
-   of low-rank bursts in interleaved RS codes, (ii) MDS / near-MDS criteria of twisted RS codes on subgroups, (iii) deep holes
-   of RS codes on subgroups and MDS extensions, (iv) Segre-type stability for arcs. Report what is *usable*, with theorem numbers.
-2. **Step B on short codes** (I3.1): for the interleaved `RS[p, p−e−1]` in the point metric, bound the number of bases per
-   pencil — the constant of Step B is the one place where `a^* = 8193` could fail (note §208.5).
+1. **A literature pass** (authorised 2026-09-20; **pass #1 done, logged in I6′**): verify I6; extract exact statements on
+   (i) list sizes of low-rank bursts in interleaved RS codes, (ii) MDS / near-MDS criteria of twisted RS codes on subgroups,
+   (iii) deep holes of RS codes on subgroups and MDS extensions, (iv) Segre-type stability for arcs, **(v) worst-case list
+   sizes in a partial-burst ("burst with holes") metric — the right metric for Step B**. *(v) came back `[NOT FOUND]`, with a
+   proof in I3.6(b) that nothing of the classical kind can exist; (i) produced the one genuinely useful item, GGR09 (I6′).
+   (ii) confirmed; (iii), (iv) not yet run.*
+2. **Step B on short codes** (I3.1) — *sharpened by I3.5–I3.7*: the target is a **constant-weight count in a coset of
+   dimension `M(p−e−1)`**, not a decoding radius; the missing input is a bound on the configurations `(𝒲_R, ([R_y])_y)` one
+   pencil can carry. The constant of Step B is the one place where the conjectured answer can fail (note §208.5, §217.2(c)).
 3. **The twisted metric** (§213.4): formulate and prove the rank-one property of light words of `F^M ⊗ RS[n',k']` when the
    weight is taken after the clique Fourier transform; identify exactly what the carry lets through (twisted sets).
 4. **The information-theoretic law** (§213.5): make the constants explicit for general rate `ρ` and general `(n, ε|F|)`;
    say for which parameter ranges the staircase puts `a^*` at `M+1` and for which at `2M`.
 5. Keep I1 current as the other lanes report; every new theorem of the programme should get its row.
+6. **Carry the GGR09 frame** (I3.7(e)): radius free, size residual, residual `=` a low-rank count — with the column-weight /
+   point-weight difference flagged at every use (I3.6(b)).
+7. Keep every statement **parametric** (I0′); numbers only in **I9**.
 
 ## I6. Literature quoted from memory — to be verified before any citation
 
@@ -124,3 +305,39 @@ Beelen–Puchinger–Rosenkilde (twisted Reed–Solomon codes, 2017/2022); Roth�
 Li–Wan, Wu–Hong, Zhuang–Cheng–Li, Kaipa (deep holes of RS codes; the Li–Wan sieve); Seroussi–Roth (1986, MDS extensions of
 GRS codes); Segre (arcs); de Boer, Faldum–Willems, Dodunekov–Landjev (almost-MDS and near-MDS codes); the list-decoding
 capacity theorem and the recent results on random-point RS codes (Brakensiek–Gopi–Makam; Guo–Zhang; Alrabiah–Guruswami–Li).
+
+*Added 2026-09-20, all still from memory except where I6′ says otherwise:* Wei (generalized Hamming weights, and the
+duality theorem); Randriambololona (Harder–Narasimhan theory for codes — already at R145); Norton–Sălăgean, Calderbank–Sloane,
+McDonald (codes and matrices over finite chain rings); Castagnoli–Massey–Schoeller–von Seemann (repeated-root cyclic codes);
+Krachkovsky, Guruswami–Rudra (folding; folded RS `=` interleaved RS on the quotient, and the folding-parameter/gap tradeoff);
+Bose–Chowla and the `B_h`-set ↔ code-distance correspondence; Bleichenbacher–Kiayias–Yung, Coppersmith–Sudan, Parvaresh–Vardy,
+Brown–Minder–Shokrollahi (interleaved RS beyond `d/2`); Golay complementary pairs / Rudin–Shapiro (**analogy only**); Pless
+power moments and Delsarte's inner distribution (named **only to be excluded**, I3.4(b)).
+
+## I6′. Literature pass #1 (2026-09-20, authorised)
+
+*Tag `[S]` = seen at abstract / secondary-source level in this pass. **Nothing here is load-bearing**: every mathematical
+statement this lane uses is re-derived symbolically above. Primaries were not obtained.*
+
+| item | verdict |
+|---|---|
+| **Metzner–Kapturowski** | `[S]` **confirmed.** *A General Decoding Technique Applicable to Replicated File Disagreement Location and Concatenated Code Decoding*, IEEE Trans. Inform. Theory **36**(4), 911–917, 1990. As quoted in §211: from an `[n,k,d]` code over `F` one gets an `[n,k,d]` code over `F^r` correcting every pattern of `≤ d−2` symbol errors **whose error vectors are linearly independent** ("about twice the bound guaranteed"), with dependence always detectable; complexity `O(n^3)`. |
+| **Roth–Vontobel** | `[S]` **partially confirmed.** *Coding for Combined Block–Symbol Error Correction*, IEEE Trans. Inform. Theory **60**(5), 2697–2713, 2014 (arXiv:1302.1931); the phased-burst-plus-symbol setting is confirmed, **the inequality `2t − μ ≤ d−2` is not** at abstract level. §211.2 proves it here in four lines over any field, so nothing rests on the attribution. |
+| **Wei, generalized Hamming weights** | `[S]` **confirmed.** `d_r(C) = ` least support of an `r`-dimensional subcode; **generalized Singleton bound `d_r ≤ n−k+r`**, equality for MDS; monotonicity and a **duality theorem**. This is the classical name for §212's `μ ≤ p−e`, `k ≤ e` (erratum §225(a)). *The duality theorem's exact form, and whether `μ+k ≤ p` is an instance, remain unchecked — keep it unnamed.* |
+| **Gopalan–Guruswami–Raghavendra**, *List decoding tensor products and interleaved codes* (STOC 2009; arXiv:0811.4395) | `[S]` **the most relevant item found, and new to the corpus.** From the abstract: "for *every* code, its list decoding radius remains unchanged under `m`-wise interleaving"; "Using the notion of generalized Hamming weights, we give better list size bounds for *both* tensoring and interleaving of binary linear codes. By analyzing the weight distribution of these codes, we **reduce the task of bounding the list size to bounding the number of close-by low-rank codewords**." — the programme's own chain, published. **Scope caveats: binary linear codes (RS not treated) and the column metric.** See I3.7(e). |
+| **twisted Reed–Solomon codes** | `[S]` **confirmed.** Beelen–Puchinger–Rosenkilde, ISIT 2017, 336–340; journal version IEEE Trans. Inform. Theory **68**(5), 3047–3061, 2022; the "hook"/"twist" terminology of I1 is theirs. **Roth–Lempel**, *A construction of non-Reed–Solomon type MDS codes*, IEEE Trans. Inform. Theory **35**(3), 655–657, 1989 — confirmed. |
+| **repeated-root cyclic codes** | `[S]` **family confirmed, attribution not.** The theory exists and is standard (Massey–Schoeller parity checks by Hasse derivatives; cyclic codes of length `2p^s` as ideals `((x−1)^i(x+1)^j)`); **Castagnoli–Massey–Schoeller–von Seemann was not confirmed** in this pass. §221.1 needs no citation: `d((u^j)) = 2^{\min_{i≥j}s(i)}` is one line of Lucas. |
+| **burst list decoding of interleaved RS** (R. M. Roth et al.), generalized Reiger bound | `[S]` **exists, wrong metric.** An `(ℓ,τ)`-burst list decoder from `(τ/ℓ)`-level interleaving, attaining a generalized Reiger bound; bursts are **contiguous spans of fully erroneous columns**, no partial columns. (Primary not fetched — TLS certificate error.) |
+| **(v) the partial-burst ("burst with holes") metric** | **`[NOT FOUND]`.** Nothing bounds a list by the *profile* `(m_y)`. **I3.6(b) proves that nothing `GL_M`-equivariant can** — record this as a documented absence *with a reason*, not an unfinished search. |
+| Pless power moments / Delsarte inner distribution for §224 | not re-searched: the corpus already records the route as exponentially lossy (`coding_reframe.md`, `notes/lens_ag_combinatorial.md`), and I3.4(b) excludes them structurally. |
+
+## I9. Instantiation at the prize parameters (the only place numbers appear)
+
+`ν = 20`, `ρ = ½`; `n = 2^{20}`, `N = 2^{19}`; `M = M_h = 2^{13} = 8192`, `n' = 128`, `k' = 64`, `d' = 65`, `m = 63`;
+`C_1 = \binom{127}{62}`; `B = ε\lvert F\rvert = 2^{126.857} = 13.28\,C_1`; known lower bound `2.74\,C_1` (Lane A, A5.3 —
+subject to the `π`-pencil audit); `[G:H^*] = 128`, `δ^* = \tfrac12 − \tfrac1{128} − 2^{-20}`. Layer-one census: a line of
+`ℙ^{63}` cut by the secant hyperplanes of `128` points of `𝒩`. The first non-trivial Step-B layer (I3.6(c), `j = 1`) is
+`p = e+2`, `μ = 2`, a coset of dimension `8192` over `F`. **Everything above this section is parametric; only here is anything
+substituted.**
+
+**The prize is not proved.**

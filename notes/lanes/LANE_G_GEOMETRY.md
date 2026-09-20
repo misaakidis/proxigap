@@ -26,7 +26,7 @@ field tags `⟨any⟩ ⟨0⟩ ⟨r⟩`. Sources: "the note" `=` `notes/THE_ORTHO
   and `(2,4)` (comb line at depth two). What survives: same depth, `μ ≤ p−e`, `k ≤ e`, `μ+k ≤ p`, `μ = k = 2` exactly at depth one.*
 - **Open, sharpest form (round 1)**: (D-fold) of G6.5 / G10 — concentration of directions for the `M × e` carrier pencil; equivalently the census
   of split points on a cone over a scroll with `Σε_i ≥ 2` (first case: rank-4 Segre quadric `=` O026's (IB′)-type incidence; conic `=` rung two
-  on the quotient). *(Still open; superseded as the lane's头line target by (D′₂-dom), below.)*
+  on the quotient). *(Still open; superseded as the lane's headline target by (D′₂-dom), below.)*
 
 *Round 2 (2026-09-20) — verification only, after note §211–§224. No new derivations; the fold test of §222–§223 was run twice on
 everything claimed here, and nothing in G13–G14 is claimed as new.*
@@ -53,6 +53,20 @@ everything claimed here, and nothing in G13–G14 is claimed as new.*
   chain note T3(c) is in **G14.1**.
 - **Open, sharpest form (round 2)**: **(D′₂-dom)** — the domination lemma of **G14.2**: the number of *forced twists* of a line does not
   grow with its envelope rank `e`, so the twisted layer of every line is dominated by a comb line's and Step B stays a comb-line quantity.
+  `[X]` *as stated: see G15.4.*
+
+*Round 3 (2026-09-20) — Phase 3, (D′₂-dom). Everything parametric; no prize constant in any statement or proof of G15.*
+- **Proved `⟨any⟩` (G15):** the **envelope criterion** — a forced twist has `\dimμ_2(Λ_c) ≤ 2`, so its flat lies in a subspace of
+  codimension `e_2−2` (G6.1 transplanted to the period `M/2` and to a whole flat); hence **`e_2 = 2` is exactly where the criterion is
+  vacuous** (comb lines), and for `e_2 ≥ 3` it is a Schubert condition of expected codimension `(e_2−2)(m−j−1)`. **Dichotomy:** for every
+  line and every twist size `2j`, either `e_2 ≤ 4j+3`, or at most `\binom{n_2}{2j} − \binom{n_2−3}{2j} = O(j/n_2)\binom{n_2}{2j}` twists
+  are forced (G2.1 with `D = 3` on the `3×3` minors, which are cubic forms in the twist locator). *First global bound on forced twists;
+  G6.6 was one twist at a time.*
+- **`[X]` Retracted (G15.4):** **(D′₂-dom) as stated in G14.2 is false** — the quantity Step B consumes is the twisted census `Θ_j`, not
+  the forced-twist count `𝔉_j`, and my own junk line (G4) has `e = 2+|Y_0|` arbitrarily large with `Θ_j` unchanged off `Y_0`.
+- **Open, sharpest form (round 3)**: **(D′₂-dom′)** (G15.5) — *for every line there is a label set `Y_0` with
+  `Θ_j(L) ≤ Θ_j^{\rm comb}(n'−|Y_0|)` and `|Y_0| ≤ e^*(L)−2`*: the twisted census of any line is at most that of the extremal comb line
+  **on the polygon its certificates see**, with `e^*` the effective envelope rank inside `H_{Y_0}`. G15.1–3 are its `e^* ≥ 3` half.
 
 ---
 
@@ -417,5 +431,233 @@ dominated by comb lines in the only layer that threatens the budget, (D′₂) b
 instead of a structure theorem. If no — if a second carrier can add forced twists without destroying the first carrier's — then
 general lines are genuinely more dangerous than comb lines, the constant of Step B is not a comb-line quantity, and (D′₂) with
 explicit constants becomes the main open theorem of the safety branch.
+
+**The prize is not proved.**
+
+---
+
+## G13. Verification of Theorem R^{rel} (§222.1, proof at §206.3): the degree count, the descent, the field hypothesis `[P]` `⟨any⟩`
+
+*Round 2, task 1 — an audit, no new derivation. Nothing here is claimed as new: the theorem is §206.3/§222.1, and §223
+already records that as a statement it is Lüroth for `ℂ(x)/ℂ(x^M)` with cyclic monodromy, new only as an effective form.
+The fold test of §222–§223 was run twice on every item (item 5). Statement audited: **let `ψ` be rational of degree
+`m = M/k` with `p` full polygon fibres, each contained in a fibre of `X^M`; if `p ≥ 2k` then `ψ(ωx) = ψ(x)` for some
+`ω ∈ μ_M∖1`, and by descent every fibre is a coset of `μ_m`.***
+
+**1. The degree count is right — and the margin *is* the trivial factor `[P]` `⟨any⟩`.** Write `ψ = A/B` in lowest terms,
+`\max(\deg A, \deg B) = m`. The correspondence polynomial `A(y)B(x) − A(x)B(y)` is divisible by `(y−x)`, and the quotient
+`Δ(x,y)` has degree `≤ m−1` in **each** variable (divide by `(y−x)` with the other variable fixed). Hence
+> `N_ω(x) := A(ωx)B(x) − A(x)B(ωx) = (ω−1)\,x\,Δ(x,ωx)`, with **`\deg_xΔ(x,ωx) ≤ 2m−2`** and `\deg N_ω ≤ 2m−1`.
+
+For `ω ≠ 1`: either `Δ(·,ω·) ≡ 0` (i.e. `ψ(ωx) ≡ ψ(x)`) or it has at most `2m−2` roots. Each fibre lies in a coset of
+`μ_M`, so its `m(m−1)` ordered pairs of distinct points are pairs `(x, ωx)`, `ω ∈ μ_M∖1`; fibres are disjoint, so the
+`p\,m(m−1)` pairs are distinct, and for fixed `ω` each assigned pair gives a distinct root `x` of `Δ(x,ωx)`. If no
+`Δ(·,ω·)` vanishes identically, `p\,m(m−1) ≤ (M−1)(2m−2)`, i.e. **`pm ≤ 2(M−1) < 2km = 2M`**, i.e. `p < 2k`. ✔ (Needs
+`m ≥ 2`; at `m = 1` the conclusion is trivial.)
+
+*The finding.* **§206.3 is right; §222.1's restatement is not.** §206.3 writes "the numerator … is `x·`(degree `≤ 2m−2`)";
+§222.1 writes "the numerator … has degree `≤ 2m−2`". Literally `\deg N_ω ≤ 2m−1`: the `x^{2m}` coefficient `a_mb_mω^m`
+cancels, the `x^{2m−1}` coefficient `(ω^m − ω^{m−1})(a_mb_{m−1} − a_{m−1}b_m)` does not. **The off-by-one is not
+cosmetic:** with `2m−1` the count gives `p\,m(m−1) ≤ (M−1)(2m−1)`, which at `p = 2k` is contradictory only when
+`2m > M+1`, i.e. only for `k = 1`. *Dividing the correspondence by `(y−x)` — removing the diagonal — is exactly the
+margin of the theorem, and the statement of the proof must keep it.*
+
+**2. The descent is complete, but rests on three steps that are not named `[P]` `⟨any⟩`.** Let `d = \mathrm{ord}\,ω`.
+ *(i) Invariance group and factorisation.* `ψ` is `μ_d`-invariant, so `F(ψ) ⊆ F(x)^{μ_d} = F(x^d)` by Artin
+ (`[F(x):F(x)^{μ_d}] = d = [F(x):F(x^d)]`; needs `\#μ_d = d`, i.e. `\mathrm{char}\,F ∤ d`, which follows from
+ `\mathrm{char}\,F ∤ M`). So `ψ = χ(x^d)`; since `[F(x):F(ψ)] = m` for any degree-`m` rational map, **`d ∣ m` and
+ `\deg χ = m/d`**. *No Lüroth and no separability are needed for this step.*
+ *(ii) The hypothesis is preserved, with the same `k` and the same `p`.* Each fibre `F_i` is `μ_d`-invariant, hence a
+ union of `m/d` cosets of `μ_d`; its image `F_i^d = χ^{-1}(c_i)` has exactly `m/d` distinct points, lies in `μ_{n/d}`, and
+ `(x_0μ_M)^d = x_0^dμ_{M/d}`, so it lies in a fibre of `X^{M/d}`. New data `\tilde M = M/d`, `\tilde m = m/d`,
+ **`\tilde k = \tilde M/\tilde m = k`**, `p` unchanged — the induction is on `M`, at constant `k` and constant `p`.
+ *(iii) Termination.* Apply item 1 to `χ` while `\tilde m ≥ 2`; each application strictly enlarges the invariance group of
+ `ψ` inside `μ_M` (lift `\tildeω ∈ μ_{M/d}` to `ω' ∈ μ_M`, `ω'^d = \tildeω`, then `ω' ∉ μ_d`). It stops at `\tilde m = 1`,
+ where the invariance group is `μ_m` and `ψ` is a Möbius function of `x^m`: **every** fibre of `ψ`, not only the `p`, is a
+ coset of `μ_m` (`m ∣ M` throughout). ✔
+
+**3. "Any field" is safe under `\mathrm{char}\,F ∤ M`; characteristic `2` is *vacuous*, not false `[P]`.** The field enters
+three times: *(a)* `\#(μ_M∖1) = M−1` in the pigeonhole and *(b)* `\#μ_d = d` in Artin — both need
+**`\mathrm{char}\,F ∤ M`**; *(c)* separability of `ψ` is **not** a hypothesis, it is a consequence: one full fibre of `m`
+distinct points already forces it (an inseparable `ψ = φ(x^{\mathrm{char}})` has every fibre of size `< m`). So the tag
+should read `⟨any⟩` **with `\mathrm{char}\,F ∤ M`**. In characteristic `2` with `M` a power of two, `μ_M = \{1\}` and
+"contained in a fibre of `X^M`" forces `m = 1`: the theorem is empty, not wrong — the harmless reading, since the prize's
+application has `μ_n ⊂ 𝔽_r`, so `n ∣ r−1` and `\mathrm{char}\,r ∤ M`. Over a field not containing `μ_M`, `ω` and the
+conclusion live in `\bar F`. **Verdict: the `⟨any⟩` tag stands; it should carry the hypothesis explicitly.**
+
+**4. Two readings the same proof gives for free `[P]` / `[D]`.**
+ *(a) The polygon is not used.* The proof uses only "`m` distinct points" and "inside one coset of `μ_M`"; the fibres need
+ not meet `μ_n`. So **R^{rel} applies verbatim to fibres inside *virtual* cliques `vμ_M`, `v ∉ μ_n`** — the objects of
+ §219.1. The polygon is needed by the *application* (the `D_y` are polygon points), not by the theorem.
+ *(b) The dual containment is §219.1's degree count, not a new theorem.* "coset `⊂` fibre" (flatness): `f` is flat at `V`
+ iff `F_ρ(V) = 0` for every `ρ ≠ 0`, and `\deg F_ρ ≤ e−1`, so a base has at most `e−1` flat virtual cliques. In position
+ space the same thing: for `ω ∈ μ_M`, `f(ωx) − f(x)` has degree `≤ eM−1` (leading terms cancel, `ω^{eM} = 1`) and vanishes
+ on every flat coset, so **`p ≥ e` flat cosets force `f ∈ F[x^M]`, i.e. `T` periodic**. Recorded only because it is the
+ exact mirror of item 1: there *fibre `⊂` coset*, degree `2m−2`, threshold `2k`; here *coset `⊂` fibre*, degree `eM−1`,
+ threshold `e`. Both are banked (§219.1).
+
+**5. Fold test, twice (§222–§223) `[D]`.** *(a) Through the fold.* R^{rel}'s input — "the block/hole locators lie in one
+pencil, so the blocks are the full fibres of one degree-`M` rational function" — is **NS1001 §15(b)** with its residual
+question `(SPLIT)`; and the diagonal-free correspondence `Δ` is, in row space, **NS1001 §16(a)**'s proportionality
+`V_{B_j}(x) = (λ_j − λ_i)E(x)` with its chord-product ratios. *(b) At the archimedean place.* "more roots than the degree
+allows" is **NS1003 §48(a)**'s extremal sine product (a degree-`d` real trigonometric polynomial has at most `2d` zeros),
+and "`ψ` takes one value at `m` points of a coset" is **§48(b)**'s equal-hump configuration whose unique solution is the
+coset. **Verdict: nothing in G13 is new** — items 1 and 3 are corrections to a write-up, items 2 and 4 the missing steps
+and readings of a theorem already credited.
+
+**The prize is not proved.**
+
+## G14. The sentence for chain note T3(c), the lane's sharpest open statement after §211–§224, and what I would do next `[P]` / `[C]` / `[D]`
+
+**1. G7 at chain note T3(c) — the exact insertion `[P]` `⟨any⟩`.** In `notes/THE_PROOF_CHAIN_20260920.md`, T3(c),
+immediately after "…the index-`0` block is the correlated part and is discarded", insert:
+
+> *(Precision, Lane G, G7, `⟨any⟩` `[P]`: **at the rung `M` only.** At the rung `M+1` a null clique union `V_I ∈ K_0` —
+> both words codewords `p_u, p_w` on `π^{-1}(J')` — still produces certificates: for every `x ∉ π^{-1}(J')` with
+> `\big((u−p_u)(x), (w−p_w)(x)\big) ≠ (0,0)` the set `π^{-1}(J') ∪ \{x\}` is a **non**-correlated agreement set and
+> `γ(x) = −(u−p_u)(x)/(w−p_w)(x)` is bad at the rung `M+1` (NS1001 §12(a)–(b) at the folded level). At most `n − N − M`
+> parameters per null `J'`, and at most `\binom{n'−e}{m−e}` null `J'` (G2.2, `e = \mathrm{codim}\,K_0`); for the structured
+> null families (`K_0 ⊇ H_{Y_0}`) `γ(x) = −u(x)/w(x)` does not depend on `J'`, giving at most `M\lvert Y_0\rvert`
+> parameters. So **(L) with holes must list the certificates with a null clique part and a non-null hole**: harmless where
+> the null family is structured, of type (K)/Littlewood–Offord where it is accidental.)*
+
+*One-sentence form, if the chain note wants no parenthesis:* "…the index-`0` block is the correlated part and is discarded
+— **at the rung `M` only**: at `M+1` a null clique union `π^{-1}(J')` still carries certificates through any point `x`
+outside it at which `u` and `w` do not both agree with their interpolants, with
+`γ(x) = −(u−p_u)(x)/(w−p_w)(x)` (Lane G, G7)."
+
+**2. The lane's sharpest open statement, restated `[C]` `⟨any⟩` — (D′₂-dom), a *domination* lemma.**
+> **(D′₂-dom)** *Let `L = ⟨u,w⟩` be any line, `K_0 = \ker\hat U ∩ \ker\hat W`, `e = \mathrm{codim}\,K_0` its envelope rank,
+> so `u = Σ_{i≤e}a_i(X)U_i(X^M)`, `w = Σ_{i≤e}b_i(X)U_i(X^M)` modulo the code. Call a pair-free twist `c` (`2j`
+> half-cliques in distinct cliques) **forced** if the restricted pencil `P_c` is rank one on the whole of its flat `Φ_c`
+> — by G6.6 every twist is forced or poor (`≤ 0.744` of its pair parts are certificates). Then the number of forced twists
+> of `L` is **non-increasing in `e`**, so it is maximised at `e = 2` by the comb lines, where it is the hub count of
+> O026 §167.* If true: the twisted layer of every line is dominated by a comb line's, the constant of Step B is a
+> comb-line quantity, (D′₂) becomes a domination lemma instead of a structure theorem, and — with §217.III's free main
+> term `2.03\,C_1` — the safety half needs no inverse theorem for general lines at all. *Why it should hold, and where it
+> can fail:* by G6.1 all forced twists sharing a carrier lie in one transversal flat `Σ_c` with `\dim Σ_c/K_0 = 2`, and
+> each extra envelope shrinks `K_0` by a dimension, so the room per direction falls like
+> `\binom{n'−e+2}{m−e+2} < 2^{3−e}·1.02\,C_1` (G6.3) while the number of available directions grows only projectively
+> (`ℙ^{κ_1−1}`, `κ_1 = \#\{i : ε_i = 1\}`); the content is that the shrinking beats the growth. In the coding frame
+> (§211.4(ii)) it reads: *at period `M/2` a twisted certificate is a rank-two column error at radius `d''−3` on the
+> `2n'`-gon, and the number of such bursts one pencil can carry does not grow with its column-index profile* — i.e. a
+> statement about the secant hyperplanes of the `256` points of the rational normal curve one level down, cut by the same
+> line. It is field-free, it is the single place where "rich but not carrier `×` envelope" can still hurt the budget
+> (§208.5: about ninety simultaneously forced twists would break `8193`), and it is G12.5's question to Lane A in the form
+> in which I would now try to prove it myself.
+
+**3. What I would do next `[D]`, ranked.**
+ 1. **The link dichotomy**, in the form §217(b) asks for and for *any* line and *any* linear family: the star
+ `\{V_{I_0}(Y−y)\}_y` of a core `I_0` holds `≤ 2` certificates, or the pencil is rank one on `⟨V_{I_0}, YV_{I_0}⟩`
+ (O026 §148 has it for a fixed twist of a rank-one line). This is the `\tfrac{2}{k'+2}·2.03\,C_1 ≈ 0.06\,C_1` per unit
+ that replaces the `0.744` of G3, and it is step (a) of (D′₂-dom).
+ 2. **Propagation on twist flats**: two forced twists whose supports differ in one half-clique meet in a certificate and
+ therefore share their direction (G5's two-line argument, transplanted to `Φ_c`) — what turns the per-twist dichotomy
+ (G6.6) into "one direction for all forced twists of a carrier".
+ 3. **The arc/Segre reading**, which the lane owns and has not used once: which points of a line lie on *no* secant
+ hyperplane of the `128` points (deep holes, §213.3), and what Segre-type rigidity gives for the ones that do (§213.6,
+ §215.1). It is the finite-geometry face of (D′) and the natural place to meet §219–§221's archimedean face.
+ 4. **Not:** pushing G2.1's thresholds toward `0.5` (abandoned in G12.2 — constant fractions never reach the twisted
+ layer); and not the holonomy picture as a mechanism (right language, no inequality).
+
+**The prize is not proved.**
+
+*(G13 and G14 were written before the "everything parametric" rule and are kept verbatim as approved; the rule is applied
+from G15 on.)*
+
+## G15. (D′₂-dom), Phase 3 first piece: the envelope criterion for a forced twist, why `e = 2` is exactly where it is vacuous, a cubic census — and why the lemma must be re-stated on a coordinate flat `[P]` / `[C]` / `[X]`
+
+*Round 3. **Everything parametric**: no prize constant occurs in any statement or proof of this section; the instantiation
+is deferred to whoever needs numbers. Corpus first, fold test twice (item 6). Setting: fold period `M`, `n' = n/M`,
+`k' = N/M`, `m = n'−k'−1` as in G1. The twisted layer lives one level down: `M_2 := M/2`, `Z := X^{M_2}`, `n_2 := 2n'`,
+`k_2 := 2k'`, `m_2 := n_2−k_2−1 = 2m+1`, `K_2 := F[Z]_{≤m_2}`, pencil `P_2(γ) = \hat U_2 + γ\hat W_2 : K_2 → F^{M_2}`,
+`K_{2,0} := \ker\hat U_2 ∩ \ker\hat W_2`, **`e_2 := \mathrm{codim}\,K_{2,0}`**, and `μ_2 : K_2 ↠ F^{e_2}` the envelope map,
+so that `P_2(γ) = (A + γB)∘μ_2` with `A, B` of size `M_2 × e_2` and jointly injective (G6.2 at the finer level).*
+
+**0. The objects.** A **twist** of size `2j` is a pair-free set `c` of `2j` fine labels (half-cliques in `2j` distinct
+`M`-cliques); `W_c(Z) := ∏_{z∈c}(Z−z)`, `\deg W_c = 2j`; its **flat** is
+> `Λ_c := W_c·F[Z^2]_{≤2(m−j)} ⊂ K_2`, `\dimΛ_c = p_j := m−j+1`,
+
+whose split points `V_S(Z^2)W_c(Z)` (`S ⊂ μ_{n'}∖π(c)`, `|S| = m−j`) are the twisted locators of G6.6. Call `c`
+**forced** if `P_2|_{Λ_c}` is rank one with `γ` varying, i.e. `P_2(γ)V ∈ ⟨c_1⟩` for one fixed `c_1 ∈ F^{M_2}`, all
+`V ∈ Λ_c`, all `γ`. Write `𝔉_j(L)` for the number of forced twists of size `2j`, and `Θ_j(L)` for the number of
+parameters `γ` with a twisted certificate of size `2j` — **the quantity Step B actually consumes.**
+
+**1. Lemma (envelope criterion) `[P]` `⟨any⟩`.** *If `c` is forced then* **`\dimμ_2(Λ_c) ≤ 2`** *— equivalently `Λ_c` lies
+in `μ_2^{-1}(Π)`, a subspace of codimension `e_2 − 2`, for some plane `Π ⊂ F^{e_2}`.*
+*Proof.* Put `U := μ_2(Λ_c)`. Forcing gives `AU ⊆ ⟨c_1⟩` and `BU ⊆ ⟨c_1⟩`, so `θ : U → F^2`, `θ(ν) := (α, β)` with
+`Aν = αc_1`, `Bν = βc_1`, is well defined and linear. If `θ(ν) = 0`, any `V ∈ μ_2^{-1}(ν)` lies in
+`\ker(A∘μ_2) ∩ \ker(B∘μ_2) = K_{2,0} = \kerμ_2`, so `ν = 0`. Hence `\dim U ≤ 2`. ∎
+*This is G6.1 (`\dimΣ_c/K_0 ≤ 2`) applied at the period `M/2` to a whole flat instead of a single certificate; O026
+§124(a) in row space.* The converse fails (`\dim U ≤ 2` does not put `AU, BU` in a common line) — which is all that is
+needed: a necessary condition is an upper bound.
+
+**2. Corollary: `e_2 = 2` is *exactly* where the criterion is vacuous `[P]` `⟨any⟩`.** If `e_2 = 2` then
+`\dimμ_2(Λ) ≤ 2` holds for **every** subspace `Λ ⊆ K_2`: no twist is excluded and the count must come from another
+mechanism (hubs / ideal pencils, O026 §167). For `e_2 ≥ 3` it is a Schubert condition on `Λ_c` of expected codimension
+> **`(e_2 − 2)(p_j − 2) = (e_2 − 2)(m − j − 1)`**
+
+in the Grassmannian (`Λ ⊆ μ_2^{-1}(Π)` costs `(e_2−2)p_j`; the choice of `Π` gives back `2(e_2−2)`). *So the mechanism
+guessed in G14.2 is real and it is this one: one extra envelope costs a twist flat `m−j−1` conditions while the planes
+give back only `2`.* This is the half of the domination lemma that is now proved.
+
+**3. A cubic census for `𝔉_j` `[P]` `⟨any⟩` — the first *global* bound (G6.6 was one twist at a time).** Fix `j`. The
+matrix `N(w) := [\,μ_2(W\,Z^{2i})\,]_{0≤i≤m−j}` (rows) against a basis of `F^{e_2}` (columns) has entries **linear** in the
+coefficient vector `w ∈ F^{2j+1}` of `W ∈ F[Z]_{≤2j}`, so every `3×3` minor is a **cubic form** `Q` on `F[Z]_{≤2j}`, and by
+item 1 every forced twist satisfies `Q(W_c) = 0` for all of them. Two cases.
+ *(i) Some minor `Q ≢ 0`.* `W_c` is the split locator of a `2j`-subset of the `n_2` fine labels, so **G2.1** (hypersurface
+ census, `D = 3`, any field, any label set) gives
+> **`𝔉_j(L) ≤ \binom{n_2}{2j} − \binom{n_2−3}{2j} ≤ \dfrac{6j}{n_2−2}\binom{n_2}{2j}`** — a fraction `O(j/n_2)` of all
+> twists of that size (the pair-free condition only lowers it further).
+ *(ii) All `3×3` minors vanish identically.* Then `\dimμ_2(Z^lF[Z^2]_{≤2(m−j)}) ≤ 2` for every `l ≤ 2j`; these `2j+1`
+ spaces span `μ_2(F[Z]_{≤2m})`, of codimension `≤ 1` in `μ_2(K_2) = F^{e_2}`, whence **`e_2 ≤ 4j+3`**.
+
+> **Dichotomy `[P]` `⟨any⟩`: for every line and every `j`, either `e_2 ≤ 4j+3`, or at most
+> `\binom{n_2}{2j} − \binom{n_2−3}{2j}` twists of size `2j` are forced.**
+
+So (D′₂) is reduced to lines of **bounded envelope rank** `e_2 ≤ 4j+3` — "few envelopes, several carriers" (G6.3), a
+bounded-rank classification with `j` as the only parameter — plus, for every other line, a census already a fraction
+`O(j/n_2)` of the ambient count.
+
+**4. `[X]` (D′₂-dom) as stated in G14.2 is not the right statement.** *What Step B consumes is `Θ_j`, not `𝔉_j`, and
+`Θ_j` is not controlled by `e`.* Take the junk line of G4: a comb line `u = c(X)U(X^M)`, `w = c(X)W(X^M)` altered
+arbitrarily on `π^{-1}(Y_0)`. Its envelope rank is `e = 2 + |Y_0|`, arbitrarily large, while **every twisted certificate
+whose support avoids `Y_0` survives untouched**, so
+> `Θ_j(\text{junk line on } n' \text{ labels}) = Θ_j(\text{comb line on } n' − |Y_0| \text{ labels})`:
+
+`Θ_j` is *flat* in `e` along this family, not decreasing. (`𝔉_j` **is** small for that line — a twist is forced only if
+`P_2` is rank one on *all* of `Λ_c`, and `Λ_c` always contains points meeting `Y_0` — which is why items 1–3 are
+consistent with the example, and why `𝔉_j` is the wrong bookkeeping for the census.) *This is the third displacement axis
+of G12.3(d) and §217's "off `π^{-1}(Y_0)`", now biting the twisted layer exactly as it bit (D′) in G4.*
+
+**5. The corrected target `[C]` `⟨any⟩` — (D′₂-dom′), and why the conclusion survives.** The junk line is *still dominated
+by a comb line*, on a smaller polygon. State the domination where it is true:
+> **(D′₂-dom′)** — *for every line `L`, every fold period `M` and every twist size `2j` there is a label set `Y_0` with*
+> **`Θ_j(L) ≤ Θ_j^{\rm comb}(n' − |Y_0|)`, `|Y_0| ≤ e^*(L) − 2`,**
+> *where `e^*(L)` is the **effective** envelope rank — the rank of `μ_2` on the span of the twist flats the line actually
+> carries, i.e. `\mathrm{codim}\,K_{2,0}` computed inside the coordinate flat `H_{Y_0}` that the certificates see.
+> Equivalently: the twisted census of any line is at most that of the extremal comb line on the polygon its certificates
+> see.*
+Items 1–3 are the `e^* ≥ 3` half; the `e^* = 2` half is the comb-line count (hubs, O026 §167) and is Lane A's.
+**This replaces "non-increasing in `e`" by "dominated by a comb line after deleting the unseen cliques" — which is what
+(D′₂) needs, and what §217.IV already assumes.**
+
+**6. Fold test, twice `[D]`.** *(a) Through the fold.* Item 1 is **G6.1 one level down** (row space: O026 §124(a)); the
+condition `\dimμ_2(Λ) ≤ 2` is O026 §137(a)/§144(b)'s polyphase-rank condition applied to a *family* rather than to a set —
+flatness of a pencil of sets. Item 3(i) is G2.1 with `D = 3`, i.e. G3's argument with `3×3` minors in place of `2×2`.
+*Noted, per the scout:* **the carry cocycle of §221.2 is already G8.1** ("the monodromy of the fold is the carry cocycle of
+`0 → ℤ → ℤ → ℤ/M → 0`"); this lane should cite G8 wherever §221 is used. *(b) At the archimedean place.* "the family
+`Λ_c` has rank `≤ 2`" is §219.1's flatness read for a pencil of sets, hence NS1003 §48(b)'s equal-hump configuration; and
+a vanishing `3×3` minor is a vanishing three-dimensional Gram volume under NS1003 §47's identification of `L^2` with the
+Euclidean geometry of the coefficient vector — item 3's cubic **is** the Gram determinant of three record vectors.
+Neither face supplies the count; both supply the equality case (the coset, the fold). **Verdict: item 1 is G6.1
+transplanted and item 3(i) is G2.1 applied; what is new here is the criterion `\dimμ_2(Λ_c) ≤ 2` as the definition of a
+forced twist, the dichotomy of item 3, and the retraction and repair of items 4–5.**
+
+**7. Next `[D]`.** (i) A **multi-form census**: G2.1 bounds split locators on *one* hypersurface, while the determinantal
+locus of item 3 carries many cubics; the bound ought to be `≈ (6j/n_2)^{\rm codim}`. The tool is a Schwartz–Zippel/Bézout
+form of G2.1 for `c` forms of degree `D` cutting a codimension-`c` locus — worth proving in its own right, since it would
+also sharpen G3 and G4. (ii) The **link dichotomy** (G12.2(a), §217(b)) on the twist flat, then G5's gluing across twists
+sharing a direction: the `e^* = 2` half of (D′₂-dom′). (iii) The bounded-rank classification `e_2 ≤ 4j+3` of item 3(ii).
 
 **The prize is not proved.**

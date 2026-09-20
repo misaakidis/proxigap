@@ -9,7 +9,7 @@ below are hand evaluations of closed forms and are shown. Tags `[P] [T] [M] [C] 
 
 ---
 
-## State of the lane (kept current; last update: round 2 — C8 added, opinion only)
+## State of the lane (kept current; last update: round 3 — C9, C10, C11 added: the field-tag audit of §219–§224 and the window stratum)
 
 - **Proved this lane** (`[P]`): the multi-prime and Hadamard gates (C1.3, C3.1); *transverse / proper
   configurations lift* (C3.2, Hensel and Serre's dimension inequality); *constructions lift*, *a non-alias base
@@ -31,6 +31,14 @@ below are hand evaluations of closed forms and are shown. Tags `[P] [T] [M] [C] 
   theorem; `1 = \mathrm{rank}_π ≤ \mathrm{rank}_𝔓 ≤ \mathrm{rank}_0`; provable by transfer only where the
   characteristic-`0` proof is field-free above the horizon polygon and uses M1 on short sums at conductors `128`/`256`;
   (NA₂) at `(4,2)` lives at conductor `512`, beyond every gate; `a^* = 8193` is not judged to be at risk on the `r`-side.
+- **Field-tag audit of §219–§224 (C9, round 3)**: two mis-tags (§224.1 is `⟨any⟩`, not `⟨0⟩` — and formal, hence
+  vacuous over `𝔽_r`; §221.1's `⟨2⟩` is not a field tag at all); one hidden `⟨0⟩` (§219.1's converse uses M3);
+  `V = −e_{M+j}/e_j` is field-free (C9.2). **(Rank₂) over `𝔽_r` `=` (Rank₂)`⟨0⟩` `+` (NA₂)**, nothing more (C10).
+- **The window stratum (C11, round 3)** `[P]`: the `V = ∞` branch is *not* a new stratum — the fold test identifies it
+  with NS1003 §65(c)'s failures of shell closure mod one prime, the family `𝓛(n,a)` of NS1003 §§59–62 whose member at
+  the prize conductor is `(C𝔭)`; at the archimedean face it is NS1003 §48/§49's lacuna. It sits **inside** (NA), one
+  codimension deeper. New and positive: it is the one part of (NA) that the banked energy floor reaches, because the
+  sum is *short* — **the window gate `w\,t < q^{2/n'}`**, which closes `(M,e) = (4,2)` and `(4,3)` outright.
 
 ---
 
@@ -486,5 +494,221 @@ certificates. If **no** (the gauge needs a characteristic-`0` symmetry): I would
 for rich lines and recommend stating the final theorem conditionally on (GR_r). (The companion question to Lane A is
 already in C7: the first step of a proof of (Rank₂) that fails over `𝔽_{7681}`, and the conductor and mass of the sums
 it touches.)
+
+**The prize is not proved.**
+
+---
+
+## C9. Field-tag audit of note §219–§224 (round 3; the lane owns the field tags of the chain)
+
+*Audit only, no new derivations except where marked "new". Notation of §219: a base `T ⊂ μ_n`, `|T| = eM`, no full coset
+of `μ_M`; `f = ∏_{x∈T}(w−x) = Σ_{ρ<M}w^ρF_ρ(w^M)`; `k = \mathrm{rank}\,𝐑_T`. Throughout, a **field tag** classifies the
+base field `F` of the code and the polygon — `⟨any⟩` means "every field containing `μ_n`", which forces `\mathrm{char}\,F ∤ n`.*
+
+### C9.1 The table
+
+| statement | tag in the note | true tag | the step that forces it |
+|---|---|---|---|
+| §219.1 rank formula `k = \dim\mathrm{span}\{F_ρ\}`; `k=2 ⟺ \mathrm{span}\{F_ρ\}_{ρ≠0} = ⟨F⟩` | `⟨any⟩` | `⟨any⟩` `[P]` | linear algebra only; needs `n' > e` labels and `n` invertible — true at `r` |
+| §219.1, `e=2`: **flat at a finite `V`, `c≠0` `⟹` rank two** | `⟨any⟩` | `⟨any⟩` `[P]` | `f = c + (w^M−V)h ⟹ (Y−V) ∣ F_ρ` for `ρ≠0`; `c=0` would put a full clique in `T` |
+| §219.1, `e=2`: **rank two `⟹` flat at a finite `V`** | `⟨any⟩` | **`⟨0⟩`** | the exclusion of `F ≡ \text{const}`, i.e. "`e_j(T)=0` for `0<j<M ⟹ T` periodic" `=` Newton `+` **M3** `+` M2 — the Theorem-A step of C2. Newton is harmless (`j < M ≪ \lvert F\rvert`); **M3 is the `⟨0⟩`**. See C11 for the branch it leaves open |
+| §219.2 `V(T^{-1}) = 1/V(T)`, `c(T^{-1}) = c/(εV^2)` | (not stated separately) | **`⟨any⟩` `[P]` (new)** | reversal `w^{2M}f(1/w) = ε\,V_{T^{-1}}(w)` — a formal identity, valid over every field |
+| §219.2 `\lvert V\rvert = 1`, `c = \lvert c\rvert V\sqrtε` | `⟨0⟩` | `⟨0⟩`, and **no `𝔽_r` shadow** | *not* "CM structure" in any transferable sense: it is the identification `\overline{e_j(T)} = e_j(T^{-1})`, i.e. conjugation as a **field automorphism** of `ℚ(ζ_n)` acting on the polygon by inversion. Over `𝔽_r`, `D(𝔓) = 1`: the mirror moves `T` to *another set* (C2, Theorem D row), and `\lvert·\rvert` is archimedean, so the conclusion has no meaning mod `r` |
+| §219.3 even-arc lemma; §220.1 arc law `Σ_sz^{δ(s)}Ψ_s = 0` | `⟨0⟩` | **proof `⟨0⟩`; statement set-only** | proof: `R(θ)` real, sign changes, `τ = \arg V` — archimedean. Statement: a condition on `T ⊂ ℤ/n` inside `𝔽_2[ℤ/M]`, with no base field in it |
+| §219.4(iii) `T^g` is a rank-two base with `V^g = σ_g(V)` | implicit | `⟨0⟩` | `σ_g` a field automorphism of `ℚ(ζ_n)` — the M3 step again; `D(𝔓)=1` removes it |
+| §220.4 / §221.2 carry `κ_g(s) = ⌊gs/n'⌋`, cocycle law | `⟨0⟩` (§220.4) | `⟨any⟩` (field-free: arithmetic of `ℤ/n` indices); the **system** inherits `⟨0⟩` from §219.4(iii) | `κ_g` is defined by index arithmetic alone |
+| §221.1 chain-ring dictionary `v_u(1_A) ≥ M−2^t ⟺ A` is `⟨2^t⟩`-invariant | `⟨2⟩` | **not a field tag; set-only, `⟨any⟩`** | `𝔽_2[ℤ/M]` is an *auxiliary* ring recording parities of the exponent set; it is not the base field. The dictionary is unconditional and transfers verbatim to a base over `𝔽_r` — **without** C3.4 and without non-aliasness, because it never mentions rank |
+| §221.3 Smith/Fitting minor reduction | (`⟨2⟩` by inheritance) | `⟨any⟩` as linear algebra over the chain ring; **the input data is `⟨0⟩`** | the entries `z^{c_g(s)}`, `c_g(s) = g'(κ_g(s)+δ_g(gs))`, need `δ_g` — which side of the **conjugate flat point** the label falls on: archimedean, and it exists only because §219.4(iii) makes `T^g` flat |
+| §222.1 Theorem `R^{rel}` | `⟨any⟩` | `⟨any⟩` `[P]` confirmed `=` *any field containing `μ_n`*, hence `\mathrm{char} ≠ 2` | the degree count is characteristic-free: `[x^{2m}]` of `A(ωx)B(x)−A(x)B(ωx)` cancels and `x ∣ \mathrm{Num}`, so `≤ 2m−2` non-trivial roots per `ω`, against `p\,m(m−1)` ordered pairs, and `pm > 2(M−1) ⟸ p ≥ 2k`. **In characteristic `2` it is vacuous, not false** (`μ_{2^k} = 1`; there is no polygon). At `r`: fibre points stay distinct (`𝔓` unramified, differences of distinct roots of unity have `2`-power norm) and `r ∤ n` forbids an inseparable `ψ`, so `⟨any⟩` is safe |
+| §224.1 `e_j\bar e_j = e_{M−j}\bar e_{M−j}` | `⟨0⟩` | **`⟨any⟩` `[P]` — mis-tagged** | one line (C9.4): separability `e_{M+j}=Ce_j` (`⟨any⟩`, `=` rank two) `+` the mirror law `e_{t−j} = ε\,e_j(T^{-1})` (`⟨any⟩`, formal). The archimedean detour (`\lvertσ(κ)\rvert = 1` at every place `+` CM) is not needed |
+| §224.2 combinatorial form `A_j(a)−A_j(a+n/2) = A_{M−j}(a)−A_{M−j}(a+n/2)` | `⟨0⟩` | `⟨0⟩` `[P]` | the **`ℤ`-basis** of `ℤ[ζ_n]` — M1 — to read the identity coefficientwise. This is where *all* of §224's content sits |
+| §224.3 "far from Sidon"; §224.4 the smallest case | `⟨0⟩` | `⟨0⟩` `[P]` | §224.2, plus for §224.4 the anti-periodicity input `p_a ≤ 1` (Lane A A7.2, itself `⟨0⟩`) |
+
+### C9.2 `V` is field-free `[P]` `⟨any⟩` (new)
+With `f = Σ_i(−1)^ie_iw^{eM−i}` and `M` even, `F_ρ(Y) = (−1)^ρΣ_{j=1}^{e}e_{jM−ρ}Y^{e−j}` for `ρ ≠ 0`. So for `e = 2`
+rank two is exactly **separability** `e_{M+j} = C\,e_j` (`0<j<M`, `C := β/α` in `F = αY+β`), and the flat point is
+> **`V = −C = −e_{M+j}/e_j`** for any `j` with `e_j ≠ 0`.
+
+The *virtual clique* of §219 is therefore a ratio of records, defined over every field. §219.2's content is exactly
+`\lvert C\rvert = 1`, an archimedean statement with no `𝔽_r` meaning; its field-free residue is §224.1 (C9.4).
+*Corollary:* `\deg F_ρ = e−1 ⟺ e_{M−ρ} ≠ 0`, so "`V = ∞`" is a **degree drop of the fast polyphase blocks** — C11.
+
+### C9.3 The third branch mod `r` `[P]`/`[D]`
+`F ≡ \text{const}` (`α = 0`) `⟺ e_j(T) = 0` for `0 < j < M` `⟺` "`V = ∞`". In characteristic `0` this forces `T` periodic
+(Newton + M3 + M2) and is excluded for a base. Over `𝔽_r` it survives; C11 identifies it in the corpus and gives its gate.
+Two precisions: (i) it does **not** affect the *transfer* of (Rank₂) — a non-alias base lifts and the characteristic-`0`
+theorem applies to the lift (C10.1); it affects only a **direct** `𝔽_r` proof through the flatness dictionary of §219–§221,
+which must close it separately; (ii) a non-alias base can nevertheless have `V ≡ ∞ \bmod 𝔓` (it needs only `α ∈ 𝔓`, not a
+rank drop), so "non-alias" does not by itself supply a finite flat point mod `r`.
+
+### C9.4 §224.1 is formal `[P]` `⟨any⟩`
+`e_j\,e_j(T^{-1}) = ε^{-1}e_je_{2M−j} = ε^{-1}e_j\,C\,e_{M−j}`, which is symmetric under `j ↔ M−j`. ∎
+(Used: `e_{t−j}(T) = e_t(T)\,e_j(T^{-1})`, valid over any field; and `e_{M+j} = Ce_j`, which *is* rank two.)
+**Consequence:** §224.1 holds over `𝔽_r` for **every** rank-`≤2` base, alias or not — and, being formal, it says nothing
+there. All of §224's arithmetic is the passage to subset-sum counts (§224.2), i.e. M1. The note's derivation through
+`\lvertσ(κ)\rvert = 1` proves a formally true identity by an archimedean detour.
+
+### C9.5 What survives mod `r` — the set-only transfer `[P]`
+C3.4 applies verbatim to §219.2–§221.3 and §224.2–4: they are statements about the **single set** `T` (its records and
+its exponents), so for every **non-alias** rank-two base over `𝔽_r`, `T` is a characteristic-`0` rank-two base and every
+one of them holds for it, with no lifting of the line. In particular:
+> **(Arc-`𝔽_r`) `[P]`** — *every non-alias rank-two base over `𝔽_r` admits a cyclic interval `I ⊂ ℤ/n'` of labels with
+> `Σ_{s∈I}Ψ_s = z\,Σ_{s∉I}Ψ_s` in `𝔽_2[ℤ/M]`*, and the same for every conjugate `T^g` with the carry twist of §221.2.
+
+The `δ`/`τ` data comes from the lift and has no mod-`r` definition; what transfers is the *existence* of the interval.
+`\lvert V\rvert = 1` transfers to nothing (no archimedean place at `𝔓`). §221.1 transfers unconditionally.
+
+### C9.6 The one gate computation `[D]`
+Could §224.2 be had over `𝔽_r` directly, by M1 below the gate? The element is `X := e_j\bar e_j − e_{M−j}\bar e_{M−j}`,
+a signed multiset of `2\binom{eM}{j}^2` polygon points; its folded mass is `Σ_a(ΔA_j(a))^2`, which is below the gate
+`\lvert F\rvert^{2/h}` only when the subset-sum autocorrelations are spread — and §224.3's whole content is that they
+are **not**. **So the gate route to §224 over `𝔽_r` is empty in both directions**, confirming C8.3.
+
+### C9.7 Verdict on the route `[D]`
+§219–§224 is a characteristic-`0` route. Its `𝔽_r` value is entirely through C3.4 (non-alias objects, free) and it adds
+**nothing** on the alias side: the one statement of the route that is `⟨any⟩` and therefore bites on alias bases
+(§224.1) is formal. Of the `⟨0⟩` steps exactly three are load-bearing: **M3** (§219.1 converse, §219.4(iii), hence the
+whole Galois system of §220.4/§221.3), **conjugation as a field automorphism** (§219.2), and **the `ℤ`-basis / M1**
+(§224.2). The first two produce no controllable `𝒫_{\rm proof}` (C8.3); the third does, but not at the conductors and
+masses that occur here.
+
+---
+
+## C10. (GR_r) and (K-a), sharpest current form
+
+**C10.1 (GR_r), stratified `[C]` `⟨r⟩`.** *For the certificate scheme `X_ℱ ⊂ \mathrm{Gr}(2,N)_{ℤ[ζ_n]}` of C3
+(attacker-free: it depends on the family `ℱ` alone, the attacker only picks a point of it), no vertical component at
+`𝔓 ∣ r` carries more than `B` parameters `γ`* (`B` the soundness budget, `B = ε\lvert F\rvert` at the prize). By C3.6,
+on comb lines with monomial carrier at full window it is the conjunction of three strata, by conductor:
+1. **(NA)** — the alias cores of one `𝔽_r` comb line carry `≤ B` parameters; first case **(NA₂)** at `(M_1,e) = (4,2)`.
+   Its deepest sub-stratum is the **window stratum** of C11 (not a fourth clause: a proper part of this one).
+2. **(IB″)** (O026 §161(b)–(c)) — the attacker-free incidence count, the `M_1 = 2` residue.
+3. **(★′)** — the attack half only; running, not to be touched.
+Discharge: symbolically below the gates `\lvert F\rvert^{2\lvert J\rvert/h}` (C1.2, C1.3, C11.4); by a finite polygon-only
+certificate where feasible; **recorded with its first-moment margin above the last effective conductor**, where no
+filter exists (C4.3, C9.6).
+
+**C10.2 (K-a), Schubert form `[C]` `⟨r⟩`.** *For every `2`-plane `P ⊂ 𝔽_r^N` there is a discrete valuation ring `𝒪'` of
+characteristic `0`, finite over `ℤ_r`, and a lift `\tilde P ∈ X(𝒪')` with
+`\#γ\big(\mathrm{Cert}_a(P) ∖ \mathrm{Cert}_a(\tilde P)\big) ≤ B`.* Proved: for `\lvertℱ\rvert(a−1) ≤ 2(N−2)`
+certificates in proper position (C3.2(ii)); for layer 1 of comb lines, along every lift (C3.3); for independent
+non-alias bases with `Σ(k_i−1) ≤ 2(ρ+1)` (C3.5). **Sharpened this round:** for a *single* object (K-a) is not needed at
+all — C3.4 transfers every set-only characteristic-`0` theorem to every non-alias base or core with no lift of the line,
+and C9 shows §219.2–§221.3 and §224.2–4 are all set-only. What is left of (K-a) is exactly (i) alias objects and (ii) the
+*joint* position of many certificates; equivalent failure: a vertical component of `X_ℱ` with `\lvertγ(ℱ)\rvert > B`.
+
+**C10.3 (Rank₂) over `𝔽_r`, precisely `[P]`.** *`(Rank₂)⟨0⟩` `+` `(NA₂)` `⟹` `(Rank₂)` over `𝔽_r`*, and nothing further
+is needed: a rank-two base over `𝔽_r` is either an alias (excluded by (NA₂)) or not (then it is a characteristic-`0`
+rank-two base by C3.4, excluded by `(Rank₂)⟨0⟩`). The `V = ∞` branch of C9.3 is a sub-case of the first alternative,
+not a third one.
+
+---
+
+## C11. The window stratum: `V = ∞` is the failure of shell closure at `𝔓` — corpus identification, the gate, and where it sits
+
+*Symbolic; nothing computed or enumerated. Everything parametric: `F` a field with `μ_n ⊂ F`, `\lvert F\rvert = q` a
+prime with `q ≡ 1 \pmod n`, `𝔓` the prime of `ℤ[ζ_n]` with `ζ ↦ g` (`D(𝔓) = 1`), `n = Mn'`, `M = 2^m` the period,
+`n'` the number of labels, `h_v = 2^{v−1}` the degree of `ℤ[ζ_{2^v}]`, `t = \lvert T\rvert`, `B` the budget. The prize
+numbers appear only in C11.7.*
+
+### C11.1 The object `[P]`
+> **Window-degenerate.** `T ⊂ μ_n` with `\lvert T\rvert = t` is *window-degenerate at period `M`* if `e_j(T) = 0` in `F`
+> for every `0 < j < M`.
+
+Five equivalent readings, all `⟨any⟩` for `\mathrm{char}\,F > M` (Newton is invertible on the window):
+*(a) records:* the first record block vanishes; *(b) power sums:* `p_j(T) = 0` for `0<j<M`; *(c) Fourier:* `\widehat{1_T}`
+vanishes on the `M−1` consecutive frequencies `[1, M−1]`, i.e. `1_T` is a word of the BCH/RS code of designed distance
+`M`; *(d) polyphase (C9.2):* every fast block `F_ρ` (`ρ ≠ 0`) has degree `≤ e−2`, i.e. **the leading coefficients of the
+fast blocks all vanish**; *(e) flatness (§219):* the virtual clique escapes — `V = ∞`.
+Over `\barℚ` a window-degenerate set is a union of cosets of `μ_M` (NS1003 §65(ii), the sharp form of M3+M2). Over `𝔽_r`
+it need not be, and that failure is the stratum.
+
+### C11.2 Fold test, first pass (through the fold): the object is banked `[P]`
+Read in row space, at conductor `n` instead of period `M`, the stratum is **exactly NS1003 §65(c)**: *"shell closure is
+Galois; over `𝔽_p` the correct statement is `\hat f(i) ≡ 0 \bmod 𝔭 ⟹ \hat f(bi) ≡ 0 \bmod σ_b^{-1}𝔭` — a different prime;
+the accidental pierced sets are exactly the failures of shell closure modulo one prime."* NS1003 §66(ii) makes the loss
+exact: with `e(p) := \min\{e : 1 + 2^eℤ/n ⊆ ⟨p⟩\}`, a window of length `a` closes only the shells `2^{s+e(p)} ≤ a`. **At a
+completely split prime `⟨q⟩ = \{1\}` in `(ℤ/n)^×`, so `e(q) = m` and §66(ii) closes no shell at all** — the theorem is
+vacuous precisely at the prize's prime. §65(c) even names the family: *"their count is the number of ternary vectors in
+the odd-window ideal of `ℤ[ζ_n]` — the family `𝓛(n,a)` with `a/n` fixed by the rung, of which `(C𝔭)` is the member at the
+horizon conductor — with the same energy floor `q^{2a/n}` at every level and no known route above dimension `h`."*
+> **So the `V = ∞` branch is not a new stratum. It is the corpus's oldest `⟨r⟩` residue — `𝓛(n,a)` / `(C𝔭)` — seen in
+> position space instead of row space.** *(This corrects my own round-2 wording: I called it "invisible before". It was
+> visible, under another name; C6.3 of this file already discussed `(C𝔭)`.)* What C9.2 adds is only the dictionary line
+> `V = ∞ ⟺` shell-closure failure `⟺` fast-block degree drop.
+
+### C11.3 Fold test, second pass (the archimedean face) `[P]`/`[D]`
+At infinity, by NS1003 §48(a) the locator of a fold-injective `T` is `c\,e^{ikφ/2}Φ(φ)`, `Φ = ∏_t\sin\frac{φ−θ_t}2` real,
+with **`e_{k−j}(T) = ±c\,\widehatΦ(j − k/2)`**. A window of vanishing records is therefore a **lacuna in the spectrum of
+`Φ`** — and NS1003 §48 states the core problem as *"an extremal sine product with dyadic, antipodal-free zeros has full
+Fourier support"*, §49 as *"the spectrum is a bell, `\mathrm{mean}\lvert e_j\rvert^2 ≈ \binom tj`, and a lacuna would be
+a hole in its middle"*. So the window stratum is the `𝔓`-shadow of NS1003's own core problem, at the other place. Both
+passes hit: **nothing in C11 is new as an object**; what is new is C11.4.
+
+### C11.4 The window gate `[P]` `⟨r⟩` (parametric)
+> **Theorem.** Let `T ⊂ μ_n` be window-degenerate at period `M = 2^m`, `n = Mn'`, `\lvert T\rvert = t`. Put
+> `w := \max_{0≤a<m}\max_{C}\lvert T ∩ C\rvert`, the maximum over cosets `C` of `μ_{2^{a+1}}` (so `w = 1` iff `T` is
+> pair-free, `w ≤ M/2` for a base). If
+> > **`w\,t < q^{2/n'}`** — equivalently **`n'\big(\log_2w + \log_2t\big) < 2\log_2q`** —
+> then `T` is a union of cosets of `μ_M`. Hence **no window-degenerate base exists over `F` below that threshold.**
+
+*Proof.* Let `\tilde T` be the Teichmüller lift and `α_a := p_{2^a}(\tilde T) = Σ_{x∈\tilde T}x^{2^a} ∈ ℤ[ζ_{n/2^a}]`,
+`0 ≤ a < m`. For odd `b` with `2^ab < M`, `ς_b(α_a) = p_{2^ab}(\tilde T) ∈ 𝔓`, so `α_a` lies in the intersection of the
+`\lvert J_a\rvert = M/2^{a+1}` distinct primes `ς_b^{-1}𝔓` (distinct because `D(𝔓)=1`). The ring `ℤ[ζ_{n/2^a}]` has
+degree `h_a = n/2^{a+1}`, so by the multi-prime gate C1.3 either `α_a = 0` or
+> `μ(α_a) ≥ q^{2\lvert J_a\rvert/h_a} = q^{2M/n} = q^{2/n'}` — **the same floor at every level `a`**
+(this is §65(c)'s "`q^{2a/n}` at every level", with the exact count `\lvert J_a\rvert = M/2^{a+1}` in place of the
+continuous `a/2`). For the mass: the multiplicity of a value in the multiset `\{x^{2^a}\}` is `\lvert T ∩ C\rvert` for a
+coset `C` of `μ_{2^a}`, and folding `ζ^b ↦ ±ζ^{b \bmod h_a}` pairs a value with its antipode, so every coefficient
+satisfies `\lvert c_i\rvert ≤ w` while `Σ_i\lvert c_i\rvert ≤ t`; hence `μ(α_a) = Σ_ic_i^2 ≤ w\,t`. Under the hypothesis
+`α_a = 0` for every `a`, so by Galois `p_j(\tilde T) = 0` for every `j` with `M ∤ j`, and M2 (Fourier inversion) makes
+`\tilde T` — hence `T` — a union of cosets of `μ_M`. ∎
+
+*Two remarks.* (i) The gate is governed by `n'` alone, not by `M`: **the quotient polygon is what prices this stratum**,
+in agreement with §216's reading that `n'` carries the information. (ii) `w > 1` is not an obstruction when `T = −T`:
+then `T = S ⊔ (−S)` with `S` pair-free, `p_j(T) = 0` for odd `j` identically and `p_{2i}(T) = 2p_i(S^2)`, so the instance
+descends to `(n, M, t) ↦ (n/2, M/2, t/2)` **with `n'` and therefore the floor unchanged** and the mass halved. The
+descent terminates at a pair-free instance, where `w = 1` and the condition is `t < q^{2/n'}`.
+
+### C11.5 Expected size `[D]` (first moment, not a bound)
+Candidates: `\binom{n}{t}` sets, `M−1` conditions each of probability `q^{-1}`, so
+> **`E_{\rm window}(M,e,n') = \binom{Mn'}{eM}\,q^{-(M−1)} = 2^{\,Mn'H(e/n')\;−\;(M−1)\log_2q}`**,
+
+against C3.6's rank-two alias locus `2^{\,Mn'H(e/n') − (M−2)\log_2q}`: the window stratum is **one factor of `q` rarer**
+than the alias stratum that contains it — as it must be, since for `e = 2` "first row zero" is `M−1` conditions inside
+"rank `≤ 1`"'s `M−2`. Per line, one further factor `q` in each (C3.6's `k−1` incidence conditions apply to both).
+
+### C11.6 Where it sits in (GR_r) `[D]`
+Not a fourth stratum beside (NA), (IB″), (★′): a **proper sub-stratum of (NA)**, of codimension one more, distinguished
+by two properties. *(a) It is the only part of (NA) with a gate*, because it is a condition on the **first** record block
+— short sums of mass `≤ wt` (C4.1's "short" column) — whereas the rest of the alias locus is a rank condition on the
+full block matrix, long at every conductor. *(b) It is the part that a direct `𝔽_r` proof through the flatness
+dictionary must close separately* (C9.3), since rank two does not imply a finite flat point mod `𝔓`. Its role in
+(GR_r) is therefore not to add a clause but to **carve a provable piece off (NA)**: the instances with `wt < q^{2/n'}`
+leave the hypothesis and become theorems.
+
+### C11.7 Instantiation at the prize parameters `[P]` (the only section with numbers)
+`q = r`, `\log_2q = 254.857` (C1.1); horizon polygon `n' = 128`; the first (Rank₂) instance `(M,e) = (4,2)`, so `n = 512`,
+`t = 8`. Floor `q^{2/n'} = r^{1/64} = 2^{3.982} = 15.80` — *the same constant as C1.2's `256`-gon gate `G_8`, because
+`n' = h_8`.* Levels: `a = 0` has `\lvert J_0\rvert = 2` (`j = 1, 3`) and mass `≤ t = 8 < 15.80`; `a = 1` has
+`\lvert J_1\rvert = 1` (`j = 2`) and mass `≤ t + 2p_a` (`p_a` antipodal pairs), which is `≤ 14 < 15.80` for `p_a ≤ 3`,
+while `p_a = 4` means `T = −T` and the descent of C11.4(ii) applies. So:
+> **`[P]` `⟨r⟩`: the window stratum is empty at `(M,e) = (4,2)` on the prize's horizon polygon** — the `V = ∞` branch
+> of (NA₂) is closed, unconditionally and symbolically.
+
+Reach, parametrically: pair-free instances close whenever `t < 15.80`, i.e. `t ≤ 15` — that is `(M,e) = (4,2)` and
+`(4,3)` and nothing beyond; `(8,2)` has `t = 16` and sits exactly at the wall. (For comparison, the first moment at
+`(4,2)` is `2^{56.7 − 3·254.857} = 2^{−708}`, against `2^{−453}` for the alias locus containing it — the ratio `q`
+of C11.5.) The remaining window instances, `t ≥ 16`, are `𝓛(n,a)` above dimension `h` — where NS1003 §65(c) records
+"no known route" and `(C𝔭)` is infeasible (C6.3). **This is the whole symbolic yield of the stratum, and it is small.**
+
+### C11.8 Proposed change of direction `[D]`
+The fold test demoted my own proposal, and the one new thing it left — C11.4 — is a function of `(w, t, n', q)` only.
+I therefore propose replacing "find more strata" with: **a parametric audit of which (NA)-instances the banked energy
+floor `q^{2\lvert J\rvert/h}` reaches**, indexed by (conductor, window length, mass of the sum the condition is built
+from). C4.1's short/long classification is that audit's first column; C11.4 is its first entry; the frontier is one
+inequality, `\text{mass} < q^{2\lvert J\rvert/h}`, and everything on the wrong side of it is hypothesis, not theorem.
+That tells the other lanes exactly what to aim for — *conditions on the first record block, at the lowest conductor* —
+and it tells the chain note exactly which (GR_r) strata can ever be discharged.
 
 **The prize is not proved.**

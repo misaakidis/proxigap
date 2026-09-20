@@ -172,3 +172,102 @@ ride with it. **The prize is not proved.**
    presumed banked.
 
 **The prize is not proved.**
+
+---
+
+## R3. Review of the §225 draft (erratum and attributions, first round of the gate)
+
+*2026-09-20. Draft at `scratchpad/sec225.md`, sent before commit — the gate working as designed. Checked
+hardest, per the orchestrator: item 10 (the census) against O026 §162, §164, §167; item 1 (Lane G's
+degree count) against §206.3; item 3 (Lane A's `p_a ≤ 1`) against A7.2; item 9 (the one-line reflection).*
+
+**1. `NOTE` — item 1 confirmed, independently.** With `ψ = A/B`, `Φ(x,y) := A(y)B(x) − A(x)B(y)` has
+bidegree `≤ (m,m)` and vanishes on `y = x`, so `Φ = (y−x)Δ` with `\deg Δ ≤ (m−1,m−1)`, and
+`Φ(x,ωx) = (ω−1)\,x\,Δ(x,ωx)` with `\deg_xΔ(x,ωx) ≤ 2m−2`. **§206.3 does write "`x·`(degree `≤ 2m−2`)"**
+(note line 3508), so §222.1 did drop the factor and the attribution is exact. The "`2m−1` bites only at
+`k = 1`" claim verifies: `p\,m(m−1) − (M−1)(2m−1)` at `p = 2k`, `m = M/k` is `2M/k − M − 1`, positive iff
+`k = 1`. The Artin descent is hypothesis-preserving: `F ⊂ cμ_M ⟹ F^d ⊂ c^dμ_{M/d}`, so `\tilde M = M/d`,
+`\tilde m = m/d`, **`\tilde k = k`**, `\tilde p = p`, terminating at `\tilde m = 1`; and `\mathrm{char}F ∤ M`
+gives `\mathrm{char}F ∤ d`, which is what Artin needs. Separability from one `m`-point fibre: correct.
+
+**2. `BLOCKING` — item 1, last clause.** *"The polygon is never used: R^{rel} needs only '`m` distinct
+points inside one coset of `μ_M`', so **it applies to the virtual cliques of §219.1**."* §219.1's virtual
+clique is `M` points of a fibre `f^{-1}(c)` of size `eM` — a **partial** fibre, not a full one, so the
+count is not the one R^{rel} proves. Redone for partial fibres of size `s = M` with `\deg f = eM`:
+`p·M(M−1) > (M−1)(2eM−2)` needs `p ≥ 2e` **distinct** virtual cliques — and for `e = 2` §219.2 proves the
+flat point is *unique* (`p = 1`). Delete the clause, or restate it with the partial-fibre count and the
+`p ≥ 2e` threshold, marked `[D]`.
+
+**3. `FIX` — item 10: the structural reading is right, and the decisive evidence is missing.** I confirm
+Lane A. The proof the draft should quote is **§167**, which gives the five-set pencil's own census in
+closed form as `5\binom{124}{60}` (layer 2) `+ \binom{123}{59}` (layer 3) `+ 0` — **no layer-0 term at
+all** — while §162(b) writes `\binom{128}{62}(1 + 5·0.0634 + 0.03)`, and `\binom{124}{60}/\binom{128}{62}
+= 0.06337`, `\binom{123}{59}/\binom{128}{62} = 0.03066` **exactly**. So the leading `1` is demonstrably
+not the five-set pencil's own capture: it is the free base layer, and §162(e)'s layer list ("base, one
+certificate per layer-1 set, five per set at layer 2") charges it generally. §217's "the main term
+`2.03\,C_1` is free for every line" is the same unit (`\binom{128}{63} = 2.032\,C_1`). The draft is
+overriding a **bolded** corpus sentence — §164 says "layers `0, 1, 3` negligible (base needs
+`e_1(S) ∈ μ_{256}`, impossible by the parity principle)" — so it must quote that sentence and say
+precisely that it is about the `π`-pencil's own base-layer *capture*, not about the free rank-one family.
+
+**4. `NOTE` — item 10, every figure checks.** `C_0/C_1 = n'/(k'+1) = 128/63 = 2.0317`; Lane A's row
+`\binom{128}{63} + 5\binom{124}{61} + \binom{123}{60} = (2.032 + 0.645 + 0.063)C_1 = 2.740\,C_1`, i.e.
+`1.3485\,C_0`; `1.953 × 2.0317 = 3.968 ≈ 3.97\,C_1`; `13.28/3.97 = 3.345 = 2^{1.742}` (**`3.35×`,
+`1.74` bits**); `13.28 − 3.97 = 9.31\,C_1`. `C_0 = \binom{n'}{k'+1}` **is** the right unit for both, and
+is applied to both. One caveat to state: Lane A *recomputed* the `π`-pencil's layer-2 ratio as `0.953`
+where O026 §164's own bookkeeping gives `0.94` / `0.936` — a `2\%` gap; the draft prints `0.953` with no
+mention of it.
+
+**5. `FIX` — item 3's gloss.** A7.2's hypothesis is **depth `M' = 1`** (the theorem quantifies over
+`M' < M'' ≤ M`, and `p_a` is `M'' = 2`), not "`e_1(T) ≠ 0`". `e_1 ≠ 0 ⟹` depth `1`, not conversely.
+Write "primitive (depth `1`)". *The counterexample is real:* a depth-`2` base at `M = 4` is a union of
+four antipodal pairs, `p_a = 4`, `‖e_1‖^2 = 8 − 2p_a = 0`, and `4R_2 + R_3 = 48 + 4E_2 + E_3 − 112` gives
+nothing. Load-bearing, as the item says.
+
+**6. `NOTE` — item 9 confirmed, and it is cleaner than the draft states.** `\bar e_j := e_j(T^{-1}) =
+ε^{-1}e_{2M−j}` is a symmetric-function identity over any field, so `e_{2M−j} = ε\bar e_j`; flatness at
+the index `M + (M−j)` gives `e_{2M−j} = κ\,e_{M−j}`; hence `e_{M−j} = (ε/κ)\bar e_j` and
+`\bar e_{M−j} = ε^{-1}κ\,e_j`, whose product is `e_j\bar e_j` — **`ε` and `κ` both cancel identically**.
+No modulus, no CM field, no place, no Kronecker. §224's entire `L^2` method section is decoration for
+this line, which is what the item says. `⟨any⟩` is correct.
+
+**7. `FIX` — item 9's inference, and a dropped hypothesis.** *"`⟨any⟩`, and therefore vacuous over
+`𝔽_r`"* is a non sequitur: `⟨any⟩` does not imply vacuous. The right statement is that the identity is a
+**formal consequence of flatness and the mirror, hence independent information nowhere**; what makes
+§224.3–4 non-empty is the *counting* step (`A_j(0) ≥ \binom tj`, positivity of `A_j(n/2)`), which needs
+characteristic `0`, and that is exactly what `𝔽_r` lacks. Also: R1's finding 5 — that §224.2's passage to
+`A_j` counts needs **`n` a power of `2`** (`\{ζ^a\}_{a<n/2}` a `ℤ`-basis; NS1003 §32(a) states it, §224
+drops it) — has disappeared from the draft. Restore it as its own `[X]` item; without it §49(d) is not
+available either.
+
+**8. `FIX` — item 7, "transfers to an `𝔽_r` base unconditionally".** Not unconditional: it needs
+`\mathrm{char}\,F ∤ M`, the same hypothesis item 1 names, or `μ_M` is not `M` points. State it once,
+globally, at the head of the section.
+
+**9. `FIX` — item 11 needs the memory caveat.** `HANDOFF_20260920_LANES.md` §1: "everything in §211,
+§213, §215 and Lane I's I6 is **quoted from memory, unverified**." Wei's `d_r = n−k+r` (an MDS
+statement) and "Metzner–Kapturowski is vacuous by exactly two columns" inherit that; mark them `[D]`/
+memory-quoted, not `[P]`.
+
+**10. `FIX` — the parametric rule, first application.** Item 10's numbers are legitimate *as a report of
+a banked computation*, but §225 is an erratum, not the instantiation section. Give the statement
+symbolically — `\mathrm{census}(P) = C_0\big(1 + Σ_{j≥1}λ_j(P)\big)` with `C_0 = \binom{n'}{k'+1}`,
+`C_0/C_1 = n'/(k'+1)`, budget `B` — and put `n' = 128`, `k' = 62`, `λ_2(π) = 0.953`,
+`λ_2(\text{5-set}) = 0.317`, `λ_3 = 0.031`, `B = 6.54\,C_0` in one indented line marked *(instantiation:
+prize parameters)*. The same for `μ_{256}`, `8193` and `\binom{128}{62}` where they appear in items 1–9.
+
+**11. `FIX` — the lead paragraph undercounts.** "*three needed correction, two were already banked, one
+whole constant was wrong*". There are **five** `[X]` corrections (items 2–6), plus the tags (7), the
+attributions (9) and the census (10).
+
+**12. `NOTE` — tag in place.** "Step B, not (Rank-core), is now the critical path" is a `[D]` judgement
+sitting inside an `[X]` item; mark it `[D]` where it stands. Also: item 9's parenthetical "(`‖e_j‖^2 =
+R_j − R'_j`, with `D_l, D'_l` the disjoint equal-sum and antipodal-sum pairs)" mis-states NS1003 §49(d)/
+§32(a), whose `R_j, R'_j` range over **all** ordered pairs, not disjoint ones — the disjoint objects are
+§224.4's own `E_k, R_k`. Fix the parenthetical.
+
+### Verdict
+
+`VERDICT: commit with the FIXes` — after finding 2 (the "applies to the virtual cliques of §219.1"
+clause) is deleted or restated; that one is `BLOCKING`. Item 10's structural reading is **confirmed
+independently** and its four derived figures all follow. **The prize is not proved.**

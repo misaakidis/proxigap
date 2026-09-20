@@ -22,6 +22,7 @@ nothing was computed or enumerated; toy hand checks are written out in the text.
 | core criterion | `[P]` trivial form: `T` is a core iff every point of `T` is a genuine error (`f_γ(x) ≠ P(x)`), A8.4; matrix form missing |
 | insight / directions (opinion only) | A9 `[D]`/`[C]`: (Rank₂) `⟺` one scalar `e_1(T) = 0`, expected `2`-adic; **core `= \mathrm{supp}` of the error, which padding does not touch** — make `μ` primary; unit `C_0 = \binom{n'}{r}`; **flag resolved in A11: yes — O026 §162(e) charges the base layer one unit to *every* pencil, so the `π`-pencil is `≈ 1.95\,C_0 ≈ 3.97\,C_1`** |
 | open sub-cases created this round | hole-blind certificates (`z_0 ∈ T`); general reduced carrier `c_1`; kind (B) bases (A4.6) |
+| **Step B, parametric (round 2)** | **A12**: layer weights `w_j = (r)_j(n'−r)_j/(n')_{2j} ≈ (ρσ)^j`; hub mechanism `≈ (2h+\tfrac32)4^{−h} = Θ(1)`; constant-term mechanism `≈ n'ρ^3σ^2/4 = Θ(n')`; crossover `n'_\times = 44.6` (O026's checks at `n' ≤ 64` are below it); **exclusivity theorem** `[P]` `⟨any⟩` (an ideal pencil carries no coefficient-support-`≤2` functional); Step B reduced to **(Step B-2)**, the maximal zero-fibre `1/n'` of a non-collapsing functional |
 
 ---
 
@@ -574,6 +575,110 @@ law and the Smith/Fitting minor reduction (§221); and now the additive-energy i
 `e_j\bar e_j = e_{M−j}\bar e_{M−j}` (§224, verified in A10), which at `M = 4` forces **three** bounded-length vanishing
 sums. Missing: the (E)-step — an inequality forcing one `p×p` minor of the carry-twisted system to have valuation
 `≤ 2` (§221.3) — or a classical closure of the `M = 4` vanishing-sums statement of A10.4.
+
+**The prize is not proved.**
+
+## A12. Step B, parametrically: the layer weights, the two mechanisms as functions of `(n', k')`, and an exclusivity theorem
+
+*Round 2, second task (Step B is now the critical path). Everything in `(n, N, a, M_h, e, k, p)`; prize numbers only as
+checks. Fixed: `n' = n/M_h`, `k' = N/M_h`, **`r = n' − k' − 1`** (A0), rate `R := k'/n'`, **`ρ := r/n' = 1 − R − 1/n'`**,
+`σ := 1 − ρ`. Units `C_1 = \binom{n'−1}{r−1}`, **`C_0 = \binom{n'}{r} = \tfrac{n'}{n'−r}C_1`** (`= 2.032\,C_1` at the prize).
+`(x)_j` is the falling factorial. Rung `a = M_h + 1`, `s = 1`, carrier rooted in every clique.*
+
+**A12.1 The layer decomposition and its weights `[P]` `⟨any⟩`.** At rung `M_h+1` a certificate has `T ⊔ Z` a union of
+`2r` cosets of `μ_{M_h/2}`, i.e. a set `T_1 ⊂ μ_{2n'}` with `\lvert T_1\rvert = 2r`: a **pair part** `S` of `r−j` antipodal
+pairs (`= r−j` full cliques) and a pair-free **twist** `c` of `2j` points over `2j` labels. In the language of A3–A5 this
+is exactly *a rank-two base with `e = j`, `p = 2e`* — **Theorem E's equality case** — plus `r−j` full cliques. Hence
+> **`\mathrm{census}(P)/C_0 = Σ_{j≥0} w_j\,N_j(P)`**, `N_j(P) :=` the number of twist classes the pencil forces per pair
+> part at layer `j`, and **`w_j := \binom{n'−2j}{r−j}/\binom{n'}{r} = \dfrac{(r)_j\,(n'−r)_j}{(n')_{2j}}`**.
+
+*Asymptotics.* `w_j ≈ (ρσ)^j`, **`= 4^{−j}` at rate `½`** (exact: `0.2519, 0.06347, 0.01599, 0.00403` for `j = 1..4`) —
+this is A5.1's "each further missing clique at `p = 2e` costs a factor `≈ ¼`", now with a closed form and a reason: one
+extra missing clique costs one label from `r` and one from `n'−r` out of `(n')_2`. `w_j` is maximal at `R = ½`
+(`ρσ ≤ ¼`): **the fold's own rate is the worst rate for the layer weights.** `N_0 = 1` always (A11.2: the base layer is
+one free linear condition on `γ`, on every line, every field, every carrier), so `\mathrm{census} ≥ C_0` universally. A
+"superset" family (all `F ∪ \{x'\}` sharing one certificate, O026 §167) has the smaller weight
+**`v_{h+1} := \binom{n'−(2h+1)}{r−(h+1)}/\binom{n'}{r} = \dfrac{(r)_{h+1}(n'−r)_h}{(n')_{2h+1}} ≈ 2^{−(2h+1)}`**.
+
+**A12.2 The mechanisms, not the families `[P]`/`[D]`.** A *mechanism* is a family of `(S, c)` of density bounded below
+independently of `\lvert F\rvert` (as against accidents, of density `\lvert F\rvert^{-1}`). By O026 §162(c)/§166 the
+multiplier at layer `2` is the fibre of the annihilator `q_S ∈ ℙ^2`, of which there are two types:
+
+| type | when | fibre (multiplier) | mechanism that forces it | census `/C_0` |
+|---|---|---|---|---|
+| **linear** `e_3 = τe_1` | `S` pierced at layer 1, rank 2 | `\binom{n'}{2} − \tfrac{n'}2 = \tfrac{n'(n'−2)}2` for `τ` a polygon point; `O(1)` otherwise | **constant-term (`π`-)pencil**: `φ_1 = [Y^0] + α[Y^{D}]`, `φ_2` two-point | **`≈ \tfrac{n'ρ^3σ^2}{4}`** |
+| **quadratic** | `K = q·F[Y]_{≤r−2}` an ideal | `≤ 2h+1` (the sub-twists of a hub `F`, `\lvert F\rvert = 2h+1`) | **ideal / hub pencil**, `q = B_F` | **`(2h+1)w_h + v_{h+1} ≈ \tfrac{2h + 3/2}{4^h}`** |
+
+ *(a) The constant-term census, derived.* `φ_1 = [Y^0] + α[Y^{D}]` with `D = \deg(W̃_S·A_c)` at layer `1`: since `W̃_S` is
+ monic, `φ_1((Y+κ)W̃_S) = κπ_S + α` — **the top-coefficient trick turns the capture into a *product* condition
+ `π_S = −α/κ` on the pair part**, whose fibre is `1/n'` of all pair parts, and by O026 §170(b) `1/n'` is the *largest*
+ zero-fibre of a non-collapsing linear functional on locators. Then `\#\{S\} = \binom{n'−1}{r−3}/n'` and the multiplier is
+ `E[m_S(m_S−1)] = \tfrac{n'}2(\tfrac{n'}2−1)\tfrac{(n'−r+2)_4}{(n')_4}`, giving
+ > **`\mathrm{census}_2(π)/C_0 = \dfrac{(r)_3}{n'^2(n'−r+1)(n'−r+2)}·\dfrac{n'}2\Big(\dfrac{n'}2−1\Big)\dfrac{(n'−r+2)_4}{(n')_4} \;≈\; \dfrac{n'\,ρ^3σ^2}{4} \;=\; \dfrac{n'(1−R)^3R^2}{4}`** (exact `0.9527` at the prize; `n'/128 = 1.000`).
+
+ *(b) The hub census, derived.* `K = qF[Y]_{≤r−2}` with `q` monic quadratic forces `q = B_F` for its minimal hub, and
+ `\deg B_F = h` for `\lvert F\rvert = 2h+1`, so **`h ≥ \deg q = \mathrm{codim}\,K = 2`: the minimal hub has
+ `2\,\mathrm{codim}K + 1 = 5` points** — a parametric reason for "five", not a coincidence. Census
+ `= (2h+1)w_h + v_{h+1} ≈ (2h + \tfrac32)4^{−h}`, maximal at `h = 2`: **`≈ 5.5/16 = 0.344`** (exact `0.3485`),
+ *independent of `n'`*.
+
+**A12.3 The consequence `[D]` — why the ordering flips with `n'`.** The hub mechanism is `Θ(1)·C_0`; the constant-term
+mechanism is **`Θ(n')·C_0`**. They cross at
+> **`n'_\times = \dfrac{4\,(2h+3/2)\,4^{−h}}{ρ^3σ^2}\Big|_{R=½,\,h=2} = 44.6`** (exact value from the finite formulas).
+
+So for `n' ≤ 32` the five-set (hub) line is extremal and for `n' ≥ 64` the `π`-pencil is — **and O026's exhaustive
+verifications are at conductors `16, 32, 64` (§162(a), §164(a)), i.e. on the wrong side of the crossover.** That, and not
+an error of counting, is why the campaign carried "five-set extremal" up to the prize, where `n' = 128` and the
+`π`-pencil wins by `2.7×` at layer 2. *(A11 found the base-unit omission; this says why nobody looked.)* It also shows
+`\mathrm{census}/C_0` is **not** scale-invariant: at fixed rate the margin shrinks like `1/n'`, and the prize sits exactly
+where the linear-in-`n'` term reaches the free base unit (`n'/128 ≈ 1`).
+
+**A12.4 Exclusivity: the two mechanisms cannot be carried by one pencil `[P]` `⟨any⟩` — new.**
+> **Proposition.** *Let `P ⊂ (F[Y]_{≤r})^*` be `2`-dimensional with `K = P^⊥ = q·F[Y]_{≤r−2}` an ideal, `q` separable of
+> degree `2`, roots `z ≠ z'`, `zz' ≠ 0`. If `r ≥ 4` then no non-zero `ψ ∈ P` has coefficient support of size `≤ 2`; in
+> particular none is of constant-term type `[Y^0] + α[Y^{D}]`.*
+> *Proof.* `K` an ideal with `q` separable gives `P = ⟨\mathrm{ev}_z, \mathrm{ev}_{z'}⟩`, so every `ψ ∈ P` has coefficient
+> vector `(c_1z^i + c_2z'^i)_{i≤r}`. A support of size `≤ 2` inside `[0,r]` leaves two consecutive indices `i, i+1` with
+> `c_1z^i + c_2z'^i = c_1z^{i+1} + c_2z'^{i+1} = 0`; the determinant of that `2×2` system is `c_1c_2z^iz'^i(z'−z) ≠ 0`
+> unless `c_1 = c_2 = 0`. ∎ *(Field-free; uses only `r ≥ 4`, `z ≠ z'`, `zz' ≠ 0`.)*
+
+Two further superposition questions, with verdicts:
+ (i) **Two constant-term mechanisms on one pencil: impossible `[P]`.** The trick is tuned to one degree `D`, i.e. to one
+ layer; a second member `[Y^0] + α'[Y^{D}]` of the same pencil gives `κ = −α/π_S = −α'/π_S`, so `α = α'`; at a different
+ degree `D' ≠ D` the two conditions needed *at one layer* are not both structural (O026 §164(a): "at
+ `\lvert S\rvert = r−3` the top-coefficient trick fails" — `[Y^{D}]` then reads `e_1(S)`, a field value of fibre
+ `\lvert F\rvert^{-1}`, not the leading `1` of a monic locator). **One pencil, one layer, one constant-term mechanism.**
+ (ii) **Two hubs on one ideal pencil: open, and it is a roots-of-unity question `[C]`.** `q = B_F` is *determined* by
+ `(e_2(F), e_4(F))`, so a second minimal hub `F'` needs `e_2(F') = e_2(F)`, `e_4(F') = e_4(F)` with all `10` points in
+ `μ_{2n'}` — two vanishing-sum conditions among roots of unity, exactly this lane's machinery (A7.6; O026 §139, §149;
+ Conway–Jones; Lam–Leung). Excluded empirically at `n' ≤ 32` (O026 §162(a): at most five twist points on a genuinely
+ quadratic line). **Even if it fails the gain is bounded: `+5w_2 + v_3 ≈ +0.35\,C_0` per extra hub.**
+
+**A12.5 The reduction of Step B to one statement `[P]` (reduction) / `[C]` (the statement).** With `F_{\rm poly}(P)` the
+number of pair parts pierced at layer 1 with *polygon* record ratio and rank 2,
+> `\mathrm{census}_2(P) ≤ F_{\rm poly}(P)·\tfrac{n'(n'−2)}2 + O(1)·\#\{\text{other pierced }S\} + \text{accidents}`,
+and the catastrophic case is real: a pencil piercing *every* pair part with polygon `τ` at rank 2 would have census
+`w_2·\tfrac{n'(n'−2)}2 ≈ 512\,C_0`, `78×` the budget. What forbids it is O026 §170(b) (Möbius rigidity: the
+non-collapsing functionals with fibre `≥ 1/n'` are exactly the constant-term type) plus the rank condition (evaluation
+captures at `y' ∈ S` collapse to one certificate). Hence
+> **(Step B-2) `⟨0⟩` `[C]`** — *for every non-collapsing pencil `F_{\rm poly}(P) ≤ \tfrac1{n'}\binom{n'}{r−2}`* — with
+> equality for the `π`-pencil. **Given (Step B-2) and A12.4, every line has layer-2 census `≤ \tfrac{n'ρ^3σ^2}4 C_0` and
+> total `≤ \big(1 + \tfrac{n'ρ^3σ^2}4 + \text{layers} ≥ 3\big)C_0`** — at the prize `≈ 1.95\,C_0 = 3.97\,C_1` against
+> `B = ε\lvert F\rvert = 6.54\,C_0 = 13.28\,C_1`.
+
+*If exclusivity failed in the worst imaginable way* (one pencil with the constant-term mechanism **and** two hubs):
+`1 + 0.953 + 2(0.348) = 2.65\,C_0 = 5.4\,C_1`, still `2.5×` inside the budget. **So Step B is not decided by the
+superposition question; it is decided by (Step B-2)** — the maximal zero-fibre of a non-collapsing functional, i.e.
+O026 §169–§170's residue (the three-incidence loci in `\mathrm{PGL}_2`), which is again a *polygon-incidence* statement,
+the same kind of object as (Rank₂-flat).
+
+**A12.6 Ranked next moves for this lane `[D]`.** 1. **(Step B-2)** for constant-term-free pencils: O026 §169's shift
+recursion `P_{n−m}(D_m) ≤ 2/(n'+1−n+m) + P_{n−m−1}(D_{m+1})` is `0.6`–`2.5` bits short; the missing input is that the
+explicit quadratic `Q_{S''}` rarely has two polygon roots — a `μ_{2n'}`-incidence statement. 2. Close (ii) of A12.4 (two
+`5`-subsets of `μ_{2n'}` with equal `e_2, e_4`) — bounded-length vanishing sums, the same tool A10.4 needs. 3. Layers
+`≥ 3`: `w_3 ≈ 4^{−3}`, so a layer-3 mechanism needs multiplier `≳ 60` to matter; by O026 §168 a degenerate small pencil
+at layer `j` costs `j−1` conditions, which a `2`-dimensional pencil can pay only once — a third exclusivity statement to
+make precise.
 
 **The prize is not proved.**
 
