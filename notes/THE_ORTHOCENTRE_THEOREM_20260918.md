@@ -4010,6 +4010,35 @@ That is a sharper statement of §203.4's conjecture than the chain has had, and 
 
 `[D]` **In one line.** *Uniformization is `[P]` here — the intermediate fields are the geometries, and there are few; geometrization is exactly (Q), still open; Ricci flow is the template for the one missing ingredient, (Sym), of which we already have the monotone functionals, the non-collapsing theorems and the surgery, and lack only the flow — which a finite set cannot carry.* **(Q), (Sym), (Inv), (Rank₂-flat), (K), (★′) are open; the prize is not proved.**
 
+## 233. The structural rigidity and the structural duality, named: *the only primitive relation at `2` is the diameter*, and *shortening `↔` puncturing on the two factors of one zero product* — with the deficiency `ρ − N` as the index that measures both `[P]` / `[D]`
+
+*Symbolic; nothing computed. The user: "what is the structural rigidity / duality?" — asked after (Match), its `[T]` verification and the two attribution corrections. §201 already inventories the dualities and §193 the rigidity mechanism; this section does not repeat them but says which single statement each of them is, now that the chain has enough proved links to tell. Everything here is a reading of proved material except where marked.*
+
+**1. The rigidity, in one sentence `[P]`.**
+> **At the prime `2`, the only primitive vanishing relation among roots of unity is the diameter** — Rédei–de Bruijn–Schoenberg: every vanishing sum of `2`-power roots of unity is a `ℤ`-combination of rotated regular `p`-gons, and at `p = 2` the only polygon is the antipodal pair. *(Attribution corrected in §232-round: this is **not** Lam–Leung, whose Remark 5.3 explicitly declines the structural form; the corpus banked the correction and the four-line proof — `ζ^{n/2} = −1` and the `ℤ`-basis `\{ζ^a\}_{a<n/2}` — in `notes/audit_refs_listdecoding.md`.)*
+
+Every rigidity theorem in the chain is that one fact, transported to a different object:
+ - on **records**: the fold lemma `Σm_bζ^b = 0 ⟺ m_b = m_{b+h}` and the ruler (§168) — the diameter itself;
+ - on **fibres**: Theorem R, R⁺, `R^{rel}` (§183, §193, §222.1) — enough polygon fibres force the fold, and `R^{rel}` is effective Lüroth;
+ - on **fields**: the intermediate fields of `ℂ(x)/ℂ(x^n+x^{-n})` are `ℂ(x^M)` and its dihedral companions (§208.1, §231.1) — *the same lattice, as a Galois correspondence*;
+ - on **matrices**: (Match) (§232) — the solution set of a monomial system is a union of cosets of `\ker L_π` for **fixed** matrices, and it is effective precisely because at `p = 2` there are no non-degenerate vanishing subsums of length `> 2`, so the partition combinatorics of the general theory collapses to a **matching**;
+ - on **profiles**: depth `=` fold level, `v_u(1_A) ≥ M − 2^t ⟺ A` is `μ_{M/2^t}`-invariant (§221.1) — the same lattice again, now as the radical filtration of `𝔽_2[ℤ/M]`.
+*So there is one rigidity, stated five ways, and the reason the programme keeps re-deriving its own results in new coordinates (§222, §223, §232) is that all five are the same theorem.*
+
+**2. The duality, in one sentence `[P]`.** A certificate is a **zero product** `E_y·R_y = 0` in every clique algebra (§210.1): the error on one side, the locator on the other, with complementary supports. The duality is what that factorisation does to the two factors:
+> **shortening `↔` puncturing.** The error's fast rows are codeword rows vanishing on the fully agreeing cliques — *shortening*; the locator's fast columns vanish on the full error cliques — *puncturing* (§212.4, Lane I's I3.1). Hence `μ ≤ p − e` and `k ≤ e`, which is **Wei's generalized-Hamming-weight hierarchy for the shortened evaluator code and the punctured locator code**, and their sum `μ + k ≤ p`.
+
+And the self-duality of the prize's parameter point is exactly the exchange of the two: **at rate `½` the two bounds are swapped by (full error cliques) `↔` (fully agreeing cliques)** (§212.4(iv)). *That is why `½` is where the problem is hardest: it is the fixed point of the duality, so neither factor is the cheaper one to bound.* The older list of §201 — Fourier, particle–hole, code/checks, the two rulings, the places — are all shadows of this one, because each is a statement about the two factors of the same product.
+
+**3. How they interlock, and the index that measures both `[P]`/`[D]`.** Rigidity acts **at one place on one factor**; duality is what carries a constraint **between** the factors, and — the sharper form — **between the places**. The arc law (§220.2) is the clearest instance: it is *the certificate relation at the archimedean place*, the same shape `Σ_yβ_yR_y = 0` with the coefficients `β_y ∈ ℂ^×` replaced by `z^{δ(s)} ∈ \{1, z\}`, the side of the flat point a clique's label falls on. And the quantity that measures how much either gives is one integer:
+> **the deficiency `ρ_π − N`** of (Match) — conditions minus unknowns, with the conditions supplied by the matching (`ρ_π ≤ K/2`, Lane I) and the unknowns by the points (`ρ_π ≤ N`). `≥ 0` means rigidity wins and the solutions are sporadic and conductor-free; `< 0` names *exactly how many further relations are missing* — `−5` for (Rank₂-flat), which is why §232.4 could say what to do about it rather than merely that it is open.
+
+**4. Where each one fails, and that is the open list `[D]`.**
+ - **Rigidity fails modulo `r`**: there is no antipodal theorem over `𝔽_r` — a vanishing sum can be an accident. *That is (K), exactly and only.* Lane C's gates are attempts to buy it back by size, and its audit's verdict says what can be bought: **the wall is degree, not size** — only conditions linear in the point multiset descend the fold tower (§227.4).
+ - **Duality fails where the two factors are not exchanged**: the padding phenomenon (§206.5, §212.1), where the locator rank sees something the error rank does not, and the third displacement axis (rank one off a few cliques), which broke two conjectures this session (§226.4, §230.1).
+
+`[D]` **In one line.** *The rigidity is the diameter — the single primitive relation at `2` — read on records, fibres, fields, matrices and profiles; the duality is shortening against puncturing on the two factors of one zero product, self-dual at rate `½`; and the deficiency `ρ − N` is the index that says which of the two is currently winning.* **(Inv)'s residue, (Rank₂-flat), (D′₂-dom′), (K), (★′) are open; the prize is not proved.**
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
