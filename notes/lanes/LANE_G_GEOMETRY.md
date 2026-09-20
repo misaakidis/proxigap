@@ -160,6 +160,18 @@ everything claimed here, and nothing in G13–G14 is claimed as new.*
   **O026 §171's `R_k^±`, measured not proved**, and heavy exactly at the antipodal and polygon–label points — precisely the
   flats (Loc) must except. `[D]` **Nguyen–Vu closes the loop**: its GAP conclusion is "`λ` dihedral" by O026 §170, which is
   G18's closed form, and it delivers (Loc) with correction `εν`; the last mile is `εν → O(1)`.
+- **Round 12 (G26): the Möbius-step diagonal-exactness, `k = 2`.** `[P]` **The second energy *is* the three-incidence count
+  of a Möbius involution**: `λ(y)λ(y') = A ⟺ y' = σ_A(y)` with `σ_A = λ^{-1}∘(A/·)∘λ` an involution, so
+  **`R_2 = 2ν^2−ν ⟺ N(A) ≤ 2 ∀A ⟺` (Inv)** — O026 §170(C) in G18's closed form, both polygons `= Ω`. `[P]` **No-coset
+  lemma:** `λ(Ω)` lies in no coset of any `μ_M`, `M ≤ ν` (the subgroup chain, used as a proof tool) — so `[X]` the
+  degeneracy is **not** "the step set is a subgroup" but an **inversion symmetry** of it. `[P]` **Exemption set computed
+  exactly:** **(E1)** a node on `Ω` (the collapse `=` (Loc)'s coordinate flat), **(E2)** `u_1u_2 ∈ Ω`, **(E3)** `u_1 = −u_2`;
+  each of (E2),(E3) gives one `A` with `N(A) = ν`, so `R_2/D_2 → 3/2`. **This reproduces O026 §171's measured table** —
+  collapse at `(g,g^2)`, `1.49×` at `(g,g^3)` (which is (E2), predicted `3/2`), heavy at `(g,−g)` (which is (E3), the excess
+  being the sign in `λ(−y) = −1/λ(y)`): §171 is (E1),(E2),(E3) and nothing else. `[P]`/`[C]` **`k = 2` closes over `𝔽_r`**
+  (G19's gate `+` (C-res)); over `ℚ` it is the finite twelve-term matching of G18.5. **Consequence:** `ρ_{\rm tilt} = O(ν^{-2})`
+  and `Z(φ) = O(\binom νm/ν)` — a factor `Θ(ν)` below the coordinate flat, so **(Loc-1 sharp) `=` G10.3 closes at `d = 2`**,
+  superseding G24's `δ_0` window. Open: `k ≥ 3` (a degree-`k` correspondence, not an involution) and the rectangle `d ≥ 3`.
 
 ---
 
@@ -1485,5 +1497,101 @@ by items 3–4 closes (Loc) at `c = 1` with a group-size gap, hence (Loc-1 sharp
 `c` conditions of complexity `d_i`, where the walk lives on `Σd_i` nodes and Halász is `w`-uniform. (iii) Ask Lane A for
 the GAP-to-coset half; give Lane I the Nguyen–Vu transfer. (iv) `ε(Σ)` stays the bookkeeping in both routes, so nothing
 is lost if (i) fails.
+
+**The prize is not proved.**
+
+## G26. Diagonal-exactness for the Möbius step: the second energy **is** the three-incidence count of an involution, so `R_2 = 2ν^2−ν` `⟺` (Inv) — with the exemption set computed exactly (`u_i ∈ Ω`, `u_1u_2 ∈ Ω`, `u_1 = −u_2`), and the degeneracy is an *inversion symmetry*, not a subgroup `[P]` / `[C]` / `[D]`
+
+*Round 12. Parametric: `Ω = μ_ν ⊂ F^×` (`ν` a power of two, so the subgroups `μ_M`, `M ∣ ν`, form a **chain**);
+`u_1 ≠ u_2 ∈ F ∪ \{∞\}`; step `λ(y) := (u_1−y)/(u_2−y)`, a Möbius map, injective on `ℙ^1`. `q := |F|`.
+**fold: → O026 §170 (Möbius rigidity) and my G18 (its closed form); place: → NS1003 §32/§47 (the energy is an `L^2`
+quantity) and `halasz_w2_proof.md` Step 3.***
+
+**1. (a) The statement, before the proof `[P]` `⟨any⟩`.** The `2k`-th multiplicative energy of the step set is
+> **`R_k(λ) := \#\{(y_1..y_k; y_1'..y_k') ∈ Ω^{2k} : λ(y_1)\cdots λ(y_k) = λ(y_1')\cdots λ(y_k')\}`,**
+
+and *diagonal-exactness* is `R_k = D_k :=` the count of the permutation (diagonal) tuples; at `k = 2`, `D_2 = 2ν^2−ν`
+(the same shape as `halasz_w2_proof.md`'s `R_2 = 2s^2−s`). Write `N(A) := \#\{(y,y') ∈ Ω^2 : λ(y)λ(y') = A\}`; then
+`Σ_AN(A) = ν^2` and `R_2 = Σ_AN(A)^2`, so
+> **`R_2 = 2ν^2 − ν ⟺ N(A) ≤ 2` for every `A`** (an `A` with `N(A) = 2` is an unordered pair `y ≠ y'`, one with
+> `N(A) = 1` is a square `λ(y)^2`).
+
+**The identification that makes this a geometry problem `[P]`.** `λ(y)λ(y') = A ⟺ y' = σ_A(y)` where
+> **`σ_A := λ^{-1}∘(A/\,·\,)∘λ`, a Möbius *involution* of `ℙ^1`** (a conjugate of `z ↦ A/z`).
+
+Hence `N(A) = \#\{y ∈ Ω : σ_A(y) ∈ Ω\}`, and
+> **`R_2 = 2ν^2−ν ⟺` no Möbius involution has three or more incidence pairs inside `Ω` `⟺` **(Inv)** — O026 §170(C)
+> in the closed form of G18, with source and target polygons both equal to `Ω`.**
+
+*So Halász's Step 3 for the Möbius step is not a new problem: it **is** the three-incidence count this lane already put in
+closed form.* The **inequality form**, with the exemption in the hypothesis, is:
+> **(DE₂) `⟨any⟩`** — *for `u_1 ≠ u_2` outside the exemption set `𝔈` of item 3, `R_2(λ) = 2ν^2 − ν`; and in general*
+> **`R_2(λ) = 2ν^2 − ν + Σ_{A : N(A) ≥ 3}\big(N(A)^2 − 2N(A) + \mathbb 1\big)`,** *every excess term being one
+> non-diagonal involution.*
+
+**2. The coordinator's chain observation, confirmed and turned into a lemma — and a correction to the framing `[P]`
+`⟨0⟩`.** In a cyclic `2`-group the subgroups are the chain `μ_M`, `M ∣ ν`, and that rigidity is usable:
+> **Lemma (no coset trapping).** *For `u_1 ≠ u_2` and any `M ≤ ν`, `λ(Ω)` is **not** contained in any coset of `μ_M`.*
+> *Proof.* If `λ(y)/λ(y_0) ∈ μ_M` for all `y ∈ Ω`, then `(u_1−Y)^M(u_2−y_0)^M − (u_2−Y)^M(u_1−y_0)^M` vanishes on `Ω`.
+> Its leading coefficient is `(−1)^M[(u_2−y_0)^M − (u_1−y_0)^M]`. If that is non-zero the degree is `M ≤ ν` and we have
+> `ν` roots, so `M = ν` and the polynomial is a constant times `Y^ν − 1`; comparing the coefficients of `Y` and `Y^2`
+> (all binomials invertible in characteristic `0`, or `> ν`) gives `u_1 = u_2`. If it vanishes, then `λ(Ω) ⊆ μ_M` and
+> `(u_1−Y)^M − (u_2−Y)^M` has degree `≤ M−1` with `ν ≥ M` roots, hence is `0`, again `u_1 = u_2`. ∎
+
+**So the failure of diagonal-exactness here is *not* "the step set is a subgroup"** — that cannot happen. `[X]` *on the
+framing:* **the degeneracy is an *inversion symmetry* of the step set** (`λ(Ω)` closed under `z ↦ A/z`), which is a
+codimension-one algebraic condition on the nodes, not a fat family. That is why the exemption set is computable, and it
+is the precise sense in which the coordinator's "chain, not a zoo" is right.
+
+**3. The exemption set, computed `[P]` `⟨any⟩`.** `σ_A` has *all* `ν` incidences iff it preserves `Ω`, i.e. iff it is one
+of the dihedral involutions `y ↦ c/y` (`c ∈ Ω`) or `y ↦ −y`. Solve each:
+ *(i) `σ_A(y) = c/y`.* `λ(y)λ(c/y) = A` for all `y ∈ Ω`; clearing `y`, both sides are quadratics agreeing at `ν ≥ 3`
+ points, hence identical. Matching the `y^2`, `y`, `1` coefficients gives `A = u_1/u_2` and **`c = u_1u_2`**; the map
+ preserves `Ω` iff `c ∈ Ω`.
+ *(ii) `σ_A(y) = −y`.* `λ(y)λ(−y) = (u_1^2−y^2)/(u_2^2−y^2)` is constant iff `u_1^2 = u_2^2`, i.e. **`u_1 = −u_2`**, and
+ then `A = 1`.
+> **`𝔈 = `** **(E1)** `u_1 ∈ Ω` or `u_2 ∈ Ω` (the *collapse*: `λ` has a zero or pole on the polygon — this is exactly
+> (Loc)'s coordinate-flat case); **(E2)** `u_1u_2 ∈ Ω`; **(E3)** `u_1 = −u_2`. Each of (E2), (E3) contributes exactly one
+> `A` with `N(A) = ν`, i.e. an excess `ν^2 − O(1)`, so `R_2 ≈ 3ν^2` and
+> **`R_2/D_2 → 3/2` at (E2) and at (E3).**
+
+*Everything else in `𝔈^c` is (Inv).* **Three conditions on the pair of nodes — a chain-like, explicitly algebraic set.**
+
+**4. The check against O026 §171 `[D]` — the classification predicts the measured table.** §171 measures the relation
+counts for `λ(s) = (y_1−s)/(y_2−s)` on the polygon: *random point exactly trivial* (`𝔈^c` ✓); *the polygon–label point
+`(g, g^2)` collapses, `λ(g^2) = 0`* (**E1** ✓, §171 says so in those words); *the odd polygon point `(g, g^3)` is **mild**,
+`1.49×`* — and `u_1u_2 = g^4 ∈ Ω`, so this is **(E2)**, for which item 3 predicts **`3/2`** ✓; *the antipodal point
+`(g, −g)` is **heavy**, `7.9×`* — this is **(E3)** ✓, and the extra weight beyond `3/2` is the sign in
+`λ(−y) = −1/λ(y)`, which §171's *signed* counts see and the unsigned energy does not (§171 gives the same explanation).
+**So §171's table is not a zoo of accidents: it is (E1), (E2), (E3) and nothing else** — a prediction this lane makes and
+that the existing harness could confirm.
+
+**5. (b) The `k = 2` case closes — over `𝔽_r` outright `[P]`/`[C]`.** By items 1–3, `(DE_2)` on `𝔈^c` is exactly (Inv)
+with both polygons equal to `Ω`, i.e. the special case of G18's setting with `n_2 = ν`. That analysis transfers
+verbatim: each incidence `σ_A(x) = y` is the **line** `xy\,a_0 − (x+y)a_1 + a_2 = 0` of the record plane, the
+three-incidence loci are the `≥3`-fold points of an arrangement of `≤ ν^2` lines (dual to the secants of the Veronese
+conic), and concurrency is the **twelve-term vanishing sum** of `ν`-th roots of unity of G18.5. Hence
+> **over `𝔽_r`: `(DE_2)` holds on `𝔈^c` — settled, by the gate of G19 with the parity split and (C-res) (G22.4), which
+> Lane C verified.** **over `ℚ`: reduced to the finite, conductor-free twelve-term matching of G18.5, not completed.**
+
+**6. (c) What it gives for (Loc) at `c = 1` `[P]` (given item 5) `⟨r⟩`.** With `N(A) ≤ 2`, Markov on the fourth moment
+gives `\#\{χ : |P(χ)| ≥ τ\} ≤ (q−1)\,2ν^2/τ^4`; Halász's Steps 2 and 4 and the tilted decoupling of
+`halasz_w2_proof.md` §6 transfer verbatim to multiplicative characters, giving `ρ_{\rm tilt} = O(1/ν^2)` and
+> **`Z(φ) ≤ ρ_{\rm tilt}\binom νm(ν+1) = O\big(\binom νm/ν\big)`, against the coordinate-flat threshold
+> `\binom{ν−1}{m−1} ≈ \tfrac mν\binom νm`: a factor `Θ(ν)` below.**
+
+**So for a two-point functional with nodes outside `𝔈`, the flat carries a factor `ν` fewer split locators than a
+coordinate flat** — the *group-size* gap predicted in G25.3, and it supersedes G24's narrow `δ_0 = Θ(1/ν)` window
+entirely. Combined with the exemptions: **(E1)** is the coordinate-flat case, where `Z = \binom{ν−2}{m−2} + O(\binom
+νm/ν)` — **so (Loc-1 sharp) `=` G10.3 closes at `d = 2`**, the residue term being exactly the `O(\binom νm/ν)` above.
+
+**7. Honest scope, and next `[D]`.** *Proved:* items 1–4 and 6 (the last given item 5); the no-coset lemma; the exemption
+computation. *Conditional:* item 5 over `ℚ` (the twelve-term matching), unconditional over `𝔽_r`. *Not done:* `k ≥ 3`
+(the `2k`-th energies, where the analogue of `σ_A` is a degree-`k` correspondence, not an involution — the first place
+the geometry genuinely changes) and the **rectangle** `d ≥ 3` (the walk on `d−1` ratio coordinates, where the exemption
+set must be recomputed: I expect `𝔈_d` to be the conditions "some subproduct of the nodes lies on `Ω`", generalising
+(E2)). *Next:* (i) finish the twelve-term matching to get characteristic `0`; (ii) `d = 3` to see whether the exemption
+set stays a chain; (iii) hand item 4 to whoever owns the harness — confirming that §171's table is exactly `𝔈` would
+turn a measurement into a classification.
 
 **The prize is not proved.**

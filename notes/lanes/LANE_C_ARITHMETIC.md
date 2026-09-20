@@ -107,6 +107,17 @@ below are hand evaluations of closed forms and are shown. Tags `[P] [T] [M] [C] 
   (tilting, Lean-checked): cost `(s+1)`, needs `m ≳ 4\ln s`. (c) **Inside sweep #10's wall**, because our atoms
   `u_x + γw_x` are **line-dependent** — the same wall as C18.3 in Fourier language: *no energy bound, just as no
   height*.
+- **(E-inv) refuted; the weighted energy stated correctly (C21, round 3)** `[P]`/`[X]`/`[C]`: **(E-inv) as proposed is
+  false** `[X]` — `T = μ_M ∪ R` with `\lvert R\rvert = (K^{1/3}−1)M` has `E ≥ \lvert T\rvert^3/K` and a *constant
+  fraction* exceptional set; the correct form is the large-piece one (BSG `+` **Green–Ruzsa** `[S]`), whose conclusion
+  the chain collapses (A23: a GAP's span is one `μ_{2^j}`) but whose proof it does not shorten. **Exemption, exactly:**
+  `E(T) ≤ \lvert T\rvert^3` with equality iff `T` is a coset of `μ_{\lvert T\rvert}`; **fold identity `E(T) = M^3E(C)`**
+  so the energy ratio is a quotient invariant; **maximal excess over annealed `= [μ_n:μ_{\lvert T\rvert}]`** — the
+  number a corrected diagonal-exactness must subtract. **(c) The census's atoms are `V_x = c_x v(x)` on the moment
+  curve — a *weighted* energy `R^{(c)}_w`. The weights absorb for free by Vandermonde on `k ≤ w` distinct nodes, and
+  never beyond**: at `k = w+1` a line with `c = \ker(\text{Vandermonde})` manufactures the relation. **So the missing
+  input is a node-count (degree) hypothesis, not a weight or height one — and the lane already owns three (spread,
+  `μ+k ≤ p`, E_k).**
 
 ---
 
@@ -1571,5 +1582,99 @@ the right instrument for the *aggregate* half of (GR_r) that C17.2 isolated. It 
 general line, for the identical reason the mass gate does not. **The instrument to build is the one that gives
 line-dependent atoms an energy bound — that, and not a better gate or a better moment, is the single missing input on
 this side.**
+
+**The prize is not proved.**
+
+---
+
+## C21. (E-inv) as stated is **false**; the exact exemption is `E(T) ≤ \lvert T\rvert^3` with the fold identity `E(T) = M^3E(C)` and maximal excess `[μ_n:μ_{\lvert T\rvert}]`; and the census's real object is a **weighted** energy whose weights absorb by Vandermonde on `k ≤ w` nodes and **never beyond** — so the missing input is a **node-count** hypothesis, not a weight hypothesis `[P]` / `[X]` / `[C]` / `[S]`
+
+*Symbolic; nothing computed or enumerated. `T ⊂ μ_n ≅ ℤ/n`, `n = 2^m`; `E(T) := \#\{(a,b,c,d) ∈ T^4 : ab = cd\}` (the
+multiplicative energy, `=` the additive energy of `T` written additively). Parametric; no prize constants. Lane G owns
+the Möbius half — not touched here.*
+
+### C21.1 (b) The exemption, exactly `[P]` `⟨any⟩`
+Three statements, all elementary, all field-free (they are statements about the *group*, not about `F`).
+1. **The maximum and its equality case.** `E(T) = Σ_sr(s)^2` with `r(s) = \#\{(a,b) ∈ T^2 : ab = s\}`, `Σ_sr(s) =
+   \lvert T\rvert^2` and `r(s) ≤ \lvert T\rvert`. So
+   > **`E(T) ≤ \lvert T\rvert^3`, with equality iff `r(s) ∈ \{0, \lvert T\rvert\}` for every `s`, i.e. iff
+   > `\lvert T\cdot T\rvert = \lvert T\rvert`, i.e. iff `T` is a coset of `μ_{\lvert T\rvert}`** (so `\lvert T\rvert`
+   > is a power of two). *This is the whole of "maximal on subgroups", and it is an equality case, not a regime.*
+2. **The fold identity — the exemption is a quotient invariant `[P]` (new here).** Let `T` be a union of `k` cosets of
+   `H = μ_M`, with quotient set `C ⊂ μ_n/H`, `\lvert C\rvert = k`. A relation `ab = cd` needs `\barā\barb =
+   \barc\bard` in the quotient, and then the `H`-parts satisfy `h_1h_2 = h_3h_4·(\text{fixed})`, which has `M^3`
+   solutions. Hence
+   > **`E(T) = M^3\,E(C)`, so `\dfrac{E(T)}{\lvert T\rvert^3} = \dfrac{E(C)}{k^3}`** — *the energy ratio is invariant
+   > under the fold.*
+   **Consequence:** a union of cosets is **not** automatically near-maximal — only if its *quotient* is. So the
+   exemption list is not "unions of cosets" but "cosets", applied recursively down the chain. *(A union of `k` cosets
+   in general position in the quotient has `E(T) ≈ \lvert T\rvert^4/n` — exactly the annealed value.)*
+3. **The number a corrected diagonal-exactness must subtract `[P]`.** Against the annealed value `\lvert T\rvert^4/n`,
+   > **`\dfrac{E(T)}{\lvert T\rvert^4/n} ≤ \dfrac{n}{\lvert T\rvert} = [\,μ_n : μ_{\lvert T\rvert}\,]`,**
+   attained exactly on cosets. **So Halász's step 3 at the plain multiplicative level loses at most the index of the
+   subgroup of order `\lvert T\rvert`, and that is the exact correction term.** *(Contrast the moment-curve case, where
+   diagonal-exactness makes the loss `O(1)`; here the loss is the index, which is `n/\lvert T\rvert` — large.)*
+
+### C21.2 (a) (E-inv) as stated is **false** `[X]`, and the correct form is in the literature `[S]`
+**Counterexample.** Take `T = μ_M ∪ R` with `R ⊂ μ_n` arbitrary, `\lvert R\rvert = ρM`. Then `E(T) ≥ E(μ_M) = M^3` and
+`\lvert T\rvert^3 = (1+ρ)^3M^3`, so
+> **`E(T) ≥ \lvert T\rvert^3/K` with `K = (1+ρ)^3`, while the exceptional set has size `ρM = \lvert T\rvert(1 −
+> K^{-1/3})` — a *constant fraction of `T`*, not `f(K)` points.**
+(`ρ = 1`: `K = 8`, exceptional set `= \lvert T\rvert/2`.) **So no bound `f(K)` on the exceptional set can exist**: the
+energy of a coset is large enough to carry an arbitrary equal-sized companion. `[X]` on (E-inv) as written.
+
+**The correct form, and its status `[S]`.** What is true is the *large-piece* form: large energy `⟹` **a large subset**
+of `T` is contained in a coset progression. That is **Balog–Szemerédi–Gowers `+` Freiman**, and for an arbitrary
+abelian group it is **Green–Ruzsa**, *Freiman's theorem in an arbitrary abelian group*, J. London Math. Soc. **75**
+(2007) (arXiv math/0505198) — the conclusion being a **coset progression** `H + P`, `H` a subgroup, `P` a proper GAP.
+`[S]`, cited not verified.
+> **What the chain buys, and what it does not `[D]`.** In `ℤ/2^m` the subgroups form a chain, and by A23 a proper
+> symmetric GAP's span is canonically one member of that chain. So the Green–Ruzsa conclusion **collapses**: instead of
+> "a coset progression of dimension `d(K)`" one gets **"a coset of some `μ_{2^j}`, plus a GAP whose span is another
+> `μ_{2^{j'}}`"** — one chain, no lattice of incomparable subgroups, no zoo of approximate subgroups. *That is a real
+> simplification of the statement.* **But it does not shorten the proof:** BSG and the density increment are what
+> produce the large piece, and the chain does not replace them. The `2`-adic valuation gives the *spectral* step for
+> free — `E(T) ≥ \lvert T\rvert^3/K` forces a non-trivial frequency with
+> `\lvert\widehat{1_T}(ξ)\rvert^2 ≥ \lvert T\rvert^2/K − \lvert T\rvert^3/n`, and `v_2(ξ)` names the level of the chain
+> — but a single large coefficient is a density increment, not containment.
+> **Verdict `[D]`: in the literature, with the chain collapsing the conclusion but not the argument; and the
+> exceptional-set form the task proposed must be dropped in favour of the large-piece form.**
+
+### C21.3 (c) The census's real object is a **weighted** energy — and the weights absorb exactly on `k ≤ w` `[P]`
+**The correct atoms.** C20.4 read the census at rung one, where the atoms `c_x := u_x + γw_x` are scalars and nothing
+is structured. At rung `a` that is wrong: the certificate conditions are `Σ_{x∈T}c_x\,x^j = 0` for `0 ≤ j < a`, so the
+atoms are
+> **`V_x = c_x·v(x)`, `v(x) = (1, x, …, x^{a−1})` the moment curve on `μ_n` — structure in the *nodes*, freedom in the
+> *weights*.** *This is exactly the orchestrator's "energy bound for the roots with arbitrary coefficients".*
+
+The object Halász needs is therefore the **weighted energy**
+> **`R^{(c)}_w := \#\{(x_1,…,x_{2w}) ∈ μ_n^{2w} : Σ_{i≤w}c_{x_i}x_i^{\,j} = Σ_{i>w}c_{x_i}x_i^{\,j},\ 0 ≤ j < w\}`.**
+
+**Absorption theorem `[P]` `⟨any⟩`.** Group a tuple by its distinct nodes `y_1,…,y_k` (`k ≤ 2w`), with multiplicities
+`m^±_j` on the two sides. The relation says the signed measure `λ_j := c_{y_j}(m^+_j − m^-_j)` has its first `w`
+moments zero. The `k × w` Vandermonde matrix `(y_j^{\,i})` has full column rank when `k ≤ w`, so:
+> **If `k ≤ w` distinct nodes occur, then `λ ≡ 0`; since `c_{y} ≠ 0` this forces `m^+ = m^-`, i.e. the tuple is
+> diagonal. The weights never enter — they are absorbed by Vandermonde, for free, at no cost.**
+
+**And never beyond `[P]` `[X]`.** For `k = w+1` the Vandermonde kernel is one-dimensional and non-zero: choose any
+`w+1` distinct nodes `y_j` and let `λ` span `\ker(y_j^{\,i})_{i<w}`. **A line with weights `c_{y_j} := λ_j` realises the
+relation.** So there is **no unconditional weighted diagonal-exactness**, and *a hostile line can manufacture the
+energy excess by design*. **This is the mechanism behind C20.4's negative, now explicit: the failure is not that the
+weights are large, it is that they are free on `w+1` nodes.**
+
+### C21.4 The precise form of the missing input — and it is a *degree* hypothesis `[C]`
+The absorption theorem says the weights are irrelevant and only the **node count** matters. So:
+> **(WE) `[C]` `⟨any⟩`** — *for the certificates the census actually ranges over, the number of distinct nodes carrying
+> a non-trivial weighted relation is at most `w`; equivalently `R^{(c)}_w` is diagonal-exact on that family.*
+
+**This is a hypothesis about spread, not about weights or heights** — and the corpus already proves statements of
+exactly that shape, field-free: the **spread inequality** (§205.3: any `k` cliques carry `≤ (k−1)M` points of a rank-`k`
+base, `p ≥ ke/(k−1)`), **`μ + k ≤ p`** (§212.4), and Theorem E_k. **So the instrument to build is not an energy bound
+at all; it is a node-count bound, and the lane already owns three of them.**
+> `[D]` **This closes the loop with C12.3 from the other side.** My audit's verdict was *the wall is degree, not size*.
+> The Fourier side now says the same thing about the *other* machine: Halász's weighted input fails for a degree
+> reason (too many free nodes), not a size reason (large weights). **Gate and Halász fail on the same object for the
+> same reason, and both are repaired by the same kind of hypothesis — a bound on how many distinct polygon points a
+> relation may use.** That is the single missing input, stated correctly at last.
 
 **The prize is not proved.**

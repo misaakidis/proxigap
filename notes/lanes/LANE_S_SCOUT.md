@@ -997,6 +997,89 @@ lane files → main notes (O026, NS1001, NS1002, NS1003, ORTH) → `lit_sweep*` 
 
 ---
 
+## S16. Fold test on §249, §250, §251
+
+### S16.1 Q3 first — the §171 test. **PASSED, WITH ONE OVERSTATEMENT TO FIX.**
+§171's table has **four rows and no fifth**:
+| point | `R_2^±/\text{triv}` | §251's class |
+|---|---|---|
+| random | `0.996` | trivial (`𝔈^c`) — not an exemption |
+| **odd polygon `(g, g^3)`** | **`1.488`** | **(E2)** ✓ |
+| antipodal `(g, −g)` | `7.875` | (E3) |
+| polygon `+` label `(g, g^2)` | `2.965`, *"degenerate (`λ(g^2) = 0`)"* | (E1) ✓ |
+> **No unexplained entry. The classification survives its cheapest test**, and the `1.488` is exactly where the
+> draft puts it — the `R_2^±` column of `(g, g^3)`, against the predicted `3/2`. ✓
+
+**`[X]` But "predicts the table entry by entry" overstates, in two ways.**
+1. **(E3) measures `7.875`, not `3/2`.** §251 predicts `R_2/D_2 → 3/2` for *both* (E2) and (E3), and then explains
+   the excess qualitatively by the sign in `λ(−y) = −1/λ(y)`. §171's own text agrees on the *mechanism* (*"the
+   signed relation set is the full orbit of the balanced one"*) — but a factor of `5.25` between prediction and
+   measurement is an **explanation, not a prediction**. Say "predicts (E1) and (E2); accounts for (E3)".
+2. **Only the `R_2^±` column is in scope.** §171 also measures `R_3^±` and `R_4^±` (`2.442`, `4.175` at `(g,g^3)`),
+   and §251 item 8 concedes `k ≥ 3` is *"not done"*. So the claim covers one of three measured columns.
+**Net: the falsifiable prediction is real and it holds — for (E1), (E2), and the `k = 2` column.**
+
+### S16.2 Q1 — §249's composition. **NOT FOUND. But two *sharper* routes are banked, and item 6 understates itself.**
+No prior statement of the form "half-turn symmetry of the subset-sum distribution on a window forces periodicity"
+in O026/NS1001/NS1002/NS1003/ORTH or in the `PRIZE_PROOF_ROUND*` / `SESSION_SYNTHESIS_*` / `SYSTEMATIZATION_*`
+class. **The composition is new.** Two corrections follow, and the first is the most valuable finding of the round:
+
+> **`[X]` §249 item 6 gives away a factor of two that NS1003 §65 does not charge.** §65(ii) reads:
+> *"If `\hat f` vanishes on `a` consecutive nonzero frequencies, **anywhere**, then `f` is periodic with period
+> `n/2^{⌊\log_2a⌋}`, **and with period `n/2^{⌊\log_2a⌋+1}` when the window contains a multiple of `2^{⌊\log_2a⌋}`
+> of exact valuation (as the top window `[1,a]` does)**."*
+> **The anchored window is exactly the case §65 singles out for its sharp clause.** So item 6's conclusion should be
+> `M = 2^{⌊\log_2e⌋+1}`, not `2^{⌊\log_2e⌋}` — and since `2^{⌊\log_2e⌋+1} > e`, that is **`M ≥ e+1`: the target
+> exactly, with no factor-2 loss.** Item 6's remark *"the factor `2` is §65's own floor, not a loss of the
+> argument"* is **wrong** — §65 removes that floor precisely on the anchored window.
+
+> **Second, `§65` is not the only route, and the other one is anchored too.** **ORTH §168 Cor (the ruler)** —
+> *"`T` is a union of cosets of `μ_{2^s}` `⟺ p_{2^i}(T) = 0` for `i = 0,…,s−1`"* — needs only the **dyadic** power
+> sums `p_1, p_2, p_4, …`, all of which lie inside `[1,e]` whenever `2^{s−1} ≤ e`. **That yields the same
+> `M = 2^{⌊\log_2e⌋+1}` from the same window, by a different and more elementary argument.** Two independent
+> banked routes to the sharp conclusion; item 6 uses the blunt clause of one and cites neither alternative.
+
+**Also correct, and worth keeping:** §65(ii)'s *"anywhere"* confirms that **the anchor is not needed by §65** — it is
+needed by the **Newton transport** (item 5). §249's diagnosis of where the anchor bites is right; only its
+accounting of the cost is not.
+
+### S16.3 Q2 — §250 item 2. **THE VERDICT IS BANKED AS A NAMED TERM; THE MECHANISM IS NEW.**
+*"MacWilliams-blindness"* is an **established corpus term**, not a new finding: `notes/audit_refs_listdecoding.md`
+§1.3 is headed *"Consistency with **MacWilliams-blindness** — CHECKED, and they are NOT in tension"*, and its
+verdict row reads *"**BGM is NOT in tension with MacWilliams-blindness; it supports it**"*, with :70 discussing what
+*"the MacWilliams argument needs"*. So §250 should say *"the corpus's MacWilliams-blindness, explained"*, not assert
+it as new.
+**What is new and is the section's real contribution:** the **grading `\hat N_j(u) = e_j(T^u)` by `v_2(u)`**, and
+the consequent *mechanism* — one shell versus all shells. I find no prior statement of that grading. Note also
+`audit_refs_listdecoding.md` :98's own complaint — *"against MacWilliams-blindness, **which I did not find recorded
+anywhere**"* — i.e. the term was in use with **no recorded derivation**. **§250 item 2 supplies exactly the missing
+derivation, and should be framed as closing that gap.**
+**The ratio `A_{2d}/P_d ≍ p^{2d−w}/2^{2d}`: not found by name** anywhere in `notes/`. If it is a lane measurement,
+cite the lane; if it is in the round-note layer, it is unswept (S15.7).
+
+### S16.4 Q4 — the fold identity `E(T) = M^3E(C)`. **NOT FOUND.**
+Swept the energy material: NS1003 §40(a) (*"the fourth moment **is** the additive energy"*), §49(d) (the wave energy
+`W(T) = 2^k + Σ_{l≥2}2^{k−2l}(D_l−D'_l)`), O026 §127(c). **The additive energy of `T` is a banked object; the
+coset-union fold identity `E(T) = M^3E(C)` is not**, and neither is its corollary that the energy ratio is a
+quotient invariant. Claim it. *(Per **S9.1**: it is an exact identity with no conductor — record it as such, and it
+belongs on §250 item 8's own list of exact identities, where the draft already puts it.)*
+
+### S16.5 Q5 — the no-coset lemma. **NOT FOUND.**
+Swept NS1001 §8 (the Möbius involution with its `⌊N'/2⌋` pair count), O026 §170, G18, and the pencil sections.
+No statement that `λ(Ω)` avoids every `μ_M`-coset for `M ≤ ν`. **New**, though elementary enough that it is
+low-value to contest; its worth is item 2's *reading* — that the degeneracy is an **involution, not a subgroup** —
+which corrects §248 item 5's chain guess and is the part to foreground.
+
+### S16.6 Second pass, and a standing item
+**Archimedean (the pass that mattered):** carried out in S16.2 — §65's hypotheses travel, its `a` consecutive
+vanishing frequencies need **not** be anchored, and its floor is **sharper** than `2^{⌊\log_2e⌋}` on precisely the
+anchored window. **Through the fold:** §250 item 2's grading *is* the fold pass, internally — `u = 2u'` is
+`e_j((T^2)^{u'})`, so the statement is self-dual under the fold and survives by construction.
+**`(★′)`:** still running; **the cross-check remains owed and unperformed by this lane.** Nothing in §249–§251
+depends on it, so it is not blocking this round — recording it so it is not lost.
+
+---
+
 ## S3. Standing notes
 
 - **Do not cite** `K.coding.margin_17_5_bits` (REFUTED) or `K.lattice.tiv_is_an_ntru_object` (SUPERSEDED →

@@ -998,3 +998,186 @@ and add the §162(d)/§163 forward-framing credit (finding 3). R10's four deltas
 item 5's two mismatches are sound.
 
 **The prize is not proved.**
+
+---
+
+## R12. §249, §250, §251 — one round, read together
+
+### §249
+
+**1. `NOTE` — the transport lemma is correct, and the direction is the field-free one.** Newton in the
+form `p_k = Σ_{i=1}^{k−1}(−1)^{i−1}e_ip_{k−i} + (−1)^{k−1}k\,e_k` is the standard identity ✓. Induction
+on `k ≤ e`: every `p_{k−i}` has `1 ≤ k−i ≤ k−1` and vanishes by hypothesis, every `e_i` has `i ≤ k ≤ e`
+and vanishes, and the last term carries `e_k = 0` ✓. `p_1 = e_1 = 0` starts it ✓. **`p_k` is expressed,
+never solved for — no division, `⟨any⟩` is right.** *`FIX`:* say in the lemma that the **converse**
+(`p_1 = ⋯ = p_e = 0 ⟹ e_1 = ⋯ = e_e = 0`) needs `\mathrm{char} ∤ k!` because it divides by `k`, and that
+nothing downstream uses it — item 6 runs forward only (`p_j = 0` ⟹ §65's shell closure ⟹ period).
+Without that sentence a reader will take the equivalence and carry `⟨any⟩` into a place it does not go.
+
+**2. `BLOCKING` (small) — item 3's `M_k` is used and never defined; the bound needs a range.** From the
+two instances I can reconstruct it: `T = μ_M` has `k = M`, `e = M−1`, so `M_k − k − 1 = M−1` forces
+`M_k = 2M`; and `T = μ_M∖\{x\}` has `k = 2^a−1` and `M_k − k − 1 = 0` forces `M_k = 2^a`. **So
+`M_k = 2^{⌈\log_2(k+1)⌉}`, the least power of two exceeding `k`** — write it. And the bound is false
+without a range: `e_j(T) = 0` holds trivially for every `j > k`, so a "run of consecutive `j` with
+`e_j = 0`" is unbounded above `k`. **State the run as `1 ≤ j ≤ k`** (which is where §249's anchored
+windows live anyway). With that restriction A4.3 reads correctly: the submasks of `k = 2^a` inside
+`[0, 2^a]` are `\{0, 2^a\}`, so the longest run is `2^a−1 = M_k−k−1` ✓ sharp, and for `k = 2^a−1` every
+`j ∈ [0,k]` is a submask so the longest run is `0` ✓.
+
+**3. `NOTE` — the `μ_M∖\{x\}` consequence is right and is even cheaper than advertised.** `k = 2^a−1`
+has all bits set, so `\binom kj` is odd for **every** `j ≤ k` by Lucas, and §28(b) gives `e_j ≠ 0` for
+every `j`: **no vanishing record at all**, hence no gap at `q_{\rm ext} = 0` ✓. That needs Lucas and
+§28(b) only — the run bound is not required for it. Say so; it makes the point that §247's second
+equality case is a statement about the *filter* land without leaning on the undefined `M_k`.
+*(And §28(b) carries `n = 2^m`, per R11 finding 2 — item 3 is `⟨0⟩`, so the tag is right, but the
+conductor hypothesis should ride with the citation.)*
+
+### §250
+
+**4. `NOTE` — `w` is **not** a third meaning; the preamble pins it.** *"Parametric: rung `a`, moment
+order `w = a` (`= c`, §248 item 2)"* ✓ — the orchestrator's worry is answered in the draft itself.
+*`FIX`, still:* the equality with §248's `c` is **numerical, not conceptual**. §248's `c` is the
+codimension of a flat in `F[Y]_{≤m}` cut by conditions on the **locator's coefficients** (`e_1,…,e_c`);
+§250's `a` is the number of certificate conditions on the **weights** (`Σ_xc_xx^j = 0`). Same count,
+dual objects. One clause ("numerically equal; the objects are dual") prevents the next section from
+transporting a theorem across the identification.
+
+**5. `NOTE` — the absorption half is correct.** Grouping by distinct nodes gives
+`Σ_jλ_jy_j^t = 0` for `t` in a range of length `w`, with `λ_j = c_{y_j}(m^+_j − m^-_j)`; the `w×k`
+matrix `[y_j^t]` is `\mathrm{diag}(y_j)^{t_0}` times a Vandermonde, and the `y_j` are distinct non-zero
+elements of `μ_ν`, so it has full column rank for `k ≤ w` ✓, hence `λ ≡ 0` ✓. *`FIX`:* the last step
+("the tuple is diagonal") needs `c_{y_j} ≠ 0` — state it, since that is exactly the hypothesis "the
+weights never enter" is trading on.
+
+**6. `BLOCKING` (small) — the `k = w+1` construction as written cannot be built.** *"a line with
+`c_{y_j} := λ_j` manufactures the relation by design."* An energy relation has `w` atoms on each side, so
+the multiplicity differences satisfy **`Σ_jε_j = 0`** with `ε_j = m^+_j − m^-_j`; `c_{y_j} := λ_j` is the
+case `ε ≡ 1`, which violates it. The correct construction is `c_{y_j} := λ_j/ε_j` for **any** admissible
+`ε` with all `ε_j ≠ 0` and `Σ_jε_j = 0` — e.g. `ε = (1,…,1,−w)` with `m^+ = (1,…,1,0)`,
+`m^- = (0,…,0,w)`, totals `w` and `w` ✓ — which works because the Vandermonde kernel vector has **all
+coordinates non-zero**. Say that last fact too; it is what makes the division legitimate. The claim
+survives intact, but the one-line construction is the load-bearing half of the `[X]`.
+
+### §251
+
+**7. `NOTE` — item 1's identification is correct, and it is the best step of the round.**
+`Σ_AN(A) = ν²` ✓ (every ordered pair lands in exactly one `A`); `R_2 = Σ_AN(A)²` ✓ (group the quadruples
+by the common product); the diagonal count is `2(ν²−ν) + ν = 2ν²−ν` ✓. The equivalence holds:
+`Σ_AN² = 2ν² − \#\{A : N(A)=1\} + Σ_{N≥3}N(N−2)`, and `\#\{A : N=1\} ≤ ν` always (such an `A` has only
+`(y,y)`), so `R_2 ≥ 2ν²−ν` with equality iff `N(A) ≤ 2` for all `A` ✓. And `σ_A = λ^{-1}∘(A/·)∘λ` **is**
+an involution — `σ_A(σ_A(y)) = λ^{-1}(A/(A/λ(y))) = y` ✓ — and is Möbius as a composite of three Möbius
+maps ✓, with `N(A) = \#\{y ∈ Ω : σ_A(y) ∈ Ω\}` ✓. *So the load-bearing step of §251 holds.*
+`FIX` — **the exemption identity is wrong for even `N ≥ 4`.** *"`R_2 = 2ν²−ν +
+Σ_{N(A)≥3}(N(A)²−2N(A)+1)`"*: at `N = 4` the true excess is `N²−2N = 8`, not `9`. The exact form is
+`R_2 = 2ν²−ν + Σ_{N≥3}N(N−2) + \big(ν − \#\{A : N(A)=1\}\big)`; the printed one coincides with it only
+when every `A` with `N ≥ 3` is a square value with a single square root. Print the exact identity or
+state the genericity hypothesis.
+
+**8. `BLOCKING` — item 6 states an unconditional closure in its title and its display.** The tag
+*"`[P]` (given item 5) `⟨r⟩`"* is right, item 5 says *"Over `𝔽_r` this is settled … Over `ℚ` it is
+**reduced**, not proved"* ✓, and item 8's "Scope, honestly" lists item 5 as conditional in
+characteristic `0` ✓. **But the item's title — "The consequence: (Loc-1 sharp) closes at `d = 2`" — and
+its bolded conclusion — "(Loc-1 sharp) `=` G10.3 closes at `d = 2`" — carry neither the field nor the
+conditional.** Those two strings are what a reader of the section list and the handoff will quote. Write
+*"(Loc-1 sharp) `=` G10.3 closes at `d = 2` **over `𝔽_r`, given item 5**"* in both places. This is the
+one place in the round where a result reads stronger than it is.
+`FIX` — item 6's chain loses a factor and gains a hypothesis, both unstated: `ρ_{\rm tilt} = O(1/ν²)`
+would give `Z = O(\binom νm/ν²)`, and the draft concludes `O(\binom νm/ν)` — say where the factor `ν`
+goes (the constant-weight decoupling). And "a factor `Θ(ν)` below `\binom{ν−1}{m−1}`" is the ratio
+`ν/m`, which is `Θ(ν)` only at `m ≈ ν/2` — the same rate hypothesis R10 made §248 state. *(It does
+reconcile with R10's general formula `ν/m^c` at `c = 1` ✓.)*
+
+**9. `NOTE` — items 7 (both sections) do not overstate.** §250 item 7 retracts the orchestrator's own
+sentence and says so; §251 item 7 explicitly denies that the bottleneck got easier; §251 item 8 is a
+clean scope paragraph naming `k ≥ 3` and `d ≥ 3` as untouched. *`FIX` (one clause):* neither says that
+**`a^*` has not moved** and neither claims it has — but the handoff will be read against the census, so
+add "nothing in this round changes the census, the budget or `a^*`" to §251 item 8.
+
+### The cross-cutting question: is the "exact identities" pattern fair?
+
+**Half fair, and the half that is fair is the half worth steering by.**
+*Fair:* the mass gate and the Halász sum have not closed anything by themselves, and there are now two
+independent diagnoses of why — C12's *"the wall is degree, not size"* and §250 item 6's *"the missing
+input is a node count"*. That is a real, twice-confirmed pattern about **those two tools**, and it does
+steer: prefer hypotheses that count nodes or bound degrees.
+*Not fair, as stated:* "the programme advances on exact identities" survives only by not counting the
+bounds that have carried the geometry lane. **G2.1 and G2.2 are inequalities**, and §246 item 3, §226
+item 3 and §251 item 6 all run on G2.2; O026 §169's `2/(n'−m+1)` is a bound and is the entire proved part
+of §229.3's `0.45` bits; §214's Hölder cut is a bound and is what made (★′) computable. And the list is
+selected after the fact: the identities that led nowhere are missing from it — §220's arc law (which
+§220.3 itself says "cannot decide (Rank₂)") and §224's reflection (which R8 showed is a formal
+consequence of flatness and the mirror, carrying no information anywhere). That is survivorship.
+**Recommendation:** keep the narrow claim — *the gate and Halász have not closed anything by themselves,
+and we now know why in both cases* — and delete the general one. The general one would steer the next
+round away from G2.2, which is the programme's most productive tool.
+
+### Verdicts
+
+`VERDICT (§249): commit with the fixes` — define `M_k = 2^{⌈\log_2(k+1)⌉}` and restrict the run to
+`1 ≤ j ≤ k` (finding 2); add the converse clause to the transport lemma (finding 1); optionally note
+that the `μ_M∖\{x\}` case needs only Lucas `+` §28(b) (finding 3). The transport lemma itself is correct
+and field-free.
+
+`VERDICT (§250): commit with the fixes` — repair the `k = w+1` construction to `c_{y_j} := λ_j/ε_j` with
+`Σε_j = 0` and note that the kernel vector has no zero coordinate (finding 6); add `c_{y_j} ≠ 0` to the
+absorption half (finding 5); add the clause distinguishing `w = a` from §248's `c` as objects (finding
+4). The absorption theorem and the retraction of §248 item 7 both stand.
+
+`VERDICT (§251): commit with the fixes` — put "over `𝔽_r`, given item 5" in item 6's **title and bolded
+conclusion** (finding 8, the one that must change); print the exact exemption identity or its hypothesis
+(finding 7); name the lost factor `ν` and the `m ≈ ν/2` hypothesis. Item 1 — `Σ_AN = ν²`,
+`R_2 = ΣN²`, the involution, and the equivalence with (Inv) — is correct as claimed.
+
+**The prize is not proved.**
+
+**Addendum to R12 (S16 landed; all three drafts edited in place — five changes).**
+
+**A. `NOTE` — change 1 is correct, and I verified it independently.** NS1003 §65(ii) carries the clause
+verbatim: *"…then `f` is periodic with period `n/2^{⌊\log_2a⌋}`, and with period `n/2^{⌊\log_2a⌋+1}`
+**when the window contains a multiple of `2^{⌊\log_2a⌋}` of exact valuation (as the top window `[1,a]`
+does)**"* — and §65's Fence says "(i), (ii) are proved (five lines; the harness is validation)", with
+`ns1003ai_gap_theorem.py` checking **both clauses** exhaustively at `n = 16`. The mathematics checks: for
+`[1,e]` with `s_0 = ⌊\log_2e⌋`, the multiples of `2^{s_0}` in the window are `2^{s_0}` alone (`2^{s_0+1}
+> e`), of exact valuation `s_0` ✓, so the sharp clause applies and gives `μ_M`-invariance with
+`M = 2^{⌊\log_2e⌋+1} > e`, i.e. `M ≥ e+1` ✓. **Sharp on the extremal example:** `T = μ_M` has
+`e = M−1 = 2^a−1`, `⌊\log_2(M−1)⌋ = a−1`, so the theorem returns `2^a = M` **exactly**, where the lossy
+clause returns `M/2`. The `[X]` on "the factor 2 is §65's own floor" is correctly placed.
+
+**B. `BLOCKING` (small) — change 2 is half wrong, and it is change 1 that makes it so.** The new sentence
+says *the anchor is needed by Newton transport, not by §65 — §65 accepts a gap anywhere*. The first half
+is right (§65(ii) says "anywhere", and the transport lemma is triangular from the bottom). **But the
+*sharp* clause is not position-free, and item 6 now depends on it.** Take the window
+`[2^{s_0}+1,\ 2^{s_0}+e]`: its only multiple of `2^{s_0}` is `2^{s_0+1}`, whose valuation is `s_0+1`, not
+`s_0` — so that window gets the lossy conclusion `M = 2^{s_0}` and misses the target by half.
+**So the anchor is needed twice over**: by Newton transport for the `e \to p` step, and by §65(ii)'s
+sharp clause for the factor of two. Rewrite as: *"the anchor is needed twice — by Newton transport, and
+again by §65(ii)'s exact-valuation clause; §65's basic conclusion, and only that, is position-free."*
+That is a stronger statement than the one the draft now makes, and it is the true one.
+
+**C. `FIX` — change 3's independence claim needs its input named.** ORTH §168 does carry
+"**Corollary (the ruler) `[P]`**" ✓. But the statement visible there is about **records** in *"a window
+of `a−1` records just below `M`"* — neither anchored at `1` nor, on its face, about power sums, whereas
+the draft describes the second route as needing *"only the dyadic power sums `p_1, p_2, p_4, …`, all
+inside `[1,e]`"*. Those are different objects, and item 5's entire point is that converting between them
+is where the anchor is spent. So: if §168's corollary takes **records**, it is not independent of the
+transport lemma in the way claimed; if it takes **power sums**, it sits downstream of transport and is
+not "more elementary". Name the input and the window position, and show it reaches the same
+`M = 2^{⌊\log_2e⌋+1}`; until then "two independent routes" is not established.
+
+**D. `NOTE` — change 4 is the right correction and it raises the stakes on R12 finding 8.** Downgrading
+§251 item 4 to *"predicts (E1) and (E2), accounts for (E3), `k = 2` column only"* removes the
+overstatement R12 finding 9 was watching for ✓, and admitting that (E3) measures `7.875` against a
+predicted `3/2` is the honest reading. **But it thins the section's empirical support**, which makes
+R12's finding 8 more urgent, not less: with the measured column no longer "predicted entry by entry",
+the `⟨r⟩`-only conditional is the *only* thing keeping item 6's claim inside its scope. The title and the
+bolded conclusion must carry "over `𝔽_r`, given item 5".
+
+**E. `NOTE` — change 5 confirmed, with one precision.** `audit_refs_listdecoding.md` §1.3 is titled
+*"Consistency with MacWilliams-blindness — CHECKED, and they are NOT in tension"*, and the term is used
+as established at `:15`, `:54`, `:70` and `:195` ✓ — so "an existing verdict whose derivation was
+missing" is the right reframing. *Precision:* `:98` reads *"Genuine delta: only §1.3 — the explicit
+consistency check against MacWilliams-blindness, which I did not find recorded anywhere"* — what is
+recorded as unfound is **the consistency check**, not the notion. Do not cite `:98` as evidence that
+MacWilliams-blindness itself was undocumented.
+
+**All three R12 verdicts stand**, with §249's now carrying finding B as well. **The prize is not proved.**

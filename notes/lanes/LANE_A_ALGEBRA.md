@@ -1574,4 +1574,71 @@ tool on the symmetry side. **Not proved here.**
 
 **The prize is not proved.**
 
+## A24. From §28(a) to structure: the window at `j = 1` is proved, the shifted window is the whole difficulty — and the filter is what shifts it
+
+*Round 14. Header contract: `[P]` `⟨any⟩`/`⟨0⟩` as marked — fold: → NS1002 §28(a) (the balance), §27(b)(c) (the
+descent and the law), **NS1003 §65** (shell closure: the upgrade machine), O026 §99; place: → A4.3's Lucas run lemma is
+the same statement at `π`, already in this lane. **The hypothesis `n = 2^m ≥ 4` is carried on every statement below**
+(§28(a)'s proof needs `\{ζ^v\}_{v<n/2}` to be a `ℤ`-basis, i.e. `Φ_n = X^{n/2}+1`); it has been dropped three times in
+transit and is not dropped here.*
+
+**A24.1 (a) The `e`-consecutive equivalence, and the identification `[P]` `⟨0⟩`.** By §28(a), for `n = 2^m ≥ 4`,
+> **`N_j(v) = N_j(v+n/2)` for all `v` and all `j ∈ [j_0, j_0+e)` `⟺` `e_j(T) = 0` for `j ∈ [j_0, j_0+e)` `⟺` `E_T(z)` has a
+> gap of length `e` on the window `[j_0, j_0+e)`.**
+**The identification the coordinator asked for holds**: this is §247's *gap in a product with `q_{\rm ext} = 0`*, so with
+`e = L − q_{\rm ext} = L` the law reads `e + \mathrm{def}_M(T) + q_{\rm int} = M−1` — **§27(c) verbatim**, and **§28(a) is
+its first line (`e = 1`).** *So the target is (Deconv″) with the filter removed.*
+
+ **The boundary of the equivalence, and it is sharp `[P]`.** §28(a) uses that the `N_j(v)` are **non-negative integer
+ counts**. For `q_{\rm ext} > 0` the coefficients of `A·E_T` are `Σ_iA_ie_{j−i}(T)` — *signed* combinations — and the
+ `⟺` fails in the `⟸` direction. **So §28(a) is available exactly at `q_{\rm ext} = 0`.** This is A23.1's two-`q`
+ distinction reappearing, now as an obstruction to the counting model rather than to the bookkeeping.
+
+ **First consequence, free and sharp `[P]` `⟨0⟩` — the run bound.** §28(b) says `e_j(T) = 0 ⟹ \binom kj` even
+ (`k = \lvert T\rvert`), i.e. `j` is not a Lucas submask of `k`. By this lane's A4.3 (M4 at scale `M`): *for any power of
+ two `M > k`, every `M−k` consecutive integers contain a submask of `k`.* Hence
+> **Run bound.** *For every multiset `T` on `μ_{2^m}` with `\lvert T\rvert = k`, and every power of two `M > k`, the
+> half-turn symmetry of `N_j` holds for at most `M − k − 1` consecutive `j`; in particular `e ≤ M_k − k − 1` with `M_k`
+> the least power of two exceeding `k`.*
+ *Sharp:* `T = μ_M` (`k = M`, `M_k = 2M`) gives `e ≤ M−1`, attained (§28(b)(ii)). *Consistent with §247:*
+ `T = μ_M∖\{x\}` has `k = M−1 = 2^a−1`, all binomials odd, so `e ≤ 0` — **no gap at `q_{\rm ext} = 0`**, and the
+ `L = M−1` gap of that equality case exists only with `\deg A = 1`. **The filter is doing real work, and the run bound
+ measures exactly how much.**
+
+**A24.2 (b) The upgrade, proved at the window `j = 1` `[P]`, open at `j_0 > 1` `[C]`.** First the coordinator's
+observation, confirmed: **the subgroups of `ℤ/2^m` form a chain `μ_2 ⊂ μ_4 ⊂ ⋯`** (a cyclic `2`-group has exactly one
+subgroup of each order), so there is no lattice to search and the only possible route is induction on depth `[P]`.
+ **(i) The exact endpoint `[P]` `⟨any⟩`.** `E_T(z) ∈ F[z^{M}]` `⟺` the root set is `μ_M`-invariant `⟺` **`T` is
+ `μ_M`-periodic** `⟺` `e_j(T) = 0` for **every** `j` with `M ∤ j`. So `μ_M`-periodicity is a *total* vanishing
+ statement, and the target must upgrade a **window** to **all residues**. That is the whole content.
+ **(ii) The upgrade machine exists and is banked: NS1003 §65** (shell closure / gap theorem: `\hat f(i) = 0 ⟹ \hat f(bi) = 0`
+ for odd `b`; `a` consecutive vanishing frequencies force period `n/2^{⌊\log_2a⌋}`) `⟨0⟩`. But §65 acts on **power sums**
+ `p_j(T) = Σ_{x∈T}x^j = \widehat{1_T}(−j)`, while §28(a) delivers **records** `e_j`. Newton connects them — and the
+ connection transports a window **only when it starts at `1`**:
+> **Transport lemma `[P]` `⟨any⟩`.** *If `e_j(T) = 0` for `1 ≤ j ≤ e` then `p_j(T) = 0` for `1 ≤ j ≤ e`.* *Proof.*
+> Newton: `p_k = Σ_{i=1}^{k−1}(−1)^{i−1}e_ip_{k−i} + (−1)^{k−1}k\,e_k`; with `e_1 = ⋯ = e_e = 0` every term vanishes, by
+> induction on `k ≤ e`. **No division occurs, so this is field-free.** ∎ *(For `j_0 > 1` Newton mixes the surviving
+> low records back in and no such transport exists — this is the precise failure.)*
+ **(iii) The theorem that follows `[P]` `⟨0⟩`.**
+> *Let `n = 2^m ≥ 4` and let `N_j` have the half-turn symmetry for `j ∈ [1, e]`. Then `T` is `μ_M`-periodic with
+> `M = 2^{⌊\log_2e⌋}`, i.e. **periodic at a period `≥ (e+1)/2`, with defect `0`.***
+*Proof.* §28(a) gives `e_j = 0` for `j ≤ e`; the transport lemma gives `p_j = 0` for `j ≤ e`; NS1003 §65 upgrades `e`
+consecutive vanishing frequencies to period `n/2^{⌊\log_2e⌋}`, i.e. `μ_{2^{⌊\log_2e⌋}}`-periodicity. ∎
+> **So the target is proved for windows anchored at `j = 1`**, with `M ≥ (e+1)/2` against the target's `M ≥ e+1` — the
+> factor `2` being §65's floor. **The defect term `M−1−e` is not needed there: the conclusion is exact periodicity.**
+ **(iv) What is left, exactly `[C]`.** The window at `j_0 > 1`. And **that is precisely what the filter produces**: by
+ A23.1 a degree-`q_{\rm ext}` filter buys a free gap and *shifts the window off `1`*. So the two open ends of this lane
+ are one end: **`q_{\rm ext} > 0` ⟺ window shifted ⟺ Newton transport fails ⟺ §65 unavailable.** §224's energy identity
+ and A10's `(M,e) = (4,2)` relations all live at general `j`, i.e. in the shifted case — which is why they are hard.
+ `[D]` **The route I would take:** not a new machine but a *Newton-with-remainder* — quantify how much of `p_{j_0..}`
+ survives when the low records `e_1,…,e_{j_0−1}` are non-zero but of bounded height, and feed that into §65(c). That is
+ the only gap between A24.2(iii) and the full target.
+
+**A24.3 (c) The fence, kept `[D]`.** §28's family gives codimension-`1` flats carrying **no split locator at all** — the
+*far end* of (Loc), not a family tested against its threshold. **It is not a verified family for (Loc)** and is not
+cited as one here. Also carried forward: A24.1's equivalence is `q_{\rm ext} = 0` only; the run bound is `⟨0⟩` (Lucas at
+`π`); the transport lemma is `⟨any⟩`; §65 and hence A24.2(iii) are `⟨0⟩`.
+
+**The prize is not proved.**
+
 <!-- END -->

@@ -103,6 +103,17 @@ any file, the taking-over agent writes only to this file and never commits. **Th
   structures) and the wrong attribution. And the two steers are **one steer**: `e_1(T) = Σ_yε_y\sqrt y` makes LO's signs
   literally the sheet variables, so "use the CLT" is "average over the sheet torsor" — inverse-LO-for-locators is banked
   at O026 §165, so the contribution is the *variable*, not the tool.
+- **Round 1, twelfth task — vanishing vs concentration (I17).** `e_j(T) = \hat N_j(χ_1)`: the record **is** the Fourier
+  coefficient of the subset-sum distribution at the primitive character, and exact vanishing already has an exact
+  structure theorem (Rédei–de Bruijn–Schoenberg), so **no anticoncentration statement is missing**. The coding form is
+  the **shell identity** `N_j(v) = \frac1nΣ_uζ^{−uv}e_j(T^u)`, graded by `v_2(u)` — *the shells of the coset weight
+  distribution are the levels of the fold tower*. Flatness of `N_j` is Delsarte's dual-distance condition; **our
+  hypothesis is one shell of it**, so it is strictly weaker and **MacWilliams/Pless/Delsarte are shell-blind** — the
+  mechanism behind the corpus's measured lossiness. **(b) The Nguyen–Vu/Nguyen–Wood transfer is not on the critical
+  path**: consecutive vanishing `⟹` periodicity is banked exactly (NS1003 §65's gap theorem, char `0`, no prime
+  condition); localisation belongs only to the counting branch — *redirect A and G*. **(c)** The gate/Halász partition
+  holds (minimum-distance certificate vs weight-distribution bound) and the **third object is the exact-identity layer**,
+  here the shell-graded inversion — the only one of the three in which the tower is visible.
 - **Nothing in this lane proves (Q).** Its value is language, tools and referees.
 - **Every attribution to the literature is from memory and unverified** (list in I6). A literature pass needs network access
   and the user's go-ahead; until then cite nothing as fact.
@@ -764,6 +775,70 @@ answers a different question from (K) (I12.4). **Consequence for the write-up: t
 conditionally on a good-reduction hypothesis, exactly as §217.2(d) has it, and the conditionality is structural rather
 than provisional.** The one thing that *would* change this is a decision procedure for the fibre dimension at `r` —
 a computation, not a theorem (I11.3).
+
+## I17. Vanishing, not concentration: `e_j` is one shell of the weight distribution, and MacWilliams is shell-blind
+
+*Round 1, twelfth task. `N_j(v) := \#\{S ∈ \binom Tj : ΣS ≡ v \bmod n\}`, `n = 2^m`; `T` multiplicative, `x = ζ^{b_x}`.
+Parametric; header contract per item.*
+
+**I17.1 (a) There is no anticoncentration statement to look for, because the exact one is already a tautology `[P]` `⟨0⟩`.**
+*fold: → I13.1 / `audit_refs_listdecoding.md` §2.3 (the `Φ_n ∣ f` argument) and §224's `A_j` mask; place: none, swept.*
+`e_j(T) = Σ_vN_j(v)ζ^v = \hat N_j(χ_1)` — **the record `e_j` *is* the Fourier coefficient of the subset-sum
+distribution at the primitive character**, and since `\{ζ^v\}_{v<n/2}` is a `ℤ`-basis,
+> **`e_j(T) = 0 ⟺ N_j(v) = N_j(v+n/2)` for all `v` `⟺` the multiset of `j`-subset sums is a disjoint union of
+> antipodal pairs** — Rédei–de Bruijn–Schoenberg at `p = 2`, i.e. one line of Gauss's lemma.
+So for **exact** vanishing the structure theorem is already there, exact and lossless. **An inverse theorem for
+"`\hat N_j = 0` without structure" is not missing; it is trivial.** *(And "no *small* Fourier coefficient without
+structure" is false as a general principle — random sets have all coefficients small and no structure. Only exact
+vanishing has content.)* The named theory for *which* Fourier coefficients of a set can vanish at prime-power order is
+the **uncertainty principle / Chebotarev circle**, and the corpus has it banked with the extremal configurations already
+being unions of cosets: `L.delvaux_vanbarel_fourier_prime_power` (Delvaux–Van Barel: Thm 5 Chebotarev, Lemma 9 the mod-`p`
+shadow, Thm 10 the extremal rank-deficient size with coset configurations), plus §16/§28/§122's uncertainty thread.
+**Nothing new is needed here; the difficulty was never the single `j`.**
+
+**I17.2 (a, coding form) The shell identity — and why MacWilliams cannot see the tower `[P]` `⟨any⟩`.**
+*fold: → NS1003 §65's shell closure / gap theorem (banked in its strongest form, §222.3), and the measured lossiness of
+`coding_reframe.md` / `notes/lens_ag_combinatorial.md`, which this explains; place: none, swept.*
+`N_j` is the **coset weight distribution** of the binary cube under the single `ℤ/n` check `b`: `N_j(v)` counts the
+weight-`j` binary words of syndrome `v`. Its transform is exact and is the whole tower:
+> **`\hat N_j(u) = e_j(T^u)` and `N_j(v) = \frac1n Σ_{u∈ℤ/n}ζ^{−uv}\,e_j(T^u)`**, with the sum **graded by `v_2(u)`**:
+> `u` odd gives the Galois orbit of `e_j(T)`; `u = 2u'` gives `e_j\big((T^2)^{u'}\big)` — *the fold*. So the shells of
+> the weight distribution are exactly the levels of the fold tower.
+Consequences, and they settle the suspicion:
+ *(i)* `\hat N_j ≡ 0` for all `j ≤ s` (i.e. `N_j` **flat**) is Delsarte's orthogonal-array / **dual-distance** condition.
+ *(ii)* **Our hypothesis is one shell, not all shells**: `e_j(T) = 0` kills the `φ(n)` primitive characters at once (the
+ Galois orbit — NS1003 §65's shell closure, `\hat f(i) = 0 ⟹ \hat f(bi) = 0` for odd `b`) and says **nothing** about the
+ shells below. **So it is strictly weaker than a dual-distance statement and cannot be read off from MacWilliams.**
+ *(iii)* Hence **MacWilliams, Pless and Delsarte are shell-blind**: they are identities for the *total* distribution,
+ which averages over `u`. That is the *mechanism* behind the corpus's already-measured loss
+ (`A_{2d}/P_d ≍ p^{2d−w}/2^{2d}`): the alphabet-uniform machinery sums the shells, and the tower lives in the grading.
+**Verdict on the suspicion: half right.** Flatness *is* a dual-distance condition; our condition is one Galois orbit of
+it, and the gap between them is precisely the fold tower — which is the whole problem.
+
+**I17.3 (b) The transfer is *not* needed — redirect `[D]`.** Inverse Littlewood–Offord concludes *localisation* from
+*concentration*; we have neither hypothesis nor conclusion of that shape. For exact vanishing the implication we want —
+consecutive vanishing `⟹` translation-invariance — is **already a banked theorem, exact, in characteristic `0`, with no
+condition on any prime**: NS1003 §65's gap theorem (`a` consecutive vanishing frequencies force period
+`n/2^{⌊\log_2a⌋}`), which via Newton is the corpus's M2/M3 route. So:
+> **Nguyen–Vu / Nguyen–Wood are not on the critical path.** Their `p ≫ n^C` obstruction is real and irrelevant: the
+> `𝔽_r` version of the ruler is `(K)` (§65(c): mod `𝔭` the propagation lands on `σ_b^{-1}𝔭`), which is I11's dimension
+> question, not an anticoncentration one.
+`[D]` **Where anticoncentration genuinely belongs** is the *other* branch: **approximate** statements — "few `γ` have a
+small residue", bounded exceptions, the census counts — i.e. the Halász route. **Recommendation: Lanes A and G should
+spend on the exact branch (the ruler, the shell grading) and treat localisation as belonging only to the counting
+branch.** Three lanes converging on a dual formulation is, as suspected, misdirected effort.
+
+**I17.4 (c) The partition holds, and the third object exists `[D]`.** In coding vocabulary the two are standard and
+genuinely disjoint: the **mass gate** is a *minimum-distance certificate for one word* ("this syndrome is non-zero" —
+I12.2's `v_𝔭(x) ≤ φ(h)\log B/\log r`), and **Halász** is a *weight-distribution / list-size bound* ("few words have
+small syndrome"). Neither is an identity. The classical layer they both omit is the third:
+> **exact linear relations among the counts — the MacWilliams / Pless / Delsarte layer.** Here that layer is
+> **I17.2's shell-graded Fourier inversion `N_j(v) = \frac1nΣ_uζ^{−uv}e_j(T^u)`** — exact over every field, neither
+> pointwise nor a bound, and **the only one of the three in which the fold tower is visible at all.**
+`[D]` *The empirical pattern is real.* Every load-bearing step this programme has found is an exact identity: the mirror
+law; Theorem `E_k`'s equality case; the Padé/McMillan relation `Σε = N` (I15.2); the norm identity
+`Λ_0^2 − wΛ_1^2 = Λ_{T^2}` (I15.3); `‖e_j‖^2 = ‖e_{M−j}‖^2` (§224); the exact subset-product fibre (I7.2); and now the
+shell identity. **The gate and Halász bound; the identities *decompose*. This programme advances on the identities.**
 
 ## I16. The excess is a Padé block; and the three roles of `ℤ/2`, with the sheet obstruction identified
 
