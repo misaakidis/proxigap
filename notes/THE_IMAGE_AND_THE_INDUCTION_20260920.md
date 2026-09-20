@@ -1864,3 +1864,84 @@ commuting involution caps multiplicity at `4` (then `a^*=8193` might fail), a to
 multiplicities already show it is **neither a pure `2`-group nor an accident**, so it is a genuine non-group algebraic
 non-injectivity of the γ-map. **Two-point in `n'`; not evidence. The prize is not proved; `a^*=8193` un-refuted, its safety
 pinned to the growth of a second, structural, non-group collapse that is now isolated but unnamed.**
+
+---
+
+## 45. The elegant induction, parametric and general: the answer point is a leading-exponent crossing, robust to all families; the prize is the single tight rate `ρ = ½` (2026-09-21; reviewed by the parallel session, verdict commit-with-fixes; ungated as mathematics)
+
+*Redirected off family-cataloguing to the general parametric induction, in the horizon + interference frame. The backbone is
+the parallel session's leading-exponent argument, which makes precise why no family moves `a^*`. Everything is horizon and
+interference; nothing here identifies a family.*
+
+**Setup (symbols only).** `n = 2^m`, `N = 2^L`, rate `ρ = N/n`, rung `a`, hole period `M = 2^{⌈\log_2a⌉−1}`, horizon polygon
+`n' = n/M`, folded dimension `k' = N/M`, census unit `C_1 = \binom{n'−1}{k'−2}`, budget `A = \log_2(ε\lvert F\rvert)` bits.
+
+**45.1 The answer point is a leading-exponent crossing** `[P]` (given the leading-term input of 45.2). The census exponent is
+> `\log_2 C_1(n') = n'\,H(ρ_{\rm eff}) − Θ(\log n')`, `ρ_{\rm eff} = (k'−2)/(n'−1)` — **it doubles each octave** (`n' → 2n'`).
+
+The budget `A` is constant, and a doubling sequence crosses a constant **exactly once**. Hence
+> **`a^* = n/n'^{*} + 1`, where `n'^{*}` is the largest octave with `\log_2 C_1(n') ≤ A`; `δ^* = 1 − ρ − a^*/n`.**
+
+`[T]` `ρ = ½`: `\log_2 C_1 = 59.6, 123.1, 250.7` at `n' = 64, 128, 256` — doubling, crossing `A = 126.857` once, at
+`n'^{*} = 128`, so `a^* = 8193`, `δ^* = 0.4921865`.
+
+**45.2 Robustness — why no family moves `a^*`** `[P]` (under two stated hypotheses) / `[D]`. If a correction to the census is
+`F(n')·C_1` with `F(2n') = c·F(n')` for a **factor `c` bounded uniformly in the octave**, then `\log_2 F = Θ(\log n')` — about
+`2.26` bits for the measured `×1.78` over three octaves — while moving the crossing needs a **factor `2` in the leading
+exponent**, `≈ C_1` bits (`123` at the prize). So such a correction **cannot move `a^*`**. **Two hypotheses are load-bearing
+and must be visible:** *(H-unif)* the per-octave factor `c` is bounded **uniformly** in `n'` (a family whose growth factor
+itself grows — e.g. `(5/4)^{h} = 2^{0.16\,n'}` — is a change to the **leading** term, not a bounded correction); *(H-few)*
+there are **boundedly many** such families, or a bound on their total (`Θ(\log n')` bits each, times a count growing with
+`n'`, is not `Θ(\log n')`). *And 45.1 assumes the leading term of `\#\mathrm{Bad}` **is** `C_1`:* this is an **input**,
+`[P as cited]` O026 §123 (the bad set at rung `8193` is the whole family `\binom{128}{62}`, fibre one), established at
+`ρ = ½`, not derived here.
+ *This is the exact diagnosis of the candidate refutation:* G28's `(5/4)^{h}` violated *(H-unif)* — a **type error**, a
+leading-term change — which is why it appeared to move `a^*` a whole octave; ground truth (`×1.78`/octave) satisfies it.
+*(Convergence worth recording: the parallel session's G29 rate theorem singled out `ρ = ½` on saddle-point grounds; §45.4's
+margin table singles out the same rate from the census side — two routes, no shared machinery.)*
+
+**45.3 The horizon reduction and the structure/interference split** `[P]`. Fold to the horizon (§8, §19, §24): every
+certificate at rung `a` folds to a horizon certificate, and the census of a line is the horizon census of its folded `ℓ_σ`.
+There it splits:
+> **census `=` structure `+` interference.** *Structure* `=` representable-index certificates `=` comb/clique unions `=` the
+> **leading term**; *interference* `=` cross-octave cancellation `=` the census **excess** `= h^1` (RR, §33) `=` the symmetric
+> / minimum-uncertainty strata (§37).
+
+`[P]` `⟨any⟩`, **own anchor, NOT reviewed by the parallel session:** the structure term is `≤ \frac{n'}{k'−1}C_1 = 2.03\,C_1`
+for **every** line — Theorem L (§19), whose proof and constant are on this session's side and were not re-checked in the
+review; carried with its own tag.
+
+**45.4 The prize is the single tight rate** `[T]`. The crossing margin `A − \log_2 C_1(n'^{*})`, by rate:
+> `ρ = ½`: `n'^{*} = 128`, margin **`3.73` bits** (`= 13.28\,C_1`), `a^* = 8193`. `ρ = ¼`: margin `30.3`. `ρ = ⅛`: `66.4`.
+> `ρ = 1/16`: `n'^{*} = 256`, margin `51.8`, **`a^* = 4097`** (one octave finer).
+
+The `n' = 512` overshoot **is checked** (`\log_2 C_1(512) = 160.95 > A`, so `512` overshoots and `n'^{*} = 256` stands); what
+is open at `ρ = 1/16` is *not* arithmetic but *(a)* whether `C_1` is the leading term there at all (the O026 §123 input was
+`ρ = ½`) and *(b)* whether the menu admits `ρ = 1/16` at `n = 2^{20}` (`k' = 65536 ≤ 2^{40}`, believed yes). So
+**`a^* = 4097` at `ρ = 1/16` is `[C]` on the leading-term input**, a new finer prediction, not in `PRIZE_GRAPH`.
+**Only `ρ = ½` is tight** — every other rate has `30`–`66` bits of slack, which nothing satisfying *(H-unif)*, *(H-few)* can
+consume — so `δ^* = 1 − ρ − a^*/n` is **unconditional there given 45.2's hypotheses**. The prize sits at the one self-dual
+rate where the margin is thin.
+
+**45.5 The single open input, and what the window descent does and does not give** `[C]`. What remains is one bounded-factor
+bound at one rate:
+> **(INT).** *At `ρ = ½`, the interference `γ`-count is `≤ 11.24\,C_1` at `n'^{*} = 128`* — equivalently, **the symmetric
+> strata are subleading; interference does not fill the `3.73`-bit margin.** This is `(Trans)` / `h^1 = 0`-off-symmetry
+> (§32–§36) in leading-order form.
+
+**The window descent REDUCES (INT); it does not close it** (parallel-session review): §10.4 gives *no count* of overfull
+configurations and *nothing for general lines*, whose windows are filtered (§8.6); §11.1 is exhaustive only at `n ≤ 16`,
+nothing at the crossing octave `n' = 128`; and §11.1(d) shows the gap is wider than interference — `821` overfull windows at
+`n = 16` are *purely structural*, needing T1 (`a' > 2d`) or a sharper descent. **Two holes remain: (1) no count of overfull
+configurations above `n = 16`; (2) general lines have filtered windows, so even the reduction is stated only for unfiltered
+ones.** What *is* proved toward (INT), and is the natural starting point for the count `[P]` (§11.1b, forced): overfull at
+octave `s` means `D_s − d_s ≤ q_s`, hence **`Z ≲ 2^s q_s`** — an accidental window of `Z` zeros needs an octave whose
+unpaired points have mass `≈ Z`; and (§11.1c) most interference sits **on the boundary** `q_s + d_s = D_s` (`728` of `1104`
+at octave `0`), so the extremal configurations are a **thin boundary stratum, not a bulk**. Ground truth extrapolates the
+interference to `≈ 4.8\,C_1 = 2.26` bits `< 3.73` (`ρ = ½`, `n' ∈ \{8,16\}`) — **a two-point fit, explicitly not evidence.**
+
+**45.6 The theorem, stated** `[P]`-given-(INT). *For `n = 2^m`, `N = 2^L`, budget `A`: `δ^* = 1 − ρ − a^*/n` with `a^*` the
+leading-exponent crossing (45.1); `[P]` and **unconditional at every rate with margin `> Θ(\log n')`** given 45.2's
+hypotheses; `[C]` at `ρ = ½`, conditional on the single bounded-factor bound (INT).* At the prize: `a^* = 8193`,
+`t^* = 516095`, `δ^* = 0.4921865`. **The induction is the octave fold; the leading term is the comb; the correction is
+interference; and the whole difficulty is one bounded-factor bound at the self-dual rate.** **The prize is not proved.**
