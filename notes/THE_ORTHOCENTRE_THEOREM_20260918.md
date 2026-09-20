@@ -3252,6 +3252,39 @@ This is why `g = 3` alone drives §193 (the mirror is free: it is the real struc
 
 `[D]` **The open statements in these words.** *(R)/(D′):* a detector of bandwidth `a` that succeeds on too many sets is listening to a comb — the sets are silent in every octave below `\log_2a` except for a defect of bounded energy (`E_s ≤ d`), and the line is one carrier with two envelopes (§195.6). Proved where §183–§194 reach; open in general. *(K):* the harmonics of such sets contain no quantum `\log r` — proved below the gate, open above it. *Step B:* the exact number of half-filled states a line can address. **The prize is not proved.**
 
+## 197. How to prove the prize: the four statements, what each now rests on, and the order in which to attack them `[D]` (a plan; nothing here is a proof)
+
+*The user: "how to prove the prize?" This is the honest answer as of §196, built on the campaign's own chain (NS1001 §14(a) E0–E4; §78's list; O026 §123–§126, §157) and on what §183–§196 changed. **The prize is not proved.** Two of the four statements are open problems for which no complete route is known; the plan says what would close each and what the next provable theorem is.*
+
+**0. What has to be shown.** `δ^* = ½ − a^*/n` with `a^* = 8193` means: **(attack)** some line has more than `ε^*r = 2^{126.857}` bad `γ` at the rung `8192`; **(safety)** no line has that many at `8193`. In the chain: E0 `\mathrm{Bad} = \mathrm{Cert}` `[P]`; **E1** attack at `8192`, `[P]` modulo **(★′)** (distinctness of the ternary values mod `r`); **E3** safety over `\barℚ` `=` **(R)** (every rich line is periodic-plus-defect) `+` **Step B** (the exact census `≤ 6.84\binom{128}{62}`; known extremal `1.35\binom{128}{62}`); **E4** transfer to the named prime `=` **(K)**. E2 (safety over `𝔽_p` for all `p > P_0`, `P_0 ≈ 2^{2^{36}}`) is `[P]` and does not reach `r`.
+
+| statement | status after §196 | what it rests on |
+|---|---|---|
+| (★′) attack | finite: one exact enumeration of `≈ 2^{55}` nodes (O026 §157), not run; §188.4 closes the `e_1`-collisions except one corner | a computation |
+| (R) | **theorem** for pencils (`≥ 4` transverse, `≥ 7`/`14` any: §183, §193), rational families (§183), coverings and small-span flats (§184), two-term lines at rungs `> 2M/3` (§192), monomial free-row flats (§194), one direction `+` small span (§190). **Open in general**, reduced to (D′) (§195.6) | one inverse theorem |
+| Step B | open; becomes finite linear algebra *after* (D′) | (R) first |
+| (K) | proved for elementary defects and below the gate (§187, §191); heuristic margin `≈ 118` bits (§187.4); **no route at the named prime** (corpus: five routes TERMINAL) | a new idea |
+
+**1. (R): the plan.** The mechanism is known (§193): *(E) enough polygon members on an object of small degree `⟹` equivariance `⟹` monomial torsion branches `⟹` cliques.* What is missing is the object. Three ways to get it, in order of promise:
+ - **(R-a) Finish the fold recursion of O026 §126 with the window theorem.** A rung-`a` line on `T = P ⊔ U` (`U` pair-free) is two rung-`a/2` lines on the pair-base sharing a certificate, twisted by the records of `U`; (S1-rec) asks that a non-empty twist "costs more than it buys". §192 is the first tool that controls non-invariant certificates with no uniqueness hypothesis: it says a record window longer than twice its head admits only islands. **Next theorem to try:** the *moment* window — `φ(X^jV_T) = 0` for `a − 1` consecutive `j`, with `φ` a carrier `×` envelope (§195.6) — by the same three steps (low harmonics of `T` equal those of a short object; the `3`-twist and Kronecker; Lucas; the ruler). This would give (R) for every `x^k` line and for the pair-free term of the recursion when the base pair is a comb.
+ - **(R-b) Directions.** Show that on a rich line the directions `c_T ∈ ℙ^{a−1}` (§190.1) take few values. The only handle found: certificates of one `γ`-ruling and one direction span a flat on which the line is free-row, and superposing flats with different directions spends the budget `N` additively (§194.2) while the census is convex in the dimension — a **convexity argument** that one direction beats several. It needs the packing law beyond monomial flats.
+ - **(R-c) Primitive nets** (§184.5): classify the rich two-dimensional linear systems with birational curve (expected: complete and norm systems). Equivariance with `g = 3` on the torus `𝔾_m^2` of two points of the member is the natural tool; the threshold should be a small constant as in Theorem R⁺.
+
+ (R-a) is the main line; (R-b) and (R-c) remove the hypotheses of §190.5.
+
+**2. Step B: after (D′) it is a finite problem.** A rich line is then a carrier `c` (window `[a−M, M−1]`), two envelopes `μ_u, μ_w` and a defect locator `V_D`; its bad `γ` are the values of `⟨μ_u,G⟩/⟨μ_w,G⟩` on the split `G`, summed over the defects `D` that the *same* line admits. Step B `=` **how many defect classes one carrier can serve** (`≤ 13` are allowed; the five-set pencil has `≈ 2.6`). Each additional class is a linear condition on `(c, μ)` through the filtered sequences `σ * V_{D'}`; this is a rank computation on a `128`-dimensional space, not a search over lines.
+
+**3. (K): what is missing is not effort but an idea.** Everything proved in §183–§196 uses the Galois group of `ℚ(ζ)` and Kronecker's theorem; over `𝔽_r` the Frobenius is the identity on the polygon (§187.1) and there is no substitute. Two honest sub-goals: **(K-a)** *weak transfer* — any bound `≤ 2^{100}` on the certificates of an `𝔽_r`-line that do not lift together (first moment predicts `≈ 257`, §187.4) would suffice, because the margin is `118` bits; the natural object is the `𝔓`-torsion of the certificate module (§185.4), and the natural input is that a rank drop mod `𝔓` of the realisation matrix forces *all* its maximal minors into `𝔓`, which for a structured family live at level `7` where the gate is `249.7` (§187.3). **(K-b)** (★′), the finite enumeration. If (K-a) cannot be had, the theorem that *can* be proved is the prize for all primes `p ≡ 1 \bmod 2^{20}` outside an explicit exceptional set (E2 made effective through §187's tower of gates) — which is not the prize as posed.
+
+**4. Order of attack, and what would count as progress.**
+ 1. **The moment-window theorem** (R-a): (R) for all `x^k` lines. Symbolic; same proof pattern as §192; the obstacle is that the short object is now a *pair* (head of `T`, carrier), so equivariance must be proved for the pair.
+ 2. **The fold recursion with that theorem as its pair-free term**: (R) for lines that are combs at some level — i.e. (D′) by induction over the fold, the form the user asked for from the start ("everything is clear in the horizon, then induction over the fold").
+ 3. **Step B as linear algebra on the carrier.**
+ 4. **(★′)** — a computation (`≈ 2^{55}`), to be run only on request.
+ 5. **(K-a)** — open-ended; start from the torsion module at level `7`.
+
+`[D]` **Assessment.** Steps 1–3 are mathematics of the kind this note has been producing, and each is a theorem worth having whether or not the prize follows. Step 5 is of a different nature: it is a worst-case statement at one prime, the shape for which the corpus records five dead routes and the user's own `THE_UNIFICATION.md` §6 explains why averaging cannot answer it. A complete proof of the prize as posed needs it. **The prize is not proved.**
+
 ## Fence
 
 `[P]`: §6's product-formula identities; the Hadamard bound on `Ω` and the conservation identity of §6¾; the radius formula (U1)–(U3); the mirror law; the norm bound on accidents; Theorem O with its census, the lemma and its dictionary, the five-coset description of the torsion of the concurrency hypersurface,
