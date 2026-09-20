@@ -1794,4 +1794,114 @@ the common object is the **dihedral group of the conic**, but the lanes sit on d
 list is then the accident list for **incidence**, not for **records**; records only see the dihedral part. `⟨0⟩` for the
 census, `⟨any⟩` for the lemma. **(SST), (PA1), (PA1′) are `[C]`; the prize is not proved.**
 
+---
+
+## A26. The `n = 32` refutation explained: `33 224` of the `34 042` are *a gapped set times a point*, the other `818` are **10 affine orbits**, and every one of those is a **two-scale product** — a filtered gap at conductor `16` whose filter splits one level up the tower
+
+*Round 15. Accepts R13: **`[X]` (PA1), `[X]` (SST), `[X]` (PA1′)** (A25.3, addendum) — refuted at `n = 32`, exactly where A25
+said to look. **Opened myself:** R13 whole; R's census output (scratchpad `r13/out32_*.txt`, `34 042` lines, re-read by my own
+scripts `a26_*.py`, private, exact at two levels: mod `65537` for the sweep, the `10` representatives by hand-checkable
+structure); NS1002 §27, NS1003 §29/§54/§65 (earlier this round). **Not opened (unverified):** O026 §99, note §237, §250,
+NS1003 §66. The orchestrator's hint (two-scale product; Klein-group stability confines `e_j` to a `4`-dimensional subspace and
+forces no zero) arrived while this was being written and **agrees**; its rank computation is the orchestrator's, unverified
+by me. Hypothesis `n = 2^m ≥ 4` on every `⟨0⟩` item. **The prize is not proved.***
+
+**A26.1 `[P]` `⟨any⟩` Two closure operations R's "structured" test does not see. fold: → NS1002 §27(b) for (b); (a) not found,
+swept A22–A25, NS1002 §27; place: none.**
+ (a) **Point derivation.** `E_{T∪\{x\}} = (1−xz)E_T`, so a gap of length `L` in `E_T` leaves a gap of length `≥ L−1` in
+ `E_{T∪\{x\}}`, for **every** `x ∉ T`. *(A degree-one filter costs one unit of gap: the `q = 1` line of the law.)*
+ (b) **The multi-scale product.** Let `Q_0` be the pair-free part of `T`, `T_1 = \mathrm{fold}(T∖Q_0) ⊂ μ_{n/2}`, `Q_1` its
+ pair-free part, and so on. Then, exactly,
+> **`E_T(z) = ∏_{s≥0}E_{Q_s}(z^{2^s})`**, `Q_s ⊂ μ_{n/2^s}` pair-free, hence, with `c_i(S) := (−1)^ie_i(S)` the coefficients of `E_S`, **`c_j(T) = Σ_{Σ2^sj_s = j}∏_sc_{j_s}(Q_s)`**.
+ This is §27(b) telescoped with nothing thrown away. **Dichotomy.** A record `e_j(T)` vanishes either because
+ **`j` is not representable** as `Σ2^sj_s` with `0 ≤ j_s ≤ \lvert Q_s\rvert` — a condition on the *size profile*
+ `(\lvert Q_s\rvert)_s` alone, which is stratum (N) (`T = U ⊎ D`, `d < M`: the profile is `(d, 0, …, 0, c_U, …)`) — or by
+ **interference**: `≥ 2` representable terms cancelling. `[C]` via O026 §99 (pair-free sets have no vanishing record):
+ *there is no third way* — a single representable term cannot vanish. **R's "structured" `=` "some gap is a
+ non-representability gap with profile `(d<M, 0,…,0, ≥1)`"; everything R lists is interference.**
+
+**A26.2 `[T]` exact census, `n = 32`, `q = 0`, R's `34 042` — the genealogy.** Affine maps `t ↦ at+b` preserve vanishing
+records (Galois `+` rotation): **`34 042` sets `= 140` affine orbits.** Removing one point at a time while the gap grows:
+| class | sets | what it is |
+|---|---|---|
+| `k = 20`, `e = 3` | `8 960` | **a *structured* set (gap `≥ 4`) times one point** — A26.1(a); `U ⊎ D` with `\lvert D\rvert = M`, outside R's class only by the `d < M` cut |
+| `k = 21`, `e = 2` | `21 168` | the previous line times one more point |
+| `k = 11`; `k = 19` | `968`; `2 128` | the `k = 10` resp. the two `k = 18`, `e = 3` primitives below, times **any** point |
+| **primitive** | **`818`** | **`10` affine orbits**: `k = 9` (`36`), `10` (`40`), `13` (`104+104`), `17` (`34`), `18` (`36`, `72`, `72`), `19` (`152`), `21` (`168`) |
+ **Explained outright by a `[P]` lemma: `30 128` (`88.5\%`). Reduced to the `10` orbits: `3 096`. The `10` orbits: `818`.**
+ R's witness 3 (`k = 11`, no mirror, no affine symmetry) is *witness 2 times a point*; its lack of symmetry is the point's.
+
+**A26.3 `[P]` `⟨any⟩` The tower-filter lemma — what all ten primitives are. fold: → NS1002 §27(b), A22.1 (its dual: there the
+pair-free part is absorbed into the filter; here the *odd pairs* are the filter and the unknown is a set); place: none.**
+ If the pair-free part of `T ⊂ μ_{2N}` lies in one coset of `μ_N` (rotate it to `μ_N`), write `T = T' ⊎ ±B`, `T' ⊂ μ_N`,
+ `B ⊂ μ_{2N}∖μ_N`. Then
+> **`E_T(z) = A_B(z)·E_{T'}(z)`, `A_B = ∏_{b∈B}(1−b^2z^2)`**, the `b^2` running over **non-squares** of `μ_N`:
+> **a `q = 0` gap at conductor `2N` is a filtered gap at conductor `N` with `q_{\rm ext} = 2\lvert B\rvert`, the filter
+> being even and split over `μ_{2N}∖μ_N`.**
+ `[T]` **All ten primitive orbits have this shape** (equivalently: all are stable under `x ↦ ±x^{N+1}`), with
+ `(k', q_{\rm ext}, L) =` `(5,4,2)`, `(8,2,3)`, `(9,4,2)`, `(9,4,2)`, `(9,8,2)`, `(10,8,2)`, `(8,10,3)`, `(8,10,3)`, `(9,10,2)`, `(9,12,2)`.
+ **Nine of the ten have excess `L − q_{\rm ext} ≤ −2` — they sit in §247 item 6's free zone (`e ≤ 0`, "free for every set").**
+ The tenth, `k = 10` (`T' = \{0,1,4,7,8,9,10,13\}`, `B = \{ζ\}`), has excess `+1` and is a composite: `e_5 = 0` by the
+ reflection lemma (A25 addendum; both fixed points `ζ^{1}, ζ^{17}` are in `T`), `e_4 = 0` is one free-zone zero (`L = 1 ≤ q = 2`),
+ `e_6 = 0` is its mirror image. Its `e_4`, written out `[P]`: with `u = ζ^2`, pairs `= (Z;u)_3`, `D =` a GP of ratio `u^3`,
+ `e_4 = u^2 + u(1{+}u{+}u^2) + u^3(1{+}u{+}u^2)(1{+}u^6)(1{+}u^3{+}u^6)`, and as cyclotomic units this is
+ `u^2(1+u^4) = −(1−u^2)(1−u^6)`, i.e. **`1 + u^8 = 0`**: a three-term interference of Gaussian binomials.
+ > **So the refutation of (PA1)/(SST) is not a new phenomenon: it is the `q_{\rm ext} > 0` problem of §247 seen from one
+ > level up.** The minimal-filter lemma gives a filter of degree `q` for a window of length `q` for *every* `T'`; the
+ > accident is that this filter is `∏(1−b^2z^2)`. **"`q = 0`" is not a closed condition under the tower: `q = 0` at `2N`
+ > contains `q > 0` at `N`.** That is why `n = 16` saw nothing (its level-`8` sets are too small) and `n = 32` did.
+ `[D]` *Why `Q` sits in one coset.* If `Q` meets both cosets, `σ_{N+1}` (`ζ ↦ −ζ`) sends `T` to a **different** set with the
+ same zeros, and sum and difference give two filtered conditions on the same window instead of one. Dually: with `Q` in one
+ coset `E_T ∈ ℤ[ζ_N][z]`, so a zero costs `N/2` integer equations instead of `N`.
+
+**A26.4 The orchestrator's three tests.** **(i)** Yes — the factorisation exists and is A26.1(b)/A26.3, over `ℚ(ζ_{16})`;
+no factor "carries the zeros": every zero of the `10` orbits is interference between the two scales
+`e_j(T) = Σ_i(−1)^ie_i(B^2)e_{j−2i}(T')`. **(ii)** `[P]` `⟨0⟩` *Twisted Galois stability forces nothing beyond rotations.* If
+`x ↦ cx^a` stabilises `T` then `σ_a(e_j) = c^{-j}e_j`; iterating over the order `r` of `a`, the only consistency condition is
+`ρ^j = 1` with `ρ = c^{1+a+⋯+a^{r−1}}`, and `ρ` **is a rotation stabilising `T`** — so a forced zero `⟺ T` is `⟨ρ⟩`-periodic,
+stratum (N). For `ρ = 1` the relation only confines `e_j` to an eigenspace (the orchestrator's rank-`4` finding). The
+reflection `a = −1` is different in kind because inversion is conjugation **and** links `e_j` to `e_{k−j}` through `e_k`. So
+(ii) unifies *rotation* with *confinement*, not with reflection; and confinement is what makes accidents cheap (A26.3 `[D]`).
+**(iii)** `E_TE_{T^c} = 1−z^n` gives `e_j(T^c) = ±h_j(T)` for `j < n`. For an **anchored** window `[1,e]` this is symmetric
+(`e_j = 0 ⟺ h_j = 0` on `[1,e]`); for an interior window it exchanges a gap of `e`'s for a gap of `h`'s, which is a
+different condition — consistent with the census (`968` at `k = 11` against `21 336` at `k = 21`). **The census does not
+reduce to `k ≤ 16` by complementation.** The visible `k ↔ k+8` pattern (`9/17`, `10/18`, `11/19`, `13/21`) is *not*
+complementation; `[C]` it is multiplication by a `μ_8`-worth of pairs in the filter (`q_{\rm ext}: 4 → 8,10,12`), not checked.
+
+**A26.5 Parametric form, general `n = 2^m` `[C]` `⟨0⟩`.** *(TF)* Every `q = 0` gapped `T ⊂ μ_n` is obtained from the pair
+(non-representability gaps, A26.1(b)) `+` (interference gaps of tower-filter form at some level `N = n/2^s`, A26.3) by point
+derivation (A26.1(a)), lifting, and rotation/Galois. Accidents persist upward (`μ_{32} ⊂ μ_{64}`: the same complex numbers),
+so the list grows with `m`; **(TF) says nothing about how many interference gaps there are — that is (TOE)/(Deconv″) at
+`e ≤ 0` with a *split* filter, and is open.** What would refute (TF): a primitive at `n = 64` whose pair-free part meets
+both cosets of `μ_{32}` with `e ≥ 2`. *Relation to the corpus:* NS1003 §65 (shell closure) is Galois on power sums and is the
+rotation half of A26.4(ii); it does not see interference. NS1002 §27(d)'s (TOE) is the statement that interference never
+happens **for pair-free `S` and `q < \lvert S\rvert`** — every primitive here has `q_{\rm ext} ≥ 2` and a `T'` **with** pairs
+(or `q ≥ \lvert T'\rvert`, the `k = 9` orbit: `q = 4`, `k' = 5`, (TOE)'s excluded range), so **(TOE) is not contradicted**.
+
+**A26.6 Corrections to A25 required by R13 (each replaces the A25 wording; A25 text is left in place).**
+ 1. `[X]` A25.3's display. The law is **`L(T,q) ≥ \max\big(q^{\ast},\ \max_{M,C}[M−1−d−(q−h)],\ bM + L(T, q−bM)\big)`**, where
+ `q^{\ast}` is the free gap of the minimal-filter lemma (§246.2a; equal to `q` under the harness's interiority unless the
+ forced top coefficient spoils it) and the third branch is the `z^M`-level filter. Hypotheses of the middle branch:
+ `C ≠ ∅`, `d+q−h ≤ M−2`, `A'(0) = 1`, `\deg A' = q−h` exactly, block index `c < \lvert C\rvert`. `⟨any⟩`. R: `601/635` at `n = 8`
+ with all three branches, `0` violations of the `≥`. The **equality is `[C]`** and A26.2 shows its failure set is interference.
+ 2. `[X]` (A)'s bound `e ≤ M−1`. A run of `e_0` vanishing `g`'s lifts to a gap **`(e_0+1)M − 1 − d`**.
+ 3. Maximality of the window `(d,M)+cM` needs **`g_c ≠ 0` and `g_{c+1} ≠ 0`**, and `c ≤ c_U−1`.
+ 4. **A25.2 splits.** (α) chart lemma and invisibility lemma: `⟨0⟩`; precision `π^{\min(n/2,\,W_{k'+1})}`; write `j = c2^s+j'`;
+ the "`k'`-point configuration" is an analogy unless `T = U ⊎ D`; `g_c ≡ \binom{c_U}{c} \pmod π`. (β) the factorisation
+ `e_{cM+j'}(T) = g_ce_{j'}(D)`: **`⟨any⟩`, one line, independent of (α)** — it does not follow from a congruence and does not need one.
+ 5. `[X]` "the shifted information is not in the power sums at all". **False:** `p_j(T) = p_j(D)` for `M ∤ j`, `⟨any⟩` — the
+ factorisation is additive in the power sums. What fails off the anchor is the transport of a *window* (§249.5).
+ 6. **A25.4's caveats, which were only in my report:** at `n = 8` I traced `3` of the `15` surpluses by hand (`xy = ±u^2`,
+ `s^2 = −2`, the filter `1+z^2+z^4`), the other `12` were read off a list; the `124/30` split was computed by script, not
+ traced; **the `8632` aperiodic equality cases at `n = 16` are unclassified**; "every surplus is `1`" is `[T]` at `n ≤ 16`,
+ `t ≤ 6`, and A26.2 shows what that was worth. R certified the `40` at `n = 16` exhaustively. "Equality iff `q = h`" needs
+ "and `C` is the majority family", and its `⟹` is arithmetic inside a `[C]` formula.
+ 7. §247 item 6′'s "§27(c) verbatim under `L ↦ e`" is false when `\deg H > 0`; on stratum (N) the identity is
+ `e + \mathrm{def}_M + 2(q_{\rm ext}−h) = M−1` (R13 finding 3b) — for the orchestrator to mark.
+
+**A26.7 Fence.** A26.1, A26.3 (the lemma) are `⟨any⟩` `[P]`; A26.4(ii) is `⟨0⟩` `[P]`; the dichotomy's "no third way" rests on
+O026 §99 `[C]`; A26.2 and the table in A26.3 are `[T]` at **one** conductor from R's census, which I did not regenerate;
+(TF) is `[C]`; "why one coset" is `[D]`. Nothing here bounds the *number* of interference gaps, which is what a census
+needs. **(Loc), (Deconv″), (Comb-q), the shifted window, (TF), (Rank-core), (K), (★′) are open; the prize is not proved.**
+
 <!-- END -->

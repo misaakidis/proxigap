@@ -1499,3 +1499,207 @@ and its box (finding 2); `4D_2` (finding 3); "three distinct lines" (finding 4);
 the `[M]` tag, the convention clause and the tangent stratum (findings 6, 8). None needs a second pass. **Open: (Mult-2)'s
 tangent case, G19's descent (ungated), term (C) with a `Θ(n'^3)` locus set, the re-gating of §228–§230 and §232, (Loc) at
 `d ≥ 3`, (Deconv″), (Comb-q), the shifted window, (Rank-core), (D′₂-dom′), (K), (★′). The prize is not proved.**
+
+---
+
+## R16. What §252 left conditional: the descent behind (Transfer), the 31 dangling citations, and a triage of §231–§245
+
+*Round 15. **Opened myself:** G19 whole, G22 whole, §241.1, §240 whole, §234 whole; every one of the 31 citing sentences;
+the four surviving drafts `sec228.md`, `sec229.md`, `sec230.md`, `sec232.md` — which exist **only in the session scratchpad**
+(`/tmp/…/scratchpad/`, outside the repository, volatile); my own R6/R7; headers and boxed statements of §231–§245 (items
+read in full only where stated). **Not opened (unverified):** A12, A13, A14, G16, G17, I7 as lane entries (I read the
+section drafts built from them), `ns1007_match_inv.py`, NS1003 §47. **Private exact toys** (scratchpad `r16/`:
+`transfer.py`, `parity.py`, `mass.py`; not banked, no proof step). **The prize is not proved.***
+
+### Part 1 — G19's sheet-parity descent. Verdict: **gap** in the two-polygon setting; **`[P]`, and no descent needed,** in §251/§252's setting
+
+**1. `NOTE` — the floor chain is `[P]` `⟨r⟩`, re-derived.** `N = 2^k`, `h = φ(N) = N/2`, `α = Σ_{i<h}c_iζ^i`, `μ(α) = Σc_i^2`.
+`Σ_σ\lvertσα\rvert^2 = Σ_{i,j}c_ic_j\mathrm{Tr}(ζ^{i−j})` and `\mathrm{Tr}(ζ^d) = 0` unless `ζ^d = ±1`, i.e. `d = 0` in the range
+`\lvert d\rvert < h` ✓ `= hμ(α)`. AM–GM: `\lvert N(α)\rvert^2 = ∏\lvertσα\rvert^2 ≤ μ^h` ✓. `α ≠ 0` in `⋂_{j∈J}𝔓_j`, distinct
+degree-one primes (`r ≡ 1 \bmod N`): `r^{\lvert J\rvert} ∣ N(α) ≠ 0` ✓. **`μ(α) ≥ r^{2\lvert J\rvert/φ(N)}`** ✓; at `N = n_2 = 2n'`
+the floor is `r^{2/n'}`, at `N = n'` it is `r^{4/n'}`, the square ✓. §240.3 states the same criterion correctly and draws the
+right conclusion from it: *a twelve-term relation at the upper conductor transfers, a twenty-term one does not.*
+
+**2. `BLOCKING` — G22.4(b) gates each parity part separately at the lower conductor. That step is invalid.** G19.2's split
+`ℤ[ζ_{n_2}] = ℤ[ζ_{n'}] ⊕ ζℤ[ζ_{n'}]` makes `D = D_0 + ζD_1 = 0` **two** equations *in characteristic `0`* (G19.2 tags it
+`⟨0⟩`, correctly). **Modulo `𝔓` the direct sum collapses** — `ℤ[ζ_{n_2}]/𝔓 = 𝔽_r = ℤ[ζ_{n'}]/𝔭` — so `D ≡ 0` is **one**
+equation `d_0 + z d_1 = 0`, and neither part need vanish. G22.4(b)'s *"factoring out one unit leaves an element of
+`ℤ[ζ_{n'}]`; the gate therefore applies at conductor `n'`"* is true of `D_0` and of `D_1`, which are not known to lie in
+`𝔓`, and false of `D`, which is. *Clean counterexample to the principle:* `1 + 2ζ_{16} ∈ 𝔓` for `𝔓 ∣ 257 = 1^8 + 2^8`, with part
+masses `1` and `4`, both far below `257^{1/2} = 16`; the true gate is not violated (`μ = 5 > 257^{1/4} = 4.0`).
+The Galois conjugate does not help (`τD ∈ τ𝔓 ≠ 𝔓`), and the relative norm `D_0^2 − ζ^2D_1^2 ∈ 𝔭` gains nothing (floor and
+mass both square). **The same slip is in committed text:** G19.2's *"the mass to gate is at most `8`"*, §234.3's *"Lane G's
+splitting brought it to eight"*, §241.1's *"puts (Inv)'s twelve terms one conductor down, where every merge pattern
+clears — masses `20, 18, 72`"*, and §252 item 4's *"one conductor down, has mass `≤ 72`"*.
+
+**3. The exact hypothesis under which (Transfer) holds.** Let `N_D` be the least conductor with `D ∈ (\text{unit})·ℤ[ζ_{N_D}]`
+— i.e. **all twelve monomials in one coset of `μ_{N_D}`**, not each part separately. Then
+> **(Transfer) holds for `D` whenever `μ(D) < r^{2/φ(N_D)}`.**
+ (a) **Same-parity determinants** (all `y_i ∈ Ω`; in particular **the whole single-polygon setting of §251/§252**, where
+ `Ω_2 = Ω = μ_ν` and the conductor simply *is* `ν`): `N_D ≤ n'`, floor `r^{4/n'}`. For six distinct points `μ(D) ≤ 72`,
+ `[P]`: each group `P_i·\{x_j, y_j, x_k, y_k\}` contributes at most `2` to any folded coefficient, so `\lvert c_a\rvert ≤ 6`
+ and `μ ≤ 6·12`. With tangents `μ ≤ 144` trivially (`[T]`: observed maxima `46` without tangents, `72` with, `N ≤ 32`,
+ stable from `N = 16`). **So (Transfer) and (Inv′)`⟨r⟩` hold for every determinant, tangents included, under the single
+ numeric hypothesis `r^{4/ν} > 144`** *(instantiation: `249.74`)* **— no descent, no (C-res), no multiplicity cap.** §252
+ items 3 and 5 may **drop "conditional on the ungated descent"** for the Halász consequence and replace it by that inequality.
+ (b) **Mixed-parity determinants** (some `y_i ∈ μ_{n_2}∖μ_{n'}` — the generic case of O026 §170's term (C)): `N_D = n_2`,
+ floor `r^{2/n'}` *(instantiation `15.80`)*, and `μ(D) = μ(D_0) + μ(D_1)`. **Proved:** `μ(D) ≤ 15`, i.e. no same-sign merge
+ (`12`) or exactly one (`14`) — this is §240.3's "transfers with `≈ 25` bits to spare". **Not proved:** mixed parity with two
+ or more same-sign merges, or a triple (`μ ≥ 16`). These exist (`[T]`, `n_2 = 16`: mixed-parity non-vanishing `D` occur at
+ every even mass from `16` to `46`; a merge pattern at `N` persists at `2N` under `b ↦ 2b`, so they persist at the prize
+ conductor). Each same-sign merge is one exact monomial relation on the six points, so the uncovered set is a union of
+ codimension-`≥ 2` monomial families.
+> **(C-res′) `[C]` `⟨r⟩`** — *no mixed-parity twelve-term determinant with `μ(D) ≥ r^{2/n'}` is a non-zero element of `𝔓`.*
+ G22.4's boxed *"(C-res) is negative: no merge pattern defeats the gate"* is `[X]`; (C-res′) is what is open.
+
+**4. Can (Inv′)`⟨r⟩` be rescued for the uncovered determinants?** Not by the toy route: `[T]` the transfer **genuinely fails
+below the floor** — at `N = 16`, `384` accidental concurrences at `p = 97` and `32` at `p = 193`, none at the six larger primes tested
+(`4129, 65537, 114689, 1179649, 26873921, 26874017` — `[X]` R17: I first wrote "none from `p = 4129` up", which the run does not show; only `p > 72^4` is covered by the gate) —
+so toy primes say nothing about `r`, and **my R14 census at `p = 65537` was degenerate evidence** (`2` has order `32` modulo
+a Fermat prime, so twelve-term sums of `32`-nd roots are small integers); the `p = 1179649` run stands as `[T]`.
+`[T]` also: at `n_2 = 16`, every `p < 20000`, **no** mixed-parity accident has both part masses below `p^{1/2}` — G22.4(b)'s
+*conclusion* is unrefuted at toy size although its argument is invalid. Heuristically the uncovered set is `O(n'^4)`
+configurations against `r`; that is not a proof. **What actually consumes the uncovered case:** only term (C) over `𝔽_r`
+(`\lvert𝓜_3\rvert = Θ(n'^3)` needs "reduction adds no loci" in the two-polygon setting) — which is open regardless. **Nothing
+on the Halász side consumes it.**
+
+**5. `FIX` — G22.4(a)'s "maximum mass `= 20`" and §241.1's "true mass `≤ 36` with the cap `3`" are not what the masses are.**
+`[T]` six distinct points give every even mass up to `46`. The figures `20, 18, 72` should not be quoted anywhere.
+
+### Part 2 — the dangling citations
+
+**Where the content lives.** §228 `←` A12 (+ I7.1, I7.2); §229 `←` A13; §230 `←` G17–G18; §232 `←` A14. Drafts survive only in
+the volatile scratchpad. **Gate status:** §228, §229 drafts — *do not commit* (R6, R7), with a positive finding on specific
+items; **the scratch drafts are the pre-fix versions** (`sec229.md` still prints `2.98 = 2/(ρσ)`, `sec228.md` still prints
+the equality clause R6 finding 12 killed). §230, §232 and the lane entries A12, A14, G17 — **never gated**; G18 gated only
+by R14 (G18.5–7 `[X]`). Classes: **(a)** repointable to gated content; **(b)** ungated `→ [C]`; **(c)** refuted `→ [X]`.
+
+| # | line, in § | cites | what the sentence needs | lives in | class |
+|---|---|---|---|---|---|
+| 1–2 | 3939, §225 | §229/§230 | provenance of the marker "§167(b) is scoped" | `LANE_S_SCOUT.md:453`; R7 (`:576`) | **(a)** → scout + R7 |
+| 3 | 3939, §225 | §229.5 | the `2\%` reconciliation `(68/60)(63/66) = 1.0818` | R6 finding 8 (verified exactly) | **(a)** → R6.8 |
+| 4–6 | 3971, §227 | §229.1, §228–§229 | a notation warning (`q`, `r` collisions) | — | **(a)** delete-in-place by pointer; carries no mathematics |
+| 7 | 3987, §227 | §229.4 | "the incidence half is sent to the geometry of `ℙ^2`" | A13 / `sec229.md` item 4 | **(c)**: §229.4's `8n'^6` "accident count on explicit points, not a structural statement" is superseded by G18.3 (`O(n'^4)`) and refuted in kind by §252.2 (`Θ(n'^3)`, structural) |
+| 8–9 | 3993, §231 | §228–§230 | numbering note "held in the gate" | — | **(a)**; replace by "never committed; see §252.8" |
+| 10 | 4018, §233 | §232-round | attribution Rédei–de Bruijn–Schoenberg | `LANE_I_CODING.md:528`; `audit_refs_listdecoding.md` | **(a)** → I-lane (`[S]`, from memory there) |
+| 11 | 4024, §233 | §232 | (Match) as a statement | A14; trivial — re-derived below | **(a)** → finding 6 of this entry |
+| 12 | 4026, §233 | §232 | rhetorical | — | **(a)** |
+| 13 | 4034, §233 | §232.4 | deficiency `−5` for (Rank₂-flat) | A14 / `sec232.md` item 4 | **(b)**; low risk (three relations have rank `≤ 3`; `N = 8`) |
+| 14 | 4038, §233 | §230.1 | "gluing is dead" `[X]` | G17.1 | **(b)** |
+| 15–16 | 4057, §234 | §230–§232 | "twelve is under the cut, and the splitting brought it to eight" | G19.2 | **(c)** — Part 1 finding 2 |
+| 17 | 4104, §236 st. 5 | §232 | (Match) measures the shortfall `−5` | A14 | **(b)**, low risk — **load-bearing** |
+| 18 | 4106, §236 st. 6 | §229.2 | the direction lemma | A13; hub half follows from `B_{c⊔\{x\}} = A_c − xB_c`, which R6 finding 1 verified | **(a)** hub half → R6.1; **(b)** reflection half (`g = Y+τ_S`), never checked |
+| 19 | 4106, §236 st. 6 | §230.1 | `e^* ≥ 4` closes with the entropy-free constant | G18.1 `←` G16.4, G17 | **(b)** — **load-bearing** |
+| 20 | 4106, §236 st. 6 | §229.1 | the hub count "**now a theorem**" | A13; R6 findings 1–3, R7: *sound with three wording repairs and 1(b) narrowed* | **(a)** → R6.1–3 + R7, **with the repairs** — **load-bearing** |
+| 21–22 | 4110, §236 st. 7 | §228.5, §229.3 | (Step B-2), and the `0.45` bits | A12, A13 | **(c)** for §228.5 as printed (equality clause, R6.12; fibre `1/n'` → `(r−2)/n'^2`); **(b)** for §229.3 (R6 findings 5–7 blocking, unfixed) — **load-bearing** |
+| 23 | 4110, §236 st. 7 | §230.3 | (Inv) | G18.5 | **(c)** — §252.2; and the attribution "Lane A" is wrong |
+| 24 | 4110, §236 st. 7 | §232 harness | "the residue is exactly `165`" | `experiments/ns1007_match_inv.py` | **(c)** as a *residue*; the count is `[T]`, unreviewed |
+| 25 | 4155, §238 | §232 | "same species as the (Inv) residue" | — | **(c)**, rhetorical |
+| 26 | 4206, §241 | §230 | the sheet-parity descent | G19.2, G22.4(b) | **(c)** — Part 1 finding 2 |
+| 27–28 | 4229–30, §242 | §230.2 | §170(C) `=` the secant census at `m = 2` | G18.2–4, `⟨any⟩`; R14 read G18 whole and used G18.3; R15 checked its identification with chords | **(a)** → G18.2–4 |
+| 29 | 4307, §246 | §230 | "`t = N−a` (… §230's rotation)" | not in `sec230.md` (no "rotation" there) | **(a)**, but the pointer is wrong at source — drop it |
+| 30 | 4529, §250 | §229.3 | "O026 §169's `2/(n'−m+1)` is the entire proved part" | O026 §169 itself; R6 finding 6 ✓ | **(a)** → O026 §169 |
+| 31 | 4566, §251 | §232 | "residue is the 165 pairings" | — | **(c)** — already `[X]` by §252 |
+
+**Totals (recounted row by row):** **(a)** `16`, **(b)** `6` (counting the split row 18 as (b)), **(c)** `9` — `31`.
+
+**6. `NOTE` — (Match) itself is `[P]` `⟨0⟩` and can be banked in one line; its table cannot.** In the basis `\{ζ^a\}_{a<n/2}`
+the coefficient of `ζ^a` is (terms at `a` with sign `+`, or at `a+n/2` with sign `−`) minus (the reverse); it vanishes iff
+the two groups have equal size, i.e. iff the terms pair off with *equal exponent and opposite sign* or *antipodal exponent
+and equal sign* ✓ — a fixed-point-free involution `π` with `⟨A_k − A_{π(k)}, b⟩ ≡ \tfrac n2[ε_k = ε_{π(k)}]`. **But §232.3's
+table is `[X]` in its first row and `[C]` in the next two:** "(Inv): `ρ = 6`, `ρ−N = 0`, a bounded conductor-free list" is
+the rigidity slip of §252.9 — the altitude pairing has rank `3` (G27.5) and carries a `Θ(n'^3)` family — and §232's own
+fence says the ranks were *"not done"*. **"Two hubs: `ρ = 10`, sporadic — which makes §229.1(c)'s `Θ(1)` unconditional" is
+the same inference from the same unverified column.** That sentence is the one to worry about: it is what §236 step 6's
+"now a theorem" silently leans on for hub *multiplicity* (R6 accepted the classification, not the multiplicity — A13 itself
+lists it as "the one structural unknown left").
+
+**7. The citations that are load-bearing for §236's contradiction argument.** *(i)* **Step 6, §230.1** (#19): the `e^* ≥ 4`
+half of the twisted-layer bound — ungated (G16.4, G17, G18.1); without it step 6 is `[C]` throughout, not `[P]`/`[C]`.
+*(ii)* **Step 6, §229.1** (#20): the hub count — repointable to gated content, **but only the classification**; hub
+multiplicity rests on §232.3's second row. *(iii)* **Step 7, §228.5/§229.3/§230.3** (#21–23): (Step B-2) and (Inv) — refuted
+as printed; §252.7 already says step 7 no longer closes. Step 5's §232 (#17) is load-bearing in name only: (Rank-core) is
+`[C]` either way, and `−5` is arithmetic. **Net: §236 is "seven steps, four proved", with step 6 `[C]` and step 7 `[X]`**, and
+its closing paragraph ("five of the seven steps are proved"; "one is a finite computation with `165` cases left") is `[X]`.
+
+### Part 3 — triage of §231–§245 (headers and boxed statements read; items in full only where marked †)
+
+| § | what it claims at `[P]` | rests on | used later by | risk |
+|---|---|---|---|---|
+| 231 | the three-part template (`[P]` "on our side") | §216–§226; literature from memory | nothing | **low** — `[D]`; fix the numbering note |
+| 233† | rigidity `=` the diameter; shortening `↔` puncturing, `μ+k ≤ p`; the index `ρ_π − N` | the four-line proof (sound); §212.4; **§232's table** | §234, §236, §238, §240.1 | **needs gate** — item 3's "`≥ 0` means sporadic" is the §252.9 slip stated as a principle; `[X]` on the (Inv) instance |
+| 234† | `δ^* ≤ (1−ρ) − 3/n` "for every rate and every budget" | the staircase `[C]`, §216 | nothing in §246–§252 | **needs gate** — a bound on the prize quantity; the title drops "given the staircase" and the side condition "the `n/2`-gon's quotient hides more than `B`"; item 3 carries Part 1's slip → **`[X]`** on "brought it to eight" |
+| 235 | binary exponents; a clique is a tower of diameters; agreement in orbit quanta; `a^* = \lvert H^*\rvert+1` `[P]`/`[C]` | §198, §233.1 | §234 | **low**, expository; "nothing else cancels" is `⟨0⟩` and untagged |
+| 236† | the seven-step contradiction | everything | handoff (RANKCORE), §238 | **suspect** — Part 2 finding 7 |
+| 237 | cliques `=` ultrametric balls; every ball sums to zero | §235.2 | nothing | **low**; field tags missing |
+| 238† | `v_u(\det) ≥ j−1` for every minor (`[X]` on §221.3); Fitting gap; `[T]` "the smallest number that kills the family is `4`" | row reduction mod `u` (looks sound, one line); an unnamed harness | §241.3, §243 | **needs gate** — item 1 probably fine; item 3's harness is not named in the text |
+| 239 | "the division is always by `2`" | §237 | nothing | **low**, `[D]` in substance |
+| 240† | the factorisation (Rank-core)`_r ⟺` (Rank-core)`_0 +` no alias cores; "no residual rigidity over `𝔽_r`"; **the gate, adjudicated** | lifting lemma (C-lane); NS1003 §47 | §249.8, A25.6, §252, R14–R16 | **needs gate, first in the queue** — item 3 is correct (re-derived above) and is what Part 1 runs on; item 2's "(Match) has no content over `𝔽_r` at all" and "alias space has dimension `n/2−1`" are strong `[P]` claims I did not check; item 4's "out of reach permanently" is a `[D]` wearing `[P]` |
+| 241† | (Inv) closes over `𝔽_r`; (GR_r) finite flat; the `55`-class hyperplane | G19/G22, C-lane; two harnesses | §251, handoff | **suspect** — item 1: §252 + Part 1 above; item 2(b) "`\#\mathrm{Bad}(𝔽_r) ≤ \deg = \#\mathrm{Bad}(ℂ)`" is conditional on a flatness nobody has, yet reads as a gain; item 3 `[T]` ungated |
+| 242 | the osculating flag `=` the Wronskian filtration | §211.3, G18.2–4 | nothing | **low** |
+| 243 | pair rotation: a relation survives `⟺ v_i + v_j = 0` | one line, checks ✓ | nothing in §246–§252 | **low**; item 4 is `[C]` |
+| 244 | fold `=` decimation; "spectral gap forces periodicity" | NS1003 §65 (`⟨0⟩`) | §245, §246, handoff | **low** — dictionary; the needed statement is correctly marked as needed, not proved |
+| 245 | priority `[X]`; literature negative `[S]`; the native statement `[C]` | §109, §137; literature | §246 (retracts §245.4 — gated in R8/R9) | **low** — already handled |
+
+**Queue, in order:** §240 items 1–2 (everything `⟨r⟩` in §246–§252 cites §240.2); then §236 rewritten against Part 2;
+then §233.3 with §232's table; then §234; then §238.3's harness; §241.2(b).
+
+`VERDICT (descent): gap` — (Transfer) and (Inv′)`⟨r⟩` are **`[P]` under `r^{4/ν} > 144` in the single-polygon setting, which is
+all that §252 item 5 and §251 item 6 consume, and the "ungated descent" conditional can be removed there**; in the
+two-polygon setting they are `[P]` for `μ(D) < r^{2/n'}` and **`[C]` — (C-res′) — beyond**. `[X]` needed on G19.2's "at most
+`8`", G22.4(b) and its box, §234.3's last sentence, §241.1's descent sentence, §252 item 4's "one conductor down, has mass
+`≤ 72`", and on my own R14 finding 2's phrase "possible mass `144` … G19's descent" (the descent was not merely ungated; it
+is wrong, and for the consumer that matters it was never needed).
+**Open: (C-res′); term (C) with a `Θ(n'^3)` locus set; hub multiplicity (§232.3 row 2); §236 steps 5–7; the gating of §240;
+(Mult-2)'s tangent case; (Loc) at `d ≥ 3`, (Deconv″), (Comb-q), the shifted window, (Rank-core), (D′₂-dom′), (K), (★′).
+The prize is not proved.**
+
+---
+
+## R17. Gate on the §253 draft (R16 turned into a section)
+
+*Round 15b, one pass. **Opened:** the draft whole; the banner of `notes/lanes/drafts/DRAFT_sec229.md`; my R16 and its toy
+outputs. One new private check: `2` has order `294912` modulo `1179649` and the least residues of `μ_{32}` there are
+`1, 24372, 154032, …` — that prime is **not** degenerate. **The prize is not proved.***
+
+**1. `FIX` — check (1): the wording over-claims by one clause; and the honest version is a small gain.** *"(Transfer) and
+(Inv′)`⟨r⟩` are `[P]` for every determinant, tangents included"* runs two statements together: (Transfer) is a statement
+per determinant, (Inv′) is not, and (Inv′) is about **chords**. Write: *"**(Transfer) is `[P]` for every determinant, tangent
+lines included; hence (Inv′)`⟨r⟩` is `[P]`**"* — and add what the tangent coverage actually buys: **(Mult-2)`⟨r⟩ ⟸`
+(Mult-2)`⟨0⟩`** (any four lines of `𝒜` through a non-dihedral, non-vertex point of `ℙ^2(𝔽_r)` are four such lines in
+characteristic `0`, by the same three-line argument), so **(Mult-2) is now a single characteristic-`0` statement, `[C]` only
+through its tangent case.** The `72` bound is safe where it is used: chords through a common non-vertex point share no
+endpoint, so the six points are distinct ✓. *Title:* "`[P]` outright" → "`[P]` under one inequality".
+
+**2. `FIX` — check (2): right consequence, and one sentence of item 4 is my error, inherited.** "§252 item 2's `[T]` rests on
+that prime alone" ✓ — and that prime is sound (above). **But *"none from `p = 4129` upward"* is not what the run shows**: it
+tested six primes (`4129, 65537, 114689, 1179649, 26873921, 26874017`), not a range; only `p > 72^4` is covered by the gate.
+Write *"none at the six larger primes tested"*. Corrected in R16 in place, marked `[X]`.
+
+**3. Check (3) ✓, with two marks.** The (Inv) row is verbatim ✓. The two-hub row is a **paraphrase** inside quotation marks —
+`sec232.md` reads *"sporadic, not a family — which makes §229.1(c)'s `Θ(1)` unconditional"*; quote it or drop the marks.
+*"the altitude pairing has rank `3`"* is G27.5's orbit table, **`[T]`, unreviewed** — attribute and tag it. (The refutation
+does not depend on it: a `Θ(n'^3)` family of non-degenerate solutions cannot come from a pairing of rank `N`, whatever the
+rank is.)
+
+**4. Check (4) ✓.** `∏_{k\,\mathrm{odd}}(a + ζ_{16}^k) = a^8 + 1`, so `N(1+2ζ_{16}) = 2^8(2^{-8}+1) = 257`, prime, `≡ 1 \pmod{16}` ✓;
+parts `D_0 = 1`, `D_1 = 2`, masses `1`, `4` ✓; `257^{1/4} = 4.0039 < 5` ✓.
+
+**5. `FIX` — check (5): one of the nine is mis-stated.** *"§238's and §241's uses of the descent"*: **§238 does not use the
+descent.** Its citation (R16 row 25) is *"the same species as the (Inv) residue of §232"* — `[X]` because the residue is
+retired. Only §241's is the descent. The other eight are right. *Also:* "16 repointable to **gated lane entries**" — several
+repoint to O026 §169, the scout's file, this file, or are notes with no mathematics; write "repointable to existing content".
+
+**6. Check (6) ✓ — item 7 contains no verdict I did not give.** Grades, order and reasons match R16's table; "§242–§245" is
+the right compression; A25.6 may be added to §240.2's citers.
+
+**7. `NOTE`.** Items 1, 2, 3(b), 6 transcribe R16 correctly. The pointer plan (§234, §236, §240 queue note, second pointer
+under §241 and §252) is right and sufficient; §238 needs none. The banner is accurate. Item 3's "and nothing else" is
+correct for `R_2 ≤ 10ν^2` (it uses (Inv′), `t_A ≤ 2`, and two dihedral `A`).
+
+`VERDICT (§253): commit with the fixes` — four one-clause edits: split the (Transfer)/(Inv′) sentence and add
+(Mult-2)`⟨r⟩ ⟸` (Mult-2)`⟨0⟩` (finding 1); "the six larger primes tested" (finding 2); mark the paraphrase and tag the rank
+`[T]` G27.5 (finding 3); §238's citation is the residue, not the descent, and "existing content" (finding 5). No second pass.
+**Open: (C-res′); the gating of §240, §233.3, §234, §238.3, §241.2(b) and the four drafts; term (C); (Mult-2)'s tangent case
+in `⟨0⟩`; (Loc) at `d ≥ 3`, (Deconv″), (Comb-q), the shifted window, (Rank-core), (D′₂-dom′), (K), (★′). The prize is not
+proved.**
