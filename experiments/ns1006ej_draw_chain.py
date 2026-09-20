@@ -33,7 +33,7 @@ box("T2b", 880, 300, 270, 62, ["T2b  rung two on the quotient", "ternary family 
 # open links
 box("F", 30, 440, 400, 78, ["(star)/(F)  the fold loses nothing", "proved: two-term (T1), contracted two-term (Thm A),", "pencils, families, small-span flats, full classes"], "0", proved=False)
 box("A", 450, 440, 220, 78, ["proved cases of (F)", "T1: two-term, 2M/3 &lt; a &lt;= M", "Thm A: contracted, incl. a = 8193"], "0")
-box("B", 30, 580, 400, 62, ["Step B  exact census with holes", "K_L C_1 + E_F &lt;= B = 13.28 C_1;  known 2.62 C_1"], "0", proved=False)
+box("B", 30, 580, 400, 62, ["Step B  exact census with holes", "K_L C_1 + E_F &lt;= B = 13.28 C_1;  known 2.74 C_1"], "0", proved=False)
 box("ST", 470, 580, 330, 62, ["staircase: three levels per octave", "a* = M+1  or  2M;  delta* = 1 - N/n - a*/n"], "0")
 box("SP", 880, 440, 270, 62, ["(star')  distinctness mod r", "84-dim lattice, about 2^55 nodes"], "r", proved=False)
 box("K", 880, 580, 270, 62, ["(K)  reduction mod r adds nothing", "gates r^(2/h); (K-a) weak transfer"], "r", proved=False)

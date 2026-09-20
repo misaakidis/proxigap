@@ -34,7 +34,7 @@ identifier inside notes, figures or harnesses (`AGENTS.md:71`).
 - **Two periods.** `M_i = 2^{⌈\log_2a⌉}` (parity, windows, islands; `d = M_i − a`) and `M_h = M_i/2` (carriers, holes,
   folded pencil; `s = a − M_h`). Prize rung `a = 8193`: `M_i = 16384`, `M_h = 8192`, `s = 1`, `n' = 128`, `k' = 64`.
 - **Census unit** `C_1 = \binom{n'−1}{k'−2} = \binom{127}{62} = 2^{123.13}`; budget `B = 2^{126.857} = 13.28\,C_1`;
-  one carrier `≤ 2.03\,C_1`; five-set pencil `2.62\,C_1`.
+  one carrier `≤ 2.03\,C_1`; five-set pencil `2.62\,C_1` *(`[X]`: `2.74\,C_1` with the hole placed and a carrier root in every clique — Lane A, A5.3; chain note §3)*.
 - **Field tags** on every statement: `⟨any⟩`, `⟨0⟩` (uses the `ℤ`-basis, Galois, Kronecker or Lucas), `⟨r⟩`.
 - Certificates: `(φ_u + γφ_w)(X^jV_T) = 0`, `j < a`, not both words zero there; series form: `S_γΛ_T` silent on
   `[t, N)`; position form: `u + γw` agrees with a codeword on `T^c`.

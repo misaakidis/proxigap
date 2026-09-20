@@ -154,7 +154,7 @@ part of size `4` (in T3(c)'s language, half-clique holes). Islands being slack (
 of period `M_i = 2M_h` count as satisfying (F).
 > **Step B** `⟨0⟩` `[C]` — *the exact maximum of the folded problem with the hole condition,* in units of `C_1`:
 > layer 1 (pure clique unions, rung one on the `n'`-gon: `≤ 2.03\,C_1` for one carrier, T2) plus layer 2 (twists,
-> rung two on the `2n'`-gon). Known: five-set pencil `2.62\,C_1 = 1.35\binom{128}{62} = 2^{124.51}`, `π`-pencil
+> rung two on the `2n'`-gon). Known: five-set pencil `2.62\,C_1 = 1.35\binom{128}{62} = 2^{124.51}` *(`[X]` Lane A, A5.3, verified: O026's counts never reserve the label of the hole's clique, so `1.35\binom{128}{62} = 2.62\,C_1` is the census of no line; with the hole placed the five-set pencil has `1.348\,C_1` (one carrier root), `1.643\,C_1` (root on the lifted five-set) and **`2.740\,C_1 = \binom{128}{63} + 5\binom{124}{61} + \binom{123}{60} = 2^{124.58}`** (a carrier root in every clique) — given distinctness. Known lower bound: `2.74\,C_1`; room `10.54\,C_1`, a factor `4.85`.)*, `π`-pencil
 > `1.82\,C_1` (O026 §162–§164). Needed: `K_L ≤ 13.28` minus `E_F/C_1`. `PRIZE_GRAPH.md` O2 carries the same
 > statement as "(S1): every pencil's pierced family lies in `≤ 14` classes".
 > **(K)** `⟨r⟩` open — *reduction mod `r` adds nothing at the worst line.* Proved: no alias below the gates
@@ -230,7 +230,7 @@ with one of the two terms already zero.
    circle it is a clique-by-clique fibre of one polynomial, first instance the twisted set. Note §205 (the certificate as an `n' × M` matrix; periodic `⟺` rank one): **spread inequality** `⟨any⟩` — any `k` cliques carry at most `(k−1)M` points of a rank-`k` base, so a base with `e` missing cliques meets `≥ ke/(k−1) ≥ e+2` cliques (valid over `𝔽_r`); **Theorem E** `⟨0⟩` — a rank-two base meeting exactly `2e` cliques is a half-coset union (equality `⟹` pencils with four polygon fibres `⟹` R⁺); rank two reduces to a primitive case, open as **(Rank₂)**; (Rank) for general `k` is O026 §138(f)'s (A1′). Note §206: every base is the pull-back of a primitive one `⟨any⟩`; the real form in every rank (a trigonometric curve and a moving slab) `⟨0⟩`; **Theorem E_k** `⟨any⟩` — equality `p = ke/(k−1)` forces every part to be a clique minus one coset of `μ_{M/k}` (so Theorem E holds over `𝔽_r`: a rotation count replaces R⁺); primitive rank-two bases have `e ≤ 8` at `n' = 128` `⟨any⟩`; `[X]` a base of rank `≥ 3` can contain `M/2` arbitrary points (**padding**: a half-coset core one half-octave higher), so (Rank) must be stated for *cores* — (Rank-core) — and `\mathrm{Bad}(a) = ⋃_{a'≥a}\mathrm{Bad}^{\rm core}(a')`. Missing: a mechanism for lines whose certificate
    conditions are not termwise — equivalently, O026's (S1-rec) for a non-empty pair-free twist (§126), whose last
    residue over `𝔽_p` is (IB) of O026 §145.
-2. **Step B** `⟨0⟩` — T3(c) with holes, layers 1 and 2, `K_L ≤ 13.28 − E_F/C_1`; known `2.62`.
+2. **Step B** `⟨0⟩` — T3(c) with holes, layers 1 and 2, `K_L ≤ 13.28 − E_F/C_1`; known `2.74` (`[X]` was `2.62`; see §3).
 3. **(K)** `⟨r⟩` — with sub-goal (K-a).
 4. **(★′)** `⟨r⟩` — finite.
 
