@@ -1100,3 +1100,61 @@ families are found by looking for a symmetry; the open question is always whethe
 and eps_mca being a maximum over lines, a measure-zero stratum is as dangerous as a generic one.*
 
 **The prize is not proved; as of this section the conjectured value `a^* = M_h + 1` is in doubt at rate `½`.**
+
+---
+
+## 27. The induction, continued with G28 accepted: the corrected target, the census as a sum over the stabiliser, and the one obstruction that remains (2026-09-21; ungated; `[C]` where it rests on G28)
+
+*G28 (the reflection stratum is over budget at rate `½`, `n' = 128`) and G29 (the pointwise-stabiliser trichotomy) are
+taken as established here, at the user's instruction; the distinctness "keys `≈` values" is taken with them. This section
+is the safety-side induction rebuilt on that basis.*
+
+**27.1 The target moves down one octave** `[C]` (given G28) `[T]` (the numbers). The staircase's level `L1(M)` is not the
+clique census `\binom{n'−1}{k'−2}` but is dominated by the **reflection census** `≈ \tfrac14[t^{m'}](1+3t+t²)^{n'/2}`. At rate `½`:
+> `n' = 128`: reflection stratum `2^{142.91} > B = 2^{126.857}` — **rung `8193` is unsafe**; `n' = 64`: `2^{69.08} < B` — safe.
+
+So the largest clique size whose *reflection* census exceeds the budget is `M = 8192`, hence `a^* ≥ 2·8192 = 16384`, and the
+next candidate is the `n' = 64` octave at `a = M+1 = 16385`. **The corrected answer point:**
+> **`a^* = 16385`, `t^* = 507903`, `δ^* = ½ − 1/64 − 2^{-20} = 0.4843740…`** — one menu row below the conjecture (§26.4).
+
+`[D]` In the image (§17): the window arc is now one side of the **`64`-gon**, the error chord is `2\cos(π/64)`-short of the
+diameter, and FRI needs `134` queries at rate `½` in place of `131` (§20.3). The `±`/self-duality reading of §26.3 stands:
+the adversary's stratum is the reflection, and it bites at rate `½` because that is the self-dual point.
+
+**27.2 The inductive identity — Theorem S, restated** `[C]` (G29). The certificate system of a line has generic rank `3`
+(§25's scroll); a family of certificates is a rank drop to `1`, and each drop is forced by one element of the pointwise
+stabiliser `\mathrm{Stab}_{\rm pt}(ℓ)` (the dihedral `g` fixing the pencil up to a scalar). Hence
+> **`\#\mathrm{Bad}(ℓ) = Σ_{g ∈ \mathrm{Stab}_{\rm pt}(ℓ)} N_g(ℓ)`,** `N_1` `=` layer one (the antipodal rotation every pencil
+> carries), `N_{\rm refl}` `=` the mirror family, `N_{\rm rot}` `=` the comb — **and there is no fourth term**, because a
+> symmetry contributes iff it has a `≥2`-dimensional eigenspace on `F[Y]_{≤m'}`, which forces reflection or `\mathrm{ord} ≤ (m'+1)/2` (the comb).
+
+*The set-stabiliser modulo the point-stabiliser acts by `γ ↦ −γ` and halves each `N_g` — it is safety, not danger (§26.2).*
+
+**27.3 The descent of the pair `(ℓ, \mathrm{Stab}_{\rm pt})`** `[P]` (Lemma D, G29, re-checked here on the numbers).
+`p : D_{n'} ↠ D_{n'/2}` has kernel the antipodal rotation — *exactly what the fold kills* — and preserves reflection type
+(`s_c` is vertex-type iff `c` is a square, a property inherited one octave down). So **`\mathrm{Stab}_{\rm pt}(ℓ_1) ⊇
+p(\mathrm{Stab}_{\rm pt}(ℓ))`**: symmetry descends, and the `π`-pencil is edge-type at every octave (no mirror pair
+degenerates to an antipodal pair prematurely). This is the fold test the family owed, and it passes.
+> **Corollary (the safety side, regimes (b) and (c)).** A line whose horizon stabiliser is a reflection has its census
+> counted by G28 (`2^{69} < B` at `n' = 64`); one whose horizon stabiliser is a rotation is a comb and is counted by
+> Theorem L (`≤ 2.03\,C_1`). *Both regimes are under budget at the corrected octave.*
+
+**27.4 The one obstruction — `\mathrm{Stab}_{\rm pt}` can GROW, and `ε_{\rm mca}` is a max** `[C]`, the crux. Descent gives
+`⊇`, not `=`: a line **generic at `n'`** can acquire a reflection at `n'/2` (each `\bar g` has two lifts `g, ζg`, and `ℓ`
+may be symmetric for neither while `ℓ_1` is symmetric for `\bar g`). For the *safety* induction this is not a loss — more
+symmetry means a more structured, countable census — **except that the count must be uniform over the `≈ \binom{2n'}{2m'}`
+lines folding to a given horizon line, and `ε_{\rm mca}` is a maximum, so a measure-zero acquired-symmetry stratum is as
+dangerous as a generic one.** Concretely the remaining statement is regime (a):
+> **(Gen) `[C]`.** *A line whose horizon stabiliser is trivial has `\#\mathrm{Bad} = O(1)·C_1`* — first moment
+> `O(\binom{2n'}{2m'}/q²)` (a twist needs two independent coincidences), *provided no such line acquires a scalar-acting
+> symmetry at a lower octave.* The proviso is not a measure statement; it needs the **classification** that the only
+> scalar-acting symmetries are the reflection and the comb (G29's eigenspace count gives this at a *fixed* octave; carrying
+> it through the tower for a line that is generic above and symmetric below is what is open).
+
+**27.5 Ledger, at the corrected target.** *Proved, unconditional:* Theorem U (attack: `a^* ≥ 2M` once the reflection
+census exceeds `B`, `⟨any⟩`); Theorem L (layer one `≤ 2.03\,C_1`, every line, `⟨any⟩`); the descent of symmetry (Lemma D,
+`⟨any⟩`). *Established given G28+G29 and keys `≈` values:* the answer point `a^* = 16385`; regimes (b), (c) under budget.
+*Open, and now isolated to three items:* **(Gen)** — the generic regime uniform over the tower; the **correlated block `D`**
+(§21.2, a horizon list size, `10.3` bits from the trivial bound); and **(K)** — every `⟨0⟩` input transferred to `𝔽_r`
+(§14, §24.4). *The induction closes iff these three do.* **The prize is not proved; the working target is now
+`δ^* = ½ − 1/64 − 2^{-20}`.**
