@@ -227,7 +227,7 @@ with one of the two terms already zero.
    coverings and small-span flats (T3(e)); full classes (T3(d)). On comb lines with monomial carrier at full window (note §204):
    **Theorem C** `⟨any⟩` — a certificate with at most one missing clique carries no new parameter (valid over `𝔽_r`);
    **Theorem D** `⟨0⟩` — with two missing cliques it is periodic unless `|μ_0| = |μ_1|` (mirror law), and on that
-   circle it is a clique-by-clique fibre of one polynomial, first instance the twisted set. Missing: a mechanism for lines whose certificate
+   circle it is a clique-by-clique fibre of one polynomial, first instance the twisted set. Note §205 (the certificate as an `n' × M` matrix; periodic `⟺` rank one): **spread inequality** `⟨any⟩` — any `k` cliques carry at most `(k−1)M` points of a rank-`k` base, so a base with `e` missing cliques meets `≥ ke/(k−1) ≥ e+2` cliques (valid over `𝔽_r`); **Theorem E** `⟨0⟩` — a rank-two base meeting exactly `2e` cliques is a half-coset union (equality `⟹` pencils with four polygon fibres `⟹` R⁺); rank two reduces to a primitive case, open as **(Rank₂)**; (Rank) for general `k` is O026 §138(f)'s (A1′). Missing: a mechanism for lines whose certificate
    conditions are not termwise — equivalently, O026's (S1-rec) for a non-empty pair-free twist (§126), whose last
    residue over `𝔽_p` is (IB) of O026 §145.
 2. **Step B** `⟨0⟩` — T3(c) with holes, layers 1 and 2, `K_L ≤ 13.28 − E_F/C_1`; known `2.62`.
