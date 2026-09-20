@@ -1033,3 +1033,70 @@ the second term being layer one and its reflections (§19, §23). **The open qua
 of distinct `w`-record vectors `W(T)` realised by non-clique certificates** — the same `E_F` as before, in the scroll's
 coordinates. Nothing here bounds it; the torsion-points bound of §24.3 applies *within* one curve and says nothing about
 how many curves there are. **The prize is not proved.**
+
+---
+
+## 26. Insights after the candidate refutation (2026-09-21): what I got wrong, what the image predicted, and what is now the question (ungated; `[D]` throughout unless tagged)
+
+*Written after lane entries G28 and G29 (`notes/lanes/LANE_G_GEOMETRY.md`; commits `8b748c88`, `68e13bcd`, by a parallel
+session). **I have not verified G28's item 8 nor re-derived G29**; they are cited, not endorsed. The standby lanes spawned
+in this session no longer exist.*
+
+**26.1 `[X]` Three statements of mine that do not stand.**
+ *(i)* "Twists `≈ 0.25\,C_1`, stable in `n'`" (§5, §19.4, §21.5): that number is the **net excess** `(\#\mathrm{Bad} − C_1)/C_1`.
+From the same exact tables the twist term is `10/21 = 0.476\,C_1` at `n' = 8` and `4241/5005 = 0.847\,C_1` at `n' = 16`,
+while layer one of the same line *falls*, `0.762 → 0.406`. **Two sizes showed a plateau because a rising curve crossed a
+falling one.** *Rule adopted: nothing is called stable on two sizes, and a sum is never reported as one of its terms.*
+ *(ii)* §23.4's conditional bound `4.03\,C_1` assumed one mirror certificate family of size `≤ C_1` per reflection. G28's
+family is larger than that union bound allows for — it uses **transversal** mirror pairs of *half*-labels, a third way to
+half-use a mirror class — so §23.3's count (`k'+1` mirror pairs of **whole** labels) is a count of the wrong objects.
+The agreement with the chain note's `3.97\,C_1` was a coincidence of two undercounts.
+ *(iii)* §21.3's "the induction must carry the hole" (already withdrawn in §22.1) is replaced by G28–G29's answer: **the
+induction carries the pointwise stabiliser of the line.**
+
+**26.2 The `±` principle predicted the shape of G29's correction.** §16.1 said: a `+` with its `−` is structure, a `+`
+without one is a defect. G29's refinement is that statement one level up, for symmetries instead of points: a symmetry
+of the line that acts on the pencil by **`γ ↦ −γ`** pairs the bad parameters and *divides* the census — it is harmless;
+a symmetry acting by a **scalar** (both generators in the same eigenspace) leaves every `γ` fixed and *manufactures*
+certificates — it is the danger. *Unpaired points are the defects of a set; unpaired (scalar-acting) symmetries are the
+defects of a line.* The three regimes — trivial, reflection, rotation — are the three kinds of element of the dihedral
+group, and G29 reports that an eigenspace count forces exactly these and no fourth.
+
+**26.3 Rate `½` is the self-dual point — and that is where the danger is.** This document met rate `½` three times as
+the place where things become beautiful: the two `t`'s agree only there (§246 item 0); the complement duality
+`P_TP_{T^c} =` a pure tone is symmetric only there (§16.1); the error chord and the window chord are Thales legs only
+there (§17). G29 reports the fourth: **the reflection stratum is over budget at rate `½` and only there**, because both
+generating functions, `(1+3t+t²)^h` and `(1+2t+t²)^h`, are palindromic and at rate `½` both saddles sit at `t = 1`, where
+the per-class ratio `5/4` is maximal. *The self-duality that makes the picture symmetric is the symmetry the adversary
+uses.* At rates `¼, ⅛, 1/16` the same stratum fits the budget (G29's table, conditional on keys `≈` values).
+
+**26.4 What changes in this document if G28 item 8 stands** `[C]`. Theorem U (§18) and Theorem L (§19) are unaffected —
+they are inequalities, and both were re-checked by Lane G. What fails is the *hypothesis* of §19.3: the twist term
+`X_{σ−1}` alone would exceed the room `11.24\,C_1`. Then:
+ – the horizon is no longer set by the clique census `≈ 2^{n'}` but by the **mirror census** `≈ 5^{n'/2} = 2^{1.161\,n'}`:
+ the rule "about as many sides as the budget has bits" (§17) becomes "`1.161\,n' ≲ \log_2B`", i.e. `n' ≤ 109`, so **`n' = 64`**;
+ – §17's triangle survives with the window arc one side of the **`64`-gon**: `δ^* ≤ ½ − 1/64`, and the error chord is
+ `2\cos(π/64)`-short of the diameter instead of `2\cos(π/128)`;
+ – §20.3's query count moves from `131` to `134` — the practical loss is small; the mathematical one is that Step B is
+ false as an `O(1)·C_1` statement and (★)/(F)'s "pair-free twist of bounded size" is false.
+
+**26.5 Keys are not values — the one thing that decides it.** G28 proves the family and counts **keys**; a refutation
+needs that many distinct **parameters**. This session's exact run (`ns1011` engine, `q = 1179649`) is a warning in the
+scroll's coordinates (§25): at `(32,16,5)`, `n' = 8`, the twist-rich line's `18{,}746` certificates lie on `15{,}599`
+directrix lines, `15{,}560` of them non-clique, **and carry `16` parameters**. At `n' = 8` keys exceed values by three
+orders of magnitude. G28's mechanism for distinctness at larger `n'` is that a twist parameter is a monomial over a
+signed linear form in the real cyclotomic units `\lvert s_c\rvert`, which are multiplicatively independent; that
+controls the monomial part and says nothing yet about the linear-form denominators, and nothing modulo `r`.
+> **The decisive computation, not run by anyone:** count the distinct `γ` of G28's explicit family at `(64, 32, 3)`
+> (`n' = 32`, `≈ 10^9` keys); prediction `≈ 2.6\,C_1 ≈ 7·10^8`. *If it holds, `a^* = 8193` is refuted at rate `½`; if the
+> values collapse as they do at `n' = 8`, G28 item 8 falls and §19.3 stands as the target.*
+
+**26.6 What survives either verdict.** The dictionary of §1 and §9–§17; the octave decomposition and the three defect
+profiles (§8); the descent theorems and the Padé dichotomy for filter-free windows, transparent to comb envelopes (§10,
+§12, §16, §22.2); the finiteness form of the generalised diameter lemma (§13); the gcd formulation and its density bound
+(§14); Theorem U, Theorem L and the scroll lemma (§18, §19, §25). **What never survived a second look was any statement
+of the form "and nothing else happens"** — (Inv), (WE), (PA1), the `0.25`, the `4.03`. *In this problem the structured
+families are found by looking for a symmetry; the open question is always whether the list of symmetries is complete,
+and eps_mca being a maximum over lines, a measure-zero stratum is as dangerous as a generic one.*
+
+**The prize is not proved; as of this section the conjectured value `a^* = M_h + 1` is in doubt at rate `½`.**
