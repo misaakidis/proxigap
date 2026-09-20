@@ -1384,3 +1384,45 @@ lines whose certificate loci are tangent are the symmetric ones**, and that stat
 **The safety side is reduced to (Trans); with G28/G29/keys `≈` values it is the last open link; and the prize is not
 proved.** *(HT), (Inc), (Inc′), (Trans) are one statement in five vocabularies; further "prove it by induction across
 octaves" returns here.*
+
+---
+
+## 33. Riemann–Roch: the transverse count is an Euler characteristic, the census excess is speciality `h¹`, and Clifford's extremal case is the fold (2026-09-21; ungated; `[P]` standard RR facts, `[D]` the reading)
+
+*Riemann–Roch is the native language of this problem — the code is a Riemann–Roch space — and it reframes §32's transverse
+bound as an exact Euler characteristic, the excess as speciality, and (Trans) as "non-special off symmetry". It also
+supplies one exact match: Clifford's equality case is the hyperelliptic curve, which is the fold.*
+
+**33.1 The code is `L(D)`** `[P]`. `RS[μ_n, N] = L((N−1)·∞)` on `ℙ¹`, and RR gives `\dim = \deg + 1 − g = (N−1) + 1 − 0 = N`
+(genus `0`; verified). MCA / proximity is a statement about how the evaluation of `L((N−1)∞)` sits against a received word —
+a Brill–Noether question for the pair (curve, linear system).
+
+**33.2 The transverse bound is `χ`, and on `ℙ¹` it is exact** `[P]`/`[D]`. A certificate is the condition that `u + γw`
+agrees with a section of `L((N−1)∞)` on an effective divisor `S` of degree `N + a` — i.e. that the *error* `e = u + γw − P`
+lies in `L((N−1)∞ − S + …)`. The **expected** number of such `γ` is the Euler characteristic
+> `χ = h⁰ − h¹ = \deg + 1 − g` — §32's transverse count `≈ n'`,
+
+and the **actual** census exceeds it by **`h¹`, the speciality** of the relevant divisor. On the polygon curve `ℙ¹` (genus
+`0`) *every* effective divisor of non-negative degree is **non-special** (`h¹ = 0`, since `\deg K = −2`), so the transverse
+count is exact and there is no excess — **which is precisely why a generic line has `\#\mathrm{Bad} = O(n')`** (§32) and a
+random one has `0` (§31). *The excess census is `h¹`, and `h¹` is where the genus hides.*
+
+**33.3 (Trans) is "non-special off symmetry", and Clifford names the extremal stratum** `[D]`. The census exceeds `n'` only
+when the relevant divisor is **special** (`h¹ > 0`). Clifford's theorem bounds a special effective divisor,
+`\dim\lvert D\rvert ≤ \tfrac12\deg D`, with **equality (besides `0` and `K`) iff the curve is hyperelliptic** — i.e. carries a
+degree-`2` map to `ℙ¹`. **That map is the fold `z ↦ z²`, and its involution is the mirror.** So the maximal-speciality
+stratum is exactly the hyperelliptic/fold locus — the **mirror family** (regime b, G28) — and the comb (regime c) is the
+other degenerate linear system. Riemann–Hurwitz confirms the fold is the relevant cover: `z ↦ z²` on `ℙ¹` ramifies at `0, ∞`
+and preserves genus `0` (`−2 = 2·(−2) + 2`, verified). Hence:
+> **(Trans) `⟺` the certificate divisor of a trivial-stabiliser line is non-special (`h¹ = 0`)** — and by Clifford the
+> special divisors that could raise the census are the hyperelliptic (fold/mirror) and the degenerate (comb) ones, which are
+> exactly the symmetric strata already counted.
+
+**33.4 Where the genus is, and what RR does not do** `[D]`/`[C]`. The polygon is rational, so speciality cannot live on it;
+it lives on the **certificate incidence curve** `\{(γ, T)\}`, whose genus grows with the rung and governs, over `𝔽_r`, the
+count of split members through the **Stepanov** bound `O(g·n^{2/3})` (§24.4) rather than raw Weil (`r` is too large). *RR
+gives that genus — via Riemann–Hurwitz up the fold tower — and turns "how many certificates" into "how special is the divisor,
+i.e. how large is `h¹`".* But **it does not prove `h¹ = 0` off the symmetric strata**: that is (Trans) restated as a
+non-speciality statement, the same wall as §32, `(Inc)`, `(★)/(F)`, `(Loc)`. What RR *adds* is the exact identification —
+**excess census `=` speciality `h¹`, and its extremal locus `=` hyperelliptic `=` the fold** — which is the strongest form
+of "the symmetric strata are the whole story", and it is still a conjecture. **The prize is not proved.**
