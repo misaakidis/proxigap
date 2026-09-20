@@ -277,3 +277,66 @@ i.e. the generating function of the power sums (Newton); its poles are the dark 
 ways: by a **selection rule** — rotation (`M ∤ f`), reflection through two nodes (`f = 0`), full pairing (odd `f`) —
 or **accidentally**, by interference between octaves. "Rich `⟹` symmetric" (§8.7) says: *many dark harmonics need a
 selection rule.* **The prize is not proved.**
+
+---
+
+## 10. Interference across octaves: the exact count, and the proved form of sparsity (ungated; † as in the header)
+
+**10.1 The census** `[T]` (exact: every zero tested modulo two `31`-bit primes at once; harness
+`experiments/ns1012_octave_census.c`; sets containing the point `1`, all sizes). A vanishing record `e_j(T)`, `0 < j < \lvert T\rvert`,
+is **structural** if `j` has no representation `j = Σ2^sj_s`, `j_s ≤ \lvert Q_s\rvert`; **intra-octave** if it has exactly one; an
+**interference** zero if it has two or more.
+
+| `n` | structural | intra-octave | interference |
+|---|---|---|---|
+| `8` | `40` | **`0`** | `4` |
+| `16` | `2032` | **`0`** | `824` |
+| `32` | `1{,}575{,}080` | **`0`** | `816{,}184` |
+
+ *(a)* `[T]` `n ≤ 32`, `[C]` in general: **a pair-free set on `μ_{2^m}` has no vanishing record** — every accidental zero is
+interference between at least two octaves. *(b)* `[P]` the smallest interference zero is `\{u,−u,x,y\}`, `xy = u²`
+(octave `0` contributes `xy`, octave `1` contributes `−u²`), and there are exactly `n(n−4)/4` such sets (`8`, `48`: matches).
+*(c)* `[P]`/`[T]` **interference is lift-invariant**: for a fully paired `T = π^{-1}(T_1)`, `E_T(z) = E_{T_1}(z²)`, so the
+interference zeros of `T` are those of `T_1` at doubled index and every odd index is structural; the census shows it
+exactly — the `n = 32` counts by (lowest, highest) octave `(1,2), (1,3), (1,4), (2,3) = 224, 572, 24, 4` are the `n = 16`
+counts `(0,1), (0,2), (0,3), (1,2)`. *(d)* `[X]` The "interference sparsity" conjectured earlier the same day (at most
+`\log_2n − 2` interference zeros in a run) was **ill-posed**: the `36` runs at `n = 16` with two adjacent interference
+zeros are all `T = π^{-1}(\text{the } n = 8 \text{ accident}) ⊎ \{x\}` — **one** accident `f_2 = 0` seen in both quadratures,
+`c_4 = f_2`, `c_5 = −xf_2`. The right statement is 10.3.
+
+**10.2 The structural gap law is binary expansion** `[P]` `⟨any⟩`. The representable indices are
+`[0,q_0] + 2[0,q_1] + 4[0,q_2] + …`; below octave `σ` the non-representable ones form gaps of length exactly
+`2^σ − 1 − D_σ`, `D_σ = Σ_{s<σ}2^sq_s` (the points of `T` outside full `μ_{2^σ}`-cliques), when `D_σ < 2^σ − 1`. This
+is the lane's law `M − 1 − d` (A25/A26), now a statement about digits. *And no run of zeros, of any kind, is longer than
+`2^σ − 1 − (\lvert T\rvert \bmod 2^σ)` for some `σ` (parity, chain note M4, `⟨0⟩`): structure attains the cap, and
+interference can only help a set whose low octaves are overfull.*
+
+**10.3 The sharp descent** † `[P]` `⟨any⟩`, odd characteristic. Write `T = Q_0 ⊎ π^{-1}(T_1)`, `u = \lvert Q_0\rvert`,
+`A = E_{Q_0} = A_0(w) + zA_1(w)`, `F = E_{T_1}(w)`, so that the even and odd parts of `E_T` are `A_0F` and `A_1F`.
+> **Lemma.** `A_0² − wA_1² = E_{Q_0²}(w)` is squarefree, hence **`A_0` and `A_1` are coprime**.
+> **Theorem.** *Suppose `E_T ≡ Ξ \pmod{z^D}` with `\deg Ξ = d` — a head of degree `d` followed by vanishing records up to
+> `D` — and **`u + d < D`**. Then `Ξ(z) = E_{Q_0}(z)·C(z²)` exactly; in particular `u ≤ d` and `u ≡ d \pmod 2`; and
+> `E_{T_1} ≡ C \pmod{w^{⌈D/2⌉}}` with `\deg C = (d−u)/2`.* **The head factors through the unpaired part and the window
+> descends with no loss: `(d, D) ↦ ((d−u)/2, ⌈D/2⌉)`.**
+
+*Proof.* Split `Ξ = Ξ_0(w) + zΞ_1(w)`. Then `A_0F ≡ Ξ_0` and `A_1F ≡ Ξ_1` modulo `w^{⌊D/2⌋}`, so
+`A_0Ξ_1 − A_1Ξ_0 ≡ 0`; its degree is at most `(u+d−1)/2 < ⌊D/2⌋`, so it vanishes identically; coprimality gives
+`Ξ_0 = A_0C`, `Ξ_1 = A_1C`; and `A_0(0) = 1` is invertible, so `F ≡ C`. ∎ `[T]` Exhaustive at `n = 16`: `1976` windows,
+`872` with `u + d < D`, **`0` violations**; the other `1104` are overfull.
+
+**10.4 The window theorem by induction across octaves** † `[P]` `⟨0⟩`, *the only characteristic-`0` input being the
+diameter lemma M1.* Iterate 10.3: `d_{s+1} = (d_s − q_s)/2`, `D_{s+1} = ⌈D_s/2⌉`. When `d_s = 0` the window is anchored,
+`e_1(T_s) = e_1(Q_s) = 0` forces `Q_s = ∅` (M1), and the ruler of §8.3 finishes. Hence:
+> *If `E_T ≡ Ξ \pmod{z^D}`, `\deg Ξ = d`, and **(U)** `q_s + d_s < D_s` at every octave until the head is exhausted, then
+> `T = Δ ⊔ P` with `P` `μ_M`-periodic, `M = 2^{⌈\log_2D⌉}`, `\lvertΔ\rvert = d`, and `Ξ = E_Δ` — the head is the locator
+> of the islands.*
+
+Compared with the chain note's T1 (`a' > 2d`, via the `3`-twist and Kronecker): no ratio condition and no M3, at the
+price of (U), which is a condition on the set and not on the window. Its contrapositive is the proved form of sparsity:
+> **Interference needs an overfull octave.** *A window not explained by structure forces, at some octave `s`,
+> `q_s ≥ D_s − d_s`: at least as many unpaired points as the descended window is long* — equivalently a defect mass
+> `2^s(q_s + d_s) ≳ D` at that octave.
+
+The `n = 8` accident is the boundary case (`u = 2`, `d = 1`, `D = 3`); the tower-filter orbits of lane entry A26 are
+overfull at octave `0`. **What this does not give:** a *count* of overfull configurations, and anything for a general
+line, whose windows are filtered (§8.6). **The prize is not proved.**
