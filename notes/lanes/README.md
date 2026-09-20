@@ -94,6 +94,32 @@ Round 3 tasks issued: A → Step B mechanisms and their superposition (the exclu
 domination lemma (D′₂-dom); C → the `V = ∞` stratum of (GR_r); I → the partial-burst metric, with a literature
 pass now authorised; S and R on demand.
 
+**Rounds 9–11 (2026-09-20, deconvolution and the central-limit steer).** Note §246–§248; lane entries
+A21–A23, C18–C20, G23–G25, I14–I16, S12–S15, R8–R9.
+- **The round's result is a retraction and a relocation.** §245.4's pointwise (Deconv) is `[X]`: the gap alone
+  forces nothing (Lane I's vacuity lemma, sharpened by R8/R9 into the **minimal-filter lemma** — a filter of
+  degree exactly `a` exists for *every* split locator). Padé uniqueness needs `2t ≤ n−N`; the corpus had
+  banked the same negative in 2026-08 as *"VACUOUS past UD"*. **Every classical tool dies exactly at the
+  unique-decoding radius, which is where the census begins.**
+- **One object, three names** (I14, G23): kernel scroll `=` key-equation solution module `=` Kronecker kernel
+  of the syndrome pencil; (Q) `=` "the split points of the scroll are the periodic ones".
+- **The half-coset family is not a counterexample** to any correct form — sub-extremal for incidence (G24),
+  sharp for the fibre theorem (C19), the descent's fixed point (A22). Three different statements, not one.
+- **The descent** (A22, I15): NS1002 §27 made into a machine; restriction of scalars along `F[w] ⊂ F[z]`; the
+  rank doubles and `Σε_i` (the **McMillan degree**) is conserved; splitness descends as a norm whose fibre is
+  the **sheet group**; `t/(n−N)` is a descent invariant. Machine `⟨any⟩`, base `⟨0⟩` (C19).
+- **The law's variable is the excess** `e = L−q`, a Toeplitz rank deficiency `=` a Padé block (I16); A22(d) is
+  `[X]`, refuted symbolically and by `experiments/ns1010_deconv_law.py` (R9 found and I fixed a window
+  artefact in it). The corrected form is NS1002 §27(c) under `L \mapsto e`, and **(Comb-q)** is the named
+  obligation without which it says nothing about certificates.
+- **The central-limit steer** (user): the Littlewood–Offord signs **are** the sheet variables; the mass gate
+  and the Halász sum are one moment method at two dual groups (C20); `w = c`, `d` a separate axis (G25);
+  `halasz_w2_proof.md` gives a **free** second verified family for (Loc); the break is Halász's step 3, i.e.
+  §171's `R_k^±` for a **Möbius** step. **Zero prior citations** of the July cluster — a retrieval failure now
+  fixed in the scout's index (S14).
+- **The obstruction, one sentence, two vocabularies:** *line-dependent coefficients have no height, so the
+  gate cannot weigh them, and no energy bound, so Halász cannot average them.*
+
 ## Taking over (for the next orchestrating agent)
 
 - Read in this order: **`notes/HANDOFF_20260920_LANES.md`** (the current handoff); `notes/HANDOFF_20260920_CHAIN.md`; `notes/THE_PROOF_CHAIN_20260920.md`; orthocentre note §205–§213
