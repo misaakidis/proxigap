@@ -45,6 +45,8 @@ As in `HANDOFF_20260920_CHAIN.md` §1, plus, from this part of the session:
 | §214 | the (★′) count: a rigorous **Hölder cut** brings the tree from `2^{54}` to `≈ 2^{39}` nodes; run in progress (§4) |
 | §215 | beyond RS: census of any linear code `=` points of a line on the `t`-secant flats of the dual projective system; every group code has the tower; **(Q_gen)** `[C]`: proximity gaps up to capacity hold *modulo symmetry*; three falsifiable predictions (prime-order, binary additive, circle domains) |
 
+*Added after this handoff was first written:* **§216** — "capacity minus symmetry" made exact: the symmetry is the critical subgroup `H^* = μ_{8192}` of the rotation group (index `128`), and `δ^* = \tfrac12 − 1/[G:H^*] − 1/n = \tfrac12 − \tfrac1{128} − 2^{-20}`, conditional on the open statements.
+
 **Corrections integrated:** chain M2 is `⟨any⟩` (Lane C); §206.4's `e ≤ 8` needs primitive period `M_1 ≥ 128` (Lane C);
 **known lower bound for Step B is `2.74\,C_1`, not `2.62`** (Lane A, A5.3: O026 never reserves the label of the hole's clique) —
 marked in the chain note, the chain handoff, §207, and the figure regenerated.
