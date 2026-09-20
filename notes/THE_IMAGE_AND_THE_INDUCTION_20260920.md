@@ -692,3 +692,52 @@ whatever** has more than `B` bad parameters. Theorem U's construction gives `≤
 interference (H1′ — §10–§16 prove structure only for filter-free windows and leave the free zone uncounted), and (K).
 **So the geometric `δ^*` is proved as an upper bound with an error of one fine step, and open as a lower bound. The prize
 is not proved.**
+
+---
+
+## 19. The lower bound by induction across octaves: the inequality that *is* proved, and the terms that are not (ungated)
+
+**The lower bound is the prize and is not proved here.** What an induction across octaves does prove is an inequality
+that isolates it, and one clarification: **layer one needs no domination hypothesis.**
+
+**19.1 Fold the agreement set, not the error set.** A parameter `γ` is bad at rung `a` for a line `ℓ = (u, w)` if
+`u + γw` agrees with a codeword on some `S`, `\lvert S\rvert = N + a`, on which `u, w` do not jointly agree. Take the
+octave decomposition (§8.1) of `S`. Folding once turns `RS[μ_n, N]` into the `2`-interleaved `RS[μ_{n/2}, N/2]`
+(`f = f_0(X²) + Xf_1(X²)`), a label `y` agrees fully iff both `±\sqrt y ∈ S`, and so a certificate with `v_0` unpaired
+points is a certificate one octave down at rung `(a − v_0)/2`. After `σ = \log_2M` folds (`M = M_h`, `n' = n/M`,
+`k' = N/M`) the rung has become `\big(a − Σ_{s<σ}2^sv_s\big)/M`: **at `a = M + 1` it is still `≥ 1` only if the low
+octaves of `S` hold exactly one point** — `S = (k'+1` whole cliques`) ⊎ \{x_0\}`, the *near-periodic* certificates (in the
+error set this is a clique with a hole, the tail `(1,…,1)` of §8.2). Every other certificate has at most `k'` whole
+cliques, hence at least `M + 1` points outside them: it is **overfull at the horizon** in the sense of §10–§13.
+
+**19.2 Theorem L (the octave inequality)** `[P]` `⟨any⟩`. *For every line `ℓ`, at the rung `a = M + 1`,*
+> **`\#\mathrm{Bad}(ℓ) ≤ \binom{n'}{k'+1} + D(ℓ) + Σ_{s<σ}X_s(ℓ)`**, where
+
+*`D(ℓ)` counts the bad `γ` having a near-periodic certificate on whose whole cliques `u` and `w` are **both** codewords
+(the correlated block), and `X_s(ℓ)` counts the bad `γ` with no near-periodic certificate whose best certificate first
+becomes overfull at octave `s` (twists at `s = σ − 1`, interference below).*
+*Proof.* Let `J'` be `k'+1` labels. "`u + γw` is a codeword on `π^{-1}(J')`" is a linear condition on `γ` — `M(k'+1) > N`
+points, so restriction is injective on the code — hence it holds for no `γ`, for exactly one, or for all (and then both
+`u, w` are codewords there). So the `γ` with a near-periodic certificate outside the correlated block number at most the
+number of label sets. Everything else is `D` or some `X_s` by 19.1. ∎
+ **Consequence — layer one for every line.** The bound `\binom{n'}{k'+1} = \frac{n'}{k'+1}\binom{n'−1}{k'}` holds for an
+**arbitrary** line, comb or not: *comb-line domination (H2 of §4) is not needed for layer one*; it is needed only inside
+`X_s`. Theorem U (§18) shows this term is attained up to the carrier's hole, so layer one is settled exactly.
+
+**19.3 The conditional lower bound.** `[P]` as an implication: *if `D(ℓ) + Σ_sX_s(ℓ) ≤ B − \binom{n'}{k'+1}` for every
+line, then `a^* ≤ M_h + 1` and `δ^* ≥ (1−ρ) − 1/n' − 1/n`.* Instantiation: `\binom{128}{65} = 2.03\,C_1`, `B = 13.28\,C_1`,
+so the room is **`11.24\,C_1`** for `D + ΣX_s`. `[T]` The exact toy (`ns1011`) has total `26` and `46` against
+`\binom85 = 56` at `(16,8,3)` and `(32,16,5)`.
+
+**19.4 Where the induction stops, octave by octave.** The terms are exactly what §8–§16 isolated:
+ *`X_{σ−1}` (twists)* — a pair-free part one octave below the horizon; measured at `0.24`–`0.25\,C_1` on the families
+tested (§5), no bound proved.
+ *`X_s`, `s < σ − 1` (interference)* — by §10.3, §12.2 and §16.2 a **filter-free** window cannot be overfull unless the
+unpaired part is at least as large as the window, and by §13 not at all above `C_d²`; but a general line's window is
+**filtered by its envelope** (§8.6), the minimal-filter lemma (§246) supplies zeros for free, and none of those theorems
+applies. *This is the inductive step that is missing: a descent theorem for filtered windows, or a count in its place.*
+ *`D` (the correlated block)* — bounded by (number of codeword pairs jointly agreeing with `ℓ` on `k'+1` whole cliques)
+`× (n − N − M)`; each pair contributes the trivial `γ = −e_u(x_0)/e_w(x_0)`; no bound on the number of pairs is proved
+beyond the number of label sets.
+ *And over `𝔽_r`* every characteristic-`0` input of §10–§13 must be replaced through (K).
+**The prize is not proved.**
