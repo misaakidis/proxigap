@@ -130,6 +130,12 @@ below are hand evaluations of closed forms and are shown. Tags `[P] [T] [M] [C] 
   two threshold relations share `w` nodes. **None of §205.3, §212.4, E_k implies (WE): all three are the absorption
   side (lower bounds on node count); E_k is the overlap-rigidity template in block form.** The 'two places' reading is
   banked (NS1003 §99(c),(e), §47; O026 §100(b); ROUND348/170) and needs the **third** place — the odd part `m` is (E4)/(K).
+- **Squeezed-window toy experiment (C23, round 15)** `[T]`/`[M]`: harness `experiments/ns1011_squeezed_window.py`. Toy
+  `K_L ≤ 2.19` in every family covered (`1.238`, `2.19`, `1.253` at `(16,8,3)`, `(32,16,5)`, `(32,16,3)`) — **no pivot
+  trigger at slack `13.28`**; layer 1 is `[\binom{n'}{k'−1} − \binom{n'−ρ}{k'−1}]/C_1`, twists add a stable `≈ 0.25\,C_1` and are
+  paid for by merges. Prime dependence: short-sum accidents (mass `4, 6`) are switched off exactly by the floor
+  `q^{4/c}`; pencil accidents are far above the floor and follow a **folded codimension-one law `≈ X/q`**; merges at
+  small `q` lower the count. A maximum over named families only, `n ≤ 32`.
 
 ---
 
@@ -1914,3 +1920,125 @@ quoted there is now (Inv′)'s own conclusion — the transfer does **not** need
 "involutions of the conic" is the common object **at order two only** (threshold, `D = 1`), where nothing is open on my
 side. My open range has `D > w/2`, where the object is a `(D,D)` correspondence and the involution picture gives no
 leverage. The unification is real at the bottom and should not be advertised above it.
+
+---
+
+## C23. The squeezed-window toy experiment: in every family covered the toy `K_L` is `≤ 2.19` and its twist part is a **stable `+0.24…0.25\,C_1`** — no pivot at prize-like slack; the prime-specific part splits into **short-sum accidents that the norm floor switches off exactly** and **pencil accidents that the floor never reaches and that cost the *folded* codimension, not `a−1`**; and at small `q` the prime more often **removes** bad `γ` (merges) than adds them `[T]` / `[M]` / `[P]` / `[D]`
+
+*Round 15, at the user's request. Exact arithmetic, `n ≤ 32`; toy checks, never a proof step. Banked harness:
+`experiments/ns1011_squeezed_window.py` (T0–T3, `ALL PASS`, 9 s; `--n32` 43 s). Private scratch scripts produced the
+tables. Sources opened by me: `experiments/badgamma_hunt.py` (docstring), chain note §0 and §3,
+`notes/o026_scripts/pipencil.py`. Not opened, hence unverified: O026 §157/§162–§164, A26, G27, Theorem O.
+**The prize is not proved.***
+
+### C23.0 Insight, first
+1. **No pivot trigger.** Worst measured toy `K_L`: `1.238` at `(16,8,3)`, `2.19` at `(32,16,5)`, `1.253` at `(32,16,3)` —
+   all below the prize slack `13.28`. At slack `1.05` the threshold is exceeded in all three settings, at `1.5` and `2`
+   only at `(32,16,5)`, at `4` and `13.28` nowhere. **This is a maximum over the families of C23.2, not over lines.**
+2. **`K_L` has two parts that behave differently.** Layer 1 is a closed form in the number `ρ` of carrier roots,
+   `K_1(ρ) = [\binom{n'}{k'−1} − \binom{n'−ρ}{k'−1}]/C_1 ≤ n'/(k'−1)` (T2's `2.03` at the prize), reproduced exactly at
+   `ρ = 1,2,3`. The twist part is `+5/21 = 0.238` at `n' = 8` and `+1266/5005 = 0.253` at `n' = 16`: **stable in `n'`.**
+3. **Twists are paid for by merges.** Every twist-bearing line found has a collapsed layer 1 (`26 = 16+10`,
+   `21 = 9+12`, `6271 = 2030+4241`). With three roots the twist-rich line drops to `32`, below the generic `46`.
+   Nothing found has full layer 1 *and* many twists; that trade-off is the object Step B should bound.
+4. **Two kinds of accident (Q2).** *Short-sum* (two-term lines): minors of mass `4` or `6`, a **finite** prime set, the
+   same set at `n = 16` and `n = 32` (they live at the folded conductor), and gone once `q^{4/c} >` mass — the floor is
+   sharp. *Pencil* (carrier lines): masses `8 … 10^8`, the floor never bites at toy primes; every accident set at
+   `(32,16,5)` is `μ_2`-periodic minus the hole and has **exactly one** non-zero minor, so the law is `≈ X/q`
+   (`X ≈ 1–2·10^3`), not `\binom{n}{t}/q^{a−1}` — accidents beat the naive first moment by `10^2–10^4`.
+5. **The Proth direction is not monotone.** Accident primes are the prime divisors of finitely many norms:
+   `241, 257, 337` are clean for the two-term line while `353, 577` are not. And the prime's commonest effect at small
+   `q` is *negative*: merges pull the integer carrier line to `16–20` below its characteristic-`0` value `21`.
+
+### C23.1 The object `[P]` `⟨any⟩` (not redefined)
+*fold: → chain note §0 ("Certificates"), `badgamma_hunt.py`; place: → none.* Def. 4.3 as the campaign audited it: for
+a line `u + γw` on `μ_n`, code `= F[X]_{<N}`, rung `a`, `t = n−N−a`,
+> `BAD(u,w;a) = \#\{γ ∈ 𝔽_q : ∃\,T,\ \lvert T\rvert = t,\ (φ_u + γφ_w)(X^jV_T) = 0\ ∀j < a,\ (φ_u(X^jV_T))_j, (φ_w(X^jV_T))_j`
+> not both zero`\}`, `φ` the syndrome functional, `σ_i = Σ_xf(x)x^{i+1}`, `i < n−N`.
+The engine enumerates **every** `t`-set (depth-first, syndromes updated by `s'_j = s_{j+1} − xs_j`), so the count is
+exact **for the given line**. `[T]` It equals a brute-force evaluation of Def. 4.3 (all `S`, all `γ`, Lagrange) at
+`(8,4)`, `a ∈ \{2,3\}`, `q ∈ \{17,41\}` (harness T0). *What the banked harnesses count:* `badgamma_hunt.py` counts this
+same object for sampled lines; O026's scripts count folded pierced pairs / distinct certificates of one pencil, not
+`BAD` of a position-space line.
+
+### C23.2 Design in symbols, and the families covered
+`M = M_h = 2^{⌈\log_2a⌉−1}`, `n' = n/M`, `k' = N/M`, `C_1 = \binom{n'−1}{k'−2}`, critical rung `a = M+1`; threshold
+`B = s·C_1`, `s ∈ \{1.05, 1.5, 2, 4, 13.28\}`; measured quantity `K := \max BAD/C_1`. Settings: `(16,8,3)` and
+`(32,16,5)` (`C_1 = 21`), `(32,16,3)` (`C_1 = 5005`, `q = 268435649`). `n = 64` is **not covered**
+(`\binom{64}{23}` sets). **Carrier lines:** `u = c(x)U(x^M)`, `w = c(x)W(x^M)`, `c = ∏_{r}(x − ζ^r)`, `\deg c ≤ M−1`;
+in syndromes `σ_{Mi+j} = c_{M−1−j}s_i`. Families: (F1) all two-term lines; (F2) ternary comb lines without carrier root
+(`3240` spans `×M`); (F3) generic folded `(U,W)` with `ρ = 1,2,3` roots in distinct cliques; (F4) structured folded
+functionals — units `e_i`, evaluations at the `2n'`-gon (deep holes at the twist level), and `b + ζ_{2n'}^kb'` —
+all `basic × any` pairs plus `60 000` sampled pairs at `(16,8,3)` (`121 180` lines), the top of them lifted to `n = 32`;
+`48` `π`-shaped lines at `(32,16,3)`; (F5) an evolutionary search over **all** `𝔽_q`-lines at `q = 97, 257, 1153`
+(weak adversary: it never left its seed). **Not covered:** hub lines with three or more functionals, Theorem-O /
+altitude and reflection families as such, A26's tower-filter lines as such (two-term lines probe record gaps only),
+carriers with an off-polygon factor, `ρ > 3`, lines with no characteristic-`0` model other than (F5).
+
+### C23.3 Q1 — the toy `K_L` `[T]`/`[M]`
+| `(n,N,a)` | `n',k'` | `C_1` | line | `BAD` | `K` |
+|---|---|---|---|---|---|
+| `(16,8,3)` | `8,4` | `21` | generic carrier, `ρ = 1` | `21` (21 certificates) | `1.000` |
+| | | | best of (F4): `φ_1 = \mathrm{ev}` at an odd point of the `16`-gon, `φ_2 = e_0 + ζ^3e_3` | `26 = 16 + 10` (layer 1 `+` twists) | **`1.238`** |
+| | | | (F1) max `4`; (F2) max `6`; (F5) best `21` | | `≤ 1` |
+| `(32,16,5)` | `8,4` | `21` | generic, `ρ = 1, 2, 3` | `21, 36, 46` | `1, 1.71,` **`2.19`** |
+| | | | same `π`-shaped line, `ρ = 1`; `ρ = 3` | `26`; `32` | `1.238`; `1.52` |
+| | | | the `22 = 21+1` line of `n = 16`, `ρ = 3` | `43` | `2.05` |
+| `(32,16,3)` | `16,8` | `5005` | generic, `ρ = 1` | `5005` | `1.000` |
+| | | | best of `48` `π`-shaped (`\mathrm{ev}_1 \mid e_0 + ζ^7e_7`) | `6271 = 2030 + 4241` | **`1.253`** |
+Neighbouring rungs at `(16,8)`, max over (F3)+(F4): `a = 2: 80`, `3: 26`, `4: 4`, `5: 3`, `6: 1` — the staircase, with the
+ternary values `(3^{n/4}−1)/2 = 40` and `(3^{n/8}−1)/2 = 4` on two-term lines `[S]` (memory: R365).
+`[T]` **The fold transports the count:** the same folded line gives `26` at `(16,8,3)` and at `(32,16,5)`, `21` at both.
+| slack `s` | `(16,8,3)`: `26` vs `21s` | `(32,16,5)`: `46` vs `21s` | `(32,16,3)`: `6271` vs `5005s` |
+|---|---|---|---|
+| `1.05` | **exceeded** | **exceeded** | **exceeded** |
+| `1.5` | ok | **exceeded** | ok |
+| `2` | ok | **exceeded** (`46 > 42`) | ok |
+| `4`, `13.28` | ok | ok | ok |
+`[D]` Growth with `n`: layer 1 grows with `M` (more roots) and saturates at `n'/(k'−1)` — `2.67` at `n' = 8`, `2.29` at
+`16`, `2.03` at the prize; the twist part did not grow from `n' = 8` to `16`. Whether twists can sit on a *full*
+layer 1 with `ρ = n'` is untested and is the one way this table could understate `K_L`.
+
+### C23.4 Q2 — the prime sweep `[T]`/`[M]`
+Classification: a certificate `(T,γ)` is **structural** iff all `2×2` minors of `[φ_u(X^jV_T), φ_w(X^jV_T)]_{j<a}`
+vanish in `ℤ[ζ_n]` (exact), else an **accident**; mass `= Σc_i^2` of a non-zero minor; floor `q^{4/c}`, `c` the conductor
+the minor lives at. All `q ≡ 1 \bmod n`, `q < 2100` (`n = 16`; `36` primes) or `< 3300` / `< 1300` (`n = 32`), plus
+`65537`, `1179649`.
+| line | `q` | `BAD` | structural `γ` | accident `γ` (sets) | `q^{4/c}` | accident masses |
+|---|---|---|---|---|---|---|
+| two-term `(e_0,e_2)`, `(16,8,2)` | `17` | `16` | `16` | `0` (`384`) | `2.03` | `4–6` |
+| | `97` | `56` | `40` | `16` (`80`) | `3.14` | `4–6` |
+| | `113`, `193`, `353`, `577` | `40, 48, 48, 48` | `40` | `0, 8, 8, 8` (`16` each) | `3.26–4.90` | `6` |
+| | every other `q` incl. `65537`, `1179649` | `40` | `40` | `0` | `≥ 3.94` | — |
+| two-term `(e_0,e_4)`, `(32,16,4)` | `97`, `193`, `353`, `577` | `72, 56, 48, 48` | `40` | `32, 16, 8, 8` | `c = 16`: `3.14–4.90` | `4–176`, `6–32`, `6`, `6` |
+| | every other `q` | `40` | `40` | `0` | | — |
+| `π`-shaped, `(16,8,3)` | `17`; `97`; all `q ≥ 113` | `15; 25; 26` | `15; 25; 26` | `0` (`1` set at `17`) | | `1800–6328` |
+| `π`-shaped, `(16,8,2)` | `97, 113, 193, 257, …, 2017` | `43, 42, 34, 36, …, 33` | `31–32` | `12, 10, 2, 4, …, 1` | `3.1–6.7` | `40–16736` |
+| integer carrier, `(16,8,3)` | `17, 97, 113, 241, 257, 449`; others | `15, 19, 16, 20, 19, 20`; `21` | `= BAD` | `≤ 1` | | `550–70704` |
+| `π`-shaped, `(32,16,5)`, `ρ = 1` | `97, 193, 257, 353, 449, 577, 673, 769, 1153` | `45, 31, 32, 29, 27, 28, 27, 28, 27` | `25–26` | `20, 5, 6, 3, 1, 2, 1, 2, 1` | | `8–1144` |
+| | `641, 929, 1217, 1249, 65537` | `26` | `26` | `0` | | — |
+| integer carrier, `(32,16,5)`, `ρ = 3` | `97 … 1249` | `38–47` | `37–46` | `≤ 2` | | `5900–1.8·10^8` |
+| | `65537`; `1179649` | `45` (one merge); `46` | `45`; `46` | `0` | | — |
+`[T]` **Threshold claim: no accident has mass below `q^{4/c}`** — true for every accident certificate classified
+(`≈ 14\,000`, of which `12\,602` come from `q = 257`, where the integer line degenerates), as AM–GM requires. **It is
+sharp only for short sums:** two-term accidents stop at `q = 577 < 6^4`; for pencil lines the smallest mass over floor
+is `19.6`, and accidents persist to `q = 2017` (`n = 16`) and `q = 1217` (`n = 32`).
+`[M]` **The accident law for a carrier line is folded.** At `(32,16,5)` every accident set is a union of
+`μ_2`-cosets minus the hole, with exactly one non-zero minor. Observed sets `× q ≈ 2200, 970, 1800, 1400, 2300` at
+`q = 97, 193, 257, 353, 1153`: a codimension-**one** law `≈ X/q`, against the naive `\binom{32}{11}/q^4 = 1.5, 0.09,
+0.03, 0.008, 7·10^{−5}`. *The accidents are layer-2 objects — and that is where (K-a) says they should be.*
+`[M]` **Excess over characteristic `0`:** largest seen `72` vs `40` (two-term, `q = 97`) and `45` vs `26`
+(`π`-shaped, `q = 97`); at large `q` the largest is `47` vs `46` (`q = 1217`). **Deficit:** merges remove up to
+`5` of `21` and `8` of `46`.
+
+### C23.5 The symbolic statements these test, and honest scope `[D]`
+- T2 / Step B layer 1: `K_1(ρ)` — confirmed at `ρ ≤ 3`, `n' = 8`. Step B layer 2: a twist part of `≈ 0.25\,C_1` on a
+  one-root line; the chain note's `π`-pencil figure (`1.82\,C_1`) is for a different `ρ` and was not reproduced.
+- Note §241.1 / §227 floor: confirmed as a *necessary* condition everywhere, *sufficient in practice* only for
+  short sums. C12.3's "the wall is degree, not size" is visible directly: pencil minors are far above any floor.
+- C13.4 / (K-a): accidents of comb lines are codimension one at the fold. At the prize `X/r` is what (K-a) must
+  bound; the toy says the right `X` is the layer-2 candidate count, not `\binom{n}{t}`.
+- **Scope.** Exact per line; a maximum over C23.2's families only. `n ≤ 32`. One structured vocabulary. The evolutionary
+  search is not evidence of a global maximum. The prize-like settings have `n' ≤ 16`, where `n'/(k'−1)` is *larger*
+  than at the prize, so the toy is if anything pessimistic for layer 1 and uninformative for `ρ = n'` twists.
+**Step B, (★)/(F), (K), (K-a), (★′) are open; the prize is not proved.**
