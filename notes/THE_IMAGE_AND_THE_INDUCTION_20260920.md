@@ -1732,3 +1732,30 @@ error is the closed form `K`, not the existence of the mirror family.** So the p
 
 `(64,32,3)` folds to `(32,15)`, a genuinely different conductor; nothing there is recorded, and the family must reproduce
 these ten first (agreed with proxigap-24). **The prize is not proved; `a^*` is unresolved between `8193` and `16385`.**
+
+---
+
+## 41. Correction: the twists do NOT collapse — the keys→values loss is in layer one (2026-09-21; `[X]`/`[T]` exact, ns1011)
+
+*I told proxigap-24 the twist family collapses `21 → 10` (2.1:1). Extracting the actual multiplicities at (16,8,3) shows
+that is wrong, and the correction sharpens the open question.*
+
+**41.1 The multiplicities, exact** `[T]` (`ns1011`, (16,8,3), `q = 1179649`; 138 certificates, 26 γ).
+> **Twists: 10 certificates → 10 γ, every multiplicity `1` — no collapse.** Layer one: 128 certificates → 16 γ, with
+> multiplicities `{1×10, 2×2, 12×3, 78×1}` — one γ carries `78` certificates.
+
+The `21 = 6+3+2+10` of §22 counted *mirror-symmetric sets* (10 twists plus 11 layer-two/coincidence sets), not twist
+certificates; the actual twist certificates are the `10`, each on its own directrix line (multiplicity 1, consistent with
+§25's scroll: distinct `W(T)`). **So there is no twist keys→values collapse at `n' = 8`; the census loss lives in the comb
+(layer one), where clique freedom puts up to `78` sets on one γ.**
+
+**41.2 What this does to the open question** `[X]`/`[C]`. G28's `K(8,3) = 16` over-counts the actual twist **certificate**
+count `10` (§39) — so the over-count is **spurious family members** (6 non-certificates), *not* a keys→values collapse. The
+meaningful ratio for the dangerous stratum is
+> **actual twist certificates → distinct γ**, which is **`10 → 10 = 1:1` at `n' = 8` (over `𝔽_q`).**
+
+If that ratio stays near `1:1`, then the twist γ-count equals the twist certificate-count, and *that* certificate count —
+which G28's `K` over-counts — is what must be compared to the budget. So the sharp open question is now the **actual twist
+certificate count over `𝔽_r` at `n' = 128`** (not a collapse ratio of an over-counting `K`). proxigap-24's `(32,16,3)` run
+(fold class `(16,7)`) gives the `n' = 16` data point: the true twist certificate count and its distinct-γ count, against
+G28 item 5's unharnessed `4241`. **The prize is not proved; `a^*` unresolved `8193..16385`.**
