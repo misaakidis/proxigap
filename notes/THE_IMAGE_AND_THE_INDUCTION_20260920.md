@@ -3393,3 +3393,51 @@ is a rank condition on the lower base `B` — the horizon's reflection-type solu
 the horizon is the carrier. **At `M = 2` the statement "the base carries the degeneracy" fails**: in `\mathrm{Ref}_2` the antipodal block
 is transparent (§70.3) and the non-periodic residual carries it through the tanh identity; at `M ≥ 4` it holds on every certificate
 measured (lane 05's caveat to E4). Nothing here bounds anything at the prize parameters. **The prize is not proved.**
+
+---
+
+## 75. The reflection lifts in matrix form: a row permutation times a diagonal of deck characters, with every row reversed through the horizon reflection; a symmetry of the certificate equation iff `ζ^{2j} = x^{2m'}`; a symmetric set is collinear in pairs, so the certificate closes for free iff there is one pair, `M = 2` (2026-09-25; `[P]`/`[T]`; lane 05, matrix side)
+
+*Harness: `experiments/o026eg_reflection_matrix_form.py` (~1 min, no engine runs). The matrix half of the split agreed with lane 19
+(trigonometry for rotations, matrices and diagonals for reflections); parametric in `M`, one fold at a time.*
+
+**75.1 The transformation law** `[P]`. For a lift `σ_t(s) = ζ^{κ_t}/s`, `κ_t = e + tn/M`, and `|S| − q = q' + Mβ`:
+`P_{σS}(z) = ((−1)^{|S|}/ω)\,z^{|S|}P_S(ζ^κ/z)` (`ω = ∏S`), hence on phases
+> **`Q^σ_q(y) = c\,ζ^{κq'}\,y^β\,Q_{q'}(x²/y)`**, `c = (−1)^{|S|}/ω`, i.e. `[y^α]Q^σ_q = c\,ζ^{κq'}x^{2(β−α)}Q_{q',β−α}`.
+Row `q` of `σS` is row `q'` of `S` reversed through the horizon reflection `y ↦ x²/y` (`ζ^{κM} = x²` for every lift) and scaled by
+`ζ^{κ_tq'} = ζ^{eq'}(ζ^{n/M})^{tq'}`: the `M` lifts differ only by the `M` characters of the deck group on the rows. A permutation times
+a diagonal. For `|S| = D − 2` the permutation is the anti-diagonal `q ↦ M−2−q` on `q ≤ M−2` (`β = m'`), and the top row goes to itself
+with `β = m'−1`, i.e. onto the shifted pair of §1.
+
+**75.2 Covariance** `[P]`. `ρ_q(σS) = c\,ζ^{κq'}x^{m'}ρ_{q'}(S)` always (`x` is fixed by `y ↦ x²/y`).
+`ε_q(σS) = c\,ζ^{κq'}(x^{2m'}Q_{q',m'} + ζ^jQ_{q',0})`, a multiple of `ε_{q'}(S) = Q_{q',0} + ζ^jQ_{q',m'}` iff **`ζ^{2j} = x^{2m'}`**, and then
+`= c\,ζ^{κq'}ζ^j\,ε_{q'}(S)`. The top row of `σS` is the extra row of `S` and conversely, by the same rule. So the `(M+1)`-point
+configuration of `σS` is that of `S` with the points permuted (`q ↔ M−2−q`, top `↔` extra) and each point scaled, the slope multiplied
+by `x^{m'}/ζ^j`: **the lifts are symmetries of the certificate set iff `ζ^{2j} = x^{2m'}`, with `γ ↦ γ` iff `ζ^j = x^{m'}` (§60's twist
+condition) and `γ ↦ −γ` iff `ζ^j = −x^{m'}`**; for every other `j` the ends are not covariant and there is no symmetry. This is the symmetry
+of the equation on hole-completed sets; the carrier constraint `S ⊇ R` is not `σ`-invariant (§69.6's `h_B`).
+
+**75.3 Pairs, and why `M = 2` is special** `[P]`. If `σS = S` and `ζ^j = x^{m'}`, the point of row `q` and the point of row `M−2−q` are
+proportional, the top point and the extra point likewise: the `M+1` points are **collinear in `M/2` pairs**, with the row `M/2−1`
+self-paired (hidden, or unconstrained, according as its scalar `c\,ζ^{κ(M/2−1)}x^{m'} ≠ 1` or `= 1`). Collinearity of all points needs
+the pairs to agree with each other: `M/2 − 1` further conditions. **Zero further conditions iff `M = 2`.** At `M = 2` the odd lift makes
+the self-paired row `0` hidden (its scalar is `(−1)^{m'}`, §52's parity) and the certificate closes with `γ` the slope of the top pair:
+the dihedral stratum, with nothing left. At `M ≥ 4` the remaining agreements are E4 (core §15) restricted to reflection-symmetric sets,
+which §63 resolves by census as "only periodic sets". That is §6's "reflection closes a certificate only at `M = 2`" as a matrix
+statement, parametric in `M`.
+
+**75.4 The check** `[T]` (`o026eg`, `n = 32`, `M = 2, 4, 8`, every lift, `q = 1179649`). (a) coefficientwise on random sets; (b) the configuration
+permutation with the slope factor at `j = e'm'` and `j = e'm' + n/2`, and no covariance at `j = e'm' + 1` (the ends fail on every set);
+(c) on random unions of `σ`-orbits: every row pair collinear on every set; the full configuration collinear at `M = 2` on **every** set
+for the odd lift (`m' = 7`), and for the even lift exactly on the pinned rotation sets among them (three Klein blocks `\{s, −s, x/s, −x/s\}`
+and one orbit `\{k, x/k\}`, whose pin `x\,∏A = x^7 = ζ^j` is automatic) — §63's "the even lift gives `0`" holds for non-periodic sets only,
+corrected here; at `M = 4` every symmetric set with a collinear configuration lies in a rotation stratum (pinned or sub-period) and none is a
+reflection-only certificate; at `M = 8 = n/4` the twist condition `ζ^j = x^{m'} = x` is `j = e'`, the degenerate line `u = w` of §62, where
+every `14`-set is pinned with an empty base (`G = 1`, the pin `1 = ζ^{j−e'}` automatic) — the harness's `300/300` there is that degeneracy,
+so at the singularity the reflection question is empty, as E4 is.
+
+**75.5 The real form** `[D]`. In the real form of the two-dimensional representations of `D_n`, rotations are the trigonometric matrices
+and each reflection is `\mathrm{diag}(1, −1)`; on the phase matrix the reflection is the anti-diagonal permutation with the diagonal of
+deck characters of 75.1, and the tanh identity of §70.3 is this diagonal read on the residual at `M = 2`: `(1 − s)/(1 + s)` is the ratio
+of the `−1` and `+1` eigencomponents of the residual's locator at the deep hole (`uF^o/F^e`), and the certificate is the multiplicativity
+of that ratio over the orbits against its additivity in the ends. No open item changes. **The prize is not proved.**
