@@ -127,6 +127,14 @@ through `x` (§60.1, §61.1 — `D_n → D_{n/2}` has kernel the half-turn, so e
   **`γ = (\text{root of unity})·E(x)·∏_j\sin(θ_j−ϑ/2)/Σ_j\sin(θ_j−ϑ/2)`**; the sheet flip negates every sine and, for `p` odd,
   leaves the ratio invariant (§43).
 
+**Vector reading** (§64). Antipodal pairs are vectors `±e^{iθ}` with zero resultant (the block's transparency) that enter through
+the sum of their angles (the pin); unoriented they are horizon points, their orientation is the sheet, and the two lifts of the
+horizon reflection act alike on them and differ by a global orientation flip on the residual. Odd-lift mirror pairs have
+**collinear resultants along the odd axis**, `w = 2ie^{iϑ/2}\sin(θ−ϑ/2)`; the ends functional sees their sum, the evaluation their
+product, so `γ ∝ E(x)·∏w/Σw`; each pair flips the sign of the chord product between `±u`, whence `P(u) = (−1)^pP(−u)`; the
+Klein-four rectangle's pieces are separated by the direction of their resultant; and `ω(S) = ω(\text{block}) + p·c`, so the pin
+selects the allowed (block, residual) splits.
+
 **Sufficiency** (§52.3, §63). At `M = 2` the identity leaves one live row, and the certificate closes with nothing left: the
 **dihedral stratum** is exactly `\{S ∋ r : S = A ⊔ R` canonical, `R` mirror about `e' + n/2` with `|R|/2` odd, `ω(S) = m'+n/2\}`
 — an exact set equality on eight lines (`5992, 3048, 3292, 3048, 5992; 12, 0, 0`) (`o026dl`); the even lift gives `0` of `3304`

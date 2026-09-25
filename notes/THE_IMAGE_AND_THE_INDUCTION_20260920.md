@@ -2803,3 +2803,59 @@ they occur only as a symmetry *of the defect* of a periodic set. For the prize t
 **the twist stratum — Step B's layer two — is an `M = 2` mechanism, and on carrier lines the non-clique certificates at the
 prize rung would be periodic-plus-defect at some sub-period, rotation strata with pins, `C_1`-shaped.** This is proved on
 carrier lines at `n = 32` and conjectured beyond. No open item changes. **The prize is not proved.**
+
+---
+
+## 64. The vector / vertex reading: antipodal pairs are vectors that sum to zero and enter through the sum of their angles; mirror pairs have collinear resultants along the odd axis, the ends see their sum and the evaluation their product; each mirror pair flips the sign of the chord product between the two deep holes; the rectangle table separates the two lifts by the direction of the resultant; the horizon splits into block angles plus `p`·axis (2026-09-25; `[P]`/`[T]`)
+
+*Harness: `experiments/o026dx_vector_reading.py` (~1 min). Asked to treat antipodal pairs as vectors reflected by the symmetries
+and to follow their angles; then to continue. Setting `(32,16,3)`, `e = 1`: `x = ζ` (angle `ϑ = 2π/32`), deep holes `±u = ±ζ_{64}`
+(angle `π/32`), odd axis `c = 17` (angle `17π/32`), even axis `c = 1` (through `±u`).*
+
+**64.1 Diameters** `[P]`. An antipodal pair is `±e^{iθ}`: **its resultant is zero**, so a block of diameters contributes nothing
+to any vector sum — the vector form of the block's transparency (§52.2) — and enters only through the product
+`E_0 = ∏(−s^2) = e^{2iΣθ}`: **the pin is the sum of the diameters' angles mod `π`.** Unoriented, a diameter is an angle mod `π`,
+i.e. a point of the horizon; the orientation is the sheet. The half-turn fixes every diameter, a reflection in the axis `a`
+sends `α ↦ 2a − α`, a rotation adds; the Galois map `1 + n/2` adds `π` to the odd vertices only (a partial orientation flip,
+§54.1's "17").
+
+**64.2 The two lifts act alike on diameters and differ by a spin flip on vectors** `[P]`. The even lift `θ ↦ ϑ − θ` and the odd
+lift `θ ↦ ϑ + π − θ` differ by the half-turn, which fixes diameters; on angles mod `π` both are the reflection in `ϑ/2`. So
+the block cannot tell the lifts apart; the residual's oriented vectors can, and the odd lift is the even lift followed by a
+global orientation flip. That is the geometric content of §53.3's `0` versus `5992`.
+
+**64.3 Resultants** `[P]`. For the odd-lift pair `\{s, −x/s\}`: **`s + (−x/s) = 2ie^{iϑ/2}\sin(θ_s − ϑ/2)`** — collinear along
+the odd axis for every pair, with signed length `ℓ = 2\sin(θ_s − ϑ/2)`. The residual is a set of `p` collinear vectors.
+**The ends see their sum and the evaluation their product**: with `F = ∏_j(z^2 − w_jz − x)`,
+> `F_1 = −(−x)^{p−1}Σ_jw_j`, `F_o(x) = −x^{(p−1)/2}∏_jw_j`, hence `γ = −ζ^{cp−m'−n/2}·E(x)·∏_jw_j\big/\big(x^{(p−1)/2}Σ_jw_j\big)` —
+a product over a sum of collinear vectors (§52.2, §58.4 in vectors). Flipping both vectors of a pair negates its `ℓ`; for `p` odd
+the ratio is invariant (§43). Flipping one vector turns the pair into an even-lift pair, whose resultant lies along the *even*
+axis: "wrong spin". The residual's total resultant (`Σ_jw_j`, its magnetisation along the odd axis) must be nonzero, else every
+`W` vanishes; over all odd-`p` residuals about `c = 17` it never does (`0` of `16368`).
+
+**64.4 The sign flip** `[P]`. `(u − s)(u + x/s) = −(−u − s)(−u + x/s)`: **each mirror pair flips the sign of the chord product
+between the two deep holes**, so `P(u) = (−1)^pP(−u)` on a residual of `p` pairs — the hidden phase iff `p` odd (§52.2, §58.3), as
+a statement about the vectors from `±u` to a chord parallel to the `u`-diameter.
+
+**64.5 The rectangle table** `[T]`. For the Klein-four orbit `\{v, −v, v', −v'\}` (`v'` the reflection of `v` in the odd axis):
+
+| piece | sum | product |
+|---|---|---|
+| diameter `\{v, −v\}` | `0` | `−v^2` |
+| odd-lift side `\{v, v'\}` | along the odd axis | `ζ^c` |
+| even-lift side `\{v, −v'\}` | perpendicular to the odd axis | `−ζ^c` |
+| full rectangle | `0` | `ζ^{2c}` |
+
+The two lifts are told apart by the **direction of the resultant** (and the sign of the product); §59.5's six options per orbit are
+the rows of this table (the even-lift side excluded).
+
+**64.6 The horizon split** `[T]`. `ω(S) = ω(\text{block}) + p·c` with `ω(\text{block}) = 2Σ(\text{pair reps}) + (\#\text{pairs})n/2`;
+the pin `ω(S) = m' + n/2` fixes the block's angle sum to `m' + n/2 − pc`. Verified on all `5992` dihedral certificates. It explains
+why the pure `7`-pair mirror set exists at `e = 1` (`7·17 = 119 ≡ 23 = m' + n/2`) and not at `e = 3` (`7·19 = 133 ≡ 5`): **the pin
+selects which (block, residual) splits are allowed**, and a residual's horizon is `p` times its axis because every mirror pair has
+the fixed product `ζ^c`.
+
+**64.7 The unified `γ`** `[D]`. For both mechanisms, `γ = (\text{root of unity}) × (\text{product of the vectors from the folded
+point to the block's horizon images}) × (\text{residual factor})`: the residual factor is `1/(G_0 + ζ^jG_{m'})` (a chord) on the
+periodic strata and `∏ℓ/Σℓ` on the dihedral one. The block always enters as a chord product on the horizon; only the residual
+distinguishes the mechanisms. No open item changes. **The prize is not proved.**
