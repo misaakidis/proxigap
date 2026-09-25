@@ -2677,3 +2677,44 @@ half-point `x`; each fold doubles the deck group, adds one phase, and asks the n
 symmetric configurations do so for free, by one of the two identities.* What is not explained by the two symmetries is the
 question (O2Z) asks. **The sub-period strata of §57.4 are the same two mechanisms one octave down** (a block periodic at a
 coarser period is the rotation stratum of the previous horizon). No open item changes. **The prize is not proved.**
+
+---
+
+## 61. How the fold folds the two polygons: the dihedral polygon (antipodes merge, perpendicular axes merge, `D_n → D_{n/2}` with the half-turn as kernel) and the Reed–Solomon polygon (the code splits into its two quadratures, the syndromes interleave the fibre-sum and the twisted fibre-difference, a line folds to two lines with one parameter) (2026-09-25; `[P]`, checked)
+
+*Harness: `experiments/o026du_how_the_fold_folds.py` (seconds). Asked how the fold "folds" the dihedral and the RS polygons.
+Everything here is elementary; it is written down because §53–§60 use it silently.*
+
+**61.1 The dihedral polygon** `[P]`. The fold is `θ ↦ 2θ`.
+- *Points.* Vertices `2πk/n` go to vertices `4πk/n`, two to one: **antipodal vertices merge**. Edge-midpoints `(2k+1)π/n` go to
+  the edge-midpoints of the `n/2`-gon (the odd vertices of the `n`-gon are the half-points of the horizon). So vertices fold to
+  vertices and half-points to half-points, level after level. The folded evaluation point `x = ζ^{e'}` (`e'` odd) is a
+  half-point of the horizon: it is the image of the **antipodal pair of edge-midpoints `±u`** of the `n`-gon.
+- *Axes.* The axis at angle `α` goes to the line at angle `2α`, so the two **perpendicular** axes `α` and `α + π/2` (exponents `c`
+  and `c + n/2`) become **one** horizon axis; their product is the half-turn. Vertex axes (`c` even, two fixed vertices) go to
+  vertex axes, edge axes (`c` odd, no fixed vertex) to edge axes.
+- *Group.* `D_n → D_{n/2}` is onto with kernel `\{1, R_π\}`; every horizon symmetry has two lifts. For the horizon reflection
+  through the half-point `x` the lifts are the axis through `±u` (the even lift `s ↦ x/s`, fixing `±u`) and the perpendicular
+  axis (the odd lift `s ↦ −x/s`, swapping `u ↔ −u`) — §53.3. At level `M` the same statement iterated gives the `M` lifts
+  `κ_t = e + tn/M` of §60.1, and the folded point remains a half-point of every horizon (`e' = (M/2)e` is an odd multiple of
+  `M/2` in `μ_{n/M}`), so **each horizon carries its own distinguished half-point and its own axis through it.**
+
+**61.2 The Reed–Solomon polygon** `[P]`. `f ∈ RS[μ_n, N]` splits as `f(z) = f_e(z^2) + zf_o(z^2)` with `f_e, f_o ∈ RS[μ_{n/2}, N/2]`:
+> **`RS[μ_n, N] = π^*RS[μ_{n/2}, N/2] ⊕ z·π^*RS[μ_{n/2}, N/2]`** — the half-turn-invariant and anti-invariant parts (the base and
+> the Prym of §34), each a copy of the folded code; rate `½` is preserved.
+For any word `c` on `μ_n`, with `s_i(c) = Σ_xc(x)x^i`,
+> **`s_{2i}(c) = s_i(c^+)`, `c^+(w) = c(\sqrt w) + c(−\sqrt w)`; `s_{2i+1}(c) = s_i(c^×)`, `c^×(w) = \sqrt w\,(c(\sqrt w) − c(−\sqrt w))`:**
+the syndrome sequence of `c` **interleaves** the syndrome sequences of its fibre-sum and its twisted fibre-difference — two
+words on the horizon. This is §1.5's checkerboard, and the reason the line's Hankel matrix is one folded Hankel matrix per
+phase (§55.2): the line's syndromes are the interleaving of its two horizon words, the set's locator splits into its phases,
+and the certificate pairs them component by component. A line `u + γw` folds to the two lines `u^+ + γw^+` and `u^× + γw^×`
+on the horizon **with the same `γ`** — §50.2's descent (odd quadrature read fully, even quadrature truncated). FRI's fold
+`f_e + βf_o` is a *random line through the two quadratures*: "a fold round is a line" (§20), and the prize's line is the same
+object with `γ` in the role of `β`.
+
+**61.3 One fold, two polygons** `[D]`. The deck group `μ_2` acts on the geometry (the half-turn) and on the code (`f(z) ↦ f(−z)`)
+at once; the isotypic decomposition — even/odd, invariant/Prym, phase `0`/phase `1`, fibre-sum/fibre-difference — is the common
+structure, and the fold is the passage to the horizon on both sides simultaneously. In trigonometric form the chord-product
+wave folds by `P_S(φ)P_S(φ+π) = P_{S^2}(2φ)` (§1), the rotations by `φ ↦ φ + α ↦ 2φ + 2α`, the reflections by `φ ↦ c − φ ↦
+2φ ↦ 2c − 2φ`. Every symmetry of `D_n` descends because the half-turn is central. No open item changes. **The prize is not
+proved.**
