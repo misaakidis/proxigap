@@ -2150,3 +2150,61 @@ these lines. *The general open statement is now sharper than (Pin) and field-fre
 > `P = c·V_T`, and the census of a dark-phase pattern is a count of `t`-sets whose hole-completed locator misses a
 > residue class of exponents — the polyphase form of (O2Z).*
 No open item changes. **The prize is not proved.**
+
+---
+
+## 50. The induction across octaves on the structured line: one base condition per phase, the periodic part carries `γ` and the defect is census-free, the rung-5 census in closed form, and the pin reappears on the clique base at rung 3 (2026-09-25; `[P]` the criterion and the factorisation, `[T]` exact at both rungs)
+
+*Harness: `experiments/o026dj_octave_induction.py` (~60 s). Asked to follow the induction across octaves from §49.*
+
+**50.1 The polyphase criterion** `[P]`. For a phase polynomial `Q` put **`\mathrm{pt}(Q) := [Q(x) : Q_0 + ζ^{m'}Q_{m'}] ∈ ℙ^1`**,
+`x = ζ^{e'}` the folded point. Then `(T, γ)` is a certificate at rung `M+1` iff **every phase `Q_p` of `P = c·V_T` has
+`\mathrm{pt}(Q_p) = [−γ : 1]` or both coordinates zero (hidden)**, and the top phase additionally satisfies
+`ζ^{e'}Q_{M−1}(x) = −γζ^{m'}Q_{M−1,m'−1}` — when live, **end-proportionality `Q_{M−1,m'−1} = ζ^{e'−m'}Q_{M−1,0}`**. The
+`M+1` rows are `M` copies of one rung-2 condition (a point of `ℙ^1`) sharing `γ`, plus one extra row on the doubled phase.
+*The induction across octaves is now trivial and exact:* phases mod `M` refine phases mod `M/2`, so the rows of `P` are the
+rows of its odd quadrature (all) and the first half of the rows of its even quadrature; `m'` and `x` are invariant; each
+octave adds one phase and nothing else. "Each rung is the horizon after a fold" (§3) holds on this line with all the content
+in the base condition and in which phases are dark or hidden.
+
+**50.2 Periodic plus defect: `γ` is a function of the periodic part alone** `[P]`. Write `P = G(z^M)·K(z)` with `G` the
+locator of the clique base (in `y = z^M`) and `K` the defect (with multiplicity). Then **`Q_p = G·K̃_p`**, `K̃_p` the `p`-th
+phase of `K`. If `\deg K < M` the `K̃_p` are constants, so every live phase has `\mathrm{pt}(Q_p) = \mathrm{pt}(G)`:
+> **the certificate condition is on `G` alone, `γ = −G(x)/(G_0 + ζ^{m'}G_{m'})`, independent of `K`; the defect is
+> census-free** — (O2Z)'s phrase, now an identity on this line — **and the certificate`→γ` collapse multiplicity (§43–§44) is
+> the number of admissible defects per periodic part.**
+The only possible extra condition is the top row, active iff `K_{M−1} ≠ 0`: `ζ^{e'}(G_0 + ζ^{m'}G_{m'}) = ζ^{m'}G_{m'−1}`.
+Verified on every certificate of three lines (`Q_p = G·K̃_p` exactly; `γ = γ(G)` on all `5005 + 613` with `\deg K < M`).
+
+**50.3 Rung 5 in closed form** `[T]`. `(32,16,5)`, carrier `\{0,1,2\}`: `\deg K ≤ 2 < M − 1`, so the top row is never active
+and there is **no condition at all**: every set `S = (\text{three full } μ_4\text{-cosets}) ⊔ (≤ 2 \text{ loose points})`
+containing the three holes is a certificate, and nothing else is. Counting by how many holes sit in full cosets:
+> `\binom{20}{2} + 3·5·19 + 3\binom52 = 505` (`|S| = 14`), `3·(20 + 3·5) = 105` (one hole inside `T`), `3·1 = 3` (two) — **`613`**,
+the ground truth exactly. §49's "phase `3` dark on every certificate" is `K_3 = 0` because `\deg K ≤ 2`; the `30` non-clique,
+non-antipodal `γ` of §49.3 are three cosets plus two loose points. *At rung 5 this line has only the (O2Z) form.*
+
+**50.4 Rung 3: the pin reappears on the clique base** `[T]`, `[P]` given 50.1. Inventory of `(32,16,3)` by (full pairs,
+`\deg K`, holes inside `T`): `(7,0)`: `5005` — `K` constant, no condition; `(6,2,0)`: `39690` and `(6,2,1)`: `4095` — six pairs
+plus a degree-`2` defect; the rest (`(4,6)`: `3720`, `(2,10)`: `2352`, `(0,14)`: `448`; total `6520 = 5662` twist `+ 858`) is
+non-periodic. For the `(6,2)` strata `\deg K = M`, `K̃_1 = k_1` is a constant and `K̃_0 = y + k_0` is linear, and 50.1 gives:
+> **certificate ⟺ `G_0 = ζ^{m'−e'}` — the product of the six clique base points is pinned — and then `γ = −G(x)/G_0`,
+> independent of the two loose points.** (`k_1 ≠ 0` in every case; phase-`0` agreement is then automatic.)
+Verified on all `39690 + 4095` (and `90 + 15` at `n = 16`). So §48's pin, killed at the level of `T` by §49, **is the rung-3
+form of a general law: the pin sits on the periodic part, and it is the top row's end-proportionality when the defect reaches
+degree `M − 1`.** At rung 5 the defect never reaches degree `3`, so no pin; at the prize rung the analogue is a defect of
+degree `M_h − 1 = 8191`.
+
+**50.5 What the induction gives, in one table** `[D]`.
+
+| stratum (this line) | rung 3 | rung 5 | condition on `G` | `γ` |
+|---|---|---|---|---|
+| `\deg K < M − 1` | `K` const: `5005` | `\deg K ≤ 2`: `613` | none | `γ(G)` |
+| `\deg K = M − 1` or `M` | `(6,2)`: `43785` | absent | one pin (top row) | `γ(G)` |
+| non-periodic (dihedral) | `6520` | absent | hidden phase `+` end-proportionality | not `γ(G)` |
+
+*Reading.* On the (O2Z) side the census is a product: (periodic parts satisfying at most one pin) `×` (defects), and the
+defect is exactly what the corpus calls census-free. On the other side, the dihedral stratum is the one place the census is
+not a product over the periodic part; it exists at `M = 2` and not at `M = 4` on these lines, and §48.3 gives its anatomy.
+The prize-rung statement that the induction supports, field-free: **a certificate at rung `M+1` is a set whose `M` phase
+polynomials share one point of `ℙ^1`; the periodic-plus-defect sets do so because all phases are multiples of `G`; (O2Z)
+asks whether anything else does, up to the dihedral stratum.** No open item changes. **The prize is not proved.**
