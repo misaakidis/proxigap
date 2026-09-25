@@ -223,6 +223,18 @@ Two open steps instead of the corpus's four; the hard core is one statement abou
 
 ---
 
+## 10. The elementary object (§67)
+
+For any line, `(H_uv_T)_j = Σ_xu(x)V_T(x)x^j`, so **`γ` is bad iff the first `a` harmonics of the weighted wave
+`f_γ = (u + γw)·V_T` vanish on the polygon** — the set through the chord-product wave, the line through the weights, the rung
+through the band. The fold sends `f_γ` to its fibre sum and twisted fibre difference on the horizon, with even and odd
+harmonics respectively and gaps halved: the induction from the horizon for an arbitrary line. Every word is a superposition of
+evaluation atoms (partial fractions); the structured line is one atom at the folded point plus the ends atom, and its remainder
+form (§9) is the atom's certificate. The two-mechanism classification is proved for the atom's single pole divisor and open for
+superpositions: that is where step 0 of the chain lives.
+
+---
+
 ## Fences
 
 All statements concern carrier lines of the ns1011 form (evaluation word, two-term twist word, carrier of one or three holes)

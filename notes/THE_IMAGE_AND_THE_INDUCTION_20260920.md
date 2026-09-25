@@ -2931,3 +2931,36 @@ deep holes are proportional to its ends.*
 Two open steps — `0` and the necessity in `2` — where the corpus's `Y` has four ((★)/(F), Step B, (K), (★′)); Step B and (K)
 become consequences of `2`. The hard core is unchanged in size, but it is now one statement about one object: *which sets have
 their locator's values at the deep holes proportional to its ends.* No open item changes. **The prize is not proved.**
+
+---
+
+## 67. The elementary object, for any line: the weighted wave `(u + γw)·V_T` on the polygon, Def. 4.3 as the vanishing of its first `a` harmonics, its fold, and the structured line as one evaluation atom plus the ends atom (2026-09-25; `[P]`/`[T]`, the atom reading `[D]`)
+
+*Harness: `experiments/o026ea_elementary_object.py` (~2 min). Asked to generalise to the most elementary object and to run the
+inductions with trigonometry, linking the circle and the lines in general.*
+
+**67.1 The object** `[P]`. For any words `u, w` on `μ_n`, `(H_uv_T)_j = Σ_xu(x)V_T(x)x^j` — the `j`-th Fourier coefficient over the
+polygon of the pointwise product `u·V_T`. So, for **every** line,
+> **`γ` is bad at rung `a` iff some `t`-set `T` makes the first `a` harmonics of the weighted wave `f_γ = (u + γw)·V_T` vanish.**
+`V_T(e^{iθ}) = ∏_{s∈T}(e^{iθ} − e^{iθ_s})` is the chord-product wave with its phase, and the words are its weights. The set enters
+only through the wave, the line only through the weights, the rung only through the band. Verified on `400` certificates of the
+structured line, `2000` of a generic carrier line, `2000` of a two-atom line.
+
+**67.2 The fold** `[P]`. `f^+(w) = f(\sqrt w) + f(−\sqrt w)`, `f^×(w) = \sqrt w(f(\sqrt w) − f(−\sqrt w))`, and
+`F_{2k}[f] = F_k[f^+]`, `F_{2k+1}[f] = F_k[f^×]` (§61.2 applied to the weighted wave). A gap of length `a` in `f` becomes gaps of
+length `⌈a/2⌉`, `⌊a/2⌋` in `f^+`, `f^×` on the horizon — the chain note's (I1), *the fold halves position and length*; the wave folds
+by `V_T(z)V_T(−z) = ±V_{T^2}(z^2)` and each word folds into two horizon words. **This is the induction from the horizon for an
+arbitrary line**: one weighted wave on `μ_n` becomes two on `μ_{n/2}` with half the gap each, coupled by coming from one `f`.
+
+**67.3 The atom** `[D]`. By partial fractions `Σ_ls_l(u)z^{−l−1} = Σ_xu(x)/(z−x)`: **every word is a superposition of evaluation
+atoms**, one per polygon point, and the certificate functional of `u` is the `u`-weighted sum of the atoms' `(V_T(x)x^j)_j`. The
+structured line is one evaluation atom at the folded point — poles at its `M` lifts, the deep holes (§59.3) — plus the ends atom
+(poles at `0` and `∞`); its certificate is §66's remainder form. The two-mechanism classification of §50–§63 used the single pole
+divisor of the atom (the remainder modulo `z^M − x`); for a superposition of atoms the pole divisor is the whole polygon and the
+classification is open. *The structured line is the atom of the theory, and the general line is its superposition.*
+
+**67.4 The link between the circle and the lines** `[D]`. A line of words is a pencil of weightings of one wave on the circle; the
+polygon is the circle sampled at `n` points; the certificate is a band gap of the weighted wave; the fold doubles the angle on
+the circle and splits the pencil into quadratures on the line of words; the two mechanisms are the circle's two symmetry types
+acting on the wave and seen through the sampling. In this form the corpus's three pictures — records, syndromes, chord products
+(§1.3, §11, §195) — are one: the harmonics of `f_γ`. No open item changes. **The prize is not proved.**
