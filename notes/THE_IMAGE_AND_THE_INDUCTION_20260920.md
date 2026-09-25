@@ -2111,3 +2111,42 @@ rows; at `a = 8193` the row-parity split becomes the `M_i/M_h` class structure a
 > **(Pin) `[C]`** *on a one-hole carrier line, the certificates that hide the odd-class rows have their locator's constant term
 > fixed by the line, so the twist stratum lies on one horizon.*
 No open item changes. **The prize is not proved.**
+
+---
+
+## 49. The rows of the structured line are polyphase components of the hole-completed locator; strata are dark phases; the rung-3 pin does not lift to rung 5 (2026-09-25; `[P]` the row formula, `[T]` exact at `(32,16,5)`, `[X]` §48.5's (Pin))
+
+*Harness: `experiments/o026di_dark_phases.py` (~60 s). Asked to test (Pin) at `a = 5`, `M_h = 4`.*
+
+**49.1 The row formula** `[P]`. Rung `a = M+1`, `D = n − N`, `t = D − M − 1`, carrier `c = ∏_{r∈R}(x − ζ^r)` padded to
+length `M`, `s^u_i = ζ^{e'i}` (`e' = (M/2)e`), `s^w = e_0 + ζ^{m'}e_{m'}`, `m' = D/M − 1`. Write **`P := c·V_T`, the locator of
+the hole-completed set `T ∪ R`**. Then, exactly (`P_l := 0` off `[0, \deg P]`):
+> **`W_j = P_{M−1−j} + ζ^{m'}P_{D−1−j}`, `U_j = Σ_i ζ^{e'i}P_{Mi+M−1−j}`** — the `(M−1−j)`-th **polyphase component** of `P`
+> at the folded point, paired with the two *ends* of `P` by the twist. Rows `0` and `M` carry the same phase `M−1`
+> (`U_M = ζ^{e'}U_0`).
+At `M = 2` this is §48.2 verbatim; verified on every certificate of five lines. The line's `M+1` rows are therefore the
+`M` phases of the FRI fold of `P` (one phase twice), and the certificate condition says the phases of `P` at the folded
+point are proportional to the end-pairings — §195's "one carrier, two envelopes", now as an identity on `P`.
+
+**49.2 Strata are dark phases** `[D]`/`[T]`. Call phase `p` *dark* for `T` if `P_{p+Mi} = 0` for all `i`; a dark phase
+hides its row(s) automatically. §48's trichotomy reads: **B `=` phase `1` dark** (`P` even, antipodal), **A `=` no dark
+phase**, **C `=` the phase-`0` row hidden *without* darkness** — impossible to darken because phase `0` holds the leading
+coefficient (`D − 2 ≡ 0 \bmod 2`), so hiding it costs two linear conditions, one of which is the pin.
+
+**49.3 Rung 5** `[T]`. `(32,16,5)`, `M = 4`, full carrier `R = \{0,1,2\}`: `613` certificates, `46` bad `γ`
+(`1` clique `+ 15` antipodal `+ 30` other). **Every certificate has phase `3` dark** (`P_3 = P_7 = P_{11} = 0`): `588` on
+all `46` `γ` with phases `\{0,1,2\}` live, `25` on `16` `γ` with phases `1, 3` dark (`P` even). No certificate has five live
+rows; no stratum hides the phase-`0` row; the constant term takes `32` distinct values. The literal `M`-lift of the rung-3
+line (padded one-root carrier) carries **only the `21` clique certificates** (phases `1,2,3` dark), for `e = 1, 3` and both
+twist positions — no twist stratum at all. *(The corpus's `(32,16,5)` line with `26 = 16 + 10` on `18746` certificates,
+§8.5, is not this line and its construction is not in ns1011; not reproduced.)*
+
+**49.4 `[X]` (Pin) of §48.5 does not lift.** The hidden phase at rung 5 is the **top** phase `M − 1`, not phase `0`, and
+hiding it darkens three coefficients instead of pinning one. What lifts is 49.1–49.2: **the strata of the structured line
+are the dark-phase patterns of the hole-completed locator**, and the `M = 2` pin is the degenerate case in which the
+hidden phase cannot be dark. The rung-3 twist stratum (`C`: one linear slice, one horizon) has no rung-5 counterpart on
+these lines. *The general open statement is now sharper than (Pin) and field-free:*
+> **(Dark) `[C]`** *on a carrier line at rung `M+1`, every certificate off the clique family has at least one dark phase of
+> `P = c·V_T`, and the census of a dark-phase pattern is a count of `t`-sets whose hole-completed locator misses a
+> residue class of exponents — the polyphase form of (O2Z).*
+No open item changes. **The prize is not proved.**
