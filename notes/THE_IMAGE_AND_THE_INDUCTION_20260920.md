@@ -2252,3 +2252,49 @@ line, its census is periodic-plus-defect and hence, by 51.2, field-free. **So on
 the periodic side and is an exact structural statement (all minors zero in `ℤ[ζ]`) on the dihedral side.** What is *not*
 shown: any line at the prize parameters, or that the dihedral stratum stays structural on other lines (the survey's H10 will
 say for `n = 32`). No open item changes. **The prize is not proved.**
+
+---
+
+## 52. The identity behind the non-periodic certificates: an antipodal block times a mirror residual about the antipode of the folded point, with an odd number of pairs — an exact set equality on eight lines (2026-09-25; `[P]` the identity, `[T]` exact)
+
+*Harness: `experiments/o026dl_mirror_identity.py` (~1 min). Asked to name the identity behind §48.3's 1322 non-mirror
+certificates. It is the mirror identity of §40.3 after all — applied to the right object (the residual, not `S`) and about
+the right centre (the antipode of the folded point, not `h + 1` by accident).*
+
+**52.1 The identity** `[P]`. Let `S = T ∪ \{r\}` (a multiset when `r ∈ T`), `P = E(z^2)F(z)` with `E` the antipodal block
+(pairs `\{s, −s\}`, with multiplicity) and `F` the residual of degree `2p`. If the residual is a union of `p` **mirror pairs**
+`\{s, ζ^c/s\}` (exponents summing to `c`), each pair factor `q(z) = z^2 − (s + ζ^c/s)z + ζ^c` satisfies
+`z^2q(ζ^c/z) = ζ^cq(z)`, hence
+> **`F_{2p−k} = ζ^{c(k−p)}F_k`** for all `k`.
+
+**52.2 The three row conditions follow, for `c = e' + n/2` and `p` odd** `[P]`. With `x = ζ^{e'}` the folded point:
+- *hidden phase `0`*: `F_e(x) = Σ_iF_{2i}x^i` pairs `i ↔ p−i` into `F_{2i}x^i(1 + ζ^{(c−e')(2i−p)}) = F_{2i}x^i(1 + (−1)^p)`,
+  which vanishes **iff `p` is odd** (`c − e' = n/2`); and `E(x) ≠ 0` because `x` is not a square in `μ_n`, so `A(x) = E(x)F_e(x) = 0`;
+- *the pin*: `F_0 = ζ^{cp}`, so `P_0 = −ζ^{m'}` forces `E_0 = ζ^{m'+n/2−cp}` — **the horizon pin `ω(S) = m' + n/2` of §48.2 is
+  the block's only constraint**;
+- *end-proportionality of the top phase* `B = E·F_o`: `F_{2p−1} = ζ^{c(1−p)}F_1` against `ζ^{e'−m'}E_0F_1` — equal exactly
+  when `c − e' = n/2`: **automatic**.
+
+So **the mirror centre is the antipode of the folded evaluation point** (`17` for `e = 1`, `19, 21, 23` for `e = 3, 5, 7` at
+`n = 32`; `9, 11, 13` at `n = 16`), not `h + 1` — the coincidence at `e = 1` is why §40.3 and §48.3 saw "`h + 1`". The block is
+**transparent**: a common factor of both phases, invisible to the base point and to the hidden condition, entering only
+through `E_0`, i.e. the horizon. In Cayley-atom language at the half-point `u`, `u^2 = x`: `λ_u(s)λ_u(−s) = 1` (antipodal
+pairs invisible), `λ_u(s)λ_u(−x/s) = −1` (mirror pairs), and the hidden condition `∏_{res}λ_u = −1` is `(−1)^p`.
+Finally **`γ = −ζ^{cp−m'−n/2}·E(x)F_o(x)/F_1`** — §43's formula, with the block's contribution `E(x)` made explicit.
+
+**52.3 Set equality** `[T]`. On every line tested,
+> `\{S ∋ r : S = A ⊔ R` canonical (`A` the maximal antipodal block), `R` mirror about `c = e'+n/2` with `|R|/2` odd, `ω(S) = m'+n/2\}`
+> **`=`** `\{S` of the non-periodic certificates (`|R| ≥ 6`)`\}`
+as sets (hole not in `T`): `(32,16,3)` hole `0`, `e = 1, 3, 5, 7`: **`5992, 3048, 3292, 3048`**; hole `1`, `e = 1`: `5992`;
+`(16,8,3)`: `12, 0, 0`. With multiplicity the identity holds on all `6520` non-periodic certificates of the main line, and `γ`
+equals 52.2's formula on every one. The residual's centre of gravity (`F_1 = 0`, all `W` zero) never vanishes here.
+
+**52.4 Anatomy resolved** `[T]`/`[D]`. Twist certificates of the main line by (antipodal pairs, `p`): `(0,7)`: `421`, `(2,5)`:
+`2212`, `(4,3)`: `2617` (`+ 412` with the hole inside `T`). §40.3's mirror family is the part whose block is itself
+mirror-symmetric (`p = 7`; and `p = 5`, where the pin forces the two-pair block to be mirror-symmetric); §48.3's "1322
+non-mirror" are `p = 3` with a non-symmetric block of four pairs. `p` even is excluded by the parity factor, which is why the
+strata `(5,4)`, `(3,8)`, `(1,12)` are absent (§50.4). *So the whole dihedral stratum of this line family is one identity —
+a reflection of the residual about the antipode of the folded point — and its census is a product: blocks satisfying the
+horizon pin `×` odd mirror residuals.* The second structural collapse of §44 is now a formula: two certificates share `γ` iff
+`E(x)F_o(x)/F_1` agrees, i.e. iff their blocks and residuals give the same `E(x)` and the same `F_o(x)/F_1`. No open item
+changes. **The prize is not proved.**
