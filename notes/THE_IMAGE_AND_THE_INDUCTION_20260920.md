@@ -2340,3 +2340,56 @@ words, is whether **any configuration not in one of these two symmetry classes c
 one base point** — a coincidence of `M` points of `ℙ^1` with no symmetry to force it. That is THE_PHYSICS §6's "accidental
 degeneracy of a named sample", now with the symmetry group named: the dihedral group of the horizon acting through its two
 lifts. No open item changes. **The prize is not proved.**
+
+---
+
+## 54. The symmetry census: exhaustive over the dihedral and Galois groups — one productive reflection axis, the deck involution, nothing else; the checkerboard, the diagonals and the eigenvector reading located; the dihedral stratum needs the end-to-end twist and is absent at `M = 4` in 212 survey lines (2026-09-25; `[T]` exact, `[P]`/`[D]` the readings)
+
+*Harness: `experiments/o026dn_symmetry_census.py` (~3 min). Asked whether all mirrors, rotations, symmetries,
+pseudo-eigenvectors, checkerboard and diagonals were included. Below is what is now checked, what each of those words is in
+the polyphase picture, and what is still open.*
+
+**54.1 Stabilisers of every certificate** `[T]`. `(32,16,3)`, hole `0`, `e = 1`, the `50687` certificates with the hole outside
+`T`, stabilisers in `D_{32}` (rotations `s ↦ s+k`, reflections `s ↦ c−s`) and in the Galois group (`s ↦ gs`):
+- *periodic strata*: rotation order `2` for the seven-pair sets (the deck involution) and `1` for six pairs plus a defect,
+  never `4` or more (no block is `μ_4`-invariant); reflection axes only as coincidences (`245` with axis `17`, `245` with axis
+  `1`, of `39690`; pairs of axes on some seven-pair sets); Galois stabilisers: on six-pair sets only `s ↦ 17s` (the
+  antipodal relabelling), on the seven-pair sets always `17` and on `333` of them a genuine subgroup of `(ℤ/32)^×` (`⟨9⟩`,
+  `⟨7⟩`, `⟨15⟩`, `⟨5⟩`, `⟨3⟩`, …, one set invariant under the whole group) — incidental, since that stratum has no condition;
+- *dihedral strata*: rotation order `1`, **no Galois symmetry**, and the axis `17` exactly when the block is itself
+  mirror-symmetric (`2352 + 1960 + 448`); the other `1232` have **no symmetry of `S` at all** — their residual has (§52).
+
+**54.2 One productive axis** `[T]`. For every odd reflection axis `c` the family of §52 (block `⊔` odd number of pairs
+`\{s, ζ^c/s\}`, pinned horizon) meets the certificate set **only for `c = 17 = e' + n/2`** (`5992/5992`); for the other
+fifteen odd axes the intersection is empty (families of `3048–3304` sets); the even axes (two fixed points) give `0` as
+well. *So the only reflection the line sees is the one through the evaluation point, and only its odd lift (§53.3).*
+
+**54.3 The words** `[P]`/`[D]`.
+- **Rotations**: the deck group `μ_M` of the fold — the periodic strata (cliques, blocks); no finer rotation is realised.
+- **Mirrors**: one axis, two lifts; §52–§53.
+- **Galois**: `s ↦ s^g` moves the evaluation point, so it is a symmetry of the *family of lines*, not of one line; it acts
+  on certificates only incidentally (the antipodal relabelling `17`, and genuine Galois-invariant fully-antipodal sets, which
+  are certificates anyway). `ς_3` (§196) is the twist between lines with `e` and `3e`.
+- **Pseudo-eigenvectors / eigenvalues**: with `U(T) = (Q_p(x))_p` and `W(T) = (Q_{p,0} + ζ^{m'}Q_{p,m'})_p`, Def. 4.3's
+  non-correlation is the eigen-equation **`U(T) = −γW(T)`**: `γ` the eigenvalue, the phase vector the eigenvector. For a
+  periodic-plus-defect set all phases are multiples of `G` (rank one, §50.2) and the equation holds for free — that is
+  §11.3's plateau (a union of cliques is an orthogonal basis of the window) in phase coordinates; defects are the
+  off-plateau part, and the dihedral stratum is the rank-two case that still satisfies the equation by the mirror identity.
+- **Checkerboard** (§1.5): the even/odd cells are the two phases at `M = 2`; "hide from `A_0`" is the hidden even phase —
+  type C, the dihedral stratum — and "kill `x` / kill `−x`" are the two lifts of a horizon point. The weighted harmonic
+  quadruple is not in this (unweighted) census.
+- **Diagonals** (§11.2, §17): the chords from the two square roots `±u` of the folded point (`u^2 = x`) are the diagonals
+  that see the certificate: the hidden condition is **`P(u) = −P(−u)`** — the chord product from `u` equals minus the chord
+  product from `−u` — and the Cayley atoms `λ_u(s) = (u−s)/(u+s)` are the chord ratios, with `λ(s)λ(−s) = 1` and
+  `λ(s)λ(−x/s) = −1`. Theorem O's concurrent-chord triples do **not** occur: no sub-product of atoms over a residual is a
+  root of unity except over mirror pairs (scratch check on all `1322` non-mirror certificates).
+
+**54.4 From the survey (in progress, `data/o026_survey_20260925.jsonl`, 422 lines)** `[T]`.
+- **The dihedral stratum needs the end-to-end twist.** With `s^w = e_0 + ζ^je_i`, `i < m'` (eighteen variants at
+  `(32,16,3)`), there is **no twist stratum at all**: the census is the clique family (plus, for `i = 3`, a periodic `(6,2)`
+  stratum); only `i = m'` — the functional pairing the two *ends* — produces it. The palindromic identity pairs `k ↔ 2p−k`,
+  which is exactly the pairing `Q_0 ↔ Q_{m'}` of the end-to-end functional.
+- **No dihedral stratum at `M = 4`**: `212` three-root-carrier lines at `(32,16,5)` (all exponents, both twist positions,
+  random carriers) and not one certificate with `\deg K > 2M − 2`. The odd lift has no room at `M = 4` on these lines.
+- No H1/H3/H4 violation on any of the `422` lines; every twist class on every `M = 2` line sits on one horizon.
+No open item changes. **The prize is not proved.**
