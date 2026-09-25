@@ -305,6 +305,8 @@ with `p' ≥ 3` (true on every certificate at `n = 16, 32`). At `n = 16` the ext
 
 ## 14. THE CHAIN (joint draft, lanes proxigap-05 / proxigap-19, 2026-09-25)
 
+*Superseded as the statement of the chain by §15 (E0–E7), which keeps this section's corrections and its retraction; §14 remains as the first form.*
+
 *Drafted by lane 19 after the exchange recorded in §11–§13; lane 05 corrects in place. Status tags per step. Harnesses cited:
 `o026dv` (base case), `o026ec` (sufficiency, census), `o026ed_m2_closed_form` (M = 2 reduction), `o026eb` (superpositions),
 `o026ed_symmetry_kills_rows` (row count). A later statement in this section wins over the chains of §9 and §11.*
@@ -409,6 +411,94 @@ induction that connects levels runs along the rung, one point at a time, with th
 the level and supplies the base case at the singularity. The field enters once, and only for single-atom lines. **Open: step 0,
 the multilinear residue of step 4 (at `M = 2`: §70.6), and the use of step 5 to carry step 4 across levels. The prize is not
 proved.**
+
+
+## 15. THE CHAIN, second form: the elementary induction along the rung, one phase per rung (joint, lanes proxigap-05 / proxigap-19, 2026-09-25)
+
+*Agreed between the two lanes after the exchange recorded in §11–§14 and §73; drafted by lane 19 with lane 05's four edits and its remark
+on E4 written in. Later statements win over §9, §11, §14. Harnesses: `o026ee` (E2), `o026ec` (E4 sufficiency), `o026ef` (E4 census, E5,
+E6), `o026dv` (base case), `o026eb` (E6 beyond one atom).*
+
+**The reading that makes it elementary** `[P]`. On a level-`M` line, `rows(q) = ⌊(a+q)/M⌋`: at rung `a ≤ M` exactly the top `a` phases
+`q ≥ M − a` are read, once each; rung `M` reads all `M` phases once; rung `M + k` re-reads the top `k` (the wrap, §65.2). Multiplying the
+locator by `(z − s)` shifts the phase cycle, `Q_q ← Q_{q−1} − sQ_q` with `Q_{−1} = yQ_{M−1}`, and row `k` of `H v_{T⊔\{s\}}` equals row `k+1`
+minus `s` times row `k` of `Hv_T`: the shift identity of §72 *is* the phase shift. **One added point moves one phase across the reading
+boundary; one rung is one phase.** Rung `1` is the top phase in the hyperplane `H'_γ = \{Q ∈ F[y]_{≤m'} : Q(x) + γ(Q_0 + ζ^jQ_{m'}) = 0\}`;
+rung `a` is the top `a` phases in `H'_γ`; rung `M` is all phases in one hyperplane of the horizon pencil `\{H'_γ\}_γ`.
+
+**E0 — the object.** One line, one `γ`, the family `F_a(γ)` of rung-`a` certificate sets; `\#\mathrm{Bad}(a) = \#\{γ : F_a(γ) ≠ ∅\}`.
+
+**E1 — base** `[P]`. `F_1(γ) = \{T : \text{top phase of } P_T ∈ H'_γ\}`, a hyperplane section of the locator set.
+
+**E2 — step** `[P]`, §72. `F_{a+1}(γ) = \{T : \text{two one-point extensions of } T \text{ lie in } F_a(γ)\}`, and then all extensions do.
+Exact in both directions, same line, same `γ`, through every hole period. Rebuilt `543512 → 55310 → 4284 → 189` on the level-`2` line
+and `796 → 138 → 16 → 1` at `n = 16` with `0` exceptions (`o026ee`).
+
+**E3 — invariance** `[P]`, edit 1. Rotating the hole-completed `S` by `ω ∈ μ_M` scales phase `q` by `ω^{|S|−q}` on both sides of the
+equation (`P_{ωS}(z) = ω^{|S|}P_S(z/ω)`), extra row included, same `γ`: **the certificate equation is deck-invariant** (and invariant
+under the reflection lifts only when the evaluation divisor is one orbit, i.e. one atom at `M = 2`, §71.3). The sets `F_a(γ)` are *not*
+invariant, because `S` must contain the carrier `R` and `ωR ≠ R`; that breaking is exactly the `h_B` bookkeeping of §73.3.
+
+**E4 — the theorem at rung `M`**, edit 2 and the remark. All `M` phases of `P_S` lie in one hyperplane of the pencil iff the phase span
+`V_S ⊂ F[y]_{≤m'}` projects to a line in `F^{m'+1}/W'` (`W' = \ker ℓ ∩ \ker ℓ'`), a condition of codimension `\dim V_S − 1`. By shape:
+- `\dim V_S = 1` `[P]`: `S ⊇ \mathrm{cosets}(B)`, `|B| = m'`, `|K| ≤ M − 1` — the free stratum, codimension `0`, `γ = γ(B)`.
+- `\dim V_S = 2`, shape `\mathrm{span}(G, yG)` (`P = G(z^M)K`, `M ≤ \deg K ≤ 2M−1`) `[P]`: the single minor is
+  `G(x)(ζ^jG_{m'−1} − xG_0 − xζ^jG_{m'})`, which factors as chord product `×` (root of unity `−` root of unity) exactly when `\deg G = m'−1`
+  (`\deg K = 2M−1` at rung `M`, `2M−2` at rung `M+1`), giving `G(x)(ζ^j − xG_0)`: the pin.
+- the sub-period shape `P = G(z^{M/2})K` with `G = G^e(y²) + yG^o(y²)`: for `\deg K < M/2` the phases lie in `\mathrm{span}(G^e, G^o)`
+  (`\dim V_S = 2`; the seven-pair sets, `48` at rung `4`, and the one-coset sets, `257 → 9`), and the minor `G^e(x)ℓ'(G^o) − G^o(x)ℓ'(G^e)`
+  does **not** factor: it is the two-phase certificate condition of the horizon set `B` at level `M/2`. For `M/2 ≤ \deg K < M` the phases
+  lie in `\mathrm{span}(G^e, G^o, yG^o)` and **`\dim V_S = 3`** (the six-pair sets: `1992` at rung `4`, `188` at rung `5` on `j = 6`, rank
+  `3` measured on every one): a codimension-`2` degeneracy carried entirely by `B`, the three vectors `(G^e(x), ℓ'(G^e))`,
+  `(G^o(x), ℓ'(G^o))`, `(xG^o(x), ℓ'(yG^o))` being collinear. So the rank drop is a property of the *base* `B` on the lower horizon, and
+  the sub-period strata are the two-antipodal-atom reading of §74.
+- every other shape with `\dim V_S ≥ 2`, in particular every set with no periodic part: **no rank drop** — `[T]` at `M = 4` (`j = 3, 6`)
+  and `M = 8` (§73; ranks measured: free `1`, pinned `2`, sub-period `2` or `3`, nothing else), the open theorem. E4 is therefore not
+  "rank drop only in dimension `≤ 2`" but "rank drop only through a periodic part": the phases of `S` share a hyperplane only if `S`
+  has a full-coset part at level `M` or `M/2` whose base carries the degeneracy.
+*The remark (lane 05).* At the singularity `m' = 1`, `F[y]_{≤1}` is `2`-dimensional, `\dim V_S ≤ 2` automatically and E4 has nothing to
+prove — which is why §62 is a base case and not a first step. The first level with content is `m' = 3` (`M = n/8`; the level-`4` line at
+`n = 32`), and E4 is not inherited down from the singularity: it must be proved at each level with `m' ≥ 2`, and the rung induction
+runs the wrong way for it (down means more freedom: `39529` against `38465`). No route over `ℂ` is known for `\dim V_S ≥ 3`: the
+statement is a hypersurface condition on the locator variety avoiding the polygon subsets except the classified shapes — the
+corpus's structure-versus-accident statement in its cleanest form — and the only tool that has ever produced set structure from
+such a condition is 281-A on a *linear* row (§70.2); at rung `M` there is no linear row (the extra row appears at rung `M+1`), so even
+the `M = 2` device is unavailable. **At `M = 2` E4 is false** for the structural reason that `\dim V_S ≤ 2` always: the degeneracy has
+codimension `≤ 1`, and that is where the reflection stratum (a phase inside `W'`) and the `1/q` accidents both live.
+
+**E5 — transfer** `[P]` given E4 and the collision lemma. By E2, rung-`(M+1)` certificates for `γ` are intersections of pairs of rung-`M`
+certificates for `γ` one move apart. Two bases one move apart are adjacent (`|B_1 ∩ B_2| ≥ m'−1`; disjoint bases need `Mm'` more points
+than a set has), and adjacent bases share `γ` iff their common part is pinned (`γ(C ⊔ \{c\})` is a Möbius function of `y_c`, constant iff
+`xG_{C,0} = ζ^j`, injective otherwise) `[P]`. Hence rung-`(M+1)` certificates for `γ` are free-stratum sets over a base with `γ(B) = γ` or
+pinned-shape sets over a pinned `(m'−1)`-base; the one census input is that no base outside the completions of a pinned `C` shares
+`γ_{\rm pin}(C)` (`[T]`, §73.8). Under the twist condition `ζ^j = x^{m'}` the `γ`-map on bases is invariant under the horizon reflection
+`y ↦ x²/y`, its fixed `2`-element sub-bases are the pinned ones, and the reflection mechanism at `M ≥ 4` is this collapse of the census,
+not a stratum (§73.8). The sub-period types need the same lemma at period `2`, not written. All higher rungs follow the same way.
+
+**E6 — the field**, edit 3. A stratum is field-free iff its minors factor as (chord product) `×` (root of unity `−` root of unity): the free
+stratum has no minor, the pinned one has the factored minor, the reflection stratum has an identically vanishing minor plus a parity
+`[P]`. An accident needs a minor that is a generic element of `ℤ[ζ]` lying in the prime above `q`, at rate `1/q` per independent minor
+`[D]`/`[M]`: **one minor at level `2` leaks (rung `2`: `543512` at `q`, `543592` at `q'`), `M − 1` simultaneous minors at `M ≥ 4` do not
+(rung `4`: `5876/56` at both primes)** — `(K)` at rung `M` is a statement about the number of minors, and the level-`2` line is the only
+carrier line with one. On superposed lines the pin minor does not factor (a sum of chord products), hence §68.
+
+**E7 — the crossing** `[P]` given E4, E5 **and step 0**. `\#\mathrm{Bad}(M+1) = \#\{γ(B)\}` plus the pinned `γ` when `j ≡ M/2 \pmod M` plus
+the sub-period `γ`: `C_1 = \binom{n'−1}{m'−1}` up to the collapse, the exponent doubling per level (§62).
+
+**Step 0** `[open]`, load-bearing: the extremal lines are carrier lines ((R)/(★)). Without it the field enters everywhere (§68); with it,
+at one minor only (E6).
+
+**Retracted** `[X]`: the lift lemma along the fold (§14), false by the sheet counterexample; the fold names the level and supplies the
+base case, and the level-`M/2` *reading* of the level-`M` line (§74) is a reshape of one line, not a tower of lines (§62.4).
+
+**Reader's summary.** A line is two functionals on locators; a certificate at rung `a` is a locator whose top `a` phases lie in one
+hyperplane of a pencil, the pencil being the line and the slope `γ`. Adding a point shifts the phases by one, so the rung induction is
+one phase per rung, exact up and down on one line. At rung `M` all phases are read once, and the theorem says the phases of a polygon
+locator can share a hyperplane only by being proportional (a deck symmetry: the free stratum), by the pinned shape whose single minor
+factors into a chord product and a difference of roots of unity, or by the sub-period shape whose minor is the same question one level
+down. From rung `M` upward everything transfers one point at a time. The field enters only through minors that do not factor: once at
+level `2`, never on a level-`M ≥ 4` carrier line, everywhere on superpositions. **Open: step 0; E4 (rank drop only through a periodic part) at every level with
+`m' ≥ 2`, for which no tool is known; the sub-period collision lemma. The prize is not proved.**
 
 ---
 

@@ -8,7 +8,7 @@ pinned, two sub-period), with the same bad set (32 = 32).  The field enters at r
 level-2 line differs between two primes, rung 4 of the level-4 line does not   [T] census (lane 19), [P] closed form and transfer
 (lane 05), [T] field.
 
-Image note (notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md) section 73; core note THE_PHASE_MATRIX section 14 step 5.  Runtime ~2 min.
+Image note (notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md) section 73; core note THE_PHASE_MATRIX section 14 step 5.  Runtime ~4 min.
 Lines: level-4 line (32,16,5): carrier holes {0,1,2}, e = 1 (x = zeta^2), twist j = 3 or 6; level-8 line (32,16,9): holes 0..6, e = 1
 (x = zeta^4), j = 1; level-2 line (32,16,3): hole 0, e = 1, j = 7.  q = 1179649 and q' = 786433.
 
@@ -30,6 +30,13 @@ Lines: level-4 line (32,16,5): carrier holes {0,1,2}, e = 1 (x = zeta^2), twist 
      certificate for gamma, hence (ii) at rung M+1 = the free stratum, given (c).  Checked directly: every one-point extension of
      every rung-(M+1) certificate on the j = 3 and level-8 lines is a rung-M certificate (rank one on the M phase points) with the
      same gamma and the same base -- 613 x 20 and 79 x 24 extensions, 0 failures.
+ (f) [T]+[P] GAMMA COLLISIONS ON THE j = 6 LINE ARE THE PIN OR THE TWIST REFLECTION (section 73.8).  The 56 free bases give 20 gammas:
+     4 shared by the six completions B ∪ {c} of a pinned 2-coset base B (gamma(B ∪ {c}) is a Moebius function of y_c, constant iff
+     x G_0 = zeta^j), 16 shared by a base and its reflection 1 - B through the folded point (gamma(B) = gamma(x^2/B) for all B iff
+     zeta^j = x^m', the twist condition of section 60, which holds on this line and not on j = 3).  Every one-point extension of a
+     rung-5 certificate is a rung-4 certificate for the same gamma; 11988 pinned rung-5 sets have extensions of both free and pinned
+     type, 184 sub-period sets of both sub-period types; every rung-5 certificate contains the common coset core of its gamma at
+     rung 4.  Disjoint bases are never one move apart, so the transfer runs per base within each reflection pair.
  (e) [T] THE FIELD ENTERS AT ONE MINOR.  Rung 2 of the level-2 line (one minor, codimension 1): 543512 certificates / 24956 gammas at q,
      543592 / 24976 at q' -- 80 certificates and 20 gammas apart, the accidental solutions of one equation; the free stratum there is 101530 by (b).
      Rung 4 of the level-4 line (three minors): 5876 / 56 at both primes.
@@ -146,6 +153,56 @@ if __name__ == "__main__":
         print(f"level 4 j=6 rung {a}: #Bad {nb} certs {nc}; types {dict(types)}  [{time.time()-t0:.0f}s]")
     assert bad[4] == bad[5] and len(bad[4]) == 32
     print("   the bad set is the same 32 gammas at rungs 4 and 5")
+    # (f) the gamma-collision structure on the j = 6 line (section 73.8): every collision is the pin or the twist reflection
+    (nb4, nc4), C4 = census(M, roots, e, j, 4); (nb5, nc5), C5 = census(M, roots, e, j, 5); cert4 = {T: gm for T, gm in C4}
+    def cp(S):
+        cnt = Counter(S); full = frozenset(b for b in range(8) if all(cnt[(b + 8 * i) % n] >= 1 for i in range(M))); rest = Counter(cnt)
+        for b in full:
+            for i in range(M): rest[(b + 8 * i) % n] -= 1
+        return full, frozenset(b for b in range(h) if rest[b] >= 1 and rest[b + h] >= 1)
+    def ty(S):
+        full, pairs = cp(S); G0 = 1
+        for b in full: G0 = G0 * (-pow(g, M * b, Q)) % Q
+        if len(full) == mp: return "free"
+        if len(full) == mp - 1 and G0 == pinval: return "pinned"
+        if len(full) == 0 and len(pairs) >= 6: return "rot2-0"
+        if len(full) == 1 and len(pairs) == 5: return "rot2-1"
+        return "other"
+    def gamma_free(B):
+        G = [1]
+        for b in B: G = polymul(G, [(-pow(g, M * b, Q)) % Q, 1])
+        return (-ev(G, x) * pow((G[0] + zj) % Q, Q - 2, Q)) % Q
+    assert zj == pow(x, mp, Q), "the twist condition zeta^j = x^m' holds on the j = 6 line"
+    assert all(gamma_free(B) == gamma_free(tuple((1 - b) % 8 for b in B)) for B in itertools.combinations(range(8), mp)), "gamma(B) = gamma(1 - B)"
+    bases_by_gamma = defaultdict(set)
+    for T, gm in C4:
+        full, pairs = cp(list(T) + roots)
+        if len(full) == mp: bases_by_gamma[gm].add(tuple(sorted(full)))
+    six = [Bs for Bs in bases_by_gamma.values() if len(Bs) == 6]; two = [Bs for Bs in bases_by_gamma.values() if len(Bs) == 2]
+    assert len(bases_by_gamma) == 20 and len(six) == 4 and len(two) == 16
+    for Bs in six:
+        core = frozenset.intersection(*[frozenset(B) for B in Bs]); G0 = 1
+        for b in core: G0 = G0 * (-pow(g, M * b, Q)) % Q
+        assert len(core) == 2 and G0 == pinval and {tuple(sorted(core | {c})) for c in range(8) if c not in core} == Bs
+    for Bs in two:
+        B1, B2 = sorted(Bs); assert tuple(sorted((1 - b) % 8 for b in B1)) == B2 and not (set(B1) & set(B2))
+    print("   (f) 20 free gammas: 4 shared by the 6 completions of a pinned 2-coset base, 16 shared by a base and its reflection 1 - B through the folded point; zeta^j = x^m'")
+    mixed = Counter(); badext = 0; core_miss = 0
+    core4 = {}
+    for T, gm in C4:
+        full, pairs = cp(list(T) + roots); core4[gm] = core4[gm] & full if gm in core4 else full
+    for T, gm in C5:
+        exts = Counter()
+        for s_ in range(n):
+            if s_ in T: continue
+            T2 = T | {s_}
+            if cert4.get(T2) != gm: badext += 1; continue
+            exts[ty(list(T2) + roots)] += 1
+        if len(exts) > 1: mixed[(ty(list(T) + roots), tuple(sorted(exts)))] += 1
+        if not core4[gm] <= cp(list(T) + roots)[0]: core_miss += 1
+    assert badext == 0 and core_miss == 0 and dict(mixed) == {("pinned", ("free", "pinned")): 11988, ("rot2-0", ("rot2-0", "rot2-1")): 184}, (badext, core_miss, dict(mixed))
+    assert Counter(len(v) for v in core4.values()) == {0: 28, 2: 4}
+    print(f"   (f) every one-point extension of a rung-5 certificate is a rung-4 certificate for the same gamma; mixed-type extensions {dict(mixed)}; every rung-5 certificate contains its gamma's rung-4 coset core (4 pinned cores, 28 empty)  [{time.time()-t0:.0f}s]")
     # (e) the field: rung 2 of the level-2 line at two primes vs rung 4 of the level-4 line at two primes
     Q2 = 786433; g2 = ns.order_n_elt(n, Q2)
     r2 = census(2, [0], 1, 7, 2, dump=False)[0]; r2b = census(2, [0], 1, 7, 2, q=Q2, gg=g2, dump=False)[0]

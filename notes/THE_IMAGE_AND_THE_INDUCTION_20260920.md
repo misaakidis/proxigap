@@ -3330,3 +3330,33 @@ further down for free in general: at level `4` rung `M − 1` leaves a phase unr
 rung-`M` statement itself as a theorem (`M − 1` simultaneous minors in `ℤ[ζ]`, the products-to-set gap of §69.5 with `M − 1` equations
 instead of one), and the `γ`-collision case analysis on lines with several types. Nothing here bounds anything at the prize
 parameters. **The prize is not proved.**
+
+**73.8 The `γ`-collisions on the `j = 6` line are the pin or the twist reflection** `[T]`+`[P]` (added after the census; harness (f)).
+The transfer of 73.5 needs "same `γ` ⇒ same base", which fails on the `j = 6` line (the free type has `20` distinct `γ` for `56` bases).
+Every collision is structural:
+- **Pin collisions.** `4` values of `γ` are each shared by the six completions `B ⊔ \{c\}` of one pinned `2`-coset base `B` (`G_0 = ζ^{j−e'}`).
+  Proof: `γ(B ⊔ \{c\}) = −G(x)(x − y_c)/(−y_cG_0 + ζ^j)` is a Möbius function of the horizon point `y_c`, constant iff `xG_0 = ζ^j` — the
+  pin. So a pinned base and all its completions share one `γ`, and a pinned rung-`5` set has one-point extensions of both types:
+  `11 988` of the `82 061` pinned rung-`5` certificates do, `184` of the `188` sub-period ones have extensions of both sub-period types.
+- **Reflection collisions.** The other `16` values are each shared by exactly two bases, `B` and `1 − B \pmod 8` — the horizon reflection
+  `y ↦ x²/y` through the folded point. Proof: `γ(B) = γ(x²/B)` for **all** `B` iff `(x^{m'} − ζ^j)(∏y_b − (−1)^{m'}x^{m'}) = 0`, i.e. iff
+  **`ζ^j = x^{m'}`** — §60's twist condition (`x = ζ^2`, `m' = 3`, `x^3 = ζ^6`). On `j = 3` it fails and the `56` `γ` are distinct. *The
+  condition that produces the reflection stratum at `M = 2` produces, at `M = 4`, the collapse of free bases under the horizon
+  reflection (and the sub-period strata) instead of a reflection stratum.*
+- **Transfer repaired.** Every one-point extension of every rung-`5` certificate is a rung-`4` certificate for the same `γ` (`0` failures
+  in `82 871 × 20`), and every rung-`5` certificate contains the common coset core of its `γ` at rung `4` (`4` pinned cores, `28` empty).
+  Two bases with the same `γ` can be one move apart only if adjacent (`|B_1 ∩ B_2| = m' − 1`: disjoint bases need `24` points in a
+  `13`-set), and adjacent bases share `γ` iff their common part is pinned (a non-constant Möbius map is injective, `[P]`). The one
+  step that is census, not algebra: *no base outside the six completions of a pinned `C` shares `γ_{\rm pin}(C)`* — a root-of-unity
+  identity `γ(B') = γ_{\rm pin}(C)` with `B' ⊅ C`, `[T]` on the line (exactly six per pinned `γ`). With it, on the `j = 6` line clause
+  (ii) at rung `5` is `[P]` for the free and pinned types given the rung-`4` census; the sub-period types need the same lemma at
+  period `2`, not written.
+- **The two collapses are one** (lane 05). Under the twist condition `ζ^j = x^{m'}` the pin reads `G_0 = ζ^{j−e'} = x^{m'−1} = x²`
+  (`m' = 3`), and for a `2`-coset base `G_0 = yy'`, so **the pinned `2`-coset bases are exactly the orbits `\{y, x²/y\}` of the
+  horizon reflection through `x`**. A `3`-base cannot be reflection-invariant (all orbits have size `2`), so every base is either an
+  orbit plus one coset (`4 × 6 = 24` bases, `γ` constant on the six completions) or disjoint from its mirror (`32` bases in `16`
+  pairs): `24 + 32 = 56` bases, `4 + 16 = 20` values of `γ`. **Under the twist condition the `γ`-map on bases is invariant under the
+  horizon reflection, its fixed `2`-element sub-bases are the pinned ones, and the reflection mechanism at `M ≥ 4` is this symmetry
+  of the `γ`-map — a collapse of the census, not a stratum.** At `M = 2` the same condition produces `\mathrm{Ref}_2`, where the
+  reflection acts on the set because there the base *is* the set; at `M ≥ 4` the deep-hole fibre is not one orbit of the inversion
+  (§71.3), so the reflection cannot act on `S` and acts on the horizon, on `B`. This closes the loop with §60 and §63.
