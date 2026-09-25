@@ -330,10 +330,12 @@ wrap, §65.2). The fold is used here to *identify the level and the base case*; 
 **Step 2 — base case at the singularity** `[P]`, §62, `o026dv`. At `M = n/4` every certificate is one full coset plus a free defect,
 `γ = −(x−ω)/(ζ^j−ω)`, and the bad parameters are the horizon points meeting the holes: one bad `γ` per horizon point.
 
-**Step 3 — sufficiency** `[P]`, §69 (i), `o026ec`. `S ∈ \mathrm{Rot}_{M'}` (`2 ≤ M' \mid M`; `S = π^{−1}(B) ⊔ K`, `|K| = M'−2` free, or
-`|K| = 2M'−2` with the pin `(P_B)_0 = ζ^{j−e'}`) is a certificate with `γ = −G(x)/(G_0 + ζ^jG_{m'})`, independent of `K`, iff
-`G_0 + ζ^jG_{m'} ≠ 0`. Selection rules: the free denominator can vanish only if `j ≡ 0 \pmod{M'}`; the pinned stratum exists only if
-`j ≡ e' ≡ M'/2 \pmod{M'}`; never both obstructed. `S ∈ \mathrm{Ref}_2` (`M = 2` only: antipodal block `⊔` odd mirror residual about
+**Step 3 — sufficiency** `[P]`, §69 (i), `o026ec`. `S ∈ \mathrm{Rot}_M` (`S = π^{−1}(B) ⊔ K`, `|K| = M−2` free, or `|K| = 2M−2` with the
+pin `(P_B)_0 = ζ^{j−e'}`) is a certificate with `γ = −G(x)/(G_0 + ζ^jG_{m'})`, independent of `K`, iff `G_0 + ζ^jG_{m'} ≠ 0`. Selection
+rules: the free denominator can vanish only if `j ≡ 0 \pmod M`; the pinned stratum exists only if `j ≡ e' ≡ M/2 \pmod M`; never both
+obstructed. *Sub-period strata* `\mathrm{Rot}_{M'}`, `M' < M`: their membership is a necessity-side census fact (`[T]`, §69.6: present at
+`j = 4, 6`, absent at `j = 2, 3` on `(32,16,5)`); the certificate condition on a sub-period set is **not written** (§57.2(d)), so no
+sufficiency claim is made for `M' < M` (corrected by lane 05). `S ∈ \mathrm{Ref}_2` (`M = 2` only: antipodal block `⊔` odd mirror residual about
 `−x`, pin `ω(S) = m'+n/2`) is a certificate with the sine-ratio `γ` (§58.4). Reflection needs the evaluation divisor to be a single
 orbit `\{u, −u\}` of the inversion, which is one atom at `M = 2` (§71.3); rotation needs only that the words be folded (§71.4).
 
@@ -346,9 +348,11 @@ ends row `xP_1 = ζ^jP_{2m'−1}` at `M = 2`) lifts at once — §70.2: `S = A �
 its expansion balances `k`-tuples and says nothing about `S`. At `M = 2` the multilinear row, after the linear split and the
 cancellation of the block, is the tanh-additivity `\tanh(Σ\operatorname{artanh}s_i) = Σs_i` of the residual's real orbit invariants
 (§70.3); `p' = 2` is impossible, the pole `c = −x` is `\mathrm{Ref}_2`, and **the one open statement at `M = 2` is §70.6**: no off-pole
-solution with `p' ≥ 3`. Exact censuses at `n = 16, 32` on seven lines and two rungs find nothing outside the strata (§69.6).
+solution with `p' ≥ 3`. Exact censuses at `n = 16, 32` on eight lines at rung `M+1` and four at rung `M+2` find nothing outside the strata (§69.6).
 
-**Step 5 — the inductive step: along the rung, not the fold** `[P]` the identity, `[C]` its use; to be banked as §72 (`o026ee`, lane 05).
+**Step 5 — the inductive step: along the rung, not the fold** `[P]` the identity and the census, `[C]` its use; banked as §72 (`o026ee`, lane 05:
+one line object at rungs `2–5` of `(32,16)`, `543512 → 55310 → 4284 → 189` certificates, each rung rebuilt exactly from the previous one by
+moves, `0` both-zero exceptions; `(16,8)`: `796 → 138 → 16 → 1`).
 With `H = H_u + γH_w` and `V_{T ⊔ \{s\}} = (z−s)V_T`,
 > `(Hv_{T⊔\{s\}})_k = (Hv_T)_{k+1} − s\,(Hv_T)_k`,
 so *(up)* a rung-`a` certificate `T` for `γ` makes `T ⊔ \{s\}` a rung-`(a−1)` certificate for the same `γ`, for every `s ∉ T`; and *(down)*
@@ -358,9 +362,14 @@ if `T ⊔ \{s\}` and `T ⊔ \{s'\}`, `s ≠ s'`, are rung-`(a−1)` certificates
 `γ_1(T) = −φ_u(V_T)/φ_w(V_T)`; rung `2` is the level sets of `γ_1` closed under one move (§53's horizon fibre); rung `a` is the closure
 iterated, through every hole period. In the incidence form: adding a point is the shift by `z` composed with the change of
 locator, and collinearity of `M+1` points at rung `M+1` is collinearity of `M` points at rung `M` for two locators one move apart. The
-open content of step 4 then reads: *which pairs of rung-`M` certificates for one `γ` differ in one point*, rung `M` being the top of
-the lower period and already pure rotation with defect `≡ −3 \pmod{M'}` (§69.6). Carry the "not both sides zero" clause through the
-moves, and allow moves onto an existing point (hole-completed multisets).
+open content of step 4 then reads: *which pairs of rung-`M` certificates **of the level-`M` line** for one `γ` differ in one point*. On
+the level-`M` line, rung `M` reads every phase exactly once (`\mathrm{rows}(q) = 1`, §1) with no extra row: it is the proportionality
+`Φξ ∥ Φη` alone, on sets one point larger (`|S| = D−1`), and rung `M+1` is that plus the extra row (at `M = 2` the linear 281-A row of
+§70.2). Its census is known only at `M = 2` (rung `2` of the rung-3 line: `543512` certificates, `24956` bad `γ`, `o026ee`). **Correction
+(lane 05, to its own §72.5 and to the first draft here):** the "pure rotation with defect `≡ −3`" census of §69.6(c) is rung `M'+2` of
+the level-`M'` line, *not* rung `M` of the level-`M` line — the rung induction never leaves its line, and the level-`M` line read at
+rung `M` is not a carrier line of level `M/2`. Carry the "not both sides zero" clause through the moves (the harness found no
+exception), and allow moves onto an existing point (hole-completed multisets).
 
 **Retracted candidate — the lift lemma along the fold** `[X]`. Lane 19 proposed: "if the fibre data of `S` (fibre sums, twisted
 differences) carries a symmetry of `Γ`, then `S` does, up to the sign choice on each diameter", to be applied octave by octave.
@@ -377,7 +386,7 @@ pairs `(S, γ)` are the same over every `F ⊇ μ_n` (§69 (iii); identical inve
 only**: on a superposition the pin compares sums of chord products, `ℤ[ζ] → F_q` has a kernel, and accidents occur at the generic
 rate `1/q` per surplus dimension (§68.3–4). The sentence "the field enters exactly once" is therefore conditional on step 0.
 
-**Step 7 — the census and the crossing** `[P]` given steps 3–4. Free stratum `C_1 = \binom{n'−1}{k'−2}` sets at every level, `γ`-census
+**Step 7 — the census and the crossing** `[P]` given steps 3–4. Free stratum `C_1 = \binom{n'−1}{m'−1}` sets at every level (§5), `γ`-census
 `C_1/`collapse; the pinned count with one pin; the dihedral count at `M = 2` (transfer matrix, §59.5); the exponent of `C_1` doubles
 per unfold from the singularity (§62). None of this is a bound at the prize parameters without steps 0 and 4.
 
@@ -385,7 +394,8 @@ per unfold from the singularity (§62). None of this is a bound at the prize par
 this into `M+1` points in a plane that must be collinear; they are collinear for free when the set carries a symmetry of the
 deep-hole fibre (rotation: rank one; reflection: a point at the origin), and the slope is the pin. Conversely, collinearity is the
 vanishing of sums of roots of unity, which in a `2`-power cyclotomic field happens only by antipodal cancellation; that splits the
-set along every row that is linear in the points, and leaves one multilinear identity per level, the tanh identity at `M = 2`. The
+set along every row that is linear in the points, and leaves the multilinear rows — at `M = 2` a single identity, the tanh identity;
+at `M ≥ 4` the `M−1` minors, not reduced. The
 induction that connects levels runs along the rung, one point at a time, with the same line and the same `γ`; the fold only names
 the level and supplies the base case at the singularity. The field enters once, and only for single-atom lines. **Open: step 0,
 the multilinear residue of step 4 (at `M = 2`: §70.6), and the use of step 5 to carry step 4 across levels. The prize is not

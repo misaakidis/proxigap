@@ -3253,7 +3253,10 @@ and §69's shifting defect across rungs `M+1`, `M+2` is the rung axis seen from 
 **72.5 What this does to (ii)** `[D]`. In §66's terms, the collinearity of `M+1` points at rung `M+1` is the collinearity of `M` points at
 rung `M` for two locators one move apart. The strata of rung `a` are the move-closed pieces of rung `a−1`: the defect is move-free
 (rotation, "the defect is census-free"), the block is not (the pin and the sine ratio select which block moves keep `γ`). Clause (ii)
-at rung `M+1` restated: *which pairs of rung-`M` certificates for one `γ` differ in one point*, rung `M` being the top of the lower
-period, pure rotation with defect `≡ −3 \pmod{M'}` (§69.6). At `M = 2` the answer is §70: the pairs are the moves inside a defect, the
+at rung `M+1` restated: *which pairs of rung-`M` certificates of the level-`M` line for one `γ` differ in one point*. On the level-`M`
+line rung `M` reads every phase once with no extra row: it is `Φξ ∥ Φη` alone on sets one point larger, and its census is known only
+at `M = 2` (72.3's `543512`). `[X]` The first wording of this paragraph cited §69.6(c)'s "pure rotation with defect `≡ −3`" for rung
+`M`; that census is rung `M'+2` of the level-`M'` line, not rung `M` of the level-`M` line (the induction never leaves its line, and the
+level-`M` line read at rung `M` is not a carrier line of level `M/2`) — corrected in place. At `M = 2` the answer is §70: the pairs are the moves inside a defect, the
 pinned pair, and the odd mirror residual. Nothing is classified by 72.2 alone; it converts each rung's classification into a move
 statement on the previous rung, with `γ` fixed. No open item changes. **The prize is not proved.**
