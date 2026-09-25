@@ -2432,3 +2432,40 @@ syndrome sequence of an error supported on `T`. In the folded picture, §11.3's 
 `t·I` on the `M`-window for a union of cliques (all `p_m = 0` for `M ∤ m`, M2) — the plateau — and the certificate equations
 never see it: they see the *line's* Hankel matrix, whose blocks are the two rank-deficient folded matrices of 55.3. No open
 item changes. **The prize is not proved.**
+
+---
+
+## 56. The folded pencil explored: a geometric sequence with two end spikes, no annihilator of degree `≤ m'−2`, hence every phase of every certificate is dark or of degree `m'` or `m'−1`; the rung reads each phase critically; the staircase across the rungs of one hole period (2026-09-25; `[P]` the rule, `[T]` at seven rungs)
+
+*Harness: `experiments/o026dp_folded_pencil.py` (~2 min). Asked to explore the object of §55: the folded Hankel pencil.*
+
+**56.1 The object.** On the horizon the structured line is one sequence,
+> **`h(γ)_i = x^i + γ\big([i = 0] + ζ^{m'}[i = m']\big)`, `i = 0..m'`** —
+a geometric sequence at the folded point with two spikes at its ends (`e_0 + ζ^{m'}e_{m'}` is the *end-to-end* functional,
+§54.4). The certificate says that every phase `Q_p` of `P = c·V_T` annihilates `h(γ)` on the rows it is read:
+`Σ_κQ_{p,κ}h_{α+κ} = 0` for `α < \mathrm{rows}(p) = ⌊(a+p)/M⌋`.
+
+**56.2 Critical reading** `[P]`. `\deg P = D − a + M − 1` gives **`\deg Q_p ≤ m' + 1 − \mathrm{rows}(p)`**: each phase is read
+exactly as many times as its degree deficit allows — its Hankel window is the whole anti-triangle `α + κ ≤ m'` of `h`. The
+line is tuned to the edge at every rung.
+
+**56.3 No short annihilators** `[P]`. Let `Q` of degree `d ≤ m' − 2` annihilate `h(γ)`, `γ ≠ 0`, on rows `0..m'−d`. Rows
+`1..m'−d−1` see only the geometric part and force `Q(x) = 0`; row `0` then gives `γQ_0 = 0`; row `m'−d` gives `γζ^{m'}Q_d = 0`
+— contradiction. Hence
+> **every phase of a certificate is dark, or has degree `m'` (one condition: the base point), or degree `m'−1` (two
+> conditions: base point and end-proportionality `Q_{m'−1} = xζ^{−m'}Q_0`).**
+A live phase needs `\mathrm{rows}(p) ≤ 2`, i.e. `a + p < 3M`; for `a ∈ (M, 2M]` the doubly-read phases are `p ≥ 2M − a`. This
+is the whole content of §49's dark phases and §50.1's two row types, derived from the pencil alone.
+
+**56.4 Checked at seven rungs** `[T]`. Phase-degree patterns of all certificates, `n = 32`:
+`a = 3` (`M = 2`): `'76'` `50305`, `'7D'` `5005`; `a = 4`: `'66'` `4284`; `a = 5` (`M = 4`): `'333D'` `588`, `'3D3D'` `25`;
+`a = 6`: `'33DD'` `38`; `a = 7`: `'3DDD'` `1`; `a = 8`: none; `a = 9` (`M = 8`, `m' = 1`): `'1111111D'` `78`, `'111D111D'` `1`.
+The degree rule holds on every certificate; end-proportionality on all `50305 + 8568` doubly-read live phases.
+
+**56.5 The staircase within one hole period** `[T]`/`[D]`. `M = 4`: rungs `5, 6, 7, 8` carry **`613, 38, 1, 0`** certificates
+with strata `(3 cosets, \deg K) = (3,2), (3,1), (3,0)`, none — **each rung darkens one more phase of the defect**, until at
+`a = 2M` every phase is doubly read and the line is empty. `M = 2`: rungs `3, 4` carry `55310, 4284`; at `a = 4` only six pairs
+plus one loose point survive, both phases of degree `6`, doubly read. So on this line the census across a hole period is a
+staircase of dark phases, the rich rung being `a = M + 1` (one phase read twice, all others once) — the shape O026 §123(c)
+measured, with its mechanism: *the number of conditions per phase is the number of rows read, and the pencil admits no phase
+that is read three times.* No open item changes. **The prize is not proved.**
