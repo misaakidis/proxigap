@@ -2718,3 +2718,52 @@ structure, and the fold is the passage to the horizon on both sides simultaneous
 wave folds by `P_S(φ)P_S(φ+π) = P_{S^2}(2φ)` (§1), the rotations by `φ ↦ φ + α ↦ 2φ + 2α`, the reflections by `φ ↦ c − φ ↦
 2φ ↦ 2c − 2φ`. Every symmetry of `D_n` descends because the half-turn is central. No open item changes. **The prize is not
 proved.**
+
+---
+
+## 62. The unfold, with induction from the singularity: the top rung is solved exactly (one clique plus free points, one bad parameter per horizon point), each unfold doubles the horizon and grows the free stratum's base from one point to almost half the horizon, its `γ`-census is `C_1` at every level, and a line unfolds only if its carrier is self-similar (2026-09-25; `[P]`/`[T]`)
+
+*Harness: `experiments/o026dv_unfold_from_singularity.py` (~1 min). Asked to explore the unfold by induction from the
+singularity — §209's "top rung, everything one point". The rungs of a hole period `M` are `a ∈ (M, 2M]`; the tower of hole
+periods runs `M = 2, 4, …, n/4`, and at `M = n/4` the horizon `μ_{n/M}` is the square `μ_4`: the singularity end.*
+
+**62.1 The singularity end, solved** `[P]`. At `M = n/4`, `m' = 1`: every phase is linear or constant. The top phase (degree
+`0`, read twice) is a constant `c_0`; if it is live its two rows force `γ = −1` and `x = ζ^j`, i.e. `u = w` — degenerate. So on a
+genuine line **the top phase is dark**, `P_{M−1} = 0`, and each live phase `Q_q = a_q + b_qy` must have the same base point:
+`a_q/b_q = ρ := −(γζ^j + x)/(1+γ)` for all `q`. Hence **`P = (z^M + ρ)·B(z)`, `\deg B = M − 2`**: the hole-completed set is
+**one full `μ_M`-coset** (`z^M = −ρ`, so `−ρ =: ω` is a horizon point) **plus `M − 2` free points**, and
+> **`γ_ω = −(x − ω)/(ζ^j − ω)` — one bad parameter per horizon point `ω` whose coset meets the holes.**
+"Everything one point": at the singularity a certificate *is* a horizon point, with a defect that is free.
+
+**62.2 Checked** `[T]`. `(32,16,9)`, `M = 8`, holes `\{0,…,6\}`: `#\mathrm{Bad} = 4 = |μ_4|`, `79` certificates, every one a single
+coset plus six free points with `γ = γ_ω` (`58` with the holes outside `T`, the closed-form count); holes
+`\{0,5,9,12,20,21,26\}`: `#\mathrm{Bad} = 3` (one coset misses the holes), `703`; `(16,8,5)`, `M = 4`: `#\mathrm{Bad} = 3`, `3`
+certificates. §56.4's pattern `'1111111D'` is this theorem.
+
+**62.3 The unfold step** `[P]`/`[T]`. Level `M → M/2`: the horizon doubles, `m' ↦ 2m'+1`, the phases re-interleave in pairs
+`Q'_q(y') = Q_q(y'^2) + y'Q_{q+M/2}(y'^2)`, the folded point is replaced by its square root, and the free stratum's base `G`
+grows from one point at the singularity to `|G| = m' = n'/2 − 1`, almost half the horizon. **Its *base* census with one hole is
+`C_1 = \binom{n'−1}{m'−1}` at every level** (`5005` seven-pair sets at `(32,16,3)`, `21` at `(16,8,3)`), and its `γ`-census is `C_1`
+divided by the collapse of `γ(G) = −G(x)/(G_0 + ζ^{m'})`: **`5005 → 2030` (`×2.47`) at `n' = 16`, `21 → 16` (`×1.31`) at `n' = 8`** —
+exactly the corpus's layer-one counts of §40 — while at `(32,16,5)` the `46` realisable bases (those meeting the three holes) give
+`46` distinct `γ`, no collapse. So **§45's leading-exponent crossing is the unfold read from the singularity**: `4` parameters at
+the top, the horizon doubling and the exponent of `C_1` doubling at each unfold, against a fixed budget — with the base case
+now explicit and the layer-one collapse as the correction term. The pinned stratum (needs `j ≡ e' \pmod M`)
+and the dihedral stratum (needs `ζ^j = x^{m'}`) are the two decorations that the twist phase can switch on at a given level;
+neither exists at the singularity (there `m' = 1`, `\deg K = 2M − 2 = 2M − 2 > \deg P − M`… no room for a second coset, and
+`ζ^j = x` is the degenerate line).
+
+**62.4 The unfold of a line** `[P]`/`[T]`. A level-`M` carrier line is the unfold of a level-`M/2` carrier line iff its carrier is
+**self-similar**, `c(x) = c_{\rm low}(x)(1 + λx^{M/2})`: then the level-`M/2` folded sequence is `s` interleaved with `λs`. The
+padded one-root carrier unfolds (`λ = 0`, folded sequence `(0, s_0, 0, s_1, …)`); a full carrier such as `\{0,1,2\}` is not
+self-similar and does not. **The tower of structured lines is therefore not a tower of unfolds**: each level's line is its own
+object, and what is related across octaves are the *strata* (free, pinned, dihedral), not the lines. This is why the corpus's
+"lift" of the `(16,8,3)` line to `(32,16,5)` (§8.5) is not the padded carrier and could not be reconstructed (§49.3): a lift of
+the *line* exists only for self-similar carriers, and the twist stratum needs `ζ^j = x^{m'}` besides.
+
+**62.5 Sets unfold by sheets** `[D]`. A multiset on the horizon unfolds to `∏_w(m_w + 1)` multisets one level down (the
+distribution of each multiplicity over the two square roots); starting from the singularity `\{1\}^t` this is exactly the octave
+profile of G33b, and the corpus's verdict that the profile is "exact but a dead end" stands for the reason §56 makes precise:
+the certificate condition is a condition on the *phases* of the locator (a function of the set, not of its profile), and two
+sets with the same profile have different phases. What the unfold *does* control is the base `G` and the defect degree; those are
+the census. No open item changes. **The prize is not proved.**
