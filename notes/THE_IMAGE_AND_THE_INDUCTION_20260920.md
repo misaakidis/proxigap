@@ -2957,7 +2957,7 @@ atoms**, one per polygon point, and the certificate functional of `u` is the `u`
 structured line is one evaluation atom at the folded point — poles at its `M` lifts, the deep holes (§59.3) — plus the ends atom
 (poles at `0` and `∞`); its certificate is §66's remainder form. The two-mechanism classification of §50–§63 used the single pole
 divisor of the atom (the remainder modulo `z^M − x`); for a superposition of atoms the pole divisor is the whole polygon and the
-classification is open. *The structured line is the atom of the theory, and the general line is its superposition.*
+classification is open. *The structured line is the atom of the theory, and the general line is its superposition.* *[Qualified, §69.1: true of the functional, which is linear in the word; false of the strata, which are solutions of a rank condition and do not superpose — §68 finds the reflection strata gone and new pinned blocks on superposed lines.]*
 
 **67.4 The link between the circle and the lines** `[D]`. A line of words is a pencil of weightings of one wave on the circle; the
 polygon is the circle sampled at `n` points; the certificate is a band gap of the weighted wave; the fold doubles the angle on
@@ -3104,3 +3104,107 @@ excess over the free stratum is a count of `F_q`-solutions of `Σ_kw_k(x_k − �
 equation, whose expected solution count is (number of blocks)`/q` per line; the question is whether the maximum over lines of an
 unstructured count can reach the budget, which is the corpus's Step B in its original form and is not answered here. **The prize
 is not proved.**
+
+## 69. What the superposition test means for the elementary object: the atom is elementary for the equation and not for the strata; the elementary object is the pair (pole divisor of the weights, circle symmetry preserving it); reflection needs the evaluation divisor to be a single orbit of the inversion, which unifies §63 and §68; and symmetry kills rows while the field fills the rest (2026-09-25; `[P]` the orbits, `[T]` the censuses, `[D]` the framing)
+
+*Harness: `experiments/o026ed_symmetry_kills_rows.py` (~3 min). Asked what §68 means for §67's framing. Setting `(32,16,3)`, `M = 2`,
+hole `0`, `q = 1179649`, the ends word `e_0 + ζ^je_7` with the twist `j` varied.*
+
+**69.1 The atom reading, qualified** `[D]`. §67.3 said "the structured line is the atom of the theory and the general line its
+superposition". That is true of the *functional* — the harmonics form is linear in the word and §68 verified the summed
+remainder form on every certificate — and false of the *strata*: a certificate is a rank condition, and the solution set of a
+rank condition does not superpose. Strata of a superposed line are not unions or intersections of the atoms' strata (reflection
+strata vanish, pinned blocks appear that belong to no atom). Qualified in place at §67.3.
+
+**69.2 Tuning the twist does not revive reflection** `[T]`. For the pair `ζ, ζ^3` the inversion swapping the two folded points
+has `κ^2 = x_0x_1 = ζ^4`, so the naive analogue of §60's twist condition `ζ^j = x^{m'}` is `ζ^j = κ^7 = ±ζ^{14}`. At
+`j = 7, 14, 30, 15, 31, 6, 22`, and for the pair `ζ, ζ^5` at `j = 7, 21, 5`, every certificate is a clique: `5005` for odd `j`,
+`4690 = 5005 − 315` for even `j` (the `315` cliques with `2Σb ≡ j` have `G_0 + ζ^j = 0`, ends identically zero, and are not
+certificates). The reflection stratum is not a matter of the twist.
+
+**69.3 Reflection needs a single evaluation orbit** `[P]`. An inversion `z ↦ κ/z` preserves the divisor `\{z^2 = x_0\} ∪ \{z^2 = x_1\}`
+iff `κ^2 = x_0x_1` (or the pair is antipodal on the horizon, a `μ_4`-symmetric divisor with more inversions). Over all `256` pairs of
+half-point atoms and all `κ ∈ μ_{64}`, **the divisor is a single orbit of the inversion in exactly `16` cases: one atom with the odd
+lift `κ = −x`** — every other (divisor, inversion) pair has two or three orbits. At `M = 4` the four lifts `\{z^4 = x\}` are preserved
+by `κ ∈ μ_4u^2` and split into two or three orbits, never one. The reflection mechanism is the antisymmetry `P(u) = (−1)^pP(−u)`
+of the locator on the orbit `\{u, −u\}` (§64.2); with two orbits there are two antisymmetries and nothing forces the *sum* of the
+remainders to vanish. **So §63 (reflection closes only at `M = 2`) and §68 (reflection dies under superposition) are one statement:
+the evaluation divisor must be one orbit of the reflection, i.e. two points, i.e. one atom at `M = 2`.**
+
+**69.4 Symmetry kills rows, the field fills the rest** `[T]`/`[D]`. A certificate at rung `a` is the proportionality of `a` rows,
+`a − 1` equations. What a symmetry of the weights and the wave leaves over is the codimension of the stratum, and each remaining
+row costs a factor `1/q` unless it is an equation between roots of unity:
+
+| situation | rows left | decided by |
+|---|---|---|
+| free rotation | `0` | nothing — unconditional |
+| pinned rotation, one atom | `1` | equality of two roots of unity (faithful in `F_q`) |
+| pinned rotation, superposition | `1` | an equation in `ℤ[ζ]`, accidents at rate `1/q` (§68.4) |
+| reflection, one orbit | `0` | parity and the horizon pin (§52) |
+| no symmetry | `a − 1` | generic, rate `q^{−(a−1)}` |
+
+Tested: **every folded evaluation word** — `5` random vectors `s ∈ F_q^8` with the standard ends, and `3` lines with both words random
+folded — has exactly the `5005` cliques as certificates, with `γ = −⟨s, G⟩/(G_0 + ζ^j)` (resp. `−⟨s,G⟩/⟨t,G⟩`) on every one; a pinned
+accident would cost `1/q` per block (expected `0.004` per line) and none occurred. **Three random unfolded evaluation words** with the
+standard ends: `0` certificates (two generic rows over `2·10^8` sets, expected `10^{−4}`). This is why the survey's random lines were
+empty and why the superposed lines had an excess: the deck group pays for all rows but one, and one generic equation over `5005`
+blocks is solved about `5005/q` times.
+
+**69.5 The framing, re-centred** `[D]`. The elementary object is the pair *(pole divisor of the weights, symmetry of the circle
+preserving it)* acting on the wave `V_T`; a band gap has a reason only when the wave is an eigenfunction of that symmetry and the
+two words see matching eigenvalues (the pin). In harmonic terms: a horizon function has spectrum in `Mℤ` and such spectra are closed
+under multiplication, so `G(y^M)` mixes harmonics only within residue classes — the phases, the rows of the phase matrix — and every
+folded word inherits this; an inversion reverses the spectrum with a phase, and closes the gap only on a two-point evaluation
+divisor. The fold transports only the deck-group structure (spectral support mod `M`) from octave to octave: reflection and
+field-freeness are properties of the atom at one octave, not inductive properties of lines. **The inductive invariant is the phase,
+not the atom.** For the prize the question is unchanged in substance and sharpened in form: whether some line at the prize rung
+leaves a single generic row over enough blocks — Step B. **The prize is not proved.**
+
+---
+
+## 70. Clause (ii) at `M = 2` in closed form: the extra row is a vanishing sum (281-A splits the set), the block is transparent, and the rank condition is the tanh-additivity of the residual's real orbit invariants — two orbits impossible, the pole is the reflection stratum, one real statement open (2026-09-25; `[P]`/`[T]`/`[C]`)
+
+*Harness: `experiments/o026ed_m2_closed_form.py` (~1 min). Asked to continue from §69: the open side, taken at `M = 2`.*
+
+**70.1 The two conditions** `[P]`. Rung `3`, `M = 2`, one hole, `|S| = 2m'`, `P = A(z²) + zB(z²)`, `x = ζ^{e'}` (`e'` odd), `u² = x` a deep
+hole. §66's certificate is
+> **(1)** `A(x)\,P_1 = B(x)\,(P_0 + ζ^j)` (the remainder against the ends), **(2)** `x\,P_1 = ζ^j\,P_{2m'−1}` (the extra row, `γ` cancelled).
+
+**70.2 (2) is 281-A** `[P]`. `P_1 = −ω\,Σ_s s^{−1}`, `P_{2m'−1} = −Σ_s s` (`ω = ∏S`), so (2) reads `Σ_s(ζ^js − xω\,s^{−1}) = 0`: a signed
+vanishing sum of `2|S|` roots of unity of `2`-power order. By the `ℤ`-basis of the half-polygon (§65) its coefficient function is
+antipodal: with **`c := xωζ^{−j}`** and `φ_c(s) = c/s`, `1_S − 1_{φ_cS}` is invariant under `s ↦ −s`. Hence
+> **`S = A ⊔ R'`, `A` antipodal, `R'` the pair-free part of `S`, and `R'` is `φ_c`-symmetric.**
+(`S ∖ φ_cS` is antipodal, `S ∩ φ_cS` is `φ_c`-symmetric, and its antipodal part is `φ_c`-symmetric too since `φ_c` commutes with the
+half-turn.) The pin of every stratum *is* (2): `p' = |R'|/2 = 1` gives `c = k_1k_2` and `x∏A = ζ^j` (§57.1); `p'` odd with `c = −x`
+gives `ω = −ζ^j` (§52.2). Checked on every certificate of `(32,16,3)` and `(16,8,3)`, with the inventory by
+`(|S∖φ_cS|/2, |S∩φ_cS∩−S|/2, p', c = −x)` printed.
+
+**70.3 The block is transparent and (1) is tanh-additive** `[P]`. `P = E(z²)F(z)`, `F = P_{R'} = ∏_i(z² − w_iz + c)`, **`w_i = r_i + c/r_i`**
+one invariant per `φ_c`-orbit; `F_0 = c^{p'}`, `F_1 = −F_0(Σw)/c`, `ζ^j = xω/c`. Then (1) becomes `−F^e(x)\,Σ_iw_i = F^o(x)\,(c + x)`: `E_0`
+and `F_0` cancel, the block enters only through `c`. With `α = x + c` and `F(±u) = ∏(α ∓ w_iu)`,
+> **`∏_i \dfrac{α − w_iu}{α + w_iu} = \dfrac{α − (Σ_iw_i)u}{α + (Σ_iw_i)u}`**, i.e. with `s_i = w_iu/α`: **`\tanh(Σ_i\operatorname{artanh}s_i) = Σ_is_i`**,
+> equivalently `Σ_{k\ \mathrm{odd},\ k ≤ p'+1}\big(e_k(s) − e_1(s)e_{k−1}(s)\big) = 0` (`e_{p'+1} := 0`).
+The `s_i` are **real** on the circle: `c = xτ`, `τ = e^{iψ}`, `r_i/u = e^{iθ_i}` (`θ_i` an odd multiple of `π/n`), and
+**`s_i = \cos(θ_i − ψ/2)/\cos(ψ/2)`**; the pole `ψ = π` is `c = −x`, the odd lift of §60. §6's tangent-parity identity is this
+identity at the pole.
+
+**70.4 Two orbits are impossible** `[P]`. `p' = 2`: the condition is `x\,e_1e_2 = 0`. `e_2 = 0` needs `r² = −c`, i.e. `r` and `c/r`
+antipodal; `e_1 = 0` is a vanishing sum of the multiset `R'`, which 281-A makes antipodal. Both contradict pair-freeness.
+(`0` of `2000` sampled two-orbit sets with (2) built in satisfy (1).) `p' = 1` is vacuous: the pinned stratum, free.
+
+**70.5 The pole is the reflection stratum** `[P]`. At `c = −x` every factor `(1 − s_i)/(1 + s_i)` is `−1`, so the condition is
+`(−1)^{p'} = −1`: `p'` odd and nothing else — `Ref_2`'s sufficiency rederived, and its necessity *at the pole*. For `p'` even the top
+term `x^{p'/2}e_1e_{p'}` survives, nonzero by 70.4's two facts.
+
+**70.6 What is open in (ii) at `M = 2`** `[C]`, one real statement. *For `p' ≥ 3`, the tanh-additivity of
+`s_i = \cos(θ_i − ψ/2)/\cos(ψ/2)` over a pair-free `φ_c`-symmetric set has no solution with `\cos(ψ/2) ≠ 0`.* `[T]` at `n = 16, 32`:
+every certificate with `p' ≥ 3` has `c = −x` (`7981` of `55310`; `21` of `138`), none another axis (§60.3's "no other axis" in this form).
+Then (ii) at `M = 2` follows: (2) splits `S`, 70.4–70.5 leave `p' ≤ 1` (rotation, free or pinned) or the pole with `p'` odd (reflection).
+
+**70.7 The extra row is redundant at `n = 16`** `[T]`, `[C]` in general. Exhaustively on the `4368` multisets `S = T ⊎ \{0\}` of `(16,8,3)`:
+(1) holds on `138`, (2) on `170`, both on `138` = the certificates. So (1) and (2) together are Def. 4.3, and at `n = 16` (2) follows
+from (1) — 281-A enters through the rank condition alone there. This is not formal (they are two different minors of the `3 × 2`
+matrix) and is not claimed beyond `n = 16`.
+
+No open item changes: (ii) at `M = 2` is reduced to 70.6, a statement about real numbers attached to one reflection of the polygon,
+and (ii) at `M ≥ 4` is untouched. Nothing here bounds anything at the prize parameters. **The prize is not proved.**

@@ -259,6 +259,15 @@ mechanism is universal, the reflection mechanism is atomic, and field-freeness i
 "reduce to one atom", and on general lines Step B is a count of `F_q`-solutions of one generic equation per block — the corpus's
 Step B in its original form. **The prize is not proved.**
 
+**Addendum (§69) — the framing re-centred.** The elementary object is the pair *(pole divisor of the weights, circle symmetry
+preserving it)*, not the atom line: §10's atom reading holds for the functional (linear) and not for the strata (a rank condition).
+Reflection needs the evaluation divisor to be a *single orbit* of the inversion — two points, one atom at `M = 2` — which is one
+reason for §6's "closes only at `M = 2`" and §11's "reflection dies" (`[P]`, all inversions of all half-point pairs checked; tuning
+the twist for a pair does not help, `[T]`). **Symmetry kills rows, the field fills the rest**: the rows a symmetry leaves are the
+stratum's codimension and each generic row costs `1/q`; every folded evaluation word has exactly the free stratum (`5005`, `8` random
+lines), every unfolded one nothing (`3` random lines). The fold transports only spectral support mod `M`: **the inductive invariant is
+the phase, not the atom.** **The prize is not proved.**
+
 ---
 
 ## Fences
@@ -290,3 +299,16 @@ the lift from products to the set is the open step, proved at the two endpoints 
 Census (`o026ec`): at rung `M+1` on seven lines every certificate is in a stratum, with `|K_{M'}| ≤ 2M'−2` at every level (sub-period strata
 at `j = 4, 6`, none at `j = 2, 3`); at rung `M+2` the census is pure rotation with `|K_{M'}| ≡ −3 (M')` and no reflection; identical at
 two primes. **The prize is not proved.**
+
+---
+
+## 13. Clause (ii) at `M = 2` in closed form (§70)
+
+The extra row `xP_1 = ζ^jP_{2m'−1}` is a signed vanishing sum of `2|S|` roots of unity, so by 281-A (the half-polygon is a basis)
+`1_S − 1_{φ_cS}` is antipodal for `c = xω(S)ζ^{−j}`, `φ_c(s) = c/s`: **`S = A ⊔ R'` with `A` antipodal and the pair-free part `R'`
+`φ_c`-symmetric**, and every stratum's pin is this row. The block is transparent, and the rank condition on the residual's orbit
+invariants `w_i = r_i + c/r_i` is **`\tanh(Σ\operatorname{artanh}s_i) = Σs_i`**, `s_i = w_iu/(x+c) = \cos(θ_i − ψ/2)/\cos(ψ/2)` real
+(`c = xe^{iψ}`, `r_i/u = e^{iθ_i}`). Two orbits are impossible (`x\,e_1e_2 = 0` against pair-freeness, `[P]`); at the pole `c = −x` the
+condition is `p'` odd — the reflection stratum, sufficiency and pole-necessity in one line. **Open** `[C]`: no off-pole solution
+with `p' ≥ 3` (true on every certificate at `n = 16, 32`). At `n = 16` the extra row is a consequence of the rank condition
+(`138 = 138` of `4368`, `[T]`). **The prize is not proved.**
