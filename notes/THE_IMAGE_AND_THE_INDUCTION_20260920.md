@@ -3455,7 +3455,7 @@ for the rotation-preserving side): the level-`M` line `(32, 16, M+1)`, holes `0.
 | level | `j` | strata present (counts at rung `M+1`) | `#Bad` |
 |---|---|---|---|
 | `M = 4` | odd | free only, `613`; `γ` injective on the `56` bases | `46` |
-| `M = 4` | `≡ 0 (4)` | free only with *dead* bases (`G_0 + ζ^j = 0`): `545..588`; sporadic sub-period `0..2` sets | `34..37` |
+| `M = 4` | `≡ 0 (4)` | free only with *dead* bases (`G_0 + ζ^j = 0`): `545..588`, and `354` at `j = 12`; sporadic sub-period `0..2` sets | `34..37` |
 | `M = 4` | `≡ 2 (4)` `= e'` | pinned present, size by `j`: `27225` (`j = 2, 18`), `82061` (`6, 14`), `69459` (`10`), `39827` (`22, 30`), `37806` (`26`); free `613`; **sub-period `197` only at the twist `j = 6`** (one set at `j = 18`) | `27..33` |
 | `M = 8` | all but `j ≡ 0 (8)`, `j = 4` | free `79` | `4` |
 | `M = 8` | `≡ 0 (8)` | one dead base: `53` (`j = 0, 8, 16`) or `78` (`j = 24`) | `3` |

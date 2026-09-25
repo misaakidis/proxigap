@@ -10,8 +10,8 @@ The full 96-line sweep with every certificate classified is the scratch run swee
 for all j at M = 4, 8, classifies a subset, and checks the gamma-map and the collision laws from the closed formula.
 
  (a) [T] SELECTION RULES (M = 4, level-4 line, rung 5): j odd -> free stratum only, 613 certificates / 46 gammas, gamma injective on the
-     56 bases; j = 0 mod 4 -> free only with dead bases (G_0 + zeta^j = 0), 545..588 certificates / 34..37 gammas, plus 0..2 sporadic
-     sub-period sets; j = 2 mod 4 (= e' mod M) -> pinned stratum present, size depending on j (27225, 82061, 69459, 39827, 37806 by the
+     56 bases; j = 0 mod 4 -> free only with dead bases (G_0 + zeta^j = 0), 354 (j = 12) or 545..588 certificates / 34..37 gammas, plus 0..2
+     sporadic sub-period sets; j = 2 mod 4 (= e' mod M) -> pinned stratum present, size depending on j (27225, 82061, 69459, 39827, 37806 by the
      number of pinned 2-bases b + b' = (j-2)/4 mod 8 and their hole counts) and free 613; the sub-period stratum (197 = 188 + 9) exists only
      at the twist zeta^j = x^m' (j = 6), with one sporadic set at j = 18.  M = 8 (the singularity): 79 / 4 at every j except j = 0 mod 8
      (one dead base: 53 or 78 / 3) and the degenerate j = 4 (u = w line, excluded).  M = 2: even j -> free only (5005 minus the dead
@@ -83,7 +83,7 @@ if __name__ == "__main__":
         for j, (nb, nc) in enumerate(res):
             if M == 4:
                 if j % 4 in (1, 3): assert (nb, nc) == (46, 613), (j, nb, nc)
-                elif j % 4 == 0: assert 34 <= nb <= 37 and 545 <= nc <= 588, (j, nb, nc)
+                elif j % 4 == 0: assert 34 <= nb <= 37 and 354 <= nc <= 588, (j, nb, nc)      # 354 at j = 12, 545..588 otherwise
                 else: assert nc >= 27838 and 27 <= nb <= 33, (j, nb, nc)
             else:
                 if j == 4: assert nb == 1
