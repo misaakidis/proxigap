@@ -3505,7 +3505,13 @@ relation (not rotations, reflections or dilations of each other). Their law is o
 of the *line* only if it still contains the carrier — was tested: "`γ` paired iff some certificate of `γ` has a lift image containing the carrier" holds for
 `23/29` at `M = 4` (`j = 22`), `3708/4780` at `M = 2` (`j = 23`), `19/32` at the plus twist `j = 6`, with counterexamples both ways (a paired `γ` none of whose
 certificates' images contain the carrier: `S = \{0,1,2,3,4,8,11,12,16,19,20,24,27,28\}` at `j = 22`; an unpaired `γ` with a carrying image:
-`S = \{0,0,2,3,4,5,6,11,13,16,17,18,19,21\}` at `j = 23`). So the carrier accounts for most of the exceptions and not all; the rest is lane 05's (`negtest.py`).
+`S = \{0,0,2,3,4,5,6,11,13,16,17,18,19,21\}` at `j = 23`). So the carrier accounts for most of the exceptions and not all at the level of certificate images; the rest is lane 05's (`negtest.py`).
+*Addendum, stratum level* `[T]` (`negtest2.py`): lane 05 restated the test on strata — `−γ(B)` is bad iff the mirror base `x²/B` is *legal*
+for the rung (`h_{x²/B}` large enough in §73.3's closed form), with multiset legality (holes at most twice, non-holes once). Then the identity
+`γ(x²/B) = −γ(B)` holds on every legal pair with `0` failures at `M = 2, 4, 8`; at `M = 4` (`j = 22`) all `29` bad `γ` are free or pinned and the `3`
+unpaired ones have every realising base's mirror illegal (`29/29`); at `M = 8` `4/4`; at `M = 2` (`j = 23`) the `506` unpaired free/pinned `γ` all have
+illegal mirrors, and the remaining `994` unpaired `γ` belong to the dihedral stratum, whose mirrored-residual test is lane 05's; `2032` paired `γ`
+are paired only through the dense-base collisions of 76.3. **The carrier is the whole exception for the rotation strata.**
 
 **76.5 Density** `[D]`. `γ` is injective for sparse bases (`3` of `8`, `1` of `4` horizon points) and collapses `2:1` to `4:1` for dense ones
 (`7` of `16`), through mechanisms 2, 3 and the residue, all of which need sub-blocks of the base with coset or sheet structure, which
