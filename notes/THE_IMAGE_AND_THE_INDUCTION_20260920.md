@@ -2055,3 +2055,59 @@ mechanism route (47.2) through §11.3 + §37 and no census — but with **two ga
 to `E_TE_D`, the latter uncosted and the target of the spectral route. Everything above (O2Z) is proved or leading-exponent
 robust; the attack side (`a^* ≥ 8193`) is robustly pinned (O026 §123); `δ^* = 0.4921865` is the attack value awaiting the
 (O2Z) safety match. **The prize is not proved.**
+
+---
+
+## 48. The twist stratum hides the odd window row, and that pins its horizon: a row-parity trichotomy of the certificate census, one charge for the twisted sector, and the orbifold reading adjudicated (2026-09-25; `[T]` exact at two conductors, `[P]` the pin, `[X]` the naive S-relation)
+
+*Harness: `experiments/o026dh_twist_horizon.py` (~40 s; ns1011's engine on the structured line of T2 / G32 and two variants).
+Origin: the string dictionary (`notes/STRING_DICTIONARY_NARAIN_20260925.md`) read §34's Prym wall as an orbifold twisted
+sector and proposed a test — grade the census by the position charge (the horizon `ω(T) = Σ\log x \bmod n`) and by the sheet
+character `χ = x^{n/2}`, and look for the twisted sector as the `S`-transform of a signed untwisted count. The `S`-relation is
+dead (48.4); what the grading found instead is exact and was not in the corpus.*
+
+**48.1 The row-parity trichotomy** `[T]`. On the structured one-hole line (carrier `x − ζ^r`, `s^u = ` evaluation at `ζ^e`,
+`s^w = e_0 + ζ^{m'}e_{m'}`, `m' = n/4 − 1`) at rung `a = 3` the three window rows are `j = 0, 1, 2`, and **every certificate
+`(T, γ)` has one of three patterns**: **A** all rows live; **B** only the odd row `j = 1` lives (`U_0 = U_2 = W_0 = W_2 = 0`);
+**C** only the even rows live (`U_1 = W_1 = 0`). No fourth pattern occurs. `(16,8,3)`: `A\,96, B\,21, C\,21`;
+`(32,16,3)`: `A\,42324, B\,5005, C\,7981`. **B is exactly the antipodal family** (`T ∪ \{r\}` antipodally closed), with count
+`\binom{h−1}{(t+1)/2−1} = 21, 5005` — the parity of an even locator kills the even rows. **Every twist certificate is of type C**
+(`10/10`, `5662/5662`); the remaining type-C certificates (`11`, `2319`) share their `γ` with a layer-one certificate. So the
+G30 split of §40–§44 is a *row-parity* split: layer one is the odd-row sector, the twists are the even-row sector, and the
+generic certificates use all rows. This is §1.5's checkerboard (even/odd rows `=` `f(x) ± f(−x)`) read on the census.
+
+**48.2 The horizon pin** `[P]`. `σ^w` is supported on `\{0, 1, D−2, D−1\}` (`D = n − N`), so the odd row is one binomial:
+> **`W_1 = −ζ^r v_0 + ζ^{m'} v_t`**, `v_t = 1`; hence **`W_1 = 0 ⟺ v_0 = ζ^{m'−r} ⟺ ∏_{x∈T}x = −ζ^{m'−r} ⟺ ω(T ∪ \{r\}) = m' + n/2 = 3n/4 − 1`.**
+Hiding the odd row fixes the *constant term of the locator*, i.e. the product of the certificate set — the horizon of §189/§201.3,
+the total position charge. Checked on every certificate at both conductors: type C `⟺` pinned horizon (`11` at `n = 16`, `23`
+at `n = 32`); the pin **ignores the evaluation point** (`e = 3`: still `23`, with `3209` twist certificates) and **follows the
+hole** (`r = 1`: `22`, `10`). *In the boson dictionary: the twisted sector of this line has a single primary.*
+
+**48.3 The mirror family is a proper sub-stratum, and the horizon is what they share** `[T]`. A set stable under `i ↦ c − i`
+with `p` pairs has `ω = pc`; for §40.3's mirror family (`c = h + 1`, `p = (t+1)/2`) that is `(n/4)(n/2+1) − ... ≡ 3n/4 − 1`
+— the same value, which is why §22/§40 saw a mirror family and why it was complete at `n = 16` (`10/10`). At `n = 32` it is
+**`4340` of `5662`**; the other `1322` all contain **exactly four antipodal pairs**, and after stripping them `910` have a
+residual mirror-symmetric about `h + 1` (mixtures of the two symmetric families) while `412` have no reflection symmetry at
+all — yet every one of them sits on horizon `23`, by 48.2. The "second structural collapse" of §44 lives in these `1322`
+(their `γ`-multiplicities run `1..8`, none is a sheet flip of a mirror certificate in its class). *The invariant is the pinned
+constant term, not the mirror.*
+
+**48.4 The orbifold reading, adjudicated** `[X]`/`[D]`. The proposed relation "twisted-sector census `=` DFT over the horizon
+of the signed untwisted census" is **false**: the type-B horizon vector is even and nearly flat (higher-order DFT `≤ 3, 35`
+against `21, 5005`), the type-C vector is a delta; neither is the transform of the other. What survives: (i) the census *does*
+split into sectors labelled by the row parity `ℤ/2`, with the antipodal family and the twists in opposite sectors and
+`χ = x^{n/2}` trivial on the first (antipodal pairs have equal parity) and `−1` on the second (`ω` odd); (ii) the twisted
+sector carries **one charge**. (iii) For the plain count the charge is free: for `t` odd the `t`-subsets are *exactly*
+equidistributed over the horizon (`\binom{n}{t}/n` each; §201.3, verified by enumeration at `16` and a subset-sum DP at `32`),
+so the pin costs the twist stratum a factor **exactly `1/n`** against `\binom{n}{t}` — a linear constraint, not a census.
+The rest of the twist condition is the single consistency `U_0W_2 = U_2W_0` on the pinned slice.
+
+**48.5 What this gives the proof, and what it does not** `[D]`. *Gives:* the twist census of a line is the number of `t`-sets
+on **one** algebraic slice (`v_0` prescribed) satisfying **one** equation — two conditions, where the generic certificate has
+three rows and one parameter. That is the shape Step B's layer two should have, and it is field-free (the pin is an identity in
+`𝔽[ζ]`). It also explains, without the mirror, why the `1322` non-mirror twists exist and why they collapse (`§44`): they are
+the non-symmetric solutions on the same slice. *Does not:* bound anything at the prize rung — here `a = 3`, one hole, three
+rows; at `a = 8193` the row-parity split becomes the `M_i/M_h` class structure and the natural statement is a conjecture:
+> **(Pin) `[C]`** *on a one-hole carrier line, the certificates that hide the odd-class rows have their locator's constant term
+> fixed by the line, so the twist stratum lies on one horizon.*
+No open item changes. **The prize is not proved.**
