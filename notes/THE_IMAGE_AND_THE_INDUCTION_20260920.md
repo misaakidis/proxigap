@@ -3208,3 +3208,52 @@ not the atom.** For the prize the question is unchanged in substance and sharpen
 leaves a single generic row over enough blocks — Step B. **The prize is not proved.**
 
 ---
+
+---
+
+## 72. The rung induction: one added point, the same `γ`, exact in both directions on one line — the certificates of rung `a` are the intersections of pairs of rung-`(a−1)` certificates for the same `γ` that differ in one point (2026-09-25; `[P]`/`[T]`, the reading `[D]`)
+
+*Harness: `experiments/o026ee_rung_induction.py` (~4 min). Asked whether there is an induction on a small elementary object that covers
+all cases; and how the rung relates to the fold.*
+
+**72.1 The shift identity** `[P]`. Fix a line `(u, w)` and `γ`, and let `H = H_u + γH_w` act on locators through the syndromes. Since
+`V_{T∪\{s\}} = (z − s)V_T`,
+> **`(Hv_{T∪\{s\}})_k = (Hv_T)_{k+1} − s\,(Hv_T)_k`**
+for every `k` with `k+1` inside the window (the rung-`(a−1)` Hankel of `T ∪ \{s\}` uses the same `D` syndromes as the rung-`a` Hankel of `T`).
+
+**72.2 Up and down** `[P]`.
+- *Up.* If `T` is a rung-`a` certificate for `γ`, then for every `s ∉ T` the rows `0..a−2` of `Hv_{T∪\{s\}}` vanish: `T ∪ \{s\}` is a
+  rung-`(a−1)` certificate for the *same* `γ` — unless it is "both zero" (`H_uv` and `H_wv` both vanishing on the window), which
+  Def. 4.3 excludes and which requires the `u`-rows and the `w`-rows of `T` to be geometric with ratio `s`.
+- *Down.* If `T ∪ \{s\}` and `T ∪ \{s'\}` are rung-`(a−1)` certificates for `γ` with `s ≠ s'`, subtracting the two identities gives
+  `(s − s')(Hv_T)_k = 0` for `k ≤ a−2`, then `(Hv_T)_{k+1} = 0` from either: `T` is a rung-`a` certificate for `γ`, and not both zero
+  since `T ∪ \{s\}` is not.
+> **`\mathrm{Cert}_a(γ) = \{T : T∪\{s\} ∈ \mathrm{Cert}_{a−1}(γ)\ ∀s ∉ T\} = \{T : \text{two distinct such } s\}`** — the rung-`a`
+> certificates for `γ` are the intersections of pairs of rung-`(a−1)` certificates for `γ` one move apart.
+The base is rung `1`, where every `t`-set is a certificate for its own `γ_1(T) = −φ_u(V_T)/φ_w(V_T)`; rung `2` is the level sets of
+`γ_1` closed under one move (§53's horizon fibre); rung `a` is that closure iterated `a−1` times. Same line, same `γ`, no fold, no
+coupling, through every hole period of the line. Moves onto an existing point (the hole inside `T`) are the multiset case and
+obey the same identity with a double root.
+
+**72.3 The census** `[T]` (`o026ee`). One line object (the structured rung-3 line of `(32,16)`: `M = 2`, hole `0`, `e = 1`, `j = 7`) run
+at rungs `2, 3, 4, 5`: `543512` rung-2 certificates (`24956` bad `γ`) `→ 55310 → 4284 → 189` (`167` bad `γ`), each rung rebuilt
+*exactly* from the previous one by 72.2's down rule (the single-move keys discarded: `6558278`, `633350`, `47439`), and the up rule
+holding on every `(T, s)` pair (`1050890`, `85680`, `3969`, including moves onto the hole) with **`0` both-zero exceptions**. Same at
+`(16,8)`: `796 → 138 → 16 → 1`, `0` exceptions. The staircase of §4 is this induction seen from outside.
+
+**72.4 Rung and fold** `[D]`. The rung is a count — the length of the band gap of the weighted wave (§67.1), additive. The fold is a
+map — the covering of the polygon by its horizon, which halves the gap (§67.2) and the conductor. The level `M = M_h(a)` is how many
+folds fit before the gap is one row, which is why the phase matrix of rung `a` is built at level `M_h(a)`. The two inductions walk
+two axes of the plane (conductor, gap): the rung induction along a row (gap down by one, same line, `γ` carried along, exact both
+ways); the fold induction diagonally (both halved, one line becoming two horizon words that share `γ`, exact only as a coupled pair
+— §67.2, and the coupling is where §53 and §62 stall; carrier lines do not form a tower, §62.4). They commute: folding the shift
+identity gives the shift identity on each horizon word. Rotations survive both moves, reflections survive the fold at `M = 2` only,
+and §69's shifting defect across rungs `M+1`, `M+2` is the rung axis seen from the fold's point of view.
+
+**72.5 What this does to (ii)** `[D]`. In §66's terms, the collinearity of `M+1` points at rung `M+1` is the collinearity of `M` points at
+rung `M` for two locators one move apart. The strata of rung `a` are the move-closed pieces of rung `a−1`: the defect is move-free
+(rotation, "the defect is census-free"), the block is not (the pin and the sine ratio select which block moves keep `γ`). Clause (ii)
+at rung `M+1` restated: *which pairs of rung-`M` certificates for one `γ` differ in one point*, rung `M` being the top of the lower
+period, pure rotation with defect `≡ −3 \pmod{M'}` (§69.6). At `M = 2` the answer is §70: the pairs are the moves inside a defect, the
+pinned pair, and the odd mirror residual. Nothing is classified by 72.2 alone; it converts each rung's classification into a move
+statement on the previous rung, with `γ` fixed. No open item changes. **The prize is not proved.**
