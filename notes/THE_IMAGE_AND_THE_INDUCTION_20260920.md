@@ -3571,3 +3571,52 @@ admissible means mirror about `−x` (`448 = C(8,3)·2³`) plus `8` sporadic set
 the dense certificates; the `8 + 2 + 1` sporadic sets; the `γ`-collision residue of §76; the horizon-set counts `28, 9, 125, 8` of the
 sub-period strata (the `28` are exactly the dihedral sets about `−x` on the horizon, P1 of the prediction list). Nothing here bounds
 anything at the prize parameters. **The prize is not proved.**
+
+---
+
+## 78. The ends points: from the deep-hole fibre a set is indistinguishable from the `M−1` roots of its twisted end bands; at `M = 2` the single ends point `z_0 = (1 + ζ^jω̄)/p̄_1`, the certificate `P(u)/P(−u) = (u − z_0)/(−u − z_0)`, the extra row puts `z_0` on the deep-hole axis and the ratio is a Cayley transform; every stratum is a value of `λ`; the dense criterion `\arg X ∈ (2π/64)ℤ` and the rigidity of cores (2026-09-25; `[P]`/`[T]`; lane 05)
+
+*Harness: `experiments/o026ek_ends_points.py` (~1 min). Asked to generalise and simplify §77's dense mechanism, then to bank.*
+
+**78.1 The equation, stated once** `[P]`+`[T]`. Let `L(z) = P_{\rm low}(z) + ζ^jP_{\rm top}(z)` be the ends polynomial of `S`, of degree `≤ M−1`,
+and call its roots `z_1, …, z_{M−1}` the **ends points** of `S`. §66's remainder form `P_S ≡ −γL \pmod{z^M − x}` says
+> **`∏_{s∈S}(u − s) = −γ\,c\,∏_{i<M}(u − z_i)` for every deep hole `u^M = x`: from the fibre, `S` is indistinguishable from its ends points.**
+Checked on all `82871` certificates of the level-4 line at `j = 6` (`P(u_t)/L(u_t)` constant over the four deep holes), and on `3000`
+random `14`-sets the fibre-proportionality holds exactly on the `4` that are certificates — the extra row is implied at `M = 4` on that
+sample, as §70.7 found at `M = 2`, `n = 16`. For a periodic set `L ∝ P_K`: **the ends points of a periodic set are its defect**, the
+fibre sees the cosets as constants and the defect as itself, and that is the whole rotation mechanism at every level.
+
+**78.2 `M = 2`: one ends point, explicit** `[P]`+`[T]`. With `ω = ∏S`, `p_1 = ΣS` (the centroid) and `|S|` even, `L(z) = ω + ζ^j − ω\,p̄_1z`, so
+> **`z_0 = (1 + ζ^j\,ω̄)/p̄_1`**, the centroid direction rotated by half the angle `Δ = θ_j − θ_ω` between the twist and the angular sum,
+> of length `2\cos(Δ/2)/|p_1|`; and the certificate is **`P(u)/P(−u) = (u − z_0)/(−u − z_0)`**: the set, seen from the two deep holes,
+> looks like the single point `z_0`.
+On `(32,16,3)`: the identity on all `50305` certificates with `p_1 ≠ 0`; the `5005` with `p_1 = 0` are the free stratum (`z_0` at infinity,
+`P(u) = P(−u)`). The extra row `xP_1 = ζ^jP_{2m'−1}` says `\arg p_1 = ψ − Δ/2`, i.e. **`z_0` lies on the deep-hole diameter**, `z_0 = λu`
+with `λ` real (true over `ℂ` on all `50305`), and then
+> **`∏_{s∈S}\dfrac{u − s}{−u − s} = \dfrac{λ − 1}{λ + 1}`, `λ = ±\,2\cos(Δ/2)/|p_1|`** — in modulus, the product of half-angle tangents from the
+> deep hole equals `|1 − λ|/|1 + λ|`.
+Every stratum is a value of `λ`: **free** `p_1 = 0`, `λ = ∞`, ratio `1`; **dihedral** `\cos(Δ/2) = 0`, i.e. `ω = −ζ^j` (the pin), `λ = 0`, ratio `−1`
+(chord products from the two holes opposite; `7981` sets, the `6520` dihedral ones and `1461` pinned ones whose two-point defect is itself a
+mirror pair about `−x`, §70's pole count); **pinned** `P(u)/P(−u) = K(u)/K(−u)` for the two-point defect (`43785`); **dense** `λ` generic, the
+tanh identity of §70 being the case where the ratio factors over orbits.
+
+**78.3 The dense criterion** `[P]`+`[T]`. For `S = A ⊔ R`, §77.4's minor is exactly
+> **`X(R) = \tfrac{ω(R)}{2}\big[F(u)\,\overline{(p_1 + u)} + F(−u)\,\overline{(p_1 − u)}\big]`**
+(checked over `ℂ` on `21074` residuals): the vector from `−u` to the centroid weighted by the chord product from `u`, plus the vector from
+`u` to the centroid weighted by the chord product from `−u`. Since `Y` is a root of unity times `X̄`, **`R` is admissible iff `\arg X(R) ∈
+(2π/64)ℤ`**: on a `15\%` sample of the pair-free `5`-residuals, `519` admissible all on the lattice, `20555` non-admissible all off it. The
+rational-direction condition is the phase half of 78.2's equation.
+
+**78.4 Rigidity of the cores** `[T]`. A size-`1` core is admissible with every set of mirror pairs about `−x`. Of the `4032` pair-free
+`3`-cores without a `−x` pair, `3392` admit no single-pair completion, `608` exactly one and `32` exactly two: the cores that occur in
+certificates are rigid, the pairs determined by the core. Read off the completions, the admissible `5`-residuals outside the
+`(−x` pairs `+` point`)` family are **`Q ⊔ \{σ_{−x}(q)\}`** with `Q` mirror about an even axis `c` and `q ∈ Q` — the unpaired point is the
+`−x`-mirror of a point of the symmetric part, not a point of the core — admissible for `66` of `288` configurations at every even `c`
+(independent of `c`), decided by no single congruence in the angles: it is 78.3's equation in two angles and two sheets, with `704`
+solutions at size `5`. **Open:** its closed-form solution, and the same for cores of size `≥ 5`.
+
+**78.5 The theory in one sentence** `[D]`. A certificate is a set whose ends points are fibre-equivalent to it; rotation makes the ends
+points the defect, reflection at `M = 2` puts the one ends point at the centre of the deep-hole diameter, the rung adds one point to `S`
+and one shifted band to `L`, the fold halves the fibre and the bands together, and the field enters when the equivalence holds only
+modulo `q`. E4 in this language: the ends points of a non-periodic polygon set are never fibre-equivalent to it at `M ≥ 4`. No open item
+changes. **The prize is not proved.**
