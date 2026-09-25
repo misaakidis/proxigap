@@ -2964,3 +2964,136 @@ polygon is the circle sampled at `n` points; the certificate is a band gap of th
 the circle and splits the pencil into quadratures on the line of words; the two mechanisms are the circle's two symmetry types
 acting on the wave and seen through the sampling. In this form the corpus's three pictures — records, syndromes, chord products
 (§1.3, §11, §195) — are one: the harmonics of `f_γ`. No open item changes. **The prize is not proved.**
+
+---
+
+## 69. The emergent-symmetry theorem for the remainder form: the statement, its proved sides checked on sampled sets, and its open side reduced to an exact census with the defect bound read off (2026-09-25; `[P]`/`[T]`/`[C]`)
+
+*Harness: `experiments/o026ec_emergent_symmetry.py` (~2 min; nine engine runs at `n = 16, 32`, two at a second prime). Asked
+to state the emergent-symmetry theorem for the remainder form (§66) precisely. §68 is reserved for the superposition test.*
+
+**69.1 Setting and the symmetry group** `[P]`. `n = 2^m`, `F` any field containing `μ_n`, level `M = 2^k` with `2 ≤ M ≤ n/4`,
+folded point `x = ζ^{e'} ∈ μ_{n/M}`, twist `ζ^j`. The deep-hole fibre `Λ = {u : u^M = x}` is one coset of `μ_M`, and its stabiliser
+in the dihedral group of the polygon is
+> **`Γ_M(x) = { s ↦ ωs : ω ∈ μ_M } ⊔ { s ↦ c/s : c^M = x² }`,**
+dihedral of order `2M`: the deck group and the `M` lifts of the horizon reflection through `x` (§60.1, §61.1). `D = M(m'+1)`;
+`S` a multiset on `μ_n` with `|S| = D − 2` (the hole-completed set `T ⊎ R`), `P_S = ∏(z − s) = Σ_{i<D−1}P_iz^i`, `P_{D−1} := 0`,
+phases `Q_q(y) = Σ_iP_{q+Mi}y^i`. Two vectors in `F^M` and one scalar each:
+- remainder `ρ_x(S) = P_S \bmod (z^M − x) = (Q_q(x))_{q<M}`, and `ρ'_x(S) = x\,Q_{M−1}(x)`;
+- ends `ε_j(S) = (P_q + ζ^jP_{Mm'+q})_{q<M}`, and `ε'_j(S) = ζ^jP_{Mm'−1}`.
+
+**69.2 The certificate as a rank condition** `[P]` (= §66.1). `(S, γ)`, `γ ∈ F^×`, is a certificate of the line `(x, j)` at rung
+`M+1` iff `ρ_x(S) = −γ\,ε_j(S)` and `ρ'_x(S) = −γ\,ε'_j(S)`, the two sides not both zero; i.e. the `2 × (M+1)` matrix with rows
+`(ρ, ρ')`, `(ε, ε')` has rank one. Its `M` minors are elements of `ℤ[ζ]`, each a signed sum of products of points of `S` (§51.2).
+
+**69.3 The strata.**
+- `Rot_M(S)`: `S = π^{−1}(B) ⊔ K`, `B ⊂ μ_{n/M}` (so `P_S = P_B(z^M)P_K(z)`), with `|K| = M − 2` (*free*) or `|K| = 2M − 2` and
+  `(P_B)_0 = ζ^{j−e'}` (*pinned*, §57.1). `Rot_{M'}` for `2 ≤ M' \mid M`: the same with `M'` in place of `M` (*sub-period*, §57.4).
+- `Ref_2(S)`, only at `M = 2`: `S = A ⊔ R`, `A = −A`, `R = −x/R` setwise, `R ∩ −R = ∅`, `|R| ≡ 2 \pmod 4`, and the pin
+  `ω(S) = m' + n/2` (§52.3).
+
+**69.4 The theorem (emergent symmetry for the remainder form).**
+> **(i) Sufficiency** `[P]`. For `S ∈ Rot_M` with `G := P_B`: `ρ = G(x)P_K`, `ε = (G_0 + ζ^jG_{m'})P_K`, so `(S, γ)` is a certificate
+> with **`γ = −G(x)/(G_0 + ζ^jG_{m'})`**, independent of `K`, *provided* `G(x) ≠ 0` and `G_0 + ζ^jG_{m'} ≠ 0`. If exactly one of the two
+> vanishes, `S` is a certificate for no `γ`; if both vanish every `γ` works and Def. 4.3 excludes `S`. For `S ∈ Ref_2`, `(S, γ)` is a
+> certificate with the sine-ratio `γ` of §58.4.
+> **(ii) Necessity** `[C]` — (O2Z) on the line. If `(S, γ)` is a certificate of `(x, j)` at rung `M+1`, then `S ∈ Rot_{M'}` for
+> some `2 ≤ M' \mid M`, or `M = 2` and `S ∈ Ref_2`. In words: *the certificate equation, a rank condition invariant under `Γ_M(x)`,
+> is satisfied by a locator of a subset of the polygon only if a nontrivial element of `Γ_M(x)` stabilises the part of `S` that
+> carries it.*
+> **(iii) Field-freeness** `[P]` given (ii). The certificate pairs `(S, γ)` are the same over every `F ⊇ μ_n`, because both strata
+> compare single roots of unity (§51.2).
+
+**69.5 Why this is the shape of 281-A** `[D]`. A signed sum of `2`-power roots of unity vanishes iff its coefficient function is
+antipodal, the half-polygon being a `ℤ`-basis (§65). Applied to the `M` minors of 69.2 this is already proved: each minor vanishes
+iff its signed multiset of products cancels diameter by diameter. The open content of (ii) is the lift from a symmetry of the
+*products* to a symmetry of the *set*. At an empty defect the lift is O026 §99, octave by octave; at the singularity `M = n/4` it is
+§62, where a certificate is forced to be one full coset and a free defect. (ii) interpolates between the two proved endpoints;
+the campaign's only other proved instance of an equation forcing a symmetry is the Galois-dilation descent of NS1002 §24, and
+both exist only because the conductor is a `2`-power (at a conductor divisible by `3`, triangles cancel).
+
+**69.6 The census** `[T]` (`o026ec`).
+- *(i) directly.* `3000` sampled `Rot_M` sets per line at `M = 2, 4, 8` (`(32,16,3)`, `(32,16,5)` with `j = 6`, `(32,16,9)`): every
+  nondegenerate one is a certificate with the closed-form `γ`, read off Def. 4.3's rows and matched to the engine's dump; every
+  degenerate one (`G(x) = 0` or denominator `0`) has the corresponding side zero and is absent from the dump. All `5992` sets of
+  `Ref_2` on the rung-3 line are certificates by Def. 4.3 directly.
+- *(ii) at rung `M+1`, seven lines, nothing outside the strata:* `(32,16,3)`: `5005` free `+ 43785` pinned `+ 6520` `Ref_2` `= 55310`;
+  `(16,8,3)`: `21 + 105 + 12`; `(32,16,5)` `j = 3`: `613` free; `j = 6`: `613 + 82061 + 188 + 9` (the last two sub-period `Rot_2`
+  with `|K_2| = 2, 0`); `(32,16,9)` `M = 8`: `79` free; `(16,8,5)` `j = 1`: `3`; `j = 2`: `3 + 557`. **The defect bound of (ii) is
+  `|K_{M'}| ≤ 2M' − 2` at the sub-period level too**, and sub-period strata occur only on lines where the pinned stratum exists
+  (`j ≡ e' \pmod M`) — this closes the parameter left open when the theorem was first stated.
+- *Rung `M+2`* (`|S| = D − 3`, one more row of `zP \bmod (z^M − x)`): pure rotation at some level `M' \mid M`, defect law shifted by
+  one — `|K_{M'}| ≡ M' − 3 \pmod{M'}`, `|K_{M'}| ≤ 2M' − 3`: `(32,16,4)`: `4284` with `|K_2| = 1`; `(32,16,6)` `j = 3`: `38` with
+  `|K_4| = 1`; `j = 6`: `38 + 17772` (`|K_4| = 1, 5`) `+ 8` sub-period `Rot_2` (six antipodal pairs and one point); `(16,8,4)`: `16`.
+  No reflection stratum at rung `M+2`: its residual would be a single point. So the reflection mechanism is a rung-`(M+1)`, `M = 2`
+  object, and the rotation mechanism is the whole census one rung up with the defect one point smaller.
+- *(iii).* The inventories of `(32,16,3)` and `(32,16,5)` `j = 6` are identical, as sets of certificates, at `q = 1179649` and
+  `q = 268435649`.
+
+**69.7 The fold as the bridge, and the status** `[D]`. The census exhibits the fold linking the three directions the theorem
+quantifies over: *rungs* (rung `M+k` reads `k` rows of the shifted remainder, and the defect shrinks by one point per rung),
+*levels* (the sub-period strata are the rotation mechanism of level `M'` seen from level `M`, exactly the hidden rows of §57.4),
+and *fields* (the same sets at two primes). What the fold does not link is the lines themselves (§62.4): the strata are what is
+related across octaves. The theorem's open side is one statement, (ii), and the harness turns it into an exact, field-free census
+at `n = 16, 32` with no exception. Nothing here bounds anything at the prize parameters. No open item changes. **The prize is not
+proved.**
+
+## 68. The superposition test: the certificate equation is linear in the evaluation atoms, so rotation survives every superposition (with a new pin — the `G`-weighted centroid of the atoms), reflection dies, polygon-point atoms are killed by the locator, no third mechanism appears — and (K) fails: the superposition pin has field accidents at the generic rate, each a certificate stratum present at one prime and absent at another (2026-09-25; `[P]` the algebra, `[T]` exact at `(32,16,3)`, `[M]` the rates)
+
+*Harness: `experiments/o026eb_superposition.py` (~5 min). Asked to run the superposition test: §67.3 said the two-mechanism
+classification was proved for one atom and open for superpositions. Setting throughout: `(32,16,3)`, `M = 2`, hole `0`, the
+standard ends word `e_0 + ζ^7e_7`, evaluation word `s_i = Σ_kw_kx_k^i` (atoms at the folded points `x_k`), `q = 1179649` and
+`q' = 786433`.*
+
+**68.1 Linearity, and what it does to the two mechanisms** `[P]`. The remainder form (§66) is linear in the atoms:
+> `Σ_k w_k (P \bmod (z^M − x_k)) = −γ\,(P_{\rm low} + ζ^jP_{\rm top})`.
+For `P = G(z^M)K` this reads `Σ_kw_kG(x_k)\,(K \bmod (z^M − x_k)) = −γ(G_0 + ζ^jG_{m'})K`, so:
+- **free stratum** (`\deg K < M`): unconditional, `γ = −Σ_kw_kG(x_k)/(G_0 + ζ^jG_{m'})` — the chord-product wave summed over the
+  atoms. Present with all `5005` sets on every line tested.
+- **pinned stratum** (`\deg K = 2M − 2`, `M = 2`: `K = (z−s)(z−s')`, `s' ≠ −s`): rows `1` and `2` (the wrap row) force
+  `ζ^jΣ_kw_kG(x_k) = G_0Σ_kw_kx_kG(x_k)`, row `0` then follows, and `γ = −Σ_kw_kG(x_k)/G_0`. **The superposition pin**: the
+  `G`-weighted centroid of the atoms, `Σw_kx_kG(x_k)/Σw_kG(x_k)`, must be the root of unity `ζ^j/G_0`. For one atom it is §51's
+  pin `G_0 = ζ^{j−e'}`; for several it is a new identity of roots of unity, or an accident.
+- **reflection**: the mirror axis `c = e' + n/2` is tied to the atom's folded point (§52); two half-point atoms have two axes, and
+  no set satisfies both (`0` non-periodic certificates on every superposed line below).
+
+**68.2 Half-point atoms** `[T]`. `ζ,ζ^3`: `5005` certificates, `#Bad 4984`; `ζ,ζ^{17}`: `5005`/`4568`; `ζ,ζ^3` with weights `1,2`:
+`5005`/`4989`; `ζ,ζ^3,ζ^5`: `5005 + 19`, `#Bad 4994`. The `19` are one pinned block, `G(y) = (y^4 − i)(y^2 − i)` (`i = ζ^8`): the
+horizon points `ζ_{16}^{1,5,9,13}` (a `μ_8`-coset) and `ζ_{16}^{2,10}` (a `μ_4`-coset) — **a doubly periodic block, a rotation
+within the rotation** — with `K = (z−1)(z−ζ^s)` for the `18` points `s` outside the block and its antipodes, or `K = (z−1)^2`.
+Its superposition pin `Σ_kx_kG(x_k) = ζ^{23}Σ_kG(x_k)` holds over `ℂ` (residual `10^{−15}`) and at both primes.
+
+**68.3 The census of superposition pins** `[T]`. Over all `5005` blocks and all unit-weight atom sets of size `1..4` among the `16`
+half-points, the pin holds over `ℂ` for `8008, 0, 8, 8` (atom set, block) pairs; every pinned block for `3` or `4` atoms is a
+`μ_8`-coset plus a `μ_4`-coset (`24` of the `8008` one-atom pins are such blocks). **Over `F_q` the solution set is the `ℂ`
+identities plus accidents**: `0, 1, 4, 14` `F_q`-only solutions by size at `q`, and `0, 0, 8, 17` at `q'`, against `0.1, 0.5, 2.4, 7.7`
+and `0.1, 0.8, 3.6, 11.6` expected at the generic rate (trials)`/q`. Every `ℂ` identity holds at both primes. `[M]` `60` random
+integer weight pairs on all blocks at both primes: `0` identities, `0` accidents.
+
+**68.4 The accident is a certificate — (K) fails on superpositions** `[T]`. The two-atom line `ζ^{15} + ζ^{29}` has `5024`
+certificates at `q` — the `19` of the pinned block `\{1,4,6,10,11,14\}`, which is not doubly periodic and is no identity over `ℂ` — and
+`5005` at `q'`. On the single-atom line the census was identical at two primes (§57.5) and every certificate was a root-of-unity
+equality (§51, §57.5: "(K) holds on the line"). **On the simplest non-atomic line it does not**: the pinned stratum is governed
+by one `F_q`-equation per block, `Σ_kw_k(x_k − ζ^j/G_0)G(x_k) = 0`, and an equation over `F_q` has spurious solutions at rate `1/q`.
+The structured line was field-free because its pin compared *single* roots of unity; a superposition compares *sums* of them,
+which is exactly where `ℤ[ζ]` and `F_q` part ways. This is the failure mode (K) names (§51, THE_GENERAL_CHAIN), realised.
+
+**68.5 Polygon-point atoms** `[T]`. A vertex atom `x = ζ^2` (folded point a horizon vertex, deep holes `±ζ` on the polygon) is
+killed by the locator: every `13`-set `T ⊇ \{1,17\}` has `U = 0`, `W ≠ 0`, hence is a certificate for `γ = 0` — `C(30,11) = 54\,627\,300`
+of them, plus the `3003` cliques not containing the diameter `\{1,17\}` with `γ = −G(ζ^2)/(G_0 + ζ^7) ≠ 0`; total `54\,630\,303`,
+`#Bad = 2180 = 1 + \#\{\text{distinct clique } γ\}`. No certificate has exactly one of the two lifts in `T` (the pin parity
+`2Σb ≡ j − 2` is unsatisfiable for odd `j`, so the only non-degenerate mechanism is the free stratum). Two vertices `ζ^2, ζ^6`:
+`C(28,9) + 4290 = 6\,911\,190`, `#Bad 3954`. Atom `ζ` plus vertex `ζ^2`: `22\,153 = 3003` cliques `+` the standard line's census
+restricted to `T ⊇ \{1,17\}` (`672 + 1120 + 1424 + 13932 + 2002`) — the polygon-point atom is invisible on the sets containing its
+lifts, and the line is the standard line there. (For reference the standard line: `55\,310 = 448 + 2352 + 528 + 3192 + 4095 + 39690 + 5005`
+by stratum `(pairs, |R|) = (0,14), (2,10), (4,5), (4,6), (6,1), (6,2), (7,0)`.)
+
+**68.6 What the test settles** `[D]`. (i) The classification *rotation or reflection* survives superposition in the sense that no
+third mechanism appeared (`0` sets outside the two on `8` lines, every certificate satisfying the summed remainder form); but the
+reflection stratum is an artefact of the single atom, and the pinned rotation stratum becomes field-dependent. (ii) Step 0 of §66's
+chain (reduce to carrier lines) cannot be "reduce to one atom": the general line's pins are sums of chord products, and their
+vanishing over `F_q` is not a statement about roots of unity. (iii) For the prize this sharpens Step B: on a general line the
+excess over the free stratum is a count of `F_q`-solutions of `Σ_kw_k(x_k − μ_G)G(x_k) = 0` over blocks `G` — a generic
+equation, whose expected solution count is (number of blocks)`/q` per line; the question is whether the maximum over lines of an
+unstructured count can reach the budget, which is the corpus's Step B in its original form and is not answered here. **The prize
+is not proved.**
