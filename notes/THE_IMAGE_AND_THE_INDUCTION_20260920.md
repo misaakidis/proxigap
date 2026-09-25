@@ -2663,9 +2663,11 @@ never satisfy `ζ^j = x^{m'}`** — which is why no reflection stratum appeared 
 (`x = ζ^6`, `j^* = 18`). Among the `715` sets of seven mirror pairs about `κ` containing the three hole-pairs:
 > on the line `j = j^*`: **`75, 75`** certificates about the odd lifts `κ = e + n/4, e + 3n/4`, **`67`** about `κ = e + n/2`
 > (`κ = e` has no candidate: a hole would pair with a hole); on the lines `j ≠ j^*` (`j^*+16`, `j^*+4`, `3`; `2, 22, 3`): **`0`**.
-So the reflection stratum at `M = 4` is real, and it lives exactly on the line whose twist phase is the `m'`-th power of the
-folded point. The fraction `75/715` is one further root-of-unity condition (the agreement of the swapped pair with the live
-self-paired phase), not yet written. The paired-phase identity of 60.2 holds on every one of these certificates.
+So mirror sets are certificates at `M = 4` exactly on the line whose twist phase is the `m'`-th power of the folded point.
+**`[X]` (2026-09-25, §63): "the reflection stratum at `M = 4` is real" is withdrawn as stated** — the `75` are the mirror family
+intersected with the two periodic pinned strata (`67` two-coset sets, `8` six-antipodal-pair sets); the remaining condition
+(the agreement of the swapped pair with the live self-paired phase) is satisfied only by periodic sets. The paired-phase
+identity of 60.2 holds on every one of these certificates and is necessary, not sufficient.
 
 **60.4 The picture, as the intuition stated it** `[D]`. Every stratum found on the structured lines at `M = 2, 4` is one of:
 - **rotation** (the deck group): full cosets, blocks, the clique base — the periodic strata, whose census is the horizon's;
@@ -2767,3 +2769,37 @@ profile of G33b, and the corpus's verdict that the profile is "exact but a dead 
 the certificate condition is a condition on the *phases* of the locator (a function of the set, not of its profile), and two
 sets with the same profile have different phases. What the unfold *does* control is the base `G` and the defect degree; those are
 the census. No open item changes. **The prize is not proved.**
+
+
+---
+
+## 63. The open piece closes, negatively: every `M = 4` mirror certificate is periodic-plus-defect at some sub-period; the pure reflection mechanism closes a certificate only at `M = 2` (2026-09-25; `[T]` exact, `[P]` the reason, `[X]` §60.3)
+
+*Harness: `experiments/o026dw_m4_mirror_is_periodic.py` (~1 min). Asked to investigate the `75/715` condition of §60.3.*
+
+**63.1 What the 75 are** `[T]`. `(32,16,5)`, carrier `\{0,1,2\}`, the lines `j = m'e'` (`e = 1, j = 6`; `e = 3, j = 18`). The
+mirror certificates about `κ`, by (full `μ_4`-cosets, `\deg K`):
+> odd lifts `κ = e + n/4, e + 3n/4`: **`(2,6)`: `67`** and **`(0,14)`: `8`**; middle lift `κ = e + n/2`: `(2,6)`: `67` only.
+The `(2,6)` members are the **pinned periodic stratum** (two full cosets, `G_0 = ζ^{j−e'}` on every one, §57.1) whose six-point
+defect happens to be mirror-symmetric — mirror pairs whose half-turn images are also present form two `μ_4`-cosets. The
+`(0,14)` members are **six antipodal pairs plus one mirror pair**: the period-2 pinned stratum of §57.4. No mirror certificate
+has fewer than four antipodal pairs. *The `k = 2` selection of the scratch run was "the block is two hole-cosets", i.e. the
+two-coset base.*
+
+**63.2 Why** `[P]`. At `M = 2` the mirror identity leaves **one** live phase (the top), and the two automatic facts of §52.2 —
+the other phase hidden, the top's end-proportionality — close the certificate with nothing left over. At `M = 4` it leaves the
+swapped pair `(0, 2)`, automatic when `ζ^j = x^{m'}`, **and** the live self-paired phase `3`: their agreement is one further
+condition, and on the mirror family it holds only for periodic sets. At general `M` the reflection identity leaves
+`M/2 − 1` such agreements. **The pure reflection mechanism closes a certificate only at `M = 2`**; at `M ≥ 4` a reflection
+appears only in combination with a rotation (a periodic block), and the combination's census is the periodic stratum's.
+
+**63.3 `[X]`** §60.3's "the reflection stratum at `M = 4` is real" is withdrawn as stated (corrected in place). What §60 proved
+stands and is the reason the mirror sets are the *only* candidates: the paired-phase identity, the hidden self-paired phase and
+the twist condition are necessary; they are sufficient only at `M = 2`.
+
+**63.4 The two-mechanism picture, final form for these lines** `[D]`. Rotations (the deck group) give the periodic strata at
+every level; reflections give a stratum of their own only at the first level above the horizon (`M = 2`), and everywhere else
+they occur only as a symmetry *of the defect* of a periodic set. For the prize this is the sharpest statement so far of §59.6:
+**the twist stratum — Step B's layer two — is an `M = 2` mechanism, and on carrier lines the non-clique certificates at the
+prize rung would be periodic-plus-defect at some sub-period, rotation strata with pins, `C_1`-shaped.** This is proved on
+carrier lines at `n = 32` and conjectured beyond. No open item changes. **The prize is not proved.**
