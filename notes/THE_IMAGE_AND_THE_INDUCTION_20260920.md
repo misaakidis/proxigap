@@ -2957,7 +2957,7 @@ atoms**, one per polygon point, and the certificate functional of `u` is the `u`
 structured line is one evaluation atom at the folded point — poles at its `M` lifts, the deep holes (§59.3) — plus the ends atom
 (poles at `0` and `∞`); its certificate is §66's remainder form. The two-mechanism classification of §50–§63 used the single pole
 divisor of the atom (the remainder modulo `z^M − x`); for a superposition of atoms the pole divisor is the whole polygon and the
-classification is open. *The structured line is the atom of the theory, and the general line is its superposition.* *[Qualified, §69.1: true of the functional, which is linear in the word; false of the strata, which are solutions of a rank condition and do not superpose — §68 finds the reflection strata gone and new pinned blocks on superposed lines.]*
+classification is open. *The structured line is the atom of the theory, and the general line is its superposition.* *[Qualified, §71.1: true of the functional, which is linear in the word; false of the strata, which are solutions of a rank condition and do not superpose — §68 finds the reflection strata gone and new pinned blocks on superposed lines.]*
 
 **67.4 The link between the circle and the lines** `[D]`. A line of words is a pencil of weightings of one wave on the circle; the
 polygon is the circle sampled at `n` points; the certificate is a band gap of the weighted wave; the fold doubles the angle on
@@ -2966,6 +2966,66 @@ acting on the wave and seen through the sampling. In this form the corpus's thre
 (§1.3, §11, §195) — are one: the harmonics of `f_γ`. No open item changes. **The prize is not proved.**
 
 ---
+
+## 68. The superposition test: the certificate equation is linear in the evaluation atoms, so rotation survives every superposition (with a new pin — the `G`-weighted centroid of the atoms), reflection dies, polygon-point atoms are killed by the locator, no third mechanism appears — and (K) fails: the superposition pin has field accidents at the generic rate, each a certificate stratum present at one prime and absent at another (2026-09-25; `[P]` the algebra, `[T]` exact at `(32,16,3)`, `[M]` the rates)
+
+*Harness: `experiments/o026eb_superposition.py` (~5 min). Asked to run the superposition test: §67.3 said the two-mechanism
+classification was proved for one atom and open for superpositions. Setting throughout: `(32,16,3)`, `M = 2`, hole `0`, the
+standard ends word `e_0 + ζ^7e_7`, evaluation word `s_i = Σ_kw_kx_k^i` (atoms at the folded points `x_k`), `q = 1179649` and
+`q' = 786433`.*
+
+**68.1 Linearity, and what it does to the two mechanisms** `[P]`. The remainder form (§66) is linear in the atoms:
+> `Σ_k w_k (P \bmod (z^M − x_k)) = −γ\,(P_{\rm low} + ζ^jP_{\rm top})`.
+For `P = G(z^M)K` this reads `Σ_kw_kG(x_k)\,(K \bmod (z^M − x_k)) = −γ(G_0 + ζ^jG_{m'})K`, so:
+- **free stratum** (`\deg K < M`): unconditional, `γ = −Σ_kw_kG(x_k)/(G_0 + ζ^jG_{m'})` — the chord-product wave summed over the
+  atoms. Present with all `5005` sets on every line tested.
+- **pinned stratum** (`\deg K = 2M − 2`, `M = 2`: `K = (z−s)(z−s')`, `s' ≠ −s`): rows `1` and `2` (the wrap row) force
+  `ζ^jΣ_kw_kG(x_k) = G_0Σ_kw_kx_kG(x_k)`, row `0` then follows, and `γ = −Σ_kw_kG(x_k)/G_0`. **The superposition pin**: the
+  `G`-weighted centroid of the atoms, `Σw_kx_kG(x_k)/Σw_kG(x_k)`, must be the root of unity `ζ^j/G_0`. For one atom it is §51's
+  pin `G_0 = ζ^{j−e'}`; for several it is a new identity of roots of unity, or an accident.
+- **reflection**: the mirror axis `c = e' + n/2` is tied to the atom's folded point (§52); two half-point atoms have two axes, and
+  no set satisfies both (`0` non-periodic certificates on every superposed line below).
+
+**68.2 Half-point atoms** `[T]`. `ζ,ζ^3`: `5005` certificates, `#Bad 4984`; `ζ,ζ^{17}`: `5005`/`4568`; `ζ,ζ^3` with weights `1,2`:
+`5005`/`4989`; `ζ,ζ^3,ζ^5`: `5005 + 19`, `#Bad 4994`. The `19` are one pinned block, `G(y) = (y^4 − i)(y^2 − i)` (`i = ζ^8`): the
+horizon points `ζ_{16}^{1,5,9,13}` (a `μ_8`-coset) and `ζ_{16}^{2,10}` (a `μ_4`-coset) — **a doubly periodic block, a rotation
+within the rotation** — with `K = (z−1)(z−ζ^s)` for the `18` points `s` outside the block and its antipodes, or `K = (z−1)^2`.
+Its superposition pin `Σ_kx_kG(x_k) = ζ^{23}Σ_kG(x_k)` holds over `ℂ` (residual `10^{−15}`) and at both primes.
+
+**68.3 The census of superposition pins** `[T]`. Over all `5005` blocks and all unit-weight atom sets of size `1..4` among the `16`
+half-points, the pin holds over `ℂ` for `8008, 0, 8, 8` (atom set, block) pairs; every pinned block for `3` or `4` atoms is a
+`μ_8`-coset plus a `μ_4`-coset (`24` of the `8008` one-atom pins are such blocks). **Over `F_q` the solution set is the `ℂ`
+identities plus accidents**: `0, 1, 4, 14` `F_q`-only solutions by size at `q`, and `0, 0, 8, 17` at `q'`, against `0.1, 0.5, 2.4, 7.7`
+and `0.1, 0.8, 3.6, 11.6` expected at the generic rate (trials)`/q`. Every `ℂ` identity holds at both primes. `[M]` `60` random
+integer weight pairs on all blocks at both primes: `0` identities, `0` accidents.
+
+**68.4 The accident is a certificate — (K) fails on superpositions** `[T]`. The two-atom line `ζ^{15} + ζ^{29}` has `5024`
+certificates at `q` — the `19` of the pinned block `\{1,4,6,10,11,14\}`, which is not doubly periodic and is no identity over `ℂ` — and
+`5005` at `q'`. On the single-atom line the census was identical at two primes (§57.5) and every certificate was a root-of-unity
+equality (§51, §57.5: "(K) holds on the line"). **On the simplest non-atomic line it does not**: the pinned stratum is governed
+by one `F_q`-equation per block, `Σ_kw_k(x_k − ζ^j/G_0)G(x_k) = 0`, and an equation over `F_q` has spurious solutions at rate `1/q`.
+The structured line was field-free because its pin compared *single* roots of unity; a superposition compares *sums* of them,
+which is exactly where `ℤ[ζ]` and `F_q` part ways. This is the failure mode (K) names (§51, THE_GENERAL_CHAIN), realised.
+
+**68.5 Polygon-point atoms** `[T]`. A vertex atom `x = ζ^2` (folded point a horizon vertex, deep holes `±ζ` on the polygon) is
+killed by the locator: every `13`-set `T ⊇ \{1,17\}` has `U = 0`, `W ≠ 0`, hence is a certificate for `γ = 0` — `C(30,11) = 54\,627\,300`
+of them, plus the `3003` cliques not containing the diameter `\{1,17\}` with `γ = −G(ζ^2)/(G_0 + ζ^7) ≠ 0`; total `54\,630\,303`,
+`#Bad = 2180 = 1 + \#\{\text{distinct clique } γ\}`. No certificate has exactly one of the two lifts in `T` (the pin parity
+`2Σb ≡ j − 2` is unsatisfiable for odd `j`, so the only non-degenerate mechanism is the free stratum). Two vertices `ζ^2, ζ^6`:
+`C(28,9) + 4290 = 6\,911\,190`, `#Bad 3954`. Atom `ζ` plus vertex `ζ^2`: `22\,153 = 3003` cliques `+` the standard line's census
+restricted to `T ⊇ \{1,17\}` (`672 + 1120 + 1424 + 13932 + 2002`) — the polygon-point atom is invisible on the sets containing its
+lifts, and the line is the standard line there. (For reference the standard line: `55\,310 = 448 + 2352 + 528 + 3192 + 4095 + 39690 + 5005`
+by stratum `(pairs, |R|) = (0,14), (2,10), (4,5), (4,6), (6,1), (6,2), (7,0)`.)
+
+**68.6 What the test settles** `[D]`. (i) The classification *rotation or reflection* survives superposition in the sense that no
+third mechanism appeared (`0` sets outside the two on `8` lines, every certificate satisfying the summed remainder form); but the
+reflection stratum is an artefact of the single atom, and the pinned rotation stratum becomes field-dependent. (ii) Step 0 of §66's
+chain (reduce to carrier lines) cannot be "reduce to one atom": the general line's pins are sums of chord products, and their
+vanishing over `F_q` is not a statement about roots of unity. (iii) For the prize this sharpens Step B: on a general line the
+excess over the free stratum is a count of `F_q`-solutions of `Σ_kw_k(x_k − μ_G)G(x_k) = 0` over blocks `G` — a generic
+equation, whose expected solution count is (number of blocks)`/q` per line; the question is whether the maximum over lines of an
+unstructured count can reach the budget, which is the corpus's Step B in its original form and is not answered here. **The prize
+is not proved.**
 
 ## 69. The emergent-symmetry theorem for the remainder form: the statement, its proved sides checked on sampled sets, and its open side reduced to an exact census with the defect bound read off (2026-09-25; `[P]`/`[T]`/`[C]`)
 
@@ -3045,123 +3105,6 @@ related across octaves. The theorem's open side is one statement, (ii), and the 
 at `n = 16, 32` with no exception. Nothing here bounds anything at the prize parameters. No open item changes. **The prize is not
 proved.**
 
-## 68. The superposition test: the certificate equation is linear in the evaluation atoms, so rotation survives every superposition (with a new pin — the `G`-weighted centroid of the atoms), reflection dies, polygon-point atoms are killed by the locator, no third mechanism appears — and (K) fails: the superposition pin has field accidents at the generic rate, each a certificate stratum present at one prime and absent at another (2026-09-25; `[P]` the algebra, `[T]` exact at `(32,16,3)`, `[M]` the rates)
-
-*Harness: `experiments/o026eb_superposition.py` (~5 min). Asked to run the superposition test: §67.3 said the two-mechanism
-classification was proved for one atom and open for superpositions. Setting throughout: `(32,16,3)`, `M = 2`, hole `0`, the
-standard ends word `e_0 + ζ^7e_7`, evaluation word `s_i = Σ_kw_kx_k^i` (atoms at the folded points `x_k`), `q = 1179649` and
-`q' = 786433`.*
-
-**68.1 Linearity, and what it does to the two mechanisms** `[P]`. The remainder form (§66) is linear in the atoms:
-> `Σ_k w_k (P \bmod (z^M − x_k)) = −γ\,(P_{\rm low} + ζ^jP_{\rm top})`.
-For `P = G(z^M)K` this reads `Σ_kw_kG(x_k)\,(K \bmod (z^M − x_k)) = −γ(G_0 + ζ^jG_{m'})K`, so:
-- **free stratum** (`\deg K < M`): unconditional, `γ = −Σ_kw_kG(x_k)/(G_0 + ζ^jG_{m'})` — the chord-product wave summed over the
-  atoms. Present with all `5005` sets on every line tested.
-- **pinned stratum** (`\deg K = 2M − 2`, `M = 2`: `K = (z−s)(z−s')`, `s' ≠ −s`): rows `1` and `2` (the wrap row) force
-  `ζ^jΣ_kw_kG(x_k) = G_0Σ_kw_kx_kG(x_k)`, row `0` then follows, and `γ = −Σ_kw_kG(x_k)/G_0`. **The superposition pin**: the
-  `G`-weighted centroid of the atoms, `Σw_kx_kG(x_k)/Σw_kG(x_k)`, must be the root of unity `ζ^j/G_0`. For one atom it is §51's
-  pin `G_0 = ζ^{j−e'}`; for several it is a new identity of roots of unity, or an accident.
-- **reflection**: the mirror axis `c = e' + n/2` is tied to the atom's folded point (§52); two half-point atoms have two axes, and
-  no set satisfies both (`0` non-periodic certificates on every superposed line below).
-
-**68.2 Half-point atoms** `[T]`. `ζ,ζ^3`: `5005` certificates, `#Bad 4984`; `ζ,ζ^{17}`: `5005`/`4568`; `ζ,ζ^3` with weights `1,2`:
-`5005`/`4989`; `ζ,ζ^3,ζ^5`: `5005 + 19`, `#Bad 4994`. The `19` are one pinned block, `G(y) = (y^4 − i)(y^2 − i)` (`i = ζ^8`): the
-horizon points `ζ_{16}^{1,5,9,13}` (a `μ_8`-coset) and `ζ_{16}^{2,10}` (a `μ_4`-coset) — **a doubly periodic block, a rotation
-within the rotation** — with `K = (z−1)(z−ζ^s)` for the `18` points `s` outside the block and its antipodes, or `K = (z−1)^2`.
-Its superposition pin `Σ_kx_kG(x_k) = ζ^{23}Σ_kG(x_k)` holds over `ℂ` (residual `10^{−15}`) and at both primes.
-
-**68.3 The census of superposition pins** `[T]`. Over all `5005` blocks and all unit-weight atom sets of size `1..4` among the `16`
-half-points, the pin holds over `ℂ` for `8008, 0, 8, 8` (atom set, block) pairs; every pinned block for `3` or `4` atoms is a
-`μ_8`-coset plus a `μ_4`-coset (`24` of the `8008` one-atom pins are such blocks). **Over `F_q` the solution set is the `ℂ`
-identities plus accidents**: `0, 1, 4, 14` `F_q`-only solutions by size at `q`, and `0, 0, 8, 17` at `q'`, against `0.1, 0.5, 2.4, 7.7`
-and `0.1, 0.8, 3.6, 11.6` expected at the generic rate (trials)`/q`. Every `ℂ` identity holds at both primes. `[M]` `60` random
-integer weight pairs on all blocks at both primes: `0` identities, `0` accidents.
-
-**68.4 The accident is a certificate — (K) fails on superpositions** `[T]`. The two-atom line `ζ^{15} + ζ^{29}` has `5024`
-certificates at `q` — the `19` of the pinned block `\{1,4,6,10,11,14\}`, which is not doubly periodic and is no identity over `ℂ` — and
-`5005` at `q'`. On the single-atom line the census was identical at two primes (§57.5) and every certificate was a root-of-unity
-equality (§51, §57.5: "(K) holds on the line"). **On the simplest non-atomic line it does not**: the pinned stratum is governed
-by one `F_q`-equation per block, `Σ_kw_k(x_k − ζ^j/G_0)G(x_k) = 0`, and an equation over `F_q` has spurious solutions at rate `1/q`.
-The structured line was field-free because its pin compared *single* roots of unity; a superposition compares *sums* of them,
-which is exactly where `ℤ[ζ]` and `F_q` part ways. This is the failure mode (K) names (§51, THE_GENERAL_CHAIN), realised.
-
-**68.5 Polygon-point atoms** `[T]`. A vertex atom `x = ζ^2` (folded point a horizon vertex, deep holes `±ζ` on the polygon) is
-killed by the locator: every `13`-set `T ⊇ \{1,17\}` has `U = 0`, `W ≠ 0`, hence is a certificate for `γ = 0` — `C(30,11) = 54\,627\,300`
-of them, plus the `3003` cliques not containing the diameter `\{1,17\}` with `γ = −G(ζ^2)/(G_0 + ζ^7) ≠ 0`; total `54\,630\,303`,
-`#Bad = 2180 = 1 + \#\{\text{distinct clique } γ\}`. No certificate has exactly one of the two lifts in `T` (the pin parity
-`2Σb ≡ j − 2` is unsatisfiable for odd `j`, so the only non-degenerate mechanism is the free stratum). Two vertices `ζ^2, ζ^6`:
-`C(28,9) + 4290 = 6\,911\,190`, `#Bad 3954`. Atom `ζ` plus vertex `ζ^2`: `22\,153 = 3003` cliques `+` the standard line's census
-restricted to `T ⊇ \{1,17\}` (`672 + 1120 + 1424 + 13932 + 2002`) — the polygon-point atom is invisible on the sets containing its
-lifts, and the line is the standard line there. (For reference the standard line: `55\,310 = 448 + 2352 + 528 + 3192 + 4095 + 39690 + 5005`
-by stratum `(pairs, |R|) = (0,14), (2,10), (4,5), (4,6), (6,1), (6,2), (7,0)`.)
-
-**68.6 What the test settles** `[D]`. (i) The classification *rotation or reflection* survives superposition in the sense that no
-third mechanism appeared (`0` sets outside the two on `8` lines, every certificate satisfying the summed remainder form); but the
-reflection stratum is an artefact of the single atom, and the pinned rotation stratum becomes field-dependent. (ii) Step 0 of §66's
-chain (reduce to carrier lines) cannot be "reduce to one atom": the general line's pins are sums of chord products, and their
-vanishing over `F_q` is not a statement about roots of unity. (iii) For the prize this sharpens Step B: on a general line the
-excess over the free stratum is a count of `F_q`-solutions of `Σ_kw_k(x_k − μ_G)G(x_k) = 0` over blocks `G` — a generic
-equation, whose expected solution count is (number of blocks)`/q` per line; the question is whether the maximum over lines of an
-unstructured count can reach the budget, which is the corpus's Step B in its original form and is not answered here. **The prize
-is not proved.**
-
-## 69. What the superposition test means for the elementary object: the atom is elementary for the equation and not for the strata; the elementary object is the pair (pole divisor of the weights, circle symmetry preserving it); reflection needs the evaluation divisor to be a single orbit of the inversion, which unifies §63 and §68; and symmetry kills rows while the field fills the rest (2026-09-25; `[P]` the orbits, `[T]` the censuses, `[D]` the framing)
-
-*Harness: `experiments/o026ed_symmetry_kills_rows.py` (~3 min). Asked what §68 means for §67's framing. Setting `(32,16,3)`, `M = 2`,
-hole `0`, `q = 1179649`, the ends word `e_0 + ζ^je_7` with the twist `j` varied.*
-
-**69.1 The atom reading, qualified** `[D]`. §67.3 said "the structured line is the atom of the theory and the general line its
-superposition". That is true of the *functional* — the harmonics form is linear in the word and §68 verified the summed
-remainder form on every certificate — and false of the *strata*: a certificate is a rank condition, and the solution set of a
-rank condition does not superpose. Strata of a superposed line are not unions or intersections of the atoms' strata (reflection
-strata vanish, pinned blocks appear that belong to no atom). Qualified in place at §67.3.
-
-**69.2 Tuning the twist does not revive reflection** `[T]`. For the pair `ζ, ζ^3` the inversion swapping the two folded points
-has `κ^2 = x_0x_1 = ζ^4`, so the naive analogue of §60's twist condition `ζ^j = x^{m'}` is `ζ^j = κ^7 = ±ζ^{14}`. At
-`j = 7, 14, 30, 15, 31, 6, 22`, and for the pair `ζ, ζ^5` at `j = 7, 21, 5`, every certificate is a clique: `5005` for odd `j`,
-`4690 = 5005 − 315` for even `j` (the `315` cliques with `2Σb ≡ j` have `G_0 + ζ^j = 0`, ends identically zero, and are not
-certificates). The reflection stratum is not a matter of the twist.
-
-**69.3 Reflection needs a single evaluation orbit** `[P]`. An inversion `z ↦ κ/z` preserves the divisor `\{z^2 = x_0\} ∪ \{z^2 = x_1\}`
-iff `κ^2 = x_0x_1` (or the pair is antipodal on the horizon, a `μ_4`-symmetric divisor with more inversions). Over all `256` pairs of
-half-point atoms and all `κ ∈ μ_{64}`, **the divisor is a single orbit of the inversion in exactly `16` cases: one atom with the odd
-lift `κ = −x`** — every other (divisor, inversion) pair has two or three orbits. At `M = 4` the four lifts `\{z^4 = x\}` are preserved
-by `κ ∈ μ_4u^2` and split into two or three orbits, never one. The reflection mechanism is the antisymmetry `P(u) = (−1)^pP(−u)`
-of the locator on the orbit `\{u, −u\}` (§64.2); with two orbits there are two antisymmetries and nothing forces the *sum* of the
-remainders to vanish. **So §63 (reflection closes only at `M = 2`) and §68 (reflection dies under superposition) are one statement:
-the evaluation divisor must be one orbit of the reflection, i.e. two points, i.e. one atom at `M = 2`.**
-
-**69.4 Symmetry kills rows, the field fills the rest** `[T]`/`[D]`. A certificate at rung `a` is the proportionality of `a` rows,
-`a − 1` equations. What a symmetry of the weights and the wave leaves over is the codimension of the stratum, and each remaining
-row costs a factor `1/q` unless it is an equation between roots of unity:
-
-| situation | rows left | decided by |
-|---|---|---|
-| free rotation | `0` | nothing — unconditional |
-| pinned rotation, one atom | `1` | equality of two roots of unity (faithful in `F_q`) |
-| pinned rotation, superposition | `1` | an equation in `ℤ[ζ]`, accidents at rate `1/q` (§68.4) |
-| reflection, one orbit | `0` | parity and the horizon pin (§52) |
-| no symmetry | `a − 1` | generic, rate `q^{−(a−1)}` |
-
-Tested: **every folded evaluation word** — `5` random vectors `s ∈ F_q^8` with the standard ends, and `3` lines with both words random
-folded — has exactly the `5005` cliques as certificates, with `γ = −⟨s, G⟩/(G_0 + ζ^j)` (resp. `−⟨s,G⟩/⟨t,G⟩`) on every one; a pinned
-accident would cost `1/q` per block (expected `0.004` per line) and none occurred. **Three random unfolded evaluation words** with the
-standard ends: `0` certificates (two generic rows over `2·10^8` sets, expected `10^{−4}`). This is why the survey's random lines were
-empty and why the superposed lines had an excess: the deck group pays for all rows but one, and one generic equation over `5005`
-blocks is solved about `5005/q` times.
-
-**69.5 The framing, re-centred** `[D]`. The elementary object is the pair *(pole divisor of the weights, symmetry of the circle
-preserving it)* acting on the wave `V_T`; a band gap has a reason only when the wave is an eigenfunction of that symmetry and the
-two words see matching eigenvalues (the pin). In harmonic terms: a horizon function has spectrum in `Mℤ` and such spectra are closed
-under multiplication, so `G(y^M)` mixes harmonics only within residue classes — the phases, the rows of the phase matrix — and every
-folded word inherits this; an inversion reverses the spectrum with a phase, and closes the gap only on a two-point evaluation
-divisor. The fold transports only the deck-group structure (spectral support mod `M`) from octave to octave: reflection and
-field-freeness are properties of the atom at one octave, not inductive properties of lines. **The inductive invariant is the phase,
-not the atom.** For the prize the question is unchanged in substance and sharpened in form: whether some line at the prize rung
-leaves a single generic row over enough blocks — Step B. **The prize is not proved.**
-
----
-
 ## 70. Clause (ii) at `M = 2` in closed form: the extra row is a vanishing sum (281-A splits the set), the block is transparent, and the rank condition is the tanh-additivity of the residual's real orbit invariants — two orbits impossible, the pole is the reflection stratum, one real statement open (2026-09-25; `[P]`/`[T]`/`[C]`)
 
 *Harness: `experiments/o026ed_m2_closed_form.py` (~1 min). Asked to continue from §69: the open side, taken at `M = 2`.*
@@ -3208,3 +3151,60 @@ matrix) and is not claimed beyond `n = 16`.
 
 No open item changes: (ii) at `M = 2` is reduced to 70.6, a statement about real numbers attached to one reflection of the polygon,
 and (ii) at `M ≥ 4` is untouched. Nothing here bounds anything at the prize parameters. **The prize is not proved.**
+
+## 71. What the superposition test means for the elementary object: the atom is elementary for the equation and not for the strata; the elementary object is the pair (pole divisor of the weights, circle symmetry preserving it); reflection needs the evaluation divisor to be a single orbit of the inversion, which unifies §63 and §68; and symmetry kills rows while the field fills the rest (2026-09-25; `[P]` the orbits, `[T]` the censuses, `[D]` the framing)
+
+*Harness: `experiments/o026ed_symmetry_kills_rows.py` (~3 min). Asked what §68 means for §67's framing. Setting `(32,16,3)`, `M = 2`,
+hole `0`, `q = 1179649`, the ends word `e_0 + ζ^je_7` with the twist `j` varied.*
+
+**71.1 The atom reading, qualified** `[D]`. §67.3 said "the structured line is the atom of the theory and the general line its
+superposition". That is true of the *functional* — the harmonics form is linear in the word and §68 verified the summed
+remainder form on every certificate — and false of the *strata*: a certificate is a rank condition, and the solution set of a
+rank condition does not superpose. Strata of a superposed line are not unions or intersections of the atoms' strata (reflection
+strata vanish, pinned blocks appear that belong to no atom). Qualified in place at §67.3.
+
+**71.2 Tuning the twist does not revive reflection** `[T]`. For the pair `ζ, ζ^3` the inversion swapping the two folded points
+has `κ^2 = x_0x_1 = ζ^4`, so the naive analogue of §60's twist condition `ζ^j = x^{m'}` is `ζ^j = κ^7 = ±ζ^{14}`. At
+`j = 7, 14, 30, 15, 31, 6, 22`, and for the pair `ζ, ζ^5` at `j = 7, 21, 5`, every certificate is a clique: `5005` for odd `j`,
+`4690 = 5005 − 315` for even `j` (the `315` cliques with `2Σb ≡ j` have `G_0 + ζ^j = 0`, ends identically zero, and are not
+certificates). The reflection stratum is not a matter of the twist.
+
+**71.3 Reflection needs a single evaluation orbit** `[P]`. An inversion `z ↦ κ/z` preserves the divisor `\{z^2 = x_0\} ∪ \{z^2 = x_1\}`
+iff `κ^2 = x_0x_1` (or the pair is antipodal on the horizon, a `μ_4`-symmetric divisor with more inversions). Over all `256` pairs of
+half-point atoms and all `κ ∈ μ_{64}`, **the divisor is a single orbit of the inversion in exactly `16` cases: one atom with the odd
+lift `κ = −x`** — every other (divisor, inversion) pair has two or three orbits. At `M = 4` the four lifts `\{z^4 = x\}` are preserved
+by `κ ∈ μ_4u^2` and split into two or three orbits, never one. The reflection mechanism is the antisymmetry `P(u) = (−1)^pP(−u)`
+of the locator on the orbit `\{u, −u\}` (§64.2); with two orbits there are two antisymmetries and nothing forces the *sum* of the
+remainders to vanish. **So §63 (reflection closes only at `M = 2`) and §68 (reflection dies under superposition) are one statement:
+the evaluation divisor must be one orbit of the reflection, i.e. two points, i.e. one atom at `M = 2`.**
+
+**71.4 Symmetry kills rows, the field fills the rest** `[T]`/`[D]`. A certificate at rung `a` is the proportionality of `a` rows,
+`a − 1` equations. What a symmetry of the weights and the wave leaves over is the codimension of the stratum, and each remaining
+row costs a factor `1/q` unless it is an equation between roots of unity:
+
+| situation | rows left | decided by |
+|---|---|---|
+| free rotation | `0` | nothing — unconditional |
+| pinned rotation, one atom | `1` | equality of two roots of unity (faithful in `F_q`) |
+| pinned rotation, superposition | `1` | an equation in `ℤ[ζ]`, accidents at rate `1/q` (§68.4) |
+| reflection, one orbit | `0` | parity and the horizon pin (§52) |
+| no symmetry | `a − 1` | generic, rate `q^{−(a−1)}` |
+
+Tested: **every folded evaluation word** — `5` random vectors `s ∈ F_q^8` with the standard ends, and `3` lines with both words random
+folded — has exactly the `5005` cliques as certificates, with `γ = −⟨s, G⟩/(G_0 + ζ^j)` (resp. `−⟨s,G⟩/⟨t,G⟩`) on every one; a pinned
+accident would cost `1/q` per block (expected `0.004` per line) and none occurred. **Three random unfolded evaluation words** with the
+standard ends: `0` certificates (two generic rows over `2·10^8` sets, expected `10^{−4}`). This is why the survey's random lines were
+empty and why the superposed lines had an excess: the deck group pays for all rows but one, and one generic equation over `5005`
+blocks is solved about `5005/q` times.
+
+**71.5 The framing, re-centred** `[D]`. The elementary object is the pair *(pole divisor of the weights, symmetry of the circle
+preserving it)* acting on the wave `V_T`; a band gap has a reason only when the wave is an eigenfunction of that symmetry and the
+two words see matching eigenvalues (the pin). In harmonic terms: a horizon function has spectrum in `Mℤ` and such spectra are closed
+under multiplication, so `G(y^M)` mixes harmonics only within residue classes — the phases, the rows of the phase matrix — and every
+folded word inherits this; an inversion reverses the spectrum with a phase, and closes the gap only on a two-point evaluation
+divisor. The fold transports only the deck-group structure (spectral support mod `M`) from octave to octave: reflection and
+field-freeness are properties of the atom at one octave, not inductive properties of lines. **The inductive invariant is the phase,
+not the atom.** For the prize the question is unchanged in substance and sharpened in form: whether some line at the prize rung
+leaves a single generic row over enough blocks — Step B. **The prize is not proved.**
+
+---

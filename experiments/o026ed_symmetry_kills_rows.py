@@ -6,7 +6,7 @@ SINGLE ORBIT {u, -u} of the inversion (the antisymmetry P(u) = (-1)^p P(-u) live
 and so do the four lifts at M = 4 (section 63), the same reason twice; the rows a symmetry does not kill are the codimension, and
 each remaining generic row costs 1/q   [P] + [T] + [D].
 
-Image note (notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md) section 69; core note THE_PHASE_MATRIX section 11 (addendum).  Runtime ~3 min.
+Image note (notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md) section 71; core note THE_PHASE_MATRIX section 11 (addendum).  Runtime ~3 min.
 Setting: (32,16,3), M = 2, hole 0, q = 1179649; ends word e_0 + zeta^j e_7 with the twist j varied.
 
  (a) [T] TUNING THE TWIST DOES NOT REVIVE REFLECTION FOR TWO ATOMS.  Pair zeta, zeta^3 (kappa^2 = x_0 x_1 = zeta^4, kappa = +-zeta^2,

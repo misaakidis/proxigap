@@ -259,7 +259,7 @@ mechanism is universal, the reflection mechanism is atomic, and field-freeness i
 "reduce to one atom", and on general lines Step B is a count of `F_q`-solutions of one generic equation per block — the corpus's
 Step B in its original form. **The prize is not proved.**
 
-**Addendum (§69) — the framing re-centred.** The elementary object is the pair *(pole divisor of the weights, circle symmetry
+**Addendum (§71) — the framing re-centred.** The elementary object is the pair *(pole divisor of the weights, circle symmetry
 preserving it)*, not the atom line: §10's atom reading holds for the functional (linear) and not for the strata (a rank condition).
 Reflection needs the evaluation divisor to be a *single orbit* of the inversion — two points, one atom at `M = 2` — which is one
 reason for §6's "closes only at `M = 2`" and §11's "reflection dies" (`[P]`, all inversions of all half-point pairs checked; tuning
@@ -267,18 +267,6 @@ the twist for a pair does not help, `[T]`). **Symmetry kills rows, the field fil
 stratum's codimension and each generic row costs `1/q`; every folded evaluation word has exactly the free stratum (`5005`, `8` random
 lines), every unfolded one nothing (`3` random lines). The fold transports only spectral support mod `M`: **the inductive invariant is
 the phase, not the atom.** **The prize is not proved.**
-
----
-
-## Fences
-
-All statements concern carrier lines of the ns1011 form (evaluation word, two-term twist word, carrier of one or three holes)
-at `n = 16, 32` (and `n = 64…512` for the transfer-matrix censuses, which count sets by their symmetry description, not by
-running the engine). "Every line" means the `1303` lines of the survey, all of this form or random general lines (which carry
-no certificate at these parameters). Nothing here is a bound at the prize parameters; the identification of the toy lines with
-the prize's folded polygon is the corpus's, and §59.6/§63.4 argue it does not carry the twist stratum. Corrections banked along
-the way: §49.4's (Dark) `[X]` (§57.3); §48.5's (Pin) `[X]` (§49.4); §60.3's "reflection stratum at `M = 4`" `[X]` (§63.3); the
-survey checker's twist-phase artefact (§57.5). **The prize is not proved.**
 
 ---
 
@@ -312,3 +300,17 @@ invariants `w_i = r_i + c/r_i` is **`\tanh(Σ\operatorname{artanh}s_i) = Σs_i`*
 condition is `p'` odd — the reflection stratum, sufficiency and pole-necessity in one line. **Open** `[C]`: no off-pole solution
 with `p' ≥ 3` (true on every certificate at `n = 16, 32`). At `n = 16` the extra row is a consequence of the rank condition
 (`138 = 138` of `4368`, `[T]`). **The prize is not proved.**
+
+---
+
+## Fences
+
+All statements concern carrier lines of the ns1011 form (evaluation word, two-term twist word, carrier of one or three holes)
+at `n = 16, 32` (and `n = 64…512` for the transfer-matrix censuses, which count sets by their symmetry description, not by
+running the engine). "Every line" means the `1303` lines of the survey, all of this form or random general lines (which carry
+no certificate at these parameters). Nothing here is a bound at the prize parameters; the identification of the toy lines with
+the prize's folded polygon is the corpus's, and §59.6/§63.4 argue it does not carry the twist stratum. Corrections banked along
+the way: §49.4's (Dark) `[X]` (§57.3); §48.5's (Pin) `[X]` (§49.4); §60.3's "reflection stratum at `M = 4`" `[X]` (§63.3); the
+survey checker's twist-phase artefact (§57.5). **The prize is not proved.**
+
+---
