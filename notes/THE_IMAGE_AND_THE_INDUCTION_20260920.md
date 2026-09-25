@@ -2629,3 +2629,51 @@ identification of these toys with the prize's folded polygon at rung `8193` assu
 form on the horizon; the polyphase induction does not support that assumption, and the survey contradicts it at `M = 4`. **The
 open question is not the size of layer two but whether it exists at the prize rung.** No open item changes. **The prize is
 not proved.**
+
+---
+
+## 60. The dihedral induction from the horizon, in trigonometric form: rotations give the periodic strata, reflections the non-periodic ones, the fold maps `D_n` onto `D_{n/2}` with the deck involution as kernel, each octave adds one character of the deck group as the choice of lift, and the reflection stratum exists at `M = 4` exactly on the line whose twist phase is the `m'`-th power of the folded point (2026-09-25; `[P]` the identities, `[T]` at `M = 2, 4`)
+
+*Harness: `experiments/o026dt_dihedral_induction.py` (~4 min). The user's intuition — periodic from rotations/cliques,
+non-periodic from reflections, everything a combination of the two with an octave relationship, by induction from the
+horizon with each fold creating the new horizon — stated and tested.*
+
+**60.1 The fold of the dihedral group** `[P]`. In angles, the fold is `θ ↦ 2θ`. It sends the rotation by `2πk/n` to the
+rotation by `4πk/n` and the reflection `θ ↦ c − θ` to `θ' ↦ 2c − θ'`: a homomorphism **`D_n → D_{n/2}`, onto, with kernel
+`\{1, R_π\}`** — the deck involution. Two consequences: a `μ_M`-periodic set folds to a `μ_{M/2}`-periodic one, and after
+`\log_2M` folds to a set of single points — the clique base `G` on the horizon (the rotation stratum *is* the induction of the
+horizon's points); and a reflection of the horizon through the folded point `x` has, at level `M`, exactly **`M` lifts
+`κ_t = e + tn/M`, `t ∈ ℤ/M`** — one per character of the deck group. *The sheet `ℤ/2` of §43 is `t` at `M = 2`.*
+
+**60.2 The reflection identity across phases** `[P]`. For `F` mirror about `κ` with `p` pairs, `F_{2p−k} = ζ^{κ(k−p)}F_k`
+(§52.1). Phase `q` is paired with phase `2p − q \pmod M`, and when `ζ^{κM} = x^2` — exactly for the lifts `κ_t` —
+> **`Q_{2p−q}(x) = ζ^{κ(q−p)}x^{I}Q_q(x)`, `I = (2p − 2q)/M`,** with the ends of `Q_{2p−q}` the reversed ends of `Q_q`.
+- A **self-paired** phase (`2q ≡ 2p`) has its evaluation multiplied by `1 + ζ^{(q−p)(κ−e)}`-type factors and is **hidden** when
+  the factor vanishes: at `M = 2` this is `t` odd and `p` odd (§52.2); at `M = 4` it is `t` odd and `q − p ≡ 2 \pmod 4`, so with
+  `p = 2m'+1` exactly one of the odd phases is hidden (`1` if `m'` odd).
+- Two **swapped** phases have the *same base point* automatically iff **`ζ^j = x^{m'}`**, i.e. the twist phase is the `m'`-th
+  power of the folded point (`j ≡ m'e' \pmod n`) — otherwise it costs a pin on one of them.
+- The hidden phase's `W = 0` and the top phase's end-proportionality are then automatic for a pure mirror set (`E = 1`),
+  because `p = 2m' + 1` exactly (the same coincidence that made §52.2 automatic).
+At `M = 2`, `e' = 1` and the standard line has `j = m' = m'e'`: every condition is automatic and the dihedral stratum is the
+full mirror family. **At `M ≥ 4`, `e' = (M/2)e` is even, so `x^{m'}` is an even power and the standard line (`j = m'`, odd) can
+never satisfy `ζ^j = x^{m'}`** — which is why no reflection stratum appeared on the corpus's rung-5 line or on 358 survey lines.
+
+**60.3 The prediction, tested** `[T]`. `(32,16,5)`, carrier `\{0,1,2\}`, `m' = 3`; `e = 1` (`x = ζ^2`, `j^* = 6`) and `e = 3`
+(`x = ζ^6`, `j^* = 18`). Among the `715` sets of seven mirror pairs about `κ` containing the three hole-pairs:
+> on the line `j = j^*`: **`75, 75`** certificates about the odd lifts `κ = e + n/4, e + 3n/4`, **`67`** about `κ = e + n/2`
+> (`κ = e` has no candidate: a hole would pair with a hole); on the lines `j ≠ j^*` (`j^*+16`, `j^*+4`, `3`; `2, 22, 3`): **`0`**.
+So the reflection stratum at `M = 4` is real, and it lives exactly on the line whose twist phase is the `m'`-th power of the
+folded point. The fraction `75/715` is one further root-of-unity condition (the agreement of the swapped pair with the live
+self-paired phase), not yet written. The paired-phase identity of 60.2 holds on every one of these certificates.
+
+**60.4 The picture, as the intuition stated it** `[D]`. Every stratum found on the structured lines at `M = 2, 4` is one of:
+- **rotation** (the deck group): full cosets, blocks, the clique base — the periodic strata, whose census is the horizon's;
+- **reflection** (the `M` lifts of the horizon reflection through the folded point, selected by a character of the deck group
+  and by the twist phase): the dihedral strata;
+- **their combination**: block `⊔` residual, the block transparent, the residual carrying the reflection — the product census.
+The induction from the horizon is: *the horizon carries a set (with a pinned centroid) or a mirror-symmetric set about the
+half-point `x`; each fold doubles the deck group, adds one phase, and asks the new phase to point at the same base point;
+symmetric configurations do so for free, by one of the two identities.* What is not explained by the two symmetries is the
+question (O2Z) asks. **The sub-period strata of §57.4 are the same two mechanisms one octave down** (a block periodic at a
+coarser period is the rotation stratum of the previous horizon). No open item changes. **The prize is not proved.**
