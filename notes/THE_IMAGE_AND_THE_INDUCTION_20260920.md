@@ -2563,3 +2563,69 @@ the wave's inner product with the phase (`Q(x)`, a chord product) against the ph
 `Q_{m'}`, `1`). §56's degree rule says the wave admits no annihilator shorter than `m'−1`: *a chord-product wave with an
 arithmetic progression of dark harmonics and a fixed centroid can be pinned to the folded point in only two ways.* No open item
 changes. **The prize is not proved.**
+
+---
+
+## 59. The progression/gap distinction for (O2Z): three structures on the record sequence, only two descend under the fold; the structured line is the pencil of deep holes at the square roots of the folded point; (O2Z) as literally stated fails on it; and the exact censuses of both strata show the dihedral class outgrows `C_1` in certificates (2026-09-25; `[P]`/`[T]`/`[D]`)
+
+*Harness: `experiments/o026ds_gap_vs_progression.py` (~2 min; censuses to `n = 128`); the `n = 256, 512` census values below
+are from the scratch run of the same transfer matrices (`scratchpad/dihedral_count.py`, 2026-09-25). Asked to explore §58.5's
+distinction for (O2Z).*
+
+**59.1 Three structures** `[P]`. On the records `e_k(S)` — the Fourier coefficients of the chord-product wave — a **gap** is
+an interval of zeros; a **progression** is a residue class of zeros (a dark phase, a vanishing isotypic component of the deck
+group: a *rotation* statement); a **palindrome** is `F_{2p−k} = ζ^{c(k−p)}F_k` (a *reflection* statement). Under the fold,
+`P_{S^2}(w) = (−1)^tP(z)P(−z) = (−1)^t(A(w)^2 − wB(w)^2)`: progressions refine (§53.2), a palindrome about an axis through the
+folded point descends to one of the horizon, but **a gap does not descend** — the quadratures keep gaps of half the length
+and their squares and cross term fill the interval. Checked: the norm identity on every gapped set of `μ_{16}`, whose head-`0`
+gap shrinks or vanishes after one fold.
+
+**59.2 Where (O2Z)'s proved case comes from** `[P]`/`[D]`. At `D = ∅` in characteristic zero the gap *converts* to progressions
+octave by octave: `p_k(T) = 0` for odd `k` is a vanishing sum of 2-power roots of unity, so by 281-A `T` is antipodal (phase `1`
+dark), and `p_{2k'}(T) = 2p_{k'}(T')` hands the even conditions to the fold. A gap `[1, a−1]` therefore forces
+`μ_M`-periodicity with `M = 2^{⌈\log_2a⌉}` — §99, in these words; verified by enumeration at `n = 16`. With a head `d > 0` the odd
+conditions read `p_k(T) = p_k(Ξ)` for `d` virtual points, i.e. the *stability* of 281-A — the window theorem's content (§192) —
+and with the line's factor `D` they are no longer vanishing-sum statements at all. *The conversion gap → progression is exact
+only where a vanishing sum of roots of unity is available.*
+
+**59.3 The line's deep holes** `[T]`. `σ^u_{2i} = x^i`, `σ^u_{2i+1} = −x^i` is the series of `(z−1)/(z^2−x)`; `σ^w` is the series
+of `(z−1)(1 + ζ^{m'}z^{−2m'})/z^2`. **The structured line is the pencil of deep holes at `±u` — the square roots of the folded
+point, not polygon points — and at `0` (the end spikes).** Its `D = \{±u\}` is invariant under exactly the two involutions of
+§53: the deck involution and the reflection through `x`.
+
+**59.4 (O2Z) as stated fails on this line** `[T]`. "An `(a−1)`-gap in `E_TE_D` forces `T ⊔ D` periodic of order `≥ M_h` up to a
+census-free defect": on `(32,16,3)` the non-periodic certificates are **`5992 = 1.20\,C_1`** sets, with `0`–`4` antipodal pairs
+and residuals of `6`–`14` points, carrying **`4241` of the `6271` bad `γ`** — neither periodic nor a small defect nor
+census-free. What holds is the alternative of §52–§53: **periodic (a progression) or mirror about the antipode of the folded
+point with an odd number of pairs (a palindrome).** In the corpus's terms, the "census-free defect" of §47 is the dihedral
+stratum, which is census-free only in the `γ`-count and only in the asymptotic sense of §43–§44's growth rates.
+
+**59.5 Exact censuses of both strata** `[T]`. The deck involution and the mirror generate a Klein four-group acting freely on
+`μ_n` (`n/4` orbits `\{s, −s, −x/s, x/s\}`), and a set of the dihedral family takes from each orbit nothing, one antipodal pair,
+one mirror pair, or the whole orbit. A transfer matrix over the orbits (points, parity and count of mirror pairs, horizon)
+counts the dihedral stratum **exactly** — `12`, `5992` at `n = 16, 32`, equal to the certificate sets — and a second one counts
+the pinned periodic stratum (`90`, `39690`). Beyond the engine's reach:
+
+| `n` | dihedral (bits) | pinned periodic (bits) | `C_1` (bits) | dihedral`/C_1` | pinned`/C_1` |
+|---|---|---|---|---|---|
+| `16` | `3.58` | `6.49` | `4.39` | `0.57` | `4.29` |
+| `32` | `12.55` | `15.28` | `12.29` | `1.20` | `7.93` |
+| `64` | `31.61` | `31.98` | `27.98` | `12.3` | `15.94` |
+| `128` | `71.57` | `64.58` | `59.58` | `4.1·10^3` | `31.97` |
+| `256` | `152.85` | `129.13` | `123.13` | `8.9·10^8` | `63.98` |
+| `512` | `316.81` | `257.65` | `250.65` | `8.3·10^{19}` | `127.99` |
+
+**The dihedral certificate census has a strictly larger exponent than `C_1`** (six options per four-point orbit against two
+per pair: `≈ 0.62` against `0.49` bits per point), while the pinned periodic stratum is `≈ (n/4)·C_1` exactly.
+
+**59.6 What this means, and what it does not** `[D]`. (i) The corpus's twist growth (`×1.78` per octave relative to `C_1`,
+§43–§44, measured in `γ` at `n = 16, 32`) sits on top of a certificate census growing far faster; if the `γ`-census is to stay
+near `C_1` the certificate`→γ` collapse of the dihedral stratum must grow like `2^{4}`, `2^{12}`, `2^{30}` at `n = 64, 128, 256` —
+not the `×1.3` per octave of §43. Either the collapse of `E(x)·∏\sin/Σ\sin` (§58.4) is enormous, or the twist `γ`-census on this
+line at rung `3` is far above what §43–§44 extrapolated. Rung `3` is harmless for `a^* = 8193` (every line is bad there), so
+this does not move the answer point by itself. (ii) What it does move: the toy lines at `(n', m') = (8,3), (16,7)` are rung-`3`
+objects with `M = 2`, and the dihedral stratum has been seen **only at `M = 2`** (none on `358` `M = 4` survey lines, §57). The
+identification of these toys with the prize's folded polygon at rung `8193` assumes the twist stratum has an `M`-independent
+form on the horizon; the polyphase induction does not support that assumption, and the survey contradicts it at `M = 4`. **The
+open question is not the size of layer two but whether it exists at the prize rung.** No open item changes. **The prize is
+not proved.**
