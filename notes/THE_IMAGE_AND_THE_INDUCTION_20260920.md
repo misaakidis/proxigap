@@ -2208,3 +2208,47 @@ not a product over the periodic part; it exists at `M = 2` and not at `M = 4` on
 The prize-rung statement that the induction supports, field-free: **a certificate at rung `M+1` is a set whose `M` phase
 polynomials share one point of `ℙ^1`; the periodic-plus-defect sets do so because all phases are multiples of `G`; (O2Z)
 asks whether anything else does, up to the dihedral stratum.** No open item changes. **The prize is not proved.**
+
+---
+
+## 51. (K) in polyphase form: the periodic strata are field-free, the non-periodic certificates of the structured line are structural in `ℤ[ζ]`, the census is identical at a second prime, and the accident needs the field to be the polygon (2026-09-25; `[P]` the field-free argument, `[T]` exact)
+
+*Harness: `experiments/o026dk_K_polyphase.py` (~1 min; exact `ℤ[ζ_{32}]` arithmetic on `6520` certificates, two primes, nineteen
+small primes). Asked to continue with (K) in polyphase form while the survey runs.*
+
+**51.1 The defect degrees** `[P]`. `\deg P = D − 2` for the full carrier and `\deg G(z^M) ≡ 0 \pmod M`, so **`\deg K ≡ M − 2
+\pmod M`**: the strata are `\deg K ∈ \{M−2, 2M−2, 3M−2, …\}` (`0, 2, 6, 10, 14` at `M = 2`; `2, 6, …` at `M = 4`), exactly the
+observed inventories of §50.
+
+**51.2 The periodic strata are field-free** `[P]`. `\deg K = M − 2`: no condition; `γ = γ(G)` exists iff
+`G_0 + ζ^{m'}G_{m'} ≠ 0`, and with `G` monic of degree `m'` this is the root-of-unity inequality `G_0 ≠ −ζ^{m'}`.
+`\deg K = 2M − 2`: `\deg G = m' − 1`, the phase agreements are automatic (§50.4) and the one condition is the pin
+`G_0 = ζ^{m'−e'}`, a root-of-unity equality. **Roots of unity of order `n ∣ r − 1` are distinct mod `𝔯`** (`μ_n ↪ 𝔽_r^×`), so
+> **every stratum with `\deg K ≤ 2M − 2` has the same census over `\bar{ℚ}` and over every admissible `𝔽_r`, and admits no
+> accident** — the only cyclotomic integers it compares have mass `1`, below every gate.
+At `(32,16,3)` that is `5005 + 43785` of the `55310` certificates; at `(32,16,5)` all `613`.
+
+**51.3 Where (K) lives, and what it finds there** `[P]`/`[T]`. `\deg K ≥ 3M − 2`. Against the top phase the certificate is
+the vanishing of the `M − 1` **minors** `μ_p(T) = Q_p(x)W_{M−1} − Q_{M−1}(x)W_p` (`W_p = Q_{p,0} + ζ^{m'}Q_{p,m'}`) and of the
+top-row minor `xQ_{M−1}(x)W_{M−1} − ζ^{m'}Q_{M−1}(x)Q_{M−1,m'−1}`, all elements of `ℤ[ζ_n]`. *Structural:* all vanish in
+`ℤ[ζ]`. *Accident at `r`:* all lie in `𝔯`, not all zero — 281-C's second source, in this coordinate. Measured:
+- **every non-periodic certificate at the working prime is structural**: `12/12` at `(16,8,3)`, **`6520/6520`** at
+  `(32,16,3)` (`\deg K = 6, 10, 14`), not one nonzero minor. With 51.2, **the entire census of the structured line is
+  characteristic zero.**
+- **second prime** `q = 268435649`: `(32,16,3)` and `(32,16,5)` give the same `#\mathrm{Bad}`, the same certificate counts
+  and the same stratum inventories.
+- **small primes**, `(16,8,3)`, every `q ≡ 1 \pmod{16}` below `1000`: the certificate *set* is the characteristic-zero set
+  (`138`, same strata) **at every `q ≥ 97`**; the one field effect is a `γ`-collision at `q = 97` (`26 → 25` distinct values);
+  **at `q = 17`, where `𝔽_{17}^× = μ_{16}`, there is one genuine accident** — a certificate whose exact minors are nonzero in
+  `ℤ[ζ_{16}]` (masses `1800`, `6328`) and vanish mod `17`. For comparison, ns1011 T3's accidents at rung `2` (one minor, masses
+  `4, 6`) persist to `q = 577`: one more rung raises the minors' mass by three orders and the number of simultaneous
+  coincidences from one to two, and the accidents stop at the polygon prime.
+
+**51.4 Reading** `[D]`. On carrier lines (K) reduces to the non-periodic stratum, and there the toy line has only structural
+certificates: the mirror family (minors vanish by the reflection symmetry) and its §48.3 relatives (vanishing by an identity
+not yet named). The field-free mechanism of 51.2 is general — *a stratum whose only non-automatic condition compares single
+roots of unity is decided identically in every field* — and it covers everything (O2Z) would leave: if (O2Z) holds on a
+line, its census is periodic-plus-defect and hence, by 51.2, field-free. **So on this line family (K) is implied by (O2Z) on
+the periodic side and is an exact structural statement (all minors zero in `ℤ[ζ]`) on the dihedral side.** What is *not*
+shown: any line at the prize parameters, or that the dihedral stratum stays structural on other lines (the survey's H10 will
+say for `n = 32`). No open item changes. **The prize is not proved.**
