@@ -2469,3 +2469,45 @@ plus one loose point survive, both phases of degree `6`, doubly read. So on this
 staircase of dark phases, the rich rung being `a = M + 1` (one phase read twice, all others once) — the shape O026 §123(c)
 measured, with its mechanism: *the number of conditions per phase is the number of rows read, and the pencil admits no phase
 that is read three times.* No open item changes. **The prize is not proved.**
+
+---
+
+## 57. The twist-phase selection rule, (Dark) retracted, and what the survey settled: the pinned stratum exists iff `j ≡ e' (mod M)`, the corpus's rung-5 line is the unlucky residue, second-prime differences are `γ`-collisions only, random lines carry nothing (2026-09-25; `[P]` the rule, `[T]` exact, `[X]` (Dark))
+
+*Harness: `experiments/o026dq_twist_phase_rule.py` (~2 min). Survey: `experiments/o026_survey_lines.py`, results
+`data/o026_survey_20260925.jsonl` (651 lines: the planned 640 and the start of the open-ended phase).*
+
+**57.1 The rule** `[P]`. With `s^w = e_0 + ζ^je_{m'}` the top row of the pinned stratum (`\deg K = 2M−2`, `\deg G = m'−1`, `G`
+monic) reads `ζ^{e'}G_0 = ζ^j`, i.e. **`G_0 = ζ^{j−e'}`**. But `G_0 = ±∏(\text{clique base points})` is a point of the horizon
+polygon `μ_{n/M}` up to sign, so the stratum is non-empty **only if `j ≡ e' \pmod M`**. The rung-3 line (`j = m' = 7`, `e' = 1`)
+satisfies it mod `2`, hence its `(6,2)` stratum of §50.4; **the corpus's rung-5 line (`j = m' = 3`, `e' = 14`) violates it mod
+`4`**, hence only the `(3,2)` stratum of §50.3. The twist phase `j` is a modulus parameter of the line, and the "structured
+line" convention `j = m'` happens to sit on the good residue at `M = 2` and the bad one at `M = 4`.
+
+**57.2 Measured** `[T]`. `(32,16,5)`, carrier `\{0,1,2\}`, `e = 1` (`e' = 2`): `j = 2, 6` give the `(2,6)` stratum with
+**`27225`, `82061`** certificates (`G_0 = ζ^{j−e'}` on every one; totals `27838`, `82871`); `j = 3, 4` give none (`613`, `567`).
+`e = 7` (`e' = 14`): `j = 14 → 27838`, `j = 15 → 613`. **The number of bad `γ` barely moves (`31–46`)**: `γ = γ(G)` depends on
+the periodic part alone (§50.2) and the pinned `G` are few (pairs of horizon points with a prescribed product), so a stratum of
+`82061` certificates contributes about a dozen `γ`. *The census in certificates and the census in `γ` are different objects; the
+prize counts `γ`.*
+
+**57.3 `[X]` (Dark) of §49.4.** "Off the clique family every certificate has a dark phase" is **false**: the pinned strata —
+`(6,2)` at rung `3` (pattern `'76'`) and `(2,6)` at rung `5` (pattern `'LLLL'`) — have every phase live. The correct statement is
+§56.3's degree rule: phases are dark or of degree `m'`/`m'−1`, and the pinned stratum is the case where all phases have degree
+`m'` except the doubly-read ones. The survey's H2 counter flagged exactly these (`1992` on one line), which is how the error
+surfaced.
+
+**57.4 Sub-period strata at `M = 4`** `[T]`. On the `j = 6` line there are also `188 + 9` certificates with **no full
+`μ_4`-coset**: six antipodal pairs plus a one- or two-point defect — the *period-2* pinned stratum living inside the period-4
+line — with pattern `'LHLL'` (phase `1` hidden, not dark) and `γ`-multiplicity `23`. A coarser sub-period appears as a hidden
+phase, not a dark one; its pin (on the period-2 base) is not written here. So at `M = 4` the strata are indexed by the
+*periodicity lattice* of the block (`μ_4`, `μ_2`, none), not by `μ_M`-cosets alone; §49–§50's inventories, which counted
+`μ_M`-cosets, are coarse on this point.
+
+**57.5 What the survey settled** `[T]`. (i) Of `24` lines run at both primes `1179649` and `268435649`, **all `24` have identical
+certificate sets and strata**; `16` have identical `#\mathrm{Bad}` and `8` have *fewer* distinct `γ` at the smaller prime — `γ`-
+collisions, never a change of the certificate set: (K) in the form of §51 holds on every line tested, and the field acts only
+by merging parameters (the safe direction). (ii) **All `60` random general lines (no carrier) have `0` certificates**: at these
+parameters the census is entirely a structured-line phenomenon. (iii) No H1/H3/H4 violation on `651` lines; every twist class
+on every `M = 2` line sits on one horizon (§48.2); `154` of `261` carrier lines at `M = 2` carry a twist stratum — exactly those
+with the end-to-end twist (§54.4). No open item changes. **The prize is not proved.**
