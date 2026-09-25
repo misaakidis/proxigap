@@ -3441,3 +3441,74 @@ and each reflection is `\mathrm{diag}(1, −1)`; on the phase matrix the reflect
 deck characters of 75.1, and the tanh identity of §70.3 is this diagonal read on the residual at `M = 2`: `(1 − s)/(1 + s)` is the ratio
 of the `−1` and `+1` eigencomponents of the residual's locator at the deep hole (`uF^o/F^e`), and the certificate is the multiplicativity
 of that ratio over the orbits against its additivity in the ends. No open item changes. **The prize is not proved.**
+
+## 76. The census as a function of the twist phase, parametric in the level: selection rules by the angle of `ζ^j`, the `γ`-map on free bases and its collapse, four proved collision mechanisms and an unexplained residue, the partial negation symmetry at the minus twist, and the density remark (2026-09-25; `[T]` census, `[P]` the laws, `[D]` density)
+
+*Harness: `experiments/o026ej_twist_sweep.py` (~5 min); the full 96-line sweep with every certificate classified is the scratch run
+`sweep_j.py` (528 s), the collision-generation counts are `coll_law4.py`. Lane 19's half of the split agreed with lane 05 (trigonometry
+for the rotation-preserving side): the level-`M` line `(32, 16, M+1)`, holes `0..M−2`, `e = 1`, ends word `e_0 + ζ^je_{m'}`, all `32` values of
+`j`, at `M = 2, 4, 8`.*
+
+**76.1 Selection rules by `j`** `[T]`. Write `ϑ_j` for the angle of `ζ^j`; the rules are conditions on `ζ^j` relative to the horizon
+(`ζ^j ∈ μ_{n/M}` up to sign), to the pin value `ζ^{e'}` and to `x^{m'}`.
+
+| level | `j` | strata present (counts at rung `M+1`) | `#Bad` |
+|---|---|---|---|
+| `M = 4` | odd | free only, `613`; `γ` injective on the `56` bases | `46` |
+| `M = 4` | `≡ 0 (4)` | free only with *dead* bases (`G_0 + ζ^j = 0`): `545..588`; sporadic sub-period `0..2` sets | `34..37` |
+| `M = 4` | `≡ 2 (4)` `= e'` | pinned present, size by `j`: `27225` (`j = 2, 18`), `82061` (`6, 14`), `69459` (`10`), `39827` (`22, 30`), `37806` (`26`); free `613`; **sub-period `197` only at the twist `j = 6`** (one set at `j = 18`) | `27..33` |
+| `M = 8` | all but `j ≡ 0 (8)`, `j = 4` | free `79` | `4` |
+| `M = 8` | `≡ 0 (8)` | one dead base: `53` (`j = 0, 8, 16`) or `78` (`j = 24`) | `3` |
+| `M = 8` | `j = 4` | degenerate `u = w` line (§62; lane 05), excluded | `1` |
+| `M = 2` | even | free only, `5005` minus `∼311` dead bases; `γ` collapses to `∼3300` | `2703..3436` |
+| `M = 2` | odd | pinned `43109 / 43290 / 43785` (by `j \bmod 8`), free `5005`, **reflection about `−x` with pin `ω(S) = j + n/2` at every odd `j`** (`3048..3305`; `5992` at `j = 7`), `528..888` hole-in-`T` sets | `4405..6271` |
+
+So the twist condition `ζ^j = x^{m'}` (§60, §73.8) governs the **sub-period** stratum at `M ≥ 4` and the **maximum** of the reflection stratum at
+`M = 2`, not the existence of reflection at `M = 2`, which needs only `j` odd — consistent with lane 05's derivation that the extra row
+is what brings `ζ^j = x^{m'}` in (§70.2, §75). The pinned selection rule `j ≡ e' \pmod M` and the dead-base rule `j ≡ 0 \pmod M` are as in
+§69 (i); the pinned *size* depends on `j` through the number of pinned `(m'−1)`-bases (`b + b' ≡ (j−2)/4 \pmod 8` at `M = 4`) and their
+hole counts.
+
+**76.2 The `γ`-map on free bases** `[T]`, distinct `γ` / bases, from the closed formula `γ(B) = −G_B(x)/(G_{B,0} + ζ^jG_{B,m'})`:
+
+| `M` | `j` | distinct / bases |
+|---|---|---|
+| `8` | any but `4` | injective |
+| `4` | odd | `56 / 56` |
+| `4` | `6` (twist) | `20 / 56` (§73.8: `4` pin classes of `6`, `16` reflection pairs) |
+| `4` | `2` | `37 / 56`; `4`: `43 / 49` |
+| `2` | `0` | `6281 / 10725` (`715` dead) |
+| `2` | `1` | `4063 / 11440` |
+| `2` | `7` (twist) | `2800 / 11440` |
+| `2` | `15`, `23` (minus twist) | `3984 / 11440` |
+
+**76.3 Four collision mechanisms, each an exact law** `[P]`, checked on every instance at `M = 2` (`j = 0, 7`):
+1. *Pinned Möbius merge* (level `2`, §73.8): `γ(C ⊔ \{c\})` is a Möbius function of `y_c`, constant iff `xG_{C,0} = ζ^j`; adjacent bases
+   share `γ` iff their common part is pinned. (`22 365` adjacent collisions at `j = 1`, `45` per pinned `6`-set.)
+2. *Antipodal Möbius merge* (one level up). For `B = C ⊔ \{a, a+n/2M\}` — a full `μ_2`-coset of the horizon, i.e. a full `μ_{2M}`-coset of the
+   polygon — `γ = −G_C(x)(x² − t)/(ζ^j + Π_Ct)` is a Möbius function of `t = y_a²` with determinant `x²Π_C + ζ^j`, so **the antipodal pair
+   can be replaced by any other iff `Π_C = −ζ^j/x²`**: `273` such `5`-sets at `j = 0`, `1001` bases merged, and no antipodal replacement
+   merges otherwise. *The pin mechanism repeats at every level of the tower: a base containing a full coset of the next period has
+   `γ` a Möbius function of that coset's point.*
+3. *Even-block sheet swap.* A sub-block `D ⊂ B` with `|D|` even can be replaced by `−D` (its image under the horizon half-turn) iff
+   `G_D(u) = G_D(−u)`, `D` even between the deep holes (§64.2): `G_{−D}(y) = G_D(−y)` and the constant terms agree. `0` violations over
+   all `|D| = 4, 6` blocks (`1260 + 540` swaps at `j = 0`).
+4. *The twist reflection* `γ(B) = γ(x²/B)` iff `ζ^j = x^{m'}` (§73.8): all `11 440` bases paired at `j = 7`.
+**The residue** `[T]`: these four moves do not generate all collisions at `M = 2` — `7358` components against `6281` classes at `j = 0`,
+`3336` against `2800` at `j = 7`, `6481` against `4063` at `j = 1`, the unexplained pairs having base overlaps `3` or `4` and no rigid
+relation (not rotations, reflections or dilations of each other). Their law is open; they are structural, not accidental
+(`11440²/2q ≈ 55` accidental pairs expected, identical spectra at `j = 0` and `j = 8`).
+
+**76.4 Negation at the minus twist** `[T]`. Lane 05 predicted (§75) that at `ζ^j = −x^{m'}` the lifts send certificates to certificates with
+`γ ↦ −γ`. Measured: the bad set is closed under negation for `4` of `4` at `M = 8` (`j = 20`), `26` of `29` at `M = 4` (`j = 22`), `3280` of
+`4780` at `M = 2` (`j = 23`); at the plus twist `16` of `32` and `1742` of `6271`. The pairing is real but not exhaustive. Lane 05's explanation — a lift carries `(S, γ)` to `(σ_tS, −γ)` for the *equation*, but the image is a certificate
+of the *line* only if it still contains the carrier — was tested: "`γ` paired iff some certificate of `γ` has a lift image containing the carrier" holds for
+`23/29` at `M = 4` (`j = 22`), `3708/4780` at `M = 2` (`j = 23`), `19/32` at the plus twist `j = 6`, with counterexamples both ways (a paired `γ` none of whose
+certificates' images contain the carrier: `S = \{0,1,2,3,4,8,11,12,16,19,20,24,27,28\}` at `j = 22`; an unpaired `γ` with a carrying image:
+`S = \{0,0,2,3,4,5,6,11,13,16,17,18,19,21\}` at `j = 23`). So the carrier accounts for most of the exceptions and not all; the rest is lane 05's (`negtest.py`).
+
+**76.5 Density** `[D]`. `γ` is injective for sparse bases (`3` of `8`, `1` of `4` horizon points) and collapses `2:1` to `4:1` for dense ones
+(`7` of `16`), through mechanisms 2, 3 and the residue, all of which need sub-blocks of the base with coset or sheet structure, which
+dense bases have in abundance. The prize's free census `C(128, 62)` is in the dense regime. *"Given distinctness" is therefore not free
+there*; lane 05 has an exact result on the corpus's census-bearing pencil, reported separately to the user. Nothing here bounds anything
+at the prize parameters. **The prize is not proved.**

@@ -505,6 +505,52 @@ down. From rung `M` upward everything transfers one point at a time. The field e
 level `2`, never on a level-`M ≥ 4` carrier line, everywhere on superpositions. **Open: step 0; E4 (rank drop only through a periodic part) at every level with
 `m' ≥ 2`, for which no tool is known; the sub-period collision lemma. The prize is not proved.**
 
+
+## 16. THE FRAMEWORK: harmonic analysis of the dihedral group on the 2-power polygon over `ℤ[ζ]` (joint; lane 19 wrote (1) and the Clifford paragraph, lane 05 writes (2) and (3); each reviews the other in place)
+
+*Three ingredients, named so that the tool is not confused with the language: (1) the characters of the cyclic tower — polyphase,
+Cooley–Tukey, the rows of the phase matrix, trigonometry (rotations, chord products, angular sums); (2) the real form — the reflection
+pairing `k ↔ −k`, the anti-diagonal of the phase matrix, matrices and diagonals (reflections); (3) the integrality — the half-polygon is a
+`ℤ`-basis of `ℤ[ζ_{2^m}]` (281-A), the only place where an identity has ever produced set structure, and not representation theory.*
+
+**(1) The cyclic tower and its characters** (lane 19). The dihedral group `D_n` of the polygon contains the cyclic tower
+`μ_2 < μ_4 < ⋯ < μ_M < ⋯ < μ_n` of rotation subgroups, each normal in `D_n` and of index `2` in the next. The deck group of the fold
+`z ↦ z^M` is `μ_M`; its characters are `q ↦ ω^q`, `q ∈ ℤ/M`. Acting on a locator by `P(z) ↦ P(ωz)` multiplies the coefficient of `z^i` by
+`ω^i`, so **the `μ_M`-isotypic components of `P` are the residue classes `i ≡ q (mod M)` of its coefficients — the rows of the phase
+matrix `Φ_M(S)`, `Q_q(y) = Σ_iP_{q+Mi}y^i`, `y = z^M`.** The phase matrix is the decomposition of the locator into characters of the deck
+group, and the Cooley–Tukey index map `i = q + Mi'` is that decomposition written as a reshape. Everything rotation-preserving is
+therefore trigonometry in the literal sense: the rotation `z ↦ ωz` acts on row `q` by the scalar `ω^q` (a diagonal matrix of roots of
+unity), a full coset `\{ζ^b ω : ω ∈ μ_M\}` contributes the single horizon root `y_b = ζ^{Mb}` and acts on every row by `(y − y_b)`, and the
+two functionals of the line read each row at one angle: the remainder `Q_q(x)` is a chord product `∏_b 2\sin\tfrac{ϑ − θ_b}{2}` with its
+phase, the ends functional `Q_{q,0} + ζ^jQ_{q,m'}` is the constant and leading coefficient with a twist angle. The pin is an angular sum
+(`G_0 = ζ^{j−e'}` says the angles of the base add to a prescribed angle), `γ(B)` is a ratio of a chord product to a sum of two roots of
+unity, and the collision lemma (§73.8) is a Möbius map on the circle. **One rung is one more character constrained**: `rows(q) = ⌊(a+q)/M⌋`
+says rung `a ≤ M` constrains the top `a` isotypic components and rung `M+k` re-reads the top `k` (§15). The rung induction is the
+filtration by characters *within* one level.
+
+**The Clifford paragraph: what the fold is, on each side.** Passing from level `M` to level `2M` is restriction of representations from
+`μ_{2M}` to `μ_M`: two characters of `μ_{2M}` (`q` and `q + M`) lie over one character `q` of `μ_M`, and the reshape law
+`R_q(w) = Q_q(w²) + wQ_{q+M}(w²)` (§74.1) is the statement that the level-`M` row `q` is the sum of the two level-`2M` rows over it, with
+the odd one twisted by `w`. This is Clifford theory for the normal tower `μ_M ◁ μ_{2M} ◁ D_n`: the characters of `μ_{2M}` restricted to `μ_M`
+branch two-to-one, and the reflection of `D_n` permutes the characters over a fixed one. **On the locator side nothing is lost**: the
+two upper rows are recovered from the lower row as its even and odd parts under the deck involution `w ↦ −w` — the fibre sum and the
+twisted fibre difference, the butterfly `[I, I; D, −D]`, the `μ_2`-isotypic components one level down. **On the set side the fold is the
+norm** `P_S(z)P_S(−z) = ±P_{S²}(z²)` (§59, §67.2), `S ↦ S²`, and it *is* lossy: its kernel is the sheet, which of `±\sqrt{y}` lies in `S` over
+each horizon point `y`, a free function on the horizon with `2^{n/2}` values. This is the exact reason the lift lemma of §14 failed and
+why the induction runs along the rung and not along the fold: restriction of the *locator* is faithful, restriction of the *set* is not,
+and a symmetry of `S²` says nothing about the sheet. The fold names the level (the subgroup at which the reading is clean, `M − 1` minors
+by E6), supplies the base case (the singularity, where each character space is `2`-dimensional and E4 is empty), and relates one line's
+readings at two levels (§74: the level-`M/2` reading of a level-`M` line is the two-antipodal-atom superposition `±\sqrt{x}`); it does not
+step between lines (§62.4).
+
+**Where (1) stops and (2), (3) begin.** Characters of the cyclic tower see rotations and nothing else: a set with a full coset has a
+row structure (rank one, the free stratum) that is visible character by character, and the pinned and sub-period shapes are the next
+two rows of that same table. The reflection `z ↦ κ/z` is not diagonal in the character basis — it sends character `q` to `|S| − q` with the
+row reversed through the horizon reflection `y ↦ x²/y` and a diagonal of deck characters (lane 05, §75): a permutation times a diagonal,
+which is why it needs matrices, and why its natural basis is the real form pairing `k ↔ −k`, ingredient (2). And neither (1) nor (2) proves
+that a rank drop forces a symmetry: that is an identity in `ℤ[ζ]` holding only because the half-polygon is a `ℤ`-basis, ingredient (3),
+which is arithmetic and not representation theory.
+
 ---
 
 ## Fences
