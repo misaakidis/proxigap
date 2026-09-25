@@ -2513,3 +2513,53 @@ parameters the census is entirely a structured-line phenomenon. (iii) No H1/H3/H
 for future runs, and this section's harness asserts over `j = m'` only); every twist class
 on every `M = 2` line sits on one horizon (§48.2); `154` of `261` carrier lines at `M = 2` carry a twist stratum — exactly those
 with the end-to-end twist (§54.4). No open item changes. **The prize is not proved.**
+
+---
+
+## 58. The matrices and their equations in trigonometric form: `γ` is the chord-product wave of the clique base at the folded point, the pin is an angular centroid, the hidden phase is a product of tangents from the square root of the folded point, the twist `γ` is a product over a sum of sines, and dark phases are arithmetic progressions of dark harmonics while the plateau is a gap (2026-09-25; `[P]` exact, `[T]` on every certificate)
+
+*Harness: `experiments/o026dr_trigonometric_form.py` (~1 min). Asked to connect §55–§57's matrices to their trigonometric form
+(§1.3's chord product `P_S(φ) = ∏2\sin\frac{φ−θ_s}{2}`, §9.3's dark harmonics, §11.2–11.3's Dirichlet kernels and plateau, §37's
+position observable `|1−ζ^u| = 2\sin(πu/n)`). Angles `θ_s = 2πs/n`; the folded point `x = ζ^{e'}` has angle `ϑ = 2πe'/n`, its
+square root `u` has angle `ϑ/2`. Every identity is exact in `ℤ[ζ]` (checked mod `q` on every certificate) and is read
+trigonometrically under the complex embedding (checked numerically).*
+
+**58.1 `γ` of the periodic strata is a chord product** `[P]`. With `G` monic on the clique base `\{y_i\}` (angles `θ_i` on the
+horizon):
+- pinned stratum (`\deg G = m'−1`): **`γ = −G(x)/G_0 = −∏_i(1 − x/y_i)`, `|γ| = ∏_i 2|\sin\tfrac{ϑ−θ_i}{2}|`** — the chord-product
+  wave of the base evaluated at the folded angle, i.e. `\log|γ|` is the logarithmic potential of the base at the folded point
+  (§195.7's energy);
+- free stratum (`\deg G = m'`): `γ = −G(x)/(G_0 + ζ^{m'})`, `|γ| = ∏_i2|\sin\tfrac{ϑ−θ_i}{2}|\big/2|\cos\tfrac{θ_G − 2πm'/n}{2}|`,
+  `θ_G = \arg G_0` — chords over a chord.
+Exact on all `43785 + 5005` (rung `3`) and `613` (rung `5`) periodic certificates.
+
+**58.2 The pin is an angular centroid** `[P]`. `G_0 = ζ^{j−e'}` reads **`Σ_iθ_i ≡ 2π(j−e')/n + π\deg G \pmod{2π}`**: the mean angle
+of the clique base is fixed by the line. On the dihedral stratum the pin `ω(S) = m' + n/2` fixes `Σ_{s∈S}θ_s` likewise. *The
+horizon is the centroid angle.*
+
+**58.3 The hidden phase in tangents** `[P]`. `(u−s)/(u+s) = i\tan\tfrac{ϑ/2 − θ_s}{2}`, so `P(u) = −P(−u)` on the residual is
+> **`∏_{s∈\text{res}}\tan\tfrac{ϑ/2 − θ_s}{2} = (−1)^{p+1}`.**
+A mirror pair about the antipode of `x` (`θ' = π + ϑ − θ`) contributes `\tan·\cot = 1`, whence `p` odd — §52.2's parity factor
+as a tangent identity. Numerically exact on all `6520` non-periodic certificates.
+
+**58.4 The twist `γ` in sines** `[P]`. The pair factor is `(z−s)(z+x/s) = z^2 − wz − x` with
+**`w = s − x/s = 2ie^{iϑ/2}\sin(θ_s − ϑ/2)`** — the sine of the angle from the square root of the folded point — and, since at
+`z^2 = x` only the `zw_j` terms survive, `F_o(x)/F_1 = ∏_jw_j/(x^{(p−1)/2}Σ_jw_j)`. Hence
+> **`γ = (\text{root of unity})·E(x)·\dfrac{∏_j\sin(θ_j − ϑ/2)}{Σ_j\sin(θ_j − ϑ/2)}`**,
+`θ_j` one angle per mirror pair, `E(x)` the chord product from `x` to the squares of the block points. The sheet flip
+`θ_j ↦ θ_j + π` negates every sine and, for `p` odd, leaves the ratio invariant (§43); §44's second collapse is the
+coincidence of this ratio between different triples of angles. Exact mod `q` on all `6520`.
+
+**58.5 Dark phases are progressions; the plateau is a gap** `[P]`/`[D]`. Phase `p` dark `⟺` `e_k(S) = 0` for every
+`k ≡ \deg P − p \pmod M`: **one residue class of records — one arithmetic progression of dark harmonics** of the chord-product
+wave `P_S(φ)` (§1.3: the records are its Fourier coefficients). §11.3's plateau (`G_T = Mt'·I` on the `M`-window) is
+`e_1 = ⋯ = e_{M−1} = 0`, a **gap** of records. The two coincide on clique unions and differ otherwise: *the line reads
+progressions, (O2Z) asks about gaps*, and the certificate equations never see the set's Gram matrix, only the line's Hankel
+matrix (§55.5). Checked: on every certificate the dark phases are exactly the vanishing residue classes of records.
+
+**58.6 The folded pencil, trigonometrically** `[D]`. `h(γ)_i = e^{iiϑ} + γ(δ_0 + ζ^{m'}δ_{m'})` is a plane wave at the folded
+angle with two spikes; the diagonal of the folded Hankel matrix is the doubly-folded wave `e^{2iαϑ}`; the base point compares
+the wave's inner product with the phase (`Q(x)`, a chord product) against the phase's two end coefficients (`Q_0`, a centroid;
+`Q_{m'}`, `1`). §56's degree rule says the wave admits no annihilator shorter than `m'−1`: *a chord-product wave with an
+arithmetic progression of dark harmonics and a fixed centroid can be pinned to the folded point in only two ways.* No open item
+changes. **The prize is not proved.**
