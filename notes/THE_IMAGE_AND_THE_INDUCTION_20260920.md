@@ -2895,3 +2895,39 @@ polygon `(r−1)/n` times (§195.3: `X^{r−1}−1 = (X^n−1)(1 + X^n + ⋯)` i
 every non-periodic certificate cancels already in `ℤ[ζ]` (§51.3: all minors exactly zero), and the one accident seen is at
 `q = 17`, where the long circle *is* the polygon. Structural ternaries cancel along diameters; whether a counterfeit
 cancellation can occur at the prize prime is (K), unchanged. No open item changes. **The prize is not proved.**
+
+---
+
+## 66. The remainder form: `γ` is bad iff the hole-completed locator, reduced modulo the deep-hole polynomial `z^M − x`, is proportional to its two ends — and the proof chain this gives (2026-09-25; `[P]`/`[T]`, the chain `[D]`)
+
+*Harness: `experiments/o026dz_remainder_chain.py` (~1 min). Asked whether the framing yields a simpler proof chain.*
+
+**66.1 The remainder form** `[P]`. Since `P(z) = Σ_qz^qQ_q(z^M) ≡ Σ_qz^qQ_q(x) \pmod{z^M − x}`, the vector `U = (Q_q(x))_q` is
+**`P \bmod (z^M − x)`** — the locator evaluated at the `M` lifts of the folded point, the deep holes of the line (§59.3), in the
+monomial basis of `F[z]/(z^M − x)`; and `W = (Q_{q,0} + ζ^jQ_{q,m'})_q = P_{\rm low} + ζ^jP_{\rm top}` is the low block of `M`
+coefficients plus the twisted top block. So on a carrier line
+> **`γ` is bad at rung `M+1` iff some `S` has `P_S \bmod (z^M − x) = −γ\,(P_{\rm low} + ζ^jP_{\rm top})`,**
+> **plus row `0` of `zP_S \bmod (z^M − x)` against `ζ^jP_{Mm'−1}`;** rung `M+k` reads rows `0..k−1` of `zP \bmod (z^M − x)`.
+Verified on every certificate of `(32,16,3)`, `(32,16,4)`, `(32,16,5)`, `(32,16,9)`. In words: *the values of the locator at the
+deep holes are proportional to its ends.*
+
+**66.2 The two mechanisms in one line each** `[P]`.
+- *Rotation*: `P = G(z^M)K(z)`, `\deg K < M` ⟹ `P \bmod (z^M − x) = G(x)K`, `P_{\rm low} = G_0K`, `P_{\rm top} = G_{m'}K`: proportional
+  for every `K`, with `−γ = G(x)/(G_0 + ζ^jG_{m'})`. (All periodic certificates.)
+- *Reflection at `M = 2`*: the remainder is `(A(x), B(x))` and the ends `(P_0 + ζ^jP_{D−2}, P_1)`; the mirror family makes row `0`
+  vanish on both sides and leaves `B(x)/P_1 = −γ` with the extra row automatic. (All `5992` dihedral certificates.)
+
+**66.3 The chain in this framing** `[D]`.
+0. *Reduce to carrier lines* — that the extremal lines have a carrier and a two-term twist. **Open**: the corpus's (R)/(★).
+1. *Degree rule* (§56): row by row, each phase is dark or of degree `m'`/`m'−1`. **`[P]`.**
+2. *Classification*: remainder proportional to ends ⟹ rotation stratum, or (`M = 2` only) reflection stratum. **Sufficiency `[P]`
+   (66.2); necessity `[T]` on the `1600+` surveyed lines at `n = 32` and `[P]` on the mirror family at `M = 4` (§63); open in
+   general — this is (O2Z) in this framing, and it absorbs (INT) and (L2b-hi).**
+3. *Census*: `C_1`-shaped with at most one pin, plus the transfer-matrix count of the dihedral stratum at `M = 2` (§59.5).
+   **`[P]` given 2.**
+4. *Field-freeness*: root-of-unity equalities and exact minors — (K) on the line. **`[P]` given 2** (§51).
+5. *The crossing*: four parameters at the singularity, the exponent of `C_1` doubling per unfold against a fixed budget (§62,
+   §45). **`[P]` given 1–4.**
+Two open steps — `0` and the necessity in `2` — where the corpus's `Y` has four ((★)/(F), Step B, (K), (★′)); Step B and (K)
+become consequences of `2`. The hard core is unchanged in size, but it is now one statement about one object: *which sets have
+their locator's values at the deep holes proportional to its ends.* No open item changes. **The prize is not proved.**

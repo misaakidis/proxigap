@@ -203,6 +203,26 @@ whether any line at that rung admits a mechanism outside the two — which is (O
 
 ---
 
+## 9. The proof chain in this framing (§66)
+
+The certificate has a one-line form: **`P_S \bmod (z^M − x) = −γ\,(P_{\rm low} + ζ^jP_{\rm top})`** — the locator evaluated at the
+`M` lifts of the folded point (the deep holes) is proportional to its two ends; higher rungs read `z^kP \bmod (z^M − x)`. The
+rotation mechanism is then `P = G(z^M)K ⟹ P \bmod (z^M−x) = G(x)K`, ends `= (G_0 + ζ^jG_{m'})K`; the reflection mechanism at `M = 2`
+is row `0` of the remainder and of the ends both zero. The chain:
+
+| step | statement | status |
+|---|---|---|
+| 0 | the extremal lines are carrier lines | open — the corpus's (R)/(★) |
+| 1 | degree rule: rows dark or of degree `m'`/`m'−1` | `[P]` |
+| 2 | remainder `∥` ends ⟹ rotation, or (`M = 2`) reflection | sufficiency `[P]`; necessity `[T]` at `n = 32`, open in general — (O2Z) here |
+| 3 | census: `C_1`-shaped with one pin; dihedral by transfer matrix at `M = 2` | `[P]` given 2 |
+| 4 | field-freeness — (K) on the line | `[P]` given 2 |
+| 5 | the crossing from the singularity: `a^* = 8193` | `[P]` given 1–4 |
+
+Two open steps instead of the corpus's four; the hard core is one statement about one object.
+
+---
+
 ## Fences
 
 All statements concern carrier lines of the ns1011 form (evaluation word, two-term twist word, carrier of one or three holes)
