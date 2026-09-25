@@ -2859,3 +2859,39 @@ the fixed product `ζ^c`.
 point to the block's horizon images}) × (\text{residual factor})`: the residual factor is `1/(G_0 + ζ^jG_{m'})` (a chord) on the
 periodic strata and `∏ℓ/Σℓ` on the dihedral one. The block always enters as a chord product on the horizon; only the residual
 distinguishes the mechanisms. No open item changes. **The prize is not proved.**
+
+---
+
+## 65. The ternary and the wrap: the ternary vector of a set is its sheet imbalance per diameter, the window of the rich rung wraps the cycle of phases by one and re-reads the top phase, and a signed sum of 2-power roots of unity vanishes only by same-angle partners (2026-09-25; `[P]`/`[T]`, with the accident side marked `[D]`)
+
+*Harness: `experiments/o026dy_ternary_wrap.py` (~20 s). The user's intuition: "the ternary is caused when the window wraps the
+space in a way that introduces a vector with the same angle." Its three parts, made exact.*
+
+**65.1 The ternary is the sheet channel** `[P]`. One diameter `\{\sqrt w, −\sqrt w\}` of a set carries one of three contents.
+§61.2's two quadrature words read them: the fibre sum `c^+(w) ∈ \{0,1,2\}` is the **binary** occupancy, and the twisted fibre
+difference **`c^×(w) = \sqrt w\,(c(\sqrt w) − c(−\sqrt w)) ∈ \{0, ±\sqrt w\}`** is the **ternary** content — `0` when the diameter is
+empty *or full*, `±1` when one end is present, the sign recording the sheet. The even syndromes read the binary word, the odd
+syndromes the ternary word. So the fold *creates* the ternary: §188's trit of a diameter, §248's Littlewood–Offord signs as sheet
+variables, and the block's transparency (full diameters are `0` in the ternary channel) are one statement.
+
+**65.2 The wrap** `[P]`. At rung `a = M+1` the window has `M+1` rows for `M` phases: `\mathrm{rows}(q) = ⌊(a+q)/M⌋` is `2` exactly
+for the top phase. **The window wraps the cycle of deck-group characters once and lands on the same character twice**; the
+second reading is the row `x(Q·ξ) = −γζ^jQ_{m'−1}`, which pairs the two ends of the phase — a periodic boundary condition on
+its coefficients: the palindrome (§52.1), the end-proportionality, the pin (§50.4, §56.3), and §191.2's **hole of charge `−1`**
+(one row past critical sampling, §195.5). At `a = M+k` the wrap reaches phases `M−1, …, M−k`; at `a = 2M` every phase is read
+twice and the line is empty — §56's staircase is the wrap advancing one phase per rung.
+
+**65.3 The same angle** `[P]`. For `n = 2^m` the half-polygon is a `ℚ`-basis of `ℚ(ζ_n)`, so a signed sum `Σ_sv_sζ^s`,
+`v_s ∈ \{0,±1\}`, vanishes **iff `v_s = v_{s+n/2}` for all `s`**: every vector is cancelled by a same-sign partner on the same
+diameter (281-A in the signed setting; exhaustive at `n = 8`, sampled at `16`). This is the mechanism behind the gap `→`
+progression conversion of §59.2, and it is why the block of the dihedral stratum is invisible. The same phrase names two more
+exact facts: the odd-lift resultants **all have the same angle** (the odd axis, §64.3), which is why the residual's base point is
+one-dimensional; and the deep holes `±u` have the same angle mod `π` (one diameter of the `2n`-gon), which is why the hidden
+phase reads `P(u) = −P(−u)`.
+
+**65.4 Where the intuition points beyond what is proved** `[D]`. An accident (K) would be a signed cancellation that holds in
+`𝔽_r` **without** a same-angle partner in `ℂ` — a cancellation that exists only on the long circle `𝔽_r^×`, which wraps the
+polygon `(r−1)/n` times (§195.3: `X^{r−1}−1 = (X^n−1)(1 + X^n + ⋯)` is the comb of that sampling). On the structured lines
+every non-periodic certificate cancels already in `ℤ[ζ]` (§51.3: all minors exactly zero), and the one accident seen is at
+`q = 17`, where the long circle *is* the polygon. Structural ternaries cancel along diameters; whether a counterfeit
+cancellation can occur at the prize prime is (K), unchanged. No open item changes. **The prize is not proved.**
