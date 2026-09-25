@@ -2393,3 +2393,42 @@ well. *So the only reflection the line sees is the one through the evaluation po
   random carriers) and not one certificate with `\deg K > 2M − 2`. The odd lift has no room at `M = 4` on these lines.
 - No H1/H3/H4 violation on any of the `422` lines; every twist class on every `M = 2` line sits on one horizon.
 No open item changes. **The prize is not proved.**
+
+---
+
+## 55. The equations on the matrix and its diagonal: the certificate is a kernel vector of the line's Hankel matrix; on a carrier line that matrix is the folded Hankel matrix placed on the diagonal cells of the checkerboard, one copy per phase; the rungs fill its rows; the set's own Hankel matrix has the locator in its kernel and the folded power sums on its diagonal (2026-09-25; `[P]`/`[T]`)
+
+*Harness: `experiments/o026do_matrix_form.py` (~1 min). Asked for the equations that apply directly on the matrix and its
+diagonal (§11.2: "the diagonal is the fold"). Everything below is an identity, verified on certificates of `(32,16,3)`,
+`(32,16,4)` and `(32,16,5)`.*
+
+**55.1 Kernel form** `[P]`. With `H_u[j,k] = σ^u_{j+k}`, `H_w[j,k] = σ^w_{j+k}` (`a × (t+1)`, `j + k ≤ D − 1`) and `v_T` the
+coefficient vector of the locator, Def. 4.3 reads **`(H_u + γH_w)v_T = 0`**: `γ` is bad iff a polygon locator lies in the kernel
+of the Hankel pencil.
+
+**55.2 The checkerboard is one folded Hankel matrix per phase** `[P]`. On the carrier line `σ_{Mi+l} = c_{M−1−l}s_i` and
+> **`(H_σv_T)_j = (H_sQ_p)_α`, `j = Mα + (M−1−p)`** —
+row `j` of the line's Hankel matrix acting on the locator equals row `α` of the **folded** Hankel matrix `H_s[α,k] = s_{α+k}`
+(the horizon's) acting on phase `p` of `P = c·V_T`. At `M = 2`, in even/odd coordinates,
+`H_σ = \begin{pmatrix} H_s & −ζ^rH_s \\ −ζ^rH_s & H_s^+\end{pmatrix}` (`H_s^+` the shift by one): §1.5's checkerboard with the
+folded Hankel matrix on its diagonal cells; in phase coordinates it is **block-diagonal**, and the blocks are the equations of
+§50.1. *The diagonal of the matrix is the folded line.*
+
+**55.3 The two folded Hankel matrices** `[P]`. On its window `α + k < Dp`, **`H_{s^u} = ξξ^{T}`** (`ξ_i = ζ^{e'i}`): rank one, so
+`H_{s^u}Q = ξ·Q(x)`, the evaluation at the folded point. **`H_{s^w} = e_0e_0^{T} + ζ^{m'}J`**, the corner plus the anti-diagonal
+`α + k = m'`: `(H_{s^w}Q)_0 = Q_0 + ζ^{m'}Q_{m'}` (the ends) and `(H_{s^w}Q)_α = ζ^{m'}Q_{m'−α}` for `α ≥ 1`. So the base point
+`\mathrm{pt}(Q)` is **row `0` of the folded Hankel pencil `ξξ^{T} + γ(e_0e_0^{T} + ζ^{m'}J)`**, and the certificate says every
+phase is in the kernel of the rows that the rung imposes.
+
+**55.4 The rung ladder fills the rows** `[P]`. Rung `a` imposes the rows `(p, α)` with `Mα + M − 1 − p < a`: rung `M+1` is row
+`0` of every phase and row `1` of the top phase; rungs `M+2, …, 2M` add row `1` phase by phase (checked at `a = 4`, `M = 2`:
+row `3` is `(phase 0, α = 1)`, `ζ^{e'}Q_0(x) + γζ^{m'}Q_{0,m'−1} = 0` on every certificate); rung `2M+1` starts row `2`. This is
+NS1003 §120's "rungs are levels of the value tree" as a statement about which entries of the folded Hankel matrix are read.
+
+**55.5 The set's own matrix** `[P]`. `H_T[i,j] = p_{i+j}(T)` satisfies **`H_Tv_T = 0`** (Newton's identities) and its diagonal
+is `p_{2i}(T)`, the power sums of the **folded** set — §11.2's "the diagonal sees the folded set". A certificate is therefore a
+**common kernel vector of `H_T` and `H_u + γH_w`**: the syndrome sequence of `u + γw` obeys the recurrence of `T`, i.e. it is the
+syndrome sequence of an error supported on `T`. In the folded picture, §11.3's Toeplitz window `G_T[i,j] = p_{i−j}(T)` is
+`t·I` on the `M`-window for a union of cliques (all `p_m = 0` for `M ∤ m`, M2) — the plateau — and the certificate equations
+never see it: they see the *line's* Hankel matrix, whose blocks are the two rank-deficient folded matrices of 55.3. No open
+item changes. **The prize is not proved.**
