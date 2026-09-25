@@ -68,7 +68,7 @@ if __name__ == "__main__":
     assert six <= {(), (17,)}, six                                   # six pairs + defect: only the antipodal relabelling s -> 17 s
     assert all(17 in gg for gg in seven) and sum(v for gg, v in seven.items() if len(gg) > 1) == 333, seven   # seven pairs: 333 with a genuine Galois subgroup
     per_axes = Counter(k[2] for k, v in stab.items() if k[0] == 'periodic' for _ in range(v))
-    print(f"(a) stabilisers: periodic rotation order 2 always, dihedral order 1; dihedral axis 17 on {dih_axis}, none on {dih_none}; periodic reflection axes: {dict(per_axes)}  [{time.time()-t0:.0f}s]")
+    print(f"(a) stabilisers: rotation order 2 on the seven-pair sets, 1 otherwise; dihedral order 1; dihedral axis 17 on {dih_axis}, none on {dih_none}; periodic reflection axes: {dict(per_axes)}  [{time.time()-t0:.0f}s]")
     # (b) productive axes
     prod = {}
     for c in range(1, n, 2):
