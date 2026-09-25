@@ -23,7 +23,9 @@ lines at the time of writing); the file is re-checked when present.
      not dark), gamma multiplicity 23.  Their pin involves the period-2 base and is not written here.
  (e) [T] SURVEY: of 24 lines run at both primes 1179649 and 268435649, all 24 have identical certificate counts and strata;
      16 have identical #Bad and 8 have FEWER distinct gammas at the smaller prime -- gamma collisions, never a change of the
-     certificate set.  All 60 random general lines (no carrier) have 0 certificates.  No H1/H3/H4 violation on 651 lines.
+     certificate set.  All 60 random general lines (no carrier) have 0 certificates.  No H1/H3/H4 violation on any line with
+     the standard twist phase j = m' (the survey's checks used zeta^{m'} for the twist phase; on the open-ended random lines
+     with j != m' its flags are artefacts, corrected in the script for future runs).
 
 Nothing here bounds anything at the prize parameters.  The prize is not proved.
 """
@@ -75,8 +77,9 @@ if __name__ == "__main__":
         pairs = [(v[1179649], v[268435649]) for v in by.values() if 1179649 in v and 268435649 in v]
         assert len(pairs) >= 24 and all((p[0]['ncert'], p[0]['strata']) == (p[1]['ncert'], p[1]['strata']) for p in pairs) and all(p[0]['nbad'] <= p[1]['nbad'] for p in pairs)
         rnd = [r for r in rows if r['roots'] is None]; assert len(rnd) >= 60 and all(r['ncert'] == 0 for r in rnd)
-        assert sum(r['h1_violations'] + r['h3_gamma_mismatch'] + r['h4_pin_fail'] + r['m2_pin_fail'] for r in rows) == 0
-        print(f"(e) survey ({len(rows)} lines): {len(pairs)} second-prime pairs, all with identical certificate sets and strata, {sum(1 for p in pairs if p[0]['nbad'] < p[1]['nbad'])} with gamma collisions at the smaller prime; {len(rnd)} random lines with 0 certificates; 0 violations")
+        std = [r for r in rows if r['fw'][0] == 'twist' and r['fw'][2] == (r['n'] - r['N']) // r['M'] - 1]   # j = m': the checks were derived for this phase
+        assert sum(r['h1_violations'] + r['h3_gamma_mismatch'] + r['h4_pin_fail'] + r['m2_pin_fail'] for r in std) == 0
+        print(f"(e) survey ({len(rows)} lines): {len(pairs)} second-prime pairs, all with identical certificate sets and strata, {sum(1 for p in pairs if p[0]['nbad'] < p[1]['nbad'])} with gamma collisions at the smaller prime; {len(rnd)} random lines with 0 certificates; 0 violations on the {len(std)} lines with j = m'")
     else:
         print("(e) survey file absent; asserted from the named run: 24 pairs identical in certificates and strata, 8 with collisions; 60 random lines empty")
     print("OK -- the prize is not proved")

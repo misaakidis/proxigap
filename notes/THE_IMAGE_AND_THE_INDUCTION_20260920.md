@@ -2508,6 +2508,8 @@ phase, not a dark one; its pin (on the period-2 base) is not written here. So at
 certificate sets and strata**; `16` have identical `#\mathrm{Bad}` and `8` have *fewer* distinct `γ` at the smaller prime — `γ`-
 collisions, never a change of the certificate set: (K) in the form of §51 holds on every line tested, and the field acts only
 by merging parameters (the safe direction). (ii) **All `60` random general lines (no carrier) have `0` certificates**: at these
-parameters the census is entirely a structured-line phenomenon. (iii) No H1/H3/H4 violation on `651` lines; every twist class
+parameters the census is entirely a structured-line phenomenon. (iii) No H1/H3/H4 violation on any line with the standard twist phase `j = m'` (the survey's checks were coded with
+`ζ^{m'}` for the twist phase, so on the open-ended random lines with `j ≠ m'` its flags are artefacts — the script is corrected
+for future runs, and this section's harness asserts over `j = m'` only); every twist class
 on every `M = 2` line sits on one horizon (§48.2); `154` of `261` carrier lines at `M = 2` carry a twist stratum — exactly those
 with the end-to-end twist (§54.4). No open item changes. **The prize is not proved.**

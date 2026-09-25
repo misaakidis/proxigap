@@ -19,7 +19,9 @@ Hypotheses recorded per line (each a field; a later harness decides):
  H1 polyphase criterion (section 50.1): every phase has pt(Q_p) = [-gamma:1] or is hidden; top row.   -> 'h1_violations'
  H2 (Dark): off the clique family every certificate has a dark phase (section 49.4).                    -> 'h2_no_dark_offclique'
  H3 product law: deg K < M  =>  gamma = -G(x)/(G_0 + zeta^{m'}G_{m'})  (section 50.2).                 -> 'h3_gamma_mismatch'
- H4 pin law: K_{M-1} != 0  =>  top-row condition on G; at M = 2, G_0 = zeta^{m'-e'} (section 50.4).     -> 'h4_pin_fail', 'h4_pin_ok'
+ H4 pin law: K_{M-1} != 0  =>  top-row condition on G; at M = 2, G_0 = zeta^{j-e'} (sections 50.4, 57.1). -> 'h4_pin_fail', 'h4_pin_ok'
+    NOTE: records written before 2026-09-25 22:00 with twist phase j != m' used zeta^{m'} in place of zeta^{j} for the
+    pin and H3/H4 checks; their 'violations' are artefacts of that (the harness o026dq restricts to j = m').
  H5 the dihedral (non-periodic, deg K > M) stratum exists only at M = 2 (section 50.5).                 -> 'strata' with deg K
  H6 anatomy of non-periodic certificates: mirror about some centre / antipodal block + mirror residual / neither.
  H7 horizon law: each twist gamma-class (no clique or antipodal certificate) sits on one horizon (48.2). -> 'twist_horizons'
@@ -90,7 +92,8 @@ def analyse(n, N, a, M, roots, fu, fw, q):
     C = [(frozenset(i for i in range(n) if m >> i & 1), gm) for m, gm in certs[0]]
     R = set(roots or []); carrier = roots is not None
     x = pow(g, (M // 2) * fu[1], q) if (carrier and fu[0] == 'ev') else None
-    zm = pow(g, fw[2], q) if (carrier and fw[0] == 'twist' and fw[1] == mp) else None   # twist at the standard index only
+    zm = pow(g, fw[2], q) if (carrier and fw[0] == 'twist' and fw[1] == mp) else None   # twist at the standard index; zm = zeta^j, the actual twist phase
+    jtw = fw[2] if (carrier and fw[0] == 'twist') else None
     per = lambda S, m: all(((y + n // m) % n) in S for y in S)
     refl = lambda S, cc: all((cc - y) % n in S for y in S)
     byg = defaultdict(list)
@@ -130,8 +133,8 @@ def analyse(n, N, a, M, roots, fu, fw, q):
                 if len(K) > M - 1 and K[M - 1]:
                     ok = (x * den) % q == (zm * (G[mp - 1] if len(G) > mp - 1 else 0)) % q
                     h4_ok += ok; h4_fail += (not ok)
-            if degK == M and M == 2 and K[1]:
-                ok = G[0] == pow(g, mp - (M // 2) * fu[1], q); pin_ok += ok; pin_fail += (not ok)
+            if degK == M and M == 2 and K[1]:   # the pin G_0 = zeta^{j - e'} (section 57.1; j = m' on the standard line)
+                ok = G[0] == pow(g, (jtw - (M // 2) * fu[1]) % n, q); pin_ok += ok; pin_fail += (not ok)
         if gm not in cl and not any(dark): h2 += 1
         if degK > M:   # non-periodic: anatomy (H6)
             cents = [cc for cc in range(n) if refl(S, cc)]
