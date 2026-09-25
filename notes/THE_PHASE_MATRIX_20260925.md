@@ -303,6 +303,96 @@ with `p' ≥ 3` (true on every certificate at `n = 16, 32`). At `n = 16` the ext
 
 ---
 
+## 14. THE CHAIN (joint draft, lanes proxigap-05 / proxigap-19, 2026-09-25)
+
+*Drafted by lane 19 after the exchange recorded in §11–§13; lane 05 corrects in place. Status tags per step. Harnesses cited:
+`o026dv` (base case), `o026ec` (sufficiency, census), `o026ed_m2_closed_form` (M = 2 reduction), `o026eb` (superpositions),
+`o026ed_symmetry_kills_rows` (row count). A later statement in this section wins over the chains of §9 and §11.*
+
+**The object, stated once** `[P]`. A line is a pair of linear functionals `φ, ψ` on locators of degree `< D` (pairing a locator with
+the syndrome sequence of a word is the key equation; codewords pair to zero, so words matter modulo the code). Let
+`W = \ker φ ∩ \ker ψ`, codimension `2`. The hole-completed set `S` is a certificate iff its `a`-fold shift span `z^{<a}P_S` lies in one
+hyperplane containing `W`, i.e. projects to a *line* in the plane `F^D/W`; `γ` is the slope; `\#\mathrm{Bad}` is the number of slopes
+realised. For a *folded* line the functionals factor through the phases and the `a` rows are `M+1` points in `F²` (the matrix
+`[ρ, ρ'; ε, ε']` of §12) which must be collinear. The codimension of a stratum is the rank of that projection minus one (§71.4).
+
+**Step 0 — reduction to carrier lines** `[open]`, load-bearing. Everything below is for lines of the ns1011 form (one evaluation
+atom at a half-point of the horizon, the two-term ends word, a carrier). The corpus's (R)/(★) asserts the extremal lines are of
+this form. §68 makes this step load-bearing rather than cosmetic: on a superposition of atoms the pinned stratum is governed by a
+generic equation in `ℤ[ζ]` with `F_q`-accidents at rate `1/q`, and the census differs between primes (`5024` vs `5005`). Without
+step 0 the field enters everywhere; with it, exactly once (step 6).
+
+**Step 1 — the level** `[P]`. The fold `z ↦ z^M` identifies the hole period `M = M_h(a)`, the horizon `μ_{n/M}`, the phases (rows of
+the phase matrix), the deep-hole fibre `Λ = \{u^M = x\}` and its stabiliser `Γ_M(x)` (deck group `⊔` the `M` lifts of the horizon
+reflection), and the two horizon functionals (evaluation at `x`, the ends). Rungs `M+1, …, 2M` read the phases once more each (the
+wrap, §65.2). The fold is used here to *identify the level and the base case*; it is not the inductive step (see the retraction below).
+
+**Step 2 — base case at the singularity** `[P]`, §62, `o026dv`. At `M = n/4` every certificate is one full coset plus a free defect,
+`γ = −(x−ω)/(ζ^j−ω)`, and the bad parameters are the horizon points meeting the holes: one bad `γ` per horizon point.
+
+**Step 3 — sufficiency** `[P]`, §69 (i), `o026ec`. `S ∈ \mathrm{Rot}_{M'}` (`2 ≤ M' \mid M`; `S = π^{−1}(B) ⊔ K`, `|K| = M'−2` free, or
+`|K| = 2M'−2` with the pin `(P_B)_0 = ζ^{j−e'}`) is a certificate with `γ = −G(x)/(G_0 + ζ^jG_{m'})`, independent of `K`, iff
+`G_0 + ζ^jG_{m'} ≠ 0`. Selection rules: the free denominator can vanish only if `j ≡ 0 \pmod{M'}`; the pinned stratum exists only if
+`j ≡ e' ≡ M'/2 \pmod{M'}`; never both obstructed. `S ∈ \mathrm{Ref}_2` (`M = 2` only: antipodal block `⊔` odd mirror residual about
+`−x`, pin `ω(S) = m'+n/2`) is a certificate with the sine-ratio `γ` (§58.4). Reflection needs the evaluation divisor to be a single
+orbit `\{u, −u\}` of the inversion, which is one atom at `M = 2` (§71.3); rotation needs only that the words be folded (§71.4).
+
+**Step 4 — necessity, (O2Z) on the line** `[C]`, §69 (ii). Every certificate at rung `M+1` lies in some `\mathrm{Rot}_{M'}` or, at
+`M = 2`, in `\mathrm{Ref}_2`. What is proved: the `M` minors of the rank-one condition are elements of `ℤ[ζ]`, and each vanishes iff its
+signed multiset of products is antipodally balanced (the half-polygon is a `ℤ`-basis, §65). **The open content is the lift from a
+balance of *products* to a symmetry of the *set*.** It splits by degree in the points: a row *linear* in the indicator of `S` (the
+ends row `xP_1 = ζ^jP_{2m'−1}` at `M = 2`) lifts at once — §70.2: `S = A ⊔ R'` with `A` antipodal and `R'` `φ_c`-symmetric,
+`c = xω(S)ζ^{−j}`; a row *multilinear* in the points (the remainder row, chord products from the deep holes) does not — `281`-A on
+its expansion balances `k`-tuples and says nothing about `S`. At `M = 2` the multilinear row, after the linear split and the
+cancellation of the block, is the tanh-additivity `\tanh(Σ\operatorname{artanh}s_i) = Σs_i` of the residual's real orbit invariants
+(§70.3); `p' = 2` is impossible, the pole `c = −x` is `\mathrm{Ref}_2`, and **the one open statement at `M = 2` is §70.6**: no off-pole
+solution with `p' ≥ 3`. Exact censuses at `n = 16, 32` on seven lines and two rungs find nothing outside the strata (§69.6).
+
+**Step 5 — the inductive step: along the rung, not the fold** `[P]` the identity, `[C]` its use; to be banked as §72 (`o026ee`, lane 05).
+With `H = H_u + γH_w` and `V_{T ⊔ \{s\}} = (z−s)V_T`,
+> `(Hv_{T⊔\{s\}})_k = (Hv_T)_{k+1} − s\,(Hv_T)_k`,
+so *(up)* a rung-`a` certificate `T` for `γ` makes `T ⊔ \{s\}` a rung-`(a−1)` certificate for the same `γ`, for every `s ∉ T`; and *(down)*
+if `T ⊔ \{s\}` and `T ⊔ \{s'\}`, `s ≠ s'`, are rung-`(a−1)` certificates for `γ`, then `T` is a rung-`a` certificate for `γ`. Hence
+**rung-`a` certificates for `γ` are the intersections of pairs of rung-`(a−1)` certificates for `γ` one move apart**, same line, same
+`γ`, exact in both directions, no coupling between lines. Base: rung `1`, where every `t`-set is a certificate for its own
+`γ_1(T) = −φ_u(V_T)/φ_w(V_T)`; rung `2` is the level sets of `γ_1` closed under one move (§53's horizon fibre); rung `a` is the closure
+iterated, through every hole period. In the incidence form: adding a point is the shift by `z` composed with the change of
+locator, and collinearity of `M+1` points at rung `M+1` is collinearity of `M` points at rung `M` for two locators one move apart. The
+open content of step 4 then reads: *which pairs of rung-`M` certificates for one `γ` differ in one point*, rung `M` being the top of
+the lower period and already pure rotation with defect `≡ −3 \pmod{M'}` (§69.6). Carry the "not both sides zero" clause through the
+moves, and allow moves onto an existing point (hole-completed multisets).
+
+**Retracted candidate — the lift lemma along the fold** `[X]`. Lane 19 proposed: "if the fibre data of `S` (fibre sums, twisted
+differences) carries a symmetry of `Γ`, then `S` does, up to the sign choice on each diameter", to be applied octave by octave.
+**False as a lemma** (lane 05): `S^2` can be fully symmetric on the horizon while the sheets are chosen arbitrarily — the sign per
+diameter is a free function on the horizon, `2^{n/2}` choices, and the symmetry of `S^2` says nothing about it. What constrains the
+sheets is the certificate equation on `S` itself, which is not a statement about `S^2`. Two further reasons the fold is not the
+step: the folded certificate is for the *pair* of horizon words with one `γ`, a superposed line, so the hypothesis needed at the
+horizon is (ii) for superposed lines, a worse problem (§68); and carrier lines do not form a tower (§62.4). Written here so it is
+not proposed again.
+
+**Step 6 — the field** `[P]` for single-atom lines given step 4; `[T]` the failure beyond. On a single-atom line every certificate
+compares single roots of unity (the pins are equalities in `μ_n`; the reflection minors vanish identically), so the certificate
+pairs `(S, γ)` are the same over every `F ⊇ μ_n` (§69 (iii); identical inventories at two primes). **This holds for single-atom lines
+only**: on a superposition the pin compares sums of chord products, `ℤ[ζ] → F_q` has a kernel, and accidents occur at the generic
+rate `1/q` per surplus dimension (§68.3–4). The sentence "the field enters exactly once" is therefore conditional on step 0.
+
+**Step 7 — the census and the crossing** `[P]` given steps 3–4. Free stratum `C_1 = \binom{n'−1}{k'−2}` sets at every level, `γ`-census
+`C_1/`collapse; the pinned count with one pin; the dihedral count at `M = 2` (transfer matrix, §59.5); the exponent of `C_1` doubles
+per unfold from the singularity (§62). None of this is a bound at the prize parameters without steps 0 and 4.
+
+**Reader's summary.** A certificate is a locator whose shifts fall into one hyperplane of the pencil that is the line. Folding turns
+this into `M+1` points in a plane that must be collinear; they are collinear for free when the set carries a symmetry of the
+deep-hole fibre (rotation: rank one; reflection: a point at the origin), and the slope is the pin. Conversely, collinearity is the
+vanishing of sums of roots of unity, which in a `2`-power cyclotomic field happens only by antipodal cancellation; that splits the
+set along every row that is linear in the points, and leaves one multilinear identity per level, the tanh identity at `M = 2`. The
+induction that connects levels runs along the rung, one point at a time, with the same line and the same `γ`; the fold only names
+the level and supplies the base case at the singularity. The field enters once, and only for single-atom lines. **Open: step 0,
+the multilinear residue of step 4 (at `M = 2`: §70.6), and the use of step 5 to carry step 4 across levels. The prize is not
+proved.**
+
+---
+
 ## Fences
 
 All statements concern carrier lines of the ns1011 form (evaluation word, two-term twist word, carrier of one or three holes)
