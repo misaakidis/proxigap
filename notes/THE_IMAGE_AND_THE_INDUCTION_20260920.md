@@ -3260,3 +3260,73 @@ at `M = 2` (72.3's `543512`). `[X]` The first wording of this paragraph cited §
 level-`M` line read at rung `M` is not a carrier line of level `M/2`) — corrected in place. At `M = 2` the answer is §70: the pairs are the moves inside a defect, the
 pinned pair, and the odd mirror residual. Nothing is classified by 72.2 alone; it converts each rung's classification into a move
 statement on the previous rung, with `γ` fixed. No open item changes. **The prize is not proved.**
+
+## 73. The rung-`M` census of the level-`M` line: every phase read once, no extra row, every certificate in the free stratum with one closed form at `M = 4` (`j = 3`) and `M = 8`; the transfer to rung `M+1` by the rung induction; the four base types of the `j = 6` line already present at rung `4`; and the field entering at rung `M` exactly when there is one minor (2026-09-25; `[T]` census lane 19, `[P]` closed form and transfer lane 05, `[T]` field)
+
+*Harness: `experiments/o026ef_rung_M_census.py` (~4 min). Joint with the parallel lane (proxigap-05), which classified the censuses, found the
+closed form and the transfer argument, and corrected §14 step 5: the input the rung induction needs is the level-`M` line read at rung `M`,
+not the rung-`(M+2)` census of the level-`M/2` line (§69.6). Lines: level `4` = `(32,16,5)`, holes `\{0,1,2\}`, `x = ζ^2`, twist `j = 3` or
+`6`; level `8` = `(32,16,9)`, holes `0..6`, `x = ζ^4`; level `2` = `(32,16,3)`, hole `0`, `x = ζ`, `j = 7`.*
+
+**73.1 The object** `[P]`. At rung `a = M` on the level-`M` line, `rows(q) = ⌊(M+q)/M⌋ = 1` for every phase: the certificate is the pure
+rank-one condition on the `2 × M` matrix of phase points `(Q_q(x),\ Q_{q,0} + ζ^jQ_{q,m'})_q` — `M − 1` minors, no wrap row — on sets one
+point larger than at rung `M+1` (`|S| = D − 1`). Rung `M+1` is this plus the wrap row (§65.2; at `M = 2` the 281-A row of §70.2).
+
+**73.2 The census** `[T]`, lane 19.
+
+| line | rung | `#certificates` | `#Bad` | free-stratum closed form |
+|---|---|---|---|---|
+| level 4, `j = 3` | 5 | 613 | 46 | 613 / 46 |
+| level 4, `j = 3` | 4 | 5 876 | 56 | 5 876 / 56 |
+| level 4, `j = 3` | 3 | 39 529 | 1 034 | 38 465 (a phase unread; census exceeds it) |
+| level 8 | 9 | 79 | 4 | 79 / 4 |
+| level 8 | 8 | 1 000 | 4 | 1 000 / 4 |
+| level 8 | 7 | 8 100 | 4 | 8 100 / 4 (rung `M−1` still pure free at the singularity) |
+| level 4, `j = 6` | 5 | 82 871 | 32 | (four types, below) |
+| level 4, `j = 6` | 4 | 309 181 | 32 | (four types, below) |
+
+**73.3 The closed form** `[P]`, lane 05. On the level-`M` line with carrier `R` (`|R| = M−1`) at rung `a`, `t = N − a`, with `B` over the
+`m'`-subsets of the horizon and `h_B = |\mathrm{cosets}(B) ∩ R|`:
+> `\#\mathrm{Cert}(a) = Σ_B \binom{n − Mm' + h_B}{t − Mm' + h_B}`, `\#\mathrm{Bad}(a) = \#\{B : t − Mm' + h_B ≥ 0\}`
+(the defect draws `t − (Mm' − h_B)` points from the `n − Mm'` points outside the cosets and the `h_B` holes that may be doubled). It
+reproduces every entry of 73.2 for `j = 3` at rungs `4, 5` and for level `8` at rungs `7, 8, 9`. The `46` versus `56` at level `4` is not
+new `γ` appearing at rung `4`: it is the ten bases whose cosets miss every hole dropping out at rung `5` for lack of points. At the
+singularity the bad set is `4` at all three rungs, one per horizon point (§62).
+
+**73.4 Classification** `[T]`. `j = 3`, rung `4`: all `5 876` certificates have exactly `m' = 3` full `μ_4`-cosets and
+`γ = −G(x)/(G_0 + ζ^jG_{m'})`, and the `56` bases give `56` distinct `γ`. Level `8`, rungs `7` and `8`: every certificate has one full
+`μ_8`-coset, four bases, four `γ`. `j = 6`, rungs `4` and `5`: exhaustively four types and nothing else —
+
+| type | rung 4 | rung 5 (§69.6) |
+|---|---|---|
+| free: `m'` cosets, `γ = −G(x)/(G_0 + ζ^jG_{m'})` | 5 876 | 613 |
+| pinned: `m'−1` cosets with `G_0 = ζ^{j−e'}`, `γ = −G(x)/G_0` | 301 008 | 82 061 |
+| sub-period `\mathrm{Rot}_2`, no full `μ_4`-coset (six or seven antipodal pairs) | 2 040 | 188 |
+| sub-period `\mathrm{Rot}_2`, one full coset (five pairs) | 257 | 9 |
+
+and **the bad set is the same `32` values of `γ` at rungs `4` and `5`**. On the `j = 6` line `γ` is not injective across types (the free
+type alone has `20` distinct `γ` for `56` bases), so the transfer below is a `[T]` fact there, not yet a proof.
+
+**73.5 The transfer** `[P]`, lane 05. By §72, rung-`(M+1)` certificates for `γ` are the intersections of pairs of rung-`M` certificates
+for `γ` one move apart. *If every rung-`M` certificate for `γ` contains the cosets of one base `B(γ)`*, then a rung-`(M+1)` certificate
+`T = (T ⊔ \{s\}) ∩ (T ⊔ \{s'\})`, `s ≠ s'`, contains `\mathrm{cosets}(B(γ)) ∖ R` too, so `S_T` is `B(γ)`'s cosets plus a defect of the
+right size: the free stratum. Hence **clause (ii) at rung `M+1` on the `j = 3` level-`4` line and on the level-`8` line is `[P]` given
+the two `[T]` facts of 73.4 (rung `M` is free stratum; `γ(B)` injective) and nothing about rung `M+1`.** Checked directly in the
+up-direction: every one-point extension of every rung-`(M+1)` certificate on those two lines (`613 × 20` and `79 × 24`) is a rung-`M`
+certificate with the same `γ` and the same base, `0` failures. The classification has moved one rung down, to the object of 73.1,
+which is the one §14 states once.
+
+**73.6 Where the field enters** `[T]`. Rung `M` has `M − 1` minors. At `M = 2` there is one, codimension `1`, and the rung-`2` census of
+the level-`2` line has `543 512` certificates at `q = 1179649` against `543 592` at `q' = 786433` — `80` certificates and `20` values of `γ` apart (`24 956` against `24 976` bad), the accidental
+solutions of one equation over `∼2·10^8` sets; the free stratum there is `101 530` by 73.3, and the rest is the reflection stratum
+and the accidents. At `M = 4` there are three minors and rung `4` is `5 876 / 56` at both primes. This is §71.4's row count seen at
+rung `M`: the rung-`M` reading is clean exactly when `M ≥ 4`, and at `M = 2` it is where reflection *and* the field live.
+
+**73.7 Status** `[D]`. The one necessity statement the chain needs at `M ≥ 4` is now: *at rung `M` on the level-`M` line, all phases read
+once, every certificate is a free-stratum set* — `[T]` at `M = 4` (`j = 3`) and `M = 8`, false at `M = 2`, and at `j = 6` the statement
+must include the pinned and sub-period types, with the transfer then a `[T]` fact because `γ` collides across types. It does not go
+further down for free in general: at level `4` rung `M − 1` leaves a phase unread and exceeds the free stratum (`39 529` against
+`38 465`), though at the singularity rung `7` is still exactly the free stratum (`8 100`). What is open: the
+rung-`M` statement itself as a theorem (`M − 1` simultaneous minors in `ℤ[ζ]`, the products-to-set gap of §69.5 with `M − 1` equations
+instead of one), and the `γ`-collision case analysis on lines with several types. Nothing here bounds anything at the prize
+parameters. **The prize is not proved.**

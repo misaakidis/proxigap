@@ -371,6 +371,15 @@ the level-`M'` line, *not* rung `M` of the level-`M` line — the rung induction
 rung `M` is not a carrier line of level `M/2`. Carry the "not both sides zero" clause through the moves (the harness found no
 exception), and allow moves onto an existing point (hole-completed multisets).
 
+**Addendum to step 5 (§73, `o026ef`)** `[T]`/`[P]`. The rung-`M` census of the level-`M` line is computed: at `M = 4` (`j = 3`) and
+`M = 8` every rung-`M` certificate is a free-stratum set with `γ(B)` injective, the counts obey the closed form
+`Σ_B \binom{n − Mm' + h_B}{t − Mm' + h_B}`, and the transfer then makes (ii) at rung `M+1` on those lines `[P]` given two `[T]` facts
+about rung `M`. On the `j = 6` line rung `4` already carries the four base types of rung `5` (free, pinned, two sub-period) with the same
+`32` bad `γ`, and `γ` collides across types, so the transfer is `[T]` there. The field enters at rung `M` exactly when `M − 1 = 1`: rung `2`
+of the level-`2` line differs between two primes by `80` certificates, rung `4` of the level-`4` line does not. The necessity statement the
+chain needs at `M ≥ 4` is now *rung `M`, all phases read once, every certificate in the free stratum (plus pinned and sub-period types
+when the selection rules allow them)*: `[T]` at `M = 4, 8`, false at `M = 2`.
+
 **Retracted candidate — the lift lemma along the fold** `[X]`. Lane 19 proposed: "if the fibre data of `S` (fibre sums, twisted
 differences) carries a symmetry of `Γ`, then `S` does, up to the sign choice on each diameter", to be applied octave by octave.
 **False as a lemma** (lane 05): `S^2` can be fully symmetric on the horizon while the sheets are chosen arbitrarily — the sign per
