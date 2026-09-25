@@ -1,0 +1,206 @@
+# THE PHASE MATRIX — one state object, two mechanisms, and the induction from the horizon
+
+*2026-09-25. The core note for the mechanisms found in `notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md` §48–§63 (cited as
+§N). Symbolic throughout; every `[P]` names its derivation, every `[T]` its harness in `experiments/o026d?_*.py`, every
+number its conductor. Angles `θ_s = 2πs/n`. Tags as in `AGENTS.md`. **The prize is not proved; this note is a description of
+mechanisms on one family of lines at toy conductors, and says so at each step.***
+
+---
+
+## 0. Objects
+
+**The polygon and the fold.** `μ_n`, `n = 2^m`. The fold `z ↦ z^M` (`M = 2^k`) is an `M`-fold cover of the **horizon** `μ_{n/M}`
+with **deck group** `μ_M`; in angles `θ ↦ Mθ`. Rungs live in hole periods: rung `a ∈ (M, 2M]` uses `M = M_h(a)`; `a = M+1`
+is the rich rung; the tower runs `M = 2, 4, …, n/4`, and at `M = n/4` the horizon is the square `μ_4` — the **singularity**
+(§209's "everything one point").
+
+**The line.** The structured carrier line of ns1011 T2: carrier `c(x) = ∏_{r∈R}(x − ζ^r)` padded to length `M`; folded syndromes
+`s^u_i = x^i` with **`x = ζ^{e'}`, `e' = (M/2)e`**, the *folded point* — a half-point of the horizon at every level (§61.1); and
+`s^w = e_0 + ζ^je_{m'}`, `m' = D/M − 1`, `D = n − N`: the two-term functional whose *twist phase* `j` is a modulus of the line.
+Syndromes `σ_{Mi+l} = c_{M−1−l}s_i`. Def. 4.3: `γ` is bad at rung `a` iff some `t`-set `T` (`t = N − a`) has
+`(φ_u + γφ_w)(X^kV_T) = 0` for `k < a`, not both zero.
+
+**The set.** `S = T ∪ R` (a multiset when a hole lies in `T`); **`P = c·V_T`**, the *hole-completed locator*, `\deg P = D − 2` for
+a full carrier.
+
+---
+
+## 1. The state: the phase matrix
+
+> **Definition.** `Φ_M(S)` is the `M × (m'+1)` matrix `Φ[q, i] = P_{q+Mi}`; row `q` is the **phase** `Q_q(y) = Σ_iP_{q+Mi}y^i`,
+> `y = z^M`.
+
+- *Isotypic reading* `[P]` (§53.2): `z^qQ_q(z^M) = \tfrac1M Σ_{ω^M=1}ω^{−q}P(ωz)` — row `q` is the `ω ↦ ω^q` component of the
+  locator under the deck group. *Trigonometric reading*: the records `e_k(S) = ±P_{\deg−k}` are the Fourier coefficients of the
+  **chord-product wave** `P_S(φ) = ∏_s2\sin\tfrac{φ−θ_s}{2}` (§1.3), so row `q` is one residue class of harmonics of that wave.
+- *Reshape law* `[P]` (§50.1, §61.2): `Φ_{M/2}` is `Φ_M` with rows `q` and `q + M/2` interleaved into one row of double length,
+  `Q'_q(y') = Q_q(y'^2) + y'Q_{q+M/2}(y'^2)`; the fold halves the rows and doubles their length, the unfold does the reverse. The
+  folded point is replaced by its square root. This is §1.5's checkerboard.
+- *Read pattern.* Rung `a` reads **`\mathrm{rows}(q) = ⌊(a+q)/M⌋`** rows of the folded pencil for phase `q` (§55.4); the state's
+  label is the string of per-row statuses (degree, `D` dark, `H` hidden) used in §56–§57.
+
+**The two fixed vectors.** The **plane wave** `ξ = (x^i)_{i≤m'}` and the **two spikes** `η = e_0 + ζ^je_{m'}` (with the shifted
+pair `xξ`, `ζ^je_{m'−1}` for a second row). The **base point** of a row is `\mathrm{pt}(Q) = [Q·ξ : Q·η] ∈ ℙ^1`.
+
+---
+
+## 2. The certificate equation
+
+> **`Φ·ξ = −γ\,Φ·η`** row by row, plus `x(Q_{M−1}·ξ) = −γζ^j(Q_{M−1}·e_{m'−1})` for the top phase (rung `M+1`); more rows
+> for higher rungs of the period. Equivalently every read row has base point `[−γ : 1]` or is **hidden** (both coordinates
+> zero). `[P]` §50.1, §55; verified on every certificate of `(32,16,3)`, `(32,16,4)`, `(32,16,5)` (`o026do`, `o026dp`).
+
+- *Matrix form* `[P]` (§55): Def. 4.3 is `(H_u + γH_w)v_T = 0` with `H` the `a × (t+1)` Hankel matrices of the syndromes; on the
+  carrier line `(H_σv_T)_k = (H_sQ_q)_α`, `k = Mα + (M−1−q)` — the line's Hankel matrix is **one folded Hankel matrix per
+  phase**, block-diagonal in phase coordinates; the folded Hankel of the evaluation word is `ξξ^T` (rank one) and that of the
+  two-term word `e_0e_0^T + ζ^jJ` (corner plus anti-diagonal) on their window. The set's own Hankel `H_T = (p_{i+j}(T))`
+  satisfies `H_Tv_T = 0` (Newton) with the folded power sums on its diagonal (§11.2).
+- *Origin of the block structure* `[P]` (§61.2): `RS[μ_n, N] = π^*RS[μ_{n/2}, N/2] ⊕ z·π^*RS[μ_{n/2}, N/2]`, and the syndromes of
+  any word interleave those of its fibre-sum and twisted fibre-difference: `s_{2i}(c) = s_i(c^+)`, `s_{2i+1}(c) = s_i(c^×)`. A line
+  folds to two horizon lines with one `γ`; FRI's fold is a random line through the two quadratures (§20).
+
+---
+
+## 3. The base case: the singularity `[P]`/`[T]` (§62)
+
+At `M = n/4`, `m' = 1`: rows are linear or constant. A live constant top row forces `γ = −1` and `x = ζ^j`, i.e. `u = w`; so on a
+genuine line **the top row is dark** and every live row `(a_q, b_q)` has `a_q/b_q = ρ`:
+> **`P = (z^M + ρ)B(z)`, `\deg B = M−2`: one full coset (`−ρ = ω`, a horizon point) plus `M−2` free points, and
+> `γ_ω = −(x−ω)/(ζ^j−ω)`** — one bad parameter per horizon point whose coset meets the holes.
+`(32,16,9)`: `#\mathrm{Bad} = 4 = |μ_4|`, `79` certificates, closed-form count `58` for the holes outside `T`; `(16,8,5)`: `3`, `3`
+(`o026dv`).
+
+---
+
+## 4. The degree rule: nothing else, row by row `[P]`/`[T]` (§56)
+
+On the horizon the line is the sequence **`h(γ)_i = x^i + γ([i=0] + ζ^j[i=m'])`** — a plane wave with two end spikes — and a
+certificate says each row annihilates `h(γ)` on the rows it is read. Two facts:
+- *Critical reading*: `\deg Q_q ≤ m' + 1 − \mathrm{rows}(q)` — each row is read exactly as its degree deficit allows.
+- *No short annihilators*: a `Q` of degree `≤ m'−2` cannot annihilate `h(γ)` (`γ ≠ 0`): the middle rows force `Q(x) = 0`, then
+  `Q_0 = 0` and `Q_d = 0`.
+> **Every row of a certificate is dark, or of degree `m'` (one condition: the base point), or of degree `m'−1` (two: base point
+> and end-proportionality `Q_{m'−1} = xζ^{−j}Q_0`).** A live row needs `\mathrm{rows} ≤ 2`, i.e. `a + q < 3M`.
+Verified on all certificates at rungs `3–9` of `n = 32`; the census across one period is a staircase of dark rows
+(`613 → 38 → 1 → 0` at `M = 4`; `55310 → 4284` at `M = 2`) (`o026dp`).
+
+---
+
+## 5. Mechanism I — rotation (the deck group) `[P]`/`[T]`
+
+**Signature: rank one.** If `P = G(z^M)K(z)` (`G` the locator of the clique base on the horizon, `K` the defect), then
+`Q_q = G·K̃_q` with `K̃_q` the `q`-th phase of `K` (§50.2). For `\deg K < M` all rows are multiples of `G`: `Φ` has rank one,
+`Φξ ∥ Φη` for free, and
+> **`γ = −G(x)/(G_0 + ζ^jG_{m'})`, independent of the defect** — the defect is census-free, and the certificate`→γ` collapse is
+> the number of defects per base.
+- *Degrees*: `\deg K ≡ M − 2 \pmod M` (§51.1). **Free stratum** `\deg K = M−2`: no condition. **Pinned stratum** `\deg K = 2M−2`
+  (`\deg G = m'−1`): one condition, the top row, **`G_0 = ζ^{j−e'}`**. Beyond `2M−2` the defect carries the rows the rotation
+  does not.
+- *Trigonometry* (§58): `γ` of the pinned stratum is the **chord-product wave of the base at the folded angle**,
+  `|γ| = ∏_i2|\sin\tfrac{ϑ−θ_i}{2}|` (the free stratum divides by one more chord); the pin is the **angular centroid**
+  `Σθ_i ≡ 2π(j−e')/n + π\deg G`.
+- *Selection rule* (§57.1): `G_0` is a horizon point up to sign, so the pinned stratum exists **iff `j ≡ e' \pmod M`**: the
+  rung-3 line (`j = m' = 7, e' = 1`) satisfies it mod `2`; the corpus's rung-5 line (`j = 3, e' = 14`) violates it mod `4`. On
+  `(32,16,5)` with `j ≡ e'`: `27225`/`82061` pinned certificates against `613` without — while `#\mathrm{Bad}` stays `31–46`
+  (`o026dq`).
+- *Field-freeness* (§51.2): both conditions compare single roots of unity, distinct mod every admissible prime; **(O2Z) on a line
+  implies (K) on it.** Second prime: identical certificates and strata on all `24` survey pairs (`o026dk`).
+- *Census*: free stratum bases `= C_1 = \binom{n'−1}{m'−1}` with one hole (`5005`, `21`), `γ`-census `C_1/\text{collapse}`
+  (`2030`, `16` — the corpus's layer one); pinned stratum `≈ (n'/2)·C_1` in sets (§59.5, `o026ds`).
+- *Sub-periods*: a block periodic at `M' \mid M` is the rotation stratum of a lower level, seen as a hidden (not dark) row
+  (§57.4, §63.1).
+
+---
+
+## 6. Mechanism II — reflection (the lifts of the horizon reflection) `[P]`/`[T]`
+
+**Signature: palindromic row pairing.** For a residual `F` of `p` mirror pairs `\{s, ζ^κ/s\}`: **`F_{2p−k} = ζ^{κ(k−p)}F_k`**
+(§52.1). Phase `q` is paired with phase `2p − q \pmod M`, and for the **lifts `κ_t = e + tn/M`** of the horizon reflection
+through `x` (§60.1, §61.1 — `D_n → D_{n/2}` has kernel the half-turn, so each horizon reflection has two lifts, `M` at level
+`M`): **`Q_{2p−q}(x) = ζ^{κ(q−p)}x^IQ_q(x)`**, `I = (2p−2q)/M`, with reversed ends (§60.2).
+- *Self-paired rows* are **hidden** when the parity factor vanishes: in tangents, `∏_{s∈\text{res}}\tan\tfrac{ϑ/2−θ_s}{2} =
+  (−1)^{p+1}`, each mirror pair contributing `\tan·\cot = 1`, so `p` odd and `t` odd (§52.2, §58.3).
+- *Swapped rows* agree automatically **iff `ζ^j = x^{m'}`** — the twist phase is the `m'`-th power of the folded point (§60.2).
+- *The block is transparent*: a common factor `E(z^2)` of both phases at `M = 2` (`E(x) ≠ 0`), entering only through `E_0` — the
+  **horizon pin `ω(S) = m' + n/2`** (§48.2, §52.2).
+- *Trigonometry* (§58.4): with `w = s − x/s = 2ie^{iϑ/2}\sin(θ_s − ϑ/2)`,
+  **`γ = (\text{root of unity})·E(x)·∏_j\sin(θ_j−ϑ/2)/Σ_j\sin(θ_j−ϑ/2)`**; the sheet flip negates every sine and, for `p` odd,
+  leaves the ratio invariant (§43).
+
+**Sufficiency** (§52.3, §63). At `M = 2` the identity leaves one live row, and the certificate closes with nothing left: the
+**dihedral stratum** is exactly `\{S ∋ r : S = A ⊔ R` canonical, `R` mirror about `e' + n/2` with `|R|/2` odd, `ω(S) = m'+n/2\}`
+— an exact set equality on eight lines (`5992, 3048, 3292, 3048, 5992; 12, 0, 0`) (`o026dl`); the even lift gives `0` of `3304`
+(`o026dm`); the odd lifts and no other axis are productive (`o026dn`). **At `M = 4` the identity leaves the agreement of the
+live self-paired row with the swapped pair, and only periodic sets satisfy it**: on the `ζ^j = x^{m'}` lines the mirror
+certificates are `67` two-coset pinned sets `+ 8` six-antipodal-pair sets per odd lift, `67 + 0` for the middle lift; no pure
+reflection stratum (`o026dw`). At general `M` the identity leaves `M/2 − 1` agreements.
+> **The pure reflection mechanism closes a certificate only at `M = 2`.**
+
+- *Census*: the two involutions generate a Klein four-group acting freely (`n/4` orbits `\{s, −s, −x/s, x/s\}`); a transfer
+  matrix over the orbits counts the dihedral stratum exactly (`12`, `5992`, then `3.27·10^9`, `2^{71.6}`, `2^{152.9}` at
+  `n = 64, 128, 256`), a **larger exponent than `C_1`** (`0.62` vs `0.49` bits per point) (§59.5, `o026ds`); its `γ`-census is
+  the coincidence question of the sine ratio.
+- *Where it lives*: only for the end-to-end twist (`i = m'`), and only at `M = 2` (§54.4, §63).
+
+---
+
+## 7. The induction, stated once
+
+> **From the horizon** (§53): rung `2` is one horizon fibre (`P_0 = ζ^{m'−e'}`, `γ = −P(x)/P_0`, plus the degenerate `x ∈ T`);
+> each octave doubles the deck group, adds one row to `Φ`, and asks it to point at the same base point.
+> **From the singularity** (§62): at the top every certificate is one horizon point with a free defect; each unfold doubles the
+> horizon and grows the free stratum's base from one point to `m' = n'/2 − 1`, its base census `C_1` doubling its exponent per
+> unfold — §45's crossing with an explicit base case and the layer-one collapse as the correction.
+> **The lines do not form a tower**: a carrier line unfolds only if `c = c_{\rm low}(1 + λx^{M/2})`; the strata are what is
+> related across octaves, not the lines (§62.4).
+
+Symmetric `Φ` satisfy `Φξ ∥ Φη` for free by one of the two identities; **rank one at every level, palindromic pairing at
+`M = 2` only, their combination (block `⊔` residual) as the product census.** In the picture of the polygon: rotations fold to
+rotations with the period halved; reflections fold to reflections with perpendicular axes identified; every symmetry
+descends because the half-turn is central (§61).
+
+---
+
+## 8. What is proved, what is measured, what is open
+
+| statement | status | where |
+|---|---|---|
+| certificate equation `Φξ = −γΦη`; block/phase form; syndrome interleaving | `[P]`, checked rungs 3–5, 9 | §50, §55, §61; `o026do`, `o026du` |
+| base case at the singularity | `[P]`+`[T]` | §62; `o026dv` |
+| degree rule; staircase | `[P]`+`[T]` rungs 3–9 | §56; `o026dp` |
+| rank-one mechanism; `γ(G)`; pin; selection rule `j ≡ e' (M)`; field-free | `[P]`+`[T]` | §50–§51, §57; `o026dj`, `o026dk`, `o026dq` |
+| reflection identity; lifts; parity; `ζ^j = x^{m'}` | `[P]`+`[T]` | §52, §60; `o026dl`, `o026dt` |
+| dihedral stratum `=` block `⊔` odd mirror residual (set equality, 8 lines) | `[T]` exact | §52.3; `o026dl` |
+| reflection closes only at `M = 2` | `[T]` at `n = 32`, `[C]` beyond | §63; `o026dw` |
+| exact censuses by transfer matrix; dihedral exponent `>` `C_1` | `[T]` to `n = 512` | §59.5; `o026ds` |
+| survey: `1303` lines, `0` violations on standard-phase lines, identical census at two primes, random lines empty, twist stratum only for the end-to-end twist, `M = 4` non-periodic strata only as sub-period sets | `[T]` | §57.5; `data/o026_survey_20260925.jsonl` |
+
+**(O2Z), restated** (§59): the records of `P_S` carry three structures — **gaps** (intervals), **progressions** (residue classes,
+= rotations, reshape exactly), **palindromes** (reflections, descend exactly) — and gaps do not descend under the fold
+(`P_{S^2} = ±(A^2 − wB^2)`). At `D = ∅` the gap converts to progressions octave by octave through 281-A (vanishing sums of 2-power
+roots of unity are antipodal): that is §99. With a defect the conversion is the stability of 281-A; with a line factor it is not
+a vanishing-sum statement. On the structured line, whose `D = \{±u\}` is the pair of square roots of the folded point (§59.3),
+(O2Z) *as literally stated* fails — the dihedral stratum is `1.2\,C_1` sets and `68\%` of the bad `γ` at `(32,16,3)` — and what
+holds is the alternative *rotation or reflection*. **The open question in this note's terms: can a `Φ` with neither signature
+satisfy `Φξ ∥ Φη`?** On every line examined the answer has been no; §56 says no row by row; §63 says no on the mirror family
+at `M = 4`; nothing says no in general.
+
+**(K), restated** (§51): the rotation strata compare single roots of unity and are field-free; on the reflection stratum the
+certificate is `M − 1` minors in `ℤ[ζ]`, all of which vanish exactly on every non-periodic certificate found (`6520/6520`); the
+only accident seen is at `q = 17`, where the field is the polygon.
+
+**For the prize** (§59.6, §63.4): the toy twist stratum is an `M = 2` object; at the prize rung `M = 8192`, on carrier lines,
+the non-clique certificates would be rotation strata with pins, `C_1`-shaped, and the layer-two question of Step B becomes
+whether any line at that rung admits a mechanism outside the two — which is (O2Z) again, now with the symmetry group named.
+
+---
+
+## Fences
+
+All statements concern carrier lines of the ns1011 form (evaluation word, two-term twist word, carrier of one or three holes)
+at `n = 16, 32` (and `n = 64…512` for the transfer-matrix censuses, which count sets by their symmetry description, not by
+running the engine). "Every line" means the `1303` lines of the survey, all of this form or random general lines (which carry
+no certificate at these parameters). Nothing here is a bound at the prize parameters; the identification of the toy lines with
+the prize's folded polygon is the corpus's, and §59.6/§63.4 argue it does not carry the twist stratum. Corrections banked along
+the way: §49.4's (Dark) `[X]` (§57.3); §48.5's (Pin) `[X]` (§49.4); §60.3's "reflection stratum at `M = 4`" `[X]` (§63.3); the
+survey checker's twist-phase artefact (§57.5). **The prize is not proved.**
