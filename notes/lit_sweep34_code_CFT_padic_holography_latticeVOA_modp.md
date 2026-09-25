@@ -111,3 +111,15 @@ None of Items 1–4 is our construction; each is a genuine but structurally dist
 15. "Heisenberg VOAs over Fields of Prime Characteristic and Their Representations," arXiv:1501.04314.
 
 *corpus: companion to `Proxigap/Domain/DEEP.md` §"The quantum reality" / §"Quantum gravity in our domain", and to `Proxigap/univ/README.md`'s "What is not here" section.*
+
+## Addendum (2026-09-25) — `[X]` "no lattice lift involved"
+
+The claim under "What is not the same as our object" — *our object never leaves the finite field,
+no lattice lift involved* — is wrong. The accident lattice `𝔭 = (p, ζ−α)` of `THE_UNIFICATION.md` §2
+and R349 **is** the Construction-A lattice of the code `ker(x ↦ Σ x_i α^i)`, and by
+Kawabata–Nishioka–Okuda Thm 3.8 (arXiv:2212.07089, read in full text) its CSS pair gives a Narain
+lattice `L ⊕ L^*`, `L = 𝔭/√p`. `THE_REDUCTION.md` §7a's primary route is a statement about the theta
+series of that lattice, i.e. about the partition function of that string. The lattice route is the
+programme's route. Also, Thm 3.8 needs no self-duality of the code (this sweep's Item 1 says Yahagi
+uses self-dual codes; the CSS construction removes that). See
+`notes/STRING_DICTIONARY_NARAIN_20260925.md`.

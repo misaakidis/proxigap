@@ -161,6 +161,12 @@ Verified numerically (12 ideal lattices, `N = 8,16,32`, ranks 1..7 — **0 viola
 tight as `1.0057`; controls: 10/10 random index-`p` sublattices violate, and non-cyclotomic ideal
 lattices are unstable at rank 2).
 
+*Reading (2026-09-25, `[D]` on a `[P]` identity).* With `L = p^{−1/128}𝔭` and `B = 0`, the Narain
+partition function of the string on `ℝ^{128}/L` is `Z(it)|η|^{256} = t^{−64}Θ_L(it)Θ_L(i/t)`, so the RSD
+input above is "the `SU(2)^{128}` point (`ℤ^{128}`) is hottest, at one temperature"; modular methods that
+prove RSD at level 1 (Kominers, rank ≤ 32) do not compress at level `∝ p`. See
+`notes/STRING_DICTIONARY_NARAIN_20260925.md` §5.
+
 ### 7b. The alternative route: Conjecture 126-A [superseded on the critical path]
 
 > **Conjecture 126-A.** For an **integral** lattice `L` of rank `h` that is **balanced**

@@ -9856,6 +9856,12 @@ group element `−I` acting as parity, which R45 had already reached from the sp
 round's positive output is arithmetic bookkeeping — the metaplectic anomaly's closed form
 `c = n^{3/2}ζ₈` now verified at five `n` as a formula rather than fitted at two.
 
+> **`[X]` (2026-09-25) The premise "this object has no moduli" is wrong; the verdict stands.** Every layer
+> of the object is a point of a Narain moduli space: the domain's `S, T` are the modular data of the
+> compact boson `V_{√nℤ}`, the accident lattice `𝔭` is a Narain torus `L ⊕ L^*`, the RS code is a
+> `c = n` code CFT, and the prime is the coordinate that moves the point. Our object is still not *at*
+> `τ = i`. See `notes/STRING_DICTIONARY_NARAIN_20260925.md` §1–§4, §7.
+
 
 ---
 
@@ -14859,6 +14865,12 @@ functor's **domain** (Construction A wants a doubly-even self-dual *binary* code
 alphabet of size `2^256`); and what survives is the division-of-labour proposal with its debt finally
 located at one registered falsifier — **the dressing must supply the fermions this substrate provably
 lacks, which is exactly `G7`.**
+
+> **`[X]` (2026-09-25) The "NOT AVAILABLE" line is wrong for the non-chiral route.** Kawabata–Nishioka–Okuda
+> Thm 3.8 (arXiv:2212.07089) takes the CSS pair `(C, C^⊥)` of *any* code over `𝔽_p` to an even self-dual
+> Lorentzian (Narain) lattice — no binary, doubly-even or self-duality condition. Only the chiral route
+> (`c ≡ 0 mod 8`) is blocked, and the residue finding (`σ = 1`) stands. `lit_sweep34`, written the same
+> day, already had the `𝔽_p` construction. See `notes/STRING_DICTIONARY_NARAIN_20260925.md` §3, §7.
 
 
 ---

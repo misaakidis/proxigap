@@ -53,3 +53,13 @@ granularity the mathematics supports, and no finer.
 - Note the pleasing consistency with the reasoner's order-8 hygiene
   rule: the semion is the ORDER-8 primitive case (θ = i, ζ₈ phase),
   not a two-valued object.
+
+## Refinement (2026-09-25) — the realisation behind the semion
+
+The domain's `S, T` (lit_sweep35 §3) are the complex conjugate of the modular data of the rank-one
+lattice theory `V_{√nℤ}`: its `n` characters `θ_j/η`, `h_j = j²/2n`, satisfy `χ(−1/τ) = Sχ(τ)`,
+`χ(τ+1) = e^{2πi(h_j−1/24)}χ(τ)`, and `(ST̃)³ = S²` exactly while `(ST)³ = ζ₈S²` without the `c/24`
+phase (`experiments/string_dictionary_narain.py` (A), `n = 8, 16, 32`). At `n = 2` this is `SU(2)₁`,
+the semion above. So "mod 24 deliberately unclaimed" sharpens to **`c = 1` in the minimal
+realisation (one compact boson)** — with the fence that modular data alone fix only `c mod 8`. See
+`notes/STRING_DICTIONARY_NARAIN_20260925.md` §2.
