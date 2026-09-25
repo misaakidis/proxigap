@@ -2298,3 +2298,45 @@ a reflection of the residual about the antipode of the folded point — and its 
 horizon pin `×` odd mirror residuals.* The second structural collapse of §44 is now a formula: two certificates share `γ` iff
 `E(x)F_o(x)/F_1` agrees, i.e. iff their blocks and residuals give the same `E(x)` and the same `F_o(x)/F_1`. No open item
 changes. **The prize is not proved.**
+
+---
+
+## 53. The geometric induction from the horizon, made exact on the structured line: the base is one horizon fibre, each octave adds one isotypic component of the deck group, and the dihedral stratum is the reflection of the horizon through the evaluation point lifted with the sheet flip (2026-09-25; `[P]`/`[T]`)
+
+*Harness: `experiments/o026dm_horizon_induction.py` (~1 min). Asked whether the geometric induction from the horizon is
+visible in §48–§52. It is, and it is exact; this section states it in the corpus's words (horizon = the product `∏S`, §189;
+"each rung is the horizon after a fold", §3; the sheet `ℤ/2`, §43).*
+
+**53.1 The base: rung 2 is one horizon fibre** `[T]`. At `M = 1` (no hole) the two rows read `P(x) + γP_0 = 0` and
+`xP(x) + γζ^{m'} = 0`, so a certificate is either **`P_0 = ζ^{m'−e'}` — the product of `T` pinned, one fibre of the horizon
+map `T ↦ ∏T` — with `γ = −P(x)/P_0`**, or the degenerate `x ∈ T`, `γ = 0`. `(16,8,2)`, `e' = 1, 3, 5`: `3314, 3314, 3313`
+certificates `= |{\text{fibre}} ∪ \{T ∋ x\}| = 497 + 3003 − 186 (187)`, with the stated `γ`. *The horizon fibre has
+`\binom{n}{t}/n` sets up to the parity correction of §201.3 (`497` against `500.5`).*
+
+**53.2 The octave step: phases are the isotypic components of the deck group** `[P]`. The fold `z ↦ z^M` is an `M`-fold cover
+`μ_n → μ_{n'}` with deck group `μ_M`, and
+> **`z^pQ_p(z^M) = \tfrac1M Σ_{ω^M=1} ω^{−p}P(ωz)`** — the `p`-th phase is the `ω ↦ ω^p` isotypic component of the locator.
+Each octave doubles the deck group and adds one component; §50.1 says the certificate is *one rung-2 condition per component
+at the same half-point `x` of the horizon, with a shared `γ`*. So the induction from the horizon is: **start with one horizon
+fibre (rung 2), and at each octave ask the new isotypic component to point at the same base point.** Checked on all
+`55310 + 613` certificates of the two main lines.
+
+**53.3 The dihedral stratum is a horizon reflection, lifted with the sheet flip** `[T]`. The evaluation point `x = ζ^{e'}`
+(`e'` odd) is a *half-point* of the horizon polygon `μ_{n/2}` (an odd point of the `2n'`-gon). The reflection of the horizon
+through `x`, `w ↦ x^2/w`, fixes `±x` and maps `μ_{n/2}` to itself. It has two lifts to `μ_n`: `s ↦ x/s` (even) and `s ↦ −x/s`
+(odd — composed with the sheet flip `s ↦ −s`, the deck involution). §52's mirror pairs `\{s, ζ^c/s\}`, `c = e' + n/2`, are
+exactly the pairs of the **odd lift**. On `(32,16,3)`: residuals built from the odd lift give **all `5992`** non-periodic
+certificates; the even lift gives a family of `3304` sets of which **none** is a certificate — §52.2's parity factor is
+`1 + (−1)^p` for the odd lift and `2` for the even one. *Geometrically: the twist stratum is the set of configurations
+symmetric under the reflection of the horizon through the evaluation point, lifted to the double cover with the odd
+monodromy — the sheet `ℤ/2` of §43 is the lift, not an afterthought.*
+
+**53.4 The picture** `[D]`. Every stratum of the line is **(a symmetry class) `×` (one horizon fibre)**:
+- *periodic `+` defect*: invariance under the deck group up to a defect; the block (full fibres of the fold) is invisible on
+  the horizon and transparent to the rows; the pin, when active, is a horizon fibre of the *folded* set (`G_0`, §50.4);
+- *dihedral*: the odd lift of the horizon reflection through `x`; the pin is a horizon fibre of `S` itself (§48.2, §52.2).
+The census is therefore always `(\text{symmetry count}) × 1/n'`-shaped, which is the `C_1` shape; what (O2Z) asks, in these
+words, is whether **any configuration not in one of these two symmetry classes can make all `M` isotypic components point at
+one base point** — a coincidence of `M` points of `ℙ^1` with no symmetry to force it. That is THE_PHYSICS §6's "accidental
+degeneracy of a named sample", now with the symmetry group named: the dihedral group of the horizon acting through its two
+lifts. No open item changes. **The prize is not proved.**
