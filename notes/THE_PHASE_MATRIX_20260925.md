@@ -280,12 +280,13 @@ the horizon reflection through `x`, order `2M`), the certificate of §9 is the r
 `[ρ, ρ'; ε, ε']`, `ρ = P_S \bmod (z^M − x)`, `ε = P_{\rm low} + ζ^jP_{\rm top}`, `ρ' = xQ_{M−1}(x)`, `ε' = ζ^jP_{Mm'−1}`. The strata are
 `Rot_{M'}` (`2 ≤ M' \mid M`: `S = π^{−1}(B) ⊔ K` with `|K| = M'−2`, or `|K| = 2M'−2` and the pin `(P_B)_0 = ζ^{j−e'}`) and `Ref_2`
 (`M = 2`: antipodal block, odd mirror residual about `−x`, pin `ω(S) = m'+n/2`).
-> **(i)** `[P]` `S ∈ Rot_M` is a certificate with `γ = −G(x)/(G_0 + ζ^jG_{m'})` iff `G(x) ≠ 0 ≠ G_0 + ζ^jG_{m'}`; `S ∈ Ref_2` is a
+> **(i)** `[P]` `S ∈ Rot_M` is a certificate with `γ = −G(x)/(G_0 + ζ^jG_{m'})` iff `G_0 + ζ^jG_{m'} ≠ 0` (`G(x) ≠ 0` always, `x` being a
+> half-point of the horizon, off `μ_{n/M}`); the denominator can vanish only if `j ≡ 0 (M)`, the pin exists only if `j ≡ M/2 (M)`; `S ∈ Ref_2` is a
 > certificate with the sine-ratio `γ`. **(ii)** `[C]` Every certificate at rung `M+1` lies in some `Rot_{M'}` or (`M = 2`) in `Ref_2` —
 > the rank condition, invariant under `Γ_M(x)`, is met by a locator of a subset of the polygon only if a nontrivial element of
 > `Γ_M(x)` stabilises the part of `S` that carries it. **(iii)** `[P]` given (ii): field-free.
 (ii) is (O2Z) on the line, in the shape of 281-A: the minors vanish iff their signed products cancel diameter by diameter (proved);
 the lift from products to the set is the open step, proved at the two endpoints (empty defect, §99; the singularity, §62).
-Census (`o026ec`): at rung `M+1` on seven lines every certificate is in a stratum, with `|K_{M'}| ≤ 2M'−2` at every level and sub-period
-strata only where `j ≡ e' (M)`; at rung `M+2` the census is pure rotation with `|K_{M'}| ≡ −3 (M')` and no reflection; identical at
+Census (`o026ec`): at rung `M+1` on seven lines every certificate is in a stratum, with `|K_{M'}| ≤ 2M'−2` at every level (sub-period strata
+at `j = 4, 6`, none at `j = 2, 3`); at rung `M+2` the census is pure rotation with `|K_{M'}| ≡ −3 (M')` and no reflection; identical at
 two primes. **The prize is not proved.**

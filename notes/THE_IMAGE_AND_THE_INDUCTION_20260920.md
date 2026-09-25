@@ -2972,9 +2972,10 @@ acting on the wave and seen through the sampling. In this form the corpus's thre
 *Harness: `experiments/o026ec_emergent_symmetry.py` (~2 min; nine engine runs at `n = 16, 32`, two at a second prime). Asked
 to state the emergent-symmetry theorem for the remainder form (§66) precisely. §68 is reserved for the superposition test.*
 
-**69.1 Setting and the symmetry group** `[P]`. `n = 2^m`, `F` any field containing `μ_n`, level `M = 2^k` with `2 ≤ M ≤ n/4`,
-folded point `x = ζ^{e'} ∈ μ_{n/M}`, twist `ζ^j`. The deep-hole fibre `Λ = {u : u^M = x}` is one coset of `μ_M`, and its stabiliser
-in the dihedral group of the polygon is
+**69.1 Setting and the symmetry group** `[P]`. `n = 2^m`, `F` any field containing `μ_{2n}`, level `M = 2^k` with `2 ≤ M ≤ n/4`,
+folded point `x = ζ^{e'}`, `e' = (M/2)e` with `e` odd — a *half-point* of the horizon (`x² ∈ μ_{n/M}`, `x ∉ μ_{n/M}`, §61.1) — twist
+`ζ^j`. The deep-hole fibre `Λ = {u : u^M = x}` is one coset of `μ_M` inside `μ_{2n}`, disjoint from the polygon (the deep holes are
+off the domain, §59.3), and the stabiliser of `Λ` in the dihedral group of the polygon is
 > **`Γ_M(x) = { s ↦ ωs : ω ∈ μ_M } ⊔ { s ↦ c/s : c^M = x² }`,**
 dihedral of order `2M`: the deck group and the `M` lifts of the horizon reflection through `x` (§60.1, §61.1). `D = M(m'+1)`;
 `S` a multiset on `μ_n` with `|S| = D − 2` (the hole-completed set `T ⊎ R`), `P_S = ∏(z − s) = Σ_{i<D−1}P_iz^i`, `P_{D−1} := 0`,
@@ -2994,9 +2995,12 @@ phases `Q_q(y) = Σ_iP_{q+Mi}y^i`. Two vectors in `F^M` and one scalar each:
 
 **69.4 The theorem (emergent symmetry for the remainder form).**
 > **(i) Sufficiency** `[P]`. For `S ∈ Rot_M` with `G := P_B`: `ρ = G(x)P_K`, `ε = (G_0 + ζ^jG_{m'})P_K`, so `(S, γ)` is a certificate
-> with **`γ = −G(x)/(G_0 + ζ^jG_{m'})`**, independent of `K`, *provided* `G(x) ≠ 0` and `G_0 + ζ^jG_{m'} ≠ 0`. If exactly one of the two
-> vanishes, `S` is a certificate for no `γ`; if both vanish every `γ` works and Def. 4.3 excludes `S`. For `S ∈ Ref_2`, `(S, γ)` is a
-> certificate with the sine-ratio `γ` of §58.4.
+> with **`γ = −G(x)/(G_0 + ζ^jG_{m'})`**, independent of `K`, *iff* `G_0 + ζ^jG_{m'} ≠ 0` (`G(x) ≠ 0` always: `G` has horizon roots and
+> `x` is a half-point). When the denominator vanishes the ends side is zero and the remainder side is not, and `S` is a certificate
+> for no `γ`. *Selection rules*: `G_0 = (−1)^{|B|}ζ^{MΣB}` is a horizon point up to sign, so on the free stratum the denominator can
+> vanish only if **`j ≡ 0 \pmod M`**, while the pinned stratum exists only if `j ≡ e' ≡ M/2 \pmod M` (§57.1): a line has an
+> unconditional free stratum or a pinned stratum, never both obstructed. For `S ∈ Ref_2`, `(S, γ)` is a certificate with the
+> sine-ratio `γ` of §58.4.
 > **(ii) Necessity** `[C]` — (O2Z) on the line. If `(S, γ)` is a certificate of `(x, j)` at rung `M+1`, then `S ∈ Rot_{M'}` for
 > some `2 ≤ M' \mid M`, or `M = 2` and `S ∈ Ref_2`. In words: *the certificate equation, a rank condition invariant under `Γ_M(x)`,
 > is satisfied by a locator of a subset of the polygon only if a nontrivial element of `Γ_M(x)` stabilises the part of `S` that
@@ -3014,14 +3018,17 @@ both exist only because the conductor is a `2`-power (at a conductor divisible b
 
 **69.6 The census** `[T]` (`o026ec`).
 - *(i) directly.* `3000` sampled `Rot_M` sets per line at `M = 2, 4, 8` (`(32,16,3)`, `(32,16,5)` with `j = 6`, `(32,16,9)`): every
-  nondegenerate one is a certificate with the closed-form `γ`, read off Def. 4.3's rows and matched to the engine's dump; every
-  degenerate one (`G(x) = 0` or denominator `0`) has the corresponding side zero and is absent from the dump. All `5992` sets of
+  one with nonzero denominator is a certificate with the closed-form `γ`, read off Def. 4.3's rows and matched to the engine's
+  dump. The *iff* exhaustively on `(32,16,5)` with `j = 4 ≡ 0 \pmod 4`: the `613` free-stratum sets are `565` certificates with the
+  closed-form `γ` plus `48` with `G_0 + ζ^4 = 0`, zero ends, nonzero remainder, none a certificate — the `567` of §57.2(b) explained
+  (`565` free `+ 2` sub-period). All `5992` sets of
   `Ref_2` on the rung-3 line are certificates by Def. 4.3 directly.
 - *(ii) at rung `M+1`, seven lines, nothing outside the strata:* `(32,16,3)`: `5005` free `+ 43785` pinned `+ 6520` `Ref_2` `= 55310`;
   `(16,8,3)`: `21 + 105 + 12`; `(32,16,5)` `j = 3`: `613` free; `j = 6`: `613 + 82061 + 188 + 9` (the last two sub-period `Rot_2`
   with `|K_2| = 2, 0`); `(32,16,9)` `M = 8`: `79` free; `(16,8,5)` `j = 1`: `3`; `j = 2`: `3 + 557`. **The defect bound of (ii) is
-  `|K_{M'}| ≤ 2M' − 2` at the sub-period level too**, and sub-period strata occur only on lines where the pinned stratum exists
-  (`j ≡ e' \pmod M`) — this closes the parameter left open when the theorem was first stated.
+  `|K_{M'}| ≤ 2M' − 2` at the sub-period level too** — this closes the parameter left open when the theorem was first stated.
+  `(32,16,5)` `j = 4`: `565` free `+ 2` sub-period `Rot_2` (`|K_2| = 0`). The sub-period strata appear at `j = 4, 6` and not at
+  `j = 2, 3` (`j = 2` is `27225 + 613` exactly, §57.2); their selection rule involves the period-`2` base and is not written (§57.2(d)).
 - *Rung `M+2`* (`|S| = D − 3`, one more row of `zP \bmod (z^M − x)`): pure rotation at some level `M' \mid M`, defect law shifted by
   one — `|K_{M'}| ≡ M' − 3 \pmod{M'}`, `|K_{M'}| ≤ 2M' − 3`: `(32,16,4)`: `4284` with `|K_2| = 1`; `(32,16,6)` `j = 3`: `38` with
   `|K_4| = 1`; `j = 6`: `38 + 17772` (`|K_4| = 1, 5`) `+ 8` sub-period `Rot_2` (six antipodal pairs and one point); `(16,8,4)`: `16`.
