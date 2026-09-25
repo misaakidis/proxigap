@@ -3511,7 +3511,12 @@ for the rung (`h_{x²/B}` large enough in §73.3's closed form), with multiset l
 `γ(x²/B) = −γ(B)` holds on every legal pair with `0` failures at `M = 2, 4, 8`; at `M = 4` (`j = 22`) all `29` bad `γ` are free or pinned and the `3`
 unpaired ones have every realising base's mirror illegal (`29/29`); at `M = 8` `4/4`; at `M = 2` (`j = 23`) the `506` unpaired free/pinned `γ` all have
 illegal mirrors, and the remaining `994` unpaired `γ` belong to the dihedral stratum, whose mirrored-residual test is lane 05's; `2032` paired `γ`
-are paired only through the dense-base collisions of 76.3. **The carrier is the whole exception for the rotation strata.**
+are paired only through the dense-base collisions of 76.3. **The carrier is the whole exception for the rotation strata.** *Dihedral stratum* `[T]` (`negtest3.py`): the same test at the level of
+sets — a lift image `σ_{17}S = σ_{17}A ⊔ R` or `σ_1S = σ_{17}A ⊔ (R+16)` is a legal certificate iff it contains the hole (`17 ∈ S` or `1 ∈ S`) and
+the hole is single — classifies the `3220` dihedral `γ` at `j = 23` exactly: `2096` paired with a legal image, `1019` unpaired with no legal image
+on any realising set, `105` paired only through collisions, and **none with a legal image whose negative is not bad**, so §75.2 holds on every set.
+The dihedral stratum pairs less often than the rotation strata because its `γ` depends on the block through `E_A(x)`, so the carrier cannot
+be repaired by re-choosing the block (lane 05): the constraint bites on the set, not the stratum.
 
 **76.5 Density** `[D]`. `γ` is injective for sparse bases (`3` of `8`, `1` of `4` horizon points) and collapses `2:1` to `4:1` for dense ones
 (`7` of `16`), through mechanisms 2, 3 and the residue, all of which need sub-blocks of the base with coset or sheet structure, which
