@@ -3523,3 +3523,51 @@ be repaired by re-choosing the block (lane 05): the constraint bites on the set,
 dense bases have in abundance. The prize's free census `C(128, 62)` is in the dense regime. *"Given distinctness" is therefore not free
 there*; lane 05 has an exact result on the corpus's census-bearing pencil, reported separately to the user. Nothing here bounds anything
 at the prize parameters. **The prize is not proved.**
+
+---
+
+## 77. Every number of the day against its formula, and the dense mechanism at level 2: one pool formula for the rotation censuses at four rungs and three levels, the pinned collapse is the horizon reflection alone, the dihedral and β = 0 counts, the rung-2 census as extensions plus isolated sets, the residual rule `ω(A)X(R) = ζ^jY(R)`, and the cores (2026-09-25; `[P]`/`[T]`; lane 05)
+
+*Harness: `experiments/o026ei_numbers_explained.py` (~2 min). Asked to continue until all mechanisms and reported numbers are fully
+explained. The peer lane's censuses (§73, §76) are taken as given and reproduced here from formulas.*
+
+**77.1 The pool formula** `[P]`+`[T]`. On the level-`M` line with carrier `R` (`|R| = M−1`) at rung `a` (`t = N − a`), a base `B` of full
+cosets covers `h_B` holes and `S = π^{−1}(B) ⊔ K` with `K` drawing `|K| − |R| + h_B` points from a pool of `n − M|B| + h_B` (the outside
+points, the outside holes a second time, the inside holes a second time), minus the draws that complete an extra coset. Free:
+`|B| = m'`, `|K| = M−2, M−1, M, M−3` at rungs `M+1, M, M−1, M+2`. Pinned: `|B| = m'−1` with `(P_B)_0 = ζ^{j−e'}`, `|K| = 2M−2, 2M−1, 2M−3`.
+With `N(m,k,r) = (C(m,k) ± C(m/2,k/2))/m` the number of `k`-subsets of `ℤ/m` of sum `r`, every rotation number of the day is reproduced:
+`5005 = C(15,6)`; `43785 = 200·189 + 19·315` with `504 = N(16,6,3)` pinned `6`-bases, `189` containing pair `0`; `105 = 72 + 33` with
+`N(8,2,1) = 4`; `4284 = 21·189 + 315`; `16`; `189` (rung `5` of the level-2 line: the pinned bases with pair `0`, empty defect); `613`,
+`5876`, `38`; `82061`, `301008`, `17772` over the four pinned `2`-bases `\{0,1\},\{2,7\},\{3,6\},\{4,5\}` (the reflection orbits, §73.8);
+`48` dead at `j = 4`; `8100, 1000, 79`; `3` and `557 = C(16,3) − 3` (at `j = e'` the degenerate line, every set certifies); and at rung
+`3` of the level-4 line `38435 = 38455 − 20` free-type sets with `|K| = 4` plus `32, 400, 660` `μ_2`-periodic sets with `0, 1, 2` full
+cosets — at rung `M−1` phase `0` is unread, so a periodic set needs only its one live phase in the hyperplane.
+
+**77.2 Collapses** `[P]`+`[T]`. Pinned bases at `(32,16,3)`: `504 → 280 = 224` mirror pairs under the horizon reflection `b ↦ 1−b` plus
+`56` self-mirror bases, and `189 → 167`; no other collision. On the `β = 0` pencil: `8008` antipodal sets give `3025 = Σ_kC(8,6−2k)2^{6−2k}`
+`γ` at generic `z` (horizon-antipodal pairs are transparent, Result 1) and `562` at `z = x`, where the chord ratios are `±u_k^{±1}` for the
+four independent cyclotomic units `u_k = (1−ζ^k)/(1+ζ^k)`, `k = 1,3,5,7`, and `562` is the number of distinct sign-and-exponent
+vectors. `504 = N(16,6,11)` dead at `j = 6`.
+
+**77.3 Dihedral and analogue counts** `[T]`. The family of §52 gives `5992 = 3192 + 2352 + 448` (`p' = 3, 5, 7`) with the hole single and
+`528` with the hole doubled (block pair `\{0,16\}` and orbit `\{0,17\}`), `6520` in all. The analogue's `21` random hits on the atom-plus-ends
+pencil are `3` free, `16` pinned, `1` dihedral and `1` admissible non-mirror residual.
+
+**77.4 The rung-2 census and the residual rule** `[P]`+`[T]`. On the level-2 line `543512 = 488300` one-point extensions of rung-3
+certificates with the same `γ` (§72) `+ 55212` isolated sets, `55021` of them structural (exact minors) and `191` accidents; the isolated
+sets carry `18685` of the `24956` bad `γ`. For `S = A ⊔ R`, `A` the antipodal block and `F = P_R` with phases `F^e, F^o`, put
+> **`X(R) = F^e(x)F^o_0 − F^o(x)F^e_0`, `Y(R) = F^o(x)F^e_d − F^e(x)F^o_d`** (`d = ⌊|R|/2⌋`). Then the certificate is **`ω(A)·X(R) = ζ^j·Y(R)`**:
+the block enters only through its angular sum, the residual only through two minors. Holds on all `543512`. `|Y/X| = 1` over `ℂ` for
+every residual (`Y` is a unit times the conjugate of `X`), so **`R` is admissible iff `Y/X` is a root of unity** — a Galois-symmetric
+condition, hence structural and field-free — and then the block's angular sum is pinned to it.
+
+**77.5 The cores** `[T]`, `[C]` beyond. Remove all mirror pairs about `−x` from the residual; what remains is the core. Isolated sets by
+core size: `1`: `46376` (`12320` with the hole unpaired), `3`: `5675`, `5`: `2277`, `7`: `819`, `9`: `58`, `11`: `7`. The size-`1` core is free:
+mirror pairs about `−x` plus any one point, the identity closing through `ζ^{23} + ζ^7 = 0` (the twist condition) for every position of
+the point — the `128` pair-free isolated sets are the hole plus seven pairs with diameter `1` empty, and the `448` with the pair `\{1,16\}`
+are certificates too. At residual size `5` exhaustively, every admissible residual is mirror pairs plus one point (`3392` of `139776`),
+`2688` about `−x` with any point and `704` with one `−x` pair and a three-point core carrying an even mirror axis; at even size `6`,
+admissible means mirror about `−x` (`448 = C(8,3)·2³`) plus `8` sporadic sets. **Open:** the law of cores of size `≥ 3`, about a sixth of
+the dense certificates; the `8 + 2 + 1` sporadic sets; the `γ`-collision residue of §76; the horizon-set counts `28, 9, 125, 8` of the
+sub-period strata (the `28` are exactly the dihedral sets about `−x` on the horizon, P1 of the prediction list). Nothing here bounds
+anything at the prize parameters. **The prize is not proved.**
