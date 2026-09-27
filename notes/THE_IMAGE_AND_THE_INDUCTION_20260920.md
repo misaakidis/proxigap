@@ -4001,3 +4001,40 @@ part was seen in a scratch sample of `400`.
 open step, now posed on a bigraded object with `M/2` times the equations. The twist relates lines of a family and most
 certificates are not twist-stable (`3092` of `82871`, `82` of `613`); it needs characteristic zero and says nothing about (O3). No open
 item changes. Nothing here bounds anything at the prize parameters. **The prize is not proved.**
+
+---
+
+## 87. Parity and signs: a chord points along the half-sum of its angles, so `γ = 2^{D−2}(ΠS − ΠC)/\cos(Δ/2) = −2^{D−1}(ΠS + ΠC)/ℓ` in the half-angles from the deep hole, and `\operatorname{sign}γ = (−1)^{N_−}\operatorname{sign}(T − 1)\operatorname{sign}\cos(Δ/2)` — three parities: the points past the antipode, the split by the diameter, the carry of the index sum (2026-09-27; `[P]`/`[T]`; lane 05)
+
+*Harness: `experiments/o026fc_parity_and_signs.py` (~20 s). Asked for the link between parity and signs, geometrically and with
+trigonometry. The level-`2` line `(32,16)`, hole `0`, `j = 7`, rung `3`, where `γ` is real (§84.3). `D = |S| = 14`; `θ_s = 2πa_s/n` with the
+indices `a_s ∈ [0, n)`; `Θ = Σθ_s` **unreduced**, `A = Σa_s`; `Δ = θ_j − Θ`; `ΠS = ∏_s\sin\tfrac{ψ − θ_s}{2}`, `ΠC = ∏_s\cos\tfrac{ψ − θ_s}{2}`, `T = ΠS/ΠC`;
+`p_1 = ℓe^{i(ψ − Δ/2)}`; `N_+ = \#\{1 ≤ a_s ≤ 16\}`, `N_− = \#\{a_s ≥ 17\}`. This replaces §84.4's "no formula" on this line and rung.*
+
+**87.1 The half-angle** `[P]`. `u − s = 2i\sin\tfrac{ψ − θ_s}{2}\,e^{i(ψ + θ_s)/2}`: the chord from `u` to `s` is perpendicular to the bisector of the two
+points, so it points along the half-sum of their angles, and a product of chords points along half the angular sum. The angular sum
+is known modulo a turn, its half modulo a half-turn: one bit, the choice of the square root of `ω`, which is the sheet of the double
+cover of the circle (§43's `ℤ/2`).
+
+**87.2 `γ` in half-angles** `[P]`+`[T]`. `P(u) = −E\,ΠS`, `P(−u) = E\,ΠC`, `E = 2^De^{i(Dψ + Θ)/2}` (`D ≡ 2 \bmod 4`), and with `γ = −A(x)/(ω + ζ^j) = B(x)/(ω\bar p_1)`
+> **`γ = 2^{D−2}\,\dfrac{ΠS − ΠC}{\cos(Δ/2)} = −2^{D−1}\,\dfrac{ΠS + ΠC}{ℓ}`:**
+the difference of the sine product and the cosine product over the cosine of half the twist offset, equivalently their sum over the
+signed centroid length. The first form on all `47329` certificates with `\cos(Δ/2) ≠ 0`, the second on all `50305` with `p_1 ≠ 0`; `γ` real
+on all `55310`. Equating the two is §80.3's `λ = (1 − T)/(1 + T)`.
+
+**87.3 The three parities** `[P]`+`[T]`, on every certificate.
+- `\operatorname{sign}ΠC = (−1)^{N_−}`: a chord from `−u` turns over when its point passes the antipode of `u`.
+- `\operatorname{sign}T = (−1)^{N_+}`: the split of `S` by the deep-hole diameter (§82.4).
+- `\cos(Δ/2) = \cos(θ_j/2 − πA/n)` depends on `A` modulo `2n`, not modulo `n`: **the carry of the index sum** — which square root of the
+  angular sum is taken.
+
+**87.4 The sign law** `[P]`+`[T]`.
+> **`\operatorname{sign}γ = (−1)^{N_−}·\operatorname{sign}(T − 1)·\operatorname{sign}\cos(Δ/2)`** on all `55310` certificates
+(on the `7981` with `\cos(Δ/2) = 0`, through the second form). Negative / positive by stratum: free (`p_1 = 0`) `2963/2042`; `ω = −ζ^j`
+`4650/3331`; the rest `27332/14992`; total `34945/20365`, §84.4's census.
+
+**87.5 Open** `[T]`/`[D]`. Among the `42324` generic certificates the classes `(N_− \bmod 2, T > 1, \cos > 0)` are populated `14204`, `7722`
+(`N_−` even, `T < 1`), `8070`, `4396` (`N_−` odd, `T < 1`), `5058`, `2874` (`N_−` odd, `T > 1`): **`T > 1` does not occur with `N_−` even**, not
+explained. The law gives the sign of each certificate, not the number of certificates of each sign. At `M = 4` there are four deep
+holes and an ends polynomial of degree `3`; the sign law there is not derived. No open item changes. Nothing here bounds anything
+at the prize parameters. **The prize is not proved.**
