@@ -3862,3 +3862,142 @@ checked.
 a single minor (E6). At rung `3` two conditions must hold at once and §51.3 found none. Nothing here was run at `M = 4`, on
 superposed lines (§68, where the pin minor does not factor), or near the prize's prime, where the accident question is (O3). No open
 item changes. Nothing here bounds anything at the prize parameters. **The prize is not proved.**
+
+---
+
+## 84. Induction in the frequency domain: the rung step is a first-order filter and a removed point sounds as its pure tone in the gap; the spectrum of a locator on the circle is mirror-symmetric, so the read phases of every rung are closed under `q ↔ 2M−1−a−q`; hence the phase law `γ/\barγ = x^{m'}ζ^{−j}` on every certificate, one rung is one real equation, and `γ` is determined up to sign (2026-09-27; `[P]`/`[T]`; lane 05)
+
+*Harness: `experiments/o026ew_frequency_induction.py` (~2 min). Asked to work with induction in the frequency domain. `R_q = Σ_ix^iP_{q+Mi}`
+(the bulk response, `P_S \bmod (z^M − x)`), `L_q = P_q + ζ^jP_{q+Mm'}` (the ends), `c = (−1)^{|S|}ω(S)`.*
+
+**84.1 The rung step in frequency** `[P]`+`[T]`. `V_{T⊔\{s\}} = (z − s)V_T` is a first-order filter on the spectrum, `F'_k = F_{k+1} − sF_k`
+(§72's shift). Read backwards:
+> **if `T'` is a rung-`a` certificate for `γ` and `s ∈ T'`, the gap harmonics of `T' ∖ \{s\}` are the pure tone of `s`, `F_{k+1} = sF_k`, `k < a`;**
+removing two points leaves a two-tone sequence. Exact on `4000 + 4000 + 158` removals at `M = 2, 4, 8` (rungs `3, 5, 9`). The tone is
+**silent** (`F_0 = 0`: the smaller set is a certificate one rung up) on `499`, `1669`, `23` of them.
+
+**84.2 The mirror** `[P]`+`[T]`. A set on the circle has a self-inversive locator, `P_k = c\,\overline{P_{|S|−k}}`. At rung `a ≤ M` the read phases
+`q ≥ M − a` are closed under `q' = 2M − 1 − a − q`, and **for any set**
+> **`R_{q'} = c\,x^{m'}\,\overline{R_q}`, `L_{q'} = c\,ζ^j\,\overline{L_q}`**
+(`19600` of `19600` random checks, six lines, every rung `≤ M`): both responses lie in real forms of `ℂ^a`, and the two real forms
+differ by the unimodular factor `x^{m'}ζ^{−j}`.
+
+**84.3 The phase law** `[P]`+`[T]`. Dividing,
+> **`γ/\barγ = x^{m'}ζ^{−j}` for every certificate over `ℂ`, at every rung** (above rung `M` by §72's step up);
+the bad `γ` of a line lie on one real line through the origin, and are real when `ζ^j = x^{m'}`. Full census of twelve (line, rung)
+pairs — `M = 2`: `j = 7` rungs `2..5`, `j = 4` rung `3`; `M = 4`: `j = 6` rungs `4..6`, `j = 3` rungs `4, 5`; `M = 8`: `j = 1, 5` rung `9` — the
+law holds on every certificate consistent over `ℂ`, and the only ones that are not are the `191` accidents of §83.
+Consequences: **rung `a` is `a − 1` real equations** (one angle equation at rung `2`, §83.1; two at rung `3`, §80.3); with §82.3, **`γ` is
+determined by `(S^M, L_S)` up to sign**; and the certificate value of §83 is real up to a root of unity, which is why an accident
+lies in the prime and its mirror.
+
+**84.4 The signs** `[T]`. On the lines with `γ` real, negative / positive: `M = 2`, `j = 7`: `329968/213353`, `34945/20365`, `2758/1526`,
+`121/68` at rungs `2..5`; `M = 4`, `j = 6`: `306992/2189`, `82679/192`, `17810/8` at rungs `4..6`. No formula. *(A reply in the session
+quoted sampled counts; these are the full ones.)*
+
+**84.5 What it does not do** `[D]`. The mirror holds for every set, so it cannot separate periodic from non-periodic: E4 becomes
+"two real vectors in `ℝ^M` are parallel only through a periodic part", a cleaner statement, not a proof. No open item changes.
+Nothing here bounds anything at the prize parameters. **The prize is not proved.**
+
+---
+
+## 85. Step 0, the periodic part: a line whose periodic sets over all `m'`-subsets of some `(m'+2)`-point subset of the horizon are rung-`M` certificates is a carrier line; the statement of E4 in four languages; what of step 0 remains (2026-09-27; `[P]`/`[T]`, the rest `[D]`; lane 05)
+
+*Harness: `experiments/o026ey_periodic_inverse.py` (~30 s). Asked to attempt step 0 or to look for another chain. For a line
+`(σ^u, σ^w)` and a level `M`, `σ^{(r)}_i = σ_{Mi+r}` are the polyphase components; a **carrier line** (here in the general sense) has
+`σ^{u,(r)} = c_rs^u`, `σ^{w,(r)} = c_rs^w` for one `c ∈ F^M`. The corpus's carrier lines are the case `c = ` a locator of `M − 1` polygon points
+with the evaluation word and the two-term word.*
+
+**85.1 The theorem** `[P]`. For a horizon set `B`, `|B| = m'`, `T_B = π^{−1}(B)` has `V_{T_B} = G_B(z^M)` and rung-`M` rows `⟨G_B, σ^{(r)}⟩`, `r < M`.
+> **Let `\mathrm{char}\,F > 2` and `|Ω| ≥ m' + 2`. If for every `m'`-subset `B ⊆ Ω` the `M × 2` matrix `[⟨G_B, σ^{u,(r)}⟩, ⟨G_B, σ^{w,(r)}⟩]_r` has rank `≤ 1`
+> (in particular if every `T_B` is a rung-`M` certificate), then the line is a carrier line at level `M`, or `σ^u ∥ σ^w`.**
+*Proof.* Each `2 × 2` minor is a quadratic form in `G`, vanishing on the locators of all `m'`-subsets of `Ω`, hence zero (round note
+§147, `D = 2`). A matrix `[λ_r, μ_r]` of linear forms with all minors zero: take `λ_r ≠ 0`; if `μ_r = ρλ_r` then `μ_{r'} = ρλ_{r'}` for all `r'`
+(columns proportional); otherwise `λ_r, μ_r` are coprime and `λ_r \mid λ_{r'}μ_r` gives `λ_{r'} = c_{r'}λ_r`, `μ_{r'} = c_{r'}μ_r` (rows proportional). ∎
+By §72 a certificate at a higher rung contained in a `T_B` makes `T_B` a rung-`M` certificate, so the hypothesis may be read at any
+rung. Conversely every carrier line has all `T_B`, with `γ_B = −⟨G_B, s^u⟩/⟨G_B, s^w⟩`.
+
+**85.2 Checks** `[T]`. The squares of the `m'`-subset locators of an `(m'+2)`-subset of the horizon are a basis of `\mathrm{Sym}^2` (`10` of `10`,
+`36` of `36`) at `(n, M) = (16,2), (32,4), (32,2), (64,4)`. At `(16,8)` rung `2` and at `(32,16)` rung `4`: a carrier line with random carrier
+and random folded words has **`56` certificates, exactly the `56` periodic sets, `56` distinct `γ`**; a line that is a carrier in `u`
+only, a line with two different carriers, and a random line have `0`. Three non-carrier lines per size, not a survey.
+
+**85.3 What remains of step 0** `[D]`. (i) Lines with many certificates and no complete `(m'+2, m')` sub-family — the round note's
+(IB′), a count of incidences that are not forced. (ii) The carrier here is any vector; holes on the polygon and the two special
+words are what buy rung `M + 1`. (iii) The attacker's line has arbitrary coefficients in `F_q` and no lift to characteristic zero: on
+it only the fold's linear algebra acts, and the vanishing-sum tools apply once the line is a carrier line with root-of-unity
+coefficients. In the arrangement language — `γ` is bad iff the line meets a `t`-secant space of the polygon on the moment curve —
+85.1 says a subspace cut in hyperplanes by a complete periodic family is a carrier subspace; the same conclusion from "many" is
+step 0, unchanged in difficulty.
+
+**85.4 E4 in four languages** `[D]`, each a restatement of a banked form. *Trigonometry*: when is a product of sines from a subset of
+the polygon, sampled at the `M` equally spaced angles halfway between vertices, determined by the first `M − 1` harmonics of the
+subset (§78.1, §80.1). *Geometry*: which subsets look, from the `M` deep holes, like their own `M − 1` moment points. *Linear algebra*:
+when does the phase matrix of a product of linear factors at roots of unity kill a vector of the fixed line `h_γ` — by §84, when are
+two real vectors of `ℝ^M` parallel. *Lie algebra* (a reading, not checked): multiplication by `z` modulo `z^M − w` is the cyclic element,
+nilpotent at `w = 0, ∞` and with the deep holes as eigenvalues at `w = x`; when is the semisimple fibre of a locator proportional to
+its two nilpotent fibres. No open item changes. Nothing here bounds anything at the prize parameters. **The prize is not proved.**
+
+---
+
+## 86. One group, two actions: the Galois group of the octave step is the deck group of the fold; it transports certificates between the lines over one folded point; the Kummer grading of `ℤ[ζ_n]` over the horizon ring; on twist-stable lines at `M ≥ 4` every bad `γ` lies in the horizon field, so the certificate splits into `M/2` graded certificates; `1/γ` is integral away from `2`; and where `M ≥ 4` enters (2026-09-27; `[P]`/`[T]`, (H) `[C]`; lane 05)
+
+*Harness: `experiments/o026fa_one_group_two_actions.py` (~1.5 min). Asked what connects the fold and the smooth domain, and to continue
+the combined view symbolically. `K = ℚ(ζ_{2n})`, `K_0 = ℚ(ζ_n)`, the **horizon field** `F_h = ℚ(ζ_{2n/M})`, `ω = ζ^{n/M}`, deep holes `u = ζ_{2n}^d` with
+`d` odd, `π = 1 − ζ_{2n}`.*
+
+**86.1 The group** `[P]`+`[T]`. `G_M = \{k ∈ (ℤ/2n)^× : k ≡ 1 \pmod{2n/M}\} = \mathrm{Gal}(K/F_h)`, cyclic of order `M`, `k = 1 + (2n/M)i`. It acts
+> on a deep hole by `u ↦ u\,ω^{di}` (a rotation of the fibre, transitive: **the deck group of the fold**); on `x` trivially; on a polygon
+> point `s = ζ^a` by `s ↦ s\,ω^{2ia}` (**the twist** `τ_k`, a rotation by an amount fixed by the index of the point, of order `M/2`).
+At `M = 2` the polygon is not moved and the two deep holes are conjugate over `K_0`. The fold and the arithmetic are one identity, the
+orthogonality of the characters of `μ_M`: as a projector it is the phase decomposition, as a sum over a fibre it is the vanishing of
+the fibre sums (the generators of all relations among `2`-power roots of unity), as a product over a fibre it is Cotes (§82.2).
+
+**86.2 Transport** `[P]`+`[T]`. Let `\mathrm{Cert}(x, j)` be the hole-completed certificates (the equation depends on `S`, `x`, `ζ^j` only; a line
+with holes `R` selects `S ⊇ R`).
+> **Deck**: `S ↦ ωS` maps `\mathrm{Cert}(x, j)` to itself with the same `γ` (§15 E3). **Twist**: `S ↦ τ_kS` maps `\mathrm{Cert}(x, j)` onto `\mathrm{Cert}(x, kj)`
+> with `γ ↦ σ_kγ`, for certificates that hold in `ℤ[ζ]`.
+Exact: the deck rotation on `M = 4`, `j = 6, 3` (same `γ` on every certificate); the twist on eight (line, rung) pairs, certificates onto
+certificates of the twisted line each time. The twist phase is fixed iff **`j ≡ 0 \pmod{M/2}`** — the residues of §69.4's selection
+rules (`j ≡ 0`: free denominators may vanish; `j ≡ M/2`: the pinned stratum exists): **the lines with structure beyond the free stratum
+are the twist-stable ones.**
+
+**86.3 `M` equations for one set, one equation for `M` sets** `[P]`. With `E(S, u, γ, ζ^j)` the scalar equation `P_S(u) + γL_S(u) = 0`,
+`E(S, σ_ku_0, γ, ζ^j) = σ_k\big[E(τ_k^{−1}S, u_0, σ_k^{−1}γ, σ_k^{−1}ζ^j)\big]`: the certificate at level `M` is the single equation at one deep hole
+for the `M` twisted copies of the set with the conjugate parameters, and the copies are polygon sets because the domain is closed
+under odd powers. Octave form: `k = 1 + n` fixes `K_0`, so the equations at `±u` are conjugate and each is a pair of equations over
+`K_0`; at `M = 4`, `S` is a certificate iff `S` and `τS` both satisfy the half-fibre condition at `y_0 = u_0²` (§74's two antipodal atoms,
+turned into one atom and two sets).
+
+**86.4 The Kummer grading** `[P]`. `ℤ[ζ_n] = ⊕_{r ∈ ℤ/(M/2)} ζ^r\,ℤ[ζ_{2n/M}]`, and `σ_k` acts on the summand `r` by `ω^{2ir}`: the eigenspaces of the
+twist are the classes of the **index modulo `M/2`**. A polygon point has degree its index; `x` and every horizon point have degree `0`;
+`ζ^j` has degree `j`. The coefficient `P_k = ±Σ_{|A| = |S|−k}ζ^{ΣA}` is graded by the index sums of the subsets, so the locator is
+**bigraded**: by the size of the subset modulo `M` (the phases, the deck group) and by its index sum modulo `M/2` (the grades, the
+twist group). The two decompositions commute; `∏_{s∈S}(1 + tζ^{a_s})` is their common generating function.
+
+**86.5 Rotation strata are horizon numbers; (H)** `[P]`/`[T]`/`[C]`. On a twist-stable line the `γ` of the free and pinned strata,
+`−G(x)/(G_0 + ζ^jG_{m'})` and `−G(x)/G_0`, lie in `F_h` (`G` has horizon roots) `[P]`; for the sub-period strata the closed form is not written.
+> **(H)** `[C]`: *on a twist-stable carrier line at level `M ≥ 4`, every bad `γ` that holds in `ℤ[ζ]` lies in the horizon field `F_h`.*
+`[T]` at `n = 32`: on `M = 4`, `j = 2, 4, 6` at rung `5`, `j = 6` at rungs `4, 6`, and `M = 8`, `j = 0` at rung `9`, the twisted certificate has the
+same `γ` on **every** certificate (`27838`, `567`, `82871`, `309181`, `17818`, `53`). On `j = 3` (`M = 4`) and `j = 1` (`M = 8`) the twist phase moves
+and no `γ` is kept. E4 implies (H) for the strata of period `M`; the sub-period certificates of the `j = 6` line are among those tested, and beyond
+that nothing is claimed for sub-periods. The degenerate line `M = 8`, `j = 4` (`s^u = s^w`, every `7`-set a certificate for one `γ`) is excluded: its dump is
+truncated by the engine.
+> **Consequence of (H)** `[P]`: if `γ ∈ F_h` the certificate splits by grade, `R_q^{(r)} + γL_q^{(r)} = 0` for every phase `q` and every grade
+> `r ∈ ℤ/(M/2)` — `M/2` times as many equations, each a vanishing sum in one graded piece, i.e. the fibre `\{S : γ(S) = γ\}` is stable under
+> the twist as well as under the deck group.
+**Where `M ≥ 4` enters**: at `M = 2` the twist group on the polygon is trivial, `F_h = K_0`, the grading has one piece and (H) is empty —
+which is where the reflection stratum and the single-minor accidents live (§15 E4, E6).
+
+**86.6 The arithmetic of `γ`** `[P]`+`[T]`. Every chord from a deep hole to a polygon point is an associate of `π`, so
+> **`P_S(u) = (\text{unit})·π^{|S|}` at every deep hole, `π^{|S|}/γ` is an algebraic integer, and `1/γ` is integral away from `2`.**
+The norm of `∏_tP_S(u_t)` is `2^{|S|M/2}` on every sampled certificate; the norm of `∏_tL_S(u_t)` is a power of `2` on every sampled
+certificate of a rotation stratum of period `M` (`264`, `299`, `100`, `12` at `M = 2, 4, 4, 8`), so **`γ` is a `\{2\}`-unit there**; on the
+reflection stratum of `M = 2` odd primes occur (`24` of `36` sampled; e.g. `31^4`), and one sub-period certificate of `M = 4` with an odd
+part was seen in a scratch sample of `400`.
+
+**86.7 Status of the combined view** `[D]`. Proved: the group, the transport, the grading, the splitting under (H), the arithmetic of
+`γ`. Conjectured: (H). Not shown: that (H) implies E4 — the lift from a balance of products to a symmetry of the set is still the
+open step, now posed on a bigraded object with `M/2` times the equations. The twist relates lines of a family and most
+certificates are not twist-stable (`3092` of `82871`, `82` of `613`); it needs characteristic zero and says nothing about (O3). No open
+item changes. Nothing here bounds anything at the prize parameters. **The prize is not proved.**
