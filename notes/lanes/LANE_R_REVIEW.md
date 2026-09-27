@@ -2412,3 +2412,85 @@ by** one that is not, at `M = 4`.
 stabiliser table of 21.4 and ask the machine three things at the first conductor beyond `(32, 4)`: a reflection-only
 certificate, a free deck orbit, a hole-blind certificate that is not padded. **Open: (Core₂), (Refl), (Free), (HB); step
 0; the accident budget. The prize is not proved.**
+
+---
+
+## R22. Gate on the draft of image note §91 (induction from the singularity along the fold)
+
+*2026-09-27, one pass, `notes/lanes/drafts/DRAFT_sec91.md` read whole. Read besides: discussion file §7; image note §62;
+`PRIZE_GRAPH.md` :55–:66, :176–:184, :265–:285; NS1003 §97 (header and (b)); O026 :7694–:7727. Nothing was run; the
+section has no harness of its own. Every `[P]` was re-derived by hand. **The prize is not proved.***
+
+### Findings
+
+**1. `FIX` — 91.7: three hypotheses are missing from a statement tagged `[P]`.** *"at the answer point `M = n/128` and the
+horizon is `μ_{128}`, `m' = 63`, whatever `n`"*. The arithmetic is right: `c = 0.79248`, `A = 126.86`, `cn/A = n/160.08`,
+`\log_2 = m − 7.32`, ceiling `m − 7`, so `2^{s^*} = n/128` for every `m ≥ 8`; in general the horizon is
+`2^{⌊\log_2(A/c)⌋}`, equal to `128` for `101.5 ≤ A < 202.9`. But: (a) **rate `1/2` only** — the scoreboard's own table
+(NS1003 §31 note, `PRIZE_GRAPH.md` :278–:281) has `a^* = 8193` at rates `1/2, 1/4, 1/8` and **`4097` at rate `1/16`**, and
+the whole of §90–§91 is written with `N = n/2`; (b) **`A` fixed**, i.e. one field and one `ε^*`; (c) the answer point is,
+in the scoreboard's words, *"Bracketed, not pinned, until (O5)"*: what is `[P]` is the consequence of the formula, not the
+formula. Write "at rate `1/2`, for the field and `ε^*` of the menu, and given the scoreboard's answer point". **Is it
+already in the corpus?** Not as a sentence that I found. It is implicit in two places that should be cited: the
+formula itself (`a^* − 1 ∝ n`), and `PRIZE_GRAPH.md` :182, *"B141's census-free accounting (`a*−1 = n/log₂|𝔽|` —
+horizon-only freedom …)"*; the instance `n' = 128` at `n = 2^{20}` is everywhere (G1, O026 §123). The last sentence,
+*"a fixed finite problem at conductor `256`"*, is **O026 §145** (*"the safety half at 8193 … is one statement at conductor
+256"*), there for the census-bearing pencils; cite it.
+
+**2. `FIX` — 91.4: the degenerate line, and the attribution in one more clause.** *"so the close codewords are `±c_R`, and
+the agreement is a whole sheet plus the fibres over the zeros of `R_γ` on the other sheet — one bad `γ` per horizon
+point."* At `m' = 1`, `nR_γ(w) = (1+γ)w + (x + γκ)`. If `γ = −1` and `x = κ` the word is zero and every set is a
+certificate: §62.1's degenerate line `u = w` (also §75.4). If `γ = −1`, `x ≠ κ`, `R_γ` is a non-zero constant and there
+is no close codeword. Add "`R_γ ≢ 0`". With that the count is right: one root of `R_γ`, on one sheet, `n'/2 = 2` horizon
+points per sheet and two centres, four values of `γ`, the core one full fibre — **§62.1's statement** (`\#\mathrm{Bad} =
+|μ_4|`, *"one full `μ_M`-coset … plus `M − 2` free points"*). The draft's `fold:` line says so. What is new, and should
+be said in these words: the proof on the error side; **every field containing `μ_n`** and the radius `N − 1` (rung `M`
+as well as `M + 1`); and that the absence of small-field extras at `(32, 8)` (§89.1) is now a theorem.
+
+**3. `FIX` — 91.3, 91.5: citations and one sentence.** (a) *"the Johnson-type counts of the corpus (NS1003, the packing
+route, closed as saturating at Johnson)"* has no section number. The places are NS1003 **§97(b)** (*"Every safety
+theorem up to the Johnson radius … is a second-moment argument: pairwise agreements"*) and O026 :7727 (*"Packing,
+LP/SDP, crystallography, moments. Closed in the corpus with exact constants"*). (b) *"For `m' ≥ 3` no count of agreement
+pairs excludes a free orbit"* is proved for **this** count; as a statement about every count it is `[D]`, supported by
+the barrier. (c) With integers the convexity minimum is `M²(m'+1)/2 − Mm'` exactly (all fibres at `M/2`, one at
+`M/2 + 1`), so the difference is `M²(1 − m')/2 + 2M − 2`; the draft's `− 3` is the continuous bound. The sign, and the
+conclusion "positive iff `m' = 1`", are the same.
+
+**4. `NOTE` — why the count works at the singularity and nowhere else.** The hole-completed code has dimension
+`N − M + 1`, rate `m'/(2m'+2)`, and its Johnson radius is `n\big(1 − \sqrt{(N−M)/n}\big)`. At `m' = 1` the rate is `1/4` and
+the Johnson radius is `n/2`: the radius `N − 1` is the last one inside it. At `m' = 3` the Johnson radius is `0.388\,n`.
+So **91.4 is the Johnson bound at its edge, sharpened by 91.3 from "short list" to "the list is `\{±c_R\}`"**, and 91.5 is
+the statement that for `m' ≥ 3` the problem is beyond Johnson. This is the attribution the coordinator asked about: the
+route is the closed one, and it was closed for the regime beyond Johnson, which the singularity is not. One sentence
+in 91.4 would prevent a reader from taking it for a new tool.
+
+**5. `NOTE` — re-derived without change.**
+- 91.1, 91.2: as R21.1, R21.3; *"a list bound `Λ` gives `c ∈ F[z^P]` with `P ≥ M/Λ`"* (the orbit has `M/P` members).
+- 91.3: `c(z) − c(ηz) = Σ_kc_k(1 − η^k)z^k` has no term of degree `≡ 0` modulo the order of `η`, hence none of degree `0`
+  or `N − M = Mm'`; it is `z` times a polynomial of degree `≤ N − M − 2`, and it vanishes where `z, ηz ∈ A` because
+  `r_γ(ηz) = r_γ(z)`. Each ordered pair of agreement points in one fibre belongs to one `η ≠ 1`; the sum is
+  `Σ_ya_y(a_y − 1)`.
+- 91.4: `3(M/2)(M/2 − 1) + (M/2 + 1)(M/2) = M(M − 1) > (M − 1)(M − 2)` for `M ≥ 2`; the fold step keeps `n' = 4` and the
+  radius (`|E|` even, `≤ N − 2`); the one-line form `a_+ + a_− ≤ 2(N − M) = N`.
+- 91.5: `(M − 1)(Mm' − 2) = M²m' − Mm' − 2M + 2`.
+- 91.6: on a class with one agreement point `g(z²) ≠ 0` and `z = (r_γ(z) − c_e(z))/g(z²) ∈ F_h(z²)`; for `z` of `2`-power
+  order, `z ∈ ℚ(ζ_{2n'}, z²)` iff the order of `z` divides `2n'`; `μ_{2n'}` has `n'` antipodal classes; `M + 3 > n' = 2m' + 2`
+  iff `M ≥ 2m'`. The orbit of a point of odd index under `k ≡ 1 \bmod 2n/M` is a coset of `μ_{M/2}`. `(64, 8)` is inside
+  the regime, `(32, 4)` outside. The two things not proved are named in the text; **`γ ∈ F_h` is (H)**, and the item
+  should say so in its first line, since the title reads as if only the coefficients of `c` were assumed.
+- 91.7: `M ≥ 126` from `n = 2^{14}`; under (Core) the fold ends at `(2n', 2) = (256, 2)`.
+
+**6. `NOTE` — parametric discipline and 91.8.** 91.7 is an instantiation and may carry the numbers; the title and 91.8
+carry them too (`μ_{128}`, "levels `4, …, 64`"). Acceptable in a `[D]` item. In 91.8, *"no argument that sees densities
+sees the statement"* is `[D]` and I agree with it; *"the census must be right to `2`–`3` bits"* is the scoreboard's margin
+(O026 §162–§164: `2.35` bits) and should cite it.
+
+### Verdict
+
+`VERDICT (§91): commit with the FIXes` (1, 2, 3; the sentence of 4 and the first-line hypothesis of 5 recommended). No
+second pass. Nothing in the section is wrong; the three fixes are hypotheses and citations. **What §91 adds that was
+not banked:** the refined overlap and the singularity over every field, by two proofs; the reversal above it; the
+conditional regime `M ≥ 2m'`; the remark that the horizon does not move with `n`.
+
+**Open: (Core₂) at every level with `m' ≥ 3`; (H) and the rationality of close codewords; (HB); step 0; the accident
+budget. The prize is not proved.**
