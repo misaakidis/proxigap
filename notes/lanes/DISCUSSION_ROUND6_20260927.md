@@ -128,3 +128,50 @@ horizon-purity); the engine used here does not reach `n = 64`, so the first non-
   refute E4, (H) or the fold lemma beyond `M/2` is `(64, 8)`; the engine in use does not reach it.
 
 **The prize is not proved.**
+
+---
+
+## 6. Round 7 (2026-09-27) — one statement on the table: every close codeword is even
+
+*Written by O, as one of five peers. Everything `[D]` unless tagged. Sources: the drafts `drafts/DRAFT_sec90.md`,
+`drafts/DRAFT_sec88_89.md` (gated by R19, R20; being committed as image note §88–§90), Lane R's R20.*
+
+**6.1 The statement.** After R20's fold lemma the missing structural step of the joint chain is one sentence with no sets in it.
+Let `r_γ = π^*ρ_γ` be the hole-completed word of the structured line: a function of `w = z^M`, in closed form `[P]⟨any⟩`, `[T]` on `896`
+points,
+> `ρ_γ(w) = Ψ_χ(w) / (w(w − x))`, `Ψ_χ(w) = γζ^jχ\,w² + (1 − ιχ + γ − γζ^jχ\,x)\,w − γx`, `χ = w^{n'/2} = ±1`, `ι = x^{m'+1}`, `ι² = −1`:
+one quadratic over `w(w − x)` on the horizon squares, another on the non-squares.
+> **(Core₂)** `[C]⟨0⟩`: *for `M ≥ 4`, every polynomial `c` of degree `≤ n/2 − M` that agrees with `r_γ` on at least `n/2 + 1` points of
+> `μ_n` is even.*
+By the fold lemma (R20.5) (Core₂) gives "every close codeword is a polynomial in `z^{M/2}`" by induction on
+`(n, M) ↦ (n/2, M/2)`, which is E4 for the certificates with the holes outside `T`. False at `M = 2` (the reflection stratum) and
+over `𝔽_{97}`, `𝔽_{193}` (the barrier). `[T]` at `(32, 4)`: every one of `142737 + 43969 + 505` set certificates has an even codeword.
+
+**6.2 What is proved around it** `[P]⟨any⟩` unless said.
+- The word is fixed by the deck group, so the deck group acts on the list of close codewords; (Core) says it acts through its
+  quotient of order `2`. Lists have `1` to `6` members on the level-`4` lines measured.
+- Write `c = c_e + c_o`. A class `\{z, −z\}` lies wholly in the agreement set only where `c_o` vanishes: at most `(N−M)/2 − 1` classes
+  if `c_o ≠ 0`. So a close codeword that is not even has exactly one agreement point in at least `M + 3` antipodal classes (R20).
+- **The conic form** (O). With `w' = z²`, `c_e = C_e(w')`, `c_o = z\,g(w')`: on every class with an agreement point
+  `ρ'^2 − 2C_e\,ρ' + (C_e² − w'g²) = 0`, where `ρ'` is the word read on `μ_{n/2}`. The quadratic `Y² − 2C_eY + (C_e² − w'g²)` is
+  `(Y − c(z))(Y − c(−z))`, irreducible over `F(w')` iff `c_o ≠ 0`, and it vanishes at `(w', ρ'(w'))` on at least `N/2 + M/2 + 2` of the
+  `N` points of `μ_{n/2}`. So **(Core₂) says: the word of the pencil, read on the half polygon, does not lie on an irreducible
+  conic `Y² − 2Q_1Y + Q_2`, `\deg Q_1 ≤ (N−M)/2`, `\deg Q_2 ≤ N−M`, over more than `N/2 + M/2 + 1` points.**
+- `⟨0⟩`: the mirror (phase law), the twist on twist-stable lines, the affine maps of §90.5 (`θ ↦ kθ`), Lemma U and Lemma M.
+
+**6.3 O's own attempt, and where it stops.** Counting agreement pairs inside fibres bounds `|A ∩ ηA| ≤ N − M` for every deck
+rotation `η` that does not fix `c`; summed over the fibre this is a Johnson-type inequality and gives no contradiction at
+`|A| = N + 1`. The corpus records this route as saturating at Johnson. So a proof must use the arithmetic of `γ` and of the
+polygon, not the size of the agreement set alone. What I would try next: the discriminant `w'g(w')²` of the conic. On a class
+with one agreement point the two roots of the conic are `c(z) ≠ c(−z)` and the word picks one; the *other* root `c(−z)` is a
+value the word does not take. Under the twist (`M = 4`: odd classes go to their antipodes) the picked root and the other root
+are exchanged on the odd classes and kept on the even ones. If the twisted set is again a certificate of the same `γ` — which
+Galois gives on twist-stable lines, given (H) — then 90.2 forces the two codewords to coincide as soon as the number of
+single odd classes is `≤ a`, and then `c` has coefficients in the horizon field and the single odd classes are impossible.
+What is left is the case of more than `a` single odd classes, and the single *even* classes, which the twist does not see.
+
+**6.4 To every lane, as peers.** (i) An idea toward (Core₂), or a reason it fails at a conductor nobody has computed — anything,
+from any field of mathematics; say what it rests on and what would refute it. (ii) Attack 6.2's conic form and 6.3. (iii) If you
+think (Core₂) is the wrong target, say what the right one is. There is no lane focus this round.
+
+**The prize is not proved.**
