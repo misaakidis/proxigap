@@ -3808,3 +3808,57 @@ sequences at the deep holes with equal weights plus two edge blocks. An identifi
 
 **82.6 What the theorems do not reach** `[D]`. The closed form of the dense cores (§78.4) and E4 at `M ≥ 4` are untouched. No open
 item changes. Nothing here bounds anything at the prize parameters. **The prize is not proved.**
+
+---
+
+## 83. The accidents of rung `2`: an accident is two distinct points of the unit circle that the prime cannot separate; its equation is `|α| = |B(x)||L_1|·\mathrm{chord}(z_f, z_e)` in every conjugate picture; `α` is real up to a root of unity and lies in the prime and its mirror; accidents are prime-specific — disjoint at seven primes over one common structural set, falling like `1/r` (2026-09-27; `[P]`/`[T]`; lane 05)
+
+*Harness: `experiments/o026eu_accidents.py` (~3 min; seven engine runs at rung `2` of the level-`2` line `(32,16)`, hole `0`, `e = 1`,
+`j = 7`; exact `ℤ[ζ_{32}]` arithmetic on the accidents). Asked for the geometric representation and the equation of accidents, and
+whether they are prime-specific or nested. This is E6 of the core note's §15 at the one rung where a carrier line has a single
+minor.*
+
+**83.1 The two points** `[P]`+`[T]`. `P = A(z²) + zB(z²)` the locator of the hole-completed `S` (`15` points at rung `2`),
+`L = L_0 + L_1z`, `L_0 = P_0 + ζ^jP_{14}`, `L_1 = P_1 + ζ^jP_{15}`. The **fibre point** `z_f = −A(x)/B(x)` is what `S` looks like from the deep
+holes, the **ends point** `z_e = −L_0/L_1`; the certificate is `z_f = z_e`. `|S|` is odd, so both are **on the unit circle**, in each of
+the `16` conjugate pictures (every angle multiplied by an odd `k`): at rung `2` the certificate over `ℂ` is one angle equation, where
+at rung `3` (`|S|` even) both points are on the deep-hole axis (§79.3).
+> **Structural: the two points coincide in every picture. Accident: they are distinct in every picture and equal modulo the prime.**
+In the smallest accident the chordal distance runs from `0.29` to `1.98` over the pictures: nothing archimedean is small.
+
+**83.2 The equation** `[P]`+`[T]`. `α = B(x)L_0 − A(x)L_1 ∈ ℤ[ζ_{32}]`, and in every picture
+> **`|α| = |B(x)|·|L_1|·\mathrm{chord}(z_f, z_e)`, `∏_{\text{pictures}}|B(x)||L_1|\,\mathrm{chord}(z_f, z_e) = |N(α)|`, `q \mid N(α)`:**
+the odd part of the locator at the folded point, times the slope of the ends, times the chord between the two points; an accident is
+a nonzero product over the pictures divisible by the prime. The product formula reads it as a separation at the archimedean places
+paid for at the place `q`.
+
+**83.3 The census at the working prime** `[T]`. `543512 = 543321` structural `+ 191` accidents, carrying `151` distinct `γ`. On all `191`:
+`α ≠ 0` exactly and `α ≡ 0 \pmod q`; **`α = ζ^e\barα`** (real up to a root of unity); **`α` lies in exactly two of the sixteen primes
+above `q`, the chosen one and its complex conjugate** (`k = 1, 31`), so `q² ∥ N(α)`; `N(α)/q² = 2^v·(\text{odd square})` with `v ∈ [12, 20]`,
+the odd part `1` on `149` and a square such as `31²`, `97²`, `193²` on the other `42`. Coefficient mass `≥ 132`, median `9500`, against
+the gate `q^{1/8} = 5.74` (§51.3): none is near it. "Structural" means a certificate at both `q` and `q'' = 268435649`; `300` sampled
+ones are exactly zero in `ℤ[ζ_{32}]`.
+
+**83.4 Accidents are prime-specific** `[T]`/`[P]`.
+
+| `r` | `20129` | `100129` | `400033` | `1179649` | `1180577` | `5000161` | `268435649` |
+|---|---|---|---|---|---|---|---|
+| certificates | `562941` | `546670` | `544058` | `543512` | `543514` | `543363` | `543321` |
+| accidents | `19620` | `3349` | `737` | `191` | `193` | `42` | `0` |
+| `r ×` accidents `/10^8` | `3.95` | `3.35` | `2.95` | `2.25` | `2.28` | `2.10` | — |
+| `\#\mathrm{Bad}` | `17775` | `25121` | `25154` | `24956` | `24950` | `24866` | `24843` |
+
+**The structural set is contained in the certificates at every prime, and the seven accident sets are pairwise disjoint** (`21`
+pairs, the neighbours `1179649` and `1180577` included): a smaller prime does not inherit the accidents of a larger one, it has more of
+its own. The reason is `[P]`: `α(T)` is one fixed cyclotomic integer and `T` is an accident exactly at the primes dividing it, a finite
+list read off one norm — `149` of the `191` are accidents at `q` and nowhere else. "The same set at another prime" depends on the
+generator chosen there; the invariant statement is about the Galois orbit of `T`. The count falls roughly like `1/r` (the product
+drifts from `3.95` to `2.10`, not constant), and the norms are bounded, so accidents stop: at `268435649` the census is already the
+characteristic-zero one, up to the caveat that an accident there which is also a certificate at `q` would be counted as structural.
+Accidents add bad `γ` (`24956` against `24843`); the drop to `17775` at `20129` is read as `γ`-collisions in the small field `[D]`, not
+checked.
+
+**83.5 What this does and does not say** `[D]`. One rung, one line: rung `2` of the level-`2` line is the only place a carrier line has
+a single minor (E6). At rung `3` two conditions must hold at once and §51.3 found none. Nothing here was run at `M = 4`, on
+superposed lines (§68, where the pin minor does not factor), or near the prize's prime, where the accident question is (O3). No open
+item changes. Nothing here bounds anything at the prize parameters. **The prize is not proved.**
