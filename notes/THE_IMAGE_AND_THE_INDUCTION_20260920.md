@@ -3620,3 +3620,95 @@ points the defect, reflection at `M = 2` puts the one ends point at the centre o
 and one shifted band to `L`, the fold halves the fibre and the bands together, and the field enters when the equivalence holds only
 modulo `q`. E4 in this language: the ends points of a non-periodic polygon set are never fibre-equivalent to it at `M ≥ 4`. No open item
 changes. **The prize is not proved.**
+
+---
+
+## 79. The two antipodal axes: the Fourier transform of each word of the structured line is a pair of points; the deep holes are antipodal, the ends spikes only look it (short by `M`); on the sphere both pairs are antipodal, the Cayley map is the quarter-turn between the two axes, the certificate is `∏c(s) = c(z_0)`, and free and dihedral are the ends point at the two ends poles (2026-09-27; `[P]`/`[T]`; lane 05)
+
+*Harness: `experiments/o026em_antipodal_axes.py` (~1 min). Prompted by the remark that Fourier takes the wave and gives two points
+which look antipodal. `χ(y) = y^{n/2} = ±1` is the sheet character, `a(z) = −1/z̄` the antipodal map of the Riemann sphere, `N = n/2`.*
+
+**79.1 The two words as waves** `[P]`+`[T]`. With `c̃` the hole factor, on the polygon
+> **ends word `= c̃(y)\,(1 + ζ^jχ(y)\,y^M)`, evaluation word `= c̃(y)\,\dfrac{1 − x^{D'}χ(y)}{1 − x\,y^{−M}}`, `x^{D'} = ζ^{n/4}`**
+exactly, on all `32` points for `M = 2, 4, 8` and all `32` twists (`3072` triples). The Fourier transform of the ends word is the spike
+pair at syndrome indices `0` and `n/2 − M`; that of the evaluation word is the `M` deep holes, at `M = 2` the pair `±u`.
+**The deep holes are antipodal; the ends spikes look antipodal and are short of the antipode by the period `M`** — which is why the ends
+wave is the sheet character times the fold map `y^M`, twisted by `ζ^j`, and not a function of the sheet alone.
+
+**79.2 Mirror pair and half-turn pair** `[P]`. Any two points `k, l` of the frequency cycle are a mirror pair about their midpoint,
+`ay^k + by^l = y^{(k+l)/2}(ay^{d/2} + by^{−d/2})`, a carrier times an envelope; they are a half-turn pair iff `d = k − l = n/2`, and then
+the envelope is constant on each sheet. "Looks antipodal" is the reflection reading and "is antipodal" the rotation reading of one
+pair; they agree only at `d = n/2`.
+
+**79.3 On the sphere both pairs are antipodal, and the Cayley map is the quarter-turn** `[P]`+`[T]`. `a(u) = −u` and `a(0) = ∞`: at
+`M = 2` the line is the pencil of two perpendicular axes, the deep holes on the equator and the poles `0, ∞` of the ends atom (§67.3).
+`c(s) = (s − u)/(s + u)` commutes with `a` (so it is a rotation of the sphere), sends `±u` to `0, ∞` and `0, ∞` to `∓1`, and sends the
+polygon to the imaginary great circle, `\overline{c(s)} = −c(s)` exactly (§58.3's tangents). In that chart
+> **the rung-3 certificate is `∏_{s∈S}c(s) = c(z_0)`**, `z_0` the ends point of §78.2,
+on all `50305` certificates with `p_1 ≠ 0`. With `|S|` even the left side is fixed by the conjugation, so `z_0` is on the deep-hole axis:
+`λ = z_0/u` is conjugation-fixed **exactly modulo `q`** on all `50305` (§78.2 had this over `ℂ`) — the extra row is the reality of an
+even product of imaginary numbers.
+
+**79.4 Free and dihedral are the two ends poles** `[P]`+`[T]`. `z_0 = ∞` (`p_1 = 0`, `∏c = 1`) on the `5005` free certificates;
+`z_0 = 0` iff `ω = −ζ^j` iff `∏c = −1`, on `7981`. The two strata with a closed form are the ends point sitting on one of its own two
+antipodal atoms; pinned and dense are the rest of the real great circle through them.
+
+**79.5 The `±` is the deck character of the fold, and the two domains are dual** `[P]`. The sphere is the pole domain (the `z`-sphere of
+`Σ_ls_lz^{−l−1}`, §67.3), not the frequency domain, which is the cycle `ℤ/n` of syndrome indices. `±u` are the two lifts of the folded
+point, `u² = x`: the `±` is the deck involution of `y ↦ y²`, and the evaluation functional splits into its two characters, the fibre sum
+and the twisted fibre difference (§74.1). The two antipodal maps are exchanged by Fourier: multiplying a word by `χ` translates its
+spectrum by `n/2`, and the half-turn `y ↦ −y` multiplies the spectrum by `(−1)^l`. So the ends spikes are the antipodal pair `(0, n/2)`
+of the `χ`-twist moved back by `M` by the factor `y^M`, which is the coordinate of the level-`M` horizon. On the sphere `a` is the
+half-turn composed with the inversion in the circle: on the circle it is the deck involution (the deep holes), off it it exchanges
+`0` and `∞`, the low and the top end of the locator, which is the conjugation `P_k = ω\overline{P_{|S|−k}}` — the deep holes are
+antipodal through the rotation, the ends poles through the mirror (79.2).
+
+**79.6 No polygon symmetry exchanges the poles** `[P]`+`[T]`. `c(−s) = 1/c(s)`, `c(x/s) = −c(s)`, `c(−x/s) = −1/c(s)` exactly. For `|S|`
+even the half-turn and the perpendicular mirror invert the product and the mirror about the deep-hole axis fixes it; `−1/∏c`, the
+antipode of the ends point, is reached by none (all `55310` certificates). The exchange of the free and the dihedral pole is not a
+symmetry of the polygon: it changes the parity of the number of sign flips. No open item changes. Nothing here bounds anything at
+the prize parameters. **The prize is not proved.**
+
+---
+
+## 80. Moments, not coefficients: the ends polynomial is the moment polynomial of `S`, the level-`M` certificate is one divisibility `(z^M − x) \mid P_S + γL_S`, and at `M = 2` it is two real equations in the direction and length of the centroid and the tangent product from the deep hole (2026-09-27; `[P]`/`[T]`, the readings `[D]`; statement supplied, checked and qualified by lane 05)
+
+*Harness: `experiments/o026eo_moment_form.py` (~2 min). The statement was supplied as text and banked on request; what the harness
+confirms is tagged `[T]`, what it qualifies is said in place, what it does not reach is tagged `[D]`/`[C]`. `S` is the hole-completed
+set, `|S| = n/2 − 2` even.*
+
+**80.1 The general form** `[P]`+`[T]`. The locator of a set on the circle is self-inversive, `P_k = ω\,\overline{P_{|S|−k}}`, so the low block
+is the conjugate of the top records and
+> **`L_S(z) = ω(S)\,\overline{Q}_{M−1}(z) + ζ^j z^{M−2}Q_{M−2}(1/z)`, `Q_k(w) = Σ_{i≤k}(−1)^ie_i(S)w^i`.**
+The ends points are the **moment points** of `S`: cut out by `e_1, …, e_{M−1}` (equivalently the first `M−1` power sums) and the angular
+sum `ω`, nothing else. The certificate at level `M` is one divisibility,
+> **`(z^M − x) \mid P_S(z) + γ\,L_S(z)`**,
+§66's remainder form with the ends written in moments. Both on every certificate, with the engine's own `γ`: `55310` (`M = 2`, rung `3`),
+`82871` (`M = 4`, rung `5`), `79` (`M = 8`, rung `9`).
+
+**80.2 Periodic sets** `[P]`+`[T]`. A coset of `μ_M` has `e_i = 0` for `0 < i < M`, so for `S = ` cosets `⊔ K` with `|K| < M` the moments
+below `M` are those of `K`, `L_S ∝ P_K`, and the divisibility is automatic: `5005` (`M = 2`, `K` empty, `L` constant), `613` (`M = 4`), `79`
+(`M = 8`). **Qualification:** "the moment points are the defect" is this case. The pinned stratum of `M = 2` has `|K| = M = 2`; there the
+fibre sees `K` (`P(u)/P(−u) = K(u)/K(−u)`, §78.2) and the single moment point `z_0` is fibre-equivalent to `K` without being it.
+
+**80.3 The two real equations at `M = 2`** `[P]`+`[T]`. With `ψ` the deep-hole angle, `Δ = θ_j − θ_ω`, `T(S) = ∏_s\tan\tfrac{ψ − θ_s}{2}`:
+> **(i) `\arg p_1 ≡ ψ − Δ/2 \pmod π`; (ii) `T(S) = \dfrac{1 − λ}{1 + λ}`, `λ = 2\cos(Δ/2)/ℓ`,** `ℓ` the signed length of `p_1` along that direction,
+on all `50305` certificates with `p_1 ≠ 0`; equivalently `λ = (1 − T)/(1 + T)`, the Cayley transform being an involution. In §79's chart
+`∏c = −T` (`|S| ≡ 2 \bmod 4`). Free: `T = −1` on `5005` (seven antipodal pairs, `\tan·(−\cot)`); `ω = −ζ^j`: `T = 1` on `7981`.
+`λ = z_0/u` does not depend on the branch of `Δ/2`; the sign of `ℓ` alone does. Branch-free: `λ > 0` on `25887`, `λ = 0` on `7981`, `λ < 0`
+on `16437`; `|λ| < 1` (`T > 0`, the moment point inside the circle) on `28570`, `|λ| > 1` on `21735`. **The supplied split of the
+orientation of `ℓ`, `27070 / 23235`, is not reproduced** `[X]`: with `Δ` unreduced and `θ_ω ∈ [0, 2π)` it is `27103 / 23202`; the other
+branches tried give `25722 / 24583`, `28557 / 21748`, `29623 / 20682` (scratch run). The total and both equations are unaffected.
+
+**80.4 The fold and the rung on moments** `[P]`/`[D]`. `p_{2k}(S) = p_k(S²)`: the even moments are the moments of the horizon set, in
+records `e_S(z)e_S(−z) = e_{S²}(−z²)` (checked on `2000` certificates) `[P]`; the odd moments are the sheet data, and the split is the
+two spike pairs of §74.1 `[D]`. Adding a point updates the records by one Newton step, §72's shift `[D]`.
+
+**80.5 What it buys** `[D]`/`[C]`. The level-`M` theory is one divisibility between a polynomial of degree `|S|` and one built from `M − 1`
+moments — a linear-prediction statement about the folded record sequence, with no phases, rows or ends functional in it. E4 in this
+language `[C]`: the folded record sequence of a polygon set is predictable from its first `M − 1` records only when the set is
+periodic. At `M = 2` the certificate is two real equations in three real quantities of the set; the dense core law of §78.4 asks which
+polygon subsets realise a given point of the curve (ii), and §78.3's rational-direction criterion is (i) read on the residual. As
+supplied and not checked here `[D]`: on two-atom pencils (supplied with the reference "§146"; in this note the two-atom lines are
+§68 and §71) equation (i) is replaced by a second tangent product, which would be why they carry no dihedral stratum. No open item
+changes. Nothing here bounds anything at the prize parameters. **The prize is not proved.**
