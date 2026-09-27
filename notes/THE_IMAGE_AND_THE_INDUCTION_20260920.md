@@ -3712,3 +3712,99 @@ polygon subsets realise a given point of the curve (ii), and §78.3's rational-d
 supplied and not checked here `[D]`: on two-atom pencils (supplied with the reference "§146"; in this note the two-atom lines are
 §68 and §71) equation (i) is replaced by a second tangent product, which would be why they carry no dihedral stratum. No open item
 changes. Nothing here bounds anything at the prize parameters. **The prize is not proved.**
+
+---
+
+## 81. The bands and the total wave: codewords are the band below the Nyquist frequency, which is the sheet character; the antipode of the code band is the syndrome band and its mirror is the dual code; the ends word is the two edges of the syndrome band; the total wave `(u + γw)·V_T` carries the remainder form in its harmonics `−1..−M` and on a certificate is two antipodal bands with two antipodal gaps; where the polygon lives and what the prime does (2026-09-27; `[P]`/`[T]`, the readings `[D]`; lane 05)
+
+*Harness: `experiments/o026eq_total_wave.py` (~30 s). Asked how codewords get their antipode, what their frequency and the sampling
+frequency are, how the prime is involved, where the polygon lives and what the total wave is. Frequencies are exponents of `y` on
+the polygon, mod `n`; in the engine's convention syndrome `l` sits at frequency `n − 1 − l`; `N = n/2`.*
+
+**81.1 The bands** `[P]`+`[T]`. The polygon samples the circle at rate `n`; the Nyquist frequency is `n/2` and `y^{n/2} = χ(y)`, the sheet
+character. A codeword is a polynomial of degree `< N`: **the code is the band `[0, n/2)` below Nyquist, the syndromes are the band
+`[n/2, n) ≡ [−n/2, 0)`** — a word is an analytic part (the codeword) plus an anti-analytic part (the syndromes), and §67.1's Hankel form
+is the Hankel operator of that splitting.
+
+**81.2 The two antipodes of a codeword** `[P]`+`[T]`. In position, `y ↦ −y` keeps the code and negates the odd coefficients; its two
+characters are the fold, `f = f_e(y²) + yf_o(y²)`. In frequency, `l ↦ l + n/2` is multiplication by `χ` and
+> **`χC` is the syndrome band, `C ∩ χC = 0`, `C ⊕ χC` is every word** (rank `32`):
+a codeword has no antipode inside the code; the antipodes of the codewords are the pure-syndrome words. The bilinear pairing pairs
+`a` with `−a`, so **the dual code is the band `[1, n/2] = yC`**, the mirror of the antipodal band: the Hermitian complement is the
+half-turn of the code band, the bilinear dual its reflection (§79.2 once more).
+
+**81.3 The ends word is the two edges of the syndrome band** `[P]`+`[T]`. For `M = 2, 4, 8` and all `32` twists the ends word is supported
+exactly on the blocks `[n/2, n/2 + M)` and `[n − M, n)`, the evaluation word on the whole band `[n/2, n)`. The code band and the syndrome
+band meet at the frequencies `0` and `n/2`, which are antipodal; each block touches one of them from the syndrome side. The edges
+are antipodal, the blocks are a mirror pair about the centre of the band, and the width `M` is §79.1's shortfall. **The line is a
+wave across the syndrome band plus `γ` times the band's two edges.**
+
+**81.4 The total wave** `[P]`+`[T]`. `f_γ = (u + γw)·V_T` on the polygon. On `200` random `(T, γ)` at each of `M = 2, 4, 8`,
+> **`n·F_{−(k+1)}[f_γ]` is coefficient `M − 1 − k` of `P_S \bmod (z^M − x) + γL_S`, `k < M`:**
+§80.1's divisibility is the vanishing of the harmonics `−1, …, −M` of the total wave, and the extra row of rung `M + 1` is the harmonic
+`−(M+1)`. A certificate at rung `a = (n − N) − t` is the key equation, `f_γ = c·V_T` with `c` a codeword: the word agrees with one
+codeword on the `19` points off `T` on `100` of `100` sampled rung-`3` certificates and on `0` of `100` random `(T, γ)`.
+
+**81.5 Two antipodal bands, two antipodal gaps** `[T]`/`[D]`. With the pure-syndrome representative of the word, on **all `55310`**
+rung-`3` certificates of the level-`2` line (`t = 13`, `a = 3`) the harmonics `29, 30, 31` vanish (the certificate) and `13, 14, 15` vanish
+(degree count alone — also on `1000` random `(T, γ)`, where `29..31` do not): the spectrum is the bands `[0, 13)` and `[16, 29)`, antipodal
+copies of width `t`, separated by the gaps `[13, 16)` and `[29, 32)` of width `a`, one free and one earned. The dark set is exactly
+the two gaps on `50259`; every odd frequency is dark as well on the `5005` free certificates (seven antipodal pairs, the wave is even);
+and on `46` the pair `\{6, 22\}` is dark too — a mirror pair under `m ↦ −4 − m`, the reflection whose two centres `14` and `30` are the
+centres of the gaps, and antipodal because it sits a quarter-turn from them. *The free gap belongs to the representative: a codeword
+added to the word fills it and leaves the earned gap alone.* The `46` are not classified here `[D]`.
+
+**81.6 Where the polygon lives, and the prime** `[P]`/`[D]`. The polygon is `μ_n ⊂ ℤ[ζ_n]` and is seen at three places: archimedean
+(`ℤ[ζ] → ℂ`, the regular `n`-gon on the equator of the sphere: angles, chords, mirrors), unramified (`ℤ[ζ] → F_q`, the subgroup of order `n`
+of the `(q−1)`-gon `F_q^*`: the code and the censuses; choosing `g` is choosing one of the `16` primes above `q`), ramified (the prime
+above `2`, where every `ζ^k ≡ 1` and the polygon is one point: valuations). The deep holes are one level up, in `ℤ[ζ_{2n}]`, between
+the samples. `q − 1 = 9·2^{17}`: the `2`-power tower stops at `μ_{2^{17}}`, `P^1(F_q)` is the big circle plus the two poles, and `χ`
+extends to the Legendre symbol `z^{(q−1)/2}`. **The prime cannot tell radius from angle**: over `ℂ` the ends point `z_0 = λu` is off the
+circle (`|λ| ≠ 1` always), modulo `q` it is a `(q−1)`-th root of unity. A structural certificate is an identity in `ℤ[ζ]`; an accident is a
+nonzero algebraic integer divisible by the chosen prime (§68). Conjugation modulo `q` is formal, `s ↦ s^{−1}` on roots of unity. No open
+item changes. Nothing here bounds anything at the prize parameters. **The prize is not proved.**
+
+---
+
+## 82. The classical theorems: Cotes gives the fold and `γ^M = ∏_s(x − s^M)/\mathrm{Res}(L_S, z^M − x)` on every stratum; Thales, the inscribed angle, Apollonius and the power of a point give the two real equations of `M = 2` and the equivalence — even split by the deep-hole diameter, ends point inside the circle, centroid longer than the twist chord (2026-09-27; `[P]`/`[T]`; lane 05)
+
+*Harness: `experiments/o026es_classical_theorems.py` (~1 min). Asked what the locator is, for its geometric and trigonometric
+equations, and then to use the classical theorems.*
+
+**82.1 The locator in three forms** `[P]`. `P_S(z) = ∏_{s∈S}(z − s)`; its coefficients are the records, the bottom one the angular sum `ω`,
+the next-to-top `−p_1`; it is self-inversive, `P_k = ω\overline{P_{|S|−k}}`. *Geometric*: `|P_S(z)|` is the product of the distances from `z`
+to `S`, `\arg P_S(z)` the sum of their directions, `\log|P_S|` the potential of unit charges on `S`. *Trigonometric*: on the circle
+`P_S(e^{iφ}) = i^{|S|}e^{i|S|φ/2}e^{iΣθ_s/2}\,V(φ)`, `V(φ) = ∏_s2\sin\tfrac{φ − θ_s}{2}` real — the phase carries the angular sum only, the
+set is in the zeros and the amplitude of `V`. The certificate at `M = 2` in the three forms: `(z² − x) \mid P_S + γL_S` (§80.1);
+`P(u)/P(−u) = (u − z_0)/(−u − z_0)` (§78.2); §80.3's (i) and (ii).
+
+**82.2 Cotes** `[P]`+`[T]`. `∏_t(z − u_t) = z^M − x` (the chord product of a regular polygon), hence
+> **`∏_tP_S(u_t) = ∏_{s∈S}(x − s^M)`**: the product of the locator over the deep-hole fibre is the folded locator at the folded point.
+On every certificate: `55310` (`M = 2`), `82871` (`M = 4`), `79` (`M = 8`). A coset of `μ_M` is a regular `M`-gon, its locator `z^M − s^M` is
+constant on the fibre: the rotation mechanism is Cotes' theorem.
+
+**82.3 `γ^M` in closed form on every stratum** `[P]`+`[T]`. Taking the product of `P_S = −γL_S` over the fibre,
+> **`γ^M = \dfrac{∏_{s∈S}(x − s^M)}{\mathrm{Res}(L_S, z^M − x)}`, `\mathrm{Res} = ∏_tL_S(u_t) = ℓ^M∏_i(z_i^M − x)`,**
+with the engine's `γ` on all `55310 + 82871 + 79` certificates, the resultant never zero. At `M = 2`
+`γ² = ∏_s(x − s²)/(L_0² − xL_1²)`, and in modulus
+> **`|γ|² = ∏_s|x − s²| \big/ \big|\,|ω + ζ^j|² − |p_1|²\big|`:** the chord product on the horizon over the difference of the squares of
+> the twist chord and the centroid.
+This covers the dense stratum, which §58.1 and §58.4 do not, and reduces to §58.1 on the free stratum (`p_1 = 0`). It determines `γ`
+up to an `M`-th root of unity, and says what `γ` is once a certificate exists, not which sets are certificates.
+
+**82.4 Thales, the inscribed angle, Apollonius, the power of a point** `[P]`+`[T]`. At `M = 2`, on the `50305` certificates with `p_1 ≠ 0`.
+*Thales*: `±u` is a diameter, every polygon point sees it at a right angle, `(u − s)/(−u − s)` is imaginary (§58.3, §79.3).
+*Inscribed angle*: the sign of `T(S)` is `(−1)^{N_+}`, `N_+` the number of points of `S` on the arc from `u` to `−u`. *Apollonius*: the
+circles `|z − u|/|z + u| = r` and the circles through `±u` are the bipolar coordinates of the foci `±u`, and the modulus equation is
+additive in them, `Σ_s\log|\tan\tfrac{ψ − θ_s}{2}| = \log\big|\tfrac{1 − λ}{1 + λ}\big|`. *Power of a point*: the power of `z_0 = λu` is `λ² − 1`, and
+`|ω + ζ^j|² − |p_1|² = |p_1|²(λ² − 1)`. Together, on a certificate,
+> **`N_+` even `⟺` the ends point is inside the circle `⟺` `|p_1| > |ω + ζ^j|`:**
+all three on `28570`, none on `21735`, no mixed case. The first is a parity count on the set, the third a comparison of two lengths;
+the certificate is what ties them.
+
+**82.5 Prony** `[P]`. The certificate is Prony's statement: on the window the syndromes of the line at `γ` are a sum of `t` geometric
+sequences with ratios the points of `T`, and `V_T` is their annihilator. On the structured line the left side is `M` geometric
+sequences at the deep holes with equal weights plus two edge blocks. An identification, no new fact.
+
+**82.6 What the theorems do not reach** `[D]`. The closed form of the dense cores (§78.4) and E4 at `M ≥ 4` are untouched. No open
+item changes. Nothing here bounds anything at the prize parameters. **The prize is not proved.**
