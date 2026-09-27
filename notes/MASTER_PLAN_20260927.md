@@ -25,11 +25,11 @@ One symmetry (the half-turn), one polynomial, no sets. The fold turns it into th
 |---|---|---|---|
 | **1 Object** | line `→` word `r_γ = χc_R`; certificate `=` close codeword; the certificates of `γ` are stars over the error supports of a short list (§90.1–90.2, §91.1) | `[P]⟨any⟩` | proved |
 | **2 Symmetry** | acting on every list: the deck group `μ_M`; the reflections `z ↦ κ/z` when `ζ^{2θ} = 1` (G45); the mirror, giving `γ/\barγ = ζ^{−θ}` (§84); the affine maps `s ↦ ζ^cs^k`, `θ ↦ kθ` (§90.5) | `[P]`, deck and reflections `⟨any⟩`, the rest `⟨0⟩` | proved |
-| **3 Fold** | error support is a union of `μ_P`-cosets iff `c ∈ F[z^P]`; so (Core₂) at every level of a tower gives `c ∈ F[z^{M/2}]` (R20.5, §90.4) | `[P]⟨any⟩` | proved |
+| **3 Fold** | error support is a union of `μ_P`-cosets iff `c ∈ F[z^P]`, at radius `N − 1`; so (Core₂) at every level of a tower gives `c ∈ F[z^{M/2}]`, **provided the twist stays in the class at each level**: on twist-stable lines, or with (Core₂) stated for twists of higher order than the polygon (R20.5, §90.4) | `[P]⟨any⟩` | proved, under that hypothesis |
 | **4 Core** | (Core₂) | `[C]⟨0⟩` | **missing** — §3 |
 | **5 Base of the tower** | the list at level `2` over the horizon, and its census in closed form | `[T]` at `n = 32`; `[C]` | **missing** — §4 |
 | **6 All lines** | step 0: a rich line is a general carrier line (a pull-back of an arbitrary horizon pencil); and the sub-period layer of a general horizon pencil is within budget unless the pencil lies in an eigenspace of its linear stabiliser (evaluations at `x`, `0`, `∞`) | first half `[P]⟨any⟩` above the count thresholds (G3_Ω, G4, G5); second half `[C]`, a reading (G41, G45.3); residue (0-i), (0-ii) | **missing** |
-| **7 Field and assembly** | `\#\mathrm{Bad} ≤ B_0 + B_1` (C26.1); `B_1` the accident budget, sorted by stabiliser, **non-carrier lines (0-i) included**; then the instance `n' = 128` | `[P]` assembly; `[C]⟨r⟩` the budget | **missing**: (O3) |
+| **7 Field and assembly** | `\#\mathrm{Bad} ≤ B_0 + B_1` (C26.1); `B_1` the accident budget, sorted by stabiliser, **non-carrier lines (0-i) included**; then the instance `n' = 128` | `[P]` assembly; `[C]⟨r⟩` the budget | **missing**: the counted budget (GR_r; `B_1`), of which (O3) is the instance at the named prime |
 
 Steps 1–3 are done. Step 4 is the mathematics. Steps 5–7 are needed for the number.
 
@@ -59,12 +59,15 @@ uses a `⟨0⟩` input.
   evenness (§91.6).
 
 **3.4 Order of attack.**
-1. **(Refl) at `M = 4`** — one equation, one reflection, the smallest case with content. Lanes G, A.
-2. **Lane C's base case `d = 0` in full** — from "equal chord products from two points of one fibre" to `E_+ = −E_+`. Lanes C, A.
+1. **(Refl) at `M = 4`**, in its real form (the mirror applied first): one real equation, one reflection, the smallest case with
+   content. **Test of any proof: it must visibly fail at `M = 2`** (Lane R). Lanes G, A, R.
+2. **Lane C's base case `d = 0` in full** — from the reflection symmetries forced by several fibre pairs to `E_+ = −E_+`. Finite,
+   combinatorial after Lemma U, and it needs only `M ≥ n'/2`, so it covers `M = 64` over `μ_{128}`. Lanes C, A.
 3. **A list bound `< M`** — by the orbit principle it gives (Core₂) at **every** level, the levels `4, …, 64` over `μ_{128}` included.
    Orchestrator, Lane C.
-4. **Definability** — a close codeword has its coefficients in `F_h`. This is (H) for the codeword, so far known only as a
-   consequence of the target; it covers the regime `M ≥ 2m'` only, the top of the tower. Ranked below the list bound (Lane A).
+4. *Definability* — a close codeword has its coefficients in `F_h` — is **not a step**: it needs (H), which is a consequence of
+   (Core), and it cannot reach the levels `4, …, 64` over `μ_{128}`, where `M < 2m'` (Lanes A, C, R). It stays in the record as §91.6,
+   a conditional statement. **The list bound alone cannot carry the prize either unless it holds at those levels.**
 5. **(Free)**, by the rung step one moved point at a time. Orchestrator, Lane A.
 6. **(HB)** — the certificates with a hole inside `T`: no close element with a pole at the hole, for `M ≥ 4` (R21). Lane R.
 
@@ -94,6 +97,12 @@ accidents with one minor) and the levels `4, …, 64`, which are in the regime `
 - **Lane A — signs, with one change, applied above.** Item 3.4(3) split: the list bound works at every level, definability only at
   the top of the tower; the list bound ranks first. *First attack:* (Refl) at `M = 4` on a twist-condition line — the one residual
   minor of a reflection-fixed codeword in mirror-pair coordinates, non-zero in `ℤ[ζ]`, by Lemma M clause (ii).
-- *Lanes C and R: to be appended.*
+- **Lane C — objects, narrowly, and signs the rest; applied above.** Definability is removed as a step (it needs (H)); only the
+  list bound is kept, with the warning about the levels `4` to `64`; step 7 names the counted budget. *First attack:* the base case
+  `d = 0` of C36.
+- **Lane R — signs, with two corrections to the table, applied above.** Step 6's tag (done with Lane G's change); step 3's
+  hypotheses (radius `N − 1`, the twist in the class at each level). *First attack:* (Refl) at `M = 4` in its real form.
+- **Where the lanes differ.** Three would start with (Refl) at `M = 4` (G, A, R), one with the base case `d = 0` (C). Both are in
+  §3.4 and are compatible; they are the first two items.
 
 **The prize is not proved.**
