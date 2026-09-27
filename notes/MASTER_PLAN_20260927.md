@@ -106,3 +106,123 @@ accidents with one minor) and the levels `4, …, 64`, which are in the regime `
   §3.4 and are compatible; they are the first two items.
 
 **The prize is not proved.**
+
+---
+
+## 7. The plan in mechanisms (later statement; it wins over §2–§3 where they speak in cases)
+
+*Asked that everything be explained by mechanisms and not by sub-cases in `j`, `M`, and that conjectures be stated as such. No
+statement below distinguishes a level or a twist. `[D]` unless tagged. Sent to the four lanes for feedback; answers in §8.*
+
+**7.1 The mechanisms, all proved.**
+
+| mechanism | what it says | tag |
+|---|---|---|
+| **the fold** | the word of a rich line sees the polygon only through `z ↦ z^M`: it is constant on the fibres, which are the orbits of the deck group | `[P]⟨any⟩` |
+| **the sheet** | the word is the sheet character times a codeword: it has two centres, `+c_R` and `−c_R`, one per sheet, and is not a codeword only because of the sheet | `[P]⟨any⟩` |
+| **padding** | the certificates of one parameter are the stars over the error supports of a short list of codewords; a rung is a count of padding points; adding a point is a first-order filter, removing one leaves its pure tone | `[P]⟨any⟩` |
+| **the symmetries of the word act on its list** | rotation (the deck group), reflection (inversion through the folded point), the mirror (inversion with conjugation), the octave (Galois composed with the rotation that restores the folded point) | `[P]`; rotation and reflection `⟨any⟩` |
+| **the twist defect** | one invariant `θ` of a line over its folded point: it is the angle of the phase law, it says which reflections exist (`2θ = 0`), and the octave multiplies it by odd numbers | `[P]` |
+| **symmetry of the support is algebra of the codeword** | the error support is stable under a subgroup of rotations iff the codeword is a polynomial in the corresponding power | `[P]⟨any⟩` |
+| **the smooth domain** | additive: sums of roots of unity vanish only by antipodal pairs; multiplicative: chord products from a deep hole factor uniquely; ramified: every chord from a deep hole is the same prime times a unit | `[P]⟨0⟩` |
+
+**7.2 The conjectures.**
+
+> **Conjecture I (the symmetry conjecture)** `[C]⟨0⟩`. *A codeword close to the word keeps the rotations of the word, up to one bit:
+> its stabiliser in the deck group has index at most two.*
+
+Uniform in the level. Where the deck group has order two it says nothing, and that is where the reflection stratum lives; one
+level up it says "every close codeword is even"; with the fold it is the structure theorem (E4) at every level. *The mechanism
+proposed for the one bit:* the folded point is a half-point of the horizon; one level below it has two square roots, and the
+word — which has its poles on the fibre over the folded point — can tell those two apart and nothing finer. **This explanation is
+itself a conjecture; no lane has derived the bit from it.**
+
+> **Conjecture II (no accident in characteristic zero)** `[C]⟨0⟩`. *Every equation left to a certificate after its symmetries are
+> used is an identity between two single roots of unity.* (Lane C's torsion cosets; core §15 E6.)
+
+> **Conjecture III (rich lines)** `[C]`. *A line with many bad parameters is a pull-back* (`[P]⟨any⟩` above the count thresholds),
+> *and its horizon pencil lies in an eigenspace of its linear stabiliser.*
+
+> **Conjecture IV (the accident budget)** `[C]⟨r⟩`. *Over a prime field the certificates that do not hold in `ℤ[ζ]` occur at the rate
+> `q^{−s}`, `s` the number of equations left after the symmetries of the set are used.* `[T]` at one conductor on the line without
+> reflections; in excess on the line with them (§91.9).
+
+**7.3 The three inductions, each one step at a time.** Along the **fold**: down a tower over a fixed horizon, the same statement at
+every step (proved as a mechanism; its content is Conjecture I). Along the **rung**: one padding point at a time, the same line
+and the same parameter (proved). From the **singularity**: the horizon of four points, where a count of agreement pairs settles
+Conjecture I over every field (proved) — and no count can do so beyond it, because beyond it the statement is false over small
+fields.
+
+**7.4 The attack, by mechanism.**
+1. *Reflection first.* A codeword fixed by a reflection, read through the mirror, satisfies real equations; show they have no
+   solution beyond the one bit. Any proof must use the bit, i.e. must say nothing where the deck group has order two.
+2. *Sheet exchange.* Induct on the excess of the error support on one sheet over its minimum; in the base case the multiplicative
+   rule applies without assuming the conclusion.
+3. *Short lists.* A codeword that loses more than one bit has at least four rotations in the list; any bound on the list below
+   the order of the deck group gives the corresponding part of Conjecture I.
+
+**The prize is not proved.**
+
+## 8. Feedback of the lanes on §7
+
+- **Lane A (A43).** Hidden cases: "which reflections exist" — the inversion through the folded point always acts on the pair
+  (line, list), sending `θ` to `−θ`; a line is acted on by its stabiliser. Conjecture I is the right uniform statement. **The bit is
+  the unique non-trivial real character of the deck group**: a deep hole lies on a mirror axis, distances see the polygon modulo
+  reflection, reflection sends the character `k` to `−k`, and comparing deep holes kills every `k ≠ −k` and cannot kill the sign
+  character; that is Lemma M's mirror clause. Proved for sets with constant bulk modulus on the fibre; conjectural for
+  certificates. Conjecture II names the residue, not the mechanism: the mechanism is **matching** (sums vanish term against
+  antipodal term, chord products agree chord against chord). Add (HB). No list-length conjecture: false at `(32, 4)`.
+- **Lane C (C38).** Hidden cases: the twist — **the 2-adic valuation of `θ` is the number of fold steps the pencil survives**; "the
+  horizon of four points" — the mechanism is that two fibres determine a codeword; Conjecture IV's `s` — an accident is an event
+  of the base, inherited by everything padded over it or rotated from it. Conjecture I is right for the structure and not
+  enough for the number. A competing mechanism for the bit, (Bit) `[C]`: the index is bounded by the order of the sheet character,
+  the word having as many centres as that character has values; at rate one quarter the two mechanisms give different answers.
+  Add Conjecture V, the count.
+- **Lane R (R23).** Rows of 7.1 marked proved that are not, as written: *the fold* — "a rich line" is Conjecture III; `[P]⟨any⟩` for a
+  carrier line with its holes absorbed and outside `T`; *the sheet* — rate `1/2` only; *padding* — the stars are `[P]`, "short list" is
+  `[T]`; *the symmetries* — the octave maps the list of a line to the list of the line `kθ`, and that it acts on one list is (H),
+  `[C]`; *the smooth domain* — the multiplicative rule is `[P]` given the classical independence of the cyclotomic units.
+  Conjecture I: says nothing at deck order two ✓; in the larger group "index at most two" is wrong (`μ_{M/2}` has index four there
+  and occurs) — the uniform statement is **the stabiliser meets the rotations in index at most two**. **The proposed mechanism of
+  the bit is a restatement, and as worded it is wrong**: the word is a function of `z^M` and cannot tell the two square roots
+  apart; the codeword does. It explains why index two occurs, not why index four does not. Conjecture IV: `[T]` against, on the
+  line with reflections.
+- *Lane G: to be appended.*
+
+## 9. Section 7 after the feedback (later statement; it wins over §7)
+
+**9.1 Corrections to the table of mechanisms.** The fold, the sheet and padding are `[P]⟨any⟩` for **a carrier line at rate `1/2` with
+its holes absorbed and outside the certificate**; that a rich line is such a line is Conjecture III; that lists are short is `[T]`.
+The inversion through the folded point acts on pairs (line, list) and sends `θ` to `−θ`; the octave sends `θ` to `kθ`; each acts on
+the list of a line exactly when it fixes `θ`, and for the octave "the same parameter" is (H). The multiplicative rule rests on a
+classical theorem. **The depth of the twist** — the 2-adic valuation of `θ` — is the number of fold steps a pencil survives.
+
+**9.2 The conjectures, restated.**
+
+> **I (symmetry).** `[C]⟨0⟩` *The stabiliser of a close codeword meets the rotations of the word in index at most two.*
+> Equivalently (Lane A): *a close codeword carries only the real characters of the rotation group* — and a cyclic `2`-group has
+> exactly two, the trivial one and the sign.
+
+*Mechanism, proposed, not derived:* the mirror pairs the character `k` with `−k`; what is compared at the deep holes is a modulus,
+which is blind to the pairing and sees only the self-paired characters. Proved where the modulus is constant on the fibre
+(Lemma M); conjectural for certificates. *What no lane can explain:* why index four does not occur. Lane C's competing mechanism
+— the index is bounded by the number of centres of the word — agrees at rate `1/2` and differs at rate `1/4`, **which is a test
+between the two.**
+
+> **II (no accident in characteristic zero).** `[C]⟨0⟩` *Every equation satisfied by a certificate is satisfied by matching — sums
+> term against antipodal term, chord products chord against chord — and what matching leaves is an identity between two roots
+> of unity, or the certificate equation of the base one level down.* Not known at the bottom of a tower for the dense stratum.
+
+> **III (rich lines).** `[C]` *unchanged.*
+
+> **IV (the accident budget).** `[C]⟨r⟩` *A split prime cannot tell a non-zero cyclotomic number from zero except by chance: one
+> independent draw per equation left to the base, equations tied by a symmetry of the line being one draw; an accident of a base
+> is inherited by everything padded over it or rotated from it.* `[T]` for, on the line without reflections; **`[T]` against, on the
+> line with them**, unless the count of equations there is taken after the reflections have acted.
+
+> **V (the count).** `[C]` *The parameters whose list loses more than the bit are fewer than the slack of the budget.* (Lane C: the
+> structure theorem is not needed in full; the number is.)
+
+> **(HB).** `[C]⟨0⟩` *No close element has a pole at a hole*: the certificates with a hole inside the set are padded.
+
+**The prize is not proved.**

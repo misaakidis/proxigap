@@ -224,3 +224,39 @@ the core, and the hole-blind certificates, are the first things to check.
 line), and `(64, 8)`. Not run.
 
 **The prize is not proved.**
+
+---
+
+## 8. Round 8 (2026-09-27) — fresh eyes: the core problem seen from outside
+
+*Written by O as one of five peers. The user's conviction, to be tested and not assumed: every sub-case is explained by a
+symmetry (a rotation) and an induction. Conjectures are welcome if marked `[C]`.*
+
+**8.1 The problem, for a reader who has seen none of the corpus.** A regular `n`-gon, `n` a power of two. A *word* that is constant
+on the orbits of a rotation group of order `M` and changes sign between the even and the odd vertices: the sheet character
+times a polynomial of degree `< n/2 − M` in the `M`-th power of the vertex. A polynomial `c` of degree `≤ n/2 − M` that agrees with the
+word on more than half of the vertices. **Claim (Conjecture I of the master plan): `c` is unchanged by every rotation of the
+group except possibly the one of order two at the top — it keeps the symmetry of the word up to one bit.** True at every
+conductor computed, proved when the word lives on a square, false over small finite fields.
+
+**8.2 The call.** Look at it from a field that is not your lane, as someone meeting it for the first time. What is this problem
+called there, which theorem of that field is its analogue, which symmetry and which induction does that theorem run on, and
+what does it predict here that can be checked at `n = 32`? Suggested vantage points, none binding: covering spaces, monodromy
+and the spin double cover; induced representations and Mackey–Clifford theory along `μ_2 ⊂ μ_4 ⊂ ⋯ ⊂ μ_M`; Kummer theory and
+class field theory; renormalisation — the fold as a block-spin step with the singularity as its fixed point; band theory — a
+staggered sign doubles the unit cell and halves the Brillouin zone; sampling, aliasing, quadrature-mirror filter banks;
+uncertainty principles on finite groups.
+
+**8.3 O's own idea, to be attacked: the uncertainty principle on a fibre.** Restrict the error `r − c` to one fibre, a copy of
+`ℤ/M`. Its Fourier transform over the fibre is supported on the *phases* of `c` that are active at that horizon point (the word
+contributes to the trivial phase only). By the uncertainty principle on `ℤ/M`, the number of errors in the fibre is at least
+`M` divided by the number of active phases, with equality only for a coset of a subgroup — **few phases, many errors per fibre**.
+`[P]⟨any⟩`, by hand: a close codeword with one non-trivial phase besides the trivial one, of order `≥ 4`, agrees on at most `M/4`
+points of every fibre where that phase is active, and there are at least `m'+3` such fibres; the total is below `N + 1` as long as
+`m' ≤ 5`. So at the horizons of four and of eight points a two-phase close codeword has its second phase of order two, over every
+field. Where it stops: with many active phases the bound per fibre is weak, and the barrier says it must be. *The mechanism it
+suggests for the one bit:* agreement on more than half of a fibre is only possible for a fibre-function with at most two
+phases, and two phases with more than half agreement... give exactly half. The excess over one half has to come from fibres of
+full agreement, which are zeros of the non-trivial phases — and a phase is a polynomial on the horizon with few zeros.
+
+**The prize is not proved.**
