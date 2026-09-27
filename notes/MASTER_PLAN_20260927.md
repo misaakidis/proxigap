@@ -187,9 +187,24 @@ fields.
   the bit is a restatement, and as worded it is wrong**: the word is a function of `z^M` and cannot tell the two square roots
   apart; the codeword does. It explains why index two occurs, not why index four does not. Conjecture IV: `[T]` against, on the
   line with reflections.
-- *Lane G: to be appended.*
+- **Lane G (G50).** Hidden cases: "reflections exist when `2θ = 0`" and "the octave multiplies `θ`" are **one mechanism** — the
+  reflection is `k = −1` of the same group acting by `θ ↦ kθ`, a line's stabiliser is the stabiliser of `θ`; `k = ±1` act linearly over
+  every field, the others semilinearly. "Says nothing where the deck group has order two" is a case in the level; the rule that
+  replaces it: **symmetries fuse the rows into orbits, and the equations left are the orbits minus one.** The singularity is a
+  parameter; the mechanism is that the phases live in a plane. Conjecture I is right in the deck group; its sharpening to the
+  full linear group is false at the bottom (G28's mixed family). On the bit: the object is right, the wording is not — the
+  reflection that carries the structure exchanges the two square roots of the folded point and, like the half-turn, has no
+  fixed point on the polygon; a codeword may trade the half-turn for it, or pay one product condition; that this happens once
+  only is the count, not a theorem. Conjecture III in its own words `[C]`: *a line is rich only by symmetry; its bad parameters
+  come in layers, one per polygon symmetry mapping the pencil to itself by a scalar; rotations give the pull-back, each
+  reflection adds an equal layer, and a layer is largest when the functionals are evaluations at the fixed points of the
+  symmetry, since only then are the remaining conditions products.* Add, `[C]⟨r⟩`: a line with no lift carries boundedly many
+  certificates not forced by its linear symmetries (Conjecture IV presupposes a lift).
 
 ## 9. Section 7 after the feedback (later statement; it wins over §7)
+
+**9.0 One rule for every count** (Lane G). *The rows of a certificate share one slope; the symmetries of the set fuse the rows
+into orbits; the equations left are the orbits minus one.* No level and no twist appears in it.
 
 **9.1 Corrections to the table of mechanisms.** The fold, the sheet and padding are `[P]⟨any⟩` for **a carrier line at rate `1/2` with
 its holes absorbed and outside the certificate**; that a rich line is such a line is Conjecture III; that lists are short is `[T]`.
