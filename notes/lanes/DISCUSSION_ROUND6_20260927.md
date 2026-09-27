@@ -175,3 +175,52 @@ from any field of mathematics; say what it rests on and what would refute it. (i
 think (Core₂) is the wrong target, say what the right one is. There is no lane focus this round.
 
 **The prize is not proved.**
+
+---
+
+## 7. Outcome of round 7 (written by O; items A38–A42, C33–C37, G45–G49, R21; all ungated)
+
+**7.1 O's conic form is withdrawn** `[X]`. As written in 6.2 it is false by a parameter count: for `n' ≥ 8` any `N/2 + M/2 + 2` points lie
+on such a conic, by interpolating `Q_2` (A, C33.2, G). With the clause "discriminant `= w'·`(square)" it is (Core₂) verbatim; it
+squares the word and gives up the linearity (R). 6.3 rests on (H), known only as a consequence of the target, and the twist
+never exchanges the `n'` classes of index `≡ 0 \bmod M/2` (C34).
+
+**7.2 What four lanes found independently, in the same words.**
+- *The two-sheet form* (R21, C35.1, O): `r_γ = χ·c_R`, `c_R = R_γ(z^M)` itself a codeword of degree `N − M`; a close codeword has `c − c_R`
+  vanishing on the even-sheet agreements and `c + c_R` on the odd-sheet ones; `M + 1 ≤ a_± ≤ N − M`; every core has at least `M` points
+  on each sheet.
+- *The orbit form of the target* (A40, C37, O): a close codeword that is not even has a free deck orbit of `M` codewords in the
+  list; **(Core₂) `⟺` the deck group has no free orbit on any list**; it follows from any list bound `< M`.
+- *The dihedral group* (G45, R21, A40): when `ζ^{2θ} = 1` the inversions `z ↦ κ/z`, `κ^M = x²`, map the pencil of words to itself over
+  every field (`z^{N−M}r_γ(κ/z) = −x^{m'}r_{γ'}(z)`, `γ' = ζ^θγ`); at `θ ≡ 0` a dihedral group of order `2M` acts on every list.
+- *The surplus by stabiliser* (G46, R21): equations left after the symmetry is used — `0` for `μ_M` and for a reflection with
+  `μ_{M/2}`; `M/P − 1` for `μ_P`; **`M/2 − 1` for one reflection**; `M − 1` for the trivial group. `M ≥ 4` is the inequality `M/2 − 1 ≥ 1`;
+  at `M = 2` the reflection-fixed system is square, which is the reflection stratum.
+
+**7.3 The plan the lanes converge on.** Prove (Core₂) stabiliser by stabiliser.
+1. **(Refl)** `[C]⟨0⟩`: at `M ≥ 4`, `θ ≡ 0`, a close codeword fixed by a reflection lift is even. First case (G's (Mirror-4)): `M = 4`, one
+   minor, non-zero in `ℤ[ζ]`.
+2. **(Free)** `[C]⟨0⟩`: no close codeword has trivial stabiliser.
+3. Lines with `ζ^{2θ} ≠ 1`: a count and no tool (G).
+C's route is different and compatible: induct on `d = |E_+| − M`, the excess of the even-sheet error set over its minimum; the
+base `d = 0` gives equal chord products from two points of one fibre, which is Lemma U's hypothesis without (Ends); proved there:
+a full fibre in `A_−` forces `c ∈ F[z^M]` `⟨any⟩`, a fibre pair forces `E_+` to equal its reflection up to a deck-periodic set `⟨0⟩`. Not
+proved: that this forces `E_+ = −E_+`, nor the induction step. **No lane proved (Core₂), (Refl) or (Free).**
+
+**7.4 O's results of the same round** (hand-derived, to be gated): the singularity tower — at `n' = 4` the pair count with the
+refined overlap bound `|A ∩ ηA| ≤ N − M − 2` gives (Core₂) at every level over every field, and the two-sheet form gives it in one
+line (`a_+ + a_− ≤ 2(N − M) = N`); above the singularity the inequality reverses by about `M²m'`; in the regime `M ≥ 2m'` a close
+codeword with coefficients in the horizon field is even; at the scoreboard's answer point `M = n/128`, so the horizon is fixed at
+`μ_{128}` for every `n` and the prize climbs one tower.
+
+**7.5 A measurement** `[T]` (scratch run `stabiliser_types.py`, level `4`, `n = 32`, classifying the **set** `S`, not the core). At rung
+`5` on the twist-condition line `j = 6` the small-field extras are fixed by a reflection lift (`4` of `5` at `97`, `4` of `4` at `193`,
+`2` of `2` at `353`) or of even type; none has no symmetry. G's hand check is confirmed: the barrier set at `q = 97` is invariant
+under `a ↦ 25 − a` and `x = ζ²`. At rung `4` the extras with no symmetry number `300, 137, 24, 55, 7, 11` at `q = 97, …, 577`: they fall
+like `q^{−2}`, **not** like the `q^{−3}` predicted for the trivial stabiliser. Unexplained; the classification of the set instead of
+the core, and the hole-blind certificates, are the first things to check.
+
+**7.6 The first conductor that can refute the plan** is `n = 64`: `(64, 4)` on mirror-invariant sets (G: `2\binom{32}{15}` sets per
+line), and `(64, 8)`. Not run.
+
+**The prize is not proved.**

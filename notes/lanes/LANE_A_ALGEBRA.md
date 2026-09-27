@@ -2375,4 +2375,118 @@ its answer. First sub-case: frozen ends with two weight classes; then the weight
 A34.2(d), A36. Nothing here bounds anything at the prize parameters; no open item was closed.
 **Open: step 0, (Toric-cross), E4 `=` (Ends), (H), the collision lemma at period `2`, (Rank₂), (K)/(O3). The prize is not proved.**
 
+---
+
+## Round 7 (2026-09-27) — A38–A42: (Core₂) on the agreement side, at three places; what the units see of the odd part; the conic is a norm and needs its discriminant; a gap principle on the list
+
+*Open round. Read: discussion file §5–§6; `drafts/DRAFT_sec90.md`; R20 items 4–12. Symbolic only, nothing computed. Notation of §90 and
+discussion 6.1 (the word without the factor `n^{−1}`): `N = n/2`, `n' = n/M`, `m' = n'/2 − 1`, `ι = x^{n'/2}`, `ι^2 = −1`, `χ(z) = z^N`,
+`r_γ(z) = (1 − ιχ)/(z^M − x) + γ(z^{−M} + ζ^jχ)`, `\mathrm{Den} = z^M(z^M − x)`, `\mathrm{Num} = Ψ_{z^N}(z^M) = z^N\big(γζ^jz^{2M} − (ι + γζ^jx)z^M\big) + (1+γ)z^M − γx`.
+`c` is a polynomial of degree `≤ N − M` with agreement set `A`, `\lvert A\rvert ≥ N+1`; `c = c_e + c_o`; `A = A_p ⊔ A_s`, `A_p = A ∩ (−A)` (pairs), `A_s` the
+single points, `σ = \lvert A_s\rvert`; `θ_d = j − m'e'` the twist defect.* **The prize is not proved. (Core₂) was not proved here.**
+
+## A38. The certificate on the agreement side `[P]` `⟨any⟩` (`\mathrm{char} ∤ 2n`)
+
+*fold: → §90.3's sparse-tail form (the same polynomial in another normalisation), round 5's `P_S(u_t) + γL_S(u_t) = 0` (the error
+side of the same identity); the three congruences and the value `−2x` were not found stated; place: → none.*
+
+**A38.1** Put `F := \mathrm{Den}·c − \mathrm{Num}`. On a polygon point `F(z) = \mathrm{Den}(z)(c(z) − r_γ(z))`, so `F = P_A·H` with `\deg H ≤ N + 2M − \lvert A\rvert ≤ 2M − 1`, and
+> **(0)** `F ≡ γx \pmod{z^M}`; **(x)** `F ≡ −2x \pmod{z^M − x}`; **(∞)** `F = −γζ^jz^{N+2M} +` terms of degree `≤ N+M`.
+Conversely a polynomial `F` of degree `≤ N+2M` with (0), (x), (∞) and at least `N+1` polygon zeros is `\mathrm{Den}·c − \mathrm{Num}` with
+`\deg c ≤ N−M` ((0) and (x) give `\mathrm{Den} \mid F + \mathrm{Num}`; (∞) bounds the degree). *Proof of (x):* at a deep hole `u_t^N = ι`, so
+`\mathrm{Num}(u_t) = ι(γζ^jx^2 − ιx − γζ^jx^2) + (1+γ)x − γx = 2x`. ∎ **The value on the deep-hole fibre does not depend on `γ` or on `c`.**
+By the Chinese remainder theorem `H \bmod \mathrm{Den}` is `γx·[1/P_A]_0 − 2x·[1/P_A]_x`: `H` is determined by `(A, γ)`, and (∞) is the certificate
+condition — `M` equations linear in `γ`.
+
+**A38.2** `[P]` `⟨0⟩`. `P_A(u_t)H(u_t) = −2x`, so by round 5 (chords are associates of `π = 1 − ζ_{2n}`, `(2) = (π)^n`):
+> **`H(u_t) = (\text{unit})·π^{\,n − \lvert A\rvert}` for every `t`: the cofactor takes `\{2\}`-unit values of one valuation on the whole fibre,**
+and by Lemma U the unsigned distance profile of `A` from `u_t` is read off from `\lvert H(u_t)\rvert`. This is (Ends) without `γ` in it.
+
+## A39. What the units see of the odd part `[P]`
+
+**A39.1 Order zero: nothing** `⟨any⟩`. `F(z) − F(−z) = 2\,\mathrm{Den}·c_o`: the odd part of `F` is divisible by `\mathrm{Den}`, so `F(u_t) = F(−u_t)` whatever
+`c_o` is. The chord products at the deep holes are blind to `c_o`.
+
+**A39.2 The single points carry it** `⟨any⟩`. `c_o` vanishes on `A_p`, so `c_o = P_{A_p}c_1`, `\deg c_1 ≤ σ − M − 2`, and with `W := P_{A_s}H`
+> `W(z) − W(−z) = 2\,\mathrm{Den}·c_1`: **`W` is even at three places** — modulo `z^M`, on the deep-hole fibre, and in its top `M+1` coefficients.
+On the fibre this is the Cayley identity
+> **`∏_{a∈A_s}\dfrac{u_t − a}{u_t + a} = (−1)^{σ}\dfrac{H(−u_t)}{H(u_t)}`**, `t ∈ ℤ/M`.
+`⟨0⟩`, by Lemma U: the left side is a cyclotomic unit of modulus `∏_{A_s}\lvert\tan\tfrac{θ_a − ψ_t}{2}\rvert`; two factors cancel iff the two points
+are mirror images in the diameter perpendicular to the one through `u_t` (A30.2(ii)); so the part of `A_s` that is not
+symmetric in that diameter is determined by `\lvert H(−u_t)/H(u_t)\rvert`. Evenness at three places alone does not exclude `A_s ≠ ∅`: for
+every pair-free `A_s` it is `≈ 3M/2` linear conditions on the `2M` coefficients of `H`. The content of (Core₂) is in (0), (x), (∞)
+for the even part.
+
+**A39.3 Order one** `⟨any⟩`. Differentiating `F_{odd} = \mathrm{Den}·c_o` at `u_t` (`\mathrm{Den}'(u_t) = Mx^2/u_t`, `F'/F = Σ_A1/(z−a) + H'/H`, the pairs cancel):
+> **`c_o(u_t) = −\dfrac{1}{Mx}\Big[\,i\,Σ_{a∈A_s}\csc(θ_a − ψ_t) + u_t\Big(\dfrac{H'}{H}(u_t) + \dfrac{H'}{H}(−u_t)\Big)\Big]`.**
+The odd part at a deep hole is the cosecant sum of the single points seen from it, corrected by the short cofactor. This is
+the additive shadow of A39.2; it gives `M/2` values of a polynomial with `(N−M)/2` coefficients and decides nothing by itself.
+
+## A40. Symmetries of the list, and 6.3 sharpened
+
+**A40.1 A codeword that is not even has a free deck orbit** `[P]` `⟨any⟩`, `\mathrm{char} ≠ 2`. Every non-trivial subgroup of `μ_M` contains
+`−1`; so if `c(−z) ≠ c(z)` the `M` polynomials `c(ω^tz)` are distinct close codewords of the same `γ`. **(Core₂) `⟺` no list contains a
+free deck orbit `⟸` every list has fewer than `M` members.** At `(32,4)` lists of length up to `6` occur, so the bound is not
+available there; at the prize `M` is large and the needed bound is weak. No list bound was proved.
+
+**A40.2 The mirror** `[P]` `⟨0⟩`. `\overline{ρ_γ(w)} = −ιχ\,xw\,ρ_{γ'}(w)` on the horizon, `γ' = ζ^{−θ_d}\barγ`. So `c ↦ (ι/x)\,z^{N−M}\bar c(1/z)` maps the list of
+`γ` to the list of `γ'` with the same agreement set; where the phase law holds (`γ' = γ`, image note §84.3) **every close codeword
+is self-inversive, `z^{N−M}\bar c(1/z) = −ιx\,c(z)`**, and so are `c_e` and `c_o` separately. In the frame `ε_0z^{(N−M)/2}`, `ε_0^2 = ι/x`, the word and
+the codeword are real, and `Φ := F(−z)/F(z) = W(−z)/W(z)` is a real rational function on the unit circle, equal to `1` on the fibre,
+with `Φ − 1 = −2\,\mathrm{Den}·c_1/W`: it takes the value `1` on the circle at most `σ − 2` times and has `σ` poles at `A_s` (where `H` does not vanish on `−A_s`).
+I found no contradiction in that (the degree of a circle map does not forbid it).
+
+**A40.3 The reflections act on every list, over any field, on the twist-condition lines** `[P]` `⟨any⟩`. *fold: → image note §75.2
+(`ζ^{2j} = x^{2m'}`), Lane G's G41.1 as quoted in discussion 5.2 (not read); place: → none.* If `ζ^j = x^{m'}` then
+`ρ_γ(x^2/w) = −ιχ(w)\,(w/x)\,ρ_γ(w)` identically in `γ`, and for `κ^M = x^2`
+> `c^ρ(z) := ιx\,Σ_kc_kκ^kz^{N−M−k}` is a close codeword of the same `γ` with agreement set `κ/A`.
+So the dihedral group of order `2M` of the fibre acts on the list of each `γ`. At `M = 2` the reflection stratum is the set of
+codewords fixed by a reflection and not by `−1`. At `M ≥ 4` such a codeword would have a free deck orbit permuted like the
+vertices of an `M`-gon; by symmetry (∞) follows from (0) and the fibre conditions halve, leaving `M/2 − 1` conditions on the
+choice of mirror pairs (core note §6's count). **This is where I would look for a failure of (Core₂); I found no reason for
+one and no proof that there is none.**
+
+**A40.4 A gap principle; 6.3 with the even classes** `[P]` given (H) for (b), `⟨0⟩`. By §90.2 two close codewords of one `γ` whose
+agreement sets differ in at most `a` points coincide. (a) `⟨any⟩`: for `g` a deck rotation, or a reflection on a twist-condition
+line: **`gA = A` or `\lvert A ∖ gA\rvert ≥ a+1`.** (b) On a twist-stable line, given (H), the same for every `g` in deck `×` twist. At `M = 4`
+(`σ_{1+n/2}`, `τ` fixes the even points and turns the odd ones): `g = τ` gives "no single odd class, or at least `a+1`" — O's 6.3 —
+and **`g = −τ` (the twist composed with the half-turn) gives the same for the single even classes**, which 6.3 says the twist
+does not see. What is left at `M = 4` given (H): `σ_{even} ≥ a+1` and `σ_{odd} ≥ a+1`, or one of them zero and the other `≥ M+3`.
+*Objection to 6.3 as a route:* it uses (H), which is known only as a consequence of what is to be proved (A29.7, R20.10).
+
+## A41. The conic form
+
+**A41.1 It is the norm** `[P]` `⟨any⟩`. `𝒢(w') := F(z)F(−z)`, `w' = z^2`, is `\mathrm{Den}^2·(ρ'^2 − 2C_eρ' + C_e^2 − w'g^2)` on the half polygon. From A38.1:
+`𝒢 ≡ γ^2x^2 \pmod{w'^{M/2}}`, `𝒢 = 4x^2` on `w'^{M/2} = x`, and the top `M/2` gap holds with leading coefficient `γ^2ζ^{2j}`. So `−𝒢/2x` satisfies the
+three congruences of the line `(n/2, M/2)` over the same folded point with **`γ' = −γ^2/2`, `ζ^{j'} = −ζ^{2j}/x`**, at twice the degree
+(`N + 2M` in place of `N/2 + M`), vanishing on the multiset `A^2`. For an even `c` it is the square of the folded certificate.
+The fold is the norm; the conic is what the norm looks like when the codeword does not descend.
+
+**A41.2 As stated in 6.2 it is false; with its discriminant it is (Core₂) verbatim** `[P]` `⟨any⟩`. A conic `Y^2 − 2Q_1Y + Q_2` with
+`\deg Q_1 ≤ (N−M)/2`, `\deg Q_2 ≤ N − M` and no other constraint passes through the word at **any** `N − M + 1` points of the half polygon:
+choose `Q_1`, interpolate `Q_2`. Since `N − M + 1 ≥ N/2 + M/2 + 2` as soon as `N ≥ 3M + 2`, the bold sentence of 6.2 cannot be true
+without the condition **`Q_1^2 − Q_2 = w'·(\text{a square})`**. With it the parameters are those of `c` and the statement is (Core₂).
+So the conic form adds no constraint; what it adds is the norm structure of A41.1 and the reading of the discriminant:
+on a single class the word selects a square root of `w'`, `z = (ρ' − C_e)/g`.
+
+## A42. The idea, what it rests on, what would refute it; fences
+
+**The idea** `[D]`. Work on the agreement side, where the unknown is the short cofactor `H` and the certificate is three
+congruences, one of them `γ`-free with `\{2\}`-unit values (A38). A codeword that is not even is a free orbit of `M` codewords
+(A40.1), its defect is carried by a pair-free set `A_s` whose product with `H` is even at `0`, on the fibre and at `∞` (A39.2),
+and every symmetry of the list moves `A` by nothing or by more than `a` points (A40.4).
+> **(Three-place)** `[C]` `⟨0⟩`, parametric in `(n, M, e, j, γ)`, `M ≥ 4`: *if `F = P_AH` satisfies (0), (x), (∞) with `\lvert A\rvert ≥ N+1`, `A ⊂ μ_n`,
+> then `A = −A` and `H` is even.* It is (Core₂) word for word.
+*First lemma I would attack:* **(Three-place) for codewords fixed by a reflection**, on the twist-condition lines — the
+`M/2 − 1` residual conditions of A40.3 — because it is the only known mechanism that produces non-even codewords (at `M = 2`),
+it is a statement on mirror pairs where Lemma M's clause (ii) and core note §13 apply, and its failure would refute (Core₂).
+*Rests on:* A38–A40, Lemma U, the phase law. *Refuted by:* a reflection-fixed close codeword at `M ≥ 4` that is not even —
+first conductors `(64, 4)`, `(64, 8)`; or, for the list route, a line at large `M` with a free deck orbit.
+*Not found:* a proof of (Core₂) or of (Three-place) in any case beyond the strata; a list bound; a reason for failure at an
+uncomputed conductor.
+
+**Fences.** `[P]` `⟨any⟩`: A38.1, A39.1–A39.3 (the Lemma U reading in A39.2 is `⟨0⟩`), A40.1, A40.3, A40.4(a), A41. `[P]` `⟨0⟩`: A38.2, A40.2.
+`[P]` given (H): A40.4(b). `[C]`: (Three-place). `[D]`: A42. Nothing here bounds anything at the prize parameters.
+**Open: step 0, (Core₂) `=` (Three-place), (H), (Toric-cross), (K)/(O3). The prize is not proved.**
+
 <!-- END -->

@@ -2508,3 +2508,186 @@ fold lemma before (Ends) because it is provable now.
 
 **Open after round 6: steps 3, 4, 5 of C32; step 2 beyond `M' = M/2`, rung `M`; (K-a) for general lines; (★′). The prize is not
 proved.**
+
+---
+
+## Round 7 (2026-09-27) — C33–C37: the conic form is false as an equivalence; 6.3 is circular and blind on a named set of classes; the word is `±c_R` on the two sheets, so the certificate is a three-term identity and a system of sheet sums; an idea — sheet exchange, fibre coincidences, Lemma U — with its base case; the counted target and the deck dividend `[P]` / `[D]` / `[C]` / `[X]`
+
+*Symbolic only; nothing was run. Read for this round: `DISCUSSION_ROUND6_20260927.md` §5–§6; `drafts/DRAFT_sec90.md`; R20 items
+4–13; G36. Notation of §90: `N = n/2`, `n' = n/M`, `m' = n'/2 − 1`, `x` a primitive `2n'`-th root of unity, `ι = x^{n'/2}`, `ι^2 = −1`; a
+**close codeword** is a polynomial `c`, `\deg c ≤ N − M`, with agreement set `A = \{c = r_γ\} ⊂ μ_n`, `\lvert A\rvert ≥ N + 1`, `E = μ_n ∖ A`. The **sheets** are
+`μ_N = \{s^N = 1\}` (even index) and `ζμ_N = \{s^N = −1\}` (odd index); `A_±, E_±` the parts of `A, E` in them, `a_± = \lvert A_±\rvert`; `V_X` the monic
+locator of a set `X`. **No proof of (Core₂) was found. The prize is not proved.***
+
+**State of the lane, addendum (round 7).** Proved: the conic form of 6.2 is a consequence of a non-even close codeword and not
+equivalent to one (C33); the twist never exchanges the classes of index `≡ 0 \bmod M/2` (C34); the sheet form of the word, the
+three-term identity, the sheet sums, the inversion pairing of the zeros of the word (C35); in the base case of the sheet
+induction, a full fibre in `A_−` forces `c ∈ F[z^M]`, and a fibre pair in `A_−` forces a reflection symmetry of `E_+` modulo a
+deck-periodic set (C36); the deck dividend (C37). The table confirms C25.3(d) and C26.2(iii) as far as it is reported; the
+sibling prediction C30.5 is not decided by it.
+
+### C33. The conic form (6.2)
+
+**C33.1 It is a push-forward, and its discriminant is a square times `w'`** `[P]` `⟨any⟩`. `(Y − C_e)^2 − w'g^2` is the norm of `Y − c(z)`
+from `F(z)` to `F(w')`, `w' = z^2`. The curve is the image of the line under `z ↦ (z^2, c(z))`; its double cover of the `w'`-line is
+`z^2 = w'`, the same for every `c`. "Which root the word picks" is "which point of the class agrees". The conic carries no
+arithmetic of its own, and "irreducible over `F(w')`" is `c_o ≠ 0` and nothing else.
+
+**C33.2 As stated it is not (Core₂), and it is false** `[P]` `⟨any⟩` `[X]`. *For `M ≥ 4`, `n' ≥ 8` and every word `ρ'` on `μ_N`, every set `W'` of
+`T ≤ N − M` points of `μ_N` lies on an irreducible conic `(Y − C_e)^2 = w'g^2`, `\deg C_e ≤ (N−M)/2`, `g ≠ 0`, `\deg g ≤ (N−M)/2 − 1`, through the points
+`(w', ρ'(w'))`, `w' ∈ W'`; and `N/2 + M/2 + 2 ≤ N − M`.* *Proof.* `N = Mn'/2 ≥ 4M ≥ 3M + 4`. Choose one point `s` in each class of `W'` and
+interpolate a polynomial `c`, `\deg c ≤ T − 1`, through the points `(s, ρ'(s^2))`. The polynomial `V = ∏(z − s)` has degree `T ≤ N − M` and is
+not even (its roots are in distinct classes), so among `c + λV` at most one is even; take another. Its conic is irreducible
+because `c_o ≠ 0`. ∎ So the sentence "(Core₂)
+says: the word does not lie on an irreducible conic over more than `N/2 + M/2 + 1` points" is a statement strictly stronger than
+(Core₂) and false over every field, at `(32, 4)` included. What was lost is the multiplicity: a pair class is a point where the
+discriminant vanishes and counts twice.
+> **Corrected form** `[P]` `⟨any⟩`: *a non-even close codeword exists iff the word lies on a curve `(Y − C_e)^2 = w'g^2`, `g ≠ 0`, at `σ_1`
+> points with `g ≠ 0` and `p` points with `g = 0`, `2p + σ_1 ≥ N + 1`* (then `p ≤ (N−M)/2 − 1`, `σ_1 ≥ M + 3`, R20.12).
+
+**Verdict:** a correct necessary condition with a lossy threshold; with the threshold repaired it is (Core₂) rewritten, neither
+weaker nor easier.
+
+### C34. The attempt 6.3
+
+**C34.1 The Galois transport of a codeword** `[P]` `⟨0⟩` (G36.2 in the notation of §90). For `k ∈ G_M` on a twist-stable line:
+`(c, γ, A) ↦ (c^{σ_k}, σ_kγ, τ_kA)` maps close codewords of `r_γ` to close codewords of `r_{σ_kγ}`; `c^{σ_k}` is a polynomial of the same
+degree. On a general chain line the image is a close codeword of the word of the line `(x, kj)`.
+
+**C34.2 Three objections** `[P]`/`[D]`.
+(1) *Circular.* 6.3 needs `σγ = γ`. (H) is proved on the sub-period shape only (C31.1), and there the codeword is even
+already. For a non-even codeword (H) is unknown, and by R20.10 it is a consequence of (Core), not a step to it.
+(2) *The count.* A non-even close codeword has `σ_1 ≥ M + 3` single classes (R20.12); 6.3 closes only when the single classes
+moved by the twist number `≤ a = M`.
+(3) *A blind set* `[P]`. `τ_k` sends the point of index `a` to its antipode iff `a\,i ≡ M/4 \pmod{M/2}` (`k = 1 + 2n'i`), which has a solution
+`i` iff `v_2(a) ≤ \log_2M − 2`. **The `n'` classes of index `≡ 0 \bmod M/2` are never exchanged by any twist**, and composing with the
+deck group does not help, because a deck rotation replaces `c` by another member of the list. ⟦toy⟧ `M = 4`: the even classes,
+half of all classes. 6.3 cannot see a single class there.
+
+### C35. What the closed form makes explicit
+
+**C35.1 The sheet form** `[P]` `⟨any⟩`. *fold: → §90.3's sparse-tail form `F = c − t^NR_γ(t^M)`; image note §81 (the sheet character);
+place: → none.* `r_γ(z) = z^NR_γ(z^M)`, and `c_R := R_γ(z^M)` has degree `Mm' = N − M`: it is a codeword. So
+> **`r_γ = +c_R` on the even sheet and `−c_R` on the odd sheet.**
+
+The trivial close codewords `±c_R` agree with the word on one sheet, `N` points, plus the fibres over the roots of `R_γ` on the
+other. For any close codeword, `c − c_R = V_{A_+}g_+` and `c + c_R = V_{A_−}g_−`, `\deg g_± ≤ N − M − a_± = \lvert E_±\rvert − M`; hence `\lvert E_±\rvert ≥ M` for every
+close codeword other than `±c_R`, and
+
+> **`V_{A_−}g_− − V_{A_+}g_+ = 2R_γ(z^M)`, `\deg g_+ + \deg g_− ≤ N − 2M − 1`** — a three-term identity between split factors of `z^N + 1`
+> and `z^N − 1`.
+
+On the odd sheet `V_{A_+}(s) = (s^N − 1)/V_{E_+}(s) = −2/V_{E_+}(s)`, so the certificate is the **sheet exchange**
+> **`g_+(s) = V_{E_+}(s)\,R_γ(s^M)` for every `s ∈ A_−`, `\deg g_+ ≤ \lvert E_+\rvert − M`, `a_− ≥ \lvert E_+\rvert + 1`,**
+
+and symmetrically with the sheets exchanged. *Corollary of (Core₂)* `[P]` given it: the exact agreement set has even size, so
+no close codeword has agreement exactly `N + 1`. (§90.4's table: `\lvert E\rvert ∈ \{8, 12, 14\}`.)
+
+**C35.2 With the denominators** `[P]` `⟨any⟩`. Put `Π_± := c(z)\,z^M(z^M − x) − Ψ_±(z^M)`, of degree `≤ N + M`. Then `Π_±` vanishes on `A_±`,
+> **`Π_− − Π_+ = 2γζ^j\,z^M(z^M − w_*)`, `w_* = x + ιζ^{−j}/γ`;** `Π_±(u_t) = −(1 ∓ ι)x` at the `M` deep holes; `Π_± ≡ γx \bmod z^M`.
+
+So `V_{A_±}G_±` (`G_±` the cofactor) is **constant on the deep-hole fibre**: the chord product from the deep holes to `A_±` times
+the cofactor. This is where Lemma M would act if the roots of `G_±` were polygon points; that is (Ends) again, with the
+unknown now a cofactor of degree `≤ \lvert E_±\rvert + M`.
+
+**C35.3 The zeros of the word are paired by an inversion** `[P]` `⟨any⟩`. `Ψ_χ(w) = γζ^jχ(w − a_χ)(w − b_χ)` with
+> **`a_χb_χ = −χ\,xζ^{−j}`**, a root of unity.
+
+On each sheet the word is a rational function of degree two with poles `0, x` and two zeros exchanged by `w ↦ −χxζ^{−j}/w`; the
+parameter `γ` is the position of one zero. If one zero is a root of unity so is the other. On the
+simplest certificates — one sheet of the horizon and one point `w_1` of the other — `γ = −(1+ι)w_1/((x − w_1)(ζ^jw_1 − 1))`: a ratio
+of chords, field-free.
+
+**C35.4 The sheet sums; the accident element at the horizon** `[P]` `⟨any⟩`. For an agreement set `B = B_+ ⊔ B_−` on the horizon,
+`\lvert B\rvert = m' + 1 + a'`, put `𝒟_k = Σ_{w∈B_−}w^k/V_B'(w)`, `ℰ_k = Σ_{w∈B_−}w^k/((w − x)V_B'(w))`. On the odd sheet `R_γ = n^{−1}[−(1+ι)/(w − x) + γ(ζ^j − w^{−1})]`, and
+the certificate is
+> **`(1+ι)\,ℰ_k = γ\,(ζ^j𝒟_k − 𝒟_{k−1})`, `k = 0, …, a' − 1`;** on the polygon the same with `s^M` in place of `w` and `𝒟_{k−M}` in place of
+> `𝒟_{k−1}`, `k < M`, the sums over `A_−`.
+
+*Proof.* `c_0 − R_γ = V_{B_+}g`, `\deg g ≤ m' − b_+`, and `g = −2R_γ/V_{B_+}` on `B_−`; the divided differences of order above `\deg g` vanish. ∎
+(Checked by hand on the base of C35.3: `𝒟_0 = −\tfrac12`, `𝒟_{−1} = −1/(2w_1)`, `ℰ_0 = −1/(2(w_1 − x))`.) By symmetry the sums may be taken
+over either sheet. Consequences. (i) **`γ(B) = (1+ι)ℰ_0/(ζ^j𝒟_0 − 𝒟_{−1})`**: a quotient of two sums with `\min(b_+, b_−)` terms, each term a
+quotient of chord products. (ii) **The accident ideal of a base is generated by the `2×2` determinants
+`ℰ_k(ζ^j𝒟_l − 𝒟_{l−1}) − ℰ_l(ζ^j𝒟_k − 𝒟_{k−1})`**; on a twist-stable line they lie in `F_h`, which is C26.2(iii) made explicit, and (HC_r) is the
+statement that few of them lie in `𝔭_h` without vanishing. (iii) **The number of terms is the size of the minority sheet.** A
+certificate is binomial when the minority part is one point; the non-binomial ones, accidents and sporadic certificates
+alike, need sheet sums of at least two terms. This does not reach the floor: a term is a quotient of chord products, not a
+root of unity, and the horizon gate `q^{4/n'}` counts roots of unity.
+
+**C35.5 The table** `[D]`. Reported: the passing extras have seven pairs and at most one further point, their twist image
+is a deck rotation of them, their non-zero minors are grade-pure; the failing ones have `0` to `4` pairs and are not
+grade-pure. This is what C25.3(d) and C26.2(iii) predict: for `S = π_2^{−1}(B) ⊔ \{k\}` the rows are `−kv_e, v_e, −kv_o, v_o`, every non-zero
+minor is a unit times `\det(v_e, v_o) ∈ 𝒪_h`, and `τS = −S` when `k` has odd index. Not decided: the siblings of C30.5. Unexplained: the
+first moment of accident bases with seven pairs on one twist-stable line, summed over the six primes, is
+`(715 + 3861) × 0.0262 ≈ 120` by my count (bases containing three, or two, of the hole classes; `Σ1/q = 0.0262`), against `26`
+reported. Either my count of candidates is wrong, or the listing is per base and not per set, or the minor vanishes
+modulo `𝔭` less often than `1/q`. I cannot tell which from the summary.
+
+### C36. An idea toward (Core₂): sheet exchange, fibre coincidences, Lemma U
+
+`[D]` unless tagged. **The idea.** Induct on `d := \deg g_+ = \lvert E_+\rvert − M ≥ 0`, the excess of the errors on the minority sheet (exchange the
+sheets so that `\lvert E_+\rvert ≤ \lvert E_−\rvert`; then `\lvert E_+\rvert ≤ (N−1)/2`). The certificate is C35.1's sheet exchange. Two facts make Lemma U
+applicable without (Ends) at the bottom of the induction.
+(1) `[P]` `⟨any⟩` **Fibre coincidences are forced.** `a_− ≥ \lvert E_+\rvert + 1 ≥ M + 1` points lie in the `n'/2` fibres of the odd sheet, so for
+`M ≥ n'/2` some fibre contains two points of `A_−` — in fact `⌈2(M+1)/n'⌉`. ⟦toy⟧ `(32,4)`, `(64,8)`: yes. ⟦prize⟧ `M = 2^{13}`, `n'/2 = 64`: at least
+`129` in one fibre.
+(2) `[P]` `⟨any⟩` On fibre-mates `s, s' ∈ A_−` the word has one value, so `g_+(s)/V_{E_+}(s) = g_+(s')/V_{E_+}(s')`. In the base case `d = 0`,
+`g_+ = g_0 ≠ 0` is a constant and **`V_{E_+}(s) = V_{E_+}(s')`: two equal chord products from two points of one fibre to one set of `M`
+points.** That is the hypothesis of Lemma U, obtained from the certificate alone.
+
+**C36.1 The base case, as far as it is proved** `[P]`. Let `d = 0`: `\lvert E_+\rvert = M`, `c = c_R + g_0(z^N − 1)/V_{E_+}`.
+(a) `⟨any⟩` *If `A_−` contains a whole fibre, over `w`, then `E_+` is a whole fibre and `c ∈ F[z^M]`.* *Proof.* `V_{E_+} − g_0/R_γ(w)` is monic of
+degree `M` and vanishes on the fibre, so it is `z^M − w`; `V_{E_+} = z^M − w_0`. ∎
+(b) `⟨0⟩`, given Lemma U (A30.1): *if `s, s' = ηs ∈ A_−`, `η ∈ μ_M`, then `1_{E_+} − 1_{E_+^*}` is invariant under rotation by `η`, where `E_+^*` is the
+reflection of `E_+` in the diameter bisecting `s, s'`* (index `a ↦ a_s + a_{s'} − a`). *Proof.* By Lemma U the multisets of chord
+classes from `s` and from `s'` to `E_+` coincide: with `f = 1_X`, `X = \{a_e − a_s\}`, `δ = a_{s'} − a_s`, `f(κ) + f(−κ) = f(κ + δ) + f(δ − κ)` for all `κ`.
+Fourier transform: `(1 − ζ^{kδ})\big[\hat f(k) − ζ^{−kδ}\hat f(−k)\big] = 0`, and `ζ^{−kδ}\hat f(−k)` is the transform of `κ ↦ f(δ − κ)`. So `f − f(δ − ·)` has its
+spectrum on `\{kδ ≡ 0\}`, i.e. is invariant under translation by `δ`. ∎
+So in the base case every fibre pair of `A_−` makes `E_+`, a set of `M` points, equal to its reflection up to a union of cosets
+of `⟨η⟩`. **Not proved:** that the reflections obtained from the several fibre pairs force `E_+ = −E_+`. Two pairs with
+different bisectors give a rotation symmetry modulo periodic sets, and with `\lvert E_+\rvert = M` there is little room; I did not close
+the count. **Not proved:** the induction step. For `d ≥ 1` the ratio `g_+(s)/g_+(s')` is not a chord product, and the step needs a
+statement on the values of a polynomial of degree `d` on fibre-mates; with `d + 2` mates in one fibre (available when
+`2(M+1)/n' ≥ d + 2`) the divided difference of order `d + 1` of `V_{E_+}R_γ` on them vanishes, which is a vanishing **sum of `d + 2` chord
+products** — short for small `d`, and of the type C35.4(iii) counts.
+
+**C36.2 What it rests on; what refutes it; where the field enters.** Rests on: C35.1 (proved); the pigeonhole (proved; it
+needs `M ≥ n'/2`, true at the prize and at the two toy conductors, false when `n' > 2M`); Lemma U (`[P]` given the independence of
+the cyclotomic units, R19). Refuted by: a non-even close codeword with `\lvert E_+\rvert = M` at `(64, 8)` or `(64, 4)`; or, for the
+induction, one with `\lvert E_+\rvert = M + 1`. The separation from `𝔽_{97}`: step (2) is `⟨any⟩` and gives equal chord products in every field;
+Lemma U turns equal products into equal multisets in characteristic zero only (C31.2: modulo `𝔭` two different multisets have
+equal products by pigeonhole once `2^{n/2} > q`). **So on this route the barrier sits in one named lemma, and the accident
+is named too: a multiplicative relation among chords modulo `𝔭` that is not an equality of multisets.** The good-reduction
+hypothesis in the base case is then a statement about the relation lattice of the chords modulo `𝔭` restricted to vectors
+of weight `≤ 2M` — a short-vector statement of the kind of (★′), at length `2M` instead of `82`.
+
+**C36.3 A reason (Core₂) could fail at a conductor nobody has computed** `[D]`. None that I believe. A counterexample in
+characteristic zero is a certificate at every split prime (C25.1), so it is a *persistent* extra; the barrier's extras are
+not persistent (§83.4's disjointness, and the failing extras are not grade-pure). A sporadic counterexample costs `M − 1`
+vanishing sums of exponentially many roots of unity; a family costs a polynomial identity, and the known field-free
+families at `M ≥ 4` live on the `2n'`-gon (G28, G41.1), where the codeword is a polynomial in `z^{M/2}`. The regime I would test
+first is the one where the pigeonhole of C36 is not available, `n' > 2M`: `(64, 4)`.
+
+### C37. The right target is the count, and the deck group pays for part of it
+
+**C37.1 (Core₂) as a statement on the list** `[P]` `⟨any⟩`. The deck group `μ_M` acts on the list of close codewords of `r_γ` by
+`c ↦ c(η·)`. If `c` is not even the orbit is free: `c(ηz) = c(z)` with `η ≠ 1` gives `c ∈ F[z^{o(η)}]`, even. So
+> **(Core₂) `⟺` the deck group has no free orbit on the list of any `γ`**; in particular (Core₂) holds for every `γ` whose list
+> has fewer than `M` members.
+
+⟦toy⟧ lists of `1` to `6` at `M = 4`: not decisive. ⟦prize⟧ `M = 2^{13}`: (Core₂) follows from any bound `< 8192` on the list.
+
+**C37.2 The deck dividend** `[P]` `⟨any⟩`. Let `𝒩` be the number of `γ` having a close codeword outside `F[z^{M/2}]`, and `ℒ` the number of
+such codewords over all `γ`. The orbit of such a codeword has at least `4` members for `M ≥ 4` and exactly `M` if it is not even,
+all with the same `γ`. So `𝒩 ≤ ℒ/4`, and **`𝒩_{\text{odd}} ≤ ℒ_{\text{odd}}/M`** for the non-even ones. The same holds over `𝔽_q` for accidents, the
+deck invariance being `⟨any⟩`: the non-even accidents of one line carry at most `1/M` as many parameters as codewords.
+⟦prize⟧ `13` bits.
+
+**C37.3 The target I would put in the chain** `[C]` `⟨0⟩` and `⟨r⟩`. R20.10 already says the budget needs the count. In the form
+that uses C37.2: **(Core-count)** *the number of non-even close codewords of the pencil, over all `γ`, is at most `M\,B'`*, with `B'`
+the share of the budget given to the non-periodic layer; in characteristic zero the conjecture is that the number is `0`, over
+`𝔽_r` that it is within the accident budget. It is one statement for both places, it is weaker than (Core₂) and than (O3), and
+by the barrier its `⟨0⟩` part still needs Lemma U or the `ℤ`-basis. **No proof of it was found either.**
+
+**Open after round 7: (Core₂), including the base case `d = 0` of C36 beyond (a) and (b); the hole-blind certificates; step 0; the
+accident budget. The prize is not proved.**

@@ -2164,3 +2164,251 @@ FIXes` (11). I would like to see the rewritten §89.4 once.
 
 **Open: step 0 in the form (0-i), (0-ii) of G35.5; E4 (shape statement) at every level with `m' ≥ 2`, including on
 twist-fixed sets; (H); the sub-period collision lemma; (O3). The prize is not proved.**
+
+---
+
+## R20. Second pass on §88–§89; gate on the draft of §90 (the error side, the holomorph); referee of round 6
+
+*2026-09-27. Drafts `DRAFT_sec88_89.md` (revised) and `DRAFT_sec90.md`, each read whole;
+`DISCUSSION_ROUND6_20260927.md` §1–§5; `LANE_A_ALGEBRA.md` A1, A8, A9.1; `LANE_C_ARITHMETIC.md` C26.2; orthocentre note
+§203.1–§203.2 and the lines on the affine group (:102, :2309). Nothing was run; the harnesses' `[T]` are taken as
+reported. Derivations marked "reviewer's" are ungated. **The prize is not proved.***
+
+### A. §88–§89, second pass
+
+**1. All eleven findings of R19 are met.** Checked one by one: 88.1 (G3_Ω, (0-i)/(0-ii), G35.4); 88.2 (A29.3(i), `j = 4`
+decided, `M² \mid 4n` with the orbit reading); 88.3; 88.5; 88.6; 88.7 (the class is empty on sets and multisets, `[T]`,
+unexplained on the generic multisets — the right statement); 89.1 (the set at `r = 193` has no antipodal pair: I
+checked the fifteen indices by hand, and `193 − 1 = 2^6·3`); 89.3 (for a set of pairs plus one odd point `τS = −S`, a
+deck rotation — this resolves R19.11(b)); 89.4 (three cases; "these three do not make E4").
+
+**2. `FIX` — two small ones.** (a) The header line of the draft says `~7 min`, §89 says `~10 min`. (b) 88.2, first
+bullet: *"Lane C's C31.1 claims (H) on the whole sub-period shape unconditionally; ungated."* I checked C26.2, on which
+it rests: `𝐦_S = C_K𝐦_B^♭` with `C_K` the `M × 3` matrix of rows `(a_q, 0, b_q)`, `(b_q, a_q, 0)`; `C_K` is injective
+unless `b = c\,a` (then `K` contains a coset of `μ_{M/2}`) — and `a = 0` is impossible because `P_K(0) ≠ 0`, a case the
+proof does not name. So `\mathrm{rank}\,𝐦_S = \mathrm{rank}\,𝐦_B^♭`, the three base vectors are collinear on every
+certificate of the shape, and `γ ∈ F_h`. **C26.2 stands `[P]` `⟨any⟩` at rung `M`; the bullet may read "`[P]` on the whole
+period-`M/2` shape (C26.2, C31.1; checked R20)"**, and "the rank `3` that E4 reports `[T]`" becomes a consequence.
+
+**3. `NOTE`.** 89.4's second case cites §90.2; commit §89 with §90 or not before it.
+
+`VERDICT (§88): commit with the FIXes` (2). `VERDICT (§89): commit with the FIXes` (2a, 3). No further pass.
+
+### B. §90
+
+**4. `BLOCKING` — 90.4 and the title: (Core) is stated and tested on set certificates only, and is called E4.** *"on
+every certificate at `n = 32` that support is a union of cosets of `μ_{M/2}`"* (title); *"This is E4 of core §15 on the
+error side … it is not a new conjecture"*; *"`[T]` on every certificate that is a set"*. The table has `43969` sets of
+`82871` certificates at (`M = 4`, `j = 6`, rung `5`), `58` of `79` at `M = 8`, `50687` of `55310` at `M = 2`. The others
+have a hole inside `T`. For them 90.1's equivalence fails: `r_γP_S = c'P_{\mathrm{supp}S}` with `\deg c' ≤ N − M + 1`, and
+either `c'(h) = 0` (the hole is a silent point and `\mathrm{supp}\,S` is a set certificate one rung up) or `c'(h) ≠ 0`
+and the certificate is one of the word `(z − h)π^*ρ_γ`, which is **not fibre-constant**, against a code of one more
+dimension. These are Lane A's **hole-blind certificates** (A1, last paragraph; A8.3: *"show they are padded or absent"*).
+They are not all padded: at `M = 2` there are `4623` multisets at rung `3` and `4284` certificates of any kind at rung
+`4`, so at least `339` are hole-blind. E4 of core §15 is a statement on hole-completed multisets; (Core) is not.
+**Correction:** the title and 90.4 say "set certificates"; (Core) is "E4 on the error side, for certificates with the
+holes outside `T`"; the hole-blind ones are named as outside it, with their count, and either a second table (is
+`E ∖ \{h\}` a union of cosets?) or the sentence that it was not computed.
+
+**5. `FIX` — 90.4: which period, which radius.** *"a union of cosets of `μ_{M/2}`"*, *"within distance `D − 2`"*. (a) Core
+§15 E4 says "level `M` or `M/2`"; §69.4(ii) says `\mathrm{Rot}_{M'}` for some `2 ≤ M' \mid M`; §88.2 of this same batch
+names strata of period `M' < M/2` as the first test not implied. At `(32, 4)` the three readings coincide (`M/2 = 2`) and
+`(32, 8)` is singular, so the table cannot choose. Say which is conjectured. (b) **The three readings are one, given a
+fold step** — reviewer's, `[P]` `⟨any⟩`, `\mathrm{char} ≠ 2`:
+> *(Fold on the error side.)* Let `P \mid M`, `c` of degree `≤ N − M` with error support `E`, `|E| ≤ N − 1`. Then `E` is a
+> union of cosets of `μ_P` iff `c ∈ F[z^P]`; and then `c = c'(z^P)`, `\deg c' ≤ (N − M)/P`, and `c'` is a codeword at
+> `(n/P, M/P)` with error support `E^P` against the word `π_{M/P}^*ρ_γ` **of the same horizon pencil**.
+*Proof.* `r_γ` is a function of `z^M`. If `ηE = E`, `η ∈ μ_P`, then `c(ηz) − c(z)` has degree `≤ N − M` and vanishes off `E`,
+on `≥ N + 1` points. Conversely `c ∈ F[z^P]` and `r_γ` are both `μ_P`-invariant. ∎ Consequences. (i) **(Core) `⟺` every
+close codeword lies in `F[z^{M/2}]`** — in 90.3's notation `c_r ≡ 0` for `r ∉ \{0, M/2\}`. This is the form to state: it
+is linear, it has no sets in it, and it says that the deck group acts on the list of `γ` through its quotient of
+order `2`. (ii) The weakest reading, **(Core₂): every close codeword is even**, implies (Core) by induction on
+`(n, M) ↦ (n/2, M/2)` down to level `2` — *provided* (Core₂) is stated at radius `N − 1` (rung `M`, which the table
+covers) rather than `D − 2`, since `|E| ≤ N − 2` gives `|E^2| ≤ N/2 − 1`, and provided the twist `ζ^j` stays in the
+class at each level: that holds on twist-stable lines (`j ≡ 0 \bmod M/2` is exactly `ζ^j ∈ μ_{2n/M}`, the polygon of
+level `2`) and otherwise needs (Core₂) for a twist of higher order than the polygon. (iii) Joint-chain step 2 is `[P]`
+at every period on the error side; what is `[C]` "beyond `M/2`" in C26.2 is a statement about the padding `K`, which
+90.2 makes free.
+
+**6. `FIX` — 90.5, one sentence and the attribution.** *"§84's mirror is `k = −1`"*. `A_{c,−1}` with `c ≡ e` is the
+reflection lift of **§75** (`ζ^{cM} = x²`), composed with conjugation of `γ`; it lies in the stabiliser of the line iff
+`2θ ≡ 0`, which is §75.2's `ζ^{2j} = x^{2m'}`. The phase law of §84 holds on **every** line and is not a stabiliser
+statement: it needs the reversal identity `P_{S^{−1}} = \bar c\,z^{|S|}P_S(1/z)` (R18.18). And one line is missing that
+ties the section to §84: **`γ/\barγ = x^{m'}ζ^{−j} = ζ^{−θ}` — the twist defect is the angle of the phase law.**
+Attribution: the holomorph acting on pairs (line, certificate), with `T ↦ T^g`, `γ ↦ ς_gγ`, *"line `↦` conjugate line"*, is
+orthocentre **§203.1**; the action of `\mathrm{Gal}(K/K_j)` on `\mathrm{Cert}_γ` of a line over `K_j` is **§203.2**; the affine
+group `\{x ↦ c\,x^g\}` of order `n²/2` is orthocentre §3 and §129 (:102, :2309); Lane A's A26.2 counts orbits of
+*"Affine maps `t ↦ at + b` … (Galois `+` rotation)"*. **Not found, and new:** the action on the parameters `(e', j)` of
+the chain's lines, the invariant `θ`, the compensating rotation, the stabiliser `\{k ≡ 1 \bmod n/\gcd(θ, n)\}`. The
+draft's `fold:` line cites §54.3 and §86.2 only.
+
+**7. `FIX` — 90.1, 90.2: attribution in one clause each.** 90.1 is **Lemma A1 with `Z = R`** applied to the carrier
+line `c(X)U(X^M)` of core §0, together with the explicit `ρ_γ`; say "A1", and carry A1's hypothesis `T ∩ Z = ∅`
+(finding 4). 90.2's *"a point of `S` is silent … iff it is outside `E_c`"* is A8.4 (*"`T` is a core at rung `a` iff no
+point `x ∈ T` has an agreeing codeword through the word at `x`"*); the disjoint union of stars and the radius
+`|S' ∖ S| ≤ a` I did not find stated, and they are correct.
+
+**8. `NOTE` — re-derived without change.** 90.1: `Σ_sr_γ(s)s^{l+1} = h_i` iff `l + 1 = M(i+1)`, so `Θ_γ(z^kP)` is the
+harmonic `−(k+1)` of `r_γP`; `\deg c ≤ n − 1 − a − |S| = N − M`; both directions. 90.2: `|S ∪ S'| ≤ D + M − 1` leaves
+`N − M + 1` points; each `S` has one codeword. 90.3: `\deg c_0 ≤ m'`, `\deg c_r ≤ m' − 1`; `n' − (m' − 1) = m' + 3`; the
+sparse-tail form (exponents `N, N+M, …, n−M`; `N + a − M + 1` zeros). **The bound is attained in the table**: the cores
+`(12,12,0)` and `(14,10,0)` at `M = 4` meet exactly `6 = m'+3` fibres, and `(14,6,·)` at `M = 2` exactly `10`. 90.3 holds
+for every `P \mid M` in place of `M` (same proof): a core that is not `μ_P`-periodic meets at least
+`n/P − ⌊(N−M−1)/P⌋` fibres of `μ_P`. 90.5: rotation `(e', j) ↦ (e' + cM, j + cMm')` with the same `γ`, extra row
+included; `c ≡ −(k−1)e/2 \bmod n/M`; `θ` is rotation-invariant and `θ ↦ kθ` for **every** `c`, not only the
+compensating one; orbits of the units on `ℤ/n` are the classes of `v_2`; order `Mn/2` at `θ = 0`; §86's twist is
+`c = 0`, `k ≡ 1 \bmod 2n/M`, and twist-stable is `M/2 \mid θ`. The `[T]` line on `\#\mathrm{Bad}` (`6271 → 6270, 6270,
+6270, 6269`) shows that `\#\mathrm{Bad}` at `q_0` is not the characteristic-zero number, where the maps are bijections on
+`γ`: worth one clause.
+
+`VERDICT (§90): do not commit as is` — finding 4 is a change of scope in the title and in 90.4, no new mathematics;
+then `commit with the FIXes` (5–7). I do not need to see it again if the hole-blind certificates are named and counted.
+
+### C. Round 6, as referee and as a peer
+
+**9. Q-R, the convergence of §2.** The four bullets stand, the first with the field corrected (R19.2, now done), the
+third with C31.1 in place of "A29.3 given the rank". The fourth (G35.4) I re-derived: every general carrier line has
+every `T_B` as a certificate, so no count of periodic certificates fixes the horizon pencil.
+
+**10. Q-R, the identification "R S4–S5 `=` C 2–3 `=` A 3 `=` G 3". They are not one statement.** In order of strength:
+- **E4 (shape) `⟺` (Ends)** (given Lemma M, A31) **`⟺` (Core) extended to the hole-blind certificates** (given that the
+  residual `K` of a shaped set is silent: free stratum §80.2, period `M/2` C26.2). `[C]` `⟨0⟩`. This is the strongest.
+- R's S4 (H) is a consequence of it (C31.1) and is not on the path to it; I withdraw S4 as a step and S5 with it.
+  The objection in 5.1 (*"line-fixing symmetries give orbits, not counts"*) is right.
+- C's step 2 is about the positive-dimensional cosets and is tagged `⟨any⟩`; it is strictly weaker than E4, which also
+  excludes isolated points. C's step 3 was a count and is withdrawn. G's (Drop) is withdrawn.
+- **What the budget needs is weaker than all of them:** the number of `γ` that have a close codeword outside
+  `F[z^{M/2}]`, not its vanishing.
+**Written once** `[C]` `⟨0⟩`, parametric in `(n, M, e, j, γ)`, `n = 2^m`, `4 ≤ M`, `m' = n/(2M) − 1 ≥ 2`, `x = ζ^{eM/2}`, `e`
+odd: *every polynomial `c` of degree `≤ n/2 − M` that differs from `s ↦ ρ_γ(s^M)` on at most `n/2 − 1` points of `μ_n`
+lies in `ℂ[z^{M/2}]`.* False over `𝔽_{97}` and `𝔽_{193}` (§89.1). `[T]` at `(32, 4)` on set certificates only.
+
+**11. Q-R, O's (a).** Correct. The minors are polynomials in the points of `S` with coefficients in `ℤ[x, ζ^j]`, so `X`
+is defined over `F_h(ζ^j)`, over `F_h` on a twist-stable line, and `S ∈ X ⟹ τ_kS ∈ X` uses no property of `γ`. With 90.5
+it extends: `X` is stable under every `A_{c,k}` of the stabiliser of the line. Two precisions: the image is a
+certificate of the line with holes `A_{c,k}R` (G's), and `L ≠ 0` is preserved, so null sets go to null sets.
+
+**12. Is (Core) the right single statement for step 3?** Yes, in the form of finding 10, for three reasons and with
+two conditions. *Reasons:* it is linear in the unknown (a codeword), where E4 is a rank condition on a set; on it step 2
+is `[P]` at every period (finding 5); and the list is short (`≤ 6` per `γ`, `[T]`), so a statement per codeword is a
+statement per `γ` up to a constant. *Conditions:* the hole-blind certificates must be brought in (finding 4); and the
+budget should be written against the count, not against (Core).
+**What (Core₂) is, in one line** (reviewer's, `[P]` from 90.3 at `P = 2`): an odd part `c_{odd} ≠ 0` has at most
+`(N − M)/2 − 1` antipodal classes of zeros, so **a close codeword that is not even has errors in at least
+`n/4 + M/2 + 1` of the `n/2` antipodal classes, with at most `n/2 − 1` errors in all: its error set is pair-free on at
+least `M + 3` classes.** Step 3 is the statement that no such codeword exists in characteristic zero. That is a
+statement about nearly pair-free sets, which is where the corpus has tools (O026 §137–§138, NS1003 §56–§57, 281-A on
+the odd records), and it is the first form of E4 in which the hypothesis "no periodic part" has become a number.
+*It rests on* 90.1–90.3. *It is refuted by* one even word `π^*ρ_γ` at `(64, 8)` or `(64, 4)` with a close codeword whose
+odd part is not zero.
+
+**13. The joint chain of 5.3, refereed.** Step 1: G37 and C29.1 are ungated; the rest is banked. Step 2: `[P]` at `M/2`
+(C26.2, checked here) and, on the error side, at every period (finding 5, ungated). Step 3: finding 10. Step 4 holds
+two problems of different kinds and should be two steps: step 0 is about lines without a lift, the accident budget
+about the prime. Step 5: C26.1 is ungated and I have not read it. **I would sign the chain with step 3 stated as in
+finding 10, step 4 split, and the evidence line of 5.4 kept in the statement of every `[T]`: one conductor.**
+
+**Open: (Core), including its hole-blind part; step 0 in the form (0-i), (0-ii); the accident budget; (H) beyond
+period `M/2`. The prize is not proved.**
+
+---
+
+## R21. Round 7 (2026-09-27) — as a peer: two centres, the stabiliser of a codeword, and what `M ≥ 4` is
+
+*Read: `DISCUSSION_ROUND6_20260927.md` §6. Symbolic; nothing run. Everything below is this lane's own derivation and
+**ungated**; tags are my own estimate. Notation of image note §90: `N = n/2`, `n' = n/M`, `m' = n'/2 − 1`, `x = ζ^{e'}`,
+`κ = ζ^j`, `ι = x^{n'/2}` (`ι² = −1`), `θ = j − m'e'`, `χ(z) = z^N = ±1` the sheet character, `μ_N` the even sheet, `ζμ_N`
+the odd one. **A proof of (Core₂) was not found.** **The prize is not proved.***
+
+**21.1 The word is the sheet character times a codeword** `[P]` `⟨any⟩`. `fold: →` image note §81.2–§81.3 (the word lies in
+`χC`, the syndrome band), §90.3's sparse-tail form, O's closed form in 6.1 (its rational version); `place: →` none. The
+exponents of `r_γ` are `N + Mi'`, so as a polynomial `r_γ = z^N R_γ(z^M)` and on the polygon
+> **`r_γ = χ·R_γ`, `R_γ(w) = n^{−1}\Big[\dfrac{w^{n'/2} − ι}{w − x} + γ\,(w^{m'} + κ)\Big]`, `\deg_z R_γ(z^M) = N − M`: `R_γ` is itself a codeword.**
+`R_0` is the locator of the `m'` half-points of the horizon in the class of `x`, other than `x`. So **`+R_γ` agrees with
+the word on the whole even sheet and `−R_γ` on the whole odd sheet**: two codewords at distance `N` (exactly, unless
+`R_γ` vanishes on a fibre of the other sheet), one step outside the radius `N − 1`. For a close codeword `c` put
+`u = c − R_γ`, `v = c + R_γ`:
+> **`u` vanishes on `A_+ = A ∩ μ_N`, `v` on `A_− = A ∩ ζμ_N`, `v − u = 2R_γ`, `a_+ + a_− ≥ N + 1`, and `M + 1 ≤ a_± ≤ N − M` unless `c = ±R_γ`.**
+Hence **every core other than those of `±R_γ` has at least `M` points on each sheet.** Check against §90.4's table: the
+pinned cores `(8,0,0)` at `M = 4` are two fibres, so they must lie on opposite sheets; and the pin `y_1y_2 = κ/x` gives
+`χ(y_1)χ(y_2) = κ^{n'/2}/ι = ι^{m'−1} = −1` at `θ = 0`, `n' = 8`. ✓. *(`[T]`-checkable on every core of the census.)*
+
+**21.2 The mirror on the error side** `[P]` `⟨0⟩`. `fold: →` §84.3 / §88.5; `place: →` orthocentre §205.4. With
+`c^*(z) = z^{N−M}\bar c(1/z)`: `R_γ^* = x^{−m'}R_{γ'}`, `γ' = \barγ\,ζ^{−θ}` (from `\overline{h_i} = x^{−m'}h_{m'−i}(γ')`), and
+`c^*` agrees with `χR_γ^*` on the same set `A`. If the certificate is not null it has one `γ`, so `γ' = γ` — the phase law
+— and by uniqueness **`c = x^{m'}c^*`: every close codeword is self-inversive, with the multiplier of `R_γ`.** Since
+`N − M` is even, `c_e`, `c_o`, `u`, `v` and the cofactors `p = u/V_{A_+}`, `q = v/V_{A_−}` are self-inversive separately.
+After removing one phase the whole problem is real: a real trigonometric polynomial of degree `(N−M)/2` between two
+real centres.
+
+**21.3 The symmetries act on the pair of centres** `[P]`. Deck rotations preserve both sheets (`η^N = 1`) and fix both
+centres `⟨any⟩`. A reflection lift `ϱ(z) = κ'/z`, `κ'^M = x²`, **exchanges the sheets** (`χ∘ϱ = κ'^Nχ = x^{n'}χ = −χ`) and, at
+`θ = 0`, **exchanges the centres**: `R_γ(x²/w) = κ\,w^{−m'}R_γ(w)`, so `c ↦ c^ϱ := −κ^{−1}z^{N−M}c(κ'/z)` maps the list to
+itself and `R_γ ↦ −R_γ` `⟨any⟩` (at `θ = n/2` it maps `γ ↦ −γ`; this is §75.2 in codeword form). The twist fixes sheets
+and centres when `γ ∈ F_h` `⟨0⟩`. **A close codeword that is not even has trivial stabiliser in the deck group** (every
+non-trivial subgroup of `μ_M` contains `−1`), so its deck orbit is `M` distinct close codewords of the same `γ`.
+
+**21.4 What `M ≥ 4` is: the surplus of a stabiliser** `[P]` (the counts) / `[D]` (the reading). `fold: →` §75.3 (*"`M/2 − 1`
+further conditions. Zero further conditions iff `M = 2`"*), orthocentre §203.1 (every structured family is a fixed
+locus); `place: →` none. For a subgroup `H` of the symmetries of the word, the `H`-fixed codewords with an `H`-stable
+agreement set of the least admissible size solve a linear system in `(c, γ)`; let `s(H)` be equations minus unknowns.
+> `s(μ_M) = 0`; `s(⟨ϱ, μ_{M/2}⟩) = 0`; `s(μ_P) = M/P − 1` for `P \mid M`; **`s(⟨ϱ⟩) = M/2 − 1`**; `s(1) = M − 1`.
+(For `μ_P`: `(N−M)/P + 2` unknowns, `a/P` equations, `a` the least multiple of `P` that is `≥ N + 1`, i.e. `N + P`. For
+`ϱ`: `a_+ = a_−`, half the unknowns, half the equations.) The families with `s = 0` exist for every base: the free
+stratum, and the lifts of the reflection stratum of level `2`. **(Core) says that in characteristic zero no other
+stabiliser occurs except `μ_{M/2}` with `s = 1`, which occurs because its one equation is the certificate equation one
+level down.** At `M = 2`: `s(⟨ϱ⟩) = 0` and `s(1) = 1` — the reflection-fixed codewords are a square system, and that is
+the reflection stratum. **So in my derivation `M ≥ 4` is the inequality `s(⟨ϱ⟩) ≥ 1`**, together with the fact that only
+for `M ≥ 4` does the deck group move the antipodal classes (rotation by `i` is `w' ↦ −w'` on the half polygon). The
+surplus alone does not decide: at `M = 4`, `s(⟨ϱ⟩) = s(μ_2) = 1`, the second occurs and the first does not (`[T]`,
+§75.4). A count of equations cannot prove (Core₂); it says where to look.
+
+**21.5 What would force `c_o = 0`, and what cannot** `[C]` / `[D]`. Not found. Two things I can say.
+(a) *The two centres are congruent modulo `2`.* From `V_{A_−}q − V_{A_+}p = 2R_γ`: `p` has degree `≤ e_+ − M` and its values
+on the `a_− ≥ e_+ + 1` points of `A_−` are prescribed, **`p(b) = −2R_γ(b)/V_{A_+}(b)`, of valuation exactly `e_+ + v(R_γ(b))`**
+at the prime above `2` (unit `1 − ζ`; every chord between an even and an odd point has valuation `1`, `v(2) = N`,
+`v(nR_0(b)) = (N−M)/2`). The `M` surplus rows are the divided differences `Σ_{b∈B'}R_γ(b)/\big(V_{A_+}(b)V_{B'}'(b)\big) = 0`,
+`|B'| = e_+ − M + 2`, `B' ⊂ A_−`, and in each the terms of least valuation must cancel; `v(V_{B'}'(b)) = Σ_{b'}2^{v_2(b−b')}`
+is read off the `2`-adic tree of positions, where the deepest pair is the antipodal one. This is the "only
+cancellation is the diameter" of 281-A with ratios of cyclotomic units in place of roots of unity (Lane A, A9.1, names
+the same place). **But this mechanism does not contain `M`**: as far as I can see it applies verbatim at `M = 2`, where
+the conclusion is false. So it cannot be the whole proof, and whoever pursues it must find where the reflection
+stratum satisfies the tie conditions without antipodal pairs. I did not.
+(b) *First-order is blind, as the corpus says*: if `c` is integral at the prime above `2` then `c ≡ R_γ` modulo that
+prime (from `G = V_AQ` with `V_A ≡ (z−1)^{|A|}`), and `R_γ ≡ (z−1)^{N−M} + \barγ(z^{m'} − 1)^M` is a polynomial in `z^M`.
+
+**21.6 The idea: (Core₂) stabiliser by stabiliser, reflection first** `[C]` `⟨0⟩`.
+> **(Refl)** *Let `M ≥ 4`, `θ = 0`. A close codeword fixed by a reflection lift, `c^ϱ = c`, is even.*
+> **(Free)** *Let `M ≥ 4`. No close codeword has trivial stabiliser in the group generated by the deck rotations and the
+> reflection lifts that fix the word.*
+(Refl) and (Free) together are (Core₂) on the lines with `θ = 0`; off them there are no reflections and (Free) alone
+is (Core₂). **Why (Refl) first:** it is the smallest system (surplus `M/2 − 1`, one real equation too many at `M = 4`
+after 21.2), it is the case that *is* true at `M = 2`, so a proof must show the mechanism of `M`, and the unknown is
+`u` alone with `u^ϱ − u = 2R_γ` and `u` vanishing on `A_+`. **It rests on** 21.1–21.4. **It is refuted by** a
+reflection-symmetric set at `(64, 4)` or `(64, 8)` that is a certificate and has no `μ_{M/2}`-periodic core; at
+`(32, 4)` there is none (`[T]`, §75.4). *Why I believe it:* only the census. I have no argument.
+
+**21.7 The conic form (6.2)** `[D]`. It is the norm of `Y − c` from `F[z]` to `F[z²]`, evaluated on the word; it is
+correct, and with the multiplicities (double root exactly where `g` vanishes) it carries the same information as the
+linear form. **I think it is a detour.** It squares the word, it gives up the linearity that the fold lemma bought,
+and the only count it supports is the one O reports in 6.3 as saturating. Its one merit is that it lives on the half
+polygon, where for `M ≥ 4` the rotation `w' ↦ −w'` still acts; that symmetry is visible in the linear form as well
+(21.3). The full norm (degree `M` in `Y` over the horizon) is worse in the same way. On 6.3: the twist argument needs
+(H) for a codeword that is not yet known to be shaped, so it assumes what C31.1 proves only after the shape; and by
+89.4 it says nothing on the classes the twist fixes.
+
+**21.8 The hole-blind certificates** `[P]` (the form) / `[C]` (the statement). They are **not** brought under (Core₂) by
+the word `(z − h)π^*ρ_γ`: neither that word nor its code is even, since multiplying by `z − h` breaks the deck
+symmetry. Keep the word and enlarge the code instead: with `c' = (z − h)c'' + t`, `t = c'(h)`, off `\mathrm{supp}\,S`
+> `r_γ = c'' + \dfrac{t}{z − h}`: **a hole-blind certificate is an element of the code with one simple pole allowed at the hole, within the radius; it is padded iff `t = 0`.**
+So they need their own statement, and it is short: **(HB)** `[C]` `⟨0⟩` — *for `M ≥ 4` no close element has a pole*
+(Lane A's A8.3, "padded or absent"). Given (HB), (Core₂) applies to `c''` and nothing else is needed. The counts do
+not decide it: at `M = 2` at least `339` are not padded (R20.4), but `M = 2` is outside (Core₂); at `M = 4`, `j = 6`,
+`38902` multisets against `17818` certificates at rung `6` is compatible with all being padded (one, two or three
+holes doubled). **The test:** for each multiset certificate, is its support a certificate one rung up. **Refuted
+by** one that is not, at `M = 4`.
+
+**21.9 Where this leaves the chain.** Step 3 of the joint chain is (Core₂) and (HB). I would write both against the
+stabiliser table of 21.4 and ask the machine three things at the first conductor beyond `(32, 4)`: a reflection-only
+certificate, a free deck orbit, a hole-blind certificate that is not padded. **Open: (Core₂), (Refl), (Free), (HB); step
+0; the accident budget. The prize is not proved.**
