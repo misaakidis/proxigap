@@ -2760,3 +2760,169 @@ has `M/2 − 1` equations left — (Sub-2) is the case `0`, (Core₂) the cases 
 **Verdict on the conic form:** false without the discriminant clause, and with it a restatement of (Core₂).
 
 **The prize is not proved.**
+
+## G50. Master plan, section 7 (2026-09-27) — feedback `[D]` / `[C]` / `[X]`
+
+*Read: `notes/MASTER_PLAN_20260927.md` §7 only. Nothing computed. Opinion of one peer; the `[C]` items are conjectures.*
+
+**1. Where a case distinction is still hidden, and the mechanism that replaces it** `[D]`.
+- *"Reflections exist when `2θ = 0`" and "the octave multiplies `θ`" are one mechanism.* The reflection is the element `k = −1` of
+  the same group: every odd `k` acts on the lines over one folded point by `θ ↦ kθ`, and the stabiliser of a line is the
+  stabiliser of `θ`. The only distinction left is the kind of action: `k = ±1` act linearly, over every field (G45); the others
+  semilinearly, `⟨0⟩`.
+- *"Where the deck group has order two it says nothing"* is a case in the level. Replacement: the symmetries of a codeword
+  fuse the rows into orbits, and the equations left are the orbits minus one (G46).
+- *Conjecture IV, "in excess on the line with reflections"*: `s` must be counted with the stabiliser of the set inside the full
+  stabiliser of the line, reflections included. Then there is one rule and no two kinds of line.
+- *The singularity*, "the horizon of four points", is a parameter. The mechanism is that the phases live in a plane, so a
+  phase span is a line or everything (core note §15, the remark on E4).
+
+**2. Conjecture I** `[D]` / `[X]`. It is the right uniform statement **in the deck group**. I know no counterexample; it is
+proved at the singularity, `[T]` at one conductor, and empty at the bottom of the tower. `[X]` *A sharpening I considered is
+false:* "the stabiliser has index at most two in the full linear group of the word, reflections included" fails at the
+bottom, by G28 item 2 — the mixed family of antipodal pairs with one product condition and mirror pairs has codewords fixed
+by neither the half-turn nor a reflection. **The mechanism of the bit:** the plan's object is right, the wording is not. The
+reflection that carries the stratum is the inversion that *exchanges* the two square roots of the folded point (G41: `z ↦ −x/z`
+swaps `±\sqrt x`); it has no fixed point on the polygon, as the half-turn has none, and the word cannot tell a pair of the one
+from a pair of the other. So a codeword may trade the half-turn for that reflection, or pay one product condition. That this
+trade can be made once and not twice is the equation count `M/2 − 1` of G46; it was **not derived** as a theorem.
+
+**3. Conjecture III in my words** `[C]`. *A line is rich only by symmetry. Its bad parameters, beyond a bounded number, come in
+layers, one for each symmetry of the polygon that maps the pencil to itself by a scalar. The rotations make the line a
+pull-back and give the first layer; each reflection adds a layer of the same size. Within one symmetry class the layer is
+largest when the functionals are evaluations at the fixed points of the symmetry, because only then are the conditions left
+products and not sums.* The first sentence is `[P]` above the count thresholds; the last is a reading (G41).
+
+**4. To add, to mark** `[C]` / `[D]`.
+- *Add* **Conjecture V (no rich line without a lift)** `[C]` `⟨r⟩`: over a prime field, a line carries at most a bounded number
+  of certificates that are not forced by its linear symmetries — bounded by the dimension of the space of lines divided by the
+  equations of one certificate, plus the accidents of Conjecture IV. Conjecture IV speaks of certificates "that do not hold in
+  `ℤ[ζ]`" and so presupposes a lift; the attacker's line has none.
+- *Mark* Conjecture II: the rank condition on the base of a sub-period stratum is not visibly an identity between two roots of
+  unity (Lane C's own caveat, C28).
+- *Strike* nothing.
+
+**The prize is not proved.**
+
+## Round 8 (2026-09-27) — G51–G54. One idea from band theory: the fibre is a ring, the mirror is time reversal, and a close codeword carries no doublet; the one bit is the two spin structures of the ring; attack on 8.3 `[P]` / `[C]` / `[D]`
+
+*Discussion file §8. Notation of §90 and G45: `d = N − M`, `r_γ = χ\,c_R` with `c_R ∈ F[z^M]` of degree `≤ d`, `ω` a generator of the
+deck group, `(Tc)(z) := z^{d}\,\overline{c(z)}` on the unit circle (the mirror of image note §84, on codewords). Nothing computed.
+Proofs unreviewed. The analogy is `[D]`; what is proved is marked.* **The prize is not proved.**
+
+### G51. The dictionary, and what it proves `[P]` / `[D]`
+
+*fold: → image note §81 (bands and gaps), §84 (mirror, phase law), core note §1 (phases), R18 S3 (real rows); place: →
+archimedean for everything that uses `T`. Item 2 on the codeword side was not found in what I read (§91 not read).*
+
+**1. Dictionary** `[D]`. *Name in the field:* a ring of `M` unit cells, each cell a copy of the horizon, with a staggered sign and
+time-reversal symmetry. The deck group is the group of lattice translations; a **phase** `q ∈ ℤ/M` is a **crystal momentum**; the
+code is the lower band (frequencies `0..d`), the word lies in the upper band (the staggered sign shifts by half a reciprocal
+vector), with two gaps of width `M−1` between them. The reflection of G45 is spatial inversion, linear, `q ↦ −q`, present iff
+`ζ^{2θ} = 1`. The mirror `T` is **time reversal**: antilinear, pointwise on the vertices, `q ↦ −q`, present on every line, and
+**absent over a finite field**.
+
+**2. Every close codeword is fixed by time reversal** `[P]` `⟨0⟩`. *`Tr_γ = x^{−m'}r_γ` iff `γ/\barγ = ζ^{−θ}`* (compare coefficients:
+the interior ones give the factor `x^{−m'}`, the two ends give the phase law). So on a certificate (phase law, §84) the
+codewords `c` and `x^{m'}Tc` agree with the word on the same set of more than `d` points: **`c = x^{m'}Tc`**, and the same for
+`c_R`. Hence, with one constant `φ_0`,
+> **`C := e^{−iφ_0}z^{−d/2}c` and `R := e^{−iφ_0}z^{−d/2}c_R` are real on the whole circle**, real trigonometric polynomials of degree
+> `≤ d/2`; **`\lvert c^{(q)}\rvert = \lvert c^{(−q)}\rvert` at every point of the circle**; and **`R(ωz) = −R(z)`**: the real word is *antiperiodic*
+> along the fibre (`ω^{d/2} = (−1)^{m'}`, `m'` odd).
+In the real picture a fibre-constant codeword is antiperiodic and a component of phase `M/2` is periodic.
+
+**3. Runs** `[P]` `⟨0⟩`. On consecutive vertices of the agreement set `C = ±R` with alternating sign, so between them `C` or `R`
+changes sign. With `Z_A(R)` the number of sign changes of `R` inside the runs of the agreement set `A`:
+`\#\mathrm{runs}(A) ≥ \lvert A\rvert − d − Z_A(R) ≥ M + 1 − Z_A(R)`. *A band-limited real field cannot follow a staggered pattern along a
+run; it pays one node per step.*
+
+### G52. The idea: no doublet `[C]` `⟨0⟩`, and the mechanism of the bit `[D]`
+
+**1. The analogue.** The symmetry group of the word is `μ_M × \{1, T\}`, a magnetic group. *Wigner's theorem on
+corepresentations:* its irreducible corepresentations are one-dimensional on the **real** characters of `μ_M` and are
+**doublets** `\{q, −q\}` on the others. A cyclic `2`-group has exactly two real characters, `q = 0` and `q = M/2` — the two
+time-reversal-invariant momenta, the centre and the boundary of the zone.
+> **(No doublet)** `[C]` `⟨0⟩`. *A close codeword has no component in a doublet.* This is Conjecture I, word for word:
+> `c = c^{(0)} + c^{(M/2)}`.
+
+**2. The mechanism of the one bit** `[D]`. *The two spin structures of the ring.* In the real picture (G51.2) a function on
+the fibre ring is periodic or antiperiodic; these are the two real characters, and nothing finer is real. The plan's "two
+square roots of the folded point" is the same bit seen through the covering: the character of order two of the deck group is
+the intermediate cover `z ↦ z^{M/2}`, whose fibre over the folded point is `±\sqrt x`. Both are right; **reality is the reason
+"nothing finer"**, and it is the one symmetry a finite field does not have.
+
+**3. The induction** `[P]` for the mechanism. Doubling the ring, `μ_M ⊂ μ_{2M}`: a real character restricts to a real character,
+and the fold lemma (R20.5) turns "real characters only" at every level into `c ∈ F[z^{M/2}]`.
+
+**4. What the symmetry does not give — the test of the user's conviction** `[D]`. Symmetry and induction explain every
+stratum that exists and the sectors that are allowed. They do not by themselves forbid a doublet: the theorem of the field
+for that is the **non-crossing rule** (von Neumann–Wigner) — a degeneracy not forced by symmetry costs equations — which
+counts (G46: `M−1`, or `M/2−1` with a reflection) and does not prove. Over `𝔽_{97}` the linear symmetries are all present and
+doublets occur. So if symmetry is to carry the whole proof, **`T` must carry it**: `T` makes every equation left real, and a
+real equation can be definite in sign. That is the form in which the conviction can be tested: *(Core₂) holds because the
+equations left are real and do not change sign.* **Not proved; no sign was computed.**
+
+### G53. Predictions at `n = 32` `[C]` / `[P]`
+
+- **P1** `[C]` `⟨0⟩`. *The second real character needs a linear reflection to fuse its rows:* a phase `M/2` is active in some
+  close codeword only on lines with `ζ^{2θ} = 1`. At `(32,4)`: every core on the lines `j = 2, 4` has `\mathrm{defect}_M = 0`, as on
+  `j = 3` (`[T]`, §90.4). At `(32,2)`: every core on `j = 4` has `\mathrm{defect}_2 = 0`. **Refuted by one core with a non-zero defect
+  on such a line.**
+- **P2** `[P]` `⟨0⟩` (a check of G51, not a conjecture). On every set certificate the `32` numbers `c(z)z^{−d/2}` have one
+  argument modulo `π`, and the runs of the agreement set satisfy G51.3.
+- **P3** `[C]`. On a line with reflections every list is a union of orbits of the four-group `D/μ_{M/2}`, of sizes `1, 2, 4`; on a
+  line without, by P1, every list consists of fibre-constant codewords (`[T]` on `j = 3`: one codeword for each of `46` parameters).
+- **P4** `[C]` `⟨r⟩`. Over `𝔽_q` a non-even extra is a doublet, so its list contains its whole orbit: the non-even extras of one `γ`
+  come in multiples of `M`, and on a line with reflections those fixed by a reflection come in orbits of exactly `M`.
+
+### G54. Attack on 8.3, the uncertainty principle on a fibre `[P]` / `[D]`
+
+**1. The mechanism sentence is inverted** `[P]`. `\lvert\mathrm{errors}\rvert·\lvert\mathrm{phases}\rvert ≥ M` bounds the errors from below by `M` over the
+number of active phases. Agreement on more than half of a fibre therefore needs **more** than two active phases, or none.
+The principle constrains codewords with *few* phases and is silent on codewords with many — and a codeword that is not even
+and is close is, by O's own bound, one with many.
+**2. The smooth domain is the worst case** `[D]`. On `ℤ/M`, `M` a power of two, equality holds on every coset of every subgroup;
+the sharp form (Tao) is for prime order. Summed over the fibres with all phases active the bound is one error per fibre:
+`\lvert E\rvert ≥ m' + 3`, against `N − 1`.
+**3. What survives** `[P]` `⟨0⟩`. With `T` the active phases of a fibre have `\lvert a_q\rvert = \lvert a_{−q}\rvert` (G51.2): the non-real phases are
+active in pairs. 8.3's proved case (two phases, horizons of four and eight points) stands.
+**4. Where the content is** `[D]`. Not on one fibre but between fibres: a phase is a polynomial on the horizon with at most
+`m'` zeros. 8.3 says so in its last sentence; that sentence, not the uncertainty principle, is the idea.
+
+### G55. Most promising ideas and directions (ranked; at most three)
+
+**1. Time reversal carries the proof** — *every close codeword is fixed by the mirror, so every equation left to a
+certificate is real; (Core₂) holds because those real equations do not change sign.* First half `[P]` `⟨0⟩` (G51.2); second
+half `[C]` `⟨0⟩`.
+ (b) *Mechanism:* one symmetry, the mirror (inversion with conjugation). It is the only symmetry of the word that a finite
+ field lacks, and the statement is false over finite fields; so it is the only symmetry that can carry the proof.
+ (c) *Tomorrow:* for a reflection-invariant set write the two candidate parameters of (Mirror-4) (G48) in real form, using
+ G51.2 and the sign law of image note §87, and determine the sign of their difference symbolically.
+ (d) *Confirms:* at `(32,4)`, `θ ≡ 0`, the real minor has one sign on all reflection-invariant sets, in every embedding.
+ *Refutes the mechanism* (not (Core₂)): both signs occur without a zero. *Refutes (Core₂):* a zero, at `(32,4)` or `(64,4)`.
+
+**2. Symmetry fuses rows; what is left is a count** — *the equations left to a set are the orbits of its rows under its
+stabiliser in the linear symmetry group of the word, minus one; a stratum exists where none is left, an accident over
+`𝔽_q` occurs at the rate `q^{−s}` where `s` are left.* `[P]` `⟨any⟩` for the fusion by a reflection (G41.1, G46); `[C]` `⟨r⟩` for the
+rate.
+ (b) *Mechanism:* rotation and reflection acting on the phases; the induction is the fold. The reflection stratum, the
+ lost bit and the slow decay of the extras are one count.
+ (c) *Tomorrow:* sort the extras already computed by their stabiliser; confirm the value of `e` for the set of G47.
+ (d) *Confirms:* the non-even extras on the line with `θ ≡ 0` are reflection-invariant and decay like `q^{−(M/2−1)}`; on a line
+ without reflections they decay like `q^{−(M−1)}`. *Refutes:* a non-even extra with trivial stabiliser recurring at the rate
+ `1/q`, or a phase `M/2` on a line with `ζ^{2θ} ≠ 1` (P1 of G53).
+
+**3. A line is rich only by symmetry** — *the bad parameters of any line, beyond a bounded number, come in layers, one
+for each symmetry of the polygon that maps its pencil to itself by a scalar; each layer has the size of the first.*
+`[P]` `⟨any⟩` for the existence of the layers (G3_Ω, G41.1) and for the census by generic rank (G37: `\#\mathrm{Bad} ≤ r\binom νd`);
+`[C]` for "only".
+ (b) *Mechanism:* the linear stabiliser of the pencil in the dihedral group; rotations give the pull-back, reflections the
+ further layers; the induction is the star count of G37 (remove one label, the rank falls or the kernel does).
+ (c) *Tomorrow:* have Lane R gate G37 and G41.1; then state the inverse for one reflection — a pencil with a second layer
+ lies in an eigenspace of a reflection.
+ (d) *Confirms:* at `(n', m') = (8, 3)` and `(16, 7)`, pencils sampled inside a reflection eigenspace have two layers and
+ pencils outside have one, up to the junk bound. *Refutes:* a pencil with trivial stabiliser and a second layer.
+ *Under-used from earlier rounds:* G37 itself, which is the only bound of the campaign on **all** lines that improves with
+ the rank; and G28 item 1 with C26.2, which make the base of the tower independent of the level.
+
+**The prize is not proved.**

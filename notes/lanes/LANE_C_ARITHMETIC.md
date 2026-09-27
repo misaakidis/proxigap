@@ -2691,3 +2691,180 @@ by the barrier its `⟨0⟩` part still needs Lemma U or the `ℤ`-basis. **No p
 
 **Open after round 7: (Core₂), including the base case `d = 0` of C36 beyond (a) and (b); the hole-blind certificates; step 0; the
 accident budget. The prize is not proved.**
+
+---
+
+## Master plan, section 7 (2026-09-27) — C38: feedback `[D]` / `[C]`
+
+*Read: `notes/MASTER_PLAN_20260927.md` §7 only. Image note §91.9 was **not** read; what is said about it is conditional. Nothing
+was run. `[D]` unless tagged. **The prize is not proved.***
+
+**C38.1 Where §7 still hides a case distinction.**
+(a) *"With the fold it is the structure theorem at every level"* hides the twist: the fold can be repeated with the same pencil
+only while the twist stays in the class of the next polygon (R20.5(ii)). Mechanism that replaces the case: **the twist defect has
+a depth** — the `2`-adic valuation of `θ` is the number of fold steps the pencil survives; beyond it the tower continues over a
+pencil with a twist of higher order than its polygon, and Conjecture I must be stated for such pencils or the induction stops.
+(b) *Conjecture IV, "`s` the number of equations left after the symmetries of the set are used"* is a table of shapes in
+disguise. Mechanism: **an accident is an event of the base, not of the set** (C26.2) — `s` is the rank of the base's matrix minus
+one, and everything padded over the base or rotated from it inherits the accident with the same parameter. The count is per
+orbit of bases.
+(c) *Conjecture II* is proved for the rotation strata and the pin only; for a base whose agreement set has more than one point
+on its minority sheet the equation left is a determinant of sheet sums (C35.4), not visibly a binomial. It should say so.
+(d) *"The horizon of four points"* in 7.3 is a case. Mechanism: the horizon code has dimension two, so two agreement pairs fix
+the codeword; the count works exactly while a pair of fibres determines a codeword.
+
+**C38.2 Conjecture I.** It is the right uniform statement for the structure and the wrong one for the number: the budget needs
+the count of parameters with a codeword that loses more than the bit (C37.3, R20.10), and the hole-blind certificates are outside
+it. *On the bit.* The plan's mechanism (two square roots of the folded point) and a second one make different predictions:
+> **(Bit)** `[C]` `⟨0⟩`: *the index of the stabiliser is bounded by the order of the sheet character.* The word is a codeword times a
+> character; the character takes as many values as the word has centres, and a close codeword can use the rotations only to
+> move between centres.
+
+At rate one half the character has order two and the two readings agree. At rate one quarter the word has four centres; the
+square-root mechanism still predicts one bit, (Bit) allows two. **Neither was derived.** The statement at another rate is the
+symbolic test between them.
+
+**C38.3 Conjecture IV in my words** `[C]` `⟨r⟩`. *A split prime cannot distinguish a non-zero cyclotomic number from zero except by
+chance. On the equations a base still has to satisfy after every symmetry of the base has been used, reduction behaves like
+independent uniform draws, one per equation; equations tied by a symmetry are one draw. Accidents are therefore not excluded but
+paid for, out of the slack between the characteristic-zero census and the budget.* Proved parts: the prime and its mirror are
+one draw (C25.2); the twist orbit is one draw on sets the twist fixes up to the deck group (C25.3(d)); an average over primes
+(C25.5). *On the excess of §91.9, conditionally:* on a line with reflections a reflection-symmetric base has equations tied in
+pairs, so fewer draws. If the measured rate was compared with `s` counted without the reflection, the excess is the conjecture's
+own prediction and a miscount of `s`. If it persists with `s` counted after the reflection, the draws are not independent there
+and Conjecture IV is false as stated on such lines; the budget then has to be taken per stabiliser, which the plan's step 7
+("sorted by stabiliser") already allows.
+
+**C38.4 To add, to strike.** Add **Conjecture V (the count)** `[C]`: *the parameters whose list contains a codeword losing more than
+the bit are fewer than the slack, in characteristic zero and over the prime field* — one statement for both places, implied by
+I and IV together, and the only one the number needs. Add the hole-blind certificates to I or name them as outside. Strike
+nothing; mark the bit's mechanism as two competing conjectures.
+
+---
+
+## Round 8 (2026-09-27) — C39–C42: fresh eyes — the problem is a Grunwald–Wang problem on the polygon; the lost bit is the class of the mirror, `H^1(C_2, μ_M) = ℤ/2`, i.e. the two kinds of axes of a polygon with an even number of vertices; two predictions at `n = 32`; the attack on 8.3; the ranked list `[P]` / `[C]` / `[D]` / `[S]`
+
+*Symbolic only; nothing was run. Read for this round: `DISCUSSION_ROUND6_20260927.md` §7–§8; image note §91; G45. The theorem
+of the other field is quoted from memory, `[S]`, unverified. Notation of §90–§91 and G45: `θ` the twist defect; for `ζ^{2θ} = 1` the
+**inversions** `c ↦ c^{†κ}(z) = −x^{−m'}z^{N−M}c(κ/z)`, `κ^M = x^2`. **No proof of Conjecture I was found. The prize is not proved.***
+
+### C39. The idea: Grunwald–Wang on the polygon
+
+**C39.1 The name of the problem, and the theorem** `[S]`/`[D]`. In class field theory the question "an element is an `m`-th power at
+almost every place; is it an `m`-th power?" is the Grunwald–Wang problem. The theorem: yes, **except that for `m` divisible by a
+high power of two the answer can be wrong by exactly one bit** — the element is then an `(m/2)`-th power and not an `m`-th power
+(Wang's example: `16` is an eighth power at every odd prime, because one of `−1, 2, −2` is a square there, and a fourth power
+globally). *Symmetry it runs on:* the group of the Kummer tower, `μ_{2^s} ⋊ (ℤ/2^s)^×` — the holomorph of the polygon, the group of
+§90.5. *Induction it runs on:* the `2`-power tower, one octave at a time. *Mechanism of its bit:* `(ℤ/2^s)^× = \{±1\} × ⟨5⟩` is not
+cyclic; the cyclic factor has no first cohomology on `μ_{2^s}` and the factor `\{±1\}`, acting by inversion, has
+`H^1(C_2, μ_{2^s}) = μ/μ^2 = ℤ/2`. The dictionary proposed `[D]`: place `↔` vertex; "power at a place" `↔` agreement at a vertex;
+"`m`-th power" `↔` pulled back along `z ↦ z^M`; "almost every place" `↔` more than half of the vertices (the trivial centres `±c_R`
+agree on exactly one sheet, as a non-square is a square at half of the primes); the factor `\{±1\}` `↔` the inversions of the line.
+
+**C39.2 What is proved of it here** `[P]` `⟨any⟩`, for `ζ^{2θ} = 1`, `θ ≡ 0`. *fold: → G45 (the inversions act on every list), master plan §3.2
+(the stabilisers); the two classes and the reduction of (Refl) to them were not found stated; place: → none.*
+(a) `c^{†κ†κ'} = c((κ/κ')z)`: the deck group and the inversions generate a dihedral group `D` of order `2M`. *Proof.*
+`c^{†κ'†κ}(z) = x^{−2m'}κ^{N−M}c((κ'/κ)z)` and `κ^{N−M} = (κ^M)^{m'} = x^{2m'}`. ∎
+(b) **The `M` inversions form two classes under the deck group**, by `κ^{M/2} = ±x`: conjugating by the rotation `η` sends `κ` to `κη^{∓2}`.
+These are the two kinds of axes of a polygon with an even number of vertices. By G45.3 the axes of the class `κ^{M/2} = x` pass
+through the deep holes, which are the poles of the word; those of the other class pass between them.
+(c) A codeword in `F[z^P]`, `P \mid M`, is acted on by `†κ` through `κ^P` only. So **a codeword pulled back from the horizon sees one
+inversion, a codeword in `F[z^{M/2}]` sees two, one per class.**
+(d) **(Class) and (Refl).** (Class): *a close codeword fixed by one inversion is fixed by the whole class of that inversion.*
+(Class) implies (Refl) of the master plan (such a codeword is even, `M ≥ 4`); (Refl) at every level of the tower implies (Class);
+at `M = 4` they are the same statement. *Proof.* The quotients `κ'/κ` inside one class are the elements of `μ_{M/2}`; by (a) a codeword
+fixed by the class is fixed by `μ_{M/2}`, hence lies in `F[z^{M/2}]`. Conversely a codeword in `F[z^{M/2}]` fixed by one inversion is fixed by
+its class, by (c); and (Refl) down the tower gives `F[z^{M/2}]` by the fold lemma. ∎
+(e) A codeword fixed by one inversion of each class is fixed by a generator of the deck group: it is pulled back.
+So **the index of the stabiliser of a codeword in the deck group is the number of classes of axes that do not fix it, counted
+as a power of two, and there are two classes**: `H^1(C_2, μ_M) = μ_M/μ_M^2 = ℤ/2` is the group of classes.
+
+**C39.3 The conjecture** `[C]` `⟨0⟩`. **(Axis)** *A close codeword loses the bit only on a line that has inversions, and then it is fixed
+by a whole class of them; on a line without inversions every close codeword is pulled back from the horizon.* It contains
+Conjecture I, it is stronger on the lines without inversions, and its mechanism is one sentence: **the mirror is the only
+element of the symmetry group of the polygon that does not commute with the rotations, and it fails to commute by one bit.**
+It competes with the two mechanisms already in the master plan: the square roots of the folded point (they exist on every
+line, so they allow the bit on every line) and the order of the sheet character, C38.2 (which allows two bits at rate one
+quarter; (Axis) allows one at every rate). **Not derived**: that a codeword which is not pulled back is fixed by an inversion at
+all.
+
+**C39.4 What it predicts at `n = 32`** `[C]`, to be checked on the censuses of §90–§91.
+(P1) *On the level-`4` lines without inversions every core has `\mathrm{defect}_M = 0`.* Retrodiction `[T]`: the line `j = 3` of §90.4's
+table has cores `(12, 0, 0)` only and one codeword for each of its `46` parameters. **New:** the twist-stable lines `j = 2` and `j = 4`
+(`θ = −4, −2` at `e = 1`; `ζ^{2θ} ≠ 1`), whose censuses exist (§86.5) and whose cores are not in the table. One core with `\mathrm{defect}_M ≠ 0` on
+either line refutes (Axis) and leaves Conjecture I standing.
+(P2) *On the line `j = 6` (`θ ≡ 0`) every core with `\mathrm{defect}_M ≠ 0` — the types `(12, 12, 0)` and `(14, 10, 0)` — is invariant, as a set, under
+the two inversions `a ↦ k − a` of one class.* One such core invariant under no inversion refutes it. The census also decides
+which class: through the poles or between them; (Axis) does not say.
+(P3) `[D]` The table has as many sets over cores of type `(12, 12, 0)` as of type `(12, 0, 0)`: `172` and `172` at rung `5`, `1732` and `1732` at
+rung `4`. (Axis) reads this as a bijection between three antipodal pairs and three mirror pairs of **one** class on the
+`16`-gon — eight pairs of each kind (G28: a mirror pair is as good as an antipodal pair). Two classes of mirror pairs would
+give twice the count. If the equality is an accident of the hole positions this reading falls; it does not refute (Axis).
+
+### C40. The attack on 8.3 (the uncertainty principle on a fibre)
+
+(1) `[P]` **The sentence giving the mechanism is reversed.** With at most two active phases the uncertainty principle gives
+at least `M/2` errors in the fibre: agreement **at most** one half. Agreement on more than half of a fibre needs at least three
+active phases, the trivial one included, or none. A fibre with `M − 1` agreements is a point mass, and all `M` phases are
+active. So the principle does not say that many agreements go with few phases; it says the opposite, and the bit is not
+explained by it.
+(2) `[P]` `⟨any⟩` **On a generic codeword it is §90.3.** A phase is a polynomial of degree `≤ m' − 1` on the horizon; off at most
+`m' − 1` points all the phases of the codeword are active, the bound is one error per fibre, and the total is the `m' + 3` fibres
+of §90.3.
+(3) `[P]` **It is the weakest uncertainty principle there is, in the group where it is sharp.** `\lvert\mathrm{supp}\rvert·\lvert\mathrm{supp}\,\hat{}\,\rvert ≥ M` is attained on
+every subgroup of a `2`-group. The additive bound of prime order has no analogue here.
+(4) `[D]` **It is `⟨any⟩`, so by the barrier it stops where counting stops.** O says so. What I would put in its place is the
+same object read over the ring: a fibre function with support `E_w` and spectrum `Q_w` exists iff the minor of the Fourier
+matrix of `μ_M` on the rows outside `E_w` and the columns `Q_w` is singular. **In `ℤ[ζ]` the singular minors of the Fourier matrix of a
+`2`-group are those forced by antipodal structure** (the additive rule of the smooth domain), and a prime field has more:
+> `[C]` `⟨0⟩`/`⟨r⟩` **(Minor)**: *an accident on a fibre is a minor of the Fourier matrix of `μ_M` that vanishes modulo `𝔭` and not in `ℤ[ζ]`.*
+
+That is an uncertainty principle which separates the ring from the field, of size `≤ M` and independent of the horizon. I did
+not prove that the accidents of a line reduce to it; the fibres are coupled through the phases.
+
+### C41. Status
+
+`[P]` this round: C39.2 (a)–(e), C40 (1)–(3). `[C]`: (Axis), (Minor), the predictions of C39.4. `[D]`/`[S]`: the dictionary of C39.1.
+The analogy is an analogy: no statement of class field theory is used in a proof.
+
+### C42. Most promising ideas and directions
+
+**1. Sheet exchange (C35.1, C36).**
+(a) `[C]` `⟨0⟩`: *a close codeword whose error set on one sheet has the least possible size is pulled back from the horizon; and the
+excess over that size is an induction variable.*
+(b) *Mechanism.* The word has two centres, one per sheet; a close codeword leaves one for the other, and the certificate says
+that a locator times the word is a short polynomial on the other sheet. Rotation puts several agreement points in one
+fibre; the word is equal at them; at the bottom of the induction that is an equality of chord products, and chord
+products factor uniquely in the ring and in no prime field. It is the only route found on which a `⟨0⟩` rule is reached from
+the certificate without assuming the conclusion.
+(c) *Tomorrow.* Finish the base case: from "`E_+` equals its reflection in the bisector of every pair of fibre-mates of `A_−`, up to
+a set periodic under their quotient" (C36.1(b)) to "`E_+` is a fibre". It is a statement about one set of `M` points.
+(d) *Confirms:* in the censuses at `(32, 4)`, and at `(64, 8)` if run, every core with exactly `M` points on one sheet has a full
+fibre there. *Refutes:* one core with `M` points on a sheet that are not a fibre.
+
+**2. The two kinds of axes (C39).**
+(a) `[C]` `⟨0⟩`: **(Axis)** — *the bit is lost only on a line with inversions, and then the codeword is fixed by a whole class of them.*
+(b) *Mechanism.* The mirror does not commute with the rotations, and fails by one bit: a polygon with an even number of
+vertices has two kinds of axes, not exchanged by any rotation. The analogue is the special case of Grunwald–Wang.
+(c) *Tomorrow.* Classify the cores — not the sets — of the level-`4` lines `j = 2, 4, 6` at `n = 32` by `\mathrm{defect}_M` and by invariance under
+each class of inversions.
+(d) *Confirms:* P1 and P2 of C39.4. *Refutes:* a core with `\mathrm{defect}_M ≠ 0` on `j = 2` or `j = 4`; a core with `\mathrm{defect}_M ≠ 0` on `j = 6` fixed by no
+inversion. At rate one quarter it predicts one bit, against two for the sheet-character mechanism of C38.2.
+
+**3. Accidents are events of the base, paid from the slack (C26, C37.2, C38.3).**
+(a) `[C]` `⟨r⟩`: *over the prime field the parameters that do not come from `ℤ[ζ]` are fewer than the slack of the budget; they are
+counted per base and per orbit of the symmetry group, one independent draw for each equation left to the base.*
+(b) *Mechanism.* The fold: padding and rotation carry an accident of a base to every set over it with the same parameter
+(C26.2 `[P]`, the deck dividend C37.2 `[P]`); the mirror and the twist tie primes together (C25.2, C25.3 `[P]`). What is assumed
+is only the independence of the draws.
+(c) *Tomorrow.* Re-sort the small-field extras of §91.9 by core and by base, remove the hole-blind ones, and count accident
+bases per orbit against `Σq^{−s}`, `s` the rank of the base matrix minus one.
+(d) *Confirms:* the excess on the line with inversions disappears in that sorting, and the seven-pair bases occur at the rate
+`1/q` per base. *Refutes:* an excess that survives it — then the draws are dependent and the budget has to be argued per
+stabiliser.
+
+*Under-used, from earlier rounds:* the depth of the twist (C38.1(a)) decides how far the fold induction of item 1 and of
+Conjecture I can run on one pencil, and should be stated in every induction along the tower; the horizon lemma C26.2 and
+C31.1 make (H) and the accident census statements about bases.
+
+**Open after round 8: Conjecture I, (Axis), the base case of C36, the accident budget, step 0. The prize is not proved.**

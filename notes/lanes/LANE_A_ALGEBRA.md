@@ -2489,4 +2489,180 @@ uncomputed conductor.
 `[P]` given (H): A40.4(b). `[C]`: (Three-place). `[D]`: A42. Nothing here bounds anything at the prize parameters.
 **Open: step 0, (Core₂) `=` (Three-place), (H), (Toric-cross), (K)/(O3). The prize is not proved.**
 
+---
+
+## A43. Master plan, section 7 (2026-09-27) — feedback `[D]` unless tagged
+
+*Read: `notes/MASTER_PLAN_20260927.md` §7 only. Nothing computed.* **The prize is not proved.**
+
+**A43.1 Case distinctions still hidden in §7.**
+- *"which reflections exist (`2θ = 0`)"* is a case in `θ`. Mechanism: inversion through the folded point always acts, on the
+  family of lines over that point, by `θ ↦ −θ` with the lists carried along; the mirror is the same inversion composed with
+  conjugation and sends the list of `γ` to the list of `ζ^{−θ}\barγ` (A40.2) `[P]` `⟨0⟩`. "Exists" means "fixes the line". One
+  statement: *the holomorph acts on (line, list), `θ ↦ ±kθ`; a line is acted on by its stabiliser.*
+- *Conjecture I, "where the deck group has order two it says nothing"* is the case `M = 2` in words. Replaced by A43.2.
+- *Conjecture IV, "in excess on the line with [reflections]"* is a case in the line. Mechanism: `s` is counted after the
+  stabiliser of the **line** has acted on the set, not only the symmetries of the set (Lane C's horizon accidents).
+- *7.3, "the horizon of four points"* and *7.4.3, "at least four rotations"* are counts, acceptable as base and as corollary.
+
+**A43.2 Conjecture I is the right uniform statement; the bit is the real character** `[P]` for the mechanism on transparent
+sets, `[C]` for certificates, `⟨0⟩`. A deep hole lies on a mirror axis of the polygon, so distances from it see the polygon
+only modulo the reflection in that axis (Lemma U: the profile is unsigned). The reflection sends the character `k` of the deck
+group to `−k`. Comparing the deep holes of one fibre kills every character with `k ≠ −k` (A30.2, the step `ω^{−k} ≠ ω^{−2k}`) and
+cannot kill the one with `k = −k`, the sign character `u_t ↦ (−1)^t`; that is clause (ii), at frequency `M/2`.
+> **The one bit is the unique non-trivial real character of the deck group; it is the function `u_t ↦ u_t^{M/2}/\sqrt x`, i.e. the
+> choice of square root of the folded point.** The plan's proposal and the mirror clause of Lemma M are the same object.
+Where the deck group has order two the sign character is the whole group, so nothing is killed: no case is needed. What is
+proved is this for sets whose bulk has constant modulus on the fibre (A30.3(a)); for certificates the ends intervene and it is
+Conjecture I. Two fences to state with it: the hole-blind certificates are outside it, and the fold needs the twist to stay
+in its class at each level.
+
+**A43.3 Conjecture II names the residue, not the mechanism.** "An identity between two single roots of unity" is what is
+left on the known strata (the pin). The equations themselves are not binomial: the base condition of a sub-period stratum
+is a level-`2` certificate, whose residual is `\tanh(Σ\operatorname{artanh}s_i) = Σs_i` (A34.1, core note §13), and the equality of two parameters
+on the free stratum is a ratio of chord products over two-term sums. The mechanism is **matching**: a sum of roots of unity
+vanishes only term against antipodal term, a chord product equals another only chord against chord.
+> **Conjecture II, restated** `[C]` `⟨0⟩`: *every equation of a certificate is satisfied by matching; what matching leaves is a
+> binomial.* To be fenced at the base of the tower: at level `2`, rung `2`, one angle equation is left and the dense cores are
+> not known to me to be matched.
+
+**A43.4 Add, strike.** Add **(HB)** as a conjecture beside I (no close element with a pole at a hole), since I does not
+cover it. Add nothing on list length: a uniform bound below the order of the deck group is false at `(32, 4)` (lists of `6`).
+Strike nothing. Conjecture III's second clause (eigenspace of the linear stabiliser) I cannot judge; it is Lane G's.
+**The prize is not proved.**
+
+---
+
+## Round 8 (2026-09-27) — A44–A47: the list as a set with a dihedral action; Conjecture I says the action is abelian; the fold computes its character; attack on the fibre uncertainty principle
+
+*Fresh-eyes round, discussion file §8. Vantage: representation theory. Symbolic only, nothing computed. Notation of rounds 5–7;
+`L(γ) = L_{(n,M)}(γ)` is the list of close codewords of `γ` (radius `N − 1`, **no holes imposed**); `C = ⊕_{q∈ℤ/M}C_q` the code split into
+phases, `C_q = z^q·F[z^M] ∩ C`; `D` the dihedral group of order `2M` of the deep-hole fibre (the deck rotations, and the reflections
+`z ↦ κ/z`, `κ^M = x^2`). `[D]` unless tagged.* **The prize is not proved. Conjecture I was not proved here.**
+
+## A44. The idea: inertia
+
+**A44.1 The name of the problem.** *Which constituents of a representation can a vector carry that is close to a vector fixed by
+the group?* Here: the word is fixed by the deck group; the code is a module of the deck group; a close codeword has
+components in the phases `C_q`; which `q` can be active.
+
+**A44.2 The structure** `[P]`. (a) `⟨any⟩`, on the lines with `2θ = 0`: `D` acts linearly on `C` and on every list (A40.3). `⟨0⟩`, on every
+line: the mirror acts on the lists where the phase law holds (A40.2), antilinearly, and with the deck group generates the same
+dihedral group. (b) Reflection and mirror send `C_q` to `C_{−q}` (the mirror pairs the coefficient `k` with `N − M − k ≡ −k \pmod M`).
+(c) The inertia group in `D` of the character `q` of the rotations is `D` iff `q = −q`, i.e. **`q ∈ \{0, M/2\}`**, the two real characters;
+otherwise it is the rotation group, and `C_q ⊕ C_{−q}` is induced, of degree two. (d) **`[D, D] = μ_{M/2}`**: the commutator of a reflection
+and the rotation `ω` is `ω^{±2}`; the abelianisation of `D` is a four-group, one bit of rotation and one of reflection.
+
+**A44.3 The statement.**
+> **Conjecture I, inertia form** `[C]` `⟨0⟩`: *the symmetry group of the word acts on every list through its abelianisation;
+> equivalently every active phase of a close codeword has full inertia group; equivalently a close codeword has no induced
+> constituent.*
+It is Conjecture I word for word (stabiliser `⊇ μ_{M/2} = [D,D]`), and it has no case in it: where the deck group has order two `D` is
+a four-group, already abelian, and the statement is empty. **The one lost bit is the rotation bit of the abelianisation.**
+
+**A44.4 The analogue.** Clifford's theorem for the normal subgroup of rotations in `D`: a constituent of a `D`-module either
+*extends* a character of the rotations (full inertia, degree one) or is *induced* from one (degree two). The claim is
+"close `⟹` extended". *The symmetry:* `D`. *The induction:* the chain `μ_2 ⊂ μ_4 ⊂ ⋯ ⊂ μ_M`, one index-two step at a time, run by the fold:
+by the fold lemma (R20.5) `[P]` `⟨any⟩`
+> **the codewords of `L_{(n,M)}(γ)` fixed by `μ_P` are the list `L_{(n/P, M/P)}(γ)` of the same horizon pencil** (`c = c'(z^P)`),
+so the permutation character of the deck group on the list is `π(g) = \lvert L_{(n/P,M/P)}(γ)\rvert` for `g` of order `P`: **the character of the
+list is the sequence of list lengths down the tower.** Evenness strips the lowest binary digit of the phase index, the fold
+moves to the next digit, and what is never stripped is the top digit.
+
+## A45. What it predicts at `n = 32`
+
+**A45.1 Tower invariance** `[C]`, one direction `[P]`. Conjecture I `⟺` `π` is constant on `μ_{M/2}` `⟺`
+> *for every `γ`, `c' ↦ c'(z^{M/2})` is a bijection `L_{(2n',2)}(γ) → L_{(n,M)}(γ)`: over a fixed horizon, folded point and twist, the list of each
+> `γ`, its length, and `\#\mathrm{Bad}` at rung `M` do not depend on the level `M ≥ 2`.*
+Injectivity and "close" are `[P]` (fold lemma). **Test by counting only:** the hole-free lists of the line `(32, 4; x, ζ^j)` against
+those of `(16, 2; x, ζ^j)`, both over `μ_8`: same set of `γ`, same histogram of list lengths, and the core table of §90.4 row by row,
+`(\lvert E\rvert, \mathrm{defect}_4, 0)` at `(32,4)` against `(\lvert E\rvert/2, \mathrm{defect}_2)` at `(16,2)` — in particular the cores `(12,12,0)` and `(14,10,0)` must be the lifts of
+level-`2` cores with `6` and `7` errors. One `γ` with a longer list at `(32,4)` refutes Conjecture I; one with a shorter list refutes
+the fold lemma or a harness. *Caveat:* the published tables are for lines with holes, which break the deck symmetry; the test
+needs the lists of the word itself.
+
+**A45.2 Orbit shapes** `[P]` given Conjecture I, group theory. Every list is a set with an action of the four-group: its
+length is `f_1 + 2f_2 + 4f_4`. A codeword in `F[z^M]` fixed by one reflection is fixed by all `M`; a codeword in `F[z^{M/2}] ∖ F[z^M]` fixed by a
+reflection is fixed by exactly one of the two classes of reflections (the two classes differ by the rotation `ω`). *Consistent
+with what is banked:* core note §6 (`o026dw`, `M = 4`, sets on the line): the periodic mirror certificates number `67` for every
+lift, the six-pair ones `8` for each odd lift and `0` for the middle lift `[T]`. *Would refute:* a list containing one orbit of
+length `M` or `2M` (`M ≥ 4`); a period-`M/2` set fixed by reflections of both classes.
+
+## A46. The mechanism of the bit, in this language `[P]` for the facts, `[C]` for the link
+
+`(D, ⟨ρ_t⟩)`, `ρ_t` the reflection in the diameter through the deep hole `u_t`, is a Gelfand pair. The distance from `u_t` to a polygon
+point is `ρ_t`-invariant, so a chord product from `u_t` is a function of the set modulo `ρ_t`; Lemma U says it is a *faithful* function
+of it. The spherical functions of the pair on the fibre are `\cos(2πqt/M)`, indexed by the pairs `\{q, −q\}`; those that are
+characters of the fibre are `q ∈ \{0, M/2\}`. Comparing the deep holes of one fibre (Lemma M) removes every spherical component
+that is not a character and leaves the sign character, which is `u_t ↦ u_t^{M/2}/\sqrt x` (A43.2). So in the multiplicative data the
+bit is *the part of the spherical transform that is multiplicative*. This is proved for sets of constant bulk modulus on
+the fibre (A30.3(a)) and conjectured for certificates, where the ends intervene.
+
+## A47. Attack on 8.3 (the uncertainty principle on a fibre)
+
+1. `[P]` `⟨any⟩` *It is field-free* (in the cyclic case it is the BCH bound: a function with `s` non-zero values has no `s` consecutive
+   zero Fourier coefficients). By the barrier it cannot give Conjecture I alone. 8.3 says so; agreed.
+2. `[P]` `⟨any⟩` *Its equality cases are the cosets of every subgroup, not of the subgroup of index two.* Four active phases
+   `\{0, M/4, M/2, 3M/4\}` allow a fibre function vanishing on three of the four cosets of `μ_{M/4}`: agreement `3M/4` on every active fibre,
+   with a codeword in `F[z^{M/4}]` that is not in `F[z^{M/2}]`. **The extremal configuration of the principle is a counterexample shape to
+   Conjecture I.** So the fibre does not know the bit; the principle predicts "errors are cosets in each fibre", at every
+   period.
+3. `[P]` `⟨any⟩`, `\mathrm{char} ≠ 2` *The sentence on "more than half" is reversed.* A non-zero fibre function with at most **three** active
+   phases vanishes on at most `M/2` points. *Proof.* Split `g = g_e + g_o` by the parity of the phase index; `g(t + M/2) = g_e(t) − g_o(t)`, so
+   `t` and `t + M/2` are both zeros only if `g_e(t) = g_o(t) = 0`. With phases of both parities one part is a single term and never
+   vanishes; with one parity, shift the indices to even and pass to `ℤ/(M/2)` with the same number of phases. ∎ Agreement on more
+   than half of a fibre, short of all of it, needs at least four active phases and common zeros of the even and the odd
+   part — the pairs and singles of (Core₂), fibre by fibre.
+4. `[D]` *What the fibre does give, and where the bit must come from.* If a fibre has its errors on one coset of `μ_{M/P}`, the
+   active phases on it are proportional to the powers of one `P`-th root `t_0(y)` of the horizon point: the ratios of consecutive
+   active phases are **a section of the fold over the horizon points used**. At `P = 2` the section is
+   `(ρ_γ(y) − c_0(y))/c_{M/2}(y)`, and it contains the word, which has its pole at the folded point; at `P = 4` three of the four relations
+   are between phases of the codeword alone, rational functions of degree `≤ m' − 1` whose fourth power is `y` on the points used.
+   > `[C]` `⟨0⟩` *A rational function of degree `≤ m' − 1` is a `P`-th root of `y` on at most `2m'−2` points of the horizon for `P ≥ 4`; for
+   > `P = 2` the word supplies the section.* The degree count alone does not prove it (the horizon has `2m'+2 < 4m'−3` points).
+   This is the plan's "two square roots of the folded point" as a statement to test: it is a statement on the horizon, not on
+   the fibre. No proof was found.
+
+**Fences.** `[P]`: A44.2, the fold character in A44.4, the injective half of A45.1, A45.2 given Conjecture I, the facts of A46,
+A47.1–A47.3. `[C]`: Conjecture I (inertia form), tower invariance, the link in A46, A47.4. Nothing here bounds anything at the
+prize parameters. **Open: step 0, Conjecture I `=` (Core₂) at every level, (HB), (K)/(O3). The prize is not proved.**
+
+## A48. Most promising ideas and directions (ranked; `[D]` unless tagged)
+
+**1. Chord rigidity on the agreement side — the certificate without `γ`.**
+ (a) `[C]` `⟨0⟩`: *the short cofactor `H` of a certificate (`P_AH = \mathrm{Den}·c − \mathrm{Num}`, `\deg H ≤ 2M−1`) takes on the deep-hole fibre the values of a product
+ of at most `2M − 1` chords, up to one constant per square root of the folded point.* With Lemma M `[P]` this is Conjecture I. What is
+ `[P]`: `P_A(u_t)H(u_t) = −2x` for every `t`, free of `γ` and of the codeword (A38); Lemma U, Lemma M (A30).
+ (b) *Mechanism:* a deep hole lies on a mirror axis of the polygon, so its chords see the polygon modulo one reflection; the
+ rotations of the fibre compare the deep holes and remove every character of the deck group that the reflection moves; the
+ real character stays. One symmetry (the reflection through a deep hole), one rotation group, no parameter.
+ (c) *Tomorrow:* for a codeword fixed by one reflection, write the Cayley identity of A39.2 on mirror pairs and show that the
+ residual equations force the single part `A_s` to be empty; under-used so far: Lemma M's sub-fibre variant (A30.2(a)), which is
+ the statement Lane C's base case asks for.
+ (d) *Confirms:* on every certificate at `(32, 4)` the distance profiles of `A` from `u_t` and `u_{t+2}` differ in at most `4M − 2` places.
+ *Refutes:* one characteristic-zero certificate where they differ in more; first new conductors `(64, 4)`, `(64, 8)`.
+
+**2. Tower invariance — the list has an abelian action, and the fold computes its character** (A44–A45).
+ (a) `[C]` `⟨0⟩`, one direction `[P]` `⟨any⟩`: *over a fixed horizon, folded point and twist, the list of every `γ` is the same at every level
+ `M ≥ 2`, by `c' ↦ c'(z^{M/2})`.* Equivalent to Conjecture I.
+ (b) *Mechanism:* the symmetry group of the word is dihedral and acts on each list; the fold is the passage to the fixed points
+ of a rotation subgroup, one index-two step at a time; the claim is that the commutator subgroup acts trivially, so only the
+ abelianisation — one rotation bit, one reflection bit — is seen.
+ (c) *Tomorrow:* produce the hole-free lists of `(16, 2; x, ζ^j)` and `(32, 4; x, ζ^j)` from the existing engine and compare them `γ` by `γ`.
+ (d) *Confirms:* equal sets of `γ`, equal histograms, matching core tables. *Refutes:* one `γ` with a longer list at `(32, 4)`. It is a
+ test by counting, available now, and it is the only test of Conjecture I that does not look at a codeword.
+
+**3. The crossing lemma — what a family of certificates can move** (A35).
+ (a) `[P]` `⟨any⟩` under frozen ends, `[C]` `⟨any⟩` in general (Toric-cross): *on a one-parameter family of certificates, whenever a moving point
+ crosses a deep hole the whole fibre is occupied; the moving set is a union of cosets moving rigidly.*
+ (b) *Mechanism:* a rotation in time. The minors are identities along the family, so the crossing divisors of the deep holes of one
+ fibre agree up to the divisor of the ends; the deck rotation carries one crossing to the next. Field-free.
+ (c) *Tomorrow:* two weight classes with frozen ends; then bound the divisor of the ends by the weight of the angular sum.
+ (d) *Confirms:* every stratum of the census is a family of this kind (it is, on the known strata). *Refutes:* a family through a
+ certificate at `(32, 4)` whose moving set is not a union of cosets up to `2M − 2` points — a solution family of core note §13's residual
+ equation off the pole.
+
+*Not ranked, to be kept:* the sections of the fold over the horizon (A47.4) as the horizon-side form of the bit.
+**None of the three is proved. The prize is not proved.**
+
 <!-- END -->

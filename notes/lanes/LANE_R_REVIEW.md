@@ -2494,3 +2494,206 @@ conditional regime `M ≥ 2m'`; the remark that the horizon does not move with `
 
 **Open: (Core₂) at every level with `m' ≥ 3`; (H) and the rationality of close codewords; (HB); step 0; the accident
 budget. The prize is not proved.**
+
+---
+
+## R23. Master plan, section 7 (2026-09-27) — feedback as a peer and as the reviewer
+
+*Read: `notes/MASTER_PLAN_20260927.md` §7 only. Symbolic; nothing run; ungated opinion where marked `[D]`.
+**The prize is not proved.***
+
+**1. Rows of table 7.1 marked proved that are not, or that hide a case.**
+- *The fold*: *"the word of a rich line"*. That a rich line is a pull-back is Conjecture III. `[P]` `⟨any⟩` for a carrier
+  line with its holes absorbed **and the holes outside `T`**; `[C]` for "a rich line". Hidden cases: the level `M` is
+  chosen by the rung (the hole period), and the certificates with a hole inside `T` are outside the row.
+- *The sheet*: `[P]` `⟨any⟩` at rate `1/2` only; `z^N` is a sign because `N = n/2`. A hidden case in the rate.
+- *Padding*: the stars are `[P]`; *"a short list"* is `[T]` (at most `6`, one conductor).
+- *The symmetries act on its list*: the deck group, `[P]` `⟨any⟩`. The reflection exists only when `2θ = 0` and at
+  `θ = n/2` it maps the list of `γ` to the list of `−γ`: a case in `θ`. The mirror, `[P]` `⟨0⟩` on non-null certificates.
+  **The octave maps the list of `γ` on one line to the list of `σγ` on the line with `kθ`; that it acts on one list is
+  (H), `[C]`.**
+- *The smooth domain*: additive and ramified `[P]` `⟨0⟩`; **multiplicative `[P]` given `[S]`** (R19.15: the classical
+  statement was not re-read at `p = 2`).
+- 7.3: *"no count can do so beyond it"* is `[T]` at the horizon of eight points and `[D]` beyond. The mechanism behind
+  the singularity is not "four points": it is that the radius is inside the Johnson radius of the hole-completed code
+  iff `m' = 1` (R22.4). Say that, and the case disappears.
+
+**2. Conjecture I.** (a) Where the deck group has order two it says nothing. ✓. (b) *"with the fold it is the
+structure theorem"*: index at most two means `c ∈ F[z^{M/2}]` by the row "symmetry of the support is algebra" alone; the
+fold induction is what derives it from "even at every level". And it is E4 **for certificates with the holes outside
+`T`**; with (HB) it is E4. (c) **In the larger group "index at most two" is wrong.** With the reflections the group has
+order `2M`; the stabilisers with no equation left, `μ_M` and the dihedral group of order `M`, have index `2`; `μ_{M/2}`
+has index `4`, one equation left, and occurs. Other subgroups of index `4` (a reflection with `μ_{M/4}`) have one
+equation left as well and, by the conjecture, do not occur. So the uniform statement is about the **rotation part**:
+*the stabiliser meets the rotations in a subgroup of index at most two.* Read in the larger group: index `≤ 2` iff no
+equation is left; index `4` occurs only as the cyclic one. At deck order two this is again empty (the dense stratum
+is the trivial group, index `4`). ✓.
+
+**3. The mechanism of the one bit is a restatement, and as worded it is not right.** *"the word … can tell those two
+apart and nothing finer"*: the word is a function of `z^M` and cannot tell `+\sqrt x` from `−\sqrt x`; the codeword does.
+What the sentence describes is §74 (the level-`M` line read at level `M/2` is two antipodal atoms), which explains why
+index two **occurs** — the one equation left is the certificate equation of the base, which has solutions. It gives
+no reason why index four does not, which is the conjecture. I know no mechanism for that; the nearest proved fact is
+the count of equations left to one reflection, `M/2 − 1`, which is zero exactly where the deck group has order two.
+
+**4. Conjectures to add, change or strike.**
+- **Add (HB)** `[C]` `⟨0⟩`: no close element of the code with a pole allowed at a hole has a pole. Without it
+  Conjecture I is not E4.
+- **Conjecture II, restate.** As written it is contradicted by banked results: the equation left to `μ_{M/2}` does not
+  factor (core §15 E4: *"the minor … does **not** factor"*), and at the bottom level the dense stratum holds in `ℤ[ζ]`
+  with no closed form (§78.4). E6 is a criterion for field-freeness, not a claim that every equation is of that form.
+  Proposed: *the equations left are identities between two roots of unity, or the certificate equation of the base.*
+- **Conjecture IV**: its own evidence line reports an excess on the line with reflections (`q^{−2}` where `q^{−3}` is
+  predicted). Tag `[C]`, **`[T]` against at the one conductor**, until the count of `s` is repaired.
+- Conjecture III: no change.
+
+**The prize is not proved.**
+
+---
+
+## R24. Round 8 (2026-09-27) — the fibre as a filter bank; review of 8.3
+
+*Read: `DISCUSSION_ROUND6_20260927.md` §8. Symbolic; nothing run. Part A is a review; part B is this lane's idea,
+**ungated**, conjectures marked. Notation of R21. The literature named is quoted from memory, not re-read.
+**The prize is not proved.***
+
+### A. Review of 8.3 (the uncertainty principle on a fibre)
+
+**1. The two-phase bound re-derives** `[P]` `⟨any⟩`. On the fibre over `y`, `q_y(t) = φ_0(y) + Σ_{r≥1}c_r(y)t^r`,
+`φ_0 = c_0 − ρ_γ`; on `t = t_0ω^k` its Fourier coefficients are `φ_r(y)t_0^r`. With phases `\{0, r\}` only and `c_r(y) ≠ 0`
+the zeros are the `t` with `t^r = −φ_0/c_r`, and `t ↦ t^r` is `\gcd(r, M)`-to-one on the fibre: **at most `M/\mathrm{ord}(r)`
+agreement points**, `≤ M/4` for order `≥ 4`. `\deg c_r ≤ m' − 1`, so at least `n' − (m'−1) = m' + 3` fibres are active. Total
+`≤ (m'−1)M + (m'+3)M/4 = M(5m'−1)/4`, and this is `< M(m'+1) + 1` iff `m' ≤ 5`. ✓. Since `m' ∈ \{1, 3, 7, …\}` the content
+is the horizons of four and eight points, as the text says. **It is right.**
+
+**2. `FIX` — what it covers.** *"a close codeword with one non-trivial phase besides the trivial one"* is a hypothesis on
+`c` — codewords `c_0(z^M) + z^rc_r(z^M)` — and a thin family. **In characteristic zero it is empty**: by the mirror
+(R21.2) `c_{M−r} = x^{m'}c_r^*` (conjugate reversal of degree `m' − 1`), so `|c_{M−r}(y)| = |c_r(y)|` on the horizon and a
+phase of order `≥ 4` never comes alone `[P]` `⟨0⟩`. So 8.3 has content over finite fields, where there is no mirror, and
+there it is a true statement about a family the barrier's extras need not belong to.
+
+**3. Can the uncertainty principle on `ℤ/M`, `M = 2^k`, give more?** By size alone, a little and not enough. Donoho–Stark
+gives `e_y ≥ M/p` for `p` active phases; Meshulam's refinement for a cyclic group of prime-power order interpolates
+linearly between consecutive powers of two (for `p = 3`: `e_y ≥ 3M/8`). From `p = 3` on, agreement above one half of a
+fibre is allowed (`5M/8`), so no bound by sizes reaches a three-phase codeword — consistent with the barrier. The
+theorem that would decide, Chebotarev's (every minor of the Fourier matrix non-zero), holds for prime order and fails
+for `2^k` exactly through the subgroups. **With the structure of the phase set one gets more** `[P]` `⟨0⟩`, reviewer's:
+in the real form a fibre function with the two real characters and one conjugate pair of order `L` is
+`A + B(−1)^k + C\cos(2πrk/M + β)`, with at most `3M/4` zeros for `L = 4`, `M/2` for `L = 8`, `4M/L` for `L ≥ 16`; for
+`L ≥ 16` the count of item 1 excludes it at the horizons of four and eight points. First non-vacuous at `M = 16`.
+
+**4. `NOTE` — the mechanism sentence.** *"agreement on more than half of a fibre is only possible for a fibre-function
+with at most two phases"* is backwards: by Donoho–Stark more than half agreement on a fibre that is not all agreement
+needs **at least three** active phases. What is true: with phases `\{0, M/2\}` a fibre has agreement `0`, `M/2` or `M`, and
+the excess over one half comes from fibres of full agreement. That is §90.3.
+
+### B. The idea: a certificate is alias cancellation in a filter bank on the fibre
+
+**5. The name of the problem there.** The polygon is `ℤ/n`; a fibre is a coset of the decimation lattice; the phases
+`c_r` are the **polyphase components** of `c`; the deck group is the modulation group of an `M`-channel **uniformly
+modulated, maximally decimated filter bank**. The word occupies one channel (phase `0`) and the upper half band: it is
+the **alias** of the codeword `R_γ` under the two interleaved sub-lattices (the sheets), with opposite signs — the
+modulation `(−1)^k` of a quadrature-mirror pair. A close codeword is a low-band signal that is an alias of the word on
+the sampling set `A`. The problem is **alias cancellation on a non-uniform sampling set**.
+
+**6. The theorem that is its analogue.** For two channels the mirror choice `H_1(z) = H_0(−z)` cancels the single alias
+term for every prototype (the classical QMF construction). For `M` channels there are `M − 1` alias terms (the rows of
+the alias-component matrix after the first); linear phase pairs them. *The symmetry:* modulation by `ω` and the mirror.
+*The induction:* the dyadic tree — an `M`-channel bank built from two-channel splits cancels aliasing node by node.
+That tree is the fold.
+
+**7. What carries over as a theorem** `[P]` `⟨any⟩`, reviewer's. For a codeword whose active phases are the multiples of
+`M/p` (stabiliser `μ_{M/p}`), agreement on a coset of `μ_{M/p}` inside a fibre is **one** equation on the `p` channel
+values at that horizon point, and
+> **equations left `=` (number of active channels) `− 1` `=` the number of alias terms.**
+(`pm' + 2` unknowns with `γ`; `pn'/2 + 1` cosets needed.) This is R21.4's table, `s(μ_P) = M/P − 1`, read by channels;
+with the mirror, one reflection leaves `M/2 − 1`. A phase set that is not a subgroup is worse (three channels at `M = 4`
+leave at least four equations). **Conjecture I in this language** `[C]` `⟨0⟩`: *a close codeword has at most two active
+channels; at most one alias term is ever cancelled.* In the real form the two channels are the **DC and the Nyquist
+component of the fibre**, which are the two real characters of the deck group; every other channel is half of a
+conjugate pair (item 2).
+
+**8. What it predicts at `n = 32`, against §90–§91.**
+- (a) Every core of §90.4's table has per-fibre error counts in `\{0, M/2, M\}` and one or two active channels; on a
+  half-filled fibre `|φ_0(y)| = |c_{M/2}(y)\,y^{1/2}|`, DC and Nyquist of equal amplitude. *This restates the table; it
+  is a check of the dictionary, not new evidence.*
+- (b) `[P]` `⟨0⟩`, checkable on the codewords `o026fg` computes: `c_{M−r} = x^{m'}c_r^*` for every `r`, and `c_0`, `c_{M/2}`
+  self-paired.
+- (c) Over `𝔽_q` the extras with two channels should fall like `q^{−1}` and those with four like `q^{−3}`. **The
+  measurement of the discussion file's 7.5 (`q^{−2}` for extras without symmetry at rung `4`) is not predicted by this
+  count**, and three channels do not explain it. If it stands after the cores are classified instead of the sets, it
+  refutes the count of equations, in my table as in Conjecture IV.
+- *Refuted by:* a characteristic-zero core with a fibre holding `1` or `3` errors at `M = 4`; a codeword with
+  `|c_1(y)| ≠ |c_3(y)|` at a horizon point.
+
+**9. The mechanism for the one lost bit — what the idea gives and what it does not.** It gives why one bit *can* be
+lost: two channels leave one alias term, one equation, and that equation is the two-channel problem on the polygon
+of the horizon doubled, which has solutions with no equation left when a reflection is present (the mirror trick).
+**It does not give why two bits cannot be lost.** In a filter bank a second level of the tree costs nothing; here it
+would be a codeword at level `4` that is not even, and nothing in the dictionary forbids it. So the idea is a
+language and a count, with one proved consequence (item 7) and one sharpening of 8.3 (item 3). I have no mechanism
+for the bound.
+
+**10. The user's conviction, tested.** *Every sub-case is explained by a symmetry and an induction.* Confirmed for
+every family with no equation left: the free stratum (rotation), the reflection stratum and its lifts (reflection
+with rotation), the singularity (a count, over every field). **Not confirmed at the base of the tower**: the dense
+cores of level `2` (§78.4) hold in `ℤ[ζ]`, have one equation left, and no symmetry of the set is known that explains
+them (*"decided by no single congruence in the angles"*). Every sub-period stratum without a reflection is a lift of
+these. Until they are explained, "symmetry and induction" describes the families that exist for every base and not
+all the certificates that exist. **That is the case I would test the conviction on.**
+
+### Most promising ideas and directions (ranked; all ungated)
+
+**1. (Refl) — a close codeword fixed by a reflection of its word keeps the half-turn** `[C]` `⟨0⟩`.
+(a) *Statement:* a polynomial close to the word and fixed by a reflection that fixes the word is even.
+(b) *Mechanism:* the reflection exchanges the two sheets and the two centres `±c_R` (R21.3); the mirror makes the
+problem real (R21.2); what is left is one real polynomial `u` with `u^ϱ − u = 2c_R` vanishing on the agreements of one
+sheet, and the rotations of the word act on the equations that remain. The statement must say nothing where the
+rotation group has order two, because there the reflection-fixed system is square.
+(c) *First step:* write the equations that remain after the reflection and the mirror are used, as divided
+differences of `c_R/V_{A_+}` on the other sheet (R21.5), and find which of them disappears when the rotation group has
+order two. That is the place where the mechanism must show.
+(d) *Confirms:* no reflection-fixed certificate without a periodic core among the reflection-invariant sets at
+`(64, 4)`. *Refutes:* one such certificate in `ℤ[ζ]`.
+
+**2. (Stab) — every certificate is a fixed point** `[C]` `⟨0⟩`; the test of the user's conviction.
+(a) *Statement:* every close codeword in characteristic zero is fixed by a non-trivial element of the group of
+symmetries of its word — rotations, reflections, and the octave maps `s ↦ ζ^cs^k` acting on set and coefficients.
+(b) *Mechanism:* symmetry alone; if true, the structure theorem is a list of fixed loci and the induction along the
+fold carries each of them. If false, it fails first on the dense cores of the base (item 10), and then the base
+needs an arithmetic explanation and not a symmetric one.
+(c) *First step:* on the existing dumps, compute the stabiliser of every **core** (not set) in the group of §90.5, at
+the base level on the line with `θ = 0`, where that group has order `Mn/2`.
+(d) *Confirms:* every dense core has a non-trivial stabiliser (then name it). *Refutes:* one core in `ℤ[ζ]` with
+trivial stabiliser. Computable today at `n = 16, 32`; no new engine run.
+
+**3. (HB) — a hole inside the error set is padding** `[C]` `⟨0⟩`.
+(a) *Statement:* no element of the code with a simple pole allowed at a hole is close to the word unless the residue
+vanishes.
+(b) *Mechanism:* the pole breaks the rotation symmetry of the code while the word keeps it; the residue is the one
+number that measures the break, and the rung step removes the point when it vanishes (padding).
+(c) *First step:* for every certificate with a hole inside `T`, test whether its support is a certificate one rung up.
+(d) *Confirms:* all of them are, at every level above the base. *Refutes:* one that is not, at level `4` or `8`. At the
+base at least `339` are not (R20.4), so the statement is about the levels above it. Without (HB) nearly half of the
+certificates of the main line are outside the structure theorem.
+
+### Where the ground is firm, and where it is not (the reviewer's list)
+
+**Trusted most.**
+1. *The error side: stars, and "support stable under rotations iff the codeword is a polynomial in the power"*
+   (§90.2, R20.5). Root counting only; re-derived twice; over every field.
+2. *The two-sheet form and the singularity* (§91.1, §91.4). Two independent proofs; they agree with §62.1 and with the
+   absence of small-field extras at `(32, 8)`.
+3. *The mirror: phase law, the extra row as the mirror of the top row, `α = −c²x^{m'}ζ^j\barα`* (§84.3, §88.5, §88.3).
+   Re-derived by hand, checked on `1800` random multisets, consistent with the exact computation in `ℤ[ζ_{32}]`.
+
+**Trusted least.**
+1. *The accident rate `q^{−s}`* (master plan, Conjecture IV; R21.4's use of it). Its own measurement gives `q^{−2}` where
+   `q^{−3}` is predicted, and the classification was of sets, not of cores.
+2. *(H), and everything that rests on it* (§91.6's regime, the octave acting on one list). Its evidence is implied by
+   the classification; no independent test exists below `n = 64`.
+3. *(Core) as a statement for every conductor.* All of its evidence is one conductor, `(32, 4)`, on set certificates
+   only, with "characteristic zero" identified with the census at one prime by agreement at two. Lemma U, on which
+   the multiplicative route rests, cites a theorem that was not re-read at `p = 2`.
+
+**The prize is not proved.**
