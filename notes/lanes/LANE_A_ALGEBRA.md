@@ -2003,4 +2003,376 @@ floating point (`10^{-9}`), not over the harness's prime; the count `26` and the
 hypothesis on the set; **no count of overfull certificates is proved**, and A27.4's question is `[C]`. **(Loc), (Deconv″),
 (Comb-q), (TF), (GDL)'s count, the twist term, (Rank-core), (K), (★′) are open; the prize is not proved.**
 
+---
+
+## Round 5 (2026-09-27) — A28–A33: (H) is a statement *about* the matching, not a consequence of it; the bulk response is a product, and products of chords are as rigid as sums of roots of unity
+
+*Insight-and-direction round (brief of 2026-09-27 and its addendum Q4). Symbolic only; nothing was computed or enumerated; one toy
+hand check is written out. **Notation of the image note §80–§86 and the core note §15, not of A0**: `n = 2^m`, `ζ = ζ_n`,
+`ϑ = ζ_{2n}` (`ϑ^2 = ζ`), level `M = 2^k ≥ 2`, `δ = n/M`, `ω = ζ^δ`, horizon `μ_{n/M}`, folded point `x` (a half-point of the
+horizon), deep holes `u_t = uω^t = ϑ^{d+2δt}` (`d` odd, `u^M = x`, `t ∈ ℤ/M`), `S` the hole-completed set, `P_S` its locator,
+`R_q`, `L_q` the bulk and ends responses of phase `q`, `L_S = Σ_qL_qz^q`, `F_h = ℚ(ζ_{2n/M})`, `K_0 = ℚ(ζ)`, `h := M/2`,
+`G_M ∋ k ↦ (σ_k, τ_k)`. A polygon (multi)set is written as its multiplicity function `f : ℤ/n → ℤ` (`f(a)` = multiplicity of `ζ^a`;
+negative values allowed: a signed multiset), `\hat f(k) = Σ_af(a)ζ^{−ka}`, `P_f = ∏_a(z − ζ^a)^{f(a)}`. Read this round: the brief,
+the README, A7, A14, A17, A19.3, A26.4; image note §80, §84–§86; core note §0–§2, §15; in the Lane G file only G3 (statement and
+proof), G9, and G28 item 4 — attributions to Lane G below rest on those passages and on no more.*
+
+**The prize is not proved.** Open after this round: step 0, E4 (now also in the form (Ends), A31), (H), the sub-period collision
+lemma, (O3)/(K).
+
+## A28. Q1 — attribution of image note §79–§87 and of the two findings, from this lane's side `[D]`
+
+| item | already in this lane / in what I read of the corpus | what is new in the image note |
+|---|---|---|
+| §79 Cayley chart | nothing in Lane A | not attributed by me |
+| §80 moment polynomial, `(z^M − x) \mid P_S + γL_S` | the mirror of a locator (self-inversive) is A7.1/A7.6; "records in blocks" is A7.1's separable records; the remainder form is image note §66 (by §80's own citation; not re-read) | the ends written as `ζ^jE ∓ ωE^*` with `E` the moment locator (A31 uses this) |
+| §81 bands | nothing in Lane A | not attributed by me |
+| §82 Cotes, `γ^M` | A7.4 is the same norm over `μ_M` (curve form, rank two); the distribution relation is classical | the formula for `γ^M` on every stratum |
+| §83 accidents | A17.2–A17.3: an accident is "a non-zero element of `𝔓`", the alias term of (Match)`_r`; the norm gate | "in the prime and its mirror", the seven-prime census |
+| §84 mirror, phase law | **G28 item 4** (Lane G): "all bad `γ` of the line are real up to one phase; the pencil is defined over the real form of the mirror" — the phase law on the lines G28 treats; A7.6/A4.6 (mirror) | the statement at every rung `≤ M` with the read-phase involution; "rung `a` is `a−1` real equations" |
+| §85 complete periodic family ⟹ carrier line | **G3** (Lane G): same two lemmas in the same order (quadric minors vanishing on a quadric-dense family of split locators, then the rank-one lemma O026 §124(a)); G3's own header says the corpus already had "all certificates of a class present ⟹ rank one" (O026 §124(c), §147) | only the size of the family: an `(m'+2)`-subset suffices for `D = 2`. **My reading: §85.1 is O026 §124/§147 with a smaller class, i.e. the qualitative ancestor of G3, not a new theorem; G3 is strictly stronger in hypothesis (a count).** Lane G to confirm |
+| §86 group, transport, grading, (H) | **G9** (Lane G): the same group `\{g ≡ 1 \bmod n'\}` acting, and `γ` in the field of the line for clique-union certificates — that is (H) on the free stratum; A19.3(a): relation sets are Galois-stable (`Λ(gb) = Λ(b)`); A26.4(ii): a Galois twist stabilising a set forces only a rotation; scout table "fold is the norm of the Kummer step" (N3 §120) | deck `=` Galois on the deep holes; the transport `\mathrm{Cert}(x,j) → \mathrm{Cert}(x,kj)`; twist-stable `⟺ j ≡ 0 (M/2)`; (H) beyond the free stratum |
+| §87 signs | G28 item 4's "product of sines over the sine of the sum" is the same half-angle formula | the three parities |
+| finding 1 (barrier) | A17.4 (the relation module over `𝔽_r` has corank `1` at `r ≡ 1 \bmod n`: (Match) is vacuous there), A9.5, Lane C's C3.7 ((Rank₂) has no characteristic-free proof) — same phenomenon, predicted in kind | the census itself, and that it hits E4 |
+| finding 2 (twist separates) | not banked; explained in A29.6 | new |
+
+## A29. (H): what is proved, what it is equivalent to, and why (Match) does not give it
+
+*Header contract. `[P]` `⟨0⟩` throughout (Galois action and complex conjugation). fold: → core note §15 E3/E4, image note §84.3,
+§86.2–§86.5; place: → the archimedean input is only the phase law (§84.3); swept A7, A14, A17, A19 — (H) not found there.*
+
+**A29.1 Equivariance (restated)** `[P]` `⟨0⟩`. Every row of the certificate at any rung is a pair `(R_ρ, L_ρ) ∈ ℤ[ζ]^2`, polynomial
+with integer coefficients in the points of `S`, `x`, `ζ^j`. For `k ∈ G_M`: `σ_kx = x`, and `σ_kζ^j = ζ^j` iff `j ≡ 0 \pmod{h}`. On such a
+line `σ_k(R_ρ(S), L_ρ(S)) = (R_ρ(τ_kS), L_ρ(τ_kS))`, so `(S, γ)` a certificate ⟹ `(τ_kS, σ_kγ)` a certificate (image note §86.2).
+(H) `⟺` `γ(τ_kS) = γ(S)` on every certificate.
+
+**A29.2 (H) up to a sign is one resultant** `[P]` `⟨0⟩`. *On a twist-stable line let `(S,γ)` be a certificate over `ℤ[ζ]` on which the
+phase law `γ = θ\barγ`, `θ = x^{m'}ζ^{−j}`, holds (§84.3). Then for every `σ ∈ \mathrm{Gal}(K_0/F_h)`:*
+ (a) `σγ/γ ∈ ℝ`, and `N_{K_0/F_h}(σγ/γ) = 1`;
+ (b) *the following are equivalent:* `σγ = ±γ` for all `σ`; `\lvertγ\rvert^2 ∈ F_h`; `\mathrm{Res}(L_S, z^M − x) ∈ F_h`; `γ ∈ F_h ∪ ζ^{M/4}F_h`.
+*Proof.* (a) `θ ∈ F_h` (twist-stable), complex conjugation is central in the abelian group `\mathrm{Gal}(K_0/ℚ)`, so
+`σγ = θ\,\overline{σγ}` and `σγ/γ = \overline{σγ}/\barγ = \overline{(σγ/γ)}`. For a generator `σ` of the cyclic group of order `h`,
+`γ = σ^hγ = N(σγ/γ)γ`. (b) `γ^2 = θ\lvertγ\rvert^2`, so `\lvertγ\rvert^2 ∈ F_h ⟺ γ^2 ∈ F_h ⟺ σγ = ±γ`. Multiplying the `M` equations
+`P_S(u_t) = −γL_S(u_t)`: `∏_s(s^M − x) = γ^M\mathrm{Res}` with `∏_s(s^M − x) ∈ F_h^×` (horizon points, `x` off the horizon); so
+`\mathrm{Res} ∈ F_h ⟺ γ^M ∈ F_h ⟺ (σγ/γ)^M = 1`, and a real `M`-th root of unity is `±1`. If `σγ = ε(σ)γ` with `ε` a non-trivial
+character, `ε` is the quadratic character of the cyclic group, which is the character of `ζ^{M/4}` (`σ_{1+2n/M}ζ^{M/4} = −ζ^{M/4}`),
+so `γ/ζ^{M/4} ∈ F_h`. ∎
+*So the content of (H) is **one real number per certificate**: `\lvertγ(τS)\rvert = \lvertγ(S)\rvert`, plus a sign.* The sign was not
+excluded: `γ = ζ^{M/4}g`, `g ∈ F_h`, is compatible with the phase law (`g/\bar g = θζ^{−M/2}` is solvable in `F_h` by Hilbert 90).
+**No proof of either half was found.**
+
+**A29.3 E4 implies (H) on every stratum, sub-period included** `[P]` given E4 `⟨0⟩`. Free and pinned: image note §86.5. Sub-period:
+`P = G(z^{h})K(z)`, `G = G^e(y) + z^{h}G^o(y)` with the roots of `G` in `μ_{2n/M} ⊂ F_h`; with `K = Σ_lK_lz^l`, for `q < h`
+> `Q_q = K_qG^e + K_{q+h}\,yG^o`, `Q_{q+h} = K_qG^o + K_{q+h}G^e`.
+Let `v(Q) = (Q(x), ℓ'(Q))`; on a twist-stable line `v_e = v(G^e)`, `v_o = v(G^o)`, `v_{yo} = v(yG^o)` lie in `F_h^2`, and
+`(G^e(x), G^o(x)) ≠ 0` because `G(±\sqrt x) ≠ 0`. (i) **Unconditional** `[P]`: if some `q < h` has `K_q ≠ 0 = K_{q+h}` (in particular
+whenever `\deg K < h`), rows `q`, `q+h` give `v_e ∥ v_o ∥ (−γ,1)`, hence `γ ∈ F_h`. (ii) In general the rows give only
+`φ(v_e)^2 = φ(v_o)φ(v_{yo})`, `φ(v) = v_1 + γv_2`, a quadratic equation for `γ` over `F_h`; E4 in its full form ("the three vectors
+are collinear, the base carries the degeneracy", core note §15, `[T]`) makes it degenerate and gives `γ ∈ F_h`. Without that clause
+the algebra allows `γ` in the quadratic extension `F_h(ζ^{M/4})` — the same residue as A29.2(b). **So (H) is strictly weaker than
+E4-full, and (H) modulo sign is weaker than E4's set statement.**
+
+**A29.4 (H) is the bigraded refinement of the matching** `[P]` `⟨0⟩`. Write `R_ρ = Σ_{r∈ℤ/h}R_ρ^{(r)}`, `L_ρ = Σ_rL_ρ^{(r)}` (Kummer
+grades, §86.4) and `m_{ρρ'}^{(r,r')} := R_ρ^{(r)}L_{ρ'}^{(r')} − R_{ρ'}^{(r')}L_ρ^{(r)}` (grade `r+r'`). On a twist-stable line:
+> **`S` is a certificate `⟺` for all `ρ,ρ'` and every `g`: `Σ_{r+r'=g}m_{ρρ'}^{(r,r')} = 0`;**
+> **`S` is a certificate with `γ ∈ F_h` `⟺` for all `ρ,ρ',r,r'`: `m_{ρρ'}^{(r,r')} = 0`.**
+*Proof.* First line: the minors `R_ρL_{ρ'} − R_{ρ'}L_ρ` vanish iff their graded parts do (direct sum). Second, (⟹): multiplication
+by `γ ∈ F_h` preserves grades, so `R_ρ^{(r)} = −γL_ρ^{(r)}` for every `(ρ,r)`. (⟸): pick `L_{ρ_0}^{(r_0)} ≠ 0`, put
+`γ := −R_{ρ_0}^{(r_0)}/L_{ρ_0}^{(r_0)}`, a quotient of two elements of `ζ^{r_0}F_h`, hence in `F_h`; the vanishing minors give
+`R_ρ^{(r)} = −γL_ρ^{(r)}` for all `(ρ,r)`; sum over `r`. ∎
+In the language of A14: each minor is a vanishing sum of roots of unity, (Match) supplies a fixed-point-free involution of its
+monomials, matched exponents differ by `0` or `n/2`, both `≡ 0 \pmod h`, so **every matching preserves the total grade `r+r'`
+automatically — the Kummer grading is a coarsening of the matching and adds no equation to a vanishing sum** `[P]`.
+**(H) says the matching can be chosen to preserve the pair `(r,r')`**, i.e. that no cancellation occurs between a monomial of
+`R^{(r)}L^{(r')}` and one of `R^{(r+c)}L^{(r'−c)}`, `c ≠ 0`. (Match) is silent on that: it is a statement about which matching occurs.
+
+**A29.5 Does the bigrading let (Match) lift the multilinear row? No** `[P]`/`[D]` `⟨0⟩`. Three reasons, each sufficient.
+(1) (Match)'s content (A14.1 items 1–3) is for an *`m`-free* instance: `N` points and `K` monomials fixed. Here `N = \lvert S\rvert ≈ n/2`
+grows with `n` and `K` is exponential in `N`; `ρ − N` has no meaning, the stabilisation threshold is above every conductor, and
+what is left of (Match) is the existence of the involution, which is the vanishing itself. (2) By A29.4 the grading is implied by
+the matching. (3) A graded piece has conductor `2n/M` but the same number of points. What the bigrading *is* `[P]`:
+> `R_q^{(r)}(S) = \dfrac{2}{M^2}Σ_{i∈ℤ/h}Σ_{t∈ℤ/M}ω^{−2ir}u_t^{−q}\,P_{τ_iS}(u_t)`
+(`σ_{k_i}` acts on grade `r` by `ω^{2ir}` and `R_q = \tfrac1MΣ_tu_t^{−q}P_S(u_t)`): **the bigraded pieces are the Fourier transform,
+over deck `×` twist, of the `M × h` table of chord products `P_{τ_iS}(u_t)`.** The multilinear row has exponentially many monomials
+as a sum of roots of unity and `M` terms as a sum of products. That is the form in which it can be lifted, and the tool is
+multiplicative (A30), not (Match).
+
+**A29.6 Finding 2 explained; a one-sided test** `[P]`/`[D]`. `⟨0⟩`→`⟨r⟩`. Let `q ≡ 1 \pmod{2n}`, `𝔓 \mid q`. If a certificate
+`(S,\barγ)` over `𝔽_q` of a twist-stable line is the reduction of a certificate `(S,γ)` over `ℤ[ζ]`, then `(τ_kS, σ_kγ \bmod 𝔓)` is a
+certificate over `𝔽_q` for every `k ∈ G_M` (reduce A29.1) `[P]`; given (H) it has the same `\barγ`. Over `𝔽_q` the map `s ↦ s^k` is
+still defined but is induced by no field automorphism (Frobenius is trivial on `μ_{2n}`), so an extra has no reason to be
+twist-closed; the deck rotation is the substitution `z ↦ ωz`, valid over any field `[P]` `⟨any⟩`. Hence **"twist-closed with the same
+`γ`" is necessary for liftability (given (H)), not sufficient**: the `22, 3, 1` twist-closed extras of the brief are not excluded by
+it `[D]`. It is a filter for (GR_r), not a proof of it.
+
+**A29.7 Verdict on (H)** `[D]`. Implied by E4 in its full form (A29.3); equivalent modulo a sign to `\mathrm{Res}(L_S, z^M−x) ∈ F_h`
+(A29.2); equivalent to a bigrade-preserving matching (A29.4); **not a consequence of (Match) nor of anything banked; no
+independent proof found.** Its `[T]` evidence on the lines where the E4 census was run (core note §15: `M = 4`, `j = 3, 6`; `M = 8`)
+is, by A29.3, not independent of that census; on `j = 2, 4` it is. I expect it to be true. It does not help E4 by itself: it
+multiplies the equations by `h` but leaves the step "balance ⟹ symmetry" where it was (image note §86.7 says the same).
+
+## A30. The product side: chord products factor uniquely, and the modulus of the bulk response on a fibre detects periodicity
+
+*Header contract. `[P]` `⟨0⟩`, resting on one classical theorem `[S]` (Washington, Introduction to Cyclotomic Fields, Lemma 8.1 and
+Theorem 8.2, prime-power conductor, `p = 2` included — **not re-read this round; Lane R to check the case `p = 2`**). fold: → the
+independence of the real cyclotomic units is used in Lane G's G28 item 4 for the *distinctness of `γ`* and in image note §26.5,
+§77.2; the *converse use* below (from equal products to the set) was not found in what I read; G28's title ("a mirror pair of the
+`2n'`-gon is as good as an antipodal pair") is the direct half of A30.2(ii). place: → archimedean (absolute values), and only that.*
+
+**A30.1 Lemma U (unique factorisation of chord products)** `[P]` given `[S]` `⟨0⟩`. For odd `k \bmod 2n` let
+`χ_k = \lvert1 − ϑ^k\rvert = 2\lvert\sin(πk/2n)\rvert` (`χ_{−k} = χ_k`), indexed by the `n/2` classes `κ = ±k`. *If `w : \{κ\} → ℤ` and
+`∏_κχ_κ^{w(κ)} = 1`, then `w = 0`.*
+*Proof.* `ξ_k = ϑ^{(1−k)/2}(1−ϑ^k)/(1−ϑ)`, `1 < k < n` odd, are `n/2 − 1` real units with `\lvertξ_k\rvert = χ_k/χ_1`; by `[S]` they
+generate a subgroup of finite index in the units of `ℚ(ϑ)^+`, whose rank is `n/2 − 1`; hence they are multiplicatively independent
+modulo `±1`. Square the relation: `∏_{κ≠1}ξ_κ^{2w(κ)} = (χ_1^2)^{−Σw}`, and `χ_1^2 = (1−ϑ)(1−ϑ^{−1})` has norm `2` from `ℚ(ϑ)^+`; norms
+give `Σw = 0`, independence gives `w(κ) = 0` for `κ ≠ 1`, then `w(1) = 0`. ∎
+The same holds at conductor `2^en` for every `e ≥ 1`. *Reading:* the distances from a deep hole `ϑ^d` to a polygon multiset are
+determined, with multiplicities, by their product; the set is determined up to reflecting points one by one in the diameter
+through the deep hole (`a ↦ d − a`).
+
+**A30.2 Lemma M (modulus on a fibre)** `[P]` `⟨0⟩`. *Let `f` be a signed polygon multiset and `M ≥ 2`. Then
+`\lvert P_f(u_t)\rvert = \lvert P_f(u_0)\rvert` for all `t ∈ ℤ/M` if and only if*
+ (i) `\hat f(k) = 0` *for every `k ≢ 0 \pmod{M/2}` — `f` is `μ_{M/2}`-periodic; and*
+ (ii) `\hat f(k) = −ζ^{−kd}\hat f(−k)` *for every `k ≡ M/2 \pmod M` — writing `f = π_{M/2}^*f'`, the antipodally odd part
+ `f'(b) − f'(b + n/M)` of `f'` on the `(2n/M)`-gon is symmetric under the reflection in the diameter perpendicular to the diameter
+ through `±u^{M/2}`.*
+*Proof.* `\lvert u_t − ζ^a\rvert = χ_{2a−d−2δt}`, so `\lvert P_f(u_t)\rvert = ∏_κχ_κ^{g_t(κ)}` with `g_t(±k) = f(a+δt) + f(d−a+δt)`, `a = (d+k)/2`
+(the two positions are distinct because `k` is odd). By Lemma U the hypothesis is `g_t = g_0`, i.e.
+> `f(a+δt) + f(d−a+δt) = f(a) + f(d−a)` for all `a ∈ ℤ/n`, `t ∈ ℤ/M`.
+Fourier transform in `a`: `(ω^{kt} − 1)\big[\hat f(k) − ζ^{−kd}ω^{−kt}\hat f(−k)\big] = 0`. If `M \mid k` nothing is asked. If `k ≡ M/2 (M)`,
+`ω^{kt} = (−1)^t` and odd `t` give (ii). Otherwise `ω^k` has order `≥ 4`, `t = 1, 2` give `\hat f(k) = ζ^{−kd}ω^{−k}\hat f(−k) =
+ζ^{−kd}ω^{−2k}\hat f(−k)` with `ω^{−k} ≠ ω^{−2k}`, so `\hat f(±k) = 0`. The converse is the same computation read backwards. The
+position form of (ii) is the inverse transform. ∎
+*Hand check, `n = 4`, `M = 2`, `u = e^{iπ/4}`:* `S = \{i, −1\}` has no antipodal pair and is symmetric in the diameter through
+`e^{3iπ/4}`; the distances from `u` are `(χ_1, χ_3)` and from `−u` `(χ_3, χ_1)`; (ii): `\hat f(1) = −1−i = −ζ^{−1}\hat f(−1) = i(i−1)`. For
+`S = \{1, i\}` the products are `χ_1^2 ≠ χ_3^2` and (ii) fails (`1−i ≠ i−1`).
+**Variants** `[P]`, same proof. (a) *Sub-fibres:* if `2 ≤ M_1 < M` and `\lvert P_f\rvert` is constant on every coset of the subgroup of
+order `M_1` of the fibre, then `f` is `μ_{M_1}`-periodic (clause (ii) at the two base holes `d`, `d+2δ` differs by `ω^{2k} ≠ 1` and
+kills `\hat f(k)`, `k ≡ M_1/2 (M_1)`). In particular **constant on each half-fibre `⟺ μ_{M/2}`-periodic, with no mirror clause.**
+(b) *Off the symmetry axes:* for a point `z_0` of exact order `2^en`, `e ≥ 2`, `a ↦ ±(2^ea − d)` is injective, there is no reflection
+ambiguity, and `\lvert P_f\rvert` constant on `z_0μ_M` `⟺` `f` is `μ_M`-periodic. (c) *Phases:* `P_f(u_t)/P_f(u_0) = ζ_{2M}^{\lvert f\rvert t}·(\text{real})`,
+so equality of the complex values needs `M \mid \lvert f\rvert` and one sign per `t` (the parity of image note §87).
+
+**A30.3 Consequences** `[P]` `⟨0⟩`.
+ (a) **Transparent sets are classified.** A polygon set whose locator is constant on the deep-hole fibre of level `M ≥ 4`
+ (all phases but one vanish at `x`), or merely of constant modulus there, is `S = π_{M/2}^{−1}(B')` with `\lvert G_{B'}(\sqrt x)\rvert =
+ \lvert G_{B'}(−\sqrt x)\rvert`: antipodal pairs of the `(2n/M)`-gon plus a pair-free part symmetric in the perpendicular diameter.
+ (b) **Rigidity of certificates.** If `S`, `S'` are certificates (any `γ, γ'`, one line) and the vectors `(L_S(u_t))_t`,
+ `(L_{S'}(u_t))_t` are proportional up to one constant per half-fibre, then `1_S − 1_{S'}` is `μ_{M/2}`-periodic: **a certificate is
+ determined modulo `μ_{M/2}`-periodic signed sets by its `M` ends values.**
+ (c) **E4 where the ends split.** If `S` is a certificate at level `M ≥ 4` and there are a polygon multiset `K` and
+ `λ_0, λ_1 ≠ 0` with `\lvert L_S(u_t)\rvert = \lvertλ_{t \bmod 2}\rvert\lvert P_K(u_t)\rvert` for all `t`, then `S = P ⊔ K_0` with `P` a `μ_{M/2}`-periodic
+ set and `K_0 ⊆ \mathrm{supp}\,K`. (Apply (a) of the variants to `f = 1_S − 1_K`; `f ≤ 1`, `\{f = 1\}` is periodic and inside `S`, and
+ `S ∖ \{f = 1\} ⊆ \mathrm{supp}\,K`.) In particular E4 holds for every certificate whose moment points (the roots of `L_S`) are
+ polygon points. Conversely every classified stratum has this form with `\lvert K\rvert ≤ 2M−2`: free (`K` the `M−2` residual points,
+ `λ = −G(x)/γ`), pinned (`\lvert K\rvert = 2M−2`), sub-period (`λ_{t \bmod 2} = −G_{B'}(±\sqrt x)/γ`) — directly from `P_S = G·P_K` on the
+ fibre.
+ (d) **Associates.** On a certificate `L_S(u_t) = −γ^{−1}·(\text{unit})·π^{\lvert S\rvert}` (image note §86.6), so the `M` integers
+ `L_S(u_t)` generate one ideal and their quotients are cyclotomic units whose exponent vectors are the profile differences of
+ `S`. This is what a certificate says about the ends alone.
+ (e) **(Rank₂), a case** `⟨0⟩` (A7's notation for this item: `V_T = G(X^M) + F(X)c(X^M)`). At a root `y_0` of `c`, `V_T` is the
+ constant `G(y_0)` on the fibre `X^M = y_0` (A7.1). If `y_0` is a root of unity of order `2n/M` (a half-point of the horizon) and
+ `M ≥ 4`, Lemma M gives that `T` is `μ_{M/2}`-periodic, i.e. `F ∈ ℂ[X^{M/2}]`: **(Rank₂) holds for every rank-two base whose `c` has a
+ root at a half-point of the horizon.** If `y_0` had order `2^en/M`, `e ≥ 2`, variant (b) would make `T` a union of cliques, which a
+ base is not: `c` has no such root. When no root of `c` is a root of unity (the general twisted set, A7.6) nothing is gained.
+
+**A30.4 What A30 does not do** `[D]`. (c) is an equivalence, not a reduction in difficulty: "the ends values of a certificate
+are, up to two constants, the fibre values of a short polygon multiset" *is* E4's set statement. What has moved is the unknown:
+from a set of `≈ n/2` points to a vector of `M` numbers built from `M−1` moments. Lemma U is false over every finite field: in
+`𝔽_q^×` (cyclic) the relations among the `n/2` chords form a lattice of full rank and index dividing `q−1` `[P]` `⟨r⟩` — the
+multiplicative twin of A17.4. So A30 respects the barrier of finding 1: it is a `⟨0⟩` tool by construction. A height argument
+(the ends are small in every embedding, a long word in cyclotomic units should be large in some) was tried and **fails by a wide
+margin**: the height bounds the `ℓ^1`-norm of the logarithmic vector, the regulator form bounds its `ℓ^2`-norm from below, and
+with exponents in `\{0,±1,±2\}` the two do not meet. No proof of E4 was found.
+
+## A31. Q2 and Q3 — the route of this lane, and what it needs
+
+**Q2. The route: E4 on the product side.** The step "balance of products ⟹ symmetry of the set" is A30.2, proved. What
+remains is a statement about the ends only:
+> **(Ends)** `[C]` `⟨0⟩`. *Let `M ≥ 4`, `x` a half-point of the horizon, `j` arbitrary, `a ∈ \{M, M+1\}`, `S ⊂ μ_n` with
+> `\lvert S\rvert = Mm' + 2M − 1 − a`. If `P_S(u_t) + γL_S(u_t) = 0` for all `t ∈ ℤ/M` (and the extra row when `a = M+1`), then there
+> are a polygon multiset `K`, `\lvert K\rvert ≤ 2M−2`, and `λ_0, λ_1 ≠ 0` with `\lvert L_S(u_t)\rvert = \lvertλ_{t \bmod 2}\rvert\lvert P_K(u_t)\rvert`.*
+(Ends) `+` A30.3(c) `⟹` every certificate is `μ_{M/2}`-periodic up to `2M−2` points `[P]`; (Ends) `⟸` E4 `[P]`. **The first lemma
+I would prove** is (Ends) at rung `M`, where the mirror is complete and `L_S = ζ^jE ∓ ωE^*` with `E` the moment locator of degree
+`M−1` (image note §80.1): *a self-inversive combination of a polynomial of degree `M−1` and its reciprocal whose `M` values on the
+fibre are associates by cyclotomic units (A30.3(d)) has the fibre values of a polygon locator* — first at `M = 4` (a cubic).
+*Why I believe it:* true on every classified stratum `[P]`; the E4 census `[T]` at `n = 32`; and it is the first form of E4 in
+which the unknown has bounded size in `n`. *What would refute it:* one certificate over `ℤ[ζ]` at `M ≥ 4` with
+`\lVertℓ(S,u_{t+2}) − ℓ(S,u_t)\rVert_1 > 4M − 4` for some `t` (`ℓ` the unsigned distance profile of A30.1). **A proof of (Ends) was not
+found this round.**
+
+**Q3. Needs.**
+- **Lane G:** is Lemma U the `[S]` of G28 item 4, and does G28 (or G27) already contain the converse A30.2? If so A30.2 is G's,
+  and the collision lemma of E5 at period `2` should follow from it the way the free-stratum collapse does.
+- **Lane C:** the `𝔽_r` form of A30: the relation lattice of the chords modulo `𝔓` has index `\mid r−1`; state (GR_r) on the
+  product side — *no vector of that lattice of the form "profile difference minus a word of length `≤ 4M−4`" occurs at the `M`
+  deep holes of one fibre simultaneously* — and say whether the count at the prize is the same first-moment count as (O3).
+- **Lane R:** the proof of A30.2, the citation for `p = 2` in A30.1, and A29.2(b).
+- **Orchestrator** (checks on the existing dumps; this lane ran none): (i) are the roots of `L_S` polygon points exactly on the
+  free stratum; (ii) is `\mathrm{Res}(L_S, z^M − x) ∈ F_h` on every certificate, and does the sign `σγ = −γ` ever occur (A29.2);
+  (iii) from which rung below `M` does (H) hold; (iv) do the twist-closed extras of finding 2 have a periodic part.
+
+## A32. Q4 — a proof chain on one mechanism `[D]`
+
+**Mechanism: rigidity of `2`-power cyclotomy in its two forms — a sum of roots of unity vanishes only by antipodal matching
+(A14), a product of chords is determined by its chords (A30.1) — with the Galois group of the octave step (deck `×` twist, image
+note §86) carrying one into the other. A certificate is the equality of a product (the bulk at the deep holes) and a short sum
+(the ends).** What it rests on: the non-vanishing of `L(1,χ)` for even characters of `2`-power conductor (behind `[S]`) and the
+`ℤ`-basis `\{ζ^a\}_{a<n/2}`. What would refute the chain: the refutation of (Ends) above, or a line beating the carrier lines.
+
+1. `[P]` `⟨any⟩` — proved (banked, §66/§80): certificate at level `M` `⟺` `P_S + γL_S` vanishes on the deep-hole fibre (plus the
+   wrap rows above rung `M`).
+2. `[P]` `⟨0⟩` — proved here (A30.2): the modulus of the bulk on the fibre determines the set modulo `μ_{M/2}`-periodic parts.
+3. `[C]` `⟨0⟩` — **missing**: (Ends). With 2 it is E4; it replaces "no rank drop without a periodic part" by a statement on `M`
+   numbers.
+4. `[P]` given 3 `⟨0⟩` — partly proved: on the strata `γ` is a monomial in chords over a two-term denominator, so equal `γ` is a
+   matching of chords (G28 item 4 for the free stratum; the period-`2` collision lemma is the same computation, not written);
+   this is E5–E7.
+5. `[C]` `⟨r⟩` — **missing**: (GR_r)/(O3), every certificate at the prize prime is a reduction; on the product side a statement
+   on short vectors of the discrete-logarithm lattice of the chords (Lane C, question in A31); A29.6 is a necessary test only.
+6. `[open]` — step 0 (Lane G), unchanged; none of 1–5 touches a line without a characteristic-zero lift.
+
+## A33. Fences and state after round 5
+
+- `[P]` this round: A29.1–A29.6 (A29.3(ii) conditional on E4-full), A30.1–A30.3 (A30.1 given `[S]`), all `⟨0⟩` except A29.6's deck
+  clause (`⟨any⟩`) and A30.4's lattice remark (`⟨r⟩`). `[C]`: (H), (Ends). `[D]`: A28, A29.7, A30.4, A31, A32.
+- Nothing here bounds anything at the prize parameters; no count was changed; no open item was closed. (Rank₂) gained the case
+  A30.3(e) and nothing else. The state block at the top of this file was not edited (append-only round).
+- **Open: step 0, E4 `=` (Ends), (H), the sub-period collision lemma, (Rank₂), (Rank-core), (K)/(O3). The prize is not proved.**
+
+---
+
+## Round 6 (2026-09-27) — A34–A37: answer to Q-A; the crossing lemma (what a positive-dimensional stabiliser moves); objections, adoptions, a joint chain
+
+*Peer discussion, `DISCUSSION_ROUND6_20260927.md`. Read: that file; C25.3, C25.4, C28; G37–G39; R18 "What the review suggests"; core
+note §6, §12, §13. Symbolic only, nothing computed. Notation of round 5. `X ⊂ 𝔾_m^{N}`, `N = \lvert S\rvert`, is the variety of the minors
+with `γ` eliminated, written at the deep holes: `P_s(u_t)L_s(u_{t'}) = P_s(u_{t'})L_s(u_t)` for `t, t' ∈ ℤ/M` (the matrix `(u_t^q)` is an
+invertible Vandermonde, so this is the rank condition on the phases), with the wrap row at rung `M+1`.* **The prize is not proved.**
+
+## A34. Erratum to A29.5, and the answer to Q-A
+
+**A34.0 Erratum** `[X]` (called by C25.4, which is correct). A29.5's projection formula for `R_q^{(r)}` and the phrase "`σ_{k_i}` acts on
+grade `r` by `ω^{2ir}`" need `ω^2 ∈ F_h`, i.e. **`M^2 \mid 4n`**; outside that range the twist permutes the summands `ζ^r𝒪_h`. Unaffected:
+A29.1–A29.4, A29.6 (they use the direct sum and the Galois action, not eigenspaces), all of A30. At the prize parameters quoted
+by C25.4 the range fails, so A29.5's formula is a statement at toy conductors only.
+
+**A34.1 Q-A, first half: is the rank condition on the base of a sub-period stratum binomial? As an equation, no; on its known
+solutions, yes, conditionally** `[P]`/`[C]` `⟨0⟩`. *fold: → core note §13, §15 E4; place: → none.* For `S = π_{M/2}^{−1}(B') ⊔ K` at rung
+`M+1`, A29.3's rows show `[P]`: the condition on `B'` is **the level-`2` certificate of `B'` on the `(2n/M)`-gon for the same `(x, ζ^j)`** —
+at rung `2` (one minor, `v_e ∥ v_o`) when `\lvert K\rvert = M/2 − 2`, `\lvert B'\rvert = 2m'+1`; at rung `3` (two minors, `v_{yo}` being the wrap row) when
+`\lvert K\rvert = M − 2`, `\lvert B'\rvert = 2m'`. In the Cayley chart from `\sqrt x` it reads `∏_{b}c(b) = c(z_0(B'))` (image note §79): a monomial in the
+chart on the left, a Möbius function of `e_1(B')` and `ω(B')` on the right. It is not a binomial in the points, nor in the chart.
+What is known of its solutions is core note §13: at rung `3` the wrap row is linear, 281-A gives `B' = A ⊔ R'`, `A` antipodal, `R'`
+symmetric under `b ↦ c/b` with `c = xω(B')ζ^{−j}` — **binomial relations** (`b_i/b_{i'} = −1`, `b_ib_{i'} = c`, and `c` is itself a monomial in the
+points) — and one residual equation `\tanh(Σ\operatorname{artanh}s_i) = Σs_i`, **not binomial**, identically true for one mirror orbit (the
+pin) and at the pole `c = −x` with an odd number of orbits (`\mathrm{Ref}_2`); that it has no other solution is `[C]` there. So:
+> *the sub-period strata with two minors are torsion cosets of dihedral type **if and only if** core note §13's open clause holds;
+> for the strata with one minor the base is a rung-`2` certificate at level `2`, which is rung `M` at `M = 2`, where E4 is false.*
+For the one-minor strata I can say only that the padded bases (a rung-`3` base plus a free point, by E2) are torsion cosets; **whether
+the cores of rung `2` at level `2` are is not known to me, and no proof was found.** This is the place where C's step 2 can fail.
+*Remark for C28 step 2* `[P]`: the strata are torsion cosets in `X`, not in `X_γ`: on the free stratum `γ(B) = γ_0` is the non-binomial
+equation `G_B(x) + γ_0(G_{B,0} + ζ^j) = 0` on the base.
+
+**A34.2 Q-A, second half: does Lemma U identify the stabiliser? Not for a finite translation; yes for a positive-dimensional
+one, under one hypothesis** `[P]`/`[D]`. Three statements.
+ (a) `[P]` `⟨0⟩` *The twist does not feed Lemma M.* For `k = 1 + 2δi`: `σ_k\big(P_S(u_t)\big) = P_{τ_kS}(u_{t'})`, `t' = t(1+2δi) + id` (`= t + id` when
+ `M^2 \mid 2n`). The translate by `ε_k` is compared with `S` through a Galois conjugation composed with a deck shift; Lemma M needs the
+ moduli of **one** set at **two** deep holes in **one** embedding. Stability under `ε_k` supplies no such equality.
+ (b) `[P]` `⟨any⟩` *Stability of a component `Z` under a translation of finite order constrains `Z`, not its points:* it says `Z` is a
+ pull-back under the isogeny `𝔾_m^N → 𝔾_m^N/⟨ε_k⟩`. The strata themselves are `ε_k`-stable as ordered cosets only when `M^2 \mid 4n`, and
+ are periodic always.
+ (c) `[P]` `⟨0⟩` *For a torsion point the intersection with the translates is the grading.* If `s` has index type `(c_s)` and the line
+ is twist-stable, `s ∈ X ⟹ ε_ks ∈ X` for every `k` (O's (a); it is A29.1), and `s ∈ ⋂_kε_k^{−1}X` is the statement that every minor
+ vanishes grade by grade in the horizon coordinates `h_s = ζ^{−c_s}s` — A29.4's first line. **There is exactly one such step**: `F_h` is
+ generated by `x`, so no further automorphism fixes the line.
+ (d) `[D]` *The dimension count of O's (b).* The free stratum has dimension `m' + M − 2` in a torus of dimension `Mm' + M − 2`: codimension
+ `(M−1)m'`. `X` is cut out by `M` independent minors; after the one twist step by at most `M·M/2`. A necessary condition for the
+ count to close is **`M^2/2 ≥ (M−1)m'`**. Instantiation: true at the prize parameters of C25.4 (`2^{25}` against `≈ 2^{19}`) and at
+ `(64, 8)` (`32 ≥ 21`); **false at `(32, 4)` (`8 < 9`) and `(64, 4)` (`8 < 21`)**; without the twist it holds only at `m' = 1`, the
+ singularity. So at the one conductor with data the twist-and-intersect mechanism cannot be what makes E4 true, and properness
+ of the intersection is not proved anywhere.
+ (e) `[P]` `⟨0⟩` *What Lemma M does give* is A35.2 below: on a positive-dimensional torsion coset through a certificate, with the
+ ends frozen up to scale, the moving set is `μ_{M/2}`-periodic.
+**Verdict on "O's (b) plus Lemma M proves the field-free half of E4 on twist-stable lines modulo the dimension count": not as
+stated.** The field-free half is a statement about cosets and has a field-free tool (A35.1); Lemma M is the `⟨0⟩` tool at the
+point; the twist contributes equations, not a stabiliser.
+
+## A35. The crossing lemma `[P]` `⟨any⟩`, and its corollary with Lemma M `[P]` `⟨0⟩`
+
+*fold: → not found in what I read (core note §12–§15, C28, G37); G37.3's "agreement at many `γ` is an identity" is the same
+function-field principle applied to `γ` instead of a coset parameter; place: → none for A35.1, archimedean for A35.2.*
+
+**A35.1 Crossing lemma.** *Let `C = \{s(λ) = (s_iλ^{w_i})_i : λ ∈ 𝔾_m\}`, `w ∈ ℤ^N∖0`, lie in `X`, and let `L_{s(λ)}(u_t) ≢ 0` for one `t` (the coset is
+not null). Then `L_{s(λ)}(u_t) ≢ 0` for every `t`, `γ(λ) = −P_{s(λ)}(u_t)/L_{s(λ)}(u_t)` is one rational function, and the divisor on `𝔾_m`*
+> **`\operatorname{div}_λP_{s(λ)}(u_t) − \operatorname{div}_λL_{s(λ)}(u_t)` is independent of `t ∈ ℤ/M`,**
+*where `\operatorname{div}_λP_{s(λ)}(u_t) = Σ_{i : w_i ≠ 0}Σ_{λ^{w_i} = u_t/s_i}[λ]` records the moments at which a moving point crosses the deep hole `u_t`.*
+*Proof.* The minors vanish identically in `λ`; `P_{s(λ)}(u_t) = ∏_i(u_t − s_iλ^{w_i})` is a non-zero Laurent polynomial; if `L(u_t) ≡ 0` for one `t`
+the minors give `L(u_{t'}) ≡ 0` for all. Divide. ∎
+*Corollary (frozen ends)* `[P]` `⟨any⟩`. If moreover the ratios `L_{s(λ)}(u_t)/L_{s(λ)}(u_{t'})` do not depend on `λ`, then **whenever a moving point
+sits on a deep hole every deep hole of the fibre is occupied, with the same multiplicity**; `M \mid n_+ − n_−` (`n_±` the numbers of
+points of positive and negative weight; let `λ → 0, ∞`); and if all moving points have one weight, the moving set is a union of
+full cosets of `μ_M` (rotate the occupied fibre back by `λ_0^{−w}`).
+
+**A35.2 With Lemma M** `[P]` `⟨0⟩`. *Let `S` be a polygon certificate, `C ∋ S` as in A35.1 with frozen ends ratios, `I = \{i : w_i ≠ 0\}`. Then
+`P_I(u_t) = g·ω^{tn_+}` on the fibre, and for `M ≥ 4` the moving set `I` is `μ_{M/2}`-periodic (with the mirror clause A30.2(ii)).*
+*Proof.* `P_{s(λ)} = P_{\rm fix}P_{{\rm mov}(λ)}` and `P_{\rm fix}(u_t) ≠ 0`, so `P_{{\rm mov}(λ)}(u_t) = g(λ)c_t` with `c_t` independent of `λ`. The lowest-order
+coefficient in `λ` of the left side is `u_t^{n_+}∏_{w_i<0}(−s_i)`, so `c_t = c_0ω^{tn_+}`; put `λ = 1` and apply A30.2 to `\lvert P_I\rvert`. ∎
+*Reading.* A family of certificates that leaves the ends alone moves only periodic material, of any weights. No arithmetic
+enters A35.1; A35.2 uses it once, at the point.
+
+**A35.3 What was not proved.** Without the frozen-ends hypothesis the divisor of `L` has up to `\lvertΣw_i\rvert + 2(M−1)\max\lvert w_i\rvert` points (the
+angular sum `ω(λ)` turns with weight `Σw_i`), which is of the order of the crossing divisor itself; I could not bound the
+difference, and I could not separate weight classes in the frozen case either (the power sums of the crossing divisors give
+`Σ_{w \mid k,\ k/w ≡ ρ}\lvert w\rvert u^{k/w}p_{−k/w}(I_w) = 0` for `ρ ≢ 0 \pmod M`, which mixes the classes). **The toric lemma is not proved.**
+> **(Toric-cross)** `[C]` `⟨any⟩`. *On a non-null one-parameter torsion coset in `X` at level `M ≥ 4`, every moving point but at most
+> `2M−2` lies in a full `μ_{M/2}`-coset of moving points of its own weight.* Refuted by a family of solutions of core note §13's
+> residual equation off the pole with `p' ≥ 3`, lifted through the fold.
+
+## A36. To all
+
+**(i) Objections.**
+- **R-chain.** S5 asks 281-A to act on a linear row with coefficients in `𝒪_{F_h}`; the grading produces no linear row: each graded
+  row is multilinear of the same degree in the same points (A29.5). (H-fold) assumes `S = π_{M'}^{−1}(B) ⊔ K`, so it proves (H) on
+  sets that are already periodic and gives E4 nothing. And by O's (a) S4 is not on the path to the structure of `S`, only to the
+  census. *Answer to R's question:* (Match) acts on such rows after expanding the coefficients in roots of unity; the number of
+  monomials is multiplied by up to `n/M` and nothing is gained.
+- **C-chain.** Step 2 is stated for `X_γ`; the strata are cosets of `X` (A34.1). "Binomial" is conditional for the sub-period strata
+  (A34.1). Step 3's mechanism has one step and its count does not close at `(32, 4)` (A34.2(c),(d)). Laurent-type finiteness is for
+  a fixed variety; here `N` grows, and the known strata have codimension `(M−1)m'` in components of codimension `≤ M`: almost all of
+  `X` is not strata, so "sporadic" is the generic case of the frame and carries the whole of E4.
+- **G-chain.** Step 3 has no statement below level `M` (G38.2a says so), and at level `M` it is not needed; so the chain has, at
+  present, no third step. (Size) asks for the non-periodic layer of every line over `𝔽_r` within the slack: it contains E4 in
+  counted form, (O3) and step 0 together. G37 is a bound on periodic layers; I take it as that.
+- **O's amendments.** (a): agreed, it is A29.1; I add that for the point `S` it is no new equation. (b): "either stable or the
+  dimension drops" is a statement per component and per translate; the drop is at most `M` each, there are `M/2 − 1` translates,
+  and stability under a finite translation does not give a periodic part (A34.2). (c): agreed as evidence, and it is what C25.3(d)
+  predicts; it shows the test is vacuous on the extras it passes, not that it separates.
+- **My own chain (A32).** Step 3, (Ends), is E4 restated, and it says nothing about families; A35 is the part of it that is
+  field-free, and that part belongs to C's frame.
+
+**(ii) Adopted.** From C: the definition of a stratum as a torsion coset in the variety of the minors; C25.3 (the twist test is
+the horizon prime) in place of A29.6; C25.4. From G: G37 for counting parameters on a stratum; the definition of structure by
+excess generic kernel as the `⟨any⟩` companion of A35. From R: S2, the wrap row is the mirror of the top row, which settles why
+`M` equations describe rung `M+1` over `ℂ`. From O: (a), and the separation "structure of `S`" / "equality of `γ`".
+
+**(iii) The joint chain I would sign.**
+1. `[P]` `⟨any⟩`, proved — **object**: `X`, the minors at the deep holes; a certificate is a point of `X` with distinct coordinates in
+   `μ_n`; `X` is deck-stable, and defined over `F_h` on twist-stable lines (C28.1, O(a), A29.1).
+2. `[C]` `⟨any⟩`, missing, proved under frozen ends (A35) — **families**: (Toric-cross); the positive-dimensional torsion cosets of
+   `X` are the strata. It decides what "stratum" means, sub-period included.
+3. `[C]` `⟨0⟩`, missing — **points**: a certificate on no such coset does not exist (E4), or carries `≤ θC_1` parameters (C28.3).
+   Tools: chord rigidity at the point (A30), the one twist step, the mirror. This is (Ends).
+4. `[P]` given 2, 3 `⟨0⟩` — **census**: G37 on each stratum, collisions by chord matching (G28 item 4, A30.1), E5–E7.
+5. `[C]` `⟨r⟩`, missing — **prime**: (GR_r; `B_1`) in C's split form, sorted by C25.3. Step 0 stays open beside the chain (Lane G).
+
+**First lemma to attack: step 2, (Toric-cross).** It is symbolic, field-free, has a proved case, and every other step quotes
+its answer. First sub-case: frozen ends with two weight classes; then the weight of the angular sum.
+
+## A37. Fences
+
+`[P]` this round: A34.1 (the identification with the level-`2` certificate; the binomial clause is conditional on core note §13's
+`[C]`), A34.2(a)–(c), A35.1 and its corollary `⟨any⟩`, A35.2 `⟨0⟩`. `[X]`: A29.5's formula outside `M^2 \mid 4n`. `[C]`: (Toric-cross). `[D]`:
+A34.2(d), A36. Nothing here bounds anything at the prize parameters; no open item was closed.
+**Open: step 0, (Toric-cross), E4 `=` (Ends), (H), the collision lemma at period `2`, (Rank₂), (K)/(O3). The prize is not proved.**
+
 <!-- END -->

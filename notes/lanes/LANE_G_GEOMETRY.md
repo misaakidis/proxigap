@@ -2235,3 +2235,401 @@ session's collapse count — retire as load-bearing.**
 > defects.** Donoho–Stark/Tao shaped, one field-free statement in place of a product of two counts.
 
 **The prize is not proved.**
+
+## Round 5 (2026-09-27) — G34–G39. Attribution of image note §79–§87; step 0 in its strongest proved form and its exact residue; the twist is an operation on words, not on lines modulo the code; the census of any line is `≤ r\binom{ν}{d}` in its generic rank `r` and generic kernel dimension `d`; a chain built on finiteness in `γ` `[P]` / `[C]` / `[D]`
+
+*Brief: scratchpad `BRIEF_ROUND5_20260927.md` and its addendum (Q4). Read in full: image note §85, §86; core note §0–§2, §11, §14
+(head), §15; O026 §124(a)–(c), §147(a)–(c); this file's state block, G1–G10, G23, G31–G33. Known from the brief's summary only:
+image note §79–§84, §87 and the two unbanked findings. Nothing was computed by machine; every number below is either quoted
+from the brief or a hand evaluation, marked as such. Notation of G1 (`n' = n/M`, `k' = N/M`, `ν = n'−k'`, `m = ν−1`); the core note's
+`m' = D/M − 1` **is** this lane's `m`, and `C_1 = \binom{n'−1}{m−1}`. Proofs below are unreviewed (no gate yet).*
+**The prize is not proved.**
+
+**For the state block (round 5).** (i) `[P]` `⟨any⟩` **G3_Ω** (G35.1): G3 relative to any label set `Ω`, `|Ω| ≥ m+2`; image note
+§85.1 is its member `|Ω| = m+2`, where "more than the threshold" means "all". (ii) `[P]` `⟨any⟩` the twist `s ↦ s^k` preserves the
+fibres of `z ↦ z^{M/2}` and does **not** preserve the code, so it does not act on lines modulo the code; over a cyclotomic field
+the semilinear transport does, for every line (G36). (iii) `[P]` `⟨any⟩` **census by generic rank** (G37): for every pencil
+on locators, `\#\mathrm{Bad} ≤ r\binom{ν}{d}`; flats in general position carry `≤ \dim` parameters; a kernel curve of degree `ε`
+has `≤ ε(ν−m+1)` split specialisations. Sharp on carrier lines at the folded level; **says nothing useful about the
+non-periodic layer**. (iv) Open, the lane's target in its new form: **(Drop)** (G38.2) — stated at level `M`, where the budget
+does not need it; **not yet correctly stated at the levels below `M`, where it would** (G38.2a).
+
+### G34. Q1 — attribution `[D]` (each line: what is banked where; nothing here is a new statement)
+
+- **§85.1** — see G35: O026 §147(a) (`D = 2`) `+` O026 §124(a), which is the form the corpus had before G3 (G3's own header
+  says so: *"all certificates of a class present `⟹` rank one … what is new is the count"*); O026 §147(b),(c) state the same for a
+  twist's pair parts and for the main family on an `(m+2)`-label sub-polygon. What §85.1 adds: the reading of the rows as polyphase
+  components of the syndrome, and the remark that the hypothesis may be read at any rung (§72).
+- **§85.2** — the `\mathrm{Sym}^2` basis is O026 §147(a) `[P]` (basis statement included, characteristic `> 2`); the converse
+  ("a carrier line has exactly the periodic sets") is chain note T2 / G4's converse.
+- **§85.3** — (i) is O026's (IB′) `=` G6.5 (D-fold) `=` G10.1 (L-scroll) `=` (Loc) of G23.3; the arrangement sentence (a line
+  meeting the `t`-secant spaces of the polygon on the moment curve) is orthocentre note §211.3, §215.1 (state block, round 2 (iv)).
+- **§86.1–§86.2** — the Galois action on *polygon* points is **G9** `[P]` `⟨0⟩` (group `\{g ≡ 1 \bmod n'\}`, orbits
+  `x_0μ_{M/2^v}`, applied to holes); §86's twist group is its index-`2` subgroup (base field `ℚ(ζ_{2n'})` in place of
+  `ℚ(ζ_{n'})`). The deck group as holonomy and as residual gauge group is G8.1, G8.3 `[P]` `⟨any⟩`. **New in §86:** the action
+  on the deep holes, and the transport `\mathrm{Cert}(x,j) → \mathrm{Cert}(x,kj)`.
+- **§86.4** — the one-octave case (`ℤ[ζ_{2n'}] = ℤ[ζ_{n'}] ⊕ ζℤ[ζ_{n'}]`, split by sheet parity) is G19(ii) `[P]`; the grading
+  by the index modulo `M/2` for general `M` is new to this lane.
+- **§86.5** — the `[P]` part (the `γ` of a clique-union certificate of a line over the horizon field lies in that field) is the
+  first sentence of G9. **(H)** is not in this lane.
+- **§79** — the map `c(s) = (s−u)/(s+u)` and its Klein four-group are G26.3(ii) / G27 item (a) (the Möbius step
+  `λ(y) = (u_1−y)/(u_2−y)` at `u_2 = −u_1`, `λ(−y) = 1/λ(y)`), there at the folded level as an exemption of an energy count.
+  The certificate `∏c(s) = c(z_0)` at `M = 2` is not in this lane.
+- **§80** — the frame (certificate `=` split point of the kernel of a Hankel pencil `=` key-equation module) is G23.1 `[P]`
+  `⟨any⟩`; the divisibility form `(z^M − x) \mid P_S + γL_S` is not in this lane.
+- **§82** — Cotes on one full coset is G31's identity `∏_{x∈C}(1+ζ^xt) = 1 − (−1)^dc\,t^d` `[P]` `⟨any⟩`; the formula for `γ^M`
+  is not in this lane.
+- **§81, §84, §86.6, §87** — not in this lane (G21's "all entries are units `≡ 1 \bmod u`" is a different statement from §86.6).
+- **§83 and finding 1 (the barrier)** — anticipated in kind, not in fact: G6.5 (*"false over `𝔽_r` without an exceptional term"*),
+  G10.4, G18 (*"over `𝔽_r` (Inv) fails structurally"*), G22's survival criterion `[D]`. The censuses are new.
+- **Finding 2 (the twist separates)** — the mechanism sentence is G22 (*"at `r ≡ 1 \bmod n` Frobenius is trivial on `μ_n`, so there
+  is no Galois action to turn a coincidence into a symmetry"*); the fact is new. G36.4 gives its `⟨any⟩` formulation.
+
+### G35. Step 0: the strongest proved form, the relation of §85.1 to G3, and the exact residue `[P]` `⟨any⟩` / `[D]`
+
+*fold: → G2.1, G3, O026 §124(a), §147(a); place: none used.*
+
+**1. Theorem G3_Ω** `[P]` `⟨any⟩`. *Let `(u,w)` be any line, `Ω ⊆ μ_{n'}` with `|Ω| = ν_Ω ≥ m+2`, and `𝒞_Ω` the set of `m`-subsets
+`I ⊆ Ω` with `\hat UV_I ∥ \hat WV_I`. If `|𝒞_Ω| > \binom{ν_Ω}{m} − \binom{ν_Ω−2}{m}`, then (i) or (ii) of G3 holds on all of `K`.*
+*Proof.* G2.1 is stated for an arbitrary label set. Each `2×2` minor of `[\hat UV \mid \hat WV]` is a quadric on `K`; if it were
+non-zero it would be non-zero on at least `\binom{ν_Ω−2}{m}` of the `m`-subsets of `Ω`. So every minor vanishes identically and
+O026 §124(a) applies on `K`. ∎ The same substitution of `Ω` for the label set is valid in G4 (label form) and G6.6, whose proofs
+use the label set only through G2.1 `[P]`.
+
+**2. The rows are the same rows** `[P]` `⟨any⟩`. With `σ_j := \frac1nΣ_{x∈μ_n}u(x)x^{j+1}` and `u = Σ_{k<M}X^k\hat u_k(X^M)`, the sum
+over a clique of `x^{k+j+1}` vanishes unless `M \mid k+j+1`, so `σ_{Mi+r} = φ_{Y^i}(\hat u_{M−1−r})` and
+`⟨G, σ^{(r)}⟩ = (\hat UG)_{M−1−r}`: the matrix of §85.1 is `[\hat UG_B \mid \hat WG_B]` with the rows in reverse order. `[D]` The
+image note's normalisation of the syndromes may differ by a shift of the index; the statement does not depend on it.
+
+**3. The relation** `[P]`. §85.1 is the member `ν_Ω = m+2` of G3_Ω: there the threshold is `\binom{m+2}{2} − 1`, so the hypothesis is
+"every `m`-subset of `Ω`". Hence: **§85.1 is not implied by G3 as stated** (G3 counts on the full label set and its threshold
+exceeds `\binom{m+2}{2}` whenever `n' > m+2`); **it is implied by G3's proof verbatim**, and both are members of G3_Ω; **as a
+statement it equals O026 §147(a) `+` §124(a)**, older than G3. The hypothesis `\mathrm{char}\,F > 2` of §85.1 is not needed for
+the vanishing (G2.1 holds in every characteristic; only the basis statement needs `2` invertible) and is automatic where
+`μ_n ⊂ F`. *Quantitatively:* used as a forbidden configuration, §85.1 gives by averaging over the `(m+2)`-subsets
+`|𝒞| ≤ \big(1 − \binom{m+2}{2}^{-1}\big)\binom{n'}{m}` (each `(m+2)`-set misses one `m`-subset, each `m`-subset lies in
+`\binom{n'−m}{2}` of them) — O026 §147(b)'s Turán remark; G3 gives `|𝒞| ≤ \binom{n'}{m} − \binom{n'−2}{m}`. `[D]` Instantiation:
+`0.9995` against `0.744` of all `m`-subsets.
+
+**4. What every rank-one lemma concludes, and what it cannot** `[P]` `⟨any⟩` / `[D]`. The conclusion of G3_Ω, G4, G5 is a
+**general carrier line**: an arbitrary `c ∈ F^M` (with `c(x_0) = 0` at a rich hole, G4) and an **arbitrary horizon pencil**
+`(λ_1, λ_2)`. `[P]` The periodic layer cannot see the horizon pencil: every general carrier line has every `T_B` as a
+rung-`M` certificate, with `γ_B = −λ_1(G_B)/λ_2(G_B)`, and the hole family at rung `M+1` (T2, §85.1's converse). `[D]` So the form of the
+chain's lines (evaluation at a half-point of the horizon, two-term ends word) can only be reached through the non-periodic
+layer; no count of periodic certificates, however large, yields it.
+
+**5. The exact residue of step 0** `[D]`. With `\mathrm{Bad}_{\rm cl}` the parameters that have a certificate of the form
+"`k'+1` full cliques and a hole", `\#\mathrm{Bad}_{\rm cl} ≤ \binom{n'}{m}` for every line (G1.2, `[P]` `⟨any⟩`). What is not
+proved, for a line over `𝔽_r`:
+- **(0-i)** a bound on `\#(\mathrm{Bad}(M+1) ∖ \mathrm{Bad}_{\rm cl})` for a line that is **not** rank one on any coordinate flat.
+  Proved pieces, all `⟨any⟩` and all about *forced twists*: G6.6, G15.1–3, G16, G18.1. Nothing bounds this set for a general line.
+- **(0-ii)** the same bound for a **general carrier line with an arbitrary horizon pencil**. Here the pinned and sub-period
+  minors are generic elements of `𝔽_r` (core note §11), and E4–E6 are statements about one pencil.
+- The sub-threshold part of the clique layer (G6.5, G10.1) is open but **not needed for the budget**, by G1.2.
+
+A proof of (0-i) or (0-ii) was not found.
+
+### G36. The twist and the grading on general lines `[P]` `⟨any⟩` / `[P]` `⟨0⟩` / `[D]`
+
+*fold: → G8.1 (deck group on the polyphase frame), G9; place: → G22 (Frobenius trivial on `μ_n`). Not found in this lane as
+stated; not swept elsewhere.* `k = 1 + 2n'i`, `τ_k : s ↦ s^k` on `μ_n`, `(τ_k^*f)(s) = f(s^k)`.
+
+**1.** `[P]` `⟨any⟩` (a) `τ_k` preserves every fibre of `z ↦ z^{M/2}`: `s^{kM/2} = s^{M/2}s^{ni} = s^{M/2}`; on the fibre it is
+`s ↦ s·χ(s)^i`, `χ(s) = s^{2n'} ∈ μ_{M/2}`. (b) `τ_k^*z^j = z^{jk \bmod n}`, and the frequencies fixed by the whole twist group are
+exactly `j ≡ 0 \pmod{M/2}`. (c) **For `2 ≤ N ≤ n/2` and `k ≢ 1 \pmod n`, `τ_k^*C ≠ C`**, `C = RS[μ_n, N]`. *Proof of (c).* Let
+`k_0 = k \bmod n`, odd, `≥ 3`. If `k_0 ≥ N` then `τ_k^*z = z^{k_0} ∉ C`. Otherwise `j = ⌈N/k_0⌉ < N` has `N ≤ jk_0 < N + k_0 < 2N ≤ n`,
+so `τ_k^*z^j ∉ C`. ∎ (For `N > n/2` the same argument applies to the complementary window.) **So `τ_k^*` does not descend to
+`F^n/C`: the twist is an operation on words (full spectra), not on lines modulo the code (windows).** It maps the census of
+`(L, C)` bijectively to the census of `(τ_k^*L, τ_k^*C)` — a statement about two different codes. Whether `τ_k^*C` is
+diagonally equivalent to `C` was not checked.
+
+**2.** `[P]` `⟨0⟩` Over `K = ℚ(ζ_{2n})` put `(\mathrm{Tw}_kw)(s^k) := σ_k(w(s))`. For a polynomial `f`,
+`\mathrm{Tw}_k(f|_{μ_n}) = (σ_kf)|_{μ_n}`, so `\mathrm{Tw}_k` is `σ_k`-semilinear, preserves `C ⊗ K` and degrees, and
+> **for every line `L` over `K` and every rung: `(T, γ)` is a certificate of `L` iff `(τ_kT, σ_kγ)` is a certificate of
+> `\mathrm{Tw}_kL`; `\mathrm{Bad}(\mathrm{Tw}_kL) = σ_k\mathrm{Bad}(L)`**, non-null to non-null.
+This is §86.2's twist for an arbitrary line, for every `k ∈ (ℤ/2n)^×`. A line is *twist-stable* iff `\mathrm{Tw}_kL = L` as a
+parametrised pencil modulo the code; then `\mathrm{Bad}(L)` is `σ_k`-stable **as a set** `[P]`, and (H) is the statement that
+it is fixed pointwise.
+
+**3.** `[P]` `⟨r⟩` `𝔽_r` has no non-trivial automorphism, so item 2 has no analogue: the only map left is the bare permutation
+of item 1. `[D]` Lifting the coefficients of an `𝔽_r`-line to `ℤ ⊂ ℤ[ζ]` gives a Galois-fixed line whose characteristic-zero
+certificates are unrelated to the `𝔽_r` ones; conjugating a relation that holds modulo `𝔭` gives one modulo `σ_k𝔭`, i.e. for
+another embedding of `μ_{2n}` in `𝔽_r`.
+
+**4. The grading is field-free; its directness is not** `[P]` `⟨any⟩` / `[D]`. For `S ⊂ μ_n` put
+`e_k^{(ρ)}(S) := Σ\{∏A : A ⊆ S, |A| = k, χ(∏A) = ϖ^ρ\}`, `ϖ` a generator of `μ_{M/2}`. Then
+`e_k(τS) = Σ_ρϖ^{iρ}e_k^{(ρ)}(S)` and `e_k^{(ρ)}(S) = \frac2MΣ_iϖ^{−iρ}e_k(τ_{k_i}S)` whenever `\mathrm{char}\,F ∤ M`: **the
+graded pieces of a locator are the isotypic components of the family `(V_{τS})_τ` under the twist group, over any field.**
+`[D]` What characteristic zero adds is only that the sum `ℤ[ζ_n] = ⊕ζ^ρℤ[ζ_{2n/M}]` is direct, so a relation with horizon
+coefficients splits by grade; in `𝔽_r` all pieces lie in one field and the relation need not split. So "all twisted copies are
+certificates with the same `γ`" is an `⟨any⟩` property of a certificate of a twist-stable line; it holds for every certificate
+that holds in `ℤ[ζ]` if (H) holds, and finding 2 reports it on `22` of `322` extras at `q = 97`.
+
+**5. What does act on every line** `[P]` `⟨any⟩`. The rotations `f ↦ f(ω·)`, `ω ∈ μ_n` (`z^j ↦ ω^jz^j`), and the inversion with
+multiplier `f ↦ s^{N−1}f(1/s)` (`z^j ↦ z^{N−1−j}`) preserve `C`, hence act on lines modulo the code and preserve the census
+with the same `γ`. This dihedral group is the `⟨any⟩` part of the symmetry; the mirror of §84 is its inversion composed
+with complex conjugation.
+
+**6. Answer to the lane focus** `[D]`. No: neither the twist nor the Kummer grading acts on a general line. They act on sets and
+locators over any field, on all lines over a cyclotomic field as a symmetry of the *problem*, and on a single line only if
+that line is twist-stable — a property of lines given by root-of-unity formulas. For step 0 they are available after the
+reduction, not for it.
+
+### G37. The census of any line in its generic rank; finiteness on coordinate flats `[P]` `⟨any⟩`
+
+*fold: → G2.2's star count (same double counting), G3's Kronecker reading and G6.1 (generic kernel), O026 §169(a); place:
+none used. The statements themselves: not found in this file, core note §15, image note §85–§86, O026 §124, §147; not swept
+further (request to S, G38.3).*
+
+**1. Setting.** `F` any field, `Ω ⊂ F` a finite label set, `|Ω| = ν`, `K_m = F[Y]_{≤m}`, `\hat U, \hat W : K_m → F^R` linear,
+`P(γ) = \hat U + γ\hat W`. `\mathrm{Bad}` is the set of `γ ∈ F` with an `m`-subset `I ⊆ Ω`, `P(γ)V_I = 0`,
+`(\hat UV_I, \hat WV_I) ≠ 0`. This is the clique layer at level `M` (`Ω = μ_{n'}`, `R = M`), the `M'`-periodic layer at any level
+`M'`, and the whole problem at level `1` (`Ω = μ_n`, `m = t`, `R = a`, the Hankel pencil of G23.1). For `Y ⊆ Ω`, `|Y| ≤ m`:
+`H_Y = V_YK_{m−|Y|}`, **`r(Y)`** the rank of `P|_{H_Y}` over `F(γ)`, **`d(Y) := \dim H_Y − r(Y)`** the dimension of the generic
+kernel in the flat; `r = r(∅)`, `d = d(∅) = m+1−r`. `[P]` `d(Y ∪ y) ∈ \{d(Y), d(Y)−1\}`; `d(I) = 0` for a non-null certificate;
+and **if `d(Y) ≥ 1`, at most `r(Y)` labels `y` have `d(Y ∪ y) = d(Y)`** (the rank drops on the hyperplane `\ker \mathrm{ev}_y`
+iff `\mathrm{ev}_y` lies in the generic row space, of dimension `r(Y)`, and `r(Y)+1 ≤ \dim H_Y` evaluations at distinct labels
+are independent on `H_Y`).
+
+**2. General flats** `[P]`. *If `d(Y) = 0`, at most `\dim H_Y = m+1−|Y|` parameters have a certificate `I ⊇ Y`.* *Proof.* Some
+maximal minor of `P|_{H_Y}` is a non-zero polynomial in `γ` of degree `≤ \dim H_Y`, and it vanishes at every such `γ`. ∎
+
+**3. Split specialisations** `[P]`. *Let `v(γ) ∈ K_m[γ]` be primitive of degree `ε ≥ 1` in `γ`. Then `v(γ_0)` is a scalar multiple
+of a split locator `V_I`, `I ⊆ Ω`, `|I| = m`, for at most `ε(ν − m + 1)` values `γ_0`.* *Proof.* Let `ℓ(γ)` be the coefficient of
+`Y^m`. Pseudo-division gives `ℓ^{ν−m+1}V_Ω = q\,v + R`, `\deg_YR < m`, the coefficients of `R` of degree `≤ ε(ν−m+1)` in `γ`. At
+each such `γ_0`, `ℓ(γ_0) ≠ 0` and `v(γ_0) \mid V_Ω`, so `R(γ_0, ·) = 0`. With more than `ε(ν−m+1)` of them `R ≡ 0`; by Gauss's
+lemma `v \mid V_Ω` in `F[γ][Y]`, and comparing degrees in `γ` gives `ε = 0`. ∎ *(The function-field principle: agreement at
+many `γ` is an identity in `γ`.)*
+
+**4. Flats of defect one** `[P]`. *If `d(Y) = 1`, at most `r(Y) + ε_Y(ν − m + 1) ≤ r(Y)(ν − m + 2)` parameters have a non-null
+certificate `I ⊇ Y`*, `ε_Y ≤ r(Y)` the minimal index of `P|_{H_Y}`. *Proof.* The rank is below `r(Y)` at `≤ r(Y)` values. Elsewhere
+the kernel is the line through `v_Y(γ_0)`, `v_Y` the primitive generator of the generic kernel, so `V_{I∖Y} ∝ v_Y(γ_0)`; apply item 3
+with labels `Ω∖Y`. If `ε_Y = 0` the generator is constant, lies in `\ker\hat U ∩ \ker\hat W`, and the certificate is null. ∎
+
+**5. The census by generic rank** `[P]`.
+> **Theorem G37.** *For every instance, `\#\mathrm{Bad} ≤ r\binom{ν}{d}`.* If moreover every `d`-subset of `Ω` is general
+> (`d(Y) = 0`), then `\#\mathrm{Bad} ≤ r\binom{ν}{d}\big/\binom{m}{d} = r\binom{ν}{m}\big/\binom{ν−m+r−1}{r−1}`.
+
+*Proof.* Induction on `m`. If `r = 0` every set is null. If `d = 0`, item 2 with `Y = ∅` gives `≤ m+1 = r`. Otherwise choose one
+certificate `I_γ` per bad `γ`; for `y ∈ I_γ`, `(I_γ∖y, γ)` is a non-null certificate of `P_y := P∘(Y−y)` on `K_{m−1}` with labels
+`Ω∖y`, so `m\,\#\mathrm{Bad} ≤ Σ_{y∈Ω}\#\mathrm{Bad}(P_y)`. `P_y` has `(r,d) → (r−1, d)` for `y` in a set `S`, `|S| ≤ r` (item 1), and
+`(r, d−1)` otherwise. By induction and `\binom{ν−1}{d} = \frac{ν−d}{ν}\binom νd`, `\binom{ν−1}{d−1} = \frac dν\binom νd`:
+`m\,\#\mathrm{Bad} ≤ \binom νd\big(rd + \tfrac{|S|}{ν}[(r−1)(ν−d) − rd]\big) ≤ \binom νd\big(rd + r(r−1)\big) = mr\binom νd`. For the second
+statement count the pairs `(γ, Y)`, `Y ⊆ I_γ`, `|Y| = d`: `\binom md` per `γ`, at most `r` per `Y` by item 2. ∎
+
+**6. Checks** `[P]` / `[D]`. (a) `r = 1` (a general carrier line): `\binom νm`, the trivial bound, attained. (b) On a carrier
+line every `(m−1)`-set has `d = 1`, `ε = 1` (the kernel is `V_Y(Y − y(γ))`, `y(γ)` Möbius — E5's injectivity), and items 4 and 5's
+double count give `\binom{ν}{m}\frac{ν−m+2}{ν−m+1}`: sharp up to that factor. (c) `[D]` **Higher rank costs the attacker**: at fixed
+`ν, m` the bound `r\binom{ν}{m+1−r}` decreases once `m+1−r < ν/2`. Instantiation, hand estimate: at `(ν, m) = (128, 63)` it is
+below the trivial `\binom{128}{63}` for `r ≥ 13` and below `C_1` for `r ≥ 16`; in general position `r = 2` already gives
+`\frac{2}{66}\binom{128}{63} = 0.062\,C_1`.
+
+**7. What this does not do** `[D]`. At level `1` the bound is `a\binom{n}{t+1−a}`, and in general position
+`a\binom nt\big/\binom{N+2a−1}{a−1}`: below the trivial bound and far above the budget. **The theorem bounds periodic layers
+and does not bound the non-periodic layer.** What it supplies there is a definition free of the field and of the fold: a
+certificate has *structure* iff it contains a set `Y` with `d(Y) > \max(0, d − |Y|)` — a coordinate flat on which the generic
+kernel is larger than the dimension count allows.
+
+### G38. Q2 and Q3
+
+**1. Q2 — the route** `[D]`. *Finiteness in `γ` on coordinate flats, level by level.* A parameter is bad either as an eigenvalue
+of a flat in general position (few, by G37) or through a flat that carries a positive-dimensional kernel; the second kind is
+structure and is to be shown to be a fold. The first lemma of the route is Theorem G37, proved above and awaiting review.
+
+**2. The lemma I would prove next** `[C]` `⟨any⟩`, parametric in `(ν, m, r)`:
+> **(Drop).** *There are constants `c_0, E` depending only on `θ` such that for every instance with `r ≥ 2`: all but
+> `\frac{r}{θ}\binom{ν}{d}\big/\binom md + E` parameters have a certificate `I ⊇ Y_0`, `|Y_0| ≤ c_0`, with **`r(Y_0) = 1`** — the line is
+> carrier `×` envelope on the coordinate flat `H_{Y_0}`.*
+
+`[P]` The first term is already proved for the parameters having a certificate with at least `θ\binom md` general `d`-subsets
+(the double count of G37.5). (Drop) is the statement that the remaining ones sit on rank-one flats: G8.4's (D′) and G23's
+(Loc), now with the exceptional set counted in parameters. *Why I believe it:* it holds above the thresholds (G3_Ω, G4, G5);
+the only known way to have `d(Y)` above the dimension count is G4's junk example, which is a rank-one flat; and G37.6(c) shows
+rank is paid for. *What would refute it:* a family of instances with `r ≥ 2`, no rank-one coordinate flat of bounded
+codimension, and more than `\frac rθ\binom νd/\binom md + E` parameters — the two-mode lines with Kronecker indices `(1,1)`
+(G6.4, the Segre quadric) are the first candidates, decidable at `(ν, m) = (8, 3)` and `(16, 7)`. A proof was not found.
+
+**2a. Scope of (Drop), stated plainly** `[D]`. At the level `M` of the rung, (Drop) sharpens the clique layer, which is within
+the budget for every line already (G1.2): **there it is not needed for the prize.** Its load-bearing instances are the levels
+`M' = M/2, M/4, …, 1`, where the trivial bound `\binom{n/M'}{·}` is above the budget and Theorem G37 puts the `M'`-periodic layer
+within it only when the generic kernel is small (`r\binom νd ≤ B`; hand estimate at `ν = 256`: `d ≤ 26` of `\dim ≈ 127`). At
+those levels "rank one on a coordinate flat" is the wrong alternative: a level-`M` carrier line is rank one on the *even*
+locators `G(y'^2)` of level `M/2`, which is a linear subspace and not a coordinate flat. The right alternative there is
+"the generic kernel at level `M'` is pulled back from level `2M'`". **I did not find the correct statement of it, and no
+proof.** Until it is stated, the route bounds periodic layers of high-rank lines and nothing else.
+
+**3. Q3 — needs.**
+- **R:** review G35.1, G36.1(c), G36.2 and G37 (items 3 and 5 first: the pseudo-division degree, the bound `|S| ≤ r`, the induction).
+- **S:** are G37.3 and Theorem G37 banked (O026 §123–§150 "free rows", NS1001 §11–§13, orthocentre note §205)? G37.3 is the
+  function-field step of the proximity-gap literature (**from memory, unverified**); a literature pass needs authorisation.
+- **A:** on the ns1011 line, the function `r(Y)`, `d(Y)` on periodic `Y` at levels `M` and `M/2`, and the minimal indices of the
+  rung-`(M+1)` pencil. Exact question: *is every set `Y` with `d(Y) > \max(0, d−|Y|)` contained in a characteristic-zero
+  certificate a union of cosets up to fewer than `M` points?* If yes, E4 is (Drop) for one horizon pencil.
+- **C:** (i) the accident term as a count: split eigenvectors on flats with `r(Y) ≥ 2`. `[D]` The prize needs this count to be at
+  most the budget minus the structural census — the `≤ 11.2\,C_1` of state block round 2 (iii) — which is far weaker than (O3).
+  (ii) `[D]` hand evaluation against the brief's barrier: a set is a certificate for some `γ` under `a−1` equations, so the
+  generic first moment is `\binom nt q^{−(a−1)}`; at `n = 32`, rung `4` (`t = 12`) this is `247, 31, 13, 5.1, 2.5, 1.2` at
+  `q = 97, …, 577` against the measured `438, 29, 41, 49, 30, 25` (`j = 3`) and `322, 140, 25, 55, 7, 11` (`j = 6`); at rung `5`,
+  `1.5` and `0.09` at `q = 97, 193` against `8, 0` and `5, 4`. Same order at the two smallest primes, slower decay after: is the
+  excess carried by strata with fewer than `a−1` independent rows, and how many rows?
+- **Orchestrator:** one harness for G37 — the pair `(r, d)` and the census on the structured line and on two non-carrier lines
+  at `(16,8,3)`, `(32,16,3)`, folded level and level `1` — and the test of (Drop) on a two-mode line.
+
+### G39. Q4 — a chain on one mechanism: finiteness in `γ` `[P]` / `[C]` / `[D]`
+
+*The mechanism: a linear pencil has a generic kernel and finitely many eigenvalues. A bad parameter is a split point of one or
+the other. The chain replaces step 0, E4 and (O3) by two statements, one of incidence and one of size.*
+
+1. **Object** `[P]` `⟨any⟩`, proved (G23.1, G37.1). At every level the census is the set of split points of the kernels of a
+   pencil on locators; its invariant is the rank function `Y ↦ r(Y)` on coordinate flats.
+2. **Finiteness** `[P]` `⟨any⟩`, proved this round, unreviewed (G37). `\#\mathrm{Bad} ≤ r\binom νd`; general flats carry `≤ \dim`
+   parameters; a kernel curve carries `≤ ε(ν−m+1)`.
+3. **(Drop)** `[C]` `⟨any⟩`, missing (G38.2). At each level `M' \mid M`, beyond the finiteness bound the parameters come from a
+   generic kernel that is a fold: rank one on a coordinate flat at level `M`, pulled back from level `2M'` below it. Known at
+   level `M` above the thresholds (G3_Ω, G4, G5); **not even correctly stated below level `M`** (G38.2a). Rests on: the fold being
+   the only source of excess generic kernel.
+4. **(Size)** `[C]` `⟨r⟩`, missing, Lane C. The split eigenvectors of flats with `r(Y) ≥ 2` — the non-periodic layer of every line,
+   accidents included — number at most the budget minus the main term. By the barrier no `⟨any⟩` statement can replace it. `[D]`
+   Rests on a heuristic, not a proof: each such certificate costs `r(Y)−1 ≥ 1` free equations over `𝔽_r` against a number of
+   candidate sets that is a count on the horizon; the attacker's freedom is the `2(n−N)` coefficients of the line. Refuted by a
+   line over `𝔽_r` with a super-budget family of non-periodic certificates of bounded row deficiency.
+5. **Count** `[P]` given 3 and 4 (G6.4, G33). On a rank-one flat at level `M'` the rung `a` is the rung `⌈a/M'⌉` of the horizon
+   pencil on the `n/M'`-gon; the main term is `\binom{n'}{m}` and the crossing is G33's.
+
+`[D]` In this chain E4 is step 3 for one horizon pencil in characteristic zero, E2 is the star count inside step 2, and step 0
+is steps 3 and 4 for every other line. **Steps 3 and 4 are the whole difficulty; nothing here bounds anything at the prize
+parameters.**
+
+**The prize is not proved.**
+
+## Round 6 (2026-09-27) — G40–G44. Answer to Q-G; the fusion lemma and what selects the horizon pencil; objections; the joint chain `[P]` / `[C]` / `[D]`
+
+*Discussion file `DISCUSSION_ROUND6_20260927.md`. Read: that file; C26, C28; A30, A31; R18 ("What the review suggests"); this
+file's G28 items 1–2 and G29 items 1–2 (re-read, because they answer two of the questions). Nothing computed by machine. Proofs
+unreviewed. A withdrawal from my own round-5 chain is in G43.* **The prize is not proved.**
+
+### G40. Answer to Q-G
+
+**1. (Drop) and the toric lemma are not one statement; they meet at level `M`, and there they are G3** `[P]` `⟨any⟩` / `[D]`.
+*fold: → G3, G3_Ω, O026 §147(a); place: none.* At the folded level let `X = \{`rank of `[\hat UG \mid \hat WG] ≤ 1\}` (the minors, `γ`
+eliminated). `[P]` **`X` contains the rotation coset with the base free if and only if the line is carrier `×` envelope (or
+proportional):** the locators `G_B`, `B ∈ (\bar F^×)^m`, are dense in the monic polynomials, the minors are quadrics, so they
+vanish on the coset iff they vanish identically, and O026 §124(a) applies. So Lane C's question has the answer **yes**: G3 is
+"more than `\binom{ν_Ω}{m} − \binom{ν_Ω−2}{m}` torsion points of that coset on `X` put the whole coset in `X`", and §85.1 is the same
+with "all torsion points over `Ω`". Three differences remain. (a) `[P]` The coset lies in `X = ⋃_γX_γ`, **not in `X_γ`**: in `X_γ` the free
+stratum is the hyperplane section `λ_γ(G_B) = 0` of the coset, which is not binomial. C28 step 2 is written for `X_γ` and must be
+read for `X`. (b) `[D]` (Drop) is the inverse direction with a count and quantifies over all lines; the toric lemma classifies
+cosets on the chain's lines. (c) `[D]` "Excess generic kernel on a coordinate flat" is an *improper intersection* of `X` with a
+coordinate coset `\{s_i = y_i\}`; it is implied by a torsion coset of `X` meeting that coset in excess dimension, and it implies one
+only through Laurent's theorem, which is `⟨0⟩` (over `\bar{𝔽}_r` every point is torsion). **So the toric lemma may be tagged
+`⟨any⟩` as a statement about identities; every use of it to locate certificates is `⟨0⟩`.**
+
+**2. The budget arithmetic** `[P]` / `[D]`. *Level `M`:* `\#\mathrm{Bad}_{\rm cl} ≤ \binom{n'}{m} = \frac{n'}{m}C_1` for
+every line over every field (G1.2); the budget is `B = ε^*\lvert F\rvert`. ⟦prize⟧ `2.03\,C_1` against `13.28\,C_1` (G33), slack
+`11.2\,C_1`. *Below level `M`:* the object is already in this file. **G28 item 1** `[P]` `⟨any⟩`: for `T = π_{M/2}^{−1}(T_2)∖\{x_0\}`,
+`T_2 ⊂ μ_{2n'}`, `G_2 = A(Z^2) + ZB(Z^2)`, the certificate at rung `M+1` is the **three-row system
+`λ_γ(A) = λ_γ(B) = λ_γ(YB) = 0`**, for every carrier and every `M`. (C26.2 is its converse at rung `M` — the rank equality — and
+is Lane C's.) **G29 Theorem S** `[P]`: the system has rank `3` generically, two free equations on the base, first moment
+`\binom{2n'}{2m'}/q^2` (⟦prize⟧ `2^{−258}`); every family is a drop of this rank to `1`. `[D]` At rung `M` with two rows (C26.2, `\lvert K\rvert < M/2`)
+there is one free equation only and the first moment is `\binom{2n'}{2m'+1}/q`, of order `1` at the prize (hand estimate
+`2^{−3}`); this concerns rung `M`, not the prize rung `M+1`. **What carries the danger below level `M`:** a linear subspace of the base locators on which the three rows
+are proportional — a *toric flat* that is not a coordinate flat. The even subspace `B = 0` is the clique layer; the others are
+in G41. Levels `M/4` and below were not examined.
+
+**3. G37 and the sporadic points of a proper intersection** `[D]`. Not as asked. (a) `[P]` `V_{εS}` is not a linear function of
+`V_S`: for a fixed index type `V_S = ∏_ρV_{S_ρ}` and `V_{εS} = ∏_ρϖ^{iρ\lvert S_ρ\rvert}V_{S_ρ}(z/ϖ^{iρ})`, so the two systems are
+*multilinear* in the class locators. G37 needs a linear pencil; it applies to one index class with the others frozen. (b) The
+stacked object is a pencil only if the two parameters are tied, i.e. **given (H)**; by O's (a) the twisted copy has parameter
+`σ_kγ`. Without (H) the intersection is cut by two systems of quadrics and the available counts are G2.1 (one quadric) and
+G16 (lossy). (c) So G37 gives finiteness **per fibre** (`≤ r\binom{2n'}{d}` parameters for each frozen configuration), not a
+bound on the sporadic set.
+
+### G41. The fusion lemma, and what selects the horizon pencil `[P]` `⟨any⟩` / `[D]`
+
+*fold: → G28 items 1–2, G29 items 1–2, G27 (mirror family); place: none. The lemma generalises G28 item 2 from the
+`π`-pencil to the eigenspace; it was not found stated in this file.* `m'` odd, `\mathrm{char}\,F ≠ 2`, `η ∈ μ_{2n'}∖μ_{n'}`,
+`σ : G ↦ Y^{m'}G(η^2/Y)` on `F[Y]_{≤m'}`, mirror `μ : z ↦ −η/z` on `μ_{2n'}` (no fixed point: `−η` is a non-square, G29 Lemma D).
+
+**1. Lemma (fusion)** `[P]` `⟨any⟩`. *Let `Λ = ⟨λ_1, λ_2⟩` be any horizon pencil with `λ_i∘σ = η^{m'}λ_i`. Then for every
+`μ`-invariant `T_2 ⊂ μ_{2n'}`, `\lvert T_2\rvert = 2m'`, the three rows reduce to one: `λ(A) = 0` and `λ(YB) = ηλ(B)` for every
+`λ ∈ Λ`. So `T_2` is a certificate (in the set-up of G28 item 1) with `γ = −λ_1(B)/λ_2(B)`, non-correlated iff
+`(λ_1(B), λ_2(B)) ≠ 0`.* *Proof.* `T_2` is `m'` mirror pairs, each of product `−η`, so `Z^{2m'}G_2(−η/Z) = −η^{m'}G_2(Z)`. Splitting
+by parity in `Z`: `σA = −η^{m'}A` and `Y^{m'−1}B(η^2/Y) = η^{m'−1}B`, i.e. `σB = η^{m'−1}YB`. Then `λ(A) = η^{−m'}λ(σA) = −λ(A)`, and
+`λ(YB) = η^{1−m'}λ(σB) = ηλ(B)`. ∎ `[P]` There are `\binom{n'}{m'}` such sets (`m'` of the `n'` mirror pairs), `C_1` through a given
+half-label: **a mirror layer has the size of the clique layer, for every pencil in the eigenspace.** The eigenspace has
+dimension `(m'+1)/2` (G29 item 2), so these pencils form a Grassmannian, not a point.
+
+**2. What selects the pencil** `[D]`, with the `[P]` parts named. Two selections, both made by the sub-period layer.
+- *The eigenspace* `[P]`: the pointwise stabiliser `H_{pt}(Λ)` in the dihedral group of the horizon (G29 Theorem S and the
+  trichotomy). Each `g ∈ H_{pt}` adds one layer; a pencil with `H_{pt} = 1` has the clique layer only, up to the two free
+  equations of G40.2.
+- *The pencil inside the eigenspace* `[P]` for the comparison, `[D]` for the reading: for a general pencil of the eigenspace
+  the antipodal part of `T_2` must be mirror-closed (item 1). For `λ_U = \mathrm{ev}_η`, `λ_W = e_0 + η^{m'}e_{m'}` it need only
+  satisfy **one binomial**, `∏_{y∈Y}y = η^p` (G28 item 2), so antipodal and mirror pairs mix. The reason is that these
+  functionals are **multiplicative on locators**: they are evaluations at `η`, `0` and `∞` — a fixed point of the reflection and
+  the two fixed points of the rotations. On multiplicative functionals a certificate is a relation among *products* over the
+  points of the set; on any other functional it is a relation among sums of products (core note §11, the superposition test).
+> **Reading.** *The horizon pencil of an extremal line is spanned by evaluations at the fixed points on `ℙ^1` of the elements
+> of its own pointwise stabiliser.* The periodic layer selects the carrier; the sub-period layer selects the pencil.
+This is a reading, not a theorem: that no other pencil of the eigenspace has a larger layer was **not proved**, and the count
+of the mixed family is the one retracted in G32.
+
+### G42. To all, (i): the strongest objection to each chain `[D]`
+
+- **R-chain.** Its symmetries are the ones that fix the line, so it lives on lines given by root-of-unity formulas and
+  produces *orbits*, not counts. (H-fold) is stated for `S = π_{M'}^{−1}(B) ⊔ K`: it assumes the periodic part whose existence
+  is E4. And S1's residue is not "few certificates per hole": it is the non-periodic layer and the horizon pencil (G35.4–5).
+- **A-chain.** (Ends) is E4 (A30.4 says so), and Lemma U is archimedean and false over every finite field, so steps 2–3 give
+  nothing over `𝔽_r` and step 5 carries the whole field. On a certificate `\lvert P_S(u_t)\rvert = \lvertγ\rvert\lvert L_S(u_t)\rvert` is not constant on
+  the fibre; Lemma M needs a modulus that is, and supplying it is the open step.
+- **C-chain.** Three points. The coset is in `X`, not `X_γ` (G40.1(a)). Laurent is `⟨0⟩`, and the degree of `X` and the dimension of
+  the torus grow with `n`. And the descent cannot see the sub-period strata: `[P]` the twist preserves every fibre of
+  `z ↦ z^{M/2}` (G36.1(a)), so it fixes every `μ_{M/2}`-periodic set and acts trivially on the bases in `μ_{2n'}`.
+- **O's amendments.** (a) holds for the variety of *hole-completed* sets; `τ_kS ⊇ τ_kR ≠ R`, so the transported certificate
+  belongs to the line with holes `τ_kR`. It is a statement about the family `\mathrm{Cert}(x,j)`, not about one line's census.
+  (b) `[P]` dimension count: `X` has codimension `≤ a−1` in a torus of dimension `\lvert S\rvert = M(m'+1) − 2`, and the twist group
+  has order `M/2` on the polygon, so twist-and-intersect can reach dimension `0` only if `\frac M2(a−1) ≥ \lvert S\rvert`, i.e.
+  **`M ≳ 2(m'+1)`**. This fails at `(n, M) = (32, 4)` (`4 < 8`), the only conductor with `[T]`, is borderline at `(64, 8)`, and holds
+  at the prize. Also `ε_k` depends on the index type of `S`: there is one intersection per type. (c) is consistent with
+  G36.4 and says nothing about general lines.
+
+### G43. To all, (ii): what I adopt; answers to questions put to this lane `[D]`
+
+- **Adopted.** C26.1 as the form of the final theorem (it is my (Size) with the accounting written). C26.2 as the converse of
+  G28 item 1. C28's fact (3): a stratum is field-free iff its conditions are binomial. A30.2 (Lemma M) as the `⟨0⟩`
+  classification of transparent sets — its conclusion is G28's mirror family. R's S2. O's (a), with the caveat of G42.
+- **Withdrawn from my chain.** (Drop) as stated in G38.2 is replaced by J3 below; G39 step 3's "rank one on a coordinate
+  flat" is the level-`M` case only.
+- **To A.** Lemma U's `[S]` is the `[S]` of G28 item 4 (independence of the real cyclotomic units at `2`-power conductor), used
+  there in the direct direction, for distinctness of `γ`. The converse A30.2 is not in G27 or G28. It is Lane A's.
+- **To R.** G3 is meant for an arbitrary label set: G3_Ω (G35.1).
+- **To C, on uniformity (Q-C).** By G28 item 1 and C26.2 the sub-period problem lives on `T_2 ⊂ μ_{2n'}`, in a torus of dimension
+  `2m'`, **independent of `M`**. The statement uniform in the tower is the one about the three-row system.
+
+### G44. To all, (iii): the joint chain I would sign, and the first lemma
+
+- **J1** `[P]` `⟨any⟩`, proved. The object: the pencil on locators, the rung induction (E1–E3), invariance under the dihedral
+  group (G36.5).
+- **J2** `[P]` `⟨any⟩`, proved. Level `M`: the clique layer is `≤ \binom{n'}{m}`; a rich line is a carrier line (G3_Ω, G4, G5, G37).
+- **J3** `[C]` `⟨0⟩`, missing. **(Sym):** over a field of characteristic `0`, the certificates of a carrier line beyond the clique
+  layer are rank drops of the three-row system forced by the elements of `H_{pt}(Λ)`, plus a set carrying at most `E` parameters.
+  This is E4's classification, C28 step 2, A's (Ends) and the corrected (Drop), read at the horizon. Its second half — a set with
+  no `μ_{M/2}`-periodic part is no certificate — is E4's exclusion and lives in dimension `\lvert S\rvert`.
+- **J4** `[C]` `⟨r⟩`, missing. (GR_r; `B_1`), for every line over `𝔽_r`, general horizon pencils and non-carrier lines included;
+  `B_1` at most the slack. No `⟨any⟩` statement can replace it (the barrier).
+- **J5** `[P]` given J3 and J4. `B_0 = Σ_{g∈H_{pt}}(\text{layer of } g) + E` (G29), assembly C26.1, crossing G33.
+
+**The first lemma to attack: (Sub-2)** `[C]` `⟨0⟩`, parametric in `(n', m', η)`. *Over `ℚ(ζ_{2n})`, for the pencil
+`⟨\mathrm{ev}_η, e_0 + η^{m'}e_{m'}⟩`: every `T_2 ⊂ μ_{2n'}`, `\lvert T_2\rvert = 2m'`, with `B ≠ 0` and the three rows proportional is of
+the form of G28 item 2 — an antipodal part `Y` with `∏_{y∈Y}y = η^p` and `m'−p` mirror pairs.* Why this one: it does not depend
+on `M`; three proved tools meet on it (G28 item 1 with C26.2, A30.2, G41.1); it has ground truth at two conductors (G32:
+`26 = 16 + 10`, `6271 = 2030 + 4241`, with G28 item 3 `[T]`); and it fixes `B_0`, the constant of Step B. What would refute it:
+one such `T_2` at `(n', m') = (8, 3)` or `(16, 7)` of another form — an exhaustive check the orchestrator's engine can make.
+**A proof was not found.** It does not touch E4's exclusion, which stays with (Ends) and O's (b) where `M ≳ 2(m'+1)`.
+
+**Unresolved disagreement, stated.** Whether step 0 should ask for the ns1011 pencil at all. By G41 the structural census
+depends on `H_{pt}(Λ)` and on the multiplicativity of the functionals, not on the pencil; I would replace "extremal lines are
+carrier lines of the ns1011 form" by "extremal lines are carrier lines whose horizon pencil is spanned by evaluations at fixed
+points of its stabiliser", and run E4–E7 on that class.
+
+**The prize is not proved.**

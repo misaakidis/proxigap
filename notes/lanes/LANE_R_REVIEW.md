@@ -1703,3 +1703,464 @@ correct for `R_2 ≤ 10ν^2` (it uses (Inv′), `t_A ≤ 2`, and two dihedral `A
 **Open: (C-res′); the gating of §240, §233.3, §234, §238.3, §241.2(b) and the four drafts; term (C); (Mult-2)'s tangent case
 in `⟨0⟩`; (Loc) at `d ≥ 3`, (Deconv″), (Comb-q), the shifted window, (Rank-core), (D′₂-dom′), (K), (★′). The prize is not
 proved.**
+
+---
+
+## R18. Round 5 (2026-09-27) — image note §79–§87, reviewed after commit (they did not pass the gate)
+
+*Read: the round-5 brief; `lanes/README.md`; R0–R2; image note §79–§87 whole, and of the earlier sections §54, §58.1–58.4,
+§64.1, §69.4–69.5, §75, §78; core note §15–§16; O026 §124, §147; `LANE_G_GEOMETRY.md` G2, G3–G5, G9; orthocentre note
+§179.3, §183.6, §205–§206 (headers and the real form); `LANE_C_ARITHMETIC.md` C-table (:1240); `LANE_S_SCOUT.md` S5; the
+docstrings of `o026em` and `o026fa`. Nothing was run. Every re-derivation below is this lane's, by hand, **ungated**.
+Convention used throughout (it is the one that makes §84.2 true): `|S| = M(m'+2) − a − 1` at rung `a`, `m' = n/(2M) − 1`,
+`S` a **multiset** when a hole lies in `T` (core note :23). **The prize is not proved.***
+
+*`[X]` marks added by R19 (reasons in R19, finding 12): finding 1(b)'s "The residue is G5's 'Not reached' line"; finding 6's
+last clause "so the divisibility does not imply the extra row there"; finding 7's "I did not find" (Lane G's G28 item 4 has
+the mirror-invariant case); finding 16's check of §86.4, which missed the hypothesis `M² \mid 4n`.*
+
+### Findings
+
+**1. `BLOCKING` — §85.1 is banked three times, and §85.3(i) misstates what remains of step 0.** *"**85.1 The theorem** `[P]`
+… If for every `m'`-subset `B ⊆ Ω` the `M × 2` matrix … has rank `≤ 1` … then the line is a carrier line at level `M`, or
+`σ^u ∥ σ^w`."* This is **O026 §147(b)** (*"A twist forced on the pair parts of any `(m+2)`-label sub-polygon is forced
+everywhere"*; the vanishing is §147(a), which the proof cites) followed by **O026 §124(a)** (the rank-one lemma, which the
+proof re-derives without citing: *"take `λ_r ≠ 0`; if `μ_r = ρλ_r` …"*), and it is **Lane G's G3 with the label set `Ω` of size
+`n' = m'+2`**: G2 is stated for *"any set of `n'` labels (no group structure is used)"*, and at `n' = m+2` G3's threshold
+`\binom{n'}{m} − \binom{n'−2}{m} = \binom{m+2}{2} − 1` reads "all of them". So §85.1 is not a weak form of G3 in the sense
+of a weaker hypothesis; it is G3's boundary case, and G3's own corpus line already says so (*"Those are 'all certificates
+of a class present `⟹` rank one'. What is new is the count"*). Two consequences. (a) *"Let `\mathrm{char}\,F > 2`"* is
+superfluous: G2.1 proves the vanishing in every characteristic (the *basis* statement of §85.2 needs `2` invertible, the
+theorem does not). (b) *"(i) Lines with many certificates and no complete `(m'+2, m')` sub-family — the round note's (IB′)"*
+is too large a residue: G3 closes every line with more than `\binom{n'}{m'} − \binom{n'−2}{m'}` rank-one sets whether or not
+a complete sub-family exists (G3's extremal quadric `\mathrm{ev}_{y_1}\mathrm{ev}_{y_2}` contains none), G4 does it at one
+hole, G5 at two. The residue is G5's *"Not reached"* line, not (IB′) at large. The proof itself is correct (both cases of the
+minor argument checked; `λ ≡ 0` is the case `σ^u = 0`). **Tag: `[P]` `⟨any⟩`, attribution O026 §147(b) + §124(a) `=` G3 at
+`n' = m'+2`.**
+
+**2. `BLOCKING` — §86, (H): the title states the conjecture as a fact, and the `[T]` evidence could not have failed.**
+Title: *"on twist-stable lines at `M ≥ 4` every bad `γ` lies in the horizon field, so the certificate splits into `M/2`
+graded certificates"*; text: *"E4 implies (H) for the strata of period `M`; the sub-period certificates of the `j = 6` line
+are among those tested, and beyond that nothing is claimed for sub-periods."* Three points.
+(a) **On every stratum of core §15 E4 that occurs at `M = 4`, (H) is `[P]`.** Reviewer's lemma `⟨0⟩`: *if the phase span
+`V_S` of a certificate is spanned by polynomials with coefficients in `F_h` and `V_S ⊄ W'`, then `γ ∈ F_h`* — take
+`Q ∈ V_S ∩ F_h[y]`, `Q ∉ W'`; `Q ∈ H'_γ` gives `γ = −Q(x)/(Q_0 + ζ^jQ_{m'})` with `x, ζ^j ∈ F_h`. Free: `V_S = ⟨G⟩`. Pinned:
+`V_S = ⟨G, yG⟩`. Sub-period `P = G(z^{M/2})K`, `\deg K < M/2`: the phases are `K_rG^e`, `K_rG^o` and `K` is monic, so
+`G^e, G^o ∈ V_S`; `G` has roots in `μ_{2n/M} ⊂ F_h`. Sub-period with `M/2 ≤ \deg K < M`: `V_S = ⟨G^e, G^o, yG^o⟩` by the
+rank `3` that E4 reports `[T]`. So *"for the sub-period strata the closed form is not written"* is one line away from a
+proof, and the closed form is `γ = −G^e(x)/ℓ'(G^e)`.
+(b) **`M = 8` at `n = 32` is the singularity `m' = 1`** (core §15, *the remark*): all `79` certificates are free-stratum
+(§80.2), so the `53` tested there are `[P]` by §86.5's own first sentence. The only conductor with content is `(n, M) =
+(32, 4)`, where the classification is `[T]` (E4: *"ranks measured: free `1`, pinned `2`, sub-period `2` or `3`, nothing
+else"*, quoted for `j = 3, 6`; for `j = 2, 4` I did not find it and did not re-check). **Given that classification, (a)
+proves every one of the tested equalities.** (H) has no evidence independent of E4, and the brief's "(H), weaker than E4"
+is not established in either direction beyond this: E4 + (a) `⟹` (H) at period `M` and `M/2`.
+(c) The harness tests *"the same gamma modulo q"* (`o026fa` docstring): a congruence at one prime, while (H) is a statement
+in `ℤ[ζ]`. On the strata of (a) this is harmless; as evidence for anything outside them it would need a second prime or a
+size bound.
+**First test that is not implied:** a stratum of period `M' < M/2`, where the base has coefficients in `ℚ(ζ_{n/M'})
+⊋ F_h` — first at `(n, M) = (64, 8)`, `M' = 2`. **Correction:** title to "(H) `[C]`"; §86.5 to state (a) as `[P]`, to say
+that the `[T]` is implied, and to name the first non-implied test. Field tag of (H): `⟨0⟩` only — the brief's second
+finding (twist images of the small-field extras are certificates on `22` of `322`, …, `0` of `11`) is the `⟨r⟩` failure.
+
+**3. `BLOCKING` — §83.4, "accidents stop" is not what the table shows.** *"The count falls roughly like `1/r` (the product
+drifts from `3.95` to `2.10`, not constant), and the norms are bounded, so accidents stop: at `268435649` the census is
+already the characteristic-zero one"*. (a) With `r ×` accidents `≈ 2.1·10^8`, the expected number at `r = 268435649` is
+`≈ 0.8`: observing `0` has probability `≈ e^{−0.8} ≈ 0.45` under the very law the sentence states. The zero is not
+evidence of a stop. (b) "The norms are bounded" gives a threshold nowhere near `2^{28}`: from `|A(x)|, |B(x)| ≤ 2^{15}`,
+`|L_0|, |L_1| ≤ 16` one gets `|σα| ≤ 2^{20}` in each of the `16` pictures, `|N(α)| ≤ 2^{320}`, and the accidents found have
+`N(α) ≥ q^2·2^{12}`. The juxtaposition reads as if the bound explained the zero; it does not. (c) *"'Structural' means a
+certificate at both `q` and `q''`"* and *"`300` sampled ones are exactly zero in `ℤ[ζ_{32}]`"*: "structural `=` identity in
+`ℤ[ζ]`" is `[M]` on `300` of `543321`, so "the characteristic-zero census" is `[M]`, not `[T]`. **Correction:** tag the
+stop `[D]`, the identification `[M]`, and see finding 17 for a way to make it `[P]`. This bears on (O3) and should not be
+quoted as a census fact.
+
+**4. `FIX` — §86.3, a `[P]` sentence that is true only with the conjugate parameters.** *"at `M = 4`, `S` is a certificate
+iff `S` and `τS` both satisfy the half-fibre condition at `y_0 = u_0²`"*. With `σ = σ_{1+n/2}`, `σ(y_0) = −y_0`, the
+condition at `−y_0` for `(S, γ, ζ^j)` is `σ` of the condition at `y_0` for `(τS, σγ, σζ^j)` (`τ² = 1`, `σ² = 1` on `K_0`).
+So: *`S` is a certificate for `(γ, ζ^j)` iff `S` satisfies the half-fibre condition with `(γ, ζ^j)` and `τS` with `(σγ,
+σζ^j)`.* Read literally (same `γ`, same `ζ^j`) the sentence is false on a line that is not twist-stable and is (H) on one
+that is. The general identity two lines above it is correct (checked: `σ_kP_S = P_{τ_kS}`, `σ_kx = x`, `σ_kL_S^{(j)} =
+L_{τ_kS}^{(kj)}`).
+
+**5. `FIX` — §82.2, §82.3 (and §82.1, §79.5): a sign that depends on the parity of `|S|`.** *"**`∏_tP_S(u_t) = ∏_{s∈S}(x −
+s^M)`**"*. `∏_t(u_t − s) = (−1)^M(s^M − x) = s^M − x`, so `∏_tP_S(u_t) = ∏_s(s^M − x) = (−1)^{|S|}∏_s(x − s^M)`. The
+displayed form holds for `|S|` even, i.e. at odd rungs (`|S| ≡ a + 1 \bmod 2`); every census quoted is rung `M+1`, so
+nothing computed is wrong, but §84.3 applies §82.3 *"at every rung"* and §83 works at `|S| = 15`. Likewise *"it is
+self-inversive, `P_k = ω\overline{P_{|S|−k}}`"* (§82.1, §79.5) is `P_k = (−1)^{|S|}ω\,\overline{P_{|S|−k}}`; §84 has it
+right (`c = (−1)^{|S|}ω`). In §82.3 *"the resultant never zero"* is `[T]`, and `ℓ` (leading coefficient of `L_S`) collides
+with §80.3's `ℓ` (signed length of `p_1`). The modulus form `|L_0² − xL_1²| = \big||L_0|² − |L_1|²\big|` needs `xL_1²/L_0²`
+real and positive, i.e. `λ` real: it holds **on a certificate** (it uses the extra row), not for every set; say so.
+
+**6. `FIX` — §80.1 and §84.3: an equivalence checked in one direction, and a count proved below rung `M` but used above it.**
+*"The certificate at level `M` is one divisibility, `(z^M − x) \mid P_S(z) + γ\,L_S(z)`"* — the harness checks certificate
+`⟹` divisibility; the divisibility is `M` rows, the certificate at rung `M+1` is `M+1`. And *"**rung `a` is `a − 1` real
+equations** (… two at rung `3`, §80.3)"* rests on §84.2, which is stated *"At rung `a ≤ M`"*. Both are repaired by one
+lemma, which I could prove and which §78.1 records only as an observation (*"the extra row is implied at `M = 4` on that
+sample"*):
+> **(Mirror closure at rung `M+1`)** `[P]` `⟨0⟩`, reviewer's, ungated. *`|S| = M(m'+1) − 2`. For `q ≤ M−2`:
+> `R_{M−2−q} = c\,x^{m'}\overline{R_q}`, `L_{M−2−q} = c\,ζ^j\overline{L_q}`. For the top phase: `R_{M−1} =
+> c\,x^{m'−1}\overline{R_{M−1}}`, and the extra row `(R^{ex}, L^{ex}) = (xR_{M−1},\ ζ^jP_{M−1+M(m'−1)})` is the mirror of the
+> top row, `R^{ex} = c\,x^{m'}\overline{R_{M−1}}`, `L^{ex} = c\,ζ^j\overline{L_{M−1}}`. Hence: if the `M` phase rows hold
+> and `L_q ≠ 0` for some `q ≤ M−2`, the phase law holds and the extra row follows from the top row.*
+*Proof.* Index `k = q + Mi ↦ |S| − k = (M−2−q) + M(m'−i)` for `q ≤ M−2`, and `(M−1) + Mi ↦ (M−1) + M(m'−1−i)`; then
+`P_k = c\overline{P_{|S|−k}}` and `\bar x = x^{−1}`. A pair of rows `(q, M−2−q)` — or the self-paired row when `M = 2` —
+gives `\overline{L_q}(γζ^j − \barγx^{m'}) = 0`. ∎ This is §75.1–§75.2's bookkeeping (*"the anti-diagonal `q ↦ M−2−q` on
+`q ≤ M−2` …, and the top row goes to itself"*, *"The top row of `σS` is the extra row of `S`"*) with complex conjugation in
+place of the reflection lift. **Exception to write down:** the hidden stratum `L_q = R_q = 0` for all `q ≤ M−2` (at `M = 2`
+the dihedral one, `ω = −ζ^j`), where the extra row is an independent condition. **Field:** the converse direction is `⟨0⟩`
+only; over `F_q` row `q` and row `M−2−q` are unrelated, so the divisibility does not imply the extra row there.
+
+**7. `FIX` — §84.2–§84.3, attribution.** The two displays *"`R_{q'} = c\,x^{m'}\,\overline{R_q}`, `L_{q'} =
+c\,ζ^j\,\overline{L_q}`"* re-derive exactly (at `a ≤ M`, with `|S| = M(m'+2) − a − 1`, `i ↦ m' − i`). Banked ingredients,
+none cited: self-inversiveness is NS1003 §30(d), §35(c), §53 (scout S5) and orthocentre §219.2; the index permutation and
+**the factor `x^{m'}/ζ^j`** are image note §75.1–§75.2 (*"the slope multiplied by `x^{m'}/ζ^j`"*); *"real when `ζ^j =
+x^{m'}`"* is §60's twist condition; *"both responses lie in real forms"* is orthocentre §205.4 / §206.2 (*"The real form in
+every rank `[P]` `⟨0⟩`"*) specialised to a carrier line. **The phase law itself, `γ/\barγ = x^{m'}ζ^{−j}` for every
+certificate including the dense stratum, I did not find** (swept: core note, image note §1–§78, the six lane files, for
+"real form", "`γ` real", "`\arg γ`"; §58.1 has moduli only). It is the survivor of §84. Hypothesis to add: some read
+`L_q ≠ 0`. Tag `⟨0⟩`.
+
+**8. `FIX` — §87: the three parities are two, and the "open" class is explained on sets.** *"**`T > 1` does not occur with
+`N_−` even**, not explained"* and the title's *"three parities"*. The hole `0` lies in `S` and is counted in neither `N_+`
+nor `N_−`, so **`N_+ + N_− = |S| − 1 = 13` whenever `S` is a set: `N_+` and `N_−` have opposite parity.** Then `N_−` even
+`⟹ N_+` odd `⟹ T < 0 < 1`. The sign law on sets reads `\operatorname{sign}γ = −\operatorname{sign}\cos(Δ/2)` for `N_−`
+even and `−\operatorname{sign}(T−1)\operatorname{sign}\cos(Δ/2)`, `T > 0`, for `N_−` odd. What is left unexplained is only
+the multiset certificates (hole inside `T`, index `0` double, `N_+ + N_− = 12`; `55310 − 50687 = 4623` of them if §54.1's
+count is of the same census), on which `T > 0` and `T > 1` is not excluded by parity — there the double factor
+`\tan²(ψ/2)` is small. **Set versus multiset is not mentioned anywhere in §79–§87.** Second, the displays are stated at
+one line: for `D` even the general form is `γ = −2^{D−2}e^{i(Dψ − θ_j)/2}\,(i^{D}ΠS + ΠC)/\cos(Δ/2)`, which is the displayed
+one because `D ≡ 2 \bmod 4` and `ζ^j = u^D = x^{m'}` on this line; state both hypotheses (parametric discipline). The derivation
+itself checks: `P(u) = −EΠS`, `P(−u) = EΠC`, both forms of `γ`, and their equality `⟺ λ = (1−T)/(1+T)`.
+
+**9. `FIX` — §86.2, a parametric claim resting on one conductor.** *"**the lines with structure beyond the free stratum
+are the twist-stable ones.**"* §69.4's rules are modulo `M` (`j ≡ 0`, `j ≡ M/2`) and their union is `j ≡ 0 \bmod M/2`, so
+the residues match; but "structure beyond the free stratum" includes sub-period strata of period `M' < M/2`, whose own
+selection rules are modulo `M'` and need not lie in `j ≡ 0 \bmod M/2`. The sentence is `[T]` at `(32, 4)` and empty at
+`(32, 8)`. Tag it `[T]` with the conductor, or restrict it to periods `M` and `M/2`.
+
+**10. `FIX` — §86, attribution (the brief's question on Galois twists).** Not found as a whole; banked in pieces:
+(i) image note **§54.1, §54.3** (*"Galois stabilisers: on six-pair sets only `s ↦ 17s`"*; *"`s ↦ s^g` moves the evaluation
+point, so it is a symmetry of the family of lines, not of one line"*) — §86.1 refines this: `g ∈ G_M` does **not** move the
+evaluation point, and §54.3 should be pointed at it; (ii) **§64.1** (*"the Galois map `1 + n/2` adds `π` to the odd vertices
+only"*) is the twist `τ` at `M = 4`; (iii) orthocentre **§183.6** (*"the half-turn `ς_{1+2^{j−1}}` — the Galois element of the
+fold"*), **§179.3** (*"Every odd twist"*), §196 (`ς_3` between lines); (iv) **Lane G, G9** (*"its root set in `C_y` is stable
+under `\mathrm{Gal}(ℚ(μ_n)/K') = \{g ≡ 1 \bmod n'\}`"*, with `γ ∈ K'`) and orthocentre §203.2 — the same subgroup one
+octave over (`n/M` against `2n/M`; G19: *"Conductor `= 2n'`, never `n`"*), and the same conclusion as §86.5's
+"Consequence"; (v) **Lane C** (:1246, *"the Galois twist … over `𝔽_r`: no: `D(𝔓) = 1`"*; *"the fold survives and the twist
+does not"*) is the field tag of §86.2 and the brief's second finding in advance; (vi) the deck half is core §15 E3
+(cited). I found no banked statement under the words "odd Galois twists" other than §179.3. **New in §86:** the
+identification `G_M = \mathrm{Gal}(K/F_h) =` deck group on the deep-hole fibre, the grading of §86.4, and (H).
+
+**11. `FIX` — §86.6, tags and one attribution.** *"the norm of `∏_tL_S(u_t)` is a power of `2` on every sampled certificate
+of a rotation stratum … so **`γ` is a `\{2\}`-unit there**"*: sampled is `[M]`, and the statement is `[P]` — on the free
+stratum `γ = −G(x)/(G_0 + ζ^jG_{m'})` is a chord product over a sum of two `2`-power roots of unity, which is `0` or an
+associate of a power of `π`; pinned likewise. That is core §15 **E6** (*"(chord product) `×` (root of unity `−` root of
+unity)"*) and §58.1. *"The norm of `∏_tP_S(u_t)` is `2^{|S|M/2}`"* is the norm from `ℚ(ζ_n)`; from `K = ℚ(ζ_{2n})` it is
+`2^{|S|M}`. Name the field. The first display (`u − s = u(1 − ζ_{2n}^{2a−d})`, `2a − d` odd, an associate of `π`;
+`π^{|S|}/γ = −(\text{unit})^{−1}L_S(u)` integral) checks.
+
+**12. `FIX` — §86.5 "Consequence" and §86.1: what the grading adds.** *"`M/2` times as many equations, each a vanishing
+sum in one graded piece"*. For the **minors** (`γ` eliminated) the splitting by grade needs no (H): every minor is a
+signed sum of roots of unity, the grading is a direct sum, and an element vanishes iff each graded piece does — a
+**coarsening of 281-A**, which splits all the way down to diameters and which §69.5 already applies (*"each minor
+vanishes iff its signed multiset of products cancels diameter by diameter"*). What (H) would add is the splitting of the
+**linear rows** `R_q + γL_q = 0`, with coefficients in `F_h` rather than in `\{±1\}`; say which. In §86.1, *"the fibre sums
+(the generators of all relations among `2`-power roots of unity)"* is true of the `μ_2`-fibre sums only: `s + (−s) = 0`
+is not an integer combination of `μ_4`-coset sums.
+
+**13. `FIX` — §79.1 and §81.3 cannot be reconciled from the text.** *"ends word `= c̃(y)\,(1 + ζ^jχ(y)\,y^M)`"* has, read
+literally, support `[0, M) ∪ [n/2+M, n/2+2M)`; §81.3 says *"supported exactly on the blocks `[n/2, n/2 + M)` and `[n − M,
+n)`"*. They agree only with the two definitions that are in the `o026em` docstring and not in the note: the word is the
+generating function `Σ_ls_ly^{−l}` of the syndromes, and `c̃(y) = Σ_{t<M}c_{M−1−t}y^{−t}`. Copy them in. `x^{D'} = ζ^{n/4}`
+is the case `d ≡ 1 \bmod 4`; parametrically `x^{m'+1} = ζ^{dn/4}`. The check is *"exact mod q"*: a `⟨r⟩` check of an
+`⟨any⟩` identity.
+
+**14. `FIX` — tags, field tags, parametric discipline (the sections carry no field tag).**
+
+| § | statement | tag | field |
+|---|---|---|---|
+| 79.1, 79.2, 79.6 | the two words; mirror/half-turn pair; `c(−s)`, `c(x/s)`, `c(−x/s)` | `[P]`+`[T]` | `⟨any⟩`, `\mathrm{char} ∤ n` |
+| 79.3 | `c` commutes with `a`; polygon on the imaginary circle; `λ` real | `[P]` | `⟨0⟩` |
+| 79.3, 79.4 | `∏c(s) = c(z_0)`; `z_0 = ∞ ⟺ p_1 = 0`; `z_0 = 0 ⟺ ω = −ζ^j` | `[P]` | `⟨any⟩` (formal conjugation) |
+| 80.1 | `L_S` in moments; certificate `⟹` divisibility | `[P]` | `⟨any⟩`; converse `⟨0⟩` (finding 6) |
+| 80.2, 80.4 | periodic sets; `e_S(z)e_S(−z) = e_{S²}(−z²)` | `[P]` | `⟨any⟩` |
+| 80.3, 82.1 (trig.), 82.3 (modulus), 82.4, 87 | angles, signs, lengths | `[P]`+`[T]` | `⟨0⟩` |
+| 81.1–81.4 | bands, `χC`, dual `= yC`, total wave | `[P]` | `⟨any⟩`; "Hermitian complement" `⟨0⟩` |
+| 81.5 | the two gaps; the `46` | `[T]` | `⟨r⟩` at `q` |
+| 82.2, 82.3 (formula), 82.5 | Cotes; `γ^M`; Prony | `[P]` | `⟨any⟩` |
+| 83.1, 83.2 | the two points on the circle; `|α|` as a chord | `[P]` | `⟨0⟩`; "accident" is `⟨r⟩` |
+| 83.3, 83.4 | the censuses | `[T]`, parts `[M]`/`[D]` (finding 3) | `⟨r⟩`, seven primes |
+| 84.1 | the filter, the pure tone | `[P]` | `⟨any⟩` (§72.1 read backwards, cited) |
+| 84.2, 84.3 | mirror; phase law | `[P]` | `⟨0⟩` |
+| 85.1 | finding 1 | `[P]` | `⟨any⟩` |
+| 86.1, 86.3, 86.4, 86.6 | group, conjugate equations, grading, `π`-adic | `[P]` | `⟨0⟩` |
+| 86.2 | deck / twist | `[P]` | deck `⟨any⟩`; twist `⟨0⟩`, reduces to `⟨r⟩` on structural certificates only |
+| 86.5 | (H) | `[C]` | `⟨0⟩` |
+
+`[P]` with no proof in the text: §79.1, §81.4 (both are identities of §66/§67.1; say so or write the two lines).
+Instance numbers inside statements (`32` points, `q − 1 = 9·2^{17}`, `D = 14`, the `19` points) belong in the `[T]` lines.
+§80.4's norm identity is NS1003 **§120**, core §16 (Clifford paragraph), image note §59 — uncited. §82.5 is the key
+equation of orthocentre §246 / I14.
+
+**15. `FIX` — §83.3: a `[P]` fact listed as a census property.** *"On all `191`: … **`α = ζ^e\barα`**"*. By the mirror at
+`a = M = 2` (`R_1 = c\,x^{m'}\overline{R_0}`, `L_1 = c\,ζ^j\overline{L_0}`): **`α = −c²x^{m'}ζ^j\,\barα` for every set `S`**,
+certificate or not. Hence `α ∈ 𝔓 ⟹ α ∈ \bar𝔓` and `q² \mid N(α)` is `[P]`; only *"exactly two of the sixteen primes"* and
+`q² ∥ N(α)` are `[T]`. §84.3 says this in its last sentence; §83.3 should carry the tag.
+
+**16. `NOTE` — what re-derived without change.** §79.3 (`c∘a = a∘c`; `∏c = P(u)/P(−u) = −T`; `c(z_0) = (λ−1)/(λ+1)`);
+§79.6; §80.1 (`L_S` from `L_q = P_q + ζ^jP_{q+Mm'}`, both blocks); §80.2 (`|K| = M−2` is forced at rung `M+1`); §80.3 (i)
+from the extra row `xP_1 = ζ^jP_{2m'−1}`, (ii) from the two forms of `γ`; §81.2 (dual `= [1, n/2]`); §82.3 (`∏_tL_S(u_t) =
+ℓ^M∏_i(z_i^M − x)`); §82.4 (the three-way equivalence; `|λ| ≠ 1` on every certificate because `T ∉ \{0, ∞\}`); §83.1–83.2;
+§84.1; §86.1 (`G_M` cyclic needs `2n/M ≥ 4`, true since `m' ≥ 1`; the two actions; order `M/2` on the polygon); §86.4
+(`X^{M/2} − ζ^{M/2}` irreducible over `F_h`; `σ_k` acts on grade `r` by `ω^{2ir}`); §87.1–87.4. Two wordings: §79.3's
+*"quarter-turn"* is exact for `c_1(w) = (w−1)/(w+1)` in the coordinate `w = z/u` (`c_1² = −1/w`); `c` itself is `c_1` after
+the rotation `z ↦ z/u` and has order `4` only for special `u`. §79.4's pole `z_0 = 0` holds `6520` dihedral **and `1461`
+pinned** sets (§78.2), so "dihedral" in the title is short by those.
+
+**17. `NOTE` — a cheap `[P]` for "structural `=` identity in `ℤ[ζ]`" (finding 3).** By finding 15 each prime `r` at which
+`T` is a certificate contributes `r²` to `N(α)`. The seven primes give `∏r² ≈ 2^{280}`. The crude bound is `2^{320}`; the
+trace form gives `|N(α)| ≤ (Σc_i²)^{8} ≤ (\text{mass})^{16}`, which is below `2^{280}` as soon as the coefficient mass is
+below `2^{17.5}` (§83.3 reports median `9500`). So for every set of the common `543321` whose `α` has mass `< 2^{17.5}`,
+"certificate at all seven primes" **proves** `α = 0`. The masses are exact integers the harness already computes on the
+accidents; computing them on the structural set would turn `[M]` into `[P]`+`[T]`. Not run by this lane.
+
+**18. `NOTE` — §84 and §86 are one statement.** Complex conjugation is `σ_{−1}`, and §84.2 is the transport of §86.2 at
+`k = −1` (`\mathrm{Cert}(x, j) → \mathrm{Cert}(\bar x, −j)`, `S ↦ S^{−1}`, `γ ↦ \barγ`) followed by the reversal
+`P_{S^{−1}}(z) = \bar c\,z^{|S|}P_S(1/z)`, which holds **for every set**. The twist has no such identity: `P_{τS}` is related
+to `P_S` only when `S` has a periodic part. That asymmetry is why the phase law is a theorem and (H) a conjecture.
+
+**19. `NOTE` — process.** Nine sections were committed without the scout's verdict or a header contract; three findings
+above are attributions one lane or one section over (G3, §75, G9), the pattern R2 item 2 records. The `[T]` numbers were
+not re-run here (lane rule); findings 3, 8, 13 are readings of the text against the docstrings.
+
+### Verdicts (the sections are committed; "erratum" means an amending section, nothing deleted)
+
+`VERDICT (§79): commit with the FIXes` (13, 14, 16) — a chart, no new statement.
+`VERDICT (§80): commit with the FIXes` (6, 14).
+`VERDICT (§81): commit with the FIXes` (13, 14).
+`VERDICT (§82): commit with the FIXes` (5, 14).
+`VERDICT (§83): do not commit` — erratum for finding 3; FIX 15.
+`VERDICT (§84): commit with the FIXes` (6, 7) — the phase law stands and is the one new `[P]` of the day.
+`VERDICT (§85): do not commit` — erratum for finding 1 (attribution, characteristic, residue).
+`VERDICT (§86): do not commit` — erratum for finding 2; FIXes 4, 9, 10, 11, 12.
+`VERDICT (§87): commit with the FIXes` (8).
+
+### The brief's three questions
+
+**Q1 (attribution).** §85.1 `→` O026 §147(b) + §124(a) `=` G3 at `n' = m'+2`. §84.2 `→` image §75.1–75.2, orthocentre
+§205.4/§206.2, NS1003 §30(d)/§35(c)/§53; the phase law §84.3 not found. §86.1–86.2 `→` image §54.1/§54.3/§64.1,
+orthocentre §179.3/§183.6/§196, G9, Lane C :1246, core E3; §86.6 (units) `→` core E6, §58.1. §80.4 `→` NS1003 §120. §82.5
+`→` orthocentre §246. §79, §81, §87: charts of §78, §67, §58.3, no banked twin found and no new theorem. Brief finding 1
+(the barrier) `→` Lane C's standing claim that (Rank₂) has no characteristic-free proof, now `[T]` for E4. Brief finding 2
+`→` Lane C :1246 and core E3 (deck `⟨any⟩`).
+
+**Q2, Q3** are answered inside the next item.
+
+### What the review suggests
+
+*An opinion, from the re-derivations; every step tagged; nothing here is gated.*
+
+**The one mechanism.** *Transport of the remainder form by the symmetries of the polygon that fix the line.* The
+certificate is one equation `E(S; x, ζ^j, γ)` over `ℤ[ζ_{2n}]`; the group acting is the holomorph of the polygon (rotations,
+the reflection, `s ↦ s^k`). Its three line-fixing pieces are the day's three theorems: the deck group (`⟨any⟩`, E3), the
+mirror `σ_{−1}∘`reversal (`⟨0⟩`, the phase law; it halves the real equations), the twist `G_M` (`⟨0⟩`, (H)). The barrier
+says the proof of E4 must use a `⟨0⟩` input; of the three, only the mirror and the twist are `⟨0⟩`, and only the mirror
+is proved.
+
+**Load-bearing:** §80.1 with finding 6 (certificate `⟺` divisibility), §82.2–82.3 (Cotes, `γ^M`), §84.2–84.3 (mirror,
+phase law), §86.2 and §86.4 (transport, grading), §86.6 (`v_π P_S(u) = |S|` exactly), §83.2 with finding 15 (accident
+`⟺ 𝔓\bar𝔓 \mid α`). **Decoration:** §79, §81 except 81.4, §82.4–82.5, §85.4, §87; §85.1 is G3.
+
+**Weakest link.** E4, and under it the evidence base: the only conductor with content is `(n, M) = (32, 4)`, `m' = 3`;
+`(32, 8)` is the singularity. Every `[T]` of the chain E4–E7 and of (H) is one conductor. Second: step 0 over `𝔽_r`,
+where the attacker's line has no lift and neither `⟨0⟩` symmetry acts.
+
+**A chain (R-chain), five steps.**
+- **S1** `[P]` `⟨any⟩` — a complete `(m'+2, m')` family, or more than `\binom{n'}{m'} − \binom{n'−2}{m'}` rank-one sets,
+  forces a carrier line (O026 §147, G3–G5). *Proved.* Its residue (few certificates per hole) is *missing*.
+- **S2** `[P]` `⟨any⟩` / `⟨0⟩` — on a carrier line the rung-`(M+1)` certificate is the divisibility `(z^M − x) \mid P_S +
+  γL_S`, the extra row being the mirror of the top row. *Proved here, ungated.*
+- **S3** `[P]` `⟨0⟩` — phase law: `γ = ρ\,e^{iφ}`, `e^{2iφ} = x^{m'}ζ^{−j}`, `ρ` real; the rows are **real-linear** in the
+  locator with one real unknown. *Proved.*
+- **S4** `[C]` `⟨0⟩` — **(H) in real form, twist-stable lines only:** `γ ∈ F_h`, i.e. `ρ` lies in the real subfield of
+  `ℚ(ζ_{4n/M})`. Then each row splits by grade into `F_h`-linear rows, and the unknown lives in a field of degree
+  `≤ 2n/M` instead of `n/2`. *Conjectured;* `[P]` on the strata of finding 2(a). On the other lines I have no
+  statement to offer: the twist moves `ζ^j` and compares two lines.
+- **S5** *missing* `⟨0⟩` — E4 for graded real rows: a polygon set whose graded rows are `F_h^+`-proportional has a
+  periodic part. This is where 281-A has to act, on a linear row with coefficients in `𝒪_{F_h}` instead of `\{±1\}`.
+- then core E5–E7, and (O3) as a separate `⟨r⟩` statement (finding 17 is its toy form).
+
+**Q2 — the first lemma I would prove.** *(H-fold)* `[C]` `⟨0⟩`, parametric in `(n, M, M', m', j)`: *for a certificate
+`S = π_{M'}^{−1}(B) ⊔ K` on a twist-stable line at level `M`, `γ ∈ F_h(ζ_{n/M'})`, and `γ ∈ F_h` iff the base `B` satisfies
+(H) at level `M/M'` on the folded line.* I believe it because finding 2(a) is its case `M' ∈ \{M, M/2\}` and the argument
+uses only that the phase span is generated by the periodic part (core §15, *E4, general form*). It would make (H) an
+induction along the fold with a proved base, which is what E4 lacks. **Refuted by** one period-`2` certificate at
+`(64, 8)` on a line with `j ≡ 0 \bmod 4` whose `γ ∉ ℚ(ζ_{16})`.
+
+**Q3 — needs.** From the orchestrator: the strata classification at `(32, 4)`, `j = 2, 4`, quoted with its harness; one
+census at `(64, 8)` or `(64, 4)`, the first conductor that can refute E4 or (H); the coefficient masses of finding 17.
+From Lane A: whether (Match) A14 acts on rows with coefficients in `𝒪_{F_h}` (S5). From Lane C: the `⟨r⟩` statement that
+S1's residue reduces to. From Lane G: confirmation that G3 is meant for an arbitrary label set (finding 1).
+
+**The prize is not proved.**
+
+---
+
+## R19. Gate on the draft of image note §88 (erratum to §79–§87) and §89 (the barrier, the twist test); Lane A's A30.1
+
+*2026-09-27, one pass, the draft sent whole (`notes/lanes/drafts/DRAFT_sec88_89.md`). Read besides: `LANE_G_GEOMETRY.md` G28
+items 2–4 and 9, G34–G35 (Lane G reported after the draft was written); `LANE_A_ALGEBRA.md` A28 (table), A29, A30, A31;
+`LANE_C_ARITHMETIC.md` C25.3, C26.2; the docstrings and the assertion lines of `o026fe` and `o026fc`; the head of
+`DISCUSSION_ROUND6_20260927.md`. Nothing was run. One web search for the text of Washington's Chapter 8 returned no text.
+**The prize is not proved.***
+
+### Findings on the draft
+
+**1. `BLOCKING` — §88.7 contradicts §87.5's table, and the `16` are most likely a rounding artefact.** *"`T > 1` with `N_−`
+even occurs on `16` of them (`o026fe` (e)); §87.5's table concerned the generic class only."* (a) `T > 1` forces the generic
+class: on the free stratum `T = −1` and on the pole stratum `ω = −ζ^j` `T = 1` (§80.3). (b) §87.5's table is over **all**
+`42324 = 55310 − 5005 − 7981` generic certificates, sets and multisets together (`o026fc` builds `S = sorted(T) + [0]` for
+every `T` and asserts the six classes, line 59); its class (`N_−` even, `T > 1`) is empty. So `16` generic multisets with
+`T > 1`, `N_−` even cannot exist if `o026fc` is right. (c) `o026fe` (e) tests `math.prod(tan) > 1` on a float, with no
+tolerance and **without excluding the pole stratum, where `T = 1` exactly**; a multiset there with `N_−` even has `T = 1`
+and the product lands above `1` by rounding about half the time. **Correction:** rerun (e) on the generic class only (or
+with `T > 1 + 10^{−9}`). If the count is `0`, as `o026fc` asserts: `[X]` on "not explained" applies to the `50687` sets
+only (the parity argument), and *"`T > 1` does not occur with `N_−` even"* **stays `[T]` and unexplained on the generic
+multisets** — parity does not exclude it there and size does not either (twelve points near `−u` give a tangent product
+above `10^{7}` against `\tan²(ψ/2) ≈ 2.4·10^{−3}`). The reconciling sentence must go in either case. Also §87.2's half-angle
+form is Lane G's G28 item 4 (*"the same formula with 'sine of the sum' replaced by 'sum of the sines'"*) and §58.1; add it.
+
+**2. `BLOCKING` — §89.1, the boxed statement names the wrong field.** *"No argument valid over every field containing
+`μ_{2n}` … proves E4."* `97 − 1 = 2^5·3`: `𝔽_{97} ⊇ μ_{32} = μ_n` and **`𝔽_{97} ⊉ μ_{64} = μ_{2n}`**; the same at `353`
+(`352 = 2^5·11`); `193, 257, 449, 577` do contain `μ_{64}`. The set with no antipodal pair is quoted at `r = 97`. Three
+repairs, any one suffices: write `μ_n` (the line needs only `x, ζ^j ∈ μ_n`; the deep holes are not used by the census);
+or pass to `𝔽_{97^2} ⊇ μ_{64}`, over which the same `T` and the same `γ ∈ 𝔽_{97}` are a certificate (agreement with a
+codeword is preserved by extension of scalars) — `[P]`, one line; or exhibit an extra with no periodic part at one of
+the four primes with `μ_{64}`. As written the box is not supported by its example. The first sentence *"E4 is false over
+`𝔽_{97}`"* stands.
+
+**3. `BLOCKING` — §89.4 and the title: the two halves do not make E4.** *"E4 in two halves"*; *"if `S` and `τS ≠ S` are
+both certificates with the same `γ`, then `S` has a periodic part. Evidence: no counterexample among the `1208` extras"*.
+(a) **A third case is missing.** A certificate with `τS = S` is covered by neither half, and these are not only the
+periodic sets: at `M = 4` every set whose odd-indexed points come in antipodal pairs is twist-fixed, in particular
+every `S ⊂ μ_{n/2}` (all indices even). For such `S` on a twist-stable line everything lies in `F_h`, (H) is automatic
+and the second half is empty, while E4 (the *shape* `G(z^{M/2})K`, `\deg K < M`) is a full statement. (b) **"Has a
+periodic part" is two different things**: containing one coset (true of any set with one antipodal pair) and having
+the shape of core §15 E4. The half must be stated with the shape. (c) **The evidence is vacuous**: by §89.3's own
+sentence *"No extra has a twist image that is a different set and a certificate with the same `γ`"* the premise never
+occurs among the extras, so they cannot contain a counterexample. The only instances of the premise are the
+certificates of the census at `q_0`, where the conclusion is the classification `[T]`. **Correction:** three cases
+(twist-moved, twist-fixed, and the arithmetic statement (H)); the conclusion stated as a shape; the evidence sentence
+replaced by "the premise does not occur among the `1208` extras"; the title's "E4 as an arithmetic half and a
+field-free half" weakened accordingly. Orchestrator's amendment (a) in the discussion file (the twist acts on the
+minors without (H)) is correct and should replace the first half's role here: (H) is needed for the census, not for
+the structure of `S`.
+
+**4. `FIX` — §88.1, superseded in two clauses by Lane G's G35.** *"it is **Lane G's G3 with the label set of size `n' =
+m'+2`**"* and *"**the residue is G5's 'not reached' line, not (IB′) at large.**"* G35.1–G35.3: §85.1 is the member
+`|Ω| = m+2` of **G3_Ω**, *"not implied by G3 as stated … implied by G3's proof verbatim"*, and as a statement equals O026
+§147(a) + §124(a). G35.5: the sub-threshold clique layer is *"open but not needed for the budget, by G1.2"*; the residue
+of step 0 is **(0-i)** (non-clique bad parameters of a line that is not rank one on any coordinate flat) and **(0-ii)**
+(a general carrier line with an arbitrary horizon pencil). The second clause came from R18.1(b) and is this lane's error.
+G35.4 belongs in the erratum as well: every rank-one lemma concludes a general carrier line, never the chain's lines.
+
+**5. `FIX` — §88.2, first bullet: `[P]` on less than it says.** *"This covers the free, pinned and period-`M/2` strata."*
+The lemma is conditional on `V_S` being spanned over `F_h`. Free and pinned: `[P]`. Period `M/2`: `[P]` when some `q < M/2`
+has `K_q ≠ 0 = K_{q+M/2}` (A29.3(i); in particular `\deg K < M/2`, and at `M = 4` also `\deg K = 2` with no antipodal
+pair in `K`); otherwise `[P]` **given the rank `3` that E4 reports `[T]`**, and without it the algebra allows
+`γ ∈ F_h(ζ^{M/4})` (A29.3(ii)). Lane A derived the same independently and more sharply; credit A29.3 beside R18.2(a).
+
+**6. `FIX` — §88.2, second bullet against §89.1 (cross-section).** *"Lane R did not find their classification;
+**undecided here.**"* §89.1 says *"Every certificate at `q_0` has `\mathrm{defect}_4 ≤ 7` or `\mathrm{defect}_2 ≤ 3`"* and
+`o026fe` asserts it for `(j, a) = (3,5), (6,5), (4,5), (6,4)`. That **is** the shape classification at `j = 4`, rung `5`:
+by finding 5 the (H) equalities there are implied except on sets with `\mathrm{defect}_2 = 3`, where the rank is needed.
+Undecided remains `j = 2` only. Say so, or add `j = 2` to the harness.
+
+**7. `FIX` — §88.2, fourth bullet (`M² \mid 4n`): correct, and it has two consequences the draft does not draw.** Checked:
+`σ_k(ζ^rf) = ω^{2ir}ζ^rf` and `ω^{2ir} ∈ F_h` for all `i, r` iff `μ_{M/2} ⊂ μ_{2n/M}` iff `M² \mid 4n`. When it fails `σ_k`
+**permutes** the summands (`r ↦ rk \bmod M/2`). So (i) §86.5's "Consequence" (*"`M/2` times as many equations"*) and
+A29.4's second line hold under `M² \mid 4n`; in general the splitting is by orbits of grades; (ii) §88.9 must carry the
+hypothesis on §86.4. R18.16 verified §86.4 without it: this lane's error, Lane C's catch.
+
+**8. `FIX` — §88.3.** State what is now established: the census at `268435649` has `543321` certificates and the set
+`\{α = 0\}` has `543321`, so **"the census at `268435649` is the characteristic-zero census" is `[T]`**; what is `[D]` is
+the absence of accidents at larger primes (the law predicts `≈ 0.8·(268435649/r)` per prime). `q² \mid N(α)` uses
+`𝔓 ≠ \bar𝔓`, true because `q` splits completely; one clause.
+
+**9. `FIX` — §88.5, last sentence but one.** *"Over `𝔽_q` rows `q` and `M−2−q` are unrelated and the divisibility does
+not imply the extra row."* Taken from R18.6 and too strong: no set over `𝔽_q` satisfying the `M` rows and failing the
+extra row was exhibited, and §78.1 saw the implication hold on its sample modulo `q`. Write *"the proof does not
+transfer; whether the implication holds over `𝔽_q` is not decided"*. The extras of §89.1 at rung `4` are the place to
+test it. The statement of the closure and its `fold:`/`place:` line are right.
+
+**10. `FIX` — §88.6, the sentence I was asked to check.** *"**Lane G's G28 item 4** states that all bad `γ` of a
+mirror-invariant pencil are real up to one phase, from the closed forms of the two explicit families, which are the
+whole census on the measured lines. **§84.3 proves the phase law for every certificate, without the classification**;
+that is what is new."* Adjudication: **right in substance, short in two places.** (a) G28.4 gives a *reason* besides
+the closed forms — *"the pencil is defined over the real form of the mirror"* — which is the mechanism of §84.2; it
+gives no proof for a certificate outside the two families, and G28.3's "whole" is `[T]` at `n' = 8, 16`. So "from the
+closed forms" should read "from the closed forms, with the mechanism named". (b) What is new in §84.3 is more than the
+draft claims: every certificate without the classification, **every twist `j`** (G28 treats the pencil with
+`ζ^j = x^{m'}`, where the phase is trivial; the factor `x^{m'}ζ^{−j}` for a pencil that is *not* mirror-invariant is
+not in G28), and every level `M` and rung. Lane A's attribution is correct for the mirror-invariant case and R18.7's
+"not found" is wrong: the line was in my own search output and I did not open it.
+
+**11. `FIX` — §89.1, §89.3, §89.5: three sentences.** (a) *"the characteristic-zero census is the census at
+`q_0 = 1179649`"*: at level `4` this identification is `[T]` by agreement at two primes (core §15 E6), not exact; exact
+arithmetic was done at rung `2` of the level-`2` line only. Say so; the barrier does not depend on it. (b) *"a union of
+antipodal pairs plus at most one point, a set the twist does not move"*: `τ` moves every odd index to its antipode, so
+with `\mathrm{defect}_2 = 1` (rung `4`, `|S| = 15`) the set is fixed only if the single point has **even index**. The
+harness asserts `\mathrm{defect}_2 ≤ 1` on the passing extras (line 65), not `τS = S`. Either assert it or state the
+parity. (c) C25.3, A29.6 are quoted in §89.3 with `[P]` and are ungated; §89.5's warning should stand in §89.3 too, and
+*"Lane G: not yet reported"* is out of date (G34–G39).
+
+**12. `NOTE` — reviewer errors conceded, marked `[X]` at the head of R18.** R18.1(b) (finding 4), R18.6's last clause
+(finding 9), R18.7's "not found" (finding 10), R18.16 on §86.4 (finding 7). R18.17 is superseded by the exact
+computation, which is the better result. R18.8 stands on sets and was incomplete on multisets (finding 1).
+
+**13. `NOTE` — what the twist test measured, read with C26.2.** The `37` passing extras have `\mathrm{defect}_2 ≤ 1`:
+they are sets **of sub-period shape**, i.e. accidents of the *base* one level down (C26.2: such a set is a certificate
+over any field iff its base is). They do not contradict E4's shape statement over `𝔽_r`; the barrier is carried by the
+other `1171`. On these lines and primes: an extra is twist-closed only if it has the shape. The converse (every
+shaped extra passes) is not stated in the draft and would complete the sentence.
+
+**14. `NOTE` — re-derived without change.** §88.4; the mirror closure of §88.5; §88.3's `α = −c²x^{m'}ζ^j\barα`; §88.8
+(`x^{m'+1} = ζ^{en/4}`); §89.3's twist-stability (`17j ≡ j \bmod 32` iff `j` even); §89.5's line on A29.2 (checked:
+`σγ/γ` real of norm `1`; `\lvertγ\rvert² ∈ F_h ⟺ σγ = ±γ ⟺ \mathrm{Res} ∈ F_h`; the sign is the character of `ζ^{M/4}`, `M ≥ 4`).
+
+### A30.1 (Lemma U) and what rests on it
+
+**15. `NOTE` — the citation, in the form A uses.** Not re-read: there is no copy in `refs/lit` (only the Bass–Ennola
+entry, which points to "Washington, Ch. 8"), and the search returned no text. From memory, to be confirmed against the
+book by whoever has it: **Lemma 8.1** — *for `p` a prime and `n ≥ 1`, the cyclotomic units of `ℚ(ζ_{p^n})^+` are generated
+by `−1` and `ξ_a = ζ^{(1−a)/2}(1 − ζ^a)/(1 − ζ)`, `1 < a < p^n/2`, `(a,p) = 1`*; **Theorem 8.2** — *they have finite index
+in the full units of `ℚ(ζ_{p^n})^+`, and the index is `h^+`*. I recall no exclusion of `p = 2`, where `(1−a)/2` is an
+integer. **The form matches A30.1 exactly:** conductor `p^n = 2n`, generators `ξ_k`, `1 < k < n` odd, `n/2 − 1` of them,
+equal to the unit rank `φ(2n)/2 − 1`; a subgroup of finite index and rank `r` generated by `r` elements and `−1` has
+them independent modulo `±1`. **Independent of the book** `[S]`: the regulator of the `ξ_a` is
+`±∏_{χ \text{ even}, χ ≠ 1}\tfrac12Σ_{a \bmod 2n}χ(a)\log\lvert1 − ϑ^a\rvert`; for `χ` of conductor `f \mid 2n` the inner sum
+equals `Σ_{b \bmod f}χ(b)\log\lvert1 − ζ_f^b\rvert` by the distribution relation — at a prime-power conductor every lift of a
+unit is a unit, so no Euler factor `1 − χ(p)` appears, and this is where prime power is used — and that is a non-zero
+multiple of `L(1, \barχ) ≠ 0`. Nothing in it distinguishes `p = 2`. **Verdict: A30.1 stands as `[P]` given `[S]`.**
+
+**16. `NOTE` — the proof of Lemma U, of Lemma M, checked.** U: `\lvertξ_k\rvert = χ_k/χ_1`; squaring; `χ_1² = (1−ϑ)(1−ϑ^{−1})`
+has norm `2`, so `Σw = 0`; then independence. ✓. M: `\lvert u_t − ζ^a\rvert = χ_{2a−d−2δt}`, `g_t(±k) = f(a_0+δt) + f(d−a_0+δt)`;
+the transform `(ω^{kt} − 1)\big[\hat f(k) − ζ^{−kd}ω^{−kt}\hat f(−k)\big] = 0`; the three cases (`t = 1, 2` need `M ≥ 4`); the
+half-fibre variant (the two base holes differ by `ω^{2k} = −1` on `k ≡ M/4 \bmod M/2`). ✓. **Scope to write into A30:**
+both are statements about absolute values in **one** complex embedding and about signed multisets with integer
+weights; Lemma M's hypothesis is equality of `M` real numbers, which a certificate does not give — it gives
+`\lvert P_S(u_t)\rvert = \lvertγ\rvert\lvert L_S(u_t)\rvert`, which is why (Ends) is needed. A30.4 says this; the draft's one-line pointer in
+§89.5 (*"the modulus of the locator is constant on each half of the deep-hole fibre iff the set is `μ_{M/2}`-periodic"*)
+is accurate.
+
+### Verdicts
+
+`VERDICT (§88): do not commit as is` — finding 1 needs one harness line and one sentence; then `commit with the FIXes`
+(4–10). No second pass if (e), rerun on the generic class, returns `0` or the draft reports what it returns.
+`VERDICT (§89): do not commit as is` — findings 2 and 3 are edits of statements, not of data; then `commit with the
+FIXes` (11). I would like to see the rewritten §89.4 once.
+`A30.1:` stands, `[P]` given `[S]`; the citation's `p = 2` case is from memory and matches in form.
+
+**Open: step 0 in the form (0-i), (0-ii) of G35.5; E4 (shape statement) at every level with `m' ≥ 2`, including on
+twist-fixed sets; (H); the sub-period collision lemma; (O3). The prize is not proved.**

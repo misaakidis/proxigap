@@ -2042,3 +2042,469 @@ is `19.6`, and accidents persist to `q = 2017` (`n = 16`) and `q = 1217` (`n = 3
   search is not evidence of a global maximum. The prize-like settings have `n' ≤ 16`, where `n'/(k'−1)` is *larger*
   than at the prize, so the toy is if anything pessimistic for layer 1 and uninformative for `ρ = n'` twists.
 **Step B, (★)/(F), (K), (K-a), (★′) are open; the prize is not proved.**
+
+---
+
+## Round 5 (2026-09-27) — C24–C28: attribution; the barrier as a theorem and the three separators priced; **the twist test is the horizon prime**; the horizon lemma; the final theorem over `𝔽_q` with an accident budget; route, needs, and a proposed chain `[P]` / `[T]` / `[D]` / `[C]` / `[X]`
+
+*Symbolic only; nothing was run. Read for this round: the round-5 brief and its addendum (Q4); `notes/lanes/README.md`; this
+file's state block, C3, C10, C12.1, C16, C17.2, C23; image note §83, §84, §86 (the rest of §79–§87 by title and by the brief
+only); core note §15 (E0–E7). Numbers from harnesses are the brief's or the notes' and are marked `[T]`; hand arithmetic is
+shown. Prize numbers only in lines marked ⟦prize⟧. Field tag `⟨r⟩` `=` over a prime field `𝔽_q`, `q ≡ 1 \bmod n`, at a named
+prime. **The prize is not proved.***
+
+**State of the lane, addendum (round 5).** Proved here: the minor ideal `I_S` and its three symmetries (C25.2); *the twist test
+at `𝔭` is membership of `I_S` in the horizon prime `𝔭_h𝒪_0`* (C25.3), with the floors `q^{8/n}` (mirror), `q^{4/n'}` (twist orbit),
+`\lVert·\rVert_∞ ≥ q` (full Galois orbit); the average accident law (C25.5); **the horizon lemma** at period `M/2`, rung `M`
+(C26.2) — a set of sub-period shape is a certificate over a field iff its base is, with the same `γ`, over **every** field;
+the conditional final theorem with an accident budget (C26.1). Retracted: the literal finite-flat form of (GR_r) (C17.2) `[X]`
+(C26.4); any reading of C23.4's "every accident set is `μ_2`-periodic" as a law `[X]` (C24). Open: (GR_r) in the counted form;
+the horizon lemma at the other sub-periods and at rung `M+1`.
+
+**Notation.** `n = 2^s`; `K_0 = ℚ(ζ_n)`, `𝒪_0 = ℤ[ζ_n]`, degree `h_0 = n/2`, `ζ = ζ_n`. Level `M \mid n`, `M ≥ 2`, `n' = n/M`; horizon field
+`F_h = ℚ(ζ_{2n/M})`, `𝒪_h = ℤ[ζ^{M/2}]`, degree `n'`; `Γ_M = \mathrm{Gal}(K_0/F_h) = \{k ≡ 1 \bmod 2n/M\} ⊂ (ℤ/n)^×`, of order `M/2` (the image of
+§86's `G_M`; the element `1+n` of `G_M` acts trivially on `K_0`). `q ≡ 1 \bmod n` a prime, `𝔭 \mid q` a prime of `𝒪_0`, `ρ_𝔭 : 𝒪_0 → 𝔽_q`,
+`𝔭_h = 𝔭 ∩ 𝒪_h`. `μ(α) = Σc_i^2` for `α = Σ_{i<n/2}c_iζ^i` (the lane's mass). A *chain line* is a carrier line of core note §15 with data
+`(x, j)`, `x ∈ μ_{2n/M}` primitive; it is *twist-stable* iff `ζ^j ∈ F_h`, i.e. `j ≡ 0 \bmod M/2`.
+
+### C24. Q1 — attribution
+
+| banked / found | where it already is | what is new in it |
+|---|---|---|
+| **Finding 1** (the barrier; E4 false at `q ≤ 577`) | predicted `[D]` by **C3.7** (for (Rank₂): `≈ 2^{31}` expected alias bases at `p = 7681`); measured `[T]`/`[M]` by **C23.4** at the *same six primes* and beyond, on the `π`-shaped and integer carrier lines at `(32,16,5)` (accident `γ`: `20, 5, 6, 3, 1, 2` at `97…577`; `BAD` `45` against `26` at `q = 97`); "reduction only adds certificates" is **C3.0** `[P]` | the statement for E4 itself; the census by `(j, \text{rung})`; **the extras with no antipodal pair** |
+| **Finding 2** (the twist separates, imperfectly) | not in this lane, not found in the corpus. Nearest: **C16.2** `[D]` "over `𝔽_r` the fold survives as a symmetry, the twist does not", and **C5.2(b)** `[P]` "Galois is a relabelling of instances" | the twist as a *test*; C25.3 below gives its exact meaning |
+| §83.4, "`α(T)` is one fixed cyclotomic integer, `T` is an accident exactly at the primes dividing it" `[P]` | **C23.0(5)** ("accident primes are the prime divisors of finitely many norms"), C3.1(i), O026 §161(f) | the disjointness at seven primes `[T]` |
+| §83.4, the `1/r` law | **C23.4** `[M]` (folded codimension-one law `≈ X/q`) | seven primes up to `2.7·10^8`, exact norms; C25.5 gives the constant |
+| §83.3, the gate `q^{1/8}` | C17.1's normalisation (`q^{4\lvert J\rvert/n}` at `n = 32`, `\lvert J\rvert = 1`) | — ; with the mirror it is `q^{1/4}` (C25.2(iii)) |
+| §83.3, `α = ζ^e\barα`, `q^2 ∥ N(α)`; §84.2–84.3, the mirror and the phase law | not in this lane (C12.1's three free moves are Newton, fold, Galois-on-windows; the mirror pair is not among them) | new to this lane; used in C25.2(iii) |
+| §86.1–§86.3, deck `⟨any⟩` / twist `⟨0⟩` | C16.2's table (the split), E3 of the core note (deck) | the identification of the two actions with one group |
+| §86.4, the Kummer grading | not in this lane | parametric caveat in C25.4 |
+| §86.6, `P_S(u) = \text{unit}·π^{\lvert S\rvert}`, `1/γ` integral away from `2` | the fact behind it is C3's preamble ("differences of distinct roots of unity have `2`-power norm, units at `𝔓`") | the statement about `γ` |
+| §79–§82, §85, §87 | not this lane's; no claim. §85 against G3 is Lane G's to settle; this lane's neighbour is **C3.5** (independent bases lift with the whole periodic family), a lifting statement, not a carrier-line criterion | — |
+
+`[X]` **A sentence of C23.4 is withdrawn as a law.** C23.4 recorded `[M]` that on its `π`-shaped line at `(32,16,5)` "every accident set
+is a union of `μ_2`-cosets minus the hole, with exactly one non-zero minor". Finding 1 exhibits accident sets with no antipodal pair
+on a level-`4` line at `q = 97`. The C23.4 sentence stands for the line and primes it was measured on and for nothing else.
+
+### C25. The barrier as a theorem; the three separators priced
+
+**C25.0 The object** `[P]` `⟨any⟩`. *fold: → core note §15 E1 (the hyperplane `H'_γ`), image note §84 (`R_q`, `L_q`); place: → C23.4's
+classification.* For a hole-completed set `S` and rung `a ≤ M`, let `𝐦_S = 𝐦_S(x,j) ∈ 𝒪_0^{a×2}` be the matrix with rows `(R_q, L_q)`,
+`q` the read phases, `R_q = Σ_ix^iP_{q+Mi}`, `L_q = P_q + ζ^jP_{q+Mm'}`, `P_k` the coefficients of the locator (signed elementary symmetric
+functions of the points: integer polynomials in the points). `I_S ⊂ 𝒪_0` is the ideal of its `2×2` minors. For a ring map
+`ρ : 𝒪_0 → F`, `F` a field: **`S` is a certificate with parameter `γ ∈ F` iff `ρ(I_S) = 0` and `ρ(L) ≠ 0`**, and then `γ = −ρ(R_q)/ρ(L_q)` at any
+`q` with `ρ(L_q) ≠ 0`. At `𝔭`: `S` is **structural** if `I_S = 0`, an **accident** if `0 ≠ I_S ⊂ 𝔭` and `ρ_𝔭(L) ≠ 0`. (Rungs above `M`: the wrap
+rows of core note §65.2; below, only "the entries are integer polynomials in the points, in `x` and in `ζ^j`" is used, except where
+a rung is named.)
+
+**C25.1 The barrier** `[P]`/`[T]`.
+(a) `[P]` `⟨any⟩` A statement "every certificate of a chain line of level `M` has property `𝒫`" (`𝒫` a property of the index set)
+proved from the field axioms and `ζ^{n/2} = −1` holds in every field containing `μ_n`. By finding 1 `[T]` E4 fails in `𝔽_{97}` at
+`(n, M) = (32, 4)`; so **E4 has no such proof**, as C3.7 said of (Rank₂).
+(b) `[P]` `⟨0⟩→⟨r⟩` **The separating datum is one ideal.** Let `\mathrm{NP}` be the sets with no periodic part (no full coset of `μ_M` or
+`μ_{M/2}`), and assume E4`⟨0⟩`, i.e. `I_S ≠ 0` for `S ∈ \mathrm{NP}`. Put `𝔑 = 𝔑(n, M, a, x, j) := ∏_{S ∈ \mathrm{NP}}I_S ≠ 0`. Then
+> **`𝔭 ∤ 𝔑 ⟹` E4 holds over `𝒪_0/𝔭`; and if E4 holds over `𝒪_0/𝔭` then every `S ∈ \mathrm{NP}` with `I_S ⊂ 𝔭` has `ρ_𝔭(L) = 0`.**
+
+*Proof.* A certificate mod `𝔭` has `I_S ⊂ 𝔭`; if `𝔭 ∤ 𝔑` no `S ∈ \mathrm{NP}` has. The converse is the definition. ∎ So the bad primes
+of E4 are finitely many, `q ≤ \max_S μ(α_S)^{n/4}` — a bound far above any prime of interest; and **(O3) on chain lines is the
+statement `𝔭 ∤ 𝔑`, or its counted weakening (C26).**
+(c) `[P]` **Vanishing sums and the twist are one input.** "`\{ζ^i\}_{i<n/2}` is a `ℤ`-basis of `𝒪_0`" (the vanishing-sum principle for
+`2`-power roots of unity), "`X^{n/2}+1` is irreducible over `ℚ`" and "`(ℤ/n)^×` acts on `K_0`" are equivalent. At a split prime all three
+fail together (`𝒪_0/q = 𝔽_q^{n/2}`, `D(𝔭) = 1`). Size is the only one of the three with a meaning at `𝔭`, and it is a threshold.
+
+**C25.2 Three symmetries of `I_S`** `[P]`.
+(i) **Deck** `⟨any⟩`: `I_{ωS} = I_S` for `ω ∈ μ_M`. *Proof.* `P_k(ωS) = ω^{\lvert S\rvert−k}P_k(S)` and `ω^M = 1` give `R_q(ωS) = ω^{\lvert S\rvert−q}R_q(S)`, `L_q(ωS) =
+ω^{\lvert S\rvert−q}L_q(S)`: each row is scaled by a unit. ∎ (E3 of the core note, at the level of the ideal.)
+(ii) **Galois** `⟨0⟩`: for odd `k`, `σ_k𝐦_S(x, j) = 𝐦_{S^k}(x^k, kj)` row by row, `S^k = \{s^k\}`; so `σ_kI_S(x,j) = I_{S^k}(x^k, kj)`. For `k ∈ Γ_M`,
+`x^k = x`, and `S^k = τ_kS` is §86's twist. *Proof.* `σ_kP_m(S) = P_m(S^k)` (integer polynomials in the points), `σ_kx = x^k`, `σ_kζ^j = ζ^{kj}`. ∎
+(iii) **Mirror** `⟨0⟩`, rung `a ≤ M`: `\overline{I_S} = I_S`. *Proof.* By image note §84.2, `R_{q'} = c\,x^{m'}\overline{R_q}` and `L_{q'} = c\,ζ^j\overline{L_q}` with
+`q ↦ q'` an involution of the read phases; so the conjugate of the minor on rows `(p, q)` is `c^{−2}x^{−m'}ζ^{−j}` times the minor on rows
+`(p', q')`. ∎ (Given §84.2, which was read and not re-derived. Above rung `M` not checked.)
+
+*Consequences at a split prime* `[P]` `⟨r⟩`. Both residue fields being the prime field, `ρ_𝔭∘σ_k = ρ_{σ_k^{−1}𝔭}`. Hence:
+- every certificate mod `𝔭` has `I_S ⊂ 𝔭 ∩ \bar𝔭`; an accident has `q^2 \mid N(α)` for every `α ∈ I_S` (this is §83.3's `[T]` "the prime and its
+  mirror", now for every rung `≤ M`), and its floor is `μ(α) ≥ q^{8/n}`, the square of the single-prime floor `q^{4/n}`;
+- ⟦toy⟧ at §83's `(n, q) = (32, 1179649)`: `q^{1/8} = 5.74 ↦ q^{1/4} = 32.96`; the smallest accident mass there is `132` `[T]`.
+
+**C25.3 The twist test is the horizon prime** `[P]` `⟨r⟩`. *fold: → not found (swept: this file, image note §83–§86, core note §15); place: →
+the multi-prime gate C1.3 with `J` the twist orbit.*
+> **Theorem.** Let `S` be a hole-completed set on a chain line `(x, j)`, `k ∈ Γ_M`. Then `τ_kS` satisfies the certificate equation of
+> the line `(x, kj)` modulo `𝔭` iff `I_S(x,j) ⊂ σ_k^{−1}𝔭` and `ρ_{σ_k^{−1}𝔭}(L_S) ≠ 0`; its parameter is then `ρ_{σ_k^{−1}𝔭}(−R_q/L_q)`. On a twist-stable
+> line the whole twist orbit of `S` consists of certificates modulo `𝔭` iff
+> **`I_S ⊂ ⋂_{k∈Γ_M}σ_k𝔭 = 𝔭_h𝒪_0 = ⊕_{r<M/2}ζ^r𝔭_h`**, i.e. iff every `𝒪_h`-coordinate of every minor of `S` lies in `𝔭_h`.
+
+*Proof.* C25.2(ii) and `ρ_𝔭∘σ_k = ρ_{σ_k^{−1}𝔭}`. For the intersection: `q` splits completely, so `𝔭_h𝒪_0` is the product of the `M/2` distinct
+primes above `𝔭_h`, which are one `Γ_M`-orbit; distinct primes are coprime, so the product is the intersection; `𝒪_0` is free over `𝒪_h`
+on `\{ζ^r\}_{r<M/2}`. ∎
+
+*Corollaries.*
+(a) `[P]` A structural certificate passes the twist test at every split prime at which `L` does not vanish; its twisted parameter
+is `ρ_𝔭(σ_kγ)`, equal to `ρ_𝔭(γ)` whenever `γ ∈ F_h`. So **the first half of finding 2 is (H) read modulo `𝔭`**, and conversely "same `γ` at
+the primes of a set whose norms multiply to more than the size of `σ_k(1/γ) − 1/γ`" proves (H) for that certificate.
+(b) `[P]` **Horizon floor.** If the twist orbit of `S` passes at `𝔭` and `0 ≠ α ∈ I_S` (rung `≤ M`), every non-zero `𝒪_h`-coordinate `α_r` of `α`
+lies in `𝔭_h\bar𝔭_h`, so `μ(α_r) ≥ q^{4/n'}`. *Proof.* The mirror C25.2(iii) and the theorem put `α` in `(𝔭_h\bar𝔭_h)𝒪_0 = ⊕ζ^r𝔭_h\bar𝔭_h` (`𝔭_h ≠ \bar𝔭_h` since
+`−1 ∉ Γ_M` for `n' ≥ 2`); `\lvert N_{F_h}(α_r)\rvert ≥ q^2` and AM–GM in degree `n'`. ∎ *A set whose twist orbit passes and whose minors have all
+coordinates of mass `< q^{4/n'}` is structural.*
+(c) `[P]` **Full Galois orbit.** If `S^k` satisfies the equation of the line `(x^k, kj)` modulo `𝔭` for every odd `k`, then `I_S ⊂ q𝒪_0`, and
+every non-zero minor has a coefficient of absolute value `≥ q`. *A set that passes all `n/2` conjugate tests and whose minors have
+coefficients `< q` is structural.* ⟦toy⟧ at `n = 32` and `q ≥ 10^6` this is a complete test if the coefficients stay below `q` (masses
+`≤ 10^8` `[T]`, so coefficients `≤ 10^4`). ⟦prize⟧ it is not: coefficients are sums of up to `\binom{\lvert S\rvert}{k}` roots of unity.
+(d) `[P]` **What the test cannot see.** If, at the primes above `q`, `I_S` is extended from the horizon (`I_S = I'𝒪_0` there, `I' ⊂ 𝒪_h`), then
+`I_S ⊂ 𝔭 ⟺ I_S ⊂ 𝔭_h𝒪_0`: an accident of this kind — a **horizon accident** — passes the whole twist test. Sufficient: `I_S` is `Γ_M`-stable
+(the exponents of a stable ideal are constant on the `Γ_M`-orbits of primes, and for a prime unramified in `K_0/F_h` — every prime
+not above `2` — the product over an orbit is the extension of the prime below). That holds when `τ_kS ∈ μ_MS` for all `k` (then
+`σ_kI_S = I_{τ_kS} = I_S` by C25.2(i),(ii)). Sufficient also: `S` is of sub-period shape (C26.2(iii)).
+(e) `[D]` **Reading of finding 2.** Pass rates among the extras at rung `4`: `22/322 = 6.8\%`, `3/140 = 2.1\%`, `1/25 = 4\%`, then `0/55`, `0/7`,
+`0/11`, against `1/q = 1.03\%, 0.52\%, 0.39\%`: higher by `6.6×`, `4.1×`, `10×` at the three smallest primes, where an independent
+second prime plus the equality of `γ` would give `≈ 1/q^2`. **Prediction, refutable on the existing dumps:** *the passing extras are
+the horizon accidents of (d) — on the level-`4` line, sets with at least six antipodal pairs, or sets fixed by the twist up to
+the deck group — and every extra of that kind passes.* A failing extra with six or seven antipodal pairs refutes C26.2 (a proof
+error); a passing extra of another kind refutes only this reading.
+
+**C25.4 A parametric caveat on §86.4** `[P]` `⟨0⟩`. `σ_k(ζ^r) = ζ^r·ζ^{r(2n/M)i}` for `k = 1 + (2n/M)i`, and `ζ^{r(2n/M)i} ∈ 𝒪_h` for all `r, i` iff
+`(M/2) \mid (2n/M)`, i.e. **iff `M^2 \mid 4n`**. In that range the summands `ζ^r𝒪_h` are eigenspaces of the twist, as §86.4 says. Outside it the
+twist *permutes* the summands (`r ↦ r(1 + (2n/M)i) \bmod M/2`, with horizon units as multipliers) and preserves only the index modulo
+`2n/M`. ⟦toy⟧ `(32, 4)`, `(32, 8)`: in range. ⟦prize⟧ `M = 2^{13}`, `n = 2^{20}`: `M^2 = 2^{26} ∤ 2^{22}`, out of range. Unaffected: the decomposition
+`𝒪_0 = ⊕ζ^r𝒪_h` itself, the splitting of an equation with `γ ∈ F_h` into its `M/2` coordinates, the twist-stability of the fibre of `γ`,
+and all of C25.3 (which uses coordinates, not eigenspaces). For Lane R: a NOTE on §86.4, not a blocking item.
+
+**C25.5 The accident law, as a theorem on average** `[P]`, and the constants `[D]`.
+> **Proposition.** Let `𝒜 ⊂ 𝒪_0 ∖ \{0\}` be finite, `H = \max_{α∈𝒜}\lvert N(α)\rvert`, `Q ≥ 2`. The number of pairs `(α, 𝔭)`, `α ∈ 𝒜`, `𝔭` a prime of degree one
+> with `N𝔭 ∈ [Q, 2Q)`, `α ∈ 𝔭`, is at most `\lvert𝒜\rvert\log H/\log Q ≤ \lvert𝒜\rvert\,\frac n4\,\log μ_{\max}/\log Q`.
+
+*Proof.* For one `α` the primes in question divide `(α)`, and the product of their norms is `≤ \lvert N(α)\rvert`. ∎ With `≈ Q/\log Q` primes of degree
+one in the window (`[S]`, the prime number theorem in progressions, `n` fixed), the **average** number of accidents of a family of `X`
+candidate minors is `≤ X\log H/Q`: the law `X/q` with an explicit constant. It is an average over the prime and proves nothing at a named
+prime (C5.2; `PRIZE_GRAPH.md` O3). It bounds accidents of one condition only: for a set needing `d ≥ 2` independent minors it does not
+give `q^{−d}`, and no proof of that was found.
+`[D]` *The constants in the data.* Rung `2` has one minor per set, so every non-certificate is a candidate: taking the `14`-subsets of
+the `31` non-hole positions, `X = \binom{31}{14} = 265182525 = 2.65·10^8`, and §83.4's `r × \text{accidents}` is `3.95, 3.35, 2.95, 2.25, 2.28,
+2.10` `(×10^8)` `[T]` — within a factor `1.5` of `X` throughout: **at rung `2` the accident census is the plain first moment `X/q`.** At rung `5`
+of the level-`4` line a set with no structure needs four minors: `\binom{29}{11}/97^4 = 34597290/88529281 = 0.39` (`1.46` with `\binom{32}{11}`,
+C23.4's figure), and `0.025` at `q = 193`; the two extras with no antipodal pair at `q = 97` are of that order, and the extras at
+`q ≥ 193` cannot be of this kind on the first moment — they must need fewer conditions. Two events are not a test.
+
+**C25.6 Verdict on the separating input** `[D]`. None of vanishing sums, size, the twist is a proof device at a split prime. What they
+are: **one chain of primes, `𝔭 ⊂ 𝔭\bar𝔭 ⊂ (𝔭_h\bar𝔭_h)𝒪_0 ⊂ q𝒪_0`**, reached by the mirror (free), the twist orbit (a hypothesis on the set, testable),
+the full Galois orbit (a hypothesis on the set and on the conjugate lines); size turns each into a floor, `q^{4/n}`, `q^{8/n}`, `q^{4/n'}`,
+`\lVert·\rVert_∞ ≥ q`. Every floor but the last is a constant in the field (C12.3), and the last is below the coefficients at the prize. The
+separation between `ℤ[ζ]` and `𝔽_q` is the ideal `𝔑` of C25.1(b), and the theorem over `𝔽_q` must carry a hypothesis on it.
+
+### C26. The final theorem over `𝔽_q`, conditional on good reduction
+
+**C26.1 The statement** `[P]` (conditional), parametric in `(n, N, a)`. `F = 𝔽_q ⊇ μ_n`, code `\mathrm{RS}[F, μ_n, N]`, `t = n − N − a`, `\mathrm{Bad}_a`
+and `\mathrm{Cert}_a` as in C23.1 and C3. Hypotheses:
+- **(Z; `B_0`)** `[C]` `⟨0⟩`: *for every field `L ⊇ μ_n` of characteristic `0` and every line over `L`, `\#\mathrm{Bad}_a ≤ B_0`.* (The output of the
+  characteristic-`0` chain — step 0, E4, E5, the collision lemma, E7 — with Step B's constant.)
+- **(GR_q; `B_1`)** `[C]` `⟨r⟩`: *every line `P` over `𝔽_q` has a lift `\tilde P` over a discrete valuation ring `𝒪'`, finite over `ℤ_q`, with
+  `\#γ\big(\mathrm{Cert}_a(P) ∖ \mathrm{Cert}_a(\tilde P)\big) ≤ B_1`.*
+> **Theorem.** (Z; `B_0`) and (GR_q; `B_1`) imply `\#\mathrm{Bad}_a(P) ≤ B_0 + B_1` for every line `P` over `𝔽_q`. In particular, if `B_0 + B_1 ≤ ε\lvert F\rvert`
+> the bound of Def. 4.3 holds at rung `a` over `𝔽_q`.
+
+*Proof.* Let `T ∈ \mathrm{Cert}_a(P) ∩ \mathrm{Cert}_a(\tilde P)`, with parameters `γ_T ∈ 𝔽_q` and `\tildeγ_T ∈ \mathrm{Frac}\,𝒪'`. A primitive vector of `\tilde P ∩ \tilde K_T` reduces
+to a non-zero vector of `P ∩ K_T` (C3.0), which is the line through `σ_u + γ_Tσ_w`. If `\tildeγ_T` were not integral the primitive vector
+would reduce to a multiple of `σ_w`, which is not on that line; so `\tildeγ_T ∈ 𝒪'` and it reduces to `γ_T`. Hence
+`γ(\mathrm{Cert}(P) ∩ \mathrm{Cert}(\tilde P))` is contained in the reduction of `\mathrm{Bad}_a(\tilde P)`, of size `≤ B_0` by (Z) applied to `L = \mathrm{Frac}\,𝒪'`; the rest of
+`\mathrm{Bad}_a(P)` is `γ(\mathrm{Cert}(P) ∖ \mathrm{Cert}(\tilde P))`, of size `≤ B_1`. ∎ (This is C10.2 with the budget written in; the form is not new, the
+accounting is.)
+
+*On chain lines* `[P]`: the line has coefficients in `𝒪_0`, it is its own lift, and `\mathrm{Cert}(P) ∖ \mathrm{Cert}(\tilde P)` is the accident set of C25.0. So
+on the finite family of chain lines (GR_q; `B_1`) is **polygon-only**: *`\#γ(\mathrm{Acc}_𝔭(x, j)) ≤ B_1` for every `(x, j)`.* For a general line over `𝔽_q`
+it is not: the hypothesis quantifies over lines, and that part is (K-a) (C10.2) and step 0 over `𝔽_q` (Lane G).
+
+**C26.2 The horizon lemma** `[P]` `⟨any⟩`, level `M ≥ 4`, period `M' = M/2`, rung `a = M`. *fold: → core note §15 E4, the sub-period bullet
+and the "general form" (which state it for structural certificates, `[T]`); place: → none.*
+> **Lemma.** Let `F ⊇ μ_n` be any field, `S = π_{M/2}^{−1}(B) ⊔ K` with `B ⊂ μ_{2n/M}`, `\lvert K\rvert < M`, and `K` containing no coset of `μ_{M/2}`. Write the
+> locator of `B` as `G = G^e(y) + wG^o(y)`, `y = w^2`, and let `𝐦_B^♭` be the matrix with rows `(ℓ, ℓ')` applied to `G^e, G^o` (if `\lvert K\rvert < M/2`)
+> or to `G^e, G^o, yG^o` (if `\lvert K\rvert ≥ M/2`), where `ℓ(Q) = Q(x)`, `ℓ'(Q) = Q_0 + ζ^jQ_{m'}`. Then `\mathrm{rank}\,𝐦_S = \mathrm{rank}\,𝐦_B^♭` over `F`. So
+> **`S` is a certificate with parameter `γ` over `F` iff `\mathrm{rank}\,𝐦_B^♭ = 1` with the same `γ`** — for every `K` at once.
+
+*Proof.* `P_S = G(z^{M/2})P_K(z)`; with `P_K = A(z) + z^{M/2}B_1(z)`, `\deg A, \deg B_1 < M/2`, `A = Σa_qz^q`, `B_1 = Σb_qz^q`, and `z^M = y`, the phases are
+`Q_q = a_qG^e + b_q\,yG^o` for `q < M/2` and `Q_{M/2+q} = b_qG^e + a_qG^o`. The functionals are linear, so `𝐦_S = C_K𝐦_B^♭` with `C_K` the `M×3`
+matrix of rows `(a_q, 0, b_q)` and `(b_q, a_q, 0)`. If `b = 0` (the case `\lvert K\rvert < M/2`) the column of `yG^o` is absent and the remaining two
+columns have disjoint supports and contain the entry `1` (`P_K` is monic): `C_K` is injective. Otherwise a kernel vector `(λ_1, λ_2, λ_3)`
+satisfies `λ_1a = −λ_3b`, `λ_1b = −λ_2a`; if `a, b` are linearly independent it is `0`; if `b = c\,a`, `c ≠ 0`, then `P_K = A(z)(1 + cz^{M/2})` and
+the `M/2` roots of `1 + cz^{M/2}`, which are among the points of `K`, form a coset of `μ_{M/2}` in `F^×` — excluded, the reduction being
+injective on `μ_n`. So `C_K` is injective over `F` and the ranks agree; the rows of `𝐦_S` lie in the row space of `𝐦_B^♭`, so `γ` is the
+same. ∎
+*Consequences* `[P]`. (i) On a twist-stable line the entries of `𝐦_B^♭` lie in `𝒪_h`: **accidents of sub-period shape are horizon
+accidents**, invisible to the twist test (C25.3(d)), and their number of distinct `γ` is the number of distinct `γ` of accident
+*bases* — a census on the `2n'`-gon, of the kind of (IB″). (ii) One accident base gives an accident set for **every** residual `K`,
+all with one `γ`: the census of sets grows, the census of `γ` does not. (iii) Localised at `𝔭`, `I_S = I_B^♭𝒪_0`.
+*Not proved:* the other sub-periods `M' \mid M/4`; rung `M+1` (the wrap rows were not read); carriers with roots. For `\lvert K\rvert ≥ M` the
+matrix `C_K` is not injective for a structural reason (the phases fill `F[y]_{≤m'}`) and the lemma says nothing.
+
+**C26.3 The hypothesis, split by the twist** `[P]`/`[C]`. On a twist-stable chain line, `\mathrm{Acc}_𝔭 = \mathrm{Acc}_𝔭^{h} ⊔ \mathrm{Acc}_𝔭^{nh}`, horizon accidents
+(`I_S ⊂ 𝔭_h𝒪_0`) and the others; the twist test decides which, by C25.3. So on these lines (GR_q; `B_1`) follows from
+- **(HC_q; `B_h`)** `[C]` `⟨r⟩`: `\#γ(\mathrm{Acc}_𝔭^h) ≤ B_h` — by C26.2 it contains the census of accident bases at conductor `2n'`;
+- **(TC_q; `B_t`)** `[C]` `⟨r⟩`: `\#γ(\mathrm{Acc}_𝔭^{nh}) ≤ B_t` — "the census at `𝔭` is twist-closed up to `B_t` parameters";
+with `B_h + B_t ≤ B_1`. `[T]` (TC_q; `0`) is false at `q ≤ 577`, `n = 32` (finding 2: `300` of `322` extras fail at `q = 97`, `55` of `55` at `q = 353`).
+On lines that are not twist-stable the twist relates different lines and no split is available.
+
+**C26.4 Two corrections to earlier items** `[X]`.
+(a) **C17.2's finite-flat form of (GR_r) is withdrawn.** Finite flatness gives `\#\mathrm{Bad}(𝔽_q\text{-line}) ≤ \#\mathrm{Bad}(ℂ\text{-line})` with
+multiplicity. `[T]` it fails wherever an accident adds a parameter: `45` against `26` at `q = 97` (C23.4), `24956` against `24843` at
+`q = 1179649` (§83.4). `[D]` it is expected to fail at the prize prime on some line (first moment `2^{−3.5}` per pencil, C3.6, over many
+pencils). What survives of C17.2: the budget of (GR) and the constant of Step B are one account, `B = B_0 + B_1`.
+(b) **(GR_q; `0`), "no accidents", is not the hypothesis to aim at**, for the same reason. The theorem must carry `B_1 ≥ 1`, and it has
+the room: the slack of Step B.
+
+**C26.5 Instantiation** ⟦prize⟧ `[P]` (hand arithmetic; `\log_2r = 254.86`, `n = 2^{20}`, `M = 2^{13}`, `n' = 128`). Floors: `r^{4/n} = 2^{0.00097}`, mirror
+`r^{8/n} = 2^{0.0019}` — both trivial; horizon `r^{4/n'} = 2^{7.96} = 249.7` (the lane's `128`-gon gate, now reached by *any* minor of a set whose
+twist orbit passes, not only by sums that descend the fold); full orbit `\lVert·\rVert_∞ ≥ r = 2^{254.86}`. Budget: `B = ε\lvert F\rvert`, `B_0 ≈ 3.97\,C_1` known
+lower bound for Step B, room `9.31\,C_1` (README, round 2) — **the accident budget `B_1` may be as large as the room**, a number of the
+order of `C_1`, against a first moment of order `2^{−3.5}` per pencil `[D]`. The margin is large; no proof of (GR_r; `B_1`) at any `B_1`
+was found.
+
+### C27. Q2 — the route; Q3 — needs
+
+**C27.1 The route** `[D]`. *Characteristic-zero census plus an accident budget, the budget located at the horizon.* Theorem C26.1
+is the last step; (Z) is Lanes A and G's; this lane discharges what it can of (GR_r; `B_1`) and names the rest. The accidents of a
+chain line are sorted by the twist test (C25.3, C26.3); those the test cannot see are, where the horizon lemma applies, accidents
+of a base on the `2n'`-gon with one `γ` each (C26.2), a polygon-only census of (IB″)'s kind with the horizon floor `r^{4/n'}`; those
+it can see are assumed few, (TC_r).
+
+**C27.2 The first lemma** `[C]` `⟨any⟩`, parametric in `(n, N, a, M, M', m', j, x)`. **Horizon lemma, full form.** *For `M ≥ 4`, `M' \mid M`,
+`2 ≤ M' < M`, rung `a ∈ \{M, M+1\}`, carrier with or without roots, and `S = π_{M'}^{−1}(B) ⊔ K` with `\lvert K\rvert < M` containing no coset of `μ_{M'}`:
+over every field `F ⊇ μ_n`, `\mathrm{rank}\,𝐦_S = \mathrm{rank}\,𝐦_B^♭`, where `𝐦_B^♭` is the matrix of the line's functionals on the generators `y^iG^{(r)}`
+of the phase span (core note §15 E4, general form); the entries of `𝐦_B^♭` lie in `ℤ[ζ_c]`, `c = \mathrm{lcm}(n/M', 2n/M, \mathrm{ord}\,ζ^j)`.*
+*Why I believe it:* it is proved at `M' = M/2`, `a = M` (C26.2), and the proof is one fact — `C_K` is the matrix of multiplication by
+`P_K` on a space of lacunary polynomials, and its kernel forces a binomial factor of `P_K`, i.e. a full coset in `K`. *What would
+refute it:* on the existing dumps, an extra with six or seven antipodal pairs on the level-`4` line whose twist image is not a
+certificate with the same `γ` (that would refute C26.2 itself); at `M = 8`, a set `π_2^{−1}(B) ⊔ K` that is a certificate while its base
+is not. *What it buys:* the part of (GR_r) that no symmetry test can see becomes a census at conductor `c`, where the floor is
+`r^{8/c}` and the first moment is the corpus's (O026 §145(b)).
+
+**C27.3 Needs** (Q3).
+- *From the orchestrator (existing dumps, no new census):* for each extra of findings 1 and 2, four columns — the number of full
+  cosets of `μ_{M/2}` in `S`; whether `τS ∈ μ_MS`; the number of rows of `𝐦_S` outside the line spanned by the others, computed in `ℤ[ζ]`
+  (the number of conditions the accident costs); whether the non-zero minors lie in `ζ^r𝒪_h` for one `r`. These decide C25.3(e)
+  and C25.5's reading.
+- *From Lane A:* the wrap rows at rung `M+1` as linear functionals of the phases (to extend C26.2); and whether (Match) A14
+  gives (H), since C25.3(a) turns (H) into a statement checkable prime by prime.
+- *From Lane G:* step 0 in a form that is `⟨any⟩` **with the accident term explicit** — "a line over `F` with more than `θC_1`
+  parameters whose certificates are not accidents of a lift is a carrier line" — since finding 1 forbids the form without it.
+- *From Lane R:* the NOTE of C25.4 on §86.4; the rung restriction in C25.2(iii).
+
+### C28. Q4 — a proposed chain: torsion points on the certificate variety
+
+`[D]` throughout unless tagged; an idea for discussion, not a result. **Mechanism:** *a certificate is a torsion point of the torus
+`𝔾_m^{\lvert S\rvert}` on a determinantal variety; a stratum is a torsion coset contained in that variety; structure is binomial and an
+accident is not.* It rests on four facts. (1) `[P]` `⟨any⟩` The certificate equations are linear in the locator's coefficients (core
+note §15 E1), so `X_γ = \{s : \mathrm{rank}\,𝐦_s ≤ 1 \text{ with parameter } γ\}` is a closed subvariety of the torus and certificates are its points with
+coordinates in `μ_n`. (2) `[P]` for the pin, `[D]` for the other two (read from the core note's statements, not re-derived): every stratum the chain knows
+is cut out by binomials in the points, i.e. is a torsion coset — rotation is `s_i/s_j ∈ μ_M`, the horizon reflection `y ↦ x^2/y` is
+`(s_is_j)^M = x^2`, the pin `xG_{C,0} = ζ^j` is `∏_{b∈C}b = ±ζ^j/x` with `b = s^M`. (3) `[P]` `⟨any⟩` A binomial in roots of unity vanishes modulo `𝔭` iff it vanishes (the reduction is
+injective on `μ_n`): this *is* E6's "field-free iff the minors factor as chord product `×` (root of unity `−` root of unity)". (4) `[S]`
+The literature has the two halves: Laurent's theorem and its effective forms (the Galois step `s ↦ s^{1+n/2}` of Beukers–Smyth type
+— which is §86's twist) in characteristic `0`, Tate–Voloch for tori at `𝔭` (C16.3).
+
+1. **The object** `[P]` `⟨any⟩` — proved. The phase matrix, its ideal `I_S`, the exact rung induction (E1–E3), the deck symmetry.
+2. **The toric lemma** `[C]` `⟨any⟩` — missing. *The torsion cosets of positive dimension contained in `X_γ` are those generated by
+   the dihedral relations and the pin.* It is a statement about polynomial identities, so it is geometric and has the same
+   answer in every characteristic outside a finite set decided by short sums (within the lane's gate). It replaces the list of
+   strata by one definition, and step 0 becomes "a line with many parameters has a certificate variety containing a torsion
+   coset of dimension `m'`".
+3. **The descent** `[C]` `⟨0⟩` — missing; (H) is its first instance. *A certificate on no positive-dimensional torsion coset of `X_γ`
+   is sporadic, and the sporadic ones carry at most `θC_1` parameters.* Mechanism: for a line defined over a field `k`, the group
+   `\mathrm{Gal}(k(ζ_n)/k)` moves `S` inside `X`; either `X` is stable under the corresponding translation (a coset, step 2) or `S` lies on a
+   proper intersection of `X` with its translate, and the dimension drops. **It is available exactly when the line is defined
+   over a field smaller than `K_0`** — the twist-stable lines — and not on lines with `ζ^j` primitive, where only the rung induction
+   acts.
+4. **The proximity** `[C]` `⟨r⟩` — missing at a named prime. (GR_r; `B_1`): the points of `μ_n^{\lvert S\rvert}` that are on `X_γ` modulo `𝔭` and not on
+   it carry at most `B_1` parameters; split by C26.3, reduced at the horizon by C26.2.
+5. **Assembly** `[P]` — Theorem C26.1.
+
+*What would refute it.* For step 2: a family of structural certificates, growing with `n`, whose points satisfy no binomial
+relation beyond those of the known kinds — the sub-period strata are the place to look, since their base carries a rank condition
+that is not visibly binomial. For step 3: a twist-stable line on which the sporadic certificates are not twist-closed in `ℤ[ζ]`
+(this is (H) failing). For step 4: the four columns of C27.3 showing accidents at `q ≥ 193` that are neither horizon accidents nor of
+the first-moment order. *Honest limit:* steps 2–4 rename the open core (step 0 and E4's classification; E4's exclusion; (O3)); what
+the frame adds is one definition of "stratum", the reason the field-free strata are field-free, the exact domain of the twist,
+and the literature. No step was proved by it this round.
+*Questions for the cross-discussion.* **Lane A:** is the ideal of each stratum binomial after the chord products are removed — in
+particular, what is the binomial form of the rank condition on the base of a sub-period stratum? **Lane G:** is G3 the statement
+that the certificate variety of a rich line contains a torsion coset with the base free, and does the residue of step 0 consist
+of lines whose certificate variety contains no such coset? **Lane I:** the effective bounds for torsion cosets on a variety of
+given degree (Ruppert, Beukers–Smyth, Aliev–Smyth) at `2`-power order — is any of them polynomial in the dimension?
+
+**Open after round 5: (Z) — step 0, E4, the collision lemma; (GR_r; `B_1`) in the split form (HC_r), (TC_r); the horizon lemma beyond
+period `M/2` and rung `M`; (K-a) for general lines; (★′). The prize is not proved.**
+
+---
+
+## Round 6 (2026-09-27) — C29–C32: answer to Q-C (the uniform statement lives in `O(M)` coordinates and is a statement about chord products, not torsion points; no usable effective bound; the Galois equations exist on every line); objections; what is adopted and what is retracted; the joint chain `[P]` / `[D]` / `[C]` / `[X]` / `[S]`
+
+*Symbolic only; nothing was run. Read for this round: `DISCUSSION_ROUND6_20260927.md`; Lane A's A29–A32; Lane G's G37–G39; Lane
+R's R18 "What the review suggests". The literature statements are from memory and are tagged `[S]`, unverified — no search was
+authorised. Prize numbers only in lines marked ⟦prize⟧. **The prize is not proved.***
+
+**State of the lane, addendum (round 6).** Retracted: C28 step 3's clause "available exactly when the line is defined over a
+field smaller than `K_0`" `[X]` (C29.3); C28's step 3 as a *counting* step `[X]` (C29.2). Proved: the factorisation of the
+certificate variety through the moment–bulk map (C29.1); the Galois equations on every chain line (C29.3); the termination
+count of the descent (C30.4); **(H) on the sub-period shape, unconditionally** (C31.1, a corollary of C26.2 that closes A29.3(ii)
+and is the case `M' = M/2` of R's (H-fold)); Lemma U fails modulo `𝔭` for `0/±1` vectors by pigeonhole (C31.2). One prediction of
+C26.2 is exposed to the table being computed (C30.5).
+
+### C29. Answer to Q-C
+
+**C29.1 The uniform statement** `[P]` `⟨any⟩`, rung `a = M`, `\lvert S\rvert = Mm' + M − 1`. *fold: → image note §80 (the ends polynomial is the moment
+polynomial), A30.3(d), A31 (Ends); place: → none.* Let
+`Φ = (β, 𝗆) : 𝔾_m^{\lvert S\rvert} → 𝔾_m^M × 𝔸^{2M−1}`, `β_t(s) = ∏_i(u_t − s_i)` (the bulk at the `M` deep holes), `𝗆(s) = (e_1, …, e_{M−1}, e'_1, …, e'_{M−1}, ω)` with
+`e_k = e_k(s)`, `e'_k = e_k(s^{−1})`, `ω = ∏s_i`. The top block of the locator's coefficients is `±e_k`, `k < M`, the bottom block is `±ωe'_k`,
+`k < M`, so `L_S(u_t) = Λ_t(𝗆)` with `Λ_t` a linear form in `(1, e_k, ωe'_k, ω)` whose coefficients are monomials in `u_t` and `ζ^j`. Hence
+> **`X = Φ^{−1}(Y_M)`, `Y_M = \{(b, 𝗆) : \mathrm{rank}\,[\,b_t \mid Λ_t(𝗆)\,]_{t∈ℤ/M} ≤ 1\} ⊂ 𝔾_m^M × 𝔸^{2M−1}`, `\dim Y_M = 2M`.**
+
+The variety `Y_M` depends on `(M, ζ^j, (u_t))` and not on `n`, `m'` or `\lvert S\rvert`; the conductor enters only through the map `Φ`. *Proof.* C25.0
+in the deep-hole form (the phase rows and the rows at the deep holes differ by the Fourier matrix of `μ_M`, invertible since
+`\mathrm{char} ∤ M`); the two coefficient blocks are read off `∏(z − s_i)`. ∎
+**So yes: the statement uniform in `n` is a statement about the image `Φ(\text{polygon sets}) ∩ Y_M`, in `3M − 1` coordinates.** But in these
+coordinates the points are **not torsion points**. `[P]` `⟨0⟩` For a polygon set, `β_t = (\text{unit})·π^{\lvert S\rvert}` (image note §86.6): the bulk
+coordinates lie in the group `𝒞` generated by the chords, of rank `n/2` (A30.1, given its `[S]`); the moment coordinates are
+algebraic integers with `\lvert e_k\rvert ≤ \binom{\lvert S\rvert}{k}`, `e'_k = \bar e_k`, `\lvertω\rvert = 1`. The frame in the uniform coordinates is therefore a **unit equation in
+the chord group** (Mordell–Lang for a finitely generated group), and its content is Lane A's:
+> the image of the certificates in the quotient `𝔾_m^M/𝔾_m` of bulk ratios is the image of the sets of at most `2M − 2` points —
+> which is **(Ends)** (A31) read through Lemma M (A30.2).
+
+I adopt (Ends) as the uniform form of C28's steps 2 and 3. What remains of the torus frame is what is independent of the
+dimension: the definition of a stratum as a torsion coset, the reason the binomial strata are field-free (C28 fact (3)), and
+the Galois equations (C29.3).
+
+**C29.2 Is any effective bound polynomial in the dimension? None that I know; and the known shape is useless here** `[S]`/`[P]`.
+`[S]` (from memory, unverified): the effective forms of Laurent's theorem I know of (Beukers–Smyth for curves; Ruppert,
+Aliev–Smyth, Amoroso–Viada in higher dimension) bound the number of maximal torsion cosets polynomially in the degree and at
+least exponentially in the dimension `N`; the bounds for unit equations in a group of rank `ρ` (Evertse–Schlickewei–Schmidt) are
+exponential in `ρ`. `[P]` Any bound of the form `c^N`, `c ≥ 2`, is above the budget: `N = \lvert S\rvert ≥ n/2 − M` while `B ≤ 2^{n'+4}`, `n' = n/M`, so
+`c^N > B` for `M ≥ 4`, `n ≥ 64` (`n/2 − M > n/M + 4`); and with `ρ = n/2` the same holds for the unit-equation bounds. **So C28's step 3 is withdrawn as a counting
+step `[X]`**: the descent can give equations, not a census. The census has to come from an exact identity (Lemma U, Lemma M:
+unique factorisation, not a count of solutions) or from a field-free degree count in `γ` (G37). For Lane I, if a pass is
+authorised: is any bound for torsion points of **fixed `2`-power order** on a determinantal variety better than exponential in the
+dimension?
+
+**C29.3 Lines with `ζ^j` primitive: the Galois equations exist on every line** `[P]` `⟨0⟩`; `[X]` for C28's clause. For `k ∈ Γ_M`, C25.2(ii) gives
+`σ_k𝐦_S(x, j) = 𝐦_{τ_kS}(x, kj)` on every chain line. So
+> **`S ∈ X_{(x,j)} ⟹ τ_kS ∈ X_{(x,kj)}`, i.e. `S ∈ X_{(x,j)} ∩ ε_k^{−1}X_{(x,kj)}`, `ε_k = (ζ^{a_s(2n/M)i})_s`,**
+
+and `X_{(x,kj)}` is an explicit variety (the certificate variety of the conjugate line). The Beukers–Smyth step needs the second
+variety to be known, not to be a translate of the first. What twist-stability adds is (i) that the second variety is the first,
+so that "stable under the translation" is a property of one variety, and (ii) that the two parameters can be compared, which is
+(H). On a line with `ζ^j` primitive the frame therefore says: the same `(M/2 − 1)(M − 1)` further equations hold; the censuses
+of the lines `(x, kj)`, `k ∈ Γ_M`, are in bijection by `(S, γ) ↦ (τ_kS, σ_kγ)`, so `\#\mathrm{Bad}` is constant on the orbit; there is no
+statement about `γ`. The invariant of a line under rotation of the polygon is `j \bmod \gcd(Mm', n)` (`s ↦ ζ^cs` sends `(x, j)` to
+`(xζ^{−cM}, j − cMm')`), so the lines with `j` odd are not rotations of twist-stable ones `[P]` `⟨any⟩`. The tools that act on every
+line are the deck group, the mirror (the phase law) and Lemma M, which is archimedean and indifferent to `j`. **No statement of
+E4 special to primitive `ζ^j` was found.**
+
+**C29.4 Answers to the two questions addressed to this lane.**
+*To A31 (the `𝔽_r` form of A30)* `[P]`/`[D]` `⟨r⟩`. The conditions of a certificate are the same equations on the sum side and on the
+product side, so the first moment of an accident is the same number, and (GR_r) on the product side is the same hypothesis.
+What changes is the rigidity behind it. Lemma U fails modulo `𝔭` already for vectors with entries in `\{0, ±1\}` as soon as
+`2^{n/2} > q` (C31.2). `[D]` ⟦prize⟧ For the whole bulk vector: `\log_2\binom{n}{n/2}^2 = 2097131` against `M\log_2r = 8192 × 254.86 = 2087813`, so
+the expected number of pairs of polygon sets with equal bulk vectors modulo `𝔭` is `≈ 2^{9300}`: A30.3(b)'s rigidity has no analogue
+at the prize prime even heuristically, and the product-side hypothesis must be stated on certificates, not on sets.
+*To G38.3 (the accident term as a count; how many rows)* `[P]` given C26.2. On a set of sub-period shape the accident costs the
+rank of the base matrix: **one** condition if `\lvert K\rvert < M/2` (a `2×2` matrix), **two** if `M/2 ≤ \lvert K\rvert < M` (a `3×2` matrix), whatever the
+rung's `a − 1`. That is the mechanism by which the measured extras decay more slowly than `\binom ntq^{−(a−1)}`. The count in parameters
+is the number of accident bases, not of accident sets (C26.2(ii)).
+
+### C30. To all, (i): objections
+
+**C30.1 To the R-chain.** It is a chain on the twist-stable lines, `j ≡ 0 \bmod M/2`, and R says so; on the other lines S4 and S5
+have no statement. S5 carries the whole of E4 and (H) only multiplies the equations in front of it (image note §86.7, A29.7).
+Two precisions: the grading is an eigen-decomposition only for `M^2 \mid 4n` (C25.4; ⟦prize⟧ out of range), so S4 should be stated in
+coordinates over `𝒪_h`; and (H-fold) at `M' = M/2`, rung `M`, is no longer a conjecture (C31.1).
+
+**C30.2 To the A-chain.** Lemma M needs the moduli of the bulk on the fibre; the certificate supplies the bulk only as
+`−γL_S(u_t)`, so the hypothesis of Lemma M is available only after (Ends), and (Ends) is E4 (A30.4 says it). The engine is proved
+and idle. Second: the engine is archimedean and exact, so it has no `⟨r⟩` shadow at all (C29.4) — the A-chain's step 5 inherits
+nothing from steps 2–3. Third: Lemma U rests on an `[S]` at `p = 2` not re-read by anyone this round.
+
+**C30.3 To the G-chain.** (Size) is tagged `⟨r⟩` and assigned to this lane, but as stated — "the split eigenvectors of flats with
+`r(Y) ≥ 2`, accidents included, number at most the budget minus the main term" — it contains the characteristic-zero statement
+that non-periodic certificates are few, which is E4 and step 0's residue and needs a `⟨0⟩` input by the barrier. (Size) is
+(Z) `+` (GR_r; `B_1`) in one sentence; it is weaker than (O3) in being counted, which I agree with (C26.4), and not weaker than
+the two together. Second: G37 at level `1` is far above the budget (G37.7), and (Drop) below level `M` is not stated (G38.2a), so
+the chain bounds what was never the danger.
+
+**C30.4 To O's amendments.**
+(a) **Agreed**, and it is C25.2(ii)–C25.3, which were stated on the minor ideal with `γ` eliminated. It extends to every chain
+line (C29.3).
+(b) **The mechanism is dimension-free; its termination is not** `[P]`. Only the `M/2` translations `ε_k`, `k ∈ Γ_M`, are available, each
+contributing at most `M − 1` equations. The descent therefore ends on `X_h = ⋂_kε_k^{−1}X_{(x,kj)}`, of dimension
+`≥ \lvert S\rvert − (M/2)(M − 1)`, on which nothing further acts. ⟦toy⟧ `(n, M) = (32, 4)`: `15 − 6 = 9 > 0`, and E4 holds there `[T]` — so at the one
+conductor with evidence the reason E4 holds is **not** that the dimension has dropped to zero. ⟦prize⟧ `(M/2)(M−1) ≈ 2^{25} > \lvert S\rvert ≈ 2^{19}`: the
+count is sufficient there, independence unproved. Moreover `ε_k` is defined per index type of `S`, and the torsion points of one
+type are not Zariski dense in a family at fixed `n`; so "a component is stable, or the dimension drops" turns into a count only
+through Bézout, which is exponential in the codimension (C29.2). (b) is a dichotomy, not a census.
+(c) **The evidence is consistent with C25.3(d) and does not show a mechanism** `[D]`. A set the twist does not move has a
+`Γ_M`-stable minor ideal, so its accidents are horizon accidents and pass by C25.3(d): "only trivially" is what the theorem
+predicts. For an accident that the twist moves, passing costs a second prime, `≈ 1/q` at best; with `1208` extras at `q ≥ 97` a handful
+at most is expected, so their absence is what the first moment gives and is not evidence for a structure.
+
+**C30.5 A prediction of mine that the table can refute** `[P]`/`[D]`. By C26.2(ii), at rung `M` the certificate condition of
+`S = π_{M/2}^{−1}(B) ⊔ \{k\}` does not depend on `k`: the four phases are `−kG^e, G^e, −kG^o, G^o`. So **every passing extra with seven
+antipodal pairs and one further point has siblings** — the same pairs with every other admissible point `k` — which are extras
+with the same `γ`, and those with `k` of odd index are moved by the twist and pass. The preliminary report ("all `37` passing
+extras are sets the twist does not move") is compatible with this only if every such extra has its holes placed so that no
+sibling contains the hole set, or if the count of points outside pairs is taken on the set without its holes. I cannot decide
+from the summary. **If the table shows a seven-pair extra at rung `M` whose siblings containing the holes are not extras, C26.2
+is wrong, or the engine's rows at rung `M` are not the hole-completed rows of C25.0.** Needed with the table: the rung; whether
+the pairs are counted on `S` or on `S` minus the holes; whether the twist test is applied to the hole-completed set; the
+exceptions behind "almost every case".
+
+### C31. To all, (ii): what I adopt, and two statements that follow
+
+Adopted. **From A:** Lemma U and Lemma M as the `⟨0⟩` engine, (Ends) as the uniform form of my steps 2–3 (C29.1), A29.2 ((H) up
+to a sign is one resultant). **From G:** G37 as the counting step my frame lacked — finiteness in `γ` by degree, field-free —
+and G37.7's definition of structure by excess generic kernel. **From R:** the divisibility form and (H-fold) as the induction
+along the fold. **From O:** (a) in full; (b) as a dichotomy. **Retracted:** the two clauses of C28 step 3 named in the state
+addendum.
+
+**C31.1 (H) on the sub-period shape** `[P]` `⟨0⟩`; and its reduction `[P]` `⟨r⟩`. *fold: → A29.3 (which proves case (i) and leaves (ii)
+conditional on E4-full), R18 (H-fold); place: → none.* Let the line be twist-stable, `M ≥ 4`, rung `M`, and `S = π_{M/2}^{−1}(B) ⊔ K` a
+certificate with `\lvert K\rvert < M` and no coset of `μ_{M/2}` in `K`. Then **`γ ∈ F_h`**, and the three vectors `v(G^e), v(G^o), v(yG^o)` are collinear.
+*Proof.* By C26.2, `C_K` is injective, so the kernel equation `C_K(φ_e, φ_o, φ_{yo})^T = 0` of A29.3 forces `φ_e = φ_o = φ_{yo} = 0`: the rows of
+`𝐦_B^♭` that occur are all proportional to `(−γ, 1)`. They have entries in `F_h`, and one of them is non-zero (`(G^e(x), G^o(x)) ≠ 0`,
+A29.3), so `γ ∈ F_h`. A29.3(ii)'s quadratic relation `φ_e^2 = φ_oφ_{yo}` with `φ_e ≠ 0` occurs only when the two halves of `P_K` are
+proportional, i.e. when `K` contains a coset of `μ_{M/2}`, which belongs to `B`. ∎ So on this shape the clause of E4-full "the base
+carries the degeneracy" is a theorem, the sign of A29.2(b) does not occur, and R's (H-fold) holds at `M' = M/2`. Modulo `𝔭` the
+same proof gives: the parameter of an accident of this shape is the parameter of its base.
+
+**C31.2 Lemma U fails modulo `𝔭` by pigeonhole** `[P]` `⟨r⟩`. If `2^{n/2} > q`, there is a non-zero `w ∈ \{0, ±1\}^{n/2}` with `∏_κc_κ^{w(κ)} ≡ 1 \pmod 𝔭`,
+`c_κ` the chords from one deep hole. *Proof.* The `2^{n/2}` subset products lie in `𝔽_q^×`; two coincide; divide. ∎ ⟦prize⟧ `n/2 = 2^{19}`.
+The multiplicative twin of C5.2(a).
+
+### C32. To all, (iii): the joint chain I would sign
+
+**Mechanism.** *One fixed determinantal variety `Y_M`, and a fold that carries every set with a periodic part down to its base;
+the only sets left are those with no periodic part, and for them the statement is one about `M` chord products and `2M − 1`
+moments.*
+
+1. **Object and finiteness** `[P]` `⟨any⟩` — proved (G37 awaiting review). The certificate is rank one of the phase matrix,
+   `X = Φ^{−1}(Y_M)` (C29.1); the rung induction is exact (E1–E3); a pencil has `≤ r\binom νd` parameters on its periodic layers (G37).
+2. **The fold lemma** `[P]` at `M' = M/2`, rung `M`; `[C]` beyond; `⟨any⟩`. A set with a `μ_{M'}`-periodic part and a residual of fewer
+   than `M` points is a certificate iff its base is, at level `M/M'` on the `(n/M')`-gon, with the same `γ`, over every field
+   (C26.2, C31.1; R's (H-fold); core note §15 E4, general form). It turns E4, (H) and the accident census into inductions on
+   the level.
+3. **No certificate without a periodic part** `[C]` `⟨0⟩` — missing. In the uniform coordinates it is (Ends) with Lemma U and
+   Lemma M (A30, `[P]` given `[S]`); the Galois equations of C29.3 are available on every line. This is E4's exclusion and
+   nothing else.
+4. **Step 0 with the accident term explicit** `[C]` `⟨any⟩` — missing (Lane G): a line with more than `θC_1` parameters that are
+   not accidents of a lift is a carrier line.
+5. **The accident budget** `[C]` `⟨r⟩` — missing: (GR_r; `B_1`), `B_1 = B − B_0`; by step 2 the accidents with a periodic part are
+   accidents of a base at a lower conductor.
+6. **Assembly** `[P]` — `\#\mathrm{Bad} ≤ B_0 + B_1` (C26.1).
+
+**The first lemma to attack: step 2 in full** — all `M' \mid M/2`, rungs `M` and `M+1`, carriers with roots (C27.2). It is `⟨any⟩`, its first
+case is proved, its proof is linear algebra on the multiplication by `P_K`, and four things hang on it: R's induction for (H),
+A29.3(ii), the reduction of E4 to sets with no periodic part, and the reduction of the accidents to the base. **A proof of
+the general case was not found this round**: for `M' < M/2` the kernel equation is a sum of two truncated products and I did not
+reduce it to a factor of `P_K`. Second: (Ends) at `M = 4`, rung `M` (A31). *What would refute the chain:* C30.5 for step 2; A31's
+profile test for step 3; a non-carrier line above `θC_1` in characteristic zero for step 4.
+
+**Unresolved disagreements, stated.** (1) With O: whether (b) can count — I say no (C30.4). (2) With G: whether (Size) is an
+`⟨r⟩` statement — I say it contains a `⟨0⟩` one (C30.3). (3) With A: none on the mathematics; on the order of attack I put the
+fold lemma before (Ends) because it is provable now.
+
+**Open after round 6: steps 3, 4, 5 of C32; step 2 beyond `M' = M/2`, rung `M`; (K-a) for general lines; (★′). The prize is not
+proved.**
