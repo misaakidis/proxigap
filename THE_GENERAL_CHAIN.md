@@ -151,6 +151,8 @@ What the chain says to a STARK implementer:
 | **ℤ-safety(3)** — no pair-free `T`, `|T| ≥ 3`, has `e₃(T) = 0` over `ℤ`, every `h = 2^m` | **`[P]`** (§79) |
 | mass bound at every rung, `|T| ≤ C(j)` independent of `h` | `[P]` (§77, §81(d)) |
 | ℤ-safety(`j`), `j ≥ 4` | `[C]` — finite step open past a half of size 3 (§80) |
+| `(K1)`/`(Θ1)` on every pair-free arithmetic progression `a + b[0,r)`: `v(e_j) = 2^{v₂ b}Σ_l 2^{l−1}c_l ≤ h − 2^{v₂ b}`, depth 0 (Wagon–Wilf's reach, NS1005 §10(b)) | `[P]` |
+| Wagon–Wilf 1994 as a route to `(K1)`/`(Θ1)` beyond APs (NS1005 §10(c)) | `[X]` — Lemma 1 on a general `T` is NS1005 §5; Lemma 2 needs a cyclotomic factorisation absent off APs |
 | **non-lacunarity of `F_T`** (all rungs at once, O026 §99) | `[T-enum]` at `N = 16, 32, 25, 27` (every set), `49` (`n ≤ 7`); `[C]` |
 | the unit criterion `σ₃(e₁) = e₁(p₂ − e₂)`; Kummer + mass law as one parity (§98) | `[P]` |
 | the transfer bound: `p`-silent fraction `≤ \frac12\log_p C(n,3)` (§100) | `[P]` |
