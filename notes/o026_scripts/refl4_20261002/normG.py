@@ -36,9 +36,10 @@ def factor(N, bound=200000):
             out[p] = out.get(p, 0) + 1; N //= p
         if N == 1: break
     return out, N
-n = int(sys.argv[1]); R = ring(n)
-for ks in eval(sys.argv[2]):
-    g = G2_elem(n, ks, R); N = norm(g, n, R)
-    kb = [((k + n) % (2*n)) - n for k in ks]
-    fac, rest = factor(N)
-    print(f"ks={ks}: v_2(N)={fac.get(2,0)}  w0={w0_shadow(kb)}  | odd accident primes (p: multiplicity) = { {p: e for p, e in fac.items() if p != 2} }  | unfactored cofactor digits: {len(str(rest))}")
+if __name__ == "__main__":
+    n = int(sys.argv[1]); R = ring(n)
+    for ks in eval(sys.argv[2]):
+        g = G2_elem(n, ks, R); N = norm(g, n, R)
+        kb = [((k + n) % (2*n)) - n for k in ks]
+        fac, rest = factor(N)
+        print(f"ks={ks}: v_2(N)={fac.get(2,0)}  w0={w0_shadow(kb)}  | odd accident primes (p: multiplicity) = { {p: e for p, e in fac.items() if p != 2} }  | unfactored cofactor digits: {len(str(rest))}")
