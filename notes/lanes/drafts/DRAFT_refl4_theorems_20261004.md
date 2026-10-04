@@ -1439,3 +1439,37 @@ the norm (iv): a configuration one fold down is the norm of the configuration, a
 rotates the hole square and acts on the certificate's value by `−1` (Θ26.2). Property S (Θ29.2) says that on a vanishing coset every pair is invisible (collision), tangent to a hole
 (root relation: the pair's chord passes through a pole of `R`), or linked through another pair; the residue identity Θ30.2 moves the whole statement from the four holes to the `n_1`
 antipodes, where it reads: *the sum over the points of the residues of `W·R/(z^4+1)` at their antipodes never vanishes on an admissible torsion configuration.* **The prize is not proved.**
+
+---
+
+## Θ31. Backtracking from the one proved case: the diagonal expansion, where the configuration enters only through its depths `[P]`/`[D]` (2026-10-04, last; general)
+
+**Θ31.0 What the proof of `n_1 = 5` actually does** `[D]` (main draft §4). It strips the Vandermonde, writes every admissible point as `σ_i = t(1 + δ_i)` with `t = ζ_{2n}` and `v(δ_i) ≥ 4`,
+computes the symmetric part on the **diagonal** `(x, …, x)` as a one-variable polynomial with exact valuation `20` at `x = t`, and shows every off-diagonal Taylor term is smaller.
+The class condition `k ≡ 1 \pmod 4` is exactly what makes the configuration a `2`-adic cluster: `σ_i/t = ζ^{k_i−1} ∈ μ_{n/2}`, so **every admissible configuration is the diagonal point `t`
+times a configuration two folds down**, `σ = t·ω`, `ω ∈ μ_{n/2}^{n_1}`, `δ_i = ω_i − 1`, `v(δ_i) = d_i := 2^{v_2(k_i − 1)} ≥ 4` (the point's *depth*).
+
+**Θ31.1 The diagonal expansion** `[P]`. Expanding the translated certificate `Φ(t·x)` at `x = 1`:
+> **`Φ(σ) = Σ_{m ∈ ℕ^{n_1}} M_m(t)\,δ^m`,  `M_m(t) := Σ_α Φ_α\,t^{|α|}∏_i\binom{α_i}{m_i} ∈ ℤ[i][t^{±1}]`,**
+a finite sum of **twisted moments**: one-variable Laurent polynomials in `t` of degree at most that of `Φ`, depending on `n_1` only, symmetric under permutations of the multi-index.
+At `t = ζ_{2n}` with `n/2` larger than the exponent range, the quarter-fold of `M_m` is injective, so by Θ26.1 **`v(M_m(t)) = \tfrac n2 s_m + m^*_m` with `s_m = \operatorname{cont}_ε(M_m)` and
+`0 ≤ m^*_m ≤ 8n_1`**, both independent of `n` and of the configuration. Hence
+> `v(Φ(σ)) = \min_m\big[\tfrac n2 s_m + m^*_m + Σ_im_id_i\big]` whenever the minimum is unique, and the competition is confined to the multi-indices of **minimal content** `s_{\min}`
+> with `Σ_im_id_i < n/2 − 8n_1`: a finite tie problem in the depths `d_i` with coefficients that are fixed one-variable polynomials.
+The configuration enters only through its depths and through the ties between terms of equal valuation — the "ties" of L11 and the pair sums `v(σ_i − σ_l) = \min(d_i, d_l)` or more
+(`δ_i − δ_l`) of Θ10.1 are the second-order data of this expansion. `(Core₂)` at large horizons is the statement that the reduced sum over the minimal-content multi-indices, a fixed
+polynomial in `(t, δ)` modulo `ε`, does not vanish at `(ζ_{2n}, ω − 1)`.
+
+**Θ31.2 The diagonal four-hole form** `[P]`. On the diagonal `y_i = y = x + x^{−1}`, `z_i = z = i(x − x^{−1})`, `e_k = \binom{n_1}{k}y^k`, `L_s = (s\sqrt2 − y)^{n_1} = (−1)^{n_1}x^{−n_1}(x − h_s)^{n_1}(x − \bar h_s)^{n_1}`
+(`h_s + \bar h_s = s\sqrt2`, the two holes on the `y`-edge `s`), and the certificate is
+> **`M_0(x) = Φ(x, …, x) = x^{−2n_1}(x^4 + 1)^{n_1}\,Σ_{h^4 = −1}K_h(x)\Big(\dfrac{x − h}{x + h}\Big)^{n_1}`,**
+`K_h(x)` the moment prefactor `W_h` of Θ17 on the diagonal, a polynomial of degree `≤ 4` in `x^{±1}` with coefficients polynomial in `n_1`. Its zeroth layer is `16(n_1^2 − 1)`, of valuation
+`≥ 7n` (`8 \mid n_1^2 − 1`), so the diagonal valuation is decided by the first layer `−2n_1Σ_hK_h(t)\,t/(t + h)`, at valuation `≈ 4n_1 + n − 1 + v(Σ_hK_h(t)t/(t+h))`: the value "between `n`
+and `4n`" seen by the lanes is the first layer of the diagonal, and the content `s_0` of `M_0` is the number of folds the diagonal itself is structured.
+
+**Θ31.3 The program this sets** `[D]`. (i) `M_0` in closed form for every `n_1` from Θ31.2 (one variable; `K_h` from Θ17 with `p_k = n_1x^k`), its content `s_0` and fine digit `m^*_0`;
+(ii) the first-order moments `M_{e_i}(t) = \tfrac1{n_1}·x\,\tfrac{d}{dx}M_0` by symmetry, and the second-order ones from the Hessian of `Φ(t·x)` at `x = 1`, again one-variable; (iii) the tie
+rule: which depth patterns `(d_i)` make two minimal-content terms collide, and the carry they produce — this is where collisions `k_i ≡ k_l \pmod{2^r}` (equal depths and equal `δ`'s to
+higher order) and the near-certificates live. The five-pair proof is steps (i)–(iii) with the Vandermonde removed first (`𝒮(x,…,x) = (x^4−1)^3(x^8 − 62x^4 + 1)`, content `0`, fine digit `20`,
+orders `1`–`3` even, orders `≥ 6` beyond `24`). Done uniformly in `n_1`, this is a proof of `(Core₂)` at every horizon above an explicit bound, with the diagonal as the attractor (Θ27.1)
+and the depths as the charges. **The prize is not proved.**
