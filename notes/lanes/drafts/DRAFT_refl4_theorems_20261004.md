@@ -522,3 +522,24 @@ block's roots of unity, and its vanishing is a vanishing-sum statement decided b
 therefore reduced to a finite list of block-factor equations in roots of unity of order `≤ 16`, one per block type**, with no `2`-adics, no horizon and no census; the
 remaining work is to write the factor table for all block types (a symbolic computation on the Pell expansions) and to treat the exceptional root-of-unity patterns that solve
 a modulus-one equation by a second direction. **The prize is not proved.**
+
+**Θ11.9 Kronecker closes the modulus-one case, and the Galois lane's verification** `[P]`/`[T]` (2026-10-04, later).
+*Kronecker.* On a component the block condition of Θ11.7 is the algebraic identity `e_1(ω)\,e_1(ω^{−1}) = 1` with `ω_j` roots of unity; since every embedding of a
+cyclotomic field commutes with complex conjugation and `ω^{−1} = \bar ω`, the algebraic integer `s := e_1(ω) = Σ_{j∈T}ω_j` has `|s^{(σ)}| = 1` in **every** embedding, so by
+**Kronecker's theorem `s` is a root of unity**, `s = η ∈ μ_{16}` (it lies in `ℚ(ζ_{16})`). Then `Σ_{j∈T}ω_j − η = 0` is a vanishing sum of `|T| + 1` roots of unity of `2`-power
+order, hence antipodally balanced (L10.1): `|T|` is odd and **`T` consists of `(|T|−1)/2` antipodal pairs and one point `ω_{j_0} = η`** — merges. So the exceptional patterns of
+Θ11.7 do not exist: **every two-block family (a pair strictly above an odd block) is a vanishing datum only on its merge components, for every root-of-unity pattern.** The
+same argument disposes of every block factor of the form `|e_1(ω_T)|^2 − 1`, and of `e_2(ω_T) = 0 ⟺ e_1(ω)^2 = p_2(ω)` (a vanishing sum of `t^2` roots of unity) — each block
+factor equation is a vanishing-sum-of-roots-of-unity statement and the antipodal theorem lists its solutions.
+*Verification on the exact support* (Galois lane, Γ14.5, harness check `m'`, by message): the face in direction `(6,6,−5,3,2,1,1)` is exactly `2(1 + u_{12})(1 + u_{67})^2` times a
+monomial (coefficients `2, 4, 2 ⊗ 1, 1`), as Θ11.5 predicts; with the bottom pair negative the same with sign `−`; `(6,6,−5,3,2,−2,−2)` gives `2(1+u_{12})(1 − σ_5^2(σ_6+σ_7)^2)`,
+whose second factor is a modulus-one condition on `σ_6 + σ_7` that `2`-power torsion cannot satisfy (a three-term vanishing sum); the receded faces of killed ties
+`(6,4,4,2,1,−1,−3)`, `(6,4,4,2,2,−1,−3)`, `(6,4,4,2,1,−3,−3)`, `(6,4,4,−1,−1,−2,−3)` are `−2(1+u_{23})(1 − σ_5^2σ_6^2)`, `2(1+u_{23})`, `−2(1+u_{23})(1+u_{67})`,
+`2(1+u_{23})(1+u_{45})^2` — merge factors throughout, with the mirror relation `σ_6 = ±σ_5^{−1}` (never admissible, `k_6 ≡ 3`) as the only other zero; and on the
+three-dimensional family `σ_{17} = ζ_8^{odd}σ_1`, `σ_{33} = ±iσ_1`, `σ_{49} = ±iσ_{17}`, `σ_{37} = ±iσ_5`, with `σ_1, σ_5, σ_9` free (`32` sign cosets), **every face exposed by
+the directions `(a,a,a,a,b,b,c)` is nonzero on all `32` cosets** — the face lemma then gives `Φ_7 ≢ 0` on each, i.e. the couples-plus-lone-point family is not a certificate
+family at any conductor for any sign pattern `[T]`, which is Θ11.7's conclusion extended to the lone point free.
+*Status of `(MR_7)` after this.* Proved: couple-free lattices whose rational span contains no edge direction of `𝒩(Φ_7)` (vertex faces, Θ11.1); pure couple lattices (Θ11.5);
+two-block families, the near-certificate family included (Θ11.7 + Θ11.9, verified Γ14.5). Remaining, both finite and symbolic: lattices whose rational span contains a
+linked edge direction of `𝒩(Φ_7)` — the edge polynomial along it must be divisible by `u^m − ε`, which the edge list of the exact support decides — and the general block
+structures of Θ11.8, each a product of block factors with the antipodal theorem listing their zeros. **The prize is not proved.**
