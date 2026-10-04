@@ -590,3 +590,38 @@ every `n_1`, merge rigidity on every block-balanced lattice whose partition is n
 *Remaining, both independent of `n_1`:* (a) Lemma E's open cases — one finite table; (b) lattices with `\dim Λ^⊥ <` number of blocks (linked relations that constrain the block
 weights), where the direction's order and signs are not free and a killed direction needs the receded face, whose formula is the sub-maximal terms of the same Pell expansions
 (not computed here); the one-dimensional case (`\operatorname{rank}Λ = n_1 − 1`) is the only one where no freedom at all is left. **The prize is not proved.**
+
+**Θ14.6 Lemma E proved** `[P]` (by hand; the method is the antipodal theorem in the form `(x^8 + 1) \mid C_k(x)`). Write `ω_j = ε_jζ_{16}^{ā_j}` with `ā_j ∈ \{0,…,7\}`
+distinct (Klein-free) and `ε_j = ±1`, and `C_k(x) := Σ_{|J|=k}ε_J x^{Σ_Jā}` (so `e_k(ω) = C_k(ζ_{16})`); `e_k(ω) = 0` iff `(x^8+1) \mid C_k` iff the signed counts `c(s)` of `k`-subsets with
+integer sum `s` satisfy `c(s+8) = c(s) − c(s−8)` for all `s` (the quotient has degree `≤ 7k − 8`). Rotations `ω ↦ ζ_{16}ω` and the Galois twists `ω ↦ ω^m` preserve vanishing,
+so a set may be moved by translations of `ℤ/8` and multiplication by `(ℤ/8)^×`.
+- *`e_2`, `t = 5`* (`\binom52 = 10`, first digit silent). `c(6) = c(7) = 0` and `c(s) = c(s+8)` for `s ≤ 5`. `c(7) = 0` with the four complementary pairs `\{0,7\},\{1,6\},\{2,5\},\{3,4\}`
+  forces `Ā` to contain exactly two full complementary pairs and one extra point `e`; in each of the six cases, `c(6) = 0` pins `e`, and then `c(8)` is a single `±1`
+  (`\{0,7,1,6,5\}: c(8) = ε_1ε_7`; `\{0,7,2,5,3\}: ε_3ε_5`; `\{0,7,3,4,e\}, e ∈ \{1,5\}`; `\{1,6,2,5,e\}, e ∈ \{0,4\}: ε_2ε_6`; `\{1,6,3,4,7\}: ε_1ε_7`; `\{2,5,3,4,1\}: ε_3ε_5`) against
+  `c(0) = 0`. Contradiction. Hence **`e_2(ω) ≠ 0` and, by `e_3 = e_5\overline{e_2}`, `e_3(ω) ≠ 0` for `t = 5`.**
+- *`t = 8`* (`Ā = ℤ/8`). `e_2`: `c(6) = ε_0ε_6 + ε_1ε_5 + ε_2ε_4` is a sum of three `±1`'s, never `0`. `e_3`: `c(18) = ε_5ε_6ε_7` (one triple) must equal `c(10) − c(2) = c(10)`, a sum
+  of six `±1`'s (`\{037\},\{046\},\{127\},\{136\},\{145\},\{235\}`), which is even. Contradiction.
+- *`e_3`, `t = 6`* (`\binom63 = 20`). Up to translation and units the removed Klein pair is `\{0,1\}`, `\{0,2\}` or `\{0,4\}`. For `Ā = \{2,…,7\}` the residue class `s ≡ 4 \pmod 8` holds
+  `N(12) = 3` triples, odd; for `\{1,3,4,5,6,7\}` the class `s ≡ 0` holds `N(8) + N(16) = 3`; the first digit kills both. For `Ā = \{1,2,3,5,6,7\}` every residue class is even and
+  the signed system must be solved: with `ε_1 = 1` and `a,b,c,d,e := ε_2,ε_3,ε_5,ε_6,ε_7`, the equations `c(9) = c(17) = 0`, `c(11) = c(3) = 0`, `c(8) = c(16)`, `c(12) = c(4) = 0` read
+  `ad = −bc`, `e = −ad`, `ac = bde`, `cd = −abe`, whose first three give `d = a`, `c = −b`, `e = −1`, and then the fourth reads `−ab = ab`. Contradiction.
+- *`e_2`, `t ∈ \{6, 7\}` and `e_3`, `t = 7`:* `\binom62 = 15`, `\binom72 = 21`, `\binom73 = 35` are odd — first digit. *`t ≤ 4`:* Θ14.4.
+> **Lemma E (i)–(iii) holds for every Klein-free subset of `μ_{16}`, i.e. for every block that can occur, for every `n_1`.** ((iv) is needed only in case B3 with the block of size `n_1 − 1`;
+> it holds by parity for sizes `3, 4, 5, 8` (`\binom t2 + 1` odd) and is not needed below.)
+
+**Θ14.7 The kill rule in block form, and the universal theorem** `[P]`. With all signs positive, `|w| = 2n_1 + 3 + 1 − 2 ≡ 0 \pmod 4` for odd `n_1`: **every top face is killed in
+the all-positive direction** (the Galois lane's "no vertex of degree `16`"). Flipping the sign of a whole block `T` changes `|w|` by `2(\#(J ∩ T) + [j_{max} ∈ T])` modulo `4`, so the
+top face can be made to survive iff some block has that count odd: **iff the top block is a pair, or the top two blocks are singletons.** When the lattice is block-balanced the
+order is free, so a surviving direction exists iff the partition contains a pair or two singletons; and in a surviving direction the block factors are `e_1` of blocks and the
+case-B brackets only (`e_3^{top} = u_{T_1}e_1(u_{T_2})` or `u_1u_2e_1(u_{T_3})`), which never vanish on Klein-free blocks (antipodal theorem; Kronecker for the brackets). Hence
+> **Theorem.** *For every odd `n_1 ≥ 5`, every admissible block-balanced lattice whose couple partition contains a pair or two singleton points is not a vanishing datum of
+> `Φ_{n_1}` on any component outside its merge components.* No census, no `2`-adics, no `n_1`-dependence: the face formula Θ14.2, the antipodal theorem and Kronecker.
+For `n_1 = 7` this covers every block-balanced partition except `4+3`, `3+3+1`, `6+1` (and the inadmissible `7`); for `n_1 = 9` all except `5+4`, `6+3`, `3+3+3`, `4+4+1`, `5+3+1`,
+`8+1`, `9`.
+
+**Θ14.8 What the universal case still lacks** `[D]`. Two things, both one symbolic computation on the same Pell expansions: (a) the **receded face** — the second layer of
+`𝒩(Π)` in a killed direction (every partition with no pair and at most one singleton; the Galois lane's extracted examples of killed ties all receded to merge factors, and its
+point-at-infinity face has the two-antipodal-pair threshold, which settles `6+1` for `n_1 = 7` `[T]`); (b) lattices with `\dim Λ^⊥ <` number of blocks, where the linked relations fix
+the block order and signs and the same two formulas (top face or receded face) apply with no choice. With (a) and (b) in hand the face lemma proves `(MR_{n_1})` for every `n_1`
+and every lattice; the elementary symmetric functions that can appear in a receded face are `e_k` with `k ≤ 4` of blocks of size `≤ 8`, so Lemma E's method decides them.
+**The prize is not proved.**
