@@ -1081,3 +1081,33 @@ proportionality classes; iterate. ∎ Root-blocking is a strong constraint: the 
 vertex of the convex hull of the exponent vectors. For a coset whose exponent vectors are in general position this fails, and for a curve it is the statement that the curve's
 exponents `a_i ∈ ℤ` contain, next to each extremal exponent `a`, the exponents `pa/q`: a lattice-of-exponents condition inside one line, which is where Θ18.5's edge polynomials
 take over. **The thin branch (dimension `≤ 3`) and the edge polynomials are now the only places where a sporadic family could live. The prize is not proved.**
+
+## Θ22. The curve branch in general: the shadow law and the coverage law `[P]` (2026-10-04, last)
+
+*The descent (Θ18–Θ21) ends on monomial curves `σ_i = ω_it^{a_i}`, `a_i ∈ ℤ∖\{0\}`, `ω_i` roots of unity of `2`-power order, merge-free (`a_j = a_i ⟹ ω_j ≠ −ω_i`). Two general
+laws govern `Φ ≡ 0` on such a curve; neither uses a case distinction.*
+
+**Θ22.1 The shadow law** `[P]`. Every `2`-power root of unity is `≡ 1` modulo the prime `π` above `2`, so `Φ(ω_it^{a_i}) ≡ Φ(t^{a_i}) \pmod π` coefficientwise, and with
+`G'' = Φ/2` (integral, with odd coefficients at every surviving vertex, since `Π_w = ±i^{|v_1|}`):
+> **`Φ ≡ 0` on the curve ⟹ `G''(t^{a_1}, …, t^{a_{n_1}}) ≡ 0 \pmod 2` in `ℤ[t^{±1}]`: every exact fibre `\{α : α·a = m\}` of the integer functional `a` contains an even number of
+> monomials with odd coefficient.** In particular the `±a`-faces of `𝒩(Φ)` carry an even number of odd coefficients, so they are not vertices (the face lemma again), and the
+> integer vector `a` must create exact collisions among the odd monomials of `G''` in every fibre. The higher digits follow by expanding in the displacements `ω_i − 1`:
+> `G''(ωt^a) = Σ_αG''_α\big(1 + Σ_iα_i(ω_i − 1) + ⋯\big)t^{α·a}`, so the `r`-th digit of the curve condition is the `r`-th-order moment of the fibres in the displacements —
+> exactly the collapse expansion of the `2`-adic lanes with the configuration's exponents `k` replaced by the curve's integer exponents `a` and `ζ − 1` by `ω_i − 1`.
+The curve condition is therefore the lanes' digit problem for an *integer* exponent vector, with no horizon: a curve with `Φ ≡ 0` would be a configuration whose certificate
+vanishes to **every** digit.
+
+**Θ22.2 The coverage law** `[P]`. Fix a point `i` on the curve and let `M := |a_i|`. The set `A_i := \{t : (ω_it^{a_i})^4 = −1\}` — the `4M` parameter values at which `σ_i` sits at a deep
+hole — is a coset of `μ_{4M}`. By the divisor lemma in one variable (Θ18.1 at a zero `t_0` of `D(h_0)`: three terms vanish at `t_0`, the fourth must), at every `t_0 ∈ A_i` either
+`W_{−h_0(t_0)}(t_0) = 0` or some `j` has `ω_jt_0^{a_j} = c\,ω_it_0^{a_i}` with `c ∈ \{−1, ±i\}`. For fixed `j` and `c` the latter is `t_0^{a_j − a_i} = c\,ω_i/ω_j`, a coset of `μ_{|a_j − a_i|}`
+(or a constant identity if `a_j = a_i`: a quarter-turn couple on the whole curve, `c = ±i`), and two cosets of subgroups of the circle meet in at most `\gcd` of their orders points. Hence
+> **`4|a_i| ≤ 3Σ_{j : a_j ≠ a_i}\gcd(4|a_i|,\,|a_j − a_i|) + \#\{t ∈ A_i : W_{−h_0(t)}(t) = 0\}` for every point `i` of a curve on which `Φ ≡ 0`.**
+When `W` does not vanish on `A_i` this is a pure Diophantine condition on the exponent vector `a`: the hole-visits of one point must be covered, with multiplicity three, by the
+exponent differences to the other points — a condition that fails for generic exponents (gcds equal to `1`) and holds only on the arithmetic lattices of exponents in which
+`|a_j − a_i|` shares large factors with `4|a_i|`, the one-dimensional shadow of the couples and root relations of Θ21. `W_{−h_0}` vanishing at a point of `A_i` is a condition on the
+moments at that point; vanishing on the whole coset `\{t^{a_i} = h_0/ω_i\}` is the divisibility `W_{−h_0}(t) ≡ 0 \pmod{t^{|a_i|} − (h_0/ω_i)^{±1}}`.
+
+**Θ22.3 Status** `[D]`. The curve branch is now two explicit laws on the integer exponent vector and the root-of-unity offsets: the shadow law (a digit problem with no horizon)
+and the coverage law (a gcd inequality from the four holes). Together with the extremal lemma (the point of largest `|a_i|` is root-blocked or gives a tie) they are the general
+replacement for the edge-polynomial enumeration of Θ18.5; what is not proved is that no exponent vector satisfies all of them off the merge locus. The thin branch (dimension
+`≤ 3`) obeys the same two laws applied to each of its free parameters. **The prize is not proved.**
