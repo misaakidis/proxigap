@@ -8722,6 +8722,44 @@
   "status": "MEASURED",
   "verified_how": "Measured against two positive controls that a null detector would fail. The blindness is also an identity rather than a statistic -- a cancelling pair leaves every numerator untouched -- so the 0/300 is confirmation of a fact, not an estimate of a rate."
  },
+ "K.cyclotomic.refl_holds_at_64_4_and_64_8": {
+  "concepts": [
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "evidence": [
+   {
+    "commit": "72934763",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md",
+    "kind": "COMPUTATION",
+    "measures": "close codewords fixed by the reflection lift on every reflection-invariant agreement set of N/2 + 1 reflection pairs, both axis classes",
+    "null": "a characteristic-zero certificate is a certificate modulo every prime, so absence at one prime is absence in Z[zeta]; expected accidents at the size binom(32,15)/q ~ 0.57",
+    "scale": "conductors (32,4), (64,8), (64,4) at primes 1000000033, 1000000321, 1000000513; scratch run refl.c, 8 cores, ~30 min per prime",
+    "verdict": "0 non-even at (64,8) and at (64,4) modulo 1000000513; 2 at (64,4) modulo 1000000321, a certificate at 2 of its 32 primes and at none above six further primes (chkE.py)"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.close_codeword",
+  "provenance": [
+   {
+    "anchor": "**So (Refl) holds at `(64, 4)` and `(64, 8)`, `θ = 0`** `[T]`",
+    "commit": "72934763",
+    "date": "2026-10-03",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "An exhaustive search of every reflection-invariant agreement set at n = 64 finds no non-even close codeword fixed by a reflection at levels 4 and 8 (theta = 0) in characteristic zero; the single non-even hit at one prime is an accident of that prime, absent at six further primes.",
+  "states": "M.refl4_closed_form",
+  "status": "MEASURED",
+  "verified_how": "exhaustive enumeration at each prime (draft section 1); not searched: codewords fixed by no reflection, lines with theta != 0."
+ },
  "K.method.a_commit_said_retracted_while_it_banked": {
   "concepts": [
    "C.naming_guard",

@@ -5154,3 +5154,76 @@ are real and unbanked.
 **GAP CLOSED.** Everything above `dafe5d9d` is now processed: batches 83–86 covered the mathematics,
 and the remainder are merge commits and corpus batches carrying none. `STATE.json` → watermark
 **`7f575a03`**, the head this batch started from; `batch: 86`.
+
+---
+
+## Batch 87 — 2026-10-04: GAP BACKFILL 5 opens; the Refl-4 lane (2026-10-03/04), walked from the head
+
+**The gap.** Watermark `7f575a03` (2026-09-18); head at start `70a30e7d`, at close `cdec00dc` — the head moved
+three times during the batch (theorems lane `038538b7`, draft §98 `787cd0f8`, Lucas L17 `cdec00dc`), all read
+before closing. 466 non-merge commits in the gap, none a corpus batch: **an increment far over 50, so a backfill,
+walked backwards.** Unlike earlier gaps this one is concentrated in a handful of growing notes (the orthocentre
+note alone has 225 commits, 1.1 MB), so the walk is **by note, newest lane first**, reading each note's blob at
+its last commit — which already carries every in-text `[X]` — and provenancing each node to the commit that
+introduced its section.
+
+**Bound: notes, not commits.** Six notes: `DRAFT_refl4_20261002.md` (§§1–6, 88–98 in full; §§7–87 by heading and
+commit message only), `DRAFT_refl4_lucas_20261004.md` (L9–L17 in full), `DRAFT_refl4_galois_20261004.md` (Γ1, Γ7,
+Γ12), `DRAFT_refl4_theorems_20261004.md` (Θ3–Θ6, Θ9), `REFL4_WHAT_TO_PROVE_20261004.md` (whole), and
+`MASTER_PLAN_20260927.md` (whole, for the object frame). ~110 commits. Every new node is `read_depth: NOTE` with
+pinned anchors, all checked against their blobs before writing.
+
+**Registered.** Objects `O.close_codeword`, `O.refl_configuration`, `O.refl_certificate`, `O.horizon_field`,
+`O.deck_group`, `O.reduced_imbalance` — each with a `NOT:` line, because three of them are confusable with
+September objects: the reflection certificate is not the record `e_j(T)`, the reduced imbalance is not the
+antipodal deficiency, and **"horizon" is overloaded** — `C.horizon` is the dual face where rung 0 is solvable,
+the October horizon is the folded polygon and its real cyclotomic field. Concepts `C.lucas_lehmer_fold`,
+`C.manin_mumford`, `C.newton_polygon` (the corpus had a Newton-polygon literature node, formulas and claims, and
+no concept — and `C.newton_map` is a different thing), `C.deck_descent`.
+
+**Banked.** 16 formulas in a new shard `formulas/refl4.json`: the Lucas–Lehmer form of the certificate and
+(Core₂) as `V_{n/8} ∤ P_k`; the fold law (mod 2 Frobenius, mod 4 the derivative); the tower identity
+`(c_n−2)∏(c_m+2) = −2`; the tie-free valuation in three bases (canonical: the reduced imbalance; the
+Eisenstein/tree form `equivalent-to` it, so it can never be counted as a second confirmation); the matching
+theorem; the torsion-coset form; the theorems lane's relation-lattice dichotomy; the certificate in the horizon
+field; norm × trace; the closed form; the five-pair factorisation; the wall-expansion inequality; the Boolean
+resonance; the trace criterion; and **`M.steep_zero_free_annulus` as a REFUTED tombstone** (killed by `a8984c66`).
+6 claims, 3 bridges, 4 new questions, 9 steps.
+
+**What the backwards order bought.** (Steep) was the stated target of four documents for a day and a half
+(draft §§17–88, `REFL4_WHAT_TO_PROVE` §2, Lucas L7–L8). Read from the head, it arrives already dead: the
+census that kills it (`a8984c66`, `43eee969`) is read before the sections that aim at it, so it is banked once,
+as a tombstone, and nothing rests on it. Same for the staircase reading of §91.3, corrected by §94 — not banked.
+
+**The synthesis this batch was asked for — the same mechanism under several names, now linked.**
+1. *The fold is one map in four dresses.* `B.dynamics.cyclotomic.lucas_lehmer_fold` (ISOMORPHISM): on
+   `c = 2cos 4φ` the fold is `T(c) = c² − 2`, which is `C.power_map` seen through `C.joukowski`, is
+   `C.frobenius` mod 2, and is `C.graeffe` on the generating polynomial. A question
+   (`Q.fold_entropy_is_place_dependent`) asks whether the corpus's oldest open contradiction — fold entropy
+   *nilpotent* (R62) vs *full shift* (R348) — is just this map read at two places.
+2. *Lam–Leung, third use.* The matching theorem (L10.1) is `K.combinatorics.416A_is_lam_leung` again — attested,
+   not re-minted — after 416-A (R426) and the wall-pair criterion (NS1003 §124). Bridge
+   `B.cyclotomic.combinatorics.certificate_is_a_matching`.
+3. *The tie-free formula, again.* `M.horizon_valuation_reduced` is `M.tie_free_coordinates` (superseded
+   2026-09) on a new object, with the reduction modulo `t^n + 1` that keeps every index in one octave — exactly
+   the hypothesis whose failure (a tie at `i` and `i + h`) killed the September node. Linked `kin` with a fence;
+   `Q.does_reduction_cure_the_wall_pair_tie` names the one re-run that would tell whether the September tie was
+   a coordinate artefact.
+4. *Galois trace = decimation = aliasing.* `B.signal.cyclotomic.galois_trace_is_decimation` makes
+   `B.coding_signal.aliasing` (a shared mechanism since August) an identity for the certificate.
+5. *A literature sweep not repeated.* Draft §93.3 proposed effective Manin–Mumford (Aliev–Smyth) as a route to
+   the prize size; `L.effective_manin_mumford_for_the_prize` (2026-09-16) had already verified the generic
+   bound dead by a doubly exponential margin, leaving only structure-specific routes. The new claim
+   `K.cyclotomic.reflection_manin_mumford_route_is_the_structured_one` records the reconciliation, and the
+   literature node's `about` now includes `C.manin_mumford` so the next lane finds it. The theorems lane's
+   dichotomy (Θ4.2) is exactly such a structure-specific route.
+6. *The content bound* is equivalent to (Core₂) by the product formula — found independently three times
+   on one day (draft §97.5, Lucas L15.3, theorems Θ6.1): one claim, three attestations.
+
+**Not banked, deliberately.** §§7–87 of the main draft beyond what the late sections restate (they are the
+ancestors of §§88–98, mostly `[D]` readings; the formulas that survived were banked from their final form);
+Γ8–Γ11 of the Galois lane in detail (the failing-fold anatomy — it lives in the refuted target's `why_closed`
+and in the questions); Lucas L0–L8 (dictionary and the shallow-regime theorem L7.3 — **owed**, it is a proved
+statement that limits where (Steep) could fail).
+
+**Lint:** 0 problems. `STATE.json` → backfill 5 open, cursor at the Refl-4 lane's first commit `72934763`.

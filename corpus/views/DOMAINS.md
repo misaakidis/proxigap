@@ -7,13 +7,13 @@
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 314 claim(s)
+- 315 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
 binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of unity, subset counting.
 
-- 79 claim(s)
+- 80 claim(s)
 
 ## `D.complexity` — computational complexity
 
@@ -25,7 +25,7 @@ NP membership, decidability, genericity-vs-hardness.
 
 Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric the program actually lives in.
 
-- 112 claim(s)
+- 118 claim(s)
 
 ## `D.dynamics` — dynamical systems / arithmetic chaos
 
@@ -49,7 +49,7 @@ ideal lattices, Ring-SIS, SWIFFT, short-vector questions.
 
 q-adic valuation, the ultrametric, digit expansions, the tree.
 
-- 101 claim(s)
+- 104 claim(s)
 
 ## `D.physics` — statistical physics
 
@@ -116,5 +116,8 @@ Nyquist sampling, mutual coherence, RIP, sparse recovery. Reached for when askin
 | B.coding_quantum.fri_is_qft | ANALOGY | D.coding ↔ D.quantum | The code is a one-qubit projector and FRI is the de-entangled QFT. | EXPLORATORY. The reading is exact enough to compute bond dimensions, but the divergence it opened returned one channel and a mis-aimed flagship (K.quantum.divergence_returned_almost_nothing). Not a proof route. |
 | B.coding_signal.aliasing | SHARED-MECHANISM | D.coding ↔ D.signal | Mutual coherence is zero and Nyquist is exact, so an arithmetic accident is ALIASING rather than noise -- and accidents read as undetected errors. |  |
 | B.coding_signal.rip | ANALOGY | D.coding ↔ D.signal | Sparse recovery (JL / RIP) should bound the sparse arithmetic object. | WRONG AXIS. JL and RIP constrain the geometry of the measurement matrix; the difficulty here is arithmetic, on an axis they do not address. Ruled out explicitly rather than left as a plausible import. |
+| B.cyclotomic.combinatorics.certificate_is_a_matching | ISOMORPHISM | D.cyclotomic ↔ D.combinatorics | At 2-power conductor a torsion zero of the universal reflection certificate is exactly an antipodal matching of its monomials (Lam-Leung at prime-power order, K.combinatorics.416A_is_lam_leung, applied to the certificate's monomials), and the matching writes down the torsion coset on which it vanishes -- Lang-Laurent with no finiteness theorem. Over Z[zeta] every cancellation is symmetric (the user's thesis 'no non-symmetric coincidences in characteristic zero' is the basis statement verbatim); over F_p the powers of zeta are dependent and non-symmetric cancellations occur at rate n/p^f -- the accidents. The same Lam-Leung step closed the even pencils (416-A, R426) and gave the wall-pair criterion N_a = N_{a+h} (NS1003 section 124): three uses, one theorem. |  |
 | B.cyclotomic_dynamics.equidistribution | SHARED-MECHANISM | D.cyclotomic ↔ D.dynamics | Both completions of the Siegel-unit group are the Chambert-Loir adelic equidistribution setting, so the arithmetic chain terminates in a dynamical statement. |  |
+| B.dynamics.cyclotomic.lucas_lehmer_fold | ISOMORPHISM | D.dynamics ↔ D.cyclotomic | On the real horizon coordinate c = t^4 + t^-4 = 2cos 4phi the fold t -> t^2 IS the Lucas-Lehmer / Chebyshev map T(c) = c^2 - 2 (2cos a -> 2cos 2a): the squaring map of B.coding_dynamics.power_map seen through the Joukowski quotient (C.joukowski). The tower of rungs is the backward orbit 2 <- 2 <- -2 <- 0 <- sqrt2 <- ... <- c_n of the fixed point 2, the horizon field is the field of Viete's nested radical, the minimal polynomial of c_n is the iterate T^{log2 n - 3} (Eisenstein at 2), and the certificate's rung values are one integer polynomial P_k along that orbit. Mod 2, T is the Frobenius (C.frobenius: the fold law Z' = Z^2); mod 4 its deviation from Frobenius is the derivative; at an odd prime the orbit is a finite dyadic tree with m/8 points per rung. |  |
 | B.lattice_factoring.nfs | ISOMORPHISM | D.lattice ↔ D.complexity | The seam's lattice IS the NFS polynomial-selection lattice -- the adjustment for factoring is exact, not an analogy. |  |
+| B.signal.cyclotomic.galois_trace_is_decimation | ISOMORPHISM | D.signal ↔ D.cyclotomic | The Galois trace from Q(zeta_{2n}) to a lower rung is the sum over the fibre of the fold, which in exponents keeps only e = 0 mod 2n/2^j: Galois trace = decimation of the coefficient sequence = aliasing of the values, the Fourier dual of the fold. For the reflection certificate the horizon value is the Nyquist aliasing of its sine series sampled at phi = pi/n, the sign (-1)^q of sin((r + qn)pi/n) being exactly the reduced imbalance D_r = sum_q (-1)^q g_{r+qn}; (Core_2) says the odd samples of the certificate's sine spectrum on the 2n-gon are not all zero. This makes B.coding_signal.aliasing (accident as aliasing, a shared mechanism) an identity for the certificate. |  |

@@ -491,7 +491,9 @@
  "L.effective_manin_mumford_for_the_prize": {
   "about": [
    "O.delta_star",
-   "O.family"
+   "O.family",
+   "C.manin_mumford",
+   "O.refl_certificate"
   ],
   "as_of": "2026-09-16",
   "provenance": [

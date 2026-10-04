@@ -1,0 +1,891 @@
+{
+ "M.boolean_resonance_balance": {
+  "area": "refl4",
+  "expr": "over F_2: Gbar = Y^2 (a perfect square);  ord Gbar = 4 * alpha_min(J),  alpha_min = min{alpha : N_J(alpha) odd},  N_J(alpha) = #{j in J : j constant (all ones or all zeros) on the bits of alpha},  J = {(m-1)/2 : m in M, m < 64}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "reflection certificate modulo 2 in F_2[t]/(t^256 + 1) = F_2[x]/(x^256), horizon 64, t = 1 + x; all exponents of G'' are 2 mod 4 and G''(1/t) = -G''(t), so the shadow is mirror-symmetric with exponents 2m, m odd; Lucas: t^k = sum over bitwise sub-masks of k. Pairing t^m with t^{128-m} complements bits 1..6",
+  "kind": "IDENTITY",
+  "payoff": "The Boolean order of the certificate is a balance count on one set of integers; the near-certificate's resonance is the first imbalance moving from the fold's own bits to the sheet bit, one octave up.",
+  "provenance": [
+   {
+    "anchor": "**`\\operatorname{ord}\\bar G = 4·α_{\\min}(J)`, `α_{\\min} := \\min\\{α : N_J(α)\\ \\text{odd}\\}`.**",
+    "commit": "533f7f89",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_galois_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Gbar": "O.refl_certificate",
+   "J": {
+    "range": "subsets of [0, 32)",
+    "role": "derived set of half-exponents"
+   },
+   "Y": {
+    "range": "F_2[t]/(t^128 + 1)",
+    "role": "square root of the shadow"
+   },
+   "alpha": {
+    "range": "[0, 64)",
+    "role": "bit mask"
+   }
+  },
+  "verified_how": "symbolic by Lucas' theorem (Galois lane Gamma12.1-12.2); exact on the base lift and all seven single flips of the failing fold and on a generic configuration (lucas1-3.py). In the Lucas-Lehmer form J is the support of P_k mod 2 and w_0 = 4 + 8 ord Pbar_k (draft 97.3)."
+ },
+ "M.certificate_in_horizon_field": {
+  "area": "refl4",
+  "expr": "G''(zeta_{2n}) = 2cos(2pi/n) * Z,  Z in L = Q(cos 4pi/n);  v(G''(zeta_{2n})) = 4 mod 8;  N_{K/Q}(G''(zeta)) = +-16 * N_{L/Q}(Z)^8;  odd accident primes = primes of L dividing Z, dominated by p = +-1 mod n/2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "level 4, any configuration with G'' != 0; tau G'' = -G'' and iota G'' = +G'' in Z[t]/(t^n + 1); [K:L] = 8 = |D_4| with 2 totally ramified. Generalises to level M: v in v(c_chi) + 2M Z, norm a 2M-th power, split primes p = +-1 mod 2n/M (Lucas note L13)",
+  "kind": "IDENTITY",
+  "payoff": "Explains why every accident exponent is a multiple of 8 (the degree [K:L], not an orbit count) and why the accident primes are drawn from the thin Chebotarev set p = +-1 mod n/2; none of it bounds Z away from zero.",
+  "provenance": [
+   {
+    "anchor": "**`v\\big(G''(ζ_{2n})\\big) ≡ 4 \\pmod 8` for every configuration with `G'' ≠ 0`.**",
+    "commit": "3615a7ef",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "anchor": "**`N_{K/ℚ}(G''(ζ)) = ±16·N_{L/ℚ}(Z)^8`:**",
+    "commit": "3615a7ef",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "anchor": "**the sufficient statement generalising level `4` is `Ψ_M(C) ≠ 0`: the deck-average of the needed value is nonzero.**",
+    "commit": "92b38375",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G''": "O.refl_certificate",
+   "K": {
+    "range": "Q(zeta_{2n})",
+    "role": "the full cyclotomic field"
+   },
+   "L": "O.horizon_field",
+   "Z": "O.horizon_field",
+   "n": {
+    "range": "n = 2^M >= 32",
+    "role": "the horizon"
+   },
+   "p": {
+    "range": "odd primes",
+    "role": "an odd accident prime"
+   }
+  },
+  "verified_how": "symbolic (eigenline of tau in K^+ over L); all eleven known horizon valuations are 4 mod 8 and all eleven observed accident primes are +-1 mod n/2 (Lucas note L12.2-L12.3); norms checked on four configurations."
+ },
+ "M.certificate_matching_theorem": {
+  "area": "refl4",
+  "expr": "Phi(P) = 0  <=>  for every collision class [alpha]:  sum_{alpha' ~ alpha} Phi_{alpha'} = sum_{alpha'' perp alpha} Phi_{alpha''};  then Phi = 0 identically on the torsion coset T_k = {sigma : sigma^{alpha-alpha'} = 1 (alpha ~ alpha'), = -1 (alpha perp alpha')}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Phi = sum_alpha Phi_alpha sigma^alpha a Laurent polynomial over Z[i]; P = (zeta^{k_1},...,zeta^{k_N}) with zeta primitive of 2-power order 2^{M+1}; alpha ~ alpha' iff (alpha - alpha').k = 0 and alpha perp alpha' iff = 2^M mod 2^{M+1}. 2-POWER order only: at odd or mixed order p-cycles also vanish",
+  "kind": "EQUATION",
+  "payoff": "Lang-Laurent for 2-power torsion with the coset written down, no finiteness theorem used: (Core_2) at every horizon becomes 'no vanishing pattern of Phi_{n_1} is realised by an admissible k' -- finite and combinatorial per n_1, no 2-adics, no Newton polygon.",
+  "provenance": [
+   {
+    "anchor": "**`Φ(P) = 0` ⟺ for every class `[α]` of `∼`",
+    "commit": "f2a05a6c",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "commit": "6b04bf80",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M": {
+    "range": "positive integers",
+    "role": "log2 of the horizon"
+   },
+   "P": {
+    "range": "(zeta^{k_i})_i",
+    "role": "a 2-power torsion point of G_m^{n_1}"
+   },
+   "Phi": "O.refl_certificate",
+   "alpha": {
+    "range": "Z^{n_1}",
+    "role": "monomial exponent vector"
+   },
+   "k": "O.refl_configuration"
+  },
+  "verified_how": "symbolic, from the basis {1, zeta, ..., zeta^{2^M - 1}} of Q(zeta) (minimal polynomial X^{2^M} + 1); Lucas note L10.1-L10.2; restated as the antipodal-balance theorem in draft 95.1 (6b04bf80)."
+ },
+ "M.certificate_norm_times_trace": {
+  "area": "refl4",
+  "expr": "G = i s [ Tr_{K1/K2}(q_2 tau q_1) + 2(n_1 - 1) N_{K1/K2}(q_1) ],  G'' = -N(Q_1) * Psi,  Psi = -(1/2) Tr_{K1/K2}(C*);  certificate <=> Tr_{Q(zeta_n)/Q(zeta_{n/2})}(Q_2/Q_1) = -2(n_1 - 1)  <=>  C* in zeta_n Q(zeta_{n/2})",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "level 4, K_1 = Q(zeta_n), K_2 = Q(zeta_{n/2}) (one and two folds down), tau acting on K_1 by s -> -s; Q_j = t q_j(s). For n_1 = 3, q_2 = -2 q_1 identically and the condition is empty",
+  "kind": "IDENTITY",
+  "payoff": "The tie G = 0 mod 2 is the relative different of one fold; the near-certificates are ties of the trace against the constant 2(n_1 - 1), one digit iff n_1 = 3 mod 4 -- which is why five pairs never fail.",
+  "provenance": [
+   {
+    "commit": "b1688462",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_galois_20261004.md"
+   },
+   {
+    "commit": "0887972a",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   },
+   {
+    "commit": "a8984c66",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C*": {
+    "range": "Q(zeta_n)",
+    "role": "the cosine sum the full part would need"
+   },
+   "G": "O.refl_certificate",
+   "Psi": {
+    "range": "L = Q(cos 4pi/n)",
+    "role": "deck-average of the needed value"
+   },
+   "Q_1": {
+    "range": "Z[zeta]",
+    "role": "ladder (velocity-defect polynomial)"
+   },
+   "Q_2": {
+    "range": "Z[zeta]",
+    "role": "ladder"
+   },
+   "n_1": {
+    "range": "odd >= 5",
+    "role": "number of unpaired pairs"
+   }
+  },
+  "verified_how": "symbolic; identity checked in harness experiments/o026fz_galois_orbit.py (Galois lane Gamma1); the same object is the main draft's relative trace (89.2) and the Lucas lane's G/(F Q_1) in rapidities -- three lanes, one statement (draft 91.4)."
+ },
+ "M.core2_lucas_lehmer": {
+  "area": "refl4",
+  "expr": "(Core_2) at level 4  <=>  Z = P_k(c_n) != 0  <=>  V_{n/8}(c) does not divide P_k(c) in Z[c],  V_{n/8} = T^{o(log2 n - 3)},  T(c) = c^2 - 2;  equivalently E_k, O_k (P_k = E_k(c^2) + c O_k(c^2)) do not both vanish at 2 + c_{n/2}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "reflection case at level 4, axis class kappa^2 = -x, theta = 0, n_1 >= 5 odd; V_{n/8} is the minimal polynomial of c_n = 2cos(4pi/n), Eisenstein at 2 in x_L = c - 2. The induction step is the quadratic extension L_n = L_{n/2}(c_n), c_n^2 = 2 + c_{n/2}, whose nontrivial automorphism is the eighth turn",
+  "kind": "EQUATION",
+  "payoff": "Turns the characteristic-zero half of the reflection case into one non-divisibility of integer polynomials, with the exact zeros of a configuration = the Lucas-Lehmer factors T^j(c) that DO divide P_k (with multiplicities e_m).",
+  "provenance": [
+   {
+    "anchor": "**`V_{n/8}(c) ∤ P_k(c)` in `ℤ[c]`.**",
+    "commit": "0434f463",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   },
+   {
+    "commit": "70a30e7d",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P_k": {
+    "range": "Z[c]",
+    "role": "the integer polynomial of M.refl4_lucas_lehmer_form"
+   },
+   "T": {
+    "range": "c -> c^2 - 2",
+    "role": "the Lucas-Lehmer map"
+   },
+   "Z": "O.horizon_field",
+   "c_n": {
+    "range": "2cos(4pi/n)",
+    "role": "the horizon point"
+   },
+   "k": "O.refl_configuration",
+   "n": {
+    "range": "n = 2^M",
+    "role": "the horizon"
+   }
+  },
+  "verified_how": "the equivalence is symbolic (minimal polynomial of 2cos(4pi/n)); the statement itself, (Core_2), is OPEN -- this node is the equivalence only. Stated in draft 97.2 and in Lucas note L15.1-L15.2."
+ },
+ "M.core2_torsion_coset_form": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "f2a05a6c",
+      "date": "2026-10-04",
+      "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.certificate_matching_theorem",
+    "verified_how": "L10.2: every 2-power torsion zero lies on the coset cut out by its own collision pattern -- the finiteness of Lang-Laurent replaced by an explicit coset"
+   }
+  ],
+  "expr": "(Core_2) at every horizon  <=>  the only torsion cosets of subtori contained in X_{n_1} = {Phi_{n_1} = 0} subset G_m^{n_1} that meet the admissible 2-power torsion (k_i = 1 mod 4, distinct Klein classes) are the degenerate ones (r disjoint antipodal pairs, Phi_{<=3} = 0)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "2-power torsion only: X_{n_1} carries many odd-order torsion points (the unfolded certificate of [1,5,9,13,17] is divisible by Phi_d for d in {3,5,6,7,9,10,...}) which are not counterexamples. By Lang-Laurent the exceptions are finitely many sporadic cosets for fixed n_1; a positive-dimensional sporadic coset would be a structured family present at every large horizon",
+  "kind": "EQUATION",
+  "payoff": "Places the reflection case in Manin-Mumford: the fold tower is Lang's descent and the Tower Lemma its 2-adic shadow; the near-certificates are torsion points 2-adically within half a fold of a degenerate coset.",
+  "provenance": [
+   {
+    "anchor": "**the fold tower is that descent, and the Tower Lemma its `2`-adic shadow.**",
+    "commit": "eb6834a7",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   },
+   {
+    "commit": "43eee969",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Phi_{n_1}": "O.refl_certificate",
+   "k": "O.refl_configuration",
+   "n_1": {
+    "range": "odd >= 5",
+    "role": "number of unpaired pairs"
+   }
+  },
+  "verified_how": "the equivalence is symbolic (Lucas note L9.3, draft 93.1); with the matching theorem the coset of any 2-power torsion zero is written down explicitly (L10.2). The classical proof of Lang's theorem for tori is the descent P -> P^2, i.e. the fold."
+ },
+ "M.five_pair_factorisation": {
+  "area": "refl4",
+  "expr": "n_1 = 5:  det[c sigma, c/sigma, 1, c, c^2]_{i=1..5} = prod_{i<l}(sigma_i - sigma_l) * S(sigma) * (monomial),  v(S(sigma)) = 20;  w_0 = sum_{i<l} 2^{v_2(k_i - k_l)} + 20;  no five-pair set is a certificate in Z[zeta]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "reflection case at level 4, axis class kappa^2 = -x, five unpaired pairs, sigma_i = zeta_{2n}^{k_i}, k_i = 1 mod 4, c = sigma^2 + sigma^-2, every n >= 32; S symmetric with 452 terms, S(x,...,x) = (x^4 - 1)^3 (x^8 - 62x^4 + 1). The pair factors vanish exactly at rung 2^{v_2(k_i - k_l)} -- a pair never collides at the horizon",
+  "kind": "IDENTITY",
+  "payoff": "The fundamental case of the reflection lemma: zeros = pair collisions + a fixed bottom of 20, the model every n_1 >= 7 attempt imitates. A reflection-fixed close codeword whose support pads to at most five unpaired pairs is even.",
+  "provenance": [
+   {
+    "anchor": "> **Theorem.** *This determinant is `∏_{i<l}(σ_i − σ_l)·𝒮(σ)·(\\text{monomial})`",
+    "commit": "72934763",
+    "date": "2026-10-03",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   },
+   {
+    "commit": "2304c962",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/REFL4_WHAT_TO_PROVE_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S": {
+    "range": "Z[sigma], 452 terms",
+    "role": "the symmetric cofactor of five points"
+   },
+   "k": "O.refl_configuration",
+   "n": {
+    "range": "n >= 32, 2-power",
+    "role": "the horizon"
+   },
+   "sigma_i": {
+    "range": "zeta_{2n}^{k_i}",
+    "role": "point of the configuration"
+   },
+   "w_0": {
+    "range": "84, 92, 100 at n = 32",
+    "role": "first odd collapse coefficient of the certificate"
+   }
+  },
+  "verified_how": "finite symbolic Taylor check at the coincident configuration (proof5.py); census law w_0 = sum + 20 on 1792/1792 configurations of the 32-gon and 150 sampled at 64 (j5.py); draft section 4 and REFL4_WHAT_TO_PROVE section 4."
+ },
+ "M.horizon_valuation_eisenstein_tree": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "equivalent-to",
+    "provenance": [
+     {
+      "commit": "787cd0f8",
+      "date": "2026-10-04",
+      "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.horizon_valuation_reduced",
+    "verified_how": "the same valuation computed in three bases -- t-basis reduced imbalance (L11.2), power basis of the uniformizer c_n (98.1), dyadic tree leaves (L16, 98.2); both minima unique and equal on seven configurations. RESTATEMENTS, not independent confirmations"
+   }
+  ],
+  "expr": "c_n^N = -2 - 4 c_n^{N/2} - 8(u_2 c_n^{N/4} + u_3 c_n^{3N/4}) - ...  (N = n/8, V_N Eisenstein at 2);  v_L(Z) = min_{j<N} ( j + N v_2(p_j) ),  p = P_k mod V_N;  = min over the N leaves w of the dyadic tree of ( w + N v_2(P_w(0)) );  p_j = P_{k,j} - 2 P_{k,j+N} mod 4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "horizon field L = Q(cos 4pi/n), O_L = Z_2[c_n], v_L(c_n) = 1, v_L(2) = N. The tree: P(c_m) = P_0(c_{m/2}) + c_m P_1(c_{m/2}) unrolled to c_8 = 0; leaf address = sheet bits of the exponents (even sheet = the fold, odd sheet = alternating with the quarter-turn flip); the leaf integers are the integer coordinates of Z in the nested-radical basis c_n^{b1} c_{n/2}^{b2} ... (L17), twisted counts of the monomials of Phi weighted by a periodic {0,+-1,+-2} function of the sheet bits",
+  "kind": "IDENTITY",
+  "payoff": "The digit ladder (68), the Boolean parity law (Gamma12) and the half-fold cascade (95.4) are ONE expansion -- of c_n^N in O_L; (Core_2) <=> some leaf integer is nonzero, a tie-free induction down the quadratic tower. What it does not say is which leaf is nonzero.",
+  "provenance": [
+   {
+    "anchor": "> **`v_L(Z) = \\min_{j<N}\\big(j + N·v_2(p_j)\\big)`**, attained once (Newton polygon in a uniformizer)",
+    "commit": "787cd0f8",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   },
+   {
+    "anchor": "**(Core₂) ⟺ some leaf integer is nonzero**",
+    "commit": "787cd0f8",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   },
+   {
+    "commit": "9b6d26bc",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "anchor": "## L17. The `n/8` leaf integers, symbolically `[P]`",
+    "commit": "cdec00dc",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N": {
+    "range": "n/8",
+    "role": "degree of the horizon field"
+   },
+   "P_k": {
+    "range": "Z[c]",
+    "role": "the integer polynomial of M.refl4_lucas_lehmer_form"
+   },
+   "Z": "O.horizon_field",
+   "c_n": {
+    "range": "2cos(4pi/n)",
+    "role": "uniformizer of the horizon field"
+   },
+   "p_j": {
+    "range": "Z",
+    "role": "power-basis coordinates of Z"
+   },
+   "w": {
+    "range": "[0, N)",
+    "role": "leaf of the dyadic tree"
+   }
+  },
+  "verified_how": "symbolic (Eisenstein criterion with Kummer valuations on the coefficients of V_N); eisenstein.py exact on seven configurations (v_L = 26, 20, 24, 11, 14, 13 at positions 2, 4, 0, 3, 6, 13); the tree recursion is the Lucas lane's L16 (9b6d26bc), whose leaf address equals the power-basis position (draft 98.2); leaf integers symbolic in L17 (cdec00dc)."
+ },
+ "M.horizon_valuation_reduced": {
+  "area": "refl4",
+  "canonical": true,
+  "edges": [
+   {
+    "fence": "Same min-formula v = min_j (j + n v_2(c_j)) on a different object (the reflection certificate, not a wall-pair record). M.tie_free_coordinates was superseded because its tie-freeness argument holds only for indices in one octave and a tie appeared at i and i + h; M.horizon_valuation_reduced reduces modulo t^n + 1 FIRST (D_r = C_r - C_{r+n}, r < n), which confines every index to one octave -- the Lucas lane names the unreduced staircase's ties as an artefact of not reducing. Whether the September wall-pair tie disappears under the same reduction is Q.does_reduction_cure_the_wall_pair_tie, not settled here.",
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "cffeed03",
+      "date": "2026-10-04",
+      "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+     }
+    ],
+    "to": "M.tie_free_coordinates"
+   },
+   {
+    "fence": "both read a valuation of an integer combination of 2-power roots of unity off a min over (index + n * v_2(integer moment)); a TIE (an edge of the ramification slope -1/h) is exactly where the slice-polynomial reading fails, and the reduced form is built so that no tie can occur. Shared mechanism, different objects.",
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "cffeed03",
+      "date": "2026-10-04",
+      "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+     }
+    ],
+    "to": "M.newton_polygon_of_the_slice_polynomial"
+   }
+  ],
+  "expr": "v(G''(zeta_{2n})) = min_{0 <= j < n} ( j + n * v_2(c_j^red) ),  c_j^red = sum_{r<n} D_r binom(r, j);  = n*s(k) + omega, omega in [0,n);  (Core_2) <=> s(k) < infinity;  s(k) >= 1 <=> w_0 >= n",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the certificate reduced modulo t^n + 1 (D_r = C_r - C_{r+n}, one representative per antipodal pair, r in [0,n)); zeta = 1 + pi, v(2) = n. TIE-FREE because two indices j != j' below n give distinct j + n v mod n -- the reduction is what confines every index to one octave. Level-independent (uses only the 2-power order of the torsion point). In the horizon field: v_L(Z) = (n/8) s + omega_L, omega_L < n/8",
+  "kind": "IDENTITY",
+  "payoff": "The cleanest exact statement of the horizon valuation: (Core_2) is D != 0, and the digit staircase's apparent ties (draft 91.3, 94, 95.3) were artefacts of not reducing modulo t^n + 1.",
+  "provenance": [
+   {
+    "anchor": "**exactly and with no tie**",
+    "commit": "cffeed03",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "anchor": "**(Core₂) ⟺ `s(k) < ∞`; `s(k) ≥ 1 ⟺ w_0 ≥ n`**",
+    "commit": "cffeed03",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "commit": "296634a3",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D_r": "O.reduced_imbalance",
+   "G''": "O.refl_certificate",
+   "c_j^red": {
+    "range": "Z",
+    "role": "binomial transform of the reduced imbalance vector"
+   },
+   "j": {
+    "range": "[0, n)",
+    "role": "Hasse index"
+   },
+   "n": {
+    "range": "n = 2^M",
+    "role": "the horizon"
+   },
+   "omega": {
+    "range": "[0, n)",
+    "role": "Boolean order of D/2^s"
+   },
+   "s": "O.reduced_imbalance",
+   "w_0": {
+    "range": "non-negative integers",
+    "role": "first odd collapse coefficient"
+   }
+  },
+  "verified_how": "symbolic (ultrametric minimum attained once); checked 212 = 20 + 3*64, 196 = 4 + 3*64, 108 = 44 + 64 on three configurations (Lucas note L11.2) and v_L(Z) = 8s + omega_L on six configurations at horizon 64 (draft 97.1, periods.py). Adopted as draft section 96 (296634a3)."
+ },
+ "M.lucas_lehmer_fold_law": {
+  "area": "refl4",
+  "edges": [
+   {
+    "fence": "two Chebyshev statements about sums of roots of unity in the same 2-adic ring: the safety lane's phase is the FAILURE of the triple-angle T_3 for a sum (mod 4), the reflection lane's fold is the double-angle T_2 = V_2 acting exactly on 2cos 4phi, with mod-4 deviation the derivative. Shared vocabulary and ring; no deduction runs between them.",
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "0434f463",
+      "date": "2026-10-04",
+      "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+     }
+    ],
+    "to": "M.chebyshev_failure"
+   }
+  ],
+  "expr": "Z_{fold(k)} = P_k(T(c_n));  mod 2: Z_{fold(k)} = Z_k^2 (T = Frobenius);  mod 4: P_k(T(c)) = P_k(c^2) - 2 P_k'(c^2);  in general P_k(c_{n/2^j}) = sum_r delta_j(c_n)^r P_k^{(r)}(c_n^{2^j}) / r!,  delta_j = T^{oj}(c) - c^{2^j}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "reflection certificate at level 4; uses G''_{k mod n} = G''_k mod (t^n - 1). The series is 2-adically convergent (v_2(delta^r/r!) >= s_2(r) >= 1) with Kummer valuations on the coefficients of delta_j",
+  "kind": "RECURRENCE",
+  "payoff": "The first digit of the fold is Frobenius (the Boolean fold law in one line), the second is the derivative -- so 'one carry costs one fold' (draft 66) and the digit ladder (68) are the 2-adic Taylor expansion of one iterate.",
+  "provenance": [
+   {
+    "anchor": "**`P_k(T(c)) ≡ P_k(c²) − 2P_k'(c²) \\pmod 4`:**",
+    "commit": "0434f463",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   },
+   {
+    "anchor": "one carry costs one fold",
+    "commit": "56ecb28b",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   },
+   {
+    "commit": "70a30e7d",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P_k": {
+    "range": "Z[c]",
+    "role": "the integer polynomial of M.refl4_lucas_lehmer_form"
+   },
+   "T": {
+    "range": "c -> c^2 - 2",
+    "role": "the Lucas-Lehmer map"
+   },
+   "Z": "O.horizon_field",
+   "delta_j": {
+    "range": "Z[c], = 2 mod 4 at leading order",
+    "role": "deviation of the j-th iterate from Frobenius"
+   },
+   "j": {
+    "range": "j >= 1",
+    "role": "number of folds"
+   },
+   "k": "O.refl_configuration"
+  },
+  "verified_how": "symbolic, two lines each ((c^2-2)^i = c^{2i} - 2i c^{2i-2} mod 4); draft 97.3 and Lucas note L15.2. It re-derives the earlier fold law of draft 66.1 ((1+x)^{2m} - 1 = x^{2m} + 2x^m mod 4) and the Wronskian of draft 85-86 in one formula."
+ },
+ "M.lucas_lehmer_tower_identity": {
+  "area": "refl4",
+  "expr": "(c_n - 2) * prod_{m = 16, 32, ..., n} (c_m + 2) = -2;   in L: n/8 = 1 + sum_{m=16..n} n/m = 1 + (1 + 2 + 4 + ... + n/16)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "c_m = 2cos(4pi/m), n = 2^M >= 16; from V_{2j} - 2 = (V_j - 2)(V_j + 2) iterated; v_L(2) = n/8, v_L(c_n - 2) = 1, v_L(c_m + 2) = n/m",
+  "kind": "IDENTITY",
+  "payoff": "Makes 'a near block of size m at every rung below the horizon cannot reach the horizon' an exact valuation identity: the rungs' total weight is one unit short of a fold. At an odd prime the same series becomes the dyadic distribution of accidents over the rungs (Conjecture IV).",
+  "provenance": [
+   {
+    "anchor": "**`(c_n − 2)·∏_{m = 16}^{n}(c_m + 2) = −2`**",
+    "commit": "70a30e7d",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": "O.horizon_field",
+   "c_m": {
+    "range": "2cos(4pi/m)",
+    "role": "the rung point of rung m"
+   },
+   "m": {
+    "range": "16 <= m <= n, powers of 2",
+    "role": "a rung"
+   },
+   "n": {
+    "range": "n = 2^M >= 16",
+    "role": "the horizon"
+   }
+  },
+  "verified_how": "symbolic, a telescoping product; Lucas note L15.3. It is draft 66.4's binary geometric series 1 + 2 + ... + n/2 = n - 1 read in the horizon field (divide by 8)."
+ },
+ "M.refl4_closed_form": {
+  "area": "refl4",
+  "expr": "E is a certificate  <=>  D(E) := (C_F - (n_1 - 1)) (eta_1 S_e - S_o) - (eta_3 S_e - eta_2 S_o) = 0;  i.e. C_F = C*(H) = n_1 - 1 + Q_2/Q_1,  C_F = sum over full orbits of 2cos 2theta_j",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "real form of (Refl) at level 4, kappa^2 = -x, char != 2; E = F (n_2 full Klein orbits) + H (n_1 unpaired reflection pairs), 2n_2 + n_1 = N/2 - 1, n_1 odd; eta_k = e_k(y), y_i = z_i + 1/z_i over the unpaired pairs; S_e, S_o the even/odd weighted sums of eta_k by powers of 2. The full part enters through ONE number, linearly",
+  "kind": "EQUATION",
+  "payoff": "n_1 <= 3 is closed over every field (a non-even codeword needs n_1 >= 5 in every padding); the Galois descent of this equation gives the necessary condition G = 0 on the unpaired points alone, the object every later section works on.",
+  "provenance": [
+   {
+    "anchor": "**`𝔇(E) := (𝒞_𝔽 − (n_1 − 1))\\,(η_1\\hat S_e − \\hat S_o) − (η_3\\hat S_e − η_2\\hat S_o) = 0`.**",
+    "commit": "72934763",
+    "date": "2026-10-03",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C_F": {
+    "range": "Z[zeta]",
+    "role": "sum of doubled-angle cosines over the full orbits"
+   },
+   "E": {
+    "range": "|E| = N - 2",
+    "role": "padded error set"
+   },
+   "Q_1": {
+    "range": "Z[zeta]",
+    "role": "ladder"
+   },
+   "Q_2": {
+    "range": "Z[zeta]",
+    "role": "ladder"
+   },
+   "eta_k": {
+    "range": "Z[zeta]",
+    "role": "elementary symmetric function of the unpaired y_i"
+   },
+   "n_1": {
+    "range": "odd, >= 1",
+    "role": "number of unpaired pairs"
+   }
+  },
+  "verified_how": "symbolic derivation (F = (X - X_0) W_E(X)); exact agreement with the certificate equation on all 11440 sets of the 32-gon in Z[zeta_64], and over F_193 the zero set is exactly the 1240 certificates of the exhaustive run (club.py, modq.py) -- draft section 3."
+ },
+ "M.refl4_lucas_lehmer_form": {
+  "area": "refl4",
+  "expr": "G''(t) = i (t^2 - t^-2) * P_k(t^4 + t^-4),  P_k(c) = sum_j g_{4j+2} (1 + sum_{i=1..j} V_i(c)) in Z[c];  G''(zeta_{2n}) = -2 sin(2pi/n) * Z,  Z = P_k(c_n),  c_n = 2cos(4pi/n)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "every reflection configuration at level 4, every horizon n = 2^M >= 32: uses only that every exponent of the integer certificate f = -iG'' is 2 mod 4 and f is antisymmetric under t -> 1/t; V_i are the Lucas/Dickson polynomials (2cos 4i phi). The coordinates of Z in the Chebyshev basis are exactly the reduced imbalance vector D_{2+4j}, j < n/8",
+  "kind": "IDENTITY",
+  "payoff": "The whole tower becomes one integer polynomial evaluated along one orbit c_n -> c_{n/2} -> ... -> 2 of T(c) = c^2 - 2; every rung value, exact zero and digit statement is a statement about P_k on that orbit.",
+  "provenance": [
+   {
+    "anchor": "`G''(t) = i(t² − t^{−2})·P_k(t⁴ + t^{−4})`",
+    "commit": "0434f463",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   },
+   {
+    "commit": "70a30e7d",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G''": "O.refl_certificate",
+   "P_k": {
+    "range": "Z[c]",
+    "role": "one integer polynomial per configuration (the Dirichlet transform of the decimated class-1 product)"
+   },
+   "V_i": {
+    "range": "Z[c], V_i(2cos a) = 2cos(i a)",
+    "role": "Lucas V-sequence / Dickson polynomial"
+   },
+   "Z": "O.horizon_field",
+   "c": {
+    "range": "c = t^4 + t^-4",
+    "role": "real coordinate 2cos 4phi"
+   },
+   "k": "O.refl_configuration",
+   "n": {
+    "range": "n = 2^M >= 32",
+    "role": "the horizon"
+   }
+  },
+  "verified_how": "symbolic (telescoping t^{4j+2} - t^{-4j-2} = (t^2 - t^-2) * Dirichlet kernel); periods.py checked the floating-point identity G''(zeta) = -2 sin(2pi/n) Z to 1e-10 on six configurations at horizon 64 (draft 97.1). Adopted independently by the Lucas lane as L15.1 (70a30e7d)."
+ },
+ "M.refl4_trace_criterion": {
+  "area": "refl4",
+  "evidence": [
+   {
+    "commit": "787cd0f8",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md",
+    "kind": "COMPUTATION",
+    "measures": "the integer sum_r D_r for seven- and nine-pair configurations",
+    "null": "a codimension-one integer condition: small values occur, so some vanishing over a full census is to be expected by chance",
+    "scale": "all 8 seven-pair configurations at horizon 32 and 320 random ones at horizons 64, 128, 256 (script trace.py)",
+    "verdict": "no vanishing trace; |sum D_r| from 8 to 5e7 with 2-adic valuations 1-12 -- not uniformly deep (the near-certificate has 97184 = 2^5 * 3037 against v_L(Z) = 26)"
+   }
+  ],
+  "expr": "Tr_{L/Q}(Z) = N z_0 = (N/2) sum_{r<n} D_r = (N/2) sum_{e>0} g_e (-1)^{floor(e/n)};   Tr(Z) != 0  =>  (Core_2)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "level 4; the all-even leaf of the dyadic tree is the trace (Tr_{L_m/L_{m/2}} P(c_m) = 2 P_0(c_{m/2})); the right side is the alternating band sum of the certificate's sine coefficients over bands of length n (a square wave sampled on the spectrum). SUFFICIENT, not necessary: codimension one in the N-dimensional imbalance space",
+  "kind": "IDENTITY",
+  "payoff": "If the trace never vanishes, (Core_2) reduces to one alternating sum of the coefficients of G'' -- no horizon field, no digits. A single vanishing trace kills the reduction but not (Core_2).",
+  "provenance": [
+   {
+    "anchor": "**`\\mathrm{Tr}(Z) ≠ 0` is sufficient for (Core₂)**",
+    "commit": "787cd0f8",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D_r": "O.reduced_imbalance",
+   "N": {
+    "range": "n/8",
+    "role": "degree of the horizon field"
+   },
+   "Z": "O.horizon_field",
+   "g_e": {
+    "range": "Z",
+    "role": "sine coefficient of the certificate"
+   },
+   "n": {
+    "range": "2-power >= 32",
+    "role": "the horizon"
+   }
+  },
+  "verified_how": "the identity is symbolic (draft 98.3); its nonvanishing is [M] only -- 328 sampled configurations; a one-integer test over the Galois lane's exhaustive census was requested and is not reported."
+ },
+ "M.relation_lattice_dichotomy": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "038538b7",
+      "date": "2026-10-04",
+      "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.core2_torsion_coset_form",
+    "verified_how": "Theta4.2 splits the torsion zeros of X into positive-dimensional structured families and isolated points of bounded order, with the bound explicit"
+   }
+  ],
+  "expr": "an admissible certificate k at horizon n either (a) lies on a positive-dimensional torsion coset T_{Lambda^sm, chi} in X = {Phi_{n_1} = 0} cut out by small relations (a structured family, horizon-independent), or (b) n | [Z^{n_1} : Lambda_k^sm] <= (2d)^{n_1} n_1^{n_1/2};  relation-free k (Lambda_k meets A - A only in 0) => Phi(P_k) != 0 with content s(k) = 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Lambda_k = {gamma : gamma.k = 0 mod n} with its sign character chi_k; Lambda^sm generated by the relations in the box [-2d, 2d]^{n_1}, d <= 4 per variable; A the support of Phi. Crude value at n_1 = 7, d = 4: 8^7 * 7^3.5 ~ 2^30.8 -- at the prize scale; the true index of a lattice of small relations is expected far smaller (merge lattice: index 2^{(n_1-3)/2}, conductor 8). A given relation holds for at most 8d/n of the configurations",
+  "kind": "INEQUALITY",
+  "payoff": "An elementary effective Lang-Laurent for 2-power torsion with no Bezout, no height, no 2-adics: beyond the index bound every certificate is on one of finitely many structured families -- which is why the prize needs the classification (merge rigidity), not a census.",
+  "provenance": [
+   {
+    "anchor": "*This is an elementary effective Lang–Laurent for `2`-power torsion",
+    "commit": "038538b7",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "**Θ3.1 Relation-free theorem** `[P]`.",
+    "commit": "038538b7",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Lambda_k": {
+    "range": "sublattice of Z^{n_1} of index n",
+    "role": "relation lattice of the configuration"
+   },
+   "Phi_{n_1}": "O.refl_certificate",
+   "d": {
+    "range": "d <= 4",
+    "role": "per-variable degree bound of Phi"
+   },
+   "k": "O.refl_configuration",
+   "n": {
+    "range": "2-power",
+    "role": "the horizon"
+   },
+   "n_1": {
+    "range": "odd >= 5",
+    "role": "number of unpaired pairs"
+   }
+  },
+  "verified_how": "symbolic (index multiplicative in a chain; gcd of maximal minors bounded by Hadamard); theorems lane Theta3.1, Theta4.2. Census consequence (Theta4.3): the exhaustive census at 64 and samples at 128 exclude sporadic families of conductor <= 128 only."
+ },
+ "M.steep_zero_free_annulus": {
+  "area": "refl4",
+  "expr": "(Steep)  all w_0 zeros of G'' in the 2-adic unit disc lie strictly inside the horizon circle nu = 1/n   <=>   v(G''(zeta_{2n})) = w_0      [REFUTED at horizon 64]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "proposed as the target of the reflection case at level 4 (draft sections 17, 27, 60, 66.2, 72.3, 80.1, 84.3, 88.3; REFL4_WHAT_TO_PROVE section 2; Lucas note L7-L8). Recorded as a tombstone. It is TRUE for n_1 = 5 (M.five_pair_factorisation), on all of horizon 32, and in the shallow regime w_0 < n (Lucas L7.3); it fails in the deep regime w_0 >= 3n",
+  "killed_by": "a8984c66",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "**`1024` configurations (`32` orbits) violate (Steep):**",
+    "commit": "a8984c66",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   },
+   {
+    "anchor": "**is false.** Source: the Galois lane's exhaustive orbit census",
+    "commit": "43eee969",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "commit": "2304c962",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/REFL4_WHAT_TO_PROVE_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "G''": "O.refl_certificate",
+   "n": {
+    "range": "n = 2^M",
+    "role": "the horizon"
+   },
+   "w_0": {
+    "range": "non-negative integers",
+    "role": "first odd collapse coefficient = number of zeros in the open disc about 1"
+   }
+  },
+  "verified_how": "refuted by exhaustive census (Galois lane Gamma3, harness experiments/o026fz_galois_orbit.py); two failures re-checked independently in Lucas note L9.1 by zero accounting.",
+  "why_closed": "The Galois lane's exhaustive orbit census of all 1,464,320 seven-pair configurations at horizon 64 (45,760 Galois orbits, two code paths) finds 1024 configurations in 32 orbits with v_64(G''(zeta_128)) != w_0: e.g. [-63,-59,-55,-47,-31,-27,49] has w_0 = 196, valuation 212 (64 attached roots on the horizon circle), and [-63,-59,-55,-31,-27,-15,17] has w_0 = 228, valuation 196 (96 roots at nu = 1/96 beyond the horizon). All are sheet lifts of one fold {1,17,33,49} + (5,37) + 9 with odd sheet parity. None is a certificate, so (Core_2) survives; the target is the point, not the annulus."
+ },
+ "M.wall_expansion_inequality": {
+  "area": "refl4",
+  "expr": "Phi_{n_1}(C) = sum_{j=1..r} eps_j A_j + O(eps^2);   v(Phi_{n_1}(C)) >= min_j ( M_{P_j} + v(A_j) ), with equality when the minimum is attained once and the second order is deeper",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n_1 = 2r + 3; a maximal degeneration = r disjoint pairs P_j plus three free points; eps_j the relative distance to the wall {sigma_l = -sigma_i}, v(eps_j) = M_{P_j} = 2^{v_2(k_i - k_l)}; A_j explicit products of deep-hole factors c_i (v = 4), two-point factors and the universal cofactor S_5 at an antipodal five-point configuration. Exact (no O(eps^2)) for r = 1. Uniform along the tower",
+  "kind": "INEQUALITY",
+  "payoff": "A certificate needs a tie: it cannot vanish by being close to one degeneration, only by being equidistant from two (the rigidity). The near-certificates at horizon 64 are such ties.",
+  "provenance": [
+   {
+    "anchor": "*the certificate cannot vanish by being close to one degeneration; it can vanish only by being equidistant from two.*",
+    "commit": "f11ba3b4",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A_j": {
+    "range": "Z[zeta]",
+    "role": "first-order coefficient at the wall"
+   },
+   "C": "O.refl_configuration",
+   "M_{P_j}": {
+    "range": "2-powers <= n/2",
+    "role": "the rung at which the pair is antipodal"
+   },
+   "Phi_{n_1}": "O.refl_certificate",
+   "eps_j": {
+    "range": "2-adic, v = M_{P_j}",
+    "role": "relative distance to the j-th wall"
+   },
+   "r": {
+    "range": "(n_1 - 3)/2",
+    "role": "number of pairs"
+   }
+  },
+  "verified_how": "symbolic, by induction on the number of pairs through the merge rule Phi(...,sigma,-sigma,...) = -c^2 Phi_{n_1 - 2} and the n_1 = 5 factorisation (Lucas note L14.1-L14.2). Equality off ties as a general theorem is NOT proved (needs v(S_5) at antipodal configurations and the second order)."
+ }
+}

@@ -6361,5 +6361,165 @@
   "via": [
    "C.carry_law"
   ]
+ },
+ {
+  "from": [
+   "M.refl4_lucas_lehmer_form"
+  ],
+  "provenance": [
+   {
+    "anchor": "**`V_{n/8}(c) ∤ P_k(c)` in `ℤ[c]`.**",
+    "commit": "0434f463",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.core2_lucas_lehmer",
+  "verified_how": "the minimal polynomial of 2cos(4pi/n) is V_{n/8} = T^{log2 n - 3}; symbolic, draft 97.2 and Lucas L15.1",
+  "via": [
+   "C.lucas_lehmer_fold"
+  ]
+ },
+ {
+  "from": [
+   "M.refl4_lucas_lehmer_form"
+  ],
+  "provenance": [
+   {
+    "anchor": "**`Z_{\\text{fold}(k)} ≡ Z_k² \\pmod 2`**",
+    "commit": "0434f463",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.lucas_lehmer_fold_law",
+  "verified_how": "G''_{k mod n} = G''_k mod (t^n - 1) and T(c_n) = c_{n/2}; mod 2 T(c) = c^2, mod 4 (c^2-2)^i = c^{2i} - 2i c^{2i-2}; draft 97.3",
+  "via": [
+   "C.lucas_lehmer_fold",
+   "C.frobenius",
+   "C.kummer"
+  ]
+ },
+ {
+  "from": [
+   "M.certificate_matching_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "**exactly and with no tie**",
+    "commit": "cffeed03",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.horizon_valuation_reduced",
+  "verified_how": "the imbalance vector of the matching theorem with one representative per antipodal pair is a Z-basis expansion; zeta = 1 + pi gives the binomial transform; Lucas L11.2",
+  "via": [
+   "C.vanishing_sums",
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.five_pair_factorisation"
+  ],
+  "introduces_hypothesis": "equality only when the minimum is attained once and the second order is deeper",
+  "provenance": [
+   {
+    "anchor": "*the certificate cannot vanish by being close to one degeneration; it can vanish only by being equidistant from two.*",
+    "commit": "f11ba3b4",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.wall_expansion_inequality",
+  "verified_how": "induction on the number of pairs through the merge rule Phi(...,sigma,-sigma,...) = -c^2 Phi_{n_1-2}; the base is the n_1 = 5 factorisation's pair factor sigma_i + sigma_l; Lucas L14.1",
+  "via": [
+   "C.rigidity",
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.refl4_closed_form"
+  ],
+  "provenance": [
+   {
+    "commit": "b1688462",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_galois_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.certificate_norm_times_trace",
+  "verified_how": "Galois descent by tau (zeta -> zeta^{1+n/2}), which negates every full-orbit sum C_F: a certificate needs C* + tau C* = 0; Galois lane Gamma1, identity checked in o026fz",
+  "via": [
+   "C.deck_descent",
+   "C.galois_fixed_field"
+  ]
+ },
+ {
+  "from": [
+   "M.certificate_norm_times_trace"
+  ],
+  "provenance": [
+   {
+    "anchor": "**the sufficient statement generalising level `4` is `Ψ_M(C) ≠ 0`: the deck-average of the needed value is nonzero.**",
+    "commit": "92b38375",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.certificate_in_horizon_field",
+  "verified_how": "G = -2 Q_1 tauQ_1 Psi with Psi the deck-average in L and Q_1 tauQ_1 in the eigenline K^chi; normal basis theorem; Lucas L12.1 and L13.3 (v(Q_1) = 2 mod 4 checked on three configurations)",
+  "via": [
+   "C.deck_descent"
+  ]
+ },
+ {
+  "from": [
+   "M.certificate_matching_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "*This is an elementary effective Lang–Laurent for `2`-power torsion",
+    "commit": "038538b7",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.relation_lattice_dichotomy",
+  "verified_how": "Theta2: the matching theorem in lattice form (classes of monomials modulo Lambda_k = classes modulo the small lattice); Theta3.4 one-step restriction to the coset torus; Theta4.2 Hadamard",
+  "via": [
+   "C.manin_mumford",
+   "C.vanishing_sums"
+  ]
+ },
+ {
+  "from": [
+   "M.refl4_lucas_lehmer_form"
+  ],
+  "provenance": [
+   {
+    "anchor": "> **`v_L(Z) = \\min_{j<N}\\big(j + N·v_2(p_j)\\big)`**, attained once (Newton polygon in a uniformizer)",
+    "commit": "787cd0f8",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.horizon_valuation_eisenstein_tree",
+  "verified_how": "V_N Eisenstein at 2 by Kummer, so c_n is a uniformizer and the valuation of Z in its power basis is a Newton polygon with a unique minimum; draft 98.1",
+  "via": [
+   "C.lucas_lehmer_fold",
+   "C.newton_polygon",
+   "C.kummer"
+  ]
  }
 ]

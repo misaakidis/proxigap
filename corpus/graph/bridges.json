@@ -584,6 +584,28 @@
   "type": "ANALOGY",
   "what": "Sparse recovery (JL / RIP) should bound the sparse arithmetic object."
  },
+ "B.cyclotomic.combinatorics.certificate_is_a_matching": {
+  "domains": [
+   "D.cyclotomic",
+   "D.combinatorics"
+  ],
+  "on_proof_path": true,
+  "provenance": [
+   {
+    "anchor": "the user's thesis \"no non-symmetric coincidences in characteristic zero\" is L10.1 verbatim",
+    "commit": "f2a05a6c",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "commit": "6b04bf80",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "type": "ISOMORPHISM",
+  "what": "At 2-power conductor a torsion zero of the universal reflection certificate is exactly an antipodal matching of its monomials (Lam-Leung at prime-power order, K.combinatorics.416A_is_lam_leung, applied to the certificate's monomials), and the matching writes down the torsion coset on which it vanishes -- Lang-Laurent with no finiteness theorem. Over Z[zeta] every cancellation is symmetric (the user's thesis 'no non-symmetric coincidences in characteristic zero' is the basis statement verbatim); over F_p the powers of zeta are dependent and non-symmetric cancellations occur at rate n/p^f -- the accidents. The same Lam-Leung step closed the even pencils (416-A, R426) and gave the wall-pair criterion N_a = N_{a+h} (NS1003 section 124): three uses, one theorem."
+ },
  "B.cyclotomic_dynamics.equidistribution": {
   "domains": [
    "D.cyclotomic",
@@ -599,6 +621,29 @@
   "type": "SHARED-MECHANISM",
   "what": "Both completions of the Siegel-unit group are the Chambert-Loir adelic equidistribution setting, so the arithmetic chain terminates in a dynamical statement."
  },
+ "B.dynamics.cyclotomic.lucas_lehmer_fold": {
+  "domains": [
+   "D.dynamics",
+   "D.cyclotomic"
+  ],
+  "on_proof_path": true,
+  "provenance": [
+   {
+    "anchor": "the horizon field is the field of Viète",
+    "commit": "0434f463",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   },
+   {
+    "anchor": "In characteristic zero the orbit's geometric series is an identity that forbids the horizon; at the prime the same series is a probability distribution that counts the accidents.",
+    "commit": "70a30e7d",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   }
+  ],
+  "type": "ISOMORPHISM",
+  "what": "On the real horizon coordinate c = t^4 + t^-4 = 2cos 4phi the fold t -> t^2 IS the Lucas-Lehmer / Chebyshev map T(c) = c^2 - 2 (2cos a -> 2cos 2a): the squaring map of B.coding_dynamics.power_map seen through the Joukowski quotient (C.joukowski). The tower of rungs is the backward orbit 2 <- 2 <- -2 <- 0 <- sqrt2 <- ... <- c_n of the fixed point 2, the horizon field is the field of Viete's nested radical, the minimal polynomial of c_n is the iterate T^{log2 n - 3} (Eisenstein at 2), and the certificate's rung values are one integer polynomial P_k along that orbit. Mod 2, T is the Frobenius (C.frobenius: the fold law Z' = Z^2); mod 4 its deviation from Frobenius is the derivative; at an odd prime the orbit is a finite dyadic tree with m/8 points per rung."
+ },
  "B.lattice_factoring.nfs": {
   "domains": [
    "D.lattice",
@@ -613,5 +658,27 @@
   ],
   "type": "ISOMORPHISM",
   "what": "The seam's lattice IS the NFS polynomial-selection lattice -- the adjustment for factoring is exact, not an analogy."
+ },
+ "B.signal.cyclotomic.galois_trace_is_decimation": {
+  "domains": [
+   "D.signal",
+   "D.cyclotomic"
+  ],
+  "on_proof_path": true,
+  "provenance": [
+   {
+    "anchor": "**Galois trace = decimation of the\ncoefficient sequence = aliasing of the values, the Fourier dual of the fold.**",
+    "commit": "b1688462",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_galois_20261004.md"
+   },
+   {
+    "commit": "0434f463",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "type": "ISOMORPHISM",
+  "what": "The Galois trace from Q(zeta_{2n}) to a lower rung is the sum over the fibre of the fold, which in exponents keeps only e = 0 mod 2n/2^j: Galois trace = decimation of the coefficient sequence = aliasing of the values, the Fourier dual of the fold. For the reflection certificate the horizon value is the Nyquist aliasing of its sine series sampled at phi = pi/n, the sign (-1)^q of sin((r + qn)pi/n) being exactly the reduced imbalance D_r = sum_q (-1)^q g_{r+qn}; (Core_2) says the odd samples of the certificate's sine spectrum on the 2n-gon are not all zero. This makes B.coding_signal.aliasing (accident as aliasing, a shared mechanism) an identity for the certificate."
  }
 }

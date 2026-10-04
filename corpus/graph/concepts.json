@@ -135,6 +135,10 @@
   "gloss": "systematic absences, extinction groups, Wilson statistics, Rietveld refinement -- the discipline that already solves 'infer the structure from which reflections vanish'",
   "name": "crystallographic method"
  },
+ "C.deck_descent": {
+  "gloss": "dividing out the dihedral deck group D_M of a level: by the normal basis theorem each one-dimensional character has a one-dimensional eigenline c_chi * L_M over the horizon field, so a D_M-covariant certificate has valuation fixed modulo 2M, norm a 2M-th power times N(c_chi), and its accident primes are primes of the horizon field, with the completely split p = +-1 mod 2n/M dominating. The '8' that recurs at level 4 is |D_4|",
+  "name": "descent by the deck group (isotypic lines over the horizon field)"
+ },
  "C.delsarte_lp": {
   "gloss": "linear and semidefinite programming bounds on packings in an association scheme; the standard tool for kissing-number-shaped questions",
   "name": "Delsarte LP / SDP hierarchy"
@@ -307,9 +311,17 @@
   "gloss": "writing the integer triple polynomial in the basis (1+x)^D and inverting by Lucas makes the three bands three coordinate BLOCKS of one system: rowspace is the low block and heredity is block truncation, so the whole engine has one coordinate system",
   "name": "the Lucas basis and its three blocks"
  },
+ "C.lucas_lehmer_fold": {
+  "gloss": "on the real coordinate c = t^4 + t^-4 = 2cos 4phi the fold t -> t^2 becomes T(c) = c^2 - 2 (2cos a -> 2cos 2a), the squaring map seen through the Joukowski quotient; the tower of rungs is the backward orbit of the fixed point 2, the horizon point's minimal polynomial is the iterate T^j (Eisenstein at 2), mod 2 T is the Frobenius and mod 4 its deviation is the derivative. One map carries the fold (C.fold), root-squaring (C.graeffe), Frobenius (C.frobenius) and the power map (C.power_map)",
+  "name": "the fold as the Lucas-Lehmer map"
+ },
  "C.mahler_moments": {
   "gloss": "over Z the Lucas coordinates of e_1 are the binomial/Mahler moments, so the state is ONE integer sequence and every record is a polynomial in it with digits by Kummer. Since C(c,2) is bit 1 of c, the kill separates cleanly: phase constrains plane 0 and the kill is decided by plane 1",
   "name": "the moment planes"
+ },
+ "C.manin_mumford": {
+  "gloss": "the torsion points of a subvariety of G_m^N lie on finitely many torsion cosets of subtori contained in it. Here: a certificate is a 2-power torsion point on the hypersurface {Phi_{n_1} = 0}; at 2-power order Lam-Leung writes the coset down (the collision pattern), the degenerate cosets are the merge rule, and Lang's classical descent P -> P^2 is the fold. The generic EFFECTIVE bounds are doubly-exponentially too weak at the prize (L.effective_manin_mumford_for_the_prize); the structure-specific classification is untouched by that negative",
+  "name": "torsion cosets (Lang / Manin-Mumford / Laurent)"
  },
  "C.markov_prime_counting": {
   "gloss": "bounding the density of bad primes by a Markov argument over size classes; delivers 'almost every prime' statements and nothing about a named one",
@@ -346,6 +358,10 @@
  "C.newton_map": {
   "gloss": "the fold read as Newton iteration; the certificate's looseness is the escape rate",
   "name": "the fold as a Newton map"
+ },
+ "C.newton_polygon": {
+  "gloss": "the lower convex hull of (i, v(a_i)) for a polynomial over a 2-adic ring: its slopes are the valuations of the roots, and an edge of the ramification slope -1/h (or a root on the horizon circle nu = 1/n) is exactly where a valuation lower bound can tie and fail. Used for the slice polynomial of a wall record and for the reflection certificate's zeros on concentric rung circles; constrains conditions, never the output (K.coding.no_depth_bound_can_work). NOT C.newton_map (the fold read as Newton iteration)",
+  "name": "the 2-adic Newton polygon"
  },
  "C.no_self_halving": {
   "gloss": "an operator built from a set cannot have its own Euler-carry inside the image of its sub-words: the carry of the sum escapes the span of the summands. Safety(3) is exactly this, as one congruence mod 4",

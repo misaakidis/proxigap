@@ -114,6 +114,12 @@
     "commit": "dc98856e",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND426_20260820.md"
+   },
+   {
+    "anchor": "**L10.1 Vanishing sums of 2-power roots of unity are antipodal** `[P]`",
+    "commit": "f2a05a6c",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
    }
   ],
   "read_depth": "COMMIT",

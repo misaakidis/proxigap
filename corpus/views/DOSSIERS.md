@@ -140,12 +140,14 @@
 | Q.K3_cleanness | K3: is the named prime clean -- does the prime ideal avoid the short ternary vectors? | removes the last characteristic-p dependence from the chain |
 | Q.dust_list | The dust-list lemma: T4 = CA + dust lists, via codeword translation and the voting-point injection, with vacuum at weight <= 2. | the universal half's last combinatorial step |
 
-**Not read yet** — 381 mention(s) of 'dirt count N_0(p)', 'N 0', 'N_0' across 70 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 554 mention(s) of 'dirt count N_0(p)', 'N 0', 'N_0' across 76 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
+| 147 | notes/lanes/drafts/DRAFT_refl4_20261002.md |
 | 93 | experiments/unit_part_distribution_out.txt |
 | 51 | Proxigap/Domain/ROUTES.md |
+| 19 | notes/lanes/drafts/DRAFT_refl4_galois_20261004.md |
 | 17 | experiments/r184_exactly_the_cut_out.txt |
 | 13 | notes/unit_part_distribution.md |
 | 12 | WRITEUP_MCA_20260820.md |
@@ -154,8 +156,6 @@
 | 10 | experiments/r207_unit_part_adjudication_out.txt |
 | 10 | experiments/r184b_pcut_adjudication_out.txt |
 | 8 | notes/PRIZE_PROOF_ROUND398_20260820.md |
-| 8 | notes/PRIZE_PROOF_ROUND388_20260819.md |
-| 7 | notes/PRIZE_PROOF_ROUND404_20260820.md |
 
 ## `O.Psi` — the operator Psi -- one object, four names
 
@@ -338,7 +338,7 @@
 | M.flip_is_a_transposition | M.twist_is_a_non_residue | C.the_comma | LIVE | the twist content is computed from the three inversions and is a non-residue |
 | M.digit_lemma | M.kill_equation | C.carry_law | LIVE | the second digit of a count is the parity of its pairs |
 
-**Not read yet** — 173 mention(s) of 'operator Psi -- one object, four names', 'Psi' across 64 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 212 mention(s) of 'operator Psi -- one object, four names', 'Psi' across 88 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1073,7 +1073,7 @@
 | Q.tiv | Does the prime ideal p of Z[zeta_n] contain a nonzero {0,+-1} vector of weight <= n/4 in the power basis? | removes all characteristic-p dependence from the chain |
 | Q.two_tiv_characterisations | Are the two characterisations of TIV the same object? One says TIV is the GAUGE GROUP of the kill layer with complete invariant the exit class modulo the column span; the other says TIV is the antipode's class in (Z/2h)^x modulo <3>, which is {+-1}. | if they are the same, the gauge freedom has a Galois-theoretic origin and the corpus can carry one object instead of two. If they are not, there are two distinct data both called TIV, which is the collision this registry exists to catch |
 
-**Not read yet** — 494 mention(s) of 'ternary ideal vector question TIV(n, p)', 'TIV' across 121 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 514 mention(s) of 'ternary ideal vector question TIV(n, p)', 'TIV' across 127 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1096,7 +1096,7 @@
 - **NOT** NOT delta*, which is a RADIUS -- a fraction of n. This is an integer count on the shadow of T. Same first letter, different type; delta here is D_1/2, the number of shadow points whose antipode is missing
 - definition: `FORMAL` at `c426586` notes/PRIZE_PROOF_O026_20260902.md
 - kin: O.delta_star, O.T — separation: delta* is a radius in [0,1]; D_a is a non-negative integer. D_0 = 2n by pair-freeness and D_1 = 2*delta
-- **2 live · 2 closed · 4 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **2 live · 2 closed · 4 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
 
 **Live**
 
@@ -1120,6 +1120,12 @@
 | M.mass_bound+M.digit1_law+M.theorem_A_halves | M.mass_is_6_or_10 | C.pair_free, C.lucas | LIVE | the mod-2 mass law plus the mass bound plus \\|A\\|,\\|B\\| >= 3; harness o026bo_mass_ten.py |
 | M.newton_e3_criterion+M.two_orbits+M.parseval_hierarchy | M.mass_bound_76 | C.archimedean_growth | LIVE | maximise F on each of the two orbits, use the Newton criterion at the maximiser, then Parseval and convexity |
 | M.two_orbits | M.mass_bound | C.archimedean_growth | LIVE | the orbit closure is what makes sum_c F(3c) = sum_c F(c) after the multiplication by F(c) |
+
+**Open questions**
+
+| id | asks | buys |
+|---|---|---|
+| Q.does_reduction_cure_the_wall_pair_tie | M.tie_free_coordinates (superseded 2026-09) failed at h = 32, d = 16, j = 7 with a tie between Hasse indices i = 10 and i' = 42 = 10 + h. The October reflection-lane formula M.horizon_valuation_reduced is tie-free because it reduces modulo t^n + 1 before taking the binomial transform, confining indices to one octave. Was the September tie an unreduced representation of the same kind -- does reducing the antipodal-difference vector to one representative per pair make the wall-pair min-formula exact? | either a rehabilitated exact valuation formula for wall records (and a unified tie-free law for both programmes), or a precise statement that the wall-pair tie is genuine and not a coordinate artefact. |
 
 **Not read yet** — 1 mention(s) of 'antipodal deficiency D_a(T) (delta at level 1)', 'antipodal deficiency', 'antipodal_deficiency' across 1 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
@@ -1173,22 +1179,59 @@
 | M.safety1+M.isometry_isogeny | M.degree_collapse | C.coset_packet | LIVE | the cube image is pair-free, so safety(1) bounds the leading term |
 | M.subring_confinement+M.leaf_is_a_quotient | K.crystalline.the_lift_is_forced | C.total_ramification | LIVE | The subring ladder is exhibited by M.subring_confinement and each rung tested for containing zeta_2h; only the top rung does, so the lift cannot be shrunk. The two endpoints are measured and the step is one containment check, run at h = 8, 16, 32. |
 
-**Not read yet** — 1620 mention(s) of 'circles -- the <3>-orbits of Z/n', 'circle' across 413 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 2232 mention(s) of 'circles -- the <3>-orbits of Z/n', 'circle' across 445 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
+| 196 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
+| 135 | 2026-09-19-114156-chat-log.txt |
 | 94 | refs/cho26_universal_caps_v12.txt |
+| 84 | notes/lanes/drafts/DRAFT_refl4_20261002.md |
 | 81 | notes/circle_covered_strip_transfer.md |
 | 81 | Proxigap/Domain/ROUTES.md |
 | 68 | notes/PRIZE_PROOF_O026_20260902.md |
 | 63 | notes/circle_ecfft_domains.md |
 | 41 | notes/circle_domain_frobenius.md |
+| 41 | notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md |
 | 34 | notes/PRIZE_PROOF_NS1003_20260907.md |
 | 33 | refs/lit/hlp24_circle_starks.txt |
-| 29 | notes/judge_circle_transfer.md |
-| 26 | Proxigap/Domain/DEEP.md |
-| 23 | notes/xline_rs_transport_audit.md |
-| 20 | THE_OCTAVE_CHAIN.md |
+
+## `O.close_codeword` — a close codeword of a structured line
+
+- **of** ['n = 2^m', 'level M = 2^k', 'the word r_gamma = chi * c_R of a line'] → a polynomial c of degree <= N - M (N = n/2) agreeing with the pulled-back word r_gamma on at least N + 1 points of mu_n; 'even' means c in F[z^2]
+- **NOT** NOT the codewords of the prize code RS[F, mu_n, kappa] in the census sense (O.code); NOT a witness set (O.witness) -- the agreement set of a close codeword is an error-support complement, and the certificates of one parameter are the stars over the error supports of a short list of close codewords
+- definition: `FORMAL` at `70905ece` notes/MASTER_PLAN_20260927.md
+- kin: O.code, O.line, O.witness, O.T, O.deck_group, O.refl_configuration
+- **1 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.cyclotomic.refl_holds_at_64_4_and_64_8 | An exhaustive search of every reflection-invariant agreement set at n = 64 finds no non-even close codeword fixed by a reflection at levels 4 and 8 (theta = 0) in characteristic zero; the single non-even hit at one prime is an accident of that prime, absent at six further primes. | MEASURED | LIVE | NOTE |
+
+**Open questions**
+
+| id | asks | buys |
+|---|---|---|
+| Q.core2 | (Core_2): for M >= 4 in characteristic zero, is every close codeword of a structured line even -- equivalently, does the deck group have no free orbit on any list? Its reflection case at level 4 is V_{n/8}(c) not dividing P_k(c) for every admissible configuration (M.core2_lucas_lehmer); its free case is open separately. | step 4 of the master plan's seven-step chain (the mathematics); with the fold (step 3) it gives c in F[z^{M/2}] at every level of a tower, the structure theorem (E4) at every level. Steps 5-7 (base of the tower, all lines, field budget) are still needed for the prize number. |
+
+**Not read yet** — 92 mention(s) of 'close codeword of a structured line', 'close codeword', 'close_codeword' across 17 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 16 | notes/lanes/LANE_R_REVIEW.md |
+| 16 | notes/lanes/LANE_C_ARITHMETIC.md |
+| 12 | notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md |
+| 10 | notes/lanes/drafts/DRAFT_sec91.md |
+| 9 | notes/lanes/DISCUSSION_ROUND6_20260927.md |
+| 6 | notes/lanes/LANE_G_GEOMETRY.md |
+| 6 | notes/lanes/LANE_A_ALGEBRA.md |
+| 3 | notes/lanes/FINAL_IDEAS_20260927.md |
+| 3 | notes/PRIZE_PROOF_ROUND392_20260819.md |
+| 2 | notes/lanes/drafts/DRAFT_sec90.md |
+| 2 | notes/ca_transfer_covered_cells.md |
+| 2 | line_decoding_lens.md |
 
 ## `O.code` — the code C = RS[F, mu_n, kappa]
 
@@ -1244,22 +1287,22 @@
 |---|---|---|
 | Q.answer_point_independence | Are the two triples of routes to the answer point the same three routes? The chain's audit says it is forced three independent ways -- geometry, arithmetic, dynamics -- while the digital landing document gives three derivations named linear geometry, tree and spectrum. | the difference between three independent confirmations and six, or between three and fewer than three. This is the exact failure the corpus was rebuilt to prevent: 'eight independent routes' that all stopped at the same bound because they were not eight routes |
 
-**Not read yet** — 3771 mention(s) of 'code C = RS[F, mu_n, kappa]', 'code' across 885 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 4030 mention(s) of 'code C = RS[F, mu_n, kappa]', 'code' across 903 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
-| 189 | Proxigap/Domain/ROUTES.md |
+| 192 | Proxigap/Domain/ROUTES.md |
+| 74 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 72 | experiments/mds_ternary_spanning_out.txt |
 | 66 | Proxigap/Domain/DEEP.md |
 | 64 | refs/lit/code_switching_family.txt |
+| 52 | notes/lanes/LANE_I_CODING.md |
 | 49 | refs/lit/pcs_ring_the_commitment_layer.txt |
 | 48 | Proxigap/Domain/GAPS.md |
 | 46 | notes/ethproofs_transcript.md |
 | 40 | notes/boneh_transcript.md |
 | 39 | refs/cho26_universal_caps_v12.txt |
 | 39 | Proxigap/Domain/INSIGHTS.md |
-| 37 | notes/PRIZE_PROOF_O026_20260902.md |
-| 35 | notes/xline_rs_transport_audit.md |
 
 ## `O.condensate` — the condensate (the z = 0 stratum)
 
@@ -1283,7 +1326,7 @@
 | M.condensate_is_coset_count | M.crystal_count | C.condensate, C.cell_closed | LIVE | the condensate stratum is what the crystal counts |
 | M.E_C_exact+M.K_growth_logarithmic | M.condensate_is_coset_count | C.condensate | LIVE | the exact fibre polynomial and the growth rate pin the condensate's size |
 
-**Not read yet** — 1417 mention(s) of 'condensate (the z = 0 stratum)', 'condensate' across 335 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1418 mention(s) of 'condensate (the z = 0 stratum)', 'condensate' across 336 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1484,7 +1527,7 @@
 | Q.orbit_count_of_L_32 | How many affine orbits does the locus L_32 = {V subset Z/32 : e_3(V) = 0 in F_2[y]/(y^32 - 1)} have, and is every orbit an antipodal wall pair or a decimation of a smaller locus? L_8 is exactly one orbit (the wall pair); L_16 is four, containing the wall pair and 2.L_8 plus two orbits not yet identified. | It decides whether the two-digit binding statement is a theorem or a census. If the orbit count stays small and every orbit is a wall pair or a decimation, the decimation induction closes (2D) parametrically; if it grows with h, (2D) likely has no parametric proof and stays conductor-by-conductor. The note calls it the single most informative number in the plan. |
 | Q.which_floor_assumption_failed | The base constant's lower bound 0.82 was 'proved-modulo' something, and the exact value 0.7925 is below it. Which of the floor's assumptions failed -- and does anything else in the chain rest on the same one? |  |
 
-**Not read yet** — 5585 mention(s) of 'crystal' across 927 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 5594 mention(s) of 'crystal' across 932 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1500,6 +1543,37 @@
 | 32 | tex/paper_v2_skeleton.md |
 | 31 | Proxigap/Domain/SYNTHESIS.md |
 | 30 | DEEP.md |
+
+## `O.deck_group` — the deck group of level M (with the reflection: D_M)
+
+- **of** ['level M = 2^k', 'n'] → mu_M acting on the 2n-gon by t -> zeta_M t, i.e. tau_M = (zeta -> zeta^{1 + 2n/M}) in Gal(K/Q); with iota: zeta -> zeta^{-1} it generates the dihedral group D_M of order 2M, the elements +-(1 + 2jn/M). The word of a rich line is constant on its orbits (the fibres of z -> z^M)
+- **NOT** NOT the octave group (the Galois action k -> odd multiples, which permutes lists of different lines); NOT the spine group O.spine_group
+- definition: `FORMAL` at `92b38375` notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md
+- kin: O.close_codeword, O.horizon_field
+- **0 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
+
+**Open questions**
+
+| id | asks | buys |
+|---|---|---|
+| Q.core2 | (Core_2): for M >= 4 in characteristic zero, is every close codeword of a structured line even -- equivalently, does the deck group have no free orbit on any list? Its reflection case at level 4 is V_{n/8}(c) not dividing P_k(c) for every admissible configuration (M.core2_lucas_lehmer); its free case is open separately. | step 4 of the master plan's seven-step chain (the mathematics); with the fold (step 3) it gives c in F[z^{M/2}] at every level of a tower, the structure theorem (E4) at every level. Steps 5-7 (base of the tower, all lines, field budget) are still needed for the prize number. |
+
+**Not read yet** — 121 mention(s) of 'deck group of level M (with the reflection: D_M)', 'deck group', 'deck_group' across 28 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 29 | notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md |
+| 11 | notes/lanes/LANE_C_ARITHMETIC.md |
+| 11 | notes/MASTER_PLAN_20260927.md |
+| 10 | notes/lanes/LANE_R_REVIEW.md |
+| 9 | notes/lanes/LANE_G_GEOMETRY.md |
+| 9 | notes/lanes/LANE_A_ALGEBRA.md |
+| 7 | notes/THE_PHASE_MATRIX_20260925.md |
+| 5 | notes/lanes/drafts/DRAFT_sec90.md |
+| 3 | notes/lanes/drafts/DRAFT_sec91.md |
+| 3 | notes/lanes/drafts/DRAFT_refl4_20261002.md |
+| 3 | notes/PRIZE_PROOF_S012_20260830.md |
+| 3 | 2026-09-19-114156-chat-log.txt |
 
 ## `O.delta_star` — capacity delta*
 
@@ -1699,22 +1773,22 @@
 |---|---|---|
 | Q.dust_list | The dust-list lemma: T4 = CA + dust lists, via codeword translation and the voting-point injection, with vacuum at weight <= 2. | the universal half's last combinatorial step |
 
-**Not read yet** — 1282 mention(s) of 'dichotomy (MCA-or-witness)', 'dichotomy' across 476 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1373 mention(s) of 'dichotomy (MCA-or-witness)', 'dichotomy' across 497 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 101 | Proxigap/Domain/ROUTES.md |
 | 26 | notes/PRIZE_PROOF_O026_20260902.md |
 | 24 | CHAIN.md |
+| 21 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 19 | Proxigap/Domain/DEEP.md |
 | 17 | notes/glass_self_averaging.md |
 | 13 | notes/general_crystal_theorems_G1-G4.md |
+| 12 | notes/lanes/LANE_G_GEOMETRY.md |
 | 12 | notes/heights_and_the_window.md |
 | 12 | notes/PRIZE_PROOF_NS1003_20260907.md |
 | 12 | notes/ORCH_the_elementary_chain.md |
 | 10 | notes/PRIZE_PROOF_ROUND637_20260828.md |
-| 9 | notes/PRIZE_PROOF_ROUND397_20260820.md |
-| 8 | tex/paper_v4_prep.md |
 
 ## `O.domain` — the smooth domain D = mu_n
 
@@ -1781,10 +1855,11 @@
 | L.hlp24_circle_starks | FOUND | 2026-08-26 | It reaches them FOR FREE -- and the earlier reading here was wrong. Appendix A performs NO transfer: Thms 4 and 5 reach circle codes because they make no assumption on the evaluation domain. So a theorem that DOES use smoothness gets no free ride. |
 | L.random_rs_capacity | FOUND | 2026-08-26 | Yes -- on a RANDOM domain. The prize's domain is maximally structured, so the whole difficulty is derandomisation. |
 
-**Not read yet** — 3873 mention(s) of 'smooth domain D = mu_n', 'domain' across 1090 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 4028 mention(s) of 'smooth domain D = mu_n', 'domain' across 1106 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
+| 64 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 56 | Proxigap/Domain/GAPS.md |
 | 39 | notes/PRIZE_PROOF_O026_20260902.md |
 | 37 | notes/AUDIT_DOMAIN_AND_IDEAL_PROPERTIES_20260820.md |
@@ -1796,7 +1871,6 @@
 | 21 | notes/general_crystal_theorems_G1-G4.md |
 | 20 | notes/PAPER_PART2_CHAINS_20260819.md |
 | 19 | refs/lit/ACTION_ITEMS.md |
-| 19 | notes/judge_xline_transport.md |
 
 ## `O.e_j` — the elementary symmetric function e_j(T)
 
@@ -2267,22 +2341,22 @@
 | Q.phase_word_p2_nonzero | Does every phase word with p_2 != 0 have e_3 outside p_3? With the full-like theorem this would give safety(3) with no strata. | historically: safety(3) with no stratification. Superseded as a route by the section-79 proof, but it remains the only surviving 3-adic statement and would give a second, independent proof |
 | Q.safety_j | Is safety(j) true for j >= 4 -- does every pair-free T with \\|T\\| >= j have e_j(T) != 0? | the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j |
 
-**Not read yet** — 1069 mention(s) of 'elementary symmetric function e_j(T)', 'e j', 'e_j' across 273 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1464 mention(s) of 'elementary symmetric function e_j(T)', 'e j', 'e_j' across 293 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
+| 124 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 76 | STATE.md |
 | 71 | notes/HANDOFF_NS1003_20260907.md |
+| 51 | 2026-09-19-114156-chat-log.txt |
+| 49 | notes/lanes/LANE_A_ALGEBRA.md |
+| 37 | notes/THE_TOTAL_DEPTH_LAW_20260918.md |
 | 36 | THE_SYNTHESIS.md |
 | 35 | THE_COMPLETE_CHAIN.md |
 | 27 | notes/PRIZE_PROOF_NS1005_20260908.md |
 | 26 | notes/LIT_RESEARCH_PROMPT_SMOOTH_DOMAIN_20260908.md |
 | 26 | CHAIN_PAPER.md |
-| 16 | notes/PRIZE_PROOF_ROUND585_20260827.md |
-| 15 | Proxigap/Domain/ROUTES.md |
-| 13 | notes/THE_SYMBOLIC_CHAIN_20260917.md |
-| 13 | notes/PRIZE_PROOF_ROUND584_20260827.md |
-| 13 | notes/CHAIN_PARAMETRIC.md |
+| 23 | notes/lanes/LANE_C_ARITHMETIC.md |
 
 ## `O.eps_ca` — the correlated-agreement error eps_ca
 
@@ -2381,7 +2455,7 @@
 | L.jlr26_withdrawn | NOT-FOUND | 2026-08-26 | No -- WITHDRAWN by the authors. LANDING.md s12 and [ABF26] Thm 4.14's 'independently in part [JLR26]' both carry it without status. |
 | L.jo26_interleaving | FOUND | 2026-08-26 | Interleaving is free for MCA -- which is why a BASE-CODE delta* is the right object. Also carries the ABF26-versioning warning on 'item 4.7'. |
 
-**Not read yet** — 90 mention(s) of 'mutual-correlated-agreement error eps_mca', 'eps mca', 'eps_mca' across 31 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 91 mention(s) of 'mutual-correlated-agreement error eps_mca', 'eps mca', 'eps_mca' across 32 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -2614,22 +2688,22 @@
 | Q.ladder_rungs | The fold ladder gives e_j(pi^t T) = 0 mod 2 at every level t. Rung 1 is 416-A and rung 2 is 418-E. What do rungs 3..k-1 give? | Answered: nothing, and that is the finding. The range was already covered by one law rather than by k-3 separate ones, so the zero downstream count was correct rather than a gap. Its value now is the terminology warning it carries. |
 | Q.pinned_converse | Is the converse true — is every solution at j = 1 mod 4 cell-closed, not merely counted by the same number? | closes a quarter of the pencils outright |
 
-**Not read yet** — 6928 mention(s) of 'family F_j', 'family' across 1501 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 7561 mention(s) of 'family F_j', 'family' across 1543 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 714 | Proxigap/Domain/ROUTES.md |
 | 195 | notes/PRIZE_PROOF_O026_20260902.md |
+| 174 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 132 | notes/PRIZE_PROOF_NS1003_20260907.md |
+| 83 | notes/lanes/LANE_G_GEOMETRY.md |
 | 75 | refs/cho26_universal_caps_v12.txt |
+| 74 | notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md |
 | 59 | THE_BOOLEAN_CHART.md |
 | 56 | Proxigap/Domain/PREDICTIONS.md |
 | 53 | Proxigap/Domain/DEEP.md |
-| 49 | STATE.md |
-| 48 | notes/amplification_sup_norm_route.md |
-| 45 | Proxigap/Domain/INSIGHTS.md |
-| 44 | notes/PRIZE_PROOF_NS1001_20260906.md |
-| 42 | CHAIN_PAPER.md |
+| 51 | notes/lanes/LANE_A_ALGEBRA.md |
+| 51 | 2026-09-19-114156-chat-log.txt |
 
 ## `O.grain` — the grain g
 
@@ -2786,6 +2860,60 @@
 | 8 | experiments/r278_degeneracy_frame_out.txt |
 | 7 | notes/fri_is_the_fold_adjoint.md |
 
+## `O.horizon_field` — the horizon field L_M = Q(cos 2 pi M / n)
+
+- **of** ['n = 2^M', 'level M'] → the fixed field K^{D_M} of the deck group D_M inside K = Q(zeta_{2n}), degree n/(2M); at level 4, L = Q(cos 4 pi/n) of degree n/8, generated by c_n = 2cos(4 pi/n) with minimal polynomial the Lucas-Lehmer iterate V_{n/8}(c) = T^{(log2 n - 3)}(c), T(c) = c^2 - 2 (Viete's nested radical); Gal(L/Q) cyclic of order n/8 generated by the angle times 5
+- **NOT** NOT C.horizon (the dual face on which a word lives, where rung 0 is solvable) -- 'horizon' is overloaded: here it is the folded polygon n' = n/M and its real cyclotomic field. NOT the fixed field of the cube map (C.galois_fixed_field, Q(sqrt 2))
+- definition: `FORMAL` at `3615a7ef` notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md
+- kin: O.deck_group, O.refl_certificate
+- **7 live · 0 closed · 4 step(s) · 0 bridge(s) · 0 review(s) · 3 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| M.certificate_in_horizon_field | G''(zeta_{2n}) = 2cos(2pi/n) * Z,  Z in L = Q(cos 4pi/n);  v(G''(zeta_{2n})) = 4 mod 8;  N_{K/Q}(G''(zeta)) = +-16 * N_{L/Q}(Z)^8;  odd accident primes = primes of L dividing Z, dominated by p = +-1 mod n/2 | PROVED | LIVE | NOTE |
+| M.core2_lucas_lehmer | (Core_2) at level 4  <=>  Z = P_k(c_n) != 0  <=>  V_{n/8}(c) does not divide P_k(c) in Z[c],  V_{n/8} = T^{o(log2 n - 3)},  T(c) = c^2 - 2;  equivalently E_k, O_k (P_k = E_k(c^2) + c O_k(c^2)) do not both vanish at 2 + c_{n/2} | PROVED | LIVE | NOTE |
+| M.horizon_valuation_eisenstein_tree | c_n^N = -2 - 4 c_n^{N/2} - 8(u_2 c_n^{N/4} + u_3 c_n^{3N/4}) - ...  (N = n/8, V_N Eisenstein at 2);  v_L(Z) = min_{j<N} ( j + N v_2(p_j) ),  p = P_k mod V_N;  = min over the N leaves w of the dyadic tree of ( w + N v_2(P_w(0)) );  p_j = P_{k,j} - 2 P_{k,j+N} mod 4 | PROVED | LIVE | NOTE |
+| M.lucas_lehmer_fold_law | Z_{fold(k)} = P_k(T(c_n));  mod 2: Z_{fold(k)} = Z_k^2 (T = Frobenius);  mod 4: P_k(T(c)) = P_k(c^2) - 2 P_k'(c^2);  in general P_k(c_{n/2^j}) = sum_r delta_j(c_n)^r P_k^{(r)}(c_n^{2^j}) / r!,  delta_j = T^{oj}(c) - c^{2^j} | PROVED | LIVE | NOTE |
+| M.lucas_lehmer_tower_identity | (c_n - 2) * prod_{m = 16, 32, ..., n} (c_m + 2) = -2;   in L: n/8 = 1 + sum_{m=16..n} n/m = 1 + (1 + 2 + 4 + ... + n/16) | PROVED | LIVE | NOTE |
+| M.refl4_lucas_lehmer_form | G''(t) = i (t^2 - t^-2) * P_k(t^4 + t^-4),  P_k(c) = sum_j g_{4j+2} (1 + sum_{i=1..j} V_i(c)) in Z[c];  G''(zeta_{2n}) = -2 sin(2pi/n) * Z,  Z = P_k(c_n),  c_n = 2cos(4pi/n) | PROVED | LIVE | NOTE |
+| M.refl4_trace_criterion | Tr_{L/Q}(Z) = N z_0 = (N/2) sum_{r<n} D_r = (N/2) sum_{e>0} g_e (-1)^{floor(e/n)};   Tr(Z) != 0  =>  (Core_2) | PROVED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.refl4_lucas_lehmer_form | M.core2_lucas_lehmer | C.lucas_lehmer_fold | LIVE | the minimal polynomial of 2cos(4pi/n) is V_{n/8} = T^{log2 n - 3}; symbolic, draft 97.2 and Lucas L15.1 |
+| M.refl4_lucas_lehmer_form | M.lucas_lehmer_fold_law | C.lucas_lehmer_fold, C.frobenius, C.kummer | LIVE | G''_{k mod n} = G''_k mod (t^n - 1) and T(c_n) = c_{n/2}; mod 2 T(c) = c^2, mod 4 (c^2-2)^i = c^{2i} - 2i c^{2i-2}; draft 97.3 |
+| M.certificate_norm_times_trace | M.certificate_in_horizon_field | C.deck_descent | LIVE | G = -2 Q_1 tauQ_1 Psi with Psi the deck-average in L and Q_1 tauQ_1 in the eigenline K^chi; normal basis theorem; Lucas L12.1 and L13.3 (v(Q_1) = 2 mod 4 checked on three configurations) |
+| M.refl4_lucas_lehmer_form | M.horizon_valuation_eisenstein_tree | C.lucas_lehmer_fold, C.newton_polygon, C.kummer | LIVE | V_N Eisenstein at 2 by Kummer, so c_n is a uniformizer and the valuation of Z in its power basis is a Newton polygon with a unique minimum; draft 98.1 |
+
+**Open questions**
+
+| id | asks | buys |
+|---|---|---|
+| Q.core2 | (Core_2): for M >= 4 in characteristic zero, is every close codeword of a structured line even -- equivalently, does the deck group have no free orbit on any list? Its reflection case at level 4 is V_{n/8}(c) not dividing P_k(c) for every admissible configuration (M.core2_lucas_lehmer); its free case is open separately. | step 4 of the master plan's seven-step chain (the mathematics); with the fold (step 3) it gives c in F[z^{M/2}] at every level of a tower, the structure theorem (E4) at every level. Steps 5-7 (base of the tower, all lines, field budget) are still needed for the prize number. |
+| Q.fold_entropy_is_place_dependent | The quarantined contradiction 'fold entropy: nilpotent (R62) vs full shift (R348)' (batch 11) may be a place-dependence. In the Lucas-Lehmer form the fold is T(c) = c^2 - 2: at the archimedean place the classical Chebyshev map on [-2,2] (the power map of B.coding_dynamics.power_map), while 2-adically T'(c) = 2c lies in 2Z_2 and mod 2 T is the Frobenius. Do R62 and R348 measure the same map at different places? | resolution of one of the corpus's oldest open contradictions, and a clean statement of what kind of dynamical system the fold is at each place. |
+| Q.refl4_trace_never_vanishes | Does the single integer Tr_{L/Q}(Z) = (N/2) sum_r D_r (the alternating band sum of the certificate's sine coefficients) vanish on any admissible configuration? Sampled nonzero on 328 configurations; small values occur, so a vanishing somewhere is expected by chance. | if it never vanishes, (Core_2) reduces to one alternating sum of coefficients -- no horizon field, no digits; if it vanishes somewhere, the reduction dies and (Core_2) is untouched. |
+
+**Not read yet** — 22 mention(s) of 'horizon field L_M = Q(cos 2 pi M / n)', 'horizon field', 'horizon_field' across 12 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 8 | notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md |
+| 3 | notes/lanes/drafts/DRAFT_sec91.md |
+| 2 | notes/lanes/DISCUSSION_ROUND6_20260927.md |
+| 1 | notes/o026_scripts/refl4_20261002/periods.py |
+| 1 | notes/o026_scripts/refl4_20261002/eisenstein.py |
+| 1 | notes/lanes/drafts/DRAFT_sec90.md |
+| 1 | notes/lanes/drafts/DRAFT_sec88_89.md |
+| 1 | notes/lanes/LANE_R_REVIEW.md |
+| 1 | notes/lanes/LANE_G_GEOMETRY.md |
+| 1 | notes/lanes/LANE_C_ARITHMETIC.md |
+| 1 | notes/PRIZE_PROOF_NS1003_20260907.md |
+| 1 | notes/MASTER_PLAN_20260927.md |
+
 ## `O.kill_target` — the kill target t
 
 - **of** ['U'] → t = e_3(U_+)/2 mod 2, a vector of w-digits; the born bound is a unit among its first six w-coordinates at 2, and the 3-adic law a unit leaf at 3
@@ -2853,7 +2981,7 @@
 | M.fibre_degeneracy | M.ladder_count | C.vanishing_sums | LIVE | the 4-to-3 collapse per pair is the 3 in 3^{n/4} |
 | M.subset_sum_law | M.ladder_count | C.vanishing_sums | LIVE | the genesis-era subset-sum law IS the ladder count, in the first normalisation the repository used |
 
-**Not read yet** — 2630 mention(s) of 'ladder' across 747 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 2724 mention(s) of 'ladder' across 762 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -2862,13 +2990,13 @@
 | 41 | SAFETY.md |
 | 38 | Proxigap/Domain/DEEP.md |
 | 32 | COORDINATION.md |
+| 29 | notes/lanes/drafts/DRAFT_refl4_20261002.md |
+| 27 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 26 | STATE.md |
 | 24 | THE_OCTAVE_CHAIN.md |
 | 24 | THE_BOOLEAN_CHART.md |
 | 23 | notes/dtc_experiment_design.md |
 | 20 | experiments/elastic_tensor_sweep_out.txt |
-| 20 | SAFETY_2ADIC.md |
-| 16 | notes/V_step2_k3_twist_run.md |
 
 ## `O.leaf_coordinate` — the leaf coordinates C_j of e_3
 
@@ -2933,11 +3061,12 @@
 | M.integer_moment_law | M.kill_depth | C.moment_method, C.coinvariants | LIVE | the escape written in moments is what makes F affine in the sign word |
 | M.lift_operator_kernel | M.phase_transformed | C.frobenius | LIVE | the phase condition IS L(e_1) = 0, which is the up-set parity statement read as an operator kernel |
 
-**Not read yet** — 4 mention(s) of 'lift operator L', 'lift operator', 'lift_operator' across 1 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 7 mention(s) of 'lift operator L', 'lift operator', 'lift_operator' across 2 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 4 | notes/PRIZE_PROOF_O026_20260902.md |
+| 3 | notes/lanes/LANE_S_SCOUT.md |
 
 ## `O.line` — a line {u + gamma v}
 
@@ -2966,22 +3095,22 @@
 | M.lit.line_ball_cap | [YZ26] Lemma 3.2:  if the affine line l is not contained in B_{E+} then  \\|l ∩ B_E\\| <= (E+ + 1)/(E+ - E + 1);   at E+ = E this reads  <= E + 1 | THM | LIVE | NOTE |
 | M.lit.slack_is_necessary | [YZ26] Thm 3.3:  at ZERO SLACK (E+ = E) one cannot do better than error ~ E/q -- an explicit syndrome line violates the strong (E, E, (K-1)/q) proximity-gap conclusion for every linear code with d(C) >= 2E + 2 | THM | LIVE | NOTE |
 
-**Not read yet** — 5824 mention(s) of 'line {u + gamma v}', 'line' across 1578 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 7879 mention(s) of 'line {u + gamma v}', 'line' across 1629 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
+| 494 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
+| 331 | notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md |
 | 275 | notes/PRIZE_PROOF_O026_20260902.md |
+| 198 | notes/lanes/LANE_G_GEOMETRY.md |
+| 184 | 2026-09-19-114156-chat-log.txt |
+| 176 | notes/lanes/LANE_C_ARITHMETIC.md |
 | 145 | refs/cho26_universal_caps_v12.txt |
+| 108 | notes/lanes/LANE_R_REVIEW.md |
+| 96 | notes/THE_SECTION_FREE_FRAME_20260918.md |
 | 89 | Proxigap/Domain/DEEP.md |
+| 88 | notes/lanes/LANE_A_ALGEBRA.md |
 | 68 | CHAIN.md |
-| 63 | THE_BOOLEAN_CHART.md |
-| 62 | THE_OCTAVE_CHAIN.md |
-| 54 | lines_above_johnson.md |
-| 51 | notes/proximity-visual.html |
-| 48 | bridging_lemma.md |
-| 44 | experiments/kappa3_autocorr_out.txt |
-| 40 | STATE.md |
-| 39 | session_log_R168_R171.txt |
 
 ## `O.one_octave` — the (ONE OCTAVE) certificate
 
@@ -3017,22 +3146,22 @@
 | M.one_octave_closed_form | M.resonance_law | C.depth_replaces_frequency | LIVE | evaluating the closed form at d = 0 |
 | M.isometry_invariance | M.half_turn_locus | C.gauge_term | LIVE | the orbit structure isolates the half-turn-symmetric locus |
 
-**Not read yet** — 236 mention(s) of '(ONE OCTAVE) certificate', 'one octave', 'one_octave' across 80 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 289 mention(s) of '(ONE OCTAVE) certificate', 'one octave', 'one_octave' across 92 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 45 | notes/PRIZE_PROOF_O026_20260902.md |
 | 26 | notes/PRIZE_PROOF_NS1003_20260907.md |
+| 20 | notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md |
 | 19 | THE_OCTAVE_CHAIN.md |
+| 12 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 12 | notes/PRIZE_PROOF_O013_20260901.md |
 | 8 | STATE.md |
 | 7 | notes/SYNTHESIS_THE_ONE_OCTAVE_20260901.md |
 | 6 | notes/ORCH_the_mirror_costs_an_octave.md |
+| 6 | 2026-09-19-114156-chat-log.txt |
 | 5 | notes/THE_STORY_FOR_A_NEWCOMER.md |
-| 4 | notes/THE_MERKLE_SPLIT_20260917.md |
-| 4 | notes/PRIZE_PROOF_O015_20260901.md |
-| 4 | notes/PRIZE_PROOF_O014_20260901.md |
-| 4 | SAFETY_2ADIC.md |
+| 4 | notes/lanes/drafts/DRAFT_refl4_galois_20261004.md |
 
 ## `O.r_E` — the Elias ceiling r_E
 
@@ -3076,6 +3205,133 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | 9 | notes/THEOREM_B_norm_descent_20260812.md |
 | 8 | refs/lit/SYNTHESIS.md |
 | 8 | notes/s_census_pricing.md |
+
+## `O.reduced_imbalance` — the reduced imbalance vector D and its content s(k)
+
+- **of** ['a configuration k', 'the horizon n'] → D_r := C_r - C_{r+n}, r in [0,n), where C_r sums the certificate's integer coefficients over exponents = r mod 2n; G''(zeta_{2n}) = i sum_{r<n} D_r zeta^r. s(k) := max{s : 2^s | D} (infinite iff D = 0). In the horizon field its coordinates are the Chebyshev coordinates of Z
+- **NOT** NOT the antipodal deficiency D_a(T) of the wall-pair census (O.antipodal_deficiency), which is a sum of squared class differences, although both measure antipodal imbalance
+- definition: `FORMAL` at `cffeed03` notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md
+- kin: O.refl_certificate, O.antipodal_deficiency
+- **3 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 2 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.cyclotomic.content_bound_is_core2_not_a_step | A uniform 2-adic content bound s(k) <= L for the reflection certificate is equivalent to (Core_2) by the product formula (s <= log2 max over embeddings of \\|sigma(Z)\\|), not a step towards it; its only advantage is that each digit becomes a statement in the finite ring (Z/2^r)[c]/(V_{n/8}(c)). | PROVED | LIVE | NOTE |
+| M.horizon_valuation_reduced | v(G''(zeta_{2n})) = min_{0 <= j < n} ( j + n * v_2(c_j^red) ),  c_j^red = sum_{r<n} D_r binom(r, j);  = n*s(k) + omega, omega in [0,n);  (Core_2) <=> s(k) < infinity;  s(k) >= 1 <=> w_0 >= n | PROVED | LIVE | NOTE |
+| M.refl4_trace_criterion | Tr_{L/Q}(Z) = N z_0 = (N/2) sum_{r<n} D_r = (N/2) sum_{e>0} g_e (-1)^{floor(e/n)};   Tr(Z) != 0  =>  (Core_2) | PROVED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.certificate_matching_theorem | M.horizon_valuation_reduced | C.vanishing_sums, C.ultrametric | LIVE | the imbalance vector of the matching theorem with one representative per antipodal pair is a Z-basis expansion; zeta = 1 + pi gives the binomial transform; Lucas L11.2 |
+
+**Open questions**
+
+| id | asks | buys |
+|---|---|---|
+| Q.does_reduction_cure_the_wall_pair_tie | M.tie_free_coordinates (superseded 2026-09) failed at h = 32, d = 16, j = 7 with a tie between Hasse indices i = 10 and i' = 42 = 10 + h. The October reflection-lane formula M.horizon_valuation_reduced is tie-free because it reduces modulo t^n + 1 before taking the binomial transform, confining indices to one octave. Was the September tie an unreduced representation of the same kind -- does reducing the antipodal-difference vector to one representative per pair make the wall-pair min-formula exact? | either a rehabilitated exact valuation formula for wall records (and a unified tie-free law for both programmes), or a precise statement that the wall-pair tie is genuine and not a coordinate artefact. |
+| Q.refl4_trace_never_vanishes | Does the single integer Tr_{L/Q}(Z) = (N/2) sum_r D_r (the alternating band sum of the certificate's sine coefficients) vanish on any admissible configuration? Sampled nonzero on 328 configurations; small values occur, so a vanishing somewhere is expected by chance. | if it never vanishes, (Core_2) reduces to one alternating sum of coefficients -- no horizon field, no digits; if it vanishes somewhere, the reduction dies and (Core_2) is untouched. |
+
+## `O.refl_certificate` — the certificate polynomial G''(t) of a reflection configuration (universal form Phi_{n_1})
+
+- **of** ['a configuration k (O.refl_configuration)', 'the variable t'] → i times an integer Laurent polynomial f(t) (exponents = 2 mod 4, f antisymmetric under t -> 1/t); the configuration is a non-even close codeword -- a counterexample to (Refl) at level 4 -- exactly when G''(zeta_{2n}) = 0. Universal form: G''_C(zeta_{2n}) = Phi_{n_1}(zeta^{k_1},...,zeta^{k_{n_1}}), Phi a Laurent polynomial over Z[i] invariant under the hyperoctahedral group
+- **NOT** NOT the record e_j(T) of the wall-pair programme (O.e_j), though both are integer combinations of 2-power roots of unity and obey the same Lam-Leung / tie-free valuation law; NOT the (ONE OCTAVE) certificate O.one_octave
+- definition: `FORMAL` at `2304c962` notes/lanes/drafts/REFL4_WHAT_TO_PROVE_20261004.md
+- kin: O.refl_configuration, O.e_j, O.one_octave, O.horizon_field
+- **13 live · 1 closed · 8 step(s) · 0 bridge(s) · 1 review(s) · 4 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.cyclotomic.galois_group_cannot_see_the_second_digit | The Galois group of the reflection certificate decides the tie, the shadow, the eigen-type of the value and the orbit reduction of every census, but cannot bound the second digit: it acts trivially on every first digit, an orbit passes or fails as a whole, and every trace or norm to a lower rung is blind. | DERIV | LIVE | NOTE |
+| K.cyclotomic.refl4_target_is_the_point_not_the_annulus | At horizon 64 every one of the 1,464,320 seven-pair reflection configurations has G''(zeta_128) != 0, so (Core_2) holds there, while 1024 of them violate the zero-free annulus (Steep). The target of the reflection case is the exact point -- no exact zero at the primitive 2n-th roots -- and not the annulus. | MEASURED | LIVE | NOTE |
+| K.cyclotomic.reflection_manin_mumford_route_is_the_structured_one | The reflection lane's effective Manin-Mumford route (an Aliev-Smyth order bound) is the generic route the banked literature verdict prices as hopeless at the prize, where n_1 grows with n. What survives is the structure-specific route that verdict left open: the matching theorem writes down every 2-power torsion coset, so the task is classifying vanishing patterns, not bounding torsion order. | DERIV | LIVE | NOTE |
+| K.cyclotomic.two_is_the_only_prime_with_structure | For the reflection certificate, nonvanishing modulo an odd prime is true by counting once p^{n/8} exceeds the number of configurations (p = +-3 mod 8 is inert in the horizon field) but has no mechanism, and never holds at the prize where n_1 grows with n. Two is the only prime with structure because the fold is the Frobenius only in characteristic 2. | DERIV | LIVE | NOTE |
+| M.boolean_resonance_balance | over F_2: Gbar = Y^2 (a perfect square);  ord Gbar = 4 * alpha_min(J),  alpha_min = min{alpha : N_J(alpha) odd},  N_J(alpha) = #{j in J : j constant (all ones or all zeros) on the bits of alpha},  J = {(m-1)/2 : m in M, m < 64} | PROVED | LIVE | NOTE |
+| M.certificate_in_horizon_field | G''(zeta_{2n}) = 2cos(2pi/n) * Z,  Z in L = Q(cos 4pi/n);  v(G''(zeta_{2n})) = 4 mod 8;  N_{K/Q}(G''(zeta)) = +-16 * N_{L/Q}(Z)^8;  odd accident primes = primes of L dividing Z, dominated by p = +-1 mod n/2 | PROVED | LIVE | NOTE |
+| M.certificate_matching_theorem | Phi(P) = 0  <=>  for every collision class [alpha]:  sum_{alpha' ~ alpha} Phi_{alpha'} = sum_{alpha'' perp alpha} Phi_{alpha''};  then Phi = 0 identically on the torsion coset T_k = {sigma : sigma^{alpha-alpha'} = 1 (alpha ~ alpha'), = -1 (alpha perp alpha')} | PROVED | LIVE | NOTE |
+| M.certificate_norm_times_trace | G = i s [ Tr_{K1/K2}(q_2 tau q_1) + 2(n_1 - 1) N_{K1/K2}(q_1) ],  G'' = -N(Q_1) * Psi,  Psi = -(1/2) Tr_{K1/K2}(C*);  certificate <=> Tr_{Q(zeta_n)/Q(zeta_{n/2})}(Q_2/Q_1) = -2(n_1 - 1)  <=>  C* in zeta_n Q(zeta_{n/2}) | PROVED | LIVE | NOTE |
+| M.core2_torsion_coset_form | (Core_2) at every horizon  <=>  the only torsion cosets of subtori contained in X_{n_1} = {Phi_{n_1} = 0} subset G_m^{n_1} that meet the admissible 2-power torsion (k_i = 1 mod 4, distinct Klein classes) are the degenerate ones (r disjoint antipodal pairs, Phi_{<=3} = 0) | PROVED | LIVE | NOTE |
+| M.horizon_valuation_reduced | v(G''(zeta_{2n})) = min_{0 <= j < n} ( j + n * v_2(c_j^red) ),  c_j^red = sum_{r<n} D_r binom(r, j);  = n*s(k) + omega, omega in [0,n);  (Core_2) <=> s(k) < infinity;  s(k) >= 1 <=> w_0 >= n | PROVED | LIVE | NOTE |
+| M.refl4_lucas_lehmer_form | G''(t) = i (t^2 - t^-2) * P_k(t^4 + t^-4),  P_k(c) = sum_j g_{4j+2} (1 + sum_{i=1..j} V_i(c)) in Z[c];  G''(zeta_{2n}) = -2 sin(2pi/n) * Z,  Z = P_k(c_n),  c_n = 2cos(4pi/n) | PROVED | LIVE | NOTE |
+| M.relation_lattice_dichotomy | an admissible certificate k at horizon n either (a) lies on a positive-dimensional torsion coset T_{Lambda^sm, chi} in X = {Phi_{n_1} = 0} cut out by small relations (a structured family, horizon-independent), or (b) n \\| [Z^{n_1} : Lambda_k^sm] <= (2d)^{n_1} n_1^{n_1/2};  relation-free k (Lambda_k meets A - A only in 0) => Phi(P_k) != 0 with content s(k) = 0 | PROVED | LIVE | NOTE |
+| M.wall_expansion_inequality | Phi_{n_1}(C) = sum_{j=1..r} eps_j A_j + O(eps^2);   v(Phi_{n_1}(C)) >= min_j ( M_{P_j} + v(A_j) ), with equality when the minimum is attained once and the second order is deeper | PROVED | LIVE | NOTE |
+
+**Closed** — *refuted is false; terminal is true and leads nowhere; superseded has a successor. Cite freely, build on none*
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| M.steep_zero_free_annulus | (Steep)  all w_0 zeros of G'' in the 2-adic unit disc lie strictly inside the horizon circle nu = 1/n   <=>   v(G''(zeta_{2n})) = w_0      [REFUTED at horizon 64] | CONJ | REFUTED | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.refl4_lucas_lehmer_form | M.core2_lucas_lehmer | C.lucas_lehmer_fold | LIVE | the minimal polynomial of 2cos(4pi/n) is V_{n/8} = T^{log2 n - 3}; symbolic, draft 97.2 and Lucas L15.1 |
+| M.refl4_lucas_lehmer_form | M.lucas_lehmer_fold_law | C.lucas_lehmer_fold, C.frobenius, C.kummer | LIVE | G''_{k mod n} = G''_k mod (t^n - 1) and T(c_n) = c_{n/2}; mod 2 T(c) = c^2, mod 4 (c^2-2)^i = c^{2i} - 2i c^{2i-2}; draft 97.3 |
+| M.certificate_matching_theorem | M.horizon_valuation_reduced | C.vanishing_sums, C.ultrametric | LIVE | the imbalance vector of the matching theorem with one representative per antipodal pair is a Z-basis expansion; zeta = 1 + pi gives the binomial transform; Lucas L11.2 |
+| M.five_pair_factorisation | M.wall_expansion_inequality | C.rigidity, C.ultrametric | LIVE | induction on the number of pairs through the merge rule Phi(...,sigma,-sigma,...) = -c^2 Phi_{n_1-2}; the base is the n_1 = 5 factorisation's pair factor sigma_i + sigma_l; Lucas L14.1 |
+| M.refl4_closed_form | M.certificate_norm_times_trace | C.deck_descent, C.galois_fixed_field | LIVE | Galois descent by tau (zeta -> zeta^{1+n/2}), which negates every full-orbit sum C_F: a certificate needs C* + tau C* = 0; Galois lane Gamma1, identity checked in o026fz |
+| M.certificate_norm_times_trace | M.certificate_in_horizon_field | C.deck_descent | LIVE | G = -2 Q_1 tauQ_1 Psi with Psi the deck-average in L and Q_1 tauQ_1 in the eigenline K^chi; normal basis theorem; Lucas L12.1 and L13.3 (v(Q_1) = 2 mod 4 checked on three configurations) |
+| M.certificate_matching_theorem | M.relation_lattice_dichotomy | C.manin_mumford, C.vanishing_sums | LIVE | Theta2: the matching theorem in lattice form (classes of monomials modulo Lambda_k = classes modulo the small lattice); Theta3.4 one-step restriction to the coset torus; Theta4.2 Hadamard |
+| M.refl4_lucas_lehmer_form | M.horizon_valuation_eisenstein_tree | C.lucas_lehmer_fold, C.newton_polygon, C.kummer | LIVE | V_N Eisenstein at 2 by Kummer, so c_n is a uniformizer and the valuation of Z in its power basis is a Newton polygon with a unique minimum; draft 98.1 |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.effective_manin_mumford_for_the_prize | NOT-FOUND | 2026-09-16 | Verified, and the generic route is dead by a very large margin. Martinez, The number of maximal torsion cosets in subvarieties of tori, arXiv:1509.05898, Theorem 1.3: for V in G_m^n of dimension d cut by polynomials of degree at most delta, deg(V^j_tors) is at most c_n delta^{n-j} with c_n = ((2n-1)(n-1)(2^{2n} + 2^{n+1} - 2))^{nd}. Log2 of the base is about 2n, so log2 c_n is about 2 n^2 d, and about 2 n^3 for a hypersurface. At the prize the ambient dimension is n = t running to h = 2^19, giving log2 c_n about 2^58, i.e. a bound near 2^(2^58) -- against a total pair-free configuration space of 3^(2^19), about 2^(2^19.66). THE BOUND EXCEEDS THE NUMBER OF CONFIGURATIONS IT WOULD BE COUNTING, by a doubly exponential margin, so it cannot constrain anything at these parameters. The negative is about the GENERIC effective bound, not about the geometry: a route that exploited the specific structure of the subvariety rather than invoking the general theorem is untouched by this. |
+
+**Open questions**
+
+| id | asks | buys |
+|---|---|---|
+| Q.core2 | (Core_2): for M >= 4 in characteristic zero, is every close codeword of a structured line even -- equivalently, does the deck group have no free orbit on any list? Its reflection case at level 4 is V_{n/8}(c) not dividing P_k(c) for every admissible configuration (M.core2_lucas_lehmer); its free case is open separately. | step 4 of the master plan's seven-step chain (the mathematics); with the fold (step 3) it gives c in F[z^{M/2}] at every level of a tower, the structure theorem (E4) at every level. Steps 5-7 (base of the tower, all lines, field budget) are still needed for the prize number. |
+| Q.fold_entropy_is_place_dependent | The quarantined contradiction 'fold entropy: nilpotent (R62) vs full shift (R348)' (batch 11) may be a place-dependence. In the Lucas-Lehmer form the fold is T(c) = c^2 - 2: at the archimedean place the classical Chebyshev map on [-2,2] (the power map of B.coding_dynamics.power_map), while 2-adically T'(c) = 2c lies in 2Z_2 and mod 2 T is the Frobenius. Do R62 and R348 measure the same map at different places? | resolution of one of the corpus's oldest open contradictions, and a clean statement of what kind of dynamical system the fold is at each place. |
+| Q.refl4_trace_never_vanishes | Does the single integer Tr_{L/Q}(Z) = (N/2) sum_r D_r (the alternating band sum of the certificate's sine coefficients) vanish on any admissible configuration? Sampled nonzero on 328 configurations; small values occur, so a vanishing somewhere is expected by chance. | if it never vanishes, (Core_2) reduces to one alternating sum of coefficients -- no horizon field, no digits; if it vanishes somewhere, the reduction dies and (Core_2) is untouched. |
+| Q.vanishing_patterns_of_phi7 | Can the monomials of the universal certificate Phi_7 be antipodally matched by an assignment of seven points that keeps them in distinct Klein classes (k_i = 1 mod 4)? I.e. is every vanishing pattern of Phi_7 a degenerate one (the merge rule)? The theorems lane states the same question in lattice form as merge rigidity (MR_{n_1}): every datum (Lambda, chi) generated by box vectors with Phi_{Lambda,chi} = 0 contains some e_l - e_i; (MR_{n_1}) => (Core_2) at every horizon. Known: MR_3, MR_5, codimension one; rank one settled by slicing (Theta5.3). | (Core_2) for seven unpaired pairs at EVERY horizon at once, replacing any torsion-order bound; the template for n_1 >= 9. |
+
+## `O.refl_configuration` — a configuration of the reflection case at level 4
+
+- **of** ['n = 2^M (the horizon)', 'n_1 odd, n_1 >= 5'] → positions k_1..k_{n_1} on the 2n-gon with every k_i = 1 mod 4 and no two in the same Klein orbit (k_i != +-k_l mod n): the UNPAIRED reflection pairs of a candidate error set after the full orbits are eliminated
+- **NOT** NOT a wall-pair section (O.wall_pair) and NOT a pair-free error support T (O.T) of the e_j census -- this is the October 2026 reflection-case object, a set of n_1 corner indices, not a subset of mu_{2h} read through its records e_j
+- definition: `FORMAL` at `2304c962` notes/lanes/drafts/REFL4_WHAT_TO_PROVE_20261004.md
+- kin: O.close_codeword, O.T, O.refl_certificate
+- **8 live · 0 closed · 6 step(s) · 0 bridge(s) · 0 review(s) · 1 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| M.certificate_matching_theorem | Phi(P) = 0  <=>  for every collision class [alpha]:  sum_{alpha' ~ alpha} Phi_{alpha'} = sum_{alpha'' perp alpha} Phi_{alpha''};  then Phi = 0 identically on the torsion coset T_k = {sigma : sigma^{alpha-alpha'} = 1 (alpha ~ alpha'), = -1 (alpha perp alpha')} | PROVED | LIVE | NOTE |
+| M.core2_lucas_lehmer | (Core_2) at level 4  <=>  Z = P_k(c_n) != 0  <=>  V_{n/8}(c) does not divide P_k(c) in Z[c],  V_{n/8} = T^{o(log2 n - 3)},  T(c) = c^2 - 2;  equivalently E_k, O_k (P_k = E_k(c^2) + c O_k(c^2)) do not both vanish at 2 + c_{n/2} | PROVED | LIVE | NOTE |
+| M.core2_torsion_coset_form | (Core_2) at every horizon  <=>  the only torsion cosets of subtori contained in X_{n_1} = {Phi_{n_1} = 0} subset G_m^{n_1} that meet the admissible 2-power torsion (k_i = 1 mod 4, distinct Klein classes) are the degenerate ones (r disjoint antipodal pairs, Phi_{<=3} = 0) | PROVED | LIVE | NOTE |
+| M.five_pair_factorisation | n_1 = 5:  det[c sigma, c/sigma, 1, c, c^2]_{i=1..5} = prod_{i<l}(sigma_i - sigma_l) * S(sigma) * (monomial),  v(S(sigma)) = 20;  w_0 = sum_{i<l} 2^{v_2(k_i - k_l)} + 20;  no five-pair set is a certificate in Z[zeta] | PROVED | LIVE | NOTE |
+| M.lucas_lehmer_fold_law | Z_{fold(k)} = P_k(T(c_n));  mod 2: Z_{fold(k)} = Z_k^2 (T = Frobenius);  mod 4: P_k(T(c)) = P_k(c^2) - 2 P_k'(c^2);  in general P_k(c_{n/2^j}) = sum_r delta_j(c_n)^r P_k^{(r)}(c_n^{2^j}) / r!,  delta_j = T^{oj}(c) - c^{2^j} | PROVED | LIVE | NOTE |
+| M.refl4_lucas_lehmer_form | G''(t) = i (t^2 - t^-2) * P_k(t^4 + t^-4),  P_k(c) = sum_j g_{4j+2} (1 + sum_{i=1..j} V_i(c)) in Z[c];  G''(zeta_{2n}) = -2 sin(2pi/n) * Z,  Z = P_k(c_n),  c_n = 2cos(4pi/n) | PROVED | LIVE | NOTE |
+| M.relation_lattice_dichotomy | an admissible certificate k at horizon n either (a) lies on a positive-dimensional torsion coset T_{Lambda^sm, chi} in X = {Phi_{n_1} = 0} cut out by small relations (a structured family, horizon-independent), or (b) n \\| [Z^{n_1} : Lambda_k^sm] <= (2d)^{n_1} n_1^{n_1/2};  relation-free k (Lambda_k meets A - A only in 0) => Phi(P_k) != 0 with content s(k) = 0 | PROVED | LIVE | NOTE |
+| M.wall_expansion_inequality | Phi_{n_1}(C) = sum_{j=1..r} eps_j A_j + O(eps^2);   v(Phi_{n_1}(C)) >= min_j ( M_{P_j} + v(A_j) ), with equality when the minimum is attained once and the second order is deeper | PROVED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.refl4_lucas_lehmer_form | M.core2_lucas_lehmer | C.lucas_lehmer_fold | LIVE | the minimal polynomial of 2cos(4pi/n) is V_{n/8} = T^{log2 n - 3}; symbolic, draft 97.2 and Lucas L15.1 |
+| M.refl4_lucas_lehmer_form | M.lucas_lehmer_fold_law | C.lucas_lehmer_fold, C.frobenius, C.kummer | LIVE | G''_{k mod n} = G''_k mod (t^n - 1) and T(c_n) = c_{n/2}; mod 2 T(c) = c^2, mod 4 (c^2-2)^i = c^{2i} - 2i c^{2i-2}; draft 97.3 |
+| M.certificate_matching_theorem | M.horizon_valuation_reduced | C.vanishing_sums, C.ultrametric | LIVE | the imbalance vector of the matching theorem with one representative per antipodal pair is a Z-basis expansion; zeta = 1 + pi gives the binomial transform; Lucas L11.2 |
+| M.five_pair_factorisation | M.wall_expansion_inequality | C.rigidity, C.ultrametric | LIVE | induction on the number of pairs through the merge rule Phi(...,sigma,-sigma,...) = -c^2 Phi_{n_1-2}; the base is the n_1 = 5 factorisation's pair factor sigma_i + sigma_l; Lucas L14.1 |
+| M.certificate_matching_theorem | M.relation_lattice_dichotomy | C.manin_mumford, C.vanishing_sums | LIVE | Theta2: the matching theorem in lattice form (classes of monomials modulo Lambda_k = classes modulo the small lattice); Theta3.4 one-step restriction to the coset torus; Theta4.2 Hadamard |
+| M.refl4_lucas_lehmer_form | M.horizon_valuation_eisenstein_tree | C.lucas_lehmer_fold, C.newton_polygon, C.kummer | LIVE | V_N Eisenstein at 2 by Kummer, so c_n is a uniformizer and the valuation of Z in its power basis is a Newton polygon with a unique minimum; draft 98.1 |
+
+**Open questions**
+
+| id | asks | buys |
+|---|---|---|
+| Q.vanishing_patterns_of_phi7 | Can the monomials of the universal certificate Phi_7 be antipodally matched by an assignment of seven points that keeps them in distinct Klein classes (k_i = 1 mod 4)? I.e. is every vanishing pattern of Phi_7 a degenerate one (the merge rule)? The theorems lane states the same question in lattice form as merge rigidity (MR_{n_1}): every datum (Lambda, chi) generated by box vectors with Phi_{Lambda,chi} = 0 contains some e_l - e_i; (MR_{n_1}) => (Core_2) at every horizon. Known: MR_3, MR_5, codimension one; rank one settled by slicing (Theta5.3). | (Core_2) for seven unpaired pairs at EVERY horizon at once, replacing any torsion-order bound; the template for n_1 >= 9. |
 
 ## `O.rho_sigma` — the residual rho_sigma(p-nonzero)
 
@@ -3172,22 +3428,22 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | Q.K1_kernel_law | K1, the kernel law: is every kernel vector a symmetry -- rank = 2t - 1 - #(independent local symmetries), each deficiency re-embedding the configuration one stratum deeper, so that the excess telescopes? | half the budget, and with the fibre law the whole of it. Classically this is PROUHET RIGIDITY on 2-power domains, with ties as Prouhet-Tarry-Escott pairs |
 | Q.which_margin_holds_at_the_answer_point | Is the margin at the answer point a* = 8193 equal to 3.8 bits or to 2.78 bits before the later families, and what accounts for the difference? The banked claim gives 3.8 bits from the counts 2^254, 2^195 and 2^124.2 at the menu rungs; the 2026-09-11 reproduction gives 1.00 x C(128,62) = 2^124.08 against 2^126.857, i.e. 2.78 bits, at section 123 and says it matches the scoreboard to rounding. | The margin is the number that decides whether the answer point survives. A bit and a half of discrepancy is a third of the remaining slack, and the trajectory 2.78 to 2.34 means the difference between the two figures is larger than everything the last three rounds of family-finding consumed. |
 
-**Not read yet** — 5631 mention(s) of 'rung a', 'rung' across 875 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 6873 mention(s) of 'rung a', 'rung' across 927 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 543 | experiments/rung2_n16_output.txt |
+| 233 | notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md |
+| 211 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
+| 192 | notes/lanes/drafts/DRAFT_refl4_20261002.md |
 | 151 | notes/PRIZE_PROOF_NS1003_20260907.md |
 | 150 | Proxigap/Domain/ROUTES.md |
 | 92 | THE_BOOLEAN_CHART.md |
+| 85 | 2026-09-19-114156-chat-log.txt |
+| 61 | notes/THE_PHASE_MATRIX_20260925.md |
 | 60 | CHAIN_PAPER.md |
 | 57 | session_log_R168_R171.txt |
-| 51 | The Markov correction.txt |
-| 50 | notes/tower_kappa_audit.md |
-| 48 | STATE.md |
-| 46 | THE_GENERAL_CHAIN.md |
-| 41 | notes/fold_moment_recursion.md |
-| 37 | SHAPES_OF_THE_PRIZE.md |
+| 56 | notes/lanes/LANE_G_GEOMETRY.md |
 
 ## `O.safety` — safety(j) — the safety half of the prize
 
@@ -3372,7 +3628,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | Q.safety_j | Is safety(j) true for j >= 4 -- does every pair-free T with \\|T\\| >= j have e_j(T) != 0? | the whole safety half of the prize, not just rung 3; Theorem A's induction already turns each safety(j-1) into the size floor at rung j |
 | Q.which_margin_holds_at_the_answer_point | Is the margin at the answer point a* = 8193 equal to 3.8 bits or to 2.78 bits before the later families, and what accounts for the difference? The banked claim gives 3.8 bits from the counts 2^254, 2^195 and 2^124.2 at the menu rungs; the 2026-09-11 reproduction gives 1.00 x C(128,62) = 2^124.08 against 2^126.857, i.e. 2.78 bits, at section 123 and says it matches the scoreboard to rounding. | The margin is the number that decides whether the answer point survives. A bit and a half of discrepancy is a third of the remaining slack, and the trajectory 2.78 to 2.34 means the difference between the two figures is larger than everything the last three rounds of family-finding consumed. |
 
-**Not read yet** — 2011 mention(s) of 'safety(j) — the safety half of the prize', 'safety' across 593 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 2132 mention(s) of 'safety(j) — the safety half of the prize', 'safety' across 620 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -3381,13 +3637,13 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | 44 | THE_GENERAL_CHAIN.md |
 | 33 | PRIZE_GRAPH.md |
 | 31 | THE_SYNTHESIS.md |
+| 25 | notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md |
 | 24 | SAFETY_2ADIC.md |
 | 20 | SAFETY_CHAIN.md |
+| 19 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 19 | notes/LITREV_20260830_techniques.md |
 | 18 | THE_COMPLETE_CHAIN.md |
 | 17 | Proxigap/Domain/ROUTES.md |
-| 16 | session_log_R168_R171.txt |
-| 13 | notes/PRIZE_PROOF_S153_20260901.md |
 
 ## `O.shadow` — the shadow S = T mod h
 
@@ -3433,22 +3689,22 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | M.toggle_lemma | M.kneser_ekr | C.join_confinement | UNVERIFIED | column supports in closed form make the span problem a down-set problem |
 | M.descent_is_berlekamp_massey | M.ultrametric_energy | C.ultrametric_energy | LIVE | the resultant of the two halves is the product over pairs -- the same number as the energy |
 
-**Not read yet** — 1011 mention(s) of 'shadow S = T mod h', 'shadow' across 364 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1147 mention(s) of 'shadow S = T mod h', 'shadow' across 406 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 75 | Proxigap/Domain/ROUTES.md |
 | 35 | notes/PRIZE_PROOF_NS1003_20260907.md |
+| 29 | notes/lanes/drafts/DRAFT_refl4_20261002.md |
 | 28 | Proxigap/Domain/DEEP.md |
+| 22 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 18 | notes/simulator_of_the_shadow.md |
+| 17 | notes/lanes/drafts/DRAFT_refl4_galois_20261004.md |
 | 15 | notes/physical_crystal_of_the_domain.md |
 | 15 | THE_GENERAL_CHAIN.md |
 | 12 | notes/PRIZE_PROOF_S070_20260830.md |
 | 12 | CHAIN.md |
 | 11 | notes/ORCH_the_fold_descent.md |
-| 11 | STATE.md |
-| 10 | notes/quantum_capabilities_shadow_simulator.md |
-| 10 | notes/physical_machine_engineering.md |
 
 ## `O.sign_word` — the sign word b
 
@@ -3686,22 +3942,22 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 |---|---|
 | the Mersenne-pinning theorem: false as stated, but its refutation is also suspect | re-run the verification with the depths tested JOINTLY on the 128 nodes at (8,13) and (13,8). If they survive, the theorem stands and its refutation is the error; if they do not, the refutation stands and the diagnosis needs replacing |
 
-**Not read yet** — 2027 mention(s) of 'strata of the census (deep, shallow, odd-odd, full-like)', 'stratum' across 580 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 2368 mention(s) of 'strata of the census (deep, shallow, odd-odd, full-like)', 'stratum' across 599 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
+| 156 | notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md |
 | 70 | CHAIN.md |
 | 64 | Proxigap/Domain/ROUTES.md |
 | 50 | notes/PRIZE_PROOF_O026_20260902.md |
+| 40 | notes/THE_PHASE_MATRIX_20260925.md |
 | 39 | THE_OCTAVE_CHAIN.md |
 | 38 | CHAIN_PAPER.md |
+| 35 | notes/lanes/LANE_A_ALGEBRA.md |
+| 28 | notes/lanes/LANE_C_ARITHMETIC.md |
 | 27 | notes/out_pte_mass_batch.txt |
+| 23 | notes/lanes/LANE_R_REVIEW.md |
 | 21 | The Markov correction.txt |
-| 20 | terminal-lean/STATUS.md |
-| 20 | notes/NARRATIVE_part_I_information_crystals.md |
-| 15 | notes/layer2_agent_report_2026-07-20.md |
-| 14 | notes/NARRATIVE_information_crystal_periodicities.md |
-| 14 | SAFETY_2ADIC.md |
 
 ## `O.wall_pair` — the wall pair V_d and its sections
 
@@ -3709,7 +3965,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 - **NOT** NOT a subset of mu_{2h}: a section is a set-theoretic section of mu_{2h} -> mu_h, so 2^{h-2} distinct sections share one class set and the ground is only one of them; NOT the accident count O.harith despite the name wall; NOT the error support O.T
 - definition: `FORMAL` at `ae83d30a` notes/PRIZE_PROOF_NS1003_20260907.md
 - kin: O.e_j, O.domain, O.safety
-- **66 live · 10 closed · 7 step(s) · 0 bridge(s) · 0 review(s) · 2 question(s)**
+- **66 live · 10 closed · 7 step(s) · 0 bridge(s) · 0 review(s) · 3 question(s)**
 
 **Live**
 
@@ -3813,6 +4069,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 
 | id | asks | buys |
 |---|---|---|
+| Q.does_reduction_cure_the_wall_pair_tie | M.tie_free_coordinates (superseded 2026-09) failed at h = 32, d = 16, j = 7 with a tie between Hasse indices i = 10 and i' = 42 = 10 + h. The October reflection-lane formula M.horizon_valuation_reduced is tie-free because it reduces modulo t^n + 1 before taking the binomial transform, confining indices to one octave. Was the September tie an unreduced representation of the same kind -- does reducing the antipodal-difference vector to one representative per pair make the wall-pair min-formula exact? | either a rehabilitated exact valuation formula for wall records (and a unified tie-free law for both programmes), or a precise statement that the wall-pair tie is genuine and not a coordinate artefact. |
 | Q.orbit_count_of_L_32 | How many affine orbits does the locus L_32 = {V subset Z/32 : e_3(V) = 0 in F_2[y]/(y^32 - 1)} have, and is every orbit an antipodal wall pair or a decimation of a smaller locus? L_8 is exactly one orbit (the wall pair); L_16 is four, containing the wall pair and 2.L_8 plus two orbits not yet identified. | It decides whether the two-digit binding statement is a theorem or a census. If the orbit count stays small and every orbit is a wall pair or a decimation, the decimation induction closes (2D) parametrically; if it grows with h, (2D) likely has no parametric proof and stays conductor-by-conductor. The note calls it the single most informative number in the plan. |
 | Q.the_corner_diagonal_clause | Which reading of section 114's diagonal clause is right, and does the diagonal law survive? L14's table agrees with the off-diagonal law h + 2^b + 2^min(a,b) - 6 on all 21 cells in its regime but disagrees with the diagonal clause "one 2^a - 2 deeper" on 5 of 8 cells: (k,a,b) = (4,3,3) measured 24 vs 32, (5,3,3) 40 vs 48, (5,4,4) 64 vs 72, (6,5,5) 154 vs 152, (7,6,6) 314 vs 312. Four of the five are a = b = k-1, the edge of the family. | The diagonal is where the deepest corner values live, so it is where any bound on the corner maximum is decided. Until it is settled, the diagonal cells of the residual corner rest on two incompatible numbers. |
 
@@ -3891,7 +4148,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | L.bad_words_structured_rs | FOUND | 2026-08-26 | The pre-2026 negative results with a MISS-TABLE showing exactly which gap [KKH26] closed -- so the novelty of the 2026 refutation is bounded and documented rather than assumed. |
 | L.green_tao | NOT-FOUND | 2026-07-20 | They FAIL over F_q, and the framing that had rested on them was downgraded in the same commit. |
 
-**Not read yet** — 1691 mention(s) of 'witness set S', 'witness' across 448 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1698 mention(s) of 'witness set S', 'witness' across 454 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -3973,12 +4230,13 @@ ten graded ways a thing can be missing -- refuted, not-posable, refused at typin
 
 a product-formula argument showing no proof using only the finite places can exist -- a barrier, not a difficulty
 
-- **1 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **2 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.cyclotomic.content_bound_is_core2_not_a_step | A uniform 2-adic content bound s(k) <= L for the reflection certificate is equivalent to (Core_2) by the product formula (s <= log2 max over embeddings of \\|sigma(Z)\\|), not a step towards it; its only advantage is that each digit becomes a statement in the finite ring (Z/2^r)[c]/(V_{n/8}(c)). | PROVED | LIVE | NOTE |
 | K.cyclotomic.no_finite_place_only_proof_can_exist | The adelic payoff is a PROHIBITION: no proof of the accident bound using only the finite places can exist. That is a barrier on proof shape, not a difficulty. | PROVED | LIVE | COMMIT |
 
 ## `C.adversarial_judging` — independent adversarial judging
@@ -4004,12 +4262,13 @@ handing each track to a judge instructed to referee rather than summarise, and r
 
 an arithmetic accident read as a sampling failure: mutual coherence zero and Nyquist exact, so an accident is aliasing rather than noise
 
-- **2 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **3 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.cyclotomic.galois_group_cannot_see_the_second_digit | The Galois group of the reflection certificate decides the tie, the shadow, the eigen-type of the value and the orbit reduction of every census, but cannot bound the second digit: it acts trivially on every first digit, an orbit passes or fails as a whole, and every trace or norm to a lower rung is blind. | DERIV | LIVE | NOTE |
 | K.padic.safety_is_the_window_never_reaching_the_wall | zeta^h = -1 IS the wall of the box: an exponent window of width h is exactly where the frequency support reaches the wall and aliases onto itself, and the two eigenspaces of that aliasing are the even and odd classes of the fold -- the two parities of the standing wave. Safety is the statement that the window never reaches the wall. | MEASURED | LIVE | NOTE |
 | M.sporadic_is_a_short_vector | a sporadic solution IS a nonzero short lattice vector | PROVED | LIVE | NOTE |
 
@@ -4019,22 +4278,22 @@ an arithmetic accident read as a sampling failure: mutual coherence zero and Nyq
 |---|---|---|---|---|
 | M.sporadic_is_a_short_vector | M.weight_floor | C.canonical_embedding | LIVE | the short-vector identification is what makes a lattice floor apply |
 
-**Not read yet** — 59 mention(s) of 'accident as aliasing', 'aliasing' across 23 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 77 mention(s) of 'accident as aliasing', 'aliasing' across 30 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 15 | notes/ORCH_the_sampling_reading.md |
+| 5 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 5 | THE_FOLD.md |
 | 5 | Proxigap/Domain/DEEP.md |
+| 4 | notes/lanes/drafts/DRAFT_refl4_20261002.md |
 | 4 | experiments/r290_named_classes_adjudication_out.txt |
+| 4 | 2026-09-19-114156-chat-log.txt |
 | 3 | notes/SCAN_orbifold_fibrifold.md |
 | 3 | Proxigap/Domain/ROUTES.md |
 | 3 | Proxigap/Domain/PREDICTIONS.md |
 | 2 | notes/signal_crystal_reality_and_qm_utility.md |
-| 2 | notes/ethereum_single_crystal_directions.md |
-| 2 | notes/TOE_REFUTED_20260911.md |
-| 2 | notes/PRIZE_PROOF_S051_20260830.md |
-| 2 | notes/ORCH_the_angle_of_a_prime.md |
+| 2 | notes/lanes/LANE_G_GEOMETRY.md |
 
 ## `C.almost_periodic` — almost-periodic / Bohr methods
 
@@ -4240,22 +4499,22 @@ the sum-of-coefficients functional. The phase forces eps(e_1) + eps(e_2) = 1 so 
 | M.kill_statement | M.certifier_law | C.augmentation, C.ultrametric | LIVE | the kill class read as a shadow says which certificate fires |
 | M.epsilon_certificate | M.epsilon_of_product_certificate | C.augmentation | LIVE | eps is a ring homomorphism, so the product form carries nothing new |
 
-**Not read yet** — 86 mention(s) of 'augmentation epsilon', 'augmentation' across 47 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 98 mention(s) of 'augmentation epsilon', 'augmentation' across 51 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 17 | notes/PRIZE_PROOF_O026_20260902.md |
+| 6 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 5 | STATE.md |
 | 4 | notes/LITREVIEW_physics_20260831.md |
+| 3 | notes/lanes/LANE_A_ALGEBRA.md |
 | 3 | notes/PRIZE_PROOF_ROUND656_20260828.md |
 | 3 | notes/PRIZE_PROOF_NS1003_20260907.md |
+| 2 | notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md |
 | 2 | notes/deep_hole_counterexample_attempt.md |
 | 2 | notes/PRIZE_PROOF_S019_20260830.md |
 | 2 | notes/PRIZE_PROOF_ROUND682_20260829.md |
 | 2 | notes/PRIZE_PROOF_ROUND671_20260829.md |
-| 2 | notes/PRIZE_PROOF_ROUND645_20260828.md |
-| 2 | notes/PRIZE_PROOF_ROUND508_20260825.md |
-| 2 | THE_OCTAVE_CHAIN.md |
 
 ## `C.band_dispersion` — the band dictionary
 
@@ -4328,22 +4587,22 @@ Z[zeta_n] at the prime above 2 contains no p, so a purely digital argument can p
 | K.coding.eps_ca_is_the_pigeonhole | eps_ca IS a pigeonhole: two good z with the same agreement set give correlated agreement in two lines, with no size condition, no Johnson and no field size. So the census route is not one strategy among several — it is the pigeonhole, and the census constant is L. | PROVED | LIVE | COMMIT |
 | K.coding.no_purely_digital_eps_bound | No purely digital proof of any eps bound exists: Z[zeta_n] at the prime above 2 contains no p, so a digital argument concludes eps <= 1 or eps = 0, and eps = 0 is false. Digital produces the numerator of eps <= L/\\|F\\|, never the denominator. | PROVED | LIVE | COMMIT |
 
-**Not read yet** — 222 mention(s) of 'digital blindness to field size', 'blindness' across 124 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 236 mention(s) of 'digital blindness to field size', 'blindness' across 129 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 36 | Proxigap/Domain/ROUTES.md |
 | 8 | CHAIN.md |
 | 6 | notes/PRIZE_PROOF_O018_20260901.md |
+| 5 | notes/lanes/LANE_S_SCOUT.md |
 | 4 | notes/signed_Tg_rung_attack.md |
+| 4 | notes/lanes/drafts/DRAFT_refl4_20261002.md |
 | 4 | notes/audit_refs_listdecoding.md |
 | 4 | SAFETY.md |
 | 3 | notes/yuan_zhu_local_profile_exclusion.md |
 | 3 | notes/signed_layer_R8_identification.md |
+| 3 | notes/lanes/LANE_R_REVIEW.md |
 | 3 | notes/THE_RESIDUE.md |
-| 3 | notes/PRIZE_PROOF_S110_20260831.md |
-| 3 | notes/PRIZE_PROOF_O017_20260901.md |
-| 3 | notes/ORCH_the_three_critical_lines.md |
 
 ## `C.block_surgery` — block surgery
 
@@ -4461,7 +4720,7 @@ the fold read as one butterfly stage: addresses are the Fourier spectrum of the 
 | M.gauss_periods_are_eigenvalues | M.window_moments | C.butterfly | LIVE | the periods are the spectrum the window moments read |
 | M.efg_conservation+M.digit_path_staircase | K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling | C.butterfly, C.merkle_readout | LIVE | The obstruction is one line of linearity -- (a + delta) + (b - delta) = a + b -- and is measured directly: 0/20 compensating tampers caught at every 2-adic height, against a leaf-only positive control caught 20/20 at level ht(delta) and an honest-path control that verifies. experiments/ns1003du_digitpath.py M5, PASS. |
 
-**Not read yet** — 237 mention(s) of 'radix-2 NTT butterfly', 'butterfly' across 76 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 267 mention(s) of 'radix-2 NTT butterfly', 'butterfly' across 86 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -4472,11 +4731,11 @@ the fold read as one butterfly stage: addresses are the Fourier spectrum of the 
 | 9 | notes/HANDOFF_NS1003_20260907.md |
 | 9 | THE_BOOLEAN_CHART.md |
 | 8 | notes/crystallic_computation_model.md |
+| 8 | notes/THE_TOTAL_DEPTH_LAW_20260918.md |
+| 8 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 8 | notes/PRIZE_PROOF_ROUND376_20260819.md |
 | 8 | THE_SYNTHESIS.md |
 | 7 | notes/physical_machine_engineering.md |
-| 6 | notes/PRIZE_PROOF_ROUND276_20260818.md |
-| 5 | notes/crystalic_alu_and_first_machine.md |
 
 ## `C.canonical_embedding` — the canonical embedding
 
@@ -4601,7 +4860,7 @@ splitting multiplicities m_r = 2m'_r + delta_r makes the fold a half-adder: the 
 |---|---|---|---|
 | L.massey_costello_justesen_weights | FOUND | 2026-09-08 | J. L. Massey, D. J. Costello, J. Justesen, Polynomial weights and code constructions, IEEE Trans. Inform. Theory (1973); read in full. Their Theorem 1.1 (the weight-retaining property) together with Theorem 2 and Lucas gives an EXACT minimum weight for the ideal (z^i) in F_2[z]/(z^{2^a}): min over i <= j < 2^a of 2^{popcount(j)}, attained at i itself exactly when i's binary form is 1^{u-1}0^{m-u}1 (giving d = 2^u). Ready-made for NS1003 s55-s56's question whether an explicit word lies in a given power of the radical. Correction recorded: Kasami-Lin-Peterson treat punctured ODD-length cyclic Reed-Muller codes, not the even-length 2^a regime; Berman 1967 and this paper are the right sources. |
 
-**Not read yet** — 84 mention(s) of 'carry law / half-adder', 'carry law', 'carry_law' across 41 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 89 mention(s) of 'carry law / half-adder', 'carry law', 'carry_law' across 45 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -4647,7 +4906,7 @@ a configuration that is a union of complete antipodal cells; the torsion locus, 
 
 an exhaustive census is evidence for a conjecture only up to the mass it can hold; both of this programme's prime-3 refutations were invisible to the census that supported them, at masses the census could not reach. Any successor conjecture should be stated with the mass its evidence reaches
 
-- **2 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **3 live · 0 closed · 0 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -4655,6 +4914,7 @@ an exhaustive census is evidence for a conjecture only up to the mass it can hol
 |---|---|---|---|---|
 | K.coding.the_live_risk_is_that_safety_at_8193_may_be_false | The general line IS owned -- the O026 lane moved to pencils at section 123 and carries the census-bearing free-row pencils to one field statement at conductor 256 -- so the earlier reading that it was unscoped is corrected. What is exposed instead is quantitative and worse: every round of analysis finds more families, and the binding risk is that safety at 8193 may be FALSE. | MEASURED | LIVE | NOTE |
 | K.combinatorics.census_evidence_is_capped_by_mass | An exhaustive census is evidence for a conjecture only up to the mass it can hold. Both prime-3 refutations were invisible to the census supporting them for exactly that reason, so any successor conjecture should be stated with the mass its evidence reaches. | PROVED | LIVE | NOTE |
+| K.cyclotomic.refl4_target_is_the_point_not_the_annulus | At horizon 64 every one of the 1,464,320 seven-pair reflection configurations has G''(zeta_128) != 0, so (Core_2) holds there, while 1024 of them violate the zero-free annulus (Steep). The target of the reflection case is the exact point -- no exact zero at the primitive 2n-th roots -- and not the annulus. | MEASURED | LIVE | NOTE |
 
 ## `C.certify_absence` — certifying absence
 
@@ -4799,12 +5059,14 @@ for a unit f, r(f) = F(f)(1 + f^{sigma_3 - 3}); sigma_3 - 3 kills x and sends 1 
 |---|---|---|---|---|
 | M.cocycle_ratio | M.odd_halves_theorem | C.cocycle_ratio | LIVE | the universality lemma pins the depth of each half's record |
 
-**Not read yet** — 9 mention(s) of 'cocycle ratio r(f) = c(f)/f', 'cocycle ratio', 'cocycle_ratio' across 4 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 13 mention(s) of 'cocycle ratio r(f) = c(f)/f', 'cocycle ratio', 'cocycle_ratio' across 6 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 4 | notes/PRIZE_PROOF_O026_20260902.md |
+| 3 | notes/lanes/LANE_S_SCOUT.md |
 | 3 | THE_SYNTHESIS.md |
+| 1 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 1 | notes/PRIZE_PROOF_NS1004_20260908.md |
 | 1 | THE_BOOLEAN_CHART.md |
 
@@ -4900,7 +5162,7 @@ the z = 0 stratum that carries the maximum: exactly the mu_{d0}-coset count, and
 | M.condensate_is_coset_count | M.crystal_count | C.condensate, C.cell_closed | LIVE | the condensate stratum is what the crystal counts |
 | M.E_C_exact+M.K_growth_logarithmic | M.condensate_is_coset_count | C.condensate | LIVE | the exact fibre polynomial and the growth rate pin the condensate's size |
 
-**Not read yet** — 1417 mention(s) of 'condensate' across 335 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1418 mention(s) of 'condensate' across 336 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -4939,12 +5201,13 @@ codes whose words all have the same weight; the fibre turns out to be one, which
 | M.krawtchouk_first_moment | M.krawtchouk_forces_nonvanishing | C.lucas, C.constant_weight_code | REFUTED | none -- the step is the error, and both endpoints are fine. M.krawtchouk_first_moment is proved exhaustively; the conclusion is a tombstone. Retracted at f65e3125 with KR6 as the witness: 41 of 78 cells at h = 16 have K_j != 0 together with v(e_j) &gt; 0. |
 | M.binomial_form | M.krawtchouk_first_moment | C.constant_weight_code | LIVE | KR1 checks the resulting identity exhaustively to m = 12 in experiments/ns1003dq_krawtchouk.py. |
 
-**Not read yet** — 10 mention(s) of 'constant-weight codes', 'constant weight code', 'constant_weight_code' across 6 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 11 mention(s) of 'constant-weight codes', 'constant weight code', 'constant_weight_code' across 7 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 5 | notes/SCAN_independent_research.md |
 | 1 | notes/rem_extreme_value.md |
+| 1 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 1 | notes/PRIZE_PROOF_ROUND273_20260818.md |
 | 1 | notes/PRIZE_PROOF_O026_20260902.md |
 | 1 | experiments/theta_prime_cross_check_out.txt |
@@ -4992,7 +5255,7 @@ one set S on which u and v each agree with a codeword; the strong conclusion a p
 | L.hlp24_circle_starks | FOUND | 2026-08-26 | It reaches them FOR FREE -- and the earlier reading here was wrong. Appendix A performs NO transfer: Thms 4 and 5 reach circle codes because they make no assumption on the evaluation domain. So a theorem that DOES use smoothness gets no free ride. |
 | L.zei24_khatam | FOUND | 2026-08-26 | Yes: 'strong correlated agreement', with 1.5 Johnson for ALL linear codes via set-intersection games. |
 
-**Not read yet** — 424 mention(s) of 'correlated agreement', 'correlated_agreement' across 161 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 437 mention(s) of 'correlated agreement', 'correlated_agreement' across 165 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -5001,13 +5264,13 @@ one set S on which u and v each agree with a codeword; the strong conclusion a p
 | 13 | refs/lit/hab22_fri_summary_deep_ali_air.txt |
 | 12 | refs/lit/pcs_ring_the_commitment_layer.txt |
 | 12 | LANDING.md |
+| 10 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 9 | refs/lit/cghll26_stwo_whitepaper.txt |
 | 9 | refs/lit/README.md |
 | 9 | refs/DIGEST_bci20_2020-654.md |
 | 9 | notes/boneh_transcript.md |
 | 9 | CHAIN.md |
 | 8 | refs/lit/bciks20_proximity_gaps_rs.txt |
-| 7 | refs/lit/hab25_mca_up_to_johnson.txt |
 
 ## `C.coset_packet` — coset packets and the twisted family
 
@@ -5047,7 +5310,7 @@ systematic absences, extinction groups, Wilson statistics, Rietveld refinement -
 |---|---|---|---|---|
 | K.physics.crystallography_reaches_johnson_and_stops | The crystallographic transfer is exact and it terminates at Johnson: crystallography's own upper bound IS the Johnson bound, and its four techniques come back three saturated and one needing an input the domain does not supply. | PROVED | TERMINAL | NOTE |
 
-**Not read yet** — 168 mention(s) of 'crystallographic method', 'crystallography' across 80 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 169 mention(s) of 'crystallographic method', 'crystallography' across 81 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -5063,6 +5326,26 @@ systematic absences, extinction groups, Wilson statistics, Rietveld refinement -
 | 4 | notes/ORCH_what_crystals_give_us.md |
 | 4 | notes/HANDOFF_2026-08-03_bounds_and_crystallography.md |
 | 4 | notes/EXACT_SHAPE_II_20260814.md |
+
+## `C.deck_descent` — descent by the deck group (isotypic lines over the horizon field)
+
+dividing out the dihedral deck group D_M of a level: by the normal basis theorem each one-dimensional character has a one-dimensional eigenline c_chi * L_M over the horizon field, so a D_M-covariant certificate has valuation fixed modulo 2M, norm a 2M-th power times N(c_chi), and its accident primes are primes of the horizon field, with the completely split p = +-1 mod 2n/M dominating. The '8' that recurs at level 4 is |D_4|
+
+- **2 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.cyclotomic.galois_group_cannot_see_the_second_digit | The Galois group of the reflection certificate decides the tie, the shadow, the eigen-type of the value and the orbit reduction of every census, but cannot bound the second digit: it acts trivially on every first digit, an orbit passes or fails as a whole, and every trace or norm to a lower rung is blind. | DERIV | LIVE | NOTE |
+| K.cyclotomic.two_is_the_only_prime_with_structure | For the reflection certificate, nonvanishing modulo an odd prime is true by counting once p^{n/8} exceeds the number of configurations (p = +-3 mod 8 is inert in the horizon field) but has no mechanism, and never holds at the prize where n_1 grows with n. Two is the only prime with structure because the fold is the Frobenius only in characteristic 2. | DERIV | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.refl4_closed_form | M.certificate_norm_times_trace | C.deck_descent, C.galois_fixed_field | LIVE | Galois descent by tau (zeta -> zeta^{1+n/2}), which negates every full-orbit sum C_F: a certificate needs C* + tau C* = 0; Galois lane Gamma1, identity checked in o026fz |
+| M.certificate_norm_times_trace | M.certificate_in_horizon_field | C.deck_descent | LIVE | G = -2 Q_1 tauQ_1 Psi with Psi the deck-average in L and Q_1 tauQ_1 in the eigenline K^chi; normal basis theorem; Lucas L12.1 and L13.3 (v(Q_1) = 2 mod 4 checked on three configurations) |
 
 ## `C.delsarte_lp` — Delsarte LP / SDP hierarchy
 
@@ -5154,7 +5437,7 @@ the optimisation whose extremal configuration the crystal is conjectured to be, 
 |---|---|---|---|
 | L.coulangeon_designs | PARTIAL | 2026-08-17 | The design machinery runs the COLD direction, which is ours -- but it does not reach the hot side the prize needs. |
 
-**Not read yet** — 273 mention(s) of 'dispersion problem', 'dispersion' across 88 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 274 mention(s) of 'dispersion problem', 'dispersion' across 89 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -5266,7 +5549,7 @@ Chambert-Loir / Bilu style equidistribution of small points across all places at
 |---|---|---|---|
 | L.wagon_wilf_subset_sums | FOUND | 2026-09-08 | S. Wagon, H. Wilf, When are subset sums equidistributed modulo m?, Electron. J. Combin. 1 (1994) #R3: an exact IFF criterion for equidistribution of subset sums via Gaussian-binomial/cyclotomic divisibility, of which antipodal balance is the d = 2 case. Corroborated across three independent fetches; the PDF itself could not be parsed by the tooling, so the statement is [S] pending a primary read. Not named in LIT_RESEARCH_PROMPT_SMOOTH_DOMAIN_20260908.md; it is the best match found for the counting form of (K1), and NOTE that the brief's own lead for this question (Z.-W. Sun's unified theory, 2003/2009) was read in full and does NOT contain a theorem of that shape. |
 
-**Not read yet** — 799 mention(s) of 'adelic equidistribution', 'equidistribution' across 308 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 831 mention(s) of 'adelic equidistribution', 'equidistribution' across 318 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -5540,28 +5823,28 @@ pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is
 | L.hash_safety_smooth_domain | MIXED | 2026-09-07 | A hash on literally our ring exists -- SWIFFT [LMPR08], the radix-2 FFT over Z_p[x]/(x^n+1) with q = 1 mod 2n, the SAME smooth-domain condition FRI needs -- but its safety theorem is a worst-case-to-average-case HARDNESS reduction and the map compresses, so collisions exist by counting: direction wrong, confirming K.lattice.the_sis_regime_is_inverted against the primary abstracts (same verdict for VSH [CLS06], also a reduction, whose 'smooth' means smooth integers). The one crypto line whose theorems are unconditional non-vanishing is the short-invertible-element line, [LS18] Lyubashevsky-Seiler EUROCRYPT 2018 and [ACX21] Attema-Cramer-Xing: every nonzero small-coefficient polynomial in Z_p[x]/(Phi_m) is invertible. Two things transfer -- its PART CRITERION ('if any part is invertible in the smaller fully-splitting ring then the element is invertible in the larger') is verbatim NS1003 s42(b)'s 'e_j(T) = 0 iff every C_i = 0', derived independently here; and its METHOD is a lambda_1 lower bound on an explicit lattice, the register (C_p) and K.lattice.prize_is_certified_absence already sit in. What does NOT transfer is the size hypothesis: e_j is a signed subset-sum count, short in no sense, and the characteristic-zero statement has no modulus. The literature that proves our CONCLUSION is not cryptography but the difference-set / field-descent school (Turyn 1965; Schmidt JAMS 1999 and LNM 1797; Leung-Schmidt 2012), already stubbed, whose named gap was 'field descent needs a norm hypothesis A Abar = n; we have a support hypothesis (pair-freeness)'. NS1003 s43 manufactures it: a fibre of size two gives A = -xi^delta B, hence A Abar = B Bbar at every embedding. That also explains the stopping point -- when B is a unit (a p-point half has e_p = prod zeta^t, a root of unity) Kronecker plus the mean identity close it, which is exactly O026 s79 (j = 3) and NS1003 s41(c) (the split (3,6)); when min(p,q) >= 4 no factor is a unit, and that is precisely field descent's own regime. Measured reach of the bridge (s43(e)): 100% / 96.8% / 54.8% of (T,j) pairs at n = 16 / 32 / 64 -- the right tool where it fires, not a route to the general theorem. DIGEST ONLY: primaries not read locally, and [LS18]'s coefficient inequality is deliberately not transcribed. |
 | L.tao_uncertainty_chebotarev | FOUND | 2026-09-07 | Tao (Math. Res. Lett. 12 (2005), arXiv math/0308286) proves the sharp additive uncertainty principle \\|supp f\\| + \\|supp fhat\\| >= p+1 on Z/p, equivalent to Chebotarev's theorem that every minor of the DFT matrix of Z/p is invertible. So (K1) -- Chebotarev at prime-power order -- IS the additive uncertainty principle at 2-power order, where it is FALSE in general (a comb C_d has d + n/d < n+1; only Donoho-Stark's multiplicative form survives, with combs as equality cases) but holds on the fold-injective locus for every set at n = 8, 16 (exhaustive, NS1003 §50): fold-injectivity is the hypothesis that replaces primality. The proof does NOT transfer, and the reason is now precise: Frenkel's p-adic proof of Chebotarev (expand at (1 - zeta_p), read the minor's leading coefficient as a binomial product in the residue field) is NS1003 §29's ramified ladder verbatim; at prime order the residue field F_p is large enough that the product never vanishes, at 2-power order it is F_2 and the product is a parity, which §29(e) proved strictly weaker than the truth. Obstruction: the residue field, not the group. [S]: cited from the abstract; primary not read locally. |
 
-**Not read yet** — 8669 mention(s) of 'fold' across 1528 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 10263 mention(s) of 'fold' across 1587 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 1114 | Proxigap/Domain/ROUTES.md |
+| 481 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
+| 151 | 2026-09-19-114156-chat-log.txt |
+| 145 | notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md |
+| 134 | notes/lanes/drafts/DRAFT_refl4_20261002.md |
 | 106 | THE_BOOLEAN_CHART.md |
+| 79 | notes/lanes/LANE_C_ARITHMETIC.md |
 | 78 | STATE.md |
+| 76 | notes/lanes/LANE_G_GEOMETRY.md |
 | 72 | notes/signal_crystal_reality_and_qm_utility.md |
-| 65 | notes/descent_e2_dial_attempt.md |
-| 55 | session_log_R168_R171.txt |
-| 50 | notes/fold_as_shortening.md |
-| 46 | THE_COMPLETE_CHAIN.md |
-| 45 | notes/HANDOFF_NS1003_20260907.md |
-| 45 | THE_SYNTHESIS.md |
-| 45 | THE_GENERAL_CHAIN.md |
-| 44 | Proxigap/Domain/PREDICTIONS.md |
+| 70 | notes/lanes/drafts/DRAFT_refl4_galois_20261004.md |
+| 65 | notes/lanes/LANE_A_ALGEBRA.md |
 
 ## `C.frobenius` — Frobenius / squaring-is-doubling
 
 in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts on the degree as well as the domain
 
-- **22 live · 2 closed · 22 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
+- **23 live · 2 closed · 23 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5585,6 +5868,7 @@ in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts o
 | K.cyclotomic.the_ntt_friendly_primes_lose_the_whole_fold_tower | Over a finite field the transform's zero set is closed under multiplication by p, and a gap closes every shell with 2^{s+e(p)} at most the gap, sharply, where e(p) is the level at which the powers of p contain the full principal congruence subgroup. e(p) is maximal exactly for p congruent to 1, -1 or n/2 - 1 mod n -- the NTT- and circle-friendly primes -- where no shell closes at any rung. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.the_skeleton_leaves_the_same_residue | Four one-line identities -- the lift form, the Frobenius tower, duality, and the proved low layers -- leave an EMPTY residue at h = 8, so safety at conductor 16 is proved outright with no census and no section enumeration. At h = 16 the residue is 59 of 36 016 cells, every one within 1 of the middle layer, and the largest family is exactly the corner wall pairs. | PROVED | LIVE | NOTE |
 | K.cyclotomic.three_quarters_of_every_wall_closes_by_one_formula | One closed form settles three quarters of every wall's layers, with no branch on the corner, on d, or on the flip pattern, and no census over the 2^{h-2} sections. What is left is one row -- corner triples with j congruent to 3 mod 4 and j at least 7 -- which is 0.000834 percent of interior pairs at h = 2^20 and is EMPTY at h = 8. safety(3) is not an instance of it. | PROVED | LIVE | NOTE |
+| K.cyclotomic.two_is_the_only_prime_with_structure | For the reflection certificate, nonvanishing modulo an odd prime is true by counting once p^{n/8} exceeds the number of configurations (p = +-3 mod 8 is inert in the horizon field) but has no mechanism, and never holds at the prize where n_1 grows with n. Two is the only prime with structure because the fold is the Frobenius only in characteristic 2. | DERIV | LIVE | NOTE |
 | K.cyclotomic.wall_record_factors_along_the_tower | Sorting the circle by the 2-adic level of each class factors a wall record polynomial into one transversal per level. Exactly one level is deficient, i = v_2(d), and the removed class 0 never appears at any level -- it is the bottom of the tower, which is why the tower has k levels and not k+1. | PROVED | LIVE | NOTE |
 | K.lattice.the_named_prime_count_is_an_ideal_lattice | The named-prime count is not a generic covolume-p sublattice but an IDEAL lattice: the determinant forces the coefficients to be a half-system of roots of unity, so the lattice is exactly the prime ideal (p, zeta - g) of Z[zeta_2h]. Since the conductor divides p - 1 -- the deployed prime has 2-adicity 32 -- p splits completely and the Galois group permutes the primes simply transitively. | PROVED | LIVE | COMMIT |
 | K.padic.the_domain_is_invisible_for_three_quarters_of_an_octave | Every non-constant coefficient of the domain's generating function sits at valuation h - 2^{v_2 t} &gt;= 3h/4, so to three quarters of an octave the domain is invisible and the record of a wall set equals the record of its NEGATIVE -- a complete homogeneous polynomial at the wall roots alone. The depth-0 rung of every census is the parity of that polynomial. | PROVED | LIVE | COMMIT |
@@ -5623,6 +5907,7 @@ in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts o
 | M.mass_quantization | M.minimal_mass_safety | C.frobenius | LIVE | minimal mass 6, and every mass-6 member is a lift tower over the base |
 | M.minimal_mass_safety+M.mass_quantization | M.safety_criterion | C.frobenius, C.pair_free | LIVE | induction on the conductor through the lift equivalence, with the mass-6 stratum closed |
 | M.locus_L_h | K.crystalline.the_locus_generation_conjecture_is_false_at_32 | C.enumeration_is_forced | LIVE | The step is a classification, not a deduction: each of the 16 orbits of L_32 is tested for membership in the 16 antipodal wall pairs and the 40 decimations 2.L_16, both recomputed inside the harness. 11 orbits match neither. experiments/ns1003ds_locus32.py, 1.3 s, PASS. |
+| M.refl4_lucas_lehmer_form | M.lucas_lehmer_fold_law | C.lucas_lehmer_fold, C.frobenius, C.kummer | LIVE | G''_{k mod n} = G''_k mod (t^n - 1) and T(c_n) = c_{n/2}; mod 2 T(c) = c^2, mod 4 (c^2-2)^i = c^{2i} - 2i c^{2i-2}; draft 97.3 |
 
 **Bridges**
 
@@ -5636,12 +5921,13 @@ in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts o
 |---|---|---|---|
 | L.coleman_norm_operator | PARTIAL | 2026-09-08 | Coleman 1979 (Division values in local fields, Invent. Math. 53), as printed in Coates-Sujatha, Cyclotomic Fields and Zeta Values (2006), Def. 2.2.1 / Prop. 2.2.3. CONFIRMED letter-for-letter: NS1003 s54's identity E_T(-Y^2) = E_T~(Y)E_T~(-Y), i.e. (N g)((1+U)^2-1) = g(U)g(-2-U), is the p=2 case of Coleman's norm operator for the formal group Ghat_m; verified independently by specialising Anderson's Lubin-Tate formula (arXiv math/0510355). The 'Nf = f vs f^phi' ambiguity resolves to Nf = f, no twist, since k = H = Q_2 has no unramified part. SCOPE CAVEAT: Coleman's interpolation theorem (norm-coherent UNIT sequences <-> fixed points of N) does not apply to our records, which are generically not units -- their positive valuation is what s58 measures. Open and newly askable: is any family (e.g. T_h) norm-coherent up the tower? Separately NEGATIVE: s58's law v = 5h/2 - 6 (h = 2^a) is NOT of Iwasawa shape mu*p^a + lambda*a + nu (5/2 is not an integer, and there is no linear-in-a term); Weierstrass preparation over Z_2[[T]] transcribed from two primaries. Also: the standard structure theory of local units assumes p odd at the load-bearing step, and Kummer's lemma has no clean p=2 analogue found. [X] CORRECTED (NS1003 s60(e), 2026-09-08): the FORMULA matches Coleman's operator, but the norm in s54's identity is taken in the evaluation variable Y (the involution Y -> -Y), not in the tower parameter zeta - 1: E_T~(-Y) is the Galois conjugate of E_T~(Y) only when every element of T~ is odd (3 of 4 test sets differ, ns1003ac). Coleman's theorem's setting does not transfer, and the 'norm-coherent family' lead is withdrawn as posed. |
 
-**Not read yet** — 1059 mention(s) of 'Frobenius / squaring-is-doubling', 'frobenius' across 378 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 1163 mention(s) of 'Frobenius / squaring-is-doubling', 'frobenius' across 400 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 80 | Proxigap/Domain/ROUTES.md |
 | 49 | notes/PRIZE_PROOF_O026_20260902.md |
+| 40 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 19 | CHAIN.md |
 | 16 | notes/circle_ecfft_domains.md |
 | 16 | Proxigap/Domain/DEEP.md |
@@ -5651,13 +5937,12 @@ in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts o
 | 11 | notes/lit_sweep31_unit_eq_subspace_RS_condenser.md |
 | 10 | notes/circle_domain_frobenius.md |
 | 10 | SAFETY_2ADIC.md |
-| 9 | notes/litreview_20260908/item3_cyclotomic_z2_tower.md |
 
 ## `C.galois_fixed_field` — fixed fields of the cube map
 
 sigma_3 acts on Z[zeta_h]; ord_h(3) = h/4 and -1 is not in <3>, so <9,-1> has index 2 and its fixed field is Q(sqrt 2). An element fixed by it and real is forced into Z[sqrt 2], where trace and norm are two integer equations
 
-- **3 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **3 live · 0 closed · 4 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -5674,6 +5959,7 @@ sigma_3 acts on Z[zeta_h]; ord_h(3) = h/4 and -1 is not in <3>, so <9,-1> has in
 | M.five_five_relation+M.newton_e3_criterion | M.norm_transport | C.galois_fixed_field | LIVE | apply sigma_3 to the relation, substitute, clear denominators; four lines |
 | M.norm_transport | M.pell_obstruction | C.galois_fixed_field | LIVE | N = a conj(a) satisfies N sigma_3(N) = 1 and is real, so it is fixed by <9,-1> of index 2, whose fixed field is Q(sqrt2); trace from the mean identity, norm from the relation |
 | M.newton_signed_halves | M.norm_transport | C.galois_fixed_field | LIVE | Newton in each half is what section 79 applies sigma_3 to |
+| M.refl4_closed_form | M.certificate_norm_times_trace | C.deck_descent, C.galois_fixed_field | LIVE | Galois descent by tau (zeta -> zeta^{1+n/2}), which negates every full-orbit sum C_F: a certificate needs C* + tau C* = 0; Galois lane Gamma1, identity checked in o026fz |
 
 ## `C.gap_equalization` — gap equalization
 
@@ -5749,16 +6035,19 @@ squaring the roots of a polynomial; the classical name for what the fold does to
 | M.graeffe | M.half_adder | C.graeffe, C.frobenius | LIVE | root-squaring is what squaring-is-doubling does to the generating polynomial |
 | M.norm_step_is_fermat | M.graeffe | C.graeffe | LIVE | the two-squares step is the norm the Graeffe transform takes |
 
-**Not read yet** — 17 mention(s) of 'Graeffe / root-squaring transform', 'graeffe' across 6 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 27 mention(s) of 'Graeffe / root-squaring transform', 'graeffe' across 9 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
+| 5 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 5 | notes/PRIZE_PROOF_ROUND242_20260818.md |
+| 4 | 2026-09-19-114156-chat-log.txt |
 | 3 | refs/lit/arithmetization_oriented_hashes_and_the_algebraic_fs_risk.txt |
 | 3 | notes/PRIZE_PROOF_ROUND266_20260818.md |
 | 3 | SYNTHESIS_TERMINAL_226_272_20260818.md |
 | 2 | SYNTHESIS_SESSION_226_263_20260818.md |
 | 1 | notes/PRIZE_PROOF_ROUND251_20260818.md |
+| 1 | notes/HANDOFF_20260919.md |
 
 ## `C.gram_convexity` — Gram / convexity counting
 
@@ -5852,22 +6141,22 @@ sigma_3(f) = f H with H = e_2 + f^2 a unit forces N(H) = 1, whose first order is
 |---|---|---|---|---|
 | M.ruler_identity | M.gaussian_spine | C.hilbert_90 | LIVE | the phase IS Hilbert 90: sigma_3(f) = f H with H a unit forces the norm to be 1, whose first order is the orbit-sum condition |
 
-**Not read yet** — 20 mention(s) of 'phase as Hilbert 90', 'hilbert 90', 'hilbert_90' across 12 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 26 mention(s) of 'phase as Hilbert 90', 'hilbert 90', 'hilbert_90' across 15 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
+| 4 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 3 | notes/PRIZE_PROOF_ROUND697_20260829.md |
 | 3 | THE_OCTAVE_CHAIN.md |
 | 2 | notes/SYNTHESIS_THE_ELEMENTARY_FORM_20260829.md |
 | 2 | notes/PRIZE_PROOF_ROUND700_20260829.md |
 | 2 | SAFETY.md |
 | 2 | CHAIN.md |
+| 1 | notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md |
+| 1 | notes/lanes/LANE_A_ALGEBRA.md |
 | 1 | notes/PRIZE_PROOF_S104_20260831.md |
 | 1 | notes/PRIZE_PROOF_ROUND701_20260829.md |
 | 1 | notes/PRIZE_PROOF_ROUND698_20260829.md |
-| 1 | notes/PRIZE_PROOF_ROUND566_20260827.md |
-| 1 | notes/PRIZE_PROOF_ROUND561_20260827.md |
-| 1 | notes/MASS_LAW_FROM_THE_UNIT_20260916.md |
 
 ## `C.holonomy` — the carry as a holonomy
 
@@ -5895,22 +6184,22 @@ going once around a circle under multiplication by 3 picks up a quantised odd wi
 |---|---|---|---|---|
 | B.coding.physics.carry_is_holonomy | SHARED-MECHANISM | D.coding ↔ D.physics | the escape of a phase member is a holonomy: the fold is a square-zero extension, phase is the first-order cancellation at the origin and the carry is the second-order term. Going once around a circle under multiplication by 3 picks up a quantised odd winding on its own orbit, and because the orbits are independent coordinates of the coinvariants, windings never cancel across circles | intuition only: the holonomy reading explains WHY the odd circles cannot be cancelled, but every proof in the arc runs on the algebra of the coinvariants, not on the physical picture |
 
-**Not read yet** — 190 mention(s) of 'carry as a holonomy', 'holonomy' across 55 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 247 mention(s) of 'carry as a holonomy', 'holonomy' across 63 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 68 | Proxigap/Domain/ROUTES.md |
+| 33 | 2026-09-19-114156-chat-log.txt |
 | 13 | notes/ORCH_the_holonomy.md |
 | 12 | experiments/r146_gauge_theory_out.txt |
+| 11 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 10 | notes/PRIZE_PROOF_ROUND134_20260816.md |
 | 9 | notes/gauge_theory_review.md |
+| 6 | notes/lanes/LANE_G_GEOMETRY.md |
 | 5 | notes/warp_curvature_inverse_gauge.md |
 | 4 | notes/PRIZE_PROOF_S008_20260830.md |
 | 3 | notes/angular_topological_transfers.md |
 | 3 | experiments/r160_contraction_curvature_memory_flux_out.txt |
-| 3 | experiments/r155_flux_sector_binding_rows_out.txt |
-| 3 | experiments/r151_geometry_of_layers_out.txt |
-| 2 | notes/von_neumann_algebra_map.md |
 
 ## `C.horizon` — the horizon
 
@@ -5931,22 +6220,22 @@ the dual face on which a word lives, one symbol per dimension, where rung 0 is e
 |---|---|---|---|---|
 | M.memory_recursion | M.one_rung | C.antitonicity | LIVE | the transfer law is what propagates safety upward |
 
-**Not read yet** — 1243 mention(s) of 'horizon' across 258 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 2335 mention(s) of 'horizon' across 310 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
+| 220 | notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md |
+| 190 | notes/lanes/drafts/DRAFT_refl4_20261002.md |
+| 170 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 141 | Proxigap/Domain/ROUTES.md |
+| 140 | 2026-09-19-114156-chat-log.txt |
 | 91 | CHAIN.md |
 | 49 | Proxigap/Domain/DEEP.md |
+| 44 | notes/lanes/LANE_C_ARITHMETIC.md |
+| 43 | notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md |
+| 40 | notes/THE_PHASE_MATRIX_20260925.md |
 | 32 | CHAIN_PAPER.md |
-| 25 | notes/horizon_census.md |
-| 23 | notes/PRIZE_PROOF_O026_20260902.md |
-| 22 | notes/PRIZE_PROOF_NS1003_20260907.md |
-| 18 | notes/PRIZE_PROOF_ROUND289_20260818.md |
-| 17 | SAFETY.md |
-| 16 | notes/horizon_phenomenon.md |
-| 16 | notes/brickwall_thinfilm_scan.md |
-| 16 | notes/PRIZE_PROOF_ROUND444_20260820.md |
+| 31 | notes/lanes/LANE_A_ALGEBRA.md |
 
 ## `C.hyperuniformity` — stealthy hyperuniformity
 
@@ -6013,22 +6302,22 @@ counting point-line incidences; Conj:SA is equivalent to a linear incidence boun
 | L.voloch_corvaja_zannier_osv | FOUND | 2026-07-25 | Voloch's d^{4/3} IS Corvaja-Zannier's n^{2/3} -- one bound in two normalisations, with measured lossiness. OSV 2024's n^{11/3} is the published record, and n^{18/5} would beat it. |
 | L.yz26_syndrome_space | FOUND | 2026-08-26 | [YZ26] asks exactly that in print and answers NO for random linear codes, via a syndrome reformulation, a low-weight witness matrix and a rank-reduction argument -- structurally what s2-3/4 and s5 do here. It also says why the structured case must differ: the final union bound over a random parity-check matrix is unavailable once the matrix is structured. |
 
-**Not read yet** — 691 mention(s) of 'incidence geometry', 'incidence' across 244 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 839 mention(s) of 'incidence geometry', 'incidence' across 265 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 55 | notes/PRIZE_PROOF_O026_20260902.md |
+| 36 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
+| 30 | notes/lanes/LANE_G_GEOMETRY.md |
+| 15 | 2026-09-19-114156-chat-log.txt |
 | 13 | refs/cho26_universal_caps_v12.txt |
+| 13 | notes/lanes/LANE_C_ARITHMETIC.md |
 | 12 | notes/rudnev_applied_the_incidence_quantity_is_arithmetic_free.md |
 | 12 | notes/PRIZE_PROOF_ROUND471_20260824.md |
 | 11 | notes/submission_stark_prime_admissibility.md |
 | 11 | THE_BOOLEAN_CHART.md |
 | 10 | notes/live_routes_B2.md |
 | 10 | notes/incidence_sweep_and_the_vinogradov_identification.md |
-| 10 | notes/direction_condensate_certified_fri.md |
-| 10 | STATE.md |
-| 9 | notes/THE_QUESTION_curve_energy_as_a_self_dual_incidence.md |
-| 9 | notes/LEGENDRIAN_FRONT_20260814.md |
 
 ## `C.information_crystal` — the information crystal
 
@@ -6171,7 +6460,7 @@ the single shape every endgame kill in this programme has: the pair equations pl
 
 the 2-adic valuation of a binomial coefficient counts carries; gives the fixed-mask criterion for the engine's weights
 
-- **1 live · 0 closed · 5 step(s) · 0 bridge(s) · 2 review(s) · 0 question(s)**
+- **1 live · 0 closed · 7 step(s) · 0 bridge(s) · 2 review(s) · 0 question(s)**
 
 **Live**
 
@@ -6188,6 +6477,8 @@ the 2-adic valuation of a binomial coefficient counts carries; gives the fixed-m
 | M.newton_flat_face | M.kummer_mask | C.kummer | LIVE | the flat face is where the mask criterion is read |
 | M.ord_u | M.kummer_mask | C.kummer | LIVE | the address digit is what the mask criterion reads |
 | M.projection_identity | M.block_absorption_split | C.fold, C.kummer | LIVE | the comb kills the Frobenius term, so the absorption splits by digit |
+| M.refl4_lucas_lehmer_form | M.lucas_lehmer_fold_law | C.lucas_lehmer_fold, C.frobenius, C.kummer | LIVE | G''_{k mod n} = G''_k mod (t^n - 1) and T(c_n) = c_{n/2}; mod 2 T(c) = c^2, mod 4 (c^2-2)^i = c^{2i} - 2i c^{2i-2}; draft 97.3 |
+| M.refl4_lucas_lehmer_form | M.horizon_valuation_eisenstein_tree | C.lucas_lehmer_fold, C.newton_polygon, C.kummer | LIVE | V_N Eisenstein at 2 by Kummer, so c_n is a uniformizer and the valuation of Z in its power basis is a Newton polygon with a unique minimum; draft 98.1 |
 
 **Literature**
 
@@ -6196,10 +6487,11 @@ the 2-adic valuation of a binomial coefficient counts carries; gives the fixed-m
 | L.aubry_langevin_stickelberger_p2 | PARTIAL | 2026-09-08 | Aubry-Langevin (LNCS 2006), read in full, chains Stickelberger -> Gross-Koblitz at p=2 -> Ax's theorem to bound multiplicities of 2-adically deep codewords, using a 2-adic digit expansion of a sum of roots of unity layer by layer -- methodologically the closest published relative of NS1003 s54's digit formula. Stickelberger is EXACT, and its digit-sum form is the closest structural analogue of s57's ground-state law v(e_l(H)) = h - 2^{v_2 l}; but no source identifies our law as a specialisation, and the objects differ (finite-field character sums vs symmetric functions of roots of unity). DECISIVE LIMITATION: every theorem in this family -- Ax-Katz, McEliece, Moreno-Moreno, Adolphson-Sperber (sharpness case: Zhu 2014) -- is a LOWER bound on the valuation, i.e. an obstruction. (T4) needs an upper bound, so this family cannot supply it. Recorded as a documented dead end. |
 | L.spine_b_arithmetic | FOUND | 2026-08-26 | It had none -- THE_PROOF names Lucas, Kummer, Bass, Ennola, Miller, Weber, Hensel, Pell and Kraft and cites none of them. Spine B supplies all ten entries, bibliographic data verified at source, each pinned to the section it serves. |
 
-**Not read yet** — 578 mention(s) of "Kummer's theorem", 'kummer' across 211 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 652 mention(s) of "Kummer's theorem", 'kummer' across 228 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
+| 39 | notes/lanes/drafts/DRAFT_refl4_20261002.md |
 | 24 | SAFETY.md |
 | 19 | refs/lit/kummer1852_carries_and_binomials.txt |
 | 17 | notes/PRIZE_PROOF_NS1003_20260907.md |
@@ -6211,7 +6503,6 @@ the 2-adic valuation of a binomial coefficient counts carries; gives the fixed-m
 | 8 | notes/lit_sweep16_CE_FKM_largesieve.md |
 | 8 | notes/SHAPES_kiss_20260813.md |
 | 8 | notes/CAUSE_quantization_bypass_20260813.md |
-| 8 | notes/AG_MACHINERY_20260813.md |
 
 ## `C.large_values` — large-values estimates
 
@@ -6357,7 +6648,7 @@ the radius beyond which a ball holds many codewords. The capacity transition is 
 | L.st20_singleton | FOUND | 2026-08-26 | delta <= (l/(l+1))(1 - rho), with an EXPONENTIAL-ALPHABET price for attaining it. |
 | L.yz26_syndrome_space | FOUND | 2026-08-26 | [YZ26] asks exactly that in print and answers NO for random linear codes, via a syndrome reformulation, a low-weight witness matrix and a rank-reduction argument -- structurally what s2-3/4 and s5 do here. It also says why the structured case must differ: the final union bound over a random parity-check matrix is unavailable once the matrix is structured. |
 
-**Not read yet** — 354 mention(s) of 'list decoding and the list-size transition', 'list decoding', 'list_decoding' across 163 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 362 mention(s) of 'list decoding and the list-size transition', 'list decoding', 'list_decoding' across 168 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -6518,22 +6809,22 @@ C(m,j) is odd exactly when bits(j) are a submask of bits(m)
 | L.massey_costello_justesen_weights | FOUND | 2026-09-08 | J. L. Massey, D. J. Costello, J. Justesen, Polynomial weights and code constructions, IEEE Trans. Inform. Theory (1973); read in full. Their Theorem 1.1 (the weight-retaining property) together with Theorem 2 and Lucas gives an EXACT minimum weight for the ideal (z^i) in F_2[z]/(z^{2^a}): min over i <= j < 2^a of 2^{popcount(j)}, attained at i itself exactly when i's binary form is 1^{u-1}0^{m-u}1 (giving d = 2^u). Ready-made for NS1003 s55-s56's question whether an explicit word lies in a given power of the radical. Correction recorded: Kasami-Lin-Peterson treat punctured ODD-length cyclic Reed-Muller codes, not the even-length 2^a regime; Berman 1967 and this paper are the right sources. |
 | L.spine_b_arithmetic | FOUND | 2026-08-26 | It had none -- THE_PROOF names Lucas, Kummer, Bass, Ennola, Miller, Weber, Hensel, Pell and Kraft and cites none of them. Spine B supplies all ten entries, bibliographic data verified at source, each pinned to the section it serves. |
 
-**Not read yet** — 703 mention(s) of "Lucas' theorem", 'lucas' across 236 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 875 mention(s) of "Lucas' theorem", 'lucas' across 263 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 57 | CHAIN.md |
+| 54 | notes/lanes/drafts/DRAFT_refl4_20261002.md |
+| 30 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 23 | SAFETY.md |
 | 22 | notes/PRIZE_PROOF_O026_20260902.md |
 | 19 | refs/lit/lucas1878_binomial_congruence.txt |
+| 17 | notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md |
 | 17 | STATE.md |
 | 15 | notes/HANDOFF_NS1003_20260907.md |
+| 13 | notes/lanes/LANE_A_ALGEBRA.md |
 | 12 | notes/LIT_RESEARCH_PROMPT_SMOOTH_DOMAIN_20260908.md |
 | 12 | THE_GENERAL_CHAIN.md |
-| 11 | notes/PRIZE_PROOF_ROUND518_20260825.md |
-| 11 | notes/LITREVIEW_physics_20260831.md |
-| 9 | notes/litreview_20260908/item2_two_adic_valuations.md |
-| 9 | notes/PRIZE_PROOF_ROUND517_20260825.md |
 
 ## `C.lucas_basis` — the Lucas basis and its three blocks
 
@@ -6559,6 +6850,27 @@ writing the integer triple polynomial in the basis (1+x)^D and inverting by Luca
 | 2 | SAFETY.md |
 | 1 | notes/PRIZE_PROOF_S085_20260831.md |
 | 1 | notes/PRIZE_PROOF_S084_20260831.md |
+
+## `C.lucas_lehmer_fold` — the fold as the Lucas-Lehmer map
+
+on the real coordinate c = t^4 + t^-4 = 2cos 4phi the fold t -> t^2 becomes T(c) = c^2 - 2 (2cos a -> 2cos 2a), the squaring map seen through the Joukowski quotient; the tower of rungs is the backward orbit of the fixed point 2, the horizon point's minimal polynomial is the iterate T^j (Eisenstein at 2), mod 2 T is the Frobenius and mod 4 its deviation is the derivative. One map carries the fold (C.fold), root-squaring (C.graeffe), Frobenius (C.frobenius) and the power map (C.power_map)
+
+- **2 live · 0 closed · 3 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.cyclotomic.content_bound_is_core2_not_a_step | A uniform 2-adic content bound s(k) <= L for the reflection certificate is equivalent to (Core_2) by the product formula (s <= log2 max over embeddings of \\|sigma(Z)\\|), not a step towards it; its only advantage is that each digit becomes a statement in the finite ring (Z/2^r)[c]/(V_{n/8}(c)). | PROVED | LIVE | NOTE |
+| K.cyclotomic.two_is_the_only_prime_with_structure | For the reflection certificate, nonvanishing modulo an odd prime is true by counting once p^{n/8} exceeds the number of configurations (p = +-3 mod 8 is inert in the horizon field) but has no mechanism, and never holds at the prize where n_1 grows with n. Two is the only prime with structure because the fold is the Frobenius only in characteristic 2. | DERIV | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.refl4_lucas_lehmer_form | M.core2_lucas_lehmer | C.lucas_lehmer_fold | LIVE | the minimal polynomial of 2cos(4pi/n) is V_{n/8} = T^{log2 n - 3}; symbolic, draft 97.2 and Lucas L15.1 |
+| M.refl4_lucas_lehmer_form | M.lucas_lehmer_fold_law | C.lucas_lehmer_fold, C.frobenius, C.kummer | LIVE | G''_{k mod n} = G''_k mod (t^n - 1) and T(c_n) = c_{n/2}; mod 2 T(c) = c^2, mod 4 (c^2-2)^i = c^{2i} - 2i c^{2i-2}; draft 97.3 |
+| M.refl4_lucas_lehmer_form | M.horizon_valuation_eisenstein_tree | C.lucas_lehmer_fold, C.newton_polygon, C.kummer | LIVE | V_N Eisenstein at 2 by Kummer, so c_n is a uniformizer and the valuation of Z in its power basis is a Newton polygon with a unique minimum; draft 98.1 |
 
 ## `C.mahler_moments` — the moment planes
 
@@ -6587,6 +6899,30 @@ over Z the Lucas coordinates of e_1 are the binomial/Mahler moments, so the stat
 | 4 | notes/PRIZE_PROOF_S094_20260831.md |
 | 1 | notes/SYNTHESIS_THE_ONE_CHARACTER_20260831.md |
 | 1 | notes/PRIZE_PROOF_S095_20260831.md |
+
+## `C.manin_mumford` — torsion cosets (Lang / Manin-Mumford / Laurent)
+
+the torsion points of a subvariety of G_m^N lie on finitely many torsion cosets of subtori contained in it. Here: a certificate is a 2-power torsion point on the hypersurface {Phi_{n_1} = 0}; at 2-power order Lam-Leung writes the coset down (the collision pattern), the degenerate cosets are the merge rule, and Lang's classical descent P -> P^2 is the fold. The generic EFFECTIVE bounds are doubly-exponentially too weak at the prize (L.effective_manin_mumford_for_the_prize); the structure-specific classification is untouched by that negative
+
+- **1 live · 0 closed · 1 step(s) · 0 bridge(s) · 1 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.cyclotomic.reflection_manin_mumford_route_is_the_structured_one | The reflection lane's effective Manin-Mumford route (an Aliev-Smyth order bound) is the generic route the banked literature verdict prices as hopeless at the prize, where n_1 grows with n. What survives is the structure-specific route that verdict left open: the matching theorem writes down every 2-power torsion coset, so the task is classifying vanishing patterns, not bounding torsion order. | DERIV | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.certificate_matching_theorem | M.relation_lattice_dichotomy | C.manin_mumford, C.vanishing_sums | LIVE | Theta2: the matching theorem in lattice form (classes of monomials modulo Lambda_k = classes modulo the small lattice); Theta3.4 one-step restriction to the coset torus; Theta4.2 Hadamard |
+
+**Literature**
+
+| id | verdict | as of | summary |
+|---|---|---|---|
+| L.effective_manin_mumford_for_the_prize | NOT-FOUND | 2026-09-16 | Verified, and the generic route is dead by a very large margin. Martinez, The number of maximal torsion cosets in subvarieties of tori, arXiv:1509.05898, Theorem 1.3: for V in G_m^n of dimension d cut by polynomials of degree at most delta, deg(V^j_tors) is at most c_n delta^{n-j} with c_n = ((2n-1)(n-1)(2^{2n} + 2^{n+1} - 2))^{nd}. Log2 of the base is about 2n, so log2 c_n is about 2 n^2 d, and about 2 n^3 for a hypersurface. At the prize the ambient dimension is n = t running to h = 2^19, giving log2 c_n about 2^58, i.e. a bound near 2^(2^58) -- against a total pair-free configuration space of 3^(2^19), about 2^(2^19.66). THE BOUND EXCEEDS THE NUMBER OF CONFIGURATIONS IT WOULD BE COUNTING, by a doubly exponential margin, so it cannot constrain anything at these parameters. The negative is about the GENERIC effective bound, not about the geometry: a route that exploited the specific structure of the subvariety rather than invoking the general theorem is untouched by this. |
 
 ## `C.markov_prime_counting` — per-size Markov over primes
 
@@ -6769,7 +7105,7 @@ bounding a list by matching moments of the agreement distribution; closed here w
 | M.integer_moment_law | M.kill_depth | C.moment_method, C.coinvariants | LIVE | the escape written in moments is what makes F affine in the sign word |
 | M.phase_transformed | M.escape_digit_law | C.lucas, C.moment_method | LIVE | the up-set parity of the triple sums is what the integer moment law counts |
 
-**Not read yet** — 74 mention(s) of 'moment method', 'moment_method' across 58 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 78 mention(s) of 'moment method', 'moment_method' across 61 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -6920,6 +7256,41 @@ the fold read as Newton iteration; the certificate's looseness is the escape rat
 | 1 | notes/mini_B5_reverse_PF2.md |
 | 1 | SYNTHESIS_SESSION_167_177_20260817.md |
 
+## `C.newton_polygon` — the 2-adic Newton polygon
+
+the lower convex hull of (i, v(a_i)) for a polynomial over a 2-adic ring: its slopes are the valuations of the roots, and an edge of the ramification slope -1/h (or a root on the horizon circle nu = 1/n) is exactly where a valuation lower bound can tie and fail. Used for the slice polynomial of a wall record and for the reflection certificate's zeros on concentric rung circles; constrains conditions, never the output (K.coding.no_depth_bound_can_work). NOT C.newton_map (the fold read as Newton iteration)
+
+- **1 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+
+**Live**
+
+| id | statement / expr | status | standing | read |
+|---|---|---|---|---|
+| K.cyclotomic.refl4_target_is_the_point_not_the_annulus | At horizon 64 every one of the 1,464,320 seven-pair reflection configurations has G''(zeta_128) != 0, so (Core_2) holds there, while 1024 of them violate the zero-free annulus (Steep). The target of the reflection case is the exact point -- no exact zero at the primitive 2n-th roots -- and not the annulus. | MEASURED | LIVE | NOTE |
+
+**Derivation steps**
+
+| from | to | via | standing | verified |
+|---|---|---|---|---|
+| M.refl4_lucas_lehmer_form | M.horizon_valuation_eisenstein_tree | C.lucas_lehmer_fold, C.newton_polygon, C.kummer | LIVE | V_N Eisenstein at 2 by Kummer, so c_n is a uniformizer and the valuation of Z in its power basis is a Newton polygon with a unique minimum; draft 98.1 |
+
+**Not read yet** — 129 mention(s) of '2-adic Newton polygon', 'newton polygon', 'newton_polygon' across 67 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+
+| hits | file |
+|---|---|
+| 10 | notes/PRIZE_PROOF_NS1003_20260907.md |
+| 9 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
+| 5 | notes/ORCH_the_newton_polygon.md |
+| 4 | notes/padic_sweep_the_ramification_is_backwards.md |
+| 4 | notes/o026_scripts/refl4_20261002/lucas_coinc_lambda.py |
+| 4 | notes/PRIZE_PROOF_NS1005_20260908.md |
+| 4 | THE_OCTAVE_CHAIN.md |
+| 4 | CHAIN.md |
+| 3 | notes/what_is_not_blocked.md |
+| 3 | notes/targetE_stickelberger_route.md |
+| 3 | notes/c1_pi_newton_identity.md |
+| 3 | notes/PRIZE_PROOF_ROUND594_20260827.md |
+
 ## `C.no_self_halving` — no self-halving
 
 an operator built from a set cannot have its own Euler-carry inside the image of its sub-words: the carry of the sum escapes the span of the summands. Safety(3) is exactly this, as one congruence mod 4
@@ -6972,7 +7343,7 @@ the line at which each cell is expected to be hit once; it predicts the bad n an
 |---|---|---|---|---|
 | M.critical_line_occupancy_one | M.answer_point | C.occupancy | LIVE | occupancy one is where the answer point sits |
 
-**Not read yet** — 416 mention(s) of 'occupancy-one critical line', 'occupancy' across 129 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 425 mention(s) of 'occupancy-one critical line', 'occupancy' across 132 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -7066,7 +7437,7 @@ excluding configurations that are unions of antipodal pairs; the removal of the 
 | M.parity_pincer+M.safety_criterion | M.n1_equals_1_dead | C.pair_free | LIVE | a lone minority point makes the even branch contradict the previous conductor's safety |
 | M.born_bound_measured+M.mass_quantization | M.two_MK_strata | C.pair_free, C.coinvariants | LIVE | the generic born bound plus the mass and odd-depth theorems leave exactly two strata |
 
-**Not read yet** — 203 mention(s) of 'pair-freeness', 'pair free', 'pair_free' across 108 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 219 mention(s) of 'pair-freeness', 'pair free', 'pair_free' across 117 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -7074,6 +7445,7 @@ excluding configurations that are unions of antipodal pairs; the removal of the 
 | 7 | CHAIN.md |
 | 5 | notes/PRIZE_PROOF_ROUND421_20260820.md |
 | 5 | THE_GENERAL_CHAIN.md |
+| 4 | notes/lanes/LANE_A_ALGEBRA.md |
 | 4 | notes/PRIZE_PROOF_S144_20260901.md |
 | 4 | notes/PRIZE_PROOF_S084_20260831.md |
 | 4 | notes/PRIZE_PROOF_ROUND602_20260827.md |
@@ -7081,7 +7453,6 @@ excluding configurations that are unions of antipodal pairs; the removal of the 
 | 4 | notes/PRIZE_PROOF_NS1005_20260908.md |
 | 4 | notes/PRIZE_PROOF_NS1003_20260907.md |
 | 4 | THE_PROOF.md |
-| 4 | THE_BOOLEAN_CHART.md |
 
 ## `C.peeling` — peeling over pair-free cores
 
@@ -7095,7 +7466,7 @@ fibring a family by splitting the configuration into its antipodal pairs and its
 |---|---|---|---|---|
 | M.peeling | M.norm_vanishing | C.peeling, C.pair_free | LIVE | peeling grades the family by pair-free core |
 
-**Not read yet** — 93 mention(s) of 'peeling over pair-free cores', 'peeling' across 54 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 96 mention(s) of 'peeling over pair-free cores', 'peeling' across 57 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -7124,10 +7495,11 @@ the unit 1 + sqrt 2 generates the floor's unit group, norms telescope as iterate
 |---|---|---|---|---|
 | M.three_only_law | M.pell_conic_tower | C.pell_ladder | LIVE | circular sheets are parametrised by the Pell ladder's torus orbits |
 
-**Not read yet** — 8 mention(s) of 'Pell ladder and its conics', 'pell ladder', 'pell_ladder' across 5 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 11 mention(s) of 'Pell ladder and its conics', 'pell ladder', 'pell_ladder' across 6 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
+| 3 | notes/o026_scripts/refl4_20261002/lucas_ladder.py |
 | 3 | CHAIN.md |
 | 2 | notes/PRIZE_PROOF_ROUND558_20260827.md |
 | 1 | notes/data_pell_ground_state.txt |
@@ -7169,7 +7541,7 @@ the fold read dynamically: a full shift, lossless, with no attractor -- the oppo
 | K.dynamics.fold_is_a_lossless_power_map | Dynamically the fold is a power map: a full shift, lossless, with no attractor -- anti-Lorenz. That is why the skeleton is solvable, and it is why Lorenz-style chaos imports nothing. | PROVED | LIVE | COMMIT |
 | K.dynamics.two_maps_share_the_name_fold | 'The fold' names TWO different dynamical systems. On exponents it is r -> 2r mod n: nilpotent at 2-power n, topological entropy ZERO, a 2-adic contraction. On points it is z -> z^2: a full 2-shift, entropy log 2, Haar, no attractor. | PROVED | LIVE | NOTE |
 
-**Not read yet** — 62 mention(s) of 'fold as a power map', 'power map', 'power_map' across 34 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 66 mention(s) of 'fold as a power map', 'power map', 'power_map' across 36 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -7177,6 +7549,7 @@ the fold read dynamically: a full shift, lossless, with no attractor -- the oppo
 | 6 | Proxigap/Domain/ROUTES.md |
 | 5 | notes/PRIZE_PROOF_ROUND170_20260817.md |
 | 4 | refs/cho26_universal_caps_v12.txt |
+| 3 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 2 | refs/lit/arithmetization_oriented_hashes_and_the_algebraic_fs_risk.txt |
 | 2 | notes/primer_monodromy_mellin_V.md |
 | 2 | notes/PRIZE_PROOF_NS1002_20260906.md |
@@ -7184,7 +7557,6 @@ the fold read dynamically: a full shift, lossless, with no attractor -- the oppo
 | 2 | SYNTHESIS_SESSION_167_177_20260817.md |
 | 2 | Proxigap/Domain/INSIGHTS.md |
 | 1 | refs/lit/ghsz02_combinatorial_bounds_list_decoding.txt |
-| 1 | refs/lit/SYNTHESIS.md |
 
 ## `C.prime_selection` — prime distribution as an attack input
 
@@ -7297,7 +7669,7 @@ equal sums of like powers; the barrier that appears on both sides of the campaig
 |---|---|---|---|
 | L.gottig_moment_subset_sum | FOUND | 2026-08-26 | Two: it is the MOMENT SUBSET SUM PROBLEM, and it is exactly [ABF26] Def C.3's (G, r, a-1)-useful family. Saying so gives the whole s4 normal form a published name in one sentence. |
 
-**Not read yet** — 485 mention(s) of 'Prouhet-Tarry-Escott', 'pte' across 112 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 486 mention(s) of 'Prouhet-Tarry-Escott', 'pte' across 113 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -7410,7 +7782,7 @@ the kernel of vanishing sums at order n reduces to the squarefree radical: K(mu_
 
 the breaks of the local Galois group sit at the ruler values, and the deepest break is the half-turn. Phase is the sub-break Frobenius regime, free; the kill is the last break's arithmetic -- which is the co-ruler's weight-1 window, the mid band, one fact
 
-- **4 live · 0 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **5 live · 0 closed · 5 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -7418,6 +7790,7 @@ the breaks of the local Galois group sit at the ruler values, and the deepest br
 |---|---|---|---|---|
 | K.crystalline.the_lift_is_forced | The only subring of Z[zeta_2h] containing zeta_2h is the whole ring, so Z_2[mu_2h] has degree phi(2h) = h over Z_2 and is totally ramified. The factor h in every crystalline cost is e, the ramification index: it is not an encoding choice and cannot be reduced while keeping both the smooth domain and the non-invertibility of 2. | PROVED | LIVE | NOTE |
 | K.crystalline.total_ramification_removes_the_sampling_space | Crystalline cannot supply its own randomness. Because e f g = phi(n), spending the whole degree on ramification -- which is exactly what creates the octave v(2) = h -- forces g = 1: one place above 2, nothing to sample. The register and the sampling space are the same index, and at the prize instance mu_{2^20} fixes n = 2^20, so g = 1 is forced by the problem statement. | PROVED | LIVE | NOTE |
+| K.cyclotomic.galois_group_cannot_see_the_second_digit | The Galois group of the reflection certificate decides the tie, the shadow, the eigen-type of the value and the orbit reduction of every census, but cannot bound the second digit: it acts trivially on every first digit, an orbit passes or fails as a whole, and every trace or norm to a lower rung is blind. | DERIV | LIVE | NOTE |
 | K.cyclotomic.two_routes_land_on_the_same_residue_locus | S1 + S2 + S1' certify every (fold, layer) cell in every scan except the middle layer of the wall pairs with 16 dividing d -- one family, one layer, per conductor. NS1003 section 114 reached exactly that locus by a completely different route, as "the first rung at the middle layer is solvable if and only if 16 divides d". Neither cites the other. | PROVED | LIVE | NOTE |
 | K.padic.the_saturation_law_is_a_ground_not_a_ceiling | 5h/2 - 6 is the GROUND of one family at the middle layer, measured over conductors, and it was carried since 2026-09-07 as if it bounded the maximum over sections. It does not: at h = 64, a = b = 5 a single flip reaches 160. The depth saturating at 2 is a fact about that family's untwisted section only. | PROVED | LIVE | NOTE |
 
@@ -7463,7 +7836,7 @@ the inverse-set identity applied to T itself, giving e_{m-j} in terms of e_j and
 | M.pair_equations+M.reciprocity | M.five_five_relation | C.reciprocity | LIVE | the same duality collapses (i) and (ii) to a single relation |
 | M.rung_split+M.reciprocity | M.theorem_B_splits | C.kronecker_endgame, C.reciprocity | LIVE | duality on both halves, Kronecker, then the coordinate count on a pair-free 3-set |
 
-**Not read yet** — 274 mention(s) of 'reciprocity on the configuration', 'reciprocity' across 77 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 281 mention(s) of 'reciprocity on the configuration', 'reciprocity' across 80 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -7528,7 +7901,7 @@ Derrida's REM; the residual read as a frozen spin glass, where the extremal is a
 |---|---|---|---|---|
 | M.melting_curve | M.crystal_count | C.rem, C.dispersion | LIVE | the melting curve reads the same extremal the census counts |
 
-**Not read yet** — 162 mention(s) of 'Random Energy Model', 'rem' across 57 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 178 mention(s) of 'Random Energy Model', 'rem' across 63 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -7541,9 +7914,9 @@ Derrida's REM; the residual read as a frozen spin glass, where the extremal is a
 | 6 | notes/prize_face_hamming_agreements.md |
 | 6 | THE_PHYSICS.md |
 | 5 | notes/A0_is_katz_tiep_family.md |
-| 4 | notes/general_crystal_theorems_G1-G4.md |
-| 4 | notes/PRIZE_PROOF_ROUND138_20260816.md |
-| 3 | notes/reproduce.py |
+| 4 | notes/o026_scripts/star/star_count.c |
+| 4 | notes/o026_scripts/refl4_galois_20261004/galois5.py |
+| 4 | notes/o026_scripts/refl4_20261002/coregal.py |
 
 ## `C.representer_transport` — the representer, and transport as the step
 
@@ -7605,7 +7978,7 @@ the physical reading: paucity of resonant triples for free particles with quadra
 | M.sa_is_large_values | M.pointwise_ceiling | C.large_values | LIVE | the large-values form is what puts it beyond the pointwise ceiling |
 | M.sa_incidence | M.sa_is_large_values | C.incidence | LIVE | the incidence form and the large-values form are the same statement |
 
-**Not read yet** — 468 mention(s) of '3-to-3 resonances', 'resonance' across 138 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 481 mention(s) of '3-to-3 resonances', 'resonance' across 143 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -7710,7 +8083,7 @@ keeping retractions as a numbered standing list rather than as edits, so the cou
 
 a point of a solution is movable iff a lower symmetric function vanishes on the rest; bounds how deformable a solution can be
 
-- **3 live · 0 closed · 1 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
+- **3 live · 0 closed · 2 step(s) · 0 bridge(s) · 0 review(s) · 0 question(s)**
 
 **Live**
 
@@ -7725,23 +8098,24 @@ a point of a solution is movable iff a lower symmetric function vanishes on the 
 | from | to | via | standing | verified |
 |---|---|---|---|---|
 | M.movable+M.balance | M.crystal_fiber_pure | C.rigidity | LIVE | movability and the balance identity together pin the fibre |
+| M.five_pair_factorisation | M.wall_expansion_inequality | C.rigidity, C.ultrametric | LIVE | induction on the number of pairs through the merge rule Phi(...,sigma,-sigma,...) = -c^2 Phi_{n_1-2}; the base is the n_1 = 5 factorisation's pair factor sigma_i + sigma_l; Lucas L14.1 |
 
-**Not read yet** — 2109 mention(s) of 'rigidity / movability', 'rigidity' across 682 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 2292 mention(s) of 'rigidity / movability', 'rigidity' across 705 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 162 | Proxigap/Domain/ROUTES.md |
+| 64 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 57 | CHAIN.md |
 | 27 | Proxigap/Domain/DEEP.md |
 | 19 | notes/paper_terminology_policy.md |
+| 19 | notes/lanes/LANE_A_ALGEBRA.md |
 | 18 | notes/out_pte_mass_batch.txt |
 | 18 | notes/PRIZE_PROOF_NS1003_20260907.md |
 | 18 | notes/HANDOFF_THE_RIGIDITY_ROUTE_20260826.md |
+| 18 | 2026-09-19-114156-chat-log.txt |
 | 17 | notes/PRIZE_PROOF_ROUND31_20260815.md |
 | 17 | Proxigap/Domain/SYNTHESIS.md |
-| 17 | CHAIN_PAPER.md |
-| 16 | notes/FLAGSHIP_PROOF_LEDGER.md |
-| 16 | STATE.md |
 
 ## `C.rule_60` — Rule 60 / additive cellular automata
 
@@ -7807,7 +8181,7 @@ double counting on agreement-set overlaps; the classical route to list bounds be
 | L.green_tao | NOT-FOUND | 2026-07-20 | They FAIL over F_q, and the framing that had rested on them was downgraded in the same commit. |
 | L.li_wan_sieve | FOUND | 2026-08-17 | Its key quantity IS the campaign's Theorem A, so the sieve reproduces what is already in hand rather than extending it. |
 
-**Not read yet** — 411 mention(s) of 'second-moment / counting arguments', 'second moment', 'second_moment' across 203 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 417 mention(s) of 'second-moment / counting arguments', 'second moment', 'second_moment' across 206 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -8061,7 +8435,7 @@ solvability on a support read as a gap of prescribed length in an explicit Fouri
 |---|---|---|---|---|
 | M.norm_vanishing | M.keystone_spectral_gap | C.spectral_gap, C.pair_free | LIVE | R402 halves the Keystone |
 
-**Not read yet** — 92 mention(s) of 'spectral gap of a Fourier window', 'spectral gap', 'spectral_gap' across 55 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 103 mention(s) of 'spectral gap of a Fourier window', 'spectral gap', 'spectral_gap' across 61 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -8069,14 +8443,14 @@ solvability on a support read as a gap of prescribed length in an explicit Fouri
 | 5 | notes/PRIZE_PROOF_ROUND406_20260820.md |
 | 5 | THE_SYNTHESIS.md |
 | 5 | Proxigap/Domain/DEEP.md |
+| 4 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 3 | notes/PRIZE_PROOF_NS1003_20260907.md |
 | 2 | tex/paper_v4_prep.md |
 | 2 | notes/machine_has_a_hamiltonian.md |
 | 2 | notes/lit_sweep34_code_CFT_padic_holography_latticeVOA_modp.md |
+| 2 | notes/lanes/LANE_S_SCOUT.md |
 | 2 | notes/holographic_past_threshold.md |
 | 2 | notes/c1_map_inspires_math.md |
-| 2 | notes/c1_automata_lens.md |
-| 2 | notes/PRIZE_PROOF_ROUND162_20260817.md |
 
 ## `C.sperner` — Sperner's theorem / the extremal layer
 
@@ -8153,7 +8527,7 @@ reading the census as a packing on the Johnson scheme, with kissing numbers and 
 |---|---|---|---|
 | L.coulangeon_designs | PARTIAL | 2026-08-17 | The design machinery runs the COLD direction, which is ours -- but it does not reach the hot side the prize needs. |
 
-**Not read yet** — 17 mention(s) of 'sphere-packing frame', 'sphere packing', 'sphere_packing' across 14 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 19 mention(s) of 'sphere-packing frame', 'sphere packing', 'sphere_packing' across 16 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -8161,14 +8535,14 @@ reading the census as a packing on the Johnson scheme, with kissing numbers and 
 | 2 | notes/PRIZE_PROOF_ROUND335_20260819.md |
 | 2 | LECTURES_ON_THE_PROXIMITY_PRIZE.md |
 | 1 | notes/hmax_is_probably_3_and_the_techniques_that_could_work.md |
+| 1 | notes/THE_SECTION_FREE_FRAME_20260918.md |
+| 1 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 1 | notes/SCAN_independent_research.md |
 | 1 | notes/PRIZE_PROOF_ROUND88_20260816.md |
 | 1 | notes/PRIZE_PROOF_ROUND336_20260819.md |
 | 1 | notes/PRIZE_PROOF_ROUND32_20260815.md |
 | 1 | notes/PAPER_TITLES_20260819.md |
 | 1 | notes/INFLATED_CONE_20260813.md |
-| 1 | notes/BRIEFING_FOR_A_NEW_AGENT_20260917.md |
-| 1 | notes/BRAINSTORM_THE_BAND_ACROSS_SCIENCE_20260816.md |
 
 ## `C.spin_form` — the spin form and its Brown invariant
 
@@ -8261,7 +8635,7 @@ two objects certified by one witness differ by a codeword with more zeros than i
 | K.coding.one_lemma_one_dictionary_one_map_one_integer | The chain is cohesive by construction: one lemma drives every reduction including the digit calculus, one dictionary turns certification into symmetric functions, one map drives every descent and is derived rather than posited, and one integer is four things at once. | DERIV | LIVE | NOTE |
 | K.method.discipline | Method: below the Johnson radius distance beats counting, at capacity only identities do; a claim about a digit must be proved digitally, not by shape; and in an ultrametric only differences inform, so subtract and look for a tie. | DERIV | LIVE | NOTE |
 
-**Not read yet** — 128 mention(s) of 'subtraction lemma', 'subtraction' across 67 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 130 mention(s) of 'subtraction lemma', 'subtraction' across 68 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -8370,12 +8744,13 @@ the sampler's fixed field is Q_2(sqrt -2), the sampler splits in it and the anti
 | M.coordinate_theorem | M.flip_is_a_transposition | C.the_comma | LIVE | the adjoint inverts the sampler and the Frobenius, which composes to the antipode |
 | M.flip_is_a_transposition | M.twist_is_a_non_residue | C.the_comma | LIVE | the twist content is computed from the three inversions and is a non-residue |
 
-**Not read yet** — 25 mention(s) of 'comma -- chi_{-2}', 'the comma', 'the_comma' across 15 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 27 mention(s) of 'comma -- chi_{-2}', 'the comma', 'the_comma' across 16 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 3 | notes/PRIZE_PROOF_S106_20260831.md |
 | 3 | notes/PRIZE_PROOF_S102_20260831.md |
+| 2 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 2 | notes/SYNTHESIS_THE_ONE_CHARACTER_20260831.md |
 | 2 | notes/PRIZE_PROOF_S110_20260831.md |
 | 2 | notes/PRIZE_PROOF_S104_20260831.md |
@@ -8385,7 +8760,6 @@ the sampler's fixed field is Q_2(sqrt -2), the sampler splits in it and the anti
 | 1 | notes/SYNTHESIS_THE_ONE_KERNEL_20260830.md |
 | 1 | notes/PRIZE_PROOF_S112_20260831.md |
 | 1 | notes/PRIZE_PROOF_S051_20260830.md |
-| 1 | notes/PRIZE_PROOF_O026_20260902.md |
 
 ## `C.three_adic_sieve` — the prime-3 sieve
 
@@ -8492,10 +8866,11 @@ for n = 2^k the prime 2 is totally ramified in Z[zeta_n]; the residue field is F
 | L.kmm_exact_synthesis_valuation | FOUND | 2026-09-08 | V. Kliuchnikov, D. Maslov, M. Mosca, Fast and efficient exact synthesis of single qubit unitaries generated by Clifford and T gates (2013); read in full. Their Lemma 5 is a two-sided, floor-function bound on the valuation of a SUM in terms of its summands' valuations plus an explicit cross-term correction, in Z[zeta_8][1/sqrt2], proved by a real quadratic-form route and verified by a finite mod-8 case search. This is the ONLY upper-bound-shaped valuation technique found in the whole 2026-09-08 review, and the shape (T4) needs. Note the correction: their 'denominator exponent' is measured against sqrt2, not (1 - zeta_8) -- a factor of 2 in the natural p-adic normalisation. Companion: Forest-Gosset-Kliuchnikov-McKinnon 2015, Exact synthesis over Clifford-cyclotomic gate sets, Thm 4.1, an EXACT p-adic denominator-exponent pattern at the prime above 2 in Z[zeta_{2n}], proved by per-generator unit-coprimality plus additive bookkeeping -- the closest external analogue of the campaign's v-ladder, for a different object. |
 | L.padic_newton_polygon_sweep | NOT-FOUND | 2026-07-25 | STRUCTURALLY INAPPLICABLE, and for a stated reason: 'the ramification is backwards -- 2 is totally ramified'. Worth reading against the later digital programme, which makes that same total ramification its CENTRAL fact. |
 
-**Not read yet** — 44 mention(s) of 'total ramification at 2', 'total ramification', 'total_ramification' across 25 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 48 mention(s) of 'total ramification at 2', 'total ramification', 'total_ramification' across 26 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
+| 4 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 4 | Proxigap/Domain/ROUTES.md |
 | 4 | CHAIN.md |
 | 3 | notes/THE_STORY_FOR_A_NEWCOMER.md |
@@ -8507,7 +8882,6 @@ for n = 2^k the prime 2 is totally ramified in Z[zeta_n]; the residue field is F
 | 2 | notes/SYNTHESIS_THE_CONSUMED_HYPOTHESIS_20260830.md |
 | 2 | notes/PRIZE_PROOF_ROUND593_20260827.md |
 | 2 | notes/PRIZE_PROOF_ROUND546_20260827.md |
-| 2 | notes/ORCH_the_flatness_barrier.md |
 
 ## `C.transfer_channel` — the winding as a bounded-memory channel
 
@@ -8649,7 +9023,7 @@ the field's shared counterexample template: two monomials whose exponent gap is 
 
 |x+y| = max(|x|,|y|) unless the minimum is attained twice, so only differences inform and the only conclusion available is a tie
 
-- **47 live · 4 closed · 23 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
+- **47 live · 4 closed · 25 step(s) · 1 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
@@ -8739,6 +9113,8 @@ the field's shared counterexample template: two monomials whose exponent gap is 
 | M.general_ground_is_h_n_of_removed_roots | M.general_T1 | C.fold, C.ultrametric | LIVE | The fold's no-cancellation argument, applied with the general ground in place of the wall pair's q_j. P7 measures the coverage at \\|R\\| = 1, 2, 3, 4 with zero violations, harness experiments/ns1003dm_onepoint.py. |
 | M.two_leaf_node_is_one_distance+M.merge_rule_min_plus_parity | M.T1_constant_is_a_sum_of_level_payments | C.ultrametric, C.merkle_readout | LIVE | L3-L8 in the note: the antipodal merge gives v = h/2 for all four sign choices, the orphan sum gives 2^a for all signs, and the tower step preserves a while dropping k by one. Checked on random trees and on every sampled section at b = 1 and b = 2. Harness experiments/ns1003dl_merge.py. |
 | M.fold_syndrome+M.decode_ambiguity_floor | K.crystalline.the_syndrome_is_blind_exactly_on_the_kernel | C.carry_law | LIVE | The syndrome fires on the parity of a coset sum, so its blind set is the even-sum patterns by definition; the step is the observation that this set is the fold's kernel, and it is measured against two positive controls that a dead detector would fail. |
+| M.certificate_matching_theorem | M.horizon_valuation_reduced | C.vanishing_sums, C.ultrametric | LIVE | the imbalance vector of the matching theorem with one representative per antipodal pair is a Z-basis expansion; zeta = 1 + pi gives the binomial transform; Lucas L11.2 |
+| M.five_pair_factorisation | M.wall_expansion_inequality | C.rigidity, C.ultrametric | LIVE | induction on the number of pairs through the merge rule Phi(...,sigma,-sigma,...) = -c^2 Phi_{n_1-2}; the base is the n_1 = 5 factorisation's pair factor sigma_i + sigma_l; Lucas L14.1 |
 
 **Bridges**
 
@@ -8752,12 +9128,14 @@ the field's shared counterexample template: two monomials whose exponent gap is 
 |---|---|---|---|
 | L.kmm_exact_synthesis_valuation | FOUND | 2026-09-08 | V. Kliuchnikov, D. Maslov, M. Mosca, Fast and efficient exact synthesis of single qubit unitaries generated by Clifford and T gates (2013); read in full. Their Lemma 5 is a two-sided, floor-function bound on the valuation of a SUM in terms of its summands' valuations plus an explicit cross-term correction, in Z[zeta_8][1/sqrt2], proved by a real quadratic-form route and verified by a finite mod-8 case search. This is the ONLY upper-bound-shaped valuation technique found in the whole 2026-09-08 review, and the shape (T4) needs. Note the correction: their 'denominator exponent' is measured against sqrt2, not (1 - zeta_8) -- a factor of 2 in the natural p-adic normalisation. Companion: Forest-Gosset-Kliuchnikov-McKinnon 2015, Exact synthesis over Clifford-cyclotomic gate sets, Thm 4.1, an EXACT p-adic denominator-exponent pattern at the prime above 2 in Z[zeta_{2n}], proved by per-generator unit-coprimality plus additive bookkeeping -- the closest external analogue of the campaign's v-ladder, for a different object. |
 
-**Not read yet** — 732 mention(s) of 'ultrametric' across 231 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 803 mention(s) of 'ultrametric' across 240 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 129 | Proxigap/Domain/ROUTES.md |
 | 76 | Proxigap/Domain/DEEP.md |
+| 33 | 2026-09-19-114156-chat-log.txt |
+| 28 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 14 | notes/PRIZE_PROOF_ROUND335_20260819.md |
 | 12 | CHAIN.md |
 | 11 | experiments/ncg_wick_comb_out.txt |
@@ -8766,8 +9144,6 @@ the field's shared counterexample template: two monomials whose exponent gap is 
 | 9 | notes/LITREVIEW_physics_20260831.md |
 | 8 | notes/ultrametric_computation_scan.md |
 | 8 | notes/AG_KNOTS_GRIDS_ULTRAMETRIC_20260813.md |
-| 8 | STATE.md |
-| 7 | notes/experimental_contact_scan.md |
 
 ## `C.ultrametric_energy` — the ultrametric energy Delta
 
@@ -8813,7 +9189,7 @@ Delta(S) = sum_{i<j} 2^{v_2(a_i - a_j)} is the depth of the strong antichain's o
 
 the classification of subsets of mu_n summing to zero; at 2-power order the kernel is (x^{n/2}+1) and every relation is antipodal
 
-- **8 live · 0 closed · 4 step(s) · 0 bridge(s) · 14 review(s) · 0 question(s)**
+- **10 live · 0 closed · 6 step(s) · 0 bridge(s) · 14 review(s) · 0 question(s)**
 
 **Live**
 
@@ -8826,6 +9202,8 @@ the classification of subsets of mu_n summing to zero; at 2-power order the kern
 | K.combinatorics.pinned_converse_falls_in_pieces | The j = 1 mod 4 converse does not fall whole, it falls in pieces: reciprocity pairs the pencils j <-> m-j as sets and halves the open cases, and a = 2 is then impossible at every pinned pencil. | PROVED | LIVE | COMMIT |
 | K.cyclotomic.T1_was_never_about_wall_pairs | Nothing in the fold's no-cancellation argument ever used the wall pair; the hypothesis is only that the ground sits under one octave, and the ground is the complete homogeneous symmetric function of the REMOVED roots for any removal set. This extends the only unconditional row of the safety decomposition's S1b off the wall-pair family for the first time. | PROVED | LIVE | NOTE |
 | K.cyclotomic.a_lam_leung_overstatement_corrected | The converse holds on 2-power domains, which corrects a Lam-Leung overstatement -- and it is FALSE in general, with a sharp classification of which s admit it. The converse is also characteristic 0 and does not prove the F_p formula. | PROVED | LIVE | COMMIT |
+| K.cyclotomic.refl_holds_at_64_4_and_64_8 | An exhaustive search of every reflection-invariant agreement set at n = 64 finds no non-even close codeword fixed by a reflection at levels 4 and 8 (theta = 0) in characteristic zero; the single non-even hit at one prime is an accident of that prime, absent at six further primes. | MEASURED | LIVE | NOTE |
+| K.cyclotomic.reflection_manin_mumford_route_is_the_structured_one | The reflection lane's effective Manin-Mumford route (an Aliev-Smyth order bound) is the generic route the banked literature verdict prices as hopeless at the prize, where n_1 grows with n. What survives is the structure-specific route that verdict left open: the matching theorem writes down every 2-power torsion coset, so the task is classifying vanishing patterns, not bounding torsion order. | DERIV | LIVE | NOTE |
 | K.lattice.dirt_is_modular | Characteristic zero is a theorem: the kernel of Z[x]/(x^n-1) -> Z[zeta_n] is (x^{n/2}+1), so a pair-free ternary vector is never zero. Dirt is a purely modular phenomenon. | PROVED | LIVE | NOTE |
 
 **Derivation steps**
@@ -8836,6 +9214,8 @@ the classification of subsets of mu_n summing to zero; at 2-power order the kern
 | M.fibre_degeneracy | M.ladder_count | C.vanishing_sums | LIVE | the 4-to-3 collapse per pair is the 3 in 3^{n/4} |
 | M.radical_law | M.exotic_dichotomy | C.radical_law, C.vanishing_sums | LIVE | the radical law reduces every order to its squarefree part |
 | M.subset_sum_law | M.ladder_count | C.vanishing_sums | LIVE | the genesis-era subset-sum law IS the ladder count, in the first normalisation the repository used |
+| M.certificate_matching_theorem | M.horizon_valuation_reduced | C.vanishing_sums, C.ultrametric | LIVE | the imbalance vector of the matching theorem with one representative per antipodal pair is a Z-basis expansion; zeta = 1 + pi gives the binomial transform; Lucas L11.2 |
+| M.certificate_matching_theorem | M.relation_lattice_dichotomy | C.manin_mumford, C.vanishing_sums | LIVE | Theta2: the matching theorem in lattice form (classes of monomials modulo Lambda_k = classes modulo the small lattice); Theta3.4 one-step restriction to the coset torus; Theta4.2 Hadamard |
 
 **Literature**
 
@@ -8856,13 +9236,14 @@ the classification of subsets of mu_n summing to zero; at 2-power order the kern
 | L.tao_uncertainty_chebotarev | FOUND | 2026-09-07 | Tao (Math. Res. Lett. 12 (2005), arXiv math/0308286) proves the sharp additive uncertainty principle \\|supp f\\| + \\|supp fhat\\| >= p+1 on Z/p, equivalent to Chebotarev's theorem that every minor of the DFT matrix of Z/p is invertible. So (K1) -- Chebotarev at prime-power order -- IS the additive uncertainty principle at 2-power order, where it is FALSE in general (a comb C_d has d + n/d < n+1; only Donoho-Stark's multiplicative form survives, with combs as equality cases) but holds on the fold-injective locus for every set at n = 8, 16 (exhaustive, NS1003 §50): fold-injectivity is the hypothesis that replaces primality. The proof does NOT transfer, and the reason is now precise: Frenkel's p-adic proof of Chebotarev (expand at (1 - zeta_p), read the minor's leading coefficient as a binomial product in the residue field) is NS1003 §29's ramified ladder verbatim; at prime order the residue field F_p is large enough that the product never vanishes, at 2-power order it is F_2 and the product is a parity, which §29(e) proved strictly weaker than the truth. Obstruction: the residue field, not the group. [S]: cited from the abstract; primary not read locally. |
 | L.wagon_wilf_subset_sums | FOUND | 2026-09-08 | S. Wagon, H. Wilf, When are subset sums equidistributed modulo m?, Electron. J. Combin. 1 (1994) #R3: an exact IFF criterion for equidistribution of subset sums via Gaussian-binomial/cyclotomic divisibility, of which antipodal balance is the d = 2 case. Corroborated across three independent fetches; the PDF itself could not be parsed by the tooling, so the statement is [S] pending a primary read. Not named in LIT_RESEARCH_PROMPT_SMOOTH_DOMAIN_20260908.md; it is the best match found for the counting form of (K1), and NOTE that the brief's own lead for this question (Z.-W. Sun's unified theory, 2003/2009) was read in full and does NOT contain a theorem of that shape. |
 
-**Not read yet** — 491 mention(s) of 'vanishing sums of roots of unity', 'vanishing sums', 'vanishing_sums' across 191 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 533 mention(s) of 'vanishing sums of roots of unity', 'vanishing sums', 'vanishing_sums' across 201 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 18 | notes/paper_terminology_policy.md |
 | 15 | refs/lit/lamleung2000_conwayjones1976_vanishing_sums.txt |
 | 14 | notes/litreview_20260908/item67_combinatorics_sequences_physics.md |
+| 11 | notes/lanes/LANE_A_ALGEBRA.md |
 | 10 | notes/ess_shadow_framing.md |
 | 10 | notes/SCAN_palindromic_and_coxeter.md |
 | 10 | Proxigap/Domain/ROUTES.md |
@@ -8871,7 +9252,6 @@ the classification of subsets of mu_n summing to zero; at 2-power order the kern
 | 9 | notes/lit_sweep32_toric_MM_vanishing_modp_bridge.md |
 | 9 | list_challenge_680.md |
 | 9 | condensate_rigidity.md |
-| 8 | notes/SCAN_per_prime_multiplier.md |
 
 ## `C.witt_cocycle` — the Frobenius carry as a Witt cocycle
 
@@ -8914,11 +9294,12 @@ with w(T) = sum [zeta^t] the records are e_1 = x_0, e_2 = -x_1, e_3 = x_3 - x_0 
 | M.witt_dictionary | M.the_one_law | C.witt_components | LIVE | reading the phase and dark conditions off the dictionary |
 | M.witt_dictionary | M.triple_angle | C.witt_components, C.frobenius | LIVE | trig identities are Newton on {k,-k}; the half-angle is the carry e_2 = 1 |
 
-**Not read yet** — 6 mention(s) of 'Witt components of the Teichmuller sum', 'witt components', 'witt_components' across 2 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 9 mention(s) of 'Witt components of the Teichmuller sum', 'witt components', 'witt_components' across 3 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 5 | notes/PRIZE_PROOF_O026_20260902.md |
+| 3 | notes/lanes/drafts/DRAFT_refl4_20261002.md |
 | 1 | notes/PRIZE_PROOF_ROUND667_20260829.md |
 
 ## `C.zero_quantum_discount` — zero quantum discount

@@ -180,6 +180,52 @@
   ],
   "settled_by": "A proof that the sum of beta's even-multiplicity levels has valuation exactly h/8 above the unique top term, or a counterexample section on which the residue lands elsewhere. A proof would give the tower law 13h/4 - 12 outright, since its other two inputs are already proved."
  },
+ "Q.core2": {
+  "about": [
+   "O.close_codeword",
+   "O.refl_certificate",
+   "O.deck_group",
+   "O.horizon_field"
+  ],
+  "asks": "(Core_2): for M >= 4 in characteristic zero, is every close codeword of a structured line even -- equivalently, does the deck group have no free orbit on any list? Its reflection case at level 4 is V_{n/8}(c) not dividing P_k(c) for every admissible configuration (M.core2_lucas_lehmer); its free case is open separately.",
+  "buys": "step 4 of the master plan's seven-step chain (the mathematics); with the fold (step 3) it gives c in F[z^{M/2}] at every level of a tower, the structure theorem (E4) at every level. Steps 5-7 (base of the tower, all lines, field budget) are still needed for the prize number.",
+  "provenance": [
+   {
+    "anchor": "> **(Core₂)** `[C]⟨0⟩`, `M ≥ 4`: every such `c` is even.",
+    "commit": "70905ece",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   },
+   {
+    "commit": "0434f463",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "settled_by": "a proof of one of the equivalent forms: no vanishing pattern of Phi_{n_1} is realised by an admissible k (M.certificate_matching_theorem); E_k, O_k not both zero at 2 + c_{n/2} by induction along c_m^2 = 2 + c_{m/2}; or P_k not in (2^{L+1}, V_{n/8}) for a uniform L. A refutation is a characteristic-zero non-even certificate at M >= 4, first conductors (64,4), (64,8)."
+ },
+ "Q.does_reduction_cure_the_wall_pair_tie": {
+  "about": [
+   "O.wall_pair",
+   "O.reduced_imbalance",
+   "O.antipodal_deficiency"
+  ],
+  "asks": "M.tie_free_coordinates (superseded 2026-09) failed at h = 32, d = 16, j = 7 with a tie between Hasse indices i = 10 and i' = 42 = 10 + h. The October reflection-lane formula M.horizon_valuation_reduced is tie-free because it reduces modulo t^n + 1 before taking the binomial transform, confining indices to one octave. Was the September tie an unreduced representation of the same kind -- does reducing the antipodal-difference vector to one representative per pair make the wall-pair min-formula exact?",
+  "buys": "either a rehabilitated exact valuation formula for wall records (and a unified tie-free law for both programmes), or a precise statement that the wall-pair tie is genuine and not a coordinate artefact.",
+  "provenance": [
+   {
+    "commit": "cffeed03",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "commit": "40b87098",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   }
+  ],
+  "settled_by": "re-running the September section (|F| = 13 at h = 32, d = 16, j = 7; harness experiments/ns1003aw_tie_free.py) with the record reduced modulo zeta^h = -1 to exponents in [0, h) before the Hasse expansion, and comparing min_i(i + h v_2(r_i)) with the true valuation 49."
+ },
  "Q.dust_list": {
   "about": [
    "O.dichotomy",
@@ -209,6 +255,22 @@
    }
   ],
   "settled_by": "one lemma. The 364-389 synthesis compresses the entire residue to this plus one integer N_0(p), plus T5 and the kernel certificate."
+ },
+ "Q.fold_entropy_is_place_dependent": {
+  "about": [
+   "O.horizon_field",
+   "O.refl_certificate"
+  ],
+  "asks": "The quarantined contradiction 'fold entropy: nilpotent (R62) vs full shift (R348)' (batch 11) may be a place-dependence. In the Lucas-Lehmer form the fold is T(c) = c^2 - 2: at the archimedean place the classical Chebyshev map on [-2,2] (the power map of B.coding_dynamics.power_map), while 2-adically T'(c) = 2c lies in 2Z_2 and mod 2 T is the Frobenius. Do R62 and R348 measure the same map at different places?",
+  "buys": "resolution of one of the corpus's oldest open contradictions, and a clean statement of what kind of dynamical system the fold is at each place.",
+  "provenance": [
+   {
+    "commit": "0434f463",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "settled_by": "reading R62's and R348's definitions of the fold and of entropy against B.dynamics.cyclotomic.lucas_lehmer_fold: if R62 works modulo 2 or 2-adically and R348 archimedeanly (or on the domain as a set), the contradiction resolves as a place split; otherwise it stands."
  },
  "Q.keystone": {
   "about": [
@@ -475,6 +537,23 @@
   ],
   "settled_by": "a proof, or a counterexample at n = 64"
  },
+ "Q.refl4_trace_never_vanishes": {
+  "about": [
+   "O.horizon_field",
+   "O.reduced_imbalance",
+   "O.refl_certificate"
+  ],
+  "asks": "Does the single integer Tr_{L/Q}(Z) = (N/2) sum_r D_r (the alternating band sum of the certificate's sine coefficients) vanish on any admissible configuration? Sampled nonzero on 328 configurations; small values occur, so a vanishing somewhere is expected by chance.",
+  "buys": "if it never vanishes, (Core_2) reduces to one alternating sum of coefficients -- no horizon field, no digits; if it vanishes somewhere, the reduction dies and (Core_2) is untouched.",
+  "provenance": [
+   {
+    "commit": "787cd0f8",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "settled_by": "the one-integer test over the Galois lane's exhaustive census at horizon 64 (all 1,464,320 seven-pair configurations, o026fz), requested in draft 98.3; a proof would need a reason the alternating band sum is never zero."
+ },
  "Q.s9_rate_independence": {
   "about": [
    "O.delta_star",
@@ -642,6 +721,28 @@
    }
   ],
   "settled_by": "A formula or upper bound for v(e_r(g)) in terms of the lowbit census of T. Two natural guesses are already REFUTED and must not be retried: that v(e_r(g)) depends only on the level profile (false at h = 8, two sets with the same profile giving different valuations), and the greedy-knapsack W_r = min{W : N_r(W) odd} (holds on 83 and 85 per cent, and is not even an upper bound -- exceeded in 11 and 6 per cent). The recorded reason both fail is the failure mode of the whole problem: a level below W_r whose count is EVEN does not vanish, it moves up, and it can land on W_r and cancel it."
+ },
+ "Q.vanishing_patterns_of_phi7": {
+  "about": [
+   "O.refl_certificate",
+   "O.refl_configuration"
+  ],
+  "asks": "Can the monomials of the universal certificate Phi_7 be antipodally matched by an assignment of seven points that keeps them in distinct Klein classes (k_i = 1 mod 4)? I.e. is every vanishing pattern of Phi_7 a degenerate one (the merge rule)? The theorems lane states the same question in lattice form as merge rigidity (MR_{n_1}): every datum (Lambda, chi) generated by box vectors with Phi_{Lambda,chi} = 0 contains some e_l - e_i; (MR_{n_1}) => (Core_2) at every horizon. Known: MR_3, MR_5, codimension one; rank one settled by slicing (Theta5.3).",
+  "buys": "(Core_2) for seven unpaired pairs at EVERY horizon at once, replacing any torsion-order bound; the template for n_1 >= 9.",
+  "provenance": [
+   {
+    "commit": "f2a05a6c",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "anchor": "By Θ3–Θ4, **(MR_{n_1}) ⟹ (Core₂) at every horizon**",
+    "commit": "038538b7",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "settled_by": "classifying the vanishing patterns of Phi_7 -- equivalently, Theta5.2's finite lattice problem: no lattice Lambda in Z^7 generated by box vectors, free of every e_l - e_i, carries a deep-hole vector (4+m)e_i - m e_l or a linked vector (e_l' - e_i') - m(e_l - e_i) for every one of the 21 pairs. Rank 2 reduces to three vectors in a plane (expected by hand); rank >= 3 needs the sign character. Needs the support A of Phi_7, not yet computed. The Galois lane's census says no realisation at horizon 64."
  },
  "Q.which_floor_assumption_failed": {
   "about": [

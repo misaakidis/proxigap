@@ -1,64 +1,77 @@
 {
  "_comment": "The cursor. A resuming session reads corpus/PLAN.md IN FULL, then corpus/APPROACH.md (what the first build measured, and the four changes that follow), then this file, then the tail of LOG.md, then the four registries. Before writing about any subject, call `dossier` on it.",
  "backfill": {
-  "_comment": "GAP BACKFILL 4, COMPLETE. The 60 prize commits from a1d49811 (HEAD) down to 88a3b01d, all dated 2026-09-11, were walked BACKWARDS in batches 70-77 -- so every correction was read before the thing it corrects. The other 17 commits above the watermark 6437fbe5 are corpus batches 52-69 themselves and carry no mathematics. The backwards order paid five times: it superseded M.tie_free_coordinates, banked PROVED three days earlier, whose own holds_when confines its tie-freeness argument to i in [0,h) while the tie sits at i = 10 and i' = 42 = 10 + h; it dated the parity rule to M.assignment_lemma and found the merge rule, the singles parity and the proved parity dichotomy to be one fact in four coordinate systems, none citing another; it read the (K1++) refutation before the commit that flagged the contradiction and could not settle it because a hill climb returned 148, below that cell's own ground of 154; it read the correction that the general line IS owned before the audit it corrects; and it repriced the residue, since binding at the ramified place already holds unconditionally at 3 log_2 h digits, so what is open there is efficiency and not security. Two contradictions were recorded rather than resolved: the corner diagonal clause and the answer-point margin. See LOG.md batches 70-77.",
-  "batches": 8,
-  "commits_processed": 60,
-  "commits_remaining": 0,
-  "commits_total": 60,
-  "completed": true,
-  "cursor": "88a3b01d",
+  "_comment": "GAP BACKFILL 5, OPEN. 466 non-merge commits from 7f575a03 (2026-09-18) to the head (cdec00dc at the close of batch 87; the head moves while batches run). The gap is concentrated in a few growing notes, so it is walked BY NOTE, newest lane first, each note read at its last blob (which carries every in-text [X]) and each node provenanced to the commit that introduced its section. Lanes in backward order: Refl-4 (2026-10-02..04) DONE in batch 87; next the image note s79-s91 + master plan + lanes round 6 (2026-09-25..27), the phase matrix (09-25), then the image note's earlier half and the orthocentre theorem with its frames and handoffs (09-18..21), then the six lane files A/C/G/I/R/S.",
+  "batches": 1,
+  "lanes_done": [
+   "refl4: DRAFT_refl4_20261002 (s1-98), DRAFT_refl4_lucas (L0-L17), DRAFT_refl4_galois, DRAFT_refl4_theorems, REFL4_WHAT_TO_PROVE"
+  ],
+  "commits_total": 466,
+  "cursor": "72934763",
+  "started_from_head": "70a30e7d",
+  "head_at_last_batch": "cdec00dc",
+  "target": "7f575a03",
+  "completed": false,
   "prior_backfill": {
-   "_comment": "GAP BACKFILL 3, COMPLETE. The 258 commits from 6437fbe5 (2026-09-10, HEAD) down to c426586 (2026-09-05) were walked BACKWARDS, newest first, in batches 52-69 -- so every correction was read before the thing it corrects. That ordering paid repeatedly: it dated the campaign's central diagnosis (the residue field is F_2) to section 50 on 2026-09-07 rather than to its fourth restatement three days later; it found the tower factorisation of section 125 to be section 37's butterfly iterated, eighteen sections earlier; it caught two scope corrections landing one and two days AFTER the sections they correct; and it read four independent sightings of one tie as one obstruction rather than four. See LOG.md batches 52-69.",
-   "batches": 0,
-   "commits_processed": 258,
+   "_comment": "GAP BACKFILL 4, COMPLETE. The 60 prize commits from a1d49811 (HEAD) down to 88a3b01d, all dated 2026-09-11, were walked BACKWARDS in batches 70-77 -- so every correction was read before the thing it corrects. The other 17 commits above the watermark 6437fbe5 are corpus batches 52-69 themselves and carry no mathematics. The backwards order paid five times: it superseded M.tie_free_coordinates, banked PROVED three days earlier, whose own holds_when confines its tie-freeness argument to i in [0,h) while the tie sits at i = 10 and i' = 42 = 10 + h; it dated the parity rule to M.assignment_lemma and found the merge rule, the singles parity and the proved parity dichotomy to be one fact in four coordinate systems, none citing another; it read the (K1++) refutation before the commit that flagged the contradiction and could not settle it because a hill climb returned 148, below that cell's own ground of 154; it read the correction that the general line IS owned before the audit it corrects; and it repriced the residue, since binding at the ramified place already holds unconditionally at 3 log_2 h digits, so what is open there is efficiency and not security. Two contradictions were recorded rather than resolved: the corner diagonal clause and the answer-point margin. See LOG.md batches 70-77.",
+   "batches": 8,
+   "commits_processed": 60,
    "commits_remaining": 0,
-   "commits_total": 258,
+   "commits_total": 60,
    "completed": true,
-   "cursor": "6d7e4ae",
+   "cursor": "88a3b01d",
    "prior_backfill": {
-    "_comment": "GAP BACKFILL, COMPLETE. The 714 commits from bdd0790 (2026-08-20) to c426586 (2026-09-05) were walked BACKWARDS, newest first, in batches 20-51 -- so every correction was read before the thing it corrects. That ordering paid: it caught the answer point's general law generalising rather than colliding with the banked instance, a third object called the weight floor dated two days BEFORE the note that established the first two, a base-constant floor the exact value violates, and [GG25]'s own section 6 retracting the local-property obstruction its section 5 raised. See LOG.md batches 20-51.",
-    "batches": 32,
-    "commits_processed": 714,
+    "_comment": "GAP BACKFILL 3, COMPLETE. The 258 commits from 6437fbe5 (2026-09-10, HEAD) down to c426586 (2026-09-05) were walked BACKWARDS, newest first, in batches 52-69 -- so every correction was read before the thing it corrects. That ordering paid repeatedly: it dated the campaign's central diagnosis (the residue field is F_2) to section 50 on 2026-09-07 rather than to its fourth restatement three days later; it found the tower factorisation of section 125 to be section 37's butterfly iterated, eighteen sections earlier; it caught two scope corrections landing one and two days AFTER the sections they correct; and it read four independent sightings of one tie as one obstruction rather than four. See LOG.md batches 52-69.",
+    "batches": 0,
+    "commits_processed": 258,
     "commits_remaining": 0,
-    "commits_total": 714,
+    "commits_total": 258,
     "completed": true,
-    "cursor": "bdd0790",
+    "cursor": "6d7e4ae",
     "prior_backfill": {
-     "batches": 19,
-     "commits_total": 3669,
+     "_comment": "GAP BACKFILL, COMPLETE. The 714 commits from bdd0790 (2026-08-20) to c426586 (2026-09-05) were walked BACKWARDS, newest first, in batches 20-51 -- so every correction was read before the thing it corrects. That ordering paid: it caught the answer point's general law generalising rather than colliding with the banked instance, a third object called the weight floor dated two days BEFORE the note that established the first two, a base-constant floor the exact value violates, and [GG25]'s own section 6 retracting the local-property obstruction its section 5 raised. See LOG.md batches 20-51.",
+     "batches": 32,
+     "commits_processed": 714,
+     "commits_remaining": 0,
+     "commits_total": 714,
      "completed": true,
-     "started_from_head": "bdd0790",
-     "target": "d083cd1"
+     "cursor": "bdd0790",
+     "prior_backfill": {
+      "batches": 19,
+      "commits_total": 3669,
+      "completed": true,
+      "started_from_head": "bdd0790",
+      "target": "d083cd1"
+     },
+     "started_from_head": "c426586",
+     "target": "bdd0790"
     },
-    "started_from_head": "c426586",
-    "target": "bdd0790"
+    "started_from_head": "6437fbe5",
+    "target": "c426586"
    },
-   "started_from_head": "6437fbe5",
-   "target": "c426586"
-  },
-  "started_from_head": "a1d49811",
-  "target": "6437fbe5"
+   "started_from_head": "a1d49811",
+   "target": "6437fbe5"
+  }
  },
- "batch": 86,
+ "batch": 87,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
  },
  "checkpoint_after_batch": "PASSED at batch 10 of the first backfill. NEXT: after 5 gap batches, on PLAN Part VI's questions plus one -- what fraction of new nodes are at read_depth NOTE with a pinned anchor? If not near 1, the tools were not the cause.",
  "counts": {
-  "bridges": 36,
-  "claims": 379,
-  "closed": 65,
-  "concepts": 145,
+  "bridges": 39,
+  "claims": 406,
+  "closed": 69,
+  "concepts": 149,
   "domains": 11,
-  "formulas": 611,
-  "literature": 81,
-  "objects": 44,
+  "formulas": 645,
+  "literature": 82,
+  "objects": 50,
   "quarantined": 3,
-  "questions": 23,
+  "questions": 30,
   "regimes": 4,
-  "steps": 325
+  "steps": 339
  },
  "deferred": [
   {
@@ -67,7 +80,7 @@
   },
   {
    "action": "upgrade read_depth to NOTE if anything resting on them becomes load-bearing",
-   "what": "R405, R408, R410, R411, R413 have empty commit bodies \u2014 mined from subjects only"
+   "what": "R405, R408, R410, R411, R413 have empty commit bodies — mined from subjects only"
   },
   {
    "action": "R400 (2^109.47) and R412 (2^111.1) still to close against M.crystal_count when reached",
@@ -75,7 +88,7 @@
   }
  ],
  "incremental": {
-  "_comment": "ACTIVE.  GAP CLOSED by batches 83-86 (2026-09-18), walked BACKWARDS from HEAD.  The watermark moves from dafe5d9d to 7f575a03, the head batch 86 started from; commits above it are corpus batches 83-86 themselves.  TWO CORRECTIONS ARE RECORDED IN LOG.md.  (1) My batches were first numbered 78-80, colliding with the real 78-82 of 2026-09-12, because this batch field read 77 and was STALE.  Take the next batch number from the LAST '## Batch' heading in corpus/LOG.md, NOT from this field.  (2) Counting the gap as git log watermark..HEAD OVERCOUNTS badly on this branchy history: the watermark does not dominate older commits that arrived through merges and were already covered by gap backfill 3, whose head 6437fbe5 sits inside that range.  The true unprocessed set was 17 commits, not 41.",
+  "_comment": "SUSPENDED while GAP BACKFILL 5 runs (see backfill). Take the next batch number from the last '## Batch' heading in corpus/LOG.md.",
   "backfill_threshold_commits": 50,
   "cursor": "5a7e3374",
   "watermark": "a1d49811",
@@ -92,8 +105,8 @@
  "phase": "3-gate-0-repair",
  "saturation": {
   "consecutive_dry_batches": 0,
-  "new_claims_last_batch": 3,
-  "note": "batch 86: 3 claims and one PROVED->DERIV correction over 17 commits; ended on the work, not the ceiling.  The correction is the batch: a LIVE PROVED row carrying a refuted clause, found by reading the refutation before the row it corrects."
+  "new_claims_last_batch": 6,
+  "note": "batch 87: 6 claims, 16 formulas, 6 objects, 4 concepts, 3 bridges, 4 questions over ~110 commits / 6 notes; note-bounded. The refuted (Steep) target banked once, as a tombstone."
  },
  "watermark": "7f575a03",
  "workflow": {

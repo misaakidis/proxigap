@@ -373,6 +373,46 @@
   "status": "DERIV",
   "verified_how": "derived from the one-point fact"
  },
+ "K.cyclotomic.content_bound_is_core2_not_a_step": {
+  "concepts": [
+   "C.adelic_prohibition",
+   "C.lucas_lehmer_fold"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.reduced_imbalance",
+  "payoff": "Retires the content bound as an independent route: proving it IS proving (Core_2), so effort should go to the finite-ring identity or the tower, not to the bound as such.",
+  "provenance": [
+   {
+    "anchor": "The content bound is a consequence of (Core₂), not a step towards it",
+    "commit": "0434f463",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   },
+   {
+    "commit": "70a30e7d",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "anchor": "i.e. `s(k) ≤ \\log_2\\|Φ_{n_1}\\|_∞` for every non-certificate.**",
+    "commit": "038538b7",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A uniform 2-adic content bound s(k) <= L for the reflection certificate is equivalent to (Core_2) by the product formula (s <= log2 max over embeddings of |sigma(Z)|), not a step towards it; its only advantage is that each digit becomes a statement in the finite ring (Z/2^r)[c]/(V_{n/8}(c)).",
+  "states": "M.horizon_valuation_reduced",
+  "status": "PROVED",
+  "verified_how": "symbolic (2^{(n/8)s} <= |N(Z)| <= max|sigma Z|^{n/8}); the trade-off is visible in the data: the near-certificate has Z = 394216 with s = 3, the control Z = -22.7 with s = 1 (draft 97.5); the Lucas lane reaches the same caution independently (L15.3)."
+ },
  "K.cyclotomic.domain_is_one_point": {
   "concepts": [
    "C.total_ramification"
@@ -474,6 +514,35 @@
   "states": "M.corner_valuation_splits_into_three",
   "status": "MEASURED",
   "verified_how": "Measured at h = 32, 64, 128 on the fixed sections and by full enumeration at h = 16; harness experiments/ns1003ce_fixed_sections.py."
+ },
+ "K.cyclotomic.galois_group_cannot_see_the_second_digit": {
+  "concepts": [
+   "C.ramification_breaks",
+   "C.aliasing",
+   "C.deck_descent"
+  ],
+  "domains": [
+   "D.cyclotomic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Locates the content of (Core_2) in the second digit of the K_2-component of q_2 tau q_1, where the group acts only through carries -- so no Galois-module argument gives the needed inequality.",
+  "provenance": [
+   {
+    "anchor": "## Γ7. What the group does and does not decide `[D]`",
+    "commit": "b1688462",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_galois_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The Galois group of the reflection certificate decides the tie, the shadow, the eigen-type of the value and the orbit reduction of every census, but cannot bound the second digit: it acts trivially on every first digit, an orbit passes or fails as a whole, and every trace or norm to a lower rung is blind.",
+  "states": "M.certificate_norm_times_trace",
+  "status": "DERIV",
+  "verified_how": "structural argument of the Galois lane (Gamma7), resting on Gamma0.5 (trivial action on first digits), Gamma2.4 (free orbits) and Gamma1.1 (Galois trace = decimation = aliasing; every lower trace of G'' vanishes since G''(it) = -G''(t))."
  },
  "K.cyclotomic.middle_layer_is_safe_whenever_four_does_not_divide_d": {
   "concepts": [
@@ -649,6 +718,91 @@
   "states": "M.master_equation_for_every_record",
   "status": "PROVED",
   "verified_how": "Proved by Lagrange and checked for 2, 3 and 4 walls; v(Q(zeta^d)) = 3h/2 - 6 + v(1 - zeta^d) for 8 &lt;= v &lt;= h/4, the coincident value at 2h - 6 and the antipodal wall at 5h/2 - 6 by a tie; band digits 11, 12, 15, 16 at h = 64..512. Harness experiments/ns1003bk_wall.py. The archimedean picture (one cosine, Catalan's constant) gives the shape and no digits; section 96(f) records that the wall moments' Taylor series converges too slowly in the band."
+ },
+ "K.cyclotomic.refl4_target_is_the_point_not_the_annulus": {
+  "concepts": [
+   "C.newton_polygon",
+   "C.census_mass_horizon"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "evidence": [
+   {
+    "commit": "b1688462",
+    "file": "experiments/o026fz_galois_orbit.py",
+    "kind": "COMPUTATION",
+    "measures": "v_64(G''(zeta_128)) against w_0 for every seven-pair configuration, one representative per <5>-orbit (G''_{cC}(t) = G''_C(t^c))",
+    "null": "(Steep): v = w_0 on every configuration; and (Core_2): v finite",
+    "scale": "all 1,464,320 seven-pair configurations at horizon 64 (45,760 orbits), two independent code paths; n_1 = 5 exhaustive (64 s), n_1 = 7 (731 s on 8 cores)",
+    "verdict": "1024 configurations in 32 orbits violate (Steep), all sheet lifts of one fold with odd sheet parity; 0 certificates -- (Core_2) holds on the whole 64-gon"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "80 random configurations had not seen a 0.07% effect concentrated on one Galois orbit of folds: the lesson of C.census_mass_horizon again, and the reason the lanes now prove an inequality on a point rather than a zero-free region.",
+  "provenance": [
+   {
+    "anchor": "**None is a certificate: `v(G''(ζ)) < ∞` on all `1{,}464{,}320`.**",
+    "commit": "a8984c66",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   },
+   {
+    "commit": "43eee969",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "At horizon 64 every one of the 1,464,320 seven-pair reflection configurations has G''(zeta_128) != 0, so (Core_2) holds there, while 1024 of them violate the zero-free annulus (Steep). The target of the reflection case is the exact point -- no exact zero at the primitive 2n-th roots -- and not the annulus.",
+  "states": "M.steep_zero_free_annulus",
+  "status": "MEASURED",
+  "verified_how": "exhaustive orbit census (Galois lane Gamma3), two failures re-checked independently by zero accounting in Lucas note L9.1; adopted with retraction in draft section 90."
+ },
+ "K.cyclotomic.reflection_manin_mumford_route_is_the_structured_one": {
+  "concepts": [
+   "C.manin_mumford",
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "L.effective_manin_mumford_for_the_prize"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Saves a lane from re-running a literature sweep the corpus already holds: the order-bound half of draft 93.3 is closed at prize scale, the classification half (Q.vanishing_patterns_of_phi7) is the live one. At fixed n_1 = 7 an effective bound in 7 variables is a separate, unpriced question.",
+  "provenance": [
+   {
+    "anchor": "The number to\ncompute is the Aliev–Smyth bound",
+    "commit": "eb6834a7",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   },
+   {
+    "commit": "f2a05a6c",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The reflection lane's effective Manin-Mumford route (an Aliev-Smyth order bound) is the generic route the banked literature verdict prices as hopeless at the prize, where n_1 grows with n. What survives is the structure-specific route that verdict left open: the matching theorem writes down every 2-power torsion coset, so the task is classifying vanishing patterns, not bounding torsion order.",
+  "states": "M.core2_torsion_coset_form",
+  "status": "DERIV",
+  "verified_how": "reconciliation of two sourced statements, not a new computation: draft 93.3 proposes the Aliev-Smyth bound for (deg Phi_7, 7) as a route; Lucas note L10.4 says the route to the prize size is the classification of vanishing patterns, the general bounds being 'as I recall them, far above 2^31'; L.effective_manin_mumford_for_the_prize (2026-09-16) VERIFIED the generic bound (Martinez Thm 1.3) exceeds the configuration count doubly exponentially at the prize, and explicitly leaves a structure-exploiting route untouched."
  },
  "K.cyclotomic.rigidity_is_flip_independent": {
   "concepts": [
@@ -1277,6 +1431,42 @@
   "states": "M.mod4_law",
   "status": "PROVED",
   "verified_how": "Exhaustive at h = 8 (all 64 sections) and h = 16 (all 2^14 sections, 212 992 interior records, none vanishing, the mod-4 row exact on every one), sampled at h = 32 and 64. Harness experiments/ns1003cn_ladder.py. The accounting: j even by Lucas; j = 1 mod 4 by this law, corner column included; j = 3 mod 4 off-corner by section 120(c)(ii); j = 3 by O026 section 79(c). Open: 9 175 038 of 1 099 507 433 475 interior pairs at h = 2^20."
+ },
+ "K.cyclotomic.two_is_the_only_prime_with_structure": {
+  "concepts": [
+   "C.lucas_lehmer_fold",
+   "C.frobenius",
+   "C.deck_descent"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Closes the odd-prime local-global route for (Core_2): an odd prime trades the 2-adic problem for a true-by-counting statement with no structure.",
+  "provenance": [
+   {
+    "anchor": "The prime `2` is the only prime at which the certificate has structure",
+    "commit": "3615a7ef",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "anchor": "the fold is the Frobenius only in characteristic `2`",
+    "commit": "0434f463",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "For the reflection certificate, nonvanishing modulo an odd prime is true by counting once p^{n/8} exceeds the number of configurations (p = +-3 mod 8 is inert in the horizon field) but has no mechanism, and never holds at the prize where n_1 grows with n. Two is the only prime with structure because the fold is the Frobenius only in characteristic 2.",
+  "states": "M.certificate_in_horizon_field",
+  "status": "DERIV",
+  "verified_how": "argued in two lanes independently: Lucas note L12.4 (local-global) and draft 97.6 (inertness of 3, 5 in Q(cos 4pi/n)); the Galois lane's verdict is the same. No computation; a reading."
  },
  "K.cyclotomic.two_powers_only": {
   "concepts": [

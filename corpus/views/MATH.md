@@ -683,6 +683,17 @@ e_3(X) = A(z^2) + (1+z) B(z^2)   with   A = e_3(P) + (1+w) e_2(Q) e_1(P),   B = 
 - verified: verified exactly at kappa = 2,3,4 over 1200 configurations, zero failures
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.boolean_resonance_balance`
+
+```
+over F_2: Gbar = Y^2 (a perfect square);  ord Gbar = 4 * alpha_min(J),  alpha_min = min{alpha : N_J(alpha) odd},  N_J(alpha) = #{j in J : j constant (all ones or all zeros) on the bits of alpha},  J = {(m-1)/2 : m in M, m < 64}
+```
+- IDENTITY, PROVED
+- holds when: reflection certificate modulo 2 in F_2[t]/(t^256 + 1) = F_2[x]/(x^256), horizon 64, t = 1 + x; all exponents of G'' are 2 mod 4 and G''(1/t) = -G''(t), so the shadow is mirror-symmetric with exponents 2m, m odd; Lucas: t^k = sum over bitwise sub-masks of k. Pairing t^m with t^{128-m} complements bits 1..6
+- regimes: G.smooth
+- verified: symbolic by Lucas' theorem (Galois lane Gamma12.1-12.2); exact on the base lift and all seven single flips of the failing fold and on a generic configuration (lucas1-3.py). In the Lucas-Lehmer form J is the support of P_k mod 2 and w_0 = 4 + 8 ord Pbar_k (draft 97.3).
+- `533f7f89` notes/lanes/drafts/DRAFT_refl4_galois_20261004.md
+
 ### `M.born_bound_deep`
 
 ```
@@ -1028,6 +1039,21 @@ ring 37,376  +  phantom-pair 28,672  =  all 66,048 open vectors;  zero beyond pa
   - [M.source_lattice_theorem] via C.phantom_pair → [M.even_boundary_law] via C.phantom_pair
 - `c426586` SAFETY.md
 
+### `M.certificate_in_horizon_field`
+
+```
+G''(zeta_{2n}) = 2cos(2pi/n) * Z,  Z in L = Q(cos 4pi/n);  v(G''(zeta_{2n})) = 4 mod 8;  N_{K/Q}(G''(zeta)) = +-16 * N_{L/Q}(Z)^8;  odd accident primes = primes of L dividing Z, dominated by p = +-1 mod n/2
+```
+- IDENTITY, PROVED
+- holds when: level 4, any configuration with G'' != 0; tau G'' = -G'' and iota G'' = +G'' in Z[t]/(t^n + 1); [K:L] = 8 = |D_4| with 2 totally ramified. Generalises to level M: v in v(c_chi) + 2M Z, norm a 2M-th power, split primes p = +-1 mod 2n/M (Lucas note L13)
+- regimes: G.smooth
+- verified: symbolic (eigenline of tau in K^+ over L); all eleven known horizon valuations are 4 mod 8 and all eleven observed accident primes are +-1 mod n/2 (Lucas note L12.2-L12.3); norms checked on four configurations.
+- derivations: 1 path(s), **1 independent**
+  - [M.refl4_closed_form] via C.deck_descent,C.galois_fixed_field → [M.certificate_norm_times_trace] via C.deck_descent
+- `3615a7ef` notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md
+- `3615a7ef` notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md
+- `92b38375` notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md
+
 ### `M.certificate_is_a_unit`
 
 ```
@@ -1038,6 +1064,33 @@ cert = +-e_{j+1}(T) = C(m, j+1) mod q,   so   v_q(cert) = 0 whenever C(m, j+1) i
 - regimes: G.smooth, G.rate_half
 - verified: [P] by the digital theorem plus Lucas, and measured at depth 0 on every alive pencil tested
 - `e4fe7e9` notes/PRIZE_PROOF_ROUND461_20260823.md
+
+### `M.certificate_matching_theorem`
+
+```
+Phi(P) = 0  <=>  for every collision class [alpha]:  sum_{alpha' ~ alpha} Phi_{alpha'} = sum_{alpha'' perp alpha} Phi_{alpha''};  then Phi = 0 identically on the torsion coset T_k = {sigma : sigma^{alpha-alpha'} = 1 (alpha ~ alpha'), = -1 (alpha perp alpha')}
+```
+- EQUATION, PROVED
+- holds when: Phi = sum_alpha Phi_alpha sigma^alpha a Laurent polynomial over Z[i]; P = (zeta^{k_1},...,zeta^{k_N}) with zeta primitive of 2-power order 2^{M+1}; alpha ~ alpha' iff (alpha - alpha').k = 0 and alpha perp alpha' iff = 2^M mod 2^{M+1}. 2-POWER order only: at odd or mixed order p-cycles also vanish
+- regimes: G.smooth
+- verified: symbolic, from the basis {1, zeta, ..., zeta^{2^M - 1}} of Q(zeta) (minimal polynomial X^{2^M} + 1); Lucas note L10.1-L10.2; restated as the antipodal-balance theorem in draft 95.1 (6b04bf80).
+- `f2a05a6c` notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md
+- `6b04bf80` notes/lanes/drafts/DRAFT_refl4_20261002.md
+
+### `M.certificate_norm_times_trace`
+
+```
+G = i s [ Tr_{K1/K2}(q_2 tau q_1) + 2(n_1 - 1) N_{K1/K2}(q_1) ],  G'' = -N(Q_1) * Psi,  Psi = -(1/2) Tr_{K1/K2}(C*);  certificate <=> Tr_{Q(zeta_n)/Q(zeta_{n/2})}(Q_2/Q_1) = -2(n_1 - 1)  <=>  C* in zeta_n Q(zeta_{n/2})
+```
+- IDENTITY, PROVED
+- holds when: level 4, K_1 = Q(zeta_n), K_2 = Q(zeta_{n/2}) (one and two folds down), tau acting on K_1 by s -> -s; Q_j = t q_j(s). For n_1 = 3, q_2 = -2 q_1 identically and the condition is empty
+- regimes: G.smooth
+- verified: symbolic; identity checked in harness experiments/o026fz_galois_orbit.py (Galois lane Gamma1); the same object is the main draft's relative trace (89.2) and the Lucas lane's G/(F Q_1) in rapidities -- three lanes, one statement (draft 91.4).
+- derivations: 1 path(s), **1 independent**
+  - [M.refl4_closed_form] via C.deck_descent,C.galois_fixed_field
+- `b1688462` notes/lanes/drafts/DRAFT_refl4_galois_20261004.md
+- `0887972a` notes/lanes/drafts/DRAFT_refl4_20261002.md
+- `a8984c66` notes/lanes/drafts/DRAFT_refl4_20261002.md
 
 ### `M.certificate_operator`
 
@@ -1384,6 +1437,32 @@ in G = <-1> x <3>, chi_{-2} is the ANTIPODE COORDINATE -- the unique character k
   - [M.sampler_fixed_field] via C.the_comma → [M.tiv_is_chi_minus2] via C.character_panel → [M.panel_theorem] via C.character_panel,C.the_comma
   - [M.anf_is_the_transform] via C.lucas,C.anf_transform → [M.depth_theorem] via C.lucas,C.ultrametric → [M.address_ultrametric] via C.frobenius,C.ramification_breaks → [M.tiv_ramification] via C.the_comma,C.ramification_breaks → [M.tiv_is_chi_minus2] via C.character_panel → [M.panel_theorem] via C.character_panel,C.the_comma
 - `c426586` SAFETY.md
+
+### `M.core2_lucas_lehmer`
+
+```
+(Core_2) at level 4  <=>  Z = P_k(c_n) != 0  <=>  V_{n/8}(c) does not divide P_k(c) in Z[c],  V_{n/8} = T^{o(log2 n - 3)},  T(c) = c^2 - 2;  equivalently E_k, O_k (P_k = E_k(c^2) + c O_k(c^2)) do not both vanish at 2 + c_{n/2}
+```
+- EQUATION, PROVED
+- holds when: reflection case at level 4, axis class kappa^2 = -x, theta = 0, n_1 >= 5 odd; V_{n/8} is the minimal polynomial of c_n = 2cos(4pi/n), Eisenstein at 2 in x_L = c - 2. The induction step is the quadratic extension L_n = L_{n/2}(c_n), c_n^2 = 2 + c_{n/2}, whose nontrivial automorphism is the eighth turn
+- regimes: G.smooth
+- verified: the equivalence is symbolic (minimal polynomial of 2cos(4pi/n)); the statement itself, (Core_2), is OPEN -- this node is the equivalence only. Stated in draft 97.2 and in Lucas note L15.1-L15.2.
+- derivations: 1 path(s), **1 independent**
+  - [M.refl4_lucas_lehmer_form] via C.lucas_lehmer_fold
+- `0434f463` notes/lanes/drafts/DRAFT_refl4_20261002.md
+- `70a30e7d` notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md
+
+### `M.core2_torsion_coset_form`
+
+```
+(Core_2) at every horizon  <=>  the only torsion cosets of subtori contained in X_{n_1} = {Phi_{n_1} = 0} subset G_m^{n_1} that meet the admissible 2-power torsion (k_i = 1 mod 4, distinct Klein classes) are the degenerate ones (r disjoint antipodal pairs, Phi_{<=3} = 0)
+```
+- EQUATION, PROVED
+- holds when: 2-power torsion only: X_{n_1} carries many odd-order torsion points (the unfolded certificate of [1,5,9,13,17] is divisible by Phi_d for d in {3,5,6,7,9,10,...}) which are not counterexamples. By Lang-Laurent the exceptions are finitely many sporadic cosets for fixed n_1; a positive-dimensional sporadic coset would be a structured family present at every large horizon
+- regimes: G.smooth
+- verified: the equivalence is symbolic (Lucas note L9.3, draft 93.1); with the matching theorem the coset of any 2-power torsion zero is written down explicitly (L10.2). The classical proof of Lang's theorem for tori is the descent P -> P^2, i.e. the fold.
+- `eb6834a7` notes/lanes/drafts/DRAFT_refl4_20261002.md
+- `43eee969` notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md
 
 ### `M.core_is_small`
 
@@ -2569,6 +2648,18 @@ a*conj(b) = y^k,   k = sum(A) - sum(B) - 2,   a = e_1(A), b = e_1(B)
   - [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity
 - `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 
+### `M.five_pair_factorisation`
+
+```
+n_1 = 5:  det[c sigma, c/sigma, 1, c, c^2]_{i=1..5} = prod_{i<l}(sigma_i - sigma_l) * S(sigma) * (monomial),  v(S(sigma)) = 20;  w_0 = sum_{i<l} 2^{v_2(k_i - k_l)} + 20;  no five-pair set is a certificate in Z[zeta]
+```
+- IDENTITY, PROVED
+- holds when: reflection case at level 4, axis class kappa^2 = -x, five unpaired pairs, sigma_i = zeta_{2n}^{k_i}, k_i = 1 mod 4, c = sigma^2 + sigma^-2, every n >= 32; S symmetric with 452 terms, S(x,...,x) = (x^4 - 1)^3 (x^8 - 62x^4 + 1). The pair factors vanish exactly at rung 2^{v_2(k_i - k_l)} -- a pair never collides at the horizon
+- regimes: G.smooth
+- verified: finite symbolic Taylor check at the coincident configuration (proof5.py); census law w_0 = sum + 20 on 1792/1792 configurations of the 32-gon and 150 sampled at 64 (j5.py); draft section 4 and REFL4_WHAT_TO_PROVE section 4.
+- `72934763` notes/lanes/drafts/DRAFT_refl4_20261002.md
+- `2304c962` notes/lanes/drafts/REFL4_WHAT_TO_PROVE_20261004.md
+
 ### `M.five_set_identity`
 
 ```
@@ -3403,6 +3494,37 @@ Ebar_j(C) = 0 <=> N_r is even for every r
 - regimes: G.smooth
 - verified: a cell-set failing this kills all its sign-patterns at once
 - `bfc20210` LANDING_DIGITAL.md
+
+### `M.horizon_valuation_eisenstein_tree`
+
+```
+c_n^N = -2 - 4 c_n^{N/2} - 8(u_2 c_n^{N/4} + u_3 c_n^{3N/4}) - ...  (N = n/8, V_N Eisenstein at 2);  v_L(Z) = min_{j<N} ( j + N v_2(p_j) ),  p = P_k mod V_N;  = min over the N leaves w of the dyadic tree of ( w + N v_2(P_w(0)) );  p_j = P_{k,j} - 2 P_{k,j+N} mod 4
+```
+- IDENTITY, PROVED
+- holds when: horizon field L = Q(cos 4pi/n), O_L = Z_2[c_n], v_L(c_n) = 1, v_L(2) = N. The tree: P(c_m) = P_0(c_{m/2}) + c_m P_1(c_{m/2}) unrolled to c_8 = 0; leaf address = sheet bits of the exponents (even sheet = the fold, odd sheet = alternating with the quarter-turn flip); the leaf integers are the integer coordinates of Z in the nested-radical basis c_n^{b1} c_{n/2}^{b2} ... (L17), twisted counts of the monomials of Phi weighted by a periodic {0,+-1,+-2} function of the sheet bits
+- regimes: G.smooth
+- verified: symbolic (Eisenstein criterion with Kummer valuations on the coefficients of V_N); eisenstein.py exact on seven configurations (v_L = 26, 20, 24, 11, 14, 13 at positions 2, 4, 0, 3, 6, 13); the tree recursion is the Lucas lane's L16 (9b6d26bc), whose leaf address equals the power-basis position (draft 98.2); leaf integers symbolic in L17 (cdec00dc).
+- derivations: 1 path(s), **1 independent**
+  - [M.refl4_lucas_lehmer_form] via C.lucas_lehmer_fold,C.newton_polygon,C.kummer
+- `787cd0f8` notes/lanes/drafts/DRAFT_refl4_20261002.md
+- `787cd0f8` notes/lanes/drafts/DRAFT_refl4_20261002.md
+- `9b6d26bc` notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md
+- `cdec00dc` notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md
+
+### `M.horizon_valuation_reduced`
+
+```
+v(G''(zeta_{2n})) = min_{0 <= j < n} ( j + n * v_2(c_j^red) ),  c_j^red = sum_{r<n} D_r binom(r, j);  = n*s(k) + omega, omega in [0,n);  (Core_2) <=> s(k) < infinity;  s(k) >= 1 <=> w_0 >= n
+```
+- IDENTITY, PROVED
+- holds when: the certificate reduced modulo t^n + 1 (D_r = C_r - C_{r+n}, one representative per antipodal pair, r in [0,n)); zeta = 1 + pi, v(2) = n. TIE-FREE because two indices j != j' below n give distinct j + n v mod n -- the reduction is what confines every index to one octave. Level-independent (uses only the 2-power order of the torsion point). In the horizon field: v_L(Z) = (n/8) s + omega_L, omega_L < n/8
+- regimes: G.smooth
+- verified: symbolic (ultrametric minimum attained once); checked 212 = 20 + 3*64, 196 = 4 + 3*64, 108 = 44 + 64 on three configurations (Lucas note L11.2) and v_L(Z) = 8s + omega_L on six configurations at horizon 64 (draft 97.1, periods.py). Adopted as draft section 96 (296634a3).
+- derivations: 1 path(s), **1 independent**
+  - [M.certificate_matching_theorem] via C.vanishing_sums,C.ultrametric
+- `cffeed03` notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md
+- `cffeed03` notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md
+- `296634a3` notes/lanes/drafts/DRAFT_refl4_20261002.md
 
 ### `M.i0_is_finite_and_section_free`
 
@@ -4408,6 +4530,32 @@ digit_i(zeta^e) = C(e,i) mod 2 = [ i subset e ]   for i &lt; h;   and hence  e_j
 - regimes: G.smooth, G.general
 - verified: D2 verifies the digit identity at h = 8, 16, 32 and exhibits the first divergence, which never occurs below i = h; D4 checks the subset-count valuation exactly on 268 layers; D5 checks the T1 evaluation on 252 off-corner layers. Harness experiments/ns1003do_digits.py (0.8 s), banked in the same commit.
 - `161b630b` THE_OCTAVE_CHAIN.md
+
+### `M.lucas_lehmer_fold_law`
+
+```
+Z_{fold(k)} = P_k(T(c_n));  mod 2: Z_{fold(k)} = Z_k^2 (T = Frobenius);  mod 4: P_k(T(c)) = P_k(c^2) - 2 P_k'(c^2);  in general P_k(c_{n/2^j}) = sum_r delta_j(c_n)^r P_k^{(r)}(c_n^{2^j}) / r!,  delta_j = T^{oj}(c) - c^{2^j}
+```
+- RECURRENCE, PROVED
+- holds when: reflection certificate at level 4; uses G''_{k mod n} = G''_k mod (t^n - 1). The series is 2-adically convergent (v_2(delta^r/r!) >= s_2(r) >= 1) with Kummer valuations on the coefficients of delta_j
+- regimes: G.smooth
+- verified: symbolic, two lines each ((c^2-2)^i = c^{2i} - 2i c^{2i-2} mod 4); draft 97.3 and Lucas note L15.2. It re-derives the earlier fold law of draft 66.1 ((1+x)^{2m} - 1 = x^{2m} + 2x^m mod 4) and the Wronskian of draft 85-86 in one formula.
+- derivations: 1 path(s), **1 independent**
+  - [M.refl4_lucas_lehmer_form] via C.lucas_lehmer_fold,C.frobenius,C.kummer
+- `0434f463` notes/lanes/drafts/DRAFT_refl4_20261002.md
+- `56ecb28b` notes/lanes/drafts/DRAFT_refl4_20261002.md
+- `70a30e7d` notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md
+
+### `M.lucas_lehmer_tower_identity`
+
+```
+(c_n - 2) * prod_{m = 16, 32, ..., n} (c_m + 2) = -2;   in L: n/8 = 1 + sum_{m=16..n} n/m = 1 + (1 + 2 + 4 + ... + n/16)
+```
+- IDENTITY, PROVED
+- holds when: c_m = 2cos(4pi/m), n = 2^M >= 16; from V_{2j} - 2 = (V_j - 2)(V_j + 2) iterated; v_L(2) = n/8, v_L(c_n - 2) = 1, v_L(c_m + 2) = n/m
+- regimes: G.smooth
+- verified: symbolic, a telescoping product; Lucas note L15.3. It is draft 66.4's binary geometric series 1 + 2 + ... + n/2 = n - 1 read in the horizon field (divide by 8).
+- `70a30e7d` notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md
 
 ### `M.mass_bound`
 
@@ -5761,6 +5909,40 @@ e_k(X) = A_k(z^2) + (1+z) B_k(z^2) for k = 1,2,3 with   A_1 = e1bar(U), B_1 = e1
   - [M.boolean_fold_identity] via C.fold,C.carry_law
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.refl4_closed_form`
+
+```
+E is a certificate  <=>  D(E) := (C_F - (n_1 - 1)) (eta_1 S_e - S_o) - (eta_3 S_e - eta_2 S_o) = 0;  i.e. C_F = C*(H) = n_1 - 1 + Q_2/Q_1,  C_F = sum over full orbits of 2cos 2theta_j
+```
+- EQUATION, PROVED
+- holds when: real form of (Refl) at level 4, kappa^2 = -x, char != 2; E = F (n_2 full Klein orbits) + H (n_1 unpaired reflection pairs), 2n_2 + n_1 = N/2 - 1, n_1 odd; eta_k = e_k(y), y_i = z_i + 1/z_i over the unpaired pairs; S_e, S_o the even/odd weighted sums of eta_k by powers of 2. The full part enters through ONE number, linearly
+- regimes: G.smooth
+- verified: symbolic derivation (F = (X - X_0) W_E(X)); exact agreement with the certificate equation on all 11440 sets of the 32-gon in Z[zeta_64], and over F_193 the zero set is exactly the 1240 certificates of the exhaustive run (club.py, modq.py) -- draft section 3.
+- `72934763` notes/lanes/drafts/DRAFT_refl4_20261002.md
+
+### `M.refl4_lucas_lehmer_form`
+
+```
+G''(t) = i (t^2 - t^-2) * P_k(t^4 + t^-4),  P_k(c) = sum_j g_{4j+2} (1 + sum_{i=1..j} V_i(c)) in Z[c];  G''(zeta_{2n}) = -2 sin(2pi/n) * Z,  Z = P_k(c_n),  c_n = 2cos(4pi/n)
+```
+- IDENTITY, PROVED
+- holds when: every reflection configuration at level 4, every horizon n = 2^M >= 32: uses only that every exponent of the integer certificate f = -iG'' is 2 mod 4 and f is antisymmetric under t -> 1/t; V_i are the Lucas/Dickson polynomials (2cos 4i phi). The coordinates of Z in the Chebyshev basis are exactly the reduced imbalance vector D_{2+4j}, j < n/8
+- regimes: G.smooth
+- verified: symbolic (telescoping t^{4j+2} - t^{-4j-2} = (t^2 - t^-2) * Dirichlet kernel); periods.py checked the floating-point identity G''(zeta) = -2 sin(2pi/n) Z to 1e-10 on six configurations at horizon 64 (draft 97.1). Adopted independently by the Lucas lane as L15.1 (70a30e7d).
+- `0434f463` notes/lanes/drafts/DRAFT_refl4_20261002.md
+- `70a30e7d` notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md
+
+### `M.refl4_trace_criterion`
+
+```
+Tr_{L/Q}(Z) = N z_0 = (N/2) sum_{r<n} D_r = (N/2) sum_{e>0} g_e (-1)^{floor(e/n)};   Tr(Z) != 0  =>  (Core_2)
+```
+- IDENTITY, PROVED
+- holds when: level 4; the all-even leaf of the dyadic tree is the trace (Tr_{L_m/L_{m/2}} P(c_m) = 2 P_0(c_{m/2})); the right side is the alternating band sum of the certificate's sine coefficients over bands of length n (a square wave sampled on the spectrum). SUFFICIENT, not necessary: codimension one in the N-dimensional imbalance space
+- regimes: G.smooth
+- verified: the identity is symbolic (draft 98.3); its nonvanishing is [M] only -- 328 sampled configurations; a one-integer test over the Galois lane's exhaustive census was requested and is not reported.
+- `787cd0f8` notes/lanes/drafts/DRAFT_refl4_20261002.md
+
 ### `M.reflection_system`
 
 ```
@@ -5784,6 +5966,20 @@ c = {x, k/x, x', k/x'}  =>  e_3(c) = k e_1(c), e_4(c) = k^2, B_c = -e_1(c)(Y + k
 - regimes: G.smooth
 - verified: symbolic (product of X^2 - s X + k factors); exhaustive collinearity classification modulo 61-bit primes at conductors 16, 32, 64 (C program)
 - `5624d2fa` notes/PRIZE_PROOF_O026_20260902.md
+
+### `M.relation_lattice_dichotomy`
+
+```
+an admissible certificate k at horizon n either (a) lies on a positive-dimensional torsion coset T_{Lambda^sm, chi} in X = {Phi_{n_1} = 0} cut out by small relations (a structured family, horizon-independent), or (b) n | [Z^{n_1} : Lambda_k^sm] <= (2d)^{n_1} n_1^{n_1/2};  relation-free k (Lambda_k meets A - A only in 0) => Phi(P_k) != 0 with content s(k) = 0
+```
+- INEQUALITY, PROVED
+- holds when: Lambda_k = {gamma : gamma.k = 0 mod n} with its sign character chi_k; Lambda^sm generated by the relations in the box [-2d, 2d]^{n_1}, d <= 4 per variable; A the support of Phi. Crude value at n_1 = 7, d = 4: 8^7 * 7^3.5 ~ 2^30.8 -- at the prize scale; the true index of a lattice of small relations is expected far smaller (merge lattice: index 2^{(n_1-3)/2}, conductor 8). A given relation holds for at most 8d/n of the configurations
+- regimes: G.smooth
+- verified: symbolic (index multiplicative in a chain; gcd of maximal minors bounded by Hadamard); theorems lane Theta3.1, Theta4.2. Census consequence (Theta4.3): the exhaustive census at 64 and samples at 128 exclude sporadic families of conductor <= 128 only.
+- derivations: 1 path(s), **1 independent**
+  - [M.certificate_matching_theorem] via C.manin_mumford,C.vanishing_sums
+- `038538b7` notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md
+- `038538b7` notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md
 
 ### `M.renormalization`
 
@@ -6608,6 +6804,19 @@ the stationary states are the Kummer kernels:  sigma_3 v = E_2 v  -- the eigenva
 - regimes: G.smooth
 - verified: [P] -- a physics reading of proved identities, not an independent proof
 - `c426586` SAFETY.md
+
+### `M.steep_zero_free_annulus` — **REFUTED**
+
+```
+(Steep)  all w_0 zeros of G'' in the 2-adic unit disc lie strictly inside the horizon circle nu = 1/n   <=>   v(G''(zeta_{2n})) = w_0      [REFUTED at horizon 64]
+```
+- INEQUALITY, CONJ
+- holds when: proposed as the target of the reflection case at level 4 (draft sections 17, 27, 60, 66.2, 72.3, 80.1, 84.3, 88.3; REFL4_WHAT_TO_PROVE section 2; Lucas note L7-L8). Recorded as a tombstone. It is TRUE for n_1 = 5 (M.five_pair_factorisation), on all of horizon 32, and in the shallow regime w_0 < n (Lucas L7.3); it fails in the deep regime w_0 >= 3n
+- regimes: G.smooth
+- verified: refuted by exhaustive census (Galois lane Gamma3, harness experiments/o026fz_galois_orbit.py); two failures re-checked independently in Lucas note L9.1 by zero accounting.
+- `a8984c66` notes/lanes/drafts/DRAFT_refl4_20261002.md
+- `43eee969` notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md
+- `2304c962` notes/lanes/drafts/REFL4_WHAT_TO_PROVE_20261004.md
 
 ### `M.step_theorem`
 
@@ -7555,6 +7764,19 @@ Voloch's d^{4/3} IS Corvaja-Zannier's n^{2/3}
 - regimes: G.general
 - verified: and its lossiness is measured
 - `f544eb60` notes/THE_LARGE_VALUES_REFORMULATION.md
+
+### `M.wall_expansion_inequality`
+
+```
+Phi_{n_1}(C) = sum_{j=1..r} eps_j A_j + O(eps^2);   v(Phi_{n_1}(C)) >= min_j ( M_{P_j} + v(A_j) ), with equality when the minimum is attained once and the second order is deeper
+```
+- INEQUALITY, PROVED
+- holds when: n_1 = 2r + 3; a maximal degeneration = r disjoint pairs P_j plus three free points; eps_j the relative distance to the wall {sigma_l = -sigma_i}, v(eps_j) = M_{P_j} = 2^{v_2(k_i - k_l)}; A_j explicit products of deep-hole factors c_i (v = 4), two-point factors and the universal cofactor S_5 at an antipodal five-point configuration. Exact (no O(eps^2)) for r = 1. Uniform along the tower
+- regimes: G.smooth
+- verified: symbolic, by induction on the number of pairs through the merge rule Phi(...,sigma,-sigma,...) = -c^2 Phi_{n_1 - 2} and the n_1 = 5 factorisation (Lucas note L14.1-L14.2). Equality off ties as a general theorem is NOT proved (needs v(S_5) at antipodal configurations and the second order).
+- derivations: 1 path(s), **1 independent**
+  - [M.five_pair_factorisation] via C.rigidity,C.ultrametric
+- `f11ba3b4` notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md
 
 ### `M.wall_pair_escape_stratum`
 
