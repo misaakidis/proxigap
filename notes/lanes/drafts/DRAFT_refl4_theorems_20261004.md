@@ -391,3 +391,24 @@ the `τ`-kill rule) are uniform in `n_1`, which is the sign that the whole list 
 removed — the degenerations that the merge rule, the slicing induction and the `2`-adic ladders all see from the inside are seen here from the boundary, where
 they are linear algebra on a few monomials. The lemma says a sporadic family must survive every such degeneration, and the Pell structure says it cannot survive
 the generic one. **The prize is not proved.**
+
+**Θ11.5 The `e_i − e_l` edges carry the merge factor; pure couple families are not vanishing data** `[P]` (by hand, 2026-10-04, later; prompted by the 2-adic
+lane's one-point Pell structure, its §100.6). Initial forms multiply and `τ` acts monomial by monomial, so for a direction `ℓ` the face polynomial of `Π = F·τQ_1`
+is `Π_{F_ℓ} = (F)_{F_ℓ^{(2)}}·(τQ_1)_{F_ℓ^{(1)}}` and `Φ_{F_ℓ} = Π_{F_ℓ} − τΠ_{F_ℓ}`. Let `ℓ` tie exactly one pair `(i, l)` (`ℓ_i = ℓ_l`, same sign `ε`) and be otherwise generic.
+- *Tie at the top* (`|ℓ_i| = |ℓ_l|` largest): `𝒩(Q_2)`'s face is a vertex (both `i, l` doubled), `𝒩(Q_1)`'s face is the edge `\{2e_i + e_l, e_i + 2e_l\}` with equal
+  coefficients `(−1)^{n_1−1}` (from `e_1·a`, swapping `σ_i^{ε}` and `σ_l^{ε}`), so the face of `𝒩(Π)` is an edge of lattice length `1` with
+  **edge polynomial `∝ 1 + u`, `u := (σ_i/σ_l)^{ε}`.**
+- *Tie at the bottom* (smallest): both `𝒩(Q_2)` and `𝒩(Q_1)` have the edge `\{e_i, e_l\}` (zero at `i` or at `l`) with equal coefficients, so the face of `𝒩(Π)` is the
+  segment from `2e_i` to `2e_l` (length `2`, midpoint from two decompositions) with **edge polynomial `∝ (1 + u)^2`.**
+- *Tie at positions `(2),(3)`*: the vertex has `(3,3)` there and `ε_{(2)} = ε_{(3)}`, so it is killed; *tie at middle positions* (`2, 2`): a vertex, no edge.
+All monomials of such a face have the same `|α|`, so `Φ_F = (1 − i^{|w|})Π_F` survives or dies as a whole. Hence **along every `e_i − e_l` edge of `𝒩(Π)` the edge
+polynomial is a power of the merge factor `1 + σ_i/σ_l`: it vanishes at `u = −1` (the merge `σ_l = −σ_i`) and nowhere else on the unit circle — no `u^2 ± 1`, no
+`u^4 ± 1`.** Therefore a couple `m(e_l − e_i) ∈ Λ`, `m ≥ 2`, never kills `Φ` through an `e_i − e_l` edge. More: let `Λ` be any lattice spanned by couple vectors
+`m_s(e_{l_s} − e_{i_s})` on disjoint pairs (any depths, any signs), with the other points free. Choose `ℓ ∈ Λ^⊥` constant on each pair, with distinct weights
+across blocks, one pair at the top and a block of opposite sign at position `(3)` (possible since `n_1 ≥ 5` gives at least two blocks); then the face of `𝒩(Π)` is the
+Minkowski sum of the top edge, the bottom edge (if a pair is at the bottom) and vertices, its polynomial is `(1 + u_{top})(1 + u_{bot})^2` times a monomial, it survives in
+`Φ` by the choice of signs, and on every component of `𝕋_{Λ,χ}` the `u`'s are fixed roots of unity, equal to `−1` only on the **merge components** `σ_l = −σ_i`. So:
+> **every component of a pure couple family other than its merge components has `Φ ≢ 0`: couples alone, of any depth and sign, are never a sporadic family.**
+What survives for `(MR_7)` are the lattices that force ties *across* blocks — linked vectors and the lone-point relation of the near-certificate, whose `Λ^⊥` is
+`\{(a,a,a,a,a,b,b)\}`: there the face is the top-homogeneous part of `Q_2`, `Q_1` in the tied block, i.e. **the certificate of the tied sub-configuration**, and the face
+lemma recurses to it. The one-point structure `Q_1 = e_1'S + cS'`, `F = (e_3' + (n_1−3)e_1')S + c(⋯)` of the 2-adic lane is the tool for that recursion. The prize is not proved.
