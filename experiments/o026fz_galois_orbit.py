@@ -50,7 +50,9 @@ Exact arithmetic over Z[i] except where stated; the folded census works modulo 2
      no monomial has (alpha_1, alpha_2) = (4, -4); the vertices exposed by descending directions are the twelve types (4,3,2,2,2,1,0), ..., and negatives;
      faces: (6,6,-5,3,2,1,1) exposes 2(1+u12)(1+u67)^2, (6,6,-5,3,2,-2,-2) exposes 2(1+u12)(1 - s5^2(s6+s7)^2) (a cube-root factor, never 2-power
      torsion), the killed tie (6,4,4,2,1,-1,-3) exposes -2(1+u23)(1 - s5^2 s6^2); Phi_7 is nonzero on all 32 sign cosets of the near-certificate torus,
-     so the couples-plus-lone-point family is not a certificate family at any conductor.
+     so the couples-plus-lone-point family is not a certificate family at any conductor; block-balanced faces (Gamma14.6): (2,2,2,1,1,1,3) is
+     bottom merges times e_1(top), (3,3,3,1,1,1,2) is all six merge binomials; the opposite-sign faces' irreducible factors have no admissible
+     root-of-unity family of order <= 16 in their zero sets (scratch faces7e_adm.py).
  (n) [T] the ledger of prime collisions (draft Gamma15): N_K(G''(zeta)) = +-16 N_L(Z)^8 computed exactly in Z[t]/(t^32+1) for all 176 orbits at 32:
      v2 = w0 on every orbit, the odd part is an eighth power, accident-free 47/112 and 3/64, accident primes +-1 mod 16 or of residue degree 2, 4, the
      full factor lists asserted; horizon 64 from the scratch ledger (1.6 million configurations): per-prime collision counts within a few percent of
@@ -661,6 +663,17 @@ def main():
         mins_.append(face_val(P7, s_))
     assert min(mins_) > 1e-3, min(mins_)
     print(f"(m') faces: (6,6,-5,3,2,1,1) -> 2(1+u12)(1+u67)^2; (6,6,-5,3,2,-2,-2) -> 2(1+u12)(1 - s5^2(s6+s7)^2); killed tie -> -2(1+u23)(1 - s5^2 s6^2); Phi_7 nonzero on all 32 cosets of the near-certificate torus   [{time.time()-t0:.0f}s]")
+    # block-balanced faces (draft Gamma14.6): (2,2,2,1,1,1,3) exposes -2 (s4+s5)(s4+s6)(s5+s6) e_1(s1,s2,s3) (21 monomials), (3,3,3,1,1,1,2) all six merge binomials (49)
+    Al_, cl_ = face_((2, 2, 2, 1, 1, 1, 3)); assert len(Al_) == 21
+    def fval(Al, cl, s_): return abs(np.sum(cl * np.prod(s_[None, :] ** Al, axis=1)))
+    s_ = rnd_(7); assert fval(Al_, cl_, s_) > 1e-3
+    s_ = rnd_(7); s_[2] = -s_[0] - s_[1]; assert fval(Al_, cl_, s_) < 1e-9          # e_1(top) = 0
+    s_ = rnd_(7); s_[4] = -s_[3]; assert fval(Al_, cl_, s_) < 1e-9                   # bottom merge
+    s_ = rnd_(7); s_[1] = -s_[0]; assert fval(Al_, cl_, s_) > 1e-3                   # top merge does not kill it
+    Al_, cl_ = face_((3, 3, 3, 1, 1, 1, 2)); assert len(Al_) == 49
+    for (i_, j_) in ((0, 1), (0, 2), (1, 2), (3, 4), (3, 5), (4, 5)):
+        s_ = rnd_(7); s_[j_] = -s_[i_]; assert fval(Al_, cl_, s_) < 1e-9
+    print(f"(m'') block-balanced faces: (2,2,2,1,1,1,3) = bottom merges x e_1(top), (3,3,3,1,1,1,2) = all six merge binomials   [{time.time()-t0:.0f}s]")
     # (n) the ledger of prime collisions (draft Gamma15): the exact norm N_K(G''(zeta)) = +-16 N_L(Z)^8 computed in Z[t]/(t^n0 + 1) by multiplying the
     #     32 conjugates of the reduced imbalance vector (big integers, no floating point); at horizon 32: v2(N) = w0 on all 176 orbits, the odd part is an
     #     eighth power, and the eighth roots factor as listed (five pairs: 47 of 112 orbits accident-free, largest prime 1663; seven pairs: 3 of 64, largest

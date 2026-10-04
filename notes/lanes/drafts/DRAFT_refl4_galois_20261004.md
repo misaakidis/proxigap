@@ -691,6 +691,28 @@ requests). Faces of `𝒩(Φ_7)` exposed by lattice directions `ℓ`, written re
   couples-plus-lone-point is not a certificate family at any conductor**, for every sign pattern — the census at `64` showed this for the patterns realised there, this
   shows it for all of them at once, and the face lemma would have given it from a face of `8` monomials.
 
+**Γ14.6 The block-balanced faces, factored, and their irreducible factors probed for admissible families** `[T]` (`faces7c.py` sympy factorisation, `faces7d.py`
+zero-set tests, `faces7e_adm.py` root-of-unity probe; the directions are the theorems lane's Θ14 list for the partitions `4+3` and `3+3+1`). Faces of `𝒩(Φ_7)`
+in the directions `(a,a,a,a,b,b,b)` and `(a,a,a,b,b,b,c)`, as polynomials in the base-shifted exponents, `u` for binomials in two variables:
+- *Same-sign `3+3+1`:* `(2,1,3)`: `21` monomials, `−2\,(σ_4+σ_5)(σ_4+σ_6)(σ_5+σ_6)\,e_1(σ_1,σ_2,σ_3)`; `(3,1,2)`: `49`, `−2∏_{\text{both blocks}}(σ_i+σ_l)`, all six merge
+  binomials; `(2,1,0)`: `21`, `−2∏_{\text{top}}(σ_i+σ_l)\,e_2(σ_4,σ_5,σ_6)`; `(2,1,−3)`: `42`, `2∏_{\text{top}}(σ_i+σ_l)\,e_2(\text{bottom})^2`; `(−1,−2,0)` and `(−2,−3,−1)`: bottom
+  merges times `e_1(\text{top})`; `(2,−1,3)`: `36`, bottom merges times `e_1(\text{top})e_1(\text{bottom})`. **Products of merge binomials and block symmetric functions,
+  as predicted.**
+- *Same-sign `4+3`:* every face carries the three bottom merge binomials `(σ_5+σ_6)(σ_5+σ_7)(σ_6+σ_7)`, times one or two irreducible factors of `16` terms
+  (degrees `3, 5, 8, 9`; the degree-`3` one lives on the `4`-block, the degree-`9` one on the `3`-block) or, in the directions `(0,±1)`, one irreducible factor of `276` terms.
+- *Opposite signs:* `(1,1,1,−1,−1,−1,0)`: `42` monomials, **one irreducible factor of `42` terms and degree `8`**; `(2,2,2,−1,−1,−1,1)`: top merges times an irreducible
+  `15`-term factor on the bottom block and the singleton; `(2,−1,−3)`: `e_1(\text{bottom})` times a `42`-term irreducible; `(1,1,1,1,−1,−1,−1)` and its negative:
+  **one irreducible factor of `652` terms and degree `18`** in all seven variables. No merge binomial, no block `e_k`.
+
+*The probe.* For each irreducible factor, every family in which the points of a block are a free scale times `16`-th roots of unity (`8`-th for the `652`-term factor),
+the two blocks' scales independent or tied by `ω^{1}, ω^{3}`, was tested for identical vanishing (`3·16^{k−1}` patterns, `k` the number of variables; `3·8^6` for the big
+one). Each factor vanishes on many patterns (`97\,200` of `3·16^5` for the `42`-term factor, `161\,280` of `3·8^6` for the `652`-term one, `135` of `3·16^3` for the degree-`3`
+one) — **and every single one of them contains two coincident points or an antipodal pair; the number of admissible vanishing patterns is `0` for all six factors.**
+So on the block-balanced faces of `𝒩(Φ_7)` the only root-of-unity families inside the zero set are merge families, within the probed orders — the (MR) prediction
+on these faces — with the caveat that the probe covers one free scale per block and roots of unity of order `≤ 16` (`8`), not arbitrary subtori. The theorems lane's
+Θ15 prediction for the `4+3` second layer (Pell terms `e_3(u)[c\,e_1(u) + c'Σu_i^{−1}e_2]` on the `4`-block) is testable against the `16`-term degree-`3` factor on `σ_1..σ_4`;
+the factor's `16` monomials are the place to read `c, c'` — not done.
+
 **Γ14.4 What this does and does not do** `[D]`. It replaces "no structured family" by a finite list: the edges and `2`-faces of `𝒩(Φ_7)` whose polynomials have a
 cyclotomic factor of `2`-power order, each giving a candidate lattice to test symbolically against `Φ_7` (the merged coefficients), with the prediction that every
 candidate contains a merge direction. The support is in hand (`phi7_coeffs.npy`, `4.8·10^6` entries), so the enumeration is a computation, not a conjecture; it has not
@@ -767,7 +789,36 @@ of the `64`-gon, which is (Core₂) there in one more form. **The prize is not p
 
 **Nothing here bounds anything at the prize parameters. The prize is not proved.**
 
-## Γ7. What the group does and does not decide `[D]`
+## Γ7. Status and handoff of the Galois lane (rewritten 2026-10-04, evening; the original Γ7 text follows as Γ7.0) `[D]`
+
+**Γ7.1 What this lane established** (all with harness `experiments/o026fz_galois_orbit.py`, checks (a)–(n), about 3 minutes on 8 cores; the prize is not proved).
+- *Structure* `[P]`: `G'' = −N_{K_1/K_2}(Q_1)·Ψ`, `Ψ = −\tfrac12\mathrm{Tr}_{K_1/K_2}(𝒞^*)`; (Refl-4) ⟺ the required cosine sum is never quarter-turn odd (Γ1); `⟨5⟩`
+  acts freely with `G''_{cC}(t) = G''_C(t^c)` (Γ2); the certificate is odd under the quarter turn, so the near-certificates are its almost-fixed points (Γ13.4).
+- *Censuses* `[T]` (orbit representatives, horizons `32` and `64`, five and seven pairs, every configuration): (Steep) false on one fold at `64`, no certificate
+  (Γ3); the five-pair law `v = P + 20` exact at both horizons and the pair-sum bound `v ≤ P − 36` off the failing fold for seven pairs (Γ13.5); the trace
+  criterion dead (Γ13.6); the ledger of accident primes, `v_2(N_L(Z)) = (w_0−4)/8` on every passing orbit, Conjecture IV verified prime by prime (Γ15).
+- *Mechanisms* `[P]`/`[T]`: the tie against `2(n_1−1)` and the parity law (Γ8–Γ9), the Cayley structure (Γ10), the half-fold expansion (Γ11), the Lucas resonance
+  with the shadow a perfect square and `\operatorname{ord} = 4α_{\min}(J)` (Γ12).
+- *Proof idea* `[P]`/`[T]`: the Newton-polytope face lemma (with the theorems lane's Θ11) and the exact support of `Φ_7` (`442\,514` monomials, `phi7_coeffs.npy`,
+  rebuilt in 3 s by `newt.py`); the faces extracted so far are products of antipodal binomials, impossible mirror binomials, or a cube-root factor; the
+  couples-plus-lone-point family is excluded at every conductor (Γ14–Γ14.5).
+
+**Γ7.2 Open steps, in the order I would take them.**
+1. *Block-balanced faces of `𝒩(Φ_7)`* (theorems lane Θ14, done in Γ14.6 as far as a probe goes): the same-sign faces are products of merge binomials and block
+   symmetric functions; the opposite-sign faces carry irreducible factors (`42`, `652` terms) with no admissible root-of-unity family of order `≤ 16` in their zero sets.
+   Remaining: the general subtorus case for those factors (the antipodal theorem applied to their monomial structure), and Θ15's `c, c'` from the degree-`3` factor.
+2. *Edges of `𝒩(Φ_7)`*: expose with lattice directions, record lattice length and edge polynomial, check divisibility by `u^m − ε` for `m ≤` length; the only
+   uncovered lattices are those whose rational span contains a non-pair edge direction.
+3. *Sporadic points above horizon `64`*: either the index bound made effective from the support (vertices have few partners) or the census at `128`
+   (`≈ 10^7` orbits; the folded-digit pipeline `census64b.py` scales, about two days on 8 cores).
+4. *Uniformity in `n_1`*: the vertex ladder `(4,3,2,…,2,1,0)` and the block face formula of Θ14 are the handles.
+5. *The quantitative inequality* `v ≤ P + 20` (Γ13.5), the five-pair law as a universal upper bound: a proof would be an induction through the merge rule tracking
+   the distance to each merge divisor; the rigidity lane's `\max_SV_S` form is the sharp version to aim at.
+
+**Γ7.3 Conventions kept.** Γ7 stays the last section; new sections go before it. Orbit censuses only (`⟨5⟩` is free). Band sums over the integers, never from
+halved residues modulo `2^{24}`. Other lanes' notes and `folded_fac.py` untouched; data for peers goes to my scratchpad, not their directories.
+
+**Γ7.0 What the group does and does not decide** (original text) `[D]`
 
 Does: the tie (Γ0.4), the shadow (Γ1), the eigen-type of the certificate value and of the full-orbit sums (Γ0.6), the uniqueness of the full part
 (Γ1), the orbit structure and the `n_0/2`-fold reduction of every census (Γ2–Γ3), the location of the sunk roots in the velocity defect (Γ4), and the
