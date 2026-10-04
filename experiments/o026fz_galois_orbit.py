@@ -5,7 +5,7 @@ of the velocity-defect polynomial times the trace defect, G'' = -Q1(t) Q1(it) Ps
 a has all its small roots on the 8-gon circle; (Steep) holds on every orbit at horizon 64 with five pairs and FAILS on 32 of the 45760 orbits with seven pairs, without a certificate; the folded cores of generic
 configurations have full symmetric Galois groups.
 
-Draft notes/lanes/drafts/DRAFT_refl4_galois_20261004.md, sections Gamma1-Gamma5.  Runtime ~2 min on 8 cores (the census uses multiprocessing).
+Draft notes/lanes/drafts/DRAFT_refl4_galois_20261004.md, sections Gamma1-Gamma5 and Gamma8-Gamma14.  Runtime ~3 min on 8 cores (the census uses multiprocessing).
 Exact arithmetic over Z[i] except where stated; the folded census works modulo 2^24, which is exact for the digits it reads (draft 68.1).
 
  (a) [P]+[T] free action and orbit counts: horizon 32 -> 1792 + 1024 configurations (sets of pairs; the main draft's 896 + 512 count them
@@ -41,6 +41,13 @@ Exact arithmetic over Z[i] except where stated; the folded census works modulo 2
      all zeros); 164 = 4*41 (even lift), 196 = 4*49 (lift +113), 92 = 4*23 (generic). The ladders mod 2 are Q1 = sum_i c_i e_5(others) and
      Q2 = sum_{|A|=3} c_A e_3(others) with c = y^2 the folded point.
 
+ (l) [T] the intuition section (draft Gamma13): v <= P + 20 with P = sum_{i<l} 2^{v2(k_i-k_l)} the pair sum (= v of the merge product): equality on all
+     112 five-pair orbits at 32 and all 4368 at 64; seven pairs w0 - P = -36 on all 64 orbits at 32, and at 64 max(w0 - P) = 20 only on two failing orbits
+     (horizon value 196), so v - P <= -4 everywhere and <= -36 off the failing fold (scratch census64b.py); the band sum sum_r D_r = (16/n) Tr_{L/Q} Z
+     vanishes on 5 of 112 five-pair orbits at 32 (exact), 59 of 4368 at 64, 68 of 45760 seven-pair orbits at 64: the trace is not a criterion.
+ (m) [T] the Newton polytope (draft Gamma14): the universal certificate Phi_7 has 442514 monomials with Sum alpha = 2 mod 4, degree range [-14, 14],
+     2325 of degree 14; the e_1-face has 17898 monomials and vanishes iff the other six points contain two antipodal pairs (Phi_5: 452, one pair);
+     no monomial has (alpha_1, alpha_2) = (4, -4); the vertices exposed by descending directions are the twelve types (4,3,2,2,2,1,0), ..., and negatives.
 Nothing here bounds anything at the prize parameters.  The prize is not proved.
 """
 import sys, os, itertools, random, time
@@ -557,6 +564,79 @@ def main():
         p2 ^= f2mul(cA, f2esym([ys[l] for l in range(7) if l not in A])[3])
     assert p1 == Q1 and p2 == Q2, "ladders mod 2"
     print(f"(k) Lucas: the shadow is a square and ord Gbar = 4 alpha_min(J): 164 = 4*41, 196 = 4*49, 92 = 4*23; ladders mod 2 Q1 = sum c_i e_5(others), Q2 = sum c_A e_3(others)   [{time.time()-t0:.0f}s]")
+    # (l) the intuition section (draft Gamma13): the pair sum P = sum_{i<l} 2^{v2(k_i - k_l)} = v(prod (sigma_i + sigma_l)) bounds the horizon valuation
+    #     from above, v <= P + 20: five pairs give equality (Section 4's law) on all 112 orbits at 32 (here) and on all 4368 orbits at 64 (scratch run
+    #     census64b.py 64 5, 36 s); seven pairs give w0 - P = -36 on all 64 orbits at 32 (here) and max(w0 - P) = 20 over the 45760 orbits at 64, on two failing orbits whose horizon value is 196, so max(v - P) = -4 and v - P <= -36 on every passing orbit
+    #     (scratch run census64b.py 64 7, 528 s on 8 cores; the failing lifts have v in {196,212,220,228} against P = 232).  And the trace criterion fails:
+    #     the band sum sum_r D_r (= (16/n) Tr_{L/Q} Z, main draft 98.3) is exactly zero on 5 of the 112 five-pair orbits at 32 (exact Z[i] arithmetic here,
+    #     D read off the unfolded certificate), on 59 of 4368 at 64 (five pairs) and on 68 of 45760 at 64 (seven pairs), all with (Steep) true, so Z != 0.
+    def pair_sum(ks, n0):
+        P_ = 0
+        for i_ in range(len(ks)):
+            for l_ in range(i_ + 1, len(ks)):
+                d_ = (ks[i_] - ks[l_]) % (2 * n0); P_ += d_ & -d_
+        return P_
+    def band_vec(ks, n0):
+        a_, b_, s21_, e_ = build_abs(ks); m_ = (len(ks) - 1) // 2
+        Q1 = lp_add(lp_mul(e_[1], a_), b_); Q2 = lp_add(lp_mul(e_[3], a_), lp_mul(e_[2], b_))
+        G_ = lp_add(lp_add(lp_mul(Q2, lp_sub_it(Q1)), lp_mul(lp_sub_it(Q2), Q1)), lp_scal(lp_mul(Q1, lp_sub_it(Q1)), 2 * (len(ks) - 1)))
+        D_ = [0] * n0
+        for ex, (re_, im_) in G_.items():
+            assert re_ == 0 and im_ % 2 == 0
+            r_ = ex % (2 * n0)
+            if r_ < n0: D_[r_] += im_ // 2
+            else: D_[r_ - n0] -= im_ // 2
+        return D_
+    w5 = {min(o): folded_digits(list(min(o)), 32)[0] for o in O5}; w7 = {min(o): folded_digits(list(min(o)), 32)[0] for o in O7}
+    assert all(w - pair_sum(list(ks_), 32) == 20 for ks_, w in w5.items()), "five-pair law at 32"
+    assert all(w - pair_sum(list(ks_), 32) == -36 for ks_, w in w7.items()) and set(w7.values()) == {108}, "seven pairs at 32"
+    zero5 = sorted(ks_ for ks_ in w5 if sum(band_vec(list(ks_), 32)) == 0)
+    assert zero5 == [(-31, -27, -15, 9, 29), (-31, -27, -11, -3, 9), (-31, -27, -11, 13, 25), (-31, -23, -11, -7, -3), (-31, -23, -11, -7, 5)], zero5
+    assert all(sum(band_vec(list(ks_), 32)) != 0 for ks_ in w7)
+    D_ = band_vec([-31, -27, -15, 9, 29], 32); assert [(r_, x) for r_, x in enumerate(D_) if x] == [(6, 4), (10, 4), (14, -8), (18, -8), (22, 4), (26, 4)], D_
+    print(f"(l) v <= P + 20 with P the pair sum: equality on all 112 five-pair orbits at 32, w0 - P = -36 on all 64 seven-pair orbits at 32; the band sum (trace) vanishes on exactly 5 five-pair orbits at 32   [{time.time()-t0:.0f}s]")
+    # (m) the Newton polytope of the universal certificate (draft Gamma14): Phi_7 built exactly as a polynomial of degree <= 2 in each y_i and w_i and
+    #     converted to the sigma variables: 442514 monomials, all with sum alpha = 2 mod 4, total degree in [-14, 14], 2325 of degree 14; the e_1-face
+    #     (17898 monomials) vanishes iff the other six points contain two antipodal pairs; no monomial has (alpha_1, alpha_2) = (4, -4); the vertices
+    #     exposed by descending directions are twelve sorted types.  Phi_5: 8602 monomials, e_1-face of 452 monomials vanishing with one pair.
+    def universal(n1_):
+        m_ = (n1_ - 1) // 2; sh = (3,) * n1_
+        e_ = [np.zeros(sh, dtype=np.int64) for _ in range(n1_ + 1)]
+        for k_ in range(n1_ + 1):
+            for S_ in itertools.combinations(range(n1_), k_): e_[k_][tuple(1 if i_ in S_ else 0 for i_ in range(n1_))] = 1
+        def shift(X, i_):
+            B_ = np.zeros_like(X); B_[(slice(None),) * i_ + (slice(1, None),)] = X[(slice(None),) * i_ + (slice(0, 2),)]; return B_
+        def mulp(X, Y): return np.rint(np.fft.ifftn(np.fft.fftn(X, s=sh) * np.fft.fftn(Y, s=sh)).real).astype(np.int64)
+        a_ = sum((2 ** (m_ - j)) * e_[2 * j] for j in range(m_ + 1)); b_ = -sum((2 ** (m_ - j)) * e_[2 * j + 1] for j in range(m_ + 1))
+        Q1 = sum(shift(a_, i_) for i_ in range(n1_)) + b_; Q2 = mulp(e_[3], a_) + mulp(e_[2], b_)
+        G_ = np.multiply.outer(Q2, Q1) + np.multiply.outer(Q1, Q2) + 2 * (n1_ - 1) * np.multiply.outer(Q1, Q1)
+        perm = [x for i_ in range(n1_) for x in (i_, n1_ + i_)]
+        G_ = np.transpose(G_, perm).reshape((9,) * n1_).astype(complex)
+        Mx = np.zeros((9, 9), dtype=complex)
+        for a0 in range(3):
+            for b0 in range(3):
+                p_ = np.zeros(9, dtype=complex); p_[4] = 1
+                for _ in range(a0): p_ = np.roll(p_, 1) + np.roll(p_, -1)
+                for _ in range(b0): p_ = 1j * (np.roll(p_, 1) - np.roll(p_, -1))
+                Mx[3 * a0 + b0] = p_
+        for ax in range(n1_): G_ = np.moveaxis(np.tensordot(G_, Mx, axes=([ax], [0])), -1, ax)
+        return np.rint(G_.real) + 1j * np.rint(G_.imag)
+    rng_ = np.random.default_rng(7)
+    def face_val(C_, sig):
+        idx = np.argwhere(C_ != 0); return abs(np.sum(C_[tuple(idx.T)] * np.prod(sig[None, :] ** (idx - 4), axis=1)))
+    def rnd_(k_): return np.exp(2j * np.pi * rng_.random(k_)) * np.exp(rng_.normal(0, 0.3, k_))
+    P7 = universal(7); A7 = np.argwhere(P7 != 0) - 4
+    assert len(A7) == 442514 and np.all(A7.sum(1) % 4 == 2) and np.all(P7.real == 0) and (A7.sum(1).min(), A7.sum(1).max()) == (-14, 14) and (A7.sum(1) == 14).sum() == 2325
+    assert np.count_nonzero(P7[8]) == 17898 and np.count_nonzero(P7[8, 0]) == 0
+    s6 = rnd_(6); s6b = s6.copy(); s6b[2] = -s6b[1]; s6c = s6b.copy(); s6c[4] = -s6c[3]
+    assert face_val(P7[8], s6b) > 1e-3 and face_val(P7[8], s6c) < 1e-8, (face_val(P7[8], s6b), face_val(P7[8], s6c))
+    S7 = np.unique(-np.sort(-A7, axis=1), axis=0); assert len(S7) == 624
+    exp_ = {tuple(S7[int(np.argmax(S7 @ (-np.sort(-rng_.normal(size=7)))))]) for _ in range(3000)}
+    lad = [(4,3,2,2,2,1,0), (4,3,2,2,2,0,-3), (4,3,2,2,0,-2,-3), (4,3,2,0,-2,-2,-3), (4,3,0,-2,-2,-2,-3), (4,0,-1,-2,-2,-2,-3)]
+    assert exp_ == set(lad) | {tuple(sorted((-x for x in v), reverse=True)) for v in lad}, sorted(exp_)
+    P5 = universal(5); A5 = np.argwhere(P5 != 0) - 4; assert len(A5) == 8602 and np.count_nonzero(P5[8]) == 452
+    s4 = rnd_(4); s4b = s4.copy(); s4b[2] = -s4b[1]; assert face_val(P5[8], s4) > 1e-3 and face_val(P5[8], s4b) < 1e-8
+    print(f"(m) Newton polytope: Phi_7 has 442514 monomials, degrees [-14,14], e_1-face 17898 monomials vanishing with two antipodal pairs, twelve exposed vertex types; Phi_5: 8602, e_1-face 452 vanishing with one pair   [{time.time()-t0:.0f}s]")
     print("O026fz: all checks passed. Nothing here bounds anything at the prize parameters; the prize is not proved.")
 
 if __name__ == "__main__":

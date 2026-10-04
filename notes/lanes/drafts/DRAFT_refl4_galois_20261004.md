@@ -539,6 +539,149 @@ balance is a global cancellation among them.
 `J` (equivalently of `\sqrt{\bar G}`) from the quarter-exponents `κ_i`, which would make Γ12.3 a theorem for every lift of every fold; the natural route is the root
 `S = Σ y_iy_A\sqrt{⟨…⟩}` with the `c_i` as Frobenius images of the configuration. The prize is not proved.
 
+## Γ13. The intuition of the core problem: one equation that is really `n` equations, virtual orbits that must be real, the quarter turn's almost-fixed points, the five-pair law as a universal upper bound, and the trace that is not a criterion `[P]`/`[T]`/`[D]`/`[C]` (`census64b.py`, exact band sums; `anal.py`)
+
+*Asked to understand the intuition of the core problem. Nothing below is new mathematics except Γ13.5–Γ13.6 (two census facts); the rest puts
+the known forms in the order in which they explain each other. Plain words first, the exact statement after.*
+
+**Γ13.1 The problem, three ways** `[P]` (10.1–10.4, §3, §5, Γ1, L10). *(i) In the code.* A reflection-fixed codeword is a polynomial in
+`X = \cos θ`; the word `ϱ_γ` is fixed; a close codeword agrees with it on `H + 1` of the `2H` nodes. (R4″): *if the interpolants of `σ·T_4` on an
+agreement set `K` and on its mirror image `−K` take the same value at the deep hole `X = \cos π/4`, they are equal.* One scalar equation on the left,
+a whole polynomial identity on the right. *(ii) In the configuration.* Complete the agreement set by three virtual mirror pairs so that the
+`2H + 8` points are balanced to third order (`P_1 = P_2 = P_3 = 0`, as a regular polygon); let `Π` be their polynomial. The certificate is
+**`Π(ω) = Π(−ω)`, `ω = ζ_8`**: the completed configuration has equal product of distances to the two antipodal deep holes; equivalently the odd part
+of `Π` vanishes at the four deep holes; equivalently one weighted sum of the odd harmonics, `Σ_{k \text{ odd} ≥ 5}P_kω^{−k}/k = 0`. The claim is that
+this forces **every** odd harmonic to vanish, i.e. the completed configuration is centrally symmetric. *(iii) In the polynomial.* Eliminating the
+full orbits by the quarter turn: `Φ_{n_1}(ζ^{k_1}, …, ζ^{k_{n_1}}) ≠ 0` for every admissible `k` — the Galois form being `𝒞^*(ℍ) ∉ ζ_n·ℚ(ζ_{n/2})`
+(Γ1): *the cosine sum that the full orbits would have to supply is never of the quarter-turn-odd type that every actual full-orbit sum has.*
+
+**Γ13.2 Why one equation can force everything: it is not one equation** `[P]`/`[D]`. Over `ℂ` one equation in `n_1` free positions has solutions
+(the archimedean near miss of §6, `7.7·10^{−4}`); over `𝔽_p` it has solutions at rate `≈ 1/p^f` (the accidents, 70.3). The claim is special to
+`ℤ[ζ_{2n}]`, where the minimal polynomial of `ζ_{2n}` is `t^n + 1` and **a vanishing integer combination of `2`-power roots of unity is a sum of
+antipodal pairs** (L10.1). So `G''_C(ζ) = 0` is not one equation but **`n` of them**, `D_r = 0` for `r < n` — the reduced imbalance vector: on every
+corner of the polygon, the signed number of monomials of `Φ` landing there equals the number landing on the antipodal corner. The scalar equation of
+Γ13.1 is the shadow of a combinatorial statement: *the exponent count of the certificate is antipodally symmetric.* This is the whole content of
+"no non-symmetric coincidences in characteristic zero", and it is why nothing archimedean (inequalities, signs, one embedding) can prove it (10.6).
+
+*The pattern picture.* `Φ_{n_1}` is a fixed cloud of weighted lattice points `α ∈ ℤ^{n_1}` (`|α_i| ≤ 4`, `Σα_i ≡ 2 \pmod 4`, coefficients in `ℤ[i]`); a
+configuration is the linear map `α ↦ α·k \pmod{2n}` projecting the cloud onto the polygon; a certificate is a projection under which the cloud is
+antipodally balanced. Two regimes. At small horizons the cloud wraps around the polygon many times (`422` monomials on `128` corners at horizon
+`64`), balance is a system of `n` signed subset sums, and only a census decides — done at `32` and `64` (Γ3). At large horizons the cloud has far fewer
+points than there are corners, so balance must pair the monomials one by one by **small-coefficient linear relations among the `k_i`** — a torsion
+coset, present at every horizon, cut out by the collision pattern (L10.2; the theorems lane's Θ4 turns this into a dichotomy with an explicit horizon
+bound). The degenerate relations `k_l ≡ k_i + n` are the only ones known to balance the cloud, and they do so because of the merge rule.
+*Uniformity.* At the prize `n_1` ranges up to `N/2 − 1`, so a finite computation per `n_1` settles nothing; the only tool uniform in `n_1` is the merge
+rule `Φ_{n_1}(…, y, −y) = −(y^2 − 2)^2Φ_{n_1−2}`, and a proof has to be an induction through it.
+
+**Γ13.3 Where the degenerate solutions come from: a rectangle in disguise, and virtual orbits that must be real** `[P]`/`[D]`. The reflection class
+cannot see a Klein orbit: an inscribed rectangle sits in `𝔽` and enters only through its doubled cosine `c_j`, a quarter-turn-odd number. Two unpaired
+chords that form a rectangle (an antipodal pair) are a Klein orbit in disguise, and the merge rule `𝒞^*(…, y, −y) = 𝒞^*(…) − (y^2 − 2)` is exactly the
+bookkeeping that moves it to the other side of the equation. With three chords the condition on the chords is empty (`Φ_3 ≡ 0`): three is the number
+of virtual pairs, the excess `M − 1` of the universal curve over the code (11.1), and three free chords can always absorb a three-parameter balance.
+Hence the degenerate certificates are *configurations with at most three honest chords and rectangles in disguise*, and (Core₂) says there are no others.
+In the level-point form (7.2, Γ10.5): `𝒞^* = −Σ_kγ_k` over the `m − 1` points `γ_k ≠ 0` where the relativistic sum `R` of the chords at light speed
+`\sqrt2` takes its deep-hole value — the **virtual orbits** of the configuration — and the certificate `𝒞_𝔽 + Σγ_k = 0` says *real orbits and virtual
+orbits balance*. A merged pair is a virtual orbit that is real (its `γ` is its own `c_j`, 7.5). So the theorem reads: **the virtual orbits of a
+configuration have a quarter-turn-odd cosine sum only when they are real orbits.** For five chords there is one virtual orbit and the sentence is §4.
+
+**Γ13.4 Why near-certificates exist: the certificate is odd under the quarter turn, and the near-certificates are its almost-fixed points** `[P]`/`[D]`.
+`G''_{τC}(t) = G''_C(it) = −G''_C(t)` (Γ2.1 with `c = τ`): the certificate is an **odd function of the configuration** under the quarter turn, and
+an odd function is small near the fixed locus of its symmetry. A configuration with an odd number of chords is never `τ`-fixed; the nearest to fixed
+are `(n_1 − 1)/2` quarter-turn couples `\{σ, iσ\}` plus one lone point: `τ` maps each couple to `\{iσ, −σ\}`, exact on one point and one fold off on the
+other (`v(σ − (−σ)) = v(2) = n`), and moves the lone point by half a fold (`v(iσ − σ) = n/2`). **The failing fold `\{1,33\}\{17,49\}\{5,37\} + 9` of Γ3
+is exactly this shape**, and 2-adically `τC = C` to within half a fold. The naive estimate `G(C) = −G(τC) ≈ −G(C)`, hence `2G(C) ≈ 0`, loses a whole fold
+through the `2` and proves nothing; the real mechanism is the tie of Γ8–Γ9: `r = Q_2/Q_1` is almost `τ`-invariant, its trace `r + τr` is `2r` plus a
+correction, and the certificate asks the `K_2`-component of `r` to equal the rational number `−(n_1 − 1)` — the near-certificates achieve this to three
+binary digits (content `3`, L11), and the Lucas resonance (Γ12) is how the sheet bits, invisible to the fold, are nevertheless read at the fourth.
+In the pattern picture: couples are the relations `k_l ≡ k_i + n/2`, one fold weaker than the degenerate `k_l ≡ k_i + n`, and they balance the cloud
+modulo `8` instead of exactly.
+
+**Γ13.5 The quantitative form of the intuition: the five-pair law is a universal upper bound** `[T]`/`[C]` (`census64b.py`, orbit censuses with the pair
+sum recorded). Put `P(C) := Σ_{i<l}2^{v_2(k_i − k_l)} = v\big(∏_{i<l}(σ_i + σ_l)\big)` — the pair sum, the valuation of the merge product at the
+configuration; it is a fold invariant (a sheet lift never changes `v_2(k_i − k_l) < \log_2 n`) and a Galois-orbit invariant.
+> **(Ł)** `v_n\big(G''_C(ζ_{2n})\big) ≤ P(C) + B(n_1)` for every admissible configuration at every horizon: *the torsion points approach the zero set of
+> `Φ_{n_1}` no faster than they approach the merge divisors* — a `2`-adic Łojasiewicz inequality of exponent one against the degenerate locus.
+`[T]`: for `n_1 = 5` it is §4's identity with `B = 20`: `w_0 − P = 20` on all `112` orbits at horizon `32` **and on all `4368` orbits at horizon `64`**
+(every `w_0 ∈ \{84, …, 180\}`, every `|d| ∈ \{1, 3, 5\}`; the law had been checked at `32` only). For `n_1 = 7` at horizon `32`: `P = 144` and `w_0 = 108`
+on all `64` orbits (every seven-pair configuration of the `32`-gon is seven of the eight eighth-turn positions, with the same pair structure), so
+`w_0 − P = −36`. For `n_1 = 7` at horizon `64` (all `45\,760` orbits): `w_0 − P` takes the values `−100, −92, −84, −76, −68, −60, −52, −44, −36` on the `45\,728` passing orbits
+(where `v = w_0`), and `−36, −20, −12, −4, 20` on the `32` failing orbits (where `v ≠ w_0`: the two orbits with `w_0 − P = 20` have `w_0 = 252` and horizon value
+`v = 196`, Γ3.3′). With the true horizon value, **`v − P ≤ −4` on every orbit** (attained on the failing lifts with `v = 228`, `P = 232`) **and `v − P ≤ −36` on
+every passing orbit**. So (Ł) holds with `B = 20` on every configuration of five or seven pairs at horizons `32` and `64`, and for seven pairs with `24` to spare.
+The rigidity lane's sharper form (proxigap-21, R5): `v ≤ \max_S V_S` over five-point subsets `S`, `V_S := Σ_{\text{pairs} ⊂ S}2^{v_2(k_a−k_b)} + 36` (the five-pair
+certificate with the other two pairs merged) — checked here on the census: no passing orbit violates it (margin `\max_SV_S − w_0 ∈ \{8, …, 72\}`), and on the failing
+orbits `\max_SV_S = 196` exactly, so the failing lifts with roots on the horizon (`v = 212, 220, 228`) violate it and those with roots beyond (`v = 196`) sit on it.
+What (Ł) would give: `(Core₂)` at every horizon with no digits (`v < ∞`), and the shallow regime for free (a typical configuration at the prize horizon has
+`v_2(k_i − k_l) = 2` for half its pairs and `P ≈ 42\log_2 n ≪ n`, so `v < n`: content `0`). What it is: *sharper* than `(Core₂)`, not weaker — the content
+bound is equivalent to `(Core₂)` by the product formula (§97.5, Θ6.1) and (Ł) implies both — so it is not an intermediate step but a **target with an
+induction shape**: for five pairs its proof is the factorisation, one merge divisor at a time, and the natural general proof is an induction on `n_1`
+through the merge rule that tracks the distance to each merge divisor; the only configurations that can threaten it are those whose small relation
+lattice contains non-pair vectors (the linked vectors of the theorems lane's Θ5.2′, e.g. `(e_{37} − e_5) − 2(e_{17} − e_1)` on the failing fold), and
+(Ł) says these never add more than `B`.
+
+**Γ13.6 The trace is not a criterion** `[T]` (`census64b.py`, exact integer band sums, validated against the unfolded `ℤ[i]` certificate on every orbit
+at horizon `32`). The `2`-adic lane's one-integer test (§98.3): `\mathrm{Tr}_{L/ℚ}(Z) = (n/16)Σ_{r<n}D_r`, with `Z ≠ 0` whenever the trace is nonzero.
+**It vanishes:** on `5` of the `112` five-pair orbits at horizon `32` (`[−31,−27,−15,9,29]`, `[−31,−27,−11,−3,9]`, `[−31,−27,−11,13,25]`,
+`[−31,−23,−11,−7,−3]`, `[−31,−23,−11,−7,5]`), on `59` of the `4368` five-pair orbits at horizon `64`, on `0` of the `64` seven-pair orbits at `32` and on
+`68` of the `45\,760` seven-pair orbits at `64`. (Steep) holds on every one of them, so `Z ≠ 0` with `\mathrm{Tr}\,Z = 0`. The zero-trace orbits are
+ordinary (`w_0` from `84` to `148`, every `d` from `−3` to `5`); their imbalance vectors are small and sum to zero by a signed subset-sum coincidence
+(e.g. `D = (4, 4, −8, −8, 4, 4)` on `r = 6, 10, 14, 18, 22, 26`), the vanishing locus of a linear functional on the imbalance space — a union of cells of the
+collision arrangement, not a torsion coset. `[D]`: every "one number" criterion — trace, norm (28), the first collapse coefficient — is a linear or
+multiplicative functional of the imbalance vector and can vanish on `Z ≠ 0`; the statement is about the vector, which is why it is `n` equations (Γ13.2).
+
+**Γ13.7 What the intuition says the proof needs** `[D]`. (a) The problem is the classification of the balanced projections of one fixed cloud, uniform
+in `n_1`; the merge rule is the only uniform tool, so the proof is an induction on `n_1` through one antipodal pair at a time, in which the step must
+control not the certificate but its **distance to zero relative to the distance to the merge divisor** — i.e. (Ł), whose five-pair case is the
+factorisation. (b) The step has a concrete first instance: on the failing fold the excess `v − P` is `−20, −12, −4` on the lifts with attached roots (`v = 212, 220, 228`) and `−36` on those with roots beyond the
+horizon (`v = 196`), all `≤ 20` with room to spare; the statement to prove there is that the linked relation `(e_{37} − e_5) − 2(e_{17} − e_1)` contributes at most `B` beyond the couples — a
+computation on one fold with the sheet character as the only variable, which the half-fold expansion of Γ11.3 is set up to do. (c) The quarter-turn
+oddness (Γ13.4) suggests the right coordinates: write `G'' = −N(Q_1)Ψ` with `Ψ = −\tfrac12\mathrm{Tr}_{K_1/K_2}(𝒞^*)` and expand `𝒞^*` in the distance of
+`C` to `τC`; the near-certificates are the first order of that expansion, and (Ł) is the claim that the expansion has no zero of infinite order off
+the merge divisors. **The prize is not proved.**
+
+**Nothing here bounds anything at the prize parameters. The prize is not proved.**
+
+## Γ14. A proof idea: the Newton polytope of the universal certificate, computed; the face lemma turns the structured families into a finite problem on edges and 2-faces, and the exact support is now available `[P]`/`[T]`/`[D]`/`[C]` (`newt.py`, `faces7.py`; the face lemma is the theorems lane's Θ11, found independently the same hour)
+
+*Asked for a smart idea for the proof. This section records the one I would bet on, the computation that makes it concrete, and what it does not yet do.*
+
+**Γ14.1 The idea** `[P]` (face lemma) / `[D]` (the plan). The problem is about torsion points on one fixed hypersurface `X = \{Φ_{n_1} = 0\}` (L9.3, Θ0), and
+Lang–Laurent splits them into *positive-dimensional torsion cosets inside `X`* (structured families, the same at every horizon) and *finitely many sporadic
+points* (bounded horizon). The families are the danger at the prize size, and for them there is a tool with no `2`-adics in it: **if `Φ` vanishes on a torsion
+coset `ζ_0T` of the subtorus `T` with relation lattice `Λ`, then for every `ℓ ∈ Λ^⊥` the face polynomial `Φ_ℓ` (the monomials maximising `ℓ·α`) vanishes on `ζ_0T`
+as well** (write `σ = ζ_0e^{sℓ + θ}` and let `s → ∞`). A vertex cannot vanish, so the face `F` exposed by a generic `ℓ ∈ Λ^⊥` has dimension `≥ 1`, its direction space
+lies in `Λ_ℝ`, and `Φ_F` — a polynomial in `\dim F` variables — must vanish at a torsion point of bounded order (the image of `T` under the characters of `F` is
+finite). For an edge of lattice length `L` with direction `v` this says the edge polynomial `Σ_{j≤L}c_ju^j` has a cyclotomic factor of `2`-power order `d ≤ 2L`:
+`σ^v = ζ_d` on the family. **So the classification of structured families is a finite computation on the edges and `2`-faces of `𝒩 := \mathrm{conv}(\mathrm{supp}\,Φ_{n_1})`**,
+and the conjecture (MR) is that every edge or `2`-face through which a family can pass carries a pair direction `e_i − e_l` with a root `σ_l = −σ_i` — the merge
+relation, which admissibility forbids. The sporadic points are then the only thing left, and they live at horizons dividing the `2`-part of the index of a
+full-rank lattice of collision vectors (Θ4.2); the census at `64` covers horizons `≤ 64`.
+
+**Γ14.2 The support, computed exactly** `[T]` (`newt.py`; `Φ_{n_1}` built as a polynomial of degree `≤ 2` in each `y_i` and each `w_i`, then converted variable by
+variable to `σ_i^{±1}`; coefficients in `iℤ`). `n_1 = 5`: `8\,602` monomials; `n_1 = 7`: **`442\,514` monomials**, all with `Σα_i ≡ 2 \pmod 4`, `|α_i| ≤ 4`, total degree in
+`[−14, 14]`, `2\,325` monomials of degree `14`. Face sizes in the directions `ℓ ∈ \{−1,0,1\}^7` (by the counts of `+1, −1` entries): `e_1`: `17\,898`; `e_1 + e_2` and
+`e_1 − e_2`: both `3\,112` with maximum `7` (no monomial has `α_1 = α_2 = 4` or `(α_1, α_2) = (4, −4)`); `(1,1,1,1,1,1,1)`: `2\,325`; the smallest faces in these directions
+have `30` (`(1,5)`), `40` (`(2,4)`) and `42` (`(3,3)`) monomials. The support has `624` sorted types, and **the vertices of `𝒩` exposed by descending directions are the
+twelve types `(4,3,2,2,2,1,0)`, `(4,3,2,2,2,0,−3)`, `(4,3,2,2,0,−2,−3)`, `(4,3,2,0,−2,−2,−3)`, `(4,3,0,−2,−2,−2,−3)`, `(4,0,−1,−2,−2,−2,−3)` and their negatives** — a ladder
+in which the `2`-entries flip to `−2` one at a time, with the top vertex `(4,3,2,2,2,1,0)` of degree `14` (the theorems lane's hand count predicted `(4,3,3,2,…)` of
+degree `16` before the quarter-turn kill; the surviving top vertex is this one).
+
+**Γ14.3 Two faces tested** `[T]` (`faces7.py`). (i) *A point at infinity is not a merged pair.* The `e_1`-face `F_1 := [σ_1^4]Φ_7` (`17\,898` monomials in the other six
+variables) vanishes when the other six contain **two** antipodal pairs and not when they contain one (`|F_1| = 5.8, 44, 6·10^{−13}, 7·10^{−13}` for `0, 1, 2, 3` pairs): the
+same degeneracy threshold as `Φ_7` itself. For `n_1 = 5` the `e_1`-face (`452` monomials, the size of the cofactor `𝒮`) vanishes with one pair, as the factorisation
+predicts. So the induction "send one point to infinity" does not lower the threshold; the face in a pair direction `e_i − e_l` is where the merge structure must sit.
+(ii) *No corner.* `F_{12} := [σ_1^4σ_2^{−4}]Φ_7 = 0`: the directions `e_1 ± e_2` expose faces of maximum `7`, not `8`, i.e. the polytope recedes from the cube's corner
+exactly along the pair directions — the "receding past killed vertices" that the theorems lane reads as the Łojasiewicz constant.
+
+**Γ14.4 What this does and does not do** `[D]`. It replaces "no structured family" by a finite list: the edges and `2`-faces of `𝒩(Φ_7)` whose polynomials have a
+cyclotomic factor of `2`-power order, each giving a candidate lattice to test symbolically against `Φ_7` (the merged coefficients), with the prediction that every
+candidate contains a merge direction. The support is in hand (`phi7_coeffs.npy`, `4.8·10^6` entries), so the enumeration is a computation, not a conjecture; it has not
+been run. It does not touch the sporadic points above horizon `64`, for which the two routes are the index bound made effective from the support (the vertices
+have few partners, so a full-rank pairing lattice must contain short vectors and have small index) or the census at `128`. And it is per `n_1`; the uniform statement
+needs the polytope of `Φ_{n_1}` in general, whose vertex ladder above is the obvious guess. **The prize is not proved.**
+
+**Nothing here bounds anything at the prize parameters. The prize is not proved.**
+
 ## Γ7. What the group does and does not decide `[D]`
 
 Does: the tie (Γ0.4), the shadow (Γ1), the eigen-type of the certificate value and of the full-orbit sums (Γ0.6), the uniqueness of the full part
