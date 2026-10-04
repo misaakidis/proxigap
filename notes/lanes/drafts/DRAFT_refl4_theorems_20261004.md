@@ -186,6 +186,50 @@ at most two Klein classes, hence is inadmissible for `n_1 ≥ 5`. **So the spora
 "the only way to cancel many digits is to be close to a symmetric configuration" (Γ11.3).** The two pictures are the same object: a near-certificate is a
 configuration whose small lattice *almost* satisfies `(MR)`'s hypothesis.
 
+**Θ5.2′ Precision on the slicing step** `[P]` (2026-10-04, later; supersedes the forms of the vectors in Θ5.2). Three refinements. (i) The induction
+hypothesis to use is **(MR_{n_1})^K**: *if `Φ_{n_1} ≡ 0` on an irreducible torsion coset `𝕋` that contains a point of some `K_{n'}` (`n' ≥ 32`; collisions
+allowed), then `𝕋 ⊂ \{σ_l = −σ_i\}` for some pair, i.e. `e_l − e_i` lies in the lattice of `𝕋` with sign `−1`.* **(MR_5)^K holds** `[P]`: `Φ_5 = ∏_{i<l}(σ_i + σ_l)·𝒮·σ^μ`,
+an irreducible `𝕋 ⊂ X_5` lies in one factor's zero set, and `\{𝒮 = 0\}` contains no point of any `K_{n'}` because §4's proof of `v(𝒮) = 20` uses only
+`k_i ≡ 1 \pmod 4` (`σ_i = t(1 + δ_i)`, `v(δ_i) ≥ 4`) and not distinctness — the coincident configuration is its leading term. (ii) The slice `𝕋 ∩ H_{il}`
+may be reducible (`Λ' = Λ + ℤ(e_l − e_i)` need not be saturated); its components are indexed by the extensions of the sign to the saturation, and
+**one chooses the component on which every couple of `Λ` is non-antipodal** (a couple `m(e_b − e_a) ∈ Λ`, `m ≥ 2`, leaves `m` choices of `σ_b/σ_a`, at most
+one of them `−1`). On that component `(MR_{n_1−2})^K` returns an antipodal pair `(i', l')` that is **not** a couple of `Λ`, hence `m ≠ 0` below. (iii) The
+conclusion per pair `(i, l)` is then: `Λ` contains **either** a *deep-hole vector* `(4m'' + m)e_i − m\,e_l` (support `⊂ \{i, l\}`; if `m = 0` a monomial vector
+`4m''e_i`, which pins the point to a root of unity of order `≤ 8m''` and is realised only at horizons `n ≤ 4m''`: a bounded-horizon family) **or** a
+*linked vector* `m''(e_{l'} − e_{i'}) − m(e_l − e_i)`, `m, m'' ≠ 0`, `\{i', l'\} ∩ \{i, l\} = ∅`, **support exactly `\{i, l, i', l'\}` and balanced on both pairs**.
+The step needs the chosen component to meet some `K_{n'}`; this holds when `e_l − e_i` is primitive in the character lattice of the subtorus (then the
+`n/2`-torsion of the subtorus maps onto `μ_{n/2}` under `e_l − e_i`, and `P·t` stays in `K_n`); a pair with `e_l − e_i` divisible in the character lattice is
+*fractionally linked* (a couple-type relation one or more folds down) and is treated as a couple: the slice at it is not used. Θ5.3 survives verbatim.
+
+**Θ5.5 Rank two for seven pairs** `[P]` (from `(MR_5)^K`, by support counting; the one hypothesis is the realisability in (ii)–(iii)). *Let `Λ ⊂ ℤ^7` be
+admissible (`e_l − e_i ∉ Λ`), of rank `2`, with `Φ_7 ≡ 0` on `𝕋_{Λ,χ}` and `𝕋_{Λ,χ}` realisable at unbounded horizons (no monomial vector). Then no such
+`Λ` exists.* Proof. Let `V := Λ ⊗ ℚ`, `\dim V = 2`, and `C := \{(a,b) : e_b − e_a ∈ V\}` the couple pairs; since the vectors `e_b − e_a`, `(a,b) ∈ C`, span at most
+two dimensions, `C` is empty, one pair, two disjoint pairs, or the three pairs of a triple. By Θ5.2′ every pair `(i,l) ∉ C` gives a vector `v_{il} ∈ V` whose
+support contains `\{i,l\}` and has size `2` (deep-hole) or exactly `4` and balanced (linked).
+*Case `C = ∅`.* Every coordinate lies in `T := \bigcup_{v ∈ V}\operatorname{supp} v` (a coordinate `c ∉ T` would leave the pairs `(c, ·)` uncovered). Write `V = ℚw_1 ⊕ ℚw_2`;
+the line `ℓ_ρ = ℚ(w_1 + ρw_2)` has support `T ∖ Z_ρ`, `Z_ρ := \{c : w_1(c) + ρw_2(c) = 0\}`, and the `Z_ρ` are pairwise disjoint. A deep-hole line needs `|Z_ρ| = 5`,
+a linked line `|Z_ρ| = 3`; with `|T| = 7` there are at most two linked lines and then no deep-hole line, or one deep-hole line and nothing else. A balanced
+`4`-support vector `(x_i, x_l, x_{i'}, x_{l'})` covers the pairs of each pairing of its support on which it is balanced: the pattern `(a, −a, b, −b)` with `b ≠ ±a`
+covers `2` pairs, the pattern `(a, −a, −a, a)` covers `4`, never more. So at most `8` of the `21` pairs are covered. Contradiction.
+*Case `C ∋ (1,2)`.* `V = ℚ(e_2 − e_1) ⊕ ℚw`. For a pair `(i,l) ⊂ \{3,…,7\}`, `(i,l) ∉ C`, the vector `v_{il} = α(e_2 − e_1) + βw` has `β ≠ 0` and, since `e_2 − e_1` vanishes
+off `\{1,2\}`, `\operatorname{supp}(v_{il}) ∩ \{3,…,7\} = \operatorname{supp}(w) ∩ \{3,…,7\}`; this set contains `\{i,l\}` and is contained in a set of size `≤ 4`. Choose
+`(i,l)`, `(a,b)` disjoint in `\{3,…,7\}` and a fifth coordinate `c`, all three pairs `(i,l)`, `(a,b)`, `(i,c)` outside `C` (possible: `C` has at most one pair inside
+`\{3,…,7\}`); then `\operatorname{supp}(w) ∩ \{3,…,7\} ⊇ \{i,l,a,b,c\}` has size `5`. Contradiction. ∎
+So for `n_1 = 7` **every sporadic family has rank `≥ 3`**, i.e. dimension `≤ 4` — strictly more structured than the merge families (rank `2`, dimension `5`) —
+and the near-certificates of Γ3 are of this kind: their small lattice contains `2(e_l − e_i)` for the three quarter-turn couples, `4(e_{17} − e_1)` for the
+eighth-turn, and `e_1 + e_{33} + e_{17} + e_{49} − 4e_9` (sum `34 + 66 − 36 = 64 = n`), rank `≥ 5`: nearly isolated, which is why their horizon valuation is deep.
+
+**Θ5.6 Why rank `≥ 3` needs the sign character** `[P]`/`[D]`. The support counting of Θ5.5 cannot go further: the rank-`3` space
+`V = \{x ∈ ℚ^7 : x_1 + x_2 = 0,\ x_3 + x_4 = 0,\ x_5 + x_6 + x_7 = 0\}` carries, for every one of the `21` pairs, a balanced `4`-support vector (e.g. `(1,−1,0,0,−1,1,0)`
+for `(1,5)` and `(2,6)`, `(1,−1,0,0,0,1,−1)` for `(1,7)` and `(2,6)`, `(0,0,1,−1,1,−1,0)` for `(3,5)` and `(4,6)`), and it is the shape of the couples families:
+`σ_2^m = ±σ_1^m`, `σ_4^m = ±σ_3^m`, `σ_5σ_6σ_7 = ±1`. Whether such a datum is a vanishing datum of `Φ_7` depends on the merged coefficients
+`Σ_{α' ∈ [α]} Φ_{α'}χ(α' − α)`, i.e. on the signs; the census at `64` says no for conductor `≤ 128`, and Θ4.2(b) says the rank-`6` and rank-`7` data live at horizons
+`n \mid [ℤ^7 : Λ]`. **What is left for `(MR_7)` is therefore: lattices of rank `3, 4, 5` (families of dimension `4, 3, 2`) at every conductor, and of rank `6, 7` at horizons
+between `128` and the index bound** — a finite problem in the merged coefficients of `Φ_7`, with no `2`-adics in it. The slicing step does contribute there
+too: it forces every non-couple pair to carry a deep-hole or linked vector, which is a strong constraint on the generators; the blind spot is exactly the set of
+couples, and a configuration all of whose pairs are couples or fractionally linked collapses to at most two Klein classes after `\log_2(2d)` folds, hence is
+inadmissible — so the induction always has a pair to slice by.
+
 ---
 
 ## Θ6. The inequality: content is bounded by the size of `Φ`, and the rung series `[P]`/`[D]`
@@ -247,8 +291,8 @@ the sum–product regime of L12.6 and is not addressed here.
 ## Θ9. Status
 
 Proved here: Θ2 (lattice form of the matching theorem, `d ≤ 4`, `Σα ≡ 2 \bmod 4` for every `n_1`), Θ3.1–Θ3.4 (relation-free theorem, the counting
-inequalities, the one-step reduction on a stratum), Θ4.1–Θ4.2 (the dichotomy and the elementary order bound), Θ5.2 (the slicing step), Θ5.3 (rank one),
-Θ6.1 (the content bound, also §97.5). Conjectured: `(MR_{n_1})` (Θ5.1); the per-stratum equidistribution (Θ7.2). Not done: the support `𝒜` of `Φ_7` and
+inequalities, the one-step reduction on a stratum), Θ4.1–Θ4.2 (the dichotomy and the elementary order bound), Θ5.2–Θ5.2′ (the slicing step, `(MR_5)^K`),
+Θ5.3 (rank one), Θ5.5 (rank two for seven pairs, under the realisability of the chosen slice component), Θ6.1 (the content bound, also §97.5). Conjectured: `(MR_{n_1})` (Θ5.1); the per-stratum equidistribution (Θ7.2). Not done: the support `𝒜` of `Φ_7` and
 the true sizes of `𝒜 − 𝒜` and of the lattice indices (all crude bounds above are at the prize scale, `2^{31}`–`2^{33}`, and the true values are expected far
-below — this is the one place where a symbolic computation of the support would sharpen a theorem); the rank-`≥ 2` case of Θ5.4.
+below — this is the one place where a symbolic computation of the support would sharpen a theorem); the rank-`≥ 3` case for `n_1 = 7` (Θ5.6) and the realisability lemma of Θ5.2′(iii).
 **Nothing here bounds anything at the prize parameters. The prize is not proved.**
